@@ -565,6 +565,8 @@ $drop-box-shadow: 0px 1px 15px rgba($black, .5) !default;
 .action-state-drop {
 	text-decoration: none;
 	color: $charcoal;
+	display: inline-block;
+	line-height: 1;
 
 	&:hover {
 		text-decoration: none;
@@ -576,7 +578,7 @@ $drop-box-shadow: 0px 1px 15px rgba($black, .5) !default;
 
 	.icon-drop {
 		color: inherit;
-		vertical-align: top;
+		vertical-align: middle;
 
 		&.icon-left {
 			margin-right: rem-calc(2);

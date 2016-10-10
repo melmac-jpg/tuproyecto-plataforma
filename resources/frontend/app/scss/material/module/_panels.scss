@@ -237,7 +237,7 @@ $panel-padding: rem-calc(30 25);
 .content-header-panel {
 	display: block;
 	position: relative;
-	padding: rem-calc(40 nth($panel-padding, 2));
+	padding: rem-calc(40) nth($panel-padding, 2);
 	background-color: $secondary-bg-color;
 	width: 100%;
 	border-bottom: 10px solid $gray-lighter;
@@ -245,6 +245,9 @@ $panel-padding: rem-calc(30 25);
 
 	&:not(.no-shadow) {
 		@include box-shadow(0px 1px 6px rgba($black, .2));
+	}
+	&.no-border {
+		border: none;
 	}
 
 	.hpanel-title {

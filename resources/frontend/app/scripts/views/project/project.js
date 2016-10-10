@@ -27,7 +27,7 @@ app || (app = {});
 			'click .get-product-project': 'onGetProduct',
 			'click .get-members-project': 'onGetMembers',
 			'click .get-discussion-project': 'onGetDiscussion',
-			'click .get-program-project': 'onGetProgram',
+			'click .get-programs-project': 'onGetPrograms',
 			'click .get-basic-project': 'onGetBasic',
 			'click .get-documents-project': 'onGetDocument',
 			'click .get-surveys-project': 'onGetSurvey',
@@ -55,8 +55,11 @@ app || (app = {});
 			this.$modalImageCrop = $('#modal-image-project');
 			this.likeList = new app.LikeList();
 			this.marketPlaceList = new app.MarketPlaceList();
-			this.callList = new app.CallList();
 			this.userDiscussionList = new app.UserDiscussionList();
+			this.callList = new app.CallList();
+			this.callList.url = function () {
+				return window.Misc.urlFull( Route.route('usuario.convocatorias.index') );
+			};
 
 			this.interestsList = new app.UserInterestsList();
 			this.projectTeamList = new app.ProjectTeamList();
@@ -111,9 +114,9 @@ app || (app = {});
 
 			var attributes = this.model.toJSON();
 
-			this.parameters.tab = ((this.model.get('institution') == window._tp.getInstitution['terpel'] || this.model.get('institution') == window._tp.getInstitution['ecopetrol']) && this.parameters.tab == 'basico' ) ? 'encuestas' : this.parameters.tab;
+			this.parameters.tab = (this.model.get('institution') == window._tp.getInstitution['terpel'] && this.parameters.tab == 'basico' ) ? 'encuestas' : this.parameters.tab;
 
-			attributes.tab = ((this.model.get('institution') == window._tp.getInstitution['terpel'] || this.model.get('institution') == window._tp.getInstitution['ecopetrol']) && this.parameters.tab == 'basico' ) ? 'encuestas' : this.parameters.tab;
+			attributes.tab = (this.model.get('institution') == window._tp.getInstitution['terpel'] && this.parameters.tab == 'basico' ) ? 'encuestas' : this.parameters.tab;
 
 			this.$el.html( this.template(attributes) );
 
@@ -184,13 +187,14 @@ app || (app = {});
 			if( typeof(window.initComponent.spinnerTrigger) == 'function' && _.has($.fn, 'spinner') )
 				window.initComponent.spinnerTrigger();
 
-
 			if( typeof(window.initComponent.configSticky) == 'function' && _.has($.fn, 'sticky') )
 				window.initComponent.configSticky();
 
+			if( typeof(window.initComponent.initTabs) == 'function' )
+				window.initComponent.initTabs();
+
 			// summary project for view more
 			window.Misc.showMore({'container': this.$('.text-summary-project'), 'maxlen': 350});
-
 		},
 
 		/**
@@ -240,25 +244,25 @@ app || (app = {});
 				}
 			});
 
-			this.projectProductListView = new app.ProjectProductListView( {
-					el: this.$wrapperProduct,
-					collection: this.marketPlaceList,
-					parameters: {
-						dataFilter: {
-							type: 'entity',
-							'srcparams-user': this.model.get('codigo_usuario')
-						}
-				   }
-			} );
-
-			this.userDiscussionListView = new app.UserDiscussionListView( {
-				collection: this.userDiscussionList,
-					parameters: {
-						'user': this.model.get('codigo_usuario')
+			this.projectProductListView = new app.ProjectProductListView({
+				el: this.$wrapperProduct,
+				collection: this.marketPlaceList,
+				parameters: {
+					dataFilter: {
+						type: 'entity',
+						'srcparams-user': this.model.get('codigo_usuario')
 					}
-			 } );
+			   }
+			});
 
-		   if(this.model.get('institution') != window._tp.getInstitution['terpel'] && this.model.get('institution') != window._tp.getInstitution['ecopetrol'] ) {
+			this.userDiscussionListView = new app.UserDiscussionListView({
+				collection: this.userDiscussionList,
+				parameters: {
+					'user': this.model.get('codigo_usuario')
+				}
+			});
+
+		   if(this.model.get('institution') != window._tp.getInstitution['terpel']) {
 				// Interests
 				this.interestsList.fetch({
 					data: {codigo_usuario: this.model.get('codigo_usuario')},
@@ -273,7 +277,7 @@ app || (app = {});
 			}
 
 			if(this.model.get('institution') != window._tp.getInstitution['terpel']) {
-			// Members
+				// Members
 				this.projectTeamList.fetch({
 					data: {codigo_usuario: this.model.get('codigo_usuario')},
 					reset: true
@@ -281,23 +285,32 @@ app || (app = {});
 			}
 
 			// Surveys
-			this.projectSurveyListView = new app.ProjectSurveyListView( {
-					el: this.$wrapperSurvey,
-					collection: this.surveysList,
-					parameters: {
-						dataFilter: {
-							user: this.model.get('codigo_usuario')
-						}
-				   }
-			} );
+			this.projectSurveyListView = new app.ProjectSurveyListView({
+				el: this.$wrapperSurvey,
+				collection: this.surveysList,
+				parameters: {
+					dataFilter: {
+						user: this.model.get('codigo_usuario')
+					}
+			   }
+			});
 
-			// this.projectProgramListView = new app.ProjectProgramListView( {
-			//         collection: this.callList,
-			//         parameters: {
-			//             dataFilter: {}
-			//        }
+			//  View programs is only seen by the owner or creator
+			if(this.model.get('owner') || this.model.get('creator')) {
+				// Programs
+				this.projectProgramListView = new app.ProjectProgramListView({
+			        collection: this.callList,
+			        parameters: {
+			        	'entityModel': this.model
+			        }
+				});
 
-			// } );
+				// Render list program
+				this.projectProgramListView.render();
+				this.projectProgramListView.trigger('getdata', {
+					'codigo_usuario': this.model.get('codigo_usuario')
+				});
+			}
 
 			// to check project tabs
 			if( this.parameters.tab.length ){
@@ -518,7 +531,7 @@ app || (app = {});
 						_this.onGetDiscussion();
 					},
 					'convocatorias' : function() {
-						_this.onGetProgram();
+						_this.onGetPrograms();
 					},
 					'documentos' : function() {
 						_this.onGetDocument();
@@ -543,8 +556,6 @@ app || (app = {});
 
 		onGetBasic: function (e) {
 
-			if( e != undefined ) e.preventDefault();
-
 			// set route
 			if(!this.isDefault){
 				app.AppRouter.navigate( Route.route('proyecto.proyecto.tab', {proyecto: this.model.get('url_nickname'), tab: 'basico'}), {trigger: false, replace: true} );
@@ -555,10 +566,6 @@ app || (app = {});
 
 		onGetMembers: function (e) {
 
-			console.log( 'onGetMembers::', e, this.isDefault );
-
-			if( e != undefined ) e.preventDefault();
-
 			// set route
 			if(!this.isDefault){
 				app.AppRouter.navigate( Route.route('proyecto.proyecto.tab', {proyecto: this.model.get('url_nickname'), tab: 'integrantes'}), {trigger: false, replace: true} );
@@ -568,8 +575,6 @@ app || (app = {});
 		},
 
 		onGetProduct: function (e) {
-
-			if( e != undefined ) e.preventDefault();
 
 			// Render product list view
 			this.projectProductListView.render();
@@ -585,8 +590,6 @@ app || (app = {});
 
 		onGetDiscussion: function (e) {
 
-			if( e != undefined ) e.preventDefault();
-
 			// Render discussion entity list view
 			this.userDiscussionListView.render();
 			this.userDiscussionListView.trigger('getdata');
@@ -599,13 +602,7 @@ app || (app = {});
 			this.parameters.tab = 'discusiones';
 		},
 
-		onGetProgram: function (e) {
-
-			if( e != undefined ) e.preventDefault();
-
-			// Render list program
-			this.projectProgramListView.render();
-			this.projectProgramListView.trigger('getdata');
+		onGetPrograms: function (e) {
 
 			// set route
 			if(!this.isDefault){
@@ -618,8 +615,6 @@ app || (app = {});
 
 		onGetDocument: function (e) {
 
-			if( e != undefined ) e.preventDefault();
-
 			// set route
 			if(!this.isDefault){
 				app.AppRouter.navigate( Route.route('proyecto.proyecto.tab', {proyecto: this.model.get('url_nickname'), tab: 'documentos'}), {trigger: false, replace: true} );
@@ -629,8 +624,6 @@ app || (app = {});
 		},
 
 		onGetSurvey: function (e) {
-
-			if( e != undefined ) e.preventDefault();
 
 			// Render list surveys
 			this.projectSurveyListView.render();

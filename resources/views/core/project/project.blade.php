@@ -1,4 +1,16 @@
 @extends('layout.core.layout')
+
+@if(isset($entity))
+	@section('title_site'){{{ trim($entity->nombre_usuario) }}}@stop
+	@section('meta_type'){{ 'article' }}@stop
+	@section('meta_url'){{ URL::route('proyecto.proyecto', ['proyecto' => $entity->nickname_usuario]) }}@stop
+	@section('meta_title'){{{ trim($entity->nombre_usuario) }}}@stop
+	@section('meta_description'){{{ trim($entity->biografia_usuario) }}}@stop
+	@section('meta_image'){{{ $entity->imagen_usuario ? $entity->imagen_usuario : Config::get('tuproyecto.image_project') }}}@stop
+@else
+	@section('meta_url'){{ Request::url() }}@stop
+@endif
+
 @section('content')
 	<section id="project-wrapper">
 
@@ -20,5 +32,9 @@
 
 	{{-- Templates edit forms --}}
 	@include('core.project.form.templates')
+	@include('public.surveytemplates')
+
+	{{-- Templates review programs --}}
+	@include('core.project.reviewprograms.review-113')
 @stop
 

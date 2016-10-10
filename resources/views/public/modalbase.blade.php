@@ -112,7 +112,7 @@
 			<div class="footer-modal">
 				<div class="row">
 					<div class="small-12 tablet-4 medium-3 tablet-centered columns">
-						{!! Form::submit('Crear', ['class' => 'button medium sky-blue expand btn-shadow radius']) !!}
+						{!! Form::submit(transtp('entities.submit'), ['class' => 'button medium sky-blue expand btn-shadow radius']) !!}
 					</div>
 				</div>
 			</div>

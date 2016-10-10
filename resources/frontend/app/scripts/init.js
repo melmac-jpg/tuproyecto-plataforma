@@ -80,6 +80,10 @@ var app = app || {};
 			        weekdaysMin : 'Do_Lu_Ma_Mi_Ju_Vi_Sá'.split('_')
 				});
 			}
+
+			// Chart global options
+			Chart.defaults.global.defaultFontFamily = '"San Francisco", "Helvetica Neue", Helvetica, Roboto, Arial, sans-serif';
+			Chart.defaults.global.defaultFontSize = 14;
 		},
 
 		/**
@@ -1306,7 +1310,8 @@ var app = app || {};
 
 
 	        	Globalize.locale( locale );
-	        	window.copCurrency = Globalize.currencyFormatter('COP', { minimumFractionDigits: 0, maximumFractionDigits: 10 });
+	        	window.copCurrency = Globalize.currencyFormatter('COP', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+	        	window.dolarCurrency = Globalize.currencyFormatter('USD', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
 
 	        	// var formatter = Globalize.formatCurrency(69900.60, "COP", { minimumFractionDigits: 0, maximumFractionDigits: 2 });
 	        	// console.log( 'formatter', formatter, Globalize.numberParser()(formatter) );

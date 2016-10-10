@@ -13,42 +13,43 @@ use App\Convocatoria, App\Estado;
 
 class RegistroFaseUsuarioController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
-    public function index(Request $request)
-    {
-    	if($request->ajax())
-    	{
-    		$programs = [];
-    		if($request->has('codigo_usuario'))
-    		{
+	/**
+	 * Display a listing of the resource.
+	 *
+	 * @return \Illuminate\Http\Response
+	 */
+	public function index(Request $request)
+	{
+		if($request->ajax())
+		{
+			$programs = [];
+			if($request->has('codigo_usuario'))
+			{
 				// Decrypt src-params
-	            list($codigo_usuario) = TuProyecto::decryptSrcParams($request->codigo_usuario);
-	            if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
-	                abort(403);
-	            }
+				list($codigo_usuario) = TuProyecto::decryptSrcParams($request->codigo_usuario);
+				if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
+					abort(403);
+				}
 
-	            $codigo_usuario = $request->codigo_usuario;
-	    		$query = Convocatoria::query();
-		        $query->join('core.encuesta', 'convocatoria.codigo_encuesta', '=', 'encuesta.codigo_encuesta');
-		        $query->join('core.fase', 'fase.codigo_convocatoria', '=', 'convocatoria.codigo_convocatoria');
+				$query = Convocatoria::query();
+				$query->join('core.encuesta', 'convocatoria.codigo_encuesta', '=', 'encuesta.codigo_encuesta');
+				$query->join('core.fase', 'fase.codigo_convocatoria', '=', 'convocatoria.codigo_convocatoria');
 				$query->join('core.registro_fase_usuario', function($join) use($codigo_usuario) {
 				    $join->on('fase.codigo_fase', '=', 'registro_fase_usuario.codigo_fase')
 				        ->where('registro_fase_usuario.codigo_usuario', '=', $codigo_usuario)
+				        ->where('registro_fase_usuario.visualizacion_usuario', '=', true)
 				        ->where('registro_fase_usuario.codigo_estado', '=', Estado::getState('active'));
 				});
-		        $query->where('fase.fase_registro', true);
-	    		$programs = $query->get();
-	    	}
+				$query->where('fase.fase_registro', true);
+				$programs = $query->get();
+			}
 
-	    	$calls = [];
-    		foreach ($programs as $program) {
+			$calls = [];
+			foreach ($programs as $program) {
 				$object = new \stdClass();
 				$object->id_convocatoria = $program->codigo_convocatoria;
 				$object->codigo_convocatoria = TuProyecto::encryptSrcParams([$program->codigo_convocatoria]);
+				$object->codigo_encuesta = TuProyecto::encryptSrcParams([$program->codigo_encuesta]);
 				$object->codigo_fase = TuProyecto::encryptSrcParams([$program->codigo_fase]);
 				$object->nombre_convocatoria = $program->nombre_convocatoria;
 				$object->nombre_fase = $program->nombre_fase;
@@ -57,76 +58,76 @@ class RegistroFaseUsuarioController extends Controller
 				$calls[] = $object;
 			}
 
-    		$response = new \stdClass();
+			$response = new \stdClass();
 			$response->items = $calls;
-            return response()->json($response);
-    	}
-    	abort(404);
-    }
+			return response()->json($response);
+		}
+		abort(404);
+	}
 
-    /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
-    public function create()
-    {
-        //
-    }
+	/**
+	 * Show the form for creating a new resource.
+	 *
+	 * @return \Illuminate\Http\Response
+	 */
+	public function create()
+	{
+		//
+	}
 
-    /**
-     * Store a newly created resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
-     */
-    public function store(Request $request)
-    {
-        //
-    }
+	/**
+	 * Store a newly created resource in storage.
+	 *
+	 * @param  \Illuminate\Http\Request  $request
+	 * @return \Illuminate\Http\Response
+	 */
+	public function store(Request $request)
+	{
+		//
+	}
 
-    /**
-     * Display the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function show($id)
-    {
-        //
-    }
+	/**
+	 * Display the specified resource.
+	 *
+	 * @param  int  $id
+	 * @return \Illuminate\Http\Response
+	 */
+	public function show($id)
+	{
+		//
+	}
 
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function edit($id)
-    {
-        //
-    }
+	/**
+	 * Show the form for editing the specified resource.
+	 *
+	 * @param  int  $id
+	 * @return \Illuminate\Http\Response
+	 */
+	public function edit($id)
+	{
+		//
+	}
 
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function update(Request $request, $id)
-    {
-        //
-    }
+	/**
+	 * Update the specified resource in storage.
+	 *
+	 * @param  \Illuminate\Http\Request  $request
+	 * @param  int  $id
+	 * @return \Illuminate\Http\Response
+	 */
+	public function update(Request $request, $id)
+	{
+		//
+	}
 
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function destroy($id)
-    {
-        //
-    }
+	/**
+	 * Remove the specified resource from storage.
+	 *
+	 * @param  int  $id
+	 * @return \Illuminate\Http\Response
+	 */
+	public function destroy($id)
+	{
+		//
+	}
 }

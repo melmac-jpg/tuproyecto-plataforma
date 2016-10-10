@@ -27,5 +27,6 @@ return [
 
 	'entities' => [
 		'create' => 'Registro de entidad',
+		'submit' => 'Crear'
 	]
 ];

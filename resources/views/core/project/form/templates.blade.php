@@ -256,41 +256,6 @@
 	<a href="#" title="Borrar" class="close remove-interest">&#215;</a>
 </script>
 
-<script type="text/template" id="member-item-project-tpl">
-	<div class="row valign-middle">
-		<div class="small-9 columns">
-			<ul class="inline-list-grid pending-user-card align-top no-bullet">
-				<li class="has-image">
-					<a href="<%= window.Misc.urlFull( Route.route('proyecto.proyecto', {'proyecto': nickname_usuario}) ) %>" class="post-avatar" title="<%- nombre_usuario %>">
-						<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="" class="rounded-img size45">
-					</a>
-				</li>
-				<li>
-					<ul class="no-bullet">
-						<li>
-							<a href="<%= window.Misc.urlFull( Route.route('proyecto.proyecto', {'proyecto': nickname_usuario }) ) %>" title="<%- nombre_usuario %>" class="name-user text-md">
-								<%- nombre_usuario %>
-							</a>
-						</li>
-						<li>
-							<span class="light-text text-sm">
-								<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
-									<span><%- nombre_ciudad %>, <%- nombre_pais %></span><span class="vertical-separator">&VerticalSeparator;</span>
-								<% } %>
-							</span>
-						</li>
-						<li>
-							<span class="text-xsm "><%- nombre_rol_usuario_grupo %></span>
-							<a href="#" title="Borrar" class="close remove-member">&#215;</a>
-						</li>
-					</ul>
-				</li>
-
-			</ul>
-		</div>
-	</div>
-</script>
-
 <script type="text/template" id="edit-project-sponsor-form-tpl">
 
 	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-project-sponsors') ) !!}
@@ -319,18 +284,6 @@
 		</div>
 	{!! Form::close() !!}
 
-</script>
-<script type="text/template" id="sponsor-item-project-tpl">
-
-	<% if (!_.isUndefined(url_patrocinador) && !_.isNull(url_patrocinador) && url_patrocinador.length) { %>
-		<a href="<%- url_patrocinador %>" title="<%- nombre_patrocinador %>" target="_blank">
-			<img src="<%- imagen_patrocinador %>" alt="<%- nombre_patrocinador %>">
-		</a>
-		<% }else{ %>
-		<img src="<%- imagen_patrocinador %>" alt="<%- nombre_patrocinador %>" title="<%- nombre_patrocinador %>">
-	<% } %>
-
-	<a href="#" title="Borrar" class="close close-editing remove-sponsor">&#215;</a>
 </script>
 
 <script type="text/template" id="edit-project-summary-form-tpl">
@@ -448,6 +401,60 @@
 	</div>
 </script>
 
+
+	{{-- --------------Templates for preview project data--------------- --}}
+
+{{-- member item project --}}
+<script type="text/template" id="member-item-project-tpl">
+	<div class="row valign-middle">
+		<div class="small-9 columns">
+			<ul class="inline-list-grid pending-user-card align-top no-bullet">
+				<li class="has-image">
+					<a href="<%= window.Misc.urlFull( Route.route('proyecto.proyecto', {'proyecto': nickname_usuario}) ) %>" class="post-avatar" title="<%- nombre_usuario %>">
+						<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="" class="rounded-img size45">
+					</a>
+				</li>
+				<li>
+					<ul class="no-bullet">
+						<li>
+							<a href="<%= window.Misc.urlFull( Route.route('proyecto.proyecto', {'proyecto': nickname_usuario }) ) %>" title="<%- nombre_usuario %>" class="name-user text-md">
+								<%- nombre_usuario %>
+							</a>
+						</li>
+						<li>
+							<span class="light-text text-sm">
+								<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
+									<span><%- nombre_ciudad %>, <%- nombre_pais %></span><span class="vertical-separator">&VerticalSeparator;</span>
+								<% } %>
+							</span>
+						</li>
+						<li>
+							<span class="text-xsm "><%- nombre_rol_usuario_grupo %></span>
+							<a href="#" title="Borrar" class="close remove-member">&#215;</a>
+						</li>
+					</ul>
+				</li>
+
+			</ul>
+		</div>
+	</div>
+</script>
+
+{{-- sponsor item project --}}
+<script type="text/template" id="sponsor-item-project-tpl">
+
+	<% if (!_.isUndefined(url_patrocinador) && !_.isNull(url_patrocinador) && url_patrocinador.length) { %>
+		<a href="<%- url_patrocinador %>" title="<%- nombre_patrocinador %>" target="_blank">
+			<img src="<%- imagen_patrocinador %>" alt="<%- nombre_patrocinador %>">
+		</a>
+		<% }else{ %>
+		<img src="<%- imagen_patrocinador %>" alt="<%- nombre_patrocinador %>" title="<%- nombre_patrocinador %>">
+	<% } %>
+
+	<a href="#" title="Borrar" class="close close-editing remove-sponsor">&#215;</a>
+</script>
+
+{{-- document item --}}
 <script type="text/template" id="documents-item-project-tpl">
 	<ul class="attached-list-theme">
 		<li>
@@ -460,133 +467,132 @@
 	</ul>
 </script>
 
+{{-- Image main Project template --}}
+<script type="text/template" id="main-image-project-tpl">
+	<img src="<%- imagen_usuario %>" alt="<%- nombre_usuario %>" title="<%- nombre_usuario %>" class="item-thumb" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';">
+	<% if(owner){ %>
+		<button id="change-image-project" class="edit-photo change-photo small">
+			<div class="edit-photo-content">
+				<i class="mdi mdi-camera mdi-24 vcenter"></i>
+				<span>Añadir una Imagen</span>
+				<span class="editing-photo-message">Cambiar Imagen</span>
+			</div>
+		</button>
+	<% } %>
+</script>
 
-	{{-- Image main Project template --}}
-	<script type="text/template" id="main-image-project-tpl">
-		<img src="<%- imagen_usuario %>" alt="<%- nombre_usuario %>" title="<%- nombre_usuario %>" class="item-thumb" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';">
+{{-- Info Basic Project template --}}
+<script type="text/template" id="info-basic-project-tpl">
+	<h3 class="title-detail-product-main lighter-header clean-header dark-text edit-field" data-dropdown="drop-edit-form-alt" aria-controls="drop-edit-form-alt" data-options="align:right" aria-expanded="false" data-edit-template="name-project">
+		<span class="field-text"><%- nombre_usuario %></span>
+		<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
+	</h3>
+</script>
+
+{{-- Info summary project template --}}
+<script type="text/template" id="info-summary-project-tpl">
+	<div class="content-summary-project field-for-edit edit-field clearfix" data-edit-template="summary">
+		<ul class="field-and-button-edit align-top no-bullet">
+			<li>
+				<p class="text-summary-project block-text-medium project-top-info-item prepared-to-edit"><%- biografia_usuario %><%= !biografia_usuario.length && owner ? '<span class="edit-no-result text-dmd">Ingresa un resumen</span>' : '' %></p>
+			</li>
+			<li class="has-image">
+				<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
+			</li>
+		</ul>
+	</div>
+	<div class="field-editing">
+		{{-- Render template edit form--}}
+	</div>
+</script>
+
+{{-- Info Location Project template --}}
+<script type="text/template" id="info-location-project-tpl">
+	<div class="edit-field" data-dropdown="drop-edit-form-alt" aria-controls="drop-edit-form-alt" data-options="align:right" aria-expanded="false" data-edit-template="location-project">
+		<span class="gray-light-text text-lg field-text">
+			<% if(!_.isUndefined(nombre_ciudad) && !_.isNull(nombre_ciudad)) { %>
+				<i class="mdi mdi-map-marker-radius mdi-21 vcenter"></i>
+				<span class="bold-text dark-text"><%- nombre_ciudad %></span>, <%- nombre_pais %>
+			<% }else { %>
+				<span class="edit-no-result text-dmd">Ciudad, País</span>
+			<% } %>
+		</span>
+		<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
+	</div>
+</script>
+
+{{-- Info industry project template --}}
+<script type="text/template" id="info-industry-project-tpl">
+	<div class="edit-field" data-dropdown="drop-edit-form-alt" aria-controls="drop-edit-form-alt" data-options="align:right" aria-expanded="false" data-edit-template="industry-project">
+		@if(App\RegistroSesion::getInstitution() == App\Institucion::getInstitution('terpel'))
+			<span class="project-top-info-item text-md field-text"><%- cargo_entidad %><%= (_.isUndefined(cargo_entidad) || _.isNull(cargo_entidad)) && owner ? '<span class="edit-no-result project-top-info-item text-dmd">Institución</span>' : '' %></span>
+		@else
+			<span class="project-top-info-item text-md field-text"><%- nombre_categoria_proyecto %><%= (_.isUndefined(nombre_categoria_proyecto) || _.isNull(nombre_categoria_proyecto)) && owner ? '<span class="edit-no-result project-top-info-item text-dmd">Categoria...</span>' : '' %></span>
+		@endif
+		<button class="edit-field-button vtop"><i class="mdi mdi-pencil"></i></button>
+	</div>
+</script>
+
+{{-- Info Tags Project template--}}
+<script type="text/template" id="info-tag-project-tpl">
+	<div class="edit-field" data-edit-template="tags">
+		<% if(tags.length) { %>
+			<ul class="tags-icon-list field-text project-top-info-item">
+				<% _.each(tags.split(','), function (tag) { %>
+					<li><span class="tag-item"><%- tag %></span></li>
+				<% }) %>
+			</ul>
+		<% }else if(owner) { %>
+			<span class="edit-no-result project-top-info-item text-dmd">Agrega tus tags</span>
+		<% } %>
+		<button class="edit-field-button vtop"><i class="mdi mdi-pencil"></i></button>
+	</div>
+	<div class="field-editing content-form-editing">
+		{{-- Render template edit form --}}
+	</div>
+</script>
+
+{{-- Info Video Project template--}}
+<script type="text/template" id="info-video-project-tpl">
+	<div class="video-content-preview wrapper-video-edit flex-video widescreen vimeo">
+		<i class="icon icon-cam-video icon-placeholder"></i>
+		<iframe id="video-project-preview" class="preview-video" src="<%- window.Misc.convertVideoEmbed(video_entidad,'embed') %>" scrolling="no" frameborder="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen></iframe>
+
 		<% if(owner){ %>
-			<button id="change-image-project" class="edit-photo change-photo small">
-				<div class="edit-photo-content">
-					<i class="mdi mdi-camera mdi-24 vcenter"></i>
-					<span>Añadir una Imagen</span>
-					<span class="editing-photo-message">Cambiar Imagen</span>
+			<button class="edit-video change-video small edit-field" data-dropdown="drop-edit-form-lg" aria-controls="drop-edit-form-lg" aria-expanded="false" data-options="align:right;" data-edit-template="video-project">
+				<div class="edit-video-content">
+					<i class="icon icon-cam-video icon-24 vcenter"></i>
+					<span>Añadir un vídeo</span>
+					<span class="editing-video-message">Cambiar vídeo</span>
 				</div>
 			</button>
 		<% } %>
-	</script>
+	</div>
+</script>
 
-	{{-- Info Basic Project template --}}
-	<script type="text/template" id="info-basic-project-tpl">
-		<h3 class="title-detail-product-main lighter-header clean-header dark-text edit-field" data-dropdown="drop-edit-form-alt" aria-controls="drop-edit-form-alt" data-options="align:right" aria-expanded="false" data-edit-template="name-project">
-			<span class="field-text"><%- nombre_usuario %></span>
-			<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
-		</h3>
-	</script>
+{{-- Info Socials Project template--}}
+<script type="text/template" id="info-socials-project-tpl">
+	<ul class="socials-project-share social-box-icons">
+		<li>
+			<a href="<%- twitter_usuario %>" title="Twitter" class="<%- twitter_usuario ? 'twitter' : 'disabled' %>" target="_blank"><i class="mdi mdi-twitter mdi-24 <%- twitter_usuario ? 'twitter' : '' %>"></i></a>
+		</li>
+		<li>
+			<a href="<%- facebook_usuario %>" title="Facebook" class="<%- facebook_usuario ? 'facebook' : 'disabled' %>" target="_blank"><i class="mdi mdi-facebook mdi-24 <%- facebook_usuario ? 'facebook' : '' %>"></i></a>
+		</li>
+		<li>
+			<a href="<%- linkedin_usuario %>" title="Linkedin" class="<%- linkedin_usuario ? 'linkedin' : 'disabled' %>" target="_blank"><i class="mdi mdi-linkedin mdi-24 <%- linkedin_usuario ? 'linkedin' : '' %>" ></i></a>
+		</li>
+	</ul>
+	<button class="edit-field-button edit-field vbottom" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:right" aria-expanded="false" data-edit-template="socials"><i class="mdi mdi-pencil"></i></button>
+</script>
 
-	{{-- Info summary project template --}}
-	<script type="text/template" id="info-summary-project-tpl">
-		<div class="content-summary-project field-for-edit edit-field clearfix" data-edit-template="summary">
-			<ul class="field-and-button-edit align-top no-bullet">
-				<li>
-					<p class="text-summary-project block-text-medium project-top-info-item prepared-to-edit"><%- biografia_usuario %><%= !biografia_usuario.length && owner ? '<span class="edit-no-result text-dmd">Ingresa un resumen</span>' : '' %></p>
-				</li>
-				<li class="has-image">
-					<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
-				</li>
-			</ul>
-		</div>
-		<div class="field-editing">
-			{{-- Render template edit form--}}
-		</div>
-	</script>
-
-	{{-- Info Location Project template --}}
-	<script type="text/template" id="info-location-project-tpl">
-		<div class="edit-field" data-dropdown="drop-edit-form-alt" aria-controls="drop-edit-form-alt" data-options="align:right" aria-expanded="false" data-edit-template="location-project">
-			<span class="gray-light-text text-lg field-text">
-				<% if(!_.isUndefined(nombre_ciudad) && !_.isNull(nombre_ciudad)) { %>
-					<i class="mdi mdi-map-marker-radius mdi-21 vcenter"></i>
-					<span class="bold-text dark-text"><%- nombre_ciudad %></span>, <%- nombre_pais %>
-				<% }else { %>
-					<span class="edit-no-result text-dmd">Ciudad, País</span>
-				<% } %>
-			</span>
-			<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
-		</div>
-	</script>
-
-	{{-- Info industry project template --}}
-	<script type="text/template" id="info-industry-project-tpl">
-		<div class="edit-field" data-dropdown="drop-edit-form-alt" aria-controls="drop-edit-form-alt" data-options="align:right" aria-expanded="false" data-edit-template="industry-project">
-			@if(App\RegistroSesion::getInstitution() == App\Institucion::getInstitution('terpel'))
-				<span class="project-top-info-item text-md field-text"><%- cargo_entidad %><%= (_.isUndefined(cargo_entidad) || _.isNull(cargo_entidad)) && owner ? '<span class="edit-no-result project-top-info-item text-dmd">Institución</span>' : '' %></span>
-			@else
-				<span class="project-top-info-item text-md field-text"><%- nombre_categoria_proyecto %><%= (_.isUndefined(nombre_categoria_proyecto) || _.isNull(nombre_categoria_proyecto)) && owner ? '<span class="edit-no-result project-top-info-item text-dmd">Categoria...</span>' : '' %></span>
-			@endif
-			<button class="edit-field-button vtop"><i class="mdi mdi-pencil"></i></button>
-		</div>
-	</script>
-
-	{{-- Info Tags Project template--}}
-	<script type="text/template" id="info-tag-project-tpl">
-		<div class="edit-field" data-edit-template="tags">
-			<% if(tags.length) { %>
-				<ul class="tags-icon-list field-text project-top-info-item">
-					<% _.each(tags.split(','), function (tag) { %>
-						<li><span class="tag-item"><%- tag %></span></li>
-					<% }) %>
-				</ul>
-			<% }else if(owner) { %>
-				<span class="edit-no-result project-top-info-item text-dmd">Agrega tus tags</span>
-			<% } %>
-			<button class="edit-field-button vtop"><i class="mdi mdi-pencil"></i></button>
-		</div>
-		<div class="field-editing content-form-editing">
-			{{-- Render template edit form --}}
-		</div>
-	</script>
-
-	{{-- Info Video Project template--}}
-	<script type="text/template" id="info-video-project-tpl">
-		<div class="video-content-preview wrapper-video-edit flex-video widescreen vimeo">
-			<i class="icon icon-cam-video icon-placeholder"></i>
-			<iframe id="video-project-preview" class="preview-video" src="<%- window.Misc.convertVideoEmbed(video_entidad,'embed') %>" scrolling="no" frameborder="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen></iframe>
-
-			<% if(owner){ %>
-				<button class="edit-video change-video small edit-field" data-dropdown="drop-edit-form-lg" aria-controls="drop-edit-form-lg" aria-expanded="false" data-options="align:right;" data-edit-template="video-project">
-					<div class="edit-video-content">
-						<i class="icon icon-cam-video icon-24 vcenter"></i>
-						<span>Añadir un vídeo</span>
-						<span class="editing-video-message">Cambiar vídeo</span>
-					</div>
-				</button>
-			<% } %>
-		</div>
-	</script>
-
-	{{-- Info Socials Project template--}}
-	<script type="text/template" id="info-socials-project-tpl">
-		<ul class="socials-project-share social-box-icons">
-			<li>
-				<a href="<%- twitter_usuario %>" title="Twitter" class="<%- twitter_usuario ? 'twitter' : 'disabled' %>" target="_blank"><i class="mdi mdi-twitter mdi-24 <%- twitter_usuario ? 'twitter' : '' %>"></i></a>
-			</li>
-			<li>
-				<a href="<%- facebook_usuario %>" title="Facebook" class="<%- facebook_usuario ? 'facebook' : 'disabled' %>" target="_blank"><i class="mdi mdi-facebook mdi-24 <%- facebook_usuario ? 'facebook' : '' %>"></i></a>
-			</li>
-			<li>
-				<a href="<%- linkedin_usuario %>" title="Linkedin" class="<%- linkedin_usuario ? 'linkedin' : 'disabled' %>" target="_blank"><i class="mdi mdi-linkedin mdi-24 <%- linkedin_usuario ? 'linkedin' : '' %>" ></i></a>
-			</li>
-		</ul>
-		<button class="edit-field-button edit-field vbottom" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:right" aria-expanded="false" data-edit-template="socials"><i class="mdi mdi-pencil"></i></button>
-	</script>
-
-	<script type="text/template" id="info-description-project-tpl">
-		<div class="content-description-project field-for-edit edit-field clearfix" data-edit-template="description">
-			<div class="prepared-to-edit text-md"><%= window.Misc.stripTags(descripcion_entidad) ? descripcion_entidad : '' %><%= !window.Misc.stripTags(descripcion_entidad) && owner ? '<span class="edit-no-result text-dmd">Agrega una descripción...</span>' : '' %></div>
-		</div>
-		<div class="field-editing">
-			{{-- Render template edit form--}}
-		</div>
-	</script>
+<script type="text/template" id="info-description-project-tpl">
+	<div class="content-description-project field-for-edit edit-field clearfix" data-edit-template="description">
+		<div class="prepared-to-edit text-md"><%= window.Misc.stripTags(descripcion_entidad) ? descripcion_entidad : '' %><%= !window.Misc.stripTags(descripcion_entidad) && owner ? '<span class="edit-no-result text-dmd">Agrega una descripción...</span>' : '' %></div>
+	</div>
+	<div class="field-editing">
+		{{-- Render template edit form--}}
+	</div>
+</script>
 
 

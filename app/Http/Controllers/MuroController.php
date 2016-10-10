@@ -11,8 +11,6 @@ use TuProyecto, MetaData, SendEmail;
 
 use App\Muro, App\Estado, App\Modulo, App\MuroInstitucion, App\RegistroSesion;
 
-use App\RespuestaEncuesta;
-
 class MuroController extends Controller {
 
     /**
@@ -30,9 +28,6 @@ class MuroController extends Controller {
 	 */
 	public function index()
 	{
-        $data = RespuestaEncuesta::getUserResponseSurvey(82033, 52);
-        dd($data);
-
 		if (Request::ajax()) {
 			return Response::json(Muro::search());
 		}
