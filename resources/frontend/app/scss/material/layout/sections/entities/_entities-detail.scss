@@ -250,7 +250,7 @@
 						}
 					}
 
-					&.hover, &.active {
+					&:hover, &.active {
 						color: #{$secondary-color};
 						* {
 							color: #{$secondary-color};
