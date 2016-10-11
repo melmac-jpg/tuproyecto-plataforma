@@ -16,7 +16,7 @@ app || (app = {});
         },
         idAttribute: 'codigo_evaluacion_item',
         defaults: {
-           // 
+           'evaluation': false
         }
     });
 

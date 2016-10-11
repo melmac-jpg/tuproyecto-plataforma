@@ -327,17 +327,17 @@
 													<div class="item-wrap-list radius">
 														<ul class="inline-list-grid align-center">
 															<li class="has-image">
-																<a href="<%= window.Misc.urlFull( 'url_profile' ) %>" class="item-thumb" title="<%- window.Misc.strToNickname(nickname_founder) %>">
+																<a href="<%- window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_founder}) ) %>" class="item-thumb" title="<%- window.Misc.strToNickname(nickname_founder) %>">
 																	<img src="<%- imagen_founder ? imagen_founder : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_founder) %>" class="rounded-img size45">
 																</a>
 															</li>
 															<li>
 																<ul class="no-bullet">
 																	<li>
-																		<h6 class="carduser-namename-user bold-header dark-text clean-header is-hovered"><a href="<%= window.Misc.urlFull( 'url_profile' ) %>" title="<%- 'nombre_founder' %>" class="is-hovered"><%- nombre_founder %></a></h6>
+																		<h6 class="carduser-namename-user bold-header dark-text clean-header is-hovered"><a href="<%- window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_founder}) ) %>" title="<%-nombre_founder %>" class="is-hovered"><%- nombre_founder %></a></h6>
 																	</li>
-																	<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
-																		<li><span class="gray-dark-text text-sm linear-span"><%- nombre_ciudad %>, <%- nombre_pais %></span></li>
+																	<% if( !_.isUndefined(ciudad_founder) &&  !_.isNull(ciudad_founder)) { %>
+																		<li><span class="gray-dark-text text-sm linear-span"><%- ciudad_founder %>, <%- pais_founder %></span></li>
 																	<% } %>
 																</ul>
 															</li>
@@ -361,13 +361,24 @@
 							</div>
 
 							<div class="card-action project-action-detail">
-								<ul class="inline-list-grid">
+								<ul class="inline-list-grid align-center">
+									<!-- Card settings is only seen by the owner or creator -->
+									<% if(this.model.get('owner') || this.model.get('creator')) { %>
+										<li>
+											<span class="icon-circle-active card-title activator">
+												<i class="mdi mdi-settings"></i>
+											</span>
+										</li>
+									<% } %>
 									<li>
-										<span class="icon-circle-active card-title activator">
-											<i class="mdi mdi-settings"></i>
-										</span>
+										<div class="container-selection-text">
+											<i class="activator-selection mdi mdi-link mdi-24 gray-dark-text vcenter tip-top radius" data-tooltip aria-haspopup="true" title="Haz click para copiar vínculo del proyecto"></i>
+											<span class="selection-text text-sm gray-light-text">
+												<%- window.Misc.urlFull( Route.route('proyecto.proyecto', {'proyecto': nickname_usuario}) ) %>
+											</span>
+										</div>
 									</li>
-									<li>
+									<li class="no-wrap">
 										<div id="project-socials-container" class="text-right" >
 											{{-- Render Socials Group --}}
 										</div>
@@ -375,33 +386,35 @@
 								</ul>
 							</div>
 
-							<div class="card-reveal">
-								<span class="card-title"><i class="mdi mdi-window-close right"></i></span>
-								<ul class="project-list-info">
-									<li>
-										<label class="label single bold-text dark-text">Descripción breve</label>
-										<div id="project-share-container" class="<%- owner ? 'editable' : '' %>">
-											<ul class="no-bullet">
-												<% if(owner){ %>
-													<li class="clearfix">
-														<ul id="buttons-project-privacy-action" class="left no-bullet states-product-privacy">
-															{{-- Render buttoms follows --}}
-														</ul>
-													</li>
-												<% } %>
-												<% if(creator){ %>
-							 						<li>
-														<a href="#" title="Eliminar" class="text-md gray-dark-text bold-text on-remove-project">
-							 								<i class="mdi mdi-delete-forever mdi-24 gray-light vcenter"></i>
-															Eliminar
-														</a>
-													</li>
-												<% } %>
-											</ul>
-										</div>
-									</li>
-								</ul>
-							</div>
+							<!-- Card settings is only seen by the owner or creator -->
+							<% if(this.model.get('owner') || this.model.get('creator')) { %>
+								<div class="card-reveal">
+									<span class="card-title"><i class="mdi mdi-window-close right"></i></span>
+									<ul class="project-list-info">
+										<li>
+											<label class="label single bold-text dark-text">Ajustes</label>
+											<div id="project-share-container" class="project-top-info-item <%- owner ? 'editable' : '' %>">
+												<ul class="project-share-items no-bullet">
+													<% if(owner){ %>
+														<li class="clearfix">
+															<ul id="buttons-project-privacy-action" class="left no-bullet states-product-privacy">
+																{{-- Render buttoms follows --}}
+															</ul>
+														</li>
+													<% } %>
+													<% if(creator){ %>
+								 						<li>
+															<a href="#" title="Eliminar" class="text-sm gray-dark-text normal-text on-remove-project">
+								 								<i class="mdi mdi-delete-forever mdi-21 gray-base-text vcenter"></i>Eliminar emprendimiento
+															</a>
+														</li>
+													<% } %>
+												</ul>
+											</div>
+										</li>
+									</ul>
+								</div>
+							<% } %>
 						</div>
 					</div>
 				</div>
@@ -454,11 +467,9 @@
 								<div class="row">
 									<div class="tablet-3 columns">
 										<aside class="data-aside-left">
-											<div class="">
-												<div class="<%- owner ? 'editable' : '' %>">
-													<div id="project-video-container" class="editable-item clearfix ">
-														{{-- Render info video --}}
-													</div>
+											<div class="<%- owner ? 'editable' : '' %>">
+												<div id="project-video-container" class="editable-item clearfix ">
+													{{-- Render info video --}}
 												</div>
 											</div>
 										</aside>

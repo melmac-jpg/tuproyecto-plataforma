@@ -11,24 +11,44 @@
 				<span class="title-side-nav text-sm">Filtrar el contenido</span>
 			</a>
 			<div class="content-filters-sidemenu scroll-general-v">
-				{!! Form::open(array('url' => null, 'method' => 'POST', 'id' => 'form-filters-marketplace'))  !!}
+				{!! Form::open(array('url' => null, 'method' => 'POST', 'id' => 'form-filters-evaluation'))  !!}
 					<ul class="side-nav-slide">
-						{{-- <li class="divider"></li> --}}
+						 <li class="divider"></li> 
+						<li><span class="title-side-nav text-sm">Filtrar por Estado</span></li>
 						<li>
-							<select name="" class="" placeholder="Estado">
-								<option value="" selected disabled>estado</option>
-							</select>
+							<input type="radio" name="state" id="state-all" value="" class="check-filter with-gap" <%- state == '' ? 'checked' : '' %> >
+							<label for="state-all">Todos</label>
 						</li>
 						<li>
-							<select name="" class="" placeholder="Sector">
-								<option value="" selected disabled>estado</option>
-							</select>
+							<input type="radio" name="state" id="state-evaluated" value="15" class="check-filter with-gap" <%- state == 'true' ? 'checked' : '' %> >
+							<label for="state-evaluated">Evaluado</label>
 						</li>
 						<li>
-							<select name="" class="" placeholder="Programa">
-								<option value="" selected disabled>estado</option>
-							</select>
+							<input type="radio" name="state" id="state-pending" value="8" class="check-filter with-gap" <%- state == 'true' ? 'checked' : '' %> >
+							<label for="state-pending">Pendiente</label>
 						</li>
+						<li>
+							<div class="small-12 columns input-field">
+								<select name="industry" id="industry" class="browser-default choice-select-deselect change-choice" required data-placeholder="Selecciona industria" placeholder="Selecciona industria">
+									<option></option>
+									@foreach( App\CategoriaProyecto::getCategoriesList() as $value)
+										<option value="{{ $value->key }}" <%- dataFilter.industry == '{{ $value->key }}' ? 'selected': ''%>>{{ $value->value}}</option>
+									@endforeach
+								</select>
+								<label>Industria:</label>
+							</div>
+						</li>
+						<li>
+							<div class="small-12 columns input-field">
+								<select name="program" id="program" class="browser-default choice-select-deselect change-choice" required data-placeholder="Selecciona una convocatoria" placeholder="Selecciona una convocatoria">
+									<option></option>
+									@foreach( App\Convocatoria::getProgramList() as $value)
+										<option value="{{ $value->key }}" <%- dataFilter.program == '{{ $value->key }}' ? 'selected': ''%>>{{ $value->value}}</option>
+									@endforeach
+								</select>
+								<label>Convocatoria:</label>
+							</div>
+						</li>		
 					</ul>
 				{!! Form::close() !!}
 			</div>
@@ -140,12 +160,6 @@
 												<% } %>
 											</span>
 										</li>
-										<br>	
-										<li>	
-											<a href="#" title="" id="agendar-entrevista" class="button small sky-blue expand btn-shadow radius" area-title="Agendar entrevista">
-												Agendar entrevista
-											</a>
-										</li>	
 									</ul	
 								</li>
 								<li class="clearfix">
@@ -185,27 +199,24 @@
 					</div>
 					<div class="small-9 columns">
 						<div class="panel-content">
-							<h5>Formato de evaluación</h5>
+							<h5 class="dark-text bold-header">Formato de evaluación</h5>
+							<hr>
 							<div class="row">
 								<div class="small-12 columns">
-									<table role="grid" class="bordered table-content align-center" >
-										<thead>
-											<tr>
-												<th width="35%">Item</th>
-												<th width="35%">Descripción</th>
-												<th width="30%" class="text-left">Calificacion</th>
-											</tr>
-										</thead>
-										<tbody id="container-item-evaluation">
-											<!-- Render view id:item-evaluation-tpl -->
-										</tbody>
-									</table>
+									<ul id='container-item-evaluation' class="no-bullet">
+										<!-- Render view id:item-evaluation-tpl -->
+									</ul>
 								</div>
 							</div>
-							<div class="textarea-post-discussion clearfix">
-								<textarea placeholder="Comenta aquí" required="required" name="comentario_resultado_evaluacion" id="comentario_resultado_evaluacion" cols="50" rows="2" pattern="max_char_textarea" class="materialize-textarea validate"></textarea>
-								<label for="comentario_resultado_evaluacion" data-error="El campo esta vació o tiene muy pocos caracteres"></label>
-								<button class="right button tiny sky-blue radius btn-shadow btn-lowerc" type="submit">Calificar</button>
+							<div class="clearfix">
+								<h6 class="dark-text bold-header">Comentarios</h6>
+								<% if(!evaluation) { %>
+									<textarea placeholder="Comenta aquí" required="required" name="comentario_resultado_evaluacion" id="comentario_resultado_evaluacion" cols="50" rows="2" pattern="max_char_textarea" class="materialize-textarea validate"></textarea>
+									<label for="comentario_resultado_evaluacion" data-error="El campo esta vació o tiene muy pocos caracteres"></label>
+									<button class="right button tiny sky-blue radius btn-shadow btn-lowerc" type="submit">Calificar</button>
+								<% }else{ %>
+									<%- comentario_evaluacion %>
+								<% } %>	
 							</div>
 						</div>
 					</div>
@@ -216,43 +227,61 @@
 
 	{{-- Item Evaluation View --}}
 	<script type="text/template" id="evaluation-item-tpl">
-		<td class="">
-			<%- nombre_item %>
-		</td>
-		<td class="">
-			<div id="info-answer-question">
-				{{-- Render info open-question --}}
-			</div>
-		</td>
-		<td class="">
-			<% if( codigo_tipo_evaluacion_item == window._tp.typeItemEvaluation[('select')]) {  %>
-				<select name="codigo_evaluacion_item_<%-codigo_item_evaluacion %>" id="codigo_evaluacion_item_<%- codigo_item_evaluacion %>" data-placeholder="Selecciona una opcion" placeholder="Selecciona una opcion" required class="choice-select browser-default" >
-					<option value=""></option>
-					<% _.each(options, function (option) { %>
-						<option value="<%- option.codigo_opc_eval_pregunta %>" id="codigo_evaluacion_item_<%- option.codigo_opc_eval_pregunta %>" id="codigo_evaluacion_item_<%- option.codigo_opc_eval_pregunta %>" >
-							<%- option.nombre_opc_eval_pregunta %>
-						</option>
-					<% }) %>
-				</select>
-			<% }else if( codigo_tipo_evaluacion_item == window._tp.typeItemEvaluation[('stars')]) {  %>
-				<div class="right stars-rating stars-30">
-					<input type="radio" name="codigo_evaluacion_item_<%-codigo_item_evaluacion %>" id="codigo_evaluacion_item_<%-codigo_item_evaluacion %>_1" value="1" required="required" >
-					<label for="codigo_evaluacion_item_<%-codigo_item_evaluacion %>_1" class="label-terms"><i class="mdi mdi-star sky-blue"></i></label>
-
-					<input type="radio" name="codigo_evaluacion_item_<%-codigo_item_evaluacion %>" id="codigo_evaluacion_item_<%-codigo_item_evaluacion %>_2" value="2" required="required">
-					<label for="codigo_evaluacion_item_<%-codigo_item_evaluacion %>_2" class="label-terms"><i class="mdi mdi-star sky-blue"></i></label>
-
-					<input type="radio" name="codigo_evaluacion_item_<%-codigo_item_evaluacion %>" id="codigo_evaluacion_item_<%-codigo_item_evaluacion %>_3" value="3" required="required">
-					<label for="codigo_evaluacion_item_<%-codigo_item_evaluacion %>_3" class="label-terms"><i class="mdi mdi-star sky-blue"></i></label>
-
-					<input type="radio" name="codigo_evaluacion_item_<%-codigo_item_evaluacion %>" id="codigo_evaluacion_item_<%-codigo_item_evaluacion %>_4" value="4" required="required">
-					<label for="codigo_evaluacion_item_<%-codigo_item_evaluacion %>_4" class="label-terms"><i class="mdi mdi-star sky-blue"></i></label>
-
-					<input type="radio" name="codigo_evaluacion_item_<%-codigo_item_evaluacion %>" id="codigo_evaluacion_item_<%-codigo_item_evaluacion %>_5" value="5" required="required">
-					<label for="codigo_evaluacion_item_<%-codigo_item_evaluacion %>_5" class="label-terms"><i class="mdi mdi-star sky-blue"></i></label>
+		<div class="item-wrap-list">
+			<div class="row collapse col-equal-height">
+				<div class="mobile-12 tablet-4 medium-9 columns">
+					<% if(!_.isNull(pregunta_padre) && !_.isUndefined(pregunta_padre)) { %>
+						<h5 class="dark-text bold-header"><%- pregunta_padre %></h5>
+					<% }%>
+					<h6 class="dark-text bold-header"><%- nombre_item %></h6>
 				</div>
-			<% } %>	
-		</td>			
+				<br></br>
+				<div class="mobile-12 tablet-4 medium-9 columns">
+					<div id="info-answer-question">
+						{{-- Render info open-question --}}
+					</div>
+				</div>
+				<br></br>
+				<div class="mobile-12 tablet-4 medium-3 columns">
+					<div id="info-calification-evaluation">
+						<% if( codigo_tipo_evaluacion_item == window._tp.typeItemEvaluation[('select')]) {  %>
+							<% if(!_.isNull(calification) && !_.isUndefined(calification) && calification != '' ) { %>
+								<% _.chain(options).filter(function(option) { return calification == option.codigo_opc_eval_pregunta; }).each(function (option) { %>
+										<li><span class="text-md"><%- option.nombre_opc_eval_pregunta %></span></li>
+								<% }) %>
+							<% }else {%>	
+								<select name="codigo_evaluacion_item_<%-codigo_item_evaluacion %>" id="codigo_evaluacion_item_<%- codigo_item_evaluacion %>" data-placeholder="Selecciona una opcion" placeholder="Selecciona una opcion"  class="choice-select browser-default" required>
+									<option value=""></option>
+									<% _.each(options, function (option) { %>
+										<option value="<%- option.codigo_opc_eval_pregunta %>" id="codigo_evaluacion_item_<%- option.codigo_opc_eval_pregunta %>" id="codigo_evaluacion_item_<%- option.codigo_opc_eval_pregunta %>" >
+											<%- option.nombre_opc_eval_pregunta %>
+										</option>
+									<% }) %>
+							<% }%>			
+							</select>
+						<% }else if( codigo_tipo_evaluacion_item == window._tp.typeItemEvaluation[('stars')]) {  %>
+							<div class="right stars-rating stars-30">
+								<input type="radio" name="codigo_evaluacion_item_<%-codigo_item_evaluacion %>" id="codigo_evaluacion_item_<%-codigo_item_evaluacion %>_1" value="1"  required="required">
+								<label for="codigo_evaluacion_item_<%-codigo_item_evaluacion %>_1" class="label-terms"><i class="mdi mdi-star sky-blue"></i></label>
+
+								<input type="radio" name="codigo_evaluacion_item_<%-codigo_item_evaluacion %>" id="codigo_evaluacion_item_<%-codigo_item_evaluacion %>_2" value="2"  required="required">
+								<label for="codigo_evaluacion_item_<%-codigo_item_evaluacion %>_2" class="label-terms"><i class="mdi mdi-star sky-blue"></i></label>
+
+								<input type="radio" name="codigo_evaluacion_item_<%-codigo_item_evaluacion %>" id="codigo_evaluacion_item_<%-codigo_item_evaluacion %>_3" value="3" required="required">
+								<label for="codigo_evaluacion_item_<%-codigo_item_evaluacion %>_3" class="label-terms"><i class="mdi mdi-star sky-blue"></i></label>
+
+								<input type="radio" name="codigo_evaluacion_item_<%-codigo_item_evaluacion %>" id="codigo_evaluacion_item_<%-codigo_item_evaluacion %>_4" value="4" required="required">
+								<label for="codigo_evaluacion_item_<%-codigo_item_evaluacion %>_4" class="label-terms"><i class="mdi mdi-star sky-blue"></i></label>
+
+								<input type="radio" name="codigo_evaluacion_item_<%-codigo_item_evaluacion %>" id="codigo_evaluacion_item_<%-codigo_item_evaluacion %>_5" value="5" required="required">
+								<label for="codigo_evaluacion_item_<%-codigo_item_evaluacion %>_5" class="label-terms"><i class="mdi mdi-star sky-blue"></i></label>
+							</div>
+						<% } %>	
+					</div>	
+				</div>
+			</div>
+		</div>
+		<hr>
 	</script>
 
 	{{-- open question survey --}}
@@ -285,10 +314,10 @@
 	<script type="text/template" id="evaluation-multiple-answer-tpl">
 		<div class="row">
 			<div class="small-12 columns">
-				<ul class="disc">
+				<ul>
 					<% _.each(opciones, function (option) { %>
 						<li>
-							<label><%- option.texto_opcion_encuesta %></label>
+							<span class="text-md"><%- option.texto_opcion_encuesta %></span>
 						</li>
 					<% }) %>
 				</ul>

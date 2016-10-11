@@ -54,6 +54,68 @@ ul {
 	z-index: 1006;
 }
 
+// Styles for selection text
+.container-selection-text {
+	position: relative;
+	display: inline-block;
+	vertical-align: middle;
+	line-height: rem-calc(20);
+	padding: rem-calc(2 6);
+	padding-left: rem-calc(38);
+	width: 100%;
+	height: auto;
+	@include border-radius($global-rounded);
+	background: transparent;
+
+	&:hover {
+		background: $gray-cloud;
+	}
+
+	&:after {
+		position: absolute;
+		top: 0px;
+		right: 0px;
+		content: '';
+		z-index: 1;
+		width: 15px;
+		height: 100%;
+		background-color: rgba($white, .8);
+		@include box-shadow(-12px 0px 16px $white);
+	}
+
+	.activator-selection {
+		position: absolute;
+		top: 2px;
+		left: 6px;
+		cursor: pointer;
+		font-size: rem-calc(24);
+	}
+
+	.selection-text {
+    display: inline-block;
+    vertical-align: middle;
+		position: relative;
+		width: rem-calc(310);
+    white-space: nowrap;
+		overflow-y: hidden;
+		overflow-x: auto;
+		// @include selection(transparent);
+	}
+}
+.tooltip {
+	&.was-copied {
+		background-color: $gray-concrete;
+		border: 1px solid $iron;
+		color: $secondary-color;
+
+		&.tip-top {
+			.nub {
+				border-color: $gray-concrete transparent transparent transparent;
+			}
+		}
+	}
+}
+
 // ===================================
 // 01. Styles link close inside content
 // ===================================

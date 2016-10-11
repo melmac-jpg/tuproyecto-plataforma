@@ -17,6 +17,7 @@ app || (app = {});
         },
         idAttribute: 'seg_codigo_usuario',
         defaults: {
+            'id_proyecto': 0,
             'codigo_usuario': 0,
             'fecha_asignacion_jurado': '',
             'nombre_usuario': '',
@@ -34,7 +35,9 @@ app || (app = {});
             'nombre_ciudad_proyecto': '',
             'nombre_pais_proyecto': '',
             'codigo_evaluacion_emprendimiento': 0,
-            'preguntas': []
+            'preguntas': [],
+            'evaluation': false,
+            'calification': 0
         },
 
         /**

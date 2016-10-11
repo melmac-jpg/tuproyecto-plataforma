@@ -89,6 +89,7 @@ class MentorController extends Controller
                         $stageMentorinUser = EtapaMentoria::where('codigo_usuario', '=', $user->codigo_usuario)->where('codigo_etapa_proyecto', $item->codigo_etapa_proyecto)->first();
                         if(!$stageMentorinUser instanceof EtapaMentoria){
                             $stageMentoring = new EtapaMentoria();
+                            $stageMentoring->codigo_persona = $person->codigo_persona;
                             $stageMentoring->codigo_usuario = $user->codigo_usuario;
                             $stageMentoring->codigo_etapa_proyecto = $request->input("codigo_etapa_proyecto_$item->codigo_etapa_proyecto");
                             $stageMentoring->codigo_estado = Estado::getState('active');

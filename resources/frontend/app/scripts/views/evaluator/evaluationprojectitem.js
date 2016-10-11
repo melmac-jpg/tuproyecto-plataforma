@@ -44,6 +44,26 @@ app || (app = {});
 			this.$el.html( this.template(attributes) );
 
 			return this;
+
+			// trigger libraries
+			if( _.has($.fn, 'foundation') ){
+			    this.$el.foundation('abide');
+			}
+
+			// reload plugins
+            if( typeof(window.initComponent.spinnerTrigger) == 'function' && _.has($.fn, 'spinner') )
+                window.initComponent.spinnerTrigger();
+
+            // reload plugins
+            if( typeof window.initComponent.chosenTrigger == 'function' && _.has($.fn, 'chosen') )
+                window.initComponent.chosenTrigger();
+
+            if( typeof window.initComponent.select2Trigger == 'function' && _.has($.fn, 'select2') )
+                window.initComponent.select2Trigger();
+
+            if( typeof window.initComponent.initConfigForm == 'function' )
+                window.initComponent.initConfigForm(); 
+
 		}
 
 	});
