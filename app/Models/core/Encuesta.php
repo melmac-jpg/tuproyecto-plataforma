@@ -331,7 +331,7 @@ class Encuesta extends Model {
 
 			}elseif(in_array($this->codigo_encuesta, [Innpulsa::$challenge])){
 				// Queue email Innpulsa
-				Queue::push('Custom\Innpulsa@notificationChallenge', ['codigo_usuario' => $user->codigo_usuario, 'codigo_institucion' => RegistroSesion::getInstitution()]);
+				Queue::push('Custom\Innpulsa@notification', ['codigo_usuario' => $user->codigo_usuario, 'codigo_convocatoria' => $call->codigo_convocatoria, 'codigo_institucion' => RegistroSesion::getInstitution()]);
 			}
 		}
 
