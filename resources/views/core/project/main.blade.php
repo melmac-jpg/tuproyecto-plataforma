@@ -327,17 +327,17 @@
 													<div class="item-wrap-list radius">
 														<ul class="inline-list-grid align-center">
 															<li class="has-image">
-																<a href="<%= window.Misc.urlFull( 'url_profile' ) %>" class="item-thumb" title="<%- window.Misc.strToNickname(nickname_founder) %>">
+																<a href="<%- window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_founder}) ) %>" class="item-thumb" title="<%- window.Misc.strToNickname(nickname_founder) %>">
 																	<img src="<%- imagen_founder ? imagen_founder : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_founder) %>" class="rounded-img size45">
 																</a>
 															</li>
 															<li>
 																<ul class="no-bullet">
 																	<li>
-																		<h6 class="carduser-namename-user bold-header dark-text clean-header is-hovered"><a href="<%= window.Misc.urlFull( 'url_profile' ) %>" title="<%- 'nombre_founder' %>" class="is-hovered"><%- nombre_founder %></a></h6>
+																		<h6 class="carduser-namename-user bold-header dark-text clean-header is-hovered"><a href="<%- window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_founder}) ) %>" title="<%-nombre_founder %>" class="is-hovered"><%- nombre_founder %></a></h6>
 																	</li>
-																	<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
-																		<li><span class="gray-dark-text text-sm linear-span"><%- nombre_ciudad %>, <%- nombre_pais %></span></li>
+																	<% if( !_.isUndefined(ciudad_founder) &&  !_.isNull(ciudad_founder)) { %>
+																		<li><span class="gray-dark-text text-sm linear-span"><%- ciudad_founder %>, <%- pais_founder %></span></li>
 																	<% } %>
 																</ul>
 															</li>
@@ -362,15 +362,20 @@
 
 							<div class="card-action project-action-detail">
 								<ul class="inline-list-grid align-center">
-									<li>
-										<span class="icon-circle-active card-title activator">
-											<i class="mdi mdi-settings"></i>
-										</span>
-									</li>
+									<!-- Card settings is only seen by the owner or creator -->
+									<% if(this.model.get('owner') || this.model.get('creator')) { %>
+										<li>
+											<span class="icon-circle-active card-title activator">
+												<i class="mdi mdi-settings"></i>
+											</span>
+										</li>
+									<% } %>
 									<li>
 										<div class="container-selection-text">
 											<i class="activator-selection mdi mdi-link mdi-24 gray-dark-text vcenter tip-top radius" data-tooltip aria-haspopup="true" title="Haz click para copiar vínculo del proyecto"></i>
-											<span class="selection-text text-sm gray-light-text">http://innpulsa.tuproyecto.com/proyecto/geek-pulse-dac-high-rez-desdsdadsadsadsadasdsadsa</span>
+											<span class="selection-text text-sm gray-light-text">
+												<%- window.Misc.urlFull( Route.route('proyecto.proyecto', {'proyecto': nickname_usuario}) ) %>
+											</span>
 										</div>
 									</li>
 									<li class="no-wrap">
@@ -381,32 +386,35 @@
 								</ul>
 							</div>
 
-							<div class="card-reveal">
-								<span class="card-title"><i class="mdi mdi-window-close right"></i></span>
-								<ul class="project-list-info">
-									<li>
-										<label class="label single bold-text dark-text">Ajustes</label>
-										<div id="project-share-container" class="project-top-info-item <%- owner ? 'editable' : '' %>">
-											<ul class="project-share-items no-bullet">
-												<% if(owner){ %>
-													<li class="clearfix">
-														<ul id="buttons-project-privacy-action" class="left no-bullet states-product-privacy">
-															{{-- Render buttoms follows --}}
-														</ul>
-													</li>
-												<% } %>
-												<% if(creator){ %>
-							 						<li>
-														<a href="#" title="Eliminar" class="text-sm gray-dark-text normal-text on-remove-project">
-							 								<i class="mdi mdi-delete-forever mdi-21 gray-base-text vcenter"></i>Eliminar emprendimiento
-														</a>
-													</li>
-												<% } %>
-											</ul>
-										</div>
-									</li>
-								</ul>
-							</div>
+							<!-- Card settings is only seen by the owner or creator -->
+							<% if(this.model.get('owner') || this.model.get('creator')) { %>
+								<div class="card-reveal">
+									<span class="card-title"><i class="mdi mdi-window-close right"></i></span>
+									<ul class="project-list-info">
+										<li>
+											<label class="label single bold-text dark-text">Ajustes</label>
+											<div id="project-share-container" class="project-top-info-item <%- owner ? 'editable' : '' %>">
+												<ul class="project-share-items no-bullet">
+													<% if(owner){ %>
+														<li class="clearfix">
+															<ul id="buttons-project-privacy-action" class="left no-bullet states-product-privacy">
+																{{-- Render buttoms follows --}}
+															</ul>
+														</li>
+													<% } %>
+													<% if(creator){ %>
+								 						<li>
+															<a href="#" title="Eliminar" class="text-sm gray-dark-text normal-text on-remove-project">
+								 								<i class="mdi mdi-delete-forever mdi-21 gray-base-text vcenter"></i>Eliminar emprendimiento
+															</a>
+														</li>
+													<% } %>
+												</ul>
+											</div>
+										</li>
+									</ul>
+								</div>
+							<% } %>
 						</div>
 					</div>
 				</div>

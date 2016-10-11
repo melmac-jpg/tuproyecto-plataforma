@@ -18,30 +18,37 @@ class Innpulsa
 	 * Custom actions send mail challenge.
 	 *
 	 */
-	public function notificationChallenge($job, $dataUser)
+	public function notification($job, $parameters)
 	{
-		//Data User
-		// $user = Usuario::find($dataUser['codigo_usuario']);
+   		try {
+   			// Data User
+   			$query = Usuario::query();
+			$query->select('owner.nombre_usuario as nombre_usuario', 'owner.correo_electronico as correo_electronico', 'usuario.nombre_usuario as nombre_entidad', 'nombre_clase_emprendimiento', 'clase_emprendimiento.codigo_clase_emprendimiento as codigo_clase_emprendimiento');
 
-		// try
-		// {
-		// 	// Mail notification
-		// 	$data = [];
-		// 	$data['_subject'] = Lang::get('innpulsa.mail.subject');
-		// 	$data['_template'] = 'emails.custom.innpulsa.notificationChallenge';
-		// 	$data['_url_user_action'] = $user->getProfileUrl();
-		// 	$data['_name_user_action'] = $user->nombre_usuario;
-		// 	$data['_to'] = $user->correo_electronico;
-		// 	$data['_to_name'] = $user->nombre_usuario;
-		// 	$data['_inst'] = $dataUser['codigo_institucion'];
-		// 	SendEmail::notification($data);
+			$query->join('core.entidad', 'usuario.codigo_usuario', '=', 'entidad.codigo_usuario');
+			$query->join('core.clase_emprendimiento_insti', 'entidad.codigo_clase_empre_insti', '=', 'clase_emprendimiento_insti.codigo_clase_empre_insti');
+			$query->join('core.clase_emprendimiento', 'clase_emprendimiento_insti.codigo_clase_emprendimiento', '=', 'clase_emprendimiento.codigo_clase_emprendimiento');
+			$query->join('seguridad.usuario as owner', 'entidad.seg_codigo_usuario', '=', 'owner.codigo_usuario');
+
+			$query->where('usuario.codigo_usuario', $parameters['codigo_usuario']);
+			$user = $query->first();
+
+			// Mail notification
+			$data = [];
+			$data['_subject'] = trans('innpulsa.mail.subject');
+			$data['_template'] = 'emails.custom.innpulsa.notification';
+			$data['_to'] = $user->correo_electronico;
+			$data['_to_name'] = $user->nombre_usuario;
+			$data['_inst'] = $parameters['codigo_institucion'];
+
+			SendEmail::notification($data);
 
 			// Delete Job
 			$job->delete();
 
-		// }catch(\Exception $e){
-		// 	Log::error(sprintf('%s:%s', 'Innpulsa notification', $e->getMessage()));
-		// }
+		}catch(\Exception $e){
+			Log::error(sprintf('%s:%s', 'Innpulsa notification', $e->getMessage()));
+		}
 	}
 
 	/**
