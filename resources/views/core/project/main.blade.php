@@ -237,7 +237,7 @@
 			{{-- header project --}}
 			<div id="project-header-content">
 				<div class="row col-equal-height">
-					<div class="tablet-6 columns">
+					<div class="medium-6 columns">
 						<div class="card card-project-detail <%- owner ? 'editable' : '' %>">
 							<div id="project-main-image" class="card-image wrapper-image-edit image-area-drop">
 								{{-- Render image template--}}
@@ -303,7 +303,7 @@
 						</div>
 					</div>
 
-					<div class="tablet-6 columns">
+					<div class="medium-6 columns">
 						<div class="card card-project-detail-info <%- owner ? 'editable' : '' %>">
 							<div class="card-content project-info-detail">
 								<ul class="project-list-info">

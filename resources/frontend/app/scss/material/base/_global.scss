@@ -79,8 +79,9 @@ ul {
 		z-index: 1;
 		width: 15px;
 		height: 100%;
-		background-color: rgba($white, .8);
+		background-color: rgba($white, .7);
 		@include box-shadow(-12px 0px 16px $white);
+		@include side-radius(right, $global-rounded);
 	}
 
 	.activator-selection {
@@ -96,6 +97,7 @@ ul {
     vertical-align: middle;
 		position: relative;
 		width: rem-calc(310);
+		max-width: 100%;
     white-space: nowrap;
 		overflow-y: hidden;
 		overflow-x: auto;
