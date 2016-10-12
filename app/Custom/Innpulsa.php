@@ -51,6 +51,84 @@ class Innpulsa
 		}
 	}
 
+   	/**
+	 * Custom valid create survey first challenge.
+	 *
+ 	 * @var Array request $request
+ 	 * @var Encuesta $survey data
+	 */
+	public static function validFirstChallenge(Encuesta $survey, $request)
+	{
+		$response = new \stdClass();
+		$response->success = true;
+
+		// Si registra ventas totales para el año X, obligar a registrar estados financieros para el respectivo año
+		$data = [
+			['ano' => 2013, 'ventas' => 'pregunta_1239', 'activos' => 'pregunta_1390_opcion_1921_campo_1824', 'pasivos' => 'pregunta_1391_opcion_1924_campo_1833', 'patrimonio' => 'pregunta_1392_opcion_1928_campo_1839', 'pyg' => 'pregunta_1393_opcion_1842_campo_1856'],
+
+			['ano' => 2014, 'ventas' => 'pregunta_1238', 'activos' => 'pregunta_1390_opcion_1921_campo_1825', 'pasivos' => 'pregunta_1391_opcion_1924_campo_1834', 'patrimonio' => 'pregunta_1392_opcion_1928_campo_1840', 'pyg' => 'pregunta_1393_opcion_1842_campo_1857'],
+
+			['ano' => 2015, 'ventas' => 'pregunta_1237', 'activos' => 'pregunta_1390_opcion_1921_campo_1826', 'pasivos' => 'pregunta_1391_opcion_1924_campo_1835', 'patrimonio' => 'pregunta_1392_opcion_1928_campo_1841', 'pyg' => 'pregunta_1393_opcion_1842_campo_1858']
+		];
+
+		$error = "Por favor ingrese información de %s para el ano %s.";
+		foreach ($data as $value) {
+			// Ventas
+			if(isset($request[$value['ventas']]) && $request[$value['ventas']] > 0)
+			{
+				// Activos
+				if(!isset($request[$value['activos']]) || $request[$value['activos']] == 0) {
+					$response->success = false;
+					$response->data = sprintf($error, 'ACTIVOS', $value['ano']);
+					return $response;
+				}
+
+				// pasivos
+				if(!isset($request[$value['pasivos']]) || $request[$value['pasivos']] == 0) {
+					$response->success = false;
+					$response->data = sprintf($error, 'PASIVOS', $value['ano']);
+					return $response;
+				}
+
+				// patrimonio
+				if(!isset($request[$value['patrimonio']]) || $request[$value['patrimonio']] == 0) {
+					$response->success = false;
+					$response->data = sprintf($error, 'PATRIMONIO', $value['ano']);
+					return $response;
+				}
+
+				// patrimonio
+				if(!isset($request[$value['pyg']]) || $request[$value['pyg']] == 0) {
+					$response->success = false;
+					$response->data = sprintf($error, 'PERDIDAS Y GANANCIAS', $value['ano']);
+					return $response;
+				}
+			}
+		}
+
+		// PASIVO + PATRIMONIO - ACTIVOS = 0
+		$data = [
+			['ano' => 2013, 'pasivo_patrimonio' => 'pregunta_1392_opcion_1929_campo_1839', 'activos' => 'pregunta_1390_opcion_1921_campo_1824'],
+			['ano' => 2014, 'pasivo_patrimonio' => 'pregunta_1392_opcion_1929_campo_1840', 'activos' => 'pregunta_1390_opcion_1921_campo_1825'],
+			['ano' => 2015, 'pasivo_patrimonio' => 'pregunta_1392_opcion_1929_campo_1841', 'activos' => 'pregunta_1390_opcion_1921_campo_1826']
+		];
+
+		$error = "El resultado de PASIVO + PATRIMONIO - ACTIVOS debe ser igual a 0 para el año %s, por favor verifique la información financiera para este año. (Valor actual %s)";
+		foreach ($data as $value) {
+			if(isset($request[$value['pasivo_patrimonio']]) && isset($request[$value['activos']]))
+			{
+				$valor = $request[$value['pasivo_patrimonio']] - $request[$value['activos']];
+				if($valor != 0) {
+					$response->success = false;
+					$response->data = sprintf($error, $value['ano'], number_format($valor, 0,'.',','));
+					return $response;
+				}
+			}
+		}
+
+		return $response;
+	}
+
 	/**
 	 * Custom data report.
 	 *
