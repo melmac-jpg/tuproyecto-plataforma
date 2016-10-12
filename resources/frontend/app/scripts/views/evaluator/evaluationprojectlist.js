@@ -61,12 +61,15 @@ app || (app = {});
 		* Render view element
 		*/
 		render: function () {
+
 			var attributes = {},
 				_this = this;
+
 			attributes.dataFilter = this.parameters['dataFilter'];
 			this.$el.html( this.template(attributes) );
 
 			// Initialize attributes
+			this.$noResults = this.$('#content-evaluation-projects .no-results-filter');
 			this.$wrapperData = this.$('.browse-list-evaluation-project');
 			this.$wrapPagination = this.$('.wrap-pagination');
 
@@ -74,9 +77,9 @@ app || (app = {});
 			this.$wrapPagination.each(function(index, el) {
 
 				var pagination = new app.Paginator({
-					className: 'right pagination inner-title-section',
+					className: 'right pagination',
 					collection: this.collection,
-					attributes: {
+					parameters: {
 						data: this.parameters.dataFilter
 					}
 				});
@@ -98,12 +101,14 @@ app || (app = {});
 							app.AppRouter.navigate( Route.route('evaluacion.index', newDataFilter), {trigger: false, replace: true} );
 							_this.trigger('getData', newDataFilter, true);
 						},
-						'dataFilter': _.extend({
-
-						}, _this.parameters.dataFilter)
+						'dataFilter': _.extend({}, _this.parameters.dataFilter)
 					}
 				});
 			});
+
+			// hide or show message to there's not results
+			if( this.collection.length )
+				this.$noResults.css('display', 'none');
 
 			return this;
 		},
@@ -144,7 +149,7 @@ app || (app = {});
                 window.initComponent.select2Trigger();
 
             if( typeof window.initComponent.initConfigForm == 'function' )
-                window.initComponent.initConfigForm(); 
+                window.initComponent.initConfigForm();
 
 		},
 
@@ -162,7 +167,7 @@ app || (app = {});
 			}else{
 				_.extend( this.parameters.dataFilter, dataFilter );
 			}
-			
+
 			this.collection.getFirstPage( {reset:true, data:_.clone(this.parameters.dataFilter)} );
 		},
 
@@ -194,6 +199,10 @@ app || (app = {});
 		* Load spinner on the request
 		*/
 		loadSpinner: function (target, xhr, opts) {
+
+			// hide or show message to there's not results
+			if( this.$noResults && this.$noResults.length ) this.$noResults.css('display', 'none');
+
 			window.Misc.setSpinner( this.$wrapperData );
 		},
 
@@ -201,6 +210,9 @@ app || (app = {});
 		* response of the server
 		*/
 		responseServer: function ( target, resp, opts ) {
+
+			if( target instanceof Backbone.Collection && !target.length )
+				this.$noResults.fadeIn('fast');
 
 			window.Misc.removeSpinner({
 				'wrap': this.$el,

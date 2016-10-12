@@ -13,42 +13,41 @@
 			<div class="content-filters-sidemenu scroll-general-v">
 				{!! Form::open(array('url' => null, 'method' => 'POST', 'id' => 'form-filters-evaluation'))  !!}
 					<ul class="side-nav-slide">
-						 <li class="divider"></li> 
-						<li><span class="title-side-nav text-sm">Filtrar por Estado</span></li>
+						<li><label class="title-side-nav text-sm">Filtrar por Estado</label></li>
 						<li>
 							<input type="radio" name="state" id="state-all" value="" class="check-filter with-gap" <%- state == '' ? 'checked' : '' %> >
 							<label for="state-all">Todos</label>
 						</li>
 						<li>
-							<input type="radio" name="state" id="state-evaluated" value="15" class="check-filter with-gap" <%- state == 'true' ? 'checked' : '' %> >
+							<input type="radio" name="state" id="state-evaluated" value="15" class="check-filter with-gap" <%- state == '15' ? 'checked' : '' %> >
 							<label for="state-evaluated">Evaluado</label>
 						</li>
 						<li>
-							<input type="radio" name="state" id="state-pending" value="8" class="check-filter with-gap" <%- state == 'true' ? 'checked' : '' %> >
+							<input type="radio" name="state" id="state-pending" value="8" class="check-filter with-gap" <%- state == '8' ? 'checked' : '' %> >
 							<label for="state-pending">Pendiente</label>
 						</li>
 						<li>
-							<div class="small-12 columns input-field">
+							<div class="input-field">
 								<select name="industry" id="industry" class="browser-default choice-select-deselect change-choice" required data-placeholder="Selecciona industria" placeholder="Selecciona industria">
 									<option></option>
 									@foreach( App\CategoriaProyecto::getCategoriesList() as $value)
-										<option value="{{ $value->key }}" <%- dataFilter.industry == '{{ $value->key }}' ? 'selected': ''%>>{{ $value->value}}</option>
+										<option value="{{ $value->key }}" <%- industry == '{{ $value->key }}' ? 'selected': ''%>>{{ $value->value}}</option>
 									@endforeach
 								</select>
 								<label>Industria:</label>
 							</div>
 						</li>
 						<li>
-							<div class="small-12 columns input-field">
+							<div class="input-field">
 								<select name="program" id="program" class="browser-default choice-select-deselect change-choice" required data-placeholder="Selecciona una convocatoria" placeholder="Selecciona una convocatoria">
 									<option></option>
 									@foreach( App\Convocatoria::getProgramList() as $value)
-										<option value="{{ $value->key }}" <%- dataFilter.program == '{{ $value->key }}' ? 'selected': ''%>>{{ $value->value}}</option>
+										<option value="{{ $value->key }}" <%- program == '{{ $value->key }}' ? 'selected': ''%>>{{ $value->value}}</option>
 									@endforeach
 								</select>
 								<label>Convocatoria:</label>
 							</div>
-						</li>		
+						</li>
 					</ul>
 				{!! Form::close() !!}
 			</div>
@@ -57,10 +56,15 @@
 	{{-- Base content evaluator --}}
 	<script type="text/template" id="evaluation-project-base-tpl">
 
-		<div class="content-header-panel no-shadow header-section">
+		<div class="content-header-panel no-shadow with-gradient header-section">
 			<div class="row">
 				<div class="small-12 columns">
-					<h2 class="clean-header thin-header hpanel-title white-text">Evaluación de proyectos</h2>
+					<h2 class="clean-header thin-header hpanel-title white-text">
+						Evaluación de proyectos
+						<span class="icon-circle small sky-blue icon-30 vcenter icon-hpanel">
+							<i class="mdi mdi-file-chart"></i>
+						</span>
+					</h2>
 				</div>
 			</div>
 		</div>
@@ -79,7 +83,9 @@
 				<div class="wrap-pagination">
 					<!-- Render Pagination-->
 				</div>
-				<hr class="h-hollow-top">
+
+				<hr class="h-hollow-top no-margin">
+
 				<div class="fx-main-content">
 
 					<div class="fx-col-left">
@@ -93,7 +99,8 @@
 							<div class="small-12 columns">
 
 								<div id="content-evaluation-projects" class="content-data-list">
-									<ul class="browse-list-evaluation-project small-block-grid-2 tablet-block-grid-3 medium-block-grid-3 xxlarge-block-grid-4 browse-list-card">
+									@include('public.noresults')
+									<ul class="browse-list-evaluation-project small-block-grid-2 tablet-block-grid-3 medium-block-grid-3 xxlarge-block-grid-4 browse-list-mask">
 										{{-- Render view:evaluation-item-project-tpl --}}
 									</ul>
 								</div>
@@ -112,93 +119,135 @@
 	</script>
 	<script type="text/template" id="evaluation-item-project-tpl">
 		<div class="item-wrap-list radius">
-			<div class="top-item-list">
+			<div class="top-item-list no-border">
 				<a href="<%- Route.route('evaluacion.show', {'evaluacion' : nickname_usuario_proyecto, 'program': url_convocatoria}) %>" title="" class="item-thumb">
 					<img src="<%- imagen_usuario_proyecto %>" alt="<%- nombre_usuario_proyecto %>" onerror="imageDefault(this,'{{ config('tuproyecto.no_image') }}')" />
 				</a>
 			</div>
 			<div class="content-item-list">
-				<%- nombre_usuario_proyecto %>
+				<h5 class="title-item-list is-hovered ellipsis"><a href="<%- Route.route('evaluacion.show', {'evaluacion' : nickname_usuario_proyecto, 'program': url_convocatoria}) %>" title=""><%- nombre_usuario_proyecto %></a></h5>
+				<p class="description-evaluation-project-item text-md gray-dark-text ellipsis">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ducimus harum aperiam quisquam consectetur quod quas odit, officia dolorem perspiciatis. Voluptatem, itaque quae libero esse consectetur doloribus, totam porro adipisci officia.</p>
+
+				<span class="text-sm thin-text gray-base-text">Asignado: <span class="dark-text"><%- window.moment(fecha_asignacion_jurado).format('YYYY-MM-DD') %></span></span>
 			</div>
 
-			<div class="bottom-item-list">
-				<%- fecha_asignacion_jurado %>
+			<div class="bottom-item-list text-center">
+				<a href="<%- Route.route('evaluacion.show', {'evaluacion' : nickname_usuario_proyecto, 'program': url_convocatoria}) %>" class="button xsmall inst-secondary-outline btn-bold btn-clean-margin radius is-hovered">Evaluar</a>
 			</div>
 		</div>
 	</script>
 
+	{{-- View evaluation project detail --}}
 	<script type="text/template" id="evaluation-detail-tpl">
-		<div class="content-header-panel no-shadow header-section">
+		<div class="content-header-panel no-shadow with-gradient header-section">
 			<div class="row">
 				<div class="small-12 columns">
-					<h2 class="clean-header thin-header hpanel-title white-text">Evaluación de proyectos <i class="mdi mdi-file-chart"></i></h2>
+					<h2 class="clean-header thin-header hpanel-title white-text">
+						Evaluación de proyectos
+						<span class="icon-circle small sky-blue icon-30 vcenter icon-hpanel">
+							<i class="mdi mdi-file-chart"></i>
+						</span>
+					</h2>
 				</div>
 			</div>
 		</div>
-		<br>
+
 		{{-- content project detail --}}
-		<div id="project-detail-content">
+		<div id="evaluation-project-detail-content">
 			{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-evaluation-project') ) !!}
 				<div class="row">
-					<div class="small-3 columns">
-						<div class="panel-content">
-							<ul class="list-separator no-bullet">
-								<li class="clearfix">
-									<ul class="no-bullet">
-										<li>
-											<img src="<%- imagen_usuario_proyecto %>" alt="<%- nombre_usuario_proyecto %>" onerror="imageDefault(this,'{{ config('tuproyecto.no_image') }}')" />
-										</li>
-										<br>
-										<li><h5><%- nombre_usuario_proyecto %></h5></li>
-										<li>
-											<span class="gray-light-text field-text">
-												<% if(!_.isUndefined(nombre_ciudad_proyecto) && !_.isNull(nombre_ciudad_proyecto)) { %>
-													<i class="mdi mdi-map-marker-radius mdi-21 vcenter"></i>
-													<%- nombre_ciudad_proyecto %>, <%- nombre_pais_proyecto %>
-												<% }else { %>
-													<span class="edit-no-result text-sm">Ciudad, País</span>
-												<% } %>
+					<div class="tablet-4 medium-3 columns">
+						<div class="info-project-evaluation panel-content radius">
+
+							<ul class="list-info-project-evaluation list-separator">
+								<li>
+									<img src="<%- imagen_usuario_proyecto %>" alt="<%- nombre_usuario_proyecto %>" onerror="imageDefault(this,'{{ config('tuproyecto.no_image') }}')" class="image-project-evaluation" />
+									<div class="info-inner-evaluation">
+										<h4 class="lighter-header clean-bottom gray-dark-text"><%- nombre_usuario_proyecto %></h4>
+										<% if(!_.isUndefined(nombre_ciudad_proyecto) && !_.isNull(nombre_ciudad_proyecto)) { %>
+											<span class="gray-base-text thin-text text-sm">
+												<i class="mdi mdi-map-marker-radius mdi-14"></i>
+												<%- nombre_ciudad_proyecto %>, <%- nombre_pais_proyecto %>
 											</span>
-										</li>
-									</ul	
+										<% } %>
+									</div>
 								</li>
-								<li class="clearfix">
-									<span class="gray-light-text field-text">Descripción</span>
-									<br><br>
-									<p class="text-sm"><%- biografia_usuario_proyecto %></p>
-									<div class="item-carduser-list item-wrap-list radius">
-										<ul class="inline-list-grid">
-											<li class="has-image">
-												<a href="<%- window.Misc.urlFull( url_profile ) %>" title="<%- nombre_usuario %>">
-													<img src="<%= imagen_usuario %>" alt="<%- nombre_usuario %>" class="img-carduser size50">
-												</a>
+								<li>
+									<div class="info-inner-evaluation">
+									 	<ul class="list-info-inner-evaluation">
+									 		<li>
+									 			<label class="label single text-sm gray-base-text">Descripción</label>
+												<p class="text-sm dark-text"><%- biografia_usuario_proyecto %></p>
+									 		</li>
+									 		<li>
+									 			<label class="label single text-sm gray-base-text">Industria</label>
+									 		</li>
+									 		<li>
+									 			<label class="label single text-sm gray-base-text">Integrante</label>
+									 			<div class="content-creator-info content-data-list">
+									 				<ul class="project-creator-list small-block-grid-1 browse-list-users">
+									 					<li>
+									 						<div class="item-wrap-list radius">
+									 							<ul class="inline-list-grid align-center">
+									 								<li class="has-image">
+									 									<a href="<%- window.Misc.urlFull( url_profile ) %>" title="<%- nombre_usuario %>" class="item-thumb">
+																			<img src="<%= imagen_usuario %>" alt="<%- nombre_usuario %>" class="img-carduser size50">
+																		</a>
+									 								</li>
+									 								<li>
+									 									<ul class="no-bullet">
+									 										<li>
+									 											<h6 class="carduser-namename-user bold-header clean-header inst-color-secondary">
+																					<a href="<%- window.Misc.urlFull( url_profile ) %>" title="<%- nombre_usuario %>"><%- nombre_usuario %></a>
+																				</h6>
+									 										</li>
+									 										<% if(!_.isUndefined(nombre_ciudad) && !_.isNull(nombre_ciudad) && nombre_ciudad.length) { %>
+																				<li>
+																					<span class="text-sm gray-base-text linear-span"><i class="mdi mdi-map-marker-radius mdi-14 mdi-center"></i><%- nombre_ciudad %>, <%- nombre_pais %></span>
+																				</li>
+																			<% } %>
+									 									</ul>
+									 								</li>
+									 							</ul>
+									 						</div>
+									 					</li>
+									 				</ul>
+									 			</div>
+									 		</li>
+									 		<li class="text-right">
+												<a href="<%= window.Misc.urlFull( url_profile_proyecto ) %>" title="Ver todo" class="inst-color-secondary text-sm">Ver proyecto</a>
 											</li>
-											<li>
-												<ul class="no-bullet">
-													<li>
-														<h6 class="bold-header carduser-name inst-color-secondary">
-															<a href="<%- window.Misc.urlFull( url_profile ) %>" title="<%- nombre_usuario %>"><%- nombre_usuario %></a>
-														</h6>
-													</li>
-													<% if(!_.isUndefined(nombre_ciudad) && !_.isNull(nombre_ciudad) && nombre_ciudad.length) { %>
-														<li>
-															<span class="text-sm thin-text gray-base-text"><i class="mdi mdi-map-marker-radius mdi-14 mdi-center"></i><%- nombre_ciudad %>, <%- nombre_pais %></span>
-														</li>
-													<% } %>
-												</ul>
-											</li>
-										</ul>
-									</div>	
-									<br><br>
-									<div class="text-right">
-										<a href="<%= window.Misc.urlFull( url_profile_proyecto ) %>" title="Ver todo" class="inst-color-secondary">Ver Proyecto </a>
+									 	</ul>
 									</div>
 								</li>
 							</ul>
 						</div>
 					</div>
-					<div class="small-9 columns">
-						<div class="panel-content">
+
+					<div class="tablet-8 medium-9 columns">
+						<div class="inner-project-evaluation panel-content radius">
+							<div class="submenu-tabs-review-program no-shadow no-border clearfix">
+								<ul class="project-program-submenu-review tabs-sub-nav" data-tab data-tab-init="is_hover:false">
+									<li class="tab-title active">
+										<a href="#program-preview-general" title="General" aria-controls="program-preview-general">Formato de evaluación</a>
+									</li>
+									<li class="tab-title">
+										<a href="#program-preview-diagnostic" title="Diagnóstico" aria-controls="program-preview-diagnostic">Diagnóstico</a>
+									</li>
+									<li class="tab-title">
+										<a href="#program-preview-results" title="Resultados" aria-controls="program-preview-results">Resultados</a>
+									</li>
+									<li class="tab-title">
+										<a href="#program-preview-financial" title="Análisis financiero" aria-controls="program-preview-financial">Análisis financiero</a>
+									</li>
+								</ul>
+							</div>
+
+							<div class="tabs-content">
+								<div id="program-preview-general" class="content active">
+								</div>
+							</div>
+
 							<h5 class="dark-text bold-header">Formato de evaluación</h5>
 							<hr>
 							<div class="row">
@@ -216,13 +265,13 @@
 									<button class="right button tiny sky-blue radius btn-shadow btn-lowerc" type="submit">Calificar</button>
 								<% }else{ %>
 									<%- comentario_evaluacion %>
-								<% } %>	
+								<% } %>
 							</div>
 						</div>
 					</div>
 				</div>
 			{!! Form::close() !!}
-		</div>	
+		</div>
 	</script>
 
 	{{-- Item Evaluation View --}}
@@ -249,7 +298,7 @@
 								<% _.chain(options).filter(function(option) { return calification == option.codigo_opc_eval_pregunta; }).each(function (option) { %>
 										<li><span class="text-md"><%- option.nombre_opc_eval_pregunta %></span></li>
 								<% }) %>
-							<% }else {%>	
+							<% }else {%>
 								<select name="codigo_evaluacion_item_<%-codigo_item_evaluacion %>" id="codigo_evaluacion_item_<%- codigo_item_evaluacion %>" data-placeholder="Selecciona una opcion" placeholder="Selecciona una opcion"  class="choice-select browser-default" required>
 									<option value=""></option>
 									<% _.each(options, function (option) { %>
@@ -257,7 +306,7 @@
 											<%- option.nombre_opc_eval_pregunta %>
 										</option>
 									<% }) %>
-							<% }%>			
+							<% }%>
 							</select>
 						<% }else if( codigo_tipo_evaluacion_item == window._tp.typeItemEvaluation[('stars')]) {  %>
 							<div class="right stars-rating stars-30">
@@ -276,8 +325,8 @@
 								<input type="radio" name="codigo_evaluacion_item_<%-codigo_item_evaluacion %>" id="codigo_evaluacion_item_<%-codigo_item_evaluacion %>_5" value="5" required="required">
 								<label for="codigo_evaluacion_item_<%-codigo_item_evaluacion %>_5" class="label-terms"><i class="mdi mdi-star sky-blue"></i></label>
 							</div>
-						<% } %>	
-					</div>	
+						<% } %>
+					</div>
 				</div>
 			</div>
 		</div>

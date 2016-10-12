@@ -15,7 +15,6 @@
 			<div class="content-filters-sidemenu scroll-general-v">
 				{!! Form::open(array('url' => null, 'method' => 'POST', 'id' => 'form-filters-project'))  !!}
 					<ul class="side-nav-slide">
-						{{-- <li class="divider"></li> --}}
 						{{-- <li>
 							<input type="checkbox" name="type" id="type-trending" value="trending" class="check-filter filled-in" <%- type == 'trending' ? 'checked' : '' %> >
 							<label for="type-trending">

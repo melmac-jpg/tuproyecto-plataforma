@@ -52,6 +52,14 @@ button, .button {
     @include button-style($bg:$linkedin-color, $bg-hover: scale-color($linkedin-color, $lightness: $button-function-factor), $border-color: scale-color($linkedin-color, $lightness: $button-function-factor));
     color: $white;
   }
+  &.inst-secondary-outline {
+		@include button-style($bg: transparent, $bg-hover: $secondary-button-bg-hover, $border-color: $secondary-color);
+		color: $secondary-color;
+
+		&:hover, &:focus {
+			color: $white;
+		}
+	}
 
   &.btn-view-more {
   	background-color: transparent;
