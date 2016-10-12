@@ -179,11 +179,11 @@
 									 			<label class="label single text-sm gray-base-text">Descripción</label>
 												<p class="text-sm dark-text"><%- biografia_usuario_proyecto %></p>
 									 		</li>
-									 		<li>
+									 		<!-- li>
 									 			<label class="label single text-sm gray-base-text">Industria</label>
-									 		</li>
+									 		</li -->
 									 		<li>
-									 			<label class="label single text-sm gray-base-text">Integrante</label>
+									 			<label class="label single text-sm gray-base-text">Creador</label>
 									 			<div class="content-creator-info content-data-list">
 									 				<ul class="project-creator-list small-block-grid-1 browse-list-users">
 									 					<li>
@@ -217,6 +217,9 @@
 									 		<li class="text-right">
 												<a href="<%= window.Misc.urlFull( url_profile_proyecto ) %>" title="Ver todo" class="inst-color-secondary text-sm">Ver proyecto</a>
 											</li>
+											<li class="text-right">
+												<a href="<%= window.Misc.urlFull( Route.route('encuesta.revision', { encuesta: url_encuesta, usuario: seg_codigo_usuario }) ) %>" title="Ver todo" class="inst-color-secondary text-sm">Ver formulario</a>
+											</li>
 									 	</ul>
 									</div>
 								</li>
@@ -226,7 +229,7 @@
 
 					<div class="tablet-8 medium-9 columns">
 						<div class="inner-project-evaluation panel-content radius">
-							<div class="submenu-tabs-review-program no-shadow no-border clearfix">
+							<!-- <div class="submenu-tabs-review-program no-shadow no-border clearfix">
 								<ul class="project-program-submenu-review tabs-sub-nav" data-tab data-tab-init="is_hover:false">
 									<li class="tab-title active">
 										<a href="#program-preview-general" title="General" aria-controls="program-preview-general">Formato de evaluación</a>
@@ -246,7 +249,7 @@
 							<div class="tabs-content">
 								<div id="program-preview-general" class="content active">
 								</div>
-							</div>
+							</div> -->
 
 							<h5 class="dark-text bold-header">Formato de evaluación</h5>
 							<hr>
