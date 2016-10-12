@@ -36,8 +36,8 @@ class AsignacionJurado extends Model
 		// User institution
 		$query->join('core.usuario_institucion', function($join) {
 			$join->on('usuario_institucion.codigo_usuario', '=', 'usuario.codigo_usuario')
-				->where('usuario_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
-				// ->where('usuario_institucion.codigo_estado', '=', Estado::getState('active'));
+				->where('usuario_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
+				->where('usuario_institucion.codigo_estado', '=', Estado::getState('active'));
         });
 
         $query->join('core.dato_entidad', 'usuario_institucion.codigo_usuario_institucion', '=', 'dato_entidad.codigo_usuario_institucion');
@@ -55,12 +55,11 @@ class AsignacionJurado extends Model
 
 		$query->where('asignacion_jurado.codigo_usuario', Auth::user()->codigo_usuario);
 
-   		$query->orderBy('asignacion_jurado.seg_codigo_usuario','desc');
-
 		// Get total posts
-		$total_entries = $query->get()->count();
+		$total_entries = $query->count();
 
 		// Get posts
+   		$query->orderBy('asignacion_jurado.seg_codigo_usuario','desc');
 		$data = $query->skip(Input::get('offset'))->take(Input::get('limit'))->get();
 
 		if(count($data) > 0) {
@@ -241,9 +240,9 @@ class AsignacionJurado extends Model
 			$query->select('codigo_grup_opc_eval_pregunta','codigo_opc_eval_pregunta','nombre_opc_eval_pregunta', 'valor_opc_eval_pregunta');
 			$query->whereIn('codigo_grup_opc_eval_pregunta', $arQuestions->unique('codigo_grup_opc_eval_pregunta')->pluck('codigo_grup_opc_eval_pregunta')->all());
 			$query->where('codigo_estado', Estado::getState('active'));
-			$object->options = $query->get();	
+			$object->options = $query->get();
 		}
-		
+
 		// Add questions
 		$object->preguntas = $questions;
 
