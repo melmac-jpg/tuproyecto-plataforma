@@ -229,7 +229,7 @@
 
 					<div class="tablet-8 medium-9 columns">
 						<div class="inner-project-evaluation panel-content radius">
-							<div class="submenu-tabs-review-program no-shadow no-border clearfix">
+							<!-- <div class="submenu-tabs-review-program no-shadow no-border clearfix">
 								<ul class="project-program-submenu-review tabs-sub-nav" data-tab data-tab-init="is_hover:false">
 									<li class="tab-title active">
 										<a href="#program-preview-general" title="General" aria-controls="program-preview-general">Formato de evaluación</a>
@@ -249,7 +249,7 @@
 							<div class="tabs-content">
 								<div id="program-preview-general" class="content active">
 								</div>
-							</div>
+							</div> -->
 
 							<h5 class="dark-text bold-header">Formato de evaluación</h5>
 							<hr>
