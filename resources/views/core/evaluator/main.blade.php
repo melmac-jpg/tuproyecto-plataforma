@@ -179,11 +179,11 @@
 									 			<label class="label single text-sm gray-base-text">Descripción</label>
 												<p class="text-sm dark-text"><%- biografia_usuario_proyecto %></p>
 									 		</li>
-									 		<li>
+									 		<!-- li>
 									 			<label class="label single text-sm gray-base-text">Industria</label>
-									 		</li>
+									 		</li -->
 									 		<li>
-									 			<label class="label single text-sm gray-base-text">Integrante</label>
+									 			<label class="label single text-sm gray-base-text">Creador</label>
 									 			<div class="content-creator-info content-data-list">
 									 				<ul class="project-creator-list small-block-grid-1 browse-list-users">
 									 					<li>
@@ -216,6 +216,9 @@
 									 		</li>
 									 		<li class="text-right">
 												<a href="<%= window.Misc.urlFull( url_profile_proyecto ) %>" title="Ver todo" class="inst-color-secondary text-sm">Ver proyecto</a>
+											</li>
+											<li class="text-right">
+												<a href="<%= window.Misc.urlFull( Route.route('encuesta.revision', { encuesta: url_encuesta, usuario: seg_codigo_usuario }) ) %>" title="Ver todo" class="inst-color-secondary text-sm">Ver formulario</a>
 											</li>
 									 	</ul>
 									</div>
