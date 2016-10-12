@@ -71,7 +71,7 @@ class Innpulsa
 			['ano' => 2015, 'ventas' => 'pregunta_1237', 'activos' => 'pregunta_1390_opcion_1921_campo_1826', 'pasivos' => 'pregunta_1391_opcion_1924_campo_1835', 'patrimonio' => 'pregunta_1392_opcion_1928_campo_1841', 'pyg' => 'pregunta_1393_opcion_1842_campo_1858']
 		];
 
-		$error = "Por favor ingrese información de %s para el ano %s.";
+		$error = "Tu empresa o negocio registra ventas (%s) para el año %s, por favor ingrese información de %s para este período.";
 		foreach ($data as $value) {
 			// Ventas
 			if(isset($request[$value['ventas']]) && $request[$value['ventas']] > 0)
@@ -79,28 +79,28 @@ class Innpulsa
 				// Activos
 				if(!isset($request[$value['activos']]) || $request[$value['activos']] == 0) {
 					$response->success = false;
-					$response->data = sprintf($error, 'ACTIVOS', $value['ano']);
+					$response->data = sprintf($error, number_format($request[$value['ventas']], 0,'.',','), $value['ano'], 'ACTIVOS');
 					return $response;
 				}
 
 				// pasivos
 				if(!isset($request[$value['pasivos']]) || $request[$value['pasivos']] == 0) {
 					$response->success = false;
-					$response->data = sprintf($error, 'PASIVOS', $value['ano']);
+					$response->data = sprintf($error, number_format($request[$value['ventas']], 0,'.',','), $value['ano'], 'PASIVOS');
 					return $response;
 				}
 
 				// patrimonio
 				if(!isset($request[$value['patrimonio']]) || $request[$value['patrimonio']] == 0) {
 					$response->success = false;
-					$response->data = sprintf($error, 'PATRIMONIO', $value['ano']);
+					$response->data = sprintf($error, number_format($request[$value['ventas']], 0,'.',','), $value['ano'], 'PATRIMONIO');
 					return $response;
 				}
 
 				// patrimonio
 				if(!isset($request[$value['pyg']]) || $request[$value['pyg']] == 0) {
 					$response->success = false;
-					$response->data = sprintf($error, 'PERDIDAS Y GANANCIAS', $value['ano']);
+					$response->data = sprintf($error, number_format($request[$value['ventas']], 0,'.',','), $value['ano'], 'PERDIDAS Y GANANCIAS');
 					return $response;
 				}
 			}
