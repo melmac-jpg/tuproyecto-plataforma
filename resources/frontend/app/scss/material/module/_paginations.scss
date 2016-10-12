@@ -3,20 +3,32 @@
 // Styles for pagination
 // ----------------------
 
+.wrap-pagination {
+ @include clearfix;
+ padding: rem-calc(15 0 5);
+}
+
 ul.pagination {
-	margin: rem-calc(15 0);
-	li{
-		a{
-			font:{
-				weight: 300;
+	margin: 0;
+
+	li {
+		font: {
+			size: rem-calc(15);
+			weight: $font-weight-normal;
+		}
+
+		&.active, &.current {
+			background-color: $secondary-color;
+		}
+
+		a {
+			&:hover, &:focus {
+				text-decoration: none;
 			}
 		}
 
-		&.current{
-			a, button{
-				@include box-shadow(1px 1px 4px $gainsboro);
-				@include border-radius(0px) ;
-			}
+		i {
+			font-size: rem-calc(30);
 		}
 	}
 }

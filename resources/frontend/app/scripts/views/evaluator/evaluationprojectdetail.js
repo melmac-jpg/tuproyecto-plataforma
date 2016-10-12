@@ -1,5 +1,5 @@
 /**
-* Class EvaluationDetailView extends of Backbone View
+* Class EvaluationProjectDetailView extends of Backbone View
 * @author TuProyecto || Desarrolladora : @xindykatalina
 * @link http://TuProyecto.com
 */
@@ -9,15 +9,15 @@ app || (app = {});
 
 (function ($, window, document, undefined) {
 
-    app.EvaluationDetailView = Backbone.View.extend({
+    app.EvaluationProjectDetailView = Backbone.View.extend({
 
         el: '#evaluation-project-content',
         template: _.template( ($('#evaluation-detail-tpl').html() || '') ),
         events: {
-            'submit #form-evaluation-project': 'onStore' 
+            'submit #form-evaluation-project': 'onStore'
         },
         parameters: {
-          // 
+          //
         },
 
         /**
@@ -73,11 +73,11 @@ app || (app = {});
             var attributes = this.model.toJSON();
             this.$el.html( this.template(attributes) );
 
-            this.$contentQuestions = this.$('#container-item-evaluation');  
-            
+            this.$contentQuestions = this.$('#container-item-evaluation');
+
             // overwrite model id attribute
             if( this.model.changed.id_proyecto !== undefined ) {
-                // Overwrite id attribute of the model                
+                // Overwrite id attribute of the model
                 this.model.idAttribute = 'nickname_usuario';
                 this.model.set({'nickname_usuario': this.model.get('nickname_usuario_proyecto')}, {'silent':true});
             }
@@ -127,10 +127,10 @@ app || (app = {});
         },
 
         /**
-        * Load spinner on the request 
+        * Load spinner on the request
         */
         loadSpinner: function () {
-             window.Misc.setSpinner( this.$el ); 
+             window.Misc.setSpinner( this.$el );
         },
 
         /**
@@ -140,7 +140,7 @@ app || (app = {});
 
             // response success or error
             var type = resp.success ? 'success' : 'alert',
-                text = resp.success ? 
+                text = resp.success ?
                     (resp.message !== undefined ? resp.message : '...')
                     : resp.errors;
 
@@ -154,8 +154,8 @@ app || (app = {});
                 listError += '</ul>';
 
                 text = listError;
-            } 
-             
+            }
+
             var config = {
                 'text': text,
                 'type': type
@@ -204,8 +204,8 @@ app || (app = {});
                     'options': options
                 }
             });
-            
-            this.$contentQuestions.append( view.render().el ); 
+
+            this.$contentQuestions.append( view.render().el );
         },
 
         /**

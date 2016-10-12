@@ -238,6 +238,10 @@
 	@import "material/layout/sections/notification/notification-main";
 	// discussion
 	@import "material/layout/sections/discussion/discussion-main";
+	// evaluation project
+	@import "material/layout/sections/evaluator/evaluator-main";
+	@import "material/layout/sections/evaluator/evaluator-browse";
+	@import "material/layout/sections/evaluator/evaluator-detail";
 
 	@import "material/layout/header";
 	@import "material/layout/main";

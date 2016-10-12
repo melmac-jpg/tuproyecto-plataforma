@@ -568,10 +568,11 @@ app || (app = {});
 
 				this.$('.page-prev-survey').removeClass('hidesoft');
 
-				if( (this.surveyQuestions.state.currentPage) >= this.surveyQuestions.state.lastPage ){
-					var oldText = this.$('.page-next-survey').val();
 
-					this.$('.page-next-survey').val( this.$('.page-next-survey').attr('area-text') )
+				if( this.surveyQuestions.state.currentPage >= this.surveyQuestions.state.lastPage ){
+					var oldText = this.$('.page-next-survey').text();
+
+					this.$('.page-next-survey').text( this.$('.page-next-survey').attr('area-text') )
 											   .attr('area-text', oldText);
 				}
 

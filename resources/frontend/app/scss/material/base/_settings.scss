@@ -471,17 +471,17 @@ $button-font-weight: 400;
 $button-function-factor: -15%;
 
 // We use these to control button border and hover styles.
-// $button-border-width: 0px;
+$button-border-width: 1px;
 // $button-border-style: solid;
 $button-bg-color: $primary-color;
 $button-bg-hover: scale-color($button-bg-color, $lightness: $button-function-factor);
 // $button-border-color: $button-bg-hover;
-// $secondary-button-bg-hover: scale-color($secondary-color, $lightness: $button-function-factor);
-// $secondary-button-border-color: $secondary-button-bg-hover;
-// $success-button-bg-hover: scale-color($success-color, $lightness: $button-function-factor);
-// $success-button-border-color: $success-button-bg-hover;
-// $alert-button-bg-hover: scale-color($alert-color, $lightness: $button-function-factor);
-// $alert-button-border-color: $alert-button-bg-hover;
+$secondary-button-bg-hover: scale-color($secondary-color, $lightness: $button-function-factor);
+$secondary-button-border-color: $secondary-button-bg-hover;
+$success-button-bg-hover: scale-color($success-color, $lightness: $button-function-factor);
+$success-button-border-color: $success-button-bg-hover;
+$alert-button-bg-hover: scale-color($alert-color, $lightness: $button-function-factor);
+$alert-button-border-color: $alert-button-bg-hover;
 $sky-blue-button-bg-hover: scale-color($sky-blue, $lightness: $button-function-factor);
 $sky-blue-button-border-color: $sky-blue-button-bg-hover;
 $purple-blue-button-bg-hover: scale-color($purple-blue, $lightness: $button-function-factor);
@@ -950,7 +950,7 @@ $tabbar-menu-icon-color: $iron;
 // 20. Pagination
 // - - - - - - - - - - - - - - - - - - - - - - - - -
 
-// $include-pagination-classes: $include-html-classes;
+$include-pagination-classes: false; //$include-html-classes;
 
 // We use these to control the pagination container
 $pagination-height: rem-calc(24);

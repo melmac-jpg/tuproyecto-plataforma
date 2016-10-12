@@ -545,7 +545,7 @@ module.exports = function(grunt) {
 							'./app/scripts/views/evaluator/evaluationprojectbase.js',
 							'./app/scripts/views/evaluator/evaluationprojectitem.js',
 							'./app/scripts/views/evaluator/evaluationprojectlist.js',
-							'./app/scripts/views/evaluator/evaluationdetail.js',
+							'./app/scripts/views/evaluator/evaluationprojectdetail.js',
 							'./app/scripts/views/evaluator/evaluationitemlist.js',
 							'./app/scripts/views/evaluator/evaluationitem.js',
 							'./app/scripts/routers/routes.js',
