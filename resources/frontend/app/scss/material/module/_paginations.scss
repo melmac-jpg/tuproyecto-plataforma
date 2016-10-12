@@ -12,6 +12,8 @@ ul.pagination {
 	margin: 0;
 
 	li {
+		padding: 0;
+		height: 30px;
 		font: {
 			size: rem-calc(15);
 			weight: $font-weight-normal;
@@ -22,6 +24,10 @@ ul.pagination {
 		}
 
 		a {
+			display: inline-block;
+			line-height: 30px;
+			padding: rem-calc(0 10);
+
 			&:hover, &:focus {
 				text-decoration: none;
 			}
