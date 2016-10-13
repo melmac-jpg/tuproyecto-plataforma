@@ -229,44 +229,42 @@
 							<div class="submenu-tabs-review-program no-shadow no-border clearfix">
 								<ul class="project-program-submenu-review tabs-sub-nav" data-tab data-tab-init="is_hover:false">
 									<li class="tab-title active">
-										<a href="#program-preview-general" title="General" aria-controls="program-preview-general">Formato de evaluación</a>
+										<a href="#evaluation-project-form" title="General" aria-controls="program-preview-general">Formato de evaluación</a>
 									</li>
 									<li class="tab-title">
-										<a href="#program-preview-diagnostic" title="Diagnóstico" aria-controls="program-preview-diagnostic">Diagnóstico</a>
-									</li>
-									<li class="tab-title">
-										<a href="#program-preview-results" title="Resultados" aria-controls="program-preview-results">Resultados</a>
-									</li>
-									<li class="tab-title">
-										<a href="#program-preview-financial" title="Análisis financiero" aria-controls="program-preview-financial">Análisis financiero</a>
+										<a href="#evaluation-project-program-form" title="Diagnóstico" aria-controls="program-preview-diagnostic">Respuestas de convocatoria</a>
 									</li>
 								</ul>
 							</div>
 
 							<div class="tabs-content">
-								<div id="program-preview-general" class="content active">
+								<div id="evaluation-project-form" class="content active">
+									<h5 class="dark-text bold-header">Formato de evaluación</h5>
+									<hr>
+									<div class="row">
+										<div class="small-12 columns">
+											<ul id='container-item-evaluation' class="no-bullet">
+												<!-- Render view id:item-evaluation-tpl -->
+											</ul>
+										</div>
+									</div>
+									<div class="clearfix">
+										<h6 class="dark-text bold-header">Comentarios</h6>
+										<% if(!evaluation) { %>
+											<textarea placeholder="Comenta aquí" required="required" name="comentario_resultado_evaluacion" id="comentario_resultado_evaluacion" cols="50" rows="2" pattern="max_char_textarea" class="materialize-textarea validate"></textarea>
+											<label for="comentario_resultado_evaluacion" data-error="El campo esta vació o tiene muy pocos caracteres"></label>
+											<button class="right button tiny sky-blue radius btn-shadow btn-lowerc" type="submit">Calificar</button>
+										<% }else{ %>
+											<%- comentario_evaluacion %>
+										<% } %>
+									</div>
+								</div>
+
+								<div id="evaluation-project-program-form" class="content">
+
 								</div>
 							</div>
 
-							<h5 class="dark-text bold-header">Formato de evaluación</h5>
-							<hr>
-							<div class="row">
-								<div class="small-12 columns">
-									<ul id='container-item-evaluation' class="no-bullet">
-										<!-- Render view id:item-evaluation-tpl -->
-									</ul>
-								</div>
-							</div>
-							<div class="clearfix">
-								<h6 class="dark-text bold-header">Comentarios</h6>
-								<% if(!evaluation) { %>
-									<textarea placeholder="Comenta aquí" required="required" name="comentario_resultado_evaluacion" id="comentario_resultado_evaluacion" cols="50" rows="2" pattern="max_char_textarea" class="materialize-textarea validate"></textarea>
-									<label for="comentario_resultado_evaluacion" data-error="El campo esta vació o tiene muy pocos caracteres"></label>
-									<button class="right button tiny sky-blue radius btn-shadow btn-lowerc" type="submit">Calificar</button>
-								<% }else{ %>
-									<%- comentario_evaluacion %>
-								<% } %>
-							</div>
 						</div>
 					</div>
 				</div>
