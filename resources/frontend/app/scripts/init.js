@@ -25,8 +25,8 @@ var app = app || {};
 		* Constructor or Initialize Method
 		*/
 		initialize: function () {
-			this.initApp();
 			this.formatCurrency();
+			this.initApp();
 			this.disabledButton();
 			this.controlToolNav();
 			this.initConfigForm();
