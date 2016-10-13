@@ -1,10 +1,11 @@
 <?php
 
 return [
+	'mail.subject' => '¡Bienvenido(a) al RETO DE EMPRENDEDORES!',
     'register' => 'Inscríbete',
-
 	'myprojects' => 'Mis proyectos',
 
+	// Convocatorias
 	'programs' => [
 		'apply' => 'Inscríbete',
 		'registered' => 'Ya estas participando en alguna categoría',
@@ -16,9 +17,14 @@ return [
 		'attached' => 'Ficha técnica'
 	],
 
+	// Entidades
 	'entities' => [
 		'create' => 'Registro de emprendimiento',
+		'see' => 'Ver emprendimiento'
 	],
 
-	'mail.subject' => '¡Bienvenido(a) al RETO DE EMPRENDEDORES!'
+	// Evaluaciones
+	'evaluations' => [
+		'title' => 'Evaluación Destapa Futuro Ciclo 10'
+	]
 ];

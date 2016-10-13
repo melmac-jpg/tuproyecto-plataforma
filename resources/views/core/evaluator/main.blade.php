@@ -60,7 +60,7 @@
 			<div class="row">
 				<div class="small-12 columns">
 					<h2 class="clean-header thin-header hpanel-title white-text">
-						Evaluación de proyectos
+						{{ transtp('evaluations.title') }}
 						<span class="icon-circle small sky-blue icon-30 vcenter icon-hpanel">
 							<i class="mdi mdi-file-chart"></i>
 						</span>
@@ -126,8 +126,6 @@
 			</div>
 			<div class="content-item-list">
 				<h5 class="title-item-list is-hovered ellipsis"><a href="<%- Route.route('evaluacion.show', {'evaluacion' : nickname_usuario_proyecto, 'program': url_convocatoria}) %>" title=""><%- nombre_usuario_proyecto %></a></h5>
-				<p class="description-evaluation-project-item text-md gray-dark-text ellipsis">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ducimus harum aperiam quisquam consectetur quod quas odit, officia dolorem perspiciatis. Voluptatem, itaque quae libero esse consectetur doloribus, totam porro adipisci officia.</p>
-
 				<span class="text-sm thin-text gray-base-text">Asignado: <span class="dark-text"><%- window.moment(fecha_asignacion_jurado).format('YYYY-MM-DD') %></span></span>
 			</div>
 
@@ -143,7 +141,7 @@
 			<div class="row">
 				<div class="small-12 columns">
 					<h2 class="clean-header thin-header hpanel-title white-text">
-						Evaluación de proyectos
+						{{ transtp('evaluations.title') }}
 						<span class="icon-circle small sky-blue icon-30 vcenter icon-hpanel">
 							<i class="mdi mdi-file-chart"></i>
 						</span>
@@ -215,10 +213,10 @@
 									 			</div>
 									 		</li>
 									 		<li class="text-right">
-												<a href="<%= window.Misc.urlFull( url_profile_proyecto ) %>" title="Ver todo" class="inst-color-secondary text-sm">Ver proyecto</a>
+												<a href="<%= window.Misc.urlFull( url_profile_proyecto ) %>" title="{{ transtp('entities.see') }}" class="inst-color-secondary text-sm">{{ transtp('entities.see') }}</a>
 											</li>
 											<li class="text-right">
-												<a href="<%= window.Misc.urlFull( Route.route('encuesta.revision', { encuesta: url_encuesta, usuario: seg_codigo_usuario }) ) %>" title="Ver todo" class="inst-color-secondary text-sm">Ver formulario</a>
+												<a href="<%= window.Misc.urlFull( Route.route('encuesta.revision', { encuesta: url_encuesta, usuario: seg_codigo_usuario }) ) %>" title="Ver todo" class="inst-color-secondary text-sm">Ver aplicación</a>
 											</li>
 									 	</ul>
 									</div>
@@ -302,7 +300,7 @@
 										<li><span class="text-md"><%- option.nombre_opc_eval_pregunta %></span></li>
 								<% }) %>
 							<% }else {%>
-								<select name="codigo_evaluacion_item_<%-codigo_item_evaluacion %>" id="codigo_evaluacion_item_<%- codigo_item_evaluacion %>" data-placeholder="Selecciona una opcion" placeholder="Selecciona una opcion"  class="choice-select browser-default" required>
+								<select name="codigo_evaluacion_item_<%-codigo_item_evaluacion %>" id="codigo_evaluacion_item_<%- codigo_item_evaluacion %>" data-placeholder="Selecciona una opción" placeholder="Selecciona una opción"  class="choice-select browser-default" required>
 									<option value=""></option>
 									<% _.each(options, function (option) { %>
 										<option value="<%- option.codigo_opc_eval_pregunta %>" id="codigo_evaluacion_item_<%- option.codigo_opc_eval_pregunta %>" id="codigo_evaluacion_item_<%- option.codigo_opc_eval_pregunta %>" >
