@@ -1309,7 +1309,6 @@ var app = app || {};
 
 			}).then( Globalize.load ).then(function() {
 
-
 	        	Globalize.locale( locale );
 	        	window.copCurrency = Globalize.currencyFormatter('COP', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
 	        	window.dolarCurrency = Globalize.currencyFormatter('USD', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
