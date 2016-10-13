@@ -49,8 +49,15 @@
 					}
 				}
 			}
+
+			.description-project-evaluation {
+				.wrapper-more {
+					display: inline;
+				}
+			}
 		}
 
+		// content project creator
 		.content-creator-info {
 			ul.project-creator-list {
 				@include redefine-padding-gb(rem-calc(0 10 10));
@@ -62,6 +69,39 @@
 					&:hover {
 						@include box-shadow(none !important);
 					}
+				}
+			}
+		}
+
+		// inner content evaluation
+		.panel-content-project-evaluation {
+			padding: 0;
+
+			.submenu-project-evaluation {
+				padding: rem-calc(0 20);
+				background-color: $white;
+				@include side-radius(top);
+
+				ul.tabs-project-evaluation {
+					border-bottom: none;
+				}
+			}
+
+			.inner-contect-evaluation {
+
+				> dd, > li {
+					margin: 0;
+					padding: rem-calc(25);
+					border-bottom: 1px solid $hr-border-color;
+				}
+			}
+
+			.inner-section-evaluation {
+				padding: rem-calc(25);
+				border-bottom: 1px solid $hr-border-color;
+
+				#{headers(all)} {
+					margin-bottom: rem-calc(35);
 				}
 			}
 		}
