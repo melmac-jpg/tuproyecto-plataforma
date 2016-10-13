@@ -229,7 +229,7 @@
 									<a href="#evaluation-project-form" title="General" aria-controls="evaluation-project-form">Formato de evaluación</a>
 								</li>
 								<li class="tab-title">
-									<a href="#evaluation-project-program-review" title="Diagnóstico" aria-controls="evaluation-project-program-review">Respuestas de convocatoria</a>
+									<a href="#evaluation-project-program-review" title="{{ transtp('evaluations.titlesurvey') }}" aria-controls="evaluation-project-program-review">{{ transtp('evaluations.titlesurvey') }}</a>
 								</li>
 							</ul>
 						</div>
@@ -309,9 +309,7 @@
 							<select name="codigo_evaluacion_item_<%-codigo_item_evaluacion %>" id="codigo_evaluacion_item_<%- codigo_item_evaluacion %>" data-placeholder="Selecciona una opción" placeholder="Selecciona una opción"  class="" required>
 								<option value="" selected disabled>Selecciona una opción</option>
 								<% _.each(options, function (option) { %>
-									<option value="<%- option.codigo_opc_eval_pregunta %>" id="codigo_evaluacion_item_<%- option.codigo_opc_eval_pregunta %>" id="codigo_evaluacion_item_<%- option.codigo_opc_eval_pregunta %>" >
-										<%- option.nombre_opc_eval_pregunta %>
-									</option>
+									<option value="<%- option.codigo_opc_eval_pregunta %>" id="codigo_evaluacion_item_<%- option.codigo_opc_eval_pregunta %>" id="codigo_evaluacion_item_<%- option.codigo_opc_eval_pregunta %>" ><%- option.nombre_opc_eval_pregunta %></option>
 								<% }) %>
 							</select>
 						<% }%>
