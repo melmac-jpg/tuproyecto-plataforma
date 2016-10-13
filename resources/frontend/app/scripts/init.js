@@ -25,8 +25,8 @@ var app = app || {};
 		* Constructor or Initialize Method
 		*/
 		initialize: function () {
-			this.initApp();
 			this.formatCurrency();
+			this.initApp();
 			this.disabledButton();
 			this.controlToolNav();
 			this.initConfigForm();
@@ -1308,7 +1308,6 @@ var app = app || {};
 				});
 
 			}).then( Globalize.load ).then(function() {
-
 
 	        	Globalize.locale( locale );
 	        	window.copCurrency = Globalize.currencyFormatter('COP', { minimumFractionDigits: 0, maximumFractionDigits: 2 });

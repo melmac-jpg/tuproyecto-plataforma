@@ -359,14 +359,14 @@
 .light-text {
 	color: scale_color($body-font-color, $lightness: 30%) !important;
 
-	* {
+	*:not(a) {
 		color: scale_color($body-font-color, $lightness: 30%);
 	}
 }
 .dark-text {
 	color: scale_color($body-font-color, $lightness: -35%) !important;
 
-	* {
+	*:not(a) {
 		color: scale_color($body-font-color, $lightness: -35%);
 	}
 }
