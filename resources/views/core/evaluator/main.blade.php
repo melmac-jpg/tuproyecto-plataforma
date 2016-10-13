@@ -294,13 +294,7 @@
 		</div>
 
 		<div class="row">
-			<div class="small-12 tablet-8 columns">
-				<div id="info-answer-question">
-					{{-- Render info open-question --}}
-				</div>
-			</div>
-
-			<div class="small-12 tablet-4 columns">
+			<div class="large-4 large-push-8 columns">
 				<div id="info-calification-evaluation">
 					<% if( codigo_tipo_evaluacion_item == window._tp.typeItemEvaluation[('select')] ) {  %>
 
@@ -314,9 +308,7 @@
 							<select name="codigo_evaluacion_item_<%-codigo_item_evaluacion %>" id="codigo_evaluacion_item_<%- codigo_item_evaluacion %>" data-placeholder="Selecciona una opcion" placeholder="Selecciona una opcion"  class="" required>
 								<option value="" selected disabled>Selecciona una opcion</option>
 								<% _.each(options, function (option) { %>
-									<option value="<%- option.codigo_opc_eval_pregunta %>" id="codigo_evaluacion_item_<%- option.codigo_opc_eval_pregunta %>" id="codigo_evaluacion_item_<%- option.codigo_opc_eval_pregunta %>" >
-										<%- option.nombre_opc_eval_pregunta %>
-									</option>
+									<option value="<%- option.codigo_opc_eval_pregunta %>" id="codigo_evaluacion_item_<%- option.codigo_opc_eval_pregunta %>" id="codigo_evaluacion_item_<%- option.codigo_opc_eval_pregunta %>" ><%- option.nombre_opc_eval_pregunta %></option>
 								<% }) %>
 							</select>
 						<% }%>
@@ -341,6 +333,12 @@
 						</div>
 
 					<% } %>
+				</div>
+			</div>
+
+			<div class="large-8 large-pull-4 columns">
+				<div id="info-answer-question">
+					{{-- Render info open-question --}}
 				</div>
 			</div>
 		</div>
