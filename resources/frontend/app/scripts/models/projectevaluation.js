@@ -26,6 +26,7 @@ app || (app = {});
             'nombre_ciudad': '',
             'nombre_pais': '',
             'url_convocatoria': '',
+            'nombre_convocatoria': '',
             'codigo_convocatoria': 0,
             'nombre_usuario_proyecto': '',
             'url_profile_proyecto': '',

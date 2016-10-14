@@ -25,6 +25,7 @@ return [
 
 	// Evaluaciones
 	'evaluations' => [
-		'title' => 'Evaluación Destapa Futuro Ciclo 10'
+		'title' => 'Evaluación Destapa Futuro Ciclo 10',
+		'titlecomment' => 'Comentario (Para uso de Fundación Bavaria, no será enviado al emprendedor).'
 	]
 ];

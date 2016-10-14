@@ -33,7 +33,7 @@ class Convocatoria extends Model {
     {
         $cache = sprintf('_%s_%s', 'program_list', RegistroSesion::getInstitution());
         if (Cache::has($cache)) {
-            return Cache::get($cache);    
+            return Cache::get($cache);
         }
 
         return Cache::rememberForever($cache, function() {
@@ -48,7 +48,31 @@ class Convocatoria extends Model {
 			$query->where('convocatoria.codigo_estado', '=', Estado::getState('active'));
 			$query->where('convocatoria.tipo_convocatoria', '=', Convocatoria::getCallType('internal'));
             $query->orderby('nombre_convocatoria','asc');
-            return $query->get();      
+            return $query->get();
+        });
+    }
+
+    public static function getProgramListEvaluation()
+    {
+        $cache = sprintf('_%s_%s', 'program_list_evaluation', RegistroSesion::getInstitution());
+        if (Cache::has($cache)) {
+            return Cache::get($cache);
+        }
+
+        return Cache::rememberForever($cache, function() {
+            $query = Convocatoria::query();
+            $query->select('convocatoria.codigo_convocatoria as key', 'nombre_convocatoria as value');
+            $query->join('core.convocatoria_institucion', function($join) {
+                $join->on('convocatoria.codigo_convocatoria', '=', 'convocatoria_institucion.codigo_convocatoria')
+                    ->where('convocatoria_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
+                    ->where('convocatoria_institucion.codigo_estado', '=', Estado::getState('active'));
+            });
+
+			$query->where('evaluacion_convocatoria', '=', true);
+			$query->where('convocatoria.codigo_estado', '=', Estado::getState('active'));
+			$query->where('convocatoria.tipo_convocatoria', '=', Convocatoria::getCallType('internal'));
+            $query->orderby('nombre_convocatoria','asc');
+            return $query->get();
         });
     }
 
