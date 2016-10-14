@@ -39,7 +39,6 @@
 												<button type="button" class="page-prev-survey button xsmall white-skyblue btn-shadow radius">Anterior</button>
 											</li>
 											<li>
-												{{-- <button type="button" class="page-next-survey button xsmall sky-blue btn-shadow radius">Siguiente</button> --}}
 												<button class="page-next-survey button xsmall sky-blue btn-shadow radius" area-text="<%- label_finalizar ? label_finalizar : 'Finalizar' %>" type="submit" >Siguiente</button>
 											</li>
 										</ul>

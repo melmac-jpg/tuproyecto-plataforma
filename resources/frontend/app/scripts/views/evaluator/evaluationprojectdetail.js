@@ -153,7 +153,8 @@ app || (app = {});
 				model: this.modelReviewSurvey,
 				parameters: {
 					params: sendParams,
-					review: true
+					review: true,
+					confirmBtn: false
 				}
 			});
 			this.modelReviewSurvey.fetch({data: sendParams});

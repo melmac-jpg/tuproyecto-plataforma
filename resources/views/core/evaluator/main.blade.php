@@ -15,27 +15,12 @@
 					<ul class="side-nav-slide">
 						<li><label class="title-side-nav text-sm">Filtrar por Estado</label></li>
 						<li>
-							<input type="radio" name="state" id="state-all" value="" class="check-filter with-gap" <%- state == '' ? 'checked' : '' %> >
-							<label for="state-all">Todos</label>
+							<input type="radio" name="state" id="state-pending" value="8" class="check-filter with-gap" <%- (state == '8' || state == '') ? 'checked' : '' %> >
+							<label for="state-pending">Por evaluar</label>
 						</li>
 						<li>
 							<input type="radio" name="state" id="state-evaluated" value="15" class="check-filter with-gap" <%- state == '15' ? 'checked' : '' %> >
-							<label for="state-evaluated">Evaluado</label>
-						</li>
-						<li>
-							<input type="radio" name="state" id="state-pending" value="8" class="check-filter with-gap" <%- state == '8' ? 'checked' : '' %> >
-							<label for="state-pending">Pendiente</label>
-						</li>
-						<li>
-							<div class="input-field">
-								<select name="industry" id="industry" class="browser-default choice-select-deselect change-choice" required data-placeholder="Selecciona industria" placeholder="Selecciona industria">
-									<option></option>
-									@foreach( App\CategoriaProyecto::getCategoriesList() as $value)
-										<option value="{{ $value->key }}" <%- industry == '{{ $value->key }}' ? 'selected': ''%>>{{ $value->value}}</option>
-									@endforeach
-								</select>
-								<label>Industria:</label>
-							</div>
+							<label for="state-evaluated">Evaluados</label>
 						</li>
 						<li>
 							<div class="input-field">
@@ -126,11 +111,12 @@
 			</div>
 			<div class="content-item-list">
 				<h5 class="title-item-list is-hovered ellipsis"><a href="<%- Route.route('evaluacion.show', {'evaluacion' : nickname_usuario_proyecto, 'program': url_convocatoria}) %>" title=""><%- nombre_usuario_proyecto %></a></h5>
+				<span class="text-sm thin-text gray-base-text"><%- nombre_convocatoria %></span>
 				<span class="text-sm thin-text gray-base-text">Asignado: <span class="dark-text"><%- window.moment(fecha_asignacion_jurado).format('YYYY-MM-DD') %></span></span>
 			</div>
 
 			<div class="bottom-item-list text-center">
-				<a href="<%- Route.route('evaluacion.show', {'evaluacion' : nickname_usuario_proyecto, 'program': url_convocatoria}) %>" class="button xsmall inst-secondary-outline btn-bold btn-clean-margin radius is-hovered">Evaluar</a>
+				<a href="<%- Route.route('evaluacion.show', {'evaluacion' : nickname_usuario_proyecto, 'program': url_convocatoria}) %>" class="button xsmall inst-secondary-outline btn-bold btn-clean-margin radius is-hovered"><%- evaluation ? 'Consultar' : 'Evaluar' %></a>
 			</div>
 		</div>
 	</script>
@@ -246,7 +232,7 @@
 									<div class="inner-section-evaluation">
 										<div class="row">
 											<div class="small-12 columns">
-												<h6 class="dark-text bold-header clean-header">Comentarios</h6>
+												<h6 class="dark-text bold-header clean-header">{{ transtp('evaluations.titlecomment') }}</h6>
 												<div class="input-field">
 													<% if(!evaluation) { %>
 														<textarea placeholder="Comenta aquí" required="required" name="comentario_resultado_evaluacion" id="comentario_resultado_evaluacion" rows="2" class="materialize-textarea validate"></textarea>
@@ -289,13 +275,7 @@
 		</div>
 
 		<div class="row">
-			<div class="small-12 tablet-8 columns">
-				<div id="info-answer-question">
-					{{-- Render info open-question --}}
-				</div>
-			</div>
-
-			<div class="small-12 tablet-4 columns">
+			<div class="large-4 large-push-8 columns">
 				<div id="info-calification-evaluation">
 					<% if( codigo_tipo_evaluacion_item == window._tp.typeItemEvaluation[('select')] ) {  %>
 
@@ -334,6 +314,12 @@
 						</div>
 
 					<% } %>
+				</div>
+			</div>
+
+			<div class="large-8 large-pull-4 columns">
+				<div id="info-answer-question">
+					{{-- Render info open-question --}}
 				</div>
 			</div>
 		</div>
