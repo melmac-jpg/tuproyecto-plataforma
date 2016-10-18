@@ -196,7 +196,7 @@ app || (app = {});
 				'text': text,
 				'type': type
 			};
-			_.extend( this.configAlert, config );
+			_.extend( this.configAlert, config ); 
 
 			 //complete proccess
 			window.Misc.removeSpinner({
@@ -207,6 +207,9 @@ app || (app = {});
 						if(re.success != undefined) {
 							if( re.success ){
 								window.Misc.showAlertBox( conf );
+								// Redirect to Content Session Mentoring
+				                url = Route.route('evaluacion.index') ;
+				                Backbone.history.navigate(url, { trigger:true }) 
 							}else{
 								window.Misc.showAlertBox( conf );
 							}

@@ -201,13 +201,15 @@ app || (app = {});
                 el: this.$wrapperCourse,
                 collection: this.callListCourse,
                 parameters: {
-                    dataFilter: { typeCourse: 'course' },
+                    dataFilter: { 
+                    typeCourse: 'course',
+                    limit: 5
+                },
                     'ul-view': this.$('#course-content-list')
                }
             } );
             this.courseBrowseListView.render();
             this.courseBrowseListView.trigger('getdata');
-
 
             // Collection Browse filter for webinar
 
@@ -221,7 +223,10 @@ app || (app = {});
                 el: this.$wrapperWebinar,
                 collection: this.callListWebinar,
                 parameters: {
-                    dataFilter: { typeCourse: 'webinar' },
+                    dataFilter: { 
+                        typeCourse: 'webinar',
+                        limit: 5
+                    },
                     'ul-view': this.$('#webinar-content-list')
                }
             } );
@@ -242,7 +247,10 @@ app || (app = {});
                 el: this.$wrapperLecture,
                 collection: this.callListLecture,
                 parameters: {
-                    dataFilter: { typeCourse: 'lecture' },
+                    dataFilter: { 
+                        typeCourse: 'lecture',
+                        limit: 5
+                    },
                     'ul-view': this.$('#lecture-content-list')
                }
             } );
