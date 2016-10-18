@@ -27,20 +27,19 @@
 										<ul class="inline-list-items">
 											<% if(preguardado_encuesta) { %>
 												<li>
-													<button id="continue-after" class="button xmedium sky-blue btn-shadow radius btn-resetc btn-continue-after">Guardar y continuar después</button>
+													<button id="continue-after" class="button xsmall sky-blue btn-shadow radius btn-resetc btn-continue-after">Guardar y continuar después</button>
 												</li>
 											<% } %>
 											<% if(cancelar_encuesta) { %>
 												<li>
-													<a href="<%= window.Misc.urlFull( Route.route( 'encuesta.cancelar', {'encuesta': codigo_encuesta, 'program': dataFilter.program ? dataFilter.program : '' }) )%>" title="{{ transtp('programs.cancelregistration') }}" class="button xmedium white btn-shadow radius cancel-survey-action btn-resetc">{{ transtp('programs.cancelregistration') }}</a>
+													<a href="<%= window.Misc.urlFull( Route.route( 'encuesta.cancelar', {'encuesta': codigo_encuesta, 'program': dataFilter.program ? dataFilter.program : '' }) )%>" title="{{ transtp('programs.cancelregistration') }}" class="button xsmall white btn-shadow radius cancel-survey-action btn-resetc">{{ transtp('programs.cancelregistration') }}</a>
 												</li>
 											<% } %>
 											<li>
-												<button type="button" class="page-prev-survey button xmedium white-skyblue btn-shadow radius">Anterior</button>
+												<button type="button" class="page-prev-survey button xsmall white-skyblue btn-shadow radius">Anterior</button>
 											</li>
 											<li>
-												{{-- <button type="button" class="page-next-survey button xmedium sky-blue btn-shadow radius">Siguiente</button> --}}
-												<button class="page-next-survey button xmedium sky-blue btn-shadow radius" area-text="<%- label_finalizar ? label_finalizar : 'Finalizar' %>" type="submit" >Siguiente</button>
+												<button class="page-next-survey button xsmall sky-blue btn-shadow radius" area-text="<%- label_finalizar ? label_finalizar : 'Finalizar' %>" type="submit" >Siguiente</button>
 											</li>
 										</ul>
 									</div>
@@ -128,10 +127,10 @@
 				<div class="buttons-action-survey hidesoft">
 					<div class="row">
 						<div class="small-12 tablet-2 tablet-offset-8 columns text-right">
-							<button type="button" class="page-prev-survey button expand xmedium white-skyblue btn-shadow radius">Anterior</button>
+							<button type="button" class="page-prev-survey button expand xsmall white-skyblue btn-shadow radius">Anterior</button>
 						</div>
 						<div class="small-12 tablet-2 columns text-right">
-							<button type="button" class="page-next-survey button expand xmedium sky-blue btn-shadow radius" area-text="<%- 'Cerrar' %>">Siguiente</button>
+							<button type="button" class="page-next-survey button expand xsmall sky-blue btn-shadow radius" area-text="<%- 'Cerrar' %>">Siguiente</button>
 						</div>
 					</div>
 				</div>

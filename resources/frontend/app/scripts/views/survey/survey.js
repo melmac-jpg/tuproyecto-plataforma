@@ -30,7 +30,8 @@ app || (app = {});
 			'pageSize': 10,
 			'typeSurvey': 'pageable',
 			'review': false,
-			'params': {}
+			'params': {},
+			'confirmBtn': true
 		},
 
 		/**
@@ -482,6 +483,12 @@ app || (app = {});
 
 				// if the survey does not have next page, change it the button name
 				if( !this.surveyQuestions.hasNextPage() ) {
+
+					// if not confirm button shows its
+					if( !this.parameters.confirmBtn ) {
+						this.$('.page-next-survey').css('visibility', 'hidden');
+					}
+
 					var oldText = this.$('.page-next-survey').text();
 					this.$('.page-next-survey').text( this.$('.page-next-survey').attr('area-text') )
 												   .attr('area-text', oldText);
@@ -539,6 +546,11 @@ app || (app = {});
 				if( this.surveyQuestions.state.currentPage+1 == this.surveyQuestions.state.lastPage ){
 					var oldText = this.$('.page-next-survey').text();
 
+					// if not confirm button shows its
+					if( !this.parameters.confirmBtn ) {
+						this.$('.page-next-survey').css('visibility', 'visible');
+					}
+
 					if( this.$('.page-next-survey').attr('area-text') !== '' ) {
 						this.$('.page-next-survey').text( this.$('.page-next-survey').attr('area-text') )
 													.attr('area-text', oldText);
@@ -552,7 +564,7 @@ app || (app = {});
 		*/
 		onNextPage: function (e) {
 
-			if(e !== undefined ){
+			if(e !== undefined ) {
 				e.preventDefault();
 				e.stopPropagation();
 			}
@@ -568,10 +580,17 @@ app || (app = {});
 
 				this.$('.page-prev-survey').removeClass('hidesoft');
 
-				if( (this.surveyQuestions.state.currentPage) >= this.surveyQuestions.state.lastPage ){
-					var oldText = this.$('.page-next-survey').val();
 
-					this.$('.page-next-survey').val( this.$('.page-next-survey').attr('area-text') )
+				if( this.surveyQuestions.state.currentPage >= this.surveyQuestions.state.lastPage ){
+
+					// if not confirm button hidden its
+					if( !this.parameters.confirmBtn ) {
+						this.$('.page-next-survey').css('visibility', 'hidden');
+					}
+
+					var oldText = this.$('.page-next-survey').text();
+
+					this.$('.page-next-survey').text( this.$('.page-next-survey').attr('area-text') )
 											   .attr('area-text', oldText);
 				}
 

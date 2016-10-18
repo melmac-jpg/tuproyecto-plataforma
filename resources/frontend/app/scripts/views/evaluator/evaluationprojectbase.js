@@ -83,7 +83,7 @@ app || (app = {});
         * fires libraries js
         */
         ready: function () {
-            
+
             var _this = this;
 
 			// trigger libraries
@@ -110,7 +110,7 @@ app || (app = {});
 		},
 
 		/**
-			* switch sections
+		* switch sections
 		*/
 		switchSection: function (toSection) {
 
@@ -134,7 +134,7 @@ app || (app = {});
 		},
 
 		/**
-			* get evaluations list
+		* get evaluations list
 		*/
 		getEvaluationList: function () {
 
@@ -148,8 +148,8 @@ app || (app = {});
 				collection: this.evaluationList,
 				parameters: { dataFilter: this.parameters.dataFilter}
 			});
-			this.evaluationListView.trigger('getData');
 			this.evaluationListView.render();
+			this.evaluationListView.trigger('getData');
 		}
 
 	});

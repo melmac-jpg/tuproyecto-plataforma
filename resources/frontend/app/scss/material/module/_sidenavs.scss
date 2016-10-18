@@ -40,7 +40,7 @@
     width: 100%;
     line-height: rem-calc(44);
 
-    &:hover, &.focus {
+    &:hover, &:focus {
     	text-decoration: none;
     }
 
@@ -218,12 +218,17 @@
 		label {
 			width: 100% !important;
 			display: table;
+			padding: 0;
 
 			> i {
 				display: table-cell;
 				float: none !important;
 				vertical-align: middle;
 			}
+		}
+
+		.title-side-nav {
+			padding: 0;
 		}
 	}
 }

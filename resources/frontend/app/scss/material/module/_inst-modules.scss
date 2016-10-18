@@ -56,6 +56,16 @@ span {
 	}
 }
 
+// styles pagination
+ul.pagination {
+
+	li {
+		&.active {
+			background-color: #{$secondary-color};
+		}
+	}
+}
+
 // Styles for social shared
 // ------------------------
 ul.post-social-shared {
@@ -145,6 +155,7 @@ ul.social-box-icons {
 
 // 02. Buttons
 // -----------
+$button-function-factor: 15%;
 button, .button {
 	&.sky-blue {
 		background-color: #{$secondary-bg-color};
@@ -155,8 +166,20 @@ button, .button {
 		}
 	}
 
-	&.white-skyblue {
+	&.white-skyblue, &.secondary-skyblue {
 		color: #{$secondary-color};
+	}
+
+	&.inst-secondary-outline {
+		$bg-hover-lightness: if(lightness($secondary-bg-color) > 65%, -1 * $button-function-factor, $button-function-factor);
+
+		border-color: #{$secondary-color};
+		color: #{$secondary-color};
+
+		&:hover, &:focus {
+			background-color: #{$secondary-bg-color};
+			border-color: #{$secondary-color};
+		}
 	}
 }
 
@@ -241,6 +264,7 @@ button, .button {
 						// color: $sky-blue;
 						color: $white;
 						background-color: #{$secondary-bg-color} !important;
+						border-color: #{$secondary-color} !important;
 					}
 				}
 			}

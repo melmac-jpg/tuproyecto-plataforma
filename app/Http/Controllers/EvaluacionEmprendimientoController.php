@@ -52,7 +52,7 @@ class EvaluacionEmprendimientoController extends Controller
 	 */
 	public function store(Request $request)
 	{
-		// 
+		//
 	}
 
 	/**
@@ -73,7 +73,7 @@ class EvaluacionEmprendimientoController extends Controller
             abort(404);
 		}
 		 if(!in_array(Auth::user()->codigo_usuario, $dataEvaluation->getAllowedUsers())) {
-			abort(403);	
+			abort(403);
 		}
 
 		if ($request->ajax()) {
@@ -141,7 +141,7 @@ class EvaluacionEmprendimientoController extends Controller
 
                     foreach ($items as $item) {
                         if($request->has("codigo_evaluacion_item_$item->codigo_item_evaluacion")) {
-                        	
+
                             // Evaluation Item Entrepreneurship
                             $evalItemEntrepreneurship = new EvaluacionItemEmprendimiento();
                             $evalItemEntrepreneurship->codigo_resultado_evaluacion = $evalresultentrepreneurship->codigo_resultado_evaluacion;
@@ -152,19 +152,10 @@ class EvaluacionEmprendimientoController extends Controller
                         }
                     }
 
-                    // Set state evaluation
-                    AsignacionJurado::where('codigo_usuario', '=', Auth::user()->codigo_usuario)->where('seg_codigo_usuario', '=',  $userEntrepreneurship->codigo_usuario)->where('codigo_convocatoria', '=', $program->codigo_convocatoria )
-                        ->update(['codigo_estado' => Estado::getState('evaluated')]);
-
-                    // Prepare response
-                    $response = AsignacionJurado::buildEvaluation(AsignacionJurado::getDataEvaluation($userEntrepreneurship,$program->url_convocatoria));
-                    $response->success = true;
-                    $response->message = 'Felicitaciones has calificado este emprendimiento!!';
-
 					// Commit Transaction
 					DB::commit();
-					return response()->json($response);
-                        
+					return response()->json(['success' => true, 'message' => transtp('evaluations.success')]);
+
                 }catch(\Exception $e){
                     DB::rollback();
                     Log::error($e->getMessage());

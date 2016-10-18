@@ -443,6 +443,13 @@ class Encuesta extends Model {
 				$response->data = $valid->data;
 				return $response;
 			}
+		}elseif(in_array($this->codigo_encuesta, [Innpulsa::$challenge])) {
+			// Aldea valid apply first challenge
+			$valid = Innpulsa::validFirstChallenge($this, $request);
+			if(!$valid->success) {
+				$response->data = $valid->data;
+				return $response;
+			}
 		}
 
 		$response->success = true;

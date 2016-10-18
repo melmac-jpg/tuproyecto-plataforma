@@ -20,4 +20,6 @@
 
 	</section>
 
+	{{-- include survey templates --}}
+	@include('public.surveytemplates')
 @stop
