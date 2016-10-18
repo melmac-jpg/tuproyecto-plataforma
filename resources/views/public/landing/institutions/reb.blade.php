@@ -1,80 +1,22 @@
-<section id="reb-program-call" class="block-vpadding-both">
-	<div class="row valign-middle">
-		<div class="mobile-12 tablet-12 medium-4 columns">
-			<div class="reb-df-logo">
-				<img src="http://static.tuproyecto.com/images/landing/redbavaria/reb-df-logo-2016.png" alt="">
-			</div>
-		</div>
-		<div class="mobile-12 tablet-12 medium-8 columns">
-			<div class="reb-program-call-list">
-				<div class="content-data-list">
-					<h4 class="program-call-list-title landing-color-secondary">Nuestras categorías</h4>
-					<ul class="browse-list-mask mobile-block-grid-1 tablet-block-grid-2 medium-block-grid-2">
-						<li>
-							<div class="item-wrap-list radius text-center program-call-boxes">
-								<ul class="align-center program-box-list">
-									<li class="reb-df-programs-icons">
-										<img src="http://static.tuproyecto.com/images/landing/redbavaria/reb-df-programs-woman-icon.png" alt="">
-									</li>
-									<li class="adf-program-text-box">
-										<h6 class="adf-program-text text-left">Mujer emprendedora</h6>
-									</li>
-								</ul>
-							</div>
-						</li>
-						<li>
-							<div class="item-wrap-list radius text-center program-call-boxes">
-								<ul class="align-center program-box-list">
-									<li class="reb-df-programs-icons">
-										<img src="http://static.tuproyecto.com/images/landing/redbavaria/reb-df-programs-woman-icon.png" alt="">
-									</li>
-									<li>
-										<h6 class="adf-program-text text-left">Reto Bavaria</h6>
-									</li>
-								</ul>
-							</div>
-						</li>
-						<li>
-							<div class="item-wrap-list radius text-center program-call-boxes">
-								<ul class="align-center program-box-list">
-									<li class="reb-df-programs-icons">
-										<img src="http://static.tuproyecto.com/images/landing/redbavaria/reb-df-programs-woman-icon.png" alt="">
-									</li>
-									<li>
-										<h6 class="adf-program-text text-left">País en transición</h6>
-									</li>
-								</ul>
-							</div>
-						</li>
-						<li>
-							<div class="item-wrap-list radius text-center program-call-boxes">
-								<ul class="align-center program-box-list">
-									<li class="reb-df-programs-icons">
-										<img src="http://static.tuproyecto.com/images/landing/redbavaria/reb-df-programs-woman-icon.png" alt="">
-									</li>
-									<li>
-										<h6 class="adf-program-text text-left">Acción climática</h6>
-									</li>
-								</ul>
-							</div>
-						</li>
-						<li>
-							<div class="item-wrap-list radius text-center program-call-boxes">
-								<ul class="align-center program-box-list">
-									<li class="reb-df-programs-icons">
-										<img src="http://static.tuproyecto.com/images/landing/redbavaria/reb-df-programs-woman-icon.png" alt="">
-									</li>
-									<li>
-										<h6 class="adf-program-text text-left">Abierta</h6>
-									</li>
-								</ul>
-							</div>
-						</li>
-					</ul>
-				</div>
-			</div>
-		</div>
-	</div>
+<section id="destapafuturo-navmenu" data-magellan-expedition="unfixed" class="magellan-container">
+	<ul class="subnav-actions inline-list-grid align-center">
+		<li class="opts-nav-subnav">
+			<dl class="anchors-sub-nav destapafuturo-subnav">
+				<dd data-magellan-arrival="destapafuturo-program-call">
+					<a href="#destapafuturo-program-call">RESULTADOS</a>
+				</dd>
+				<dd data-magellan-arrival="destapafuturo-tenth-cycle-stages">
+					<a href="#destapafuturo-tenth-cycle-stages">FASES</a>
+				</dd>
+				<dd data-magellan-arrival="feature-entrepreneurship">
+					<a href="#feature-entrepreneurship">CASOS DE ÉXITO</a>
+				</dd>
+			</dl>
+		</li>
+		<li class="opts-action-subnav has-image no-warp hidedark">
+			<a href="http://redemprendedoresbavaria.net/register" class="button xmedium button-inst-secondary btn-clean-margin radius thin-text">Inscríbete</a>
+		</li>
+	</ul>
 </section>
 
 <section id="reb-tenth-cycle-stages">

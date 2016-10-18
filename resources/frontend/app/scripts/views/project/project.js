@@ -181,6 +181,7 @@ app || (app = {});
 				this.$el.foundation('abide');
 				$(document).foundation('dropdown', 'reflow');
 				$(document).foundation('tab', 'reflow');
+				$(document).foundation('tooltip', 'reflow');
 			}
 
 			// reload plugins
