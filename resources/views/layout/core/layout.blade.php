@@ -146,7 +146,6 @@
 		@include('public.googleanalytics')
 	@endif
 
-
 	{{-- Strip of login and register buttons --}}
 	@if( !in_array(Request::segment(1), ['login', 'register']) && Auth::guest() )
 		@include('public.login.stripsignup')

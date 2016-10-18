@@ -15,27 +15,12 @@
 					<ul class="side-nav-slide">
 						<li><label class="title-side-nav text-sm">Filtrar por Estado</label></li>
 						<li>
-							<input type="radio" name="state" id="state-all" value="" class="check-filter with-gap" <%- state == '' ? 'checked' : '' %> >
-							<label for="state-all">Todos</label>
+							<input type="radio" name="state" id="state-pending" value="8" class="check-filter with-gap" <%- (state == '8' || state == '') ? 'checked' : '' %> >
+							<label for="state-pending">Por evaluar</label>
 						</li>
 						<li>
 							<input type="radio" name="state" id="state-evaluated" value="15" class="check-filter with-gap" <%- state == '15' ? 'checked' : '' %> >
-							<label for="state-evaluated">Evaluado</label>
-						</li>
-						<li>
-							<input type="radio" name="state" id="state-pending" value="8" class="check-filter with-gap" <%- state == '8' ? 'checked' : '' %> >
-							<label for="state-pending">Pendiente</label>
-						</li>
-						<li>
-							<div class="input-field">
-								<select name="industry" id="industry" class="browser-default choice-select-deselect change-choice" required data-placeholder="Selecciona industria" placeholder="Selecciona industria">
-									<option></option>
-									@foreach( App\CategoriaProyecto::getCategoriesList() as $value)
-										<option value="{{ $value->key }}" <%- industry == '{{ $value->key }}' ? 'selected': ''%>>{{ $value->value}}</option>
-									@endforeach
-								</select>
-								<label>Industria:</label>
-							</div>
+							<label for="state-evaluated">Evaluados</label>
 						</li>
 						<li>
 							<div class="input-field">
@@ -126,11 +111,18 @@
 			</div>
 			<div class="content-item-list">
 				<h5 class="title-item-list is-hovered ellipsis"><a href="<%- Route.route('evaluacion.show', {'evaluacion' : nickname_usuario_proyecto, 'program': url_convocatoria}) %>" title=""><%- nombre_usuario_proyecto %></a></h5>
-				<span class="text-sm thin-text gray-base-text">Asignado: <span class="dark-text"><%- window.moment(fecha_asignacion_jurado).format('YYYY-MM-DD') %></span></span>
+				<ul class="no-bullet">
+					<li>
+						<span class="text-sm thin-text gray-base-text"><%- nombre_convocatoria %></span>
+					</li>
+					<li>
+						<span class="text-sm thin-text gray-base-text">Asignado: <span class="dark-text"><%- window.moment(fecha_asignacion_jurado).format('YYYY-MM-DD') %></span></span>
+					</li>
+				</ul>
 			</div>
 
 			<div class="bottom-item-list text-center">
-				<a href="<%- Route.route('evaluacion.show', {'evaluacion' : nickname_usuario_proyecto, 'program': url_convocatoria}) %>" class="button xsmall inst-secondary-outline btn-bold btn-clean-margin radius is-hovered">Evaluar</a>
+				<a href="<%- Route.route('evaluacion.show', {'evaluacion' : nickname_usuario_proyecto, 'program': url_convocatoria}) %>" class="button xsmall inst-secondary-outline btn-bold btn-clean-margin radius is-hovered"><%- evaluation ? 'Consultar' : 'Evaluar' %></a>
 			</div>
 		</div>
 	</script>
@@ -221,51 +213,52 @@
 					</div>
 				</div>
 
-				<div class="tablet-8 medium-9 columns">
-					<div class="submenu-project-evaluation">
-						<ul class="tabs-project-evaluation tabs-sub-nav" data-tab data-tab-init="is_hover:false">
-							<li class="tab-title active">
-								<a href="#evaluation-project-form" title="General" aria-controls="evaluation-project-form">Formato de evaluación</a>
-							</li>
-							<li class="tab-title">
-								<a href="#evaluation-project-program-review" title="{{ transtp('evaluations.titlesurvey') }}" aria-controls="evaluation-project-program-review">{{ transtp('evaluations.titlesurvey') }}</a>
-							</li>
-						</ul>
-					</div>
-					<div class="panel-content-project-evaluation panel-content radius">
-
+				<div class="panel-content-project-evaluation">
+					<div class="tablet-8 medium-9 columns">
+						<div class="submenu-project-evaluation">
+							<ul class="tabs-project-evaluation tabs-sub-nav" data-tab data-tab-init="is_hover:false">
+								<li class="tab-title active">
+									<a href="#evaluation-project-form" title="General" aria-controls="evaluation-project-form">Formato de evaluación</a>
+								</li>
+								<li class="tab-title">
+									<a href="#evaluation-project-program-review" title="{{ transtp('evaluations.titlesurvey') }}" aria-controls="evaluation-project-program-review">{{ transtp('evaluations.titlesurvey') }}</a>
+								</li>
+							</ul>
+						</div>
 						<div class="tabs-content">
 							<div id="evaluation-project-form" class="content active">
-								{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-evaluation-project') ) !!}
-									<div class="inner-section-evaluation">
-										<h5 class="dark-text bold-header clean-header">Formato de evaluación</h5>
-									</div>
-									<dl id="container-item-evaluation" class="inner-contect-evaluation">
-										<!-- Render view id:item-evaluation-tpl -->
-									</dl>
-									<div class="inner-section-evaluation">
-										<div class="row">
-											<div class="small-12 columns">
-												<h6 class="dark-text bold-header clean-header">Comentarios</h6>
-												<div class="input-field">
-													<% if(!evaluation) { %>
-														<textarea placeholder="Comenta aquí" required="required" name="comentario_resultado_evaluacion" id="comentario_resultado_evaluacion" rows="2" class="materialize-textarea validate"></textarea>
-														<label for="comentario_resultado_evaluacion" data-error="El campo esta vació o tiene muy pocos caracteres"></label>
-													<% } else { %>
-														<%- comentario_evaluacion %>
-													<% } %>
-												</div>
-											</div>
+								<div class="content-project-evaluaction panel-content">
+									{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-evaluation-project') ) !!}
+										<div class="inner-section-evaluation">
+											<h5 class="dark-text bold-header clean-header">Formato de evaluación</h5>
 										</div>
-										<% if(!evaluation) { %>
+										<dl id="container-item-evaluation" class="inner-contect-evaluation">
+											<!-- Render view id:item-evaluation-tpl -->
+										</dl>
+										<div class="inner-section-evaluation">
 											<div class="row">
-												<div class="small-12 columns save-section">
-													<button class="right button xsmall sky-blue radius btn-shadow btn-clean-margin" type="submit">Calificar</button>
+												<div class="small-12 columns">
+													<h6 class="dark-text bold-header clean-header">{{ transtp('evaluations.titlecomment') }}</h6>
+													<div class="input-field">
+														<% if(!evaluation) { %>
+															<textarea placeholder="Comenta aquí" required="required" name="comentario_resultado_evaluacion" id="comentario_resultado_evaluacion" rows="2" class="materialize-textarea validate"></textarea>
+															<label for="comentario_resultado_evaluacion" data-error="El campo esta vació o tiene muy pocos caracteres"></label>
+														<% } else { %>
+															<%- comentario_evaluacion %>
+														<% } %>
+													</div>
 												</div>
 											</div>
-										<% } %>
-									</div>
-								{!! Form::close() !!}
+											<% if(!evaluation) { %>
+												<div class="row">
+													<div class="small-12 columns save-section">
+														<button class="right button xsmall sky-blue radius btn-shadow btn-clean-margin" type="submit">Calificar</button>
+													</div>
+												</div>
+											<% } %>
+										</div>
+									{!! Form::close() !!}
+								</div>
 							</div>
 							<div id="evaluation-project-program-review" class="content">
 								<!-- Render program review -->

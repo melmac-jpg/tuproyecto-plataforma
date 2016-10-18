@@ -83,6 +83,8 @@ app || (app = {});
 				// Overwrite id attribute of the model
 				this.model.idAttribute = 'nickname_usuario';
 				this.model.set({'nickname_usuario': this.model.get('nickname_usuario_proyecto')}, {'silent':true});
+
+				$(window).scrollTop(0);
 			}
 			this.itemEvaluationList.reset(this.model.get('preguntas'), { });
 

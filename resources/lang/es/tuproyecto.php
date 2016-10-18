@@ -37,6 +37,7 @@ return [
 	'evaluations' => [
 		'title' => 'Evaluación de emprendimientos',
 		'titlesurvey' => 'Aplicación',
-		'success' => '¡Gracias! tu evaluación ha sido registrada exitosamente.'
+		'titlecomment' => 'Comentario',
+		'success' => '¡Gracias! Tu evaluación ha sido registrada exitosamente.'
 	]
 ];
