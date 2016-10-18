@@ -222,17 +222,17 @@
 				</div>
 
 				<div class="tablet-8 medium-9 columns">
+					<div class="submenu-project-evaluation">
+						<ul class="tabs-project-evaluation tabs-sub-nav" data-tab data-tab-init="is_hover:false">
+							<li class="tab-title active">
+								<a href="#evaluation-project-form" title="General" aria-controls="evaluation-project-form">Formato de evaluación</a>
+							</li>
+							<li class="tab-title">
+								<a href="#evaluation-project-program-review" title="{{ transtp('evaluations.titlesurvey') }}" aria-controls="evaluation-project-program-review">{{ transtp('evaluations.titlesurvey') }}</a>
+							</li>
+						</ul>
+					</div>
 					<div class="panel-content-project-evaluation panel-content radius">
-						<div class="submenu-project-evaluation">
-							<ul class="tabs-project-evaluation tabs-sub-nav" data-tab data-tab-init="is_hover:false">
-								<li class="tab-title active">
-									<a href="#evaluation-project-form" title="General" aria-controls="evaluation-project-form">Formato de evaluación</a>
-								</li>
-								<li class="tab-title">
-									<a href="#evaluation-project-program-review" title="{{ transtp('evaluations.titlesurvey') }}" aria-controls="evaluation-project-program-review">{{ transtp('evaluations.titlesurvey') }}</a>
-								</li>
-							</ul>
-						</div>
 
 						<div class="tabs-content">
 							<div id="evaluation-project-form" class="content active">
