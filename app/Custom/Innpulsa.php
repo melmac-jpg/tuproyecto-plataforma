@@ -126,6 +126,22 @@ class Innpulsa
 			}
 		}
 
+		// Fecha inicio operacion
+		$error = "La fecha en la que la empresa o negocio inició operaciones no puede ser mayor a %s. (Valor actual %s)";
+		if(isset($request['pregunta_1231']) && $request['pregunta_1231'] != '' && $request['pregunta_1231'] > date('Y-m-d')) {
+			$response->success = false;
+			$response->data = sprintf($error, date('Y-m-d'), $request['pregunta_1231']);
+			return $response;
+		}
+
+		// Fecha registro empresa
+		$error = "La fecha de constitución legal de la Empresa (registro ante la Cámara de Comercio) no puede ser mayor a %s. (Valor actual %s)";
+		if(isset($request['pregunta_1232']) && $request['pregunta_1232'] != '' && $request['pregunta_1232'] > date('Y-m-d')) {
+			$response->success = false;
+			$response->data = sprintf($error, date('Y-m-d'), $request['pregunta_1232']);
+			return $response;
+		}
+
 		return $response;
 	}
 
