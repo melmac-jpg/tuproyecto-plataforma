@@ -1194,7 +1194,7 @@
 
 		<div class="row">
 			<div class="tablet-3 columns input-field">
-				<input type="text" name="identificacion_usuario" id="identificacion_usuario" value="<%- identificacion_usuario %>" required class="validate" >
+				<input type="text" name="identificacion_usuario" id="identificacion_usuario" value="<%- identificacion_usuario %>" required class="validate" pattern="number_positive">
 				<label for="identificacion_usuario">Nit (Sin dígito de verificación)</label>
 			</div>
 			<div class="tablet-3 columns input-field">
