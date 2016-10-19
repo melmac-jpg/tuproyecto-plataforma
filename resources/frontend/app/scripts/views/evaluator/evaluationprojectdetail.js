@@ -56,7 +56,6 @@ app || (app = {});
 
 			// Events Listener
 			this.listenTo( this.model, 'change:id_proyecto', this.render );
-			this.listenTo( this.model, 'change:evaluation', this.render );
 			this.listenTo( this.model, 'request', this.loadSpinner );
 			this.listenTo( this.model, 'sync', this.responseServer );
 			this.listenTo( this.itemEvaluationList, 'reset', this.addAll);
@@ -196,7 +195,7 @@ app || (app = {});
 				'text': text,
 				'type': type
 			};
-			_.extend( this.configAlert, config ); 
+			_.extend( this.configAlert, config );
 
 			 //complete proccess
 			window.Misc.removeSpinner({
@@ -209,7 +208,7 @@ app || (app = {});
 								window.Misc.showAlertBox( conf );
 								// Redirect to Content Session Mentoring
 				                url = Route.route('evaluacion.index') ;
-				                Backbone.history.navigate(url, { trigger:true }) 
+				                Backbone.history.navigate(url, { trigger:true })
 							}else{
 								window.Misc.showAlertBox( conf );
 							}

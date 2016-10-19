@@ -67,8 +67,8 @@ class EvaluacionEmprendimientoController extends Controller
 	   	if(!$user instanceof Usuario) {
 	            abort(404);
 	    }
-		$dataEvaluation = AsignacionJurado::getDataEvaluation($user, $request->program);
 
+		$dataEvaluation = AsignacionJurado::getDataEvaluation($user, $request->program);
 		if(!$dataEvaluation instanceof AsignacionJurado) {
             abort(404);
 		}
