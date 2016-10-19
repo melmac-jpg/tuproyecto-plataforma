@@ -362,7 +362,7 @@
 							<div class="card-action project-action-detail">
 								<ul class="inline-list-grid align-center">
 									<!-- Card settings is only seen by the owner or creator -->
-									<% if(this.model.get('owner') || this.model.get('creator')) { %>
+									<% if(owner || creator) { %>
 										<li>
 											<span class="icon-circle-active card-title activator">
 												<i class="mdi mdi-settings"></i>
@@ -386,7 +386,7 @@
 							</div>
 
 							<!-- Card settings is only seen by the owner or creator -->
-							<% if(this.model.get('owner') || this.model.get('creator')) { %>
+							<% if(owner || creator) { %>
 								<div class="card-reveal">
 									<span class="card-title"><i class="mdi mdi-window-close right"></i></span>
 									<ul class="project-list-info">
@@ -394,20 +394,16 @@
 											<label class="label single bold-text dark-text">Ajustes</label>
 											<div id="project-share-container" class="project-top-info-item <%- owner ? 'editable' : '' %>">
 												<ul class="project-share-items no-bullet">
-													<% if(owner){ %>
-														<li class="clearfix">
-															<ul id="buttons-project-privacy-action" class="left no-bullet states-product-privacy">
-																{{-- Render buttoms follows --}}
-															</ul>
-														</li>
-													<% } %>
-													<% if(creator){ %>
-								 						<li>
-															<a href="#" title="Eliminar" class="text-sm gray-dark-text normal-text on-remove-project">
-								 								<i class="mdi mdi-delete-forever mdi-21 gray-base-text vcenter"></i>Eliminar emprendimiento
-															</a>
-														</li>
-													<% } %>
+													<li class="clearfix">
+														<ul id="buttons-project-privacy-action" class="left no-bullet states-product-privacy">
+															{{-- Render buttoms follows --}}
+														</ul>
+													</li>
+							 						<li>
+														<a href="#" title="Eliminar" class="text-sm gray-dark-text normal-text on-remove-project">
+							 								<i class="mdi mdi-delete-forever mdi-21 gray-base-text vcenter"></i>Eliminar emprendimiento
+														</a>
+													</li>
 												</ul>
 											</div>
 										</li>
@@ -428,8 +424,7 @@
 								<li class="tab-title <%- tab=='basico' ? 'active' : '' %>">
 									<a href="#project-basic" title="Información general" class="get-basic-project" aria-controls="project-basic">Información general</a>
 								</li>
-
-								<% if(this.model.get('owner') || this.model.get('creator')) { %>
+								<% if(owner || creator || permissions.see_programs_apply) { %>
 									<li class="tab-title <%- tab=='convocatorias' ? 'active' : '' %>">
 										<a href="#project-programs" title="Convocatorias" class="get-programs-project" aria-controls="project-programs">Convocatorias</a>
 									</li>
