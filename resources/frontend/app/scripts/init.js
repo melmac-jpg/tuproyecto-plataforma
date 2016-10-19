@@ -26,7 +26,7 @@ var app = app || {};
 		*/
 		initialize: function () {
 			this.formatCurrency();
-			this.initApp();
+			// this.initApp();
 			this.disabledButton();
 			this.controlToolNav();
 			this.initConfigForm();
@@ -400,6 +400,15 @@ var app = app || {};
 					step: 30,
 					mask: '9999-19-39',
 					scrollInput: false
+				},
+				'.datebeforepk': {
+					lang: 'es',
+					timepicker: false,
+					format: 'Y-m-d',
+					step: 30,
+					mask: '9999-19-39',
+					scrollInput: false,
+					maxDate: new Date()
 				}
 			}
 
@@ -1309,6 +1318,8 @@ var app = app || {};
 
 			}).then( Globalize.load ).then(function() {
 
+				// initialize globalize settings
+				// -----------------------------
 	        	Globalize.locale( locale );
 	        	window.copCurrency = Globalize.currencyFormatter('COP', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
 	        	window.dolarCurrency = Globalize.currencyFormatter('USD', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
@@ -1316,55 +1327,67 @@ var app = app || {};
 	        	// var formatter = Globalize.formatCurrency(69900.60, "COP", { minimumFractionDigits: 0, maximumFractionDigits: 2 });
 	        	// console.log( 'formatter', formatter, Globalize.numberParser()(formatter) );
 
-	        	$.widget( "ui.sspinner", $.ui.spinner, {
-	        		options: { culture: window.Globalize ? window.Globalize.cldr.locale : null },
+	        	// initialize application
+	        	_this.initApp();
 
-	        		_create: function(){
+	        	// extend spinner widget jquery
+	        	_this.extendSpinnerWidget();
 
-						this.hidden = $('<input type="hidden" value="'+ this.element.val() +'" name="'+ this.element.attr('name') +'">'); // Create a hidden input with the same name and value
-						this.element.removeAttr('name'); // remove the name of the original element
-						this.element.before(this.hidden); // insert the hidden element before the original element
-						return this._super();
-					},
-
-					_refresh: function() {
-
-						this.hidden.val( this._parse(this.element.val()) );
-
-						return this._super();
-					},
-
-					_parse: function( val ) {
-						if ( typeof val === "string" && val !== "" ) {
-							val = window.Globalize && this.options.numberFormat ?
-									Globalize(this.options.culture).numberParser()(val) : +val;
-						}
-
-						return val === "" || isNaN( val ) ? null : val;
-					},
-
-					_format: function( value ) {
-						if ( value === "" ) {
-							return "";
-						}
-
-						if( window.Globalize && this.options.numberFormat ){
-
-							this.options.currency || ( this.options.currency = 'COP' );
-
-							switch( this.options.numberFormat ) {
-								case 'C': return Globalize(this.options.culture).formatCurrency( value, this.options.currency, {minimumFractionDigits: 0, maximumFractionDigits: 10 } ); break;
-
-								default: return Globalize(this.options.culture).formatNumber( value ); break;
-							}
-						}else {
-							return value;
-						}
-					}
-	        	});
-
+	        	// trigger plugin spinner
 	        	_this.spinnerTrigger();
 			});
+        },
+
+        /**
+		* extends of spinner widget JQuery.ui
+        */
+        extendSpinnerWidget: function () {
+        	$.widget( "ui.sspinner", $.ui.spinner, {
+        		options: { culture: window.Globalize ? window.Globalize.cldr.locale : null },
+
+        		_create: function(){
+
+					this.hidden = $('<input type="hidden" value="'+ this.element.val() +'" name="'+ this.element.attr('name') +'">'); // Create a hidden input with the same name and value
+					this.element.removeAttr('name'); // remove the name of the original element
+					this.element.before(this.hidden); // insert the hidden element before the original element
+					return this._super();
+				},
+
+				_refresh: function() {
+
+					this.hidden.val( this._parse(this.element.val()) );
+
+					return this._super();
+				},
+
+				_parse: function( val ) {
+					if ( typeof val === "string" && val !== "" ) {
+						val = window.Globalize && this.options.numberFormat ?
+								Globalize(this.options.culture).numberParser()(val) : +val;
+					}
+
+					return val === "" || isNaN( val ) ? null : val;
+				},
+
+				_format: function( value ) {
+					if ( value === "" ) {
+						return "";
+					}
+
+					if( window.Globalize && this.options.numberFormat ){
+
+						this.options.currency || ( this.options.currency = 'COP' );
+
+						switch( this.options.numberFormat ) {
+							case 'C': return Globalize(this.options.culture).formatCurrency( value, this.options.currency, {minimumFractionDigits: 0, maximumFractionDigits: 10 } ); break;
+
+							default: return Globalize(this.options.culture).formatNumber( value ); break;
+						}
+					}else {
+						return value;
+					}
+				}
+        	});
         },
 
 		/**
@@ -1640,8 +1663,9 @@ var app = app || {};
 					// url: window.Misc.urlFull('js/vendor/phone-codes/phone-codes.js'),
 					// alias: 'phone',
 					// countrycode: '57',
-					// placeholder: '+57(____________'
+					placeholder: '(___)___-____',
 					mask: '(999)999-9999',
+					clearMaskOnLostFocus: false,
 					removeMaskOnSubmit: true
 				},
 				'.percentage-mask': {
@@ -1702,6 +1726,12 @@ var app = app || {};
 					allowPlus: false,
 					unmaskAsNumber: true,
 					removeMaskOnSubmit: true
+				},
+
+				'.full_year': {
+					mask: '9999',
+					placeholder: 'YYYY',
+					clearMaskOnLostFocus: false
 				}
 			};
 

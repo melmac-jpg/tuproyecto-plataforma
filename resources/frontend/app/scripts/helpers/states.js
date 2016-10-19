@@ -150,7 +150,8 @@
 		        'phone': 22,
 		        'percentage': 23,
 		        'integer': 24,
-		        'identification': 25
+		        'identification': 25,
+		        'before_date': 26
 		    },
 
 		    getInstitution: {
