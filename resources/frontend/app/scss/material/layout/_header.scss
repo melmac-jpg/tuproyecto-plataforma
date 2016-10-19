@@ -6,7 +6,7 @@
 	@include box-shadow( 0px 1px 3px rgba($black,.5) );
 	border-top: 4px solid #{$background-header};
 
-	#nav-header, #nav-header-side {
+	#nav-header, #nav-header-side, #nav-bottom-bar {
 		a {
 			&:hover {
 				text-decoration: none;
@@ -164,7 +164,7 @@
 	}
 
 	// tab menu for off canvas menu
-	#nav-header-side {
+	#nav-header-side, #nav-bottom-bar {
 		.tab-bar-section {
 			text-align: left;
 		}

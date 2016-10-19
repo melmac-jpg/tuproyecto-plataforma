@@ -839,8 +839,8 @@ $label-font-family: $font-family-sanfrancisco;//$font-family-frutiger-roman;
 
 $tabbar-bg: $white;
 $tabbar-height: rem-calc(55);
-// $tabbar-icon-width: $tabbar-height;
-// $tabbar-line-height: $tabbar-height;
+$tabbar-icon-width: $tabbar-height;
+$tabbar-line-height: $tabbar-height;
 $tabbar-color: $gray-base;
 $tabbar-middle-padding: 0;//0 rem-calc(10);
 

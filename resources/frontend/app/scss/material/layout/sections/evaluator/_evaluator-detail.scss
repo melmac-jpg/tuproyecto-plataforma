@@ -81,10 +81,16 @@
 				padding: rem-calc(0 20);
 				background-color: $white;
 				@include side-radius(top);
+				@include box-shadow($panel-shadow);
 
 				ul.tabs-project-evaluation {
 					border-bottom: none;
 				}
+			}
+
+			.content-project-evaluaction {
+				padding: 0;
+				@include side-radius(bottom);
 			}
 
 			.inner-contect-evaluation {

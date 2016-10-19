@@ -75,7 +75,17 @@ class AsignacionJurado extends Model
 
 		if(count($data) > 0) {
 			foreach ($data as $project) {
-				$projects[] = AsignacionJurado::buildEvaluation($project);
+
+				$entrepreneurship = new \stdClass();
+				$entrepreneurship->nickname_usuario_proyecto = $project->proyecto->nickname_usuario;
+				$entrepreneurship->imagen_usuario_proyecto = $project->proyecto->imagen_usuario;
+				$entrepreneurship->nombre_usuario_proyecto = $project->proyecto->nombre_usuario;
+				$entrepreneurship->url_convocatoria = $project->url_convocatoria;
+				$entrepreneurship->nombre_convocatoria = $project->nombre_convocatoria;
+				$entrepreneurship->fecha_asignacion_jurado = $project->fecha_asignacion_jurado;
+				$entrepreneurship->evaluation = $project->evaluation;
+
+				$projects[] = $entrepreneurship;
 			}
 		}
 

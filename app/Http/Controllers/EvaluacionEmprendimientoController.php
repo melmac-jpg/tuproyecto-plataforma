@@ -152,18 +152,9 @@ class EvaluacionEmprendimientoController extends Controller
                         }
                     }
 
-                    // Set state evaluation
-                    AsignacionJurado::where('codigo_usuario', '=', Auth::user()->codigo_usuario)->where('seg_codigo_usuario', '=',  $userEntrepreneurship->codigo_usuario)->where('codigo_convocatoria', '=', $program->codigo_convocatoria )
-                        ->update(['codigo_estado' => Estado::getState('evaluated')]);
-
-                    // Prepare response
-                    $response = AsignacionJurado::buildEvaluation(AsignacionJurado::getDataEvaluation($userEntrepreneurship,$program->url_convocatoria));
-                    $response->success = true;
-                    $response->message = transtp('evaluations.success');
-
 					// Commit Transaction
 					DB::commit();
-					return response()->json($response);
+					return response()->json(['success' => true, 'message' => transtp('evaluations.success')]);
 
                 }catch(\Exception $e){
                     DB::rollback();

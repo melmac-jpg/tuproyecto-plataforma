@@ -10,7 +10,6 @@ app || (app = {});
 (function ($, window, document, undefined) {
 
     app.CourseBrowseListView = Backbone.View.extend({
-
         events: {
             //
         },
@@ -66,8 +65,6 @@ app || (app = {});
             dataFilter || (dataFilter = {});
             replace || (replace = false);
 
-            dataFilter.limit = 5;
-
             if(replace) {
                 this.parameters.dataFilter = dataFilter;
             }else{
@@ -101,7 +98,7 @@ app || (app = {});
 
             this.$postsWrap.html('');
             this.collection.forEach( this.addOne, this );
-        },
+        }, 
 
         /**
         * Load spinner on the request
