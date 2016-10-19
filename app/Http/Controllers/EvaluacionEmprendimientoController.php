@@ -151,6 +151,9 @@ class EvaluacionEmprendimientoController extends Controller
                             $evalItemEntrepreneurship->save();
                         }
                     }
+                     // Set state evaluation
+                    AsignacionJurado::where('codigo_usuario', '=', Auth::user()->codigo_usuario)->where('seg_codigo_usuario', '=',  $userEntrepreneurship->codigo_usuario)->where('codigo_convocatoria', '=', $program->codigo_convocatoria )
+                        ->update(['codigo_estado' => Estado::getState('evaluated')]);
 
 					// Commit Transaction
 					DB::commit();
