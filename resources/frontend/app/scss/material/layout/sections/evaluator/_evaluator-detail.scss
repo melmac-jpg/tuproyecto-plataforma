@@ -78,13 +78,22 @@
 			padding: 0;
 
 			.submenu-project-evaluation {
+				// position: relative;
+				// z-index: 1;
 				padding: rem-calc(0 20);
 				background-color: $white;
 				@include side-radius(top);
+				@include box-shadow($panel-shadow);
+				// @include box-shadow( unquote("0px 10px 0px #{$white}, #{$panel-shadow}") );
 
 				ul.tabs-project-evaluation {
 					border-bottom: none;
 				}
+			}
+
+			.content-project-evaluaction {
+				padding: 0;
+				@include side-radius(bottom);
 			}
 
 			.inner-contect-evaluation {

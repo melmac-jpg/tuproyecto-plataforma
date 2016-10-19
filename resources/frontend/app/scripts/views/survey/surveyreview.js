@@ -17,9 +17,12 @@ app || (app = {});
             'click .page-prev-survey': 'onPrevPage'
         },
         parameters: {
-            'pageSize': 10,
-            'typeSurvey': 'pageable',
-            'review': true
+	        'dataFilter' : {},
+			'pageSize': 10,
+			'typeSurvey': 'pageable',
+			'review': true,
+			'params': {},
+			'confirmBtn': true
         },
 
         /**
@@ -28,43 +31,43 @@ app || (app = {});
         initialize: function (opts) {
             _.bindAll(this, 'beforeRender', 'render', 'afterRender');
 
-            // extends parameters
-            if( opts !== undefined && _.isObject(opts.parameters) )
-                this.parameters = $.extend({}, this.parameters, opts.parameters);
+			// extends parameters
+			if( opts !== undefined && _.isObject(opts.parameters) )
+				this.parameters = $.extend({}, this.parameters, opts.parameters);
 
-            // Init Attributes
-            this.$contentQuestions = null;
-            this.surveyQuestions = new app.surveyQuestionsList();
-            this.showHideQuestions = [];
-            this.configAlert = {
-                'wrapper': '#main-wrap',
-                'closeTime': 8000,
-                'speedOpen': 500,
-                'speedClose': 500
-            };
+			// Init Attributes
+			this.$contentQuestions = null;
+			this.surveyQuestions = new app.surveyQuestionsList();
+			this.showHideQuestions = [];
+			this.configAlert = {
+				'wrapper': '#main-wrap',
+				'closeTime': 8000,
+				'speedOpen': 500,
+				'speedClose': 500
+			};
 
-            var _this = this;
-            this.render = _.wrap(this.render, function(render) {
+			var _this = this;
+			this.render = _.wrap(this.render, function(render) {
 
-                _this.trigger('beforeRender');
+				_this.trigger('beforeRender');
 
-                render();
+				render();
 
-                _this.trigger('afterRender');
+				_this.trigger('afterRender');
 
-                return _this;
-            });
+				return _this;
+			});
 
-            // Events Listeners
-            this.listenTo(this.model, 'change:codigo_encuesta', this.render);
-            this.listenTo(this.model, 'change:preguntas', this.renderQuestions);
-            this.listenTo(this.model, 'request', this.loadSpinner);
-            this.listenTo(this.model, 'sync', this.responseServer);
-            this.listenTo(this.surveyQuestions, 'add', this.addOne);
-            this.listenTo(this.surveyQuestions, 'reset', this.addAll);
+			// Events Listeners
+			this.listenTo(this.model, 'change:codigo_encuesta', this.render);
+			this.listenTo(this.model, 'change:preguntas', this.renderQuestions);
+			this.listenTo(this.model, 'request', this.loadSpinner);
+			this.listenTo(this.model, 'sync', this.responseServer);
+			// this.listenTo(this.surveyQuestions, 'add', this.addOne);
+			this.listenTo(this.surveyQuestions, 'reset', this.addAll);
 
-            this.on('beforeRender', this.beforeRender);
-            this.on('afterRender', this.afterRender);
+			this.on('beforeRender', this.beforeRender);
+			this.on('afterRender', this.afterRender);
         },
 
         /**

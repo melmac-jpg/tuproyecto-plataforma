@@ -56,7 +56,6 @@ app || (app = {});
 
 			// Events Listener
 			this.listenTo( this.model, 'change:id_proyecto', this.render );
-			this.listenTo( this.model, 'change:evaluation', this.render );
 			this.listenTo( this.model, 'request', this.loadSpinner );
 			this.listenTo( this.model, 'sync', this.responseServer );
 			this.listenTo( this.itemEvaluationList, 'reset', this.addAll);
@@ -83,6 +82,8 @@ app || (app = {});
 				// Overwrite id attribute of the model
 				this.model.idAttribute = 'nickname_usuario';
 				this.model.set({'nickname_usuario': this.model.get('nickname_usuario_proyecto')}, {'silent':true});
+
+				$(window).scrollTop(0);
 			}
 			this.itemEvaluationList.reset(this.model.get('preguntas'), { });
 
@@ -205,6 +206,9 @@ app || (app = {});
 						if(re.success != undefined) {
 							if( re.success ){
 								window.Misc.showAlertBox( conf );
+								// Redirect to Content Session Mentoring
+				                url = Route.route('evaluacion.index') ;
+				                Backbone.history.navigate(url, { trigger:true })
 							}else{
 								window.Misc.showAlertBox( conf );
 							}
