@@ -11,7 +11,7 @@ use TuProyecto;
 
 use Auth, URL, Input, Queue;
 
-use Custom\Terpel, Custom\Rnai, Custom\Innpulsa, Custom\RedBavaria;
+use Custom\Terpel, Custom\Rnai, Custom\Innpulsa, Custom\RedBavaria, Custom\UniSabana;
 
 class Encuesta extends Model {
 	/**
@@ -443,11 +443,19 @@ class Encuesta extends Model {
 				$response->data = $valid->data;
 				return $response;
 			}
+
 		}elseif(in_array($this->codigo_encuesta, [Innpulsa::$challenge])) {
 			// Aldea valid apply first challenge
 			$valid = Innpulsa::validFirstChallenge($this, $request);
 			if(!$valid->success) {
 				$response->data = $valid->data;
+				return $response;
+			}
+
+		}elseif(in_array($this->codigo_encuesta, [UniSabana::$register])) {
+			// UniSabana registro
+			$response->data = UniSabana::register($this, $request);
+			if(!$response->data instanceof Usuario){
 				return $response;
 			}
 		}
