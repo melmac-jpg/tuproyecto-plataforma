@@ -78,12 +78,12 @@ app || (app = {});
 
 				var pagination = new app.Paginator({
 					className: 'right pagination',
-					collection: this.collection,
+					collection: _this.collection,
 					parameters: {
-						data: this.parameters.dataFilter
+						'nameForm': '#form-filters-evaluation',
+						'data': this.parameters.dataFilter
 					}
 				});
-
 				$(el).html( pagination.render().el );
 
 			}.bind(this));
@@ -100,6 +100,7 @@ app || (app = {});
 						'callBackFilter': function (newDataFilter) {
 							app.AppRouter.navigate( Route.route('evaluacion.index', newDataFilter), {trigger: false, replace: true} );
 							_this.trigger('getData', newDataFilter, true);
+
 						},
 						'dataFilter': _.extend({}, _this.parameters.dataFilter)
 					}

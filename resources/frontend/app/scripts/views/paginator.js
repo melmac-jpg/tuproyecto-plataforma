@@ -23,6 +23,7 @@ app || (app = {});
 			'click li:not(.arrow) a': 'onGetPage'
 		},
 		parameters: {
+			nameForm: '',
 			data: {}
 		},
 
@@ -32,13 +33,14 @@ app || (app = {});
 		initialize: function(opts){
 
 			// extend view parameters
-			if( (opts.parameters !== undefined && _.isObject(opts.parameters)) || (opts.attributes !== undefined && _.isObject(opts.attributes)) )
-				this.parameters = _.extend({}, this.parameters, opts.parameters || opts.attributes );
+            if( opts !== undefined && _.isObject(opts.parameters) )
+				this.parameters = $.extend({}, this.parameters, opts.parameters);
 
 			if( ! this.collection instanceof Backbone.PageableCollection )
 				return;
 
 			//Init Attributes
+			this.$formFilter = this.parameters['nameForm'];
 
 			// Events Listener
 			// this.listenTo( this.collection, 'add', this.addOne );
@@ -150,7 +152,15 @@ app || (app = {});
 			e.preventDefault();
 			e.stopPropagation();
 
-			this.collection.getFirstPage({reset:true, data: this.parameters.data});
+			this.dataFilter = window.Misc.formToJson( this.$formFilter );
+
+			if(this.dataFilter !== undefined ) {
+				this.parameters.dataFilter = this.dataFilter;
+			}else{
+				this.parameters.dataFilter = this.parameters.data;
+			}
+
+			this.collection.getFirstPage({reset:true, data: this.parameters.dataFilter});
 		},
 
 		/**
@@ -160,7 +170,15 @@ app || (app = {});
 			e.preventDefault();
 			e.stopPropagation();
 
-			this.collection.getLastPage({reset:true, data: this.parameters.data});
+			this.dataFilter = window.Misc.formToJson( this.$formFilter );
+
+			if(this.dataFilter !== undefined ) {
+				this.parameters.dataFilter = this.dataFilter;
+			}else{
+				this.parameters.dataFilter = this.parameters.data;
+			}
+
+			this.collection.getLastPage({reset:true, data: this.parameters.dataFilter});
 		},
 
 		/**
@@ -173,8 +191,16 @@ app || (app = {});
 			var _this = this,
 				$link = $(e.currentTarget);
 
+			this.dataFilter = window.Misc.formToJson( this.$formFilter );
+
+			if(this.dataFilter !== undefined ) {
+				this.parameters.dataFilter = this.dataFilter;
+			}else{
+				this.parameters.dataFilter = this.parameters.data;
+			}
+
 			if(this.collection.state.currentPage > this.collection.state.firstPage){
-				this.collection.getPreviousPage({reset:true, data: this.parameters.data});
+				this.collection.getPreviousPage({reset:true, data: this.parameters.dataFilter});
 			}
 		},
 
@@ -188,8 +214,16 @@ app || (app = {});
 			var _this = this,
 				$link = $(e.currentTarget);
 
+			this.dataFilter = window.Misc.formToJson( this.$formFilter );
+
+			if(this.dataFilter !== undefined ) {
+				this.parameters.dataFilter = this.dataFilter;
+			}else{
+				this.parameters.dataFilter = this.parameters.data;
+			}
+
 			if(this.collection.state.currentPage < this.collection.state.lastPage){
-				this.collection.getNextPage({reset:true, data: this.parameters.data});
+				this.collection.getNextPage({reset:true, data: this.parameters.dataFilter});
 			}
 		},
 
@@ -202,7 +236,15 @@ app || (app = {});
 
 			var indx = $(e.currentTarget).attr('href').replace(/^#/, '');
 
-			this.collection.getPage(parseInt(indx), {reset: true, data: this.parameters.data});
+			this.dataFilter = window.Misc.formToJson( this.$formFilter );
+
+			if(this.dataFilter !== undefined ) {
+				this.parameters.dataFilter = this.dataFilter;
+			}else{
+				this.parameters.dataFilter = this.parameters.data;
+			}
+
+			this.collection.getPage(parseInt(indx), {reset: true, data: this.parameters.dataFilter});
 		}
 	});
 
