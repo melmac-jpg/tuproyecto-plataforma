@@ -15,7 +15,6 @@
 			<div class="content-filters-sidemenu scroll-general-v">
 				{!! Form::open(array('url' => null, 'method' => 'POST', 'id' => 'form-filters-project'))  !!}
 					<ul class="side-nav-slide">
-						{{-- <li class="divider"></li> --}}
 						{{-- <li>
 							<input type="checkbox" name="type" id="type-trending" value="trending" class="check-filter filled-in" <%- type == 'trending' ? 'checked' : '' %> >
 							<label for="type-trending">
@@ -237,7 +236,7 @@
 			{{-- header project --}}
 			<div id="project-header-content">
 				<div class="row col-equal-height">
-					<div class="tablet-6 columns">
+					<div class="medium-6 columns">
 						<div class="card card-project-detail <%- owner ? 'editable' : '' %>">
 							<div id="project-main-image" class="card-image wrapper-image-edit image-area-drop">
 								{{-- Render image template--}}
@@ -303,7 +302,7 @@
 						</div>
 					</div>
 
-					<div class="tablet-6 columns">
+					<div class="medium-6 columns">
 						<div class="card card-project-detail-info <%- owner ? 'editable' : '' %>">
 							<div class="card-content project-info-detail">
 								<ul class="project-list-info">
@@ -327,17 +326,17 @@
 													<div class="item-wrap-list radius">
 														<ul class="inline-list-grid align-center">
 															<li class="has-image">
-																<a href="<%= window.Misc.urlFull( 'url_profile' ) %>" class="item-thumb" title="<%- window.Misc.strToNickname(nickname_founder) %>">
+																<a href="<%- window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_founder}) ) %>" class="item-thumb" title="<%- window.Misc.strToNickname(nickname_founder) %>">
 																	<img src="<%- imagen_founder ? imagen_founder : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_founder) %>" class="rounded-img size45">
 																</a>
 															</li>
 															<li>
 																<ul class="no-bullet">
 																	<li>
-																		<h6 class="carduser-namename-user bold-header dark-text clean-header is-hovered"><a href="<%= window.Misc.urlFull( 'url_profile' ) %>" title="<%- 'nombre_founder' %>" class="is-hovered"><%- nombre_founder %></a></h6>
+																		<h6 class="carduser-namename-user bold-header dark-text clean-header is-hovered"><a href="<%- window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_founder}) ) %>" title="<%-nombre_founder %>" class="is-hovered"><%- nombre_founder %></a></h6>
 																	</li>
-																	<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
-																		<li><span class="gray-dark-text text-sm linear-span"><%- nombre_ciudad %>, <%- nombre_pais %></span></li>
+																	<% if( !_.isUndefined(ciudad_founder) &&  !_.isNull(ciudad_founder)) { %>
+																		<li><span class="gray-dark-text text-sm linear-span"><%- ciudad_founder %>, <%- pais_founder %></span></li>
 																	<% } %>
 																</ul>
 															</li>
@@ -361,13 +360,24 @@
 							</div>
 
 							<div class="card-action project-action-detail">
-								<ul class="inline-list-grid">
+								<ul class="inline-list-grid align-center">
+									<!-- Card settings is only seen by the owner or creator -->
+									<% if(owner || creator) { %>
+										<li>
+											<span class="icon-circle-active card-title activator">
+												<i class="mdi mdi-settings"></i>
+											</span>
+										</li>
+									<% } %>
 									<li>
-										<span class="icon-circle-active card-title activator">
-											<i class="mdi mdi-settings"></i>
-										</span>
+										<div class="container-selection-text">
+											<i class="activator-selection mdi mdi-link mdi-24 gray-dark-text vcenter tip-top radius" data-tooltip aria-haspopup="true" title="Haz click para copiar vínculo del proyecto"></i>
+											<span class="selection-text text-sm gray-light-text">
+												<%- window.Misc.urlFull( Route.route('proyecto.proyecto', {'proyecto': nickname_usuario}) ) %>
+											</span>
+										</div>
 									</li>
-									<li>
+									<li class="no-wrap">
 										<div id="project-socials-container" class="text-right" >
 											{{-- Render Socials Group --}}
 										</div>
@@ -375,33 +385,31 @@
 								</ul>
 							</div>
 
-							<div class="card-reveal">
-								<span class="card-title"><i class="mdi mdi-window-close right"></i></span>
-								<ul class="project-list-info">
-									<li>
-										<label class="label single bold-text dark-text">Descripción breve</label>
-										<div id="project-share-container" class="<%- owner ? 'editable' : '' %>">
-											<ul class="no-bullet">
-												<% if(owner){ %>
+							<!-- Card settings is only seen by the owner or creator -->
+							<% if(owner || creator) { %>
+								<div class="card-reveal">
+									<span class="card-title"><i class="mdi mdi-window-close right"></i></span>
+									<ul class="project-list-info">
+										<li>
+											<label class="label single bold-text dark-text">Ajustes</label>
+											<div id="project-share-container" class="project-top-info-item <%- owner ? 'editable' : '' %>">
+												<ul class="project-share-items no-bullet">
 													<li class="clearfix">
 														<ul id="buttons-project-privacy-action" class="left no-bullet states-product-privacy">
 															{{-- Render buttoms follows --}}
 														</ul>
 													</li>
-												<% } %>
-												<% if(creator){ %>
 							 						<li>
-														<a href="#" title="Eliminar" class="text-md gray-dark-text bold-text on-remove-project">
-							 								<i class="mdi mdi-delete-forever mdi-24 gray-light vcenter"></i>
-															Eliminar
+														<a href="#" title="Eliminar" class="text-sm gray-dark-text normal-text on-remove-project">
+							 								<i class="mdi mdi-delete-forever mdi-21 gray-base-text vcenter"></i>Eliminar emprendimiento
 														</a>
 													</li>
-												<% } %>
-											</ul>
-										</div>
-									</li>
-								</ul>
-							</div>
+												</ul>
+											</div>
+										</li>
+									</ul>
+								</div>
+							<% } %>
 						</div>
 					</div>
 				</div>
@@ -416,8 +424,7 @@
 								<li class="tab-title <%- tab=='basico' ? 'active' : '' %>">
 									<a href="#project-basic" title="Información general" class="get-basic-project" aria-controls="project-basic">Información general</a>
 								</li>
-
-								<% if(this.model.get('owner') || this.model.get('creator')) { %>
+								<% if(owner || creator || permissions.see_programs_apply) { %>
 									<li class="tab-title <%- tab=='convocatorias' ? 'active' : '' %>">
 										<a href="#project-programs" title="Convocatorias" class="get-programs-project" aria-controls="project-programs">Convocatorias</a>
 									</li>
@@ -454,11 +461,9 @@
 								<div class="row">
 									<div class="tablet-3 columns">
 										<aside class="data-aside-left">
-											<div class="">
-												<div class="<%- owner ? 'editable' : '' %>">
-													<div id="project-video-container" class="editable-item clearfix ">
-														{{-- Render info video --}}
-													</div>
+											<div class="<%- owner ? 'editable' : '' %>">
+												<div id="project-video-container" class="editable-item clearfix ">
+													{{-- Render info video --}}
 												</div>
 											</div>
 										</aside>

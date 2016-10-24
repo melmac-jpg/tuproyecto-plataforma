@@ -60,8 +60,8 @@ app || (app = {});
 			'register(/)': 'initRegister',
 			'notificaciones(/)': 'getNotificationMain',
 			'discusion/:discusion': 'getDiscussion',
-			'evaluacion/:evaluacion(?*queryString)': 'getEvaluation',
-			'evaluacion(/)': 'getEvaluationProjectsMain'
+			'evaluacion/:evaluacion(?*queryString)': 'getEvaluationProject',
+			'evaluacion(/)(?*queryString)': 'getEvaluationProjectsMain'
 		},
 
 		/**
@@ -171,7 +171,7 @@ app || (app = {});
 
 			//Events handlers
 			this.on('route', this.checkSection );
-			this.on('route:getForumMain route:getPostsCategory route:getForum route:getMentoringMain route:getMentoringQuestion route:getMentoringSession route:getProjectMain route:getProject route:getCallMain route:getCall route:getUser route:getLearnMain route:getLearnCategory route:getCourse route:getCourseContent route:getBlogMain route:getArticleCategory route:getArticle route:getMentoringCalificationTask route:toMentoringEvalSession route:getMarketPlaceMain  route:getMarketPlaceProduct route:getCalendarMain route:getEvent route:getUserMain route:getMarketPlaceSeller route:getMarketPlaceCreateProduct route:getMarketPlaceBuyer route:getMarketPlaceSale, route:getSearchMain route:getGroupMain route:getGroup route:getNotificationMain route:applyToProgram route:getMentoringCreateMentor route:getMentorsMain route:getMentorProfile route:toEvaluationMentor route:getQuestionsMain route:getDiscussion route:getEvaluationProjectsMain route:getEvaluation', this.buildBreadcrumb );
+			this.on('route:getForumMain route:getPostsCategory route:getForum route:getMentoringMain route:getMentoringQuestion route:getMentoringSession route:getProjectMain route:getProject route:getCallMain route:getCall route:getUser route:getLearnMain route:getLearnCategory route:getCourse route:getCourseContent route:getBlogMain route:getArticleCategory route:getArticle route:getMentoringCalificationTask route:toMentoringEvalSession route:getMarketPlaceMain  route:getMarketPlaceProduct route:getCalendarMain route:getEvent route:getUserMain route:getMarketPlaceSeller route:getMarketPlaceCreateProduct route:getMarketPlaceBuyer route:getMarketPlaceSale, route:getSearchMain route:getGroupMain route:getGroup route:getNotificationMain route:applyToProgram route:getMentoringCreateMentor route:getMentorsMain route:getMentorProfile route:toEvaluationMentor route:getQuestionsMain route:getDiscussion route:getEvaluationProjectsMain route:getEvaluationProject', this.buildBreadcrumb );
 			/*handlers*/
 			this.on('route:getForumMain route:getPostsCategory route:getForum', this.fetchTags );
 			this.on('route:getForumMain route:getProject route:getGroup route:getProjectMain route:getCallMain route:getCall', this.triggerTitle );
@@ -200,7 +200,7 @@ app || (app = {});
 		start: function () {
 			var config = { pushState: true };
 
-			if( document.domain.search(/(192.168.1.23|localhost)/gi) != '-1' )
+			if( document.domain.search(/(192.168.1.16|localhost)/gi) != '-1' )
 				config.root = '/plataforma/public/';
 
 			Backbone.history.start( config );
@@ -1274,11 +1274,13 @@ app || (app = {});
 		/**
 		* show list evaluator
 		*/
-		getEvaluationProjectsMain: function () {
+		getEvaluationProjectsMain: function (queryString) {
+
+			var queries = this.parseQueryString(queryString);
 
 			var parameters = {
 				section: 'evaluationList',
-				dataFilter: {}
+				dataFilter: queries
 			};
 
 			this.evaluationProjectBase.parameters = _.extend({}, this.evaluationProjectBase.parameters, parameters);
@@ -1288,25 +1290,24 @@ app || (app = {});
 		/**
 		* show view evaluator
 		*/
-		getEvaluation: function (eval, queryString) {
+		getEvaluationProject: function (projectEval, queryString) {
 
 
-			var program = this.parseQueryString(queryString);
-			
+			var queries = this.parseQueryString(queryString);
+
 			this.projectEvaluationModel = new app.ProjectEvaluationModel();
 			this.projectEvaluationModel.idAttribute = 'nickname_usuario';
-			this.projectEvaluationModel.set({'nickname_usuario': eval}, {'silent':true});
+			this.projectEvaluationModel.set({'nickname_usuario': projectEval}, {'silent':true});
 
-
-            if ( this.evaluationDetailView instanceof Backbone.View ){
-                this.evaluationDetailView.stopListening();
-                this.evaluationDetailView.undelegateEvents();
+            if ( this.evaluationProjectDetailView instanceof Backbone.View ){
+                this.evaluationProjectDetailView.stopListening();
+                this.evaluationProjectDetailView.undelegateEvents();
             }
 
-            this.evaluationDetailView = new app.EvaluationDetailView({ model: this.projectEvaluationModel });
+            this.evaluationProjectDetailView = new app.EvaluationProjectDetailView({ model: this.projectEvaluationModel });
             this.projectEvaluationModel.fetch({
-                data: {program: program.program}
-            }); 
+                data: {program: queries.program}
+            });
 		}
 
 	}) );

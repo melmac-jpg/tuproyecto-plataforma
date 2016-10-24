@@ -3,7 +3,7 @@
 		<li class="opts-nav-subnav">
 			<dl class="anchors-sub-nav destapafuturo-subnav">
 				<dd data-magellan-arrival="destapafuturo-program-call">
-					<a href="#destapafuturo-program-call">CATEGORÍAS</a>
+					<a href="#destapafuturo-program-call">RESULTADOS</a>
 				</dd>
 				<dd data-magellan-arrival="destapafuturo-tenth-cycle-stages">
 					<a href="#destapafuturo-tenth-cycle-stages">FASES</a>
@@ -22,14 +22,14 @@
 <section id="destapafuturo-program-call" class="block-vpadding-both" data-magellan-destination="destapafuturo-program-call">
 	<div class="row valign-middle">
 		<div class="mobile-12 tablet-12 medium-4 columns">
-			<div class="destapafuturo-df-logo">
-				<img src="http://static.tuproyecto.com/images/landing/redbavaria/reb-df-logo-2016.png" alt="">
+			<div class="destapafuturo-df-logo medium-text-right">
+				<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/redbavaria/reb-destapafuturo-landing-infografia-sinfondo.png" alt="">
 			</div>
 		</div>
 		<div class="mobile-12 tablet-12 medium-8 columns">
 			<div class="destapafuturo-program-call-list">
 				<div class="content-data-list">
-					<h4 class="program-call-list-title landing-color-secondary">Nuestras categorías</h4>
+					<h4 class="program-call-list-title landing-color-secondary">Resultados por categoría</h4>
 					<ul class="browse-list-mask mobile-block-grid-1 tablet-block-grid-2 medium-block-grid-2">
 						<li>
 							<a href="http://redemprendedoresbavaria.net/convocatoria/destapa-futuro-mujer-emprendedora">
@@ -494,9 +494,6 @@
 								</ul>
 							</li>
 						</ul>
-
-						<h3 class="title-medium destapafuturo-stats-title-final landing-color-secondary">¿Qué estás esperando para aceptar el reto?</h3>
-
 					</div>
 				</div>
 

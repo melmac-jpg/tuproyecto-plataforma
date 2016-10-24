@@ -8,6 +8,7 @@ return [
 	'conversations' => 'Conversaciones',
 	'documents' => 'Documentos',
 
+	// Convocatorias
 	'programs' => [
 		'apply' => 'Participa',
 		'registered' => 'Ya estas inscrito en esta convocatoria',
@@ -25,8 +26,18 @@ return [
 		'step4' => 'Información complementaria'
 	],
 
+	// Entidades
 	'entities' => [
 		'create' => 'Registro de entidad',
-		'submit' => 'Crear'
+		'submit' => 'Crear',
+		'see' => 'Ver entidad'
+	],
+
+	// Evaluaciones
+	'evaluations' => [
+		'title' => 'Evaluación de emprendimientos',
+		'titlesurvey' => 'Aplicación',
+		'titlecomment' => 'Comentario',
+		'success' => '¡Gracias! Tu evaluación ha sido registrada exitosamente.'
 	]
 ];

@@ -18,30 +18,131 @@ class Innpulsa
 	 * Custom actions send mail challenge.
 	 *
 	 */
-	public function notificationChallenge($job, $dataUser)
+	public function notification($job, $parameters)
 	{
-		//Data User
-		// $user = Usuario::find($dataUser['codigo_usuario']);
+   		try {
+   			// Data User
+   			$query = Usuario::query();
+			$query->select('owner.nombre_usuario as nombre_usuario', 'owner.correo_electronico as correo_electronico', 'usuario.nombre_usuario as nombre_entidad', 'nombre_clase_emprendimiento', 'clase_emprendimiento.codigo_clase_emprendimiento as codigo_clase_emprendimiento');
 
-		// try
-		// {
-		// 	// Mail notification
-		// 	$data = [];
-		// 	$data['_subject'] = Lang::get('innpulsa.mail.subject');
-		// 	$data['_template'] = 'emails.custom.innpulsa.notificationChallenge';
-		// 	$data['_url_user_action'] = $user->getProfileUrl();
-		// 	$data['_name_user_action'] = $user->nombre_usuario;
-		// 	$data['_to'] = $user->correo_electronico;
-		// 	$data['_to_name'] = $user->nombre_usuario;
-		// 	$data['_inst'] = $dataUser['codigo_institucion'];
-		// 	SendEmail::notification($data);
+			$query->join('core.entidad', 'usuario.codigo_usuario', '=', 'entidad.codigo_usuario');
+			$query->join('core.clase_emprendimiento_insti', 'entidad.codigo_clase_empre_insti', '=', 'clase_emprendimiento_insti.codigo_clase_empre_insti');
+			$query->join('core.clase_emprendimiento', 'clase_emprendimiento_insti.codigo_clase_emprendimiento', '=', 'clase_emprendimiento.codigo_clase_emprendimiento');
+			$query->join('seguridad.usuario as owner', 'entidad.seg_codigo_usuario', '=', 'owner.codigo_usuario');
+
+			$query->where('usuario.codigo_usuario', $parameters['codigo_usuario']);
+			$user = $query->first();
+
+			// Mail notification
+			$data = [];
+			$data['_subject'] = trans('innpulsa.mail.subject');
+			$data['_template'] = 'emails.custom.innpulsa.notification';
+			$data['_to'] = $user->correo_electronico;
+			$data['_to_name'] = $user->nombre_usuario;
+			$data['_inst'] = $parameters['codigo_institucion'];
+
+			SendEmail::notification($data);
 
 			// Delete Job
 			$job->delete();
 
-		// }catch(\Exception $e){
-		// 	Log::error(sprintf('%s:%s', 'Innpulsa notification', $e->getMessage()));
-		// }
+		}catch(\Exception $e){
+			Log::error(sprintf('%s:%s', 'Innpulsa notification', $e->getMessage()));
+		}
+	}
+
+   	/**
+	 * Custom valid create survey first challenge.
+	 *
+ 	 * @var Array request $request
+ 	 * @var Encuesta $survey data
+	 */
+	public static function validFirstChallenge(Encuesta $survey, $request)
+	{
+		$response = new \stdClass();
+		$response->success = true;
+
+		// Si registra ventas totales para el año X, obligar a registrar estados financieros para el respectivo año
+		$data = [
+			['ano' => 2013, 'ventas' => 'pregunta_1239', 'activos' => 'pregunta_1390_opcion_1921_campo_1824', 'pasivos' => 'pregunta_1391_opcion_1924_campo_1833', 'patrimonio' => 'pregunta_1392_opcion_1928_campo_1839', 'pyg' => 'pregunta_1393_opcion_1842_campo_1856'],
+
+			['ano' => 2014, 'ventas' => 'pregunta_1238', 'activos' => 'pregunta_1390_opcion_1921_campo_1825', 'pasivos' => 'pregunta_1391_opcion_1924_campo_1834', 'patrimonio' => 'pregunta_1392_opcion_1928_campo_1840', 'pyg' => 'pregunta_1393_opcion_1842_campo_1857'],
+
+			['ano' => 2015, 'ventas' => 'pregunta_1237', 'activos' => 'pregunta_1390_opcion_1921_campo_1826', 'pasivos' => 'pregunta_1391_opcion_1924_campo_1835', 'patrimonio' => 'pregunta_1392_opcion_1928_campo_1841', 'pyg' => 'pregunta_1393_opcion_1842_campo_1858']
+		];
+
+		$error = "Tu empresa o negocio registra ventas (%s) para el año %s, por favor ingrese información de %s para este período.";
+		foreach ($data as $value) {
+			// Ventas
+			if(isset($request[$value['ventas']]) && $request[$value['ventas']] > 0)
+			{
+				// Activos
+				if(!isset($request[$value['activos']]) || $request[$value['activos']] == 0) {
+					$response->success = false;
+					$response->data = sprintf($error, number_format($request[$value['ventas']], 0,'.',','), $value['ano'], 'ACTIVOS');
+					return $response;
+				}
+
+				// pasivos
+				if(!isset($request[$value['pasivos']]) || $request[$value['pasivos']] == 0) {
+					$response->success = false;
+					$response->data = sprintf($error, number_format($request[$value['ventas']], 0,'.',','), $value['ano'], 'PASIVOS');
+					return $response;
+				}
+
+				// patrimonio
+				if(!isset($request[$value['patrimonio']]) || $request[$value['patrimonio']] == 0) {
+					$response->success = false;
+					$response->data = sprintf($error, number_format($request[$value['ventas']], 0,'.',','), $value['ano'], 'PATRIMONIO');
+					return $response;
+				}
+
+				// patrimonio
+				if(!isset($request[$value['pyg']]) || $request[$value['pyg']] == 0) {
+					$response->success = false;
+					$response->data = sprintf($error, number_format($request[$value['ventas']], 0,'.',','), $value['ano'], 'PERDIDAS Y GANANCIAS');
+					return $response;
+				}
+			}
+		}
+
+		// PASIVO + PATRIMONIO - ACTIVOS = 0
+		$data = [
+			['ano' => 2013, 'pasivo_patrimonio' => 'pregunta_1392_opcion_1929_campo_1839', 'activos' => 'pregunta_1390_opcion_1921_campo_1824'],
+			['ano' => 2014, 'pasivo_patrimonio' => 'pregunta_1392_opcion_1929_campo_1840', 'activos' => 'pregunta_1390_opcion_1921_campo_1825'],
+			['ano' => 2015, 'pasivo_patrimonio' => 'pregunta_1392_opcion_1929_campo_1841', 'activos' => 'pregunta_1390_opcion_1921_campo_1826']
+		];
+
+		$error = "El resultado de PASIVO + PATRIMONIO - ACTIVOS debe ser igual a 0 para el año %s, por favor verifique la información financiera para este año. (Valor actual %s)";
+		foreach ($data as $value) {
+			if(isset($request[$value['pasivo_patrimonio']]) && isset($request[$value['activos']]))
+			{
+				$valor = $request[$value['pasivo_patrimonio']] - $request[$value['activos']];
+				if($valor != 0) {
+					$response->success = false;
+					$response->data = sprintf($error, $value['ano'], number_format($valor, 0,'.',','));
+					return $response;
+				}
+			}
+		}
+
+		// Fecha inicio operacion
+		$error = "La fecha en la que la empresa o negocio inició operaciones no puede ser mayor a %s. (Valor actual %s)";
+		if(isset($request['pregunta_1231']) && $request['pregunta_1231'] != '' && $request['pregunta_1231'] > date('Y-m-d')) {
+			$response->success = false;
+			$response->data = sprintf($error, date('Y-m-d'), $request['pregunta_1231']);
+			return $response;
+		}
+
+		// Fecha registro empresa
+		$error = "La fecha de constitución legal de la Empresa (registro ante la Cámara de Comercio) no puede ser mayor a %s. (Valor actual %s)";
+		if(isset($request['pregunta_1232']) && $request['pregunta_1232'] != '' && $request['pregunta_1232'] > date('Y-m-d')) {
+			$response->success = false;
+			$response->data = sprintf($error, date('Y-m-d'), $request['pregunta_1232']);
+			return $response;
+		}
+
+		return $response;
 	}
 
 	/**

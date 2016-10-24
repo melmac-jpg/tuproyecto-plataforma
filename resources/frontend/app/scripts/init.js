@@ -25,8 +25,8 @@ var app = app || {};
 		* Constructor or Initialize Method
 		*/
 		initialize: function () {
-			this.initApp();
 			this.formatCurrency();
+			// this.initApp();
 			this.disabledButton();
 			this.controlToolNav();
 			this.initConfigForm();
@@ -56,6 +56,7 @@ var app = app || {};
 			this.configEllipsis();
 			this.openSocialWindow();
 			this.configInputMask();
+			this.copyingText();
 
 			window.wysiwygConfig = new window.WysiwygConfig();
 
@@ -80,6 +81,10 @@ var app = app || {};
 			        weekdaysMin : 'Do_Lu_Ma_Mi_Ju_Vi_Sá'.split('_')
 				});
 			}
+
+			// Chart global options
+			Chart.defaults.global.defaultFontFamily = '"San Francisco", "Helvetica Neue", Helvetica, Roboto, Arial, sans-serif';
+			Chart.defaults.global.defaultFontSize = 14;
 		},
 
 		/**
@@ -395,6 +400,15 @@ var app = app || {};
 					step: 30,
 					mask: '9999-19-39',
 					scrollInput: false
+				},
+				'.datebeforepk': {
+					lang: 'es',
+					timepicker: false,
+					format: 'Y-m-d',
+					step: 30,
+					mask: '9999-19-39',
+					scrollInput: false,
+					maxDate: new Date()
 				}
 			}
 
@@ -1304,7 +1318,8 @@ var app = app || {};
 
 			}).then( Globalize.load ).then(function() {
 
-
+				// initialize globalize settings
+				// -----------------------------
 	        	Globalize.locale( locale );
 	        	window.copCurrency = Globalize.currencyFormatter('COP', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
 	        	window.dolarCurrency = Globalize.currencyFormatter('USD', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
@@ -1312,55 +1327,67 @@ var app = app || {};
 	        	// var formatter = Globalize.formatCurrency(69900.60, "COP", { minimumFractionDigits: 0, maximumFractionDigits: 2 });
 	        	// console.log( 'formatter', formatter, Globalize.numberParser()(formatter) );
 
-	        	$.widget( "ui.sspinner", $.ui.spinner, {
-	        		options: { culture: window.Globalize ? window.Globalize.cldr.locale : null },
+	        	// initialize application
+	        	_this.initApp();
 
-	        		_create: function(){
+	        	// extend spinner widget jquery
+	        	_this.extendSpinnerWidget();
 
-						this.hidden = $('<input type="hidden" value="'+ this.element.val() +'" name="'+ this.element.attr('name') +'">'); // Create a hidden input with the same name and value
-						this.element.removeAttr('name'); // remove the name of the original element
-						this.element.before(this.hidden); // insert the hidden element before the original element
-						return this._super();
-					},
-
-					_refresh: function() {
-
-						this.hidden.val( this._parse(this.element.val()) );
-
-						return this._super();
-					},
-
-					_parse: function( val ) {
-						if ( typeof val === "string" && val !== "" ) {
-							val = window.Globalize && this.options.numberFormat ?
-									Globalize(this.options.culture).numberParser()(val) : +val;
-						}
-
-						return val === "" || isNaN( val ) ? null : val;
-					},
-
-					_format: function( value ) {
-						if ( value === "" ) {
-							return "";
-						}
-
-						if( window.Globalize && this.options.numberFormat ){
-
-							this.options.currency || ( this.options.currency = 'COP' );
-
-							switch( this.options.numberFormat ) {
-								case 'C': return Globalize(this.options.culture).formatCurrency( value, this.options.currency, {minimumFractionDigits: 0, maximumFractionDigits: 10 } ); break;
-
-								default: return Globalize(this.options.culture).formatNumber( value ); break;
-							}
-						}else {
-							return value;
-						}
-					}
-	        	});
-
+	        	// trigger plugin spinner
 	        	_this.spinnerTrigger();
 			});
+        },
+
+        /**
+		* extends of spinner widget JQuery.ui
+        */
+        extendSpinnerWidget: function () {
+        	$.widget( "ui.sspinner", $.ui.spinner, {
+        		options: { culture: window.Globalize ? window.Globalize.cldr.locale : null },
+
+        		_create: function(){
+
+					this.hidden = $('<input type="hidden" value="'+ this.element.val() +'" name="'+ this.element.attr('name') +'">'); // Create a hidden input with the same name and value
+					this.element.removeAttr('name'); // remove the name of the original element
+					this.element.before(this.hidden); // insert the hidden element before the original element
+					return this._super();
+				},
+
+				_refresh: function() {
+
+					this.hidden.val( this._parse(this.element.val()) );
+
+					return this._super();
+				},
+
+				_parse: function( val ) {
+					if ( typeof val === "string" && val !== "" ) {
+						val = window.Globalize && this.options.numberFormat ?
+								Globalize(this.options.culture).numberParser()(val) : +val;
+					}
+
+					return val === "" || isNaN( val ) ? null : val;
+				},
+
+				_format: function( value ) {
+					if ( value === "" ) {
+						return "";
+					}
+
+					if( window.Globalize && this.options.numberFormat ){
+
+						this.options.currency || ( this.options.currency = 'COP' );
+
+						switch( this.options.numberFormat ) {
+							case 'C': return Globalize(this.options.culture).formatCurrency( value, this.options.currency, {minimumFractionDigits: 0, maximumFractionDigits: 10 } ); break;
+
+							default: return Globalize(this.options.culture).formatNumber( value ); break;
+						}
+					}else {
+						return value;
+					}
+				}
+        	});
         },
 
 		/**
@@ -1636,8 +1663,9 @@ var app = app || {};
 					// url: window.Misc.urlFull('js/vendor/phone-codes/phone-codes.js'),
 					// alias: 'phone',
 					// countrycode: '57',
-					// placeholder: '+57(____________'
+					placeholder: '(___)___-____',
 					mask: '(999)999-9999',
+					clearMaskOnLostFocus: false,
 					removeMaskOnSubmit: true
 				},
 				'.percentage-mask': {
@@ -1698,6 +1726,12 @@ var app = app || {};
 					allowPlus: false,
 					unmaskAsNumber: true,
 					removeMaskOnSubmit: true
+				},
+
+				'.full_year': {
+					mask: '9999',
+					placeholder: 'YYYY',
+					clearMaskOnLostFocus: false
 				}
 			};
 
@@ -1707,6 +1741,84 @@ var app = app || {};
 
 					$el.inputmask( config[selector] );
 				});
+			}
+		},
+
+		/**
+		* delegate event for copy text
+		*/
+		copyingText: function () {
+
+			var _this = this;
+
+			$(document).on('click', '.activator-selection', function(event) {
+
+				var $activator = $(this);
+				var copyTextarea = $activator.next();
+
+				// execute copying text
+				_this.selectElementContents( copyTextarea[0], function () {
+
+					if( $activator.data('tooltip') !== undefined && $activator.data('selector') !== undefined && $activator.hasClass('open') ) {
+
+						var $elTooltip = $('#'+ $activator.data('selector')),
+							oldTitle = $elTooltip.text();
+
+						$elTooltip.html('Vínculo copiado al portapapeles<span class="nub"></span>')
+								  .addClass('was-copied');
+
+						$activator.one('mouseleave.fndtn.tooltip', function (e) {
+
+							$(this).attr('title', oldTitle);
+
+							// remove previous tooltip element
+							Foundation.libs.tooltip.getTip($(this)).remove();
+
+							// create again the tooltip element
+							Foundation.libs.tooltip.create(Foundation.libs.tooltip.S(this));
+						});
+					}
+				});
+			});
+		},
+
+		/**
+		* method for select text for a element
+		* @param Object|element el
+		*/
+		selectElementContents: function(el, callback) {
+			// Copy textarea, pre, div, etc.
+			if (document.body.createTextRange) {
+				// IE
+				var textRange = document.body.createTextRange();
+				textRange.moveToElementText(el);
+				textRange.select();
+				textRange.execCommand("Copy");
+
+				// run callback
+				if( typeof callback == 'function' )
+						callback.call();
+
+			}else if (window.getSelection && document.createRange) {
+				// non-IE
+				var range = document.createRange();
+				range.selectNodeContents(el);
+				var sel = window.getSelection();
+				sel.removeAllRanges();
+				sel.addRange(range);
+
+				try {
+					var successful = document.execCommand('copy');
+					var msg = successful ? 'successful' : 'unsuccessful';
+					console.log('Copy command was ' + msg);
+
+					// run callback
+					if( typeof callback == 'function' )
+						callback.call();
+
+				} catch(err) {
+					console.log('Oops, unable to copy');
+				}
 			}
 		}
 	};

@@ -173,7 +173,38 @@
 			@include box-shadow(0px 2px 2px $iron);
 		}
 
-		// style for content program review
+		// list options share
+		ul.project-share-items {
+			margin-top: rem-calc(20);
+
+			> li {
+				&:not(:last-of-type) {
+					margin-bottom: rem-calc(15);
+				}
+
+				a {
+					display: inline-block;
+					line-height: 1;
+					color: $gray-dark;
+					font: {
+						size: rem-calc($text-small) !important;
+						weight: $font-weight-normal !important;
+					}
+
+					> i {
+						font-size: rem-calc(21) !important;
+						vertical-align: middle !important;
+						color: $gray-base;
+
+						&:first-of-type {
+							margin-right: rem-calc(5);
+						}
+					}
+				}
+			}
+		}
+
+		// styles for content program review
 		.submenu-tabs-review-program {
 			background-color: $white;
 			padding: rem-calc(0 25);
@@ -184,7 +215,6 @@
 				border-bottom: none;
 			}
 		}
-
 		#content-review-program-project {
 
 			.panel-review-program-project {
@@ -232,6 +262,41 @@
 					thead {
 						background-color: $gray-light-alt;
 						border-bottom: none;
+					}
+				}
+			}
+
+			.collapsible-table {
+				border: none;
+				margin: 0;
+				@include box-shadow(none);
+
+				.collapsible-header {
+					padding: 0;
+
+					table {
+						tr:last-of-type {
+							border-bottom: none;
+						}
+					}
+
+					&:hover, &.active {
+						color: #{$secondary-color};
+						* {
+							color: #{$secondary-color};
+						}
+					}
+				}
+
+				.collapsible-body {
+					p {
+						padding: initial;
+						margin: initial;
+					}
+
+					> ul.list-detail-program-review {
+						padding: rem-calc(15 50);
+						background-color: $gray-lighter;
 					}
 				}
 			}

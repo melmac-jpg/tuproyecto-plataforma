@@ -16,15 +16,15 @@
 
 {{-- Pagination template --}}
 <script type="text/template" id="pagination-tpl">
-	<li class="arrow start-page"><a href="#">&lt;</a></li>
-	<li class="arrow prev-page"><a href="#">Anterior</a></li>
+	<li class="arrow start-page"><a href="#!"><i class="mdi mdi-chevron-left"></i></a></li>
+	<li class="arrow prev-page"><a href="#!">Anterior</a></li>
 	<% _.each( items, function(item) { %>
-		<li class="<%= item.classes %>">
+		<li class="<%= item.classes %> <%- !_.contains(item.classes.split(' '), 'active') ? 'waves-effect' : '' %>">
 			<a href="#<%= item.indx %>"><%- item.title %></a>
 		</li>
 	<% }); %>
-	<li class="arrow next-page"><a href="#">Siguiente</a></li>
-	<li class="arrow end-page"><a href="#">&gt;</a></li>
+	<li class="arrow next-page"><a href="#!">Siguiente</a></li>
+	<li class="arrow end-page"><a href="#!"><i class="mdi mdi-chevron-right"></i></a></li>
 </script>
 
 {{-- Button view more template --}}
@@ -1026,9 +1026,9 @@
 	{{-- section Buttons Privacy --}}
 	<script type="text/template" id="buttons-privacy-project-tpl">
 		<li>
-			<a class="action-state-drop text-md gray-light-text" data-dropdown="drop-opts-privacy-<%- nickname_usuario %>" aria-controls="drop-opts-privacy-<%- nickname_usuario %>">
-				<i class="<%- icono_privacidad_contenido %> mdi-21 icon-drop icon-left"></i>
-				<span class="bold-text"><%- nombre_privacidad_contenido %></span>
+			<a class="action-state-drop text-md normal-text gray-dark-text" data-dropdown="drop-opts-privacy-<%- nickname_usuario %>" aria-controls="drop-opts-privacy-<%- nickname_usuario %>">
+				<i class="<%- icono_privacidad_contenido %> mdi-21 icon-drop icon-left gray-base-text"></i>
+				<%- nombre_privacidad_contenido %>
 				<i class="mdi mdi-menu-down mdi-21 icon-drop icon-right"></i>
 			</a>
 			<ul id="drop-opts-privacy-<%- nickname_usuario %>" data-dropdown-content class="friendship-dropdown items-wrap items-checked small radius" aria-hidden="true">
@@ -1194,7 +1194,7 @@
 
 		<div class="row">
 			<div class="tablet-3 columns input-field">
-				<input type="text" name="identificacion_usuario" id="identificacion_usuario" value="<%- identificacion_usuario %>" required class="validate" >
+				<input type="text" name="identificacion_usuario" id="identificacion_usuario" value="<%- identificacion_usuario %>" required class="validate" pattern="number_positive">
 				<label for="identificacion_usuario">Nit (Sin dígito de verificación)</label>
 			</div>
 			<div class="tablet-3 columns input-field">

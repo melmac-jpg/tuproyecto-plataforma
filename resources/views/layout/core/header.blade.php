@@ -247,3 +247,38 @@
 		@endif
 	</ul>
 </aside>
+
+{{-- bottom bar --}}
+{{-- <nav id="nav-bottom-bar" class="bottom-bar hide-for-medium-up fixed">
+	<section class="top-bar-section">
+		<div class="full-width">
+			<ul id="nav-menus-grid" class="inline-list-grid">
+				<li>
+					<ul class="notifications-items inline-list-items right">
+						<!-- Notification dropdowns -->
+						@if (Auth::check())
+							@include('layout.notifydrops')
+						@endif
+					</ul>
+				</li>
+				<li class="has-image">
+					<div class="right md-hamburger">
+						<a href="#" class="left-off-canvas-toggle md-animated-icon bubbleback md-hamburger__icon menu-icon-custom" >
+							<span class="md-hamburger__layer"></span>
+						</a>
+					</div>
+				</li>
+			</ul>
+		</div>
+	</section>
+</nav> --}}
+
+<style>
+	#nav-bottom-bar {
+		position: fixed;
+		background-color: #FFF;
+		bottom: 0px;
+		height: 55px;
+		line-height: 55px;
+	}
+</style>

@@ -181,6 +181,7 @@ app || (app = {});
 				this.$el.foundation('abide');
 				$(document).foundation('dropdown', 'reflow');
 				$(document).foundation('tab', 'reflow');
+				$(document).foundation('tooltip', 'reflow');
 			}
 
 			// reload plugins
@@ -295,8 +296,8 @@ app || (app = {});
 			   }
 			});
 
-			//  View programs is only seen by the owner or creator
-			if(this.model.get('owner') || this.model.get('creator')) {
+			//  View programs is only seen by the owner or creator or permission see_programs_apply
+			if(this.model.get('owner') || this.model.get('creator') || this.model.get('permissions').see_programs_apply) {
 				// Programs
 				this.projectProgramListView = new app.ProjectProgramListView({
 			        collection: this.callList,

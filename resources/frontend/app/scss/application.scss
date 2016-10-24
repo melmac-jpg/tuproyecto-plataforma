@@ -39,7 +39,7 @@
 	@import "components/dropdown";
 	@import "components/waves";
 	// @import "components/modal";
-	// @import "components/collapsible";
+	@import "components/collapsible";
 	// @import "components/chips";
 	// @import "components/materialbox";
 	@import "components/forms/forms";
@@ -238,6 +238,10 @@
 	@import "material/layout/sections/notification/notification-main";
 	// discussion
 	@import "material/layout/sections/discussion/discussion-main";
+	// evaluation project
+	@import "material/layout/sections/evaluator/evaluator-main";
+	@import "material/layout/sections/evaluator/evaluator-browse";
+	@import "material/layout/sections/evaluator/evaluator-detail";
 
 	@import "material/layout/header";
 	@import "material/layout/main";

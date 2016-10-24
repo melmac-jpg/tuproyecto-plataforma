@@ -11,16 +11,18 @@ app || (app = {});
 
     app.EvaluationItemView = Backbone.View.extend({
 
-        tagName: 'tr',
+        tagName: 'dd',
+        className: 'inner-section-evaluation',
         template: _.template( ($('#evaluation-item-tpl').html() || '') ),
         templateOpenQuestion: _.template( ($('#evaluation-open-question-tpl').html() || '') ),
         templateSingleQuestion: _.template( ($('#evaluation-single-answer-tpl').html() || '') ),
         templateMultipleQuestion: _.template( ($('#evaluation-multiple-answer-tpl').html() || '') ),
         events: {
+        	//
         },
         parameters: {
-            renderTemplate: 'templateOpenQuestion',
-            options:  ''
+            renderTemplate: '',
+            options: []
         },
 
         /**
@@ -30,21 +32,20 @@ app || (app = {});
             _.bindAll(this, 'beforeRender', 'render', 'afterRender');
 
             // Extend options parameters
-            if( _.isObject(opts.parameters) ){
-                _.extend(this.parameters, opts.parameters);
-            }
+            if( opts !== undefined && _.isObject(opts.parameters) )
+                this.parameters = _.extend({}, this.parameters, opts.parameters);
 
             //Init Attributes
-            var _this = this; 
-            this.render = _.wrap(this.render, function(render) { 
+            var _this = this;
+            this.render = _.wrap(this.render, function(render) {
 
                 _this.trigger('beforeRender');
 
-                render(); 
+                render();
 
                 _this.trigger('afterRender');
 
-                return _this; 
+                return _this;
             });
 
             // Events Listener
@@ -63,13 +64,12 @@ app || (app = {});
         */
         render: function(){
             var attributes = this.model.toJSON();
-
             attributes.options = this.parameters['options'];
 
             this.$el.html( this.template(attributes) )
                     .fadeIn('slow');
 
-            this.renderInfoAnswer();        
+            this.renderInfoAnswer();
         },
 
         /**
@@ -96,7 +96,6 @@ app || (app = {});
             // reflow foundation plugins
             if( _.has($.fn, 'foundation') ){
                 this.$el.foundation('abide');
-                $(document).foundation('dropdown', 'reflow');
             }
 
             // reload plugins
@@ -105,6 +104,9 @@ app || (app = {});
 
             if( typeof window.initComponent.select2Trigger == 'function' && _.has($.fn, 'select2') )
                 window.initComponent.select2Trigger();
+
+            if( typeof window.initComponent.initConfigForm == 'function' )
+                window.initComponent.initConfigForm();
         },
 
         /*

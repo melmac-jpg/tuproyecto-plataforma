@@ -19,7 +19,7 @@
 			}
 
 			.description-survey {
-				background-color: $color-main-wrap-alt;
+				background-color: $gray-lighter;
 				padding: rem-calc(25);
 				line-height: 1.7;
 			}
@@ -29,7 +29,7 @@
 		#content-asked-questions {
 
 			.grouping-survey-questions {
-				background-color: $color-main-wrap-alt;
+				background-color: $gray-lighter;
 				padding: 0;
 
 				.title-panel {
@@ -85,7 +85,7 @@
 			}
 
 			.item-question-survey {
-				background-color: $color-main-wrap-alt;
+				background-color: $gray-lighter;
 				padding: rem-calc(20 25 20 40);
 
 				&:hover {
@@ -170,7 +170,7 @@
 							top: rem-calc(5);
 							bottom: rem-calc(5);
 						}
-						color: $monsoon; //inherit;
+						color: $charcoal; //inherit;
 					}
 
 					th {

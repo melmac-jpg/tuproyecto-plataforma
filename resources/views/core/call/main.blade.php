@@ -416,7 +416,7 @@
 
 	{{-- template item call list --}}
 	<script type="text/template" id="item-call-list-tpl">
-		<div class="item-wrap-list">
+		<div class="item-wrap-list radius">
 			<div class="row collapse col-equal-height">
 				<div class="mobile-12 tablet-4 medium-3 columns">
 					<div class="top-item-list no-border">
@@ -484,7 +484,7 @@
 											<% if(registered) { %>
 												<span class="text-sm thin-text gray-light-text">{{ transtp('programs.registered') }}</span>
 											<% }else{ %>
-												<a href="<%- window.Misc.urlFull(Route.route('convocatoria.aplicar', {'convocatoria': url_convocatoria, 'step': 'terminos'})) %>" title="" class="button tiny sky-blue radius btn-shadow btn-resetc btn-clean-margin">
+												<a href="<%- window.Misc.urlFull(Route.route('convocatoria.aplicar', {'convocatoria': url_convocatoria, 'step': 'terminos'})) %>" title="" class="is-hovered button tiny inst-secondary-outline radius btn-clean-margin">
 													<i class="mdi mdi-login vtop icon-btn"></i>
 													{{ transtp('programs.apply') }}
 												</a>
