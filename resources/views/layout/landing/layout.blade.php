@@ -6,7 +6,6 @@
 	<head>
 		@include('public.meta')
 
-		{!! HTML::style('css/jquery.ui.min.css') !!}
 		{!! HTML::style('css/vendor-landing.min.css') !!}
 		{!! HTML::style('css/landing.css') !!}
 		{!! HTML::style('css/institution/'.$institution->slug_institucion.'_landing.css') !!}
@@ -23,14 +22,9 @@
 		{{-- Modal base --}}
 		@include('public.modalbase')
 
-		{{-- jQuery Library--}}
-		{{-- <script src="//ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script> --}}
-	    {{-- <script>window.jQuery || document.write() )</script> --}}
-	    {!! HTML::script('js/vendor/jquery.min.js') !!}
+		{{-- js libraries --}}
 	    <script>window.document.url = "{{ URL::to('/') }}";</script>
-	    {{-- jQuery UI--}}
-	    {!! HTML::script('js/vendor/jquery.ui.min.js') !!}
-		{{-- Libraries so: underscore, backbone --}}
+		{{-- Libraries so: jQuery, underscore, backbone --}}
 		{!! HTML::script('js/vendor/vendor-landing.min.js') !!}
 		{!! HTML::script('js/landing.min.js') !!}
 

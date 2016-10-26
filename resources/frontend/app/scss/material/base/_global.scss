@@ -15,6 +15,13 @@
 // a. Styles Base
 // ==============
 
+a:focus {
+  outline: 0;
+}
+*:focus {
+	outline: 0;
+}
+
 .highlight-search {
 	color: $sky-blue !important;
 	font-style: normal;
