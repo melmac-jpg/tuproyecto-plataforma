@@ -204,7 +204,7 @@
 								 			</div>
 								 		</li>
 								 		<li class="text-right">
-											<a href="<%= window.Misc.urlFull( url_profile_proyecto ) %>" title="{{ transtp('entities.see') }}" class="inst-color-secondary text-sm">{{ transtp('entities.see') }}</a>
+											<a href="<%= window.Misc.urlFull( url_profile_proyecto ) %>" title="{{ transtp('entities.see') }}" target="_blank" class="inst-color-secondary text-sm">{{ transtp('entities.see') }}</a>
 										</li>
 								 	</ul>
 								</div>

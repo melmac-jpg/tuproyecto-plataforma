@@ -484,7 +484,7 @@
 											<% if(registered) { %>
 												<span class="text-sm thin-text gray-light-text">{{ transtp('programs.registered') }}</span>
 											<% }else{ %>
-												<a href="<%- window.Misc.urlFull(Route.route('convocatoria.aplicar', {'convocatoria': url_convocatoria, 'step': 'terminos'})) %>" title="" class="is-hovered button tiny white-skyblue radius btn-shadow btn-resetc btn-clean-margin">
+												<a href="<%- window.Misc.urlFull(Route.route('convocatoria.aplicar', {'convocatoria': url_convocatoria, 'step': 'terminos'})) %>" title="" class="is-hovered button tiny inst-secondary-outline radius btn-clean-margin">
 													<i class="mdi mdi-login vtop icon-btn"></i>
 													{{ transtp('programs.apply') }}
 												</a>

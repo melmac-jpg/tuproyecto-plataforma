@@ -67,8 +67,8 @@ class EvaluacionEmprendimientoController extends Controller
 	   	if(!$user instanceof Usuario) {
 	            abort(404);
 	    }
-		$dataEvaluation = AsignacionJurado::getDataEvaluation($user, $request->program);
 
+		$dataEvaluation = AsignacionJurado::getDataEvaluation($user, $request->program);
 		if(!$dataEvaluation instanceof AsignacionJurado) {
             abort(404);
 		}
@@ -151,6 +151,9 @@ class EvaluacionEmprendimientoController extends Controller
                             $evalItemEntrepreneurship->save();
                         }
                     }
+                     // Set state evaluation
+                    AsignacionJurado::where('codigo_usuario', '=', Auth::user()->codigo_usuario)->where('seg_codigo_usuario', '=',  $userEntrepreneurship->codigo_usuario)->where('codigo_convocatoria', '=', $program->codigo_convocatoria )
+                        ->update(['codigo_estado' => Estado::getState('evaluated')]);
 
 					// Commit Transaction
 					DB::commit();

@@ -174,7 +174,7 @@ class AsignacionJurado extends Model
 
 		// Get Questions
 		$query = $evaluation->questions();
-		$query->select('pregunta_encuesta.tipo_campo_pregunta','item_evaluacion_emprendimiento.codigo_grup_opc_eval_pregunta','item_evaluacion_emprendimiento.nombre_item_evaluacion','item_evaluacion_emprendimiento.codigo_item_evaluacion','item_evaluacion_emprendimiento.codigo_pregunta_encuesta','codigo_tipo_evaluacion_item', 'pregunta_encuesta.tipo_pregunta_encuesta','pregunta_encuesta.clase_pregunta_encuesta',
+		$query->select('pregunta_encuesta.tipo_campo_pregunta','item_evaluacion_emprendimiento.codigo_grup_opc_eval_pregunta', 'item_evaluacion_emprendimiento.nombre_item_evaluacion','item_evaluacion_emprendimiento.codigo_item_evaluacion','item_evaluacion_emprendimiento.codigo_pregunta_encuesta','codigo_tipo_evaluacion_item', 'pregunta_encuesta.tipo_pregunta_encuesta','pregunta_encuesta.clase_pregunta_encuesta',
 			DB::raw('(CASE  WHEN item_evaluacion_emprendimiento.codigo_pregunta_encuesta IS NULL THEN item_evaluacion_emprendimiento.nombre_item_evaluacion ELSE pregunta_encuesta.texto_pregunta_encuesta END) as nombre_item'), 'pregunta_padre.texto_pregunta_encuesta as pregunta_padre'
 			);
 		$query->leftJoin('core.pregunta_encuesta', 'item_evaluacion_emprendimiento.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
@@ -261,7 +261,7 @@ class AsignacionJurado extends Model
 
 			// Options Evaluation
 			$query = OpcionEvaluacionPregunta::query();
-			$query->select('codigo_grup_opc_eval_pregunta','codigo_opc_eval_pregunta','nombre_opc_eval_pregunta', 'valor_opc_eval_pregunta');
+			$query->select('codigo_grup_opc_eval_pregunta','codigo_opc_eval_pregunta','nombre_opc_eval_pregunta');
 			$query->whereIn('codigo_grup_opc_eval_pregunta', $arQuestions->unique('codigo_grup_opc_eval_pregunta')->pluck('codigo_grup_opc_eval_pregunta')->all());
 			$query->where('codigo_estado', Estado::getState('active'));
 			$object->options = $query->get();

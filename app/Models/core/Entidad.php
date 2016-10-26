@@ -218,7 +218,6 @@ class Entidad extends BaseModel {
 				]);
 		    	$query->whereNotNull('usuario.imagen_usuario');
 		    	$query->where('dato_entidad.codigo_privacidad_contenido', '=', PrivacidadContenido::getPrivacy('public'));
-		   		$query->orderBy('entidad.codigo_entidad','desc');
     		break;
 		}
 
@@ -226,18 +225,16 @@ class Entidad extends BaseModel {
 			$query->where('dato_entidad.codigo_categoria_proyecto', Input::get('category'));
 		}
 
+		// Get total posts
+		$total_entries = $query->count();
+
+        // Get posts
    		$query->orderByRaw('important desc');
    		$query->orderBy('entidad.contador_like','desc');
    		$query->orderBy('entidad.contador_comentario','desc');
    		$query->orderBy('entidad.codigo_entidad','desc');
+    	$data = $query->skip(Input::get('offset'))->take(Input::get('limit'))->get();
 
-		// Get total posts
-		$total_entries = $query->get()->count();
-
-    	$query->skip(Input::get('offset'))->take(Input::get('limit'));
-
-        // Get posts
-		$data = $query->get();
 		if(count($data) > 0) {
 			foreach ($data as $entity) {
 				$entidad = new \stdClass();
@@ -370,11 +367,19 @@ class Entidad extends BaseModel {
 		$object->ciudad_founder = $entity->ciudad_founder;
 		$object->pais_founder = $entity->pais_founder;
 
+		// Permissions
+		$object->permissions = self::getPermissions();
 		// Secure srcparams
 		$object->srcparams = TuProyecto::encryptSrcParams([$entity->codigo_entidad, Recurso::getResource('proyectos.gestion')]);
 		return $object;
    	}
 
+	public static function getPermissions()
+  	{
+		$permissions = new \stdClass();
+		$permissions->see_programs_apply = Auth::check() && Auth::user()->can('see-programs-apply') ? true : false;
+  		return $permissions;
+  	}
 
    	/**
 	 * Job Queue notification mail.

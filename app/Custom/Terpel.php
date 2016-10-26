@@ -30,51 +30,6 @@ class Terpel
     }
 
    	/**
-	 * Custom actions insert register terpel.
-	 *
- 	 * @var Array request $request
- 	 * @var Encuesta $survey data
-	 */
-	public static function register(Encuesta $survey, $request)
-	{
-		// Valid survey
-		if(isset($request['pregunta_561'])) {
-			$answer = RespuestaEncuesta::where('respuesta_encuesta.codigo_pregunta_encuesta', 561)->where('respuesta_encuesta.texto_respuesta_encuesta', $request['pregunta_561'])->first();
-			if($answer instanceof RespuestaEncuesta) {
-				return "Ya se encuentra registrado una institución con este código DANE.";
-			}
-		}
-
-		if( (!isset($request['pregunta_570']) && !isset($request['pregunta_571'])) || ($request['pregunta_570'] == 0 && $request['pregunta_571'] == 0) ) {
-			return "Debe ingresar el número total de estudiantes de primaria y/o secundaria de la institución.";
-		}
-
-		// prepare data user
-		$data = [];
-		$data['correo_electronico'] =  isset($request['pregunta_576']) ? trim($request['pregunta_576']) :'';
-		$data['nombre_usuario'] =  isset($request['pregunta_578']) ? trim($request['pregunta_578']) :'';
-		$data['primer_apellido_persona'] =  isset($request['pregunta_580']) ? trim($request['pregunta_580']) :'';
-		$data['segundo_apellido_persona'] =  isset($request['pregunta_581']) ? trim($request['pregunta_581']) :'';
-		$data['password'] =  isset($request['pregunta_577']) ? $request['pregunta_577'] :'';
-
-		$user = Usuario::getUserMail($data['correo_electronico']);
-		if($user instanceof Usuario) {
-			$userSurvey = UsuarioEncuesta::where('codigo_encuesta', '=', $survey->codigo_encuesta)->where('codigo_usuario', '=', $user->codigo_usuario)->first();
-			if($userSurvey instanceof UsuarioEncuesta) {
-				return "Ya se encuentra registrado un docente líder con este correo electrónico.";
-			}
-		}else{
-			$user = Usuario::store($data);
-			if(RegistroSesion::getConfirmEmail()) {
-				Usuario::sendConfirmacionEmail($user);
-			}
-			UsuarioInstitucion::getUserInstitution($user->codigo_usuario);
-		}
-
-		return $user;
-	}
-
-   	/**
 	 * Custom actions create project terpel.
 	 *
  	 * @var Array request $request
