@@ -6,12 +6,11 @@
 <head>
 	@include('public.meta')
 
-	{!! HTML::style('css/jquery.ui.min.css') !!}
-	{!! HTML::style('css/vendor.min.css') !!}
+	{!! HTML::style('css/vendor.min.2294191c45fef7cf.css') !!}
 	@if( !in_array(Request::segment(1), ['muro', 'foro']) )
-		{!! HTML::style('css/application.css') !!}
+		{!! HTML::style('css/application.91cf54ea9a542b32.css') !!}
 	@else
-		{!! HTML::style('css/app.css') !!}
+		{!! HTML::style('css/app.6649ad72ad2df163.css') !!}
 	@endif
 	{!! HTML::style('css/institution/'.App\RegistroSesion::getInstitutionSlug().'.css') !!}
 
@@ -111,21 +110,15 @@
 
 	</div>
 
-	{{-- jQuery Library--}}
-	{{-- <script src="//ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script> --}}
-    {{-- <script>window.jQuery || document.write() )</script> --}}
-    {!! HTML::script('js/vendor/jquery.min.js') !!}
+	{{-- js libraries --}}
     <script>window.document.url = "{{ URL::to('/') }}";</script>
-    {{-- jQuery UI--}}
-    {!! HTML::script('js/vendor/jquery.ui.min.js') !!}
-	{{-- Libraries so: foundation, underscore, backbone --}}
-	{!! HTML::script('js/vendor/vendor.min.js') !!}
-	{{-- {{ HTML::script('js/vendor/chosen.jquery.js') }} --}}
-	{!! HTML::script('js/app.min.js') !!}
+    {{-- Libraries so: jQuery, foundation, underscore, backbone --}}
+	{!! HTML::script('js/vendor/vendor.min.2fbf40b602c67fd4.js') !!}
+	{!! HTML::script('js/app.min.8a504a7ea4ec5423.js') !!}
 
 	@if (Auth::check() && $app->environment('production'))
 		{{-- Realtime script --}}
-		{!! HTML::script('js/realtime.app.js') !!}
+		{!! HTML::script('js/realtime.app.9443b857070c3666.js') !!}
 	@endif
 
 	{{-- Facebook SDK --}}

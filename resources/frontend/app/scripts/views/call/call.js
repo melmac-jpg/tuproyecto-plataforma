@@ -121,6 +121,8 @@ app || (app = {});
 				duration = window.moment.duration( diff ),
 				interval = 1000;
 
+			// console.log( window.moment.duration(duration.asDays(), 'days').format('DD'), currentDate, closingDate, this.model.get('fecha_cierre_registro') );
+
 			if( !closingDate.isValid() || !this.model.get('opened') ){
 
 				// overwrite time

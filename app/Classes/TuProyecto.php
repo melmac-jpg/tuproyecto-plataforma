@@ -326,4 +326,32 @@ class TuProyecto
 	    $string = preg_replace("/[^a-z0-9_\s-]/", "", $string);
 	    return $string;
 	}
+
+	/**
+	 *
+	 *
+	*/
+	public static function parseFileJSON($pathFile)
+	{
+		$jsonString = file_get_contents($pathFile);
+		$objFile = json_decode($jsonString, true);
+
+		return $objFile;
+	}
+
+	/**
+	 *
+	 *
+	*/
+	public static function assetEnv($assetsObj, $refFile = '', $onProduction = false)
+	{
+
+		if( !$onProduction ) {
+			return $refFile;
+
+		} else {
+
+			return $assetsObj[$refFile];
+		}
+	}
 }

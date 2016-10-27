@@ -123,18 +123,6 @@
 		<div class="small-12 columns">
 			<ul class="list-program-stages tabs slick-tabs" data-tab >
 				<li class="tab-title tab-item-stage" style="width: {{ 100 / 8 }}%">
-					<a href="#panel2-1" aria-controls="panel2-1">
-						<div class="item-stage-box text-center">
-							<label class="stage-number label single gray-base-text text-lg bold-text">Fase 1</label>
-							<span class="stage-title thin-text text-md">Convocatoria</span>
-							<span class="icon-circle xsmall icon-42 gray-light">
-								<i class="mdi landing-color-secondary mdi-bullhorn"></i>
-							</span>
-						</div>
-						<span class="vline-timeline"></span>
-					</a>
-				</li>
-				<li class="tab-title tab-item-stage" style="width: {{ 100 / 8 }}%">
 					<a href="#panel2-2" aria-controls="panel2-2">
 						<div class="item-stage-box text-center">
 							<label class="stage-number label single gray-base-text text-lg bold-text">Fase 2</label>
@@ -218,6 +206,18 @@
 						<span class="vline-timeline"></span>
 					</a>
 				</li>
+				<li class="tab-title tab-item-stage" style="width: {{ 100 / 8 }}%">
+					<a href="#panel2-1" aria-controls="panel2-1">
+						<div class="item-stage-box text-center">
+							<label class="stage-number label single gray-base-text text-lg bold-text">Fase 1</label>
+							<span class="stage-title thin-text text-md">Convocatoria</span>
+							<span class="icon-circle xsmall icon-42 gray-light">
+								<i class="mdi landing-color-secondary mdi-bullhorn"></i>
+							</span>
+						</div>
+						<span class="vline-timeline"></span>
+					</a>
+				</li>
 			</ul>
 		</div>
 	</div>
@@ -227,16 +227,9 @@
 	<div class="row">
 		<div class="small-12 columns">
 			<div class="stage-program-content tabs-content slick-content">
-				<section class="content" id="panel2-1">
-					<div class="panel-content radius text-center stage-description-box">
-						<h2 class="title-small landing-color-secondary"><b>Convocatoria </b></h2><span class="current-stage">(fase actual)</span>
-						<p class="text-paragraph-medium stage-description-text">Difusión en medios del programa y apertura de las inscripciones.</p>
-					</div>
-				</section>
-
 				<section class="content" id="panel2-2">
 					<div class="panel-content radius text-center stage-description-box">
-						<h2 class="title-small landing-color-secondary"><b>Evaluación</b></h2>
+						<h2 class="title-small landing-color-secondary"><b>Evaluación</b></h2><span class="current-stage">(fase actual)</span>
 						<p class="text-paragraph-medium stage-description-text">Evaluación y selección online de los mejores emprendimientos por jurados con experiencia en evaluación de proyectos y en el ecosistema de emprendimiento para que pasen a la fase de capacitaciones.</p>
 					</div>
 				</section>
@@ -274,6 +267,12 @@
 					<div class="panel-content radius text-center stage-description-box">
 						<h2 class="title-small landing-color-secondary"><b>Premiación</b></h2>
 						<p class="text-paragraph-medium stage-description-text">Entrega del capital semilla no reembolsable por categoría después de una presentación final ante jurados expertos y empresarios reconocidos en una final que será transmitida en vivo.</p>
+					</div>
+				</section>
+				<section class="content" id="panel2-1">
+					<div class="panel-content radius text-center stage-description-box">
+						<h2 class="title-small landing-color-secondary"><b>Convocatoria </b></h2>
+						<p class="text-paragraph-medium stage-description-text">Difusión en medios del programa y apertura de las inscripciones.</p>
 					</div>
 				</section>
 			</div>

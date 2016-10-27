@@ -6,9 +6,8 @@
 	<head>
 		@include('public.meta')
 
-		{!! HTML::style('css/jquery.ui.min.css') !!}
-		{!! HTML::style('css/vendor-landing.min.css') !!}
-		{!! HTML::style('css/landing.css') !!}
+		{!! HTML::style('css/vendor-landing.min.e9a8996cf0a97fb3.css') !!}
+		{!! HTML::style('css/landing.47dc8a6ba475baea.css') !!}
 		{!! HTML::style('css/institution/'.$institution->slug_institucion.'_landing.css') !!}
 		{{-- Modernizr --}}
 		{!! HTML::script('js/vendor/modernizr.min.js') !!}
@@ -23,20 +22,15 @@
 		{{-- Modal base --}}
 		@include('public.modalbase')
 
-		{{-- jQuery Library--}}
-		{{-- <script src="//ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script> --}}
-	    {{-- <script>window.jQuery || document.write() )</script> --}}
-	    {!! HTML::script('js/vendor/jquery.min.js') !!}
+		{{-- js libraries --}}
 	    <script>window.document.url = "{{ URL::to('/') }}";</script>
-	    {{-- jQuery UI--}}
-	    {!! HTML::script('js/vendor/jquery.ui.min.js') !!}
-		{{-- Libraries so: underscore, backbone --}}
-		{!! HTML::script('js/vendor/vendor-landing.min.js') !!}
-		{!! HTML::script('js/landing.min.js') !!}
+		{{-- Libraries so: jQuery, underscore, backbone --}}
+		{!! HTML::script('js/vendor/vendor-landing.min.65d4549561152c7a.js') !!}
+		{!! HTML::script('js/landing.min.4a2a559b0445e5e3.js') !!}
 
 		@if (Auth::check())
 			{{-- Realtime script --}}
-			{!! HTML::script('js/realtime.app.js') !!}
+			{!! HTML::script('js/realtime.app.9443b857070c3666.js') !!}
 		@endif
 		{{-- <script src="//localhost:35729/livereload.js"></script> --}}
 

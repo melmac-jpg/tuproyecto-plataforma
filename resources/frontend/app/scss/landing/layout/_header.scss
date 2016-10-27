@@ -108,7 +108,7 @@
 			.has-dropdown {
 				> a {
 					padding: {
-						right: rem-calc($topbar-link-padding) !important;
+						right: $topbar-link-padding !important;
 					}
 					&:after{
 						right: rem-calc(-10);
