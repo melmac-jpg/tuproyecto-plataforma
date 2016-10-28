@@ -70,7 +70,9 @@ app || (app = {});
                 window.initComponent.select2Trigger();
 
             if( typeof window.initComponent.initConfigForm == 'function' )
-                window.initComponent.initConfigForm(); 
+                window.initComponent.initConfigForm();
+
+            $(".button-collapse").sideNav( {edge: 'left'} );
 
 			return this;
 		},
@@ -210,7 +212,7 @@ app || (app = {});
 					var attributes = {
 						state: '',
 						industry: '',
-						program: '', 
+						program: '',
 						dataFilter: ''
 					};
 

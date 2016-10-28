@@ -128,8 +128,6 @@ app || (app = {});
 
 			var codEntity = $(e.target).find('option:selected').val();
 
-			console.log( 'onChoiceEntity::', codEntity );
-
 			window.Misc.setSpinner( this.$('#content-data-entity-program') );
 			$.get(window.Misc.urlFull( Route.route('convocatoria.aplicar.validacion', {codigo_convocatoria: this.parameters.programModel.get('codigo_convocatoria'), codigo_usuario: codEntity}) ), this.responseValidateProgram);
 		},
