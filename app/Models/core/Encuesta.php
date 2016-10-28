@@ -11,7 +11,7 @@ use TuProyecto;
 
 use Auth, URL, Input, Queue;
 
-use Custom\Terpel, Custom\Rnai, Custom\Innpulsa, Custom\RedBavaria, Custom\UniSabana;
+use Custom\Terpel, Custom\Innpulsa, Custom\RedBavaria;
 
 class Encuesta extends Model {
 	/**
