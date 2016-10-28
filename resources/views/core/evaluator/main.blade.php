@@ -6,11 +6,15 @@
 	{{-- panel filters --}}
 	<script type="text/template" id="evaluation-sidemenu-filter-tpl">
 		<div class="wrapper-side-nav radius sticky-side-nav">
-			<a href="#" class="toggle-slide-drop on">
+			<a href="#" class="toggle-slide-collapse button-collapse hide-for-tablet-up" data-activates="slide-out">
+				<i class="mdi mdi-filter mdi-21 vcenter gray-base"></i>
+				<span class="title-side-nav text-sm">Filtrar</span>
+			</a>
+			<a href="#" class="toggle-slide-drop show-for-tablet-up">
 				<i class="mdi mdi-filter mdi-21 vcenter gray-base"></i>
 				<span class="title-side-nav text-sm">Filtrar el contenido</span>
 			</a>
-			<div class="content-filters-sidemenu scroll-general-v">
+			<div id="slide-out" class="content-filters-sidemenu scroll-general-v">
 				{!! Form::open(array('url' => null, 'method' => 'POST', 'id' => 'form-filters-evaluation'))  !!}
 					<ul class="side-nav-slide">
 						<li><label class="title-side-nav text-sm">Filtrar por Estado</label></li>
@@ -62,7 +66,7 @@
 
 	{{-- List evaluation projects --}}
 	<script type="text/template" id="evaluation-project-list-tpl">
-		<div class="row">
+		<div class="row mobile-collapse tablet-uncollapse">
 			<div class="small-12 columns">
 
 				<div class="wrap-pagination">
@@ -74,8 +78,10 @@
 				<div class="fx-main-content">
 
 					<div class="fx-col-left">
-						<div id="side-menu-filter" class="filter-side-nav-left">
-							{{-- Render side menu filter --}}
+						<div id="wrapper-filter-bar" class="sticky-filter-top">
+							<div id="side-menu-filter" class="filter-side-nav-left">
+								{{-- Render side menu filter --}}
+							</div>
 						</div>
 					</div>
 

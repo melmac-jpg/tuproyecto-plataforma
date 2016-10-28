@@ -66,7 +66,7 @@
 			}
 
 			@media #{$mobile-only}, #{$small-only} {
-				padding: rem-calc(10);
+				padding: rem-calc(20 10);
 
 				.text-banner {
 					font: {

@@ -21,6 +21,7 @@ $tabs-menu-height: rem-calc(50) !default;
 .tabs, .tabs-navigation, .tabs-sub-nav, .tabs-sub-nav-alt {
 
 	overflow-x: auto;
+	overflow-y: hidden;
   white-space: nowrap;
 
   dd, .tab-title {
