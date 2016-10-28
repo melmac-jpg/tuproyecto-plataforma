@@ -21,7 +21,7 @@
 								<ul class="right inline-list-items hide-for-medium-up sign-in-links singin-buttons-top-menu">
 									@if(Auth::guest())
 										<li>
-											<a href="{{ URL::route('register') }}" class="button large radius button-inst-secondary">{{ transtp('register') }}</a>
+											<a href="{{ URL::route('register') }}" class="button small radius button-inst-secondary">{{ transtp('register') }}</a>
 										</li>
 										<li>
 											<a href="{{ URL::route('login') }}" title="Iniciar sesión" class="circle-outline small icon-24 icon-login-land circle-shadow"><i class="mdi mdi-login"></i></a>

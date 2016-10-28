@@ -151,7 +151,6 @@ app || (app = {});
 
             if( typeof window.initComponent.initConfigForm == 'function' )
                 window.initComponent.initConfigForm();
-
 		},
 
 		/**
