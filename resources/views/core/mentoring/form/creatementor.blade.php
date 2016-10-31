@@ -25,7 +25,7 @@
 							<div class="small-12 columns">
 								<h4 class="thin-header sky-blue-text">Experiencia profesional</h4>
 								<p class="clean-bottom gray-dark-text"> ¿Qué roles ha desempeñado durante su carrera profesional? ¿Qué experiencia le gustaría compartir en una relación de mentoría? ¿De qué logros se siente más orgulloso?</p>
-								<textarea required name="experiencia_usuario" id="experiencia_usuario" cols="50" rows="2" pattern="min_char_textarea" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200" placeholder="Descripción"><%- experiencia_usuario %></textarea>
+								<textarea required name="experiencia_usuario" id="experiencia_usuario" cols="50" rows="2" pattern="min_char_textarea" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200" placeholder="Descripción"></textarea>
 							</div>
 						</div>
 
@@ -92,7 +92,7 @@
 								<ul class="no-bullet list-separator">
 									@foreach( App\EtapaProyecto::getStages() as $value)
 										<li>
-											<input type="checkbox" name="codigo_etapa_proyecto_{{ $value->codigo_etapa_proyecto }}" id="codigo_etapa_proyecto_{{ $value->codigo_etapa_proyecto }}" value="{{ $value->codigo_etapa_proyecto }}" class="filled-in" <%- (_.contains(stage_mentoring, {{ $value->codigo_etapa_proyecto }}) ? 'checked' : '')%> >
+											<input type="checkbox" data-abide-validator="onChecked"  data-relchecks="checkbox-group" name="codigo_etapa_proyecto_{{ $value->codigo_etapa_proyecto }}" id="codigo_etapa_proyecto_{{ $value->codigo_etapa_proyecto }}" value="{{ $value->codigo_etapa_proyecto }}"  <%- (_.contains(stage_mentoring, {{ $value->codigo_etapa_proyecto }}) ? 'checked' : '')%> >
 											<label for="codigo_etapa_proyecto_{{ $value->codigo_etapa_proyecto }}">	
 												{{ $value->nombre_etapa_proyecto }}
 												<span class="text-sm">{{ $value->descripcionetapa_proyecto }}</span>
@@ -100,6 +100,19 @@
 										</li>
 									@endforeach
 								</ul>
+							</div>
+						</div>
+						<div class="row">
+							<div class="small-6 columns input-field">
+								<h4 class="thin-header sky-blue-text">Linkedin</h4>
+								<input type="text" name="linkedin_usuario" id="linkedin_usuario" value="<%- linkedin_usuario %>" placeholder="https://linkedin.com" pattern="url" class="validate">
+								<label for="linkedin_usuario" data-error="La url no es valida."></label>
+							</div>
+							<div class="small-6 columns input-field">
+								<h4 class="thin-header sky-blue-text">Adjunto Hoja de vida</h4>
+								<section id="wrap-documents" class="">
+									{{-- Render Documents --}}
+								</section>
 							</div>
 						</div>
 
@@ -127,3 +140,5 @@
 		</section>
 	</div>
 </div>
+
+

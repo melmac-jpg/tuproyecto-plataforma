@@ -94,7 +94,7 @@ class AdjuntoUsuarioController extends Controller {
 				   			// Prepare response
 							$response = AdjuntoUsuario::buildAttached(AdjuntoUsuario::getDataAttached($attachedUser->codigo_adjunto, $attachedUser->codigo_usuario));
 							$response->success = true;
-		
+
 							// Commit Transaction
 							DB::commit();
 							return Response::json($response);

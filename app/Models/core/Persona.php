@@ -73,11 +73,11 @@ class Persona extends Model
             });
     	}
 
-   		$query->orderBy('persona.codigo_persona','desc');
 
 		// Get total posts
-		$total_entries = $query->get()->count();
+		$total_entries = $query->count();
 
+   		$query->orderBy('persona.codigo_persona','desc');
 		// Get posts
 		$data = $query->skip(Input::get('offset'))->take(Input::get('limit'))->get();
 

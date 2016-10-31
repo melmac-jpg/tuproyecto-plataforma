@@ -1189,6 +1189,10 @@
 								<div id="mentor-level-development-container" class="editable-item">
 									{{-- Render info level development --}}
 								</div>
+
+								<div id="mentor-socials-container" class="editable-item">
+									{{-- Render info Socials --}}
+								</div>
 							</div>
 
 						</div>

@@ -82,6 +82,7 @@ app || (app = {});
 
             this.$el.html( this.template(attributes) );
             // Initialize attributes
+            this.$wrapperDocuments = this.$('#wrap-documents');
 
             // overwrite model id attribute
             if( this.model.changed.codigo_usuario !== undefined ) {
@@ -190,6 +191,17 @@ app || (app = {});
                 reset: true
             });
 
+            // Instance of Documents of Advice
+            this.mentorAttachments = new app.MentorAttachments({
+                el: this.$wrapperDocuments,
+                model: this.model,
+                parameters: {
+                    //
+                }
+            });
+
+            this.mentorAttachments.render();
+
             this.ready();
 
         },
@@ -256,6 +268,7 @@ app || (app = {});
             this.$('#mentor-profile-main-image').html( this.templateMainImg( this.model.toJSON()) );
             this.ready();
         },
+
 
         // ===============================================================
         //              start of image uploader crop

@@ -62,8 +62,9 @@ app || (app = {});
                 var pagination = new app.Paginator({
                     className: 'right pagination inner-title-section',
                     collection: _this.collection,
-                    attributes: {
-                        data: _this.parameters.dataFilter
+                    parameters: {
+                        'nameForm': '#form-filter-questions',
+                        'data': this.parameters.dataFilter
                     }
                 });
 

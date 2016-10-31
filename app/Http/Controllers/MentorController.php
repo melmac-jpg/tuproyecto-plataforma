@@ -57,7 +57,6 @@ class MentorController extends Controller
      */
     public function store(Request $request)
     {
-
         if ($request->ajax()) {
             $data = $request->all();
             $user = Usuario::find(Auth::user()->codigo_usuario);
@@ -69,6 +68,7 @@ class MentorController extends Controller
 
                 $user->experiencia_usuario = $request->input("experiencia_usuario");
                 $user->imagen_usuario = $request->input("imagen_usuario");
+                $user->linkedin_usuario = $request->input("linkedin_usuario");
                 $user->save();
 
                 $person = Persona::where('codigo_usuario', '=', $user->codigo_usuario)->first();
@@ -89,7 +89,6 @@ class MentorController extends Controller
                         $stageMentorinUser = EtapaMentoria::where('codigo_usuario', '=', $user->codigo_usuario)->where('codigo_etapa_proyecto', $item->codigo_etapa_proyecto)->first();
                         if(!$stageMentorinUser instanceof EtapaMentoria){
                             $stageMentoring = new EtapaMentoria();
-                            $stageMentoring->codigo_persona = $person->codigo_persona;
                             $stageMentoring->codigo_usuario = $user->codigo_usuario;
                             $stageMentoring->codigo_etapa_proyecto = $request->input("codigo_etapa_proyecto_$item->codigo_etapa_proyecto");
                             $stageMentoring->codigo_estado = Estado::getState('active');
@@ -183,7 +182,6 @@ class MentorController extends Controller
      */
     public function update(Request $request, $id)
     {
-        // dd($request->all());
         if($request->ajax()) {
             // Decrypt src-params
             list($codigo_usuario) = TuProyecto::decryptSrcParams($id);

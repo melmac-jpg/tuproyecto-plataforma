@@ -16,10 +16,10 @@ module.exports = function(grunt) {
 			options: {
 				banner: '/*! <%= pkg.name %> - v<%= pkg.version %> - <%= grunt.template.today("yyyy-mm-dd") %> */\n',
 				compress: {
-					drop_console: true
+					drop_console: false
 				},
-				beautify: false,
-				mangle: true
+				beautify: true,
+				mangle: false
 				// mangle: {
 				// 	except: ['moment']
 				// }
@@ -335,12 +335,14 @@ module.exports = function(grunt) {
 							'./app/scripts/views/mentoring/mentoringcalificationtask.js',
 							'./app/scripts/views/mentoring/mentoringcalificationtaskitem.js',
 							'./app/scripts/views/mentoring/mentoringcalificationtasklist.js',
-							'./app/scripts/views/mentoring/form/editmentor.js',
+							'./app/scripts/views/mentoring/form/editmentor.js', 
 							'./app/scripts/views/mentoring/form/mentoreditassistance.js',
 							'./app/scripts/views/mentoring/form/mentoreditexperience.js',
 							'./app/scripts/views/mentoring/form/mentoreditexpertise.js',
 							'./app/scripts/views/mentoring/form/creatementor.js',
 							'./app/scripts/views/mentoring/form/mentorleveldevelopment.js',
+							'./app/scripts/views/mentoring/form/mentoreditsocials.js',
+							'./app/scripts/views/mentoring/form/mentorattachments.js',
 							'./app/scripts/views/mentoring/editmentorspecialities.js',
 							'./app/scripts/views/mentoring/mentorspecialitiesitem.js',
 							'./app/scripts/views/mentoring/editpersoneconomicsectorlist.js',
@@ -828,5 +830,5 @@ module.exports = function(grunt) {
 	grunt.loadNpmTasks('grunt-cache-bust');
 
 	// Default task(s).
-	grunt.registerTask('default', ['cssmin', 'sass', 'uglify', 'copy', 'cacheBust:production', 'watch']);
+	grunt.registerTask('default', ['cssmin', 'sass', 'uglify', 'copy', 'cacheBust:original', 'watch']);
 };

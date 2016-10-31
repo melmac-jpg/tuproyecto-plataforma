@@ -38,7 +38,8 @@ app || (app = {});
                 'expertise': {'nameView': 'mentorEditExpertise', 'nameClassView': 'MentorEditExpertise', 'renderTo': '#drop-edit-form-alt'},
                 'specialities': {'nameView': 'mentorEditSpecialities', 'nameClassView': 'MentorEditSpecialities', 'renderTo': false},
                 'economics': {'nameView': 'editPersonEconomicSectorList', 'nameClassView': 'EditPersonEconomicSectorList', 'renderTo': false},
-                'level-development': {'nameView': 'mentorEditLevelDevelopment', 'nameClassView': 'MentorEditLevelDevelopment', 'renderTo': '#drop-edit-form-alt'}
+                'level-development': {'nameView': 'mentorEditLevelDevelopment', 'nameClassView': 'MentorEditLevelDevelopment', 'renderTo': '#drop-edit-form-alt'},
+                'socials': {'nameView': 'mentorEditSocials', 'nameClassView': 'MentorEditSocials', 'renderTo': '#drop-edit-form-alt'}
             };
 
             var _this = this;
@@ -169,6 +170,15 @@ app || (app = {});
                     };
 
                     _this.renderViewToEdit('economics', params);
+                },
+
+                'socials' : function() {
+
+                    _this.renderViewToEdit('socials', {
+                        parameters: {
+                            'dropdown': _this.editForms['socials'].renderTo
+                        }
+                    });
                 },
 
                 'default' : function() {
