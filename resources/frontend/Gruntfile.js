@@ -1,7 +1,6 @@
 module.exports = function(grunt) {
 
 	var matchdep = require('matchdep');
-			path = require('path');
 
 	// Filter devDependencies (with config string indicating file to be required)
 	matchdep.filterDev('grunt-contrib-*', './package.json').forEach(grunt.loadNpmTasks);
@@ -107,7 +106,11 @@ module.exports = function(grunt) {
 						 	'./app/libs/Materialize/js/forms.js',
 						 	'./app/libs/Materialize/js/cards.js',
 						 	'./app/libs/Materialize/js/scrollspy.js',
+						 	'./app/libs/Materialize/js/hammer.min.js',
+						 	'./app/libs/Materialize/js/jquery.hammer.js',
+						 	'./app/libs/Materialize/js/slider.js',
 						 	'./app/libs/Materialize/js/collapsible.js',
+						 	'./app/libs/Materialize/js/sideNav.js',
 						 	'./app/libs/foundation/js/foundation.js',
 						 	'./app/libs/underscore/underscore.js',
 						 	'./app/libs/backbone/backbone.js',
@@ -581,7 +584,7 @@ module.exports = function(grunt) {
 		// sass - scss compile
 		sass: {
 			options: {
-				style: 'expanded',//'compressed',
+				style: 'compressed',
 				sourcemap: 'none',
 				compass: true,
 				update: false

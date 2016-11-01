@@ -158,7 +158,7 @@ var app = app || {};
 			$('select').material_select();
 			$('input[data-abide-validator*=maxLength], textarea[data-abide-validator*=maxLength], input[length], textarea[length]').characterCounter();
 
-			$(document).off('focus blur', '.tagsinput input');
+			// $(document).off('focus blur', '.tagsinput input');
 			$(document).on('focus', '.tagsinput input', function (e) {
 
 				var $inputEl = $(e.target);
@@ -768,6 +768,13 @@ var app = app || {};
 					wrapperClassName: 'sticky-wrapper-side-menu',
 					responsiveWidth: true,
 					getWidthFrom: $('.left-off-canvas-menu')
+				},
+
+				'.sticky-filter-top': {
+					wrapperClassName: 'sticky-wrapper-filter-top',
+					responsiveWidth: true,
+					topSpacing: 59,
+					getWidthFrom: $('#wrapper-filter-bar')
 				}
 			}
 			for (var selector in config){
@@ -1632,7 +1639,7 @@ var app = app || {};
 					alias: 'currency',
 					unmaskAsNumber: true,
 					removeMaskOnSubmit: true,
-					min: 0,
+					min: undefined,
 					onBeforeMask: function (value, opts) {
 
 						var processedValue = value || 0;
@@ -1859,6 +1866,7 @@ var app = app || {};
 					return  textFld.length > maxLength ? false : true;
 				},
 				maxWords: function  (el, required, parent) {
+
 					var $el = $(el),
 						textFld = $el.val(),
 						maxLength = parseInt( $el.data('maxlen') ),

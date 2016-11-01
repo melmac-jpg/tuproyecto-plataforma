@@ -28,6 +28,14 @@
 @media #{$mobile-only} {
 
 	@include block-grid-html-classes($size:mobile-only,$include-spacing:false);
+
+	/*
+	* Main Container
+	* --------------
+	*/
+	#{$main-wrap} {
+		padding-top: 0;
+	}
 }
 
 // Small Resolution Mobile-only
@@ -45,6 +53,8 @@
 	* --------------
 	*/
 	#{$main-wrap} {
+		padding-top: 0;
+
 		/**
 		* =========================
 		* Styles for learns section

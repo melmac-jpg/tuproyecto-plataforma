@@ -131,4 +131,12 @@
 			}
 		}
 	}
+
+	@media #{$mobile-only}, #{$small-only} {
+
+		.fx-col-left, .fx-col-right {
+			// width: 100%;
+			z-index: 80;
+		}
+	}
 }

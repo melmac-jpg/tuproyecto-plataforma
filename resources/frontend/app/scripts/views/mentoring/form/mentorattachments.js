@@ -51,7 +51,7 @@ app || (app = {});
             });
 
             // Events Listener
-            this.listenTo( this.model, 'change', this.render );
+            // this.listenTo( this.model, 'change', this.render );
             this.listenTo( this.model, 'request', this.loadSpinner );
             this.listenTo( this.model, 'sync', this.responseServer );
 
@@ -201,7 +201,7 @@ app || (app = {});
 					}
 				},
 				deleteFile: {
-					enabled: false,
+					enabled: true,
 					endpoint: window.Misc.urlFull(Route.route('adjunto.usuario.index')),
 					customHeaders: {
 						'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content'),
@@ -322,6 +322,10 @@ app || (app = {});
         itemWasLoaded: function ($itemFile, fileObj) {
 
             $itemFile.find('.preview-link').attr('href', fileObj.direccion_adjunto);
+
+            var $fieldFile = this.$('#direccion_adjunto');
+
+            $fieldFile.val( fileObj.direccion_adjunto );
 
             this.onReadyFile();
         }

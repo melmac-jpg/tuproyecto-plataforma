@@ -101,7 +101,7 @@ app || (app = {});
 			this.$el.html( this.template(attributes) );
 
 			// Initialize attributes
-
+			this.$wrapperDocuments = this.$('#wrap-documents');
 			// overwrite model id attribute
 			if( this.model.changed.id !== undefined ) {
 
@@ -201,6 +201,17 @@ app || (app = {});
 				data: {codigo_usuario: this.model.get('codigo_usuario')},
 				reset: true
 			});
+
+			// Instance of Documents of Advice
+            this.mentorAttachments = new app.MentorAttachments({
+                el: this.$wrapperDocuments,
+                model: this.model,
+                parameters: {
+                    //
+                }
+            });
+
+            this.mentorAttachments.render();
 
 			if( this.editMentor )
 				this.editMentor.render();

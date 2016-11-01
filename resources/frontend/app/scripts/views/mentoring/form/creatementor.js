@@ -446,10 +446,37 @@ app || (app = {});
         },
 
         onStore: function (e) {
-
             e.preventDefault();
+
             var data = window.Misc.formToJson( e.target );
-            this.mentorModel.save( data, {patch: true, wait: true} );
+
+            var valid = this.validRequiredFields(data);
+
+            if(!valid.required){
+                 window.Misc.showAlertBox( valid.config );
+            }else{
+                this.mentorModel.save( data, {patch: true, wait: true} );
+            }
+
+        },
+
+        /**
+        * Valid required fields
+        */
+        validRequiredFields: function (data) {
+
+            var valid = { 'required': true };
+
+            if( data.linkedin_usuario.length == 0 &&  data.direccion_adjunto.length == 0 ){
+                
+                var valid = {
+                    'config': { 'text': 'Los campos linkedin u hoja de vida son requeridos por favor ingresar alguno de los dos.', 'type': 'alert' },
+                    'required': false
+                };
+
+               return valid;
+            }  
+            return valid;
         }
 
    });
