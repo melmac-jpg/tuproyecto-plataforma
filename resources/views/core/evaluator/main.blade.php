@@ -6,6 +6,7 @@
 	{{-- panel filters --}}
 	<script type="text/template" id="evaluation-sidemenu-filter-tpl">
 		<div class="wrapper-side-nav radius sticky-side-nav">
+
 			<a href="#" class="toggle-slide-collapse button-collapse hide-for-tablet-up" data-activates="slide-out">
 				<i class="mdi mdi-filter mdi-21 vcenter gray-base"></i>
 				<span class="title-side-nav text-sm">Filtrar</span>
@@ -14,6 +15,7 @@
 				<i class="mdi mdi-filter mdi-21 vcenter gray-base"></i>
 				<span class="title-side-nav text-sm">Filtrar el contenido</span>
 			</a>
+
 			<div id="slide-out" class="content-filters-sidemenu scroll-general-v">
 				{!! Form::open(array('url' => null, 'method' => 'POST', 'id' => 'form-filters-evaluation'))  !!}
 					<ul class="side-nav-slide">

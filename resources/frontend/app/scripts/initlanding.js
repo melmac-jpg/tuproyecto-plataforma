@@ -738,6 +738,16 @@ var app = app || {};
 			$('input[data-abide-validator*=maxLength], textarea[data-abide-validator*=maxLength], input[length], textarea[length]').characterCounter();
 		},
 
+		validateFieldOne: function(form, originalSelf, e) {
+
+			var settings = form.data(Foundation.libs.abide.attr_name(true) + '-init') || {};
+
+			clearTimeout(Foundation.libs.abide.timer);
+			Foundation.libs.abide.timer = setTimeout(function () {
+				Foundation.libs.abide.validate([originalSelf], e);
+			}.bind(originalSelf), settings.timeout);
+		},
+
 		/**
 		* to validate forms with Editor
 		*/
@@ -745,22 +755,70 @@ var app = app || {};
 
 			var _this = this;
 
+			$('form[data-abide]').on('submit.fndtn.abide', function(e) {
+
+				var is_ajax = /ajax/i.test( Foundation.libs.abide.S(e.target).attr(Foundation.libs.abide.attr_name()) );
+				return Foundation.libs.abide.validate( Foundation.libs.abide.S(e.target).find('input, textarea, select').not("[data-abide-ignore]").get(), e, is_ajax );
+			});
+
 			$(document).on('invalid.fndtn.abide valid.fndtn.abide', 'form[data-abide]', function (e) {
 
-				var $invalid_fields = $(this).find('[aria-invalid]:not([type="submit"])');
-
-				return _this.validateFields($invalid_fields);
-			})
-			.on('blur.fndtn.abide change.fndtn.abide', 'input, textarea, select', function (e) {
-
-				$invalid_fields = $(this).filter('[aria-invalid]:not([type="submit"])');
+				var $invalid_fields = $(this).find('input:not([type="submit"]), select, textarea');
 
 				_this.validateFields($invalid_fields);
 			})
-			.on('keydown.fndtn.abide', function (e) {
-				$invalid_fields = $(this).filter('[aria-invalid]:not([type="submit"])');
+			.on('blur.fndtn.abide change.fndtn.abide', 'input:not(:radio,:checkbox,[data-abide-ignore],[type="submit"]), textarea:not([data-abide-ignore]), select:not([data-abide-ignore])', function (e) {
 
-				_this.validateFields($invalid_fields);
+				// overwrite foundation validation
+				var form = Foundation.libs.abide.S($(e.target).closest('form[data-abide]')[0]).attr('novalidate', 'novalidate'),
+					settings = form.data(Foundation.libs.abide.attr_name(true) + '-init') || {};
+
+				var id = this.getAttribute('id'),
+                	eqTo = form.find('[data-equalto="'+ id +'"]');
+	            // old settings fallback
+	            // will be deprecated with F6 release
+	            if (settings.validate_on_blur && settings.validate_on_blur === true) {
+	              _this.validateFieldOne(form, this, e);
+	            }
+	            // checks if there is an equalTo equivalent related by id
+	            if(typeof eqTo.get(0) !== "undefined" && eqTo.val().length){
+	              _this.validateFieldOne(form, eqTo.get(0), e);
+	            }
+	            // new settings combining validate options into one setting
+	            if (settings.validate_on === 'change') {
+	              _this.validateFieldOne(form, this, e);
+	            }
+
+	            // customize validation
+				_this.validateFields(this);
+			})
+			.on('keydown.fndtn.abide', 'input:not(:radio,:checkbox,[data-abide-ignore],[type="submit"]), textarea:not([data-abide-ignore]), select:not([data-abide-ignore])', function (e) {
+
+				// overwrite foundation validation
+				var form = Foundation.libs.abide.S($(e.target).closest('form[data-abide]')[0]).attr('novalidate', 'novalidate'),
+					settings = form.data(Foundation.libs.abide.attr_name(true) + '-init') || {};
+
+				var id = this.getAttribute('id'),
+	                eqTo = form.find('[data-equalto="'+ id +'"]');
+	            // old settings fallback
+	            // will be deprecated with F6 release
+	            if (settings.live_validate && settings.live_validate === true && e.which != 9) {
+	              _this.validateFieldOne(form, this, e);
+	            }
+	            // checks if there is an equalTo equivalent related by id
+	            if(typeof eqTo.get(0) !== "undefined" && eqTo.val().length){
+	              _this.validateFieldOne(form, eqTo.get(0), e);
+	            }
+	            // new settings combining validate options into one setting
+	            if (settings.validate_on === 'tab' && e.which === 9) {
+	              _this.validateFieldOne(form, this, e);
+	            }
+	            else if (settings.validate_on === 'change') {
+	              _this.validateFieldOne(form, this, e);
+	            }
+
+	            // customize validation
+				_this.validateFields(this);
 			});
 		},
 
@@ -768,6 +826,8 @@ var app = app || {};
 		* validate fields
 		*/
 		validateFields: function ($invalid_fields) {
+
+			$invalid_fields = $($invalid_fields);
 
 			if( !$invalid_fields || !$invalid_fields.length )
 				return;
@@ -777,14 +837,15 @@ var app = app || {};
 			$invalid_fields.each(function(index, el) {
 
 				var $fieldValid = $(el);
-				var switchClass = window.Misc.strToBool( $fieldValid.attr('aria-invalid') );
-				$fieldValid.parents('.textarea-post').toggleClass('error', switchClass);
+				var invalidClass = $fieldValid.attr('data-invalid') !== undefined ? true : false;
+				$fieldValid.parents('.textarea-post').toggleClass('error', invalidClass);
 
+				if( !$fieldValid.is(':checkbox,:radio') ) {
+					$fieldValid.toggleClass('valid', !invalidClass);
+					$fieldValid.toggleClass('invalid', invalidClass);
+				}
 
-				$fieldValid.toggleClass('valid', !switchClass);
-				$fieldValid.toggleClass('invalid', switchClass);
-
-				if( !switchClass ) _return = switchClass;
+				if( !invalidClass ) _return = invalidClass;
 			});
 
 			return _return;
@@ -944,6 +1005,14 @@ var app = app || {};
 			},
 			validators: {
 				maxLength: function(el, required, parent) {
+					// validate required and patterns again
+					var el_patterns = this.pattern(el),
+						value = el.value.trim(),
+						valid_length = (required) ? (el.value.length > 0) : true,
+						el_validation = true;
+					el_validation = (el_patterns[1].test(value) && valid_length ||
+										!required && el.value.length < 1 || $(el).attr('disabled')) ? true : false;
+
 					var $el = $(el),
 						textFld = $el.val(),
 						maxLength = parseInt( $el.data('maxlen') ) || parseInt( $el.attr('length') ),
@@ -954,9 +1023,17 @@ var app = app || {};
 						$counter.insertAfter($el);
 					}
 
-					return  textFld.length > maxLength ? false : true;
+					return  textFld.length > maxLength || !el_validation ? false : true;
 				},
 				maxWords: function  (el, required, parent) {
+					// validate required and patterns again
+					var el_patterns = this.pattern(el),
+						value = el.value.trim(),
+						valid_length = (required) ? (el.value.length > 0) : true,
+						el_validation = true;
+					el_validation = (el_patterns[1].test(value) && valid_length ||
+										!required && el.value.length < 1 || $(el).attr('disabled')) ? true : false;
+
 					var $el = $(el),
 						textFld = $el.val(),
 						maxLength = parseInt( $el.data('maxlen') ),
@@ -967,7 +1044,7 @@ var app = app || {};
 					$counter.text( (maxLength-hasLength) +' Palabras' );
 					$counter.insertAfter($el);
 
-					return  hasLength > maxLength ? false : true;
+					return  hasLength > maxLength || !el_validation ? false : true;
 				},
 				onChecked: function(el, required, parent) {
 					var $el = $(el);
