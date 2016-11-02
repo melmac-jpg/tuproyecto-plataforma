@@ -294,7 +294,7 @@
 				<div id="info-calification-evaluation">
 					<% if( codigo_tipo_evaluacion_item == window._tp.typeItemEvaluation[('select')] ) {  %>
 
-						<% if(!_.isNull(calification) && !_.isUndefined(calification) && calification != '' ) { %>
+						<% if(evaluation) { %>
 							<ul>
 								<% _.chain(options).filter(function(option) { return calification == option.codigo_opc_eval_pregunta; }).each(function (option) { %>
 									<li><span class="text-md"><%- option.nombre_opc_eval_pregunta %></span></li>

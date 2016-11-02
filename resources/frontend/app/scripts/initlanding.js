@@ -763,11 +763,11 @@ var app = app || {};
 
 			$(document).on('invalid.fndtn.abide valid.fndtn.abide', 'form[data-abide]', function (e) {
 
-				var $invalid_fields = $(this).find('input:not([type="submit"]), select, textarea');
+				var $invalid_fields = $(this).find('[data-invalid]:not([type="submit"])');
 
 				_this.validateFields($invalid_fields);
 			})
-			.on('blur.fndtn.abide change.fndtn.abide', 'input:not(:radio,:checkbox,[data-abide-ignore],[type="submit"]), textarea:not([data-abide-ignore]), select:not([data-abide-ignore])', function (e) {
+			.on('blur.fndtn.abide change.fndtn.abide', 'input:not([data-abide-ignore],[type="submit"]), textarea:not([data-abide-ignore]), select:not([data-abide-ignore])', function (e) {
 
 				// overwrite foundation validation
 				var form = Foundation.libs.abide.S($(e.target).closest('form[data-abide]')[0]).attr('novalidate', 'novalidate'),

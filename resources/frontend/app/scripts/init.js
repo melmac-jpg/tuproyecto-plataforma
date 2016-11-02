@@ -38,7 +38,7 @@ var app = app || {};
 			this.initAnchor();
 			this.configSticky();
 			this.configScrollbar();
-			this.validateFormWithEditor();
+			this.validateFormForEdit();
 			this.autoOpenModal();
 			this.noCloseModal();
 			this.initModalForm();
@@ -854,23 +854,26 @@ var app = app || {};
 		/**
 		* to validate forms with Editor
 		*/
-		validateFormWithEditor: function () {
+		validateFormForEdit: function () {
 
 			var _this = this;
 
-			$('form[data-abide]').on('submit.fndtn.abide', function(e) {
+			$('form[data-abide]')
+				.off('submit.fndtn.abide')
+				.on('submit.fndtn.abide', function(e) {
 
 				var is_ajax = /ajax/i.test( Foundation.libs.abide.S(e.target).attr(Foundation.libs.abide.attr_name()) );
 				return Foundation.libs.abide.validate( Foundation.libs.abide.S(e.target).find('input, textarea, select').not("[data-abide-ignore]").get(), e, is_ajax );
 			});
 
+			$(document).off('invalid.fndtn.abide valid.fndtn.abide', 'form[data-abide]');
 			$(document).on('invalid.fndtn.abide valid.fndtn.abide', 'form[data-abide]', function (e) {
 
 				var $invalid_fields = $(this).find('[data-invalid]:not([type="submit"])');
 
 				_this.validateFields($invalid_fields);
 			})
-			.on('blur.fndtn.abide change.fndtn.abide', 'input:not(:radio,:checkbox,[data-abide-ignore],[type="submit"]), textarea:not([data-abide-ignore]), select:not([data-abide-ignore])', function (e) {
+			.on('blur.fndtn.abide change.fndtn.abide', 'input:not([data-abide-ignore],[type="submit"]), textarea:not([data-abide-ignore]), select:not([data-abide-ignore])', function (e) {
 
 				// overwrite foundation validation
 				var form = Foundation.libs.abide.S($(e.target).closest('form[data-abide]')[0]).attr('novalidate', 'novalidate'),
