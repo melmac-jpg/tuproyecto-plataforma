@@ -25,8 +25,7 @@ var app = app || {};
 		* Constructor or Initialize Method
 		*/
 		initialize: function () {
-			this.formatCurrency();
-			// this.initApp();
+			this.initApp();
 			this.disabledButton();
 			this.controlToolNav();
 			this.initConfigForm();
@@ -50,7 +49,7 @@ var app = app || {};
 			this.animatedAccordion();
 			this.editingForm();
 			this.initTabs();
-			// this.spinnerTrigger();
+			this.spinnerTrigger();
 			this.initLightBox();
 			this.select2Trigger();
 			this.configEllipsis();
@@ -1362,105 +1361,6 @@ var app = app || {};
 		},
 
 		/**
-        * init formatCurrency
-        */
-        formatCurrency: function(){
-
-        	var _this = this,
-        		locale = 'es-CO';
-
-			// Use $.getJSON instead of $.get if your server is not configured to return the
-			// right MIME type for .json files.
-			$.when(
-				$.getJSON( window.Misc.urlFull("cldr/supplemental/likelySubtags.json") ),
-				$.getJSON( window.Misc.urlFull("cldr/main/"+ locale +"/numbers.json") ),
-				$.getJSON( window.Misc.urlFull("cldr/supplemental/numberingSystems.json") ),
-				$.getJSON( window.Misc.urlFull("cldr/supplemental/plurals.json") ),
-				$.getJSON( window.Misc.urlFull("cldr/supplemental/ordinals.json") ),
-				$.getJSON( window.Misc.urlFull("cldr/main/"+ locale +"/currencies.json") ),
-				$.getJSON( window.Misc.urlFull("cldr/supplemental/currencyData.json") )
-			).then(function() {
-
-				// Normalize $.get results, we only need the JSON, not the request statuses.
-				return [].slice.apply( arguments, [ 0 ] ).map(function( result ) {
-					return result[ 0 ];
-				});
-
-			}).then( Globalize.load ).then(function() {
-
-				// initialize globalize settings
-				// -----------------------------
-	        	Globalize.locale( locale );
-	        	window.copCurrency = Globalize.currencyFormatter('COP', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
-	        	window.dolarCurrency = Globalize.currencyFormatter('USD', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
-
-	        	// var formatter = Globalize.formatCurrency(69900.60, "COP", { minimumFractionDigits: 0, maximumFractionDigits: 2 });
-	        	// console.log( 'formatter', formatter, Globalize.numberParser()(formatter) );
-
-	        	// initialize application
-	        	_this.initApp();
-
-	        	// extend spinner widget jquery
-	        	_this.extendSpinnerWidget();
-
-	        	// trigger plugin spinner
-	        	_this.spinnerTrigger();
-			});
-        },
-
-        /**
-		* extends of spinner widget JQuery.ui
-        */
-        extendSpinnerWidget: function () {
-        	$.widget( "ui.sspinner", $.ui.spinner, {
-        		options: { culture: window.Globalize ? window.Globalize.cldr.locale : null },
-
-        		_create: function(){
-
-					this.hidden = $('<input type="hidden" value="'+ this.element.val() +'" name="'+ this.element.attr('name') +'">'); // Create a hidden input with the same name and value
-					this.element.removeAttr('name'); // remove the name of the original element
-					this.element.before(this.hidden); // insert the hidden element before the original element
-					return this._super();
-				},
-
-				_refresh: function() {
-
-					this.hidden.val( this._parse(this.element.val()) );
-
-					return this._super();
-				},
-
-				_parse: function( val ) {
-					if ( typeof val === "string" && val !== "" ) {
-						val = window.Globalize && this.options.numberFormat ?
-								Globalize(this.options.culture).numberParser()(val) : +val;
-					}
-
-					return val === "" || isNaN( val ) ? null : val;
-				},
-
-				_format: function( value ) {
-					if ( value === "" ) {
-						return "";
-					}
-
-					if( window.Globalize && this.options.numberFormat ){
-
-						this.options.currency || ( this.options.currency = 'COP' );
-
-						switch( this.options.numberFormat ) {
-							case 'C': return Globalize(this.options.culture).formatCurrency( value, this.options.currency, {minimumFractionDigits: 0, maximumFractionDigits: 10 } ); break;
-
-							default: return Globalize(this.options.culture).formatNumber( value ); break;
-						}
-					}else {
-						return value;
-					}
-				}
-        	});
-        },
-
-		/**
 		* init lightbox
 		*/
 		initLightBox: function () {
@@ -1893,6 +1793,106 @@ var app = app || {};
 		}
 	};
 
+	// default image
+	// ------------
+	window.imageDefault = function (imgEl, imgDefault) {
+		imgDefault || (imgDefault = '');
+
+		if ($(imgEl).attr('src') != imgDefault) $(imgEl).attr('src', imgDefault);
+	}
+
+	// load globalize for internationalization and localization
+	// --------------------------------------------------------
+	// loadGlobalize
+	!(function () {
+		var _this = this,
+    		locale = 'es-CO';
+
+		// Use $.getJSON instead of $.get if your server is not configured to return the
+		// right MIME type for .json files.
+		$.when(
+			$.getJSON( window.Misc.urlFull("cldr/supplemental/likelySubtags.json") ),
+			$.getJSON( window.Misc.urlFull("cldr/main/"+ locale +"/numbers.json") ),
+			$.getJSON( window.Misc.urlFull("cldr/supplemental/numberingSystems.json") ),
+			$.getJSON( window.Misc.urlFull("cldr/supplemental/plurals.json") ),
+			$.getJSON( window.Misc.urlFull("cldr/supplemental/ordinals.json") ),
+			$.getJSON( window.Misc.urlFull("cldr/main/"+ locale +"/currencies.json") ),
+			$.getJSON( window.Misc.urlFull("cldr/supplemental/currencyData.json") )
+		).then(function() {
+
+			// Normalize $.get results, we only need the JSON, not the request statuses.
+			return [].slice.apply( arguments, [ 0 ] ).map(function( result ) {
+				return result[ 0 ];
+			});
+
+		}).then( Globalize.load ).then(function() {
+
+			// initialize globalize settings
+			// -----------------------------
+        	Globalize.locale( locale );
+        	window.copCurrency = Globalize.currencyFormatter('COP', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+        	window.dolarCurrency = Globalize.currencyFormatter('USD', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+
+        	// var formatter = Globalize.formatCurrency(69900.60, "COP", { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+        	// console.log( 'formatter', formatter, Globalize.numberParser()(formatter) );
+
+        	// extend spinner widget jquery
+        	extendSpinnerWidget();
+		});
+	})();
+
+	/**
+	* extends of spinner widget jQuery.ui
+    */
+    var extendSpinnerWidget = function () {
+    	$.widget( "ui.sspinner", $.ui.spinner, {
+    		options: { culture: window.Globalize ? window.Globalize.cldr.locale : null },
+
+    		_create: function(){
+
+				this.hidden = $('<input type="hidden" value="'+ this.element.val() +'" name="'+ this.element.attr('name') +'">'); // Create a hidden input with the same name and value
+				this.element.removeAttr('name'); // remove the name of the original element
+				this.element.before(this.hidden); // insert the hidden element before the original element
+				return this._super();
+			},
+
+			_refresh: function() {
+
+				this.hidden.val( this._parse(this.element.val()) );
+
+				return this._super();
+			},
+
+			_parse: function( val ) {
+				if ( typeof val === "string" && val !== "" ) {
+					val = window.Globalize && this.options.numberFormat ?
+							Globalize(this.options.culture).numberParser()(val) : +val;
+				}
+
+				return val === "" || isNaN( val ) ? null : val;
+			},
+
+			_format: function( value ) {
+				if ( value === "" ) {
+					return "";
+				}
+
+				if( window.Globalize && this.options.numberFormat ){
+
+					this.options.currency || ( this.options.currency = 'COP' );
+
+					switch( this.options.numberFormat ) {
+						case 'C': return Globalize(this.options.culture).formatCurrency( value, this.options.currency, {minimumFractionDigits: 0, maximumFractionDigits: 10 } ); break;
+
+						default: return Globalize(this.options.culture).formatNumber( value ); break;
+					}
+				}else {
+					return value;
+				}
+			}
+    	});
+    }
+
 	//Init Foundation Plugins
 	//-----------------------
 	$(document).foundation({
@@ -2074,14 +2074,6 @@ var app = app || {};
 			}
 		}
 	});
-
-	// default image
-	// ------------
-	window.imageDefault = function (imgEl, imgDefault) {
-		imgDefault || (imgDefault = '');
-
-		if ($(imgEl).attr('src') != imgDefault) $(imgEl).attr('src', imgDefault);
-	};
 
 	//Init App Components
 	//-----------------------
