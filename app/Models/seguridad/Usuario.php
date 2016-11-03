@@ -74,6 +74,20 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 		return false;
 	}
 
+	public function isValidMentor($data)
+	{
+		$rules = [
+			'linkedin_usuario' => 'required_if:direccion_adjunto,==,"" && required_if:linkedin_usuario,==,""'
+		];
+
+		$validator = Validator::make($data, $rules);
+		if ($validator->passes()) {
+			return true;
+		}
+		$this->errors = $validator->errors();
+		return false;
+	}
+
 	public function isValidUpdate($data)
 	{
 		$rules = array(
@@ -513,6 +527,9 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 
 			// stages mentoring
 			$object->stage_mentoring = $user->estapamentoria()->get()->pluck('codigo_etapa_proyecto')->all();
+
+			// attachment
+			// $object->attached_curriculum = $user->adjuntos()->where('codigo_documento', '=', Documento::getTypeDocument('curriculum'))->pluck('direccion_adjunto');
  		}
 
 		$object->contador_gamification = $user->contador_gamification;
@@ -681,6 +698,16 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
     public function estapamentoria()
     {
         return $this->belongsToMany('App\EtapaProyecto','core.etapa_mentoria','codigo_usuario', 'codigo_etapa_proyecto');
+    }
+
+    // public function adjuntos()
+    // {
+    //     return $this->hasMany('App\AdjuntoUsuario','codigo_usuario','codigo_usuario');
+    // }
+
+    public function adjuntos()
+    {
+       return $this->belongsToMany('App\Adjunto', 'core.adjunto_usuario', 'codigo_usuario', 'codigo_adjunto');
     }
 
     /**

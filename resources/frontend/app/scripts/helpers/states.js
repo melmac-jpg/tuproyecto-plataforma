@@ -61,7 +61,8 @@
 		        'youtube': 2,
 		        'flash': 3,
 		        'vimeo': 4,
-		        'html': 5
+		        'html': 5,
+		        'curriculum': 10
 		    },
 
 		    typePart: {
@@ -182,6 +183,11 @@
 		        'select': 1,
 		        'boolean': 2,
 		        'stars': 3
+		    },
+
+		    typePrivacy: {
+		        'private': 1,
+		        'public': 2
 		    }
 		};
 

@@ -118,14 +118,11 @@ app || (app = {});
 
 			// trigger libraries
 			if( _.has($.fn, 'foundation') ){
-				this.$el.foundation('abide');
+				this.$('#form-evaluation-project').foundation('abide');
 				$(document).foundation('tab', 'reflow');
 			}
 
 			// reload plugins
-			if( typeof window.initComponent.chosenTrigger == 'function' && _.has($.fn, 'chosen') )
-				window.initComponent.chosenTrigger();
-
 			if( typeof window.initComponent.select2Trigger == 'function' && _.has($.fn, 'select2') )
 				window.initComponent.select2Trigger();
 
@@ -239,7 +236,8 @@ app || (app = {});
 				model: itemEvaluationModel,
 				parameters: {
 					renderTemplate: renderQuestion,
-					'options': options
+					'options': options,
+					'evaluation': this.model.get('evaluation')
 				}
 			});
 
