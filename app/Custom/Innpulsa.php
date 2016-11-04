@@ -71,7 +71,7 @@ class Innpulsa
 			['ano' => 2015, 'ventas' => 'pregunta_1259', 'activos' => 'pregunta_1390_opcion_1921_campo_1826', 'pasivos' => 'pregunta_1391_opcion_1924_campo_1835', 'patrimonio' => 'pregunta_1392_opcion_1928_campo_1841', 'pyg' => 'pregunta_1393_opcion_1842_campo_1858']
 		];
 
-		$error = "Tu empresa o negocio registra ventas (%s) para el año %s, por favor ingrese información de %s para este período.";
+		$error = "Tu producto (bien o servicio innovador) registra ventas (%s) para el año %s, por favor ingrese información de %s para este período.";
 		foreach ($data as $value) {
 			// Ventas
 			if(isset($request[$value['ventas']]) && $request[$value['ventas']] > 0)
