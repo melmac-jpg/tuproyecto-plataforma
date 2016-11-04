@@ -64,11 +64,11 @@ class Innpulsa
 
 		// Si registra ventas totales para el año X, obligar a registrar estados financieros para el respectivo año
 		$data = [
-			['ano' => 2013, 'ventas' => 'pregunta_1239', 'activos' => 'pregunta_1390_opcion_1921_campo_1824', 'pasivos' => 'pregunta_1391_opcion_1924_campo_1833', 'patrimonio' => 'pregunta_1392_opcion_1928_campo_1839', 'pyg' => 'pregunta_1393_opcion_1842_campo_1856'],
+			// ['ano' => 2013, 'ventas' => 'pregunta_1239', 'activos' => 'pregunta_1390_opcion_1921_campo_1824', 'pasivos' => 'pregunta_1391_opcion_1924_campo_1833', 'patrimonio' => 'pregunta_1392_opcion_1928_campo_1839', 'pyg' => 'pregunta_1393_opcion_1842_campo_1856'],
 
-			['ano' => 2014, 'ventas' => 'pregunta_1238', 'activos' => 'pregunta_1390_opcion_1921_campo_1825', 'pasivos' => 'pregunta_1391_opcion_1924_campo_1834', 'patrimonio' => 'pregunta_1392_opcion_1928_campo_1840', 'pyg' => 'pregunta_1393_opcion_1842_campo_1857'],
+			['ano' => 2014, 'ventas' => 'pregunta_1258', 'activos' => 'pregunta_1390_opcion_1921_campo_1825', 'pasivos' => 'pregunta_1391_opcion_1924_campo_1834', 'patrimonio' => 'pregunta_1392_opcion_1928_campo_1840', 'pyg' => 'pregunta_1393_opcion_1842_campo_1857'],
 
-			['ano' => 2015, 'ventas' => 'pregunta_1237', 'activos' => 'pregunta_1390_opcion_1921_campo_1826', 'pasivos' => 'pregunta_1391_opcion_1924_campo_1835', 'patrimonio' => 'pregunta_1392_opcion_1928_campo_1841', 'pyg' => 'pregunta_1393_opcion_1842_campo_1858']
+			['ano' => 2015, 'ventas' => 'pregunta_1259', 'activos' => 'pregunta_1390_opcion_1921_campo_1826', 'pasivos' => 'pregunta_1391_opcion_1924_campo_1835', 'patrimonio' => 'pregunta_1392_opcion_1928_campo_1841', 'pyg' => 'pregunta_1393_opcion_1842_campo_1858']
 		];
 
 		$error = "Tu empresa o negocio registra ventas (%s) para el año %s, por favor ingrese información de %s para este período.";
