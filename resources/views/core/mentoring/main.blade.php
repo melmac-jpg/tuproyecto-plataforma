@@ -1189,8 +1189,20 @@
 								<div id="mentor-level-development-container" class="editable-item">
 									{{-- Render info level development --}}
 								</div>
-							</div>
 
+								<div id="mentor-socials-container" class="editable-item">
+									{{-- Render info Socials --}}
+								</div>
+								<% if(owner){ %>
+									<div id="mentor-curriculum-container">
+										<br>
+										<h4 class="thin-header sky-blue-text">Adjunto Hoja de vida</h4>
+										<section id="wrap-documents" class=""> 
+											{{-- Render Documents --}}
+										</section>
+									</div>
+								<% } %>	
+							</div>
 						</div>
 
 						<div class="tablet-6 columns">

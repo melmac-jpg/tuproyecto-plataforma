@@ -6,6 +6,7 @@
 	{{-- panel filters --}}
 	<script type="text/template" id="evaluation-sidemenu-filter-tpl">
 		<div class="wrapper-side-nav radius sticky-side-nav">
+
 			<a href="#" class="toggle-slide-collapse button-collapse hide-for-tablet-up" data-activates="slide-out">
 				<i class="mdi mdi-filter mdi-21 vcenter gray-base"></i>
 				<span class="title-side-nav text-sm">Filtrar</span>
@@ -14,6 +15,7 @@
 				<i class="mdi mdi-filter mdi-21 vcenter gray-base"></i>
 				<span class="title-side-nav text-sm">Filtrar el contenido</span>
 			</a>
+
 			<div id="slide-out" class="content-filters-sidemenu scroll-general-v">
 				{!! Form::open(array('url' => null, 'method' => 'POST', 'id' => 'form-filters-evaluation'))  !!}
 					<ul class="side-nav-slide">
@@ -128,7 +130,7 @@
 			</div>
 
 			<div class="bottom-item-list text-center">
-				<a href="<%- Route.route('evaluacion.show', {'evaluacion' : nickname_usuario_proyecto, 'program': url_convocatoria}) %>" class="button xsmall inst-secondary-outline btn-bold btn-clean-margin radius is-hovered"><%- evaluation ? 'Consultar' : 'Evaluar' %></a>
+				<a href="<%- Route.route('evaluacion.show', {'evaluacion' : nickname_usuario_proyecto, 'program': url_convocatoria}) %>" class="button xsmall inst-secondary-outline btn-bold btn-clean-margin radius is-hovered"><%- evaluation ? 'Editar' : 'Evaluar' %></a>
 			</div>
 		</div>
 	</script>
@@ -246,22 +248,17 @@
 												<div class="small-12 columns">
 													<h6 class="dark-text bold-header clean-header">{{ transtp('evaluations.titlecomment') }}</h6>
 													<div class="input-field">
-														<% if(!evaluation) { %>
-															<textarea placeholder="Comenta aquí" required="required" name="comentario_resultado_evaluacion" id="comentario_resultado_evaluacion" rows="2" class="materialize-textarea validate"></textarea>
-															<label for="comentario_resultado_evaluacion" data-error="El campo esta vació o tiene muy pocos caracteres"></label>
-														<% } else { %>
-															<%- comentario_evaluacion %>
-														<% } %>
+														<textarea placeholder="Comenta aquí" required="required" name="comentario_resultado_evaluacion" id="comentario_resultado_evaluacion" rows="2" class="materialize-textarea validate"><%- comentario_evaluacion %></textarea>
+														<label for="comentario_resultado_evaluacion" data-error="El campo esta vació o tiene muy pocos caracteres"></label>
 													</div>
 												</div>
 											</div>
-											<% if(!evaluation) { %>
-												<div class="row">
-													<div class="small-12 columns save-section">
-														<button class="right button xsmall sky-blue radius btn-shadow btn-clean-margin" type="submit">Calificar</button>
-													</div>
+
+											<div class="row">
+												<div class="small-12 columns save-section">
+													<button class="right button xsmall sky-blue radius btn-shadow btn-clean-margin" type="submit"><%- evaluation ? 'Editar' : 'Calificar' %></button>
 												</div>
-											<% } %>
+											</div>
 										</div>
 									{!! Form::close() !!}
 								</div>
@@ -291,21 +288,12 @@
 			<div class="large-4 large-push-8 columns">
 				<div id="info-calification-evaluation">
 					<% if( codigo_tipo_evaluacion_item == window._tp.typeItemEvaluation[('select')] ) {  %>
-
-						<% if(!_.isNull(calification) && !_.isUndefined(calification) && calification != '' ) { %>
-							<ul>
-								<% _.chain(options).filter(function(option) { return calification == option.codigo_opc_eval_pregunta; }).each(function (option) { %>
-									<li><span class="text-md"><%- option.nombre_opc_eval_pregunta %></span></li>
-								<% }) %>
-							</ul>
-						<% }else {%>
-							<select name="codigo_evaluacion_item_<%-codigo_item_evaluacion %>" id="codigo_evaluacion_item_<%- codigo_item_evaluacion %>" data-placeholder="Selecciona una opción" placeholder="Selecciona una opción"  class="" required>
-								<option value="" selected disabled>Selecciona una opción</option>
-								<% _.each(options, function (option) { %>
-									<option value="<%- option.codigo_opc_eval_pregunta %>" id="codigo_evaluacion_item_<%- option.codigo_opc_eval_pregunta %>" id="codigo_evaluacion_item_<%- option.codigo_opc_eval_pregunta %>" ><%- option.nombre_opc_eval_pregunta %></option>
-								<% }) %>
-							</select>
-						<% }%>
+						<select name="codigo_evaluacion_item_<%-codigo_item_evaluacion %>" id="codigo_evaluacion_item_<%- codigo_item_evaluacion %>" data-placeholder="Selecciona una opción" placeholder="Selecciona una opción"  class="" required>
+							<option value="" selected disabled>Selecciona una opción</option>
+							<% _.each(options, function (option) { %>
+								<option value="<%- option.codigo_opc_eval_pregunta %>" <%- calification == option.codigo_opc_eval_pregunta ? 'selected' : '' %> id="codigo_evaluacion_item_<%- option.codigo_opc_eval_pregunta %>" id="codigo_evaluacion_item_<%- option.codigo_opc_eval_pregunta %>" ><%- option.nombre_opc_eval_pregunta %></option>
+							<% }) %>
+						</select>
 
 					<% }else if( codigo_tipo_evaluacion_item == window._tp.typeItemEvaluation[('stars')] ) {  %>
 
