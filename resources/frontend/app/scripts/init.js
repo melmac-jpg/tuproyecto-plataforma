@@ -1602,7 +1602,7 @@ var app = app || {};
 					alias: 'currency',
 					unmaskAsNumber: true,
 					removeMaskOnSubmit: true,
-					min: undefined,
+					min: 0,
 					onBeforeMask: function (value, opts) {
 
 						var processedValue = value || 0;
@@ -1628,6 +1628,17 @@ var app = app || {};
 				'.currency-mask-usd': {
 					prefix: "USD ",
 					alias: 'currencySubmit'
+				},
+				'.ncurrency-mask-cop': {
+					radixPoint: ".",
+					alias: 'currencySubmit',
+					digits: 0,
+					min: undefined
+				},
+				'.ncurrency-mask-usd': {
+					prefix: "USD ",
+					alias: 'currencySubmit',
+					min: undefined
 				},
 				'.phone-mask-co': {
 					// url: window.Misc.urlFull('js/vendor/phone-codes/phone-codes.js'),

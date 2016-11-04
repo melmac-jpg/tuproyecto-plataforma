@@ -152,7 +152,8 @@
 		        'percentage': 23,
 		        'integer': 24,
 		        'identification': 25,
-		        'before_date': 26
+		        'before_date': 26,
+		        'negative_currency': 27
 		    },
 
 		    getInstitution: {
@@ -172,6 +173,11 @@
 		    currencyMasks : {
 		    	'cop': 'currency-mask-cop',
 		    	'usd': 'currency-mask-usd'
+		    },
+
+		    ncurrencyMasks : {
+		    	'cop': 'ncurrency-mask-cop',
+		    	'usd': 'ncurrency-mask-usd'
 		    },
 
 		    typeItemMentoring: {
