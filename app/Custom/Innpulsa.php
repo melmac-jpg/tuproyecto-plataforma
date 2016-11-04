@@ -142,6 +142,20 @@ class Innpulsa
 			return $response;
 		}
 
+		// Numero contacto
+		if(isset($request['pregunta_1225']) && ($request['pregunta_1225'] == '' || strlen(trim($request['pregunta_1225'])) != 10)) {
+			$response->success = false;
+			$response->data = "Por favor ingrese un número de teléfono de contacto válido, (Indicativo del país + Indicativo de la ciudad) + Número de teléfono.";
+			return $response;
+		}
+
+		// Numero contacto
+		if(isset($request['pregunta_1226']) && ($request['pregunta_1226'] == '' || strlen(trim($request['pregunta_1226'])) != 10)) {
+			$response->success = false;
+			$response->data = "Por favor ingrese un número celular de contacto válido, (Indicativo operador) + Número de celular.";
+			return $response;
+		}
+
 		return $response;
 	}
 
