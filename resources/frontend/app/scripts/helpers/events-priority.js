@@ -10,10 +10,14 @@
 		this.on(eTypes, selector, data, fn);
 		// Move to nth position.
 		this.changeEventOrder(eTypes, selector, index);
+
+		return this;
 	};
 
 	$.fn.bindFirst = function (eTypes, selector, data, fn) {
 		this.bindNth(eTypes, selector, data, fn, 0);
+
+		return this;
 	};
 
 	$.fn.changeEventOrder = function (eTypes, selector, newIndex) {

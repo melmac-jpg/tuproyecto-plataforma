@@ -338,7 +338,7 @@ module.exports = function(grunt) {
 							'./app/scripts/views/mentoring/mentoringcalificationtask.js',
 							'./app/scripts/views/mentoring/mentoringcalificationtaskitem.js',
 							'./app/scripts/views/mentoring/mentoringcalificationtasklist.js',
-							'./app/scripts/views/mentoring/form/editmentor.js', 
+							'./app/scripts/views/mentoring/form/editmentor.js',
 							'./app/scripts/views/mentoring/form/mentoreditassistance.js',
 							'./app/scripts/views/mentoring/form/mentoreditexperience.js',
 							'./app/scripts/views/mentoring/form/mentoreditexpertise.js',

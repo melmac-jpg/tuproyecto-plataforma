@@ -13,7 +13,6 @@
     "datetimepicker": "~2.5.3",
     "fine-uploader": "~5.2.1",
     "fontawesome": "~4.3.0",
-    "foundation": "5.4.7",
     "foundation-datepicker": "~1.3.0",
     "froogaloop": "~1.0.0",
     "fullcalendar": "~2.3.1",
@@ -40,7 +39,8 @@
     "sticky": "~1.0.1",
     "swfobject": "*",
     "underscore": "~1.8.3",
-    "wysiwyg.js": "wysiwygjs/wysiwyg.js"
+    "wysiwyg.js": "wysiwygjs/wysiwyg.js",
+    "foundation": "5.5.3"
   },
   "devDependencies": {}
 }

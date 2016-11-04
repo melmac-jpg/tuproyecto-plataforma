@@ -118,14 +118,11 @@ app || (app = {});
 
 			// trigger libraries
 			if( _.has($.fn, 'foundation') ){
-				this.$el.foundation('abide');
+				this.$('#form-evaluation-project').foundation('abide');
 				$(document).foundation('tab', 'reflow');
 			}
 
 			// reload plugins
-			if( typeof window.initComponent.chosenTrigger == 'function' && _.has($.fn, 'chosen') )
-				window.initComponent.chosenTrigger();
-
 			if( typeof window.initComponent.select2Trigger == 'function' && _.has($.fn, 'select2') )
 				window.initComponent.select2Trigger();
 
@@ -239,7 +236,8 @@ app || (app = {});
 				model: itemEvaluationModel,
 				parameters: {
 					renderTemplate: renderQuestion,
-					'options': options
+					'options': options,
+					'evaluation': this.model.get('evaluation')
 				}
 			});
 
@@ -260,13 +258,14 @@ app || (app = {});
 		*/
 		onStore: function (e) {
 			e.preventDefault();
+
 			var _this = this;
 			var data = window.Misc.formToJson( e.target );
 
 			data.codigo_evaluacion_emprendimiento = this.model.get('codigo_evaluacion_emprendimiento');
 			data.seg_codigo_usuario = this.model.get('seg_codigo_usuario');
 			data.codigo_convocatoria = this.model.get('codigo_convocatoria');
-
+			data.evaluation = this.model.get('evaluation');
 			this.model.save( data, {patch: true, wait:true} );
 		}
    });

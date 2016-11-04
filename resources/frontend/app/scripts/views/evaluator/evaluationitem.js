@@ -22,7 +22,8 @@ app || (app = {});
         },
         parameters: {
             renderTemplate: '',
-            options: []
+            options: [],
+            evaluation: false
         },
 
         /**
@@ -65,6 +66,7 @@ app || (app = {});
         render: function(){
             var attributes = this.model.toJSON();
             attributes.options = this.parameters['options'];
+            attributes.evaluation = this.parameters['evaluation'];
 
             this.$el.html( this.template(attributes) )
                     .fadeIn('slow');
@@ -95,18 +97,18 @@ app || (app = {});
             var _this = this;
             // reflow foundation plugins
             if( _.has($.fn, 'foundation') ){
-                this.$el.foundation('abide');
+                $(document).foundation('abide', 'reflow');
             }
 
             // reload plugins
-            if( typeof window.initComponent.chosenTrigger == 'function' && _.has($.fn, 'chosen') )
-                window.initComponent.chosenTrigger();
-
             if( typeof window.initComponent.select2Trigger == 'function' && _.has($.fn, 'select2') )
                 window.initComponent.select2Trigger();
 
             if( typeof window.initComponent.initConfigForm == 'function' )
                 window.initComponent.initConfigForm();
+
+            if( typeof window.initComponent.validateFormForEdit == 'function' )
+                window.initComponent.validateFormForEdit();
         },
 
         /*

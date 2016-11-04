@@ -16,6 +16,10 @@ $tabs-menu-height: rem-calc(50) !default;
 		}
 	}
 }
+.wrapper-submenu-section {
+	position: relative;
+	z-index: 80;
+}
 
 // Styles for base tabs navegation
 .tabs, .tabs-navigation, .tabs-sub-nav, .tabs-sub-nav-alt {

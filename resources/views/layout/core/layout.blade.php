@@ -113,7 +113,6 @@
 	{{-- js libraries --}}
     <script>window.document.url = "{{ URL::to('/') }}";</script>
     {{-- Libraries so: jQuery, foundation, underscore, backbone --}}
-
 	{!! HTML::script('js/vendor/vendor.min.js') !!}
 	{!! HTML::script('js/app.min.js') !!}
 
