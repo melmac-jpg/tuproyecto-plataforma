@@ -153,7 +153,7 @@
 								<span class="lighter-text light-text">A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
 							</li>
 						</ul>
-						<a class="data-post-share TPlikelink no-text-like vote-system" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta" data-dropdown="drop-liked-project-<%- codigo_entidad %>" aria-controls="drop-liked-project-<%- codigo_entidad %>" data-options="align:top;is_hover:true;hover_timeout:500">
+						<a class="data-post-share no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta" data-dropdown="drop-liked-project-<%- codigo_entidad %>" aria-controls="drop-liked-project-<%- codigo_entidad %>" data-options="align:top;is_hover:true;hover_timeout:500">
 							<i class="mdi mdi-thumb-up-outline mdi-21"></i>
 							<span class="data-count-likes text-xmd"><%- contador_like %></span>
 						</a>
@@ -279,15 +279,12 @@
 												</a>
 											</li>
 											<li>
-												<em class="text-md light-text">Vota por tu proyecto favorito.</em>
-											</li>
-											<li>
 												<ul id="drop-liked-project" class="post-social-shared project-shared-list clearfix md-dropdown drop-strip radius" data-dropdown-content>
 													<li>
 														<span class="lighter-text light-text">A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
 													</li>
 												</ul>
-												<a class="data-post-share TPlikelink no-text-like vote-system" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta" data-dropdown="drop-liked-project" aria-controls="drop-liked-project" data-options="align:top;is_hover:true;hover_timeout:500">
+												<a class="data-post-share no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta" data-dropdown="drop-liked-project" aria-controls="drop-liked-project" data-options="align:top;is_hover:true;hover_timeout:500">
 													<i class="mdi mdi-thumb-up-outline mdi-21"></i>
 													<span class="data-count-likes text-xmd"><%- contador_like %></span>
 												</a>
@@ -369,14 +366,14 @@
 										</div>
 									</li>-->
 									<% if(owner){ %>
-									<div class="text-right" >	
+									<div class="text-right" >
 										<li>
 											<a href="<%= window.Misc.urlFull(Route.route('encuesta.show', {'encuesta': 'disena-el-cambio-proyecto'})) %>" class="button small sky-blue radius btn-bold btn-shadow btn-lowerc">
 											   <i class="mdi mdi-pencil"></i>
 												Editar
 											</a>
 										</li>
-									</div>	
+									</div>
 								<% } %>
 								</ul>
 							</div>
