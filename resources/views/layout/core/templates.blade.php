@@ -17,13 +17,13 @@
 {{-- Pagination template --}}
 <script type="text/template" id="pagination-tpl">
 	<li class="arrow start-page"><a href="#!"><i class="mdi mdi-chevron-left"></i></a></li>
-	<li class="arrow prev-page"><a href="#!">Anterior</a></li>
+	<li class="arrow prev-page"><a href="#!"><i class="mdi mdi-chevron-left hide-for-tablet-up"></i>Anterior</a></li>
 	<% _.each( items, function(item) { %>
 		<li class="<%= item.classes %> <%- !_.contains(item.classes.split(' '), 'active') ? 'waves-effect' : '' %>">
 			<a href="#<%= item.indx %>"><%- item.title %></a>
 		</li>
 	<% }); %>
-	<li class="arrow next-page"><a href="#!">Siguiente</a></li>
+	<li class="arrow next-page"><a href="#!"><i class="mdi mdi-chevron-right hide-for-tablet-up"></i>Siguiente</a></li>
 	<li class="arrow end-page"><a href="#!"><i class="mdi mdi-chevron-right"></i></a></li>
 </script>
 

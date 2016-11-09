@@ -35,6 +35,7 @@
 	*/
 	#{$main-wrap} {
 		padding-top: 0;
+		padding-bottom: $tabbar-height + rem-calc(30);
 	}
 }
 
@@ -54,6 +55,7 @@
 	*/
 	#{$main-wrap} {
 		padding-top: 0;
+		padding-bottom: $tabbar-height + rem-calc(30);
 
 		/**
 		* =========================

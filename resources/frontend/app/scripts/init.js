@@ -766,6 +766,7 @@ var app = app || {};
 				'.sticky-side-menu': {
 					wrapperClassName: 'sticky-wrapper-side-menu',
 					responsiveWidth: true,
+					topSpacing: 59,
 					getWidthFrom: $('.left-off-canvas-menu')
 				},
 
@@ -1602,9 +1603,9 @@ var app = app || {};
 					alias: 'currency',
 					unmaskAsNumber: true,
 					removeMaskOnSubmit: true,
+					allowMinus: false,
 					min: 0,
 					onBeforeMask: function (value, opts) {
-
 						var processedValue = value || 0;
 
 						return processedValue;
@@ -1633,12 +1634,14 @@ var app = app || {};
 					radixPoint: ".",
 					alias: 'currencySubmit',
 					digits: 0,
-					min: undefined
+					allowMinus: true,
+					min: null
 				},
 				'.ncurrency-mask-usd': {
 					prefix: "USD ",
 					alias: 'currencySubmit',
-					min: undefined
+					allowMinus: true,
+					min: null
 				},
 				'.phone-mask-co': {
 					// url: window.Misc.urlFull('js/vendor/phone-codes/phone-codes.js'),

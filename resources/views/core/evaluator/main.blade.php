@@ -93,7 +93,7 @@
 
 								<div id="content-evaluation-projects" class="content-data-list">
 									@include('public.noresults')
-									<ul class="browse-list-evaluation-project small-block-grid-2 tablet-block-grid-3 medium-block-grid-3 xxlarge-block-grid-4 browse-list-mask">
+									<ul class="browse-list-evaluation-project mobile-block-grid-1 small-block-grid-2 tablet-block-grid-3 medium-block-grid-3 xxlarge-block-grid-4 browse-list-mask">
 										{{-- Render view:evaluation-item-project-tpl --}}
 									</ul>
 								</div>
@@ -120,11 +120,14 @@
 			<div class="content-item-list">
 				<h5 class="title-item-list is-hovered ellipsis"><a href="<%- Route.route('evaluacion.show', {'evaluacion' : nickname_usuario_proyecto, 'program': url_convocatoria}) %>" title=""><%- nombre_usuario_proyecto %></a></h5>
 				<ul class="no-bullet">
-					<li>
-						<span class="text-sm thin-text gray-base-text"><%- nombre_convocatoria %></span>
+					<li class="hide-for-mobile-up">
+						<span class="text-sm thin-text gray-base-text linear-span"><%- nombre_convocatoria %></span>
 					</li>
 					<li>
 						<span class="text-sm thin-text gray-base-text">Asignado: <span class="dark-text"><%- window.moment(fecha_asignacion_jurado).format('YYYY-MM-DD') %></span></span>
+					</li>
+					<li>
+						<a href="<%- Route.route('evaluacion.show', {'evaluacion' : nickname_usuario_proyecto, 'program': url_convocatoria}) %>" class="inst-color-secondary text-xmd bold-text"><%- evaluation ? 'Consultar' : 'Evaluar' %></a>
 					</li>
 				</ul>
 			</div>
