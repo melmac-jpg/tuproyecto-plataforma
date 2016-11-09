@@ -258,13 +258,14 @@ app || (app = {});
 		*/
 		onStore: function (e) {
 			e.preventDefault();
+
 			var _this = this;
 			var data = window.Misc.formToJson( e.target );
 
 			data.codigo_evaluacion_emprendimiento = this.model.get('codigo_evaluacion_emprendimiento');
 			data.seg_codigo_usuario = this.model.get('seg_codigo_usuario');
 			data.codigo_convocatoria = this.model.get('codigo_convocatoria');
-
+			data.evaluation = this.model.get('evaluation');
 			this.model.save( data, {patch: true, wait:true} );
 		}
    });

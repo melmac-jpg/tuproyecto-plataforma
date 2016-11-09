@@ -64,14 +64,14 @@ class Innpulsa
 
 		// Si registra ventas totales para el año X, obligar a registrar estados financieros para el respectivo año
 		$data = [
-			['ano' => 2013, 'ventas' => 'pregunta_1239', 'activos' => 'pregunta_1390_opcion_1921_campo_1824', 'pasivos' => 'pregunta_1391_opcion_1924_campo_1833', 'patrimonio' => 'pregunta_1392_opcion_1928_campo_1839', 'pyg' => 'pregunta_1393_opcion_1842_campo_1856'],
+			// ['ano' => 2013, 'ventas' => 'pregunta_1239', 'activos' => 'pregunta_1390_opcion_1921_campo_1824', 'pasivos' => 'pregunta_1391_opcion_1924_campo_1833', 'patrimonio' => 'pregunta_1392_opcion_1928_campo_1839', 'pyg' => 'pregunta_1393_opcion_1842_campo_1856'],
 
-			['ano' => 2014, 'ventas' => 'pregunta_1238', 'activos' => 'pregunta_1390_opcion_1921_campo_1825', 'pasivos' => 'pregunta_1391_opcion_1924_campo_1834', 'patrimonio' => 'pregunta_1392_opcion_1928_campo_1840', 'pyg' => 'pregunta_1393_opcion_1842_campo_1857'],
+			['ano' => 2014, 'ventas' => 'pregunta_1258', 'activos' => 'pregunta_1390_opcion_1921_campo_1825', 'pasivos' => 'pregunta_1391_opcion_1924_campo_1834', 'patrimonio' => 'pregunta_1392_opcion_1928_campo_1840', 'pyg' => 'pregunta_1393_opcion_1842_campo_1857'],
 
-			['ano' => 2015, 'ventas' => 'pregunta_1237', 'activos' => 'pregunta_1390_opcion_1921_campo_1826', 'pasivos' => 'pregunta_1391_opcion_1924_campo_1835', 'patrimonio' => 'pregunta_1392_opcion_1928_campo_1841', 'pyg' => 'pregunta_1393_opcion_1842_campo_1858']
+			['ano' => 2015, 'ventas' => 'pregunta_1259', 'activos' => 'pregunta_1390_opcion_1921_campo_1826', 'pasivos' => 'pregunta_1391_opcion_1924_campo_1835', 'patrimonio' => 'pregunta_1392_opcion_1928_campo_1841', 'pyg' => 'pregunta_1393_opcion_1842_campo_1858']
 		];
 
-		$error = "Tu empresa o negocio registra ventas (%s) para el año %s, por favor ingrese información de %s para este período.";
+		$error = "Tu producto (bien o servicio innovador) registra ventas (%s) para el año %s, por favor ingrese información de %s para este período.";
 		foreach ($data as $value) {
 			// Ventas
 			if(isset($request[$value['ventas']]) && $request[$value['ventas']] > 0)
@@ -142,6 +142,20 @@ class Innpulsa
 			return $response;
 		}
 
+		// Numero contacto
+		if(isset($request['pregunta_1225']) && ($request['pregunta_1225'] == '' || strlen(trim($request['pregunta_1225'])) != 10)) {
+			$response->success = false;
+			$response->data = "Por favor ingrese un número de teléfono de contacto válido, (Indicativo del país + Indicativo de la ciudad) + Número de teléfono.";
+			return $response;
+		}
+
+		// Numero contacto
+		if(isset($request['pregunta_1226']) && ($request['pregunta_1226'] == '' || strlen(trim($request['pregunta_1226'])) != 10)) {
+			$response->success = false;
+			$response->data = "Por favor ingrese un número celular de contacto válido, (Indicativo operador) + Número de celular.";
+			return $response;
+		}
+
 		return $response;
 	}
 
@@ -157,11 +171,8 @@ class Innpulsa
 
 		$report->ventas_curso = $answers->where('question_id', 1236)->first()->answer;
 		$report->ventas_ext_curso = $answers->where('question_id', 1240)->first()->answer;
-		$report->ventas_2015 = $answers->where('question_id', 1237)->first()->answer;
 		$report->ventas_ext_2015 = $answers->where('question_id', 1241)->first()->answer;
-		$report->ventas_2014 = $answers->where('question_id', 1238)->first()->answer;
 		$report->ventas_ext_2014 = $answers->where('question_id', 1242)->first()->answer;
-		$report->ventas_2013 = $answers->where('question_id', 1239)->first()->answer;
 		$report->ventas_ext_2103 = $answers->where('question_id', 1243)->first()->answer;
 
 		// Bien o Servicio
