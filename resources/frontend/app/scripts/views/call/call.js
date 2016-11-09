@@ -115,11 +115,13 @@ app || (app = {});
 			// Set countdown closed program
 
 			// Countdown close program
-			var closingDate = window.moment([this.model.get('fecha_cierre_registro'), '23:59:59'].join(' '), "YYYY-MM-DD HH:mm:ss"),
-				currentDate = window.moment(),
+			var currentDate = window.moment(),
+				closingDate = window.moment([this.model.get('fecha_cierre_registro') || currentDate.format('YYYY-MM-DD'), '23:59:59'].join(' '), "YYYY-MM-DD HH:mm:ss"),
 				diff = closingDate.diff( currentDate ),
 				duration = window.moment.duration( diff ),
 				interval = 1000;
+
+			// console.log( window.moment.duration(duration.asDays(), 'days').format('DD'), currentDate, closingDate, this.model.get('fecha_cierre_registro') );
 
 			if( !closingDate.isValid() || !this.model.get('opened') ){
 

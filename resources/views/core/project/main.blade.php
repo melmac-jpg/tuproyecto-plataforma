@@ -7,12 +7,16 @@
 	<script type="text/template" id="project-sidemenu-filter-tpl">
 		<div class="wrapper-side-nav radius">
 
-			<a href="#" class="toggle-slide-drop on">
+			<a href="#" class="toggle-slide-collapse button-collapse hide-for-tablet-up" data-activates="slide-out">
+				<i class="mdi mdi-filter mdi-21 vcenter gray-base"></i>
+				<span class="title-side-nav text-sm">Filtrar</span>
+			</a>
+			<a href="#" class="toggle-slide-drop show-for-tablet-up">
 				<i class="mdi mdi-filter mdi-21 vcenter gray-base"></i>
 				<span class="title-side-nav text-sm">Filtrar el contenido</span>
 			</a>
 
-			<div class="content-filters-sidemenu scroll-general-v">
+			<div id="slide-out" class="content-filters-sidemenu scroll-general-v">
 				{!! Form::open(array('url' => null, 'method' => 'POST', 'id' => 'form-filters-project'))  !!}
 					<ul class="side-nav-slide">
 						{{-- <li>
@@ -81,42 +85,49 @@
 			</div>
 
 			<div id="project-inner-content" class="section-inner-content">
-				<div class="row">
+				<div class="row mobile-collapse tablet-uncollapse">
 					<div class="small-12 columns">
 
 						<div class="fx-main-content">
 							<div class="fx-col-left">
-								<div id="side-menu-filter" class="filter-side-nav-left">
-									{{-- Render side menu filter --}}
+								<div id="wrapper-filter-bar" class="sticky-filter-top">
+									<div id="side-menu-filter" class="filter-side-nav-left">
+										{{-- Render side menu filter --}}
+									</div>
 								</div>
 							</div>
 
 							<div class="fx-col-content">
-								<ul class="settings-section-browse inline-list-grid">
-									<li>
-										<ul class="views-filter-nav">
-											<li class="<%- dataFilter.v == 'list' ? 'active' : '' %>">
-												<a href="<%- Route.route( 'proyecto.index', jQuery.extend({}, dataFilter, {'v': 'list'}) ) %>" title="Ver en lista" class="">
-													<i class="mdi mdi-format-list-bulleted"></i>
-												</a>
-											</li>
-											<li class="<%- dataFilter.v == 'grid' ? 'active' : '' %>">
-												<a href="<%- Route.route( 'proyecto.index', jQuery.extend({}, dataFilter, {'v': 'grid'}) ) %>" title="Ver en grilla" class="">
-													<i class="mdi mdi-view-grid"></i>
-												</a>
+
+								<div class="row">
+									<div class="small-12 columns">
+										<ul class="settings-section-browse inline-list-grid">
+											<li>
+												<ul class="views-filter-nav">
+													<li class="<%- dataFilter.v == 'list' ? 'active' : '' %>">
+														<a href="<%- Route.route( 'proyecto.index', jQuery.extend({}, dataFilter, {'v': 'list'}) ) %>" title="Ver en lista" class="">
+															<i class="mdi mdi-format-list-bulleted"></i>
+														</a>
+													</li>
+													<li class="<%- dataFilter.v == 'grid' ? 'active' : '' %>">
+														<a href="<%- Route.route( 'proyecto.index', jQuery.extend({}, dataFilter, {'v': 'grid'}) ) %>" title="Ver en grilla" class="">
+															<i class="mdi mdi-view-grid"></i>
+														</a>
+													</li>
+												</ul>
 											</li>
 										</ul>
-									</li>
-								</ul>
-								<hr>
-								<% if(dataFilter.v !== undefined) { %>
-									<div id="content-project-list" class="content-browse-projects content-data-list">
-										@include('public.noresults')
-										<ul class="small-block-grid-<%- dataFilter.v =='grid' ? '2' : 1 %> tablet-block-grid-<%- dataFilter.v =='grid' ? '3' : 1 %> medium-block-grid-<%- dataFilter.v =='grid' ? '3' : 1 %> xxlarge-block-grid-<%- dataFilter.v =='grid' ? '4' : 1 %> browse-list-mask browse-list-projects">
-											<!-- Render programs list -->
-										</ul>
+										<hr>
+										<% if(dataFilter.v !== undefined) { %>
+											<div id="content-project-list" class="content-browse-projects content-data-list">
+												@include('public.noresults')
+												<ul class="mobile-block-grid-1 small-block-grid-<%- dataFilter.v =='grid' ? '2' : 1 %> tablet-block-grid-<%- dataFilter.v =='grid' ? '3' : 1 %> medium-block-grid-<%- dataFilter.v =='grid' ? '3' : 1 %> xxlarge-block-grid-<%- dataFilter.v =='grid' ? '4' : 1 %> browse-list-mask browse-list-projects">
+													<!-- Render programs list -->
+												</ul>
+											</div>
+										<% } %>
 									</div>
-								<% } %>
+								</div>
 							</div>
 						</div>
 

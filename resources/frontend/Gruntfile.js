@@ -15,10 +15,10 @@ module.exports = function(grunt) {
 			options: {
 				banner: '/*! <%= pkg.name %> - v<%= pkg.version %> - <%= grunt.template.today("yyyy-mm-dd") %> */\n',
 				compress: {
-					drop_console: true
+					drop_console: false
 				},
-				beautify: false,
-				mangle: true
+				beautify: true,
+				mangle: false
 				// mangle: {
 				// 	except: ['moment']
 				// }
@@ -26,6 +26,18 @@ module.exports = function(grunt) {
 			landing: {
 				files: {
 						'../../public/js/vendor/vendor-landing.min.js': [
+							'./app/libs/jquery/dist/jquery.js',
+					 		'./app/libs/jquery-ui/ui/core.js',
+					 		'./app/libs/jquery-ui/ui/widget.js',
+					 		'./app/libs/jquery-ui/ui/menu.js',
+					 		'./app/libs/jquery-ui/ui/button.js',
+					 		'./app/libs/jquery-ui/ui/mouse.js',
+					 		'./app/libs/jquery-ui/ui/draggable.js',
+						 	'./app/libs/jquery-ui/ui/resizable.js',
+					 		'./app/libs/jquery-ui/ui/position.js',
+					 		'./app/libs/jquery-ui/ui/effect.js',
+					 		'./app/libs/jquery-ui/ui/autocomplete.js',
+						 	'./app/libs/jquery-ui/ui/dialog.js',
 							'./app/libs/Materialize/js/initial.js',
 						 	'./app/libs/Materialize/js/global.js',
 						 	'./app/libs/Materialize/js/animation.js',
@@ -69,7 +81,8 @@ module.exports = function(grunt) {
 			app: {
 				files: {
 					 '../../public/js/vendor/modernizr.min.js': ['./app/libs/foundation/js/vendor/modernizr.js'],
-					 '../../public/js/vendor/jquery.ui.min.js' : [
+					 '../../public/js/vendor/vendor.min.js': [
+					 		'./app/libs/jquery/dist/jquery.js',
 					 		'./app/libs/jquery-ui/ui/core.js',
 					 		'./app/libs/jquery-ui/ui/widget.js',
 					 		'./app/libs/jquery-ui/ui/menu.js',
@@ -81,9 +94,7 @@ module.exports = function(grunt) {
 					 		'./app/libs/jquery-ui/ui/effect.js',
 					 		'./app/libs/jquery-ui/ui/autocomplete.js',
 						 	'./app/libs/jquery-ui/ui/dialog.js',
-						 	'./app/libs/jquery-ui/ui/spinner.js'
-						],
-					 '../../public/js/vendor/vendor.min.js': [
+						 	'./app/libs/jquery-ui/ui/spinner.js',
 						 	'./app/libs/Materialize/js/initial.js',
 						 	'./app/libs/Materialize/js/global.js',
 						 	'./app/libs/Materialize/js/animation.js',
@@ -95,7 +106,11 @@ module.exports = function(grunt) {
 						 	'./app/libs/Materialize/js/forms.js',
 						 	'./app/libs/Materialize/js/cards.js',
 						 	'./app/libs/Materialize/js/scrollspy.js',
+						 	'./app/libs/Materialize/js/hammer.min.js',
+						 	'./app/libs/Materialize/js/jquery.hammer.js',
+						 	'./app/libs/Materialize/js/slider.js',
 						 	'./app/libs/Materialize/js/collapsible.js',
+						 	'./app/libs/Materialize/js/sideNav.js',
 						 	'./app/libs/foundation/js/foundation.js',
 						 	'./app/libs/underscore/underscore.js',
 						 	'./app/libs/backbone/backbone.js',
@@ -329,6 +344,8 @@ module.exports = function(grunt) {
 							'./app/scripts/views/mentoring/form/mentoreditexpertise.js',
 							'./app/scripts/views/mentoring/form/creatementor.js',
 							'./app/scripts/views/mentoring/form/mentorleveldevelopment.js',
+							'./app/scripts/views/mentoring/form/mentoreditsocials.js',
+							'./app/scripts/views/mentoring/form/mentorattachments.js',
 							'./app/scripts/views/mentoring/editmentorspecialities.js',
 							'./app/scripts/views/mentoring/mentorspecialitiesitem.js',
 							'./app/scripts/views/mentoring/editpersoneconomicsectorlist.js',
@@ -607,10 +624,8 @@ module.exports = function(grunt) {
 		cssmin: {
 			target: {
 			  files: {
-			    '../../public/css/jquery.ui.min.css': [
-			    		'./app/libs/jquery-ui/themes/base/all.css'
-			    	],
 			    '../../public/css/vendor.min.css': [
+			    		'./app/libs/jquery-ui/themes/base/all.css',
 			    		'./app/libs/chosen/chosen.css',
 			    		'./app/libs/wysiwyg.js/src/wysiwyg-editor.css',
 			    		'./app/libs/jqcloud2/dist/jqcloud.css',
@@ -628,6 +643,7 @@ module.exports = function(grunt) {
 			    		'./app/libs/select2/dist/css/select2.css'
 			    	],
 			    	'../../public/css/vendor-landing.min.css': [
+			    		'./app/libs/jquery-ui/themes/base/all.css',
 			    		'./app/libs/perfect-scrollbar/css/perfect-scrollbar.css',
 			    		'./app/libs/mediaelement/build/mediaelementplayer.css',
 			    		'./app/libs/chosen/chosen.css',
@@ -641,9 +657,6 @@ module.exports = function(grunt) {
 		copy: {
 			main: {
 				files: [
-  				//move jQuery file to public/js/vendor/ directory
-  				{expand: true, cwd: './app/libs/jquery/dist/', src: ['jquery.min.js'], dest: '../../public/js/vendor/', filter: 'isFile'},
-
   				// move awesome fonts to public/css/ directory
 					{expand: true, cwd: './app/libs/fontawesome/', src: ['fonts/**'], dest: '../../public/css/'},
 
@@ -702,22 +715,55 @@ module.exports = function(grunt) {
 			}
 		},
 
-		// compile coffescripts
-		/*coffee: {
-			compile: {
+		// Bust cache of the files
+		cacheBust: {
+			options: {
+				algorithm: 'md5',
+				assets: [
+					'css/app.css',
+					'css/application.css',
+					'css/vendor.min.css',
+					'css/landing.css',
+					'css/vendor-landing.min.css',
+					'js/app.min.js',
+					'js/landing.min.js',
+					'js/realtime.app.js',
+					'js/vendor/vendor.min.js',
+					'js/vendor/vendor-landing.min.js'
+				],
+				baseDir: '../../public/',
+				deleteOriginals: false,
+				deleteOldHashFiles: true,
+				jsonOutput: true
+			},
+
+			original: {
 				options: {
-					join: true,
-					bare: true
+					hash: '',
+					length: 0
 				},
-				files: {
-					'../../public/js/vendor/chosen.jquery.js': [
-						'./app/libs/chosen/coffee/lib/abstract-chosen.coffee',
-						'./app/libs/chosen/coffee/lib/select-parser.coffee',
-						'./app/libs/chosen/coffee/chosen.jquery.coffee'
+
+				files: [{
+					expand: true,
+					cwd: '../views/layout/',
+					src: [
+						'core/layout.blade.php',
+						'landing/layout.blade.php'
 					]
-				}
+				}]
+			},
+
+			production: {
+				files: [{
+					expand: true,
+					cwd: '../views/layout/',
+					src: [
+						'core/layout.blade.php',
+						'landing/layout.blade.php'
+					]
+				}]
 			}
-		},*/
+		},
 
 		// watch tasks
 		watch: {
@@ -782,9 +828,8 @@ module.exports = function(grunt) {
 	});
 
 	// Load the plugin that provides the "uglify" and "watch" task.
-	// grunt.loadNpmTasks('grunt-contrib-uglify');
-	// grunt.loadNpmTasks('grunt-contrib-watch');
+	grunt.loadNpmTasks('grunt-cache-bust');
 
 	// Default task(s).
-	grunt.registerTask('default', ['cssmin', 'sass', 'uglify', 'copy', 'watch']);
+	grunt.registerTask('default', ['cssmin', 'sass', 'uglify', 'copy', 'cacheBust:original', 'watch']);
 };

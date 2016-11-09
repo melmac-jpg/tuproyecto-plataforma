@@ -138,7 +138,7 @@ $drop-box-shadow: 0px 1px 15px rgba($black, .5) !default;
 
 		&:before {
 			left: auto;
-			right: $topbar-link-padding + 1px;
+			right: $topbar-link-padding + rem-calc(1);
 		}
 		&:after {
 			left: auto;
@@ -193,12 +193,12 @@ $drop-box-shadow: 0px 1px 15px rgba($black, .5) !default;
 
 		.title-category-opts {
 			display: block;
-			padding: rem-calc(15 $topbar-link-padding 0);
+			padding: rem-calc(15) $topbar-link-padding rem-calc(0);
 		}
 
 		> a, > a:not(.button) {
 			color: $monsoon;
-			padding: rem-calc(15 $topbar-link-padding);
+			padding: rem-calc(15) $topbar-link-padding;
 			text-transform: none;
 			line-height: normal;
 			height: auto !important;
@@ -227,7 +227,7 @@ $drop-box-shadow: 0px 1px 15px rgba($black, .5) !default;
 	&.gutter-side {
 
 		> li {
-			padding: rem-calc(0 $topbar-link-padding) !important;
+			padding: rem-calc(0) $topbar-link-padding !important;
 
 			&:hover, :focus {
 				cursor: default;

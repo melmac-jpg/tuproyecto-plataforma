@@ -17,6 +17,7 @@ app || (app = {});
 		templateExperience: _.template( ($('#info-experience-mentor-tpl').html() || '') ),
 		templateExpertise: _.template( ($('#info-expertise-mentor-tpl').html() || '') ),
 		templateLevelDev: _.template( ($('#info-level-development-mentor-tpl').html() || '') ),
+		templateSocials: _.template( ($('#info-socials-mentor-tpl').html() || '') ),
 		templateMainImg: _.template( ($('#main-image-profile-mentor-tpl').html() || '') ),
 		events: {
 			'click #change-image-mentor-profile': 'onChangeImage',
@@ -76,6 +77,7 @@ app || (app = {});
 			this.listenTo( this.model, 'change:experiencia_usuario', this.renderInfoExperience );
 			this.listenTo( this.model, 'change:codigo_especialidad', this.renderInfoExpertise );
 			this.listenTo( this.model, 'change:stage_mentoring', this.renderInfoLevelDev );
+			this.listenTo( this.model, 'change:linkedin_usuario', this.renderInfoSocials );
 			this.listenTo( this.model, 'change:imagen_usuario', this.renderMainImage );
 			this.listenTo( this.model, 'sync', this.responseServer );
             this.listenTo( this.model, 'request', this.loadSpinner );
@@ -99,7 +101,7 @@ app || (app = {});
 			this.$el.html( this.template(attributes) );
 
 			// Initialize attributes
-
+			this.$wrapperDocuments = this.$('#wrap-documents');
 			// overwrite model id attribute
 			if( this.model.changed.id !== undefined ) {
 
@@ -114,6 +116,7 @@ app || (app = {});
 				this.renderInfoExperience();
 				this.renderInfoExpertise();
 				this.renderInfoLevelDev();
+				this.renderInfoSocials();
 			}
 		},
 
@@ -198,6 +201,17 @@ app || (app = {});
 				data: {codigo_usuario: this.model.get('codigo_usuario')},
 				reset: true
 			});
+
+			// Instance of Documents of Advice
+            this.mentorAttachments = new app.MentorAttachments({
+                el: this.$wrapperDocuments,
+                model: this.model,
+                parameters: {
+                    //
+                }
+            });
+
+            this.mentorAttachments.render();
 
 			if( this.editMentor )
 				this.editMentor.render();
@@ -444,6 +458,14 @@ app || (app = {});
 		renderInfoLevelDev: function (model, value, opts) {
 			
 			this.$('#mentor-level-development-container').html( this.templateLevelDev(this.model.toJSON()) );
+			this.ready();
+		},
+
+		/**
+		* render info Socials
+		*/
+		renderInfoSocials: function (model, value, opts) {
+			this.$('#mentor-socials-container').html( this.templateSocials(this.model.toJSON()) );
 			this.ready();
 		},
 

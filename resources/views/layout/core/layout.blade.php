@@ -6,7 +6,6 @@
 <head>
 	@include('public.meta')
 
-	{!! HTML::style('css/jquery.ui.min.css') !!}
 	{!! HTML::style('css/vendor.min.css') !!}
 	@if( !in_array(Request::segment(1), ['muro', 'foro']) )
 		{!! HTML::style('css/application.css') !!}
@@ -111,16 +110,10 @@
 
 	</div>
 
-	{{-- jQuery Library--}}
-	{{-- <script src="//ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script> --}}
-    {{-- <script>window.jQuery || document.write() )</script> --}}
-    {!! HTML::script('js/vendor/jquery.min.js') !!}
+	{{-- js libraries --}}
     <script>window.document.url = "{{ URL::to('/') }}";</script>
-    {{-- jQuery UI--}}
-    {!! HTML::script('js/vendor/jquery.ui.min.js') !!}
-	{{-- Libraries so: foundation, underscore, backbone --}}
+    {{-- Libraries so: jQuery, foundation, underscore, backbone --}}
 	{!! HTML::script('js/vendor/vendor.min.js') !!}
-	{{-- {{ HTML::script('js/vendor/chosen.jquery.js') }} --}}
 	{!! HTML::script('js/app.min.js') !!}
 
 	@if (Auth::check() && $app->environment('production'))

@@ -20,7 +20,7 @@
 		display: inline-block;
 		font: {
 			style: italic;
-			weight: 200;
+			weight: 300;
 		}
 		margin: 0;
 		padding: rem-calc(12 10);
@@ -34,7 +34,7 @@
 		@include border-radius( $global-radius 0px 0px 0px );
 	}
 
-	.toggle-slide-drop {
+	.toggle-slide-drop, .toggle-slide-collapse {
     display: inline-block;
 		padding: rem-calc(0 15);
     width: 100%;
@@ -51,12 +51,38 @@
 }
 
 .is-sticky {
-	.wrapper-side-nav {
+	> .wrapper-side-nav {
+		top: $tabbar-height + rem-calc(4);
 		max-height: 80vh;
 	}
 
 	.content-filters-sidemenu {
 		max-height: 70vh;
+	}
+}
+
+// content main filter for small resolution
+#wrapper-filter-bar {
+	position: static;
+	width: auto;
+	height: auto;
+	background-color: transparent;
+
+	@media #{$mobile-only}, #{$small-only} {
+		position: relative;
+		width: 100% !important;
+		min-width: 100% !important;
+		width: 100vw !important;
+		background-color: $gray-light-alt;
+		@include box-shadow(0px 1px 5px rgba($black, .3));
+		z-index: 80;
+	}
+
+	@media #{$tablet-up} {
+		width: auto !important;
+		height: auto !important;
+		position: initial !important;
+		top: 0px !important;
 	}
 }
 
@@ -69,18 +95,86 @@
 	overflow-x: visible;
 }
 
+// wrapper side of filters silide
+// ------------------------------
 .filter-slide-sidenav-left {
 	width: rem-calc(240);
+
+	.content-filters-sidemenu {
+		position: relative;
+	  top: 0px;
+	  @include translateY(0px);
+	  @include opacity(1);
+	}
 }
 
-// wrapper side of filters
-// -----------------------
+// wrapper side of filters drop
+// ----------------------------
 .filter-side-nav-left {
+  display: inline-block;
 	width: rem-calc(240);
 	margin-right: rem-calc(40);
 	@include transition(all 400ms ease-out);
+	max-height: 80vh;
 
-  @media #{$mobile-up} {
+	.toggle-slide-drop, .toggle-slide-collapse {
+
+		&.on {
+			color: $oil;
+
+			i {
+				color: $oil;
+			}
+			.title-side-nav {
+				color: $oil;
+			}
+		}
+	}
+
+	.content-filters-sidemenu {
+		max-height: 70vh;
+	}
+
+  @media #{$mobile-only}, #{$small-only} {
+  	width: auto;
+  	position: relative;
+  	top: 0px;
+  	left: 0px;
+  	right: auto;
+  	margin-right: 0;
+
+		.toggle-slide-drop, .toggle-slide-collapse {
+	  	.title-side-nav {
+	  		padding-left: rem-calc(5);
+	  	}
+		}
+
+		.is-sticky {
+  		.wrapper-side-nav {
+  			top: 0 !important;
+  			position: relative !important;
+  		}
+  	}
+
+  	.wrapper-side-nav {
+  		width: auto !important;
+  		background-color: transparent;
+  		@include box-shadow(none);
+  	}
+
+  	.content-filters-sidemenu {
+  		position: absolute;
+  		top: auto;
+  		bottom: auto;
+  		left: 0;
+  		background-color: $white;
+  		@include box-shadow($panel-shadow);
+  		z-index: 80;
+  		@include opacity(1);
+  	}
+  }
+
+  @media #{$tablet-up} {
   	width: auto;
   	position: absolute;
   	top: 0px;
@@ -90,12 +184,6 @@
 
   	.title-side-nav {
   		display: none;
-  	}
-
-  	.is-sticky {
-  		.wrapper-side-nav {
-  			top: $tabbar-height + rem-calc(5) !important;
-  		}
   	}
 
   	.wrapper-side-nav {
@@ -111,9 +199,9 @@
   	}
 
   	.content-filters-sidemenu {
-  		max-height: 70vh;
+  		@include transform(translateX(0) !important);
   	}
-  }
+	}
 
 	@media #{$large-up} {
 		width: rem-calc(240);
@@ -164,12 +252,6 @@
 			background-color: $white;
 			@include box-shadow($panel-shadow);
 		}
-
-		.is-sticky {
-  		.wrapper-side-nav {
-  			top: $topbar-height + rem-calc(4) !important;
-  		}
-  	}
 
   	.toggle-slide-drop {
   		padding-left: rem-calc(15);
@@ -231,4 +313,16 @@
 			padding: 0;
 		}
 	}
+}
+
+// Styles for sidenav materialize
+// ------------------------------
+#sidenav-overlay {
+	background-color: rgba($black, .2);
+	z-index: 79;
+}
+
+// Touch interaction
+.drag-target {
+	// width: 20px !important;
 }

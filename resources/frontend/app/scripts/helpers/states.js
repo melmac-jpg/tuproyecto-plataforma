@@ -61,7 +61,8 @@
 		        'youtube': 2,
 		        'flash': 3,
 		        'vimeo': 4,
-		        'html': 5
+		        'html': 5,
+		        'curriculum': 10
 		    },
 
 		    typePart: {
@@ -151,7 +152,8 @@
 		        'percentage': 23,
 		        'integer': 24,
 		        'identification': 25,
-		        'before_date': 26
+		        'before_date': 26,
+		        'negative_currency': 27
 		    },
 
 		    getInstitution: {
@@ -173,6 +175,11 @@
 		    	'usd': 'currency-mask-usd'
 		    },
 
+		    ncurrencyMasks : {
+		    	'cop': 'ncurrency-mask-cop',
+		    	'usd': 'ncurrency-mask-usd'
+		    },
+
 		    typeItemMentoring: {
 		        'mentor': 1,
 		        'entrepreneurship': 2
@@ -182,6 +189,11 @@
 		        'select': 1,
 		        'boolean': 2,
 		        'stars': 3
+		    },
+
+		    typePrivacy: {
+		        'private': 1,
+		        'public': 2
 		    }
 		};
 

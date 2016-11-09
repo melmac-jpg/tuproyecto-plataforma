@@ -197,6 +197,15 @@ $xlarge-only: "#{$screen} and (min-width:#{lower-bound($xlarge-range)}) and (max
 $xxlarge-up: "#{$screen} and (min-width:#{lower-bound($xxlarge-range)})";
 $xxlarge-only: "#{$screen} and (min-width:#{lower-bound($xxlarge-range)}) and (max-width:#{upper-bound($xxlarge-range)})";
 
+// $retina: (
+//  "#{$screen} and (-webkit-min-device-pixel-ratio: 2)",
+//  "#{$screen} and (min--moz-device-pixel-ratio: 2)",
+//  "#{$screen} and (-o-min-device-pixel-ratio: 2/1)",
+//  "#{$screen} and (min-device-pixel-ratio: 2)",
+//  "#{$screen} and (min-resolution: 192dpi)",
+//  "#{$screen} and (min-resolution: 2dppx)"
+// );
+
 // Legacy
 // $small: $medium-up;
 // $medium: $medium-up;
@@ -478,10 +487,18 @@ $button-bg-hover: scale-color($button-bg-color, $lightness: $button-function-fac
 // $button-border-color: $button-bg-hover;
 $secondary-button-bg-hover: scale-color($secondary-color, $lightness: $button-function-factor);
 $secondary-button-border-color: $secondary-button-bg-hover;
+$success-button-bg-color: $success-color;
 $success-button-bg-hover: scale-color($success-color, $lightness: $button-function-factor);
 $success-button-border-color: $success-button-bg-hover;
+$alert-button-bg-color: $alert-color;
 $alert-button-bg-hover: scale-color($alert-color, $lightness: $button-function-factor);
 $alert-button-border-color: $alert-button-bg-hover;
+$warning-button-bg-color: $warning-color;
+$warning-button-bg-hover: scale-color($warning-color, $lightness: $button-function-factor);
+$warning-button-border-color: $warning-button-bg-hover;
+$info-button-bg-color: $info-color;
+$info-button-bg-hover: scale-color($info-color, $lightness: $button-function-factor);
+$info-button-border-color: $info-button-bg-hover;
 $sky-blue-button-bg-hover: scale-color($sky-blue, $lightness: $button-function-factor);
 $sky-blue-button-border-color: $sky-blue-button-bg-hover;
 $purple-blue-button-bg-hover: scale-color($purple-blue, $lightness: $button-function-factor);
@@ -1422,7 +1439,7 @@ $topbar-link-color-hover: $black;
 $topbar-link-color-active: $black;//$color-active-header;
 $topbar-link-color-active-hover: $black;
 $topbar-link-weight: $font-weight-lighter;
-$topbar-link-font-size: rem-calc(16);
+$topbar-link-font-size: rem-calc(15);
 $topbar-link-hover-lightness: 0%; // Darken by 10%
 $topbar-link-bg: $topbar-bg;
 $topbar-link-bg-color-hover: $topbar-bg;
@@ -1431,7 +1448,7 @@ $topbar-link-bg-active: $topbar-bg;
 $topbar-link-bg-active-hover: $topbar-bg;
 $topbar-link-font-family: $font-family-sanfrancisco;
 $topbar-link-text-transform: $texttransform-header;
-$topbar-link-padding: 20px;
+$topbar-link-padding: rem-calc(20);
 // $topbar-back-link-size: $h5-font-size;
 $topbar-link-dropdown-padding: 5px;
 
@@ -1458,6 +1475,9 @@ $topbar-link-dropdown-padding: 5px;
 // Using rem-calc for the below breakpoint causes issues with top bar
 // $topbar-breakpoint: #{lower-bound($medium-range)}; // Change to 9999px for always mobile layout
 // $topbar-media-query: $medium-up;
+
+// Top-bar input styles
+$topbar-input-height: initial;
 
 // Divider Styles
 $topbar-divider-border-bottom: solid 1px  scale-color($topbar-bg-color, $lightness: 13%);

@@ -82,6 +82,7 @@ app || (app = {});
 
             this.$el.html( this.template(attributes) );
             // Initialize attributes
+            this.$wrapperDocuments = this.$('#wrap-documents');
 
             // overwrite model id attribute
             if( this.model.changed.codigo_usuario !== undefined ) {
@@ -190,6 +191,17 @@ app || (app = {});
                 reset: true
             });
 
+            // Instance of Documents of Advice
+            this.mentorAttachments = new app.MentorAttachments({
+                el: this.$wrapperDocuments,
+                model: this.model,
+                parameters: {
+                    //
+                }
+            });
+
+            this.mentorAttachments.render();
+
             this.ready();
 
         },
@@ -256,6 +268,7 @@ app || (app = {});
             this.$('#mentor-profile-main-image').html( this.templateMainImg( this.model.toJSON()) );
             this.ready();
         },
+
 
         // ===============================================================
         //              start of image uploader crop
@@ -433,10 +446,37 @@ app || (app = {});
         },
 
         onStore: function (e) {
-
             e.preventDefault();
+
             var data = window.Misc.formToJson( e.target );
-            this.mentorModel.save( data, {patch: true, wait: true} );
+
+            var valid = this.validRequiredFields(data);
+
+            if(!valid.required){
+                 window.Misc.showAlertBox( valid.config );
+            }else{
+                this.mentorModel.save( data, {patch: true, wait: true} );
+            }
+
+        },
+
+        /**
+        * Valid required fields
+        */
+        validRequiredFields: function (data) {
+
+            var valid = { 'required': true };
+
+            if( data.linkedin_usuario.length == 0 &&  data.direccion_adjunto.length == 0 ){
+                
+                var valid = {
+                    'config': { 'text': 'Los campos linkedin u hoja de vida son requeridos por favor ingresar alguno de los dos.', 'type': 'alert' },
+                    'required': false
+                };
+
+               return valid;
+            }  
+            return valid;
         }
 
    });

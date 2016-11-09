@@ -298,11 +298,11 @@ ul.drop-opt-create, ul.drop-opt-md {
   position: absolute;
   top: -9999px;
   @include translateY(-20px);
-  opacity: 0;
+  @include opacity(0);
 }
 .dropdown-transition-md {
   position: relative;
-  opacity: 1;
+  @include opacity(1);
 	@include translateY(0px);
 	@include transition(transform 400ms, opacity 400ms);
 }
