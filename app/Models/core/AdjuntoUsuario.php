@@ -97,15 +97,14 @@ class AdjuntoUsuario extends Model {
 		$object->direccion_adjunto = $attached->direccion_adjunto;
 		$object->name = $attached->nombre_adjunto;
 
-		$object->owner = Auth::check() && $attached->entity == false ? Auth::user()->codigo_usuario : in_array(Auth::user()->codigo_usuario, $attached->entidad->getAllowedUsers() ) ? true : false;
-
+		$object->owner = Auth::check() && Auth::user()->codigo_usuario == $attached->codigo_usuario ? true : false;
 		return $object;
    	}
 
    	public static function getDataAttached($attached, $user)
    	{
    		$query = AdjuntoUsuario::query();
-		$query->select('adjunto_usuario.codigo_adjunto','codigo_tipo_adjunto','direccion_adjunto','nombre_adjunto','adjunto_usuario.codigo_usuario', 'privacidad_contenido.codigo_privacidad_contenido', 'privacidad_contenido.nombre_privacidad_contenido', 'documento.codigo_documento', 'documento.nombre_documento', DB::raw('(CASE WHEN entidad.codigo_usuario IS NOT NULL THEN true ELSE false END) AS entity'));
+		$query->select('adjunto_usuario.codigo_adjunto','codigo_tipo_adjunto','direccion_adjunto','nombre_adjunto','adjunto_usuario.codigo_usuario', 'privacidad_contenido.codigo_privacidad_contenido', 'privacidad_contenido.nombre_privacidad_contenido', 'documento.codigo_documento', 'documento.nombre_documento');
     	$query->join('core.adjunto', 'adjunto_usuario.codigo_adjunto', '=', 'adjunto.codigo_adjunto');
     	$query->join('param.documento', 'adjunto_usuario.codigo_documento', '=', 'documento.codigo_documento');
     	$query->join('core.privacidad_contenido', 'adjunto_usuario.codigo_privacidad_contenido', '=', 'privacidad_contenido.codigo_privacidad_contenido');

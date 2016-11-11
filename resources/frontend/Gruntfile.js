@@ -828,8 +828,6 @@ module.exports = function(grunt) {
 	});
 
 	// Load the plugin that provides the "uglify" and "watch" task.
-	// grunt.loadNpmTasks('grunt-contrib-uglify');
-	// grunt.loadNpmTasks('grunt-contrib-watch');
 	grunt.loadNpmTasks('grunt-cache-bust');
 
 	// Default task(s).
