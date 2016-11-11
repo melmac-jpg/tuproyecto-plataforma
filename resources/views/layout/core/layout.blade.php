@@ -22,6 +22,18 @@
 		@include('public.woopra')
 	@endif
 
+	{{-- <style>
+		svg[id*='svgSived'] {
+            background-color: #FFFFFF;
+			position: fixed;
+			left: 0px;
+			top: 0px;
+			width: 100%;
+			height: 100%;
+			z-index: 1000;
+        }
+	</style> --}}
+
 	{{-- Modernizr --}}
 	{!! HTML::script('js/vendor/modernizr.min.js') !!}
 </head>
@@ -74,6 +86,10 @@
 
 	<div id="wrapper-main-all" class="off-canvas-wrap" data-offcanvas>
 		<div id="wrapper-inner-all" class="inner-wrap">
+			{{-- Strip of login and register buttons --}}
+			@if( !in_array(Request::segment(1), ['login', 'register']) && Auth::guest() )
+				@include('public.login.stripsignup')
+			@endif
 
 			{{-- Main Content Site --}}
 			<section id="main-wrap" class="main-section login-alert-display" style="position:relative;">
@@ -137,11 +153,6 @@
 		@include('public.zendesk')
 		{{-- Google Analytics API --}}
 		@include('public.googleanalytics')
-	@endif
-
-	{{-- Strip of login and register buttons --}}
-	@if( !in_array(Request::segment(1), ['login', 'register']) && Auth::guest() )
-		@include('public.login.stripsignup')
 	@endif
 </body>
 </html>
