@@ -766,6 +766,7 @@ var app = app || {};
 				'.sticky-side-menu': {
 					wrapperClassName: 'sticky-wrapper-side-menu',
 					responsiveWidth: true,
+					topSpacing: 59,
 					getWidthFrom: $('.left-off-canvas-menu')
 				},
 

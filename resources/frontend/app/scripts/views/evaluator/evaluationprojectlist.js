@@ -77,7 +77,7 @@ app || (app = {});
 			this.$wrapPagination.each(function(index, el) {
 
 				var pagination = new app.Paginator({
-					className: 'right pagination',
+					className: 'right pagination tablet-text-right',
 					collection: _this.collection,
 					parameters: {
 						'nameForm': '#form-filters-evaluation',

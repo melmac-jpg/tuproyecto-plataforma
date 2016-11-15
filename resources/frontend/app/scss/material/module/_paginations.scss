@@ -37,4 +37,43 @@ ul.pagination {
 			font-size: rem-calc(30);
 		}
 	}
+
+	@media #{$mobile-only}, #{$small-only} {
+		text-align: center;
+
+		li {
+			&.disabled {
+				a {
+					color: transparent;
+
+					// .prev-page, .next-page {
+					// 	&:before {
+					// 		color:
+					// 	}
+					// }
+				}
+			}
+		}
+
+		.start-page, .end-page {
+			display: none;
+		}
+
+		.prev-page, .next-page {
+
+			a {
+				display: inline-block;
+				vertical-align: middle;
+				color: transparent;
+				width: rem-calc(50);
+				height: rem-calc(30);
+				font-size: 0px;
+
+				i {
+					font-size: rem-calc(30);
+					color: $pagination-link-font-color;
+				}
+			}
+		}
+	}
 }
