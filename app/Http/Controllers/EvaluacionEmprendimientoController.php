@@ -68,7 +68,7 @@ class EvaluacionEmprendimientoController extends Controller
 	            abort(404);
 	    }
 
-		$dataEvaluation = AsignacionJurado::getDataEvaluation($user, $request->program);
+		$dataEvaluation = AsignacionJurado::getDataEvaluation($user, $request->phase);
 		if(!$dataEvaluation instanceof AsignacionJurado) {
             abort(404);
 		}
@@ -117,17 +117,12 @@ class EvaluacionEmprendimientoController extends Controller
                 abort(404);
             }
 
-            $evalresultentrepreneurship = ResultadoEvaluacionEmprendimiento::where('codigo_usuario', Auth::user()->codigo_usuario)->where('seg_codigo_usuario', $userEntrepreneurship->codigo_usuario)->first();
+            $evalresultentrepreneurship = ResultadoEvaluacionEmprendimiento::where('codigo_asignacion_jurado', $request->input('codigo_asignacion_jurado'))->first();
 
             if(!$evalresultentrepreneurship instanceof ResultadoEvaluacionEmprendimiento) {
             	$evalresultentrepreneurship = new ResultadoEvaluacionEmprendimiento;
         	}
             if ($evalresultentrepreneurship->isValid($data)) {
-
-                $program = Convocatoria::find($request->input('codigo_convocatoria'));
-                if(!$program instanceof Convocatoria) {
-                    abort(404);
-                }
 
                 $items = ItemEvaluacionEmprendimiento::where('codigo_estado' , Estado::getState('active'))->orderBy('codigo_item_evaluacion','desc')->get();
 
@@ -142,6 +137,7 @@ class EvaluacionEmprendimientoController extends Controller
 	                    $evalresultentrepreneurship->codigo_evaluacion_emprendimiento = $request->input('codigo_evaluacion_emprendimiento');
 	                    $evalresultentrepreneurship->codigo_usuario = Auth::user()->codigo_usuario;
 	                    $evalresultentrepreneurship->seg_codigo_usuario = $userEntrepreneurship->codigo_usuario;
+	                    $evalresultentrepreneurship->codigo_asignacion_jurado = $request->input('codigo_asignacion_jurado');
 	                }
                     $evalresultentrepreneurship->fecha_resultado_evaluacion = date('Y-m-d');
                     $evalresultentrepreneurship->hora_resultado_evaluacion = date('H:i:s');
@@ -166,7 +162,7 @@ class EvaluacionEmprendimientoController extends Controller
                         }
                     }
                      // Set state evaluation
-                    AsignacionJurado::where('codigo_usuario', '=', Auth::user()->codigo_usuario)->where('seg_codigo_usuario', '=',  $userEntrepreneurship->codigo_usuario)->where('codigo_convocatoria', '=', $program->codigo_convocatoria )
+                    AsignacionJurado::where('codigo_asignacion_jurado', $request->input('codigo_asignacion_jurado') )
                         ->update(['codigo_estado' => Estado::getState('evaluated')]);
 
 					// Commit Transaction

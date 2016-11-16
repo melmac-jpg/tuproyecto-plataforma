@@ -113,12 +113,12 @@
 	<script type="text/template" id="evaluation-item-project-tpl">
 		<div class="item-wrap-list radius">
 			<div class="top-item-list no-border">
-				<a href="<%- Route.route('evaluacion.show', {'evaluacion' : nickname_usuario_proyecto, 'program': url_convocatoria}) %>" title="" class="item-thumb">
+				<a href="<%- Route.route('evaluacion.show', {'evaluacion' : nickname_usuario_proyecto,'phase': url_fase }) %>" title="" class="item-thumb">
 					<img src="<%- imagen_usuario_proyecto %>" alt="<%- nombre_usuario_proyecto %>" onerror="imageDefault(this,'{{ config('tuproyecto.no_image') }}')" />
 				</a>
 			</div>
 			<div class="content-item-list">
-				<h5 class="title-item-list is-hovered ellipsis"><a href="<%- Route.route('evaluacion.show', {'evaluacion' : nickname_usuario_proyecto, 'program': url_convocatoria}) %>" title=""><%- nombre_usuario_proyecto %></a></h5>
+				<h5 class="title-item-list is-hovered ellipsis"><a href="<%- Route.route('evaluacion.show', {'evaluacion' : nickname_usuario_proyecto, 'phase': url_fase }) %>" title=""><%- nombre_usuario_proyecto %></a></h5>
 				<ul class="no-bullet">
 					<li class="hide-for-mobile-up">
 						<span class="text-sm thin-text gray-base-text linear-span"><%- nombre_convocatoria %></span>
@@ -127,13 +127,16 @@
 						<span class="text-sm thin-text gray-base-text">Asignado: <span class="dark-text"><%- window.moment(fecha_asignacion_jurado).format('YYYY-MM-DD') %></span></span>
 					</li>
 					<li>
-						<a href="<%- Route.route('evaluacion.show', {'evaluacion' : nickname_usuario_proyecto, 'program': url_convocatoria}) %>" class="inst-color-secondary text-xmd bold-text"><%- evaluation ? 'Consultar' : 'Evaluar' %></a>
+						<span class="text-sm thin-text gray-base-text">Fase: <span class="dark-text"><%- nombre_fase %></span></span>
+					</li>
+					<li>
+						<a href="<%- Route.route('evaluacion.show', {'evaluacion' : nickname_usuario_proyecto, 'phase': url_fase }) %>" class="inst-color-secondary text-xmd bold-text"><%- evaluation ? 'Consultar' : 'Evaluar' %></a>
 					</li>
 				</ul>
 			</div>
 
 			<div class="bottom-item-list text-center">
-				<a href="<%- Route.route('evaluacion.show', {'evaluacion' : nickname_usuario_proyecto, 'program': url_convocatoria}) %>" class="button xsmall inst-secondary-outline btn-bold btn-clean-margin radius is-hovered"><%- evaluation ? 'Editar' : 'Evaluar' %></a>
+				<a href="<%- Route.route('evaluacion.show', {'evaluacion' : nickname_usuario_proyecto, 'phase': url_fase }) %>" class="button xsmall inst-secondary-outline btn-bold btn-clean-margin radius is-hovered"><%- evaluation ? 'Editar' : 'Evaluar' %></a>
 			</div>
 		</div>
 	</script>

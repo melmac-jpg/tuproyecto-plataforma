@@ -22,6 +22,7 @@ app || (app = {});
             'fecha_asignacion_jurado': '',
             'nombre_usuario': '',
             'url_profile': '',
+            'url_fase': '',
             'imagen_usuario': '',
             'nombre_ciudad': '',
             'nombre_pais': '',
@@ -35,7 +36,10 @@ app || (app = {});
             'nickname_usuario_proyecto': '',
             'nombre_ciudad_proyecto': '',
             'nombre_pais_proyecto': '',
+            'nombre_fase': '',
             'codigo_evaluacion_emprendimiento': 0,
+            'codigo_registro_fase_usuario': 0,
+            'codigo_asignacion_jurado': 0,
             'preguntas': [],
             'evaluation': false,
             'calification': 0
