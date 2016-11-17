@@ -1337,7 +1337,7 @@ $table-head-padding: rem-calc(8 10 10);
 // These control the row padding and font styles
 $table-row-padding: rem-calc(9 10);
 $table-row-font-size: rem-calc(14);
-$table-row-font-color: $jet;
+$table-row-font-color: $body-font-color;
 // $table-line-height: rem-calc(18);
 
 // These are for controlling the layout, display and margin of tables

@@ -251,6 +251,23 @@
 							border-bottom: none;
 						}
 					}
+
+					&.has-table {
+						padding: {
+							top: 0;
+							bottom: 0;
+						}
+					}
+
+					table {
+						thead { border-bottom: none; }
+						tr {
+							td, th {
+								&:first-of-type { padding-left: 0; }
+								&:last-of-type { padding-right: 0; }
+							}
+						}
+					}
 				}
 			}
 
@@ -264,12 +281,43 @@
 						border-bottom: none;
 					}
 				}
+
+				&.has-table {
+					padding: {
+						top: 0;
+						bottom: 0;
+					}
+				}
+
+				table {
+					thead { border-bottom: none; }
+					tr {
+						td, th {
+							&:first-of-type { padding-left: 0; }
+							&:last-of-type { padding-right: 0; }
+						}
+					}
+				}
+			}
+
+			.title-inner-program-review {
+				padding: rem-calc(0 25);
+				margin-top: rem-calc(35);
 			}
 
 			.collapsible-table {
 				border: none;
 				margin: 0;
 				@include box-shadow(none);
+
+				i {
+					width: auto;
+					line-height: normal;
+					display: inline-block;
+					float: none;
+					text-align: center;
+					margin-right: 0;
+			  }
 
 				.collapsible-header {
 					padding: 0;
@@ -282,8 +330,41 @@
 
 					&:hover, &.active {
 						color: #{$secondary-color};
+
 						* {
 							color: #{$secondary-color};
+						}
+					}
+
+					&:hover {
+						background-color: $gray-lighter;
+
+						.inner-panel-program-review, .inner-section-program-review {
+							background-color: inherit;
+						}
+					}
+					&.active {
+						background-color: $gray-light-alt;
+						border-bottom: none;
+
+						.inner-panel-program-review, .inner-section-program-review {
+							background-color: inherit;
+						}
+					}
+
+					.inner-panel-program-review, .inner-section-program-review {
+						padding: {
+							top: 0;
+							bottom: 0;
+						}
+
+						table {
+							tr {
+								td, th {
+									&:first-of-type { padding-left: 0; }
+									&:last-of-type { padding-right: 0; }
+								}
+							}
 						}
 					}
 				}
@@ -296,7 +377,66 @@
 
 					> ul.list-detail-program-review {
 						padding: rem-calc(15 50);
-						background-color: $gray-lighter;
+						background-color: $gray-light-alt;
+					}
+
+					.inner-section-program-review, .inner-panel-program-review {
+						padding-top: 0;
+
+						table {
+							tr {
+								td, th {
+									&:first-of-type { padding-left: 0; }
+									&:last-of-type { padding-right: 0; }
+								}
+							}
+						}
+					}
+				}
+			}
+
+			.content-data-program-review-list {
+
+				// &:not(:last-of-type) {
+				// 	padding-bottom: rem-calc(30);
+				// }
+
+				ul.browse-list-program-review {
+
+					.wrapper-pointer-item {
+						display: block;
+						cursor: pointer;
+
+						&:hover, &:focus {
+							text-decoration: none;
+						}
+					}
+
+					.item-wrap-list {
+						@include box-shadow(none);
+
+						&:hover {
+							background-color: $gray-light-alt;
+							@include box-shadow(none);
+						}
+
+						.top-item-list {
+							padding: rem-calc(20 0 20 25);
+						}
+
+						.content-item-list {
+							padding: rem-calc(20 25 20 20);
+
+							.description-piece-content {
+								max-height: rem-calc(66);
+								overflow: hidden;
+							}
+
+							.footer-piece-content {
+								padding: inherit;
+								padding-top: 0;
+							}
+						}
 					}
 				}
 			}

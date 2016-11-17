@@ -116,12 +116,6 @@
 
 <!-- Mobile offCanvas -->
 <nav id="nav-header-side" class="tab-bar hide-for-medium-up">
-	{{-- Slider Left Menu --}}
-	{{-- <div class="left-small md-hamburger">
-		<a href="#" class="left-off-canvas-toggle md-animated-icon bubbleback md-hamburger__icon menu-icon-custom" >
-			<span class="md-hamburger__layer"></span>
-		</a>
-	</div> --}}
 	{{-- Middle Tittle --}}
 	<div class="left tab-bar-section">
 		<ul class="settings-nav-menu inline-list-grid">
@@ -131,17 +125,6 @@
 				</a>
 			</li>
 			<li class="clearfix">
-				{{-- <div class="item-field-search">
-					{!! Form::open(['route' => 'search.index', 'method' => 'GET', 'id' => 'form-search']) !!}
-						<div class="field-search text-left">
-							<input type="text" name="search" id="small-search-txt" value="" placeholder="Buscar en la red." >
-							<button type="button" class="btn-search text-left" data-focuses="small-search-txt">
-								<i class="mdi mdi-magnify icon-search"></i>
-							</button>
-						</div>
-					{!! Form::close() !!}
-				</div> --}}
-
 				<ul class="notifications-items inline-list-items right">
 					{{-- Notification dropdowns --}}
 					@if (Auth::check())
@@ -216,6 +199,12 @@
 							</a>
 						</li>
 					</ul>
+				</li>
+			</ul>
+		@elseif( !in_array(Request::segment(1), ['login', 'register']) )
+			<ul class="settings-nav-menu inline-list-grid">
+				<li>
+					<a href="#" class="show-strip-signup"><i class="mdi mdi-account-key mdi-30 gray-base"></i></a>
 				</li>
 			</ul>
 		@endif

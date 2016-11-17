@@ -286,7 +286,7 @@
 				<% if(!_.isNull(pregunta_padre) && !_.isUndefined(pregunta_padre)) { %>
 					<label class="text-left title bold-text text-dmd dark-text"><%- pregunta_padre %></label>
 				<% }%>
-				<h6 class="dark-text bold-header"><%- nombre_item %></h6>
+				<!--<h6 class="dark-text bold-header"><%- nombre_item %></h6>-->
 			</div>
 		</div>
 
@@ -325,6 +325,7 @@
 			</div>
 
 			<div class="large-8 large-pull-4 columns">
+				<h6 class="dark-text bold-header"><%- nombre_item %></h6>
 				<div id="info-answer-question">
 					{{-- Render info open-question --}}
 				</div>
@@ -334,7 +335,7 @@
 
 	{{-- open question survey --}}
 	<script type="text/template" id="evaluation-open-question-tpl">
-		<% if(!_.isNull(respuesta) && !_.isUndefined(respuesta)) { %>
+		<% if(!_.isNull(respuesta) && !_.isUndefined(respuesta) && respuesta != '') { %>
 			<p class="text-md"><%- respuesta %></p>
 		<% } %>
 	</script>
