@@ -331,11 +331,10 @@ class Innpulsa
 							&lowast; Solo podrás volver a aplicar a esta convocatoria desde el <span class="text-md lighter-text">'.$proximo_registro.'</span>.
 						</li>
 						<li>
-							&lowast; Para volver a aplicar a esta convocatoria <a href="" target="_blank" title="Invitación para empresarios y emprendedores">haz clic aquí</a>.
+							&lowast; Para volver a aplicar a esta convocatoria <a href="'.route('convocatoria.convocatoria', ['convocatoria' => 'reto1-aldea-innpulsa']).'" target="_blank" title="Invitación para empresarios y emprendedores">haz clic aquí</a>.
 						</li>
 					</ul>
 				</div>'
-				//<%= window.Misc.urlFull( Route.route( 'convocatoria.convocatoria', {convocatoria: 'reto1-aldea-innpulsa' }) ) %>
 			);
 
 			// No avanzan a segunda fase
