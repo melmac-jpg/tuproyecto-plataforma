@@ -3,379 +3,585 @@
 		<div class="submenu-tabs-review-program no-shadow no-border clearfix">
 			<ul class="project-program-submenu-review tabs-sub-nav" data-tab data-tab-init="is_hover:false">
 				<li class="tab-title active">
-					<a href="#program-preview-general" title="General" aria-controls="program-preview-general">General</a>
+					<a href="#program-preview-result" title="Resultado" aria-controls="program-preview-result">Resultado</a>
 				</li>
 				<li class="tab-title">
 					<a href="#program-preview-diagnostic" title="Diagnóstico" aria-controls="program-preview-diagnostic">Diagnóstico</a>
 				</li>
 				<li class="tab-title">
-					<a href="#program-preview-results" title="Resultados" aria-controls="program-preview-results">Resultados</a>
+					<a href="#program-preview-financial" title="Análisis financiero" aria-controls="program-preview-financial">Análisis financiero</a>
 				</li>
 				<li class="tab-title">
-					<a href="#program-preview-financial" title="Análisis financiero" aria-controls="program-preview-financial">Análisis financiero</a>
+					<a href="#program-preview-opportunities" title="Oportunidades" aria-controls="program-preview-opportunities">Oportunidades</a>
 				</li>
 			</ul>
 		</div>
 
 		<div class="tabs-content">
 
-			<div id="program-preview-general" class="content active">
+			<div id="program-preview-result" class="content active">
 				<!-- Informacion de la empresa -->
 				<div class="inner-section-program-review">
-					<h6 class="inst-color-secondary bold-header">Información de la empresa</h6>
-					<ul class="list-detail-program-review no-bullet">
-						<li>
-							<label class="label single bold-text dark-text">Sector:</label>
-							<p class="text-sm lighter-text gray-dark-text clean-bottom"><%- report.sector_interes %></p>
+					<%= report.data_general.texto_carta %>
+				</div>
+				<hr class="no-margin">
+				<div class="inner-section-program-review">
+					<ul class="no-bullet text-md lighter-text">
+						<li class="heavy-text dark-text">
+							&lowast; Solo podrás volver a aplicar a esta convocatoria desde el <span class="text-md lighter-text">21/05/2017</span>.
 						</li>
-						<% if(!_.isUndefined(identificacion_usuario) && !_.isNull(identificacion_usuario)) { %>
-							<li>
-								<label class="label single bold-text dark-text">NIT:</label>
-								<p class="text-sm lighter-text gray-dark-text clean-bottom"><%- identificacion_usuario %></p>
-							</li>
-						<% } %>
+						<li>
+							&lowast; Para volver a aplicar a esta convocatoria <a href="<%= window.Misc.urlFull( Route.route( 'convocatoria.convocatoria', {convocatoria: 'reto1-aldea-innpulsa' }) ) %>" target="_blank" title="Invitación para empresarios y emprendedores">haz clic aquí</a>.
+						</li>
 					</ul>
 				</div>
-
-				<table class="table-content responsive-table layout-fixed bordered">
-					<thead>
-						<tr>
-							<th class="medium-text-left dark-text">Año</th>
-							<th class="medium-text-right dark-text">Valor ventas COP</th>
-							<th class="medium-text-right dark-text">Valor ventas al exterior USD</th>
-						</tr>
-					</thead>
-					<tbody>
-						<tr>
-							<td class="medium-text-left">Actual</td>
-							<td class="medium-text-right"><%- window.copCurrency(parseFloat(report.ventas_curso)) %></td>
-							<td class="medium-text-right"><%- window.dolarCurrency(parseFloat(report.ventas_ext_curso)) %></td>
-						</tr>
-						<tr>
-							<td class="medium-text-left">2015</td>
-							<td class="medium-text-right"><%- window.copCurrency(parseFloat(report.ventas_2015)) %></td>
-							<td class="medium-text-right"><%- window.dolarCurrency(parseFloat(report.ventas_ext_2015)) %></td>
-						</tr>
-						<tr>
-							<td class="medium-text-left">2014</td>
-							<td class="medium-text-right"><%- window.copCurrency(parseFloat(report.ventas_2014)) %></td>
-							<td class="medium-text-right"><%- window.dolarCurrency(parseFloat(report.ventas_ext_2014)) %></td>
-						</tr>
-						<tr>
-							<td class="medium-text-left">2013</td>
-							<td class="medium-text-right"><%- window.copCurrency(parseFloat(report.ventas_2013)) %></td>
-							<td class="medium-text-right"><%- window.dolarCurrency(parseFloat(report.ventas_ext_2103)) %></td>
-						</tr>
-					</tbody>
-				</table>
-
-				<div class="inner-section-program-review">
-					<!-- Informacion bien o servicio -->
-					<h6 class="inst-color-secondary bold-header">Información del nuevo producto (bien o servicio) o modelo de negocio</h6>
-
-					<label class="label single bold-text dark-text">Describe en una frase a qué se dedica tu empresa</label>
-					<p class="text-sm lighter-text gray-dark-text clean-bottom"><%- report.descripcion_servicio %></p>
-
-				</div>
-
-				<table class="table-content responsive-table layout-fixed bordered">
-					<thead>
-						<tr>
-							<th class="medium-text-left dark-text">Año</th>
-							<th class="medium-text-right dark-text">Valor total COP</th>
-						</tr>
-					</thead>
-					<tbody>
-						<tr>
-							<td class="medium-text-left">Actual</td>
-							<td class="medium-text-right"><%- window.copCurrency(parseFloat(report.ventas_servicio_curso)) %></td>
-						</tr>
-						<tr>
-							<td class="medium-text-left">2015</td>
-							<td class="medium-text-right"><%- window.copCurrency(parseFloat(report.ventas_servicio_2015)) %></td>
-						</tr>
-						<tr>
-							<td class="medium-text-left">2014</td>
-							<td class="medium-text-right"><%- window.copCurrency(parseFloat(report.ventas_servicio_2014)) %></td>
-						</tr>
-					</tbody>
-				</table>
 			</div>
 
 			<div id="program-preview-diagnostic" class="content">
 				<div class="inner-panel-program-review">
-					<h6 class="inst-color-secondary bold-header">Gestión administrativa</h6>
-					<div class="text-sm lighter-text gray-dark-text"><%= report.data_admin_management.texto_respuesta %></div>
-					<br />
-
-					<h6 class="inst-color-secondary bold-header">Gestión humana y cultura de la innovación</h6>
-					<div class="text-sm lighter-text gray-dark-text"><%= report.data_human_management.texto_respuesta %></div>
-					<br />
-
-					<h6 class="inst-color-secondary bold-header">Gestión financiera</h6>
-					<div class="text-sm lighter-text gray-dark-text"><%= report.data_financial_management.texto_respuesta %></div>
-					<br />
-
-					<h6 class="inst-color-secondary bold-header">Gestión comercial</h6>
-					<div class="text-sm lighter-text gray-dark-text"><%= report.data_commercial_management.texto_respuesta %></div>
-					<br />
-
-					<h6 class="inst-color-secondary bold-header">Gestión de la producción</h6>
-					<div class="text-sm lighter-text gray-dark-text"><%= report.data_production_management.texto_respuesta %></div>
-					<br />
-				</div>
-			</div>
-
-			<div id="program-preview-results" class="content">
-				<div class="inner-panel-program-review">
-					<h6 class="inst-color-secondary bold-text">Resultado por área de la empresa</h6>
+					<h5 class="inst-color-secondary bold-text">Resultado por área de la empresa</h5>
 					<canvas id="chart-area-result-program" width="940" height="450"></canvas>
+				</div>
+				<div class="inner-panel-program-review">
+					<% if( !_.isUndefined(report.data_general.texto_respuesta) && !_.isNull(report.data_general.texto_respuesta) && report.data_general.texto_respuesta != ''){ %>
+						<h5 class="inst-color-secondary bold-header">Recomendación general</h5>
+						<div class="text-md lighter-text"><%= report.data_general.texto_respuesta %></div>
+						<br />
+					<% } %>
+
+					<h5 class="inst-color-secondary bold-header">Gestión administrativa</h5>
+					<div class="text-md lighter-text"><%= report.data_admin_management.texto_respuesta %></div>
+					<br />
+
+					<h5 class="inst-color-secondary bold-header">Gestión humana y cultura de la innovación</h5>
+					<div class="text-md lighter-text"><%= report.data_human_management.texto_respuesta %></div>
+					<br />
+
+					<h5 class="inst-color-secondary bold-header">Gestión financiera</h5>
+					<div class="text-md lighter-text"><%= report.data_financial_management.texto_respuesta %></div>
+					<br />
+
+					<h5 class="inst-color-secondary bold-header">Gestión comercial</h5>
+					<div class="text-md lighter-text"><%= report.data_commercial_management.texto_respuesta %></div>
+					<br />
+
+					<h5 class="inst-color-secondary bold-header">Gestión de la producción</h5>
+					<div class="text-md lighter-text"><%= report.data_production_management.texto_respuesta %></div>
+					<br />
 				</div>
 			</div>
 
 			<div id="program-preview-financial" class="content">
-				<div class="inner-section-program-review">
+				<div class="inner-panel-program-review">
 					<!-- Flujo de caja -->
 					<h6 class="inst-color-secondary bold-header">Flujo de caja</h6>
 					<p class="text-sm lighter-text gray-dark-text clean-bottom">¿Qué es el flujo de caja? Son los flujos de entrada y de salida de efectivo en un periodo dado. En un indicador muy importante en la determinación de la liquidez de la empresa. Los flujos de caja sirven para determinar problemas de liquidez e la empresa y viabilidad de proyectos de inversión.</p>
 				</div>
 
-				<table class="table-content responsive-table bordered">
-					<thead>
-						<tr>
-							<th class="dark-text">Concepto</th>
-							<th class="medium-text-right dark-text">Diciembre 2014</th>
-							<th class="medium-text-right dark-text">Diciembre 2015</th>
-						</tr>
-					</thead>
-					<tbody>
-						<tr>
-							<td colspan="3"><strong>FLUJO DE EFECTIVO GENERADO POR LA OPERACIÓN</strong></td>
-						</tr>
-						<tr>
-							<td>EBITDA</td>
-							<td class="medium-text-right"><%- window.copCurrency(parseFloat(report.ebita_2014)) %></td>
-							<td class="medium-text-right"><%- window.copCurrency(parseFloat(report.ebita_2015)) %></td>
-						</tr>
-						<tr>
-							<td>(Aumento) / Disminución Cartera</td>
-							<td class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.disminucion_cartera2014)) %></td>
-							<td class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.disminucion_cartera2015)) %></td>
-						</tr>
-						<tr>
-							<td>(Aumento)/ Disminución Inventarios</td>
-							<td class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.disminucion_inventarios2014)) %></td>
-							<td class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.disminucion_inventarios2015)) %></td>
-						</tr>
-						<tr>
-							<td>(Aumento)/ Disminución Otros Activos Corrientes</td>
-							<td class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.disminucion_otros_activos_corrientes2014)) %></td>
-							<td class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.disminucion_otros_activos_corrientes2015)) %></td>
-						</tr>
-						<tr>
-							<td>Aumento / (Disminución) Proveedores </td>
-							<td class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.disminucion_proveedores2014)) %></td>
-							<td class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.disminucion_proveedores2015)) %></td>
-						</tr>
-						<tr>
-							<td>Aumento / (Disminución) Otros Pasivos Corrientes</td>
-							<td class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.disminucion_otros_pasivos_corrientes2014)) %></td>
-							<td class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.disminucion_otros_pasivos_corrientes2015)) %></td>
-						</tr>
-						<tr>
-							<td>= INVERSION EN CAPITAL DE TRABAJO</td>
-							<td class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.inversion_capital_trabajo2014)) %></td>
-							<td class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.inversion_capital_trabajo2015)) %></td>
-						</tr>
-						<tr>
-							<td>(-) Impuestos</td>
-							<td class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.impuestos2014)) %></td>
-							<td class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.impuestos2015)) %></td>
-						</tr>
-						<tr>
-							<td>= EFECTIVO NETO OPERACIONAL (1)</td>
-							<td class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.efectivo_neto_operacional2014)) %></td>
-							<td class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.efectivo_neto_operacional2015)) %></td>
-						</tr>
-						<tr>
-							<td colspan="3"><strong>FLUJO DE EFECTIVO EN ACTIVIDADES DE INVERSION</strong></td>
-						</tr>
-						<tr>
-							<td>(Mantenimiento y Expansión) / Venta de Activos Fijos</td>
-							<td class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.ventas_activos_fijos_2014)) %></td>
-							<td class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.ventas_activos_fijos_2015)) %></td>
-						</tr>
-						<tr>
-							<td>(Aumento) / Disminución en Inversiones Permanentes</td>
-							<td class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.disminuciones_inversiones_permanentes2014)) %></td>
-							<td class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.disminuciones_inversiones_permanentes2015)) %></td>
-						</tr>
-						<tr>
-							<td>(Aumento) / Disminución en Activos Diferidos e Intangibles</td>
-							<td class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.disminuciones_activos_diferidos2014)) %></td>
-							<td class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.disminuciones_activos_diferidos2015)) %></td>
-						</tr>
-						<tr>
-							<td>= EFECTIVO NETO EN ACTIVIDADES DE INVERSION (2)</td>
-							<td class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.efectivo_neto_actividdes_inversion2014)) %></td>
-							<td class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.efectivo_neto_actividdes_inversion2015)) %></td>
-						</tr>
-						<tr>
-							<td>= FLUJO DE CAJA LIBRE (1)+(2)=(3)</td>
-							<td class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.flujo_caja_libre2014)) %></td>
-							<td class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.flujo_caja_libre2015)) %></td>
-						</tr>
-						<tr>
-							<td colspan="3"><strong>FLUJO DE EFECTIVO EN ACTIVIDADES DE FINANCIACION</strong></td>
-						</tr>
-						<tr>
-							<td>(-/+) Gastos Financieros</td>
-							<td class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.gastos_financieros2014)) %></td>
-							<td class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.gastos_financieros2015)) %></td>
-						</tr>
-						<tr>
-							<td>(+/-) Amortizacion Bancos y Bonos CP</td>
-							<td class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.amortizacion_bancos_bonos_cp2014)) %></td>
-							<td class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.amortizacion_bancos_bonos_cp2015)) %></td>
-						</tr>
-						<tr>
-							<td>(+/-) Amortizacion Bancos y Bonos LP</td>
-							<td class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.amortizacion_bancos_bonos_lp2014)) %></td>
-							<td class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.amortizacion_bancos_bonos_lp2015)) %></td>
-						</tr>
-						<tr>
-							<td>= EFECTIVO NETO EN ACTIVIDADES DE FINANCIACION (4)</td>
-							<td class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.efectivo_neto_actividades_financiacion2014)) %></td>
-							<td class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.efectivo_neto_actividades_financiacion2015)) %></td>
-						</tr>
-						<tr>
-							<td>= FLUJO DE CAJA LIBRE DESPUES DE FINANCIACION (3)+(4)=(5)</td>
-							<td class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.flujo_caja_libre_despues_financiacion2014)) %></td>
-							<td class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.flujo_caja_libre_despues_financiacion2015)) %></td>
-						</tr>
-						<tr>
-							<td colspan="3"><strong>OTROS FLUJOS DE EFECTIVO</strong></td>
-						</tr>
-						<tr>
-							<td>Ingresos Financieros</td>
-							<td class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.gastos_financieros2014)) %></td>
-							<td class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.gastos_financieros2015)) %></td>
-						</tr>
-						<tr>
-							<td>Otros (Neto no Operacional)</td>
-							<td class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.amortizacion_bancos_bonos_cp2014)) %></td>
-							<td class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.amortizacion_bancos_bonos_cp2015)) %></td>
-						</tr>
-						<tr>
-							<td>(Aumento)/ Disminución Otros Activos</td>
-							<td class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.amortizacion_bancos_bonos_lp2014)) %></td>
-							<td class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.amortizacion_bancos_bonos_lp2015)) %></td>
-						</tr>
-						<tr>
-							<td>Aumento / (Disminución) Otros Pasivos</td>
-							<td class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.efectivo_neto_actividades_financiacion2014)) %></td>
-							<td class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.efectivo_neto_actividades_financiacion2015)) %></td>
-						</tr>
-						<tr>
-							<td>Capital Social</td>
-							<td class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.flujo_caja_libre_despues_financiacion2014)) %></td>
-							<td class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.flujo_caja_libre_despues_financiacion2015)) %></td>
-						</tr>
-						<tr>
-							<td>Aumento / (Disminución) Patrimonio de los Accionistas</td>
-							<td class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.flujo_caja_libre_despues_financiacion2014)) %></td>
-							<td class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.flujo_caja_libre_despues_financiacion2015)) %></td>
-						</tr>
-						<tr>
-							<td>= EFECTIVO NETO EN OTROS (6)</td>
-							<td class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.flujo_caja_libre_despues_financiacion2014)) %></td>
-							<td class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.flujo_caja_libre_despues_financiacion2015)) %></td>
-						</tr>
-						<tr>
-							<td>= FLUJO DE CAJA NETO (5)+(6)=(7)</td>
-							<td class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.flujo_caja_libre_despues_financiacion2014)) %></td>
-							<td class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.flujo_caja_libre_despues_financiacion2015)) %></td>
-						</tr>
-						<tr>
-							<td>SALDO INICIAL DISPONIBLE E INVERSIONES TEMPORALES</td>
-							<td class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.flujo_caja_libre_despues_financiacion2014)) %></td>
-							<td class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.flujo_caja_libre_despues_financiacion2015)) %></td>
-						</tr>
-						<tr>
-							<td>SALDO FINAL DISPONIBLE E INVERSIONES TEMPORALES</td>
-							<td class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.flujo_caja_libre_despues_financiacion2014)) %></td>
-							<td class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.flujo_caja_libre_despues_financiacion2015)) %></td>
-						</tr>
-						<tr>
-							<td>(AUMENTO) / DISMINUCION EN DISPONIBLE (8)</td>
-							<td class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.flujo_caja_libre_despues_financiacion2014)) %></td>
-							<td class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.flujo_caja_libre_despues_financiacion2015)) %></td>
-						</tr>
-					</tbody>
-				</table>
-
-				<div class="inner-section-program-review">
-					<h6 class="inst-color-secondary bold-header">Interpretación flujo de efectivo generado por la operación</h6>
+				<div class="inner-panel-program-review has-table">
+					<table class="table-content responsive-table bordered">
+						<thead>
+							<tr>
+								<th class="medium-text-left dark-text" style="width:50%">FLUJO DE EFECTIVO GENERADO POR LA OPERACIÓN</th>
+								<th class="medium-text-right dark-text" style="width:21%">Diciembre 2014</th>
+								<th class="medium-text-right dark-text" style="width:21%">Diciembre 2015</th>
+								<th style="width:8%">&nbsp;</th>
+							</tr>
+						</thead>
+					</table>
 				</div>
+				<ul class="collapsible collapsible-table no-bullet" data-collapsible="accordion">
+					<li class="active">
+						<div class="collapsible-header active">
+							<div class="inner-panel-program-review">
+								<table class="table-content align-center">
+									<tbody>
+										<tr>
+											<td style="width:50%"><strong>EBITDA</strong></td>
+											<td class="medium-text-right" style="width:21%"><%- window.copCurrency(parseFloat(report.ebita_2014)) %></td>
+											<td class="medium-text-right" style="width:21%"><%- window.copCurrency(parseFloat(report.ebita_2015)) %></td>
+											<td class="medium-text-right" style="width:8%">
+												<i class="mdi mdi-information mdi-24 gray-light tip-top radius" data-tooltip aria-haspopup="true" title="Haz clic para ver más detalles"></i>
+											</td>
+										</tr>
+									</tbody>
+								</table>
+							</div>
+						</div>
+						<div class="collapsible-body">
+							<div class="inner-section-program-review">
+								<table class="table-content bordered">
+									<tbody>
+										<tr>
+											<td style="width:50%">(Aumento) / Disminución Cartera</td>
+											<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.disminucion_cartera2014)) %></td>
+											<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.disminucion_cartera2015)) %></td>
+											<td style="width:8%">&nbsp;</td>
+										</tr>
+										<tr>
+											<td style="width:50%">(Aumento)/ Disminución Inventarios</td>
+											<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.disminucion_inventarios2014)) %></td>
+											<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.disminucion_inventarios2015)) %></td>
+											<td style="width:8%">&nbsp;</td>
+										</tr>
+										<tr>
+											<td style="width:50%">(Aumento)/ Disminución Otros Activos Corrientes</td>
+											<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.disminucion_otros_activos_corrientes2014)) %></td>
+											<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.disminucion_otros_activos_corrientes2015)) %></td>
+											<td style="width:8%">&nbsp;</td>
+										</tr>
+										<tr>
+											<td style="width:50%">Aumento / (Disminución) Proveedores</td>
+											<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.disminucion_proveedores2014)) %></td>
+											<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.disminucion_proveedores2015)) %></td>
+											<td style="width:8%">&nbsp;</td>
+										</tr>
+										<tr>
+											<td style="width:50%">Aumento / (Disminución) Otros Pasivos Corrientes</td>
+											<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.disminucion_otros_pasivos_corrientes2014)) %></td>
+											<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.disminucion_otros_pasivos_corrientes2015)) %></td>
+											<td style="width:8%">&nbsp;</td>
+										</tr>
+										<tr>
+											<td style="width:50%"><strong>INVERSION EN CAPITAL DE TRABAJO</strong></td>
+											<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.inversion_capital_trabajo2014)) %></td>
+											<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.inversion_capital_trabajo2015)) %></td>
+											<td style="width:8%">&nbsp;</td>
+										</tr>
+										<tr>
+											<td style="width:50%">(-) Impuestos</td>
+											<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.impuestos2014)) %></td>
+											<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.impuestos2015)) %></td>
+											<td style="width:8%">&nbsp;</td>
+										</tr>
+									</tbody>
+								</table>
+								<table>
+									<thead>
+										<tr>
+											<th class="dark-text" style="width:50%">Definición</th>
+											<th class="dark-text" style="width:50%">Interpretación</th>
+										</tr>
+									</thead>
+									<tbody>
+										<tr>
+											<td style="width:50%"><%- report.interpretation_cash_flow.definition_ebitda %></td>
 
-				<table class="table-content responsive-table bordered">
-					<thead>
-						<tr>
-							<th class="medium-text-left dark-text">Definición</th>
-							<th class="medium-text-left dark-text">Interpretación</th>
-							<th class="medium-text-right dark-text">Plan</th>
-						</tr>
-					</thead>
-					<tbody>
-						<tr>
-							<td><%- report.interpretation_cash_flow.definition_ebitda %></td>
-							<td><%- report.interpretation_cash_flow.interpretation_ebitda %></td>
-							<td class="medium-text-right"><%- report.interpretation_cash_flow.plan_ebitda %></td>
-						</tr>
-						<tr>
-							<td><%- report.interpretation_cash_flow.definition_efectivo_neto_operacional %></td>
-							<td><%- report.interpretation_cash_flow.interpretation_efectivo_neto_operacional %></td>
-							<td class="medium-text-right"><%- report.interpretation_cash_flow.plan_efectivo_neto_operacional %></td>
-						</tr>
-						<tr>
-							<td><%- report.interpretation_cash_flow.definition_efectivo_actividades_inversion %></td>
-							<td><%- report.interpretation_cash_flow.interpretation_efectivo_actividades_inversion %></td>
-							<td class="medium-text-right"><%- report.interpretation_cash_flow.plan_ebitda %></td>
-						</tr>
-						<tr>
-							<td><%- report.interpretation_cash_flow.definition_ebitda %></td>
-							<td><%- report.interpretation_cash_flow.interpretation_ebitda %></td>
-							<td class="medium-text-right"><%- report.interpretation_cash_flow.plan_efectivo_actividades_inversion %></td>
-						</tr>
-						<tr>
-							<td><%- report.interpretation_cash_flow.definition_flujo_caja_libre %></td>
-							<td><%- report.interpretation_cash_flow.interpretation_flujo_caja_libre %></td>
-							<td class="medium-text-right"><%- report.interpretation_cash_flow.plan_flujo_caja_libre %></td>
-						</tr>
-						<tr>
-							<td><%- report.interpretation_cash_flow.definition_efectivo_actividades_financiacion %></td>
-							<td><%- report.interpretation_cash_flow.interpretation_efectivo_actividades_financiacion %></td>
-							<td class="medium-text-right"><%- report.interpretation_cash_flow.plan_efectivo_actividades_financiacion %></td>
-						</tr>
-						<tr>
-							<td><%- report.interpretation_cash_flow.definition_caja_libre_despues_financiacion %></td>
-							<td><%- report.interpretation_cash_flow.interpretation_caja_libre_despues_financiacion %></td>
-							<td class="medium-text-right"><%- report.interpretation_cash_flow.plan_caja_libre_despues_financiacion %></td>
-						</tr>
-						<tr>
-							<td><%- report.interpretation_cash_flow.definition_efectivo_neto_otros %></td>
-							<td><%- report.interpretation_cash_flow.interpretation_efectivo_neto_otros %></td>
-							<td class="medium-text-right"><%- report.interpretation_cash_flow.plan_efectivo_neto_otros %></td>
-						</tr>
-						<tr>
-							<td><%- report.interpretation_cash_flow.definition_flujo_caja_neto %></td>
-							<td><%- report.interpretation_cash_flow.interpretation_flujo_caja_neto %></td>
-							<td class="medium-text-right"><%- report.interpretation_cash_flow.plan_flujo_caja_neto %></td>
-						</tr>
-					</tbody>
-				</table>
+											<td style="width:50%"><%- report.interpretation_cash_flow.interpretation_ebitda %></td>
+										</tr>
+									</tbody>
+								</table>
+							</div>
+						</div>
+					</li>
 
-				<div class="inner-section-program-review">
+					<li>
+						<div class="collapsible-header">
+							<div class="inner-panel-program-review">
+								<table class="table-content align-center">
+									<tbody>
+										<tr>
+											<td style="width:50%"><strong>EFECTIVO NETO OPERACIONAL</strong></td>
+											<td class="medium-text-right" style="width:21%"><%- window.copCurrency(parseFloat(report.cash_flow.efectivo_neto_operacional2014)) %></td>
+											<td class="medium-text-right" style="width:21%"><%- window.copCurrency(parseFloat(report.cash_flow.efectivo_neto_operacional2015)) %></td>
+											<td class="medium-text-right" style="width:8%">
+												<i class="mdi mdi-information mdi-24 gray-light tip-top radius" data-tooltip aria-haspopup="true" title="Haz clic para ver más detalles"></i>
+											</td>
+										</tr>
+									</tbody>
+								</table>
+							</div>
+						</div>
+						<div class="collapsible-body">
+							<div class="inner-section-program-review">
+								<table>
+									<thead>
+										<tr>
+											<th class="dark-text" style="width:50%">Definición</th>
+											<th class="dark-text" style="width:50%">Interpretación</th>
+										</tr>
+									</thead>
+									<tbody>
+										<tr>
+											<td style="width:50%"><%- report.interpretation_cash_flow.definition_efectivo_neto_operacional %></td>
+
+											<td style="width:50%"><%- report.interpretation_cash_flow.interpretation_efectivo_neto_operacional %></td>
+										</tr>
+									</tbody>
+								</table>
+							</div>
+						</div>
+					</li>
+
+					<li>
+						<div class="inner-panel-program-review has-table">
+							<table class="table-content">
+								<tbody>
+									<tr>
+										<td class="medium-text-left dark-text" style="width:50%"><strong>FLUJO DE EFECTIVO EN ACTIVIDADES DE INVERSION</strong></td>
+										<td class="medium-text-right dark-text" style="width:21%"><strong>Diciembre 2014</strong></td>
+										<td class="medium-text-right dark-text" style="width:21%"><strong>Diciembre 2015</strong></td>
+										<td style="width:8%">&nbsp;</td>
+									</tr>
+									<tr>
+										<td style="width:50%">(Mantenimiento y Expansión) / Venta de Activos Fijos</td>
+										<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.ventas_activos_fijos_2014)) %></td>
+										<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.ventas_activos_fijos_2015)) %></td>
+										<td style="width:8%">&nbsp;</td>
+									</tr>
+									<tr>
+										<td style="width:50%">(Aumento) / Disminución en Inversiones Permanentes</td>
+										<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.disminuciones_inversiones_permanentes2014)) %></td>
+										<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.disminuciones_inversiones_permanentes2015)) %></td>
+										<td style="width:8%">&nbsp;</td>
+									</tr>
+									<tr>
+										<td style="width:50%">(Aumento) / Disminución en Activos Diferidos e Intangibles</td>
+										<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.disminuciones_activos_diferidos2014)) %></td>
+										<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.disminuciones_activos_diferidos2015)) %></td>
+										<td style="width:8%">&nbsp;</td>
+									</tr>
+								</tbody>
+							</table>
+						</div>
+					</li>
+
+					<li>
+						<div class="collapsible-header">
+							<div class="inner-panel-program-review">
+								<table class="table-content align-center">
+									<tbody>
+										<tr>
+											<td style="width:50%"><strong>EFECTIVO NETO EN ACTIVIDADES DE INVERSION</strong></td>
+											<td class="medium-text-right" style="width:21%"><%- window.copCurrency(parseFloat(report.cash_flow.efectivo_neto_actividdes_inversion2014)) %></td>
+											<td class="medium-text-right" style="width:21%"><%- window.copCurrency(parseFloat(report.cash_flow.efectivo_neto_actividdes_inversion2015)) %></td>
+											<td class="medium-text-right" style="width:8%">
+												<i class="mdi mdi-information mdi-24 gray-light tip-top radius" data-tooltip aria-haspopup="true" title="Haz clic para ver más detalles"></i>
+											</td>
+										</tr>
+									</tbody>
+								</table>
+							</div>
+						</div>
+						<div class="collapsible-body">
+							<div class="inner-section-program-review">
+								<table>
+									<thead>
+										<tr>
+											<th class="dark-text" style="width:50%">Definición</th>
+											<th class="dark-text" style="width:50%">Interpretación</th>
+										</tr>
+									</thead>
+									<tbody>
+										<tr>
+											<td style="width:50%"><%- report.interpretation_cash_flow.definition_efectivo_actividades_inversion %></td>
+
+											<td style="width:50%"><%- report.interpretation_cash_flow.interpretation_efectivo_actividades_inversion %></td>
+										</tr>
+									</tbody>
+								</table>
+							</div>
+						</div>
+					</li>
+
+					<li>
+						<div class="collapsible-header">
+							<div class="inner-panel-program-review">
+								<table class="table-content align-center">
+									<tbody>
+										<tr>
+											<td style="width:50%"><strong>FLUJO DE CAJA LIBRE</strong></td>
+											<td class="medium-text-right" style="width:21%"><%- window.copCurrency(parseFloat(report.cash_flow.flujo_caja_libre2014)) %></td>
+											<td class="medium-text-right" style="width:21%"><%- window.copCurrency(parseFloat(report.cash_flow.flujo_caja_libre2015)) %></td>
+											<td class="medium-text-right" style="width:8%">
+												<i class="mdi mdi-information mdi-24 gray-light tip-top radius" data-tooltip aria-haspopup="true" title="Haz clic para ver más detalles"></i>
+											</td>
+										</tr>
+									</tbody>
+								</table>
+							</div>
+						</div>
+						<div class="collapsible-body">
+							<div class="inner-section-program-review">
+								<table>
+									<thead>
+										<tr>
+											<th class="dark-text" style="width:50%">Definición</th>
+											<th class="dark-text" style="width:50%">Interpretación</th>
+										</tr>
+									</thead>
+									<tbody>
+										<tr>
+											<td style="width:50%"><%- report.interpretation_cash_flow.definition_flujo_caja_libre %></td>
+
+											<td style="width:50%"><%- report.interpretation_cash_flow.interpretation_flujo_caja_libre %></td>
+										</tr>
+									</tbody>
+								</table>
+							</div>
+						</div>
+					</li>
+
+					<li>
+						<div class="inner-panel-program-review has-table">
+							<table class="table-content">
+								<tbody>
+									<tr>
+										<td class="medium-text-left dark-text" style="width:50%"><strong>FLUJO DE EFECTIVO EN ACTIVIDADES DE FINANCIACION</strong></td>
+										<td class="medium-text-right dark-text" style="width:21%"><strong>Diciembre 2014</strong></td>
+										<td class="medium-text-right dark-text" style="width:21%"><strong>Diciembre 2015</strong></td>
+										<td style="width:8%">&nbsp;</td>
+									</tr>
+									<tr>
+										<td style="width:50%">(-/+) Gastos Financieros</td>
+										<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.gastos_financieros2014)) %></td>
+										<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.gastos_financieros2015)) %></td>
+										<td style="width:8%">&nbsp;</td>
+									</tr>
+									<tr>
+										<td style="width:50%">(+/-) Amortizacion Bancos y Bonos CP</td>
+										<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.amortizacion_bancos_bonos_cp2014)) %></td>
+										<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.amortizacion_bancos_bonos_cp2015)) %></td>
+										<td style="width:8%">&nbsp;</td>
+									</tr>
+									<tr>
+										<td style="width:50%">(+/-) Amortizacion Bancos y Bonos LP</td>
+										<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.amortizacion_bancos_bonos_lp2014)) %></td>
+										<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.amortizacion_bancos_bonos_lp2015)) %></td>
+										<td style="width:8%">&nbsp;</td>
+									</tr>
+								<tbody>
+							</table>
+						</div>
+					</li>
+
+					<li>
+						<div class="collapsible-header">
+							<div class="inner-panel-program-review">
+								<table class="table-content align-center">
+									<tbody>
+										<tr>
+											<td style="width:50%"><strong>EFECTIVO NETO EN ACTIVIDADES DE FINANCIACION</strong></td>
+											<td class="medium-text-right" style="width:21%"><%- window.copCurrency(parseFloat(report.cash_flow.efectivo_neto_actividades_financiacion2014)) %></td>
+											<td class="medium-text-right" style="width:21%"><%- window.copCurrency(parseFloat(report.cash_flow.efectivo_neto_actividades_financiacion2015)) %></td>
+											<td class="medium-text-right" style="width:8%">
+												<i class="mdi mdi-information mdi-24 gray-light tip-top radius" data-tooltip aria-haspopup="true" title="Haz clic para ver más detalles"></i>
+											</td>
+										</tr>
+									</tbody>
+								</table>
+							</div>
+						</div>
+						<div class="collapsible-body">
+							<div class="inner-section-program-review">
+								<table>
+									<thead>
+										<tr>
+											<th class="dark-text" style="width:50%">Definición</th>
+											<th class="dark-text" style="width:50%">Interpretación</th>
+										</tr>
+									</thead>
+									<tbody>
+										<tr>
+											<td style="width:50%"><%- report.interpretation_cash_flow.definition_efectivo_actividades_financiacion %></td>
+
+											<td style="width:50%"><%- report.interpretation_cash_flow.interpretation_efectivo_actividades_financiacion %></td>
+										</tr>
+									</tbody>
+								</table>
+							</div>
+						</div>
+					</li>
+
+					<li>
+						<div class="collapsible-header">
+							<div class="inner-panel-program-review">
+								<table class="table-content align-center">
+									<tbody>
+										<tr>
+											<td style="width:50%"><strong>FLUJO DE CAJA LIBRE DESPUES DE FINANCIACION</strong></td>
+											<td class="medium-text-right" style="width:21%"><%- window.copCurrency(parseFloat(report.cash_flow.flujo_caja_libre_despues_financiacion2014)) %></td>
+											<td class="medium-text-right" style="width:21%"><%- window.copCurrency(parseFloat(report.cash_flow.flujo_caja_libre_despues_financiacion2015)) %></td>
+											<td class="medium-text-right" style="width:8%">
+												<i class="mdi mdi-information mdi-24 gray-light tip-top radius" data-tooltip aria-haspopup="true" title="Haz clic para ver más detalles"></i>
+											</td>
+										</tr>
+									</tbody>
+								</table>
+							</div>
+						</div>
+						<div class="collapsible-body">
+							<div class="inner-section-program-review">
+								<table>
+									<thead>
+										<tr>
+											<th class="dark-text" style="width:50%">Definición</th>
+											<th class="dark-text" style="width:50%">Interpretación</th>
+										</tr>
+									</thead>
+									<tbody>
+										<tr>
+											<td style="width:50%"><%- report.interpretation_cash_flow.definition_caja_libre_despues_financiacion %></td>
+
+											<td style="width:50%"><%- report.interpretation_cash_flow.interpretation_caja_libre_despues_financiacion %></td>
+										</tr>
+									</tbody>
+								</table>
+							</div>
+						</div>
+					</li>
+
+					<li>
+						<div class="inner-panel-program-review has-table">
+							<table class="table-content">
+								<tbody>
+									<tr>
+										<td class="medium-text-left dark-text" style="width:50%"><strong>OTROS FLUJOS DE EFECTIVO</strong></td>
+										<td class="medium-text-right dark-text" style="width:21%"><strong>Diciembre 2014</strong></th>
+										<td class="medium-text-right dark-text" style="width:21%"><strong>Diciembre 2015</strong></th>
+										<td style="width:8%">&nbsp;</td>
+									</tr>
+									<tr>
+										<td style="width:50%">Ingresos Financieros</td>
+										<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.gastos_financieros2014)) %></td>
+										<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.gastos_financieros2015)) %></td>
+										<td style="width:8%">&nbsp;</td>
+									</tr>
+									<tr>
+										<td style="width:50%">Otros (Neto no Operacional)</td>
+										<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.amortizacion_bancos_bonos_cp2014)) %></td>
+										<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.amortizacion_bancos_bonos_cp2015)) %></td>
+										<td style="width:8%">&nbsp;</td>
+									</tr>
+									<tr>
+										<td style="width:50%">(Aumento)/ Disminución Otros Activos</td>
+										<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.amortizacion_bancos_bonos_lp2014)) %></td>
+										<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.amortizacion_bancos_bonos_lp2015)) %></td>
+										<td style="width:8%">&nbsp;</td>
+									</tr>
+									<tr>
+										<td style="width:50%">Aumento / (Disminución) Otros Pasivos</td>
+										<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.efectivo_neto_actividades_financiacion2014)) %></td>
+										<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.efectivo_neto_actividades_financiacion2015)) %></td>
+										<td style="width:8%">&nbsp;</td>
+									</tr>
+									<tr>
+										<td style="width:50%">Capital Social</td>
+										<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.flujo_caja_libre_despues_financiacion2014)) %></td>
+										<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.flujo_caja_libre_despues_financiacion2015)) %></td>
+										<td style="width:8%">&nbsp;</td>
+									</tr>
+									<tr>
+										<td style="width:50%">Aumento / (Disminución) Patrimonio de los Accionistas</td>
+										<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.flujo_caja_libre_despues_financiacion2014)) %></td>
+										<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.flujo_caja_libre_despues_financiacion2015)) %></td>
+										<td style="width:8%">&nbsp;</td>
+									</tr>
+								</tbody>
+							</table>
+						</div>
+					</li>
+
+					<li>
+						<div class="collapsible-header">
+							<div class="inner-panel-program-review">
+								<table class="table-content align-center">
+									<tbody>
+										<tr>
+											<td style="width:50%"><strong>EFECTIVO NETO EN OTROS</strong></td>
+											<td class="medium-text-right" style="width:21%"><%- window.copCurrency(parseFloat(report.cash_flow.flujo_caja_libre_despues_financiacion2014)) %></td>
+											<td class="medium-text-right" style="width:21%"><%- window.copCurrency(parseFloat(report.cash_flow.flujo_caja_libre_despues_financiacion2015)) %></td>
+											<td class="medium-text-right" style="width:8%">
+												<i class="mdi mdi-information mdi-24 gray-light tip-top radius" data-tooltip aria-haspopup="true" title="Haz clic para ver más detalles"></i>
+											</td>
+										</tr>
+									</tbody>
+								</table>
+							</div>
+						</div>
+						<div class="collapsible-body">
+							<div class="inner-section-program-review">
+								<table>
+									<thead>
+										<tr>
+											<th class="dark-text" style="width:50%">Definición</th>
+											<th class="dark-text" style="width:50%">Interpretación</th>
+										</tr>
+									</thead>
+									<tbody>
+										<tr>
+											<td style="width:50%"><%- report.interpretation_cash_flow.definition_efectivo_neto_otros %></td>
+
+											<td style="width:50%"><%- report.interpretation_cash_flow.interpretation_efectivo_neto_otros %></td>
+										</tr>
+									</tbody>
+								</table>
+							</div>
+						</div>
+					</li>
+
+					<li>
+						<div class="collapsible-header">
+							<div class="inner-panel-program-review">
+								<table class="table-content align-center">
+									<tbody>
+										<tr>
+											<td style="width:50%"><strong>FLUJO DE CAJA NETO</strong></td>
+											<td class="medium-text-right" style="width:21%"><%- window.copCurrency(parseFloat(report.cash_flow.flujo_caja_libre_despues_financiacion2014)) %></td>
+											<td class="medium-text-right" style="width:21%"><%- window.copCurrency(parseFloat(report.cash_flow.flujo_caja_libre_despues_financiacion2015)) %></td>
+											<td class="medium-text-right" style="width:8%">
+												<i class="mdi mdi-information mdi-24 gray-light tip-top radius" data-tooltip aria-haspopup="true" title="Haz clic para ver más detalles"></i>
+											</td>
+										</tr>
+									</tbody>
+								</table>
+							</div>
+						</div>
+						<div class="collapsible-body">
+							<div class="inner-section-program-review">
+								<table class="table-content bordered">
+									<tbody>
+										<tr>
+											<td style="width:50%">SALDO INICIAL DISPONIBLE E INVERSIONES TEMPORALES</td>
+											<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.flujo_caja_libre_despues_financiacion2014)) %></td>
+											<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.flujo_caja_libre_despues_financiacion2015)) %></td>
+											<td style="width:8%">&nbsp;</td>
+										</tr>
+										<tr>
+											<td style="width:50%">SALDO FINAL DISPONIBLE E INVERSIONES TEMPORALES</td>
+											<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.flujo_caja_libre_despues_financiacion2014)) %></td>
+											<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.flujo_caja_libre_despues_financiacion2015)) %></td>
+											<td style="width:8%">&nbsp;</td>
+										</tr>
+										<tr>
+											<td style="width:50%"><strong>(AUMENTO) / DISMINUCION EN DISPONIBLE</strong></td>
+											<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.flujo_caja_libre_despues_financiacion2014)) %></td>
+											<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.flujo_caja_libre_despues_financiacion2015)) %></td>
+											<td style="width:8%">&nbsp;</td>
+										</tr>
+									</tbody>
+								</table>
+								<table>
+									<thead>
+										<tr>
+											<th class="dark-text" style="width:50%">Definición</th>
+											<th class="dark-text" style="width:50%">Interpretación</th>
+										</tr>
+									</thead>
+									<tbody>
+										<tr>
+											<td style="width:50%"><%- report.interpretation_cash_flow.definition_flujo_caja_neto %></td>
+
+											<td style="width:50%"><%- report.interpretation_cash_flow.interpretation_flujo_caja_neto %></td>
+										</tr>
+									</tbody>
+								</table>
+							</div>
+						</div>
+					</li>
+				</ul>
+
+				<div class="inner-panel-program-review">
 					<h6 class="inst-color-secondary bold-header">Razones financieras</h6>
 				</div>
 
@@ -521,7 +727,9 @@
 						<table class="table-content">
 							<tbody>
 								<tr>
-									<td colspan="3"><strong>ENDEUDAMIENTO</strong></td>
+									<td class="medium-text-left dark-text" style="width:50%"><strong>ENDEUDAMIENTO</strong></td>
+									<td class="medium-text-right dark-text" style="width:25%"><strong>Diciembre 2014</strong></td>
+									<td class="medium-text-right dark-text" style="width:25%"><strong>Diciembre 2015</strong></td>
 								</tr>
 							</tbody>
 						</table>
@@ -699,7 +907,9 @@
 						<table class="table-content">
 							<tbody>
 								<tr>
-									<td colspan="3"><strong>ACTIVIDAD</strong></td>
+									<td class="medium-text-left dark-text" style="width:50%"><strong>ACTIVIDAD</strong></td>
+									<td class="medium-text-right dark-text" style="width:25%"><strong>Diciembre 2014</strong></td>
+									<td class="medium-text-right dark-text" style="width:25%"><strong>Diciembre 2015</strong></td>
 								</tr>
 							</tbody>
 						</table>
@@ -809,6 +1019,65 @@
 						</div>
 					</li>
 				</ul>
+			</div>
+
+			<div id="program-preview-opportunities" class="content">
+				<h5 class="title-inner-program-review inst-color-secondary bold-header">Cursos recomendados</h5>
+				<div class="content-data-program-review-list content-data-list">
+					<ul class="browse-list-program-review browse-list-piece">
+						<li>
+							<a href="#" title="" class="wrapper-pointer-item">
+								<div class="item-wrap-list">
+									<div class="row collapse col-equal-height">
+										<div class="mobile-3 columns">
+											<div class="top-item-list">
+												<img src="http://static.tuproyecto.com/images/2016/10/725127119.jpg" alt="">
+											</div>
+										</div>
+										<div class="mobile-9 columns">
+											<div class="content-item-list">
+												<h6 class="bold-header dark-text is-hovered">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi ac lacinia mi.</h6>
+												<p class="description-piece-content text-md gray-dark-text ellipsis">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce tempus metus ac sodales fermentum. Integer feugiat ex eu ligula ultrices, id interdum eros auctor. Aliquam sed finibus est. Fusce iaculis lobortis iaculis. Vivamus ullamcorper efficitur sapien, non aliquet purus iaculis ut.</p>
+												<div class="footer-piece-content">
+													<ul class="no-bullet gray-base-text text-sm">
+														<li>
+															Área: <span class="dark-text bold-text">Actividades artísticas, de entretenimiento y recreación</span>
+														</li>
+													</ul>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+							</a>
+						</li>
+					</ul>
+				</div>
+
+				<h5 class="title-inner-program-review inst-color-secondary bold-header">Convocatorias recomendadas</h5>
+				<div class="content-data-program-review-list content-data-list">
+					<ul class="browse-list-program-review browse-list-piece">
+						<li>
+							<a href="#" title="" class="wrapper-pointer-item">
+								<div class="item-wrap-list">
+									<div class="row collapse col-equal-height">
+										<div class="mobile-3 columns">
+											<div class="top-item-list">
+												<img src="http://static.tuproyecto.com/images/2016/10/990930112.jpg" alt="">
+											</div>
+										</div>
+										<div class="mobile-9 columns">
+											<div class="content-item-list">
+												<h6 class="bold-header dark-text is-hovered">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi ac lacinia mi.</h6>
+												<p class="text-md gray-dark-text ellipsis">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce tempus metus ac sodales fermentum. Integer feugiat ex eu ligula ultrices, id interdum eros auctor. Aliquam sed finibus est. Fusce iaculis lobortis iaculis. Vivamus ullamcorper efficitur sapien, non aliquet purus iaculis ut.</p>
+											</div>
+										</div>
+									</div>
+								</div>
+							</a>
+						</li>
+					</ul>
+				</div>
 			</div>
 		</div>
 	</div>

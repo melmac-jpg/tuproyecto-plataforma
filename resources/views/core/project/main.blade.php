@@ -502,7 +502,7 @@
 												</div>
 												<div class="content-data-list content-interests-list">
 													@include('public.noresults', ['message' => '<span class="edit-no-result text-dmd">Agrega sectores de interés</span>'])
-													<ul class="list-info-editing list-interests-project list-separator no-bullet text-md">
+													<ul class="list-info-editing list-interests-project list-separator disc text-md">
 														{{-- Render views item of interests --}}
 													</ul>
 												</div>

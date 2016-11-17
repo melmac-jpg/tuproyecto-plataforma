@@ -6,11 +6,11 @@
 <head>
 	@include('public.meta')
 
-	{!! HTML::style('css/vendor.min.css') !!}
+	{!! HTML::style('css/vendor.min.2294191c45fef7cf.css') !!}
 	@if( !in_array(Request::segment(1), ['muro', 'foro']) )
-		{!! HTML::style('css/application.css') !!}
+		{!! HTML::style('css/application.f79e9196f118633a.css') !!}
 	@else
-		{!! HTML::style('css/app.css') !!}
+		{!! HTML::style('css/app.082e58e8da813bcf.css') !!}
 	@endif
 	{!! HTML::style('css/institution/'.App\RegistroSesion::getInstitutionSlug().'.css') !!}
 
@@ -21,6 +21,18 @@
 		{{-- Woopra --}}
 		@include('public.woopra')
 	@endif
+
+	{{-- <style>
+		svg[id*='svgSived'] {
+            background-color: #FFFFFF;
+			position: fixed;
+			left: 0px;
+			top: 0px;
+			width: 100%;
+			height: 100%;
+			z-index: 1000;
+        }
+	</style> --}}
 
 	{{-- Modernizr --}}
 	{!! HTML::script('js/vendor/modernizr.min.js') !!}
@@ -74,6 +86,10 @@
 
 	<div id="wrapper-main-all" class="off-canvas-wrap" data-offcanvas>
 		<div id="wrapper-inner-all" class="inner-wrap">
+			{{-- Strip of login and register buttons --}}
+			@if( !in_array(Request::segment(1), ['login', 'register']) && Auth::guest() )
+				@include('public.login.stripsignup')
+			@endif
 
 			{{-- Main Content Site --}}
 			<section id="main-wrap" class="main-section login-alert-display" style="position:relative;">
@@ -113,12 +129,12 @@
 	{{-- js libraries --}}
     <script>window.document.url = "{{ URL::to('/') }}";</script>
     {{-- Libraries so: jQuery, foundation, underscore, backbone --}}
-	{!! HTML::script('js/vendor/vendor.min.js') !!}
-	{!! HTML::script('js/app.min.js') !!}
+	{!! HTML::script('js/vendor/vendor.min.8cde706581b4385f.js') !!}
+	{!! HTML::script('js/app.min.e7a1bdd9a98267f5.js') !!}
 
 	@if (Auth::check() && $app->environment('production'))
 		{{-- Realtime script --}}
-		{!! HTML::script('js/realtime.app.js') !!}
+		{!! HTML::script('js/realtime.app.9443b857070c3666.js') !!}
 	@endif
 
 	{{-- Facebook SDK --}}
@@ -137,11 +153,6 @@
 		@include('public.zendesk')
 		{{-- Google Analytics API --}}
 		@include('public.googleanalytics')
-	@endif
-
-	{{-- Strip of login and register buttons --}}
-	@if( !in_array(Request::segment(1), ['login', 'register']) && Auth::guest() )
-		@include('public.login.stripsignup')
 	@endif
 </body>
 </html>

@@ -32,6 +32,7 @@
 			this.focusTo();
 			this.toggleMainMenu();
 			this.slidingDropdown();
+			this.toggleSignUp();
 		},
 
 		/**
@@ -223,6 +224,18 @@
 					$topMenuOpts.toggleClass('show-topmenu-options', !isActive);
 					$('body').css('overflow', isActive ? 'auto' : 'hidden');
 				}
+			});
+		},
+
+		/**
+		*
+		*/
+		toggleSignUp: function () {
+
+			$(document).on('click', '.show-strip-signup', function (event) {
+				event.preventDefault();
+
+				$('.strip-sign-up-mobile').slideToggle('fast');
 			});
 		}
 	};

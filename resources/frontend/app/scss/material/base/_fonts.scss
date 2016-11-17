@@ -592,6 +592,7 @@ span {
 		@include label($bg: transparent);
 		white-space: normal;
 		color: $body-font-color;
+		padding-left: 0;
 		padding: {
 			bottom: rem-calc(20);
 		}
