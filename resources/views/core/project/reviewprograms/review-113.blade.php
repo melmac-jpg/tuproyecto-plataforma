@@ -21,20 +21,7 @@
 
 			<div id="program-preview-result" class="content active">
 				<!-- Informacion de la empresa -->
-				<div class="inner-section-program-review">
-					<%= report.data_general.texto_carta %>
-				</div>
-				<hr class="no-margin">
-				<div class="inner-section-program-review">
-					<ul class="no-bullet text-md lighter-text">
-						<li class="heavy-text dark-text">
-							&lowast; Solo podrás volver a aplicar a esta convocatoria desde el <span class="text-md lighter-text">21/05/2017</span>.
-						</li>
-						<li>
-							&lowast; Para volver a aplicar a esta convocatoria <a href="<%= window.Misc.urlFull( Route.route( 'convocatoria.convocatoria', {convocatoria: 'reto1-aldea-innpulsa' }) ) %>" target="_blank" title="Invitación para empresarios y emprendedores">haz clic aquí</a>.
-						</li>
-					</ul>
-				</div>
+				<%= report.data_general.texto_carta %>
 			</div>
 
 			<div id="program-preview-diagnostic" class="content">
@@ -42,7 +29,7 @@
 					<h5 class="inst-color-secondary bold-text">Resultado por área de la empresa</h5>
 					<canvas id="chart-area-result-program" width="940" height="450"></canvas>
 				</div>
-				<div class="inner-panel-program-review">
+				<div class="inner-panel-program-review text-justify">
 					<% if( !_.isUndefined(report.data_general.texto_respuesta) && !_.isNull(report.data_general.texto_respuesta) && report.data_general.texto_respuesta != ''){ %>
 						<h5 class="inst-color-secondary bold-header">Recomendación general</h5>
 						<div class="text-md lighter-text"><%= report.data_general.texto_respuesta %></div>

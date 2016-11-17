@@ -8,11 +8,13 @@ use TuProyecto;
 
 use Auth, Log, DB, URL, SendEmail, Lang;
 
-use App\Usuario, App\Encuesta, App\SectorInteres, App\RespuestaEncuesta, App\Estado;
+use App\Usuario, App\Encuesta, App\SectorInteres, App\RespuestaEncuesta, App\Estado, App\RegistroFaseUsuario;
 
 class Innpulsa
 {
 	public static $challenge = 49;
+
+	public static $program_challenge = 113;
 
 	/**
 	 * Custom actions send mail challenge.
@@ -207,49 +209,41 @@ class Innpulsa
 		$texto_respuesta = '';
 		$texto_carta = '';
 
+		// Nombre usuario
 		$query = Usuario::query();
-		$query->select(DB::raw('CONCAT(initcap(owner.nombre_usuario) || initcap(primer_apellido_persona)) as nombre_usuario'), 'owner.correo_electronico as correo_electronico');
+		$query->select(DB::raw("initcap(owner.nombre_usuario) as nombre_usuario"), 'owner.correo_electronico as correo_electronico');
 		$query->join('core.entidad', 'usuario.codigo_usuario', '=', 'entidad.codigo_usuario');
 		$query->join('seguridad.usuario as owner', 'entidad.seg_codigo_usuario', '=', 'owner.codigo_usuario');
-		$query->join('core.persona', 'owner.codigo_usuario', '=', 'persona.codigo_usuario');
 		$query->where('usuario.codigo_usuario', $user->codigo_usuario);
 		$founder = $query->first();
 
+		// Proxima aplicacion
+		$query = RegistroFaseUsuario::query();
+		$query->join('core.fase', 'registro_fase_usuario.codigo_fase', '=', 'fase.codigo_fase');
+		$query->join('core.convocatoria','fase.codigo_convocatoria', '=', 'convocatoria.codigo_convocatoria');
+		$query->join('seguridad.usuario','registro_fase_usuario.codigo_usuario', '=', 'usuario.codigo_usuario');
+	  	$query->where('registro_fase_usuario.codigo_estado', Estado::getState('active'));
+        $query->where('usuario.codigo_usuario', $user->codigo_usuario);
+        $query->where('convocatoria.codigo_convocatoria', self::$program_challenge);
+        $registered = $query->first();
+        $proximo_registro = date('Y-m-d', strtotime('+6 month', strtotime($registered->fecha_registro_fase_usuario)));
+
 		$carta = '
-			<ul class="list-detail-program-review no-bullet">
-				<li>
-					<div class="heavy-text dark-text text-md">B-UDI - 116132</div>
-					<p class="heavy-text dark-text text-md">Bogotá DC, 00 de octubre de 2016</p>
-				</li>
-				<li>
-					<span class="text-md lighter-text">Señor(a)</span>
-				</li>
-				<li>
-					<div class="heavy-text dark-text text-md">'.$founder->nombre_usuario.'</div>
-					<div class="heavy-text dark-text text-md">Carrera 1 #55 - 55</div>
-					<p class="heavy-text dark-text text-md">Bogotá</p>
-				</li>
-				<li>
-					<p class="text-md lighter-text"><span class="heavy-text dark-text text-md">Asunto: </span>Notificación beneficiarios de ALDEA</p>
-				</li>
-			</ul>
-			<br />
-			<div class="text-md lighter-text">
-				<label class="label title text-md lighter-text">Estmado(a)</label>
+			<div class="inner-section-program-review text-justify">
+				<div class="text-md lighter-text">
+					<label class="label title text-md lighter-text">Estimado(a), <strong>%s</strong></label>
 
-				<p class="lighter-text">Recibe un afectuoso saludo de <strong>iNNpulsa Colombia</strong>, la agencia del Gobierno Nacional que trabaja para forjar las empresas del futuro, empresas preparadas para asumir el reto de crecer colaborando y conectándose.</p>
-				%s
-
-				<p class="lighter-text">Saludos cordiales,</p>
+					<p class="lighter-text">Recibe un afectuoso saludo de <strong>iNNpulsa Colombia</strong>, la agencia del Gobierno Nacional que trabaja para forjar las empresas del futuro, empresas preparadas para asumir el reto de crecer colaborando y conectándose.</p>
+					%s
+				</div>
+				<br />
+				<ul class="list-detail-program-review no-bullet">
+					<li>
+						<div class="heavy-text dark-text text-md">ALDEA de iNNpulsa Colombia</div>
+					</li>
+				</ul>
 			</div>
-			<br />
-			<ul class="list-detail-program-review no-bullet">
-				<li>
-					<div class="heavy-text dark-text text-md">Mary Luz Escobar</div>
-					<div class="heavy-text dark-text text-md">Directora de Emprendimiento e Innovación</div>
-					<div class="heavy-text dark-text text-md">iNNpulsa Colombia</div>
-				</li>
-			</ul>';
+			%s';
 
 		$recomendacion_a = "
 			<p>Aunque nos dijiste que tu producto tiene validación comercial, no nos reportaste la información de ventas de tu negocio, por lo que no fue posible encontrar soporte a esa validación comercial.</p>
@@ -317,7 +311,7 @@ class Innpulsa
 		if($scoring->total_evaluation <= 50)
 		{
 			// Carta no pasan
-			$texto_carta = sprintf($carta, '
+			$texto_carta = sprintf($carta, $founder->nombre_usuario, '
 				<p class="lighter-text">En esta ocasión, el área de Innovación y Emprendimiento de iNNpulsa Colombia te informa que no has sido seleccionado(a) para participar en el segundo reto "Conversemos con expertos". Sin embargo, tienes en tus manos algunos consejos de acuerdo a las respuestas que nos diste en el primer reto "Conozcámonos", que esperamos sean de gran utilidad.</p>
 
 				<p class="lighter-text">Que puedes hacer ahora:</p>
@@ -328,7 +322,20 @@ class Innpulsa
 					<li>Profundizar en las finanzas de tu negocio <span class="text-sm">(Ver sección Análisis Financiero)</span>.</li>
 				</ul>
 				<br/>
-				<p class="lighter-text">Recuerda que puedes volver a presentarte seis (6) meses después de haber diligenciado el primer formulario. Gracias por mostrar interés en ser parte de ALDEA. ¡Recuerda que eres el motor de nuestra organización!</p>'
+				<p class="lighter-text">Recuerda que puedes volver a presentarte seis (6) meses después de haber diligenciado el primer formulario. Gracias por mostrar interés en ser parte de ALDEA. ¡Recuerda que eres el motor de nuestra organización!</p>',
+
+				'<hr class="no-margin">
+				<div class="inner-section-program-review">
+					<ul class="no-bullet text-md lighter-text">
+						<li class="heavy-text dark-text">
+							&lowast; Solo podrás volver a aplicar a esta convocatoria desde el <span class="text-md lighter-text">'.$proximo_registro.'</span>.
+						</li>
+						<li>
+							&lowast; Para volver a aplicar a esta convocatoria <a href="" target="_blank" title="Invitación para empresarios y emprendedores">haz clic aquí</a>.
+						</li>
+					</ul>
+				</div>'
+				//<%= window.Misc.urlFull( Route.route( 'convocatoria.convocatoria', {convocatoria: 'reto1-aldea-innpulsa' }) ) %>
 			);
 
 			// No avanzan a segunda fase
@@ -355,7 +362,7 @@ class Innpulsa
 		}else{
 			// Avanzan a segunda fase
 			$texto_respuesta = '';
-			$texto_carta = sprintf($carta, '');
+			$texto_carta = sprintf($carta, $founder->nombre_usuario, '', '');
 		}
 
 		$result->texto_carta = $texto_carta;
