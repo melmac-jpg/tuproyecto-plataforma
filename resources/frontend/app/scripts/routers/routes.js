@@ -1306,7 +1306,7 @@ app || (app = {});
 
             this.evaluationProjectDetailView = new app.EvaluationProjectDetailView({ model: this.projectEvaluationModel });
             this.projectEvaluationModel.fetch({
-                data: {program: queries.program}
+                data: {phase: queries.phase}
             });
 		}
 

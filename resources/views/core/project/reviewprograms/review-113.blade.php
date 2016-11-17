@@ -214,47 +214,14 @@
 					</li>
 
 					<li>
-						<div class="inner-panel-program-review has-table">
-							<table class="table-content">
-								<tbody>
-									<tr>
-										<td class="medium-text-left dark-text" style="width:50%"><strong>FLUJO DE EFECTIVO EN ACTIVIDADES DE INVERSION</strong></td>
-										<td class="medium-text-right dark-text" style="width:21%"><strong>Diciembre 2014</strong></td>
-										<td class="medium-text-right dark-text" style="width:21%"><strong>Diciembre 2015</strong></td>
-										<td style="width:8%">&nbsp;</td>
-									</tr>
-									<tr>
-										<td style="width:50%">(Mantenimiento y Expansión) / Venta de Activos Fijos</td>
-										<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.ventas_activos_fijos_2014)) %></td>
-										<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.ventas_activos_fijos_2015)) %></td>
-										<td style="width:8%">&nbsp;</td>
-									</tr>
-									<tr>
-										<td style="width:50%">(Aumento) / Disminución en Inversiones Permanentes</td>
-										<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.disminuciones_inversiones_permanentes2014)) %></td>
-										<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.disminuciones_inversiones_permanentes2015)) %></td>
-										<td style="width:8%">&nbsp;</td>
-									</tr>
-									<tr>
-										<td style="width:50%">(Aumento) / Disminución en Activos Diferidos e Intangibles</td>
-										<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.disminuciones_activos_diferidos2014)) %></td>
-										<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.disminuciones_activos_diferidos2015)) %></td>
-										<td style="width:8%">&nbsp;</td>
-									</tr>
-								</tbody>
-							</table>
-						</div>
-					</li>
-
-					<li>
 						<div class="collapsible-header">
 							<div class="inner-panel-program-review">
 								<table class="table-content align-center">
 									<tbody>
 										<tr>
-											<td style="width:50%"><strong>EFECTIVO NETO EN ACTIVIDADES DE INVERSION</strong></td>
-											<td class="medium-text-right" style="width:21%"><%- window.copCurrency(parseFloat(report.cash_flow.efectivo_neto_actividdes_inversion2014)) %></td>
-											<td class="medium-text-right" style="width:21%"><%- window.copCurrency(parseFloat(report.cash_flow.efectivo_neto_actividdes_inversion2015)) %></td>
+											<td class="medium-text-left dark-text" style="width:50%"><strong>FLUJO DE EFECTIVO EN ACTIVIDADES DE INVERSION</strong></td>
+											<td class="medium-text-right dark-text" style="width:21%"><strong>Diciembre 2014</strong></td>
+											<td class="medium-text-right dark-text" style="width:21%"><strong>Diciembre 2015</strong></td>
 											<td class="medium-text-right" style="width:8%">
 												<i class="mdi mdi-information mdi-24 gray-light tip-top radius" data-tooltip aria-haspopup="true" title="Haz clic para ver más detalles"></i>
 											</td>
@@ -265,6 +232,28 @@
 						</div>
 						<div class="collapsible-body">
 							<div class="inner-section-program-review">
+								<table>
+									<tbody>
+										<tr>
+											<td style="width:50%">(Mantenimiento y Expansión) / Venta de Activos Fijos</td>
+											<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.ventas_activos_fijos_2014)) %></td>
+											<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.ventas_activos_fijos_2015)) %></td>
+											<td style="width:8%">&nbsp;</td>
+										</tr>
+										<tr>
+											<td style="width:50%">(Aumento) / Disminución en Inversiones Permanentes</td>
+											<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.disminuciones_inversiones_permanentes2014)) %></td>
+											<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.disminuciones_inversiones_permanentes2015)) %></td>
+											<td style="width:8%">&nbsp;</td>
+										</tr>
+										<tr>
+											<td style="width:50%">(Aumento) / Disminución en Activos Diferidos e Intangibles</td>
+											<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.disminuciones_activos_diferidos2014)) %></td>
+											<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.disminuciones_activos_diferidos2015)) %></td>
+											<td style="width:8%">&nbsp;</td>
+										</tr>
+									</tbody>
+								</table>
 								<table>
 									<thead>
 										<tr>
@@ -281,6 +270,21 @@
 									</tbody>
 								</table>
 							</div>
+						</div>
+					</li>
+
+					<li>
+						<div class="inner-panel-program-review has-table">
+							<table class="table-content">
+								<tbody>
+									<tr>
+										<td style="width:50%"><strong>EFECTIVO NETO EN ACTIVIDADES DE INVERSION</strong></td>
+										<td class="medium-text-right" style="width:21%"><%- window.copCurrency(parseFloat(report.cash_flow.efectivo_neto_actividdes_inversion2014)) %></td>
+										<td class="medium-text-right" style="width:21%"><%- window.copCurrency(parseFloat(report.cash_flow.efectivo_neto_actividdes_inversion2015)) %></td>
+										<td style="width:8%">&nbsp;</td>
+									</tr>
+								</tbody>
+							</table>
 						</div>
 					</li>
 
@@ -323,47 +327,14 @@
 					</li>
 
 					<li>
-						<div class="inner-panel-program-review has-table">
-							<table class="table-content">
-								<tbody>
-									<tr>
-										<td class="medium-text-left dark-text" style="width:50%"><strong>FLUJO DE EFECTIVO EN ACTIVIDADES DE FINANCIACION</strong></td>
-										<td class="medium-text-right dark-text" style="width:21%"><strong>Diciembre 2014</strong></td>
-										<td class="medium-text-right dark-text" style="width:21%"><strong>Diciembre 2015</strong></td>
-										<td style="width:8%">&nbsp;</td>
-									</tr>
-									<tr>
-										<td style="width:50%">(-/+) Gastos Financieros</td>
-										<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.gastos_financieros2014)) %></td>
-										<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.gastos_financieros2015)) %></td>
-										<td style="width:8%">&nbsp;</td>
-									</tr>
-									<tr>
-										<td style="width:50%">(+/-) Amortizacion Bancos y Bonos CP</td>
-										<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.amortizacion_bancos_bonos_cp2014)) %></td>
-										<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.amortizacion_bancos_bonos_cp2015)) %></td>
-										<td style="width:8%">&nbsp;</td>
-									</tr>
-									<tr>
-										<td style="width:50%">(+/-) Amortizacion Bancos y Bonos LP</td>
-										<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.amortizacion_bancos_bonos_lp2014)) %></td>
-										<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.amortizacion_bancos_bonos_lp2015)) %></td>
-										<td style="width:8%">&nbsp;</td>
-									</tr>
-								<tbody>
-							</table>
-						</div>
-					</li>
-
-					<li>
 						<div class="collapsible-header">
 							<div class="inner-panel-program-review">
 								<table class="table-content align-center">
 									<tbody>
 										<tr>
-											<td style="width:50%"><strong>EFECTIVO NETO EN ACTIVIDADES DE FINANCIACION</strong></td>
-											<td class="medium-text-right" style="width:21%"><%- window.copCurrency(parseFloat(report.cash_flow.efectivo_neto_actividades_financiacion2014)) %></td>
-											<td class="medium-text-right" style="width:21%"><%- window.copCurrency(parseFloat(report.cash_flow.efectivo_neto_actividades_financiacion2015)) %></td>
+											<td class="medium-text-left dark-text" style="width:50%"><strong>FLUJO DE EFECTIVO EN ACTIVIDADES DE FINANCIACION</strong></td>
+											<td class="medium-text-right dark-text" style="width:21%"><strong>Diciembre 2014</strong></td>
+											<td class="medium-text-right dark-text" style="width:21%"><strong>Diciembre 2015</strong></td>
 											<td class="medium-text-right" style="width:8%">
 												<i class="mdi mdi-information mdi-24 gray-light tip-top radius" data-tooltip aria-haspopup="true" title="Haz clic para ver más detalles"></i>
 											</td>
@@ -374,6 +345,28 @@
 						</div>
 						<div class="collapsible-body">
 							<div class="inner-section-program-review">
+								<table>
+									<tbody>
+										<tr>
+											<td style="width:50%">(-/+) Gastos Financieros</td>
+											<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.gastos_financieros2014)) %></td>
+											<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.gastos_financieros2015)) %></td>
+											<td style="width:8%">&nbsp;</td>
+										</tr>
+										<tr>
+											<td style="width:50%">(+/-) Amortizacion Bancos y Bonos CP</td>
+											<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.amortizacion_bancos_bonos_cp2014)) %></td>
+											<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.amortizacion_bancos_bonos_cp2015)) %></td>
+											<td style="width:8%">&nbsp;</td>
+										</tr>
+										<tr>
+											<td style="width:50%">(+/-) Amortizacion Bancos y Bonos LP</td>
+											<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.amortizacion_bancos_bonos_lp2014)) %></td>
+											<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.amortizacion_bancos_bonos_lp2015)) %></td>
+											<td style="width:8%">&nbsp;</td>
+										</tr>
+									<tbody>
+								</table>
 								<table>
 									<thead>
 										<tr>
@@ -390,6 +383,21 @@
 									</tbody>
 								</table>
 							</div>
+						</div>
+					</li>
+
+					<li>
+						<div class="inner-panel-program-review has-table">
+							<table class="table-content">
+								<tbody>
+									<tr>
+										<td style="width:50%"><strong>EFECTIVO NETO EN ACTIVIDADES DE FINANCIACION</strong></td>
+											<td class="medium-text-right" style="width:21%"><%- window.copCurrency(parseFloat(report.cash_flow.efectivo_neto_actividades_financiacion2014)) %></td>
+											<td class="medium-text-right" style="width:21%"><%- window.copCurrency(parseFloat(report.cash_flow.efectivo_neto_actividades_financiacion2015)) %></td>
+										<td style="width:8%">&nbsp;</td>
+									</tr>
+								</tbody>
+							</table>
 						</div>
 					</li>
 
@@ -432,65 +440,14 @@
 					</li>
 
 					<li>
-						<div class="inner-panel-program-review has-table">
-							<table class="table-content">
-								<tbody>
-									<tr>
-										<td class="medium-text-left dark-text" style="width:50%"><strong>OTROS FLUJOS DE EFECTIVO</strong></td>
-										<td class="medium-text-right dark-text" style="width:21%"><strong>Diciembre 2014</strong></th>
-										<td class="medium-text-right dark-text" style="width:21%"><strong>Diciembre 2015</strong></th>
-										<td style="width:8%">&nbsp;</td>
-									</tr>
-									<tr>
-										<td style="width:50%">Ingresos Financieros</td>
-										<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.gastos_financieros2014)) %></td>
-										<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.gastos_financieros2015)) %></td>
-										<td style="width:8%">&nbsp;</td>
-									</tr>
-									<tr>
-										<td style="width:50%">Otros (Neto no Operacional)</td>
-										<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.amortizacion_bancos_bonos_cp2014)) %></td>
-										<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.amortizacion_bancos_bonos_cp2015)) %></td>
-										<td style="width:8%">&nbsp;</td>
-									</tr>
-									<tr>
-										<td style="width:50%">(Aumento)/ Disminución Otros Activos</td>
-										<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.amortizacion_bancos_bonos_lp2014)) %></td>
-										<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.amortizacion_bancos_bonos_lp2015)) %></td>
-										<td style="width:8%">&nbsp;</td>
-									</tr>
-									<tr>
-										<td style="width:50%">Aumento / (Disminución) Otros Pasivos</td>
-										<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.efectivo_neto_actividades_financiacion2014)) %></td>
-										<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.efectivo_neto_actividades_financiacion2015)) %></td>
-										<td style="width:8%">&nbsp;</td>
-									</tr>
-									<tr>
-										<td style="width:50%">Capital Social</td>
-										<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.flujo_caja_libre_despues_financiacion2014)) %></td>
-										<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.flujo_caja_libre_despues_financiacion2015)) %></td>
-										<td style="width:8%">&nbsp;</td>
-									</tr>
-									<tr>
-										<td style="width:50%">Aumento / (Disminución) Patrimonio de los Accionistas</td>
-										<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.flujo_caja_libre_despues_financiacion2014)) %></td>
-										<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.flujo_caja_libre_despues_financiacion2015)) %></td>
-										<td style="width:8%">&nbsp;</td>
-									</tr>
-								</tbody>
-							</table>
-						</div>
-					</li>
-
-					<li>
 						<div class="collapsible-header">
 							<div class="inner-panel-program-review">
 								<table class="table-content align-center">
 									<tbody>
 										<tr>
-											<td style="width:50%"><strong>EFECTIVO NETO EN OTROS</strong></td>
-											<td class="medium-text-right" style="width:21%"><%- window.copCurrency(parseFloat(report.cash_flow.flujo_caja_libre_despues_financiacion2014)) %></td>
-											<td class="medium-text-right" style="width:21%"><%- window.copCurrency(parseFloat(report.cash_flow.flujo_caja_libre_despues_financiacion2015)) %></td>
+											<td class="medium-text-left dark-text" style="width:50%"><strong>OTROS FLUJOS DE EFECTIVO</strong></td>
+											<td class="medium-text-right dark-text" style="width:21%"><strong>Diciembre 2014</strong></th>
+											<td class="medium-text-right dark-text" style="width:21%"><strong>Diciembre 2015</strong></th>
 											<td class="medium-text-right" style="width:8%">
 												<i class="mdi mdi-information mdi-24 gray-light tip-top radius" data-tooltip aria-haspopup="true" title="Haz clic para ver más detalles"></i>
 											</td>
@@ -501,6 +458,46 @@
 						</div>
 						<div class="collapsible-body">
 							<div class="inner-section-program-review">
+								<table>
+									<tbody>
+										<tr>
+											<td style="width:50%">Ingresos Financieros</td>
+											<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.gastos_financieros2014)) %></td>
+											<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.gastos_financieros2015)) %></td>
+											<td style="width:8%">&nbsp;</td>
+										</tr>
+										<tr>
+											<td style="width:50%">Otros (Neto no Operacional)</td>
+											<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.amortizacion_bancos_bonos_cp2014)) %></td>
+											<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.amortizacion_bancos_bonos_cp2015)) %></td>
+											<td style="width:8%">&nbsp;</td>
+										</tr>
+										<tr>
+											<td style="width:50%">(Aumento)/ Disminución Otros Activos</td>
+											<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.amortizacion_bancos_bonos_lp2014)) %></td>
+											<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.amortizacion_bancos_bonos_lp2015)) %></td>
+											<td style="width:8%">&nbsp;</td>
+										</tr>
+										<tr>
+											<td style="width:50%">Aumento / (Disminución) Otros Pasivos</td>
+											<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.efectivo_neto_actividades_financiacion2014)) %></td>
+											<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.efectivo_neto_actividades_financiacion2015)) %></td>
+											<td style="width:8%">&nbsp;</td>
+										</tr>
+										<tr>
+											<td style="width:50%">Capital Social</td>
+											<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.flujo_caja_libre_despues_financiacion2014)) %></td>
+											<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.flujo_caja_libre_despues_financiacion2015)) %></td>
+											<td style="width:8%">&nbsp;</td>
+										</tr>
+										<tr>
+											<td style="width:50%">Aumento / (Disminución) Patrimonio de los Accionistas</td>
+											<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.flujo_caja_libre_despues_financiacion2014)) %></td>
+											<td style="width:21%" class="medium-text-right"><%- window.copCurrency(parseFloat(report.cash_flow.flujo_caja_libre_despues_financiacion2015)) %></td>
+											<td style="width:8%">&nbsp;</td>
+										</tr>
+									</tbody>
+								</table>
 								<table>
 									<thead>
 										<tr>
@@ -517,6 +514,21 @@
 									</tbody>
 								</table>
 							</div>
+						</div>
+					</li>
+
+					<li>
+						<div class="inner-panel-program-review has-table">
+							<table class="table-content">
+								<tbody>
+									<tr>
+										<td style="width:50%"><strong>EFECTIVO NETO EN OTROS</strong></td>
+											<td class="medium-text-right" style="width:21%"><%- window.copCurrency(parseFloat(report.cash_flow.flujo_caja_libre_despues_financiacion2014)) %></td>
+											<td class="medium-text-right" style="width:21%"><%- window.copCurrency(parseFloat(report.cash_flow.flujo_caja_libre_despues_financiacion2015)) %></td>
+										<td style="width:8%">&nbsp;</td>
+									</tr>
+								</tbody>
+							</table>
 						</div>
 					</li>
 

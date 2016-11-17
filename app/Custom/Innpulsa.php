@@ -901,58 +901,58 @@ class Innpulsa
 		$date = "diciembre de 2015";
 
 		if($financial_reasons->evolucion_ventas2015 > 0){
-			$interpretation_financial_reasons->interpretacion_evluacion_ventas = "Para ".$date." existe un crecimiento en ventas del ".number_format($financial_reasons->evolucion_ventas2015,2,'.',',')."%";
+			$interpretation_financial_reasons->interpretacion_evluacion_ventas = "Para ".$date." existe un crecimiento en ventas del ".round(number_format($financial_reasons->evolucion_ventas2015,2,'.',','))."%";
 		}else{
-			$interpretation_financial_reasons->interpretacion_evluacion_ventas = "Para ".$date." existe una disminución de las ventas del ".number_format($financial_reasons->evolucion_ventas2015,2,'.',',')."%";
+			$interpretation_financial_reasons->interpretacion_evluacion_ventas = "Para ".$date." existe una disminución de las ventas del ".round(number_format($financial_reasons->evolucion_ventas2015,2,'.',','))."%";
 		}
 		$interpretation_financial_reasons->plan_interpretacion_evluacion_ventas = "OPERATIVO";
 
 		if($financial_reasons->evolucion_ebitda2015 > 0){
-			$interpretation_financial_reasons->interpretacion_evolucion_ebitda = "Para ".$date." existe un crecimiento en el ebitda de ".number_format($financial_reasons->evolucion_ebitda2015,2,'.',',')."%";
+			$interpretation_financial_reasons->interpretacion_evolucion_ebitda = "Para ".$date." existe un crecimiento en el ebitda de ".round(number_format($financial_reasons->evolucion_ebitda2015,2,'.',','))."%";
 		}else{
-			$interpretation_financial_reasons->interpretacion_evolucion_ebitda = "Para ".$date." existe una disminución del ebitda en ".number_format($financial_reasons->evolucion_ebitda2015,2,'.',',')."%";
+			$interpretation_financial_reasons->interpretacion_evolucion_ebitda = "Para ".$date." existe una disminución del ebitda en ".round(number_format($financial_reasons->evolucion_ebitda2015,2,'.',','))."%";
 		}
 		$interpretation_financial_reasons->plan_interpretacion_evolucion_ebitda = "OPERATIVO";
 
-		$interpretation_financial_reasons->interpretacion_roa = "Para ".$date." hubo una rentabilidad de ".number_format($financial_reasons->roa2015,2,'.',',')."% con respecto al activo total de la empresa.";
+		$interpretation_financial_reasons->interpretacion_roa = "Para ".$date." hubo una rentabilidad de ".round(number_format($financial_reasons->roa2015,2,'.',','))."% con respecto al activo total de la empresa.";
 		$interpretation_financial_reasons->plan_roa = "OPERATIVO";
 
-		$interpretation_financial_reasons->interpretacion_roe = "Para ".$date." hubo una rentabilidad de ".number_format($financial_reasons->roe2015,2,'.',',')."% del patrimonio de la empresa.";
+		$interpretation_financial_reasons->interpretacion_roe = "Para ".$date." hubo una rentabilidad de ".round(number_format($financial_reasons->roe2015,2,'.',','))."% del patrimonio de la empresa.";
 		$interpretation_financial_reasons->plan_roe = "OPERATIVO";
 
-		$interpretation_financial_reasons->interpretacion_grado_endeudamiento = "Para ".$date." el nivel de endeudamiento de la empresa es de ".number_format($financial_reasons->grado_endeudamiento2015,2,'.',',')."%";
+		$interpretation_financial_reasons->interpretacion_grado_endeudamiento = "Para ".$date." el nivel de endeudamiento de la empresa es de ".round(number_format($financial_reasons->grado_endeudamiento2015,2,'.',','))."%";
 		$interpretation_financial_reasons->plan_grado_endeudamiento = "OPERATIVO";
 
 		if($financial_reasons->obligaciones_financieras_ventas2015 > 0){
-			$interpretation_financial_reasons->interpretacion_obligaciones_financieras_ventas = "Para ".$date." las obligaciones financieras representa ".number_format($financial_reasons->obligaciones_financieras_ventas2015,2,'.',',')." veces las ventas";
+			$interpretation_financial_reasons->interpretacion_obligaciones_financieras_ventas = "Para ".$date." las obligaciones financieras representa ".round(number_format($financial_reasons->obligaciones_financieras_ventas2015,2,'.',','))." veces las ventas";
 		}else{
-			$interpretation_financial_reasons->interpretacion_obligaciones_financieras_ventas = "Para ".$date." las obligaciones financieras son menores en ".number_format($financial_reasons->obligaciones_financieras_ventas2015,2,'.',',')." veces las ventas";
+			$interpretation_financial_reasons->interpretacion_obligaciones_financieras_ventas = "Para ".$date." las obligaciones financieras son menores en ".round(number_format($financial_reasons->obligaciones_financieras_ventas2015,2,'.',','))." veces las ventas";
 		}
 		$interpretation_financial_reasons->plan_obligaciones_financieras_ventas = "OPERATIVO";
 
 		if($financial_reasons->obligaciones_financieras_ebitda2015 > 0){
-			$interpretation_financial_reasons->interpretacion_obligaciones_financieras_ventas = "Para ".$date." las obligaciones financieras representa ".number_format($financial_reasons->obligaciones_financieras_ebitda2015,2,'.',',')." veces el ebitda";
+			$interpretation_financial_reasons->interpretacion_obligaciones_financieras_ventas = "Para ".$date." las obligaciones financieras representa ".round(number_format($financial_reasons->obligaciones_financieras_ebitda2015,2,'.',','))." veces el ebitda";
 		}else{
-			$interpretation_financial_reasons->interpretacion_obligaciones_financieras_ebitda = "Para ".$date." las obligaciones financieras son menores en ".number_format($financial_reasons->obligaciones_financieras_ebitda2015,2,'.',',')." veces el ebitda";
+			$interpretation_financial_reasons->interpretacion_obligaciones_financieras_ebitda = "Para ".$date." las obligaciones financieras son menores en ".round(number_format($financial_reasons->obligaciones_financieras_ebitda2015,2,'.',','))." veces el ebitda";
 		}
 		$interpretation_financial_reasons->plan_obligaciones_financieras_ebitda = "OPERATIVO";
 
-		$interpretation_financial_reasons->interpretacion_ebitda_gf = "Para ".$date." el ebitda que atiende la deuda ".number_format($financial_reasons->ebitda_gastos_financieros2015,2,'.',',')." veces";
+		$interpretation_financial_reasons->interpretacion_ebitda_gf = "Para ".$date." el ebitda que atiende la deuda ".round(number_format($financial_reasons->ebitda_gastos_financieros2015,2,'.',','))." veces";
 		$interpretation_financial_reasons->plan_ebitda_gf = "OPERATIVO";
 
-		$interpretation_financial_reasons->interpretacion_ebitda_gf_dt = "Para ".$date." el ebitda da cobertura a la deuda de corto plazo más sus gastos financieros ".number_format($financial_reasons->ebitda_gastos_tdcp_gf2015,2,'.',',')." veces";
+		$interpretation_financial_reasons->interpretacion_ebitda_gf_dt = "Para ".$date." el ebitda da cobertura a la deuda de corto plazo más sus gastos financieros ".round(number_format($financial_reasons->ebitda_gastos_tdcp_gf2015,2,'.',','))." veces";
 		$interpretation_financial_reasons->plan_ebitda_gf_dt = "OPERATIVO";
 
-		$interpretation_financial_reasons->interpretacion_flujo_caja_libre = "Para ".$date." el flujo de caja para atender la deuda es de ".number_format($financial_reasons->flujo_caja_libre2015,2,'.',',')." veces";
+		$interpretation_financial_reasons->interpretacion_flujo_caja_libre = "Para ".$date." el flujo de caja para atender la deuda es de ".round(number_format($financial_reasons->flujo_caja_libre2015,2,'.',','))." veces";
 		$interpretation_financial_reasons->plan_flujo_caja_libre = "OPERATIVO";
 
-		$interpretation_financial_reasons->interpretacion_dias_plazo_cobro = "Para ".$date." el promedio de días de cobro de la cartera es de ".number_format($financial_reasons->dias_plazo_cobro2015,2,'.',',')." veces";
+		$interpretation_financial_reasons->interpretacion_dias_plazo_cobro = "Para ".$date." el promedio de días de cobro de la cartera es de ".round(number_format($financial_reasons->dias_plazo_cobro2015,2,'.',','))." días";
 		$interpretation_financial_reasons->plan_dias_plazo_cobro = "OPERATIVO";
 
-		$interpretation_financial_reasons->interpretacion_dias_inventario = "Para ".$date." los días de inventario acumulados son ".number_format($financial_reasons->dias_inventario2015,2,'.',',')." veces";
+		$interpretation_financial_reasons->interpretacion_dias_inventario = "Para ".$date." los días de inventario acumulados son ".round(number_format($financial_reasons->dias_inventario2015,2,'.',','))." días";
 		$interpretation_financial_reasons->plan_dias_inventario = "OPERATIVO";
 
-		$interpretation_financial_reasons->interpretacion_dias_plazo_pago = "Para ".$date." el pago promedio de proveedores en días es de ".number_format($financial_reasons->dias_plazo_pago2015,2,'.',',');
+		$interpretation_financial_reasons->interpretacion_dias_plazo_pago = "Para ".$date." el pago promedio de proveedores en días es de ".round(number_format($financial_reasons->dias_plazo_pago2015,2,'.',','));
 		$interpretation_financial_reasons->plan_dias_plazo_pago = "OPERATIVO";
 
 		if($financial_reasons->ciclo_operacional2015 < 0){
