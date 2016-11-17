@@ -83,7 +83,7 @@ var app = app || {};
 
 			// Chart global options
 			Chart.defaults.global.defaultFontFamily = '"San Francisco", "Helvetica Neue", Helvetica, Roboto, Arial, sans-serif';
-			Chart.defaults.global.defaultFontSize = 14;
+			Chart.defaults.global.defaultFontSize = 13;
 		},
 
 		/**
@@ -766,6 +766,7 @@ var app = app || {};
 				'.sticky-side-menu': {
 					wrapperClassName: 'sticky-wrapper-side-menu',
 					responsiveWidth: true,
+					topSpacing: 59,
 					getWidthFrom: $('.left-off-canvas-menu')
 				},
 
@@ -2093,6 +2094,42 @@ var app = app || {};
 	$(function() {
 		window.initComponent = new InitComponent();
 		window.initComponent.initialize();
+
+		// $('svg[id*="svgSived"]').hide('fast');
 	});
+
+	// (function (window, document, undefined) {
+	// 	var jsonfile = "{{ URL::to('/js/vendor/loader4.json') }}",
+	//         fps = 24,
+	//         width = 1200,
+	//         height = 800,
+	//         AJAX_req;
+
+	//     AJAX_JSON_Req(jsonfile);
+
+	//     function handle_AJAX_Complete() {
+	//         if( AJAX_req.readyState == 4 && AJAX_req.status == 200 )
+	//         {
+	//             json = JSON.parse(AJAX_req.responseText);
+	//             comp = new SVGAnim(
+	// 	                           json,
+	// 	                           width,
+	// 	                           height,
+	// 	                           fps
+	//                            );
+
+	//         }
+	//     }
+
+	//     function AJAX_JSON_Req( url ) {
+	//         AJAX_req = new XMLHttpRequest();
+	//         AJAX_req.open("GET", url, true);
+	//         AJAX_req.setRequestHeader("Content-type", "application/json");
+
+	//         AJAX_req.onreadystatechange = handle_AJAX_Complete;
+	//         AJAX_req.send();
+	//     }
+
+	// })(this, this.document);
 
 })(jQuery, this, this.document);

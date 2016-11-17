@@ -8,9 +8,9 @@
 
 	{!! HTML::style('css/vendor.min.2294191c45fef7cf.css') !!}
 	@if( !in_array(Request::segment(1), ['muro', 'foro']) )
-		{!! HTML::style('css/application.28b4484fe32575ee.css') !!}
+		{!! HTML::style('css/application.f79e9196f118633a.css') !!}
 	@else
-		{!! HTML::style('css/app.8b612e50ed925fa7.css') !!}
+		{!! HTML::style('css/app.082e58e8da813bcf.css') !!}
 	@endif
 	{!! HTML::style('css/institution/'.App\RegistroSesion::getInstitutionSlug().'.css') !!}
 
@@ -21,6 +21,18 @@
 		{{-- Woopra --}}
 		@include('public.woopra')
 	@endif
+
+	{{-- <style>
+		svg[id*='svgSived'] {
+            background-color: #FFFFFF;
+			position: fixed;
+			left: 0px;
+			top: 0px;
+			width: 100%;
+			height: 100%;
+			z-index: 1000;
+        }
+	</style> --}}
 
 	{{-- Modernizr --}}
 	{!! HTML::script('js/vendor/modernizr.min.js') !!}
@@ -74,6 +86,10 @@
 
 	<div id="wrapper-main-all" class="off-canvas-wrap" data-offcanvas>
 		<div id="wrapper-inner-all" class="inner-wrap">
+			{{-- Strip of login and register buttons --}}
+			@if( !in_array(Request::segment(1), ['login', 'register']) && Auth::guest() )
+				@include('public.login.stripsignup')
+			@endif
 
 			{{-- Main Content Site --}}
 			<section id="main-wrap" class="main-section login-alert-display" style="position:relative;">
@@ -113,8 +129,8 @@
 	{{-- js libraries --}}
     <script>window.document.url = "{{ URL::to('/') }}";</script>
     {{-- Libraries so: jQuery, foundation, underscore, backbone --}}
-	{!! HTML::script('js/vendor/vendor.min.65b24bf2e92df8ab.js') !!}
-	{!! HTML::script('js/app.min.c40ad57ede26a38b.js') !!}
+	{!! HTML::script('js/vendor/vendor.min.d9ae1789f92fedbb.js') !!}
+	{!! HTML::script('js/app.min.a6a46272eb656098.js') !!}
 
 	@if (Auth::check() && $app->environment('production'))
 		{{-- Realtime script --}}
@@ -137,11 +153,6 @@
 		@include('public.zendesk')
 		{{-- Google Analytics API --}}
 		@include('public.googleanalytics')
-	@endif
-
-	{{-- Strip of login and register buttons --}}
-	@if( !in_array(Request::segment(1), ['login', 'register']) && Auth::guest() )
-		@include('public.login.stripsignup')
 	@endif
 </body>
 </html>

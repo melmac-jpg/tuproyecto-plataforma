@@ -121,7 +121,7 @@
 										<% if(dataFilter.v !== undefined) { %>
 											<div id="content-project-list" class="content-browse-projects content-data-list">
 												@include('public.noresults')
-												<ul class="small-block-grid-<%- dataFilter.v =='grid' ? '2' : 1 %> tablet-block-grid-<%- dataFilter.v =='grid' ? '3' : 1 %> medium-block-grid-<%- dataFilter.v =='grid' ? '3' : 1 %> xxlarge-block-grid-<%- dataFilter.v =='grid' ? '4' : 1 %> browse-list-mask browse-list-projects">
+												<ul class="mobile-block-grid-1 small-block-grid-<%- dataFilter.v =='grid' ? '2' : 1 %> tablet-block-grid-<%- dataFilter.v =='grid' ? '3' : 1 %> medium-block-grid-<%- dataFilter.v =='grid' ? '3' : 1 %> xxlarge-block-grid-<%- dataFilter.v =='grid' ? '4' : 1 %> browse-list-mask browse-list-projects">
 													<!-- Render programs list -->
 												</ul>
 											</div>
@@ -502,7 +502,7 @@
 												</div>
 												<div class="content-data-list content-interests-list">
 													@include('public.noresults', ['message' => '<span class="edit-no-result text-dmd">Agrega sectores de interés</span>'])
-													<ul class="list-info-editing list-interests-project list-separator no-bullet text-md">
+													<ul class="list-info-editing list-interests-project list-separator disc text-md">
 														{{-- Render views item of interests --}}
 													</ul>
 												</div>

@@ -116,32 +116,15 @@
 
 <!-- Mobile offCanvas -->
 <nav id="nav-header-side" class="tab-bar hide-for-medium-up">
-	{{-- Slider Left Menu --}}
-	<div class="left-small md-hamburger">
-		<a href="#" class="left-off-canvas-toggle md-animated-icon bubbleback md-hamburger__icon menu-icon-custom" >
-			<span class="md-hamburger__layer"></span>
-		</a>
-	</div>
 	{{-- Middle Tittle --}}
-	<div class="middle tab-bar-section">
+	<div class="left tab-bar-section">
 		<ul class="settings-nav-menu inline-list-grid">
 			<li class="has-image">
-				<a href="{{ URL::route('home') }}" class="inst-logo hide-for-mobile-only">
+				<a href="{{ URL::route('home') }}" class="inst-logo">
 					{!! HTML::image(App\RegistroSesion::getInstitutionImg(), App\RegistroSesion::getInstitutionName()) !!}
 				</a>
 			</li>
 			<li class="clearfix">
-				<div class="item-field-search">
-					{!! Form::open(['route' => 'search.index', 'method' => 'GET', 'id' => 'form-search']) !!}
-						<div class="field-search text-left">
-							<input type="text" name="search" id="small-search-txt" value="" placeholder="Buscar en la red." >
-							<button type="button" class="btn-search text-left" data-focuses="small-search-txt">
-								<i class="mdi mdi-magnify icon-search"></i>
-							</button>
-						</div>
-					{!! Form::close() !!}
-				</div>
-
 				<ul class="notifications-items inline-list-items right">
 					{{-- Notification dropdowns --}}
 					@if (Auth::check())
@@ -218,10 +201,16 @@
 					</ul>
 				</li>
 			</ul>
+		@elseif( !in_array(Request::segment(1), ['login', 'register']) )
+			<ul class="settings-nav-menu inline-list-grid">
+				<li>
+					<a href="#" class="show-strip-signup"><i class="mdi mdi-account-key mdi-30 gray-base"></i></a>
+				</li>
+			</ul>
 		@endif
 	</div>
 </nav>
-<aside id="left-side-menu" class="left-off-canvas-menu sticky-side-menu scroll-general-v">
+<aside id="bottom-offcanvas-menu" class="bottom-off-canvas-menu scroll-general-v">
 	<ul class="off-canvas-list">
 		{{--*/ $parents = App\Menu::getParents(App\TipoMenu::getType('platform')); /*--}}
 		<li><a href="{{ route('home') }}">{{ trans('app.home') }}</a></li>
@@ -249,36 +238,27 @@
 </aside>
 
 {{-- bottom bar --}}
-{{-- <nav id="nav-bottom-bar" class="bottom-bar hide-for-medium-up fixed">
-	<section class="top-bar-section">
-		<div class="full-width">
-			<ul id="nav-menus-grid" class="inline-list-grid">
-				<li>
-					<ul class="notifications-items inline-list-items right">
-						<!-- Notification dropdowns -->
-						@if (Auth::check())
-							@include('layout.notifydrops')
-						@endif
-					</ul>
-				</li>
-				<li class="has-image">
-					<div class="right md-hamburger">
-						<a href="#" class="left-off-canvas-toggle md-animated-icon bubbleback md-hamburger__icon menu-icon-custom" >
-							<span class="md-hamburger__layer"></span>
-						</a>
-					</div>
-				</li>
-			</ul>
-		</div>
-	</section>
+<nav id="nav-bottom-bar" class="tab-bar bottom-bar hide-for-medium-up fixed">
+	<div class="left tab-bar-section">
+		<ul class="settings-nav-menu inline-list-grid">
+			<li class="clearfix">
+				<div class="item-field-search">
+					{!! Form::open(['route' => 'search.index', 'method' => 'GET', 'id' => 'form-search']) !!}
+						<div class="field-search text-left">
+							<input type="text" name="search" id="small-search-txt" value="" placeholder="Buscar en la red." >
+							<button type="button" class="btn-search text-left" data-focuses="small-search-txt">
+								<i class="mdi mdi-magnify icon-search"></i>
+							</button>
+						</div>
+					{!! Form::close() !!}
+				</div>
+			</li>
+		</ul>
+	</div>
+	{{-- Slider bottom right Menu --}}
+	<div class="right-small md-hamburger">
+		<a href="#" class="bottom-off-canvas-toggle md-animated-icon bubbleback md-hamburger-close__icon menu-icon-custom" >
+			<span class="md-hamburger__layer"></span>
+		</a>
+	</div>
 </nav>
-
-<style>
-	#nav-bottom-bar {
-		position: fixed;
-		background-color: #FFF;
-		bottom: 0px;
-		height: 55px;
-		line-height: 55px;
-	}
-</style> --}}

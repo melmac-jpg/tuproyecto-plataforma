@@ -8,7 +8,7 @@ use TuProyecto;
 
 use Auth, Log, DB, URL, SendEmail, Lang;
 
-use App\Usuario, App\Encuesta, App\SectorInteres;
+use App\Usuario, App\Encuesta, App\SectorInteres, App\RespuestaEncuesta, App\Estado;
 
 class Innpulsa
 {
@@ -163,7 +163,7 @@ class Innpulsa
 	 * Custom data report.
 	 *
 	 */
-	public static function aldeaReport(Collection $answers)
+	public static function aldeaReport(Collection $answers, Usuario $user)
 	{
 		$report = new \stdClass();
 		// Empresa
@@ -182,6 +182,7 @@ class Innpulsa
 		$report->ventas_servicio_2014 = $answers->where('question_id', 1258)->first()->answer;
 
 		// Diagnostico
+		$report->data_general = self::getResultGeneral($answers, $user);
 		$report->data_admin_management = self::getResultScoreAdminManagement($answers);
 		$report->data_human_management = self::getResultScoreHumanManagement($answers);
 		$report->data_financial_management = self::getResultScoreFinancialManagement($answers);
@@ -198,6 +199,168 @@ class Innpulsa
 		$report->interpretation_financial_reasons = self::getInterpretationFinancialReasons($answers, $report->financial_reasons);
 
 		return $report;
+	}
+
+	public static function getResultGeneral(Collection $answers, Usuario $user)
+	{
+		$result = new \stdClass();
+		$texto_respuesta = '';
+		$texto_carta = '';
+
+		$query = Usuario::query();
+		$query->select(DB::raw('CONCAT(initcap(owner.nombre_usuario) || initcap(primer_apellido_persona)) as nombre_usuario'), 'owner.correo_electronico as correo_electronico');
+		$query->join('core.entidad', 'usuario.codigo_usuario', '=', 'entidad.codigo_usuario');
+		$query->join('seguridad.usuario as owner', 'entidad.seg_codigo_usuario', '=', 'owner.codigo_usuario');
+		$query->join('core.persona', 'owner.codigo_usuario', '=', 'persona.codigo_usuario');
+		$query->where('usuario.codigo_usuario', $user->codigo_usuario);
+		$founder = $query->first();
+
+		$carta = '
+			<ul class="list-detail-program-review no-bullet">
+				<li>
+					<div class="heavy-text dark-text text-md">B-UDI - 116132</div>
+					<p class="heavy-text dark-text text-md">Bogotá DC, 00 de octubre de 2016</p>
+				</li>
+				<li>
+					<span class="text-md lighter-text">Señor(a)</span>
+				</li>
+				<li>
+					<div class="heavy-text dark-text text-md">'.$founder->nombre_usuario.'</div>
+					<div class="heavy-text dark-text text-md">Carrera 1 #55 - 55</div>
+					<p class="heavy-text dark-text text-md">Bogotá</p>
+				</li>
+				<li>
+					<p class="text-md lighter-text"><span class="heavy-text dark-text text-md">Asunto: </span>Notificación beneficiarios de ALDEA</p>
+				</li>
+			</ul>
+			<br />
+			<div class="text-md lighter-text">
+				<label class="label title text-md lighter-text">Estmado(a)</label>
+
+				<p class="lighter-text">Recibe un afectuoso saludo de <strong>iNNpulsa Colombia</strong>, la agencia del Gobierno Nacional que trabaja para forjar las empresas del futuro, empresas preparadas para asumir el reto de crecer colaborando y conectándose.</p>
+				%s
+
+				<p class="lighter-text">Saludos cordiales,</p>
+			</div>
+			<br />
+			<ul class="list-detail-program-review no-bullet">
+				<li>
+					<div class="heavy-text dark-text text-md">Mary Luz Escobar</div>
+					<div class="heavy-text dark-text text-md">Directora de Emprendimiento e Innovación</div>
+					<div class="heavy-text dark-text text-md">iNNpulsa Colombia</div>
+				</li>
+			</ul>';
+
+		$recomendacion_a = "
+			<p>Aunque nos dijiste que tu producto tiene validación comercial, no nos reportaste la información de ventas de tu negocio, por lo que no fue posible encontrar soporte a esa validación comercial.</p>
+			<p>Te invitamos a seguir avanzando con tu iniciativa, es importante materializar la idea y no esperar a tener la versión final del producto (bien o servicio) para probarlo con posibles clientes, ellos pueden ser una fuente de mejora y representan el punto de partida de tu negocio.</p>
+			<p>Cuando hayas validado comercialmente tu producto, puedes volver a presentarte.</p>";
+
+		$recomendacion_b = "
+			<p>Todavía estás en etapa de idea y no has validado comercialmente tu producto, por eso te invitamos a seguir avanzando con tu iniciativa, es importante materializar la idea y no esperar a tener la versión final del producto (bien o servicio) para probarlo con posibles clientes, ellos pueden ser una fuente de mejora y representan el punto de partida de tu negocio.</p>
+			<p>Cuando tengas un producto (bien o servicio) desarrollado, con un diferencial para el mercado y lo hayas validado comercialmente, puedes volver a presentarte.</p>";
+
+		$recomendacion_c = "
+			<p>Te recomendamos fortalecer  el valor agregado que tu producto o servicio aporta a los clientes, para que puedas identificar cómo tu  producto resuelve la necesidad de tu cliente, qué beneficios debe esperar el cliente de tu producto y por qué te debe elegir a ti y no a tu competencia.</p>
+			<p>Te invitamos a seguir adelante y a  incluir mejoras que le aporten un mayor valor a tu oferta y te diferencien de la competencia, y a su vez, te permitan tener una mejor percepción de tus clientes.</p>";
+
+		$query = RespuestaEncuesta::query();
+        $query->select(
+            DB::raw('
+                SUM(
+                    puntaje_opcion_encuesta +
+                    (CASE WHEN (pregunta_encuesta.codigo_pregunta_encuesta = 1395 and respuesta_encuesta.codigo_opcion_encuesta = 1851)
+                        THEN ( CASE
+                            WHEN (
+                                (SELECT COALESCE(r1260.texto_respuesta_encuesta::double precision, 0)
+                                FROM core.respuesta_encuesta as r1260
+                                WHERE r1260.codigo_usuario = respuesta_encuesta.codigo_usuario and r1260.codigo_pregunta_encuesta = 1260) >= 300000
+                            )
+                            THEN 7.5 ELSE -7.5
+                        END)
+                    ELSE 0 END) +
+                    (CASE WHEN (pregunta_encuesta.codigo_pregunta_encuesta = 1256 and respuesta_encuesta.codigo_opcion_encuesta = 1668)
+                        THEN ( CASE
+                            WHEN (
+                                (
+                                    SELECT SUM(COALESCE(resp.texto_respuesta_encuesta::double precision, 0)) FROM core.respuesta_encuesta as resp
+                                    WHERE resp.codigo_usuario = respuesta_encuesta.codigo_usuario
+                                    and resp.codigo_pregunta_encuesta in (1258, 1259, 1260)
+                                ) < 300000
+                            )
+                            THEN -100 ELSE 0
+                        END)
+                        ELSE 0 END) +
+                    (CASE WHEN (pregunta_encuesta.codigo_pregunta_encuesta = 1395 and respuesta_encuesta.codigo_opcion_encuesta = 1851)
+                        THEN ( CASE
+                            WHEN (
+                                (
+                                    SELECT SUM(COALESCE(resp.texto_respuesta_encuesta::double precision, 0))
+                                    FROM core.respuesta_encuesta as resp WHERE resp.codigo_usuario = respuesta_encuesta.codigo_usuario
+                                    and resp.codigo_pregunta_encuesta in (1258, 1259, 1260)
+                                ) < 300000
+                            ) THEN -100 ELSE 0 END)
+                        ELSE 0 END
+                    )
+                ) AS total_evaluation
+            ')
+        );
+        $query->join('core.pregunta_encuesta', 'respuesta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
+        $query->leftjoin('core.opcion_encuesta','respuesta_encuesta.codigo_opcion_encuesta','=','opcion_encuesta.codigo_opcion_encuesta');
+
+        $query->where('pregunta_encuesta.codigo_encuesta', self::$challenge);
+        $query->where('respuesta_encuesta.codigo_usuario', $user->codigo_usuario);
+        $query->whereIn('pregunta_encuesta.codigo_pregunta_encuesta', [1245, 1246, 1247, 1248, 1249, 1250, 1251, 1252, 1253, 1254, 1256, 1395]);
+        $query->where('respuesta_encuesta.codigo_estado', Estado::getState('active'));
+        $scoring = $query->first();
+
+		if($scoring->total_evaluation <= 50)
+		{
+			// Carta no pasan
+			$texto_carta = sprintf($carta, '
+				<p class="lighter-text">En esta ocasión, el área de Innovación y Emprendimiento de iNNpulsa Colombia te informa que no has sido seleccionado(a) para participar en el segundo reto "Conversemos con expertos". Sin embargo, tienes en tus manos algunos consejos de acuerdo a las respuestas que nos diste en el primer reto "Conozcámonos", que esperamos sean de gran utilidad.</p>
+
+				<p class="lighter-text">Que puedes hacer ahora:</p>
+
+				<ul class="disc">
+					<li>Seguir los consejos que te entrega ALDEA <span class="text-sm">(Ver sección Diagnóstico)</span>.</li>
+					<li>Desarrollar los cursos virtuales de nuestros aliados y conocer la oferta pública de programas para el fomento empresarial <span class="text-sm">(Ver sección Oportunidades)</span>.</li>
+					<li>Profundizar en las finanzas de tu negocio <span class="text-sm">(Ver sección Análisis Financiero)</span>.</li>
+				</ul>
+				<br/>
+				<p class="lighter-text">Recuerda que puedes volver a presentarte seis (6) meses después de haber diligenciado el primer formulario. Gracias por mostrar interés en ser parte de ALDEA. ¡Recuerda que eres el motor de nuestra organización!</p>'
+			);
+
+			// No avanzan a segunda fase
+			$vcomencial = $answers->where('question_id', 1395)->first();
+			// Validacion comercial con ventas
+			if($answers->where('question_id', 1256)->first()->option_code_y == 1667 && $vcomencial instanceof RespuestaEncuesta && $vcomencial->option_code_y == 1851 )
+			{
+				$ventas = $answers->where('question_id', 1258)->first()->answer + $answers->where('question_id', 1259)->first()->answer + $answers->where('question_id', 1260)->first()->answer;
+				if($ventas <= 300000) {
+					$texto_respuesta = $recomendacion_a;
+				}else{
+					$texto_respuesta = $recomendacion_c;
+				}
+
+			// No validacion comercial con ventas
+			}else{
+				$ventas = $answers->where('question_id', 1258)->first()->answer + $answers->where('question_id', 1259)->first()->answer + $answers->where('question_id', 1260)->first()->answer;
+				if($ventas <= 300000) {
+					$texto_respuesta = $recomendacion_b;
+				}else{
+					$texto_respuesta = $recomendacion_c;
+				}
+			}
+		}else{
+			// Avanzan a segunda fase
+			$texto_respuesta = '';
+			$texto_carta = sprintf($carta, '');
+		}
+
+		$result->texto_carta = $texto_carta;
+		$result->texto_respuesta = $texto_respuesta;
+		return $result;
 	}
 
 	public static function getResultScoreAdminManagement(Collection $answers)
@@ -738,58 +901,58 @@ class Innpulsa
 		$date = "diciembre de 2015";
 
 		if($financial_reasons->evolucion_ventas2015 > 0){
-			$interpretation_financial_reasons->interpretacion_evluacion_ventas = "Para ".$date." existe un crecimiento en ventas del ".number_format($financial_reasons->evolucion_ventas2015,2,'.',',')."%";
+			$interpretation_financial_reasons->interpretacion_evluacion_ventas = "Para ".$date." existe un crecimiento en ventas del ".round(number_format($financial_reasons->evolucion_ventas2015,2,'.',','))."%";
 		}else{
-			$interpretation_financial_reasons->interpretacion_evluacion_ventas = "Para ".$date." existe una disminución de las ventas del ".number_format($financial_reasons->evolucion_ventas2015,2,'.',',')."%";
+			$interpretation_financial_reasons->interpretacion_evluacion_ventas = "Para ".$date." existe una disminución de las ventas del ".round(number_format($financial_reasons->evolucion_ventas2015,2,'.',','))."%";
 		}
 		$interpretation_financial_reasons->plan_interpretacion_evluacion_ventas = "OPERATIVO";
 
 		if($financial_reasons->evolucion_ebitda2015 > 0){
-			$interpretation_financial_reasons->interpretacion_evolucion_ebitda = "Para ".$date." existe un crecimiento en el ebitda de ".number_format($financial_reasons->evolucion_ebitda2015,2,'.',',')."%";
+			$interpretation_financial_reasons->interpretacion_evolucion_ebitda = "Para ".$date." existe un crecimiento en el ebitda de ".round(number_format($financial_reasons->evolucion_ebitda2015,2,'.',','))."%";
 		}else{
-			$interpretation_financial_reasons->interpretacion_evolucion_ebitda = "Para ".$date." existe una disminución del ebitda en ".number_format($financial_reasons->evolucion_ebitda2015,2,'.',',')."%";
+			$interpretation_financial_reasons->interpretacion_evolucion_ebitda = "Para ".$date." existe una disminución del ebitda en ".round(number_format($financial_reasons->evolucion_ebitda2015,2,'.',','))."%";
 		}
 		$interpretation_financial_reasons->plan_interpretacion_evolucion_ebitda = "OPERATIVO";
 
-		$interpretation_financial_reasons->interpretacion_roa = "Para ".$date." hubo una rentabilidad de ".number_format($financial_reasons->roa2015,2,'.',',')."% con respecto al activo total de la empresa.";
+		$interpretation_financial_reasons->interpretacion_roa = "Para ".$date." hubo una rentabilidad de ".round(number_format($financial_reasons->roa2015,2,'.',','))."% con respecto al activo total de la empresa.";
 		$interpretation_financial_reasons->plan_roa = "OPERATIVO";
 
-		$interpretation_financial_reasons->interpretacion_roe = "Para ".$date." hubo una rentabilidad de ".number_format($financial_reasons->roe2015,2,'.',',')."% del patrimonio de la empresa.";
+		$interpretation_financial_reasons->interpretacion_roe = "Para ".$date." hubo una rentabilidad de ".round(number_format($financial_reasons->roe2015,2,'.',','))."% del patrimonio de la empresa.";
 		$interpretation_financial_reasons->plan_roe = "OPERATIVO";
 
-		$interpretation_financial_reasons->interpretacion_grado_endeudamiento = "Para ".$date." el nivel de endeudamiento de la empresa es de ".number_format($financial_reasons->grado_endeudamiento2015,2,'.',',')."%";
+		$interpretation_financial_reasons->interpretacion_grado_endeudamiento = "Para ".$date." el nivel de endeudamiento de la empresa es de ".round(number_format($financial_reasons->grado_endeudamiento2015,2,'.',','))."%";
 		$interpretation_financial_reasons->plan_grado_endeudamiento = "OPERATIVO";
 
 		if($financial_reasons->obligaciones_financieras_ventas2015 > 0){
-			$interpretation_financial_reasons->interpretacion_obligaciones_financieras_ventas = "Para ".$date." las obligaciones financieras representa ".number_format($financial_reasons->obligaciones_financieras_ventas2015,2,'.',',')." veces las ventas";
+			$interpretation_financial_reasons->interpretacion_obligaciones_financieras_ventas = "Para ".$date." las obligaciones financieras representa ".round(number_format($financial_reasons->obligaciones_financieras_ventas2015,2,'.',','))." veces las ventas";
 		}else{
-			$interpretation_financial_reasons->interpretacion_obligaciones_financieras_ventas = "Para ".$date." las obligaciones financieras son menores en ".number_format($financial_reasons->obligaciones_financieras_ventas2015,2,'.',',')." veces las ventas";
+			$interpretation_financial_reasons->interpretacion_obligaciones_financieras_ventas = "Para ".$date." las obligaciones financieras son menores en ".round(number_format($financial_reasons->obligaciones_financieras_ventas2015,2,'.',','))." veces las ventas";
 		}
 		$interpretation_financial_reasons->plan_obligaciones_financieras_ventas = "OPERATIVO";
 
 		if($financial_reasons->obligaciones_financieras_ebitda2015 > 0){
-			$interpretation_financial_reasons->interpretacion_obligaciones_financieras_ventas = "Para ".$date." las obligaciones financieras representa ".number_format($financial_reasons->obligaciones_financieras_ebitda2015,2,'.',',')." veces el ebitda";
+			$interpretation_financial_reasons->interpretacion_obligaciones_financieras_ventas = "Para ".$date." las obligaciones financieras representa ".round(number_format($financial_reasons->obligaciones_financieras_ebitda2015,2,'.',','))." veces el ebitda";
 		}else{
-			$interpretation_financial_reasons->interpretacion_obligaciones_financieras_ebitda = "Para ".$date." las obligaciones financieras son menores en ".number_format($financial_reasons->obligaciones_financieras_ebitda2015,2,'.',',')." veces el ebitda";
+			$interpretation_financial_reasons->interpretacion_obligaciones_financieras_ebitda = "Para ".$date." las obligaciones financieras son menores en ".round(number_format($financial_reasons->obligaciones_financieras_ebitda2015,2,'.',','))." veces el ebitda";
 		}
 		$interpretation_financial_reasons->plan_obligaciones_financieras_ebitda = "OPERATIVO";
 
-		$interpretation_financial_reasons->interpretacion_ebitda_gf = "Para ".$date." el ebitda que atiende la deuda ".number_format($financial_reasons->ebitda_gastos_financieros2015,2,'.',',')." veces";
+		$interpretation_financial_reasons->interpretacion_ebitda_gf = "Para ".$date." el ebitda que atiende la deuda ".round(number_format($financial_reasons->ebitda_gastos_financieros2015,2,'.',','))." veces";
 		$interpretation_financial_reasons->plan_ebitda_gf = "OPERATIVO";
 
-		$interpretation_financial_reasons->interpretacion_ebitda_gf_dt = "Para ".$date." el ebitda da cobertura a la deuda de corto plazo más sus gastos financieros ".number_format($financial_reasons->ebitda_gastos_tdcp_gf2015,2,'.',',')." veces";
+		$interpretation_financial_reasons->interpretacion_ebitda_gf_dt = "Para ".$date." el ebitda da cobertura a la deuda de corto plazo más sus gastos financieros ".round(number_format($financial_reasons->ebitda_gastos_tdcp_gf2015,2,'.',','))." veces";
 		$interpretation_financial_reasons->plan_ebitda_gf_dt = "OPERATIVO";
 
-		$interpretation_financial_reasons->interpretacion_flujo_caja_libre = "Para ".$date." el flujo de caja para atender la deuda es de ".number_format($financial_reasons->flujo_caja_libre2015,2,'.',',')." veces";
+		$interpretation_financial_reasons->interpretacion_flujo_caja_libre = "Para ".$date." el flujo de caja para atender la deuda es de ".round(number_format($financial_reasons->flujo_caja_libre2015,2,'.',','))." veces";
 		$interpretation_financial_reasons->plan_flujo_caja_libre = "OPERATIVO";
 
-		$interpretation_financial_reasons->interpretacion_dias_plazo_cobro = "Para ".$date." el promedio de días de cobro de la cartera es de ".number_format($financial_reasons->dias_plazo_cobro2015,2,'.',',')." veces";
+		$interpretation_financial_reasons->interpretacion_dias_plazo_cobro = "Para ".$date." el promedio de días de cobro de la cartera es de ".round(number_format($financial_reasons->dias_plazo_cobro2015,2,'.',','))." días";
 		$interpretation_financial_reasons->plan_dias_plazo_cobro = "OPERATIVO";
 
-		$interpretation_financial_reasons->interpretacion_dias_inventario = "Para ".$date." los días de inventario acumulados son ".number_format($financial_reasons->dias_inventario2015,2,'.',',')." veces";
+		$interpretation_financial_reasons->interpretacion_dias_inventario = "Para ".$date." los días de inventario acumulados son ".round(number_format($financial_reasons->dias_inventario2015,2,'.',','))." días";
 		$interpretation_financial_reasons->plan_dias_inventario = "OPERATIVO";
 
-		$interpretation_financial_reasons->interpretacion_dias_plazo_pago = "Para ".$date." el pago promedio de proveedores en días es de ".number_format($financial_reasons->dias_plazo_pago2015,2,'.',',');
+		$interpretation_financial_reasons->interpretacion_dias_plazo_pago = "Para ".$date." el pago promedio de proveedores en días es de ".round(number_format($financial_reasons->dias_plazo_pago2015,2,'.',','));
 		$interpretation_financial_reasons->plan_dias_plazo_pago = "OPERATIVO";
 
 		if($financial_reasons->ciclo_operacional2015 < 0){
