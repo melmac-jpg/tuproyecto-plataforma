@@ -1021,14 +1021,12 @@
 			</div>
 
 			<div id="program-preview-opportunities" class="content">
-				<div class="inner-panel-program-review text-justify">
-					<div class="text-sm lighter-text">
-						El Ministerio de Comercio, Industria y Turismo e iNNpulsa Colombia no asumen ninguna responsabilidad sobre el contenido de terceros. Se reserva el derecho para suprimir o rechazar la distribución de cualquier contenido en el servicio que infrinjan estas condiciones. Las ideas, afirmaciones y opiniones expresadas en los contenidos y actividades del curso no reflejan las del Ministerio de Comercio, Industria y Turismo e iNNpulsa Colombia. La responsabilidad de las mismas es responsabilidad exclusiva de sus autores.
-					</div>
-				</div>
-
 				<h5 class="title-inner-program-review inst-color-secondary bold-header">Cursos recomendados</h5>
+				<div class="inner-panel-program-review">
+					Te invitamos a desarrollar los siguientes cursos para que fortalezcas tu negocio en las áreas identificadas en la sección de Diagnóstico.
+				</div>
 				<div class="content-data-program-review-list content-data-list">
+
 					<ul class="browse-list-program-review browse-list-piece">
 						<% _.each( report.data_general.oportunidades, function(item) { %>
 						<li>
@@ -1054,6 +1052,11 @@
 						</li>
 						<% }); %>
 					</ul>
+				</div>
+				<div class="inner-panel-program-review text-justify">
+					<div class="text-sm lighter-text">
+						El Ministerio de Comercio, Industria y Turismo e iNNpulsa Colombia no asumen ninguna responsabilidad sobre el contenido de terceros. Se reserva el derecho para suprimir o rechazar la distribución de cualquier contenido en el servicio que infrinjan estas condiciones. Las ideas, afirmaciones y opiniones expresadas en los contenidos y actividades del curso no reflejan las del Ministerio de Comercio, Industria y Turismo e iNNpulsa Colombia. La responsabilidad de las mismas es responsabilidad exclusiva de sus autores.
+					</div>
 				</div>
 			</div>
 		</div>
