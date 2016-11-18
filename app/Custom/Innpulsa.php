@@ -8,11 +8,13 @@ use TuProyecto;
 
 use Auth, Log, DB, URL, SendEmail, Lang;
 
-use App\Usuario, App\Encuesta, App\SectorInteres;
+use App\Usuario, App\Encuesta, App\SectorInteres, App\RespuestaEncuesta, App\Estado, App\RegistroFaseUsuario;
 
 class Innpulsa
 {
 	public static $challenge = 49;
+
+	public static $program_challenge = 113;
 
 	/**
 	 * Custom actions send mail challenge.
@@ -163,25 +165,14 @@ class Innpulsa
 	 * Custom data report.
 	 *
 	 */
-	public static function aldeaReport(Collection $answers)
+	public static function aldeaReport(Collection $answers, Usuario $user)
 	{
 		$report = new \stdClass();
 		// Empresa
 		$report->sector_interes = SectorInteres::getSectorByActivity($answers->where('question_id', 1234)->first()->answer)->nombre_sector_economico;
 
-		$report->ventas_curso = $answers->where('question_id', 1236)->first()->answer;
-		$report->ventas_ext_curso = $answers->where('question_id', 1240)->first()->answer;
-		$report->ventas_ext_2015 = $answers->where('question_id', 1241)->first()->answer;
-		$report->ventas_ext_2014 = $answers->where('question_id', 1242)->first()->answer;
-		$report->ventas_ext_2103 = $answers->where('question_id', 1243)->first()->answer;
-
-		// Bien o Servicio
-		$report->descripcion_servicio = $answers->where('question_id', 1255)->first()->answer;
-		$report->ventas_servicio_curso = $answers->where('question_id', 1260)->first()->answer;
-		$report->ventas_servicio_2015 = $answers->where('question_id', 1259)->first()->answer;
-		$report->ventas_servicio_2014 = $answers->where('question_id', 1258)->first()->answer;
-
 		// Diagnostico
+		$report->data_general = self::getResultGeneral($answers, $user);
 		$report->data_admin_management = self::getResultScoreAdminManagement($answers);
 		$report->data_human_management = self::getResultScoreHumanManagement($answers);
 		$report->data_financial_management = self::getResultScoreFinancialManagement($answers);
@@ -190,14 +181,238 @@ class Innpulsa
 
 		// Financiero
 		$report->cash_flow = self::getCashFlow($answers);
-		$report->ebita_2014 = $answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1934)->first()->answer;
-		$report->ebita_2015 = $answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1934)->first()->answer;
+		@$report->ebita_2014 = $answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1934)->first()->answer;
+		@$report->ebita_2015 = $answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1934)->first()->answer;
 
 		$report->interpretation_cash_flow = self::getInterpretationCashFlow($answers, $report->cash_flow);
 		$report->financial_reasons = self::getFinancialReasons($answers, $report->cash_flow);
 		$report->interpretation_financial_reasons = self::getInterpretationFinancialReasons($answers, $report->financial_reasons);
 
 		return $report;
+	}
+
+	public static function getResultGeneral(Collection $answers, Usuario $user)
+	{
+		$result = new \stdClass();
+		$texto_respuesta = '';
+		$texto_carta = '';
+
+		// Nombre usuario
+		$query = Usuario::query();
+		$query->select(DB::raw("initcap(owner.nombre_usuario) as nombre_usuario"), 'owner.correo_electronico as correo_electronico');
+		$query->join('core.entidad', 'usuario.codigo_usuario', '=', 'entidad.codigo_usuario');
+		$query->join('seguridad.usuario as owner', 'entidad.seg_codigo_usuario', '=', 'owner.codigo_usuario');
+		$query->where('usuario.codigo_usuario', $user->codigo_usuario);
+		$founder = $query->first();
+
+		// Proxima aplicacion
+		$query = RegistroFaseUsuario::query();
+		$query->join('core.fase', 'registro_fase_usuario.codigo_fase', '=', 'fase.codigo_fase');
+		$query->join('core.convocatoria','fase.codigo_convocatoria', '=', 'convocatoria.codigo_convocatoria');
+		$query->join('seguridad.usuario','registro_fase_usuario.codigo_usuario', '=', 'usuario.codigo_usuario');
+	  	$query->where('registro_fase_usuario.codigo_estado', Estado::getState('active'));
+        $query->where('usuario.codigo_usuario', $user->codigo_usuario);
+        $query->where('convocatoria.codigo_convocatoria', self::$program_challenge);
+        $registered = $query->first();
+        $proximo_registro = date('Y-m-d', strtotime('+6 month', strtotime($registered->fecha_registro_fase_usuario)));
+
+		$carta = '
+			<div class="inner-section-program-review text-justify">
+				<div class="text-md lighter-text">
+					<label class="label title text-md lighter-text">Estimado(a), <strong>%s</strong></label>
+
+					<p class="lighter-text">Recibe un afectuoso saludo de <strong>iNNpulsa Colombia</strong>, la agencia del Gobierno Nacional que trabaja para forjar las empresas del futuro, empresas preparadas para asumir el reto de crecer colaborando y conectándose.</p>
+					%s
+				</div>
+				<br />
+				<ul class="list-detail-program-review no-bullet">
+					<li>
+						<div class="heavy-text dark-text text-md">ALDEA de iNNpulsa Colombia</div>
+					</li>
+				</ul>
+			</div>
+			%s';
+
+		$recomendacion_a = "
+			<p>Aunque nos dijiste que tu producto tiene validación comercial, no nos reportaste la información de ventas de tu negocio, por lo que no fue posible encontrar soporte a esa validación comercial.</p>
+			<p>Te invitamos a seguir avanzando con tu iniciativa, es importante materializar la idea y no esperar a tener la versión final del producto (bien o servicio) para probarlo con posibles clientes, ellos pueden ser una fuente de mejora y representan el punto de partida de tu negocio.</p>
+			<p>Cuando hayas validado comercialmente tu producto, puedes volver a presentarte.</p>";
+
+		$recomendacion_b = "
+			<p>Todavía estás en etapa de idea y no has validado comercialmente tu producto, por eso te invitamos a seguir avanzando con tu iniciativa, es importante materializar la idea y no esperar a tener la versión final del producto (bien o servicio) para probarlo con posibles clientes, ellos pueden ser una fuente de mejora y representan el punto de partida de tu negocio.</p>
+			<p>Cuando tengas un producto (bien o servicio) desarrollado, con un diferencial para el mercado y lo hayas validado comercialmente, puedes volver a presentarte.</p>";
+
+		$recomendacion_c = "
+			<p>Te recomendamos fortalecer  el valor agregado que tu producto o servicio aporta a los clientes, para que puedas identificar cómo tu  producto resuelve la necesidad de tu cliente, qué beneficios debe esperar el cliente de tu producto y por qué te debe elegir a ti y no a tu competencia.</p>
+			<p>Te invitamos a seguir adelante y a  incluir mejoras que le aporten un mayor valor a tu oferta y te diferencien de la competencia, y a su vez, te permitan tener una mejor percepción de tus clientes.</p>";
+
+		$query = RespuestaEncuesta::query();
+        $query->select(
+            DB::raw('
+                SUM(
+                    puntaje_opcion_encuesta +
+                    (CASE WHEN (pregunta_encuesta.codigo_pregunta_encuesta = 1395 and respuesta_encuesta.codigo_opcion_encuesta = 1851)
+                        THEN ( CASE
+                            WHEN (
+                                (SELECT COALESCE(r1260.texto_respuesta_encuesta::double precision, 0)
+                                FROM core.respuesta_encuesta as r1260
+                                WHERE r1260.codigo_usuario = respuesta_encuesta.codigo_usuario and r1260.codigo_pregunta_encuesta = 1260) >= 300000
+                            )
+                            THEN 7.5 ELSE -7.5
+                        END)
+                    ELSE 0 END) +
+                    (CASE WHEN (pregunta_encuesta.codigo_pregunta_encuesta = 1256 and respuesta_encuesta.codigo_opcion_encuesta = 1668)
+                        THEN ( CASE
+                            WHEN (
+                                (
+                                    SELECT SUM(COALESCE(resp.texto_respuesta_encuesta::double precision, 0)) FROM core.respuesta_encuesta as resp
+                                    WHERE resp.codigo_usuario = respuesta_encuesta.codigo_usuario
+                                    and resp.codigo_pregunta_encuesta in (1258, 1259, 1260)
+                                ) < 300000
+                            )
+                            THEN -100 ELSE 0
+                        END)
+                        ELSE 0 END) +
+                    (CASE WHEN (pregunta_encuesta.codigo_pregunta_encuesta = 1395 and respuesta_encuesta.codigo_opcion_encuesta = 1851)
+                        THEN ( CASE
+                            WHEN (
+                                (
+                                    SELECT SUM(COALESCE(resp.texto_respuesta_encuesta::double precision, 0))
+                                    FROM core.respuesta_encuesta as resp WHERE resp.codigo_usuario = respuesta_encuesta.codigo_usuario
+                                    and resp.codigo_pregunta_encuesta in (1258, 1259, 1260)
+                                ) < 300000
+                            ) THEN -100 ELSE 0 END)
+                        ELSE 0 END
+                    )
+                ) AS total_evaluation
+            ')
+        );
+        $query->join('core.pregunta_encuesta', 'respuesta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
+        $query->leftjoin('core.opcion_encuesta','respuesta_encuesta.codigo_opcion_encuesta','=','opcion_encuesta.codigo_opcion_encuesta');
+
+        $query->where('pregunta_encuesta.codigo_encuesta', self::$challenge);
+        $query->where('respuesta_encuesta.codigo_usuario', $user->codigo_usuario);
+        $query->whereIn('pregunta_encuesta.codigo_pregunta_encuesta', [1245, 1246, 1247, 1248, 1249, 1250, 1251, 1252, 1253, 1254, 1256, 1395]);
+        $query->where('respuesta_encuesta.codigo_estado', Estado::getState('active'));
+        $scoring = $query->first();
+
+		if($scoring->total_evaluation <= 50)
+		{
+			// Carta no pasan
+			$texto_carta = sprintf($carta, $founder->nombre_usuario, '
+				<p class="lighter-text">En esta ocasión, el área de Innovación y Emprendimiento de iNNpulsa Colombia te informa que no has sido seleccionado(a) para participar en el segundo reto "Conversemos con expertos". Sin embargo, tienes en tus manos algunos consejos de acuerdo a las respuestas que nos diste en el primer reto "Conozcámonos", que esperamos sean de gran utilidad.</p>
+
+				<p class="lighter-text">Que puedes hacer ahora:</p>
+
+				<ul class="disc">
+					<li>Seguir los consejos que te entrega ALDEA <span class="text-sm">(Ver sección Diagnóstico)</span>.</li>
+					<li>Desarrollar los cursos virtuales de nuestros aliados y conocer la oferta pública de programas para el fomento empresarial <span class="text-sm">(Ver sección Oportunidades)</span>.</li>
+					<li>Profundizar en las finanzas de tu negocio <span class="text-sm">(Ver sección Análisis Financiero)</span>.</li>
+				</ul>
+				<br/>
+				<p class="lighter-text">Recuerda que puedes volver a presentarte seis (6) meses después de haber diligenciado el primer formulario. Gracias por mostrar interés en ser parte de ALDEA. ¡Recuerda que eres el motor de nuestra organización!</p>',
+
+				'<hr class="no-margin">
+				<div class="inner-section-program-review">
+					<ul class="no-bullet text-md lighter-text">
+						<li class="heavy-text dark-text">
+							&lowast; Solo podrás volver a aplicar a esta convocatoria desde el <span class="text-md lighter-text">'.$proximo_registro.'</span>.
+						</li>
+						<li>
+							&lowast; Para volver a aplicar a esta convocatoria <a href="'.route('convocatoria.convocatoria', ['convocatoria' => 'reto1-aldea-innpulsa']).'" target="_blank" title="Invitación para empresarios y emprendedores">haz clic aquí</a>.
+						</li>
+					</ul>
+				</div>'
+			);
+
+
+			// Validacion comercial
+			if($answers->where('question_id', 1256)->first()->option_code_y == 1667)
+			{
+				// Validacion con ventas
+				$vcomencial = $answers->where('question_id', 1395)->first();
+				if($vcomencial instanceof RespuestaEncuesta && $vcomencial->option_code_y == 1851)
+				{
+					$ventas = $answers->where('question_id', 1258)->first()->answer + $answers->where('question_id', 1259)->first()->answer + $answers->where('question_id', 1260)->first()->answer;
+					if($ventas <= 300000) {
+						$texto_respuesta = $recomendacion_a;
+					}else{
+						$texto_respuesta = $recomendacion_c;
+					}
+				}else{
+					$texto_respuesta = $recomendacion_c;
+				}
+			}else{
+				$ventas = $answers->where('question_id', 1258)->first()->answer + $answers->where('question_id', 1259)->first()->answer + $answers->where('question_id', 1260)->first()->answer;
+				if($ventas <= 300000) {
+					$texto_respuesta = $recomendacion_b;
+				}else{
+					$texto_respuesta = $recomendacion_c;
+				}
+			}
+		}else{
+			// Avanzan a segunda fase
+			$texto_respuesta = '';
+			$texto_carta = sprintf($carta, $founder->nombre_usuario, '', '');
+		}
+
+		$result->texto_carta = $texto_carta;
+		$result->texto_respuesta = $texto_respuesta;
+		$result->oportunidades = self::getOportunidades($answers, $scoring);
+		return $result;
+	}
+
+	public static function getOportunidades(Collection $answers, $scoring)
+	{
+		$oportunidades = $cursos = [];
+
+		$cursos['derechos_de_autor_y_emprendimiento_digital'] = ['url' => 'https://apps.co/cursos/propiedad-intelectual-derecho-de-autor-y-emprendim/', 'titulo' => 'Derechos de autor y emprendimiento digital', 'descripcion' => '', 'imagen' => 'https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/courses/cursos-no-imagen.png'];
+
+		$cursos['pacto_de_socios'] = ['url' => 'https://apps.co/cursos/el-pacto-de-socios/', 'titulo' => 'Pacto de socios', 'descripcion' => '', 'imagen' => 'https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/courses/cursos-no-imagen.png'];
+
+		$cursos['introduccion_a_la_inversion_angel'] = ['url' => 'http://aldeainnpulsa.com/aprende/cursos/emprendimiento/introduccion-a-la-inversion-angel', 'titulo' => 'Introducción a la inversión Ángel', 'descripcion' => '', 'imagen' => 'https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/2016/05/rnai-vehiculos-Inversion-angel.png'];
+
+		$cursos['negociacion_con_inversionistas'] = ['url' => 'http://aldeainnpulsa.com/aprende/cursos/emprendimiento/negociacion-inversionistas', 'titulo' => 'Negociación con inversionistas', 'descripcion' => 'Fortalecer competencias en cuento a la negociación con inversionistas, mejora las habilidades para un proceso de negociación exitoso.', 'imagen' => 'http://static.tuproyecto.com/images/courses/negociacion-inversionistas.jpg'];
+
+		$cursos['planeacion_financiera_para_emprendedores'] = ['url' => 'http://aldeainnpulsa.com/aprende/cursos/emprendimiento/planeacion-financiera-emprendedores', 'titulo' => 'Planeación financiera para emprendedores', 'descripcion' => 'Fortalecer competencias en cuanto a la planeación financiera.', 'imagen' => 'http://static.tuproyecto.com/images/courses/planeacion-financiera.jpg'];
+
+		$cursos['persuasion_para_ser_mas_efectivo_en_tu_negocio'] = ['url' => 'http://aldeainnpulsa.com/aprende/cursos/emprendimiento/persuasion', 'titulo' => 'Persuasión para ser mas efectivo en tu negocio', 'descripcion' => 'Persuasión para ser mas efectivo en tu negocio al interactuar con clientes, inversionistas y colaboradores.', 'imagen' => 'http://static.tuproyecto.com/images/courses/persuasion.jpg'];
+
+		$cursos['marca_personal'] = ['url' => 'http://aldeainnpulsa.com/aprende/cursos/emprendimiento/marca-personal', 'titulo' => 'Marca personal', 'descripcion' => 'Fortalecer competencia respecto al uso de la marca para fortalecer las acciones de la empresa.', 'imagen' => 'http://static.tuproyecto.com/images/courses/marca-personal.jpg'];
+
+		$cursos['investigacion_de_mercados_para_emprendedores'] = ['url' => 'http://aldeainnpulsa.com/aprende/cursos/emprendimiento/investigacion-mercados-emprendedores', 'titulo' => 'Investigación de mercados para emprendedores', 'descripcion' => 'La investigación de mercados nos da la fuente principal de la información, para analizar la pertinencia y validez de los supuestos planteados en tu modelo de negocios.', 'imagen' => 'http://static.tuproyecto.com/images/courses/investigacion-mercado-emprende.jpg'];
+
+		$cursos['accion_comercial_y_la_venta_moderna'] = ['url' => 'http://aldeainnpulsa.com/aprende/cursos/emprendimiento/accion-comercia-venta-moderna', 'titulo' => 'Acción comercial y la venta moderna', 'descripcion' => '', 'imagen' => 'http://static.tuproyecto.com/images/courses/e-comerce.jpg'];
+
+		$cursos['how_to_build_a_startup'] = ['url' => 'https://classroom.udacity.com/courses/ep245/lessons/48743167/concepts/487500570923', 'titulo' => 'How to build a startup',  'descripcion' => '', 'imagen' => 'https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/courses/cursos-no-imagen.png'];
+
+		$cursos['app_marketing'] = ['url' => 'https://classroom.udacity.com/courses/ud719', 'titulo' => 'App Marketing', 'descripcion' => '', 'imagen' => 'https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/courses/cursos-no-imagen.png'];
+
+		$cursos['monetize_your_android_app_with_ads'] = ['url' => 'https://classroom.udacity.com/courses/ud876-3/lessons/3987338872/concepts/58279000180923', 'titulo' => 'Monetize your android App with ads', 'descripcion' => '', 'imagen' => 'https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/courses/cursos-no-imagen.png'];
+
+		$cursos['get_your_startup_started'] = ['url' => 'https://classroom.udacity.com/courses/ud806/lessons/7585925729/concepts/77601697060923', 'titulo' => 'Get your startup started', 'descripcion' => '', 'imagen' => 'https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/courses/cursos-no-imagen.png'];
+
+		$cursos['generacion_de_idea_de_negocio'] = ['url' => 'http://www.unimooc.com/course/generacion-de-ideas-de-negocio/', 'titulo' => 'Generación de idea de negocio', 'descripcion' => '', 'imagen' => 'https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/courses/cursos-no-imagen.png'];
+
+		$cursos['coaching_para_emprendedores'] = ['url' => 'http://www.cursopedia.com/Ficha-Curso-de-coaching-para-emprendedores', 'titulo' => 'Coaching para emprendedores', 'descripcion' => '', 'imagen' => 'https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/courses/cursos-no-imagen.png'];
+
+		$oportunidades[] = $cursos['derechos_de_autor_y_emprendimiento_digital'];
+		$oportunidades[] = $cursos['pacto_de_socios'];
+		$oportunidades[] = $cursos['introduccion_a_la_inversion_angel'];
+		$oportunidades[] = $cursos['negociacion_con_inversionistas'];
+		$oportunidades[] = $cursos['planeacion_financiera_para_emprendedores'];
+		$oportunidades[] = $cursos['persuasion_para_ser_mas_efectivo_en_tu_negocio'];
+		$oportunidades[] = $cursos['marca_personal'];
+		$oportunidades[] = $cursos['investigacion_de_mercados_para_emprendedores'];
+		$oportunidades[] = $cursos['accion_comercial_y_la_venta_moderna'];
+		$oportunidades[] = $cursos['how_to_build_a_startup'];
+		$oportunidades[] = $cursos['app_marketing'];
+		$oportunidades[] = $cursos['monetize_your_android_app_with_ads'];
+		$oportunidades[] = $cursos['get_your_startup_started'];
+		$oportunidades[] = $cursos['generacion_de_idea_de_negocio'];
+		$oportunidades[] = $cursos['coaching_para_emprendedores'];
+
+		return $oportunidades;
 	}
 
 	public static function getResultScoreAdminManagement(Collection $answers)
@@ -238,7 +453,7 @@ class Innpulsa
 	public static function getResultScoreFinancialManagement(Collection $answers)
 	{
 		$result = new \stdClass();
-		$score_financial_management = $answers->where('question_id', 1269)->first()->score_option+$answers->where('question_id', 1270)->first()->score_option+$answers->where('question_id', 1271)->first()->score_option+$answers->where('question_id', 1272)->first()->score_option;
+		@$score_financial_management = $answers->where('question_id', 1269)->first()->score_option + $answers->where('question_id', 1270)->first()->score_option + $answers->where('question_id', 1271)->first()->score_option+$answers->where('question_id', 1272)->first()->score_option;
 		$texto_respuesta = "";
 		if($score_financial_management<8){
 			$texto_respuesta = "<p>Es primordial que siempre la compañía maneje cuentas separadas de las cuentas personales de sus dueños, pues esto le permite conocer,  analizar y tomar los correctivos necesarios para tener una buena salud financiera de la empresa.</p><p>Es importante implementar un mecanismo financiero en su empresa que le permita identificar de manera clara cuáles son sus ingresos, costos  y gastos,  para establecer si su negocio es rentable o no, es decir, saber si está perdiendo o ganando dinero.</p><p>Es recomendable construir estados financieros como balance, estado de resultados y flujo de caja, los cuales le permitirán organizar la información financiera de su empresa de manera periódica para tomar decisiones estratégicas e inteligentes que lo lleven al crecimiento económico de su empresa.</p>";
@@ -255,7 +470,7 @@ class Innpulsa
 	public static function getResultScoreCommercialManagement(Collection $answers)
 	{
 		$result = new \stdClass();
-		$score_comercial_management = $answers->where('question_id', 1273)->first()->score_option+$answers->where('question_id', 1274)->first()->score_option+$answers->where('question_id', 1275)->first()->score_option+$answers->where('question_id', 1276)->first()->score_option;
+		$score_comercial_management = $answers->where('question_id', 1273)->first()->score_option + $answers->where('question_id', 1274)->first()->score_option + $answers->where('question_id', 1275)->first()->score_option + $answers->where('question_id', 1276)->first()->score_option;
 		$texto_respuesta = "";
 		if($score_comercial_management<8){
 			$texto_respuesta = "<p>Su empresa debe concentrar esfuerzos en definir e identificar con claridad a su cliente, sus necesidades, sus gustos y sus patrones de comportamiento, de manera que pueda garantizar que su oferta de productos y/o servicios es adecuada para su cliente objetivo. Una vez usted conoce a su cliente, es importante diseñar estrategias adecuadas para encontrar los canales para poder llegar a él y de ésta manera aumentar la probabilidad de incrementar  sus ventas.</p><p>Es importante  estar en constante contacto con su cliente validando que sus productos y/o servicios sean adecuados para él, pues es por éste que su compañía se mantiene en el mercado.</p>";
@@ -290,38 +505,38 @@ class Innpulsa
 	{
 		$cash_flow = new \stdClass();
 
-		$disminucion_cartera2014 = $answers->where('question_id', 1390)->where('option_code_x', 1824)->where('option_code_y', 1813)->first()->answer - $answers->where('question_id', 1390)->where('option_code_x', 1825)->where('option_code_y', 1813)->first()->answer;
-		$disminucion_cartera2015 = $answers->where('question_id', 1390)->where('option_code_x', 1825)->where('option_code_y', 1813)->first()->answer - $answers->where('question_id', 1390)->where('option_code_x', 1826)->where('option_code_y', 1813)->first()->answer;
+		@$disminucion_cartera2014 = $answers->where('question_id', 1390)->where('option_code_x', 1824)->where('option_code_y', 1813)->first()->answer - $answers->where('question_id', 1390)->where('option_code_x', 1825)->where('option_code_y', 1813)->first()->answer;
+		@$disminucion_cartera2015 = $answers->where('question_id', 1390)->where('option_code_x', 1825)->where('option_code_y', 1813)->first()->answer - $answers->where('question_id', 1390)->where('option_code_x', 1826)->where('option_code_y', 1813)->first()->answer;
 
-		$disminucion_inventarios2014 = $answers->where('question_id', 1390)->where('option_code_x', 1824)->where('option_code_y', 1814)->first()->answer - $answers->where('question_id', 1390)->where('option_code_x', 1825)->where('option_code_y', 1814)->first()->answer;
-		$disminucion_inventarios2015 = $answers->where('question_id', 1390)->where('option_code_x', 1825)->where('option_code_y', 1814)->first()->answer - $answers->where('question_id', 1390)->where('option_code_x', 1826)->where('option_code_y', 1814)->first()->answer;
+		@$disminucion_inventarios2014 = $answers->where('question_id', 1390)->where('option_code_x', 1824)->where('option_code_y', 1814)->first()->answer - $answers->where('question_id', 1390)->where('option_code_x', 1825)->where('option_code_y', 1814)->first()->answer;
+		@$disminucion_inventarios2015 = $answers->where('question_id', 1390)->where('option_code_x', 1825)->where('option_code_y', 1814)->first()->answer - $answers->where('question_id', 1390)->where('option_code_x', 1826)->where('option_code_y', 1814)->first()->answer;
 
-		$disminucion_otros_activos_corrientes2014 = $answers->where('question_id', 1390)->where('option_code_x', 1824)->where('option_code_y', 1815)->first()->answer - $answers->where('question_id', 1390)->where('option_code_x', 1825)->where('option_code_y', 1815)->first()->answer;
-		$disminucion_otros_activos_corrientes2015 = $answers->where('question_id', 1390)->where('option_code_x', 1825)->where('option_code_y', 1815)->first()->answer - $answers->where('question_id', 1390)->where('option_code_x', 1826)->where('option_code_y', 1815)->first()->answer;
+		@$disminucion_otros_activos_corrientes2014 = $answers->where('question_id', 1390)->where('option_code_x', 1824)->where('option_code_y', 1815)->first()->answer - $answers->where('question_id', 1390)->where('option_code_x', 1825)->where('option_code_y', 1815)->first()->answer;
+		@$disminucion_otros_activos_corrientes2015 = $answers->where('question_id', 1390)->where('option_code_x', 1825)->where('option_code_y', 1815)->first()->answer - $answers->where('question_id', 1390)->where('option_code_x', 1826)->where('option_code_y', 1815)->first()->answer;
 
-		$disminucion_proveedores2014 = $answers->where('question_id', 1391)->where('option_code_x', 1833)->where('option_code_y', 1828)->first()->answer - $answers->where('question_id', 1391)->where('option_code_x', 1834)->where('option_code_y', 1828)->first()->answer;
-		$disminucion_proveedores2015 = $answers->where('question_id', 1391)->where('option_code_x', 1834)->where('option_code_y', 1828)->first()->answer - $answers->where('question_id', 1391)->where('option_code_x', 1835)->where('option_code_y', 1828)->first()->answer;
+		@$disminucion_proveedores2014 = $answers->where('question_id', 1391)->where('option_code_x', 1833)->where('option_code_y', 1828)->first()->answer - $answers->where('question_id', 1391)->where('option_code_x', 1834)->where('option_code_y', 1828)->first()->answer;
+		@$disminucion_proveedores2015 = $answers->where('question_id', 1391)->where('option_code_x', 1834)->where('option_code_y', 1828)->first()->answer - $answers->where('question_id', 1391)->where('option_code_x', 1835)->where('option_code_y', 1828)->first()->answer;
 
-		$disminucion_otros_pasivos_corrientes2014 = $answers->where('question_id', 1391)->where('option_code_x', 1833)->where('option_code_y', 1830)->first()->answer - $answers->where('question_id', 1391)->where('option_code_x', 1834)->where('option_code_y', 1830)->first()->answer;
-		$disminucion_otros_pasivos_corrientes2015 = $answers->where('question_id', 1391)->where('option_code_x', 1834)->where('option_code_y', 1830)->first()->answer - $answers->where('question_id', 1391)->where('option_code_x', 1835)->where('option_code_y', 1830)->first()->answer;
+		@$disminucion_otros_pasivos_corrientes2014 = $answers->where('question_id', 1391)->where('option_code_x', 1833)->where('option_code_y', 1830)->first()->answer - $answers->where('question_id', 1391)->where('option_code_x', 1834)->where('option_code_y', 1830)->first()->answer;
+		@$disminucion_otros_pasivos_corrientes2015 = $answers->where('question_id', 1391)->where('option_code_x', 1834)->where('option_code_y', 1830)->first()->answer - $answers->where('question_id', 1391)->where('option_code_x', 1835)->where('option_code_y', 1830)->first()->answer;
 
 		$inversion_capital_trabajo2014 = $disminucion_cartera2014 + $disminucion_inventarios2014 + $disminucion_otros_activos_corrientes2014 + $disminucion_proveedores2014 + $disminucion_otros_pasivos_corrientes2014;
 		$inversion_capital_trabajo2015 = $disminucion_cartera2015 + $disminucion_inventarios2015 + $disminucion_otros_activos_corrientes2015 + $disminucion_proveedores2015 + $disminucion_otros_pasivos_corrientes2015;
 
-		$impuestos2014 = $answers->where('question_id', 1391)->where('option_code_x', 1834)->where('option_code_y', 1829)->first()->answer - $answers->where('question_id', 1391)->where('option_code_x', 1833)->where('option_code_y', 1829)->first()->answer - $answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1855)->first()->answer;
-		$impuestos2015 = $answers->where('question_id', 1391)->where('option_code_x', 1835)->where('option_code_y', 1829)->first()->answer - $answers->where('question_id', 1391)->where('option_code_x', 1834)->where('option_code_y', 1829)->first()->answer - $answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1855)->first()->answer;
+		@$impuestos2014 = $answers->where('question_id', 1391)->where('option_code_x', 1834)->where('option_code_y', 1829)->first()->answer - $answers->where('question_id', 1391)->where('option_code_x', 1833)->where('option_code_y', 1829)->first()->answer - $answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1855)->first()->answer;
+		@$impuestos2015 = $answers->where('question_id', 1391)->where('option_code_x', 1835)->where('option_code_y', 1829)->first()->answer - $answers->where('question_id', 1391)->where('option_code_x', 1834)->where('option_code_y', 1829)->first()->answer - $answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1855)->first()->answer;
 
-		$efectivo_neto_operacional2014 = $answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1934)->first()->answer + $inversion_capital_trabajo2014 + $impuestos2014;
-		$efectivo_neto_operacional2015 = $answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1934)->first()->answer + $inversion_capital_trabajo2015 + $impuestos2015;
+		@$efectivo_neto_operacional2014 = $answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1934)->first()->answer + $inversion_capital_trabajo2014 + $impuestos2014;
+		@$efectivo_neto_operacional2015 = $answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1934)->first()->answer + $inversion_capital_trabajo2015 + $impuestos2015;
 
-		$ventas_activos_fijos_2014 = $answers->where('question_id', 1390)->where('option_code_x', 1824)->where('option_code_y', 1820)->first()->answer - $answers->where('question_id', 1390)->where('option_code_x', 1825)->where('option_code_y', 1820)->first()->answer;
-		$ventas_activos_fijos_2015 = $answers->where('question_id', 1390)->where('option_code_x', 1825)->where('option_code_y', 1820)->first()->answer - $answers->where('question_id', 1390)->where('option_code_x', 1826)->where('option_code_y', 1820)->first()->answer;
+		@$ventas_activos_fijos_2014 = $answers->where('question_id', 1390)->where('option_code_x', 1824)->where('option_code_y', 1820)->first()->answer - $answers->where('question_id', 1390)->where('option_code_x', 1825)->where('option_code_y', 1820)->first()->answer;
+		@$ventas_activos_fijos_2015 = $answers->where('question_id', 1390)->where('option_code_x', 1825)->where('option_code_y', 1820)->first()->answer - $answers->where('question_id', 1390)->where('option_code_x', 1826)->where('option_code_y', 1820)->first()->answer;
 
-		$disminuciones_inversiones_permanentes2014 = $answers->where('question_id', 1390)->where('option_code_x', 1824)->where('option_code_y', 1819)->first()->answer - $answers->where('question_id', 1390)->where('option_code_x', 1825)->where('option_code_y', 1819)->first()->answer;
-		$disminuciones_inversiones_permanentes2015 = $answers->where('question_id', 1390)->where('option_code_x', 1825)->where('option_code_y', 1819)->first()->answer - $answers->where('question_id', 1390)->where('option_code_x', 1826)->where('option_code_y', 1819)->first()->answer;
+		@$disminuciones_inversiones_permanentes2014 = $answers->where('question_id', 1390)->where('option_code_x', 1824)->where('option_code_y', 1819)->first()->answer - $answers->where('question_id', 1390)->where('option_code_x', 1825)->where('option_code_y', 1819)->first()->answer;
+		@$disminuciones_inversiones_permanentes2015 = $answers->where('question_id', 1390)->where('option_code_x', 1825)->where('option_code_y', 1819)->first()->answer - $answers->where('question_id', 1390)->where('option_code_x', 1826)->where('option_code_y', 1819)->first()->answer;
 
-		$disminuciones_activos_diferidos2014 = $answers->where('question_id', 1390)->where('option_code_x', 1824)->where('option_code_y', 1817)->first()->answer - $answers->where('question_id', 1390)->where('option_code_x', 1825)->where('option_code_y', 1817)->first()->answer;
-		$disminuciones_activos_diferidos2015 = $answers->where('question_id', 1390)->where('option_code_x', 1825)->where('option_code_y', 1817)->first()->answer - $answers->where('question_id', 1390)->where('option_code_x', 1826)->where('option_code_y', 1817)->first()->answer;
+		@$disminuciones_activos_diferidos2014 = $answers->where('question_id', 1390)->where('option_code_x', 1824)->where('option_code_y', 1817)->first()->answer - $answers->where('question_id', 1390)->where('option_code_x', 1825)->where('option_code_y', 1817)->first()->answer;
+		@$disminuciones_activos_diferidos2015 = $answers->where('question_id', 1390)->where('option_code_x', 1825)->where('option_code_y', 1817)->first()->answer - $answers->where('question_id', 1390)->where('option_code_x', 1826)->where('option_code_y', 1817)->first()->answer;
 
 		$efectivo_neto_actividdes_inversion2014 = $ventas_activos_fijos_2014+$disminuciones_inversiones_permanentes2014+$disminuciones_activos_diferidos2014;
 		$efectivo_neto_actividdes_inversion2015 = $ventas_activos_fijos_2015+$disminuciones_inversiones_permanentes2015+$disminuciones_activos_diferidos2015;
@@ -329,14 +544,14 @@ class Innpulsa
 		$flujo_caja_libre2014 = $efectivo_neto_operacional2014 + $efectivo_neto_actividdes_inversion2014;
 		$flujo_caja_libre2015 = $efectivo_neto_operacional2015 + $efectivo_neto_actividdes_inversion2015;
 
-		$gastos_financieros2014 = $answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1849)->first()->answer * -1;
-		$gastos_financieros2015 = $answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1849)->first()->answer * -1;
+		@$gastos_financieros2014 = $answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1849)->first()->answer * -1;
+		@$gastos_financieros2015 = $answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1849)->first()->answer * -1;
 
-		$amortizacion_bancos_bonos_cp2014 = $answers->where('question_id', 1391)->where('option_code_x', 1834)->where('option_code_y', 1827)->first()->answer - $answers->where('question_id', 1391)->where('option_code_x', 1833)->where('option_code_y', 1827)->first()->answer;
-		$amortizacion_bancos_bonos_cp2015 = $answers->where('question_id', 1391)->where('option_code_x', 1835)->where('option_code_y', 1827)->first()->answer - $answers->where('question_id', 1391)->where('option_code_x', 1834)->where('option_code_y', 1827)->first()->answer;
+		@$amortizacion_bancos_bonos_cp2014 = $answers->where('question_id', 1391)->where('option_code_x', 1834)->where('option_code_y', 1827)->first()->answer - $answers->where('question_id', 1391)->where('option_code_x', 1833)->where('option_code_y', 1827)->first()->answer;
+		@$amortizacion_bancos_bonos_cp2015 = $answers->where('question_id', 1391)->where('option_code_x', 1835)->where('option_code_y', 1827)->first()->answer - $answers->where('question_id', 1391)->where('option_code_x', 1834)->where('option_code_y', 1827)->first()->answer;
 
-		$amortizacion_bancos_bonos_lp2014 = $answers->where('question_id', 1391)->where('option_code_x', 1834)->where('option_code_y', 1831)->first()->answer - $answers->where('question_id', 1391)->where('option_code_x', 1833)->where('option_code_y', 1831)->first()->answer;
-		$amortizacion_bancos_bonos_lp2015 = $answers->where('question_id', 1391)->where('option_code_x', 1835)->where('option_code_y', 1831)->first()->answer - $answers->where('question_id', 1391)->where('option_code_x', 1834)->where('option_code_y', 1831)->first()->answer;
+		@$amortizacion_bancos_bonos_lp2014 = $answers->where('question_id', 1391)->where('option_code_x', 1834)->where('option_code_y', 1831)->first()->answer - $answers->where('question_id', 1391)->where('option_code_x', 1833)->where('option_code_y', 1831)->first()->answer;
+		@$amortizacion_bancos_bonos_lp2015 = $answers->where('question_id', 1391)->where('option_code_x', 1835)->where('option_code_y', 1831)->first()->answer - $answers->where('question_id', 1391)->where('option_code_x', 1834)->where('option_code_y', 1831)->first()->answer;
 
 		$efectivo_neto_actividades_financiacion2014 = $gastos_financieros2014 + $amortizacion_bancos_bonos_cp2014 + $amortizacion_bancos_bonos_lp2014;
 		$efectivo_neto_actividades_financiacion2015 = $gastos_financieros2015 + $amortizacion_bancos_bonos_cp2015 + $amortizacion_bancos_bonos_lp2015;
@@ -381,24 +596,24 @@ class Innpulsa
 		$cash_flow->flujo_caja_libre_despues_financiacion2014 = $flujo_caja_libre_despues_financiacion2014;
 		$cash_flow->flujo_caja_libre_despues_financiacion2015 = $flujo_caja_libre_despues_financiacion2015;
 
-		$ingresos_financieros2014 = $answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1848)->first()->answer;
-		$ingresos_financieros2015 = $answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1848)->first()->answer;
+		@$ingresos_financieros2014 = $answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1848)->first()->answer;
+		@$ingresos_financieros2015 = $answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1848)->first()->answer;
 
-		$otros_neto_no_operacional2014 = $answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1850)->first()->answer;
-		$otros_neto_no_operacional2015 = $answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1850)->first()->answer;
+		@$otros_neto_no_operacional2014 = $answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1850)->first()->answer;
+		@$otros_neto_no_operacional2015 = $answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1850)->first()->answer;
 
-		$aumento_disminucion_otros_activos2014 = ($answers->where('question_id', 1390)->where('option_code_x', 1824)->where('option_code_y', 1816)->first()->answer + $answers->where('question_id', 1390)->where('option_code_x', 1824)->where('option_code_y', 1818)->first()->answer) - ($answers->where('question_id', 1390)->where('option_code_x', 1825)->where('option_code_y', 1816)->first()->answer + $answers->where('question_id', 1390)->where('option_code_x', 1825)->where('option_code_y', 1818)->first()->answer);
-		$aumento_disminucion_otros_activos2015 = ($answers->where('question_id', 1390)->where('option_code_x', 1825)->where('option_code_y', 1816)->first()->answer + $answers->where('question_id', 1390)->where('option_code_x', 1825)->where('option_code_y', 1818)->first()->answer) - ($answers->where('question_id', 1390)->where('option_code_x', 1826)->where('option_code_y', 1816)->first()->answer + $answers->where('question_id', 1390)->where('option_code_x', 1826)->where('option_code_y', 1818)->first()->answer);
+		@$aumento_disminucion_otros_activos2014 = ($answers->where('question_id', 1390)->where('option_code_x', 1824)->where('option_code_y', 1816)->first()->answer + $answers->where('question_id', 1390)->where('option_code_x', 1824)->where('option_code_y', 1818)->first()->answer) - ($answers->where('question_id', 1390)->where('option_code_x', 1825)->where('option_code_y', 1816)->first()->answer + $answers->where('question_id', 1390)->where('option_code_x', 1825)->where('option_code_y', 1818)->first()->answer);
+		@$aumento_disminucion_otros_activos2015 = ($answers->where('question_id', 1390)->where('option_code_x', 1825)->where('option_code_y', 1816)->first()->answer + $answers->where('question_id', 1390)->where('option_code_x', 1825)->where('option_code_y', 1818)->first()->answer) - ($answers->where('question_id', 1390)->where('option_code_x', 1826)->where('option_code_y', 1816)->first()->answer + $answers->where('question_id', 1390)->where('option_code_x', 1826)->where('option_code_y', 1818)->first()->answer);
 
-		$aumento_disminucion_otros_pasivos2014 = $answers->where('question_id', 1391)->where('option_code_x', 1834)->where('option_code_y', 1832)->first()->answer - $answers->where('question_id', 1391)->where('option_code_x', 1833)->where('option_code_y', 1832)->first()->answer;
-		$aumento_disminucion_otros_pasivos2015 = $answers->where('question_id', 1391)->where('option_code_x', 1835)->where('option_code_y', 1832)->first()->answer - $answers->where('question_id', 1391)->where('option_code_x', 1834)->where('option_code_y', 1832)->first()->answer;
+		@$aumento_disminucion_otros_pasivos2014 = $answers->where('question_id', 1391)->where('option_code_x', 1834)->where('option_code_y', 1832)->first()->answer - $answers->where('question_id', 1391)->where('option_code_x', 1833)->where('option_code_y', 1832)->first()->answer;
+		@$aumento_disminucion_otros_pasivos2015 = $answers->where('question_id', 1391)->where('option_code_x', 1835)->where('option_code_y', 1832)->first()->answer - $answers->where('question_id', 1391)->where('option_code_x', 1834)->where('option_code_y', 1832)->first()->answer;
 
-		$capital_social2014 = $answers->where('question_id', 1392)->where('option_code_x', 1840)->where('option_code_y', 1836)->first()->answer - $answers->where('question_id', 1392)->where('option_code_x', 1839)->where('option_code_y', 1836)->first()->answer;
-		$capital_social2015 = $answers->where('question_id', 1392)->where('option_code_x', 1841)->where('option_code_y', 1836)->first()->answer - $answers->where('question_id', 1392)->where('option_code_x', 1840)->where('option_code_y', 1836)->first()->answer;
+		@$capital_social2014 = $answers->where('question_id', 1392)->where('option_code_x', 1840)->where('option_code_y', 1836)->first()->answer - $answers->where('question_id', 1392)->where('option_code_x', 1839)->where('option_code_y', 1836)->first()->answer;
+		@$capital_social2015 = $answers->where('question_id', 1392)->where('option_code_x', 1841)->where('option_code_y', 1836)->first()->answer - $answers->where('question_id', 1392)->where('option_code_x', 1840)->where('option_code_y', 1836)->first()->answer;
 
-		$aumento_disminucion_patrimonio_accionistas2014 = $answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1846)->first()->answer + $answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1847)->first()->answer + $answers->where('question_id', 1390)->where('option_code_x', 1825)->where('option_code_y', 1819)->first()->answer - $answers->where('question_id', 1390)->where('option_code_x', 1824)->where('option_code_y', 1819)->first()->answer + $disminuciones_inversiones_permanentes2014 + $answers->where('question_id', 1390)->where('option_code_x', 1825)->where('option_code_y', 1919)->first()->answer - $answers->where('question_id', 1390)->where('option_code_x', 1824)->where('option_code_y', 1919)->first()->answer + $ventas_activos_fijos_2014 + $answers->where('question_id', 1390)->where('option_code_x', 1825)->where('option_code_y', 1823)->first()->answer - $answers->where('question_id', 1390)->where('option_code_x', 1824)->where('option_code_y', 1823)->first()->answer + $answers->where('question_id', 1392)->where('option_code_x', 1839)->where('option_code_y', 1928)->first()->answer - $answers->where('question_id', 1392)->where('option_code_x', 1840)->where('option_code_y', 1928)->first()->answer + $capital_social2014 + $answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1937)->first()->answer;
+		@$aumento_disminucion_patrimonio_accionistas2014 = $answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1846)->first()->answer + $answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1847)->first()->answer + $answers->where('question_id', 1390)->where('option_code_x', 1825)->where('option_code_y', 1819)->first()->answer - $answers->where('question_id', 1390)->where('option_code_x', 1824)->where('option_code_y', 1819)->first()->answer + $disminuciones_inversiones_permanentes2014 + $answers->where('question_id', 1390)->where('option_code_x', 1825)->where('option_code_y', 1919)->first()->answer - $answers->where('question_id', 1390)->where('option_code_x', 1824)->where('option_code_y', 1919)->first()->answer + $ventas_activos_fijos_2014 + $answers->where('question_id', 1390)->where('option_code_x', 1825)->where('option_code_y', 1823)->first()->answer - $answers->where('question_id', 1390)->where('option_code_x', 1824)->where('option_code_y', 1823)->first()->answer + $answers->where('question_id', 1392)->where('option_code_x', 1839)->where('option_code_y', 1928)->first()->answer - $answers->where('question_id', 1392)->where('option_code_x', 1840)->where('option_code_y', 1928)->first()->answer + $capital_social2014 + $answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1937)->first()->answer;
 
-		$aumento_disminucion_patrimonio_accionistas2015 = $answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1846)->first()->answer + $answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1847)->first()->answer + $answers->where('question_id', 1390)->where('option_code_x', 1826)->where('option_code_y', 1819)->first()->answer - $answers->where('question_id', 1390)->where('option_code_x', 1825)->where('option_code_y', 1819)->first()->answer + $disminuciones_inversiones_permanentes2015 + $answers->where('question_id', 1390)->where('option_code_x', 1826)->where('option_code_y', 1919)->first()->answer - $answers->where('question_id', 1390)->where('option_code_x', 1825)->where('option_code_y', 1919)->first()->answer + $ventas_activos_fijos_2015 + $answers->where('question_id', 1390)->where('option_code_x', 1826)->where('option_code_y', 1823)->first()->answer - $answers->where('question_id', 1390)->where('option_code_x', 1825)->where('option_code_y', 1823)->first()->answer + $answers->where('question_id', 1392)->where('option_code_x', 1840)->where('option_code_y', 1928)->first()->answer - $answers->where('question_id', 1392)->where('option_code_x', 1841)->where('option_code_y', 1928)->first()->answer + $capital_social2015 + $answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1937)->first()->answer;
+		@$aumento_disminucion_patrimonio_accionistas2015 = $answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1846)->first()->answer + $answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1847)->first()->answer + $answers->where('question_id', 1390)->where('option_code_x', 1826)->where('option_code_y', 1819)->first()->answer - $answers->where('question_id', 1390)->where('option_code_x', 1825)->where('option_code_y', 1819)->first()->answer + $disminuciones_inversiones_permanentes2015 + $answers->where('question_id', 1390)->where('option_code_x', 1826)->where('option_code_y', 1919)->first()->answer - $answers->where('question_id', 1390)->where('option_code_x', 1825)->where('option_code_y', 1919)->first()->answer + $ventas_activos_fijos_2015 + $answers->where('question_id', 1390)->where('option_code_x', 1826)->where('option_code_y', 1823)->first()->answer - $answers->where('question_id', 1390)->where('option_code_x', 1825)->where('option_code_y', 1823)->first()->answer + $answers->where('question_id', 1392)->where('option_code_x', 1840)->where('option_code_y', 1928)->first()->answer - $answers->where('question_id', 1392)->where('option_code_x', 1841)->where('option_code_y', 1928)->first()->answer + $capital_social2015 + $answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1937)->first()->answer;
 
 		$efectivo_neto_otros2014 = $ingresos_financieros2014 + $otros_neto_no_operacional2014 + $aumento_disminucion_otros_activos2014 + $aumento_disminucion_otros_pasivos2014 + $capital_social2014 + $aumento_disminucion_patrimonio_accionistas2014;
 		$efectivo_neto_otros2015 = $ingresos_financieros2015 + $otros_neto_no_operacional2015 + $aumento_disminucion_otros_activos2015 + $aumento_disminucion_otros_pasivos2015 + $capital_social2015 + $aumento_disminucion_patrimonio_accionistas2015;
@@ -406,10 +621,10 @@ class Innpulsa
 		$flujo_caja_neto_2014 = $flujo_caja_libre_despues_financiacion2014 + $efectivo_neto_otros2014;
 		$flujo_caja_neto_2015 = $flujo_caja_libre_despues_financiacion2015 + $efectivo_neto_otros2015;
 
-		$saldo_inicial_disponible_inv_termporales2014 = $answers->where('question_id', 1390)->where('option_code_x', 1824)->where('option_code_y', 1812)->first()->answer;
-		$saldo_inicial_disponible_inv_termporales2015 = $answers->where('question_id', 1390)->where('option_code_x', 1825)->where('option_code_y', 1812)->first()->answer;
-		$saldo_final_disponible_inv_termporales2014 = $answers->where('question_id', 1390)->where('option_code_x', 1825)->where('option_code_y', 1812)->first()->answer;
-		$saldo_final_disponible_inv_termporales2015 = $answers->where('question_id', 1390)->where('option_code_x', 1826)->where('option_code_y', 1812)->first()->answer;
+		@$saldo_inicial_disponible_inv_termporales2014 = $answers->where('question_id', 1390)->where('option_code_x', 1824)->where('option_code_y', 1812)->first()->answer;
+		@$saldo_inicial_disponible_inv_termporales2015 = $answers->where('question_id', 1390)->where('option_code_x', 1825)->where('option_code_y', 1812)->first()->answer;
+		@$saldo_final_disponible_inv_termporales2014 = $answers->where('question_id', 1390)->where('option_code_x', 1825)->where('option_code_y', 1812)->first()->answer;
+		@$saldo_final_disponible_inv_termporales2015 = $answers->where('question_id', 1390)->where('option_code_x', 1826)->where('option_code_y', 1812)->first()->answer;
 
 		$aumento_disminucion_disponibles_2014 = $saldo_inicial_disponible_inv_termporales2014 + $saldo_final_disponible_inv_termporales2014;
 		$aumento_disminucion_disponibles_2015 = $saldo_inicial_disponible_inv_termporales2015 + $saldo_final_disponible_inv_termporales2015;
@@ -453,7 +668,7 @@ class Innpulsa
 	public static function getInterpretationCashFlow(Collection $answers, $cash_flow){
 
 		$date = "diciembre de 2015";
-		$ebitda_2015 = $answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1934)->first()->answer;
+		@$ebitda_2015 = $answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1934)->first()->answer;
 		$efectivo_neto_operacional_2015 = $cash_flow->efectivo_neto_operacional2015;
 		$efectivo_neto_actividades_inversion_2015 = $cash_flow->efectivo_neto_actividdes_inversion2015;
 		$flujo_caja_libre_2015 = $cash_flow->flujo_caja_libre2015;
@@ -529,171 +744,171 @@ class Innpulsa
 		@$evolucion_ebitda2015 = ($answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1934)->first()->answer / $answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1934)->first()->answer) - 1;
 
 		$capex_ventas2014 = 0;
-		if($answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1842)->first()->answer == 0){
+		if(@$answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1842)->first()->answer == 0){
 			$capex_ventas2014 = 0;
 		}else{
-			$capex_ventas2014 = (-1*$cash_flow->ventas_activos_fijos_2014)/$answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1842)->first()->answer;
+			@$capex_ventas2014 = (-1*$cash_flow->ventas_activos_fijos_2014)/$answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1842)->first()->answer;
 		}
 
 		$capex_ventas2015 = 0;
-		if($answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1842)->first()->answer == 0){
+		if(@$answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1842)->first()->answer == 0){
 			$capex_ventas2015 = 0;
 		}else{
-			$capex_ventas2015 = (-1*$cash_flow->ventas_activos_fijos_2015)/$answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1842)->first()->answer;
+			@$capex_ventas2015 = (-1*$cash_flow->ventas_activos_fijos_2015)/$answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1842)->first()->answer;
 		}
 
 		$roa2014 = 0;
-		if($answers->where('question_id', 1390)->where('option_code_x', 1825)->where('option_code_y', 1921)->first()->answer == 0){
+		if(@$answers->where('question_id', 1390)->where('option_code_x', 1825)->where('option_code_y', 1921)->first()->answer == 0){
 			$roa2014 = 0;
 		}else{
-			$roa2014 = $answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1937)->first()->answer / $answers->where('question_id', 1390)->where('option_code_x', 1825)->where('option_code_y', 1921)->first()->answer;
+			@$roa2014 = $answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1937)->first()->answer / $answers->where('question_id', 1390)->where('option_code_x', 1825)->where('option_code_y', 1921)->first()->answer;
 		}
 
 		$roa2015 = 0;
-		if($answers->where('question_id', 1390)->where('option_code_x', 1826)->where('option_code_y', 1921)->first()->answer == 0){
+		if(@$answers->where('question_id', 1390)->where('option_code_x', 1826)->where('option_code_y', 1921)->first()->answer == 0){
 			$roa2015 = 0;
 		}else{
-			$roa2015 = $answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1937)->first()->answer / $answers->where('question_id', 1390)->where('option_code_x', 1826)->where('option_code_y', 1921)->first()->answer;
+			@$roa2015 = $answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1937)->first()->answer / $answers->where('question_id', 1390)->where('option_code_x', 1826)->where('option_code_y', 1921)->first()->answer;
 		}
 
 		$roe2014 = 0;
-		if($answers->where('question_id', 1392)->where('option_code_x', 1840)->where('option_code_y', 1928)->first()->answer == 0){
+		if(@$answers->where('question_id', 1392)->where('option_code_x', 1840)->where('option_code_y', 1928)->first()->answer == 0){
 			$roe2014 = 0;
 		}else{
-			$roe2014 = $answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1937)->first()->answer / $answers->where('question_id', 1392)->where('option_code_x', 1840)->where('option_code_y', 1928)->first()->answer;
+			@$roe2014 = $answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1937)->first()->answer / $answers->where('question_id', 1392)->where('option_code_x', 1840)->where('option_code_y', 1928)->first()->answer;
 		}
 
 		$roe2015 = 0;
-		if($answers->where('question_id', 1392)->where('option_code_x', 1841)->where('option_code_y', 1928)->first()->answer == 0){
+		if(@$answers->where('question_id', 1392)->where('option_code_x', 1841)->where('option_code_y', 1928)->first()->answer == 0){
 			$roe2015 = 0;
 		}else{
-			$roe2015 = $answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1937)->first()->answer / $answers->where('question_id', 1392)->where('option_code_x', 1841)->where('option_code_y', 1928)->first()->answer;
+			@$roe2015 = $answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1937)->first()->answer / $answers->where('question_id', 1392)->where('option_code_x', 1841)->where('option_code_y', 1928)->first()->answer;
 		}
 
 		$grado_endeudamiento2014 = 0;
-		if($answers->where('question_id', 1390)->where('option_code_x', 1825)->where('option_code_y', 1921)->first()->answer == 0){
+		if(@$answers->where('question_id', 1390)->where('option_code_x', 1825)->where('option_code_y', 1921)->first()->answer == 0){
 			$grado_endeudamiento2014 = 0;
 		}else{
-			$grado_endeudamiento2014 = $answers->where('question_id', 1391)->where('option_code_x', 1834)->where('option_code_y', 1924)->first()->answer / $answers->where('question_id', 1390)->where('option_code_x', 1825)->where('option_code_y', 1921)->first()->answer;
+			@$grado_endeudamiento2014 = $answers->where('question_id', 1391)->where('option_code_x', 1834)->where('option_code_y', 1924)->first()->answer / $answers->where('question_id', 1390)->where('option_code_x', 1825)->where('option_code_y', 1921)->first()->answer;
 		}
 
 		$grado_endeudamiento2015 = 0;
-		if($answers->where('question_id', 1390)->where('option_code_x', 1826)->where('option_code_y', 1921)->first()->answer == 0){
+		if(@$answers->where('question_id', 1390)->where('option_code_x', 1826)->where('option_code_y', 1921)->first()->answer == 0){
 			$grado_endeudamiento2015 = 0;
 		}else{
-			$grado_endeudamiento2015 = $answers->where('question_id', 1391)->where('option_code_x', 1835)->where('option_code_y', 1924)->first()->answer / $answers->where('question_id', 1390)->where('option_code_x', 1826)->where('option_code_y', 1921)->first()->answer;
+			@$grado_endeudamiento2015 = $answers->where('question_id', 1391)->where('option_code_x', 1835)->where('option_code_y', 1924)->first()->answer / $answers->where('question_id', 1390)->where('option_code_x', 1826)->where('option_code_y', 1921)->first()->answer;
 		}
 
 		$obligaciones_financieras_ventas2014 = 0;
-		if($answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1842)->first()->answer == 0){
+		if(@$answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1842)->first()->answer == 0){
 			$obligaciones_financieras_ventas2014 = 0;
 		}else{
-			$obligaciones_financieras_ventas2014 = ($answers->where('question_id', 1391)->where('option_code_x', 1834)->where('option_code_y', 1827)->first()->answer + $answers->where('question_id', 1391)->where('option_code_x', 1834)->where('option_code_y', 1831)->first()->answer) / $answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1842)->first()->answer;
+			@$obligaciones_financieras_ventas2014 = ($answers->where('question_id', 1391)->where('option_code_x', 1834)->where('option_code_y', 1827)->first()->answer + $answers->where('question_id', 1391)->where('option_code_x', 1834)->where('option_code_y', 1831)->first()->answer) / $answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1842)->first()->answer;
 		}
 
 		$obligaciones_financieras_ventas2015 = 0;
-		if($answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1842)->first()->answer == 0){
+		if(@$answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1842)->first()->answer == 0){
 			$obligaciones_financieras_ventas2015 = 0;
 		}else{
-			$obligaciones_financieras_ventas2015 = ($answers->where('question_id', 1391)->where('option_code_x', 1835)->where('option_code_y', 1827)->first()->answer + $answers->where('question_id', 1391)->where('option_code_x', 1835)->where('option_code_y', 1831)->first()->answer) / $answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1842)->first()->answer;
+			@$obligaciones_financieras_ventas2015 = ($answers->where('question_id', 1391)->where('option_code_x', 1835)->where('option_code_y', 1827)->first()->answer + $answers->where('question_id', 1391)->where('option_code_x', 1835)->where('option_code_y', 1831)->first()->answer) / $answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1842)->first()->answer;
 		}
 
 		$obligaciones_financieras_ebitda2014 = 0;
-		if($answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1934)->first()->answer == 0){
+		if(@$answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1934)->first()->answer == 0){
 			$obligaciones_financieras_ebitda2014 = 0;
 		}else{
-			$obligaciones_financieras_ebitda2014 = ($answers->where('question_id', 1391)->where('option_code_x', 1834)->where('option_code_y', 1827)->first()->answer + $answers->where('question_id', 1391)->where('option_code_x', 1834)->where('option_code_y', 1831)->first()->answer) / $answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1934)->first()->answer;
+			@$obligaciones_financieras_ebitda2014 = ($answers->where('question_id', 1391)->where('option_code_x', 1834)->where('option_code_y', 1827)->first()->answer + $answers->where('question_id', 1391)->where('option_code_x', 1834)->where('option_code_y', 1831)->first()->answer) / $answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1934)->first()->answer;
 		}
 
 		$obligaciones_financieras_ebitda2015 = 0;
-		if($answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1934)->first()->answer == 0){
+		if(@$answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1934)->first()->answer == 0){
 			$obligaciones_financieras_ebitda2015 = 0;
 		}else{
-			$obligaciones_financieras_ebitda2015 = ($answers->where('question_id', 1391)->where('option_code_x', 1835)->where('option_code_y', 1827)->first()->answer + $answers->where('question_id', 1391)->where('option_code_x', 1835)->where('option_code_y', 1831)->first()->answer) / $answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1934)->first()->answer;
+			@$obligaciones_financieras_ebitda2015 = ($answers->where('question_id', 1391)->where('option_code_x', 1835)->where('option_code_y', 1827)->first()->answer + $answers->where('question_id', 1391)->where('option_code_x', 1835)->where('option_code_y', 1831)->first()->answer) / $answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1934)->first()->answer;
 		}
 
 		$ebitda_gastos_financieros2014 = 0;
-		if($answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1849)->first()->answer == 0){
+		if(@$answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1849)->first()->answer == 0){
 			$ebitda_gastos_financieros2014 = 0;
 		}else{
-			$ebitda_gastos_financieros2014 = $answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1934)->first()->answer / $answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1849)->first()->answer;
+			@$ebitda_gastos_financieros2014 = $answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1934)->first()->answer / $answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1849)->first()->answer;
 		}
 
 		$ebitda_gastos_financieros2015 = 0;
-		if($answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1849)->first()->answer == 0){
+		if(@$answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1849)->first()->answer == 0){
 			$ebitda_gastos_financieros2015 = 0;
 		}else{
-			$ebitda_gastos_financieros2015 = $answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1934)->first()->answer / $answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1849)->first()->answer;
+			@$ebitda_gastos_financieros2015 = $answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1934)->first()->answer / $answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1849)->first()->answer;
 		}
 
 		$ebitda_gastos_tdcp_gf2014 = 0;
-		if(($answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1849)->first()->answer + $answers->where('question_id', 1391)->where('option_code_x', 1834)->where('option_code_y', 1827)->first()->answer) == 0){
+		if((@$answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1849)->first()->answer + @$answers->where('question_id', 1391)->where('option_code_x', 1834)->where('option_code_y', 1827)->first()->answer) == 0){
 			$ebitda_gastos_tdcp_gf2014 = 0;
 		}else{
-			$ebitda_gastos_tdcp_gf2014 = $answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1934)->first()->answer / ($answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1849)->first()->answer + $answers->where('question_id', 1391)->where('option_code_x', 1834)->where('option_code_y', 1827)->first()->answer);
+			@$ebitda_gastos_tdcp_gf2014 = $answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1934)->first()->answer / ($answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1849)->first()->answer + $answers->where('question_id', 1391)->where('option_code_x', 1834)->where('option_code_y', 1827)->first()->answer);
 		}
 
 		$ebitda_gastos_tdcp_gf2015 = 0;
-		if(($answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1849)->first()->answer + $answers->where('question_id', 1391)->where('option_code_x', 1835)->where('option_code_y', 1827)->first()->answer) == 0){
+		if((@$answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1849)->first()->answer + @$answers->where('question_id', 1391)->where('option_code_x', 1835)->where('option_code_y', 1827)->first()->answer) == 0){
 			$ebitda_gastos_tdcp_gf2015 = 0;
 		}else{
-			$ebitda_gastos_tdcp_gf2015 = $answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1934)->first()->answer / ($answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1849)->first()->answer + $answers->where('question_id', 1391)->where('option_code_x', 1835)->where('option_code_y', 1827)->first()->answer);
+			@$ebitda_gastos_tdcp_gf2015 = $answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1934)->first()->answer / ($answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1849)->first()->answer + $answers->where('question_id', 1391)->where('option_code_x', 1835)->where('option_code_y', 1827)->first()->answer);
 		}
 
 		$flujo_caja_libre2014 = 0;
-		if($answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1849)->first()->answer == 0){
+		if(@$answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1849)->first()->answer == 0){
 			$flujo_caja_libre2014 = 0;
 		}else{
-			$flujo_caja_libre2014 = $cash_flow->flujo_caja_libre2014/$answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1849)->first()->answer;
+			@$flujo_caja_libre2014 = $cash_flow->flujo_caja_libre2014/$answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1849)->first()->answer;
 		}
 
 		$flujo_caja_libre2015 = 0;
-		if($answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1849)->first()->answer == 0){
+		if(@$answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1849)->first()->answer == 0){
 			$flujo_caja_libre2015 = 0;
 		}else{
-			$flujo_caja_libre2015 = $cash_flow->flujo_caja_libre2015/$answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1849)->first()->answer;
+			@$flujo_caja_libre2015 = $cash_flow->flujo_caja_libre2015/$answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1849)->first()->answer;
 		}
 
 		$dias_plazo_cobro2014 = 0;
-		if($answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1842)->first()->answer == 0){
+		if(@$answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1842)->first()->answer == 0){
 			$dias_plazo_cobro2014 = 0;
 		}else{
-			$dias_plazo_cobro2014 = ($answers->where('question_id', 1390)->where('option_code_x', 1825)->where('option_code_y', 1813)->first()->answer / $answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1842)->first()->answer)*(12*30);
+			@$dias_plazo_cobro2014 = ($answers->where('question_id', 1390)->where('option_code_x', 1825)->where('option_code_y', 1813)->first()->answer / $answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1842)->first()->answer)*(12*30);
 		}
 
 		$dias_plazo_cobro2015 = 0;
-		if($answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1842)->first()->answer == 0){
+		if(@$answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1842)->first()->answer == 0){
 			$dias_plazo_cobro2015 = 0;
 		}else{
-			$dias_plazo_cobro2015 = ($answers->where('question_id', 1390)->where('option_code_x', 1826)->where('option_code_y', 1813)->first()->answer / $answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1842)->first()->answer)*(12*30);
+			@$dias_plazo_cobro2015 = ($answers->where('question_id', 1390)->where('option_code_x', 1826)->where('option_code_y', 1813)->first()->answer / $answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1842)->first()->answer)*(12*30);
 		}
 
 		$dias_inventario2014 = 0;
-		if($answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1843)->first()->answer == 0){
+		if(@$answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1843)->first()->answer == 0){
 			$dias_inventario2014 = 0;
 		}else{
-			$dias_inventario2014 = ($answers->where('question_id', 1390)->where('option_code_x', 1825)->where('option_code_y', 1814)->first()->answer / $answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1843)->first()->answer)*(12*30);
+			@$dias_inventario2014 = ($answers->where('question_id', 1390)->where('option_code_x', 1825)->where('option_code_y', 1814)->first()->answer / $answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1843)->first()->answer)*(12*30);
 		}
 
 		$dias_inventario2015 = 0;
-		if($answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1843)->first()->answer == 0){
-			$dias_inventario2015 = 0;
+		if(@$answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1843)->first()->answer == 0){
+			@$dias_inventario2015 = 0;
 		}else{
-			$dias_inventario2015 = ($answers->where('question_id', 1390)->where('option_code_x', 1826)->where('option_code_y', 1814)->first()->answer / $answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1843)->first()->answer)*(12*30);
+			@$dias_inventario2015 = ($answers->where('question_id', 1390)->where('option_code_x', 1826)->where('option_code_y', 1814)->first()->answer / $answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1843)->first()->answer)*(12*30);
 		}
 
 		$dias_plazo_pago2014 = 0;
-		if($answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1843)->first()->answer == 0){
+		if(@$answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1843)->first()->answer == 0){
 			$dias_plazo_pago2014 = 0;
 		}else{
-			$dias_plazo_pago2014 = ($answers->where('question_id', 1391)->where('option_code_x', 1834)->where('option_code_y', 1828)->first()->answer / $answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1843)->first()->answer)*(12*30);
+			@$dias_plazo_pago2014 = ($answers->where('question_id', 1391)->where('option_code_x', 1834)->where('option_code_y', 1828)->first()->answer / $answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1843)->first()->answer)*(12*30);
 		}
 
 		$dias_plazo_pago2015 = 0;
-		if($answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1843)->first()->answer == 0){
+		if(@$answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1843)->first()->answer == 0){
 			$dias_plazo_pago2015 = 0;
 		}else{
-			$dias_plazo_pago2015 = ($answers->where('question_id', 1391)->where('option_code_x', 1835)->where('option_code_y', 1828)->first()->answer / $answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1843)->first()->answer)*(12*30);
+			@$dias_plazo_pago2015 = ($answers->where('question_id', 1391)->where('option_code_x', 1835)->where('option_code_y', 1828)->first()->answer / $answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1843)->first()->answer)*(12*30);
 		}
 
 		$ciclo_operacional2014 = $dias_plazo_cobro2014 + $dias_inventario2014 - $dias_plazo_pago2014;

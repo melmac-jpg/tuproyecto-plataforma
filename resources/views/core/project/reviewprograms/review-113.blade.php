@@ -2,13 +2,13 @@
 	<div class="panel-review-program-project panel-content radius">
 		<div class="submenu-tabs-review-program no-shadow no-border clearfix">
 			<ul class="project-program-submenu-review tabs-sub-nav" data-tab data-tab-init="is_hover:false">
-				<li class="tab-title">
+				<li class="tab-title active">
 					<a href="#program-preview-result" title="Resultado" aria-controls="program-preview-result">Resultado</a>
 				</li>
 				<li class="tab-title">
 					<a href="#program-preview-diagnostic" title="Diagnóstico" aria-controls="program-preview-diagnostic">Diagnóstico</a>
 				</li>
-				<li class="tab-title active">
+				<li class="tab-title">
 					<a href="#program-preview-financial" title="Análisis financiero" aria-controls="program-preview-financial">Análisis financiero</a>
 				</li>
 				<li class="tab-title">
@@ -19,54 +19,9 @@
 
 		<div class="tabs-content">
 
-			<div id="program-preview-result" class="content">
+			<div id="program-preview-result" class="content active">
 				<!-- Informacion de la empresa -->
-				<div class="inner-section-program-review">
-
-					<ul class="list-detail-program-review no-bullet">
-						<li>
-							<div class="heavy-text dark-text text-md">B-UDI - 116132</div>
-							<p class="heavy-text dark-text text-md">Bogotá DC, 00 de octubre de 2016</p>
-						</li>
-						<li>
-							<span class="text-md lighter-text">Señor(a)</span>
-						</li>
-						<li>
-							<div class="heavy-text dark-text text-md">Alicia Machado</div>
-							<div class="heavy-text dark-text text-md">Carrera 1 #55 - 55</div>
-							<p class="heavy-text dark-text text-md">Bogotá</p>
-						</li>
-						<li>
-							<p class="text-md lighter-text"><span class="heavy-text dark-text text-md">Asunto: </span>Notificación beneficiarios de ALDEA</p>
-						</li>
-					</ul>
-					<br />
-					<div class="text-md lighter-text">
-						<label class="label title text-md lighter-text">Estmado(a)</label>
-
-						<p class="lighter-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin id ullamcorper tortor. Nam nec enim convallis, molestie mi non, molestie eros. Sed sagittis lacus vitae erat fermentum, vitae sollicitudin odio scelerisque. Morbi iaculis tincidunt elit sed cursus. Mauris rutrum velit vel aliquet convallis.</p>
-
-						<p class="lighter-text">Etiam nec bibendum dolor, sed imperdiet ante. Nullam finibus nunc vel pellentesque dignissim. Vestibulum scelerisque gravida felis eget molestie. Vivamus sollicitudin lacinia lectus sit amet euismod. Donec nec tincidunt velit. Nulla sed elit blandit, pellentesque nisl sed, accumsan turpis. Nam ornare arcu felis, vitae aliquet nulla blandit at. Donec at orci at nibh ultricies mattis vitae a ante. Cras porttitor erat eu iaculis pellentesque.</p>
-
-						<p class="lighter-text">Nullam ultricies tempor metus:</p>
-
-						<ul class="disc">
-							<li>Nulla lectus nibh, tincidunt at tellus vel, accumsan hendrerit orci.</li>
-							<li>Donec cursus semper semper.</li>
-						</ul>
-					</div>
-				</div>
-				<hr class="no-margin">
-				<div class="inner-section-program-review">
-					<ul class="no-bullet text-md lighter-text">
-						<li class="heavy-text dark-text">
-							&lowast; Solo podrás volver a aplicar a esta convocatoria desde el <span class="text-md lighter-text">21/05/2017</span>.
-						</li>
-						<li>
-							&lowast; Para volver a aplicar a esta convocatoria <a href="" title="">haz clic aquí</a>.
-						</li>
-					</ul>
-				</div>
+				<%= report.data_general.texto_carta %>
 			</div>
 
 			<div id="program-preview-diagnostic" class="content">
@@ -74,7 +29,13 @@
 					<h5 class="inst-color-secondary bold-text">Resultado por área de la empresa</h5>
 					<canvas id="chart-area-result-program" width="940" height="450"></canvas>
 				</div>
-				<div class="inner-panel-program-review">
+				<div class="inner-panel-program-review text-justify">
+					<% if( !_.isUndefined(report.data_general.texto_respuesta) && !_.isNull(report.data_general.texto_respuesta) && report.data_general.texto_respuesta != ''){ %>
+						<h5 class="inst-color-secondary bold-header">Recomendación general</h5>
+						<div class="text-md lighter-text"><%= report.data_general.texto_respuesta %></div>
+						<br />
+					<% } %>
+
 					<h5 class="inst-color-secondary bold-header">Gestión administrativa</h5>
 					<div class="text-md lighter-text"><%= report.data_admin_management.texto_respuesta %></div>
 					<br />
@@ -97,7 +58,7 @@
 				</div>
 			</div>
 
-			<div id="program-preview-financial" class="content active">
+			<div id="program-preview-financial" class="content">
 				<div class="inner-panel-program-review">
 					<!-- Flujo de caja -->
 					<h6 class="inst-color-secondary bold-header">Flujo de caja</h6>
@@ -1060,60 +1021,38 @@
 			</div>
 
 			<div id="program-preview-opportunities" class="content">
+				<div class="inner-panel-program-review text-justify">
+					<div class="text-sm lighter-text">
+						El Ministerio de Comercio, Industria y Turismo e iNNpulsa Colombia no asumen ninguna responsabilidad sobre el contenido de terceros. Se reserva el derecho para suprimir o rechazar la distribución de cualquier contenido en el servicio que infrinjan estas condiciones. Las ideas, afirmaciones y opiniones expresadas en los contenidos y actividades del curso no reflejan las del Ministerio de Comercio, Industria y Turismo e iNNpulsa Colombia. La responsabilidad de las mismas es responsabilidad exclusiva de sus autores.
+					</div>
+				</div>
+
 				<h5 class="title-inner-program-review inst-color-secondary bold-header">Cursos recomendados</h5>
 				<div class="content-data-program-review-list content-data-list">
 					<ul class="browse-list-program-review browse-list-piece">
+						<% _.each( report.data_general.oportunidades, function(item) { %>
 						<li>
-							<a href="#" title="" class="wrapper-pointer-item">
+							<a href="<%- item.url %>" title="<%- item.titulo %>" target="_blank" class="wrapper-pointer-item">
 								<div class="item-wrap-list">
 									<div class="row collapse col-equal-height">
 										<div class="mobile-3 columns">
 											<div class="top-item-list">
-												<img src="http://static.tuproyecto.com/images/2016/10/725127119.jpg" alt="">
+												<img src="<%- item.imagen %>" alt="<%- item.titulo %>">
 											</div>
 										</div>
 										<div class="mobile-9 columns">
 											<div class="content-item-list">
-												<h6 class="bold-header dark-text is-hovered">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi ac lacinia mi.</h6>
-												<p class="description-piece-content text-md gray-dark-text ellipsis">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce tempus metus ac sodales fermentum. Integer feugiat ex eu ligula ultrices, id interdum eros auctor. Aliquam sed finibus est. Fusce iaculis lobortis iaculis. Vivamus ullamcorper efficitur sapien, non aliquet purus iaculis ut.</p>
-												<div class="footer-piece-content">
-													<ul class="no-bullet gray-base-text text-sm">
-														<li>
-															Área: <span class="dark-text bold-text">Actividades artísticas, de entretenimiento y recreación</span>
-														</li>
-													</ul>
-												</div>
+												<h6 class="bold-header dark-text is-hovered"><%- item.titulo %></h6>
+												<% if( !_.isUndefined(item.descripcion) && !_.isNull(item.descripcion) && item.descripcion != ''){ %>
+													<p class="description-piece-content text-md gray-dark-text ellipsis"><%- item.descripcion %></p>
+												<% } %>
 											</div>
 										</div>
 									</div>
 								</div>
 							</a>
 						</li>
-					</ul>
-				</div>
-
-				<h5 class="title-inner-program-review inst-color-secondary bold-header">Convocatorias recomendadas</h5>
-				<div class="content-data-program-review-list content-data-list">
-					<ul class="browse-list-program-review browse-list-piece">
-						<li>
-							<a href="#" title="" class="wrapper-pointer-item">
-								<div class="item-wrap-list">
-									<div class="row collapse col-equal-height">
-										<div class="mobile-3 columns">
-											<div class="top-item-list">
-												<img src="http://static.tuproyecto.com/images/2016/10/990930112.jpg" alt="">
-											</div>
-										</div>
-										<div class="mobile-9 columns">
-											<div class="content-item-list">
-												<h6 class="bold-header dark-text is-hovered">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi ac lacinia mi.</h6>
-												<p class="text-md gray-dark-text ellipsis">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce tempus metus ac sodales fermentum. Integer feugiat ex eu ligula ultrices, id interdum eros auctor. Aliquam sed finibus est. Fusce iaculis lobortis iaculis. Vivamus ullamcorper efficitur sapien, non aliquet purus iaculis ut.</p>
-											</div>
-										</div>
-									</div>
-								</div>
-							</a>
-						</li>
+						<% }); %>
 					</ul>
 				</div>
 			</div>
