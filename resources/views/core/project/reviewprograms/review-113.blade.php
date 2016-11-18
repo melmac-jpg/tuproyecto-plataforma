@@ -1021,60 +1021,38 @@
 			</div>
 
 			<div id="program-preview-opportunities" class="content">
+				<div class="inner-panel-program-review text-justify">
+					<div class="text-sm lighter-text">
+						El Ministerio de Comercio, Industria y Turismo e iNNpulsa Colombia no asumen ninguna responsabilidad sobre el contenido de terceros. Se reserva el derecho para suprimir o rechazar la distribución de cualquier contenido en el servicio que infrinjan estas condiciones. Las ideas, afirmaciones y opiniones expresadas en los contenidos y actividades del curso no reflejan las del Ministerio de Comercio, Industria y Turismo e iNNpulsa Colombia. La responsabilidad de las mismas es responsabilidad exclusiva de sus autores.
+					</div>
+				</div>
+
 				<h5 class="title-inner-program-review inst-color-secondary bold-header">Cursos recomendados</h5>
 				<div class="content-data-program-review-list content-data-list">
 					<ul class="browse-list-program-review browse-list-piece">
+						<% _.each( report.data_general.oportunidades, function(item) { %>
 						<li>
-							<a href="#" title="" class="wrapper-pointer-item">
+							<a href="<%- item.url %>" title="<%- item.titulo %>" target="_blank" class="wrapper-pointer-item">
 								<div class="item-wrap-list">
 									<div class="row collapse col-equal-height">
 										<div class="mobile-3 columns">
 											<div class="top-item-list">
-												<img src="http://static.tuproyecto.com/images/2016/10/725127119.jpg" alt="">
+												<img src="<%- item.imagen %>" alt="<%- item.titulo %>">
 											</div>
 										</div>
 										<div class="mobile-9 columns">
 											<div class="content-item-list">
-												<h6 class="bold-header dark-text is-hovered">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi ac lacinia mi.</h6>
-												<p class="description-piece-content text-md gray-dark-text ellipsis">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce tempus metus ac sodales fermentum. Integer feugiat ex eu ligula ultrices, id interdum eros auctor. Aliquam sed finibus est. Fusce iaculis lobortis iaculis. Vivamus ullamcorper efficitur sapien, non aliquet purus iaculis ut.</p>
-												<div class="footer-piece-content">
-													<ul class="no-bullet gray-base-text text-sm">
-														<li>
-															Área: <span class="dark-text bold-text">Actividades artísticas, de entretenimiento y recreación</span>
-														</li>
-													</ul>
-												</div>
+												<h6 class="bold-header dark-text is-hovered"><%- item.titulo %></h6>
+												<% if( !_.isUndefined(item.descripcion) && !_.isNull(item.descripcion) && item.descripcion != ''){ %>
+													<p class="description-piece-content text-md gray-dark-text ellipsis"><%- item.descripcion %></p>
+												<% } %>
 											</div>
 										</div>
 									</div>
 								</div>
 							</a>
 						</li>
-					</ul>
-				</div>
-
-				<h5 class="title-inner-program-review inst-color-secondary bold-header">Convocatorias recomendadas</h5>
-				<div class="content-data-program-review-list content-data-list">
-					<ul class="browse-list-program-review browse-list-piece">
-						<li>
-							<a href="#" title="" class="wrapper-pointer-item">
-								<div class="item-wrap-list">
-									<div class="row collapse col-equal-height">
-										<div class="mobile-3 columns">
-											<div class="top-item-list">
-												<img src="http://static.tuproyecto.com/images/2016/10/990930112.jpg" alt="">
-											</div>
-										</div>
-										<div class="mobile-9 columns">
-											<div class="content-item-list">
-												<h6 class="bold-header dark-text is-hovered">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi ac lacinia mi.</h6>
-												<p class="text-md gray-dark-text ellipsis">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce tempus metus ac sodales fermentum. Integer feugiat ex eu ligula ultrices, id interdum eros auctor. Aliquam sed finibus est. Fusce iaculis lobortis iaculis. Vivamus ullamcorper efficitur sapien, non aliquet purus iaculis ut.</p>
-											</div>
-										</div>
-									</div>
-								</div>
-							</a>
-						</li>
+						<% }); %>
 					</ul>
 				</div>
 			</div>
