@@ -337,19 +337,23 @@ class Innpulsa
 				</div>'
 			);
 
-			// No avanzan a segunda fase
-			$vcomencial = $answers->where('question_id', 1395)->first();
-			// Validacion comercial con ventas
-			if($answers->where('question_id', 1256)->first()->option_code_y == 1667 && $vcomencial instanceof RespuestaEncuesta && $vcomencial->option_code_y == 1851 )
+
+			// Validacion comercial
+			if($answers->where('question_id', 1256)->first()->option_code_y == 1667)
 			{
-				$ventas = $answers->where('question_id', 1258)->first()->answer + $answers->where('question_id', 1259)->first()->answer + $answers->where('question_id', 1260)->first()->answer;
-				if($ventas <= 300000) {
-					$texto_respuesta = $recomendacion_a;
+				// Validacion con ventas
+				$vcomencial = $answers->where('question_id', 1395)->first();
+				if($vcomencial instanceof RespuestaEncuesta && $vcomencial->option_code_y == 1851)
+				{
+					$ventas = $answers->where('question_id', 1258)->first()->answer + $answers->where('question_id', 1259)->first()->answer + $answers->where('question_id', 1260)->first()->answer;
+					if($ventas <= 300000) {
+						$texto_respuesta = $recomendacion_a;
+					}else{
+						$texto_respuesta = $recomendacion_c;
+					}
 				}else{
 					$texto_respuesta = $recomendacion_c;
 				}
-
-			// No validacion comercial con ventas
 			}else{
 				$ventas = $answers->where('question_id', 1258)->first()->answer + $answers->where('question_id', 1259)->first()->answer + $answers->where('question_id', 1260)->first()->answer;
 				if($ventas <= 300000) {
@@ -366,7 +370,61 @@ class Innpulsa
 
 		$result->texto_carta = $texto_carta;
 		$result->texto_respuesta = $texto_respuesta;
+		$result->oportunidades = self::getOportunidades($answers, $scoring);
 		return $result;
+	}
+
+	public static function getOportunidades(Collection $answers, $scoring)
+	{
+		$oportunidades = $cursos = [];
+
+		$cursos['derechos_de_autor_y_emprendimiento_digital'] = ['url' => 'https://apps.co/cursos/propiedad-intelectual-derecho-de-autor-y-emprendim/', 'titulo' => 'Derechos de autor y emprendimiento digital', 'descripcion' => '', 'imagen' => ''];
+
+		$cursos['pacto_de_socios'] = ['url' => 'https://apps.co/cursos/el-pacto-de-socios/', 'titulo' => 'Pacto de socios', 'descripcion' => '', 'imagen' => ''];
+
+		$cursos['introduccion_a_la_inversion_angel'] = ['url' => 'http://redemprendedoresbavaria.net/aprende/cursos/emprendimiento/introduccion-a-la-inversion-angel', 'titulo' => 'Introducción a la inversión Ángel', 'descripcion' => '', 'imagen' => 'https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/2016/05/rnai-vehiculos-Inversion-angel.png'];
+
+		$cursos['negociacion_con_inversionistas'] = ['url' => 'http://redemprendedoresbavaria.net/aprende/cursos/emprendimiento/negociacion-inversionistas', 'titulo' => 'Negociación con inversionistas', 'descripcion' => 'Fortalecer competencias en cuento a la negociación con inversionistas, mejora las habilidades para un proceso de negociación exitoso.', 'imagen' => 'http://static.tuproyecto.com/images/courses/negociacion-inversionistas.jpg'];
+
+		$cursos['planeacion_financiera_para_emprendedores'] = ['url' => 'http://redemprendedoresbavaria.net/aprende/cursos/emprendimiento/planeacion-financiera-emprendedores', 'titulo' => 'Planeación financiera para emprendedores', 'descripcion' => 'Fortalecer competencias en cuanto a la planeación financiera.', 'imagen' => 'http://static.tuproyecto.com/images/courses/planeacion-financiera.jpg'];
+
+		$cursos['persuasion_para_ser_mas_efectivo_en_tu_negocio'] = ['url' => 'http://redemprendedoresbavaria.net/aprende/cursos/emprendimiento/persuasion', 'titulo' => 'Persuasión para ser mas efectivo en tu negocio', 'descripcion' => 'Persuasión para ser mas efectivo en tu negocio al interactuar con clientes, inversionistas y colaboradores.', 'imagen' => 'http://static.tuproyecto.com/images/courses/persuasion.jpg'];
+
+		$cursos['marca_personal'] = ['url' => 'http://redemprendedoresbavaria.net/aprende/cursos/emprendimiento/marca-personal', 'titulo' => 'Marca personal', 'descripcion' => 'Fortalecer competencia respecto al uso de la marca para fortalecer las acciones de la empresa.', 'imagen' => 'http://static.tuproyecto.com/images/courses/marca-personal.jpg'];
+
+		$cursos['investigacion_de_mercados_para_emprendedores'] = ['url' => 'http://redemprendedoresbavaria.net/aprende/cursos/emprendimiento/investigacion-mercados-emprendedores', 'titulo' => 'Investigación de mercados para emprendedores', 'descripcion' => 'La investigación de mercados nos da la fuente principal de la información, para analizar la pertinencia y validez de los supuestos planteados en tu modelo de negocios.', 'imagen' => 'http://static.tuproyecto.com/images/courses/investigacion-mercado-emprende.jpg'];
+
+		$cursos['accion_comercial_y_la_venta_moderna'] = ['url' => 'http://redemprendedoresbavaria.net/aprende/cursos/emprendimiento/accion-comercia-venta-moderna', 'titulo' => 'Acción comercial y la venta moderna', 'descripcion' => '', 'imagen' => 'http://static.tuproyecto.com/images/courses/e-comerce.jpg'];
+
+		$cursos['how_to_build_a_startup'] = ['url' => 'https://classroom.udacity.com/courses/ep245/lessons/48743167/concepts/487500570923', 'titulo' => 'How to build a startup',  'descripcion' => '', 'imagen' => ''];
+
+		$cursos['app_marketing'] = ['url' => 'https://classroom.udacity.com/courses/ud719', 'titulo' => 'App Marketing', 'descripcion' => '', 'imagen' => ''];
+
+		$cursos['monetize_your_android_app_with_ads'] = ['url' => 'https://classroom.udacity.com/courses/ud876-3/lessons/3987338872/concepts/58279000180923', 'titulo' => 'Monetize your android App with ads', 'descripcion' => '', 'imagen' => ''];
+
+		$cursos['get_your_startup_started'] = ['url' => 'https://classroom.udacity.com/courses/ud806/lessons/7585925729/concepts/77601697060923', 'titulo' => 'Get your startup started', 'descripcion' => '', 'imagen' => ''];
+
+		$cursos['generacion_de_idea_de_negocio'] = ['url' => 'http://www.unimooc.com/course/generacion-de-ideas-de-negocio/', 'titulo' => 'Generación de idea de negocio', 'descripcion' => '', 'imagen' => ''];
+
+		$cursos['coaching_para_emprendedores'] = ['url' => 'http://www.cursopedia.com/Ficha-Curso-de-coaching-para-emprendedores', 'titulo' => 'Coaching para emprendedores', 'descripcion' => '', 'imagen' => ''];
+
+		$oportunidades[] = $cursos['derechos_de_autor_y_emprendimiento_digital'];
+		$oportunidades[] = $cursos['pacto_de_socios'];
+		$oportunidades[] = $cursos['introduccion_a_la_inversion_angel'];
+		$oportunidades[] = $cursos['negociacion_con_inversionistas'];
+		$oportunidades[] = $cursos['planeacion_financiera_para_emprendedores'];
+		$oportunidades[] = $cursos['persuasion_para_ser_mas_efectivo_en_tu_negocio'];
+		$oportunidades[] = $cursos['marca_personal'];
+		$oportunidades[] = $cursos['investigacion_de_mercados_para_emprendedores'];
+		$oportunidades[] = $cursos['accion_comercial_y_la_venta_moderna'];
+		$oportunidades[] = $cursos['how_to_build_a_startup'];
+		$oportunidades[] = $cursos['app_marketing'];
+		$oportunidades[] = $cursos['monetize_your_android_app_with_ads'];
+		$oportunidades[] = $cursos['get_your_startup_started'];
+		$oportunidades[] = $cursos['generacion_de_idea_de_negocio'];
+		$oportunidades[] = $cursos['coaching_para_emprendedores'];
+
+		return $oportunidades;
 	}
 
 	public static function getResultScoreAdminManagement(Collection $answers)
