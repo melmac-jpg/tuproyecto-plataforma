@@ -171,12 +171,6 @@ class Innpulsa
 		// Empresa
 		$report->sector_interes = SectorInteres::getSectorByActivity($answers->where('question_id', 1234)->first()->answer)->nombre_sector_economico;
 
-		$report->ventas_curso = $answers->where('question_id', 1236)->first()->answer;
-		$report->ventas_ext_curso = $answers->where('question_id', 1240)->first()->answer;
-		$report->ventas_ext_2015 = $answers->where('question_id', 1241)->first()->answer;
-		$report->ventas_ext_2014 = $answers->where('question_id', 1242)->first()->answer;
-		$report->ventas_ext_2103 = $answers->where('question_id', 1243)->first()->answer;
-
 		// Bien o Servicio
 		$report->descripcion_servicio = $answers->where('question_id', 1255)->first()->answer;
 		$report->ventas_servicio_curso = $answers->where('question_id', 1260)->first()->answer;
