@@ -429,8 +429,8 @@ class Innpulsa
 			$oportunidades[] = $cursos['marca_personal'];
 			$oportunidades[] = $cursos['investigacion_de_mercados_para_emprendedores'];
 			$oportunidades[] = $cursos['accion_comercial_y_la_venta_moderna'];
-			$oportunidades[] = $cursos['app_marketing'];
-			$oportunidades[] = $cursos['monetize_your_android_app_with_ads'];
+			// $oportunidades[] = $cursos['app_marketing'];
+			// $oportunidades[] = $cursos['monetize_your_android_app_with_ads'];
 		}
 
 		// Humano 0 - 16
@@ -439,7 +439,7 @@ class Innpulsa
 			$oportunidades[] = $cursos['coaching_para_emprendedores'];
 		}
 
-		$oportunidades[] = $cursos['get_your_startup_started'];
+		// $oportunidades[] = $cursos['get_your_startup_started'];
 		$oportunidades[] = $cursos['generacion_de_idea_de_negocio'];
 		$oportunidades[] = $cursos['how_to_build_a_startup'];
 		return $oportunidades;
