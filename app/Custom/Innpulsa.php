@@ -172,12 +172,12 @@ class Innpulsa
 		$report->sector_interes = SectorInteres::getSectorByActivity($answers->where('question_id', 1234)->first()->answer)->nombre_sector_economico;
 
 		// Diagnostico
-		$report->data_general = self::getResultGeneral($answers, $user);
 		$report->data_admin_management = self::getResultScoreAdminManagement($answers);
 		$report->data_human_management = self::getResultScoreHumanManagement($answers);
 		$report->data_financial_management = self::getResultScoreFinancialManagement($answers);
 		$report->data_commercial_management = self::getResultScoreCommercialManagement($answers);
 		$report->data_production_management = self::getResultScoreProductionManagement($answers);
+		$report->data_general = self::getResultGeneral($answers, $user, $report);
 
 		// Financiero
 		$report->cash_flow = self::getCashFlow($answers);
@@ -191,7 +191,7 @@ class Innpulsa
 		return $report;
 	}
 
-	public static function getResultGeneral(Collection $answers, Usuario $user)
+	public static function getResultGeneral(Collection $answers, Usuario $user, $report)
 	{
 		$result = new \stdClass();
 		$texto_respuesta = '';
@@ -274,16 +274,27 @@ class Innpulsa
                         END)
                         ELSE 0 END) +
                     (CASE WHEN (pregunta_encuesta.codigo_pregunta_encuesta = 1395 and respuesta_encuesta.codigo_opcion_encuesta = 1851)
-                        THEN ( CASE
-                            WHEN (
-                                (
-                                    SELECT SUM(COALESCE(resp.texto_respuesta_encuesta::double precision, 0))
-                                    FROM core.respuesta_encuesta as resp WHERE resp.codigo_usuario = respuesta_encuesta.codigo_usuario
-                                    and resp.codigo_pregunta_encuesta in (1258, 1259, 1260)
-                                ) < 300000
-                            ) THEN -100 ELSE 0 END)
-                        ELSE 0 END
-                    )
+                            THEN (
+                                CASE WHEN (
+                                    (
+                                        (SELECT SUM(COALESCE(resp.texto_respuesta_encuesta::double precision, 0))
+                                        FROM core.respuesta_encuesta as resp WHERE resp.codigo_usuario = respuesta_encuesta.codigo_usuario
+                                        and ( resp.codigo_pregunta_encuesta = 1236 or
+                                            (resp.codigo_pregunta_encuesta = 1393 and resp.codigo_opcion_encuesta = 1842
+                                                and resp.cor_codigo_opcion_encuesta in (1856, 1857, 1858) )
+                                        )
+                                        ) < 300000
+                                    )
+                                    AND
+                                    (
+                                        (SELECT SUM(COALESCE(resp.texto_respuesta_encuesta::double precision, 0))
+                                        FROM core.respuesta_encuesta as resp WHERE resp.codigo_usuario = respuesta_encuesta.codigo_usuario
+                                        and resp.codigo_pregunta_encuesta in (1258, 1259, 1260)
+                                        ) < 300000
+                                    )
+                                ) THEN -100 ELSE 0 END)
+                            ELSE 0 END
+                        )
                 ) AS total_evaluation
             ')
         );
@@ -358,21 +369,21 @@ class Innpulsa
 
 		$result->texto_carta = $texto_carta;
 		$result->texto_respuesta = $texto_respuesta;
-		$result->oportunidades = self::getOportunidades($answers, $scoring);
+		$result->oportunidades = self::getOportunidades($answers, $scoring, $report);
 		return $result;
 	}
 
-	public static function getOportunidades(Collection $answers, $scoring)
+	public static function getOportunidades(Collection $answers, $scoring, $report)
 	{
 		$oportunidades = $cursos = [];
 
-		$cursos['derechos_de_autor_y_emprendimiento_digital'] = ['url' => 'https://apps.co/cursos/propiedad-intelectual-derecho-de-autor-y-emprendim/', 'titulo' => 'Derechos de autor y emprendimiento digital', 'descripcion' => '', 'imagen' => 'https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/courses/cursos-no-imagen.png'];
+		$cursos['derechos_de_autor_y_emprendimiento_digital'] = ['url' => 'https://apps.co/cursos/propiedad-intelectual-derecho-de-autor-y-emprendim/', 'titulo' => 'Derechos de autor y emprendimiento digital', 'descripcion' => '', 'imagen' => 'http://static.tuproyecto.com/images/courses/motivacion-emprendedores.jpg'];
 
-		$cursos['pacto_de_socios'] = ['url' => 'https://apps.co/cursos/el-pacto-de-socios/', 'titulo' => 'Pacto de socios', 'descripcion' => '', 'imagen' => 'https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/courses/cursos-no-imagen.png'];
+		$cursos['pacto_de_socios'] = ['url' => 'https://apps.co/cursos/el-pacto-de-socios/', 'titulo' => 'Pacto de socios', 'descripcion' => '', 'imagen' => 'http://static.tuproyecto.com/images/courses/plan-financiero-servicios.jpg'];
 
 		$cursos['introduccion_a_la_inversion_angel'] = ['url' => 'http://aldeainnpulsa.com/aprende/cursos/emprendimiento/introduccion-a-la-inversion-angel', 'titulo' => 'Introducción a la inversión Ángel', 'descripcion' => '', 'imagen' => 'https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/2016/05/rnai-vehiculos-Inversion-angel.png'];
 
-		$cursos['negociacion_con_inversionistas'] = ['url' => 'http://aldeainnpulsa.com/aprende/cursos/emprendimiento/negociacion-inversionistas', 'titulo' => 'Negociación con inversionistas', 'descripcion' => 'Fortalecer competencias en cuento a la negociación con inversionistas, mejora las habilidades para un proceso de negociación exitoso.', 'imagen' => 'http://static.tuproyecto.com/images/courses/negociacion-inversionistas.jpg'];
+		$cursos['negociacion_con_inversionistas'] = ['url' => 'http://aldeainnpulsa.com/aprende/cursos/emprendimiento/negociacion-con-inversionistas', 'titulo' => 'Negociación con inversionistas', 'descripcion' => 'Fortalecer competencias en cuento a la negociación con inversionistas, mejora las habilidades para un proceso de negociación exitoso.', 'imagen' => 'http://static.tuproyecto.com/images/courses/negociacion-inversionistas.jpg'];
 
 		$cursos['planeacion_financiera_para_emprendedores'] = ['url' => 'http://aldeainnpulsa.com/aprende/cursos/emprendimiento/planeacion-financiera-emprendedores', 'titulo' => 'Planeación financiera para emprendedores', 'descripcion' => 'Fortalecer competencias en cuanto a la planeación financiera.', 'imagen' => 'http://static.tuproyecto.com/images/courses/planeacion-financiera.jpg'];
 
@@ -384,41 +395,60 @@ class Innpulsa
 
 		$cursos['accion_comercial_y_la_venta_moderna'] = ['url' => 'http://aldeainnpulsa.com/aprende/cursos/emprendimiento/accion-comercia-venta-moderna', 'titulo' => 'Acción comercial y la venta moderna', 'descripcion' => '', 'imagen' => 'http://static.tuproyecto.com/images/courses/e-comerce.jpg'];
 
-		$cursos['how_to_build_a_startup'] = ['url' => 'https://classroom.udacity.com/courses/ep245/lessons/48743167/concepts/487500570923', 'titulo' => 'How to build a startup',  'descripcion' => '', 'imagen' => 'https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/courses/cursos-no-imagen.png'];
+		$cursos['how_to_build_a_startup'] = ['url' => 'https://classroom.udacity.com/courses/ep245/lessons/48743167/concepts/487500570923', 'titulo' => 'How to build a startup',  'descripcion' => '', 'imagen' => 'http://static.tuproyecto.com/images/courses/canvas-model-1.jpg'];
 
-		$cursos['app_marketing'] = ['url' => 'https://classroom.udacity.com/courses/ud719', 'titulo' => 'App Marketing', 'descripcion' => '', 'imagen' => 'https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/courses/cursos-no-imagen.png'];
+		$cursos['app_marketing'] = ['url' => 'https://classroom.udacity.com/courses/ud719', 'titulo' => 'App Marketing', 'descripcion' => '', 'imagen' => 'http://static.tuproyecto.com/images/courses/industry-1.jpg'];
 
-		$cursos['monetize_your_android_app_with_ads'] = ['url' => 'https://classroom.udacity.com/courses/ud876-3/lessons/3987338872/concepts/58279000180923', 'titulo' => 'Monetize your android App with ads', 'descripcion' => '', 'imagen' => 'https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/courses/cursos-no-imagen.png'];
+		$cursos['monetize_your_android_app_with_ads'] = ['url' => 'https://classroom.udacity.com/courses/ud876-3/lessons/3987338872/concepts/58279000180923', 'titulo' => 'Monetize your android App with ads', 'descripcion' => '', 'imagen' => 'http://static.tuproyecto.com/images/courses/e-comerce.jpg'];
 
-		$cursos['get_your_startup_started'] = ['url' => 'https://classroom.udacity.com/courses/ud806/lessons/7585925729/concepts/77601697060923', 'titulo' => 'Get your startup started', 'descripcion' => '', 'imagen' => 'https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/courses/cursos-no-imagen.png'];
+		$cursos['get_your_startup_started'] = ['url' => 'https://classroom.udacity.com/courses/ud806/lessons/7585925729/concepts/77601697060923', 'titulo' => 'Get your startup started', 'descripcion' => '', 'imagen' => 'http://static.tuproyecto.com/images/courses/comunicacion-escrita.jpg'];
 
-		$cursos['generacion_de_idea_de_negocio'] = ['url' => 'http://www.unimooc.com/course/generacion-de-ideas-de-negocio/', 'titulo' => 'Generación de idea de negocio', 'descripcion' => '', 'imagen' => 'https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/courses/cursos-no-imagen.png'];
+		$cursos['generacion_de_idea_de_negocio'] = ['url' => 'http://www.unimooc.com/course/generacion-de-ideas-de-negocio/', 'titulo' => 'Generación de idea de negocio', 'descripcion' => '', 'imagen' => 'http://static.tuproyecto.com/images/courses/investigacion-mercado-emprende.jpg'];
 
-		$cursos['coaching_para_emprendedores'] = ['url' => 'http://www.cursopedia.com/Ficha-Curso-de-coaching-para-emprendedores', 'titulo' => 'Coaching para emprendedores', 'descripcion' => '', 'imagen' => 'https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/courses/cursos-no-imagen.png'];
+		$cursos['coaching_para_emprendedores'] = ['url' => 'http://www.cursopedia.com/Ficha-Curso-de-coaching-para-emprendedores', 'titulo' => 'Coaching para emprendedores', 'descripcion' => '', 'imagen' => 'http://static.tuproyecto.com/images/courses/plan-financiero-comerciales.jpg'];
 
-		$oportunidades[] = $cursos['derechos_de_autor_y_emprendimiento_digital'];
-		$oportunidades[] = $cursos['pacto_de_socios'];
-		$oportunidades[] = $cursos['introduccion_a_la_inversion_angel'];
-		$oportunidades[] = $cursos['negociacion_con_inversionistas'];
-		$oportunidades[] = $cursos['planeacion_financiera_para_emprendedores'];
-		$oportunidades[] = $cursos['persuasion_para_ser_mas_efectivo_en_tu_negocio'];
-		$oportunidades[] = $cursos['marca_personal'];
-		$oportunidades[] = $cursos['investigacion_de_mercados_para_emprendedores'];
-		$oportunidades[] = $cursos['accion_comercial_y_la_venta_moderna'];
-		$oportunidades[] = $cursos['how_to_build_a_startup'];
-		$oportunidades[] = $cursos['app_marketing'];
-		$oportunidades[] = $cursos['monetize_your_android_app_with_ads'];
+		// Administrativo 0 - 8
+		if($report->data_admin_management->total < 8)
+		{
+			$oportunidades[] = $cursos['derechos_de_autor_y_emprendimiento_digital'];
+			$oportunidades[] = $cursos['pacto_de_socios'];
+		}
+
+		// Financiera 0 - 16
+		if($report->data_financial_management->total < 16)
+		{
+			$oportunidades[] = $cursos['introduccion_a_la_inversion_angel'];
+			$oportunidades[] = $cursos['negociacion_con_inversionistas'];
+			$oportunidades[] = $cursos['planeacion_financiera_para_emprendedores'];
+		}
+
+		// Comercial 0 - 16
+		if($report->data_commercial_management->total < 16)
+		{
+			$oportunidades[] = $cursos['persuasion_para_ser_mas_efectivo_en_tu_negocio'];
+			$oportunidades[] = $cursos['marca_personal'];
+			$oportunidades[] = $cursos['investigacion_de_mercados_para_emprendedores'];
+			$oportunidades[] = $cursos['accion_comercial_y_la_venta_moderna'];
+			$oportunidades[] = $cursos['app_marketing'];
+			$oportunidades[] = $cursos['monetize_your_android_app_with_ads'];
+		}
+
+		// Humano 0 - 16
+		if($report->data_human_management->total < 16)
+		{
+			$oportunidades[] = $cursos['coaching_para_emprendedores'];
+		}
+
 		$oportunidades[] = $cursos['get_your_startup_started'];
 		$oportunidades[] = $cursos['generacion_de_idea_de_negocio'];
-		$oportunidades[] = $cursos['coaching_para_emprendedores'];
-
+		$oportunidades[] = $cursos['how_to_build_a_startup'];
 		return $oportunidades;
 	}
 
 	public static function getResultScoreAdminManagement(Collection $answers)
 	{
 		$result = new \stdClass();
-		$score_admin_management = $answers->where('question_id', 1261)->first()->score_option+$answers->where('question_id', 1262)->first()->score_option+$answers->where('question_id', 1263)->first()->score_option+$answers->where('question_id', 1264)->first()->score_option;
+		$score_admin_management = $answers->where('question_id', 1261)->first()->score_option+$answers->where('question_id', 1262)->first()->score_option+$answers->where('question_id', 1263)->first()->score_option + $answers->where('question_id', 1264)->first()->score_option;
 		$texto_respuesta = "";
 
 		if($score_admin_management<8){
@@ -429,6 +459,7 @@ class Innpulsa
 			$texto_respuesta = "<p>Su empresa tiene claramente definido el norte y las metas a alcanzar en el mediano plazo, es importante asegurarse que este norte y las metas sean conocidas y acogidas por cada uno de los colaboradores de su empresa, que cada uno de ellos se sienta identificado con la razón de ser de la compañía, y  que este sentido de pertenencia se trasmita a sus clientes y aliados.</p><p>Es primordial seguir fortaleciendo las relaciones con sus clientes, pues ellos son la fuente de potenciales mejoras a sus productos y servicios actuales, y junto con información del entorno ofrecerán insumos para desarrollar nuevos productos o servicios.</p>";
 		}
 		$result->texto_respuesta = $texto_respuesta;
+		$result->total = $score_admin_management;
 		$result->score = round($score_admin_management/4);
 		return $result;
 	}
@@ -446,6 +477,7 @@ class Innpulsa
 			$texto_respuesta = "<p>La empresa ya implementa innovaciones al interior de la compañía, es recomendable que fortalezcan su articulación con el ecosistema de innovación y emprendimiento, y se apalanquen en instrumentos de fomento a la Ciencia, tecnología e innovación, lo cual les permitirá acelerar este proceso innovador y mantenerse a la vanguardia en su industria.</p>";
 		}
 		$result->texto_respuesta = $texto_respuesta;
+		$result->total = $score_human_management;
 		$result->score = round($score_human_management/4);
 		return $result;
 	}
@@ -463,6 +495,7 @@ class Innpulsa
 			$texto_respuesta = "<p>Su empresa cuenta con una organización financiera que le permite estar al tanto de las transacciones realizadas por su empresa, se recomienda hacer una revisión y comparación periódica de estos y utilizar y analizar  indicadores  que le permitan determinar el estado de su empresa en términos de crecimiento,  liquidez, eficiencia, desempeño, productividad, entre otros. Se recomienda hacer una revisión periódica de los indicadores financieros para medir la efectividad de sus acciones en el mercado y de su negocio en el tiempo.</p>";
 		}
 		$result->texto_respuesta = $texto_respuesta;
+		$result->total = $score_financial_management;
 		$result->score = round($score_financial_management/4);
 		return $result;
 	}
@@ -480,6 +513,7 @@ class Innpulsa
 			$texto_respuesta = "<p>Su empresa se encuentra en un nivel óptimo en el  área de mercadeo y ventas dado que tiene plenamente identificado a su cliente objetivo y su diferencial vs la competencia. No obstante, es importante que la empresa alimente el deseo de ser la número uno en el mercado que atiende, para lo cual se le recomienda que desarrolle plan de expansión de mercado, en dónde contemple nuevos nichos de mercado, posibilidades de internacionalización y su potencial de desarrollar nuevos productos y/o servicios.</p>";
 		}
 		$result->texto_respuesta = $texto_respuesta;
+		$result->total = $score_comercial_management;
 		$result->score = round($score_comercial_management/4);
 		return $result;
 	}
@@ -497,6 +531,7 @@ class Innpulsa
 			$texto_respuesta = "<p>Su empresa se encuentra en un nivel óptimo en el área de producción, puesto que tiene plenamente definido un proceso de calculo de precio de venta de sus productos y servicios, determinada su capacidad instalada, y cumple con la normatividad vigente.</p><p>Es importante, gestionar una comunicación eficiente entre las áreas de mercadeo y la de producción para incorporar mejora a sus procesos de cara a la satisfacción de los clientes.</p>";
 		}
 		$result->texto_respuesta = $texto_respuesta;
+		$result->total = $score_production_management;
 		$result->score = round($score_production_management/4);
 		return $result;
 	}
