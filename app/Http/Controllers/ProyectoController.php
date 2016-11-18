@@ -397,4 +397,44 @@ class ProyectoController extends Controller {
 		}
 		return View::make('core/project/main', $data);
 	}
+
+	/**
+	* Display the resource from url.
+	*
+	* @param  String  $category
+	* @param  String  $project
+	* @return Response
+	*/
+	public function showPrograms($id)
+	{
+		// Type encrypt params
+		switch (Input::has('type')) {
+		    case 'encrypt':
+				// Decrypt src-params
+				list($codigo_usuario) = TuProyecto::decryptSrcParams($id);
+				if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
+					App::abort(403);
+		 		}
+		 		$user = Entidad::select('usuario.*','entidad.codigo_entidad','entidad.seg_codigo_usuario')
+		 			->join('seguridad.usuario', 'usuario.codigo_usuario', '=', 'entidad.codigo_usuario')
+		 			->where('entidad.codigo_usuario', '=', $codigo_usuario)
+		 			->first();
+		        break;
+		    default:
+				$user = Entidad::getEntityUrl($id);
+				break;
+		}
+
+		if(!$user instanceof Entidad) {
+            App::abort(404);
+		}
+		if (Request::ajax()) {
+			return Response::json(Entidad::buildEntity($user));
+		}
+
+		$data = [];
+		$data['entity'] = $user;
+		return View::make('core/project/main', $data);
+	}
+
 }
