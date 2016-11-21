@@ -6,11 +6,11 @@
 <head>
 	@include('public.meta')
 
-	{!! HTML::style('css/vendor.min.2294191c45fef7cf.css') !!}
+	{!! HTML::style('css/vendor.min.2042e72535be6fd3.css') !!}
 	@if( !in_array(Request::segment(1), ['muro', 'foro']) )
-		{!! HTML::style('css/application.f79e9196f118633a.css') !!}
+		{!! HTML::style('css/application.78cf380e139b712f.css') !!}
 	@else
-		{!! HTML::style('css/app.082e58e8da813bcf.css') !!}
+		{!! HTML::style('css/app.f72e7ec5607ec0e3.css') !!}
 	@endif
 	{!! HTML::style('css/institution/'.App\RegistroSesion::getInstitutionSlug().'.css') !!}
 
@@ -129,8 +129,8 @@
 	{{-- js libraries --}}
     <script>window.document.url = "{{ URL::to('/') }}";</script>
     {{-- Libraries so: jQuery, foundation, underscore, backbone --}}
-	{!! HTML::script('js/vendor/vendor.min.d9ae1789f92fedbb.js') !!}
-	{!! HTML::script('js/app.min.a6a46272eb656098.js') !!}
+	{!! HTML::script('js/vendor/vendor.min.86c3dcfe01d58e1a.js') !!}
+	{!! HTML::script('js/app.min.5aacb19b732cfa05.js') !!}
 
 	@if (Auth::check() && $app->environment('production'))
 		{{-- Realtime script --}}
