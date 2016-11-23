@@ -54,7 +54,7 @@
 					<div class="small-12 columns">
 						<h2 class="clean-header thin-header hpanel-title white-text">
 							Proyectos
-							<span class="icon-circle small sky-blue icon-30 vcenter icon-hpanel">
+							<span class="icon-circle xsmall sky-blue icon-24 vcenter icon-hpanel">
 								<i class="mdi mdi-clipboard-text"></i>
 							</span>
 						</h2>
@@ -63,10 +63,10 @@
 			</div>
 
 			{{-- submenu navigation project --}}
-			<div id="project-submenu-nav" class="wrapper-submenu-section inst-dgradient-secondary">
+			<div id="project-submenu-nav" class="wrapper-submenu-section inst-endbgcolor-secondary">
 				<div class="row">
 					<div class="small-12 columns">
-						<ul id="project-tabs-navs" class="tabs-sub-nav-alt tabs-route inline-list-items text-left" data-tab data-tab-init="is_hover:false">
+						<ul id="project-tabs-navs" class="tabs-sub-nav-alt tabs-route text-left" data-tab data-tab-init="is_hover:false">
 							<li class="tab-title <%- type == 'principal' ? 'active' : '' %>">
 								<a href="<%- Route.route('proyecto.index') %>" title="Principal" class="linkto-inst-color">Principal</a>
 							</li>
@@ -236,7 +236,7 @@
 					<div class="small-12 columns">
 						<h2 class="clean-header thin-header hpanel-title white-text">
 							Proyectos
-							<span class="icon-circle small sky-blue icon-30 vcenter icon-hpanel">
+							<span class="icon-circle xsmall sky-blue icon-24 vcenter icon-hpanel">
 								<i class="mdi mdi-clipboard-text"></i>
 							</span>
 						</h2>
@@ -527,9 +527,11 @@
 												<div class="field-editing content-form-editing">
 													{{-- Render template edit form--}}
 												</div>
-												<ul class="list-members-project tablet-block-grid-2">
-													{{-- Render views item of members --}}
-												</ul>
+												<div class="content-members-project-info content-data-list">
+													<ul class="list-members-project mobile-block-grid-1 tablet-block-grid-2 browse-list-users">
+														{{-- Render views item of members --}}
+													</ul>
+												</div>
 											</div>
 
 											<div id="project-sponsor-container" class="editable-item">

@@ -406,37 +406,33 @@
 
 {{-- member item project --}}
 <script type="text/template" id="member-item-project-tpl">
-	<div class="row valign-middle">
-		<div class="small-9 columns">
-			<ul class="inline-list-grid pending-user-card align-top no-bullet">
-				<li class="has-image">
-					<a href="<%= window.Misc.urlFull( Route.route('proyecto.proyecto', {'proyecto': nickname_usuario}) ) %>" class="post-avatar" title="<%- nombre_usuario %>">
-						<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="" class="rounded-img size45">
-					</a>
-				</li>
-				<li>
-					<ul class="no-bullet">
-						<li>
-							<a href="<%= window.Misc.urlFull( Route.route('proyecto.proyecto', {'proyecto': nickname_usuario }) ) %>" title="<%- nombre_usuario %>" class="name-user text-md">
-								<%- nombre_usuario %>
-							</a>
-						</li>
-						<li>
-							<span class="light-text text-sm">
-								<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
-									<span><%- nombre_ciudad %>, <%- nombre_pais %></span><span class="vertical-separator">&VerticalSeparator;</span>
-								<% } %>
-							</span>
-						</li>
-						<li>
-							<span class="text-xsm "><%- nombre_rol_usuario_grupo %></span>
-							<a href="#" title="Borrar" class="close remove-member">&#215;</a>
-						</li>
-					</ul>
-				</li>
-
-			</ul>
-		</div>
+	<div class="item-wrap-list radius">
+		<ul class="inline-list-grid align-center">
+			<li class="has-image">
+				<a href="<%= window.Misc.urlFull( Route.route('proyecto.proyecto', {'proyecto': nickname_usuario}) ) %>" class="item-thumb" title="<%- window.Misc.strToNickname(nickname_usuario) %>">
+					<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>" class="rounded-img size70">
+				</a>
+			</li>
+			<li>
+				<ul class="no-bullet">
+					<li>
+						<h6 class="carduser-namename-user bold-header gray-dark-text clean-header is-hovered"><a href="<%= window.Misc.urlFull( Route.route('proyecto.proyecto', {'proyecto': nickname_usuario }) ) %>" title="<%- nombre_usuario %>" class="is-hovered"><%- nombre_usuario %></a></h6>
+					</li>
+					<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
+						<li><span class="light-text text-md linear-span"><%- nombre_ciudad %>, <%- nombre_pais %></span></li>
+					<% } %>
+					<li>
+						<span class="text-md linear-span gray-dark-text"><%- nombre_rol_usuario_grupo %></span>
+					</li>
+				</ul>
+			</li>
+			<li>
+				<a href="#" title="Borrar" class="close remove-member">&#215;</a>
+				<ul id="buttons-connect-friendship" class="stages-friendship-user right">
+					{{-- Render buttoms follows --}}
+				</ul>
+			</li>
+		</ul>
 	</div>
 </script>
 

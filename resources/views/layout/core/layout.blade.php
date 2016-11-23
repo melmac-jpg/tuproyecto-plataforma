@@ -6,11 +6,11 @@
 <head>
 	@include('public.meta')
 
-	{!! HTML::style('css/vendor.min.2294191c45fef7cf.css') !!}
+	{!! HTML::style('css/vendor.min.css') !!}
 	@if( !in_array(Request::segment(1), ['muro', 'foro']) )
-		{!! HTML::style('css/application.f79e9196f118633a.css') !!}
+		{!! HTML::style('css/application.css') !!}
 	@else
-		{!! HTML::style('css/app.082e58e8da813bcf.css') !!}
+		{!! HTML::style('css/app.css') !!}
 	@endif
 	{!! HTML::style('css/institution/'.App\RegistroSesion::getInstitutionSlug().'.css') !!}
 
@@ -22,64 +22,33 @@
 		@include('public.woopra')
 	@endif
 
-	{{-- <style>
-		svg[id*='svgSived'] {
-            background-color: #FFFFFF;
-			position: fixed;
-			left: 0px;
-			top: 0px;
-			width: 100%;
-			height: 100%;
-			z-index: 1000;
-        }
-	</style> --}}
-
 	{{-- Modernizr --}}
 	{!! HTML::script('js/vendor/modernizr.min.js') !!}
+
 </head>
 <body>
 	<!--[if lt IE 7]>
 		<p class="browsehappy">You are using an <strong>outdated</strong> browser. Please <a href="http://browsehappy.com/">upgrade your browser</a> to improve yourhttp://open.spotify.com/track/4sFbojhVXQv7dBC9PVCcRn experience.</p>
 	<![endif]-->
 
+	{{-- preloader full screen --}}
+	<div id="preloader-wrapper">
+		<div id="preloader">
+			<div class="spinner-preloader">
+				<div class="double-bounce1"></div>
+				<div class="double-bounce2"></div>
+			</div>
+		</div>
+
+		<div class="preloader-diagonal-wrap">
+			<div class="preloader-section loader-section-0"></div>
+			<div class="preloader-section loader-section-1"></div>
+		</div>
+    </div>
+
 	{{-- Header Site --}}
 	<header id="header-wrap" class="fixed">
 		@include('layout.core.header')
-		@if (Auth::check() && Auth::user()->tipo_usuario == App\Usuario::typeUser('person') && App\RegistroSesion::institution()->botones_creacion)
-			<div class="full-width content-btn-create">
-				<div class="drop-plus-create">
-					{{-- <a data-dropdown="drop-opt-create" data-options="is_hover:false" aria-controls="drop-opt-create" aria-expanded="false" class="btn-plus-create md-animated-icon md-plus__icon bubbleback md-circle circle-shadow inst-bgcolor right" tabindex="-1">
-						<span class="md-plus__layer"></span>
-					</a> --}}
-					<ul id="drop-opt-create" class="drop-opt-create" data-dropdown-content aria-hidden="true">
-						<!--<li>
-							<a href="#" class="create-project" data-reveal-id="modal-create-idea">
-								<label class="label radius">{{Lang::get('project.new.idea')}}</label>
-								<span class="icon-drop icon-circle-o circle-shadow inst-color-invert inst-bgcolor-invert"><i class="mdi mdi-lightbulb"></i></span>
-							</a>
-						</li>-->
-						<li>
-							<a href="#" class="create-project" data-reveal-id="modal-create-project">
-								<label class="label radius">{{Lang::get('project.new.project')}}</label>
-								<span class="icon-drop icon-circle-o circle-shadow inst-color-invert inst-bgcolor-invert"><i class="mdi mdi-clipboard-text"></i></span>
-							</a>
-						</li>
-						<li>
-							<a href="#" class="" data-reveal-id="modal-create-group">
-								<label class="label radius">{{Lang::get('project.new.group')}}</label>
-								<span class="icon-drop icon-circle-o circle-shadow inst-color-invert inst-bgcolor-invert"><i class="mdi mdi-account-multiple"></i></span>
-							</a>
-						</li>
-						<li>
-							<a href="#" class="" data-reveal-id="modal-create-company">
-								<label class="label radius">{{Lang::get('project.new.company')}}</label>
-								<span class="icon-drop icon-circle-o circle-shadow inst-color-invert inst-bgcolor-invert"><i class="mdi mdi-briefcase"></i></span>
-							</a>
-						</li>
-					</ul>
-				</div>
-			</div>
-		@endif
 	</header>
 	{{-- Main menu options --}}
 	@include('layout.mainmenu')
@@ -118,6 +87,8 @@
 			<a class="exit-off-canvas"></a>
 
 		</div>
+
+		</div>
 		@if (Auth::check())
 			{{-- Modal create project --}}
 			{{-- Templates Js --}}
@@ -129,12 +100,12 @@
 	{{-- js libraries --}}
     <script>window.document.url = "{{ URL::to('/') }}";</script>
     {{-- Libraries so: jQuery, foundation, underscore, backbone --}}
-	{!! HTML::script('js/vendor/vendor.min.7fec825ec18c0243.js') !!}
-	{!! HTML::script('js/app.min.0d42100ae9ff7e0a.js') !!}
+	{!! HTML::script('js/vendor/vendor.min.js') !!}
+	{!! HTML::script('js/app.min.js') !!}
 
 	@if (Auth::check() && $app->environment('production'))
 		{{-- Realtime script --}}
-		{!! HTML::script('js/realtime.app.9443b857070c3666.js') !!}
+		{!! HTML::script('js/realtime.app.js') !!}
 	@endif
 
 	{{-- Facebook SDK --}}

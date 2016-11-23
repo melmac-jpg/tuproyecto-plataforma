@@ -52,7 +52,7 @@
 				<div class="small-12 columns">
 					<h2 class="clean-header thin-header hpanel-title white-text">
 						{{ transtp('evaluations.title') }}
-						<span class="icon-circle small sky-blue icon-30 vcenter icon-hpanel">
+						<span class="icon-circle xsmall sky-blue icon-24 vcenter icon-hpanel">
 							<i class="mdi mdi-file-chart"></i>
 						</span>
 					</h2>

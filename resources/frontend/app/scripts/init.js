@@ -1907,6 +1907,13 @@ var app = app || {};
     	});
     }
 
+    // Stop preloader screen
+    function stopPreloaderScreen () {
+		setTimeout(function(){
+			$('body').addClass('loaded');
+		}, 1000);
+    }
+
 	//Init Foundation Plugins
 	//-----------------------
 	$(document).foundation({
@@ -2095,41 +2102,7 @@ var app = app || {};
 		window.initComponent = new InitComponent();
 		window.initComponent.initialize();
 
-		// $('svg[id*="svgSived"]').hide('fast');
+		stopPreloaderScreen();
 	});
-
-	// (function (window, document, undefined) {
-	// 	var jsonfile = "{{ URL::to('/js/vendor/loader4.json') }}",
-	//         fps = 24,
-	//         width = 1200,
-	//         height = 800,
-	//         AJAX_req;
-
-	//     AJAX_JSON_Req(jsonfile);
-
-	//     function handle_AJAX_Complete() {
-	//         if( AJAX_req.readyState == 4 && AJAX_req.status == 200 )
-	//         {
-	//             json = JSON.parse(AJAX_req.responseText);
-	//             comp = new SVGAnim(
-	// 	                           json,
-	// 	                           width,
-	// 	                           height,
-	// 	                           fps
-	//                            );
-
-	//         }
-	//     }
-
-	//     function AJAX_JSON_Req( url ) {
-	//         AJAX_req = new XMLHttpRequest();
-	//         AJAX_req.open("GET", url, true);
-	//         AJAX_req.setRequestHeader("Content-type", "application/json");
-
-	//         AJAX_req.onreadystatechange = handle_AJAX_Complete;
-	//         AJAX_req.send();
-	//     }
-
-	// })(this, this.document);
 
 })(jQuery, this, this.document);
