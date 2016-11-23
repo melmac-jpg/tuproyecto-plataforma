@@ -129,9 +129,6 @@
 					<li>
 						<span class="text-sm thin-text gray-base-text">Fase: <span class="dark-text"><%- nombre_fase %></span></span>
 					</li>
-					<li>
-						<a href="<%- Route.route('evaluacion.show', {'evaluacion' : nickname_usuario_proyecto, 'phase': url_fase }) %>" class="inst-color-secondary text-xmd bold-text"><%- evaluation ? 'Consultar' : 'Evaluar' %></a>
-					</li>
 				</ul>
 			</div>
 
@@ -148,7 +145,7 @@
 				<div class="small-12 columns">
 					<h2 class="clean-header thin-header hpanel-title white-text">
 						{{ transtp('evaluations.title') }}
-						<span class="icon-circle small sky-blue icon-30 vcenter icon-hpanel">
+						<span class="icon-circle xsmall sky-blue icon-24 vcenter icon-hpanel">
 							<i class="mdi mdi-file-chart"></i>
 						</span>
 					</h2>

@@ -16,6 +16,8 @@ class Innpulsa
 
 	public static $program_challenge = 113;
 
+	public static $stage_challenge = 134;
+
 	/**
 	 * Custom actions send mail challenge.
 	 *
@@ -445,11 +447,61 @@ class Innpulsa
 		return $oportunidades;
 	}
 
+	public static function getAverages($questions, $sector = null)
+	{
+		$query = RegistroFaseUsuario::query();
+
+		$query->select(DB::raw('SUM(puntaje_opcion_encuesta) / 4 as promedio', 'registro_fase_usuario.codigo_usuario'));
+
+		$query->join('core.respuesta_encuesta','registro_fase_usuario.codigo_usuario','=','respuesta_encuesta.codigo_usuario');
+		$query->join('core.pregunta_encuesta','respuesta_encuesta.codigo_pregunta_encuesta','=','pregunta_encuesta.codigo_pregunta_encuesta');
+     	$query->leftjoin('core.opcion_encuesta','respuesta_encuesta.codigo_opcion_encuesta','=','opcion_encuesta.codigo_opcion_encuesta');
+
+        $query->where('pregunta_encuesta.codigo_encuesta', '=', self::$challenge);
+        $query->where('pregunta_encuesta.codigo_estado', '=', Estado::getState('active'));
+        $query->where('respuesta_encuesta.codigo_estado', Estado::getState('active'));
+        $query->where('registro_fase_usuario.codigo_estado', Estado::getState('active'));
+        $query->where('registro_fase_usuario.codigo_fase', self::$stage_challenge);
+        $query->whereIn('pregunta_encuesta.codigo_pregunta_encuesta', $questions);
+
+        if($sector != ''){
+        	$query->whereIn('registro_fase_usuario.codigo_usuario', function($query) use ($sector)
+		    {
+		        $query->select(DB::raw(' codigo_usuario
+			 		from "core"."respuesta_encuesta"
+					left join "core"."sector_interes" on "respuesta_encuesta"."texto_respuesta_encuesta"::integer = "sector_interes"."codigo_sector_interes"
+					where respuesta_encuesta.codigo_pregunta_encuesta = 1234
+			 		and sector_interes.codigo_sector_economico = '.$sector.' '));
+		    });
+        }
+
+        $query->groupBy('registro_fase_usuario.codigo_usuario');
+
+        $average = DB::table( DB::raw("({$query->toSql()}) as query") )
+		    ->mergeBindings($query->getQuery())
+		    ->avg('promedio');
+
+	    return round($average,1);
+	}
+
 	public static function getResultScoreAdminManagement(Collection $answers)
 	{
 		$result = new \stdClass();
 		$score_admin_management = $answers->where('question_id', 1261)->first()->score_option+$answers->where('question_id', 1262)->first()->score_option+$answers->where('question_id', 1263)->first()->score_option + $answers->where('question_id', 1264)->first()->score_option;
 		$texto_respuesta = "";
+
+		// Average General
+		$averageGeneral = Innpulsa::getAverages([1261, 1262, 1263, 1264]);
+
+		// Answer Sector
+		$sector = $answers->where('question_id', 1234)->first();
+		// Sector Economic
+		$activityEconomic = SectorInteres::find($sector->answer)->first();
+
+		if($activityEconomic instanceof SectorInteres){
+			// Average Sector
+			$averageEconomy = Innpulsa::getAverages([1261, 1262, 1263, 1264], $activityEconomic->codigo_sector_economico);
+		}
 
 		if($score_admin_management<8){
 			$texto_respuesta = "<p>Para el crecimiento de una compañía es muy importante definir un norte claro y una meta de hacia dónde quiere llevar su empresa, el cual debe ser comunicado e interiorizado por cada uno de los colaboradores de la compañía.</p><p>Estar en contacto con sus clientes permanentemente es primordial, para identificar que les “duele” y como el producto o servicio desarrollado por su empresa ayuda a resolver ese dolor,  preparare un discurso de su propuesta de valor, claro y contundente, que le permita explicarle a sus clientes por qué deben comprarle su producto o servicio y no el de la competencia. Fortalecer esta área de la compañía le permitirá aprovechar de mejor manera las oportunidades y amenazas que constantemente influirán en el desempeño de su compañía.</p>";
@@ -461,6 +513,8 @@ class Innpulsa
 		$result->texto_respuesta = $texto_respuesta;
 		$result->total = $score_admin_management;
 		$result->score = round($score_admin_management/4);
+		$result->score_general = $averageGeneral;
+		$result->score_economy = $averageEconomy;
 		return $result;
 	}
 
@@ -468,6 +522,19 @@ class Innpulsa
 	{
 		$result = new \stdClass();
 		$score_human_management = $answers->where('question_id', 1265)->first()->score_option+$answers->where('question_id', 1266)->first()->score_option+$answers->where('question_id', 1267)->first()->score_option+$answers->where('question_id', 1268)->first()->score_option;
+
+		$averageGeneral = Innpulsa::getAverages([1265, 1266, 1267, 1268]);
+
+		// Answer Sector
+		$sector = $answers->where('question_id', 1234)->first();
+		// Sector Economic
+		$activityEconomic = SectorInteres::find($sector->answer)->first();
+
+		if($activityEconomic instanceof SectorInteres){
+			// Average Sector
+			$averageEconomy = Innpulsa::getAverages([1265, 1266, 1267, 1268], $activityEconomic->codigo_sector_economico);
+		}
+
 		$texto_respuesta = "";
 		if($score_human_management<8){
 			$texto_respuesta = "<p>La empresa cuenta con oportunidades de crecer y ser más competitiva en el mercado si empieza a innovar en su interior, estas innovaciones puede ser enfocadas en productos/servicios, procesos o modelo de negocio. Es importante que, en primera medida, la compañía establezca mecanismos para que los colaboradores planteen sus ideas; y procesos para evaluar, seleccionar y ejecutar las ideas con mayor potencial, y de esta manera comenzar a crear una cultura innovadora dentro la compañía.</p><p>Para esto es primordial ejecutar acciones encaminadas a fortalecer el desarrollo del capital humano de la empresa, en pro de un mayor sentido de pertenencia, una mayor motivación y un clima laboral óptimo para el libre desarrollo profesional.</p>";
@@ -479,6 +546,8 @@ class Innpulsa
 		$result->texto_respuesta = $texto_respuesta;
 		$result->total = $score_human_management;
 		$result->score = round($score_human_management/4);
+		$result->score_general = $averageGeneral;
+		$result->score_economy = $averageEconomy;
 		return $result;
 	}
 
@@ -486,6 +555,19 @@ class Innpulsa
 	{
 		$result = new \stdClass();
 		@$score_financial_management = $answers->where('question_id', 1269)->first()->score_option + $answers->where('question_id', 1270)->first()->score_option + $answers->where('question_id', 1271)->first()->score_option+$answers->where('question_id', 1272)->first()->score_option;
+
+		$averageGeneral = Innpulsa::getAverages([1269, 1270, 1271, 1272]);
+
+		// Answer Sector
+		$sector = $answers->where('question_id', 1234)->first();
+		// Sector Economic
+		$activityEconomic = SectorInteres::find($sector->answer)->first();
+
+		if($activityEconomic instanceof SectorInteres){
+			// Average Sector
+			$averageEconomy = Innpulsa::getAverages([1269, 1270, 1271, 1272], $activityEconomic->codigo_sector_economico);
+		}
+
 		$texto_respuesta = "";
 		if($score_financial_management<8){
 			$texto_respuesta = "<p>Es primordial que siempre la compañía maneje cuentas separadas de las cuentas personales de sus dueños, pues esto le permite conocer,  analizar y tomar los correctivos necesarios para tener una buena salud financiera de la empresa.</p><p>Es importante implementar un mecanismo financiero en su empresa que le permita identificar de manera clara cuáles son sus ingresos, costos  y gastos,  para establecer si su negocio es rentable o no, es decir, saber si está perdiendo o ganando dinero.</p><p>Es recomendable construir estados financieros como balance, estado de resultados y flujo de caja, los cuales le permitirán organizar la información financiera de su empresa de manera periódica para tomar decisiones estratégicas e inteligentes que lo lleven al crecimiento económico de su empresa.</p>";
@@ -497,6 +579,8 @@ class Innpulsa
 		$result->texto_respuesta = $texto_respuesta;
 		$result->total = $score_financial_management;
 		$result->score = round($score_financial_management/4);
+		$result->score_general = $averageGeneral;
+		$result->score_economy = $averageEconomy;
 		return $result;
 	}
 
@@ -504,6 +588,19 @@ class Innpulsa
 	{
 		$result = new \stdClass();
 		$score_comercial_management = $answers->where('question_id', 1273)->first()->score_option + $answers->where('question_id', 1274)->first()->score_option + $answers->where('question_id', 1275)->first()->score_option + $answers->where('question_id', 1276)->first()->score_option;
+
+		$averageGeneral = Innpulsa::getAverages([1273, 1274, 1275, 1276]);
+
+		// Answer Sector
+		$sector = $answers->where('question_id', 1234)->first();
+		// Sector Economic
+		$activityEconomic = SectorInteres::find($sector->answer)->first();
+
+		if($activityEconomic instanceof SectorInteres){
+			// Average Sector
+			$averageEconomy = Innpulsa::getAverages([1273, 1274, 1275, 1276], $activityEconomic->codigo_sector_economico);
+		}
+
 		$texto_respuesta = "";
 		if($score_comercial_management<8){
 			$texto_respuesta = "<p>Su empresa debe concentrar esfuerzos en definir e identificar con claridad a su cliente, sus necesidades, sus gustos y sus patrones de comportamiento, de manera que pueda garantizar que su oferta de productos y/o servicios es adecuada para su cliente objetivo. Una vez usted conoce a su cliente, es importante diseñar estrategias adecuadas para encontrar los canales para poder llegar a él y de ésta manera aumentar la probabilidad de incrementar  sus ventas.</p><p>Es importante  estar en constante contacto con su cliente validando que sus productos y/o servicios sean adecuados para él, pues es por éste que su compañía se mantiene en el mercado.</p>";
@@ -515,6 +612,8 @@ class Innpulsa
 		$result->texto_respuesta = $texto_respuesta;
 		$result->total = $score_comercial_management;
 		$result->score = round($score_comercial_management/4);
+		$result->score_general = $averageGeneral;
+		$result->score_economy = $averageEconomy;
 		return $result;
 	}
 
@@ -522,6 +621,19 @@ class Innpulsa
 	{
 		$result = new \stdClass();
 		$score_production_management = $answers->where('question_id', 1277)->first()->score_option+$answers->where('question_id', 1278)->first()->score_option+$answers->where('question_id', 1279)->first()->score_option+$answers->where('question_id', 1280)->first()->score_option;
+
+		$averageGeneral = Innpulsa::getAverages([1277, 1278, 1279, 1280]);
+
+		// Answer Sector
+		$sector = $answers->where('question_id', 1234)->first();
+		// Sector Economic
+		$activityEconomic = SectorInteres::find($sector->answer)->first();
+
+		if($activityEconomic instanceof SectorInteres){
+			// Average Sector
+			$averageEconomy = Innpulsa::getAverages([1277, 1278, 1279, 1280], $activityEconomic->codigo_sector_economico);
+		}
+
 		$texto_respuesta = "";
 		if($score_production_management<8){
 			$texto_respuesta = "<p>La empresa debe conocer en detalle cómo calcular los precios de venta de sus productos y servicios, partiendo del cálculo de los costos y gastos de producción como pueden ser las materias primas, mano de obra, infraestructura, entre otros; y la rentabilidad que esperan obtener, sin dejar de lado que esta información debe ser contrastada con los precios de mercado y de la competencia.</p><p>El ciclo productivo y la capacidad instalada de la compañía debe ser estimada adecuadamente por la empresa, pues esta información es útil para gestionar mejoras que le permitan capturar eficiencias de producción que redunden en una mayor productividad.</p>";
@@ -533,6 +645,8 @@ class Innpulsa
 		$result->texto_respuesta = $texto_respuesta;
 		$result->total = $score_production_management;
 		$result->score = round($score_production_management/4);
+		$result->score_general = $averageGeneral;
+		$result->score_economy = $averageEconomy;
 		return $result;
 	}
 
