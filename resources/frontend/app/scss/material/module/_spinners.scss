@@ -11,7 +11,7 @@ $bg-color-spinner: transparentize($white, 0.6) !default;
 $color-load-spinner: transparent !default;
 $color-load: $sky-blue !default;
 
-//loader spinner styles
+// loader spinner styles
 .wrapper-spinner {
 	background-color: $bg-color-spinner;
 	border: none;
@@ -54,4 +54,33 @@ $color-load: $sky-blue !default;
 			}
 		}
 	}
+}
+
+// another spin
+.spinner-preloader {
+  position: relative;
+  width: rem-calc(150);
+  height: rem-calc(150);
+}
+
+.double-bounce1, .double-bounce2 {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background-color: $white;
+  @include opacity(0.6);
+
+	@include animation(sk-bounce 2.0s infinite ease-in-out);
+}
+
+.double-bounce2 {
+	@include animation-delay(-1.0s);
+}
+
+@include keyframes( sk-bounce ) {
+	0%, 100% { @include transform( scale(0.0) ); }
+  50% { @include transform( scale(1.0) ); }
 }
