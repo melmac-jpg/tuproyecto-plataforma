@@ -26,7 +26,7 @@ class AsignacionJurado extends Model
    	{
    		$projects = [];
 		$query = AsignacionJurado::query();
-		$query->select('asignacion_jurado.codigo_asignacion_jurado','asignacion_jurado.codigo_usuario as owner','asignacion_jurado.codigo_convocatoria', 'convocatoria.url_convocatoria', 'asignacion_jurado.codigo_usuario', 'fecha_asignacion_jurado', 'imagen_usuario', 'nombre_usuario', 'nickname_usuario', 'convocatoria.nombre_convocatoria', DB::raw('(CASE  WHEN codigo_resultado_evaluacion IS NULL THEN false ELSE true END) as evaluation'), 'registro_fase_usuario.codigo_fase', 'asignacion_jurado.codigo_registro_fase_usuario', 'fase.url_fase', 'fase.nombre_fase');
+		$query->select('asignacion_jurado.codigo_asignacion_jurado','asignacion_jurado.codigo_usuario as owner','asignacion_jurado.codigo_convocatoria', 'convocatoria.url_convocatoria', 'asignacion_jurado.codigo_usuario', 'fecha_asignacion_jurado', 'imagen_usuario', 'nombre_usuario', 'nickname_usuario', 'convocatoria.nombre_convocatoria', DB::raw('(CASE  WHEN codigo_resultado_evaluacion IS NULL THEN false ELSE true END) as evaluation'), 'registro_fase_usuario.codigo_fase','fase.codigo_evaluacion_emprendimiento', 'asignacion_jurado.codigo_registro_fase_usuario', 'fase.url_fase', 'fase.nombre_fase');
 
 		// User project
 		$query->join('core.registro_fase_usuario', 'asignacion_jurado.codigo_registro_fase_usuario', '=', 'registro_fase_usuario.codigo_registro_fase_usuario');
@@ -89,6 +89,7 @@ class AsignacionJurado extends Model
 				$entrepreneurship->nombre_convocatoria = $project->nombre_convocatoria;
 				$entrepreneurship->fecha_asignacion_jurado = $project->fecha_asignacion_jurado;
 				$entrepreneurship->evaluation = $project->evaluation;
+				$entrepreneurship->codigo_evaluacion_emprendimiento = $project->codigo_evaluacion_emprendimiento;
 
 				$projects[] = $entrepreneurship;
 			}
@@ -189,18 +190,17 @@ class AsignacionJurado extends Model
 		$object->nombre_fase = $evaluation->nombre_fase;
 		$object->codigo_asignacion_jurado = $evaluation->codigo_asignacion_jurado;
 
-		// Get Questions
+		// Get Items Evatualition
 		$query = $evaluation->questions();
-		$query->select('pregunta_encuesta.tipo_campo_pregunta','item_evaluacion_emprendimiento.codigo_grup_opc_eval_pregunta', 'item_evaluacion_emprendimiento.nombre_item_evaluacion','item_evaluacion_emprendimiento.codigo_item_evaluacion','item_evaluacion_emprendimiento.codigo_pregunta_encuesta','codigo_tipo_evaluacion_item', 'pregunta_encuesta.tipo_pregunta_encuesta','pregunta_encuesta.clase_pregunta_encuesta',
-			DB::raw('(CASE  WHEN item_evaluacion_emprendimiento.codigo_pregunta_encuesta IS NULL THEN item_evaluacion_emprendimiento.nombre_item_evaluacion ELSE pregunta_encuesta.texto_pregunta_encuesta END) as nombre_item'), 'pregunta_padre.texto_pregunta_encuesta as pregunta_padre'
-			);
-		$query->leftJoin('core.pregunta_encuesta', 'item_evaluacion_emprendimiento.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
-		$query->leftJoin('core.subpregunta_encuesta as subpregunta', 'item_evaluacion_emprendimiento.codigo_pregunta_encuesta', '=', 'subpregunta.codigo_pregunta_encuesta');
-		$query->leftJoin('core.pregunta_encuesta as pregunta_padre', 'subpregunta.cor_codigo_pregunta_encuesta', '=', 'pregunta_padre.codigo_pregunta_encuesta');
+		$query->select('item_evaluacion_emprendimiento.codigo_grupo_item_eval','grupo_item_eval.nombre_grupo_item_eval', 'item_evaluacion_emprendimiento.codigo_item_evaluacion', 'item_evaluacion_emprendimiento.codigo_tipo_evaluacion_item','item_evaluacion_emprendimiento.codigo_grup_opc_eval_pregunta', 'item_evaluacion_emprendimiento.nombre_item_evaluacion');
 
 		$query->leftJoin('core.grup_opc_eval_pregunta', 'item_evaluacion_emprendimiento.codigo_grup_opc_eval_pregunta', '=', 'grup_opc_eval_pregunta.codigo_grup_opc_eval_pregunta');
+
+		$query->leftJoin('core.grupo_item_eval', 'item_evaluacion_emprendimiento.codigo_grupo_item_eval', '=', 'grupo_item_eval.codigo_grupo_item_eval');
+
 		$query->where('item_evaluacion_emprendimiento.codigo_estado', '=', Estado::getState('active'));
-		$arQuestions = $query->get();
+		$query->orderBy('item_evaluacion_emprendimiento.codigo_item_evaluacion','desc');
+		$arItems = $query->get();
 
 		// Get Results Evaluation
 		$object->evaluation = $evaluation->evaluation;
@@ -224,69 +224,112 @@ class AsignacionJurado extends Model
 		$query->where('respuesta_encuesta.codigo_estado', Estado::getState('active'));
 		$answers = $query->get();
 
-		$questions = [];
-		if($arQuestions->count() > 0) {
-			foreach ($arQuestions as $question) {
-				$item = new \stdClass();
-				$item->codigo_item_evaluacion = $question->codigo_item_evaluacion;
-				$item->codigo_pregunta_encuesta = $question->codigo_pregunta_encuesta;
-				$item->nombre_item = $question->nombre_item;
-				$item->codigo_tipo_evaluacion_item = $question->codigo_tipo_evaluacion_item;
-				$item->tipo_campo_pregunta = $question->tipo_campo_pregunta;
-				$item->codigo_grup_opc_eval_pregunta = $question->codigo_grup_opc_eval_pregunta;
-				$item->tipo_pregunta_encuesta = $question->tipo_pregunta_encuesta;
-				$item->pregunta_padre = $question->pregunta_padre;
-				$item->clase_pregunta_encuesta = $question->clase_pregunta_encuesta;
-				$item->respuesta = [];
-				if($question->codigo_pregunta_encuesta != ''){
-					// Build answer
-					if($answers instanceof Collection) {
-						$item->respuesta = RespuestaEncuesta::buildAnswer($answers, $question->tipo_pregunta_encuesta, $question->codigo_pregunta_encuesta);
-					}
-				}
+		// Groups Item Evaluation
+		$query = GrupoItemEval::query();
+		$query->select('item_evaluacion_emprendimiento.codigo_grupo_item_eval','nombre_grupo_item_eval', 'grupo_item_eval.codigo_grup_opc_eval_pregunta');
+		$query->join('core.item_evaluacion_emprendimiento', 'grupo_item_eval.codigo_grupo_item_eval', '=', 'item_evaluacion_emprendimiento.codigo_grupo_item_eval');
+		$query->where('codigo_evaluacion_emprendimiento', $evaluation->codigo_evaluacion_emprendimiento);
+		$query->where('item_evaluacion_emprendimiento.codigo_estado', Estado::getState('active'));
+		$query->orderBy('grupo_item_eval.codigo_grupo_item_eval','asc');
+		$query->groupBy('grupo_item_eval.codigo_grupo_item_eval','item_evaluacion_emprendimiento.codigo_grupo_item_eval','nombre_grupo_item_eval', 'grupo_item_eval.codigo_grup_opc_eval_pregunta');
+		$groups = $query->get();
 
-				$item->calification = null;
-				// Values calification
-				if($califications instanceof Collection) {
-					$item->calification = $califications->where('codigo_item_evaluacion', $question->codigo_item_evaluacion)->pluck('valor_evaluacion_item')->first();
-				}
+		$groupsItem = [];
+		foreach ($groups as $group) {
+			$itemgroup = new \stdClass();
+			$itemgroup->codigo_grupo_item_eval = $group->codigo_grupo_item_eval;
+			$itemgroup->nombre_grupo_item_eval = $group->nombre_grupo_item_eval;
+			$itemgroup->codigo_grup_opc_eval_pregunta = $group->codigo_grup_opc_eval_pregunta;
 
-				// Options questions closed, unique or mulplique answer (y-axis)
-				$options = [];
-				if(in_array($question->tipo_pregunta_encuesta, [PreguntaEncuesta::getType('single'), PreguntaEncuesta::getType('multiple'), PreguntaEncuesta::getType('matriz')])) {
-					// Choices closed questions
-					$arChoices = OpcionPreguntaEncuesta::where('codigo_pregunta_encuesta',$question->codigo_pregunta_encuesta)->where('codigo_estado', Estado::getState('active'))->where('eje_opcion', OpcionPreguntaEncuesta::getAxis('y'))->orderBy('orden_opcion_encuesta', 'asc')->orderBy('codigo_opcion_encuesta', 'asc')->get();
-					if($arChoices->count() > 0) {
-						foreach ($arChoices as $choice) {
-							$choiceItem = new \stdClass();
-							$choiceItem->codigo_opcion_encuesta = $choice->codigo_opcion_encuesta;
-							$choiceItem->texto_opcion_encuesta = $choice->texto_opcion_encuesta;
-							$choiceItem->calculado_opcion_encuesta = $choice->calculado_opcion_encuesta;
-							$choiceItem->referencia_opcion_encuesta = $choice->referencia_opcion_encuesta;
-							$choiceItem->tipo_campo_opcion = $choice->tipo_campo_opcion;
-							if($choice->calculado_opcion_encuesta == true){
-								$choiceItem->formula_opcion_encuesta = $choice->formula_opcion_encuesta;
+			$itemgroup->items = [];
+			$questions = [];
+
+			$itemsEval = $arItems->where('codigo_grupo_item_eval', $group->codigo_grupo_item_eval);
+
+			if($itemsEval->count() > 0) {
+				foreach ($itemsEval as $itemeval) {
+					$item = new \stdClass();
+					$item->codigo_item_evaluacion = $itemeval->codigo_item_evaluacion;
+					$item->nombre_item_evaluacion = $itemeval->nombre_item_evaluacion;
+					$item->codigo_tipo_evaluacion_item = $itemeval->codigo_tipo_evaluacion_item;
+					$item->codigo_grup_opc_eval_pregunta = $itemeval->codigo_grup_opc_eval_pregunta;
+
+					$item->preguntas = [];
+					$argquestions= AgrupacionItemEval::select('pregunta_encuesta.*', 'pregunta.cor_codigo_pregunta_encuesta as pregunta_padre', 'pregunta.codigo_opcion_encuesta', 'texto_pregunta_encuesta')
+							->join('core.pregunta_encuesta', 'agrupacion_item_eval.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta')
+							->leftJoin('core.subpregunta_encuesta as pregunta', 'pregunta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta.codigo_pregunta_encuesta')
+							->where('codigo_item_evaluacion',$itemeval->codigo_item_evaluacion)
+							->get();
+
+					if($argquestions instanceof Collection && $argquestions->count() > 0) {
+						$questiongroups = [];
+						foreach ($argquestions as $q) {
+							if($q->codigo_pregunta_encuesta != ''){
+								$itemq = new \stdClass();
+								$itemq->codigo_pregunta_encuesta = $q->codigo_pregunta_encuesta;
+								$itemq->tipo_campo_pregunta = $q->tipo_campo_pregunta;
+								$itemq->texto_pregunta_encuesta = $q->texto_pregunta_encuesta;
+								$itemq->clase_pregunta_encuesta = $q->clase_pregunta_encuesta;
+								$itemq->pregunta_padre = $q->pregunta_padre;
+								$itemq->codigo_opcion_encuesta = $q->codigo_opcion_encuesta;
+								$itemq->tipo_pregunta_encuesta = $q->tipo_pregunta_encuesta;
+
+								$itemq->respuesta = [];
+								$options = [];
+								// Build answer
+								if($answers instanceof Collection) {
+									$itemq->respuesta = RespuestaEncuesta::buildAnswer($answers, $q->tipo_pregunta_encuesta, $q->codigo_pregunta_encuesta);
+								}
+								// Options questions closed, unique or mulplique answer (y-axis)
+								if(in_array($q->tipo_pregunta_encuesta, [PreguntaEncuesta::getType('single'), PreguntaEncuesta::getType('multiple'), PreguntaEncuesta::getType('matriz')])) {
+									// Choices closed questions
+									$arChoices = OpcionPreguntaEncuesta::where('codigo_pregunta_encuesta',$q->codigo_pregunta_encuesta)->where('codigo_estado', Estado::getState('active'))->where('eje_opcion', OpcionPreguntaEncuesta::getAxis('y'))->orderBy('orden_opcion_encuesta', 'asc')->orderBy('codigo_opcion_encuesta', 'asc')->get();
+									if($arChoices->count() > 0) {
+										foreach ($arChoices as $choice) {
+											$choiceItem = new \stdClass();
+											$choiceItem->codigo_opcion_encuesta = $choice->codigo_opcion_encuesta;
+											$choiceItem->texto_opcion_encuesta = $choice->texto_opcion_encuesta;
+											$choiceItem->calculado_opcion_encuesta = $choice->calculado_opcion_encuesta;
+											$choiceItem->referencia_opcion_encuesta = $choice->referencia_opcion_encuesta;
+											$choiceItem->tipo_campo_opcion = $choice->tipo_campo_opcion;
+											if($choice->calculado_opcion_encuesta == true){
+												$choiceItem->formula_opcion_encuesta = $choice->formula_opcion_encuesta;
+											}
+											$options[] = $choiceItem;
+										}
+									}
+								}
+								$itemq->opciones = $options;
+								$questiongroups[] = $itemq;
 							}
-							$options[] = $choiceItem;
 						}
+						$item->preguntas = $questiongroups;
 					}
+
+					$item->calification = [];
+					// Values calification
+					if($califications instanceof Collection) {
+						$item->calification = $califications->where('codigo_item_evaluacion', $itemeval->codigo_item_evaluacion)->pluck('valor_evaluacion_item')->first();
+					}
+
+					// Add item
+					$questions[] = $item;
 				}
-				$item->opciones = $options;
-				// Add item
-				$questions[] = $item;
+
+				// Options Evaluation
+				$query = OpcionEvaluacionPregunta::query();
+				$query->select('codigo_grup_opc_eval_pregunta','codigo_opc_eval_pregunta','nombre_opc_eval_pregunta');
+				$query->whereIn('codigo_grup_opc_eval_pregunta', $arItems->unique('codigo_grup_opc_eval_pregunta')->pluck('codigo_grup_opc_eval_pregunta')->all());
+				$query->where('codigo_estado', Estado::getState('active'));
+				$object->options = $query->get();
 			}
 
-			// Options Evaluation
-			$query = OpcionEvaluacionPregunta::query();
-			$query->select('codigo_grup_opc_eval_pregunta','codigo_opc_eval_pregunta','nombre_opc_eval_pregunta');
-			$query->whereIn('codigo_grup_opc_eval_pregunta', $arQuestions->unique('codigo_grup_opc_eval_pregunta')->pluck('codigo_grup_opc_eval_pregunta')->all());
-			$query->where('codigo_estado', Estado::getState('active'));
-			$object->options = $query->get();
+			$itemgroup->items = $questions;
+			// Add itemgroup
+			$groupsItem[] = $itemgroup;
 		}
 
-		// Add questions
-		$object->preguntas = $questions;
-
+		$object->grupos = $groupsItem;
 		return $object;
    	}
 
