@@ -5,7 +5,7 @@
 		{{-- ------------------ Evaluator Templates JS -------------------- --}}
 	{{-- panel filters --}}
 	<script type="text/template" id="evaluation-sidemenu-filter-tpl">
-		<div class="wrapper-side-nav radius sticky-side-nav">
+		<div class="wrapper-side-nav radius-bottom sticky-side-nav">
 
 			<a href="#" class="toggle-slide-collapse button-collapse hide-for-tablet-up" data-activates="slide-out">
 				<i class="mdi mdi-filter mdi-21 vcenter gray-base"></i>
@@ -93,7 +93,7 @@
 
 								<div id="content-evaluation-projects" class="content-data-list">
 									@include('public.noresults')
-									<ul class="browse-list-evaluation-project mobile-block-grid-1 small-block-grid-2 tablet-block-grid-3 medium-block-grid-3 xxlarge-block-grid-4 browse-list-mask">
+									<ul class="browse-list-evaluation-project mobile-block-grid-1 small-block-grid-2 tablet-block-grid-3 medium-block-grid-3 xxlarge-block-grid-4 browse-list-mask responsive-browse">
 										{{-- Render view:evaluation-item-project-tpl --}}
 									</ul>
 								</div>
