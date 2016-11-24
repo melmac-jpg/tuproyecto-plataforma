@@ -356,7 +356,7 @@ ul.list-circles-entrepreneurship {
 	#project-wrapper {
 
 		.header-section {
-			@include gradient-diagonal($secondary-bg-color, lighten($secondary-bg-color, 5%), 'https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/general/emprendimientos-header-bg-grid-pattern.png');
+			@include gradient-vertical($secondary-bg-color, lighten($secondary-bg-color, $gradient-function-factor), 'https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/general/emprendimientos-header-bg-grid-pattern.png');
 		}
 	}
 
@@ -368,7 +368,7 @@ ul.list-circles-entrepreneurship {
 	#evaluation-project-wrapper {
 
 		.header-section {
-			@include gradient-diagonal($secondary-bg-color, lighten($secondary-bg-color, 5%), 'https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/general/emprendimientos-header-bg-grid-pattern.png');
+			@include gradient-vertical($secondary-bg-color, lighten($secondary-bg-color, $gradient-function-factor), 'https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/general/emprendimientos-header-bg-grid-pattern.png');
 		}
 	}
 }
