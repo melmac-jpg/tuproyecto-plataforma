@@ -8,7 +8,7 @@ use TuProyecto;
 
 use Auth, Log, DB, URL, SendEmail, Lang;
 
-use App\Usuario, App\Encuesta, App\SectorInteres, App\RespuestaEncuesta, App\Estado, App\RegistroFaseUsuario;
+use App\Usuario, App\Encuesta, App\SectorInteres, App\RespuestaEncuesta, App\Estado, App\RegistroFaseUsuario, App\GrupoItemEval;
 
 class Innpulsa
 {
@@ -1164,5 +1164,18 @@ class Innpulsa
 		$interpretation_financial_reasons->plan_ciclo_operacional = "OPERATIVO";
 
 		return $interpretation_financial_reasons;
+	}
+
+	public static function averageGroup($groupItem) {
+
+		switch ($groupItem->codigo_grupo_item_eval) :
+		    case GrupoItemEval::getGroup('average_differential'):
+
+		    return 1;
+		    case GrupoItemEval::getGroup('average_commercial'):
+
+		    return 2;
+			default: null;
+		endswitch;
 	}
 }

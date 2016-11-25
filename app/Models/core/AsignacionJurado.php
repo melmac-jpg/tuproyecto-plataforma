@@ -199,7 +199,7 @@ class AsignacionJurado extends Model
 		$query->leftJoin('core.grupo_item_eval', 'item_evaluacion_emprendimiento.codigo_grupo_item_eval', '=', 'grupo_item_eval.codigo_grupo_item_eval');
 
 		$query->where('item_evaluacion_emprendimiento.codigo_estado', '=', Estado::getState('active'));
-		$query->orderBy('item_evaluacion_emprendimiento.codigo_item_evaluacion','desc');
+		$query->orderBy('item_evaluacion_emprendimiento.orden_item_eval_emprendi','asc');
 		$arItems = $query->get();
 
 		// Get Results Evaluation
@@ -226,24 +226,24 @@ class AsignacionJurado extends Model
 
 		// Groups Item Evaluation
 		$query = GrupoItemEval::query();
-		$query->select('item_evaluacion_emprendimiento.codigo_grupo_item_eval','nombre_grupo_item_eval');
+		$query->select('item_evaluacion_emprendimiento.codigo_grupo_item_eval','nombre_grupo_item_eval', 'promedio_conmutado');
 		$query->join('core.item_evaluacion_emprendimiento', 'grupo_item_eval.codigo_grupo_item_eval', '=', 'item_evaluacion_emprendimiento.codigo_grupo_item_eval');
 		$query->where('codigo_evaluacion_emprendimiento', $evaluation->codigo_evaluacion_emprendimiento);
 		$query->where('item_evaluacion_emprendimiento.codigo_estado', Estado::getState('active'));
-		$query->orderBy('grupo_item_eval.codigo_grupo_item_eval','asc');
+		$query->orderBy('grupo_item_eval.orden_grupo_item_eval','asc');
 		$query->groupBy('grupo_item_eval.codigo_grupo_item_eval','item_evaluacion_emprendimiento.codigo_grupo_item_eval','nombre_grupo_item_eval');
 		$groups = $query->get();
 
 		$groupsItem = [];
 		foreach ($groups as $group) {
+
 			$itemgroup = new \stdClass();
 			$itemgroup->codigo_grupo_item_eval = $group->codigo_grupo_item_eval;
 			$itemgroup->nombre_grupo_item_eval = $group->nombre_grupo_item_eval;
-			$itemgroup->codigo_grup_opc_eval_pregunta = $group->codigo_grup_opc_eval_pregunta;
+			$itemgroup->promedio_conmutado = $group->promedio_conmutado ? $group->averageGroup(): null;
 
 			$itemgroup->items = [];
 			$questions = [];
-
 			$itemsEval = $arItems->where('codigo_grupo_item_eval', $group->codigo_grupo_item_eval);
 
 			if($itemsEval->count() > 0) {
