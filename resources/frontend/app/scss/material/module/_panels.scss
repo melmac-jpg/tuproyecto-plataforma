@@ -264,7 +264,7 @@ $panel-padding: rem-calc(30 25);
 .content-header-panel {
 	display: block;
 	position: relative;
-	padding: rem-calc(40) nth($panel-padding, 2);
+	padding: rem-calc(30) nth($panel-padding, 2);
 	background-color: $secondary-bg-color;
 	width: 100%;
 	border-bottom: 10px solid $gray-lighter;
@@ -280,8 +280,9 @@ $panel-padding: rem-calc(30 25);
 	.hpanel-title {
 		padding: 0;
 		font: {
-			size: rem-calc(28);
+			size: rem-calc(26);
 		}
+		color: $white;
 
 		.icon-hpanel {
 			margin-left: rem-calc(15);

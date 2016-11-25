@@ -108,7 +108,7 @@ class Curso extends Model {
 				->where('curso_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
 				->where('curso_institucion.codigo_estado', '=', Estado::getState('active'));
       	});
-        
+
         if(Auth::check()) {
 	        $query->leftjoin('aprende.inscripcion_curso', function($join) {
 				$join->on('inscripcion_curso.codigo_curso', '=', 'curso.codigo_curso')
@@ -117,29 +117,22 @@ class Curso extends Model {
 	        });
 	    }
 
-		// Filters
-		$type = Input::has('type') ? Input::get('type') : 'cursos';
-		if ($type) {
-			switch ($type) {
-			    case 'micontenido':
-			    	if(Auth::check()) {
-		 				$query->whereRaw('(CASE COALESCE(inscripcion_curso.codigo_estado, 0) WHEN 8 THEN true ELSE false END) = true');
-		 			}
-		 			break;
-			}
-		}
-		
 		$typeCourse = Input::has('typeCourse') ? Input::get('typeCourse') : 'course';
 		if ($typeCourse) {
 			switch ($typeCourse) {
 			    case 'course':
-			    	$query->where('curso.tipo_curso', '=', Curso::typeCourse('course')); 
+			    	$query->where('curso.tipo_curso', '=', Curso::typeCourse('course'));
 		 		break;
 		 		case 'webinar':
-			    	$query->where('curso.tipo_curso', '=', Curso::typeCourse('webinar')); 
+			    	$query->where('curso.tipo_curso', '=', Curso::typeCourse('webinar'));
 		 		break;
 		 		case 'lecture':
-			    	$query->where('curso.tipo_curso', '=', Curso::typeCourse('lecture')); 
+			    	$query->where('curso.tipo_curso', '=', Curso::typeCourse('lecture'));
+		 		break;
+			    case 'micontenido':
+			    	if(Auth::check()) {
+		 				$query->whereRaw('(CASE COALESCE(inscripcion_curso.codigo_estado, 0) WHEN 8 THEN true ELSE false END) = true');
+		 			}
 		 		break;
 			}
 		}
