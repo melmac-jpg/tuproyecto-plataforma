@@ -291,7 +291,7 @@
 								<% if(!_.isNull(question.pregunta_padre) && !_.isUndefined(question.pregunta_padre)) { %>
 									<label class="text-left title bold-text text-dmd dark-text"><%= question.pregunta_padre %></label>
 								<% }%>
-								<label class="text-left title bold-text text-dmd dark-text"><%- question.texto_pregunta_encuesta %></label>
+								<label class="text-left title bold-text text-dmd dark-text"><%= question.texto_pregunta_encuesta %></label>
 								<% if(question.tipo_pregunta_encuesta ==  window._tp.typeQuestionSurvey['open'] ) { %>
 									<% if(!_.isNull(question.respuesta) && !_.isUndefined(question.respuesta) && question.respuesta != '') { %>
 										<p class="text-md"><%- question.respuesta %></p>
