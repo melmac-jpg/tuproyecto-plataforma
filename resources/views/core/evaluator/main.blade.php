@@ -289,7 +289,7 @@
 							<label class="text-left title bold-text text-dmd dark-text"><%- item.nombre_item_evaluacion %></label>
 							<% _.each(item.preguntas, function (question) { %>
 								<% if(!_.isNull(question.pregunta_padre) && !_.isUndefined(question.pregunta_padre)) { %>
-									<label class="text-left title bold-text text-dmd dark-text"><%- question.pregunta_padre %></label>
+									<label class="text-left title bold-text text-dmd dark-text"><%= question.pregunta_padre %></label>
 								<% }%>
 								<label class="text-left title bold-text text-dmd dark-text"><%- question.texto_pregunta_encuesta %></label>
 								<% if(question.tipo_pregunta_encuesta ==  window._tp.typeQuestionSurvey['open'] ) { %>
