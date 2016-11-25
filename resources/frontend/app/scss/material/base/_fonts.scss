@@ -427,23 +427,23 @@
 #{headers(all)} {
 	&.thin-header {
 		font: {
-			weight: 200;
+			weight: 200 !important;
 		}
 	}
 	&.lighter-header {
 		font: {
-			weight: 300;
+			weight: 300 !important;
 		}
 	}
 	&.bold-header {
 		font: {
-			weight: $font-weight-bold;
+			weight: $font-weight-bold !important;
 		}
 	}
 
 	&.heavy-header {
 		font: {
-			weight: 800;
+			weight: 800 !important;
 		}
 	}
 
