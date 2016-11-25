@@ -222,13 +222,10 @@ app || (app = {});
 		*/
 		addOne: function (itemEvaluationModel, collection, opts) {
 
-			// Looks through each value in the list, returning an array of all the values that contain all of the key-value
-			options = _.where( this.model.get('options'), {codigo_grup_opc_eval_pregunta: itemEvaluationModel.get('codigo_grup_opc_eval_pregunta')} );
-
 			var view = new app.EvaluationItemView({
 				model: itemEvaluationModel,
 				parameters: {
-					'options': options,
+					'options': this.model.get('options'),
 					'evaluation': this.model.get('evaluation')
 				}
 			});

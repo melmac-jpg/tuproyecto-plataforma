@@ -62,6 +62,7 @@ app || (app = {});
 		*/
 		render: function(){
 			var attributes = this.model.toJSON();
+			attributes.options = this.parameters['options'];
 			attributes.evaluation = this.parameters['evaluation'];
 
 			this.$el.html( this.template(attributes) )

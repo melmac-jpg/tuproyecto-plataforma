@@ -259,6 +259,7 @@ class AsignacionJurado extends Model
 							->join('core.pregunta_encuesta', 'agrupacion_item_eval.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta')
 							->leftJoin('core.subpregunta_encuesta as pregunta', 'pregunta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta.codigo_pregunta_encuesta')
 							->where('codigo_item_evaluacion',$itemeval->codigo_item_evaluacion)
+							->where('agrupacion_item_eval.codigo_estado', Estado::getState('active'))
 							->get();
 
 					if($argquestions instanceof Collection && $argquestions->count() > 0) {
