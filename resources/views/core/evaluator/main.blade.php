@@ -320,35 +320,46 @@
 					<% _.each(items, function (item) { %>
 						<label class="text-left title bold-text text-dmd dark-text"><%- item.nombre_item_evaluacion %></label>
 						<% _.each(item.preguntas, function (question) { %>
-
-								<% if(!_.isNull(question.pregunta_padre) && !_.isUndefined(question.pregunta_padre)) { %>
-									<label class="text-left title bold-text text-dmd dark-text"><%- question.pregunta_padre %></label>
-								<% }%>
-								<label class="text-left title bold-text text-dmd dark-text"><%- question.texto_pregunta_encuesta %></label>
-								<% if(question.tipo_pregunta_encuesta ==  window._tp.typeQuestionSurvey['open'] ) { %>
-									<% if(!_.isNull(question.respuesta) && !_.isUndefined(question.respuesta) && question.respuesta != '') { %>
-										<p class="text-md"><%- question.respuesta %></p>
-									<% } %>
-								<% }%>
-								<% if(question.tipo_pregunta_encuesta ==  window._tp.typeQuestionSurvey['single'] ) { %>
-									<% if(!_.isNull(question.respuesta) && !_.isUndefined(question.respuesta) && question.respuesta != '') { %>
-										<ul class="disc">
-											<% _.chain(question.opciones).filter(function(option) { return question.respuesta == option.codigo_opcion_encuesta; }).each(function (option) { %>
-												<li><span class="text-md"><%- option.texto_opcion_encuesta %></span></li>
-											<% }) %>
-										</ul>
-									<% } %>
-								<% }%>
-
-								<% if(question.tipo_pregunta_encuesta ==  window._tp.typeQuestionSurvey['multiple'] ) { %>
-									<ul>
-										<% _.each(question.opciones, function (option) { %>
-											<li>
-												<span class="text-md"><%- option.texto_opcion_encuesta %></span>
-											</li>
+							<% if(!_.isNull(question.pregunta_padre) && !_.isUndefined(question.pregunta_padre)) { %>
+								<label class="text-left title bold-text text-dmd dark-text"><%- question.pregunta_padre %></label>
+							<% }%>
+							<label class="text-left title bold-text text-dmd dark-text"><%- question.texto_pregunta_encuesta %></label>
+							<% if(question.tipo_pregunta_encuesta ==  window._tp.typeQuestionSurvey['open'] ) { %>
+								<% if(!_.isNull(question.respuesta) && !_.isUndefined(question.respuesta) && question.respuesta != '') { %>
+									<p class="text-md"><%- question.respuesta %></p>
+								<% } %>
+							<% }%>
+							<% if(question.tipo_pregunta_encuesta ==  window._tp.typeQuestionSurvey['single'] ) { %>					<% if(!_.isNull(question.respuesta) && !_.isUndefined(question.respuesta) && question.respuesta != '') { %>
+									<ul class="disc">
+										<% _.chain(question.opciones).filter(function(option) { return question.respuesta == option.codigo_opcion_encuesta; }).each(function (option) { %>
+											<li><span class="text-md"><%- option.texto_opcion_encuesta %></span></li>
 										<% }) %>
 									</ul>
-								<% }%>
+								<% } %>
+							<% }%>
+
+							<% if(question.tipo_pregunta_encuesta ==  window._tp.typeQuestionSurvey['multiple'] ) { %>
+								<ul>
+									<% _.each(question.opciones, function (option) { %>
+										<li>
+											<span class="text-md"><%- option.texto_opcion_encuesta %></span>
+										</li>
+									<% }) %>
+								</ul>
+							<% }%>
+
+							<% if(question.tipo_pregunta_encuesta ==  window._tp.typeQuestionSurvey['matriz'] ) { %>
+								<% if(!_.isNull(question.respuesta) && !_.isUndefined(question.respuesta)) { %>
+									<% _.chain(question.opciones).filter(function(option) { return question.agrupacion_item_ejey == option.codigo_opcion_encuesta; }).each(function (option) { %>
+										<span>
+											<% _.chain(question.campos_opciones).filter(function(fieldOption) { return question.agrupacion_item_ejex == fieldOption.codigo_opcion_encuesta; }).each(function (fieldOption) { %>
+												<%- question.respuesta[option.codigo_opcion_encuesta +'_'+ fieldOption.codigo_opcion_encuesta] %>
+											<% }); %>
+										</span>
+									<% }); %>
+								<% } %>
+								<br>
+							<% }%>
 						<% }) %>
 					<% }) %>
 				</div>

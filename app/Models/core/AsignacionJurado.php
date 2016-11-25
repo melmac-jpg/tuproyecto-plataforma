@@ -255,7 +255,7 @@ class AsignacionJurado extends Model
 					$item->codigo_grup_opc_eval_pregunta = $itemeval->codigo_grup_opc_eval_pregunta;
 
 					$item->preguntas = [];
-					$argquestions= AgrupacionItemEval::select('pregunta_encuesta.*', 'pregunta.cor_codigo_pregunta_encuesta as pregunta_padre', 'pregunta.codigo_opcion_encuesta', 'texto_pregunta_encuesta')
+					$argquestions= AgrupacionItemEval::select('pregunta_encuesta.*', 'pregunta.cor_codigo_pregunta_encuesta as pregunta_padre', 'pregunta.codigo_opcion_encuesta', 'texto_pregunta_encuesta', 'agrupacion_item_ejex', 'agrupacion_item_ejey')
 							->join('core.pregunta_encuesta', 'agrupacion_item_eval.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta')
 							->leftJoin('core.subpregunta_encuesta as pregunta', 'pregunta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta.codigo_pregunta_encuesta')
 							->where('codigo_item_evaluacion',$itemeval->codigo_item_evaluacion)
@@ -269,11 +269,12 @@ class AsignacionJurado extends Model
 								$itemq = new \stdClass();
 								$itemq->codigo_pregunta_encuesta = $q->codigo_pregunta_encuesta;
 								$itemq->tipo_campo_pregunta = $q->tipo_campo_pregunta;
-								$itemq->texto_pregunta_encuesta = $q->texto_pregunta_encuesta;
 								$itemq->clase_pregunta_encuesta = $q->clase_pregunta_encuesta;
 								$itemq->pregunta_padre = $q->pregunta_padre;
 								$itemq->codigo_opcion_encuesta = $q->codigo_opcion_encuesta;
 								$itemq->tipo_pregunta_encuesta = $q->tipo_pregunta_encuesta;
+								$itemq->agrupacion_item_ejex = $q->agrupacion_item_ejex;
+								$itemq->agrupacion_item_ejey = $q->agrupacion_item_ejey;
 
 								$itemq->respuesta = [];
 								$options = [];
@@ -284,9 +285,10 @@ class AsignacionJurado extends Model
 								// Options questions closed, unique or mulplique answer (y-axis)
 								if(in_array($q->tipo_pregunta_encuesta, [PreguntaEncuesta::getType('single'), PreguntaEncuesta::getType('multiple'), PreguntaEncuesta::getType('matriz')])) {
 									// Choices closed questions
-									$arChoices = OpcionPreguntaEncuesta::where('codigo_pregunta_encuesta',$q->codigo_pregunta_encuesta)->where('codigo_estado', Estado::getState('active'))->where('eje_opcion', OpcionPreguntaEncuesta::getAxis('y'))->orderBy('orden_opcion_encuesta', 'asc')->orderBy('codigo_opcion_encuesta', 'asc')->get();
-									if($arChoices->count() > 0) {
-										foreach ($arChoices as $choice) {
+									$arChoicesy = OpcionPreguntaEncuesta::where('codigo_pregunta_encuesta',$q->codigo_pregunta_encuesta)->where('codigo_estado', Estado::getState('active'))->where('eje_opcion', OpcionPreguntaEncuesta::getAxis('y'))->orderBy('orden_opcion_encuesta', 'asc')->orderBy('codigo_opcion_encuesta', 'asc')->get();
+
+									if($arChoicesy->count() > 0) {
+										foreach ($arChoicesy as $choice) {
 											$choiceItem = new \stdClass();
 											$choiceItem->codigo_opcion_encuesta = $choice->codigo_opcion_encuesta;
 											$choiceItem->texto_opcion_encuesta = $choice->texto_opcion_encuesta;
@@ -301,6 +303,40 @@ class AsignacionJurado extends Model
 									}
 								}
 								$itemq->opciones = $options;
+
+								// Options questions matriz (x-axis)
+								$campos_opciones = [];
+								if(in_array($q->tipo_pregunta_encuesta, [PreguntaEncuesta::getType('matriz')])) {
+									// Choices closed questions
+									$arChoicesx = OpcionPreguntaEncuesta::where('codigo_estado', Estado::getState('active'))
+									->where('eje_opcion', OpcionPreguntaEncuesta::getAxis('x'))
+									->where('codigo_pregunta_encuesta', $q->codigo_pregunta_encuesta)
+									->orderBy('orden_opcion_encuesta', 'asc')->orderBy('codigo_opcion_encuesta', 'asc')
+									->get();
+									if($arChoicesx->count() > 0) {
+										foreach ($arChoicesx as $choice) {
+											$choiceItem = new \stdClass();
+											$choiceItem->codigo_opcion_encuesta = $choice->codigo_opcion_encuesta;
+											$choiceItem->texto_opcion_encuesta = $choice->texto_opcion_encuesta;
+											$choiceItem->calculado_opcion_encuesta = $choice->calculado_opcion_encuesta;
+											$choiceItem->referencia_opcion_encuesta = $choice->referencia_opcion_encuesta;
+											$choiceItem->tipo_campo_opcion = $choice->tipo_campo_opcion;
+											if($choice->calculado_opcion_encuesta == true){
+												$choiceItem->formula_opcion_encuesta = $choice->formula_opcion_encuesta;
+											}
+											$campos_opciones[] = $choiceItem;
+										}
+									}
+								}
+								$itemq->campos_opciones = $campos_opciones;
+								if($q->tipo_pregunta_encuesta == PreguntaEncuesta::getType('matriz')){
+									$choicex = $arChoicesx->where('codigo_opcion_encuesta',$q->agrupacion_item_ejex)->first();
+									$choicey = $arChoicesy->where('codigo_opcion_encuesta',$q->agrupacion_item_ejey)->first();
+									$itemq->texto_pregunta_encuesta = strip_tags("{$q->texto_pregunta_encuesta} {$choicex->texto_opcion_encuesta} {$choicey->texto_opcion_encuesta}");
+								}else{
+									$itemq->texto_pregunta_encuesta = $q->texto_pregunta_encuesta;
+								}
+
 								$questiongroups[] = $itemq;
 							}
 						}
