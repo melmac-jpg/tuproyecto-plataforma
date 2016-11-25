@@ -98,14 +98,12 @@
 
 				> dd, > li {
 					margin: 0;
-					padding: rem-calc(25);
-					border-bottom: 1px solid $hr-border-color;
 				}
 			}
 
 			.inner-section-evaluation {
 				padding: rem-calc(25);
-				border-bottom: 1px solid $hr-border-color;
+				// border-bottom: 1px solid $hr-border-color;
 
 				#{headers(all)} {
 					margin-bottom: rem-calc(35);
