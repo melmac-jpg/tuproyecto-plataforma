@@ -163,10 +163,10 @@
 							<li>
 								<img src="<%- imagen_usuario_proyecto %>" alt="<%- nombre_usuario_proyecto %>" onerror="imageDefault(this,'{{ config('tuproyecto.no_image') }}')" class="image-project-evaluation" />
 								<div class="info-inner-evaluation">
-									<h4 class="lighter-header clean-bottom gray-dark-text"><%- nombre_usuario_proyecto %></h4>
+									<h4 class="lighter-header gray-dark-text"><%- nombre_usuario_proyecto %></h4>
 									<% if(!_.isUndefined(nombre_ciudad_proyecto) && !_.isNull(nombre_ciudad_proyecto)) { %>
 										<span class="gray-base-text thin-text text-sm">
-											<i class="mdi mdi-map-marker-radius mdi-14"></i>
+											<i class="mdi mdi-map-marker-radius mdi-16"></i>
 											<%- nombre_ciudad_proyecto %>, <%- nombre_pais_proyecto %>
 										</span>
 									<% } %>
@@ -226,7 +226,7 @@
 
 				<div class="panel-content-project-evaluation">
 					<div class="tablet-8 medium-9 columns">
-						<div class="submenu-project-evaluation">
+						<div class="strip-tabs-content submenu-project-evaluation">
 							<ul class="tabs-project-evaluation tabs-sub-nav" data-tab data-tab-init="is_hover:false">
 								<li class="tab-title active">
 									<a href="#evaluation-project-form" title="General" aria-controls="evaluation-project-form">Formato de evaluación</a>
@@ -236,6 +236,7 @@
 								</li>
 							</ul>
 						</div>
+
 						<div class="tabs-content">
 							<div id="evaluation-project-form" class="content active">
 								<div class="content-project-evaluaction panel-content">
