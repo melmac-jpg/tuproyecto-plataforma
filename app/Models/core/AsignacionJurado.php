@@ -226,12 +226,12 @@ class AsignacionJurado extends Model
 
 		// Groups Item Evaluation
 		$query = GrupoItemEval::query();
-		$query->select('item_evaluacion_emprendimiento.codigo_grupo_item_eval','nombre_grupo_item_eval', 'grupo_item_eval.codigo_grup_opc_eval_pregunta');
+		$query->select('item_evaluacion_emprendimiento.codigo_grupo_item_eval','nombre_grupo_item_eval');
 		$query->join('core.item_evaluacion_emprendimiento', 'grupo_item_eval.codigo_grupo_item_eval', '=', 'item_evaluacion_emprendimiento.codigo_grupo_item_eval');
 		$query->where('codigo_evaluacion_emprendimiento', $evaluation->codigo_evaluacion_emprendimiento);
 		$query->where('item_evaluacion_emprendimiento.codigo_estado', Estado::getState('active'));
 		$query->orderBy('grupo_item_eval.codigo_grupo_item_eval','asc');
-		$query->groupBy('grupo_item_eval.codigo_grupo_item_eval','item_evaluacion_emprendimiento.codigo_grupo_item_eval','nombre_grupo_item_eval', 'grupo_item_eval.codigo_grup_opc_eval_pregunta');
+		$query->groupBy('grupo_item_eval.codigo_grupo_item_eval','item_evaluacion_emprendimiento.codigo_grupo_item_eval','nombre_grupo_item_eval');
 		$groups = $query->get();
 
 		$groupsItem = [];
