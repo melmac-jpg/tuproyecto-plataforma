@@ -302,9 +302,10 @@ ul.list-info-data {
 
 			.foot-info-mask {
 				position: relative;
+
 				span {
 					font: {
-						size: rem-calc(12);
+						size: rem-calc(14);
 					}
 				}
 			}
@@ -317,7 +318,7 @@ ul.list-info-data {
 				> li{
 					.icon-circle, .icon-circle-o{
 						font: {
-							size: rem-calc(14);
+							size: rem-calc(16);
 						}
 					}
 				}
@@ -372,7 +373,7 @@ ul.list-info-data {
 							vertical-align: top;
 						}
 
-						.bottom-item-mask, .bottom-item-list {
+						> .bottom-item-mask, > .bottom-item-list {
 							display: none;
 						}
 

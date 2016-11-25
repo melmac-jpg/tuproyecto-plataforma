@@ -90,71 +90,91 @@
 							<div class="fx-col-content">
 								<div class="tabs-content section-content-learn">
 									<section class="content <%- $.inArray(type,['principal']) != -1 ? 'active' : '' %>" id="principal-curso">
-										<div id="contentnav-course-list" class="content-browse-list content-data-list">
-											<h4 class="lighter-header gray-dark-text">Cursos</h4>
-											@include('public.noresults')
-											<ul id='course-content-list' class="browse-list-learn mobile-block-grid-1 small-block-grid-2 tablet-block-grid-3 medium-block-grid-4 xxlarge-block-grid-5 browse-list-mask">
-												<!-- Render courses list -->
-											</ul>
-											<div class="text-right">
-												<a href="<%- Route.route('aprende.tipo', { 'type': 'cursos'})%>" title="Ver todo" class="inst-color-secondary">Ver todo</a>
-											</div>
-										</div>
-										<div id="contentnav-webinar-list" class="content-browse-list content-data-list h-hollow-top">
-											<h4 class="lighter-header gray-dark-text">Webinars</h4>
-											@include('public.noresults')
-											<ul id='webinar-content-list' class="browse-list-learn mobile-block-grid-1 small-block-grid-2 tablet-block-grid-3 medium-block-grid-4 xxlarge-block-grid-5 browse-list-mask">
-												<!-- Render webinars list -->
-											</ul>
-											<div class="text-right">
-												<a href="<%- Route.route('aprende.tipo', { 'type': 'webinars' })%>" title="Ver todo" class="inst-color-secondary">Ver todo</a>
-											</div>
-										</div>
-										<div id="contentnav-lecture-list" class="content-browse-list content-data-list h-hollow-top">
-											<h4 class="lighter-header gray-dark-text">Conferencias</h4>
-											@include('public.noresults')
-											<ul id='lecture-content-list' class="browse-list-learn mobile-block-grid-1 small-block-grid-2 tablet-block-grid-3 medium-block-grid-4 xxlarge-block-grid-5 browse-list-mask">
-												<!-- Render lecture list -->
-											</ul>
-											<div class="text-right">
-												<a href="<%- Route.route('aprende.tipo', { 'type': 'conferencias' })%>" title="Ver todo" class="inst-color-secondary">Ver todo</a>
+										<div class="row">
+											<div class="small-12 columns">
+												<div id="contentnav-course-list" class="content-browse-list content-data-list">
+													<h4 class="lighter-header gray-dark-text">Cursos</h4>
+													@include('public.noresults', ['message' => 'No hay resultados'])
+													<ul id='course-content-list' class="browse-list-learn mobile-block-grid-1 small-block-grid-2 tablet-block-grid-3 medium-block-grid-4 xxlarge-block-grid-5 browse-list-mask responsive-browse">
+														<!-- Render courses list -->
+													</ul>
+													<div class="text-right">
+														<a href="<%- Route.route('aprende.tipo', { 'type': 'cursos'})%>" title="Ver todo" class="inst-color-secondary">Ver todo</a>
+													</div>
+												</div>
+												<div id="contentnav-webinar-list" class="content-browse-list content-data-list h-hollow-top">
+													<h4 class="lighter-header gray-dark-text">Webinars</h4>
+													@include('public.noresults', ['message' => 'No hay resultados'])
+													<ul id='webinar-content-list' class="browse-list-learn mobile-block-grid-1 small-block-grid-2 tablet-block-grid-3 medium-block-grid-4 xxlarge-block-grid-5 browse-list-mask responsive-browse">
+														<!-- Render webinars list -->
+													</ul>
+													<div class="text-right">
+														<a href="<%- Route.route('aprende.tipo', { 'type': 'webinars' })%>" title="Ver todo" class="inst-color-secondary">Ver todo</a>
+													</div>
+												</div>
+												<div id="contentnav-lecture-list" class="content-browse-list content-data-list h-hollow-top">
+													<h4 class="lighter-header gray-dark-text">Conferencias</h4>
+													@include('public.noresults', ['message' => 'No hay resultados'])
+													<ul id='lecture-content-list' class="browse-list-learn mobile-block-grid-1 small-block-grid-2 tablet-block-grid-3 medium-block-grid-4 xxlarge-block-grid-5 browse-list-mask responsive-browse">
+														<!-- Render lecture list -->
+													</ul>
+													<div class="text-right">
+														<a href="<%- Route.route('aprende.tipo', { 'type': 'conferencias' })%>" title="Ver todo" class="inst-color-secondary">Ver todo</a>
+													</div>
+												</div>
 											</div>
 										</div>
 									</section>
 
-									<section  id="content-section-courses" class="content h-hollow-top <%- $.inArray(type,['cursos']) != -1 ? 'active' : '' %>" id="courses">
-										<div class="content-data-list content-course-list h-hollow-both">
-											@include('public.noresults')
-											<ul id='browse-list-courses' class="small-block-grid-3 medium-block-grid-4 large-block-grid-5 browse-list-mask browse-list-courses">
-												<!-- Render courses list -->
-											</ul>
+									<section  id="content-section-courses" class="content <%- $.inArray(type,['cursos']) != -1 ? 'active' : '' %>" id="courses">
+										<div class="row">
+											<div class="small-12 columns">
+												<div class="content-data-list content-course-list h-hollow-both">
+													@include('public.noresults', ['message' => 'No hay resultados'])
+													<ul id='browse-list-courses' class="browse-list-learn mobile-block-grid-1 small-block-grid-2 tablet-block-grid-3 medium-block-grid-4 xxlarge-block-grid-5 browse-list-mask browse-list-courses responsive-browse">
+														<!-- Render courses list -->
+													</ul>
+												</div>
+											</div>
 										</div>
 									</section>
 
 									<section  id="content-section-webinars" class="content <%- $.inArray(type,['webinars']) != -1 ? 'active' : '' %>" id="webinars">
-										<div class="content-data-list">
-											@include('public.noresults')
-											<ul id='browse-list-webinars' class="small-block-grid-3 medium-block-grid-4 large-block-grid-5 browse-list-mask browse-list-webinars">
-												<!-- Render webinars list -->
-											</ul>
+										<div class="row">
+											<div class="small-12 columns">
+												<div class="content-data-list content-course-list h-hollow-both">
+													@include('public.noresults', ['message' => 'No hay resultados'])
+													<ul id='browse-list-webinars' class="browse-list-learn mobile-block-grid-1 small-block-grid-2 tablet-block-grid-3 medium-block-grid-4 xxlarge-block-grid-5 browse-list-mask browse-list-webinars responsive-browse">
+														<!-- Render webinars list -->
+													</ul>
+												</div>
+											</div>
 										</div>
 									</section>
 
 									<section  id="content-section-lectures" class="content <%- $.inArray(type,['conferencias']) != -1 ? 'active' : '' %>" id="conferencias">
-										<div class="content-data-list">
-											@include('public.noresults')
-											<ul id='browse-list-conferencias' class="small-block-grid-3 medium-block-grid-4 large-block-grid-5 browse-list-mask browse-list-conferencias">
-												<!-- Render lectures list -->
-											</ul>
+										<div class="row">
+											<div class="small-12 columns">
+												<div class="content-data-list content-course-list h-hollow-both">
+													@include('public.noresults', ['message' => 'No hay resultados'])
+													<ul id='browse-list-conferencias' class="browse-list-learn mobile-block-grid-1 small-block-grid-2 tablet-block-grid-3 medium-block-grid-4 xxlarge-block-grid-5 browse-list-mask browse-list-conferencias responsive-browse">
+														<!-- Render lectures list -->
+													</ul>
+												</div>
+											</div>
 										</div>
 									</section>
 
 									<section id="content-section-mycourses" class="content <%- $.inArray(type,['micontenido']) != -1 ? 'active' : '' %>" id="micontenido">
-										<div class="content-data-list">
-											@include('public.noresults')
-											<ul id='browse-list-mycourses' class="small-block-grid-3 medium-block-grid-4 large-block-grid-5 browse-list-mask browse-list-mycourses">
-												<!-- Render micontenido list -->
-											</ul>
+										<div class="row">
+											<div class="small-12 columns">
+												<div class="content-data-list content-course-list h-hollow-both">
+													@include('public.noresults', ['message' => 'No hay resultados'])
+													<ul id='browse-list-mycourses' class="browse-list-learn mobile-block-grid-1 small-block-grid-2 tablet-block-grid-3 medium-block-grid-4 xxlarge-block-grid-5 browse-list-mask browse-list-mycourses responsive-browse">
+														<!-- Render micontenido list -->
+													</ul>
+												</div>
+											</div>
 										</div>
 									</section>
 								</div>
@@ -184,7 +204,7 @@
 				<% } %>
 			</div>
 			<div class="content-item-list text-left">
-				<h5 class="title-item-list thin-header is-hovered ellipsis">
+				<h5 class="title-item-list is-hovered ellipsis">
 					<% if(codigo_orientacion_curso === window.Misc.getOrientation('external')) { %>
 						<a href="<%- url_externa_curso %>" title="<%- nombre_curso %>" target="_blank"><%- nombre_corto_curso %></a>
 
@@ -193,91 +213,44 @@
 					<% } %>
 				</h5>
 
-			</div>
-			<div class="bottom-item-list">
-				{{-- <ul class="list-info-data list-info-mask">
-					<li>Patrocinador: <span class="dark-text">Carlos Perez</span></li>
-					<li>Profesor: Carlos Perez</li>
-				</ul> --}}
-				<div class="assessment-stars">
-					<ul class="list-stars-assessment">
-						<li><i class="fa fa-star"></i></li>
-						<li><i class="fa fa-star"></i></li>
-						<li><i class="fa fa-star"></i></li>
-						<li><i class="fa fa-star"></i></li>
-						<li><i class="fa fa-star-o"></i></li>
-					</ul>
-				</div>
-				<div class="foot-info-mask">
-					<span class="text-md dark-text">Gratis</span>
-					<ul class="list-icons-mask list-icons-browse">
-						@if(Auth::check())
-							<% if(inscripcion){ %>
-								<li>
-									<span class="icon-circle icon-24 success" title="Ya estás inscrito en este curso">
-										<i class="mdi mdi-check"></i>
-									</span>
-								</li>
-							<% } %>
-						@endif
-					</ul>
-				</div>
-			</div>
-		</div>
-	</script>
+				<div class="bottom-item-list no-border">
+					{{-- <ul class="list-info-data list-info-mask gray-base-text">
+						<li>Patrocinador: <span class="gray-dark-text bold-text">Carlos Perez</span></li>
+						<li>Profesor: <span class="gray-dark-text bold-text">Carlos Perez</span></li>
+					</ul> --}}
 
-	{{-- item Course list --}}
-	<script type="text/template" id="course-item-list-tpl">
-		<div class="item-mask-list">
-			<div class="top-item-mask">
-				<% if(codigo_orientacion_curso === window.Misc.getOrientation('external')) { %>
-					<a href="<%- url_externa_curso %>" title="<%- nombre_curso %>" target="_blank" class="mask-thumb">
-						<img src="<%- imagen_curso %>" alt="<%- nombre_curso %>" />
-					</a>
-				<% }else{ %>
-					<a href="<%= Route.route( inscripcion ? 'aprende.contenido' : 'aprende.categoria.curso' , { 'type': type, 'category': url_categoria_curso, 'course': url_curso }) %>" title="<%- nombre_curso %>" class="mask-thumb">
-						<img src="<%= imagen_curso %>" alt="<%= nombre_curso %>">
-					</a>
+					<div class="assessment-stars">
+						<div class="stars-rating stars-18">
+							<input type="radio" name="codigo_evaluacion_course_<%- codigo_curso %>" id="codigo_evaluacion_course_<%- codigo_curso %>_5" value="5" required="required">
+							<label for="codigo_evaluacion_course_<%- codigo_curso %>_5" class="label-terms"><i class="mdi mdi-star"></i></label>
 
-				<% } %>
-			</div>
-			<div class="content-item-mask text-left">
-				<% if(codigo_orientacion_curso === window.Misc.getOrientation('external')) { %>
-					<a href="<%- url_externa_curso %>" title="<%- nombre_curso %>" target="_blank">
-						<h5 class="title-item-mask"><%- nombre_corto_curso %></h5>
-					</a>
-				<% }else{ %>
-					<a href="<%= Route.route(inscripcion ? 'aprende.contenido' : 'aprende.categoria.curso', {'type': type, 'category': url_categoria_curso, 'course': url_curso}) %>  ">
-						<h5 class="title-item-mask"><%- nombre_corto_curso %></h5>
-					</a>
-				<% } %>
+							<input type="radio" name="codigo_evaluacion_course_<%- codigo_curso %>" id="codigo_evaluacion_course_<%- codigo_curso %>_4" value="4" required="required" checked="checked">
+							<label for="codigo_evaluacion_course_<%- codigo_curso %>_4" class="label-terms"><i class="mdi mdi-star"></i></label>
 
-			</div>
-			<div class="bottom-item-mask">
-				{{-- <ul class="list-info-data list-info-mask">
-					<li>Patrocinador: <span class="dark-text">Carlos Perez</span></li>
-					<li>Profesor: Carlos Perez</li>
-				</ul> --}}
-				<div class="assessment-stars">
-					<ul class="list-stars-assessment">
-						<li><i class="fa fa-star"></i></li>
-						<li><i class="fa fa-star"></i></li>
-						<li><i class="fa fa-star"></i></li>
-						<li><i class="fa fa-star"></i></li>
-						<li><i class="fa fa-star-o"></i></li>
-					</ul>
-				</div>
-				<div class="foot-info-mask">
-					<span class="dark-text">Gratis</span>
-					<ul class="list-icons-mask list-icons-browse">
-						@if(Auth::check())
-							<% if(inscripcion){ %>
-								<li>
-									<span class="icon-circle success" title="Ya estás inscrito en este curso"><i class="fa fa-check"></i></span>
-								</li>
-							<% } %>
-						@endif
-					</ul>
+							<input type="radio" name="codigo_evaluacion_course_<%- codigo_curso %>" id="codigo_evaluacion_course_<%- codigo_curso %>_3" value="3" required="required">
+							<label for="codigo_evaluacion_course_<%- codigo_curso %>_3" class="label-terms"><i class="mdi mdi-star"></i></label>
+
+							<input type="radio" name="codigo_evaluacion_course_<%- codigo_curso %>" id="codigo_evaluacion_course_<%- codigo_curso %>_2" value="2"  required="required">
+							<label for="codigo_evaluacion_course_<%- codigo_curso %>_2" class="label-terms"><i class="mdi mdi-star"></i></label>
+
+							<input type="radio" name="codigo_evaluacion_course_<%- codigo_curso %>" id="codigo_evaluacion_course_<%- codigo_curso %>_1" value="1"  required="required">
+							<label for="codigo_evaluacion_course_<%- codigo_curso %>_1" class="label-terms"><i class="mdi mdi-star"></i></label>
+						</div>
+					</div>
+					<div class="foot-info-mask">
+						<span class="text-md dark-text">Gratis</span>
+						<ul class="list-icons-mask list-icons-browse">
+							@if(Auth::check())
+								<% if(inscripcion){ %>
+									<li>
+										<span class="icon-circle tiny success" title="Ya estás inscrito en este curso">
+											<i class="mdi mdi-check"></i>
+										</span>
+									</li>
+								<% } %>
+							@endif
+						</ul>
+					</div>
 				</div>
 			</div>
 		</div>

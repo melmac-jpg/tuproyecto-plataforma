@@ -313,7 +313,7 @@ class Innpulsa
 		{
 			// Carta no pasan
 			$texto_carta = sprintf($carta, $founder->nombre_usuario, '
-				<p class="lighter-text">En esta ocasión, el área de Innovación y Emprendimiento de iNNpulsa Colombia te informa que no has sido seleccionado(a) para participar en el segundo reto "Conversemos con expertos". Sin embargo, tienes en tus manos algunos consejos de acuerdo a las respuestas que nos diste en el primer reto "Conozcámonos", que esperamos sean de gran utilidad.</p>
+				<p class="lighter-text">En esta ocasión, el área de Innovación y Emprendimiento de iNNpulsa Colombia te informa que no has sido seleccionado(a) para participar en el segundo reto "Conversa con expertos". Sin embargo, tienes en tus manos algunos consejos de acuerdo a las respuestas que nos diste en el primer reto "Conozcámonos", que esperamos sean de gran utilidad.</p>
 
 				<p class="lighter-text">Que puedes hacer ahora:</p>
 

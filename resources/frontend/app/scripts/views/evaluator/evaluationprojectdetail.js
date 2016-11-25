@@ -63,6 +63,7 @@ app || (app = {});
 			// Events Listener custome
 			this.on( 'beforeRender', this.beforeRender );
 			this.on( 'afterRender', this.afterRender );
+
 		},
 
 		/*
@@ -85,7 +86,7 @@ app || (app = {});
 
 				$(window).scrollTop(0);
 			}
-			this.itemEvaluationList.reset(this.model.get('preguntas'), { });
+			this.itemEvaluationList.reset(this.model.get('grupos'), { });
 
 			// summary project for view more
 			window.Misc.showMore({'container': this.$('.description-project-evaluation'), 'maxlen': 350});
@@ -224,18 +225,9 @@ app || (app = {});
 			// Looks through each value in the list, returning an array of all the values that contain all of the key-value
 			options = _.where( this.model.get('options'), {codigo_grup_opc_eval_pregunta: itemEvaluationModel.get('codigo_grup_opc_eval_pregunta')} );
 
-			var renderQuestion = '';
-			switch( itemEvaluationModel.get('tipo_pregunta_encuesta') ) {
-				case window._tp.typeQuestionSurvey['open']: renderQuestion = 'templateOpenQuestion'; break;
-				case window._tp.typeQuestionSurvey['single']: renderQuestion = 'templateSingleQuestion'; break;
-				case window._tp.typeQuestionSurvey['multiple']: renderQuestion = 'templateMultipleQuestion'; break;
-				default: renderQuestion = 'templateOpenQuestion'; break;
-			}
-
 			var view = new app.EvaluationItemView({
 				model: itemEvaluationModel,
 				parameters: {
-					renderTemplate: renderQuestion,
 					'options': options,
 					'evaluation': this.model.get('evaluation')
 				}

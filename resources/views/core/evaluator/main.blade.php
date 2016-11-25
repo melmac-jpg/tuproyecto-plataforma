@@ -280,82 +280,78 @@
 	<script type="text/template" id="evaluation-item-tpl">
 		<div class="row">
 			<div class="small-12 tablet-8 columns end">
-				<% if(!_.isNull(pregunta_padre) && !_.isUndefined(pregunta_padre)) { %>
-					<label class="text-left title bold-text text-dmd dark-text"><%- pregunta_padre %></label>
-				<% }%>
-				<!--<h6 class="dark-text bold-header"><%- nombre_item %></h6>-->
+				<label class="text-left title bold-text text-dmd dark-text"><%- nombre_grupo_item_eval %></label>
 			</div>
 		</div>
 
 		<div class="row">
 			<div class="large-4 large-push-8 columns">
 				<div id="info-calification-evaluation">
-					<% if( codigo_tipo_evaluacion_item == window._tp.typeItemEvaluation[('select')] ) {  %>
-						<select name="codigo_evaluacion_item_<%-codigo_item_evaluacion %>" id="codigo_evaluacion_item_<%- codigo_item_evaluacion %>" data-placeholder="Selecciona una opción" placeholder="Selecciona una opción"  class="" required>
-							<option value="" selected disabled>Selecciona una opción</option>
-							<% _.each(options, function (option) { %>
-								<option value="<%- option.codigo_opc_eval_pregunta %>" <%- calification == option.codigo_opc_eval_pregunta ? 'selected' : '' %> id="codigo_evaluacion_item_<%- option.codigo_opc_eval_pregunta %>" id="codigo_evaluacion_item_<%- option.codigo_opc_eval_pregunta %>" ><%- option.nombre_opc_eval_pregunta %></option>
-							<% }) %>
-						</select>
+					<% _.each(items, function (item) { %>
+						<% if( item.codigo_tipo_evaluacion_item == window._tp.typeItemEvaluation[('select')] ) {  %>
+							<select name="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>" id="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>" data-placeholder="Selecciona una opción" placeholder="Selecciona una opción"  class="" required>
+								<option value="" selected disabled>Selecciona una opción</option>
+								<% _.each(options, function (option) { %>
+									<option value="<%- option.codigo_opc_eval_pregunta %>" <%- item.calification == option.codigo_opc_eval_pregunta ? 'selected' : '' %> id="codigo_evaluacion_item_<%- option.codigo_opc_eval_pregunta %>" id="codigo_evaluacion_item_<%- option.codigo_opc_eval_pregunta %>" ><%- option.nombre_opc_eval_pregunta %></option>
+								<% }) %>
+							</select>
 
-					<% }else if( codigo_tipo_evaluacion_item == window._tp.typeItemEvaluation[('stars')] ) {  %>
+						<% }else if( item.codigo_tipo_evaluacion_item == window._tp.typeItemEvaluation[('stars')] ) {  %>
 
-						<div class="right stars-rating stars-30">
-							<input type="radio" name="codigo_evaluacion_item_<%-codigo_item_evaluacion %>" id="codigo_evaluacion_item_<%-codigo_item_evaluacion %>_1" value="1"  required="required">
-							<label for="codigo_evaluacion_item_<%-codigo_item_evaluacion %>_1" class="label-terms"><i class="mdi mdi-star sky-blue"></i></label>
+							<div class="right stars-rating stars-30">
+								<input type="radio" name="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>" id="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>_1" value="1"  required="required">
+								<label for="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>_1" class="label-terms"><i class="mdi mdi-star sky-blue"></i></label>
 
-							<input type="radio" name="codigo_evaluacion_item_<%-codigo_item_evaluacion %>" id="codigo_evaluacion_item_<%-codigo_item_evaluacion %>_2" value="2"  required="required">
-							<label for="codigo_evaluacion_item_<%-codigo_item_evaluacion %>_2" class="label-terms"><i class="mdi mdi-star sky-blue"></i></label>
+								<input type="radio" name="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>" id="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>_2" value="2"  required="required">
+								<label for="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>_2" class="label-terms"><i class="mdi mdi-star sky-blue"></i></label>
 
-							<input type="radio" name="codigo_evaluacion_item_<%-codigo_item_evaluacion %>" id="codigo_evaluacion_item_<%-codigo_item_evaluacion %>_3" value="3" required="required">
-							<label for="codigo_evaluacion_item_<%-codigo_item_evaluacion %>_3" class="label-terms"><i class="mdi mdi-star sky-blue"></i></label>
-
-							<input type="radio" name="codigo_evaluacion_item_<%-codigo_item_evaluacion %>" id="codigo_evaluacion_item_<%-codigo_item_evaluacion %>_4" value="4" required="required">
-							<label for="codigo_evaluacion_item_<%-codigo_item_evaluacion %>_4" class="label-terms"><i class="mdi mdi-star sky-blue"></i></label>
-
-							<input type="radio" name="codigo_evaluacion_item_<%-codigo_item_evaluacion %>" id="codigo_evaluacion_item_<%-codigo_item_evaluacion %>_5" value="5" required="required">
-							<label for="codigo_evaluacion_item_<%-codigo_item_evaluacion %>_5" class="label-terms"><i class="mdi mdi-star sky-blue"></i></label>
-						</div>
-
-					<% } %>
+								<input type="radio" name="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>" id="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>_3" value="3" required="required">
+								<label for="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>_3" class="label-terms"><i class="mdi mdi-star sky-blue"></i></label>
+							</div>
+						<% } %>
+					<% }) %>
 				</div>
 			</div>
 
 			<div class="large-8 large-pull-4 columns">
-				<h6 class="dark-text bold-header"><%- nombre_item %></h6>
+				<h6 class="dark-text bold-header"></h6>
 				<div id="info-answer-question">
-					{{-- Render info open-question --}}
+					<% _.each(items, function (item) { %>
+						<label class="text-left title bold-text text-dmd dark-text"><%- item.nombre_item_evaluacion %></label>
+						<% _.each(item.preguntas, function (question) { %>
+
+								<% if(!_.isNull(question.pregunta_padre) && !_.isUndefined(question.pregunta_padre)) { %>
+									<label class="text-left title bold-text text-dmd dark-text"><%- question.pregunta_padre %></label>
+								<% }%>
+								<label class="text-left title bold-text text-dmd dark-text"><%- question.texto_pregunta_encuesta %></label>
+								<% if(question.tipo_pregunta_encuesta ==  window._tp.typeQuestionSurvey['open'] ) { %>
+									<% if(!_.isNull(question.respuesta) && !_.isUndefined(question.respuesta) && question.respuesta != '') { %>
+										<p class="text-md"><%- question.respuesta %></p>
+									<% } %>
+								<% }%>
+								<% if(question.tipo_pregunta_encuesta ==  window._tp.typeQuestionSurvey['single'] ) { %>
+									<% if(!_.isNull(question.respuesta) && !_.isUndefined(question.respuesta) && question.respuesta != '') { %>
+										<ul class="disc">
+											<% _.chain(question.opciones).filter(function(option) { return question.respuesta == option.codigo_opcion_encuesta; }).each(function (option) { %>
+												<li><span class="text-md"><%- option.texto_opcion_encuesta %></span></li>
+											<% }) %>
+										</ul>
+									<% } %>
+								<% }%>
+
+								<% if(question.tipo_pregunta_encuesta ==  window._tp.typeQuestionSurvey['multiple'] ) { %>
+									<ul>
+										<% _.each(question.opciones, function (option) { %>
+											<li>
+												<span class="text-md"><%- option.texto_opcion_encuesta %></span>
+											</li>
+										<% }) %>
+									</ul>
+								<% }%>
+						<% }) %>
+					<% }) %>
 				</div>
 			</div>
 		</div>
-	</script>
-
-	{{-- open question survey --}}
-	<script type="text/template" id="evaluation-open-question-tpl">
-		<% if(!_.isNull(respuesta) && !_.isUndefined(respuesta) && respuesta != '') { %>
-			<p class="text-md"><%- respuesta %></p>
-		<% } %>
-	</script>
-
-	{{-- single answer survey --}}
-	<script type="text/template" id="evaluation-single-answer-tpl">
-		<% if(!_.isNull(respuesta) && !_.isUndefined(respuesta)) { %>
-			<ul class="disc">
-				<% _.chain(opciones).filter(function(option) { return respuesta == option.codigo_opcion_encuesta; }).each(function (option) { %>
-					<li><span class="text-md"><%- option.texto_opcion_encuesta %></span></li>
-				<% }) %>
-			</ul>
-		<% } %>
-	</script>
-
-	{{-- multiple answer survey --}}
-	<script type="text/template" id="evaluation-multiple-answer-tpl">
-		<ul>
-			<% _.each(opciones, function (option) { %>
-				<li>
-					<span class="text-md"><%- option.texto_opcion_encuesta %></span>
-				</li>
-			<% }) %>
-		</ul>
 	</script>
 @stop

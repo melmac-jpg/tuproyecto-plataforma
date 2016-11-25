@@ -145,7 +145,7 @@ app || (app = {});
 
 			/*Course Resources*/
 			this.courseList = new app.CourseList();
-			this.courseListView = new app.CourseListView( {collection: this.courseList, attributes:{type: 'cursos'}} );
+			this.courseListView = new app.CourseBrowseListView( {collection: this.courseList, attributes:{type: 'cursos'}} );
 			this.baseCourseView = new app.BaseCourseView();
 
 			/*Blog Resources*/

@@ -80,16 +80,14 @@ app || (app = {});
 		},
 
 		/**
-		* Fires before of run render function
+		* Fires after of run render function
 		*/
 		afterRender: function() {
 
 			this.ready();
 
 			// get section
-			if( this.parameters.type.length ){
-				this.stuffTab(this.parameters.type);
-			}
+			this.stuffTab(this.parameters.type);
 		},
 
 		/**
@@ -202,11 +200,11 @@ app || (app = {});
 				collection: this.callListCourse,
 				parameters: {
 					dataFilter: {
-					typeCourse: 'course',
-					limit: 5
-				},
+						typeCourse: 'course',
+						limit: 5
+					},
 					'ul-view': this.$('#course-content-list')
-			   }
+				}
 			} );
 			this.courseBrowseListView.render();
 			this.courseBrowseListView.trigger('getdata');
@@ -228,7 +226,7 @@ app || (app = {});
 						limit: 5
 					},
 					'ul-view': this.$('#webinar-content-list')
-			   }
+			    }
 			} );
 
 			this.webinarBrowseListView.render();
@@ -252,7 +250,7 @@ app || (app = {});
 						limit: 5
 					},
 					'ul-view': this.$('#lecture-content-list')
-			   }
+			    }
 			} );
 
 			this.lectureBrowseListView.render();
@@ -272,9 +270,9 @@ app || (app = {});
 				this.courseListView.undelegateEvents();
 			}
 
-			this.courseListView = new app.CourseListView( params );
+			this.courseListView = new app.CourseBrowseListView( params );
 			this.courseListView.render();
-			this.courseListView.trigger('getData');
+			this.courseListView.trigger('getdata');
 		}
 
 	});
