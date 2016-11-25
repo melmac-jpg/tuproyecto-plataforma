@@ -199,7 +199,7 @@ class AsignacionJurado extends Model
 		$query->leftJoin('core.grupo_item_eval', 'item_evaluacion_emprendimiento.codigo_grupo_item_eval', '=', 'grupo_item_eval.codigo_grupo_item_eval');
 
 		$query->where('item_evaluacion_emprendimiento.codigo_estado', '=', Estado::getState('active'));
-		$query->orderBy('item_evaluacion_emprendimiento.codigo_item_evaluacion','desc');
+		$query->orderBy('item_evaluacion_emprendimiento.orden_item_eval_emprendi','asc');
 		$arItems = $query->get();
 
 		// Get Results Evaluation
@@ -230,7 +230,7 @@ class AsignacionJurado extends Model
 		$query->join('core.item_evaluacion_emprendimiento', 'grupo_item_eval.codigo_grupo_item_eval', '=', 'item_evaluacion_emprendimiento.codigo_grupo_item_eval');
 		$query->where('codigo_evaluacion_emprendimiento', $evaluation->codigo_evaluacion_emprendimiento);
 		$query->where('item_evaluacion_emprendimiento.codigo_estado', Estado::getState('active'));
-		$query->orderBy('grupo_item_eval.codigo_grupo_item_eval','desc');
+		$query->orderBy('grupo_item_eval.orden_grupo_item_eval','asc');
 		$query->groupBy('grupo_item_eval.codigo_grupo_item_eval','item_evaluacion_emprendimiento.codigo_grupo_item_eval','nombre_grupo_item_eval');
 		$groups = $query->get();
 

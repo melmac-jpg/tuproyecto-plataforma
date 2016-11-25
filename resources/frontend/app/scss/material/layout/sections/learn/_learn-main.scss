@@ -1,6 +1,13 @@
 // Styles for learn main
 //-------------------------
 %learn-main {
+
+	.header-section {
+		background-image: url('https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/general/aprende-header-bg-grid-pattern.png');
+		background-repeat: repeat;
+		background-position: center;
+	}
+
 	.title-course-main{
 		margin: {
 			// top: rem-calc(20);
@@ -8,6 +15,21 @@
 		}
 		padding: {
 			bottom: rem-calc(15);
+		}
+	}
+
+	ul.browse-list-learn {
+		.item-wrap-list {
+
+			.title-item-list {
+				font: {
+					size: rem-calc(14);
+				}
+			}
+
+			.bottom-item-list {
+				border-top: none;
+			}
 		}
 	}
 }

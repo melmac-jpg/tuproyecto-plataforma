@@ -14,10 +14,12 @@ app || (app = {});
         tagName: 'li',
         template: _.template( ($('#browse-course-item-tpl').html() || '') ),
         events: {
+        	//
         },
         parameters: {
-            // 
-        },
+            dataFilter: {},
+            type: ''
+		},
 
         /**
         * Constructor Method
@@ -25,14 +27,13 @@ app || (app = {});
         initialize: function(opts){
 
         	// Extend options parameters
-            if( _.isObject(opts.parameters) ){
-                _.extend(this.parameters, opts.parameters);
-            }
+            if( opts !== undefined && _.isObject(opts.parameters) )
+                this.parameters = $.extend({},this.parameters, opts.parameters);
 
             //Init Attributes
 
             // Events Listener
-            this.listenTo( this.model, "change", this.render ); 
+            this.listenTo( this.model, "change", this.render );
         },
 
         /*
@@ -41,8 +42,14 @@ app || (app = {});
         render: function(){
 
             var attributes = this.model.toJSON();
+            attributes.dataFilter = this.parameters['dataFilter'];
             attributes.type = this.parameters['type'];
+
             this.$el.html( this.template(attributes) );
+
+            // trigger plugins
+            if( typeof window.initComponent.configEllipsis == 'function' )
+                window.initComponent.configEllipsis();
 
             return this;
         }

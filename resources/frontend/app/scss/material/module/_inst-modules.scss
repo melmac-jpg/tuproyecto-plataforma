@@ -238,7 +238,7 @@ button, .button {
 	background-color: #{$secondary-bg-color};
 
 	&.with-gradient {
-		@include gradient-diagonal($secondary-bg-color, lighten($secondary-bg-color, 5%));
+		@include gradient-vertical($secondary-bg-color, lighten($secondary-bg-color, $gradient-function-factor));
 	}
 }
 

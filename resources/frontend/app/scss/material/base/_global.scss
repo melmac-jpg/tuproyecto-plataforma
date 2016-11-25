@@ -152,7 +152,8 @@ a.content-close {
 // 05. Styles for starts rating
 // ============================
 .assessment-stars {
-	padding: rem-calc(8 0);
+	padding: rem-calc(5 0);
+	line-height: 1;
 
 	ul.list-stars-assessment {
 		margin: 0px;

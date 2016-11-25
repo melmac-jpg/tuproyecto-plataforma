@@ -12,7 +12,6 @@ app || (app = {});
 	app.EvaluationItemView = Backbone.View.extend({
 
 		tagName: 'dd',
-		className: 'inner-section-evaluation',
 		template: _.template( ($('#evaluation-item-tpl').html() || '') ),
 		events: {
 			//
