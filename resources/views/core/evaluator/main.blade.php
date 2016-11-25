@@ -239,7 +239,7 @@
 
 						<div class="tabs-content">
 							<div id="evaluation-project-form" class="content active">
-								<div class="content-project-evaluaction panel-content">
+								<div class="content-project-evaluation panel-content radius">
 									{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-evaluation-project') ) !!}
 										<div class="inner-section-evaluation">
 											<h5 class="dark-text bold-header clean-header">Formato de evaluación</h5>
