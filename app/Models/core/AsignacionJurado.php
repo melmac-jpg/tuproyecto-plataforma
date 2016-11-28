@@ -264,9 +264,10 @@ class AsignacionJurado extends Model
 					$item->codigo_grup_opc_eval_pregunta = $itemeval->codigo_grup_opc_eval_pregunta;
 
 					$item->preguntas = [];
-					$argquestions= AgrupacionItemEval::select('pregunta_encuesta.*', 'pregunta.cor_codigo_pregunta_encuesta as pregunta_padre', 'pregunta.codigo_opcion_encuesta', 'texto_pregunta_encuesta', 'agrupacion_item_ejex', 'agrupacion_item_ejey')
+					$argquestions= AgrupacionItemEval::select('pregunta_encuesta.*', 'pregunta.cor_codigo_pregunta_encuesta as pregunta_padre', 'pregunta.codigo_opcion_encuesta', 'texto_pregunta_encuesta', 'agrupacion_item_ejex', 'agrupacion_item_ejey', 'sigla_moneda')
 							->join('core.pregunta_encuesta', 'agrupacion_item_eval.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta')
 							->leftJoin('core.subpregunta_encuesta as pregunta', 'pregunta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta.codigo_pregunta_encuesta')
+							->leftJoin('core.moneda', 'pregunta_encuesta.codigo_moneda', '=', 'moneda.codigo_moneda')
 							->where('codigo_item_evaluacion',$itemeval->codigo_item_evaluacion)
 							->where('agrupacion_item_eval.codigo_estado', Estado::getState('active'))
 							->get();
@@ -280,6 +281,7 @@ class AsignacionJurado extends Model
 								$itemq->tipo_campo_pregunta = $q->tipo_campo_pregunta;
 								$itemq->texto_pregunta_encuesta = $q->texto_pregunta_encuesta;
 								$itemq->codigo_moneda = $q->codigo_moneda;
+								$itemq->sigla_moneda = $q->sigla_moneda;
 								$itemq->clase_pregunta_encuesta = $q->clase_pregunta_encuesta;
 								$itemq->pregunta_padre = $q->pregunta_padre;
 								$itemq->codigo_opcion_encuesta = $q->codigo_opcion_encuesta;
