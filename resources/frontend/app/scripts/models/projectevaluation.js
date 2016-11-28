@@ -41,6 +41,7 @@ app || (app = {});
             'codigo_registro_fase_usuario': 0,
             'codigo_asignacion_jurado': 0,
             'preguntas': [],
+            'grupos': [],
             'evaluation': false,
             'calification': 0
         },

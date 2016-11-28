@@ -110,6 +110,7 @@
 			</div>
 		</div>
 	</script>
+
 	<script type="text/template" id="evaluation-item-project-tpl">
 		<div class="item-wrap-list radius">
 			<div class="top-item-list no-border">
@@ -239,6 +240,12 @@
 
 						<div class="tabs-content">
 							<div id="evaluation-project-form" class="content active">
+
+								<% if(!_.isNull(valor_total_evaluacion) && !_.isUndefined(valor_total_evaluacion) && valor_total_evaluacion != '') { %>
+									<%- valor_total_evaluacion %>
+									<%- recomendacion_evaluacion %>
+								<% } %>
+
 								<div class="content-project-evaluation">
 									{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-evaluation-project') ) !!}
 										<dl id="container-item-evaluation" class="inner-contect-evaluation">
