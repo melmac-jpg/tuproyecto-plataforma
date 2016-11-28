@@ -207,11 +207,14 @@ class AsignacionJurado extends Model
 		$object->comentario_evaluacion = $evaluation->comentario_resultado_evaluacion;
 
 		$califications = [];
-		if($evaluation->evaluation && $evaluation->codigo_resultado_evaluacion != null){
+		if($evaluation->evaluation && $evaluation->codigo_resultado_evaluacion != null) {
 			// Get Califications
 			$query = EvaluacionItemEmprendimiento::query();
-			$query->select('codigo_item_evaluacion', 'valor_evaluacion_item', 'codigo_grupo_item_eval');
+			$query->select('evaluacion_item_emprendimiento.codigo_item_evaluacion', 'valor_evaluacion_item', 'item_evaluacion_emprendimiento.codigo_grupo_item_eval', DB::raw('COALESCE(opc_eval_pregunta.valor_opc_eval_pregunta, 0) AS valor_opc_eval_pregunta'));
 			$query->join('core.item_evaluacion_emprendimiento', 'item_evaluacion_emprendimiento.codigo_item_evaluacion', '=', 'evaluacion_item_emprendimiento.codigo_item_evaluacion');
+			$query->leftJoin('core.opc_eval_pregunta', function($join) {
+	       		$join->on('evaluacion_item_emprendimiento.valor_evaluacion_item', '=', 'opc_eval_pregunta.codigo_opc_eval_pregunta');
+			});
 			$query->where('codigo_resultado_evaluacion', $evaluation->codigo_resultado_evaluacion);
 			$califications = $query->get();
 		}
@@ -356,24 +359,35 @@ class AsignacionJurado extends Model
 				$object->options = $query->get();
 			}
 
-			// Calculo total evaluacion
-			$object->valor_total_evaluacion = null;
-			if($evaluation->codigo_evaluacion_emprendimiento == 9)
-			{
-				foreach ($groups as $group) {
-					$scroring = Innpulsa::averageGroup($group, $evaluation->seg_codigo_usuario);
-					$calification = 0;
-					if($califications instanceof Collection) {
-						$calification = $califications->where('codigo_grupo_item_eval', $group->codigo_grupo_item_eval)->sum();
-					}
-					$object->valor_total_evaluacion += ($scroring + $calification) /2;
-				}
-			}
-
-
 			$itemgroup->items = $questions;
 			// Add itemgroup
 			$groupsItem[] = $itemgroup;
+		}
+
+		// Calculo total evaluacion
+		$object->valor_total_evaluacion = null;
+		$object->recomendacion_evaluacion = null;
+		if($evaluation->codigo_evaluacion_emprendimiento == 9)
+		{
+			$valor_total_evaluacion = 0;
+			foreach ($groups as $group) {
+				$scroring = $valor_total_evaluacion = Innpulsa::averageGroup($group, $evaluation->seg_codigo_usuario);
+				if($califications instanceof Collection) {
+					$evaluationsgrop = $califications->where('codigo_grupo_item_eval', $group->codigo_grupo_item_eval);
+					$calification = $evaluationsgrop->sum('valor_opc_eval_pregunta');
+
+					if($evaluationsgrop->count() > 0){
+						$valor_total_evaluacion = ($scroring + $calification) /2;
+					}
+				}
+				$object->valor_total_evaluacion += $valor_total_evaluacion;
+			}
+
+			if($object->valor_total_evaluacion >= 60) {
+				$object->recomendacion_evaluacion = "Se recomienda para Reto 2: Conversa Con Expertos";
+			}else{
+				$object->recomendacion_evaluacion = "Aunque tienes un producto (bien o servicio) validado comercialmente, te recomendamos analizar  el valor agregado que tu producto o servicio aporta a los clientes, para que puedas identificar cómo tu  producto resuelve la necesidad de tu cliente, qué beneficios debe esperar el cliente de tu producto y por qué te debe elegir a ti y no a tu competencia.";
+			}
 		}
 
 		$object->grupos = $groupsItem;

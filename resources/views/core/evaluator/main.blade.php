@@ -243,6 +243,7 @@
 
 								<% if(!_.isNull(valor_total_evaluacion) && !_.isUndefined(valor_total_evaluacion) && valor_total_evaluacion != '') { %>
 									<%- valor_total_evaluacion %>
+									<%- recomendacion_evaluacion %>
 								<% } %>
 
 								<div class="content-project-evaluation">
