@@ -244,6 +244,23 @@
 										<dl id="container-item-evaluation" class="inner-contect-evaluation">
 											<!-- Render view id:evaluation-item-tpl -->
 										</dl>
+
+										<div class="content-score-result">
+											<ul class="inline-list-grid no-spacing align-center">
+												<li>
+													<div class="panel-content radius inner-section-evaluation">
+														<label class="label single dark-text lighter-text text-md">Calificación total</label>
+														<p class="clean-bottom text-md lighter-text gray-dark-text">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Accusantium harum quisquam a est sunt architecto ipsam quibusdam, saepe, ex necessitatibus sed. </p>
+													</div>
+												</li>
+												<li class="has-image">
+													<div class="panel-content radius inner-section-evaluation inst-bgcolor-secondary">
+														<span class="white-text thin-text">165132</span>
+													</div>
+												</li>
+											</ul>
+										</div>
+
 										<div class="panel-content radius">
 											<div class="row">
 												<div class="small-12 columns">
@@ -279,7 +296,7 @@
 		<div class="panel-content content-project-evaluation with-header radius">
 			<div class="content-header-panel no-border radius-top">
 				<h4 class="hpanel-title clean-header"><%- nombre_grupo_item_eval %>
-					<span class="icon-circle xsmall sky-blue icon-24 vcenter icon-hpanel"><%- promedio_conmutado %></span>
+					<span class="icon-circle medium white icon-18 vcenter thin-text text-center icon-hpanel is-right"><%- promedio_conmutado %></span>
 				</h4>
 			</div>
 
@@ -316,13 +333,38 @@
 								</ul>
 							<% } else if(question.tipo_pregunta_encuesta ==  window._tp.typeQuestionSurvey['matriz'] ) { %>
 								<% if(!_.isNull(question.respuesta) && !_.isUndefined(question.respuesta)) { %>
+									<% var fieldOption = _.findWhere(question.opciones, {'codigo_opcion_encuesta': question.agrupacion_item_ejey} ); %>
 									<table class="table-content">
 										<tbody>
 											<tr>
-												<th class="dark-text"><%= question.texto_pregunta_encuesta %></th>
-												<th class="dark-text"><%- _.findWhere(question.campos_opciones, {'codigo_opcion_encuesta': question.agrupacion_item_ejex}).texto_opcion_encuesta %></th>
-												<th class="dark-text"><%- _.findWhere(question.opciones, {'codigo_opcion_encuesta': question.agrupacion_item_ejey} ).texto_opcion_encuesta %></th>
-												<td><%- question.respuesta[question.agrupacion_item_ejey +'_'+ question.agrupacion_item_ejex] %></td>
+												<th class="dark-text" style="width:30%"><%= question.texto_pregunta_encuesta %></th>
+												<th class="dark-text" style="width:25%"><%- _.findWhere(question.campos_opciones, {'codigo_opcion_encuesta': question.agrupacion_item_ejex}).texto_opcion_encuesta %></th>
+												<th class="dark-text" style="width:25%"><%- fieldOption.texto_opcion_encuesta %></th>
+												<td class="text-right" style="width:20%">
+													<% var typeField = fieldOption.tipo_campo_opcion || question.tipo_campo_pregunta; %>
+
+													<% if(typeField == window._tp.typeQuestionField['date'] || typeField == window._tp.typeQuestionField['before_date']) { %>
+
+														<td><%- window.moment(respuesta[question.codigo_opcion_encuesta +'_'+ fieldOption.codigo_opcion_encuesta]).format('YYYY-MM-DD') %></td>
+
+													<% } else if(typeField == window._tp.typeQuestionField['number_format']) { %>
+
+														<td><%- Globalize.formatNumber(parseFloat(respuesta[question.codigo_opcion_encuesta +'_'+ fieldOption.codigo_opcion_encuesta])) %></td>
+
+													<% } else if( typeField == window._tp.typeQuestionField['currency'] || typeField == window._tp.typeQuestionField['negative_currency']) { %>
+
+														<td class="text-right"><%- Globalize.formatCurrency(parseFloat(question.respuesta[question.codigo_opcion_encuesta +'_'+ fieldOption.codigo_opcion_encuesta]), sigla_moneda || 'COP', {style: "symbol", minimumFractionDigits: 0, maximumFractionDigits: 2}) %></td>
+
+													<% } else if( typeField == window._tp.typeQuestionField['percentage'] ) { %>
+
+														<td class="text-right"><%- Globalize.formatNumber(parseFloat(question.respuesta[question.codigo_opcion_encuesta +'_'+ fieldOption.codigo_opcion_encuesta]), { style: "percent", round: 'round' }) %></td>
+
+													<% } else { %>
+
+														<%- question.respuesta[question.agrupacion_item_ejey +'_'+ question.agrupacion_item_ejex] %>
+
+													<% } %>
+												</td>
 											</tr>
 										</tbody>
 									</table>

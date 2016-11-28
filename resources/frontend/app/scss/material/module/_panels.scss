@@ -283,6 +283,11 @@ $panel-padding: rem-calc(30 25);
 		.icon-hpanel {
 			margin-left: rem-calc(15);
 			background-color: rgba($white, .1);
+
+			&.is-right {
+				float: right;
+				margin-top: -#{ ((1em + em-calc(16.2, inherit)) / 2) / 2 };
+			}
 		}
 	}
 
