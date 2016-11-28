@@ -278,7 +278,9 @@
 
 		<div class="panel-content content-project-evaluation with-header radius">
 			<div class="content-header-panel no-border radius-top">
-				<h4 class="hpanel-title clean-header"><%- nombre_grupo_item_eval %></h4>
+				<h4 class="hpanel-title clean-header"><%- nombre_grupo_item_eval %>
+					<span class="icon-circle xsmall sky-blue icon-24 vcenter icon-hpanel"><%- promedio_conmutado %></span>
+				</h4>
 			</div>
 
 			<div id="info-calification-evaluation">
@@ -291,12 +293,13 @@
 							<% if(!_.isNull(question.pregunta_padre) && !_.isUndefined(question.pregunta_padre)) { %>
 								<h6 class="dark-text"><%- question.pregunta_padre %></h6>
 							<% }%>
-							<label class="label single bold-text text-dmd dark-text"><%- question.texto_pregunta_encuesta %></label>
 							<% if(question.tipo_pregunta_encuesta ==  window._tp.typeQuestionSurvey['open'] ) { %>
+								<label class="label single bold-text text-dmd dark-text"><%= question.texto_pregunta_encuesta %></label>
 								<% if(!_.isNull(question.respuesta) && !_.isUndefined(question.respuesta) && question.respuesta != '') { %>
 									<p class="text-md lighter-text gray-dark-text text-justify"><%- question.respuesta %></p>
 								<% } %>
 							<% } else if(question.tipo_pregunta_encuesta ==  window._tp.typeQuestionSurvey['single'] ) { %>
+								<label class="label single bold-text text-dmd dark-text"><%= question.texto_pregunta_encuesta %></label>
 								<% if(!_.isNull(question.respuesta) && !_.isUndefined(question.respuesta) && question.respuesta != '') { %>
 									<ul class="disc">
 										<% _.chain(question.opciones).filter(function(option) { return question.respuesta == option.codigo_opcion_encuesta; }).each(function (option) { %>
@@ -305,6 +308,7 @@
 									</ul>
 								<% } %>
 							<% } else if(question.tipo_pregunta_encuesta ==  window._tp.typeQuestionSurvey['multiple'] ) { %>
+								<label class="label single bold-text text-dmd dark-text"><%= question.texto_pregunta_encuesta %></label>
 								<ul class="disc">
 									<% _.each(question.opciones, function (option) { %>
 										<li><p class="text-md lighter-text gray-dark-text text-justify"><%- option.texto_opcion_encuesta %></p></li>
@@ -312,13 +316,18 @@
 								</ul>
 							<% } else if(question.tipo_pregunta_encuesta ==  window._tp.typeQuestionSurvey['matriz'] ) { %>
 								<% if(!_.isNull(question.respuesta) && !_.isUndefined(question.respuesta)) { %>
-									<% _.chain(question.opciones).filter(function(option) { return question.agrupacion_item_ejey == option.codigo_opcion_encuesta; }).each(function (option) { %>
-										<% _.chain(question.campos_opciones).filter(function(fieldOption) { return question.agrupacion_item_ejex == fieldOption.codigo_opcion_encuesta; }).each(function (fieldOption) { %>
-											<span><%- question.respuesta[option.codigo_opcion_encuesta +'_'+ fieldOption.codigo_opcion_encuesta] %></span>
-										<% }); %>
-									<% }); %>
+									<table class="table-content">
+										<tbody>
+											<tr>
+												<th class="dark-text"><%= question.texto_pregunta_encuesta %></th>
+												<th class="dark-text"><%- _.findWhere(question.campos_opciones, {'codigo_opcion_encuesta': question.agrupacion_item_ejex}).texto_opcion_encuesta %></th>
+												<th class="dark-text"><%- _.findWhere(question.opciones, {'codigo_opcion_encuesta': question.agrupacion_item_ejey} ).texto_opcion_encuesta %></th>
+												<td><%- question.respuesta[question.agrupacion_item_ejey +'_'+ question.agrupacion_item_ejex] %></td>
+											</tr>
+										</tbody>
+									</table>
 								<% } %>
-							<% }%>
+							<% } %>
 						<% }); %>
 
 						<div class="row">
@@ -330,7 +339,6 @@
 											<option value="<%- option.codigo_opc_eval_pregunta %>" <%- item.calification == option.codigo_opc_eval_pregunta ? 'selected' : '' %> id="codigo_evaluacion_item_<%- option.codigo_opc_eval_pregunta %>" id="codigo_evaluacion_item_<%- option.codigo_opc_eval_pregunta %>" ><%- option.nombre_opc_eval_pregunta %></option>
 										<% }) %>
 									</select>
-
 								<% } else if( item.codigo_tipo_evaluacion_item == window._tp.typeItemEvaluation[('stars')] ) { %>
 
 									<div class="right stars-rating stars-30">

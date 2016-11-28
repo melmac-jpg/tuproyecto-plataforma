@@ -199,7 +199,7 @@ class AsignacionJurado extends Model
 		$query->leftJoin('core.grupo_item_eval', 'item_evaluacion_emprendimiento.codigo_grupo_item_eval', '=', 'grupo_item_eval.codigo_grupo_item_eval');
 
 		$query->where('item_evaluacion_emprendimiento.codigo_estado', '=', Estado::getState('active'));
-		$query->orderBy('item_evaluacion_emprendimiento.codigo_item_evaluacion','desc');
+		$query->orderBy('item_evaluacion_emprendimiento.orden_item_eval_emprendi','asc');
 		$arItems = $query->get();
 
 		// Get Results Evaluation
@@ -226,24 +226,24 @@ class AsignacionJurado extends Model
 
 		// Groups Item Evaluation
 		$query = GrupoItemEval::query();
-		$query->select('item_evaluacion_emprendimiento.codigo_grupo_item_eval','nombre_grupo_item_eval', 'grupo_item_eval.codigo_grup_opc_eval_pregunta');
+		$query->select('item_evaluacion_emprendimiento.codigo_grupo_item_eval','nombre_grupo_item_eval', 'promedio_conmutado');
 		$query->join('core.item_evaluacion_emprendimiento', 'grupo_item_eval.codigo_grupo_item_eval', '=', 'item_evaluacion_emprendimiento.codigo_grupo_item_eval');
 		$query->where('codigo_evaluacion_emprendimiento', $evaluation->codigo_evaluacion_emprendimiento);
 		$query->where('item_evaluacion_emprendimiento.codigo_estado', Estado::getState('active'));
-		$query->orderBy('grupo_item_eval.codigo_grupo_item_eval','asc');
-		$query->groupBy('grupo_item_eval.codigo_grupo_item_eval','item_evaluacion_emprendimiento.codigo_grupo_item_eval','nombre_grupo_item_eval', 'grupo_item_eval.codigo_grup_opc_eval_pregunta');
+		$query->orderBy('grupo_item_eval.orden_grupo_item_eval','asc');
+		$query->groupBy('grupo_item_eval.codigo_grupo_item_eval','item_evaluacion_emprendimiento.codigo_grupo_item_eval','nombre_grupo_item_eval');
 		$groups = $query->get();
 
 		$groupsItem = [];
 		foreach ($groups as $group) {
+
 			$itemgroup = new \stdClass();
 			$itemgroup->codigo_grupo_item_eval = $group->codigo_grupo_item_eval;
 			$itemgroup->nombre_grupo_item_eval = $group->nombre_grupo_item_eval;
-			$itemgroup->codigo_grup_opc_eval_pregunta = $group->codigo_grup_opc_eval_pregunta;
+			$itemgroup->promedio_conmutado = $group->promedio_conmutado ? $group->averageGroup($evaluation->seg_codigo_usuario): null;
 
 			$itemgroup->items = [];
 			$questions = [];
-
 			$itemsEval = $arItems->where('codigo_grupo_item_eval', $group->codigo_grupo_item_eval);
 
 			if($itemsEval->count() > 0) {
@@ -332,7 +332,7 @@ class AsignacionJurado extends Model
 								if($q->tipo_pregunta_encuesta == PreguntaEncuesta::getType('matriz')){
 									$choicex = $arChoicesx->where('codigo_opcion_encuesta',$q->agrupacion_item_ejex)->first();
 									$choicey = $arChoicesy->where('codigo_opcion_encuesta',$q->agrupacion_item_ejey)->first();
-									$itemq->texto_pregunta_encuesta = strip_tags("{$q->texto_pregunta_encuesta} {$choicex->texto_opcion_encuesta} {$choicey->texto_opcion_encuesta}");
+									$itemq->texto_pregunta_encuesta = strip_tags("{$q->texto_pregunta_encuesta} / {$choicex->texto_opcion_encuesta} / {$choicey->texto_opcion_encuesta}");
 								}else{
 									$itemq->texto_pregunta_encuesta = $q->texto_pregunta_encuesta;
 								}
@@ -355,9 +355,10 @@ class AsignacionJurado extends Model
 
 				// Options Evaluation
 				$query = OpcionEvaluacionPregunta::query();
-				$query->select('codigo_grup_opc_eval_pregunta','codigo_opc_eval_pregunta','nombre_opc_eval_pregunta');
+				$query->select('codigo_grup_opc_eval_pregunta', 'codigo_opc_eval_pregunta', 'nombre_opc_eval_pregunta');
 				$query->whereIn('codigo_grup_opc_eval_pregunta', $arItems->unique('codigo_grup_opc_eval_pregunta')->pluck('codigo_grup_opc_eval_pregunta')->all());
 				$query->where('codigo_estado', Estado::getState('active'));
+				$query->orderBy('valor_opc_eval_pregunta', 'desc');
 				$object->options = $query->get();
 			}
 
