@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Collection;
 
 use Input, Auth, DB, URL;
 
-use TuProyecto;
+use TuProyecto, Custom\Innpulsa;
 
 class AsignacionJurado extends Model
 {
@@ -210,7 +210,8 @@ class AsignacionJurado extends Model
 		if($evaluation->evaluation && $evaluation->codigo_resultado_evaluacion != null){
 			// Get Califications
 			$query = EvaluacionItemEmprendimiento::query();
-			$query->select('codigo_item_evaluacion','valor_evaluacion_item');
+			$query->select('codigo_item_evaluacion', 'valor_evaluacion_item', 'codigo_grupo_item_eval');
+			$query->join('core.item_evaluacion_emprendimiento', 'item_evaluacion_emprendimiento.codigo_item_evaluacion', '=', 'evaluacion_item_emprendimiento.codigo_item_evaluacion');
 			$query->where('codigo_resultado_evaluacion', $evaluation->codigo_resultado_evaluacion);
 			$califications = $query->get();
 		}
@@ -234,16 +235,6 @@ class AsignacionJurado extends Model
 		$query->groupBy('grupo_item_eval.codigo_grupo_item_eval','item_evaluacion_emprendimiento.codigo_grupo_item_eval','nombre_grupo_item_eval');
 		$groups = $query->get();
 
-		// Calculo total evaluacion
-		$object->valor_total_evaluacion = null;
-		if($evaluation->codigo_evaluacion_emprendimiento == 9) {
-
-			foreach ($groups as $group) {
-				if($group->grupos)
-				$object->valor_total_evaluacion = 1000;
-			}
-		}
-
 		$groupsItem = [];
 		foreach ($groups as $group) {
 
@@ -259,7 +250,7 @@ class AsignacionJurado extends Model
 			if($itemsEval->count() > 0) {
 				foreach ($itemsEval as $itemeval) {
 					$item = new \stdClass();
-					$item->codigo_item_evaluacx`ion = $itemeval->codigo_item_evaluacion;
+					$item->codigo_item_evaluacion = $itemeval->codigo_item_evaluacion;
 					$item->nombre_item_evaluacion = $itemeval->nombre_item_evaluacion;
 					$item->codigo_tipo_evaluacion_item = $itemeval->codigo_tipo_evaluacion_item;
 					$item->codigo_grup_opc_eval_pregunta = $itemeval->codigo_grup_opc_eval_pregunta;
@@ -371,6 +362,21 @@ class AsignacionJurado extends Model
 				$query->orderBy('valor_opc_eval_pregunta', 'desc');
 				$object->options = $query->get();
 			}
+
+			// Calculo total evaluacion
+			$object->valor_total_evaluacion = null;
+			if($evaluation->codigo_evaluacion_emprendimiento == 9)
+			{
+				foreach ($groups as $group) {
+					$scroring = Innpulsa::averageGroup($group, $evaluation->seg_codigo_usuario);
+					$calification = 0;
+					if($califications instanceof Collection) {
+						$calification = $califications->where('codigo_grupo_item_eval', $group->codigo_grupo_item_eval)->sum();
+					}
+					$object->valor_total_evaluacion += ($scroring + $calification) /2;
+				}
+			}
+
 
 			$itemgroup->items = $questions;
 			// Add itemgroup
