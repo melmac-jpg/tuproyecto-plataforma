@@ -240,29 +240,15 @@
 
 						<div class="tabs-content">
 							<div id="evaluation-project-form" class="content active">
-
 								<div class="content-project-evaluation">
 									{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-evaluation-project') ) !!}
 										<dl id="container-item-evaluation" class="inner-contect-evaluation">
 											<!-- Render view id:evaluation-item-tpl -->
 										</dl>
 
-										<% if(!_.isNull(valor_total_evaluacion) && !_.isUndefined(valor_total_evaluacion) && valor_total_evaluacion != '') { %>
-											<div class="content-score-result">
-												<div class="row collapse col-equal-height">
-													<div class="mobile-9 tablet-10 columns">
-														<div class="panel-score-result-desc panel-content inner-section-evaluation">
-															<p class="clean-bottom text-md lighter-text gray-dark-text"><%- recomendacion_evaluacion %></p>
-														</div>
-													</div>
-													<div class="mobile-3 tablet-2 columns">
-														<div class="panel-score-result-value panel-content inner-section-evaluation inst-bgcolor-secondary text-center">
-															<span class="white-text thin-text"><%- Globalize.numberFormatter({ minimumFractionDigits: 0, maximumFractionDigits: 2 })( parseFloat(valor_total_evaluacion) ) %></span>
-														</div>
-													</div>
-												</div>
-											</div>
-										<% } %>
+										<div id="total-evaluation-container">
+											{{-- Render Total Evaluation  --}}
+										</div>
 
 										<div class="panel-content radius">
 											<div class="row">
@@ -415,5 +401,25 @@
 			</div>
 		</div>
 
+	</script>
+
+	{{-- Total Evaluation View --}}
+	<script type="text/template" id="total-evaluation-tpl">
+		<% if(!_.isNull(valor_total_evaluacion) && !_.isUndefined(valor_total_evaluacion) && valor_total_evaluacion != '') { %>
+			<div class="content-score-result">
+				<div class="row collapse col-equal-height">
+					<div class="mobile-9 tablet-10 columns">
+						<div class="panel-score-result-desc panel-content inner-section-evaluation">
+							<p class="clean-bottom text-md lighter-text gray-dark-text"><%- recomendacion_evaluacion %></p>
+						</div>
+					</div>
+					<div class="mobile-3 tablet-2 columns">
+						<div class="panel-score-result-value panel-content inner-section-evaluation inst-bgcolor-secondary text-center">
+							<span class="white-text thin-text"><%- Globalize.numberFormatter({ minimumFractionDigits: 0, maximumFractionDigits: 2 })( parseFloat(valor_total_evaluacion) ) %></span>
+						</div>
+					</div>
+				</div>
+			</div>
+		<% } %>
 	</script>
 @stop

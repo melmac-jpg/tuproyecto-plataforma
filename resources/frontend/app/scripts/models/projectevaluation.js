@@ -43,7 +43,8 @@ app || (app = {});
             'preguntas': [],
             'grupos': [],
             'evaluation': false,
-            'calification': 0
+            'calification': 0,
+            'valor_total_evaluacion': 0
         },
 
         /**
