@@ -276,86 +276,84 @@
 	{{-- Item Evaluation View --}}
 	<script type="text/template" id="evaluation-item-tpl">
 
-		<div class="panel-content with-header radius">
+		<div class="panel-content content-project-evaluation with-header radius">
 			<div class="content-header-panel no-border radius-top">
 				<h4 class="hpanel-title clean-header"><%- nombre_grupo_item_eval %></h4>
 			</div>
 
-			<div class="row">
-				<div class="large-12 columns">
-					<div id="info-calification-evaluation">
-						<% _.each(items, function (item) { %>
-
-							<label class="text-left title bold-text text-dmd dark-text"><%- item.nombre_item_evaluacion %></label>
-							<% _.each(item.preguntas, function (question) { %>
-								<% if(!_.isNull(question.pregunta_padre) && !_.isUndefined(question.pregunta_padre)) { %>
-									<label class="text-left title bold-text text-dmd dark-text"><%- question.pregunta_padre %></label>
-								<% }%>
-								<label class="text-left title bold-text text-dmd dark-text"><%- question.texto_pregunta_encuesta %></label>
-								<% if(question.tipo_pregunta_encuesta ==  window._tp.typeQuestionSurvey['open'] ) { %>
-									<% if(!_.isNull(question.respuesta) && !_.isUndefined(question.respuesta) && question.respuesta != '') { %>
-										<p class="text-md"><%- question.respuesta %></p>
-									<% } %>
-								<% }%>
-								<% if(question.tipo_pregunta_encuesta ==  window._tp.typeQuestionSurvey['single'] ) { %>
-									<% if(!_.isNull(question.respuesta) && !_.isUndefined(question.respuesta) && question.respuesta != '') { %>
-										<ul class="disc">
-											<% _.chain(question.opciones).filter(function(option) { return question.respuesta == option.codigo_opcion_encuesta; }).each(function (option) { %>
-												<li><span class="text-md"><%- option.texto_opcion_encuesta %></span></li>
-											<% }) %>
-										</ul>
-									<% } %>
-								<% }%>
-
-								<% if(question.tipo_pregunta_encuesta ==  window._tp.typeQuestionSurvey['multiple'] ) { %>
-									<ul>
-										<% _.each(question.opciones, function (option) { %>
-											<li>
-												<span class="text-md"><%- option.texto_opcion_encuesta %></span>
-											</li>
-										<% }) %>
-									</ul>
-								<% }%>
-
-								<% if(question.tipo_pregunta_encuesta ==  window._tp.typeQuestionSurvey['matriz'] ) { %>
-									<% if(!_.isNull(question.respuesta) && !_.isUndefined(question.respuesta)) { %>
-										<% _.chain(question.opciones).filter(function(option) { return question.agrupacion_item_ejey == option.codigo_opcion_encuesta; }).each(function (option) { %>
-											<span>
-												<% _.chain(question.campos_opciones).filter(function(fieldOption) { return question.agrupacion_item_ejex == fieldOption.codigo_opcion_encuesta; }).each(function (fieldOption) { %>
-													<%- question.respuesta[option.codigo_opcion_encuesta +'_'+ fieldOption.codigo_opcion_encuesta] %>
-												<% }); %>
-											</span>
+			<div id="info-calification-evaluation">
+				<% _.each(items, function (item) { %>
+					<div class="inner-section-evaluation">
+						<% if(item.nombre_item_evaluacion) { %>
+							<h6 class="dark-text"><%- item.nombre_item_evaluacion %></h6>
+						<% } %>
+						<% _.each(item.preguntas, function (question) { %>
+							<% if(!_.isNull(question.pregunta_padre) && !_.isUndefined(question.pregunta_padre)) { %>
+								<h6 class="dark-text"><%- question.pregunta_padre %></h6>
+							<% }%>
+							<label class="label single bold-text text-dmd dark-text"><%- question.texto_pregunta_encuesta %></label>
+							<% if(question.tipo_pregunta_encuesta ==  window._tp.typeQuestionSurvey['open'] ) { %>
+								<% if(!_.isNull(question.respuesta) && !_.isUndefined(question.respuesta) && question.respuesta != '') { %>
+									<p class="text-md lighter-text gray-dark-text text-justify"><%- question.respuesta %></p>
+								<% } %>
+							<% } else if(question.tipo_pregunta_encuesta ==  window._tp.typeQuestionSurvey['single'] ) { %>
+								<% if(!_.isNull(question.respuesta) && !_.isUndefined(question.respuesta) && question.respuesta != '') { %>
+									<ul class="disc">
+										<% _.chain(question.opciones).filter(function(option) { return question.respuesta == option.codigo_opcion_encuesta; }).each(function (option) { %>
+											<li><p class="text-md lighter-text gray-dark-text text-justify"><%- option.texto_opcion_encuesta %></p></li>
 										<% }); %>
-									<% } %>
-									<br>
-								<% }%>
-							<% }) %>
+									</ul>
+								<% } %>
+							<% } else if(question.tipo_pregunta_encuesta ==  window._tp.typeQuestionSurvey['multiple'] ) { %>
+								<ul class="disc">
+									<% _.each(question.opciones, function (option) { %>
+										<li><p class="text-md lighter-text gray-dark-text text-justify"><%- option.texto_opcion_encuesta %></p></li>
+									<% }); %>
+								</ul>
+							<% } else if(question.tipo_pregunta_encuesta ==  window._tp.typeQuestionSurvey['matriz'] ) { %>
+								<% if(!_.isNull(question.respuesta) && !_.isUndefined(question.respuesta)) { %>
+									<% _.chain(question.opciones).filter(function(option) { return question.agrupacion_item_ejey == option.codigo_opcion_encuesta; }).each(function (option) { %>
+										<% _.chain(question.campos_opciones).filter(function(fieldOption) { return question.agrupacion_item_ejex == fieldOption.codigo_opcion_encuesta; }).each(function (fieldOption) { %>
+											<span><%- question.respuesta[option.codigo_opcion_encuesta +'_'+ fieldOption.codigo_opcion_encuesta] %></span>
+										<% }); %>
+									<% }); %>
+								<% } %>
+							<% }%>
+						<% }); %>
 
-							<% if( item.codigo_tipo_evaluacion_item == window._tp.typeItemEvaluation[('select')] ) {  %>
-								<select name="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>" id="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>" data-placeholder="Selecciona una opción" placeholder="Selecciona una opción"  class="" required>
-									<option value="" selected disabled>Selecciona una opción</option>
-									<% _.chain(options).filter(function(option) { return item.codigo_grup_opc_eval_pregunta == option.codigo_grup_opc_eval_pregunta; }).each(function (option) { %>
-										<option value="<%- option.codigo_opc_eval_pregunta %>" <%- item.calification == option.codigo_opc_eval_pregunta ? 'selected' : '' %> id="codigo_evaluacion_item_<%- option.codigo_opc_eval_pregunta %>" id="codigo_evaluacion_item_<%- option.codigo_opc_eval_pregunta %>" ><%- option.nombre_opc_eval_pregunta %></option>
-									<% }) %>
-								</select>
+						<div class="row">
+							<div class="small-12 columns">
+								<% if( item.codigo_tipo_evaluacion_item == window._tp.typeItemEvaluation[('select')] ) { %>
+									<select name="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>" id="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>" data-placeholder="Selecciona una opción" placeholder="Selecciona una opción"  class="" required>
+										<option value="" selected disabled>Selecciona una opción</option>
+										<% _.chain(options).filter(function(option) { return item.codigo_grup_opc_eval_pregunta == option.codigo_grup_opc_eval_pregunta; }).each(function (option) { %>
+											<option value="<%- option.codigo_opc_eval_pregunta %>" <%- item.calification == option.codigo_opc_eval_pregunta ? 'selected' : '' %> id="codigo_evaluacion_item_<%- option.codigo_opc_eval_pregunta %>" id="codigo_evaluacion_item_<%- option.codigo_opc_eval_pregunta %>" ><%- option.nombre_opc_eval_pregunta %></option>
+										<% }) %>
+									</select>
 
-							<% }else if( item.codigo_tipo_evaluacion_item == window._tp.typeItemEvaluation[('stars')] ) {  %>
+								<% } else if( item.codigo_tipo_evaluacion_item == window._tp.typeItemEvaluation[('stars')] ) { %>
 
-								<div class="right stars-rating stars-30">
-									<input type="radio" name="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>" id="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>_1" value="1"  required="required">
-									<label for="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>_1" class="label-terms"><i class="mdi mdi-star sky-blue"></i></label>
+									<div class="right stars-rating stars-30">
+										<input type="radio" name="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>" id="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>_5" value="5" required="required">
+										<label for="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>_5" class="label-terms"><i class="mdi mdi-star sky-blue"></i></label>
 
-									<input type="radio" name="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>" id="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>_2" value="2"  required="required">
-									<label for="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>_2" class="label-terms"><i class="mdi mdi-star sky-blue"></i></label>
+										<input type="radio" name="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>" id="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>_4" value="4" required="required">
+										<label for="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>_4" class="label-terms"><i class="mdi mdi-star sky-blue"></i></label>
 
-									<input type="radio" name="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>" id="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>_3" value="3" required="required">
-									<label for="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>_3" class="label-terms"><i class="mdi mdi-star sky-blue"></i></label>
-								</div>
-							<% } %>
-						<% }) %>
+										<input type="radio" name="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>" id="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>_3" value="3" required="required">
+										<label for="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>_3" class="label-terms"><i class="mdi mdi-star sky-blue"></i></label>
+
+										<input type="radio" name="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>" id="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>_2" value="2"  required="required">
+										<label for="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>_2" class="label-terms"><i class="mdi mdi-star sky-blue"></i></label>
+
+										<input type="radio" name="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>" id="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>_1" value="1"  required="required">
+										<label for="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>_1" class="label-terms"><i class="mdi mdi-star sky-blue"></i></label>
+									</div>
+								<% } %>
+							</div>
+						</div>
 					</div>
-				</div>
-
+				<% }) %>
 			</div>
 		</div>
 
