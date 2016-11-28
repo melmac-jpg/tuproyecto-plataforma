@@ -122,6 +122,12 @@ $box-shadow-browse-item: $box-shadow-item !default;
 			vertical-align: bottom;
 		}
 	}
+
+	&.no-spacing {
+		> li, .base-item-grid {
+			padding: 0 !important;
+		}
+	}
 }
 
 // reset list no bullet inset of no bullet list

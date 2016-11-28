@@ -90,8 +90,26 @@
 			}
 
 			.content-project-evaluation {
-				padding: 0;
-				// @include side-radius(bottom);
+				padding: {
+					top: 0;
+					left: 0;
+					right: 0;
+				}
+
+				.content-header-panel {
+					top: 0px;
+					left: 0px;
+					right: 0px;
+					@include box-sizing(border-box);
+
+					.hpanel-title {
+						font-size: rem-calc(20);
+					}
+				}
+
+				&:not(.with-header) {
+					padding: 0;
+				}
 			}
 
 			.inner-contect-evaluation {
@@ -105,8 +123,48 @@
 				padding: rem-calc(25);
 				// border-bottom: 1px solid $hr-border-color;
 
-				#{headers(all)} {
-					margin-bottom: rem-calc(35);
+				// #{headers(all)} {
+				// 	margin-bottom: rem-calc(35);
+				// }
+
+				.label {
+					margin-bottom: rem-calc(5);
+					white-space: normal;
+					text-align: left;
+				}
+
+				> p {
+					margin-bottom: rem-calc(25);
+				}
+			}
+
+			#info-calification-evaluation {
+				.inner-section-evaluation {
+					&:hover {
+						background-color: $gray-light-alt;
+					}
+				}
+			}
+
+			.content-score-result {
+				margin-bottom: rem-calc(20);
+
+				.panel-score-result-desc {
+					@include side-radius(left);
+					margin-bottom: 0;
+				}
+
+				.panel-score-result-value {
+					height: 100%;
+					margin-bottom: 0;
+					@include side-radius(right);
+
+					span {
+						position: absolute;
+						top: 50%;
+						left: 50%;
+						@include transform( translateY(-50%) translateX(-50%) );
+					}
 				}
 			}
 		}

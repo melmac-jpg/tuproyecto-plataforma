@@ -240,14 +240,16 @@
 
 						<div class="tabs-content">
 							<div id="evaluation-project-form" class="content active">
-								<div id="total-evaluation-container" class="editable-item">
-									{{-- Render Total Evaluation  --}}
-								</div>
 								<div class="content-project-evaluation">
 									{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-evaluation-project') ) !!}
 										<dl id="container-item-evaluation" class="inner-contect-evaluation">
 											<!-- Render view id:evaluation-item-tpl -->
 										</dl>
+
+										<div id="total-evaluation-container">
+											{{-- Render Total Evaluation  --}}
+										</div>
+
 										<div class="panel-content radius">
 											<div class="row">
 												<div class="small-12 columns">
@@ -280,91 +282,120 @@
 	{{-- Item Evaluation View --}}
 	<script type="text/template" id="evaluation-item-tpl">
 
-		<div class="panel-content with-header radius">
+		<div class="panel-content content-project-evaluation with-header radius">
 			<div class="content-header-panel no-border radius-top">
 				<h4 class="hpanel-title clean-header"><%- nombre_grupo_item_eval %>
-					<span class="icon-circle xsmall sky-blue icon-24 vcenter icon-hpanel"><%- promedio_conmutado %></span>
+					<% if( !_.isNull(promedio_conmutado) && !_.isUndefined(promedio_conmutado) ) { %>
+						<span class="icon-circle medium white icon-18 vcenter thin-text text-center icon-hpanel is-right"><%- promedio_conmutado %></span>
+					<% } %>
 				</h4>
 			</div>
 
-			<div class="row">
-				<div class="large-12 columns">
-					<div id="info-calification-evaluation">
-						<% _.each(items, function (item) { %>
-
-							<label class="text-left title bold-text text-dmd dark-text"><%- item.nombre_item_evaluacion %></label>
-							<% _.each(item.preguntas, function (question) { %>
-								<% if(!_.isNull(question.pregunta_padre) && !_.isUndefined(question.pregunta_padre)) { %>
-									<label class="text-left title bold-text text-dmd dark-text"><%= question.pregunta_padre %></label>
-								<% }%>
-								<label class="text-left title bold-text text-dmd dark-text"><%= question.texto_pregunta_encuesta %></label>
-								<% if(question.tipo_pregunta_encuesta ==  window._tp.typeQuestionSurvey['open'] ) { %>
-									<% if(!_.isNull(question.respuesta) && !_.isUndefined(question.respuesta) && question.respuesta != '') { %>
-										<p class="text-md"><%- question.respuesta %></p>
-									<% } %>
-								<% }%>
-								<% if(question.tipo_pregunta_encuesta ==  window._tp.typeQuestionSurvey['single'] ) { %>
-									<% if(!_.isNull(question.respuesta) && !_.isUndefined(question.respuesta) && question.respuesta != '') { %>
-										<ul class="disc">
-											<% _.chain(question.opciones).filter(function(option) { return question.respuesta == option.codigo_opcion_encuesta; }).each(function (option) { %>
-												<li><span class="text-md"><%- option.texto_opcion_encuesta %></span></li>
-											<% }) %>
-										</ul>
-									<% } %>
-								<% }%>
-
-								<% if(question.tipo_pregunta_encuesta ==  window._tp.typeQuestionSurvey['multiple'] ) { %>
-									<ul>
-										<% _.each(question.opciones, function (option) { %>
-											<li>
-												<span class="text-md"><%- option.texto_opcion_encuesta %></span>
-											</li>
-										<% }) %>
-									</ul>
-								<% }%>
-
-								<% if(question.tipo_pregunta_encuesta ==  window._tp.typeQuestionSurvey['matriz'] ) { %>
-									<% if(!_.isNull(question.respuesta) && !_.isUndefined(question.respuesta)) { %>
-										<% _.chain(question.opciones).filter(function(option) { return question.agrupacion_item_ejey == option.codigo_opcion_encuesta; }).each(function (option) { %>
-											<span>
-												<% _.chain(question.campos_opciones).filter(function(fieldOption) { return question.agrupacion_item_ejex == fieldOption.codigo_opcion_encuesta; }).each(function (fieldOption) { %>
-													<%- question.respuesta[option.codigo_opcion_encuesta +'_'+ fieldOption.codigo_opcion_encuesta] %>
-												<% }); %>
-											</span>
+			<div id="info-calification-evaluation">
+				<% _.each(items, function (item) { %>
+					<div class="inner-section-evaluation">
+						<% if(item.nombre_item_evaluacion) { %>
+							<h6 class="dark-text"><%- item.nombre_item_evaluacion %></h6>
+						<% } %>
+						<% _.each(item.preguntas, function (question) { %>
+							<% if(!_.isNull(question.pregunta_padre) && !_.isUndefined(question.pregunta_padre)) { %>
+								<h6 class="dark-text"><%- question.pregunta_padre %></h6>
+							<% }%>
+							<% if(question.tipo_pregunta_encuesta ==  window._tp.typeQuestionSurvey['open'] ) { %>
+								<label class="label single bold-text text-dmd dark-text"><%= question.texto_pregunta_encuesta %></label>
+								<% if(!_.isNull(question.respuesta) && !_.isUndefined(question.respuesta) && question.respuesta != '') { %>
+									<p class="text-md lighter-text gray-dark-text text-justify"><%- question.respuesta %></p>
+								<% } %>
+							<% } else if(question.tipo_pregunta_encuesta ==  window._tp.typeQuestionSurvey['single'] ) { %>
+								<label class="label single bold-text text-dmd dark-text"><%= question.texto_pregunta_encuesta %></label>
+								<% if(!_.isNull(question.respuesta) && !_.isUndefined(question.respuesta) && question.respuesta != '') { %>
+									<ul class="disc">
+										<% _.chain(question.opciones).filter(function(option) { return question.respuesta == option.codigo_opcion_encuesta; }).each(function (option) { %>
+											<li><p class="text-md lighter-text gray-dark-text text-justify"><%- option.texto_opcion_encuesta %></p></li>
 										<% }); %>
-									<% } %>
-									<br>
-								<% }%>
-							<% }) %>
+									</ul>
+								<% } %>
+							<% } else if(question.tipo_pregunta_encuesta ==  window._tp.typeQuestionSurvey['multiple'] ) { %>
+								<label class="label single bold-text text-dmd dark-text"><%= question.texto_pregunta_encuesta %></label>
+								<ul class="disc">
+									<% _.each(question.opciones, function (option) { %>
+										<li><p class="text-md lighter-text gray-dark-text text-justify"><%- option.texto_opcion_encuesta %></p></li>
+									<% }); %>
+								</ul>
+							<% } else if(question.tipo_pregunta_encuesta ==  window._tp.typeQuestionSurvey['matriz'] ) { %>
+								<% if(!_.isNull(question.respuesta) && !_.isUndefined(question.respuesta)) { %>
+									<%
+										var fieldOption = _.findWhere(question.opciones, {'codigo_opcion_encuesta': question.agrupacion_item_ejey} );
+									%>
+									<table class="table-content">
+										<tbody>
+											<tr>
+												<th class="dark-text" style="width:30%"><%= question.texto_pregunta_encuesta %></th>
+												<th class="dark-text" style="width:25%"><%- _.findWhere(question.campos_opciones, {'codigo_opcion_encuesta': question.agrupacion_item_ejex}).texto_opcion_encuesta %></th>
+												<th class="dark-text" style="width:25%"><%- fieldOption.texto_opcion_encuesta %></th>
 
-							<% if( item.codigo_tipo_evaluacion_item == window._tp.typeItemEvaluation[('select')] ) {  %>
-								<% if (!_.isUndefined(item.codigo_grup_opc_eval_pregunta) && !_.isNull(item.codigo_grup_opc_eval_pregunta) && item.codigo_grup_opc_eval_pregunta != '') { %>
+												<% var typeField = fieldOption.tipo_campo_opcion || question.tipo_campo_pregunta; %>
 
+												<% if(typeField == window._tp.typeQuestionField['date'] || typeField == window._tp.typeQuestionField['before_date']) { %>
+
+													<td class="text-right" style="width:20%"><%- window.moment(question.respuesta[question.agrupacion_item_ejey +'_'+ question.agrupacion_item_ejex]).format('YYYY-MM-DD') %></td>
+
+												<% } else if(typeField == window._tp.typeQuestionField['number_format']) { %>
+
+													<td class="text-right" style="width:20%"><%- Globalize.formatNumber(parseFloat(question.respuesta[question.agrupacion_item_ejey +'_'+ question.agrupacion_item_ejex])) %></td>
+
+												<% } else if( typeField == window._tp.typeQuestionField['currency'] || typeField == window._tp.typeQuestionField['negative_currency']) { %>
+
+													<td class="text-right" style="width:20%"><%- Globalize.formatCurrency(parseFloat(question.respuesta[question.agrupacion_item_ejey +'_'+ question.agrupacion_item_ejex]), question.sigla_moneda || 'COP', {style: "symbol", minimumFractionDigits: 0, maximumFractionDigits: 2}) %></td>
+
+												<% } else if( typeField == window._tp.typeQuestionField['percentage'] ) { %>
+
+													<td class="text-right" style="width:20%"><%- Globalize.formatNumber(parseFloat(question.respuesta[question.agrupacion_item_ejey +'_'+ question.agrupacion_item_ejex]), { style: "percent", round: 'round' }) %></td>
+
+												<% } else { %>
+
+													<td class="text-right" style="width:20%"><%- question.respuesta[question.agrupacion_item_ejey +'_'+ question.agrupacion_item_ejex] %></td>
+
+												<% } %>
+											</tr>
+										</tbody>
+									</table>
+								<% } %>
+							<% } %>
+						<% }); %>
+
+						<div class="row">
+							<div class="small-12 columns">
+								<% if( item.codigo_tipo_evaluacion_item == window._tp.typeItemEvaluation[('select')] ) { %>
 									<select name="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>" id="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>" data-placeholder="Selecciona una opción" placeholder="Selecciona una opción"  class="" required>
 										<option value="" selected disabled>Selecciona una opción</option>
 										<% _.chain(options).filter(function(option) { return item.codigo_grup_opc_eval_pregunta == option.codigo_grup_opc_eval_pregunta; }).each(function (option) { %>
 											<option value="<%- option.codigo_opc_eval_pregunta %>" <%- item.calification == option.codigo_opc_eval_pregunta ? 'selected' : '' %> id="codigo_evaluacion_item_<%- option.codigo_opc_eval_pregunta %>" id="codigo_evaluacion_item_<%- option.codigo_opc_eval_pregunta %>" ><%- option.nombre_opc_eval_pregunta %></option>
 										<% }) %>
 									</select>
-								<% }%>
+								<% } else if( item.codigo_tipo_evaluacion_item == window._tp.typeItemEvaluation[('stars')] ) { %>
 
-							<% }else if( item.codigo_tipo_evaluacion_item == window._tp.typeItemEvaluation[('stars')] ) {  %>
+									<div class="right stars-rating stars-30">
+										<input type="radio" name="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>" id="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>_5" value="5" required="required">
+										<label for="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>_5" class="label-terms"><i class="mdi mdi-star sky-blue"></i></label>
 
-								<div class="right stars-rating stars-30">
-									<input type="radio" name="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>" id="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>_1" value="1"  required="required">
-									<label for="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>_1" class="label-terms"><i class="mdi mdi-star sky-blue"></i></label>
+										<input type="radio" name="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>" id="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>_4" value="4" required="required">
+										<label for="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>_4" class="label-terms"><i class="mdi mdi-star sky-blue"></i></label>
 
-									<input type="radio" name="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>" id="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>_2" value="2"  required="required">
-									<label for="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>_2" class="label-terms"><i class="mdi mdi-star sky-blue"></i></label>
+										<input type="radio" name="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>" id="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>_3" value="3" required="required">
+										<label for="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>_3" class="label-terms"><i class="mdi mdi-star sky-blue"></i></label>
 
-									<input type="radio" name="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>" id="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>_3" value="3" required="required">
-									<label for="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>_3" class="label-terms"><i class="mdi mdi-star sky-blue"></i></label>
-								</div>
-							<% } %>
-						<% }) %>
+										<input type="radio" name="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>" id="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>_2" value="2"  required="required">
+										<label for="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>_2" class="label-terms"><i class="mdi mdi-star sky-blue"></i></label>
+
+										<input type="radio" name="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>" id="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>_1" value="1"  required="required">
+										<label for="codigo_evaluacion_item_<%-item.codigo_item_evaluacion %>_1" class="label-terms"><i class="mdi mdi-star sky-blue"></i></label>
+									</div>
+								<% } %>
+							</div>
+						</div>
 					</div>
-				</div>
-
+				<% }) %>
 			</div>
 		</div>
 
@@ -373,8 +404,20 @@
 	{{-- Total Evaluation View --}}
 	<script type="text/template" id="total-evaluation-tpl">
 		<% if(!_.isNull(valor_total_evaluacion) && !_.isUndefined(valor_total_evaluacion) && valor_total_evaluacion != '') { %>
-			<%- valor_total_evaluacion %>
-			<%- recomendacion_evaluacion %>
+			<div class="content-score-result">
+				<div class="row collapse col-equal-height">
+					<div class="mobile-9 tablet-10 columns">
+						<div class="panel-score-result-desc panel-content inner-section-evaluation">
+							<p class="clean-bottom text-md lighter-text gray-dark-text"><%- recomendacion_evaluacion %></p>
+						</div>
+					</div>
+					<div class="mobile-3 tablet-2 columns">
+						<div class="panel-score-result-value panel-content inner-section-evaluation inst-bgcolor-secondary text-center">
+							<span class="white-text thin-text"><%- Globalize.numberFormatter({ minimumFractionDigits: 0, maximumFractionDigits: 2 })( parseFloat(valor_total_evaluacion) ) %></span>
+						</div>
+					</div>
+				</div>
+			</div>
 		<% } %>
 	</script>
 @stop

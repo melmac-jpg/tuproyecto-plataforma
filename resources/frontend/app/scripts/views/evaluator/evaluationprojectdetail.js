@@ -85,6 +85,7 @@ app || (app = {});
 				// Overwrite id attribute of the model
 				this.model.idAttribute = 'nickname_usuario';
 				this.model.set({'nickname_usuario': this.model.get('nickname_usuario_proyecto')}, {'silent':true});
+
 				this.renderTotalEvaluation();
 
 				$(window).scrollTop(0);
@@ -261,7 +262,7 @@ app || (app = {});
 		},
 
 		/**
-		* render total Evaluation
+		* render total evaluation
 		*/
 		renderTotalEvaluation: function (model, value, opts) {
 

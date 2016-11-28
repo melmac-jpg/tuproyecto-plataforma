@@ -189,7 +189,8 @@
 							<a href="<%= Route.route('proyecto.proyecto', {'proyecto': nickname_usuario}) %>" title="<%- nombre_usuario %>" class="dark-text is-hovered"><%- nombre_usuario %></a>
 						</h6>
 						<p class="description-project-piece text-md gray-dark-text ellipsis"><%- window.Misc.maxLen(biografia_usuario, 450) %></p>
-						<div class="bottom-item-list bottom-item-piece">
+
+						<div class="bottom-item-list bottom-item-piece hide-for-mobile-only">
 							<ul class="inline-list-grid align-center">
 								<li>
 									<ul class="social-box-icons">

@@ -48,7 +48,7 @@
 			@media #{$mobile-only} {
 
 				.content-item-list.content-item-piece {
-					padding-bottom: 0;
+					padding-bottom: rem-calc(10);
 				}
 
 				.description-project-item {
