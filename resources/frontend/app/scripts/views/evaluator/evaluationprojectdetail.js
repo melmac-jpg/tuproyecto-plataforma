@@ -56,7 +56,7 @@ app || (app = {});
 
 			// Events Listener
 			this.listenTo( this.model, 'change:id_proyecto', this.render );
-			this.listenTo( this.model, 'change:grupos', this.render );
+			// this.listenTo( this.model, 'change:grupos', this.render );
 			this.listenTo( this.model, 'request', this.loadSpinner );
 			this.listenTo( this.model, 'sync', this.responseServer );
 			this.listenTo( this.itemEvaluationList, 'reset', this.addAll);
