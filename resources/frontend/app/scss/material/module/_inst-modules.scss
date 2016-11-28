@@ -149,7 +149,11 @@ ul.social-box-icons {
 
 .icon-circle {
 	&.sky-blue {
-		background-color: #{$secondary-color};
+		background-color: #{$secondary-bg-color};
+	}
+
+	&.white {
+		color: #{$secondary-color};
 	}
 }
 

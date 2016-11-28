@@ -8,9 +8,9 @@
 
 	{!! HTML::style('css/vendor.min.2294191c45fef7cf.css') !!}
 	@if( !in_array(Request::segment(1), ['muro', 'foro']) )
-		{!! HTML::style('css/application.37b5b9eba22723a6.css') !!}
+		{!! HTML::style('css/application.414727aa31f29990.css') !!}
 	@else
-		{!! HTML::style('css/app.edd94b26846d6a87.css') !!}
+		{!! HTML::style('css/app.e15388cf8cade849.css') !!}
 	@endif
 	{!! HTML::style('css/institution/'.App\RegistroSesion::getInstitutionSlug().'.css') !!}
 
@@ -100,8 +100,8 @@
 	{{-- js libraries --}}
     <script>window.document.url = "{{ URL::to('/') }}";</script>
     {{-- Libraries so: jQuery, foundation, underscore, backbone --}}
-	{!! HTML::script('js/vendor/vendor.min.a873a0041f32a7b7.js') !!}
-	{!! HTML::script('js/app.min.2d92f8b43acc33d7.js') !!}
+	{!! HTML::script('js/vendor/vendor.min.59b3753d94857a32.js') !!}
+	{!! HTML::script('js/app.min.97e0af4a0602222e.js') !!}
 
 	@if (Auth::check() && $app->environment('production'))
 		{{-- Realtime script --}}

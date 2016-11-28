@@ -56,6 +56,7 @@ app || (app = {});
 
 			// Events Listener
 			this.listenTo( this.model, 'change:id_proyecto', this.render );
+			// this.listenTo( this.model, 'change:grupos', this.render );
 			this.listenTo( this.model, 'request', this.loadSpinner );
 			this.listenTo( this.model, 'sync', this.responseServer );
 			this.listenTo( this.itemEvaluationList, 'reset', this.addAll);
@@ -204,9 +205,6 @@ app || (app = {});
 						if(re.success != undefined) {
 							if( re.success ){
 								window.Misc.showAlertBox( conf );
-								// Redirect to Content Session Mentoring
-				                url = Route.route('evaluacion.index') ;
-				                Backbone.history.navigate(url, { trigger:true })
 							}else{
 								window.Misc.showAlertBox( conf );
 							}
@@ -255,6 +253,7 @@ app || (app = {});
 			data.codigo_asignacion_jurado = this.model.get('codigo_asignacion_jurado');
 			data.seg_codigo_usuario = this.model.get('seg_codigo_usuario');
 			data.evaluation = this.model.get('evaluation');
+			data.url_fase = this.model.get('url_fase');
 			this.model.save( data, {patch: true, wait:true} );
 		}
    });
