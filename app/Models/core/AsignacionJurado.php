@@ -240,7 +240,7 @@ class AsignacionJurado extends Model
 			$itemgroup = new \stdClass();
 			$itemgroup->codigo_grupo_item_eval = $group->codigo_grupo_item_eval;
 			$itemgroup->nombre_grupo_item_eval = $group->nombre_grupo_item_eval;
-			$itemgroup->promedio_conmutado = $group->promedio_conmutado ? $group->averageGroup(): null;
+			$itemgroup->promedio_conmutado = $group->promedio_conmutado ? $group->averageGroup($evaluation->seg_codigo_usuario): null;
 
 			$itemgroup->items = [];
 			$questions = [];
@@ -332,7 +332,7 @@ class AsignacionJurado extends Model
 								if($q->tipo_pregunta_encuesta == PreguntaEncuesta::getType('matriz')){
 									$choicex = $arChoicesx->where('codigo_opcion_encuesta',$q->agrupacion_item_ejex)->first();
 									$choicey = $arChoicesy->where('codigo_opcion_encuesta',$q->agrupacion_item_ejey)->first();
-									$itemq->texto_pregunta_encuesta = strip_tags("{$q->texto_pregunta_encuesta} {$choicex->texto_opcion_encuesta} {$choicey->texto_opcion_encuesta}");
+									$itemq->texto_pregunta_encuesta = strip_tags("{$q->texto_pregunta_encuesta} / {$choicex->texto_opcion_encuesta} / {$choicey->texto_opcion_encuesta}");
 								}else{
 									$itemq->texto_pregunta_encuesta = $q->texto_pregunta_encuesta;
 								}

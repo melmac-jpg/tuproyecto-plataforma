@@ -1166,16 +1166,41 @@ class Innpulsa
 		return $interpretation_financial_reasons;
 	}
 
-	public static function averageGroup($groupItem) {
+	public static function averageGroup($groupItem, $user) {
 
 		switch ($groupItem->codigo_grupo_item_eval) :
 		    case GrupoItemEval::getGroup('average_differential'):
 
-		    return 1;
+			    $query = RespuestaEncuesta::query();
+		        $query->join('core.pregunta_encuesta', 'respuesta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
+		        $query->leftjoin('core.opcion_encuesta','respuesta_encuesta.codigo_opcion_encuesta','=','opcion_encuesta.codigo_opcion_encuesta');
+		        $query->where('pregunta_encuesta.codigo_encuesta', self::$challenge);
+		        $query->where('respuesta_encuesta.codigo_usuario', $user);
+		        $query->whereIn('pregunta_encuesta.codigo_pregunta_encuesta', [1245, 1249, 1246, 1247]);
+		        $query->where('respuesta_encuesta.codigo_estado', Estado::getState('active'));
+		        return $query->sum('puntaje_opcion_encuesta');
+		    break;
+
 		    case GrupoItemEval::getGroup('average_commercial'):
 
-		    return 2;
-			default: null;
+		    	//
+		    	return 2;
+		    break;
+
+		    case GrupoItemEval::getGroup('validation_commercial'):
+
+		    	//
+		    	return 3;
+		    break;
+
+		    case GrupoItemEval::getGroup('average_work_team'):
+				//
+		    	return 4;
+		    break;
+
+			default:
+				return null;
+			break;
 		endswitch;
 	}
 }
