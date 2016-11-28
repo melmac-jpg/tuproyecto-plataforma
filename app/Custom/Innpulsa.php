@@ -1183,19 +1183,55 @@ class Innpulsa
 
 		    case GrupoItemEval::getGroup('average_commercial'):
 
-		    	//
-		    	return 2;
+		    	$query = RespuestaEncuesta::query();
+		    	$query->select(
+		            DB::raw('
+		                SUM(
+		                    puntaje_opcion_encuesta +
+		                    (CASE WHEN (pregunta_encuesta.codigo_pregunta_encuesta = 1395 and respuesta_encuesta.codigo_opcion_encuesta = 1851)
+		                        THEN ( CASE
+		                            WHEN (
+		                                (SELECT COALESCE(r1260.texto_respuesta_encuesta::double precision, 0)
+		                                FROM core.respuesta_encuesta as r1260
+		                                WHERE r1260.codigo_usuario = respuesta_encuesta.codigo_usuario and r1260.codigo_pregunta_encuesta = 1260) >= 300000
+		                            )
+		                            THEN 7.5 ELSE -7.5
+		                        END)
+		                    ELSE 0 END)
+		                ) AS total_average_commercial
+		            ')
+		        );
+		        $query->join('core.pregunta_encuesta', 'respuesta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
+		        $query->leftjoin('core.opcion_encuesta','respuesta_encuesta.codigo_opcion_encuesta','=','opcion_encuesta.codigo_opcion_encuesta');
+		        $query->where('pregunta_encuesta.codigo_encuesta', self::$challenge);
+		        $query->where('respuesta_encuesta.codigo_usuario', $user);
+		        $query->whereIn('pregunta_encuesta.codigo_pregunta_encuesta', [1260, 1252, 1253, 1248]);
+		        $query->where('respuesta_encuesta.codigo_estado', Estado::getState('active'));
+		        $scoring = $query->first();
+		        return $scoring->total_average_commercial;
 		    break;
 
 		    case GrupoItemEval::getGroup('validation_commercial'):
 
-		    	//
-		    	return 3;
+		    	$query = RespuestaEncuesta::query();
+		        $query->join('core.pregunta_encuesta', 'respuesta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
+		        $query->leftjoin('core.opcion_encuesta','respuesta_encuesta.codigo_opcion_encuesta','=','opcion_encuesta.codigo_opcion_encuesta');
+		        $query->where('pregunta_encuesta.codigo_encuesta', self::$challenge);
+		        $query->where('respuesta_encuesta.codigo_usuario', $user);
+		        $query->whereIn('pregunta_encuesta.codigo_pregunta_encuesta', [1254, 1395, 1256]);
+		        $query->where('respuesta_encuesta.codigo_estado', Estado::getState('active'));
+		        return $query->sum('puntaje_opcion_encuesta');
 		    break;
 
 		    case GrupoItemEval::getGroup('average_work_team'):
-				//
-		    	return 4;
+				$query = RespuestaEncuesta::query();
+		        $query->join('core.pregunta_encuesta', 'respuesta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
+		        $query->leftjoin('core.opcion_encuesta','respuesta_encuesta.codigo_opcion_encuesta','=','opcion_encuesta.codigo_opcion_encuesta');
+		        $query->where('pregunta_encuesta.codigo_encuesta', self::$challenge);
+		        $query->where('respuesta_encuesta.codigo_usuario', $user);
+		        $query->whereIn('pregunta_encuesta.codigo_pregunta_encuesta', [1250, 1251]);
+		        $query->where('respuesta_encuesta.codigo_estado', Estado::getState('active'));
+		        return $query->sum('puntaje_opcion_encuesta');
 		    break;
 
 			default:

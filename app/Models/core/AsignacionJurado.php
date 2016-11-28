@@ -269,6 +269,7 @@ class AsignacionJurado extends Model
 								$itemq = new \stdClass();
 								$itemq->codigo_pregunta_encuesta = $q->codigo_pregunta_encuesta;
 								$itemq->tipo_campo_pregunta = $q->tipo_campo_pregunta;
+								$itemq->texto_pregunta_encuesta = $q->texto_pregunta_encuesta;
 								$itemq->clase_pregunta_encuesta = $q->clase_pregunta_encuesta;
 								$itemq->pregunta_padre = $q->pregunta_padre;
 								$itemq->codigo_opcion_encuesta = $q->codigo_opcion_encuesta;
@@ -329,14 +330,6 @@ class AsignacionJurado extends Model
 									}
 								}
 								$itemq->campos_opciones = $campos_opciones;
-								if($q->tipo_pregunta_encuesta == PreguntaEncuesta::getType('matriz')){
-									$choicex = $arChoicesx->where('codigo_opcion_encuesta',$q->agrupacion_item_ejex)->first();
-									$choicey = $arChoicesy->where('codigo_opcion_encuesta',$q->agrupacion_item_ejey)->first();
-									$itemq->texto_pregunta_encuesta = strip_tags("{$q->texto_pregunta_encuesta} / {$choicex->texto_opcion_encuesta} / {$choicey->texto_opcion_encuesta}");
-								}else{
-									$itemq->texto_pregunta_encuesta = $q->texto_pregunta_encuesta;
-								}
-
 								$questiongroups[] = $itemq;
 							}
 						}
