@@ -278,9 +278,9 @@
 
 		<div class="panel-content with-header radius">
 			<div class="content-header-panel no-border radius-top">
-				<h4 class="hpanel-title clean-header"><%- nombre_grupo_item_eval %> <span class="icon-circle xsmall sky-blue icon-24 vcenter icon-hpanel">
-							<%- promedio_conmutado %></span>
-			</h4>
+				<h4 class="hpanel-title clean-header"><%- nombre_grupo_item_eval %>
+					<span class="icon-circle xsmall sky-blue icon-24 vcenter icon-hpanel"><%- promedio_conmutado %></span>
+				</h4>
 			</div>
 
 			<div class="row">

@@ -355,9 +355,10 @@ class AsignacionJurado extends Model
 
 				// Options Evaluation
 				$query = OpcionEvaluacionPregunta::query();
-				$query->select('codigo_grup_opc_eval_pregunta','codigo_opc_eval_pregunta','nombre_opc_eval_pregunta');
+				$query->select('codigo_grup_opc_eval_pregunta', 'codigo_opc_eval_pregunta', 'nombre_opc_eval_pregunta');
 				$query->whereIn('codigo_grup_opc_eval_pregunta', $arItems->unique('codigo_grup_opc_eval_pregunta')->pluck('codigo_grup_opc_eval_pregunta')->all());
 				$query->where('codigo_estado', Estado::getState('active'));
+				$query->orderBy('valor_opc_eval_pregunta', 'desc');
 				$object->options = $query->get();
 			}
 
