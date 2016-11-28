@@ -13,6 +13,7 @@ app || (app = {});
 
 		el: '#evaluation-project-content',
 		template: _.template( ($('#evaluation-detail-tpl').html() || '') ),
+		templateTotalEvaluation: _.template( ($('#total-evaluation-tpl').html() || '') ),
 		events: {
 			'submit #form-evaluation-project': 'onStore'
 		},
@@ -56,7 +57,7 @@ app || (app = {});
 
 			// Events Listener
 			this.listenTo( this.model, 'change:id_proyecto', this.render );
-			this.listenTo( this.model, 'change:grupos', this.render );
+			this.listenTo( this.model, 'change:valor_total_evaluacion', this.renderTotalEvaluation );
 			this.listenTo( this.model, 'request', this.loadSpinner );
 			this.listenTo( this.model, 'sync', this.responseServer );
 			this.listenTo( this.itemEvaluationList, 'reset', this.addAll);
@@ -84,6 +85,7 @@ app || (app = {});
 				// Overwrite id attribute of the model
 				this.model.idAttribute = 'nickname_usuario';
 				this.model.set({'nickname_usuario': this.model.get('nickname_usuario_proyecto')}, {'silent':true});
+				this.renderTotalEvaluation();
 
 				$(window).scrollTop(0);
 			}
@@ -109,6 +111,7 @@ app || (app = {});
 
 			// Render review program answers
 			this.renderReviewAnswers();
+
 		},
 
 		/**
@@ -158,6 +161,7 @@ app || (app = {});
 				}
 			});
 			this.modelReviewSurvey.fetch({data: sendParams});
+			this.wasRenderForm = true;
 		},
 
 		/**
@@ -206,7 +210,6 @@ app || (app = {});
 							if( re.success ){
 								window.Misc.showAlertBox( conf );
 							}else{
-								window.Misc.showAlertBox( conf );
 							}
 						}
 					}
@@ -255,6 +258,15 @@ app || (app = {});
 			data.evaluation = this.model.get('evaluation');
 			data.url_fase = this.model.get('url_fase');
 			this.model.save( data, {patch: true, wait:true} );
+		},
+
+		/**
+		* render total Evaluation
+		*/
+		renderTotalEvaluation: function (model, value, opts) {
+
+			this.$('#total-evaluation-container').html( this.templateTotalEvaluation(this.model.toJSON()) );
+			this.ready();
 		}
    });
 

@@ -240,12 +240,9 @@
 
 						<div class="tabs-content">
 							<div id="evaluation-project-form" class="content active">
-
-								<% if(!_.isNull(valor_total_evaluacion) && !_.isUndefined(valor_total_evaluacion) && valor_total_evaluacion != '') { %>
-									<%- valor_total_evaluacion %>
-									<%- recomendacion_evaluacion %>
-								<% } %>
-
+								<div id="total-evaluation-container" class="editable-item">
+									{{-- Render Total Evaluation  --}}
+								</div>
 								<div class="content-project-evaluation">
 									{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-evaluation-project') ) !!}
 										<dl id="container-item-evaluation" class="inner-contect-evaluation">
@@ -371,5 +368,13 @@
 			</div>
 		</div>
 
+	</script>
+
+	{{-- Total Evaluation View --}}
+	<script type="text/template" id="total-evaluation-tpl">
+		<% if(!_.isNull(valor_total_evaluacion) && !_.isUndefined(valor_total_evaluacion) && valor_total_evaluacion != '') { %>
+			<%- valor_total_evaluacion %>
+			<%- recomendacion_evaluacion %>
+		<% } %>
 	</script>
 @stop
