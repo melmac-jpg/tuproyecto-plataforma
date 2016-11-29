@@ -652,14 +652,12 @@ app || (app = {});
 
 			type || ( type = 'cursos' );
 
-			// $('#lecture-course').html('');
-
 			var data = { category: category, type: type };
 			var parameters = {
 				dataFilter: data,
 				type: type
 			};
-
+			console.log( type, category );
 			// Render view
 			this.courseListView.parameters = parameters;
 			this.courseListView.render();
