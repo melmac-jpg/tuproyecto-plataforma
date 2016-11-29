@@ -657,7 +657,6 @@ app || (app = {});
 				dataFilter: data,
 				type: type
 			};
-			console.log( type, category );
 			// Render view
 			this.courseListView.parameters = parameters;
 			this.courseListView.render();
