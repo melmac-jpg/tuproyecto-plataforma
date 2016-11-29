@@ -79,13 +79,12 @@
 					<div class="small-12 columns">
 
 						<div class="fx-main-content">
-							<div class="fx-col-left">
+							<!-- div class="fx-col-left">
 								<div id="wrapper-filter-bar" class="sticky-filter-top">
 									<div id="side-menu-filter" class="filter-side-nav-left">
-										{{-- Render side menu filter --}}
 									</div>
 								</div>
-							</div>
+							</div -->
 
 							<div class="fx-col-content">
 								<div class="tabs-content section-content-learn">
@@ -197,7 +196,7 @@
 						<img src="<%- imagen_curso %>" alt="<%- nombre_curso %>" />
 					</a>
 				<% }else{ %>
-					<a href="<%= Route.route( inscripcion ? 'aprende.contenido' : 'aprende.categoria.curso' , { 'type': type, 'category': url_categoria_curso, 'course': url_curso }) %>" title="<%- nombre_curso %>" class="mask-thumb">
+					<a href="<%= Route.route( inscripcion ? 'aprende.contenido' : 'aprende.categoria.curso' , { 'type': url_tipo_curso, 'category': url_categoria_curso, 'course': url_curso }) %>" title="<%- nombre_curso %>" class="mask-thumb">
 						<img src="<%= imagen_curso %>" alt="<%= nombre_curso %>">
 					</a>
 
@@ -209,7 +208,7 @@
 						<a href="<%- url_externa_curso %>" title="<%- nombre_curso %>" target="_blank"><%- nombre_corto_curso %></a>
 
 					<% }else{ %>
-						<a href="<%= Route.route(inscripcion ? 'aprende.contenido' : 'aprende.categoria.curso', {'type': type, 'category': url_categoria_curso, 'course': url_curso}) %>  "><%- nombre_corto_curso %></a>
+						<a href="<%= Route.route(inscripcion ? 'aprende.contenido' : 'aprende.categoria.curso', {'type': url_tipo_curso, 'category': url_categoria_curso, 'course': url_curso}) %>  "><%- nombre_corto_curso %></a>
 					<% } %>
 				</h5>
 
