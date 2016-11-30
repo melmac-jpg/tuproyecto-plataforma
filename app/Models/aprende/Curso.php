@@ -144,11 +144,11 @@ class Curso extends Model {
 
  		// Privacy
  		$query->where(function ($query) {
-    		$query->whereIn('curso.codigo_privacidad_contenido', [1,2]);
+    		$query->where('curso.codigo_privacidad_contenido', PrivacidadContenido::getPrivacy('public'));
 
     		if(Auth::check()) {
 	    		$query->orWhere(function ($query) {
-		    		$query->where('curso.codigo_privacidad_contenido', 3);
+		    		$query->where('curso.codigo_privacidad_contenido', PrivacidadContenido::getPrivacy('hidden'));
 	            	$query->where('inscripcion_curso.codigo_estado', Estado::getState('active'));
 	        	});
 	        }
