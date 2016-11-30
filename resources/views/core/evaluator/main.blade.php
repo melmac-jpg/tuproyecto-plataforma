@@ -119,9 +119,9 @@
 				</a>
 			</div>
 			<div class="content-item-list">
-				<h5 class="title-item-list is-hovered ellipsis"><a href="<%- Route.route('evaluacion.show', {'evaluacion' : nickname_usuario_proyecto, 'phase': url_fase }) %>" title=""><%- nombre_usuario_proyecto %></a></h5>
+				<h5 class="title-item-list is-hovered ellipsis dark-text"><a href="<%- Route.route('evaluacion.show', {'evaluacion' : nickname_usuario_proyecto, 'phase': url_fase }) %>" title=""><%- nombre_usuario_proyecto %></a></h5>
 				<ul class="no-bullet">
-					<li class="hide-for-mobile-up">
+					<li class="hide-for-mobile-only">
 						<span class="text-sm thin-text gray-base-text linear-span"><%- nombre_convocatoria %></span>
 					</li>
 					<li>
@@ -130,6 +130,19 @@
 					<li>
 						<span class="text-sm thin-text gray-base-text">Fase: <span class="dark-text"><%- nombre_fase %></span></span>
 					</li>
+					<% if(!evaluation) { %>
+						<li>
+							<span class="text-sm thin-header <%- postulation_days >= 20 ? 'alert-text' : (postulation_days >= 15 ? 'warning-text' : 'success-text') %>"><%
+								if( postulation_days >= 20 ) { %>
+									Antiguo
+								<% }else if( postulation_days >= 15 ) { %>
+									Hace algún tiempo
+								<% }else { %>
+									Reciente
+								<% }
+							 %></span>
+						</li>
+					<% } %>
 				</ul>
 			</div>
 
@@ -298,15 +311,60 @@
 							<h6 class="dark-text"><%- item.nombre_item_evaluacion %></h6>
 						<% } %>
 						<% _.each(item.preguntas, function (question) { %>
-							<% if(!_.isNull(question.pregunta_padre) && !_.isUndefined(question.pregunta_padre)) { %>
+
+							<% if( question.pregunta_padre ) { %>
 								<h6 class="dark-text"><%- question.pregunta_padre %></h6>
-							<% }%>
-							<% if(question.tipo_pregunta_encuesta ==  window._tp.typeQuestionSurvey['open'] ) { %>
-								<label class="label single bold-text text-dmd dark-text"><%= question.texto_pregunta_encuesta %></label>
-								<% if(!_.isNull(question.respuesta) && !_.isUndefined(question.respuesta) && question.respuesta != '') { %>
-									<p class="text-md lighter-text gray-dark-text text-justify"><%- question.respuesta %></p>
+							<% } %>
+							<% if( question.tipo_pregunta_encuesta ==  window._tp.typeQuestionSurvey['open'] ) { %>
+								<!-- Matriz field answer -->
+								<% var answerQuestion = question.respuesta %>
+								<% if(!_.isNull(question.respuesta) && !_.isUndefined(question.respuesta)) { %>
+									<% if(question.tipo_campo_pregunta == window._tp.typeQuestionField['cities']) { %>
+
+										@foreach( App\Ciudad::getCities() as $city)
+											<% if(question.respuesta == '{{ $city->key }}') { answerQuestion = "{{ $city->value }}"; } %>
+										@endforeach
+
+									<% } else if(question.tipo_campo_pregunta == window._tp.typeQuestionField['date'] || question.tipo_campo_pregunta == window._tp.typeQuestionField['before_date']) {
+
+										answerQuestion = window.moment(question.respuesta).format('YYYY-MM-DD');
+
+									} else if(question.tipo_campo_pregunta == window._tp.typeQuestionField['number_format']) { %>
+
+										answerQuestion = Globalize.formatNumber(parseFloat(question.respuesta));
+
+									} else if(question.tipo_campo_pregunta == window._tp.typeQuestionField['ciiu']) { %>
+
+										@foreach( App\SectorInteres::getInterests() as $interest )
+											<% if(question.respuesta == '{{ $interest->codigo_sector_interes }}') { answerQuestion = "{{ $interest->codigo_sector_interes.' - '.$interest->nombre_sector_interes }}"; } %>
+										@endforeach
+
+									<% } else if(question.tipo_campo_pregunta == window._tp.typeQuestionField['education_level']) { %>
+
+										@foreach( App\NivelEducacion::getLevels() as $level )
+											<% if(question.respuesta == '{{ $level->codigo_nivel_educacion }}') { answerQuestion = "{{ $level->nombre_nivel_educacion }}"; } %>
+										@endforeach
+
+									<% } else if(question.tipo_campo_pregunta == window._tp.typeQuestionField['economic_sector']) { %>
+
+										@foreach( App\SectorEconomico::getSectors() as $sector )
+											<% if(question.respuesta == '{{ $sector->codigo_sector_economico }}') { answerQuestion = "{{ $sector->nombre_sector_economico }}"; } %>
+										@endforeach
+
+									<% } else if(question.tipo_campo_pregunta == window._tp.typeQuestionField['currency'] || question.tipo_campo_pregunta == window._tp.typeQuestionField['negative_currency']) {
+
+										answerQuestion = Globalize.formatCurrency(parseFloat(question.respuesta), question.sigla_moneda || 'COP', {style: "symbol", minimumFractionDigits: 0, maximumFractionDigits: 2});
+
+									} else {
+										answerQuestion = question.respuesta;
+									} %>
 								<% } %>
-							<% } else if(question.tipo_pregunta_encuesta ==  window._tp.typeQuestionSurvey['single'] ) { %>
+
+								<label class="label single bold-text text-dmd dark-text"><%= question.texto_pregunta_encuesta %></label>
+								<% if(!_.isNull(answerQuestion) && !_.isUndefined(answerQuestion) && answerQuestion != '') { %>
+									<p class="text-md lighter-text gray-dark-text text-justify"><%- answerQuestion %></p>
+								<% } %>
+							<% } else if( question.tipo_pregunta_encuesta ==  window._tp.typeQuestionSurvey['single'] ) { %>
 								<label class="label single bold-text text-dmd dark-text"><%= question.texto_pregunta_encuesta %></label>
 								<% if(!_.isNull(question.respuesta) && !_.isUndefined(question.respuesta) && question.respuesta != '') { %>
 									<ul class="disc">
@@ -315,26 +373,28 @@
 										<% }); %>
 									</ul>
 								<% } %>
-							<% } else if(question.tipo_pregunta_encuesta ==  window._tp.typeQuestionSurvey['multiple'] ) { %>
+							<% } else if( question.tipo_pregunta_encuesta ==  window._tp.typeQuestionSurvey['multiple'] ) { %>
 								<label class="label single bold-text text-dmd dark-text"><%= question.texto_pregunta_encuesta %></label>
 								<ul class="disc">
 									<% _.each(question.opciones, function (option) { %>
 										<li><p class="text-md lighter-text gray-dark-text text-justify"><%- option.texto_opcion_encuesta %></p></li>
 									<% }); %>
 								</ul>
-							<% } else if(question.tipo_pregunta_encuesta ==  window._tp.typeQuestionSurvey['matriz'] ) { %>
+							<% } else if( question.tipo_pregunta_encuesta ==  window._tp.typeQuestionSurvey['matriz'] ) { %>
 								<% if(!_.isNull(question.respuesta) && !_.isUndefined(question.respuesta)) { %>
 									<%
-										var fieldOption = _.findWhere(question.opciones, {'codigo_opcion_encuesta': question.agrupacion_item_ejey} );
+										var questionOption = _.findWhere(question.opciones, {'codigo_opcion_encuesta': question.agrupacion_item_ejey}),
+											fieldOption = _.findWhere(question.campos_opciones, {'codigo_opcion_encuesta': question.agrupacion_item_ejex} );
 									%>
 									<table class="table-content">
 										<tbody>
 											<tr>
 												<th class="dark-text" style="width:30%"><%= question.texto_pregunta_encuesta %></th>
-												<th class="dark-text" style="width:25%"><%- _.findWhere(question.campos_opciones, {'codigo_opcion_encuesta': question.agrupacion_item_ejex}).texto_opcion_encuesta %></th>
 												<th class="dark-text" style="width:25%"><%- fieldOption.texto_opcion_encuesta %></th>
+												<th class="dark-text" style="width:25%"><%- questionOption.texto_opcion_encuesta %></th>
 
-												<% var typeField = fieldOption.tipo_campo_opcion || question.tipo_campo_pregunta; %>
+												<!-- Matriz field answer -->
+												<% var typeField = questionOption.tipo_campo_opcion || question.tipo_campo_pregunta; %>
 
 												<% if(typeField == window._tp.typeQuestionField['date'] || typeField == window._tp.typeQuestionField['before_date']) { %>
 
