@@ -155,7 +155,8 @@
 				}
 
 				.panel-score-result-value {
-					height: 100%;
+					width: 100%;
+					height: auto;
 					margin-bottom: 0;
 					@include side-radius(right);
 

@@ -142,6 +142,19 @@ class Curso extends Model {
  			$query->whereRaw("trim(lower(url_categoria_curso)) = trim(lower('$category'))");
  		}
 
+ 		// Privacy
+ 		$query->where(function ($query) {
+    		$query->where('curso.codigo_privacidad_contenido', PrivacidadContenido::getPrivacy('public'));
+
+    		if(Auth::check()) {
+	    		$query->orWhere(function ($query) {
+		    		$query->where('curso.codigo_privacidad_contenido', PrivacidadContenido::getPrivacy('hidden'));
+	            	$query->where('inscripcion_curso.codigo_estado', Estado::getState('active'));
+	        	});
+	        }
+        });
+
+ 		// Order
    		$query->orderBy('curso.codigo_curso','desc');
 
 		// Get total posts
