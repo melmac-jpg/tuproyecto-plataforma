@@ -125,10 +125,10 @@
 						<span class="text-sm thin-text gray-base-text linear-span"><%- nombre_convocatoria %></span>
 					</li>
 					<li>
-						<span class="text-sm thin-text gray-base-text">Asignado: <span class="dark-text"><%- window.moment(fecha_asignacion_jurado).format('YYYY-MM-DD') %></span></span>
+						<span class="text-sm thin-text gray-base-text">Fase: <span class="dark-text"><%- nombre_fase %></span></span>
 					</li>
 					<li>
-						<span class="text-sm thin-text gray-base-text">Fase: <span class="dark-text"><%- nombre_fase %></span></span>
+						<span class="text-sm thin-text gray-base-text">Asignado: <span class="dark-text"><%- window.moment(fecha_asignacion_jurado).format('YYYY-MM-DD') %></span></span>
 					</li>
 					<% if(!evaluation) { %>
 						<li>
