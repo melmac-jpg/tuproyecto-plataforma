@@ -26,7 +26,7 @@ class AsignacionJurado extends Model
    	{
    		$projects = [];
 		$query = AsignacionJurado::query();
-		$query->select('asignacion_jurado.codigo_asignacion_jurado','asignacion_jurado.codigo_usuario as owner','asignacion_jurado.codigo_convocatoria', 'convocatoria.url_convocatoria', 'asignacion_jurado.codigo_usuario', 'fecha_asignacion_jurado', 'imagen_usuario', 'nombre_usuario', 'nickname_usuario', 'convocatoria.nombre_convocatoria', DB::raw('(CASE  WHEN codigo_resultado_evaluacion IS NULL THEN false ELSE true END) as evaluation'), 'registro_fase_usuario.codigo_fase','fase.codigo_evaluacion_emprendimiento', 'asignacion_jurado.codigo_registro_fase_usuario', 'fase.url_fase', 'fase.nombre_fase',
+		$query->select('asignacion_jurado.codigo_asignacion_jurado','asignacion_jurado.codigo_usuario as owner','asignacion_jurado.codigo_convocatoria', 'convocatoria.url_convocatoria', 'asignacion_jurado.codigo_usuario', 'fecha_asignacion_jurado', 'imagen_usuario', 'nombre_usuario', 'nickname_usuario', 'convocatoria.nombre_convocatoria', DB::raw('(CASE  WHEN codigo_resultado_evaluacion IS NULL THEN false ELSE true END) as evaluation'), 'registro_fase_usuario.codigo_fase', 'fase.codigo_evaluacion_emprendimiento', 'registro_fase_usuario.fecha_registro_fase_usuario', 'registro_fase_usuario.hora_registro_fase_usuario', 'asignacion_jurado.codigo_registro_fase_usuario', 'fase.url_fase', 'fase.nombre_fase',
 			DB::raw('current_date - fecha_registro_fase_usuario as postulation_days'));
 
 		// User project
@@ -74,7 +74,8 @@ class AsignacionJurado extends Model
 		$total_entries = $query->count();
 
 		// Get posts
-   		$query->orderBy('registro_fase_usuario.codigo_usuario','desc');
+   		$query->orderBy('registro_fase_usuario.fecha_registro_fase_usuario', 'asc');
+   		$query->orderBy('registro_fase_usuario.hora_registro_fase_usuario', 'asc');
 		$data = $query->skip(Input::get('offset'))->take(Input::get('limit'))->get();
 
 		if(count($data) > 0) {
@@ -91,6 +92,8 @@ class AsignacionJurado extends Model
 				$entrepreneurship->url_convocatoria = $project->url_convocatoria;
 				$entrepreneurship->nombre_convocatoria = $project->nombre_convocatoria;
 				$entrepreneurship->fecha_asignacion_jurado = $project->fecha_asignacion_jurado;
+				$entrepreneurship->fecha_registro_fase_usuario = $project->fecha_registro_fase_usuario;
+				$entrepreneurship->hora_registro_fase_usuario = $project->hora_registro_fase_usuario;
 				$entrepreneurship->evaluation = $project->evaluation;
 				$entrepreneurship->codigo_evaluacion_emprendimiento = $project->codigo_evaluacion_emprendimiento;
 				$entrepreneurship->postulation_days = $project->postulation_days;

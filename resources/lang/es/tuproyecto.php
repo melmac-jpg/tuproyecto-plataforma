@@ -8,6 +8,10 @@ return [
 	'conversations' => 'Conversaciones',
 	'documents' => 'Documentos',
 
+	'menu' => [
+		'evaluations' => 'Evaluar emprendimientos'
+	],
+
 	// Convocatorias
 	'programs' => [
 		'apply' => 'Participa',
