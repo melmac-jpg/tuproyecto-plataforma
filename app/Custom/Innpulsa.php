@@ -160,6 +160,17 @@ class Innpulsa
 			return $response;
 		}
 
+		// Validacion ano cierre contable
+
+
+		// Fecha registro empresa
+		$error = "El ultimo año de cierre financiero no puede ser mayor a %s. (Valor actual %s)";
+		if(isset($request['pregunta_1493']) && $request['pregunta_1493'] != '' && $request['pregunta_1493'] > date('Y')) {
+			$response->success = false;
+			$response->data = sprintf($error, date('Y'), $request['pregunta_1493']);
+			return $response;
+		}
+
 		return $response;
 	}
 
