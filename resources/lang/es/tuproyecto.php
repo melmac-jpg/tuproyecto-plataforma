@@ -8,6 +8,11 @@ return [
 	'conversations' => 'Conversaciones',
 	'documents' => 'Documentos',
 
+	'menu' => [
+		'evaluations' => 'Evaluar emprendimientos'
+	],
+
+	// Convocatorias
 	'programs' => [
 		'apply' => 'Participa',
 		'registered' => 'Ya estas inscrito en esta convocatoria',
@@ -16,11 +21,27 @@ return [
 		'choose' => 'Selecciona tu <strong class="dark-text">Proyecto</strong>, <strong class="dark-text">Grupo</strong> o <strong class="dark-text">Empresa</strong> creados anteriormente. Si no cuentas con ninguna de las opciones anteriores, debes crear una haciendo click en el botón “más” (+).',
 		'discussions' => 'Discusiones',
 		'description' => 'Descripción',
+		'mterms' => 'Para participar en esta convocatoria debes aceptar los términos y condiciones bajo los cuales confirmas que estás de acuerdo con los mecanismos empleados para recolectar información, su uso y los procesos establecidos para tratar dicha información.',
 		'terms' => 'Términos',
-		'attached' => 'Anexos'
+		'attached' => 'Anexos',
+		'step1' => 'Selección convocatoria',
+		'step2' => 'Aceptación de términos',
+		'step3' => 'Datos básicos',
+		'step4' => 'Información complementaria'
 	],
 
+	// Entidades
 	'entities' => [
 		'create' => 'Registro de entidad',
+		'submit' => 'Crear',
+		'see' => 'Ver entidad'
+	],
+
+	// Evaluaciones
+	'evaluations' => [
+		'title' => 'Evaluación de emprendimientos',
+		'titlesurvey' => 'Aplicación',
+		'titlecomment' => 'Comentario',
+		'success' => '¡Gracias! Tu evaluación ha sido registrada exitosamente.'
 	]
 ];

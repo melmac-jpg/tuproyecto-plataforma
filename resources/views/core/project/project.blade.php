@@ -1,88 +1,40 @@
 @extends('layout.core.layout')
+
+@if(isset($entity))
+	@section('title_site'){{{ trim($entity->nombre_usuario) }}}@stop
+	@section('meta_type'){{ 'article' }}@stop
+	@section('meta_url'){{ URL::route('proyecto.proyecto', ['proyecto' => $entity->nickname_usuario]) }}@stop
+	@section('meta_title'){{{ trim($entity->nombre_usuario) }}}@stop
+	@section('meta_description'){{{ trim($entity->biografia_usuario) }}}@stop
+	@section('meta_image'){{{ $entity->imagen_usuario ? $entity->imagen_usuario : Config::get('tuproyecto.image_project') }}}@stop
+@else
+	@section('meta_url'){{ Request::url() }}@stop
+@endif
+
 @section('content')
 	<section id="project-wrapper">
 
-		<div class="fx-main-content">
-			<div class="fx-col-left is-hide">
-				<div id="side-menu-filter" class="wrapper-side-nav sticky-side-nav">
-					{{-- Render side menu filter --}}
-				</div>
+		<div class="row align-middle">
+			<div class="small-10 columns">
+				<div class="navegation-bc"></div>
 			</div>
-			<div class="fx-col-content">
-				<div class="row">
-					<div class="mobile-10 columns">
-						<div class="navegation-bc"></div>
-					</div>
-					<div class="mobile-2 columns">
-						@include('public/social')
-					</div>
-				</div>
-
-				<section id="project-content" class="project-content">
-					{{-- Project dinamic content  --}}
-					@yield('project.content')
-				</section>
+			<div class="small-2 columns">
+				@include('public/social')
 			</div>
-
 		</div>
+
+		<section id="project-content" class="project-content">
+			{{-- Project dinamic content  --}}
+			@yield('project.content')
+		</section>
 
 	</section>
 
-	<div id="modal-image-project" class="reveal-modal-main xmedium clearfix" data-reveal>
-		{{-- Title modal --}}
-		{!! Form::open(array('url' => null, 'method' => 'POST', 'id' => 'form-project-upload-crop'))  !!}
-			<div class="title-modal-top">
-				<h3 class="inner-title-modal text-center">Editar imagen</h3>
-			</div>
-			{{-- Content modal --}}
-			<div class="content-modal">
-				<div class="row">
-					<div class="tablet-6 columns">
-						<label class="label-terms">Ajustar la imagen</label>
-						<div id="uploader-image-project" class="uploader-img-project uploader-image"></div>
-					</div>
-					<div class="tablet-6 columns">
-						<label class="label-terms">Vista previa</label>
-						<span class="text-xmd light-text">Tamaño real de la imagen (770px X 460px)</span>
-					</div>
-				</div>
-				<div class="row">
-					<div class="tablet-6 columns">
-						<div id="image-crop-project" class="crop-project-img">
-							<img id="img-project-tocrop" src="" class="image-to-crop" />
-						</div>
-
-						<input type="hidden" id="crop_type" name="crop_type" />
-						<input type="hidden" id="file_name" name="file_name" />
-						<input type="hidden" id="file_type" name="file_type" />
-						<input type="hidden" class="crop-x" name="x" />
-						<input type="hidden" class="crop-y" name="y" />
-						<input type="hidden" class="crop-w" name="w" />
-						<input type="hidden" class="crop-h" name="h" />
-					</div>
-					<div class="tablet-6 columns">
-						<div id="preview-project-avatar" class="crop-preview-project crop-preview-img">
-							<img id="project-preview-tocrop" src="" />
-						</div>
-					</div>
-				</div>
-			</div>
-			{{-- Footer modal --}}
-			<div class="footer-modal">
-				<div class="row">
-					<div class="tablet-3 tablet-offset-6 columns end">
-						<a href="#" class="close-reveal-modal button small expand white btn-shadow radius">Cancelar</a>
-					</div>
-					<div class="tablet-3 columns">
-						<button type="submit" class="button small sky-blue expand btn-shadow radius">Guardar</button>
-					</div>
-				</div>
-			</div>
-		{!! Form::close() !!}
-		<a class="close content-close close-reveal-modal">&#215;</a>
-	</div>
-
 	{{-- Templates edit forms --}}
 	@include('core.project.form.templates')
+	@include('public.surveytemplates')
+
+	{{-- Templates review programs --}}
+	@include('core.project.reviewprograms.review-113')
 @stop
 

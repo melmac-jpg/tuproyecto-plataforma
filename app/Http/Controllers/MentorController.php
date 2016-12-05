@@ -9,7 +9,7 @@ use App\Http\Controllers\Controller;
 
 use TuProyecto;
 
-use DB, Log, Auth, Lang;
+use DB, Log, Auth, Lang, Input;
 
 use App\Usuario, App\Persona, App\Estado, App\RegistroSesion, App\Rol, App\RolUsuario, App\EtapaMentoria, App\EtapaProyecto, App\UsuarioInstitucion, App\TerminosCondiciones, App\AceptacionTerminos;
 
@@ -20,7 +20,7 @@ class MentorController extends Controller
      */
     public function __construct()
     {
-        $this->middleware('auth');
+        $this->middleware('auth', ['except' => ['show']]);
     }
 
     /**
@@ -43,7 +43,10 @@ class MentorController extends Controller
      */
     public function create()
     {
-        //
+		if( Auth::user()->hasRole(['mentor']) === false ) {
+        	return view('core/mentoring/main');
+        }
+		return redirect()->route('mentoria.mentores.show', [ 'mentores' => Auth::user()->nickname_usuario ]);
     }
 
     /**
@@ -60,65 +63,73 @@ class MentorController extends Controller
             if(!$user instanceof Usuario) {
                 abort(404);
             }
-            DB::beginTransaction();
-            try {
 
-                $user->fill($data);
-                $user->save();
+            if ($user->isValidMentor($data)) {
 
-                $person = Persona::where('codigo_usuario', '=', $user->codigo_usuario)->first();
-                if(!$person instanceof Persona) {
-                    abort(404);
-                }
+                DB::beginTransaction();
+                try {
 
-                $person->codigo_especialidad = $request->input("codigo_especialidad_destaca");
-                $person->forma_ayuda_mentoria = $request->input("forma_ayuda_mentoria");
-                $person->save();
+                    $user->experiencia_usuario = $request->input("experiencia_usuario");
+                    $user->imagen_usuario = $request->input("imagen_usuario");
+                    $user->linkedin_usuario = $request->input("linkedin_usuario");
+                    $user->save();
 
-                // Stage Mentoring
-                $items = EtapaProyecto::getStages();
-                foreach ($items as $item) {
-                    if($request->has("codigo_etapa_proyecto_$item->codigo_etapa_proyecto")) {
-                        //Stage mentoring for user
-                        $stageMentorinUser = EtapaMentoria::where('codigo_persona', '=', $person->codigo_persona)->where('codigo_etapa_proyecto', $item->codigo_etapa_proyecto)->first();
-                        if(!$stageMentorinUser instanceof EtapaMentoria){
-                            $stageMentoring = new EtapaMentoria();
-                            $stageMentoring->codigo_persona = $person->codigo_persona;
-                            $stageMentoring->codigo_etapa_proyecto = $request->input("codigo_etapa_proyecto_$item->codigo_etapa_proyecto");
-                            $stageMentoring->codigo_estado = Estado::getState('active');
-                            $stageMentoring->save();
-                        }    
+                    $person = Persona::where('codigo_usuario', '=', $user->codigo_usuario)->first();
+                    if(!$person instanceof Persona) {
+                        abort(404);
                     }
-                }
 
-                // Get user institution
-                $userInstitution = UsuarioInstitucion::getUserInstitution($user->codigo_usuario);
+                    $person->codigo_especialidad = $request->input("codigo_especialidad_destaca");
+                    $person->forma_ayuda_mentoria = $request->input("forma_ayuda_mentoria");
+                    $person->save();
 
-                // Terms and sales policies 
-                $terms = TerminosCondiciones::termsAndConditions(TerminosCondiciones::getTypeTerms('mentoring'));
-                if($terms instanceof TerminosCondiciones) {
-                    $acceptanceTerms = AceptacionTerminos::where('codigo_usuario_institucion', $userInstitution->codigo_usuario_institucion)->where('codigo_version_terminos', $terms->codigo_version_terminos)->first();
-                    if(!$acceptanceTerms instanceof AceptacionTerminos) {
-                        $acceptanceTerms = new AceptacionTerminos();
-                        $acceptanceTerms->codigo_usuario_institucion = $userInstitution->codigo_usuario_institucion;
-                        $acceptanceTerms->codigo_version_terminos = $terms->codigo_version_terminos;
-                        $acceptanceTerms->codigo_estado = Estado::getState('active');
-                        $acceptanceTerms->fecha_aceptacion_terminos = date('Y-m-d H:i:s');
-                        $acceptanceTerms->save();
+                    // Stage Mentoring
+                    $items = EtapaProyecto::getStages();
+
+                    foreach ($items as $item) {
+                        if($request->has("codigo_etapa_proyecto_$item->codigo_etapa_proyecto")) {
+                            //Stage mentoring for user
+                            $stageMentorinUser = EtapaMentoria::where('codigo_usuario', '=', $user->codigo_usuario)->where('codigo_etapa_proyecto', $item->codigo_etapa_proyecto)->first();
+                            if(!$stageMentorinUser instanceof EtapaMentoria){
+                                $stageMentoring = new EtapaMentoria();
+                                $stageMentoring->codigo_usuario = $user->codigo_usuario;
+                                $stageMentoring->codigo_etapa_proyecto = $request->input("codigo_etapa_proyecto_$item->codigo_etapa_proyecto");
+                                $stageMentoring->codigo_estado = Estado::getState('active');
+                                $stageMentoring->save();
+                            }
+                        }
                     }
-                }
 
-                // Role User
-                $user->attachRole(Rol::find( Rol::getRole('mentor') ));
-                
-                // Commit Transaction
-                DB::commit();
-                return response()->json(['success' => true]);
-            }catch(\Exception $e){
-                DB::rollback();
-                Log::error($e->getMessage());
-                return response()->json(['success' => false, 'errors' => Lang::get('app.exception')]);
+                    // Get user institution
+                    $userInstitution = UsuarioInstitucion::getUserInstitution($user->codigo_usuario);
+
+                    // Terms and sales policies
+                    $terms = TerminosCondiciones::termsAndConditions(TerminosCondiciones::getTypeTerms('mentoring'));
+                    if($terms instanceof TerminosCondiciones) {
+                        $acceptanceTerms = AceptacionTerminos::where('codigo_usuario_institucion', $userInstitution->codigo_usuario_institucion)->where('codigo_version_terminos', $terms->codigo_version_terminos)->first();
+                        if(!$acceptanceTerms instanceof AceptacionTerminos) {
+                            $acceptanceTerms = new AceptacionTerminos();
+                            $acceptanceTerms->codigo_usuario_institucion = $userInstitution->codigo_usuario_institucion;
+                            $acceptanceTerms->codigo_version_terminos = $terms->codigo_version_terminos;
+                            $acceptanceTerms->codigo_estado = Estado::getState('active');
+                            $acceptanceTerms->fecha_aceptacion_terminos = date('Y-m-d H:i:s');
+                            $acceptanceTerms->save();
+                        }
+                    }
+
+                    // Role User
+                    $user->attachRole(Rol::find( Rol::getRole('mentor') ));
+
+                    // Commit Transaction
+                    DB::commit();
+                    return response()->json(['success' => true]);
+                }catch(\Exception $e){
+                    DB::rollback();
+                    Log::error($e->getMessage());
+                    return response()->json(['success' => false, 'errors' => Lang::get('app.exception')]);
+                }
             }
+            return response()->json(['success' => false, 'errors' => $user->errors]);    
         }
         abort(404);
     }
@@ -131,14 +142,27 @@ class MentorController extends Controller
      */
     public function show(Request $request, $id)
     {
+        // Type encrypt params
+        switch (Input::has('type')) {
+            case 'encrypt':
+                // Decrypt src-params
+                list($codigo_usuario) = TuProyecto::decryptSrcParams($id);
+                if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
+                    App::abort(403);
+                }
+                $user = Usuario::find($codigo_usuario);
+                $mentor = Usuario::getDataUser($user->nickname_usuario);
+                break;
+            default:
+                $mentor = Usuario::getDataUser($id);
+                break;
+        }
+
+        if(!$mentor instanceof Usuario) {
+            abort(404);
+        }
         if ($request->ajax()) {
-
-            $mentor = Persona::getMentorUrl($id);
-
-            if(!$mentor instanceof Persona) {
-                abort(404);
-            }
-            return response()->json(Persona::buildMentor($mentor));
+            return response()->json(Usuario::buildUser($mentor));
         }
         return view('core/mentoring/main');
     }
@@ -190,14 +214,33 @@ class MentorController extends Controller
                     if($request->has('forma_ayuda_mentoria')){
                         $person->forma_ayuda_mentoria = $request->input("forma_ayuda_mentoria");
                     }
-                    
+
                     $user->fill($data);
+
+                    // Stage Mentoring
+                    $items = EtapaProyecto::getStages();
+
+                    $user->estapamentoria()->detach();
+
+                    foreach ($items as $item) {
+                        if($request->has("codigo_etapa_proyecto_$item->codigo_etapa_proyecto")) {
+                            //Stage mentoring for user
+                            $stageMentorinUser = EtapaMentoria::where('codigo_usuario', '=', $user->codigo_usuario)->where('codigo_etapa_proyecto', $item->codigo_etapa_proyecto)->first();
+                            if(!$stageMentorinUser instanceof EtapaMentoria){
+                                $stageMentoring = new EtapaMentoria();
+                                $stageMentoring->codigo_usuario = $user->codigo_usuario;
+                                $stageMentoring->codigo_etapa_proyecto = $request->input("codigo_etapa_proyecto_$item->codigo_etapa_proyecto");
+                                $stageMentoring->codigo_estado = Estado::getState('active');
+                                $stageMentoring->save();
+                            }
+                        }
+                    }
 
                     $person->save();
                     $user->save();
 
                     // Prepare response
-                    $response = Persona::buildMentor(Persona::getMentorUrl($user->nickname_usuario));
+                    $response = Usuario::buildUser(Usuario::getDataUser($user->nickname_usuario));
                     $response->success = true;
 
                     DB::commit();

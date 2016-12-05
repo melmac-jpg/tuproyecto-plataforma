@@ -4,29 +4,19 @@
 
 	<section id="course-wrapper">
 
-		<div class="fx-main-content">
-			<div class="fx-col-left is-hide">
-				<div id="side-menu-filter" class="wrapper-side-nav sticky-side-nav">
-					{{-- Render side menu filter --}}
-				</div>
+		<div class="row align-middle">
+			<div class="small-10 columns">
+				<div class="navegation-bc"></div>
 			</div>
-			<div class="fx-col-content">
-				<div class="row">
-					<div class="mobile-10 columns">
-						<div class="navegation-bc"></div>
-					</div>
-					<div class="mobile-2 columns">
-						@include('public/social')
-					</div>
-				</div>
-
-				<section id="course-content" class="course-content">
-					{{-- Course dinamic content  --}}
-					@yield('learn.content')
-				</section>
+			<div class="small-2 columns">
+				@include('public/social')
 			</div>
-
 		</div>
+
+		<section id="course-content" class="course-content">
+			{{-- Course dinamic content  --}}
+			@yield('learn.content')
+		</section>
 
 	</section>
 	{{-- Templates edit forms --}}

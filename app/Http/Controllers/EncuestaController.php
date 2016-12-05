@@ -9,7 +9,7 @@ use App\Http\Controllers\Controller;
 
 use Auth, Cache, DB, Log, Lang, URL;
 
-use TuProyecto, Custom\Terpel;
+use TuProyecto, Custom\Terpel, Custom\Innpulsa;
 
 use App\Encuesta, App\PasoIngresoInstitucion, App\PasoUsuario, App\RegistroSesion, App\Estado, App\Modulo, App\RequisitoFase, App\OrientacionConvocatoria, App\Proyecto, App\UsuarioEncuesta, App\PreguntaEncuesta, App\RespuestaEncuesta, App\Usuario, App\Adjunto, App\TipoAdjunto, App\AdjuntoRespuestaEncuesta, App\Convocatoria, App\Fase, App\RegistroFaseUsuario, App\OpcionPreguntaEncuesta;
 
@@ -356,28 +356,32 @@ class EncuestaController extends Controller
 								$answersMatriz = [];
 								foreach ($choices as $choice) {
 									foreach ($fields as $field) {
+										if( $request->has(sprintf("pregunta_%s_opcion_%s_campo_%s", $question->codigo_pregunta_encuesta, $choice->codigo_opcion_encuesta, $field->codigo_opcion_encuesta)) ) {
 
-										$answer = RespuestaEncuesta::where('respuesta_encuesta.codigo_usuario', $user->codigo_usuario)->where('respuesta_encuesta.codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta)->where('respuesta_encuesta.codigo_opcion_encuesta', $choice->codigo_opcion_encuesta)->where('respuesta_encuesta.cor_codigo_opcion_encuesta', $field->codigo_opcion_encuesta)->first();
-										if(!$answer instanceof RespuestaEncuesta) {
-											$answer = new RespuestaEncuesta;
-											$answer->codigo_usuario = $user->codigo_usuario;
-											$answer->codigo_pregunta_encuesta = $question->codigo_pregunta_encuesta;
-											$answer->codigo_opcion_encuesta = $choice->codigo_opcion_encuesta;
-											$answer->cor_codigo_opcion_encuesta = $field->codigo_opcion_encuesta;
+											$answer = RespuestaEncuesta::where('respuesta_encuesta.codigo_usuario', $user->codigo_usuario)->where('respuesta_encuesta.codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta)->where('respuesta_encuesta.codigo_opcion_encuesta', $choice->codigo_opcion_encuesta)->where('respuesta_encuesta.cor_codigo_opcion_encuesta', $field->codigo_opcion_encuesta)->first();
+											if(!$answer instanceof RespuestaEncuesta) {
+												$answer = new RespuestaEncuesta;
+												$answer->codigo_usuario = $user->codigo_usuario;
+												$answer->codigo_pregunta_encuesta = $question->codigo_pregunta_encuesta;
+												$answer->codigo_opcion_encuesta = $choice->codigo_opcion_encuesta;
+												$answer->cor_codigo_opcion_encuesta = $field->codigo_opcion_encuesta;
+											}
+											$answer->codigo_estado = Estado::getState('active');
+											$answer->texto_respuesta_encuesta = $request->get(sprintf("pregunta_%s_opcion_%s_campo_%s", $question->codigo_pregunta_encuesta, $choice->codigo_opcion_encuesta, $field->codigo_opcion_encuesta));
+											$answer->fecha_respuesta_encuesta = date('Y-m-d');
+											$answer->hora_respuesta_encuesta = date('H:i:s');
+											$answer->save();
+
+											$answersMatriz["{$choice->codigo_opcion_encuesta}_{$field->codigo_opcion_encuesta}"] = $answer->texto_respuesta_encuesta;
 										}
-										$answer->codigo_estado = Estado::getState('active');
-										$answer->texto_respuesta_encuesta = $request->get(sprintf("pregunta_%s_opcion_%s_campo_%s", $question->codigo_pregunta_encuesta, $choice->codigo_opcion_encuesta, $field->codigo_opcion_encuesta));
-										$answer->fecha_respuesta_encuesta = date('Y-m-d');
-										$answer->hora_respuesta_encuesta = date('H:i:s');
-										$answer->save();
-
-										$answersMatriz["{$choice->codigo_opcion_encuesta}_{$field->codigo_opcion_encuesta}"] = $answer->texto_respuesta_encuesta;
 									}
 								}
 
 								// Add answer response
-								$answerResponse->respuesta = $answersMatriz;
-								$answers[] = $answerResponse;
+								if(count($answersMatriz) > 0) {
+									$answerResponse->respuesta = $answersMatriz;
+									$answers[] = $answerResponse;
+								}
 							break;
 						}
 					}
@@ -496,5 +500,50 @@ class EncuestaController extends Controller
 		UsuarioEncuesta::where('codigo_usuario', Auth::user()->codigo_usuario)->where('codigo_encuesta', $survey->codigo_encuesta)->update(['codigo_estado' => Estado::getState('pending')]);
 
 		return redirect()->route('muro.index');
+	}
+
+	/**
+	 * Display the report from survey.
+	 *
+	 * @return \Illuminate\Http\Response
+	 */
+	public function informe(Request $request)
+	{
+		if($request->ajax())
+    	{
+			if($request->has('codigo_usuario') && $request->has('codigo_encuesta'))
+    		{
+				// Decrypt src-params
+	            list($codigo_usuario) = TuProyecto::decryptSrcParams($request->codigo_usuario);
+	            if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
+	                abort(403);
+	            }
+	            $user = Usuario::find($codigo_usuario);
+	            if(!$user instanceof Usuario){
+	            	abort(403);
+	            }
+
+	            // Decrypt src-params
+	            list($codigo_encuesta) = TuProyecto::decryptSrcParams($request->codigo_encuesta);
+	            if(!$codigo_encuesta || !is_numeric($codigo_encuesta)) {
+	                abort(403);
+	            }
+
+	            // Get data
+        		$answers = RespuestaEncuesta::getUserResponseSurvey($user->codigo_usuario, $codigo_encuesta);
+
+        		// Prepare response
+        		$response = new \stdClass();
+				switch ($codigo_encuesta) {
+					case Innpulsa::$challenge:
+						$response->identificacion_usuario = $user->identificacion_usuario;
+						$response->report = Innpulsa::aldeaReport($answers, $user);
+					break;
+				}
+
+            	return response()->json($response);
+    		}
+    	}
+    	abort(404);
 	}
 }

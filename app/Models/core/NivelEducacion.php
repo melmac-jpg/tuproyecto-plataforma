@@ -28,7 +28,7 @@ class NivelEducacion extends Model {
         return Cache::rememberForever('_levels_education', function() {
             $query = NivelEducacion::query();
             $query->select('codigo_nivel_educacion', 'nombre_nivel_educacion');
-            $query->orderby('nombre_nivel_educacion', 'asc');
+            $query->orderby('orden_nivel_educacion', 'asc');
             return $query->get();
         });
     }

@@ -26,6 +26,7 @@ app || (app = {});
         * Constructor Method
         */
         initialize : function(opts) {
+
             _.bindAll(this, 'beforeRender', 'render', 'afterRender', 'openModalImg', 'closeModalImg');
 
             this.economicsList = new app.PersonEconomicSectorList();
@@ -64,7 +65,7 @@ app || (app = {});
             this.listenTo( this.model, 'change:codigo_usuario' , this.render );
             this.listenTo( this.model, 'change:imagen_usuario', this.renderMainImage );
 
-            // this.listenTo( this.model, 'request', this.loadSpinner );
+            this.listenTo( this.model, 'request', this.loadSpinner );
             this.listenTo( this.mentorModel, 'sync', this.responseServer );
 
             // Events Listener custome
@@ -81,6 +82,7 @@ app || (app = {});
 
             this.$el.html( this.template(attributes) );
             // Initialize attributes
+            this.$wrapperDocuments = this.$('#wrap-documents');
 
             // overwrite model id attribute
             if( this.model.changed.codigo_usuario !== undefined ) {
@@ -149,7 +151,8 @@ app || (app = {});
                 collection: this.economicsList,
                 parameters: {
                     'economicsectors': this.economicsList,
-                    'codigo_persona': this.model.get('codigo_persona')
+                    'codigo_persona': this.model.get('codigo_persona'),
+                    'owner': true
                 }
             } );
             this.personEconomicSectorList.render();
@@ -162,15 +165,24 @@ app || (app = {});
 
             this.specialitiescontainer = this.$('#mentor-specialities-container');
 
+
+            if ( this.mentorEditSpecialities instanceof Backbone.View ){
+                this.mentorEditSpecialities.stopListening();
+                this.mentorEditSpecialities.undelegateEvents();
+
+            }
+
             this.mentorEditSpecialities = new app.MentorEditSpecialities( {
                 el: this.specialitiescontainer,
                 model: this.model,
                 collection: this.specialitiesList,
                 parameters: {
                     'interests': this.specialitiesList,
-                    'codigo_usuario': this.model.get('codigo_usuario')
+                    'codigo_usuario': this.model.get('codigo_usuario'),
+                    'owner': true
                 }
             } );
+
             this.mentorEditSpecialities.render();
 
             // Specialities
@@ -178,6 +190,17 @@ app || (app = {});
                 data: {codigo_usuario: this.model.get('codigo_usuario')},
                 reset: true
             });
+
+            // Instance of Documents of Advice
+            this.mentorAttachments = new app.MentorAttachments({
+                el: this.$wrapperDocuments,
+                model: this.model,
+                parameters: {
+                    //
+                }
+            });
+
+            this.mentorAttachments.render();
 
             this.ready();
 
@@ -225,7 +248,9 @@ app || (app = {});
                     return function () {
                         if(re.success != undefined) {
                             if( re.success ){
-                                // window.Misc.redirect(re.redirect);
+                                // Redirect to Content Questions Mentoring
+                                url = document.url + Route.route('mentoria.mentores.show', {'mentores': _this.model.get('nickname_usuario')});
+                                    return window.Misc.redirect(url);
                             }else{
                                 window.Misc.showAlertBox( conf );
                             }
@@ -243,6 +268,7 @@ app || (app = {});
             this.$('#mentor-profile-main-image').html( this.templateMainImg( this.model.toJSON()) );
             this.ready();
         },
+
 
         // ===============================================================
         //              start of image uploader crop
@@ -420,10 +446,37 @@ app || (app = {});
         },
 
         onStore: function (e) {
-
             e.preventDefault();
+
             var data = window.Misc.formToJson( e.target );
-            this.mentorModel.save( data, {patch: true, wait: true} );
+
+            var valid = this.validRequiredFields(data);
+
+            if(!valid.required){
+                 window.Misc.showAlertBox( valid.config );
+            }else{
+                this.mentorModel.save( data, {patch: true, wait: true} );
+            }
+
+        },
+
+        /**
+        * Valid required fields
+        */
+        validRequiredFields: function (data) {
+
+            var valid = { 'required': true };
+
+            if( data.linkedin_usuario.length == 0 &&  data.direccion_adjunto.length == 0 ){
+                
+                var valid = {
+                    'config': { 'text': 'Los campos linkedin u hoja de vida son requeridos por favor ingresar alguno de los dos.', 'type': 'alert' },
+                    'required': false
+                };
+
+               return valid;
+            }  
+            return valid;
         }
 
    });

@@ -31,6 +31,9 @@
 		<li>
 			<a href="http://redemprendedoresbavaria.net/aprende/cursos/emprendimiento/marca-personal" title="Marca personal">Marca personal</a>
 		</li>
+		<li>
+			<a href="http://redemprendedoresbavaria.net/aprende/cursos/finanzas/financiacion-de-empresas-de-alto-potencial" title="Financiación de empresas de alto potencial">Financiación de empresas de alto potencial</a>
+		</li>
 	</ul>
 
 @stop

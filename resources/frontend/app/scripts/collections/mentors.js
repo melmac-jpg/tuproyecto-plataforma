@@ -13,9 +13,9 @@ app || (app = {});
 
         mode: 'server',
         url: function (){
-           return window.Misc.urlFull( Route.route('mentoria.mentor.index') );
+           return window.Misc.urlFull( Route.route('mentoria.mentores.index') );
         },
-        model: app.MentorModel,
+        model: app.UserModel,
 
         state: {
             firstPage: 0,

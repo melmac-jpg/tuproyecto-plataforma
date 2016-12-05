@@ -10,7 +10,7 @@ use App\Http\Controllers\Controller;
 use TuProyecto;
 use DB, Log, Auth, Lang;
 
-use App\Discusion, App\DiscusionCurso, App\Estado, App\Curso, App\DiscusionInstitucion, App\RegistroSesion;
+use App\Discusion, App\DiscusionCurso, App\Estado, App\Curso, App\DiscusionInstitucion, App\RegistroSesion, App\Asesoria;
 
 class DiscusionController extends Controller
 {
@@ -30,15 +30,6 @@ class DiscusionController extends Controller
      */
     public function index(Request $request)
     {
-        if($request->ajax()) {
-            if($request->has('course')) {
-                $course = Curso::getCourseUrl($request->course);
-                if(!$course instanceof Curso) {
-                    abort(404);
-                }
-                return response()->json(Discusion::getCourseDiscussions($course->codigo_curso));
-            }
-        }
         abort(404);
     }
 
@@ -60,55 +51,7 @@ class DiscusionController extends Controller
      */
     public function store(Request $request)
     {
-        if ($request->ajax()) {
-            $data = $request->all();
-            $discussion = new Discusion;
-            if ($discussion->isValid($data)) {
-
-                // Decrypt src-params
-                list($codigo_curso) = TuProyecto::decryptSrcParams($request->input('codigo_curso'));
-                if(!$codigo_curso || !is_numeric($codigo_curso)) {
-                    App::abort(403);
-                }
-
-                DB::beginTransaction();
-                try {
-                    // Discusion
-                    $discussion->fill($data);
-                    $discussion->codigo_estado = Estado::getState('active');
-                    $discussion->codigo_usuario = Auth::user()->codigo_usuario;
-                    $discussion->save();
-
-                    // Discusion Curso
-                    $courseDiscussion = new DiscusionCurso();
-                    $courseDiscussion->codigo_discucion = $discussion->codigo_discucion;
-                    $courseDiscussion->codigo_curso = $codigo_curso;
-                    $courseDiscussion->codigo_estado = Estado::getState('active');
-                    $courseDiscussion->fecha_discusion = date('Y-m-d H:m:s');
-                    $courseDiscussion->save();
-
-                    $discussionInstitution = new DiscusionInstitucion();
-                    $discussionInstitution->codigo_discucion = $discussion->codigo_discucion;
-                    $discussionInstitution->codigo_institucion = RegistroSesion::getInstitution();
-                    $discussionInstitution->codigo_estado = Estado::getState('active');
-                    $discussionInstitution->save();
-
-                    // Prepare response
-                    $response = Discusion::buildDiscussion(Discusion::getDataDiscussion($discussion->codigo_discucion));
-                    $response->success = true;
-
-                    // Commit Transaction
-                    DB::commit();
-                    return response()->json($response);
-                }catch(\Exception $e){
-                    DB::rollback();
-                    Log::error($e->getMessage());
-                    return response()->json(['success' => false, 'errors' => Lang::get('app.exception')]);
-                }
-            }
-            return response()->json(['success' => false, 'errors' => $discussion->errors]);
-        }
-        abort(404);
+        // 
     }
 
     /**
@@ -117,9 +60,36 @@ class DiscusionController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function show($id)
+    public function show(Request $request, $id)
     {
-        //
+        // Decrypt url
+        list($url, $codigo_discusion) = explode('-', $id);
+        if(!$codigo_discusion || !is_numeric($codigo_discusion)) {
+            abort(403);
+        }
+
+        $discussion = Discusion::getDataDiscussion($codigo_discusion);
+
+        if(!$discussion instanceof Discusion) {
+            abort(404);
+        }
+
+        switch ($discussion->origin) {
+            case 'advice':
+                $advice = Asesoria::find($discussion->codigo_asesoria);
+                if(!in_array(Auth::user()->codigo_usuario, $advice->getAllowedUsers())) {
+                    abort(403);    
+                }
+            break;
+            default:
+                // 
+            break;
+        }
+
+        if ($request->ajax()) {
+            return response()->json(Discusion::buildDiscussion(Discusion::getDataDiscussion($discussion->codigo_discucion)));
+        }
+        return view('core/discussion/main');    
     }
 
     /**
@@ -153,7 +123,7 @@ class DiscusionController extends Controller
      */
     public function destroy(Request $request, $id)
     {
-        if ($request->ajax()) {
+       if ($request->ajax()) {
             // Decrypt src-params
             list($codigo_discusion) = TuProyecto::decryptSrcParams($id);
             if(!$codigo_discusion || !is_numeric($codigo_discusion)) {
@@ -169,10 +139,6 @@ class DiscusionController extends Controller
                 try {
                     // Set removed discussion
                     Discusion::where('codigo_discucion', '=', $discussion->codigo_discucion)
-                        ->update(['codigo_estado' => Estado::getState('removed')]);
-
-                    // Update Discussion institution
-                    DiscusionInstitucion::where('codigo_discucion', $discussion->codigo_discucion)->where('codigo_institucion', RegistroSesion::getInstitution())
                         ->update(['codigo_estado' => Estado::getState('removed')]);
 
                     DB::commit();

@@ -337,37 +337,6 @@ class Mentoria extends Model {
 	    $job->delete();
   	}
 
-    public static function getProjects($user)
-    {
-    	$projects = [];
-       	$query = Proyecto::query();
-        $query->select('proyecto.codigo_proyecto as key', DB::raw("(COALESCE(proyecto.nombre_proyecto, '') || ' - ' || COALESCE(clase_emprendimiento.nombre_clase_emprendimiento, '')) as value"));
-		$query->join('core.clase_emprendimiento', 'proyecto.codigo_clase_emprendimiento', '=', 'clase_emprendimiento.codigo_clase_emprendimiento');
-        $query->leftjoin('aprende.mentor_emprendimiento', function($join) use ($user) {
-				$join->on('mentor_emprendimiento.codigo_proyecto', '=', 'proyecto.codigo_proyecto')
-        			 ->where('mentor_emprendimiento.codigo_usuario', '=', $user);
-	        });
-        $query->join('core.proyecto_institucion', function($join) {
-       		$join->on('proyecto.codigo_proyecto', '=', 'proyecto_institucion.codigo_proyecto')
-				->where('proyecto_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
-				->where('proyecto_institucion.codigo_estado', '=', Estado::getState('active'));
-      	});
-        $query->where('proyecto.codigo_usuario', Auth::user()->codigo_usuario);
-        $query->whereNull('mentor_emprendimiento.codigo_usuario');
-       	$query->orderby('nombre_proyecto','asc');
- 		$data = $query->get();
-
-	 	if(count($data) > 0) {
-			foreach ($data as $project) {
-				$object = new \stdClass();
-				$object->key = TuProyecto::encryptSrcParams([$project->key]);
-				$object->value = $project->value;
-				$projects[] = $object;
-			}
-		}
-   		return $projects;
-    }
-
     /**
 	 * Defining Relations
 	*/

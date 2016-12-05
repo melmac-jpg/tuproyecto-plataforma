@@ -3,6 +3,7 @@
 %survey-main {
 
 	#content-form-survey, #content-review-survey {
+		opacity: .99;
 
 		// styles for detail questions
 		.content-detail-survey, .content-review-survey {
@@ -18,7 +19,7 @@
 			}
 
 			.description-survey {
-				background-color: $color-main-wrap-alt;
+				background-color: $gray-lighter;
 				padding: rem-calc(25);
 				line-height: 1.7;
 			}
@@ -28,7 +29,7 @@
 		#content-asked-questions {
 
 			.grouping-survey-questions {
-				background-color: $color-main-wrap-alt;
+				background-color: $gray-lighter;
 				padding: 0;
 
 				.title-panel {
@@ -84,7 +85,7 @@
 			}
 
 			.item-question-survey {
-				background-color: $color-main-wrap-alt;
+				background-color: $gray-lighter;
 				padding: rem-calc(20 25 20 40);
 
 				&:hover {
@@ -169,10 +170,23 @@
 							top: rem-calc(5);
 							bottom: rem-calc(5);
 						}
+						color: $charcoal; //inherit;
+					}
+
+					th {
+						color: $gray-base;
 					}
 
 					td {
 						text-align: center;
+					}
+				}
+
+				input:disabled, input[readonly], textarea:disabled, textarea[readonly] {
+					color: $black;
+					border-bottom-color: rgba($black, .6);
+					font: {
+						weight: $font-weight-normal;
 					}
 				}
 			}

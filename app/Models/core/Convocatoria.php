@@ -29,6 +29,53 @@ class Convocatoria extends Model {
 		endswitch;
 	}
 
+	public static function getProgramList()
+    {
+        $cache = sprintf('_%s_%s', 'program_list', RegistroSesion::getInstitution());
+        if (Cache::has($cache)) {
+            return Cache::get($cache);
+        }
+
+        return Cache::rememberForever($cache, function() {
+            $query = Convocatoria::query();
+            $query->select('convocatoria.codigo_convocatoria as key', 'nombre_convocatoria as value');
+            $query->join('core.convocatoria_institucion', function($join) {
+                $join->on('convocatoria.codigo_convocatoria', '=', 'convocatoria_institucion.codigo_convocatoria')
+                    ->where('convocatoria_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
+                    ->where('convocatoria_institucion.codigo_estado', '=', Estado::getState('active'));
+            });
+
+			$query->where('convocatoria.codigo_estado', '=', Estado::getState('active'));
+			$query->where('convocatoria.tipo_convocatoria', '=', Convocatoria::getCallType('internal'));
+            $query->orderby('nombre_convocatoria','asc');
+            return $query->get();
+        });
+    }
+
+    public static function getProgramListEvaluation()
+    {
+        $cache = sprintf('_%s_%s', 'program_list_evaluation', RegistroSesion::getInstitution());
+        if (Cache::has($cache)) {
+            return Cache::get($cache);
+        }
+
+        return Cache::rememberForever($cache, function() {
+            $query = Convocatoria::query();
+            $query->select('convocatoria.codigo_convocatoria as key', 'nombre_convocatoria as value');
+            $query->join('core.convocatoria_institucion', function($join) {
+                $join->on('convocatoria.codigo_convocatoria', '=', 'convocatoria_institucion.codigo_convocatoria')
+                    ->where('convocatoria_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
+                    ->where('convocatoria_institucion.codigo_estado', '=', Estado::getState('active'));
+            });
+
+			$query->where('evaluacion_convocatoria', '=', true);
+			$query->where('convocatoria.codigo_estado', '=', Estado::getState('active'));
+			$query->where('convocatoria.tipo_convocatoria', '=', Convocatoria::getCallType('internal'));
+            $query->orderby('nombre_convocatoria','asc');
+            return $query->get();
+        });
+    }
+
 	public static function getOpenCalls()
 	{
 		$query = Convocatoria::query();
@@ -66,14 +113,14 @@ class Convocatoria extends Model {
 	{
 		$calls = array();
 		$query = Convocatoria::query();
-		$query->select('convocatoria.*', DB::raw('(CASE WHEN convocatoria.codigo_institucion != convocatoria_institucion.codigo_institucion THEN '.Convocatoria::getCallType('external').' ELSE convocatoria.tipo_convocatoria END) as tipo_convocatoria'));
+		$query->select('convocatoria.*', DB::raw('(CASE WHEN convocatoria.codigo_institucion != convocatoria_institucion.codigo_institucion THEN '.Convocatoria::getCallType('external').' ELSE convocatoria.tipo_convocatoria END) as tipo_convocatoria'), 'agrupacion_registro_multiple');
 		$query->join('core.convocatoria_institucion','convocatoria.codigo_convocatoria', '=', 'convocatoria_institucion.codigo_convocatoria');
 		$query->leftJoin('core.agrupacion_convocatoria','convocatoria.codigo_agrupacion_convocatoria', '=', 'agrupacion_convocatoria.codigo_agrupacion_convocatoria');
 		$query->leftJoin('core.encuesta','convocatoria.codigo_encuesta', '=', 'encuesta.codigo_encuesta');
-
 		$query->where('convocatoria_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
-		$query->where('convocatoria.codigo_estado', '=', Estado::getState('active'));
 		$query->where('convocatoria_institucion.codigo_estado', '=', Estado::getState('active'));
+		$query->where('convocatoria.codigo_privacidad_contenido', '!=', PrivacidadContenido::getPrivacy('hidden'));
+		$query->where('convocatoria.codigo_estado', '=', Estado::getState('active'));
 		// $query->whereRaw('convocatoria.fecha_cierre_convocatoria >= now()');
 
 		switch (Input::get('type')) {
@@ -121,6 +168,7 @@ class Convocatoria extends Model {
 		$object->descripcion_convocatoria = $call->descripcion_convocatoria;
 		$object->politicas_convocatoria = $call->politicas_convocatoria;
 		$object->terminos_convocatoria = $call->terminos_convocatoria;
+		$object->contenido_aceptacion_terminos = $call->contenido_aceptacion_terminos;
 		$object->codigo_orientacion_convocatoria = $call->codigo_orientacion_convocatoria;
 		$object->codigo_estado = $call->codigo_estado;
 		$object->url_convocatoria = $call->url_convocatoria;
@@ -128,6 +176,7 @@ class Convocatoria extends Model {
 		$object->contador_inscritos = $call->contador_inscritos;
 		$object->resumen_convocatoria = $call->resumen_convocatoria;
 		$object->fecha_cierre_convocatoria = $call->fecha_cierre_convocatoria;
+		$object->permanente_convocatoria = $call->permanente_convocatoria;
 		$object->tipo_convocatoria = $call->tipo_convocatoria;
 		$object->url_externa_convocatoria = $call->url_externa_convocatoria;
 		$object->agrupacion_registro_multiple = $call->agrupacion_registro_multiple;
@@ -152,13 +201,14 @@ class Convocatoria extends Model {
 			$object->opened = false;
 
 			// Phases
-			$data = $call->fases()->where('fase.codigo_estado', Estado::getState('active'))->orderBy('fecha_fin_fase','asc')->get();
+			$data = $call->fases()->where('fase.codigo_estado', Estado::getState('active'))->where('fase.codigo_privacidad_contenido', PrivacidadContenido::getPrivacy('public'))->orderBy('fecha_fin_fase','asc')->get();
 			$phases = [];
 			if(count($data) > 0) {
 				foreach ($data as $phase) {
 					$item = new  \stdClass();
 					$item->nombre_fase = $phase->nombre_fase;
 					$item->descripcion_fase = $phase->descripcion_fase;
+					$item->resumen_fase = $phase->resumen_fase;
 					$item->fecha_inicio_fase = $phase->fecha_inicio_fase;
 					$item->fecha_fin_fase = $phase->fecha_fin_fase;
 					$phases[] = $item;
@@ -179,20 +229,41 @@ class Convocatoria extends Model {
 			$object->registered = false;
 
 			if(Auth::check()) {
-				if($call->agrupacion_registro_multiple == false) {
-			        $query = RegistroFaseUsuario::query();
-					$query->join('core.fase', 'registro_fase_usuario.codigo_fase', '=', 'fase.codigo_fase');
-					$query->join('core.convocatoria','fase.codigo_convocatoria', '=', 'convocatoria.codigo_convocatoria');
-					$query->join('seguridad.usuario','registro_fase_usuario.codigo_usuario', '=', 'usuario.codigo_usuario');
-					$query->join('core.entidad','usuario.codigo_usuario', '=', 'entidad.codigo_usuario');
-				  	$query->where('registro_fase_usuario.codigo_estado', Estado::getState('active'));
-        			$query->where('convocatoria.codigo_agrupacion_convocatoria', $call->codigo_agrupacion_convocatoria);
-		            $query->where('entidad.seg_codigo_usuario', Auth::user()->codigo_usuario);
-			        $registered = $query->first();
+				switch ($call->codigo_orientacion_convocatoria) {
+					case OrientacionConvocatoria::getOrientation('entity'):
+						// Valid register group
+						if(is_numeric($call->codigo_agrupacion_convocatoria) && $object->agrupacion_registro_multiple == false) {
+							$query = RegistroFaseUsuario::query();
+							$query->join('core.fase', 'registro_fase_usuario.codigo_fase', '=', 'fase.codigo_fase');
+							$query->join('core.convocatoria','fase.codigo_convocatoria', '=', 'convocatoria.codigo_convocatoria');
+							$query->join('seguridad.usuario','registro_fase_usuario.codigo_usuario', '=', 'usuario.codigo_usuario');
+							$query->join('core.entidad','usuario.codigo_usuario', '=', 'entidad.codigo_usuario');
+						  	$query->where('registro_fase_usuario.codigo_estado', Estado::getState('active'));
+		        			$query->where('convocatoria.codigo_agrupacion_convocatoria', $call->codigo_agrupacion_convocatoria);
+				            $query->where('entidad.seg_codigo_usuario', Auth::user()->codigo_usuario);
+					        $registered = $query->first();
 
-			        if($registered instanceof RegistroFaseUsuario) {
-						$object->registered = true;
-			        }
+					        if($registered instanceof RegistroFaseUsuario) {
+								$object->registered = true;
+					        }
+						}
+					break;
+
+					case OrientacionConvocatoria::getOrientation('user'):
+						// Valid register user
+						$query = RegistroFaseUsuario::query();
+						$query->join('core.fase', 'registro_fase_usuario.codigo_fase', '=', 'fase.codigo_fase');
+						$query->join('core.convocatoria','fase.codigo_convocatoria', '=', 'convocatoria.codigo_convocatoria');
+						$query->join('seguridad.usuario','registro_fase_usuario.codigo_usuario', '=', 'usuario.codigo_usuario');
+					  	$query->where('registro_fase_usuario.codigo_estado', Estado::getState('active'));
+			            $query->where('usuario.codigo_usuario', Auth::user()->codigo_usuario);
+			            $query->where('convocatoria.codigo_convocatoria', $call->codigo_convocatoria);
+				        $registered = $query->first();
+
+				        if($registered instanceof RegistroFaseUsuario) {
+							$object->registered = true;
+				        }
+					break;
 				}
 			}
 
@@ -205,10 +276,7 @@ class Convocatoria extends Model {
 	public function apply(Usuario $user)
 	{
 		// Phase register
-		$fase = Fase::where('codigo_convocatoria', $this->codigo_convocatoria)
-			->where('codigo_estado', Estado::getState('active'))->where('fase_registro', true)
-			->whereRaw('CURRENT_DATE between fecha_inicio_fase and fecha_fin_fase')
-			->first();
+		$fase = $this->fase_registro();
 		if(!$fase instanceof Fase) {
 			throw new \Exception(sprintf('%s:%s', 'Convocatoria apply', "find fase $this->codigo_convocatoria"));
 		}
@@ -219,6 +287,7 @@ class Convocatoria extends Model {
   			$registro_fase = new RegistroFaseUsuario;
             $registro_fase->codigo_fase = $fase->codigo_fase;
             $registro_fase->codigo_usuario = $user->codigo_usuario;
+            $registro_fase->visualizacion_usuario = $this->visualizacion_usuario;
   			$registro_fase->fecha_registro_fase_usuario = date('Y-m-d');
             $registro_fase->hora_registro_fase_usuario = date('H:i:s');
   			$registro_fase->codigo_estado = Estado::getState('active');
@@ -235,9 +304,11 @@ class Convocatoria extends Model {
 
 	public function fase_registro()
 	{
-		return $this->fases()->where('fase.codigo_estado', Estado::getState('active'))
-			->whereRaw('CURRENT_DATE between fase.fecha_inicio_fase and fase.fecha_fin_fase')
-			->where('fase.fase_registro', true)->first();
+		$query = $this->fases()->where('fase.codigo_estado', Estado::getState('active'))->where('fase.fase_registro', true);
+		if(!$this->permanente_convocatoria) {
+			$query->whereRaw('CURRENT_DATE between fase.fecha_inicio_fase and fase.fecha_fin_fase');
+		}
+		return $query->first();
 	}
 
 	/**

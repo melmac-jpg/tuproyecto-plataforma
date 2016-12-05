@@ -1,10 +1,10 @@
-<div id="modal-base-tp" class="reveal-modal-main tiny clearfix" data-reveal>
+<div id="modal-base-tp" class="reveal-modal-main xsmall clearfix" data-reveal>
 	{{-- Title modal --}}
 	<div class="title-modal-top">
 		<h4 class="inner-title-modal text-center">Personas a quienes les gusta esto</h4>
 	</div>
 	{{-- Content modal --}}
-	<div class="content-modal">
+	<div class="content-modal scroll-general-v">
 		{{-- Render Template js --}}
 	</div>
 	{{-- Footer modal --}}
@@ -12,13 +12,13 @@
 	<a class="close content-close close-reveal-modal">&#215;</a>
 </div>
 
-<div id="modal-base-material" class="reveal-modal-main tiny clearfix" data-reveal>
+<div id="modal-base-material" class="reveal-modal-main xsmall clearfix" data-reveal>
 	{{-- Title modal --}}
 	<div class="title-modal-top">
 		<h4 class="inner-title-modal text-center">Personas a las que les gusta esto</h4>
 	</div>
 	{{-- Content modal --}}
-	<div class="content-modal">
+	<div class="content-modal scroll-general-v">
 		{{-- Render Template js --}}
 	</div>
 	{{-- Footer modal --}}
@@ -112,7 +112,7 @@
 			<div class="footer-modal">
 				<div class="row">
 					<div class="small-12 tablet-4 medium-3 tablet-centered columns">
-						{!! Form::submit('Crear', ['class' => 'button medium sky-blue expand btn-shadow radius']) !!}
+						{!! Form::submit(transtp('entities.submit'), ['class' => 'button medium sky-blue expand btn-shadow radius']) !!}
 					</div>
 				</div>
 			</div>
@@ -159,3 +159,111 @@
 		</label>
 	</div>
 </script>
+
+{{-- Modal base change avatar --}}
+<div id="modal-chage-avatar" class="reveal-modal-main xmedium clearfix" data-reveal>
+	{{-- Title modal --}}
+	{!! Form::open(array('url' => null, 'method' => 'POST', 'id' => 'form-avatar-crop'))  !!}
+		<div class="title-modal-top">
+			<h3 class="inner-title-modal text-center">Editar foto de perfil</h3>
+		</div>
+		{{-- Content modal --}}
+		<div class="content-modal">
+			<div class="row">
+				<div class="tablet-6 columns">
+					<label class="label-terms">Ajustar foto</label>
+					<div id="uploader-image-avatar" class="uploader-avatar"></div>
+				</div>
+				<div class="tablet-6 columns">
+					<label class="label-terms">Vista previa</label>
+				</div>
+			</div>
+			<div class="row">
+				<div class="tablet-6 columns">
+					<div id="image-crop-avatar" class="crop-avatar-img">
+						<img id="image-user-tocrop" src="" class="img-avatar-to-crop" />
+					</div>
+
+					<input type="hidden" id="crop_type" name="crop_type" />
+					<input type="hidden" id="file_name" name="file_name" />
+					<input type="hidden" id="file_type" name="file_type" />
+					<input type="hidden" class="crop-x" name="x" />
+					<input type="hidden" class="crop-y" name="y" />
+					<input type="hidden" class="crop-w" name="w" />
+					<input type="hidden" class="crop-h" name="h" />
+				</div>
+				<div class="tablet-6 columns">
+					<div id="preview-user-avatar" class="crop-preview-avatar">
+						<img id="avatar-preview-tocrop" src="" />
+					</div>
+				</div>
+			</div>
+		</div>
+		{{-- Footer modal --}}
+		<div class="footer-modal">
+			<div class="row">
+				<div class="tablet-3 tablet-offset-6 columns end">
+					<a href="#" class="close-reveal-modal button small expand white btn-shadow radius">Cancelar</a>
+				</div>
+				<div class="tablet-3 columns">
+					<button type="submit" class="button small sky-blue expand btn-shadow radius">Guardar</button>
+				</div>
+			</div>
+		</div>
+	{!! Form::close() !!}
+	<a class="close content-close close-reveal-modal">&#215;</a>
+</div>
+
+<div id="modal-image-project" class="reveal-modal-main xmedium clearfix" data-reveal>
+	{{-- Title modal --}}
+	{!! Form::open(array('url' => null, 'method' => 'POST', 'id' => 'form-project-upload-crop'))  !!}
+		<div class="title-modal-top">
+			<h3 class="inner-title-modal text-center">Editar imagen</h3>
+		</div>
+		{{-- Content modal --}}
+		<div class="content-modal">
+			<div class="row">
+				<div class="tablet-6 columns">
+					<label class="label-terms">Ajustar la imagen</label>
+					<div id="uploader-image-project" class="uploader-img-project uploader-image"></div>
+				</div>
+				<div class="tablet-6 columns">
+					<label class="label-terms">Vista previa</label>
+					<span class="text-xmd light-text">Tamaño real de la imagen (770px X 460px)</span>
+				</div>
+			</div>
+			<div class="row">
+				<div class="tablet-6 columns">
+					<div id="image-crop-project" class="crop-project-img">
+						<img id="img-project-tocrop" src="" class="image-to-crop" />
+					</div>
+
+					<input type="hidden" id="crop_type" name="crop_type" />
+					<input type="hidden" id="file_name" name="file_name" />
+					<input type="hidden" id="file_type" name="file_type" />
+					<input type="hidden" class="crop-x" name="x" />
+					<input type="hidden" class="crop-y" name="y" />
+					<input type="hidden" class="crop-w" name="w" />
+					<input type="hidden" class="crop-h" name="h" />
+				</div>
+				<div class="tablet-6 columns">
+					<div id="preview-project-avatar" class="crop-preview-project crop-preview-img">
+						<img id="project-preview-tocrop" src="" />
+					</div>
+				</div>
+			</div>
+		</div>
+		{{-- Footer modal --}}
+		<div class="footer-modal">
+			<div class="row">
+				<div class="tablet-3 tablet-offset-6 columns end">
+					<a href="#" class="close-reveal-modal button small expand white btn-shadow radius">Cancelar</a>
+				</div>
+				<div class="tablet-3 columns">
+					<button type="submit" class="button small sky-blue expand btn-shadow radius">Guardar</button>
+				</div>
+			</div>
+		</div>
+	{!! Form::close() !!}
+	<a class="close content-close close-reveal-modal">&#215;</a>
+</div>

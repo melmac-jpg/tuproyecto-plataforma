@@ -39,6 +39,15 @@
 .inst-bgcolor-secondary {
 	@extend %inst-bgcolor-secondary;
 }
+.inst-endbgcolor-secondary {
+	@extend %inst-endbgcolor-secondary;
+}
+.inst-dgradient-secondary {
+	@extend %inst-dgradient-secondary;
+}
+.inst-vgradient-secondary {
+	@extend %inst-vgradient-secondary;
+}
 
 
 // b. colors text custom

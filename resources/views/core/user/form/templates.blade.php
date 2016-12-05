@@ -222,11 +222,12 @@
 <script type="text/template" id="edit-user-experience-form-tpl">
 
 	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-user-experience') ) !!}
-		<div class="row col-equal-height">
-			<div class="mobile-9 small-9 tablet-10 columns">
-				<textarea name="experiencia_usuario" rows="3" class="edit-field-text" required><%- experiencia_usuario %></textarea>
+		<div class="row col-equal-height valign-bottom">
+			<div class="mobile-9 small-9 tablet-10 columns input-field">
+				<textarea name="experiencia_usuario" id="experiencia_usuario" rows="3" placeholder="Ingresa tu experiencia" class="materialize-textarea edit-field-text wysiwyg-single-without-link" required data-abide-validator="maxWords" data-maxlen="200"><%= experiencia_usuario %></textarea>
 			</div>
 			<div class="mobile-3 small-3 tablet-2 columns vbottom">
+				<button class="button tiny expand white btn-shadow radius close-editing">Cancelar</button>
 				{!! Form::submit('Guardar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) !!}
 			</div>
 		</div>

@@ -17,6 +17,8 @@
 // 10. Modals
 // 11. Slicks
 // 12. Preloaders
+// 13. File uploaders
+// 14. Tags
 
 //
 // Variables
@@ -45,9 +47,25 @@ a {
 	}
 }
 
-// ===============
-// Global styles
-// ===============
+span {
+	a {
+		color: #{$secondary-color};
+		&:hover {
+			color: #{$secondary-color};
+		}
+	}
+}
+
+// styles pagination
+ul.pagination {
+
+	li {
+		&.active {
+			background-color: #{$secondary-color};
+		}
+	}
+}
+
 // Styles for social shared
 // ------------------------
 ul.post-social-shared {
@@ -105,6 +123,20 @@ ul.social-box-icons {
 	}
 }
 
+// Styles for starts rating
+// ------------------------
+.stars-rating:not(old) {
+
+	> label:hover,
+	> label:hover ~ label,
+	&:not(:hover) > :checked ~ label {
+
+		i[class*=star] {
+			color: #{$secondary-color};
+		}
+	}
+}
+
 // 01. Icons
 // ---------
 .#{$mdi-css-prefix},
@@ -115,8 +147,19 @@ ul.social-box-icons {
 	}
 }
 
+.icon-circle {
+	&.sky-blue {
+		background-color: #{$secondary-bg-color};
+	}
+
+	&.white {
+		color: #{$secondary-color};
+	}
+}
+
 // 02. Buttons
 // -----------
+$button-function-factor: 15%;
 button, .button {
 	&.sky-blue {
 		background-color: #{$secondary-bg-color};
@@ -124,6 +167,22 @@ button, .button {
 
 		&:hover, &:focus {
 			background-color: scale-color($secondary-bg-color, $lightness: $color-function-factor);
+		}
+	}
+
+	&.white-skyblue, &.secondary-skyblue {
+		color: #{$secondary-color};
+	}
+
+	&.inst-secondary-outline {
+		$bg-hover-lightness: if(lightness($secondary-bg-color) > 65%, -1 * $button-function-factor, $button-function-factor);
+
+		border-color: #{$secondary-color};
+		color: #{$secondary-color};
+
+		&:hover, &:focus {
+			background-color: #{$secondary-bg-color};
+			border-color: #{$secondary-color};
 		}
 	}
 }
@@ -181,6 +240,10 @@ button, .button {
 // header panel
 .content-header-panel {
 	background-color: #{$secondary-bg-color};
+
+	&.with-gradient {
+		@include gradient-vertical($secondary-bg-color, lighten($secondary-bg-color, $gradient-function-factor));
+	}
 }
 
 // 05. List items
@@ -205,6 +268,7 @@ button, .button {
 						// color: $sky-blue;
 						color: $white;
 						background-color: #{$secondary-bg-color} !important;
+						border-color: #{$secondary-color} !important;
 					}
 				}
 			}
@@ -518,7 +582,7 @@ textarea.materialize-textarea {
 	}
 }
 
-.friendship-dropdown {
+.friendship-dropdown, .opts-action-dropdown {
 	> li {
 
 		&:hover, &.active {
@@ -544,7 +608,7 @@ textarea.materialize-textarea {
 
 // 09. Sub navegation
 // ------------------
-.views-sub-nav, .anchors-sub-nav {
+.views-sub-nav, .anchors-sub-nav, .views-filter-nav {
 
 	> li, > dd {
 		button, .button {
@@ -554,6 +618,10 @@ textarea.materialize-textarea {
 		&.active {
 			> a {
 				color: #{$secondary-color};
+
+				&:hover, &:focus {
+					color: #{$secondary-color};
+				}
 			}
 		}
 	}
@@ -573,6 +641,14 @@ textarea.materialize-textarea {
 					color: #{$secondary-color};
 				}
 			}
+		}
+	}
+}
+
+.table-of-contents {
+	a {
+		&.active {
+			border-left-color: #{$secondary-color};
 		}
 	}
 }
@@ -619,6 +695,44 @@ textarea.materialize-textarea {
 		.loader {
 			border-color: #{$secondary-color};
 			border-left-color: transparent;
+		}
+	}
+}
+
+// 13. File uploaders
+// ------------------
+// Style for uploader files
+.qq-uploader-attachments {
+	// Styles for progess bar
+	.qq-total-progress-bar-container {
+		border-color: #{$secondary-color};
+	}
+	.qq-total-progress-bar {
+		background: #{$secondary-bg-color};
+	}
+}
+
+// 14. Tags
+// --------
+div.tagsinput {
+	&:focus, &.is-focused {
+		border-bottom: 1px solid #{$secondary-color};
+    box-shadow: 0 1px 0 0 #{$secondary-color};
+	}
+}
+
+// tags list styles
+// ----------------
+ul.tags-icon-list {
+	&:not(.without-make) {
+
+		.tag-item {
+
+			&:hover, &.active {
+				// background-color: $sky-blue;
+				// color: $white;
+				color: #{$secondary-color};
+			}
 		}
 	}
 }

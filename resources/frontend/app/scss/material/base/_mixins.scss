@@ -6,9 +6,17 @@
 */
 
 //
+// Table of content
+//
+// 01. grid mixins
+// 02. colors mixins
+
+//
 // Variables
 //
 
+// 01. grid mixins
+// ---------------
 $breakpoint-sizes:
 	mobile,
 	small,
@@ -97,18 +105,6 @@ $breakpoint-queries:
 	}
 }
 
-// Set color and background color on a element
-@mixin set-color-and-bgcolor($color: false, $bgcolor: false) {
-	@if $bgcolor {
-		background-color: #{$bgcolor};
-	}
-	@if $color {
-		color: #{$color};
-		*{
-			color: #{$color};
-		}
-	}
-}
 
 // reassign classes grid to the resolutions
 @mixin grid-greater-than-other ($sizeUp) {
@@ -129,3 +125,52 @@ $breakpoint-queries:
 		}
 	}
 }
+
+// 02. colors mixins
+// -----------------
+
+// Set color and background color on a element
+@mixin set-color-and-bgcolor($color: false, $bgcolor: false) {
+	@if $bgcolor {
+		background-color: #{$bgcolor};
+	}
+	@if $color {
+		color: #{$color};
+		*{
+			color: #{$color};
+		}
+	}
+}
+
+@mixin gradient-diagonal($startColor: #3C3C3C, $endColor: #999999, $image: false) {
+	background-color: $startColor;
+
+	@if $image {
+		background-image: url($image);
+	}
+  // background-image: -webkit-gradient(-45deg, left top, left bottom, from($startColor), to($endColor)) if($image, unquote(", url(#{$image})"), '');
+  background-image: if($image, unquote("url(#{$image}), "), null) -webkit-linear-gradient(-45deg, $startColor, $endColor);
+  background-image: if($image, unquote("url(#{$image}), "), null)    -moz-linear-gradient(-45deg, $startColor, $endColor);
+  background-image: if($image, unquote("url(#{$image}), "), null)     -ms-linear-gradient(-45deg, $startColor, $endColor);
+  background-image: if($image, unquote("url(#{$image}), "), null)      -o-linear-gradient(-45deg, $startColor, $endColor);
+  background-image: if($image, unquote("url(#{$image}), "), null)         linear-gradient(135deg, $startColor, $endColor);
+  filter:            progid:DXImageTransform.Microsoft.gradient(startColorStr='#{$startColor}', endColorStr='#{$endColor}', GradientType=1);
+
+}
+
+@mixin gradient-vertical( $startColor: #3C3C3C, $endColor: #999999, $image: false ) {
+	background-color: $startColor;
+
+	@if $image {
+		background-image: url($image);
+	}
+
+	background-image: if($image, unquote("url(#{$image}), "), null) -webkit-linear-gradient(top, $startColor 0%, $endColor 99%);
+  background-image: if($image, unquote("url(#{$image}), "), null)    -moz-linear-gradient(top, $startColor 0%, $endColor 99%);
+  background-image: if($image, unquote("url(#{$image}), "), null)     -ms-linear-gradient(top, $startColor 0%, $endColor 99%);
+  background-image: if($image, unquote("url(#{$image}), "), null)      -o-linear-gradient(top, $startColor 0%, $endColor 99%);
+  background-image: if($image, unquote("url(#{$image}), "), null)         linear-gradient(top bottom, $startColor 0%, $endColor 99%);
+  filter:            progid:DXImageTransform.Microsoft.gradient(startColorStr='#{$startColor}', endColorStr='#{$endColor}', GradientType=0);
+
+}
+

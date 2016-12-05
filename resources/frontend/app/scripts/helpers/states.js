@@ -61,7 +61,8 @@
 		        'youtube': 2,
 		        'flash': 3,
 		        'vimeo': 4,
-		        'html': 5
+		        'html': 5,
+		        'curriculum': 10
 		    },
 
 		    typePart: {
@@ -128,7 +129,7 @@
 		    typeQuestionField: {
 		        'singleText': 1,
 		        'longText': 2,
-		        'integer_format': 3,
+		        'number_format': 3,
 		        'full_year': 4,
 		        'cities': 5,
 		        'pass_confirm': 6,
@@ -147,7 +148,12 @@
 		        'currency': 19,
 		        'single_check': 20,
 		        'multiple_check': 21,
-		        'phone': 22
+		        'phone': 22,
+		        'percentage': 23,
+		        'integer': 24,
+		        'identification': 25,
+		        'before_date': 26,
+		        'negative_currency': 27
 		    },
 
 		    getInstitution: {
@@ -167,6 +173,27 @@
 		    currencyMasks : {
 		    	'cop': 'currency-mask-cop',
 		    	'usd': 'currency-mask-usd'
+		    },
+
+		    ncurrencyMasks : {
+		    	'cop': 'ncurrency-mask-cop',
+		    	'usd': 'ncurrency-mask-usd'
+		    },
+
+		    typeItemMentoring: {
+		        'mentor': 1,
+		        'entrepreneurship': 2
+		    },
+
+		    typeItemEvaluation: {
+		        'select': 1,
+		        'boolean': 2,
+		        'stars': 3
+		    },
+
+		    typePrivacy: {
+		        'private': 1,
+		        'public': 2
 		    }
 		};
 

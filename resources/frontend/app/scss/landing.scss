@@ -2,9 +2,8 @@
 @charset "UTF-8";
 
 //Import Compass library
-@import "compass/support";
-@import "compass/css3";
-@import "compass/utilities";
+	@import "compass/support";
+	@import "compass/utilities";
 
 //Includes the normalize file for elements' base style
 @import "normalize";
@@ -95,6 +94,9 @@
 	@import "foundation/components/offcanvas";
 	@import "foundation/components/visibility";
 
+//Import Compass library
+	@import "compass/css3";
+
 /*!
 *  Font Awesome 4.3.0 by @davegandy - http://fontawesome.io - @fontawesome
 *  License - http://fontawesome.io/license (Font: SIL OFL 1.1, CSS: MIT License)
@@ -135,7 +137,7 @@
 /* App Components */
 // bases
 // -----------------------------
-	@import "site/mixins";
+	@import "material/base/mixins";
 	@import "site/base";
 	@import "material/base/colors";
 	@import "material/base/fonts";

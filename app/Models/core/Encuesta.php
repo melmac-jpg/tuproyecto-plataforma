@@ -11,7 +11,7 @@ use TuProyecto;
 
 use Auth, URL, Input, Queue;
 
-use Custom\Terpel, Custom\Rnai, Custom\Innpulsa, Custom\RedBavaria;
+use Custom\Terpel, Custom\Innpulsa, Custom\RedBavaria;
 
 class Encuesta extends Model {
 	/**
@@ -196,13 +196,18 @@ class Encuesta extends Model {
 						$options = [];
 						if(in_array($question->tipo_pregunta_encuesta, [PreguntaEncuesta::getType('single'), PreguntaEncuesta::getType('multiple'), PreguntaEncuesta::getType('matriz')])) {
 							// Choices closed questions
-							$arChoices = $question->choices()->where('codigo_estado', Estado::getState('active'))->where('eje_opcion', OpcionPreguntaEncuesta::getAxis('y'))->orderBy('codigo_opcion_encuesta', 'asc')->get();
+							$arChoices = $question->choices()->where('codigo_estado', Estado::getState('active'))->where('eje_opcion', OpcionPreguntaEncuesta::getAxis('y'))->orderBy('orden_opcion_encuesta', 'asc')->orderBy('codigo_opcion_encuesta', 'asc')->get();
 							if($arChoices->count() > 0) {
 								foreach ($arChoices as $choice) {
 									$choiceItem = new \stdClass();
 									$choiceItem->codigo_opcion_encuesta = $choice->codigo_opcion_encuesta;
 									$choiceItem->texto_opcion_encuesta = $choice->texto_opcion_encuesta;
-
+									$choiceItem->calculado_opcion_encuesta = $choice->calculado_opcion_encuesta;
+									$choiceItem->referencia_opcion_encuesta = $choice->referencia_opcion_encuesta;
+									$choiceItem->tipo_campo_opcion = $choice->tipo_campo_opcion;
+									if($choice->calculado_opcion_encuesta == true){
+										$choiceItem->formula_opcion_encuesta = $choice->formula_opcion_encuesta;
+									}
 									$options[] = $choiceItem;
 								}
 							}
@@ -213,13 +218,18 @@ class Encuesta extends Model {
 						$campos_opciones = [];
 						if(in_array($question->tipo_pregunta_encuesta, [PreguntaEncuesta::getType('matriz')])) {
 							// Choices closed questions
-							$arChoices = $question->choices()->where('codigo_estado', Estado::getState('active'))->where('eje_opcion', OpcionPreguntaEncuesta::getAxis('x'))->orderBy('codigo_opcion_encuesta', 'asc')->get();
+							$arChoices = $question->choices()->where('codigo_estado', Estado::getState('active'))->where('eje_opcion', OpcionPreguntaEncuesta::getAxis('x'))->orderBy('orden_opcion_encuesta', 'asc')->orderBy('codigo_opcion_encuesta', 'asc')->get();
 							if($arChoices->count() > 0) {
 								foreach ($arChoices as $choice) {
 									$choiceItem = new \stdClass();
 									$choiceItem->codigo_opcion_encuesta = $choice->codigo_opcion_encuesta;
 									$choiceItem->texto_opcion_encuesta = $choice->texto_opcion_encuesta;
-
+									$choiceItem->calculado_opcion_encuesta = $choice->calculado_opcion_encuesta;
+									$choiceItem->referencia_opcion_encuesta = $choice->referencia_opcion_encuesta;
+									$choiceItem->tipo_campo_opcion = $choice->tipo_campo_opcion;
+									if($choice->calculado_opcion_encuesta == true){
+										$choiceItem->formula_opcion_encuesta = $choice->formula_opcion_encuesta;
+									}
 									$campos_opciones[] = $choiceItem;
 								}
 							}
@@ -234,43 +244,10 @@ class Encuesta extends Model {
 							$item->upload_config = $config;
 						}
 
-						// Answers
+						// Build answer
 						$item->respuesta = [];
 						if($arAnswers instanceof Collection) {
-							switch ($question->tipo_pregunta_encuesta) {
-								case PreguntaEncuesta::getType('open'):
-									$filter = $arAnswers->where('codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta)->first();
-									$item->respuesta = $filter['texto_respuesta_encuesta'];
-								break;
-
-								case PreguntaEncuesta::getType('single'):
-									$filter = $arAnswers->where('codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta)->first();
-									$item->respuesta = $filter['codigo_opcion_encuesta'];
-								break;
-
-								case PreguntaEncuesta::getType('multiple'):
-									$answers = [];
-									$filter = $arAnswers->where('codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta);
-									foreach ($filter as $answer) {
-										$answers[] = $answer->codigo_opcion_encuesta;
-									}
-									$item->respuesta = $answers;
-								break;
-
-								case PreguntaEncuesta::getType('upload'):
-									$filter = $arAnswers->where('codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta)->first();
-									$item->respuesta = $filter['texto_respuesta_encuesta'];
-								break;
-
-								case PreguntaEncuesta::getType('matriz'):
-									$answers = [];
-									$filter = $arAnswers->where('codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta);
-									foreach ($filter as $answer) {
-										$answers["{$answer->codigo_opcion_encuesta}_{$answer->cor_codigo_opcion_encuesta}"] = $answer->texto_respuesta_encuesta;
-									}
-									$item->respuesta = $answers;
-								break;
-							}
+							$item->respuesta = RespuestaEncuesta::buildAnswer($arAnswers, $question->tipo_pregunta_encuesta, $question->codigo_pregunta_encuesta);
 						}
 
 						// Add item
@@ -351,6 +328,10 @@ class Encuesta extends Model {
 			if(in_array($this->codigo_encuesta, [RedBavaria::$mujer, RedBavaria::$transicion, RedBavaria::$abierta, RedBavaria::$reto, RedBavaria::$climatica])) {
 				// Queue email RedBavaria
 				Queue::push('Custom\RedBavaria@notification', ['codigo_usuario' => $user->codigo_usuario, 'codigo_convocatoria' => $call->codigo_convocatoria, 'codigo_institucion' => RegistroSesion::getInstitution()]);
+
+			}elseif(in_array($this->codigo_encuesta, [Innpulsa::$challenge])){
+				// Queue email Innpulsa
+				Queue::push('Custom\Innpulsa@notification', ['codigo_usuario' => $user->codigo_usuario, 'codigo_convocatoria' => $call->codigo_convocatoria, 'codigo_institucion' => RegistroSesion::getInstitution()]);
 			}
 		}
 
@@ -380,9 +361,6 @@ class Encuesta extends Model {
 				}
 			}
 
-		}elseif(in_array($this->codigo_encuesta, [Innpulsa::$challenge])){
-			// Queue email Innpulsa
-			Queue::push('Custom\Innpulsa@notificationChallenge', ['codigo_usuario' => $user->codigo_usuario, 'codigo_institucion' => RegistroSesion::getInstitution()]);
 		}
    	}
 
@@ -406,67 +384,97 @@ class Encuesta extends Model {
 		$response = new \stdClass();
 		$response->success = false;
 
-		if(in_array($this->codigo_encuesta, [Terpel::$register])) {
-			// Terpel registro
-			$response->data = Terpel::register($this, $request);
-			if(!$response->data instanceof Usuario){
-				return $response;
+		// Register surveys
+		$surveyInstitution = $this->encuesta_institucion()->where('codigo_institucion', RegistroSesion::getInstitution())->first();
+		if($surveyInstitution instanceof EncuestaInstitucion && $surveyInstitution->codigo_lugar_aplicacion == 1)
+		{
+			// Prepare data user
+			$data = [];
+			$questions = PreguntaRegistroInstitucion::where('codigo_institucion', RegistroSesion::getInstitution())->where('codigo_estado', Estado::getState('active'))->get();
+			// Prepare data user
+			foreach ($questions as $question)
+			{
+				$data[$question->campo_pregunta_registro] =  isset($request["pregunta_{$question->codigo_pregunta_encuesta}"]) ? trim($request["pregunta_{$question->codigo_pregunta_encuesta}"]) :'';
 			}
 
-		}elseif(in_array($this->codigo_encuesta, [Terpel::$project])) {
-			// Terpel crear proyecto
-			$result = Terpel::project($this, $request);
-			if(!$result instanceof Usuario){
+			$user = Usuario::getUserMail($data['correo_electronico']);
+			if($user instanceof Usuario) {
+				// Validate user
+				$userSurvey = UsuarioEncuesta::where('codigo_encuesta', '=', $this->codigo_encuesta)->where('codigo_usuario', '=', $user->codigo_usuario)->first();
+				if($userSurvey instanceof UsuarioEncuesta) {
+					$response->data = "Ya se encuentra registrado un usuario con este correo electrónico.";
+					return $response;
+				}
+
+				// Validate usuario institucon
+				$userInstitution = UsuarioInstitucion::where('codigo_usuario', '=', $user->codigo_usuario)->where('codigo_institucion', '=', RegistroSesion::getInstitution())->first();
+				if($userInstitution instanceof UsuarioInstitucion) {
+					$response->data = "Ya se encuentra registrado un usuario con este correo electrónico.";
+					return $response;
+				}
+			}else{
+				$user = Usuario::store($data);
+			}
+			$response->data = $user;
+
+		}else{
+			// Others surveys
+			if(in_array($this->codigo_encuesta, [Terpel::$project])) {
+				// Terpel crear proyecto
+				$result = Terpel::project($this, $request);
+				if(!$result instanceof Usuario){
+					$response->data = $result;
+					return $response;
+				}
+
+				$response->redirect_to = URL::route('proyecto.proyecto', [$result->nickname_usuario]);
+
+			}elseif(in_array($this->codigo_encuesta, [Terpel::$siente, Terpel::$imagina, Terpel::$haz, Terpel::$comparte])) {
+
+				// Terpel siente, imagina, haz, comparte
+				$result = Terpel::entity();
+				if(!$result instanceof Usuario) {
+					return $response;
+				}
+
+				// Valid survey haz
+				if($this->codigo_encuesta == Terpel::$haz) {
+					$valid = Terpel::haz($this, $request);
+					if(!$valid->success) {
+						$response->data = $valid->data;
+						return $response;
+					}
+				}
+
+				// If firts instert show message, else redirect
+				if($this->codigo_encuesta == Terpel::$comparte) {
+					$userSurvey = UsuarioEncuesta::where('codigo_encuesta', '=', $this->codigo_encuesta)->where('codigo_usuario', '=', $result->codigo_usuario)->first();
+					if($userSurvey instanceof UsuarioEncuesta) {
+						$response->message = '';
+					}
+				}
+
 				$response->data = $result;
-				return $response;
-			}
+				$response->redirect_to = URL::route('proyecto.proyecto', [$result->nickname_usuario]);
 
-			$response->redirect_to = URL::route('proyecto.proyecto', [$result->nickname_usuario]);
-
-		}elseif(in_array($this->codigo_encuesta, [Terpel::$siente, Terpel::$imagina, Terpel::$haz, Terpel::$comparte])) {
-
-			// Terpel siente, imagina, haz, comparte
-			$result = Terpel::entity();
-			if(!$result instanceof Usuario) {
-				return $response;
-			}
-
-			// Valid survey haz
-			if($this->codigo_encuesta == Terpel::$haz) {
-				$valid = Terpel::haz($this, $request);
+			}elseif(in_array($this->codigo_encuesta, [RedBavaria::$mujer, RedBavaria::$transicion, RedBavaria::$abierta, RedBavaria::$reto, RedBavaria::$climatica])) {
+				// RedBavaria apply
+				$valid = RedBavaria::apply($this, $request);
 				if(!$valid->success) {
 					$response->data = $valid->data;
 					return $response;
 				}
-			}
 
-			// If firts instert show message, else redirect
-			if($this->codigo_encuesta == Terpel::$comparte) {
-				$userSurvey = UsuarioEncuesta::where('codigo_encuesta', '=', $this->codigo_encuesta)->where('codigo_usuario', '=', $result->codigo_usuario)->first();
-				if($userSurvey instanceof UsuarioEncuesta) {
-					$response->message = '';
+			}elseif(in_array($this->codigo_encuesta, [Innpulsa::$challenge])) {
+				// Aldea valid apply first challenge
+				$valid = Innpulsa::validFirstChallenge($this, $request);
+				if(!$valid->success) {
+					$response->data = $valid->data;
+					return $response;
 				}
-			}
 
-			$response->data = $result;
-			$response->redirect_to = URL::route('proyecto.proyecto', [$result->nickname_usuario]);
-
-		}elseif(in_array($this->codigo_encuesta, [Rnai::$register])) {
-			// RNAI registro
-			$response->data = Rnai::register($this, $request);
-			if(!$response->data instanceof Usuario){
-				return $response;
-			}
-
-		}elseif(in_array($this->codigo_encuesta, [RedBavaria::$mujer, RedBavaria::$transicion, RedBavaria::$abierta, RedBavaria::$reto, RedBavaria::$climatica])) {
-			// RedBavaria apply
-			$valid = RedBavaria::apply($this, $request);
-			if(!$valid->success) {
-				$response->data = $valid->data;
-				return $response;
 			}
 		}
-
 		$response->success = true;
 		return $response;
    	}
@@ -478,6 +486,11 @@ class Encuesta extends Model {
 	public function usuario_encuesta()
     {
         return $this->hasOne('App\UsuarioEncuesta','codigo_usuario','codigo_usuario');
+    }
+
+    public function encuesta_institucion()
+    {
+        return $this->hasOne('App\EncuestaInstitucion','codigo_encuesta','codigo_encuesta');
     }
 
     public function questions()

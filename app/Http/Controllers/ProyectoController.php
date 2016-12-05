@@ -33,8 +33,6 @@ class ProyectoController extends Controller {
 		}
 		if(RegistroSesion::getInstitution() == Institucion::getInstitution('terpel')){
 			return View::make('core/project/institutions/mainterpel');
-		}elseif (RegistroSesion::getInstitution() == Institucion::getInstitution('ecopetrol')) {
-			return View::make('core/project/institutions/mainecopetrol');
 		}
 		return View::make('core/project/main');
 	}
@@ -196,6 +194,7 @@ class ProyectoController extends Controller {
 	 */
 	public function update($id)
 	{
+		// dd('sdfhksdhf');
 		if(Request::ajax()) {
 			// Decrypt src-params
             list($codigo_entidad) = TuProyecto::decryptSrcParams($id);
@@ -220,6 +219,7 @@ class ProyectoController extends Controller {
 	        			$entity->codigo_clase_empre_insti = Input::get('codigo_clase_empre_insti');
 	        		}
 	        		$user->fill($data);
+
 	        		if(Input::has('email')){
 		        		$exitEmail = Usuario::getUserMail(Input::get('email'));
 						if(!$exitEmail instanceof Usuario){
@@ -269,6 +269,7 @@ class ProyectoController extends Controller {
 					}
 					$entity->save();
 					$user->save();
+
 					// Tags user
 			   		if(Input::get('update_tags')){
 			   			$inputTags = explode(',', Input::get('tags_usuario'));
@@ -393,9 +394,47 @@ class ProyectoController extends Controller {
 
 		if(RegistroSesion::getInstitution() == Institucion::getInstitution('terpel')){
 			return View::make('core/project/institutions/mainterpel', $data);
-		}elseif (RegistroSesion::getInstitution() == Institucion::getInstitution('ecopetrol')) {
-			return View::make('core/project/institutions/mainecopetrol', $data);
 		}
 		return View::make('core/project/main', $data);
 	}
+
+	/**
+	* Display the resource from url.
+	*
+	* @param  String  $category
+	* @param  String  $project
+	* @return Response
+	*/
+	public function showPrograms($id)
+	{
+		// Type encrypt params
+		switch (Input::has('type')) {
+		    case 'encrypt':
+				// Decrypt src-params
+				list($codigo_usuario) = TuProyecto::decryptSrcParams($id);
+				if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
+					App::abort(403);
+		 		}
+		 		$user = Entidad::select('usuario.*','entidad.codigo_entidad','entidad.seg_codigo_usuario')
+		 			->join('seguridad.usuario', 'usuario.codigo_usuario', '=', 'entidad.codigo_usuario')
+		 			->where('entidad.codigo_usuario', '=', $codigo_usuario)
+		 			->first();
+		        break;
+		    default:
+				$user = Entidad::getEntityUrl($id);
+				break;
+		}
+
+		if(!$user instanceof Entidad) {
+            App::abort(404);
+		}
+		if (Request::ajax()) {
+			return Response::json(Entidad::buildEntity($user));
+		}
+
+		$data = [];
+		$data['entity'] = $user;
+		return View::make('core/project/main', $data);
+	}
+
 }

@@ -26,7 +26,6 @@ var app = app || {};
 		*/
 		initialize: function () {
 			this.initApp();
-			this.formatCurrency();
 			this.disabledButton();
 			this.controlToolNav();
 			this.initConfigForm();
@@ -38,7 +37,7 @@ var app = app || {};
 			this.initAnchor();
 			this.configSticky();
 			this.configScrollbar();
-			this.validateFormWithEditor();
+			this.validateFormForEdit();
 			this.autoOpenModal();
 			this.noCloseModal();
 			this.initModalForm();
@@ -50,14 +49,17 @@ var app = app || {};
 			this.animatedAccordion();
 			this.editingForm();
 			this.initTabs();
-			// this.spinnerTrigger();
+			this.spinnerTrigger();
 			this.initLightBox();
 			this.select2Trigger();
 			this.configEllipsis();
 			this.openSocialWindow();
 			this.configInputMask();
+			this.copyingText();
 
-			$(window).stellar();
+			window.wysiwygConfig = new window.WysiwygConfig();
+
+			// $(window).stellar();
 
 			// redefine moment locale
 			var monthsShortDot = 'Ene._Feb._Mar._Abr._May._Jun._Jul._Ago._Sep._Oct._Nov._Dic.'.split('_'),
@@ -78,6 +80,10 @@ var app = app || {};
 			        weekdaysMin : 'Do_Lu_Ma_Mi_Ju_Vi_Sá'.split('_')
 				});
 			}
+
+			// Chart global options
+			Chart.defaults.global.defaultFontFamily = '"San Francisco", "Helvetica Neue", Helvetica, Roboto, Arial, sans-serif';
+			Chart.defaults.global.defaultFontSize = 13;
 		},
 
 		/**
@@ -150,6 +156,20 @@ var app = app || {};
 			Materialize.updateTextFields();
 			$('select').material_select();
 			$('input[data-abide-validator*=maxLength], textarea[data-abide-validator*=maxLength], input[length], textarea[length]').characterCounter();
+
+			$(document).off('focus blur', '.tagsinput input');
+			$(document).on('focus', '.tagsinput input', function (e) {
+
+				var $inputEl = $(e.target);
+
+				$inputEl.parents('.tagsinput').addClass('is-focused').prev('input').triggerHandler('focus');
+			});
+			$(document).on('blur', '.tagsinput input', function (e) {
+
+				var $inputEl = $(e.target);
+
+				$inputEl.parents('.tagsinput').removeClass('is-focused');
+			});
 		},
 
 		/**
@@ -369,14 +389,25 @@ var app = app || {};
 					timepicker: true,
 					format: 'Y-m-d H:i',
 					step: 30,
-					mask: '9999-19-39 29:59'
+					mask: '9999-19-39 29:59',
+					scrollInput: false
 				},
 				'.datepk': {
 					lang: 'es',
 					timepicker: false,
 					format: 'Y-m-d',
 					step: 30,
-					mask: '9999-19-39'
+					mask: '9999-19-39',
+					scrollInput: false
+				},
+				'.datebeforepk': {
+					lang: 'es',
+					timepicker: false,
+					format: 'Y-m-d',
+					step: 30,
+					mask: '9999-19-39',
+					scrollInput: false,
+					maxDate: new Date()
 				}
 			}
 
@@ -729,12 +760,21 @@ var app = app || {};
 				'.sticky-side-nav': {
 					wrapperClassName: 'sticky-wrapper-side-nav',
 					responsiveWidth: true,
-					topSpacing: 85
+					topSpacing: 79,
+					getWidthFrom: $('.content-filters-sidemenu')
 				},
 				'.sticky-side-menu': {
 					wrapperClassName: 'sticky-wrapper-side-menu',
 					responsiveWidth: true,
+					topSpacing: 59,
 					getWidthFrom: $('.left-off-canvas-menu')
+				},
+
+				'.sticky-filter-top': {
+					wrapperClassName: 'sticky-wrapper-filter-top',
+					responsiveWidth: true,
+					topSpacing: 59,
+					getWidthFrom: $('#wrapper-filter-bar')
 				}
 			}
 			for (var selector in config){
@@ -750,6 +790,7 @@ var app = app || {};
 
 					// defaults parent
 					if( !config[selector]['getWidthFrom'] || config[selector]['getWidthFrom'].length <= 0 ){
+
 						defaults['getWidthFrom'] = $el.parent();
 					}
 
@@ -757,6 +798,8 @@ var app = app || {};
 
 					if( !$el.parent('[class*="sticky-wrapper"]').length ){
 						$el.sticky( settings );
+					}else {
+						$el.sticky('update');
 					}
 
 				});
@@ -798,29 +841,90 @@ var app = app || {};
 			}
 		},
 
+		validateFieldOne: function(form, originalSelf, e) {
+
+			var settings = form.data(Foundation.libs.abide.attr_name(true) + '-init') || {};
+
+			clearTimeout(Foundation.libs.abide.timer);
+			Foundation.libs.abide.timer = setTimeout(function () {
+				Foundation.libs.abide.validate([originalSelf], e);
+			}.bind(originalSelf), settings.timeout);
+		},
+
 		/**
 		* to validate forms with Editor
 		*/
-		validateFormWithEditor: function () {
+		validateFormForEdit: function () {
 
 			var _this = this;
 
+			$('form[data-abide]')
+				.off('submit.fndtn.abide')
+				.on('submit.fndtn.abide', function(e) {
+
+				var is_ajax = /ajax/i.test( Foundation.libs.abide.S(e.target).attr(Foundation.libs.abide.attr_name()) );
+				return Foundation.libs.abide.validate( Foundation.libs.abide.S(e.target).find('input, textarea, select').not("[data-abide-ignore]").get(), e, is_ajax );
+			});
+
+			$(document).off('invalid.fndtn.abide valid.fndtn.abide', 'form[data-abide]');
 			$(document).on('invalid.fndtn.abide valid.fndtn.abide', 'form[data-abide]', function (e) {
 
-				var $invalid_fields = $(this).find('[aria-invalid]:not([type="submit"])');
-
-				return _this.validateFields($invalid_fields);
-			})
-			.on('blur.fndtn.abide change.fndtn.abide', 'input:not(:radio,:checkbox), textarea, select', function (e) {
-
-				$invalid_fields = $(this).filter('[aria-invalid]:not([type="submit"])');
+				var $invalid_fields = $(this).find('[data-invalid]:not([type="submit"])');
 
 				_this.validateFields($invalid_fields);
 			})
-			.on('keydown.fndtn.abide', function (e) {
-				$invalid_fields = $(this).filter('[aria-invalid]:not([type="submit"])');
+			.on('blur.fndtn.abide change.fndtn.abide', 'input:not([data-abide-ignore],[type="submit"]), textarea:not([data-abide-ignore]), select:not([data-abide-ignore])', function (e) {
 
-				_this.validateFields($invalid_fields);
+				// overwrite foundation validation
+				var form = Foundation.libs.abide.S($(e.target).closest('form[data-abide]')[0]).attr('novalidate', 'novalidate'),
+					settings = form.data(Foundation.libs.abide.attr_name(true) + '-init') || {};
+
+				var id = this.getAttribute('id'),
+                	eqTo = form.find('[data-equalto="'+ id +'"]');
+	            // old settings fallback
+	            // will be deprecated with F6 release
+	            if (settings.validate_on_blur && settings.validate_on_blur === true) {
+	              _this.validateFieldOne(form, this, e);
+	            }
+	            // checks if there is an equalTo equivalent related by id
+	            if(typeof eqTo.get(0) !== "undefined" && eqTo.val().length){
+	              _this.validateFieldOne(form, eqTo.get(0), e);
+	            }
+	            // new settings combining validate options into one setting
+	            if (settings.validate_on === 'change') {
+	              _this.validateFieldOne(form, this, e);
+	            }
+
+	            // customize validation
+				_this.validateFields(this);
+			})
+			.on('keydown.fndtn.abide', 'input:not(:radio,:checkbox,[data-abide-ignore],[type="submit"]), textarea:not([data-abide-ignore]), select:not([data-abide-ignore])', function (e) {
+
+				// overwrite foundation validation
+				var form = Foundation.libs.abide.S($(e.target).closest('form[data-abide]')[0]).attr('novalidate', 'novalidate'),
+					settings = form.data(Foundation.libs.abide.attr_name(true) + '-init') || {};
+
+				var id = this.getAttribute('id'),
+	                eqTo = form.find('[data-equalto="'+ id +'"]');
+	            // old settings fallback
+	            // will be deprecated with F6 release
+	            if (settings.live_validate && settings.live_validate === true && e.which != 9) {
+	              _this.validateFieldOne(form, this, e);
+	            }
+	            // checks if there is an equalTo equivalent related by id
+	            if(typeof eqTo.get(0) !== "undefined" && eqTo.val().length){
+	              _this.validateFieldOne(form, eqTo.get(0), e);
+	            }
+	            // new settings combining validate options into one setting
+	            if (settings.validate_on === 'tab' && e.which === 9) {
+	              _this.validateFieldOne(form, this, e);
+	            }
+	            else if (settings.validate_on === 'change') {
+	              _this.validateFieldOne(form, this, e);
+	            }
+
+	            // customize validation
+				_this.validateFields(this);
 			});
 		},
 
@@ -828,6 +932,8 @@ var app = app || {};
 		* validate fields
 		*/
 		validateFields: function ($invalid_fields) {
+
+			$invalid_fields = $($invalid_fields);
 
 			if( !$invalid_fields || !$invalid_fields.length )
 				return;
@@ -837,15 +943,15 @@ var app = app || {};
 			$invalid_fields.each(function(index, el) {
 
 				var $fieldValid = $(el);
-				var switchClass = window.Misc.strToBool( $fieldValid.attr('aria-invalid') );
-				$fieldValid.parents('.textarea-post').toggleClass('error', switchClass);
+				var invalidClass = $fieldValid.attr('data-invalid') !== undefined ? true : false;
+				$fieldValid.parents('.textarea-post').toggleClass('error', invalidClass);
 
 				if( !$fieldValid.is(':checkbox,:radio') ) {
-					$fieldValid.toggleClass('valid', !switchClass);
-					$fieldValid.toggleClass('invalid', switchClass);
+					$fieldValid.toggleClass('valid', !invalidClass);
+					$fieldValid.toggleClass('invalid', invalidClass);
 				}
 
-				if( !switchClass ) _return = switchClass;
+				if( !invalidClass ) _return = invalidClass;
 			});
 
 			return _return;
@@ -1109,7 +1215,7 @@ var app = app || {};
 		*/
 		editingForm: function () {
 
-			$(document).on('dblclick', '.editable-item .field-for-edit > p, .editable-item .field-for-edit > .prepared-to-edit', function (event) {
+			$(document).on('dblclick', '.editable-item .field-for-edit > p, .editable-item .field-for-edit .prepared-to-edit', function (event) {
 				event.preventDefault();
 
 				var $fieldEditing = $(event.currentTarget);
@@ -1254,91 +1360,6 @@ var app = app || {};
 				});
 			}
 		},
-
-		/**
-        * init formatCurrency
-        */
-        formatCurrency: function(){
-
-        	var _this = this,
-        		locale = 'es-CO';
-
-			// Use $.getJSON instead of $.get if your server is not configured to return the
-			// right MIME type for .json files.
-			$.when(
-				$.getJSON( window.Misc.urlFull("cldr/supplemental/likelySubtags.json") ),
-				$.getJSON( window.Misc.urlFull("cldr/main/"+ locale +"/numbers.json") ),
-				$.getJSON( window.Misc.urlFull("cldr/supplemental/numberingSystems.json") ),
-				$.getJSON( window.Misc.urlFull("cldr/supplemental/plurals.json") ),
-				$.getJSON( window.Misc.urlFull("cldr/supplemental/ordinals.json") ),
-				$.getJSON( window.Misc.urlFull("cldr/main/"+ locale +"/currencies.json") ),
-				$.getJSON( window.Misc.urlFull("cldr/supplemental/currencyData.json") )
-			).then(function() {
-
-				// Normalize $.get results, we only need the JSON, not the request statuses.
-				return [].slice.apply( arguments, [ 0 ] ).map(function( result ) {
-					return result[ 0 ];
-				});
-
-			}).then( Globalize.load ).then(function() {
-
-
-	        	Globalize.locale( locale );
-	        	window.copCurrency = Globalize.currencyFormatter('COP', { minimumFractionDigits: 0, maximumFractionDigits: 10 });
-
-	        	// var formatter = Globalize.formatCurrency(69900.60, "COP", { minimumFractionDigits: 0, maximumFractionDigits: 2 });
-	        	// console.log( 'formatter', formatter, Globalize.numberParser()(formatter) );
-
-	        	$.widget( "ui.sspinner", $.ui.spinner, {
-	        		options: { culture: window.Globalize ? window.Globalize.cldr.locale : null },
-
-	        		_create: function(){
-
-						this.hidden = $('<input type="hidden" value="'+ this.element.val() +'" name="'+ this.element.attr('name') +'">'); // Create a hidden input with the same name and value
-						this.element.removeAttr('name'); // remove the name of the original element
-						this.element.before(this.hidden); // insert the hidden element before the original element
-						return this._super();
-					},
-
-					_refresh: function() {
-
-						this.hidden.val( this._parse(this.element.val()) );
-
-						return this._super();
-					},
-
-					_parse: function( val ) {
-						if ( typeof val === "string" && val !== "" ) {
-							val = window.Globalize && this.options.numberFormat ?
-									Globalize(this.options.culture).numberParser()(val) : +val;
-						}
-
-						return val === "" || isNaN( val ) ? null : val;
-					},
-
-					_format: function( value ) {
-						if ( value === "" ) {
-							return "";
-						}
-
-						if( window.Globalize && this.options.numberFormat ){
-
-							this.options.currency || ( this.options.currency = 'COP' );
-
-							switch( this.options.numberFormat ) {
-								case 'C': return Globalize(this.options.culture).formatCurrency( value, this.options.currency, {minimumFractionDigits: 0, maximumFractionDigits: 10 } ); break;
-
-								default: return Globalize(this.options.culture).formatNumber( value ); break;
-							}
-						}else {
-							return value;
-						}
-					}
-	        	});
-
-	        	_this.spinnerTrigger();
-			});
-        },
 
 		/**
 		* init lightbox
@@ -1580,24 +1601,20 @@ var app = app || {};
 			Inputmask.extendAliases({
 				'currencySubmit': {
 					alias: 'currency',
-					removeMaskOnSubmit: true,
 					unmaskAsNumber: true,
+					removeMaskOnSubmit: true,
+					allowMinus: false,
 					min: 0,
 					onBeforeMask: function (value, opts) {
-
 						var processedValue = value || 0;
 
 						return processedValue;
 					},
-					onKeyDown: function (event, buffer, caretPos, opts) {
-
+					oncleared: function  (event) {
 						var $input = $(this);
 
-						// console.log( 'onKeyDown::', this.inputmask.unmaskedvalue(), parseFloat(this.inputmask.unmaskedvalue()), isNaN( parseFloat(this.inputmask.unmaskedvalue()) ) );
-
-						if( this.inputmask.unmaskedvalue() == null || isNaN( parseFloat(this.inputmask.unmaskedvalue()) ) ) {
-							$input.val( parseFloat(this.inputmask.unmaskedvalue()) );
-							$input.trigger('setvalue');
+						if( this.inputmask.unmaskedvalue() == null || isNaN(parseFloat(this.inputmask.unmaskedvalue())) ) {
+							$input.inputmask('setvalue', 0);
 						}
 					}
 				}
@@ -1606,19 +1623,99 @@ var app = app || {};
 			var config = {
 				'.currency-mask-cop': {
 					radixPoint: ".",
-					alias: 'currencySubmit'
+					alias: 'currencySubmit',
+					digits: 0
 				},
 				'.currency-mask-usd': {
 					prefix: "USD ",
 					alias: 'currencySubmit'
 				},
+				'.ncurrency-mask-cop': {
+					radixPoint: ".",
+					alias: 'currencySubmit',
+					digits: 0,
+					allowMinus: true,
+					min: null
+				},
+				'.ncurrency-mask-usd': {
+					prefix: "USD ",
+					alias: 'currencySubmit',
+					allowMinus: true,
+					min: null
+				},
 				'.phone-mask-co': {
 					// url: window.Misc.urlFull('js/vendor/phone-codes/phone-codes.js'),
 					// alias: 'phone',
 					// countrycode: '57',
-					// placeholder: '+57(____________'
+					placeholder: '(___)___-____',
 					mask: '(999)999-9999',
+					clearMaskOnLostFocus: false,
 					removeMaskOnSubmit: true
+				},
+				'.percentage-mask': {
+					alias: 'percentage',
+					placeholder: '',
+					min: 0,
+					max: null,
+					unmaskAsNumber: true,
+					removeMaskOnSubmit: true,
+					oncleared: function  (event) {
+						var $input = $(this);
+
+						if( this.inputmask.unmaskedvalue() == null || isNaN(parseFloat(this.inputmask.unmaskedvalue())) ) {
+							$input.inputmask('setvalue', 0);
+						}
+					}
+				},
+				'.number-mask': {
+					alias: 'decimal',
+					autoGroup: true,
+					radixPoint: ',',
+					groupSeparator: ".",
+					placeholder: '',
+					min: 0,
+					unmaskAsNumber: true,
+					removeMaskOnSubmit: true,
+					oncleared: function  (event) {
+						var $input = $(this);
+
+						if( this.inputmask.unmaskedvalue() == null || isNaN(parseFloat(this.inputmask.unmaskedvalue())) ) {
+							$input.inputmask('setvalue', 0);
+						}
+					}
+				},
+				'.integer-mask': {
+					alias: 'integer',
+					placeholder: '',
+					min: 0,
+					allowMinus: false,
+					unmaskAsNumber: true,
+					removeMaskOnSubmit: true,
+					oncleared: function  (event) {
+						var $input = $(this);
+
+						if( this.inputmask.unmaskedvalue() == null || isNaN(parseFloat(this.inputmask.unmaskedvalue())) ) {
+							$input.inputmask('setvalue', 0);
+						}
+					}
+				},
+				'.indetification-mask': {
+					alias: 'numeric',
+					autoGroup: true,
+					digits: 0,
+					groupSeparator: "",
+					placeholder: '',
+					min: null,
+					allowMinus: false,
+					allowPlus: false,
+					unmaskAsNumber: true,
+					removeMaskOnSubmit: true
+				},
+
+				'.full_year': {
+					mask: '9999',
+					placeholder: 'YYYY',
+					clearMaskOnLostFocus: false
 				}
 			};
 
@@ -1629,8 +1726,193 @@ var app = app || {};
 					$el.inputmask( config[selector] );
 				});
 			}
+		},
+
+		/**
+		* delegate event for copy text
+		*/
+		copyingText: function () {
+
+			var _this = this;
+
+			$(document).on('click', '.activator-selection', function(event) {
+
+				var $activator = $(this);
+				var copyTextarea = $activator.next();
+
+				// execute copying text
+				_this.selectElementContents( copyTextarea[0], function () {
+
+					if( $activator.data('tooltip') !== undefined && $activator.data('selector') !== undefined && $activator.hasClass('open') ) {
+
+						var $elTooltip = $('#'+ $activator.data('selector')),
+							oldTitle = $elTooltip.text();
+
+						$elTooltip.html('Vínculo copiado al portapapeles<span class="nub"></span>')
+								  .addClass('was-copied');
+
+						$activator.one('mouseleave.fndtn.tooltip', function (e) {
+
+							$(this).attr('title', oldTitle);
+
+							// remove previous tooltip element
+							Foundation.libs.tooltip.getTip($(this)).remove();
+
+							// create again the tooltip element
+							Foundation.libs.tooltip.create(Foundation.libs.tooltip.S(this));
+						});
+					}
+				});
+			});
+		},
+
+		/**
+		* method for select text for a element
+		* @param Object|element el
+		*/
+		selectElementContents: function(el, callback) {
+			// Copy textarea, pre, div, etc.
+			if (document.body.createTextRange) {
+				// IE
+				var textRange = document.body.createTextRange();
+				textRange.moveToElementText(el);
+				textRange.select();
+				textRange.execCommand("Copy");
+
+				// run callback
+				if( typeof callback == 'function' )
+						callback.call();
+
+			}else if (window.getSelection && document.createRange) {
+				// non-IE
+				var range = document.createRange();
+				range.selectNodeContents(el);
+				var sel = window.getSelection();
+				sel.removeAllRanges();
+				sel.addRange(range);
+
+				try {
+					var successful = document.execCommand('copy');
+					var msg = successful ? 'successful' : 'unsuccessful';
+					console.log('Copy command was ' + msg);
+
+					// run callback
+					if( typeof callback == 'function' )
+						callback.call();
+
+				} catch(err) {
+					console.log('Oops, unable to copy');
+				}
+			}
 		}
 	};
+
+	// default image
+	// ------------
+	window.imageDefault = function (imgEl, imgDefault) {
+		imgDefault || (imgDefault = '');
+
+		if ($(imgEl).attr('src') != imgDefault) $(imgEl).attr('src', imgDefault);
+	}
+
+	// load globalize for internationalization and localization
+	// --------------------------------------------------------
+	// loadGlobalize
+	!(function () {
+		var _this = this,
+    		locale = 'es-CO';
+
+		// Use $.getJSON instead of $.get if your server is not configured to return the
+		// right MIME type for .json files.
+		$.when(
+			$.getJSON( window.Misc.urlFull("cldr/supplemental/likelySubtags.json") ),
+			$.getJSON( window.Misc.urlFull("cldr/main/"+ locale +"/numbers.json") ),
+			$.getJSON( window.Misc.urlFull("cldr/supplemental/numberingSystems.json") ),
+			$.getJSON( window.Misc.urlFull("cldr/supplemental/plurals.json") ),
+			$.getJSON( window.Misc.urlFull("cldr/supplemental/ordinals.json") ),
+			$.getJSON( window.Misc.urlFull("cldr/main/"+ locale +"/currencies.json") ),
+			$.getJSON( window.Misc.urlFull("cldr/supplemental/currencyData.json") )
+		).then(function() {
+
+			// Normalize $.get results, we only need the JSON, not the request statuses.
+			return [].slice.apply( arguments, [ 0 ] ).map(function( result ) {
+				return result[ 0 ];
+			});
+
+		}).then( Globalize.load ).then(function() {
+
+			// initialize globalize settings
+			// -----------------------------
+        	Globalize.locale( locale );
+        	window.copCurrency = Globalize.currencyFormatter('COP', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+        	window.dolarCurrency = Globalize.currencyFormatter('USD', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+
+        	// var formatter = Globalize.formatCurrency(69900.60, "COP", { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+        	// console.log( 'formatter', formatter, Globalize.numberParser()(formatter) );
+
+        	// extend spinner widget jquery
+        	extendSpinnerWidget();
+		});
+	})();
+
+	/**
+	* extends of spinner widget jQuery.ui
+    */
+    var extendSpinnerWidget = function () {
+    	$.widget( "ui.sspinner", $.ui.spinner, {
+    		options: { culture: window.Globalize ? window.Globalize.cldr.locale : null },
+
+    		_create: function(){
+
+				this.hidden = $('<input type="hidden" value="'+ this.element.val() +'" name="'+ this.element.attr('name') +'">'); // Create a hidden input with the same name and value
+				this.element.removeAttr('name'); // remove the name of the original element
+				this.element.before(this.hidden); // insert the hidden element before the original element
+				return this._super();
+			},
+
+			_refresh: function() {
+
+				this.hidden.val( this._parse(this.element.val()) );
+
+				return this._super();
+			},
+
+			_parse: function( val ) {
+				if ( typeof val === "string" && val !== "" ) {
+					val = window.Globalize && this.options.numberFormat ?
+							Globalize(this.options.culture).numberParser()(val) : +val;
+				}
+
+				return val === "" || isNaN( val ) ? null : val;
+			},
+
+			_format: function( value ) {
+				if ( value === "" ) {
+					return "";
+				}
+
+				if( window.Globalize && this.options.numberFormat ){
+
+					this.options.currency || ( this.options.currency = 'COP' );
+
+					switch( this.options.numberFormat ) {
+						case 'C': return Globalize(this.options.culture).formatCurrency( value, this.options.currency, {minimumFractionDigits: 0, maximumFractionDigits: 10 } ); break;
+
+						default: return Globalize(this.options.culture).formatNumber( value ); break;
+					}
+				}else {
+					return value;
+				}
+			}
+    	});
+    }
+
+    // Stop preloader screen
+    function stopPreloaderScreen () {
+		setTimeout(function(){
+			$('body').addClass('loaded');
+		}, 1000);
+    }
 
 	//Init Foundation Plugins
 	//-----------------------
@@ -1651,10 +1933,18 @@ var app = app || {};
 				'nickname': /^[a-zA-Z0-9\._-]{0,15}$/,
 				'singleText': /[^\s](.|[\n\r])*/i,
 				'longText': /[^\s](.[\n\r]*?)*/i,
-				'integer_format': /^[-+]?\d+([,.]{1}\d{3})*$/
+				'number_format': /^[-+]?\d+((([,.]{1})\d{3})(\3\d{3})*)*([.,]{1}\d+)?$/
 			},
 			validators: {
 				maxLength: function(el, required, parent) {
+					// validate required and patterns again
+					var el_patterns = this.pattern(el),
+						value = el.value.trim(),
+						valid_length = (required) ? (el.value.length > 0) : true,
+						el_validation = true;
+					el_validation = (el_patterns[1].test(value) && valid_length ||
+										!required && el.value.length < 1 || $(el).attr('disabled')) ? true : false;
+
 					var $el = $(el),
 						textFld = $el.val(),
 						maxLength = parseInt( $el.data('maxlen') ) || parseInt( $el.attr('length') ),
@@ -1665,9 +1955,17 @@ var app = app || {};
 						$counter.insertAfter($el);
 					}
 
-					return  textFld.length > maxLength ? false : true;
+					return  textFld.length > maxLength || !el_validation ? false : true;
 				},
 				maxWords: function  (el, required, parent) {
+					// validate required and patterns again
+					var el_patterns = this.pattern(el),
+						value = el.value.trim(),
+						valid_length = (required) ? (el.value.length > 0) : true,
+						el_validation = true;
+					el_validation = (el_patterns[1].test(value) && valid_length ||
+										!required && el.value.length < 1 || $(el).attr('disabled')) ? true : false;
+
 					var $el = $(el),
 						textFld = $el.val(),
 						maxLength = parseInt( $el.data('maxlen') ),
@@ -1678,7 +1976,7 @@ var app = app || {};
 					$counter.text( (maxLength-hasLength) +' Palabras' );
 					$counter.insertAfter($el);
 
-					return  hasLength > maxLength ? false : true;
+					return  hasLength > maxLength || !el_validation ? false : true;
 				},
 				onChecked: function(el, required, parent) {
 					var $el = $(el);
@@ -1742,15 +2040,13 @@ var app = app || {};
 					gutterTop = $dropdown.hasClass('drop-top') ? parseFloat($dropdown.css('margin-top')) - $dropdown.outerHeight() : parseFloat($dropdown.css('margin-top')),
 					gutterLeft = $dropdown.hasClass('drop-left') ? parseFloat($dropdown.css('margin-left')) - $dropdown.outerWidth() : parseFloat($dropdown.css('margin-left')),
 					offsetTop = $dropdown.offset().top,
-					offsetLeft = $dropdown.offset().left,
-					posAtHorizontal = $dropdown.hasClass('drop-right') ? 'right' : 'left',
-					posAtVertical = $dropdown.hasClass('drop-right') || $dropdown.hasClass('drop-top') ? 'top' : 'bottom';
+					offsetLeft = $dropdown.offset().left;
 
 				// redefine dropdown arrow
 				if( !$dropdown.hasClass('drop-right') && !$dropdown.hasClass('drop-left') ){
 
 					// change arrow direction
-					if( offsetTop < $(targetEl).offset().top ) {
+					if( Math.round(offsetTop) < Math.round($(targetEl).offset().top) ) {
 						$dropdown.removeClass('drop-left drop-right drop-bottom')
 								 .addClass('drop-top');
 					}else {
@@ -1759,7 +2055,7 @@ var app = app || {};
 					}
 				}else {
 					// change arrow direction
-					if( offsetLeft < $(targetEl).offset().left ) {
+					if( Math.round(offsetLeft) < Math.round($(targetEl).offset().left) ) {
 						$dropdown.removeClass('drop-top drop-right drop-bottom')
 								 .addClass('drop-left');
 					}else {
@@ -1769,16 +2065,20 @@ var app = app || {};
 				}
 
 				// invert arrow
-				if( offsetLeft < $(targetEl).offset().left ) {
+				if( Math.round(offsetLeft) < Math.round($(targetEl).offset().left) ) {
 					$dropdown.addClass('arrow-inverted-left');
 				}else {
 					$dropdown.removeClass('arrow-inverted-left');
 				}
-				if( offsetTop < $(targetEl).offset().top ) {
+				if( Math.round(offsetTop) < Math.round($(targetEl).offset().top) ) {
 					$dropdown.addClass('arrow-inverted-top');
 				}else {
 					$dropdown.removeClass('arrow-inverted-top');
 				}
+
+				// calculate pos at target
+				var posAtHorizontal = $dropdown.hasClass('drop-right') ? 'right' : 'left',
+					posAtVertical = $dropdown.hasClass('drop-bottom') ? 'bottom' : 'top';
 
 				// set new position of the dropdown
 				$dropdown.position({
@@ -1796,19 +2096,13 @@ var app = app || {};
 		}
 	});
 
-	// default image
-	// ------------
-	window.imageDefault = function (imgEl, imgDefault) {
-		imgDefault || (imgDefault = '');
-
-		if ($(imgEl).attr('src') != imgDefault) $(imgEl).attr('src', imgDefault);
-	};
-
 	//Init App Components
 	//-----------------------
 	$(function() {
 		window.initComponent = new InitComponent();
 		window.initComponent.initialize();
+
+		stopPreloaderScreen();
 	});
 
 })(jQuery, this, this.document);

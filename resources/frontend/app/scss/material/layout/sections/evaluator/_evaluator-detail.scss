@@ -1,0 +1,173 @@
+// Styles for evaluation projects detail
+//--------------------------------------
+%evaluator-detail {
+
+	// main content project evaluation detail
+	#evaluation-project-detail-content {
+		margin-top: rem-calc(20);
+
+		// styles for panel info project
+		.info-project-evaluation {
+			padding: rem-calc(0);
+
+			ul.list-info-project-evaluation {
+				list-style: outside none none;
+				margin: 0;
+
+				> li {
+					padding: 0;
+
+					&:last-of-type {
+						border-bottom: none;
+					}
+
+					.info-inner-evaluation {
+						padding: rem-calc(12 15);
+					}
+
+					.image-project-evaluation {
+						width: 100%;
+						height: auto;
+						@include side-radius(top);
+					}
+
+					ul.list-info-inner-evaluation {
+						margin: 0;
+						list-style: outside none none;
+
+						> li {
+							padding-bottom: rem-calc(20);
+
+							label {
+								margin-bottom: rem-calc(10);
+							}
+
+							p {
+								margin-bottom: 0;
+							}
+						}
+					}
+				}
+			}
+
+			.description-project-evaluation {
+				.wrapper-more {
+					display: inline;
+				}
+			}
+		}
+
+		// content project creator
+		.content-creator-info {
+			ul.project-creator-list {
+				@include redefine-padding-gb(rem-calc(0 10 10));
+				padding-top: 0;
+
+				.item-wrap-list {
+					padding: 0;
+
+					&:hover {
+						@include box-shadow(none !important);
+					}
+				}
+			}
+		}
+
+		// inner content evaluation
+		.panel-content-project-evaluation {
+			padding: 0;
+
+			.submenu-project-evaluation {
+				padding: rem-calc(0 20);
+				background-color: $white;
+				@include side-radius(top);
+				@include box-shadow($panel-shadow);
+				margin-bottom: rem-calc(20);
+
+				ul.tabs-project-evaluation {
+					border-bottom: none;
+				}
+			}
+
+			.content-project-evaluation {
+				padding: {
+					top: 0;
+					left: 0;
+					right: 0;
+				}
+
+				.content-header-panel {
+					top: 0px;
+					left: 0px;
+					right: 0px;
+					@include box-sizing(border-box);
+
+					.hpanel-title {
+						font-size: rem-calc(20);
+					}
+				}
+
+				&:not(.with-header) {
+					padding: 0;
+				}
+			}
+
+			.inner-contect-evaluation {
+
+				> dd, > li {
+					margin: 0;
+				}
+			}
+
+			.inner-section-evaluation {
+				padding: rem-calc(25);
+				// border-bottom: 1px solid $hr-border-color;
+
+				// #{headers(all)} {
+				// 	margin-bottom: rem-calc(35);
+				// }
+
+				.label {
+					margin-bottom: rem-calc(5);
+					white-space: normal;
+					text-align: left;
+				}
+
+				> p {
+					margin-bottom: rem-calc(25);
+				}
+			}
+
+			#info-calification-evaluation {
+				.inner-section-evaluation {
+					&:hover {
+						background-color: $gray-light-alt;
+					}
+				}
+			}
+
+			.content-score-result {
+				margin-bottom: rem-calc(20);
+
+				.panel-score-result-desc {
+					@include side-radius(left);
+					margin-bottom: 0;
+				}
+
+				.panel-score-result-value {
+					width: 100%;
+					height: auto;
+					margin-bottom: 0;
+					@include side-radius(right);
+
+					span {
+						position: absolute;
+						top: 50%;
+						left: 50%;
+						@include transform( translateY(-50%) translateX(-50%) );
+					}
+				}
+			}
+		}
+	}
+}

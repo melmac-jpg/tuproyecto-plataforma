@@ -338,6 +338,14 @@
 	top: rem-calc(-1);
 }
 form {
+
+	&#{data('abide')} {
+    .error small.error, .error span.error, span.error, small.error {
+      @include form-error-message($bg: transparent);
+    }
+    span.error, small.error { display: none; }
+  }
+
 	.ui-spinner.error {
 		display: block;
 		background: $input-bg-color;
@@ -392,7 +400,7 @@ form {
 			size: rem-calc(12.5);
 			weight: 200;
 		}
-		color: scale-color($form-small-text, $lightness: 30%) !important;
+		color: scale-color($form-small-text, $lightness: 15%) !important;
 	}
 	.spacing-text {
 		display: inline-block;
@@ -426,6 +434,7 @@ form {
 
 	// style for fields
 	input, textarea, select {
+		vertical-align: bottom;
 
 		&:focus {
 	    outline: none;
@@ -462,6 +471,8 @@ form {
 		}
 	}
 
+	// Styles for checkbox and radiobuttons
+	// ------------------------------------
 	input[type="radio"], input[type="checkbox"] {
 
 		+ label {
@@ -700,8 +711,8 @@ form {
 		> input[type="radio"], input[type="checkbox"] {
 
 			 // Custom Error message
-		  &[data-invalid]:not(.filled-in) + label:after,
-		  &:focus[data-invalid]:not(.filled-in) + label:after {
+		  &[data-invalid]:not(.filled-in) + label[data-error]:after,
+		  &:focus[data-invalid]:not(.filled-in) + label[data-error]:after {
 		    content: attr(data-error);
 		    width: 100%;
 		    color: $input-error-color;
@@ -919,6 +930,7 @@ form {
 	font: {
 		size: inherit;
 		style: italic;
+		weight: 200;
 	}
 	color: $iron;
 }
@@ -940,13 +952,25 @@ form {
 
 	> p , .prepared-to-edit {
 		float: left;
-		width: 94%;
+		width: 100%;
+		// width: 94%;
 	}
 }
 
 .field-text {
 	display: inline-block;
 	vertical-align: middle;
+}
+
+ul.field-and-button-edit {
+	@include base-list-grid;
+	> li {
+		&:not(:last-of-type) {
+			padding: {
+				right: 0;
+			}
+		}
+	}
 }
 
 .field-editing {
@@ -962,8 +986,9 @@ form {
 	}
 
 	.edit-field-text {
-		resize: none;
+		// resize: none;
 		border: 1px solid $silver;
+		padding: rem-calc(10 0 15);
 		@include box-shadow( 1px 1px 4px $iron inset );
 	}
 
@@ -989,7 +1014,7 @@ ul.list-data-editing, ul.list-info-editing {
 	    position: absolute;
 	    right: 10px;
 	    top: 0px;
-	    line-height: 1;
+	    line-height: 1.7em;
 	    list-style: normal;
 	    font: {
 	      size: rem-calc(24);
@@ -1031,6 +1056,10 @@ ul.list-info-editing {
 	  &.vtop { vertical-align: top !important; }
 	  &.vcenter { vertical-align: middle !important; }
 	  &.vbottom { vertical-align: bottom !important; }
+
+	  > i {
+	  	color: inherit;
+	  }
 	}
 
 	&:hover, &:focus {
@@ -1049,6 +1078,11 @@ ul.list-info-editing {
 					$colors-custom: false
 				);
 				@extend .circle-shadow;
+			}
+
+			&.invert-edit-button, &.invert-edit-button:hover, &.invert-edit-button:focus {
+				color: white;
+				border-color: white;
 			}
 		}
 	}
@@ -1109,6 +1143,7 @@ ul.list-info-editing {
 		height: auto;
     left: 50%;
     bottom: 6px;
+    margin-left: -#{(1em / 2)};
 	}
 
 	&:hover{

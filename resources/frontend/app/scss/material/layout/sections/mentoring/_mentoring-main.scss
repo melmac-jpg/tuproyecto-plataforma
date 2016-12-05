@@ -1,85 +1,106 @@
 // Styles for mentoring main
-//-------------------------
+//--------------------------
 %mentoring-main {
 
-  // buttons for create onmentoring
-  ul.buttons-create-mentoring {
-    margin: rem-calc(5 0 0);
+	.panel-content {
+		height: 100%;
+	}
 
-     > li {
-        list-style: outside none none;
-        display: inline-block;
-        vertical-align: middle;
-     }
-  }
+	// buttons for create onmentoring
+	ul.buttons-create-mentoring {
+		margin: rem-calc(5 0 0);
 
-  // container main of mentoring
-  #container-sections-mentoring {
-    background-color: $white;
-    @include box-shadow(1px 1px 5px $iron);
-    padding: rem-calc(5 25 25);
-  }
+		 > li {
+				list-style: outside none none;
+				display: inline-block;
+				vertical-align: middle;
+		 }
+	}
 
-  .top-nav-mentoring {
-    padding: rem-calc(15 0);
-  }
+	// container main of mentoring
+	#container-sections-mentoring {
+		height: 100%;
+		background-color: $white;
+		padding: rem-calc(5 25 25);
+	}
 
-  .section-content-mentoring {
-    .content {
-      padding: {
-        top: rem-calc(25);
-      }
-    }
-  }
+	.top-nav-mentoring {
+		padding: rem-calc(15 0);
+	}
 
-  // block filter
-  .block-filters-choice {
-    > label {
-      margin: {
-        bottom: rem-calc(10);
-      }
-    }
+	.section-content-mentoring {
+		.content {
+			padding: {
+				top: rem-calc(25);
+			}
+		}
+	}
 
-    .list-filters-container {
-      margin: {
-        top: rem-calc(20);
-      }
+	// block filter
+	.block-filters-choice {
+		> label {
+			margin: {
+				bottom: rem-calc(10);
+			}
+		}
 
-      ul.v-list-filters {
-        list-style: outside none none;
-      }
-    }
-  }
+		.list-filters-container {
+			margin: {
+				top: rem-calc(20);
+			}
 
-  .list-ordering {
-    margin:{
-      top: rem-calc(10);
-      bottom: rem-calc(40);
-    }
-  }
+			ul.v-list-filters {
+				list-style: outside none none;
+			}
+		}
+	}
 
-  .wrap-avatar-circle-mentoring {
-    position: relative;
-    display: inline-block;
+	.list-ordering {
+		margin:{
+			top: rem-calc(10);
+			bottom: rem-calc(40);
+		}
+	}
 
-    .circle-entrepreneurship {
-      position: absolute;
-      left: 0px;
-      bottom: -5px;
-      font-size: rem-calc(12);
-    }
-  }
+	.wrap-avatar-circle-mentoring {
+		position: relative;
+		display: inline-block;
 
-  //
-  .content-header-panel {
+		.circle-entrepreneurship {
+			position: absolute;
+			left: auto;
+			right: 0px;
+			bottom: 0px;
+			// font-size: rem-calc(12);
+		}
+	}
+
+	// mentors list
+	ul#list-mentoring-mentor {
+
+		@include redefine-padding-gb( rem-calc(0 15 30) );
+
+		> li {
+			.item-carduser-list, .item-wrap-list {
+				background-color: $gray-lighter;
+
+				&:hover {
+					background-color: $white;
+				}
+			}
+		}
+	}
+
+	//
+	.content-header-panel {
 		padding: {
 			top: rem-calc(25);
 			bottom: rem-calc(25);
 		}
 
-  	.hpanel-title {
-  		padding-left: rem-calc(15);
-  	}
+		.hpanel-title {
+			padding-left: rem-calc(15);
+		}
 
 		.editable-profile-circle {
 			position: relative;
@@ -89,5 +110,10 @@
 			height: rem-calc(90);
 			border: none;
 		}
-  }
+	}
+
+	// containers edit form
+	#container-form-expertise {
+		width: rem-calc(350);
+	}
 }

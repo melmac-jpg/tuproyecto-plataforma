@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 use TuProyecto;
 
-use Validator, DB, Auth, Input;
+use Validator, DB, Input, Auth, Log, Lang, URL, SendEmail;
 
 class ComentarioDiscusion extends Model
 {
@@ -129,6 +129,80 @@ class ComentarioDiscusion extends Model
 		$response->items = $comments;
    		return $response;
    	}
+
+	/**
+	 * Job Queue notification mail.
+	 */
+   	public function notification($job, $data)
+   	{
+   		try
+   		{
+			// Data discussion
+			$discussion = Discusion::select('discucion.*', 'discucion_institucion.codigo_institucion as institucion')
+				->join('param.discucion_institucion', function($join) use($data) {
+		       		$join->on('discucion.codigo_discucion', '=', 'discucion_institucion.codigo_discucion')
+						->where('discucion_institucion.codigo_institucion', '=', $data['codigo_institucion'])
+						->where('discucion_institucion.codigo_estado', '=', Estado::getState('active'));
+		      	})
+		      	->where('discucion.codigo_discucion', $data['codigo_discucion'])
+		      	->first();	
+
+			if(!$discussion instanceof Discusion) {
+				throw new \Exception("Error recuperando discusion, notification comentario discusion. {$data['codigo_discucion']}");
+			}
+	   		// Data comment
+   			$comment = Comentario::find($data['codigo_comentario']);
+			if(!$comment instanceof Comentario) {
+				throw new \Exception("Error recuperando comentario, notification comentario discusion. {$data['codigo_comentario']}");
+			}
+
+	   		//Data Comment Discussion
+			$participants = ComentarioDiscusion::select(DB::raw('DISTINCT(comentario.codigo_usuario) as codigo_usuario'), DB::raw("(CASE usuario.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE nombre_usuario END) as nombre_usuario"), 'correo_electronico')
+
+				->join('core.comentario', 'comentario_discucion.codigo_comentario', '=', 'comentario.codigo_comentario')
+				->join('seguridad.usuario', 'comentario.codigo_usuario', '=', 'usuario.codigo_usuario')
+				->join('core.discucion', 'comentario_discucion.codigo_discucion', '=', 'discucion.codigo_discucion')
+				->leftJoin('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario')
+
+				->where('comentario_discucion.codigo_estado', Estado::getState('active'))
+				->where('comentario_discucion.codigo_discucion', $discussion->codigo_discucion)
+				->whereNotIn('comentario.codigo_usuario', [$comment->codigo_usuario,$discussion->codigo_usuario])
+				->get();
+
+			// Mail notification
+			$data = [];
+			$data['_template'] = 'emails.discussion.notification';
+			$data['_inst'] = $discussion->institucion;
+
+			// Data Template
+			$data['comment'] = $comment->texto_comentario;
+			$data['_url_user_action'] = $comment->usuario->getProfileUrl();
+			$data['_name_user_action'] = $comment->usuario->nombre_usuario;
+			$data['url_discusion'] = URL::route('discusion.show', ['discusion' => sprintf("%s-%s", 'discusion', $discussion->codigo_discucion)], false);
+
+			foreach ($participants as $partaker) {
+				$data['_subject'] = Lang::get('discussion.mail.comment.subject', ['user' => $comment->usuario->nombre_usuario, 'owner' => $discussion->usuario->nombre_usuario]);
+				$data['_to'] = $partaker->correo_electronico;
+				$data['_to_name'] = $partaker->nombre_usuario;
+				// Send Mail Notification
+				SendEmail::notification($data);
+			}
+
+			if($comment->codigo_usuario != $discussion->codigo_usuario) {
+				// Send Mail Owner post discussion
+				$data['_subject'] = Lang::get('discussion.mail.subject.owner', ['user' => $comment->usuario->nombre_usuario]);
+				$data['_to'] = $discussion->usuario->correo_electronico;
+				$data['_to_name'] = $discussion->usuario->nombre_usuario;
+				SendEmail::notification($data);
+			}
+			
+		}catch(\Exception $e){
+			Log::error(sprintf('%s:%s', 'ComentarioDiscusion notification', $e->getMessage()));
+        }finally {
+        	// Delete Job
+			$job->delete();
+		}
+	}
 
    	/**
 	 * Defining Relations

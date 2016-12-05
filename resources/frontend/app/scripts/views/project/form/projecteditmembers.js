@@ -60,7 +60,7 @@ app || (app = {});
             // var attributes = this.model.toJSON();
             var attributes = {},
                 _this = this;
-            this.$fieldEditing.html( this.template(attributes) ); 
+            this.$fieldEditing.html( this.template(attributes) );
 
             // Initialize references
             this.$formEdit = this.$('#form-edit-project-members');
@@ -97,9 +97,9 @@ app || (app = {});
             } );
 
         	if( projectTeamModel.isNew() && projectTeamModel.id  !== null){
-                this.$wrapperData.append( '' ); 
+                this.$wrapperData.append( '' );
             }else{
-                this.$wrapperData.append( view.render().el ); 
+                this.$wrapperData.append( view.render().el );
             }
 
         },
@@ -117,7 +117,7 @@ app || (app = {});
         * Load spinner on the request
         */
         loadSpinner: function ( target, xhr, opts ) {
-            
+
             if( target instanceof Backbone.Collection )
                 window.Misc.setSpinner( this.$wrapperData );
         },
@@ -126,7 +126,7 @@ app || (app = {});
         * response of server
         */
         responseServer: function ( target, resp, opts ) {
-            
+
             window.Misc.removeSpinner({
                 'wrap': this.$el,
                 'direct': false
@@ -135,7 +135,7 @@ app || (app = {});
             if(resp.requestPost) {
                 // response success or error
                 var type = resp.success ? 'success' : 'alert',
-                    text = resp.success ? 
+                    text = resp.success ?
                         (resp.message !== undefined ? resp.message : '...')
                         : resp.errors;
 
@@ -151,7 +151,7 @@ app || (app = {});
 
                     text = listError;
                 }
-                 
+
                 var config = {
                     'text': text,
                     'type': type
@@ -167,7 +167,7 @@ app || (app = {});
 
                 this.$formEdit.find(':submit').removeClass('disabled');
                 window.Misc.showAlertBox( this.configAlert );
-            }  
+            }
         },
 
         /**
@@ -175,7 +175,7 @@ app || (app = {});
         * @param Object | jQuery $formReset
         */
         clearForm: function ($formReset) {
-            
+
             $formReset[0].reset();
             $formReset.find('[class*=chosen-select]')
                       .trigger("chosen:updated");
@@ -188,9 +188,9 @@ app || (app = {});
         onValidateEmail: function (e) {
 
             var _this = this,
-                email = (e !== undefined && e.type != 'opened' && $(e.currentTarget).length) ? 
-                            $(e.currentTarget).val() : 
-                                (!this.$fldEmail.length && e !== undefined ) ? 
+                email = (e !== undefined && e.type != 'opened' && $(e.currentTarget).length) ?
+                            $(e.currentTarget).val() :
+                                (!this.$fldEmail.length && e !== undefined ) ?
                                         this.$('#email').val() : this.$fldEmail.val(),
                 sendData = {
                     'email': email
@@ -198,14 +198,18 @@ app || (app = {});
 
             this.validateEmail(sendData, function (respState, respAlert, resp) {
 
-                window.Misc.removeSpinner({ 
+                window.Misc.removeSpinner({
                     'wrap': _this.$formEdit,
                     'direct': true
                 });
-                
+
                 if( respState ){
                     _this.$formEdit.find('#nombre_usuario').val(resp.labelname);
                     _this.$formEdit.find('#primer_apellido_persona').val(resp.labellastname);
+
+                    // reload function
+                    if( typeof window.initComponent.initConfigForm == 'function' )
+                        window.initComponent.initConfigForm();
 
                 }else{
 
@@ -241,7 +245,7 @@ app || (app = {});
                     if( resp.success !== undefined ){
 
                         var type = resp.success ? 'success' : 'alert',
-                            text = resp.success ? 
+                            text = resp.success ?
                                    (resp.message !== undefined ? resp.message : '')
                                    : resp.errors;
 
@@ -256,7 +260,7 @@ app || (app = {});
 
                             text = listError;
                         }
-                        
+
                         var conf = {
                             'text': text,
                             'type': type

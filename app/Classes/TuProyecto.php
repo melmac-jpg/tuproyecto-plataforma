@@ -165,21 +165,23 @@ class TuProyecto
 	  */
 	public static function breadcrumb($path = null)
 	{
-		$routes = explode('/', $path);
-		$breadcrumbs = array();
+		$routes = collect( explode('/', $path) );
+		$breadcrumbs = [];
 		// Path Home
-		$breadcrumbs[] = (object) array('title' => Lang::get('app.home'), 'url' => URL::to('/'));
+		$breadcrumbs[] = (object) ['title' => trans('app.home'), 'url' => url('/'), 'type' => 'home', 'current' => false, 'unavailable' => false];
+
+		// dd($routes);
 
 		$path_url = '';
 		foreach ($routes as $route) {
 			if($route) {
-				$current = false;
-				if( Request::segment(1) == strtolower(trim($route)) ){
-					$current = true;
-				}
+				$current = $routes->last() == strtolower(trim($route)) ? true : false;
+				$unavailable = false;
+
 				$path_url .= "/$route";
-				$title = str_replace("?"," : ",$route);
-				$breadcrumbs[] = (object) array('title' => $title, 'url' => $path_url, 'current' => $current);
+				$title = collect( explode('?', $route) )->first();
+
+				$breadcrumbs[] = (object) ['title' => $title, 'url' => $path_url, 'current' => $current, 'unavailable' => $unavailable];
 			}
 		}
 		return $breadcrumbs;
@@ -323,5 +325,33 @@ class TuProyecto
 	    // Strip any unwanted characters
 	    $string = preg_replace("/[^a-z0-9_\s-]/", "", $string);
 	    return $string;
+	}
+
+	/**
+	 *
+	 *
+	*/
+	public static function parseFileJSON($pathFile)
+	{
+		$jsonString = file_get_contents($pathFile);
+		$objFile = json_decode($jsonString, true);
+
+		return $objFile;
+	}
+
+	/**
+	 *
+	 *
+	*/
+	public static function assetEnv($assetsObj, $refFile = '', $onProduction = false)
+	{
+
+		if( !$onProduction ) {
+			return $refFile;
+
+		} else {
+
+			return $assetsObj[$refFile];
+		}
 	}
 }

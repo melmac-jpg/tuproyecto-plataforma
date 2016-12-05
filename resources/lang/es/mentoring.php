@@ -64,5 +64,9 @@ return array(
     'remove.mentoring.confirm' => 'Recuerda: Una vez cancelada la mentoría, tu sesión de mentoría vuelve a quedar disponible.',
 
     'notification.schedule' => 'Tu solicitud ha sido agendada para esta fecha.',
-    'notification.schedule.confirm' => 'Solicitud de mentoría ha sido confirmada.'
+    'notification.schedule.confirm' => 'Solicitud de mentoría ha sido confirmada.',
+
+    'mail.comment.subject' => ':user comentó tu asesoria.‏',
+    'mail.comment.body' => 'comentó tu asesoria.‏',
+    'mail.comment.view' => 'Ver comentarios'
 );

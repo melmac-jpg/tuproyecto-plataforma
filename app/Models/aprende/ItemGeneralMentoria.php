@@ -6,6 +6,10 @@ use Illuminate\Database\Eloquent\Model;
 
 use App\Models;
 
+use Cache, DB;
+
+use App\Estado;
+
 class ItemGeneralMentoria extends Model {
 	/**
 	 * The database table used by the model.
@@ -17,4 +21,22 @@ class ItemGeneralMentoria extends Model {
 	protected $primaryKey = 'codigo_item_general_mentoria';
 
 	public $timestamps = false;
+
+	/**
+    * getItemEvalPurchaseList List.
+    */
+    public static function getItemMentoriaList()
+    {
+        if (Cache::has('_itemevalmentoring_list')) {
+          return Cache::get('_itemevalmentoring_list');    
+        }
+
+        return Cache::rememberForever('_itemevalmentoring_list', function() {
+            $query = ItemGeneralMentoria::query();
+            $query->where('codigo_estado', '=', Estado::getState('active'));
+            $query->orderby('nombre_item_general_mentoria', 'asc');
+            return $query->get();    
+        });
+    }
+
 }

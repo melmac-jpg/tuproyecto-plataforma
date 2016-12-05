@@ -64,6 +64,19 @@
 	// 	background-color: #{$background-body};
 	// }
 }
+%inst-endbgcolor-secondary {
+	background-color: lighten($secondary-bg-color, $gradient-function-factor) !important;
+	// *{
+	// 	background-color: #{$background-body};
+	// }
+}
+%inst-dgradient-secondary {
+	@include gradient-diagonal($secondary-bg-color, lighten($secondary-bg-color, $gradient-function-factor));
+}
+%inst-vgradient-secondary {
+	@include gradient-vertical($secondary-bg-color, lighten($secondary-bg-color, $gradient-function-factor));
+}
+
 %box-bgcolor {
 	background-color: $lighter-blue;
 }

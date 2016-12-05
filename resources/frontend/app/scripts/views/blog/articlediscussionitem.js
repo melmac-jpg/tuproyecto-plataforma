@@ -80,7 +80,7 @@ app || (app = {});
             window.Misc.showMore({'container': this.$containerMore, 'maxlen': 260});
 
             //to render view of the comment list
-            this.viewComments = new window.app.ArticleDiscussionCommentListView({
+            this.viewComments = new window.app.DiscussionCommentListView({
                 el: this.$commentsList,
                 collection: this.collectionComments,
                 parameters: {
@@ -252,6 +252,7 @@ app || (app = {});
         * Event for store a comment
         */
         onStoreComment: function (e) {
+            
             e.preventDefault();
 
             var data = window.Misc.formToJson( e.target );

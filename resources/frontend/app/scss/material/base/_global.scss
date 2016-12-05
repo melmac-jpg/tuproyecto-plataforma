@@ -4,16 +4,23 @@
 */
 // Table of Contents
 // a. Styles Base
-// 01. Styles for images without url
-// 03. Styles for pagination
-// 04. Styles for List info
+// 01. Styles link close inside content
 // 05. Styles for starts rating
 // 08. Styles for user card
 // 09. Styles for share buttons
+// 10. Styles for calendars
+// 11. Styles for content notification
 
 // ==============
 // a. Styles Base
 // ==============
+
+a:focus {
+  outline: 0;
+}
+*:focus {
+	outline: 0;
+}
 
 .highlight-search {
 	color: $sky-blue !important;
@@ -41,86 +48,103 @@
 	}
 }
 
-// =================================
-// 01. Styles for images without url
-// =================================
-img.no-image {
+// custom initial list style
+ul {
+	list-style-type: initial;
+
+	li {
+		list-style-type: inherit;
+	}
+}
+
+.ui-autocomplete {
+	z-index: 1006;
+}
+
+// Styles for selection text
+.container-selection-text {
 	position: relative;
-	background-color: $smoke;
-	font: {
-		size: rem-calc(400);
-	};
-	color: transparent;
-	* {
-		border: none !important;
+	display: inline-block;
+	vertical-align: middle;
+	line-height: rem-calc(20);
+	padding: rem-calc(2 6);
+	padding-left: rem-calc(38);
+	width: 100%;
+	height: auto;
+	@include border-radius($global-rounded);
+	background: transparent;
+
+	&:hover {
+		background: $gray-cloud;
 	}
 
-	&:before{
-		color: $white;
-		position: absolute;
-		top: 50%;
-		left: 50%;
-		margin: {
-			top: -.5em;
-			left: -.5em;
-		}
-		font: {
-			size: 1em;
-		}
-	}
-	&[data-text]{
-		&:before{
-			left: 70%;
-			font: {
-				size: .7em;
-			}
-		}
-	}
 	&:after {
 		position: absolute;
-		content: attr(data-text);
-		color: $white;
 		top: 0px;
-		left: 0px;
-		font-size: 18px;
+		right: 0px;
+		content: '';
+		z-index: 1;
+		width: 15px;
+		height: 100%;
+		background-color: rgba($white, .7);
+		@include box-shadow(-12px 0px 16px $white);
+		@include side-radius(right, $global-rounded);
+	}
+
+	.activator-selection {
+		position: absolute;
+		top: 2px;
+		left: 6px;
+		cursor: pointer;
+		font-size: rem-calc(24);
+	}
+
+	.selection-text {
+    display: inline-block;
+    vertical-align: middle;
+		position: relative;
+		width: rem-calc(310);
+		max-width: 100%;
+    white-space: nowrap;
+		overflow-y: hidden;
+		overflow-x: auto;
+		// @include selection(transparent);
+	}
+}
+.tooltip {
+	&.was-copied {
+		background-color: $gray-concrete;
+		border: 1px solid $iron;
+		color: $secondary-color;
+
+		&.tip-top {
+			.nub {
+				border-color: $gray-concrete transparent transparent transparent;
+			}
+		}
 	}
 }
 
-// =========================
-// 03. Styles for pagination
-// =========================
-ul.pagination {
-	margin: rem-calc(15 0);
-	li{
-		a{
-			font:{
-				weight: 300;
-			}
-		}
-
-		&.current{
-			a, button{
-				@include box-shadow(1px 1px 4px $gainsboro);
-				@include border-radius(0px) ;
-			}
-		}
+// ===================================
+// 01. Styles link close inside content
+// ===================================
+a.content-close {
+	position: absolute;
+	top: 4px;
+	right: 13px;
+	line-height: 1;
+	font:{
+		weight: $font-weight-lighter;
+		size: rem-calc(22);
 	}
-}
+	cursor: pointer;
+	text-decoration: none !important;
+	color: $iron;
+	z-index: 90;
+	@include transition(all .2s linear 0s);
 
-// ========================
-// 04. Styles for List info
-// ========================
-ul.list-info-data {
-	> li{
-		list-style: outside none none;
-		font: {
-			size: rem-calc(12);
-		}
-		&:not(:last-of-type){
-			padding: {
-				bottom: rem-calc(5);
-			}
-		}
+	&:hover{
+		 @include text-shadow(0px 0px 3px rgba($black, .2));
 	}
 }
 
@@ -128,7 +152,8 @@ ul.list-info-data {
 // 05. Styles for starts rating
 // ============================
 .assessment-stars {
-	padding: rem-calc(8 0);
+	padding: rem-calc(5 0);
+	line-height: 1;
 
 	ul.list-stars-assessment {
 		margin: 0px;
@@ -148,9 +173,10 @@ ul.list-info-data {
 	}
 }
 
-.stars-rating:not(old){
+.stars-rating:not(old) {
   display        : inline-block;
   width          : 5em; //7.5em;
+  height  			 : 1em;
   overflow       : hidden;
   vertical-align : bottom;
   font-size: rem-calc(24);
@@ -168,6 +194,7 @@ ul.list-info-data {
 	  // background      : red;
 	  float           : right;
 	  background-size : contain;
+	  padding: 0 !important;
 
 		i[class*=star] {
 			@extend %font-mdi;
@@ -177,6 +204,10 @@ ul.list-info-data {
 			color: $base;
 			transition : all 0.2s linear;
 			// opacity : 0;
+		}
+
+		&:after, &:before {
+			display: none;
 		}
   }
 
@@ -337,15 +368,17 @@ ul.social-box-icons {
 		display: inline-block;
 
 		&:not(:first-child) {
-			margin-left: rem-calc(5);
+			margin-left: rem-calc(10);
 		}
 
 		a {
 			display: inline-block;
-			color: $gray-light;
+			color: $gray-base;
 			font: {
 				size: rem-calc(12);
 			}
+			margin: 0 !important;
+			text-transform: none !important;
 
 			&:hover, &.ilike {
 				color: $sky-blue;
@@ -499,31 +532,9 @@ ul.list-user-likes {
 	}
 }
 
-// Style link close inside content
-// -------------------------------
-a.content-close {
-	position: absolute;
-	top: 4px;
-	right: 13px;
-	line-height: 1;
-	font:{
-		weight: $font-weight-lighter;
-		size: rem-calc(22);
-	}
-	cursor: pointer;
-	text-decoration: none !important;
-	color: $iron;
-	z-index: 90;
-	@include transition(all .2s linear 0s);
-
-	&:hover{
-		 @include text-shadow(0px 0px 3px rgba($black, .2));
-	}
-}
-
-// ====================
-// Styles for calendars
-// ====================
+// ========================
+// 10. Styles for calendars
+// ========================
 .fc-unthemed {
 	.fc-toolbar{
 		h2{
@@ -565,7 +576,7 @@ ul.stages-friendship-user {
 
   	.btn-friendship {
 			margin: {
-				top: rem-calc(10);
+				top: 0;
 				bottom: 0;
 			}
 			padding: {
@@ -582,7 +593,7 @@ ul.stages-friendship-user {
 
 // social accounst list
 .social-accounts-container {
-	padding: rem-calc(12 0);
+	padding: rem-calc(0 0 12);
 
 	ul.list-social-accounts {
 		list-style: outside none none;
@@ -640,6 +651,10 @@ ul.format-countdown {
 	}
 }
 
+// ===================================
+// 11. Styles for content notification
+// ===================================
+
 // Styles notifications
 // --------------------
 .notify-quantity {
@@ -671,7 +686,7 @@ ul.format-countdown {
 		position: fixed !important;
 		width: 100% !important;
 		min-width: 100% !important;
-		height: 75% !important;
+		height: 70% !important;
 		max-height: 100% !important;
 
 		&.open {
@@ -682,6 +697,12 @@ ul.format-countdown {
 		&:before, &:after {
 			border: none !important;
 		}
+	}
+
+	.no-results-filter {
+		position: absolute;
+		width: 100%;
+		top: rem-calc(30);
 	}
 
 	ul.notifications-list {

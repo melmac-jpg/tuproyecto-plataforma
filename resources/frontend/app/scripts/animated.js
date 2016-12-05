@@ -31,6 +31,8 @@
 			this.configOffCanvas();
 			this.focusTo();
 			this.toggleMainMenu();
+			this.slidingDropdown();
+			this.toggleSignUp();
 		},
 
 		/**
@@ -94,6 +96,55 @@
 		},
 
 		/**
+		* sliding aside dropdown
+		*/
+		slidingDropdown: function () {
+
+			var _this = this;
+
+			// handler with click event
+			$(document).on('click', '.toggle-slide-drop', function(event) {
+				event.preventDefault();
+
+				// if browser window is least 1024px
+				if( $(window).width() <= 1024 ) {
+
+					if(!$('.content-filters-sidemenu').hasClass('dd')){
+
+						$('.content-filters-sidemenu').removeClass('dropdown-transition-md').addClass('dd');
+						$(event.currentTarget).removeClass('on');
+
+					}else{
+						$('.content-filters-sidemenu').removeClass('dd').addClass('dropdown-transition-md');
+						$(event.currentTarget).addClass('on');
+					}
+				}
+			});
+
+			// handler with resize window event
+			this.breakpointsDropdown();
+			$(window).on('resize load', function (event) {
+				_this.breakpointsDropdown();
+			});
+		},
+
+		/**
+		* breakpoints dropdown
+		*/
+		breakpointsDropdown: function () {
+			// if browser window is least 1024px
+			if( $(window).width() <= 1024 ) {
+
+				$('.content-filters-sidemenu').removeClass('dropdown-transition-md').addClass('dd');
+				$('.toggle-slide-drop').removeClass('on');
+
+			}else {
+				$('.content-filters-sidemenu').addClass('dropdown-transition-md').removeClass('dd');
+				$('.toggle-slide-drop').addClass('on');
+			}
+		},
+
+		/**
 		*
 		*/
 		dropdownsMotion: function () {
@@ -120,6 +171,7 @@
 
 				if( $(event.target).data('offcanvas') !== undefined ){
 					$('.left-off-canvas-menu').addClass('show-right-off-canvas');
+					$('.bottom-off-canvas-menu').addClass('show-top-off-canvas');
 
 					$btnToggle.addClass('active');
 					$btnToggle.removeClass('no-active');
@@ -131,6 +183,7 @@
 				var $btnToggle = $('.left-off-canvas-toggle.md-animated-icon.md-hamburger__icon');
 
 				$('.left-off-canvas-menu').removeClass('show-right-off-canvas');
+				$('.bottom-off-canvas-menu').removeClass('show-top-off-canvas');
 
 				$btnToggle.removeClass('active');
 				$btnToggle.addClass('no-active');
@@ -156,26 +209,33 @@
 		* toggle main menu
 		*/
 		toggleMainMenu: function () {
-			$(document).off('click', '.main-menu-toggle');
-			$(document).on('click', '.main-menu-toggle', function (event) {
+			$(document).off('click', '.md-hamburger-close__icon');
+			$(document).on('click', '.md-hamburger-close__icon', function (event) {
 				event.preventDefault();
 
 				var $toggleMenu = $(this),
 					$topMenuOpts = $('#topmenu-main-options');
+					isActive = $toggleMenu.hasClass('active');
 
-				if( $toggleMenu.hasClass('active') ) {
+				$toggleMenu.toggleClass('active', !isActive);
+				$toggleMenu.toggleClass('no-active', isActive);
 
-					$toggleMenu.removeClass('active');
-					$toggleMenu.addClass('no-active');
-					$topMenuOpts.removeClass('show-topmenu-options');
-					$('body').css('overflow', 'auto');
-
-				}else {
-					$toggleMenu.addClass('active');
-					$toggleMenu.removeClass('no-active');
-					$topMenuOpts.addClass('show-topmenu-options');
-					$('body').css('overflow', 'hidden');
+				if( $toggleMenu.hasClass('main-menu-toggle') ) {
+					$topMenuOpts.toggleClass('show-topmenu-options', !isActive);
+					$('body').css('overflow', isActive ? 'auto' : 'hidden');
 				}
+			});
+		},
+
+		/**
+		*
+		*/
+		toggleSignUp: function () {
+
+			$(document).on('click', '.show-strip-signup', function (event) {
+				event.preventDefault();
+
+				$('.strip-sign-up-mobile').slideToggle('fast');
 			});
 		}
 	};

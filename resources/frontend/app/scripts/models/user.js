@@ -26,6 +26,7 @@ app || (app = {});
             'fecha_nacimiento_usuario': '',
             'codigo_ciudad': 0,
             'codigo_usuario_institucion': 0,
+            'codigo_especialidad': 0,
             'rol_usuario_institucion': '',
             'nombre_ciudad': '',
             'nombre_pais': '',
@@ -54,7 +55,9 @@ app || (app = {});
             'srcparams': '',
             'codigo_concepto_institucion': 0,
             'tipo_usuario': 0,
-            'forma_ayuda_mentoria': ''
+            'forma_ayuda_mentoria': '',
+            'stage_mentoring': 0,
+            'codigo_especialidad': 0
         },
 
         /**
@@ -73,6 +76,38 @@ app || (app = {});
         * @param Object attrs. modified attributes model
         */
         validate: function (attrs) {
+
+        },
+
+        /**
+        * reset attributes in default
+        */
+        resetAttrs: function (opts) {
+            opts || (opts = {});
+
+            var setAttrs = {};
+            setAttrs[this.idAttribute] = null;
+
+            this.clear({silent:true});
+            _.extend(setAttrs, this.defaults);
+            this.set( setAttrs, opts );
+        },
+
+        /**
+        * return to url initial
+        */
+        returnToUrlRoot: function () {
+            // redefine the URI
+            this.url = function () {
+                var base =
+                    _.result(this, 'urlRoot') ||
+                    _.result(this.collection, 'url') ||
+                    urlError();
+
+                if (this.isNew()) return base;
+                var id = this.get(this.idAttribute);
+                return base.replace(/[^\/]$/, '$&/') + encodeURIComponent(id);
+            };
         }
 
     });

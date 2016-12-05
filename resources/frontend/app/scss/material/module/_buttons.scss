@@ -6,137 +6,201 @@
 //
 // Variables
 //
-$box-shadow-button: 2px 2px 6px $iron !default;
-$box-shadow-button-active: 0px 1px 4px $gainsboro !default;
+$box-shadow-button: 0px 2px 6px rgba($black, .3) !default;
+$box-shadow-button-active: 0px 2px 12px rgba($black, .3) !default;
 
-button, .button {
-	text-transform: uppercase;
-	text-decoration: none;
+@if $include-html-button-classes {
+	button, .button {
+		// Foundation's styles
+		@include button-base;
+    @include button-size;
+    @include button-style;
 
-	&:hover, &:focus {
+    @include single-transition(background-color);
+
+    &.secondary { @include button-style($bg:$secondary-button-bg-color, $bg-hover:$secondary-button-bg-hover, $border-color:$secondary-button-border-color); }
+    &.success   { @include button-style($bg:$success-button-bg-color, $bg-hover:$success-button-bg-hover, $border-color:$success-button-border-color); }
+    &.alert     { @include button-style($bg:$alert-button-bg-color, $bg-hover:$alert-button-bg-hover, $border-color:$alert-button-border-color); }
+    &.warning   { @include button-style($bg:$warning-button-bg-color, $bg-hover:$warning-button-bg-hover, $border-color:$warning-button-border-color); }
+    &.info      { @include button-style($bg:$info-button-bg-color, $bg-hover:$info-button-bg-hover, $border-color:$info-button-border-color); }
+
+    &.large  { @include button-size($padding:$button-lrg); }
+    &.small  { @include button-size($padding:$button-sml); }
+    &.tiny   { @include button-size($padding:$button-tny); }
+    &.expand { @include button-size($padding:null, $full-width:true); }
+
+    &.left-align  { text-align: left; text-indent: rem-calc(12); }
+    &.right-align { text-align: right; padding-right: rem-calc(12); }
+
+    &.radius { @include button-style($bg:false, $radius:true); }
+    &.round  { @include button-style($bg:false, $radius:$button-round); }
+
+    &.disabled, &[disabled] { @include button-style($bg:$button-bg-color, $disabled:true, $bg-hover:$button-bg-hover, $border-color:$button-border-color);
+      &.secondary { @include button-style($bg:$secondary-button-bg-color, $disabled:true, $bg-hover:$secondary-button-bg-hover, $border-color:$secondary-button-border-color); }
+      &.success { @include button-style($bg:$success-button-bg-color, $disabled:true, $bg-hover:$success-button-bg-hover, $border-color:$success-button-border-color); }
+      &.alert { @include button-style($bg:$alert-button-bg-color, $disabled:true, $bg-hover:$alert-button-bg-hover, $border-color:$alert-button-border-color); }
+      &.warning { @include button-style($bg:$warning-button-bg-color, $disabled:true, $bg-hover:$warning-button-bg-hover, $border-color:$warning-button-border-color); }
+      &.info { @include button-style($bg:$info-button-bg-color, $disabled:true, $bg-hover:$info-button-bg-hover, $border-color:$info-button-border-color); }
+    }
+
+		// Custome styles
+		text-transform: uppercase;
 		text-decoration: none;
-	}
 
-	// reset case
-	&.btn-lowerc, &.btn-resetc {
-		text-transform: none !important;
-	}
+		&:hover, &:focus {
+			text-decoration: none;
+		}
 
-	// button forn weights
-	&.btn-bold, &.bold-btn {
-		font-weight: $font-weight-bold !important;
-	}
+		// reset case
+		&.btn-lowerc, &.btn-resetc {
+			text-transform: none !important;
+		}
 
-	&.sky-blue { @include button-style($bg:$sky-blue, $bg-hover:$sky-blue-button-bg-hover, $border-color:$sky-blue-button-border-color); }
+		// button forn weights
+		&.btn-bold, &.bold-btn {
+			font-weight: $font-weight-bold !important;
+		}
 
-	&.purple-blue { @include button-style($bg:$purple-blue, $bg-hover:$sky-blue-button-bg-hover, $border-color:$sky-blue-button-border-color); }
+		&.sky-blue { @include button-style($bg:$sky-blue, $bg-hover:$sky-blue-button-bg-hover, $border-color:$sky-blue-button-border-color); }
 
-	&.white { @include button-style($bg:$white, $bg-hover: scale-color($white, $lightness: -5%), $border-color: scale-color($white, $lightness: -5%)); }
+		&.purple-blue { @include button-style($bg:$purple-blue, $bg-hover:$sky-blue-button-bg-hover, $border-color:$sky-blue-button-border-color); }
 
-  &.white-skyblue { @include button-style($bg:$white, $bg-hover: scale-color($white, $lightness: -5%), $border-color: scale-color($white, $lightness: -5%));
-  	color: $sky-blue;
-  }
-  &.secondary-skyblue {
-    @include button-style($bg:$secondary-color, $bg-hover:$secondary-button-bg-hover, $border-color:$secondary-button-border-color);
-    color: $sky-blue;
-  }
-  &.social-btn-facebook, &.facebook {
-    @include button-style($bg:$facebook-color, $bg-hover: scale-color($facebook-color, $lightness: $button-function-factor), $border-color: scale-color($facebook-color, $lightness: $button-function-factor));
-    color: $white;
-  }
-  &.social-btn-twitter, &.twitter {
-    @include button-style($bg:$twitter-color, $bg-hover: scale-color($twitter-color, $lightness: $button-function-factor), $border-color: scale-color($twitter-color, $lightness: $button-function-factor));
-    color: $white;
-  }
-  &.social-btn-linkedin, &.linkedin {
-    @include button-style($bg:$linkedin-color, $bg-hover: scale-color($linkedin-color, $lightness: $button-function-factor), $border-color: scale-color($linkedin-color, $lightness: $button-function-factor));
-    color: $white;
-  }
+		&.white { @include button-style($bg:$white, $bg-hover: scale-color($white, $lightness: -5%), $border-color: scale-color($white, $lightness: -5%)); }
 
-
-	// buttons disabled
-	&.disabled, &[disabled] {
-		&.sky-blue { @include button-style($bg:$sky-blue, $disabled:true, $bg-hover:$sky-blue-button-bg-hover, $border-color:$sky-blue-button-border-color); }
-		&.purple-blue{ @include button-style($bg:$purple-blue, $disabled:true, $bg-hover:$sky-blue-button-bg-hover, $border-color:$sky-blue-button-border-color); }
-
-		&.white{ @include button-style($bg:$white, $disabled:true, $bg-hover: scale-color($white, $lightness: -5%), $border-color: scale-color($white, $lightness: -5%)); }
-
-		&.white-skyblue { @include button-style($bg:$white, $disabled:true, $bg-hover: scale-color($white, $lightness: -5%), $border-color: scale-color($white, $lightness: -5%));
+	  &.white-skyblue { @include button-style($bg:$white, $bg-hover: scale-color($white, $lightness: -5%), $border-color: scale-color($white, $lightness: -5%));
 	  	color: $sky-blue;
 	  }
 	  &.secondary-skyblue {
-	    @include button-style($bg:$secondary-color, $disabled:true, $bg-hover:$secondary-button-bg-hover, $border-color:$secondary-button-border-color);
+	    @include button-style($bg:$secondary-color, $bg-hover:$secondary-button-bg-hover, $border-color:$secondary-button-border-color);
 	    color: $sky-blue;
 	  }
 	  &.social-btn-facebook, &.facebook {
-	    @include button-style($bg:$facebook-color, $disabled:true, $bg-hover: scale-color($facebook-color, $lightness: $button-function-factor), $border-color: scale-color($facebook-color, $lightness: $button-function-factor));
+	    @include button-style($bg:$facebook-color, $bg-hover: scale-color($facebook-color, $lightness: $button-function-factor), $border-color: scale-color($facebook-color, $lightness: $button-function-factor));
 	    color: $white;
 	  }
 	  &.social-btn-twitter, &.twitter {
-	    @include button-style($bg:$twitter-color, $disabled:true, $bg-hover: scale-color($twitter-color, $lightness: $button-function-factor), $border-color: scale-color($twitter-color, $lightness: $button-function-factor));
+	    @include button-style($bg:$twitter-color, $bg-hover: scale-color($twitter-color, $lightness: $button-function-factor), $border-color: scale-color($twitter-color, $lightness: $button-function-factor));
 	    color: $white;
 	  }
 	  &.social-btn-linkedin, &.linkedin {
-	    @include button-style($bg:$linkedin-color, $disabled:true, $bg-hover: scale-color($linkedin-color, $lightness: $button-function-factor), $border-color: scale-color($linkedin-color, $lightness: $button-function-factor));
+	    @include button-style($bg:$linkedin-color, $bg-hover: scale-color($linkedin-color, $lightness: $button-function-factor), $border-color: scale-color($linkedin-color, $lightness: $button-function-factor));
 	    color: $white;
+	  }
+	  &.inst-secondary-outline {
+			@include button-style($bg: transparent, $bg-hover: $secondary-button-bg-hover, $border-color: $secondary-color);
+			color: $secondary-color;
+
+			&:hover, &:focus {
+				color: $white;
+			}
+		}
+
+	  &.btn-view-more {
+	  	background-color: transparent;
+	  	color: $base;
+	  	border: none;
+	  	border-top: 1px solid $hr-border-color;
+	  }
+
+		// buttons disabled
+		&.disabled, &[disabled] {
+			&.sky-blue { @include button-style($bg:$sky-blue, $disabled:true, $bg-hover:$sky-blue-button-bg-hover, $border-color:$sky-blue-button-border-color); }
+			&.purple-blue{ @include button-style($bg:$purple-blue, $disabled:true, $bg-hover:$sky-blue-button-bg-hover, $border-color:$sky-blue-button-border-color); }
+
+			&.white{ @include button-style($bg:$white, $disabled:true, $bg-hover: scale-color($white, $lightness: -5%), $border-color: scale-color($white, $lightness: -5%)); }
+
+			&.white-skyblue { @include button-style($bg:$white, $disabled:true, $bg-hover: scale-color($white, $lightness: -5%), $border-color: scale-color($white, $lightness: -5%));
+		  	color: $sky-blue;
+		  }
+		  &.secondary-skyblue {
+		    @include button-style($bg:$secondary-color, $disabled:true, $bg-hover:$secondary-button-bg-hover, $border-color:$secondary-button-border-color);
+		    color: $sky-blue;
+		  }
+		  &.social-btn-facebook, &.facebook {
+		    @include button-style($bg:$facebook-color, $disabled:true, $bg-hover: scale-color($facebook-color, $lightness: $button-function-factor), $border-color: scale-color($facebook-color, $lightness: $button-function-factor));
+		    color: $white;
+		  }
+		  &.social-btn-twitter, &.twitter {
+		    @include button-style($bg:$twitter-color, $disabled:true, $bg-hover: scale-color($twitter-color, $lightness: $button-function-factor), $border-color: scale-color($twitter-color, $lightness: $button-function-factor));
+		    color: $white;
+		  }
+		  &.social-btn-linkedin, &.linkedin {
+		    @include button-style($bg:$linkedin-color, $disabled:true, $bg-hover: scale-color($linkedin-color, $lightness: $button-function-factor), $border-color: scale-color($linkedin-color, $lightness: $button-function-factor));
+		    color: $white;
+		  }
+		}
+
+		// buttons sizes
+		&.xtiny { @include button-size($padding:$button-xtny); font-size: $button-font-xtny; }
+		&.xsmall { @include button-size($padding:$button-xsml); font-size: $button-font-xsml; }
+		&.xmedium { @include button-size($padding:$button-xmed); font-size: $button-font-xmed; }
+		&.expand { @include button-size($padding:null,$full-width:true); }
+
+		// button shadow
+		&.btn-shadow {
+			@include box-shadow( $box-shadow-button !important );
+		}
+
+		// buttons social
+		&.social-btn-register {
+			padding: {
+				left: rem-calc(20);
+				right: rem-calc(10);
+			}
+		}
+
+		// button clean margin
+		&.btn-clean-margin {
+			margin: 0;
+		}
+
+	  .icon-btn {
+	    vertical-align: middle;
+	    font-size: 1.4em;
+	    margin: {
+	      right: rem-calc(5);
+	    }
+	  }
+
+	  // modal close button
+	  &.#{$close-reveal-modal-class} {
+	    color: inherit !important;
+	    position: static !important;
+
+	    font: {
+	      family: $button-font-family !important;
+	      weight: $button-font-weight !important;
+	    }
+	    line-height: normal !important;
+
+	    &.xtiny{ @include button-size($padding:$button-xtny); font-size: $button-font-xtny; }
+	    &.tiny{ @include button-size($padding:$button-tny); }
+	    &.small{ @include button-size($padding:$button-sml); }
+	    &.medium{ @include button-size($button-med); }
+	    &.large{ @include button-size($padding:$button-lrg); }
+
+	    &.xtiny { @include button-size($padding:$button-xtny); font-size: $button-font-xtny; }
+			&.xsmall { @include button-size($padding:$button-xsml); font-size: $button-font-xsml; }
+			&.xmedium { @include button-size($padding:$button-xmed); font-size: $button-font-xmed; }
+			&.expand { @include button-size($padding:null,$full-width:true); }
+
+	    &:hover{
+	      text-decoration: none;
+	    }
+
+	    &:not(.white) {
+	    	color: $white !important;
+	    }
 	  }
 	}
 
-	// buttons sizes
-	&.xtiny { @include button-size($padding:$button-xtny); font-size: $button-font-xtny; }
-	&.xsmall { @include button-size($padding:$button-xsml); font-size: $button-font-xsml; }
-	&.xmedium { @include button-size($padding:$button-xmed); font-size: $button-font-xmed; }
-	&.expand { @include button-size($padding:null,$full-width:true); }
+	//firefox 2px fix
+  button::-moz-focus-inner {border:0; padding:0;}
 
-	// button shadow
-	&.btn-shadow {
-		@include box-shadow( $box-shadow-button !important );
-	}
-
-	// buttons social
-	&.social-btn-register {
-		padding: {
-			left: rem-calc(20);
-			right: rem-calc(10);
-		}
-	}
-
-	// button clean margin
-	&.btn-clean-margin {
-		margin: 0;
-	}
-
-  .icon-btn {
-    vertical-align: middle;
-    font-size: 1.4em;
-    margin: {
-      right: rem-calc(5);
-    }
-  }
-
-  // modal close button
-  &.#{$close-reveal-modal-class} {
-    color: inherit !important;
-    position: static !important;
-
-    font: {
-      family: $button-font-family !important;
-      weight: $button-font-weight !important;
-    }
-    line-height: normal !important;
-
-    &.xtiny{ @include button-size($padding:$button-xtny); font-size: $button-font-xtny; }
-    &.tiny{ @include button-size($padding:$button-tny); }
-    &.small{ @include button-size($padding:$button-sml); }
-    &.medium{ @include button-size($button-med); }
-    &.large{ @include button-size($padding:$button-lrg); }
-
-    &:hover{
-      text-decoration: none;
-    }
-
-    &:not(.white) {
-    	color: $white !important;
+  @media #{$medium-up} {
+    button, .button {
+      @include button-base($style:false, $display:inline-block);
+      @include button-size($padding:false, $full-width:false);
     }
   }
 }

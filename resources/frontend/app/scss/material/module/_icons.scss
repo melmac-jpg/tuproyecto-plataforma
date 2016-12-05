@@ -23,7 +23,7 @@ $material-transition-icon-timing-function: ease !default;
 $material-transition-icon-delay: 0s !default;
 
 // 01. Styles for material icons
-// --------------------------
+// -----------------------------
 .#{$material-animated-icon-prefix} {
 	position: relative;
 	display: inline-block;
@@ -97,6 +97,7 @@ $material-transition-icon-delay: 0s !default;
 	.md-hamburger__layer {
 		height: .1em;
 		background-color: $tabbar-menu-icon-color;
+		@include border-radius(3px);
 
 		&:before, &:after {
 			content: '';
@@ -106,6 +107,7 @@ $material-transition-icon-delay: 0s !default;
 			width: inherit;
 			height: .1em;
 			background: inherit;
+			@include border-radius(3px);
 			@include animation-duration($material-animated-icon-duration);
 			@include animation-timing-function($material-animated-icon-timing-function);
 			@include animation-delay($material-animated-icon-delay);
@@ -198,7 +200,7 @@ $material-transition-icon-delay: 0s !default;
 		}
 		&.secondary {
 			color: $white;
-			background-color: scale-color($secondary-color, $lightness: -10%);
+			background-color: $secondary-color;
 		}
 		&.purple-blue {
 			color: $white;
@@ -219,6 +221,10 @@ $material-transition-icon-delay: 0s !default;
 		&.gray-light {
 			color: $white;
 			background-color: $gray-light;
+		}
+		&.gray-lighter {
+			color: $white;
+			background-color: $gray-lighter-alt;
 		}
 		&.gray-dark {
 			color: $white;
@@ -406,4 +412,31 @@ $material-transition-icon-delay: 0s !default;
 		$sizes-custom: true,
 		$has-transition: true
 	);
+
+	&.investor {
+		background-color: $color-investor;
+
+		&.invert {
+			background-color: $white;
+			color: $color-investor;
+		}
+	}
+
+	&.entrepreneur {
+		background-color: $color-entrepreneur;
+
+		&.invert {
+			background-color: $white;
+			color: $color-entrepreneur;
+		}
+	}
+
+	&.mentor {
+		background-color: $color-mentor;
+
+		&.invert {
+			background-color: $white;
+			color: $color-mentor;
+		}
+	}
 }

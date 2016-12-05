@@ -30,57 +30,12 @@ class Terpel
     }
 
    	/**
-	 * Custom actions insert register terpel.
-	 * 
- 	 * @var Array request $request 
- 	 * @var Encuesta $survey data 
-	 */
-	public static function register(Encuesta $survey, $request) 
-	{ 
-		// Valid survey
-		if(isset($request['pregunta_561'])) {
-			$answer = RespuestaEncuesta::where('respuesta_encuesta.codigo_pregunta_encuesta', 561)->where('respuesta_encuesta.texto_respuesta_encuesta', $request['pregunta_561'])->first();
-			if($answer instanceof RespuestaEncuesta) {
-				return "Ya se encuentra registrado una institución con este código DANE.";
-			}
-		}
-
-		if( (!isset($request['pregunta_570']) && !isset($request['pregunta_571'])) || ($request['pregunta_570'] == 0 && $request['pregunta_571'] == 0) ) {
-			return "Debe ingresar el número total de estudiantes de primaria y/o secundaria de la institución.";
-		}
-
-		// prepare data user
-		$data = [];
-		$data['correo_electronico'] =  isset($request['pregunta_576']) ? trim($request['pregunta_576']) :'';
-		$data['nombre_usuario'] =  isset($request['pregunta_578']) ? trim($request['pregunta_578']) :'';
-		$data['primer_apellido_persona'] =  isset($request['pregunta_580']) ? trim($request['pregunta_580']) :'';
-		$data['segundo_apellido_persona'] =  isset($request['pregunta_581']) ? trim($request['pregunta_581']) :'';
-		$data['password'] =  isset($request['pregunta_577']) ? $request['pregunta_577'] :'';
-		
-		$user = Usuario::getUserMail($data['correo_electronico']);
-		if($user instanceof Usuario) {
-			$userSurvey = UsuarioEncuesta::where('codigo_encuesta', '=', $survey->codigo_encuesta)->where('codigo_usuario', '=', $user->codigo_usuario)->first();
-			if($userSurvey instanceof UsuarioEncuesta) {
-				return "Ya se encuentra registrado un docente líder con este correo electrónico.";
-			}
-		}else{
-			$user = Usuario::store($data);
-			if(RegistroSesion::getConfirmEmail()) {
-				Usuario::sendConfirmacionEmail($user);
-			}	
-			UsuarioInstitucion::getUserInstitution($user->codigo_usuario);
-		}
-
-		return $user;
-	}
-
-   	/**
 	 * Custom actions create project terpel.
-	 * 
- 	 * @var Array request $request 
- 	 * @var Encuesta $survey data 
+	 *
+ 	 * @var Array request $request
+ 	 * @var Encuesta $survey data
 	 */
-	public static function project(Encuesta $survey, $request) 
+	public static function project(Encuesta $survey, $request)
 	{
 		// Valid survey
 		// Validar maximo 2 tematicas por proyecto
@@ -88,8 +43,8 @@ class Terpel
 		$query->select('opcion_encuesta.codigo_pregunta_encuesta', 'codigo_opcion_encuesta', 'texto_opcion_encuesta');
 		$query->join('core.pregunta_encuesta', 'opcion_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
 		$query->where('pregunta_encuesta.codigo_estado', Estado::getState('active'));
-		$query->where('pregunta_encuesta.codigo_encuesta', $survey->codigo_encuesta);	
-		$query->where('pregunta_encuesta.codigo_grupo_pregunta_encuesta', 12);	
+		$query->where('pregunta_encuesta.codigo_encuesta', $survey->codigo_encuesta);
+		$query->where('pregunta_encuesta.codigo_grupo_pregunta_encuesta', 12);
 		$thematics = $query->get();
 
 		$ctrThematics = 0;
@@ -98,16 +53,19 @@ class Terpel
 				$ctrThematics ++;
 			}
 		}
-		if($ctrThematics > 2) {
-			return "No puede seleccionar más de dos temáticas y/o subtemáticas abordar por el proyecto, por favor seleccione únicamente las dos principales. ";
+		if($ctrThematics == 0) {
+			return "Seleccione dos temáticas y/o subtemáticas abordar por el proyecto.";
 		}
-		
+		if($ctrThematics > 2) {
+			return "No puede seleccionar más de dos temáticas y/o subtemáticas abordar por el proyecto, por favor seleccione únicamente las dos principales.";
+		}
+
 		// Validate Numbers students for grade
 		$query = PreguntaEncuesta::query();
 		$query->select('pregunta_encuesta.codigo_pregunta_encuesta');
 		$query->where('pregunta_encuesta.codigo_estado', Estado::getState('active'));
-		$query->where('pregunta_encuesta.codigo_encuesta', $survey->codigo_encuesta);	
-		$query->where('pregunta_encuesta.codigo_grupo_pregunta_encuesta', 10);	
+		$query->where('pregunta_encuesta.codigo_encuesta', $survey->codigo_encuesta);
+		$query->where('pregunta_encuesta.codigo_grupo_pregunta_encuesta', 10);
 		$questions = $query->get();
 
 		$sumanswers = 0;
@@ -134,11 +92,11 @@ class Terpel
 			// Create entity
 			$entity = new Entidad;
 			if ($entity->isValid($data)) {
-					
+
 				DB::beginTransaction();
 				try {
 
-					// Valid answers survey		
+					// Valid answers survey
 					$nameInstitution = RespuestaEncuesta::where('respuesta_encuesta.codigo_pregunta_encuesta', 560)->where('respuesta_encuesta.codigo_usuario',Auth::user()->codigo_usuario)->first();
 
 					$cityInstitution = RespuestaEncuesta::where('respuesta_encuesta.codigo_pregunta_encuesta', 562)->where('respuesta_encuesta.codigo_usuario',Auth::user()->codigo_usuario)->first();
@@ -172,7 +130,7 @@ class Terpel
 									throw new \Exception('tag not found');
 								}
 								$user->tags()->attach($tag);
-							}	
+							}
 						}
 					}
 
@@ -191,7 +149,7 @@ class Terpel
 		   			$entity->seg_codigo_usuario = Auth::user()->codigo_usuario;
 		   			$entity->codigo_clase_empre_insti = self::getClassEntrepreneurship('entrepreneurship');
 		   			$entity->save();
-			   		
+
 		   			// Data Entity
 		   			$dataEntity = new DatoEntidad;
 		            $dataEntity->codigo_usuario_institucion = $userInstitution->codigo_usuario_institucion;
@@ -209,11 +167,11 @@ class Terpel
 				}
 			}
 			return $entity->errors;
-		
+
 		}else{
 			DB::beginTransaction();
 			try {
-			
+
 				// Update entity
 	    		$user->nombre_usuario = $data['nombre_usuario'];
 	    		$user->biografia_usuario = $data['biografia_usuario'];
@@ -221,7 +179,7 @@ class Terpel
 	    		$user->save();
 
 	    		// Elimino respuestas encuesta para tematicas
-				$sql = "DELETE FROM core.respuesta_encuesta USING core.pregunta_encuesta WHERE respuesta_encuesta.codigo_pregunta_encuesta = pregunta_encuesta.codigo_pregunta_encuesta AND pregunta_encuesta.codigo_encuesta = ? AND pregunta_encuesta.codigo_estado = ? AND pregunta_encuesta.codigo_grupo_pregunta_encuesta = ? AND respuesta_encuesta.codigo_usuario = ?";        
+				$sql = "DELETE FROM core.respuesta_encuesta USING core.pregunta_encuesta WHERE respuesta_encuesta.codigo_pregunta_encuesta = pregunta_encuesta.codigo_pregunta_encuesta AND pregunta_encuesta.codigo_encuesta = ? AND pregunta_encuesta.codigo_estado = ? AND pregunta_encuesta.codigo_grupo_pregunta_encuesta = ? AND respuesta_encuesta.codigo_usuario = ?";
 				$status = DB::delete($sql, [$survey->codigo_encuesta, Estado::getState('active'), 12, Auth::user()->codigo_usuario]);
 
 				// Tags user tematicas
@@ -234,7 +192,7 @@ class Terpel
 								throw new \Exception('tag not found');
 							}
 							$user->tags()->attach($tag);
-						}	
+						}
 					}else{
 						if($tags->contains('texto_tag', $thematic->texto_opcion_encuesta)){
 							$tag = $tags->where('texto_tag', $thematic->texto_opcion_encuesta)->first();
@@ -242,7 +200,7 @@ class Terpel
 						}
 					}
 				}
-				
+
 				DB::commit();
 				return $user;
 			}catch(\Exception $e){
@@ -251,15 +209,15 @@ class Terpel
 				return trans('app.exception');
 			}
 		}
-	}	
+	}
 
 	/**
 	 * Get project user terpel.
-	 * 
- 	 * @var Array request $request 
- 	 * @var Encuesta $survey data 
+	 *
+ 	 * @var Array request $request
+ 	 * @var Encuesta $survey data
 	 */
-	public static function entity() 
+	public static function entity()
 	{
 		$query = Usuario::query();
 		$query->join('core.entidad', 'usuario.codigo_usuario', '=', 'entidad.codigo_usuario');
@@ -276,11 +234,11 @@ class Terpel
 
    	/**
 	 * Custom actions create survey haz terpel.
-	 * 
- 	 * @var Array request $request 
- 	 * @var Encuesta $survey data 
+	 *
+ 	 * @var Array request $request
+ 	 * @var Encuesta $survey data
 	 */
-	public static function haz(Encuesta $survey, $request) 
+	public static function haz(Encuesta $survey, $request)
 	{
 		$response = new \stdClass();
 		$response->success = true;
@@ -288,8 +246,8 @@ class Terpel
 		$query = PreguntaEncuesta::query();
 		$query->select('pregunta_encuesta.codigo_pregunta_encuesta');
 		$query->where('pregunta_encuesta.codigo_estado', Estado::getState('active'));
-		$query->where('pregunta_encuesta.codigo_encuesta', $survey->codigo_encuesta);	
-		$query->where('pregunta_encuesta.codigo_grupo_pregunta_encuesta', 11);	
+		$query->where('pregunta_encuesta.codigo_encuesta', $survey->codigo_encuesta);
+		$query->where('pregunta_encuesta.codigo_grupo_pregunta_encuesta', 11);
 		$questions = $query->get();
 
 		$sumanswers = 0;

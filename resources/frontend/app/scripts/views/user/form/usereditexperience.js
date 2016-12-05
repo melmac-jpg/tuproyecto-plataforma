@@ -16,8 +16,8 @@ app || (app = {});
         template: _.template( ($('#edit-user-experience-form-tpl').html() || '') ),
         events: {
             'submit #form-edit-user-experience': 'onEditForm',
-            'blur .edit-field-text': 'onEditForm',
-            'keydown .edit-field-text': 'revertOnEscape'
+            'keydown .edit-field-text': 'revertOnEscape',
+            // 'blur .edit-field-text': 'onEditForm'
         },
 
         /**
@@ -43,6 +43,10 @@ app || (app = {});
             // Initialize references
             this.$editFieldTxt = this.$('.edit-field-text');
             this.$formEdit = this.$('#form-edit-user-experience');
+            this.$wysiwygDescription = this.$('.wysiwyg-single-without-link');
+
+            // Fire wysiwyg
+            window.wysiwygConfig.initialize('.wysiwyg-single-without-link', this.$wysiwygDescription);
 
             return this;
         },
@@ -81,7 +85,7 @@ app || (app = {});
         * response of server
         */
         responseServer: function ( target, resp, opts ) {
-            
+
             if( resp.success !== undefined ) {
                 if ( resp.success ) {
                     this.close();
@@ -104,7 +108,7 @@ app || (app = {});
         *
         */
         close: function () {
-            
+
             this.$el.parents('.editable-item').removeClass('editing');
             this.$editFieldTxt.val( this.model.get('experiencia_usuario') );
         }

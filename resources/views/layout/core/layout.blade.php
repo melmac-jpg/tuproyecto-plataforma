@@ -6,12 +6,11 @@
 <head>
 	@include('public.meta')
 
-	{!! HTML::style('css/jquery.ui.min.css') !!}
-	{!! HTML::style('css/vendor.min.css') !!}
+	{!! HTML::style('css/vendor.min.2294191c45fef7cf.css') !!}
 	@if( !in_array(Request::segment(1), ['muro', 'foro']) )
-		{!! HTML::style('css/application.css') !!}
+		{!! HTML::style('css/application.14c738924b5b8879.css') !!}
 	@else
-		{!! HTML::style('css/app.css') !!}
+		{!! HTML::style('css/app.e13891e20365029d.css') !!}
 	@endif
 	{!! HTML::style('css/institution/'.App\RegistroSesion::getInstitutionSlug().'.css') !!}
 
@@ -25,62 +24,41 @@
 
 	{{-- Modernizr --}}
 	{!! HTML::script('js/vendor/modernizr.min.js') !!}
+
 </head>
 <body>
 	<!--[if lt IE 7]>
 		<p class="browsehappy">You are using an <strong>outdated</strong> browser. Please <a href="http://browsehappy.com/">upgrade your browser</a> to improve yourhttp://open.spotify.com/track/4sFbojhVXQv7dBC9PVCcRn experience.</p>
 	<![endif]-->
 
+	{{-- preloader full screen --}}
+	<div id="preloader-wrapper">
+		<div id="preloader">
+			<div class="spinner-preloader">
+				<div class="double-bounce1"></div>
+				<div class="double-bounce2"></div>
+			</div>
+		</div>
+
+		<div class="preloader-diagonal-wrap">
+			<div class="preloader-section loader-section-0"></div>
+			<div class="preloader-section loader-section-1"></div>
+		</div>
+    </div>
+
 	{{-- Header Site --}}
 	<header id="header-wrap" class="fixed">
 		@include('layout.core.header')
-		@if (Auth::check() && Auth::user()->tipo_usuario == App\Usuario::typeUser('person') && App\RegistroSesion::institution()->botones_creacion)
-			<div class="full-width content-btn-create">
-				<div class="drop-plus-create">
-					{{-- <a data-dropdown="drop-opt-create" data-options="is_hover:false" aria-controls="drop-opt-create" aria-expanded="false" class="btn-plus-create md-animated-icon md-plus__icon bubbleback md-circle circle-shadow inst-bgcolor right" tabindex="-1">
-						<span class="md-plus__layer"></span>
-					</a> --}}
-					<ul id="drop-opt-create" class="drop-opt-create" data-dropdown-content aria-hidden="true">
-						<!--<li>
-							<a href="#" class="create-project" data-reveal-id="modal-create-idea">
-								<label class="label radius">{{Lang::get('project.new.idea')}}</label>
-								<span class="icon-drop icon-circle-o circle-shadow inst-color-invert inst-bgcolor-invert"><i class="mdi mdi-lightbulb"></i></span>
-							</a>
-						</li>-->
-						<li>
-							<a href="#" class="create-project" data-reveal-id="modal-create-project">
-								<label class="label radius">{{Lang::get('project.new.project')}}</label>
-								<span class="icon-drop icon-circle-o circle-shadow inst-color-invert inst-bgcolor-invert"><i class="mdi mdi-clipboard-text"></i></span>
-							</a>
-						</li>
-						<li>
-							<a href="#" class="" data-reveal-id="modal-create-group">
-								<label class="label radius">{{Lang::get('project.new.group')}}</label>
-								<span class="icon-drop icon-circle-o circle-shadow inst-color-invert inst-bgcolor-invert"><i class="mdi mdi-account-multiple"></i></span>
-							</a>
-						</li>
-						<li>
-							<a href="#" class="" data-reveal-id="modal-create-company">
-								<label class="label radius">{{Lang::get('project.new.company')}}</label>
-								<span class="icon-drop icon-circle-o circle-shadow inst-color-invert inst-bgcolor-invert"><i class="mdi mdi-briefcase"></i></span>
-							</a>
-						</li>
-						<li>
-							<a href="{{ URL::route('mentoria.{rol?}.preguntas.create', ['rol' => 'emprendedor']) }}">
-								<label class="label radius">{{Lang::get('mentoring.new.question.mentoring')}}</label>
-								<span class="icon-drop icon-circle-o circle-shadow inst-color-invert inst-bgcolor-invert"><i class="mdi mdi-help-circle"></i></span>
-							</a>
-						</li>
-					</ul>
-				</div>
-			</div>
-		@endif
 	</header>
 	{{-- Main menu options --}}
 	@include('layout.mainmenu')
 
 	<div id="wrapper-main-all" class="off-canvas-wrap" data-offcanvas>
 		<div id="wrapper-inner-all" class="inner-wrap">
+			{{-- Strip of login and register buttons --}}
+			@if( !in_array(Request::segment(1), ['login', 'register']) && Auth::guest() )
+				@include('public.login.stripsignup')
+			@endif
 
 			{{-- Main Content Site --}}
 			<section id="main-wrap" class="main-section login-alert-display" style="position:relative;">
@@ -109,6 +87,8 @@
 			<a class="exit-off-canvas"></a>
 
 		</div>
+
+		</div>
 		@if (Auth::check())
 			{{-- Modal create project --}}
 			{{-- Templates Js --}}
@@ -117,21 +97,15 @@
 
 	</div>
 
-	{{-- jQuery Library--}}
-	{{-- <script src="//ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script> --}}
-    {{-- <script>window.jQuery || document.write() )</script> --}}
-    {!! HTML::script('js/vendor/jquery.min.js') !!}
+	{{-- js libraries --}}
     <script>window.document.url = "{{ URL::to('/') }}";</script>
-    {{-- jQuery UI--}}
-    {!! HTML::script('js/vendor/jquery.ui.min.js') !!}
-	{{-- Libraries so: foundation, underscore, backbone --}}
-	{!! HTML::script('js/vendor/vendor.min.js') !!}
-	{{-- {{ HTML::script('js/vendor/chosen.jquery.js') }} --}}
-	{!! HTML::script('js/app.min.js') !!}
+    {{-- Libraries so: jQuery, foundation, underscore, backbone --}}
+	{!! HTML::script('js/vendor/vendor.min.3e808921bd6a6ffd.js') !!}
+	{!! HTML::script('js/app.min.89a595797859f074.js') !!}
 
 	@if (Auth::check() && $app->environment('production'))
 		{{-- Realtime script --}}
-		{!! HTML::script('js/realtime.app.js') !!}
+		{!! HTML::script('js/realtime.app.9443b857070c3666.js') !!}
 	@endif
 
 	{{-- Facebook SDK --}}
@@ -150,12 +124,6 @@
 		@include('public.zendesk')
 		{{-- Google Analytics API --}}
 		@include('public.googleanalytics')
-	@endif
-
-
-	{{-- Strip of login and register buttons --}}
-	@if( !in_array(Request::segment(1), ['login', 'register']) && Auth::guest() )
-		@include('public.login.stripsignup')
 	@endif
 </body>
 </html>

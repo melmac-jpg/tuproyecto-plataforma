@@ -276,7 +276,7 @@
 														<button class="edit-field-button right edit-field" data-edit-template="experience"><i class="mdi mdi-pencil"></i></button>
 													</h5>
 													<div class="content-experience-profile field-for-edit edit-field clearfix" data-edit-template="experience">
-														<p class="text-md"><%- experiencia_usuario %></p>
+														<div class="text-md"><%= experiencia_usuario %></div>
 													</div>
 													<div class="field-editing">
 														{{-- Render template edit form--}}
@@ -646,7 +646,7 @@
 
 	 						<% if(owner){ %>
 		 						<li>
-									<a href="#" title="Editar" class="link-edit-project">
+									<a href="<%= window.Misc.urlFull(Route.route( 'proyecto.proyecto',{'proyecto': nickname_usuario })) %>" title="Editar">
 										<span class="item-icon xsmall item-icon-project"><i class="mdi mdi-pencil"></i></span>
 									</a>
 								</li>

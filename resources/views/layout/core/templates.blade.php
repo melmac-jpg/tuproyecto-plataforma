@@ -2,28 +2,36 @@
 {{-- Breadcrumb template --}}
 <script type="text/template" id="breadcrumb-tp">
 	<% _.each(breadcrumbs, function(path) { %>
-		<li class=""><a href="<%= path.url %>"><%= path.title %></a></li>
+		<li class="<%- !_.isUndefined(path.current) && path.current === true ? 'current' : '' %><%- !_.isUndefined(path.unavailable) && path.unavailable === true ? ' unavailable' : ''  %>">
+			<a href="<%= path.url %>">
+				<% if(!_.isUndefined(path.type) && path.type == 'home') { %>
+					<i class="mdi mdi-home mdi-21"></i>
+				<% }else{ %>
+					<%- path.title %>
+				<% } %>
+			</a>
+		</li>
 	<% }); %>
 </script>
 
 {{-- Pagination template --}}
 <script type="text/template" id="pagination-tpl">
-	<li class="arrow start-page"><a href="#">&lt;</a></li>
-	<li class="arrow prev-page"><a href="#">Anterior</a></li>
+	<li class="arrow start-page"><a href="#!"><i class="mdi mdi-chevron-left"></i></a></li>
+	<li class="arrow prev-page"><a href="#!"><i class="mdi mdi-chevron-left hide-for-tablet-up"></i>Anterior</a></li>
 	<% _.each( items, function(item) { %>
-		<li class="<%= item.classes %>">
+		<li class="<%= item.classes %> <%- !_.contains(item.classes.split(' '), 'active') ? 'waves-effect' : '' %>">
 			<a href="#<%= item.indx %>"><%- item.title %></a>
 		</li>
 	<% }); %>
-	<li class="arrow next-page"><a href="#">Siguiente</a></li>
-	<li class="arrow end-page"><a href="#">&gt;</a></li>
+	<li class="arrow next-page"><a href="#!"><i class="mdi mdi-chevron-right hide-for-tablet-up"></i>Siguiente</a></li>
+	<li class="arrow end-page"><a href="#!"><i class="mdi mdi-chevron-right"></i></a></li>
 </script>
 
 {{-- Button view more template --}}
 <script type="text/template" id="btn-view-more-tpl">
 	<div class="row collapse">
 		<div class="small-12 columns">
-			<a href="#" class="button expand tiny btn-view-more white btn-shadow">Ver más</a>
+			<a href="#" class="button expand xsmall btn-view-more white btn-resetc btn-clean-margin">Mostrar más</a>
 		</div>
 	</div>
 </script>
@@ -522,51 +530,61 @@
 	{{-- form request mentoring --}}
 	<script type="text/template" id="request-mentoring-tpl">
 		{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-request-mentoring')) !!}
+			<div class="text-center">
+				<label class="label single text-dmd text-center gray-dark-text">{{ Lang::get('mentoring.request.view') }}</label>
+				<h4 class="thin-header sky-blue-text"><%- nombre_usuario %></h4>
+			</div>
+			<br>
 			<div class="row">
-				<p class="text-center">
-					{{ Lang::get('mentoring.request.view') }}
-				</p>
-				<h4 class="text-center clean-header sky-blue-text"><%= nombre_usuario %></h4>
-				<br>
-				<div class="small-12 columns input-field">
-					<select id="codigo_entidad" name="codigo_entidad" class="choice-select browser-default" required data-placeholder="Elige un proyecto" placeholder="Elige un proyecto">
-						<option value="" >Elige un proyecto</option>
+				<div class="tablet-6 columns input-field">
+					<select id="codigo_entidad" name="codigo_entidad" class="" required data-placeholder="Elige un proyecto" placeholder="Elige un proyecto">
+						<option value="" selected disabled>Elige un proyecto</option>
 						@foreach( App\Entidad::getEntitysList() as $value)
 							<option value="{{ TuProyecto::encryptSrcParams([$value->key]) }}">{{ $value->value }}</option>
 						@endforeach
 					</select>
-					<label for="codigo_entidad" class="clean-header sky-blue-text">Emprendimiento</label>
+					<label for="codigo_entidad" class="sky-blue-text">Emprendimiento:</label>
 				</div>
-			</div>
-			<div class="row">
-				<div class="small-12 columns input-field">
-					<select id="codigo_tipo_asesoria" name="codigo_tipo_asesoria" class="choice-select browser-default" required data-placeholder="Elige un tema" placeholder="Elige un tema">
-						<option value="" >Elige un tema</option>
+				<div class="tablet-6 columns input-field">
+					<select id="codigo_tipo_asesoria" name="codigo_tipo_asesoria" class="" required data-placeholder="Elige un tema" placeholder="Elige un tema">
+						<option value="" selected disabled>Elige un tema</option>
 						@foreach( App\TemaMentoria::getThemesList() as $value)
 							<option value="{{$value->codigo_tipo_asesoria}}">{{ $value->nombre_tipo_asesoria }}</option>
 						@endforeach
 					</select>
-					<label for="codigo_tipo_asesoria" class="clean-header sky-blue-text">Tema</label>
+					<label for="codigo_tipo_asesoria" class="sky-blue-text">Tema:</label>
 				</div>
 			</div>
 			<!--<p class="clean-header sky-blue-text">{{ Lang::get('mentoring.request.view.body') }} <%= nombre_usuario %></p>-->
 			<div class="row">
-				<div class="tablet-12 columns input-field">
-					<textarea required name="descripcion_asesoria" id="descripcion_asesoria" cols="50" rows="4" pattern="min_char_textarea" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"></textarea>
-					<label for="descripcion_asesoria">mensaje</label>
+				<div class="small-12 columns">
+					<h5 class="thin-header clean-header inst-color-secondary">Inicia la conversación:</h5>
+					<div class="row">
+						<div class="small-12 columns input-field">
+							<textarea required name="descripcion_asesoria" id="descripcion_asesoria" cols="50" rows="4" pattern="min_char_textarea" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"></textarea>
+							<label for="descripcion_asesoria">Mensaje</label>
+						</div>
+					</div>
 				</div>
 			</div>
 			<div class="row">
-				<div class="tablet-12 columns">
+				<div class="tablet-12 columns input-field">
 					<input type="text" id="tags_asesoria" name="tags_asesoria" class="" value="" placeholder="Agrega una etiqueta.">
+					<label for="tags_asesoria" class="sky-blue-text">Tags:</label>
 				</div>
 			</div>
 
 			<input type="hidden" name="codigo_usuario" value="<%= codigo_usuario %>" />
-			<br>
 			<div class="row">
-				<div class="small-12 medium-8 medium-centered columns">
-					{!! Form::submit('Solicitar', array('class' => 'button tiny sky-blue btn-shadow radius expand')) !!}
+				<div class="small-12 columns save-section">
+					<div class="row">
+						<div class="mobile-12 tablet-6 medium-5 large-4 medium-offset-2 large-offset-4 columns">
+			                <a href="#" class="close-reveal-modal button secondary white btn-shadow radius xsmall expand">Cancelar</a>
+			            </div>
+						<div class="mobile-12 tablet-6 medium-5 large-4 columns">
+							{!! Form::submit('Solicitar', array('class' => 'button xsmall sky-blue btn-shadow radius expand')) !!}
+						</div>
+					</div>
 				</div>
 			</div>
 		{!! Form::close() !!}
@@ -727,11 +745,11 @@
 		<% if( owner ){ %>
 			<% if( !_.isUndefined(state_friendship) && !_.isNull(state_friendship) ){ %>
 				<% if(state_friendship == 'friend'){ %>
-					<li>
+					<li class="text-right">
 						<% if( !_.isUndefined(type_action) && type_action.toLowerCase() == 'arrow' ) { %>
-							<a class="action-friendship right" data-dropdown="drop-opts-friendship-<%- nickname_usuario %>" aria-controls="drop-opts-friendship-<%- nickname_usuario %>"><i class="mdi mdi-chevron-down mdi-21"></i></a>
+							<a class="action-friendship" data-dropdown="drop-opts-friendship-<%- nickname_usuario %>" aria-controls="drop-opts-friendship-<%- nickname_usuario %>"><i class="mdi mdi-chevron-down mdi-21"></i></a>
 						<% }else { %>
-							<a class="action-friendship btn-friendship button small sky-blue bold-btn expand radius btn-lowerc btn-shadow" data-dropdown="drop-opts-friendship-<%- nickname_usuario %>" aria-controls="drop-opts-friendship-<%- nickname_usuario %>" data-options="is_hover:true;">
+							<a class="action-friendship btn-friendship button xsmall sky-blue radius btn-lowerc btn-shadow btn-clean-margin" data-dropdown="drop-opts-friendship-<%- nickname_usuario %>" aria-controls="drop-opts-friendship-<%- nickname_usuario %>" data-options="is_hover:true;">
 								<i class="icon-btn mdi mdi-account-check mdi-21 vcenter"></i>
 								Ya es tu contacto
 							</a>
@@ -746,12 +764,12 @@
 						</ul>
 					</li>
 				<% }else if(state_friendship == 'waiting_answer'){ %>
-					<li>
+					<li class="text-right">
 						<% if( !_.isUndefined(type_action) && type_action.toLowerCase() == 'arrow' ) { %>
-							<i class="mdi mdi-clock mdi-24 secondary" title="Esperando aceptación"></i>
-							<a class="action-friendship right" data-dropdown="drop-waiting-friendship-<%- nickname_usuario %>" aria-controls="drop-waiting-friendship-<%- nickname_usuario %>"><i class="mdi mdi-chevron-down mdi-21"></i></a>
+							<i class="mdi mdi-clock mdi-24 gray-light tip-bottom radius" title="Esperando aceptación" data-tooltip aria-haspopup="true"></i>
+							<a class="action-friendship" data-dropdown="drop-waiting-friendship-<%- nickname_usuario %>" aria-controls="drop-waiting-friendship-<%- nickname_usuario %>"><i class="mdi mdi-chevron-down mdi-21"></i></a>
 						<% }else { %>
-							<a class="action-friendship btn-friendship button white expand xsmall btn-lowerc bold-btn radius btn-shadow" data-dropdown="drop-waiting-friendship-<%- nickname_usuario %>" aria-controls="drop-waiting-friendship-<%- nickname_usuario %>" data-options="is_hover:true;">
+							<a class="action-friendship btn-friendship button white xsmall btn-lowerc radius btn-shadow btn-clean-margin" data-dropdown="drop-waiting-friendship-<%- nickname_usuario %>" aria-controls="drop-waiting-friendship-<%- nickname_usuario %>" data-options="is_hover:true;">
 								<i class="icon-btn mdi mdi-clock mdi-21 vcenter"></i>
 								Esperando aceptación
 							</a>
@@ -763,11 +781,11 @@
 						</ul>
 					</li>
 				<% }else if(state_friendship == 'pending_confirm'){ %>
-					<li>
+					<li class="text-right">
 						<% if( !_.isUndefined(type_action) && type_action.toLowerCase() == 'arrow' ) { %>
-							<a class="action-friendship right" data-dropdown="drop-pending-friendship-<%- nickname_usuario %>" aria-controls="drop-pending-friendship-<%- nickname_usuario %>"><i class="mdi mdi-chevron-down mdi-21"></i></a>
+							<a class="action-friendship" data-dropdown="drop-pending-friendship-<%- nickname_usuario %>" aria-controls="drop-pending-friendship-<%- nickname_usuario %>"><i class="mdi mdi-chevron-down mdi-21"></i></a>
 						<% }else { %>
-							<a class="action-friendship btn-friendship button small sky-blue bold-btn expand radius btn-lowerc btn-shadow" data-dropdown="drop-pending-friendship-<%- nickname_usuario %>" aria-controls="drop-pending-friendship-<%- nickname_usuario %>" data-options="is_hover:true;">
+							<a class="action-friendship btn-friendship button xsmall sky-blue radius btn-lowerc btn-shadow btn-clean-margin" data-dropdown="drop-pending-friendship-<%- nickname_usuario %>" aria-controls="drop-pending-friendship-<%- nickname_usuario %>" data-options="is_hover:true;">
 								<i class="icon-btn mdi mdi-account-plus mdi-21 vcenter"></i>
 								Responder solicitud
 							</a>
@@ -782,21 +800,21 @@
 						</ul>
 					</li>
 				<% }else{ %>
-					<li>
+					<li class="text-right">
 						<% if( !_.isUndefined(type_action) && type_action.toLowerCase() == 'arrow' ) { %>
-							<i class="mdi mdi-account-remove mdi-24 secondary" title="Contacto eliminado"></i>
-							<a class="action-friendship right" data-dropdown="drop-add-friendship-<%- nickname_usuario %>" aria-controls="drop-add-friendship-<%- nickname_usuario %>"><i class="mdi mdi-chevron-down mdi-21"></i></a>
-							<ul id="drop-add-friendship-<%- nickname_usuario %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
-								<li>
-									<a href="#" class="cancel-network-user" area-title="Eliminar Solicitud">Agregar a contactos<i class="mdi mdi-account-off mdi-24 vcenter"></i></a>
-								</li>
-							</ul>
+							<i class="mdi mdi-account-remove mdi-24 gray-light tip-bottom radius" title="No es tu contacto" data-tooltip aria-haspopup="true"></i>
+							<a class="action-friendship" data-dropdown="drop-add-friendship-<%- nickname_usuario %>" aria-controls="drop-add-friendship-<%- nickname_usuario %>"><i class="mdi mdi-chevron-down mdi-21"></i></a>
 						<% }else { %>
-							<a href="#" class="action-friendship btn-friendship button sky-blue expand xsmall btn-lowerc bold-btn radius btn-shadow network-user">
+							<a href="#" class="action-friendship btn-friendship button sky-blue xsmall btn-lowerc radius btn-shadow btn-clean-margin network-user">
 								<i class="icon-btn mdi mdi-account-plus mdi-21 vcenter"></i>
 								Agregar a contactos
 							</a>
 						<% } %>
+						<ul id="drop-add-friendship-<%- nickname_usuario %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
+							<li>
+								<a href="#" class="cancel-network-user" area-title="Eliminar Solicitud">Agregar a contactos<i class="mdi mdi-account-off mdi-24 vcenter"></i></a>
+							</li>
+						</ul>
 					</li>
 				<% }%>
 			<% } %>
@@ -1008,9 +1026,9 @@
 	{{-- section Buttons Privacy --}}
 	<script type="text/template" id="buttons-privacy-project-tpl">
 		<li>
-			<a class="action-state-drop text-md gray-light-text" data-dropdown="drop-opts-privacy-<%- nickname_usuario %>" aria-controls="drop-opts-privacy-<%- nickname_usuario %>">
-				<i class="<%- icono_privacidad_contenido %> mdi-21 icon-drop icon-left"></i>
-				<span class="bold-text"><%- nombre_privacidad_contenido %></span>
+			<a class="action-state-drop text-md normal-text gray-dark-text" data-dropdown="drop-opts-privacy-<%- nickname_usuario %>" aria-controls="drop-opts-privacy-<%- nickname_usuario %>">
+				<i class="<%- icono_privacidad_contenido %> mdi-21 icon-drop icon-left gray-base-text"></i>
+				<%- nombre_privacidad_contenido %>
 				<i class="mdi mdi-menu-down mdi-21 icon-drop icon-right"></i>
 			</a>
 			<ul id="drop-opts-privacy-<%- nickname_usuario %>" data-dropdown-content class="friendship-dropdown items-wrap items-checked small radius" aria-hidden="true">
@@ -1168,18 +1186,19 @@
 		<div class="row">
 			<div class="small-12 columns">
 				<div class="class-detail-container">
-					<p class="text-sm gray-light-text">{{ App\ClaseEmprendimiento::getClassEntity()->where('codigo_clase_emprendimiento', App\ClaseEmprendimiento::getClass('company'))->first()->descripcion_clase_emprendimiento }}</p>
+					<p class="text-sm gray-base-text">{{ App\ClaseEmprendimiento::getClassEntity()->where('codigo_clase_emprendimiento', App\ClaseEmprendimiento::getClass('company'))->first()->descripcion_clase_emprendimiento }}</p>
+					&nbsp;
 				</div>
 			</div>
 		</div>
 
 		<div class="row">
 			<div class="tablet-3 columns input-field">
-				<input type="text" name="identificacion_usuario" id="identificacion_usuario" value="<%- identificacion_usuario %>" required class="validate" >
+				<input type="text" name="identificacion_usuario" id="identificacion_usuario" value="<%- identificacion_usuario %>" required class="validate" pattern="number_positive">
 				<label for="identificacion_usuario">Nit (Sin dígito de verificación)</label>
 			</div>
 			<div class="tablet-3 columns input-field">
-				<input type="text" name="nombre_usuario" id="nombre_usuario" value="<%- nombre_usuario %>" required pattern="[a-zA-Z]+" class="validate" length="200">
+				<input type="text" name="nombre_usuario" id="nombre_usuario" value="<%- nombre_usuario %>" required pattern="[a-zA-Z]+" class="validate" length="80" maxlength="80">
 				<label for="nombre_usuario">Nombre</label>
 			</div>
 			<div class="tablet-3 columns input-field">
@@ -1192,13 +1211,13 @@
 				<label>Etapa:</label>
 			</div>
 			<div class="tablet-3 columns input-field">
-				<select id="codigo_categoria_proyecto" name="codigo_categoria_proyecto" class="" data-placeholder="Selecciona sector" placeholder="Selecciona sector" required>
-					<option value="" disabled selected>Selecciona sector</option>
+				<select id="codigo_categoria_proyecto" name="codigo_categoria_proyecto" class="" data-placeholder="Selecciona industria" placeholder="Selecciona industria" required>
+					<option value="" disabled selected>Selecciona industria</option>
 					@foreach( App\CategoriaProyecto::getCategoriesList() as $value )
 						<option value="{{ $value->key }}" <%- codigo_categoria_proyecto == '{{ $value->key }}' ? 'selected' : ''%> >{{ $value->value }}</option>
 					@endforeach
 				</select>
-				<label>Sector:</label>
+				<label>Industria:</label>
 			</div>
 		</div>
 
@@ -1223,7 +1242,7 @@
 
 		<div class="row">
 			<div class="tablet-4 columns input-field">
-				<input type="text" name="nombre_usuario" id="nombre_usuario" value="<%- nombre_usuario %>" required pattern="[a-zA-Z]+" class="validate" length="200">
+				<input type="text" name="nombre_usuario" id="nombre_usuario" value="<%- nombre_usuario %>" required pattern="[a-zA-Z]+" class="validate" length="80" maxlength="80">
 				<label for="nombre_usuario">Nombre</label>
 			</div>
 			<div class="tablet-4 columns input-field">
@@ -1236,13 +1255,13 @@
 				<label>Etapa:</label>
 			</div>
 			<div class="tablet-4 columns input-field">
-				<select id="codigo_categoria_proyecto" name="codigo_categoria_proyecto" class="" data-placeholder="Selecciona sector" placeholder="Selecciona sector" required>
-					<option value="" disabled selected>Selecciona sector</option>
+				<select id="codigo_categoria_proyecto" name="codigo_categoria_proyecto" class="" data-placeholder="Selecciona industria" placeholder="Selecciona industria" required>
+					<option value="" disabled selected>Selecciona industria</option>
 					@foreach( App\CategoriaProyecto::getCategoriesList() as $value )
 						<option value="{{ $value->key }}" <%- codigo_categoria_proyecto == '{{ $value->key }}' ? 'selected' : ''%> >{{ $value->value }}</option>
 					@endforeach
 				</select>
-				<label>Sector:</label>
+				<label>Industria:</label>
 			</div>
 		</div>
 
@@ -1267,7 +1286,7 @@
 
 		<div class="row">
 			<div class="tablet-4 columns input-field">
-				<input type="text" name="nombre_usuario" id="nombre_usuario" value="<%- nombre_usuario %>" required pattern="[a-zA-Z]+" class="validate" length="200">
+				<input type="text" name="nombre_usuario" id="nombre_usuario" value="<%- nombre_usuario %>" required pattern="[a-zA-Z]+" class="validate" length="80" maxlength="80">
 				<label for="nombre_usuario">Nombre</label>
 			</div>
 			<div class="tablet-4 columns input-field">

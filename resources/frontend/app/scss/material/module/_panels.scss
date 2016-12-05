@@ -3,12 +3,17 @@
 // Styles for panels
 // ---------------------
 
+//
+// Variables
+//
+$panel-padding: rem-calc(30 25);
+
 // panel for info
 // --------------
 .panel-info {
-	@include panel( $padding: rem-calc(30) );
+	@include panel( $padding: $panel-padding );
 	border: 0px;
-	@include box-shadow(2px 2px 6px rgba($black, .3));
+	@include box-shadow($panel-shadow);
 	position: relative;
 
 	&.with-title {
@@ -32,16 +37,25 @@
 		}
 	}
 
+	.panel-content:not(.radius):not(.round),
+		.panel-info:not(.radius):not(.round),
+			.panel-detail:not(.radius):not(.round) {
+
+				.title-panel {
+					@include side-radius(top, 0px);
+				}
+			}
+
 	.title-panel {
 		@include box-sizing(content-box);
 		position: relative;
 		top: 0;
-		left: rem-calc(-30);
+		left: -#{nth($panel-padding, 2)};
 		width: 100%;
 		line-height: rem-calc(40);
 		padding: {
-			left: rem-calc(30);
-			right: rem-calc(30);
+			left: nth($panel-padding, 2);
+			right: nth($panel-padding, 2);
 		}
 		color: $base;
 		background-color: $color-main-wrap-alt;
@@ -52,12 +66,19 @@
 		.icon-title {
 			margin-right: rem-calc(10);
 		}
+
+		.edit-field-button {
+			margin: {
+				top: .5em;
+				right: 0;
+			}
+		}
 	}
 
-	.edit-field-button {
-		margin: {
-			top: .5em;
-			right: 0;
+	.title-panel-single {
+		margin-bottom: rem-calc(25);
+		font: {
+			weight: $font-weight-bold;
 		}
 	}
 }
@@ -65,9 +86,9 @@
 // panel for content
 // -----------------
 .panel-content {
-	@include panel( $padding: rem-calc(30) );
+	@include panel( $padding: $panel-padding );
 	border: 0px;
-	@include box-shadow(2px 2px 6px rgba($black, .3));
+	@include box-shadow($panel-shadow);
 	position: relative;
 
 	&.with-title {
@@ -79,12 +100,10 @@
 	&.with-header {
 		.content-header-panel {
 			position: relative;
-			top: rem-calc(-30);
-			left: rem-calc(-30);
+			top: -#{nth($panel-padding, 1)};
+			left: -#{nth($panel-padding, 2)};
 			@include box-sizing(content-box);
-			padding: {
-				right: rem-calc(30);
-			}
+			padding: $panel-padding;
 		}
 	}
 
@@ -103,16 +122,25 @@
 		}
 	}
 
+	.panel-content:not(.radius):not(.round),
+		.panel-info:not(.radius):not(.round),
+			.panel-detail:not(.radius):not(.round) {
+
+				.title-panel {
+					@include side-radius(top, 0px);
+				}
+			}
+
 	.title-panel {
 		@include box-sizing(content-box);
 		position: relative;
 		top: 0;
-		left: rem-calc(-30);
+		left: -#{nth($panel-padding, 2)};
 		width: 100%;
 		line-height: rem-calc(70);
 		padding: {
-			left: rem-calc(30);
-			right: rem-calc(30);
+			left: nth($panel-padding, 2);
+			right: nth($panel-padding, 2);
 		}
 		color: $tuatara;
 		background-color: $color-main-wrap-alt;
@@ -134,13 +162,23 @@
 // panel for detail
 // ----------------
 .panel-detail {
-	@include panel( $bg: $gray-lighter, $padding: rem-calc(30) );
+	@include panel( $bg: $gray-lighter, $padding: $panel-padding );
 	border: 0px;
 	position: relative;
 
 	&.with-title {
 		padding: {
 			top: 0;
+		}
+	}
+
+	&.with-header {
+		.content-header-panel {
+			position: relative;
+			top: -#{nth($panel-padding, 1)};
+			left: -#{nth($panel-padding, 2)};
+			@include box-sizing(content-box);
+			padding: $panel-padding;
 		}
 	}
 
@@ -159,16 +197,25 @@
 		}
 	}
 
+	.panel-content:not(.radius):not(.round),
+		.panel-info:not(.radius):not(.round),
+			.panel-detail:not(.radius):not(.round) {
+
+				.title-panel {
+					@include side-radius(top, 0px);
+				}
+			}
+
 	.title-panel {
 		@include box-sizing(content-box);
 		position: relative;
 		top: 0;
-		left: rem-calc(-30);
+		left: -#{nth($panel-padding, 2)};
 		width: 100%;
 		line-height: rem-calc(70);
 		padding: {
-			left: rem-calc(30);
-			right: rem-calc(30);
+			left: nth($panel-padding, 2);
+			right: nth($panel-padding, 2);
 		}
 		color: $tuatara;
 		background-color: $color-main-wrap-alt;
@@ -182,9 +229,9 @@
 	}
 }
 
-// =============
+// ============
 // list panels
-// =============
+// ============
 .content-panels {
 	margin: {
 		bottom: rem-calc(10);
@@ -194,7 +241,7 @@
 	&.round { @include border-radius($global-rounded); }
 
 	.panel-item {
-		@include panel( $bg: $white, $padding: rem-calc(30) );
+		@include panel( $bg: $white, $padding: $panel-padding );
 		border: 0;
 		border-top: 3px solid transparent;
 		position: relative;
@@ -209,22 +256,39 @@
 	}
 }
 
-// header panel
+// Header panel
 .content-header-panel {
 	display: block;
 	position: relative;
-	padding: rem-calc(45 30);
+	padding: rem-calc(30) nth($panel-padding, 2);
 	background-color: $secondary-bg-color;
 	width: 100%;
-	border-bottom: 10px solid $gray-cloud;
-	z-index: 1;
+	border-bottom: 10px solid $gray-lighter;
+	z-index: 80;
 
 	&:not(.no-shadow) {
 		@include box-shadow(0px 1px 6px rgba($black, .2));
 	}
+	&.no-border {
+		border: none;
+	}
 
 	.hpanel-title {
 		padding: 0;
+		font: {
+			size: rem-calc(26);
+		}
+		color: $white;
+
+		.icon-hpanel {
+			margin-left: rem-calc(15);
+			background-color: rgba($white, .1);
+
+			&.is-right {
+				float: right;
+				margin-top: -#{ ((1em + em-calc(16.2, inherit)) / 2) / 2 };
+			}
+		}
 	}
 
 	&.radius-top {
@@ -233,6 +297,14 @@
 
 	&.radius-bottom {
 		@include side-radius(bottom);
+	}
+
+	&.header-section {
+		padding: {
+			top: rem-calc(25);
+			bottom: rem-calc(25);
+		}
+		border-bottom: none;
 	}
 
 	.circle-icon-hpanel {
@@ -246,8 +318,8 @@
 			$has-transition: false
 		);
 		position: absolute;
-		right: rem-calc(30);
-		bottom: rem-calc(-30);
+		right: nth($panel-padding, 2);
+		bottom: -#{nth($panel-padding, 2)};
 		@include box-shadow(0px 0px 0px 1px $white, 0px 4px 10px rgba($black, .2));
 		@include background-clip(padding-box);
 
@@ -267,8 +339,25 @@
 		    @include box-shadow(0px 4px 20px rgba($black, .3));
 			}
 		}
+	}
 
-		@media #{$mobile-only}, #{$small-only} {
+	@media #{$mobile-only}, #{$small-only} {
+
+		padding: rem-calc(20) nth($panel-padding, 2);
+
+		.hpanel-title {
+			font-size: rem-calc(26);
+		}
+
+		.icon-hpanel {
+			display: none;
+		}
+
+		&.header-section {
+			padding: rem-calc(15) #{$column-gutter / 2};
+		}
+
+		.circle-icon-hpanel {
 			@include icon-circle(
 				$font-size: rem-calc(25),
 				$padding: rem-calc(12),

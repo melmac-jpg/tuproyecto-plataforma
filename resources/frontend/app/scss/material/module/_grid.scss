@@ -61,9 +61,8 @@ $breakpoint-grid-queries:
 				> .columns:not( .#{$size}-#{$total-columns} ), > [class*="column"]:not( .#{$size}-#{$total-columns} ) {
 
 					&[class*="#{$size}"] {
-						display: table-cell;
 						vertical-align: middle;
-						@include align-self(flex-start);
+						@include align-self(center);
 
 						&, & + [class*="column"]:last-child {
 							float: none;
@@ -141,9 +140,24 @@ $breakpoint-grid-queries:
 
 					> .columns, [class*="column"] + [class*="column"]:last-child {
 						&.#{$size}-#{$i} {
-							-webkit-box-flex: 0;
+							@include flexbox((
+								display: box,
+								box-orient: vertical
+							), $version: 1);
+							@include flexbox((
+								display: flexbox,
+								flex-direction: row
+							), $version: 2);
+							@include flexbox((
+								display: flex,
+								flex-direction: row
+							));
 							@include flex(0 0 grid-calc($i, $total-columns));
 							max-width: grid-calc($i, $total-columns);
+
+							> #{elements-of-type(block)} {
+								@include flex(1);
+							}
 						}
 					}
 			  }

@@ -13,7 +13,7 @@ app || (app = {});
 
 		el: '#list-economic-sector-mentor',
 		events: {
-			'change .choice-filter-economic-sector': 'onEditForm'
+			'change #codigo_sector_economico': 'onEditForm'
 		},
 		parameters: {
 			codigo_persona: '',

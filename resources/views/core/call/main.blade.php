@@ -71,11 +71,13 @@
 				<div class="row">
 					<div class="small-12 columns">
 						<div id="content-img-call">
-							<div class="countdown-program-closing show-for-tablet-up">
-								{{-- Render coundown --}}
-							</div>
+							<% if( !this.model.get('permanente_convocatoria') ) { %>
+								<div class="countdown-program-closing show-for-tablet-up">
+									{{-- Render coundown --}}
+								</div>
+							<% }%>
 
-							<div class="row collapse col-equal-height valign-top">
+							<div class="row collapse col-equal-height">
 								<div class="small-12 tablet-6 columns">
 									<figure class="program-main-image">
 										<img src="<%= imagen_convocatoria %>" alt="<%= nombre_convocatoria %>" title="<%= nombre_convocatoria %>" />
@@ -189,12 +191,19 @@
 												diffStagePrev = window.moment( (fases[index-1] ? fases[index-1].fecha_fin_fase : new Date()) ).diff(window.moment(), 'days'),
 												diffStageNext = window.moment( (fases[index+1] ? fases[index+1].fecha_fin_fase : new Date()) ).diff(window.moment(), 'days');
 											%>
-			                                <div class="item-program-stage <%- ( diffStagePrev <= 0 && diffStageNext >= 0 && diffStage > 0) ? 'current' : (diffStage <= 0 ? 'finalized' : '') %>">
+			                                <div class="item-program-stage <%- permanente_convocatoria ? 'finalized' : ( ( diffStagePrev <= 0 && diffStageNext >= 0 && diffStage > 0) ? 'current' : (diffStage <= 0 ? 'finalized' : '') ) %>">
 			                                    <div class="progress progress-stage">
 			                                    	<span class="meter meter-progress-stage"></span>
 			                                    </div>
 			                                    <label class="label single text-lg"><%- fase.nombre_fase %></label>
-			                                    <span class="date-program">Cierra el <%- window.moment(fase.fecha_fin_fase, "YYYY-MM-DD").format('D [de] MMMM') %><br><span><%- window.moment(fase.fecha_fin_fase, "YYYY-MM-DD").format('YYYY') %></span></span>
+
+			                                    <span class="date-program">
+				                                    <% if(!permanente_convocatoria) { %>
+				                                    	Cierra el <%- window.moment(fase.fecha_fin_fase, "YYYY-MM-DD").format('D [de] MMMM') %><br><span><%- window.moment(fase.fecha_fin_fase, "YYYY-MM-DD").format('YYYY') %></span>
+				                                	<% }else{ %>
+			                                    		<%- fase.resumen_fase %>
+				                                	<% } %>
+			                                	</span>
 			                                </div>
 		                            	</a>
 		                            </li>
@@ -214,18 +223,20 @@
 								<div class="row">
 									<div class="small-12 columns">
 										<div class="row">
-											<div class="tablet-2 columns">
+											<!-- div class="tablet-2 columns">
 												<label class="label single stage-label-content"><%- index+1 %><sup>a</sup><span class="inst-color-secondary">fase</span></label>
-											</div>
-											<div class="tablet-10 columns">
-												<h5 class="thin-header dark-text">
+											</div -->
+											<div class="tablet-12 columns">
+												<h4 class="thin-header dark-text">
 													<p class="sky-blue-text"><%- fase.nombre_fase %></p>
-													<% if( diffStagePrev <= 0 && diffStageNext >= 0 && diffStage > 0 ) { %>
-														<span class="gray-light-text text-lg">(etapa actual)</span>
+													<% if(!permanente_convocatoria) { %>
+														<% if( diffStagePrev <= 0 && diffStageNext >= 0 && diffStage > 0 ) { %>
+															<span class="gray-light-text text-lg">(etapa actual)</span>
+														<% } %>
+														{{-- <span class="dark-text">&minus;</span> --}}
+														<span><%- window.moment(fase.fecha_inicio_fase, 'YYYY-MM-DD').format('LL') %> a <%- window.moment(fase.fecha_fin_fase, 'YYYY-MM-DD').format('LL') %></span>
 													<% } %>
-													{{-- <span class="dark-text">&minus;</span> --}}
-													<span><%- window.moment(fase.fecha_inicio_fase, 'YYYY-MM-DD').format('LL') %> a <%- window.moment(fase.fecha_fin_fase, 'YYYY-MM-DD').format('LL') %></span>
-												</h5>
+												</h4>
 												<div class="scroll-general-v">
 													<div class="text-md description-stage"><%= fase.descripcion_fase %></div>
 												</div>
@@ -405,7 +416,7 @@
 
 	{{-- template item call list --}}
 	<script type="text/template" id="item-call-list-tpl">
-		<div class="item-wrap-list">
+		<div class="item-wrap-list radius">
 			<div class="row collapse col-equal-height">
 				<div class="mobile-12 tablet-4 medium-3 columns">
 					<div class="top-item-list no-border">
@@ -424,8 +435,13 @@
 						<span class="text-xmd light-text thin-text">
 							<% if(tipo_convocatoria === window._tp.typeProgram.internal) { %>
 								<% if( opened ) { %>
-									<span class="success-text bold-text"><i class="mdi mdi-bullhorn mdi-24 vcenter"></i> Abierta</span> hasta el
-									<span class="dark-text thin-text"><%- window.moment([fecha_cierre_registro].join(' '), "YYYY-MM-DD").format("D [{{ Lang::get('app.of') }}] MMMM, YYYY") %></span>
+									<span class="success-text bold-text"><i class="mdi mdi-bullhorn mdi-24 vcenter"></i> Abierta</span>
+									<% if(!permanente_convocatoria) { %>
+										hasta el
+										<span class="dark-text thin-text">
+											<%- window.moment([fecha_cierre_registro].join(' '), "YYYY-MM-DD").format("D [{{ Lang::get('app.of') }}] MMMM, YYYY") %>
+										</span>
+									<% } %>
 								<% }else{ %>
 									<span class="thin-text"><i class="mdi mdi-block-helper mdi-14 vcenter"></i> Convocatoria cerrada</span>
 								<% } %>
@@ -468,7 +484,7 @@
 											<% if(registered) { %>
 												<span class="text-sm thin-text gray-light-text">{{ transtp('programs.registered') }}</span>
 											<% }else{ %>
-												<a href="<%- window.Misc.urlFull(Route.route('convocatoria.aplicar', {'convocatoria': url_convocatoria, 'step': 'terminos'})) %>" title="" class="button tiny sky-blue radius btn-shadow btn-resetc btn-clean-margin">
+												<a href="<%- window.Misc.urlFull(Route.route('convocatoria.aplicar', {'convocatoria': url_convocatoria, 'step': 'terminos'})) %>" title="" class="is-hovered button tiny inst-secondary-outline radius btn-clean-margin">
 													<i class="mdi mdi-login vtop icon-btn"></i>
 													{{ transtp('programs.apply') }}
 												</a>

@@ -8,13 +8,47 @@
 //
 $tabs-menu-height: rem-calc(50) !default;
 
+// Style for tabs content
+.tabs-content {
+	.content {
+		&:focus {
+			outline: none;
+		}
+	}
+}
+.wrapper-submenu-section {
+	position: relative;
+	z-index: 80;
+}
+
+.strip-tabs-content {
+	background-color: $white;
+	@include box-shadow($panel-shadow);
+	@include border-radius($global-radius);
+	padding: rem-calc(0 15);
+
+	.tabs, .tabs-navigation, .tabs-sub-nav, .tabs-sub-nav-alt {
+		border-bottom: none;
+
+		.tab-title, dd {
+			a {
+				line-height: rem-calc(60);
+			}
+		}
+	}
+}
+
 // Styles for base tabs navegation
-.tabs, .tabs-navigation, .tabs-sub-nav {
+.tabs, .tabs-navigation, .tabs-sub-nav, .tabs-sub-nav-alt {
 
 	overflow-x: auto;
+	overflow-y: hidden;
   white-space: nowrap;
 
   dd, .tab-title {
+  	float: none;
+  	display: inline-block;
+  	vertical-align: middle;
 
     &:hover, &.active {
       > a {
@@ -28,9 +62,14 @@ $tabs-menu-height: rem-calc(50) !default;
       text-decoration: none;
     	text-align: center;
     	font: {
-    		weight: $font-weight-bold;
+    		weight: $font-weight-lighter;
     	}
   		border-bottom: 4px solid transparent;
+  		padding: {
+  			top: 0;
+  			bottom: 0;
+  		}
+  		line-height: #{(nth($tabs-navigation-padding, 1) * 2) + $tabs-navigation-font-size};
 
       &:hover{
         text-decoration: none;
@@ -38,19 +77,11 @@ $tabs-menu-height: rem-calc(50) !default;
 
       .icon-tab {
 				margin: {
-					right: rem-calc(5);
+					right: rem-calc(10);
 				}
       }
     }
   }
-}
-
-.tabs-content {
-	.content {
-		&:focus {
-			outline: none;
-		}
-	}
 }
 
 .tabs-navigation {
@@ -71,12 +102,30 @@ $tabs-menu-height: rem-calc(50) !default;
 
 		> a {
 			position: relative;
-			top: 1px;
+			top: 0;
 			background-color: transparent;
-			font: {
-				weight: $font-weight-bold;
-			}
 			border-width: 2px;
+		}
+	}
+}
+
+.tabs-sub-nav-alt {
+	@extend .tabs !optional;
+
+	dd, .tab-title {
+
+		&:hover, &.active {
+			> a {
+				color: $white;
+				border-bottom-color: $white;
+			}
+		}
+
+		> a {
+			position: relative;
+			top: 0;
+			background-color: transparent;
+			color: $white;
 		}
 	}
 }
@@ -220,6 +269,7 @@ $tabs-menu-height: rem-calc(50) !default;
 // tabs progress bar
 .tabs-progress-bar {
 	// @extend .tabs !optional;
+	list-style: outside none none;
   position: relative;
   width: 100%;
   @include display-flex;
@@ -292,7 +342,7 @@ $tabs-menu-height: rem-calc(50) !default;
 		    }
 
 		  	.text-phase {
-		  		color: $gray-light;
+		  		color: $gray-base;
 		  	}
 	  	}
 	  }

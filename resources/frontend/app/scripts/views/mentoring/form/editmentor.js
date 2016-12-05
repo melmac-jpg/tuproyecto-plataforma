@@ -37,7 +37,9 @@ app || (app = {});
                 'experience': {'nameView': 'mentorEditExperience', 'nameClassView': 'MentorEditExperience', 'renderTo': '#mentor-experience-container .field-editing'},
                 'expertise': {'nameView': 'mentorEditExpertise', 'nameClassView': 'MentorEditExpertise', 'renderTo': '#drop-edit-form-alt'},
                 'specialities': {'nameView': 'mentorEditSpecialities', 'nameClassView': 'MentorEditSpecialities', 'renderTo': false},
-                'economics': {'nameView': 'editPersonEconomicSectorList', 'nameClassView': 'EditPersonEconomicSectorList', 'renderTo': false}
+                'economics': {'nameView': 'editPersonEconomicSectorList', 'nameClassView': 'EditPersonEconomicSectorList', 'renderTo': false},
+                'level-development': {'nameView': 'mentorEditLevelDevelopment', 'nameClassView': 'MentorEditLevelDevelopment', 'renderTo': '#drop-edit-form-alt'},
+                'socials': {'nameView': 'mentorEditSocials', 'nameClassView': 'MentorEditSocials', 'renderTo': '#drop-edit-form-alt'}
             };
 
             var _this = this;
@@ -136,6 +138,14 @@ app || (app = {});
                     });
                 },
 
+                'level-development' : function() {
+                    _this.renderViewToEdit('level-development', {
+                        parameters: {
+                            'dropdown': _this.editForms['level-development'].renderTo
+                        }
+                    });
+                },
+
                 'specialities': function () {
                     var params = {
                         el: '#mentor-specialities-container',
@@ -160,6 +170,15 @@ app || (app = {});
                     };
 
                     _this.renderViewToEdit('economics', params);
+                },
+
+                'socials' : function() {
+
+                    _this.renderViewToEdit('socials', {
+                        parameters: {
+                            'dropdown': _this.editForms['socials'].renderTo
+                        }
+                    });
                 },
 
                 'default' : function() {

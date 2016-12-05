@@ -9,199 +9,228 @@ app || (app = {});
 
 (function ($, window, document, undefined) {
 
-    app.MenuFilterView = Backbone.View.extend({
+	app.MenuFilterView = Backbone.View.extend({
 
-    	el: '#side-menu-filter',
-        templateMarketplace: _.template( ($('#marketplace-sidemenu-filter-tpl').html() || '') ),
-        templateLearn: _.template( ($('#learn-sidemenu-filter-tpl').html() || '') ),
-        templateBlog: _.template( ($('#blog-sidemenu-filter-tpl').html() || '') ),
-        templateSearch: _.template( ($('#search-sidemenu-filter-tpl').html() || '') ),
-        templatePrograms: _.template( ($('#programs-sidemenu-filter-tpl').html() || '') ),
-        templateProjects: _.template( ($('#project-sidemenu-filter-tpl').html() || '') ),
-        templateGroups: _.template( ($('#group-sidemenu-filter-tpl').html() || '') ),
-        events: {
-           //
-        },
-        parameters: {
-        	section: '',
-        	dataFilter: {}
-        },
+		el: '#side-menu-filter',
+		templateMarketplace: _.template( ($('#marketplace-sidemenu-filter-tpl').html() || '') ),
+		templateLearn: _.template( ($('#learn-sidemenu-filter-tpl').html() || '') ),
+		templateBlog: _.template( ($('#blog-sidemenu-filter-tpl').html() || '') ),
+		templateSearch: _.template( ($('#search-sidemenu-filter-tpl').html() || '') ),
+		templatePrograms: _.template( ($('#programs-sidemenu-filter-tpl').html() || '') ),
+		templateProjects: _.template( ($('#project-sidemenu-filter-tpl').html() || '') ),
+		templateGroups: _.template( ($('#group-sidemenu-filter-tpl').html() || '') ),
+		templateEvaluationProject: _.template( ($('#evaluation-sidemenu-filter-tpl').html() || '') ),
+		events: {
+		   //
+		},
+		parameters: {
+			section: '',
+			dataFilter: {}
+		},
 
-        /**
-        * Constructor Method
-        */
-        initialize : function(opts) {
+		/**
+		* Constructor Method
+		*/
+		initialize : function(opts) {
 
-	    	// extends parameters
-	        if( opts !== undefined && _.isObject(opts.parameters) )
-	            this.parameters = $.extend({},this.parameters, opts.parameters);
-        },
+			// extends parameters
+			if( opts !== undefined && _.isObject(opts.parameters) )
+				this.parameters = $.extend({},this.parameters, opts.parameters);
+		},
 
-        /*
-        * Render View Element
-        */
-        render: function(){
+		/*
+		* Render View Element
+		*/
+		render: function(){
 
-            if( /^aprende\//.test(this.parameters['section']) ){
-                section = 'aprende';
-            }else if( /^blog\//.test(this.parameters['section']) ) {
-                section = 'blog';
-            }else{
-                section = this.parameters['section'];
-            }
+			// module exceptions
+			if( /^aprende\//.test(this.parameters['section']) ){
+				section = 'aprende';
+			}else if( /^blog\//.test(this.parameters['section']) ) {
+				section = 'blog';
+			}else if( /^proyecto\/(empresas|proyectos|micontenido)?/.test(this.parameters['section']) ) {
+				section = 'proyecto';
+			}else {
+				section = this.parameters['section'];
+			}
 
-            this.switchSection( section );
+			this.switchSection( section );
 
-            // fires plugins
-            if( _.has($.fn, 'sticky') && typeof window.initComponent.configSticky == 'function' )
-                window.initComponent.configSticky();
+			// fires plugins
+			if( _.has($.fn, 'sticky') && typeof window.initComponent.configSticky == 'function' )
+				window.initComponent.configSticky();
 
-            if( _.has($.fn, 'perfectScrollbar') && typeof window.initComponent.configScrollbar == 'function' )
-                window.initComponent.configScrollbar();
+			if( _.has($.fn, 'perfectScrollbar') && typeof window.initComponent.configScrollbar == 'function' )
+				window.initComponent.configScrollbar();
 
-            return this;
-        },
+            if( typeof window.initComponent.chosenTrigger == 'function' && _.has($.fn, 'chosen') )
+                window.initComponent.chosenTrigger();
 
-        /**
-        *
-        */
-        switchSection: function (section) {
+            if( typeof window.initComponent.select2Trigger == 'function' && _.has($.fn, 'select2') )
+                window.initComponent.select2Trigger();
 
-        	section || (section = 'default');
-        	var _this = this;
+            if( typeof window.initComponent.initConfigForm == 'function' )
+                window.initComponent.initConfigForm();
 
-        	toSection = {
-        		'marketplace': function () {
-        			_this.switchAction('marketplace');
-        		},
-                'aprende': function () {
-                    _this.switchAction('aprende');
-                },
-                'blog': function () {
-                    _this.switchAction('blog');
-                },
-                'search': function () {
-                    _this.switchAction('search');
-                },
-                'convocatoria': function () {
-                    _this.switchAction('convocatoria');
-                },
-                'proyecto': function () {
-                    _this.switchAction('proyecto');
-                },
-                'grupo': function () {
-                    _this.switchAction('grupo');
-                },
-        		'default' : function() {
-                    //
-                }
-        	};
+            $(".button-collapse").sideNav( {edge: 'left'} );
 
-        	if (toSection[section]) {
-                toSection[section]();
-            } else {
-                toSection['default']();
-            }
-        },
+			return this;
+		},
 
-        /**
-        *
-        */
-        switchAction: function (action) {
+		/**
+		*
+		*/
+		switchSection: function (section) {
 
-        	action || (action = 'default');
+			section || (section = 'default');
+			var _this = this;
 
-            var _this = this;
+			toSection = {
+				'marketplace': function () {
+					_this.switchAction('marketplace');
+				},
+				'aprende': function () {
+					_this.switchAction('aprende');
+				},
+				'blog': function () {
+					_this.switchAction('blog');
+				},
+				'search': function () {
+					_this.switchAction('search');
+				},
+				'convocatoria': function () {
+					_this.switchAction('convocatoria');
+				},
+				'proyecto': function () {
+					_this.switchAction('proyecto');
+				},
+				'grupo': function () {
+					_this.switchAction('grupo');
+				},
+				'evaluacion': function () {
+					_this.switchAction('evaluacion');
+				},
+				'default' : function() {
+					//
+				}
+			};
 
-            var toRenderView = {
-                'marketplace' : function() {
-                	var attributes = {
-                        type : '',
-                        category: '',
-                        class_product: ''
-                    };
+			if (toSection[section]) {
+				toSection[section]();
+			} else {
+				toSection['default']();
+			}
+		},
 
-                    _.extend(attributes, _this.parameters.dataFilter);
+		/**
+		*
+		*/
+		switchAction: function (action) {
 
-                    _this.$el.html( _this.templateMarketplace(attributes) );
-                },
-                'aprende' : function(){
+			action || (action = 'default');
 
-                    var attributes = {
-                        type : _.isString(_this.parameters.params[0]) ? _this.parameters.params[0] : 'cursos',
-                        category: _.isString(_this.parameters.params[1]) ? _this.parameters.params[1] : ''
-                    };
+			var _this = this;
 
-                    _.extend(attributes, _this.parameters.dataFilter);
+			var toRenderView = {
+				'marketplace' : function() {
+					var attributes = {
+						type : '',
+						category: '',
+						class_product: ''
+					};
 
-                    _this.$el.html( _this.templateLearn(attributes) );
+					_.extend(attributes, _this.parameters.dataFilter);
 
-                },
-                'blog': function () {
+					_this.$el.html( _this.templateMarketplace(attributes) );
+				},
+				'aprende' : function(){
 
-                    var attributes = {
-                        category: _.isString(_this.parameters.params[0]) ? _this.parameters.params[0] : '',
-                        article: _.isString(_this.parameters.params[1]) ? _this.parameters.params[1] : ''
-                    };
+					var attributes = {
+						type : _.isString(_this.parameters.params[0]) ? _this.parameters.params[0] : 'cursos',
+						category: _.isString(_this.parameters.params[1]) ? _this.parameters.params[1] : ''
+					};
 
-                    _.extend(attributes, _this.parameters.dataFilter);
+					_.extend(attributes, _this.parameters.dataFilter);
 
-                    _this.$el.html( _this.templateBlog(attributes) );
-                },
-                'search': function () {
-                    var attributes = {
-                        search: '',
-                        type: ''
-                    };
+					_this.$el.html( _this.templateLearn(attributes) );
 
-                    _.extend(attributes, _this.parameters.dataFilter);
+				},
+				'blog': function () {
 
-                    _this.$el.html( _this.templateSearch(attributes) );
-                },
-                'convocatoria': function () {
-                    var attributes = {
-                        type: '',
-                        category: ''
-                    };
+					var attributes = {
+						category: _.isString(_this.parameters.params[0]) ? _this.parameters.params[0] : '',
+						article: _.isString(_this.parameters.params[1]) ? _this.parameters.params[1] : ''
+					};
 
-                    _.extend(attributes, _this.parameters.dataFilter);
+					_.extend(attributes, _this.parameters.dataFilter);
 
-                    _this.$el.html( _this.templatePrograms(attributes) );
-                },
-                'proyecto' : function() {
-                    var attributes = {
-                        type : '',
-                        category: '',
-                        grade: '',
-                        dataFilter: ''
-                    };
+					_this.$el.html( _this.templateBlog(attributes) );
+				},
+				'search': function () {
+					var attributes = {
+						search: '',
+						type: ''
+					};
 
-                    _.extend(attributes, _this.parameters.dataFilter);
-                    _this.$el.html( _this.templateProjects(attributes) );
-                },
-                'grupo' : function() {
-                    var attributes = {
-                        type : '',
-                        category: '',
-                        grade: '',
-                        dataFilter: ''
-                    };
+					_.extend(attributes, _this.parameters.dataFilter);
 
-                    _.extend(attributes, _this.parameters.dataFilter);
-                    _this.$el.html( _this.templateGroups(attributes) );
-                },
-                'default' : function() {
-                    //
-                }
-            };
+					_this.$el.html( _this.templateSearch(attributes) );
+				},
+				'convocatoria': function () {
+					var attributes = {
+						type: '',
+						category: ''
+					};
 
-            if (toRenderView[action]) {
-                toRenderView[action]();
-            } else {
-                toRenderView['default']();
-            }
-        }
-    });
+					_.extend(attributes, _this.parameters.dataFilter);
+
+					_this.$el.html( _this.templatePrograms(attributes) );
+				},
+				'proyecto' : function() {
+					var attributes = {
+						type : '',
+						category: '',
+						grade: '',
+						dataFilter: ''
+					};
+
+					_.extend(attributes, _this.parameters.dataFilter);
+					_this.$el.html( _this.templateProjects(attributes) );
+				},
+				'grupo' : function() {
+					var attributes = {
+						type : '',
+						category: '',
+						grade: '',
+						dataFilter: ''
+					};
+
+					_.extend(attributes, _this.parameters.dataFilter);
+					_this.$el.html( _this.templateGroups(attributes) );
+				},
+				evaluacion: function () {
+					var attributes = {
+						state: '',
+						industry: '',
+						program: '',
+						dataFilter: ''
+					};
+
+					_.extend(attributes, _this.parameters.dataFilter);
+					_this.$el.html( _this.templateEvaluationProject(attributes) );
+				},
+				'default' : function() {
+					//
+				}
+			};
+
+			if (toRenderView[action]) {
+				toRenderView[action]();
+			} else {
+				toRenderView['default']();
+			}
+		}
+	});
 
 
 })(jQuery, this, this.document);

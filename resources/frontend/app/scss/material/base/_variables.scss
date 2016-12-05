@@ -38,7 +38,7 @@ $black       : #000000;
 // -----------------------------------------
 $primary-color: $black !default;
 $secondary-color: #3199D3 !default;//#E1E1E1;
-$alert-color: #EB3F3F;
+$alert-color: #F44336; //#EB3F3F;
 $success-color: #5EB741;
 $warning-color: #E2AC00;
 $info-color: #a0d3e8;
@@ -49,6 +49,9 @@ $font-weight-bold: 600;
 $font-weight-normal: 400;
 $font-weight-lighter: 200;
 
+// set modules that already exist for customized
+$modules : ('button');
+
 // =========================================================
 // b. Override Fontawesome & Material design icons Variables
 // =========================================================
@@ -56,7 +59,6 @@ $font-weight-lighter: 200;
 $fa-font-path:        "fonts";
 $mdi-css-prefix:      "mdi";
 $mdi-font-path:       "fonts";
-// End Fontawesome & Material design icons Variables
 
 // ===============================
 // c. Custom Application Variables
@@ -78,9 +80,10 @@ $light-purple-blue: #646F93 !default;
 $sky-blue: $secondary-color !default;
 $purple-blue: #2A3670 !default;
 $deep-blue: #0E1332 !default;
-$gray-base: #8D8D8D !default;
-$gray-light: scale_color($gray-base, $lightness: 30%) !default;
-$gray-dark: scale_color($gray-base, $lightness: -30%) !default;
+$gray-base: #909090 !default;
+$gray-light: scale_color($gray-base, $lightness: 40%) !default;
+$gray-dark: scale_color($gray-base, $lightness: -40%) !default;
+$gray-lighter-alt: scale_color($gray-light, $lightness: 35%) !default;
 $gray-lighter: #FBFBFB !default;
 $gray-light-alt: #F7F7F7 !default;
 $gray-cloud: #F2F2F2 !default;
@@ -114,12 +117,18 @@ $color-mentor:  #40BFFF !default;
 // ==================================
 // d. Override Materialize variables
 // ==================================
-$dropdown-hover-bg-color: $gray-light-alt;
+// general
 $placeholder-text-color: $iron;
-$input-success-color: initial;
 $radio-empty-color: $gray-base;
-$input-height: 3rem;
 $gutter-width: 1.25rem;
+// form
+$input-success-color: initial;
+$input-height: 3rem;
+// dropdown
+$dropdown-hover-bg-color: $gray-light-alt;
+// card
+$card-link-color: none;
+$card-link-color-light: none;
 
 
 // ==========
@@ -163,8 +172,10 @@ $form-small-text: #7F8080 !default;
 // =====================
 // 6. box, panel & block
 // =====================
-$box-shadow-item: 1px 1px 8px rgba($black, .3) !default;
-$box-shadow-item-hover: 2px 8px 8px rgba($black, .3) !default;
+$box-shadow-item: 0px 2px 5px rgba($black,0.3) !default;
+$box-shadow-item-hover: 0px 6px 7px rgba($black,0.3) !default;
+$panel-shadow: 0px 2px 5px rgba($black, 0.3) !default;
+$gradient-function-factor: 8% !default;
 
 // =================================
 // Institutions variables custom

@@ -108,7 +108,7 @@
 			.has-dropdown {
 				> a {
 					padding: {
-						right: rem-calc($topbar-link-padding) !important;
+						right: $topbar-link-padding !important;
 					}
 					&:after{
 						right: rem-calc(-10);
@@ -289,6 +289,7 @@
 
 		> a {
 			color: $color-barsmenu-land;
+			padding-left: 0;
 
 			&:hover {
 				color: scale-color($color-barsmenu-land, $lightness: 15%);
@@ -355,6 +356,7 @@
 		height: 100%;
 		overflow-y: auto;
 		max-height: 60vh;
+		padding-bottom: rem-calc(10);
 
 		> li {
 

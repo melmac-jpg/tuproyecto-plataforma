@@ -358,9 +358,17 @@
 // styles text lightness
 .light-text {
 	color: scale_color($body-font-color, $lightness: 30%) !important;
+
+	*:not(a) {
+		color: scale_color($body-font-color, $lightness: 30%);
+	}
 }
 .dark-text {
 	color: scale_color($body-font-color, $lightness: -35%) !important;
+
+	*:not(a) {
+		color: scale_color($body-font-color, $lightness: -35%);
+	}
 }
 
 // syteles font sizes
@@ -419,18 +427,23 @@
 #{headers(all)} {
 	&.thin-header {
 		font: {
-			weight: 300;
+			weight: 200 !important;
+		}
+	}
+	&.lighter-header {
+		font: {
+			weight: 300 !important;
 		}
 	}
 	&.bold-header {
 		font: {
-			weight: $font-weight-bold;
+			weight: $font-weight-bold !important;
 		}
 	}
 
 	&.heavy-header {
 		font: {
-			weight: 800;
+			weight: 800 !important;
 		}
 	}
 
@@ -475,7 +488,7 @@
 // ---------------------
 p {
 	&.clean-bottom {
-		margin-bottom: 0px;
+		margin-bottom: 0px !important;
 	}
 
 	&.block-text-xsmall {
@@ -557,6 +570,11 @@ span {
 			font-size: rem-calc($text-large + 1);
 		}
 	}
+
+	&.linear-span {
+    display: inline-block;
+		line-height: 1.1;
+	}
 }
 
 // labels
@@ -564,7 +582,7 @@ span {
 .label {
 	&.single {
 		@include label($bg: transparent);
-		color: $gray-light;
+		color: $gray-base;
 		padding: {
 			left: 0px;
 		}
@@ -574,6 +592,7 @@ span {
 		@include label($bg: transparent);
 		white-space: normal;
 		color: $body-font-color;
+		padding-left: 0;
 		padding: {
 			bottom: rem-calc(20);
 		}
