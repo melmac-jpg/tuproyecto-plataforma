@@ -168,6 +168,17 @@
 					}
 				}
 			}
+
+			.categories-product-list {
+				margin-top: rem-calc(20);
+
+				> li {
+					padding: {
+						left: rem-calc(25);
+						right: rem-calc(25);
+					}
+				}
+			}
 		}
 	}
 }

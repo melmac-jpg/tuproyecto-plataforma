@@ -234,7 +234,7 @@
 			</div>
 			<div class="row">
 				<div class="tablet-6 columns">
-					<div id="image-crop-project" class="crop-project-img">
+					<div id="image-crop-project" class="crop-project-img crop-load-img">
 						<img id="img-project-tocrop" src="" class="image-to-crop" />
 					</div>
 

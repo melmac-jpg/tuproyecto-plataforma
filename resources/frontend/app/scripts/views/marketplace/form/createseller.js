@@ -43,6 +43,9 @@ app || (app = {});
             if( _.has($.fn, 'foundation') ){
                 this.$el.foundation('abide');
             }
+            // reload plugins
+            if( typeof window.initComponent.initConfigForm == 'function' )
+            	window.initComponent.initConfigForm();
 
             return this;
         },
@@ -62,7 +65,7 @@ app || (app = {});
             e.preventDefault();
             this.loadSpinner();
 
-            var _this = this; 
+            var _this = this;
             $.ajax({
                 type: "POST",
                 url: window.Misc.urlFull( Route.route('marketplace.ventas.store') ),
@@ -87,7 +90,7 @@ app || (app = {});
 
                     var config = {
                         'text': text,
-                        'type': type 
+                        'type': type
                     };
                     _.extend( _this.configAlert, config );
 
@@ -104,7 +107,7 @@ app || (app = {});
                                     return window.Misc.redirect(url);
                                 }
                             }
-                        })(_this.configAlert, data) 
+                        })(_this.configAlert, data)
                     });
                 }
             });

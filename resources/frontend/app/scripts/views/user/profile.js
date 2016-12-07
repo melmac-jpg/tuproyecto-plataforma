@@ -74,7 +74,7 @@ app || (app = {});
                 minWidthImg : 240,
                 minHeightImg : 240
             };
-            
+
             this.configAlert = {
                 'wrapper': this.$el,
                 'closeTime': 7000,
@@ -433,7 +433,7 @@ app || (app = {});
 
             // set route
             if(!this.isDefault){
-                app.AppRouter.navigate( Route.route('usuario.nickname.tab', {nickname: this.model.get('nickname_usuario'), tab: 'basico'}), {trigger: false} );
+                app.AppRouter.navigate( Route.route('usuario.nickname.tab', {nickname: this.model.get('nickname_usuario'), tab: 'basico'}), {trigger: false, replace: true} );
             }
 
             this.parameters.tab = 'basico';
@@ -450,7 +450,7 @@ app || (app = {});
 
             // set route
             if(!this.isDefault){
-                app.AppRouter.navigate( Route.route('usuario.nickname.tab', {nickname: this.model.get('nickname_usuario'), tab: 'calendario'}), {trigger: false} );
+                app.AppRouter.navigate( Route.route('usuario.nickname.tab', {nickname: this.model.get('nickname_usuario'), tab: 'calendario'}), {trigger: false, replace: true} );
             }
 
             this.parameters.tab = 'calendario';
@@ -467,7 +467,7 @@ app || (app = {});
 
             // set route
             if(!this.isDefault){
-                app.AppRouter.navigate( Route.route('usuario.nickname.tab', {nickname: this.model.get('nickname_usuario'), tab: 'preferencias'}), {trigger: false} );
+                app.AppRouter.navigate( Route.route('usuario.nickname.tab', {nickname: this.model.get('nickname_usuario'), tab: 'preferencias'}), {trigger: false, replace: true} );
             }
 
 
@@ -483,7 +483,7 @@ app || (app = {});
 
             // set route
             if(!this.isDefault){
-                app.AppRouter.navigate( Route.route('usuario.nickname.tab', {nickname: this.model.get('nickname_usuario'), tab: 'contactos'}), {trigger: false} );
+                app.AppRouter.navigate( Route.route('usuario.nickname.tab', {nickname: this.model.get('nickname_usuario'), tab: 'contactos'}), {trigger: false, replace: true} );
             }
 
             this.parameters.tab = 'contactos';
@@ -499,7 +499,7 @@ app || (app = {});
             dataFilter = this.parameters.dataFilter;
             // set route
             if(!this.isDefault){
-                app.AppRouter.navigate( Route.route('usuario.nickname.tab', {nickname: this.model.get('nickname_usuario'), tab: 'mensajes'}), {trigger: false} );
+                app.AppRouter.navigate( Route.route('usuario.nickname.tab', {nickname: this.model.get('nickname_usuario'), tab: 'mensajes'}), {trigger: false, replace: true} );
             }
 
             this.parameters.tab = 'mensajes';
@@ -528,7 +528,7 @@ app || (app = {});
 
             // set route
             if(!this.isDefault){
-                app.AppRouter.navigate( Route.route('usuario.nickname.tab', {nickname: this.model.get('nickname_usuario'), tab: 'proyectos'}), {trigger: false} );
+                app.AppRouter.navigate( Route.route('usuario.nickname.tab', {nickname: this.model.get('nickname_usuario'), tab: 'proyectos'}), {trigger: false, replace: true} );
             }
 
             this.parameters.tab = 'proyectos';
@@ -550,7 +550,7 @@ app || (app = {});
 
             // set route
             if(!this.isDefault){
-                app.AppRouter.navigate( Route.route('usuario.nickname.tab', {nickname: this.model.get('nickname_usuario'), tab: 'grupos'}), {trigger: false} );
+                app.AppRouter.navigate( Route.route('usuario.nickname.tab', {nickname: this.model.get('nickname_usuario'), tab: 'grupos'}), {trigger: false, replace: true} );
             }
 
             this.parameters.tab = 'grupos';
@@ -563,10 +563,10 @@ app || (app = {});
              // Render product list view
             this.userProductListView.render();
             this.userProductListView.trigger('getdata');
-          
+
             // set route
             if(!this.isDefault){
-                app.AppRouter.navigate( Route.route('usuario.nickname.tab', {nickname: this.model.get('nickname_usuario'), tab: 'productos'}), {trigger: false} );
+                app.AppRouter.navigate( Route.route('usuario.nickname.tab', {nickname: this.model.get('nickname_usuario'), tab: 'productos'}), {trigger: false, replace: true} );
             }
 
             this.parameters.tab = 'productos';
@@ -586,7 +586,7 @@ app || (app = {});
         //     this.surveysList.getFirstPage( {reset: true, data:{'srcparams-user':this.model.get('srcparams')}} );
 
         //     // set route
-        //     app.AppRouter.navigate( Route.route('usuario.nickname.tab', {nickname: this.model.get('nickname_usuario'), tab: 'encuestas'}), {trigger: false} );
+        //     app.AppRouter.navigate( Route.route('usuario.nickname.tab', {nickname: this.model.get('nickname_usuario'), tab: 'encuestas'}), {trigger: false, replace: true} );
 
         //     this.parameters.tab = 'encuestas';
         // },
@@ -602,7 +602,7 @@ app || (app = {});
 
             // set route
             if(!this.isDefault){
-                app.AppRouter.navigate( Route.route('usuario.nickname.tab', {nickname: this.model.get('nickname_usuario'), tab: 'muro'}), {trigger: false} );
+                app.AppRouter.navigate( Route.route('usuario.nickname.tab', {nickname: this.model.get('nickname_usuario'), tab: 'muro'}), {trigger: false, replace: true} );
             }
 
             this.parameters.tab = 'muro';

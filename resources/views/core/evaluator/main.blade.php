@@ -131,7 +131,14 @@
 					<li>
 						<span class="text-sm thin-text gray-base-text">Asignado: <span class="dark-text"><%- window.moment(fecha_asignacion_jurado).format('YYYY-MM-DD') %></span></span>
 					</li>
-
+					<% if(fecha_evaluacion_jurado) { %>
+						<li>
+							<span class="text-sm thin-text gray-base-text">Fecha evaluación: <span class="dark-text"><%- window.moment(fecha_evaluacion_jurado).format('YYYY-MM-DD') %></span></span>
+						</li>
+					<% } %>
+					<li>
+						<span class="text-sm thin-text gray-base-text">Lugar: <span class="dark-text"><%- lugar_evaluacion_jurado %></span></span>
+					</li>
 
 					<% if(!evaluation) { %>
 						<li>
@@ -251,6 +258,11 @@
 								<li class="tab-title">
 									<a href="#evaluation-project-program-review" title="{{ transtp('evaluations.titlesurvey') }}" aria-controls="evaluation-project-program-review">{{ transtp('evaluations.titlesurvey') }}</a>
 								</li>
+								<% if( !_.isUndefined(categorias_producto) && _.isObject(categorias_producto) ) { %>
+									<li class="tab-title">
+										<a href="#available-themes" title="Llaves de acceso" aria-controls="available-themes">Llaves de acceso</a>
+									</li>
+								<% } %>
 							</ul>
 						</div>
 
@@ -288,6 +300,22 @@
 							<div id="evaluation-project-program-review" class="content">
 								<!-- Render program review -->
 							</div>
+							<% if( !_.isUndefined(categorias_producto) && _.isObject(categorias_producto) ) { %>
+								<div id="available-themes" class="content">
+									<p class="text-sm darl-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam egestas velit ut feugiat imperdiet. Vivamus porta sodales velit, sit amet pretium quam accumsan sed. Pellentesque iaculis, nisl a placerat iaculis, tellus enim efficitur nunc, sed faucibus elit orci sit amet felis.</p>
+									<div class="panel-content content-project-evaluation with-header radius">
+										<div class="content-header-panel no-border radius-top">
+											<h4 class="hpanel-title clean-header">Temáticas disponibles</h4>
+										</div>
+
+										<ol class="categories-product-list list-separator list-highlighted ordered">
+											<% _.each(categorias_producto, function(categoryProduct){ %>
+												<li><%- categoryProduct %></li>
+											<% }) %>
+										</ol>
+									</div>
+								</div>
+							<% } %>
 						</div>
 					</div>
 				</div>

@@ -64,9 +64,18 @@ app || (app = {});
         */
         render: function(){
             if( this.collection.length )
-                this.$noResults.css('display', 'none');            
+                this.$noResults.css('display', 'none');
 
             this.$el.append( this.$wrapViewMore );
+
+            // trigger libraries
+            if( _.has($.fn, 'foundation') ){
+				this.$('#form-discussion-product').foundation('abide');
+			}
+
+			// reload plugins
+			if( typeof window.initComponent.initConfigForm == 'function' )
+				typeof window.initComponent.initConfigForm();
         },
 
         /**
@@ -76,14 +85,14 @@ app || (app = {});
         addOne: function (discussionModel) {
 
             var view = new app.DiscussionProductView({
-                model: discussionModel,  
+                model: discussionModel,
                 parameters: {
-                	// 
+                	//
                 }
             });
 
             if( discussionModel.isNew() ) {
-                this.$postsWrap.prepend( view.render().el );    
+                this.$postsWrap.prepend( view.render().el );
             }else{
                 this.$postsWrap.append( view.render().el );
             }
@@ -93,7 +102,7 @@ app || (app = {});
         * Render all view comment of the collection
         */
         addAll: function () {
-            
+
             this.$postsWrap.html('');
             this.collection.forEach( this.addOne, this );
         },
@@ -133,7 +142,7 @@ app || (app = {});
             this.$elmSpinner = this.$wrapViewMore;
 
             if( target instanceof Backbone.Collection ){
-           
+
                 this.$spinnerPosts.appendTo( this.$elmSpinner );
             }else{
 
@@ -167,7 +176,7 @@ app || (app = {});
                 this.$wrapViewMore.hide();
             }else{
                 this.$wrapViewMore.show();
-            } 
+            }
         },
 
         /**
@@ -187,7 +196,7 @@ app || (app = {});
             e.preventDefault();
 
             if( this.collection.hasNextPage() ){
-                this.collection.getNextPage( {wait:true, data: this.dataFilter} );   
+                this.collection.getNextPage( {wait:true, data: this.dataFilter} );
             }
         }
    });

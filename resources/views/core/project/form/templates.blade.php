@@ -590,5 +590,3 @@
 		{{-- Render template edit form--}}
 	</div>
 </script>
-
-

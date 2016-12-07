@@ -41,11 +41,11 @@ class ProductoController extends Controller {
 	 */
 	public function create()
 	{
-		// only create products when user contains seller role 
+		// only create products when user contains seller role
 		if( Auth::user()->hasRole(['seller']) === false) {
         	return redirect()->route( 'marketplace.ventas.index' );
 		}
-		
+
 		return View::make('public/marketplace/main');
 	}
 
@@ -59,7 +59,7 @@ class ProductoController extends Controller {
 	{
 		if (Request::ajax()) {
 		 	$data = Input::all();
-		 	
+
 			$product = new Producto;
 			if ($product->isValid($data)) {
 
@@ -95,7 +95,7 @@ class ProductoController extends Controller {
 
 					// Images gallery
 					$images_gallery = Input::get('images_gallery');
-					if(is_array($images_gallery)) { 
+					if(is_array($images_gallery)) {
 						foreach ($images_gallery as $image) {
 							if(isset($image['direccion_adjunto']) && !empty($image['direccion_adjunto'])){
 								// Attached
@@ -104,16 +104,16 @@ class ProductoController extends Controller {
 					   			$attached->direccion_adjunto = $image['direccion_adjunto'];
 					   			$attached->codigo_privacidad_contenido =  PrivacidadContenido::getPrivacy('public');
 					   			$attached->save();
- 
+
 								// Product Attached
 								$attachedProduct = new AdjuntoProducto();
 								$attachedProduct->codigo_adjunto = $attached->codigo_adjunto;
 								$attachedProduct->codigo_producto = $product->codigo_producto;
 								$attachedProduct->codigo_estado = Estado::getState('active');
 					   			$attachedProduct->save();
-					   		}	
+					   		}
 						}
-					}		
+					}
 
 		   			// Prepare response
 					$response = Producto::buildProduct($product);
@@ -146,7 +146,7 @@ class ProductoController extends Controller {
 		if(!$product instanceof Producto) {
             App::abort(404);
 		}
-		
+
 		// Only owner user and product active
 		if(!in_array($product->codigo_estado, [Estado::getState('active')])) {
 			if( !Auth::check() || !in_array(Auth::user()->codigo_usuario, [$product->codigo_usuario]) ) {
@@ -209,7 +209,7 @@ class ProductoController extends Controller {
 				DB::beginTransaction();
 	        	try {
 		            $product->fill($data);
-		            
+
 		            if(Input::has('domicilio_producto')){
 		            	$product->domicilio_producto = true;
 		            }else{
@@ -226,7 +226,7 @@ class ProductoController extends Controller {
 					    case 'pending':
 					    	// Valid publication
 					    	if(Input::has('add_request')){
-					    		if ( $product->isValidPublication($product->toArray()) ) {						    			
+					    		if ( $product->isValidPublication($product->toArray()) ) {
 	    			                // Only units to validate product classes that require it
 					                if($class->manejo_unidades) {
 					                    if( intval($product->cantidad_producto) === 0) {
@@ -238,7 +238,7 @@ class ProductoController extends Controller {
 					    		}else{
 					    			DB::rollback();
 	    							return response()->json(['success' => false, 'errors' => $product->errors]);
-					    		}						    		
+					    		}
 					    	}
 				        break;
 				        case 'review':
@@ -251,11 +251,39 @@ class ProductoController extends Controller {
 					    	}
 			        	break;
 					}
-					// if (Input::has('imagen_producto')) {
-		   //          	$product->imagen_producto = Input::get('imagen_producto');
-		   //          }
 					$product->save();
-		            
+
+		            // Images gallery
+					$images_gallery = Input::get('images_gallery');
+					if(is_array($images_gallery)) {
+						foreach ($images_gallery as $image) {
+							if(isset($image['direccion_adjunto']) && !empty($image['direccion_adjunto'])) {
+								if(isset($image['codigo_adjunto']) && $image['codigo_adjunto'] != null && is_numeric($image['codigo_adjunto']) ) {
+									// Attached
+									$attached = Adjunto::find($image['codigo_adjunto']);
+									if($attached instanceof Adjunto) {
+										$attached->direccion_adjunto = $image['direccion_adjunto'];
+							   			$attached->save();
+									}
+								}else{
+									// Attached
+									$attached = new Adjunto();
+									$attached->codigo_tipo_adjunto = TipoAdjunto::getTypeAttached('image');
+						   			$attached->direccion_adjunto = $image['direccion_adjunto'];
+						   			$attached->codigo_privacidad_contenido =  PrivacidadContenido::getPrivacy('public');
+						   			$attached->save();
+
+									// Product Attached
+									$attachedProduct = new AdjuntoProducto();
+									$attachedProduct->codigo_adjunto = $attached->codigo_adjunto;
+									$attachedProduct->codigo_producto = $product->codigo_producto;
+									$attachedProduct->codigo_estado = Estado::getState('active');
+						   			$attachedProduct->save();
+								}
+					   		}
+						}
+					}
+
 					// Prepare response
 		   			$response = Producto::buildProduct(Producto::getProductUrl($product->url_producto));
 					$response->success = true;

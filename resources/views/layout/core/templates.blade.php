@@ -895,7 +895,7 @@
 					<% }else { %>
 						<div class="row">
 							<div class="mobile-3 columns">
-								<a class="button xmedium expand sky-blue radius btn-bold btn-shadow btn-lowerc btn-clean-margin dropdown" data-dropdown="drop-opts-pending-<%- url_producto %>" aria-controls="drop-opts-pending-<%- url_producto %>" data-options="is_hover:true;">Guardado</a>
+								<a class="button xmedium expand sky-blue radius btn-bold btn-shadow btn-lowerc btn-clean-margin dropdown" data-dropdown="drop-opts-pending-<%- url_producto %>" aria-controls="drop-opts-pending-<%- url_producto %>" data-options="is_hover:false;align:bottom">Guardado</a>
 							</div>
 							<div class="mobile-9 columns">
 								<ul class="inline-list-grid align-top">

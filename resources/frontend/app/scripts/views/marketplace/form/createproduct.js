@@ -72,7 +72,7 @@ app || (app = {});
             // Initialize attributes
             this.$formCreate = this.$('#form-create-product');
             this.$galleryEdit = this.$('#product-gallery-edit');
-            this.$wysiwygSingle = this.$('.wysiwyg-single');
+            this.$wysiwygCreate = this.$('.wysiwyg-single-without-link');
 
             if( this.model.changed.codigo_producto !== undefined ){
                 // instance gallery view
@@ -101,7 +101,7 @@ app || (app = {});
         * Fires before of run render function
         */
         beforeRender: function() {
-
+        	//
         },
 
         /**
@@ -132,10 +132,10 @@ app || (app = {});
             if( typeof window.initComponent.initConfigForm == 'function' )
                 window.initComponent.initConfigForm();
 
-            if( typeof(window.initComponent.spinnerTrigger) == 'function' && _.has($.fn, 'sspinner') )
+            if( typeof window.initComponent.spinnerTrigger == 'function' && _.has($.fn, 'sspinner') )
                 window.initComponent.spinnerTrigger();
 
-            if( typeof(window.initComponent.initLightBox) == 'function' && _.has($.fn, 'imageLightbox') )
+            if( typeof window.initComponent.initLightBox == 'function' && _.has($.fn, 'imageLightbox') )
                 window.initComponent.initLightBox();
         },
 
@@ -157,7 +157,7 @@ app || (app = {});
         * Event Create Forum Post
         */
         onStore: function (e) {
-            e.preventDefault(); 
+            e.preventDefault();
 
             var data = window.Misc.formToJson( e.target );
             data['images_gallery'] = this.gallery.toJSON();
@@ -230,76 +230,14 @@ app || (app = {});
         */
         wysiwygTrigger:  function () {
 
-            this.$wysiwygSingle.each(function(index, element) {
-
-                $(element).wysiwyg({
-                    classes: 'some-more-classes',
-                    toolbar: 'bottom-selection',
-                    dropfileclick: 'Drop image or click',
-                    placeholderUrl: 'www.example.com',
-                    maxImageSize: [600,200],
-                     // Submit-Button
-                    submit: {
-                        title: 'Submit',
-                        image: '\uf00c' // <img src="path/to/image.png" width="16" height="16" alt="" />
-                    },
-                    buttons: {
-                        // insertimage: {
-                        //     title: 'Insertar imagen', //Insert image
-                        //     image: '\uf030',
-                        //     //showstatic: true,    // wanted on the toolbar
-                        //     showselection: false    // wanted on selection
-                        // },
-                        insertlink: {
-                            title: 'Insertar link', //Insert Link
-                            image: '\uf08e'
-                        },
-                        orderedList: {
-                            title: 'Lista Ordenada', //Ordered list
-                            image: '\uf0cb',
-                            //showstatic: true,    // wanted on the toolbar
-                            showselection: false    // wanted on selection
-                        },
-                        unorderedList: {
-                            title: 'Lista Desordenada', //Unordered list
-                            image: '\uf0ca',
-                            //showstatic: true,    // wanted on the toolbar
-                            showselection: false    // wanted on selection
-                        },
-                        removeformat: {
-                            title: 'Retirar Formato', //Remove format
-                            image: '\uf12d'
-                        }
-                    }
-                    // onImageUpload: this.onImageUpload,
-                    // onKeyEnter: function (argument) {
-                    //     console.log('llega', argument);
-                    // }
-                })
-                .change(function(e){
-                    var currentEditor = $(e.target).data('wysiwyg').wysiwygeditor.getElement();
-                    var linksEditor = $( currentEditor ).find('a');
-
-                    linksEditor.each(function(index, el) {
-                        var hrefLink = $(el).attr('href');
-
-                        if( ! /^http(s)?/.test(hrefLink) )
-                            hrefLink = 'http://'+ hrefLink;
-
-                        $(el).attr({
-                            'href': hrefLink,
-                            'target': '_blank'
-                        });
-                    });
-                });
-            });
+        	window.wysiwygConfig.initialize('.wysiwyg-single-without-link', this.$wysiwygCreate);
         },
 
         /**
         * render main image
         */
         renderMainImage: function (model, value, opts) {
-            this.$('#product-main-image').html( this.templateMainImg( this.model.toJSON()) );
+            this.$('#product-main-image').html( this.templateMainImg(this.model.toJSON()) );
             this.ready();
         },
 
@@ -321,8 +259,8 @@ app || (app = {});
                 uploaderImg: $('#uploader-image-product'),
                 templateImgUploader: 'qq-img-uploader-template',
                 configImg: {
-                    maxWidthImg : 646 * 2,
-                    maxHeightImg : 374 * 2,
+                    maxWidthImg : 646 * 4,
+                    maxHeightImg : 374 * 4,
                     minWidthImg : 646,
                     minHeightImg : 374
                 },
@@ -440,7 +378,7 @@ app || (app = {});
             if( e !== undefined )
                 e.preventDefault();
 
-            this.$modalImageCrop.on('opened', this.openModalImg);
+            this.$modalImageCrop.on('opened.fndtn.reveal', this.openModalImg);
             $(document).on('closed.fndtn.reveal', this.$modalImageCrop, this.closeModalImg);
 
             this.$modalImageCrop.foundation('reveal', 'open');
@@ -465,17 +403,20 @@ app || (app = {});
             if(e.namespace != 'fndtn.reveal') return;
 
             var $imgCrop = this.$el.imageUploaderCrop('getImgCrop'),
+            	$imgPreview = this.$el.imageUploaderCrop('getPreviewImg'),
                 jcrop_img = null;
 
             // check out if already was assigned the jcrop library
             if( $imgCrop.data('Jcrop') !== undefined ){
+            	$imgCrop.attr('src', '');
+            	$imgPreview.attr('src', '');
                 jcrop_img = $imgCrop.data('Jcrop');
                 jcrop_img.destroy();
             }
 
             // detach events
-            this.$modalImageCrop.off('opened');
-            $(document).off('closed.fndtn.reveal');
+            this.$modalImageCrop.off('opened.fndtn.reveal');
+            $(document).off('closed.fndtn.reveal', this.$modalImageCrop);
         }
    });
 
