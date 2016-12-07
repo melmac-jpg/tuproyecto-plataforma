@@ -160,6 +160,17 @@ class Innpulsa
 			return $response;
 		}
 
+		// Validacion ano cierre contable
+
+
+		// Fecha registro empresa
+		$error = "El ultimo año de cierre financiero no puede ser mayor a %s. (Valor actual %s)";
+		if(isset($request['pregunta_1493']) && $request['pregunta_1493'] != '' && $request['pregunta_1493'] > date('Y')) {
+			$response->success = false;
+			$response->data = sprintf($error, date('Y'), $request['pregunta_1493']);
+			return $response;
+		}
+
 		return $response;
 	}
 
@@ -1186,26 +1197,29 @@ class Innpulsa
 		    	$query = RespuestaEncuesta::query();
 		    	$query->select(
 		            DB::raw('
-		                SUM(
-		                    puntaje_opcion_encuesta +
-		                    (CASE WHEN (pregunta_encuesta.codigo_pregunta_encuesta = 1395 and respuesta_encuesta.codigo_opcion_encuesta = 1851)
-		                        THEN ( CASE
-		                            WHEN (
-		                                (SELECT COALESCE(r1260.texto_respuesta_encuesta::double precision, 0)
-		                                FROM core.respuesta_encuesta as r1260
-		                                WHERE r1260.codigo_usuario = respuesta_encuesta.codigo_usuario and r1260.codigo_pregunta_encuesta = 1260) >= 300000
-		                            )
-		                            THEN 7.5 ELSE -7.5
-		                        END)
-		                    ELSE 0 END)
-		                ) AS total_average_commercial
-		            ')
+		                SUM((CASE pregunta_encuesta.codigo_pregunta_encuesta
+							WHEN 1395
+							THEN (
+								(CASE WHEN (pregunta_encuesta.codigo_pregunta_encuesta = 1395 and respuesta_encuesta.codigo_opcion_encuesta = 1851)
+									THEN ( CASE
+										WHEN (
+											(SELECT COALESCE(r1260.texto_respuesta_encuesta::double precision, 0)
+												FROM core.respuesta_encuesta as r1260
+												WHERE r1260.codigo_usuario = respuesta_encuesta.codigo_usuario and r1260.codigo_pregunta_encuesta = 1260
+											) >= 300000
+										)
+									THEN 7.5 ELSE -7.5 END)
+								ELSE 0 END)
+							)
+							ELSE puntaje_opcion_encuesta
+						END)) as total_average_commercial'
+		           	)
 		        );
 		        $query->join('core.pregunta_encuesta', 'respuesta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
 		        $query->leftjoin('core.opcion_encuesta','respuesta_encuesta.codigo_opcion_encuesta','=','opcion_encuesta.codigo_opcion_encuesta');
 		        $query->where('pregunta_encuesta.codigo_encuesta', self::$challenge);
 		        $query->where('respuesta_encuesta.codigo_usuario', $user);
-		        $query->whereIn('pregunta_encuesta.codigo_pregunta_encuesta', [1260, 1252, 1253, 1248]);
+		        $query->whereIn('pregunta_encuesta.codigo_pregunta_encuesta', [1395, 1252, 1253, 1248]);
 		        $query->where('respuesta_encuesta.codigo_estado', Estado::getState('active'));
 		        $scoring = $query->first();
 		        return $scoring->total_average_commercial;

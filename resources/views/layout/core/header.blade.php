@@ -60,16 +60,6 @@
 												</a>
 											</li>
 										@endif
-										@foreach( App\Usuario::getEntitysUser() as $entity)
-											<li>
-												<a href="{{ URL::route('auth.identityswitch', ['srcparams' => TuProyecto::encryptSrcParams([$entity->codigo_usuario])]) }}" title="{{ Lang::get('app.profile') }}">
-													<ul class="inline-list-grid valign-center">
-														<li>{{$entity->nombre_usuario}}</li>
-														<li class="has-image text-right"><i class="mdi mdi-account mdi-24 vcenter"></i></li>
-													</ul>
-												</a>
-											</li>
-										@endforeach
 									@endif
 									<li>
 										<a href="{{ URL::route('usuario.index') }}" title="{{ Lang::get('user.search') }}">
@@ -79,14 +69,17 @@
 											</ul>
 										</a>
 									</li>
-									{{-- <li class=""><hr class="no-margin"></li>
-									<li><em class="title-category-opts text-sm gray-light-text thin-text">Acciones</em></li>
+									{{-- Other roles --}}
+									<li class=""><hr class="no-margin"></li>
 									<li>
-										<a href="#" class="create-project" data-reveal-id="modal-create-project">{{Lang::get('project.new.project')}}</a>
+										<a href="{{ route('evaluacion.index') }}" title="{{ transtp('menu.evaluations') }}">
+											<ul class="inline-list-grid valign-center">
+												<li>{{ transtp('menu.evaluations') }}</li>
+												<li class="has-image text-right"><i class="mdi mdi-clipboard-text mdi-24 vcenter"></i></li>
+											</ul>
+										</a>
 									</li>
-									<li>
-										<a href="#" class="" data-reveal-id="modal-create-group">{{Lang::get('project.new.group')}}</a>
-									</li> --}}
+
 									<li class=""><hr class="no-margin"></li>
 									<li>
 										<a href="{{ URL::route('logout') }}" title="{{ Lang::get('app.logout') }}">
@@ -151,28 +144,6 @@
 								</ul>
 							</a>
 						</li>
-						{{-- @if (App::environment('local'))
-								@if(Auth::user()->tipo_usuario ==  App\Usuario::typeUser('entity') )
-									<li>
-										<a href="#" title="{{ Lang::get('app.profile') }}" class="switch-user" data-srcparams="{{ TuProyecto::encryptSrcParams([session('_user_first')])}}">
-											<ul class="inline-list-grid valign-center">
-												<li>Volver a mi cuenta</li>
-												<li class="has-image text-right"><i class="mdi mdi-account mdi-24 vcenter"></i></li>
-											</ul>
-										</a>
-									</li>
-								@endif
-								@foreach( App\Usuario::getEntitysUser() as $entity)
-									<li>
-										<a href="#" title="{{ Lang::get('app.profile') }}" class="switch-user" data-srcparams="{{ TuProyecto::encryptSrcParams([$entity->codigo_usuario])}}">
-											<ul class="inline-list-grid valign-center">
-												<li>{{$entity->nombre_usuario}}</li>
-												<li class="has-image text-right"><i class="mdi mdi-account mdi-24 vcenter"></i></li>
-											</ul>
-										</a>
-									</li>
-								@endforeach
-						@endif --}}
 						<li>
 							<a href="{{ URL::route('usuario.index') }}" title="{{ Lang::get('user.search') }}">
 								<ul class="inline-list-grid valign-center">
@@ -181,14 +152,15 @@
 								</ul>
 							</a>
 						</li>
-						{{-- <li class="divider"><hr class="no-margin"></li>
-						<li><em class="title-category-opts text-sm gray-light-text thin-text">Acciones</em></li>
+						<li class="divider"><hr class="no-margin"></li>
 						<li>
-							<a href="#" class="create-project" data-reveal-id="modal-create-project">{{Lang::get('project.new.project')}}</a>
+							<a href="{{ route('evaluacion.index') }}" title="{{ transtp('menu.evaluations') }}">
+								<ul class="inline-list-grid valign-center">
+									<li>{{ transtp('menu.evaluations') }}</li>
+									<li class="has-image text-right"><i class="mdi mdi-clipboard-text mdi-24 vcenter"></i></li>
+								</ul>
+							</a>
 						</li>
-						<li>
-							<a href="#" class="" data-reveal-id="modal-create-group">{{Lang::get('project.new.group')}}</a>
-						</li> --}}
 						<li class="divider"><hr class="no-margin"></li>
 						<li>
 							<a href="{{ URL::route('logout') }}" title="{{ Lang::get('app.logout') }}">

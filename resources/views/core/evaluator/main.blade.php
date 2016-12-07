@@ -121,15 +121,25 @@
 			<div class="content-item-list">
 				<h5 class="title-item-list is-hovered ellipsis dark-text"><a href="<%- Route.route('evaluacion.show', {'evaluacion' : nickname_usuario_proyecto, 'phase': url_fase }) %>" title=""><%- nombre_usuario_proyecto %></a></h5>
 				<ul class="no-bullet">
-					<li class="hide-for-mobile-only">
-						<span class="text-sm thin-text gray-base-text linear-span"><%- nombre_convocatoria %></span>
+
+					<li>
+						<span class="text-sm thin-text gray-base-text"><span class="dark-text"><%- nombre_fase %> - <%- nombre_convocatoria %></span></span>
+					</li>
+					<li>
+						<span class="text-sm thin-text gray-base-text">Registrado: <span class="dark-text"><%- window.moment([fecha_registro_fase_usuario, hora_registro_fase_usuario].join(' '), "YYYY-MM-DD HH:mm:ss").format("YYYY-MM-DD, h:mm a") %></span></span>
 					</li>
 					<li>
 						<span class="text-sm thin-text gray-base-text">Asignado: <span class="dark-text"><%- window.moment(fecha_asignacion_jurado).format('YYYY-MM-DD') %></span></span>
 					</li>
+					<% if(fecha_evaluacion_jurado) { %>
+						<li>
+							<span class="text-sm thin-text gray-base-text">Fecha evaluación: <span class="dark-text"><%- window.moment(fecha_evaluacion_jurado).format('YYYY-MM-DD') %></span></span>
+						</li>
+					<% } %>
 					<li>
-						<span class="text-sm thin-text gray-base-text">Fase: <span class="dark-text"><%- nombre_fase %></span></span>
+						<span class="text-sm thin-text gray-base-text">Lugar: <span class="dark-text"><%- lugar_evaluacion_jurado %></span></span>
 					</li>
+
 					<% if(!evaluation) { %>
 						<li>
 							<span class="text-sm thin-header <%- postulation_days >= 20 ? 'alert-text' : (postulation_days >= 15 ? 'warning-text' : 'success-text') %>"><%
@@ -248,9 +258,11 @@
 								<li class="tab-title">
 									<a href="#evaluation-project-program-review" title="{{ transtp('evaluations.titlesurvey') }}" aria-controls="evaluation-project-program-review">{{ transtp('evaluations.titlesurvey') }}</a>
 								</li>
-								<li class="tab-title">
-									<a href="#available-themes" title="Llaves de acceso" aria-controls="available-themes">Llaves de acceso</a>
-								</li>
+								<% if( !_.isUndefined(categorias_producto) && _.isObject(categorias_producto) ) { %>
+									<li class="tab-title">
+										<a href="#available-themes" title="Llaves de acceso" aria-controls="available-themes">Llaves de acceso</a>
+									</li>
+								<% } %>
 							</ul>
 						</div>
 
@@ -288,22 +300,22 @@
 							<div id="evaluation-project-program-review" class="content">
 								<!-- Render program review -->
 							</div>
-							<div id="available-themes" class="content">
-								<p class="text-sm darl-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam egestas velit ut feugiat imperdiet. Vivamus porta sodales velit, sit amet pretium quam accumsan sed. Pellentesque iaculis, nisl a placerat iaculis, tellus enim efficitur nunc, sed faucibus elit orci sit amet felis.</p>
-								<div class="panel-content content-project-evaluation with-header radius">
-									<div class="content-header-panel no-border radius-top">
-										<h4 class="hpanel-title clean-header">Temáticas disponibles</h4>
-									</div>
+							<% if( !_.isUndefined(categorias_producto) && _.isObject(categorias_producto) ) { %>
+								<div id="available-themes" class="content">
+									<p class="text-sm darl-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam egestas velit ut feugiat imperdiet. Vivamus porta sodales velit, sit amet pretium quam accumsan sed. Pellentesque iaculis, nisl a placerat iaculis, tellus enim efficitur nunc, sed faucibus elit orci sit amet felis.</p>
+									<div class="panel-content content-project-evaluation with-header radius">
+										<div class="content-header-panel no-border radius-top">
+											<h4 class="hpanel-title clean-header">Temáticas disponibles</h4>
+										</div>
 
-									<div class="inner-section-evaluation">
-										<ol type="1" class="list-highlighted ordered">
-											<li>Primero dalskdjlksa</li>
-											<li>Segundo dalskdjlksa</li>
-											<li>Tercero dalskdjlksa</li>
+										<ol class="categories-product-list list-separator list-highlighted ordered">
+											<% _.each(categorias_producto, function(categoryProduct){ %>
+												<li><%- categoryProduct %></li>
+											<% }) %>
 										</ol>
 									</div>
 								</div>
-							</div>
+							<% } %>
 						</div>
 					</div>
 				</div>
