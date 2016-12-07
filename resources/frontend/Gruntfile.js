@@ -519,6 +519,7 @@ module.exports = function(grunt) {
 							'./app/scripts/views/marketplace/form/createproduct.js',
 							'./app/scripts/views/marketplace/form/marketplaceedit.js',
 							'./app/scripts/views/marketplace/form/marketplaceeditbasic.js',
+							'./app/scripts/views/marketplace/form/marketplaceeditsummary.js',
 							'./app/scripts/views/marketplace/form/marketplaceeditclassification.js',
 							'./app/scripts/views/marketplace/form/marketplaceeditdescription.js',
 							'./app/scripts/views/marketplace/productdetailgalleryimage.js',
@@ -601,7 +602,7 @@ module.exports = function(grunt) {
 					// '../../public/css/app.css': './app/scss/app.scss',
 					'../../public/css/application.css': './app/scss/application.scss'
 				}
-			},
+			}
 			// landing: {
 			// 	options: {
 			// 		loadPath: [

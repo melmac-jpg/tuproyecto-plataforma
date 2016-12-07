@@ -9,135 +9,151 @@ app || (app = {});
 
 (function ($, window, document, undefined) {
 
-    app.ProductGallery = Backbone.View.extend({
+	app.ProductGallery = Backbone.View.extend({
 
-        el: '#product-gallery-edit',
-        events: {
-        },
-        parameters: {
-            viewItemImage: 'ProductGalleryImage',
-            codigo_producto: null,
-            thumbs: 9,
-            dataFilter: {}
-        },
+		el: '#product-gallery-edit',
+		events: {
+		},
+		parameters: {
+			viewItemImage: 'ProductGalleryImage',
+			codigo_producto: null,
+			thumbs: 9,
+			dataFilter: {}
+		},
 
-        /**
-        * Constructor Method
-        */
-        initialize : function(opts){
+		/**
+		* Constructor Method
+		*/
+		initialize : function(opts){
 
-            // Extend options parameters
-            if( opts !== undefined && _.isObject(opts.parameters) ){
-                this.parameters = $.extend({},this.parameters, opts.parameters);
-            }
+			// Extend options parameters
+			if( opts !== undefined && _.isObject(opts.parameters) ){
+				this.parameters = $.extend({},this.parameters, opts.parameters);
+			}
 
-            //Init Attributes
+			//Init Attributes
 
-            // Events Listener
-            this.listenTo( this.collection, 'add', this.addOne );
-            this.listenTo( this.collection, 'reset', this.addAll );
-            this.listenTo( this.collection, 'request', this.loadSpinner);
-            this.listenTo( this.collection, 'sync', this.responseServer);
-            this.listenTo( this.collection, 'all', this.render);
+			// Events Listener
+			this.listenTo( this.collection, 'add', this.addOne );
+			this.listenTo( this.collection, 'reset', this.addAll );
+			this.listenTo( this.collection, 'request', this.loadSpinner);
+			this.listenTo( this.collection, 'sync', this.responseServer);
+			this.listenTo( this.collection, 'all', this.render);
+			this.listenTo( this.collection, 'change', this.changeGallery);
 
-            this.on('getdata', this.getFirstData);
-        },
+			this.on('getdata', this.getFirstData);
+		},
 
-        /*
-        * Render View Element
-        */
-        render: function(){
-            //
-        },
+		/*
+		* Render View Element
+		*/
+		render: function(){
+			//
+		},
 
-        /**
-        * get reset data
-        *
-        */
-        getFirstData: function  (dataFilter, replace) {
+		/**
+		* get reset data
+		*
+		*/
+		getFirstData: function  (dataFilter, replace) {
 
-            dataFilter || (dataFilter = {});
-            replace || (replace = false);
+			dataFilter || (dataFilter = {});
+			replace || (replace = false);
 
-            if(replace) {
-                this.parameters.dataFilter = dataFilter;
-            }else{
-                _.extend( this.parameters.dataFilter, dataFilter );
-            }
+			if(replace) {
+				this.parameters.dataFilter = dataFilter;
+			}else{
+				_.extend( this.parameters.dataFilter, dataFilter );
+			}
 
-            this.collection.fetch( {reset:true, data:_.clone(this.parameters.dataFilter)} );
-        },
+			this.collection.fetch( {reset:true, data:_.clone(this.parameters.dataFilter)} );
+		},
 
-        /**
-        * Render view comment by model
-        * @param Object discussionModel Model instance
-        */
-        addOne: function (galleryImageModel) {
+		/**
+		* Render view comment by model
+		* @param Object discussionModel Model instance
+		*/
+		addOne: function (galleryImageModel) {
 
-            var _this = this;
+			var _this = this;
 
-            var view = new app[ this.parameters.viewItemImage ]({
-                model: galleryImageModel,
-                parameters: {
-                    cod_involved: this.parameters.codigo_producto
-                }
-            });
+			var view = new app[ this.parameters.viewItemImage ]({
+				model: galleryImageModel,
+				parameters: {
+					cod_involved: this.parameters.codigo_producto
+				}
+			});
 
-            // if element content is a carrousel to do another thing
-            if( this.$el.hasClass('slick-initialized') ) {
+			// if element content is a carrousel to do another thing
+			if( this.$el.hasClass('slick-initialized') ) {
 
-                this.$el.slick('slickAdd', view.render().el.outerHTML );
+				this.$el.slick('slickAdd', view.render().el );
 
-                // refresh form slick
-                window.setTimeout(function () {
-                    _this.$el.slick('setPosition');
-                }, 100);
+				// refresh form slick
+				window.setTimeout(function () {
+					_this.$el.slick('setPosition');
+				}, 100);
 
-            }else {
-                this.$el.append( view.render().el );
-            }
+			}else {
+				this.$el.append( view.render().el );
+			}
 
-            if( typeof(window.initComponent.initLightBox) == 'function' && _.has($.fn, 'imageLightbox') )
-                window.initComponent.initLightBox();
-        },
+			if( typeof(window.initComponent.initLightBox) == 'function' && _.has($.fn, 'imageLightbox') )
+				window.initComponent.initLightBox();
+		},
 
-        /**
-        * Render all view comment of the collection
-        */
-        addAll: function () {
+		/**
+		* Render all view comment of the collection
+		*/
+		addAll: function () {
 
-            while( this.collection.length < parseInt(this.parameters.thumbs) ){
-                this.collection.push( new app.AttachmentModel(), {silent:true} );
-            }
+			while( this.collection.length < parseInt(this.parameters.thumbs) ){
+				this.collection.push( new app.AttachmentModel(), {silent:true} );
+			}
 
-            if( this.$el.hasClass('slick-initialized') ) {
-                this.$el.find('.slick-track').html('');
-            }else {
-                this.$el.html('');
-            }
+			if( this.$el.hasClass('slick-initialized') ) {
+				this.$el.find('.slick-track').html('');
+			}else {
+				this.$el.html('');
+			}
 
-            this.collection.forEach( this.addOne, this );
-        },
+			this.collection.forEach( this.addOne, this );
+		},
 
-        /**
-        * Load spinner on the request
-        */
-        loadSpinner: function ( target, xhr, opts ) {
+		/**
+		* Load spinner on the request
+		*/
+		loadSpinner: function ( target, xhr, opts ) {
 
-            window.Misc.setSpinner( this.$el );
-        },
+			window.Misc.setSpinner( this.$el );
+		},
 
-        /**
-        * response of the server
-        */
-        responseServer: function ( target, resp, opts ) {
+		/**
+		* response of the server
+		*/
+		responseServer: function ( target, resp, opts ) {
 
-            // complete process
-            window.Misc.removeSpinner({
-                'wrap': this.$el,
-                'direct': false
-            });
-        }
+			// complete process
+			window.Misc.removeSpinner({
+				'wrap': this.$el,
+				'direct': false
+			});
+		},
+
+		/**
+		* change gallery
+		*/
+		changeGallery: function () {
+
+			var _this = this;
+
+			if( this.$el.hasClass('slick-initialized') ) {
+
+				window.setTimeout(function () {
+					_this.$el.slick('setPosition');
+				}, 100);
+			}
+		}
    });
 
 })(jQuery, this, this.document);

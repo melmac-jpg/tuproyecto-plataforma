@@ -248,6 +248,9 @@
 								<li class="tab-title">
 									<a href="#evaluation-project-program-review" title="{{ transtp('evaluations.titlesurvey') }}" aria-controls="evaluation-project-program-review">{{ transtp('evaluations.titlesurvey') }}</a>
 								</li>
+								<li class="tab-title">
+									<a href="#available-themes" title="Llaves de acceso" aria-controls="available-themes">Llaves de acceso</a>
+								</li>
 							</ul>
 						</div>
 
@@ -284,6 +287,22 @@
 							</div>
 							<div id="evaluation-project-program-review" class="content">
 								<!-- Render program review -->
+							</div>
+							<div id="available-themes" class="content">
+								<p class="text-sm darl-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam egestas velit ut feugiat imperdiet. Vivamus porta sodales velit, sit amet pretium quam accumsan sed. Pellentesque iaculis, nisl a placerat iaculis, tellus enim efficitur nunc, sed faucibus elit orci sit amet felis.</p>
+								<div class="panel-content content-project-evaluation with-header radius">
+									<div class="content-header-panel no-border radius-top">
+										<h4 class="hpanel-title clean-header">Temáticas disponibles</h4>
+									</div>
+
+									<div class="inner-section-evaluation">
+										<ol type="1" class="list-highlighted ordered">
+											<li>Primero dalskdjlksa</li>
+											<li>Segundo dalskdjlksa</li>
+											<li>Tercero dalskdjlksa</li>
+										</ol>
+									</div>
+								</div>
 							</div>
 						</div>
 					</div>
