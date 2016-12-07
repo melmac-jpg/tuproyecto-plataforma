@@ -1,3 +1,44 @@
+
+<section id="destapafuturo-redds-banner" class="section-land block-vpadding-both">
+	<div class="row">
+		<div class="small-12 mobile-12 tablet-12 medium-12 columns">
+			<h2 class="text-center title-section-land">¡REDD’S TAMBIÉN PREMIARÁ GRANDES EMPRENDIMIENTOS</h2>
+			<p class="text-center text-paragraph-large paragraph-vpadding-both redds-intro-text">Por eso, si tu emprendimieto ayuda a crear un mundo menos amargo y cumples con las condiciones del programa, podrás ganar los siguientes premios por cada categoría.</p>
+		</div>
+	</div>
+	<div class="row">
+		<div class="medium-6 large-6 columns">
+			<div class="redds-benefits-boxes">
+				<h5 class="text-paragraph-large redds-benefits-text">• Campaña PR para tu negocio</h5>
+			</div>
+			<div class="redds-benefits-boxes">
+				<h5 class="text-paragraph-large redds-benefits-text">• Asesoría con gurú de la industria del emprendimiento</h5>
+			</div>
+		</div>
+		<div class="medium-6 large-6 columns">
+			<div class="redds-benefits-boxes">
+				<h5 class="text-paragraph-large redds-benefits-text">• Darle visibilidad al emprendimiento ganador</h5>
+			</div>
+			<div class="redds-benefits-boxes">
+				<h5 class="text-paragraph-large redds-benefits-text">• Curso de marketing digital</h5>
+			</div>
+		</div>
+	</div>
+	<div class="row">
+		<div class="small-12 mobile-12 tablet-12 medium-12 columns">
+
+			<div class="text-center paragraph-vpadding-both">
+				<a href="#" class="button large thin-text radius redds-terms-btn">CONSULTA TÉRMINOS Y CONDICIONES</a>
+			</div>
+
+			<h6 class="title-small text-center redds-end-text paragraph-vpadding-both">UN MUNDO SIN AMARGURAS, ES UN MUNDO CON GRANDES IDEAS.</h6>
+
+			<div class="text-center">
+				<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/redbavaria/redds-df-bavaria-logos.png" alt="">
+			</div>
+		</div>
+	</div>
+</section>
 <section id="destapafuturo-navmenu" data-magellan-expedition="unfixed" class="magellan-container">
 	<ul class="subnav-actions inline-list-grid align-center">
 		<li class="opts-nav-subnav">
