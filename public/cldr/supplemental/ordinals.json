@@ -1,9 +1,9 @@
 {
   "supplemental": {
     "version": {
-      "_number": "$Revision: 12412 $",
+      "_cldrVersion": "28",
       "_unicodeVersion": "8.0.0",
-      "_cldrVersion": "29"
+      "_number": "$Revision: 12002 $"
     },
     "plurals-type-ordinal": {
       "af": {
