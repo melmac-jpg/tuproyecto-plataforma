@@ -344,7 +344,7 @@
 			<div class="content-header-panel no-border radius-top">
 				<h4 class="hpanel-title clean-header"><%- nombre_grupo_item_eval %>
 					<% if( !_.isNull(promedio_conmutado) && !_.isUndefined(promedio_conmutado) ) { %>
-						<span class="text-white thin-text text-center right"><%- promedio_conmutado %></span>
+						<span class="text-white thin-text text-center right"><%- promedio_conmutado %> <%- sigla_grupo_item_eval %></span>
 					<% } %>
 				</h4>
 			</div>
