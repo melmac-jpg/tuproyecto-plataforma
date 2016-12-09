@@ -1259,7 +1259,7 @@ class Innpulsa
 				$query->where('resultado_evaluacion_emprendimiento.codigo_evaluacion_emprendimiento', 10);
 				$query->where('resultado_evaluacion_emprendimiento.codigo_usuario', Auth::user()->codigo_usuario);
 				$query->where('item_evaluacion_emprendimiento.codigo_grupo_item_eval', GrupoItemEval::getGroup('enterprising_team'));
-				return sprintf('%s %s', round($query->sum('valor_opc_eval_pregunta') / 40), '%');
+				return sprintf('%s %s', round( ($query->sum('valor_opc_eval_pregunta') / 40) * 100), '%');
 		    break;
 
 		    case GrupoItemEval::getGroup('market'):
@@ -1271,7 +1271,7 @@ class Innpulsa
 				$query->where('resultado_evaluacion_emprendimiento.codigo_evaluacion_emprendimiento', 10);
 				$query->where('resultado_evaluacion_emprendimiento.codigo_usuario', Auth::user()->codigo_usuario);
 				$query->where('item_evaluacion_emprendimiento.codigo_grupo_item_eval', GrupoItemEval::getGroup('market'));
-				return sprintf('%s %s', round($query->sum('valor_opc_eval_pregunta') / 25), '%');
+				return sprintf('%s %s', round( ($query->sum('valor_opc_eval_pregunta') / 25) * 100), '%');
 		    break;
 
 		    case GrupoItemEval::getGroup('product'):
@@ -1283,7 +1283,7 @@ class Innpulsa
 				$query->where('resultado_evaluacion_emprendimiento.codigo_evaluacion_emprendimiento', 10);
 				$query->where('resultado_evaluacion_emprendimiento.codigo_usuario', Auth::user()->codigo_usuario);
 				$query->where('item_evaluacion_emprendimiento.codigo_grupo_item_eval', GrupoItemEval::getGroup('product'));
-				return sprintf('%s %s', round($query->sum('valor_opc_eval_pregunta') / 25), '%');
+				return sprintf('%s %s', round( ($query->sum('valor_opc_eval_pregunta') / 25) * 100), '%');
 		    break;
 
 		    case GrupoItemEval::getGroup('productive_chains'):
@@ -1295,7 +1295,7 @@ class Innpulsa
 				$query->where('resultado_evaluacion_emprendimiento.codigo_evaluacion_emprendimiento', 10);
 				$query->where('resultado_evaluacion_emprendimiento.codigo_usuario', Auth::user()->codigo_usuario);
 				$query->where('item_evaluacion_emprendimiento.codigo_grupo_item_eval', GrupoItemEval::getGroup('productive_chains'));
-				return sprintf('%s %s', round($query->sum('valor_opc_eval_pregunta') / 10), '%');
+				return sprintf('%s %s', round( ($query->sum('valor_opc_eval_pregunta') / 10) * 100), '%');
 		    break;
 
 			default:
