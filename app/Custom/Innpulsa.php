@@ -8,7 +8,7 @@ use TuProyecto;
 
 use Auth, Log, DB, URL, SendEmail, Lang;
 
-use App\Usuario, App\Encuesta, App\SectorInteres, App\RespuestaEncuesta, App\Estado, App\RegistroFaseUsuario, App\GrupoItemEval;
+use App\Usuario, App\Encuesta, App\SectorInteres, App\RespuestaEncuesta, App\Estado, App\RegistroFaseUsuario, App\GrupoItemEval, App\ResultadoEvaluacionEmprendimiento;
 
 class Innpulsa
 {
@@ -1180,6 +1180,7 @@ class Innpulsa
 	public static function averageGroup($groupItem, $user) {
 
 		switch ($groupItem->codigo_grupo_item_eval) :
+		    // Evaluacion reto 1.2
 		    case GrupoItemEval::getGroup('average_differential'):
 
 			    $query = RespuestaEncuesta::query();
@@ -1243,9 +1244,58 @@ class Innpulsa
 		        $query->leftjoin('core.opcion_encuesta','respuesta_encuesta.codigo_opcion_encuesta','=','opcion_encuesta.codigo_opcion_encuesta');
 		        $query->where('pregunta_encuesta.codigo_encuesta', self::$challenge);
 		        $query->where('respuesta_encuesta.codigo_usuario', $user);
-		        $query->whereIn('pregunta_encuesta.codigo_pregunta_encuesta', [1250, 1251]);
+		        // $query->whereIn('pregunta_encuesta.codigo_pregunta_encuesta', [1250, 1251]);
 		        $query->where('respuesta_encuesta.codigo_estado', Estado::getState('active'));
 		        return $query->sum('puntaje_opcion_encuesta');
+		    break;
+
+		    // Evaluacion reto 2
+		    case GrupoItemEval::getGroup('enterprising_team'):
+				$query = ResultadoEvaluacionEmprendimiento::query();
+		        $query->join('core.evaluacion_item_emprendimiento', 'evaluacion_item_emprendimiento.codigo_resultado_evaluacion', '=', 'resultado_evaluacion_emprendimiento.codigo_resultado_evaluacion');
+		        $query->join('core.item_evaluacion_emprendimiento', 'evaluacion_item_emprendimiento.codigo_item_evaluacion', '=', 'item_evaluacion_emprendimiento.codigo_item_evaluacion');
+		        $query->join('core.opc_eval_pregunta', 'opc_eval_pregunta.codigo_opc_eval_pregunta', '=', 'evaluacion_item_emprendimiento.valor_evaluacion_item');
+
+				$query->where('resultado_evaluacion_emprendimiento.codigo_evaluacion_emprendimiento', 10);
+				$query->where('resultado_evaluacion_emprendimiento.codigo_usuario', Auth::user()->codigo_usuario);
+				$query->where('item_evaluacion_emprendimiento.codigo_grupo_item_eval', GrupoItemEval::getGroup('enterprising_team'));
+				return sprintf('%s %s', round( ($query->sum('valor_opc_eval_pregunta') / 40) * 100), '%');
+		    break;
+
+		    case GrupoItemEval::getGroup('market'):
+		    	$query = ResultadoEvaluacionEmprendimiento::query();
+		        $query->join('core.evaluacion_item_emprendimiento', 'evaluacion_item_emprendimiento.codigo_resultado_evaluacion', '=', 'resultado_evaluacion_emprendimiento.codigo_resultado_evaluacion');
+		        $query->join('core.item_evaluacion_emprendimiento', 'evaluacion_item_emprendimiento.codigo_item_evaluacion', '=', 'item_evaluacion_emprendimiento.codigo_item_evaluacion');
+		        $query->join('core.opc_eval_pregunta', 'opc_eval_pregunta.codigo_opc_eval_pregunta', '=', 'evaluacion_item_emprendimiento.valor_evaluacion_item');
+
+				$query->where('resultado_evaluacion_emprendimiento.codigo_evaluacion_emprendimiento', 10);
+				$query->where('resultado_evaluacion_emprendimiento.codigo_usuario', Auth::user()->codigo_usuario);
+				$query->where('item_evaluacion_emprendimiento.codigo_grupo_item_eval', GrupoItemEval::getGroup('market'));
+				return sprintf('%s %s', round( ($query->sum('valor_opc_eval_pregunta') / 25) * 100), '%');
+		    break;
+
+		    case GrupoItemEval::getGroup('product'):
+		    	$query = ResultadoEvaluacionEmprendimiento::query();
+		        $query->join('core.evaluacion_item_emprendimiento', 'evaluacion_item_emprendimiento.codigo_resultado_evaluacion', '=', 'resultado_evaluacion_emprendimiento.codigo_resultado_evaluacion');
+		        $query->join('core.item_evaluacion_emprendimiento', 'evaluacion_item_emprendimiento.codigo_item_evaluacion', '=', 'item_evaluacion_emprendimiento.codigo_item_evaluacion');
+		        $query->join('core.opc_eval_pregunta', 'opc_eval_pregunta.codigo_opc_eval_pregunta', '=', 'evaluacion_item_emprendimiento.valor_evaluacion_item');
+
+				$query->where('resultado_evaluacion_emprendimiento.codigo_evaluacion_emprendimiento', 10);
+				$query->where('resultado_evaluacion_emprendimiento.codigo_usuario', Auth::user()->codigo_usuario);
+				$query->where('item_evaluacion_emprendimiento.codigo_grupo_item_eval', GrupoItemEval::getGroup('product'));
+				return sprintf('%s %s', round( ($query->sum('valor_opc_eval_pregunta') / 25) * 100), '%');
+		    break;
+
+		    case GrupoItemEval::getGroup('productive_chains'):
+		    	$query = ResultadoEvaluacionEmprendimiento::query();
+		        $query->join('core.evaluacion_item_emprendimiento', 'evaluacion_item_emprendimiento.codigo_resultado_evaluacion', '=', 'resultado_evaluacion_emprendimiento.codigo_resultado_evaluacion');
+		        $query->join('core.item_evaluacion_emprendimiento', 'evaluacion_item_emprendimiento.codigo_item_evaluacion', '=', 'item_evaluacion_emprendimiento.codigo_item_evaluacion');
+		        $query->join('core.opc_eval_pregunta', 'opc_eval_pregunta.codigo_opc_eval_pregunta', '=', 'evaluacion_item_emprendimiento.valor_evaluacion_item');
+
+				$query->where('resultado_evaluacion_emprendimiento.codigo_evaluacion_emprendimiento', 10);
+				$query->where('resultado_evaluacion_emprendimiento.codigo_usuario', Auth::user()->codigo_usuario);
+				$query->where('item_evaluacion_emprendimiento.codigo_grupo_item_eval', GrupoItemEval::getGroup('productive_chains'));
+				return sprintf('%s %s', round( ($query->sum('valor_opc_eval_pregunta') / 10) * 100), '%');
 		    break;
 
 			default:

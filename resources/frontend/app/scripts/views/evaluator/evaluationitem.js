@@ -59,7 +59,8 @@ app || (app = {});
 		/*
 		* Render View Element
 		*/
-		render: function(){
+		render: function(model){
+
 			var attributes = this.model.toJSON();
 			attributes.options = this.parameters['options'];
 			attributes.evaluation = this.parameters['evaluation'];

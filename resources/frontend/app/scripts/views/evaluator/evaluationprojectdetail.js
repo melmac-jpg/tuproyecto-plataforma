@@ -90,7 +90,7 @@ app || (app = {});
 
 				$(window).scrollTop(0);
 			}
-			this.itemEvaluationList.reset(this.model.get('grupos'), { });
+			this.itemEvaluationList.reset(this.model.get('grupos'));
 
 			// summary project for view more
 			window.Misc.showMore({'container': this.$('.description-project-evaluation'), 'maxlen': 350});
@@ -258,7 +258,12 @@ app || (app = {});
 			data.seg_codigo_usuario = this.model.get('seg_codigo_usuario');
 			data.evaluation = this.model.get('evaluation');
 			data.url_fase = this.model.get('url_fase');
-			this.model.save( data, {patch: true, wait:true} );
+
+			this.model.save( data, {patch: true, wait:true, success: function (model, resp, opts) {
+
+				_this.itemEvaluationList.set( _this.model.get('grupos'), {merge:true, remove:false, add:false} );
+
+			}} );
 		},
 
 		/**

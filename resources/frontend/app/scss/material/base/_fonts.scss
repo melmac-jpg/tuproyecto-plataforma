@@ -587,6 +587,7 @@ span {
 			left: 0px;
 		}
 		margin-top: inherit;
+		line-height: $base-line-height;
 	}
 	&.title {
 		@include label($bg: transparent);
