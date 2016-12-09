@@ -409,6 +409,8 @@ class AsignacionJurado extends Model
 			}else{
 				$object->recomendacion_evaluacion = "Aunque tienes un producto (bien o servicio) validado comercialmente, te recomendamos analizar  el valor agregado que tu producto o servicio aporta a los clientes, para que puedas identificar cómo tu  producto resuelve la necesidad de tu cliente, qué beneficios debe esperar el cliente de tu producto y por qué te debe elegir a ti y no a tu competencia.";
 			}
+		}elseif ($evaluation->codigo_evaluacion_emprendimiento == 10) {
+
 		}
 
 		$object->grupos = $groupsItem;
