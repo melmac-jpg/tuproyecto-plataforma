@@ -25,8 +25,8 @@
 		{{-- js libraries --}}
 	    <script>window.document.url = "{{ URL::to('/') }}";</script>
 		{{-- Libraries so: jQuery, underscore, backbone --}}
-		{!! HTML::script('js/vendor/vendor-landing.min.2e6e1c7b73af0449.js') !!}
-		{!! HTML::script('js/landing.min.079128e397fa2c8d.js') !!}
+		{!! HTML::script('js/vendor/vendor-landing.min.0179c73fb230fbc8.js') !!}
+		{!! HTML::script('js/landing.min.24b4bc3dc65d5809.js') !!}
 
 		@if (Auth::check())
 			{{-- Realtime script --}}
