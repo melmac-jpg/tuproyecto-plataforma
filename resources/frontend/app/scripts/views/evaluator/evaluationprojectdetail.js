@@ -228,7 +228,8 @@ app || (app = {});
 				model: itemEvaluationModel,
 				parameters: {
 					'options': this.model.get('options'),
-					'evaluation': this.model.get('evaluation')
+					'evaluation': this.model.get('evaluation'),
+					'subgrupos_evaluacion_emprendimiento': this.model.get('subgrupos_evaluacion_emprendimiento')
 				}
 			});
 

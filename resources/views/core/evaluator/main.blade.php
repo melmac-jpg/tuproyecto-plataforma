@@ -365,6 +365,9 @@
 			<div id="info-calification-evaluation">
 				<% _.each(items, function (item) { %>
 					<div class="inner-section-evaluation">
+						<% if(subgrupos_evaluacion_emprendimiento && item.nombre_grup_opc_eval_pregunta) { %>
+							<h5 class="bold-header dark-text"><%- item.nombre_grup_opc_eval_pregunta %></h5>
+						<% } %>
 						<% if(item.nombre_item_evaluacion) { %>
 							<label class="label single text-md bold-text gray-dark-text"><%- item.nombre_item_evaluacion %></label>
 						<% } %>
