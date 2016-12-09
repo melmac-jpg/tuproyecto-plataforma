@@ -316,7 +316,7 @@
 							</div>
 							<% if( !_.isUndefined(categorias_producto) && _.isObject(categorias_producto) ) { %>
 								<div id="available-themes" class="content">
-									<p class="text-sm darl-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam egestas velit ut feugiat imperdiet. Vivamus porta sodales velit, sit amet pretium quam accumsan sed. Pellentesque iaculis, nisl a placerat iaculis, tellus enim efficitur nunc, sed faucibus elit orci sit amet felis.</p>
+									<p class="text-sm darl-text">Con base en la identificación de las necesidades críticas del emprendedor, los expertos realizaran la recomendación de una o varias de las siguientes temáticas disponibles en las cuales se busca su fortalecimiento para detonar su crecimiento.</p>
 									<div class="panel-content content-project-evaluation with-header radius">
 										<div class="content-header-panel no-border radius-top">
 											<h4 class="hpanel-title clean-header">Temáticas disponibles</h4>
