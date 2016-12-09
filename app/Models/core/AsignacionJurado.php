@@ -210,7 +210,7 @@ class AsignacionJurado extends Model
 
 		// Get Items Evatualition
 		$query = $evaluation->questions();
-		$query->select('item_evaluacion_emprendimiento.codigo_grupo_item_eval','grupo_item_eval.nombre_grupo_item_eval', 'item_evaluacion_emprendimiento.codigo_item_evaluacion', 'item_evaluacion_emprendimiento.codigo_tipo_evaluacion_item','item_evaluacion_emprendimiento.codigo_grup_opc_eval_pregunta', 'item_evaluacion_emprendimiento.nombre_item_evaluacion');
+		$query->select('item_evaluacion_emprendimiento.codigo_grupo_item_eval','grupo_item_eval.nombre_grupo_item_eval', 'item_evaluacion_emprendimiento.codigo_item_evaluacion', 'item_evaluacion_emprendimiento.codigo_tipo_evaluacion_item','item_evaluacion_emprendimiento.codigo_grup_opc_eval_pregunta', 'item_evaluacion_emprendimiento.nombre_item_evaluacion', 'nombre_grup_opc_eval_pregunta');
 
 		$query->leftJoin('core.grup_opc_eval_pregunta', 'item_evaluacion_emprendimiento.codigo_grup_opc_eval_pregunta', '=', 'grup_opc_eval_pregunta.codigo_grup_opc_eval_pregunta');
 
@@ -256,6 +256,12 @@ class AsignacionJurado extends Model
 		$query->groupBy('grupo_item_eval.codigo_grupo_item_eval','item_evaluacion_emprendimiento.codigo_grupo_item_eval','nombre_grupo_item_eval');
 		$groups = $query->get();
 
+		// Recomendaciones fase anterior
+		$object->recomendacion_fase = null;
+		if($object->recomendacion_fase) {
+
+		}
+
 		$groupsItem = [];
 		foreach ($groups as $group) {
 
@@ -276,6 +282,7 @@ class AsignacionJurado extends Model
 					$item->nombre_item_evaluacion = $itemeval->nombre_item_evaluacion;
 					$item->codigo_tipo_evaluacion_item = $itemeval->codigo_tipo_evaluacion_item;
 					$item->codigo_grup_opc_eval_pregunta = $itemeval->codigo_grup_opc_eval_pregunta;
+					$item->nombre_grup_opc_eval_pregunta = $itemeval->nombre_grup_opc_eval_pregunta;
 
 					$item->preguntas = [];
 					$argquestions= AgrupacionItemEval::select('pregunta_encuesta.*', 'pregunta.cor_codigo_pregunta_encuesta as pregunta_padre', 'pregunta.codigo_opcion_encuesta', 'texto_pregunta_encuesta', 'agrupacion_item_ejex', 'agrupacion_item_ejey', 'sigla_moneda')

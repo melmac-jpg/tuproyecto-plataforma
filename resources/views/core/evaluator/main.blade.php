@@ -270,6 +270,19 @@
 							<div id="evaluation-project-form" class="content active">
 								<div class="content-project-evaluation">
 									{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-evaluation-project') ) !!}
+
+										<% if( !_.isNull(recomendacion_fase) && !_.isUndefined(recomendacion_fase) && recomendacion_fase != '') { %>
+											<div class="content-score-result">
+												<div class="row collapse col-equal-height">
+													<div class="mobile-12 tablet-12 columns">
+														<div class="panel-score-result-desc panel-content inner-section-evaluation">
+															<p class="clean-bottom text-md lighter-text gray-dark-text"><%- recomendacion_fase %></p>
+														</div>
+													</div>
+												</div>
+											</div>
+										<% } %>
+
 										<dl id="container-item-evaluation" class="inner-contect-evaluation">
 											<!-- Render view id:evaluation-item-tpl -->
 										</dl>
