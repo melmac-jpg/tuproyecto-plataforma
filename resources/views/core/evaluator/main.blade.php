@@ -289,11 +289,25 @@
 												</div>
 											</div>
 										</div>
-										<div class="row">
-											<div class="small-12 columns">
-												<button class="right button xsmall sky-blue radius btn-shadow btn-clean-margin" type="submit"><%- evaluation ? 'Editar' : 'Calificar' %></button>
+										<% if( !window.moment(fecha_evaluacion_jurado).isValid() || window.moment().diff(window.moment(fecha_evaluacion_jurado), 'days') == 0 ) { %>
+											<div class="row">
+												<div class="small-12 columns">
+													<button class="right button xsmall sky-blue radius btn-shadow btn-clean-margin" type="submit"><%- evaluation ? 'Editar' : 'Calificar' %></button>
+												</div>
 											</div>
-										</div>
+										<% } else if(window.moment().diff(window.moment(fecha_evaluacion_jurado), 'days') > 0) { %>
+											<div class="row">
+												<div class="small-12 columns">
+													<p class="text-md gray-dark-text">El periodo para poder evaluar este emprendimiento ha terminado en <span class="dark-text bold-text"><%- window.moment(fecha_evaluacion_jurado).format('YYYY/MM/DD') %></span></p>
+												</div>
+											</div>
+										<% } else { %>
+											<div class="row">
+												<div class="small-12 columns">
+													<p class="text-md gray-dark-text">Podrás evaluar este emprendimiento desde <span class="dark-text bold-text"><%- window.moment(fecha_evaluacion_jurado).format('YYYY/MM/DD') %></span></p>
+												</div>
+											</div>
+										<% } %>
 									{!! Form::close() !!}
 								</div>
 							</div>

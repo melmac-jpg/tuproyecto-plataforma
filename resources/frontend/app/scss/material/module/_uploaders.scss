@@ -1,4 +1,4 @@
-//
+	//
 // Styles for file uploaders
 // @author TuProyecto.co
 // @frontend @krobing
@@ -83,6 +83,33 @@
 				background: transparent;
 				border: none;
 				@include border-radius(0px);
+			}
+		}
+
+		/* <dialog> element styles */
+		& DIALOG {
+			display: none;
+
+			&[open] {
+				display: block;
+			}
+
+			.qq-dialog-buttons {
+				text-align: center;
+				padding-top: 10px;
+
+				BUTTON {
+					margin-left: 5px;
+					margin-right: 5px;
+				}
+			}
+
+			.qq-dialog-message-selector {
+				padding-bottom: 10px;
+			}
+
+			&::backdrop {
+				background-color: rgba(0, 0, 0, 0.7);
 			}
 		}
 	}
