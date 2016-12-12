@@ -7,7 +7,7 @@
 		@include('public.meta')
 
 		{!! HTML::style('css/vendor-landing.min.e9a8996cf0a97fb3.css') !!}
-		{!! HTML::style('css/landing.44fd26b915908369.css') !!}
+		{!! HTML::style('css/landing.92c968efd0cc329b.css') !!}
 		{!! HTML::style('css/institution/'.$institution->slug_institucion.'_landing.css') !!}
 		{{-- Modernizr --}}
 		{!! HTML::script('js/vendor/modernizr.min.js') !!}

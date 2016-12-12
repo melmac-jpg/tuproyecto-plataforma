@@ -8,7 +8,7 @@
 
 	{!! HTML::style('css/vendor.min.2294191c45fef7cf.css') !!}
 	@if( !in_array(Request::segment(1), ['muro', 'foro']) )
-		{!! HTML::style('css/application.494a5dbd320b4e16.css') !!}
+		{!! HTML::style('css/application.1dd681d49228c258.css') !!}
 	@else
 		{!! HTML::style('css/app.eb39e990223b8876.css') !!}
 	@endif
@@ -101,7 +101,7 @@
     <script>window.document.url = "{{ URL::to('/') }}";</script>
     {{-- Libraries so: jQuery, foundation, underscore, backbone --}}
 	{!! HTML::script('js/vendor/vendor.min.05ca44913b8d7709.js') !!}
-	{!! HTML::script('js/app.min.26307099b90a9ac0.js') !!}
+	{!! HTML::script('js/app.min.a5f03d7849abe174.js') !!}
 
 	@if (Auth::check() && $app->environment('production'))
 		{{-- Realtime script --}}

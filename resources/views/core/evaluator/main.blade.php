@@ -272,28 +272,15 @@
 									{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-evaluation-project') ) !!}
 
 										<% if( !_.isNull(promedio_acumulado_evaluacion_emprendimiento) && !_.isUndefined(promedio_acumulado_evaluacion_emprendimiento) && promedio_acumulado_evaluacion_emprendimiento ) { %>
-											<div class="content-score-result">
-												<div class="row collapse col-equal-height">
-													<div class="mobile-12 tablet-12 columns">
-														<div class="panel-score-result-desc panel-content inner-section-evaluation">
-														<% _.each(promedio_acumulado, function(item){ %>
-															<p class="clean-bottom text-md lighter-text gray-dark-text"><%- item.nombre_item %> <%- item.promedio_item %></p>
-														<% }) %>
-														</div>
-													</div>
-												</div>
+
+											<div id="content-acomulated-average" class="info-panel-evaluation">
+												{{-- Render acomulated average --}}
 											</div>
 										<% } %>
 
 										<% if( !_.isNull(recomendacion_fase) && !_.isUndefined(recomendacion_fase) && recomendacion_fase != '') { %>
-											<div class="content-score-result">
-												<div class="row collapse col-equal-height">
-													<div class="mobile-12 tablet-12 columns">
-														<div class="panel-score-result-desc panel-content inner-section-evaluation">
-															<p class="clean-bottom text-md lighter-text gray-dark-text"><%- recomendacion_fase %></p>
-														</div>
-													</div>
-												</div>
+											<div class="panel-content radius inner-section-evaluation">
+												<p class="clean-bottom text-md lighter-text gray-dark-text"><%- recomendacion_fase %></p>
 											</div>
 										<% } %>
 
@@ -556,5 +543,49 @@
 				</div>
 			</div>
 		<% } %>
+	</script>
+
+	<script type="text/template" id="acomulated-average-evaluation-tpl">
+		<div class="row collapse col-equal-height">
+			<div class="mobile-6 tablet-7 columns">
+				<div class="panel-score-result-desc panel-content inner-section-evaluation">
+					<ul class="no-bullet">
+						<li>
+							<label class="label single text-lg bold-text gray-dark-text">Nombre del evaluador:</label>
+							<p class="thin-text text-md">{{ Auth::user()->getName() }}</p>
+						</li>
+						<li>
+							<label class="label single text-lg bold-text gray-dark-text">Nombre de la postulación:</label>
+							<p class="thin-text text-md"><%- nombre_usuario_proyecto %></p>
+						</li>
+						<% if(window.moment(fecha_evaluacion_jurado).isValid()) { %>
+							<li>
+								<label class="label single text-lg bold-text gray-dark-text">Fecha de evaluación:</label>
+								<p class="thin-text text-md"><%- window.moment(fecha_evaluacion_jurado).format('YYYY-MM-DD') %></p>
+							</li>
+						<% } %>
+					</ul>
+				</div>
+			</div>
+			<div class="mobile-6 tablet-5 columns">
+				<div class="panel-score-result-value panel-content content-project-evaluation inst-bgcolor-secondary">
+
+					<table class="data-result-average highlight-light">
+						<tbody>
+							<tr>
+								<td class="thin-text white-text"><h5 class="white-text bold-header">PROMEDIO TOTAL</h5></td>
+								<td class="text-md thin-text white-text text-right"><%- promedio_total_acumulado %></td>
+							</tr>
+							<% _.each(promedio_acumulado, function(item){ %>
+								<tr>
+									<td class="text-md thin-text white-text"><%- item.nombre_item %></td>
+									<td class="text-md thin-text white-text text-right"><%- item.promedio_item %></td>
+								</tr>
+							<% }) %>
+						</tbody>
+					</table>
+				</div>
+			</div>
+		</div>
 	</script>
 @stop
