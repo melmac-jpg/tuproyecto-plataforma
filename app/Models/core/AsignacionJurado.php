@@ -295,7 +295,7 @@ class AsignacionJurado extends Model
 				// Total
 				$item = new \stdClass();
 				$item->nombre_item = 'Promedio total';
-				$item->promedio_item = sprintf('%s %s', round($promedio_total_acumulado), '%');;
+				$item->promedio_item = sprintf('%s %s', ceil($promedio_total_acumulado), '%');;
 				$object->promedio_acumulado[] = $item;
 			}
 		}
@@ -458,11 +458,11 @@ class AsignacionJurado extends Model
 		}elseif ($evaluation->codigo_evaluacion_emprendimiento == 10) {
 			foreach ($groups as $group) {
 				if( in_array($group->codigo_grupo_item_eval, [GrupoItemEval::getGroup('enterprising_team')]) ) {
-					$object->valor_total_evaluacion += ceil (($group->averageGroup($evaluation->seg_codigo_usuario) / 100) * 40);
+					$object->valor_total_evaluacion += ($group->averageGroup($evaluation->seg_codigo_usuario) / 100) * 40;
 				}elseif ( in_array($group->codigo_grupo_item_eval, [GrupoItemEval::getGroup('market'), GrupoItemEval::getGroup('product')]) ) {
-					$object->valor_total_evaluacion += ceil (($group->averageGroup($evaluation->seg_codigo_usuario) / 100) * 25);
+					$object->valor_total_evaluacion += ($group->averageGroup($evaluation->seg_codigo_usuario) / 100) * 25;
 				}elseif ( in_array($group->codigo_grupo_item_eval, [GrupoItemEval::getGroup('productive_chains')]) ) {
-					$object->valor_total_evaluacion += ceil (($group->averageGroup($evaluation->seg_codigo_usuario) / 100) * 10);
+					$object->valor_total_evaluacion += ($group->averageGroup($evaluation->seg_codigo_usuario) / 100) * 10;
 				}
 			}
 		}
