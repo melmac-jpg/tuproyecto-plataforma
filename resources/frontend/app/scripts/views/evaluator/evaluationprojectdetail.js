@@ -14,6 +14,7 @@ app || (app = {});
 		el: '#evaluation-project-content',
 		template: _.template( ($('#evaluation-detail-tpl').html() || '') ),
 		templateTotalEvaluation: _.template( ($('#total-evaluation-tpl').html() || '') ),
+		templateAcomulatedAverage: _.template( ($('#acomulated-average-evaluation-tpl').html() || '') ),
 		events: {
 			'submit #form-evaluation-project': 'onStore'
 		},
@@ -58,6 +59,7 @@ app || (app = {});
 			// Events Listener
 			this.listenTo( this.model, 'change:id_proyecto', this.render );
 			this.listenTo( this.model, 'change:valor_total_evaluacion', this.renderTotalEvaluation );
+			this.listenTo( this.model, 'change:promedio_acumulado', this.renderAcomulatedAverage );
 			this.listenTo( this.model, 'request', this.loadSpinner );
 			this.listenTo( this.model, 'sync', this.responseServer );
 			this.listenTo( this.itemEvaluationList, 'reset', this.addAll);
@@ -273,6 +275,14 @@ app || (app = {});
 		renderTotalEvaluation: function (model, value, opts) {
 
 			this.$('#total-evaluation-container').html( this.templateTotalEvaluation(this.model.toJSON()) );
+			this.ready();
+		},
+
+		/**
+		* render acomulated average
+		*/
+		renderAcomulatedAverage: function () {
+			this.$('#content-acomulated-average').html( this.templateAcomulatedAverage(this.model.toJSON()) );
 			this.ready();
 		}
    });

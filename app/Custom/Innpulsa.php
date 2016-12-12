@@ -1303,4 +1303,58 @@ class Innpulsa
 			break;
 		endswitch;
 	}
+
+	public static function generalAverageGroup($groupItem, $user) {
+
+		switch ($groupItem->codigo_grupo_item_eval) :
+		    // Evaluacion reto 2
+		    case GrupoItemEval::getGroup('enterprising_team'):
+				$query = ResultadoEvaluacionEmprendimiento::query();
+		        $query->join('core.evaluacion_item_emprendimiento', 'evaluacion_item_emprendimiento.codigo_resultado_evaluacion', '=', 'resultado_evaluacion_emprendimiento.codigo_resultado_evaluacion');
+		        $query->join('core.item_evaluacion_emprendimiento', 'evaluacion_item_emprendimiento.codigo_item_evaluacion', '=', 'item_evaluacion_emprendimiento.codigo_item_evaluacion');
+		        $query->join('core.opc_eval_pregunta', 'opc_eval_pregunta.codigo_opc_eval_pregunta', '=', 'evaluacion_item_emprendimiento.valor_evaluacion_item');
+
+				$query->where('resultado_evaluacion_emprendimiento.codigo_evaluacion_emprendimiento', 10);
+				$query->where('item_evaluacion_emprendimiento.codigo_grupo_item_eval', GrupoItemEval::getGroup('enterprising_team'));
+				return round( ( ($query->sum('valor_opc_eval_pregunta') / 3) / 40) * 100);
+		    break;
+
+		    case GrupoItemEval::getGroup('market'):
+		    	$query = ResultadoEvaluacionEmprendimiento::query();
+		        $query->join('core.evaluacion_item_emprendimiento', 'evaluacion_item_emprendimiento.codigo_resultado_evaluacion', '=', 'resultado_evaluacion_emprendimiento.codigo_resultado_evaluacion');
+		        $query->join('core.item_evaluacion_emprendimiento', 'evaluacion_item_emprendimiento.codigo_item_evaluacion', '=', 'item_evaluacion_emprendimiento.codigo_item_evaluacion');
+		        $query->join('core.opc_eval_pregunta', 'opc_eval_pregunta.codigo_opc_eval_pregunta', '=', 'evaluacion_item_emprendimiento.valor_evaluacion_item');
+
+				$query->where('resultado_evaluacion_emprendimiento.codigo_evaluacion_emprendimiento', 10);
+				$query->where('item_evaluacion_emprendimiento.codigo_grupo_item_eval', GrupoItemEval::getGroup('market'));
+				return round( ( ($query->sum('valor_opc_eval_pregunta') / 3) / 25) * 100);
+		    break;
+
+		    case GrupoItemEval::getGroup('product'):
+		    	$query = ResultadoEvaluacionEmprendimiento::query();
+		        $query->join('core.evaluacion_item_emprendimiento', 'evaluacion_item_emprendimiento.codigo_resultado_evaluacion', '=', 'resultado_evaluacion_emprendimiento.codigo_resultado_evaluacion');
+		        $query->join('core.item_evaluacion_emprendimiento', 'evaluacion_item_emprendimiento.codigo_item_evaluacion', '=', 'item_evaluacion_emprendimiento.codigo_item_evaluacion');
+		        $query->join('core.opc_eval_pregunta', 'opc_eval_pregunta.codigo_opc_eval_pregunta', '=', 'evaluacion_item_emprendimiento.valor_evaluacion_item');
+
+				$query->where('resultado_evaluacion_emprendimiento.codigo_evaluacion_emprendimiento', 10);
+				$query->where('item_evaluacion_emprendimiento.codigo_grupo_item_eval', GrupoItemEval::getGroup('product'));
+				return round( ( ($query->sum('valor_opc_eval_pregunta') / 3) / 25) * 100);
+		    break;
+
+		    case GrupoItemEval::getGroup('productive_chains'):
+		    	$query = ResultadoEvaluacionEmprendimiento::query();
+		        $query->join('core.evaluacion_item_emprendimiento', 'evaluacion_item_emprendimiento.codigo_resultado_evaluacion', '=', 'resultado_evaluacion_emprendimiento.codigo_resultado_evaluacion');
+		        $query->join('core.item_evaluacion_emprendimiento', 'evaluacion_item_emprendimiento.codigo_item_evaluacion', '=', 'item_evaluacion_emprendimiento.codigo_item_evaluacion');
+		        $query->join('core.opc_eval_pregunta', 'opc_eval_pregunta.codigo_opc_eval_pregunta', '=', 'evaluacion_item_emprendimiento.valor_evaluacion_item');
+
+				$query->where('resultado_evaluacion_emprendimiento.codigo_evaluacion_emprendimiento', 10);
+				$query->where('item_evaluacion_emprendimiento.codigo_grupo_item_eval', GrupoItemEval::getGroup('productive_chains'));
+				return round( ( ($query->sum('valor_opc_eval_pregunta') / 3) / 10) * 100);
+		    break;
+
+			default:
+				return null;
+			break;
+		endswitch;
+	}
 }
