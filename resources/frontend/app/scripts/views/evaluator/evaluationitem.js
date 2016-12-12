@@ -19,7 +19,8 @@ app || (app = {});
 		parameters: {
 			renderTemplate: '',
 			options: [],
-			evaluation: false
+			evaluation: false,
+			subgrupos_evaluacion_emprendimiento: false
 		},
 
 		/**
@@ -59,10 +60,12 @@ app || (app = {});
 		/*
 		* Render View Element
 		*/
-		render: function(){
+		render: function(model){
+
 			var attributes = this.model.toJSON();
 			attributes.options = this.parameters['options'];
 			attributes.evaluation = this.parameters['evaluation'];
+			attributes.subgrupos_evaluacion_emprendimiento = this.parameters['subgrupos_evaluacion_emprendimiento'];
 
 			this.$el.html( this.template(attributes) )
 					.fadeIn('slow');
