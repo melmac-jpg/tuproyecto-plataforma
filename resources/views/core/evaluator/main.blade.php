@@ -379,8 +379,11 @@
 			<div id="info-calification-evaluation">
 				<% _.each(items, function (item) { %>
 					<div class="inner-section-evaluation">
+						<% if(subgrupos_evaluacion_emprendimiento && item.nombre_grup_opc_eval_pregunta) { %>
+							<h5 class="bold-header dark-text"><%- item.nombre_grup_opc_eval_pregunta %></h5>
+						<% } %>
 						<% if(item.nombre_item_evaluacion) { %>
-							<h6 class="dark-text"><%- item.nombre_item_evaluacion %></h6>
+							<label class="label single text-md bold-text gray-dark-text"><%- item.nombre_item_evaluacion %></label>
 						<% } %>
 						<% _.each(item.preguntas, function (question) { %>
 
@@ -432,12 +435,12 @@
 									} %>
 								<% } %>
 
-								<label class="label single bold-text text-dmd dark-text"><%= question.texto_pregunta_encuesta %></label>
+								<p class="lighter-text text-md gray-dark-text"><%= question.texto_pregunta_encuesta %></p>
 								<% if(!_.isNull(answerQuestion) && !_.isUndefined(answerQuestion) && answerQuestion != '') { %>
 									<p class="text-md lighter-text gray-dark-text text-justify"><%- answerQuestion %></p>
 								<% } %>
 							<% } else if( question.tipo_pregunta_encuesta ==  window._tp.typeQuestionSurvey['single'] ) { %>
-								<label class="label single bold-text text-dmd dark-text"><%= question.texto_pregunta_encuesta %></label>
+								<p class="lighter-text text-md gray-dark-text"><%= question.texto_pregunta_encuesta %></p>
 								<% if(!_.isNull(question.respuesta) && !_.isUndefined(question.respuesta) && question.respuesta != '') { %>
 									<ul class="disc">
 										<% _.chain(question.opciones).filter(function(option) { return question.respuesta == option.codigo_opcion_encuesta; }).each(function (option) { %>
@@ -446,7 +449,7 @@
 									</ul>
 								<% } %>
 							<% } else if( question.tipo_pregunta_encuesta ==  window._tp.typeQuestionSurvey['multiple'] ) { %>
-								<label class="label single bold-text text-dmd dark-text"><%= question.texto_pregunta_encuesta %></label>
+								<p class="lighter-text text-md gray-dark-text"><%= question.texto_pregunta_encuesta %></p>
 								<ul class="disc">
 									<% _.each(question.opciones, function (option) { %>
 										<li><p class="text-md lighter-text gray-dark-text text-justify"><%- option.texto_opcion_encuesta %></p></li>
