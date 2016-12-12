@@ -552,11 +552,11 @@
 					<ul class="no-bullet">
 						<li>
 							<label class="label single text-lg bold-text gray-dark-text">Nombre del evaluador:</label>
-							<p class="thin-text text-md">Nam malesuada interdum</p>
+							<p class="thin-text text-md">{{ Auth::user()->getName() }}</p>
 						</li>
 						<li>
 							<label class="label single text-lg bold-text gray-dark-text">Nombre de la postulación:</label>
-							<p class="thin-text text-md">Nam malesuada interdum</p>
+							<p class="thin-text text-md"><%- nombre_usuario_proyecto %></p>
 						</li>
 						<% if(window.moment(fecha_evaluacion_jurado).isValid()) { %>
 							<li>
@@ -574,7 +574,7 @@
 						<tbody>
 							<tr>
 								<td class="thin-text white-text"><h5 class="white-text bold-header">PROMEDIO TOTAL</h5></td>
-								<td class="text-md thin-text white-text text-right">&nbsp;</td>
+								<td class="text-md thin-text white-text text-right"><%- promedio_total_acumulado %></td>
 							</tr>
 							<% _.each(promedio_acumulado, function(item){ %>
 								<tr>

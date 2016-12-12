@@ -274,6 +274,7 @@ class AsignacionJurado extends Model
 		if($evaluation->promedio_acumulado_evaluacion_emprendimiento)
 		{
 			$object->promedio_acumulado = null;
+			$object->promedio_total_acumulado = null;
 			if ($evaluation->codigo_evaluacion_emprendimiento == 10) {
 				$promedio_total_acumulado = 0;
 				foreach ($groups as $group) {
@@ -293,10 +294,7 @@ class AsignacionJurado extends Model
 				}
 
 				// Total
-				$item = new \stdClass();
-				$item->nombre_item = 'Promedio total';
-				$item->promedio_item = sprintf('%s %s', round($promedio_total_acumulado), '%');;
-				$object->promedio_acumulado[] = $item;
+				$object->promedio_total_acumulado = sprintf('%s %s', round($promedio_total_acumulado), '%');
 			}
 		}
 
