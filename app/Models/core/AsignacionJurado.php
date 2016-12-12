@@ -295,7 +295,7 @@ class AsignacionJurado extends Model
 				// Total
 				$item = new \stdClass();
 				$item->nombre_item = 'Promedio total';
-				$item->promedio_item = sprintf('%s %s', ceil($promedio_total_acumulado), '%');;
+				$item->promedio_item = sprintf('%s %s', round($promedio_total_acumulado), '%');;
 				$object->promedio_acumulado[] = $item;
 			}
 		}
