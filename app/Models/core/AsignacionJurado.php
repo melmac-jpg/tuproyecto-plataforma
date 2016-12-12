@@ -275,19 +275,28 @@ class AsignacionJurado extends Model
 		{
 			$object->promedio_acumulado = null;
 			if ($evaluation->codigo_evaluacion_emprendimiento == 10) {
+				$promedio_total_acumulado = 0;
 				foreach ($groups as $group) {
 					$item = new \stdClass();
 					$item->nombre_item = $group->nombre_grupo_item_eval;
 					if( in_array($group->codigo_grupo_item_eval, [GrupoItemEval::getGroup('enterprising_team')]) ) {
 						$item->promedio_item = sprintf('%s %s', $group->generalAverageGroup($evaluation->seg_codigo_usuario), '%');
+						$promedio_total_acumulado += ( ($group->generalAverageGroup($evaluation->seg_codigo_usuario) / 100) * 40);
 					}elseif ( in_array($group->codigo_grupo_item_eval, [GrupoItemEval::getGroup('market'), GrupoItemEval::getGroup('product')]) ) {
 						$item->promedio_item = sprintf('%s %s', $group->generalAverageGroup($evaluation->seg_codigo_usuario), '%');
+						$promedio_total_acumulado += ( ($group->generalAverageGroup($evaluation->seg_codigo_usuario) / 100) * 25);
 					}elseif ( in_array($group->codigo_grupo_item_eval, [GrupoItemEval::getGroup('productive_chains')]) ) {
 						$item->promedio_item = sprintf('%s %s', $group->generalAverageGroup($evaluation->seg_codigo_usuario), '%');
+						$promedio_total_acumulado += ( ($group->generalAverageGroup($evaluation->seg_codigo_usuario) / 100) * 10);
 					}
 					$object->promedio_acumulado[] = $item;
 				}
 
+				// Total
+				$item = new \stdClass();
+				$item->nombre_item = 'Promedio total';
+				$item->promedio_item = sprintf('%s %s', ceil($promedio_total_acumulado), '%');;
+				$object->promedio_acumulado[] = $item;
 			}
 		}
 
