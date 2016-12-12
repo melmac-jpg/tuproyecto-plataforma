@@ -271,6 +271,20 @@
 								<div class="content-project-evaluation">
 									{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-evaluation-project') ) !!}
 
+										<% if( !_.isNull(promedio_acumulado_evaluacion_emprendimiento) && !_.isUndefined(promedio_acumulado_evaluacion_emprendimiento) && promedio_acumulado_evaluacion_emprendimiento ) { %>
+											<div class="content-score-result">
+												<div class="row collapse col-equal-height">
+													<div class="mobile-12 tablet-12 columns">
+														<div class="panel-score-result-desc panel-content inner-section-evaluation">
+														<% _.each(promedio_acumulado, function(item){ %>
+															<p class="clean-bottom text-md lighter-text gray-dark-text"><%- item.nombre_item %> <%- item.promedio_item %></p>
+														<% }) %>
+														</div>
+													</div>
+												</div>
+											</div>
+										<% } %>
+
 										<% if( !_.isNull(recomendacion_fase) && !_.isUndefined(recomendacion_fase) && recomendacion_fase != '') { %>
 											<div class="content-score-result">
 												<div class="row collapse col-equal-height">

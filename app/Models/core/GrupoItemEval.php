@@ -41,4 +41,13 @@ class GrupoItemEval extends Model
 		}
 		return null;
 	}
+
+	public function generalAverageGroup($user)
+	{
+		if(in_array($this->codigo_grupo_item_eval, [self::getGroup('enterprising_team'), self::getGroup('market'), self::getGroup('product'), self::getGroup('productive_chains')]))
+		{
+			return Innpulsa::generalAverageGroup($this, $user);
+		}
+		return null;
+	}
 }
