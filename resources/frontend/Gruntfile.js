@@ -233,6 +233,7 @@ module.exports = function(grunt) {
 							'./app/scripts/models/projectevaluation.js',
 							'./app/scripts/models/itemevaluation.js',
 							'./app/scripts/models/evaluationitementrepreneur.js',
+							'./app/scripts/models/favorite.js',
 							'./app/scripts/collections/forums.js',
 							'./app/scripts/collections/forumcategories.js',
 							'./app/scripts/collections/forumcomments.js',

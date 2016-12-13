@@ -14,7 +14,7 @@ app || (app = {});
 		tagName: 'a',
 		className: 'TPfavoritelink',
 		parameters: {
-			'codAttribute': null
+			'codFavorite': null
 		},
 		events: {
 			'click': 'onChangeState'
@@ -34,11 +34,7 @@ app || (app = {});
 			this.listenTo( this.model, 'request', this.requestFavorite );
             this.listenTo( this.model, 'sync', this.responseFavorite );
 
-            if( this.model.get('favorito_auth') ) {
-           		this.$el.attr('title', 'Quitar de favoritos');
-           	}else {
-           		this.$el.attr('title', 'Añadir a favoritos');
-           	}
+            this.render();
 		},
 
 		/**
@@ -46,11 +42,12 @@ app || (app = {});
 		*/
 		render: function () {
 
-			// overwrite id attribute of model
-           	if( this.model.changed.id !== undefined && this.parameters.codAttribute) {
+			console.log( this.model );
 
-           		this.model.idAttribute = this.parameters.codAttribute;
-        		this.model.set( {codigo_like: this.model.get(this.parameters.codAttribute)}, {'silent':true} );
+			// overwrite id attribute of model
+           	if( _.isUndefined(this.model.id) && this.parameters.codFavorite) {
+
+        		this.model.set( {codigo_favorito: this.parameters.codFavorite}, {'silent':true} );
            	}
 
            	if( this.model.get('favorito_auth') ) {
@@ -70,11 +67,12 @@ app || (app = {});
 
 			e.preventDefault();
 
-			this.model.save({
-				'favorito_auth': this.model('favorito_auth'),
-                '_token': $('meta[name="csrf-token"]').attr('content'),
-                'srcparams': this.model.get('srcparams')
-            }, {patch: true});
+			if( !this.$el.hasClass('disabled') ){
+				this.model.save({
+	                '_token': $('meta[name="csrf-token"]').attr('content'),
+	                'srcparams': this.model.get('srcparams')
+	            }, {patch: true});
+			}
 		},
 
 		/**

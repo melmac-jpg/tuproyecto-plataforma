@@ -22,6 +22,7 @@ app || (app = {});
         */
         initialize: function(){
             //Init Attributes
+            this.favoriteModel = new app.FavoriteModel();
 
             // Events Listener
             this.listenTo( this.model, "change", this.render );
@@ -47,8 +48,10 @@ app || (app = {});
 
             this.favoriteView = new app.FavoriteView({
             	el: this.$('.post-favorite-icon.TPfavoritelink'),
-            	model: _.clone(this.model),
-            	codAttribute: 'codigo_producto'
+            	model: this.favoriteModel,
+            	parameters: {
+            		codFavorite: this.model.get('codigo_producto')
+            	}
             });
 
             return this;
