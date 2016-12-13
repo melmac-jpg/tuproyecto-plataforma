@@ -220,7 +220,7 @@
 				</a>
 			</div>
 			<div class="content-item-mask text-left">
-				<h5 class="title-item-list">
+				<h5 class="title-item-list gray-dark-text bold-text is-hovered">
 					<a href="<%= Route.route('marketplace.show', {'marketplace': url_producto}) %>" title="<%- nombre_producto %>">
 						<%- nombre_producto %>
 					</a>
@@ -236,10 +236,13 @@
 						</li>
 					<% }else{  %>
 						<li class="text-left">
-							<span class="dark-text bold-text"><%- precio_producto > 0 ? window.copCurrency(precio_producto) : ''%></span>
-							<span class="dark-text bold-text"><%- puntos_producto > 0 ? 'Pts'+puntos_producto : ''%></span>
+							<span class="gray-dark-text heavy-text"><%- precio_producto > 0 ? window.copCurrency(precio_producto) : ''%></span>
+							<span class="gray-dark-text heavy-text"><%- puntos_producto > 0 ? puntos_producto+' <em class="gray-light-text text-ms">Pts</em>' : ''%></span>
 						</li>
-						<li class="text-right">
+						<li class="has-image text-right">
+							<a href="#" title="Añadir a favoritos" class="post-favorite-icon TPfavoritelink gray-light-text"><i class="mdi mdi-heart-outline mdi-24 vcenter"></i></a>
+						</li>
+						<li class="text-right has-image">
 							<a href="<%- Route.route('marketplace.show', {'marketplace': url_producto}) %>" class="button tiny white-skyblue btn-lowerc btn-shadow radius btn-clean-margin is-hovered">Adquirir</a>
 						</li>
 					<% } %>
@@ -691,7 +694,7 @@
 		<script type="text/template" id="marketplace-create-seller-tpl">
 			<div class="row">
 				<div class="small-12 columns">
-					<div id="section-create-seller" class="panel-content">
+					<div id="section-create-seller" class="panel-content radius">
 						@include('public.marketplace.form.createseller')
 					</div>
 				</div>

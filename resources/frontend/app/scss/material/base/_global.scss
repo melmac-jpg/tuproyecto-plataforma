@@ -471,6 +471,59 @@ ul.social-box-icons {
 	}
 }
 
+// Styles of favorite
+// ------------------
+.TPfavoritelink {
+	display: inline-block;
+	font-size: rem-calc(18);
+
+	&:hover, &.on-favorite {
+		color: $sky-blue !important;
+		text-decoration: none;
+
+		* {
+			color: inherit !important;
+		}
+	}
+
+	i {
+		@extend %font-mdi;
+		&:before {
+			content: mdi('heart-outline');
+		}
+	}
+
+	&.on-favorite {
+		@include animation(favorite-grow .5s linear);
+		@include animation(favorite-shrink .5s linear .5s);
+
+		@include keyframes(favorite-grow) {
+			from {
+				@include transform( scale(1) );
+			}
+			to {
+				@include transform( scale(1.3) );
+			}
+		}
+
+		@include keyframes(favorite-shrink) {
+			from {
+				@include transform( scale(1.3) );
+			}
+			to {
+				@include transform( scale(1) );
+			}
+		}
+
+		i {
+			&:before {
+				content: mdi('heart');
+			}
+		}
+	}
+}
+
+
 // Styles for list user likes
 // --------------------------
 ul.list-user-likes {

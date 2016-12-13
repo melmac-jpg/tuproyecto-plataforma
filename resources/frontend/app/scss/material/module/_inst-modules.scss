@@ -123,6 +123,14 @@ ul.social-box-icons {
 	}
 }
 
+// Styles of favorite
+// ------------------
+.TPfavoritelink {
+	&:hover, &.on-favorite {
+		color: #{$secondary-color} !important;
+	}
+}
+
 // Styles for starts rating
 // ------------------------
 .stars-rating:not(old) {
