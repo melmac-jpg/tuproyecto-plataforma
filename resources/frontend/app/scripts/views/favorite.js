@@ -14,7 +14,8 @@ app || (app = {});
 		tagName: 'a',
 		className: 'TPfavoritelink',
 		parameters: {
-			'codFavorite': null
+			'codFavorite': null,
+			'srcparams': null
 		},
 		events: {
 			'click': 'onChangeState'
@@ -42,8 +43,6 @@ app || (app = {});
 		*/
 		render: function () {
 
-			console.log( this.model );
-
 			// overwrite id attribute of model
            	if( _.isUndefined(this.model.id) && this.parameters.codFavorite) {
 
@@ -70,7 +69,7 @@ app || (app = {});
 			if( !this.$el.hasClass('disabled') ){
 				this.model.save({
 	                '_token': $('meta[name="csrf-token"]').attr('content'),
-	                'srcparams': this.model.get('srcparams')
+	                'srcparams': this.parameters['srcparams']
 	            }, {patch: true});
 			}
 		},
