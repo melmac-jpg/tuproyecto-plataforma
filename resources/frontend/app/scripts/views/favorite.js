@@ -71,8 +71,9 @@ app || (app = {});
 			e.preventDefault();
 
 			this.model.save({
+				'favorito_auth': this.model('favorito_auth'),
                 '_token': $('meta[name="csrf-token"]').attr('content'),
-                'srcparams': this.get('srcparams')
+                'srcparams': this.model.get('srcparams')
             }, {patch: true});
 		},
 

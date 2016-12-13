@@ -24,7 +24,7 @@ app || (app = {});
             //Init Attributes
 
             // Events Listener
-            this.listenTo( this.model, "change", this.render ); 
+            this.listenTo( this.model, "change", this.render );
         },
 
         /*
@@ -43,6 +43,12 @@ app || (app = {});
                 parameters: {
                     'type_action': 'state'
                 }
+            });
+
+            this.favoriteView = new app.FavoriteView({
+            	el: this.$('.post-favorite-icon.TPfavoritelink'),
+            	model: _.clone(this.model),
+            	codAttribute: 'codigo_producto'
             });
 
             return this;

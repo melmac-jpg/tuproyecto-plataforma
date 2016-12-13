@@ -476,6 +476,7 @@ ul.social-box-icons {
 .TPfavoritelink {
 	display: inline-block;
 	font-size: rem-calc(18);
+	@include transition(all .3s ease);
 
 	&:hover, &.on-favorite {
 		color: $sky-blue !important;
