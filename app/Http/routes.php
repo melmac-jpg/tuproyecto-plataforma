@@ -200,6 +200,11 @@ Route::get('deactivation', ['as' => 'usuario.deactivation', 'uses' => 'UsuarioCo
 Route::resource('like', 'LikeController', ['only' => ['index','store','show','destroy']]);
 
 /*
+| Prefix Fav
+*/
+Route::resource('fav', 'FavController', ['only' => ['index','store','update']]);
+
+/*
 | Prefix Tag
 */
 Route::resource('tag', 'TagController', ['only' => ['index']]);
