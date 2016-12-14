@@ -321,6 +321,11 @@
 								</ul>
 							@endif
 						</div>
+						<div class="text-left">
+							<a href="#" title="Añadir a favoritos" class="button xtiny radius btn-shadow btn-resetc post-favorite-icon TPfavoritelink">
+								<i class="mdi mdi-heart-outline mdi-24"></i>
+							</a>
+						</div>
 					</div>
 				</div>
 			</div>
