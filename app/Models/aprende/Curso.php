@@ -92,9 +92,8 @@ class Curso extends Model {
    	public static function getCourses()
    	{
    		$courses = [];
-
 		$query = Curso::query();
-		$query->select('curso.codigo_curso', 'nombre_curso', 'imagen_curso', 'descripcion_curso', 'url_curso', 'url_categoria_curso','url_externa_curso', 'fecha_apertura_curso', 'fecha_cierre_curso', 'codigo_orientacion_curso',
+		$query->select('curso.codigo_curso', 'nombre_curso', 'imagen_curso', 'descripcion_curso', 'url_curso', 'url_categoria_curso', 'url_tipo_curso', 'url_externa_curso', 'fecha_apertura_curso', 'fecha_cierre_curso', 'codigo_orientacion_curso',
 			// Validations course registration
 			// Inscripcion
 			(Auth::check() ?
@@ -103,12 +102,13 @@ class Curso extends Model {
 			(Auth::check() ? DB::raw('COALESCE(inscripcion_curso.porcentaje_progreso, 0) AS porcentaje_progreso') : DB::raw('0 AS porcentaje_progreso'))
 		);
     	$query->join('aprende.categoria_curso', 'curso.codigo_categoria_curso', '=', 'categoria_curso.codigo_categoria_curso');
+    	$query->join('aprende.tipo_curso', 'curso.tipo_curso', '=', 'tipo_curso.codigo_tipo_curso');
 		$query->join('aprende.curso_institucion', function($join) {
        		$join->on('curso.codigo_curso', '=', 'curso_institucion.codigo_curso')
 				->where('curso_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
 				->where('curso_institucion.codigo_estado', '=', Estado::getState('active'));
       	});
-        
+
         if(Auth::check()) {
 	        $query->leftjoin('aprende.inscripcion_curso', function($join) {
 				$join->on('inscripcion_curso.codigo_curso', '=', 'curso.codigo_curso')
@@ -117,29 +117,22 @@ class Curso extends Model {
 	        });
 	    }
 
-		// Filters
-		$type = Input::has('type') ? Input::get('type') : 'cursos';
-		if ($type) {
-			switch ($type) {
-			    case 'micontenido':
-			    	if(Auth::check()) {
-		 				$query->whereRaw('(CASE COALESCE(inscripcion_curso.codigo_estado, 0) WHEN 8 THEN true ELSE false END) = true');
-		 			}
-		 			break;
-			}
-		}
-		
 		$typeCourse = Input::has('typeCourse') ? Input::get('typeCourse') : 'course';
 		if ($typeCourse) {
 			switch ($typeCourse) {
 			    case 'course':
-			    	$query->where('curso.tipo_curso', '=', Curso::typeCourse('course')); 
+			    	$query->where('curso.tipo_curso', '=', Curso::typeCourse('course'));
 		 		break;
 		 		case 'webinar':
-			    	$query->where('curso.tipo_curso', '=', Curso::typeCourse('webinar')); 
+			    	$query->where('curso.tipo_curso', '=', Curso::typeCourse('webinar'));
 		 		break;
 		 		case 'lecture':
-			    	$query->where('curso.tipo_curso', '=', Curso::typeCourse('lecture')); 
+			    	$query->where('curso.tipo_curso', '=', Curso::typeCourse('lecture'));
+		 		break;
+			    case 'micontenido':
+			    	if(Auth::check()) {
+		 				$query->whereRaw('(CASE COALESCE(inscripcion_curso.codigo_estado, 0) WHEN 8 THEN true ELSE false END) = true');
+		 			}
 		 		break;
 			}
 		}
@@ -149,6 +142,19 @@ class Curso extends Model {
  			$query->whereRaw("trim(lower(url_categoria_curso)) = trim(lower('$category'))");
  		}
 
+ 		// Privacy
+ 		$query->where(function ($query) {
+    		$query->where('curso.codigo_privacidad_contenido', PrivacidadContenido::getPrivacy('public'));
+
+    		if(Auth::check()) {
+	    		$query->orWhere(function ($query) {
+		    		$query->where('curso.codigo_privacidad_contenido', PrivacidadContenido::getPrivacy('hidden'));
+	            	$query->where('inscripcion_curso.codigo_estado', Estado::getState('active'));
+	        	});
+	        }
+        });
+
+ 		// Order
    		$query->orderBy('curso.codigo_curso','desc');
 
 		// Get total posts
@@ -167,6 +173,7 @@ class Curso extends Model {
 				$curso->imagen_curso = $course->imagen_curso;
 				$curso->url_curso = $course->url_curso;
 				$curso->url_categoria_curso = $course->url_categoria_curso;
+				$curso->url_tipo_curso = $course->url_tipo_curso;
 				$curso->url_externa_curso = $course->url_externa_curso;
 				$curso->codigo_orientacion_curso = $course->codigo_orientacion_curso;
 				$curso->fecha_apertura_curso = $course->fecha_apertura_curso;

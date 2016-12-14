@@ -77,7 +77,7 @@
 						highlight: false,
 						subscript: false,
 						superscript: false,
-						strikethrough: false,
+						strikethrough: false
 					}
 				},
 
@@ -95,6 +95,31 @@
 						subscript: false,
 						superscript: false,
 						strikethrough: false
+					}
+				},
+
+				'.wysiwyg-basic': {
+					'class': 'wrap-wysiwyg-basic',
+					toolbar: 'bottom-selection',
+					configButtons: {
+						insertimage: false,
+						fontname: false,
+						fontsize: false,
+						header: false,
+						bold: false,
+						italic: false,
+						underline: false,
+						strikethrough: false,
+						forecolor: false,
+						highlight: false,
+						alignleft: false,
+						aligncenter: false,
+						alignright: false,
+						alignjustify: false,
+						subscript: false,
+						superscript: false,
+						indent: false,
+						outdent: false
 					}
 				}
 			};

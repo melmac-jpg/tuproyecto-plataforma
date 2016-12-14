@@ -233,6 +233,7 @@ module.exports = function(grunt) {
 							'./app/scripts/models/projectevaluation.js',
 							'./app/scripts/models/itemevaluation.js',
 							'./app/scripts/models/evaluationitementrepreneur.js',
+							'./app/scripts/models/favorite.js',
 							'./app/scripts/collections/forums.js',
 							'./app/scripts/collections/forumcategories.js',
 							'./app/scripts/collections/forumcomments.js',
@@ -461,8 +462,8 @@ module.exports = function(grunt) {
 							'./app/scripts/views/user/form/usereditspecialities.js',
 							'./app/scripts/views/user/form/usereditinterests.js',
 							'./app/scripts/views/user/form/buttonsfriendly.js',
-							'./app/scripts/views/course/courseitem.js',
-							'./app/scripts/views/course/courselist.js',
+							'./app/scripts/views/course/coursebrowselist.js',
+							'./app/scripts/views/course/coursebrowseitem.js',
 							'./app/scripts/views/course/course.js',
 							'./app/scripts/views/course/coursethemebase.js',
 							'./app/scripts/views/course/coursecontent.js',
@@ -487,8 +488,6 @@ module.exports = function(grunt) {
 							'./app/scripts/views/course/userregistrationlist.js',
 							'./app/scripts/views/course/userregistrationitem.js',
 							'./app/scripts/views/course/coursebase.js',
-							'./app/scripts/views/course/coursebrowselist.js',
-							'./app/scripts/views/course/coursebrowseitem.js',
 							'./app/scripts/views/blog/articleitem.js',
 							'./app/scripts/views/blog/articlelist.js',
 							'./app/scripts/views/blog/article.js',
@@ -521,6 +520,7 @@ module.exports = function(grunt) {
 							'./app/scripts/views/marketplace/form/createproduct.js',
 							'./app/scripts/views/marketplace/form/marketplaceedit.js',
 							'./app/scripts/views/marketplace/form/marketplaceeditbasic.js',
+							'./app/scripts/views/marketplace/form/marketplaceeditsummary.js',
 							'./app/scripts/views/marketplace/form/marketplaceeditclassification.js',
 							'./app/scripts/views/marketplace/form/marketplaceeditdescription.js',
 							'./app/scripts/views/marketplace/productdetailgalleryimage.js',
@@ -565,6 +565,7 @@ module.exports = function(grunt) {
 							'./app/scripts/views/evaluator/evaluationprojectdetail.js',
 							'./app/scripts/views/evaluator/evaluationitemlist.js',
 							'./app/scripts/views/evaluator/evaluationitem.js',
+							'./app/scripts/views/favorite.js',
 							'./app/scripts/routers/routes.js',
 							'./app/scripts/init.js',
 							'./app/scripts/animated.js'
@@ -600,24 +601,24 @@ module.exports = function(grunt) {
 					],
 				},
 				files: {
-					'../../public/css/app.css': './app/scss/app.scss',
+					// '../../public/css/app.css': './app/scss/app.scss',
 					'../../public/css/application.css': './app/scss/application.scss'
 				}
-			},
-			landing: {
-				options: {
-					loadPath: [
-						'./app/libs/foundation/scss',
-						'./app/libs/Materialize/sass',
-						'./app/libs/fontawesome/scss',
-						'./app/libs/slick.js/slick',
-						'./app/libs/'
-					],
-				},
-				files: {
-					'../../public/css/landing.css': './app/scss/landing.scss'
-				}
 			}
+			// landing: {
+			// 	options: {
+			// 		loadPath: [
+			// 			'./app/libs/foundation/scss',
+			// 			'./app/libs/Materialize/sass',
+			// 			'./app/libs/fontawesome/scss',
+			// 			'./app/libs/slick.js/slick',
+			// 			'./app/libs/'
+			// 		],
+			// 	},
+			// 	files: {
+			// 		'../../public/css/landing.css': './app/scss/landing.scss'
+			// 	}
+			// }
 		},
 
 		//Minify css files

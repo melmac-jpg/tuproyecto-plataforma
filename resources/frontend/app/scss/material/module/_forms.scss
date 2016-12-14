@@ -341,15 +341,21 @@ form {
 
 	&#{data('abide')} {
     .error small.error, .error span.error, span.error, small.error {
-      @include form-error-message($bg: transparent);
+    	&:not(.ui-spinner) {
+      	@include form-error-message($bg: transparent);
+    	}
     }
     span.error, small.error { display: none; }
-  }
 
-	.ui-spinner.error {
-		display: block;
-		background: $input-bg-color;
-	}
+		.ui-spinner.error {
+			display: block;
+			background: $input-bg-color;
+
+			input {
+				border-bottom: none;
+			}
+		}
+  }
 
 	// styles for labels
 	label {
@@ -932,7 +938,7 @@ form {
 		style: italic;
 		weight: 200;
 	}
-	color: $iron;
+	color: $aluminum !important;
 }
 
 // button editable
@@ -1205,6 +1211,9 @@ ul.list-info-editing {
 // 04. Styles for previews
 // =======================
 // Styles for crop preview product
+.crop-load-img {
+	margin-top: rem-calc(15);
+}
 .crop-preview-img-product, .crop-preview-img {
 	position: relative;
 	width: 100%;

@@ -427,23 +427,23 @@
 #{headers(all)} {
 	&.thin-header {
 		font: {
-			weight: 200;
+			weight: 200 !important;
 		}
 	}
 	&.lighter-header {
 		font: {
-			weight: 300;
+			weight: 300 !important;
 		}
 	}
 	&.bold-header {
 		font: {
-			weight: $font-weight-bold;
+			weight: $font-weight-bold !important;
 		}
 	}
 
 	&.heavy-header {
 		font: {
-			weight: 800;
+			weight: 800 !important;
 		}
 	}
 
@@ -488,7 +488,7 @@
 // ---------------------
 p {
 	&.clean-bottom {
-		margin-bottom: 0px;
+		margin-bottom: 0px !important;
 	}
 
 	&.block-text-xsmall {
@@ -587,11 +587,13 @@ span {
 			left: 0px;
 		}
 		margin-top: inherit;
+		line-height: $base-line-height;
 	}
 	&.title {
 		@include label($bg: transparent);
 		white-space: normal;
 		color: $body-font-color;
+		padding-left: 0;
 		padding: {
 			bottom: rem-calc(20);
 		}

@@ -1,0 +1,53 @@
+<?php
+
+namespace App;
+
+use Illuminate\Database\Eloquent\Model;
+
+use Custom\Innpulsa;
+
+class GrupoItemEval extends Model
+{
+	/**
+	 * The database table used by the model.
+	 *
+	 * @var string
+	 */
+	protected $table = 'core.grupo_item_eval';
+
+	protected $primaryKey = 'codigo_grupo_item_eval';
+
+	public $timestamps = false;
+
+	public static function getGroup($average) {
+		switch ($average) :
+			case 'average_differential': return 1;
+			case 'average_commercial': return 2;
+			case 'validation_commercial': return 3;
+			case 'average_work_team': return 4;
+			case 'enterprising_team': return 5;
+			case 'market': return 6;
+			case 'product': return 7;
+			case 'productive_chains': return 8;
+			default: return 'Not average identified';
+		endswitch;
+	}
+
+	public function averageGroup($user)
+	{
+		if(in_array($this->codigo_grupo_item_eval, [self::getGroup('average_differential'), self::getGroup('average_commercial'), self::getGroup('validation_commercial'), self::getGroup('average_work_team'), self::getGroup('enterprising_team'), self::getGroup('market'), self::getGroup('product'), self::getGroup('productive_chains')]))
+		{
+			return Innpulsa::averageGroup($this, $user);
+		}
+		return null;
+	}
+
+	public function generalAverageGroup($user)
+	{
+		if(in_array($this->codigo_grupo_item_eval, [self::getGroup('enterprising_team'), self::getGroup('market'), self::getGroup('product'), self::getGroup('productive_chains')]))
+		{
+			return Innpulsa::generalAverageGroup($this, $user);
+		}
+		return null;
+	}
+}

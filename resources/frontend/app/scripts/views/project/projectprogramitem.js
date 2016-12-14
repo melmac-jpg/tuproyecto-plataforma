@@ -68,6 +68,7 @@ app || (app = {});
         	// reload plugin
 			if( _.has($.fn, 'foundation') ) {
 				$(document).foundation('tab', 'reflow');
+				$(document).foundation('tooltip', 'reflow');
 			}
 
 			$('.collapsible').collapsible({
@@ -181,9 +182,52 @@ app || (app = {});
 							pointHoverBorderColor: "rgb(62,182,255)",
 				            borderWidth: 1,
 				            pointRadius: 5
+				        },
+				        {
+				        	label: 'Promedio general',
+				        	data: [cdata.report.data_admin_management.score_general,
+					        	cdata.report.data_human_management.score_general,
+					        	cdata.report.data_financial_management.score_general,
+					        	cdata.report.data_commercial_management.score_general,
+					        	cdata.report.data_production_management.score_general
+				        	],
+				        	backgroundColor: "rgba(58,58,58,0.2)",
+							borderColor: "rgb(58,58,58)",
+							pointBackgroundColor: "rgb(58,58,58)",
+							pointBorderColor: "#fff",
+							pointHoverBackgroundColor: "#fff",
+							pointHoverBorderColor: "rgb(58,58,58)",
+				            borderWidth: 1,
+				            pointRadius: 5
+				        },
+				        {
+				        	label: 'Promedio por sector',
+				        	data: [cdata.report.data_admin_management.score_economy,
+					        	cdata.report.data_human_management.score_economy,
+					        	cdata.report.data_financial_management.score_economy,
+					        	cdata.report.data_commercial_management.score_economy,
+					        	cdata.report.data_production_management.score_economy
+				        	],
+				        	backgroundColor: "rgba(186,100,39,0.2)",
+							borderColor: "rgb(186,100,39)",
+							pointBackgroundColor: "rgb(186,100,39)",
+							pointBorderColor: "#fff",
+							pointHoverBackgroundColor: "#fff",
+							pointHoverBorderColor: "rgb(186,100,39)",
+				            borderWidth: 1,
+				            pointRadius: 5
 				        }]
 					},
 					options: {
+						legend: {
+							position: 'top',
+							labels: {
+								usePointStyle: true,
+								fontSize: 12,
+								padding: 30,
+								boxWidth: 15
+							}
+						},
 						scale: {
 							ticks: {
 								beginAtZero: true

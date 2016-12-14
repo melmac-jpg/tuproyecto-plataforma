@@ -31,6 +31,7 @@ app || (app = {});
             }
 
             //Init Attributes
+            this.userNetworkModel = new app.UserNetworkModel();
 
             // Events Listener
             this.listenTo( this.model, 'change', this.render );
@@ -46,6 +47,23 @@ app || (app = {});
 
             var attributes = this.model.toJSON();
             this.$el.html( this.template(attributes) );
+
+            if( window.Misc.checkSession(false) ) {
+
+                if(!this.model.get('owner')) {
+                    this.buttonsConnect = this.$('.stages-friendship-user');
+
+                    this.buttonsFriendly = new app.UserButtonsFriendlyView({
+                        el: this.buttonsConnect,
+                        model: this.userNetworkModel,
+                        parameters: {
+                            'type_action': this.model.get('state_friendship') != 'invitation' ? 'arrow' : ''
+                        }
+                    });
+
+                    this.userNetworkModel.set({'seg_codigo_usuario': this.model.get('srcparams'), 'nickname_usuario': this.model.get('nickname_usuario'), 'state_friendship' : this.model.get('state_friendship'), 'owner': true });
+                }
+            }
 
             return this;
         },

@@ -100,12 +100,10 @@ $panel-padding: rem-calc(30 25);
 	&.with-header {
 		.content-header-panel {
 			position: relative;
-			top: -#{nth($panel-padding, 2)};
+			top: -#{nth($panel-padding, 1)};
 			left: -#{nth($panel-padding, 2)};
 			@include box-sizing(content-box);
-			padding: {
-				right: nth($panel-padding, 2);
-			}
+			padding: $panel-padding;
 		}
 	}
 
@@ -177,12 +175,10 @@ $panel-padding: rem-calc(30 25);
 	&.with-header {
 		.content-header-panel {
 			position: relative;
-			top: -#{nth($panel-padding, 2)};
+			top: -#{nth($panel-padding, 1)};
 			left: -#{nth($panel-padding, 2)};
 			@include box-sizing(content-box);
-			padding: {
-				right: nth($panel-padding, 2);
-			}
+			padding: $panel-padding;
 		}
 	}
 
@@ -264,7 +260,7 @@ $panel-padding: rem-calc(30 25);
 .content-header-panel {
 	display: block;
 	position: relative;
-	padding: rem-calc(40) nth($panel-padding, 2);
+	padding: rem-calc(30) nth($panel-padding, 2);
 	background-color: $secondary-bg-color;
 	width: 100%;
 	border-bottom: 10px solid $gray-lighter;
@@ -280,12 +276,18 @@ $panel-padding: rem-calc(30 25);
 	.hpanel-title {
 		padding: 0;
 		font: {
-			size: rem-calc(32);
+			size: rem-calc(26);
 		}
+		color: $white;
 
 		.icon-hpanel {
 			margin-left: rem-calc(15);
 			background-color: rgba($white, .1);
+
+			&.is-right {
+				float: right;
+				margin-top: -#{ ((1em + em-calc(16.2, inherit)) / 2) / 2 };
+			}
 		}
 	}
 
@@ -299,8 +301,8 @@ $panel-padding: rem-calc(30 25);
 
 	&.header-section {
 		padding: {
-			top: rem-calc(35);
-			bottom: rem-calc(35);
+			top: rem-calc(25);
+			bottom: rem-calc(25);
 		}
 		border-bottom: none;
 	}

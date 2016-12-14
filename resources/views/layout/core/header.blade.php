@@ -60,16 +60,6 @@
 												</a>
 											</li>
 										@endif
-										@foreach( App\Usuario::getEntitysUser() as $entity)
-											<li>
-												<a href="{{ URL::route('auth.identityswitch', ['srcparams' => TuProyecto::encryptSrcParams([$entity->codigo_usuario])]) }}" title="{{ Lang::get('app.profile') }}">
-													<ul class="inline-list-grid valign-center">
-														<li>{{$entity->nombre_usuario}}</li>
-														<li class="has-image text-right"><i class="mdi mdi-account mdi-24 vcenter"></i></li>
-													</ul>
-												</a>
-											</li>
-										@endforeach
 									@endif
 									<li>
 										<a href="{{ URL::route('usuario.index') }}" title="{{ Lang::get('user.search') }}">
@@ -79,14 +69,17 @@
 											</ul>
 										</a>
 									</li>
-									{{-- <li class=""><hr class="no-margin"></li>
-									<li><em class="title-category-opts text-sm gray-light-text thin-text">Acciones</em></li>
+									{{-- Other roles --}}
+									<li class=""><hr class="no-margin"></li>
 									<li>
-										<a href="#" class="create-project" data-reveal-id="modal-create-project">{{Lang::get('project.new.project')}}</a>
+										<a href="{{ route('evaluacion.index') }}" title="{{ transtp('menu.evaluations') }}">
+											<ul class="inline-list-grid valign-center">
+												<li>{{ transtp('menu.evaluations') }}</li>
+												<li class="has-image text-right"><i class="mdi mdi-clipboard-text mdi-24 vcenter"></i></li>
+											</ul>
+										</a>
 									</li>
-									<li>
-										<a href="#" class="" data-reveal-id="modal-create-group">{{Lang::get('project.new.group')}}</a>
-									</li> --}}
+
 									<li class=""><hr class="no-margin"></li>
 									<li>
 										<a href="{{ URL::route('logout') }}" title="{{ Lang::get('app.logout') }}">
@@ -116,12 +109,6 @@
 
 <!-- Mobile offCanvas -->
 <nav id="nav-header-side" class="tab-bar hide-for-medium-up">
-	{{-- Slider Left Menu --}}
-	{{-- <div class="left-small md-hamburger">
-		<a href="#" class="left-off-canvas-toggle md-animated-icon bubbleback md-hamburger__icon menu-icon-custom" >
-			<span class="md-hamburger__layer"></span>
-		</a>
-	</div> --}}
 	{{-- Middle Tittle --}}
 	<div class="left tab-bar-section">
 		<ul class="settings-nav-menu inline-list-grid">
@@ -131,17 +118,6 @@
 				</a>
 			</li>
 			<li class="clearfix">
-				{{-- <div class="item-field-search">
-					{!! Form::open(['route' => 'search.index', 'method' => 'GET', 'id' => 'form-search']) !!}
-						<div class="field-search text-left">
-							<input type="text" name="search" id="small-search-txt" value="" placeholder="Buscar en la red." >
-							<button type="button" class="btn-search text-left" data-focuses="small-search-txt">
-								<i class="mdi mdi-magnify icon-search"></i>
-							</button>
-						</div>
-					{!! Form::close() !!}
-				</div> --}}
-
 				<ul class="notifications-items inline-list-items right">
 					{{-- Notification dropdowns --}}
 					@if (Auth::check())
@@ -168,28 +144,6 @@
 								</ul>
 							</a>
 						</li>
-						{{-- @if (App::environment('local'))
-								@if(Auth::user()->tipo_usuario ==  App\Usuario::typeUser('entity') )
-									<li>
-										<a href="#" title="{{ Lang::get('app.profile') }}" class="switch-user" data-srcparams="{{ TuProyecto::encryptSrcParams([session('_user_first')])}}">
-											<ul class="inline-list-grid valign-center">
-												<li>Volver a mi cuenta</li>
-												<li class="has-image text-right"><i class="mdi mdi-account mdi-24 vcenter"></i></li>
-											</ul>
-										</a>
-									</li>
-								@endif
-								@foreach( App\Usuario::getEntitysUser() as $entity)
-									<li>
-										<a href="#" title="{{ Lang::get('app.profile') }}" class="switch-user" data-srcparams="{{ TuProyecto::encryptSrcParams([$entity->codigo_usuario])}}">
-											<ul class="inline-list-grid valign-center">
-												<li>{{$entity->nombre_usuario}}</li>
-												<li class="has-image text-right"><i class="mdi mdi-account mdi-24 vcenter"></i></li>
-											</ul>
-										</a>
-									</li>
-								@endforeach
-						@endif --}}
 						<li>
 							<a href="{{ URL::route('usuario.index') }}" title="{{ Lang::get('user.search') }}">
 								<ul class="inline-list-grid valign-center">
@@ -198,14 +152,15 @@
 								</ul>
 							</a>
 						</li>
-						{{-- <li class="divider"><hr class="no-margin"></li>
-						<li><em class="title-category-opts text-sm gray-light-text thin-text">Acciones</em></li>
+						<li class="divider"><hr class="no-margin"></li>
 						<li>
-							<a href="#" class="create-project" data-reveal-id="modal-create-project">{{Lang::get('project.new.project')}}</a>
+							<a href="{{ route('evaluacion.index') }}" title="{{ transtp('menu.evaluations') }}">
+								<ul class="inline-list-grid valign-center">
+									<li>{{ transtp('menu.evaluations') }}</li>
+									<li class="has-image text-right"><i class="mdi mdi-clipboard-text mdi-24 vcenter"></i></li>
+								</ul>
+							</a>
 						</li>
-						<li>
-							<a href="#" class="" data-reveal-id="modal-create-group">{{Lang::get('project.new.group')}}</a>
-						</li> --}}
 						<li class="divider"><hr class="no-margin"></li>
 						<li>
 							<a href="{{ URL::route('logout') }}" title="{{ Lang::get('app.logout') }}">
@@ -216,6 +171,12 @@
 							</a>
 						</li>
 					</ul>
+				</li>
+			</ul>
+		@elseif( !in_array(Request::segment(1), ['login', 'register']) )
+			<ul class="settings-nav-menu inline-list-grid">
+				<li>
+					<a href="#" class="show-strip-signup"><i class="mdi mdi-account-key mdi-30 gray-base"></i></a>
 				</li>
 			</ul>
 		@endif

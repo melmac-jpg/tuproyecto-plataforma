@@ -13,6 +13,8 @@ app || (app = {});
 
 		el: '#evaluation-project-content',
 		template: _.template( ($('#evaluation-detail-tpl').html() || '') ),
+		templateTotalEvaluation: _.template( ($('#total-evaluation-tpl').html() || '') ),
+		templateAcomulatedAverage: _.template( ($('#acomulated-average-evaluation-tpl').html() || '') ),
 		events: {
 			'submit #form-evaluation-project': 'onStore'
 		},
@@ -56,6 +58,8 @@ app || (app = {});
 
 			// Events Listener
 			this.listenTo( this.model, 'change:id_proyecto', this.render );
+			this.listenTo( this.model, 'change:valor_total_evaluacion', this.renderTotalEvaluation );
+			this.listenTo( this.model, 'change:promedio_acumulado', this.renderAcomulatedAverage );
 			this.listenTo( this.model, 'request', this.loadSpinner );
 			this.listenTo( this.model, 'sync', this.responseServer );
 			this.listenTo( this.itemEvaluationList, 'reset', this.addAll);
@@ -63,6 +67,7 @@ app || (app = {});
 			// Events Listener custome
 			this.on( 'beforeRender', this.beforeRender );
 			this.on( 'afterRender', this.afterRender );
+
 		},
 
 		/*
@@ -83,9 +88,11 @@ app || (app = {});
 				this.model.idAttribute = 'nickname_usuario';
 				this.model.set({'nickname_usuario': this.model.get('nickname_usuario_proyecto')}, {'silent':true});
 
+				this.renderTotalEvaluation();
+
 				$(window).scrollTop(0);
 			}
-			this.itemEvaluationList.reset(this.model.get('preguntas'), { });
+			this.itemEvaluationList.reset(this.model.get('grupos'));
 
 			// summary project for view more
 			window.Misc.showMore({'container': this.$('.description-project-evaluation'), 'maxlen': 350});
@@ -107,6 +114,7 @@ app || (app = {});
 
 			// Render review program answers
 			this.renderReviewAnswers();
+
 		},
 
 		/**
@@ -156,6 +164,7 @@ app || (app = {});
 				}
 			});
 			this.modelReviewSurvey.fetch({data: sendParams});
+			this.wasRenderForm = true;
 		},
 
 		/**
@@ -203,11 +212,7 @@ app || (app = {});
 						if(re.success != undefined) {
 							if( re.success ){
 								window.Misc.showAlertBox( conf );
-								// Redirect to Content Session Mentoring
-				                url = Route.route('evaluacion.index') ;
-				                Backbone.history.navigate(url, { trigger:true })
 							}else{
-								window.Misc.showAlertBox( conf );
 							}
 						}
 					}
@@ -221,23 +226,12 @@ app || (app = {});
 		*/
 		addOne: function (itemEvaluationModel, collection, opts) {
 
-			// Looks through each value in the list, returning an array of all the values that contain all of the key-value
-			options = _.where( this.model.get('options'), {codigo_grup_opc_eval_pregunta: itemEvaluationModel.get('codigo_grup_opc_eval_pregunta')} );
-
-			var renderQuestion = '';
-			switch( itemEvaluationModel.get('tipo_pregunta_encuesta') ) {
-				case window._tp.typeQuestionSurvey['open']: renderQuestion = 'templateOpenQuestion'; break;
-				case window._tp.typeQuestionSurvey['single']: renderQuestion = 'templateSingleQuestion'; break;
-				case window._tp.typeQuestionSurvey['multiple']: renderQuestion = 'templateMultipleQuestion'; break;
-				default: renderQuestion = 'templateOpenQuestion'; break;
-			}
-
 			var view = new app.EvaluationItemView({
 				model: itemEvaluationModel,
 				parameters: {
-					renderTemplate: renderQuestion,
-					'options': options,
-					'evaluation': this.model.get('evaluation')
+					'options': this.model.get('options'),
+					'evaluation': this.model.get('evaluation'),
+					'subgrupos_evaluacion_emprendimiento': this.model.get('subgrupos_evaluacion_emprendimiento')
 				}
 			});
 
@@ -263,10 +257,33 @@ app || (app = {});
 			var data = window.Misc.formToJson( e.target );
 
 			data.codigo_evaluacion_emprendimiento = this.model.get('codigo_evaluacion_emprendimiento');
+			data.codigo_asignacion_jurado = this.model.get('codigo_asignacion_jurado');
 			data.seg_codigo_usuario = this.model.get('seg_codigo_usuario');
-			data.codigo_convocatoria = this.model.get('codigo_convocatoria');
 			data.evaluation = this.model.get('evaluation');
-			this.model.save( data, {patch: true, wait:true} );
+			data.url_fase = this.model.get('url_fase');
+
+			this.model.save( data, {patch: true, wait:true, success: function (model, resp, opts) {
+
+				_this.itemEvaluationList.set( _this.model.get('grupos'), {merge:true, remove:false, add:false} );
+
+			}} );
+		},
+
+		/**
+		* render total evaluation
+		*/
+		renderTotalEvaluation: function (model, value, opts) {
+
+			this.$('#total-evaluation-container').html( this.templateTotalEvaluation(this.model.toJSON()) );
+			this.ready();
+		},
+
+		/**
+		* render acomulated average
+		*/
+		renderAcomulatedAverage: function () {
+			this.$('#content-acomulated-average').html( this.templateAcomulatedAverage(this.model.toJSON()) );
+			this.ready();
 		}
    });
 

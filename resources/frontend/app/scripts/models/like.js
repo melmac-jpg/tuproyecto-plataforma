@@ -1,5 +1,5 @@
 /**
-* Class LikeModel extend of Backbone Model
+* Class LikeModel extends of Backbone Model
 * @author TuProyecto || Desarrollador : @krobing
 * @link http://TuProyecto.com
 */

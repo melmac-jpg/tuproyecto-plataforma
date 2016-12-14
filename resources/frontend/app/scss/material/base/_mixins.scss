@@ -158,3 +158,19 @@ $breakpoint-queries:
 
 }
 
+@mixin gradient-vertical( $startColor: #3C3C3C, $endColor: #999999, $image: false ) {
+	background-color: $startColor;
+
+	@if $image {
+		background-image: url($image);
+	}
+
+	background-image: if($image, unquote("url(#{$image}), "), null) -webkit-linear-gradient(top, $startColor 0%, $endColor 99%);
+  background-image: if($image, unquote("url(#{$image}), "), null)    -moz-linear-gradient(top, $startColor 0%, $endColor 99%);
+  background-image: if($image, unquote("url(#{$image}), "), null)     -ms-linear-gradient(top, $startColor 0%, $endColor 99%);
+  background-image: if($image, unquote("url(#{$image}), "), null)      -o-linear-gradient(top, $startColor 0%, $endColor 99%);
+  background-image: if($image, unquote("url(#{$image}), "), null)         linear-gradient(top bottom, $startColor 0%, $endColor 99%);
+  filter:            progid:DXImageTransform.Microsoft.gradient(startColorStr='#{$startColor}', endColorStr='#{$endColor}', GradientType=0);
+
+}
+

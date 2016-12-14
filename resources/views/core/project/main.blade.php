@@ -5,7 +5,7 @@
 
 	{{-- projects filterS menu  --}}
 	<script type="text/template" id="project-sidemenu-filter-tpl">
-		<div class="wrapper-side-nav radius">
+		<div class="wrapper-side-nav radius-bottom">
 
 			<a href="#" class="toggle-slide-collapse button-collapse hide-for-tablet-up" data-activates="slide-out">
 				<i class="mdi mdi-filter mdi-21 vcenter gray-base"></i>
@@ -54,7 +54,7 @@
 					<div class="small-12 columns">
 						<h2 class="clean-header thin-header hpanel-title white-text">
 							Proyectos
-							<span class="icon-circle small sky-blue icon-30 vcenter icon-hpanel">
+							<span class="icon-circle xsmall sky-blue icon-24 vcenter icon-hpanel">
 								<i class="mdi mdi-clipboard-text"></i>
 							</span>
 						</h2>
@@ -63,10 +63,10 @@
 			</div>
 
 			{{-- submenu navigation project --}}
-			<div id="project-submenu-nav" class="wrapper-submenu-section inst-dgradient-secondary">
+			<div id="project-submenu-nav" class="wrapper-submenu-section inst-endbgcolor-secondary">
 				<div class="row">
 					<div class="small-12 columns">
-						<ul id="project-tabs-navs" class="tabs-sub-nav-alt tabs-route inline-list-items text-left" data-tab data-tab-init="is_hover:false">
+						<ul id="project-tabs-navs" class="tabs-sub-nav-alt tabs-route text-left" data-tab data-tab-init="is_hover:false">
 							<li class="tab-title <%- type == 'principal' ? 'active' : '' %>">
 								<a href="<%- Route.route('proyecto.index') %>" title="Principal" class="linkto-inst-color">Principal</a>
 							</li>
@@ -121,7 +121,7 @@
 										<% if(dataFilter.v !== undefined) { %>
 											<div id="content-project-list" class="content-browse-projects content-data-list">
 												@include('public.noresults')
-												<ul class="mobile-block-grid-1 small-block-grid-<%- dataFilter.v =='grid' ? '2' : 1 %> tablet-block-grid-<%- dataFilter.v =='grid' ? '3' : 1 %> medium-block-grid-<%- dataFilter.v =='grid' ? '3' : 1 %> xxlarge-block-grid-<%- dataFilter.v =='grid' ? '4' : 1 %> browse-list-mask browse-list-projects">
+												<ul class="mobile-block-grid-1 small-block-grid-<%- dataFilter.v =='grid' ? '2' : 1 %> tablet-block-grid-<%- dataFilter.v =='grid' ? '3' : 1 %> medium-block-grid-<%- dataFilter.v =='grid' ? '3' : 1 %> xxlarge-block-grid-<%- dataFilter.v =='grid' ? '4' : 1 %> browse-list-mask browse-list-projects responsive-browse">
 													<!-- Render programs list -->
 												</ul>
 											</div>
@@ -149,9 +149,7 @@
 
 			<div class="content-item-list text-left">
 				<h5 class="title-item-list is-hovered ellipsis">
-					<a href="<%= Route.route('proyecto.proyecto', {'proyecto': nickname_usuario}) %>" title="<%- nombre_usuario %>">
-						<%- nombre_usuario %>
-					</a>
+					<a href="<%= Route.route('proyecto.proyecto', {'proyecto': nickname_usuario}) %>" title="<%- nombre_usuario %>"><%- nombre_usuario %></a>
 				</h5>
 				<p class="description-project-item text-md gray-dark-text clean-bottom ellipsis"><%- biografia_usuario %></p>
 			</div>
@@ -178,20 +176,21 @@
 	<script type="text/template" id="project-roster-list-tpl">
 		<div class="item-wrap-list radius">
 			<div class="row collapse col-equal-height">
-				<div class="tablet-3 columns">
+				<div class="mobile-4 tablet-3 columns">
 					<div class="top-item-list no-border">
 						<a href="<%= Route.route('proyecto.proyecto', {'proyecto': nickname_usuario}) %>" title="<%- nombre_usuario %>" class="item-thumb">
 							<img src="<%- imagen_usuario %>" alt="<%- nombre_usuario %>" onerror="imageDefault(this,'{{ config('tuproyecto.no_image') }}')" />
 						</a>
 					</div>
 				</div>
-				<div class="tablet-9 columns">
+				<div class="mobile-8 tablet-9 columns">
 					<div class="content-item-list content-item-piece">
 						<h6 class="clean-top dark-text bold-header is-hovered">
 							<a href="<%= Route.route('proyecto.proyecto', {'proyecto': nickname_usuario}) %>" title="<%- nombre_usuario %>" class="dark-text is-hovered"><%- nombre_usuario %></a>
 						</h6>
 						<p class="description-project-piece text-md gray-dark-text ellipsis"><%- window.Misc.maxLen(biografia_usuario, 450) %></p>
-						<div class="bottom-item-list bottom-item-piece">
+
+						<div class="bottom-item-list bottom-item-piece hide-for-mobile-only">
 							<ul class="inline-list-grid align-center">
 								<li>
 									<ul class="social-box-icons">
@@ -236,7 +235,7 @@
 					<div class="small-12 columns">
 						<h2 class="clean-header thin-header hpanel-title white-text">
 							Proyectos
-							<span class="icon-circle small sky-blue icon-30 vcenter icon-hpanel">
+							<span class="icon-circle xsmall sky-blue icon-24 vcenter icon-hpanel">
 								<i class="mdi mdi-clipboard-text"></i>
 							</span>
 						</h2>
@@ -502,7 +501,7 @@
 												</div>
 												<div class="content-data-list content-interests-list">
 													@include('public.noresults', ['message' => '<span class="edit-no-result text-dmd">Agrega sectores de interés</span>'])
-													<ul class="list-info-editing list-interests-project list-separator no-bullet text-md">
+													<ul class="list-info-editing list-interests-project list-separator disc text-md">
 														{{-- Render views item of interests --}}
 													</ul>
 												</div>
@@ -527,9 +526,11 @@
 												<div class="field-editing content-form-editing">
 													{{-- Render template edit form--}}
 												</div>
-												<ul class="list-members-project tablet-block-grid-2">
-													{{-- Render views item of members --}}
-												</ul>
+												<div class="content-members-project-info content-data-list">
+													<ul class="list-members-project mobile-block-grid-1 tablet-block-grid-2 browse-list-users">
+														{{-- Render views item of members --}}
+													</ul>
+												</div>
 											</div>
 
 											<div id="project-sponsor-container" class="editable-item">

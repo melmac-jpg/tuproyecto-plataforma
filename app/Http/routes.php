@@ -200,6 +200,11 @@ Route::get('deactivation', ['as' => 'usuario.deactivation', 'uses' => 'UsuarioCo
 Route::resource('like', 'LikeController', ['only' => ['index','store','show','destroy']]);
 
 /*
+| Prefix Fav
+*/
+Route::resource('fav', 'FavController', ['only' => ['index','store','update']]);
+
+/*
 | Prefix Tag
 */
 Route::resource('tag', 'TagController', ['only' => ['index']]);
@@ -239,8 +244,10 @@ Route::group(['prefix' => 'proyecto'], function()
 
 	Route::get('{type}', ['as' => 'proyecto.tipo', 'uses' => 'ProyectoController@index'])->where('type', 'empresas|proyectos|grupos|micontenido');
 	Route::get('{proyecto}', ['as' => 'proyecto.proyecto', 'uses' => 'ProyectoController@showUrl']);
-	Route::get('{proyecto}/{tab?}', ['as' => 'proyecto.proyecto.tab', 'uses' => 'ProyectoController@showUrl'])->where('tab', 'basico|integrantes|productos|convocatorias|discusiones|documentos|encuestas');
 
+	Route::get('{proyecto}/convocatorias', ['as' => 'proyecto.proyecto.tab.convocatorias', 'uses' => 'ProyectoController@showPrograms']);
+
+	Route::get('{proyecto}/{tab?}', ['as' => 'proyecto.proyecto.tab', 'uses' => 'ProyectoController@showUrl'])->where('tab', 'basico|integrantes|productos|convocatorias|discusiones|documentos|encuestas');
 });
 Route::resource('proyecto', 'ProyectoController', ['only' => ['index','store','update', 'destroy']]);
 
@@ -279,9 +286,9 @@ Route::resource('convocatoria', 'ConvocatoriaController', ['only' => ['index']])
 Route::group(['prefix' => 'aprende'], function()
 {
 	Route::get('{type}/{category}/{course}/contenido/{theme}/{class}', array('as' => 'aprende.curso.tema.clase', 'uses' => 'AprendeController@showCourseThemeClass'))->where('type', 'cursos|micontenido');
-	Route::get('{type}/{category}/{course}/contenido', ['as' => 'aprende.contenido', 'uses' => 'AprendeController@showContentCourse'])->where('type', 'cursos|micontenido');
-	Route::get('{type}/{category}/{course}', ['as' => 'aprende.categoria.curso', 'uses' => 'AprendeController@showCategoryCourse'])->where('type', 'cursos|micontenido');
-	Route::get('{type}/{category}', ['as' => 'aprende.categoria', 'uses' => 'AprendeController@filterCategory'])->where('type', 'cursos|micontenido');
+	Route::get('{type}/{category}/{course}/contenido', ['as' => 'aprende.contenido', 'uses' => 'AprendeController@showContentCourse'])->where('type', 'cursos|webinars|conferencias|micontenido');
+	Route::get('{type}/{category}/{course}', ['as' => 'aprende.categoria.curso', 'uses' => 'AprendeController@showCategoryCourse'])->where('type', 'cursos|webinars|conferencias|micontenido');
+	Route::get('{type}/{category}', ['as' => 'aprende.categoria', 'uses' => 'AprendeController@filterCategory'])->where('type', 'cursos|webinars|conferencias|micontenido');
 	Route::get('{type}', ['as' => 'aprende.tipo', 'uses' => 'CursoController@index'])->where('type', 'cursos|webinars|conferencias|micontenido');
 
 	//Prefix Curso
@@ -300,7 +307,7 @@ Route::group(['prefix' => 'aprende'], function()
 		Route::resource('tema', 'TemaCursoController', ['only' => ['index']]);
 		Route::get('{curso}', array('as' => 'aprende.curso.curso', 'uses' => 'CursoController@showUrl'));
 	});
-	Route::resource('curso', 'CursoController', ['only' => ['index','update']]);
+	Route::resource('curso', 'CursoController', ['only' => ['index', 'update']]);
 });
 Route::resource('aprende', 'AprendeController', ['only' => ['index']]);
 

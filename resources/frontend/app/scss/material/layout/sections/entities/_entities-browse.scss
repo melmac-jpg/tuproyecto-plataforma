@@ -4,7 +4,7 @@
 
 	.content-browse-projects {
 
-		.browse-list-projects {
+		ul.browse-list-projects {
 			padding-top: 0;
 
 			.content-item-list {
@@ -42,6 +42,17 @@
 					width: 99%;
 					left: 0px;
 					bottom: 0px;
+				}
+			}
+
+			@media #{$mobile-only} {
+
+				.content-item-list.content-item-piece {
+					padding-bottom: rem-calc(10);
+				}
+
+				.description-project-item {
+					max-height: rem-calc(70);
 				}
 			}
 		}

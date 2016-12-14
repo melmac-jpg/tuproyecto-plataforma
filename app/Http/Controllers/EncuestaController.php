@@ -537,7 +537,7 @@ class EncuestaController extends Controller
 				switch ($codigo_encuesta) {
 					case Innpulsa::$challenge:
 						$response->identificacion_usuario = $user->identificacion_usuario;
-						$response->report = Innpulsa::aldeaReport($answers);
+						$response->report = Innpulsa::aldeaReport($answers, $user);
 					break;
 				}
 

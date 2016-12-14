@@ -145,7 +145,7 @@ app || (app = {});
 
 			/*Course Resources*/
 			this.courseList = new app.CourseList();
-			this.courseListView = new app.CourseListView( {collection: this.courseList, attributes:{type: 'cursos'}} );
+			this.courseListView = new app.CourseBrowseListView( {collection: this.courseList, attributes:{type: 'cursos'}} );
 			this.baseCourseView = new app.BaseCourseView();
 
 			/*Blog Resources*/
@@ -200,7 +200,7 @@ app || (app = {});
 		start: function () {
 			var config = { pushState: true };
 
-			if( document.domain.search(/(192.168.1.13|localhost)/gi) != '-1' )
+			if( document.domain.search(/(192.168.1.21|localhost)/gi) != '-1' )
 				config.root = '/plataforma/public/';
 
 			Backbone.history.start( config );
@@ -652,14 +652,11 @@ app || (app = {});
 
 			type || ( type = 'cursos' );
 
-			// $('#lecture-course').html('');
-
 			var data = { category: category, type: type };
 			var parameters = {
 				dataFilter: data,
 				type: type
 			};
-
 			// Render view
 			this.courseListView.parameters = parameters;
 			this.courseListView.render();
@@ -1306,11 +1303,10 @@ app || (app = {});
 
             this.evaluationProjectDetailView = new app.EvaluationProjectDetailView({ model: this.projectEvaluationModel });
             this.projectEvaluationModel.fetch({
-                data: {program: queries.program}
+                data: {phase: queries.phase}
             });
 		}
 
 	}) );
 
 })(jQuery, this, this.document);
-

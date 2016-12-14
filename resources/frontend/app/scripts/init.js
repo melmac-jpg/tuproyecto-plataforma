@@ -49,15 +49,13 @@ var app = app || {};
 			this.animatedAccordion();
 			this.editingForm();
 			this.initTabs();
-			this.spinnerTrigger();
+			// this.spinnerTrigger();
 			this.initLightBox();
 			this.select2Trigger();
 			this.configEllipsis();
 			this.openSocialWindow();
 			this.configInputMask();
 			this.copyingText();
-
-			window.wysiwygConfig = new window.WysiwygConfig();
 
 			// $(window).stellar();
 
@@ -83,7 +81,7 @@ var app = app || {};
 
 			// Chart global options
 			Chart.defaults.global.defaultFontFamily = '"San Francisco", "Helvetica Neue", Helvetica, Roboto, Arial, sans-serif';
-			Chart.defaults.global.defaultFontSize = 14;
+			Chart.defaults.global.defaultFontSize = 13;
 		},
 
 		/**
@@ -544,6 +542,7 @@ var app = app || {};
 					arrows: true,
 					adaptiveHeight: true,
 					verticalSwiping: false,
+					swipeToSlide: true,
 					prevArrow: '<button type="button" class="slick-prev">Previous</button>',
 					nextArrow: '<button type="button" class="slick-next">Next</button>'
 					// pauseOnDotsHover: true
@@ -1905,6 +1904,15 @@ var app = app || {};
 				}
 			}
     	});
+
+		InitComponent.prototype.spinnerTrigger.call(null);
+    }
+
+    // Stop preloader screen
+    function stopPreloaderScreen () {
+		setTimeout(function(){
+			$('body').addClass('loaded');
+		}, 1000);
     }
 
 	//Init Foundation Plugins
@@ -2026,62 +2034,78 @@ var app = app || {};
 			toggleable: true
 		},
 		dropdown: {
-			opened: function() {
+			opened: function () {
 				// Reposition dropdown using jquery.ui position
 				var $dropdown = $(this),
-					targetEl = Foundation.libs.dropdown.S(this).data('target'),
-					gutterTop = $dropdown.hasClass('drop-top') ? parseFloat($dropdown.css('margin-top')) - $dropdown.outerHeight() : parseFloat($dropdown.css('margin-top')),
-					gutterLeft = $dropdown.hasClass('drop-left') ? parseFloat($dropdown.css('margin-left')) - $dropdown.outerWidth() : parseFloat($dropdown.css('margin-left')),
-					offsetTop = $dropdown.offset().top,
-					offsetLeft = $dropdown.offset().left;
+					targetEl = Foundation.libs.dropdown.S(this).data('target');
 
-				// redefine dropdown arrow
-				if( !$dropdown.hasClass('drop-right') && !$dropdown.hasClass('drop-left') ){
+				var reloadPositions = function ($dropdown, targetEl) {
+					var offsetTop = $dropdown.offset().top,
+						offsetLeft = $dropdown.offset().left;
 
-					// change arrow direction
-					if( Math.round(offsetTop) < Math.round($(targetEl).offset().top) ) {
-						$dropdown.removeClass('drop-left drop-right drop-bottom')
-								 .addClass('drop-top');
+					// redefine dropdown arrow
+					if( !$dropdown.hasClass('drop-right') && !$dropdown.hasClass('drop-left') ){
+
+						// change arrow direction
+						if( Math.round(offsetTop) < Math.round($(targetEl).offset().top) ) {
+							$dropdown.removeClass('drop-left drop-right drop-bottom')
+									 .addClass('drop-top');
+						}else {
+							$dropdown.removeClass('drop-left drop-right drop-top')
+									 .addClass('drop-bottom');
+						}
 					}else {
-						$dropdown.removeClass('drop-left drop-right drop-top')
-								 .addClass('drop-bottom');
+						// change arrow direction
+						if( Math.round(offsetLeft) < Math.round($(targetEl).offset().left) ) {
+							$dropdown.removeClass('drop-top drop-right drop-bottom')
+									 .addClass('drop-left');
+						}else {
+							$dropdown.removeClass('drop-left drop-right drop-top')
+									 .addClass('drop-right');
+						}
 					}
-				}else {
-					// change arrow direction
+
+					// invert arrow
 					if( Math.round(offsetLeft) < Math.round($(targetEl).offset().left) ) {
-						$dropdown.removeClass('drop-top drop-right drop-bottom')
-								 .addClass('drop-left');
+						$dropdown.addClass('arrow-inverted-left');
 					}else {
-						$dropdown.removeClass('drop-left drop-right drop-top')
-								 .addClass('drop-right');
+						$dropdown.removeClass('arrow-inverted-left');
 					}
+					if( Math.round(offsetTop) < Math.round($(targetEl).offset().top) ) {
+						$dropdown.addClass('arrow-inverted-top');
+					}else {
+						$dropdown.removeClass('arrow-inverted-top');
+					}
+
+					// calculate pos at target
+					var gutterTop = $dropdown.hasClass('drop-top') ? parseFloat($dropdown.css('margin-top')) - $dropdown.outerHeight() : parseFloat($dropdown.css('margin-top')),
+						gutterLeft = $dropdown.hasClass('drop-left') ? parseFloat($dropdown.css('margin-left')) - $dropdown.outerWidth() : parseFloat($dropdown.css('margin-left')),
+						posAtHorizontal = $dropdown.hasClass('drop-right') ? 'right' : 'left',
+						posAtVertical = $dropdown.hasClass('drop-bottom') ? 'bottom' : 'top';
+
+					// set position of the dropdown
+					$dropdown.position({
+						of: targetEl || $dropdown.offsetParent(),
+						my: 'left+'+ gutterLeft +' top+'+ gutterTop,
+						at: posAtHorizontal +' '+ posAtVertical,
+						collision: 'flip'
+					});
+
+					if( typeof callback == 'function' )
+						callback.call(null, $dropdown, targetEl);
 				}
 
-				// invert arrow
-				if( Math.round(offsetLeft) < Math.round($(targetEl).offset().left) ) {
-					$dropdown.addClass('arrow-inverted-left');
-				}else {
-					$dropdown.removeClass('arrow-inverted-left');
-				}
-				if( Math.round(offsetTop) < Math.round($(targetEl).offset().top) ) {
-					$dropdown.addClass('arrow-inverted-top');
-				}else {
-					$dropdown.removeClass('arrow-inverted-top');
-				}
+				// redefine dropdown position
+				var cloop = 1;
+				do {
+					reloadPositions( $dropdown, targetEl );
 
-				// calculate pos at target
-				var posAtHorizontal = $dropdown.hasClass('drop-right') ? 'right' : 'left',
-					posAtVertical = $dropdown.hasClass('drop-bottom') ? 'bottom' : 'top';
+				}while( ++cloop <= 2 )
 
-				// set new position of the dropdown
-				$dropdown.position({
-					of: targetEl || $dropdown.offsetParent(),
-					my: 'left+'+ gutterLeft +' top+'+ gutterTop,
-					at: posAtHorizontal +' '+ posAtVertical,
-					collision: 'flip'
-				});
+				// // redefine dropdown position
+				// reloadPositions( $dropdown, targetEl, reloadPositions );
 			},
-			closed: function  () {
+			closed: function () {
 				var $dropdown = $(this);
 
 				$dropdown.css('top', '0px');
@@ -2089,11 +2113,16 @@ var app = app || {};
 		}
 	});
 
+	// Instance wysiwyg plugin
+	window.wysiwygConfig = new window.WysiwygConfig();
+
 	//Init App Components
 	//-----------------------
 	$(function() {
 		window.initComponent = new InitComponent();
 		window.initComponent.initialize();
+
+		stopPreloaderScreen();
 	});
 
 })(jQuery, this, this.document);

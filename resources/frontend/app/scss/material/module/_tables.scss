@@ -40,7 +40,7 @@ table {
 			}
 		}
 		td {
-			color: $purple-blue;
+			// color: $purple-blue;
 
 			&.vtop {
 	    	vertical-align: top;
@@ -52,6 +52,18 @@ table {
 
 			&.vbottom {
 				vertical-align: bottom;
+			}
+		}
+	}
+
+	&.highlight-light {
+		tr {
+			&:hover {
+				background-color: rgba($white, .3);
+			}
+
+			td, th {
+				@include border-radius(0px);
 			}
 		}
 	}
@@ -71,6 +83,8 @@ table {
 			background: transparent;
 
 			th, td {
+				@include border-radius(0px);
+
 				> i {
 					font: {
 						size: rem-calc(16);
