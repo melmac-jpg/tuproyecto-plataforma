@@ -44,8 +44,6 @@ app || (app = {});
 		*/
 		render: function () {
 
-			console.log( this.model, this.model.get('favorito_auth') );
-
 			// overwrite id attribute of model
            	if( _.isUndefined(this.model.id) && this.parameters.codFavorite) {
 
