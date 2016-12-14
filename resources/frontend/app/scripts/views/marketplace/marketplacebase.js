@@ -95,6 +95,10 @@ app || (app = {});
             if( _.has($.fn, 'foundation') ){
                 $(document).foundation('tab', 'reflow');
             }
+
+            // reload plugins
+            if( typeof window.initComponent.configScrollbar == 'function' && _.has($.fn, 'perfectScrollbar') )
+            	window.initComponent.configScrollbar();
         },
 
         /**
