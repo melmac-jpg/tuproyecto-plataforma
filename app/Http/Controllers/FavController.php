@@ -9,7 +9,9 @@ use App\Http\Controllers\Controller;
 
 use TuProyecto;
 
-use DB;
+use DB, Auth;
+
+use App\WishlistProducto, App\Estado;
 
 class FavController extends Controller
 {
@@ -18,7 +20,7 @@ class FavController extends Controller
      */
     public function __construct()
     {
-        $this->middleware('auth', ['except' => ['index', 'update']]);
+        $this->middleware('auth', ['except' => ['index', 'store', 'update']]);
     }
 
     /**
@@ -49,7 +51,35 @@ class FavController extends Controller
      */
     public function store(Request $request)
     {
-    	//
+    	if ($request->ajax()) {
+			DB::beginTransaction();
+        	try {
+				// Decrypt src-params
+				list($codigo_recurso_modulo, $id_recurso) = TuProyecto::decryptSrcParams($request->srcparams);
+				if(!$codigo_recurso_modulo || !is_numeric($codigo_recurso_modulo)) {
+					throw new \Exception(trans('app.exception.srcparams',['field' => 'codigo_recurso_modulo']));
+				}
+				if(!$id_recurso || !is_numeric($id_recurso)) {
+					throw new \Exception(trans('app.exception.srcparams', ['field' => 'id_recurso']));
+				}
+
+	   			$fav = new WishlistProducto;
+	   			$fav->codigo_producto = $codigo_recurso_modulo;
+	   			$fav->codigo_usuario = Auth::user()->codigo_usuario;
+				$fav->codigo_estado = $request->favorito_auth ? Estado::getState('active') : Estado::getState('removed');
+				$fav->fecha_wishlist_producto = date('Y-m-d');
+				$fav->save();
+
+				// Commit Transaction
+				DB::commit();
+	        	return response()->json(['success' => true, 'favorito_auth' => true]);
+			}catch(\Exception $e){
+			    DB::rollback();
+				// Log::error($e->getMessage());
+            	return response()->json(['success' => false, 'errors' => $e->getMessage()]);
+			}
+		}
+   		abort(404);
     }
 
     /**
@@ -95,68 +125,29 @@ class FavController extends Controller
 					throw new \Exception(trans('app.exception.srcparams', ['field' => 'id_recurso']));
 				}
 
-				// dd($codigo_recurso_modulo, $id_recurso);
+				$query = WishlistProducto::query();
+				$query->where('codigo_producto', $codigo_recurso_modulo);
+				$query->where('codigo_usuario', Auth::user()->codigo_usuario);
+		   		$fav = $query->first();
+
+		   		if(!$fav instanceof WishlistProducto) {
+		   			$fav = new WishlistProducto;
+		   			$fav->codigo_producto = $codigo_recurso_modulo;
+		   			$fav->codigo_usuario = Auth::user()->codigo_usuario;
+		   		}
+
+				$fav->codigo_estado = $request->favorito_auth ? Estado::getState('active') : Estado::getState('removed');
+				$fav->fecha_wishlist_producto = date('Y-m-d');
+				$fav->save();
 
 				// Commit Transaction
 				DB::commit();
-	        	return response()->json(['success' => true, 'favorito_auth' => true]);
+	        	return response()->json(['success' => true, 'favorito_auth' => $fav->codigo_estado == Estado::getState('active') ? true : false]);
 			}catch(\Exception $e){
 			    DB::rollback();
 				// Log::error($e->getMessage());
             	return response()->json(['success' => false, 'errors' => $e->getMessage()]);
 			}
-
-			// $data = Input::all();
-			// DB::beginTransaction();
-   //      	try {
-			// 	// Decrypt src-params
-			// 	list($codigo_recurso_modulo, $id_recurso) = TuProyecto::decryptSrcParams(Input::get('srcparams'));
-			// 	if(!$codigo_recurso_modulo || !is_numeric($codigo_recurso_modulo)) {
-			// 		throw new \Exception(Lang::get('app.exception.srcparams',['field' => 'codigo_recurso_modulo']));
-			// 	}
-			// 	if(!$id_recurso || !is_numeric($id_recurso)) {
-			// 		throw new \Exception(Lang::get('app.exception.srcparams', ['field' => 'id_recurso']));
-			// 	}
-
-			// 	$query = Like::query();
-			// 	$query->where('like.codigo_recurso_modulo', $codigo_recurso_modulo);
-			// 	$query->where('like.id_recurso', $id_recurso);
-			// 	$query->where('like.codigo_usuario', Auth::user()->codigo_usuario);
-			// 	$query->where('like.codigo_estado', Estado::getState('active'));
-		 //   		$like = $query->first();
-
-		 //   		if(!$like instanceof Like) {
-		 // 			// Like
-			// 		$like = new Like;
-			// 		$like->codigo_recurso_modulo = $codigo_recurso_modulo;
-			// 		$like->id_recurso = $id_recurso;
-			// 		$like->codigo_estado = Estado::getState('active');
-		 //   			$like->codigo_usuario = Auth::user()->codigo_usuario;
-		 //   			$like->fecha_like = date('Y-m-d');
-		 //   			$like->hora_like = date('H:i:s');
-		 //   			$like->save();
-
-		 //   			// Gamification (Depending of resource)
-		 //   			$object = Like::getResourceLike($like->id_recurso, $like->codigo_recurso_modulo);
-		 //   			if(!is_null($object) && !is_null($object->gamification_class) && !is_null($object->resource)){
-			//    			PuntoUsuario::gamification($object->gamification_class, Estado::getState('active'), $object->resource->codigo_usuario, $like->codigo_like);
-		 //   			}
-		 //   		}
-	  //  			// Prepare response
-			// 	$response = Like::buildLike($like);
-			// 	$response->success = true;
-
-			// 	// Commit Transaction
-			// 	DB::commit();
-
-			// 	// Get count likes
-			// 	$response->contador_like = Like::contador($like->id_recurso, $like->codigo_recurso_modulo);
-			// 	return Response::json($response);
-			// }catch(\Exception $e){
-			//     DB::rollback();
-			// 	Log::error($e->getMessage());
-			// 	return Response::json(['success' => false, 'errors' => $e->getMessage()]);
-			// }
 		}
    		abort(404);
     }
