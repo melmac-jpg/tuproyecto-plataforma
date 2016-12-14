@@ -126,8 +126,7 @@ class Producto extends BaseModel {
         if(Auth::check()) {
 			$query->leftjoin('core.wishlist_producto', function($join) {
 				$join->on('wishlist_producto.codigo_producto', '=', 'producto.codigo_producto')
-					->where('wishlist_producto.codigo_usuario', '=', Auth::user()->codigo_usuario)
-					->where('wishlist_producto.codigo_estado', '=', Estado::getState('active'));
+					->where('wishlist_producto.codigo_usuario', '=', Auth::user()->codigo_usuario);
 	        });
 		}
 
@@ -257,8 +256,7 @@ class Producto extends BaseModel {
 		if(Auth::check()) {
 			$query->leftjoin('core.wishlist_producto', function($join) {
 				$join->on('wishlist_producto.codigo_producto', '=', 'producto.codigo_producto')
-					->where('wishlist_producto.codigo_usuario', '=', Auth::user()->codigo_usuario)
-					->where('wishlist_producto.codigo_estado', '=', Estado::getState('active'));
+					->where('wishlist_producto.codigo_usuario', '=', Auth::user()->codigo_usuario);
 	        });
 		}
 

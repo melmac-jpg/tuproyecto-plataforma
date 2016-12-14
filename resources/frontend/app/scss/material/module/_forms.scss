@@ -805,7 +805,7 @@ form {
 		}
 	}
 
-	.select-wrapper {
+	.select-wrapper, .select2-container {
 		& + label {
 			top: -1rem;
 		}

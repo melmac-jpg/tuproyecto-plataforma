@@ -27,14 +27,31 @@
 								</div>
 							</div>
 						</li>
-						<li><span class="title-side-nav text-sm">Filtrar por categoría</span></li>
 						<li>
-							<select name="category" placeholder="Categorías">
-								<option value="" <%- category == '' ? 'selected' : '' %>>Todos</option>
-								@foreach(App\CategoriaProducto::getCategories() as $key => $value)
-									<option value="{{ $key }}" <%- category == '{{ $key }}' ? 'selected' : '' %>>{{ $value }}</option>
-								@endforeach
-							</select>
+							<div class="row">
+								<div class="small-12 columns input-field">
+									<select name="category" placeholder="Categorías">
+										<option value="" <%- category == '' ? 'selected' : '' %>>Todos</option>
+										@foreach(App\CategoriaProducto::getCategories() as $key => $value)
+											<option value="{{ $key }}" <%- category == '{{ $key }}' ? 'selected' : '' %>>{{ $value }}</option>
+										@endforeach
+									</select>
+									<label>Filtrar por categoría:</label>
+								</div>
+							</div>
+						</li>
+						<li>
+							<div class="row">
+								<div class="small-12 columns input-field">
+									<select name="codigo_ciudad" class="browser-default choice-select" required data-placeholder="Seleccione una ubicación">
+										<option value=""></option>
+										@foreach( App\Ciudad::getCities() as $city)
+											<option value="{{ $city->key }}" <%- '' == '{{ $city->key }}' ? 'selected': ''%> >{{ $city->value }}</option>
+										@endforeach
+									</select>
+									<label>Ciudad:</label>
+								</div>
+							</div>
 						</li>
 						<li><span class="title-side-nav text-sm">Filtrar por tipo de producto</span></li>
 						<li>
