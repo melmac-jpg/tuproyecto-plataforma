@@ -15,6 +15,7 @@ app || (app = {});
 		className: 'TPfavoritelink',
 		parameters: {
 			'codFavorite': null,
+			'favoriteState': false,
 			'srcparams': null
 		},
 		events: {
@@ -46,7 +47,7 @@ app || (app = {});
 			// overwrite id attribute of model
            	if( _.isUndefined(this.model.id) && this.parameters.codFavorite) {
 
-        		this.model.set( {codigo_favorito: this.parameters.codFavorite}, {'silent':true} );
+        		this.model.set( {codigo_favorito:this.parameters.codFavorite, favorite_auth:this.parameters.favoriteState}, {'silent':true} );
            	}
 
            	if( this.model.get('favorito_auth') ) {
@@ -66,10 +67,11 @@ app || (app = {});
 
 			e.preventDefault();
 
-			if( !this.$el.hasClass('disabled') ){
+			if( !this.$el.hasClass('disabled') ) {
 				this.model.save({
 	                '_token': $('meta[name="csrf-token"]').attr('content'),
-	                'srcparams': this.parameters['srcparams']
+	                'srcparams': this.parameters['srcparams'],
+	                'favorito_auth': !this.model.get('favorito_auth')
 	            }, {patch: true});
 			}
 		},
@@ -79,25 +81,13 @@ app || (app = {});
 		*/
 		requestFavorite: function (target, xhr, opts) {
 
-			if( !this.model.changed.favorito_auth )
-				return;
-
 			this.$el.addClass('disabled');
-			window.Misc.setSpinner(this.$el);
 		},
 
 		/**
         * response favorite of server
         */
 		responseFavorite: function (target, resp, opts) {
-
-			if( !this.model.changed.favorito_auth )
-				return;
-
-			window.Misc.removeSpinner({
-				'wrap': this.$el,
-				'direct': true
-			});
 
 			this.$el.removeClass('disabled');
 		}
