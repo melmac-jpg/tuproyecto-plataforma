@@ -30,7 +30,6 @@
 						<li><span class="title-side-nav text-sm">Filtrar por categoría</span></li>
 						<li>
 							<select name="category" placeholder="Categorías">
-								<option value="" disabled selected>Categorías</option>
 								<option value="" <%- category == '' ? 'selected' : '' %>>Todos</option>
 								@foreach(App\CategoriaProducto::getCategories() as $key => $value)
 									<option value="{{ $key }}" <%- category == '{{ $key }}' ? 'selected' : '' %>>{{ $value }}</option>

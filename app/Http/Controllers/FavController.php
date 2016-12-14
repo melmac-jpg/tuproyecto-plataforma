@@ -16,44 +16,44 @@ use App\WishlistProducto, App\Estado;
 class FavController extends Controller
 {
 	/**
-     * Instantiate a new LikeController instance.
-     */
-    public function __construct()
-    {
-        $this->middleware('auth', ['except' => ['index', 'store', 'update']]);
-    }
+	 * Instantiate a new LikeController instance.
+	 */
+	public function __construct()
+	{
+		$this->middleware('auth', ['except' => ['index', 'store', 'update']]);
+	}
 
-    /**
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
-    public function index()
-    {
-   		abort(404);
-    }
+	/**
+	 * Display a listing of the resource.
+	 *
+	 * @return \Illuminate\Http\Response
+	 */
+	public function index()
+	{
+		abort(404);
+	}
 
-    /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
-    public function create()
-    {
-        //
-    }
+	/**
+	 * Show the form for creating a new resource.
+	 *
+	 * @return \Illuminate\Http\Response
+	 */
+	public function create()
+	{
+		//
+	}
 
-    /**
-     * Store a newly created resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
-     */
-    public function store(Request $request)
-    {
-    	if ($request->ajax()) {
+	/**
+	 * Store a newly created resource in storage.
+	 *
+	 * @param  \Illuminate\Http\Request  $request
+	 * @return \Illuminate\Http\Response
+	 */
+	public function store(Request $request)
+	{
+		if ($request->ajax()) {
 			DB::beginTransaction();
-        	try {
+			try {
 				// Decrypt src-params
 				list($codigo_recurso_modulo, $id_recurso) = TuProyecto::decryptSrcParams($request->srcparams);
 				if(!$codigo_recurso_modulo || !is_numeric($codigo_recurso_modulo)) {
@@ -63,59 +63,59 @@ class FavController extends Controller
 					throw new \Exception(trans('app.exception.srcparams', ['field' => 'id_recurso']));
 				}
 
-	   			$fav = new WishlistProducto;
-	   			$fav->codigo_producto = $codigo_recurso_modulo;
-	   			$fav->codigo_usuario = Auth::user()->codigo_usuario;
+				$fav = new WishlistProducto;
+				$fav->codigo_producto = $codigo_recurso_modulo;
+				$fav->codigo_usuario = Auth::user()->codigo_usuario;
 				$fav->codigo_estado = $request->favorito_auth ? Estado::getState('active') : Estado::getState('removed');
 				$fav->fecha_wishlist_producto = date('Y-m-d');
 				$fav->save();
 
 				// Commit Transaction
 				DB::commit();
-	        	return response()->json(['success' => true, 'favorito_auth' => true]);
+				return response()->json(['success' => true, 'codigo_favorito' => $fav->codigo_wishlist_producto, 'favorito_auth' => true]);
 			}catch(\Exception $e){
-			    DB::rollback();
+				DB::rollback();
 				// Log::error($e->getMessage());
-            	return response()->json(['success' => false, 'errors' => $e->getMessage()]);
+				return response()->json(['success' => false, 'errors' => $e->getMessage()]);
 			}
 		}
-   		abort(404);
-    }
+		abort(404);
+	}
 
-    /**
-     * Display the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function show($id)
-    {
-        //
-    }
+	/**
+	 * Display the specified resource.
+	 *
+	 * @param  int  $id
+	 * @return \Illuminate\Http\Response
+	 */
+	public function show($id)
+	{
+		//
+	}
 
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function edit($id)
-    {
-        //
-    }
+	/**
+	 * Show the form for editing the specified resource.
+	 *
+	 * @param  int  $id
+	 * @return \Illuminate\Http\Response
+	 */
+	public function edit($id)
+	{
+		//
+	}
 
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function update(Request $request, $id)
-    {
-        if ($request->ajax()) {
+	/**
+	 * Update the specified resource in storage.
+	 *
+	 * @param  \Illuminate\Http\Request  $request
+	 * @param  int  $id
+	 * @return \Illuminate\Http\Response
+	 */
+	public function update(Request $request, $id)
+	{
+		if ($request->ajax()) {
 			DB::beginTransaction();
-        	try {
+			try {
 				// Decrypt src-params
 				list($codigo_recurso_modulo, $id_recurso) = TuProyecto::decryptSrcParams($request->srcparams);
 				if(!$codigo_recurso_modulo || !is_numeric($codigo_recurso_modulo)) {
@@ -128,13 +128,13 @@ class FavController extends Controller
 				$query = WishlistProducto::query();
 				$query->where('codigo_producto', $codigo_recurso_modulo);
 				$query->where('codigo_usuario', Auth::user()->codigo_usuario);
-		   		$fav = $query->first();
+				$fav = $query->first();
 
-		   		if(!$fav instanceof WishlistProducto) {
-		   			$fav = new WishlistProducto;
-		   			$fav->codigo_producto = $codigo_recurso_modulo;
-		   			$fav->codigo_usuario = Auth::user()->codigo_usuario;
-		   		}
+				if(!$fav instanceof WishlistProducto) {
+					$fav = new WishlistProducto;
+					$fav->codigo_producto = $codigo_recurso_modulo;
+					$fav->codigo_usuario = Auth::user()->codigo_usuario;
+				}
 
 				$fav->codigo_estado = $request->favorito_auth ? Estado::getState('active') : Estado::getState('removed');
 				$fav->fecha_wishlist_producto = date('Y-m-d');
@@ -142,24 +142,24 @@ class FavController extends Controller
 
 				// Commit Transaction
 				DB::commit();
-	        	return response()->json(['success' => true, 'favorito_auth' => $fav->codigo_estado == Estado::getState('active') ? true : false]);
+				return response()->json(['success' => true, 'favorito_auth' => $fav->codigo_estado == Estado::getState('active') ? true : false]);
 			}catch(\Exception $e){
-			    DB::rollback();
+				DB::rollback();
 				// Log::error($e->getMessage());
-            	return response()->json(['success' => false, 'errors' => $e->getMessage()]);
+				return response()->json(['success' => false, 'errors' => $e->getMessage()]);
 			}
 		}
-   		abort(404);
-    }
+		abort(404);
+	}
 
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function destroy($id)
-    {
-        //
-    }
+	/**
+	 * Remove the specified resource from storage.
+	 *
+	 * @param  int  $id
+	 * @return \Illuminate\Http\Response
+	 */
+	public function destroy($id)
+	{
+		//
+	}
 }

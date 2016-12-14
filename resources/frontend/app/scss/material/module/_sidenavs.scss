@@ -316,12 +316,9 @@
 		}
 	}
 
-	.input-field {
-		margin: 0;
-
-		select, #{elements-of-type(text-input)} {
-			margin: 0;
-		}
+	// input fields
+	select, #{elements-of-type(text-input)} {
+		margin: 0 !important;
 	}
 }
 
