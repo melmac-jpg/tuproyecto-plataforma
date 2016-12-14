@@ -9,7 +9,9 @@ use App\Http\Controllers\Controller;
 
 use TuProyecto;
 
-use DB;
+use DB, Auth;
+
+use App\WishlistProducto;
 
 class FavController extends Controller
 {
@@ -95,11 +97,23 @@ class FavController extends Controller
 					throw new \Exception(trans('app.exception.srcparams', ['field' => 'id_recurso']));
 				}
 
-				// dd($codigo_recurso_modulo, $id_recurso);
+				$query = WishlistProducto::query();
+				$query->where('codigo_producto', $codigo_recurso_modulo);
+				$query->where('codigo_usuario', Auth::user()->codigo_usuario);
+		   		$fav = $query->first();
+
+		   		if(!$fav instanceof WishlistProducto) {
+		   			$fav = new WishlistProducto;
+		   			$fav->codigo_producto = $codigo_recurso_modulo;
+		   			$fav->codigo_usuario = Auth::user()->codigo_usuario;
+		   		}
+
+				$fav->codigo_estado = $request->favorito_auth ? Estado::getState('active') : Estado::getState('removed');
+				$fav->save();
 
 				// Commit Transaction
 				DB::commit();
-	        	return response()->json(['success' => true, 'favorito_auth' => true]);
+	        	return response()->json(['success' => true, 'favorito_auth' => $fav->codigo_estado ? true : false]);
 			}catch(\Exception $e){
 			    DB::rollback();
 				// Log::error($e->getMessage());
