@@ -13,7 +13,7 @@ class WishlistProducto extends Model
 	 */
     protected $table = 'core.wishlist_producto';
 
-	public $incrementing = false;
+    protected $primaryKey = 'codigo_wishlist_producto';
 
 	public $timestamps = false;
 }

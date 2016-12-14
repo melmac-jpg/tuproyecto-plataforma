@@ -3,29 +3,19 @@
 @section('content')
 	<section id="marketplace-wrapper">
 
-		<div class="fx-main-content">
-			<div class="fx-col-left is-hide">
-				<div id="side-menu-filter" class="filter-slide-sidenav-left">
-					{{-- Render side menu filter --}}
-				</div>
+		<div class="row">
+			<div class="mobile-10 columns">
+				<div class="navegation-bc"></div>
 			</div>
-			<div class="fx-col-content">
-				<div class="row">
-					<div class="mobile-10 columns">
-						<div class="navegation-bc"></div>
-					</div>
-					<div class="mobile-2 columns">
-						@include('public/social')
-					</div>
-				</div>
-
-				<section id="marketplace-content" class="marketplace-content">
-					{{-- MarketPlace dinamic content --}}
-					@yield('marketplace.content')
-				</section>
+			<div class="mobile-2 columns">
+				@include('public/social')
 			</div>
-
 		</div>
+
+		<section id="marketplace-content" class="marketplace-content">
+			{{-- MarketPlace dinamic content --}}
+			@yield('marketplace.content')
+		</section>
 
 	</section>
 

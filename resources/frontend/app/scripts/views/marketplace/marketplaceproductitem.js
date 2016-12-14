@@ -51,7 +51,7 @@ app || (app = {});
 				el: this.$('.post-favorite-icon.TPfavoritelink'),
 				model: this.favoriteModel,
 				parameters: {
-					codFavorite: this.model.get('codigo_producto'),
+					codFavorite: this.model.get('codigo_favorito'),
 					favoriteState: this.model.get('favorito_auth'),
 					srcparams: this.model.get('srcparams')
 				}
