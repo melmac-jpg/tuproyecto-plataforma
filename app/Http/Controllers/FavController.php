@@ -9,7 +9,7 @@ use App\Http\Controllers\Controller;
 
 use TuProyecto;
 
-use DB, Auth;
+use DB, Auth, Log;
 
 use App\WishlistProducto, App\Estado;
 
