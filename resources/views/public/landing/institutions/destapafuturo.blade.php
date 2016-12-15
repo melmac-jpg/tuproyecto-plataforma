@@ -123,18 +123,6 @@
 		<div class="small-12 columns">
 			<ul class="list-program-stages tabs slick-tabs" data-tab >
 				<li class="tab-title tab-item-stage" style="width: {{ 100 / 8 }}%">
-					<a href="#panel2-2" aria-controls="panel2-2">
-						<div class="item-stage-box text-center">
-							<label class="stage-number label single gray-base-text text-lg bold-text">Fase 2</label>
-							<span class="stage-title thin-text text-md">Evaluación</span>
-							<span class="icon-circle xsmall icon-42 gray-light">
-								<i class="mdi landing-color-secondary mdi-file-chart"></i>
-							</span>
-						</div>
-						<span class="vline-timeline"></span>
-					</a>
-				</li>
-				<li class="tab-title tab-item-stage" style="width: {{ 100 / 8 }}%">
 					<a href="#panel2-3" aria-controls="panel2-3">
 						<div class="item-stage-box text-center">
 							<label class="stage-number label single gray-base-text text-lg bold-text">Fase 3</label>
@@ -218,6 +206,18 @@
 						<span class="vline-timeline"></span>
 					</a>
 				</li>
+				<li class="tab-title tab-item-stage" style="width: {{ 100 / 8 }}%">
+					<a href="#panel2-2" aria-controls="panel2-2">
+						<div class="item-stage-box text-center">
+							<label class="stage-number label single gray-base-text text-lg bold-text">Fase 2</label>
+							<span class="stage-title thin-text text-md">Evaluación</span>
+							<span class="icon-circle xsmall icon-42 gray-light">
+								<i class="mdi landing-color-secondary mdi-file-chart"></i>
+							</span>
+						</div>
+						<span class="vline-timeline"></span>
+					</a>
+				</li>
 			</ul>
 		</div>
 	</div>
@@ -227,16 +227,11 @@
 	<div class="row">
 		<div class="small-12 columns">
 			<div class="stage-program-content tabs-content slick-content">
-				<section class="content" id="panel2-2">
-					<div class="panel-content radius text-center stage-description-box">
-						<h2 class="title-small landing-color-secondary"><b>Evaluación</b></h2><span class="current-stage">(fase actual)</span>
-						<p class="text-paragraph-medium stage-description-text">Evaluación y selección online de los mejores emprendimientos por jurados con experiencia en evaluación de proyectos y en el ecosistema de emprendimiento para que pasen a la fase de capacitaciones.</p>
-					</div>
-				</section>
 				<section class="content" id="panel2-3">
 					<div class="panel-content radius text-center stage-description-box">
-						<h2 class="title-small landing-color-secondary"><b>Capacitación</b></h2>
+						<h2 class="title-small landing-color-secondary"><b>Capacitación</b></h2><span class="current-stage">(fase actual)</span>
 						<p class="text-paragraph-medium stage-description-text">Capacitaciones presenciales y virtuales en diversos temas como: legal, financiero, mercadeo y modelo de negocio entre otros.</p>
+						<p class="text-center gray-dark-text">Fecha de inicio el 16 de enero y finalización el 01 de febrero de 2017.</p>
 					</div>
 				</section>
 				<section class="content" id="panel2-4">
@@ -273,6 +268,12 @@
 					<div class="panel-content radius text-center stage-description-box">
 						<h2 class="title-small landing-color-secondary"><b>Convocatoria </b></h2>
 						<p class="text-paragraph-medium stage-description-text">Difusión en medios del programa y apertura de las inscripciones.</p>
+					</div>
+				</section>
+				<section class="content" id="panel2-2">
+					<div class="panel-content radius text-center stage-description-box">
+						<h2 class="title-small landing-color-secondary"><b>Evaluación</b></h2>
+						<p class="text-paragraph-medium stage-description-text">Evaluación y selección online de los mejores emprendimientos por jurados con experiencia en evaluación de proyectos y en el ecosistema de emprendimiento para que pasen a la fase de capacitaciones.</p>
 					</div>
 				</section>
 			</div>

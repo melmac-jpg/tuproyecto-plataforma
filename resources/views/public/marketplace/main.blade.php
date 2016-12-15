@@ -53,6 +53,25 @@
 								</div>
 							</div>
 						</li>
+						<li>
+							<div class="row">
+								<div class="small-12 columns range-field">
+									<label>Rango: <span class="dark-text">precio</span></label>
+									<div class="range-price"></div>
+								</div>
+							</div>
+							<ul class="inline-list-grid align-center">
+								<li>
+									<input type="text" name="" value="" placeholder="" class="currency-mask-cop">
+								</li>
+								<li>
+									<input type="text" name="" value="" placeholder="" class="currency-mask-cop">
+								</li>
+								<li class="has-image">
+									<button class="button xtiny sky-blue radius btn-clean-margin right"><i class="mdi mdi-chevron-right mdi-24"></i></button>
+								</li>
+							</ul>
+						</li>
 						<li><span class="title-side-nav text-sm">Filtrar por tipo de producto</span></li>
 						<li>
 							<input type="radio" name="class_product" id="class_product_all" value="" class="check-filter with-gap" <%- category == '' ? 'checked' : '' %> >
