@@ -40,7 +40,8 @@
     "swfobject": "*",
     "underscore": "~1.8.3",
     "wysiwyg.js": "wysiwygjs/wysiwyg.js",
-    "foundation": "5.5.3"
+    "foundation": "5.5.3",
+    "nouislider": "^9.1.0"
   },
   "devDependencies": {}
 }
