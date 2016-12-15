@@ -7,7 +7,7 @@
 //Global App Backbone
 app || (app = {});
 
-(function ($, window, document, undefined) { 
+(function ($, window, document, undefined) {
 
     app.CourseThemeAttachedView = Backbone.View.extend({
         tagName: 'li',
@@ -19,7 +19,7 @@ app || (app = {});
         initialize: function () {
             //Init Attributes
             this.stateAttachedTheme = this.$('.state-attached-theme');
-            
+
             // Events Listener
             this.listenTo( this.model, 'sync', this.responseServer );
         },
@@ -37,11 +37,11 @@ app || (app = {});
 
                 // whenever change the review state
                 if( this.model.changed['state_review'] ){
-                    this.stateAttachedTheme.removeClass('secondary')
+                    this.stateAttachedTheme.removeClass('gray-light')
                                            .addClass('success');
                 }else{
                     this.stateAttachedTheme.removeClass('success')
-                                           .addClass('secondary');
+                                           .addClass('gray-light');
                 }
             }
         }

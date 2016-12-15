@@ -15,10 +15,10 @@ module.exports = function(grunt) {
 			options: {
 				banner: '/*! <%= pkg.name %> - v<%= pkg.version %> - <%= grunt.template.today("yyyy-mm-dd") %> */\n',
 				compress: {
-					drop_console: true
+					drop_console: false
 				},
-				beautify: false,
-				mangle: true
+				beautify: true,
+				mangle: false
 				// mangle: {
 				// 	except: ['moment']
 				// }
@@ -111,6 +111,7 @@ module.exports = function(grunt) {
 						 	'./app/libs/Materialize/js/slider.js',
 						 	'./app/libs/Materialize/js/collapsible.js',
 						 	'./app/libs/Materialize/js/sideNav.js',
+						 	'./app/libs/Materialize/extras/noUiSlider/nouislider.js',
 						 	'./app/libs/foundation/js/foundation.js',
 						 	'./app/libs/underscore/underscore.js',
 						 	'./app/libs/backbone/backbone.js',
@@ -233,6 +234,7 @@ module.exports = function(grunt) {
 							'./app/scripts/models/projectevaluation.js',
 							'./app/scripts/models/itemevaluation.js',
 							'./app/scripts/models/evaluationitementrepreneur.js',
+							'./app/scripts/models/favorite.js',
 							'./app/scripts/collections/forums.js',
 							'./app/scripts/collections/forumcategories.js',
 							'./app/scripts/collections/forumcomments.js',
@@ -564,6 +566,7 @@ module.exports = function(grunt) {
 							'./app/scripts/views/evaluator/evaluationprojectdetail.js',
 							'./app/scripts/views/evaluator/evaluationitemlist.js',
 							'./app/scripts/views/evaluator/evaluationitem.js',
+							'./app/scripts/views/favorite.js',
 							'./app/scripts/routers/routes.js',
 							'./app/scripts/init.js',
 							'./app/scripts/animated.js'
@@ -599,24 +602,24 @@ module.exports = function(grunt) {
 					],
 				},
 				files: {
-					'../../public/css/app.css': './app/scss/app.scss',
+					// '../../public/css/app.css': './app/scss/app.scss',
 					'../../public/css/application.css': './app/scss/application.scss'
 				}
-			},
-			landing: {
-				options: {
-					loadPath: [
-						'./app/libs/foundation/scss',
-						'./app/libs/Materialize/sass',
-						'./app/libs/fontawesome/scss',
-						'./app/libs/slick.js/slick',
-						'./app/libs/'
-					],
-				},
-				files: {
-					'../../public/css/landing.css': './app/scss/landing.scss'
-				}
 			}
+			// landing: {
+			// 	options: {
+			// 		loadPath: [
+			// 			'./app/libs/foundation/scss',
+			// 			'./app/libs/Materialize/sass',
+			// 			'./app/libs/fontawesome/scss',
+			// 			'./app/libs/slick.js/slick',
+			// 			'./app/libs/'
+			// 		],
+			// 	},
+			// 	files: {
+			// 		'../../public/css/landing.css': './app/scss/landing.scss'
+			// 	}
+			// }
 		},
 
 		//Minify css files
@@ -639,7 +642,9 @@ module.exports = function(grunt) {
 			    		'./app/libs/alertify.js/themes/alertify.default.css',
 			    		'./app/libs/mediaelement/build/mediaelementplayer.css',
 			    		'./app/libs/imagelightbox/src/imagelightbox.css',
-			    		'./app/libs/select2/dist/css/select2.css'
+			    		'./app/libs/select2/dist/css/select2.css',
+			    		'./app/libs/nouislider/distribute/nouislider.css',
+			    		'./app/libs/Materialize/extras/noUiSlider/nouislider.css'
 			    	],
 			    	'../../public/css/vendor-landing.min.css': [
 			    		'./app/libs/jquery-ui/themes/base/all.css',
@@ -830,5 +835,5 @@ module.exports = function(grunt) {
 	grunt.loadNpmTasks('grunt-cache-bust');
 
 	// Default task(s).
-	grunt.registerTask('default', ['cssmin', 'sass', 'uglify', 'copy', 'cacheBust:production', 'watch']);
+	grunt.registerTask('default', ['cssmin', 'sass', 'uglify', 'copy', 'cacheBust:original', 'watch']);
 };

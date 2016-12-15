@@ -56,7 +56,7 @@ app || (app = {});
 
 			this.switchSection( section );
 
-			// fires plugins
+			// reload plugins
 			if( _.has($.fn, 'sticky') && typeof window.initComponent.configSticky == 'function' )
 				window.initComponent.configSticky();
 
@@ -69,9 +69,16 @@ app || (app = {});
             if( typeof window.initComponent.select2Trigger == 'function' && _.has($.fn, 'select2') )
                 window.initComponent.select2Trigger();
 
+            if( typeof window.initComponent.configInputMask == 'function' && _.has($.fn, 'inputmask') )
+                window.initComponent.configInputMask();
+
             if( typeof window.initComponent.initConfigForm == 'function' )
                 window.initComponent.initConfigForm();
 
+            if( typeof window.initComponent.configUiSlider == 'function' && noUiSlider )
+                window.initComponent.configUiSlider();
+
+            // set the position of side navigation button collapse
             $(".button-collapse").sideNav( {edge: 'left'} );
 
 			return this;

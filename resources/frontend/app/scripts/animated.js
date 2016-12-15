@@ -140,7 +140,7 @@
 
 			}else {
 				$('.content-filters-sidemenu').addClass('dropdown-transition-md').removeClass('dd');
-				$('.toggle-slide-drop').addClass('on');
+				// $('.toggle-slide-drop').addClass('on');
 			}
 		},
 

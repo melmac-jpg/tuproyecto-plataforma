@@ -56,6 +56,7 @@ var app = app || {};
 			this.openSocialWindow();
 			this.configInputMask();
 			this.copyingText();
+			this.configUiSlider();
 
 			// $(window).stellar();
 
@@ -1802,6 +1803,46 @@ var app = app || {};
 				} catch(err) {
 					console.log('Oops, unable to copy');
 				}
+			}
+		},
+
+		configUiSlider: function () {
+			var config = {
+				'.range-price': {
+					start: [20000, 500000],
+					connect: true,
+					tooltips: false,
+					step: 100,
+					range: {
+						'min': 0,
+						'max': 1000000
+					},
+					behaviour: 'tap-drag',
+					pips: {
+						mode: 'positions',
+						values: [0,50,100],
+						density: 1,
+						stepped: true,
+						format: wNumb({
+							mark: ',',
+							thousand: '.',
+							decimals: 0,
+							prefix: '$'
+						})
+					}
+				}
+			}
+
+			for (var selector in config){
+				$(selector).each(function(index, el) {
+					var $el = $(el);
+
+					$el.css('margin-bottom', '50px');
+
+					if( !$el.hasClass('noUi-target') ) {
+						noUiSlider.create(el, config[selector]);
+					}
+				});
 			}
 		}
 	};

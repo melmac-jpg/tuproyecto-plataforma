@@ -5,35 +5,73 @@
 	{{-- ------------------ MarketPlace Templates JS -------------------- --}}
 	{{-- marketplace filter menu  --}}
 	<script type="text/template" id="marketplace-sidemenu-filter-tpl">
-		<div class="wrapper-side-nav sticky-side-nav">
-			<a href="#" class="hide-fx-left-btn on">
-				<span class="title-side-nav text-sm">Filtrar productos</span>
-				<i class="side-nav-arrow"></i>
+		<div class="wrapper-side-nav radius-bottom">
+
+			<a href="#" class="toggle-slide-collapse button-collapse hide-for-tablet-up" data-activates="slide-out">
+				<i class="mdi mdi-filter mdi-21 vcenter gray-base"></i>
+				<span class="title-side-nav text-sm">Filtrar</span>
 			</a>
-			<div class="content-filters-sidemenu scroll-general-v">
+			<a href="#" class="toggle-slide-drop show-for-tablet-up">
+				<i class="mdi mdi-filter mdi-21 vcenter gray-base"></i>
+				<span class="title-side-nav text-sm">Filtrar el contenido</span>
+			</a>
+
+			<div id="slide-out" class="content-filters-sidemenu">
 				{!! Form::open(array('url' => null, 'method' => 'POST', 'id' => 'form-filters-marketplace'))  !!}
 					<ul class="side-nav-slide">
-						<li class="divider"></li>
-						@if(Auth::check())
-							<li>
-								<input type="checkbox" name="type" id="type-owner" value="owner" class="check-filter filled-in" <%- type == 'owner' ? 'checked' : '' %> >
-								<label for="type-owner">
-									Mis productos
-									<i class="right mdi mdi-shopping mdi-18"></i>
-								</label>
-							</li>
-						@endif
-						<li><span class="title-side-nav text-sm">Filtrar por categoría</span></li>
 						<li>
-							<input type="radio" name="category" id="category-all" value="" class="check-filter with-gap" <%- category == '' ? 'checked' : '' %> >
-							<label for="category-all">Todos</label>
+							<div class="row">
+								<div class="small-12 columns input-field">
+									<input type="text" name="nombre_producto" id="nombre_producto" value="<%- '' %>">
+									<label for="nombre_producto">Nombre del producto</label>
+								</div>
+							</div>
 						</li>
-						@foreach( App\CategoriaProducto::getCategories() as $key => $value)
-							<li>
-								<input type="radio" name="category" id="category-{{ $key }}" value="{{ $key }}" class="check-filter with-gap" <%- category == '{{ $key }}' ? 'checked' : '' %> >
-								<label for="category-{{ $key }}">{{ $value }}</label>
-							</li>
-						@endforeach
+						<li>
+							<div class="row">
+								<div class="small-12 columns input-field">
+									<select name="category" placeholder="Categorías">
+										<option value="" <%- category == '' ? 'selected' : '' %>>Todos</option>
+										@foreach(App\CategoriaProducto::getCategories() as $key => $value)
+											<option value="{{ $key }}" <%- category == '{{ $key }}' ? 'selected' : '' %>>{{ $value }}</option>
+										@endforeach
+									</select>
+									<label>Filtrar por categoría:</label>
+								</div>
+							</div>
+						</li>
+						<li>
+							<div class="row">
+								<div class="small-12 columns input-field">
+									<select name="codigo_ciudad" class="browser-default choice-select" required data-placeholder="Seleccione una ubicación">
+										<option value=""></option>
+										@foreach( App\Ciudad::getCities() as $city)
+											<option value="{{ $city->key }}" <%- '' == '{{ $city->key }}' ? 'selected': ''%> >{{ $city->value }}</option>
+										@endforeach
+									</select>
+									<label>Ciudad:</label>
+								</div>
+							</div>
+						</li>
+						<li>
+							<div class="row">
+								<div class="small-12 columns range-field">
+									<label>Rango: <span class="dark-text">precio</span></label>
+									<div class="range-price"></div>
+								</div>
+							</div>
+							<ul class="inline-list-grid align-center">
+								<li>
+									<input type="text" name="" value="" placeholder="" class="currency-mask-cop">
+								</li>
+								<li>
+									<input type="text" name="" value="" placeholder="" class="currency-mask-cop">
+								</li>
+								<li class="has-image">
+									<button class="button xtiny sky-blue radius btn-clean-margin right"><i class="mdi mdi-chevron-right mdi-24"></i></button>
+								</li>
+							</ul>
+						</li>
 						<li><span class="title-side-nav text-sm">Filtrar por tipo de producto</span></li>
 						<li>
 							<input type="radio" name="class_product" id="class_product_all" value="" class="check-filter with-gap" <%- category == '' ? 'checked' : '' %> >
@@ -119,51 +157,63 @@
 		<div id="marketplace-content-main">
 			<div class="row">
 				<div class="small-12 columns">
-					<div class="tabs-content section-content-marketplace">
-						<section class="content <%- $.inArray(tab,['createSeller','browse']) != -1 ? 'active' : '' %>" id="catalogo-marketplace">
-							<div id="content-marketplace-list" class="content-browse-list content-data-list h-hollow-top">
-								@include('public.noresults')
-								<ul id='marketplace-product-list' class="mobile-block-grid-1 small-block-grid-2 tablet-block-grid-3 medium-block-grid-4 browse-list-mask browse-list-marketplaces">
-									<!-- Render marketplace list -->
-								</ul>
+					<div class="fx-main-content">
+						<div class="fx-col-left">
+							<div id="wrapper-filter-bar" class="sticky-filter-top">
+								<div id="side-menu-filter" class="filter-side-nav-left">
+									{{-- Render side menu filter --}}
+								</div>
 							</div>
-						</section>
-						@if( Auth::check() )
-							<section class="content <%- $.inArray(tab,['createProduct']) != -1 ? 'active' : '' %>" id="create-product-marketplace">
-									{{-- Render create product form--}}
-							</section>
-							<section class="content h-hollow-top <%- $.inArray(tab,['myBuys']) != -1 ? 'active' : '' %>" id="my-purchases">
-								<div class="wrap-pagination clearfix">
-									{{-- Render Pagination--}}
-								</div>
-								<div class="content-data-list">
-									@include('public.noresults')
-									<ul id='my-purchases-list' class="mobile-block-grid-1 browse-list-info list-my-purchases">
-										<!-- Render mypurchases list -->
-									</ul>
-								</div>
+						</div>
 
-								<div class="wrap-pagination clearfix">
-									{{-- Render Pagination--}}
-								</div>
-							</section>
-							@if( Auth::user()->hasRole(['seller']) )
-								<section class="content <%- $.inArray(tab,['mySales']) != -1 ? 'active' : '' %>" id="my-sales">
-									<div class="wrap-pagination clearfix">
-										{{-- Render Pagination--}}
-									</div>
-									<div class="content-data-list">
+						<div class="fx-col-content">
+							<div class="tabs-content section-content-marketplace">
+								<section class="content <%- $.inArray(tab,['createSeller','browse']) != -1 ? 'active' : '' %>" id="catalogo-marketplace">
+									<div id="content-marketplace-list" class="content-browse-list content-data-list h-hollow-top">
 										@include('public.noresults')
-										<ul id='my-sales-list' class="mobile-block-grid-1 browse-list-info list-my-sales">
-											<!-- Render mysales list -->
+										<ul id='marketplace-product-list' class="mobile-block-grid-1 small-block-grid-2 medium-block-grid-3 xxlarge-block-grid-4 browse-list-mask browse-list-marketplaces">
+											<!-- Render marketplace list -->
 										</ul>
 									</div>
-									<div class="wrap-pagination clearfix">
-										{{-- Render Pagination--}}
-									</div>
 								</section>
-							@endif
-							@endif
+								@if( Auth::check() )
+									<section class="content <%- $.inArray(tab,['createProduct']) != -1 ? 'active' : '' %>" id="create-product-marketplace">
+											{{-- Render create product form--}}
+									</section>
+									<section class="content h-hollow-top <%- $.inArray(tab,['myBuys']) != -1 ? 'active' : '' %>" id="my-purchases">
+										<div class="wrap-pagination clearfix">
+											{{-- Render Pagination--}}
+										</div>
+										<div class="content-data-list">
+											@include('public.noresults')
+											<ul id='my-purchases-list' class="mobile-block-grid-1 browse-list-info list-my-purchases">
+												<!-- Render mypurchases list -->
+											</ul>
+										</div>
+
+										<div class="wrap-pagination clearfix">
+											{{-- Render Pagination--}}
+										</div>
+									</section>
+									@if( Auth::user()->hasRole(['seller']) )
+										<section class="content <%- $.inArray(tab,['mySales']) != -1 ? 'active' : '' %>" id="my-sales">
+											<div class="wrap-pagination clearfix">
+												{{-- Render Pagination--}}
+											</div>
+											<div class="content-data-list">
+												@include('public.noresults')
+												<ul id='my-sales-list' class="mobile-block-grid-1 browse-list-info list-my-sales">
+													<!-- Render mysales list -->
+												</ul>
+											</div>
+											<div class="wrap-pagination clearfix">
+												{{-- Render Pagination--}}
+											</div>
+										</section>
+									@endif
+									@endif
+								</div>
+							</div>
 						</div>
 					</div>
 				</div>
@@ -220,7 +270,7 @@
 				</a>
 			</div>
 			<div class="content-item-mask text-left">
-				<h5 class="title-item-list">
+				<h5 class="title-item-list gray-dark-text bold-text is-hovered">
 					<a href="<%= Route.route('marketplace.show', {'marketplace': url_producto}) %>" title="<%- nombre_producto %>">
 						<%- nombre_producto %>
 					</a>
@@ -236,10 +286,13 @@
 						</li>
 					<% }else{  %>
 						<li class="text-left">
-							<span class="dark-text bold-text"><%- precio_producto > 0 ? window.copCurrency(precio_producto) : ''%></span>
-							<span class="dark-text bold-text"><%- puntos_producto > 0 ? 'Pts'+puntos_producto : ''%></span>
+							<span class="gray-dark-text heavy-text"><%- precio_producto > 0 ? window.copCurrency(precio_producto) : ''%></span>
+							<span class="gray-dark-text heavy-text"><%- puntos_producto > 0 ? puntos_producto+' <em class="gray-light-text text-ms">Pts</em>' : ''%></span>
 						</li>
-						<li class="text-right">
+						<li class="has-image text-right">
+							<a href="#" title="Añadir a favoritos" class="post-favorite-icon TPfavoritelink gray-light-text"><i class="mdi mdi-heart-outline mdi-24 vcenter"></i></a>
+						</li>
+						<li class="text-right has-image">
 							<a href="<%- Route.route('marketplace.show', {'marketplace': url_producto}) %>" class="button tiny white-skyblue btn-lowerc btn-shadow radius btn-clean-margin is-hovered">Adquirir</a>
 						</li>
 					<% } %>
@@ -317,6 +370,11 @@
 									</li>
 								</ul>
 							@endif
+						</div>
+						<div class="text-left">
+							<a href="#" title="Añadir a favoritos" class="button xtiny radius btn-shadow btn-resetc post-favorite-icon TPfavoritelink">
+								<i class="mdi mdi-heart-outline mdi-24"></i>
+							</a>
 						</div>
 					</div>
 				</div>
@@ -691,7 +749,7 @@
 		<script type="text/template" id="marketplace-create-seller-tpl">
 			<div class="row">
 				<div class="small-12 columns">
-					<div id="section-create-seller" class="panel-content">
+					<div id="section-create-seller" class="panel-content radius">
 						@include('public.marketplace.form.createseller')
 					</div>
 				</div>

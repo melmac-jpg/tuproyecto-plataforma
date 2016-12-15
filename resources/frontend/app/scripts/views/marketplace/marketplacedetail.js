@@ -35,6 +35,7 @@ app || (app = {});
 			//Init Attribute
 			this.discussionProductList = new app.DiscussionProductList();
 			this.likeList = new app.LikeList();
+			this.favoriteModel = new app.FavoriteModel();
 			this.gallery = new app.AttachmentList();
 			this.$modalBase = $('#modal-base-tp');
 			this.$modalImageCrop = $('#modal-image-product');
@@ -219,6 +220,17 @@ app || (app = {});
 
 				this.likeLinkView.$countLikes = this.$countLikes;
 			}
+
+			// instance favorite
+			this.favoriteView = new app.FavoriteView({
+				el: this.$('.post-favorite-icon.TPfavoritelink'),
+				model: this.favoriteModel,
+				parameters: {
+					codFavorite: this.model.get('codigo_favorito'),
+					favoriteState: this.model.get('favorito_auth'),
+					srcparams: this.model.get('srcparams')
+				}
+			});
 		},
 
 		/**

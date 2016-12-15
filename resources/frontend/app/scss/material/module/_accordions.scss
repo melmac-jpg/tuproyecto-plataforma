@@ -132,7 +132,7 @@
 		cursor: pointer;
 
 		&:hover {
-			&.secondary {
+			&.secondary, &.gray-light {
 				@extend .success;
 			}
 		}

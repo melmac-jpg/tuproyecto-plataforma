@@ -81,8 +81,8 @@ $sky-blue: $secondary-color !default;
 $purple-blue: #2A3670 !default;
 $deep-blue: #0E1332 !default;
 $gray-base: #909090 !default;
-$gray-light: scale_color($gray-base, $lightness: 40%) !default;
-$gray-dark: scale_color($gray-base, $lightness: -40%) !default;
+$gray-light: scale_color($gray-base, $lightness: 35%) !default;
+$gray-dark: scale_color($gray-base, $lightness: -35%) !default;
 $gray-lighter-alt: scale_color($gray-light, $lightness: 35%) !default;
 $gray-lighter: #FBFBFB !default;
 $gray-light-alt: #F7F7F7 !default;
@@ -122,8 +122,9 @@ $placeholder-text-color: $iron;
 $radio-empty-color: $gray-base;
 $gutter-width: 1.25rem;
 // form
+$input-border-color: $gray-dark;
 $input-success-color: initial;
-$input-height: 3rem;
+$input-height: 2.5rem;
 // dropdown
 $dropdown-hover-bg-color: $gray-light-alt;
 // card
