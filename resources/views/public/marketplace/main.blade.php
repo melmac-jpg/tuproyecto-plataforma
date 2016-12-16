@@ -395,20 +395,20 @@
 									</li>
 								</ul>
 
-								<ul class="social-box-icons">
+								<ul class="social-box-icons inline-list-grid align-center">
 									<li>
 										<a href="#" class="button xtiny radius btn-shadow btn-resetc data-post-share TPlikelink no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta" data-dropdown="drop-liked-product" aria-controls="drop-liked-product" data-options="align:top;is_hover:true;hover_timeout:500">
 											<i class="mdi mdi-thumb-up-outline mdi-24 icon-btn"></i>
 											<span class="data-count-likes text-md"><%- contador_like %></span>
 										</a>
 									</li>
+									<li>
+										<a href="#" title="Añadir a favoritos" class="button xtiny radius btn-shadow btn-resetc post-favorite-icon TPfavoritelink">
+											<i class="mdi mdi-heart-outline mdi-24"></i>
+										</a>
+									</li>
 								</ul>
 							@endif
-						</div>
-						<div class="text-left">
-							<a href="#" title="Añadir a favoritos" class="button xtiny radius btn-shadow btn-resetc post-favorite-icon TPfavoritelink">
-								<i class="mdi mdi-heart-outline mdi-24"></i>
-							</a>
 						</div>
 					</div>
 				</div>
