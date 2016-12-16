@@ -156,9 +156,9 @@
 								<li class="tab-title <%- tab == 'mySales' ? 'active' : '' %>">
 									<a href="<%- Route.route('marketplace.ventas.index')%>" title="Mis Ventas" aria-controls="my-sales">Mis Ventas</a>
 								</li>
-								<li class="tab-title <%- tab == 'myFavorites' ? 'active' : '' %>">
+								{{-- <li class="tab-title <%- tab == 'myFavorites' ? 'active' : '' %>">
 									<a href="<%- Route.route('marketplace.favoritos.index')%>" title="Mis Favoritos" aria-controls="my-favorites">Mis Favoritos</a>
-								</li>
+								</li> --}}
 								@if( Auth::user()->hasRole(['seller']) )
 									<li class="tab-title right <%- tab == 'createProduct' ? 'active' : '' %>">
 										<a href="<%- Route.route('marketplace.create') %>" class="link-option-submenu">
