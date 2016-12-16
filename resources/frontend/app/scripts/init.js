@@ -1699,6 +1699,8 @@ var app = app || {};
 				},
 				'.integer-mask': {
 					alias: 'integer',
+					autoGroup: true,
+					groupSeparator: ".",
 					placeholder: '',
 					min: 0,
 					allowMinus: false,
@@ -1846,7 +1848,7 @@ var app = app || {};
 				},
 
 				'.range-points': {
-					start: [8000000, 700000],
+					start: [8000000, 40000000],
 					connect: true,
 					tooltips: false,
 					step: 1,
@@ -1861,6 +1863,7 @@ var app = app || {};
 						density: 4,
 						stepped: true,
 						format: wNumb({
+							thousand: '.',
 							decimals: 0,
 							postfix: ' P.'
 						})
