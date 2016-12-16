@@ -43,7 +43,7 @@
 						<li>
 							<div class="row">
 								<div class="small-12 columns input-field">
-									<select name="city" class="browser-default choice-select change-choice" data-placeholder="Seleccione una ubicación">
+									<select name="city" class="browser-default choice-select-deselect change-choice" data-placeholder="Seleccione una ubicación">
 										<option value=""></option>
 										@foreach( App\Ciudad::getCities() as $city)
 											<option value="{{ $city->key }}" <%- '' == '{{ $city->key }}' ? 'selected': ''%> >{{ $city->value }}</option>
@@ -56,7 +56,7 @@
 						<li>
 							<div class="row">
 								<div class="small-12 columns range-field">
-									<label>Rango: <span class="dark-text">Precio</span></label>
+									<label>Rango: <span class="dark-text">Precios</span></label>
 									<div class="range-price" data-inputrange="precio_minimo,precio_maximo"></div>
 								</div>
 							</div>
@@ -70,6 +70,31 @@
 								<div class="small-12 columns input-field">
 									<input type="text" name="price_max" id="precio_maximo" class="currency-mask-cop">
 									<label for="precio_maximo">Precio máximo</label>
+								</div>
+							</div>
+							<div class="row">
+								<div class="small-12 columns">
+									<button class="button xtiny sky-blue radius btn-clean-margin right" type="submit"><i class="mdi mdi-chevron-right mdi-24"></i></button>
+								</div>
+							</div>
+						</li>
+						<li>
+							<div class="row">
+								<div class="small-12 columns range-field">
+									<label>Rango: <span class="dark-text">Puntos</span></label>
+									<div class="range-points" data-inputrange="puntos_minimo,puntos_maximo"></div>
+								</div>
+							</div>
+							<div class="row">
+								<div class="small-12 columns input-field">
+									<input type="text" name="points_min" id="puntos_minimo" class="integer-mask">
+									<label for="puntos_minimo">Puntos mínimos</label>
+								</div>
+							</div>
+							<div class="row">
+								<div class="small-12 columns input-field">
+									<input type="text" name="points_max" id="puntos_maximo" class="integer-mask">
+									<label for="puntos_maximo">Puntos máximos</label>
 								</div>
 							</div>
 							<div class="row">
@@ -130,6 +155,9 @@
 								</li>
 								<li class="tab-title <%- tab == 'mySales' ? 'active' : '' %>">
 									<a href="<%- Route.route('marketplace.ventas.index')%>" title="Mis Ventas" aria-controls="my-sales">Mis Ventas</a>
+								</li>
+								<li class="tab-title <%- tab == 'myFavorites' ? 'active' : '' %>">
+									<a href="<%- Route.route('marketplace.favoritos.index')%>" title="Mis Favoritos" aria-controls="my-favorites">Mis Favoritos</a>
 								</li>
 								@if( Auth::user()->hasRole(['seller']) )
 									<li class="tab-title right <%- tab == 'createProduct' ? 'active' : '' %>">

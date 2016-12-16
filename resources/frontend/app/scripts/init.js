@@ -1822,13 +1822,13 @@ var app = app || {};
 		configUiSlider: function () {
 			var config = {
 				'.range-price': {
-					start: [20000, 500000],
+					start: [1000000, 20000000],
 					connect: true,
 					tooltips: false,
 					step: 100,
 					range: {
 						'min': 0,
-						'max': 1000000
+						'max': 50000000
 					},
 					behaviour: 'tap-drag',
 					pips: {
@@ -1843,6 +1843,28 @@ var app = app || {};
 							prefix: '$'
 						})
 					}
+				},
+
+				'.range-points': {
+					start: [8000000, 700000],
+					connect: true,
+					tooltips: false,
+					step: 1,
+					range: {
+						'min': 0,
+						'max': 50000000
+					},
+					behaviour: 'tap-drag',
+					pips: {
+						mode: 'positions',
+						values: [0,50,100],
+						density: 4,
+						stepped: true,
+						format: wNumb({
+							decimals: 0,
+							postfix: ' P.'
+						})
+					}
 				}
 			}
 
@@ -1850,13 +1872,13 @@ var app = app || {};
 				$(selector).each(function(index, elRange) {
 					var $elRange = $(elRange);
 
-					$elRange.css('margin-bottom', '40px');
-
 					if( !$elRange.hasClass('noUi-target') ) {
 						noUiSlider.create(elRange, config[selector]);
 
-						// refrest the values
-						if( selector == '.range-price' ) {
+						// refrest the values for range price
+						if( selector == '.range-price' || selector == '.range-points' ) {
+
+							$elRange.css('margin-bottom', '40px');
 
 							var inputsRange = $elRange.data('inputrange').split(',');
 

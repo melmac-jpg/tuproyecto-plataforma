@@ -9,173 +9,194 @@ app || (app = {});
 
 (function ($, window, document, undefined) {
 
-    app.FilterData = Backbone.View.extend({
+	app.FilterData = Backbone.View.extend({
 
-        className: 'block-filters-choice',
-        events: {
-            //
-        },
-        parameters: {
-            nameForm: '',
-            dataFilter: {},
-            callBackFilter: null
-        },
+		className: 'block-filters-choice',
+		events: {
+			//
+		},
+		parameters: {
+			nameForm: '',
+			dataFilter: {},
+			callBackFilter: null
+		},
+		searching: false,
+		oldXhr: false,
 
-        /**
-        * Constructor Method
-        */
-        initialize: function(opts){
+		/**
+		* Constructor Method
+		*/
+		initialize: function(opts){
 
-            if(opts !== undefined && _.isObject(opts.parameters)){
-                _.extend(this.parameters, opts.parameters);
-            }
+			if(opts !== undefined && _.isObject(opts.parameters))
+				this.parameters = _.extend({}, this.parameters, opts.parameters);
 
-            //Init Attributes
-            this.$formFilter = this.$( this.nameForm );
+			//Init Attributes
+			this.$formFilter = this.$(this.parameters.nameForm);
 
-            // Events Listener
-            // this.listenTo( this.collection, 'add', this.addOne );
-            this.listenTo( this.collection, 'reset', this.render );
-            this.listenTo( this.collection, 'sync', this.responseServer );
-        },
+			// Events Listener
+			// this.listenTo( this.collection, 'add', this.addOne );
+			this.listenTo( this.collection, 'reset', this.render );
+			this.listenTo( this.collection, 'request', this.requestServer );
+			this.listenTo( this.collection, 'sync', this.responseServer );
+		},
 
-        /*
-        * Render View Element
-        */
-        render: function () {
+		/*
+		* Render View Element
+		*/
+		render: function () {
 
-        	var delegateEvents = {
-                'change select.change-choice': 'onChoice',
-                'change .check-filter': 'onChecked',
-                'keyup .keyup-search': 'onSearchName',
-                'click .clean-filters': 'onCleanFilters'
-            };
-            delegateEvents['submit '+ this.parameters.nameForm] = 'onSubmitFilter';
+			var delegateEvents = {
+				'change select.change-choice': 'onChoice',
+				'change .check-filter': 'onChecked',
+				'keydown .keyup-search': 'onSearchName',
+				'click .clean-filters': 'onCleanFilters'
+			};
+			delegateEvents['submit '+ this.parameters.nameForm] = 'onSubmitFilter';
 
-            this.undelegateEvents();
-            this.delegateEvents(delegateEvents);
+			this.undelegateEvents();
+			this.delegateEvents(delegateEvents);
 
-            return this;
-        },
+			return this;
+		},
 
-        // response server
-        responseServer: function (target, resp, opts) {
+		/**
+		* request server
+		*/
+		requestServer: function (target, xhr, opts) {
 
-            this.$formFilter.find(':submit').removeClass('disabled');
-        },
+			if(this.oldXhr) this.oldXhr.abort();
 
-        /**
+			this.oldXhr = xhr;
+		},
+
+		// response server
+		responseServer: function (target, resp, opts) {
+
+			this.$(this.parameters.nameForm).find(':submit').removeClass('disabled');
+		},
+
+		/**
 		* on submit form
-        */
-        onSubmitFilter: function (e) {
-        	e.preventDefault();
+		*/
+		onSubmitFilter: function (e) {
+			e.preventDefault();
 
 			var $formFilter = $(e.target);
 
 			this.filter( $formFilter );
-        },
+		},
 
-        /**
-        * change options on selects
-        */
-        onChoice: function (e) {
+		/**
+		* change options on selects
+		*/
+		onChoice: function (e) {
 
-           var $formFilter = $(e.currentTarget).closest('form');
+		   var $formFilter = $(e.currentTarget).closest('form');
 
-           this.filter( $formFilter );
-        },
+		   this.filter( $formFilter );
+		},
 
-        /**
-        * change checked option filters
-        */
-        onChecked: function (e) {
+		/**
+		* change checked option filters
+		*/
+		onChecked: function (e) {
 
-            var $formFilter = $(e.currentTarget).closest('form'),
-                $check = $(e.target),
-                replaces = {};
+			var $formFilter = $(e.currentTarget).closest('form'),
+				$check = $(e.target),
+				replaces = {};
 
-            replaces[ $check.attr('name') ] = $check.prop('checked');
+			replaces[ $check.attr('name') ] = $check.prop('checked');
 
-            this.filter( $formFilter, replaces);
-        },
+			this.filter( $formFilter, replaces);
+		},
 
-        /**
-        * with each key up filter
-        */
-        onSearchName: function (e) {
+		/**
+		* with each key up filter
+		*/
+		onSearchName: function (e) {
 
-            var $formFilter = $(e.currentTarget).closest('form');
+			var $formFilter = $(e.currentTarget).closest('form');
 
-            this.filter( $formFilter );
-        },
+			this.searchTimeout( $formFilter );
+		},
 
-        /**
-        * clean data filters
-        */
-        onCleanFilters: function (e){
+		/**
+		* clean data filters
+		*/
+		onCleanFilters: function (e){
 
-            e.preventDefault();
-            var $formFilter = $(e.currentTarget).closest('form');
+			e.preventDefault();
+			var $formFilter = $(e.currentTarget).closest('form');
 
-            $formFilter[0].reset();
+			$formFilter[0].reset();
 
-            this.filter( $formFilter, 'reset' );
-        }
-        ,
+			this.filter( $formFilter, 'reset' );
+		},
 
-        /**
-        * filter form data
-        * @param Object|jQuery $formFilter
-        */
-        filter: function ($formFilter, replaces) {
+		/**
+		* filter form data
+		* @param Object|jQuery $formFilter
+		*/
+		filter: function ($formFilter, replaces) {
 
-            replaces || (replaces = {});
+			replaces || (replaces = {});
 
-            var _this = this,
-                data = window.Misc.formToJson( $formFilter );
+			var _this = this,
+				data = window.Misc.formToJson( $formFilter );
 
-            // replace data attributes
-            if( _.isObject(replaces) ) {
-                _.each(replaces, function (value, key) {
-                    if( value == false )
-                        data[ key ] = '';
-                });
-            }else if( replaces.toLowerCase() == 'reset' ) {
-                this.parameters.dataFilter = {};
-            }
+			// replace data attributes
+			if( _.isObject(replaces) ) {
+				_.each(replaces, function (value, key) {
+					if( value == false )
+						data[ key ] = '';
+				});
+			}else if( replaces.toLowerCase() == 'reset' ) {
+				this.parameters.dataFilter = {};
+			}
 
-            // extend dataFilter
-            _.extend(this.parameters.dataFilter, data);
+			// extend dataFilter
+			_.extend(this.parameters.dataFilter, data);
 
-            // delete form token
-            if( ({}).hasOwnProperty.call(this.parameters.dataFilter, '_token') ) {
-                delete this.parameters.dataFilter['_token'];
-            }
+			// delete form token
+			if( ({}).hasOwnProperty.call(this.parameters.dataFilter, '_token') ) {
+				delete this.parameters.dataFilter['_token'];
+			}
 
-            // detele empty params
-            _.each(_this.parameters.dataFilter, function (value, key) {
+			// detele empty params
+			_.each(_this.parameters.dataFilter, function (value, key) {
 
-                if( value == '' || value === null || value === undefined ) {
-                    delete _this.parameters.dataFilter[key];
-                }
-            });
+				if( value == '' || value === null || value === undefined ) {
+					delete _this.parameters.dataFilter[key];
+				}
+			});
 
 
-            $formFilter.find(':submit').addClass('disabled');
+			$formFilter.find(':submit').addClass('disabled');
 
-            if( typeof this.parameters.callBackFilter == 'function' ) {
-                this.parameters.callBackFilter.call(null, this.parameters.dataFilter );
+			if( typeof this.parameters.callBackFilter == 'function' ) {
+				this.parameters.callBackFilter.call(null, this.parameters.dataFilter );
 
-            }else {
+			}else {
 
-                if( Backbone.PageableCollection !== undefined && this.collection instanceof Backbone.PageableCollection ) {
-                    this.collection.getFirstPage( {reset:true, data:this.parameters.dataFilter} );
-                    return;
-                }
+				if( Backbone.PageableCollection !== undefined && this.collection instanceof Backbone.PageableCollection ) {
+					this.collection.getFirstPage( {reset:true, data:this.parameters.dataFilter} );
+					return;
+				}
 
-                this.collection.fetch(this.parameters.dataFilter, {reset:true, wait:true});
-            }
-        }
-    });
+				this.collection.fetch(this.parameters.dataFilter, {reset:true, wait:true});
+			}
+		},
+
+		searchTimeout: function ($formFilter, replaces) {
+
+			clearTimeout( this.searching );
+			this.searching = setTimeout(function () {
+
+	   			this.filter( $formFilter, replaces);
+
+			}.bind(this), 500);
+		}
+	});
 
 })(jQuery, this, this.document);
