@@ -67,7 +67,7 @@ app || (app = {});
 						'nameForm': '#form-filters-marketplace',
 						'callBackFilter': function (newDataFilter) {
 
-							app.AppRouter.navigate( Route.route('marketplace.index', newDataFilter), {trigger: false, replace: false} );
+							app.AppRouter.navigate( Route.route('marketplace.index', newDataFilter), {trigger: false, replace: true} );
 							_this.trigger('getdata', newDataFilter, true);
 						},
 						'dataFilter': _.extend({
