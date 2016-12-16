@@ -6,8 +6,13 @@
 	<head>
 		@include('public.meta')
 
-		{!! HTML::style('css/vendor-landing.min.103ada30208c1234.css') !!}
-		{!! HTML::style('css/landing.536e265d8fbe6d92.css') !!}
+<<<<<<< HEAD
+		{!! HTML::style('css/vendor-landing.min.css') !!}
+		{!! HTML::style('css/landing.css') !!}
+=======
+		{!! HTML::style('css/vendor-landing.min.css') !!}
+		{!! HTML::style('css/landing.css') !!}
+>>>>>>> 4b311fc2239b7a3fe788221a9f21f0dd58829d7f
 		{!! HTML::style('css/institution/'.$institution->slug_institucion.'_landing.css') !!}
 		{{-- Modernizr --}}
 		{!! HTML::script('js/vendor/modernizr.min.js') !!}
@@ -25,12 +30,17 @@
 		{{-- js libraries --}}
 	    <script>window.document.url = "{{ URL::to('/') }}";</script>
 		{{-- Libraries so: jQuery, underscore, backbone --}}
-		{!! HTML::script('js/vendor/vendor-landing.min.9c1992678d0b7929.js') !!}
-		{!! HTML::script('js/landing.min.3cfd6a7c80f7ab01.js') !!}
+<<<<<<< HEAD
+		{!! HTML::script('js/vendor/vendor-landing.min.js') !!}
+		{!! HTML::script('js/landing.min.js') !!}
+=======
+		{!! HTML::script('js/vendor/vendor-landing.min.js') !!}
+		{!! HTML::script('js/landing.min.js') !!}
+>>>>>>> 4b311fc2239b7a3fe788221a9f21f0dd58829d7f
 
 		@if (Auth::check())
 			{{-- Realtime script --}}
-			{!! HTML::script('js/realtime.app.9443b857070c3666.js') !!}
+			{!! HTML::script('js/realtime.app.js') !!}
 		@endif
 		{{-- <script src="//localhost:35729/livereload.js"></script> --}}
 
