@@ -56,7 +56,7 @@ app || (app = {});
             // initialize reference
             this.$postsWrap = this.$('#marketplace-product-list');
             this.$noResults = this.$('.no-results-filter');
-            this.$blockFiltersMenu = $('.wrapper-side-nav');
+            this.$blockFiltersMenu = $('#side-menu-filter');
 
             // set block filter
             this.$blockFiltersMenu.each(function(index, el) {
@@ -67,7 +67,7 @@ app || (app = {});
                         'nameForm': '#form-filters-marketplace',
                         'callBackFilter': function (newDataFilter) {
 
-                            app.AppRouter.navigate( Route.route('marketplace.index', newDataFilter), {trigger: false, replace: true} );
+                            app.AppRouter.navigate( Route.route('marketplace.index', newDataFilter), {trigger: false, replace: false} );
                             _this.trigger('getdata', newDataFilter, true);
                         },
                         'dataFilter': _.extend({
@@ -126,10 +126,14 @@ app || (app = {});
         */
         loadSpinner: function ( target, xhr, opts ) {
 
-            if( Backbone.Collection.prototype.isPrototypeOf(target) ){
-                this.$spinnerPosts.appendTo( this.$el );
-                window.Misc.setSpinner( this.$spinnerPosts );
-            }
+            if( this.collection.state.currentPage === this.collection.state.firstPage ) {
+				window.Misc.setSpinner( this.$el );
+				return;
+			}else if( target instanceof Backbone.Collection ){
+				this.$spinnerPosts.appendTo( this.$el );
+			}else{
+				this.$spinnerPosts.prependTo( this.$el );
+			}
         },
 
         /**

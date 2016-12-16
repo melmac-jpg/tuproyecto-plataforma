@@ -1601,6 +1601,7 @@ var app = app || {};
 			Inputmask.extendAliases({
 				'currencySubmit': {
 					alias: 'currency',
+					autoUnmask: true,
 					unmaskAsNumber: true,
 					removeMaskOnSubmit: true,
 					allowMinus: false,
@@ -1616,6 +1617,18 @@ var app = app || {};
 						if( this.inputmask.unmaskedvalue() == null || isNaN(parseFloat(this.inputmask.unmaskedvalue())) ) {
 							$input.inputmask('setvalue', 0);
 						}
+					},
+					onUnMask: function (maskedValue, unmaskedValue, opts) {
+						if (unmaskedValue === "" && opts.nullable === true) {
+							return unmaskedValue;
+						}
+						var processValue = maskedValue.replace(opts.prefix, "");
+						processValue = processValue.replace(opts.suffix, "");
+						processValue = processValue.replace(new RegExp(Inputmask.escapeRegex(opts.groupSeparator), "g"), "");
+						if (opts.radixPoint !== "" && processValue.indexOf(opts.radixPoint) !== -1)
+							processValue = processValue.replace(Inputmask.escapeRegex.call(this, opts.radixPoint), ".");
+
+						return processValue;
 					}
 				}
 			});
@@ -1821,7 +1834,7 @@ var app = app || {};
 					pips: {
 						mode: 'positions',
 						values: [0,50,100],
-						density: 1,
+						density: 4,
 						stepped: true,
 						format: wNumb({
 							mark: ',',
@@ -1834,13 +1847,47 @@ var app = app || {};
 			}
 
 			for (var selector in config){
-				$(selector).each(function(index, el) {
-					var $el = $(el);
+				$(selector).each(function(index, elRange) {
+					var $elRange = $(elRange);
 
-					$el.css('margin-bottom', '50px');
+					$elRange.css('margin-bottom', '40px');
 
-					if( !$el.hasClass('noUi-target') ) {
-						noUiSlider.create(el, config[selector]);
+					if( !$elRange.hasClass('noUi-target') ) {
+						noUiSlider.create(elRange, config[selector]);
+
+						// refrest the values
+						if( selector == '.range-price' ) {
+
+							var inputsRange = $elRange.data('inputrange').split(',');
+
+							// get update event to range
+							elRange.noUiSlider.on('update', function( values, handle ) {
+
+								if( inputsRange.length > handle ) {
+
+									if( $('#'+ inputsRange[handle]).inputmask('hasMaskedValue') ) {
+										$('#'+ inputsRange[handle]).inputmask('setvalue', parseFloat(values[handle]));
+									}else {
+										$('#'+ inputsRange[handle]).val( parseFloat(values[handle]) );
+									}
+								}
+							});
+
+							// get change change event to inputs
+							if( inputsRange.length ) {
+
+								$( inputsRange.map(function (selectInput) {
+									return '#'+ selectInput;
+								}).join(',') ).on('change', function (e) {
+
+									var setRangeVal = [null, null];
+
+									setRangeVal[ inputsRange.indexOf($(this).attr('id')) ] = $(this).inputmask('hasMaskedValue') ? $(this).inputmask('unmaskedvalue') : $(this).val();
+
+									elRange.noUiSlider.set(setRangeVal);
+								});
+							}
+						}
 					}
 				});
 			}
