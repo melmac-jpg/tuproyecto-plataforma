@@ -66,6 +66,49 @@ class Innpulsa
 		$response = new \stdClass();
 		$response->success = true;
 
+		// Valid user
+		// Decrypt src-params
+		if(isset($request['codigo_usuario']) && $request['codigo_usuario'] != '')
+		{
+			list($codigo_usuario) = TuProyecto::decryptSrcParams($request['codigo_usuario']);
+			if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
+				$response->success = false;
+				$response->data = trans('app.exception');
+				return $response;
+			}
+
+			// Get user entity
+			$query = Usuario::query();
+			$query->select('entidad.codigo_entidad', 'entidad.codigo_usuario', 'entidad.codigo_clase_empre_insti');
+			$query->join('core.entidad', 'usuario.codigo_usuario', '=', 'entidad.codigo_usuario');
+			$query->where('usuario.codigo_usuario', $codigo_usuario);
+			$user = $query->first();
+
+			if(!$user instanceof Usuario) {
+				$response->success = false;
+				$response->data = trans('app.exception');
+				return $response;
+			}
+
+			// Empresas Aldea
+			if($user->codigo_clase_empre_insti == 2) {
+				// Numero contacto
+				if(isset($request['pregunta_1232']) && (trim($request['pregunta_1232']) == '' || trim($request['pregunta_1232']) == '____-__-__')) {
+					$response->success = false;
+					$response->data = "Por favor ingrese fecha de constitución legal de la Empresa (registro ante la Cámara de Comercio). ";
+					return $response;
+				}
+
+				// Fecha registro empresa
+				$error = "La fecha de constitución legal de la Empresa (registro ante la Cámara de Comercio) no puede ser mayor a %s. (Valor actual %s)";
+				if(isset($request['pregunta_1232']) && $request['pregunta_1232'] != '' && $request['pregunta_1232'] > date('Y-m-d')) {
+					$response->success = false;
+					$response->data = sprintf($error, date('Y-m-d'), $request['pregunta_1232']);
+					return $response;
+				}
+			}
+		}
+
 		// Si registra ventas totales para el año X, obligar a registrar estados financieros para el respectivo año
 		$data = [
 			// ['ano' => 2013, 'ventas' => 'pregunta_1239', 'activos' => 'pregunta_1390_opcion_1921_campo_1824', 'pasivos' => 'pregunta_1391_opcion_1924_campo_1833', 'patrimonio' => 'pregunta_1392_opcion_1928_campo_1839', 'pyg' => 'pregunta_1393_opcion_1842_campo_1856'],
@@ -138,14 +181,6 @@ class Innpulsa
 			return $response;
 		}
 
-		// Fecha registro empresa
-		$error = "La fecha de constitución legal de la Empresa (registro ante la Cámara de Comercio) no puede ser mayor a %s. (Valor actual %s)";
-		if(isset($request['pregunta_1232']) && $request['pregunta_1232'] != '' && $request['pregunta_1232'] > date('Y-m-d')) {
-			$response->success = false;
-			$response->data = sprintf($error, date('Y-m-d'), $request['pregunta_1232']);
-			return $response;
-		}
-
 		// Numero contacto
 		if(isset($request['pregunta_1225']) && ($request['pregunta_1225'] == '' || strlen(trim($request['pregunta_1225'])) != 10)) {
 			$response->success = false;
@@ -161,9 +196,6 @@ class Innpulsa
 		}
 
 		// Validacion ano cierre contable
-
-
-		// Fecha registro empresa
 		$error = "El ultimo año de cierre financiero no puede ser mayor a %s. (Valor actual %s)";
 		if(isset($request['pregunta_1493']) && $request['pregunta_1493'] != '' && $request['pregunta_1493'] > date('Y')) {
 			$response->success = false;
