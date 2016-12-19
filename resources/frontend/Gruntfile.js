@@ -835,5 +835,5 @@ module.exports = function(grunt) {
 	grunt.loadNpmTasks('grunt-cache-bust');
 
 	// Default task(s).
-	grunt.registerTask('default', ['cssmin', 'sass', 'uglify', 'copy', 'cacheBust:original', 'watch']);
+	grunt.registerTask('default', ['cssmin', 'sass', 'uglify', 'copy', 'cacheBust:production', 'watch']);
 };

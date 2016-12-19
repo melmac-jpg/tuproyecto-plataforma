@@ -22,7 +22,7 @@
 						<li>
 							<div class="row">
 								<div class="small-12 columns input-field">
-									<input type="text" name="nombre_producto" id="nombre_producto" value="<%- '' %>">
+									<input type="text" name="name" id="nombre_producto" value="<%- '' %>" class="keyup-search">
 									<label for="nombre_producto">Nombre del producto</label>
 								</div>
 							</div>
@@ -30,20 +30,20 @@
 						<li>
 							<div class="row">
 								<div class="small-12 columns input-field">
-									<select name="category" placeholder="Categorías">
+									<select name="category" placeholder="Categorías" class="change-choice">
 										<option value="" <%- category == '' ? 'selected' : '' %>>Todos</option>
 										@foreach(App\CategoriaProducto::getCategories() as $key => $value)
 											<option value="{{ $key }}" <%- category == '{{ $key }}' ? 'selected' : '' %>>{{ $value }}</option>
 										@endforeach
 									</select>
-									<label>Filtrar por categoría:</label>
+									<label>Categoría:</label>
 								</div>
 							</div>
 						</li>
 						<li>
 							<div class="row">
 								<div class="small-12 columns input-field">
-									<select name="codigo_ciudad" class="browser-default choice-select" required data-placeholder="Seleccione una ubicación">
+									<select name="city" class="browser-default choice-select-deselect change-choice" data-placeholder="Seleccione una ubicación">
 										<option value=""></option>
 										@foreach( App\Ciudad::getCities() as $city)
 											<option value="{{ $city->key }}" <%- '' == '{{ $city->key }}' ? 'selected': ''%> >{{ $city->value }}</option>
@@ -56,21 +56,52 @@
 						<li>
 							<div class="row">
 								<div class="small-12 columns range-field">
-									<label>Rango: <span class="dark-text">precio</span></label>
-									<div class="range-price"></div>
+									<label>Rango: <span class="dark-text">Precios</span></label>
+									<div class="range-price" data-inputrange="precio_minimo,precio_maximo"></div>
 								</div>
 							</div>
-							<ul class="inline-list-grid align-center">
-								<li>
-									<input type="text" name="" value="" placeholder="" class="currency-mask-cop">
-								</li>
-								<li>
-									<input type="text" name="" value="" placeholder="" class="currency-mask-cop">
-								</li>
-								<li class="has-image">
-									<button class="button xtiny sky-blue radius btn-clean-margin right"><i class="mdi mdi-chevron-right mdi-24"></i></button>
-								</li>
-							</ul>
+							<div class="row">
+								<div class="small-12 columns input-field">
+									<input type="text" name="price_min" id="precio_minimo" class="currency-mask-cop">
+									<label for="precio_minimo">Precio mínimo</label>
+								</div>
+							</div>
+							<div class="row">
+								<div class="small-12 columns input-field">
+									<input type="text" name="price_max" id="precio_maximo" class="currency-mask-cop">
+									<label for="precio_maximo">Precio máximo</label>
+								</div>
+							</div>
+							<div class="row">
+								<div class="small-12 columns">
+									<button class="button xtiny sky-blue radius btn-clean-margin right" type="submit"><i class="mdi mdi-chevron-right mdi-24"></i></button>
+								</div>
+							</div>
+						</li>
+						<li>
+							<div class="row">
+								<div class="small-12 columns range-field">
+									<label>Rango: <span class="dark-text">Puntos</span></label>
+									<div class="range-points" data-inputrange="puntos_minimo,puntos_maximo"></div>
+								</div>
+							</div>
+							<div class="row">
+								<div class="small-12 columns input-field">
+									<input type="text" name="points_min" id="puntos_minimo" class="integer-mask">
+									<label for="puntos_minimo">Puntos mínimos</label>
+								</div>
+							</div>
+							<div class="row">
+								<div class="small-12 columns input-field">
+									<input type="text" name="points_max" id="puntos_maximo" class="integer-mask">
+									<label for="puntos_maximo">Puntos máximos</label>
+								</div>
+							</div>
+							<div class="row">
+								<div class="small-12 columns">
+									<button class="button xtiny sky-blue radius btn-clean-margin right" type="submit"><i class="mdi mdi-chevron-right mdi-24"></i></button>
+								</div>
+							</div>
 						</li>
 						<li><span class="title-side-nav text-sm">Filtrar por tipo de producto</span></li>
 						<li>
@@ -125,6 +156,9 @@
 								<li class="tab-title <%- tab == 'mySales' ? 'active' : '' %>">
 									<a href="<%- Route.route('marketplace.ventas.index')%>" title="Mis Ventas" aria-controls="my-sales">Mis Ventas</a>
 								</li>
+								{{-- <li class="tab-title <%- tab == 'myFavorites' ? 'active' : '' %>">
+									<a href="<%- Route.route('marketplace.favoritos.index')%>" title="Mis Favoritos" aria-controls="my-favorites">Mis Favoritos</a>
+								</li> --}}
 								@if( Auth::user()->hasRole(['seller']) )
 									<li class="tab-title right <%- tab == 'createProduct' ? 'active' : '' %>">
 										<a href="<%- Route.route('marketplace.create') %>" class="link-option-submenu">
@@ -361,20 +395,20 @@
 									</li>
 								</ul>
 
-								<ul class="social-box-icons">
+								<ul class="social-box-icons inline-list-grid align-center">
 									<li>
 										<a href="#" class="button xtiny radius btn-shadow btn-resetc data-post-share TPlikelink no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta" data-dropdown="drop-liked-product" aria-controls="drop-liked-product" data-options="align:top;is_hover:true;hover_timeout:500">
 											<i class="mdi mdi-thumb-up-outline mdi-24 icon-btn"></i>
 											<span class="data-count-likes text-md"><%- contador_like %></span>
 										</a>
 									</li>
+									<li>
+										<a href="#" title="Añadir a favoritos" class="button xtiny radius btn-shadow btn-resetc post-favorite-icon TPfavoritelink">
+											<i class="mdi mdi-heart-outline mdi-24"></i>
+										</a>
+									</li>
 								</ul>
 							@endif
-						</div>
-						<div class="text-left">
-							<a href="#" title="Añadir a favoritos" class="button xtiny radius btn-shadow btn-resetc post-favorite-icon TPfavoritelink">
-								<i class="mdi mdi-heart-outline mdi-24"></i>
-							</a>
 						</div>
 					</div>
 				</div>
