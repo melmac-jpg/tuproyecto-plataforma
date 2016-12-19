@@ -1699,8 +1699,6 @@ var app = app || {};
 				},
 				'.integer-mask': {
 					alias: 'integer',
-					autoGroup: true,
-					groupSeparator: ".",
 					placeholder: '',
 					min: 0,
 					allowMinus: false,
