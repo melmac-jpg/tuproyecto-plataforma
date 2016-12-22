@@ -38,9 +38,7 @@ class RegistroFaseUsuarioController extends Controller
 				$query->join('core.fase', 'fase.codigo_convocatoria', '=', 'convocatoria.codigo_convocatoria');
 				$query->join('core.registro_fase_usuario', function($join) use($codigo_usuario) {
 				    $join->on('fase.codigo_fase', '=', 'registro_fase_usuario.codigo_fase')
-				        ->where('registro_fase_usuario.codigo_usuario', '=', $codigo_usuario)
-				        ->where('registro_fase_usuario.codigo_estado', '=', Estado::getState('active'));
-
+				        ->where('registro_fase_usuario.codigo_usuario', '=', $codigo_usuario);
 				   	if(!Auth::user()->can('see-programs-apply')) {
 			       		$join->where('registro_fase_usuario.visualizacion_usuario', '=', true);
 			       	}
