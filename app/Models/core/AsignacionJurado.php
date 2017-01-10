@@ -26,7 +26,7 @@ class AsignacionJurado extends Model
    	{
    		$projects = [];
 		$query = AsignacionJurado::query();
-		$query->select('asignacion_jurado.codigo_asignacion_jurado','asignacion_jurado.codigo_usuario as owner','asignacion_jurado.codigo_convocatoria', 'convocatoria.url_convocatoria', 'asignacion_jurado.codigo_usuario', 'fecha_asignacion_jurado', 'imagen_usuario', 'nombre_usuario', 'nickname_usuario', 'convocatoria.nombre_convocatoria', DB::raw('(CASE  WHEN codigo_resultado_evaluacion IS NULL THEN false ELSE true END) as evaluation'), 'registro_fase_usuario.codigo_fase','fase.codigo_evaluacion_emprendimiento', 'asignacion_jurado.codigo_registro_fase_usuario', 'fase.url_fase', 'fase.nombre_fase',
+		$query->select('asignacion_jurado.codigo_asignacion_jurado', 'asignacion_jurado.lugar_evaluacion_jurado', 'asignacion_jurado.fecha_evaluacion_jurado', 'asignacion_jurado.codigo_usuario as owner','asignacion_jurado.codigo_convocatoria', 'convocatoria.url_convocatoria', 'asignacion_jurado.codigo_usuario', 'fecha_asignacion_jurado', 'imagen_usuario', 'nombre_usuario', 'nickname_usuario', 'convocatoria.nombre_convocatoria', DB::raw('(CASE  WHEN codigo_resultado_evaluacion IS NULL THEN false ELSE true END) as evaluation'), 'registro_fase_usuario.codigo_fase', 'fase.codigo_evaluacion_emprendimiento', 'registro_fase_usuario.fecha_registro_fase_usuario', 'registro_fase_usuario.hora_registro_fase_usuario', 'asignacion_jurado.codigo_registro_fase_usuario', 'fase.url_fase', 'fase.nombre_fase',
 			DB::raw('current_date - fecha_registro_fase_usuario as postulation_days'));
 
 		// User project
@@ -74,7 +74,8 @@ class AsignacionJurado extends Model
 		$total_entries = $query->count();
 
 		// Get posts
-   		$query->orderBy('registro_fase_usuario.codigo_usuario','desc');
+   		$query->orderBy('registro_fase_usuario.fecha_registro_fase_usuario', 'asc');
+   		$query->orderBy('registro_fase_usuario.hora_registro_fase_usuario', 'asc');
 		$data = $query->skip(Input::get('offset'))->take(Input::get('limit'))->get();
 
 		if(count($data) > 0) {
@@ -84,6 +85,8 @@ class AsignacionJurado extends Model
 				$entrepreneurship->codigo_fase = $project->codigo_fase;
 				$entrepreneurship->codigo_asignacion_jurado = $project->codigo_asignacion_jurado;
 				$entrepreneurship->nombre_fase = $project->nombre_fase;
+				$entrepreneurship->lugar_evaluacion_jurado = $project->lugar_evaluacion_jurado;
+				$entrepreneurship->fecha_evaluacion_jurado = $project->fecha_evaluacion_jurado;
 				$entrepreneurship->url_fase = $project->url_fase;
 				$entrepreneurship->nickname_usuario_proyecto = $project->nickname_usuario;
 				$entrepreneurship->imagen_usuario_proyecto = $project->imagen_usuario;
@@ -91,6 +94,8 @@ class AsignacionJurado extends Model
 				$entrepreneurship->url_convocatoria = $project->url_convocatoria;
 				$entrepreneurship->nombre_convocatoria = $project->nombre_convocatoria;
 				$entrepreneurship->fecha_asignacion_jurado = $project->fecha_asignacion_jurado;
+				$entrepreneurship->fecha_registro_fase_usuario = $project->fecha_registro_fase_usuario;
+				$entrepreneurship->hora_registro_fase_usuario = $project->hora_registro_fase_usuario;
 				$entrepreneurship->evaluation = $project->evaluation;
 				$entrepreneurship->codigo_evaluacion_emprendimiento = $project->codigo_evaluacion_emprendimiento;
 				$entrepreneurship->postulation_days = $project->postulation_days;
@@ -109,7 +114,7 @@ class AsignacionJurado extends Model
    	{
 
    		$query = AsignacionJurado::query();
-		$query->select('asignacion_jurado.codigo_asignacion_jurado','fase.codigo_evaluacion_emprendimiento','asignacion_jurado.codigo_convocatoria','convocatoria.url_convocatoria','asignacion_jurado.codigo_usuario', 'registro_fase_usuario.codigo_usuario as seg_codigo_usuario', 'fecha_asignacion_jurado',DB::raw("(CASE person.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN person.nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE person.nombre_usuario END) as nombre_usuario"), 'ciudad.nombre_ciudad', 'pais.nombre_pais', 'cityproject.nombre_ciudad as nombre_ciudad_proyecto', 'countryproject.nombre_pais as nombre_pais_proyecto', 'convocatoria.codigo_encuesta', 'comentario_resultado_evaluacion', 'codigo_resultado_evaluacion', DB::raw('(CASE  WHEN codigo_resultado_evaluacion IS NULL THEN false ELSE true END) as evaluation'), 'person.imagen_usuario as imagen_usuario', 'person.imagen_usuario as imagen_usuario', 'person.codigo_usuario as owner', 'encuesta.url_encuesta', 'asignacion_jurado.codigo_registro_fase_usuario', 'fase.nombre_fase', 'fase.url_fase',
+		$query->select('asignacion_jurado.codigo_asignacion_jurado', 'evaluacion_emprendimiento.sugerencias_marketplace', 'evaluacion_emprendimiento.observaciones_fase', 'evaluacion_emprendimiento.subgrupos_evaluacion_emprendimiento', 'evaluacion_emprendimiento.promedio_acumulado_evaluacion_emprendimiento', 'asignacion_jurado.lugar_evaluacion_jurado', 'asignacion_jurado.fecha_evaluacion_jurado', 'fase.codigo_evaluacion_emprendimiento','asignacion_jurado.codigo_convocatoria','convocatoria.url_convocatoria','asignacion_jurado.codigo_usuario', 'registro_fase_usuario.codigo_usuario as seg_codigo_usuario', 'fecha_asignacion_jurado',DB::raw("(CASE person.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN person.nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE person.nombre_usuario END) as nombre_usuario"), 'ciudad.nombre_ciudad', 'pais.nombre_pais', 'cityproject.nombre_ciudad as nombre_ciudad_proyecto', 'countryproject.nombre_pais as nombre_pais_proyecto', 'convocatoria.codigo_encuesta', 'comentario_resultado_evaluacion', 'codigo_resultado_evaluacion', DB::raw('(CASE  WHEN codigo_resultado_evaluacion IS NULL THEN false ELSE true END) as evaluation'), 'person.imagen_usuario as imagen_usuario', 'person.imagen_usuario as imagen_usuario', 'person.codigo_usuario as owner', 'encuesta.url_encuesta', 'asignacion_jurado.codigo_registro_fase_usuario', 'fase.nombre_fase', 'fase.url_fase',
 
 		// Project data
 			DB::raw("usuario.nombre_usuario as nombre_usuario_proyecto"),
@@ -120,6 +125,7 @@ class AsignacionJurado extends Model
 		// User project
 		$query->join('core.registro_fase_usuario', 'asignacion_jurado.codigo_registro_fase_usuario', '=', 'registro_fase_usuario.codigo_registro_fase_usuario');
 		$query->join('core.fase', 'registro_fase_usuario.codigo_fase', '=', 'fase.codigo_fase');
+		$query->join('core.evaluacion_emprendimiento', 'evaluacion_emprendimiento.codigo_evaluacion_emprendimiento', '=', 'fase.codigo_evaluacion_emprendimiento');
 
 		$query->join('seguridad.usuario', 'registro_fase_usuario.codigo_usuario', '=', 'usuario.codigo_usuario');
 		$query->leftJoin('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario');
@@ -172,6 +178,8 @@ class AsignacionJurado extends Model
 		$object->seg_codigo_usuario = TuProyecto::encryptSrcParams([$evaluation->seg_codigo_usuario]);
 		$object->id_proyecto = $evaluation->seg_codigo_usuario;
 		$object->fecha_asignacion_jurado = $evaluation->fecha_asignacion_jurado;
+		$object->lugar_evaluacion_jurado = $evaluation->lugar_evaluacion_jurado;
+		$object->fecha_evaluacion_jurado = $evaluation->fecha_evaluacion_jurado;
 		$object->nombre_usuario = $evaluation->nombre_usuario;
 		$object->url_profile = $evaluation->usuario->getProfileUrl();
 		$object->imagen_usuario = $evaluation->imagen_usuario;
@@ -196,15 +204,17 @@ class AsignacionJurado extends Model
 		$object->nombre_fase = $evaluation->nombre_fase;
 		$object->codigo_asignacion_jurado = $evaluation->codigo_asignacion_jurado;
 		$object->url_fase = $evaluation->url_fase;
+		$object->subgrupos_evaluacion_emprendimiento = $evaluation->subgrupos_evaluacion_emprendimiento;
+		$object->promedio_acumulado_evaluacion_emprendimiento = $evaluation->promedio_acumulado_evaluacion_emprendimiento;
+
+		// Categorias producto
+		$object->categorias_producto = $evaluation->sugerencias_marketplace ? CategoriaProducto::getCategories(): null;
 
 		// Get Items Evatualition
 		$query = $evaluation->questions();
-		$query->select('item_evaluacion_emprendimiento.codigo_grupo_item_eval','grupo_item_eval.nombre_grupo_item_eval', 'item_evaluacion_emprendimiento.codigo_item_evaluacion', 'item_evaluacion_emprendimiento.codigo_tipo_evaluacion_item','item_evaluacion_emprendimiento.codigo_grup_opc_eval_pregunta', 'item_evaluacion_emprendimiento.nombre_item_evaluacion');
-
+		$query->select('item_evaluacion_emprendimiento.codigo_grupo_item_eval','grupo_item_eval.nombre_grupo_item_eval', 'item_evaluacion_emprendimiento.codigo_item_evaluacion', 'item_evaluacion_emprendimiento.codigo_tipo_evaluacion_item','item_evaluacion_emprendimiento.codigo_grup_opc_eval_pregunta', 'item_evaluacion_emprendimiento.nombre_item_evaluacion', 'nombre_grup_opc_eval_pregunta');
 		$query->leftJoin('core.grup_opc_eval_pregunta', 'item_evaluacion_emprendimiento.codigo_grup_opc_eval_pregunta', '=', 'grup_opc_eval_pregunta.codigo_grup_opc_eval_pregunta');
-
 		$query->leftJoin('core.grupo_item_eval', 'item_evaluacion_emprendimiento.codigo_grupo_item_eval', '=', 'grupo_item_eval.codigo_grupo_item_eval');
-
 		$query->where('item_evaluacion_emprendimiento.codigo_estado', '=', Estado::getState('active'));
 		$query->orderBy('item_evaluacion_emprendimiento.orden_item_eval_emprendi','asc');
 		$arItems = $query->get();
@@ -237,13 +247,56 @@ class AsignacionJurado extends Model
 
 		// Groups Item Evaluation
 		$query = GrupoItemEval::query();
-		$query->select('item_evaluacion_emprendimiento.codigo_grupo_item_eval','nombre_grupo_item_eval', 'promedio_conmutado');
+		$query->select('item_evaluacion_emprendimiento.codigo_grupo_item_eval','nombre_grupo_item_eval', 'promedio_conmutado', 'sigla_grupo_item_eval');
 		$query->join('core.item_evaluacion_emprendimiento', 'grupo_item_eval.codigo_grupo_item_eval', '=', 'item_evaluacion_emprendimiento.codigo_grupo_item_eval');
 		$query->where('codigo_evaluacion_emprendimiento', $evaluation->codigo_evaluacion_emprendimiento);
 		$query->where('item_evaluacion_emprendimiento.codigo_estado', Estado::getState('active'));
 		$query->orderBy('grupo_item_eval.orden_grupo_item_eval','asc');
 		$query->groupBy('grupo_item_eval.codigo_grupo_item_eval','item_evaluacion_emprendimiento.codigo_grupo_item_eval','nombre_grupo_item_eval');
 		$groups = $query->get();
+
+		// Recomendaciones fase anterior
+		$object->recomendacion_fase = null;
+		if($evaluation->observaciones_fase) {
+			if ($evaluation->codigo_evaluacion_emprendimiento == 10) {
+				$query = ResultadoEvaluacionEmprendimiento::query();
+				$query->join('core.asignacion_jurado', 'asignacion_jurado.codigo_asignacion_jurado', '=', 'resultado_evaluacion_emprendimiento.codigo_asignacion_jurado');
+				$query->join('core.registro_fase_usuario', 'registro_fase_usuario.codigo_registro_fase_usuario', '=', 'asignacion_jurado.codigo_registro_fase_usuario');
+				$query->where('codigo_evaluacion_emprendimiento', 9);
+				$query->where('registro_fase_usuario.codigo_usuario', $evaluation->seg_codigo_usuario);
+				$query->orderBy('resultado_evaluacion_emprendimiento.codigo_resultado_evaluacion', 'desc');
+				$evaluacion_anterior = $query->first();
+				$object->recomendacion_fase = $evaluacion_anterior->comentario_resultado_evaluacion;
+			}
+		}
+
+		// Promedio general evaluaciones
+		if($evaluation->promedio_acumulado_evaluacion_emprendimiento)
+		{
+			$object->promedio_acumulado = null;
+			$object->promedio_total_acumulado = null;
+			if ($evaluation->codigo_evaluacion_emprendimiento == 10) {
+				$promedio_total_acumulado = 0;
+				foreach ($groups as $group) {
+					$item = new \stdClass();
+					$item->nombre_item = $group->nombre_grupo_item_eval;
+					if( in_array($group->codigo_grupo_item_eval, [GrupoItemEval::getGroup('enterprising_team')]) ) {
+						$item->promedio_item = sprintf('%s %s', $group->generalAverageGroup($evaluation->seg_codigo_usuario), '%');
+						$promedio_total_acumulado += ( ($group->generalAverageGroup($evaluation->seg_codigo_usuario) / 100) * 40);
+					}elseif ( in_array($group->codigo_grupo_item_eval, [GrupoItemEval::getGroup('market'), GrupoItemEval::getGroup('product')]) ) {
+						$item->promedio_item = sprintf('%s %s', $group->generalAverageGroup($evaluation->seg_codigo_usuario), '%');
+						$promedio_total_acumulado += ( ($group->generalAverageGroup($evaluation->seg_codigo_usuario) / 100) * 25);
+					}elseif ( in_array($group->codigo_grupo_item_eval, [GrupoItemEval::getGroup('productive_chains')]) ) {
+						$item->promedio_item = sprintf('%s %s', $group->generalAverageGroup($evaluation->seg_codigo_usuario), '%');
+						$promedio_total_acumulado += ( ($group->generalAverageGroup($evaluation->seg_codigo_usuario) / 100) * 10);
+					}
+					$object->promedio_acumulado[] = $item;
+				}
+
+				// Total
+				$object->promedio_total_acumulado = sprintf('%s %s', round($promedio_total_acumulado), '%');
+			}
+		}
 
 		$groupsItem = [];
 		foreach ($groups as $group) {
@@ -252,6 +305,7 @@ class AsignacionJurado extends Model
 			$itemgroup->codigo_grupo_item_eval = $group->codigo_grupo_item_eval;
 			$itemgroup->nombre_grupo_item_eval = $group->nombre_grupo_item_eval;
 			$itemgroup->promedio_conmutado = $group->promedio_conmutado ? $group->averageGroup($evaluation->seg_codigo_usuario): null;
+			$itemgroup->sigla_grupo_item_eval = $group->sigla_grupo_item_eval;
 
 			$itemgroup->items = [];
 			$questions = [];
@@ -264,6 +318,7 @@ class AsignacionJurado extends Model
 					$item->nombre_item_evaluacion = $itemeval->nombre_item_evaluacion;
 					$item->codigo_tipo_evaluacion_item = $itemeval->codigo_tipo_evaluacion_item;
 					$item->codigo_grup_opc_eval_pregunta = $itemeval->codigo_grup_opc_eval_pregunta;
+					$item->nombre_grup_opc_eval_pregunta = $itemeval->nombre_grup_opc_eval_pregunta;
 
 					$item->preguntas = [];
 					$argquestions= AgrupacionItemEval::select('pregunta_encuesta.*', 'pregunta.cor_codigo_pregunta_encuesta as pregunta_padre', 'pregunta.codigo_opcion_encuesta', 'texto_pregunta_encuesta', 'agrupacion_item_ejex', 'agrupacion_item_ejey', 'sigla_moneda')
@@ -397,6 +452,16 @@ class AsignacionJurado extends Model
 				$object->recomendacion_evaluacion = "Se recomienda para Reto 2: Conversa Con Expertos";
 			}else{
 				$object->recomendacion_evaluacion = "Aunque tienes un producto (bien o servicio) validado comercialmente, te recomendamos analizar  el valor agregado que tu producto o servicio aporta a los clientes, para que puedas identificar cómo tu  producto resuelve la necesidad de tu cliente, qué beneficios debe esperar el cliente de tu producto y por qué te debe elegir a ti y no a tu competencia.";
+			}
+		}elseif ($evaluation->codigo_evaluacion_emprendimiento == 10) {
+			foreach ($groups as $group) {
+				if( in_array($group->codigo_grupo_item_eval, [GrupoItemEval::getGroup('enterprising_team')]) ) {
+					$object->valor_total_evaluacion += ($group->averageGroup($evaluation->seg_codigo_usuario) / 100) * 40;
+				}elseif ( in_array($group->codigo_grupo_item_eval, [GrupoItemEval::getGroup('market'), GrupoItemEval::getGroup('product')]) ) {
+					$object->valor_total_evaluacion += ($group->averageGroup($evaluation->seg_codigo_usuario) / 100) * 25;
+				}elseif ( in_array($group->codigo_grupo_item_eval, [GrupoItemEval::getGroup('productive_chains')]) ) {
+					$object->valor_total_evaluacion += ($group->averageGroup($evaluation->seg_codigo_usuario) / 100) * 10;
+				}
 			}
 		}
 

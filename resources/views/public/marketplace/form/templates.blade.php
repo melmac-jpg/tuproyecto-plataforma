@@ -1,99 +1,233 @@
+{{-- ----------------- --}}
+{{-- Editing templates --}}
+{{-- ----------------- --}}
 <script type="text/template" id="edit-product-basic-form-tpl">
 
 	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-infobasic-product') ) !!}
-
 		<div class="row">
-			<div class="columns small-12">
-				<input type="text" name="nombre_producto" value="<%- nombre_producto %>" placeholder="Nombre" required>
-			</div>
-		</div>
-		<div class="row">
-			<div class="small-11 columns">
-				<textarea name="resumen_producto" rows="3" class="edit-field-text" required data-abide-validator="maxLength" data-maxlen="235" ><%- resumen_producto %></textarea>
+			<div class="small-12 columns input-field">
+				<input type="text" name="nombre_producto" id="nombre_producto" value="<%- nombre_producto %>" placeholder="" required class="validate">
+				<label for="nombre_producto">Nombre de producto</label>
 			</div>
 		</div>
 		<% if(!_.isUndefined(entidad_usuario) && !_.isNull(entidad_usuario)){ %>
 			<div class="row">
-				<select name="entidad_usuario" class="chosen-select-deselect" data-placeholder="Seleccione una empresa">
-					<option value=""></option>
-					@foreach( App\Entidad::getEntitysList() as $entity)
-						<option value="{{ $entity->key }}" <%- entidad_usuario == '{{ $entity->key }}' ? 'selected': ''%> >{{ $entity->value }}</option>
-					@endforeach
-				</select>
-			</div>	
-		<% } %>	
+				<div class="small-12 columns input-field">
+					<select name="entidad_usuario" class="" data-placeholder="Seleccione una empresa" placeholder="Seleccione una empresa">
+						<option value="" disabled selected>Seleccione una empresa</option>
+						@foreach( App\Entidad::getEntitysList() as $entity)
+							<option value="{{ $entity->key }}" <%- entidad_usuario == '{{ $entity->key }}' ? 'selected': ''%> >{{ $entity->value }}</option>
+						@endforeach
+					</select>
+					<label>Emprendimiento asociado:</label>
+				</div>
+			</div>
+		<% } %>
 		<div class="row">
-			<div class="columns tablet-3 tablet-offset-9">
+			<div class="columns mobile-4 mobile-offset-8 tablet-3 tablet-offset-9">
 				{!! Form::submit('Guardar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) !!}
 			</div>
 		</div>
 	{!! Form::close() !!}
+
+</script>
+
+<script type="text/template" id="edit-product-summary-form-tpl">
+
+	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-product-summary') ) !!}
+		<div class="row col-equal-height valign-bottom">
+			<div class="mobile-9 tablet-10 columns">
+				<textarea name="resumen_producto" placeholder="Ingresa resumen del producto" class="edit-field-text materialize-textarea validate" required data-abide-validator="maxWords" data-maxlen="200"><%- resumen_producto %></textarea>
+			</div>
+			<div class="mobile-3 tablet-2 columns">
+				{!! Form::submit('Guardar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) !!}
+			</div>
+		</div>
+	{!! Form::close() !!}
+
 </script>
 
 <script type="text/template" id="edit-product-infoclassification-form-tpl">
 
 	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-infoclassification-product') ) !!}
-		<div class="row">		
-			<div class="columns small-12">
-				<select name="codigo_categoria_prod_insti" class="chosen-select-deselect" required data-placeholder="Seleccione una categoria">
-					<option value=""></option>
+		<div class="row">
+			<div class="columns small-12 input-field">
+				<select name="codigo_categoria_prod_insti" class="" required data-placeholder="Seleccione una categoría" placeholder="Seleccione una categoría">
+					<option value="" disabled selected>Seleccione una categoría</option>
 					@foreach( App\CategoriaProducto::getCategories() as $key => $value)
 						<option value="{{ $key }}" <%- codigo_categoria_prod_insti == '{{ $key }}' ? 'selected': ''%> >{{ $value }}</option>
 					@endforeach
 				</select>
+				<label>Categoría:</label>
 			</div>
 		</div>
-		<div class="row">		
-			<div class="columns small-12">
-				<select name="codigo_clase_producto" class="chosen-select" required data-placeholder="Seleccione clase de producto">
-					<option value=""></option>
+		<div class="row">
+			<div class="columns small-12 input-field">
+				<select name="codigo_clase_producto" class="" required data-placeholder="Seleccione clase de producto" placeholder="Seleccione clase de producto">
+					<option value="" disabled selected>Seleccione clase de producto</option>
 					@foreach( App\ClaseProducto::getClassProductList() as $key => $value)
 						<option value="{{ $key }}" <%- codigo_clase_producto == '{{ $key }}' ? 'selected': ''%> >{{ $value }}</option>
 					@endforeach
 				</select>
+				<label>Clasificación:</label>
 			</div>
 		</div>
 		<div class="row">
-			<div class="columns small-12">
-				<input type="text" id="precio_producto"  name="precio_producto" value="<%- precio_producto %>" placeholder="Precio del producto" class="spinner-currency" required>
+			<div class="columns small-12 input-field">
+				<input type="text" id="precio_producto" name="precio_producto" value="<%- precio_producto %>" placeholder="" class="currency-mask-cop validate" required>
+				<label for="precio_producto">Precio</label>
 			</div>
 		</div>
 		<div class="row">
-			<div class="columns small-12">
-				<input type="text" name="cantidad_producto" id="quantity-buy" value="<%- cantidad_producto %>" class="spinner-quantity no-change" required pattern="greater_than_zero" />
-			</div>
-		</div>
-
-		<div class="row">
-			<div class="columns small-12">
-				<input type="checkbox" name="domicilio_producto" id="domicilio_producto" placeholder="envío domicilio" <%- domicilio_producto == true ? 'checked' : '' %> >
-				<span>Envío Domicilio</span>
+			<div class="columns small-12 input-field">
+				<label>Cantidad</label>
+				<input type="text" name="cantidad_producto" id="quantity-buy" value="<%- cantidad_producto %>" class="spinner-quantity no-change validate" required pattern="greater_than_zero" />
 			</div>
 		</div>
 
 		<div class="row">
-			<div class="columns tablet-3 tablet-offset-9">
+			<div class="columns small-12">
+				<input type="checkbox" name="domicilio_producto" id="domicilio_producto" placeholder="envío domicilio" class="filled-in" <%- domicilio_producto == true ? 'checked' : '' %> >
+				<label for="domicilio_producto">Envío Domicilio</label>
+			</div>
+		</div>
+
+		<div class="row">
+			<div class="columns mobile-4 mobile-offset-8 tablet-3 tablet-offset-9">
 				{!! Form::submit('Guardar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) !!}
 			</div>
 		</div>
 	{!! Form::close() !!}
+
 </script>
 
 <script type="text/template" id="edit-product-description-form-tpl">
 
 	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-description-product') ) !!}
 		<div class="row">
-			<div class="small-12 columns">
-				<div class="textarea-post-discussion clearfix">
-					<textarea placeholder="Comenta aquí" required="required" name="descripcion_producto" id="descripcion_producto" cols="50" rows="2" pattern="max_char_textarea" class="wysiwyg-single"><%- descripcion_producto %></textarea>
-					<small class="error">El campo esta vació o tiene muy pocos caracteres</small>
-				</div>
+			<div class="mobile-12 columns">
+				<textarea name="descripcion_producto" id="descripcion_producto" rows="3" class="materialize-textarea edit-field-text wysiwyg-single" required><%= descripcion_producto %></textarea>
+				<label for="descripcion_producto" data-error="El campo esta vació o tiene muy pocos caracteres"></label>
 			</div>
 		</div>
 		<div class="row">
-			<div class="columns tablet-3 tablet-offset-9">
-				{!! Form::submit('Guardar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) !!}
+			<div class="mobile-12 tablet-5 tablet-offset-7 columns">
+			  	<ul class="inline-list-grid">
+			  		<li><button class="button tiny expand white btn-shadow radius close-editing">Cancelar</button></li>
+			  		<li>{!! Form::submit('Guardar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) !!}</li>
+			  	</ul>
 			</div>
 		</div>
 	{!! Form::close() !!}
+</script>
+
+{{-- --------------------------- --}}
+{{-- for edit sections templates --}}
+{{-- --------------------------- --}}
+{{-- Image main Product template --}}
+<script type="text/template" id="main-image-product-tpl">
+	<img src="<%- imagen_producto %>" alt="<%- nombre_producto %>" title="<%- nombre_producto %>" class="item-thumb" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';">
+	<% if(owner){ %>
+		<button id="change-image-product" class="edit-photo change-photo small">
+			<div class="edit-photo-content">
+				<i class="mdi mdi-camera mdi-24 vcenter"></i>
+				<span>Añadir una Imagen</span>
+				<span class="editing-photo-message">Cambiar Imagen</span>
+			</div>
+		</button>
+	<% } %>
+</script>
+
+{{-- Info Entity Product template --}}
+<script type="text/template" id="info-entity-product-tpl">
+	<a href="<%= window.Misc.urlFull(Route.route('proyecto.proyecto', {'proyecto': nickname_entidad})) %>" title="<%- nombre_entidad %>" class= "name-user text-md" target="_blank">
+		<span class="dark-text"><%- nombre_entidad %></span>
+	</a>
+	<button class="edit-field-button edit-field" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:left" aria-expanded="false" data-edit-template="infobasic"><i class="mdi mdi-pencil"></i></button>
+</script>
+
+{{-- Info Basic Product template --}}
+<script type="text/template" id="info-basic-product-tpl">
+	<h3 class="title-detail-product-main lighter-text sky-blue">
+		<span class="field-text"><%- nombre_producto %></span>
+		<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
+	</h3>
+</script>
+
+{{-- Info summary product template --}}
+<script type="text/template" id="info-summary-product-tpl">
+	<div class="content-summary-product field-for-edit edit-field clearfix" data-edit-template="summary">
+		<ul class="field-and-button-edit align-top no-bullet">
+			<li>
+				<p class="text-summary-product dark-text prepared-to-edit ellipsis"><%- resumen_producto %><%= !resumen_producto.length && owner ? '<span class="edit-no-result text-dmd">Ingresa resumen del producto</span>' : '' %></p>
+			</li>
+			<li class="has-image">
+				<button class="edit-field-button btn-clean-margin"><i class="mdi mdi-pencil"></i></button>
+			</li>
+		</ul>
+	</div>
+	<div class="field-editing">
+		{{-- Render template edit form--}}
+	</div>
+</script>
+
+{{-- Info Classification Product template --}}
+<script type="text/template" id="info-classification-product-tpl">
+	<button class="edit-field-button edit-field right" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:left" aria-expanded="false" data-edit-template="infoclassification"><i class="mdi mdi-pencil"></i></button>
+
+	{!! Form::open( ['action' => null, 'data-abide' => '', 'id' => 'form-buy-product'] ) !!}
+		<ul class="product-detail-features">
+			<li>
+				<em class="text-md light-text">Categoría: </em>
+				<span class="dark-text"><%- nombre_categoria_producto %></span>
+			</li>
+			<li>
+				<em class="text-md light-text">Clasificación: </em>
+				<span class="dark-text"><%- nombre_clase_producto %></span>
+			</li>
+			<% if(manejo_unidades) { %>
+				<li>
+					<em class="text-md light-text">Disponibles: </em>
+					<span class="dark-text"><%- cantidad_producto > 0 ? cantidad_producto : 'Agotado' %></span>
+				</li>
+				<li>
+					<div class="row valign-middle">
+						<div class="mobile-3 tablet-2 columns"><em class="text-md light-text">Cantidad: </em></div>
+						<div class="mobile-6 tablet-2 columns ends">
+							<input type="text" name="unidades" id="quantity-buy" value="0" class="spinner-quantity no-change validate" required pattern="greater_than_zero" />
+						</div>
+					</div>
+				</li>
+			<% } %>
+			<li>
+				<em class="text-md light-text">Envío Domicilio: </em>
+				<span class="dark-text"><%- domicilio_producto ? 'Si':'No' %></span>
+			</li>
+			<li>
+				<span class="dark-text bold-text text-xlg"><%- precio_producto > 0 ? window.copCurrency(precio_producto) : ''%>
+				<div id="dateee"></div>
+				</span>
+				<span class="dark-text bold-text text-xlg"><%- puntos_producto > 0 ? 'Pts'+puntos_producto : ''%></span>
+			</li>
+			<li>
+				<div class="row">
+					<div class="mobile-8 small-6 tablet-4 columns end">
+						{!! Form::submit('Aquirir', ['class' => 'button small expand sky-blue btn-shadow btn-lowerc radius']) !!}
+					</div>
+				</div>
+			</li>
+		</ul>
+	{!! Form::close() !!}
+</script>
+
+{{-- Info Description Product template --}}
+<script type="text/template" id="info-description-product-tpl">
+	<button class="edit-field-button edit-field right" data-edit-template="infodescription"><i class="mdi mdi-pencil"></i></button>
+
+	<div class="content-description-product field-for-edit edit-field clearfix" data-edit-template="infodescription">
+		<div class="prepared-to-edit text-md"><%= window.Misc.stripTags(descripcion_producto) ? descripcion_producto : '' %><%= !window.Misc.stripTags(descripcion_producto) && owner ? '<span class="edit-no-result text-dmd">Agrega una descripción...</span>' : '' %></div>
+	</div>
+	<div class="field-editing">
+		{{-- Render template edit form--}}
+	</div>
 </script>

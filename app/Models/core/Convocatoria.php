@@ -201,7 +201,7 @@ class Convocatoria extends Model {
 			$object->opened = false;
 
 			// Phases
-			$data = $call->fases()->where('fase.codigo_estado', Estado::getState('active'))->orderBy('fecha_fin_fase','asc')->get();
+			$data = $call->fases()->where('fase.codigo_estado', Estado::getState('active'))->where('fase.codigo_privacidad_contenido', PrivacidadContenido::getPrivacy('public'))->orderBy('fecha_fin_fase','asc')->get();
 			$phases = [];
 			if(count($data) > 0) {
 				foreach ($data as $phase) {

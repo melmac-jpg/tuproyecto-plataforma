@@ -44,13 +44,16 @@ app || (app = {});
         */
         render: function () {
 
-            $(this.el).off();
-            this.delegateEvents({
+        	var delegateEvents = {
                 'change select.change-choice': 'onChoice',
                 'change .check-filter': 'onChecked',
                 'keyup .keyup-search': 'onSearchName',
                 'click .clean-filters': 'onCleanFilters'
-            });
+            };
+            delegateEvents['submit '+ this.parameters.nameForm] = 'onSubmitFilter';
+
+            this.undelegateEvents();
+            this.delegateEvents(delegateEvents);
 
             return this;
         },
@@ -62,11 +65,22 @@ app || (app = {});
         },
 
         /**
+		* on submit form
+        */
+        onSubmitFilter: function (e) {
+        	e.preventDefault();
+
+			var $formFilter = $(e.target);
+
+			this.filter( $formFilter );
+        },
+
+        /**
         * change options on selects
         */
         onChoice: function (e) {
 
-           var $formFilter = $(e.currentTarget).parents('form');
+           var $formFilter = $(e.currentTarget).closest('form');
 
            this.filter( $formFilter );
         },
@@ -76,8 +90,8 @@ app || (app = {});
         */
         onChecked: function (e) {
 
-            var $formFilter = $(e.currentTarget).parents('form'),
-                $check = $(e.target);
+            var $formFilter = $(e.currentTarget).closest('form'),
+                $check = $(e.target),
                 replaces = {};
 
             replaces[ $check.attr('name') ] = $check.prop('checked');
@@ -90,7 +104,7 @@ app || (app = {});
         */
         onSearchName: function (e) {
 
-            var $formFilter = $(e.currentTarget).parents('form');
+            var $formFilter = $(e.currentTarget).closest('form');
 
             this.filter( $formFilter );
         },
@@ -101,7 +115,7 @@ app || (app = {});
         onCleanFilters: function (e){
 
             e.preventDefault();
-            var $formFilter = $(e.currentTarget).parents('form');
+            var $formFilter = $(e.currentTarget).closest('form');
 
             $formFilter[0].reset();
 

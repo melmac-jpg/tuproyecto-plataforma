@@ -21,7 +21,7 @@
     "imagelightbox": "imagelightbox2#^0.3.4",
     "jcrop": "~0.9.12",
     "jqcloud2": "~2.0.1",
-    "jquery": "~2.1.1",
+    "jquery": "2.1.1",
     "jquery-ui": "jquery.ui#~1.11.4",
     "jQuery.dotdotdot": "^1.8.1",
     "jquery.inputmask": "^3.3.1",
@@ -40,7 +40,8 @@
     "swfobject": "*",
     "underscore": "~1.8.3",
     "wysiwyg.js": "wysiwygjs/wysiwyg.js",
-    "foundation": "5.5.3"
+    "foundation": "5.5.3",
+    "nouislider": "^9.1.0"
   },
   "devDependencies": {}
 }

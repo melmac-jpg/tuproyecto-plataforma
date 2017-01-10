@@ -5,14 +5,9 @@
 <!--[if gt IE 8]><!--> <html class="no-js" lang="es"> <!--<![endif]-->
 	<head>
 		@include('public.meta')
+		{!! HTML::style('css/vendor-landing.min.css') !!}
+		{!! HTML::style('css/landing.css') !!}
 
-<<<<<<< HEAD
-		{!! HTML::style('css/vendor-landing.min.css') !!}
-		{!! HTML::style('css/landing.css') !!}
-=======
-		{!! HTML::style('css/vendor-landing.min.css') !!}
-		{!! HTML::style('css/landing.css') !!}
->>>>>>> 4b311fc2239b7a3fe788221a9f21f0dd58829d7f
 		{!! HTML::style('css/institution/'.$institution->slug_institucion.'_landing.css') !!}
 		{{-- Modernizr --}}
 		{!! HTML::script('js/vendor/modernizr.min.js') !!}
@@ -30,13 +25,9 @@
 		{{-- js libraries --}}
 	    <script>window.document.url = "{{ URL::to('/') }}";</script>
 		{{-- Libraries so: jQuery, underscore, backbone --}}
-<<<<<<< HEAD
+
 		{!! HTML::script('js/vendor/vendor-landing.min.js') !!}
 		{!! HTML::script('js/landing.min.js') !!}
-=======
-		{!! HTML::script('js/vendor/vendor-landing.min.js') !!}
-		{!! HTML::script('js/landing.min.js') !!}
->>>>>>> 4b311fc2239b7a3fe788221a9f21f0dd58829d7f
 
 		@if (Auth::check())
 			{{-- Realtime script --}}

@@ -121,15 +121,25 @@
 			<div class="content-item-list">
 				<h5 class="title-item-list is-hovered ellipsis dark-text"><a href="<%- Route.route('evaluacion.show', {'evaluacion' : nickname_usuario_proyecto, 'phase': url_fase }) %>" title=""><%- nombre_usuario_proyecto %></a></h5>
 				<ul class="no-bullet">
-					<li class="hide-for-mobile-only">
-						<span class="text-sm thin-text gray-base-text linear-span"><%- nombre_convocatoria %></span>
+
+					<li>
+						<span class="text-sm thin-text gray-base-text"><span class="dark-text"><%- nombre_fase %> - <%- nombre_convocatoria %></span></span>
 					</li>
 					<li>
-						<span class="text-sm thin-text gray-base-text">Fase: <span class="dark-text"><%- nombre_fase %></span></span>
+						<span class="text-sm thin-text gray-base-text">Registrado: <span class="dark-text"><%- window.moment([fecha_registro_fase_usuario, hora_registro_fase_usuario].join(' '), "YYYY-MM-DD HH:mm:ss").format("YYYY-MM-DD, h:mm a") %></span></span>
 					</li>
 					<li>
 						<span class="text-sm thin-text gray-base-text">Asignado: <span class="dark-text"><%- window.moment(fecha_asignacion_jurado).format('YYYY-MM-DD') %></span></span>
 					</li>
+					<% if(fecha_evaluacion_jurado) { %>
+						<li>
+							<span class="text-sm thin-text gray-base-text">Fecha evaluación: <span class="dark-text"><%- window.moment(fecha_evaluacion_jurado).format('YYYY-MM-DD') %></span></span>
+						</li>
+					<% } %>
+					<li>
+						<span class="text-sm thin-text gray-base-text">Lugar: <span class="dark-text"><%- lugar_evaluacion_jurado %></span></span>
+					</li>
+
 					<% if(!evaluation) { %>
 						<li>
 							<span class="text-sm thin-header <%- postulation_days >= 20 ? 'alert-text' : (postulation_days >= 15 ? 'warning-text' : 'success-text') %>"><%
@@ -248,6 +258,11 @@
 								<li class="tab-title">
 									<a href="#evaluation-project-program-review" title="{{ transtp('evaluations.titlesurvey') }}" aria-controls="evaluation-project-program-review">{{ transtp('evaluations.titlesurvey') }}</a>
 								</li>
+								<% if( !_.isUndefined(categorias_producto) && _.isObject(categorias_producto) ) { %>
+									<li class="tab-title">
+										<a href="#available-themes" title="Llaves de acceso" aria-controls="available-themes">Llaves de acceso</a>
+									</li>
+								<% } %>
 							</ul>
 						</div>
 
@@ -255,6 +270,20 @@
 							<div id="evaluation-project-form" class="content active">
 								<div class="content-project-evaluation">
 									{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-evaluation-project') ) !!}
+
+										<% if( !_.isNull(promedio_acumulado_evaluacion_emprendimiento) && !_.isUndefined(promedio_acumulado_evaluacion_emprendimiento) && promedio_acumulado_evaluacion_emprendimiento ) { %>
+
+											<div id="content-acomulated-average" class="info-panel-evaluation">
+												{{-- Render acomulated average --}}
+											</div>
+										<% } %>
+
+										<% if( !_.isNull(recomendacion_fase) && !_.isUndefined(recomendacion_fase) && recomendacion_fase != '') { %>
+											<div class="panel-content radius inner-section-evaluation">
+												<p class="clean-bottom text-md lighter-text gray-dark-text"><%- recomendacion_fase %></p>
+											</div>
+										<% } %>
+
 										<dl id="container-item-evaluation" class="inner-contect-evaluation">
 											<!-- Render view id:evaluation-item-tpl -->
 										</dl>
@@ -274,17 +303,47 @@
 												</div>
 											</div>
 										</div>
-										<div class="row">
-											<div class="small-12 columns">
-												<button class="right button xsmall sky-blue radius btn-shadow btn-clean-margin" type="submit"><%- evaluation ? 'Editar' : 'Calificar' %></button>
+										<% if( !window.moment(fecha_evaluacion_jurado).isValid() || window.moment().diff(window.moment(fecha_evaluacion_jurado), 'days') == 0 ) { %>
+											<div class="row">
+												<div class="small-12 columns">
+													<button class="right button xsmall sky-blue radius btn-shadow btn-clean-margin" type="submit"><%- evaluation ? 'Editar' : 'Calificar' %></button>
+												</div>
 											</div>
-										</div>
+										<% } else if(window.moment().diff(window.moment(fecha_evaluacion_jurado), 'days') > 0) { %>
+											<div class="row">
+												<div class="small-12 columns">
+													<p class="text-md gray-dark-text">El periodo para poder evaluar este emprendimiento ha terminado en <span class="dark-text bold-text"><%- window.moment(fecha_evaluacion_jurado).format('YYYY/MM/DD') %></span></p>
+												</div>
+											</div>
+										<% } else { %>
+											<div class="row">
+												<div class="small-12 columns">
+													<p class="text-md gray-dark-text">Podrás evaluar este emprendimiento desde <span class="dark-text bold-text"><%- window.moment(fecha_evaluacion_jurado).format('YYYY/MM/DD') %></span></p>
+												</div>
+											</div>
+										<% } %>
 									{!! Form::close() !!}
 								</div>
 							</div>
 							<div id="evaluation-project-program-review" class="content">
 								<!-- Render program review -->
 							</div>
+							<% if( !_.isUndefined(categorias_producto) && _.isObject(categorias_producto) ) { %>
+								<div id="available-themes" class="content">
+									<p class="text-sm darl-text">Con base en la identificación de las necesidades críticas del emprendedor, los expertos realizaran la recomendación de una o varias de las siguientes temáticas disponibles en las cuales se busca su fortalecimiento para detonar su crecimiento.</p>
+									<div class="panel-content content-project-evaluation with-header radius">
+										<div class="content-header-panel no-border radius-top">
+											<h4 class="hpanel-title clean-header">Temáticas disponibles</h4>
+										</div>
+
+										<ol class="categories-product-list list-separator list-highlighted ordered">
+											<% _.each(categorias_producto, function(categoryProduct){ %>
+												<li><%- categoryProduct %></li>
+											<% }) %>
+										</ol>
+									</div>
+								</div>
+							<% } %>
 						</div>
 					</div>
 				</div>
@@ -299,7 +358,7 @@
 			<div class="content-header-panel no-border radius-top">
 				<h4 class="hpanel-title clean-header"><%- nombre_grupo_item_eval %>
 					<% if( !_.isNull(promedio_conmutado) && !_.isUndefined(promedio_conmutado) ) { %>
-						<span class="text-white thin-text text-center right"><%- promedio_conmutado %></span>
+						<span class="text-white thin-text text-center right"><%- promedio_conmutado %> <%- sigla_grupo_item_eval %></span>
 					<% } %>
 				</h4>
 			</div>
@@ -307,8 +366,11 @@
 			<div id="info-calification-evaluation">
 				<% _.each(items, function (item) { %>
 					<div class="inner-section-evaluation">
+						<% if(subgrupos_evaluacion_emprendimiento && item.nombre_grup_opc_eval_pregunta) { %>
+							<h5 class="bold-header dark-text"><%- item.nombre_grup_opc_eval_pregunta %></h5>
+						<% } %>
 						<% if(item.nombre_item_evaluacion) { %>
-							<h6 class="dark-text"><%- item.nombre_item_evaluacion %></h6>
+							<label class="label single text-md bold-text gray-dark-text"><%- item.nombre_item_evaluacion %></label>
 						<% } %>
 						<% _.each(item.preguntas, function (question) { %>
 
@@ -360,12 +422,12 @@
 									} %>
 								<% } %>
 
-								<label class="label single bold-text text-dmd dark-text"><%= question.texto_pregunta_encuesta %></label>
+								<p class="lighter-text text-md gray-dark-text"><%= question.texto_pregunta_encuesta %></p>
 								<% if(!_.isNull(answerQuestion) && !_.isUndefined(answerQuestion) && answerQuestion != '') { %>
 									<p class="text-md lighter-text gray-dark-text text-justify"><%- answerQuestion %></p>
 								<% } %>
 							<% } else if( question.tipo_pregunta_encuesta ==  window._tp.typeQuestionSurvey['single'] ) { %>
-								<label class="label single bold-text text-dmd dark-text"><%= question.texto_pregunta_encuesta %></label>
+								<p class="lighter-text text-md gray-dark-text"><%= question.texto_pregunta_encuesta %></p>
 								<% if(!_.isNull(question.respuesta) && !_.isUndefined(question.respuesta) && question.respuesta != '') { %>
 									<ul class="disc">
 										<% _.chain(question.opciones).filter(function(option) { return question.respuesta == option.codigo_opcion_encuesta; }).each(function (option) { %>
@@ -374,7 +436,7 @@
 									</ul>
 								<% } %>
 							<% } else if( question.tipo_pregunta_encuesta ==  window._tp.typeQuestionSurvey['multiple'] ) { %>
-								<label class="label single bold-text text-dmd dark-text"><%= question.texto_pregunta_encuesta %></label>
+								<p class="lighter-text text-md gray-dark-text"><%= question.texto_pregunta_encuesta %></p>
 								<ul class="disc">
 									<% _.each(question.opciones, function (option) { %>
 										<li><p class="text-md lighter-text gray-dark-text text-justify"><%- option.texto_opcion_encuesta %></p></li>
@@ -481,5 +543,49 @@
 				</div>
 			</div>
 		<% } %>
+	</script>
+
+	<script type="text/template" id="acomulated-average-evaluation-tpl">
+		<div class="row collapse col-equal-height">
+			<div class="mobile-6 tablet-7 columns">
+				<div class="panel-score-result-desc panel-content inner-section-evaluation">
+					<ul class="no-bullet">
+						<li>
+							<label class="label single text-lg bold-text gray-dark-text">Nombre del evaluador:</label>
+							<p class="thin-text text-md">{{ Auth::user()->getName() }}</p>
+						</li>
+						<li>
+							<label class="label single text-lg bold-text gray-dark-text">Nombre de la postulación:</label>
+							<p class="thin-text text-md"><%- nombre_usuario_proyecto %></p>
+						</li>
+						<% if(window.moment(fecha_evaluacion_jurado).isValid()) { %>
+							<li>
+								<label class="label single text-lg bold-text gray-dark-text">Fecha de evaluación:</label>
+								<p class="thin-text text-md"><%- window.moment(fecha_evaluacion_jurado).format('YYYY-MM-DD') %></p>
+							</li>
+						<% } %>
+					</ul>
+				</div>
+			</div>
+			<div class="mobile-6 tablet-5 columns">
+				<div class="panel-score-result-value panel-content content-project-evaluation inst-bgcolor-secondary">
+
+					<table class="data-result-average highlight-light">
+						<tbody>
+							<tr>
+								<td class="thin-text white-text"><h5 class="white-text bold-header">PROMEDIO TOTAL</h5></td>
+								<td class="text-md thin-text white-text text-right"><%- promedio_total_acumulado %></td>
+							</tr>
+							<% _.each(promedio_acumulado, function(item){ %>
+								<tr>
+									<td class="text-md thin-text white-text"><%- item.nombre_item %></td>
+									<td class="text-md thin-text white-text text-right"><%- item.promedio_item %></td>
+								</tr>
+							<% }) %>
+						</tbody>
+					</table>
+				</div>
+			</div>
+		</div>
 	</script>
 @stop

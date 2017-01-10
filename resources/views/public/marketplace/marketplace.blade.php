@@ -3,34 +3,23 @@
 @section('content')
 	<section id="marketplace-wrapper">
 
-		<div class="fx-main-content">
-			<div class="fx-col-left is-hide">
-				<div id="side-menu-filter" class="filter-slide-sidenav-left">
-					{{-- Render side menu filter --}}
-				</div>
+		<div class="row">
+			<div class="mobile-10 columns">
+				<div class="navegation-bc"></div>
 			</div>
-			<div class="fx-col-content">
-				<div class="row">
-					<div class="mobile-10 columns">
-						<div class="navegation-bc"></div>
-					</div>
-					<div class="mobile-2 columns">
-						@include('public/social')
-					</div>
-				</div>
-
-				<section id="marketplace-content" class="marketplace-content">
-					{{-- MarketPlace dinamic content --}}
-					@yield('marketplace.content')
-				</section>
+			<div class="mobile-2 columns">
+				@include('public/social')
 			</div>
-
 		</div>
+
+		<section id="marketplace-content" class="marketplace-content">
+			{{-- MarketPlace dinamic content --}}
+			@yield('marketplace.content')
+		</section>
 
 	</section>
 
 	{{-- modal crop image product --}}
-
 	<div id="modal-image-product" class="reveal-modal-main xmedium clearfix" data-reveal>
 		{{-- Title modal --}}
 		{!! Form::open(array('url' => null, 'method' => 'POST', 'id' => 'form-product-crop'))  !!}
@@ -41,16 +30,17 @@
 			<div class="content-modal">
 				<div class="row">
 					<div class="tablet-6 columns">
-						<label class="label-terms">Ajustar la imagen</label>
-						<div id="uploader-image-product" class="uploader-img-product"></div>
+						<label class="label single bold-text inst-color-secondary">Ajustar la imagen</label>
+						<div id="uploader-image-product" class="uploader-img-product uploader-image"></div>
 					</div>
 					<div class="tablet-6 columns">
-						<label class="label-terms">Vista previa</label>
+						<label class="label single bold-text inst-color-secondary">Vista previa</label>
+						<span class="text-xmd light-text">Tamaño real de la imagen (646px X 374px)</span>
 					</div>
 				</div>
 				<div class="row">
 					<div class="tablet-6 columns">
-						<div id="image-crop-product" class="crop-product-img">
+						<div id="image-crop-product" class="crop-product-img crop-load-img">
 							<img id="image-product-tocrop" src="" class="image-to-crop" />
 						</div>
 

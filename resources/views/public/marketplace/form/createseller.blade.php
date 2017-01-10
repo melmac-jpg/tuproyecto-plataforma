@@ -78,8 +78,8 @@
 					</div>
 					<br>
 					<div class="row collapse">
-						<div class="small-12 tablet-4 tablet-centered columns">
-							{!! Form::submit('Ser Vendedor', ['class' => 'button medium sky-blue expand btn-shadow radius']) !!}
+						<div class="small-12 tablet-4 tablet-centered columns save-section">
+							{!! Form::submit('Ser Vendedor', ['class' => 'button medium sky-blue expand btn-shadow radius btn-clean-margin']) !!}
 						</div>
 					</div>
 				{!! Form::close() !!}

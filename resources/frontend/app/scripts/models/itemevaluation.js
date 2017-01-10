@@ -14,9 +14,9 @@ app || (app = {});
         urlRoot: function () {
             return window.Misc.urlFull( Route.route('evaluacion.index') );
         },
-        idAttribute: 'codigo_item_evaluacion',
+        idAttribute: 'codigo_grupo_item_eval',
         defaults: {
-            // 
+            //
         },
 
         /**

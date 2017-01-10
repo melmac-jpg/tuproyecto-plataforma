@@ -8,7 +8,6 @@
 
 	{!! HTML::style('css/vendor.min.css') !!}
 	@if( !in_array(Request::segment(1), ['muro', 'foro']) )
-
 		{!! HTML::style('css/application.css') !!}
 	@else
 		{!! HTML::style('css/app.css') !!}
@@ -33,7 +32,7 @@
 	<![endif]-->
 
 	{{-- preloader full screen --}}
-	<div id="preloader-wrapper">
+	{{-- <div id="preloader-wrapper">
 		<div id="preloader">
 			<div class="spinner-preloader">
 				<div class="double-bounce1"></div>
@@ -45,7 +44,7 @@
 			<div class="preloader-section loader-section-0"></div>
 			<div class="preloader-section loader-section-1"></div>
 		</div>
-    </div>
+    </div> --}}
 
 	{{-- Header Site --}}
 	<header id="header-wrap" class="fixed">
@@ -101,7 +100,6 @@
 	{{-- js libraries --}}
     <script>window.document.url = "{{ URL::to('/') }}";</script>
     {{-- Libraries so: jQuery, foundation, underscore, backbone --}}
-
 	{!! HTML::script('js/vendor/vendor.min.js') !!}
 	{!! HTML::script('js/app.min.js') !!}
 

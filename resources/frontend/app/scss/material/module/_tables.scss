@@ -56,6 +56,18 @@ table {
 		}
 	}
 
+	&.highlight-light {
+		tr {
+			&:hover {
+				background-color: rgba($white, .3);
+			}
+
+			td, th {
+				@include border-radius(0px);
+			}
+		}
+	}
+
 	&.table-content {
 
 		thead {
@@ -71,6 +83,8 @@ table {
 			background: transparent;
 
 			th, td {
+				@include border-radius(0px);
+
 				> i {
 					font: {
 						size: rem-calc(16);

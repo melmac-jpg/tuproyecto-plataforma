@@ -1,5 +1,5 @@
 /**
-* Class LikeView extend of Backbone View
+* Class LikeView extends of Backbone View
 * @author TuProyecto || Desarrollador : @krobing
 * @link http://TuProyecto.com
 */
