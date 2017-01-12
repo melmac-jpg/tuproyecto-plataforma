@@ -1,0 +1,25 @@
+%amcham-banner {
+	/*
+	* Banner landing
+	* ---------------
+	*/
+	#{$banner-land-top}{
+
+		// banner background image
+		.content-image-banner {
+
+			@media #{$tablet-up} {
+				background-image: url('https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/amcham/amcham-header-landing-img-2.jpg');
+			}
+
+			@media #{$medium-up} {
+				background-image: url('https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/amcham/amcham-header-landing-img-1.jpg');
+			}
+		}
+
+		// banner central content
+		.content-banner {
+			margin-top: rem-calc(-102);
+		}
+	}
+}
