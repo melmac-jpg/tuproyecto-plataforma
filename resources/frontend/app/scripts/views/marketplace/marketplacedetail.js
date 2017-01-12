@@ -159,7 +159,7 @@ app || (app = {});
 				typeof window.initComponent.initConfigForm();
 
 			// summary product for view more
-			window.Misc.showMore({'container': this.$('.text-summary-product'), 'maxlen': 200});
+			window.Misc.showMore({'container': this.$('.text-summary-product'), 'maxlen': 350});
 		},
 
 		/**

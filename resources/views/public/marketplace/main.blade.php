@@ -122,74 +122,59 @@
 
 	{{-- Section Products --}}
 	<script type="text/template" id="marketplace-list-tpl">
-		{{-- marketplace trending --}}
-		<% if( jQuery.inArray(tab, ['browse', 'createSeller']) !== -1 ) { %>
-			<div id="content-trending-marketplace">
-				<div class="row">
-					<div class="small-12 columns">
-						<div id="content-marketplace-trending-list" class="content-data-list content-marketplace-trending-list">
-							<h6 class="title-block-market bold-header sky-blue"><i class="mdi mdi-star mdi-21 vbottom"></i>Destacados</h6>
-							@include('public.noresults', ['message' => 'No hay productos destacados'])
 
-							<ul id='marketplace-product-trending-list' class="small-block-grid-3 medium-block-grid-5 browse-list-mask browse-list-marketplaces-trending slick-browse">
-								<!-- Render marketplace Trending list -->
-							</ul>
-						</div>
-					</div>
-				</div>
-			</div>
-		<% } %>
-
-		{{-- submenu navigation marketplace --}}
-		<div id="marketplace-submenu-nav">
+		{{-- Top marketplace header --}}
+		<div class="content-header-panel no-shadow with-gradient header-section">
 			<div class="row">
 				<div class="small-12 columns">
-					<div id="marketplace-submenu-tabs" class="clearfix">
-						<ul id="marketplace-tabs-filter" class="tabs-sub-nav tabs-route" data-tab data-tab-init="is_hover:false">
-							<li class="tab-title <%- tab == 'browse' ? 'active' : '' %>">
-								<a href="<%- Route.route('marketplace.index')%>" title="Catálogo" aria-controls="catalogo-marketplace">Catálogo</a>
-							</li>
-							@if( Auth::check() )
-								<li class="tab-title <%- tab == 'myBuys' ? 'active' : '' %>">
-									<a href="<%- Route.route('marketplace.compras.index')%>" title="Mis Compras" aria-controls="my-purchases">Mis Compras</a>
-								</li>
-								<li class="tab-title <%- tab == 'mySales' ? 'active' : '' %>">
-									<a href="<%- Route.route('marketplace.ventas.index')%>" title="Mis Ventas" aria-controls="my-sales">Mis Ventas</a>
-								</li>
-								{{-- <li class="tab-title <%- tab == 'myFavorites' ? 'active' : '' %>">
-									<a href="<%- Route.route('marketplace.favoritos.index')%>" title="Mis Favoritos" aria-controls="my-favorites">Mis Favoritos</a>
-								</li> --}}
-								@if( Auth::user()->hasRole(['seller']) )
-									<li class="tab-title right <%- tab == 'createProduct' ? 'active' : '' %>">
-										<a href="<%- Route.route('marketplace.create') %>" class="link-option-submenu">
-											<i class="mdi mdi-shopping mdi-21 vcenter icon-tab"></i>
-											Crear Producto
-										</a>
-									</li>
-								@endif
-							@endif
-						</ul>
-					</div>
+					<h2 class="clean-header thin-header hpanel-title white-text">
+						Marketplace
+						<span class="icon-circle xsmall sky-blue icon-24 vcenter icon-hpanel">
+							<i class="mdi mdi-cart-outline"></i>
+						</span>
+					</h2>
 				</div>
 			</div>
 		</div>
 
-		{{-- content create seller --}}
-		@if( Auth::check() && Auth::user()->hasRole(['seller']) === false )
-			<div id="content-create-seller">
-				<div class="row">
-					<div class="small-12 columns">
-						<p class="text-md clean-bottom text-center">
-							Aún no eres un proveedor. <a href="<%- Route.route('marketplace.ventas.create') %>" class="button xtiny sky-blue radius btn-shadow btn-lowerc btn-bold">Sé un proveedor</a> Crea productos para publicarlos.
-						</p>
-					</div>
+		{{-- submenu navigation marketplace --}}
+		<div id="marketplace-submenu-nav" class="wrapper-submenu-section inst-endbgcolor-secondary">
+			<div class="row">
+				<div class="small-12 columns">
+					<ul id="marketplace-tabs-filter" class="tabs-sub-nav-alt tabs-route" data-tab data-tab-init="is_hover:false">
+						<li class="tab-title <%- tab == 'browse' ? 'active' : '' %>">
+							<a href="<%- Route.route('marketplace.index')%>" title="Catálogo" aria-controls="catalogo-marketplace">Catálogo</a>
+						</li>
+						@if( Auth::check() )
+							<li class="tab-title <%- tab == 'myBuys' ? 'active' : '' %>">
+								<a href="<%- Route.route('marketplace.compras.index')%>" title="Mis Compras" aria-controls="my-purchases">Mis Compras</a>
+							</li>
+							<li class="tab-title <%- tab == 'mySales' ? 'active' : '' %>">
+								<a href="<%- Route.route('marketplace.ventas.index')%>" title="Mis Ventas" aria-controls="my-sales">Mis Ventas</a>
+							</li>
+							<li class="tab-title <%- tab == 'myProducts' ? 'active' : '' %>">
+								<a href="<%- Route.route('marketplace.misproductos.index')%>" title="Mis Productos" aria-controls="catalogo-marketplace">Mis Productos</a>
+							</li>
+							<li class="tab-title <%- tab == 'myFavorites' ? 'active' : '' %>">
+								<a href="<%- Route.route('marketplace.favoritos.index')%>" title="Mis Favoritos" aria-controls="catalogo-marketplace">Mis Favoritos</a>
+							</li>
+							@if( Auth::user()->hasRole(['seller']) )
+								<li class="tab-title right <%- tab == 'createProduct' ? 'active' : '' %>">
+									<a href="<%- Route.route('marketplace.create') %>" class="link-option-submenu">
+										<i class="mdi mdi-shopping mdi-21 vcenter icon-tab"></i>
+										Crear Producto
+									</a>
+								</li>
+							@endif
+						@endif
+					</ul>
 				</div>
 			</div>
-		@endif
+		</div>
 
 		{{-- marketplace content main --}}
 		<div id="marketplace-content-main">
-			<div class="row">
+			<div class="row mobile-collapse tablet-uncollapse">
 				<div class="small-12 columns">
 					<div class="fx-main-content">
 						<div class="fx-col-left">
@@ -201,51 +186,90 @@
 						</div>
 
 						<div class="fx-col-content">
-							<div class="tabs-content section-content-marketplace">
-								<section class="content <%- $.inArray(tab,['createSeller','browse']) != -1 ? 'active' : '' %>" id="catalogo-marketplace">
-									<div id="content-marketplace-list" class="content-browse-list content-data-list h-hollow-top">
-										@include('public.noresults')
-										<ul id='marketplace-product-list' class="mobile-block-grid-1 small-block-grid-2 medium-block-grid-3 xxlarge-block-grid-4 browse-list-mask browse-list-marketplaces">
-											<!-- Render marketplace list -->
-										</ul>
-									</div>
-								</section>
-								@if( Auth::check() )
-									<section class="content <%- $.inArray(tab,['createProduct']) != -1 ? 'active' : '' %>" id="create-product-marketplace">
-											{{-- Render create product form--}}
-									</section>
-									<section class="content h-hollow-top <%- $.inArray(tab,['myBuys']) != -1 ? 'active' : '' %>" id="my-purchases">
-										<div class="wrap-pagination clearfix">
-											{{-- Render Pagination--}}
-										</div>
-										<div class="content-data-list">
-											@include('public.noresults')
-											<ul id='my-purchases-list' class="mobile-block-grid-1 browse-list-info list-my-purchases">
-												<!-- Render mypurchases list -->
-											</ul>
-										</div>
-
-										<div class="wrap-pagination clearfix">
-											{{-- Render Pagination--}}
-										</div>
-									</section>
-									@if( Auth::user()->hasRole(['seller']) )
-										<section class="content <%- $.inArray(tab,['mySales']) != -1 ? 'active' : '' %>" id="my-sales">
-											<div class="wrap-pagination clearfix">
-												{{-- Render Pagination--}}
-											</div>
-											<div class="content-data-list">
-												@include('public.noresults')
-												<ul id='my-sales-list' class="mobile-block-grid-1 browse-list-info list-my-sales">
-													<!-- Render mysales list -->
+							{{-- marketplace trending --}}
+							<% if( jQuery.inArray(tab, ['browse', 'createSeller']) !== -1 ) { %>
+								<div id="content-trending-marketplace">
+									<div class="row">
+										<div class="small-12 columns">
+											<div id="content-marketplace-trending-list" class="content-data-list content-marketplace-trending-list">
+												@include('public.noresults', ['message' => 'No hay productos destacados'])
+												<ul id='marketplace-product-trending-list' class="mobile-block-grid-1 small-block-grid-3 medium-block-grid-5 browse-list-mask browse-list-marketplaces-trending slick-browse adaptive-images">
+													<!-- Render marketplace Trending list -->
 												</ul>
 											</div>
-											<div class="wrap-pagination clearfix">
-												{{-- Render Pagination--}}
+										</div>
+									</div>
+								</div>
+
+								<div class="row">
+									<div class="small-12 columns">
+										<hr class="h-hollow-top">
+									</div>
+								</div>
+							<% } %>
+
+							{{-- content create seller --}}
+							@if( Auth::check() && Auth::user()->hasRole(['seller']) === false )
+								<div id="content-create-seller">
+									<div class="row">
+										<div class="small-12 columns">
+											<p class="text-md clean-bottom text-center">
+												Aún no eres un proveedor. <a href="<%- Route.route('marketplace.ventas.create') %>" class="button xtiny sky-blue radius btn-shadow btn-lowerc btn-bold">Sé un proveedor</a> Crea productos para publicarlos.
+											</p>
+										</div>
+									</div>
+								</div>
+							@endif
+
+							<div class="row">
+								<div class="small-12 columns">
+									{{-- section marketplace content --}}
+									<div class="tabs-content section-content-marketplace">
+										<section class="content <%- $.inArray(tab,['createSeller','browse']) != -1 ? 'active' : '' %>" id="catalogo-marketplace">
+											<div id="content-marketplace-list" class="content-browse-list content-data-list">
+												@include('public.noresults')
+												<ul id='marketplace-product-list' class="mobile-block-grid-1 small-block-grid-2 medium-block-grid-3 xxlarge-block-grid-4 browse-list-mask browse-list-marketplaces responsive-browse">
+													<!-- Render marketplace list -->
+												</ul>
 											</div>
 										</section>
-									@endif
-									@endif
+										@if( Auth::check() )
+											<section class="content <%- $.inArray(tab,['createProduct']) != -1 ? 'active' : '' %>" id="create-product-marketplace">
+													{{-- Render create product form--}}
+											</section>
+											<section class="content h-hollow-top <%- $.inArray(tab,['myBuys']) != -1 ? 'active' : '' %>" id="my-purchases">
+												<div class="wrap-pagination clearfix">
+													{{-- Render Pagination--}}
+												</div>
+												<div class="content-data-list">
+													@include('public.noresults')
+													<ul id='my-purchases-list' class="mobile-block-grid-1 browse-list-info list-my-purchases">
+														<!-- Render mypurchases list -->
+													</ul>
+												</div>
+
+												<div class="wrap-pagination clearfix">
+													{{-- Render Pagination--}}
+												</div>
+											</section>
+											@if( Auth::user()->hasRole(['seller']) )
+												<section class="content <%- $.inArray(tab,['mySales']) != -1 ? 'active' : '' %>" id="my-sales">
+													<div class="wrap-pagination clearfix">
+														{{-- Render Pagination--}}
+													</div>
+													<div class="content-data-list">
+														@include('public.noresults')
+														<ul id='my-sales-list' class="mobile-block-grid-1 browse-list-info list-my-sales">
+															<!-- Render mysales list -->
+														</ul>
+													</div>
+													<div class="wrap-pagination clearfix">
+														{{-- Render Pagination--}}
+													</div>
+												</section>
+											@endif
+										@endif
+									</div>
 								</div>
 							</div>
 						</div>
@@ -258,34 +282,39 @@
 
 	{{-- item MarketPlace Trending list --}}
 	<script type="text/template" id="trending-product-item-list-tpl">
-		<div class="item-wrap-list">
-			<div class="row col-equal-height">
-				<div class="mobile-3 columns">
+		<div class="item-wrap-list radius">
+			<div class="row collapse col-equal-height">
+				<div class="mobile-4 small-3 columns">
 					<div class="top-item-list no-border">
 						<a href="<%- Route.route('marketplace.show', {'marketplace': url_producto}) %>" title="<%- nombre_producto %>" class="item-thumb">
 							<img src="<%= imagen_producto %>" alt="<%= nombre_producto %>"/>
 						</a>
 					</div>
 				</div>
-				<div class="mobile-9 columns">
-					<div class="content-item-list no-border text-left">
-						<h5 class="title-trending-marketplace sky-blue bold-header">
-							<a href="<%- Route.route('marketplace.show', {'marketplace': url_producto}) %>" title="<%- nombre_producto %>">
+				<div class="mobile-8 small-9 columns">
+					<div class="content-item-list">
+						<h6 class="title-trending-marketplace bold-header">
+							<a href="<%- Route.route('marketplace.show', {'marketplace': url_producto}) %>" title="<%- nombre_producto %>" class="dark-text is-hovered">
 								<%- nombre_producto %>
 							</a>
-						</h5>
-						<p class="text-md thin-text"><%- window.Misc.maxLen(resumen_producto, 200) %>
-							<ul class="no-bullet options-bottom-item">
-								<li>
-									<span class="dark-text bold-text"><%- precio_producto > 0 ? window.copCurrency(precio_producto) : ''%></span>
-									<span class="dark-text bold-text"><%- puntos_producto > 0 ? 'Pts'+puntos_producto : ''%></span>
+						</h6>
+						<p class="desc-trending-product text-md thin-text ellipsis"><%- resumen_producto %></p>
+
+						<div class="bottom-item-list">
+							<ul class="inline-list-grid options-bottom-item">
+								<li class="text-left">
+									<ul class="inline-list-items">
+										<li>
+											<span class="gray-dark-text heavy-text text-xlg"><%- precio_producto > 0 ? window.copCurrency(precio_producto) : ''%></span>
+											<span class="gray-dark-text heavy-text text-xlg"><%- puntos_producto > 0 ? puntos_producto + 'Puntos' : ''%></span>
+										</li>
+										<li>
+											<i class="mdi mdi-star mdi-24 sky-blue vtop tip-top radius" data-tooltip aria-haspopup="true" title="Destacado"></i>
+										</li>
+									</ul>
 								</li>
-								<li>
-									<div class="row">
-										<div class="mobile-4 columns end">
-											<a href="<%- Route.route('marketplace.show', {'marketplace': url_producto}) %>" class="button expand small sky-blue btn-lowerc btn-bold btn-shadow radius">Adquirir</a>
-										</div>
-									</div>
+								<li class="text-right">
+									<a href="<%- Route.route('marketplace.show', {'marketplace': url_producto}) %>" class="button tiny sky-blue btn-shadow radius">Adquirir</a>
 								</li>
 							</ul>
 						</div>
@@ -309,27 +338,57 @@
 						<%- nombre_producto %>
 					</a>
 				</h5>
-			</div>
-			<div class="bottom-item-mask">
-				<ul class="inline-list-grid align-center">
-					<% if(owner){ %>
-						<li >
-							<ul id="buttons-marketplace-product-action" class="no-bullet left states-product-browse">
-								{{-- Render buttoms follows --}}
+				<div class="bottom-item-mask hide-for-small-up">
+					<ul class="list-info-data no-bullet">
+						<li>
+							<span class="gray-dark-text heavy-text text-dmd"><%- precio_producto > 0 ? window.copCurrency(precio_producto) : ''%></span>
+							<span class="gray-dark-text heavy-text text-dmd"><%- puntos_producto > 0 ? puntos_producto+' <em class="gray-light-text text-ms">Pts</em>' : ''%></span>
+						</li>
+						<li>
+							<ul class="inline-list-grid no-bullet">
+								<% if(owner){ %>
+									<li>
+										<ul id="buttons-marketplace-product-action" class="no-bullet left states-product-browse">
+											{{-- Render buttoms follows --}}
+										</ul>
+									</li>
+								<% }else{  %>
+									<li class="text-left has-image">
+										<a href="#" title="Añadir a favoritos" class="post-favorite-icon TPfavoritelink gray-light-text"><i class="mdi mdi-heart-outline mdi-24 vcenter"></i></a>
+									</li>
+									<li class="text-right has-image">
+										<a href="<%- Route.route('marketplace.show', {'marketplace': url_producto}) %>" class="inst-color-secondary upper-text text-md">Adquirir</a>
+									</li>
+								<% } %>
 							</ul>
 						</li>
-					<% }else{  %>
-						<li class="text-left">
-							<span class="gray-dark-text heavy-text"><%- precio_producto > 0 ? window.copCurrency(precio_producto) : ''%></span>
-							<span class="gray-dark-text heavy-text"><%- puntos_producto > 0 ? puntos_producto+' <em class="gray-light-text text-ms">Pts</em>' : ''%></span>
-						</li>
-						<li class="has-image text-right">
-							<a href="#" title="Añadir a favoritos" class="post-favorite-icon TPfavoritelink gray-light-text"><i class="mdi mdi-heart-outline mdi-24 vcenter"></i></a>
-						</li>
-						<li class="text-right has-image">
-							<a href="<%- Route.route('marketplace.show', {'marketplace': url_producto}) %>" class="button tiny white-skyblue btn-lowerc btn-shadow radius btn-clean-margin is-hovered">Adquirir</a>
-						</li>
-					<% } %>
+					</ul>
+				</div>
+			</div>
+			<div class="bottom-item-mask">
+				<ul class="list-info-data no-bullet">
+					<li>
+						<span class="gray-dark-text heavy-text text-xlg"><%- precio_producto > 0 ? window.copCurrency(precio_producto) : ''%></span>
+						<span class="gray-dark-text heavy-text text-xlg"><%- puntos_producto > 0 ? puntos_producto+' <em class="gray-light-text text-ms">Pts</em>' : ''%></span>
+					</li>
+					<li>
+						<ul class="inline-list-grid no-bullet">
+							<% if(owner){ %>
+								<li>
+									<ul id="buttons-marketplace-product-action" class="no-bullet left states-product-browse">
+										{{-- Render buttoms follows --}}
+									</ul>
+								</li>
+							<% }else{  %>
+								<li class="text-left has-image">
+									<a href="#" title="Añadir a favoritos" class="post-favorite-icon TPfavoritelink gray-light-text"><i class="mdi mdi-heart-outline mdi-24 vcenter"></i></a>
+								</li>
+								<li class="text-right has-image">
+									<a href="<%- Route.route('marketplace.show', {'marketplace': url_producto}) %>" class="inst-color-secondary upper-text text-md">Adquirir</a>
+								</li>
+							<% } %>
+						</ul>
+					</li>
 				</ul>
 			</div>
 		</div>
@@ -353,62 +412,112 @@
 		<div id="wrapper-detail-product" class="wrapper-detail-product">
 
 			<div id="top-product-detail" class="top-product-detail">
-				<div class="row">
-					<div class="small-6 columns">
-						<div id="product-main-image" class="wrapper-image-edit image-area-drop product-img-main">
-							{{-- Render image template--}}
-						</div>
+				<div class="row col-equal-height">
+					<div class="tablet-6 columns">
+						<div class="card card-product-detail">
+							<div id="product-main-image" class="wrapper-image-edit image-area-drop product-img-main">
+								{{-- Render image template--}}
+							</div>
 
-						<ul id="product-gallery-marketplace" class="mobile-block-grid-3 tablet-block-grid-6 slick-gallery">
-							{{-- Render gallery --}}
-						</ul>
-						<% if(owner){ %>
-							<div id="opt-edit-gallery-product" class="editable-item">
-								<input type="checkbox" name="edit-gallery-product" id="edit-gallery-product" value="0" class="">
-								<label for="edit-gallery-product">Galería editable</label>
-							</div>
-						<% } %>
-					</div>
-					<div class="small-6 columns">
-						<div class="info-product-detail">
-							<div id="product-infobasic-container" class="editable-item edit-field" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:left" aria-expanded="false" data-edit-template="infobasic">
-								{{-- Render info basic --}}
-							</div>
-							<div id="product-summary-container" class="editable-item">
-								{{-- Render info summary --}}
-							</div>
-							<% if(!_.isUndefined(entidad_usuario) && !_.isNull(entidad_usuario)) { %>
-								<div id="product-infoentity-container" class="editable-item">
-									{{-- Render info entity --}}
+							<div class="card-content product-info-detail">
+								<ul id="product-gallery-marketplace" class="mobile-block-grid-3 tablet-block-grid-6 slick-gallery">
+									{{-- Render gallery --}}
+								</ul>
+								<% if(owner){ %>
+									<div id="opt-edit-gallery-product" class="editable-item">
+										<input type="checkbox" name="edit-gallery-product" id="edit-gallery-product" value="0" class="">
+										<label for="edit-gallery-product">Galería editable</label>
+									</div>
+								<% } %>
+								<div id="product-infobasic-container" class="editable-item edit-field" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:left" aria-expanded="false" data-edit-template="infobasic">
+									{{-- Render info basic --}}
 								</div>
-							<% } %>
-							<div id="product-infoclasification-container" class="editable-item">
-								{{-- Render info clasificacion--}}
+							</div>
+
+							<div class="card-action product-action-detail">
+								<ul class="inline-list-grid align-center">
+									<li>
+										<!-- <div id="product-location-container" class="editable-item">
+											Render info location
+										</div> -->
+									</li>
+									<li>
+										<ul class="text-right product-icons-shared social-box-icons">
+											<li>
+												<a href="#" title="Añadir a favoritos" class="post-favorite-icon TPfavoritelink">
+													<i class="mdi mdi-heart-outline mdi-24"></i>
+												</a>
+											</li>
+											<li>
+												<ul id="drop-shared-social-product" class="drop-shared-social-product opts-action-dropdown drop-shared-social no-arrow items-wrap radius" data-dropdown-content aria-hidden="true">
+													<li class="text-center">
+														<label class="label single gray-base-text">Compartir en redes:</label>
+														<ul class="inline-list-grid align-top">
+															<li class="text-center">
+																<a href="http://www.facebook.com/share.php?u=<%- window.Misc.urlFull( Route.route( 'proyecto.proyecto', {proyecto: 'url_nickname'}) ) %>&title=<%- 'nombre_usuario' %>" title="Compartir en facebook" class="tp_facebook_share">
+																	<i class="mdi mdi-facebook mdi-21 facebook"></i>
+																</a>
+															</li>
+															<li class="text-center">
+																<a href="http://www.linkedin.com/shareArticle?mini=true&url=<%= window.Misc.urlFull( Route.route( 'proyecto.proyecto', {proyecto: 'url_nickname'}) ) %>&title=<%- 'nombre_usuario' %>&source=DOMAIN" title="Compartir en linkedin" class="tp_linkedin_share">
+																	<i class="mdi mdi-linkedin mdi-21 linkedin"></i>
+																</a>
+															</li>
+															<li class="text-center">
+																<a href="http://twitter.com/intent/tweet?status=<%- 'nombre_usuario' %>+<%- window.Misc.urlFull( Route.route( 'proyecto.proyecto', {proyecto: 'url_nickname'}) ) %>" title="Compartir en twitter" class="">
+																	<i class="mdi mdi-twitter mdi-21 twitter"></i>
+																</a>
+															</li>
+														</ul>
+													</li>
+												</ul>
+												<a title="Compartir" data-dropdown="drop-shared-social-product" aria-controls="drop-shared-social-product" data-options="align:bottom;is_hover:false;hover_timeout:500">
+													<i class="mdi mdi-share-variant mdi-21"></i>
+												</a>
+											</li>
+											<li>
+												<ul id="drop-liked-product" class="post-social-shared product-shared-list clearfix md-dropdown drop-strip radius" data-dropdown-content>
+													<li>
+														<span class="lighter-text light-text">A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
+													</li>
+												</ul>
+												<a class="data-post-share TPlikelink no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta" data-dropdown="drop-liked-product" aria-controls="drop-liked-product" data-options="align:top;is_hover:true;hover_timeout:500">
+													<i class="mdi mdi-thumb-up-outline mdi-21"></i>
+													<span class="data-count-likes text-xmd"><%- contador_like %></span>
+												</a>
+											</li>
+										</ul>
+									</li>
+								</ul>
 							</div>
 						</div>
-
-						<div class="text-left">
-							@if ( Auth::check() )
-								<ul id="drop-liked-product" class="post-social-shared product-shared-list clearfix md-dropdown drop-strip radius" data-dropdown-content>
+					</div>
+					<div class="tablet-6 columns">
+						<div class="card card-product-detail-info">
+							<div class="card-content product-info-detail info-product-detail">
+								<ul class="product-list-info no-bullet">
 									<li>
-										<span class="lighter-text light-text">A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
+										<h6 class="dark-text bold-header">Descripción de producto</h6>
+										<div id="product-summary-container" class="editable-item">
+											{{-- Render info summary --}}
+										</div>
+									</li>
+									<% if(!_.isUndefined(entidad_usuario) && !_.isNull(entidad_usuario)) { %>
+										<li>
+											<h6 class="dark-text bold-header">Entidad</h6>
+											<div id="product-infoentity-container" class="editable-item">
+												{{-- Render info entity --}}
+											</div>
+										</li>
+									<% } %>
+									<li>
+										<h6 class="dark-text bold-header">Otra información</h6>
+										<div id="product-infoclasification-container" class="editable-item">
+											{{-- Render info clasificacion--}}
+										</div>
 									</li>
 								</ul>
-
-								<ul class="social-box-icons inline-list-grid align-center">
-									<li>
-										<a href="#" class="button xtiny radius btn-shadow btn-resetc data-post-share TPlikelink no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta" data-dropdown="drop-liked-product" aria-controls="drop-liked-product" data-options="align:top;is_hover:true;hover_timeout:500">
-											<i class="mdi mdi-thumb-up-outline mdi-24 icon-btn"></i>
-											<span class="data-count-likes text-md"><%- contador_like %></span>
-										</a>
-									</li>
-									<li>
-										<a href="#" title="Añadir a favoritos" class="button xtiny radius btn-shadow btn-resetc post-favorite-icon TPfavoritelink">
-											<i class="mdi mdi-heart-outline mdi-24"></i>
-										</a>
-									</li>
-								</ul>
-							@endif
+							</div>
 						</div>
 					</div>
 				</div>
@@ -416,70 +525,51 @@
 
 			<div class="content-product-detail">
 				@if (Auth::check())
-					<div class="row">
-						<div class="small-12 columns">
-							<div class="content-state-product">
-								<% if(owner){ %>
+					<% if(owner){ %>
+						<div class="row">
+							<div class="small-12 columns">
+								<div class="content-state-product">
 									<ul id="buttons-marketplace-product-action" class="inline-list-grid align-top">
 										{{-- Render buttons follows --}}
 									</ul>
-								<% } %>
+								</div>
 							</div>
 						</div>
-					</div>
+					<% } %>
 				@endif
+
 				<div class="row">
 					<div class="tablet-6 columns">
 						<div id="section-content-product-detail" class="panel-content radius">
-							<div class="row valign-middle">
-								<div class="small-12 columns">
-									<label class="label single gray-dark-text bold-text text-md">Sobre el proveedor</label>
-									</br></br>
-									<ul class="inline-list-grid filter-result-user-card align-top no-bullet">
-										<li class="has-image">
-											<a href="<%= window.Misc.urlFull( url_profile ) %>" class="post-avatar" title="<%- nombre_usuario %>">
-												<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>" class="rounded-img size45">
-											</a>
-										</li>
-										<li>
-											<ul class="no-bullet">
-												<li>
-													<a href="<%= window.Misc.urlFull( url_profile  ) %>" title="<%- nombre_usuario %>" class="name-user text-md">
-														<%- nombre_usuario %>
-													</a>
-												</li>
-												<li>
-													<span class="light-text text-sm">
-														<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
-															<span><%- nombre_ciudad %>, <%- nombre_pais %></span><span class="vertical-separator">&VerticalSeparator;</span>
-														<% } %>
-														<a href="<%= window.Misc.urlFull( url_profile ) %>" class="dark-text"><%- window.Misc.strToNickname(nickname_usuario) %>
-														</a>
-													</span>
-												</li>
-												<li>
-													<ul class="list-circles-entrepreneurship no-bullet">
-														@foreach(App\RolInstitucion::getRoles() as $rol)
-															<% if( $.inArray({{ $rol->id }}, JSON.parse(rol_usuario_institucion)) != -1 ){ %>
-																<li class="rol-type-{{ $rol->id }} <%- $.inArray({{ $rol->id }}, JSON.parse(rol_usuario_institucion)) != -1 ? 'has-rol' : '' %>">
-																	<span class="circle-entrepreneurship tiny icon-12" title="{{ $rol->title }}">
-																		<i class="{{ $rol->icono_rol ?: 'mdi mdi-checkbox-blank-circle' }}"></i>
-																	</span>
-																</li>
-															<% } %>
-														@endforeach
-														<span class="text-xsm "><%- profesion_usuario %></span>
-													</ul>
-												<li>
-											</ul>
-										</li>
-									</ul>
-								</div>
+							<h6 class="gray-dark-text bold-header">Sobre el proveedor</h6>
+
+							<div class="card-user-product-detail card-user-info">
+								<ul class="inline-list-grid align-center">
+									<li class="has-image">
+										<a href="<%= window.Misc.urlFull( url_profile ) %>" title="<%- nombre_usuario %>" class="rounded-thumb"><img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>" class="rounded-img size45"></a>
+									</li>
+									<li>
+										<ul class="no-bullet">
+											<li>
+												<h6 class="carduser-name-user bold-header dark-text clean-header is-hovered"><a href="<%= window.Misc.urlFull( url_profile  ) %>" title="<%- nombre_usuario %>" class="is-hovered"><%- nombre_usuario %></a></h6>
+											</li>
+											<li>
+												<span class="gray-dark-text text-sm linear-span">
+													<a href="<%= window.Misc.urlFull( url_profile ) %>" class="dark-text"><%- window.Misc.strToNickname(nickname_usuario) %></a>
+													<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
+														<span class="vertical-separator">&VerticalSeparator;</span>
+														<%- nombre_ciudad %>, <%- nombre_pais %>
+													<% } %>
+												</span>
+											</li>
+										</ul>
+									</li>
+								</ul>
 							</div>
-							</br>
-							<div class="row">
-								<div class="small-12 columns">
-									<% if(averagepurchase.length > 0) { %>
+
+							<% if(averagepurchase.length > 0) { %>
+								<div class="row">
+									<div class="small-12 columns">
 										<ul class="no-bullet">
 											<% _.each(averagepurchase, function (average) { %>
 											<li>
@@ -494,9 +584,10 @@
 											</li>
 											<% }); %>
 										</ul>
-									<% } %>
+									</div>
 								</div>
-							</div>
+							<% } %>
+
 							<hr>
 							<div id="product-infodescription-container" class="editable-item">
 								{{-- Render info description--}}
@@ -792,7 +883,7 @@
 
 		{{-- form create Product --}}
 		<script type="text/template" id="marketplace-create-product-tpl">
-			<div id="new-product-content" class="panel-info with-title">
+			<div id="new-product-content" class="panel-info with-title radius">
 				<h5 class="title-panel text-left">Nuevo producto</h5>
 				<div class="container-fields-product">
 					@include('public.marketplace.form.createproduct')
