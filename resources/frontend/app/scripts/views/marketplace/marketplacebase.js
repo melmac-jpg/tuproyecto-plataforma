@@ -140,7 +140,13 @@ app || (app = {});
 					},
 
 					'myProducts': function () {
-						_.each(['trending','browse'], function (value, index) {
+						_.each(['browse'], function (value, index) {
+							_this.stuffAction(value);
+						});
+					},
+
+					'myFavorites': function () {
+						_.each(['browse'], function (value, index) {
 							_this.stuffAction(value);
 						});
 					},

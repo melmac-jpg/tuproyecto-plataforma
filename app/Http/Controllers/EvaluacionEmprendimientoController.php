@@ -118,7 +118,6 @@ class EvaluacionEmprendimientoController extends Controller
             }
 
             $evalresultentrepreneurship = ResultadoEvaluacionEmprendimiento::where('codigo_asignacion_jurado', $request->input('codigo_asignacion_jurado'))->first();
-
             if(!$evalresultentrepreneurship instanceof ResultadoEvaluacionEmprendimiento) {
             	$evalresultentrepreneurship = new ResultadoEvaluacionEmprendimiento;
         	}

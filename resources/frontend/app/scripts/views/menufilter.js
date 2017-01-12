@@ -50,6 +50,8 @@ app || (app = {});
 				section = 'blog';
 			}else if( /^proyecto\/(empresas|proyectos|micontenido)?/.test(this.parameters['section']) ) {
 				section = 'proyecto';
+			}else if( /^marketplace\/(misproductos|favoritos)?/.test(this.parameters['section']) ) {
+				section = 'marketplace';
 			}else {
 				section = this.parameters['section'];
 			}

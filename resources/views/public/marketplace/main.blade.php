@@ -153,10 +153,10 @@
 								<a href="<%- Route.route('marketplace.ventas.index')%>" title="Mis Ventas" aria-controls="my-sales">Mis Ventas</a>
 							</li>
 							<li class="tab-title <%- tab == 'myProducts' ? 'active' : '' %>">
-								<a href="<%- Route.route('marketplace.misproductos.index')%>" title="Mis Productos" aria-controls="catalogo-marketplace">Mis Productos</a>
+								<a href="<%- Route.route('marketplace.tab', {tab: 'misproductos'})%>" title="Mis Productos" aria-controls="catalogo-marketplace">Mis Productos</a>
 							</li>
 							<li class="tab-title <%- tab == 'myFavorites' ? 'active' : '' %>">
-								<a href="<%- Route.route('marketplace.favoritos.index')%>" title="Mis Favoritos" aria-controls="catalogo-marketplace">Mis Favoritos</a>
+								<a href="<%- Route.route('marketplace.tab', {tab: 'favoritos'})%>" title="Mis Favoritos" aria-controls="catalogo-marketplace">Mis Favoritos</a>
 							</li>
 							@if( Auth::user()->hasRole(['seller']) )
 								<li class="tab-title right <%- tab == 'createProduct' ? 'active' : '' %>">
@@ -225,7 +225,7 @@
 								<div class="small-12 columns">
 									{{-- section marketplace content --}}
 									<div class="tabs-content section-content-marketplace">
-										<section class="content <%- $.inArray(tab,['createSeller','browse']) != -1 ? 'active' : '' %>" id="catalogo-marketplace">
+										<section class="content <%- $.inArray(tab,['createSeller','browse','myProducts','favoritos']) != -1 ? 'active' : '' %>" id="catalogo-marketplace">
 											<div id="content-marketplace-list" class="content-browse-list content-data-list">
 												@include('public.noresults')
 												<ul id='marketplace-product-list' class="mobile-block-grid-1 small-block-grid-2 medium-block-grid-3 xxlarge-block-grid-4 browse-list-mask browse-list-marketplaces responsive-browse">
