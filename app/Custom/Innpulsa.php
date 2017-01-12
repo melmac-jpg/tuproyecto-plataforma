@@ -66,6 +66,49 @@ class Innpulsa
 		$response = new \stdClass();
 		$response->success = true;
 
+		// Valid user
+		// Decrypt src-params
+		if(isset($request['codigo_usuario']) && $request['codigo_usuario'] != '')
+		{
+			list($codigo_usuario) = TuProyecto::decryptSrcParams($request['codigo_usuario']);
+			if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
+				$response->success = false;
+				$response->data = trans('app.exception');
+				return $response;
+			}
+
+			// Get user entity
+			$query = Usuario::query();
+			$query->select('entidad.codigo_entidad', 'entidad.codigo_usuario', 'entidad.codigo_clase_empre_insti');
+			$query->join('core.entidad', 'usuario.codigo_usuario', '=', 'entidad.codigo_usuario');
+			$query->where('usuario.codigo_usuario', $codigo_usuario);
+			$user = $query->first();
+
+			if(!$user instanceof Usuario) {
+				$response->success = false;
+				$response->data = trans('app.exception');
+				return $response;
+			}
+
+			// Empresas Aldea
+			if($user->codigo_clase_empre_insti == 2) {
+				// Numero contacto
+				if(isset($request['pregunta_1232']) && (trim($request['pregunta_1232']) == '' || trim($request['pregunta_1232']) == '____-__-__')) {
+					$response->success = false;
+					$response->data = "Por favor ingrese fecha de constitución legal de la Empresa (registro ante la Cámara de Comercio). ";
+					return $response;
+				}
+
+				// Fecha registro empresa
+				$error = "La fecha de constitución legal de la Empresa (registro ante la Cámara de Comercio) no puede ser mayor a %s. (Valor actual %s)";
+				if(isset($request['pregunta_1232']) && $request['pregunta_1232'] != '' && $request['pregunta_1232'] > date('Y-m-d')) {
+					$response->success = false;
+					$response->data = sprintf($error, date('Y-m-d'), $request['pregunta_1232']);
+					return $response;
+				}
+			}
+		}
+
 		// Si registra ventas totales para el año X, obligar a registrar estados financieros para el respectivo año
 		$data = [
 			// ['ano' => 2013, 'ventas' => 'pregunta_1239', 'activos' => 'pregunta_1390_opcion_1921_campo_1824', 'pasivos' => 'pregunta_1391_opcion_1924_campo_1833', 'patrimonio' => 'pregunta_1392_opcion_1928_campo_1839', 'pyg' => 'pregunta_1393_opcion_1842_campo_1856'],
@@ -138,14 +181,6 @@ class Innpulsa
 			return $response;
 		}
 
-		// Fecha registro empresa
-		$error = "La fecha de constitución legal de la Empresa (registro ante la Cámara de Comercio) no puede ser mayor a %s. (Valor actual %s)";
-		if(isset($request['pregunta_1232']) && $request['pregunta_1232'] != '' && $request['pregunta_1232'] > date('Y-m-d')) {
-			$response->success = false;
-			$response->data = sprintf($error, date('Y-m-d'), $request['pregunta_1232']);
-			return $response;
-		}
-
 		// Numero contacto
 		if(isset($request['pregunta_1225']) && ($request['pregunta_1225'] == '' || strlen(trim($request['pregunta_1225'])) != 10)) {
 			$response->success = false;
@@ -161,9 +196,6 @@ class Innpulsa
 		}
 
 		// Validacion ano cierre contable
-
-
-		// Fecha registro empresa
 		$error = "El ultimo año de cierre financiero no puede ser mayor a %s. (Valor actual %s)";
 		if(isset($request['pregunta_1493']) && $request['pregunta_1493'] != '' && $request['pregunta_1493'] > date('Y')) {
 			$response->success = false;
@@ -227,7 +259,7 @@ class Innpulsa
         $query->where('usuario.codigo_usuario', $user->codigo_usuario);
         $query->where('convocatoria.codigo_convocatoria', self::$program_challenge);
         $registered = $query->first();
-        $proximo_registro = date('Y-m-d', strtotime('+6 month', strtotime($registered->fecha_registro_fase_usuario)));
+        $proximo_registro = date('Y-m-d', strtotime('+3 month', strtotime($registered->fecha_registro_fase_usuario)));
 
 		$carta = '
 			<div class="inner-section-program-review text-justify">
@@ -259,6 +291,7 @@ class Innpulsa
 			<p>Te recomendamos fortalecer  el valor agregado que tu producto o servicio aporta a los clientes, para que puedas identificar cómo tu  producto resuelve la necesidad de tu cliente, qué beneficios debe esperar el cliente de tu producto y por qué te debe elegir a ti y no a tu competencia.</p>
 			<p>Te invitamos a seguir adelante y a  incluir mejoras que le aporten un mayor valor a tu oferta y te diferencien de la competencia, y a su vez, te permitan tener una mejor percepción de tus clientes.</p>";
 
+		// Scoring reto 1
 		$query = RespuestaEncuesta::query();
         $query->select(
             DB::raw('
@@ -320,11 +353,120 @@ class Innpulsa
         $query->where('respuesta_encuesta.codigo_estado', Estado::getState('active'));
         $scoring = $query->first();
 
-		if($scoring->total_evaluation <= 50)
+        // Scoring reto 1.2
+
+		$query = RegistroFaseUsuario::query();
+    	$query->select('registro_fase_usuario.codigo_usuario',
+           DB::raw(
+                "(CASE fase.codigo_fase WHEN 150 THEN (
+                    SELECT ROUND(SUM( ( t.evaluacion + t.scoring ) / t.divisor ), 2)
+                    FROM (
+                        SELECT codigo_grupo_item_eval,
+                        SUM( COALESCE(valor_opc_eval_pregunta, 0) ) AS evaluacion,
+                        (CASE codigo_grupo_item_eval
+                            WHEN 1 THEN (
+                                SELECT SUM(puntaje_opcion_encuesta)
+                                FROM core.respuesta_encuesta
+                                INNER JOIN core.pregunta_encuesta ON respuesta_encuesta.codigo_pregunta_encuesta = pregunta_encuesta.codigo_pregunta_encuesta
+                                LEFT JOIN core.opcion_encuesta ON respuesta_encuesta.codigo_opcion_encuesta = opcion_encuesta.codigo_opcion_encuesta
+                                WHERE pregunta_encuesta.codigo_encuesta = 49
+                                AND respuesta_encuesta.codigo_usuario = registro_fase_usuario.codigo_usuario
+                                AND pregunta_encuesta.codigo_pregunta_encuesta in (1245, 1249, 1246, 1247)
+                                AND respuesta_encuesta.codigo_estado = 8
+                            )
+                            WHEN 2 THEN (
+                                    SELECT SUM(
+                                        (CASE pregunta_encuesta.codigo_pregunta_encuesta
+                                            WHEN 1395
+                                            THEN (
+                                                (CASE WHEN (pregunta_encuesta.codigo_pregunta_encuesta = 1395 and respuesta_encuesta.codigo_opcion_encuesta = 1851)
+                                                    THEN ( CASE
+                                                        WHEN (
+                                                            (SELECT COALESCE(r1260.texto_respuesta_encuesta::double precision, 0)
+                                                                FROM core.respuesta_encuesta as r1260
+                                                                WHERE r1260.codigo_usuario = respuesta_encuesta.codigo_usuario and r1260.codigo_pregunta_encuesta = 1260
+                                                            ) >= 300000
+                                                        )
+                                                    THEN 7.5 ELSE -7.5 END)
+                                                ELSE 0 END)
+                                            )
+                                            ELSE puntaje_opcion_encuesta
+                                        END)
+                                    )
+                                FROM core.respuesta_encuesta
+                                INNER JOIN core.pregunta_encuesta ON respuesta_encuesta.codigo_pregunta_encuesta = pregunta_encuesta.codigo_pregunta_encuesta
+                                LEFT JOIN core.opcion_encuesta ON respuesta_encuesta.codigo_opcion_encuesta = opcion_encuesta.codigo_opcion_encuesta
+                                WHERE pregunta_encuesta.codigo_encuesta = 49
+                                AND respuesta_encuesta.codigo_usuario = registro_fase_usuario.codigo_usuario
+                                AND pregunta_encuesta.codigo_pregunta_encuesta in (1252, 1253, 1248, 1395)
+                                AND respuesta_encuesta.codigo_estado = 8
+                            )
+                            WHEN 3 THEN (
+                                SELECT SUM(puntaje_opcion_encuesta)
+                                FROM core.respuesta_encuesta
+                                INNER JOIN core.pregunta_encuesta ON respuesta_encuesta.codigo_pregunta_encuesta = pregunta_encuesta.codigo_pregunta_encuesta
+                                LEFT JOIN core.opcion_encuesta ON respuesta_encuesta.codigo_opcion_encuesta = opcion_encuesta.codigo_opcion_encuesta
+                                WHERE pregunta_encuesta.codigo_encuesta = 49
+                                AND respuesta_encuesta.codigo_usuario = registro_fase_usuario.codigo_usuario
+                                AND pregunta_encuesta.codigo_pregunta_encuesta in (1254, 1395, 1256)
+                                AND respuesta_encuesta.codigo_estado = 8
+                            )
+                            WHEN 4 THEN (
+                                SELECT SUM(puntaje_opcion_encuesta)
+                                FROM core.respuesta_encuesta
+                                INNER JOIN core.pregunta_encuesta ON respuesta_encuesta.codigo_pregunta_encuesta = pregunta_encuesta.codigo_pregunta_encuesta
+                                LEFT JOIN core.opcion_encuesta ON respuesta_encuesta.codigo_opcion_encuesta = opcion_encuesta.codigo_opcion_encuesta
+                                WHERE pregunta_encuesta.codigo_encuesta = 49
+                                AND respuesta_encuesta.codigo_usuario = registro_fase_usuario.codigo_usuario
+                                AND pregunta_encuesta.codigo_pregunta_encuesta in (1250, 1251)
+                                AND respuesta_encuesta.codigo_estado = 8
+                            )
+                        ELSE 0 END) AS scoring,
+                        (CASE codigo_grupo_item_eval
+                            WHEN 1 THEN 2
+                            WHEN 2 THEN 2
+                        ELSE 1 END) AS divisor
+
+                        FROM core.item_evaluacion_emprendimiento
+                        LEFT JOIN core.evaluacion_item_emprendimiento ON evaluacion_item_emprendimiento.codigo_item_evaluacion = item_evaluacion_emprendimiento.codigo_item_evaluacion
+                        LEFT JOIN core.resultado_evaluacion_emprendimiento ON resultado_evaluacion_emprendimiento.codigo_resultado_evaluacion = evaluacion_item_emprendimiento.codigo_resultado_evaluacion
+                        LEFT JOIN core.opc_eval_pregunta ON evaluacion_item_emprendimiento.valor_evaluacion_item = opc_eval_pregunta.codigo_opc_eval_pregunta
+
+                        WHERE
+                        item_evaluacion_emprendimiento.codigo_evaluacion_emprendimiento = 9
+                        AND (resultado_evaluacion_emprendimiento.seg_codigo_usuario = registro_fase_usuario.codigo_usuario OR seg_codigo_usuario IS NULL)
+
+                        GROUP BY codigo_grupo_item_eval
+                        ORDER BY codigo_grupo_item_eval
+                    ) AS t
+                )
+            END) AS total_evaluation")
+        );
+
+        $query->join('core.fase', 'registro_fase_usuario.codigo_fase', '=', 'fase.codigo_fase');
+        $query->join('seguridad.usuario as entity', 'registro_fase_usuario.codigo_usuario', '=', 'entity.codigo_usuario');
+        $query->join('core.entidad', 'entity.codigo_usuario', '=', 'entidad.codigo_usuario');
+        $query->join('seguridad.usuario as person', 'entidad.seg_codigo_usuario', '=', 'person.codigo_usuario');
+        $query->leftJoin('core.persona', 'person.codigo_usuario', '=', 'persona.codigo_usuario');
+        $query->join('core.convocatoria', 'fase.codigo_convocatoria', '=', 'convocatoria.codigo_convocatoria');
+        $query->join('core.convocatoria_institucion', function($join) {
+            $join->on('convocatoria.codigo_convocatoria', '=', 'convocatoria_institucion.codigo_convocatoria')
+                ->where('convocatoria_institucion.codigo_institucion', '=', 51)
+                ->where('convocatoria_institucion.codigo_estado', '=', Estado::getState('active'));
+        });
+        $query->join('core.clase_emprendimiento_insti', 'entidad.codigo_clase_empre_insti', '=', 'clase_emprendimiento_insti.codigo_clase_empre_insti');
+        $query->join('core.clase_emprendimiento', 'clase_emprendimiento_insti.codigo_clase_emprendimiento', '=', 'clase_emprendimiento.codigo_clase_emprendimiento');
+        $query->where('convocatoria.codigo_convocatoria', self::$program_challenge);
+        $query->where('registro_fase_usuario.codigo_usuario', $user->codigo_usuario);
+        $query->where('fase.codigo_fase', 150);
+        $scoring_1_2 = $query->first();
+
+        // Validaciones
+		if($scoring->total_evaluation <= 50 || $scoring_1_2->total_evaluation < 60 || $scoring_1_2->total_evaluation > 85)
 		{
 			// Carta no pasan
 			$texto_carta = sprintf($carta, $founder->nombre_usuario, '
-				<p class="lighter-text">En esta ocasión, el área de Innovación y Emprendimiento de iNNpulsa Colombia te informa que no has sido seleccionado(a) para participar en el segundo reto "Conversa con expertos". Sin embargo, tienes en tus manos algunos consejos de acuerdo a las respuestas que nos diste en el primer reto "Conozcámonos", que esperamos sean de gran utilidad.</p>
+				<p class="lighter-text">En esta ocasión, el área de Innovación y Emprendimiento de iNNpulsa Colombia te informa que <strong>no has sido seleccionado(a)</strong> para participar en el segundo reto "Conversa con expertos". Sin embargo, tienes en tus manos algunos consejos de acuerdo a las respuestas que nos diste en el primer reto "Conozcámonos", que esperamos sean de gran utilidad.</p>
 
 				<p class="lighter-text">Que puedes hacer ahora:</p>
 
@@ -334,7 +476,7 @@ class Innpulsa
 					<li>Profundizar en las finanzas de tu negocio <span class="text-sm">(Ver sección Análisis Financiero)</span>.</li>
 				</ul>
 				<br/>
-				<p class="lighter-text">Recuerda que puedes volver a presentarte seis (6) meses después de haber diligenciado el primer formulario. Gracias por mostrar interés en ser parte de ALDEA. ¡Recuerda que eres el motor de nuestra organización!</p>',
+				<p class="lighter-text">Recuerda que puedes volver a presentarte tres (3) meses después de haber diligenciado el primer formulario. Gracias por mostrar interés en ser parte de ALDEA. ¡Recuerda que eres el motor de nuestra organización!</p>',
 
 				'<hr class="no-margin">
 				<div class="inner-section-program-review">
@@ -377,7 +519,20 @@ class Innpulsa
 		}else{
 			// Avanzan a segunda fase
 			$texto_respuesta = '';
-			$texto_carta = sprintf($carta, $founder->nombre_usuario, '', '');
+			$texto_carta = sprintf($carta, $founder->nombre_usuario, '
+				<p class="lighter-text">El área de Innovación y Emprendimiento de iNNpulsa Colombia te informa que <strong>has sido seleccionado(a)</strong> para participar en el segundo reto "Conversemos con expertos". Tienes en tus manos algunos consejos de acuerdo a las respuestas que nos diste en el primer reto "Conozcámonos", que esperamos sean de gran utilidad.</p>
+
+				<p class="lighter-text">Que puedes hacer ahora:</p>
+
+				<ul class="disc">
+					<li>Seguir los consejos que te entrega ALDEA <span class="text-sm">(Ver sección Diagnóstico)</span>.</li>
+					<li>Desarrollar los cursos virtuales de nuestros aliados y conocer la oferta pública de programas para el fomento empresarial <span class="text-sm">(Ver sección Oportunidades)</span>.</li>
+					<li>Profundizar en las finanzas de tu negocio <span class="text-sm">(Ver sección Análisis Financiero)</span>.</li>
+				</ul>
+				<br/>
+				<p class="lighter-text">Próximamente  estaremos en contacto contigo para indicarte  lugar ,fecha y hora de tu cita para conversar con expertos, el segundo reto de Aldea, en el que tendrás la oportunidad de competir para ganarte una llave de acceso a servicios especializados.</p>',
+				''
+			);
 		}
 
 		$result->texto_carta = $texto_carta;

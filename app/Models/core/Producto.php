@@ -178,6 +178,23 @@ class Producto extends BaseModel {
 			break;
 		}
 
+		// Filters
+		if(Input::has('name')) {
+            $query->whereRaw("producto.nombre_producto ilike '%".Input::get('name')."%'");
+        }
+
+        if(Input::has('city')){
+			$query->where('usuario.codigo_ciudad', Input::get('city'));
+		}
+
+		if(Input::has('price_min')){
+			$query->whereBetween('precio_producto',[Input::get('price_min'), Input::get('price_max')]);
+		}
+
+		// if(Input::has('points_min')){
+		// 	$query->whereBetween('puntos_producto',[Input::get('points_min'), Input::get('points_max')]);
+		// }
+
 		if(Input::has('category')){
 			$query->where('categoria_producto_insti.codigo_categoria_prod_insti', Input::get('category'));
 		}
