@@ -1,0 +1,19 @@
+#{$wrapper-land}.wrapper-amcham {
+
+	/**
+	* =========================
+	* General styles
+	* =========================
+	*/
+
+	/**
+	* =========================
+	* Sections styles
+	* =========================
+	*/
+	@extend %amcham-banner !optional;
+
+	#{$main-land} {
+		@extend %amcham-cycle-stages !optional;
+	}
+}

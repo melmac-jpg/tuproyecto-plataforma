@@ -263,6 +263,7 @@
 		</div>
 
 		<div id="main-land" class="main-section">
+			@include('public.landing.institutions.amcham')
 			@if(isset($modules))
 				@foreach ($modules as $module)
 					@if ($module->name == 'cifras')
@@ -285,7 +286,6 @@
 				@endforeach
 			@endif
 
-			@include('public.landing.institutions.reb')
 
 		</div>
 
