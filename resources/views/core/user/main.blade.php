@@ -59,8 +59,14 @@
 
 										<div id="user-biography-container" class="editable-item">
 											<div class="content-description-profile field-for-edit edit-field clearfix" data-edit-template="biography">
-												<p class="block-text-xmedium"><%- window.Misc.maxLen(biografia_usuario, 235) %></p>
-												<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
+												<ul class="inline-list-grid align-top">
+													<li>
+														<p class="block-text-medium"><%- window.Misc.maxLen(biografia_usuario, 235) %></p>
+													</li>
+													<li class="has-image">
+														<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
+													</li>
+												</ul>
 											</div>
 											<div class="field-editing">
 												{{-- Render template edit form--}}
@@ -141,7 +147,7 @@
 		<div class="row">
 			<div class="small-2 columns">
 				<aside class="data-aside data-aside-left">
-					<div id="profile-settings" class="inner-data-side sticky-aside panel-info with-title <%- owner ? 'editable' : '' %>">
+					<div id="profile-settings" class="inner-data-side sticky-aside panel-info radius with-title <%- owner ? 'editable' : '' %>">
 						<h6 class="title-panel"><%- window.Misc.strToNickname(nickname_usuario) %></h6>
 						<ul class="list-separator no-bullet">
 							<li class="clearfix">
@@ -180,7 +186,7 @@
 							<div class="small-12 columns">
 								<div class="row">
 									<div class="small-12 columns">
-										<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
+										<div class="panel-info radius with-title <%- owner ? 'editable' : '' %>">
 											<div id="user-basic-container" class="editable-item clearfix">
 												<h5 class="title-panel text-left">
 													<span class="field-text">Datos</span>
@@ -269,7 +275,7 @@
 								<% if ( (!_.isUndefined(experiencia_usuario) && !_.isNull(experiencia_usuario) && experiencia_usuario.length) || owner ) { %>
 									<div class="row">
 										<div class="small-12 columns">
-											<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
+											<div class="panel-info radius with-title <%- owner ? 'editable' : '' %>">
 												<div id="user-experience-container" class="editable-item" >
 													<h5 class="title-panel text-left">
 														<span class="field-text">Experiencia</span>
@@ -290,7 +296,7 @@
 								@if (Auth::check())
 									<div class="row">
 										<div class="small-12 columns">
-											<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
+											<div class="panel-info radius with-title <%- owner ? 'editable' : '' %>">
 												<div id="user-education-container" class="editable-item">
 													<h5 class="title-panel text-left">
 														<span class="field-text">Educación</span>
@@ -309,7 +315,7 @@
 
 									<div class="row">
 										<div class="small-12 columns">
-											<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
+											<div class="panel-info radius with-title <%- owner ? 'editable' : '' %>">
 												<div id="user-reasons-container" class="editable-item">
 													<h5 class="title-panel text-left">
 														<span class="field-text">Razones</span>
@@ -329,7 +335,7 @@
 
 									<div class="row">
 										<div class="small-12 columns">
-											<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
+											<div class="panel-info radius with-title <%- owner ? 'editable' : '' %>">
 												<div id="user-specialities-container" class="editable-item" >
 													<h5 class="title-panel text-left">
 														<span class="field-text">Especialidades</span>
@@ -348,7 +354,7 @@
 
 									<div class="row">
 										<div class="small-12 columns">
-											<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
+											<div class="panel-info radius with-title <%- owner ? 'editable' : '' %>">
 												<div id="user-interests-container" class="editable-item">
 													<h5 class="title-panel text-left">
 														<span class="field-text">Sectores económicos de interés</span>
@@ -415,7 +421,7 @@
 						<div class="row">
 							<div class="small-12 columns">
 								<div id="content-projects-list" class="content-data-list">
-									@include('public.noresults')
+									@include('public.noresults', ['message' => 'No tienes emprendimientos'])
 									<ul id="browse-projects-list" class="small-block-grid-1 browse-list-piece browse-list-projects">
 										{{-- Render project list --}}
 									</ul>
@@ -433,7 +439,7 @@
 							<div class="row">
 								<div class="small-12 columns">
 									<div class="content-contacts-list">
-										<div class="panel-info with-title content-requests-contacts">
+										<div class="panel-info radius with-title content-requests-contacts">
 											<h5 class="title-panel text-left">Solicitudes de contacto</h5>
 											<ul id="pending-friendship-wrap" class="list-separator no-bullet">
 												{{-- Render contacs list --}}
@@ -449,7 +455,7 @@
 							<div class="row">
 								<div class="small-12 columns">
 									<div class="content-contacts-list">
-										<div class="panel-info with-title ">
+										<div class="panel-info radius with-title ">
 											<h5 class="title-panel text-left">
 												<span class="field-text">Red de contactos</span>
 												<a href="<%- Route.route('usuario.index') %>" title="Buscar Amigos" class="text-xmd link-search-friends right"><i class="mdi mdi-account-search mdi-24 vcenter"></i>Buscar más contactos</a>
@@ -490,7 +496,7 @@
 					<div class="content <%- tab=='mensajes' ? 'active' : '' %> " id="user-messages">
 						<div class="row">
 							<div class="small-12 columns">
-								<div id="wrapper-messages-profile" class="panel-info with-title ">
+								<div id="wrapper-messages-profile" class="panel-info radius with-title ">
 									<h5 class="title-panel text-left">Tus mensajes</h5>
 
 									{{-- messages lists --}}
@@ -539,7 +545,7 @@
 						<div class="row">
 							<div class="small-12 columns">
 								<div id="content-product-list" class="content-browse-list content-data-list h-hollow-top">
-									@include('public.noresults')
+									@include('public.noresults', ['message' => 'No tienes productos'])
 									<ul id='user-product-list' class="tablet-block-grid-3 medium-block-grid-3 browse-list-mask browse-list-products">
 										<!-- Render products list -->
 									</ul>
@@ -553,7 +559,7 @@
 						<div class="small-12 columns">
 							<div class="row">
 								<div class="small-12 tablet-6 tablet-centered columns">
-									<div class="panel-info with-title">
+									<div class="panel-info radius with-title">
 										<a href="<%= window.Misc.urlFull(Route.route( 'usuario.confirmdeactivation'))%>" title="Desactivar mi cuenta">Desactivar mi cuenta</a>
 									</div>
 								</div>
@@ -606,10 +612,10 @@
 
 	<% if(owner){ %>
 		{{-- dropdown edit form --}}
-		<div id="drop-edit-form" data-dropdown-content class="md-dropdown content large" aria-hidden="true">
+		<div id="drop-edit-form" data-dropdown-content class="md-dropdown content radius large" aria-hidden="true">
 			{{-- Render profile edit form --}}
 		</div>
-		<div id="drop-edit-form-alt" data-dropdown-content class="md-dropdown content large" aria-hidden="true">
+		<div id="drop-edit-form-alt" data-dropdown-content class="md-dropdown content radius large" aria-hidden="true">
 			{{-- Render profile edit form --}}
 		</div>
 	<% } %>
@@ -802,7 +808,7 @@
 	<div id="content-user-results-search">
 		<div class="row">
 			<div class="tablet-3 columns">
-				<div id="" class="panel-info with-title content-contacts-list content-data-list block-filters-choice">
+				<div id="" class="panel-info radius with-title content-contacts-list content-data-list block-filters-choice">
 					<h5 class="title-panel text-left">Filtros de usuario</h5>
 					<div class="section-events-filter">
 						{!! Form::open(array('route' => null, 'id' => 'form-conctacts-filter')) !!}
@@ -830,7 +836,7 @@
 				</div>
 			</div>
 			<div class="tablet-9 columns">
-				<div id="list-result-users" class="panel-info with-title content-data-list">
+				<div id="list-result-users" class="panel-info radius with-title content-data-list">
 					<h5 class="title-panel text-left">Usuarios</h5>
 					@include('public.noresults')
 					<ul id="friends-wrap" class="list-separator no-bullet browse-list-friends">

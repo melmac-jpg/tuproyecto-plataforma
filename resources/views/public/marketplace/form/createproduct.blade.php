@@ -17,17 +17,17 @@
 		</div>
 
 		<div class="row">
-			<div class="tablet-2 columns">
-				<label>Puntos:</label>
-				<input type="text" name="puntos_producto" value="" placeholder="Puntos del producto" class="spinner-quantity">
+			<div class="tablet-2 columns input-field">
+				<input type="text" name="puntos_producto" id="puntos_producto" value="" placeholder="Puntos del producto" class="spinner-quantity">
+				<label for="puntos_producto">Puntos:</label>
 			</div>
-			<div class="tablet-2 columns">
-				<label>Precio:</label>
-				<input type="text" name="precio_producto" value="" placeholder="Precio del producto" class="spinner-currency">
+			<div class="tablet-2 columns input-field">
+				<input type="text" name="precio_producto" id="precio_producto" value="" placeholder="Precio del producto" class="currency-mask-cop">
+				<label for="precio_producto">Precio:</label>
 			</div>
-			<div class="tablet-2 columns">
-				<label>Unidades:</label>
-				<input type="text" name="cantidad_producto" value="" placeholder="Unidades del producto" class="spinner-quantity">
+			<div class="tablet-2 columns input-field">
+				<input type="text" name="cantidad_producto" id="cantidad_producto" value="" placeholder="Unidades del producto" class="spinner-quantity">
+				<label for="cantidad_producto">Unidades:</label>
 			</div>
 			<div class="tablet-2 columns input-field">
 				<select id="codigo_categoria_prod_insti" name="codigo_categoria_prod_insti" class="" required data-placeholder="Seleccione una categoria" placeholder="Seleccione una categoria">
@@ -64,7 +64,7 @@
 			<div class="tablet-6 columns">
 				<label>Galería de imágenes:</label>
 				<small class="description-field-form">Elige varias imágenes para mostrar una vista más detallada de tu producto.</small>
-				<ul id="product-gallery-edit" class="tablet-block-grid-3">
+				<ul id="product-gallery-edit" class="mobile-block-grid-2 tablet-block-grid-3">
 					{{-- Render attachments products --}}
 				</ul>
 			</div>
@@ -79,7 +79,7 @@
 			<div class="tablet-6 columns">
 				<label for="resumen_producto">Descripción Detallada</label>
 				<div class="textarea-post-discussion">
-					<textarea name="descripcion_producto" rows="2" placeholder="Descripción" pattern="max_char_textarea" class="wysiwyg-single"></textarea>
+					<textarea name="descripcion_producto" rows="2" placeholder="Descripción" pattern="max_char_textarea" class="wysiwyg-single-without-link"></textarea>
 				</div>
 			</div>
 		</div>

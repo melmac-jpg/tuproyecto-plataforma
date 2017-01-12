@@ -34,8 +34,9 @@ app || (app = {});
             //Init Attributes
             this.editForms = {
                 'infobasic': {'nameView': 'marketPlaceEditBasic', 'nameClassView': 'MarketPlaceEditBasic', 'renderTo': '#drop-edit-form'},
+                'summary': {'nameView': 'marketPlaceEditSummary', 'nameClassView': 'MarketPlaceEditSummary', 'renderTo': '#product-summary-container .field-editing'},
                 'infoclassification': {'nameView': 'marketPlaceEditClassification', 'nameClassView': 'MarketPlaceEditClassification', 'renderTo': '#drop-edit-form'},
-                'infodescription': {'nameView': 'marketPlaceEditDescription', 'nameClassView': 'MarketPlaceEditDescription', 'renderTo': '#drop-edit-form'}
+                'infodescription': {'nameView': 'marketPlaceEditDescription', 'nameClassView': 'MarketPlaceEditDescription', 'renderTo': '#product-infodescription-container .field-editing'}
             };
 
             var _this = this;
@@ -76,7 +77,7 @@ app || (app = {});
         * Fires before of run render function
         */
         afterRender: function () {
-            // 
+            //
         },
 
         /**
@@ -112,6 +113,9 @@ app || (app = {});
                             'dropdown': _this.editForms['infobasic'].renderTo
                         }
                     });
+                },
+                'summary' : function() {
+                    _this.renderViewToEdit('summary');
                 },
                 'infoclassification' : function() {
                     _this.renderViewToEdit('infoclassification', {
@@ -180,13 +184,21 @@ app || (app = {});
                         window.initComponent.chosenTrigger();
                     }
 
-                    if( typeof window.initComponent.initConfigForm == 'function' ) {
-                        window.initComponent.initConfigForm();
+                    if( typeof window.initComponent.select2Trigger == 'function' && _.has($.fn, 'select2') ) {
+                        window.initComponent.select2Trigger();
                     }
 
-                    // reload plugins
                     if( typeof(window.initComponent.spinnerTrigger) == 'function' && _.has($.fn, 'sspinner') ){
                         window.initComponent.spinnerTrigger();
+                    }
+
+                    if( typeof(window.initComponent.configInputMask) == 'function' && _.has($.fn, 'inputmask') ) {
+						window.initComponent.configInputMask();
+					}
+
+                    // reload plugins
+                    if( typeof window.initComponent.initConfigForm == 'function' ) {
+                        window.initComponent.initConfigForm();
                     }
                 }
             }

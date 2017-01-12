@@ -6,11 +6,11 @@
 <head>
 	@include('public.meta')
 
-	{!! HTML::style('css/vendor.min.css') !!}
+	{!! HTML::style('css/vendor.min.009b03abc93b4c5b.css') !!}
 	@if( !in_array(Request::segment(1), ['muro', 'foro']) )
-		{!! HTML::style('css/application.css') !!}
+		{!! HTML::style('css/application.82d1863e79947d5a.css') !!}
 	@else
-		{!! HTML::style('css/app.css') !!}
+		{!! HTML::style('css/app.cc8383e84ee8a479.css') !!}
 	@endif
 	{!! HTML::style('css/institution/'.App\RegistroSesion::getInstitutionSlug().'.css') !!}
 
@@ -32,7 +32,7 @@
 	<![endif]-->
 
 	{{-- preloader full screen --}}
-	<div id="preloader-wrapper">
+	{{-- <div id="preloader-wrapper">
 		<div id="preloader">
 			<div class="spinner-preloader">
 				<div class="double-bounce1"></div>
@@ -44,7 +44,7 @@
 			<div class="preloader-section loader-section-0"></div>
 			<div class="preloader-section loader-section-1"></div>
 		</div>
-    </div>
+    </div> --}}
 
 	{{-- Header Site --}}
 	<header id="header-wrap" class="fixed">
@@ -100,12 +100,12 @@
 	{{-- js libraries --}}
     <script>window.document.url = "{{ URL::to('/') }}";</script>
     {{-- Libraries so: jQuery, foundation, underscore, backbone --}}
-	{!! HTML::script('js/vendor/vendor.min.js') !!}
-	{!! HTML::script('js/app.min.js') !!}
+	{!! HTML::script('js/vendor/vendor.min.55b503f8362213db.js') !!}
+	{!! HTML::script('js/app.min.ba753827754fb68b.js') !!}
 
 	@if (Auth::check() && $app->environment('production'))
 		{{-- Realtime script --}}
-		{!! HTML::script('js/realtime.app.js') !!}
+		{!! HTML::script('js/realtime.app.9443b857070c3666.js') !!}
 	@endif
 
 	{{-- Facebook SDK --}}

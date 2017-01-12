@@ -207,7 +207,11 @@ ul.inline-list-grid {
 // list highlighted
 .list-highlighted {
 	margin: 0;
-	list-style: outside none none;
+	list-style-position: inside;
+
+	&:not(.ordered) {
+		list-style: outside none none;
+	}
 
 	> li {
 		padding: rem-calc(10 15);

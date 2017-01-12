@@ -26,13 +26,12 @@
 			 *  @return { object } form into json
 			 *
 			 */
-		,   formToJson: function( selector ){
+		,   formToJson: function( selector ) {
 
 				var o = {}, a = [];
 				if( $.prototype.isPrototypeOf(selector) ){
 					a = selector.serializeArray();
-				}
-				else{
+				}else{
 					a = $(selector).serializeArray();
 				}
 
@@ -450,9 +449,9 @@
 				var modalHtml = '<div class="modal-over-screen"></div><div class="box-modal-single">';
 				modalHtml += '<a href="../images" class="close-modal-button"></a>';
 				if( typeof config.title != undefined){
-					modalHtml += '<h4 class="title-modal-single">'+config.title+'</h4>';
+					modalHtml += '<h4 class="title-modal-single">'+ config.title +'</h4>';
 				}
-				modalHtml += '<div class="content-modal-single">'+config.content+'</div>';
+				modalHtml += '<div class="content-modal-single">'+ config.content +'</div>';
 				modalHtml += '</div>';
 
 				$( 'body ').append( modalHtml );

@@ -14,6 +14,7 @@ app || (app = {});
 		el: '#evaluation-project-content',
 		template: _.template( ($('#evaluation-detail-tpl').html() || '') ),
 		templateTotalEvaluation: _.template( ($('#total-evaluation-tpl').html() || '') ),
+		templateAcomulatedAverage: _.template( ($('#acomulated-average-evaluation-tpl').html() || '') ),
 		events: {
 			'submit #form-evaluation-project': 'onStore'
 		},
@@ -58,6 +59,7 @@ app || (app = {});
 			// Events Listener
 			this.listenTo( this.model, 'change:id_proyecto', this.render );
 			this.listenTo( this.model, 'change:valor_total_evaluacion', this.renderTotalEvaluation );
+			this.listenTo( this.model, 'change:promedio_acumulado', this.renderAcomulatedAverage );
 			this.listenTo( this.model, 'request', this.loadSpinner );
 			this.listenTo( this.model, 'sync', this.responseServer );
 			this.listenTo( this.itemEvaluationList, 'reset', this.addAll);
@@ -90,7 +92,7 @@ app || (app = {});
 
 				$(window).scrollTop(0);
 			}
-			this.itemEvaluationList.reset(this.model.get('grupos'), { });
+			this.itemEvaluationList.reset(this.model.get('grupos'));
 
 			// summary project for view more
 			window.Misc.showMore({'container': this.$('.description-project-evaluation'), 'maxlen': 350});
@@ -228,7 +230,8 @@ app || (app = {});
 				model: itemEvaluationModel,
 				parameters: {
 					'options': this.model.get('options'),
-					'evaluation': this.model.get('evaluation')
+					'evaluation': this.model.get('evaluation'),
+					'subgrupos_evaluacion_emprendimiento': this.model.get('subgrupos_evaluacion_emprendimiento')
 				}
 			});
 
@@ -258,7 +261,12 @@ app || (app = {});
 			data.seg_codigo_usuario = this.model.get('seg_codigo_usuario');
 			data.evaluation = this.model.get('evaluation');
 			data.url_fase = this.model.get('url_fase');
-			this.model.save( data, {patch: true, wait:true} );
+
+			this.model.save( data, {patch: true, wait:true, success: function (model, resp, opts) {
+
+				_this.itemEvaluationList.set( _this.model.get('grupos'), {merge:true, remove:false, add:false} );
+
+			}} );
 		},
 
 		/**
@@ -267,6 +275,14 @@ app || (app = {});
 		renderTotalEvaluation: function (model, value, opts) {
 
 			this.$('#total-evaluation-container').html( this.templateTotalEvaluation(this.model.toJSON()) );
+			this.ready();
+		},
+
+		/**
+		* render acomulated average
+		*/
+		renderAcomulatedAverage: function () {
+			this.$('#content-acomulated-average').html( this.templateAcomulatedAverage(this.model.toJSON()) );
 			this.ready();
 		}
    });
