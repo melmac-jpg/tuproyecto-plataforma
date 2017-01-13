@@ -47,7 +47,7 @@ app || (app = {});
 			// overwrite id attribute of model
            	if( _.isUndefined(this.model.id) && this.parameters.codFavorite) {
 
-        		this.model.set( {codigo_favorito:this.parameters.codFavorite, favorite_auth:this.parameters.favoriteState}, {'silent':true} );
+        		this.model.set( {codigo_favorito:this.parameters.codFavorite, favorito_auth:this.parameters.favoriteState} );
            	}
 
            	if( this.model.get('favorito_auth') ) {

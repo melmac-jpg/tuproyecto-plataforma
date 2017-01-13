@@ -56,6 +56,7 @@ var app = app || {};
 			this.openSocialWindow();
 			this.configInputMask();
 			this.copyingText();
+			this.configUiSlider();
 
 			// $(window).stellar();
 
@@ -544,8 +545,31 @@ var app = app || {};
 					verticalSwiping: false,
 					swipeToSlide: true,
 					prevArrow: '<button type="button" class="slick-prev">Previous</button>',
-					nextArrow: '<button type="button" class="slick-next">Next</button>'
+					nextArrow: '<button type="button" class="slick-next">Next</button>',
 					// pauseOnDotsHover: true
+					responsive: [
+						{
+							breakpoint: 980,
+							settings: {
+								slidesToShow: 4,
+								centerPadding: '20px'
+							}
+						},
+						{
+							breakpoint: 640,
+							settings: {
+								slidesToShow: 3,
+								centerPadding: '20px'
+							}
+						},
+						{
+							breakpoint: 480,
+							settings: {
+								slidesToShow: 2,
+								centerPadding: '20px'
+							}
+						}
+					]
 				},
 				'.slick-survey': {
 					dots: false,
@@ -1600,6 +1624,7 @@ var app = app || {};
 			Inputmask.extendAliases({
 				'currencySubmit': {
 					alias: 'currency',
+					autoUnmask: true,
 					unmaskAsNumber: true,
 					removeMaskOnSubmit: true,
 					allowMinus: false,
@@ -1615,13 +1640,26 @@ var app = app || {};
 						if( this.inputmask.unmaskedvalue() == null || isNaN(parseFloat(this.inputmask.unmaskedvalue())) ) {
 							$input.inputmask('setvalue', 0);
 						}
+					},
+					onUnMask: function (maskedValue, unmaskedValue, opts) {
+						if (unmaskedValue === "" && opts.nullable === true) {
+							return unmaskedValue;
+						}
+						var processValue = maskedValue.replace(opts.prefix, "");
+						processValue = processValue.replace(opts.suffix, "");
+						processValue = processValue.replace(new RegExp(Inputmask.escapeRegex(opts.groupSeparator), "g"), "");
+						if (opts.radixPoint !== "" && processValue.indexOf(opts.radixPoint) !== -1)
+							processValue = processValue.replace(Inputmask.escapeRegex.call(this, opts.radixPoint), ".");
+
+						return processValue;
 					}
 				}
 			});
 
 			var config = {
 				'.currency-mask-cop': {
-					radixPoint: ".",
+					radixPoint: ",",
+					groupSeparator: ".",
 					alias: 'currencySubmit',
 					digits: 0
 				},
@@ -1630,7 +1668,8 @@ var app = app || {};
 					alias: 'currencySubmit'
 				},
 				'.ncurrency-mask-cop': {
-					radixPoint: ".",
+					radixPoint: ",",
+					groupSeparator: ".",
 					alias: 'currencySubmit',
 					digits: 0,
 					allowMinus: true,
@@ -1710,7 +1749,6 @@ var app = app || {};
 					unmaskAsNumber: true,
 					removeMaskOnSubmit: true
 				},
-
 				'.full_year': {
 					mask: '9999',
 					placeholder: 'YYYY',
@@ -1802,6 +1840,103 @@ var app = app || {};
 				} catch(err) {
 					console.log('Oops, unable to copy');
 				}
+			}
+		},
+
+		configUiSlider: function () {
+			var config = {
+				'.range-price': {
+					start: [1000000, 20000000],
+					connect: true,
+					tooltips: false,
+					step: 100,
+					range: {
+						'min': 0,
+						'max': 50000000
+					},
+					behaviour: 'tap-drag',
+					pips: {
+						mode: 'positions',
+						values: [0,50,100],
+						density: 4,
+						stepped: true,
+						format: wNumb({
+							mark: ',',
+							thousand: '.',
+							decimals: 0,
+							prefix: '$'
+						})
+					}
+				},
+
+				'.range-points': {
+					start: [8000000, 40000000],
+					connect: true,
+					tooltips: false,
+					step: 1,
+					range: {
+						'min': 0,
+						'max': 50000000
+					},
+					behaviour: 'tap-drag',
+					pips: {
+						mode: 'positions',
+						values: [0,50,100],
+						density: 4,
+						stepped: true,
+						format: wNumb({
+							thousand: '.',
+							decimals: 0,
+							postfix: ' P.'
+						})
+					}
+				}
+			}
+
+			for (var selector in config){
+				$(selector).each(function(index, elRange) {
+					var $elRange = $(elRange);
+
+					if( !$elRange.hasClass('noUi-target') ) {
+						noUiSlider.create(elRange, config[selector]);
+
+						// refrest the values for range price
+						if( selector == '.range-price' || selector == '.range-points' ) {
+
+							$elRange.css('margin-bottom', '45px');
+
+							var inputsRange = $elRange.data('inputrange').split(',');
+
+							// get update event to range
+							elRange.noUiSlider.on('update', function( values, handle ) {
+
+								if( inputsRange.length > handle ) {
+
+									if( $('#'+ inputsRange[handle]).inputmask('hasMaskedValue') ) {
+										$('#'+ inputsRange[handle]).inputmask('setvalue', parseFloat(values[handle]));
+									}else {
+										$('#'+ inputsRange[handle]).val( parseFloat(values[handle]) );
+									}
+								}
+							});
+
+							// get change change event to inputs
+							if( inputsRange.length ) {
+
+								$( inputsRange.map(function (selectInput) {
+									return '#'+ selectInput;
+								}).join(',') ).on('change', function (e) {
+
+									var setRangeVal = [null, null];
+
+									setRangeVal[ inputsRange.indexOf($(this).attr('id')) ] = $(this).inputmask('hasMaskedValue') ? $(this).inputmask('unmaskedvalue') : $(this).val();
+
+									elRange.noUiSlider.set(setRangeVal);
+								});
+							}
+						}
+					}
+				});
 			}
 		}
 	};

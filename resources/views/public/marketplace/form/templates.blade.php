@@ -148,7 +148,7 @@
 
 {{-- Info Basic Product template --}}
 <script type="text/template" id="info-basic-product-tpl">
-	<h3 class="title-detail-product-main lighter-text sky-blue">
+	<h3 class="title-detail-product-main lighter-header clean-header dark-text">
 		<span class="field-text"><%- nombre_producto %></span>
 		<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
 	</h3>
@@ -159,7 +159,7 @@
 	<div class="content-summary-product field-for-edit edit-field clearfix" data-edit-template="summary">
 		<ul class="field-and-button-edit align-top no-bullet">
 			<li>
-				<p class="text-summary-product dark-text prepared-to-edit ellipsis"><%- resumen_producto %><%= !resumen_producto.length && owner ? '<span class="edit-no-result text-dmd">Ingresa resumen del producto</span>' : '' %></p>
+				<p class="text-summary-product text-md dark-text prepared-to-edit ellipsis"><%- resumen_producto %><%= !resumen_producto.length && owner ? '<span class="edit-no-result text-dmd">Ingresa resumen del producto</span>' : '' %></p>
 			</li>
 			<li class="has-image">
 				<button class="edit-field-button btn-clean-margin"><i class="mdi mdi-pencil"></i></button>
@@ -176,7 +176,7 @@
 	<button class="edit-field-button edit-field right" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:left" aria-expanded="false" data-edit-template="infoclassification"><i class="mdi mdi-pencil"></i></button>
 
 	{!! Form::open( ['action' => null, 'data-abide' => '', 'id' => 'form-buy-product'] ) !!}
-		<ul class="product-detail-features">
+		<ul class="product-detail-features text-md">
 			<li>
 				<em class="text-md light-text">Categoría: </em>
 				<span class="dark-text"><%- nombre_categoria_producto %></span>
@@ -204,15 +204,13 @@
 				<span class="dark-text"><%- domicilio_producto ? 'Si':'No' %></span>
 			</li>
 			<li>
-				<span class="dark-text bold-text text-xlg"><%- precio_producto > 0 ? window.copCurrency(precio_producto) : ''%>
-				<div id="dateee"></div>
-				</span>
-				<span class="dark-text bold-text text-xlg"><%- puntos_producto > 0 ? 'Pts'+puntos_producto : ''%></span>
+				<span class="gray-dark-text heavy-text text-bg"><%- precio_producto > 0 ? window.copCurrency(precio_producto) : ''%></span>
+				<span class="gray-dark-text heavy-text text-bg"><%- puntos_producto > 0 ? 'Pts'+puntos_producto : ''%></span>
 			</li>
 			<li>
 				<div class="row">
 					<div class="mobile-8 small-6 tablet-4 columns end">
-						{!! Form::submit('Aquirir', ['class' => 'button small expand sky-blue btn-shadow btn-lowerc radius']) !!}
+						{!! Form::submit('Aquirir', ['class' => 'button small expand sky-blue btn-shadow radius']) !!}
 					</div>
 				</div>
 			</li>

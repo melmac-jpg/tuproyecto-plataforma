@@ -90,11 +90,11 @@ class Producto extends BaseModel {
 			(Auth::check() ? DB::raw(sprintf('%s %s', Producto::$raw_product, 'as state_product')) : DB::raw('\'\' as state_product')), DB::raw("(CASE usuario.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE nombre_usuario END) as nombre_usuario"),
 			// Favorite
 			(Auth::check() ?
-			DB::raw('(CASE COALESCE(wishlist_producto.codigo_estado, 0) WHEN '.Estado::getState('active').' THEN true ELSE false END) AS favorito_auth') : DB::raw('false AS favorito_auth'))
+			DB::raw('(CASE COALESCE(wishlist_producto.codigo_estado, 0) WHEN '.Estado::getState('active').' THEN true ELSE false END) AS favorito_auth') : DB::raw('false AS favorito_auth')),
+			(Auth::check() ? 'codigo_wishlist_producto as codigo_favorito' : 'null as codigo_favorito')
 		);
 
     	$query->join('core.clase_producto', 'producto.codigo_clase_producto', '=', 'clase_producto.codigo_clase_producto');
-
 		$query->leftJoin('core.iva_producto', 'producto.codigo_iva_producto', '=', 'iva_producto.codigo_iva_producto');
 
 		// User Product
@@ -126,8 +126,7 @@ class Producto extends BaseModel {
         if(Auth::check()) {
 			$query->leftjoin('core.wishlist_producto', function($join) {
 				$join->on('wishlist_producto.codigo_producto', '=', 'producto.codigo_producto')
-					->where('wishlist_producto.codigo_usuario', '=', Auth::user()->codigo_usuario)
-					->where('wishlist_producto.codigo_estado', '=', Estado::getState('active'));
+					->where('wishlist_producto.codigo_usuario', '=', Auth::user()->codigo_usuario);
 	        });
 		}
 
@@ -217,7 +216,8 @@ class Producto extends BaseModel {
 			(Auth::check() ? DB::raw(sprintf('%s %s', Producto::$raw_product, 'as state_product')) : DB::raw('\'\' as state_product')),
 			// Favorite
 			(Auth::check() ?
-			DB::raw('(CASE COALESCE(wishlist_producto.codigo_estado, 0) WHEN '.Estado::getState('active').' THEN true ELSE false END) AS favorito_auth') : DB::raw('false AS favorito_auth'))
+			DB::raw('(CASE COALESCE(wishlist_producto.codigo_estado, 0) WHEN '.Estado::getState('active').' THEN true ELSE false END) AS favorito_auth') : DB::raw('false AS favorito_auth')),
+			(Auth::check() ? 'codigo_wishlist_producto as codigo_favorito' : 'null as codigo_favorito')
 		);
 
 		$query->leftJoin('core.producto_entidad', 'producto.codigo_producto', '=', 'producto_entidad.codigo_producto');
@@ -256,8 +256,7 @@ class Producto extends BaseModel {
 		if(Auth::check()) {
 			$query->leftjoin('core.wishlist_producto', function($join) {
 				$join->on('wishlist_producto.codigo_producto', '=', 'producto.codigo_producto')
-					->where('wishlist_producto.codigo_usuario', '=', Auth::user()->codigo_usuario)
-					->where('wishlist_producto.codigo_estado', '=', Estado::getState('active'));
+					->where('wishlist_producto.codigo_usuario', '=', Auth::user()->codigo_usuario);
 	        });
 		}
 
@@ -283,6 +282,7 @@ class Producto extends BaseModel {
 		$object->puntos_producto = $product->puntos_producto;
 		$object->cantidad_producto = $product->cantidad_producto?:0;
 		$object->manejo_unidades = $product->manejo_unidades;
+		$object->codigo_favorito = $product->codigo_favorito;
 		$object->favorito_auth = $product->favorito_auth;
 
 		$object->nombre_categoria_producto= $product->nombre_categoria_producto;

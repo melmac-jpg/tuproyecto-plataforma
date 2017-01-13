@@ -555,6 +555,29 @@ a{
 				}
 			}
 		}
+
+		.list-program-stages {
+			.tab-item-stage {
+				.vline-timeline {
+					&:before {
+						background-color: $secondary-color;
+					}
+
+					&:after {
+						background-color: $secondary-color;
+					}
+				}
+
+				&:not(.slick-slide).active, &.slick-center {
+					.vline-timeline {
+						&:after {
+							background-color: $white;
+							border: 4px solid $secondary-color;
+						}
+					}
+				}
+			}
+		}
 	}
 
 	/*

@@ -278,6 +278,8 @@ ul.list-info-data {
 				margin: rem-calc(5);
 				padding: rem-calc(10 12);
 				border-top: 2px solid $water-blue;
+				left: 0px;
+				right: 0px;
 
 				&.no-border {
 					margin: 0;
@@ -287,6 +289,9 @@ ul.list-info-data {
 			}
 
 			.mask-thumb, .item-thumb {
+				display: block;
+				width: 100%;
+
 				img {
 					width: 100%;
 					height: auto;
@@ -326,7 +331,7 @@ ul.list-info-data {
 				top: rem-calc(-1);
 
 				> li{
-					.icon-circle, .icon-circle-o{
+					.icon-circle, .icon-circle-o {
 						font: {
 							size: rem-calc(16);
 						}
@@ -335,10 +340,44 @@ ul.list-info-data {
 			}
 		}
 
+		&.adaptive-images {
+
+			.top-item-list {
+				width: 100%;
+
+				.mask-thumb, .item-thumb {
+					position: relative;
+					display: block;
+					width: 100%;
+					height: 100%;
+					overflow: hidden;
+
+					&:before {
+						content: '';
+						display: block;
+						padding-left: 100%;
+					}
+
+					img {
+						position: relative;
+				    width: auto;
+				    max-width: none;
+				    height: 100%;
+				    left: auto;
+				    right: -50%;
+				    margin: 0 auto;
+				    min-width: 100%;
+				    min-height: 100%;
+				    @include translate(-50%,0);
+	  			}
+				}
+			}
+		}
+
 		@media #{$mobile-only} {
 
 			&.responsive-browse {
-				> li {
+				> li, li.slick-slide {
 					padding: 0 !important;
 
 					.item-wrap-list, .item-mask-list {
@@ -381,6 +420,11 @@ ul.list-info-data {
 						.content-item-mask, .content-item-list {
 							display: table-cell;
 							vertical-align: top;
+							margin: 0;
+
+							.bottom-item-mask, .bottom-item-list {
+								margin: 0;
+							}
 						}
 
 						> .bottom-item-mask, > .bottom-item-list {

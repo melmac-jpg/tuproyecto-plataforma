@@ -111,6 +111,7 @@ module.exports = function(grunt) {
 						 	'./app/libs/Materialize/js/slider.js',
 						 	'./app/libs/Materialize/js/collapsible.js',
 						 	'./app/libs/Materialize/js/sideNav.js',
+						 	'./app/libs/Materialize/extras/noUiSlider/nouislider.js',
 						 	'./app/libs/foundation/js/foundation.js',
 						 	'./app/libs/underscore/underscore.js',
 						 	'./app/libs/backbone/backbone.js',
@@ -601,7 +602,7 @@ module.exports = function(grunt) {
 					],
 				},
 				files: {
-					// '../../public/css/app.css': './app/scss/app.scss',
+					'../../public/css/app.css': './app/scss/app.scss',
 					'../../public/css/application.css': './app/scss/application.scss'
 				}
 			}
@@ -641,7 +642,9 @@ module.exports = function(grunt) {
 			    		'./app/libs/alertify.js/themes/alertify.default.css',
 			    		'./app/libs/mediaelement/build/mediaelementplayer.css',
 			    		'./app/libs/imagelightbox/src/imagelightbox.css',
-			    		'./app/libs/select2/dist/css/select2.css'
+			    		'./app/libs/select2/dist/css/select2.css',
+			    		'./app/libs/nouislider/distribute/nouislider.css',
+			    		'./app/libs/Materialize/extras/noUiSlider/nouislider.css'
 			    	],
 			    	'../../public/css/vendor-landing.min.css': [
 			    		'./app/libs/jquery-ui/themes/base/all.css',

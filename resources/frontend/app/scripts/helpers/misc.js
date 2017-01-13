@@ -26,13 +26,12 @@
 			 *  @return { object } form into json
 			 *
 			 */
-		,   formToJson: function( selector ){
+		,   formToJson: function( selector ) {
 
 				var o = {}, a = [];
 				if( $.prototype.isPrototypeOf(selector) ){
 					a = selector.serializeArray();
-				}
-				else{
+				}else{
 					a = $(selector).serializeArray();
 				}
 

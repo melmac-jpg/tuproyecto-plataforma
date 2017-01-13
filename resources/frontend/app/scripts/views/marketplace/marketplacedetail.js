@@ -159,7 +159,7 @@ app || (app = {});
 				typeof window.initComponent.initConfigForm();
 
 			// summary product for view more
-			window.Misc.showMore({'container': this.$('.text-summary-product'), 'maxlen': 200});
+			window.Misc.showMore({'container': this.$('.text-summary-product'), 'maxlen': 350});
 		},
 
 		/**
@@ -226,7 +226,7 @@ app || (app = {});
 				el: this.$('.post-favorite-icon.TPfavoritelink'),
 				model: this.favoriteModel,
 				parameters: {
-					codFavorite: this.model.get('codigo_producto'),
+					codFavorite: this.model.get('codigo_favorito'),
 					favoriteState: this.model.get('favorito_auth'),
 					srcparams: this.model.get('srcparams')
 				}
