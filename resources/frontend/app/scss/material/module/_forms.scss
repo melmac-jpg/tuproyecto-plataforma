@@ -10,9 +10,9 @@
 // 04. Styles for previews
 // 05. Styles for select plugin
 
-// ========================
+// =========================
 // 01. Forms general styles
-// ========================
+// =========================
 // Overwrite styles for foundation
 @if $include-html-form-classes {
 	form {
@@ -985,7 +985,7 @@ form {
 }
 
 .field-text {
-	display: inline-block;
+	display: inline;
 	vertical-align: middle;
 }
 
