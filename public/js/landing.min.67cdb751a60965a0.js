@@ -1,4 +1,4 @@
-/*! tuproyecto-frontend - v1.0.0 - 2017-01-12 */
+/*! tuproyecto-frontend - v1.0.0 - 2017-01-13 */
 (function() {
     var _tp = function() {
         return {

@@ -2,7 +2,7 @@
 <section id="destapafuturo-redds-banner" class="section-land block-vpadding-both">
 	<div class="row">
 		<div class="small-12 mobile-12 tablet-12 medium-12 columns">
-			<h2 class="text-center title-section-land">¡REDD’S TAMBIÉN PREMIARÁ GRANDES EMPRENDIMIENTOS</h2>
+			<h2 class="text-center title-section-land">¡REDD’S TAMBIÉN PREMIARÁ GRANDES EMPRENDIMIENTOS!</h2>
 			<p class="text-center text-paragraph-large paragraph-vpadding-both redds-intro-text">Por eso, si tu emprendimieto ayuda a crear un mundo menos amargo y cumples con las condiciones del programa, podrás ganar los siguientes premios por cada categoría.</p>
 		</div>
 	</div>

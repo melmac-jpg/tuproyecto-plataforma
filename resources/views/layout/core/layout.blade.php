@@ -100,8 +100,8 @@
 	{{-- js libraries --}}
     <script>window.document.url = "{{ URL::to('/') }}";</script>
     {{-- Libraries so: jQuery, foundation, underscore, backbone --}}
-	{!! HTML::script('js/vendor/vendor.min.55b503f8362213db.js') !!}
-	{!! HTML::script('js/app.min.ba753827754fb68b.js') !!}
+	{!! HTML::script('js/vendor/vendor.min.a9d3e30616df9fc4.js') !!}
+	{!! HTML::script('js/app.min.95e19115e3af7b44.js') !!}
 
 	@if (Auth::check() && $app->environment('production'))
 		{{-- Realtime script --}}
