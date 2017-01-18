@@ -973,9 +973,7 @@
 		<% if( !_.isUndefined(state_purchase) && !_.isNull(state_purchase) ){ %>
 			<% if(state_purchase == 'pending'){ %>
 				<li>
-					<a class="button xsmall sky-blue radius btn-shadow btn-lowerc" data-dropdown="drop-opts-purchase-<%- id %>" aria-controls="drop-opts-purchase-<%- id %>" data-options="is_hover:true;">
-						 Completar compra
-					</a>
+					<a class="button xsmall sky-blue radius btn-shadow btn-lowerc" data-dropdown="drop-opts-purchase-<%- id %>" aria-controls="drop-opts-purchase-<%- id %>" data-options="is_hover:true;">Completar compra</a>
 					<ul id="drop-opts-purchase-<%- id %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
 						<li>
 							<a href="<%- window.Misc.urlFull(Route.route('marketplace.compras.shipping.edit', {'shipping': codigo_compra})) %>">Completar compra</a>
@@ -985,9 +983,7 @@
 				</li>
 			<% }else if(state_purchase == 'confirm'){ %>
 				<li>
-					<a class="button xsmall sky-blue radius btn-shadow btn-lowerc" data-dropdown="drop-opts-purchase-<%- id %>" aria-controls="drop-opts-purchase-<%- id %>" data-options="is_hover:true;">
-						 Confirmar compra
-					</a>
+					<a class="button xsmall sky-blue radius btn-shadow btn-lowerc" data-dropdown="drop-opts-purchase-<%- id %>" aria-controls="drop-opts-purchase-<%- id %>" data-options="is_hover:true;">Confirmar compra</a>
 					<ul id="drop-opts-purchase-<%- id %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
 						<li><a href="#" class="confirm-purchase">Compra realizada</a></li>
 						<li> <a href="#" class="cancel-purchase">Cancelar compra</a></li>
