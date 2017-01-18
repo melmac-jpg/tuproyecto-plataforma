@@ -2,25 +2,25 @@
 <section id="destapafuturo-redds-banner" class="section-land block-vpadding-both">
 	<div class="row">
 		<div class="small-12 mobile-12 tablet-12 medium-12 columns">
-			<h2 class="text-center title-section-land">¡REDD’S TAMBIÉN PREMIARÁ GRANDES EMPRENDIMIENTOS</h2>
+			<h2 class="text-center title-section-land">¡REDD’S TAMBIÉN PREMIARÁ GRANDES EMPRENDIMIENTOS!</h2>
 			<p class="text-center text-paragraph-large paragraph-vpadding-both redds-intro-text">Por eso, si tu emprendimieto ayuda a crear un mundo menos amargo y cumples con las condiciones del programa, podrás ganar los siguientes premios por cada categoría.</p>
 		</div>
 	</div>
 	<div class="row">
 		<div class="medium-6 large-6 columns">
 			<div class="redds-benefits-boxes">
-				<h5 class="text-paragraph-large redds-benefits-text">• Campaña PR para tu negocio</h5>
+				<h5 class="text-paragraph-large redds-benefits-text text-center">Apoyo en relaciones públicas</h5>
 			</div>
 			<div class="redds-benefits-boxes">
-				<h5 class="text-paragraph-large redds-benefits-text">• Asesoría con gurú de la industria del emprendimiento</h5>
+				<h5 class="text-paragraph-large redds-benefits-text text-center">Asesoría con un gurú de la industria del emprendimiento ganador</h5>
 			</div>
 		</div>
 		<div class="medium-6 large-6 columns">
 			<div class="redds-benefits-boxes">
-				<h5 class="text-paragraph-large redds-benefits-text">• Darle visibilidad al emprendimiento ganador</h5>
+				<h5 class="text-paragraph-large redds-benefits-text text-center">Visibilidad a través de nuestros canales de comunicación</h5>
 			</div>
 			<div class="redds-benefits-boxes">
-				<h5 class="text-paragraph-large redds-benefits-text">• Curso de marketing digital</h5>
+				<h5 class="text-paragraph-large redds-benefits-text text-center">Curso de marketing digital</h5>
 			</div>
 		</div>
 	</div>
