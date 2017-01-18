@@ -9,18 +9,18 @@
 	<div class="row">
 		<div class="medium-6 large-6 columns">
 			<div class="redds-benefits-boxes">
-				<h5 class="text-paragraph-large redds-benefits-text">• Campaña PR para tu negocio</h5>
+				<h5 class="text-paragraph-large redds-benefits-text text-center">Apoyo en relaciones públicas</h5>
 			</div>
 			<div class="redds-benefits-boxes">
-				<h5 class="text-paragraph-large redds-benefits-text">• Asesoría con gurú de la industria del emprendimiento</h5>
+				<h5 class="text-paragraph-large redds-benefits-text text-center">Asesoría con un gurú de la industria del emprendimiento ganador</h5>
 			</div>
 		</div>
 		<div class="medium-6 large-6 columns">
 			<div class="redds-benefits-boxes">
-				<h5 class="text-paragraph-large redds-benefits-text">• Darle visibilidad al emprendimiento ganador</h5>
+				<h5 class="text-paragraph-large redds-benefits-text text-center">Visibilidad a través de nuestros canales de comunicación</h5>
 			</div>
 			<div class="redds-benefits-boxes">
-				<h5 class="text-paragraph-large redds-benefits-text">• Curso de marketing digital</h5>
+				<h5 class="text-paragraph-large redds-benefits-text text-center">Curso de marketing digital</h5>
 			</div>
 		</div>
 	</div>
