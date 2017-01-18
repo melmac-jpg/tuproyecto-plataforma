@@ -285,7 +285,7 @@
 				@endforeach
 			@endif
 
-			@include('public.landing.institutions.reb')
+			{{-- @include('public.landing.institutions.reb') --}}
 
 		</div>
 
