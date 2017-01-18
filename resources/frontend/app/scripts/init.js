@@ -83,6 +83,15 @@ var app = app || {};
 			// Chart global options
 			Chart.defaults.global.defaultFontFamily = '"San Francisco", "Helvetica Neue", Helvetica, Roboto, Arial, sans-serif';
 			Chart.defaults.global.defaultFontSize = 13;
+
+
+			  // tell the embed parent frame the height of the content
+			  if (window.parent && window.parent.parent){
+			    window.parent.parent.postMessage(["resultsFrame", {
+			      height: document.body.getBoundingClientRect().height,
+			      slug: "MY7fY"
+			    }], "*")
+			  }
 		},
 
 		/**
@@ -545,8 +554,31 @@ var app = app || {};
 					verticalSwiping: false,
 					swipeToSlide: true,
 					prevArrow: '<button type="button" class="slick-prev">Previous</button>',
-					nextArrow: '<button type="button" class="slick-next">Next</button>'
+					nextArrow: '<button type="button" class="slick-next">Next</button>',
 					// pauseOnDotsHover: true
+					responsive: [
+						{
+							breakpoint: 980,
+							settings: {
+								slidesToShow: 4,
+								centerPadding: '20px'
+							}
+						},
+						{
+							breakpoint: 640,
+							settings: {
+								slidesToShow: 3,
+								centerPadding: '20px'
+							}
+						},
+						{
+							breakpoint: 480,
+							settings: {
+								slidesToShow: 2,
+								centerPadding: '20px'
+							}
+						}
+					]
 				},
 				'.slick-survey': {
 					dots: false,
@@ -1635,7 +1667,8 @@ var app = app || {};
 
 			var config = {
 				'.currency-mask-cop': {
-					radixPoint: ".",
+					radixPoint: ",",
+					groupSeparator: ".",
 					alias: 'currencySubmit',
 					digits: 0
 				},
@@ -1644,7 +1677,8 @@ var app = app || {};
 					alias: 'currencySubmit'
 				},
 				'.ncurrency-mask-cop': {
-					radixPoint: ".",
+					radixPoint: ",",
+					groupSeparator: ".",
 					alias: 'currencySubmit',
 					digits: 0,
 					allowMinus: true,
@@ -1724,7 +1758,6 @@ var app = app || {};
 					unmaskAsNumber: true,
 					removeMaskOnSubmit: true
 				},
-
 				'.full_year': {
 					mask: '9999',
 					placeholder: 'YYYY',
@@ -1879,7 +1912,7 @@ var app = app || {};
 						// refrest the values for range price
 						if( selector == '.range-price' || selector == '.range-points' ) {
 
-							$elRange.css('margin-bottom', '40px');
+							$elRange.css('margin-bottom', '45px');
 
 							var inputsRange = $elRange.data('inputrange').split(',');
 

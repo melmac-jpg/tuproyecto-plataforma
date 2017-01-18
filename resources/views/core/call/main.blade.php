@@ -558,6 +558,5 @@
 	@if (Auth::check())
 		{{-- Templates apply program --}}
 		@include('core.call.apply.templates')
-		@include('public.surveytemplates')
 	@endif
 @stop

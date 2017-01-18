@@ -53,7 +53,7 @@ $breakpoint-queries:
 						right: -#{$p-right};
 					}
 
-					> li{
+					> li {
 						&:nth-of-type(n){
 							padding: $padding;
 						}

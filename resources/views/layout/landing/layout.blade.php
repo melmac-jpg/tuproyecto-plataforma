@@ -5,9 +5,8 @@
 <!--[if gt IE 8]><!--> <html class="no-js" lang="es"> <!--<![endif]-->
 	<head>
 		@include('public.meta')
-
-		{!! HTML::style('css/vendor-landing.min.e9a8996cf0a97fb3.css') !!}
-		{!! HTML::style('css/landing.fdd72126dd4fc095.css') !!}
+		{!! HTML::style('css/vendor-landing.min.b5648af8c6d89214.css') !!}
+		{!! HTML::style('css/landing.e95d804f2e33cbe8.css') !!}
 		{!! HTML::style('css/institution/'.$institution->slug_institucion.'_landing.css') !!}
 		{{-- Modernizr --}}
 		{!! HTML::script('js/vendor/modernizr.min.js') !!}
@@ -25,8 +24,8 @@
 		{{-- js libraries --}}
 	    <script>window.document.url = "{{ URL::to('/') }}";</script>
 		{{-- Libraries so: jQuery, underscore, backbone --}}
-		{!! HTML::script('js/vendor/vendor-landing.min.f220a6233ea318ff.js') !!}
-		{!! HTML::script('js/landing.min.51f91dd9fdef8a0d.js') !!}
+		{!! HTML::script('js/vendor/vendor-landing.min.a3adfcb3a55c052c.js') !!}
+		{!! HTML::script('js/landing.min.b06849497f80477f.js') !!}
 
 		@if (Auth::check())
 			{{-- Realtime script --}}

@@ -855,10 +855,10 @@
 							</a>
 						<% }else { %>
 							<div class="row">
-								<div class="mobile-3 columns end">
-									<a class="button xmedium expand sky-blue radius btn-bold btn-shadow btn-lowerc btn-clean-margin dropdown" data-dropdown="drop-opts-review-<%- url_producto %>" aria-controls="drop-opts-review-<%- url_producto %>" data-options="is_hover:true;">Por aprobación</a>
+								<div class="mobile-12 small-4 tablet-3 columns end">
+									<a class="button xmedium expand sky-blue radius btn-shadow btn-lowerc btn-clean-margin dropdown" data-dropdown="drop-opts-review-<%- url_producto %>" aria-controls="drop-opts-review-<%- url_producto %>" data-options="is_hover:true;">Por aprobación</a>
 								</div>
-								<div class="mobile-9 columns">
+								<div class="mobile-12 small-8 tablet-9 columns">
 									<ul class="inline-list-grid align-top">
 										<li class="has-image">
 											<i class="mdi mdi-clock mdi-42"></i>
@@ -894,10 +894,10 @@
 						</a>
 					<% }else { %>
 						<div class="row">
-							<div class="mobile-3 columns">
-								<a class="button xmedium expand sky-blue radius btn-bold btn-shadow btn-lowerc btn-clean-margin dropdown" data-dropdown="drop-opts-pending-<%- url_producto %>" aria-controls="drop-opts-pending-<%- url_producto %>" data-options="is_hover:false;align:bottom">Guardado</a>
+							<div class="mobile-12 small-4 tablet-3 columns">
+								<a class="button xmedium expand sky-blue radius btn-shadow btn-lowerc btn-clean-margin dropdown" data-dropdown="drop-opts-pending-<%- url_producto %>" aria-controls="drop-opts-pending-<%- url_producto %>" data-options="is_hover:false;align:bottom">Guardado</a>
 							</div>
-							<div class="mobile-9 columns">
+							<div class="mobile-12 small-8 tablet-9 columns">
 								<ul class="inline-list-grid align-top">
 									<li class="has-image">
 										<i class="mdi mdi-content-save mdi-42"></i>
@@ -934,15 +934,15 @@
 									</span>
 								</li>
 								<li>
-									<a href="#" class="right button tiny white-skyblue btn-shadow btn-lowerc radius edit-product btn-clean-margin is-hovered">Editar</a>
+									<a href="#" class="right button tiny inst-secondary-outline btn-lowerc radius edit-product btn-clean-margin is-hovered">Editar</a>
 								</li>
 							</ul>
 						<% }else { %>
 							<div class="row">
-								<div class="mobile-3 columns">
-									<a class="button xmedium expand sky-blue radius btn-bold btn-shadow btn-lowerc btn-clean-margin dropdown" data-dropdown="drop-opts-finish-<%- url_producto %>" aria-controls="drop-opts-finish-<%- url_producto %>" data-options="is_hover:true;">Producto publicado</a>
+								<div class="mobile-12 small-4 tablet-3 columns">
+									<a class="button xmedium expand sky-blue radius btn-shadow btn-lowerc btn-clean-margin dropdown" data-dropdown="drop-opts-finish-<%- url_producto %>" aria-controls="drop-opts-finish-<%- url_producto %>" data-options="is_hover:true;">Producto publicado</a>
 								</div>
-								<div class="mobile-9 columns">
+								<div class="mobile-12 small-8 tablet-9 columns">
 									<ul id="drop-opts-finish-<%- url_producto %>" data-dropdown-content class="friendship-dropdown radius inline-list-grid align-top" aria-hidden="true">
 										<li>
 											<a href="#" class="finish-product">Terminar Publicación</a>
@@ -973,9 +973,7 @@
 		<% if( !_.isUndefined(state_purchase) && !_.isNull(state_purchase) ){ %>
 			<% if(state_purchase == 'pending'){ %>
 				<li>
-					<a class="button xsmall sky-blue radius btn-shadow btn-lowerc" data-dropdown="drop-opts-purchase-<%- id %>" aria-controls="drop-opts-purchase-<%- id %>" data-options="is_hover:true;">
-						 Completar compra
-					</a>
+					<a class="button xsmall sky-blue radius btn-shadow btn-lowerc" data-dropdown="drop-opts-purchase-<%- id %>" aria-controls="drop-opts-purchase-<%- id %>" data-options="is_hover:true;">Completar compra</a>
 					<ul id="drop-opts-purchase-<%- id %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
 						<li>
 							<a href="<%- window.Misc.urlFull(Route.route('marketplace.compras.shipping.edit', {'shipping': codigo_compra})) %>">Completar compra</a>
@@ -985,9 +983,7 @@
 				</li>
 			<% }else if(state_purchase == 'confirm'){ %>
 				<li>
-					<a class="button xsmall sky-blue radius btn-shadow btn-lowerc" data-dropdown="drop-opts-purchase-<%- id %>" aria-controls="drop-opts-purchase-<%- id %>" data-options="is_hover:true;">
-						 Confirmar compra
-					</a>
+					<a class="button xsmall sky-blue radius btn-shadow btn-lowerc" data-dropdown="drop-opts-purchase-<%- id %>" aria-controls="drop-opts-purchase-<%- id %>" data-options="is_hover:true;">Confirmar compra</a>
 					<ul id="drop-opts-purchase-<%- id %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
 						<li><a href="#" class="confirm-purchase">Compra realizada</a></li>
 						<li> <a href="#" class="cancel-purchase">Cancelar compra</a></li>
