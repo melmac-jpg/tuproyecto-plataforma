@@ -274,6 +274,7 @@ ul.list-info-data {
 				}
 			}
 			.bottom-item-mask, .bottom-item-list {
+				position: static;
 				background-color: $white;
 				margin: rem-calc(5);
 				padding: rem-calc(10 12);
@@ -285,6 +286,58 @@ ul.list-info-data {
 					margin: 0;
 					padding: 0;
 					border: none;
+				}
+
+				.reveal-data-info {
+					position: absolute;
+					top: 100%;
+					left: 0;
+					width: 100%;
+					padding: inherit;
+					background-color: $gray-light-alt;
+					box-shadow: $box-shadow-browse-item;
+					z-index: 2;
+					margin: {
+						top: rem-calc(-47);
+						bottom: rem-calc(30);
+					}
+					@include side-radius(bottom);
+					@include transition(all 500ms ease-in 50ms);
+					clip: rect(0px,auto,0px,auto);
+					max-height: 1px;
+					overflow-y: auto;
+				}
+
+				.card-user-info {
+					margin: {
+						left: rem-calc(-17);
+						right: rem-calc(-17);
+					}
+					padding: {
+						left: rem-calc(17);
+						right: rem-calc(17);
+					}
+				}
+
+				.toggle-reveal-info {
+					& + label {
+						position: absolute;
+						right: rem-calc(17);
+						margin-top: -32.5px;
+						z-index: 1;
+					}
+
+					&:checked {
+						& ~ .reveal-data-info {
+							@include transition(all 500ms ease-in 50ms);
+							max-height: 3000px;
+							clip: auto;
+						}
+
+						& + label {
+							z-index: 3;
+						}
+					}
 				}
 			}
 
@@ -303,7 +356,7 @@ ul.list-info-data {
 				overflow: hidden;
 				font: {
 					size: rem-calc(16);
-					weight: bold;
+					weight: $font-weight-bold;
 				}
 
 				a {

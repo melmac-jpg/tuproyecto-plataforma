@@ -209,7 +209,7 @@ button, .button {
 
     &:hover, &.active {
       > a {
-        color: #{$secondary-color};
+        color: #{$secondary-color} !important;
         border-bottom-color: #{$secondary-color};
       }
     }

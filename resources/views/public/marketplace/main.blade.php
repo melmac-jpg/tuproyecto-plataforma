@@ -243,7 +243,7 @@
 												</div>
 												<div class="content-data-list">
 													@include('public.noresults')
-													<ul id='my-purchases-list' class="mobile-block-grid-1 browse-list-info list-my-purchases">
+													<ul id='my-purchases-list' class="mobile-block-grid-1 small-block-grid-2 tablet-block-grid-4 browse-list-mask list-my-purchases">
 														<!-- Render mypurchases list -->
 													</ul>
 												</div>
@@ -637,7 +637,103 @@
 	@if( Auth::check() )
 		{{-- item my buy list --}}
 		<script type="text/template" id="my-buy-item-list-tpl">
-			<div class="item-wrap-list">
+			<div style="position:relative">
+				<div class="item-wrap-list radius">
+					<div class="top-item-list no-border">
+						<a href="<%= Route.route('marketplace.show', {'marketplace': url_producto}) %>" class="item-thumb">
+							<img src="<%- imagen_producto %>" alt="<%- nombre_producto %>" title="<%- nombre_producto %>" class="img-product-purchase">
+						</a>
+					</div>
+					<div class="content-item-list">
+						<h6 class="title-item-list is-hovered">
+							<a href="<%= Route.route('marketplace.show', {'marketplace': url_producto}) %>"><%- nombre_producto %></a>
+						</h6>
+						<ul class="no-bullet">
+							<li>
+								<% if( !_.isUndefined(valor_total_compra) && valor_total_compra > 0) { %>
+									<span class="lighter-text text-md"><%- window.copCurrency(parseFloat(valor_total_compra)) %></span>
+								<% } %>
+
+								<% if( !_.isUndefined(valor_total_puntos) && valor_total_puntos > 0) { %>
+									<span class="lighter-text text-md"><%- valor_total_puntos %> <em class="gray-base-text">puntos</em></span>
+								<% } %>
+							</li>
+							<li>
+								<span class="gray-base-text text-md normal-text">Cantidad: </span><span class="lighter-text text-md"><%- unidad_producto %></span>
+							</li>
+						</ul>
+					</div>
+					<div class="bottom-item-list">
+						<input type="checkbox" id="toggle-reveal-info-purchase-<%- id %>" class="toggle-reveal-info">
+						<label for="toggle-reveal-info-purchase-<%- id %>" class="sky-blue btn-floating waves-effect waves-light"></label>
+
+						<ul class="inline-list-grid social-box-icons">
+							<li>
+								<a href="#" title="Eliminar"><i class="mdi mdi-delete mdi-24 vcenter"></i></a>
+							</li>
+						</ul>
+
+						<div class="reveal-data-info">
+							<ul class="list-info-data no-bullet">
+								<li>
+									<label class="label single lighter-text dark-text text-xmd">No. de compra</label>
+									<span class="gray-dark-text text-sm"><%- id %></span>
+								</li>
+								<li>
+									<label class="label single lighter-text dark-text text-xmd">Vendedor</label>
+									<div class="card-user-info">
+										<ul class="inline-list-grid no-bullet align-center">
+											<li class="has-image">
+												<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="rounded-thumb" title="<%- nickname_usuario %>">
+													<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%- nickname_usuario %>" class="rounded-img size45">
+												</a>
+											</li>
+											<li>
+												<ul class="no-bullet">
+													<li>
+														<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="text-md dark-text"><%- nombre_usuario %></a>
+													</li>
+													<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
+														<li>
+															<span class="text-xmd gray-base-text linear-span">Bogotá, Colombia</span>
+														</li>
+													<% } %>
+												</ul>
+											</li>
+										</ul>
+									</div>
+								</li>
+								<% if( !_.isUndefined(nickname_entidad) &&  !_.isNull(nickname_entidad)) { %>
+									<li>
+										<label class="label single lighter-text dark-text text-xmd"><%-nombre_clase_emprendimiento %></label>
+										<p class="clean-bottom gray-dark-text text-sm"><%- nombre_entidad %></p>
+									</li>
+								<% } %>
+								<li>
+									<label class="label single lighter-text dark-text text-xmd">Fecha de compra</label>
+									<span class="gray-dark-text text-sm"><%- window.moment(fecha_compra, "YYYY-MM-DD").format("MMMM DD, [de] YYYY") %></span>
+								</li>
+								<li>
+									<label class="label single lighter-text dark-text text-xmd">Pago</label>
+									<span class="gray-dark-text text-sm"><%- nombre_tipo_pago %></span>
+								</li>
+								<li>
+									<label class="label single lighter-text dark-text text-xmd">Envío</label>
+									<span class="gray-dark-text text-sm"><%- nombre_tipo_envio %></span>
+								</li>
+								<li class="text-right clearfix">
+									<ul id="buttons-purchase-action" class="no-bullet right text-left inst-color-secondary">
+										{{-- Render buttoms Purchase --}}
+									</ul>
+								</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+			</div>
+
+
+			<!-- <div class="item-wrap-list">
 				<div class="top-item-list no-border">
 					<table class="data-info-item align-top">
 						<thead>
@@ -746,7 +842,7 @@
 						</tr>
 					</table>
 				</div>
-			</div>
+			</div> -->
 		</script>
 
 		{{-- item My Sales list --}}
@@ -933,23 +1029,25 @@
 							</div>
 
 							<div class="row">
-								<div class="small-10 small-centered columns">
+								<div class="small-12 small-centered columns">
 									{!! Form::open( ['action' => null, 'data-abide' => '', 'id' => 'form-purchase-order'] ) !!}
 
 										<div class="content-data-list content-data-products-purchase">
-											<ul class="mobile-block-grid-1 browse-list-mask list-products-purchase">
+											<ul class="mobile-block-grid-1 browse-list-mask list-products-purchase adaptive-images">
 												<li>
-													<div class="item-wrap-list">
+													<div class="item-wrap-list radius">
 														<div class="row collapse col-equal-height">
-															<div class="mobile-5 columns">
+															<div class="mobile-5 medium-4 columns">
 																<div class="top-item-list no-border">
-																	<img src="<%= imagen_producto %>" alt="<%- nombre_producto %>">
+																	<div class="item-thumb">
+																		<img src="<%= imagen_producto %>" alt="<%- nombre_producto %>">
+																	</div>
 																</div>
 															</div>
-															<div class="mobile-7 columns">
+															<div class="mobile-7 medium-8 columns">
 																<div class="content-item-list text-left">
 																	<h5 class="title-product-purchase sky-blue-text"><%- nombre_producto %></h5>
-																	<p class="text-md lighter-text dark-text"><%- window.Misc.maxLen(resumen_producto, 145) %></p>
+																	<p class="desc-product-purchase text-md lighter-text dark-text ellipsis"><%- resumen_producto %></p>
 
 																	<div class="bottom-item-list no-border">
 																		<ul class="no-bullet options-bottom-item">
@@ -973,8 +1071,8 @@
 																				<span class="text-md">{{ Auth::user()->correo_electronico }}</span>
 																			</li>
 																			<li>
-																				<span class="text-xlg dark-text bold-text"><%- precio_producto > 0 ? window.copCurrency(precio_producto) : ''%></span>
-																				<span class="text-xlg dark-text bold-text"><%- puntos_producto > 0 ? 'Pts'+puntos_producto : ''%></span>
+																				<span class="text-xlg dark-text heavy-text"><%- precio_producto > 0 ? window.copCurrency(precio_producto) : ''%></span>
+																				<span class="text-xlg dark-text heavy-text"><%- puntos_producto > 0 ? ' Puntos'+puntos_producto : ''%></span>
 																			</li>
 																		</ul>
 																	</div>
@@ -986,7 +1084,7 @@
 											</ul>
 										</div>
 										<div class="row">
-											<div class="small-12 tablet-4 tablet-centered columns">
+											<div class="mobile-12 small-11 tablet-4 medium-3 tablet-centered columns">
 												{!! Form::submit('Confirmar compra', ['class' => 'button medium sky-blue expand btn-shadow radius']) !!}
 											</div>
 										</div>

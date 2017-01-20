@@ -58,7 +58,7 @@ app || (app = {});
             // Initilize attributes
             this.$fldQuantity = this.$('#quantity-buy');
 
-            // reassign plugins
+            // reload plugins
             if( _.has($.fn, 'foundation') ){
                 this.$el.foundation('abide');
             }
@@ -71,6 +71,9 @@ app || (app = {});
                 // if( parseInt(this.model.get('cantidad_producto')) <= 0 )
                 //     this.$fldQuantity.spinner('option', 'disabled', true );
             }
+
+            if( typeof window.initComponent.configEllipsis == 'function' && _.has($.fn, 'dotdotdot') )
+            	window.initComponent.configEllipsis();
 
             return this;
         },

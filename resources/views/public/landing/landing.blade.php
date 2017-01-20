@@ -284,9 +284,7 @@
 					@endif
 				@endforeach
 			@endif
-
 			@include('public.landing.institutions.leanstrategy')
-
 		</div>
 
 		{{-- Footer --}}
