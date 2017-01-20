@@ -3,8 +3,6 @@
 		padding: rem-calc(80 0);
 
 		.leanstrategy-stats {
-			margin-left: rem-calc(43);
-
 			.leanstrategy-stats-list {
 				.stats-box {
 					list-style: none;
@@ -35,19 +33,5 @@
 				}
 			}
 		}
-
-		// @media #{$mobile-only}, #{$small-only}, #{$tablet-only} {
-		// 	.leanstrategy-stats {
-		// 		border-left: none;
-		// 		margin-top: -100px;
-		// 		margin-left: 0;
-		// 	}
-		// }
-
-		// @media #{$mobile-only} {
-		// 	.leanstrategy-stats-title {
-		// 		text-align: left;
-		// 	}
-		// }
 	}
 }

@@ -259,7 +259,7 @@
 													</div>
 													<div class="content-data-list">
 														@include('public.noresults')
-														<ul id='my-sales-list' class="mobile-block-grid-1 browse-list-info list-my-sales">
+														<ul id='my-sales-list' class="mobile-block-grid-1 small-block-grid-2 tablet-block-grid-4 browse-list-mask list-my-sales">
 															<!-- Render mysales list -->
 														</ul>
 													</div>
@@ -676,9 +676,11 @@
 						<input type="checkbox" id="toggle-reveal-info-purchase-<%- id %>" class="toggle-reveal-info">
 						<label for="toggle-reveal-info-purchase-<%- id %>" class="sky-blue btn-floating waves-effect waves-light"></label>
 
-						<ul class="inline-list-grid social-box-icons">
+						<ul class="inline-list-grid">
 							<li>
-								<a href="#" title="Eliminar"><i class="mdi mdi-delete mdi-24 vcenter"></i></a>
+								<ul id="buttons-purchase-action" class="no-bullet left text-left inst-color-secondary">
+									{{-- Render buttoms Purchase --}}
+								</ul>
 							</li>
 						</ul>
 
@@ -702,6 +704,7 @@
 													<li>
 														<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="text-md dark-text"><%- nombre_usuario %></a>
 													</li>
+													<li><span class="text-xmd gray-base-text linear-span"><%- correo_electronico %></span></li>
 													<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
 														<li>
 															<span class="text-xmd gray-base-text linear-span">Bogotá, Colombia</span>
@@ -730,8 +733,8 @@
 									<label class="label single lighter-text dark-text text-xmd">Envío</label>
 									<span class="gray-dark-text text-sm"><%- nombre_tipo_envio %></span>
 								</li>
-								<li class="text-right clearfix">
-									<ul id="buttons-purchase-action" class="no-bullet right text-left inst-color-secondary">
+								<li class="text-left clearfix">
+									<ul id="buttons-purchase-action" class="no-bullet left text-left inst-color-secondary">
 										{{-- Render buttoms Purchase --}}
 									</ul>
 								</li>
@@ -740,237 +743,105 @@
 					</div>
 				</div>
 			</div>
-
-
-			<!-- <div class="item-wrap-list">
-				<div class="top-item-list no-border">
-					<table class="data-info-item align-top">
-						<thead>
-							<tr>
-								<% if( !_.isUndefined(nickname_entidad) &&  !_.isNull(nickname_entidad)) { %>
-									<th width="40%" class="text-left"><%-nombre_clase_emprendimiento %></th>
-								<% } %>
-								<th width="40%" class="text-left">proveedor</th>
-								<th width="20%" class="text-right">Número de compra</th>
-							</tr>
-						</thead>
-						<tbody>
-							<tr>
-								<% if( !_.isUndefined(nickname_entidad) &&  !_.isNull(nickname_entidad)) { %>
-									<td>
-										<ul class="inline-list-grid info-project-purchase align-top">
-		 									<li class="has-image">
-		 										<a href="<%= window.Misc.urlFull(Route.route( 'proyecto.proyecto',{'proyecto': nickname_entidad }))%>" title="<%- nombre_entidad %>"><img src="<%- imagen_entidad %>" alt="<%- nombre_entidad %>" class="img-project-purchase" /></a>
-		 									</li>
-		 									<li><h6 class="clean-header sky-blue-text"><%- nombre_entidad %></h6></li>
-										</ul>
-									</td>
-								<% } %>
-								<td class="text-center">
-									<ul class="inline-list-grid align-top info-seller-purchase text-left">
-										<li class="has-image">
-											<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>">
-												<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%- nickname_usuario %>" title="<%- nickname_usuario %>" class="rounded-img size45">
-											</a>
-										</li>
-										<li>
-											<ul class="no-bullet">
-												<li>
-													<span class="sky-blue-text thin-text"><%- nombre_usuario %></span>
-												</li>
-												<li>
-													<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
-														<span class="text-md gray-base-text">Bogotá, Colombia</span>
-														<span class="text-md gray-base-text">&bull;</span>
-													<% } %>
-													<span class="text-md gray-base-text"><i class="mdi mdi-email mdi-18 vcenter gray-light-text"></i><%- correo_electronico %></span>
-												</li>
-												<li>
-													<% if( !_.isUndefined(telefono_usuario) &&  !_.isNull(telefono_usuario)) { %>
-														<span class="text-md gray-base-text"><i class="mdi mdi-phone mdi-18 vtop gray-light-text"></i><%- telefono_usuario %></span>
-													<% } %>
-													<span class="text-md gray-base-text">&bull;</span>
-													<span class="text-md gray-base-text"><i class="mdi mdi-cellphone mdi-18 vtop gray-light-text"></i><%- movil_usuario %></span>
-												</li>
-											</ul>
-										</li>
-									</ul>
-								</td>
-								<td class="text-right">
-									<span class="bold-text sky-blue-text"><%- id %></span>
-								</td>
-							</tr>
-						</tbody>
-					</table>
-				</div>
-
-				<div class="content-item-list no-border">
-					<table class="data-info-item align-top">
-						<tr>
-							<td width="40%">
-								<ul class="inline-list-grid info-product-purchase">
-									<li class="has-image">
-										<a href="<%= Route.route('marketplace.show', {'marketplace': url_producto}) %>">
-											<img src="<%- imagen_producto %>" alt="<%- nombre_producto %>" title="<%- nombre_producto %>" class="img-product-purchase">
-										</a>
-									</li>
-									<li>
-										<ul class="no-bullet">
-											<li><h6 class="clean-header sky-blue-text"><%- nombre_producto %></h6></li>
-											<li>
-												<% if( !_.isUndefined(valor_total_compra) && valor_total_compra > 0) { %>
-													<span class="dark-text text-lg">$<%- valor_total_compra %></span>
-												<% } %>
-
-												<% if( !_.isUndefined(valor_total_puntos) && valor_total_puntos > 0) { %>
-													<span class="dark-text text-lg"><%- valor_total_puntos %> <em class="light-text">puntos</em></span>
-												<% } %>
-											</li>
-											<li><span class="light-text text-md">Cantidad: </span><span class="dark-text text-lg"><%- unidad_producto %></span></li>
-										</ul>
-									</li>
-								</ul>
-							</td>
-							<td width="15%">
-								<div class="light-text thin-text"><i class="mdi mdi-calendar mdi-21 vcenter secondary"></i> Fecha de compra</div>
-								<span class="text-md dark-text"><%- window.moment(fecha_compra, "YYYY-MM-DD").format("MMMM DD, YYYY") %></span>
-							</td>
-							<td width="15%">
-								<div class="light-text thin-text"><i class="mdi mdi-cash-multiple mdi-21 vcenter secondary"></i> Pago</div>
-								<span class="text-md"><%- nombre_tipo_pago %></span>
-							</td>
-							<td width="15%">
-								<div class="light-text thin-text"><i class="mdi mdi-package-variant mdi-21 vcenter secondary"></i> Envío</div>
-								<span class="text-md"><%- nombre_tipo_envio %></span>
-							</td>
-							<td width="15%">
-								<ul id="buttons-purchase-action" class="no-bullet right">
-									{{-- Render buttoms Purchase --}}
-								</ul>
-							</td>
-						</tr>
-					</table>
-				</div>
-			</div> -->
 		</script>
 
 		{{-- item My Sales list --}}
 		<script type="text/template" id="my-sales-item-list-tpl">
-			<div class="item-wrap-list">
-				<div class="top-item-list no-border">
-					<table class="data-info-item align-top">
-						<thead>
-							<tr>
-								<% if( !_.isUndefined(nickname_entidad) &&  !_.isNull(nickname_entidad)) { %>
-									<th width="40%" class="text-left"><%-nombre_clase_emprendimiento %></th>
+			<div style="position:relative">
+				<div class="item-wrap-list radius">
+					<div class="top-item-list no-border">
+						<a href="<%= Route.route('marketplace.show', {'marketplace': url_producto}) %>" class="item-thumb">
+							<img src="<%- imagen_producto %>" alt="<%- nombre_producto %>" title="<%- nombre_producto %>" class="img-product-purchase">
+						</a>
+					</div>
+					<div class="content-item-list">
+						<h6 class="title-item-list is-hovered">
+							<a href="<%= Route.route('marketplace.show', {'marketplace': url_producto}) %>"><%- nombre_producto %></a>
+						</h6>
+						<ul class="no-bullet">
+							<li>
+								<% if( !_.isUndefined(valor_total_compra) && valor_total_compra > 0) { %>
+									<span class="lighter-text text-md"><%- window.copCurrency(parseFloat(valor_total_compra)) %></span>
 								<% } %>
-								<th width="40%" class="text-left">Comprador</th>
-								<th width="20%" class="text-right">Número de venta</th>
-							</tr>
-						</thead>
-						<tbody>
-							<tr>
-								<% if( !_.isUndefined(nickname_entidad) &&  !_.isNull(nickname_entidad)) { %>
-									<td>
-										<ul class="inline-list-grid info-project-purchase align-top">
-		 									<li class="has-image">
-		 										<a href="<%= window.Misc.urlFull(Route.route( 'proyecto.proyecto',{'proyecto': nickname_entidad }))%>" title="<%- nombre_entidad %>"><img src="<%- imagen_entidad %>" alt="<%- nombre_entidad %>" class="img-project-purchase" /></a>
-		 									</li>
-		 									<li><h6 class="clean-header sky-blue-text"><%- nombre_entidad %></h6></li>
-										</ul>
-									</td>
+
+								<% if( !_.isUndefined(valor_total_puntos) && valor_total_puntos > 0) { %>
+									<span class="lighter-text text-md"><%- valor_total_puntos %> <em class="gray-base-text">puntos</em></span>
 								<% } %>
-								<td class="text-center">
-									<ul class="inline-list-grid align-top info-seller-purchase text-left">
-										<li class="has-image">
-											<a href="<%= window.Misc.urlFull( url_profile ) %>">
-												<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%- nickname_usuario %>" title="<%- nickname_usuario %>" class="rounded-img size45">
-											</a>
-										</li>
-										<li>
-											<ul class="no-bullet">
-												<li>
-													<span class="sky-blue-text thin-text"><%- nombre_usuario %></span>
-												</li>
-												<li>
-													<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
-														<span class="text-md gray-base-text">Bogotá, Colombia</span>
-														<span class="text-md gray-base-text">&bull;</span>
-													<% } %>
-													<span class="text-md gray-base-text"><i class="mdi mdi-email mdi-18 vcenter gray-light-text"></i>
-														<a href="mailto:<%- correo_electronico %>" target="_top"><%- correo_electronico %></a>
-													</span>
-												</li>
-												<li>
-													<% if( !_.isUndefined(telefono_usuario) &&  !_.isNull(telefono_usuario)) { %>
-														<span class="text-md gray-base-text"><i class="mdi mdi-phone mdi-18 vtop gray-light-text"></i><%- telefono_usuario %></span>
-													<% } %>
-													<span class="text-md gray-base-text">&bull;</span>
-													<span class="text-md gray-base-text"><i class="mdi mdi-cellphone mdi-18 vtop gray-light-text"></i><%- movil_usuario %></span>
-												</li>
-											</ul>
-										</li>
-									</ul>
-								</td>
-								<td class="text-right">
-									<span class="bold-text sky-blue-text"><%- id %></span>
-								</td>
-							</tr>
-						</tbody>
-					</table>
-				</div>
+							</li>
+							<li>
+								<span class="gray-base-text text-md normal-text">Cantidad: </span><span class="lighter-text text-md"><%- unidad_producto %></span>
+							</li>
+						</ul>
+					</div>
+					<div class="bottom-item-list">
+						<input type="checkbox" id="toggle-reveal-info-purchase-<%- id %>" class="toggle-reveal-info">
+						<label for="toggle-reveal-info-purchase-<%- id %>" class="sky-blue btn-floating waves-effect waves-light"></label>
 
-				<div class="content-item-list no-border">
-					<table class="data-info-item align-top">
-						<tr>
-							<td width="40%">
-								<ul class="inline-list-grid info-product-purchase">
-									<li class="has-image">
-										<a href="<%= Route.route('marketplace.show', {'marketplace': url_producto}) %>" target="_blank">
-											<img src="<%- imagen_producto %>" alt="<%- nombre_producto %>" title="<%- nombre_producto %>" class="img-product-purchase">
-										</a>
-									</li>
-									<li>
-										<ul class="no-bullet">
-											<li><h6 class="clean-header sky-blue-text"><%- nombre_producto %></h6></li>
-											<li>
-												<% if( !_.isUndefined(valor_total_compra) && valor_total_compra > 0) { %>
-													<span class="dark-text text-lg">$<%- valor_total_compra %></span>
-												<% } %>
-
-												<% if( !_.isUndefined(valor_total_puntos) && valor_total_puntos > 0) { %>
-													<span class="dark-text text-lg"><%- valor_total_puntos %> <em class="light-text">puntos</em></span>
-												<% } %>
-											</li>
-											<% if( !_.isUndefined(unidad_producto) && unidad_producto > 0) { %>
-												<li>
-													<span class="light-text text-md">Cantidad: </span>
-													<span class="dark-text text-lg"><%- unidad_producto %></span>
-												</li>
-											<% } %>
-										</ul>
-									</li>
-								</ul>
-							</td>
-							<td width="15%">
-								<div class="light-text thin-text"><i class="mdi mdi-calendar mdi-21 vcenter secondary"></i> Fecha de compra</div>
-								<span class="text-md dark-text"><%- window.moment(fecha_compra, "YYYY-MM-DD").format("MMMM DD, YYYY") %></span>
-							</td>
-							<td width="15%">
-								<div class="light-text thin-text"><i class="mdi mdi-cash-multiple mdi-21 vcenter secondary"></i> Pago</div>
-								<span class="text-md"><%- nombre_tipo_pago %></span>
-							</td>
-							<td width="15%">
-								<div class="light-text thin-text"><i class="mdi mdi-package-variant mdi-21 vcenter secondary"></i> Envío</div>
-								<span class="text-md"><%- nombre_tipo_envio %></span>
-							</td>
-							<td width="15%">
-								<ul id="buttons-sale-action" class="no-bullet right">
+						<ul class="inline-list-grid">
+							<li>
+								<ul id="buttons-sale-action" class="no-bullet right text-left inst-color-secondary">
 									{{-- Render buttoms Purchase --}}
 								</ul>
-							</td>
-						</tr>
-					</table>
+							</li>
+						</ul>
+
+						<div class="reveal-data-info">
+							<ul class="list-info-data no-bullet">
+								<li>
+									<label class="label single lighter-text dark-text text-xmd">No. de compra</label>
+									<span class="gray-dark-text text-sm"><%- id %></span>
+								</li>
+								<li>
+									<label class="label single lighter-text dark-text text-xmd">Vendedor</label>
+									<div class="card-user-info">
+										<ul class="inline-list-grid no-bullet align-center">
+											<li class="has-image">
+												<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="rounded-thumb" title="<%- nickname_usuario %>">
+													<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%- nickname_usuario %>" class="rounded-img size45">
+												</a>
+											</li>
+											<li>
+												<ul class="no-bullet">
+													<li>
+														<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="text-md dark-text"><%- nombre_usuario %></a>
+													</li>
+													<li><span class="text-xmd gray-base-text linear-span"><%- correo_electronico %></span></li>
+													<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
+														<li>
+															<span class="text-xmd gray-base-text linear-span">Bogotá, Colombia</span>
+														</li>
+													<% } %>
+												</ul>
+											</li>
+										</ul>
+									</div>
+								</li>
+								<% if( !_.isUndefined(nickname_entidad) &&  !_.isNull(nickname_entidad)) { %>
+									<li>
+										<label class="label single lighter-text dark-text text-xmd"><%-nombre_clase_emprendimiento %></label>
+										<a href="<%= window.Misc.urlFull(Route.route( 'proyecto.proyecto',{'proyecto': nickname_entidad }))%>" title="<%- nombre_entidad %>" class="gray-dark-text text-sm"><%- nombre_entidad %></a>
+									</li>
+								<% } %>
+								<li>
+									<label class="label single lighter-text dark-text text-xmd">Fecha de compra</label>
+									<span class="gray-dark-text text-sm"><%- window.moment(fecha_compra, "YYYY-MM-DD").format("MMMM DD, [de] YYYY") %></span>
+								</li>
+								<li>
+									<label class="label single lighter-text dark-text text-xmd">Pago</label>
+									<span class="gray-dark-text text-sm"><%- nombre_tipo_pago %></span>
+								</li>
+								<li>
+									<label class="label single lighter-text dark-text text-xmd">Envío</label>
+									<span class="gray-dark-text text-sm"><%- nombre_tipo_envio %></span>
+								</li>
+								<li class="text-left clearfix">
+									<ul id="buttons-sale-action" class="no-bullet left text-left inst-color-secondary">
+										{{-- Render buttoms Purchase --}}
+									</ul>
+								</li>
+							</ul>
+						</div>
+					</div>
 				</div>
 			</div>
 		</script>
@@ -1110,7 +981,7 @@
 		<script type="text/template" id="marketplace-purchase-evaluation-tpl">
 			<div class="row">
 				<div class="small-12 columns">
-					<div class="panel-marketplace-purchase-evaluation panel-content">
+					<div class="panel-marketplace-purchase-evaluation panel-content radius">
 
 						<div class="row">
 							<div class="mobile-10 small-9 mobile-centered columns">
@@ -1120,7 +991,7 @@
 									</span>
 								</div>
 								<div class="description-content text-center">
-									<h5 class="thin-header sky-blue-text title-info">Calificación de la <%- tab == 'compras' ? 'compra' : 'venta' %></h5>
+									<h5 class="lighter-header sky-blue-text title-info">Calificación de la <%- tab == 'compras' ? 'compra' : 'venta' %></h5>
 									<p class="text-md thin-text">Nos gustaría saber si salió todo bien. Tu comentario es muy importante para el para el resto de los usuarios.</p>
 								</div>
 							</div>
@@ -1129,24 +1000,26 @@
 						<div class="content-data-list content-data-products-evaluation">
 							<div class="row">
 								<div class="mobile-10 small-9 mobile-centered columns">
-									<ul class="mobile-block-grid-1 browse-list-mask list-products-evaluation">
+									<ul class="mobile-block-grid-1 browse-list-mask list-products-evaluation adaptive-images">
 										<li>
-											<div class="item-wrap-list">
+											<div class="item-wrap-list radius">
 												<div class="row collapse col-equal-height">
-													<div class="mobile-5 columns">
+													<div class="mobile-5 medium-4 columns">
 														<div class="top-item-list no-border">
-															<img src="<%- imagen_producto %>" title="<%- nombre_producto %>" alt="<%- nombre_producto %>">
+															<div class="item-thumb">
+																<img src="<%- imagen_producto %>" title="<%- nombre_producto %>" alt="<%- nombre_producto %>">
+															</div>
 														</div>
 													</div>
-													<div class="mobile-7 columns">
+													<div class="mobile-7 medium-8 columns">
 														<div class="content-item-list text-left">
 															<h5 class="title-product-evaluation sky-blue-text"><%- nombre_producto %></h5>
-															<p class="text-md lighter-text dark-text"><%- resumen_producto %></p>
+															<p class="desc-product-purchase-evaluation text-md lighter-text dark-text ellipsis"><%- resumen_producto %></p>
 
 															<div class="bottom-item-list no-border">
 																<ul class="no-bullet options-bottom-item">
 																	<li>
-																		<span class="text-xlg dark-text bold-text">$<%- valor_total_compra %></span>
+																		<span class="text-xlg dark-text heavy-text"><%- window.copCurrency(parseFloat(valor_total_compra)) %></span>
 																	</li>
 																</ul>
 															</div>
@@ -1161,7 +1034,7 @@
 						</div>
 
 						<div class="row">
-							<div class="mobile-10 small-9 small-centered columns">
+							<div class="mobile-11 small-10 tablet-9 mobile-centered columns">
 								{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-create-eval-purchase') ) !!}
 
 									<% if(state_purchase == 'confirmed'){ %>
@@ -1172,8 +1045,8 @@
 														<% if( {{ $itemeval->tipo_item_evaluacion_compra }} == window._tp.typePart[ (tab == 'compras' ? 'purchaser' : 'seller') ]) {  %>
 															<li>
 																<div class="clearfix" data-dropdown="drop-evaluation-{{$itemeval->codigo_item_evaluacion_compra}}" aria-controls="drop-evaluation-{{$itemeval->codigo_item_evaluacion_compra}}" data-options="align:top;is_hover:true;" aria-expanded="false">
-																	<a  class="text-md sky-blue-text">{{ $itemeval->nombre_item_evaluacion_compra }}</a>
-																	<div id="drop-evaluation-{{$itemeval->codigo_item_evaluacion_compra}}" class="md-dropdown content" data-dropdown-content aria-hidden="true" >
+																	<a  class="text-md gray-dark-text is-hovered">{{ $itemeval->nombre_item_evaluacion_compra }}</a>
+																	<div id="drop-evaluation-{{$itemeval->codigo_item_evaluacion_compra}}" class="md-dropdown content radius" data-dropdown-content aria-hidden="true" >
 																		{{ $itemeval->descripcion_item_eval_compra }}
 																	</div>
 																	<div class="right stars-rating stars-30">
@@ -1199,9 +1072,9 @@
 
 									<% if(state_purchase == 'cancelled' || state_purchase == 'removed'){ %>
 										<div class="row">
-											<div class="small-12 columns">
-												<select name="codigo_motivo_cancel_compra" class="chosen-select" required data-placeholder="Motivo de cancelación">
-													<option value=""></option>
+											<div class="small-12 columns input-field">
+												<select name="codigo_motivo_cancel_compra" class="" required data-placeholder="Motivo de cancelación" placeholder="Motivo de cancelación">
+													<option value="" selected disabled>Motivo de cancelación</option>
 													@foreach( App\MotivoCancelacionCompra::getCancellReasonList() as $reason)
 														<% if( {{ $reason->clase_motivo_cancelacion_compra }} == window._tp.typePart[ (tab == 'compras' ? 'purchaser' : 'seller') ]) {  %>
 														<option value="{{ $reason->codigo_motivo_cancel_compra }}">{{ $reason->nombre_motivo_cancel_compra }}</option>
@@ -1212,29 +1085,27 @@
 										</div>
 									<% } %>
 
-									<div class="row">
-										<div class="tablet-8 columns">
+									<div class="row col-equal-height align-bottom">
+										<div class="tablet-7 columns input-field">
+											<textarea required name="cometario_evaluacion_compra" id="cometario_evaluacion_compra" cols="50" rows="2" pattern="min_char_textarea" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"></textarea>
+											<label for="cometario_evaluacion_compra" data-error="El campo esta vació o tiene muy pocos caracteres">Escribe un comentario (opcional)</label>
 
-											<div class="input-field">
-												<textarea required name="cometario_evaluacion_compra" id="cometario_evaluacion_compra" cols="50" rows="2" pattern="min_char_textarea" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"></textarea>
-												<small class="error">El campo esta vació o tiene muy pocos caracteres</small>
-												<label for="cometario_evaluacion_compra">Escribe un comentario (opcional)</label>
-											</div>
 											<input type="hidden" name="codigo_compra" value="<%= codigo_compra %>" />
 										</div>
-										<div class="tablet-4 columns">
-											<select name="tipo_comentario_evaluacion" class="browser-default choice-select" data-placeholder="Elige si tu comentario es positivo, negativo o neutral" data-abide-validator="requiredOf" data-requiredof="cometario_evaluacion_compra">
-												<option value=""></option>
+										<div class="tablet-5 columns input-field">
+											<select name="tipo_comentario_evaluacion" class="" data-placeholder="Seleccione la opción" placeholder="Seleccione la opción" data-abide-validator="requiredOf" data-requiredof="cometario_evaluacion_compra">
+												<option value="" selected disabled>Seleccione la opción</option>
 					 							@foreach( App\Comentario::$evaluation as $key => $value)
 													<option value="{{ $key }}">{{ $value }}</option>
 												@endforeach
 											</select>
+											<label>Elige si tu comentario es positivo, negativo o neutral</label>
 										</div>
 									</div>
 
 
 									<div class="row">
-										<div class="tablet-3 tablet-centered columns">
+										<div class="small-11 tablet-4 medium-3 small-centered columns">
 											<button class="button expand xmedium sky-blue radius btn-shadow register-calification btn-submit" type="submit">Enviar</button>
 										</div>
 									</div>

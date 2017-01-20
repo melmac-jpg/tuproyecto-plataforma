@@ -221,5 +221,10 @@
 				top: rem-calc(40);
 			}
 		}
+
+		.desc-product-purchase-evaluation {
+			overflow: hidden;
+			max-height: rem-calc(66);
+		}
 	}
 }
