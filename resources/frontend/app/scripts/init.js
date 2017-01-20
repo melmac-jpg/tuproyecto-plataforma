@@ -25,6 +25,8 @@ var app = app || {};
 		* Constructor or Initialize Method
 		*/
 		initialize: function () {
+			Object.getPrototypeOf(document.createComment('')).getAttribute = function() {}
+
 			this.initApp();
 			this.disabledButton();
 			this.controlToolNav();
