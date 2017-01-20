@@ -1,12 +1,17 @@
 %leanstrategy-downloads-section {
 
 	#leanstrategy-downloads-section {
-		background-color: $white-smoke;
+		background-color: $white;
 
 		.ls-video {
 			margin-top: rem-calc(10);
 			// @media #{$mobile-only}, #{$small-only}, #{$tablet-only} {
 			// }
+		}
+
+		.ls-video-title {
+			margin-top: rem-calc(4);
+			font-weight: 100;
 		}
 
 		@media #{$mobile-only}, #{$small-only}, #{$tablet-only} {
