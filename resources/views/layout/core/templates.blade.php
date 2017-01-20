@@ -993,7 +993,7 @@
 				<li>
 					<a href="#" class="button xsmall sky-blue radius btn-shadow btn-lowerc evaluation-purchase">Calificar</a>
 				</li>
-			<% }%>
+			<% } %>
 		<% } %>
 	</script>
 

@@ -71,6 +71,9 @@ app || (app = {});
             if( _.has($.fn, 'select2') && typeof window.initComponent.select2Trigger == 'function' )
                 window.initComponent.select2Trigger();
 
+            if( _.has($.fn, 'dotdotdot') && typeof window.initComponent.configEllipsis == 'function' )
+                window.initComponent.configEllipsis();
+
             if( typeof window.initComponent.initConfigForm == 'function' )
                 window.initComponent.initConfigForm();
 

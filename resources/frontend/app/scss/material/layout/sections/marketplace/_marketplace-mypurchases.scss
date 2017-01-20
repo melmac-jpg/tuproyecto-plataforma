@@ -15,6 +15,11 @@
 				border-top: 1px solid $hr-border-color;
 				margin: 0;
 				padding: rem-calc(10 17);
+				height: rem-calc(54);
+
+				.reveal-data-info {
+					margin-top: rem-calc(-53);
+				}
 			}
 
 			.reveal-data-info {
@@ -65,7 +70,7 @@
 			}
 		}
 
-		#buttons-purchase-action {
+		#buttons-purchase-action, #buttons-sale-action {
 			.button, button {
 				background-color: transparent;
 				border: none;
