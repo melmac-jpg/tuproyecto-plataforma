@@ -284,7 +284,7 @@
 					@endif
 				@endforeach
 			@endif
-			@include('public.landing.institutions.leanstrategy')
+			{{-- @include('public.landing.institutions.leanstrategy') --}}
 		</div>
 
 		{{-- Footer --}}
