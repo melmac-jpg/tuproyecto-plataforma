@@ -302,6 +302,28 @@ button, .button {
 	}
 }
 
+// list highlighted
+.list-highlighted {
+
+	> li {
+
+		&:hover {
+			.is-hovered {
+				&:not(.button):not(button) {
+					color: #{$secondary-color} !important;
+				}
+
+				&button, &.button {
+					// color: $sky-blue;
+					color: $white;
+					background-color: #{$secondary-bg-color} !important;
+					border-color: #{$secondary-color} !important;
+				}
+			}
+		}
+	}
+}
+
 // 06. Posts
 // ----------
 

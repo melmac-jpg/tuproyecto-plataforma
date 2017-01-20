@@ -5,7 +5,6 @@
 <!--[if gt IE 8]><!--> <html class="no-js" lang="es"> <!--<![endif]-->
 <head>
 	@include('public.meta')
-
 	{!! HTML::style('css/vendor.min.css') !!}
 	@if( !in_array(Request::segment(1), ['muro', 'foro']) )
 		{!! HTML::style('css/application.css') !!}
@@ -102,7 +101,6 @@
     {{-- Libraries so: jQuery, foundation, underscore, backbone --}}
 	{!! HTML::script('js/vendor/vendor.min.js') !!}
 	{!! HTML::script('js/app.min.js') !!}
-
 	@if (Auth::check() && $app->environment('production'))
 		{{-- Realtime script --}}
 		{!! HTML::script('js/realtime.app.js') !!}
