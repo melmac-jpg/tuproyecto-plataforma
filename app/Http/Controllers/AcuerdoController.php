@@ -16,7 +16,7 @@ class AcuerdoController extends Controller
      */
     public function index()
     {
-        dd('entro index');
+       //
     }
 
     /**
