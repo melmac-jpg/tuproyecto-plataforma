@@ -1,4 +1,3 @@
-<?php
 
 /*
 |--------------------------------------------------------------------------
@@ -351,15 +350,12 @@ Route::group(['prefix' => 'marketplace'], function()
 	Route::get('{tab}/evaluacion/{purchase}', ['as' => 'marketplace.evaluacion.purchase', 'uses' => 'EvaluacionCompraController@evaluate'])->where('tab', 'compras|ventas');
 
 	//Prefix Seller
-	Route::group(['prefix' => 'ventas'], function()
-	{
-
-	});
 	Route::resource('ventas', 'VendedorController', ['only' => ['index','create','store']]);
 
 	//Prefix Purchaser
 	Route::group(['prefix' => 'compras'], function()
 	{
+		Route::resource('offer', 'OfertaController', ['only' => ['index', 'store']]);
 		Route::resource('shipping', 'EnvioCompraController', ['only' => ['edit', 'update']]);
 		Route::resource('payment', 'PagoCompraController', ['only' => ['edit', 'update']]);
 		Route::resource('confirm', 'ConfirmarCompraController', ['only' => ['edit', 'update']]);
@@ -368,16 +364,13 @@ Route::group(['prefix' => 'marketplace'], function()
 	});
 	Route::resource('compras', 'CompraController', ['only' => ['index', 'create', 'store', 'update', 'show']]);
 
+	Route::get('{tab}', ['as' => 'marketplace.tab', 'uses' => 'ProductoController@index'])->where('tab', 'favoritos|misproductos');
 });
 Route::resource('marketplace', 'ProductoController', ['only' => ['index','create','store','show','update','destroy']]);
 
 /*
 | Prefix Evaluador
 */
-Route::group(['prefix' => 'evaluacion'], function()
-{
-	// Route::resource('item', 'EvaluacionItemEmprendimientoController', ['only' => ['index', 'store']]);
-});
 Route::resource('evaluacion', 'EvaluacionEmprendimientoController', ['only' => ['index', 'show', 'update']]);
 
 

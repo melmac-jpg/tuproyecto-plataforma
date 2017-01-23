@@ -26,13 +26,10 @@
 	</div>
 	<div class="row">
 		<div class="small-12 mobile-12 tablet-12 medium-12 columns">
-
 			<div class="text-center paragraph-vpadding-both">
 				<a href="#" class="button large thin-text radius redds-terms-btn">CONSULTA TÉRMINOS Y CONDICIONES</a>
 			</div>
-
 			<h6 class="title-small text-center redds-end-text paragraph-vpadding-both">UN MUNDO SIN AMARGURAS, ES UN MUNDO CON GRANDES IDEAS.</h6>
-
 			<div class="text-center">
 				<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/redbavaria/redds-df-bavaria-logos.png" alt="">
 			</div>

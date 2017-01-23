@@ -293,6 +293,30 @@ ul.card-user-detail {
 	}
 }
 
+.card-user-info {
+	padding: rem-calc(15 20);
+	@include transition(all 250ms ease-out);
+
+	&:hover {
+		background-color: $gray-light-alt;
+	}
+
+	&:hover, &:active, &.active {
+
+		.is-hovered {
+			&:not(.button):not(button){
+				color: $sky-blue;
+			}
+
+			&button, &.button {
+				color: $white;
+				background-color: $sky-blue;
+				border-color: $sky-blue;
+			}
+		}
+	}
+}
+
 // ============================
 // 09. Styles for share buttons
 // ============================

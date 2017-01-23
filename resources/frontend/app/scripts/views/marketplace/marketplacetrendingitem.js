@@ -9,35 +9,39 @@ app || (app = {});
 
 (function ($, window, document, undefined) {
 
-    app.MarketPlaceTrendingItemView = Backbone.View.extend({
+	app.MarketPlaceTrendingItemView = Backbone.View.extend({
 
-        tagName: 'li',
-        template: _.template( ($('#trending-product-item-list-tpl').html() || '') ),
-        events: {
-            
-        },
+		tagName: 'li',
+		template: _.template( ($('#trending-product-item-list-tpl').html() || '') ),
+		events: {
 
-        /**
-        * Constructor Method
-        */
-        initialize: function(){
+		},
 
-            //Init Attributes
+		/**
+		* Constructor Method
+		*/
+		initialize: function(){
 
-            // Events Listener
-            this.listenTo( this.model, "change", this.render );
-        },
+			//Init Attributes
 
-        /*
-        * Render View Element
-        */
-        render: function(){
+			// Events Listener
+			this.listenTo( this.model, "change", this.render );
+		},
 
-            var attributes = this.model.toJSON();
-            this.$el.html( this.template(attributes) );
+		/*
+		* Render View Element
+		*/
+		render: function(){
 
-            return this;
-        }
-    });
+			var attributes = this.model.toJSON();
+			this.$el.html( this.template(attributes) );
+
+			// reload plugins
+			if( typeof window.initComponent.configEllipsis == 'function' && _.has($.fn, 'dotdotdot') )
+				window.initComponent.configEllipsis();
+
+			return this;
+		}
+	});
 
 })(jQuery, this, this.document);
