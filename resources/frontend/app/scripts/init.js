@@ -25,6 +25,8 @@ var app = app || {};
 		* Constructor or Initialize Method
 		*/
 		initialize: function () {
+			Object.getPrototypeOf(document.createComment('')).getAttribute = function() {}
+
 			this.initApp();
 			this.disabledButton();
 			this.controlToolNav();
@@ -83,6 +85,15 @@ var app = app || {};
 			// Chart global options
 			Chart.defaults.global.defaultFontFamily = '"San Francisco", "Helvetica Neue", Helvetica, Roboto, Arial, sans-serif';
 			Chart.defaults.global.defaultFontSize = 13;
+
+
+			  // tell the embed parent frame the height of the content
+			  if (window.parent && window.parent.parent){
+			    window.parent.parent.postMessage(["resultsFrame", {
+			      height: document.body.getBoundingClientRect().height,
+			      slug: "MY7fY"
+			    }], "*")
+			  }
 		},
 
 		/**

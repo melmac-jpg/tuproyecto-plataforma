@@ -15,7 +15,7 @@
 							</span>
 						</div>
 						<div class="description-content text-center">
-							<h5 class="thin-header dark-text title-info">¡Felicitaciones, has finalizado tu compra!</h5>
+							<h5 class="gray-dark-text title-info">¡Felicitaciones, has finalizado tu compra!</h5>
 							<p class="text-md light-text">Solo debes comunicarte con tu vendedor para arreglar el pago y el envío.</p>
 
 							<span class="text-md light-text">Tu número de compra:</span>
@@ -33,25 +33,25 @@
 						<ul class="tablet-block-grid-2 medium-block-grid-4 list-seller-info">
 							<li>
 								<div class="item-info text-center">
-									<div><i class="mdi mdi-account mdi-24 gray-light"></i></div>
+									<div><i class="mdi mdi-account mdi-24 gray-base"></i></div>
 									<div><span class="dark-text text-md">{{ $seller->nombre_usuario }}</span></div>
 								</div>
 							</li>
 							<li>
 								<div class="item-info text-center">
-									<div><i class="mdi mdi-phone mdi-24 gray-light"></i></div>
+									<div><i class="mdi mdi-phone mdi-24 gray-base"></i></div>
 									<div><span class="dark-text text-md">{{ $seller->telefono_usuario }}</span></div>
 								</div>
 							</li>
 							<li>
 								<div class="item-info text-center">
-									<div><i class="mdi mdi-cellphone mdi-24 gray-light"></i></div>
+									<div><i class="mdi mdi-cellphone mdi-24 gray-base"></i></div>
 									<div><span class="dark-text text-md">{{ $seller->movil_usuario }}</span></div>
 								</div>
 							</li>
 							<li>
 								<div class="item-info text-center">
-									<div><i class="mdi mdi-email mdi-24 gray-light"></i></div>
+									<div><i class="mdi mdi-email mdi-24 gray-base"></i></div>
 									<div><span class="dark-text text-md">{{ $seller->correo_electronico }}</span></div>
 								</div>
 							</li>

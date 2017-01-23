@@ -10,12 +10,27 @@
 	ul.list-my-purchases, ul.list-my-sales  {
 
 		.item-wrap-list {
-			.top-item-list {
-				padding: rem-calc(10 5);
+
+			.bottom-item-list {
+				border-top: 1px solid $hr-border-color;
+				margin: 0;
+				padding: rem-calc(10 17);
+				height: rem-calc(54);
+
+				.reveal-data-info {
+					margin-top: rem-calc(-53);
+				}
 			}
 
-			.content-item-list {
-				padding: rem-calc(10 5);
+			.reveal-data-info {
+				.list-info-data {
+					> li {
+						> label {
+							display: block;
+							text-align: left;
+						}
+					}
+				}
 			}
 		}
 
@@ -52,6 +67,21 @@
 				width: 100%;
 				height: auto;
 				min-width: rem-calc(100);
+			}
+		}
+
+		#buttons-purchase-action, #buttons-sale-action {
+			.button, button {
+				background-color: transparent;
+				border: none;
+				@include box-shadow(none !important);
+				text-transform: uppercase !important;
+				margin: 0px;
+				padding: {
+					left: 0;
+					right: 0;
+				}
+				color: inherit;
 			}
 		}
 	}
