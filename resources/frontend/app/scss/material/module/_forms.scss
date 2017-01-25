@@ -345,7 +345,10 @@ form {
       	@include form-error-message($bg: transparent);
     	}
     }
-    span.error, small.error { display: none; }
+    span.error, small.error {
+    	display: none;
+    	&:not(.ui-spinner){ display: none; }
+    }
 
 		.ui-spinner.error {
 			display: block;

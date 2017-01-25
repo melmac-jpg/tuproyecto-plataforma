@@ -882,11 +882,18 @@ var app = app || {};
 
 			var _this = this;
 
+			Foundation.libs.abide['init'] = function (scope, method, options) {
+				this.bindings(method, options);
+
+				// delegate customize events
+				_this.validateFormEvents();
+			};
+
 			// overwrite validate meythod for abide foundation library
 			Foundation.libs.abide['validate'] = function (els, e, is_ajax) {
-				var validations = Foundation.libs.abide.parse_patterns(els),
+				var validations = this.parse_patterns(els),
 					validation_count = validations.length,
-					form = Foundation.libs.abide.S(els[0]).closest('form'),
+					form = this.S(els[0]).closest('form'),
 					submit_event = /submit/.test(e.type),
 					elsAdd = [].concat(els);
 
@@ -894,8 +901,8 @@ var app = app || {};
 				for (var i = 0; i < elsAdd.length; i++) {
 					var validators = [];
 
-					if( elsAdd[i].getAttribute(Foundation.libs.abide.add_namespace('data-abide-validator')) ) {
-						validators = elsAdd[i].getAttribute(Foundation.libs.abide.add_namespace('data-abide-validator')).split(' ');
+					if( elsAdd[i].getAttribute(this.add_namespace('data-abide-validator')) ) {
+						validators = elsAdd[i].getAttribute(this.add_namespace('data-abide-validator')).split(' ');
 					}
 
 					for (var iv = 1; iv < validators.length; iv++) {
@@ -907,11 +914,11 @@ var app = app || {};
 				// Has to count up to make sure the focus gets applied to the top error
 				for (var i = 0; i < validation_count; i++) {
 					if (!validations[i] && (submit_event || is_ajax)) {
-						if (Foundation.libs.abide.settings.focus_on_invalid) {
+						if (this.settings.focus_on_invalid) {
 							elsAdd[i].focus();
 						}
 						form.trigger('invalid.fndtn.abide');
-						Foundation.libs.abide.S(elsAdd[i]).closest('form').attr(Foundation.libs.abide.invalid_attr, '');
+						this.S(elsAdd[i]).closest('form').attr(this.invalid_attr, '');
 						return false;
 					}
 				}
@@ -920,7 +927,7 @@ var app = app || {};
 					form.trigger('valid.fndtn.abide');
 				}
 
-				form.removeAttr(Foundation.libs.abide.invalid_attr);
+				form.removeAttr(this.invalid_attr);
 
 				if (is_ajax) {
 					return false;
@@ -930,15 +937,15 @@ var app = app || {};
 		    };
 
 			Foundation.libs.abide['reflow'] = function(scope, options) {
-				var self = Foundation.libs.abide,
-				form = self.S('[' + Foundation.libs.abide.attr_name() + ']').attr('novalidate', 'novalidate');
+				var self = this,
+				form = self.S('[' + this.attr_name() + ']').attr('novalidate', 'novalidate');
 				self.S(form).each(function (idx, el) {
 					self.events(el);
 				});
 
 				// delegate customize events
 				_this.validateFormEvents();
-			}
+			};
 
 			// delegate customize events
 			this.validateFormEvents();
@@ -1952,6 +1959,9 @@ var app = app || {};
 		},
 
 		configUiSlider: function () {
+
+			var _this = this;
+
 			var config = {
 				'.range-price': {
 					start: [0, 50000000],
