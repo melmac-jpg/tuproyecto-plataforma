@@ -599,6 +599,16 @@ textarea.materialize-textarea {
 		}
 	}
 }
+// range
+// ----------
+.noUi-connect {
+	background-color: #{$secondary-color};
+}
+.noUi-target {
+	.noUi-handle {
+		background-color: #{$secondary-color};
+	}
+}
 
 // 08. Dropdowns
 // -------------

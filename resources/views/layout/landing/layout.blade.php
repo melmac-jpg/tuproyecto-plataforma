@@ -5,8 +5,8 @@
 <!--[if gt IE 8]><!--> <html class="no-js" lang="es"> <!--<![endif]-->
 	<head>
 		@include('public.meta')
-		{!! HTML::style('css/vendor-landing.min.b5648af8c6d89214.css') !!}
-		{!! HTML::style('css/landing.0043040bdf840004.css') !!}
+		{!! HTML::style('css/vendor-landing.min.css') !!}
+		{!! HTML::style('css/landing.css') !!}
 
 		{!! HTML::style('css/institution/'.$institution->slug_institucion.'_landing.css') !!}
 		{{-- Modernizr --}}
@@ -25,12 +25,12 @@
 		{{-- js libraries --}}
 	    <script>window.document.url = "{{ URL::to('/') }}";</script>
 		{{-- Libraries so: jQuery, underscore, backbone --}}
-		{!! HTML::script('js/vendor/vendor-landing.min.09aad1e6e067de20.js') !!}
-		{!! HTML::script('js/landing.min.18e7109b86043e78.js') !!}
+		{!! HTML::script('js/vendor/vendor-landing.min.js') !!}
+		{!! HTML::script('js/landing.min.js') !!}
 
 		@if (Auth::check())
 			{{-- Realtime script --}}
-			{!! HTML::script('js/realtime.app.9443b857070c3666.js') !!}
+			{!! HTML::script('js/realtime.app.js') !!}
 		@endif
 		{{-- <script src="//localhost:35729/livereload.js"></script> --}}
 

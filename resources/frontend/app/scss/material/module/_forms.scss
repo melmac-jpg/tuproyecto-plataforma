@@ -716,7 +716,11 @@ form {
 		// validate radios and checkbox
 		> input[type="radio"], input[type="checkbox"] {
 
-			 // Custom Error message
+			&[data-invalid] + label {
+				color: $input-error-color;
+			}
+
+			// Custom Error message
 		  &[data-invalid]:not(.filled-in) + label[data-error]:after,
 		  &:focus[data-invalid]:not(.filled-in) + label[data-error]:after {
 		    content: attr(data-error);

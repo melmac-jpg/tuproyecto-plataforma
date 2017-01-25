@@ -875,6 +875,75 @@ var app = app || {};
 			}
 		},
 
+		/**
+		* to validate forms with Editor
+		*/
+		validateFormForEdit: function () {
+
+			var _this = this;
+
+			// overwrite validate meythod for abide foundation library
+			Foundation.libs.abide['validate'] = function (els, e, is_ajax) {
+				var validations = Foundation.libs.abide.parse_patterns(els),
+					validation_count = validations.length,
+					form = Foundation.libs.abide.S(els[0]).closest('form'),
+					submit_event = /submit/.test(e.type),
+					elsAdd = [].concat(els);
+
+				// add additional index for each validation
+				for (var i = 0; i < elsAdd.length; i++) {
+					var validators = [];
+
+					if( elsAdd[i].getAttribute(Foundation.libs.abide.add_namespace('data-abide-validator')) ) {
+						validators = elsAdd[i].getAttribute(Foundation.libs.abide.add_namespace('data-abide-validator')).split(' ');
+					}
+
+					for (var iv = 1; iv < validators.length; iv++) {
+						elsAdd.splice(i+iv, 0, elsAdd[i]);
+						i = i+iv;
+					}
+				};
+
+				// Has to count up to make sure the focus gets applied to the top error
+				for (var i = 0; i < validation_count; i++) {
+					if (!validations[i] && (submit_event || is_ajax)) {
+						if (Foundation.libs.abide.settings.focus_on_invalid) {
+							elsAdd[i].focus();
+						}
+						form.trigger('invalid.fndtn.abide');
+						Foundation.libs.abide.S(elsAdd[i]).closest('form').attr(Foundation.libs.abide.invalid_attr, '');
+						return false;
+					}
+				}
+
+				if (submit_event || is_ajax) {
+					form.trigger('valid.fndtn.abide');
+				}
+
+				form.removeAttr(Foundation.libs.abide.invalid_attr);
+
+				if (is_ajax) {
+					return false;
+				}
+
+				return true;
+		    };
+
+			Foundation.libs.abide['reflow'] = function(scope, options) {
+				var self = Foundation.libs.abide,
+				form = self.S('[' + Foundation.libs.abide.attr_name() + ']').attr('novalidate', 'novalidate');
+				self.S(form).each(function (idx, el) {
+					self.events(el);
+				});
+
+				// delegate customize events
+				_this.validateFormEvents();
+			}
+
+			// delegate customize events
+			this.validateFormEvents();
+		},
+
 		validateFieldOne: function(form, originalSelf, e) {
 
 			var settings = form.data(Foundation.libs.abide.attr_name(true) + '-init') || {};
@@ -886,19 +955,20 @@ var app = app || {};
 		},
 
 		/**
-		* to validate forms with Editor
+		* validate form events
 		*/
-		validateFormForEdit: function () {
+		validateFormEvents: function () {
 
 			var _this = this;
 
+			// customize validations
 			$('form[data-abide]')
 				.off('submit.fndtn.abide')
 				.on('submit.fndtn.abide', function(e) {
 
-				var is_ajax = /ajax/i.test( Foundation.libs.abide.S(e.target).attr(Foundation.libs.abide.attr_name()) );
-				return Foundation.libs.abide.validate( Foundation.libs.abide.S(e.target).find('input, textarea, select').not("[data-abide-ignore]").get(), e, is_ajax );
-			});
+					var is_ajax = /ajax/i.test( Foundation.libs.abide.S(e.target).attr(Foundation.libs.abide.attr_name()) );
+					return Foundation.libs.abide.validate( Foundation.libs.abide.S(e.target).find('input, textarea, select').not("[data-abide-ignore]").get(), e, is_ajax );
+				});
 
 			$(document).off('invalid.fndtn.abide valid.fndtn.abide', 'form[data-abide]');
 			$(document).on('invalid.fndtn.abide valid.fndtn.abide', 'form[data-abide]', function (e) {
@@ -964,6 +1034,7 @@ var app = app || {};
 
 		/**
 		* validate fields
+		* @param $invalid_fields collection or element
 		*/
 		validateFields: function ($invalid_fields) {
 
@@ -1731,10 +1802,24 @@ var app = app || {};
 						if( this.inputmask.unmaskedvalue() == null || isNaN(parseFloat(this.inputmask.unmaskedvalue())) ) {
 							$input.inputmask('setvalue', 0);
 						}
+					},
+					onUnMask: function (maskedValue, unmaskedValue, opts) {
+						if (unmaskedValue === "" && opts.nullable === true) {
+							return unmaskedValue;
+						}
+						var processValue = maskedValue.replace(opts.prefix, "");
+						processValue = processValue.replace(opts.suffix, "");
+						processValue = processValue.replace(new RegExp(Inputmask.escapeRegex(opts.groupSeparator), "g"), "");
+						if (opts.radixPoint !== "" && processValue.indexOf(opts.radixPoint) !== -1)
+							processValue = processValue.replace(Inputmask.escapeRegex.call(this, opts.radixPoint), ".");
+
+						return processValue;
 					}
 				},
 				'.integer-mask': {
 					alias: 'integer',
+					autoGroup: true,
+					groupSeparator: ".",
 					placeholder: '',
 					min: 0,
 					allowMinus: false,
@@ -1746,6 +1831,18 @@ var app = app || {};
 						if( this.inputmask.unmaskedvalue() == null || isNaN(parseFloat(this.inputmask.unmaskedvalue())) ) {
 							$input.inputmask('setvalue', 0);
 						}
+					},
+					onUnMask: function (maskedValue, unmaskedValue, opts) {
+						if (unmaskedValue === "" && opts.nullable === true) {
+							return unmaskedValue;
+						}
+						var processValue = maskedValue.replace(opts.prefix, "");
+						processValue = processValue.replace(opts.suffix, "");
+						processValue = processValue.replace(new RegExp(Inputmask.escapeRegex(opts.groupSeparator), "g"), "");
+						if (opts.radixPoint !== "" && processValue.indexOf(opts.radixPoint) !== -1)
+							processValue = processValue.replace(Inputmask.escapeRegex.call(this, opts.radixPoint), ".");
+
+						return processValue;
 					}
 				},
 				'.indetification-mask': {
@@ -1857,7 +1954,7 @@ var app = app || {};
 		configUiSlider: function () {
 			var config = {
 				'.range-price': {
-					start: [1000000, 20000000],
+					start: [0, 50000000],
 					connect: true,
 					tooltips: false,
 					step: 100,
@@ -1868,8 +1965,8 @@ var app = app || {};
 					behaviour: 'tap-drag',
 					pips: {
 						mode: 'positions',
-						values: [0,50,100],
-						density: 4,
+						values: [0,100],
+						density: 100,
 						stepped: true,
 						format: wNumb({
 							mark: ',',
@@ -1881,7 +1978,7 @@ var app = app || {};
 				},
 
 				'.range-points': {
-					start: [8000000, 40000000],
+					start: [0, 50000000],
 					connect: true,
 					tooltips: false,
 					step: 1,
@@ -1892,13 +1989,13 @@ var app = app || {};
 					behaviour: 'tap-drag',
 					pips: {
 						mode: 'positions',
-						values: [0,50,100],
-						density: 4,
+						values: [0,100],
+						density: 100,
 						stepped: true,
 						format: wNumb({
 							thousand: '.',
 							decimals: 0,
-							postfix: ' P.'
+							postfix: '/P.'
 						})
 					}
 				}
@@ -1919,7 +2016,7 @@ var app = app || {};
 							var inputsRange = $elRange.data('inputrange').split(',');
 
 							// get update event to range
-							elRange.noUiSlider.on('update', function( values, handle ) {
+							elRange.noUiSlider.on('change', function( values, handle ) {
 
 								if( inputsRange.length > handle ) {
 
@@ -2131,15 +2228,15 @@ var app = app || {};
 
 					if ( $el.is( ":checkbox" ) ) {
 
-						$( 'input[type="checkbox"].'+ $el.attr('class') +':checked, input[type="checkbox"][data-relchecks="'+ $el.data('relchecks') +'"]:checked' ).each(function(index, el) {
+						$( 'input[type="checkbox"][data-relchecks="'+ $el.data('relchecks') +'"]:checked' ).each(function(index, el) {
 							checked++;
 						});
 
 						// validate associated checks
 						if( checked ){
-							$( 'input[type="checkbox"].'+ $el.attr('class') +', input[type="checkbox"][data-relchecks="'+ $el.data('relchecks') +'"]' ).parent().removeClass('error');
+							$( 'input[type="checkbox"][data-relchecks="'+ $el.data('relchecks') +'"]' ).parent().removeClass('error');
 						}else {
-							$( 'input[type="checkbox"].'+ $el.attr('class') +', input[type="checkbox"][data-relchecks="'+ $el.data('relchecks') +'"]' ).parent().addClass('error');
+							$( 'input[type="checkbox"][data-relchecks="'+ $el.data('relchecks') +'"]' ).parent().addClass('error');
 						}
 					}
 

@@ -114,6 +114,14 @@
 								<label for="class_product_{{ $key }}" class="gray-base-text">{{ $value }}</label>
 							</li>
 						@endforeach
+						<li class="divider"></li>
+						<li>
+							<div class="row">
+								<div class="mobile-12 small-11 small-centered columns">
+									<a href="#" class="clean-filters button xsmall inst-secondary-outline expand radius btn-clean-margin btn-lowerc">Borrar todos los filtros</a>
+								</div>
+							</div>
+						</li>
 					</ul>
 				{!! Form::close() !!}
 			</div>
