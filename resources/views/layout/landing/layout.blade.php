@@ -5,6 +5,7 @@
 <!--[if gt IE 8]><!--> <html class="no-js" lang="es"> <!--<![endif]-->
 	<head>
 		@include('public.meta')
+
 		{!! HTML::style('css/vendor-landing.min.css') !!}
 		{!! HTML::style('css/landing.css') !!}
 

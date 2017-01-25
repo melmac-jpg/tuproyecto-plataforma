@@ -1,5 +1,4 @@
 <?php
-
 /*
 |--------------------------------------------------------------------------
 | Application Routes
@@ -356,6 +355,8 @@ Route::group(['prefix' => 'marketplace'], function()
 	//Prefix Purchaser
 	Route::group(['prefix' => 'compras'], function()
 	{
+		Route::resource('acuerdo', 'AcuerdoController', ['only' => ['index', 'store']]);
+		Route::resource('offer', 'OfertaController', ['only' => ['index', 'store']]);
 		Route::resource('shipping', 'EnvioCompraController', ['only' => ['edit', 'update']]);
 		Route::resource('payment', 'PagoCompraController', ['only' => ['edit', 'update']]);
 		Route::resource('confirm', 'ConfirmarCompraController', ['only' => ['edit', 'update']]);

@@ -1118,4 +1118,9 @@
 			</div>
 		</script>
 	@endif
+
+	{{-- section Confirm Offer Product --}}
+	<script type="text/template" id="product-confirm-offer-tpl">
+		<p>{{ Lang::get('purchase.close.confirm') }}</p>
+	</script>
 @stop
