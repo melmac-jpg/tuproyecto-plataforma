@@ -188,6 +188,11 @@ app || (app = {});
 			}
 		},
 
+		/**
+		* searching in a time established
+		* @param $formFilter Element
+		* @param replace Object
+		*/
 		searchTimeout: function ($formFilter, replaces) {
 
 			clearTimeout( this.searching );

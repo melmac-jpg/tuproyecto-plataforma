@@ -22,7 +22,7 @@ var app = app || {};
 	InitComponent.prototype = {
 
 		/**
-		* Constructor or Initialize Method
+		* Constructor or Initializer Method
 		*/
 		initialize: function () {
 			Object.getPrototypeOf(document.createComment('')).getAttribute = function() {}
@@ -60,8 +60,6 @@ var app = app || {};
 			this.copyingText();
 			this.configUiSlider();
 
-			// $(window).stellar();
-
 			// redefine moment locale
 			var monthsShortDot = 'Ene._Feb._Mar._Abr._May._Jun._Jul._Ago._Sep._Oct._Nov._Dic.'.split('_'),
 				monthsShort = 'Ene_Feb_Mar_Abr_May_Jun_Jul_Ago_Sep_Oct_Nov_Dic'.split('_');
@@ -87,13 +85,13 @@ var app = app || {};
 			Chart.defaults.global.defaultFontSize = 13;
 
 
-			  // tell the embed parent frame the height of the content
-			  if (window.parent && window.parent.parent){
-			    window.parent.parent.postMessage(["resultsFrame", {
-			      height: document.body.getBoundingClientRect().height,
-			      slug: "MY7fY"
-			    }], "*")
-			  }
+			// tell the embed parent frame the height of the content
+			if (window.parent && window.parent.parent){
+				window.parent.parent.postMessage(["resultsFrame", {
+					height: document.body.getBoundingClientRect().height,
+					slug: "MY7fY"
+				}], "*")
+			}
 		},
 
 		/**
@@ -1825,9 +1823,7 @@ var app = app || {};
 				},
 				'.integer-mask': {
 					alias: 'integer',
-					autoGroup: true,
-					groupSeparator: ".",
-					placeholder: '',
+					placeholder: '0',
 					min: 0,
 					allowMinus: false,
 					unmaskAsNumber: true,
@@ -2035,6 +2031,8 @@ var app = app || {};
 									}else {
 										$('#'+ inputsRange[handle]).val( parseFloat(values[handle]) );
 									}
+
+									_this.initConfigForm();
 								}
 							});
 
@@ -2059,9 +2057,13 @@ var app = app || {};
 		}
 	};
 
+	//
 	// default image
 	// ------------
-	window.imageDefault = function (imgEl, imgDefault) {
+	// @parem imgEl Element
+	// @param imgDefault String default image url
+	//
+	window.imageDefault = function(imgEl, imgDefault) {
 		imgDefault || (imgDefault = '');
 
 		if ($(imgEl).attr('src') != imgDefault) $(imgEl).attr('src', imgDefault);
@@ -2110,7 +2112,7 @@ var app = app || {};
 	/**
 	* extends of spinner widget jQuery.ui
     */
-    var extendSpinnerWidget = function () {
+    function extendSpinnerWidget() {
     	$.widget( "ui.sspinner", $.ui.spinner, {
     		options: { culture: window.Globalize ? window.Globalize.cldr.locale : null },
 

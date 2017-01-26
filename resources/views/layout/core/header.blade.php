@@ -38,7 +38,7 @@
 
 					    	<li class="has-dropdown">
 					    		<a class="avatar" data-options="align:bottom;is_hover:false;hover_timeout:0" data-dropdown="user-opt-menu">
-					    			{!! HTML::image(Auth::user()->imagen_usuario, Auth::user()->nombre_usuario) !!}
+					    			<img src="{{ Auth::user()->imagen_usuario }}" alt="{{ Auth::user()->nombre_usuario }}" onerror="imageDefault(this, 'http://static.tuproyecto.com/images/svg/no-user-image.svg')">
 								</a>
 								<ul id="user-opt-menu" class="notification-layer-dropdown gutter-side small radius" data-dropdown-content aria-autoclose="false" aria-hidden="true">
 									<li>

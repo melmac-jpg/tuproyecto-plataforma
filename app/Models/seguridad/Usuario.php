@@ -265,11 +265,6 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
         }
 	}
 
-	public function getImagenUsuarioAttribute()
-	{
-		return $this->attributes['imagen_usuario'] ? $this->attributes['imagen_usuario'] : Config::get('tuproyecto.avatar_image');
-	}
-
 	public function getDateBirth()
 	{
 		$date['year'] = ''; $date['month'] = '';  $date['day'] = '';
