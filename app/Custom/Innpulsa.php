@@ -354,7 +354,6 @@ class Innpulsa
         $scoring = $query->first();
 
         // Scoring reto 1.2
-
 		$query = RegistroFaseUsuario::query();
     	$query->select('registro_fase_usuario.codigo_usuario',
            DB::raw(
@@ -462,7 +461,7 @@ class Innpulsa
         $scoring_1_2 = $query->first();
 
         // Validaciones
-		if($scoring->total_evaluation <= 50 || $scoring_1_2->total_evaluation < 60 || $scoring_1_2->total_evaluation > 85)
+		if($scoring->total_evaluation <= 50 || ($scoring_1_2 != null && ($scoring_1_2->total_evaluation < 60 || $scoring_1_2->total_evaluation > 85)))
 		{
 			// Carta no pasan
 			$texto_carta = sprintf($carta, $founder->nombre_usuario, '

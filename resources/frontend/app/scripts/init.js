@@ -2063,7 +2063,7 @@ var app = app || {};
 	// @parem imgEl Element
 	// @param imgDefault String default image url
 	//
-	function imageDefault (imgEl, imgDefault) {
+	window.imageDefault = function(imgEl, imgDefault) {
 		imgDefault || (imgDefault = '');
 
 		if ($(imgEl).attr('src') != imgDefault) $(imgEl).attr('src', imgDefault);
