@@ -16,7 +16,7 @@ class AcuerdoController extends Controller
      */
     public function index()
     {
-       //
+       abort(404);
     }
 
     /**
@@ -26,7 +26,7 @@ class AcuerdoController extends Controller
      */
     public function create()
     {
-        //
+        return view('public.marketplace.main');
     }
 
     /**

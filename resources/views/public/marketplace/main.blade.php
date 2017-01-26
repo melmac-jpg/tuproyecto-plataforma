@@ -1117,6 +1117,18 @@
 				</div>
 			</div>
 		</script>
+
+		<script type="text/template" id="marketplace-sale-agreement-tpl">
+
+			<div id="content-marketplace-sale-agreement">
+				<div class="row">
+					<div class="small-12 columns">
+						<div class="panel-marketplace-sale-agreement panel-content radius">
+						</div>
+					</div>
+				</div>
+			</div>
+		</script>
 	@endif
 
 	{{-- section Confirm Offer Product --}}

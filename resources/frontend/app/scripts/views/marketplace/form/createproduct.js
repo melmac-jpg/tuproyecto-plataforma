@@ -1,6 +1,6 @@
 /**
 * Class MarketPlaceCreateProductView extends of Backbone View
-* @author TuProyecto || Desarrollador : @xindykatalina
+* @author TuProyecto || Desarrolladores : @xindykatalina, @krobing
 * @link http://TuProyecto.com
 */
 
@@ -52,8 +52,8 @@ app || (app = {});
 			//Events Listener
 			this.listenTo( this.model, 'change:codigo_producto', this.fetchOne );
 			this.listenTo( this.model, 'change:imagen_producto', this.renderMainImage );
-			this.listenTo( this.model, 'sync', this.responseServer );
 			this.listenTo( this.model, 'request', this.loadSpinner );
+			this.listenTo( this.model, 'sync', this.responseServer );
 			this.on( 'beforeRender', this.beforeRender );
 			this.on( 'afterRender', this.afterRender );
 
