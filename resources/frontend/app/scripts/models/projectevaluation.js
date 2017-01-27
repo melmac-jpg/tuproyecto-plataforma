@@ -44,7 +44,8 @@ app || (app = {});
             'grupos': [],
             'evaluation': false,
             'calification': 0,
-            'valor_total_evaluacion': 0
+            'valor_total_evaluacion': 0,
+            'category': 0
         },
 
         /**

@@ -151,6 +151,9 @@ app || (app = {});
 
             if( typeof window.initComponent.initConfigForm == 'function' )
                 window.initComponent.initConfigForm();
+
+            if( typeof window.initComponent.configInputMask == 'function' && _.has($.fn, 'inputmask') )
+                window.initComponent.configInputMask();
 		},
 
 		/**
