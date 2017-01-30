@@ -59,7 +59,7 @@ table {
 	&.highlight-light {
 		tr {
 			&:hover {
-				background-color: $gray-light-alt;
+				background-color: rgba($white, 0.3);
 			}
 
 			td, th {

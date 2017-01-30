@@ -823,6 +823,21 @@ form {
 		& + label {
 			top: -1rem;
 		}
+
+		.select-dropdown {
+			min-width: auto;
+		}
+
+		@media #{$tablet-up} {
+			.select-dropdown.active {
+				min-width: rem-calc(640);
+			}
+		}
+		@media #{$medium-up} {
+			.select-dropdown.active {
+				min-width: rem-calc(800);
+			}
+		}
 	}
 
 	// Styles save section form
@@ -1628,6 +1643,11 @@ ul.list-info-editing {
 
 	&.select2-container--open {
 		background-color: $dropdown-bg-color;
+		min-width: auto;
+
+		&:hover, &:focus {
+			background-color: $white;
+		}
 
 		&.select2-container--below {
 			border: none;
@@ -1638,6 +1658,7 @@ ul.list-info-editing {
 		}
 
 		.select2-dropdown {
+			min-width: auto;
 			@include opacity(1);
 
 			&.select2-dropdown--below {
@@ -1662,6 +1683,25 @@ ul.list-info-editing {
 
 		.select2-selection__arrow {
 			display: none;
+		}
+	}
+
+	@media #{$tablet-up} {
+		&.select2-container--open {
+			min-width: rem-calc(640);
+
+			.select2-dropdown {
+				min-width: rem-calc(640);
+			}
+		}
+	}
+	@media #{$medium-up} {
+		&.select2-container--open {
+			min-width: rem-calc(800);
+
+			.select2-dropdown {
+				min-width: rem-calc(800);
+			}
 		}
 	}
 }
