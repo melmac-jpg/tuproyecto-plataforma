@@ -971,13 +971,13 @@ app || (app = {});
 		*/
 		getMarketPlaceAgreement: function () {
 
-			if( this.marketplaceSaleAgreement instanceof Backbone.View ){
-				this.marketplaceSaleAgreement.stopListening();
-				this.marketplaceSaleAgreement.undelegateEvents();
+			if( this.createSaleAgreement instanceof Backbone.View ){
+				this.createSaleAgreement.stopListening();
+				this.createSaleAgreement.undelegateEvents();
 			}
 
-			this.marketplaceSaleAgreement = new app.MarketPlaceSaleAgreementView({ parameters: {} });
-			this.marketplaceSaleAgreement.render();
+			this.createSaleAgreement = new app.CreateSaleAgreementView({ parameters: {} });
+			this.createSaleAgreement.render();
 		},
 
 		/**

@@ -339,6 +339,13 @@
 }
 form {
 
+	.panel-section-form {
+		margin: rem-calc(5 0);
+		border: none;
+		background-color: $gray-lighter;
+		padding: rem-calc(25 20);
+	}
+
 	&#{data('abide')} {
     .error small.error, .error span.error, span.error, small.error {
     	&:not(.ui-spinner) {
@@ -1229,6 +1236,13 @@ ul.list-info-editing {
 	.spinner-currency {
 		text-align: right;
     padding-right: $form-spacing + rem-calc(10);
+	}
+
+	.ui-icon-triangle-1-n {
+		background-position: 0px 0px;
+	}
+	.ui-icon-triangle-1-s {
+		background-position: -65px 0px;
 	}
 }
 

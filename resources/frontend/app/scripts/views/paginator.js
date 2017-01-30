@@ -94,7 +94,7 @@ app || (app = {});
 				maxLen1_2End = len - maxLen1_2;
 
 			splitAt[0] = maxLen1_2;
-			startPag = this.collection.state.currentPage - maxLen1_2 > 0 ? this.collection.state.currentPage - maxLen1_2 : 0;
+			startPag = this.collection.state.currentPage - maxLen1_2 > 0 ? this.collection.state.currentPage - maxLen1_2 : this.collection.state.firstPage;
 
 			if( this.collection.state.currentPage >= maxLen1_2 ){
 				splitAt[0] = this.collection.state.currentPage + 1;
@@ -120,7 +120,7 @@ app || (app = {});
 			startPag = confPagination.startPag;
 			splitAt = confPagination.splitAt;
 
-			for (var i=startPag, len=this.collection.state.totalPages; i < len; i++) {
+			for (var i=startPag, len=this.collection.state.lastPage; i <= len; i++) {
 
 				if( i > splitAt[0] && i <= splitAt[1] ){
 
@@ -137,7 +137,7 @@ app || (app = {});
 
 				items.push({
 					indx: i,
-					title: i+1,
+					title: this.collection.state.firstPage > 0 ? i : i+1,
 					classes: this.collection.state.currentPage == i ? 'current active' : ''
 				});
 			}

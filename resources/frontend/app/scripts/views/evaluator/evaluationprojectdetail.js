@@ -179,8 +179,6 @@ app || (app = {});
 		*/
 		responseServer: function ( model, resp, opts ) {
 
-			console.log( 'responseServer' );
-
 			// response success or error
 			var type = resp.success ? 'success' : 'alert',
 				text = resp.success ?
