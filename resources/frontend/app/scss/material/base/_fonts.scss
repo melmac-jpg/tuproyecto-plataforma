@@ -434,12 +434,12 @@ html, html a {
 #{headers(all)} {
 	&.thin-header {
 		font: {
-			weight: 200 !important;
+			weight: $font-weight-lighter !important;
 		}
 	}
 	&.lighter-header {
 		font: {
-			weight: 300 !important;
+			weight: $font-weight-normal !important;
 		}
 	}
 	&.bold-header {
