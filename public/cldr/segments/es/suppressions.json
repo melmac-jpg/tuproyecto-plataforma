@@ -2,8 +2,8 @@
   "segments": {
     "identity": {
       "version": {
-        "_number": "$Revision: 11914 $",
-        "_cldrVersion": "29"
+        "_cldrVersion": "28",
+        "_number": "$Revision: 11914 $"
       },
       "language": "es"
     },
