@@ -778,7 +778,7 @@
 
 						<ul class="inline-list-grid">
 							<li>
-								<ul id="buttons-sale-action" class="no-bullet right text-left inst-color-secondary">
+								<ul id="buttons-sale-action" class="no-bullet left text-left inst-color-secondary">
 									{{-- Render buttoms Purchase --}}
 								</ul>
 							</li>

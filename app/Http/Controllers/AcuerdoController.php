@@ -48,7 +48,7 @@ class AcuerdoController extends Controller
      */
     public function show($id)
     {
-        //
+        return view('public.marketplace.main');
     }
 
     /**
@@ -59,7 +59,7 @@ class AcuerdoController extends Controller
      */
     public function edit($id)
     {
-        //
+        return view('public.marketplace.main');
     }
 
     /**

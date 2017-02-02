@@ -18,9 +18,10 @@ app || (app = {});
         defaults: {
             'alcance_acuerdo_compra': '',
             'resultados_acuerdo_compra': '',
-            'actividad_acuerdo': '',
-            'asesor_acuerdo': '',
-            'entregable_acuerdo': ''
+            'actividad_acuerdo': [],
+            'asesor_acuerdo': [],
+            'entregable_acuerdo': [],
+            'codigo_compra': null
         },
 
         /**

@@ -47,7 +47,8 @@ app || (app = {});
 			'marketplace/:tab/evaluacion/:evaluacion': 'getPurchaseEvaluation',
 			'marketplace/compras/create(?*queryString)': 'getPurchaseOrder',
 			'marketplace/ventas/create': 'getMarketPlaceSeller',
-			'marketplace/ventas/acuerdo/create': 'getMarketPlaceAgreement',
+			'marketplace/ventas/acuerdo/:agreement/edit': 'getMarketPlaceSaleAgrement',
+			'marketplace/ventas/acuerdo/create/:sale': 'getMarketPlaceAgreement',
 			'marketplace/create': 'getMarketPlaceCreateProduct',
 			'marketplace/:product': 'getMarketPlaceProduct',
 			'marketplace(/)(?*queryString)': 'getMarketPlaceMain',
@@ -969,15 +970,30 @@ app || (app = {});
 		/**
 		* create marketplace sale agreement
 		*/
-		getMarketPlaceAgreement: function () {
+		getMarketPlaceAgreement: function (sale) {
 
 			if( this.createSaleAgreement instanceof Backbone.View ){
 				this.createSaleAgreement.stopListening();
 				this.createSaleAgreement.undelegateEvents();
 			}
 
-			this.createSaleAgreement = new app.CreateSaleAgreementView({ parameters: {} });
+			this.createSaleAgreement = new app.CreateSaleAgreementView( {parameters: {'sale': sale}} );
 			this.createSaleAgreement.render();
+		},
+
+		/**
+		* editing marketplace sale agreement
+		*/
+		getMarketPlaceSaleAgrement: function (agreement) {
+
+			if( this.createSaleAgreement instanceof Backbone.View ){
+				this.createSaleAgreement.stopListening();
+				this.createSaleAgreement.undelegateEvents();
+			}
+
+			this.createSaleAgreement = new app.CreateSaleAgreementView();
+			this.createSaleAgreement.model.set('codigo_acuerdo_compra', agreement, {silent:true});
+			this.createSaleAgreement.model.fetch();
 		},
 
 		/**
