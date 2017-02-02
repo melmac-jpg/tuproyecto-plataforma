@@ -1007,8 +1007,9 @@
 					</a>
 					<ul id="drop-opts-sale-<%- id %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
 
-						<li><a href="#" class="confirm-sale">Ya entregue el producto</a></li>
-						<li> <a href="#" class="cancel-sale">Cancelar Venta</a></li>
+						<li><a href="#" class="confirm-sale">Ya entregué el producto</a></li>
+						<li><a href="#" class="cancel-sale">Cancelar Venta</a></li>
+						<li><a href="#" class="agreement-sale">Acuerdo de negociación</a></li>
 					</ul>
 				</li>
 			<% }else if(!evaluation_purchase) { %>

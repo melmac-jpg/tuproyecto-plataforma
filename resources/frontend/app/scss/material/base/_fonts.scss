@@ -309,6 +309,13 @@
 // Styles for text global
 // ======================
 
+html, html a {
+	text-rendering: auto;
+	-moz-osx-font-smoothing: grayscale;
+	-webkit-font-smoothing: antialiased;
+	text-shadow: 1px 1px 1px rgba(0,0,0,0.004);
+}
+
 // styles font weight
 .thin-text {
 	font:{
@@ -427,12 +434,12 @@
 #{headers(all)} {
 	&.thin-header {
 		font: {
-			weight: 200 !important;
+			weight: $font-weight-lighter !important;
 		}
 	}
 	&.lighter-header {
 		font: {
-			weight: 300 !important;
+			weight: $font-weight-normal !important;
 		}
 	}
 	&.bold-header {

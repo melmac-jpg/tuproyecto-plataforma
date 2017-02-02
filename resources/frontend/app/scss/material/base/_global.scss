@@ -148,6 +148,27 @@ a.content-close {
 	}
 }
 
+// hover circle icon close
+a.close-hover-circle {
+	@include icon-circle(
+		$font-size : rem-calc(24),
+		$padding : rem-calc(2),
+		$color : $gray-base,
+		$bgcolor : transparent,
+		$colors-custom : true,
+		$sizes-custom : true,
+		$has-transition : true
+	);
+
+	&:hover {
+		@include icon-circle(
+			$color : $gray-base,
+			$bgcolor: $bgcolor-main-wrap
+		);
+		text-decoration: none;
+	}
+}
+
 // ============================
 // 05. Styles for starts rating
 // ============================

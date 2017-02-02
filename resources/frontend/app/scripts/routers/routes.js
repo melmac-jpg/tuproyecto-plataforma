@@ -47,6 +47,7 @@ app || (app = {});
 			'marketplace/:tab/evaluacion/:evaluacion': 'getPurchaseEvaluation',
 			'marketplace/compras/create(?*queryString)': 'getPurchaseOrder',
 			'marketplace/ventas/create': 'getMarketPlaceSeller',
+			'marketplace/ventas/acuerdo/create': 'getMarketPlaceAgreement',
 			'marketplace/create': 'getMarketPlaceCreateProduct',
 			'marketplace/:product': 'getMarketPlaceProduct',
 			'marketplace(/)(?*queryString)': 'getMarketPlaceMain',
@@ -963,6 +964,20 @@ app || (app = {});
 				}
 			});
 			this.purchaseModel.fetch();
+		},
+
+		/**
+		* create marketplace sale agreement
+		*/
+		getMarketPlaceAgreement: function () {
+
+			if( this.createSaleAgreement instanceof Backbone.View ){
+				this.createSaleAgreement.stopListening();
+				this.createSaleAgreement.undelegateEvents();
+			}
+
+			this.createSaleAgreement = new app.CreateSaleAgreementView({ parameters: {} });
+			this.createSaleAgreement.render();
 		},
 
 		/**

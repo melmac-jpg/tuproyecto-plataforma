@@ -93,7 +93,7 @@
 									@foreach( App\EtapaProyecto::getStages() as $value)
 										<li>
 											<input type="checkbox" data-abide-validator="onChecked"  data-relchecks="checkbox-group" name="codigo_etapa_proyecto_{{ $value->codigo_etapa_proyecto }}" id="codigo_etapa_proyecto_{{ $value->codigo_etapa_proyecto }}" value="{{ $value->codigo_etapa_proyecto }}"  <%- (_.contains(stage_mentoring, {{ $value->codigo_etapa_proyecto }}) ? 'checked' : '')%> >
-											<label for="codigo_etapa_proyecto_{{ $value->codigo_etapa_proyecto }}">	
+											<label for="codigo_etapa_proyecto_{{ $value->codigo_etapa_proyecto }}">
 												{{ $value->nombre_etapa_proyecto }}
 												<span class="text-sm">{{ $value->descripcionetapa_proyecto }}</span>
 											</label>

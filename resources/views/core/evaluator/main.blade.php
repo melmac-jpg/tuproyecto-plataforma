@@ -5,7 +5,7 @@
 		{{-- ------------------ Evaluator Templates JS -------------------- --}}
 	{{-- panel filters --}}
 	<script type="text/template" id="evaluation-sidemenu-filter-tpl">
-		<div class="wrapper-side-nav radius-bottom sticky-side-nav">
+		<div class="wrapper-side-nav radius-bottom">
 
 			<a href="#" class="toggle-slide-collapse button-collapse hide-for-tablet-up" data-activates="slide-out">
 				<i class="mdi mdi-filter mdi-21 vcenter gray-base"></i>
@@ -16,7 +16,7 @@
 				<span class="title-side-nav text-sm">Filtrar el contenido</span>
 			</a>
 
-			<div id="slide-out" class="content-filters-sidemenu scroll-general-v">
+			<div id="slide-out" class="content-filters-sidemenu">
 				{!! Form::open(array('url' => null, 'method' => 'POST', 'id' => 'form-filters-evaluation'))  !!}
 					<ul class="side-nav-slide">
 						<li><label class="title-side-nav text-sm">Filtrar por Estado</label></li>
@@ -29,14 +29,52 @@
 							<label for="state-evaluated">Evaluados</label>
 						</li>
 						<li>
-							<div class="input-field">
-								<select name="program" id="program" class="browser-default choice-select-deselect change-choice" required data-placeholder="Selecciona una convocatoria" placeholder="Selecciona una convocatoria">
-									<option></option>
-									@foreach( App\Convocatoria::getProgramList() as $value)
-										<option value="{{ $value->key }}" <%- program == '{{ $value->key }}' ? 'selected': ''%>>{{ $value->value}}</option>
-									@endforeach
-								</select>
-								<label>Convocatoria:</label>
+							<div class="row">
+								<div class="small-12 columns input-field">
+									<input type="text" name="entrepreneurship" id="entrepreneurship" value="<%- '' %>" class="keyup-search">
+								<label for="entrepreneurship">Emprendimiento</label>
+								</div>
+							</div>
+						</li>
+						<li>
+							<div class="row">
+								<div class="small-12 columns input-field">
+									<input type="number" name="code" id="code" value="<%- '' %>" class="keyup-search" min="0">
+								<label for="code">Código de aplicación</label>
+								</div>
+							</div>
+						</li>
+						<li>
+							<div class="row">
+								<div class="small-12 columns input-field">
+									<select name="program" id="program" class="browser-default choice-select-deselect change-choice" required data-placeholder="Selecciona una convocatoria" placeholder="Selecciona una convocatoria">
+										<option></option>
+										@foreach( App\Convocatoria::getProgramList() as $value)
+											<option value="{{ $value->key }}" <%- program == '{{ $value->key }}' ? 'selected': ''%>>{{ $value->value}}</option>
+										@endforeach
+									</select>
+									<label>Convocatoria:</label>
+								</div>
+							</div>
+						</li>
+						<li>
+							<div class="row">
+								<div class="small-12 columns input-field">
+									<select name="industry" id="industry" class="browser-default choice-select-deselect change-choice" required data-placeholder="Selecciona una industria" placeholder="Selecciona una industria">
+										<option></option>
+										@foreach( App\CategoriaProyecto::getCategoriesList() as $value)
+											<option value="{{ $value->key }}" <%- industry == '{{ $value->key }}' ? 'selected': ''%>>{{ $value->value}}</option>
+										@endforeach
+									</select>
+									<label>Industria:</label>
+								</div>
+							</div>
+						</li>
+						<li>
+							<div class="row">
+								<div class="mobile-12 small-11 small-centered columns">
+									<a href="#" class="clean-filters button xsmall inst-secondary-outline expand radius btn-clean-margin btn-lowerc">Borrar todos los filtros</a>
+								</div>
 							</div>
 						</li>
 					</ul>
@@ -138,6 +176,9 @@
 					<% } %>
 					<li>
 						<span class="text-sm thin-text gray-base-text">Lugar: <span class="dark-text"><%- lugar_evaluacion_jurado %></span></span>
+					</li>
+					<li>
+						<span class="text-sm thin-text gray-base-text">Código aplicación: <span class="dark-text"><%- id_aplication %></span></span>
 					</li>
 
 					<% if(!evaluation) { %>

@@ -5,8 +5,10 @@
 <!--[if gt IE 8]><!--> <html class="no-js" lang="es"> <!--<![endif]-->
 	<head>
 		@include('public.meta')
+
 		{!! HTML::style('css/vendor-landing.min.css') !!}
 		{!! HTML::style('css/landing.css') !!}
+
 		{!! HTML::style('css/institution/'.$institution->slug_institucion.'_landing.css') !!}
 		{{-- Modernizr --}}
 		{!! HTML::script('js/vendor/modernizr.min.js') !!}
@@ -26,6 +28,7 @@
 		{{-- Libraries so: jQuery, underscore, backbone --}}
 		{!! HTML::script('js/vendor/vendor-landing.min.js') !!}
 		{!! HTML::script('js/landing.min.js') !!}
+
 		@if (Auth::check())
 			{{-- Realtime script --}}
 			{!! HTML::script('js/realtime.app.js') !!}

@@ -9,133 +9,132 @@ app || (app = {});
 
 (function ($, window, document, undefined) {
 
-    app.ProjectEditSponsors = Backbone.View.extend({
+	app.ProjectEditSponsors = Backbone.View.extend({
 
-        tagName: 'div',
-        className: 'edit-form',
-        template: _.template( ($('#edit-project-sponsor-form-tpl').html() || '') ),
-        events: {
-            'submit #form-edit-project-sponsors': 'onEditForm'
-        },
-        parameters: {
-            codigo_entidad: ''
-        },
+		tagName: 'div',
+		className: 'edit-form',
+		template: _.template( ($('#edit-project-sponsor-form-tpl').html() || '') ),
+		events: {
+			'submit #form-edit-project-sponsors': 'onEditForm'
+		},
+		parameters: {
+			codigo_entidad: ''
+		},
 
-        /**
-        * Constructor Method
-        */
-        initialize : function(opts) {
+		/**
+		* Constructor Method
+		*/
+		initialize : function(opts) {
 
-        	 // Extend options parameters
-            if( _.isObject(opts.parameters) ){
-                _.extend(this.parameters, opts.parameters);
-            }
+			 // Extend options parameters
+			if( _.isObject(opts.parameters) ){
+				_.extend(this.parameters, opts.parameters);
+			}
 
-            // Init Attributes
-            this.$fieldEditing = this.$('.field-editing');
-            this.$wrapperData = this.$('.list-sponsor-project');
- 
-            // Events Listener
-            this.listenTo( this.collection, 'add', this.addOne );
-            this.listenTo( this.collection, 'reset', this.addAll );
-            this.listenTo( this.collection, 'request', this.loadSpinner );
-            this.listenTo( this.collection, 'sync', this.responseServer );
+			// Init Attributes
+			this.$fieldEditing = this.$('.field-editing');
+			this.$wrapperData = this.$('.list-sponsor-project');
 
-        },
+			// Events Listener
+			this.listenTo( this.collection, 'add', this.addOne );
+			this.listenTo( this.collection, 'reset', this.addAll );
+			this.listenTo( this.collection, 'request', this.loadSpinner );
+			this.listenTo( this.collection, 'sync', this.responseServer );
 
-        /*
-        * Render View Element
-        */
-        render: function() {
+		},
 
-            var attributes = this.model.toJSON();
+		/*
+		* Render View Element
+		*/
+		render: function() {
 
-            this.$fieldEditing.html( this.template(attributes) );
+			var attributes = this.model.toJSON();
 
-            // Initialize references
-            this.$formEdit = this.$('#form-edit-project-sponsors');
+			this.$fieldEditing.html( this.template(attributes) );
 
-            return this;
-        },
+			// Initialize references
+			this.$formEdit = this.$('#form-edit-project-sponsors');
 
-        /**
-        * update project fields
-        */
-        onEditForm: function (e) {
-            e.preventDefault();
-            var data = window.Misc.formToJson( this.$formEdit );
-            data.codigo_entidad = this.parameters['codigo_entidad'];
+			return this;
+		},
 
-            if( _.isUndefined(this.collection.findWhere( {'codigo_patrocinador': parseInt(data['codigo_patrocinador']) } )) ){
+		/**
+		* update project fields
+		*/
+		onEditForm: function (e) {
+			e.preventDefault();
+			var data = window.Misc.formToJson( this.$formEdit );
+			data.codigo_entidad = this.parameters['codigo_entidad'];
 
-                this.collection.create(data, {patch:true, wait:true});
-                this.$formEdit.find(':submit').addClass('disabled');
+			if( _.isUndefined(this.collection.findWhere( {'codigo_patrocinador': parseInt(data['codigo_patrocinador']) } )) ){
 
-                return;
-            }
+				this.collection.create(data, {patch:true, wait:true});
+				this.$formEdit.find(':submit').addClass('disabled');
 
-            this.clearForm( this.$formEdit );
-        },
+				return;
+			}
 
-        /**
-        * Render view theme by model
-        * @param Object sponsor Model instance
-        */
-        addOne: function (sponsorModel) {
+			this.clearForm( this.$formEdit );
+		},
 
-            var view = new app.ProjectSponsorItemView( {
-                model: sponsorModel,
-                parameters: { codigo_entidad: this.parameters['codigo_entidad'] }
-            } );
-            this.$wrapperData.append( view.render().el );
-        },
+		/**
+		* Render view theme by model
+		* @param Object sponsor Model instance
+		*/
+		addOne: function (sponsorModel) {
 
-        /**
-        * Render all view theme of the collection
-        */
-        addAll: function () {
+			var view = new app.ProjectSponsorItemView( {
+				model: sponsorModel,
+				parameters: { codigo_entidad: this.parameters['codigo_entidad'] }
+			} );
+			this.$wrapperData.append( view.render().el );
+		},
 
-            this.$wrapperData.html('');
-            this.collection.forEach( this.addOne, this );
-        },
+		/**
+		* Render all view theme of the collection
+		*/
+		addAll: function () {
 
-        /**
-        * Load spinner on the request
-        */
-        loadSpinner: function ( target, xhr, opts ) {
-            
-            if( target instanceof Backbone.Collection )
-                window.Misc.setSpinner( this.$wrapperData );
-        },
+			this.$wrapperData.html('');
+			this.collection.forEach( this.addOne, this );
+		},
 
-        /**
-        * response of server
-        */
-        responseServer: function ( target, resp, opts ) {
+		/**
+		* Load spinner on the request
+		*/
+		loadSpinner: function ( target, xhr, opts ) {
 
-            window.Misc.removeSpinner({
-                'wrap': this.$el,
-                'direct': false
-            });
+			if( target instanceof Backbone.Collection )
+				window.Misc.setSpinner( this.$wrapperData );
+		},
 
+		/**
+		* response of server
+		*/
+		responseServer: function ( target, resp, opts ) {
 
-            if( this.$formEdit ){
-                this.$formEdit.find(':submit').removeClass('disabled');
+			window.Misc.removeSpinner({
+				'wrap': this.$el,
+				'direct': false
+			});
 
-                this.clearForm( this.$formEdit );
-            }
-        },
+			if( this.$formEdit ){
+				this.$formEdit.find(':submit').removeClass('disabled');
 
-        /**
-        * clean form
-        * @param Object | jQuery $formReset
-        */
-        clearForm: function ($formReset) {
-            
-            $formReset[0].reset();
-            $formReset.find('[class*=chosen-select]')
-                      .trigger("chosen:updated");
-        }
-    });
+				this.clearForm( this.$formEdit );
+			}
+		},
+
+		/**
+		* clean form
+		* @param Object | jQuery $formReset
+		*/
+		clearForm: function ($formReset) {
+
+			$formReset[0].reset();
+			$formReset.find('[class*=chosen-select]')
+					  .trigger("chosen:updated");
+		}
+	});
 
 })(jQuery, this, this.document);

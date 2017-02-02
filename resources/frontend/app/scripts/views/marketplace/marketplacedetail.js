@@ -23,7 +23,8 @@ app || (app = {});
 			'submit #form-buy-product': 'onBuyProduct',
 			'click .product-shared-list .show-user-likes': 'onShowUserLikes',
 			'click #change-image-product': 'onChangeImage',
-			'change .editable #edit-gallery-product': 'onEditGallery'
+			'change .editable #edit-gallery-product': 'onEditGallery',
+			'click #product-offer': 'onOffer'
 		},
 
 		/**
@@ -231,6 +232,7 @@ app || (app = {});
 					srcparams: this.model.get('srcparams')
 				}
 			});
+
 		},
 
 		/**
@@ -557,6 +559,24 @@ app || (app = {});
 			// detach events
 			this.$modalImageCrop.off('opened.fndtn.reveal');
 			$(document).off('closed.fndtn.reveal');
+		},
+
+		/**
+		* Offer product
+		*/
+		onOffer: function (e) {
+
+			e.preventDefault();
+
+			// Confirm Offer
+			this.confirmOffer = new app.ProductConfirmOfferView({
+				model:this.model,
+				parameters: {
+				   'titleConfirm' : '¿Estás seguro que quieres ofertarlo?',
+				   'product_offer': this.$('#precio_oferta').val()
+				}
+			});
+			this.confirmOffer.render();
 		}
    });
 

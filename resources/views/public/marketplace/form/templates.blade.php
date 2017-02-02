@@ -210,7 +210,15 @@
 			<li>
 				<div class="row">
 					<div class="mobile-8 small-6 tablet-4 columns end">
-						{!! Form::submit('Aquirir', ['class' => 'button small expand sky-blue btn-shadow radius']) !!}
+						{!! Form::submit('Adquirir', ['class' => 'button small expand sky-blue btn-shadow radius']) !!}
+					</div>
+				</div>
+			</li>
+			<li>
+				<div class="row valign-middle">
+					<div class="mobile-2 tablet-3 columns"><input type="button" id='product-offer' name='product-offer'  value="Ofertar" class="button small expand sky-blue btn-shadow radius"></div>
+					<div class="mobile-5 tablet-3 columns ends">
+						<input type="text" name="precio_oferta" id="precio_oferta" value="" placeholder="Precio de la oferta" class="currency-mask-cop">
 					</div>
 				</div>
 			</li>

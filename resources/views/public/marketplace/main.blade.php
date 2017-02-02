@@ -114,6 +114,14 @@
 								<label for="class_product_{{ $key }}" class="gray-base-text">{{ $value }}</label>
 							</li>
 						@endforeach
+						<li class="divider"></li>
+						<li>
+							<div class="row">
+								<div class="mobile-12 small-11 small-centered columns">
+									<a href="#" class="clean-filters button xsmall inst-secondary-outline expand radius btn-clean-margin btn-lowerc">Borrar todos los filtros</a>
+								</div>
+							</div>
+						</li>
 					</ul>
 				{!! Form::close() !!}
 			</div>
@@ -1109,5 +1117,36 @@
 				</div>
 			</div>
 		</script>
+
+		{{-- form sale agreement --}}
+		<script type="text/template" id="marketplace-sale-agreement-tpl">
+			<div id="content-marketplace-sale-agreement">
+				<div class="row">
+					<div class="small-12 columns">
+						@include('public.marketplace.form.createsaleagreement')
+					</div>
+				</div>
+			</div>
+		</script>
+		<script type="text/template" id="item-agreement-purchase-activity-tpl">
+			<td><%- desc_actividad_acuerdo %></td>
+			<td>
+				<% if(resp_comprador_actividad) { %>
+					<i class="mdi mdi-briefcase mdi-24 gray-light vcenter"></i> Empresario
+				<% }else if(resp_proveedor_actividad) { %>
+					<i class="mdi mdi-truck mdi-24 gray-light vcenter"></i> Proveedor
+				<% } %>
+			</td>
+			<td><%- sesiones_presencial %></td>
+			<td><%- sesiones_virtual %></td>
+			<td class="text-right">
+				<a href="#" title="Quitar elemento" class="remove-dev-activity close-hover-circle"><i class="mdi mdi-window-close"></i></a>
+			</td>
+		</script>
 	@endif
+
+	{{-- section Confirm Offer Product --}}
+	<script type="text/template" id="product-confirm-offer-tpl">
+		<p>{{ Lang::get('purchase.close.confirm') }}</p>
+	</script>
 @stop

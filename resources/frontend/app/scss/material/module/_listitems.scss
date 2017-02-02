@@ -226,7 +226,7 @@ ul.inline-list-grid {
 ul.list-info-data {
 	list-style: outside none none;
 
-	> li{
+	> li {
 		font: {
 			size: rem-calc(12);
 		}
@@ -419,7 +419,7 @@ ul.list-info-data {
 				    right: -50%;
 				    margin: 0 auto;
 				    min-width: 100%;
-				    min-height: 100%;
+				    // min-height: 100%;
 				    @include translate(-50%,0);
 	  			}
 				}

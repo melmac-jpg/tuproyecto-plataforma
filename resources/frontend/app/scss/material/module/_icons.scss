@@ -28,9 +28,12 @@ $material-transition-icon-delay: 0s !default;
 // Mixin create circle icon
 // @param $font-size
 // @param $padding
-// @param $colors-custom
 // @param $color
 // @param $bgcolor
+// @param $colors-custom
+// @param $sizes-custom
+// @param $has-transition
+//
 @mixin icon-circle($font-size:false, $padding: false, $color:$purple-blue, $bgcolor:$water-blue, $colors-custom:false, $sizes-custom:false, $has-transition:false) {
 
 	min-width: 1em;
