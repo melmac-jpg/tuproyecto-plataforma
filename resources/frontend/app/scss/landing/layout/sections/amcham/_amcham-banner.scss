@@ -8,13 +8,14 @@
 		// banner background image
 		.content-image-banner {
 
-			@media #{$tablet-up} {
+			@media #{$mobile-up} {
 				background-image: url('https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/amcham/amcham-header-landing-img-2.jpg');
 			}
-
-			@media #{$medium-up} {
-				background-image: url('https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/amcham/amcham-header-landing-img-1.jpg');
+			@media #{$xlarge-up} {
+				background-image: url('https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/amcham/amcham-header-landing-img-3.jpg');
 			}
+
+
 		}
 
 		// banner central content
