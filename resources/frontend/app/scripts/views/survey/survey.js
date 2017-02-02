@@ -581,7 +581,6 @@ app || (app = {});
 
 				this.$('.page-prev-survey').removeClass('hidesoft');
 
-
 				if( this.surveyQuestions.state.currentPage >= this.surveyQuestions.state.lastPage ){
 
 					// if not confirm button hidden its

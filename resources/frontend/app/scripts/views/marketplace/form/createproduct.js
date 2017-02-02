@@ -22,8 +22,8 @@ app || (app = {});
 		/**
 		* Constructor Method
 		*/
-		initialize : function(){
-			 _.bindAll(this, 'beforeRender', 'render', 'afterRender', 'openModalImg', 'closeModalImg');
+		initialize : function() {
+			_.bindAll(this, 'beforeRender', 'render', 'afterRender', 'openModalImg', 'closeModalImg');
 
 			//Init Attributes
 			this.model = new app.MarketPlaceModel();

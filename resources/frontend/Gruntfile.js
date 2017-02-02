@@ -61,7 +61,8 @@ module.exports = function(grunt) {
 						 	'./app/libs/moment-duration-format/lib/moment-duration-format.js',
 						 	'./app/libs/chosen/chosen.jquery.js',
 							'./app/libs/select2/dist/js/select2.js',
-						 	'./app/libs/select2/dist/js/i18n/es.js'
+						 	'./app/libs/select2/dist/js/i18n/es.js',
+						 	'./app/libs/stellar/src/jquery.stellar.js'
 						],
 						'../../public/js/landing.min.js': [
 							'./app/scripts/helpers/states.js',
@@ -526,13 +527,14 @@ module.exports = function(grunt) {
 							'./app/scripts/views/marketplace/form/marketplaceeditsummary.js',
 							'./app/scripts/views/marketplace/form/marketplaceeditclassification.js',
 							'./app/scripts/views/marketplace/form/marketplaceeditdescription.js',
+							'./app/scripts/views/marketplace/form/createsaleagreement.js',
+							'./app/scripts/views/marketplace/form/marketplaceagreementcar.js',
 							'./app/scripts/views/marketplace/productdetailgalleryimage.js',
 							'./app/scripts/views/marketplace/productgalleryimage.js',
 							'./app/scripts/views/marketplace/productgallery.js',
 							'./app/scripts/views/marketplace/productconfirmoffer.js',
 							'./app/scripts/views/marketplace/marketplacepurchaseactions.js',
 							'./app/scripts/views/marketplace/marketplacepayment.js',
-							'./app/scripts/views/marketplace/marketplacesaleagreement.js',
 							'./app/scripts/views/calendar/eventitem.js',
 							'./app/scripts/views/calendar/eventlist.js',
 							'./app/scripts/views/calendar/event.js',
@@ -606,7 +608,7 @@ module.exports = function(grunt) {
 					],
 				},
 				files: {
-					'../../public/css/app.css': './app/scss/app.scss',
+					// '../../public/css/app.css': './app/scss/app.scss',
 					'../../public/css/application.css': './app/scss/application.scss'
 				}
 			},

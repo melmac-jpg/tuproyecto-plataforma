@@ -39,7 +39,7 @@
 						<li>
 							<div class="row">
 								<div class="small-12 columns input-field">
-									<input type="number" name="code" id="code" value="<%- '' %>" class="keyup-search">
+									<input type="number" name="code" id="code" value="<%- '' %>" class="keyup-search" min="0">
 								<label for="code">Código de aplicación</label>
 								</div>
 							</div>
