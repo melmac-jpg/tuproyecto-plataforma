@@ -184,6 +184,26 @@
 	background-color: #{$gray-dark} !important;
 }
 
+%color-gray-lighter-alt {
+	color: #{$gray-lighter-alt} !important;
+	* {
+		color: #{$gray-lighter-alt};
+	}
+}
+%bgcolor-gray-lighter-alt {
+	background-color: #{$gray-lighter-alt} !important;
+}
+
+%color-gray-light-alt {
+	color: #{$gray-light-alt} !important;
+	* {
+		color: #{$gray-light-alt};
+	}
+}
+%bgcolor-gray-light-alt {
+	background-color: #{$gray-light-alt} !important;
+}
+
 %font-mdi {
 	@extend .#{$mdi-css-prefix};
 }

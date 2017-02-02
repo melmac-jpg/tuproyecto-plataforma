@@ -185,37 +185,43 @@
 			</div>
 		</div>
 
-		{{-- <div class="row">
+		<div class="row">
 			<div class="small-12 columns">
-				<ul class="no-bullet gray-base-text">
+				<ul class="list-info-data no-bullet gray-base-text">
 					<li>
-						<i class="mdi mdi-information-outline mdi-24 vcenter"></i>
-						Valor asumido por la unidad (el cual no podrá superar el valor de la llave de acceso)
+						<i class="mdi mdi-information-outline gray-base mdi-24 vcenter"></i>
+						<span class="text-xmd vcenter-text">Valor asumido por la unidad (el cual no podrá superar el valor de la llave de acceso)</span>
 					</li>
 					<li>
-						<i class="mdi mdi-information-outline mdi-24 vcenter"></i>
-						Valor asumido por el empresario (en el evento que la ri del servicio supere el valor de la llave de acceso)
+						<i class="mdi mdi-information-outline gray-base mdi-24 vcenter"></i>
+						<span class="text-xmd vcenter-text">Valor asumido por el empresario (en el evento que la ri del servicio supere el valor de la llave de acceso)</span>
 					</li>
 				</ul>
 			</div>
 		</div>
-
-		<table>
-			<thead>
-				<tr>
-					<th>Servicio</th>
-					<th>Valor Unidad</th>
-					<th>Valor empresario</th>
-				</tr>
-			</thead>
-			<tbody>
-				<tr>
-					<td>data</td>
-					<td>data</td>
-					<td>data</td>
-				</tr>
-			</tbody>
-		</table> --}}
+		<div class="panel-detail gray-light-alt-bg">
+			<table class="table-content responsive-table">
+				<thead>
+					<tr>
+						<th class="dark-text" style="width:40%">Servicio</th>
+						<th class="dark-text" style="width:30%">Valor Unidad</th>
+						<th class="dark-text" style="width:30%">Valor empresario</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td>data</td>
+						<td>data</td>
+						<td>data</td>
+					</tr>
+					<tr>
+						<th class="dark-text">Total</th>
+						<td>&nbsp;</td>
+						<td>0</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
 
 		<div class="row">
 			<div class="mobile-10 tablet-4 medium-3 mobile-centered columns save-section">

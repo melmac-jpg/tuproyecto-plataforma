@@ -176,7 +176,10 @@ app || (app = {});
 		onAgreement: function (e) {
 			e.preventDefault();
 
-			app.AppRouter.navigate( Route.route('marketplace.ventas.acuerdo.create'), {trigger:true} );
+			app.AppRouter.navigate( Route.route('marketplace.ventas.acuerdo.create', {
+				venta: this.model.get('codigo_compra') }),
+				{trigger:true}
+			);
 		},
 
 		/**

@@ -43,20 +43,16 @@ class AcuerdoController extends Controller
      */
     public function store(Request $request)
     {
-        // dd($request->all());
-
         if ($request->ajax()) {
             $data = $request->all();
             $purchaseAgreement = new AcuerdoCompra;
             // if ($purchaseAgreement->isValid($data)) {
 
                 // Decrypt src-params
-                // list($codigo_compra) = TuProyecto::decryptSrcParams($request->input('codigo_compra'));
-                // if(!$codigo_compra || !is_numeric($codigo_compra)) {
-                //     App::abort(403);
-                // }
-
-            	$codigo_compra = 34;
+                list($codigo_compra) = TuProyecto::decryptSrcParams($request->input('codigo_compra'));
+                if(!$codigo_compra || !is_numeric($codigo_compra)) {
+                    App::abort(403);
+                }
 
                 DB::beginTransaction();
                 try {
@@ -132,7 +128,7 @@ class AcuerdoController extends Controller
      */
     public function show($id)
     {
-        //
+        return view('public.marketplace.main');
     }
 
     /**
@@ -143,7 +139,7 @@ class AcuerdoController extends Controller
      */
     public function edit($id)
     {
-        //
+        return view('public.marketplace.main');
     }
 
     /**
