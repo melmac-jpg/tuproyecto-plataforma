@@ -4,14 +4,14 @@
 
 		<div class="row">
 			<div class="columns small-12 input-field">
-				<input type="text" name="nombre_usuario" id="nombre_usuario" value="<%- nombre_usuario %>" required class="validate">
+				<input type="text" name="nombre_usuario" id="nombre_usuario" value="<%- nombre_usuario %>" required>
 				<label for="nombre_usuario">Nombre</label>
 			</div>
 		</div>
 
 		<div class="row">
 			<div class="columns small-6 input-field">
-				<input type="text" name="primer_apellido_persona" id="primer_apellido_persona" value="<%- primer_apellido_persona %>" required class="validate">
+				<input type="text" name="primer_apellido_persona" id="primer_apellido_persona" value="<%- primer_apellido_persona %>" required>
 				<label for="primer_apellido_persona">Primer apellido</label>
 			</div>
 			<div class="columns small-6 input-field">
@@ -33,14 +33,14 @@
 	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-user-location') ) !!}
 		<div class="row">
 			<div class="columns small-12 input-field">
-				<input type="text" name="profesion_usuario" id="profesion_usuario" value="<%- profesion_usuario %>" required class="validate">
+				<input type="text" name="profesion_usuario" id="profesion_usuario" value="<%- profesion_usuario %>" required>
 				<label for="profesion_usuario">Titulo profesional</label>
 			</div>
 		</div>
 
 		<div class="row">
 			<div class="columns small-12 input-field">
-				<input type="text" name="nickname_usuario" id="nickname_usuario" value="<%- nickname_usuario %>" pattern="nickname" required class="validate">
+				<input type="text" name="nickname_usuario" id="nickname_usuario" value="<%- nickname_usuario %>" pattern="nickname" required>
 				<label for="nickname_usuario">Nickname</label>
 			</div>
 		</div>
@@ -85,7 +85,7 @@
 	{!! Form::open( ['action' => null, 'data-abide' => '', 'id' => 'form-edit-user-basic-data'] ) !!}
 		<div class="row">
 			<div class="small-6 columns input-field">
-				<input type="text" name="pagina_web_usuario" id="pagina_web_usuario" value="<%- pagina_web_usuario %>" pattern="url" class="validate">
+				<input type="text" name="pagina_web_usuario" id="pagina_web_usuario" value="<%- pagina_web_usuario %>" pattern="url">
 				<label for="pagina_web_usuario">Página web</label>
 			</div>
 			<div class="small-6 columns">
@@ -280,8 +280,7 @@
 			</div>
 			<div class="tablet-7 columns input-field">
 				{!! Form::text('nombre_nivel_educacion', null, [
-					'required' => 'required',
-					'class' => 'validate']
+					'required' => 'required']
 				) !!}
 				<label for="nombre_nivel_educacion">Disciplina académica</label>
 			</div>

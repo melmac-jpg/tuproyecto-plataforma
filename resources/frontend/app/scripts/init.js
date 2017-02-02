@@ -165,6 +165,9 @@ var app = app || {};
 			$('select').material_select();
 			$('input[data-abide-validator*=maxLength], textarea[data-abide-validator*=maxLength], input[length], textarea[length]').characterCounter();
 
+			// reload plugins
+			$('select').trigger('change.select2');
+
 			$(document).off('focus blur', '.tagsinput input');
 			$(document).on('focus', '.tagsinput input', function (e) {
 
@@ -978,7 +981,7 @@ var app = app || {};
 			$(document).off('invalid.fndtn.abide valid.fndtn.abide', 'form[data-abide]');
 			$(document).on('invalid.fndtn.abide valid.fndtn.abide', 'form[data-abide]', function (e) {
 
-				var $invalid_fields = $(this).find('[data-invalid]:not([type="submit"])');
+				var $invalid_fields = $(this).find('[data-invalid]:not([type="submit"]), .invalid:not([type="submit"])');
 
 				_this.validateFields($invalid_fields);
 			})
@@ -990,6 +993,7 @@ var app = app || {};
 
 				var id = this.getAttribute('id'),
                 	eqTo = form.find('[data-equalto="'+ id +'"]');
+
 	            // old settings fallback
 	            // will be deprecated with F6 release
 	            if (settings.validate_on_blur && settings.validate_on_blur === true) {
@@ -1061,7 +1065,7 @@ var app = app || {};
 					$fieldValid.toggleClass('invalid', invalidClass);
 				}
 
-				if( !invalidClass ) _return = invalidClass;
+				invalidClass || (_return = invalidClass);
 			});
 
 			return _return;
@@ -1147,8 +1151,6 @@ var app = app || {};
 					var atts = { id: $(el).attr('id') };
 
 					swfobject.embedSWF( urlVideo +"&enablejsapi=1&playerapiid="+ atts.id +"&autoplay=1", atts.id, "560", "400", "8", null, null, params, atts);
-
-
 				});
 			});
 
@@ -1441,7 +1443,7 @@ var app = app || {};
 					var $el = $(el);
 					var spinner = {};
 
-					if( !$el.sspinner( "instance" ) ){
+					if( !$el.sspinner( "instance" ) ) {
 						spinner = $el.sspinner(config[selector]);
 
 						if( $el.val() == '' )
@@ -1454,6 +1456,8 @@ var app = app || {};
 								alias: 'currencySubmit'
 							})
 						}
+					}else if( $el.val() == '' ) {
+						$el.sspinner( "value", 0 );
 					}
 
 					// if no change

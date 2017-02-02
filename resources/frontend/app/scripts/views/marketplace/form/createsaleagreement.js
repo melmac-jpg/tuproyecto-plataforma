@@ -14,7 +14,9 @@ app || (app = {});
 		el: '#marketplace-content',
 		template: _.template( ($('#marketplace-sale-agreement-tpl').html() || '') ),
 		events: {
-			'click #add-dev-activity': 'onAddActivity',
+			'click #add-agreement-activity': 'onAddActivity',
+			'click #add-agreement-adviser': 'onAddAdviser',
+			'click #add-agreement-deliverable': 'onAddDeliverable',
             'submit #form-create-sale-agreement': 'onStore'
         },
         parameters: {
@@ -34,13 +36,13 @@ app || (app = {});
             //Init attributes
             this.model = new app.MarketPlaceAgreementModel();
             this.activitiesList = new ( Backbone.Collection.extend({
-            	model: Backbone.Model.extend({
-            		validate: function (attrs, opts) {
-            			var err = new Error();
-
-            			console.log( attrs, err );
-            		}
-            	})
+            	model: Backbone.Model.extend({})
+            }) );
+            this.advisorsList = new ( Backbone.Collection.extend({
+            	model: Backbone.Model.extend({})
+            }) );
+            this.deliverablesList = new ( Backbone.Collection.extend({
+            	model: Backbone.Model.extend({})
             }) );
             this.configAlert = {
                 'wrapper': '#main-wrap',
@@ -64,6 +66,8 @@ app || (app = {});
             // Events Listener
             this.listenTo( this.model, 'change', this.render );
             this.listenTo( this.activitiesList, 'add', this.addOneActivity );
+            this.listenTo( this.advisorsList, 'add', this.addOneAdviser );
+            this.listenTo( this.deliverablesList, 'add', this.addOneDeliverable );
             // this.listenTo( this.model, 'request', this.loadSpinner );
             // this.listenTo( this.model, 'sync', this.responseServer );
 
@@ -82,7 +86,9 @@ app || (app = {});
 
         	// Reference to elements
         	this.$formCreate = this.$('#form-create-sale-agreement');
-        	this.$wrapperActivities = this.$('#sale-agreement-activity');
+        	this.$wrapperActivities = this.$('#sale-agreement-activities');
+        	this.$wrapperAdvisors = this.$('#sale-agreement-advisors');
+        	this.$wrapperDeliverables = this.$('#sale-agreement-deliverables');
 
         	return this;
         },
@@ -131,11 +137,17 @@ app || (app = {});
 		*/
 		addOneActivity: function (activity) {
 
-			var view = new app.SaleAgreementActivityView({
-				model: activity
+			var view = new app.SaleAgreementCarView({
+				model: activity,
+				parameters: {
+					template: 'templateActivity'
+				}
 			});
 
 			this.$wrapperActivities.append( view.render().el );
+
+			// reset fieldset inputs
+			this.resetFields( this.$formCreate.find('[name="fields_agreement_activities"]') );
 		},
 
 		/**
@@ -144,19 +156,114 @@ app || (app = {});
 		onAddActivity: function (e) {
 			e.preventDefault();
 
-			var data = window.Misc.formToJson(this.$formCreate);
+			var data = window.Misc.formToJson(this.$formCreate),
+				newData = _.pick(data, 'desc_actividad_acuerdo', 'sesiones_presencial', 'sesiones_virtual', 'resp_actividad_acuerdo');
 
-			this.buildActivity(data)
+			// validate fieldset inputs
+			if( this.validateFields('[name="fields_agreement_activities"]') )
+				this.activitiesList.add(newData);
 		},
 
 		/**
-		* build activity data for add to car
+		* add one adviser
+		* @param Object advider model
 		*/
-		buildActivity: function (data) {
+		addOneAdviser: function (adviser) {
 
-			var newData = _.pick(data, 'desc_actividad_acuerdo', 'sesiones_presencial', 'resp_comprador_actividad', 'resp_proveedor_actividad', 'sesiones_virtual' );
+			var view = new app.SaleAgreementCarView({
+				model: adviser,
+				parameters: {
+					template: 'templateAdviser'
+				}
+			});
 
-			this.activitiesList.create(newData);
+			this.$wrapperAdvisors.append( view.render().el );
+
+			// reset fieldset inputs
+			this.resetFields( this.$formCreate.find('[name="fields_agreement_advisors"]') );
+		},
+
+		/**
+		* add new development adviser
+		*/
+		onAddAdviser: function (e) {
+			e.preventDefault();
+
+			var data = window.Misc.formToJson(this.$formCreate),
+				newData = _.pick(data, 'nombre_usuario_acuerdo', 'cargo_usuario_acuerdo', 'correo_usuario_acuerdo');
+
+			// validate fieldset inputs
+			if( this.validateFields('[name="fields_agreement_advisors"]') )
+				this.advisorsList.add(newData);
+		},
+
+		/**
+		* add one deliverable
+		* @param Object deliverable model
+		*/
+		addOneDeliverable: function (deliverable) {
+			var view = new app.SaleAgreementCarView({
+				model: deliverable,
+				parameters: {
+					template: 'templateDeliverable'
+				}
+			});
+
+			this.$wrapperDeliverables.append( view.render().el );
+
+			// reset fieldset inputs
+			this.resetFields( this.$formCreate.find('[name="fields_agreement_deliverables"]') );
+		},
+
+		/**
+		* add new development deliverable
+		*/
+		onAddDeliverable: function (e) {
+			e.preventDefault();
+
+			var data = window.Misc.formToJson(this.$formCreate),
+				newData = _.pick(data, 'descripcion_entregable');
+
+			// validate fieldset inputs
+			if( this.validateFields('[name="fields_agreement_deliverables"]') )
+				this.deliverablesList.add(newData);
+		},
+
+		/**
+		* reset form fields
+		* @param parentForm Element
+		*/
+		resetFields: function (parentForm) {
+			// reset inputs
+			$(document).foundation('abide', 'reset', parentForm);
+			$(':input', parentForm).not(':button, :submit, :reset, :hidden, :checkbox, :radio').val('').removeAttr(Foundation.libs.abide.invalid_attr);
+
+			// reload plugins
+			this.ready();
+		},
+
+		/**
+		* @param fieldSet String|Element
+		* @param e Event|Object with property type
+		*/
+		validateFields: function (fieldSet, e) {
+			return Foundation.libs.abide.validate($(fieldSet, this.$formCreate).find('input, textarea, select').get(), {type:'submit'}, false);
+		},
+
+		/**
+		* store sale agreement
+		*/
+		onStore: function (e) {
+			e.preventDefault();
+
+			var data = window.Misc.formToJson(this.$formCreate),
+				storeData = _.pick(data, 'alcance_acuerdo_compra', 'resultados_acuerdo_compra');
+
+			storeData['actividad_acuerdo'] = this.activitiesList.toJSON();
+			storeData['asesor_acuerdo'] = this.advisorsList.toJSON();
+			storeData['entregable_acuerdo'] = this.deliverablesList.toJSON();
+
+			this.model.save(storeData, {patch: true, wait:true});
 		}
 	});
 
