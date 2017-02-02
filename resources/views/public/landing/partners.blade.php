@@ -12,7 +12,7 @@
 	@endif
 	<div class="row">
 		<div class="small-12 columns">
-			<ul class="mobile-block-grid-1 tablet-block-grid-2 medium-block-grid-5 list-partners">
+			<ul class="list-partners">
 				@if(isset($partners))
 					@foreach ($partners as $partner)
 						<li>
