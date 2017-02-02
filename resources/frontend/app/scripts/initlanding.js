@@ -41,7 +41,7 @@ var app = app || {};
 			this.chosenTrigger();
 			this.select2Trigger();
 			// this.initVideoPlayer();
-			// this.startParallaxScroll();
+			this.startParallaxScroll();
 		},
 
 		/**
@@ -286,8 +286,8 @@ var app = app || {};
 				},
 				'.slick-events': {
 					dots: false,
-					slidesToShow: 6,
-					slidesToScroll: 1,
+					slidesToShow: 3,
+					slidesToScroll: 3,
 					centerMode: false,
 					infinite: true,
 					speed: 350,
@@ -300,7 +300,7 @@ var app = app || {};
 					nextArrow: '<button type="button" class="slick-next">Next</button>',
 					responsive: [
 						{
-							breakpoint: 1025,
+							breakpoint: 2440,
 							settings: {
 								slidesToShow: 3
 							}
@@ -1079,6 +1079,10 @@ var app = app || {};
 		*/
 		startParallaxScroll: function () {
 
+			$(window).stellar({
+				horizontalScrolling: false,
+				responsive: true
+			});
 		}
 	};
 

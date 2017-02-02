@@ -61,7 +61,8 @@ module.exports = function(grunt) {
 						 	'./app/libs/moment-duration-format/lib/moment-duration-format.js',
 						 	'./app/libs/chosen/chosen.jquery.js',
 							'./app/libs/select2/dist/js/select2.js',
-						 	'./app/libs/select2/dist/js/i18n/es.js'
+						 	'./app/libs/select2/dist/js/i18n/es.js',
+						 	'./app/libs/stellar/src/jquery.stellar.js'
 						],
 						'../../public/js/landing.min.js': [
 							'./app/scripts/helpers/states.js',
@@ -610,21 +611,21 @@ module.exports = function(grunt) {
 					// '../../public/css/app.css': './app/scss/app.scss',
 					'../../public/css/application.css': './app/scss/application.scss'
 				}
+			},
+			landing: {
+				options: {
+					loadPath: [
+						'./app/libs/foundation/scss',
+						'./app/libs/Materialize/sass',
+						'./app/libs/fontawesome/scss',
+						'./app/libs/slick.js/slick',
+						'./app/libs/'
+					],
+				},
+				files: {
+					'../../public/css/landing.css': './app/scss/landing.scss'
+				}
 			}
-			// landing: {
-			// 	options: {
-			// 		loadPath: [
-			// 			'./app/libs/foundation/scss',
-			// 			'./app/libs/Materialize/sass',
-			// 			'./app/libs/fontawesome/scss',
-			// 			'./app/libs/slick.js/slick',
-			// 			'./app/libs/'
-			// 		],
-			// 	},
-			// 	files: {
-			// 		'../../public/css/landing.css': './app/scss/landing.scss'
-			// 	}
-			// }
 		},
 
 		//Minify css files

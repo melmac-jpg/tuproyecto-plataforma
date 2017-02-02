@@ -2,7 +2,7 @@
 
 	<div class="row">
 		<div class="small-12 columns">
-			<ul class="list-program-stages tabs slick-tabs" data-tab >
+			<ul class="list-program-stages tabs slick-tabs" data-tab>
 				<li class="tab-title tab-item-stage" style="width: {{ 100 / 7 }}%">
 					<a href="#panel2-2" aria-controls="panel2-2">
 						<div class="item-stage-box text-center">
