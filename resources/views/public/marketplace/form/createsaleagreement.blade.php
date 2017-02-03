@@ -8,7 +8,7 @@
 
 				<div class="row">
 					<div class="small-12 columns input-field">
-						<textarea name="alcance_acuerdo_compra" id="alcance_acuerdo_compra" cols="50" rows="2" pattern="min_char_textarea" class="materialize-textarea" data-abide-validator="maxWords" data-maxlen="200" required></textarea>
+						<textarea name="alcance_acuerdo_compra" id="alcance_acuerdo_compra" cols="50" rows="2" pattern="min_char_textarea" class="materialize-textarea" data-abide-validator="maxWords" data-maxlen="200" required><%- alcance_acuerdo_compra %></textarea>
 						<label for="alcance_acuerdo_compra">Descripción</label>
 					</div>
 				</div>
@@ -132,7 +132,7 @@
 
 				<div class="row">
 					<div class="small-12 columns input-field">
-						<textarea name="resultados_acuerdo_compra" id="resultados_acuerdo_compra" cols="50" rows="2" pattern="min_char_textarea" class="materialize-textarea" data-abide-validator="maxWords" data-maxlen="200" required></textarea>
+						<textarea name="resultados_acuerdo_compra" id="resultados_acuerdo_compra" cols="50" rows="2" pattern="min_char_textarea" class="materialize-textarea" data-abide-validator="maxWords" data-maxlen="200" required><%- resultados_acuerdo_compra %></textarea>
 						<label for="resultados_acuerdo_compra">Descripción</label>
 					</div>
 				</div>
@@ -210,8 +210,8 @@
 				</thead>
 				<tbody>
 					<tr>
-						<td>data</td>
-						<td>data</td>
+						<td><%- sale.nombre_producto %></td>
+						<td><%- window.copCurrency(parseFloat(sale.valor_total_compra)) %></td>
 						<td>data</td>
 					</tr>
 					<tr>
