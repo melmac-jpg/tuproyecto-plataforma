@@ -188,14 +188,15 @@ app || (app = {});
 		* execute before a route
 		*/
 		execute: function (callback, args, name) {
-			// clean menu filter
-			this.isOpenedMenu = $('.fx-col-left, .fx-col-right').hasClass('is-hide');
-			$('#side-menu-filter').html('');
-			$('.fx-col-left, .fx-col-right').addClass('is-hide');
 			// clean breadcrumb
 			// $('.navegation-bc .breadcrumbs').html('');
 
 			if (callback) callback.apply(this, args);
+
+			// clean menu filter
+			this.isOpenedMenu = $('.fx-col-left, .fx-col-right').hasClass('is-hide');
+			$('#side-menu-filter').html('');
+			$('.fx-col-left, .fx-col-right').addClass('is-hide');
 		},
 
 		/**
