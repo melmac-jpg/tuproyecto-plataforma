@@ -1002,11 +1002,10 @@
 		<% if( !_.isUndefined(state_purchase) && !_.isNull(state_purchase) ){ %>
 			<% if(state_purchase == 'confirm'){ %>
 				<li>
-					<a class="button small sky-blue radius btn-bold btn-shadow btn-lowerc" data-dropdown="drop-opts-sale-<%- id %>" aria-controls="drop-opts-sale-<%- id %>" data-options="is_hover:true;">
+					<a class="button small sky-blue radius btn-shadow btn-lowerc" data-dropdown="drop-opts-sale-<%- id %>" aria-controls="drop-opts-sale-<%- id %>" data-options="is_hover:true;">
 						 Confirmar Venta
 					</a>
 					<ul id="drop-opts-sale-<%- id %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
-
 						<li><a href="#" class="confirm-sale">Ya entregué el producto</a></li>
 						<li><a href="#" class="cancel-sale">Cancelar Venta</a></li>
 						<li><a href="#" class="agreement-sale">Acuerdo de negociación</a></li>
@@ -1014,7 +1013,7 @@
 				</li>
 			<% }else if(!evaluation_purchase) { %>
 				<li>
-					<a href="#" class="button small sky-blue radius btn-bold btn-shadow btn-lowerc evaluation-sales">Calificar</a>
+					<a href="#" class="button small sky-blue radius btn-shadow btn-lowerc evaluation-sales">Calificar</a>
 				</li>
 			<% }%>
 		<% } %>

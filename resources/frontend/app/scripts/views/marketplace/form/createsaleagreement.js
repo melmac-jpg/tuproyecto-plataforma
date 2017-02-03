@@ -20,7 +20,7 @@ app || (app = {});
             'submit #form-create-sale-agreement': 'onStore'
         },
         parameters: {
-           tab: ''
+           sale: null
         },
 
         /**
@@ -35,14 +35,15 @@ app || (app = {});
 
             //Init attributes
             this.model = new app.MarketPlaceAgreementModel();
+            this.modelSale = new app.PurchaseModel({codigo_compra: this.parameters.sale});
             this.activitiesList = new ( Backbone.Collection.extend({
-            	model: Backbone.Model.extend({})
+            	model: Backbone.Model.extend({ idAttribute: 'codigo_actividad_acuerdo' })
             }) );
             this.advisorsList = new ( Backbone.Collection.extend({
-            	model: Backbone.Model.extend({})
+            	model: Backbone.Model.extend({ idAttribute: 'codigo_usuario_acuerdo' })
             }) );
             this.deliverablesList = new ( Backbone.Collection.extend({
-            	model: Backbone.Model.extend({})
+            	model: Backbone.Model.extend({ idAttribute: 'codigo_entregable_acuerdo' })
             }) );
             this.configAlert = {
                 'wrapper': '#main-wrap',
@@ -64,23 +65,29 @@ app || (app = {});
 			});
 
             // Events Listener
-            this.listenTo( this.model, 'change', this.render );
+            this.listenTo( this.model, 'change:codigo_acuerdo_compra', this.render );
+            this.listenTo( this.model, 'change:codigo_compra', this.getSale );
+            this.listenTo( this.model, 'request', this.loadSpinner );
+            this.listenTo( this.model, 'sync', this.responseServer );
+            this.listenTo( this.modelSale, 'change:codigo_compra', this.render );
             this.listenTo( this.activitiesList, 'add', this.addOneActivity );
             this.listenTo( this.advisorsList, 'add', this.addOneAdviser );
             this.listenTo( this.deliverablesList, 'add', this.addOneDeliverable );
-            // this.listenTo( this.model, 'request', this.loadSpinner );
-            // this.listenTo( this.model, 'sync', this.responseServer );
 
             // Events customize
             this.on( 'beforeRender', this.beforeRender );
 			this.on( 'afterRender', this.afterRender );
+
+			// fetch sale
+			this.modelSale.fetch();
         },
 
         /**
 		* view render
         */
         render: function () {
-        	var attributes = {};
+        	var attributes = this.model.toJSON();
+        	attributes['sale'] = this.modelSale.toJSON();
 
         	this.$el.html( this.template(attributes) );
 
@@ -90,7 +97,32 @@ app || (app = {});
         	this.$wrapperAdvisors = this.$('#sale-agreement-advisors');
         	this.$wrapperDeliverables = this.$('#sale-agreement-deliverables');
 
+        	// fill carts of sale agreement
+        	if( this.model.hasChanged('actividad_acuerdo') || this.model.hasChanged('asesor_acuerdo') || this.model.hasChanged('entregable_acuerdo') )
+        		this.fillCarts();
+
         	return this;
+        },
+
+        /**
+		* get data sale
+        */
+        getSale: function () {
+        	this.modelSale.set('codigo_compra', this.model.get('codigo_compra'), {silent:true});
+        	this.modelSale.fetch();
+        },
+
+        /**
+		* fill sale agreement carts
+        */
+        fillCarts: function () {
+        	this.activitiesList.reset({silent:true});
+        	this.advisorsList.reset({silent:true});
+        	this.deliverablesList.reset({silent:true});
+
+        	this.activitiesList.set( this.model.get('actividad_acuerdo') );
+        	this.advisorsList.set( this.model.get('asesor_acuerdo') );
+        	this.deliverablesList.set( this.model.get('entregable_acuerdo') );
         },
 
         /**
@@ -132,6 +164,59 @@ app || (app = {});
 		},
 
 		/**
+        * Load spinner on the request
+        */
+        loadSpinner: function () {
+
+            window.Misc.setSpinner( this.$el );
+        },
+
+        /**
+        * response of the server
+        */
+        responseServer: function ( model, resp, opts ) {
+            // response success or error
+
+            var text = resp.success ? '' : resp.errors,
+                type = resp.success ? 'success' : 'alert';
+
+            if( _.isObject( resp.errors ) ) {
+
+                var listError = '<ul>';
+
+                $.each(resp.errors, function(field, item) {
+                     listError += '<li>'+ item[0] +'</li>';
+                });
+                listError += '</ul>';
+
+                text = listError;
+            }
+
+            var config = {
+                'text': text,
+                'type': type
+            };
+            _.extend( this.configAlert, config );
+
+            //complete proccess
+            window.Misc.removeSpinner({
+                'wrap': this.$el,
+                'direct': false,
+                'callback': (function (conf, re, _this) {
+                    return function () {
+
+                    	if(re.success !== undefined) {
+	                        if( re.success ){
+	                            return;
+	                        }
+	                        window.Misc.showAlertBox( conf );
+                    	}
+                    }
+                })(this.configAlert, resp, this)
+            });
+        },
+
+		/**
 		* add one activity
 		* @param Object activity model
 		*/
@@ -158,6 +243,9 @@ app || (app = {});
 
 			var data = window.Misc.formToJson(this.$formCreate),
 				newData = _.pick(data, 'desc_actividad_acuerdo', 'sesiones_presencial', 'sesiones_virtual', 'resp_actividad_acuerdo');
+
+			// add responsible
+			newData[data['resp_actividad_acuerdo']] = true;
 
 			// validate fieldset inputs
 			if( this.validateFields('[name="fields_agreement_activities"]') )
@@ -259,6 +347,7 @@ app || (app = {});
 			var data = window.Misc.formToJson(this.$formCreate),
 				storeData = _.pick(data, 'alcance_acuerdo_compra', 'resultados_acuerdo_compra');
 
+			this.model.get('codigo_compra') || (storeData['codigo_compra'] = this.parameters['sale']);
 			storeData['actividad_acuerdo'] = this.activitiesList.toJSON();
 			storeData['asesor_acuerdo'] = this.advisorsList.toJSON();
 			storeData['entregable_acuerdo'] = this.deliverablesList.toJSON();

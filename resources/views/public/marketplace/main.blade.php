@@ -778,7 +778,7 @@
 
 						<ul class="inline-list-grid">
 							<li>
-								<ul id="buttons-sale-action" class="no-bullet right text-left inst-color-secondary">
+								<ul id="buttons-sale-action" class="no-bullet left text-left inst-color-secondary">
 									{{-- Render buttoms Purchase --}}
 								</ul>
 							</li>
@@ -1131,9 +1131,9 @@
 		<script type="text/template" id="item-agreement-sale-activity-tpl">
 			<td><%- desc_actividad_acuerdo %></td>
 			<td>
-				<% if(resp_actividad_acuerdo == 'resp_comprador_actividad') { %>
+				<% if(resp_comprador_actividad === true) { %>
 					<i class="mdi mdi-briefcase mdi-24 gray-light vcenter"></i> Empresario
-				<% }else if(resp_actividad_acuerdo == 'resp_proveedor_actividad') { %>
+				<% }else if(resp_proveedor_actividad === true) { %>
 					<i class="mdi mdi-truck mdi-24 gray-light vcenter"></i> Proveedor
 				<% } %>
 			</td>
