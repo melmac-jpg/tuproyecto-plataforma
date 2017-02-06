@@ -275,26 +275,28 @@ class Convocatoria extends Model {
 
 	public function apply(Usuario $user)
 	{
+		// Register call
+		$register = new RegistroConvocatoria;
+		$register->codigo_convocatoria = $this->codigo_convocatoria;
+		$register->codigo_usuario = $user->codigo_usuario;
+		$register->codigo_estado = Estado::getState('active');
+		$register->save();
+
 		// Phase register
 		$fase = $this->fase_registro();
 		if(!$fase instanceof Fase) {
 			throw new \Exception(sprintf('%s:%s', 'Convocatoria apply', "find fase $this->codigo_convocatoria"));
 		}
 
-		// Register
-		$registro_fase = RegistroFaseUsuario::where('codigo_usuario', $user->codigo_usuario)->where('codigo_fase', $fase->codigo_fase)->first();
-  		if(!$registro_fase instanceof RegistroFaseUsuario) {
-  			$registro_fase = new RegistroFaseUsuario;
-            $registro_fase->codigo_fase = $fase->codigo_fase;
-            $registro_fase->codigo_usuario = $user->codigo_usuario;
-            $registro_fase->visualizacion_usuario = $this->visualizacion_usuario;
-  			$registro_fase->fecha_registro_fase_usuario = date('Y-m-d');
-            $registro_fase->hora_registro_fase_usuario = date('H:i:s');
-  			$registro_fase->codigo_estado = Estado::getState('active');
-  			$registro_fase->save();
-  		}else{
-		    RegistroFaseUsuario::where('codigo_usuario', $user->codigo_usuario)->where('codigo_fase', $registro_fase->codigo_fase)->update(['codigo_estado' => Estado::getState('active'), 'fecha_registro_fase_usuario' => date('Y-m-d'), 'hora_registro_fase_usuario' => date('H:i:s')]);
-  		}
+		$registro_fase = new RegistroFaseUsuario;
+        $registro_fase->codigo_fase = $fase->codigo_fase;
+        $registro_fase->codigo_registro_convocatoria = $register->codigo_registro_convocatoria;
+        $registro_fase->codigo_usuario = $user->codigo_usuario;
+        $registro_fase->visualizacion_usuario = $this->visualizacion_usuario;
+		$registro_fase->fecha_registro_fase_usuario = date('Y-m-d');
+        $registro_fase->hora_registro_fase_usuario = date('H:i:s');
+		$registro_fase->codigo_estado = Estado::getState('active');
+		$registro_fase->save();
 	}
 
 	public function metatitle()

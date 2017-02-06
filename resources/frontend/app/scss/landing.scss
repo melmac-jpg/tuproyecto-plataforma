@@ -275,6 +275,15 @@
   // amcham
 	@import "landing/layout/sections/amcham/amcham-banner";
 	@import "landing/layout/sections/amcham/amcham-cycle-stages";
+	@import "landing/layout/sections/amcham/amcham-partners-section";
+
+	//demo
+	@import "landing/layout/sections/demo/demo-intro-section";
+	@import "landing/layout/sections/demo/block-title-text-cta-section";
+	@import "landing/layout/sections/demo/demo-events-section";
+	@import "landing/layout/sections/demo/demo-achievements-section";
+	@import "landing/layout/sections/demo/demo-header";
+	@import "landing/layout/sections/demo/demo-team-section";
 
 // states
 // -----------------------------
@@ -291,7 +300,7 @@
 	// reb
 	@import "landing/themes/reb/reb-main";
 
-	//destapafuturo
+	// destapafuturo
 	@import "landing/themes/destapafuturo/destapafuturo-main";
 
 	// hilandoempresa
@@ -309,7 +318,7 @@
 	// andifuturo
 	@import "landing/themes/andifuturo/andifuturo-main";
 
-	//innpulsa
+	// innpulsa
 	@import "landing/themes/innpulsa/innpulsa-main";
 
 	// coomeva
@@ -326,4 +335,7 @@
 
 	// amcham
 	@import "landing/themes/amcham/amcham-main";
+
+	// demo
+	@import "landing/themes/demo/demo-main";
 

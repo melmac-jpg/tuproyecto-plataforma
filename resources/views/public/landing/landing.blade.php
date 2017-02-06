@@ -220,7 +220,7 @@
 		@endif
 
 		<div id="banner-land-top">
-			<figure class="content-image-banner"></figure>
+			<figure class="content-image-banner" {!! (isset($parameters['parallax_banner']) && $parameters['parallax_banner'] ? 'data-stellar-background-ratio="0.5"' : '') !!}></figure>
 			<div class="content-banner">
 				<div class="row">
 					<div class="mobile-12 medium-11 medium-centered columns">
@@ -262,7 +262,7 @@
 			@endif
 		</div>
 
-		<div id="main-land" class="main-section">
+		<div id="main-land" class="main-section" data-stellar-offset-parent="true">
 			@if(isset($modules))
 				@foreach ($modules as $module)
 					@if ($module->name == 'cifras')
@@ -284,7 +284,7 @@
 					@endif
 				@endforeach
 			@endif
-			{{-- @include('public.landing.institutions.leanstrategy') --}}
+			{{-- @include('public.landing.institutions.amcham') --}}
 		</div>
 
 		{{-- Footer --}}

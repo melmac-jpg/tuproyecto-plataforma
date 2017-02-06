@@ -352,7 +352,12 @@ Route::group(['prefix' => 'marketplace'], function()
 	//Prefix Seller
 	Route::group(['prefix' => 'ventas'], function()
 	{
-		Route::resource('acuerdo', 'AcuerdoController', ['only' => ['index','create','store']]);
+		Route::group(['prefix' => 'acuerdo'], function()
+		{
+			Route::resource('discusion', 'DiscusionAcuerdoController', ['only' => ['index','store','destroy']]);
+			Route::get('create/{venta}', ['as' => 'marketplace.ventas.acuerdo.create', 'uses' => 'AcuerdoController@create']);
+		});
+		Route::resource('acuerdo', 'AcuerdoController', ['only' => ['index','store','edit','update','show']]);
 	});
 	Route::resource('ventas', 'VendedorController', ['only' => ['index','create','store']]);
 

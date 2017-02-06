@@ -9,15 +9,18 @@ app || (app = {});
 
 (function ($, window, document, undefined) {
 
-	app.SaleAgreementActivityView = Backbone.View.extend({
+	app.SaleAgreementCarView = Backbone.View.extend({
 
 		tagName: 'tr',
-		template: _.template( ($('#item-agreement-purchase-activity-tpl').html() || '') ),
+		templateActivity: _.template( ($('#item-agreement-sale-activity-tpl').html() || '') ),
+		templateAdviser: _.template( ($('#item-agreement-sale-adviser-tpl').html() || '') ),
+		templateDeliverable: _.template( ($('#item-agreement-sale-deliverable-tpl').html() || '') ),
 		events: {
-			'click .remove-dev-activity': 'onRemove'
+			'click .remove-item-agreement': 'onRemove'
 		},
 		parameters: {
-		   tab: ''
+		   tab: '',
+		   template: 'templateActivity'
 		},
 
 		/**
@@ -31,14 +34,13 @@ app || (app = {});
 
 			// Events Listener
 			this.listenTo( this.model, 'change', this.render );
-			this.listenTo( this.model, 'invalid', this.validateErrors );
 		},
 
 		// view render
 		render : function () {
 			var attributes = this.model.toJSON();
 
-			this.$el.html( this.template(attributes) );
+			this.$el.html( this[this.parameters.template](attributes) );
 
 			return this;
 		},
@@ -46,13 +48,11 @@ app || (app = {});
 		onRemove: function (e) {
 			e.preventDefault();
 
+			!({}).hasOwnProperty.call(this.model, 'collection') || this.model.collection.remove(this.model);
+
 			this.$el.fadeOut('fast', function() {
 			   this.remove();
 			}.bind(this));
-		},
-
-		validateErrors: function (model, error, opts) {
-			console.log( 'validate errors::', model, error, opts );
 		}
 	});
 

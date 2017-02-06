@@ -61,7 +61,8 @@ module.exports = function(grunt) {
 						 	'./app/libs/moment-duration-format/lib/moment-duration-format.js',
 						 	'./app/libs/chosen/chosen.jquery.js',
 							'./app/libs/select2/dist/js/select2.js',
-						 	'./app/libs/select2/dist/js/i18n/es.js'
+						 	'./app/libs/select2/dist/js/i18n/es.js',
+						 	'./app/libs/stellar/src/jquery.stellar.js'
 						],
 						'../../public/js/landing.min.js': [
 							'./app/scripts/helpers/states.js',
@@ -527,7 +528,7 @@ module.exports = function(grunt) {
 							'./app/scripts/views/marketplace/form/marketplaceeditclassification.js',
 							'./app/scripts/views/marketplace/form/marketplaceeditdescription.js',
 							'./app/scripts/views/marketplace/form/createsaleagreement.js',
-							'./app/scripts/views/marketplace/form/marketplaceagreementactivity.js',
+							'./app/scripts/views/marketplace/form/marketplaceagreementcar.js',
 							'./app/scripts/views/marketplace/productdetailgalleryimage.js',
 							'./app/scripts/views/marketplace/productgalleryimage.js',
 							'./app/scripts/views/marketplace/productgallery.js',

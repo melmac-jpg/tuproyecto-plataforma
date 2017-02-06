@@ -41,7 +41,7 @@ var app = app || {};
 			this.chosenTrigger();
 			this.select2Trigger();
 			// this.initVideoPlayer();
-			// this.startParallaxScroll();
+			this.startParallaxScroll();
 		},
 
 		/**
@@ -286,8 +286,8 @@ var app = app || {};
 				},
 				'.slick-events': {
 					dots: false,
-					slidesToShow: 6,
-					slidesToScroll: 1,
+					slidesToShow: 3,
+					slidesToScroll: 3,
 					centerMode: false,
 					infinite: true,
 					speed: 350,
@@ -300,7 +300,7 @@ var app = app || {};
 					nextArrow: '<button type="button" class="slick-next">Next</button>',
 					responsive: [
 						{
-							breakpoint: 1025,
+							breakpoint: 2440,
 							settings: {
 								slidesToShow: 3
 							}
@@ -736,6 +736,99 @@ var app = app || {};
 			Materialize.updateTextFields();
 			$('select').material_select();
 			$('input[data-abide-validator*=maxLength], textarea[data-abide-validator*=maxLength], input[length], textarea[length]').characterCounter();
+
+			// reload plugins
+			$('select').trigger('change.select2');
+
+			$(document).off('focus blur', '.tagsinput input');
+			$(document).on('focus', '.tagsinput input', function (e) {
+
+				var $inputEl = $(e.target);
+
+				$inputEl.parents('.tagsinput').addClass('is-focused').prev('input').triggerHandler('focus');
+			});
+			$(document).on('blur', '.tagsinput input', function (e) {
+
+				var $inputEl = $(e.target);
+
+				$inputEl.parents('.tagsinput').removeClass('is-focused');
+			});
+		},
+
+		/**
+		* to validate forms with Editor
+		*/
+		validateFormWithEditor: function () {
+
+			var _this = this;
+
+			Foundation.libs.abide['init'] = function (scope, method, options) {
+				this.bindings(method, options);
+
+				// delegate customize events
+				_this.validateFormEvents();
+			};
+
+			// overwrite validate meythod for abide foundation library
+			Foundation.libs.abide['validate'] = function (els, e, is_ajax) {
+				var validations = this.parse_patterns(els),
+					validation_count = validations.length,
+					form = this.S(els[0]).closest('form'),
+					submit_event = /submit/.test(e.type),
+					elsAdd = [].concat(els);
+
+				// add additional index for each validation
+				for (var i = 0; i < elsAdd.length; i++) {
+					var validators = [];
+
+					if( elsAdd[i].getAttribute(this.add_namespace('data-abide-validator')) ) {
+						validators = elsAdd[i].getAttribute(this.add_namespace('data-abide-validator')).split(' ');
+					}
+
+					for (var iv = 1; iv < validators.length; iv++) {
+						elsAdd.splice(i+iv, 0, elsAdd[i]);
+						i = i+iv;
+					}
+				};
+
+				// Has to count up to make sure the focus gets applied to the top error
+				for (var i = 0; i < validation_count; i++) {
+					if (!validations[i] && (submit_event || is_ajax)) {
+						if (this.settings.focus_on_invalid) {
+							elsAdd[i].focus();
+						}
+						form.trigger('invalid.fndtn.abide');
+						this.S(elsAdd[i]).closest('form').attr(this.invalid_attr, '');
+						return false;
+					}
+				}
+
+				if (submit_event || is_ajax) {
+					form.trigger('valid.fndtn.abide');
+				}
+
+				form.removeAttr(this.invalid_attr);
+
+				if (is_ajax) {
+					return false;
+				}
+
+				return true;
+		    };
+
+			Foundation.libs.abide['reflow'] = function(scope, options) {
+				var self = this,
+				form = self.S('[' + this.attr_name() + ']').attr('novalidate', 'novalidate');
+				self.S(form).each(function (idx, el) {
+					self.events(el);
+				});
+
+				// delegate customize events
+				_this.validateFormEvents();
+			};
+
+			// delegate customize events
+			this.validateFormEvents();
 		},
 
 		validateFieldOne: function(form, originalSelf, e) {
@@ -749,21 +842,25 @@ var app = app || {};
 		},
 
 		/**
-		* to validate forms with Editor
+		* validate form events
 		*/
-		validateFormWithEditor: function () {
+		validateFormEvents: function () {
 
 			var _this = this;
 
-			$('form[data-abide]').on('submit.fndtn.abide', function(e) {
+			// customize validations
+			$('form[data-abide]')
+				.off('submit.fndtn.abide')
+				.on('submit.fndtn.abide', function(e) {
 
-				var is_ajax = /ajax/i.test( Foundation.libs.abide.S(e.target).attr(Foundation.libs.abide.attr_name()) );
-				return Foundation.libs.abide.validate( Foundation.libs.abide.S(e.target).find('input, textarea, select').not("[data-abide-ignore]").get(), e, is_ajax );
-			});
+					var is_ajax = /ajax/i.test( Foundation.libs.abide.S(e.target).attr(Foundation.libs.abide.attr_name()) );
+					return Foundation.libs.abide.validate( Foundation.libs.abide.S(e.target).find('input, textarea, select').not("[data-abide-ignore]").get(), e, is_ajax );
+				});
 
+			$(document).off('invalid.fndtn.abide valid.fndtn.abide', 'form[data-abide]');
 			$(document).on('invalid.fndtn.abide valid.fndtn.abide', 'form[data-abide]', function (e) {
 
-				var $invalid_fields = $(this).find('[data-invalid]:not([type="submit"])');
+				var $invalid_fields = $(this).find('[data-invalid]:not([type="submit"]), .invalid:not([type="submit"])');
 
 				_this.validateFields($invalid_fields);
 			})
@@ -775,6 +872,7 @@ var app = app || {};
 
 				var id = this.getAttribute('id'),
                 	eqTo = form.find('[data-equalto="'+ id +'"]');
+
 	            // old settings fallback
 	            // will be deprecated with F6 release
 	            if (settings.validate_on_blur && settings.validate_on_blur === true) {
@@ -824,6 +922,7 @@ var app = app || {};
 
 		/**
 		* validate fields
+		* @param $invalid_fields collection or element
 		*/
 		validateFields: function ($invalid_fields) {
 
@@ -845,7 +944,7 @@ var app = app || {};
 					$fieldValid.toggleClass('invalid', invalidClass);
 				}
 
-				if( !invalidClass ) _return = invalidClass;
+				invalidClass || (_return = invalidClass);
 			});
 
 			return _return;
@@ -980,6 +1079,10 @@ var app = app || {};
 		*/
 		startParallaxScroll: function () {
 
+			$(window).stellar({
+				horizontalScrolling: false,
+				responsive: true
+			});
 		}
 	};
 
@@ -1001,7 +1104,8 @@ var app = app || {};
 				'url_simple': /^(http[s]?:\/\/(www\.)?|ftp:\/\/(www\.)?|www\.){1}([0-9A-Za-z-\.@:%_\+~#=]+)+(\/(.)*)?(\?(.)*)?/i,
 				'nickname': /^[a-zA-Z0-9\._-]{0,15}$/,
 				'singleText': /[^\s](.|[\n\r])*/i,
-				'longText': /[^\s](.[\n\r]*?)*/i
+				'longText': /[^\s](.[\n\r]*?)*/i,
+				'number_format': /^[-+]?\d+((([,.]{1})\d{3})(\3\d{3})*)*([.,]{1}\d+)?$/
 			},
 			validators: {
 				maxLength: function(el, required, parent) {
@@ -1052,15 +1156,15 @@ var app = app || {};
 
 					if ( $el.is( ":checkbox" ) ) {
 
-						$( 'input[type="checkbox"].'+ $el.attr('class') +':checked, input[type="checkbox"][data-relchecks="'+ $el.data('relchecks') +'"]:checked' ).each(function(index, el) {
+						$( 'input[type="checkbox"][data-relchecks="'+ $el.data('relchecks') +'"]:checked' ).each(function(index, el) {
 							checked++;
 						});
 
 						// validate associated checks
 						if( checked ){
-							$( 'input[type="checkbox"].'+ $el.attr('class') +', input[type="checkbox"][data-relchecks="'+ $el.data('relchecks') +'"]' ).parent().removeClass('error');
+							$( 'input[type="checkbox"][data-relchecks="'+ $el.data('relchecks') +'"]' ).parent().removeClass('error');
 						}else {
-							$( 'input[type="checkbox"].'+ $el.attr('class') +', input[type="checkbox"][data-relchecks="'+ $el.data('relchecks') +'"]' ).parent().addClass('error');
+							$( 'input[type="checkbox"][data-relchecks="'+ $el.data('relchecks') +'"]' ).parent().addClass('error');
 						}
 					}
 
@@ -1088,9 +1192,9 @@ var app = app || {};
 				requiredOf: function(el, required, parent) {
 					var $el = $(el);
 
-					var from  = $('#'+ $el.data('requiredof')).val(), //document.getElementById( el.getAttribute(this.add_namespace('data-requiredof')) ).value,
-						to    = $el.val(),
-						valid = (from.length ? !!(to.length) : true);
+					var from  = $('#'+ $el.data('requiredof')), //document.getElementById( el.getAttribute(this.add_namespace('data-requiredof')) ).value,
+						to    = $el,
+						valid = from.length ? (from.val().length || from.is(':checked') ? !!(to.val().length || to.is(':checked')) : true) : true;
 
 					return valid;
 				}
@@ -1104,43 +1208,73 @@ var app = app || {};
 			opened: function() {
 				// Reposition dropdown using jquery.ui position
 				var $dropdown = $(this),
-					targetEl = Foundation.libs.dropdown.S(this).data('target'),
-					gutterTop = $dropdown.hasClass('drop-top') ? parseFloat($dropdown.css('margin-top')) - $dropdown.outerHeight() : parseFloat($dropdown.css('margin-top')),
-					gutterLeft = $dropdown.hasClass('drop-left') ? parseFloat($dropdown.css('margin-left')) - $dropdown.outerWidth() : parseFloat($dropdown.css('margin-left')),
-					offsetTop = $dropdown.offset().top,
-					offsetLeft = $dropdown.offset().left,
-					posAtHorizontal = $dropdown.hasClass('drop-right') ? 'right' : 'left',
-					posAtVertical = $dropdown.hasClass('drop-right') || $dropdown.hasClass('drop-top') ? 'top' : 'bottom';
+					targetEl = Foundation.libs.dropdown.S(this).data('target');
 
-				// redefine dropdown arrow
-				if( !$dropdown.hasClass('drop-right') && !$dropdown.hasClass('drop-left') ){
+				var reloadPositions = function ($dropdown, targetEl) {
+					var offsetTop = $dropdown.offset().top,
+						offsetLeft = $dropdown.offset().left;
 
-					// change arrow direction
-					if( offsetTop < $(targetEl).offset().top ) {
-						$dropdown.removeClass('drop-left drop-right drop-bottom')
-								 .addClass('drop-top');
+					// redefine dropdown arrow
+					if( !$dropdown.hasClass('drop-right') && !$dropdown.hasClass('drop-left') ){
+
+						// change arrow direction
+						if( Math.round(offsetTop) < Math.round($(targetEl).offset().top) ) {
+							$dropdown.removeClass('drop-left drop-right drop-bottom')
+									 .addClass('drop-top');
+						}else {
+							$dropdown.removeClass('drop-left drop-right drop-top')
+									 .addClass('drop-bottom');
+						}
 					}else {
-						$dropdown.removeClass('drop-left drop-right drop-top')
-								 .addClass('drop-bottom');
+						// change arrow direction
+						if( Math.round(offsetLeft) < Math.round($(targetEl).offset().left) ) {
+							$dropdown.removeClass('drop-top drop-right drop-bottom')
+									 .addClass('drop-left');
+						}else {
+							$dropdown.removeClass('drop-left drop-right drop-top')
+									 .addClass('drop-right');
+						}
 					}
-				}else {
-					// change arrow direction
-					if( offsetLeft < $(targetEl).offset().left ) {
-						$dropdown.removeClass('drop-top drop-right drop-bottom')
-								 .addClass('drop-left');
+
+					// invert arrow
+					if( Math.round(offsetLeft) < Math.round($(targetEl).offset().left) ) {
+						$dropdown.addClass('arrow-inverted-left');
 					}else {
-						$dropdown.removeClass('drop-left drop-right drop-top')
-								 .addClass('drop-right');
+						$dropdown.removeClass('arrow-inverted-left');
 					}
+					if( Math.round(offsetTop) < Math.round($(targetEl).offset().top) ) {
+						$dropdown.addClass('arrow-inverted-top');
+					}else {
+						$dropdown.removeClass('arrow-inverted-top');
+					}
+
+					// calculate pos at target
+					var gutterTop = $dropdown.hasClass('drop-top') ? parseFloat($dropdown.css('margin-top')) - $dropdown.outerHeight() : parseFloat($dropdown.css('margin-top')),
+						gutterLeft = $dropdown.hasClass('drop-left') ? parseFloat($dropdown.css('margin-left')) - $dropdown.outerWidth() : parseFloat($dropdown.css('margin-left')),
+						posAtHorizontal = $dropdown.hasClass('drop-right') ? 'right' : 'left',
+						posAtVertical = $dropdown.hasClass('drop-bottom') ? 'bottom' : 'top';
+
+					// set position of the dropdown
+					$dropdown.position({
+						of: targetEl || $dropdown.offsetParent(),
+						my: 'left+'+ gutterLeft +' top+'+ gutterTop,
+						at: posAtHorizontal +' '+ posAtVertical,
+						collision: 'flip'
+					});
+
+					if( typeof callback == 'function' )
+						callback.call(null, $dropdown, targetEl);
 				}
 
-				// set new position of the dropdown
-				$dropdown.position({
-					of: targetEl || $dropdown.offsetParent(),
-					my: 'left+'+ gutterLeft +' top+'+ gutterTop,
-					at: posAtHorizontal +' '+ posAtVertical,
-					collision: 'flip'
-				});
+				// redefine dropdown position
+				var cloop = 1;
+				do {
+					reloadPositions( $dropdown, targetEl );
+
+				}while( ++cloop <= 2 )
+
+				// // redefine dropdown position
+				// reloadPositions( $dropdown, targetEl, reloadPositions );
 			},
 			closed: function  () {
 				var $dropdown = $(this);
