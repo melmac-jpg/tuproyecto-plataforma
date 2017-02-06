@@ -280,6 +280,8 @@ class Convocatoria extends Model {
 		$register->codigo_convocatoria = $this->codigo_convocatoria;
 		$register->codigo_usuario = $user->codigo_usuario;
 		$register->codigo_estado = Estado::getState('active');
+		$register->fecha_registro_convocatoria = date('Y-m-d');
+        $register->hora_registro_convocatoria = date('H:i:s');
 		$register->save();
 
 		// Phase register
