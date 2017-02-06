@@ -18,6 +18,8 @@ class Innpulsa
 
 	public static $stage_challenge = 134;
 
+	public static $stage_challenge_1_2 = 150;
+
 	/**
 	 * Custom actions send mail challenge.
 	 *
@@ -255,9 +257,9 @@ class Innpulsa
 		$query->join('core.fase', 'registro_fase_usuario.codigo_fase', '=', 'fase.codigo_fase');
 		$query->join('core.convocatoria','fase.codigo_convocatoria', '=', 'convocatoria.codigo_convocatoria');
 		$query->join('seguridad.usuario','registro_fase_usuario.codigo_usuario', '=', 'usuario.codigo_usuario');
-	  	$query->where('registro_fase_usuario.codigo_estado', Estado::getState('active'));
         $query->where('usuario.codigo_usuario', $user->codigo_usuario);
         $query->where('convocatoria.codigo_convocatoria', self::$program_challenge);
+        $query->where('registro_fase_usuario.codigo_fase', self::$stage_challenge);
         $registered = $query->first();
         $proximo_registro = date('Y-m-d', strtotime('+3 month', strtotime($registered->fecha_registro_fase_usuario)));
 
@@ -355,7 +357,7 @@ class Innpulsa
 
         // Scoring reto 1.2
 		$query = RegistroFaseUsuario::query();
-    	$query->select('registro_fase_usuario.codigo_usuario',
+    	$query->select('rango_superior_eval_fase', 'rango_inferior_eval_fase',
            DB::raw(
                 "(CASE fase.codigo_fase WHEN 150 THEN (
                     SELECT ROUND(SUM( ( t.evaluacion + t.scoring ) / t.divisor ), 2)
@@ -457,11 +459,11 @@ class Innpulsa
         $query->join('core.clase_emprendimiento', 'clase_emprendimiento_insti.codigo_clase_emprendimiento', '=', 'clase_emprendimiento.codigo_clase_emprendimiento');
         $query->where('convocatoria.codigo_convocatoria', self::$program_challenge);
         $query->where('registro_fase_usuario.codigo_usuario', $user->codigo_usuario);
-        $query->where('fase.codigo_fase', 150);
+        $query->where('fase.codigo_fase', Innpulsa::$stage_challenge_1_2);
         $scoring_1_2 = $query->first();
 
         // Validaciones
-		if($scoring->total_evaluation <= 50 || ($scoring_1_2 != null && ($scoring_1_2->total_evaluation < 60 || $scoring_1_2->total_evaluation > 85)))
+		if($scoring->total_evaluation <= $registered->rango_inferior_eval_fase || ($scoring_1_2 != null && ($scoring_1_2->total_evaluation < $scoring_1_2->rango_inferior_eval_fase || $scoring_1_2->total_evaluation > $scoring_1_2->rango_superior_eval_fase)))
 		{
 			// Carta no pasan
 			$texto_carta = sprintf($carta, $founder->nombre_usuario, '
