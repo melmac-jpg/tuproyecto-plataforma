@@ -237,9 +237,9 @@
 		<div class="small-6 columns">
 			<div id="wrapper-sale-agreement-discussion" class="panel-content radius">
 				{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-discussion-sale-greement') ) !!}
-					<div class="textarea-post-discussion clearfix input-field">
-						<textarea required name="texto_discucion" id="texto_discucion" cols="50" rows="2" pattern="min_char_textarea" class="materialize-textarea validate"></textarea>
-						<label for="texto_discucion" data-error="El campo esta vació o tiene muy pocos caracteres">Comenta aquí</label>
+					<div class="textarea-post-discussion clearfix">
+						<textarea placeholder="Comenta aquí" required name="texto_discucion" id="texto_discucion" cols="50" rows="2" pattern="min_char_textarea" class="materialize-textarea validate"></textarea>
+						<label for="texto_discucion" data-error="El campo esta vació o tiene muy pocos caracteres"></label>
 						<button class="right button tiny sky-blue radius btn-shadow btn-lowerc" type="submit">Comentar</button>
 					</div>
 				{!! Form::close() !!}
