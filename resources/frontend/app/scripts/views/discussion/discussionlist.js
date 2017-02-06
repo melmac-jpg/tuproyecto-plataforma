@@ -143,8 +143,10 @@ app || (app = {});
         onStore: function (e) {
             e.preventDefault();
 
-
             var data = window.Misc.formToJson( e.target );
+
+            // extend with data filters
+            _.extend(data, this.parameters.dataFilter);
 
             data.texto_discucion = window.Misc.stripTags( data.texto_discucion, 'a' );
             data.texto_discucion = data.texto_discucion.replace(/(\&nbsp;|<[a-z\?\!\/]([a-z0-9\_\:\.])*(\s[^>]*)?(>|$))/gi, ' $&');

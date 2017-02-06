@@ -314,7 +314,8 @@
 									<ul class="inline-list-items">
 										<li>
 											<span class="gray-dark-text heavy-text text-xlg"><%- precio_producto > 0 ? window.copCurrency(precio_producto) : ''%></span>
-											<span class="gray-dark-text heavy-text text-xlg"><%- puntos_producto > 0 ? puntos_producto + 'Puntos' : ''%></span>
+											<% if(precio_producto && puntos_producto) { %><span class="text-xlg gray-dark-text">&#47;</span><% } %>
+											<span class="gray-dark-text heavy-text text-xlg"><%= puntos_producto > 0 ? puntos_producto + '<em class="gray-light-text text-ms normal-text">Puntos</em>' : ''%></span>
 										</li>
 										<li>
 											<i class="mdi mdi-star mdi-24 sky-blue vtop tip-top radius" data-tooltip aria-haspopup="true" title="Destacado"></i>
@@ -350,7 +351,8 @@
 					<ul class="list-info-data no-bullet">
 						<li>
 							<span class="gray-dark-text heavy-text text-dmd"><%- precio_producto > 0 ? window.copCurrency(precio_producto) : ''%></span>
-							<span class="gray-dark-text heavy-text text-dmd"><%- puntos_producto > 0 ? puntos_producto+' <em class="gray-light-text text-ms">Pts</em>' : ''%></span>
+							<% if(precio_producto && puntos_producto) { %><span class="text-dmd gray-dark-text">&bull;</span><% } %>
+							<span class="gray-dark-text heavy-text text-dmd"><%= puntos_producto > 0 ? puntos_producto+' <em class="gray-light-text text-ms normal-text">pts.</em>' : ''%></span>
 						</li>
 						<li>
 							<ul class="inline-list-grid no-bullet">
@@ -377,7 +379,8 @@
 				<ul class="list-info-data no-bullet">
 					<li>
 						<span class="gray-dark-text heavy-text text-xlg"><%- precio_producto > 0 ? window.copCurrency(precio_producto) : ''%></span>
-						<span class="gray-dark-text heavy-text text-xlg"><%- puntos_producto > 0 ? puntos_producto+' <em class="gray-light-text text-ms">Pts</em>' : ''%></span>
+						<% if(precio_producto && puntos_producto) { %><span class="text-xlg gray-dark-text">&bull;</span><% } %>
+						<span class="gray-dark-text heavy-text text-xlg"><%= puntos_producto > 0 ? puntos_producto+' <em class="gray-light-text text-xmd normal-text">pts.</em>' : ''%></span>
 					</li>
 					<li>
 						<ul class="inline-list-grid no-bullet">
@@ -951,7 +954,8 @@
 																			</li>
 																			<li>
 																				<span class="text-xlg dark-text heavy-text"><%- precio_producto > 0 ? window.copCurrency(precio_producto) : ''%></span>
-																				<span class="text-xlg dark-text heavy-text"><%- puntos_producto > 0 ? ' Puntos'+puntos_producto : ''%></span>
+																				<% if(precio_producto && puntos_producto) { %><span class="text-xlg dark-text">&bull;</span><% } %>
+																				<span class="text-xlg dark-text heavy-text"><%= puntos_producto > 0 ? puntos_producto+' <em class="gray-light-text text-dmd normal-text">puntos</em>' : ''%></span>
 																			</li>
 																		</ul>
 																	</div>
