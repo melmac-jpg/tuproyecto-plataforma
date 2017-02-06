@@ -32,8 +32,8 @@ app || (app = {});
             _.bindAll(this, 'beforeRender', 'render', 'afterRender');
 
             // Extend options parameters
-            if( _.isObject(opts.parameters) ){
-                _.extend(this.parameters, opts.parameters);
+            if( opts.parameters !== undefined && _.isObject(opts.parameters) ){
+                this.parameters = _.extend({}, this.parameters, opts.parameters);
             }
 
             //Init Attributes
@@ -119,13 +119,13 @@ app || (app = {});
             var _this = this;
 
             // trigger libraries
-            if( _.has($.fn, 'foundation') ){
-                this.$el.foundation('abide');
+            if( _.has($.fn, 'foundation') ) {
+            	$(document).foundation('abide', 'reflow');
             }
 
             // reload plugins
-            if( typeof(window.initComponent.spinnerTrigger) == 'function' && _.has($.fn, 'spinner') )
-                window.initComponent.spinnerTrigger();
+            if( typeof window.initComponent.initConfigForm == 'function' )
+            	window.initComponent.initConfigForm();
         },
 
         /**
@@ -155,7 +155,7 @@ app || (app = {});
             });
 
             //to render like link for post
-            this.likeLinkView = new window.app.LikeView({
+            this.likeLinkView = new app.LikeView({
                 el: this.$likeLink,
                 collection: this.likeList,
                 attributes: {
@@ -165,7 +165,7 @@ app || (app = {});
             this.likeLinkView.$countLikes = this.$countLikes;
 
             // to render view of the comment list
-            this.viewComments = new window.app.DiscussionCommentListView({
+            this.viewComments = new app.DiscussionCommentListView({
                 el: this.$commentsList,
                 collection: this.collectionComments,
                 parameters: {
@@ -182,7 +182,6 @@ app || (app = {});
                 this.viewComments.trigger('getdata');
                 return;
             }
-
         },
 
         /*
@@ -281,6 +280,7 @@ app || (app = {});
             data.texto_comentario_discucion = window.Misc.stripTags(data.texto_comentario_discucion, 'a');
             data.texto_comentario_discucion = data.texto_comentario_discucion.replace(/(\&nbsp;|<[a-z\?\!\/]([a-z0-9\_\:\.])*(\s[^>]*)?(>|$))/gi, ' $&');
             data.texto_comentario_discucion = window.Misc.urlWrapLink(data.texto_comentario_discucion);
+
             this.collectionComments.trigger('store', data, e.target);
         },
 

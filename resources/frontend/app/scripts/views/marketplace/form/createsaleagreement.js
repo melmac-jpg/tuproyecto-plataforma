@@ -36,6 +36,8 @@ app || (app = {});
             //Init attributes
             this.model = new app.MarketPlaceAgreementModel();
             this.modelSale = new app.PurchaseModel({codigo_compra: this.parameters.sale});
+            this.discussionList = new app.DiscussionSaleAgreementList();
+            this.discussionParticipantsList = new app.DiscussionParticipantsList();
             this.activitiesList = new ( Backbone.Collection.extend({
             	model: Backbone.Model.extend({ idAttribute: 'codigo_actividad_acuerdo' })
             }) );
@@ -102,14 +104,25 @@ app || (app = {});
         	if( this.model.hasChanged('actividad_acuerdo') || this.model.hasChanged('asesor_acuerdo') || this.model.hasChanged('entregable_acuerdo') )
         		this.fillCarts();
 
-        	// reference to views
-        	this.discussionListView = new app.DiscussionListView({
-				el: this.$wrapperDiscussion,
-				collection: this.discussionProgramList,
-				parameters: {
+        	if( this.model.id !== undefined ) {
 
-				}
-			});
+        		// reference to views
+        		if( this.discussionListView instanceof Backbone.View ) {
+        			this.discussionListView.stopListening();
+        			this.discussionListView.undelegateEvents();
+        		}
+
+	        	this.discussionListView = new app.DiscussionListView({
+					el: this.$wrapperDiscussion,
+					collection: this.discussionList,
+					parameters: {
+						formDiscussion: '#form-discussion-sale-greement',
+						dataFilter: {
+							'codigo_acuerdo_compra' : this.model.get('codigo_acuerdo_compra')
+						}
+					}
+				});
+        	}
 
         	return this;
         },

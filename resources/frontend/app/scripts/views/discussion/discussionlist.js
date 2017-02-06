@@ -143,6 +143,7 @@ app || (app = {});
         onStore: function (e) {
             e.preventDefault();
 
+
             var data = window.Misc.formToJson( e.target );
 
             data.texto_discucion = window.Misc.stripTags( data.texto_discucion, 'a' );
