@@ -21,7 +21,7 @@ app || (app = {});
             'click .post-footer-box .show-user-likes': 'onShowUserLikes'
         },
         parameters: {
-            // 
+            //
         },
 
         /**
@@ -38,11 +38,9 @@ app || (app = {});
 
             //Init Attributes
             this.$wrapperPosts = $('#wrapper-posts-discussion');
-            this.collectionComments = new window.app.DiscussionCommentsList();
-            this.discussionParticipantsList = new window.app.DiscussionParticipantsList();
-            this.confirmHide = new app.DiscussionProjectHideView({ model:this.model });
-
-            this.likeList = new window.app.LikeList();
+            this.collectionComments = new app.DiscussionCommentsList();
+            this.discussionParticipantsList = new app.DiscussionParticipantsList();
+            this.likeList = new app.LikeList();
             this.$modalBase = $('#modal-base-tp');
 
             var _this = this;
@@ -81,7 +79,7 @@ app || (app = {});
         render: function () {
 
             this.attributes = this.model.toJSON();
-            
+
             this.$el.html( this.template(this.attributes ) )
 
             // link show more
@@ -116,7 +114,7 @@ app || (app = {});
         /**
         * fires libraries js
         */
-        ready: function () { 
+        ready: function () {
 
             var _this = this;
 
@@ -128,7 +126,6 @@ app || (app = {});
             // reload plugins
             if( typeof(window.initComponent.spinnerTrigger) == 'function' && _.has($.fn, 'spinner') )
                 window.initComponent.spinnerTrigger();
-
         },
 
         /**
@@ -155,7 +152,7 @@ app || (app = {});
                 parameters: {
                     'discussion': this.model.get('codigo_discucion')
                 }
-            }); 
+            });
 
             //to render like link for post
             this.likeLinkView = new window.app.LikeView({
@@ -225,7 +222,17 @@ app || (app = {});
         */
         onHide: function (e) {
             e.preventDefault();
-            this.confirmHide.render();
+
+            var _this = this,
+            	cancelConfirm = new app.ConfirmWindow({
+            		model: this.model,
+	                parameters: {
+	                    template: _.template($("#discussion-confirm-hide-tpl").html() || ""),
+	                    titleConfirm: "Eliminar Entrada"
+	                }
+	            });
+
+            cancelConfirm.render();
         },
 
         /**

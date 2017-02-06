@@ -65,7 +65,6 @@ app || (app = {});
 
 			$( window ).off("scroll");
 			$( window ).on("scroll", this.onLoadMore);
-
 		},
 
 		/**

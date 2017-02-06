@@ -562,6 +562,8 @@ module.exports = function(grunt) {
 							'./app/scripts/views/notification/generalnotify.js',
 							'./app/scripts/views/notification/notificationlist.js',
 							'./app/scripts/views/discussion/discussion.js',
+							'./app/scripts/views/discussion/discussionlist.js',
+							'./app/scripts/views/discussion/discussionitem.js',
 							'./app/scripts/views/discussion/discussioncommentlist.js',
 							'./app/scripts/views/discussion/discussioncommentitem.js',
 							'./app/scripts/views/discussion/discussionparticipantslist.js',

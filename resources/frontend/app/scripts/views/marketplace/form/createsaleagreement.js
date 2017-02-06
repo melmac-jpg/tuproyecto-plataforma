@@ -96,10 +96,20 @@ app || (app = {});
         	this.$wrapperActivities = this.$('#sale-agreement-activities');
         	this.$wrapperAdvisors = this.$('#sale-agreement-advisors');
         	this.$wrapperDeliverables = this.$('#sale-agreement-deliverables');
+        	this.$wrapperDiscussion = this.$('#wrapper-sale-agreement-discussion');
 
         	// fill carts of sale agreement
         	if( this.model.hasChanged('actividad_acuerdo') || this.model.hasChanged('asesor_acuerdo') || this.model.hasChanged('entregable_acuerdo') )
         		this.fillCarts();
+
+        	// reference to views
+        	this.discussionListView = new app.DiscussionListView({
+				el: this.$wrapperDiscussion,
+				collection: this.discussionProgramList,
+				parameters: {
+
+				}
+			});
 
         	return this;
         },
