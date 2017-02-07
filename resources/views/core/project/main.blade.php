@@ -589,7 +589,7 @@
 											@endif
 											@include('public.noresults', ['message' => 'No hay discusiones'])
 											<section id="discussion-posts-wrap" class="">
-												{{-- Render Tasks template --}}
+												{{-- Render discussions template --}}
 											</section>
 										</div>
 									</div>

@@ -238,6 +238,7 @@ module.exports = function(grunt) {
 							'./app/scripts/models/evaluationitementrepreneur.js',
 							'./app/scripts/models/favorite.js',
 							'./app/scripts/models/offer.js',
+							'./app/scripts/models/discussionsaleagreement.js',
 							'./app/scripts/collections/forums.js',
 							'./app/scripts/collections/forumcategories.js',
 							'./app/scripts/collections/forumcomments.js',
@@ -300,6 +301,7 @@ module.exports = function(grunt) {
 							'./app/scripts/collections/discussionparticipants.js',
 							'./app/scripts/collections/projectevaluations.js',
 							'./app/scripts/collections/itemevaluations.js',
+							'./app/scripts/collections/discussionsaleagreement.js',
 							'./app/scripts/views/breadcrumb.js',
 							'./app/scripts/views/menufilter.js',
 							'./app/scripts/views/paginator.js',
@@ -562,6 +564,8 @@ module.exports = function(grunt) {
 							'./app/scripts/views/notification/generalnotify.js',
 							'./app/scripts/views/notification/notificationlist.js',
 							'./app/scripts/views/discussion/discussion.js',
+							'./app/scripts/views/discussion/discussionlist.js',
+							'./app/scripts/views/discussion/discussionitem.js',
 							'./app/scripts/views/discussion/discussioncommentlist.js',
 							'./app/scripts/views/discussion/discussioncommentitem.js',
 							'./app/scripts/views/discussion/discussionparticipantslist.js',
@@ -608,24 +612,24 @@ module.exports = function(grunt) {
 					],
 				},
 				files: {
-					'../../public/css/app.css': './app/scss/app.scss',
+					// '../../public/css/app.css': './app/scss/app.scss',
 					'../../public/css/application.css': './app/scss/application.scss'
 				}
-			},
-			landing: {
-				options: {
-					loadPath: [
-						'./app/libs/foundation/scss',
-						'./app/libs/Materialize/sass',
-						'./app/libs/fontawesome/scss',
-						'./app/libs/slick.js/slick',
-						'./app/libs/'
-					],
-				},
-				files: {
-					'../../public/css/landing.css': './app/scss/landing.scss'
-				}
 			}
+			// landing: {
+			// 	options: {
+			// 		loadPath: [
+			// 			'./app/libs/foundation/scss',
+			// 			'./app/libs/Materialize/sass',
+			// 			'./app/libs/fontawesome/scss',
+			// 			'./app/libs/slick.js/slick',
+			// 			'./app/libs/'
+			// 		],
+			// 	},
+			// 	files: {
+			// 		'../../public/css/landing.css': './app/scss/landing.scss'
+			// 	}
+			// }
 		},
 
 		//Minify css files

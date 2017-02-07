@@ -205,7 +205,8 @@
 			</li>
 			<li>
 				<span class="gray-dark-text heavy-text text-bg"><%- precio_producto > 0 ? window.copCurrency(precio_producto) : ''%></span>
-				<span class="gray-dark-text heavy-text text-bg"><%- puntos_producto > 0 ? 'Pts'+puntos_producto : ''%></span>
+				<% if(precio_producto && puntos_producto) { %><span class="text-dmd gray-dark-text heavy-text">&bull;</span><% } %>
+				<span class="gray-dark-text heavy-text text-bg"><%= puntos_producto > 0 ? puntos_producto+' <span class="gray-light-text bold-text">puntos</span>' : ''%></span>
 			</li>
 			<li>
 				<div class="row">

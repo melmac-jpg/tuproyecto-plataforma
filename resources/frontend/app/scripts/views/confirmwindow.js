@@ -27,17 +27,16 @@ app || (app = {});
         initialize : function(opts) {
 
             // extends attributtes
-            if( opts != undefined && _.isObject(opts.parameters) )
+            if( opts !== undefined && _.isObject(opts.parameters) )
                 this.parameters = _.extend({}, this.parameters, opts.parameters );
 
+            // Init Attributes
             this.configAlert = {
                 'wrapper': '#main-wrap',
                 'closeTime': 6000,
                 'speedOpen': 500,
                 'speedClose': 500
             };
-
-            // Init Attributes
         },
 
         /*
@@ -56,7 +55,6 @@ app || (app = {});
             this.$el.foundation('reveal', 'open');
 
             // delegate events
-            // $(this.el).off();
             this.undelegateEvents();
             this.delegateEvents({
                 'click .confirm-action': 'onConfirm'

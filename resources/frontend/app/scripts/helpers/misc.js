@@ -1120,7 +1120,7 @@
 		,   stripTags: function (str, tags) {
 
 			tags || (tags = 'a-z0-9');
-			if( str === null || str === undefined)
+			if( str === null || str === undefined )
 				return str;
 
 			// var pattern = /(<\?[a-z]*(\s[^>]*)?\?(>|$)|<!\[[a-z]*\[|\]\]>|<!DOCTYPE[^>]*?(>|$)|<\!\-\-[\s\S]*?(\-\->|$)|<[a-z\?\!\/]([a-z0-9\_\:\.])*(\s[^>]*)?(>|$))/gi;

@@ -123,12 +123,9 @@ app || (app = {});
 		* fires libraries js
 		*/
 		ready: function () {
-
 			// trigger libraries
 			if( _.has($.fn, 'foundation') ){
-
 				$(document).foundation('abide', 'reflow');
-
 				// $(document).foundation('tab', 'reflow');
 			}
 
@@ -136,14 +133,11 @@ app || (app = {});
 			if( typeof(window.initComponent.initConfigForm) == 'function' )
 				window.initComponent.initConfigForm();
 
-			if( typeof(window.initComponent.configSlick) == 'function' && _.has($.fn, 'slick') )
-				window.initComponent.configSlick();
+			// if( typeof(window.initComponent.configSlick) == 'function' && _.has($.fn, 'slick') )
+			// 	window.initComponent.configSlick();
 
 			if( typeof(window.initComponent.select2Trigger) == 'function' && _.has($.fn, 'select2') )
 				window.initComponent.select2Trigger();
-
-			if( typeof(window.initComponent.chosenTrigger) == 'function' && _.has($.fn, 'chosen') )
-				window.initComponent.chosenTrigger();
 
 			if( typeof(window.initComponent.spinnerTrigger) == 'function' && _.has($.fn, 'sspinner') )
 				window.initComponent.spinnerTrigger();
@@ -309,7 +303,8 @@ app || (app = {});
 			}
 
 			// call libraries and dependencies
-			this.ready();
+			if( this.surveyQuestions.indexOf(questionModel) >= this.surveyQuestions.length-1 )
+				this.ready();
 
 			// if( (this.surveyQuestions.indexOf(questionModel) + 1) >= this.surveyQuestions.length ) {
 			//     if ( this.$('[area-has-subquestion]').length ) {
@@ -339,11 +334,12 @@ app || (app = {});
 			// add Current Groups
 			this.addCurrentGroups();
 
+			// Buttons actions
 			if( this.surveyQuestions.length ) {
 				if( this.$btnsActions != undefined ) this.$btnsActions.removeClass('hidesoft');
 			}
 
-			$(window).scrollTop(0);
+			// $(window).scrollTop(0);
 			this.$contentQuestions.html('');
 
 			this.surveyQuestions.forEach( this.addOne, this );

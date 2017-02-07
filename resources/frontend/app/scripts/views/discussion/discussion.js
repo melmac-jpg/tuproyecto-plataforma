@@ -21,7 +21,7 @@ app || (app = {});
             'click .post-footer-box .show-user-likes': 'onShowUserLikes'
         },
         parameters: {
-            // 
+            //
         },
 
         /**
@@ -32,17 +32,15 @@ app || (app = {});
             _.bindAll(this, 'beforeRender', 'render', 'afterRender');
 
             // Extend options parameters
-            if( _.isObject(opts.parameters) ){
-                _.extend(this.parameters, opts.parameters);
+            if( opts.parameters !== undefined && _.isObject(opts.parameters) ){
+                this.parameters = _.extend({}, this.parameters, opts.parameters);
             }
 
             //Init Attributes
             this.$wrapperPosts = $('#wrapper-posts-discussion');
-            this.collectionComments = new window.app.DiscussionCommentsList();
-            this.discussionParticipantsList = new window.app.DiscussionParticipantsList();
-            this.confirmHide = new app.DiscussionProjectHideView({ model:this.model });
-
-            this.likeList = new window.app.LikeList();
+            this.collectionComments = new app.DiscussionCommentsList();
+            this.discussionParticipantsList = new app.DiscussionParticipantsList();
+            this.likeList = new app.LikeList();
             this.$modalBase = $('#modal-base-tp');
 
             var _this = this;
@@ -81,7 +79,7 @@ app || (app = {});
         render: function () {
 
             this.attributes = this.model.toJSON();
-            
+
             this.$el.html( this.template(this.attributes ) )
 
             // link show more
@@ -116,19 +114,18 @@ app || (app = {});
         /**
         * fires libraries js
         */
-        ready: function () { 
+        ready: function () {
 
             var _this = this;
 
             // trigger libraries
-            if( _.has($.fn, 'foundation') ){
-                this.$el.foundation('abide');
+            if( _.has($.fn, 'foundation') ) {
+            	$(document).foundation('abide', 'reflow');
             }
 
             // reload plugins
-            if( typeof(window.initComponent.spinnerTrigger) == 'function' && _.has($.fn, 'spinner') )
-                window.initComponent.spinnerTrigger();
-
+            if( typeof window.initComponent.initConfigForm == 'function' )
+            	window.initComponent.initConfigForm();
         },
 
         /**
@@ -155,10 +152,10 @@ app || (app = {});
                 parameters: {
                     'discussion': this.model.get('codigo_discucion')
                 }
-            }); 
+            });
 
             //to render like link for post
-            this.likeLinkView = new window.app.LikeView({
+            this.likeLinkView = new app.LikeView({
                 el: this.$likeLink,
                 collection: this.likeList,
                 attributes: {
@@ -168,7 +165,7 @@ app || (app = {});
             this.likeLinkView.$countLikes = this.$countLikes;
 
             // to render view of the comment list
-            this.viewComments = new window.app.DiscussionCommentListView({
+            this.viewComments = new app.DiscussionCommentListView({
                 el: this.$commentsList,
                 collection: this.collectionComments,
                 parameters: {
@@ -185,7 +182,6 @@ app || (app = {});
                 this.viewComments.trigger('getdata');
                 return;
             }
-
         },
 
         /*
@@ -225,7 +221,17 @@ app || (app = {});
         */
         onHide: function (e) {
             e.preventDefault();
-            this.confirmHide.render();
+
+            var _this = this,
+            	cancelConfirm = new app.ConfirmWindow({
+            		model: this.model,
+	                parameters: {
+	                    template: _.template($("#discussion-confirm-hide-tpl").html() || ""),
+	                    titleConfirm: "Eliminar Entrada"
+	                }
+	            });
+
+            cancelConfirm.render();
         },
 
         /**
@@ -274,6 +280,7 @@ app || (app = {});
             data.texto_comentario_discucion = window.Misc.stripTags(data.texto_comentario_discucion, 'a');
             data.texto_comentario_discucion = data.texto_comentario_discucion.replace(/(\&nbsp;|<[a-z\?\!\/]([a-z0-9\_\:\.])*(\s[^>]*)?(>|$))/gi, ' $&');
             data.texto_comentario_discucion = window.Misc.urlWrapLink(data.texto_comentario_discucion);
+
             this.collectionComments.trigger('store', data, e.target);
         },
 
