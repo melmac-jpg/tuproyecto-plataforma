@@ -26,7 +26,7 @@ class AsignacionJurado extends Model
    	{
    		$projects = [];
 		$query = AsignacionJurado::query();
-		$query->select('usuario.codigo_usuario as id_aplication','asignacion_jurado.codigo_asignacion_jurado', 'asignacion_jurado.lugar_evaluacion_jurado', 'asignacion_jurado.fecha_evaluacion_jurado', 'asignacion_jurado.codigo_usuario as owner','asignacion_jurado.codigo_convocatoria', 'convocatoria.url_convocatoria', 'asignacion_jurado.codigo_usuario', 'fecha_asignacion_jurado', 'imagen_usuario', 'nombre_usuario', 'nickname_usuario', 'convocatoria.nombre_convocatoria', DB::raw('(CASE  WHEN codigo_resultado_evaluacion IS NULL THEN false ELSE true END) as evaluation'), 'registro_fase_usuario.codigo_fase', 'fase.codigo_evaluacion_emprendimiento', 'registro_fase_usuario.fecha_registro_fase_usuario', 'registro_fase_usuario.hora_registro_fase_usuario', 'asignacion_jurado.codigo_registro_fase_usuario', 'fase.url_fase', 'fase.nombre_fase',
+		$query->select('registro_convocatoria.numero_registro_convocatoria as id_aplication','asignacion_jurado.codigo_asignacion_jurado', 'asignacion_jurado.lugar_evaluacion_jurado', 'asignacion_jurado.fecha_evaluacion_jurado', 'asignacion_jurado.codigo_usuario as owner','asignacion_jurado.codigo_convocatoria', 'convocatoria.url_convocatoria', 'asignacion_jurado.codigo_usuario', 'fecha_asignacion_jurado', 'imagen_usuario', 'nombre_usuario', 'nickname_usuario', 'convocatoria.nombre_convocatoria', DB::raw('(CASE  WHEN codigo_resultado_evaluacion IS NULL THEN false ELSE true END) as evaluation'), 'registro_fase_usuario.codigo_fase', 'fase.codigo_evaluacion_emprendimiento', 'registro_fase_usuario.fecha_registro_fase_usuario', 'registro_fase_usuario.hora_registro_fase_usuario', 'asignacion_jurado.codigo_registro_fase_usuario', 'fase.url_fase', 'fase.nombre_fase',
 			DB::raw('current_date - fecha_registro_fase_usuario as postulation_days'));
 
 		// User project
@@ -53,6 +53,8 @@ class AsignacionJurado extends Model
 				->where('resultado_evaluacion_emprendimiento.codigo_usuario', '=', Auth::user()->codigo_usuario);
         });
 
+        $query->join('core.registro_convocatoria', 'registro_fase_usuario.codigo_registro_convocatoria', '=', 'registro_convocatoria.codigo_registro_convocatoria');
+
         // Filters
         if(Input::has('state')) {
 			$query->where('asignacion_jurado.codigo_estado', Input::get('state'));
@@ -74,7 +76,7 @@ class AsignacionJurado extends Model
         }
 
        	if(Input::has('code')){
-			$query->where('usuario.codigo_usuario', Input::get('code'));
+			$query->where('registro_convocatoria.numero_registro_convocatoria', Input::get('code'));
 		}
 		$query->where('asignacion_jurado.codigo_usuario', Auth::user()->codigo_usuario);
 

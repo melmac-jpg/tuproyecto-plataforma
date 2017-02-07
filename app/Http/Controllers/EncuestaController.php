@@ -83,8 +83,6 @@ class EncuestaController extends Controller
 
 		if ($request->ajax()) {
 
-			$visibilidad = false;
-
 			// Decrypt src-params
 			if($request->has('codigo_usuario')) {
 				list($codigo_usuario) = TuProyecto::decryptSrcParams($request->codigo_usuario);
@@ -92,13 +90,6 @@ class EncuestaController extends Controller
 					abort(403);
 				}
 				$user = Usuario::findOrfail($codigo_usuario);
-
-			}else{
-				// Response fundacionterpel
-				if(in_array($survey->codigo_encuesta, [Terpel::$siente, Terpel::$imagina, Terpel::$haz, Terpel::$comparte])) {
-					// Terpel siente, imagina, haz, comparte
-					$user = Terpel::entity();
-				}
 			}
 
 			$answers = [];
@@ -112,12 +103,7 @@ class EncuestaController extends Controller
 				$answers = $query->get();
 			}
 
-
-			if( !Auth::check() ) {
-				$visibilidad = true;
-			}
-
-			return response()->json(Encuesta::buildSurvey($survey, $answers, $visibilidad));
+			return response()->json(Encuesta::buildSurvey($survey, $answers));
 		}
 
 		return view('core.survey.main');
@@ -245,17 +231,22 @@ class EncuestaController extends Controller
 
 							// Case single questions
 							case PreguntaEncuesta::getType('single'):
-								if($request->has(sprintf("pregunta_%s_opcion", $question->codigo_pregunta_encuesta))){
+								if($request->has(sprintf("pregunta_%s_opcion", $question->codigo_pregunta_encuesta)))
+								{
+									$choice = OpcionPreguntaEncuesta::find($request->input(sprintf("pregunta_%s_opcion", $question->codigo_pregunta_encuesta)));
+									if(!$choice instanceof OpcionPreguntaEncuesta) {
+										throw new \Exception(sprintf('%s:%s', 'EncuestaController update', "Error recuperando opción para $question->codigo_pregunta_encuesta single"));
+									}
 
 									$answer = RespuestaEncuesta::where('respuesta_encuesta.codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta)->where('respuesta_encuesta.codigo_usuario', $user->codigo_usuario)->first();
-
 									if(!$answer instanceof RespuestaEncuesta) {
 										$answer = new RespuestaEncuesta;
 										$answer->codigo_pregunta_encuesta = $question->codigo_pregunta_encuesta;
 										$answer->codigo_usuario = $user->codigo_usuario;
 									}
 									$answer->codigo_estado = Estado::getState('active');
-									$answer->codigo_opcion_encuesta = $request->input(sprintf("pregunta_%s_opcion", $question->codigo_pregunta_encuesta));
+									$answer->codigo_opcion_encuesta = $choice->codigo_opcion_encuesta;
+									$answer->puntaje_respuesta_encuesta = $choice->puntaje_opcion_encuesta;
 									$answer->fecha_respuesta_encuesta = date('Y-m-d');
 									$answer->hora_respuesta_encuesta = date('H:i:s');
 									$answer->save();
@@ -284,6 +275,7 @@ class EncuestaController extends Controller
 										$answer->codigo_usuario = $user->codigo_usuario;
 										$answer->codigo_estado = Estado::getState('active');
 										$answer->codigo_opcion_encuesta = $request->input(sprintf("pregunta_%s_opcion_%s", $question->codigo_pregunta_encuesta, $choice->codigo_opcion_encuesta));
+										$answer->puntaje_respuesta_encuesta = $choice->puntaje_opcion_encuesta;
 										$answer->fecha_respuesta_encuesta = date('Y-m-d');
 										$answer->hora_respuesta_encuesta = date('H:i:s');
 										$answer->save();

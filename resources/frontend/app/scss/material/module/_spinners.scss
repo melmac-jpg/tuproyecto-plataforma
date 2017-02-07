@@ -38,19 +38,22 @@ $color-load: $sky-blue !default;
 			border-color: $color-load;
 			border-left: rem-calc(2) solid $bg-color-spinner;
 			@include animation( load8 .8s infinite linear );
+			@include backface-visibility(visible);
+			@include transform-style(preserve-3d);
 
 			&, &:after {
 				width: 1.5em;
 				height: 1.5em;
 				@include border-radius(50%);
 			}
-		}
-		@include keyframes( load8 ) {
-			0% {
-				@include transform( rotate(0deg) );
-			}
-			100% {
-				@include transform( rotate(360deg) );
+
+			@include keyframes( load8 ) {
+				0% {
+					@include transform( rotate(0deg) );
+				}
+				100% {
+					@include transform( rotate(360deg) );
+				}
 			}
 		}
 	}

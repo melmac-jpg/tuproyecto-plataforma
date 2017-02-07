@@ -7,6 +7,12 @@ use Illuminate\Http\Request;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
+use TuProyecto;
+
+use DB, Log, Auth;
+
+use App\Discusion, App\DiscusionAcuerdoCompra, App\Estado, App\DiscusionInstitucion, App\RegistroSesion, App\Comentario, App\ComentarioDiscusion, App\AcuerdoCompra;
+
 class DiscusionAcuerdoController extends Controller
 {
     /**
@@ -45,7 +51,62 @@ class DiscusionAcuerdoController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        if ($request->ajax()) {
+            $data = $request->all();
+            $discussion = new Discusion;
+            if ($discussion->isValid($data)) {
+                // Decrypt src-params
+                list($codigo_acuerdo) = TuProyecto::decryptSrcParams($request->input('codigo_acuerdo_compra'));
+                if(!$codigo_acuerdo || !is_numeric($codigo_acuerdo)) {
+                	abort(403);
+                }
+
+                $acuerdo = AcuerdoCompra::find($codigo_acuerdo);
+                if(!$acuerdo instanceof AcuerdoCompra) {
+                	abort(403);
+                }
+
+                DB::beginTransaction();
+                try {
+                    // Discussion
+                    $discussion->fill($data);
+                    $discussion->codigo_estado = Estado::getState('active');
+                    $discussion->codigo_usuario = Auth::user()->codigo_usuario;
+                    $discussion->save();
+
+                    // Discussion Advice
+                    $acuerdoDiscussion = new DiscusionAcuerdoCompra;
+                    $acuerdoDiscussion->codigo_discucion = $discussion->codigo_discucion;
+                    // $acuerdoDiscussion->codigo_acuerdo = $codigo_asesoria;
+                    // $acuerdoDiscussion->codigo_estado = Estado::getState('active');
+                    // $acuerdoDiscussion->fecha_discusion = date('Y-m-d H:m:s');
+                    $acuerdoDiscussion->save();
+
+                    $discussionInstitution = new DiscusionInstitucion;
+                    $discussionInstitution->codigo_discucion = $discussion->codigo_discucion;
+                    $discussionInstitution->codigo_institucion = RegistroSesion::getInstitution();
+                    $discussionInstitution->codigo_estado = Estado::getState('active');
+                    $discussionInstitution->save();
+
+                    // Prepare response
+                    // $response = DiscusionAsesoria::buildDiscussion(DiscusionAsesoria::getDataDiscussion($discussion->codigo_discucion));
+                    // $response->success = true;
+
+                    DB::rollback();
+                    return response()->json(['success' => false, 'errors' => 'pcamargo OK']);
+
+                    // Commit Transaction
+                    DB::commit();
+                    return response()->json($response);
+                }catch(\Exception $e){
+                    DB::rollback();
+                    Log::error($e->getMessage());
+                    return response()->json(['success' => false, 'errors' => trans('app.exception')]);
+                }
+            }
+            return response()->json(['success' => false, 'errors' => $discussion->errors]);
+        }
+        abort(404);
     }
 
     /**
