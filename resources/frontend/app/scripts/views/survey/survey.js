@@ -271,6 +271,7 @@ app || (app = {});
 					this.$contentQuestions.append( view.render().el );
 				}
 			}
+			view.ready();
 
 			// trigger change of checkes and radios
 			var subOptions = questionModel.get('subpregunta_pregunta') ? questionModel.get('opciones') : {};
@@ -306,7 +307,6 @@ app || (app = {});
 			}
 
 			// call libraries and dependencies
-			view.ready();
 			this.ready();
 
 			// if( (this.surveyQuestions.indexOf(questionModel) + 1) >= this.surveyQuestions.length ) {
@@ -636,8 +636,8 @@ app || (app = {});
 					return;
 
 				// to merge answer results
-				// if( _.isArray(resp.respuestas) )
-				// 	_this.surveyQuestions.fullCollection.set(resp.respuestas, {merge:true, add:false, remove:false});
+				if( _.isArray(resp.respuestas) )
+					_this.surveyQuestions.fullCollection.set(resp.respuestas, {merge:true, add:false, remove:false});
 
 				// redirect to
 				if( !_this.surveyQuestions.hasNextPage() ) {
