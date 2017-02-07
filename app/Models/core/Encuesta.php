@@ -135,7 +135,7 @@ class Encuesta extends Model {
 			->first();
    	}
 
-   	public static function buildSurvey(Encuesta $survey, $arAnswers = null, $visibilidad = false)
+   	public static function buildSurvey(Encuesta $survey, $arAnswers = null)
    	{
    		$object = new \stdClass();
 		$object->codigo_encuesta = TuProyecto::encryptSrcParams([$survey->codigo_encuesta]);
@@ -162,10 +162,6 @@ class Encuesta extends Model {
 				$query->leftJoin('core.subpregunta_encuesta as pregunta', 'pregunta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta.codigo_pregunta_encuesta');
 				$query->leftJoin('core.moneda', 'pregunta_encuesta.codigo_moneda', '=', 'moneda.codigo_moneda');
 				$query->where('pregunta_encuesta.codigo_estado', Estado::getState('active'))->orderBy('pregunta_encuesta.numero_pregunta_encuesta', 'asc')->orderBy('pregunta_encuesta.codigo_pregunta_encuesta', 'asc');
-				if($visibilidad) {
-					$query->where('pregunta_encuesta.visibilidad_pregunta_encuesta', true);
-				}
-
 				$arQuestions = $query->get();
 
 				if($arQuestions->count() > 0) {
@@ -297,14 +293,18 @@ class Encuesta extends Model {
 			}
 		}
 
+		// Calculate score survey
+		$total_score = $this->calculateScore($user);
+
 		// Set complete user survey
 		$userSurvey = UsuarioEncuesta::where('codigo_encuesta', '=', $this->codigo_encuesta)->where('codigo_usuario', '=', $user->codigo_usuario)->first();
 		if($userSurvey instanceof UsuarioEncuesta) {
-			UsuarioEncuesta::where('codigo_encuesta', $this->codigo_encuesta)->where('codigo_usuario', $user->codigo_usuario)->update(['codigo_estado' => Estado::getState('complete')]);
+			UsuarioEncuesta::where('codigo_encuesta', $this->codigo_encuesta)->where('codigo_usuario', $user->codigo_usuario)->update(['codigo_estado' => Estado::getState('complete'), 'puntaje_total_encuesta' => $total_score]);
 		}else{
 			$userSurvey = new UsuarioEncuesta;
 			$userSurvey->codigo_encuesta = $this->codigo_encuesta;
 			$userSurvey->codigo_usuario = $user->codigo_usuario;
+			$userSurvey->puntaje_total_encuesta = $total_score;
 			$userSurvey->codigo_estado = Estado::getState('complete');
 			$userSurvey->fecha_usuario_encuesta = date('Y-m-d');
 			$userSurvey->hora_usuario_encuesta = date('H:i:s');
@@ -312,7 +312,8 @@ class Encuesta extends Model {
 		}
 
 		// If survey is required for apply program
-		if($request->has('codigo_convocatoria')) {
+		if($request->has('codigo_convocatoria'))
+		{
 			// Decrypt src-params
 			list($codigo_convocatoria) = TuProyecto::decryptSrcParams($request->codigo_convocatoria);
 			if(!$codigo_convocatoria || !is_numeric($codigo_convocatoria)) {
@@ -339,28 +340,6 @@ class Encuesta extends Model {
 		if(in_array($this->codigo_encuesta, [Terpel::$register])) {
 			// Register terpel
 			Auth::loginUsingId($user->codigo_usuario);
-
-		}elseif(in_array($this->codigo_encuesta, [Terpel::$siente, Terpel::$imagina, Terpel::$haz, Terpel::$comparte])) {
-			// Terpel siente, imagina, haz, comparte
-			// Check middleware requirements
-			if($step instanceof PasoIngresoInstitucion)
-			{
-				$response = PasoUsuario::query()
-					->where('codigo_institucion', $step->codigo_institucion)
-					->where('codigo_paso_ingreso', $step->codigo_paso_ingreso)
-					->where('codigo_usuario', Auth::user()->codigo_usuario)->first();
-				if(!$response instanceof PasoUsuario) {
-
-					$response = new PasoUsuario();
-					$response->codigo_institucion = $step->codigo_institucion;
-					$response->codigo_paso_ingreso = $step->codigo_paso_ingreso;
-					$response->codigo_usuario = Auth::user()->codigo_usuario;
-					$response->fecha_paso_usuario = date('Y-m-d H:i:s');
-					$response->hora_paso_usuario = date('H:i:s');
-					$response->save();
-				}
-			}
-
 		}
    	}
 
@@ -370,7 +349,6 @@ class Encuesta extends Model {
    	public function standby(Usuario $user, Request $request)
 	{
 		$response = new \stdClass();
-
 		UsuarioEncuesta::where('codigo_usuario', $user->codigo_usuario)->where('codigo_encuesta', $this->codigo_encuesta)->update(['codigo_estado' => Estado::getState('pending')]);
 
 		return $response;
@@ -419,53 +397,7 @@ class Encuesta extends Model {
 
 		}else{
 			// Others surveys
-			if(in_array($this->codigo_encuesta, [Terpel::$project])) {
-				// Terpel crear proyecto
-				$result = Terpel::project($this, $request);
-				if(!$result instanceof Usuario){
-					$response->data = $result;
-					return $response;
-				}
-
-				$response->redirect_to = URL::route('proyecto.proyecto', [$result->nickname_usuario]);
-
-			}elseif(in_array($this->codigo_encuesta, [Terpel::$siente, Terpel::$imagina, Terpel::$haz, Terpel::$comparte])) {
-
-				// Terpel siente, imagina, haz, comparte
-				$result = Terpel::entity();
-				if(!$result instanceof Usuario) {
-					return $response;
-				}
-
-				// Valid survey haz
-				if($this->codigo_encuesta == Terpel::$haz) {
-					$valid = Terpel::haz($this, $request);
-					if(!$valid->success) {
-						$response->data = $valid->data;
-						return $response;
-					}
-				}
-
-				// If firts instert show message, else redirect
-				if($this->codigo_encuesta == Terpel::$comparte) {
-					$userSurvey = UsuarioEncuesta::where('codigo_encuesta', '=', $this->codigo_encuesta)->where('codigo_usuario', '=', $result->codigo_usuario)->first();
-					if($userSurvey instanceof UsuarioEncuesta) {
-						$response->message = '';
-					}
-				}
-
-				$response->data = $result;
-				$response->redirect_to = URL::route('proyecto.proyecto', [$result->nickname_usuario]);
-
-			}elseif(in_array($this->codigo_encuesta, [RedBavaria::$mujer, RedBavaria::$transicion, RedBavaria::$abierta, RedBavaria::$reto, RedBavaria::$climatica])) {
-				// RedBavaria apply
-				$valid = RedBavaria::apply($this, $request);
-				if(!$valid->success) {
-					$response->data = $valid->data;
-					return $response;
-				}
-
-			}elseif(in_array($this->codigo_encuesta, [Innpulsa::$challenge])) {
+			if(in_array($this->codigo_encuesta, [Innpulsa::$challenge])) {
 				// Aldea valid apply first challenge
 				$valid = Innpulsa::validFirstChallenge($this, $request);
 				if(!$valid->success) {
@@ -478,6 +410,18 @@ class Encuesta extends Model {
 		$response->success = true;
 		return $response;
    	}
+
+   	/**
+	 * Custom custom store.
+	 */
+   	public function calculateScore(Usuario $user)
+	{
+		$score = 0;
+		if(in_array($this->codigo_encuesta, [Innpulsa::$challenge])) {
+			$score = Innpulsa::scoreChallenge_1($user);
+		}
+		return $score;
+	}
 
    	/**
 	 * Defining Relations
