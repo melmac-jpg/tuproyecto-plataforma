@@ -50,6 +50,7 @@
 						<i class="mdi mdi-email prefix"></i>
 						{!! Form::text('correo_electronico', Input::old('correo_electronico'), [
 							'id' => 'correo_electronico',
+							'class' => 'validate',
 							'required' => 'required',
 							'pattern' => 'email'
 						])
@@ -61,6 +62,7 @@
 					<div class="small-12 columns input-field">
 						<i class="mdi mdi-lock prefix"></i>
 						{!! Form::password('password', [
+							'class' => 'validate',
 							'required' => 'required'
 						])
 						!!}

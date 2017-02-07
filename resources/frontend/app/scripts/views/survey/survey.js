@@ -128,7 +128,6 @@ app || (app = {});
 			if( _.has($.fn, 'foundation') ){
 
 				$(document).foundation('abide', 'reflow');
-
 				// $(document).foundation('tab', 'reflow');
 			}
 
@@ -273,8 +272,6 @@ app || (app = {});
 				}
 			}
 
-			view.ready();
-
 			// trigger change of checkes and radios
 			var subOptions = questionModel.get('subpregunta_pregunta') ? questionModel.get('opciones') : {};
 
@@ -309,6 +306,7 @@ app || (app = {});
 			}
 
 			// call libraries and dependencies
+			view.ready();
 			this.ready();
 
 			// if( (this.surveyQuestions.indexOf(questionModel) + 1) >= this.surveyQuestions.length ) {
@@ -441,6 +439,8 @@ app || (app = {});
 		* @param Mixin value
 		*/
 		renderQuestions: function (model, value) {
+
+			console.log( 'renderQuestions::', model, value );
 
 			if( this.$btnsActions != undefined ) this.$btnsActions.addClass('hidesoft');
 
@@ -636,8 +636,8 @@ app || (app = {});
 					return;
 
 				// to merge answer results
-				if( _.isArray(resp.respuestas) )
-					_this.surveyQuestions.fullCollection.set(resp.respuestas, {merge:true, add:false, remove:false});
+				// if( _.isArray(resp.respuestas) )
+				// 	_this.surveyQuestions.fullCollection.set(resp.respuestas, {merge:true, add:false, remove:false});
 
 				// redirect to
 				if( !_this.surveyQuestions.hasNextPage() ) {
