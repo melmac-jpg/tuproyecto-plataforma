@@ -56,8 +56,13 @@ class DiscusionAcuerdoController extends Controller
             $discussion = new Discusion;
             if ($discussion->isValid($data)) {
                 // Decrypt src-params
-                list($codigo_asesoria) = TuProyecto::decryptSrcParams($request->input('codigo_asesoria'));
-                if(!$codigo_asesoria || !is_numeric($codigo_asesoria)) {
+                list($codigo_acuerdo) = TuProyecto::decryptSrcParams($request->input('codigo_acuerdo_compra'));
+                if(!$codigo_acuerdo || !is_numeric($codigo_acuerdo)) {
+                	abort(403);
+                }
+
+                $acuerdo = AcuerdoCompra::find($codigo_acuerdo);
+                if(!$acuerdo instanceof AcuerdoCompra) {
                 	abort(403);
                 }
 
@@ -70,18 +75,18 @@ class DiscusionAcuerdoController extends Controller
                     $discussion->save();
 
                     // Discussion Advice
-                    // $projectDiscussion = new DiscusionAsesoria();
-                    // $projectDiscussion->codigo_discucion = $discussion->codigo_discucion;
-                    // $projectDiscussion->codigo_asesoria = $codigo_asesoria;
-                    // $projectDiscussion->codigo_estado = Estado::getState('active');
-                    // $projectDiscussion->fecha_discusion = date('Y-m-d H:m:s');
-                    // $projectDiscussion->save();
+                    $acuerdoDiscussion = new DiscusionAcuerdoCompra;
+                    $acuerdoDiscussion->codigo_discucion = $discussion->codigo_discucion;
+                    // $acuerdoDiscussion->codigo_acuerdo = $codigo_asesoria;
+                    // $acuerdoDiscussion->codigo_estado = Estado::getState('active');
+                    // $acuerdoDiscussion->fecha_discusion = date('Y-m-d H:m:s');
+                    $acuerdoDiscussion->save();
 
-                    // $discussionInstitution = new DiscusionInstitucion();
-                    // $discussionInstitution->codigo_discucion = $discussion->codigo_discucion;
-                    // $discussionInstitution->codigo_institucion = RegistroSesion::getInstitution();
-                    // $discussionInstitution->codigo_estado = Estado::getState('active');
-                    // $discussionInstitution->save();
+                    $discussionInstitution = new DiscusionInstitucion;
+                    $discussionInstitution->codigo_discucion = $discussion->codigo_discucion;
+                    $discussionInstitution->codigo_institucion = RegistroSesion::getInstitution();
+                    $discussionInstitution->codigo_estado = Estado::getState('active');
+                    $discussionInstitution->save();
 
                     // Prepare response
                     // $response = DiscusionAsesoria::buildDiscussion(DiscusionAsesoria::getDataDiscussion($discussion->codigo_discucion));
