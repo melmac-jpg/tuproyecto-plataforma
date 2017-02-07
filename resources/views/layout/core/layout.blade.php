@@ -33,7 +33,7 @@
 	<![endif]-->
 
 	{{-- preloader full screen --}}
-	{{-- <div id="preloader-wrapper">
+	<div id="preloader-wrapper">
 		<div id="preloader">
 			<div class="spinner-preloader">
 				<div class="double-bounce1"></div>
@@ -45,7 +45,7 @@
 			<div class="preloader-section loader-section-0"></div>
 			<div class="preloader-section loader-section-1"></div>
 		</div>
-    </div> --}}
+    </div>
 
 	{{-- Header Site --}}
 	<header id="header-wrap" class="fixed">
