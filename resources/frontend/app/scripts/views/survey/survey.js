@@ -198,10 +198,6 @@ app || (app = {});
 
 			// remove spinner on submit button
 			if( this.$formSurvey != undefined ) {
-				window.Misc.removeSpinner({
-					'wrap': this.$formSurvey.find(':submit'),
-					'direct': true
-				});
 
 				this.$formSurvey.find(':submit').removeClass('disabled');
 			}
@@ -266,7 +262,6 @@ app || (app = {});
 					this.$contentQuestions.append( view.render().el );
 				}
 			}
-
 			view.ready();
 
 			// trigger change of checkes and radios
@@ -592,10 +587,6 @@ app || (app = {});
 
 				// remove spinner on submit button
 				if( this.$formSurvey != undefined ) {
-					window.Misc.removeSpinner({
-						'wrap': this.$formSurvey.find(':submit'),
-						'direct': true
-					});
 					this.$formSurvey.find(':submit').removeClass('disabled');
 				}
 			}else {
@@ -608,7 +599,6 @@ app || (app = {});
 		* store survey questions
 		*/
 		onStore: function (e) {
-
 			e.preventDefault();
 
 			var _this = this;
@@ -651,7 +641,6 @@ app || (app = {});
 			}});
 
 			this.$formSurvey.find(':submit').addClass('disabled');
-			window.Misc.setSpinner( this.$formSurvey.find(':submit') );
 		},
 
 		/**

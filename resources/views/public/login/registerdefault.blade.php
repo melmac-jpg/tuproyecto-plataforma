@@ -6,15 +6,15 @@
 	</div>
 	<div class="row">
 		<div class="small-4 columns input-field">
-			{!! Form::text('nombre_usuario', null, ['required' => 'required']) !!}
+			{!! Form::text('nombre_usuario', null, ['required' => 'required', 'class' => 'validate']) !!}
 			<label for="nombre_usuario">Nombre</label>
 		</div>
 		<div class="small-4 columns input-field">
-			{!! Form::text('primer_apellido_persona', null, ['required' => 'required']) !!}
+			{!! Form::text('primer_apellido_persona', null, ['required' => 'required', 'class' => 'validate']) !!}
 			<label for="primer_apellido_persona">Primer apellido</label>
 		</div>
 		<div class="small-4 columns input-field">
-			{!! Form::text('segundo_apellido_persona', null) !!}
+			{!! Form::text('segundo_apellido_persona', null, ['class' => 'validate']) !!}
 			<label for="segundo_apellido_persona">Segundo apellido</label>
 		</div>
 	</div>
@@ -75,6 +75,7 @@
 		<div class="small-4 columns input-field">
 			{!! Form::text('correo_electronico', null, [
 				'id' => 'fld-email-register',
+				'class' => 'validate',
 				'required' => 'required',
 				'pattern' => 'email'
 			]) !!}
@@ -83,6 +84,7 @@
 		<div class="small-4 columns input-field">
 			{!! Form::password('password', [
 				'id' => 'password',
+				'class' => 'validate',
 				'required' => 'required',
 				'pattern' => 'alpha_num_dash'
 			]) !!}

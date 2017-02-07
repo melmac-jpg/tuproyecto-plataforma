@@ -773,6 +773,7 @@
 					$(elm).css({
 							'display': 'block',
 							'position': 'absolute',
+							'opacity': '0.99',
 							'top': '0px',
 							'left': '0px',
 							'width': parentWidth,
