@@ -125,15 +125,15 @@ class EvaluacionEmprendimientoController extends Controller
             	->where('url_fase', $request->input('url_fase') )
             	->first();
 
-            if( $request->input('codigo_asignacion_jurado') ==  $assignment->codigo_asignacion_jurado ){
+            if( $request->input('codigo_asignacion_jurado') ==  $assignment->codigo_asignacion_jurado ) {
 
 	            $evalresultentrepreneurship = ResultadoEvaluacionEmprendimiento::where('codigo_asignacion_jurado', $request->input('codigo_asignacion_jurado'))->first();
-
 	            if(!$evalresultentrepreneurship instanceof ResultadoEvaluacionEmprendimiento) {
 	            	$evalresultentrepreneurship = new ResultadoEvaluacionEmprendimiento;
 	        	}
-	            if ($evalresultentrepreneurship->isValid($data)) {
 
+	            if ($evalresultentrepreneurship->isValid($data))
+	            {
 	                $items = ItemEvaluacionEmprendimiento::where('codigo_estado' , Estado::getState('active'))->orderBy('codigo_item_evaluacion','desc')->get();
 
 	                $answers = [];
