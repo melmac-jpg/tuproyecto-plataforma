@@ -30,9 +30,8 @@ app || (app = {});
 			   this.parameters = _.extend({}, this.parameters, opts.parameters);
 			}
 
-			//Init Attributes
+			//Init attributes and elements
 			this.$postsWrap = this.$('#participants-discussion-wrap');
-
 			this.$noResults = this.$('.no-results-filter');
 			this.$spinnerPosts = $('<div>').attr('id','spinner-load-posts');
 			this.pageOld = this.collection.state.currentPage;

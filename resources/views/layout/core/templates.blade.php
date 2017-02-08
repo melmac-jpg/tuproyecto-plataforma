@@ -1015,6 +1015,7 @@
 					<ul id="drop-opts-purchase-<%- id %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
 						<li><a href="#" class="confirm-purchase">Compra realizada</a></li>
 						<li><a href="#" class="cancel-purchase">Cancelar compra</a></li>
+						<li><a href="<%- Route.route('marketplace.compras.acuerdo.show') %>" class="accept-agreement-sale">Aceptar acuerdo de venta</a></li>
 					</ul>
 				</li>
 			<% }else if(!evaluation_purchase) { %>

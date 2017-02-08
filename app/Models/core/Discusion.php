@@ -2,6 +2,7 @@
 
 namespace App;
 
+use Illuminate\Http\Request;
 use Illuminate\Database\Eloquent\Model;
 
 use Validator, TuProyecto, DB, Input, Auth, URL;
@@ -188,7 +189,7 @@ class Discusion extends Model
 	/**
 	* Get comments Discussion.
 	*/
-  	public static function getParticipants($discussion)
+  	public static function getParticipants(Request $request)
    	{
    		$comments = [];
 		$query = ComentarioDiscusion::query();
@@ -201,10 +202,12 @@ class Discusion extends Model
         }
         $query->select($select);
 
+		$query->join('core.discucion', 'discucion.codigo_discucion', '=', 'comentario_discucion.codigo_discucion');
+		$query->leftJoin('core.discucion_acuerdo_compra', 'discucion.codigo_discucion', '=', 'discucion_acuerdo_compra.codigo_discucion');
+
 		$query->join('core.comentario', 'comentario_discucion.codigo_comentario', '=', 'comentario.codigo_comentario');
 		$query->join('seguridad.usuario', 'comentario.codigo_usuario', '=', 'usuario.codigo_usuario');
 		$query->leftJoin('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario');
-
 
 		// City / Country
 		$query->leftjoin('core.ciudad', 'usuario.codigo_ciudad', '=', 'ciudad.codigo_ciudad');
@@ -226,8 +229,27 @@ class Discusion extends Model
         }
 
 		$query-> where('comentario_discucion.codigo_estado', Estado::getState('active'));
-		$query-> where('comentario.codigo_usuario', '!=' , Auth::user()->codigo_usuario);
-		$query-> where('comentario_discucion.codigo_discucion', $discussion);
+
+		// Only discussion
+		if($request->has('discussion')) {
+            // Decrypt src-params
+            list($codigo_discusion) = TuProyecto::decryptSrcParams($request->discussion);
+            if(!$codigo_discusion || !is_numeric($codigo_discusion)) {
+                abort(403);
+            }
+			$query-> where('comentario_discucion.codigo_discucion', $codigo_discusion);
+			$query-> where('comentario.codigo_usuario', '!=' , Auth::user()->codigo_usuario);
+		}
+
+		// All discussion sale agreement
+		if($request->has('sale_agreement')) {
+            // Decrypt src-params
+            list($codigo_acuerdo_compra) = TuProyecto::decryptSrcParams($request->sale_agreement);
+            if(!$codigo_acuerdo_compra || !is_numeric($codigo_acuerdo_compra)) {
+                abort(403);
+            }
+			$query-> where('discucion_acuerdo_compra.codigo_acuerdo_compra', $codigo_acuerdo_compra);
+		}
 
 		// Get total posts
 		$total_entries = $query->get()->count();

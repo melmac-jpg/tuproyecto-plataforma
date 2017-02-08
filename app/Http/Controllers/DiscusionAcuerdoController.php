@@ -28,9 +28,19 @@ class DiscusionAcuerdoController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function index(Request $request)
     {
-
+    	if($request->ajax()) {
+            if($request->has('codigo_acuerdo_compra')) {
+            	// Decrypt src-params
+                list($codigo_acuerdo) = TuProyecto::decryptSrcParams($request->input('codigo_acuerdo_compra'));
+                if(!$codigo_acuerdo || !is_numeric($codigo_acuerdo)) {
+                	abort(403);
+                }
+                return response()->json(DiscusionAcuerdoCompra::getAgreementDiscussions($codigo_acuerdo));
+            }
+        }
+        abort(404);
     }
 
     /**
@@ -74,12 +84,12 @@ class DiscusionAcuerdoController extends Controller
                     $discussion->codigo_usuario = Auth::user()->codigo_usuario;
                     $discussion->save();
 
-                    // Discussion Advice
+                    // Discussion Agreement
                     $acuerdoDiscussion = new DiscusionAcuerdoCompra;
                     $acuerdoDiscussion->codigo_discucion = $discussion->codigo_discucion;
-                    // $acuerdoDiscussion->codigo_acuerdo = $codigo_asesoria;
-                    // $acuerdoDiscussion->codigo_estado = Estado::getState('active');
-                    // $acuerdoDiscussion->fecha_discusion = date('Y-m-d H:m:s');
+                    $acuerdoDiscussion->codigo_acuerdo_compra = $acuerdo->codigo_acuerdo_compra;
+                    $acuerdoDiscussion->codigo_estado = Estado::getState('active');
+                    $acuerdoDiscussion->fecha_discusion = date('Y-m-d H:m:s');
                     $acuerdoDiscussion->save();
 
                     $discussionInstitution = new DiscusionInstitucion;
@@ -89,11 +99,8 @@ class DiscusionAcuerdoController extends Controller
                     $discussionInstitution->save();
 
                     // Prepare response
-                    // $response = DiscusionAsesoria::buildDiscussion(DiscusionAsesoria::getDataDiscussion($discussion->codigo_discucion));
-                    // $response->success = true;
-
-                    DB::rollback();
-                    return response()->json(['success' => false, 'errors' => 'pcamargo OK']);
+                    $response = DiscusionAcuerdoCompra::buildDiscussion(DiscusionAcuerdoCompra::getDataDiscussion($discussion->codigo_discucion));
+                    $response->success = true;
 
                     // Commit Transaction
                     DB::commit();

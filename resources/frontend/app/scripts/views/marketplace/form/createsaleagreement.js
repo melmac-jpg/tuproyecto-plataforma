@@ -99,20 +99,15 @@ app || (app = {});
         	this.$wrapperAdvisors = this.$('#sale-agreement-advisors');
         	this.$wrapperDeliverables = this.$('#sale-agreement-deliverables');
         	this.$wrapperDiscussion = this.$('#wrapper-sale-agreement-discussion');
-        	this.$wrapperDiscussion = this.$('#participant-discussion');
+        	this.$wrapperParticipants = this.$('#participant-discussion');
 
         	// fill carts of sale agreement
         	if( this.model.hasChanged('actividad_acuerdo') || this.model.hasChanged('asesor_acuerdo') || this.model.hasChanged('entregable_acuerdo') )
         		this.fillCarts();
 
-        	if( this.model.id !== undefined ) {
+        	if( this.model.id !== undefined && this.modelSale._changing ) {
 
         		// reference to views
-        		if( this.discussionListView instanceof Backbone.View ) {
-        			this.discussionListView.stopListening();
-        			this.discussionListView.undelegateEvents();
-        		}
-
 	        	this.discussionListView = new app.DiscussionListView({
 					el: this.$wrapperDiscussion,
 					collection: this.discussionList,

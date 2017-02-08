@@ -46,6 +46,7 @@ app || (app = {});
 			'marketplace/favoritos(/)(?*queryString)': 'getMarketPlaceMyFavorites',
 			'marketplace/:tab/evaluacion/:evaluacion': 'getPurchaseEvaluation',
 			'marketplace/compras/create(?*queryString)': 'getPurchaseOrder',
+			'marketplace/compras/acuerdo/:purchase': 'getPurchaseAgreement',
 			'marketplace/ventas/create': 'getMarketPlaceSeller',
 			'marketplace/ventas/acuerdo/:agreement/edit': 'getMarketPlaceSaleAgrement',
 			'marketplace/ventas/acuerdo/create/:sale': 'getMarketPlaceAgreement',
