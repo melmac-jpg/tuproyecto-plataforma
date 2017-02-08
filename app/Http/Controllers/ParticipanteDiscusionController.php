@@ -31,18 +31,7 @@ class ParticipanteDiscusionController extends Controller
     {
         if ($request->ajax()) {
             if($request->has('discussion')) {
-
-                // Decrypt src-params
-                list($codigo_discusion) = TuProyecto::decryptSrcParams($request->discussion);
-                if(!$codigo_discusion || !is_numeric($codigo_discusion)) {
-                    abort(403);
-                }
-
-                $discussion = Discusion::find($codigo_discusion);
-                if(!$discussion instanceof Discusion) {
-                    abort(404);
-                }
-                return response()->json(Discusion::getParticipants($discussion->codigo_discucion));
+                return response()->json(Discusion::getParticipants($request));
             }
         }
         abort(404);
