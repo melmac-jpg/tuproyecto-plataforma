@@ -188,6 +188,8 @@ app || (app = {});
 		addAll: function () {
 			this.$wrapperData.html('');
 			this.collection.forEach(this.addOne, this);
+
+			$(window).scrollTop(0);
 		},
 
 		/**

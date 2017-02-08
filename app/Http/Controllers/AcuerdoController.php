@@ -140,7 +140,7 @@ class AcuerdoController extends Controller
         }
 
         if ($request->ajax()) {
-            return response()->json(AcuerdoCompra::buildPurchaseAgreement(AcuerdoCompra::getPurchaseAgreement($purchaseAgreement->codigo_acuerdo_compra)));
+            return response()->json(AcuerdoCompra::buildPurchaseAgreement($purchaseAgreement));
         }
 		return view('public.marketplace.main');
 	}

@@ -99,6 +99,7 @@ app || (app = {});
         	this.$wrapperAdvisors = this.$('#sale-agreement-advisors');
         	this.$wrapperDeliverables = this.$('#sale-agreement-deliverables');
         	this.$wrapperDiscussion = this.$('#wrapper-sale-agreement-discussion');
+        	this.$wrapperDiscussion = this.$('#participant-discussion');
 
         	// fill carts of sale agreement
         	if( this.model.hasChanged('actividad_acuerdo') || this.model.hasChanged('asesor_acuerdo') || this.model.hasChanged('entregable_acuerdo') )
@@ -122,6 +123,15 @@ app || (app = {});
 						}
 					}
 				});
+
+				// instance of user participants discussion view
+	            this.discussionParticipantsListView = new app.DiscussionParticipantsListView({
+	                el: this.$wrapperParticipants,
+	                collection: this.discussionParticipantsList,
+	                parameters: {
+	                    'sale_agreement': this.model.get('codigo_acuerdo_compra')
+	                }
+	            });
         	}
 
         	return this;

@@ -9,153 +9,153 @@ app || (app = {});
 
 (function ($, window, document, undefined) {
 
-    app.DiscussionParticipantsListView = Backbone.View.extend({
+	app.DiscussionParticipantsListView = Backbone.View.extend({
 
-        el: '#participant-discussion',
-        events: {
-            'click .load-posts': 'onLoadMore'
-        },
-        parameters: {
-            discussion: ''
-        },
+		el: '#participant-discussion',
+		events: {
+			'click .load-posts': 'onLoadMore'
+		},
+		parameters: {
+			discussion: null
+		},
 
-        /**
-        * Constructor Method
-        */
-        initialize : function(opts){
-            _.bindAll(this, 'onLoadMore');
+		/**
+		* Constructor Method
+		*/
+		initialize : function(opts){
+			_.bindAll(this, 'onLoadMore');
 
-            // Extend options parameters
-            if( _.isObject(opts.parameters) ){
-                _.extend(this.parameters, opts.parameters);
-            }
+			// Extend options parameters
+			if( opts.parameters !== undefined && _.isObject(opts.parameters) ){
+			   this.parameters = _.extend({}, this.parameters, opts.parameters);
+			}
 
-            //Init Attributes
-            this.$postsWrap = this.$('#participants-discussion-wrap');
+			//Init Attributes
+			this.$postsWrap = this.$('#participants-discussion-wrap');
 
-            this.$noResults = this.$('.no-results-filter');
-            this.$spinnerPosts = $('<div>').attr('id','spinner-load-posts');
-            this.pageOld = this.collection.state.currentPage;
+			this.$noResults = this.$('.no-results-filter');
+			this.$spinnerPosts = $('<div>').attr('id','spinner-load-posts');
+			this.pageOld = this.collection.state.currentPage;
 
-            this.dataFilter = {'discussion': this.parameters['discussion']};
+			this.dataFilter = _.extend({}, this.parameters);
 
-            // Events Listener
-            this.listenTo( this.collection, 'add', this.addOne );
-            this.listenTo( this.collection, 'reset', this.addAll );
-            this.listenTo( this.collection, 'request', this.loadSpinner);
-            this.listenTo( this.collection, 'sync', this.responseServer);
-            this.listenTo( this.collection, 'all', this.render);
-            this.on('getdata', this.getFirstData);
+			// Events Listener
+			this.listenTo( this.collection, 'add', this.addOne );
+			this.listenTo( this.collection, 'reset', this.addAll );
+			this.listenTo( this.collection, 'request', this.loadSpinner);
+			this.listenTo( this.collection, 'sync', this.responseServer);
+			this.listenTo( this.collection, 'all', this.render);
+			this.on('getdata', this.getFirstData);
 
-            $( window ).on("scroll", this.onLoadMore);
+			$( window ).on("scroll", this.onLoadMore);
 
-            this.trigger('getdata');
-        },
+			this.trigger('getdata');
+		},
 
-        /*
-        * Render View Element
-        */
-        render: function(){
-            if( this.collection.length )
-                this.$noResults.css('display', 'none');
-        },
+		/*
+		* Render View Element
+		*/
+		render: function(){
+			if( this.collection.length )
+				this.$noResults.css('display', 'none');
+		},
 
-        /**
-        * Render view comment by model
-        * @param Object discussionParticipantModel Model instance
-        */
-        addOne: function (discussionParticipantModel) {
+		/**
+		* Render view comment by model
+		* @param Object discussionParticipantModel Model instance
+		*/
+		addOne: function (discussionParticipantModel) {
 
-            var view = new app.DiscussionParticipantsItemView({
-                model: discussionParticipantModel
-            });
+			var view = new app.DiscussionParticipantsItemView({
+				model: discussionParticipantModel
+			});
 
-            if( discussionParticipantModel.isNew() ){
-                this.$postsWrap.prepend( view.render().el );
-            }else{
-                this.$postsWrap.append( view.render().el );
-            }
-        },
+			if( discussionParticipantModel.isNew() ){
+				this.$postsWrap.prepend( view.render().el );
+			}else{
+				this.$postsWrap.append( view.render().el );
+			}
+		},
 
-        /**
-        * Render all view participant of the collection
-        */
-        addAll: function () {
-            
-            this.$postsWrap.html('');
-            this.collection.forEach( this.addOne, this );
-        },
+		/**
+		* Render all view participant of the collection
+		*/
+		addAll: function () {
 
-        /**
-        * Load spinner on the request
-        */
-        loadSpinner: function ( target, xhr, opts ) {
+			this.$postsWrap.html('');
+			this.collection.forEach( this.addOne, this );
+		},
 
-            this.$noResults.css('display', 'none');
+		/**
+		* Load spinner on the request
+		*/
+		loadSpinner: function ( target, xhr, opts ) {
 
-            if( Backbone.Collection.prototype.isPrototypeOf(target) ){
-                this.$spinnerPosts.appendTo( this.$postsWrap );
-            }else{
-                this.$spinnerPosts.prependTo( this.$postsWrap );
-            }
-            window.Misc.setSpinner( this.$spinnerPosts );
-        },
+			this.$noResults.css('display', 'none');
 
-        /**
-        * response of the server
-        */
-        responseServer: function ( target, resp, opts ) {
+			if( Backbone.Collection.prototype.isPrototypeOf(target) ){
+				this.$spinnerPosts.appendTo( this.$postsWrap );
+			}else{
+				this.$spinnerPosts.prependTo( this.$postsWrap );
+			}
+			window.Misc.setSpinner( this.$spinnerPosts );
+		},
 
-            if( !target.length )
-                this.$noResults.fadeIn('fast');
+		/**
+		* response of the server
+		*/
+		responseServer: function ( target, resp, opts ) {
 
-            window.Misc.removeSpinner({
-                'wrap': this.$el,
-                'direct': false,
-                'callback': (function ($elSpinner) {
-                    return function () {
-                        $elSpinner.remove();
-                    };
-                })(this.$spinnerPosts)
-            });
+			if( !target.length )
+				this.$noResults.fadeIn('fast');
 
-            window.Misc.removeSpinner({'wrap': '#form-note-course'})
-        },
+			window.Misc.removeSpinner({
+				'wrap': this.$el,
+				'direct': false,
+				'callback': (function ($elSpinner) {
+					return function () {
+						$elSpinner.remove();
+					};
+				})(this.$spinnerPosts)
+			});
 
-        /**
-        * get reset data
-        *
-        */
-        getFirstData: function  () {
-            this.collection.getFirstPage( {reset:true, data: this.dataFilter} );
-        },
+			window.Misc.removeSpinner({'wrap': '#form-note-course'})
+		},
 
-        /**
-        * load more posts
-        */
-        onLoadMore: function (e) {
+		/**
+		* get reset data
+		*
+		*/
+		getFirstData: function  () {
+			this.collection.getFirstPage( {reset:true, data: this.dataFilter} );
+		},
 
-            e.preventDefault();
-            var _this = this;
+		/**
+		* load more posts
+		*/
+		onLoadMore: function (e) {
 
-            var scrollHeight = $(document).height();
-            var scrollPosition = $(window).height() + $(window).scrollTop();
+			e.preventDefault();
+			var _this = this;
 
-            if ((scrollHeight - scrollPosition) / scrollHeight <= 0.001) {
+			var scrollHeight = $(document).height();
+			var scrollPosition = $(window).height() + $(window).scrollTop();
 
-                // when scroll to bottom of the page
-                if( this.collection.state.currentPage < this.collection.state.lastPage && this.pageOld == this.collection.state.currentPage ){
-                    
-                    this.collection.getNextPage({
-                        data: this.dataFilter,
-                        wait: true,
-                        success: function (collection) {
-                            _this.pageOld = collection.state.currentPage;
-                        }
-                    });
-                }
-            }
-        }
+			if ((scrollHeight - scrollPosition) / scrollHeight <= 0.001) {
+
+				// when scroll to bottom of the page
+				if( this.collection.state.currentPage < this.collection.state.lastPage && this.pageOld == this.collection.state.currentPage ){
+
+					this.collection.getNextPage({
+						data: this.dataFilter,
+						wait: true,
+						success: function (collection) {
+							_this.pageOld = collection.state.currentPage;
+						}
+					});
+				}
+			}
+		}
    });
 
 })(jQuery, this, this.document);

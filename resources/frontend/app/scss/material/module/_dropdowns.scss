@@ -189,6 +189,10 @@ $drop-box-shadow: 0px 1px 15px rgba($black, .5) !default;
 					}
 				}
 			}
+
+			> a {
+				background-color: inherit !important;
+			}
 		}
 
 		.title-category-opts {

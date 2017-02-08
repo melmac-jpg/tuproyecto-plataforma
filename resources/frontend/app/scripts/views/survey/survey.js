@@ -334,7 +334,7 @@ app || (app = {});
 				if( this.$btnsActions != undefined ) this.$btnsActions.removeClass('hidesoft');
 			}
 
-			// $(window).scrollTop(0);
+			$(window).scrollTop(0);
 			this.$contentQuestions.html('');
 
 			this.surveyQuestions.forEach( this.addOne, this );
