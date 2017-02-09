@@ -87,7 +87,7 @@
 								<div class="small-12 tablet-6 columns">
 									<div class="mask-program-header">
 										<h4 class="program-title dark-text thin-header"><%- nombre_convocatoria %></h4>
-										<p class="lighter-text gray-base-text text-md"><%- resumen_convocatoria %></p>
+										<p class="lighter-text gray-dark-text text-md"><%- resumen_convocatoria %></p>
 
 										<ul class="inline-list-grid align-center state-program-info">
 											<% if( opened ) { %>
@@ -114,12 +114,12 @@
 												<div class="mobile-6 medium-5 columns">
 													<% if(opened) { %>
 														<% if(registered) { %>
-															<span class="text-sm thin-text gray-light-text">{{ transtp('programs.registered') }}</span>
+															<span class="text-sm lighter-text gray-base-text">{{ transtp('programs.registered') }}</span>
 														<% }else{ %>
 															<a href="<%- window.Misc.urlFull(Route.route('convocatoria.aplicar', {'convocatoria': url_convocatoria, 'step': 'terminos'})) %>" class="button sky-blue medium expand radius btn-shadow btn-clean-margin">{{ transtp('programs.apply') }}</a>
 														<% } %>
 													<% }else{ %>
-														<span class="text-sm thin-text gray-light-text">No puedes participar en esta convocatoria</span>
+														<span class="text-sm lighter-text gray-base-text">No puedes participar en esta convocatoria</span>
 													<% } %>
 												</div>
 												<div class="mobile-6 medium-4 columns">
@@ -405,7 +405,7 @@
 					<div class="content-data-list content-programs-list h-hollow-top">
 						<div class="text-lg gray-dark-text thin-text">{!! transtp('programs.wmessage') !!}</div>
 						@include('public.noresults', ['message' => 'No hay ningún resultado'])
-						<ul id="browse-list-call" class="mobile-block-grid-1 browse-list-mask browse-list-programs">
+						<ul id="browse-list-call" class="mobile-block-grid-1 browse-list-mask browse-list-programs adaptive-images">
 							<!-- Render call list -->
 						</ul>
 					</div>
@@ -430,7 +430,7 @@
 						<h5 class="dark-text bold-header is-hovered">
 							<a href="<%- tipo_convocatoria === window._tp.typeProgram.external ? url_externa_convocatoria : Route.route( 'convocatoria.convocatoria', {convocatoria: url_convocatoria}) %>" title="<%- nombre_convocatoria %>" class="dark-text is-hovered" target="<%- tipo_convocatoria === window._tp.typeProgram.external ? '_blank' : '' %>"><%- nombre_convocatoria %></a>
 						</h5>
-						<p class="description-program-item text-md light-text ellipsis"><%- resumen_convocatoria %></p>
+						<p class="description-program-item text-md gray-dark-text ellipsis"><%- resumen_convocatoria %></p>
 
 						<span class="text-xmd light-text thin-text">
 							<% if(tipo_convocatoria === window._tp.typeProgram.internal) { %>
@@ -482,7 +482,7 @@
 										{{-- botones de participar en convocatoria --}}
 										<% if(opened) { %>
 											<% if(registered) { %>
-												<span class="text-sm thin-text gray-light-text">{{ transtp('programs.registered') }}</span>
+												<span class="text-sm lighter-text gray-base-text">{{ transtp('programs.registered') }}</span>
 											<% }else{ %>
 												<a href="<%- window.Misc.urlFull(Route.route('convocatoria.aplicar', {'convocatoria': url_convocatoria, 'step': 'terminos'})) %>" title="" class="is-hovered button tiny inst-secondary-outline radius btn-clean-margin">
 													<i class="mdi mdi-login vtop icon-btn"></i>

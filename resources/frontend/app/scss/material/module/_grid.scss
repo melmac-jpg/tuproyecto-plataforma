@@ -80,6 +80,16 @@ $breakpoint-grid-queries:
 			  }
 			}
 		}
+
+		&:before, &:after {
+			display: none;
+		}
+
+		&.collapse {
+			&:before, &:after {
+				display: none;
+			}
+		}
 	}
 
 	&.col-equal-height {
@@ -189,13 +199,6 @@ $breakpoint-grid-queries:
 		&.valign-fill, &.align-fill {
 			@include align-items(stretch);
 		}
-	}
-
-	// overwrite styles when they are inner rows
-	.valign-middle, .col-equal-height {
-		table-layout: fixed;
-		width: auto !important;
-		min-width: 100% !important;
 
 		&:before, &:after {
 			display: none;
@@ -206,6 +209,13 @@ $breakpoint-grid-queries:
 				display: none;
 			}
 		}
+	}
+
+	// overwrite styles when they are inner rows
+	.valign-middle, .col-equal-height {
+		table-layout: fixed;
+		width: auto !important;
+		min-width: 100% !important;
 	}
 }
 
