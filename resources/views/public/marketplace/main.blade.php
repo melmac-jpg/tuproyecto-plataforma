@@ -935,17 +935,17 @@
 																		<ul class="no-bullet options-bottom-item">
 																			<% if(manejo_unidades) { %>
 																				<li>
-																					<div class="row collapse valign-middle">
-																						<div class="mobile-2 columns">
+																					<ul class="no-bullet inline-list-grid no-wrap vcenter">
+																						<li class="has-image">
 																							<label class="label single text-lg lighter-text sky-blue-text">Cantidad:</label>
-																						</div>
-																						<div class="mobile-3 columns">
+																						</li>
+																						<li style="width:20%">
 																							<input type="text" name="unidades" id="quantity-buy" value="<%- quantity %>" class="spinner-quantity no-change" required pattern="greater_than_zero" />
-																						</div>
-																						<div class="mobile-7 columns">
+																						</li>
+																						<li>
 																							<span class="text-md">&nbsp;Unidades de <%- cantidad_producto %></span>
-																						</div>
-																					</div>
+																						</li>
+																					</ul>
 																				</li>
 																			<% } %>
 																			<li>
