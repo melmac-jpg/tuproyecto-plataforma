@@ -28,15 +28,16 @@ class DiscusionAcuerdoController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function index(Request $request)
     {
     	if($request->ajax()) {
-            if($request->has('agreement')) {
-                $agreement = AcuerdoCompra::find($request->agreement);
-                if(!$agreement instanceof AcuerdoCompra) {
-                    abort(404);
+            if($request->has('codigo_acuerdo_compra')) {
+            	// Decrypt src-params
+                list($codigo_acuerdo) = TuProyecto::decryptSrcParams($request->input('codigo_acuerdo_compra'));
+                if(!$codigo_acuerdo || !is_numeric($codigo_acuerdo)) {
+                	abort(403);
                 }
-                return response()->json(DiscusionAcuerdoCompra::getAgreementDiscussions($agreement->codigo_acuerdo_compra));
+                return response()->json(DiscusionAcuerdoCompra::getAgreementDiscussions($codigo_acuerdo));
             }
         }
         abort(404);

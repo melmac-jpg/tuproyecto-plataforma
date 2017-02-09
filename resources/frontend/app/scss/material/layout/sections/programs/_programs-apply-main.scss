@@ -102,6 +102,10 @@
 					position: relative;
 					width: 8px;
 				}
+
+				&:last-of-type {
+					@include flex(0);
+				}
 			}
 		}
 

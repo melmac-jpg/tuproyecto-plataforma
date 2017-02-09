@@ -21,10 +21,12 @@
 
 		.item-wrap-list {
 			padding: rem-calc(15 20);
+			background-color: transparent;
 			@include border-radius(0px);
+			@include box-shadow(none);
 
 			&:hover {
-				background-color: $gray-light-alt !important;
+				background-color: $gray-cloud !important;
 				@include box-shadow(none !important);
 			}
 		}

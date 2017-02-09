@@ -364,7 +364,12 @@ Route::group(['prefix' => 'marketplace'], function()
 	//Prefix Purchaser
 	Route::group(['prefix' => 'compras'], function()
 	{
+		Route::group(['prefix' => 'acuerdo'], function()
+		{
+			Route::post('confirmar', ['as' => 'marketplace.compras.acuerdo.confirmar', 'uses' => 'AcuerdoController@confirmar']);
+		});
 		Route::resource('acuerdo', 'AcuerdoController', ['only' => ['show']]);
+
 		Route::resource('offer', 'OfertaController', ['only' => ['index', 'store']]);
 		Route::resource('shipping', 'EnvioCompraController', ['only' => ['edit', 'update']]);
 		Route::resource('payment', 'PagoCompraController', ['only' => ['edit', 'update']]);

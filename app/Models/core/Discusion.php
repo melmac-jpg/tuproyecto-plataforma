@@ -248,7 +248,7 @@ class Discusion extends Model
             if(!$codigo_acuerdo_compra || !is_numeric($codigo_acuerdo_compra)) {
                 abort(403);
             }
-			$query-> where('discucion_acuerdo_compra.codigo_discucion_acuerdo_compra', $codigo_acuerdo_compra);
+			$query-> where('discucion_acuerdo_compra.codigo_acuerdo_compra', $codigo_acuerdo_compra);
 		}
 
 		// Get total posts
