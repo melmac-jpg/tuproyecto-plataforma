@@ -401,7 +401,8 @@ ul.list-info-data {
 					position: relative;
 					display: block;
 					width: 100%;
-					height: 100%;
+					height: rem-calc(180);
+    			min-height: 100%;
 					overflow: hidden;
 
 					&:before {
@@ -1028,7 +1029,7 @@ ul.list-info-data {
   	@include browse-list-base;
 
   	.item-wrap-list {
-			@include browse-item-base($bg: transparent, $box-shadow: none);
+			@include browse-item-base;
 			padding: rem-calc(8 10);
 			overflow: visible;
 			@include transition(all 250ms ease-out);
@@ -1049,7 +1050,7 @@ ul.list-info-data {
 
 			&:hover {
 				background-color: $white;
-				@include box-shadow($box-shadow-browse-item !important);
+				// @include box-shadow($box-shadow-browse-item !important);
 			}
   	}
   }

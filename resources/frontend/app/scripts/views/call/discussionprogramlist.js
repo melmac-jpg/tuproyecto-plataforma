@@ -47,7 +47,7 @@ app || (app = {});
             this.listenTo( this.collection, 'add', this.addOne );
             this.listenTo( this.collection, 'reset', this.addAll );
             this.listenTo( this.collection, 'store', this.storeOne );
-            // this.listenTo( this.collection, 'request', this.loadSpinner);
+            this.listenTo( this.collection, 'request', this.loadSpinner);
             this.listenTo( this.collection, 'sync', this.responseServer);
             this.listenTo( this.collection, 'all', this.render);
 
@@ -64,7 +64,7 @@ app || (app = {});
         render: function(){
 
             if( this.collection.length )
-                this.$noResults.css('display', 'none');            
+                this.$noResults.css('display', 'none');
 
             this.$el.append( this.$wrapViewMore );
         },
@@ -76,14 +76,14 @@ app || (app = {});
         addOne: function (discussionModel) {
 
             var view = new app.DiscussionProgramView({
-                model: discussionModel,  
+                model: discussionModel,
                 parameters: {
-                	// 
+                	//
                 }
             });
 
             if( discussionModel.isNew() ) {
-                this.$postsWrap.prepend( view.render().el );    
+                this.$postsWrap.prepend( view.render().el );
             }else{
                 this.$postsWrap.append( view.render().el );
             }
@@ -93,7 +93,7 @@ app || (app = {});
         * Render all view comment of the collection
         */
         addAll: function () {
-            
+
             this.$postsWrap.html('');
             this.collection.forEach( this.addOne, this );
         },
@@ -133,7 +133,7 @@ app || (app = {});
             this.$elmSpinner = this.$wrapViewMore;
 
             if( target instanceof Backbone.Collection ){
-           
+
                 this.$spinnerPosts.appendTo( this.$elmSpinner );
             }else{
 
@@ -167,7 +167,7 @@ app || (app = {});
                 this.$wrapViewMore.hide();
             }else{
                 this.$wrapViewMore.show();
-            } 
+            }
         },
 
         /**
@@ -178,7 +178,7 @@ app || (app = {});
 
             this.$wrapViewMore.hide();
             this.collection.getFirstPage( {reset:true, data: this.dataFilter} );
-        }, 
+        },
 
         /**
         * Show more discussion program
@@ -187,7 +187,7 @@ app || (app = {});
             e.preventDefault();
 
             if( this.collection.hasNextPage() ){
-                this.collection.getNextPage( {wait:true, data: this.dataFilter} );   
+                this.collection.getNextPage( {wait:true, data: this.dataFilter} );
             }
         }
    });

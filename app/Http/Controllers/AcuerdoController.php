@@ -140,7 +140,7 @@ class AcuerdoController extends Controller
         }
 
         if ($request->ajax()) {
-            return response()->json(AcuerdoCompra::buildPurchaseAgreement(AcuerdoCompra::getPurchaseAgreement($purchaseAgreement->codigo_acuerdo_compra)));
+            return response()->json(AcuerdoCompra::buildPurchaseAgreement($purchaseAgreement));
         }
 		return view('public.marketplace.main');
 	}
@@ -177,5 +177,17 @@ class AcuerdoController extends Controller
 	public function destroy($id)
 	{
 		//
+	}
+
+	/**
+	 * Confirm resource in storage.
+	 *
+	 * @param  \Illuminate\Http\Request  $request
+	 * @return \Illuminate\Http\Response
+	 */
+	public function confirmar()
+	{
+		// return response()->json(['success' => false, 'errors' => trans('app.exception')]);
+		return response()->json(['success' => true, 'message' => 'TODO CONFIRMADO OK']);
 	}
 }

@@ -46,6 +46,7 @@ app || (app = {});
 			'marketplace/favoritos(/)(?*queryString)': 'getMarketPlaceMyFavorites',
 			'marketplace/:tab/evaluacion/:evaluacion': 'getPurchaseEvaluation',
 			'marketplace/compras/create(?*queryString)': 'getPurchaseOrder',
+			'marketplace/compras/acuerdo/:purchase': 'getPurchaseAgreement',
 			'marketplace/ventas/create': 'getMarketPlaceSeller',
 			'marketplace/ventas/acuerdo/:agreement/edit': 'getMarketPlaceSaleAgrement',
 			'marketplace/ventas/acuerdo/create/:sale': 'getMarketPlaceAgreement',
@@ -205,7 +206,7 @@ app || (app = {});
 		start: function () {
 			var config = { pushState: true };
 
-			if( document.domain.search(/(192.168.1.28|localhost)/gi) != '-1' )
+			if( document.domain.search(/(192.168.1.19|localhost)/gi) != '-1' )
 				config.root = '/plataforma/public/';
 
 			Backbone.history.start( config );
@@ -973,12 +974,17 @@ app || (app = {});
 		*/
 		getMarketPlaceAgreement: function (sale) {
 
+			var parameters = {
+				'sale': sale,
+				'tab': 'ventas'
+			};
+
 			if( this.createSaleAgreement instanceof Backbone.View ){
 				this.createSaleAgreement.stopListening();
 				this.createSaleAgreement.undelegateEvents();
 			}
 
-			this.createSaleAgreement = new app.CreateSaleAgreementView( {parameters: {'sale': sale}} );
+			this.createSaleAgreement = new app.CreateSaleAgreementView( {parameters: parameters} );
 			this.createSaleAgreement.render();
 		},
 
@@ -987,12 +993,34 @@ app || (app = {});
 		*/
 		getMarketPlaceSaleAgrement: function (agreement) {
 
+			var parameters = {
+				'tab': 'ventas'
+			};
+
 			if( this.createSaleAgreement instanceof Backbone.View ){
 				this.createSaleAgreement.stopListening();
 				this.createSaleAgreement.undelegateEvents();
 			}
 
-			this.createSaleAgreement = new app.CreateSaleAgreementView();
+			this.createSaleAgreement = new app.CreateSaleAgreementView( {parameters: parameters} );
+			this.createSaleAgreement.model.set('codigo_acuerdo_compra', agreement, {silent:true});
+			this.createSaleAgreement.model.fetch();
+		},
+
+		/**
+		* get purchase agreement
+		*/
+		getPurchaseAgreement: function (agreement) {
+			var parameters = {
+				'tab': 'compras'
+			};
+
+			if( this.createSaleAgreement instanceof Backbone.View ){
+				this.createSaleAgreement.stopListening();
+				this.createSaleAgreement.undelegateEvents();
+			}
+
+			this.createSaleAgreement = new app.CreateSaleAgreementView( {parameters: parameters} );
 			this.createSaleAgreement.model.set('codigo_acuerdo_compra', agreement, {silent:true});
 			this.createSaleAgreement.model.fetch();
 		},

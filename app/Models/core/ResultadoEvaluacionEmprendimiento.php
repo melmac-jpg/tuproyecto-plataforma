@@ -6,6 +6,10 @@ use Illuminate\Database\Eloquent\Model;
 
 use Validator;
 
+use Custom\Innpulsa;
+
+use App\Usuario, App\ResultadoEvaluacionEmprendimiento;
+
 class ResultadoEvaluacionEmprendimiento extends Model
 {
     /**
@@ -33,4 +37,28 @@ class ResultadoEvaluacionEmprendimiento extends Model
         return false;
     }
 
+	/**
+	 * Callback response resource.
+	 */
+   	public function callback(Usuario $user)
+   	{
+   		// Calculate score survey
+		$this->puntaje_total_eval_emprendi = $this->calculateScore($user);
+		$this->save();
+   	}
+
+   	/**
+	 * Callback response resource.
+	 */
+   	public function calculateScore(Usuario $user)
+   	{
+		$score = 0;
+		if(in_array($this->codigo_evaluacion_emprendimiento, [Innpulsa::$evaluation_challenge_1_2])) {
+			$score = Innpulsa::scoreChallenge_1_2($user);
+
+		}else if(in_array($this->codigo_evaluacion_emprendimiento, [Innpulsa::$evaluation_challenge_2])) {
+			$score = Innpulsa::scoreChallenge_2($user);
+		}
+		return $score;
+   	}
 }

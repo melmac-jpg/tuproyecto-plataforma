@@ -36,20 +36,6 @@ class AcuerdoCompra extends Model
         return false;
     }
 
-	public static function getPurchaseAgreement($agreement)
-   	{
-   		$query = AcuerdoCompra::query();
-		$query->select('acuerdo_compra.codigo_acuerdo_compra', 'acuerdo_compra.codigo_compra');
-		$query->join('core.compra', 'acuerdo_compra.codigo_compra', '=', 'compra.codigo_compra');
-
-		$query->where('acuerdo_compra.codigo_acuerdo_compra', '=', $agreement);
-		$query->where('acuerdo_compra.codigo_estado', Estado::getState('active'));
-
-		$query->orderBy('acuerdo_compra.codigo_acuerdo_compra','desc');
-
-		return $query->first();
-   	}
-
     /**
 	* Build Purchase Agreement.
 	*/
@@ -58,6 +44,8 @@ class AcuerdoCompra extends Model
 		$object = new \stdClass();
 		$object->codigo_acuerdo_compra = TuProyecto::encryptSrcParams([$agreement->codigo_acuerdo_compra]);
 		$object->codigo_compra = TuProyecto::encryptSrcParams([$agreement->codigo_compra]);
+		$object->alcance_acuerdo_compra = $agreement->alcance_acuerdo_compra;
+		$object->resultados_acuerdo_compra = $agreement->resultados_acuerdo_compra;
 		// Get activitys agreement
 		$object->actividad_acuerdo = $agreement->activityAgreement()->get();
 		// Get users agreement

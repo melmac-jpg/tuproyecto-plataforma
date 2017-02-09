@@ -1005,10 +1005,8 @@
 				<li>
 					<a class="button xsmall sky-blue radius btn-shadow btn-lowerc" data-dropdown="drop-opts-purchase-<%- id %>" aria-controls="drop-opts-purchase-<%- id %>" data-options="is_hover:true;">Completar compra</a>
 					<ul id="drop-opts-purchase-<%- id %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
-						<li>
-							<a href="<%- window.Misc.urlFull(Route.route('marketplace.compras.shipping.edit', {'shipping': codigo_compra})) %>">Completar compra</a>
-						</li>
-						<li> <a href="#" class="cancel-purchase">Cancelar compra</a></li>
+						<li><a href="<%- window.Misc.urlFull(Route.route('marketplace.compras.shipping.edit', {'shipping': codigo_compra})) %>">Completar compra</a></li>
+						<li><a href="#" class="cancel-purchase">Cancelar compra</a></li>
 					</ul>
 				</li>
 			<% }else if(state_purchase == 'confirm'){ %>
@@ -1016,13 +1014,14 @@
 					<a class="button xsmall sky-blue radius btn-shadow btn-lowerc" data-dropdown="drop-opts-purchase-<%- id %>" aria-controls="drop-opts-purchase-<%- id %>" data-options="is_hover:true;">Confirmar compra</a>
 					<ul id="drop-opts-purchase-<%- id %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
 						<li><a href="#" class="confirm-purchase">Compra realizada</a></li>
-						<li> <a href="#" class="cancel-purchase">Cancelar compra</a></li>
+						<li><a href="#" class="cancel-purchase">Cancelar compra</a></li>
+						<% if(acuerdo_compra) {%>
+							<li><a href="<%- Route.route('marketplace.compras.acuerdo.show', {acuerdo: codigo_acuerdo_compra}) %>" class="accept-agreement-sale">Ver acuerdo</a></li>
+						<% } %>
 					</ul>
 				</li>
 			<% }else if(!evaluation_purchase) { %>
-				<li>
-					<a href="#" class="button xsmall sky-blue radius btn-shadow btn-lowerc evaluation-purchase">Calificar</a>
-				</li>
+				<li><a href="#" class="button xsmall sky-blue radius btn-shadow btn-lowerc evaluation-purchase">Calificar</a></li>
 			<% } %>
 		<% } %>
 	</script>
@@ -1038,7 +1037,7 @@
 					<ul id="drop-opts-sale-<%- id %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
 						<li><a href="#" class="confirm-sale">Ya entregué el producto</a></li>
 						<li><a href="#" class="cancel-sale">Cancelar Venta</a></li>
-						<li><a href="#" class="agreement-sale">Acuerdo de negociación</a></li>
+						<li><a href="<%- acuerdo_compra ? Route.route('marketplace.ventas.acuerdo.edit', {acuerdo: codigo_acuerdo_compra }) : Route.route('marketplace.ventas.acuerdo.create', {venta: codigo_compra }) %>" class="agreement-sale">Acuerdo de negociación</a></li>
 					</ul>
 				</li>
 			<% }else if(!evaluation_purchase) { %>
