@@ -1031,7 +1031,7 @@ ul.list-info-data {
 			@include browse-item-base;
 			padding: rem-calc(8 10);
 			overflow: visible;
-			// @include transition(all 250ms ease-out);
+			@include transition(all 250ms ease-out);
 
 			.item-thumb {
 				display: inline-block;
@@ -1047,10 +1047,10 @@ ul.list-info-data {
 				}
 			}
 
-			// &:hover {
-			// 	background-color: $white;
-			// 	@include box-shadow($box-shadow-browse-item !important);
-			// }
+			&:hover {
+				background-color: $white;
+				// @include box-shadow($box-shadow-browse-item !important);
+			}
   	}
   }
 }

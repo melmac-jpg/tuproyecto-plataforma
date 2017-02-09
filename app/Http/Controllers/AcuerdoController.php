@@ -178,4 +178,16 @@ class AcuerdoController extends Controller
 	{
 		//
 	}
+
+	/**
+	 * Confirm resource in storage.
+	 *
+	 * @param  \Illuminate\Http\Request  $request
+	 * @return \Illuminate\Http\Response
+	 */
+	public function confirmar()
+	{
+		// return response()->json(['success' => false, 'errors' => trans('app.exception')]);
+		return response()->json(['success' => true, 'message' => 'TODO CONFIRMADO OK']);
+	}
 }

@@ -225,6 +225,7 @@ app || (app = {});
 						industry: '',
 						program: '',
 						entrepreneurship: '',
+						code: '',
 						dataFilter: ''
 					};
 

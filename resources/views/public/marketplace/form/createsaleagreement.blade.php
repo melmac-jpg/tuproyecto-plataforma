@@ -224,11 +224,15 @@
 		</div>
 
 		<div class="row save-section">
-			<div class="mobile-10 tablet-3 medium-offset-3 medium-2 medium-offset-4 columns">
-				<a href="<%- Route.route('marketplace.ventas.index') %>" class="button xsmall white btn-shadow expand radius">Volver a ventas</a>
-			</div>
-			<div class="mobile-10 tablet-3 medium-2 columns end">
-				<input type="submit" value="Guardar" class="button xsmall sky-blue btn-shadow expand radius">
+			<div class="small-12 columns">
+				<ul class="inline-list-items text-right">
+					<li>
+						<a href="<%- Route.route('marketplace.ventas.index') %>" class="text-skyblue upper-text text-lg normal-text">Volver a ventas</a>
+					</li>
+					<li>
+						<input type="submit" value="Guardar" class="button xmedium sky-blue btn-shadow bold-text radius btn-clean-margin">
+					</li>
+				</ul>
 			</div>
 		</div>
 

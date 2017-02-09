@@ -17,10 +17,12 @@ app || (app = {});
 			'click #add-agreement-activity': 'onAddActivity',
 			'click #add-agreement-adviser': 'onAddAdviser',
 			'click #add-agreement-deliverable': 'onAddDeliverable',
-            'submit #form-create-sale-agreement': 'onStore'
+            'submit #form-create-sale-agreement': 'onStore',
+			'click #confirm-sale-agreement': 'onConfirm'
         },
         parameters: {
-           sale: null
+           sale: null,
+           tab: ''
         },
 
         /**
@@ -90,6 +92,7 @@ app || (app = {});
         render: function () {
         	var attributes = this.model.toJSON();
         	attributes['sale'] = this.modelSale.toJSON();
+        	attributes['tab'] = this.parameters.tab;
 
         	this.$el.html( this.template(attributes) );
 
@@ -202,11 +205,13 @@ app || (app = {});
         /**
         * response of the server
         */
-        responseServer: function ( model, resp, opts ) {
+        responseServer: function ( model, resp ) {
             // response success or error
 
-            var text = resp.success ? '' : resp.errors,
-                type = resp.success ? 'success' : 'alert';
+            var type = resp.success ? 'success' : 'alert',
+                text = resp.success ?
+							(resp.message !== undefined ? resp.message : '')
+							: resp.errors;
 
             if( _.isObject( resp.errors ) ) {
 
@@ -235,6 +240,9 @@ app || (app = {});
 
                     	if(re.success !== undefined) {
 	                        if( re.success ){
+	                        	if(re.message) {
+	                        		window.Misc.showAlertBox( conf );
+	                        	}
 	                            return;
 	                        }
 	                        window.Misc.showAlertBox( conf );
@@ -252,9 +260,9 @@ app || (app = {});
 
 			var view = new app.SaleAgreementCarView({
 				model: activity,
-				parameters: {
+				parameters: _.extend({
 					template: 'templateActivity'
-				}
+				}, this.parameters)
 			});
 
 			this.$wrapperActivities.append( view.render().el );
@@ -288,9 +296,9 @@ app || (app = {});
 
 			var view = new app.SaleAgreementCarView({
 				model: adviser,
-				parameters: {
+				parameters: _.extend({
 					template: 'templateAdviser'
-				}
+				}, this.parameters)
 			});
 
 			this.$wrapperAdvisors.append( view.render().el );
@@ -320,9 +328,9 @@ app || (app = {});
 		addOneDeliverable: function (deliverable) {
 			var view = new app.SaleAgreementCarView({
 				model: deliverable,
-				parameters: {
+				parameters: _.extend({
 					template: 'templateDeliverable'
-				}
+				}, this.parameters)
 			});
 
 			this.$wrapperDeliverables.append( view.render().el );
@@ -381,6 +389,37 @@ app || (app = {});
 			storeData['entregable_acuerdo'] = this.deliverablesList.toJSON();
 
 			this.model.save(storeData, {patch: true, wait:true});
+		},
+
+		/**
+		* confirm sale agreement
+		*/
+		onConfirm: function (e) {
+			e.preventDefault();
+
+			var _this = this,
+				data = {
+				'codigo_acuerdo_compra': this.model.get('codigo_acuerdo_compra'),
+				'_token': $('meta[name="csrf-token"]').attr('content')
+			};
+
+			window.Misc.setSpinner( e.currentTarget );
+			$.post(window.Misc.urlFull(Route.route('marketplace.compras.acuerdo.confirmar')), data, function(resp, textStatus, xhr) {
+
+				if( resp.success !== undefined ) {
+					_this.model.trigger('sync', _this.model, resp);
+
+					if( resp.success ) {
+						app.AppRouter.navigate( Route.route('marketplace.compras.index'), { trigger: true } );
+					}
+				}
+
+			}).always(function () {
+				window.Misc.removeSpinner({
+					'wrap': e.currentTarget,
+					'direct': true
+				});
+			});
 		}
 	});
 
