@@ -602,11 +602,24 @@ textarea.materialize-textarea {
 // range
 // ----------
 .noUi-connect {
-	background-color: #{$secondary-color};
+	background-color: #{$secondary-bg-color};
 }
 .noUi-target {
 	.noUi-handle {
-		background-color: #{$secondary-color};
+		background-color: #{$secondary-bg-color};
+	}
+
+	.range-label {
+		background-color: #{$secondary-bg-color};
+	}
+
+	.noUi-active {
+		.range-label {
+
+			&:after {
+				border-top-color:  #{$secondary-color};
+			}
+		}
 	}
 }
 

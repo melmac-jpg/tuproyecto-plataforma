@@ -78,4 +78,8 @@
 	@if( Auth::check() )
 		@include('public.marketplace.form.templates')
 	@endif
+
+	<script type="text/template" id="sale-agreement-confirm-tpl">
+		<p>Desea confirmar el acuerdo de negociación</p>
+	</script>
 @stop
