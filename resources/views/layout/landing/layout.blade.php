@@ -7,7 +7,7 @@
 		@include('public.meta')
 
 		{!! HTML::style('css/vendor-landing.min.e9a8996cf0a97fb3.css') !!}
-		{!! HTML::style('css/landing.d343dd337a7f6193.css') !!}
+		{!! HTML::style('css/landing.373e01d93e676bb9.css') !!}
 
 		{!! HTML::style('css/institution/'.$institution->slug_institucion.'_landing.css') !!}
 		{{-- Modernizr --}}
@@ -27,12 +27,12 @@
 	    <script>window.document.url = "{{ URL::to('/') }}";</script>
 		{{-- Libraries so: jQuery, underscore, backbone --}}
 
-		{!! HTML::script('js/vendor/vendor-landing.min.5e4afa662c76855d.js') !!}
-		{!! HTML::script('js/landing.min.d892eba0bd0c4a2a.js') !!}
+		{!! HTML::script('js/vendor/vendor-landing.min.c1473ef46228cda9.js') !!}
+		{!! HTML::script('js/landing.min.7e19e814e35c934b.js') !!}
 
 		@if (Auth::check())
 			{{-- Realtime script --}}
-			{!! HTML::script('js/realtime.app.7616a4c46914e652.js') !!}
+			{!! HTML::script('js/realtime.app.10408eae51e5ce98.js') !!}
 		@endif
 		{{-- <script src="//localhost:35729/livereload.js"></script> --}}
 

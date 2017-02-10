@@ -9,9 +9,9 @@
 	{!! HTML::style('css/vendor.min.f2051ca32266d1ce.css') !!}
 
 	@if( !in_array(Request::segment(1), ['muro', 'foro']) )
-		{!! HTML::style('css/application.4e814eb0992f672d.css') !!}
+		{!! HTML::style('css/application.33a6fe2b36bb913a.css') !!}
 	@else
-		{!! HTML::style('css/app.5bfcf2876d9110f9.css') !!}
+		{!! HTML::style('css/app.eb47c515a6031afe.css') !!}
 	@endif
 	{!! HTML::style('css/institution/'.App\RegistroSesion::getInstitutionSlug().'.css') !!}
 
@@ -102,12 +102,12 @@
     <script>window.document.url = "{{ URL::to('/') }}";</script>
     {{-- Libraries so: jQuery, foundation, underscore, backbone --}}
 
-	{!! HTML::script('js/vendor/vendor.min.e9bc35e531f94d15.js') !!}
-	{!! HTML::script('js/app.min.54c49816c0535159.js') !!}
+	{!! HTML::script('js/vendor/vendor.min.9ec3bd114625fc48.js') !!}
+	{!! HTML::script('js/app.min.853d67ced6d36d87.js') !!}
 
 	@if (Auth::check() && $app->environment('production'))
 		{{-- Realtime script --}}
-		{!! HTML::script('js/realtime.app.7616a4c46914e652.js') !!}
+		{!! HTML::script('js/realtime.app.10408eae51e5ce98.js') !!}
 	@endif
 
 	{{-- Facebook SDK --}}
