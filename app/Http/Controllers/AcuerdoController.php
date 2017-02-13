@@ -134,7 +134,7 @@ class AcuerdoController extends Controller
 			abort(403);
 		}
 
-        $purchaseAgreement = AcuerdoCompra::find($codigo_acuerdo_compra);
+        $purchaseAgreement = AcuerdoCompra::getAgreement($codigo_acuerdo_compra);
         if(!$purchaseAgreement instanceof AcuerdoCompra) {
             abort(404);
         }
