@@ -51,6 +51,7 @@ app || (app = {});
             this.listenTo( this.model, "change", this.render );
             this.listenTo( this.model, "change:contador_comentarios_discucion", this.incrementComments );
             this.listenTo( this.model, 'destroy', this.remove );
+            this.listenTo( this.model, 'request', this.loadSpinner);
             this.listenTo( this.model, 'sync', this.responseServer );
             this.listenTo( this.collectionComments, 'add', this.countNewComment );
         },
@@ -141,9 +142,10 @@ app || (app = {});
         /**
         * Load spinner on the request
         */
-        loadSpinner: function () {
+        loadSpinner: function (target) {
 
-            window.Misc.setSpinner( this.$el );
+        	if( target instanceof Backbone.Model )
+            	window.Misc.setSpinner( this.$el );
         },
 
         /**
@@ -199,8 +201,14 @@ app || (app = {});
         onHide: function (e) {
             e.preventDefault();
 
-            var _this = this,
-            	cancelConfirm = new app.ConfirmWindow({
+            var _this = this;
+
+            if( this.cancelConfirm instanceof Backbone.View ) {
+            	this.cancelConfirm.stopListening();
+            	this.cancelConfirm.undelegateEvents();
+            }
+
+            this.cancelConfirm = new app.ConfirmWindow({
             		model: this.model,
 	                parameters: {
 	                    template: _.template($("#discussion-confirm-hide-tpl").html() || ""),
@@ -208,7 +216,7 @@ app || (app = {});
 	                }
 	            });
 
-            cancelConfirm.render();
+            this.cancelConfirm.render();
         },
 
         /**

@@ -397,8 +397,14 @@ app || (app = {});
 		onConfirm: function (e) {
 			e.preventDefault();
 
-			var _this = this,
-				acceptConfirm = new app.ConfirmWindow({
+			var _this = this;
+
+			if( this.acceptConfirm instanceof Backbone.View ) {
+				this.acceptConfirm.stopListening();
+				this.acceptConfirm.undelegateEvents();
+			}
+
+			this.acceptConfirm = new app.ConfirmWindow({
             		model: this.model,
 	                parameters: {
 	                    template: _.template($("#sale-agreement-confirm-tpl").html() || ""),
@@ -430,7 +436,7 @@ app || (app = {});
 	                }
 	            });
 
-            acceptConfirm.render();
+            this.acceptConfirm.render();
 		}
 	});
 

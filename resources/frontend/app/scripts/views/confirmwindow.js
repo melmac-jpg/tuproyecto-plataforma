@@ -25,6 +25,7 @@ app || (app = {});
         * Constructor Method
         */
         initialize : function(opts) {
+        	this.setElement(this.el);
 
             // extends attributtes
             if( opts !== undefined && _.isObject(opts.parameters) )
@@ -55,6 +56,7 @@ app || (app = {});
             this.$el.foundation('reveal', 'open');
 
             // delegate events
+            this.stopListening();
             this.undelegateEvents();
             this.delegateEvents({
                 'click .confirm-action': 'onConfirm'
