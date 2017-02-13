@@ -397,29 +397,46 @@ app || (app = {});
 		onConfirm: function (e) {
 			e.preventDefault();
 
-			var _this = this,
-				data = {
-				'codigo_acuerdo_compra': this.model.get('codigo_acuerdo_compra'),
-				'_token': $('meta[name="csrf-token"]').attr('content')
-			};
+			var _this = this;
 
-			window.Misc.setSpinner( e.currentTarget );
-			$.post(window.Misc.urlFull(Route.route('marketplace.compras.acuerdo.confirmar')), data, function(resp, textStatus, xhr) {
+			if( this.acceptConfirm instanceof Backbone.View ) {
+				this.acceptConfirm.stopListening();
+				this.acceptConfirm.undelegateEvents();
+			}
 
-				if( resp.success !== undefined ) {
-					_this.model.trigger('sync', _this.model, resp);
+			this.acceptConfirm = new app.ConfirmWindow({
+        		model: this.model,
+                parameters: {
+                    template: _.template($("#sale-agreement-confirm-tpl").html() || ""),
+                    titleConfirm: "Confirmar acuerdo de negociación",
+	                onConfirm: function () {
+						var data = {
+							'codigo_acuerdo_compra': _this.model.get('codigo_acuerdo_compra'),
+							'_token': $('meta[name="csrf-token"]').attr('content')
+						};
 
-					if( resp.success ) {
-						app.AppRouter.navigate( Route.route('marketplace.compras.index'), { trigger: true } );
-					}
-				}
+						window.Misc.setSpinner( e.currentTarget );
+						$.post(window.Misc.urlFull(Route.route('marketplace.compras.acuerdo.confirmar')), data, function(resp, textStatus, xhr) {
 
-			}).always(function () {
-				window.Misc.removeSpinner({
-					'wrap': e.currentTarget,
-					'direct': true
-				});
-			});
+							if( resp.success !== undefined ) {
+								_this.model.trigger('sync', _this.model, resp);
+
+								if( resp.success ) {
+									app.AppRouter.navigate( Route.route('marketplace.compras.index'), { trigger: true } );
+								}
+							}
+
+						}).always(function () {
+							window.Misc.removeSpinner({
+								'wrap': e.currentTarget,
+								'direct': true
+							});
+						});
+	                }
+                }
+            });
+
+            this.acceptConfirm.render();
 		}
 	});
 

@@ -9,6 +9,7 @@
 // 03. Styles for input styles
 // 04. Styles for previews
 // 05. Styles for select plugin
+// 06. Styles for range
 
 // =========================
 // 01. Forms general styles
@@ -1709,3 +1710,51 @@ ul.list-info-editing {
 		}
 	}
 }
+
+// =====================
+// 06. Styles for range
+// =====================
+
+.noUi-target {
+	.range-label {
+		padding: 0px 10px;
+		text-align: center;
+		top: 50%;
+		left: 50%;
+		@include transform(scale(.5));
+		@include transform-origin(-50%, -50%);
+
+		span {
+			position: static;
+			font: {
+				size: $text-small;
+				weight: $font-weight-normal
+			}
+		}
+	}
+
+	.noUi-active {
+		.range-label {
+			@include border-radius(15px);
+			@include transform(rotate(0deg) translate(-50%,-45px));
+			top: 0;
+			left: 0;
+			width: auto;
+			height: auto;
+			min-width: 30px;
+			min-height: none;
+
+			&:after {
+				content: '';
+		    border: 10px solid transparent;
+		    position: absolute;
+		    border-top-color: $radio-fill-color;
+		    top: 100%;
+		    left: 50%;
+		    margin-left: -10px;
+		    margin-top: -4px;
+			}
+		}
+	}
+}
+

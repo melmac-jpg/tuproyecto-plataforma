@@ -148,6 +148,7 @@ class Producto extends BaseModel {
 	     			}
 	     		}
 	        break;
+
 	        case 'entity':
 		    	// Decrypt src-params
 		        list($codigo_usuario) = TuProyecto::decryptSrcParams(Input::get('srcparams-user'));
@@ -164,9 +165,18 @@ class Producto extends BaseModel {
            			$query->where('producto.codigo_estado', '=', Estado::getState('active'));
 				}
     		break;
+
     		case 'owner':
 					$query->where('producto.codigo_usuario', Auth::user()->codigo_usuario);
 	        break;
+
+	        case 'favorites':
+	        	if(Auth::check()) {
+					$query->where('wishlist_producto.codigo_usuario', '=', Auth::user()->codigo_usuario);
+					$query->where('wishlist_producto.codigo_estado', '=', Estado::getState('active'));
+	        	}
+	        break;
+
 		    default:
 	    		$query->where(function($query)
 	        	{
