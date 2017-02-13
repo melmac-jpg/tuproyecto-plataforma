@@ -156,8 +156,36 @@ class DiscusionAcuerdoController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function destroy($id)
+    public function destroy(Request $request, $id)
     {
-        //
+    	if ($request->ajax()) {
+            // Decrypt src-params
+            list($codigo_discusion) = TuProyecto::decryptSrcParams($id);
+            if(!$codigo_discusion || !is_numeric($codigo_discusion)) {
+                abort(403);
+            }
+            $discussion = Discusion::find($codigo_discusion);
+            if(!$discussion instanceof Discusion) {
+                abort(404);
+            }
+            // Validate user update discussion
+            if(Auth::user()->codigo_usuario == $discussion->codigo_usuario) {
+                DB::beginTransaction();
+                try {
+                    // Set removed discussion
+                    Discusion::where('codigo_discucion', '=', $discussion->codigo_discucion)
+                        ->update(['codigo_estado' => Estado::getState('removed')]);
+
+                    DB::commit();
+                    return response()->json(['success' => true]);
+                }catch(\Exception $e){
+                    DB::rollback();
+                    Log::error($e->getMessage());
+                    return response()->json(['success' => false, 'errors' => trans('app.exception')]);
+                }
+            }
+            abort(403);
+        }
+        abort(404);
     }
 }
