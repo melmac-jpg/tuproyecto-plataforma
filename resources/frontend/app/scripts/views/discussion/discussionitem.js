@@ -209,12 +209,12 @@ app || (app = {});
             }
 
             this.cancelConfirm = new app.ConfirmWindow({
-            		model: this.model,
-	                parameters: {
-	                    template: _.template($("#discussion-confirm-hide-tpl").html() || ""),
-	                    titleConfirm: "Eliminar Entrada"
-	                }
-	            });
+        		model: this.model,
+                parameters: {
+                    template: _.template($("#discussion-confirm-hide-tpl").html() || ""),
+                    titleConfirm: "Eliminar Entrada"
+                }
+            });
 
             this.cancelConfirm.render();
         },

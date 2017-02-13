@@ -405,36 +405,36 @@ app || (app = {});
 			}
 
 			this.acceptConfirm = new app.ConfirmWindow({
-            		model: this.model,
-	                parameters: {
-	                    template: _.template($("#sale-agreement-confirm-tpl").html() || ""),
-	                    titleConfirm: "Confirmar acuerdo de negociación",
-		                onConfirm: function () {
-							var data = {
-								'codigo_acuerdo_compra': _this.model.get('codigo_acuerdo_compra'),
-								'_token': $('meta[name="csrf-token"]').attr('content')
-							};
+        		model: this.model,
+                parameters: {
+                    template: _.template($("#sale-agreement-confirm-tpl").html() || ""),
+                    titleConfirm: "Confirmar acuerdo de negociación",
+	                onConfirm: function () {
+						var data = {
+							'codigo_acuerdo_compra': _this.model.get('codigo_acuerdo_compra'),
+							'_token': $('meta[name="csrf-token"]').attr('content')
+						};
 
-							window.Misc.setSpinner( e.currentTarget );
-							$.post(window.Misc.urlFull(Route.route('marketplace.compras.acuerdo.confirmar')), data, function(resp, textStatus, xhr) {
+						window.Misc.setSpinner( e.currentTarget );
+						$.post(window.Misc.urlFull(Route.route('marketplace.compras.acuerdo.confirmar')), data, function(resp, textStatus, xhr) {
 
-								if( resp.success !== undefined ) {
-									_this.model.trigger('sync', _this.model, resp);
+							if( resp.success !== undefined ) {
+								_this.model.trigger('sync', _this.model, resp);
 
-									if( resp.success ) {
-										app.AppRouter.navigate( Route.route('marketplace.compras.index'), { trigger: true } );
-									}
+								if( resp.success ) {
+									app.AppRouter.navigate( Route.route('marketplace.compras.index'), { trigger: true } );
 								}
+							}
 
-							}).always(function () {
-								window.Misc.removeSpinner({
-									'wrap': e.currentTarget,
-									'direct': true
-								});
+						}).always(function () {
+							window.Misc.removeSpinner({
+								'wrap': e.currentTarget,
+								'direct': true
 							});
-		                }
+						});
 	                }
-	            });
+                }
+            });
 
             this.acceptConfirm.render();
 		}

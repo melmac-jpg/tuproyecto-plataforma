@@ -94,9 +94,11 @@
 				<li>
 					<a href="<%- Route.route('marketplace.compras.index') %>" class="text-skyblue upper-text text-lg normal-text">Volver a compras</a>
 				</li>
-				<li>
-					<button id="confirm-sale-agreement" class="button xmedium sky-blue btn-shadow bold-text radius btn-clean-margin">Confirmar acuerdo</button>
-				</li>
+				<% if(codigo_estado === window._tp.getState['active']) { %>
+					<li>
+						<button id="confirm-sale-agreement" class="button xmedium sky-blue btn-shadow bold-text radius btn-clean-margin">Confirmar acuerdo</button>
+					</li>
+				<% } %>
 			</ul>
 		</div>
 	</div>

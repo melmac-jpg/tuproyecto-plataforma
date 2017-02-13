@@ -102,10 +102,6 @@ class Compra extends Model
 
 			    $query->where('compra.codigo_usuario', Auth::user()->codigo_usuario);
 	    	break;
-
-		    default:
-					//
-			break;
 		}
 
 		$query->leftJoin('core.producto_entidad', 'producto.codigo_producto', '=', 'producto_entidad.codigo_producto');

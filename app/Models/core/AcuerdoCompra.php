@@ -44,6 +44,7 @@ class AcuerdoCompra extends Model
 		$object = new \stdClass();
 		$object->codigo_acuerdo_compra = TuProyecto::encryptSrcParams([$agreement->codigo_acuerdo_compra]);
 		$object->codigo_compra = TuProyecto::encryptSrcParams([$agreement->codigo_compra]);
+		$object->codigo_estado = $agreement->codigo_estado;
 		$object->alcance_acuerdo_compra = $agreement->alcance_acuerdo_compra;
 		$object->resultados_acuerdo_compra = $agreement->resultados_acuerdo_compra;
 		// Get activitys agreement

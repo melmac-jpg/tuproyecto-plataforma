@@ -11,7 +11,7 @@ use TuProyecto;
 
 use DB, Lang, Log, Auth;
 
-use App\AcuerdoCompra, App\ActividadAcuerdo, App\UsuarioAcuerdo, App\EntregableAcuerdo, App\Estado;
+use App\Compra, App\AcuerdoCompra, App\ActividadAcuerdo, App\UsuarioAcuerdo, App\EntregableAcuerdo, App\Estado;
 
 class AcuerdoController extends Controller
 {
@@ -185,9 +185,45 @@ class AcuerdoController extends Controller
 	 * @param  \Illuminate\Http\Request  $request
 	 * @return \Illuminate\Http\Response
 	 */
-	public function confirmar()
+	public function confirmar(Request $request)
 	{
-		// return response()->json(['success' => false, 'errors' => trans('app.exception')]);
-		return response()->json(['success' => true, 'message' => 'TODO CONFIRMADO OK']);
+		if ($request->ajax()) {
+			DB::beginTransaction();
+			try {
+		        // Decrypt src-params
+				list($codigo_acuerdo_compra) = TuProyecto::decryptSrcParams($request->codigo_acuerdo_compra);
+				if(!$codigo_acuerdo_compra || !is_numeric($codigo_acuerdo_compra)) {
+		           	throw new \Exception("No es posible recuperar acuerdo de compra obligatorio");
+				}
+
+		        $agreement = AcuerdoCompra::find($codigo_acuerdo_compra);
+		        if(!$agreement instanceof AcuerdoCompra) {
+		           	throw new \Exception("No es posible recuperar acuerdo de compra $codigo_acuerdo_compra");
+		        }
+
+		        $purchase = Compra::find($agreement->codigo_compra);
+		        if(!$purchase instanceof Compra) {
+		           	throw new \Exception("No es posible recuperar compra $codigo_acuerdo_compra");
+		        }
+
+		        if(!in_array(Auth::user()->codigo_usuario, [$purchase->codigo_usuario])) {
+			        DB::rollback();
+					return response()->json(['success' => false, 'errors' => "El acuerdo de compra solo puede ser confirmado por el COMPRADOR."]);
+		        }
+
+		        // Agreement confirm
+		        $agreement->codigo_estado = Estado::getState('confirm');
+		        $agreement->save();
+
+				// Commit Transaction
+				DB::commit();
+				return response()->json(['success' => true, 'message' => transtp('marketplace.agreement.confirmed')]);
+			}catch(\Exception $e){
+				DB::rollback();
+				Log::error(sprintf('%s:%s', 'AcuerdoController confirmar', $e->getMessage()));
+				return response()->json(['success' => false, 'errors' => trans('app.exception')]);
+			}
+		}
+		abort(404);
 	}
 }
