@@ -25,8 +25,6 @@ app || (app = {});
         * Constructor Method
         */
         initialize : function(opts) {
-        	this.setElement(this.el);
-
             // extends attributtes
             if( opts !== undefined && _.isObject(opts.parameters) )
                 this.parameters = _.extend({}, this.parameters, opts.parameters );
@@ -44,6 +42,8 @@ app || (app = {});
         * Render View Element
         */
         render: function() {
+            this.setElement(this.el);
+
             var attributes = {};
 
             // extend attributes confirm window
