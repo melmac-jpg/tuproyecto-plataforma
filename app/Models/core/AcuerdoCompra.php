@@ -53,7 +53,6 @@ class AcuerdoCompra extends Model
 		$object->asesor_acuerdo = $agreement->userAgreement()->get();
 		// Get deliverables agreement
 		$object->entregable_acuerdo = $agreement->deliverableAgreement()->get();
-
 		return $object;
    	}
 
