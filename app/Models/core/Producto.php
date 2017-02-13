@@ -201,13 +201,14 @@ class Producto extends BaseModel {
 			$query->whereBetween('precio_producto',[Input::get('price_min'), Input::get('price_max')]);
 		}
 
-		// if(Input::has('points_min')){
-		// 	$query->whereBetween('puntos_producto',[Input::get('points_min'), Input::get('points_max')]);
-		// }
+		if(Input::has('points_min')){
+			$query->whereBetween('puntos_producto',[Input::get('points_min'), Input::get('points_max')]);
+		}
 
 		if(Input::has('category')){
 			$query->where('categoria_producto_insti.codigo_categoria_prod_insti', Input::get('category'));
 		}
+
 		if(Input::has('class_product')){
 			$query->where('producto.codigo_clase_producto', Input::get('class_product'));
 		}

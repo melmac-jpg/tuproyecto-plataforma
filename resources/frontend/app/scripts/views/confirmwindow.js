@@ -42,14 +42,12 @@ app || (app = {});
         * Render View Element
         */
         render: function() {
-            // this.setElement(this.el);
+            this.setElement(this.el);
 
             var attributes = {};
 
             // extend attributes confirm window
             if( this.modal instanceof Backbone.Model ) _.extend(attributes, this.modal.toJSON(), this.parameters.dataFilter);
-
-            this.$el.find('.content-modal').html( this.parameters.template(attributes) );
 
             // delegate events
             this.stopListening();
@@ -58,7 +56,8 @@ app || (app = {});
                 'click .confirm-action': 'onConfirm'
             });
 
-            // Change modal title
+            // Change modal title and content
+            this.$el.find('.content-modal').html( this.parameters.template(attributes) );
             this.$el.find('.inner-title-modal').html( this.parameters['titleConfirm'] );
             this.$el.foundation('reveal', 'open');
 
@@ -109,10 +108,10 @@ app || (app = {});
                         _.extend( _this.configAlert, config );
 
                         if( resp.success ){
-                            if( _this.parameters.callBack instanceof 'function' ) _this.parameters.callBack.call(null, true, _this.parameters.dataFilter);
+                            if( typeof _this.parameters.callBack == 'function' ) _this.parameters.callBack.call(null, true, _this.parameters.dataFilter);
                         }else{
                             window.Misc.showAlertBox( _this.configAlert );
-                            if( _this.parameters.callBack instanceof 'function' ) _this.parameters.callBack.call(null, false, _this.parameters.dataFilter);
+                            if( typeof _this.parameters.callBack == 'function' ) _this.parameters.callBack.call(null, false, _this.parameters.dataFilter);
                         }
                     }
                 });

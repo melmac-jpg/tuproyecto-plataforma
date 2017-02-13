@@ -36,7 +36,7 @@ app || (app = {});
             	this.parameters = $.extend({}, this.parameters, opts.parameters);
 
             //Init attributes
-            this.model = new app.MarketPlaceAgreementModel();
+            this.model = new app.MarketPlaceAgreementModel({codigo_compra: this.parameters.sale});
             this.modelSale = new app.PurchaseModel({codigo_compra: this.parameters.sale});
             this.discussionList = new app.DiscussionSaleAgreementList();
             this.discussionParticipantsList = new app.DiscussionParticipantsList();
@@ -89,7 +89,7 @@ app || (app = {});
         /**
 		* view render
         */
-        render: function () {
+        render: function (model, value) {
         	var attributes = this.model.toJSON();
         	attributes['sale'] = this.modelSale.toJSON();
         	attributes['tab'] = this.parameters.tab;
@@ -199,7 +199,7 @@ app || (app = {});
         */
         loadSpinner: function () {
 
-            window.Misc.setSpinner( this.$el );
+            window.Misc.setSpinner( this.$formCreate );
         },
 
         /**
@@ -242,6 +242,10 @@ app || (app = {});
 	                        if( re.success ){
 	                        	if(re.message) {
 	                        		window.Misc.showAlertBox( conf );
+	                        	}
+
+	                        	if( _this.model.isNew() || _this.model._changing ) {
+	                        		window.app.AppRouter.navigate( Route.route('marketplace.ventas.index'), { trigger: true } );
 	                        	}
 	                            return;
 	                        }

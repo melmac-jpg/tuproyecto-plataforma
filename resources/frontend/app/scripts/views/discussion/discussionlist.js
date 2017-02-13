@@ -167,12 +167,11 @@ app || (app = {});
             if( target instanceof Backbone.Collection ){
 
                 this.$spinnerPosts.appendTo( this.$elmSpinner );
-            }else{
+            	window.Misc.setSpinner( this.$elmSpinner );
 
+            }else{
                 this.$spinnerPosts.prependTo( this.$elmSpinner );
             }
-
-            window.Misc.setSpinner( this.$elmSpinner );
         },
 
         /**
