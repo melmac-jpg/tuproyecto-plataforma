@@ -42,7 +42,7 @@ app || (app = {});
         * Render View Element
         */
         render: function() {
-            this.setElement(this.el);
+            // this.setElement(this.el);
 
             var attributes = {};
 
@@ -51,16 +51,16 @@ app || (app = {});
 
             this.$el.find('.content-modal').html( this.parameters.template(attributes) );
 
-            // Change modal title
-            this.$el.find('.inner-title-modal').html( this.parameters['titleConfirm'] );
-            this.$el.foundation('reveal', 'open');
-
             // delegate events
             this.stopListening();
             this.undelegateEvents();
             this.delegateEvents({
                 'click .confirm-action': 'onConfirm'
             });
+
+            // Change modal title
+            this.$el.find('.inner-title-modal').html( this.parameters['titleConfirm'] );
+            this.$el.foundation('reveal', 'open');
 
             return this;
         },
@@ -90,7 +90,7 @@ app || (app = {});
                                 (resp.message !== undefined ? resp.message : '...')
                                 : resp.errors;
 
-                        if( _.isObject( resp.errors ) ){
+                        if( _.isObject( resp.errors ) ) {
 
                             var listError = '<ul>';
 

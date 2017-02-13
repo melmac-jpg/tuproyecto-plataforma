@@ -906,6 +906,8 @@ app || (app = {});
 		* get my marketplace favorites
 		*/
 		getMarketPlaceMyFavorites: function (queryString) {
+			var queries = this.parseQueryString(queryString);
+
 			var parameters = {
 				tab: 'myFavorites',
 				action: '',
