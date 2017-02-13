@@ -6,12 +6,12 @@
 <head>
 	@include('public.meta')
 
-	{!! HTML::style('css/vendor.min.f2051ca32266d1ce.css') !!}
+	{!! HTML::style('css/vendor.min.css') !!}
 
 	@if( !in_array(Request::segment(1), ['muro', 'foro']) )
-		{!! HTML::style('css/application.4e814eb0992f672d.css') !!}
+		{!! HTML::style('css/application.css') !!}
 	@else
-		{!! HTML::style('css/app.5bfcf2876d9110f9.css') !!}
+		{!! HTML::style('css/app.css') !!}
 	@endif
 	{!! HTML::style('css/institution/'.App\RegistroSesion::getInstitutionSlug().'.css') !!}
 
@@ -102,12 +102,12 @@
     <script>window.document.url = "{{ URL::to('/') }}";</script>
     {{-- Libraries so: jQuery, foundation, underscore, backbone --}}
 
-	{!! HTML::script('js/vendor/vendor.min.e9bc35e531f94d15.js') !!}
-	{!! HTML::script('js/app.min.54c49816c0535159.js') !!}
+	{!! HTML::script('js/vendor/vendor.min.js') !!}
+	{!! HTML::script('js/app.min.js') !!}
 
 	@if (Auth::check() && $app->environment('production'))
 		{{-- Realtime script --}}
-		{!! HTML::script('js/realtime.app.7616a4c46914e652.js') !!}
+		{!! HTML::script('js/realtime.app.js') !!}
 	@endif
 
 	{{-- Facebook SDK --}}
