@@ -1037,7 +1037,7 @@
 					<ul id="drop-opts-sale-<%- id %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
 						<li><a href="#" class="confirm-sale">Ya entregué el producto</a></li>
 						<li><a href="#" class="cancel-sale">Cancelar Venta</a></li>
-						<li><a href="<%- acuerdo_compra ? Route.route('marketplace.ventas.acuerdo.edit', {acuerdo: codigo_acuerdo_compra }) : Route.route('marketplace.ventas.acuerdo.create', {venta: codigo_compra }) %>" class="agreement-sale">Acuerdo de negociación</a></li>
+						<li><a href="<%- acuerdo_compra ? (state_agreement === window._tp.getState['active'] ? Route.route('marketplace.ventas.acuerdo.edit', {acuerdo: codigo_acuerdo_compra }) : Route.route('marketplace.compras.acuerdo.show', {acuerdo: codigo_acuerdo_compra})) : Route.route('marketplace.ventas.acuerdo.create', {venta: codigo_compra }) %>" class="agreement-sale">Acuerdo de negociación</a></li>
 					</ul>
 				</li>
 			<% }else if(!evaluation_purchase) { %>

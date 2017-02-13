@@ -233,7 +233,7 @@
 								<div class="small-12 columns">
 									{{-- section marketplace content --}}
 									<div class="tabs-content section-content-marketplace">
-										<section class="content <%- $.inArray(tab,['createSeller','browse','myProducts','favoritos']) != -1 ? 'active' : '' %>" id="catalogo-marketplace">
+										<section class="content <%- $.inArray(tab,['createSeller','browse','myProducts','myFavorites']) != -1 ? 'active' : '' %>" id="catalogo-marketplace">
 											<div id="content-marketplace-list" class="content-browse-list content-data-list">
 												@include('public.noresults')
 												<ul id='marketplace-product-list' class="mobile-block-grid-1 small-block-grid-2 medium-block-grid-3 xxlarge-block-grid-4 browse-list-mask browse-list-marketplaces responsive-browse">

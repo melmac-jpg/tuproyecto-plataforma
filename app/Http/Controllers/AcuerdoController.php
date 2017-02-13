@@ -108,7 +108,7 @@ class AcuerdoController extends Controller
 
 					// Commit Transaction
 					DB::commit();
-					return response()->json(['success' => true]);
+					return response()->json(['success' => true, 'message' => transtp('marketplace.agreement.create')]);
 				}catch(\Exception $e){
 					DB::rollback();
 					Log::error($e->getMessage());
