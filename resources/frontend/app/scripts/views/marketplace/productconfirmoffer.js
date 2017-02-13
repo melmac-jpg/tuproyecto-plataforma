@@ -96,7 +96,8 @@ app || (app = {});
 					_.extend( this.configAlert, config );
 
 					if( resp.success ){
-						console.log( 'success true' );
+						window.Misc.redirect( window.Misc.urlFull(Route.route( 'marketplace.compras.success', {purchase: resp.codigo_compra} )) );
+                                return;
 					}else{
 						window.Misc.showAlertBox( this.configAlert );
 					}
