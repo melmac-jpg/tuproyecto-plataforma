@@ -134,7 +134,7 @@ app || (app = {});
         storeOne: function ( data ) {
 
             this.collection.create( data, {patch:true, wait:false} );
-            window.Misc.setSpinner( this.$formDiscussion );
+            this.$formDiscussion.find(':submit').addClass('disabled');
         },
 
         /**
@@ -167,12 +167,11 @@ app || (app = {});
             if( target instanceof Backbone.Collection ){
 
                 this.$spinnerPosts.appendTo( this.$elmSpinner );
-            }else{
+            	window.Misc.setSpinner( this.$elmSpinner );
 
+            }else{
                 this.$spinnerPosts.prependTo( this.$elmSpinner );
             }
-
-            window.Misc.setSpinner( this.$elmSpinner );
         },
 
         /**
@@ -190,6 +189,7 @@ app || (app = {});
                 'callback': (function ($formDiscussion, $elSpinner) {
                     return function () {
                         $formDiscussion.find( '[name="texto_discucion"]' ).val('');
+                        $formDiscussion.find(':submit').removeClass('disabled');
                         $elSpinner.remove();
                     };
                 })(this.$formDiscussion, this.$spinnerPosts)

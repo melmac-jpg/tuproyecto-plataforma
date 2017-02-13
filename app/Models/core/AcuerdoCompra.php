@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 use TuProyecto;
 
-use Validator;
+use Auth, Validator;
 
 class AcuerdoCompra extends Model
 {
@@ -37,6 +37,18 @@ class AcuerdoCompra extends Model
     }
 
     /**
+	* Get agreement.
+	*/
+   	public static function getAgreement($agreement)
+   	{
+   		$query = AcuerdoCompra::query();
+   		$query->select('acuerdo_compra.*', 'compra.codigo_usuario as comprador', 'compra.seg_codigo_usuario as vendedor');
+   		$query->join('core.compra', 'compra.codigo_compra', '=', 'acuerdo_compra.codigo_compra');
+   		$query->where('codigo_acuerdo_compra', $agreement);
+		return $query->first();
+    }
+
+    /**
 	* Build Purchase Agreement.
 	*/
    	public static function buildPurchaseAgreement($agreement)
@@ -44,6 +56,8 @@ class AcuerdoCompra extends Model
 		$object = new \stdClass();
 		$object->codigo_acuerdo_compra = TuProyecto::encryptSrcParams([$agreement->codigo_acuerdo_compra]);
 		$object->codigo_compra = TuProyecto::encryptSrcParams([$agreement->codigo_compra]);
+		$object->comprador = (Auth::user()->codigo_usuario == $agreement->comprador) ? true : false;
+		$object->codigo_estado = $agreement->codigo_estado;
 		$object->alcance_acuerdo_compra = $agreement->alcance_acuerdo_compra;
 		$object->resultados_acuerdo_compra = $agreement->resultados_acuerdo_compra;
 		// Get activitys agreement
@@ -52,7 +66,6 @@ class AcuerdoCompra extends Model
 		$object->asesor_acuerdo = $agreement->userAgreement()->get();
 		// Get deliverables agreement
 		$object->entregable_acuerdo = $agreement->deliverableAgreement()->get();
-
 		return $object;
    	}
 

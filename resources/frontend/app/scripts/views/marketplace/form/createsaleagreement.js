@@ -36,7 +36,7 @@ app || (app = {});
             	this.parameters = $.extend({}, this.parameters, opts.parameters);
 
             //Init attributes
-            this.model = new app.MarketPlaceAgreementModel();
+            this.model = new app.MarketPlaceAgreementModel({codigo_compra: this.parameters.sale});
             this.modelSale = new app.PurchaseModel({codigo_compra: this.parameters.sale});
             this.discussionList = new app.DiscussionSaleAgreementList();
             this.discussionParticipantsList = new app.DiscussionParticipantsList();
@@ -89,7 +89,7 @@ app || (app = {});
         /**
 		* view render
         */
-        render: function () {
+        render: function (model, value) {
         	var attributes = this.model.toJSON();
         	attributes['sale'] = this.modelSale.toJSON();
         	attributes['tab'] = this.parameters.tab;
@@ -199,7 +199,7 @@ app || (app = {});
         */
         loadSpinner: function () {
 
-            window.Misc.setSpinner( this.$el );
+            window.Misc.setSpinner( this.$formCreate );
         },
 
         /**
@@ -242,6 +242,10 @@ app || (app = {});
 	                        if( re.success ){
 	                        	if(re.message) {
 	                        		window.Misc.showAlertBox( conf );
+	                        	}
+
+	                        	if( _this.model.isNew() || _this.model._changing ) {
+	                        		window.app.AppRouter.navigate( Route.route('marketplace.ventas.index'), { trigger: true } );
 	                        	}
 	                            return;
 	                        }
@@ -397,40 +401,46 @@ app || (app = {});
 		onConfirm: function (e) {
 			e.preventDefault();
 
-			var _this = this,
-				acceptConfirm = new app.ConfirmWindow({
-            		model: this.model,
-	                parameters: {
-	                    template: _.template($("#sale-agreement-confirm-tpl").html() || ""),
-	                    titleConfirm: "Confirmar acuerdo de negociación",
-		                onConfirm: function () {
-							var data = {
-								'codigo_acuerdo_compra': _this.model.get('codigo_acuerdo_compra'),
-								'_token': $('meta[name="csrf-token"]').attr('content')
-							};
+			var _this = this;
 
-							window.Misc.setSpinner( e.currentTarget );
-							$.post(window.Misc.urlFull(Route.route('marketplace.compras.acuerdo.confirmar')), data, function(resp, textStatus, xhr) {
+			if( this.acceptConfirm instanceof Backbone.View ) {
+				this.acceptConfirm.stopListening();
+				this.acceptConfirm.undelegateEvents();
+			}
 
-								if( resp.success !== undefined ) {
-									_this.model.trigger('sync', _this.model, resp);
+			this.acceptConfirm = new app.ConfirmWindow({
+        		model: this.model,
+                parameters: {
+                    template: _.template($("#sale-agreement-confirm-tpl").html() || ""),
+                    titleConfirm: "Confirmar acuerdo de negociación",
+	                onConfirm: function () {
+						var data = {
+							'codigo_acuerdo_compra': _this.model.get('codigo_acuerdo_compra'),
+							'_token': $('meta[name="csrf-token"]').attr('content')
+						};
 
-									if( resp.success ) {
-										app.AppRouter.navigate( Route.route('marketplace.compras.index'), { trigger: true } );
-									}
+						window.Misc.setSpinner( e.currentTarget );
+						$.post(window.Misc.urlFull(Route.route('marketplace.compras.acuerdo.confirmar')), data, function(resp, textStatus, xhr) {
+
+							if( resp.success !== undefined ) {
+								_this.model.trigger('sync', _this.model, resp);
+
+								if( resp.success ) {
+									app.AppRouter.navigate( Route.route('marketplace.compras.index'), { trigger: true } );
 								}
+							}
 
-							}).always(function () {
-								window.Misc.removeSpinner({
-									'wrap': e.currentTarget,
-									'direct': true
-								});
+						}).always(function () {
+							window.Misc.removeSpinner({
+								'wrap': e.currentTarget,
+								'direct': true
 							});
-		                }
+						});
 	                }
-	            });
+                }
+            });
 
-            acceptConfirm.render();
+            this.acceptConfirm.render();
 		}
 	});
 

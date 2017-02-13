@@ -89,14 +89,37 @@
 	<br/>
 
 	<div class="row">
-		<div class="small-12 columns">
+		<div class="small-8 tablet-6 medium-7 columns">
+			<% if(codigo_estado === window._tp.getState['confirm']) { %>
+				<ul class="inline-list-grid align-top no-bullet dark-text lighter-text">
+					<li class="has-image">
+						<i class="mdi mdi-information-outline mdi-24 vcenter"></i>
+					</li>
+					<li>
+						<span class="text-xmd vcenter-text linear-span">Este acuerdo debe ser aprobado por la entidad. Recibiras una notificacion en tu correo de dicha confirmación.</span>
+					</li>
+				</ul>
+			<% } else if(codigo_estado === window._tp.getState['confirmed']) { %>
+				<ul class="inline-list-grid align-top no-bullet dark-text lighter-text">
+					<li class="has-image">
+						<i class="mdi mdi-check-circle-outline success mdi-24 vcenter"></i>
+					</li>
+					<li>
+						<span class="text-xmd vcenter-text linear-span">Acuerdo aprobado.</span>
+					</li>
+				</ul>
+			<% } %>
+		</div>
+		<div class="small-4 tablet-6 medium-5 columns">
 			<ul class="inline-list-items text-right">
 				<li>
 					<a href="<%- Route.route('marketplace.compras.index') %>" class="text-skyblue upper-text text-lg normal-text">Volver a compras</a>
 				</li>
-				<li>
-					<button id="confirm-sale-agreement" class="button xmedium sky-blue btn-shadow bold-text radius btn-clean-margin">Confirmar acuerdo</button>
-				</li>
+				<% if(codigo_estado === window._tp.getState['active'] && comprador) { %>
+					<li>
+						<button id="confirm-sale-agreement" class="button xmedium sky-blue btn-shadow bold-text radius btn-clean-margin">Confirmar acuerdo</button>
+					</li>
+				<% } %>
 			</ul>
 		</div>
 	</div>

@@ -233,7 +233,7 @@
 								<div class="small-12 columns">
 									{{-- section marketplace content --}}
 									<div class="tabs-content section-content-marketplace">
-										<section class="content <%- $.inArray(tab,['createSeller','browse','myProducts','favoritos']) != -1 ? 'active' : '' %>" id="catalogo-marketplace">
+										<section class="content <%- $.inArray(tab,['createSeller','browse','myProducts','myFavorites']) != -1 ? 'active' : '' %>" id="catalogo-marketplace">
 											<div id="content-marketplace-list" class="content-browse-list content-data-list">
 												@include('public.noresults')
 												<ul id='marketplace-product-list' class="mobile-block-grid-1 small-block-grid-2 medium-block-grid-3 xxlarge-block-grid-4 browse-list-mask browse-list-marketplaces responsive-browse">
@@ -1148,7 +1148,7 @@
 									<div id="wrapper-sale-agreement-discussion" class="panel-content radius">
 										{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-discussion-sale-greement') ) !!}
 											<div class="textarea-post-discussion clearfix">
-												<textarea placeholder="Comenta sobre el acuerdo" required name="texto_discucion" id="texto_discucion" cols="50" rows="2" pattern="min_char_textarea" class="materialize-textarea validate"></textarea>
+												<textarea placeholder="Comenta sobre el acuerdo" required name="texto_discucion" id="texto_discucion" cols="50" rows="2" class="materialize-textarea validate"></textarea>
 												<label for="texto_discucion" data-error="El campo esta vació o tiene muy pocos caracteres"></label>
 												<button class="right button tiny sky-blue radius btn-shadow btn-lowerc" type="submit">Comentar</button>
 											</div>

@@ -25,7 +25,6 @@ app || (app = {});
         * Constructor Method
         */
         initialize : function(opts) {
-
             // extends attributtes
             if( opts !== undefined && _.isObject(opts.parameters) )
                 this.parameters = _.extend({}, this.parameters, opts.parameters );
@@ -43,22 +42,24 @@ app || (app = {});
         * Render View Element
         */
         render: function() {
+            this.setElement(this.el);
+
             var attributes = {};
 
             // extend attributes confirm window
             if( this.modal instanceof Backbone.Model ) _.extend(attributes, this.modal.toJSON(), this.parameters.dataFilter);
 
-            this.$el.find('.content-modal').html( this.parameters.template(attributes) );
-
-            // Change modal title
-            this.$el.find('.inner-title-modal').html( this.parameters['titleConfirm'] );
-            this.$el.foundation('reveal', 'open');
-
             // delegate events
+            this.stopListening();
             this.undelegateEvents();
             this.delegateEvents({
                 'click .confirm-action': 'onConfirm'
             });
+
+            // Change modal title and content
+            this.$el.find('.content-modal').html( this.parameters.template(attributes) );
+            this.$el.find('.inner-title-modal').html( this.parameters['titleConfirm'] );
+            this.$el.foundation('reveal', 'open');
 
             return this;
         },
@@ -88,7 +89,7 @@ app || (app = {});
                                 (resp.message !== undefined ? resp.message : '...')
                                 : resp.errors;
 
-                        if( _.isObject( resp.errors ) ){
+                        if( _.isObject( resp.errors ) ) {
 
                             var listError = '<ul>';
 
@@ -107,10 +108,10 @@ app || (app = {});
                         _.extend( _this.configAlert, config );
 
                         if( resp.success ){
-                            if( _this.parameters.callBack instanceof 'function' ) _this.parameters.callBack.call(null, true, _this.parameters.dataFilter);
+                            if( typeof _this.parameters.callBack == 'function' ) _this.parameters.callBack.call(null, true, _this.parameters.dataFilter);
                         }else{
                             window.Misc.showAlertBox( _this.configAlert );
-                            if( _this.parameters.callBack instanceof 'function' ) _this.parameters.callBack.call(null, false, _this.parameters.dataFilter);
+                            if( typeof _this.parameters.callBack == 'function' ) _this.parameters.callBack.call(null, false, _this.parameters.dataFilter);
                         }
                     }
                 });

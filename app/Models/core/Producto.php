@@ -148,6 +148,7 @@ class Producto extends BaseModel {
 	     			}
 	     		}
 	        break;
+
 	        case 'entity':
 		    	// Decrypt src-params
 		        list($codigo_usuario) = TuProyecto::decryptSrcParams(Input::get('srcparams-user'));
@@ -164,9 +165,18 @@ class Producto extends BaseModel {
            			$query->where('producto.codigo_estado', '=', Estado::getState('active'));
 				}
     		break;
+
     		case 'owner':
 					$query->where('producto.codigo_usuario', Auth::user()->codigo_usuario);
 	        break;
+
+	        case 'favorites':
+	        	if(Auth::check()) {
+					$query->where('wishlist_producto.codigo_usuario', '=', Auth::user()->codigo_usuario);
+					$query->where('wishlist_producto.codigo_estado', '=', Estado::getState('active'));
+	        	}
+	        break;
+
 		    default:
 	    		$query->where(function($query)
 	        	{
@@ -191,13 +201,14 @@ class Producto extends BaseModel {
 			$query->whereBetween('precio_producto',[Input::get('price_min'), Input::get('price_max')]);
 		}
 
-		// if(Input::has('points_min')){
-		// 	$query->whereBetween('puntos_producto',[Input::get('points_min'), Input::get('points_max')]);
-		// }
+		if(Input::has('points_min')){
+			$query->whereBetween('puntos_producto',[Input::get('points_min'), Input::get('points_max')]);
+		}
 
 		if(Input::has('category')){
 			$query->where('categoria_producto_insti.codigo_categoria_prod_insti', Input::get('category'));
 		}
+
 		if(Input::has('class_product')){
 			$query->where('producto.codigo_clase_producto', Input::get('class_product'));
 		}
