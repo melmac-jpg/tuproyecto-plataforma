@@ -204,22 +204,29 @@
 				<span class="dark-text"><%- domicilio_producto ? 'Si':'No' %></span>
 			</li>
 			<li>
-				<span class="gray-dark-text heavy-text text-bg"><%- precio_producto > 0 ? window.copCurrencyF.to(parseFloat(precio_producto)) : ''%></span>
-				<% if(precio_producto && puntos_producto) { %><span class="text-dmd gray-dark-text heavy-text">&bull;</span><% } %>
-				<span class="gray-dark-text heavy-text text-bg"><%= puntos_producto > 0 ? puntos_producto+' <span class="gray-light-text bold-text">puntos</span>' : ''%></span>
-			</li>
-			<li>
-				<div class="row">
-					<div class="mobile-8 small-6 tablet-4 columns end">
-						{!! Form::submit('Adquirir', ['class' => 'button small expand sky-blue btn-shadow radius']) !!}
+				<div class="panel-section-form gray-light-alt-bg">
+					<div class="row valign-middle">
+						<div class="mobile-5 small-4 medium-3 columns">
+							{!! Form::submit('Adquirir', ['class' => 'button small sky-blue btn-shadow radius expand btn-clean-margin']) !!}
+						</div>
+						<div class="mobile-7 small-8 medium-9 columns">
+				 			<span class="gray-dark-text heavy-text text-xbg"><%- precio_producto > 0 ? window.copCurrencyF.to(parseFloat(precio_producto)) : ''%></span>
+							<% if(precio_producto && puntos_producto) { %><span class="text-dmd gray-dark-text heavy-text">&bull;</span><% } %>
+							<span class="gray-dark-text heavy-text text-xbg"><%= puntos_producto > 0 ? puntos_producto+' <span class="gray-base-text normal-text">puntos</span>' : ''%></span>
+						</div>
 					</div>
 				</div>
 			</li>
 			<li>
-				<div class="row valign-middle">
-					<div class="mobile-2 tablet-3 columns"><input type="button" id='product-offer' name='product-offer'  value="Ofertar" class="button small expand sky-blue btn-shadow radius"></div>
-					<div class="mobile-5 tablet-3 columns ends">
-						<input type="text" name="precio_oferta" id="precio_oferta" value="" placeholder="Precio de la oferta" class="currency-mask-cop">
+				<div class="panel-section-form gray-light-alt-bg">
+					<div class="row valign-middle">
+						<div class="mobile-5 small-4 medium-3 columns">
+							<input type="button" id='product-offer' name='product-offer' value="Ofertar" class="button small sky-blue btn-shadow radius expand btn-clean-margin">
+						</div>
+						<div class="mobile-7 small-8 medium-9 columns input-field">
+				 			<input type="text" name="precio_oferta" id="precio_oferta" value="" class="ncurrency-mask-cop">
+							<label for="precio_oferta">Introduce un valor aquí (ej. $ 40.000)</label>
+						</div>
 					</div>
 				</div>
 			</li>

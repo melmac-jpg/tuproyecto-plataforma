@@ -29,7 +29,7 @@ app || (app = {});
             if( opts !== undefined && _.isObject(opts.parameters) )
                 this.parameters = _.extend({}, this.parameters, opts.parameters );
 
-            // Init Attributes
+            // Init attributes
             this.configAlert = {
                 'wrapper': '#main-wrap',
                 'closeTime': 6000,
@@ -49,17 +49,18 @@ app || (app = {});
             // extend attributes confirm window
             if( this.modal instanceof Backbone.Model ) _.extend(attributes, this.modal.toJSON(), this.parameters.dataFilter);
 
-            // delegate events
-            this.stopListening();
-            this.undelegateEvents();
-            this.delegateEvents({
-                'click .confirm-action': 'onConfirm'
-            });
-
             // Change modal title and content
             this.$el.find('.content-modal').html( this.parameters.template(attributes) );
             this.$el.find('.inner-title-modal').html( this.parameters['titleConfirm'] );
             this.$el.foundation('reveal', 'open');
+
+            // delegate events
+            this.stopListening();
+            this.undelegateEvents();
+            this.$el.off('click');
+            this.delegateEvents({
+                'click .confirm-action': 'onConfirm'
+            });
 
             return this;
         },

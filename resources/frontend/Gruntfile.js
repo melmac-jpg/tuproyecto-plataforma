@@ -534,7 +534,6 @@ module.exports = function(grunt) {
 							'./app/scripts/views/marketplace/productdetailgalleryimage.js',
 							'./app/scripts/views/marketplace/productgalleryimage.js',
 							'./app/scripts/views/marketplace/productgallery.js',
-							'./app/scripts/views/marketplace/productconfirmoffer.js',
 							'./app/scripts/views/marketplace/marketplacepurchaseactions.js',
 							'./app/scripts/views/marketplace/marketplacepayment.js',
 							'./app/scripts/views/calendar/eventitem.js',

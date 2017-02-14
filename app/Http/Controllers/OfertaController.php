@@ -56,29 +56,10 @@ class OfertaController extends Controller
 					abort(404);
 				}
 
-				$class = ClaseProducto::find($product->codigo_clase_producto);
-				if(!$class instanceof ClaseProducto) {
-					abort(404);
-				}
-
-				// Only units to validate product classes that require it
-				// if($class->manejo_unidades) {
-				// 	if( intval($request->get('unidades')) === 0) {
-				// 		return response()->json([ 'success' => false, 'errors' => Lang::get('validation.required', ['attribute' => 'unidades']) ]);
-				// 	}
-
-				// 	if( intval($request->get('unidades')) > $product->cantidad_producto) {
-				// 		return response()->json([ 'success' => false, 'errors' => Lang::get('purchase.units.insufficient', ['units' => $product->cantidad_producto]) ]);
-				// 	}
-				// }
-
 				DB::beginTransaction();
 				try {
 					// Purchase
 					$purchase->codigo_producto = $product->codigo_producto;
-					// if($class->manejo_unidades) {
-					// 	$purchase->unidad_producto = intval($request->get('unidades'));
-					// }
 					$purchase->valor_total_compra = $request->get('product_offer');
 					$purchase->codigo_usuario = Auth::user()->codigo_usuario;
 					$purchase->seg_codigo_usuario = $product->codigo_usuario;

@@ -74,7 +74,6 @@ app || (app = {});
 		*/
 		initialize : function ( opts ){
 			// Initialize resources
-
 			// Matches route proyecto
   			this.route(/^proyecto\/(empresas|proyectos|grupos|micontenido)\??(.*)?/, 'getProjectMain');
 

@@ -21,6 +21,12 @@
 				}
 			}
 
+			.card-product-detail-info {
+				.panel-section-form {
+					padding: rem-calc(15);
+				}
+			}
+
 			.product-img-main {
 				position: relative;
 				max-height: rem-calc(336);
@@ -54,9 +60,9 @@
 				> li {
 					label {
 						font: {
-							weight: 200;
+							weight: $font-weight-lighter;
 						}
-						color: $sky-blue;
+						// color: $sky-blue;
 						margin: 0;
 					}
 

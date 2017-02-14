@@ -79,7 +79,13 @@
 		@include('public.marketplace.form.templates')
 	@endif
 
+	{{-- content confirm sale agreement --}}
 	<script type="text/template" id="sale-agreement-confirm-tpl">
 		<p>Desea confirmar el acuerdo de negociación</p>
+	</script>
+
+	{{-- section Confirm Offer Product --}}
+	<script type="text/template" id="product-confirm-offer-tpl">
+		<p>{{ Lang::get('purchase.close.confirm') }}</p>
 	</script>
 @stop

@@ -429,6 +429,13 @@ html, html a {
 	}
 }
 
+.text-xbg {
+	font-size: rem-calc($text-large + 3) !important;
+	* {
+		font-size: rem-calc($text-large + 3);
+	}
+}
+
 // Style for headers
 // -----------------
 #{headers(all)} {

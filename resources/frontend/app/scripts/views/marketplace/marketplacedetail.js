@@ -38,8 +38,15 @@ app || (app = {});
 			this.likeList = new app.LikeList();
 			this.favoriteModel = new app.FavoriteModel();
 			this.gallery = new app.AttachmentList();
+			this.offerModel = new app.OfferModel();
 			this.$modalBase = $('#modal-base-tp');
 			this.$modalImageCrop = $('#modal-image-product');
+			this.configAlert = {
+                'wrapper': '#main-wrap',
+                'closeTime': 6000,
+                'speedOpen': 500,
+                'speedClose': 500
+            };
 
 			var _this = this;
 
@@ -157,7 +164,10 @@ app || (app = {});
 				window.initComponent.initLightBox();
 
 			if( typeof window.initComponent.initConfigForm == 'function' )
-				typeof window.initComponent.initConfigForm();
+				window.initComponent.initConfigForm();
+
+			if( typeof(window.initComponent.configInputMask) == 'function' && _.has($.fn, 'inputmask') )
+				window.initComponent.configInputMask();
 
 			// summary product for view more
 			window.Misc.showMore({'container': this.$('.text-summary-product'), 'maxlen': 350});
@@ -568,12 +578,58 @@ app || (app = {});
 
 			e.preventDefault();
 
+			var _this = this,
+				productOffer = this.$('#precio_oferta').val();
+
 			// Confirm Offer
-			this.confirmOffer = new app.ProductConfirmOfferView({
-				model:this.model,
+			this.confirmOffer = new app.ConfirmWindow({
+				model: this.model,
 				parameters: {
-				   'titleConfirm' : '¿Estás seguro que quieres ofertarlo?',
-				   'product_offer': this.$('#precio_oferta').val()
+					template: _.template( ($('#product-confirm-offer-tpl').html() || '') ),
+					titleConfirm : '¿Estás seguro que quieres ofertarlo?',
+					onConfirm: function () {
+						_this.offerModel.save({
+								'_token': $('meta[name="csrf-token"]').attr('content'),
+								'codigo_producto': _this.model.get('codigo_producto'),
+								'product_offer': productOffer
+							}, {
+							wait: true,
+							success: function(model, resp) {
+								// response success or error
+								var type = resp.success ? 'success' : 'alert',
+									text = resp.success ?
+										(resp.message !== undefined ? resp.message : '...')
+										: resp.errors;
+
+								if( _.isObject( resp.errors ) ){
+
+									var listError = '<ul>';
+
+									$.each(resp.errors, function(field, item) {
+										 listError += '<li>'+ item[0] +'</li>';
+									});
+									listError += '</ul>';
+
+									text = listError;
+								}
+
+								var config = {
+									'text': text,
+									'type': type
+								};
+								_.extend( _this.configAlert, config );
+
+								if( resp.success !== undefined ) {
+									if( resp.success ){
+										window.Misc.redirect( window.Misc.urlFull(Route.route( 'marketplace.compras.success', {purchase: resp.codigo_compra} )) );
+				                        return;
+									}else{
+										window.Misc.showAlertBox( _this.configAlert );
+									}
+								}
+							}
+						});
+					}
 				}
 			});
 			this.confirmOffer.render();
