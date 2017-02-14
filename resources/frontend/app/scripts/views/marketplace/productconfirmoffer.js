@@ -63,6 +63,8 @@ app || (app = {});
 		*/
 		onConfirm: function (e) {
 
+			var _this = this;
+
 			e.preventDefault();
 			this.$el.foundation('reveal', 'close');
 			this.offerModel.save(this.model, {
@@ -93,13 +95,13 @@ app || (app = {});
 						'text': text,
 						'type': type
 					};
-					_.extend( this.configAlert, config );
+					_.extend( _this.configAlert, config );
 
 					if( resp.success ){
 						window.Misc.redirect( window.Misc.urlFull(Route.route( 'marketplace.compras.success', {purchase: resp.codigo_compra} )) );
                                 return;
 					}else{
-						window.Misc.showAlertBox( this.configAlert );
+						window.Misc.showAlertBox( _this.configAlert );
 					}
 				}
 			});

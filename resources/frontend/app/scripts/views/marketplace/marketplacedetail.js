@@ -159,6 +159,9 @@ app || (app = {});
 			if( typeof window.initComponent.initConfigForm == 'function' )
 				typeof window.initComponent.initConfigForm();
 
+			if( typeof window.initComponent.configInputMask == 'function' && _.has($.fn, 'inputmask') )
+				window.initComponent.configInputMask();
+
 			// summary product for view more
 			window.Misc.showMore({'container': this.$('.text-summary-product'), 'maxlen': 350});
 		},
