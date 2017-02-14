@@ -226,6 +226,7 @@ app || (app = {});
 			this.marketplaceBrowseListView = new app.MarketplaceBrowseListView( {
 				collection: this.marketPlaceList,
 				parameters: {
+					tab: this.parameters.tab,
 					dataFilter: this.parameters.dataFilter
 			   }
 			} );

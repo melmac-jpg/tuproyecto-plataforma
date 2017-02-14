@@ -313,7 +313,7 @@
 								<li class="text-left">
 									<ul class="inline-list-items">
 										<li>
-											<span class="gray-dark-text heavy-text text-xlg"><%- precio_producto > 0 ? window.copCurrency(precio_producto) : ''%></span>
+											<span class="gray-dark-text heavy-text text-xlg"><%- precio_producto > 0 ? window.copCurrencyF.to(parseFloat(precio_producto)) : ''%></span>
 											<% if(precio_producto && puntos_producto) { %><span class="text-xlg gray-dark-text">&#47;</span><% } %>
 											<span class="gray-dark-text heavy-text text-xlg"><%= puntos_producto > 0 ? puntos_producto + '<em class="gray-light-text text-ms normal-text">Puntos</em>' : ''%></span>
 										</li>
@@ -350,7 +350,7 @@
 				<div class="bottom-item-mask hide-for-small-up">
 					<ul class="list-info-data no-bullet">
 						<li>
-							<span class="gray-dark-text heavy-text text-dmd"><%- precio_producto > 0 ? window.copCurrency(precio_producto) : ''%></span>
+							<span class="gray-dark-text heavy-text text-dmd"><%- precio_producto > 0 ? window.copCurrencyF.to(parseFloat(precio_producto)) : ''%></span>
 							<% if(precio_producto && puntos_producto) { %><span class="text-dmd gray-dark-text">&bull;</span><% } %>
 							<span class="gray-dark-text heavy-text text-dmd"><%= puntos_producto > 0 ? puntos_producto+' <em class="gray-light-text text-ms normal-text">pts.</em>' : ''%></span>
 						</li>
@@ -378,7 +378,7 @@
 			<div class="bottom-item-mask">
 				<ul class="list-info-data no-bullet">
 					<li>
-						<span class="gray-dark-text heavy-text text-xlg"><%- precio_producto > 0 ? window.copCurrency(precio_producto) : ''%></span>
+						<span class="gray-dark-text heavy-text text-xlg"><%- precio_producto > 0 ? window.copCurrencyF.to(parseFloat(precio_producto)) : ''%></span>
 						<% if(precio_producto && puntos_producto) { %><span class="text-xlg gray-dark-text">&bull;</span><% } %>
 						<span class="gray-dark-text heavy-text text-xlg"><%= puntos_producto > 0 ? puntos_producto+' <em class="gray-light-text text-xmd normal-text">pts.</em>' : ''%></span>
 					</li>
@@ -440,7 +440,7 @@
 										<label for="edit-gallery-product">Galería editable</label>
 									</div>
 								<% } %>
-								<div id="product-infobasic-container" class="editable-item edit-field" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:left" aria-expanded="false" data-edit-template="infobasic">
+								<div id="product-infobasic-container" class="editable-item">
 									{{-- Render info basic --}}
 								</div>
 							</div>
@@ -662,7 +662,7 @@
 						<ul class="no-bullet">
 							<li>
 								<% if( !_.isUndefined(valor_total_compra) && valor_total_compra > 0) { %>
-									<span class="lighter-text text-md"><%- window.copCurrency(parseFloat(valor_total_compra)) %></span>
+									<span class="lighter-text text-md"><%- window.copCurrencyF.to(parseFloat(valor_total_compra)) %></span>
 								<% } %>
 
 								<% if( !_.isUndefined(valor_total_puntos) && valor_total_puntos > 0) { %>
@@ -763,7 +763,7 @@
 						<ul class="no-bullet">
 							<li>
 								<% if( !_.isUndefined(valor_total_compra) && valor_total_compra > 0) { %>
-									<span class="lighter-text text-md"><%- window.copCurrency(parseFloat(valor_total_compra)) %></span>
+									<span class="lighter-text text-md"><%- window.copCurrencyF.to(parseFloat(valor_total_compra)) %></span>
 								<% } %>
 
 								<% if( !_.isUndefined(valor_total_puntos) && valor_total_puntos > 0) { %>
@@ -953,7 +953,7 @@
 																				<span class="text-md">{{ Auth::user()->correo_electronico }}</span>
 																			</li>
 																			<li>
-																				<span class="text-xlg dark-text heavy-text"><%- precio_producto > 0 ? window.copCurrency(precio_producto) : ''%></span>
+																				<span class="text-xlg dark-text heavy-text"><%- precio_producto > 0 ? window.copCurrencyF.to(parseFloat(precio_producto)) : ''%></span>
 																				<% if(precio_producto && puntos_producto) { %><span class="text-xlg dark-text">&bull;</span><% } %>
 																				<span class="text-xlg dark-text heavy-text"><%= puntos_producto > 0 ? puntos_producto+' <em class="gray-light-text text-dmd normal-text">puntos</em>' : ''%></span>
 																			</li>
@@ -1022,7 +1022,7 @@
 															<div class="bottom-item-list no-border">
 																<ul class="no-bullet options-bottom-item">
 																	<li>
-																		<span class="text-xlg dark-text heavy-text"><%- window.copCurrency(parseFloat(valor_total_compra)) %></span>
+																		<span class="text-xlg dark-text heavy-text"><%- window.copCurrencyF.to(parseFloat(valor_total_compra)) %></span>
 																	</li>
 																</ul>
 															</div>

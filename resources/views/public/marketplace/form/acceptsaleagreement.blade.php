@@ -75,13 +75,13 @@
 			<tbody>
 				<tr>
 					<td><%- sale.nombre_producto %></td>
-					<td><%- window.copCurrency(parseFloat(sale.valor_total_compra)) %></td>
-					<td><%- window.copCurrency(0) %></td>
+					<td><%- window.copCurrencyF.to(parseFloat(sale.valor_total_compra)) %></td>
+					<td><%- window.copCurrencyF.to(0) %></td>
 				</tr>
 				<tr>
 					<th class="dark-text">Total</th>
 					<td>&nbsp;</td>
-					<td><%- window.copCurrency(parseFloat(sale.valor_total_compra)) %></td>
+					<td><%- window.copCurrencyF.to(parseFloat(sale.valor_total_compra)) %></td>
 				</tr>
 			</tbody>
 		</table>

@@ -83,7 +83,7 @@ app || (app = {});
 			this.on( 'afterRender', this.afterRender );
 
 			// fetch sale
-			this.modelSale.fetch();
+			if( !_.isUndefined(this.modelSale.id) && !_.isNull(this.modelSale.id) ) this.modelSale.fetch();
         },
 
         /**

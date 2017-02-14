@@ -149,8 +149,7 @@ app || (app = {});
 			// replace data attributes
 			if( _.isObject(replaces) ) {
 				_.each(replaces, function (value, key) {
-					if( value == false )
-						data[ key ] = '';
+					if( value == false ) data[ key ] = '';
 				});
 			}else if( replaces.toLowerCase() == 'reset' ) {
 				this.parameters.dataFilter = {};
@@ -171,7 +170,6 @@ app || (app = {});
 					delete _this.parameters.dataFilter[key];
 				}
 			});
-
 
 			$formFilter.find(':submit').addClass('disabled');
 

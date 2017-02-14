@@ -16,6 +16,7 @@ app || (app = {});
 			//
 		},
 		parameters: {
+			tab: 'browse',
 			dataFilter: {}
 		},
 
@@ -67,12 +68,27 @@ app || (app = {});
 						'nameForm': '#form-filters-marketplace',
 						'callBackFilter': function (newDataFilter) {
 
-							app.AppRouter.navigate( Route.route('marketplace.index', newDataFilter), {trigger: false, replace: true} );
-							_this.trigger('getdata', newDataFilter, true);
-						},
-						'dataFilter': _.extend({
+							var routePath = {
+								'browse': 'marketplace.index',
+								'myProducts': 'marketplace.tab',
+								'myFavorites': 'marketplace.tab'
+							}, routeTab = {
+								'myProducts': 'misproductos',
+								'myFavorites': 'favoritos'
+							};
 
-						}, _this.parameters.dataFilter)
+							var parameters = newDataFilter;
+							if(routeTab[_this.parameters.tab]) _.extend( parameters, {tab:routeTab[_this.parameters.tab]} );
+
+							// navigate to route
+							app.AppRouter.navigate( Route.route(routePath[_this.parameters.tab], parameters), {trigger: false, replace: true} );
+
+							// filter new data
+							_this.trigger('getdata', _.extend({
+								type: _this.parameters.dataFilter['type']
+							}, newDataFilter), true);
+						},
+						'dataFilter': _.extend({}, delete _.clone(_this.parameters.dataFilter).type )
 					}
 				});
 			});
@@ -119,6 +135,8 @@ app || (app = {});
 
 			this.$postsWrap.html('');
 			this.collection.forEach( this.addOne, this );
+
+			$(window).scrollTop(0);
 		},
 
 		/**

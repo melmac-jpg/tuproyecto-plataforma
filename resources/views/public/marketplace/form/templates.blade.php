@@ -79,7 +79,7 @@
 			</div>
 		</div>
 		<div class="row">
-			<div class="columns small-12 input-field">
+			<div class="columns small-12">
 				<label>Cantidad</label>
 				<input type="text" name="cantidad_producto" id="quantity-buy" value="<%- cantidad_producto %>" class="spinner-quantity no-change validate" required pattern="greater_than_zero" />
 			</div>
@@ -150,7 +150,7 @@
 <script type="text/template" id="info-basic-product-tpl">
 	<h3 class="title-detail-product-main lighter-header clean-header dark-text">
 		<span class="field-text"><%- nombre_producto %></span>
-		<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
+		<button class="edit-field-button edit-field" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:left" aria-expanded="false" data-edit-template="infobasic"><i class="mdi mdi-pencil"></i></button>
 	</h3>
 </script>
 
@@ -204,7 +204,7 @@
 				<span class="dark-text"><%- domicilio_producto ? 'Si':'No' %></span>
 			</li>
 			<li>
-				<span class="gray-dark-text heavy-text text-bg"><%- precio_producto > 0 ? window.copCurrency(precio_producto) : ''%></span>
+				<span class="gray-dark-text heavy-text text-bg"><%- precio_producto > 0 ? window.copCurrencyF.to(parseFloat(precio_producto)) : ''%></span>
 				<% if(precio_producto && puntos_producto) { %><span class="text-dmd gray-dark-text heavy-text">&bull;</span><% } %>
 				<span class="gray-dark-text heavy-text text-bg"><%= puntos_producto > 0 ? puntos_producto+' <span class="gray-light-text bold-text">puntos</span>' : ''%></span>
 			</li>

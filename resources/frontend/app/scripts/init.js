@@ -2069,8 +2069,7 @@ var app = app || {};
 	// --------------------------------------------------------
 	// loadGlobalize
 	!(function () {
-		var _this = this,
-    		locale = 'es-CO';
+		var locale = 'es-CO';
 
 		// Use $.getJSON instead of $.get if your server is not configured to return the
 		// right MIME type for .json files.
@@ -2102,6 +2101,23 @@ var app = app || {};
 
         	// extend spinner widget jquery
         	extendSpinnerWidget();
+		});
+
+		// format with wNumb library
+		// -------------------------
+		window.copCurrencyF = wNumb({
+			mark: ',',
+			thousand: '.',
+			decimals: 0,
+			prefix: '$ ',
+			negativeBefore: '- '
+		});
+		window.dolarCurrencyF = wNumb({
+			mark: '.',
+			thousand: ',',
+			decimals: 0,
+			prefix: 'USD ',
+			negativeBefore: '- '
 		});
 	})();
 
