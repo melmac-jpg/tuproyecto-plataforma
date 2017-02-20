@@ -83,7 +83,12 @@
 	.browse-list-marketplaces {
 		padding-top: 0;
 
-		.bottom-item-mask {
+		.description-product-piece {
+			overflow: hidden;
+			max-height: rem-calc(75);
+		}
+
+		.bottom-item-mask, .bottom-item-list {
 			border: none;
 
 			.list-info-data {
@@ -93,6 +98,16 @@
 					}
 				}
 			}
+		}
+		.content-item-roster {
+			padding-bottom: rem-calc(48);
+		}
+
+		.bottom-item-roster {
+			position: absolute;
+			width: 99%;
+			left: 0px;
+			bottom: 0px;
 		}
 
 		.item-wrap-list {

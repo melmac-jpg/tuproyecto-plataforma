@@ -529,6 +529,7 @@ module.exports = function(grunt) {
 							'./app/scripts/views/marketplace/form/marketplaceeditsummary.js',
 							'./app/scripts/views/marketplace/form/marketplaceeditclassification.js',
 							'./app/scripts/views/marketplace/form/marketplaceeditdescription.js',
+							'./app/scripts/views/marketplace/form/marketplaceeditlocation.js',
 							'./app/scripts/views/marketplace/form/createsaleagreement.js',
 							'./app/scripts/views/marketplace/form/marketplaceagreementcar.js',
 							'./app/scripts/views/marketplace/productdetailgalleryimage.js',

@@ -786,13 +786,12 @@ app || (app = {});
 		* Init Main MarketPlace
 		*/
 		getMarketPlaceMain: function (queryString) {
-
 			var queries = this.parseQueryString(queryString);
 
 			var parameters = {
 				tab: 'browse',
 				action: '',
-				dataFilter: queries
+				dataFilter: _.extend({v:'list'}, queries)
 			};
 
 			// Render view marketplace base
@@ -893,7 +892,7 @@ app || (app = {});
 			var parameters = {
 				tab: 'myProducts',
 				action: '',
-				dataFilter: _.extend({type:'owner'}, queries)
+				dataFilter: _.extend({type:'owner',v:'list'}, queries)
 			};
 
 			// Render view marketplace base
@@ -910,7 +909,7 @@ app || (app = {});
 			var parameters = {
 				tab: 'myFavorites',
 				action: '',
-				dataFilter: _.extend({type:'favorites'}, queries)
+				dataFilter: _.extend({type:'favorites',v:'list'}, queries)
 			};
 
 			// Render view marketplace base

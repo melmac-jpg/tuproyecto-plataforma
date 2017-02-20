@@ -36,6 +36,11 @@
 	</div>
 </script>
 
+{{-- browse result count --}}
+<script type="text/template" id="browse-result-count-tpl">
+	<span class="gray-dark-text text-dmd bold-text"><%- from %> - <%- to %> <span class="lighter-text">de</span> <%- totalRecords %></span>
+</script>
+
 <script type="text/template" id="section-title-tpl">
 	<% if (_.isUndefined(subtitle) || _.isNull(subtitle)) { %>
 		<div class="row">

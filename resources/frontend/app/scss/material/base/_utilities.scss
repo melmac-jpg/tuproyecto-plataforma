@@ -71,6 +71,12 @@ hr {
 		size: inherit;
 	}
 }
+.divider {
+	border: 1px;
+	overflow: hidden;
+	background-color: $hr-border-color;
+	padding: 0px !important;
+}
 .vdivider {
 	width: 1px;
 	height: 100%;

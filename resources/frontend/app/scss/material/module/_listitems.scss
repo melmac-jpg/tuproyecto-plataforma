@@ -239,10 +239,20 @@ ul.list-info-data {
 	}
 }
 
+// browse settings items
+ul.settings-section-browse {
+	@include base-list-grid;
+	margin: rem-calc(20 0);
+}
+
 // ===========================
 // Styles for list and content
 // ===========================
 .content-data-list {
+
+	// .columns, [class*="column"] {
+	// 	position: static;
+	// }
 
 	// styles for mask browse list
 	ul.browse-list-mask {
@@ -316,6 +326,10 @@ ul.list-info-data {
 					padding: {
 						left: rem-calc(17);
 						right: rem-calc(17);
+					}
+
+					ul {
+						line-height: 1.1;
 					}
 				}
 

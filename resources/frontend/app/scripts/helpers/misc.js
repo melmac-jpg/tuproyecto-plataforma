@@ -779,7 +779,7 @@
 							'width': parentWidth,
 							'min-height': '30px',
 							'height': '100%',
-							'z-index': '1006'
+							'z-index': '99'
 						  }).find('.inner-spinner')
 							  .css({
 								'display': 'block',

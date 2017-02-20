@@ -113,7 +113,11 @@
 		<div class="small-4 tablet-6 medium-5 columns">
 			<ul class="inline-list-items text-right">
 				<li>
-					<a href="<%- Route.route('marketplace.compras.index') %>" class="text-skyblue upper-text text-lg normal-text">Volver a compras</a>
+					<% if(comprador) { %>
+						<a href="<%- Route.route('marketplace.compras.index') %>" class="text-skyblue upper-text text-lg normal-text">Volver a compras</a>
+					<% } else { %>
+						<a href="<%- Route.route('marketplace.ventas.index') %>" class="text-skyblue upper-text text-lg normal-text">Volver a ventas</a>
+					<% } %>
 				</li>
 				<% if(codigo_estado === window._tp.getState['active'] && comprador) { %>
 					<li>

@@ -93,6 +93,9 @@
 		color: #{$white};
 	}
 }
+%bgcolor-white {
+	background-color: #{$white} !important;
+}
 
 %color-alert {
 	color: #{$alert-color} !important;

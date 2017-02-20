@@ -45,16 +45,16 @@
 					<h4 class="thin-header sky-blue-text">Responsable</h4>
 					<p class="gray-dark-text text-md">Indique si el responsable de la actividad es el empresario/emprendedor o el asesor/provedor.</p>
 
-					<ul class="list-info-data no-bullet input-field">
-						<li>
-							<input type="radio" name="resp_actividad_acuerdo" value="resp_comprador_actividad" id="resp_comprador_actividad" class="filled-in" required data-abide-ignore>
+					<div class="row">
+						<div class="mobile-6 columns">
+							<input type="radio" name="resp_actividad_acuerdo" value="resp_comprador_actividad" id="resp_comprador_actividad" class="with-gap" required data-abide-ignore>
 							<label for="resp_comprador_actividad">Empresario</label>
-						</li>
-						<li>
-							<input type="radio" name="resp_actividad_acuerdo" value="resp_proveedor_actividad" id="resp_proveedor_actividad" class="filled-in" required data-abide-ignore>
+						</div>
+						<div class="mobile-6 columns">
+							<input type="radio" name="resp_actividad_acuerdo" value="resp_proveedor_actividad" id="resp_proveedor_actividad" class="with-gap" required data-abide-ignore>
 							<label for="resp_proveedor_actividad">Provedor</label>
-						</li>
-					</ul>
+						</div>
+					</div>
 				</div>
 				<div class="tablet-6 columns">
 					<h4 class="thin-header sky-blue-text">No. de sesiones de trabajo virtuales</h4>
@@ -67,9 +67,24 @@
 					</div>
 				</div>
 			</div>
+			<div class="row">
+				<div class="tablet-6 columns end">
+					<h4 class="thin-header sky-blue-text">Fechas</h4>
+					<div class="row">
+						<div class="mobile-6 columns input-field">
+							<input type="text" name="fecha_inicial_actividad_acuerdo" id="fecha_inicial_actividad_acuerdo" value="" required pattern="date" class="datepk" data-abide-ignore>
+							<label for="fecha_inicial_actividad_acuerdo">Fecha inicio</label>
+						</div>
+						<div class="mobile-6 columns input-field">
+							<input type="text" name="fecha_final_actividad_acuerdo" id="fecha_final_actividad_acuerdo" value="" required pattern="date" class="datepk" data-abide-ignore>
+							<label for="fecha_final_actividad_acuerdo">Fecha inicio</label>
+						</div>
+					</div>
+				</div>
+			</div>
 
 			<div class="row">
-				<div class="small-12 columns text-right">
+				<div class="small-12 columns text-center">
 					<a id="add-agreement-activity" class="button xtiny sky-blue radius btn-shadow btn-lowerc btn-clean-margin text-dmd"><i class="mdi mdi-plus mdi-24 vcenter"></i>Agregar</a>
 				</div>
 			</div>
@@ -80,11 +95,13 @@
 				<table id="sale-agreement-activities" class="strip-separate align-top responsive-table">
 					<thead>
 						<tr>
-							<th style="width:40%" class="dark-text">Actividades a desarrollar</th>
-							<th style="width:17%" class="dark-text">Responsable</th>
-							<th style="width:17%" class="dark-text">No. sesiones trabajo presencial</th>
-							<th style="width:17%" class="dark-text">No. sesiones trabajo virtual</th>
-							<th style="width:9%" class="dark-text">&nbsp;</th>
+							<th style="width:30%" class="dark-text">Actividades a desarrollar</th>
+							<th style="width:13%" class="dark-text">Responsable</th>
+							<th style="width:13%" class="dark-text">Fecha inicio</th>
+							<th style="width:13%" class="dark-text">Fecha fin</th>
+							<th style="width:13%" class="dark-text">No. sesiones trabajo presencial</th>
+							<th style="width:13%" class="dark-text">No. sesiones trabajo virtual</th>
+							<th style="width:5%" class="dark-text">&nbsp;</th>
 						</tr>
 					</thead>
 					<tbody>
@@ -109,7 +126,7 @@
 				</div>
 			</div>
 			<div class="row">
-				<div class="small-12 columns text-right">
+				<div class="small-12 columns text-center">
 					<a id="add-agreement-deliverable" class="button xtiny sky-blue radius btn-shadow btn-lowerc btn-clean-margin text-dmd"><i class="mdi mdi-plus mdi-24 vcenter"></i>Agregar</a>
 				</div>
 			</div>
@@ -161,7 +178,7 @@
 			</div>
 
 			<div class="row">
-				<div class="small-12 columns text-right">
+				<div class="small-12 columns text-center">
 					<a id="add-agreement-adviser" class="button xtiny sky-blue radius btn-shadow btn-lowerc btn-clean-margin text-dmd"><i class="mdi mdi-plus mdi-24 vcenter"></i>Agregar</a>
 				</div>
 			</div>

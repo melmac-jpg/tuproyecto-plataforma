@@ -121,6 +121,28 @@
 	{!! Form::close() !!}
 </script>
 
+<script type="text/template" id="edit-product-location-form-tpl">
+	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-product-location') ) !!}
+		<div class="row">
+			<div class="small-12 columns input-field">
+				<select name="codigo_ciudad" class="browser-default choice-select" required data-placeholder="Seleccione una ubicación" placeholder="Seleccione una ubicación">
+					<option value=""></option>
+					@foreach( App\Ciudad::getCities() as $city)
+						<option value="{{ $city->key }}" <%- 'codigo_ciudad' == '{{ $city->key }}' ? 'selected': ''%> >{{ $city->value }}</option>
+					@endforeach
+				</select>
+				<label>Ciudad:</label>
+			</div>
+		</div>
+
+		<div class="row">
+			<div class="columns mobile-4 mobile-offset-8 tablet-3 tablet-offset-9">
+				{!! Form::submit('Guardar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) !!}
+			</div>
+		</div>
+	{!! Form::close() !!}
+</script>
+
 {{-- --------------------------- --}}
 {{-- for edit sections templates --}}
 {{-- --------------------------- --}}
@@ -218,17 +240,17 @@
 				</div>
 			</li>
 			<li>
-				<div class="panel-section-form gray-light-alt-bg">
-					<div class="row valign-middle">
+				<fieldset class="panel-section-form gray-light-alt-bg" name="fields_product_offer">
+					<div class="row col-equal-height align-bottom">
 						<div class="mobile-5 small-4 medium-3 columns">
-							<input type="button" id='product-offer' name='product-offer' value="Ofertar" class="button small sky-blue btn-shadow radius expand btn-clean-margin">
+							<input type="button" id='product-offer' value="Ofertar" class="button small sky-blue btn-shadow radius expand btn-clean-margin">
 						</div>
 						<div class="mobile-7 small-8 medium-9 columns input-field">
-				 			<input type="text" name="precio_oferta" id="precio_oferta" value="" class="ncurrency-mask-cop">
+				 			<input type="text" name="precio_oferta" id="precio_oferta" value="" required data-abide-ignore class="currency-mask-cop">
 							<label for="precio_oferta">Introduce un valor aquí (ej. $ 40.000)</label>
 						</div>
 					</div>
-				</div>
+				</fieldset>
 			</li>
 		</ul>
 	{!! Form::close() !!}
@@ -244,4 +266,17 @@
 	<div class="field-editing">
 		{{-- Render template edit form--}}
 	</div>
+</script>
+
+{{-- Info Location product template --}}
+<script type="text/template" id="info-location-product-tpl">
+	<span class="gray-base-text text-lg normal-text field-text">
+		<% if(!_.isUndefined(nombre_ciudad) && !_.isNull(nombre_ciudad)) { %>
+			<i class="mdi mdi-map-marker-radius mdi-21 vcenter"></i>
+			<span class="bold-text dark-text"><%- nombre_ciudad %></span>, <%- nombre_pais %>
+		<% }else { %>
+			<span class="edit-no-result text-dmd">Ciudad, País</span>
+		<% } %>
+	</span>
+	<button class="edit-field-button edit-field" data-dropdown="drop-edit-form-alt" aria-controls="drop-edit-form-alt" data-options="align:right" aria-expanded="false" data-edit-template="infolocation"><i class="mdi mdi-pencil"></i></button>
 </script>

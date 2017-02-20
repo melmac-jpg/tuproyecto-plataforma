@@ -135,12 +135,29 @@ ul.social-box-icons {
 // ------------------------
 .stars-rating:not(old) {
 
-	> label:hover,
-	> label:hover ~ label,
 	&:not(:hover) > :checked ~ label {
 
 		i[class*=star] {
 			color: #{$secondary-color};
+		}
+	}
+
+	&.readonly {
+		> :checked ~ label {
+
+			i[class*=star] {
+				color: #{$secondary-color};
+			}
+		}
+	}
+
+	&:not(.readonly) {
+		> label:hover,
+		> label:hover ~ label {
+
+			i[class*=star] {
+				color: #{$secondary-color};
+			}
 		}
 	}
 }
