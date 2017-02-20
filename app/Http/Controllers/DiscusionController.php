@@ -51,7 +51,7 @@ class DiscusionController extends Controller
      */
     public function store(Request $request)
     {
-        // 
+        //
     }
 
     /**
@@ -69,7 +69,6 @@ class DiscusionController extends Controller
         }
 
         $discussion = Discusion::getDataDiscussion($codigo_discusion);
-
         if(!$discussion instanceof Discusion) {
             abort(404);
         }
@@ -78,18 +77,18 @@ class DiscusionController extends Controller
             case 'advice':
                 $advice = Asesoria::find($discussion->codigo_asesoria);
                 if(!in_array(Auth::user()->codigo_usuario, $advice->getAllowedUsers())) {
-                    abort(403);    
+                    abort(403);
                 }
             break;
             default:
-                // 
+                //
             break;
         }
 
         if ($request->ajax()) {
             return response()->json(Discusion::buildDiscussion(Discusion::getDataDiscussion($discussion->codigo_discucion)));
         }
-        return view('core/discussion/main');    
+        return view('core/discussion/main');
     }
 
     /**

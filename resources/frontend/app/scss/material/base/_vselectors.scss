@@ -93,6 +93,9 @@
 		color: #{$white};
 	}
 }
+%bgcolor-white {
+	background-color: #{$white} !important;
+}
 
 %color-alert {
 	color: #{$alert-color} !important;
@@ -182,6 +185,26 @@
 }
 %bgcolor-gray-dark {
 	background-color: #{$gray-dark} !important;
+}
+
+%color-gray-lighter-alt {
+	color: #{$gray-lighter-alt} !important;
+	* {
+		color: #{$gray-lighter-alt};
+	}
+}
+%bgcolor-gray-lighter-alt {
+	background-color: #{$gray-lighter-alt} !important;
+}
+
+%color-gray-light-alt {
+	color: #{$gray-light-alt} !important;
+	* {
+		color: #{$gray-light-alt};
+	}
+}
+%bgcolor-gray-light-alt {
+	background-color: #{$gray-light-alt} !important;
 }
 
 %font-mdi {

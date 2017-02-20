@@ -50,8 +50,8 @@
 						<i class="mdi mdi-email prefix"></i>
 						{!! Form::text('correo_electronico', Input::old('correo_electronico'), [
 							'id' => 'correo_electronico',
-							'required' => 'required',
 							'class' => 'validate',
+							'required' => 'required',
 							'pattern' => 'email'
 						])
 						!!}
@@ -62,8 +62,8 @@
 					<div class="small-12 columns input-field">
 						<i class="mdi mdi-lock prefix"></i>
 						{!! Form::password('password', [
-							'required' => 'required',
-							'class' => 'validate'
+							'class' => 'validate',
+							'required' => 'required'
 						])
 						!!}
 						<label for="password" data-error="Campo obligatorio.">Contraseña</label>

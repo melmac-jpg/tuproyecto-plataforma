@@ -135,12 +135,29 @@ ul.social-box-icons {
 // ------------------------
 .stars-rating:not(old) {
 
-	> label:hover,
-	> label:hover ~ label,
 	&:not(:hover) > :checked ~ label {
 
 		i[class*=star] {
 			color: #{$secondary-color};
+		}
+	}
+
+	&.readonly {
+		> :checked ~ label {
+
+			i[class*=star] {
+				color: #{$secondary-color};
+			}
+		}
+	}
+
+	&:not(.readonly) {
+		> label:hover,
+		> label:hover ~ label {
+
+			i[class*=star] {
+				color: #{$secondary-color};
+			}
 		}
 	}
 }
@@ -602,11 +619,24 @@ textarea.materialize-textarea {
 // range
 // ----------
 .noUi-connect {
-	background-color: #{$secondary-color};
+	background-color: #{$secondary-bg-color};
 }
 .noUi-target {
 	.noUi-handle {
-		background-color: #{$secondary-color};
+		background-color: #{$secondary-bg-color};
+	}
+
+	.range-label {
+		background-color: #{$secondary-bg-color};
+	}
+
+	.noUi-active {
+		.range-label {
+
+			&:after {
+				border-top-color:  #{$secondary-color};
+			}
+		}
 	}
 }
 

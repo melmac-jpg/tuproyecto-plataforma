@@ -1,5 +1,5 @@
 /**
-* Class PurchaseModel extend of Backbone Model
+* Class PurchaseModel extends of Backbone Model
 * @author TuProyecto || Desarrollador : @dropecamargo
 * @link http://TuProyecto.com
 */

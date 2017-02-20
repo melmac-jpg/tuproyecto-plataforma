@@ -75,8 +75,8 @@
 		<div class="small-4 columns input-field">
 			{!! Form::text('correo_electronico', null, [
 				'id' => 'fld-email-register',
-				'required' => 'required',
 				'class' => 'validate',
+				'required' => 'required',
 				'pattern' => 'email'
 			]) !!}
 			<label for="correo_electronico" data-error="E-mail incorrecto.">E-mail</label>
@@ -84,8 +84,8 @@
 		<div class="small-4 columns input-field">
 			{!! Form::password('password', [
 				'id' => 'password',
-				'required' => 'required',
 				'class' => 'validate',
+				'required' => 'required',
 				'pattern' => 'alpha_num_dash'
 			]) !!}
 			<label for="password" data-error="La clave solo acepta caracteres alfanuméricos sin acentos, ni caracteres extraños.">Contraseña</label>
@@ -93,7 +93,6 @@
 		<div class="small-4 columns input-field">
 			{!! Form::password('password_confirmation', [
 				'required' => 'required',
-				'class' => 'validate',
 				'pattern' => 'alpha_num_dash',
 				'data-equalto' => 'password'
 			]) !!}

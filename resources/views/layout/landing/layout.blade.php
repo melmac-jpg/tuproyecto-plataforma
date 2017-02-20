@@ -26,6 +26,7 @@
 		{{-- js libraries --}}
 	    <script>window.document.url = "{{ URL::to('/') }}";</script>
 		{{-- Libraries so: jQuery, underscore, backbone --}}
+
 		{!! HTML::script('js/vendor/vendor-landing.min.js') !!}
 		{!! HTML::script('js/landing.min.js') !!}
 

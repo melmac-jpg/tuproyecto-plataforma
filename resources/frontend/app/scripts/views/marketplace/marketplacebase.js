@@ -50,6 +50,7 @@ app || (app = {});
 			});
 
 			// Events Listeners
+			this.listenTo(this.marketPlaceList, 'update', this.render);
 			this.on('beforeRender', this.beforeRender);
 			this.on('afterRender', this.afterRender);
 		},
@@ -58,11 +59,11 @@ app || (app = {});
 		* Render View Element
 		*/
 		render: function () {
-
 			// Initialize Attributes
 			var attributes = {};
 			attributes.tab = this.parameters.tab;
 			attributes.action = this.parameters.action;
+			attributes['dataFilter'] = this.parameters.dataFilter;
 
 			this.$el.html( this.template(attributes) );
 
@@ -223,12 +224,13 @@ app || (app = {});
 			}
 
 			// Intance and get Data of MarketPlace list view
-			this.marketplaceBrowseListView = new app.MarketplaceBrowseListView( {
+			this.marketplaceBrowseListView = new app.MarketplaceBrowseListView({
 				collection: this.marketPlaceList,
 				parameters: {
+					tab: this.parameters.tab,
 					dataFilter: this.parameters.dataFilter
 			   }
-			} );
+			});
 			this.marketplaceBrowseListView.render();
 			this.marketplaceBrowseListView.trigger('getdata');
 		},

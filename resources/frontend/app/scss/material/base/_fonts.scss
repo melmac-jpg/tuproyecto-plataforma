@@ -334,7 +334,7 @@ html, html a {
 	font-weight: $font-weight-bold !important;
 }
 .heavy-text {
-	font-weight: 700 !important;
+	font-weight: 800 !important;
 }
 
 // styles text transform
@@ -426,6 +426,13 @@ html, html a {
 	font-size: rem-calc($text-large + 2) !important;
 	* {
 		font-size: rem-calc($text-large + 2);
+	}
+}
+
+.text-xbg {
+	font-size: rem-calc($text-large + 3) !important;
+	* {
+		font-size: rem-calc($text-large + 3);
 	}
 }
 

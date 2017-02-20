@@ -92,8 +92,40 @@
 	@extend %color-gray-dark;
 }
 
+.gray-lighter-alt-text {
+	@extend %color-gray-lighter-alt;
+}
+
+.gray-light-alt-text {
+	@extend %color-gray-light-alt;
+}
+
 // c. background colors box
 // ------------------------
+.white-bg {
+	@extend %bgcolor-white;
+}
+
 .sky-blue-bg {
 	@extend %bgcolor-sky-blue;
+}
+
+.gray-base-bg {
+	@extend %bgcolor-gray-base;
+}
+
+.gray-light-bg {
+	@extend %bgcolor-gray-light;
+}
+
+.gray-dark-bg {
+	@extend %bgcolor-gray-dark;
+}
+
+.gray-lighter-alt-bg {
+	@extend %bgcolor-gray-lighter-alt;
+}
+
+.gray-light-alt-bg {
+	@extend %bgcolor-gray-light-alt;
 }

@@ -13,14 +13,22 @@ app || (app = {});
 
 		tagName: 'li',
 		template: _.template( ($('#product-item-list-tpl').html() || '') ),
+		templateViewList: _.template( ($('#product-roster-list-tpl').html() || '') ),
 		events: {
+			//
 		},
-		dataFilter: {},
+		parameters: {
+			dataFilter: {}
+		},
 
 		/**
 		* Constructor Method
 		*/
-		initialize: function(){
+		initialize: function(opts){
+			// extends parameters
+			if( opts !== undefined && _.isObject(opts.parameters) )
+				this.parameters = $.extend({}, this.parameters, opts.parameters);
+
 			//Init Attributes
 			this.favoriteModel = new app.FavoriteModel();
 
@@ -34,7 +42,10 @@ app || (app = {});
 		render: function(){
 
 			var attributes = this.model.toJSON();
-			this.$el.html( this.template(attributes) );
+			this.$el.html(
+				this.parameters.dataFilter.v == 'list' ? this.templateViewList(attributes)
+					: this.template(attributes)
+			);
 
 			this.buttonsActions = this.$('#buttons-marketplace-product-action');
 
@@ -56,6 +67,10 @@ app || (app = {});
 					srcparams: this.model.get('srcparams')
 				}
 			});
+
+			// reload plugins
+			if( typeof window.initComponent.configEllipsis == 'function' && _.has($.fn, 'dotdotdot') )
+				window.initComponent.configEllipsis();
 
 			return this;
 		}

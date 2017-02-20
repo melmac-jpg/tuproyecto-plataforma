@@ -14,9 +14,16 @@ app || (app = {});
         urlRoot: function () {
             return window.Misc.urlFull( Route.route('marketplace.ventas.acuerdo.index') );
         },
-        idAttribute: 'codigo_agreement',
+        idAttribute: 'codigo_acuerdo_compra',
         defaults: {
-            'url_agreement': '',
+            'alcance_acuerdo_compra': '',
+            'resultados_acuerdo_compra': '',
+            'actividad_acuerdo': [],
+            'asesor_acuerdo': [],
+            'entregable_acuerdo': [],
+            'codigo_compra': null,
+            'comprador': false,
+            'codigo_estado': ''
         },
 
         /**

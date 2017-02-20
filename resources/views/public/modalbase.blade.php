@@ -63,7 +63,7 @@
                 <a href="#" class="close-reveal-modal button secondary white btn-shadow radius tiny expand">Cancelar</a>
             </div>
             <div class="small-12 medium-3 columns end">
-                <a href="#" class="button white tiny btn-shadow expand radius confirm-action">Confirmar</a>
+                <a href="#" class="button white-skyblue tiny btn-shadow expand radius confirm-action">Confirmar</a>
             </div>
         </div>
 	</div>

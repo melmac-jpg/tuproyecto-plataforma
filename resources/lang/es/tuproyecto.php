@@ -43,5 +43,13 @@ return [
 		'titlesurvey' => 'Aplicación',
 		'titlecomment' => 'Comentario',
 		'success' => '¡Gracias! Tu evaluación ha sido registrada exitosamente.'
+	],
+
+	// Marketplace
+	'marketplace' => [
+		'agreement' => [
+			'create' => 'El acuerdo de compra de servicio se ha registrado, ahora debes esperar a que el comprador realice algún comentario (si lo tiene) o acepte el acuerdo para comenzar a trabajar en tu servicio. Recibirás una notificación en tu correo cuando esto ocurra.',
+			'confirmed' => 'Has aceptado el acuerdo registrado por el proveedor, deberás esperar a que iNNpulsa Colombia apruebe el acuerdo al que han llegado. Recibirás una notificación en tu correo cuando esto acurra.'
+		]
 	]
 ];

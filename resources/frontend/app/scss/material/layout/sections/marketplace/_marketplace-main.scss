@@ -27,10 +27,10 @@
 	}
 
 	// trending marketplace
-	#content-trending-marketplace {
-		// background-color: $white;
-		// border-bottom: 1px solid $hr-border-color;
-		// padding: rem-calc(0 0 30);
+	#content-marketplace-trending-list {
+		padding: {
+			bottom: rem-calc(15);
+		}
 	}
 
 	// content create seller
@@ -90,7 +90,7 @@
 	#marketplace-content-main {
 
 		.section-content-marketplace {
-			padding-top: rem-calc(15);
+			// padding-top: rem-calc(15);
 		}
 	}
 

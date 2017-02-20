@@ -165,6 +165,9 @@ var app = app || {};
 			$('select').material_select();
 			$('input[data-abide-validator*=maxLength], textarea[data-abide-validator*=maxLength], input[length], textarea[length]').characterCounter();
 
+			// reload plugins
+			$('select').trigger('change.select2');
+
 			$(document).off('focus blur', '.tagsinput input');
 			$(document).on('focus', '.tagsinput input', function (e) {
 
@@ -978,7 +981,7 @@ var app = app || {};
 			$(document).off('invalid.fndtn.abide valid.fndtn.abide', 'form[data-abide]');
 			$(document).on('invalid.fndtn.abide valid.fndtn.abide', 'form[data-abide]', function (e) {
 
-				var $invalid_fields = $(this).find('[data-invalid]:not([type="submit"])');
+				var $invalid_fields = $(this).find('[data-invalid]:not([type="submit"]), .invalid:not([type="submit"])');
 
 				_this.validateFields($invalid_fields);
 			})
@@ -990,6 +993,7 @@ var app = app || {};
 
 				var id = this.getAttribute('id'),
                 	eqTo = form.find('[data-equalto="'+ id +'"]');
+
 	            // old settings fallback
 	            // will be deprecated with F6 release
 	            if (settings.validate_on_blur && settings.validate_on_blur === true) {
@@ -1061,7 +1065,7 @@ var app = app || {};
 					$fieldValid.toggleClass('invalid', invalidClass);
 				}
 
-				if( !invalidClass ) _return = invalidClass;
+				invalidClass || (_return = invalidClass);
 			});
 
 			return _return;
@@ -1147,8 +1151,6 @@ var app = app || {};
 					var atts = { id: $(el).attr('id') };
 
 					swfobject.embedSWF( urlVideo +"&enablejsapi=1&playerapiid="+ atts.id +"&autoplay=1", atts.id, "560", "400", "8", null, null, params, atts);
-
-
 				});
 			});
 
@@ -1441,7 +1443,7 @@ var app = app || {};
 					var $el = $(el);
 					var spinner = {};
 
-					if( !$el.sspinner( "instance" ) ){
+					if( !$el.sspinner( "instance" ) ) {
 						spinner = $el.sspinner(config[selector]);
 
 						if( $el.val() == '' )
@@ -1454,6 +1456,8 @@ var app = app || {};
 								alias: 'currencySubmit'
 							})
 						}
+					}else if( $el.val() == '' ) {
+						$el.sspinner( "value", 0 );
 					}
 
 					// if no change
@@ -1732,6 +1736,7 @@ var app = app || {};
 						if (unmaskedValue === "" && opts.nullable === true) {
 							return unmaskedValue;
 						}
+
 						var processValue = maskedValue.replace(opts.prefix, "");
 						processValue = processValue.replace(opts.suffix, "");
 						processValue = processValue.replace(new RegExp(Inputmask.escapeRegex(opts.groupSeparator), "g"), "");
@@ -1956,7 +1961,18 @@ var app = app || {};
 
 		configUiSlider: function () {
 
-			var _this = this;
+			var _this = this,
+				priceFormat = wNumb({
+					mark: ',',
+					thousand: '.',
+					decimals: 0,
+					prefix: '$'
+				}),
+				pointFormat = wNumb({
+					thousand: '.',
+					decimals: 0,
+					postfix: '/pts.'
+				});
 
 			var config = {
 				'.range-price': {
@@ -1969,18 +1985,8 @@ var app = app || {};
 						'max': 50000000
 					},
 					behaviour: 'tap-drag',
-					pips: {
-						mode: 'positions',
-						values: [0,100],
-						density: 100,
-						stepped: true,
-						format: wNumb({
-							mark: ',',
-							thousand: '.',
-							decimals: 0,
-							prefix: '$'
-						})
-					}
+					tooltips: true,
+					format: priceFormat
 				},
 
 				'.range-points': {
@@ -1993,17 +1999,8 @@ var app = app || {};
 						'max': 50000000
 					},
 					behaviour: 'tap-drag',
-					pips: {
-						mode: 'positions',
-						values: [0,100],
-						density: 100,
-						stepped: true,
-						format: wNumb({
-							thousand: '.',
-							decimals: 0,
-							postfix: '/P.'
-						})
-					}
+					tooltips: true,
+					format: pointFormat
 				}
 			}
 
@@ -2017,19 +2014,19 @@ var app = app || {};
 						// refrest the values for range price
 						if( selector == '.range-price' || selector == '.range-points' ) {
 
-							$elRange.css('margin-bottom', '45px');
+							$elRange.css('margin-bottom', '25px');
 
 							var inputsRange = $elRange.data('inputrange').split(',');
 
 							// get update event to range
-							elRange.noUiSlider.on('change', function( values, handle ) {
+							elRange.noUiSlider.on('slide', function( values, handle ) {
 
 								if( inputsRange.length > handle ) {
 
 									if( $('#'+ inputsRange[handle]).inputmask('hasMaskedValue') ) {
-										$('#'+ inputsRange[handle]).inputmask('setvalue', parseFloat(values[handle]));
+										$('#'+ inputsRange[handle]).inputmask('setvalue', priceFormat.from(values[handle]));
 									}else {
-										$('#'+ inputsRange[handle]).val( parseFloat(values[handle]) );
+										$('#'+ inputsRange[handle]).val( priceFormat.from(values[handle]) );
 									}
 
 									_this.initConfigForm();
@@ -2041,7 +2038,7 @@ var app = app || {};
 
 								$( inputsRange.map(function (selectInput) {
 									return '#'+ selectInput;
-								}).join(',') ).on('change', function (e) {
+								}).join(',') ).on('keyup change', function (e) {
 
 									var setRangeVal = [null, null];
 
@@ -2073,8 +2070,7 @@ var app = app || {};
 	// --------------------------------------------------------
 	// loadGlobalize
 	!(function () {
-		var _this = this,
-    		locale = 'es-CO';
+		var locale = 'es-CO';
 
 		// Use $.getJSON instead of $.get if your server is not configured to return the
 		// right MIME type for .json files.
@@ -2106,6 +2102,23 @@ var app = app || {};
 
         	// extend spinner widget jquery
         	extendSpinnerWidget();
+		});
+
+		// format with wNumb library
+		// -------------------------
+		window.copCurrencyF = wNumb({
+			mark: ',',
+			thousand: '.',
+			decimals: 0,
+			prefix: '$ ',
+			negativeBefore: '- '
+		});
+		window.dolarCurrencyF = wNumb({
+			mark: '.',
+			thousand: ',',
+			decimals: 0,
+			prefix: 'USD ',
+			negativeBefore: '- '
 		});
 	})();
 

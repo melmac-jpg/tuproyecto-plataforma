@@ -773,12 +773,13 @@
 					$(elm).css({
 							'display': 'block',
 							'position': 'absolute',
+							'opacity': '0.99',
 							'top': '0px',
 							'left': '0px',
 							'width': parentWidth,
 							'min-height': '30px',
 							'height': '100%',
-							'z-index': '1006'
+							'z-index': '99'
 						  }).find('.inner-spinner')
 							  .css({
 								'display': 'block',
@@ -1120,7 +1121,7 @@
 		,   stripTags: function (str, tags) {
 
 			tags || (tags = 'a-z0-9');
-			if( str === null || str === undefined)
+			if( str === null || str === undefined )
 				return str;
 
 			// var pattern = /(<\?[a-z]*(\s[^>]*)?\?(>|$)|<!\[[a-z]*\[|\]\]>|<!DOCTYPE[^>]*?(>|$)|<\!\-\-[\s\S]*?(\-\->|$)|<[a-z\?\!\/]([a-z0-9\_\:\.])*(\s[^>]*)?(>|$))/gi;

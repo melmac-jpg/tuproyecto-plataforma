@@ -105,7 +105,7 @@ img.no-image {
 	@include border-radius(50%);
 	border: 2px solid $white;
 	@include box-shadow(2px 2px 10px rgba($black, .3));
-	margin-right: rem-calc(8);
+	margin-right: rem-calc(10);
 
 	img {
 		width: rem-calc(50);
