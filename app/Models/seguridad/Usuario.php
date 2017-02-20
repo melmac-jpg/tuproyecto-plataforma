@@ -575,11 +575,19 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 
 	public function getAveragePurchase($type)
    	{
-   		return $this->promediocompra()->select('nombre_item_evaluacion_compra', 'valor_promedio')
-   			->join('core.item_evaluacion_compra', 'promedio_compra.codigo_item_evaluacion_compra', '=', 'item_evaluacion_compra.codigo_item_evaluacion_compra')
-   			->where('item_evaluacion_compra.tipo_item_evaluacion_compra', '=', $type)
-   			->where('item_evaluacion_compra.codigo_estado', '=', Estado::getState('active'))
-   			->orderby('nombre_item_evaluacion_compra','asc')->get()->toArray();
+   		$query = ItemEvaluacionCompra::query();
+		$query->select('nombre_item_evaluacion_compra',  DB::raw("COALESCE(valor_promedio, 0) as valor_promedio "));
+
+		$query->leftjoin('core.promedio_compra', function($join) {
+			$join->on('item_evaluacion_compra.codigo_item_evaluacion_compra', '=', 'promedio_compra.codigo_item_evaluacion_compra');
+			$join->where('promedio_compra.codigo_usuario', '=', $this->codigo_usuario);
+        });
+
+        $query->where('item_evaluacion_compra.codigo_estado', '=', Estado::getState('active'));
+        $query->where('item_evaluacion_compra.tipo_item_evaluacion_compra', '=', $type);
+   		$query->orderby('nombre_item_evaluacion_compra','asc');
+
+   		return $query->get()->toArray();
    	}
 
     public function getAllowedUsers()

@@ -22,6 +22,14 @@
 						<li>
 							<div class="row">
 								<div class="small-12 columns input-field">
+									<input type="text" name="name_provider" id="nombre_proveedor" value="<%- '' %>" class="keyup-search">
+									<label for="nombre_proveedor">Nombre del proveedor</label>
+								</div>
+							</div>
+						</li>
+						<li>
+							<div class="row">
+								<div class="small-12 columns input-field">
 									<input type="text" name="name" id="nombre_producto" value="<%- '' %>" class="keyup-search">
 									<label for="nombre_producto">Nombre del producto</label>
 								</div>
