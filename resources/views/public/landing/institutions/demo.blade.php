@@ -123,12 +123,11 @@
 		<div class="small-12 columns">
 			<div class="content-data-list">
 				<ul class="browse-list-mask mobile-block-grid-1 tablet-block-grid-2 medium-block-grid-3">
-
 					<li>
 						<div class="text-left demo-team-member-box">
 							<img class="demo-team-member-img" src="http://static.tuproyecto.com/images/landing/demo/demo-team-profile-img.png">
 							<h5 class="demo-team-member-name landing-color-secondary">Proin Sed Lorem Porttitor</h5>
-							{{-- <a class="cecar-member-email" href="mailto:piedad.buelvas@cecar.edu.co">piedad.buelvas@cecar.edu.co</a> --}}
+							{{-- <a class="cecar-member-email"href="mailto:piedad.buelvas@cecar.edu.co">piedad.buelvas@cecar.edu.co</a> --}}
 							<label class="demo-team-member-profession">• Quisque fringilla vitae metus nec tempus.</label>
 							<p class="demo-team-member-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed vel nisl vel neque convallis lacinia vitae viverra risus.</p>
 						</div>

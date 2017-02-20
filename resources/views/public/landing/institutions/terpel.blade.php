@@ -5,7 +5,7 @@
 	</div>
 	<div class="row">
 		<div class="medium-12 columns">
-			<p class="text-paragraph-normal text-center">Es el movimiento mundial más grande de innovación social desde la educación, originado en la India y presente en 40 países.  En Colombia es desarrollado por la Fundación Terpel, con niños y jóvenes de instituciones educativas oficiales, quienes a través de la metodología del programa se empoderan como agentes de cambio de sus comunidades. <br><br>La Fundación Terpel realiza convocatorias anuales para la participación en el programa, en las que todas las instituciones educativas oficiales del país pueden postular sus proyectos.</p>
+			<p class="text-paragraph-normal text-center">Es el movimiento mundial más grande de estudiantes y profesores que está transformando el mundo con ideas innovadoras para ayudar a los demás. Surgió en la <a href="http://www.dfcworld.com/">India</a> y hoy está presente en 42 países. En Colombia, niños, niñas y jóvenes de instituciones educativas oficiales, convencidos del poder que les otorga las palabras ¡YO PUEDO! han hecho el cambio en sus comunidades para mejorar el bienestar y ayudar a que Colombia sea un mejor país para todos.<br><br>La Fundación Terpel convoca todos los años a los estudiantes y profesores que quieren compartir su experiencia de diseñar el cambio en su institución, barrio, vereda o ciudad siguiendo los 4 pasos <em class="feel">SIENTE</em>, <em class="imagine">IMAGINA</em>, <em class="do">HAZ </em>y <em class="share">COMPARTE</em> e inspirar a otros estudiantes de Colombia y el mundo con sus historias para que ellos también descubran que todos los niños, niñas, y jóvenes, sin excepción, tienen el potencial para cambiar el mundo que los rodea y trabajando juntos pueden contribuir a que su comunidad éste mejor. Únete al movimiento de diseña el cambio, inscribe tu proyecto.</p>
 		</div>
 	</div>
 </section>
@@ -19,9 +19,14 @@
 		</div>
 		<div class="mobile-12 tablet-12 medium-8 columns">
 			<h3 class="title-medium reg-title">Reto Diseña el Cambio 2016</h3>
-			<p class="text-paragraph-normal inst-reg-paragraph">Para participar en el reto anual, cada IE debe inscribir en la plataforma virtual 1 proyecto realizado por estudiantes de 5o a 11o grados (de uno o varios grados), con el acompañamiento de los maestros, en el cual desarrollen sus ideas para cambiar alguna circunstancia o problemática de su comunidad, siguiendo la metodología de los 4 pasos: <em class="feel">Siente</em>, <em class="imagine">Imagina</em>, <em class="do">Haz </em>y <em class="share">Comparte</em>.</p>
-			<p class="text-paragraph-normal"><a href="calendario"><em class="challenge-register-date"><b>Calendario 2016:</b> apertura  16 de mayo – cierre 23 de septiembre.</em></a><br><em class="challenge-register-note">Durante este tiempo las IE deben registrar el desarrollo y resultados de cada paso del proyecto en esta plataforma virtual.</em></p>
-			<a href="http://disenaelcambio.fundacionterpel.org/register" class="button large thin-text terpel-magenta radius btn-lowerc">Registra tu institución</a>
+
+			<p class="text-paragraph-normal inst-reg-paragraph">Para participar este año, el grupo de estudiantes debe seguir los 4 pasos de <a href="">DISEÑA EL CAMBIO</a></p><p>e inscribir el proyecto que representará a la institución en Diseña el Cambio Colombia- Fundación Terpel. Pueden participar los estudiantes de la institución de diferentes grados o solo los de un curso, y con el apoyo del profesor y <a href="">esta guía</a> realizarán cada paso. Las evidencias de las actividades hechas en los pasos las van subiendo en ésta plataforma mientras van avanzando en el desarrollo del proyecto.</p>
+
+			<p class="text-paragraph-normal"><a href="calendario"><em class="challenge-register-date"><b>Calendario 2017:</b> Apertura de inscripcion del proyectos: 10 de marzo</em></a><br><a href="calendario"><em class="challenge-register-date"><b>Cierre del registro:</b> 21 de septiembre<br></em></a><a href="calendario"><em class="challenge-register-date"><b>Registro evidencia de proyectos:</b> Marzo 10 a septiembre 21<br></em></a>
+
+			<em class="challenge-register-note">Durante este tiempo las IE deben registrar el desarrollo y resultados de cada paso del proyecto en esta plataforma virtual.</em></p>
+
+			<a href="http://disenaelcambio.fundacionterpel.org/register" class="button large thin-text terpel-magenta radius btn-lowerc">REGISTRA TU PROYECTO</a>
 			<h4 class="text-paragraph-small paragraph-vpadding-top">Si tienes problemas para diligenciar el formulario en línea puedes <a class="reg-form-download" href="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/documents/terpel/Formulario_de_registro_off_line_2016.doc">descargar aquí el Formulario de Registro</a> y una vez diligenciado por favor envíalo con las evidencias al correo <b><a href="mailto:disenaelcambio@terpel.com" target="_top">disenaelcambio@terpel.com<a/></b></h4>
 		</div>
 	</div>
@@ -29,7 +34,7 @@
 <!-- etapas - design for change -->
 <section id="stages-design-for-change" class="block-vpadding-both">
 	<div class="strip-title-white title-section-land text-center">
-		<h2 class="title-medium stages-design-for-change-title">Metodología</h2>
+		<h2 class="title-medium stages-design-for-change-title">Proceso para realizar la aventura</h2>
 	</div>
 	<div class="row">
 		<div class="small-12 columns">
@@ -40,7 +45,7 @@
 							<img src="http://static.tuproyecto.com/images/landing/terpel/terpel-icon-feel.png">
 							<h5 class="title-large feel-color">Siente</h5>
 						</a>
-						<p class="text-paragraph-medium paragraph-hpadding-both stages-dfc-text"><em class="stages-dfc-slogans">Piensa desde tu corazón</em><br><br>Para poder avanzar es preciso que identifiques qué quieres cambiar y encontrar alternativas de solución.</p>
+						<p class="text-paragraph-medium paragraph-hpadding-both stages-dfc-text"><em class="stages-dfc-slogans">Piensa con el corazón cómo ayudar a los demás</em><br><br>Para poder avanzar es preciso que identifiques qué quieres cambiar y encontrar alternativas de solución.</p>
 					</div>
 				</li>
 				<li>
@@ -49,7 +54,7 @@
 							<img src="http://static.tuproyecto.com/images/landing/terpel/terpel-icon-imagine.png">
 							<h5 class="title-large imagine-color">Imagina</h5>
 						</a>
-						<p class="text-paragraph-medium paragraph-hpadding-both stages-dfc-text"><em class="stages-dfc-slogans">Visualiza un futuro mejor</em><br><br>Usa el poder más grande que tienes, deja volar tu imaginación.</p>
+						<p class="text-paragraph-medium paragraph-hpadding-both stages-dfc-text"><em class="stages-dfc-slogans">Sueña con un futuro mejor para ti y tu comunidad</em><br><br>Usa el poder más grande que tienes, deja volar tu imaginación.</p>
 					</div>
 				</li>
 				<li>
@@ -58,7 +63,7 @@
 							<img src="http://static.tuproyecto.com/images/landing/terpel/terpel-icon-do.png">
 							<h5 class="title-large do-color">Haz</h5>
 						</a>
-						<p class="text-paragraph-medium paragraph-hpadding-both stages-dfc-text"><em class="stages-dfc-slogans">Demuestra que todo es posible</em><br><br>Trabaja en equipo, consigue apoyo y materializa lo que pensaste.</p>
+						<p class="text-paragraph-medium paragraph-hpadding-both stages-dfc-text"><em class="stages-dfc-slogans">Demuestra que todo es posible si lo quieres con el corazón</em><br><br>Trabaja en equipo, consigue apoyo y materializa lo que pensaste.</p>
 					</div>
 				</li>
 				<li>
@@ -67,7 +72,7 @@
 							<img src="http://static.tuproyecto.com/images/landing/terpel/terpel-icon-share.png">
 							<h5 class="title-large share-color">Comparte</h5>
 						</a>
-						<p class="text-paragraph-medium paragraph-hpadding-both stages-dfc-text"><em class="stages-dfc-slogans">Yo puedo, ¡Tú puedes también!</em><br><br>Inspira a otros con tu experiencia, comparte tu historia para que muchos otros digan ¡YO PUEDO!</p>
+						<p class="text-paragraph-medium paragraph-hpadding-both stages-dfc-text"><em class="stages-dfc-slogans">Contagia a otros con tu entusiasmo: ¡Si yo puedo, tú puedes!</em><br><br>Inspira a otros con tu experiencia, comparte tu historia para que muchos otros digan ¡YO PUEDO!</p>
 					</div>
 				</li>
 			</ul>
@@ -148,21 +153,21 @@
 				</li>
 				<li>
 					<div class="text-center">
-						<label class="numbers-instituciones-educativas">320</label>
+						<label class="numbers-instituciones-educativas">376</label>
 						<h5 class="title-small stats-numbers-title">Proyectos implementados</h5>
 						<i class="mdi mdi-clipboard-text terpel-stats-icons-feel vtop"></i>
 					</div>
 				</li>
 				<li>
 					<div class="text-center">
-						<label class="numbers-profesores">2.680</label>
+						<label class="numbers-profesores">5.782</label>
 						<h5 class="title-small stats-numbers-title">Docentes</h5>
 						<i class="mdi mdi-presentation terpel-stats-icons-imagine vtop"></i>
 					</div>
 				</li>
 				<li>
 					<div class="text-center">
-						<label class="numbers-kids">79.142</label>
+						<label class="numbers-kids">176.018</label>
 						<h5 class="title-small stats-numbers-title">Estudiantes</h5>
 						<i class="mdi mdi-school terpel-stats-icons-share vtop"></i>
 					</div>
