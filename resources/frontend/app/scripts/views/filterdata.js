@@ -125,7 +125,6 @@ app || (app = {});
 		* clean data filters
 		*/
 		onCleanFilters: function (e){
-
 			e.preventDefault();
 			var $formFilter = $(e.currentTarget).closest('form');
 
