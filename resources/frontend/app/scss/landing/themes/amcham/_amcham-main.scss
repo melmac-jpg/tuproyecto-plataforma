@@ -6,6 +6,12 @@
 	* =========================
 	*/
 
+	// Amcham header section
+	// -----------------------
+	#header-land{
+		background-color: rgba(256, 256, 256, 0.8);
+	}
+
 	/**
 	* =========================
 	* Sections styles
@@ -15,5 +21,6 @@
 
 	#{$main-land} {
 		@extend %amcham-cycle-stages !optional;
+		@extend %amcham-partners-section !optional;
 	}
 }

@@ -6,7 +6,7 @@
 			</span>
 		</div>
 		<div class="description-content text-center">
-			<h5 class="thin-header sky-blue-text clean-header">Revisa detalladamente confirma</h5>
+			<h5 class="thin-header sky-blue-text clean-header">Revisa detalladamente tu compra y confirma</h5>
 		</div>
 	</div>
 </div>
@@ -14,14 +14,14 @@
 <hr class="no-margin">
 
 <div class="row collapse">
-	<div class="mobile-11 mobile-centered columns">
+	<div class="mobile-12 mobile-centered columns">
 		{!! Form::open(['route' => ['marketplace.compras.confirm.update', TuProyecto::encryptSrcParams([$purchase->codigo_compra])], 'method' => 'put', 'data-abide' => '', 'id' => 'form-purchase-confirm' ]) !!}
 			<ul class="list-chip-info list-detail-purchase">
 				<li>
-					<h5 class="sky-blue-text thin-header">
-						<i class="mdi mdi-barcode mdi-36 vcenter secondary"></i>
+					<h4 class="sky-blue-text thin-header">
+						<i class="mdi mdi-barcode-scan mdi-36 vcenter gray-light"></i>
 						Producto
-					</h5>
+					</h4>
 					<ul class="inline-list-grid products-detail-purchase">
 						<li class="has-image">
 							<img src="{{ $product->imagen_producto }}" title="{{ $product->nombre_producto }}" alt="{{ $product->nombre_producto }}" class="img-product-purchase">
@@ -29,33 +29,33 @@
 						<li>
 							<span class="dark-text text-lg">{{ $product->nombre_producto }}</span>
 							<br />
-							<span class="light-text text-md">{{ $product->resumen_producto }}</span>
+							<p class="clean-bottom desc-product-purchase gray-dark-text text-md ellipsis">{{ $product->resumen_producto }}</p>
 						</li>
 					</ul>
 				</li>
 				<li>
-					<h5 class="sky-blue-text thin-header">
-						<i class="mdi mdi-package-variant mdi-36 vcenter secondary"></i>
+					<h4 class="sky-blue-text thin-header">
+						<i class="mdi mdi-package-variant mdi-36 vcenter gray-light"></i>
 						Envío
-					</h5>
+					</h4>
 					<div>
 						<span class="text-md dark-text lighter-text">{{ $shipping->nombre_tipo_envio }} <span class="light-text">{{ $shipping->descripcion_tipo_envio }}</span></span>
 					</div>
 				</li>
 				<li>
-					<h5 class="sky-blue-text thin-header">
-						<i class="mdi mdi-cash-multiple mdi-36 vcenter secondary"></i>
+					<h4 class="sky-blue-text thin-header">
+						<i class="mdi mdi-cash-multiple mdi-36 vcenter gray-light"></i>
 						Pago
-					</h5>
+					</h4>
 					<div>
 						<span class="text-md dark-text lighter-text">{{ $payment->nombre_tipo_pago }} <span class="light-text">{{ $payment->descripcion_tipo_pago }}</span></span>
 					</div>
 				</li>
 				<li>
-					<h5 class="sky-blue-text thin-header">
-						<i class="mdi mdi-tag-text-outline mdi-36 vcenter secondary"></i>
+					<h4 class="sky-blue-text thin-header">
+						<i class="mdi mdi-tag-text-outline mdi-36 vcenter gray-light"></i>
 						Precio
-					</h5>
+					</h4>
 					<table class="table-content">
 						<tr>
 							<td class="text-left dark-text bold-text">$ {{ $purchase->valor_total_compra }}</td>
@@ -71,8 +71,8 @@
 				</li>
 			</ul>
 			<div class="row">
-				<div class="small-12 tablet-4 tablet-centered columns">
-					{!! Form::submit('Confirmar', ['class' => 'button medium sky-blue expand btn-shadow radius']) !!}
+				<div class="mobile-12 small-11 tablet-4 medium-3 tablet-centered columns">
+					{!! Form::submit('Finalizar compra', ['class' => 'button medium sky-blue expand btn-shadow radius']) !!}
 				</div>
 			</div>
 		{!! Form::close() !!}

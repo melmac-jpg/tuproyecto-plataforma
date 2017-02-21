@@ -26,7 +26,7 @@ class AsignacionJurado extends Model
    	{
    		$projects = [];
 		$query = AsignacionJurado::query();
-		$query->select('asignacion_jurado.codigo_asignacion_jurado', 'asignacion_jurado.lugar_evaluacion_jurado', 'asignacion_jurado.fecha_evaluacion_jurado', 'asignacion_jurado.codigo_usuario as owner','asignacion_jurado.codigo_convocatoria', 'convocatoria.url_convocatoria', 'asignacion_jurado.codigo_usuario', 'fecha_asignacion_jurado', 'imagen_usuario', 'nombre_usuario', 'nickname_usuario', 'convocatoria.nombre_convocatoria', DB::raw('(CASE  WHEN codigo_resultado_evaluacion IS NULL THEN false ELSE true END) as evaluation'), 'registro_fase_usuario.codigo_fase', 'fase.codigo_evaluacion_emprendimiento', 'registro_fase_usuario.fecha_registro_fase_usuario', 'registro_fase_usuario.hora_registro_fase_usuario', 'asignacion_jurado.codigo_registro_fase_usuario', 'fase.url_fase', 'fase.nombre_fase',
+		$query->select('usuario.codigo_usuario as id_aplication','asignacion_jurado.codigo_asignacion_jurado', 'asignacion_jurado.lugar_evaluacion_jurado', 'asignacion_jurado.fecha_evaluacion_jurado', 'asignacion_jurado.codigo_usuario as owner','asignacion_jurado.codigo_convocatoria', 'convocatoria.url_convocatoria', 'asignacion_jurado.codigo_usuario', 'fecha_asignacion_jurado', 'imagen_usuario', 'nombre_usuario', 'nickname_usuario', 'convocatoria.nombre_convocatoria', DB::raw('(CASE  WHEN codigo_resultado_evaluacion IS NULL THEN false ELSE true END) as evaluation'), 'registro_fase_usuario.codigo_fase', 'fase.codigo_evaluacion_emprendimiento', 'registro_fase_usuario.fecha_registro_fase_usuario', 'registro_fase_usuario.hora_registro_fase_usuario', 'asignacion_jurado.codigo_registro_fase_usuario', 'fase.url_fase', 'fase.nombre_fase',
 			DB::raw('current_date - fecha_registro_fase_usuario as postulation_days'));
 
 		// User project
@@ -64,10 +64,18 @@ class AsignacionJurado extends Model
 		if(Input::has('industry')){
 			$query->where('dato_entidad.codigo_categoria_proyecto', Input::get('industry'));
 		}
+
 		if(Input::has('program')){
 			$query->where('convocatoria.codigo_convocatoria', Input::get('program'));
 		}
 
+		if(Input::has('entrepreneurship')) {
+            $query->whereRaw("usuario.nombre_usuario ilike '%".Input::get('entrepreneurship')."%'");
+        }
+
+       	if(Input::has('code')){
+			$query->where('usuario.codigo_usuario', Input::get('code'));
+		}
 		$query->where('asignacion_jurado.codigo_usuario', Auth::user()->codigo_usuario);
 
 		// Get total posts
@@ -82,6 +90,7 @@ class AsignacionJurado extends Model
 			foreach ($data as $project) {
 
 				$entrepreneurship = new \stdClass();
+				$entrepreneurship->id_aplication = $project->id_aplication;
 				$entrepreneurship->codigo_fase = $project->codigo_fase;
 				$entrepreneurship->codigo_asignacion_jurado = $project->codigo_asignacion_jurado;
 				$entrepreneurship->nombre_fase = $project->nombre_fase;

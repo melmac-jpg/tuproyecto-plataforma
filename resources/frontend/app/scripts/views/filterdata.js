@@ -130,6 +130,7 @@ app || (app = {});
 			var $formFilter = $(e.currentTarget).closest('form');
 
 			$formFilter[0].reset();
+			$formFilter.find('select').trigger('change.select2');
 
 			this.filter( $formFilter, 'reset' );
 		},
@@ -188,6 +189,11 @@ app || (app = {});
 			}
 		},
 
+		/**
+		* searching in a time established
+		* @param $formFilter Element
+		* @param replace Object
+		*/
 		searchTimeout: function ($formFilter, replaces) {
 
 			clearTimeout( this.searching );

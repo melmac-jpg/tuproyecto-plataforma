@@ -213,6 +213,7 @@ app || (app = {});
 							if( re.success ){
 								window.Misc.showAlertBox( conf );
 							}else{
+								window.Misc.showAlertBox( conf );
 							}
 						}
 					}

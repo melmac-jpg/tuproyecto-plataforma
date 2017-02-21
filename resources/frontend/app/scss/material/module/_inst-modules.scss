@@ -209,7 +209,7 @@ button, .button {
 
     &:hover, &.active {
       > a {
-        color: #{$secondary-color};
+        color: #{$secondary-color} !important;
         border-bottom-color: #{$secondary-color};
       }
     }
@@ -299,6 +299,28 @@ button, .button {
 	      }
   		}
   	}
+	}
+}
+
+// list highlighted
+.list-highlighted {
+
+	> li {
+
+		&:hover {
+			.is-hovered {
+				&:not(.button):not(button) {
+					color: #{$secondary-color} !important;
+				}
+
+				&button, &.button {
+					// color: $sky-blue;
+					color: $white;
+					background-color: #{$secondary-bg-color} !important;
+					border-color: #{$secondary-color} !important;
+				}
+			}
+		}
 	}
 }
 
@@ -575,6 +597,16 @@ textarea.materialize-textarea {
 				background-color: #{$secondary-bg-color};
 			}
 		}
+	}
+}
+// range
+// ----------
+.noUi-connect {
+	background-color: #{$secondary-color};
+}
+.noUi-target {
+	.noUi-handle {
+		background-color: #{$secondary-color};
 	}
 }
 

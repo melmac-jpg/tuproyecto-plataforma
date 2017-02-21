@@ -31,6 +31,10 @@ class Estado extends Model {
  		    case 'closed': return 16;
  		    case 'locked': return 17;
  		    case 'pendinginstitution': return 18;
+ 		    case 'preinscription': return 19;
+            case 'notified': return 20;
+ 		    case 'forward': return 21;
+ 		    case 'offer': return 22;
 			default: return 'Not state identified';
 		endswitch;
     }

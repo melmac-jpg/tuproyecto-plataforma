@@ -119,7 +119,7 @@ app || (app = {});
 
 			// trigger libraries
 			if( _.has($.fn, 'foundation') ){
-				this.$formEdit.foundation('abide');
+				$(document).foundation('abide', 'reflow');
 				$(document).foundation('tooltip', 'reflow');
 				$(document).foundation('dropdown', 'reflow');
 			}

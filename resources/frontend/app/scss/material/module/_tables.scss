@@ -59,7 +59,7 @@ table {
 	&.highlight-light {
 		tr {
 			&:hover {
-				background-color: rgba($white, .3);
+				background-color: rgba($white, 0.3);
 			}
 
 			td, th {
@@ -121,6 +121,31 @@ table {
 				// 	top: rem-calc(9);
 				// 	bottom: rem-calc(10);
 				// }
+			}
+		}
+	}
+
+	&.strip-separate {
+		border-collapse: separate;
+		border-spacing: 0px 14px;
+
+		thead {
+			background: transparent;
+
+			tr {
+				border-bottom: none;
+			}
+		}
+
+		tbody {
+			tr {
+
+				&:nth-child(odd) {
+					background-color: $gray-light-alt;
+				}
+				&:nth-child(even) {
+					background-color: $gray-lighter;
+				}
 			}
 		}
 	}

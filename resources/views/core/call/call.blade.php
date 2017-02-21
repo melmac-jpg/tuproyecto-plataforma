@@ -39,4 +39,9 @@
 
 	</section>
 
+	@if (Auth::check())
+		{{-- Templates apply program --}}
+		@include('public.surveytemplates')
+	@endif
+
 @stop

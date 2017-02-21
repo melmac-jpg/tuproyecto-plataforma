@@ -15,10 +15,10 @@ module.exports = function(grunt) {
 			options: {
 				banner: '/*! <%= pkg.name %> - v<%= pkg.version %> - <%= grunt.template.today("yyyy-mm-dd") %> */\n',
 				compress: {
-					drop_console: false
+					drop_console: true
 				},
-				beautify: true,
-				mangle: false
+				beautify: false,
+				mangle: true
 				// mangle: {
 				// 	except: ['moment']
 				// }
@@ -61,7 +61,8 @@ module.exports = function(grunt) {
 						 	'./app/libs/moment-duration-format/lib/moment-duration-format.js',
 						 	'./app/libs/chosen/chosen.jquery.js',
 							'./app/libs/select2/dist/js/select2.js',
-						 	'./app/libs/select2/dist/js/i18n/es.js'
+						 	'./app/libs/select2/dist/js/i18n/es.js',
+						 	'./app/libs/stellar/src/jquery.stellar.js'
 						],
 						'../../public/js/landing.min.js': [
 							'./app/scripts/helpers/states.js',
@@ -201,6 +202,7 @@ module.exports = function(grunt) {
 							'./app/scripts/models/mentoringcalificationtask.js',
 							'./app/scripts/models/mentoringitem.js',
 							'./app/scripts/models/marketplace.js',
+							'./app/scripts/models/marketplaceagreement.js',
 							'./app/scripts/models/purchase.js',
 							'./app/scripts/models/purchasedetail.js',
 							'./app/scripts/models/mentorentrepreneur.js',
@@ -235,6 +237,7 @@ module.exports = function(grunt) {
 							'./app/scripts/models/itemevaluation.js',
 							'./app/scripts/models/evaluationitementrepreneur.js',
 							'./app/scripts/models/favorite.js',
+							'./app/scripts/models/offer.js',
 							'./app/scripts/collections/forums.js',
 							'./app/scripts/collections/forumcategories.js',
 							'./app/scripts/collections/forumcomments.js',
@@ -524,9 +527,12 @@ module.exports = function(grunt) {
 							'./app/scripts/views/marketplace/form/marketplaceeditsummary.js',
 							'./app/scripts/views/marketplace/form/marketplaceeditclassification.js',
 							'./app/scripts/views/marketplace/form/marketplaceeditdescription.js',
+							'./app/scripts/views/marketplace/form/createsaleagreement.js',
+							'./app/scripts/views/marketplace/form/marketplaceagreementcar.js',
 							'./app/scripts/views/marketplace/productdetailgalleryimage.js',
 							'./app/scripts/views/marketplace/productgalleryimage.js',
 							'./app/scripts/views/marketplace/productgallery.js',
+							'./app/scripts/views/marketplace/productconfirmoffer.js',
 							'./app/scripts/views/marketplace/marketplacepurchaseactions.js',
 							'./app/scripts/views/marketplace/marketplacepayment.js',
 							'./app/scripts/views/calendar/eventitem.js',
@@ -605,21 +611,21 @@ module.exports = function(grunt) {
 					'../../public/css/app.css': './app/scss/app.scss',
 					'../../public/css/application.css': './app/scss/application.scss'
 				}
+			},
+			landing: {
+				options: {
+					loadPath: [
+						'./app/libs/foundation/scss',
+						'./app/libs/Materialize/sass',
+						'./app/libs/fontawesome/scss',
+						'./app/libs/slick.js/slick',
+						'./app/libs/'
+					],
+				},
+				files: {
+					'../../public/css/landing.css': './app/scss/landing.scss'
+				}
 			}
-			// landing: {
-			// 	options: {
-			// 		loadPath: [
-			// 			'./app/libs/foundation/scss',
-			// 			'./app/libs/Materialize/sass',
-			// 			'./app/libs/fontawesome/scss',
-			// 			'./app/libs/slick.js/slick',
-			// 			'./app/libs/'
-			// 		],
-			// 	},
-			// 	files: {
-			// 		'../../public/css/landing.css': './app/scss/landing.scss'
-			// 	}
-			// }
 		},
 
 		//Minify css files
@@ -835,5 +841,5 @@ module.exports = function(grunt) {
 	grunt.loadNpmTasks('grunt-cache-bust');
 
 	// Default task(s).
-	grunt.registerTask('default', ['cssmin', 'sass', 'uglify', 'copy', 'cacheBust:original', 'watch']);
+	grunt.registerTask('default', ['cssmin', 'sass', 'uglify', 'copy', 'cacheBust:production', 'watch']);
 };

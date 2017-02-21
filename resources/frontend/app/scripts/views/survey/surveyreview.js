@@ -82,6 +82,7 @@ app || (app = {});
             // Initialize renference to elements
             this.$contentQuestions = this.$('#content-asked-questions');
             this.$btnsActions = this.$('.buttons-action-survey');
+            this.$wrapPagination = this.$('.wrap-pagination');
 
             // overwrite model id attribute
             if( this.model.changed.codigo_encuesta !== undefined ) {
@@ -94,6 +95,20 @@ app || (app = {});
 
                 // this.renderQuestions();
             }
+
+            // set paginations
+			this.$wrapPagination.each(function(index, el) {
+
+				var pagination = new app.Paginator({
+					className: 'right pagination tablet-text-right',
+					collection: this.surveyQuestions,
+					parameters: {
+						'data': this.parameters.dataFilter
+					}
+				});
+				$(el).html( pagination.render().el );
+
+			}.bind(this));
         },
 
         /**

@@ -87,7 +87,8 @@ app || (app = {});
 		},
 
 		/**
-		*
+		* Switch section
+		* @param section String
 		*/
 		switchSection: function (section) {
 
@@ -132,7 +133,8 @@ app || (app = {});
 		},
 
 		/**
-		*
+		* Switch action
+		* @param action String
 		*/
 		switchAction: function (action) {
 
@@ -222,6 +224,7 @@ app || (app = {});
 						state: '',
 						industry: '',
 						program: '',
+						entrepreneurship: '',
 						dataFilter: ''
 					};
 

@@ -22,145 +22,22 @@ $material-transition-icon-duration: 200ms !default;
 $material-transition-icon-timing-function: ease !default;
 $material-transition-icon-delay: 0s !default;
 
-// 01. Styles for material icons
-// -----------------------------
-.#{$material-animated-icon-prefix} {
-	position: relative;
-	display: inline-block;
-	border: none;
-	outline: 0;
-	background: none;
-	cursor: pointer;
-	padding: $material-animated-icon-padding;
-	line-height: .8;
-	font: {
-		family: 'Roboto', sans-serif;
-		size: $material-animated-icon-size;
-	}
-	white-space: normal;
-  text-align: center;
-  vertical-align: middle;
-
-	> span {
-		display: inline-block;
-		vertical-align: middle;
-		position: relative;
-		width: 1em;
-		height: 1em;
-		background-color: #{$material-animated-icon-color};
-		// @include transition(all 500ms ease-out);
-		// @include transition-delay(100ms);
-		@include animation-duration($material-animated-icon-duration);
-		@include animation-timing-function($material-animated-icon-timing-function);
-		@include animation-delay($material-animated-icon-delay);
-	}
-
-	.label-icon {
-		width: auto;
-		height: auto;
-    display: inline-block;
-    background: transparent;
-    font: {
-    	size: rem-calc(14);
-    	weight: 400;
-    }
-	}
-
-	&.bubbleback {
-		&:before {
-			content: '';
-			position: absolute;
-			top: 50%;
-			left: 50%;
-			width: 2px;
-			height: 2px;
-			margin: {
-				top: -2px;
-				left: -2px;
-			};
-			background-color: $white;//$purple-blue;
-			@include border-radius(50%);
-			@include scale(0);
-			@include opacity(1);
-		}
-	}
-}
-// hamburger material icon
-.md-hamburger__icon, .md-hamburger-close__icon {
-
-	&.bubbleback {
-		&:before {
-			background-color: $tabbar-menu-icon-color;
-		}
-	}
-
-	.md-hamburger__layer {
-		height: .1em;
-		background-color: $tabbar-menu-icon-color;
-		@include border-radius(3px);
-
-		&:before, &:after {
-			content: '';
-			position: absolute;
-			left: 0;
-			display: block;
-			width: inherit;
-			height: .1em;
-			background: inherit;
-			@include border-radius(3px);
-			@include animation-duration($material-animated-icon-duration);
-			@include animation-timing-function($material-animated-icon-timing-function);
-			@include animation-delay($material-animated-icon-delay);
-		}
-
-		&:before {
-			bottom: .27em; //200%;
-		}
-		&:after {
-			top: .27em; //200%;
-		}
-	}
-}
-// Plus material icon
-.md-plus__icon {
-	.md-plus__layer {
-		background-color: transparent;
-		height: .1em;
-
-		&:before, &:after {
-			content: '';
-			position: absolute;
-			left: 0;
-			display: block;
-			width: inherit;
-			height: inherit;
-			background: $white;
-			@include transition-property(transform);
-			@include transition-duration($material-transition-icon-duration);
-			@include transition-timing-function($material-transition-icon-timing-function);
-			@include transition-delay($material-transition-icon-delay);
-		}
-
-		&:before {
-			@include rotate(90deg);
-		}
-		&:after {
-		}
-	}
-}
-
-// 02. Circle icons custom
-// -----------------------
-
+//
+// Mixin
+//
 // Mixin create circle icon
 // @param $font-size
 // @param $padding
-// @param $colors-custom
 // @param $color
 // @param $bgcolor
+// @param $colors-custom
+// @param $sizes-custom
+// @param $has-transition
+//
 @mixin icon-circle($font-size:false, $padding: false, $color:$purple-blue, $bgcolor:$water-blue, $colors-custom:false, $sizes-custom:false, $has-transition:false) {
 
 	min-width: 1em;
+	min-height: 1em;
 	width: auto;
 	height: auto;
 	display: inline-block;
@@ -281,7 +158,7 @@ $material-transition-icon-delay: 0s !default;
 
 	// shadow to circle
 	&.circle-shadow {
-		@include box-shadow(2px 1px 4px transparentize($black, .5));
+		@include box-shadow(1px 1px 4px transparentize($black, .3));
 	}
 
 	&.circle-reflex-bottom {
@@ -308,6 +185,206 @@ $material-transition-icon-delay: 0s !default;
 
 }
 
+// 01. Styles for material icons
+// -----------------------------
+.#{$material-animated-icon-prefix} {
+	position: relative;
+	display: inline-block;
+	border: none;
+	outline: 0;
+	background: none;
+	cursor: pointer;
+	padding: $material-animated-icon-padding;
+	line-height: .8;
+	font: {
+		family: 'Roboto', sans-serif;
+		size: $material-animated-icon-size;
+	}
+	white-space: normal;
+  text-align: center;
+  vertical-align: middle;
+
+	> span {
+		display: inline-block;
+		vertical-align: middle;
+		position: relative;
+		width: 1em;
+		height: 1em;
+		background-color: #{$material-animated-icon-color};
+		// @include transition(all 500ms ease-out);
+		// @include transition-delay(100ms);
+		@include animation-duration($material-animated-icon-duration);
+		@include animation-timing-function($material-animated-icon-timing-function);
+		@include animation-delay($material-animated-icon-delay);
+	}
+
+	.label-icon {
+		width: auto;
+		height: auto;
+    display: inline-block;
+    background: transparent;
+    font: {
+    	size: rem-calc(14);
+    	weight: 400;
+    }
+	}
+
+	&.bubbleback {
+		&:before {
+			content: '';
+			position: absolute;
+			top: 50%;
+			left: 50%;
+			width: 2px;
+			height: 2px;
+			margin: {
+				top: -2px;
+				left: -2px;
+			};
+			background-color: $white;//$purple-blue;
+			@include border-radius(50%);
+			@include scale(0);
+			@include opacity(1);
+		}
+	}
+}
+// hamburger material icon
+.md-hamburger__icon, .md-hamburger-close__icon {
+
+	&.bubbleback {
+		&:before {
+			background-color: $tabbar-menu-icon-color;
+		}
+	}
+
+	.md-hamburger__layer {
+		height: .1em;
+		background-color: $tabbar-menu-icon-color;
+		@include border-radius(3px);
+
+		&:before, &:after {
+			content: '';
+			position: absolute;
+			left: 0;
+			display: block;
+			width: inherit;
+			height: .1em;
+			background: inherit;
+			@include border-radius(3px);
+			@include animation-duration($material-animated-icon-duration);
+			@include animation-timing-function($material-animated-icon-timing-function);
+			@include animation-delay($material-animated-icon-delay);
+		}
+
+		&:before {
+			bottom: .27em; //200%;
+		}
+		&:after {
+			top: .27em; //200%;
+		}
+	}
+}
+// Plus material icon
+.md-plus__icon {
+	.md-plus__layer {
+		background-color: transparent;
+		height: .1em;
+
+		&:before, &:after {
+			content: '';
+			position: absolute;
+			left: 0;
+			display: block;
+			width: inherit;
+			height: inherit;
+			background: $white;
+			@include transition-property(all);
+			@include transition-duration($material-transition-icon-duration);
+			@include transition-timing-function($material-transition-icon-timing-function);
+			@include transition-delay($material-transition-icon-delay);
+		}
+
+		&:before {
+			@include rotate(90deg);
+		}
+		&:after {
+		}
+	}
+}
+// toggle reveal icon
+.toggle-reveal-info {
+	position: absolute;
+	left: -9999px;
+	@include opacity(0);
+
+	& + label {
+		@include icon-circle(
+			$font-size: rem-calc(24),
+			$padding: rem-calc(10),
+			$color: $white,
+			$colors-custom: true,
+			$sizes-custom: true,
+			$has-transition: true
+		);
+
+		&:before {
+			content: none;
+			position: static;
+			width: auto;
+			height: auto;
+			margin: 0;
+			padding: 0;
+			border: none;
+			@include transform(none);
+			@extend %font-mdi;
+			color: inherit !important;
+			content: mdi('eye');
+		}
+
+		&:after {
+			display: none;
+		}
+
+		&:hover {
+			color: $white !important;
+		}
+	}
+
+	&:checked {
+		& + label {
+			color: $white !important;
+
+			&:before {
+				position: static;
+				width: auto;
+				height: auto;
+				margin: 0;
+				padding: 0;
+				border: none;
+				color: inherit !important;
+				@include transform(none);
+				content: mdi('window-close');
+				@include transform-origin(initial, false);
+
+				@include animation(x-rotate 0.5s ease);
+				@include keyframes( x-rotate ) {
+					0% { @include transform( rotate(0deg) ); }
+					70% { @include transform( rotate(405deg) ); }
+					100% { @include transform( rotate(360deg) ); }
+				}
+			}
+
+			&:after { display: none; }
+
+			&:hover {
+				color: $white !important;
+			}
+		}
+	}
+}
+
+// 02. Circle icons custom
+// -----------------------
 .icon-circle, .icon-circle-o, .md-circle, .circle-outline, .circle-entrepreneurship {
 
 	@include icon-circle(

@@ -339,13 +339,23 @@
 }
 form {
 
+	.panel-section-form {
+		margin: rem-calc(5 0);
+		border: none;
+		background-color: $gray-lighter;
+		padding: rem-calc(25 20);
+	}
+
 	&#{data('abide')} {
     .error small.error, .error span.error, span.error, small.error {
     	&:not(.ui-spinner) {
       	@include form-error-message($bg: transparent);
     	}
     }
-    span.error, small.error { display: none; }
+    span.error, small.error {
+    	display: none;
+    	&:not(.ui-spinner){ display: none; }
+    }
 
 		.ui-spinner.error {
 			display: block;
@@ -716,7 +726,11 @@ form {
 		// validate radios and checkbox
 		> input[type="radio"], input[type="checkbox"] {
 
-			 // Custom Error message
+			&[data-invalid] + label {
+				color: $input-error-color;
+			}
+
+			// Custom Error message
 		  &[data-invalid]:not(.filled-in) + label[data-error]:after,
 		  &:focus[data-invalid]:not(.filled-in) + label[data-error]:after {
 		    content: attr(data-error);
@@ -808,6 +822,21 @@ form {
 	.select-wrapper, .select2-container {
 		& + label {
 			top: -1rem;
+		}
+
+		.select-dropdown {
+			min-width: auto;
+		}
+
+		@media #{$tablet-up} {
+			.select-dropdown.active {
+				min-width: rem-calc(640);
+			}
+		}
+		@media #{$medium-up} {
+			.select-dropdown.active {
+				min-width: rem-calc(800);
+			}
 		}
 	}
 
@@ -1223,6 +1252,13 @@ ul.list-info-editing {
 		text-align: right;
     padding-right: $form-spacing + rem-calc(10);
 	}
+
+	.ui-icon-triangle-1-n {
+		background-position: 0px 0px;
+	}
+	.ui-icon-triangle-1-s {
+		background-position: -65px 0px;
+	}
 }
 
 // =======================
@@ -1607,6 +1643,11 @@ ul.list-info-editing {
 
 	&.select2-container--open {
 		background-color: $dropdown-bg-color;
+		min-width: auto;
+
+		&:hover, &:focus {
+			background-color: $white;
+		}
 
 		&.select2-container--below {
 			border: none;
@@ -1617,6 +1658,7 @@ ul.list-info-editing {
 		}
 
 		.select2-dropdown {
+			min-width: auto;
 			@include opacity(1);
 
 			&.select2-dropdown--below {
@@ -1641,6 +1683,25 @@ ul.list-info-editing {
 
 		.select2-selection__arrow {
 			display: none;
+		}
+	}
+
+	@media #{$tablet-up} {
+		&.select2-container--open {
+			min-width: rem-calc(640);
+
+			.select2-dropdown {
+				min-width: rem-calc(640);
+			}
+		}
+	}
+	@media #{$medium-up} {
+		&.select2-container--open {
+			min-width: rem-calc(800);
+
+			.select2-dropdown {
+				min-width: rem-calc(800);
+			}
 		}
 	}
 }

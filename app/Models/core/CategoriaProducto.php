@@ -22,7 +22,7 @@ class CategoriaProducto extends Model {
     {
         $cache = sprintf('_%s_%s', 'categories_product_list', RegistroSesion::getInstitution());
         if (Cache::has($cache)) {
-            return Cache::get($cache);    
+            return Cache::get($cache);
         }
 
         return Cache::rememberForever($cache, function() {
@@ -32,7 +32,7 @@ class CategoriaProducto extends Model {
                 $join->on('categoria_producto.codigo_categoria_producto', '=', 'categoria_producto_insti.codigo_categoria_producto')
                     ->where('categoria_producto_insti.codigo_institucion', '=', RegistroSesion::getInstitution())
                     ->where('categoria_producto_insti.codigo_estado', '=', Estado::getState('active'));
-            }); 
+            });
             $query->orderby('nombre_categoria_producto','asc');
             return $query->lists('nombre_categoria_producto', 'codigo_categoria_prod_insti')->toArray();
         });

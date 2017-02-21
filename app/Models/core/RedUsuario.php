@@ -11,7 +11,8 @@ use App\Models;
 
 use TuProyecto, DB, Input, Auth, Lang, URL, SendEmail, Log;
 
-class RedUsuario extends Model {
+class RedUsuario extends Model
+{
 	/**
 	 * The database table used by the model.
 	 *

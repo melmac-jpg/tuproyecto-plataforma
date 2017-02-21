@@ -1,5 +1,4 @@
 <?php
-
 /*
 |--------------------------------------------------------------------------
 | Application Routes
@@ -351,11 +350,21 @@ Route::group(['prefix' => 'marketplace'], function()
 	Route::get('{tab}/evaluacion/{purchase}', ['as' => 'marketplace.evaluacion.purchase', 'uses' => 'EvaluacionCompraController@evaluate'])->where('tab', 'compras|ventas');
 
 	//Prefix Seller
+	Route::group(['prefix' => 'ventas'], function()
+	{
+		Route::group(['prefix' => 'acuerdo'], function()
+		{
+			Route::resource('discusion', 'DiscusionAcuerdoController', ['only' => ['index','store','destroy']]);
+			Route::get('create/{venta}', ['as' => 'marketplace.ventas.acuerdo.create', 'uses' => 'AcuerdoController@create']);
+		});
+		Route::resource('acuerdo', 'AcuerdoController', ['only' => ['index','store','edit','update','show']]);
+	});
 	Route::resource('ventas', 'VendedorController', ['only' => ['index','create','store']]);
 
 	//Prefix Purchaser
 	Route::group(['prefix' => 'compras'], function()
 	{
+		Route::resource('offer', 'OfertaController', ['only' => ['index', 'store']]);
 		Route::resource('shipping', 'EnvioCompraController', ['only' => ['edit', 'update']]);
 		Route::resource('payment', 'PagoCompraController', ['only' => ['edit', 'update']]);
 		Route::resource('confirm', 'ConfirmarCompraController', ['only' => ['edit', 'update']]);

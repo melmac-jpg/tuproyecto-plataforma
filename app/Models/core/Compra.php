@@ -55,11 +55,11 @@ class Compra extends Model
 	 *
 	 * @var string
 	 */
-	public static $raw_purchase = '(CASE 
+	public static $raw_purchase = '(CASE
 			WHEN (COALESCE(compra.codigo_estado, 0) = 3)  THEN \'cancelled\'
 			WHEN (COALESCE(compra.codigo_estado, 0) = 6)  THEN \'confirm\'
-			WHEN (COALESCE(compra.codigo_estado, 0) = 7) THEN \'confirmed\' 	 
-			WHEN (COALESCE(compra.codigo_estado, 0) = 13) THEN \'removed\' 	 
+			WHEN (COALESCE(compra.codigo_estado, 0) = 7) THEN \'confirmed\'
+			WHEN (COALESCE(compra.codigo_estado, 0) = 13) THEN \'removed\'
 			WHEN (COALESCE(compra.codigo_estado, 0) = 14)  THEN \'pending\'
 		END)';
 
@@ -80,7 +80,7 @@ class Compra extends Model
 		    case Compra::getTypeUser('seller'):
 	   			$query->leftJoin('core.evaluacion_compra', function($join) {
 		       		$join->on('compra.codigo_compra', '=', 'evaluacion_compra.codigo_compra')
-						->where('evaluacion_compra.tipo_evaluacion_compra', '=', Compra::getTypeUser('purchaser'));		      	
+						->where('evaluacion_compra.tipo_evaluacion_compra', '=', Compra::getTypeUser('purchaser'));
 				});
 
      			$query->join('seguridad.usuario', 'compra.codigo_usuario', '=', 'usuario.codigo_usuario');
@@ -93,18 +93,18 @@ class Compra extends Model
 		    case Compra::getTypeUser('purchaser'):
 			    $query->leftJoin('core.evaluacion_compra', function($join) {
 		       		$join->on('compra.codigo_compra', '=', 'evaluacion_compra.codigo_compra')
-						->where('evaluacion_compra.tipo_evaluacion_compra', '=', Compra::getTypeUser('seller'));		      	
+						->where('evaluacion_compra.tipo_evaluacion_compra', '=', Compra::getTypeUser('seller'));
 				});
 
      			$query->join('seguridad.usuario', 'compra.seg_codigo_usuario', '=', 'usuario.codigo_usuario');
 				$query->leftJoin('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario');
-     			
+
 			    $query->where('compra.codigo_usuario', Auth::user()->codigo_usuario);
 	    	break;
-		    
+
 		    default:
-					// 
-			break;			
+					//
+			break;
 		}
 
 		$query->leftJoin('core.producto_entidad', 'producto.codigo_producto', '=', 'producto_entidad.codigo_producto');
@@ -185,8 +185,8 @@ class Compra extends Model
 				}
 
 				$balanceconsumption = $balanceuser->saldo_detalle_voucher - $balance ;
-	    		
-	    		// Set balance 
+
+	    		// Set balance
 	            DetalleVoucher::where('codigo_detalle_voucher', '=', $balanceuser->codigo_detalle_voucher)
 	            ->update(['saldo_detalle_voucher' => $balance]);
 
@@ -221,12 +221,12 @@ class Compra extends Model
 		$object->nombre_tipo_pago = $purchase->nombre_tipo_pago;
 		$object->nombre_tipo_envio = $purchase->nombre_tipo_envio;
 		$object->state_purchase = $purchase->state_purchase;
-		
+
 		$object->url_producto = $purchase->url_producto;
 		$object->unidad_producto = $purchase->unidad_producto;
 		$object->resumen_producto = $purchase->resumen_producto;
 		$object->nombre_producto = $purchase->nombre_producto;
-		
+
 		$object->nickname_usuario = $purchase->nickname_usuario;
 		$object->nombre_usuario = $purchase->nombre_usuario;
 		$object->imagen_usuario = $purchase->imagen_usuario;

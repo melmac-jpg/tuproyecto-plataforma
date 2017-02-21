@@ -127,7 +127,7 @@ app || (app = {});
 			// trigger libraries
 			if( _.has($.fn, 'foundation') ){
 
-				if( this.$formSurvey != undefined ) this.$formSurvey.foundation('abide');
+				$(document).foundation('abide', 'reflow');
 
 				// $(document).foundation('tab', 'reflow');
 			}
@@ -273,9 +273,7 @@ app || (app = {});
 				}
 			}
 
-			// call libraries and dependencies
 			view.ready();
-			this.ready();
 
 			// trigger change of checkes and radios
 			var subOptions = questionModel.get('subpregunta_pregunta') ? questionModel.get('opciones') : {};
@@ -309,6 +307,9 @@ app || (app = {});
 					}.bind(this));
 				}.bind(this), 500);
 			}
+
+			// call libraries and dependencies
+			this.ready();
 
 			// if( (this.surveyQuestions.indexOf(questionModel) + 1) >= this.surveyQuestions.length ) {
 			//     if ( this.$('[area-has-subquestion]').length ) {
@@ -579,7 +580,6 @@ app || (app = {});
 				this.surveyQuestions.getNextPage();
 
 				this.$('.page-prev-survey').removeClass('hidesoft');
-
 
 				if( this.surveyQuestions.state.currentPage >= this.surveyQuestions.state.lastPage ){
 

@@ -52,6 +52,7 @@ a{
 	* ----------------
 	*/
 	#{$header-land} {
+		border-top: 4px solid #{$secondary-color};
 
 		// styles for top menu
 		#nav-header {
@@ -294,7 +295,7 @@ a{
 		.section-land {
 
 			.title-section-land {
-				color: $secondary-color;
+				color: #{$secondary-color};
 			}
 		}
 
