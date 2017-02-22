@@ -77,7 +77,7 @@
 						</div>
 						<div class="mobile-6 columns input-field">
 							<input type="text" name="fecha_final_actividad_acuerdo" id="fecha_final_actividad_acuerdo" value="" required pattern="date" class="datepk" data-abide-ignore>
-							<label for="fecha_final_actividad_acuerdo">Fecha inicio</label>
+							<label for="fecha_final_actividad_acuerdo">Fecha fin</label>
 						</div>
 					</div>
 				</div>

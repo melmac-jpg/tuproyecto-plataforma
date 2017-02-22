@@ -44,6 +44,7 @@ $material-transition-icon-delay: 0s !default;
 	line-height: 1;
 	color: $color;
 	background-color: $bgcolor;
+	text-align: center;
 	@if $padding { padding: $padding; }
 	@if $font-size { font-size: $font-size; }
 	@include border-radius(50%);

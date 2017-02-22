@@ -58,6 +58,9 @@ app || (app = {});
 
 			this.$el.html( this.template(attributes) );
 
+			// Initialize reference to elements
+			this.$uploaderFile = this.$('#uploader-attachments-deliverables');
+
 			// fires fuctions plugin
 			if( _.has($.fn, 'foundation') ) {
 				this.$el.foundation('abide');
@@ -77,6 +80,7 @@ app || (app = {});
 			if( typeof window.initComponent.initConfigForm == 'function' )
 				window.initComponent.initConfigForm();
 
+			this.renderUploaderFile();
 
 			return this;
 		},
@@ -155,8 +159,103 @@ app || (app = {});
 					}
 				})(this.configAlert, resp, this)
 			});
-		}
+		},
 
+		/**
+        * render files uploader
+        */
+        renderUploaderFile: function () {
+
+            var _this = this;
+            this.$uploaderFile.fineUploader({
+                debug: true,
+                template: 'qq-attachments-uploader-template',
+                // session: {
+                //     endpoint: window.Misc.urlFull(Route.route('adjunto.usuario.index')),
+                //     params: {
+                //         'codigo_usuario': _this.model.get('codigo_usuario')
+                //     },
+                //     refreshOnRequest: false
+                // },
+                request: {
+                    inputName: 'file',
+                    endpoint: window.Misc.urlFull(Route.route('adjunto.usuario.index')),
+                    customHeaders: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content'),
+                        'X-XSRF-TOKEN': window.Misc.getCsrf().getCookie('XSRF-TOKEN')
+                    },
+                    params: {
+                        '_token': $('meta[name="csrf-token"]').attr('content')
+                        // 'codigo_usuario': _this.model.get('codigo_usuario')
+                    }
+                },
+                // deleteFile: {
+                //     enabled: true,
+                //     endpoint: window.Misc.urlFull(Route.route('adjunto.usuario.index')),
+                //     customHeaders: {
+                //         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content'),
+                //         'X-XSRF-TOKEN': window.Misc.getCsrf().getCookie('XSRF-TOKEN')
+                //     },
+                //     params: {
+                //         '_token': $('meta[name="csrf-token"]').attr('content'),
+                //         'codigo_usuario': _this.model.get('codigo_usuario')
+                //     },
+                //     forceConfirm: true
+                // },
+                // form: {
+                //     element: 'form-edit-project-documents',
+                //     interceptSubmit: true
+                // },
+                thumbnails: {
+                    placeholders: {
+                        waitingPath: 'img/waiting-generic.png',
+                        notAvailablePath: 'img/not_available-generic.png'
+                    }
+                },
+                autoUpload: true,
+                multiple: true,
+                validation: {
+                    allowedExtensions: ['pdf', 'txt', 'doc', 'docx', 'xls', 'xlsx'],
+                    itemLimit: 0,
+                    sizeLimit: (8 * 1024) * 1024 // 50 kB = 50 * 1024 bytes
+                },
+                // Events handlers
+                callbacks: {
+                    onSubmitted: _this.onReadyFile,
+                    onComplete: _this.onCompleteLoadFile
+                    // onSessionRequestComplete: _this.onCompleteFetchFiles
+                },
+                dragAndDrop: {
+                    extraDropzones: []
+                },
+                showMessage: function (message) {
+                    return alertify.alert(message);
+                },
+                showConfirm: function (message) {
+                    var promise = new qq.Promise();
+                    alertify.confirm(message, function(result) {
+                        if (result) {
+                            return promise.success(result);
+                        } else {
+                            return promise.failure();
+                        }
+                    });
+                    return promise;
+                },
+                showPrompt: function (message, defaultValue) {
+                    var promise = new qq.Promise();
+
+                    alertify.prompt(message, function(result, inStr) {
+                        if (result) {
+                            return promise.success(inStr);
+                        } else {
+                            return promise.failure(inStr);
+                        }
+                    }, defaultValue);
+                    return promise;
+                }
+            });
+        }
    });
 
 })(jQuery, this, this.document);

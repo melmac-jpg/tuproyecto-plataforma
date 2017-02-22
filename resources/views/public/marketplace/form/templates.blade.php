@@ -226,6 +226,12 @@
 				<span class="dark-text"><%- domicilio_producto ? 'Si':'No' %></span>
 			</li>
 			<li>
+				<div data-alert class="notice-box-tp gray-dark info radius">
+					<i class="icon-alert white-text"></i>
+					<span class="white-text reset-case-text normal-text text-sm">Este producto no está cubierto por las llaves de acceso que tienes asignadas <span class="gray-base-text text-sm">(puedes continuar con el proceso de compra y efectuar otra forma de pago)</span></span>
+				</div>
+			</li>
+			<li>
 				<div class="panel-section-form gray-light-alt-bg">
 					<div class="row valign-middle">
 						<div class="mobile-5 small-4 medium-3 columns">

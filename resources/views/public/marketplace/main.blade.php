@@ -492,7 +492,7 @@
 									<ul class="inline-list-grid no-bullet">
 										<% if(owner){ %>
 											<li>
-												<ul id="buttons-marketplace-product-action" class="no-bullet left states-product-browse text-right">
+												<ul id="buttons-marketplace-product-action" class="no-bullet states-product-browse text-right">
 													{{-- Render buttoms follows --}}
 												</ul>
 											</li>
@@ -688,23 +688,39 @@
 							</div>
 
 							<% if(averagepurchase.length > 0) { %>
-								<div class="row">
-									<div class="small-12 columns">
-										<ul class="no-bullet">
-											<% _.each(averagepurchase, function (average) { %>
+								<div class="product-result-average-evaluation">
+									<ul class="list-info-data no-bullet">
+										<% _.each(averagepurchase, function (average, index) { %>
 											<li>
-												<ul class="no-bullet">
-													<div class="small-8 columns">
-														<%- average.nombre_item_evaluacion_compra %>
-													</div>
-													<div class="small-4 columns">
-														<%- average.valor_promedio %>
-													</div>
+												<ul class="inline-list-grid no-bullet align-center">
+													<li>
+														<span class="gray-base-text normal-text text-md"><%- average.nombre_item_evaluacion_compra %></span>
+													</li>
+													<li class="has-image no-wrap">
+														<span class="circle-outline xsmall icon-14 gray-base bold-text"><%- average.valor_promedio %></span>
+													</li>
+													<li class="has-image no-wrap">
+														<div class="stars-rating stars-30 readonly disabled">
+															<input type="radio" id="average_purchase<%- index %>_5" value="5" <%- window.Misc.inStar(average.valor_promedio) == 5 ? 'checked' : '' %>>
+															<label for="average_purchase<%- index %>_5" class="label-terms <%- window.Misc.inStarHalf(average.valor_promedio) == 5 ? 'star-half' : '' %>"><i class="mdi mdi-star"></i></label>
+
+															<input type="radio" id="average_purchase<%- index %>_4" value="4" <%- window.Misc.inStar(average.valor_promedio) == 4 ? 'checked' : '' %>>
+															<label for="average_purchase<%- index %>_4" class="label-terms <%- window.Misc.inStarHalf(average.valor_promedio) == 4 ? 'star-half' : '' %>"><i class="mdi mdi-star"></i></label>
+
+															<input type="radio" id="average_purchase<%- index %>_3" value="3" <%- window.Misc.inStar(average.valor_promedio) == 3 ? 'checked' : '' %>>
+															<label for="average_purchase<%- index %>_3" class="label-terms <%- window.Misc.inStarHalf(average.valor_promedio) == 3 ? 'star-half' : '' %>"><i class="mdi mdi-star"></i></label>
+
+															<input type="radio" id="average_purchase<%- index %>_2" value="2" <%- window.Misc.inStar(average.valor_promedio) == 2 ? 'checked' : '' %>>
+															<label for="average_purchase<%- index %>_2" class="label-terms <%- window.Misc.inStarHalf(average.valor_promedio) == 2 ? 'star-half' : '' %>"><i class="mdi mdi-star"></i></label>
+
+															<input type="radio" id="average_purchase<%- index %>_1" value="1" <%- window.Misc.inStar(average.valor_promedio) == 1 ? 'checked' : '' %> >
+															<label for="average_purchase<%- index %>_1" class="label-terms <%- window.Misc.inStarHalf(average.valor_promedio) == 1 ? 'star-half' : '' %>"><i class="mdi mdi-star"></i></label>
+														</div>
+													</li>
 												</ul>
 											</li>
-											<% }); %>
-										</ul>
-									</div>
+										<% }); %>
+									</ul>
 								</div>
 							<% } %>
 
@@ -757,7 +773,7 @@
 	@if( Auth::check() )
 		{{-- item my buy list --}}
 		<script type="text/template" id="my-buy-item-list-tpl">
-			<div style="position:relative">
+			<div style="position:relative" class="clearfix">
 				<div class="item-wrap-list radius">
 					<div class="top-item-list no-border">
 						<a href="<%= Route.route('marketplace.show', {'marketplace': url_producto}) %>" class="item-thumb">
@@ -882,7 +898,7 @@
 
 		{{-- item My Sales list --}}
 		<script type="text/template" id="my-sales-item-list-tpl">
-			<div style="position:relative">
+			<div style="position:relative" class="clearfix">
 				<div class="item-wrap-list radius">
 					<div class="top-item-list no-border">
 						<a href="<%= Route.route('marketplace.show', {'marketplace': url_producto}) %>" class="item-thumb">
@@ -1237,6 +1253,10 @@
 											</div>
 										</div>
 									<% } %>
+
+									<div id="uploader-attachments-deliverables">
+										{{-- Render attachements deliverables --}}
+									</div>
 
 									<% if(state_purchase == 'cancelled' || state_purchase == 'removed'){ %>
 										<div class="row">
