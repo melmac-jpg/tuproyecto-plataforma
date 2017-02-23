@@ -286,9 +286,10 @@
 														<li>
 															<select name="ordering" id="marketplace-ordering" class="select-ordering">
 																<option value="" selected disabled>Ordenar por</option>
-																<option value="">Mayor relevancia</option>
-																<option value="">Mayor precio</option>
-																<option value="">Menor precio</option>
+																<option value="asc">Mayor relevancia</option>
+																<option value="desc">Menor relevancia</option>
+																<option value=">">Mayor precio</option>
+																<option value="<">Menor precio</option>
 															</select>
 														</li>
 													</ul>
@@ -414,7 +415,7 @@
 			<div class="content-item-list text-left">
 				<h5 class="title-item-list dark-text bold-text is-hovered">
 					<a href="<%= Route.route('marketplace.show', {'marketplace': url_producto}) %>" title="<%- nombre_producto %>">
-						<%- nombre_producto %>
+						<%- nombre_producto %> <%- avg_purchase_user %>
 					</a>
 				</h5>
 				<div class="bottom-item-list hide-for-small-up">
@@ -489,7 +490,7 @@
 					<div class="content-item-list content-item-roster">
 						<h6 class="clean-top dark-text bold-header is-hovered">
 							<a href="<%= Route.route('marketplace.show', {'marketplace': url_producto}) %>" title="<%- nombre_producto %>" class="dark-text is-hovered">
-								<%- nombre_producto %>
+								<%- nombre_producto %> <%- avg_purchase_user %>
 							</a>
 						</h6>
 						<p class="description-product-piece text-md gray-dark-text ellipsis"><%- resumen_producto %></p>
@@ -696,6 +697,9 @@
 												</span>
 											</li>
 										</ul>
+									</li>
+									<li>
+										 <%- avg_purchase_user %>
 									</li>
 								</ul>
 							</div>

@@ -206,9 +206,6 @@ app || (app = {});
 		*/
 		onOrdering: function (e) {
 			var orderBy = $(e.target).find('option:selected').val();
-
-			console.log( 'orderBy::', orderBy );
-
 			// filter new data
 			this.trigger('getdata', {
 				orderBy: orderBy
