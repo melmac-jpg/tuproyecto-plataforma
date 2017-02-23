@@ -966,7 +966,7 @@ app || (app = {});
 					'tab': tab
 				}
 			});
-			this.purchaseModel.fetch();
+			this.purchaseModel.fetch({data: {type:'attachment'}});
 		},
 
 		/**

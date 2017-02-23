@@ -9,7 +9,7 @@ use App\Http\Controllers\Controller;
 
 use Auth, Lang, Log, DB, TuProyecto, Input;
 
-use App\Producto, App\ClaseProducto, App\Compra, App\DetalleCompra, App\Estado, App\DetalleVoucher;
+use App\Producto, App\ClaseProducto, App\Compra, App\DetalleCompra, App\Estado, App\DetalleVoucher, App\EntregableAcuerdo;
 
 class CompraController extends Controller
 {
@@ -43,12 +43,12 @@ class CompraController extends Controller
     public function create(Request $request)
     {
         if(!$request->has('product')) {
-            abort(404);  
+            abort(404);
         }
 
         $product = Producto::getProductUrl($request->get('product'));
         if(!$product instanceof Producto) {
-            abort(404);  
+            abort(404);
         }
 
         return view('public/marketplace/main');
@@ -89,12 +89,12 @@ class CompraController extends Controller
                     }
 
                     if( intval($request->get('unidades')) > $product->cantidad_producto) {
-                        return response()->json([ 'success' => false, 'errors' => Lang::get('purchase.units.insufficient', ['units' => $product->cantidad_producto]) ]); 
+                        return response()->json([ 'success' => false, 'errors' => Lang::get('purchase.units.insufficient', ['units' => $product->cantidad_producto]) ]);
                     }
                 }
-                
+
                 DB::beginTransaction();
-                try {                    
+                try {
                     // Purchase
                     $purchase->codigo_producto = $product->codigo_producto;
                     if($class->manejo_unidades) {
@@ -107,7 +107,7 @@ class CompraController extends Controller
                     $purchase->fecha_compra = date('Y-m-d');
                     $purchase->hora_compra = date('H:i:s');
                     $purchase->save();
-                                               
+
                     // Commit Transaction
                     DB::commit();
                     return response()->json(['success' => true, 'codigo_compra' => TuProyecto::encryptSrcParams([$purchase->codigo_compra])]);
@@ -139,10 +139,22 @@ class CompraController extends Controller
 
             $purchase = Compra::getPurchase($codigo_compra);
             if(!$purchase instanceof Compra) {
-                abort(404);  
+                abort(404);
             }
-            return response()->json(Compra::buildProductUser($purchase));
-        } 
+			$response = Compra::buildProductUser($purchase);
+			if($request->has('type')) {
+				$response->deliverable_attachment = [];
+				if($response->acuerdo_compra){
+					// Decrypt src-params
+			        list($codigo_acuerdo_compra) = TuProyecto::decryptSrcParams($response->codigo_acuerdo_compra);
+			        if(!$codigo_acuerdo_compra || !is_numeric($codigo_acuerdo_compra)) {
+			            abort(403);
+			        }
+					$response->deliverable_attachment = EntregableAcuerdo::getDeliverableAttachment($codigo_acuerdo_compra);
+				}
+			}
+			return response()->json($response);
+        }
         abort(404);
     }
 
@@ -190,8 +202,8 @@ class CompraController extends Controller
                             $state_purchase = 'removed';
                         }
                     break;
-                    
-                    case 'confirm':  
+
+                    case 'confirm':
                         if($request->has('cancel_purchase') || $request->has('cancel_sale')){
                             $purchase->codigo_estado = Estado::getState('cancelled');
                             $state_purchase = 'cancelled';
@@ -247,7 +259,7 @@ class CompraController extends Controller
 
             $purchase = Compra::getPurchase($codigo_compra);
             if(!$purchase instanceof Compra) {
-                abort(404);  
+                abort(404);
             }
 
             $totalVoucher = DetalleVoucher::getBalanceVoucher();
@@ -260,10 +272,10 @@ class CompraController extends Controller
                 $response->errors= Lang::get('purchase.voucher.insufficient');
                 $response->success = false;
             }
-            
+
             return response()->json($response);
-        }    
-        abort(404);  
+        }
+        abort(404);
     }
 
 }

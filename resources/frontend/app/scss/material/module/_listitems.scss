@@ -33,18 +33,68 @@ $box-shadow-browse-item: $box-shadow-item !default;
 // @param $box-shadow
 //
 @mixin browse-item-base( $bg: $bg-browse-item, $box-shadow: $box-shadow-browse-item ) {
-	// float: left;
+	float: left;
 	width: 100%;
 	background-color: $bg;
-	overflow: hidden;
+	// overflow: hidden;
 	@include box-shadow($box-shadow);
 
 	img {
 		width: 100%;
 	}
 
-	&.radius { @include border-radius($global-radius); }
-	&.round { @include border-radius($global-rounded); }
+	&.radius {
+		@include border-radius($global-radius);
+
+		.top-item-list {
+			overflow: hidden;
+			@include side-radius(top);
+		}
+
+		.bottom-item-list {
+			@include side-radius(bottom);
+		}
+
+		.columns, [class*="column"] {
+			.top-item-list {
+				@include side-radius(left);
+			}
+
+			.content-item-list {
+				@include side-radius(right);
+			}
+
+			.bottom-item-list {
+				@include border-radius(0px);
+			}
+		}
+	}
+	&.round {
+		@include border-radius($global-rounded);
+
+		.top-item-list {
+			overflow: hidden;
+			@include side-radius(top, $global-rounded);
+		}
+
+		.bottom-item-list {
+			@include side-radius(bottom, $global-rounded);
+		}
+
+		.columns, [class*="column"] {
+			.top-item-list {
+				@include side-radius(left, $global-rounded);
+			}
+
+			.content-item-list {
+				@include side-radius(right, $global-rounded);
+			}
+
+			.bottom-item-list {
+				@include border-radius(0px);
+			}
+		}
+	}
 
 	&:hover, &:active, &.active {
 
@@ -368,7 +418,7 @@ ul.settings-section-browse {
 				height: rem-calc(40);
 				overflow: hidden;
 				font: {
-					size: rem-calc(16);
+					size: rem-calc($text-medium);
 					weight: $font-weight-bold;
 				}
 

@@ -228,7 +228,6 @@ class Producto extends BaseModel {
 
 		// Total entries
 		$total_entries = $query->count();
-
         // Get posts
     	$query->skip(Input::get('offset'))->take(Input::get('limit'));
 

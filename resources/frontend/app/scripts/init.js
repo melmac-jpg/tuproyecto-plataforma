@@ -846,6 +846,9 @@ var app = app || {};
 		*/
 		configScrollbar: function () {
 			var config = {
+				'.scroll-general': {
+					minScrollbarLength: 25
+				},
 				'.scroll-general-h': {
 					suppressScrollY: true,
 					minScrollbarLength: 25
