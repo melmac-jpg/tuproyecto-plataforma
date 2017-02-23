@@ -213,10 +213,10 @@ app || (app = {});
 	                //     },
 	                //     forceConfirm: true
 	                // },
-	                form: {
-	                    element: 'form-create-eval-purchase',
-	                    interceptSubmit: true
-	                },
+	                // form: {
+	                //     element: 'form-create-eval-purchase',
+	                //     interceptSubmit: true
+	                // },
 	                thumbnails: {
 	                    placeholders: {
 	                        waitingPath: 'img/waiting-generic.png',
