@@ -51,6 +51,19 @@
 						<li>
 							<div class="row">
 								<div class="small-12 columns input-field">
+									<select name="modality" class="browser-default choice-select-deselect change-choice" data-placeholder="Seleccione una modalidad">
+										<option value="" selected disabled>Seleccione una modalidad</option>
+										<option value="1">Virtual</option>
+										<option value="2">Semipresencial</option>
+										<option value="3">Presencial</option>
+									</select>
+									<label>Modalidad:</label>
+								</div>
+							</div>
+						</li>
+						<li>
+							<div class="row">
+								<div class="small-12 columns input-field">
 									<select name="city" class="browser-default choice-select-deselect change-choice" data-placeholder="Seleccione una ubicación">
 										<option value=""></option>
 										@foreach( App\Ciudad::getCities() as $city)
@@ -1254,9 +1267,20 @@
 										</div>
 									<% } %>
 
-									<div id="uploader-attachments-deliverables">
-										{{-- Render attachements deliverables --}}
-									</div>
+									<table class="strip-separate radius align-center">
+										<tbody>
+											<% _.each(deliverables, function (delivery) { %>
+												<tr>
+													<td><%- delivery.nameDeliver %></td>
+													<td>
+														<div class="uploader-attachments-deliverables">
+															{{-- Render attachements deliverables --}}
+														</div>
+													</td>
+												</tr>
+											<% }) %>
+										</tbody>
+									</table>
 
 									<% if(state_purchase == 'cancelled' || state_purchase == 'removed'){ %>
 										<div class="row">

@@ -368,7 +368,7 @@
 							<span class="qq-edit-filename-icon-selector qq-edit-filename-icon" aria-label="Edit filename"></span>
 							<input class="qq-edit-filename-selector qq-edit-filename" tabindex="0" type="text">
 							<button class="qq-btn qq-upload-cancel-selector qq-upload-cancel">Cancelar</button>
-							<button class="qq-btn qq-upload-retry-selector qq-upload-retry">procesar de nuevo</button>
+							<button class="qq-btn qq-upload-retry-selector qq-upload-retry">Procesar de nuevo</button>
 							<button id="clean-upload" class="qq-btn qq-upload-delete-selector qq-upload-delete">Borrar</button>
 							<span role="status" class="qq-upload-status-text-selector qq-upload-status-text"></span>
 						</div>

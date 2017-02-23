@@ -1170,50 +1170,38 @@
 	        </dialog>
 	    </div>
 	</script>
+	{{-- <div class="mi-boton button button tiny expand sky-blue btn-shadow radius" role="button">mi Botton</div> --}}
 	{{-- Template for attachment loader --}}
-	<script type="text/template" id="qq-attachments-uploader-template">
-		<div class="qq-uploader-selector qq-uploader qq-uploader-attachments">
+	<script type="text/template" id="qq-attachment-uploader-template">
+		<div class="qq-uploader-selector qq-uploader-one-attachment">
 
-	        <div class="qq-upload-button-selector qq-upload-btn-file button tiny expand sky-blue btn-shadow radius">
-	            <div>Upload a file</div>
-	        </div>
-
-	        <div class="content-list-attachments scroll-general-v">
-		        <ul class="qq-upload-list-selector qq-upload-list-attachments" role="region" aria-live="polite" aria-relevant="additions removals">
-		            <li>
-		                <span role="status" class="qq-upload-status-text-selector qq-upload-status-text"></span>
-		                <div class="qq-progress-bar-container-selector qq-progress-bar-container">
-		                    <div role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" class="qq-progress-bar-selector qq-progress-bar"></div>
-		                </div>
-		                <span class="qq-upload-spinner-selector qq-upload-spinner"></span>
-		                <div class="qq-thumbnail-wrapper">
-		                    <img class="qq-thumbnail-selector" qq-max-size="120" qq-server-scale>
-		                </div>
-		                <button type="button" class="qq-upload-cancel-selector qq-upload-cancel">X</button>
-		                <button type="button" class="qq-upload-retry-selector qq-upload-retry">
-		                    <span class="qq-btn qq-retry-icon" aria-label="Retry"></span>
-		                    Retry
-		                </button>
-
-		                <div class="qq-file-info">
-		                    <div class="qq-file-name">
-		                        <span class="qq-upload-file-selector qq-upload-file"></span>
-		                        <span class="qq-edit-filename-icon-selector qq-btn qq-edit-filename-icon" aria-label="Edit filename"></span>
-		                    </div>
-		                    <input class="qq-edit-filename-selector qq-edit-filename" tabindex="0" type="text">
-		                    <span class="qq-upload-size-selector qq-upload-size"></span>
-		                    <button type="button" class="qq-btn qq-upload-delete-selector qq-upload-delete">
-		                        <span class="qq-btn qq-delete-icon" aria-label="Delete"></span>
-		                    </button>
-		                    <button type="button" class="qq-btn qq-upload-pause-selector qq-upload-pause">
-		                        <span class="qq-btn qq-pause-icon" aria-label="Pause"></span>
-		                    </button>
-		                    <button type="button" class="qq-btn qq-upload-continue-selector qq-upload-continue">
-		                        <span class="qq-btn qq-continue-icon" aria-label="Continue"></span>
-		                    </button>
-		                </div>
+	        <div class="content-attachment scroll-general-v">
+	        	<ul class="no-bullet inline-list-grid align-center">
+	        		<li>
+	        			<ul class="qq-upload-list-selector qq-upload-list-attachments" aria-live="polite" aria-relevant="additions removals">
+				            <li>
+				                <div class="qq-progress-bar-container-selector">
+				                    <div role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" class="qq-progress-bar-selector qq-progress-bar"></div>
+				                </div>
+				                <span class="qq-upload-spinner-selector qq-upload-spinner"></span>
+				                <span class="qq-upload-file-selector qq-upload-file"></span>
+				                <span class="qq-edit-filename-icon-selector qq-edit-filename-icon" aria-label="Edit filename"></span>
+				                <input class="qq-edit-filename-selector qq-edit-filename" tabindex="0" type="text">
+				                <span class="qq-upload-size-selector qq-upload-size"></span>
+				                <button type="button" class="qq-btn qq-upload-cancel-selector qq-upload-cancel">Cancelar</button>
+				                <button type="button" class="qq-btn qq-upload-retry-selector qq-upload-retry">Procesar de nuevo</button>
+				                <button type="button" class="qq-btn qq-upload-delete-selector qq-upload-delete">Borrar</button>
+				                <span role="status" class="qq-upload-status-text-selector qq-upload-status-text"></span>
+				            </li>
+				        </ul>
+	        		</li>
+	        		<li class="text-right">
+	        			<div class="qq-upload-button-selector qq-upload-btn-icon action-hover-circle">
+				            <i class="mdi mdi-upload"></i>
+				        </div>
 		            </li>
-		        </ul>
+	        	</ul>
+
 	        </div>
 
 	        {{-- <dialog class="qq-alert-dialog-selector">

@@ -41,7 +41,8 @@
     "underscore": "~1.8.3",
     "wysiwyg.js": "wysiwygjs/wysiwyg.js",
     "foundation": "5.5.3",
-    "nouislider": "^9.1.0"
+    "nouislider": "^9.1.0",
+    "fineuploader-dist": "fine-uploader#5.10"
   },
   "devDependencies": {}
 }

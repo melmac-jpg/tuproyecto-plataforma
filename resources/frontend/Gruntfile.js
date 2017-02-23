@@ -125,7 +125,8 @@ module.exports = function(grunt) {
 						 	'./app/libs/swfobject/swfobject/src/swfobject.js',
 						 	'./app/libs/foundation-datepicker/js/foundation-datepicker.js',
 						 	'./app/libs/slick.js/slick/slick.js',
-						 	'./app/libs/fine-uploader/_build/all.fine-uploader.js',
+						 	'./app/libs/fineuploader-dist/dist/all.fine-uploader.js',
+						 	'./app/libs/fineuploader-dist/dist/jquery.fine-uploader.js',
 						 	'./app/libs/jcrop/js/jquery.Jcrop.js',
 						 	'./app/libs/moment/moment.js',
 						 	'./app/libs/moment/locale/es.js',
@@ -642,8 +643,7 @@ module.exports = function(grunt) {
 			    		'./app/libs/wysiwyg.js/src/wysiwyg-editor.css',
 			    		'./app/libs/jqcloud2/dist/jqcloud.css',
 			    		'./app/libs/foundation-datepicker/stylesheets/foundation-datepicker.css',
-			    		// './app/libs/fine-uploader/client/fineuploader-gallery.css',
-			    		'./app/libs/fine-uploader/client/fineuploader-new.css',
+			    		'./app/libs/fineuploader-dist/dist/fine-uploader-new.css',
 			    		'./app/libs/jcrop/css/jquery.Jcrop.css',
 			    		'./app/libs/fullcalendar/dist/fullcalendar.css',
 			    		'./app/libs/datetimepicker/jquery.datetimepicker.css',
@@ -697,7 +697,7 @@ module.exports = function(grunt) {
   				{expand: true, cwd: './app/libs/slick.js/slick/', src: ['**.png','**.gif'], dest: '../../public/img/', filter: 'isFile'},
 
   				//move fine-uploader images to public/img
-  				{expand: true, cwd: './app/libs/fine-uploader/client/placeholders/', src: ['**.png','**.gif'], dest: '../../public/img/', filter: 'isFile'},
+  				{expand: true, cwd: './app/libs/fineuploader-dist/dist/placeholders/', src: ['**.png','**.gif'], dest: '../../public/img/', filter: 'isFile'},
 
   				//move mediaelement images to public/img/mediaelement
   				{expand: true, cwd: './app/libs/mediaelement/build/', src: ['*.png','*.svg'], dest: '../../public/img/mediaelement/', filter: 'isFile'},
