@@ -239,8 +239,6 @@
 						</div>
 						<div class="mobile-7 small-8 medium-9 columns">
 				 			<span class="gray-dark-text heavy-text text-xbg"><%- precio_producto > 0 ? window.copCurrencyF.to(parseFloat(precio_producto)) : ''%></span>
-							<% if(precio_producto && puntos_producto) { %><span class="text-dmd gray-dark-text heavy-text">&bull;</span><% } %>
-							<span class="gray-dark-text heavy-text text-xbg"><%= puntos_producto > 0 ? puntos_producto+' <span class="gray-base-text normal-text">puntos</span>' : ''%></span>
 						</div>
 					</div>
 				</div>

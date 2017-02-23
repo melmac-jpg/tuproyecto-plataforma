@@ -2113,7 +2113,7 @@ var app = app || {};
 			mark: ',',
 			thousand: '.',
 			decimals: 0,
-			prefix: '$ ',
+			prefix: '$',
 			negativeBefore: '- '
 		});
 		window.dolarCurrencyF = wNumb({

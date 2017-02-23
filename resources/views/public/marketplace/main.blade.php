@@ -281,14 +281,15 @@
 												<li class="text-right">
 													<ul class="inline-list-items">
 														<li>
-															<span class="gray-base-text text-md normal-text">Ordernar por:</span>
+															<span class="gray-base-text text-md normal-text show-for-tablet-up">Ordernar por:</span>
 														</li>
 														<li>
 															<select name="ordering" id="marketplace-ordering" class="select-ordering">
 																<option value="" selected disabled>Ordenar por</option>
-																<option value="">Mayor relevancia</option>
-																<option value="">Mayor precio</option>
-																<option value="">Menor precio</option>
+																<option value="asc">Mayor relevancia</option>
+																<option value="desc">Menor relevancia</option>
+																<option value=">">Mayor precio</option>
+																<option value="<">Menor precio</option>
 															</select>
 														</li>
 													</ul>
@@ -382,11 +383,11 @@
 							<ul class="inline-list-grid options-bottom-item">
 								<li class="text-left">
 									<ul class="inline-list-items">
+										<% if(precio_producto) {%>
 										<li>
-											<span class="gray-dark-text heavy-text text-xlg"><%- precio_producto > 0 ? window.copCurrencyF.to(parseFloat(precio_producto)) : ''%></span>
-											<% if(precio_producto && puntos_producto) { %><span class="text-xlg gray-dark-text">&#47;</span><% } %>
-											<span class="gray-dark-text heavy-text text-xlg"><%= puntos_producto > 0 ? puntos_producto + '<em class="gray-light-text text-ms normal-text">Puntos</em>' : ''%></span>
+											<span class="gray-dark-text heavy-text text-xlg"><%- precio_producto > 0 ? window.copCurrencyF.to(parseFloat(precio_producto)) : ''%> <em class="gray-light-text text-xlg normal-text">iva incl.</em></span>
 										</li>
+										<% } %>
 										<li>
 											<i class="mdi mdi-star mdi-24 sky-blue vtop tip-top radius" data-tooltip aria-haspopup="true" title="Destacado"></i>
 										</li>
@@ -412,7 +413,7 @@
 				</a>
 			</div>
 			<div class="content-item-list text-left">
-				<h5 class="title-item-list dark-text bold-text is-hovered">
+				<h5 class="title-item-list dark-text bold-text is-hovered ellipsis">
 					<a href="<%= Route.route('marketplace.show', {'marketplace': url_producto}) %>" title="<%- nombre_producto %>">
 						<%- nombre_producto %>
 					</a>
@@ -420,9 +421,30 @@
 				<div class="bottom-item-list hide-for-small-up">
 					<ul class="list-info-data no-bullet">
 						<li>
-							<span class="gray-dark-text heavy-text text-dmd"><%- precio_producto > 0 ? window.copCurrencyF.to(parseFloat(precio_producto)) : ''%></span>
-							<% if(precio_producto && puntos_producto) { %><span class="text-dmd gray-dark-text">&bull;</span><% } %>
-							<span class="gray-dark-text heavy-text text-dmd"><%= puntos_producto > 0 ? puntos_producto+' <em class="gray-light-text text-ms normal-text">pts.</em>' : ''%></span>
+							<span class="dark-text text-sm"><%- nombre_categoria_producto %></span>
+						</li>
+						<% if(precio_producto) {%>
+						<li>
+							<span class="gray-dark-text heavy-text text-dmd"><%- precio_producto > 0 ? window.copCurrencyF.to(parseFloat(precio_producto)) : ''%> <em class="gray-light-text text-dmd normal-text">iva incl.</em></span>
+						</li>
+						<% } %>
+						<li>
+							<div class="stars-rating stars-18 readonly disabled">
+								<input type="radio" id="average_purchase_<%- id_producto %>_5" value="5" <%- window.Misc.inStar(avg_purchase_user) == 5 ? 'checked' : '' %>>
+								<label for="average_purchase_<%- id_producto %>_5" class="label-terms <%- window.Misc.inStarHalf(avg_purchase_user) == 5 ? 'star-half' : '' %>"><i class="mdi mdi-star"></i></label>
+
+								<input type="radio" id="average_purchase_<%- id_producto %>_4" value="4" <%- window.Misc.inStar(avg_purchase_user) == 4 ? 'checked' : '' %>>
+								<label for="average_purchase_<%- id_producto %>_4" class="label-terms <%- window.Misc.inStarHalf(avg_purchase_user) == 4 ? 'star-half' : '' %>"><i class="mdi mdi-star"></i></label>
+
+								<input type="radio" id="average_purchase_<%- id_producto %>_3" value="3" <%- window.Misc.inStar(avg_purchase_user) == 3 ? 'checked' : '' %>>
+								<label for="average_purchase_<%- id_producto %>_3" class="label-terms <%- window.Misc.inStarHalf(avg_purchase_user) == 3 ? 'star-half' : '' %>"><i class="mdi mdi-star"></i></label>
+
+								<input type="radio" id="average_purchase_<%- id_producto %>_2" value="2" <%- window.Misc.inStar(avg_purchase_user) == 2 ? 'checked' : '' %>>
+								<label for="average_purchase_<%- id_producto %>_2" class="label-terms <%- window.Misc.inStarHalf(avg_purchase_user) == 2 ? 'star-half' : '' %>"><i class="mdi mdi-star"></i></label>
+
+								<input type="radio" id="average_purchase_<%- id_producto %>_1" value="1" <%- window.Misc.inStar(avg_purchase_user) == 1 ? 'checked' : '' %> >
+								<label for="average_purchase_general_1" class="label-terms <%- window.Misc.inStarHalf(avg_purchase_user) == 1 ? 'star-half' : '' %>"><i class="mdi mdi-star"></i></label>
+							</div>
 						</li>
 						<li>
 							<ul class="inline-list-grid no-bullet">
@@ -448,9 +470,30 @@
 			<div class="bottom-item-list">
 				<ul class="list-info-data no-bullet">
 					<li>
-						<span class="gray-dark-text heavy-text text-xlg"><%- precio_producto > 0 ? window.copCurrencyF.to(parseFloat(precio_producto)) : ''%></span>
-						<% if(precio_producto && puntos_producto) { %><span class="text-xlg gray-dark-text">&bull;</span><% } %>
-						<span class="gray-dark-text heavy-text text-xlg"><%= puntos_producto > 0 ? puntos_producto+' <em class="gray-light-text text-xmd normal-text">pts.</em>' : ''%></span>
+						<span class="dark-text text-sm"><%- nombre_categoria_producto %></span>
+					</li>
+					<% if(precio_producto) {%>
+					<li>
+						<span class="gray-dark-text heavy-text text-dmd"><%- precio_producto > 0 ? window.copCurrencyF.to(parseFloat(precio_producto)) : ''%> <em class="gray-light-text text-dmd normal-text">iva incl.</em></span>
+					</li>
+					<% } %>
+					<li>
+						<div class="stars-rating stars-18 readonly disabled">
+							<input type="radio" id="average_purchase_<%- id_producto %>_5" value="5" <%- window.Misc.inStar(avg_purchase_user) == 5 ? 'checked' : '' %>>
+							<label for="average_purchase_<%- id_producto %>_5" class="label-terms <%- window.Misc.inStarHalf(avg_purchase_user) == 5 ? 'star-half' : '' %>"><i class="mdi mdi-star"></i></label>
+
+							<input type="radio" id="average_purchase_<%- id_producto %>_4" value="4" <%- window.Misc.inStar(avg_purchase_user) == 4 ? 'checked' : '' %>>
+							<label for="average_purchase_<%- id_producto %>_4" class="label-terms <%- window.Misc.inStarHalf(avg_purchase_user) == 4 ? 'star-half' : '' %>"><i class="mdi mdi-star"></i></label>
+
+							<input type="radio" id="average_purchase_<%- id_producto %>_3" value="3" <%- window.Misc.inStar(avg_purchase_user) == 3 ? 'checked' : '' %>>
+							<label for="average_purchase_<%- id_producto %>_3" class="label-terms <%- window.Misc.inStarHalf(avg_purchase_user) == 3 ? 'star-half' : '' %>"><i class="mdi mdi-star"></i></label>
+
+							<input type="radio" id="average_purchase_<%- id_producto %>_2" value="2" <%- window.Misc.inStar(avg_purchase_user) == 2 ? 'checked' : '' %>>
+							<label for="average_purchase_<%- id_producto %>_2" class="label-terms <%- window.Misc.inStarHalf(avg_purchase_user) == 2 ? 'star-half' : '' %>"><i class="mdi mdi-star"></i></label>
+
+							<input type="radio" id="average_purchase_<%- id_producto %>_1" value="1" <%- window.Misc.inStar(avg_purchase_user) == 1 ? 'checked' : '' %> >
+							<label for="average_purchase_general_1" class="label-terms <%- window.Misc.inStarHalf(avg_purchase_user) == 1 ? 'star-half' : '' %>"><i class="mdi mdi-star"></i></label>
+						</div>
 					</li>
 					<li>
 						<ul class="inline-list-grid no-bullet">
@@ -478,29 +521,52 @@
 	<script type="text/template" id="product-roster-list-tpl">
 		<div class="item-wrap-list radius">
 			<div class="row collapse col-equal-height">
-				<div class="mobile-4 tablet-3 columns">
+				<div class="mobile-4 tablet-4 xxlarge-3 columns">
 					<div class="top-item-list no-border">
 						<a href="<%= Route.route('marketplace.show', {'marketplace': url_producto}) %>" title="<%- nombre_producto %>" class="item-thumb">
 							<img src="<%= imagen_producto %>" alt="<%= nombre_producto %>" onerror="imageDefault(this,'{{ config('tuproyecto.no_image') }}')">
 						</a>
 					</div>
 				</div>
-				<div class="mobile-8 tablet-9 columns">
+				<div class="mobile-8 tablet-8 xxlarge-9 columns">
 					<div class="content-item-list content-item-roster">
 						<h6 class="clean-top dark-text bold-header is-hovered">
 							<a href="<%= Route.route('marketplace.show', {'marketplace': url_producto}) %>" title="<%- nombre_producto %>" class="dark-text is-hovered">
-								<%- nombre_producto %>
+								<%- nombre_producto %> <%- avg_purchase_user %>
 							</a>
 						</h6>
 						<p class="description-product-piece text-md gray-dark-text ellipsis"><%- resumen_producto %></p>
+						<ul class="list-info-data no-bullet">
+							<li>
+								<span class="dark-text text-sm">&middot; <%- nombre_categoria_producto %></span>
+							</li>
+							<li>
+								<div class="stars-rating stars-18 readonly disabled">
+									<input type="radio" id="average_purchase_<%- id_producto %>_5" value="5" <%- window.Misc.inStar(avg_purchase_user) == 5 ? 'checked' : '' %>>
+									<label for="average_purchase_<%- id_producto %>_5" class="label-terms <%- window.Misc.inStarHalf(avg_purchase_user) == 5 ? 'star-half' : '' %>"><i class="mdi mdi-star"></i></label>
+
+									<input type="radio" id="average_purchase_<%- id_producto %>_4" value="4" <%- window.Misc.inStar(avg_purchase_user) == 4 ? 'checked' : '' %>>
+									<label for="average_purchase_<%- id_producto %>_4" class="label-terms <%- window.Misc.inStarHalf(avg_purchase_user) == 4 ? 'star-half' : '' %>"><i class="mdi mdi-star"></i></label>
+
+									<input type="radio" id="average_purchase_<%- id_producto %>_3" value="3" <%- window.Misc.inStar(avg_purchase_user) == 3 ? 'checked' : '' %>>
+									<label for="average_purchase_<%- id_producto %>_3" class="label-terms <%- window.Misc.inStarHalf(avg_purchase_user) == 3 ? 'star-half' : '' %>"><i class="mdi mdi-star"></i></label>
+
+									<input type="radio" id="average_purchase_<%- id_producto %>_2" value="2" <%- window.Misc.inStar(avg_purchase_user) == 2 ? 'checked' : '' %>>
+									<label for="average_purchase_<%- id_producto %>_2" class="label-terms <%- window.Misc.inStarHalf(avg_purchase_user) == 2 ? 'star-half' : '' %>"><i class="mdi mdi-star"></i></label>
+
+									<input type="radio" id="average_purchase_<%- id_producto %>_1" value="1" <%- window.Misc.inStar(avg_purchase_user) == 1 ? 'checked' : '' %> >
+									<label for="average_purchase_general_1" class="label-terms <%- window.Misc.inStarHalf(avg_purchase_user) == 1 ? 'star-half' : '' %>"><i class="mdi mdi-star"></i></label>
+								</div>
+							</li>
+						</ul>
 
 						<div class="bottom-item-list bottom-item-roster hide-for-mobile-only">
 							<ul class="inline-list-grid no-bullet">
+								<% if(precio_producto) {%>
 								<li class="has-image no-wrap">
-									<span class="gray-dark-text heavy-text text-xlg"><%- precio_producto > 0 ? window.copCurrencyF.to(parseFloat(precio_producto)) : ''%></span>
-									<% if(precio_producto && puntos_producto) { %><span class="text-xlg gray-light-text bold-text">&#47;</span><% } %>
-									<span class="gray-dark-text heavy-text text-xlg"><%= puntos_producto > 0 ? puntos_producto+' <em class="gray-dark-text text-ms lighter-text">Puntos</em>' : ''%></span>
+									<span class="gray-dark-text heavy-text text-xlg"><%- precio_producto > 0 ? window.copCurrencyF.to(parseFloat(precio_producto)) : ''%> <em class="gray-light-text text-xlg normal-text">iva incl.</em></span>
 								</li>
+								<% } %>
 								<li>
 									<ul class="inline-list-grid no-bullet">
 										<% if(owner){ %>
@@ -696,6 +762,9 @@
 												</span>
 											</li>
 										</ul>
+									</li>
+									<li>
+										 <%- avg_purchase_user %>
 									</li>
 								</ul>
 							</div>

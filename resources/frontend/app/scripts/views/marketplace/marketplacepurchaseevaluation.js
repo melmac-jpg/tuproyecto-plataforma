@@ -176,18 +176,11 @@ app || (app = {});
 
             var _this = this;
 
-            this.$('.uploader-attachments-deliverables').each(function(index, el) {
+            this.$('.uploader-attachments-deliverables').each(function(index, element) {
 
-	            $(el).fineUploader({
+	            $(element).fineUploader({
 	                debug: true,
 	                template: 'qq-attachment-uploader-template',
-	                // session: {
-	                //     endpoint: window.Misc.urlFull(Route.route('adjunto.usuario.index')),
-	                //     params: {
-	                //         'codigo_usuario': _this.model.get('codigo_usuario')
-	                //     },
-	                //     refreshOnRequest: false
-	                // },
 	                request: {
 	                    inputName: 'file',
 	                    endpoint: window.Misc.urlFull(Route.route('adjunto.usuario.index')),
@@ -200,19 +193,6 @@ app || (app = {});
 	                        // 'codigo_usuario': _this.model.get('codigo_usuario')
 	                    }
 	                },
-	                // deleteFile: {
-	                //     enabled: true,
-	                //     endpoint: window.Misc.urlFull(Route.route('adjunto.usuario.index')),
-	                //     customHeaders: {
-	                //         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content'),
-	                //         'X-XSRF-TOKEN': window.Misc.getCsrf().getCookie('XSRF-TOKEN')
-	                //     },
-	                //     params: {
-	                //         '_token': $('meta[name="csrf-token"]').attr('content'),
-	                //         'codigo_usuario': _this.model.get('codigo_usuario')
-	                //     },
-	                //     forceConfirm: true
-	                // },
 	                // form: {
 	                //     element: 'form-create-eval-purchase',
 	                //     interceptSubmit: true
@@ -234,7 +214,6 @@ app || (app = {});
 	                callbacks: {
 	                    // onSubmitted: _this.onReadyFile,
 	                    // onComplete: _this.onCompleteLoadFile
-	                    // onSessionRequestComplete: _this.onCompleteFetchFiles
 	                    onStatusChange: function (id, oldStatus, newStatus) {
 
 	                    	// var fileItem = _this.$uploaderFile.fineUploader('getItemByFileId', id);

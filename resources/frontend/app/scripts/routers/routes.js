@@ -829,7 +829,7 @@ app || (app = {});
 			var parameters = {
 				tab: 'createSeller',
 				action: '',
-				dataFilter: {}
+				dataFilter: {v:'list'}
 			};
 
 			// Render view marketplace base
@@ -966,7 +966,7 @@ app || (app = {});
 					'tab': tab
 				}
 			});
-			this.purchaseModel.fetch();
+			this.purchaseModel.fetch({data: {type:'attachment'}});
 		},
 
 		/**
