@@ -43,6 +43,11 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 
 	protected $fillable = ['correo_electronico', 'nombre_usuario', 'nickname_usuario', 'codigo_estado', 'codigo_ciudad', 'password', 'biografia_usuario', 'imagen_usuario', 'codigo_canal_registro', 'profesion_usuario', 'codigo_ciudad', 'telefono_usuario', 'movil_usuario', 'estado_civil', 'barrio_usuario', 'direccion_usuario', 'pagina_web_usuario', 'experiencia_usuario', 'twitter_usuario', 'facebook_usuario', 'linkedin_usuario', 'identificacion_usuario', 'fecha_nacimiento_usuario', 'codigo_clase_usuario'];
 
+	/**
+	 * The attributes nulleables from the model.
+	 *
+	 * @var array
+	 */
 	protected $nullable = ['fecha_nacimiento_usuario'];
 
  	/**
