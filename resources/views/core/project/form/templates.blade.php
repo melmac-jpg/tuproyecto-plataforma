@@ -340,7 +340,7 @@
 				</div>
 			</div>
 		</div>
-		<div  id="bar-progress" class="qq-total-progress-bar-container-selector qq-total-progress-bar-container">
+		<div id="bar-progress" class="qq-total-progress-bar-container-selector qq-total-progress-bar-container">
 			<div role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" class="qq-total-progress-bar-selector qq-progress-bar qq-total-progress-bar"></div>
 		</div>
 		<div class="qq-upload-drop-area-selector qq-upload-drop-area" qq-hide-dropzone>
@@ -368,7 +368,7 @@
 							<span class="qq-edit-filename-icon-selector qq-edit-filename-icon" aria-label="Edit filename"></span>
 							<input class="qq-edit-filename-selector qq-edit-filename" tabindex="0" type="text">
 							<button class="qq-btn qq-upload-cancel-selector qq-upload-cancel">Cancelar</button>
-							<button class="qq-btn qq-upload-retry-selector qq-upload-retry">procesar de nuevo</button>
+							<button class="qq-btn qq-upload-retry-selector qq-upload-retry">Procesar de nuevo</button>
 							<button id="clean-upload" class="qq-btn qq-upload-delete-selector qq-upload-delete">Borrar</button>
 							<span role="status" class="qq-upload-status-text-selector qq-upload-status-text"></span>
 						</div>
@@ -400,7 +400,6 @@
 		</div>
 	</div>
 </script>
-
 
 	{{-- --------------Templates for preview project data--------------- --}}
 

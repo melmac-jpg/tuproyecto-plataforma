@@ -33,18 +33,68 @@ $box-shadow-browse-item: $box-shadow-item !default;
 // @param $box-shadow
 //
 @mixin browse-item-base( $bg: $bg-browse-item, $box-shadow: $box-shadow-browse-item ) {
-	// float: left;
+	float: left;
 	width: 100%;
 	background-color: $bg;
-	overflow: hidden;
+	// overflow: hidden;
 	@include box-shadow($box-shadow);
 
 	img {
 		width: 100%;
 	}
 
-	&.radius { @include border-radius($global-radius); }
-	&.round { @include border-radius($global-rounded); }
+	&.radius {
+		@include border-radius($global-radius);
+
+		.top-item-list {
+			overflow: hidden;
+			@include side-radius(top);
+		}
+
+		.bottom-item-list {
+			@include side-radius(bottom);
+		}
+
+		.columns, [class*="column"] {
+			.top-item-list {
+				@include side-radius(left);
+			}
+
+			.content-item-list {
+				@include side-radius(right);
+			}
+
+			.bottom-item-list {
+				@include border-radius(0px);
+			}
+		}
+	}
+	&.round {
+		@include border-radius($global-rounded);
+
+		.top-item-list {
+			overflow: hidden;
+			@include side-radius(top, $global-rounded);
+		}
+
+		.bottom-item-list {
+			@include side-radius(bottom, $global-rounded);
+		}
+
+		.columns, [class*="column"] {
+			.top-item-list {
+				@include side-radius(left, $global-rounded);
+			}
+
+			.content-item-list {
+				@include side-radius(right, $global-rounded);
+			}
+
+			.bottom-item-list {
+				@include border-radius(0px);
+			}
+		}
+	}
 
 	&:hover, &:active, &.active {
 
@@ -227,6 +277,7 @@ ul.list-info-data {
 	list-style: outside none none;
 
 	> li {
+		line-height: 1.1;
 		font: {
 			size: rem-calc(12);
 		}
@@ -239,10 +290,20 @@ ul.list-info-data {
 	}
 }
 
+// browse settings items
+ul.settings-section-browse {
+	@include base-list-grid;
+	margin: rem-calc(20 0);
+}
+
 // ===========================
 // Styles for list and content
 // ===========================
 .content-data-list {
+
+	// .columns, [class*="column"] {
+	// 	position: static;
+	// }
 
 	// styles for mask browse list
 	ul.browse-list-mask {
@@ -317,6 +378,10 @@ ul.list-info-data {
 						left: rem-calc(17);
 						right: rem-calc(17);
 					}
+
+					ul {
+						line-height: 1.1;
+					}
 				}
 
 				.toggle-reveal-info {
@@ -354,7 +419,7 @@ ul.list-info-data {
 				height: rem-calc(40);
 				overflow: hidden;
 				font: {
-					size: rem-calc(16);
+					size: rem-calc($text-medium);
 					weight: $font-weight-bold;
 				}
 
@@ -463,9 +528,10 @@ ul.list-info-data {
 									max-width: none;
 									height: 100%;
 									top: 0px;
-									left: -50%;
-									right: -50%;
+									left: -100%;
+									right: -100%;
 									margin: 0 auto !important;
+									@include translate(0);
 								}
 							}
 						}

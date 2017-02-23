@@ -40,16 +40,16 @@ app || (app = {});
 			'blog/:category/:article': 'getArticle',
 			'blog(/:category)': 'getBlogMain',
 			'marketplace/compras/payment/:payment/edit': 'getPayment',
+			'marketplace/compras/acuerdo/:purchase': 'getPurchaseAgreement',
+			'marketplace/compras/create(?*queryString)': 'getPurchaseOrder',
 			'marketplace/compras': 'getMarketPlaceBuyer',
+			'marketplace/ventas/acuerdo/:agreement/edit': 'getMarketPlaceSaleAgrement',
+			'marketplace/ventas/acuerdo/create/:sale': 'getMarketPlaceAgreement',
+			'marketplace/ventas/create': 'getMarketPlaceSeller',
 			'marketplace/ventas': 'getMarketPlaceSale',
 			'marketplace/misproductos(/)(?*queryString)': 'getMarketPlaceMyProducts',
 			'marketplace/favoritos(/)(?*queryString)': 'getMarketPlaceMyFavorites',
 			'marketplace/:tab/evaluacion/:evaluacion': 'getPurchaseEvaluation',
-			'marketplace/compras/create(?*queryString)': 'getPurchaseOrder',
-			'marketplace/compras/acuerdo/:purchase': 'getPurchaseAgreement',
-			'marketplace/ventas/create': 'getMarketPlaceSeller',
-			'marketplace/ventas/acuerdo/:agreement/edit': 'getMarketPlaceSaleAgrement',
-			'marketplace/ventas/acuerdo/create/:sale': 'getMarketPlaceAgreement',
 			'marketplace/create': 'getMarketPlaceCreateProduct',
 			'marketplace/:product': 'getMarketPlaceProduct',
 			'marketplace(/)(?*queryString)': 'getMarketPlaceMain',
@@ -786,13 +786,12 @@ app || (app = {});
 		* Init Main MarketPlace
 		*/
 		getMarketPlaceMain: function (queryString) {
-
 			var queries = this.parseQueryString(queryString);
 
 			var parameters = {
 				tab: 'browse',
 				action: '',
-				dataFilter: queries
+				dataFilter: _.extend({v:'list'}, queries)
 			};
 
 			// Render view marketplace base
@@ -830,7 +829,7 @@ app || (app = {});
 			var parameters = {
 				tab: 'createSeller',
 				action: '',
-				dataFilter: {}
+				dataFilter: {v:'list'}
 			};
 
 			// Render view marketplace base
@@ -893,7 +892,7 @@ app || (app = {});
 			var parameters = {
 				tab: 'myProducts',
 				action: '',
-				dataFilter: _.extend({type:'owner'}, queries)
+				dataFilter: _.extend({type:'owner',v:'list'}, queries)
 			};
 
 			// Render view marketplace base
@@ -910,7 +909,7 @@ app || (app = {});
 			var parameters = {
 				tab: 'myFavorites',
 				action: '',
-				dataFilter: _.extend({type:'favorites'}, queries)
+				dataFilter: _.extend({type:'favorites',v:'list'}, queries)
 			};
 
 			// Render view marketplace base
@@ -967,7 +966,7 @@ app || (app = {});
 					'tab': tab
 				}
 			});
-			this.purchaseModel.fetch();
+			this.purchaseModel.fetch({data: {type:'attachment'}});
 		},
 
 		/**

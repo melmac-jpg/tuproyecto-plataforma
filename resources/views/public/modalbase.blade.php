@@ -81,7 +81,7 @@
 	<div id='content-modal-create-entity'>
 		{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-create-entity')) !!}
 			{{-- Content modal --}}
-			<div class="content-modal scroll-general-v">
+			<div class="content-modal scroll-general">
 				<div class="row">
 					<div class="small-12 columns">
 

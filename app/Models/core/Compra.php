@@ -149,9 +149,10 @@ class Compra extends Model
 	{
 		$query = Compra::query();
 		$query->select('compra.codigo_usuario', 'compra.seg_codigo_usuario', 'compra.codigo_compra', 'compra.valor_total_compra', 'compra.valor_total_iva', 'compra.fecha_compra', 'compra.hora_compra','compra.codigo_estado','imagen_producto','nombre_producto','valor_total_puntos','unidad_producto','resumen_producto',
-			(Auth::check() ? DB::raw(sprintf('%s %s', Compra::$raw_purchase, 'as state_purchase')) : DB::raw('\'\' as state_purchase')));
+			(Auth::check() ? DB::raw(sprintf('%s %s', Compra::$raw_purchase, 'as state_purchase')) : DB::raw('\'\' as state_purchase')), 'codigo_acuerdo_compra', DB::raw('(CASE WHEN acuerdo_compra.codigo_acuerdo_compra IS NOT NULL THEN true ELSE false END) as acuerdo_compra'), 'acuerdo_compra.codigo_estado as codigo_estado_acuerdo');
 
 		$query->join('core.producto', 'compra.codigo_producto', '=', 'producto.codigo_producto');
+		$query->leftJoin('core.acuerdo_compra', 'compra.codigo_compra', '=', 'acuerdo_compra.codigo_compra');
 
 		$query->where('compra.codigo_compra', '=', $purchase);
    		$query->orderBy('compra.fecha_compra','asc');

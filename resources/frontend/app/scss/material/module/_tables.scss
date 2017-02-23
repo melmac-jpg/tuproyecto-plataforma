@@ -32,6 +32,23 @@ table {
 		}
 	}
 
+	&.radius {
+		tr {
+			td {
+				&:first-of-type { @include side-radius(left); }
+				&:last-of-type { @include side-radius(right); }
+			}
+		}
+	}
+	&.rounded {
+		tr {
+			td {
+				&:first-of-type { @include side-radius(left, $global-rounded); }
+				&:last-of-type { @include side-radius(right, $global-rounded); }
+			}
+		}
+	}
+
 	tr {
 		th {
 			color: $body-font-color;
@@ -146,12 +163,15 @@ table {
 
 		tbody {
 			tr {
-
 				&:nth-child(odd) {
 					background-color: $gray-light-alt;
 				}
 				&:nth-child(even) {
 					background-color: $gray-lighter;
+				}
+
+				&:hover {
+					background-color: $gray-cloud;
 				}
 			}
 		}

@@ -51,7 +51,7 @@ app || (app = {});
             }) );
             this.configAlert = {
                 'wrapper': '#main-wrap',
-                'closeTime': 6000,
+                'closeTime': 10000,
                 'speedOpen': 500,
                 'speedClose': 500
             };
@@ -83,7 +83,7 @@ app || (app = {});
 			this.on( 'afterRender', this.afterRender );
 
 			// fetch sale
-			this.modelSale.fetch();
+			if( !_.isUndefined(this.modelSale.id) && !_.isNull(this.modelSale.id) ) this.modelSale.fetch();
         },
 
         /**
@@ -192,6 +192,9 @@ app || (app = {});
 
 			if( typeof window.initComponent.configInputMask == 'function' && _.has($.fn, 'inputmask') )
 				window.initComponent.configInputMask();
+
+			if( typeof window.initComponent.datepickerTrigger == 'function' && _.has($.fn, 'datetimepicker') )
+				window.initComponent.datepickerTrigger();
 		},
 
 		/**
@@ -282,7 +285,7 @@ app || (app = {});
 			e.preventDefault();
 
 			var data = window.Misc.formToJson(this.$formCreate),
-				newData = _.pick(data, 'desc_actividad_acuerdo', 'sesiones_presencial', 'sesiones_virtual', 'resp_actividad_acuerdo');
+				newData = _.pick(data, 'desc_actividad_acuerdo', 'sesiones_presencial', 'sesiones_virtual', 'resp_actividad_acuerdo', 'fecha_inicial_actividad_acuerdo', 'fecha_final_actividad_acuerdo');
 
 			// add responsible
 			newData[data['resp_actividad_acuerdo']] = true;
@@ -385,7 +388,7 @@ app || (app = {});
 			e.preventDefault();
 
 			var data = window.Misc.formToJson(this.$formCreate),
-				storeData = _.pick(data, 'alcance_acuerdo_compra', 'resultados_acuerdo_compra');
+				storeData = _.pick(data, 'alcance_acuerdo_compra', 'resultados_acuerdo_compra', '_token');
 
 			this.model.get('codigo_compra') || (storeData['codigo_compra'] = this.parameters['sale']);
 			storeData['actividad_acuerdo'] = this.activitiesList.toJSON();

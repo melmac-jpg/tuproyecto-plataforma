@@ -35,6 +35,7 @@ app || (app = {});
             this.editForms = {
                 'infobasic': {'nameView': 'marketPlaceEditBasic', 'nameClassView': 'MarketPlaceEditBasic', 'renderTo': '#drop-edit-form'},
                 'summary': {'nameView': 'marketPlaceEditSummary', 'nameClassView': 'MarketPlaceEditSummary', 'renderTo': '#product-summary-container .field-editing'},
+                'infolocation': {'nameView': 'marketPlaceEditLocation', 'nameClassView': 'MarketPlaceEditLocation', 'renderTo': '#drop-edit-form-alt'},
                 'infoclassification': {'nameView': 'marketPlaceEditClassification', 'nameClassView': 'MarketPlaceEditClassification', 'renderTo': '#drop-edit-form'},
                 'infodescription': {'nameView': 'marketPlaceEditDescription', 'nameClassView': 'MarketPlaceEditDescription', 'renderTo': '#product-infodescription-container .field-editing'}
             };
@@ -117,6 +118,9 @@ app || (app = {});
                 'summary' : function() {
                     _this.renderViewToEdit('summary');
                 },
+                infolocation: function () {
+                	_this.renderViewToEdit('infolocation');
+                },
                 'infoclassification' : function() {
                     _this.renderViewToEdit('infoclassification', {
                         parameters: {
@@ -177,7 +181,8 @@ app || (app = {});
 
                     // trigger fuctions plugin
                     if( _.has($.fn, 'foundation') ) {
-                        this[this.editForms[nameForm].nameView].$el.foundation('abide');
+                        // this[this.editForms[nameForm].nameView].$el.foundation('abide');
+                    	$(document).foundation('abide', 'reflow');
                     }
 
                     if( typeof window.initComponent.chosenTrigger == 'function' && _.has($.fn, 'chosen') ) {
