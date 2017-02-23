@@ -1267,11 +1267,11 @@
 										</div>
 									<% } %>
 
-									<table class="strip-separate radius align-center">
+									<table id="attachements-deliverables-purchase" class="strip-separate radius align-center">
 										<tbody>
 											<% _.each(deliverables, function (delivery) { %>
 												<tr>
-													<td><%- delivery.nameDeliver %></td>
+													<td class="normal-text text-md"><%- delivery.nameDeliver %></td>
 													<td>
 														<div class="uploader-attachments-deliverables">
 															{{-- Render attachements deliverables --}}

@@ -226,7 +226,7 @@ app || (app = {});
 	                autoUpload: true,
 	                multiple: false,
 	                validation: {
-	                    // allowedExtensions: ['pdf', 'txt', 'doc', 'docx', 'xls', 'xlsx'],
+	                    allowedExtensions: ['pdf', 'txt', 'doc', 'docx', 'xls', 'xlsx', 'ppt', 'pptx', 'zip', 'rar', 'png', 'jpg'],
 	                    itemLimit: 1,
 	                    sizeLimit: (8 * 1024) * 1024 // 50 kB = 50 * 1024 bytes
 	                },

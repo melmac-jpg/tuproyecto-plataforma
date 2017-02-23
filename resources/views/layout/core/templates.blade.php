@@ -1184,7 +1184,7 @@
 				                    <div role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" class="qq-progress-bar-selector qq-progress-bar"></div>
 				                </div>
 				                <span class="qq-upload-spinner-selector qq-upload-spinner"></span>
-				                <span class="qq-upload-file-selector qq-upload-file"></span>
+				                <span class="qq-upload-file-selector qq-upload-file text-md"></span>
 				                <span class="qq-edit-filename-icon-selector qq-edit-filename-icon" aria-label="Edit filename"></span>
 				                <input class="qq-edit-filename-selector qq-edit-filename" tabindex="0" type="text">
 				                <span class="qq-upload-size-selector qq-upload-size"></span>
