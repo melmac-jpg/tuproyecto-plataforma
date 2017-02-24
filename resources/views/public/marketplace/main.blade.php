@@ -532,7 +532,7 @@
 					<div class="content-item-list content-item-roster">
 						<h6 class="clean-top dark-text bold-header is-hovered">
 							<a href="<%= Route.route('marketplace.show', {'marketplace': url_producto}) %>" title="<%- nombre_producto %>" class="dark-text is-hovered">
-								<%- nombre_producto %> <%- avg_purchase_user %>
+								<%- nombre_producto %>
 							</a>
 						</h6>
 						<p class="description-product-piece text-md gray-dark-text ellipsis"><%- resumen_producto %></p>
@@ -1338,9 +1338,9 @@
 
 									<table id="attachements-deliverables-purchase" class="strip-separate radius align-center">
 										<tbody>
-											<% _.each(deliverables, function (delivery) { %>
+											<% _.each(acuerdos_adjuntos, function (deliverable) { %>
 												<tr>
-													<td class="normal-text text-md"><%- delivery.nameDeliver %></td>
+													<td class="normal-text text-md"><%- deliverable.descripcion_entregable %></td>
 													<td>
 														<div class="uploader-attachments-deliverables">
 															{{-- Render attachements deliverables --}}

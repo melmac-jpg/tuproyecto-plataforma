@@ -46,13 +46,6 @@ app || (app = {});
 
 			this.listenTo( this.evaluationPurchaseModel, 'request', this.loadSpinner );
 			this.listenTo( this.evaluationPurchaseModel, 'sync', this.responseServerRegistration );
-
-			this.deliveries = [
-				{name: 'Primer elemento', uuid: 'p1', nameDeliver: 'deliver 1'},
-				{name: 'Segundo elemento', uuid: 'p2', nameDeliver: 'deliver 1'},
-				{name: 'Tercero elemento', uuid: 'p3', nameDeliver: 'deliver 1'},
-				{name: 'Cuarto elemento', uuid: 'p4', nameDeliver: 'deliver 1'}
-			];
 		},
 
 		/*
@@ -62,12 +55,10 @@ app || (app = {});
 
 			var attributes = this.model.toJSON();
 			attributes.tab = this.parameters.tab;
-			attributes['deliverables'] = this.deliveries;
 
 			this.$el.html( this.template(attributes) );
 
 			// Initialize reference to elements
-			this.$uploaderFile = this.$('#uploader-attachments-deliverables');
 
 			// fires fuctions plugin
 			if( _.has($.fn, 'foundation') ) {
@@ -178,6 +169,8 @@ app || (app = {});
 
             this.$('.uploader-attachments-deliverables').each(function(index, element) {
 
+            	var dataDeliverable = _this.model.get('acuerdos_adjuntos')[index];
+
 	            $(element).fineUploader({
 	                debug: true,
 	                template: 'qq-attachment-uploader-template',
@@ -189,8 +182,8 @@ app || (app = {});
 	                        'X-XSRF-TOKEN': window.Misc.getCsrf().getCookie('XSRF-TOKEN')
 	                    },
 	                    params: {
-	                        '_token': $('meta[name="csrf-token"]').attr('content')
-	                        // 'codigo_usuario': _this.model.get('codigo_usuario')
+	                        '_token': $('meta[name="csrf-token"]').attr('content'),
+	                        'codigo_entregable_acuerdo': dataDeliverable['codigo_entregable_acuerdo']
 	                    }
 	                },
 	                // form: {
@@ -199,14 +192,14 @@ app || (app = {});
 	                // },
 	                thumbnails: {
 	                    placeholders: {
-	                        waitingPath: 'img/waiting-generic.png',
-	                        notAvailablePath: 'img/not_available-generic.png'
+	                        waitingPath: window.Misc.urlFull('img/waiting-generic.png'),
+	                        notAvailablePath: window.Misc.urlFull('img/not_available-generic.png')
 	                    }
 	                },
 	                autoUpload: true,
 	                multiple: false,
 	                validation: {
-	                    allowedExtensions: ['pdf', 'txt', 'doc', 'docx', 'xls', 'xlsx', 'ppt', 'pptx', 'zip', 'rar', 'png', 'jpg'],
+	                    // allowedExtensions: ['pdf', 'txt', 'doc', 'docx', 'xls', 'xlsx', 'ppt', 'pptx', 'zip', 'rar', 'png', 'jpg'],
 	                    itemLimit: 1,
 	                    sizeLimit: (8 * 1024) * 1024 // 50 kB = 50 * 1024 bytes
 	                },
@@ -217,7 +210,7 @@ app || (app = {});
 	                    onStatusChange: function (id, oldStatus, newStatus) {
 
 	                    	// var fileItem = _this.$uploaderFile.fineUploader('getItemByFileId', id);
-	                    	console.log( _this.$uploaderFile.fineUploader('getButton', id) );
+	                    	// console.log( _this.$uploaderFile.fineUploader('getButton', id) );
 	                    	// console.log( _this.$uploaderFile.fineUploader('getUuid', id) );
 	                    }
 	                },
@@ -251,6 +244,13 @@ app || (app = {});
 	                    return promise;
 	                }
 	            });
+
+				if( _.isObject(dataDeliverable) && dataDeliverable.nombre_adjunto ) {
+					$(element).fineUploader('addInitialFiles', [{
+						name: dataDeliverable.nombre_adjunto,
+						uuid: dataDeliverable.codigo_entregable_acuerdo
+					}]);
+				}
             });
         }
    });

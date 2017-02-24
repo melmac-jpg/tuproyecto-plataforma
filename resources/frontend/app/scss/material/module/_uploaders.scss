@@ -345,4 +345,14 @@
 			background: $gray-concrete;
 		}
 	}
+
+	.qq-btn {
+		background: transparent;
+    border: none;
+    @include box-shadow(none);
+
+    &:hover, &:focus {
+    	background-color: transparent;
+    }
+	}
 }

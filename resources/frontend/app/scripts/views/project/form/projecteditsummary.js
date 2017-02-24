@@ -106,6 +106,7 @@ app || (app = {});
 
             this.$el.parents('.editable-item').removeClass('editing');
             this.$editFieldTxt.val( this.model.get('biografia_usuario') );
+            this.$editFieldTxt.trigger('autoresize');
         }
     });
 

@@ -1177,20 +1177,26 @@
 
 	        <div class="content-attachment scroll-general-v">
 	        	<ul class="no-bullet inline-list-grid align-center">
-	        		<li>
+	        		<li class="text-right">
 	        			<ul class="qq-upload-list-selector qq-upload-list-attachments" aria-live="polite" aria-relevant="additions removals">
 				            <li>
 				                <div class="qq-progress-bar-container-selector">
 				                    <div role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" class="qq-progress-bar-selector qq-progress-bar"></div>
 				                </div>
 				                <span class="qq-upload-spinner-selector qq-upload-spinner"></span>
-				                <span class="qq-upload-file-selector qq-upload-file text-md"></span>
+				                <span class="qq-upload-file-selector qq-upload-file text-md vcenter-text"></span>
 				                <span class="qq-edit-filename-icon-selector qq-edit-filename-icon" aria-label="Edit filename"></span>
 				                <input class="qq-edit-filename-selector qq-edit-filename" tabindex="0" type="text">
 				                <span class="qq-upload-size-selector qq-upload-size"></span>
-				                <button type="button" class="qq-btn qq-upload-cancel-selector qq-upload-cancel">Cancelar</button>
-				                <button type="button" class="qq-btn qq-upload-retry-selector qq-upload-retry">Procesar de nuevo</button>
-				                <button type="button" class="qq-btn qq-upload-delete-selector qq-upload-delete">Borrar</button>
+				                <button type="button" class="qq-btn qq-upload-cancel-selector">
+				                	<i class="mdi mdi-close sky-blue mdi-24" aria-label="Cancelar"></i>
+				                </button>
+				                <button type="button" class="qq-btn qq-upload-retry-selector">
+				                	<i class="mdi mdi-reload sky-blue mdi-24" aria-label="Procesar de nuevo"></i>
+				                </button>
+				                <button type="button" class="qq-btn qq-upload-delete-selector">
+				                	<i class="mdi mdi-delete sky-blue mdi-24" aria-label="Eliminar"></i>
+				                </button>
 				                <span role="status" class="qq-upload-status-text-selector qq-upload-status-text"></span>
 				            </li>
 				        </ul>
