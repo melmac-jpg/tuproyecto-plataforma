@@ -75,13 +75,13 @@
 			<tbody>
 				<tr>
 					<td><%- sale.nombre_producto %></td>
-					<td><%- window.copCurrency(parseFloat(sale.valor_total_compra)) %></td>
-					<td><%- window.copCurrency(0) %></td>
+					<td><%- window.copCurrencyF.to(parseFloat(sale.valor_total_compra)) %></td>
+					<td><%- window.copCurrencyF.to(0) %></td>
 				</tr>
 				<tr>
 					<th class="dark-text">Total</th>
 					<td>&nbsp;</td>
-					<td><%- window.copCurrency(parseFloat(sale.valor_total_compra)) %></td>
+					<td><%- window.copCurrencyF.to(parseFloat(sale.valor_total_compra)) %></td>
 				</tr>
 			</tbody>
 		</table>
@@ -113,7 +113,11 @@
 		<div class="small-4 tablet-6 medium-5 columns">
 			<ul class="inline-list-items text-right">
 				<li>
-					<a href="<%- Route.route('marketplace.compras.index') %>" class="text-skyblue upper-text text-lg normal-text">Volver a compras</a>
+					<% if(comprador) { %>
+						<a href="<%- Route.route('marketplace.compras.index') %>" class="text-skyblue upper-text text-lg normal-text">Volver a compras</a>
+					<% } else { %>
+						<a href="<%- Route.route('marketplace.ventas.index') %>" class="text-skyblue upper-text text-lg normal-text">Volver a ventas</a>
+					<% } %>
 				</li>
 				<% if(codigo_estado === window._tp.getState['active'] && comprador) { %>
 					<li>

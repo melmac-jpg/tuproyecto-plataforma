@@ -147,7 +147,10 @@ app || (app = {});
 					var attributes = {
 						type : '',
 						category: '',
-						class_product: ''
+						class_product: '',
+						name: '',
+						name_provider: '',
+						modality: ''
 					};
 
 					_.extend(attributes, _this.parameters.dataFilter);

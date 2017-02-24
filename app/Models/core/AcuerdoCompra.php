@@ -60,12 +60,13 @@ class AcuerdoCompra extends Model
 		$object->codigo_estado = $agreement->codigo_estado;
 		$object->alcance_acuerdo_compra = $agreement->alcance_acuerdo_compra;
 		$object->resultados_acuerdo_compra = $agreement->resultados_acuerdo_compra;
+
 		// Get activitys agreement
-		$object->actividad_acuerdo = $agreement->activityAgreement()->get();
+		$object->actividad_acuerdo = $agreement->activityAgreement()->where('codigo_estado', '=', Estado::getState('active'))->get();
 		// Get users agreement
-		$object->asesor_acuerdo = $agreement->userAgreement()->get();
+		$object->asesor_acuerdo = $agreement->userAgreement()->where('codigo_estado', '=', Estado::getState('active'))->get();
 		// Get deliverables agreement
-		$object->entregable_acuerdo = $agreement->deliverableAgreement()->get();
+		$object->entregable_acuerdo = $agreement->deliverableAgreement()->where('codigo_estado', '=', Estado::getState('active'))->get();
 		return $object;
    	}
 

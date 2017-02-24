@@ -1,7 +1,7 @@
 @if (Auth::check())
 	{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-create-product')) !!}
 		<div class="row">
-			<div class="tablet-6 columns input-field">
+			<div class="tablet-3 columns input-field">
 				<select id="entidad_usuario" name="entidad_usuario" class="" required data-placeholder="Elige una empresa" placeholder="Elige una empresa">
 					<option value="" disabled selected>Elige una empresa</option>
 					@foreach(App\Entidad::getEntitysList() as $entity)
@@ -9,6 +9,15 @@
 					@endforeach
 				</select>
 				<label>Empresa:</label>
+			</div>
+			<div class="tablet-3 columns input-field">
+				<select id="modalidad_prestacion_servicio" name="modalidad_prestacion_servicio" class="" required data-placeholder="Elige una modalidad" placeholder="Elige una modalidad">
+					<option value="" disabled selected>Elige una modalidad</option>
+					<option value="1">Virtual</option>
+					<option value="2">Semipresencial</option>
+					<option value="3">Presencial</option>
+				</select>
+				<label>Modalidad:</label>
 			</div>
 			<div class="tablet-6 columns input-field">
 				<input type="text" name="nombre_producto" id="nombre_producto" value="" required class="validate" >
@@ -32,8 +41,8 @@
 			<div class="tablet-2 columns input-field">
 				<select id="codigo_categoria_prod_insti" name="codigo_categoria_prod_insti" class="" required data-placeholder="Seleccione una categoria" placeholder="Seleccione una categoria">
 					<option value="" disabled selected>Seleccione una categoria</option>
-					@foreach( App\CategoriaProducto::getCategories() as $key => $value)
-						<option value="{{ $key }}" 'selected': '' >{{ $value }}</option>
+					@foreach( App\CategoriaProducto::getCategories() as $key => $value )
+						<option value="{{ $key }}">{{ $value }}</option>
 					@endforeach
 				</select>
 				<label>Categoría:</label>
@@ -41,8 +50,8 @@
 			<div class="tablet-2 columns input-field">
 				<select id="codigo_clase_producto" name="codigo_clase_producto" class="" required data-placeholder="Seleccione clasificación" placeholder="Seleccione clasificación">
 					<option value="" disabled selected>Seleccione clasificación</option>
-					@foreach( App\ClaseProducto::getClassProductList() as $key => $value)
-						<option value="{{ $key }}" 'selected': ''>{{ $value }}</option>
+					@foreach( App\ClaseProducto::getClassProductList() as $key => $value )
+						<option value="{{ $key }}">{{ $value }}</option>
 					@endforeach
 				</select>
 				<label>Clasificación:</label>

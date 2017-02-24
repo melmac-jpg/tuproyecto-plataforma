@@ -284,7 +284,7 @@
 					@endif
 				@endforeach
 			@endif
-			{{-- @include('public.landing.institutions.amcham') --}}
+			{{-- @include('public.landing.institutions.terpel') --}}
 		</div>
 
 		{{-- Footer --}}

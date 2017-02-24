@@ -7,7 +7,7 @@
 		@include('public.meta')
 
 		{!! HTML::style('css/vendor-landing.min.e9a8996cf0a97fb3.css') !!}
-		{!! HTML::style('css/landing.373e01d93e676bb9.css') !!}
+		{!! HTML::style('css/landing.4da5f88377e510c7.css') !!}
 
 		{!! HTML::style('css/institution/'.$institution->slug_institucion.'_landing.css') !!}
 		{{-- Modernizr --}}
@@ -27,8 +27,8 @@
 	    <script>window.document.url = "{{ URL::to('/') }}";</script>
 		{{-- Libraries so: jQuery, underscore, backbone --}}
 
-		{!! HTML::script('js/vendor/vendor-landing.min.56f332eb6c8deb1a.js') !!}
-		{!! HTML::script('js/landing.min.be56637b2111f045.js') !!}
+		{!! HTML::script('js/vendor/vendor-landing.min.675acb051a1a2158.js') !!}
+		{!! HTML::script('js/landing.min.57dc8f55fff3c40f.js') !!}
 
 		@if (Auth::check())
 			{{-- Realtime script --}}

@@ -148,27 +148,6 @@ a.content-close {
 	}
 }
 
-// hover circle icon close
-a.close-hover-circle {
-	@include icon-circle(
-		$font-size : rem-calc(24),
-		$padding : rem-calc(2),
-		$color : $gray-base,
-		$bgcolor : transparent,
-		$colors-custom : true,
-		$sizes-custom : true,
-		$has-transition : true
-	);
-
-	&:hover {
-		@include icon-circle(
-			$color : $gray-base,
-			$bgcolor: $bgcolor-main-wrap
-		);
-		text-decoration: none;
-	}
-}
-
 // ============================
 // 05. Styles for starts rating
 // ============================
@@ -267,8 +246,6 @@ a.close-hover-circle {
 		label{ font-size: rem-calc(48) !important; }
 	}
 
-  > label:hover,
-	> label:hover ~ label,
 	&:not(:hover) > :checked ~ label {
 
 		i[class*=star] {
@@ -278,7 +255,49 @@ a.close-hover-circle {
 				content: mdi('star');
 			}
 		}
-	  // opacity : 1;
+
+		&.star-half {
+			i[class*=star] {
+				&:before {
+					content: mdi('star-half');
+				}
+			}
+		}
+	}
+
+	&:not(.readonly) {
+		> label {
+			&:hover, &:hover ~ label {
+				i[class*=star] {
+					color: $sky-blue;
+
+					&:before {
+						content: mdi('star');
+					}
+				}
+			}
+		}
+	}
+	&.readonly {
+		> label { cursor: default; }
+		> :checked ~ label {
+
+			i[class*=star] {
+				color: $sky-blue;
+
+				&:before {
+					content: mdi('star');
+				}
+			}
+
+			&.star-half {
+				i[class*=star] {
+					&:before {
+						content: mdi('star-half');
+					}
+				}
+			}
+		}
 	}
 }
 

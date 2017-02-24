@@ -19,6 +19,7 @@ app || (app = {});
 		templateClassification: _.template( ($('#info-classification-product-tpl').html() || '') ),
 		templateDescription: _.template( ($('#info-description-product-tpl').html() || '') ),
 		templateEntity: _.template( ($('#info-entity-product-tpl').html() || '') ),
+		templateLocation: _.template( ($('#info-location-product-tpl').html() || '') ),
 		events: {
 			'submit #form-buy-product': 'onBuyProduct',
 			'click .product-shared-list .show-user-likes': 'onShowUserLikes',
@@ -38,8 +39,15 @@ app || (app = {});
 			this.likeList = new app.LikeList();
 			this.favoriteModel = new app.FavoriteModel();
 			this.gallery = new app.AttachmentList();
+			this.offerModel = new app.OfferModel();
 			this.$modalBase = $('#modal-base-tp');
 			this.$modalImageCrop = $('#modal-image-product');
+			this.configAlert = {
+                'wrapper': '#main-wrap',
+                'closeTime': 6000,
+                'speedOpen': 500,
+                'speedClose': 500
+            };
 
 			var _this = this;
 
@@ -61,6 +69,7 @@ app || (app = {});
 			this.listenTo( this.model, 'change:nombre_producto change:codigo_proyecto', this.renderInfoBasic );
 			this.listenTo( this.model, 'change:resumen_producto', this.renderInfoSummary );
 			this.listenTo( this.model, 'change:entidad_usuario', this.renderInfoEntity );
+			this.listenTo( this.model, 'change:nombre_ciudad change:nombre_pais', this.renderInfoLocation );
 			this.listenTo( this.model, 'change:codigo_categoria_prod_insti change:codigo_clase_producto change:precio_producto change:cantidad_producto change:domicilio_producto', this.renderInfoClassification );
 			this.listenTo( this.model, 'change:descripcion_producto', this.renderInfoDescription );
 			this.listenTo( this.model, 'request', this.loadSpinner );
@@ -103,6 +112,7 @@ app || (app = {});
 				this.renderInfoEntity();
 				this.renderInfoClassification();
 				this.renderInfoDescription();
+				this.renderInfoLocation();
 			}
 		},
 
@@ -133,7 +143,7 @@ app || (app = {});
 			// trigger libraries
 			if( _.has($.fn, 'foundation') ){
 				$(document).foundation('dropdown', 'reflow');
-				this.$el.find('#form-buy-product').foundation('abide');
+				$(document).foundation('abide', 'reflow');
 			}
 
 			// reload plugins
@@ -157,7 +167,10 @@ app || (app = {});
 				window.initComponent.initLightBox();
 
 			if( typeof window.initComponent.initConfigForm == 'function' )
-				typeof window.initComponent.initConfigForm();
+				window.initComponent.initConfigForm();
+
+			if( typeof(window.initComponent.configInputMask) == 'function' && _.has($.fn, 'inputmask') )
+				window.initComponent.configInputMask();
 
 			// summary product for view more
 			window.Misc.showMore({'container': this.$('.text-summary-product'), 'maxlen': 350});
@@ -370,6 +383,14 @@ app || (app = {});
 		},
 
 		/**
+		* render info location
+		*/
+		renderInfoLocation: function (model, value, opts) {
+			this.$('#product-location-container').html( this.templateLocation(this.model.toJSON()) );
+			this.ready();
+		},
+
+		/**
 		* update gallery
 		*/
 		updateGallery: function () {
@@ -568,15 +589,74 @@ app || (app = {});
 
 			e.preventDefault();
 
+			var _this = this,
+				data = window.Misc.formToJson(this.$('#form-buy-product')),
+				offerData = _.pick(data, 'unidades', 'precio_oferta', '_token');
+
+			offerData['codigo_producto'] = this.model.get('codigo_producto');
+
+			// validate fieldset inputs
+			if( !this.validateFields() )
+				return;
+
 			// Confirm Offer
-			this.confirmOffer = new app.ProductConfirmOfferView({
-				model:this.model,
+			this.confirmOffer = new app.ConfirmWindow({
+				model: this.model,
 				parameters: {
-				   'titleConfirm' : '¿Estás seguro que quieres ofertarlo?',
-				   'product_offer': this.$('#precio_oferta').val()
+					template: _.template( ($('#product-confirm-offer-tpl').html() || '') ),
+					titleConfirm : '¿Estás seguro que quieres ofertarlo?',
+					onConfirm: function () {
+						_this.offerModel.save(offerData, {
+							wait: true,
+							success: function(model, resp) {
+								// response success or error
+								var type = resp.success ? 'success' : 'alert',
+									text = resp.success ?
+										(resp.message !== undefined ? resp.message : '...')
+										: resp.errors;
+
+								if( _.isObject( resp.errors ) ){
+
+									var listError = '<ul>';
+
+									$.each(resp.errors, function(field, item) {
+										 listError += '<li>'+ item[0] +'</li>';
+									});
+									listError += '</ul>';
+
+									text = listError;
+								}
+
+								var config = {
+									'text': text,
+									'type': type
+								};
+								_.extend( _this.configAlert, config );
+
+								if( resp.success !== undefined ) {
+									if( resp.success ){
+										window.Misc.redirect( window.Misc.urlFull(Route.route( 'marketplace.compras.success', {purchase: resp.codigo_compra} )) );
+				                        return;
+									}else{
+										window.Misc.showAlertBox( _this.configAlert );
+									}
+								}
+							}
+						});
+					}
 				}
 			});
 			this.confirmOffer.render();
+		},
+
+		/**
+		* @param fieldSet String|Element
+		* @param e Event|Object with property type
+		*/
+		validateFields: function (fieldSet) {
+			fieldSet || (fieldSet = '');
+
+			return Foundation.libs.abide.validate(this.$('#form-buy-product').find('input, textarea, select').get(), {type:'submit'}, false);
 		}
    });
 

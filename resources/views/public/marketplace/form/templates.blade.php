@@ -79,7 +79,7 @@
 			</div>
 		</div>
 		<div class="row">
-			<div class="columns small-12 input-field">
+			<div class="columns small-12">
 				<label>Cantidad</label>
 				<input type="text" name="cantidad_producto" id="quantity-buy" value="<%- cantidad_producto %>" class="spinner-quantity no-change validate" required pattern="greater_than_zero" />
 			</div>
@@ -121,6 +121,28 @@
 	{!! Form::close() !!}
 </script>
 
+<script type="text/template" id="edit-product-location-form-tpl">
+	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-product-location') ) !!}
+		<div class="row">
+			<div class="small-12 columns input-field">
+				<select name="codigo_ciudad" class="browser-default choice-select" required data-placeholder="Seleccione una ubicación" placeholder="Seleccione una ubicación">
+					<option value=""></option>
+					@foreach( App\Ciudad::getCities() as $city)
+						<option value="{{ $city->key }}" <%- 'codigo_ciudad' == '{{ $city->key }}' ? 'selected': ''%> >{{ $city->value }}</option>
+					@endforeach
+				</select>
+				<label>Ciudad:</label>
+			</div>
+		</div>
+
+		<div class="row">
+			<div class="columns mobile-4 mobile-offset-8 tablet-3 tablet-offset-9">
+				{!! Form::submit('Guardar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) !!}
+			</div>
+		</div>
+	{!! Form::close() !!}
+</script>
+
 {{-- --------------------------- --}}
 {{-- for edit sections templates --}}
 {{-- --------------------------- --}}
@@ -150,7 +172,7 @@
 <script type="text/template" id="info-basic-product-tpl">
 	<h3 class="title-detail-product-main lighter-header clean-header dark-text">
 		<span class="field-text"><%- nombre_producto %></span>
-		<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>
+		<button class="edit-field-button edit-field" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:left" aria-expanded="false" data-edit-template="infobasic"><i class="mdi mdi-pencil"></i></button>
 	</h3>
 </script>
 
@@ -204,24 +226,35 @@
 				<span class="dark-text"><%- domicilio_producto ? 'Si':'No' %></span>
 			</li>
 			<li>
-				<span class="gray-dark-text heavy-text text-bg"><%- precio_producto > 0 ? window.copCurrency(precio_producto) : ''%></span>
-				<% if(precio_producto && puntos_producto) { %><span class="text-dmd gray-dark-text heavy-text">&bull;</span><% } %>
-				<span class="gray-dark-text heavy-text text-bg"><%= puntos_producto > 0 ? puntos_producto+' <span class="gray-light-text bold-text">puntos</span>' : ''%></span>
+				<div data-alert class="notice-box-tp gray-dark info radius">
+					<i class="icon-alert white-text"></i>
+					<span class="white-text reset-case-text normal-text text-sm">Este producto no está cubierto por las llaves de acceso que tienes asignadas <span class="gray-base-text text-sm">(puedes continuar con el proceso de compra y efectuar otra forma de pago)</span></span>
+				</div>
 			</li>
 			<li>
-				<div class="row">
-					<div class="mobile-8 small-6 tablet-4 columns end">
-						{!! Form::submit('Adquirir', ['class' => 'button small expand sky-blue btn-shadow radius']) !!}
+				<div class="panel-section-form gray-light-alt-bg">
+					<div class="row valign-middle">
+						<div class="mobile-5 small-4 medium-3 columns">
+							{!! Form::submit('Adquirir', ['class' => 'button small sky-blue btn-shadow radius expand btn-clean-margin']) !!}
+						</div>
+						<div class="mobile-7 small-8 medium-9 columns">
+				 			<span class="gray-dark-text heavy-text text-xbg"><%- precio_producto > 0 ? window.copCurrencyF.to(parseFloat(precio_producto)) : ''%></span>
+						</div>
 					</div>
 				</div>
 			</li>
 			<li>
-				<div class="row valign-middle">
-					<div class="mobile-2 tablet-3 columns"><input type="button" id='product-offer' name='product-offer'  value="Ofertar" class="button small expand sky-blue btn-shadow radius"></div>
-					<div class="mobile-5 tablet-3 columns ends">
-						<input type="text" name="precio_oferta" id="precio_oferta" value="" placeholder="Precio de la oferta" class="currency-mask-cop">
+				<fieldset class="panel-section-form gray-light-alt-bg" name="fields_product_offer">
+					<div class="row col-equal-height align-bottom">
+						<div class="mobile-5 small-4 medium-3 columns">
+							<input type="button" id='product-offer' value="Ofertar" class="button small sky-blue btn-shadow radius expand btn-clean-margin">
+						</div>
+						<div class="mobile-7 small-8 medium-9 columns input-field">
+				 			<input type="text" name="precio_oferta" id="precio_oferta" value="" required data-abide-ignore class="currency-mask-cop">
+							<label for="precio_oferta">Introduce un valor aquí (ej. $ 40.000)</label>
+						</div>
 					</div>
-				</div>
+				</fieldset>
 			</li>
 		</ul>
 	{!! Form::close() !!}
@@ -237,4 +270,17 @@
 	<div class="field-editing">
 		{{-- Render template edit form--}}
 	</div>
+</script>
+
+{{-- Info Location product template --}}
+<script type="text/template" id="info-location-product-tpl">
+	<span class="gray-base-text text-lg normal-text field-text">
+		<% if(!_.isUndefined(nombre_ciudad) && !_.isNull(nombre_ciudad)) { %>
+			<i class="mdi mdi-map-marker-radius mdi-21 vcenter"></i>
+			<span class="bold-text dark-text"><%- nombre_ciudad %></span>, <%- nombre_pais %>
+		<% }else { %>
+			<span class="edit-no-result text-dmd">Ciudad, País</span>
+		<% } %>
+	</span>
+	<button class="edit-field-button edit-field" data-dropdown="drop-edit-form-alt" aria-controls="drop-edit-form-alt" data-options="align:right" aria-expanded="false" data-edit-template="infolocation"><i class="mdi mdi-pencil"></i></button>
 </script>

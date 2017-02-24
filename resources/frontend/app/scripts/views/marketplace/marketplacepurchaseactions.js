@@ -9,178 +9,178 @@ app || (app = {});
 
 (function ($, window, document, undefined) {
 
-    app.MarketPlacePurchaseActionsView = Backbone.View.extend({
-        className: 'icons-connect',
-        template: _.template( ($('#buttons-purchases-tpl').html() || '') ),
-        events: {
-            'click .cancel-purchase': 'onCancel',
-            'click .confirm-purchase': 'onConfirmed',
-            'click .evaluation-purchase': 'onEvaluation'
-        },
-        parameters: {
-            tab: ''
-        },
-        
-        /**
-        * Constructor Method
-        */
-        initialize : function(opts) {
+	app.MarketPlacePurchaseActionsView = Backbone.View.extend({
+		className: 'icons-connect',
+		template: _.template( ($('#buttons-purchases-tpl').html() || '') ),
+		events: {
+			'click .cancel-purchase': 'onCancel',
+			'click .confirm-purchase': 'onConfirmed',
+			'click .evaluation-purchase': 'onEvaluation'
+		},
+		parameters: {
+			tab: ''
+		},
 
-            _.bindAll(this, 'beforeRender', 'render', 'afterRender');
+		/**
+		* Constructor Method
+		*/
+		initialize : function(opts) {
 
-            if ( opts !== undefined && _.isObject(opts.parameters) ) {
-                this.parameters = $.extend({},this.parameters, opts.parameters);
-            };
+			_.bindAll(this, 'beforeRender', 'render', 'afterRender');
 
-            var _this = this; 
-            this.render = _.wrap(this.render, function(render) { 
+			if ( opts !== undefined && _.isObject(opts.parameters) ) {
+				this.parameters = $.extend({},this.parameters, opts.parameters);
+			};
 
-                _this.trigger('beforeRender');
+			var _this = this;
+			this.render = _.wrap(this.render, function(render) {
 
-                render(); 
+				_this.trigger('beforeRender');
 
-                _this.trigger('afterRender');
+				render();
 
-                return _this; 
-            });
+				_this.trigger('afterRender');
 
-            // Init Attributes
+				return _this;
+			});
 
-            // Events Listener
-            this.listenTo( this.model, 'change', this.render );
-            this.listenTo( this.model, 'request', this.loadSpinner );
-            this.listenTo( this.model, 'sync', this.responseServer );
-            this.on( 'beforeRender', this.beforeRender );
-            this.on( 'afterRender', this.afterRender );
+			// Init Attributes
 
-            // Render
-            this.render();
-        },
+			// Events Listener
+			this.listenTo( this.model, 'change', this.render );
+			this.listenTo( this.model, 'request', this.loadSpinner );
+			this.listenTo( this.model, 'sync', this.responseServer );
+			this.on( 'beforeRender', this.beforeRender );
+			this.on( 'afterRender', this.afterRender );
 
-        /*
-        * Render View Element
-        */
-        render: function() {
+			// Render
+			this.render();
+		},
 
-            var attributes = this.model.toJSON();
+		/*
+		* Render View Element
+		*/
+		render: function() {
 
-            this.$el.html( this.template(attributes) );
+			var attributes = this.model.toJSON();
 
-            return this;
-        },
+			this.$el.html( this.template(attributes) );
 
-        /** 
-        * Fires before of run render function
-        */ 
-        beforeRender: function () {
-            // body...
-        },
+			return this;
+		},
 
-        /**
-        * Fires after of run render function
-        */
-        afterRender: function () {
+		/**
+		* Fires before of run render function
+		*/
+		beforeRender: function () {
+			// body...
+		},
 
-            var _this = this;
-            // reflow foundation plugins
-            if( _.has($.fn, 'foundation') ){
-                this.$el.foundation('abide');
-                $(document).foundation('dropdown', 'reflow');
-            }
-        },
+		/**
+		* Fires after of run render function
+		*/
+		afterRender: function () {
 
-        /*
-        * Remove View Element
-        */
-        remove: function(){
+			var _this = this;
+			// reflow foundation plugins
+			if( _.has($.fn, 'foundation') ){
+				this.$el.foundation('abide');
+				$(document).foundation('dropdown', 'reflow');
+			}
+		},
 
-            var _this = this;
-            this.$el.fadeOut('normal', function (){
-                _this.$el.remove();
-            });
-        },
+		/*
+		* Remove View Element
+		*/
+		remove: function(){
 
-        /**
-        * Load spinner on the request
-        */
-        loadSpinner: function ( target, xhr, opts ) {
-            window.Misc.setSpinner( this.$el );
-        },
+			var _this = this;
+			this.$el.fadeOut('normal', function (){
+				_this.$el.remove();
+			});
+		},
 
-        /**
-        * response of the server
-        */
-        responseServer: function ( model, resp, opts ) {
+		/**
+		* Load spinner on the request
+		*/
+		loadSpinner: function ( target, xhr, opts ) {
+			window.Misc.setSpinner( this.$el );
+		},
 
-            //complete proccess
-            window.Misc.removeSpinner({
-                'wrap': this.$el,
-                'direct': false
-            });
-        },
+		/**
+		* response of the server
+		*/
+		responseServer: function ( model, resp, opts ) {
 
-        /**
-        * Cancel Purchase
-        */
-        onCancel: function (e) {
+			//complete proccess
+			window.Misc.removeSpinner({
+				'wrap': this.$el,
+				'direct': false
+			});
+		},
 
-            e.preventDefault();
-            var _this = this
+		/**
+		* Cancel Purchase
+		*/
+		onCancel: function (e) {
 
-            var data = { 
-                'codigo_compra': this.model.get('codigo_compra'),
-                'state_purchase': this.model.get('state_purchase'), 
-                'cancel_purchase': true, 
-                '_token': $('meta[name="csrf-token"]').attr('content') 
-            };
+			e.preventDefault();
+			var _this = this
 
-            this.model.save( data, {patch: true, wait:true,
-                success: function (model, resp, opts) {
-                    _this.onEvaluation(e);
-                }
-            } );
-        },
+			var data = {
+				'codigo_compra': this.model.get('codigo_compra'),
+				'state_purchase': this.model.get('state_purchase'),
+				'cancel_purchase': true,
+				'_token': $('meta[name="csrf-token"]').attr('content')
+			};
 
-        /**
-        * Event for Confirmed Purchase
-        */
-        onConfirmed: function (e) {
+			this.model.save( data, {patch: true, wait:true,
+				success: function (model, resp, opts) {
+					_this.onEvaluation(e);
+				}
+			} );
+		},
 
-            e.preventDefault();
-            var _this = this
+		/**
+		* Event for Confirmed Purchase
+		*/
+		onConfirmed: function (e) {
 
-            var data = { 
-                'codigo_compra': this.model.get('codigo_compra'),
-                'state_purchase': this.model.get('state_purchase'), 
-                'confirmed_purchase': true, 
-                '_token': $('meta[name="csrf-token"]').attr('content') 
-            };
+			e.preventDefault();
+			var _this = this
 
-            this.model.save( data, {patch: true, wait:true,
-                success: function (model, resp, opts) {
-                    _this.onEvaluation(e);
-                }
-            } );
-        },
+			var data = {
+				'codigo_compra': this.model.get('codigo_compra'),
+				'state_purchase': this.model.get('state_purchase'),
+				'confirmed_purchase': true,
+				'_token': $('meta[name="csrf-token"]').attr('content')
+			};
 
-        onEvaluation: function(e){
-            e.preventDefault();
+			this.model.save( data, {patch: true, wait:true,
+				success: function (model, resp, opts) {
+					_this.onEvaluation(e);
+				}
+			} );
+		},
 
-            if( !this.model.get('evaluation_purchase') ){
-                app.AppRouter.navigate( Route.route( 'marketplace.evaluacion.purchase', { 
-                    tab: this.parameters.tab, purchase: this.model.get('codigo_compra') }), 
-                    { trigger: true }
-                );
-            }
-        },
+		onEvaluation: function(e){
+			e.preventDefault();
 
-        /**
-        * hides products user
-        */
-        onHide: function (e) {
-            e.preventDefault();
-            this.confirmHide.render();
-        }
-    });
+			if( !this.model.get('evaluation_purchase') ){
+				app.AppRouter.navigate( Route.route( 'marketplace.evaluacion.purchase', {
+					tab: this.parameters.tab, purchase: this.model.get('codigo_compra') }),
+					{ trigger: true }
+				);
+			}
+		},
+
+		/**
+		* hides products user
+		*/
+		onHide: function (e) {
+			e.preventDefault();
+			this.confirmHide.render();
+		}
+	});
 
 })(jQuery, this, this.document);

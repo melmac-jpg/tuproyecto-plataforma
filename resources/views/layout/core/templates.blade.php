@@ -36,6 +36,11 @@
 	</div>
 </script>
 
+{{-- browse result count --}}
+<script type="text/template" id="browse-result-count-tpl">
+	<span class="gray-dark-text text-dmd bold-text"><%- from %> - <%- to %> <span class="lighter-text">de</span> <%- totalRecords %></span>
+</script>
+
 <script type="text/template" id="section-title-tpl">
 	<% if (_.isUndefined(subtitle) || _.isNull(subtitle)) { %>
 		<div class="row">
@@ -1163,6 +1168,65 @@
 	                <button class="qq-ok-button-selector">Continuar</button>
 	            </div>
 	        </dialog>
+	    </div>
+	</script>
+	{{-- <div class="mi-boton button button tiny expand sky-blue btn-shadow radius" role="button">mi Botton</div> --}}
+	{{-- Template for attachment loader --}}
+	<script type="text/template" id="qq-attachment-uploader-template">
+		<div class="qq-uploader-selector qq-uploader-one-attachment">
+
+	        <div class="content-attachment scroll-general-v">
+	        	<ul class="no-bullet inline-list-grid align-center">
+	        		<li>
+	        			<ul class="qq-upload-list-selector qq-upload-list-attachments" aria-live="polite" aria-relevant="additions removals">
+				            <li>
+				                <div class="qq-progress-bar-container-selector">
+				                    <div role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" class="qq-progress-bar-selector qq-progress-bar"></div>
+				                </div>
+				                <span class="qq-upload-spinner-selector qq-upload-spinner"></span>
+				                <span class="qq-upload-file-selector qq-upload-file text-md"></span>
+				                <span class="qq-edit-filename-icon-selector qq-edit-filename-icon" aria-label="Edit filename"></span>
+				                <input class="qq-edit-filename-selector qq-edit-filename" tabindex="0" type="text">
+				                <span class="qq-upload-size-selector qq-upload-size"></span>
+				                <button type="button" class="qq-btn qq-upload-cancel-selector qq-upload-cancel">Cancelar</button>
+				                <button type="button" class="qq-btn qq-upload-retry-selector qq-upload-retry">Procesar de nuevo</button>
+				                <button type="button" class="qq-btn qq-upload-delete-selector qq-upload-delete">Borrar</button>
+				                <span role="status" class="qq-upload-status-text-selector qq-upload-status-text"></span>
+				            </li>
+				        </ul>
+	        		</li>
+	        		<li class="text-right">
+	        			<div class="qq-upload-button-selector qq-upload-btn-icon action-hover-circle">
+				            <i class="mdi mdi-upload"></i>
+				        </div>
+		            </li>
+	        	</ul>
+
+	        </div>
+
+	        {{-- <dialog class="qq-alert-dialog-selector">
+	            <div class="qq-dialog-message-selector"></div>
+	            <div class="qq-dialog-buttons">
+	                <button type="button" class="qq-cancel-button-selector">Close</button>
+	            </div>
+	        </dialog>
+
+	        <dialog class="qq-confirm-dialog-selector">
+	            <div class="qq-dialog-message-selector"></div>
+	            <div class="qq-dialog-buttons">
+	                <button type="button" class="qq-cancel-button-selector">No</button>
+	                <button type="button" class="qq-ok-button-selector">Yes</button>
+	            </div>
+	        </dialog>
+
+	        <dialog class="qq-prompt-dialog-selector">
+	            <div class="qq-dialog-message-selector"></div>
+	            <input type="text">
+	            <div class="qq-dialog-buttons">
+	                <button type="button" class="qq-cancel-button-selector">Cancel</button>
+	                <button type="button" class="qq-ok-button-selector">Ok</button>
+	            </div>
+	        </dialog> --}}
 	    </div>
 	</script>
 

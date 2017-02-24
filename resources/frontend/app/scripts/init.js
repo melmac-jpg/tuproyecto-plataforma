@@ -846,6 +846,9 @@ var app = app || {};
 		*/
 		configScrollbar: function () {
 			var config = {
+				'.scroll-general': {
+					minScrollbarLength: 25
+				},
 				'.scroll-general-h': {
 					suppressScrollY: true,
 					minScrollbarLength: 25
@@ -1736,6 +1739,7 @@ var app = app || {};
 						if (unmaskedValue === "" && opts.nullable === true) {
 							return unmaskedValue;
 						}
+
 						var processValue = maskedValue.replace(opts.prefix, "");
 						processValue = processValue.replace(opts.suffix, "");
 						processValue = processValue.replace(new RegExp(Inputmask.escapeRegex(opts.groupSeparator), "g"), "");
@@ -2069,8 +2073,7 @@ var app = app || {};
 	// --------------------------------------------------------
 	// loadGlobalize
 	!(function () {
-		var _this = this,
-    		locale = 'es-CO';
+		var locale = 'es-CO';
 
 		// Use $.getJSON instead of $.get if your server is not configured to return the
 		// right MIME type for .json files.
@@ -2102,6 +2105,23 @@ var app = app || {};
 
         	// extend spinner widget jquery
         	extendSpinnerWidget();
+		});
+
+		// format with wNumb library
+		// -------------------------
+		window.copCurrencyF = wNumb({
+			mark: ',',
+			thousand: '.',
+			decimals: 0,
+			prefix: '$',
+			negativeBefore: '- '
+		});
+		window.dolarCurrencyF = wNumb({
+			mark: '.',
+			thousand: ',',
+			decimals: 0,
+			prefix: 'USD ',
+			negativeBefore: '- '
 		});
 	})();
 

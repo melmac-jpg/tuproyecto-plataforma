@@ -102,6 +102,10 @@
 
 // c. background colors box
 // ------------------------
+.white-bg {
+	@extend %bgcolor-white;
+}
+
 .sky-blue-bg {
 	@extend %bgcolor-sky-blue;
 }
