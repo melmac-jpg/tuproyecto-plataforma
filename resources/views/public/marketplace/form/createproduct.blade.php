@@ -41,8 +41,8 @@
 			<div class="tablet-2 columns input-field">
 				<select id="codigo_categoria_prod_insti" name="codigo_categoria_prod_insti" class="" required data-placeholder="Seleccione una categoria" placeholder="Seleccione una categoria">
 					<option value="" disabled selected>Seleccione una categoria</option>
-					@foreach( App\CategoriaProducto::getCategories() as $key => $value)
-						<option value="{{ $key }}" 'selected': '' >{{ $value }}</option>
+					@foreach( App\CategoriaProducto::getCategories() as $key => $value )
+						<option value="{{ $key }}">{{ $value }}</option>
 					@endforeach
 				</select>
 				<label>Categoría:</label>
@@ -50,8 +50,8 @@
 			<div class="tablet-2 columns input-field">
 				<select id="codigo_clase_producto" name="codigo_clase_producto" class="" required data-placeholder="Seleccione clasificación" placeholder="Seleccione clasificación">
 					<option value="" disabled selected>Seleccione clasificación</option>
-					@foreach( App\ClaseProducto::getClassProductList() as $key => $value)
-						<option value="{{ $key }}" 'selected': ''>{{ $value }}</option>
+					@foreach( App\ClaseProducto::getClassProductList() as $key => $value )
+						<option value="{{ $key }}">{{ $value }}</option>
 					@endforeach
 				</select>
 				<label>Clasificación:</label>

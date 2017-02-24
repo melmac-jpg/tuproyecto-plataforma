@@ -829,7 +829,7 @@ app || (app = {});
 			var parameters = {
 				tab: 'createSeller',
 				action: '',
-				dataFilter: {}
+				dataFilter: {v:'list'}
 			};
 
 			// Render view marketplace base

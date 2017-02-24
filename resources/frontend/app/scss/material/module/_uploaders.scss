@@ -330,11 +330,29 @@
 
 	.content-attachment {
 
+		.qq-upload-list-selector {
+			input[type="text"] {
+				height: auto;
+				line-height: initial;
+				margin-bottom: 0;
+			}
+		}
 	}
 
 	.qq-upload-btn-icon {
+
 		&.qq-upload-button {
 			background: $gray-concrete;
 		}
+	}
+
+	.qq-btn {
+		background: transparent;
+    border: none;
+    @include box-shadow(none);
+
+    &:hover, &:focus {
+    	background-color: transparent;
+    }
 	}
 }

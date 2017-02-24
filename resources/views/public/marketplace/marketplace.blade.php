@@ -75,9 +75,7 @@
 	</div>
 
 	{{-- Templates edit forms --}}
-	@if( Auth::check() )
-		@include('public.marketplace.form.templates')
-	@endif
+	@include('public.marketplace.form.templates')
 
 	{{-- content confirm sale agreement --}}
 	<script type="text/template" id="sale-agreement-confirm-tpl">

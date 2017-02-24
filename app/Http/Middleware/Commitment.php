@@ -5,8 +5,6 @@ namespace App\Http\Middleware;
 use Closure;
 use Illuminate\Contracts\Auth\Guard;
 
-use URL;
-
 class Commitment
 {
 	/**
@@ -52,7 +50,6 @@ class Commitment
         }
         return $next($request);
     }
-
 
     /**
      * Determine if the request has a URI that should pass through Terms verification.

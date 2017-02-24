@@ -18,7 +18,7 @@ app || (app = {});
 		},
 		parameters: {
 			tab: 'browse',
-			dataFilter: {}
+			dataFilter: {v:'list'}
 		},
 
 		/**

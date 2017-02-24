@@ -277,6 +277,7 @@ ul.list-info-data {
 	list-style: outside none none;
 
 	> li {
+		line-height: 1.1;
 		font: {
 			size: rem-calc(12);
 		}
@@ -527,9 +528,10 @@ ul.settings-section-browse {
 									max-width: none;
 									height: 100%;
 									top: 0px;
-									left: -50%;
-									right: -50%;
+									left: -100%;
+									right: -100%;
 									margin: 0 auto !important;
+									@include translate(0);
 								}
 							}
 						}
