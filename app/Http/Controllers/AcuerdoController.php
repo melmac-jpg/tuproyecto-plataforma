@@ -61,7 +61,7 @@ class AcuerdoController extends Controller
 					// Purchase agreement
 					$purchaseAgreement->codigo_compra = $codigo_compra;
 					$purchaseAgreement->codigo_estado = Estado::getState('active');
-					$purchaseAgreement->fecha_acuerdo_compra = date('Y-m-d');
+					$purchaseAgreement->fecha_acuerdo_compra = date('Y-m-d H:m:s');
 					$purchaseAgreement->alcance_acuerdo_compra = $request->input('alcance_acuerdo_compra');
 					$purchaseAgreement->resultados_acuerdo_compra = $request->input('resultados_acuerdo_compra');
 					$purchaseAgreement->save();
