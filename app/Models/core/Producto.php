@@ -234,11 +234,11 @@ class Producto extends BaseModel {
     	if(Input::has('orderBy')){
 	    	switch (Input::get('orderBy')) {
 	    		case 'asc':
-		            $query->orderBy('usuario.promedio_evaluacion_compra_usuario',Input::get('orderBy'));
+		            $query->orderBy('usuario.promedio_evaluacion_compra_usuario', Input::get('orderBy'));
 		        break;
 
 			    case 'desc':
-		            $query->orderBy('usuario.promedio_evaluacion_compra_usuario',Input::get('orderBy'));
+		            $query->orderBy('usuario.promedio_evaluacion_compra_usuario', Input::get('orderBy'));
 		        break;
 
 			    case '>':
