@@ -1184,27 +1184,32 @@
 				                    <div role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" class="qq-progress-bar-selector qq-progress-bar"></div>
 				                </div>
 				                <span class="qq-upload-spinner-selector qq-upload-spinner"></span>
-				                <span class="qq-upload-file-selector qq-upload-file text-md vcenter-text"></span>
+				                <a class="preview-link dark-text" target="_blank">
+				                	<span class="qq-upload-file-selector qq-upload-file text-md"></span>
+				                </a>
 				                <span class="qq-edit-filename-icon-selector qq-edit-filename-icon" aria-label="Edit filename"></span>
 				                <input class="qq-edit-filename-selector qq-edit-filename" tabindex="0" type="text">
 				                <span class="qq-upload-size-selector qq-upload-size"></span>
-				                <button type="button" class="qq-btn qq-upload-cancel-selector">
-				                	<i class="mdi mdi-close sky-blue mdi-24" aria-label="Cancelar"></i>
+				                <button type="button" class="qq-btn qq-upload-cancel-selector tip-top radius" title="Cancelar" data-tooltip aria-haspopup="true" data-options="disable_for_touch:true">
+				                	<i class="mdi mdi-close sky-blue mdi-24"></i>
 				                </button>
-				                <button type="button" class="qq-btn qq-upload-retry-selector">
-				                	<i class="mdi mdi-reload sky-blue mdi-24" aria-label="Procesar de nuevo"></i>
+				                <button type="button" class="qq-btn qq-upload-retry-selector tip-top radius" title="Procesar de nuevo" data-tooltip aria-haspopup="true" data-options="disable_for_touch:true">
+				                	<i class="mdi mdi-reload sky-blue mdi-24"></i>
 				                </button>
-				                <button type="button" class="qq-btn qq-upload-delete-selector">
-				                	<i class="mdi mdi-delete sky-blue mdi-24" aria-label="Eliminar"></i>
+				                <button type="button" class="qq-btn qq-upload-delete-selector tip-top radius" title="Eliminar" data-tooltip aria-haspopup="true" data-options="disable_for_touch:true">
+				                	<i class="mdi mdi-delete sky-blue mdi-24"></i>
 				                </button>
 				                <span role="status" class="qq-upload-status-text-selector qq-upload-status-text"></span>
 				            </li>
 				        </ul>
 	        		</li>
-	        		<li class="text-right">
+	        		<li class="text-right has-image no-wrap">
 	        			<div class="qq-upload-button-selector qq-upload-btn-icon action-hover-circle">
 				            <i class="mdi mdi-upload"></i>
 				        </div>
+				        <button type="button" role="button" class="qq-download-button action-hover-circle qq-hide">
+				        	<i class="mdi mdi-download"></i>
+				        </button>
 		            </li>
 	        	</ul>
 
