@@ -234,11 +234,11 @@ class Producto extends BaseModel {
     	if(Input::has('orderBy')){
 	    	switch (Input::get('orderBy')) {
 	    		case 'asc':
-		            $query->orderBy('usuario.promedio_evaluacion_compra_usuario',Input::get('orderBy'));
+		            $query->orderBy('usuario.promedio_evaluacion_compra_usuario', Input::get('orderBy'));
 		        break;
 
 			    case 'desc':
-		            $query->orderBy('usuario.promedio_evaluacion_compra_usuario',Input::get('orderBy'));
+		            $query->orderBy('usuario.promedio_evaluacion_compra_usuario', Input::get('orderBy'));
 		        break;
 
 			    case '>':
@@ -277,7 +277,7 @@ class Producto extends BaseModel {
 			// Favorite
 			(Auth::check() ?
 			DB::raw('(CASE COALESCE(wishlist_producto.codigo_estado, 0) WHEN '.Estado::getState('active').' THEN true ELSE false END) AS favorito_auth') : DB::raw('false AS favorito_auth')),
-			(Auth::check() ? 'codigo_wishlist_producto as codigo_favorito' : 'null as codigo_favorito')
+			(Auth::check() ? 'codigo_wishlist_producto as codigo_favorito' : DB::raw('null AS codigo_favorito'))
 		);
 
 		$query->leftJoin('core.producto_entidad', 'producto.codigo_producto', '=', 'producto_entidad.codigo_producto');
