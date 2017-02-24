@@ -286,8 +286,8 @@
 														<li>
 															<select name="ordering" id="marketplace-ordering" class="select-ordering">
 																<option value="" selected disabled>Ordenar por</option>
-																<option value="asc">Mayor relevancia</option>
-																<option value="desc">Menor relevancia</option>
+																<option value="desc">Mayor relevancia</option>
+																<option value="asc">Menor relevancia</option>
 																<option value=">">Mayor precio</option>
 																<option value="<">Menor precio</option>
 															</select>
