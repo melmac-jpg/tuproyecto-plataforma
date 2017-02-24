@@ -1,147 +1,142 @@
 {{-- ----------------- --}}
 {{-- Editing templates --}}
 {{-- ----------------- --}}
-<script type="text/template" id="edit-product-basic-form-tpl">
-
-	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-infobasic-product') ) !!}
-		<div class="row">
-			<div class="small-12 columns input-field">
-				<input type="text" name="nombre_producto" id="nombre_producto" value="<%- nombre_producto %>" placeholder="" required class="validate">
-				<label for="nombre_producto">Nombre de producto</label>
-			</div>
-		</div>
-		<% if(!_.isUndefined(entidad_usuario) && !_.isNull(entidad_usuario)){ %>
+@if(Auth::check())
+	<script type="text/template" id="edit-product-basic-form-tpl">
+		{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-infobasic-product') ) !!}
 			<div class="row">
 				<div class="small-12 columns input-field">
-					<select name="entidad_usuario" class="" data-placeholder="Seleccione una empresa" placeholder="Seleccione una empresa">
-						<option value="" disabled selected>Seleccione una empresa</option>
-						@foreach( App\Entidad::getEntitysList() as $entity)
-							<option value="{{ $entity->key }}" <%- entidad_usuario == '{{ $entity->key }}' ? 'selected': ''%> >{{ $entity->value }}</option>
-						@endforeach
-					</select>
-					<label>Emprendimiento asociado:</label>
+					<input type="text" name="nombre_producto" id="nombre_producto" value="<%- nombre_producto %>" placeholder="" required class="validate">
+					<label for="nombre_producto">Nombre de producto</label>
 				</div>
 			</div>
-		<% } %>
-		<div class="row">
-			<div class="columns mobile-4 mobile-offset-8 tablet-3 tablet-offset-9">
-				{!! Form::submit('Guardar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) !!}
+			<% if(!_.isUndefined(entidad_usuario) && !_.isNull(entidad_usuario)){ %>
+				<div class="row">
+					<div class="small-12 columns input-field">
+						<select name="entidad_usuario" class="" data-placeholder="Seleccione una empresa" placeholder="Seleccione una empresa">
+							<option value="" disabled selected>Seleccione una empresa</option>
+							@foreach( App\Entidad::getEntitysList() as $entity)
+								<option value="{{ $entity->key }}" <%- entidad_usuario == '{{ $entity->key }}' ? 'selected': ''%> >{{ $entity->value }}</option>
+							@endforeach
+						</select>
+						<label>Emprendimiento asociado:</label>
+					</div>
+				</div>
+			<% } %>
+			<div class="row">
+				<div class="columns mobile-4 mobile-offset-8 tablet-3 tablet-offset-9">
+					{!! Form::submit('Guardar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) !!}
+				</div>
 			</div>
-		</div>
-	{!! Form::close() !!}
+		{!! Form::close() !!}
+	</script>
 
-</script>
-
-<script type="text/template" id="edit-product-summary-form-tpl">
-
-	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-product-summary') ) !!}
-		<div class="row col-equal-height valign-bottom">
-			<div class="mobile-9 tablet-10 columns">
-				<textarea name="resumen_producto" placeholder="Ingresa resumen del producto" class="edit-field-text materialize-textarea validate" required data-abide-validator="maxWords" data-maxlen="200"><%- resumen_producto %></textarea>
+	<script type="text/template" id="edit-product-summary-form-tpl">
+		{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-product-summary') ) !!}
+			<div class="row col-equal-height valign-bottom">
+				<div class="mobile-9 tablet-10 columns">
+					<textarea name="resumen_producto" placeholder="Ingresa resumen del producto" class="edit-field-text materialize-textarea validate" required data-abide-validator="maxWords" data-maxlen="200"><%- resumen_producto %></textarea>
+				</div>
+				<div class="mobile-3 tablet-2 columns">
+					{!! Form::submit('Guardar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) !!}
+				</div>
 			</div>
-			<div class="mobile-3 tablet-2 columns">
-				{!! Form::submit('Guardar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) !!}
-			</div>
-		</div>
-	{!! Form::close() !!}
+		{!! Form::close() !!}
+	</script>
 
-</script>
+	<script type="text/template" id="edit-product-infoclassification-form-tpl">
+		{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-infoclassification-product') ) !!}
+			<div class="row">
+				<div class="columns small-12 input-field">
+					<select name="codigo_categoria_prod_insti" class="" required data-placeholder="Seleccione una categoría" placeholder="Seleccione una categoría">
+						<option value="" disabled selected>Seleccione una categoría</option>
+						@foreach( App\CategoriaProducto::getCategories() as $key => $value)
+							<option value="{{ $key }}" <%- codigo_categoria_prod_insti == '{{ $key }}' ? 'selected': ''%> >{{ $value }}</option>
+						@endforeach
+					</select>
+					<label>Categoría:</label>
+				</div>
+			</div>
+			<div class="row">
+				<div class="columns small-12 input-field">
+					<select name="codigo_clase_producto" class="" required data-placeholder="Seleccione clase de producto" placeholder="Seleccione clase de producto">
+						<option value="" disabled selected>Seleccione clase de producto</option>
+						@foreach( App\ClaseProducto::getClassProductList() as $key => $value)
+							<option value="{{ $key }}" <%- codigo_clase_producto == '{{ $key }}' ? 'selected': ''%> >{{ $value }}</option>
+						@endforeach
+					</select>
+					<label>Clasificación:</label>
+				</div>
+			</div>
+			<div class="row">
+				<div class="columns small-12 input-field">
+					<input type="text" id="precio_producto" name="precio_producto" value="<%- precio_producto %>" placeholder="" class="currency-mask-cop validate" required>
+					<label for="precio_producto">Precio</label>
+				</div>
+			</div>
+			<div class="row">
+				<div class="columns small-12">
+					<label>Cantidad</label>
+					<input type="text" name="cantidad_producto" id="quantity-buy" value="<%- cantidad_producto %>" class="spinner-quantity no-change validate" required pattern="greater_than_zero" />
+				</div>
+			</div>
 
-<script type="text/template" id="edit-product-infoclassification-form-tpl">
+			<div class="row">
+				<div class="columns small-12">
+					<input type="checkbox" name="domicilio_producto" id="domicilio_producto" placeholder="envío domicilio" class="filled-in" <%- domicilio_producto == true ? 'checked' : '' %> >
+					<label for="domicilio_producto">Envío Domicilio</label>
+				</div>
+			</div>
 
-	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-infoclassification-product') ) !!}
-		<div class="row">
-			<div class="columns small-12 input-field">
-				<select name="codigo_categoria_prod_insti" class="" required data-placeholder="Seleccione una categoría" placeholder="Seleccione una categoría">
-					<option value="" disabled selected>Seleccione una categoría</option>
-					@foreach( App\CategoriaProducto::getCategories() as $key => $value)
-						<option value="{{ $key }}" <%- codigo_categoria_prod_insti == '{{ $key }}' ? 'selected': ''%> >{{ $value }}</option>
-					@endforeach
-				</select>
-				<label>Categoría:</label>
+			<div class="row">
+				<div class="columns mobile-4 mobile-offset-8 tablet-3 tablet-offset-9">
+					{!! Form::submit('Guardar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) !!}
+				</div>
 			</div>
-		</div>
-		<div class="row">
-			<div class="columns small-12 input-field">
-				<select name="codigo_clase_producto" class="" required data-placeholder="Seleccione clase de producto" placeholder="Seleccione clase de producto">
-					<option value="" disabled selected>Seleccione clase de producto</option>
-					@foreach( App\ClaseProducto::getClassProductList() as $key => $value)
-						<option value="{{ $key }}" <%- codigo_clase_producto == '{{ $key }}' ? 'selected': ''%> >{{ $value }}</option>
-					@endforeach
-				</select>
-				<label>Clasificación:</label>
-			</div>
-		</div>
-		<div class="row">
-			<div class="columns small-12 input-field">
-				<input type="text" id="precio_producto" name="precio_producto" value="<%- precio_producto %>" placeholder="" class="currency-mask-cop validate" required>
-				<label for="precio_producto">Precio</label>
-			</div>
-		</div>
-		<div class="row">
-			<div class="columns small-12">
-				<label>Cantidad</label>
-				<input type="text" name="cantidad_producto" id="quantity-buy" value="<%- cantidad_producto %>" class="spinner-quantity no-change validate" required pattern="greater_than_zero" />
-			</div>
-		</div>
+		{!! Form::close() !!}
+	</script>
 
-		<div class="row">
-			<div class="columns small-12">
-				<input type="checkbox" name="domicilio_producto" id="domicilio_producto" placeholder="envío domicilio" class="filled-in" <%- domicilio_producto == true ? 'checked' : '' %> >
-				<label for="domicilio_producto">Envío Domicilio</label>
+	<script type="text/template" id="edit-product-description-form-tpl">
+		{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-description-product') ) !!}
+			<div class="row">
+				<div class="mobile-12 columns">
+					<textarea name="descripcion_producto" id="descripcion_producto" rows="3" class="materialize-textarea edit-field-text wysiwyg-single" required><%= descripcion_producto %></textarea>
+					<label for="descripcion_producto" data-error="El campo esta vació o tiene muy pocos caracteres"></label>
+				</div>
 			</div>
-		</div>
-
-		<div class="row">
-			<div class="columns mobile-4 mobile-offset-8 tablet-3 tablet-offset-9">
-				{!! Form::submit('Guardar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) !!}
+			<div class="row">
+				<div class="mobile-12 tablet-5 tablet-offset-7 columns">
+				  	<ul class="inline-list-grid">
+				  		<li><button class="button tiny expand white btn-shadow radius close-editing">Cancelar</button></li>
+				  		<li>{!! Form::submit('Guardar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) !!}</li>
+				  	</ul>
+				</div>
 			</div>
-		</div>
-	{!! Form::close() !!}
+		{!! Form::close() !!}
+	</script>
 
-</script>
-
-<script type="text/template" id="edit-product-description-form-tpl">
-
-	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-description-product') ) !!}
-		<div class="row">
-			<div class="mobile-12 columns">
-				<textarea name="descripcion_producto" id="descripcion_producto" rows="3" class="materialize-textarea edit-field-text wysiwyg-single" required><%= descripcion_producto %></textarea>
-				<label for="descripcion_producto" data-error="El campo esta vació o tiene muy pocos caracteres"></label>
+	<script type="text/template" id="edit-product-location-form-tpl">
+		{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-product-location') ) !!}
+			<div class="row">
+				<div class="small-12 columns input-field">
+					<select name="codigo_ciudad" class="browser-default choice-select" required data-placeholder="Seleccione una ubicación" placeholder="Seleccione una ubicación">
+						<option value=""></option>
+						@foreach( App\Ciudad::getCities() as $city)
+							<option value="{{ $city->key }}" <%- 'codigo_ciudad' == '{{ $city->key }}' ? 'selected': ''%> >{{ $city->value }}</option>
+						@endforeach
+					</select>
+					<label>Ciudad:</label>
+				</div>
 			</div>
-		</div>
-		<div class="row">
-			<div class="mobile-12 tablet-5 tablet-offset-7 columns">
-			  	<ul class="inline-list-grid">
-			  		<li><button class="button tiny expand white btn-shadow radius close-editing">Cancelar</button></li>
-			  		<li>{!! Form::submit('Guardar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) !!}</li>
-			  	</ul>
-			</div>
-		</div>
-	{!! Form::close() !!}
-</script>
 
-<script type="text/template" id="edit-product-location-form-tpl">
-	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-product-location') ) !!}
-		<div class="row">
-			<div class="small-12 columns input-field">
-				<select name="codigo_ciudad" class="browser-default choice-select" required data-placeholder="Seleccione una ubicación" placeholder="Seleccione una ubicación">
-					<option value=""></option>
-					@foreach( App\Ciudad::getCities() as $city)
-						<option value="{{ $city->key }}" <%- 'codigo_ciudad' == '{{ $city->key }}' ? 'selected': ''%> >{{ $city->value }}</option>
-					@endforeach
-				</select>
-				<label>Ciudad:</label>
+			<div class="row">
+				<div class="columns mobile-4 mobile-offset-8 tablet-3 tablet-offset-9">
+					{!! Form::submit('Guardar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) !!}
+				</div>
 			</div>
-		</div>
-
-		<div class="row">
-			<div class="columns mobile-4 mobile-offset-8 tablet-3 tablet-offset-9">
-				{!! Form::submit('Guardar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) !!}
-			</div>
-		</div>
-	{!! Form::close() !!}
-</script>
+		{!! Form::close() !!}
+	</script>
+@endif
 
 {{-- --------------------------- --}}
 {{-- for edit sections templates --}}
