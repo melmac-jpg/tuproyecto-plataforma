@@ -12,12 +12,12 @@ app || (app = {});
     app.MarketplacePaymentView = Backbone.View.extend({
         el: '#content-purchase-marketplace',
         events: {
-            'click .payment': 'onPayment' 
+            'click .payment': 'onPayment'
         },
-        parameters: { 
+        parameters: {
             'purchase' : 'purchase',
         },
-        
+
         /**
         * Constructor Method
         */
@@ -26,7 +26,7 @@ app || (app = {});
         	// extends parameters
             if( opts !== undefined && _.isObject(opts.parameters) )
                 this.parameters = $.extend({}, this.parameters, opts.parameters);
-            // Init 
+            // Init
 
             this.configAlert = {
                 'wrapper': this.$el,
@@ -49,14 +49,17 @@ app || (app = {});
         */
         onPayment: function (e) {
 
-            var _this = this;       
-            switch( parseInt($(e.currentTarget).val()) ) {
-                case window._tp.getTypePayment['voucher']:
-                    _this.loadSpinner();
+            var payment = $(e.currentTarget).val(),
+            	_this = this;
+            // switch( parseInt($(e.currentTarget).val()) ) {
+            //     case window._tp.getTypePayment['voucher']:
+
+                   		this.loadSpinner();
+
                         $.ajax({
                             type: "GET",
-                            url: window.Misc.urlFull( Route.route('marketplace.compras.validvoucher') ),
-                            data: {purchase: _this.parameters.purchase},
+                            url: window.Misc.urlFull( Route.route('marketplace.compras.validvoucher', {purchase: _this.parameters.purchase}) ),
+                            data: { payment: payment },
                             dataType: "json",
                             success: function (data ) {
                                 // response success or error
@@ -77,7 +80,7 @@ app || (app = {});
 
                                 var config = {
                                     'text': text,
-                                    'type': type 
+                                    'type': type
                                 };
                                 _.extend( _this.configAlert, config );
 
@@ -87,21 +90,23 @@ app || (app = {});
                                     'direct': false,
                                     'callback': (function (conf, resp) {
                                         return function () {
-                                            if(!resp.success){
+                                            if(resp.success) {
+                                                $('#form-purchase-payment').find(':submit').removeClass('disabled');
+                                            }else{
                                                 window.Misc.showAlertBox( conf );
                                                 $('#form-purchase-payment').find(':submit').addClass('disabled');
                                             }
                                         }
-                                    })(_this.configAlert, data) 
+                                    })(_this.configAlert, data)
                                 });
                             }
                         });
-                    break;
-                default:
-                    $('#form-purchase-payment').find(':submit').removeClass('disabled');
-                break;    
-            }
+                //     break;
+                // default:
+                //     $('#form-purchase-payment').find(':submit').removeClass('disabled');
+                // break;
+            // }
         }
     });
 
-})(jQuery, this, this.document); 
+})(jQuery, this, this.document);

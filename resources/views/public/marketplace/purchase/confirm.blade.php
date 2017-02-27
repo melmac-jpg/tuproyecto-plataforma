@@ -58,9 +58,9 @@
 					</h4>
 					<table class="table-content">
 						<tr>
-							<td class="text-left dark-text bold-text">$ {{ $purchase->valor_total_compra }}</td>
+							<td class="text-left dark-text bold-text">$ {{ number_format($purchase->valor_total_compra,0,',','.') }}</td>
 							<td class="text-center dark-text bold-text">{{ $purchase->unidad_producto > 0 ? "$purchase->unidad_producto": ''}}</td>
-							<td class="text-right dark-text bold-text">$ {{ $purchase->unidad_producto > 0 ? ($purchase->unidad_producto * $purchase->valor_total_compra): $purchase->valor_total_compra}}</td>
+							<td class="text-right dark-text bold-text">$ {{ $purchase->unidad_producto > 0 ? number_format(($purchase->unidad_producto * $purchase->valor_total_compra),0,',','.') : number_format($purchase->valor_total_compra,0,',','.') }}</td>
 						</tr>
 						<tr>
 							<th class="text-left light-text">Unidad</th>
