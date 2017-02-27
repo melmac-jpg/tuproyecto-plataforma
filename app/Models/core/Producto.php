@@ -34,7 +34,7 @@ class Producto extends BaseModel {
    	public function isValid($data)
     {
         $rules = array(
-            'nombre_producto' => 'required|max:60',
+            'nombre_producto' => 'required|max:80',
             'resumen_producto' => 'required|string|words:1,200'
        	);
 
@@ -54,7 +54,7 @@ class Producto extends BaseModel {
         $rules = [
             'precio_producto' => 'required|numeric|min:1',
           	'nombre_producto' => 'required|max:80',
-          	'resumen_producto' => 'required|max:200',
+            'resumen_producto' => 'required|string|words:1,200',
           	'imagen_producto' => 'required'
        	];
 

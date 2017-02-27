@@ -59,10 +59,10 @@ app || (app = {});
 			this.switchSection( section );
 
 			// reload plugins
-			if( _.has($.fn, 'sticky') && typeof window.initComponent.configSticky == 'function' )
+			if( typeof window.initComponent.configSticky == 'function' && _.has($.fn, 'sticky') )
 				window.initComponent.configSticky();
 
-			if( _.has($.fn, 'perfectScrollbar') && typeof window.initComponent.configScrollbar == 'function' )
+			if( typeof window.initComponent.configScrollbar == 'function' && _.has($.fn, 'perfectScrollbar') )
 				window.initComponent.configScrollbar();
 
             if( typeof window.initComponent.chosenTrigger == 'function' && _.has($.fn, 'chosen') )

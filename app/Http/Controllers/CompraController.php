@@ -143,14 +143,14 @@ class CompraController extends Controller
             }
 			$response = Compra::buildProductUser($purchase);
 			if($request->has('type')) {
-				$response->deliverable_attachment = [];
+				$response->acuerdos_adjuntos = [];
 				if($response->acuerdo_compra){
 					// Decrypt src-params
 			        list($codigo_acuerdo_compra) = TuProyecto::decryptSrcParams($response->codigo_acuerdo_compra);
 			        if(!$codigo_acuerdo_compra || !is_numeric($codigo_acuerdo_compra)) {
 			            abort(403);
 			        }
-					$response->deliverable_attachment = EntregableAcuerdo::getDeliverableAttachment($codigo_acuerdo_compra);
+					$response->acuerdos_adjuntos = EntregableAcuerdo::getDeliverableAttachment($codigo_acuerdo_compra);
 				}
 			}
 			return response()->json($response);

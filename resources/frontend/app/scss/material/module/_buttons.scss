@@ -50,6 +50,7 @@ $box-shadow-button-active: 0px 2px 12px rgba($black, .3) !default;
 		&:hover, &:focus {
 			text-decoration: none;
 		}
+		&:focus { background-color: transparent; }
 
 		// reset case
 		&.btn-lowerc, &.btn-resetc {

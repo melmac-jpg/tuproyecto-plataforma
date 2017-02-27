@@ -544,6 +544,8 @@ $material-transition-icon-delay: 0s !default;
 		$sizes-custom : true,
 		$has-transition : true
 	);
+	border: none;
+	margin: 0;
 
 	&:hover {
 		@include icon-circle(

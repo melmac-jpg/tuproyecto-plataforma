@@ -26,19 +26,7 @@
 		</div>
 
 		<div class="row">
-			<div class="tablet-2 columns input-field">
-				<input type="text" name="puntos_producto" id="puntos_producto" value="" placeholder="Puntos del producto" class="spinner-quantity">
-				<label for="puntos_producto">Puntos:</label>
-			</div>
-			<div class="tablet-2 columns input-field">
-				<input type="text" name="precio_producto" id="precio_producto" value="" placeholder="Precio del producto" class="currency-mask-cop">
-				<label for="precio_producto">Precio:</label>
-			</div>
-			<div class="tablet-2 columns input-field">
-				<input type="text" name="cantidad_producto" id="cantidad_producto" value="" placeholder="Unidades del producto" class="spinner-quantity">
-				<label for="cantidad_producto">Unidades:</label>
-			</div>
-			<div class="tablet-2 columns input-field">
+			<div class="tablet-4 columns input-field">
 				<select id="codigo_categoria_prod_insti" name="codigo_categoria_prod_insti" class="" required data-placeholder="Seleccione una categoria" placeholder="Seleccione una categoria">
 					<option value="" disabled selected>Seleccione una categoria</option>
 					@foreach( App\CategoriaProducto::getCategories() as $key => $value )
@@ -55,6 +43,14 @@
 					@endforeach
 				</select>
 				<label>Clasificación:</label>
+			</div>
+			<div class="tablet-2 columns input-field">
+				<input type="text" name="precio_producto" id="precio_producto" value="" placeholder="Precio del producto" class="currency-mask-cop">
+				<label for="precio_producto">Precio:</label>
+			</div>
+			<div class="tablet-2 columns input-field">
+				<input type="text" name="cantidad_producto" id="cantidad_producto" value="" placeholder="Unidades del producto" class="spinner-quantity">
+				<label for="cantidad_producto">Unidades:</label>
 			</div>
 			<div class="small-2 columns input-field">
 				<input name="domicilio_producto" id="domicilio_producto" type="checkbox" value="true" class="filled-in">
