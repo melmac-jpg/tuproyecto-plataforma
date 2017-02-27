@@ -186,7 +186,7 @@ app || (app = {});
 	                template: 'qq-attachment-uploader-template',
 	                request: {
 	                    inputName: 'file',
-	                    endpoint: window.Misc.urlFull(Route.route('adjunto.usuario.index')),
+	                    endpoint: window.Misc.urlFull(Route.route('adjunto.entregable.index')),
 	                    customHeaders: {
 	                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content'),
 	                        'X-XSRF-TOKEN': window.Misc.getCsrf().getCookie('XSRF-TOKEN')

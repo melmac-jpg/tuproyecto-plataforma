@@ -43,11 +43,11 @@ class Commitment
      */
     public function handle($request, Closure $next)
     {
-        // if ($this->auth->check() && !$this->shouldPassThrough($request) && !$request->ajax()) {
-        // 	if($request->segment(1) == 'marketplace'){
-        //     	return redirect()->route('step.compromiso.index');
-        // 	}
-        // }
+        if ($this->auth->check() && !$this->shouldPassThrough($request) && !$request->ajax()) {
+        	if($request->segment(1) == 'marketplace'){
+            	// return redirect()->route('step.compromiso.index');
+        	}
+        }
         return $next($request);
     }
 
