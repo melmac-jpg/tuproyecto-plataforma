@@ -66,6 +66,22 @@ ul.pagination {
 	}
 }
 
+.card-user-info {
+
+	&:hover, &:active, &.active {
+		.is-hovered {
+			&:not(.button):not(button) {
+				color: #{$secondary-color};
+			}
+
+			&button, &.button {
+				background-color: #{$secondary-bg-color};
+				border-color: #{$secondary-bg-color};
+			}
+		}
+	}
+}
+
 // Styles for social shared
 // ------------------------
 ul.post-social-shared {
@@ -179,6 +195,15 @@ ul.social-box-icons {
 
 	&.white {
 		color: #{$secondary-color};
+	}
+}
+
+.toggle-reveal-info {
+	& + label {
+
+		&.sky-blue {
+			background-color: #{$secondary-bg-color};
+		}
 	}
 }
 

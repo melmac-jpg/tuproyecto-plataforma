@@ -7,9 +7,9 @@ use Illuminate\Http\Request;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
-use Auth, Lang, Log, DB, TuProyecto, Input;
+use Auth, Log, DB, TuProyecto, Input;
 
-use App\Producto, App\ClaseProducto, App\Compra, App\DetalleCompra, App\Estado, App\DetalleVoucher, App\EntregableAcuerdo;
+use App\RegistroSesion, App\Producto, App\ClaseProducto, App\Compra, App\DetalleCompra, App\Estado, App\DetalleVoucher, App\EntregableAcuerdo, App\TipoPagoInstitucion;
 
 class CompraController extends Controller
 {
@@ -85,11 +85,11 @@ class CompraController extends Controller
                 // Only units to validate product classes that require it
                 if($class->manejo_unidades) {
                     if( intval($request->get('unidades')) === 0) {
-                        return response()->json([ 'success' => false, 'errors' => Lang::get('validation.required', ['attribute' => 'unidades']) ]);
+                        return response()->json([ 'success' => false, 'errors' => trans('validation.required', ['attribute' => 'unidades']) ]);
                     }
 
                     if( intval($request->get('unidades')) > $product->cantidad_producto) {
-                        return response()->json([ 'success' => false, 'errors' => Lang::get('purchase.units.insufficient', ['units' => $product->cantidad_producto]) ]);
+                        return response()->json([ 'success' => false, 'errors' => trans('purchase.units.insufficient', ['units' => $product->cantidad_producto]) ]);
                     }
                 }
 
@@ -114,7 +114,7 @@ class CompraController extends Controller
                 }catch(\Exception $e){
                     DB::rollback();
                     Log::error($e->getMessage());
-                    return response()->json(['success' => false, 'errors' => Lang::get('app.exception')]);
+                    return response()->json(['success' => false, 'errors' => trans('app.exception')]);
                 }
             }
             return response()->json(['success' => false, 'errors' => $purchase->errors]);
@@ -143,14 +143,14 @@ class CompraController extends Controller
             }
 			$response = Compra::buildProductUser($purchase);
 			if($request->has('type')) {
-				$response->deliverable_attachment = [];
+				$response->acuerdos_adjuntos = [];
 				if($response->acuerdo_compra){
 					// Decrypt src-params
 			        list($codigo_acuerdo_compra) = TuProyecto::decryptSrcParams($response->codigo_acuerdo_compra);
 			        if(!$codigo_acuerdo_compra || !is_numeric($codigo_acuerdo_compra)) {
 			            abort(403);
 			        }
-					$response->deliverable_attachment = EntregableAcuerdo::getDeliverableAttachment($codigo_acuerdo_compra);
+					$response->acuerdos_adjuntos = EntregableAcuerdo::getDeliverableAttachment($codigo_acuerdo_compra);
 				}
 			}
 			return response()->json($response);
@@ -226,7 +226,7 @@ class CompraController extends Controller
             }catch(\Exception $e){
                 DB::rollback();
                 Log::error($e->getMessage());
-                return response()->json(['success' => false, 'errors' => Lang::get('app.exception')]);
+                return response()->json(['success' => false, 'errors' => trans('app.exception')]);
             }
         }
         abort(404);
@@ -248,32 +248,48 @@ class CompraController extends Controller
      *
      * @param  int  $purchase
      */
-    public function validVoucher(Request $request)
+    public function validVoucher(Request $request, $id)
     {
         if ($request->ajax()) {
-            // Decrypt id
-            list($codigo_compra) = TuProyecto::decryptSrcParams(Input::get('purchase'));
-            if(!$codigo_compra || !is_numeric($codigo_compra)) {
-                abort(403);
+        	try {
+	            // Decrypt id
+	            list($codigo_compra) = TuProyecto::decryptSrcParams($id);
+	            if(!$codigo_compra || !is_numeric($codigo_compra)) {
+	                abort(403);
+	            }
+	            // Validate purchase
+	            $purchase = Compra::getPurchase($codigo_compra);
+	            if(!$purchase instanceof Compra) {
+	                abort(404);
+	            }
+
+	            // Validate payment type
+	            $payment = null;
+	            if($request->has('payment')) {
+	            	$payment = TipoPagoInstitucion::join('core.tipo_pago', 'tipo_pago_institucion.codigo_tipo_pago', '=', 'tipo_pago.codigo_tipo_pago')
+	            		->where('tipo_pago_institucion.codigo_tipo_pago', '=', $request->payment)
+	            		->where('tipo_pago_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())->first();
+	            }
+	            if(!$payment instanceof TipoPagoInstitucion){
+	            	throw new \Exception("Error recuperando tipo de pago $request->payment");
+	            }
+
+	            // Prepare response
+	            $response = new \stdClass();
+	            $response->success = true;
+
+	            // Validate
+	            $totalVoucher = DetalleVoucher::getBalanceVoucher();
+	            if($payment->moneda_virtual && $totalVoucher < $purchase->valor_total_compra){
+	                $response->errors = trans('purchase.voucher.insufficient', ['mediopago' => $payment->nombre_tipo_pago]);
+	                $response->success = false;
+	            }
+	            return response()->json($response);
+
+	    	}catch(\Exception $e){
+                Log::error($e->getMessage());
+                return response()->json(['success' => false, 'errors' => trans('app.exception')]);
             }
-
-            $purchase = Compra::getPurchase($codigo_compra);
-            if(!$purchase instanceof Compra) {
-                abort(404);
-            }
-
-            $totalVoucher = DetalleVoucher::getBalanceVoucher();
-
-            // Prepare response
-            $response = new \stdClass();
-            $response->success = true;
-
-            if($totalVoucher < $purchase->valor_total_compra){
-                $response->errors= Lang::get('purchase.voucher.insufficient');
-                $response->success = false;
-            }
-
-            return response()->json($response);
         }
         abort(404);
     }

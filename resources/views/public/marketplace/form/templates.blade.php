@@ -233,7 +233,7 @@
 							{!! Form::submit('Adquirir', ['class' => 'button small sky-blue btn-shadow radius expand btn-clean-margin']) !!}
 						</div>
 						<div class="mobile-7 small-8 medium-9 columns">
-				 			<span class="gray-dark-text heavy-text text-xbg"><%- precio_producto > 0 ? window.copCurrencyF.to(parseFloat(precio_producto)) : ''%></span>
+				 			<span class="gray-dark-text heavy-text text-xbg"><%- precio_producto > 0 ? window.copCurrencyF.to(parseFloat(precio_producto)) : ''%> <em class="gray-light-text text-xbg normal-text">iva incl.</em></span>
 						</div>
 					</div>
 				</div>

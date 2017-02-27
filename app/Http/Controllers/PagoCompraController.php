@@ -12,7 +12,7 @@ use TuProyecto, Log, Auth;
 use App\Producto, App\Compra, App\TipoPago, App\DetalleVoucher, App\TipoPagoInstitucion, App\RegistroSesion;
 
 class PagoCompraController extends Controller
-{   
+{
     /**
      * Instantiate a new CompradorController instance.
      */
@@ -82,16 +82,16 @@ class PagoCompraController extends Controller
             abort(404);
         }
 
-        // Validate secure transaction, only the buyer   
+        // Validate secure transaction, only the buyer
         if( !in_array(Auth::user()->codigo_usuario, [$purchase->codigo_usuario]) ) {
-            abort(403);   
+            abort(403);
         }
 
         // Validate previus requierement
         if (!$request->session()->has("shipping_$purchase->codigo_compra")) {
             return redirect()->route('marketplace.compras.shipping.edit', TuProyecto::encryptSrcParams([$purchase->codigo_compra]));
         }
-        
+
         $product = Producto::find($purchase->codigo_producto);
         if(!$product instanceof Producto) {
             abort(404);
@@ -100,7 +100,7 @@ class PagoCompraController extends Controller
         $typePayment = TipoPagoInstitucion::where('codigo_tipo_pago', '=', TipoPago::getTypePayment('voucher'))->where('codigo_institucion', '=', RegistroSesion::getInstitution())->first();
 
         if($typePayment instanceof TipoPagoInstitucion) {
-            $totalvoucher = DetalleVoucher::getBalanceVoucher(); 
+            $totalvoucher = DetalleVoucher::getBalanceVoucher();
             $data['totalvoucher'] = $totalvoucher;
         }
 
@@ -133,14 +133,31 @@ class PagoCompraController extends Controller
                 abort(404);
             }
 
-            // Validate secure transaction, only the buyer   
+            // Validate secure transaction, only the buyer
             if( !in_array(Auth::user()->codigo_usuario, [$purchase->codigo_usuario]) ) {
-                abort(403);   
+                abort(403);
             }
 
             try {
-                if($request->has('payment-type')) {
-                    $request->session()->put("payment_$purchase->codigo_compra", $request->get('payment-type'));
+            	// Validate payment type
+	            $payment = null;
+	            if($request->has('payment')) {
+	            	$payment = TipoPagoInstitucion::join('core.tipo_pago', 'tipo_pago_institucion.codigo_tipo_pago', '=', 'tipo_pago.codigo_tipo_pago')
+	            		->where('tipo_pago_institucion.codigo_tipo_pago', '=', $request->payment)
+	            		->where('tipo_pago_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())->first();
+	            }
+	            if(!$payment instanceof TipoPagoInstitucion) {
+    	            return redirect()->route( 'marketplace.compras.payment.edit', ['payment' => TuProyecto::encryptSrcParams([$purchase->codigo_compra]), 'payment_error' => trans('app.exception')] );
+	            }
+
+	            // Validate
+	            $totalVoucher = DetalleVoucher::getBalanceVoucher();
+	            if($payment->moneda_virtual && $totalVoucher < $purchase->valor_total_compra){
+    	            return redirect()->route( 'marketplace.compras.payment.edit', ['payment' => TuProyecto::encryptSrcParams([$purchase->codigo_compra]), 'payment_error' => trans('purchase.voucher.insufficient', ['mediopago' => $payment->nombre_tipo_pago])] );
+	            }
+
+                if($request->has('payment')) {
+                    $request->session()->put("payment_$purchase->codigo_compra", $request->get('payment'));
                 }
                 return redirect()->route('marketplace.compras.confirm.edit', TuProyecto::encryptSrcParams([$purchase->codigo_compra]));
             }catch(\Exception $e){

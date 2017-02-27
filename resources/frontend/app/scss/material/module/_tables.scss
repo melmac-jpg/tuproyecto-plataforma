@@ -153,6 +153,13 @@ table {
 		border-collapse: separate;
 		border-spacing: 0px 14px;
 
+		tr {
+			td, th {
+				&:first-of-type { padding-left: rem-calc(15); }
+				&:last-of-type { padding-right: rem-calc(15); }
+			}
+		}
+
 		thead {
 			background: transparent;
 

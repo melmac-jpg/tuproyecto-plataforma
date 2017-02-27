@@ -51,7 +51,7 @@ app || (app = {});
             }) );
             this.configAlert = {
                 'wrapper': '#main-wrap',
-                'closeTime': 10000,
+                'closeTime': 20000,
                 'speedOpen': 500,
                 'speedClose': 500
             };

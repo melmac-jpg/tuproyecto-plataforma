@@ -14,7 +14,7 @@ app || (app = {});
         tagName: 'li',
         template: _.template( ($('#my-sales-item-list-tpl').html() || '') ),
         events: {
-            // 
+            //
         },
 
         /**
@@ -38,17 +38,21 @@ app || (app = {});
 
             // Instance of Buttons Actions Purchase
 
-            this.buttonsActions = this.$('#buttons-sale-action');
+            this.buttonsActions = this.$('.buttons-sale-action');
 
             this.modelPurchase = this.model.clone();
 
-            this.buttonsMarketPlace = new app.MarketPlaceSaleActionsView({
-                el: this.buttonsActions,
-                model: this.modelPurchase,
-                parameters: {
-                    tab: 'ventas' 
-                }
-            });
+            this.buttonsActions.each(function(index, element) {
+
+	            var buttonsMarketPlace = new app.MarketPlaceSaleActionsView({
+	                el: element,
+	                model: this.modelPurchase,
+	                parameters: {
+	                    tab: 'ventas',
+	                    index: index
+	                }
+	            });
+            }.bind(this));
 
             return this;
         }
