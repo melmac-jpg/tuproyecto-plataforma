@@ -286,10 +286,10 @@
 														<li>
 															<select name="ordering" id="marketplace-ordering" class="select-ordering">
 																<option value="" selected disabled>Ordenar por</option>
-																<option value="desc">Mayor relevancia</option>
-																<option value="asc">Menor relevancia</option>
-																<option value=">">Mayor precio</option>
-																<option value="<">Menor precio</option>
+																<option value="desc" <%- parameters.orderBy && parameters.orderBy == 'desc' ? 'selected' : ''%> >Mayor relevancia</option>
+																<option value="asc" <%- parameters.orderBy && parameters.orderBy == 'asc' ? 'selected' : ''%>>Menor relevancia</option>
+																<option value=">" <%- parameters.orderBy && parameters.orderBy == '>' ? 'selected' : ''%>>Mayor precio</option>
+																<option value="<" <%- parameters.orderBy && parameters.orderBy == '<' ? 'selected' : ''%>>Menor precio</option>
 															</select>
 														</li>
 													</ul>
@@ -379,6 +379,30 @@
 						</h6>
 						<p class="desc-trending-product text-md thin-text ellipsis"><%- resumen_producto %></p>
 
+						<ul class="list-info-data no-bullet">
+							<li>
+								<span class="dark-text text-sm">&middot; <%- nombre_categoria_producto %></span>
+							</li>
+							<li>
+								<div class="stars-rating stars-18 readonly disabled">
+									<input type="radio" id="average_purchase_<%- id_producto %>_5" value="5" <%- window.Misc.inStar(avg_purchase_user) == 5 ? 'checked' : '' %>>
+									<label for="average_purchase_<%- id_producto %>_5" class="label-terms <%- window.Misc.inStarHalf(avg_purchase_user) == 5 ? 'star-half' : '' %>"><i class="mdi mdi-star"></i></label>
+
+									<input type="radio" id="average_purchase_<%- id_producto %>_4" value="4" <%- window.Misc.inStar(avg_purchase_user) == 4 ? 'checked' : '' %>>
+									<label for="average_purchase_<%- id_producto %>_4" class="label-terms <%- window.Misc.inStarHalf(avg_purchase_user) == 4 ? 'star-half' : '' %>"><i class="mdi mdi-star"></i></label>
+
+									<input type="radio" id="average_purchase_<%- id_producto %>_3" value="3" <%- window.Misc.inStar(avg_purchase_user) == 3 ? 'checked' : '' %>>
+									<label for="average_purchase_<%- id_producto %>_3" class="label-terms <%- window.Misc.inStarHalf(avg_purchase_user) == 3 ? 'star-half' : '' %>"><i class="mdi mdi-star"></i></label>
+
+									<input type="radio" id="average_purchase_<%- id_producto %>_2" value="2" <%- window.Misc.inStar(avg_purchase_user) == 2 ? 'checked' : '' %>>
+									<label for="average_purchase_<%- id_producto %>_2" class="label-terms <%- window.Misc.inStarHalf(avg_purchase_user) == 2 ? 'star-half' : '' %>"><i class="mdi mdi-star"></i></label>
+
+									<input type="radio" id="average_purchase_<%- id_producto %>_1" value="1" <%- window.Misc.inStar(avg_purchase_user) == 1 ? 'checked' : '' %> >
+									<label for="average_purchase_general_1" class="label-terms <%- window.Misc.inStarHalf(avg_purchase_user) == 1 ? 'star-half' : '' %>"><i class="mdi mdi-star"></i></label>
+								</div>
+							</li>
+						</ul>
+
 						<div class="bottom-item-list">
 							<ul class="inline-list-grid options-bottom-item">
 								<li class="text-left">
@@ -389,7 +413,7 @@
 										</li>
 										<% } %>
 										<li>
-											<i class="mdi mdi-star mdi-24 sky-blue vtop tip-top radius" data-tooltip aria-haspopup="true" title="Destacado"></i>
+											<i class="mdi mdi-star-circle mdi-24 sky-blue vtop tip-top radius" data-tooltip aria-haspopup="true" title="Destacado"></i>
 										</li>
 									</ul>
 								</li>
@@ -1351,20 +1375,32 @@
 										</div>
 									<% } %>
 
-									<table id="attachements-deliverables-purchase" class="strip-separate radius align-center">
-										<tbody>
-											<% _.each(acuerdos_adjuntos, function (deliverable) { %>
-												<tr>
-													<td class="normal-text text-md"><%- deliverable.descripcion_entregable %></td>
-													<td>
-														<div class="uploader-attachments-deliverables">
-															{{-- Render attachements deliverables --}}
-														</div>
-													</td>
-												</tr>
-											<% }) %>
-										</tbody>
-									</table>
+
+									<div class="row">
+										<div class="small-12 columns">
+											<p class="text-md">En el siguiente checklist, marca las casillas únicamente de las condiciones que se cumplieron en el proceso de tu compra.</p>
+											<br>
+										</div>
+										<table id="attachements-deliverables-purchase" class="strip-separate radius align-center">
+											<tbody>
+												<% _.each(acuerdos_adjuntos, function (deliverable) { %>
+													<tr>
+														<td class="text-md dark-text">
+															<% if(tab == 'compras') { %>
+																<input type="checkbox" name="" id="check_deliverable-<%- deliverable.codigo_entregable_acuerdo %>" class="filled-in">
+															<% } %>
+															<label for="check_deliverable-<%- deliverable.codigo_entregable_acuerdo %>" class="dark-text"><%- deliverable.descripcion_entregable %></label>
+														</td>
+														<td>
+															<div class="uploader-attachments-deliverables">
+																{{-- Render attachements deliverables --}}
+															</div>
+														</td>
+													</tr>
+												<% }) %>
+											</tbody>
+										</table>
+									</div>
 
 									<% if(state_purchase == 'cancelled' || state_purchase == 'removed'){ %>
 										<div class="row">

@@ -239,8 +239,8 @@ app || (app = {});
 	                dragAndDrop: {
 	                    extraDropzones: []
 	                },
-	                fileInputTitle: 'Carga un archivo',
 	                text: {
+	                	fileInputTitle: 'Carga un archivo',
 	                	failUpload: 'La carga falló',
 	                	paused: 'Pausado',
 	                	waitingForResponse: 'Procesando...'
