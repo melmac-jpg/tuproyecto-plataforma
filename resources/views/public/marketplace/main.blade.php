@@ -902,7 +902,7 @@
 
 						<ul class="inline-list-grid">
 							<li>
-								<ul id="buttons-purchase-action" class="no-bullet left text-left inst-color-secondary">
+								<ul class="buttons-purchase-action no-bullet left text-left inst-color-secondary">
 									{{-- Render buttoms Purchase --}}
 								</ul>
 							</li>
@@ -982,7 +982,7 @@
 									<span class="gray-dark-text text-sm"><%- nombre_tipo_envio %></span>
 								</li>
 								<li class="text-left clearfix">
-									<ul id="buttons-purchase-action" class="no-bullet left text-left inst-color-secondary">
+									<ul class="buttons-purchase-action no-bullet left text-left inst-color-secondary">
 										{{-- Render buttoms Purchase --}}
 									</ul>
 								</li>
@@ -1027,7 +1027,7 @@
 
 						<ul class="inline-list-grid">
 							<li>
-								<ul id="buttons-sale-action" class="no-bullet left text-left inst-color-secondary">
+								<ul class="buttons-sale-action no-bullet left text-left inst-color-secondary">
 									{{-- Render buttoms Purchase --}}
 								</ul>
 							</li>
@@ -1115,7 +1115,7 @@
 									<span class="gray-dark-text text-sm"><%- nombre_tipo_envio %></span>
 								</li>
 								<li class="text-left clearfix">
-									<ul id="buttons-sale-action" class="no-bullet left text-left inst-color-secondary">
+									<ul class="buttons-sale-action no-bullet left text-left inst-color-secondary">
 										{{-- Render buttoms Purchase --}}
 									</ul>
 								</li>
