@@ -1008,16 +1008,16 @@
 		<% if( !_.isUndefined(state_purchase) && !_.isNull(state_purchase) ){ %>
 			<% if(state_purchase == 'pending'){ %>
 				<li>
-					<a class="button xsmall sky-blue radius btn-shadow btn-lowerc" data-dropdown="drop-opts-purchase-<%- id %>" aria-controls="drop-opts-purchase-<%- id %>" data-options="is_hover:true;">Completar compra</a>
-					<ul id="drop-opts-purchase-<%- id %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
+					<a class="button xsmall sky-blue radius btn-shadow btn-lowerc" data-dropdown="drop-opts-purchase-<%- id %>-<%- index %>" aria-controls="drop-opts-purchase-<%- id %>-<%- index %>" data-options="is_hover:true;">Completar compra</a>
+					<ul id="drop-opts-purchase-<%- id %>-<%- index %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
 						<li><a href="<%- window.Misc.urlFull(Route.route('marketplace.compras.shipping.edit', {'shipping': codigo_compra})) %>">Completar compra</a></li>
 						<li><a href="#" class="cancel-purchase">Cancelar compra</a></li>
 					</ul>
 				</li>
 			<% }else if(state_purchase == 'confirm'){ %>
 				<li>
-					<a class="button xsmall sky-blue radius btn-shadow btn-lowerc" data-dropdown="drop-opts-purchase-<%- id %>" aria-controls="drop-opts-purchase-<%- id %>" data-options="is_hover:true;">Confirmar compra</a>
-					<ul id="drop-opts-purchase-<%- id %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
+					<a class="button xsmall sky-blue radius btn-shadow btn-lowerc" data-dropdown="drop-opts-purchase-<%- id %>-<%- index %>" aria-controls="drop-opts-purchase-<%- id %>-<%- index %>" data-options="is_hover:true;">Confirmar compra</a>
+					<ul id="drop-opts-purchase-<%- id %>-<%- index %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
 						<li><a href="#" class="confirm-purchase">Compra realizada</a></li>
 						<li><a href="#" class="cancel-purchase">Cancelar compra</a></li>
 						<% if(acuerdo_compra) {%>
@@ -1036,10 +1036,10 @@
 		<% if( !_.isUndefined(state_purchase) && !_.isNull(state_purchase) ){ %>
 			<% if(state_purchase == 'confirm'){ %>
 				<li>
-					<a class="button small sky-blue radius btn-shadow btn-lowerc" data-dropdown="drop-opts-sale-<%- id %>" aria-controls="drop-opts-sale-<%- id %>" data-options="is_hover:true;">
+					<a class="button small sky-blue radius btn-shadow btn-lowerc" data-dropdown="drop-opts-sale-<%- id %>-<%- index %>" aria-controls="drop-opts-sale-<%- id %>-<%- index %>" data-options="is_hover:true;">
 						 Confirmar Venta
 					</a>
-					<ul id="drop-opts-sale-<%- id %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
+					<ul id="drop-opts-sale-<%- id %>-<%- index %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
 						<li><a href="#" class="confirm-sale">Ya entregué el producto</a></li>
 						<li><a href="#" class="cancel-sale">Cancelar Venta</a></li>
 						<li><a href="<%- acuerdo_compra ? (state_agreement === window._tp.getState['active'] ? Route.route('marketplace.ventas.acuerdo.edit', {acuerdo: codigo_acuerdo_compra }) : Route.route('marketplace.compras.acuerdo.show', {acuerdo: codigo_acuerdo_compra})) : Route.route('marketplace.ventas.acuerdo.create', {venta: codigo_compra }) %>" class="agreement-sale">Acuerdo de negociación</a></li>
@@ -1170,7 +1170,6 @@
 	        </dialog>
 	    </div>
 	</script>
-	{{-- <div class="mi-boton button button tiny expand sky-blue btn-shadow radius" role="button">mi Botton</div> --}}
 	{{-- Template for attachment loader --}}
 	<script type="text/template" id="qq-attachment-uploader-template">
 		<div class="qq-uploader-selector qq-uploader-one-attachment">
@@ -1184,27 +1183,32 @@
 				                    <div role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" class="qq-progress-bar-selector qq-progress-bar"></div>
 				                </div>
 				                <span class="qq-upload-spinner-selector qq-upload-spinner"></span>
-				                <span class="qq-upload-file-selector qq-upload-file text-md vcenter-text"></span>
+				                <a class="preview-link dark-text" target="_blank">
+				                	<span class="qq-upload-file-selector qq-upload-file text-md"></span>
+				                </a>
 				                <span class="qq-edit-filename-icon-selector qq-edit-filename-icon" aria-label="Edit filename"></span>
 				                <input class="qq-edit-filename-selector qq-edit-filename" tabindex="0" type="text">
 				                <span class="qq-upload-size-selector qq-upload-size"></span>
-				                <button type="button" class="qq-btn qq-upload-cancel-selector">
-				                	<i class="mdi mdi-close sky-blue mdi-24" aria-label="Cancelar"></i>
+				                <button type="button" class="qq-btn qq-upload-cancel-selector tip-top radius" title="Cancelar" data-tooltip aria-haspopup="true" data-options="disable_for_touch:true">
+				                	<i class="mdi mdi-close sky-blue mdi-24"></i>
 				                </button>
-				                <button type="button" class="qq-btn qq-upload-retry-selector">
-				                	<i class="mdi mdi-reload sky-blue mdi-24" aria-label="Procesar de nuevo"></i>
+				                <button type="button" class="qq-btn qq-upload-retry-selector tip-top radius" title="Procesar de nuevo" data-tooltip aria-haspopup="true" data-options="disable_for_touch:true">
+				                	<i class="mdi mdi-reload sky-blue mdi-24"></i>
 				                </button>
-				                <button type="button" class="qq-btn qq-upload-delete-selector">
-				                	<i class="mdi mdi-delete sky-blue mdi-24" aria-label="Eliminar"></i>
+				                <button type="button" class="qq-btn qq-upload-delete-selector tip-top radius" title="Eliminar" data-tooltip aria-haspopup="true" data-options="disable_for_touch:true">
+				                	<i class="mdi mdi-delete sky-blue mdi-24"></i>
 				                </button>
 				                <span role="status" class="qq-upload-status-text-selector qq-upload-status-text"></span>
 				            </li>
 				        </ul>
 	        		</li>
-	        		<li class="text-right">
+	        		<li class="text-right has-image no-wrap">
 	        			<div class="qq-upload-button-selector qq-upload-btn-icon action-hover-circle">
 				            <i class="mdi mdi-upload"></i>
 				        </div>
+				        <button type="button" role="button" class="qq-download-button action-hover-circle qq-hide">
+				        	<i class="mdi mdi-download"></i>
+				        </button>
 		            </li>
 	        	</ul>
 

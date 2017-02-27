@@ -12,6 +12,9 @@
 .qq-btn {
 	margin-bottom: 0;
 }
+.qq-upload-file {
+	line-height: 1;
+}
 
 // Styles for section images to crop
 .image-area-drop {
@@ -348,6 +351,7 @@
 
 	.qq-btn {
 		background: transparent;
+		vertical-align: middle;
     border: none;
     @include box-shadow(none);
 

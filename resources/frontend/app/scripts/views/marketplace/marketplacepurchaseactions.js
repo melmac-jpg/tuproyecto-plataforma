@@ -18,7 +18,8 @@ app || (app = {});
 			'click .evaluation-purchase': 'onEvaluation'
 		},
 		parameters: {
-			tab: ''
+			tab: '',
+			index: 0
 		},
 
 		/**
@@ -63,6 +64,7 @@ app || (app = {});
 		render: function() {
 
 			var attributes = this.model.toJSON();
+			attributes['index'] = this.parameters.index;
 
 			this.$el.html( this.template(attributes) );
 

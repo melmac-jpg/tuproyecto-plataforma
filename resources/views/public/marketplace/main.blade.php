@@ -748,7 +748,7 @@
 										<a href="<%= window.Misc.urlFull( url_profile ) %>" title="<%- nombre_usuario %>" class="rounded-thumb"><img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>" class="rounded-img size45"></a>
 									</li>
 									<li>
-										<ul class="no-bullet">
+										<ul class="list-info-data no-bullet">
 											<li>
 												<h6 class="carduser-name-user bold-header dark-text clean-header is-hovered"><a href="<%= window.Misc.urlFull( url_profile  ) %>" title="<%- nombre_usuario %>" class="is-hovered"><%- nombre_usuario %></a></h6>
 											</li>
@@ -761,10 +761,25 @@
 													<% } %>
 												</span>
 											</li>
+											<li>
+												<div class="stars-rating stars-18 readonly disabled">
+													<input type="radio" id="average_purchase_<%- id_producto %>_5" value="5" <%- window.Misc.inStar(avg_purchase_user) == 5 ? 'checked' : '' %>>
+													<label for="average_purchase_<%- id_producto %>_5" class="label-terms <%- window.Misc.inStarHalf(avg_purchase_user) == 5 ? 'star-half' : '' %>"><i class="mdi mdi-star"></i></label>
+
+													<input type="radio" id="average_purchase_<%- id_producto %>_4" value="4" <%- window.Misc.inStar(avg_purchase_user) == 4 ? 'checked' : '' %>>
+													<label for="average_purchase_<%- id_producto %>_4" class="label-terms <%- window.Misc.inStarHalf(avg_purchase_user) == 4 ? 'star-half' : '' %>"><i class="mdi mdi-star"></i></label>
+
+													<input type="radio" id="average_purchase_<%- id_producto %>_3" value="3" <%- window.Misc.inStar(avg_purchase_user) == 3 ? 'checked' : '' %>>
+													<label for="average_purchase_<%- id_producto %>_3" class="label-terms <%- window.Misc.inStarHalf(avg_purchase_user) == 3 ? 'star-half' : '' %>"><i class="mdi mdi-star"></i></label>
+
+													<input type="radio" id="average_purchase_<%- id_producto %>_2" value="2" <%- window.Misc.inStar(avg_purchase_user) == 2 ? 'checked' : '' %>>
+													<label for="average_purchase_<%- id_producto %>_2" class="label-terms <%- window.Misc.inStarHalf(avg_purchase_user) == 2 ? 'star-half' : '' %>"><i class="mdi mdi-star"></i></label>
+
+													<input type="radio" id="average_purchase_<%- id_producto %>_1" value="1" <%- window.Misc.inStar(avg_purchase_user) == 1 ? 'checked' : '' %> >
+													<label for="average_purchase_general_1" class="label-terms <%- window.Misc.inStarHalf(avg_purchase_user) == 1 ? 'star-half' : '' %>"><i class="mdi mdi-star"></i></label>
+												</div>
+											</li>
 										</ul>
-									</li>
-									<li>
-										 <%- avg_purchase_user %>
 									</li>
 								</ul>
 							</div>
@@ -887,7 +902,7 @@
 
 						<ul class="inline-list-grid">
 							<li>
-								<ul id="buttons-purchase-action" class="no-bullet left text-left inst-color-secondary">
+								<ul class="buttons-purchase-action no-bullet left text-left inst-color-secondary">
 									{{-- Render buttoms Purchase --}}
 								</ul>
 							</li>
@@ -967,7 +982,7 @@
 									<span class="gray-dark-text text-sm"><%- nombre_tipo_envio %></span>
 								</li>
 								<li class="text-left clearfix">
-									<ul id="buttons-purchase-action" class="no-bullet left text-left inst-color-secondary">
+									<ul class="buttons-purchase-action no-bullet left text-left inst-color-secondary">
 										{{-- Render buttoms Purchase --}}
 									</ul>
 								</li>
@@ -1012,7 +1027,7 @@
 
 						<ul class="inline-list-grid">
 							<li>
-								<ul id="buttons-sale-action" class="no-bullet left text-left inst-color-secondary">
+								<ul class="buttons-sale-action no-bullet left text-left inst-color-secondary">
 									{{-- Render buttoms Purchase --}}
 								</ul>
 							</li>
@@ -1100,7 +1115,7 @@
 									<span class="gray-dark-text text-sm"><%- nombre_tipo_envio %></span>
 								</li>
 								<li class="text-left clearfix">
-									<ul id="buttons-sale-action" class="no-bullet left text-left inst-color-secondary">
+									<ul class="buttons-sale-action no-bullet left text-left inst-color-secondary">
 										{{-- Render buttoms Purchase --}}
 									</ul>
 								</li>
@@ -1374,7 +1389,7 @@
 											<input type="hidden" name="codigo_compra" value="<%= codigo_compra %>" />
 										</div>
 										<div class="tablet-5 columns input-field">
-											<select name="tipo_comentario_evaluacion" class="" data-placeholder="Seleccione la opción" placeholder="Seleccione la opción" data-abide-validator="requiredOf" data-requiredof="cometario_evaluacion_compra">
+											<select name="tipo_comentario_evaluacion" class="" data-placeholder="Seleccione la opción" placeholder="Seleccione la opción" required>
 												<option value="" selected disabled>Seleccione la opción</option>
 					 							@foreach( App\Comentario::$evaluation as $key => $value)
 													<option value="{{ $key }}">{{ $value }}</option>
