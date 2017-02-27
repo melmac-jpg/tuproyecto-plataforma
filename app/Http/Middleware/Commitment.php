@@ -45,7 +45,7 @@ class Commitment
     {
         if ($this->auth->check() && !$this->shouldPassThrough($request) && !$request->ajax()) {
         	if($request->segment(1) == 'marketplace'){
-            	return redirect()->route('step.compromiso.index');
+            	// return redirect()->route('step.compromiso.index');
         	}
         }
         return $next($request);
