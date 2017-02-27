@@ -398,6 +398,7 @@ Route::group(['prefix' => 'adjunto'], function()
 	Route::resource('usuario', 'AdjuntoUsuarioController', ['only' => ['index', 'store', 'update', 'destroy']]);
 	Route::resource('asesoria', 'AdjuntoAsesoriaController', ['only' => ['index', 'store', 'destroy']]);
 	Route::resource('encuesta', 'AdjuntoEncuestaController', ['only' => ['index', 'store']]);
+	Route::resource('entregable', 'AdjuntoEntregableAcuerdoController', ['only' => ['index', 'store']]);
 });
 Route::resource('adjunto', 'AdjuntoController', ['only' => ['index']]);
 
