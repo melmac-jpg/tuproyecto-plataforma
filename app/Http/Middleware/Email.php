@@ -7,7 +7,7 @@ use Illuminate\Contracts\Auth\Guard;
 
 use TuProyecto;
 
-use App\Estado, App\RegistroSesion; 
+use App\Estado, App\RegistroSesion;
 
 class Email
 {
@@ -44,7 +44,7 @@ class Email
         $this->auth = $auth;
     }
 
-    
+
     /**
      * Handle an incoming request.
      *

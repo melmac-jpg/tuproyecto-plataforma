@@ -469,6 +469,7 @@ Route::group(['prefix' => 'step', 'middleware' => 'auth'], function()
 {
 	Route::resource('terminos', 'TerminosController', ['only' => ['index', 'store']]);
 	Route::get('confirmar', ['as' => 'step.confirmar', 'uses' => 'UsuarioController@confirm']);
+	Route::resource('compromiso', 'CartaCompromisoController', ['only' => ['index', 'show', 'store']]);
 });
 
 /*

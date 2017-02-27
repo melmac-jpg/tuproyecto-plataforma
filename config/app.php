@@ -152,7 +152,8 @@ return [
 		Lord\Laroute\LarouteServiceProvider::class,
 		Aws\Laravel\AwsServiceProvider::class,
 		Zizaco\Entrust\EntrustServiceProvider::class,
- 		Jenssegers\Mongodb\MongodbServiceProvider::class,
+		Barryvdh\DomPDF\ServiceProvider::class,
+ 		// Jenssegers\Mongodb\MongodbServiceProvider::class,
 	],
 
 	/*
@@ -208,6 +209,7 @@ return [
 		'Socialite' => Laravel\Socialite\Facades\Socialite::class,
 		'Image'     => Intervention\Image\Facades\Image::class,
 		'AWS'       => Aws\Laravel\AwsFacade::class,
-		'Entrust'   => Zizaco\Entrust\EntrustFacade::class
+		'Entrust'   => Zizaco\Entrust\EntrustFacade::class,
+		'PDF'       => Barryvdh\DomPDF\Facade::class
 	],
 ];
