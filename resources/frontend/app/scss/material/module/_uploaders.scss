@@ -342,7 +342,8 @@
 		}
 	}
 
-	.qq-upload-btn-icon {
+	.qq-upload-btn-icon, .qq-download-button {
+		vertical-align: middle;
 
 		&.qq-upload-button {
 			background: $gray-concrete;

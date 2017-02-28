@@ -547,7 +547,7 @@ $material-transition-icon-delay: 0s !default;
 	border: none;
 	margin: 0;
 
-	&:hover {
+	&:hover, &:focus {
 		@include icon-circle(
 			$color : $gray-base,
 			$bgcolor: $gray-concrete

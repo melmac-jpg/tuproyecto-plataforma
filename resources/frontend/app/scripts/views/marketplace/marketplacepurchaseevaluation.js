@@ -182,7 +182,7 @@ app || (app = {});
             		dataDeliverable = _this.model.get('acuerdos_adjuntos')[index];
 
 	            $element.fineUploader({
-	                debug: true,
+	                debug: false,
 	                template: 'qq-attachment-uploader-template',
 	                request: {
 	                    inputName: 'file',
@@ -210,7 +210,8 @@ app || (app = {});
 	                multiple: false,
 	                validation: {
 	                    // allowedExtensions: ['pdf', 'txt', 'doc', 'docx', 'xls', 'xlsx', 'ppt', 'pptx', 'zip', 'rar', 'png', 'jpg'],
-	                    itemLimit: 1,
+	                    itemLimit: 0,
+						stopOnFirstInvalidFile: false,
 	                    sizeLimit: (8 * 1024) * 1024 // 50 kB = 50 * 1024 bytes
 	                },
 	                // Events handlers
@@ -218,21 +219,31 @@ app || (app = {});
 	                    onSubmitted: _this.onReadyFile,
 	                    onComplete: function (id, name, resp) {
 
+	                    	_.extend(dataDeliverable, resp);
+
 	                    	var $itemFile = $element.fineUploader('getItemByFileId', id);
+
 				            $element.fineUploader('setUuid', id, dataDeliverable.codigo_entregable_acuerdo);
+				            $element.find('.qq-attachment-required').val(dataDeliverable.direccion_adjunto);
 
 				            _this.itemWasLoaded($itemFile, resp);
 	                    },
 	                    onStatusChange: function (id, oldStatus, newStatus) {
 
-	                    	if(newStatus == qq.status.UPLOAD_SUCESSFUL) {
+	                    	if(newStatus == qq.status['UPLOAD_SUCCESSFUL']) {
 
-	                    		var button = $element.fineUploader('getButton', id);
+	                    		if( _this.parameters.tab == 'compras') {
+		                    		$element.find('.qq-upload-button-selector').addClass('qq-hide');
+			                    	$element.find('.qq-download-button')
+			                    			.removeClass('qq-hide')
+			                    			.attr('href', dataDeliverable.direccion_adjunto);
+	                    		}
 
-	                    		$(button).addClass('qq-hide')
-		                    				 .siblings('.qq-download-button')
-		                    				 	.removeClass('qq-hide')
-		                    				 	.attr('href', dataDeliverable.direccion_adjunto);
+	                    		$element.find('.qq-attachment-required').val(dataDeliverable.direccion_adjunto);
+		                    	window.setTimeout(function () {
+		                    		var $itemFile = $element.fineUploader('getItemByFileId', id);
+		                    		_this.itemWasLoaded( $itemFile, dataDeliverable );
+		                    	}, 500);
 	                    	}
 	                    }
 	                },
@@ -299,9 +310,9 @@ app || (app = {});
         itemWasLoaded: function ($itemFile, fileObj) {
         	$itemFile.find('.preview-link').attr('href', fileObj.direccion_adjunto);
 
-			// if(!this.model.get('owner')){
-			// 	$itemFile.find(".qq-upload-delete").css('display', 'none');
-			// }
+			if( this.parameters.tab == 'compras' ){
+				$itemFile.find(".qq-upload-delete").css('display', 'none');
+			}
         }
    });
 

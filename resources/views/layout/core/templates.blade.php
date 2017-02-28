@@ -1206,12 +1206,12 @@
 	        			<div class="qq-upload-button-selector qq-upload-btn-icon action-hover-circle">
 				            <i class="mdi mdi-upload"></i>
 				        </div>
-				        <button type="button" role="button" class="qq-download-button action-hover-circle qq-hide">
+				        <a type="button" role="button" class="qq-download-button action-hover-circle qq-hide" title="Descargar adjunto" target="_blank">
 				        	<i class="mdi mdi-download"></i>
-				        </button>
+				        </a>
 		            </li>
 	        	</ul>
-
+	        	<input type="hidden" class="qq-attachment-required" name="qq-attachment-required[]" value="" required>
 	        </div>
 
 	        {{-- <dialog class="qq-alert-dialog-selector">

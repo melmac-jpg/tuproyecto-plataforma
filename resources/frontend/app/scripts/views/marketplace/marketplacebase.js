@@ -65,7 +65,7 @@ app || (app = {});
 			attributes.action = this.parameters.action;
 			attributes['dataFilter'] = this.parameters.dataFilter;
 
-			console.log( 'render base view::', attributes, this.marketPlaceList );
+			// console.log( 'render base view::', attributes, this.marketPlaceList );
 
 			this.$el.html( this.template(attributes) );
 
