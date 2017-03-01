@@ -9,93 +9,127 @@ use App\Http\Controllers\Controller;
 
 use DB, Lang, Log, Auth, App;
 
+use TuProyecto;
+
+use App\CartaCompromisoCompra, App\ClaseEmprendimiento, App\RegistroFaseUsuario, App\CategoriaProducto, App\Fase;
+
 class CartaCompromisoController extends Controller
 {
 	/**
-     * Instantiate a new AdjuntoUsuarioController instance.
-     */
-    public function __construct()
-    {
-        $this->middleware('auth', ['except' => ['show']]);
-    }
+	 * Instantiate a new AdjuntoUsuarioController instance.
+	 */
+	public function __construct()
+	{
+		$this->middleware('auth', ['except' => ['show']]);
+	}
 
-    /**
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
-    public function index()
-    {
-        return view('core.middleware.commitment');
-    }
+	/**
+	 * Display a listing of the resource.
+	 *
+	 * @return \Illuminate\Http\Response
+	 */
+	public function index()
+	{
+		// return view('core.middleware.commitment');
+	}
 
-    /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
-    public function create()
-    {
-        //
-    }
+	/**
+	 * Show the form for creating a new resource.
+	 *
+	 * @return \Illuminate\Http\Response
+	 */
+	public function create(Request $request)
+	{
+		return view('core.middleware.commitment')->with('id_commitment', $request->get('id_comment'));
+	}
 
-    /**
-     * Store a newly created resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
-     */
-    public function store(Request $request)
-    {
-        //
-    }
+	/**
+	 * Store a newly created resource in storage.
+	 *
+	 * @param  \Illuminate\Http\Request  $request
+	 * @return \Illuminate\Http\Response
+	 */
+	public function store(Request $request)
+	{
+		//
+	}
 
-    /**
-     * Display the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function show($id)
-    {
-        $data = [];
-        // Export pdf
-        $pdf = App::make('dompdf.wrapper');
-        $pdf->loadHTML(view('reports.marketplace.innpulsa.cartacompromiso', $data)->render());
-        return $pdf->stream(sprintf('%s.pdf', 'Carta Compromiso'));
-    }
+	/**
+	 * Display the specified resource.
+	 *
+	 * @param  int  $id
+	 * @return \Illuminate\Http\Response
+	 */
+	public function show($id)
+	{
+		// Decrypt src-params
+		list($codigo_carta_compromiso) = TuProyecto::decryptSrcParams($id);
+		if(!$codigo_carta_compromiso || !is_numeric($codigo_carta_compromiso)) {
+			abort(403);
+		}
+		$commitment = CartaCompromisoCompra::find($codigo_carta_compromiso);
+		if(!$commitment instanceof CartaCompromisoCompra) {
+			abort(404);
+		}
 
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function edit($id)
-    {
-        //
-    }
+		$dataCommitment = CartaCompromisoCompra::getDataCommitment();
+		if($dataCommitment instanceof RegistroFaseUsuario){
 
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function update(Request $request, $id)
-    {
-        //
-    }
+			$data = [];
+			$data['data'] = $dataCommitment;
 
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function destroy($id)
-    {
-        //
-    }
+			// Get Register phase two for the categories
+			$oldRegister = RegistroFaseUsuario::where('codigo_usuario',$dataCommitment->codigo_usuario)->where('codigo_fase',Fase::getIdPhase('two_challenge'))->first();
+			$data['categories'] = CategoriaProducto::getCategoriesList($oldRegister->codigo_registro_fase_usuario);
+
+			// Export pdf
+			$pdf = App::make('dompdf.wrapper');
+
+			switch ($dataCommitment->codigo_clase_emprendimiento) {
+				case ClaseEmprendimiento::getTypeClass('project'):
+					$pdf->loadHTML(view('reports.marketplace.innpulsa.cartacompromiso', $data)->render());
+				break;
+
+				case ClaseEmprendimiento::getTypeClass('company'):
+					$pdf->loadHTML(view('reports.marketplace.innpulsa.cartacompromiso', $data)->render());
+				break;
+			}
+
+			return $pdf->stream(sprintf('%s.pdf', 'Carta Compromiso'));
+		}
+	}
+
+	/**
+	 * Show the form for editing the specified resource.
+	 *
+	 * @param  int  $id
+	 * @return \Illuminate\Http\Response
+	 */
+	public function edit($id)
+	{
+		//
+	}
+
+	/**
+	 * Update the specified resource in storage.
+	 *
+	 * @param  \Illuminate\Http\Request  $request
+	 * @param  int  $id
+	 * @return \Illuminate\Http\Response
+	 */
+	public function update(Request $request, $id)
+	{
+		//
+	}
+
+	/**
+	 * Remove the specified resource from storage.
+	 *
+	 * @param  int  $id
+	 * @return \Illuminate\Http\Response
+	 */
+	public function destroy($id)
+	{
+		//
+	}
 }

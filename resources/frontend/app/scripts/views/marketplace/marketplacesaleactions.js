@@ -92,7 +92,15 @@ app || (app = {});
 		*/
 		afterRender: function () {
 
-			var _this = this;
+			// reload plugins
+			this.ready();
+		},
+
+		/**
+		* reload plugins and trigger libraries
+		*/
+		ready: function () {
+
 			// reflow foundation plugins
 			if( _.has($.fn, 'foundation') ){
 				this.$el.foundation('abide');

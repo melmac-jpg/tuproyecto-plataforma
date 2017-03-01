@@ -23,12 +23,24 @@ class Fase extends Model {
 
    	protected $primaryKey = 'codigo_fase';
 
+   	public static function getIdPhase($phase) {
+    	switch ($phase) :
+		    case 'general': return 1;
+		    case 'one_challenge': return 134;
+		    case 'two_challenge': return 137;
+		    case 'three_challenge': return 138;
+		    case 'four_challenge': return 139;
+		    case 'challenge_1.2': return 150;
+			default: return 'Not phase identified';
+		endswitch;
+    }
+
 
    	public static function getRequirementProgram($program)
     {
         $cache = sprintf('_%s_%s', 'requirement_program', $program);
         if (Cache::has($cache)) {
-            return Cache::get($cache);    
+            return Cache::get($cache);
         }
 
         return Cache::rememberForever($cache, function() use ($program)  {
