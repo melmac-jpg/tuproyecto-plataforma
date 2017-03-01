@@ -24,7 +24,7 @@ class Producto extends BaseModel {
 
    	public $timestamps = false;
 
-   	protected $fillable = ['nombre_producto','descripcion_producto','codigo_categoria_prod_insti','precio_producto', 'codigo_iva_producto', 'codigo_clase_producto', 'resumen_producto','cantidad_producto','imagen_producto', 'puntos_producto', 'domicilio_producto','modalidad_prestacion_servicio'];
+   	protected $fillable = ['nombre_producto','descripcion_producto','codigo_categoria_prod_insti','precio_producto', 'codigo_iva_producto', 'codigo_clase_producto', 'resumen_producto','cantidad_producto','imagen_producto', 'domicilio_producto','modalidad_prestacion_servicio'];
 
 	protected $nullable = ['codigo_iva_producto','precio_producto','cantidad_producto'];
 
@@ -86,7 +86,7 @@ class Producto extends BaseModel {
    	{
    		$products = [];
 		$query = Producto::query();
-		$query->select('producto.codigo_categoria_prod_insti','producto.domicilio_producto','producto.codigo_producto', 'nombre_producto', DB::raw("COALESCE(imagen_producto, '".config('tuproyecto.no_image')."') as imagen_producto"), 'descripcion_producto', 'url_producto', 'producto.contador_like','precio_producto','producto.codigo_clase_producto','nombre_categoria_producto','producto.codigo_iva_producto','valor_iva_producto','nombre_ciudad','nombre_pais','rol_usuario_institucion','usuario.profesion_usuario','usuario.nickname_usuario','usuario.imagen_usuario', 'resumen_producto','nombre_clase_producto','puntos_producto','clase_producto.manejo_unidades','producto.codigo_usuario',
+		$query->select('producto.codigo_categoria_prod_insti','producto.domicilio_producto','producto.codigo_producto', 'nombre_producto', DB::raw("COALESCE(imagen_producto, '".config('tuproyecto.no_image')."') as imagen_producto"), 'descripcion_producto', 'url_producto', 'producto.contador_like','precio_producto','producto.codigo_clase_producto','nombre_categoria_producto','producto.codigo_iva_producto','valor_iva_producto','nombre_ciudad','nombre_pais','rol_usuario_institucion','usuario.profesion_usuario','usuario.nickname_usuario','usuario.imagen_usuario', 'resumen_producto','nombre_clase_producto','clase_producto.manejo_unidades','producto.codigo_usuario',
 			(Auth::check() ? DB::raw(sprintf('%s %s', Producto::$raw_product, 'as state_product')) : DB::raw('\'\' as state_product')), DB::raw("(CASE usuario.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN usuario.nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE usuario.nombre_usuario END) as nombre_usuario"), 'entity.nombre_usuario as nombre_entidad','modalidad_prestacion_servicio', 'usuario.promedio_evaluacion_compra_usuario as avg_purchase_user',
 			// Favorite
 			(Auth::check() ?
@@ -214,10 +214,6 @@ class Producto extends BaseModel {
 			$query->whereBetween('precio_producto',[Input::get('price_min'), Input::get('price_max')]);
 		}
 
-		if(Input::has('points_min')){
-			$query->whereBetween('puntos_producto',[Input::get('points_min'), Input::get('points_max')]);
-		}
-
 		if(Input::has('category')){
 			$query->where('categoria_producto_insti.codigo_categoria_prod_insti', Input::get('category'));
 		}
@@ -272,7 +268,7 @@ class Producto extends BaseModel {
 	public static function getProductUrl($product)
 	{
 		$query = Producto::query();
-		$query->select('producto.codigo_categoria_prod_insti','producto.domicilio_producto','producto.codigo_producto', 'nombre_producto', DB::raw("COALESCE(imagen_producto, '".config('tuproyecto.no_image')."') as imagen_producto"), 'descripcion_producto', 'url_producto','nombre_categoria_producto', 'producto.contador_like','precio_producto', 'cantidad_producto', 'producto.codigo_clase_producto','nombre_categoria_producto', 'producto.codigo_iva_producto','valor_iva_producto', DB::raw("(CASE usuario.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN usuario.nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE usuario.nombre_usuario END) as nombre_usuario"),'nombre_ciudad','nombre_pais','rol_usuario_institucion','usuario.profesion_usuario','usuario.nickname_usuario','usuario.imagen_usuario','resumen_producto','nombre_clase_producto','puntos_producto','clase_producto.manejo_unidades','producto.codigo_usuario','producto.codigo_estado','entity.nickname_usuario as nickname_entidad', 'entity.nombre_usuario as nombre_entidad', 'producto_entidad.codigo_usuario as entidad_usuario', 'usuario.promedio_evaluacion_compra_usuario as avg_purchase_user',
+		$query->select('producto.codigo_categoria_prod_insti','producto.domicilio_producto','producto.codigo_producto', 'nombre_producto', DB::raw("COALESCE(imagen_producto, '".config('tuproyecto.no_image')."') as imagen_producto"), 'descripcion_producto', 'url_producto','nombre_categoria_producto', 'producto.contador_like','precio_producto', 'cantidad_producto', 'producto.codigo_clase_producto','nombre_categoria_producto', 'producto.codigo_iva_producto','valor_iva_producto', DB::raw("(CASE usuario.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN usuario.nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE usuario.nombre_usuario END) as nombre_usuario"),'nombre_ciudad','nombre_pais','rol_usuario_institucion','usuario.profesion_usuario','usuario.nickname_usuario','usuario.imagen_usuario','resumen_producto','nombre_clase_producto','clase_producto.manejo_unidades','producto.codigo_usuario','producto.codigo_estado','entity.nickname_usuario as nickname_entidad', 'entity.nombre_usuario as nombre_entidad', 'producto_entidad.codigo_usuario as entidad_usuario', 'usuario.promedio_evaluacion_compra_usuario as avg_purchase_user',
 			(Auth::check() ? DB::raw(sprintf('%s %s', Producto::$raw_product, 'as state_product')) : DB::raw('\'\' as state_product')),
 			// Favorite
 			(Auth::check() ?
@@ -339,7 +335,6 @@ class Producto extends BaseModel {
 		$object->contador_like =  $product->contador_like;
 		$object->url_producto = $product->url_producto;
 		$object->precio_producto = doubleval($product->precio_producto);
-		$object->puntos_producto = $product->puntos_producto;
 		$object->cantidad_producto = $product->cantidad_producto?:0;
 		$object->manejo_unidades = $product->manejo_unidades;
 		$object->codigo_favorito = $product->codigo_favorito;

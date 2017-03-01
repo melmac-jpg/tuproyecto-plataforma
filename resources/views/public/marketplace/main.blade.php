@@ -99,31 +99,6 @@
 								</div>
 							</div>
 						</li>
-						<li>
-							<div class="row">
-								<div class="small-12 columns range-field">
-									<label>Rango: <span class="dark-text">Puntos</span></label>
-									<div class="range-points" data-inputrange="puntos_minimo,puntos_maximo"></div>
-								</div>
-							</div>
-							<div class="row">
-								<div class="small-12 columns input-field">
-									<input type="text" name="points_min" id="puntos_minimo" class="integer-mask">
-									<label for="puntos_minimo">Puntos mínimos</label>
-								</div>
-							</div>
-							<div class="row">
-								<div class="small-12 columns input-field">
-									<input type="text" name="points_max" id="puntos_maximo" class="integer-mask">
-									<label for="puntos_maximo">Puntos máximos</label>
-								</div>
-							</div>
-							<div class="row">
-								<div class="small-12 columns">
-									<button class="button xtiny sky-blue radius btn-clean-margin right" type="submit"><i class="mdi mdi-chevron-right mdi-24"></i></button>
-								</div>
-							</div>
-						</li>
 						<li><span class="title-side-nav text-sm">Filtrar por tipo de producto</span></li>
 						<li>
 							<input type="radio" name="class_product" id="class_product_all" value="" class="check-filter with-gap" <%- category == '' ? 'checked' : '' %> >
@@ -1232,8 +1207,6 @@
 																			</li>
 																			<li>
 																				<span class="text-xlg dark-text heavy-text"><%- precio_producto > 0 ? window.copCurrencyF.to(parseFloat(precio_producto)) : ''%></span>
-																				<% if(precio_producto && puntos_producto) { %><span class="text-xlg dark-text">&bull;</span><% } %>
-																				<span class="text-xlg dark-text heavy-text"><%= puntos_producto > 0 ? puntos_producto+' <em class="gray-light-text text-dmd normal-text">puntos</em>' : ''%></span>
 																			</li>
 																		</ul>
 																	</div>
