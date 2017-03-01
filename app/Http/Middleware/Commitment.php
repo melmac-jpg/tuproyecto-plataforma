@@ -5,6 +5,10 @@ namespace App\Http\Middleware;
 use Closure;
 use Illuminate\Contracts\Auth\Guard;
 
+use Auth, TuProyecto;
+
+use App\CartaCompromisoCompra, App\RegistroFaseUsuario;
+
 class Commitment
 {
 	/**
@@ -45,7 +49,11 @@ class Commitment
     {
         if ($this->auth->check() && !$this->shouldPassThrough($request) && !$request->ajax()) {
         	if($request->segment(1) == 'marketplace'){
-            	// return redirect()->route('step.compromiso.index');
+
+        		$dataCommitment = CartaCompromisoCompra::getDataCommitment();
+	        	if($dataCommitment instanceof RegistroFaseUsuario){
+            		return redirect()->route('step.compromiso.create',['id_comment' => TuProyecto::encryptSrcParams([$dataCommitment->id_commitment])]);
+	        	}
         	}
         }
         return $next($request);

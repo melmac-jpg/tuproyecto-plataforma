@@ -29,7 +29,7 @@
 											<p class="text-center text-md lighter-text">Aceptación carta de compromiso Reto 3</p>
 										</div>
 										<div class="wrap-description-terms text-center">
-											<p class="text-center text-md lighter-text">Tatiana Pérez,<a href="{{ URL::route('step.compromiso.show',['compromiso' =>1])}}" target='_blank'> descarga y lee la carta de compromiso</a>. Si estás de acuerdo con lo pactado acepta las condicionespara tener acceso a los servicios</p>
+											<p class="text-center text-md lighter-text">Tatiana Pérez,<a href="{{ URL::route('step.compromiso.show',['compromiso' => $id_commitment])}}" target='_blank'> descarga y lee la carta de compromiso</a>. Si estás de acuerdo con lo pactado acepta las condicionespara tener acceso a los servicios</p>
 										</div>
 									</div>
 								</div>
