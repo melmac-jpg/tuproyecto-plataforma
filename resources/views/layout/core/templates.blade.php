@@ -257,36 +257,6 @@
 	</div>
 </script>
 
-{{-- Participants Discussion template --}}
-<script type="text/template" id="participants-discussion-tpl">
-	@if (Auth::check())
-		<div class="item-wrap-list radius">
-			<ul class="inline-list-grid align-center">
-				<li class="has-image">
-					<a href="<%= window.Misc.urlFull( url_profile ) %>" class="item-thumb" title="<%- nombre_usuario %>">
-						<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>" class="rounded-img size50">
-					</a>
-				</li>
-				<li>
-					<ul class="no-bullet">
-						<li>
-							<h6 class="carduser-namename-user bold-header gray-dark-text clean-header is-hovered"><a href="<%= window.Misc.urlFull( url_profile ) %>" title="<%- nombre_usuario %>" class="is-hovered"><%- nombre_usuario %></a></h6>
-						</li>
-						<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
-							<li><span class="light-text text-sm linear-span"><%- nombre_ciudad %>, <%- nombre_pais %></span></li>
-						<% } %>
-					</ul>
-				</li>
-				<li>
-					<ul id="buttons-connect-friendship" class="stages-friendship-user right">
-						{{-- Render buttoms follows --}}
-					</ul>
-				</li>
-			</ul>
-		</div>
-	@endif
-</script>
-
 <script type="text/template" id="vote-form-tpl">
 	{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-vote-user')) !!}
 		<div class="row">
@@ -321,6 +291,117 @@
 			</div>
 		</div>
 	{!! Form::close() !!}
+</script>
+
+{{-- Template for image loader --}}
+<script type="text/template" id="qq-img-uploader-template">
+    <div class="qq-uploader-selector qq-uploader-picture" qq-drop-area-text="Arrastra una imagen aquí">
+    	<div class="qq-upload-drop-area-selector" qq-hide-dropzone>
+            <span class="qq-upload-drop-area-text-selector"></span>
+        </div>
+        <small class="description-field-form">
+        	<span>Arrastra el cuadrado para cambiar la posición y el tamaño.</span>
+            <div class="qq-upload-button-selector qq-upload-btn-picture">
+	            <div>Cambiar imagen.</div>
+	        </div>
+        </small>
+        <ul class="qq-upload-list-selector" aria-live="polite" aria-relevant="additions removals">
+        	<li></li>
+        </ul>
+
+        <dialog class="qq-alert-dialog-selector">
+            <div class="qq-dialog-message-selector"></div>
+            <div class="qq-dialog-buttons">
+                <button class="qq-cancel-button-selector">Cerrar</button>
+            </div>
+        </dialog>
+
+        <dialog class="qq-confirm-dialog-selector">
+            <div class="qq-dialog-message-selector"></div>
+            <div class="qq-dialog-buttons">
+                <button class="qq-cancel-button-selector">No</button>
+                <button class="qq-ok-button-selector">Si</button>
+            </div>
+        </dialog>
+
+        <dialog class="qq-prompt-dialog-selector">
+            <div class="qq-dialog-message-selector"></div>
+            <input type="text">
+            <div class="qq-dialog-buttons">
+                <button class="qq-cancel-button-selector">Cancelar</button>
+                <button class="qq-ok-button-selector">Continuar</button>
+            </div>
+        </dialog>
+    </div>
+</script>
+{{-- Template for attachment loader --}}
+<script type="text/template" id="qq-attachment-uploader-template">
+	<div class="qq-uploader-selector qq-uploader-one-attachment">
+
+        <div class="content-attachment scroll-general-v">
+        	<ul class="no-bullet inline-list-grid align-center">
+        		<li class="text-right">
+        			<ul class="qq-upload-list-selector qq-upload-list-attachments" aria-live="polite" aria-relevant="additions removals">
+			            <li>
+			                <div class="qq-progress-bar-container-selector">
+			                    <div role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" class="qq-progress-bar-selector qq-progress-bar"></div>
+			                </div>
+			                <span class="qq-upload-spinner-selector qq-upload-spinner"></span>
+			                <a class="preview-link dark-text" target="_blank">
+			                	<span class="qq-upload-file-selector qq-upload-file text-md"></span>
+			                </a>
+			                <span class="qq-edit-filename-icon-selector qq-edit-filename-icon" aria-label="Edit filename"></span>
+			                <input class="qq-edit-filename-selector qq-edit-filename" tabindex="0" type="text">
+			                <span class="qq-upload-size-selector qq-upload-size"></span>
+			                <button type="button" class="qq-btn qq-upload-cancel-selector tip-top radius" title="Cancelar" data-tooltip aria-haspopup="true" data-options="disable_for_touch:true">
+			                	<i class="mdi mdi-close sky-blue mdi-24"></i>
+			                </button>
+			                <button type="button" class="qq-btn qq-upload-retry-selector tip-top radius" title="Procesar de nuevo" data-tooltip aria-haspopup="true" data-options="disable_for_touch:true">
+			                	<i class="mdi mdi-reload sky-blue mdi-24"></i>
+			                </button>
+			                <button type="button" class="qq-btn qq-upload-delete-selector tip-top radius" title="Eliminar" data-tooltip aria-haspopup="true" data-options="disable_for_touch:true">
+			                	<i class="mdi mdi-delete sky-blue mdi-24"></i>
+			                </button>
+			                <span role="status" class="qq-upload-status-text-selector qq-upload-status-text"></span>
+			            </li>
+			        </ul>
+        		</li>
+        		<li class="text-right has-image no-wrap">
+        			<div class="qq-upload-button-selector qq-upload-btn-icon action-hover-circle">
+			            <i class="mdi mdi-upload"></i>
+			        </div>
+			        <a type="button" role="button" class="qq-download-button action-hover-circle qq-hide" title="Descargar adjunto" target="_blank">
+			        	<i class="mdi mdi-download"></i>
+			        </a>
+	            </li>
+        	</ul>
+        	<input type="hidden" class="qq-attachment-required" name="qq-attachment-required[]" value="" required>
+        </div>
+
+        {{-- <dialog class="qq-alert-dialog-selector">
+            <div class="qq-dialog-message-selector"></div>
+            <div class="qq-dialog-buttons">
+                <button type="button" class="qq-cancel-button-selector">Close</button>
+            </div>
+        </dialog>
+
+        <dialog class="qq-confirm-dialog-selector">
+            <div class="qq-dialog-message-selector"></div>
+            <div class="qq-dialog-buttons">
+                <button type="button" class="qq-cancel-button-selector">No</button>
+                <button type="button" class="qq-ok-button-selector">Yes</button>
+            </div>
+        </dialog>
+
+        <dialog class="qq-prompt-dialog-selector">
+            <div class="qq-dialog-message-selector"></div>
+            <input type="text">
+            <div class="qq-dialog-buttons">
+                <button type="button" class="qq-cancel-button-selector">Cancel</button>
+                <button type="button" class="qq-ok-button-selector">Ok</button>
+            </div>
+        </dialog> --}}
+    </div>
 </script>
 
 @if (Auth::check())
@@ -1009,7 +1090,7 @@
 			<% if(state_purchase == 'pending'){ %>
 				<li>
 					<a class="button xsmall sky-blue radius btn-shadow btn-lowerc" data-dropdown="drop-opts-purchase-<%- id %>-<%- index %>" aria-controls="drop-opts-purchase-<%- id %>-<%- index %>" data-options="is_hover:true;">Completar compra</a>
-					<ul id="drop-opts-purchase-<%- id %>-<%- index %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
+					<ul id="drop-opts-purchase-<%- id %>-<%- index %>" data-dropdown-content class="opts-action-dropdown radius" aria-hidden="true">
 						<li><a href="<%- window.Misc.urlFull(Route.route('marketplace.compras.shipping.edit', {'shipping': codigo_compra})) %>">Completar compra</a></li>
 						<li><a href="#" class="cancel-purchase">Cancelar compra</a></li>
 					</ul>
@@ -1017,14 +1098,13 @@
 			<% }else if(state_purchase == 'confirm'){ %>
 				<li>
 					<a class="button xsmall sky-blue radius btn-shadow btn-lowerc" data-dropdown="drop-opts-purchase-<%- id %>-<%- index %>" aria-controls="drop-opts-purchase-<%- id %>-<%- index %>" data-options="is_hover:true;">Confirmar compra</a>
-					<ul id="drop-opts-purchase-<%- id %>-<%- index %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
+					<ul id="drop-opts-purchase-<%- id %>-<%- index %>" data-dropdown-content class="opts-action-dropdown radius" aria-hidden="true">
 						<li><a href="#" class="confirm-purchase">Compra realizada</a></li>
 						<li><a href="#" class="cancel-purchase">Cancelar compra</a></li>
-						<% if(acuerdo_compra) {%>
-							<li><a href="<%- Route.route('marketplace.compras.acuerdo.show', {acuerdo: codigo_acuerdo_compra}) %>" class="accept-agreement-sale">Ver acuerdo</a></li>
-						<% } %>
 					</ul>
 				</li>
+			<% }else if(state_purchase == 'offered'){ %>
+				<li><a class="button xsmall sky-blue radius btn-shadow btn-lowerc">Ofertado</a></li>
 			<% }else if(!evaluation_purchase) { %>
 				<li><a href="#" class="button xsmall sky-blue radius btn-shadow btn-lowerc evaluation-purchase">Calificar</a></li>
 			<% } %>
@@ -1039,10 +1119,17 @@
 					<a class="button small sky-blue radius btn-shadow btn-lowerc" data-dropdown="drop-opts-sale-<%- id %>-<%- index %>" aria-controls="drop-opts-sale-<%- id %>-<%- index %>" data-options="is_hover:true;">
 						 Confirmar Venta
 					</a>
-					<ul id="drop-opts-sale-<%- id %>-<%- index %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
+					<ul id="drop-opts-sale-<%- id %>-<%- index %>" data-dropdown-content class="opts-action-dropdown radius" aria-hidden="true">
 						<li><a href="#" class="confirm-sale">Ya entregué el producto</a></li>
 						<li><a href="#" class="cancel-sale">Cancelar Venta</a></li>
-						<li><a href="<%- acuerdo_compra ? (state_agreement === window._tp.getState['active'] ? Route.route('marketplace.ventas.acuerdo.edit', {acuerdo: codigo_acuerdo_compra }) : Route.route('marketplace.compras.acuerdo.show', {acuerdo: codigo_acuerdo_compra})) : Route.route('marketplace.ventas.acuerdo.create', {venta: codigo_compra }) %>" class="agreement-sale">Acuerdo de negociación</a></li>
+					</ul>
+				</li>
+			<% }else if(state_purchase == 'offered'){ %>
+				<li>
+					<a class="button xsmall sky-blue radius btn-shadow btn-lowerc" data-dropdown="drop-opts-offer-purchase-<%- id %>-<%- index %>" aria-controls="drop-opts-offer-purchase-<%- id %>-<%- index %>" data-options="is_hover:true;">Ofertado</a>
+					<ul id="drop-opts-offer-purchase-<%- id %>-<%- index %>" data-dropdown-content class="opts-action-dropdown radius" aria-hidden="true">
+						<li><a href="#" class="confirm-offer">Confirmar oferta</a></li>
+						<li><a href="#" class="cancel-offer">Cancelar oferta</a></li>
 					</ul>
 				</li>
 			<% }else if(!evaluation_purchase) { %>
@@ -1127,117 +1214,6 @@
 	{{-- Confirm remove user contact --}}
 	<script type="text/template" id="user-confirm-contact-tpl">
 		<p>{{ Lang::get('user.contact.remove.confirm') }}</p>
-	</script>
-
-	{{-- Template for image loader --}}
-	<script type="text/template" id="qq-img-uploader-template">
-	    <div class="qq-uploader-selector qq-uploader-picture" qq-drop-area-text="Arrastra una imagen aquí">
-	    	<div class="qq-upload-drop-area-selector" qq-hide-dropzone>
-                <span class="qq-upload-drop-area-text-selector"></span>
-            </div>
-            <small class="description-field-form">
-            	<span>Arrastra el cuadrado para cambiar la posición y el tamaño.</span>
-	            <div class="qq-upload-button-selector qq-upload-btn-picture">
-		            <div>Cambiar imagen.</div>
-		        </div>
-            </small>
-            <ul class="qq-upload-list-selector" aria-live="polite" aria-relevant="additions removals">
-            	<li></li>
-            </ul>
-
-	        <dialog class="qq-alert-dialog-selector">
-	            <div class="qq-dialog-message-selector"></div>
-	            <div class="qq-dialog-buttons">
-	                <button class="qq-cancel-button-selector">Cerrar</button>
-	            </div>
-	        </dialog>
-
-	        <dialog class="qq-confirm-dialog-selector">
-	            <div class="qq-dialog-message-selector"></div>
-	            <div class="qq-dialog-buttons">
-	                <button class="qq-cancel-button-selector">No</button>
-	                <button class="qq-ok-button-selector">Si</button>
-	            </div>
-	        </dialog>
-
-	        <dialog class="qq-prompt-dialog-selector">
-	            <div class="qq-dialog-message-selector"></div>
-	            <input type="text">
-	            <div class="qq-dialog-buttons">
-	                <button class="qq-cancel-button-selector">Cancelar</button>
-	                <button class="qq-ok-button-selector">Continuar</button>
-	            </div>
-	        </dialog>
-	    </div>
-	</script>
-	{{-- Template for attachment loader --}}
-	<script type="text/template" id="qq-attachment-uploader-template">
-		<div class="qq-uploader-selector qq-uploader-one-attachment">
-
-	        <div class="content-attachment scroll-general-v">
-	        	<ul class="no-bullet inline-list-grid align-center">
-	        		<li class="text-right">
-	        			<ul class="qq-upload-list-selector qq-upload-list-attachments" aria-live="polite" aria-relevant="additions removals">
-				            <li>
-				                <div class="qq-progress-bar-container-selector">
-				                    <div role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" class="qq-progress-bar-selector qq-progress-bar"></div>
-				                </div>
-				                <span class="qq-upload-spinner-selector qq-upload-spinner"></span>
-				                <a class="preview-link dark-text" target="_blank">
-				                	<span class="qq-upload-file-selector qq-upload-file text-md"></span>
-				                </a>
-				                <span class="qq-edit-filename-icon-selector qq-edit-filename-icon" aria-label="Edit filename"></span>
-				                <input class="qq-edit-filename-selector qq-edit-filename" tabindex="0" type="text">
-				                <span class="qq-upload-size-selector qq-upload-size"></span>
-				                <button type="button" class="qq-btn qq-upload-cancel-selector tip-top radius" title="Cancelar" data-tooltip aria-haspopup="true" data-options="disable_for_touch:true">
-				                	<i class="mdi mdi-close sky-blue mdi-24"></i>
-				                </button>
-				                <button type="button" class="qq-btn qq-upload-retry-selector tip-top radius" title="Procesar de nuevo" data-tooltip aria-haspopup="true" data-options="disable_for_touch:true">
-				                	<i class="mdi mdi-reload sky-blue mdi-24"></i>
-				                </button>
-				                <button type="button" class="qq-btn qq-upload-delete-selector tip-top radius" title="Eliminar" data-tooltip aria-haspopup="true" data-options="disable_for_touch:true">
-				                	<i class="mdi mdi-delete sky-blue mdi-24"></i>
-				                </button>
-				                <span role="status" class="qq-upload-status-text-selector qq-upload-status-text"></span>
-				            </li>
-				        </ul>
-	        		</li>
-	        		<li class="text-right has-image no-wrap">
-	        			<div class="qq-upload-button-selector qq-upload-btn-icon action-hover-circle">
-				            <i class="mdi mdi-upload"></i>
-				        </div>
-				        <a type="button" role="button" class="qq-download-button action-hover-circle qq-hide" title="Descargar adjunto" target="_blank">
-				        	<i class="mdi mdi-download"></i>
-				        </a>
-		            </li>
-	        	</ul>
-	        	<input type="hidden" class="qq-attachment-required" name="qq-attachment-required[]" value="" required>
-	        </div>
-
-	        {{-- <dialog class="qq-alert-dialog-selector">
-	            <div class="qq-dialog-message-selector"></div>
-	            <div class="qq-dialog-buttons">
-	                <button type="button" class="qq-cancel-button-selector">Close</button>
-	            </div>
-	        </dialog>
-
-	        <dialog class="qq-confirm-dialog-selector">
-	            <div class="qq-dialog-message-selector"></div>
-	            <div class="qq-dialog-buttons">
-	                <button type="button" class="qq-cancel-button-selector">No</button>
-	                <button type="button" class="qq-ok-button-selector">Yes</button>
-	            </div>
-	        </dialog>
-
-	        <dialog class="qq-prompt-dialog-selector">
-	            <div class="qq-dialog-message-selector"></div>
-	            <input type="text">
-	            <div class="qq-dialog-buttons">
-	                <button type="button" class="qq-cancel-button-selector">Cancel</button>
-	                <button type="button" class="qq-ok-button-selector">Ok</button>
-	            </div>
-	        </dialog> --}}
-	    </div>
 	</script>
 
 	{{-- Templates for notification --}}
@@ -1413,6 +1389,34 @@
 				<textarea required="required" name="biografia_usuario" id="biografia_usuario" cols="50" rows="4" pattern="max_char_textarea" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"><%- biografia_usuario %></textarea>
 				<label for="biografia_usuario">Describe tu grupo</label>
 			</div>
+		</div>
+	</script>
+
+	{{-- Participants Discussion template --}}
+	<script type="text/template" id="participants-discussion-tpl">
+		<div class="item-wrap-list radius">
+			<ul class="inline-list-grid align-center">
+				<li class="has-image">
+					<a href="<%= window.Misc.urlFull( url_profile ) %>" class="item-thumb" title="<%- nombre_usuario %>">
+						<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>" class="rounded-img size50">
+					</a>
+				</li>
+				<li>
+					<ul class="no-bullet">
+						<li>
+							<h6 class="carduser-namename-user bold-header gray-dark-text clean-header is-hovered"><a href="<%= window.Misc.urlFull( url_profile ) %>" title="<%- nombre_usuario %>" class="is-hovered"><%- nombre_usuario %></a></h6>
+						</li>
+						<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
+							<li><span class="light-text text-sm linear-span"><%- nombre_ciudad %>, <%- nombre_pais %></span></li>
+						<% } %>
+					</ul>
+				</li>
+				<li>
+					<ul id="buttons-connect-friendship" class="stages-friendship-user right">
+						{{-- Render buttoms follows --}}
+					</ul>
+				</li>
+			</ul>
 		</div>
 	</script>
 @endif

@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 use Auth, DB;
 
 class DetalleVoucher extends Model{
-    
+
     /**
 	 * The database table used by the model.
 	 *
@@ -15,12 +15,14 @@ class DetalleVoucher extends Model{
     protected $table = 'core.detalle_voucher';
 
    	protected $primaryKey = 'codigo_detalle_voucher';
-	
+
 	public $timestamps = false;
 
-	public static function getBalanceVoucher(){
+	public static function getBalanceVoucher() {
 
-		return DetalleVoucher::where('codigo_usuario', '=', Auth::user()->codigo_usuario)->where('codigo_estado', '=',Estado::getState('active'))->sum('saldo_detalle_voucher');
+		return DetalleVoucher::where('codigo_usuario', '=', Auth::user()->codigo_usuario)
+			->where('codigo_estado', '=',Estado::getState('active'))
+			->sum('saldo_detalle_voucher');
 	}
 
 }

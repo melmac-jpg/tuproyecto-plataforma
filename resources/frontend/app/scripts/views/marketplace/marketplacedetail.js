@@ -222,18 +222,16 @@ app || (app = {});
 			this.galleryImages.trigger('getdata');
 
 			// likes
-			if( window.Misc.checkSession(false) ) {
-				//to render like link for post
-				this.likeLinkView = new window.app.LikeView({
-					el: this.$likeLink,
-					collection: this.likeList,
-					attributes: {
-						'data-srcparams': this.model.get('srcparams')
-					}
-				});
+			//to render like link for post
+			this.likeLinkView = new window.app.LikeView({
+				el: this.$likeLink,
+				collection: this.likeList,
+				attributes: {
+					'data-srcparams': this.model.get('srcparams')
+				}
+			});
 
-				this.likeLinkView.$countLikes = this.$countLikes;
-			}
+			this.likeLinkView.$countLikes = this.$countLikes;
 
 			// instance favorite
 			this.favoriteView = new app.FavoriteView({
