@@ -898,21 +898,21 @@
 												<i class="mdi mdi-clock mdi-24 sky-blue vcenter"></i>
 											</li>
 											<li>
-												<span class="gray-dark-text text-xsm linear-span vcenter-text">Esperando aprobación de la insitución</span>
+												<span class="gray-dark-text text-sm linear-span vcenter-text">Esperando aprobación de la insitución</span>
 											</li>
 										<% } else if(state_agreement === window._tp.getState['confirmed']) { %>
 											<li class="has-image">
 												<i class="mdi mdi-check-all mdi-24 success vcenter"></i>
 											</li>
 											<li>
-												<span class="gray-dark-text text-xsm linear-span vcenter-text">Aprobado (<a href="<%- Route.route('marketplace.compras.acuerdo.show', {acuerdo: codigo_acuerdo_compra}) %>" class="sky-blue-text">ver acuerdo</a>)</span>
+												<span class="gray-dark-text text-sm linear-span vcenter-text">Aprobado (<a href="<%- Route.route('marketplace.compras.acuerdo.show', {acuerdo: codigo_acuerdo_compra}) %>" class="sky-blue-text">ver acuerdo</a>)</span>
 											</li>
 										<% } else { %>
 											<li class="has-image">
 												<i class="mdi mdi-check mdi-24 success vcenter"></i>
 											</li>
 											<li>
-												<span class="gray-dark-text text-xsm linear-span vcenter-text">Creado (<a href="<%- Route.route('marketplace.compras.acuerdo.show', {acuerdo: codigo_acuerdo_compra}) %>" class="sky-blue-text">ver acuerdo</a>)</span>
+												<span class="gray-dark-text text-sm linear-span vcenter-text">Creado (<a href="<%- Route.route('marketplace.compras.acuerdo.show', {acuerdo: codigo_acuerdo_compra}) %>" class="sky-blue-text">ver acuerdo</a>)</span>
 											</li>
 										<% } %>
 
@@ -921,7 +921,7 @@
 											<i class="mdi mdi-clock mdi-24 gray-light vcenter"></i>
 										</li>
 										<li>
-											<span class="gray-dark-text text-xsm linear-span vcenter-text">Esperando acuerdo del vendedor</span>
+											<span class="gray-dark-text text-sm linear-span vcenter-text">Esperando acuerdo del vendedor</span>
 										</li>
 									<% } %>
 								</ul>
@@ -1032,21 +1032,21 @@
 												<i class="mdi mdi-clock mdi-24 sky-blue vcenter"></i>
 											</li>
 											<li>
-												<span class="gray-dark-text text-xsm linear-span vcenter-text">Esperando aprobación de la insitución</span>
+												<span class="gray-dark-text text-sm linear-span vcenter-text">Esperando aprobación de la insitución</span>
 											</li>
 										<% } else if(state_agreement === window._tp.getState['confirmed']) { %>
 											<li class="has-image">
 												<i class="mdi mdi-check-all mdi-24 success vcenter"></i>
 											</li>
 											<li>
-												<span class="gray-dark-text text-xsm linear-span vcenter-text">Aprobado (<a href="<%- Route.route('marketplace.compras.acuerdo.show', {acuerdo: codigo_acuerdo_compra}) %>">ver acuerdo</a>)</span>
+												<span class="gray-dark-text text-sm linear-span vcenter-text">Aprobado (<a href="<%- Route.route('marketplace.compras.acuerdo.show', {acuerdo: codigo_acuerdo_compra}) %>">ver acuerdo</a>)</span>
 											</li>
 										<% } else { %>
 											<li class="has-image">
 												<i class="mdi mdi-clock mdi-24 gray-light vcenter"></i>
 											</li>
 											<li>
-												<span class="gray-dark-text text-xsm linear-span vcenter-text">Esperando confirmación (<a href="<%- Route.route('marketplace.ventas.acuerdo.edit', {acuerdo: codigo_acuerdo_compra }) %>" class="sky-blue-text">editar acuerdo</a>)</span>
+												<span class="gray-dark-text text-sm linear-span vcenter-text">Esperando confirmación (<a href="<%- Route.route('marketplace.ventas.acuerdo.edit', {acuerdo: codigo_acuerdo_compra }) %>" class="sky-blue-text">editar acuerdo</a>)</span>
 											</li>
 										<% } %>
 									<% } else { %>
@@ -1054,7 +1054,7 @@
 											<i class="mdi mdi-human-greeting mdi-24 gray-light vcenter"></i>
 										</li>
 										<li>
-											<span class="gray-dark-text text-xsm linear-span vcenter-text">Acuerdo solicitado (<a href="<%- Route.route('marketplace.ventas.acuerdo.create', {venta: codigo_compra }) %>" class="sky-blue-text">crear acuerdo</a>)</span>
+											<span class="gray-dark-text text-sm linear-span vcenter-text">Acuerdo solicitado (<a href="<%- Route.route('marketplace.ventas.acuerdo.create', {venta: codigo_compra }) %>" class="sky-blue-text">crear acuerdo</a>)</span>
 										</li>
 									<% } %>
 								</ul>

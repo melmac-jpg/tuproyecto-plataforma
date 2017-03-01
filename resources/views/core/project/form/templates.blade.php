@@ -583,7 +583,7 @@
 
 <script type="text/template" id="info-description-project-tpl">
 	<div class="content-description-project field-for-edit edit-field clearfix" data-edit-template="description">
-		<div class="prepared-to-edit text-md"><%= window.Misc.stripTags(descripcion_entidad) ? descripcion_entidad : '' %><%= !window.Misc.stripTags(descripcion_entidad) && owner ? '<span class="edit-no-result text-dmd">Agrega una descripción...</span>' : '' %></div>
+		<div class="prepared-to-edit text-md"><%= window.Misc.stripTags(descripcion_entidad) ? descripcion_entidad : '' %><%= !window.Misc.stripTags(descripcion_entidad) && owner ? '<div class="center"><span class="edit-no-result text-dmd">Agrega una descripción...</span></div>' : '' %></div>
 	</div>
 	<div class="field-editing">
 		{{-- Render template edit form--}}

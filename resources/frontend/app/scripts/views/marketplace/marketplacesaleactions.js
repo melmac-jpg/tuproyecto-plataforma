@@ -204,7 +204,7 @@ app || (app = {});
 				'codigo_compra': this.model.get('codigo_compra'),
 				'_token': $('meta[name="csrf-token"]').attr('content'),
 				'confirmed': true,
-				titleConfirm: '¿Confirmar oferta?'
+				titleConfirm: 'Confirmar oferta'
 			};
 
 			// Confirm offer
@@ -221,7 +221,7 @@ app || (app = {});
 				'codigo_compra': this.model.get('codigo_compra'),
 				'_token': $('meta[name="csrf-token"]').attr('content'),
 				'confirmed': false,
-				titleConfirm: '¿Cancelar oferta?'
+				titleConfirm: 'Cancelar oferta'
 			};
 
 			// Cancel offer

@@ -265,4 +265,5 @@
 	@extend %remind-form !optional;
 	@extend %reset-form !optional;
 	@extend %deactivation-account-form !optional;
+	@extend %general-middleware !optional;
 }

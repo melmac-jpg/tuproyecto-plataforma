@@ -251,7 +251,10 @@ app || (app = {});
 		* Load spinner on the request
 		*/
 		loadSpinner: function () {
-			 window.Misc.setSpinner( this.$el );
+
+			if( this.model.changed['url_producto'] !== undefined ) {
+				window.Misc.setSpinner( this.$el );
+			}
 		},
 
 		/**
