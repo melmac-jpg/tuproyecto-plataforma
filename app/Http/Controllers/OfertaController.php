@@ -154,7 +154,40 @@ class OfertaController extends Controller
 	 */
 	public function confirmar(Request $request)
 	{
-		// return response()->json(['success' => false, 'errors' => trasn('app.exception')]);
-		return response()->json(['success' => true, 'message' => 'Oferta confirmada']);
+		if ($request->ajax()) {
+
+			// Recuperar compra
+            $purchase = null;
+            if($request->has('codigo_compra')) {
+	            list($codigo_compra) = TuProyecto::decryptSrcParams($request->codigo_compra);
+	            if(!$codigo_compra || !is_numeric($codigo_compra)) {
+	                abort(403);
+	            }
+	      	}
+
+	      	$purchase = Compra::getPurchase($codigo_compra);
+            if(!$purchase instanceof Compra) {
+                abort(404);
+            }
+
+            // Only seller
+            if(in_array(Auth::user()->codigo_usuario, [$purchase->seg_codigo_usuario]))
+            {
+	            if($request->has('confirmed') && $request->confirmed) {
+	            	$purchase->codigo_estado = Estado::getState('confirm');
+	            	$purchase->save();
+
+					return response()->json(['success' => true, 'state_purchase' => 'confirm', 'message' => transtp('marketplace.offer.confirmed')]);
+
+	            }else if($request->has('confirmed') && !$request->confirmed) {
+	            	$purchase->codigo_estado = Estado::getState('rejected');
+	            	$purchase->save();
+
+					return response()->json(['success' => true, 'state_purchase' => 'rejected', 'message' => transtp('marketplace.offer.rejected')]);
+	            }
+            }
+			return response()->json(['success' => false, 'errors' => trans('app.exception')]);
+		}
+		abort(404);
 	}
 }
