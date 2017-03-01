@@ -62,6 +62,7 @@ class Compra extends Model
 			WHEN (COALESCE(compra.codigo_estado, 0) = 13) THEN \'removed\'
 			WHEN (COALESCE(compra.codigo_estado, 0) = 14)  THEN \'pending\'
 			WHEN (COALESCE(compra.codigo_estado, 0) = 22)  THEN \'offered\'
+			WHEN (COALESCE(compra.codigo_estado, 0) = 25)  THEN \'rejected\'
 		END)';
 
     public static function getProductsUser($typeuser)
@@ -102,6 +103,7 @@ class Compra extends Model
 				$query->leftJoin('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario');
 
 			    $query->where('compra.codigo_usuario', Auth::user()->codigo_usuario);
+				$query->whereNotIn('compra.codigo_estado', [Estado::getState('rejected')]);
 	    	break;
 		}
 
