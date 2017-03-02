@@ -86,12 +86,12 @@ class Producto extends BaseModel {
    	{
    		$products = [];
 		$query = Producto::query();
-		$query->select('producto.codigo_categoria_prod_insti','producto.domicilio_producto','producto.codigo_producto', 'nombre_producto', DB::raw("COALESCE(imagen_producto, '".config('tuproyecto.no_image')."') as imagen_producto"), 'descripcion_producto', 'url_producto', 'producto.contador_like','precio_producto','producto.codigo_clase_producto','nombre_categoria_producto','producto.codigo_iva_producto','valor_iva_producto','nombre_ciudad','nombre_pais','rol_usuario_institucion','profesion_usuario','nickname_usuario','imagen_usuario', 'resumen_producto','nombre_clase_producto','puntos_producto','clase_producto.manejo_unidades','producto.codigo_usuario',
-			(Auth::check() ? DB::raw(sprintf('%s %s', Producto::$raw_product, 'as state_product')) : DB::raw('\'\' as state_product')), DB::raw("(CASE usuario.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE nombre_usuario END) as nombre_usuario"),
+		$query->select('producto.codigo_categoria_prod_insti','producto.domicilio_producto','producto.codigo_producto', 'nombre_producto', DB::raw("COALESCE(imagen_producto, '".config('tuproyecto.no_image')."') as imagen_producto"), 'descripcion_producto', 'url_producto', 'producto.contador_like','precio_producto','producto.codigo_clase_producto','nombre_categoria_producto','producto.codigo_iva_producto','valor_iva_producto','nombre_ciudad','nombre_pais','rol_usuario_institucion','usuario.profesion_usuario','usuario.nickname_usuario','usuario.imagen_usuario', 'resumen_producto','nombre_clase_producto','puntos_producto','clase_producto.manejo_unidades','producto.codigo_usuario',
+			(Auth::check() ? DB::raw(sprintf('%s %s', Producto::$raw_product, 'as state_product')) : DB::raw('\'\' as state_product')), DB::raw("(CASE usuario.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN usuario.nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE usuario.nombre_usuario END) as nombre_usuario"), 'entity.nombre_usuario as nombre_entidad',
 			// Favorite
 			(Auth::check() ?
 			DB::raw('(CASE COALESCE(wishlist_producto.codigo_estado, 0) WHEN '.Estado::getState('active').' THEN true ELSE false END) AS favorito_auth') : DB::raw('false AS favorito_auth')),
-			(Auth::check() ? 'codigo_wishlist_producto as codigo_favorito' : 'null as codigo_favorito')
+			(Auth::check() ? 'codigo_wishlist_producto as codigo_favorito' : DB::raw('null AS codigo_favorito'))
 		);
 
     	$query->join('core.clase_producto', 'producto.codigo_clase_producto', '=', 'clase_producto.codigo_clase_producto');
@@ -100,6 +100,10 @@ class Producto extends BaseModel {
 		// User Product
 		$query->join('seguridad.usuario', 'producto.codigo_usuario', '=', 'usuario.codigo_usuario');
 		$query->leftJoin('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario');
+
+		$query->leftJoin('core.producto_entidad', 'producto.codigo_producto', '=', 'producto_entidad.codigo_producto');
+		$query->leftJoin('core.entidad', 'producto_entidad.codigo_usuario', '=', 'entidad.codigo_usuario');
+		$query->leftJoin('seguridad.usuario as entity', 'entidad.codigo_usuario', '=', 'entity.codigo_usuario');
 
 		// City / Country
 		$query->leftjoin('core.ciudad', 'usuario.codigo_ciudad', '=', 'ciudad.codigo_ciudad');
@@ -148,6 +152,7 @@ class Producto extends BaseModel {
 	     			}
 	     		}
 	        break;
+
 	        case 'entity':
 		    	// Decrypt src-params
 		        list($codigo_usuario) = TuProyecto::decryptSrcParams(Input::get('srcparams-user'));
@@ -164,9 +169,18 @@ class Producto extends BaseModel {
            			$query->where('producto.codigo_estado', '=', Estado::getState('active'));
 				}
     		break;
+
     		case 'owner':
 					$query->where('producto.codigo_usuario', Auth::user()->codigo_usuario);
 	        break;
+
+	        case 'favorites':
+	        	if(Auth::check()) {
+					$query->where('wishlist_producto.codigo_usuario', '=', Auth::user()->codigo_usuario);
+					$query->where('wishlist_producto.codigo_estado', '=', Estado::getState('active'));
+	        	}
+	        break;
+
 		    default:
 	    		$query->where(function($query)
 	        	{
@@ -179,6 +193,10 @@ class Producto extends BaseModel {
 		}
 
 		// Filters
+		if(Input::has('name_provider')) {
+            $query->whereRaw("entity.nombre_usuario ilike '%".Input::get('name_provider')."%'");
+        }
+
 		if(Input::has('name')) {
             $query->whereRaw("producto.nombre_producto ilike '%".Input::get('name')."%'");
         }
@@ -191,13 +209,14 @@ class Producto extends BaseModel {
 			$query->whereBetween('precio_producto',[Input::get('price_min'), Input::get('price_max')]);
 		}
 
-		// if(Input::has('points_min')){
-		// 	$query->whereBetween('puntos_producto',[Input::get('points_min'), Input::get('points_max')]);
-		// }
+		if(Input::has('points_min')){
+			$query->whereBetween('puntos_producto',[Input::get('points_min'), Input::get('points_max')]);
+		}
 
 		if(Input::has('category')){
 			$query->where('categoria_producto_insti.codigo_categoria_prod_insti', Input::get('category'));
 		}
+
 		if(Input::has('class_product')){
 			$query->where('producto.codigo_clase_producto', Input::get('class_product'));
 		}

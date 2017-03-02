@@ -39,6 +39,7 @@ app || (app = {});
 		// view render
 		render : function () {
 			var attributes = this.model.toJSON();
+			attributes['tab'] = this.parameters.tab;
 
 			this.$el.html( this[this.parameters.template](attributes) );
 

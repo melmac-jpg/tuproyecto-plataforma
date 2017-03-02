@@ -267,8 +267,6 @@ a.close-hover-circle {
 		label{ font-size: rem-calc(48) !important; }
 	}
 
-  > label:hover,
-	> label:hover ~ label,
 	&:not(:hover) > :checked ~ label {
 
 		i[class*=star] {
@@ -278,7 +276,49 @@ a.close-hover-circle {
 				content: mdi('star');
 			}
 		}
-	  // opacity : 1;
+
+		&.star-half {
+			i[class*=star] {
+				&:before {
+					content: mdi('star-half');
+				}
+			}
+		}
+	}
+
+	&:not(.readonly) {
+		> label {
+			&:hover, &:hover ~ label {
+				i[class*=star] {
+					color: $sky-blue;
+
+					&:before {
+						content: mdi('star');
+					}
+				}
+			}
+		}
+	}
+	&.readonly {
+		> label { cursor: default; }
+		> :checked ~ label {
+
+			i[class*=star] {
+				color: $sky-blue;
+
+				&:before {
+					content: mdi('star');
+				}
+			}
+
+			&.star-half {
+				i[class*=star] {
+					&:before {
+						content: mdi('star-half');
+					}
+				}
+			}
+		}
 	}
 }
 

@@ -129,8 +129,8 @@ app || (app = {});
 			e.preventDefault();
 			var $formFilter = $(e.currentTarget).closest('form');
 
-			$formFilter[0].reset();
-			$formFilter.find('select').trigger('change.select2');
+			// reset fields
+			this.resetFields($formFilter);
 
 			this.filter( $formFilter, 'reset' );
 		},
@@ -149,8 +149,7 @@ app || (app = {});
 			// replace data attributes
 			if( _.isObject(replaces) ) {
 				_.each(replaces, function (value, key) {
-					if( value == false )
-						data[ key ] = '';
+					if( value == false ) data[ key ] = '';
 				});
 			}else if( replaces.toLowerCase() == 'reset' ) {
 				this.parameters.dataFilter = {};
@@ -171,7 +170,6 @@ app || (app = {});
 					delete _this.parameters.dataFilter[key];
 				}
 			});
-
 
 			$formFilter.find(':submit').addClass('disabled');
 
@@ -202,6 +200,22 @@ app || (app = {});
 	   			this.filter( $formFilter, replaces);
 
 			}.bind(this), 500);
+		},
+
+		/**
+		* reset form fields
+		* @param parentForm Element
+		*/
+		resetFields: function (parentForm) {
+			// reset inputs
+			$(document).foundation('abide', 'reset', parentForm);
+			$(':input', parentForm).not(':button, :submit, :reset, :hidden, :checkbox, :radio, .select-dropdown').val('').removeAttr(Foundation.libs.abide.invalid_attr);
+
+			// reset selects
+			parentForm[0].reset();
+			$(parentForm).find('select').trigger('change.select2')
+										.prop('selectedIndex', 0)
+										.material_select();
 		}
 	});
 

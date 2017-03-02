@@ -123,12 +123,9 @@ app || (app = {});
 		* fires libraries js
 		*/
 		ready: function () {
-
 			// trigger libraries
 			if( _.has($.fn, 'foundation') ){
-
 				$(document).foundation('abide', 'reflow');
-
 				// $(document).foundation('tab', 'reflow');
 			}
 
@@ -136,14 +133,11 @@ app || (app = {});
 			if( typeof(window.initComponent.initConfigForm) == 'function' )
 				window.initComponent.initConfigForm();
 
-			if( typeof(window.initComponent.configSlick) == 'function' && _.has($.fn, 'slick') )
-				window.initComponent.configSlick();
+			// if( typeof(window.initComponent.configSlick) == 'function' && _.has($.fn, 'slick') )
+			// 	window.initComponent.configSlick();
 
 			if( typeof(window.initComponent.select2Trigger) == 'function' && _.has($.fn, 'select2') )
 				window.initComponent.select2Trigger();
-
-			if( typeof(window.initComponent.chosenTrigger) == 'function' && _.has($.fn, 'chosen') )
-				window.initComponent.chosenTrigger();
 
 			if( typeof(window.initComponent.spinnerTrigger) == 'function' && _.has($.fn, 'sspinner') )
 				window.initComponent.spinnerTrigger();
@@ -204,10 +198,6 @@ app || (app = {});
 
 			// remove spinner on submit button
 			if( this.$formSurvey != undefined ) {
-				window.Misc.removeSpinner({
-					'wrap': this.$formSurvey.find(':submit'),
-					'direct': true
-				});
 
 				this.$formSurvey.find(':submit').removeClass('disabled');
 			}
@@ -272,7 +262,6 @@ app || (app = {});
 					this.$contentQuestions.append( view.render().el );
 				}
 			}
-
 			view.ready();
 
 			// trigger change of checkes and radios
@@ -309,7 +298,8 @@ app || (app = {});
 			}
 
 			// call libraries and dependencies
-			this.ready();
+			if( this.surveyQuestions.indexOf(questionModel) >= this.surveyQuestions.length-1 )
+				this.ready();
 
 			// if( (this.surveyQuestions.indexOf(questionModel) + 1) >= this.surveyQuestions.length ) {
 			//     if ( this.$('[area-has-subquestion]').length ) {
@@ -339,6 +329,7 @@ app || (app = {});
 			// add Current Groups
 			this.addCurrentGroups();
 
+			// Buttons actions
 			if( this.surveyQuestions.length ) {
 				if( this.$btnsActions != undefined ) this.$btnsActions.removeClass('hidesoft');
 			}
@@ -596,10 +587,6 @@ app || (app = {});
 
 				// remove spinner on submit button
 				if( this.$formSurvey != undefined ) {
-					window.Misc.removeSpinner({
-						'wrap': this.$formSurvey.find(':submit'),
-						'direct': true
-					});
 					this.$formSurvey.find(':submit').removeClass('disabled');
 				}
 			}else {
@@ -612,7 +599,6 @@ app || (app = {});
 		* store survey questions
 		*/
 		onStore: function (e) {
-
 			e.preventDefault();
 
 			var _this = this;
@@ -655,7 +641,6 @@ app || (app = {});
 			}});
 
 			this.$formSurvey.find(':submit').addClass('disabled');
-			window.Misc.setSpinner( this.$formSurvey.find(':submit') );
 		},
 
 		/**

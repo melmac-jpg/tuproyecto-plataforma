@@ -72,6 +72,7 @@ table {
 
 		thead {
 			background: transparent;
+			border-bottom: none;
 
 			tr {
 				border-bottom: none;
@@ -79,8 +80,8 @@ table {
 		}
 
 		tr {
-			border-bottom: 1px solid $hr-border-color;
 			background: transparent;
+			border-bottom: 1px solid $hr-border-color;
 
 			th, td {
 				@include border-radius(0px);
@@ -121,6 +122,12 @@ table {
 				// 	top: rem-calc(9);
 				// 	bottom: rem-calc(10);
 				// }
+			}
+		}
+
+		&.no-border {
+			tr {
+				border-bottom: none;
 			}
 		}
 	}

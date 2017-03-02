@@ -147,7 +147,9 @@ app || (app = {});
 					var attributes = {
 						type : '',
 						category: '',
-						class_product: ''
+						class_product: '',
+						name: '',
+						name_provider: ''
 					};
 
 					_.extend(attributes, _this.parameters.dataFilter);
@@ -225,6 +227,7 @@ app || (app = {});
 						industry: '',
 						program: '',
 						entrepreneurship: '',
+						code: '',
 						dataFilter: ''
 					};
 

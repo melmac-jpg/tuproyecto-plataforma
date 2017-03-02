@@ -36,6 +36,11 @@
 	</div>
 </script>
 
+{{-- browse result count --}}
+<script type="text/template" id="browse-result-count-tpl">
+	<span class="gray-dark-text text-dmd bold-text"><%- from %> - <%- to %> <span class="lighter-text">de</span> <%- totalRecords %></span>
+</script>
+
 <script type="text/template" id="section-title-tpl">
 	<% if (_.isUndefined(subtitle) || _.isNull(subtitle)) { %>
 		<div class="row">
@@ -250,6 +255,36 @@
 			</ul>
 		</div>
 	</div>
+</script>
+
+{{-- Participants Discussion template --}}
+<script type="text/template" id="participants-discussion-tpl">
+	@if (Auth::check())
+		<div class="item-wrap-list radius">
+			<ul class="inline-list-grid align-center">
+				<li class="has-image">
+					<a href="<%= window.Misc.urlFull( url_profile ) %>" class="item-thumb" title="<%- nombre_usuario %>">
+						<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>" class="rounded-img size50">
+					</a>
+				</li>
+				<li>
+					<ul class="no-bullet">
+						<li>
+							<h6 class="carduser-namename-user bold-header gray-dark-text clean-header is-hovered"><a href="<%= window.Misc.urlFull( url_profile ) %>" title="<%- nombre_usuario %>" class="is-hovered"><%- nombre_usuario %></a></h6>
+						</li>
+						<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
+							<li><span class="light-text text-sm linear-span"><%- nombre_ciudad %>, <%- nombre_pais %></span></li>
+						<% } %>
+					</ul>
+				</li>
+				<li>
+					<ul id="buttons-connect-friendship" class="stages-friendship-user right">
+						{{-- Render buttoms follows --}}
+					</ul>
+				</li>
+			</ul>
+		</div>
+	@endif
 </script>
 
 <script type="text/template" id="vote-form-tpl">
@@ -975,10 +1010,8 @@
 				<li>
 					<a class="button xsmall sky-blue radius btn-shadow btn-lowerc" data-dropdown="drop-opts-purchase-<%- id %>" aria-controls="drop-opts-purchase-<%- id %>" data-options="is_hover:true;">Completar compra</a>
 					<ul id="drop-opts-purchase-<%- id %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
-						<li>
-							<a href="<%- window.Misc.urlFull(Route.route('marketplace.compras.shipping.edit', {'shipping': codigo_compra})) %>">Completar compra</a>
-						</li>
-						<li> <a href="#" class="cancel-purchase">Cancelar compra</a></li>
+						<li><a href="<%- window.Misc.urlFull(Route.route('marketplace.compras.shipping.edit', {'shipping': codigo_compra})) %>">Completar compra</a></li>
+						<li><a href="#" class="cancel-purchase">Cancelar compra</a></li>
 					</ul>
 				</li>
 			<% }else if(state_purchase == 'confirm'){ %>
@@ -986,13 +1019,14 @@
 					<a class="button xsmall sky-blue radius btn-shadow btn-lowerc" data-dropdown="drop-opts-purchase-<%- id %>" aria-controls="drop-opts-purchase-<%- id %>" data-options="is_hover:true;">Confirmar compra</a>
 					<ul id="drop-opts-purchase-<%- id %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
 						<li><a href="#" class="confirm-purchase">Compra realizada</a></li>
-						<li> <a href="#" class="cancel-purchase">Cancelar compra</a></li>
+						<li><a href="#" class="cancel-purchase">Cancelar compra</a></li>
+						<% if(acuerdo_compra) {%>
+							<li><a href="<%- Route.route('marketplace.compras.acuerdo.show', {acuerdo: codigo_acuerdo_compra}) %>" class="accept-agreement-sale">Ver acuerdo</a></li>
+						<% } %>
 					</ul>
 				</li>
 			<% }else if(!evaluation_purchase) { %>
-				<li>
-					<a href="#" class="button xsmall sky-blue radius btn-shadow btn-lowerc evaluation-purchase">Calificar</a>
-				</li>
+				<li><a href="#" class="button xsmall sky-blue radius btn-shadow btn-lowerc evaluation-purchase">Calificar</a></li>
 			<% } %>
 		<% } %>
 	</script>
@@ -1008,7 +1042,7 @@
 					<ul id="drop-opts-sale-<%- id %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
 						<li><a href="#" class="confirm-sale">Ya entregué el producto</a></li>
 						<li><a href="#" class="cancel-sale">Cancelar Venta</a></li>
-						<li><a href="#" class="agreement-sale">Acuerdo de negociación</a></li>
+						<li><a href="<%- acuerdo_compra ? (state_agreement === window._tp.getState['active'] ? Route.route('marketplace.ventas.acuerdo.edit', {acuerdo: codigo_acuerdo_compra }) : Route.route('marketplace.compras.acuerdo.show', {acuerdo: codigo_acuerdo_compra})) : Route.route('marketplace.ventas.acuerdo.create', {venta: codigo_compra }) %>" class="agreement-sale">Acuerdo de negociación</a></li>
 					</ul>
 				</li>
 			<% }else if(!evaluation_purchase) { %>

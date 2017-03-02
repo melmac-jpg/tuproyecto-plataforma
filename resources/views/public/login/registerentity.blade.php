@@ -11,6 +11,7 @@
 		<div class="small-6 columns input-field">
 			{!! Form::text('correo_electronico', null, [
 				'id' => 'fld-email-register',
+				'class' => 'validate',
 				'required' => 'required',
 				'pattern' => 'email'
 			]) !!}
@@ -21,6 +22,7 @@
 		<div class="small-6 columns input-field">
 			{!! Form::password('password', [
 				'id' => 'password',
+				'class' => 'validate',
 				'required' => 'required',
 				'pattern' => 'alpha_num_dash'
 			]) !!}

@@ -101,7 +101,7 @@
 
 								<div class="row">
 									<div class="small-12 columns">
-										<ul class="settings-section-browse inline-list-grid">
+										<ul class="settings-section-browse">
 											<li>
 												<ul class="views-filter-nav">
 													<li class="<%- dataFilter.v == 'list' ? 'active' : '' %>">
@@ -117,9 +117,8 @@
 												</ul>
 											</li>
 										</ul>
-										<hr>
 										<% if(dataFilter.v !== undefined) { %>
-											<div id="content-project-list" class="content-browse-projects content-data-list">
+											<div id="content-project-list" class="content-browse-projects content-data-list h-hollow-top">
 												@include('public.noresults')
 												<ul class="mobile-block-grid-1 small-block-grid-<%- dataFilter.v =='grid' ? '2' : 1 %> tablet-block-grid-<%- dataFilter.v =='grid' ? '3' : 1 %> medium-block-grid-<%- dataFilter.v =='grid' ? '3' : 1 %> xxlarge-block-grid-<%- dataFilter.v =='grid' ? '4' : 1 %> browse-list-mask browse-list-projects responsive-browse">
 													<!-- Render programs list -->
@@ -589,7 +588,7 @@
 											@endif
 											@include('public.noresults', ['message' => 'No hay discusiones'])
 											<section id="discussion-posts-wrap" class="">
-												{{-- Render Tasks template --}}
+												{{-- Render discussions template --}}
 											</section>
 										</div>
 									</div>

@@ -219,7 +219,7 @@
 					</ul> --}}
 
 					<div class="assessment-stars">
-						<div class="stars-rating stars-18">
+						<div class="stars-rating stars-18 readonly disabled">
 							<input type="radio" name="codigo_evaluacion_course_<%- codigo_curso %>" id="codigo_evaluacion_course_<%- codigo_curso %>_5" value="5" required="required">
 							<label for="codigo_evaluacion_course_<%- codigo_curso %>_5" class="label-terms"><i class="mdi mdi-star"></i></label>
 
@@ -438,7 +438,7 @@
 								{!! Form::close() !!}
 								@include('public.noresults', ['message' => 'No hay discusiones'])
 								<section id="discussion-posts-wrap" class="">
-									{{-- Render Tasks template --}}
+									{{-- Render discussions template --}}
 								</section>
 							</div>
 							<div class="content" id="side-course-students">

@@ -21,7 +21,9 @@ app || (app = {});
             'actividad_acuerdo': [],
             'asesor_acuerdo': [],
             'entregable_acuerdo': [],
-            'codigo_compra': null
+            'codigo_compra': null,
+            'comprador': false,
+            'codigo_estado': ''
         },
 
         /**

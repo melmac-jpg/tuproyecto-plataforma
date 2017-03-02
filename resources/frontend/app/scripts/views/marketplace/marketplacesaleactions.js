@@ -15,8 +15,7 @@ app || (app = {});
 		events: {
 			'click .cancel-sale': 'onCancel',
 			'click .confirm-sale': 'onConfirmed',
-			'click .evaluation-sales': 'onEvaluation',
-			'click .agreement-sale': 'onAgreement'
+			'click .evaluation-sales': 'onEvaluation'
 		},
 		parameters: {
 			tab: ''
@@ -171,15 +170,6 @@ app || (app = {});
 					{ trigger: true }
 				);
 			}
-		},
-
-		onAgreement: function (e) {
-			e.preventDefault();
-
-			app.AppRouter.navigate( Route.route('marketplace.ventas.acuerdo.create', {
-				venta: this.model.get('codigo_compra') }),
-				{trigger:true}
-			);
 		},
 
 		/**
