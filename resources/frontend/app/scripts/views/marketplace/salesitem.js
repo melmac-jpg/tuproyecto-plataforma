@@ -31,22 +31,21 @@ app || (app = {});
         /*
         * Render View Element
         */
-        render: function(){
+        render: function() {
+
+        	console.log( 'item purchase::', this.model.changed );
 
             var attributes = this.model.toJSON();
             this.$el.html( this.template(attributes) );
 
             // Instance of Buttons Actions Purchase
-
             this.buttonsActions = this.$('.buttons-sale-action');
-
-            this.modelPurchase = this.model.clone();
 
             this.buttonsActions.each(function(index, element) {
 
 	            var buttonsMarketPlace = new app.MarketPlaceSaleActionsView({
 	                el: element,
-	                model: this.modelPurchase,
+	                model: this.model,
 	                parameters: {
 	                    tab: 'ventas',
 	                    index: index

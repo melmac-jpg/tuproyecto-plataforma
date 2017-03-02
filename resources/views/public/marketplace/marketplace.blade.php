@@ -89,6 +89,6 @@
 
 	{{-- section Confirm Offer Product --}}
 	<script type="text/template" id="purchase-confirm-offer-tpl">
-		<p>¿Desea confirmar la oferta?</p>
+		<p>¿Desea confirmar esta oferta?</p>
 	</script>
 @stop

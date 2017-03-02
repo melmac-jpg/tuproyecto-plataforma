@@ -48,29 +48,21 @@ app || (app = {});
 			});
 
 			// Init Attributes
-			this.offerModel = new app.OfferModel();
-			this.offerModel.idAttribute = 'id';
-			this.offerModel.url = function () {
-				return window.Misc.urlFull( Route.route('marketplace.ventas.oferta.confirmar') );
-			};
 
 			// Events Listener
-			this.listenTo( this.model, 'change', this.render );
+			this.listenTo( this.model, 'change:state_purchase', this.render );
 			this.listenTo( this.model, 'request', this.loadSpinner );
 			this.listenTo( this.model, 'sync', this.responseServer );
-			this.listenTo( this.offerModel, 'change', this.render );
-			this.listenTo( this.offerModel, 'request', this.loadSpinner );
 			this.on( 'beforeRender', this.beforeRender );
 			this.on( 'afterRender', this.afterRender );
-
-			// Render
-			this.render();
 		},
 
 		/*
 		* Render View Element
 		*/
 		render: function() {
+
+			console.log( 'render action::', this.offerModel.changed );
 
 			var attributes = this.model.toJSON();
 			attributes['index'] = this.parameters.index;
@@ -202,8 +194,9 @@ app || (app = {});
 
 			var offerData = {
 				'codigo_compra': this.model.get('codigo_compra'),
+				'state_purchase': this.model.get('state_purchase'),
 				'_token': $('meta[name="csrf-token"]').attr('content'),
-				'confirmed': true,
+				'confirm_offer': true,
 				titleConfirm: 'Confirmar oferta'
 			};
 
@@ -219,8 +212,9 @@ app || (app = {});
 
 			var offerData = {
 				'codigo_compra': this.model.get('codigo_compra'),
+				'state_purchase': this.model.get('state_purchase'),
 				'_token': $('meta[name="csrf-token"]').attr('content'),
-				'confirmed': false,
+				'confirm_offer': false,
 				titleConfirm: 'Cancelar oferta'
 			};
 
@@ -244,7 +238,7 @@ app || (app = {});
 
 			// Confirm Offer
 			this.confirmOffer = new app.ConfirmWindow({
-				model: this.offerModel,
+				model: this.model,
 				parameters: {
 					template: _.template( ($('#purchase-confirm-offer-tpl').html() || '') ),
 					titleConfirm : optsData.titleConfirm,
