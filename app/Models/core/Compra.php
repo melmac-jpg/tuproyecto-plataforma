@@ -118,11 +118,8 @@ class Compra extends Model
         });
 
         $query->leftJoin('core.clase_emprendimiento', 'clase_emprendimiento_insti.codigo_clase_emprendimiento', '=', 'clase_emprendimiento.codigo_clase_emprendimiento');
-
 		$query->leftjoin('core.ciudad', 'usuario.codigo_ciudad', '=', 'ciudad.codigo_ciudad');
 		$query->leftjoin('core.pais', 'ciudad.codigo_pais', '=', 'pais.codigo_pais');
-
-		// User institution
 
    		$query->orderBy('compra.fecha_compra','desc');
    		$query->orderBy('compra.hora_compra','desc');
@@ -188,8 +185,7 @@ class Compra extends Model
 				$balanceconsumption = $balanceuser->saldo_detalle_voucher - $balance ;
 
 	    		// Set balance
-	            DetalleVoucher::where('codigo_detalle_voucher', '=', $balanceuser->codigo_detalle_voucher)
-	            ->update(['saldo_detalle_voucher' => $balance]);
+	            DetalleVoucher::where('codigo_detalle_voucher', '=', $balanceuser->codigo_detalle_voucher)->update(['saldo_detalle_voucher' => $balance]);
 
 	            $consumeVoucher = new ConsumoVoucher();
 	        	$consumeVoucher->codigo_compra = $this->attributes['codigo_compra'];
