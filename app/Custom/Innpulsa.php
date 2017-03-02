@@ -535,7 +535,7 @@ class Innpulsa
 					<li>Profundizar en las finanzas de tu negocio <span class="text-sm">(Ver sección Análisis Financiero)</span>.</li>
 				</ul>
 				<br/>
-				<p class="lighter-text">Próximamente  estaremos en contacto contigo para indicarte  lugar ,fecha y hora de tu cita para conversar con expertos, el segundo reto de Aldea, en el que tendrás la oportunidad de competir para ganarte una llave de acceso a servicios especializados.</p>',
+				<p class="lighter-text">En un plazo máximo de 60 días estaremos en contacto contigo para indicarte lugar, fecha y hora de tu cita para conversar con expertos, el segundo reto de Aldea, en el que tendrás la oportunidad de competir para ganarte una llave de acceso a servicios especializados.</p>',
 				''
 			);
 		}

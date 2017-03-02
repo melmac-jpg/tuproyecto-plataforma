@@ -54,7 +54,7 @@ return [
 
 		'offer' => [
 			'confirmed' => 'Oferta confirmada, sera notificado el comprador para continuar con el proceso.',
-			'rejected' => 'Oferta rechazada, sera notificado el comprador.'
+			'rejected' => 'Oferta rechazada, sera notificado al comprador.'
 		]
 	]
 ];

@@ -312,11 +312,6 @@ Route::group(['prefix' => 'marketplace'], function()
 	//Prefix Seller
 	Route::group(['prefix' => 'ventas'], function()
 	{
-		Route::group(['prefix' => 'oferta'], function()
-		{
-			Route::post('confirmar', ['as' => 'marketplace.ventas.oferta.confirmar', 'uses' => 'OfertaController@confirmar']);
-		});
-
 		Route::group(['prefix' => 'acuerdo'], function()
 		{
 			Route::resource('discusion', 'DiscusionAcuerdoController', ['only' => ['index','store','destroy']]);
