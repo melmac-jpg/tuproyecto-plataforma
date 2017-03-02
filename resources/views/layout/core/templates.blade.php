@@ -1099,8 +1099,8 @@
 				<li>
 					<a class="button xsmall sky-blue radius btn-shadow btn-lowerc" data-dropdown="drop-opts-purchase-<%- id %>-<%- index %>" aria-controls="drop-opts-purchase-<%- id %>-<%- index %>" data-options="is_hover:true;">Confirmar compra</a>
 					<ul id="drop-opts-purchase-<%- id %>-<%- index %>" data-dropdown-content class="opts-action-dropdown radius" aria-hidden="true">
-						<li><a href="#" class="confirm-purchase">Compra realizada</a></li>
-						<li><a href="#" class="cancel-purchase">Cancelar compra</a></li>
+						<li class="<%- state_agreement !== window._tp.getState['confirmed'] ? 'disabled': '' %>"><a href="#" class="confirm-purchase <%- state_agreement !== window._tp.getState['confirmed'] ? 'disabled': '' %>">Compra realizada</a></li>
+						<li class="<%- state_agreement === window._tp.getState['confirmed'] ? 'disabled': '' %>"><a href="#" class="cancel-purchase <%- state_agreement === window._tp.getState['confirmed'] ? 'disabled': '' %>">Cancelar compra</a></li>
 					</ul>
 				</li>
 			<% }else if(state_purchase == 'offered'){ %>
@@ -1120,8 +1120,12 @@
 						 Confirmar Venta
 					</a>
 					<ul id="drop-opts-sale-<%- id %>-<%- index %>" data-dropdown-content class="opts-action-dropdown radius" aria-hidden="true">
-						<li><a href="#" class="confirm-sale">Ya entregué el producto</a></li>
-						<li><a href="#" class="cancel-sale">Cancelar Venta</a></li>
+						<li class="<%- state_agreement !== window._tp.getState['confirmed'] ? 'disabled': '' %>">
+							<a href="#" class="confirm-sale <%- state_agreement !== window._tp.getState['confirmed'] ? 'disabled': '' %>">Ya entregué el producto</a>
+						</li>
+						<li class="<%- state_agreement === window._tp.getState['confirmed'] ? 'disabled': '' %>">
+							<a href="#" class="cancel-sale <%- state_agreement === window._tp.getState['confirmed'] ? 'disabled': '' %>">Cancelar venta</a>
+						</li>
 					</ul>
 				</li>
 			<% }else if(state_purchase == 'offered'){ %>

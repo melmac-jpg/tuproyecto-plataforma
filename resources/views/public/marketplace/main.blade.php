@@ -889,43 +889,57 @@
 							<li>
 								<span class="gray-base-text text-md normal-text">Cantidad: </span><span class="lighter-text text-md normal-text"><%- unidad_producto %></span>
 							</li>
-							<li>
-								<label class="label single lighter-text dark-text text-xmd">Acuerdo de compra</label>
-								<ul class="inline-list-grid no-bullet align-center">
-									<% if(acuerdo_compra) { %>
-										<% if(state_agreement === window._tp.getState['confirm']) { %>
-											<li class="has-image">
-												<i class="mdi mdi-clock mdi-24 sky-blue vcenter"></i>
-											</li>
-											<li>
-												<span class="gray-dark-text text-sm linear-span vcenter-text">Esperando aprobación de la insitución</span>
-											</li>
-										<% } else if(state_agreement === window._tp.getState['confirmed']) { %>
-											<li class="has-image">
-												<i class="mdi mdi-check-all mdi-24 success vcenter"></i>
-											</li>
-											<li>
-												<span class="gray-dark-text text-sm linear-span vcenter-text">Aprobado (<a href="<%- Route.route('marketplace.compras.acuerdo.show', {acuerdo: codigo_acuerdo_compra}) %>" class="sky-blue-text">ver acuerdo</a>)</span>
-											</li>
-										<% } else { %>
-											<li class="has-image">
-												<i class="mdi mdi-check mdi-24 success vcenter"></i>
-											</li>
-											<li>
-												<span class="gray-dark-text text-sm linear-span vcenter-text">Creado (<a href="<%- Route.route('marketplace.compras.acuerdo.show', {acuerdo: codigo_acuerdo_compra}) %>" class="sky-blue-text">ver acuerdo</a>)</span>
-											</li>
-										<% } %>
-
-									<% } else { %>
+							<% if(state_purchase == 'offered') { %>
+								<li>
+									<label class="label single lighter-text dark-text text-xmd">Compra ofertada</label>
+									<ul class="inline-list-grid no-bullet align-center">
 										<li class="has-image">
-											<i class="mdi mdi-clock mdi-24 gray-light vcenter"></i>
+											<i class="mdi mdi-clock mdi-24 gray-base vcenter"></i>
 										</li>
 										<li>
-											<span class="gray-dark-text text-sm linear-span vcenter-text">Esperando acuerdo del vendedor</span>
+											<span class="gray-dark-text text-sm linear-span vcenter-text">Esperando aprobación</span>
 										</li>
-									<% } %>
-								</ul>
-							</li>
+									</ul>
+								<li>
+							<% }else if(acuerdo_servicios_marketplace) { %>
+								<li>
+									<label class="label single lighter-text dark-text text-xmd">Acuerdo de compra</label>
+									<ul class="inline-list-grid no-bullet align-center">
+										<% if(acuerdo_compra) { %>
+											<% if(state_agreement === window._tp.getState['confirm']) { %>
+												<li class="has-image">
+													<i class="mdi mdi-clock mdi-24 sky-blue vcenter"></i>
+												</li>
+												<li>
+													<span class="gray-dark-text text-sm linear-span vcenter-text">Esperando aprobación de la insitución</span>
+												</li>
+											<% } else if(state_agreement === window._tp.getState['confirmed']) { %>
+												<li class="has-image">
+													<i class="mdi mdi-check-all mdi-24 success vcenter"></i>
+												</li>
+												<li>
+													<span class="gray-dark-text text-sm linear-span vcenter-text">Aprobado (<a href="<%- Route.route('marketplace.compras.acuerdo.show', {acuerdo: codigo_acuerdo_compra}) %>" class="sky-blue-text">ver acuerdo</a>)</span>
+												</li>
+											<% } else { %>
+												<li class="has-image">
+													<i class="mdi mdi-check mdi-24 success vcenter"></i>
+												</li>
+												<li>
+													<span class="gray-dark-text text-sm linear-span vcenter-text">Creado (<a href="<%- Route.route('marketplace.compras.acuerdo.show', {acuerdo: codigo_acuerdo_compra}) %>" class="sky-blue-text">ver acuerdo</a>)</span>
+												</li>
+											<% } %>
+
+										<% } else { %>
+											<li class="has-image">
+												<i class="mdi mdi-clock mdi-24 gray-light vcenter"></i>
+											</li>
+											<li>
+												<span class="gray-dark-text text-sm linear-span vcenter-text">Esperando acuerdo del vendedor</span>
+											</li>
+										<% } %>
+									</ul>
+								</li>
+							<% } %>
 						</ul>
 					</div>
 					<div class="bottom-item-list">
@@ -1023,42 +1037,44 @@
 							<li>
 								<span class="gray-base-text text-md normal-text">Cantidad: </span><span class="lighter-text text-md normal-text"><%- unidad_producto %></span>
 							</li>
-							<li>
-								<label class="label single lighter-text dark-text text-xmd">Acuerdo de compra</label>
-								<ul class="inline-list-grid no-bullet align-center">
-									<% if(acuerdo_compra) { %>
-										<% if(state_agreement === window._tp.getState['confirm']) { %>
-											<li class="has-image">
-												<i class="mdi mdi-clock mdi-24 sky-blue vcenter"></i>
-											</li>
-											<li>
-												<span class="gray-dark-text text-sm linear-span vcenter-text">Esperando aprobación de la insitución</span>
-											</li>
-										<% } else if(state_agreement === window._tp.getState['confirmed']) { %>
-											<li class="has-image">
-												<i class="mdi mdi-check-all mdi-24 success vcenter"></i>
-											</li>
-											<li>
-												<span class="gray-dark-text text-sm linear-span vcenter-text">Aprobado (<a href="<%- Route.route('marketplace.compras.acuerdo.show', {acuerdo: codigo_acuerdo_compra}) %>">ver acuerdo</a>)</span>
-											</li>
+							<% if(acuerdo_servicios_marketplace && state_purchase != 'offered') { %>
+								<li>
+									<label class="label single lighter-text dark-text text-xmd">Acuerdo de compra</label>
+									<ul class="inline-list-grid no-bullet align-center">
+										<% if(acuerdo_compra) { %>
+											<% if(state_agreement === window._tp.getState['confirm']) { %>
+												<li class="has-image">
+													<i class="mdi mdi-clock mdi-24 sky-blue vcenter"></i>
+												</li>
+												<li>
+													<span class="gray-dark-text text-sm linear-span vcenter-text">Esperando aprobación de la insitución</span>
+												</li>
+											<% } else if(state_agreement === window._tp.getState['confirmed']) { %>
+												<li class="has-image">
+													<i class="mdi mdi-check-all mdi-24 success vcenter"></i>
+												</li>
+												<li>
+													<span class="gray-dark-text text-sm linear-span vcenter-text">Aprobado (<a href="<%- Route.route('marketplace.compras.acuerdo.show', {acuerdo: codigo_acuerdo_compra}) %>">ver acuerdo</a>)</span>
+												</li>
+											<% } else { %>
+												<li class="has-image">
+													<i class="mdi mdi-clock mdi-24 gray-light vcenter"></i>
+												</li>
+												<li>
+													<span class="gray-dark-text text-sm linear-span vcenter-text">Esperando confirmación (<a href="<%- Route.route('marketplace.ventas.acuerdo.edit', {acuerdo: codigo_acuerdo_compra }) %>" class="sky-blue-text">editar acuerdo</a>)</span>
+												</li>
+											<% } %>
 										<% } else { %>
 											<li class="has-image">
-												<i class="mdi mdi-clock mdi-24 gray-light vcenter"></i>
+												<i class="mdi mdi-human-greeting mdi-24 gray-light vcenter"></i>
 											</li>
 											<li>
-												<span class="gray-dark-text text-sm linear-span vcenter-text">Esperando confirmación (<a href="<%- Route.route('marketplace.ventas.acuerdo.edit', {acuerdo: codigo_acuerdo_compra }) %>" class="sky-blue-text">editar acuerdo</a>)</span>
+												<span class="gray-dark-text text-sm linear-span vcenter-text">Acuerdo solicitado (<a href="<%- Route.route('marketplace.ventas.acuerdo.create', {venta: codigo_compra }) %>" class="sky-blue-text">crear acuerdo</a>)</span>
 											</li>
 										<% } %>
-									<% } else { %>
-										<li class="has-image">
-											<i class="mdi mdi-human-greeting mdi-24 gray-light vcenter"></i>
-										</li>
-										<li>
-											<span class="gray-dark-text text-sm linear-span vcenter-text">Acuerdo solicitado (<a href="<%- Route.route('marketplace.ventas.acuerdo.create', {venta: codigo_compra }) %>" class="sky-blue-text">crear acuerdo</a>)</span>
-										</li>
-									<% } %>
-								</ul>
-							</li>
+									</ul>
+								</li>
+							<% } %>
 						</ul>
 					</div>
 					<div class="bottom-item-list">
