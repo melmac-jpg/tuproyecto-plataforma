@@ -64,8 +64,6 @@ app || (app = {});
 		*/
 		render: function() {
 
-			console.log( 'render action::', this.offerModel.changed );
-
 			var attributes = this.model.toJSON();
 			attributes['index'] = this.parameters.index;
 
@@ -199,7 +197,7 @@ app || (app = {});
 				'state_purchase': this.model.get('state_purchase'),
 				'_token': $('meta[name="csrf-token"]').attr('content'),
 				'confirm_offer': true,
-				titleConfirm: 'Confirmar oferta'
+				titleConfirm: '¡Confirmar oferta!'
 			};
 
 			// Confirm offer
@@ -217,7 +215,7 @@ app || (app = {});
 				'state_purchase': this.model.get('state_purchase'),
 				'_token': $('meta[name="csrf-token"]').attr('content'),
 				'confirm_offer': false,
-				titleConfirm: 'Cancelar oferta'
+				titleConfirm: '¡Cancelar oferta!'
 			};
 
 			// Cancel offer
@@ -249,6 +247,7 @@ app || (app = {});
 
 						this.model.save(_.omit(offerData, 'titleConfirm'), {
 							wait: true,
+							patch: true,
 							success: function(model, resp) {
 								// response success or error
 								var type = resp.success ? 'success' : 'alert',
@@ -270,7 +269,8 @@ app || (app = {});
 
 								var config = {
 									'text': text,
-									'type': type
+									'type': type,
+									'closeTime': 12000
 								};
 								_.extend( _self.configAlert, config );
 

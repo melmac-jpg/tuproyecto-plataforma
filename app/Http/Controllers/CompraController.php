@@ -213,10 +213,10 @@ class CompraController extends Controller
 						}
 					break;
 
-					case 'offer':
+					case 'offered':
 						// Only seller
 						if(!in_array(Auth::user()->codigo_usuario, [$purchase->seg_codigo_usuario])) {
-							abort(403);
+							throw new \Exception('La oferta solo puede ser verificada por el vendedor.');
 						}
 
 						if($request->has('confirm_offer') && $request->confirm_offer) {
@@ -235,7 +235,7 @@ class CompraController extends Controller
 
 				// Commit Transaction
 				DB::commit();
-				return response()->json(['success' => false, 'state_purchase' => $state_purchase, 'message' => $message]);
+				return response()->json(['success' => true, 'state_purchase' => $state_purchase, 'message' => $message]);
 
 			}catch(\Exception $e){
 				DB::rollback();

@@ -20,20 +20,19 @@ app || (app = {});
         /**
         * Constructor Method
         */
-        initialize: function(){
+        initialize: function() {
 
             //Init Attributes
 
             // Events Listener
-            this.listenTo( this.model, "change", this.render );
+            this.listenTo( this.model, "change:codigo_compra", this.render );
+            this.listenTo( this.model, 'change:state_purchase', this.statePurchase );
         },
 
         /*
         * Render View Element
         */
         render: function() {
-
-        	console.log( 'item purchase::', this.model.changed );
 
             var attributes = this.model.toJSON();
             this.$el.html( this.template(attributes) );
@@ -54,7 +53,35 @@ app || (app = {});
             }.bind(this));
 
             return this;
-        }
+        },
+
+        /**
+		* when changed the purchase state
+        */
+        statePurchase: function (model, value) {
+
+        	if( this.model.get('state_purchase') == 'rejected' ) {
+        		this.remove();
+        	}
+        },
+
+    	/**
+		* remove element
+    	*/
+    	remove: function () {
+
+    		var _this = this;
+
+    		this.$el.fadeOut('fast', function() {
+    			_this.$el.remove();
+    			_this.stopListening();
+
+    			// remove model into collection
+    			// _this.model.collection.remove(_this.model, {silent:true});
+    		});
+
+    		return this;
+    	}
     });
 
 })(jQuery, this, this.document);

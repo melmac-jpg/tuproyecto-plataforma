@@ -32,7 +32,7 @@ app || (app = {});
 			// Init attributes
 			this.configAlert = {
 				'wrapper': '#main-wrap',
-				'closeTime': 6000,
+				'closeTime': 10000,
 				'speedOpen': 500,
 				'speedClose': 500
 			};
