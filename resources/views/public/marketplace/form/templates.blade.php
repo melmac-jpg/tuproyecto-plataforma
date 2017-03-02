@@ -199,9 +199,15 @@
 				<span class="dark-text"><%- nombre_categoria_producto %></span>
 			</li>
 			<li>
-				<em class="text-md light-text">Clasificación: </em>
+				<em class="text-md light-text">Clasificación:</em>
 				<span class="dark-text"><%- nombre_clase_producto %></span>
 			</li>
+			<% if(window._tp.classProduct['service'] != codigo_clase_producto) { %>
+				<li>
+					<em class="text-md light-text">Envío Domicilio: </em>
+					<span class="dark-text"><%- domicilio_producto ? 'Si':'No' %></span>
+				</li>
+			<% } %>
 			<% if(manejo_unidades) { %>
 				<li>
 					<em class="text-md light-text">Disponibles: </em>
@@ -216,10 +222,6 @@
 					</div>
 				</li>
 			<% } %>
-			<li>
-				<em class="text-md light-text">Envío Domicilio: </em>
-				<span class="dark-text"><%- domicilio_producto ? 'Si':'No' %></span>
-			</li>
 			<li>
 				<div data-alert class="notice-box-tp gray-dark info radius">
 					<i class="icon-alert white-text"></i>

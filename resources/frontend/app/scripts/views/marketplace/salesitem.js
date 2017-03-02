@@ -60,8 +60,14 @@ app || (app = {});
         */
         statePurchase: function (model, value) {
 
+        	// remove element when cancel offer
         	if( this.model.get('state_purchase') == 'rejected' ) {
         		this.remove();
+        	}
+
+        	// reload element when the purchase state change to confirm
+        	if( this.model.changed['state_purchase'] === 'confirm' ) {
+        		this.render();
         	}
         },
 

@@ -194,6 +194,12 @@
 		    typePrivacy: {
 		        'private': 1,
 		        'public': 2
+		    },
+
+		    classProduct: {
+		        'product': 1,
+		        'reward': 2,
+		        'service': 3
 		    }
 		};
 
