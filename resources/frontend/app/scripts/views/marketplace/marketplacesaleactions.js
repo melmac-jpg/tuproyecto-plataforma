@@ -55,6 +55,8 @@ app || (app = {});
 			this.listenTo( this.model, 'sync', this.responseServer );
 			this.on( 'beforeRender', this.beforeRender );
 			this.on( 'afterRender', this.afterRender );
+
+			this.render();
 		},
 
 		/*
