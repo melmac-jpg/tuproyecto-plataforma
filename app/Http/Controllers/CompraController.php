@@ -216,16 +216,18 @@ class CompraController extends Controller
 					case 'offer':
 						// Only seller
 						if(!in_array(Auth::user()->codigo_usuario, [$purchase->seg_codigo_usuario])) {
-							if($request->has('confirm_offer') && $request->confirm_offer) {
-								$purchase->codigo_estado = Estado::getState('confirm');
-								$state_purchase = 'confirm';
-								$message = transtp('marketplace.offer.confirmed');
+							abort(403);
+						}
 
-							}else if($request->has('confirm_offer') && !$request->confirm_offer) {
-								$purchase->codigo_estado = Estado::getState('rejected');
-								$state_purchase = 'rejected';
-								$message = transtp('marketplace.offer.rejected');
-							}
+						if($request->has('confirm_offer') && $request->confirm_offer) {
+							$purchase->codigo_estado = Estado::getState('confirm');
+							$state_purchase = 'confirm';
+							$message = transtp('marketplace.offer.confirmed');
+
+						}else if($request->has('confirm_offer') && !$request->confirm_offer) {
+							$purchase->codigo_estado = Estado::getState('rejected');
+							$state_purchase = 'rejected';
+							$message = transtp('marketplace.offer.rejected');
 						}
 					break;
 				}
