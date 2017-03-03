@@ -11,7 +11,7 @@ use DB, Lang, Log, Auth, App;
 
 use TuProyecto;
 
-use App\CartaCompromisoCompra, App\ClaseEmprendimiento, App\RegistroFaseUsuario, App\CategoriaProducto, App\Fase;
+use App\CartaCompromisoCompra, App\ClaseEmprendimiento, App\RegistroFaseUsuario, App\CategoriaProducto, App\Fase, App\DetalleVoucher, App\Estado;
 
 class CartaCompromisoController extends Controller
 {
@@ -51,7 +51,25 @@ class CartaCompromisoController extends Controller
 	 */
 	public function store(Request $request)
 	{
-		//
+		// Decrypt src-params
+		list($codigo_carta_compromiso) = TuProyecto::decryptSrcParams($request->codigo_carta_compromiso);
+		if(!$codigo_carta_compromiso || !is_numeric($codigo_carta_compromiso)) {
+			abort(403);
+		}
+		$commitment = CartaCompromisoCompra::find($codigo_carta_compromiso);
+		if(!$commitment instanceof CartaCompromisoCompra) {
+			abort(500);
+		}
+
+		$registrofase = RegistroFaseUsuario::find($commitment->codigo_registro_fase_usuario);
+		if(!$registrofase instanceof RegistroFaseUsuario) {
+			abort(500);
+		}
+
+		$registrofase->codigo_estado = Estado::getState('linked');
+		$registrofase->save();
+
+		return redirect()->route('marketplace.index');
 	}
 
 	/**
@@ -77,17 +95,19 @@ class CartaCompromisoController extends Controller
 
 			$data = [];
 			$data['data'] = $dataCommitment;
+			$data['title'] = "Carta de compromiso";
 
 			// Get Register phase two for the categories
 			$oldRegister = RegistroFaseUsuario::where('codigo_usuario',$dataCommitment->codigo_usuario)->where('codigo_fase',Fase::getIdPhase('two_challenge'))->first();
 			$data['categories'] = CategoriaProducto::getCategoriesList($oldRegister->codigo_registro_fase_usuario);
-
+			$llave_deacceso = DetalleVoucher::getVoucherByUser();
+			$data['valor_llave_acceso'] = $llave_deacceso->valor_detalle_voucher;
 			// Export pdf
 			$pdf = App::make('dompdf.wrapper');
 
 			switch ($dataCommitment->codigo_clase_emprendimiento) {
 				case ClaseEmprendimiento::getTypeClass('project'):
-					$pdf->loadHTML(view('reports.marketplace.innpulsa.cartacompromiso', $data)->render());
+					$pdf->loadHTML(view('reports.marketplace.innpulsa.cartacompromiso_project', $data)->render());
 				break;
 
 				case ClaseEmprendimiento::getTypeClass('company'):

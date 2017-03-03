@@ -19,9 +19,9 @@ class RegistroFaseUsuario extends Model {
 	 */
     protected $table = 'core.registro_fase_usuario';
 
-	public $timestamps = false;
+    protected $primaryKey = 'codigo_registro_fase_usuario';
 
-    public $incrementing = false;
+	public $timestamps = false;
 
 
     public function isValid($data)

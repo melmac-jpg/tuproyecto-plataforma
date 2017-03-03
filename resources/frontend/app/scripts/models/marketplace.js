@@ -51,7 +51,8 @@ app || (app = {});
             'entidad_usuario': 0,
             'nombre_entidad': '',
             'nickname_entidad': '',
-            'avg_purchase_user': 0
+            'avg_purchase_user': 0,
+            'message_categorias_marketplace': false
         },
 
         /**

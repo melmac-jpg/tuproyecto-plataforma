@@ -19,7 +19,7 @@ class Proyecto extends BaseModel {
    	protected $primaryKey = 'codigo_proyecto';
 
 	protected $fillable = array('nombre_proyecto','resumen_proyecto','codigo_clase_emprendimiento', 'identificacion_proyecto','imagen_proyecto', 'video_proyecto','descripcion_proyecto','facebook_proyecto','twitter_proyecto','linkedin_proyecto','pagina_web_proyecto','codigo_ciudad','codigo_categoria_clase_espacio');
-	
+
 	protected $nullable = ['codigo_ciudad', 'codigo_categoria_clase_espacio'];
 
     public static function getPrivacy($privacy)
@@ -160,11 +160,11 @@ class Proyecto extends BaseModel {
 		        if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
 		            App::abort(403);
 		        }
-		  
+
 		        $query->where('proyecto.codigo_usuario', '=', $codigo_usuario);
 		    	$query->where('proyecto_institucion.codigo_privacidad_contenido', '=', PrivacidadContenido::getPrivacy('public'));
     		break;
-    		
+
     		default:
 				$query->whereNotIn('proyecto.imagen_proyecto', [
 					'https://lh5.googleusercontent.com/-NzhKr_iafRU/VG5tNVnWJbI/AAAAAAAAKPk/I4uuQCQPJT4/w770-h343-no/proyecto_desarrollo.png',
@@ -181,12 +181,11 @@ class Proyecto extends BaseModel {
 		if(Input::has('category')){
 			$query->where('proyecto_institucion.codigo_categoria_proyecto', Input::get('category'));
 		}
-		
+
 		if(Input::has('grade')) {
 			$query->where('clase_emprendimiento.url_clase_emprendimiento', '=', Input::get('grade'));
 		}
-		// $query->whereIn('proyecto.codigo_clase_emprendimiento', [ClaseEmprendimiento::getClass('entrepreneurship'), ClaseEmprendimiento::getClass('company'), ClaseEmprendimiento::getClass('idea')]);
-		
+
    		$query->orderByRaw('important desc');
    		$query->orderBy('proyecto.contador_like','desc');
    		$query->orderBy('proyecto.contador_comentario','desc');
@@ -210,7 +209,7 @@ class Proyecto extends BaseModel {
 				$proyecto->nombre_clase_emprendimiento = $project->nombre_clase_emprendimiento;
 				$proyecto->identificacion_proyecto = $project->identificacion_proyecto;
 				$proyecto->resumen_proyecto = $project->resumen_proyecto;
-				
+
 				$proyecto->contador_comentario = $project->contador_comentario;
 				$proyecto->contador_like = $project->contador_like;
 
@@ -226,7 +225,7 @@ class Proyecto extends BaseModel {
 		$response->items = $projects;
    		return $response;
    	}
-   	
+
    	/**
 	 * Build Project.
 	*/
@@ -257,7 +256,7 @@ class Proyecto extends BaseModel {
 		$object->codigo_ciudad = $project->codigo_ciudad;
 		$object->nombre_ciudad = $project->nombre_ciudad;
 		$object->nombre_pais = $project->nombre_pais;
-		
+
 		$object->nombre_proyecto = ucfirst(strtolower($project->nombre_proyecto));
 		$object->resumen_proyecto = ucfirst(strtolower($project->resumen_proyecto));
 		$object->descripcion_proyecto =  $project->descripcion_proyecto;

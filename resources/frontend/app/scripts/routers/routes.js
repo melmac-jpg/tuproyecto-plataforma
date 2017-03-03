@@ -1407,8 +1407,8 @@ app || (app = {});
 		*/
 		getCommitmentMiddleware: function (compromiso) {
 
-			$('#form-commitment-middleware').off('click');
-			$('#form-commitment-middleware').on('click', function (event) {
+			$('#form-commitment-middleware :submit').off('click');
+			$('#form-commitment-middleware :submit').on('click', function (event) {
 				event.preventDefault();
 
 				var $elForm = $(event.target).closest('form');
