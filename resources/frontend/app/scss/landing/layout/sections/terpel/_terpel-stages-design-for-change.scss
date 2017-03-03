@@ -1,29 +1,31 @@
 %terpel-stages-design-for-change {
 	#stages-design-for-change {
 		background-color: #ffffff;
-		.stages-design-for-change-title {
-			color: $base;
-			margin-bottom: rem-calc(50);
-		}
+
 		.feel-color {
 			color: $terpel-feel-color;
 			margin-top: rem-calc(40);
 		}
+
 		.imagine-color {
 			color: $terpel-imagine-color;
 			margin-top: rem-calc(40);
 		}
+
 		.do-color {
 			color: $terpel-do-color;
 			margin-top: rem-calc(40);
 		}
+
 		.share-color {
 			color: $terpel-share-color;
 			margin-top: rem-calc(40);
 		}
+
 		.title-large {
 			margin-bottom: rem-calc(17);
 		}
+
 		.stages-boxes {
 			.stages-dfc-text {
 				.stages-dfc-slogans {

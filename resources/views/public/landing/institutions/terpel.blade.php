@@ -1,7 +1,7 @@
 <!-- descripción de institución -->
-<section id="institution-description" class="block-vpadding-both">
-	<div class="strip-title-white title-section-land text-center">
-		<h2 class="title-medium institution-description-title">DISEÑA EL CAMBIO</h2>
+<section id="institution-description" class="section-land block-vpadding-both">
+	<div class="strip-title-white title-section-land text-center paragraph-vpadding-both">
+		<h2 class="title-section-land">Diseña el cambio</h2>
 	</div>
 	<div class="row">
 		<div class="medium-12 columns">
@@ -18,13 +18,11 @@
 			</div>
 		</div>
 		<div class="mobile-12 tablet-12 medium-8 columns">
-			<h3 class="title-medium reg-title">Reto Diseña el Cambio 2016</h3>
+			<h3 class="title-medium reg-title">Reto Diseña el Cambio 2017</h3>
 
-			<p class="text-paragraph-normal inst-reg-paragraph">Para participar este año, el grupo de estudiantes debe seguir los 4 pasos de <a href="">DISEÑA EL CAMBIO</a></p><p>e inscribir el proyecto que representará a la institución en Diseña el Cambio Colombia- Fundación Terpel. Pueden participar los estudiantes de la institución de diferentes grados o solo los de un curso, y con el apoyo del profesor y <a href="">esta guía</a> realizarán cada paso. Las evidencias de las actividades hechas en los pasos las van subiendo en ésta plataforma mientras van avanzando en el desarrollo del proyecto.</p>
+			<p class="text-paragraph-normal inst-reg-paragraph">Para participar este año, el grupo de estudiantes debe seguir los 4 pasos de <a href="">DISEÑA EL CAMBIO </a>e inscribir el proyecto que representará a la institución en Diseña el Cambio Colombia- Fundación Terpel. Pueden participar los estudiantes de la institución de diferentes grados o solo los de un curso, y con el apoyo del profesor y <a href="">esta guía</a> realizarán cada paso. Las evidencias de las actividades hechas en los pasos las van subiendo en ésta plataforma mientras van avanzando en el desarrollo del proyecto.</p>
 
-			<p class="text-paragraph-normal"><a href="calendario"><em class="challenge-register-date"><b>Calendario 2017:</b> Apertura de inscripcion del proyectos: 10 de marzo</em></a><br><a href="calendario"><em class="challenge-register-date"><b>Cierre del registro:</b> 21 de septiembre<br></em></a><a href="calendario"><em class="challenge-register-date"><b>Registro evidencia de proyectos:</b> Marzo 10 a septiembre 21<br></em></a>
-
-			<em class="challenge-register-note">Durante este tiempo las IE deben registrar el desarrollo y resultados de cada paso del proyecto en esta plataforma virtual.</em></p>
+			<p class="text-paragraph-normal"><a href="calendario"><em class="challenge-register-date"><b>Calendario 2017:</b> Apertura de inscripcion del proyectos: 10 de marzo</em></a><br><a href="calendario"><em class="challenge-register-date"><b>Cierre del registro:</b> 21 de septiembre<br></em></a><a href="calendario"><em class="challenge-register-date"><b>Registro evidencia de proyectos:</b> Marzo 10 a septiembre 21</em></a></p>
 
 			<a href="http://disenaelcambio.fundacionterpel.org/register" class="button large thin-text terpel-magenta radius btn-lowerc">REGISTRA TU PROYECTO</a>
 			<h4 class="text-paragraph-small paragraph-vpadding-top">Si tienes problemas para diligenciar el formulario en línea puedes <a class="reg-form-download" href="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/documents/terpel/Formulario_de_registro_off_line_2016.doc">descargar aquí el Formulario de Registro</a> y una vez diligenciado por favor envíalo con las evidencias al correo <b><a href="mailto:disenaelcambio@terpel.com" target="_top">disenaelcambio@terpel.com<a/></b></h4>
@@ -32,9 +30,9 @@
 	</div>
 </section>
 <!-- etapas - design for change -->
-<section id="stages-design-for-change" class="block-vpadding-both">
-	<div class="strip-title-white title-section-land text-center">
-		<h2 class="title-medium stages-design-for-change-title">Proceso para realizar la aventura</h2>
+<section id="stages-design-for-change" class="section-land block-vpadding-both">
+	<div class="strip-title-white title-section-land text-center paragraph-vpadding-both">
+		<h2 class="title-section-land">Proceso para realizar la aventura</h2>
 	</div>
 	<div class="row">
 		<div class="small-12 columns">
@@ -80,9 +78,9 @@
 	</div>
 </section>
 <!-- proyectos destacados -->
-<section id="entrepreneurship" class="block-vpadding-both">
-	<div class="title-section-land text-center">
-		<h2 class="title-medium entrepreneurship-section-title">Proyectos destacados</h2>
+<section id="entrepreneurship" class="section-land block-vpadding-both">
+	<div class="title-section-land text-center paragraph-vpadding-both">
+		<h2 class="title-section-land">Proyectos destacados</h2>
 	</div>
 	<div class="row">
 		<div class="small-12 columns">
@@ -137,9 +135,9 @@
 	</div>
 </section>
 <!-- cifras -->
-<section id="stats-numbers" class="block-vpadding-both">
-	<div class="title-section-land text-center">
-		<h2 class="title-medium stats-numbers-title">Diseña el Cambio en Colombia</h2>
+<section id="stats-numbers" class="section-land block-vpadding-both">
+	<div class="title-section-land text-center paragraph-vpadding-both">
+		<h2 class="title-section-land">Diseña el Cambio en Colombia</h2>
 	</div>
 	<div class="row">
 		<div class="small-12 columns">
