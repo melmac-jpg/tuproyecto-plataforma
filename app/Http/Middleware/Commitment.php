@@ -50,11 +50,10 @@ class Commitment
 		if ($this->auth->check() && !$this->shouldPassThrough($request) && !$request->ajax()) {
 			if($request->segment(1) == 'marketplace'){
 
-				// $dataCommitment = CartaCompromisoCompra::getDataCommitment();
-				// if($dataCommitment instanceof RegistroFaseUsuario){
-				// 	return redirect()->route('step.compromiso.create',['compromiso' => TuProyecto::encryptSrcParams([$dataCommitment->id_commitment])]);
-				// }
-				return redirect()->route('step.compromiso.edit',['compromiso' => TuProyecto::encryptSrcParams([''])]);
+				$dataCommitment = CartaCompromisoCompra::getDataCommitment();
+				if($dataCommitment instanceof RegistroFaseUsuario){
+					return redirect()->route('step.compromiso.create',['compromiso' => TuProyecto::encryptSrcParams([$dataCommitment->id_commitment])]);
+				}
 			}
 		}
 		return $next($request);
