@@ -10,7 +10,7 @@
 <div id="reset-account" class="recovery-pass wrapper-signin">
 	<div class="row">
 		<div class="small-12 tablet-4 tablet-centered columns">
-			<div id="reset-account-content" class="inner-signin panel-info">
+			<div id="reset-account-content" class="inner-signin panel-content radius">
 				@if($errors->any())
 			        <div data-alert class="alert-box-tp alert" style="display:block">
 						<i class="icon-alert"></i>
@@ -36,45 +36,39 @@
 							<p class="description-info text-center text-md">Ingresa tu nueva contraseña</p>
 						</div>
 					</div>
-					<div class="row collapse">
-						<div class="small-2 columns">
-					      <span class="prefix"><i class="mdi mdi-email"></i></span>
-					    </div>
-						<div class="small-10 columns">
+					<div class="row">
+						<div class="small-12 columns input-field">
+					    	<i class="prefix mdi mdi-email"></i>
 							{!! Form::text('correo_electronico', old('email'), array(
 								'required' => '',
 								'pattern' => 'email',
-								'placeholder' => 'E-mail'
+								'class' => 'validate'
 							)) !!}
-							<small class="error text-left">E-mail incorrecto.</small>
+							<label for="correo_electronico" data-error="E-mail incorrecto.">E-mail</label>
 						</div>
 					</div>
-					<div class="row collapse">
-						<div class="small-2 columns">
-					      <span class="prefix"><i class="mdi mdi-lock"></i></span>
-					    </div>
-						<div class="small-10 columns">
+					<div class="row">
+						<div class="small-12 columns input-field">
+							<i class="prefix mdi mdi-lock"></i>
 							{!! Form::password('password', array(
 								'id' => 'password',
 								'required' => '',
 								'pattern' => 'alpha_numeric',
-								'placeholder' => 'Contraseña',
+								'class' => 'validate'
 							)) !!}
-							<small class="error text-left">Campo obligatorio.</small>
+							<label for="password" data-error="Campo obligatorio.">Contraseña</label>
 						</div>
 					</div>
-					<div class="row collapse">
-						<div class="small-2 columns">
-					      <span class="prefix"><i class="mdi mdi-lock"></i></span>
-					    </div>
-						<div class="small-10 columns">
+					<div class="row">
+						<div class="small-12 columns input-field">
+							<i class="prefix mdi mdi-lock"></i>
 							{!! Form::password('password_confirmation', array(
 								'required' => '',
 								'pattern' => 'alpha_numeric',
-								'placeholder' => 'Confirmar contraseña',
-								'data-equalto' => 'password'
+								'data-equalto' => 'password',
+								'class' => 'validate'
 							)) !!}
-							<small class="error text-left">La contraseña no coincide</small>
+							<label for="password_confirmation" data-error="Las contraseñas no coincide.">Confirmar contraseña</label>
 						</div>
 					</div>
 					<div class="row">

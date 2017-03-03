@@ -99,7 +99,7 @@ app || (app = {});
 			this.listenTo( this.model, 'change:biografia_usuario', this.renderInfoSummary );
 			this.listenTo( this.model, 'change:facebook_usuario change:twitter_usuario change:linkedin_usuario', this.renderInfoSocials );
 
-			// this.listenTo( this.model, 'request', this.loadSpinner );
+			this.listenTo( this.model, 'request', this.loadSpinner );
 			this.listenTo( this.model, 'sync', this.responseServer );
 
 			// Events Listener custome
@@ -642,8 +642,11 @@ app || (app = {});
 		/**
 		* Load spinner on the request
 		*/
-		loadSpinner: function () {
-			 window.Misc.setSpinner( this.$el );
+		loadSpinner: function (model, resp, opts) {
+
+			if( this.model.changed['url_nickname'] ) {
+				window.Misc.setSpinner( this.$el );
+			}
 		},
 
 		/**

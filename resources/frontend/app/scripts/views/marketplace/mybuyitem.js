@@ -14,7 +14,7 @@ app || (app = {});
         tagName: 'li',
         template: _.template( ($('#my-buy-item-list-tpl').html() || '') ),
         events: {
-            // 
+            //
         },
 
         /**
@@ -37,17 +37,22 @@ app || (app = {});
             this.$el.html( this.template(attributes) );
 
             // Instance of Buttons Actions Purchase
-            this.buttonsActions = this.$('#buttons-purchase-action');
+            this.buttonsActions = this.$('.buttons-purchase-action');
 
             this.modelPurchase = this.model.clone();
 
-            this.buttonsMarketPlace = new app.MarketPlacePurchaseActionsView({
-                el: this.buttonsActions,
-                model: this.modelPurchase,
-                parameters: {
-                    tab: 'compras'
-                }
-            });
+            this.buttonsActions.each(function(index, element) {
+
+	            var buttonsMarketPlace = new app.MarketPlacePurchaseActionsView({
+	                el: element,
+	                model: this.modelPurchase,
+	                parameters: {
+	                    tab: 'compras',
+	                    index: index
+	                }
+	            });
+
+            }.bind(this));
 
             return this;
         }

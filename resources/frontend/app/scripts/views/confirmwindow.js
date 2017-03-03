@@ -9,115 +9,115 @@ app || (app = {});
 
 (function ($, window, document, undefined) {
 
-    app.ConfirmWindow = Backbone.View.extend({
+	app.ConfirmWindow = Backbone.View.extend({
 
-        el: '#modal-base-confirm-tp',
-        // template: _.template( ($('#project-confirm-remove-tpl').html() || '') ),
-        parameters: {
-            template: _.template( ($('#project-confirm-remove-tpl').html() || '') ),
-            titleConfirm: '',
-            onConfirm: null,
-            callBack: null,
-            dataFilter: {}
-        },
+		el: '#modal-base-confirm-tp',
+		// template: _.template( ($('#project-confirm-remove-tpl').html() || '') ),
+		parameters: {
+			template: _.template( ($('#project-confirm-remove-tpl').html() || '') ),
+			titleConfirm: '',
+			onConfirm: null,
+			callBack: null,
+			dataFilter: {}
+		},
 
-        /**
-        * Constructor Method
-        */
-        initialize : function(opts) {
-            // extends attributtes
-            if( opts !== undefined && _.isObject(opts.parameters) )
-                this.parameters = _.extend({}, this.parameters, opts.parameters );
+		/**
+		* Constructor Method
+		*/
+		initialize : function(opts) {
+			// extends attributtes
+			if( opts !== undefined && _.isObject(opts.parameters) )
+				this.parameters = _.extend({}, this.parameters, opts.parameters );
 
-            // Init attributes
-            this.configAlert = {
-                'wrapper': '#main-wrap',
-                'closeTime': 6000,
-                'speedOpen': 500,
-                'speedClose': 500
-            };
-        },
+			// Init attributes
+			this.configAlert = {
+				'wrapper': '#main-wrap',
+				'closeTime': 10000,
+				'speedOpen': 500,
+				'speedClose': 500
+			};
+		},
 
-        /*
-        * Render View Element
-        */
-        render: function() {
-            this.setElement(this.el);
+		/*
+		* Render View Element
+		*/
+		render: function() {
+			this.setElement(this.el);
 
-            var attributes = {};
+			var attributes = {};
 
-            // extend attributes confirm window
-            if( this.modal instanceof Backbone.Model ) _.extend(attributes, this.modal.toJSON(), this.parameters.dataFilter);
+			// extend attributes confirm window
+			if( this.modal instanceof Backbone.Model ) _.extend(attributes, this.modal.toJSON(), this.parameters.dataFilter);
 
-            // Change modal title and content
-            this.$el.find('.content-modal').html( this.parameters.template(attributes) );
-            this.$el.find('.inner-title-modal').html( this.parameters['titleConfirm'] );
-            this.$el.foundation('reveal', 'open');
+			// Change modal title and content
+			this.$el.find('.content-modal').html( this.parameters.template(attributes) );
+			this.$el.find('.inner-title-modal').html( this.parameters['titleConfirm'] );
+			this.$el.foundation('reveal', 'open');
 
-            // delegate events
-            this.stopListening();
-            this.undelegateEvents();
-            this.$el.off('click');
-            this.delegateEvents({
-                'click .confirm-action': 'onConfirm'
-            });
+			// delegate events
+			this.stopListening();
+			this.undelegateEvents();
+			this.$el.off('click');
+			this.delegateEvents({
+				'click .confirm-action': 'onConfirm'
+			});
 
-            return this;
-        },
+			return this;
+		},
 
-        /**
-        * Project Close Confirm
-        */
-        onConfirm: function (e) {
+		/**
+		* Project Close Confirm
+		*/
+		onConfirm: function (e) {
 
-            e.preventDefault();
-            var _this = this;
+			e.preventDefault();
+			var _this = this;
 
-            this.$el.foundation('reveal', 'close');
+			this.$el.foundation('reveal', 'close');
 
-            if( typeof this.parameters.onConfirm == 'function' ) {
-                this.parameters.onConfirm.call(null, this.parameters.dataFilter );
-            }else {
-                this.model.destroy({
-                    processData: true,
-                    wait: true,
-                    data: _.extend({ '_token': $('meta[name="csrf-token"]').attr('content')}, this.parameters.dataFilter),
-                    success: function(model, resp) {
+			if( typeof this.parameters.onConfirm == 'function' ) {
+				this.parameters.onConfirm.call(this, this.parameters.dataFilter );
+			}else {
+				this.model.destroy({
+					processData: true,
+					wait: true,
+					data: _.extend({ '_token': $('meta[name="csrf-token"]').attr('content')}, this.parameters.dataFilter),
+					success: function(model, resp) {
 
-                         // response success or error
-                        var type = resp.success ? 'success' : 'alert',
-                            text = resp.success ?
-                                (resp.message !== undefined ? resp.message : '...')
-                                : resp.errors;
+						 // response success or error
+						var type = resp.success ? 'success' : 'alert',
+							text = resp.success ?
+								(resp.message !== undefined ? resp.message : '...')
+								: resp.errors;
 
-                        if( _.isObject( resp.errors ) ) {
+						if( _.isObject( resp.errors ) ) {
 
-                            var listError = '<ul>';
+							var listError = '<ul>';
 
-                            $.each(resp.errors, function(field, item) {
-                                 listError += '<li>'+ item[0] +'</li>';
-                            });
-                            listError += '</ul>';
+							$.each(resp.errors, function(field, item) {
+								 listError += '<li>'+ item[0] +'</li>';
+							});
+							listError += '</ul>';
 
-                            text = listError;
-                        }
+							text = listError;
+						}
 
-                        var config = {
-                            'text': text,
-                            'type': type
-                        };
-                        _.extend( _this.configAlert, config );
+						var config = {
+							'text': text,
+							'type': type
+						};
+						_.extend( _this.configAlert, config );
 
-                        if( resp.success ){
-                            if( typeof _this.parameters.callBack == 'function' ) _this.parameters.callBack.call(null, true, _this.parameters.dataFilter);
-                        }else{
-                            window.Misc.showAlertBox( _this.configAlert );
-                            if( typeof _this.parameters.callBack == 'function' ) _this.parameters.callBack.call(null, false, _this.parameters.dataFilter);
-                        }
-                    }
-                });
-            }
-        }
+						if( resp.success ){
+							if( typeof _this.parameters.callBack == 'function' ) _this.parameters.callBack.call(null, true, _this.parameters.dataFilter);
+						}else{
+							window.Misc.showAlertBox( _this.configAlert );
+							if( typeof _this.parameters.callBack == 'function' ) _this.parameters.callBack.call(null, false, _this.parameters.dataFilter);
+						}
+					}
+				});
+			}
+		}
    });
 
 })(jQuery, this, this.document);

@@ -7,9 +7,13 @@
 	}
 
 	// my purchases list
-	ul.list-my-purchases, ul.list-my-sales  {
+	ul.list-my-purchases, ul.list-my-sales {
 
 		.item-wrap-list {
+
+			.content-item-list {
+				padding-bottom: rem-calc(25);
+			}
 
 			.bottom-item-list {
 				border-top: 1px solid $hr-border-color;
@@ -77,7 +81,7 @@
 			}
 		}
 
-		#buttons-purchase-action, #buttons-sale-action {
+		#buttons-purchase-action, #buttons-sale-action, .buttons-purchase-action, .buttons-sale-action,  {
 			.button, button {
 				background-color: transparent;
 				border: none;

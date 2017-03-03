@@ -1468,6 +1468,40 @@
 
 			return matchesFun;
 		}
+
+		/**
+		* calculate average stars
+		* @param average Number|String
+		* @return Number 0 - 5
+		*/
+		,	inStar: function (average) {
+			average = parseFloat(average);
+
+			if( average >= 4.3 && average <= 5 ) return 5;
+			if( average >= 3.3 && average <= 4.2 ) return 4;
+			if( average >= 2.3 && average <= 3.2 ) return 3;
+			if( average >= 1.3 && average <= 2.2 ) return 2;
+			if( average >= 0.3 && average <= 1.2 ) return 1;
+
+			return 0;
+		}
+
+		/**
+		* calculate average stars
+		* @param average Number|String
+		* @return Number 0 - 5
+		*/
+		,	inStarHalf: function (average) {
+			average = parseFloat(average);
+
+			if( average >= 4.3 && average < 4.8 ) return 5;
+			if( average >= 3.3 && average < 3.8 ) return 4;
+			if( average >= 2.3 && average < 2.8 ) return 3;
+			if( average >= 1.3 && average < 1.8 ) return 2;
+			if( average >= 0.3 && average < 0.8 ) return 1;
+
+			return 0;
+		}
 	};
 
 	window.Misc = new Misc();

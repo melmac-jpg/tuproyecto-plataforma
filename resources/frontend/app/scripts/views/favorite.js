@@ -26,10 +26,12 @@ app || (app = {});
 		* Constructor method
 		*/
 		initialize: function (opts) {
-
 			// Extend parameters custome
 			if( opts !== undefined && _.isObject(opts.parameters) )
 				this.parameters = _.extend({}, this.parameters, opts.parameters);
+
+			// Initialize attributes
+			this.$modalLogin = $('#modal-login');
 
 			// Events Listener
 			this.listenTo( this.model, 'change:favorito_auth', this.render );
@@ -67,12 +69,18 @@ app || (app = {});
 
 			e.preventDefault();
 
-			if( !this.$el.hasClass('disabled') ) {
-				this.model.save({
-	                '_token': $('meta[name="csrf-token"]').attr('content'),
-	                'srcparams': this.parameters['srcparams'],
-	                'favorito_auth': !this.model.get('favorito_auth')
-	            }, {patch: true});
+			if( window.Misc.checkSession(false) ) {
+
+				if( !this.$el.hasClass('disabled') ) {
+					this.model.save({
+		                '_token': $('meta[name="csrf-token"]').attr('content'),
+		                'srcparams': this.parameters['srcparams'],
+		                'favorito_auth': !this.model.get('favorito_auth')
+		            }, {patch: true});
+				}
+
+			} else {
+				this.$modalLogin.foundation('reveal','open');
 			}
 		},
 

@@ -51,7 +51,7 @@ app || (app = {});
             }) );
             this.configAlert = {
                 'wrapper': '#main-wrap',
-                'closeTime': 6000,
+                'closeTime': 20000,
                 'speedOpen': 500,
                 'speedClose': 500
             };
@@ -77,6 +77,7 @@ app || (app = {});
             this.listenTo( this.activitiesList, 'add', this.addOneActivity );
             this.listenTo( this.advisorsList, 'add', this.addOneAdviser );
             this.listenTo( this.deliverablesList, 'add', this.addOneDeliverable );
+            this.listenTo( this.deliverablesList, 'remove', this.removeDeliverable );
 
             // Events customize
             this.on( 'beforeRender', this.beforeRender );
@@ -341,9 +342,17 @@ app || (app = {});
 			});
 
 			this.$wrapperDeliverables.append( view.render().el );
+			this.$('#deliverables_required').val( this.deliverablesList.length || '' );
 
 			// reset fieldset inputs
 			this.resetFields( this.$formCreate.find('[name="fields_agreement_deliverables"]') );
+		},
+
+		/**
+		* run when it's remove a deliverable
+		*/
+		removeDeliverable: function () {
+			this.$('#deliverables_required').val( this.deliverablesList.length || '' );
 		},
 
 		/**

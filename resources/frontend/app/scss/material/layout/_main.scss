@@ -126,6 +126,7 @@
 			@extend %marketplace-purchase !optional;
 			@extend %marketplace-mypurchases !optional;
 			@extend %marketplace-createproduct !optional;
+			@extend %marketplace-evaluation !optional;
 		}
 	}
 
@@ -264,4 +265,5 @@
 	@extend %remind-form !optional;
 	@extend %reset-form !optional;
 	@extend %deactivation-account-form !optional;
+	@extend %general-middleware !optional;
 }

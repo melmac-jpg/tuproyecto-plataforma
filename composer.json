@@ -15,7 +15,9 @@
         "leafo/scssphp": "0.0.12",
         "lord/laroute" : "2.*",
         "algolia/algoliasearch-client-php": "1.7.*",
-        "predis/predis": "^1.0"
+        "predis/predis": "^1.0",
+	    "jenssegers/mongodb": "^3.0",
+        "barryvdh/laravel-dompdf": "^0.7.0"
     },
     "require-dev": {
         "fzaninotto/faker": "~1.4",

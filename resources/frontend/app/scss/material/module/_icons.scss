@@ -44,6 +44,7 @@ $material-transition-icon-delay: 0s !default;
 	line-height: 1;
 	color: $color;
 	background-color: $bgcolor;
+	text-align: center;
 	@if $padding { padding: $padding; }
 	@if $font-size { font-size: $font-size; }
 	@include border-radius(50%);
@@ -395,6 +396,8 @@ $material-transition-icon-delay: 0s !default;
 	margin: 0;
 }
 
+// standard circle icon
+// --------------------
 .icon-circle {
 	@include icon-circle(
 		$colors-custom: true,
@@ -402,6 +405,9 @@ $material-transition-icon-delay: 0s !default;
 		$has-transition: true
 	);
 }
+
+// circle icon transparent
+// -----------------------
 .icon-circle-o {
 	@include icon-circle(
 		$color: $iron,
@@ -411,6 +417,9 @@ $material-transition-icon-delay: 0s !default;
 		$has-transition: true
 	);
 }
+
+// material design icon
+// --------------------
 .md-circle {
 	@include icon-circle(
 		$color: $white,
@@ -420,6 +429,8 @@ $material-transition-icon-delay: 0s !default;
 	);
 }
 
+// contoured circle
+// ----------------
 .circle-outline {
 	@include icon-circle(
 		$color: $sky-blue,
@@ -479,6 +490,8 @@ $material-transition-icon-delay: 0s !default;
 	}
 }
 
+// roles circle icons
+// ------------------
 .circle-entrepreneurship {
 	@include icon-circle(
 		$font-size: rem-calc(20),
@@ -515,5 +528,30 @@ $material-transition-icon-delay: 0s !default;
 			background-color: $white;
 			color: $color-mentor;
 		}
+	}
+}
+
+// action hover circle
+// hover circle icon close
+// -----------------------
+.action-hover-circle, .close-hover-circle {
+	@include icon-circle(
+		$font-size : rem-calc(24),
+		$padding : rem-calc(2),
+		$color : $gray-base,
+		$bgcolor : transparent,
+		$colors-custom : true,
+		$sizes-custom : true,
+		$has-transition : true
+	);
+	border: none;
+	margin: 0;
+
+	&:hover, &:focus {
+		@include icon-circle(
+			$color : $gray-base,
+			$bgcolor: $gray-concrete
+		);
+		text-decoration: none;
 	}
 }

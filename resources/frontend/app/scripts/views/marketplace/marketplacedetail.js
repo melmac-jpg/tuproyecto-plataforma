@@ -40,6 +40,7 @@ app || (app = {});
 			this.favoriteModel = new app.FavoriteModel();
 			this.gallery = new app.AttachmentList();
 			this.offerModel = new app.OfferModel();
+			this.$modalLogin = $('#modal-login');
 			this.$modalBase = $('#modal-base-tp');
 			this.$modalImageCrop = $('#modal-image-product');
 			this.configAlert = {
@@ -222,18 +223,16 @@ app || (app = {});
 			this.galleryImages.trigger('getdata');
 
 			// likes
-			if( window.Misc.checkSession(false) ) {
-				//to render like link for post
-				this.likeLinkView = new window.app.LikeView({
-					el: this.$likeLink,
-					collection: this.likeList,
-					attributes: {
-						'data-srcparams': this.model.get('srcparams')
-					}
-				});
+			//to render like link for post
+			this.likeLinkView = new window.app.LikeView({
+				el: this.$likeLink,
+				collection: this.likeList,
+				attributes: {
+					'data-srcparams': this.model.get('srcparams')
+				}
+			});
 
-				this.likeLinkView.$countLikes = this.$countLikes;
-			}
+			this.likeLinkView.$countLikes = this.$countLikes;
 
 			// instance favorite
 			this.favoriteView = new app.FavoriteView({
@@ -252,7 +251,10 @@ app || (app = {});
 		* Load spinner on the request
 		*/
 		loadSpinner: function () {
-			 window.Misc.setSpinner( this.$el );
+
+			if( this.model.changed['url_producto'] !== undefined ) {
+				window.Misc.setSpinner( this.$el );
+			}
 		},
 
 		/**
@@ -589,64 +591,70 @@ app || (app = {});
 
 			e.preventDefault();
 
-			var _this = this,
-				data = window.Misc.formToJson(this.$('#form-buy-product')),
-				offerData = _.pick(data, 'unidades', 'precio_oferta', '_token');
-
-			offerData['codigo_producto'] = this.model.get('codigo_producto');
-
-			// validate fieldset inputs
-			if( !this.validateFields() )
-				return;
-
 			// Confirm Offer
-			this.confirmOffer = new app.ConfirmWindow({
-				model: this.model,
-				parameters: {
-					template: _.template( ($('#product-confirm-offer-tpl').html() || '') ),
-					titleConfirm : '¿Estás seguro que quieres ofertarlo?',
-					onConfirm: function () {
-						_this.offerModel.save(offerData, {
-							wait: true,
-							success: function(model, resp) {
-								// response success or error
-								var type = resp.success ? 'success' : 'alert',
-									text = resp.success ?
-										(resp.message !== undefined ? resp.message : '...')
-										: resp.errors;
+			if( window.Misc.checkSession(false) ) {
 
-								if( _.isObject( resp.errors ) ){
+				var _this = this,
+					data = window.Misc.formToJson(this.$('#form-buy-product')),
+					offerData = _.pick(data, 'unidades', 'precio_oferta', '_token');
 
-									var listError = '<ul>';
+				offerData['codigo_producto'] = this.model.get('codigo_producto');
 
-									$.each(resp.errors, function(field, item) {
-										 listError += '<li>'+ item[0] +'</li>';
-									});
-									listError += '</ul>';
+				// validate fieldset inputs
+				if( !this.validateFields() )
+					return;
 
-									text = listError;
-								}
+				this.confirmOffer = new app.ConfirmWindow({
+					model: this.model,
+					parameters: {
+						template: _.template( ($('#product-confirm-offer-tpl').html() || '') ),
+						titleConfirm : '¿Estás seguro que quieres ofertarlo?',
+						onConfirm: function () {
+							_this.offerModel.save(offerData, {
+								wait: true,
+								success: function(model, resp) {
+									// response success or error
+									var type = resp.success ? 'success' : 'alert',
+										text = resp.success ?
+											(resp.message !== undefined ? resp.message : '...')
+											: resp.errors;
 
-								var config = {
-									'text': text,
-									'type': type
-								};
-								_.extend( _this.configAlert, config );
+									if( _.isObject( resp.errors ) ){
 
-								if( resp.success !== undefined ) {
-									if( resp.success ){
-										window.Misc.redirect( window.Misc.urlFull(Route.route( 'marketplace.compras.success', {purchase: resp.codigo_compra} )) );
-				                        return;
-									}else{
-										window.Misc.showAlertBox( _this.configAlert );
+										var listError = '<ul>';
+
+										$.each(resp.errors, function(field, item) {
+											 listError += '<li>'+ item[0] +'</li>';
+										});
+										listError += '</ul>';
+
+										text = listError;
+									}
+
+									var config = {
+										'text': text,
+										'type': type
+									};
+									_.extend( _this.configAlert, config );
+
+									if( resp.success !== undefined ) {
+										if( resp.success ){
+											window.Misc.redirect( window.Misc.urlFull(Route.route( 'marketplace.compras.success', {purchase: resp.codigo_compra} )) );
+					                        return;
+										}else{
+											window.Misc.showAlertBox( _this.configAlert );
+										}
 									}
 								}
-							}
-						});
+							});
+						}
 					}
-				}
-			});
-			this.confirmOffer.render();
+				});
+				this.confirmOffer.render();
+
+			}else {
+				this.$modalLogin.foundation('reveal','open');
+			}
 		},
 
 		/**
