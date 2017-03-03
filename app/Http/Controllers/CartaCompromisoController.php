@@ -11,7 +11,7 @@ use DB, Lang, Log, Auth, App;
 
 use TuProyecto;
 
-use App\CartaCompromisoCompra, App\ClaseEmprendimiento, App\RegistroFaseUsuario, App\CategoriaProducto, App\Fase;
+use App\CartaCompromisoCompra, App\ClaseEmprendimiento, App\RegistroFaseUsuario, App\CategoriaProducto, App\Fase, App\Estado;
 
 class CartaCompromisoController extends Controller
 {
@@ -51,7 +51,25 @@ class CartaCompromisoController extends Controller
 	 */
 	public function store(Request $request)
 	{
-		//
+		// Decrypt src-params
+		list($codigo_carta_compromiso) = TuProyecto::decryptSrcParams($request->codigo_carta_compromiso);
+		if(!$codigo_carta_compromiso || !is_numeric($codigo_carta_compromiso)) {
+			abort(403);
+		}
+		$commitment = CartaCompromisoCompra::find($codigo_carta_compromiso);
+		if(!$commitment instanceof CartaCompromisoCompra) {
+			abort(500);
+		}
+
+		$registrofase = RegistroFaseUsuario::find($commitment->codigo_registro_fase_usuario);
+		if(!$registrofase instanceof RegistroFaseUsuario) {
+			abort(500);
+		}
+
+		$registrofase->codigo_estado = Estado::getState('linked');
+		$registrofase->save();
+
+		return redirect()->route('marketplace.index');
 	}
 
 	/**

@@ -27,7 +27,7 @@
 								<div class="wrap-description-persistent text-center">
 									<p class="text-center text-dmd normal-text"><strong>Tatiana Pérez,</strong> <a href="{{ URL::route('step.compromiso.show',['compromiso' => $compromiso]) }}" target='_blank'>descarga y lee la carta de compromiso</a>. Si estás de acuerdo con lo pactado acepta las condicionespara tener acceso a los servicios</p>
 
-									<input type="hidden" name="codio_carta_compromiso" value="{{ $compromiso }}">
+									<input type="hidden" name="codigo_carta_compromiso" value="{{ $compromiso }}">
 								</div>
 							</div>
 						</div>
