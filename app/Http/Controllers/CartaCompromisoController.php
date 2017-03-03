@@ -30,7 +30,7 @@ class CartaCompromisoController extends Controller
 	 */
 	public function index()
 	{
-		// return view('core.middleware.commitment');
+		abort(404);
 	}
 
 	/**
@@ -40,7 +40,7 @@ class CartaCompromisoController extends Controller
 	 */
 	public function create(Request $request)
 	{
-		return view('core.middleware.commitment')->with('id_commitment', $request->get('id_comment'));
+		//
 	}
 
 	/**
@@ -107,7 +107,7 @@ class CartaCompromisoController extends Controller
 	 */
 	public function edit($id)
 	{
-		//
+		return view('core.middleware.commitment')->with('compromiso', $id);
 	}
 
 	/**

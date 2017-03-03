@@ -869,7 +869,7 @@
 	@if( Auth::check() )
 		{{-- item my buy list --}}
 		<script type="text/template" id="my-buy-item-list-tpl">
-			<div style="position:relative" class="clearfix">
+			<div style="position:relative;height:100%" class="clearfix">
 				<div class="item-wrap-list radius">
 					<div class="top-item-list no-border">
 						<a href="<%= Route.route('marketplace.show', {'marketplace': url_producto}) %>" class="item-thumb">
@@ -1034,7 +1034,7 @@
 
 		{{-- item My Sales list --}}
 		<script type="text/template" id="my-sales-item-list-tpl">
-			<div style="position:relative" class="clearfix">
+			<div style="position:relative;height:100%" class="clearfix">
 				<div class="item-wrap-list radius">
 					<div class="top-item-list no-border">
 						<a href="<%= Route.route('marketplace.show', {'marketplace': url_producto}) %>" class="item-thumb">
