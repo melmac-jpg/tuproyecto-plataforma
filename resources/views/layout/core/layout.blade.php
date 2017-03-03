@@ -6,10 +6,10 @@
 <head>
 	@include('public.meta')
 
-	{!! HTML::style('css/vendor.min.78c189ee0a8106ce.css') !!}
+	{!! HTML::style('css/vendor.min.71dc28c40a8a4a15.css') !!}
 
 	@if( !in_array(Request::segment(1), ['muro', 'foro']) )
-		{!! HTML::style('css/application.db4f341cc3944e33.css') !!}
+		{!! HTML::style('css/application.d3125ef1877a20b5.css') !!}
 	@else
 		{!! HTML::style('css/app.be82c2ce2fd537ee.css') !!}
 	@endif
@@ -25,6 +25,15 @@
 
 	{{-- Modernizr --}}
 	{!! HTML::script('js/vendor/modernizr.min.js') !!}
+
+	<script>
+		/**
+		* default image
+		* @parem imgEl Element
+		* @param imgDefault String default image url
+		*/
+		function imageDefault (imgEl, imgDefault) { imgDefault || (imgDefault = ''); if (imgEl.getAttribute('src') != imgDefault) imgEl.setAttribute('src', imgDefault); }
+	</script>
 
 </head>
 <body>
@@ -102,8 +111,8 @@
     <script>window.document.url = "{{ URL::to('/') }}";</script>
     {{-- Libraries so: jQuery, foundation, underscore, backbone --}}
 
-	{!! HTML::script('js/vendor/vendor.min.af529053cf5ec812.js') !!}
-	{!! HTML::script('js/app.min.f520efa51560c2f1.js') !!}
+	{!! HTML::script('js/vendor/vendor.min.f00677edcedeb6c0.js') !!}
+	{!! HTML::script('js/app.min.fb69eb553c54fd69.js') !!}
 
 	@if (Auth::check() && $app->environment('production'))
 		{{-- Realtime script --}}

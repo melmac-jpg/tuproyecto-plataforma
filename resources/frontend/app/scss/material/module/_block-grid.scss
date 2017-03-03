@@ -24,7 +24,7 @@ $breakpoint-grid-queries:
   unquote($xlarge-up),
   unquote($xxlarge-up);
 
-[class*="block-grid-"] {
+[class*="block-grid-"]:not(.slick-slider) {
 
 	display: table;
 	@include flexbox((

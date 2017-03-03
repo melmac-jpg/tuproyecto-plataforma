@@ -108,7 +108,7 @@ app || (app = {});
         */
         responseServer: function ( target, resp, opts ) {
 
-            if( !target.length )
+            if( target instanceof Backbone.Collection && !target.length )
                 this.$noResults.fadeIn('fast');
 
             window.Misc.removeSpinner({

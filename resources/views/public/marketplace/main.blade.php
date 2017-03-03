@@ -214,6 +214,7 @@
 											</p>
 										</div>
 									</div>
+									<hr class="h-hollow-top">
 								</div>
 							@endif
 
@@ -296,7 +297,7 @@
 													{{-- Render Pagination--}}
 												</div>
 												<div class="content-data-list">
-													@include('public.noresults')
+													@include('public.noresults', ['message' => 'No tiene compras realizadas.'])
 													<ul id='my-purchases-list' class="mobile-block-grid-1 small-block-grid-2 tablet-block-grid-4 browse-list-mask list-my-purchases">
 														<!-- Render mypurchases list -->
 													</ul>
@@ -312,7 +313,7 @@
 														{{-- Render Pagination--}}
 													</div>
 													<div class="content-data-list">
-														@include('public.noresults')
+														@include('public.noresults', ['message' => 'No tiene ventas.'])
 														<ul id='my-sales-list' class="mobile-block-grid-1 small-block-grid-2 tablet-block-grid-4 browse-list-mask list-my-sales">
 															<!-- Render mysales list -->
 														</ul>
