@@ -25,7 +25,8 @@ app || (app = {});
             //Init Attributes
 
             // Events Listener
-            this.listenTo( this.model, "change", this.render );
+            this.listenTo( this.model, "change:codigo_compra", this.render );
+            this.listenTo( this.model, 'change:state_purchase', this.statePurchase );
         },
 
         /*
@@ -39,13 +40,11 @@ app || (app = {});
             // Instance of Buttons Actions Purchase
             this.buttonsActions = this.$('.buttons-purchase-action');
 
-            this.modelPurchase = this.model.clone();
-
             this.buttonsActions.each(function(index, element) {
 
 	            var buttonsMarketPlace = new app.MarketPlacePurchaseActionsView({
 	                el: element,
-	                model: this.modelPurchase,
+	                model: this.model,
 	                parameters: {
 	                    tab: 'compras',
 	                    index: index
@@ -55,6 +54,22 @@ app || (app = {});
             }.bind(this));
 
             return this;
+        },
+
+        /**
+		* when changed the purchase state
+        */
+        statePurchase: function (model, value) {
+
+        	// remove element when cancel offer
+        	if( this.model.get('state_purchase') == 'rejected' || this.model.get('state_purchase') == 'removed' ) {
+        		this.remove();
+        	}
+
+        	// reload element when the purchase state change to confirm
+        	if( this.model.changed['state_purchase'] === 'confirm' ) {
+        		this.render();
+        	}
         }
     });
 

@@ -15,12 +15,17 @@
 							</span>
 						</div>
 						<div class="description-content text-center">
-							<h5 class="gray-dark-text title-info">¡Felicitaciones, has finalizado tu compra!</h5>
-							<p class="text-md light-text">Solo debes comunicarte con tu vendedor para arreglar el pago y el envío.</p>
-
-							<span class="text-md light-text">Tu número de compra:</span>
-							<br>
-							<span class="sky-blue-text">{{ $purchase->codigo_compra }}</span>
+							<h5 class="gray-dark-text title-info">
+								{{ $purchase->codigo_estado == App\Estado::getState('offer') ? transtp('marketplace.offer.success') : transtp('marketplace.purchase.success') }}
+							</h5>
+							<p class="text-md light-text">
+								{{ $purchase->codigo_estado == App\Estado::getState('offer') ? transtp('marketplace.offer.instructions') : transtp('marketplace.purchase.instructions') }}
+							</p>
+							@if($purchase->codigo_estado != App\Estado::getState('offer'))
+								<span class="text-md light-text">Tu número de compra:</span>
+								<br>
+								<span class="sky-blue-text">{{ $purchase->codigo_compra }}</span>
+							@endif
 						</div>
 					</div>
 				</div>

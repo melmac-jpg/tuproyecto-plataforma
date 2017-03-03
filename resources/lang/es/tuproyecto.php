@@ -52,7 +52,14 @@ return [
 			'confirmed' => 'Has aceptado el acuerdo registrado por el proveedor, deberás esperar a que iNNpulsa Colombia apruebe el acuerdo al que han llegado. Recibirás una notificación en tu correo cuando esto acurra.'
 		],
 
+		'purchase' => [
+			'success' => '¡Felicitaciones, has finalizado tu compra!',
+			'instructions' => 'Solo debes comunicarte con tu vendedor para acordar el pago y el envío.'
+		],
+
 		'offer' => [
+			'success' => '¡Felicitaciones, has realizado una oferta!',
+			'instructions' => 'Recibirás una notificación cuando el vendedor acepte o rechace tu oferta.',
 			'confirmed' => 'Oferta confirmada, sera notificado el comprador para continuar con el proceso.',
 			'rejected' => 'Oferta rechazada, sera notificado al comprador.'
 		]

@@ -91,4 +91,9 @@
 	<script type="text/template" id="purchase-confirm-offer-tpl">
 		<p>¿Desea validar esta oferta?</p>
 	</script>
+
+	{{-- section Confirm Offer Product --}}
+	<script type="text/template" id="purchase-confirm-cancel-tpl">
+		<p>¿Desea cancelar la compra?</p>
+	</script>
 @stop
