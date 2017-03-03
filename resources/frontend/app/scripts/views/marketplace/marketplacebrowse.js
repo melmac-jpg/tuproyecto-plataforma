@@ -97,7 +97,8 @@ app || (app = {});
 							// filter new data
 							_this.trigger('getdata', _.extend({
 								type: _this.parameters.dataFilter['type'],
-								v: _this.parameters.dataFilter['v']
+								v: _this.parameters.dataFilter['v'],
+								orderBy: _this.parameters.dataFilter['orderBy'] || ''
 							}, newDataFilter), true);
 						},
 						'dataFilter': _.extend({}, delete _.clone(_this.parameters.dataFilter).type )

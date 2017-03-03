@@ -9,7 +9,7 @@ use Validator, Input, Auth, DB, Lang, App;
 
 use TuProyecto;
 
-use App\Estado, App\ClaseProducto;
+use App\Estado, App\ClaseProducto, App\TipoPago;
 
 class Producto extends BaseModel {
 
@@ -268,7 +268,7 @@ class Producto extends BaseModel {
 	public static function getProductUrl($product)
 	{
 		$query = Producto::query();
-		$query->select('producto.codigo_categoria_prod_insti','producto.domicilio_producto','producto.codigo_producto', 'nombre_producto', DB::raw("COALESCE(imagen_producto, '".config('tuproyecto.no_image')."') as imagen_producto"), 'descripcion_producto', 'url_producto','nombre_categoria_producto', 'producto.contador_like','precio_producto', 'cantidad_producto', 'producto.codigo_clase_producto','nombre_categoria_producto', 'producto.codigo_iva_producto','valor_iva_producto', DB::raw("(CASE usuario.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN usuario.nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE usuario.nombre_usuario END) as nombre_usuario"),'nombre_ciudad','nombre_pais','rol_usuario_institucion','usuario.profesion_usuario','usuario.nickname_usuario','usuario.imagen_usuario','resumen_producto','nombre_clase_producto','clase_producto.manejo_unidades','producto.codigo_usuario','producto.codigo_estado','entity.nickname_usuario as nickname_entidad', 'entity.nombre_usuario as nombre_entidad', 'producto_entidad.codigo_usuario as entidad_usuario', 'usuario.promedio_evaluacion_compra_usuario as avg_purchase_user',
+		$query->select('validacion_categorias_marketplace', 'producto.codigo_categoria_prod_insti','producto.domicilio_producto','producto.codigo_producto', 'nombre_producto', DB::raw("COALESCE(imagen_producto, '".config('tuproyecto.no_image')."') as imagen_producto"), 'descripcion_producto', 'url_producto', 'categoria_producto.codigo_categoria_producto', 'nombre_categoria_producto', 'producto.contador_like','precio_producto', 'cantidad_producto', 'producto.codigo_clase_producto', 'producto.codigo_iva_producto','valor_iva_producto', DB::raw("(CASE usuario.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN usuario.nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE usuario.nombre_usuario END) as nombre_usuario"),'nombre_ciudad','nombre_pais','rol_usuario_institucion','usuario.profesion_usuario','usuario.nickname_usuario','usuario.imagen_usuario','resumen_producto','nombre_clase_producto','clase_producto.manejo_unidades','producto.codigo_usuario','producto.codigo_estado','entity.nickname_usuario as nickname_entidad', 'entity.nombre_usuario as nombre_entidad', 'producto_entidad.codigo_usuario as entidad_usuario', 'usuario.promedio_evaluacion_compra_usuario as avg_purchase_user',
 			(Auth::check() ? DB::raw(sprintf('%s %s', Producto::$raw_product, 'as state_product')) : DB::raw('\'\' as state_product')),
 			// Favorite
 			(Auth::check() ?
@@ -283,9 +283,15 @@ class Producto extends BaseModel {
 		$query->join('core.clase_producto', 'producto.codigo_clase_producto', '=', 'clase_producto.codigo_clase_producto');
     	$query->leftJoin('core.iva_producto', 'producto.codigo_iva_producto', '=', 'iva_producto.codigo_iva_producto');
 
+    	$query->join('core.usuario_institucion', function($join) {
+			$join->on('usuario_institucion.codigo_usuario', '=', 'producto.codigo_usuario')
+				->where('usuario_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
+        });
+		$query->join('param.institucion', 'usuario_institucion.codigo_institucion', '=', 'institucion.codigo_institucion');
+
         $query->join('core.categoria_producto_insti', function($join) {
             $join->on('producto.codigo_categoria_prod_insti', '=', 'categoria_producto_insti.codigo_categoria_prod_insti')
-                ->where('categoria_producto_insti.codigo_institucion', '=', RegistroSesion::getInstitution())
+                ->on('categoria_producto_insti.codigo_institucion', '=', 'institucion.codigo_institucion')
                 ->where('categoria_producto_insti.codigo_estado', '=', Estado::getState('active'));
         });
         $query->join('core.categoria_producto', 'categoria_producto_insti.codigo_categoria_producto', '=', 'categoria_producto.codigo_categoria_producto');
@@ -304,11 +310,6 @@ class Producto extends BaseModel {
 				->where('producto_institucion.codigo_estado', '=', Estado::getState('active'));
       	});
 
-		$query->join('core.usuario_institucion as usuario_institucion', function($join) {
-			$join->on('usuario_institucion.codigo_usuario', '=', 'usuario.codigo_usuario')
-				->where('usuario_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
-        });
-
 		if(Auth::check()) {
 			$query->leftjoin('core.wishlist_producto', function($join) {
 				$join->on('wishlist_producto.codigo_producto', '=', 'producto.codigo_producto')
@@ -323,12 +324,13 @@ class Producto extends BaseModel {
 	/**
 	 * Build Producto.
 	*/
-   	public static function buildProduct($product)
+   	public static function buildProduct($product, $vcategories = false)
    	{
 		$object = new \stdClass();
 		$object->codigo_producto = TuProyecto::encryptSrcParams([$product->codigo_producto]);
 		$object->imagen_producto = $product->imagen_producto;
 		$object->id_producto = $product->codigo_producto;
+		$object->validacion_categorias_marketplace = $product->validacion_categorias_marketplace;
 
 		$object->nombre_producto = $product->nombre_producto;
 		$object->descripcion_producto =  $product->descripcion_producto;
@@ -366,6 +368,10 @@ class Producto extends BaseModel {
 		$object->entidad_usuario = $product->entidad_usuario;
 		$object->url_profile = $product->usuario->getProfileUrl();
 		$object->owner = (Auth::check() && Auth::user()->codigo_usuario == $product->codigo_usuario) ? true : false;
+
+		// Validate virtual coin categories
+		$object->message_categorias_marketplace = ($vcategories && $product->validacion_categorias_marketplace) ? (!in_array($product->codigo_categoria_producto, TipoPago::getCategoriasMarketplace()) ? true : false ) : false;
+
 		// Secure srcparams
 		$object->srcparams = TuProyecto::encryptSrcParams([$product->codigo_producto, Recurso::getResource('producto.gestion')]);
 		return $object;

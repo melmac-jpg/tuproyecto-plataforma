@@ -35,6 +35,7 @@ $box-shadow-browse-item: $box-shadow-item !default;
 @mixin browse-item-base( $bg: $bg-browse-item, $box-shadow: $box-shadow-browse-item ) {
 	float: left;
 	width: 100%;
+	height: 100%;
 	background-color: $bg;
 	// overflow: hidden;
 	@include box-shadow($box-shadow);

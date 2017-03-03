@@ -73,46 +73,6 @@ Route::group(['middleware' => 'auth'], function()
 	*/
 	Route::group(['prefix' => 'mentoria'], function()
 	{
-		// Route::group(['prefix' => '{rol?}', 'where' => ['rol' => 'emprendedor|mentor']], function()
-		// {
-		// 	Route::resource('preguntas', 'AsesoriaController', ['only' => ['index']]);
-
-			// /*
-			// | Prefix Mentoring Sessions
-			// */
-			// Route::group(['prefix' => 'sesiones'], function()
-			// {
-			// 	// Evaluation
-			// 	Route::resource('evaluacion', 'EvaluacionMentoriaController', ['only' => ['index','create','store']]);
-			// 	Route::resource('calificacion', 'CalificacionTareaController', ['only' => ['index','create','store']]);
-
-			// });
-			// Route::resource('sesiones', 'MentoriaController', ['only' => ['index']]);
-			// Route::get('sesiones/{sesiones}', ['as' => 'mentoria.{rol?}.sesiones.show', 'uses' => 'MentoriaController@showUrl']);
-
-			// Route::resource('disponibilidad', 'MentoriaController', ['only' => ['index']]);
-		// });
-
-		// /*
-		// | Prefix Mentoring Sessions
-		// */
-		// Route::group(['prefix' => 'sesiones'], function()
-		// {
-		// 	// Evaluation
-		// 	Route::group(array('prefix' => 'evaluacion'), function()
-		// 	{
-		// 		Route::resource('sesion', 'EvaluacionMentoriaController', ['only' => ['index','create','store']]);
-		// 	});
-		// 	Route::resource('item', 'ItemGeneralMentoriaController', ['only' => ['index']]);
-		// 	// Calification
-		// 	Route::group(array('prefix' => 'calificacion'), function()
-		// 	{
-		// 		Route::resource('tarea', 'CalificacionTareaController', ['only' => ['index','create','store']]);
-		// 	});
-		// 	Route::resource('tarea', 'TareaMentoriaController', ['only' => ['index','store','destroy']]);
-		// });
-		// Route::resource('sesiones', 'MentoriaController', ['only' => ['index', 'show', 'update','destroy']]);
-
 		/*
 		| Prefix Mentoring Answers
 		*/
@@ -470,7 +430,7 @@ Route::group(['prefix' => 'step', 'middleware' => 'auth'], function()
 {
 	Route::resource('terminos', 'TerminosController', ['only' => ['index', 'store']]);
 	Route::get('confirmar', ['as' => 'step.confirmar', 'uses' => 'UsuarioController@confirm']);
-	Route::resource('compromiso', 'CartaCompromisoController', ['only' => ['index', 'show', 'store']]);
+	Route::resource('compromiso', 'CartaCompromisoController', ['only' => ['index', 'edit', 'show', 'store']]);
 });
 
 /*

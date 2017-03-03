@@ -114,13 +114,14 @@
 		<fieldset class="panel-section-form" name="fields_agreement_deliverables">
 			<div class="row">
 				<div class="small-12 columns">
-					<h4 class="thin-header sky-blue-text">Entregables acordados</h4>
+					<h4 class="thin-header sky-blue-text">Entregables acordados <em class="required-msg lighter-text gray-dark-text text-xmd"><span class="alert-text">*</span> Agrega mínimo un entregable</em></h4>
 					<p class="clean-bottom gray-dark-text text-md">Describir de manera clara y concisa cada uno de los entregables para la presentación del servicio.</p>
 
 					<div class="row">
 						<div class="small-12 columns input-field">
 							<textarea name="descripcion_entregable" id="descripcion_entregable" cols="50" rows="2" pattern="min_char_textarea" class="materialize-textarea" data-abide-validator="maxWords" data-maxlen="200" required data-abide-ignore></textarea>
 							<label for="descripcion_entregable">Descripción</label>
+
 						</div>
 					</div>
 				</div>
@@ -134,6 +135,8 @@
 
 		<div class="row">
 			<div class="small-12 columns">
+				<input type="hidden" name="deliverables_required" id="deliverables_required" value="" required>
+				<small class="error text-center">Debes agregar mínimo un entregable</small>
 				<table id="sale-agreement-deliverables" class="strip-separate align-top responsive-table">
 					<tbody>
 						{{-- Render items deliverable:id = item-agreement-sale-deliverable-tpl --}}

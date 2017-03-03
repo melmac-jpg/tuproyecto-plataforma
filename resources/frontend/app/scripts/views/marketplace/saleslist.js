@@ -36,7 +36,6 @@ app || (app = {});
             this.listenTo( this.collection, 'reset', this.addAll );
             this.listenTo( this.collection, 'request', this.loadSpinner);
             this.listenTo( this.collection, 'sync', this.responseServer);
-
         },
 
         /*
@@ -108,7 +107,7 @@ app || (app = {});
         */
         responseServer: function ( target, resp, opts ) {
 
-            if( !target.length )
+            if( target instanceof Backbone.Collection && !target.length )
                 this.$noResults.fadeIn('fast');
 
             window.Misc.removeSpinner({

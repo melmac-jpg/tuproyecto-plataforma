@@ -27,7 +27,7 @@
 			@foreach(App\TipoPago::getTypes() as $type)
 				<div class="row">
 					<div class="small-12 columns text-center">
-						<input name="payment" id="payment-{{ $type->codigo_tipo_pago }}" type="radio" class= "payment" value="{{ $type->codigo_tipo_pago }}" {{ session("payment_$purchase->codigo_compra") == $type->codigo_tipo_pago ? 'checked' : ''  }}>
+						<input name="payment" id="payment-{{ $type->codigo_tipo_pago }}" type="radio" class="payment-type" value="{{ $type->codigo_tipo_pago }}" {{ session("payment_$purchase->codigo_compra") == $type->codigo_tipo_pago ? 'checked' : ''  }}>
 						<label for="payment-{{ $type->codigo_tipo_pago }}" class="">
 							<span class="text-md dark-text lighter-text">{{ $type->nombre_tipo_pago }} <span class="light-text">{{ $type->descripcion_tipo_pago ? '('.$type->descripcion_tipo_pago.')' : '' }}</span></span>
 						</label>

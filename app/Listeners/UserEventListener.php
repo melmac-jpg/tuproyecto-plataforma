@@ -13,7 +13,7 @@ class UserEventListener
     /**
      * Handle user login events.
      */
-    public function onUserLogin($user) 
+    public function onUserLogin($user)
     {
         try {
             $institution = Institucion::findOrFail( RegistroSesion::getInstitution() );
@@ -27,6 +27,7 @@ class UserEventListener
             // User status institution
             $userInstitution = UsuarioInstitucion::getUserInstitution($user->codigo_usuario, $user->codigo_institucion);
             session(['_user_status' => $userInstitution->codigo_estado]);
+
             // Validate account activation
             if(in_array($userInstitution->codigo_estado, [Estado::getState('removed')])) {
                 UsuarioInstitucion::where('codigo_institucion', $userInstitution->codigo_institucion)->where('codigo_usuario', $userInstitution->codigo_usuario)
@@ -52,7 +53,7 @@ class UserEventListener
 
             // CheckUser on Broadcast
             event(new CheckUser($user));
-            
+
         }catch(\Predis\Connection\ConnectionException $e){
             Log::error( sprintf('Broadcasting server: %s, %s.', $e->getMessage(), 'onUserLogin') );
         }

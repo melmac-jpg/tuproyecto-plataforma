@@ -15,7 +15,9 @@ app || (app = {});
 		events: {
 			'click .cancel-sale': 'onCancel',
 			'click .confirm-sale': 'onConfirmed',
-			'click .evaluation-sales': 'onEvaluation'
+			'click .evaluation-sales': 'onEvaluation',
+			'click .confirm-offer': 'onConfirmOffer',
+			'click .cancel-offer': 'onCancelOffer'
 		},
 		parameters: {
 			tab: '',
@@ -48,13 +50,12 @@ app || (app = {});
 			// Init Attributes
 
 			// Events Listener
-			this.listenTo( this.model, 'change', this.render );
+			this.listenTo( this.model, 'change:state_purchase', this.render );
 			this.listenTo( this.model, 'request', this.loadSpinner );
 			this.listenTo( this.model, 'sync', this.responseServer );
 			this.on( 'beforeRender', this.beforeRender );
 			this.on( 'afterRender', this.afterRender );
 
-			// Render
 			this.render();
 		},
 
@@ -83,7 +84,15 @@ app || (app = {});
 		*/
 		afterRender: function () {
 
-			var _this = this;
+			// reload plugins
+			this.ready();
+		},
+
+		/**
+		* reload plugins and trigger libraries
+		*/
+		ready: function () {
+
 			// reflow foundation plugins
 			if( _.has($.fn, 'foundation') ){
 				this.$el.foundation('abide');
@@ -135,11 +144,24 @@ app || (app = {});
 				'_token': $('meta[name="csrf-token"]').attr('content')
 			};
 
-			this.model.save( data, {patch: true, wait:true,
-				success: function (model, resp, opts) {
-					_this.onEvaluation(e);
+			// Confirm cancel
+			this.confirmCancel = new app.ConfirmWindow({
+				model: this.model,
+				parameters: {
+					template: _.template( ($('#purchase-confirm-cancel-tpl').html() || '') ),
+					titleConfirm : '¡Cancelar la compra!',
+					onConfirm: function () {
+						var _self = this;
+
+						this.model.save(data, {patch: true, wait:true,
+							success: function (model, resp, opts) {
+								_this.onEvaluation(e);
+							}
+						});
+					}
 				}
-			} );
+			});
+			this.confirmCancel.render();
 		},
 
 		/**
@@ -163,6 +185,9 @@ app || (app = {});
 			});
 		},
 
+		/**
+		* get purchase evaluation
+		*/
 		onEvaluation: function(e){
 			e.preventDefault();
 
@@ -172,6 +197,111 @@ app || (app = {});
 					{ trigger: true }
 				);
 			}
+		},
+
+		/**
+		* confirm purchase offer
+		*/
+		onConfirmOffer: function (e) {
+			e.preventDefault();
+
+			var offerData = {
+				'codigo_compra': this.model.get('codigo_compra'),
+				'state_purchase': this.model.get('state_purchase'),
+				'_token': $('meta[name="csrf-token"]').attr('content'),
+				'confirm_offer': true,
+				titleConfirm: '¡Aceptar oferta!'
+			};
+
+			// Confirm offer
+			this.responseOffer(offerData);
+		},
+
+		/**
+		* cancel purchase offer
+		*/
+		onCancelOffer: function (e) {
+			e.preventDefault();
+
+			var offerData = {
+				'codigo_compra': this.model.get('codigo_compra'),
+				'state_purchase': this.model.get('state_purchase'),
+				'_token': $('meta[name="csrf-token"]').attr('content'),
+				'confirm_offer': false,
+				titleConfirm: '¡Cancelar oferta!'
+			};
+
+			// Cancel offer
+			this.responseOffer(offerData);
+		},
+
+		/**
+		* response to the purchase offer
+		* @param offerData Object, offer confirm data
+		*/
+		responseOffer: function (offerData) {
+			offerData || (offerData = {});
+
+			var _this = this,
+				optsData = {
+					titleConfirm : '¿Confirmar oferta?',
+				};
+
+			_.extend(optsData, offerData);
+
+			// Confirm Offer
+			this.confirmOffer = new app.ConfirmWindow({
+				model: this.model,
+				parameters: {
+					template: _.template( ($('#purchase-confirm-offer-tpl').html() || '') ),
+					titleConfirm : optsData.titleConfirm,
+					onConfirm: function () {
+						var _self = this;
+
+						this.model.save(_.omit(offerData, 'titleConfirm'), {
+							wait: true,
+							patch: true,
+							success: function(model, resp) {
+								// response success or error
+								var type = resp.success ? 'success' : 'alert',
+									text = resp.success ?
+										(resp.message !== undefined ? resp.message : '...')
+										: resp.errors;
+
+								if( _.isObject( resp.errors ) ){
+
+									var listError = '<ul>';
+
+									$.each(resp.errors, function(field, item) {
+										 listError += '<li>'+ item[0] +'</li>';
+									});
+									listError += '</ul>';
+
+									text = listError;
+								}
+
+								var config = {
+									'text': text,
+									'type': type,
+									'closeTime': 12000
+								};
+								_.extend( _self.configAlert, config );
+
+								if( resp.success !== undefined ) {
+									window.Misc.showAlertBox( _self.configAlert );
+								}
+
+								//complete proccess
+								window.Misc.removeSpinner({
+									'wrap': _this.$el,
+									'direct': false
+								});
+							}
+						});
+					}
+				}
+			});
+			this.confirmOffer.render();
 		},
 
 		/**

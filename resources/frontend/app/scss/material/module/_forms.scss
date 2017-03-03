@@ -732,7 +732,7 @@ form {
 		> input[type="radio"], input[type="checkbox"] {
 
 			&[data-invalid] + label {
-				color: $input-error-color;
+				color: $input-error-color !important;
 			}
 
 			// Custom Error message
@@ -833,19 +833,26 @@ form {
 			min-width: 100%;
 		}
 
-		.select-dropdown.dropdown-content {
-			white-space: nowrap;
-			width: auto !important;
-		}
-
 		@media #{$tablet-up} {
-			.select-dropdown.active {
-				max-width: rem-calc(640);
+			.select-dropdown {
+				&.active {
+					max-width: rem-calc(640);
+				}
+				&.dropdown-content {
+					white-space: nowrap;
+					width: auto !important;
+				}
 			}
 		}
 		@media #{$medium-up} {
-			.select-dropdown.active {
-				max-width: rem-calc(800);
+			.select-dropdown {
+				&.active {
+					max-width: rem-calc(800);
+				}
+				&.dropdown-content {
+					white-space: nowrap;
+					width: auto !important;
+				}
 			}
 		}
 	}
@@ -1670,8 +1677,6 @@ ul.list-info-editing {
 
 		.select2-dropdown {
 			min-width: auto;
-			white-space: nowrap;
-			width: auto !important;
 			@include opacity(1);
 
 			&.select2-dropdown--below {
@@ -1704,6 +1709,8 @@ ul.list-info-editing {
 			max-width: rem-calc(640);
 
 			.select2-dropdown {
+				// white-space: nowrap;
+				width: auto !important;
 				max-width: rem-calc(640);
 			}
 		}
@@ -1713,6 +1720,8 @@ ul.list-info-editing {
 			max-width: rem-calc(800);
 
 			.select2-dropdown {
+				// white-space: nowrap;
+				width: auto !important;
 				max-width: rem-calc(800);
 			}
 		}

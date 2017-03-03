@@ -7,11 +7,18 @@
 	}
 
 	// my purchases list
-	ul.list-my-purchases, ul.list-my-sales  {
+	ul.list-my-purchases, ul.list-my-sales {
 
 		.item-wrap-list {
+			padding-bottom: rem-calc(54);
+
+			.content-item-list {
+				padding-bottom: rem-calc(25);
+			}
 
 			.bottom-item-list {
+				position: absolute;
+    		bottom: 0px;
 				border-top: 1px solid $hr-border-color;
 				margin: 0;
 				padding: rem-calc(10 17);

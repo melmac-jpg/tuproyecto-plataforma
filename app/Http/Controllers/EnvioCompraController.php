@@ -38,7 +38,7 @@ class EnvioCompraController extends Controller
      */
     public function create()
     {
-        // 
+        //
     }
 
     /**
@@ -49,7 +49,7 @@ class EnvioCompraController extends Controller
      */
     public function store(Request $request)
     {
-        // 
+        //
     }
 
     /**
@@ -71,7 +71,7 @@ class EnvioCompraController extends Controller
      */
     public function edit(Request $request, $id)
     {
-        // Decrypt src-params
+    	// Decrypt src-params
         list($codigo_compra) = TuProyecto::decryptSrcParams($id);
         if(!$codigo_compra || !is_numeric($codigo_compra)) {
             abort(403);
@@ -82,9 +82,9 @@ class EnvioCompraController extends Controller
             abort(404);
         }
 
-        // Validate secure transaction, only the buyer   
+        // Validate secure transaction, only the buyer
         if( !in_array(Auth::user()->codigo_usuario, [$purchase->codigo_usuario]) ) {
-            abort(403);   
+            abort(403);
         }
 
         $product = Producto::find($purchase->codigo_producto);
@@ -117,11 +117,11 @@ class EnvioCompraController extends Controller
                 abort(404);
             }
 
-            // Validate secure transaction, only the buyer   
+            // Validate secure transaction, only the buyer
             if( !in_array(Auth::user()->codigo_usuario, [$purchase->codigo_usuario]) ) {
-                abort(403);   
+                abort(403);
             }
-        
+
             try {
                 if($request->has('shipping-type')) {
                     $request->session()->put("shipping_$purchase->codigo_compra", $request->get('shipping-type'));

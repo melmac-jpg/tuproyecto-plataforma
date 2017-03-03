@@ -155,7 +155,7 @@ class ProductoController extends Controller {
 		}
 
 		if (Request::ajax()) {
-			$response = Producto::buildProduct($product);
+			$response = Producto::buildProduct($product, true);
 			$response->averagepurchase = $product->usuario->getAveragePurchase(Compra::getTypeUser('purchaser'));
 			return Response::json($response);
 		}

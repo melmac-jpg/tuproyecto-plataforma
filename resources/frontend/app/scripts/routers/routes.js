@@ -66,7 +66,8 @@ app || (app = {});
 			'notificaciones(/)': 'getNotificationMain',
 			'discusion/:discusion': 'getDiscussion',
 			'evaluacion/:evaluacion(?*queryString)': 'getEvaluationProject',
-			'evaluacion(/)(?*queryString)': 'getEvaluationProjectsMain'
+			'evaluacion(/)(?*queryString)': 'getEvaluationProjectsMain',
+			'step/compromiso/:compromiso/edit': 'getCommitmentMiddleware'
 		},
 
 		/**
@@ -205,7 +206,7 @@ app || (app = {});
 		start: function () {
 			var config = { pushState: true };
 
-			if( document.domain.search(/(192.168.1.19|localhost)/gi) != '-1' )
+			if( document.domain.search(/(192.168.1.17|localhost)/gi) != '-1' )
 				config.root = '/plataforma/public/';
 
 			Backbone.history.start( config );
@@ -1399,6 +1400,34 @@ app || (app = {});
             this.projectEvaluationModel.fetch({
                 data: {phase: queries.phase}
             });
+		},
+
+		/**
+		* show commitment middleware
+		*/
+		getCommitmentMiddleware: function (compromiso) {
+
+			$('#form-commitment-middleware').off('click');
+			$('#form-commitment-middleware').on('click', function (event) {
+				event.preventDefault();
+
+				var $elForm = $(event.target).closest('form');
+
+				// Confirm commitment
+				this.confirmCommitment = new app.ConfirmWindow({
+					// model: this.model,
+					parameters: {
+						template: _.template( "¿Esta seguro de que leyó y valido toda la información registrada en el acuerdo? Una vez aceptado el acuerdo no puede ser modificado" ),
+						titleConfirm: '¿Acepta el compromiso?',
+						onConfirm: function () {
+							var _self = this;
+
+							$elForm.submit();
+						}
+					}
+				});
+				this.confirmCommitment.render();
+			});
 		}
 
 	}) );

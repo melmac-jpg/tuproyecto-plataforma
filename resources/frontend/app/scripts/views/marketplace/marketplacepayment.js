@@ -12,7 +12,7 @@ app || (app = {});
     app.MarketplacePaymentView = Backbone.View.extend({
         el: '#content-purchase-marketplace',
         events: {
-            'click .payment': 'onPayment'
+            'click .payment-type': 'onPayment'
         },
         parameters: {
             'purchase' : 'purchase',
@@ -51,61 +51,53 @@ app || (app = {});
 
             var payment = $(e.currentTarget).val(),
             	_this = this;
-            // switch( parseInt($(e.currentTarget).val()) ) {
-            //     case window._tp.getTypePayment['voucher']:
 
-                   		this.loadSpinner();
+       		this.loadSpinner();
+            $.ajax({
+                type: "GET",
+                url: window.Misc.urlFull( Route.route('marketplace.compras.validvoucher', {purchase: _this.parameters.purchase}) ),
+                data: { payment: payment },
+                dataType: "json",
+                success: function (data ) {
+                    // response success or error
+                    var text = data.success ? '' : data.errors,
+                    type = data.success ? 'success' : 'alert';
 
-                        $.ajax({
-                            type: "GET",
-                            url: window.Misc.urlFull( Route.route('marketplace.compras.validvoucher', {purchase: _this.parameters.purchase}) ),
-                            data: { payment: payment },
-                            dataType: "json",
-                            success: function (data ) {
-                                // response success or error
-                                var text = data.success ? '' : data.errors,
-                                type = data.success ? 'success' : 'alert';
+                    if( _.isObject( data.errors ) ){
 
-                                if( _.isObject( data.errors ) ){
+                        var listError = '<ul>';
 
-                                    var listError = '<ul>';
-
-                                    $.each(data.errors, function(field, item) {
-                                         listError += '<li>'+ item[0] +'</li>';
-                                    });
-                                    listError += '</ul>';
-
-                                    text = listError;
-                                }
-
-                                var config = {
-                                    'text': text,
-                                    'type': type
-                                };
-                                _.extend( _this.configAlert, config );
-
-                                // complete proccess
-                                window.Misc.removeSpinner({
-                                    'wrap': _this.$el,
-                                    'direct': false,
-                                    'callback': (function (conf, resp) {
-                                        return function () {
-                                            if(resp.success) {
-                                                $('#form-purchase-payment').find(':submit').removeClass('disabled');
-                                            }else{
-                                                window.Misc.showAlertBox( conf );
-                                                $('#form-purchase-payment').find(':submit').addClass('disabled');
-                                            }
-                                        }
-                                    })(_this.configAlert, data)
-                                });
-                            }
+                        $.each(data.errors, function(field, item) {
+                             listError += '<li>'+ item[0] +'</li>';
                         });
-                //     break;
-                // default:
-                //     $('#form-purchase-payment').find(':submit').removeClass('disabled');
-                // break;
-            // }
+                        listError += '</ul>';
+
+                        text = listError;
+                    }
+
+                    var config = {
+                        'text': text,
+                        'type': type
+                    };
+                    _.extend( _this.configAlert, config );
+
+                    // complete proccess
+                    window.Misc.removeSpinner({
+                        'wrap': _this.$el,
+                        'direct': false,
+                        'callback': (function (conf, resp) {
+                            return function () {
+                                if(resp.success) {
+                                    $('#form-purchase-payment').find(':submit').removeClass('disabled');
+                                }else{
+                                    window.Misc.showAlertBox( conf );
+                                    $('#form-purchase-payment').find(':submit').addClass('disabled');
+                                }
+                            }
+                        })(_this.configAlert, data)
+                    });
+                }
+            });
         }
     });
 
