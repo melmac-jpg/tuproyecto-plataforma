@@ -48,6 +48,7 @@ class Commitment
 	public function handle($request, Closure $next)
 	{
 		if ($this->auth->check() && !$this->shouldPassThrough($request) && !$request->ajax()) {
+
 			if($request->segment(1) == 'marketplace')
 			{
 				$dataCommitment = CartaCompromisoCompra::getDataCommitment();
