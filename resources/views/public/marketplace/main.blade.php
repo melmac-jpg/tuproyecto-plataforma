@@ -352,14 +352,6 @@
 							<a href="<%- Route.route('marketplace.show', {'marketplace': url_producto}) %>" title="<%- nombre_producto %>" class="dark-text is-hovered">
 								<%- nombre_producto %>
 							</a>
-<<<<<<< HEAD
-						</h5>
-						<p class="text-md thin-text"><%- window.Misc.maxLen(resumen_producto, 200) %>
-							<ul class="no-bullet options-bottom-item">
-								<li>
-									<span class="dark-text bold-text"><%- precio_producto > 0 ? precio_producto : ''%></span>
-									<span class="dark-text bold-text"><%- puntos_producto > 0 ? 'Pts'+puntos_producto : ''%></span>
-=======
 						</h6>
 						<p class="desc-trending-product text-md thin-text ellipsis"><%- resumen_producto %></p>
 
@@ -400,7 +392,6 @@
 											<i class="mdi mdi-star-circle mdi-24 sky-blue vtop tip-top radius" data-tooltip aria-haspopup="true" title="Destacado"></i>
 										</li>
 									</ul>
->>>>>>> dc72c3ecc670da5fc6191fa7fc85eaeb823203c1
 								</li>
 								<li class="text-right">
 									<a href="<%- Route.route('marketplace.show', {'marketplace': url_producto}) %>" class="inst-color-secondary upper-text text-md normal-text">Adquirir</a>
