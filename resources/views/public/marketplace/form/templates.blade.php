@@ -222,12 +222,14 @@
 					</div>
 				</li>
 			<% } %>
-			<li>
-				<div data-alert class="notice-box-tp gray-dark info radius">
-					<i class="icon-alert white-text"></i>
-					<span class="white-text reset-case-text normal-text text-sm">Este producto no está cubierto por las llaves de acceso que tienes asignadas <span class="gray-base-text text-sm">(puedes continuar con el proceso de compra y efectuar otra forma de pago)</span></span>
-				</div>
-			</li>
+			<% if(message_categorias_marketplace) { %>
+				<li>
+					<div data-alert class="notice-box-tp gray-dark info radius">
+						<i class="icon-alert white-text"></i>
+						<span class="white-text reset-case-text normal-text text-sm">Este producto no está cubierto por las llaves de acceso que tienes asignadas <span class="gray-base-text text-sm">(puedes continuar con el proceso de compra y efectuar otra forma de pago)</span></span>
+					</div>
+				</li>
+			<% } %>
 			<li>
 				<div class="panel-section-form gray-light-alt-bg">
 					<div class="row valign-middle">
