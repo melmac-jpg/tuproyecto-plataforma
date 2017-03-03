@@ -14,44 +14,80 @@ app || (app = {});
         tagName: 'li',
         template: _.template( ($('#my-sales-item-list-tpl').html() || '') ),
         events: {
-            // 
+            //
         },
 
         /**
         * Constructor Method
         */
-        initialize: function(){
+        initialize: function() {
 
             //Init Attributes
 
             // Events Listener
-            this.listenTo( this.model, "change", this.render );
+            this.listenTo( this.model, "change:codigo_compra", this.render );
+            this.listenTo( this.model, 'change:state_purchase', this.statePurchase );
         },
 
         /*
         * Render View Element
         */
-        render: function(){
+        render: function() {
 
             var attributes = this.model.toJSON();
             this.$el.html( this.template(attributes) );
 
             // Instance of Buttons Actions Purchase
+            this.buttonsActions = this.$('.buttons-sale-action');
 
-            this.buttonsActions = this.$('#buttons-sale-action');
+            this.buttonsActions.each(function(index, element) {
 
-            this.modelPurchase = this.model.clone();
-
-            this.buttonsMarketPlace = new app.MarketPlaceSaleActionsView({
-                el: this.buttonsActions,
-                model: this.modelPurchase,
-                parameters: {
-                    tab: 'ventas' 
-                }
-            });
+	            var buttonsMarketPlace = new app.MarketPlaceSaleActionsView({
+	                el: element,
+	                model: this.model,
+	                parameters: {
+	                    tab: 'ventas',
+	                    index: index
+	                }
+	            });
+            }.bind(this));
 
             return this;
-        }
+        },
+
+        /**
+		* when changed the purchase state
+        */
+        statePurchase: function (model, value) {
+
+        	// remove element when cancel offer
+        	if( this.model.get('state_purchase') == 'rejected' ) {
+        		this.remove();
+        	}
+
+        	// reload element when the purchase state change to confirm
+        	if( this.model.changed['state_purchase'] === 'confirm' ) {
+        		this.render();
+        	}
+        },
+
+    	/**
+		* remove element
+    	*/
+    	remove: function () {
+
+    		var _this = this;
+
+    		this.$el.fadeOut('fast', function() {
+    			_this.$el.remove();
+    			_this.stopListening();
+
+    			// remove model into collection
+    			// _this.model.collection.remove(_this.model, {silent:true});
+    		});
+
+    		return this;
+    	}
     });
 
 })(jQuery, this, this.document);

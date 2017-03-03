@@ -9,7 +9,7 @@
 <div id="remind-account" class="recovery-pass wrapper-signin">
 	<div class="row">
 		<div class="small-12 tablet-4 tablet-centered columns">
-			<div id="remind-account-content" class="inner-signin panel-info">
+			<div id="remind-account-content" class="inner-signin panel-content radius">
 				@if($errors->any())
 			        <div data-alert class="alert-box-tp alert" style="display:block">
 						<i class="icon-alert"></i>
@@ -32,7 +32,7 @@
 					</div>
 				@endif
 
-				{!! Form::open(['url' => 'password/email', 'data-abide' => '', 'class' => 'text-center']) !!}
+				{!! Form::open(['url' => 'password/email', 'data-abide' => '']) !!}
 					<div class="row">
 						<div class="small-12 columns">
 
@@ -45,17 +45,15 @@
 							<p class="description-info text-center text-md">Introduce tu dirección de correo electrónico.</p>
 						</div>
 					</div>
-					<div class="row collapse">
-						<div class="small-2 columns">
-							<span class="prefix"><i class="mdi mdi-email"></i></span>
-						</div>
-						<div class="small-10 columns">
+					<div class="row">
+						<div class="small-12 columns input-field">
+							<i class="prefix mdi mdi-email"></i>
 							{!! Form::text('correo_electronico', old('email'), array(
 								'required' => '',
 								'pattern' => 'email',
-								'placeholder' => 'E-mail'
+								'class' => 'validate'
 							)) !!}
-							<small class="error text-left">Campo obligatorio.</small>
+							<label for="correo_electronico" data-error="Campo obligatorio o e-mail incorrecto">E-mail</label>
 						</div>
 					</div>
 					<div class="row">

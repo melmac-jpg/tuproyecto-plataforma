@@ -26,6 +26,17 @@ class ClaseEmprendimiento extends Model {
 		endswitch;
 	}
 
+	public static function getTypeClass($class) {
+		switch ($class) :
+			case 'idea': return 1;
+			case 'project': return 2;
+			case 'group': return 3;
+			case 'company': return 4;
+			case 'entrepreneurship': return 5;
+			default: return 'Not class identified';
+		endswitch;
+	}
+
 	public static function getClasses()
 	{
 		$cache = sprintf('_%s_%s', 'classes_project', RegistroSesion::getInstitution());

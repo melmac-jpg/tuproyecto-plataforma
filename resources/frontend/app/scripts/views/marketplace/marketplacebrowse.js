@@ -18,7 +18,7 @@ app || (app = {});
 		},
 		parameters: {
 			tab: 'browse',
-			dataFilter: {}
+			dataFilter: {v:'list'}
 		},
 
 		/**
@@ -97,7 +97,8 @@ app || (app = {});
 							// filter new data
 							_this.trigger('getdata', _.extend({
 								type: _this.parameters.dataFilter['type'],
-								v: _this.parameters.dataFilter['v']
+								v: _this.parameters.dataFilter['v'],
+								orderBy: _this.parameters.dataFilter['orderBy'] || ''
 							}, newDataFilter), true);
 						},
 						'dataFilter': _.extend({}, delete _.clone(_this.parameters.dataFilter).type )
@@ -206,9 +207,6 @@ app || (app = {});
 		*/
 		onOrdering: function (e) {
 			var orderBy = $(e.target).find('option:selected').val();
-
-			console.log( 'orderBy::', orderBy );
-
 			// filter new data
 			this.trigger('getdata', {
 				orderBy: orderBy

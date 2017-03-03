@@ -122,12 +122,12 @@ app || (app = {});
 
 			// trigger libraries
 			if( _.has($.fn, 'foundation') ){
-				this.$el.foundation('abide');
+				$(document).foundation('abide', 'reflow');
 			}
 
 			// reload plugins
-			if( _.has($.fn, 'chosen') && typeof window.initComponent.chosenTrigger == 'function' )
-				window.initComponent.chosenTrigger();
+			if( _.has($.fn, 'select2') && typeof window.initComponent.select2Trigger == 'function' )
+				window.initComponent.select2Trigger();
 
 			if( typeof window.initComponent.initConfigForm == 'function' )
 				window.initComponent.initConfigForm();

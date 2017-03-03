@@ -13,19 +13,26 @@
 
 <div class="row">
 	<div class="mobile-12 mobile-centered columns">
+		{{-- Alerts --}}
+		@if(Request::has('payment_error'))
+			<div data-alert class="alert-box-tp alert" style="display:block">
+				<i class="icon-alert"></i>
+				<span>{!! Request::get('payment_error') !!}</span>
+				<a href="#" class="close">&times;</a>
+			</div>
+		@endif
+
 		{!! Form::open(['route' => ['marketplace.compras.payment.update', TuProyecto::encryptSrcParams([$purchase->codigo_compra])], 'method' => 'put', 'data-abide' => '', 'id' => 'form-purchase-payment' ]) !!}
 
 			@foreach(App\TipoPago::getTypes() as $type)
 				<div class="row">
 					<div class="small-12 columns text-center">
-						<input name="payment-type" id="payment-type-{{ $type->codigo_tipo_pago }}" type="radio" class= "payment" value="{{ $type->codigo_tipo_pago }}" {{ session("payment_$purchase->codigo_compra") == $type->codigo_tipo_pago ? 'checked' : ''  }}>
-						<label for="payment-type-{{ $type->codigo_tipo_pago }}" class="">
+						<input name="payment" id="payment-{{ $type->codigo_tipo_pago }}" type="radio" class="payment-type" value="{{ $type->codigo_tipo_pago }}" {{ session("payment_$purchase->codigo_compra") == $type->codigo_tipo_pago ? 'checked' : ''  }}>
+						<label for="payment-{{ $type->codigo_tipo_pago }}" class="">
 							<span class="text-md dark-text lighter-text">{{ $type->nombre_tipo_pago }} <span class="light-text">{{ $type->descripcion_tipo_pago ? '('.$type->descripcion_tipo_pago.')' : '' }}</span></span>
 						</label>
 						@if($type->codigo_tipo_pago == App\TipoPago::getTypePayment('voucher'))
-							@if(isset($totalvoucher))
-								{{ $totalvoucher}}
-							@endif
+							@if(isset($totalvoucher)) ${{ number_format($totalvoucher,0,',','.') }} @endif
 						@endif
 					</div>
 				</div>
@@ -50,7 +57,10 @@
 										<div class="bottom-item-list no-border">
 											<ul class="no-bullet options-bottom-item">
 												<li>
-													<span class="text-xlg dark-text heavy-text">$ {{ $purchase->valor_total_compra }}</span>
+													<span class="text-xlg dark-text heavy-text">
+														${{ number_format($purchase->valor_total_compra,0,',','.') }}
+														<em class="gray-light-text text-xlg normal-text">iva incluido.</em>
+													</span>
 												</li>
 											</ul>
 										</div>

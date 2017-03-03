@@ -75,9 +75,7 @@
 	</div>
 
 	{{-- Templates edit forms --}}
-	@if( Auth::check() )
-		@include('public.marketplace.form.templates')
-	@endif
+	@include('public.marketplace.form.templates')
 
 	{{-- content confirm sale agreement --}}
 	<script type="text/template" id="sale-agreement-confirm-tpl">
@@ -87,5 +85,10 @@
 	{{-- section Confirm Offer Product --}}
 	<script type="text/template" id="product-confirm-offer-tpl">
 		<p>{{ Lang::get('purchase.close.confirm') }}</p>
+	</script>
+
+	{{-- section Confirm Offer Product --}}
+	<script type="text/template" id="purchase-confirm-offer-tpl">
+		<p>¿Desea validar esta oferta?</p>
 	</script>
 @stop

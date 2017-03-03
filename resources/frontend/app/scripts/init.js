@@ -163,6 +163,7 @@ var app = app || {};
 			// Render Materialize field form
 			Materialize.updateTextFields();
 			$('select').material_select();
+			$('textarea.materialize-textarea').trigger('autoresize');
 			$('input[data-abide-validator*=maxLength], textarea[data-abide-validator*=maxLength], input[length], textarea[length]').characterCounter();
 
 			// reload plugins
@@ -846,6 +847,9 @@ var app = app || {};
 		*/
 		configScrollbar: function () {
 			var config = {
+				'.scroll-general': {
+					minScrollbarLength: 25
+				},
 				'.scroll-general-h': {
 					suppressScrollY: true,
 					minScrollbarLength: 25
@@ -1659,6 +1663,13 @@ var app = app || {};
 
 					if( $el.data('select2') == undefined ){
 						$el.select2(config[selector]);
+
+						$el.on('select2:open', function (evt) {
+							var elSelect = $(evt.target);
+							var w = elSelect.next('.select2-container').css('width');
+
+							$('.select2-dropdown').css('min-width', w);
+						});
 					}
 				});
 			}
@@ -2110,7 +2121,7 @@ var app = app || {};
 			mark: ',',
 			thousand: '.',
 			decimals: 0,
-			prefix: '$ ',
+			prefix: '$',
 			negativeBefore: '- '
 		});
 		window.dolarCurrencyF = wNumb({
