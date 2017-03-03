@@ -197,7 +197,7 @@ app || (app = {});
 				'state_purchase': this.model.get('state_purchase'),
 				'_token': $('meta[name="csrf-token"]').attr('content'),
 				'confirm_offer': true,
-				titleConfirm: '¡Confirmar oferta!'
+				titleConfirm: '¡Aceptar oferta!'
 			};
 
 			// Confirm offer

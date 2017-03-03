@@ -230,8 +230,11 @@ app || (app = {});
 	                    },
 	                    onStatusChange: function (id, oldStatus, newStatus) {
 
+	                    	console.log( 'onStatusChange:', newStatus, qq.status['UPLOAD_SUCCESSFUL'] );
+
 	                    	if(newStatus == qq.status['UPLOAD_SUCCESSFUL']) {
 
+	                    		console.log( 'compras::', _this.parameters.tab );
 	                    		if( _this.parameters.tab == 'compras') {
 		                    		$element.find('.qq-upload-button-selector').addClass('qq-hide');
 			                    	$element.find('.qq-download-button')
