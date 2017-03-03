@@ -209,7 +209,7 @@ app || (app = {});
 	                autoUpload: true,
 	                multiple: false,
 	                validation: {
-	                    // allowedExtensions: ['pdf', 'txt', 'doc', 'docx', 'xls', 'xlsx', 'ppt', 'pptx', 'zip', 'rar', 'png', 'jpg'],
+	                    allowedExtensions: ['pdf', 'txt', 'doc', 'docx', 'xls', 'xlsx', 'ppt', 'pptx', 'zip', 'rar', 'png', 'jpg'],
 	                    itemLimit: 0,
 						stopOnFirstInvalidFile: false,
 	                    sizeLimit: (8 * 1024) * 1024 // 50 kB = 50 * 1024 bytes
@@ -230,11 +230,8 @@ app || (app = {});
 	                    },
 	                    onStatusChange: function (id, oldStatus, newStatus) {
 
-	                    	console.log( 'onStatusChange:', newStatus, qq.status['UPLOAD_SUCCESSFUL'] );
-
 	                    	if(newStatus == qq.status['UPLOAD_SUCCESSFUL']) {
 
-	                    		console.log( 'compras::', _this.parameters.tab );
 	                    		if( _this.parameters.tab == 'compras') {
 		                    		$element.find('.qq-upload-button-selector').addClass('qq-hide');
 			                    	$element.find('.qq-download-button')
@@ -288,10 +285,15 @@ app || (app = {});
 	            });
 
 				if( _.isObject(dataDeliverable) && dataDeliverable.nombre_adjunto ) {
+
 					$element.fineUploader('addInitialFiles', [{
 						name: dataDeliverable.nombre_adjunto,
 						uuid: dataDeliverable.codigo_entregable_acuerdo
 					}]);
+
+				}else if( _this.parameters.tab == 'compras' ) {
+					$element.find('.qq-upload-button-selector').addClass('qq-hide');
+					$element.find('.message-no-attachment').removeClass('qq-hide');
 				}
             });
         },

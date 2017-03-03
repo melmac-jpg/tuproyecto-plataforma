@@ -113,7 +113,18 @@ class Compra extends Model
 				$query->leftJoin('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario');
 
 			    $query->where('compra.codigo_usuario', Auth::user()->codigo_usuario);
-				$query->whereNotIn('compra.codigo_estado', [Estado::getState('rejected')]);
+
+				// $query->whereNotIn('compra.codigo_estado', [Estado::getState('rejected')]);
+				$query->where(function($query)
+	        	{
+					$query->whereNotIn('compra.codigo_estado', [Estado::getState('rejected'), Estado::getState('removed')]);
+					$query->orWhere(function($query)
+	        		{
+						$query->where('compra.codigo_estado', Estado::getState('removed'));
+						$query->whereNull('codigo_evaluacion_compra');
+					});
+				});
+
 	    	break;
 		}
 
