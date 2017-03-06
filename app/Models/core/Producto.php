@@ -370,7 +370,7 @@ class Producto extends BaseModel {
 		$object->owner = (Auth::check() && Auth::user()->codigo_usuario == $product->codigo_usuario) ? true : false;
 
 		// Validate virtual coin categories
-		$object->message_categorias_marketplace = ($vcategories && $product->validacion_categorias_marketplace) ? (!in_array($product->codigo_categoria_producto, TipoPago::getCategoriasMarketplace()) ? true : false ) : false;
+		$object->message_categorias_marketplace = (Auth::check() && $vcategories && $product->validacion_categorias_marketplace) ? (!in_array($product->codigo_categoria_producto, TipoPago::getCategoriasMarketplace()) ? true : false ) : false;
 
 		// Secure srcparams
 		$object->srcparams = TuProyecto::encryptSrcParams([$product->codigo_producto, Recurso::getResource('producto.gestion')]);

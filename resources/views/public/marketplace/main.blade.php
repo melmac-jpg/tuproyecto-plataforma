@@ -339,14 +339,14 @@
 	<script type="text/template" id="trending-product-item-list-tpl">
 		<div class="item-wrap-list radius">
 			<div class="row collapse col-equal-height">
-				<div class="mobile-4 small-3 columns">
+				<div class="mobile-4 tablet-4 xxlarge-3 columns">
 					<div class="top-item-list no-border">
 						<a href="<%- Route.route('marketplace.show', {'marketplace': url_producto}) %>" title="<%- nombre_producto %>" class="item-thumb">
 							<img src="<%= imagen_producto %>" alt="<%= nombre_producto %>"/>
 						</a>
 					</div>
 				</div>
-				<div class="mobile-8 small-9 columns">
+				<div class="mobile-8 tablet-8 xxlarge-9 columns">
 					<div class="content-item-list">
 						<h6 class="title-trending-marketplace bold-header">
 							<a href="<%- Route.route('marketplace.show', {'marketplace': url_producto}) %>" title="<%- nombre_producto %>" class="dark-text is-hovered">
