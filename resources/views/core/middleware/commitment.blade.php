@@ -20,12 +20,14 @@
 					</div>
 				</div>
 
-				{!! Form::open(array('route' => 'step.compromiso.store', 'class' => 'form', 'data-abide' => '')) !!}
+				{!! Form::open(array('route' => 'step.compromiso.store', 'id' => 'form-commitment-middleware', 'data-abide' => '')) !!}
 					<div class="content-persistent-inner">
 						<div class="row">
 							<div class="small-11 tablet-8 medium-7 tablet-centered columns">
 								<div class="wrap-description-persistent text-center">
-									<p class="text-center text-dmd normal-text"><strong>Tatiana Pérez,</strong><a href="{{ URL::route('step.compromiso.show',['compromiso' => $id_commitment])}}" target='_blank'> descarga y lee la carta de compromiso</a>. Si estás de acuerdo con lo pactado acepta las condicionespara tener acceso a los servicios</p>
+									<p class="text-center text-dmd normal-text"><strong>Tatiana Pérez,</strong> <a href="{{ URL::route('step.compromiso.show',['compromiso' => $compromiso]) }}" target='_blank'>descarga y lee la carta de compromiso</a>. Si estás de acuerdo con lo pactado acepta las condicionespara tener acceso a los servicios</p>
+
+									<input type="hidden" name="codigo_carta_compromiso" value="{{ $compromiso }}">
 								</div>
 							</div>
 						</div>
@@ -33,7 +35,7 @@
 
 					<div class="row">
 						<div class="small-12 text-center">
-							{!! Form::submit('Aceptar Carta De Compromiso', ['class' => 'button xmedium sky-blue btn-shadow radius btn-bold']) !!}
+							{!! Form::submit('Aceptar carta de compromiso', ['class' => 'button xmedium sky-blue btn-shadow radius btn-bold']) !!}
 						</div>
 					</div>
 				{!! Form::close() !!}

@@ -373,6 +373,7 @@
 			        <a type="button" role="button" class="qq-download-button action-hover-circle qq-hide" title="Descargar adjunto" target="_blank">
 			        	<i class="mdi mdi-download"></i>
 			        </a>
+			        <span class="message-no-attachment text-md gray-dark-text qq-hide">!No hay adjunto!</span>
 	            </li>
         	</ul>
         	<input type="hidden" class="qq-attachment-required" name="qq-attachment-required[]" value="" required>
@@ -1099,12 +1100,22 @@
 				<li>
 					<a class="button xsmall sky-blue radius btn-shadow btn-lowerc" data-dropdown="drop-opts-purchase-<%- id %>-<%- index %>" aria-controls="drop-opts-purchase-<%- id %>-<%- index %>" data-options="is_hover:true;">Confirmar compra</a>
 					<ul id="drop-opts-purchase-<%- id %>-<%- index %>" data-dropdown-content class="opts-action-dropdown radius" aria-hidden="true">
-						<li><a href="#" class="confirm-purchase">Compra realizada</a></li>
-						<li><a href="#" class="cancel-purchase">Cancelar compra</a></li>
+						<li class="<%- acuerdo_servicios_marketplace === true && state_agreement !== window._tp.getState['confirmed'] ? 'disabled': '' %>">
+							<a href="#" class="confirm-purchase <%- acuerdo_servicios_marketplace === true && state_agreement !== window._tp.getState['confirmed'] ? 'disabled': '' %>">Compra realizada</a>
+						</li>
+						<li class="<%- acuerdo_servicios_marketplace === true && state_agreement === window._tp.getState['confirmed'] ? 'disabled': '' %>">
+							<a href="#" class="cancel-purchase <%- acuerdo_servicios_marketplace === true && state_agreement === window._tp.getState['confirmed'] ? 'disabled': '' %>">Cancelar compra</a>
+						</li>
 					</ul>
 				</li>
 			<% }else if(state_purchase == 'offered'){ %>
-				<li><a class="button xsmall gray-base-text radius btn-shadow btn-lowerc">Ofertado</a></li>
+
+				<li><a class="button xsmall gray-dark-text radius btn-shadow btn-lowerc disabled">Ofertado</a></li>
+
+			<% }else if(evaluation_purchase === true && state_purchase == 'cancelled'){ %>
+
+				<li><a class="button xsmall gray-dark-text radius btn-shadow btn-lowerc disabled">Compra cancelada</a></li>
+
 			<% }else if(!evaluation_purchase) { %>
 				<li><a href="#" class="button xsmall sky-blue radius btn-shadow btn-lowerc evaluation-purchase">Calificar</a></li>
 			<% } %>
@@ -1120,18 +1131,26 @@
 						 Confirmar Venta
 					</a>
 					<ul id="drop-opts-sale-<%- id %>-<%- index %>" data-dropdown-content class="opts-action-dropdown radius" aria-hidden="true">
-						<li><a href="#" class="confirm-sale">Ya entregué el producto</a></li>
-						<li><a href="#" class="cancel-sale">Cancelar Venta</a></li>
+						<li class="<%- acuerdo_servicios_marketplace === true && state_agreement !== window._tp.getState['confirmed'] ? 'disabled': '' %>">
+							<a href="#" class="confirm-sale <%- acuerdo_servicios_marketplace === true && state_agreement !== window._tp.getState['confirmed'] ? 'disabled': '' %>">Ya entregué el producto</a>
+						</li>
+						<li class="<%- acuerdo_servicios_marketplace === true && state_agreement === window._tp.getState['confirmed'] ? 'disabled': '' %>">
+							<a href="#" class="cancel-sale <%- acuerdo_servicios_marketplace === true && state_agreement === window._tp.getState['confirmed'] ? 'disabled': '' %>">Cancelar venta</a>
+						</li>
 					</ul>
 				</li>
 			<% }else if(state_purchase == 'offered'){ %>
 				<li>
 					<a class="button xsmall sky-blue radius btn-shadow btn-lowerc" data-dropdown="drop-opts-offer-purchase-<%- id %>-<%- index %>" aria-controls="drop-opts-offer-purchase-<%- id %>-<%- index %>" data-options="is_hover:true;">Ofertado</a>
 					<ul id="drop-opts-offer-purchase-<%- id %>-<%- index %>" data-dropdown-content class="opts-action-dropdown radius" aria-hidden="true">
-						<li><a href="#" class="confirm-offer">Confirmar oferta</a></li>
+						<li><a href="#" class="confirm-offer">Aceptar oferta</a></li>
 						<li><a href="#" class="cancel-offer">Cancelar oferta</a></li>
 					</ul>
 				</li>
+			<% }else if(evaluation_purchase === true && state_purchase == 'cancelled'){ %>
+
+				<li><a class="button xsmall gray-dark-text radius btn-shadow btn-lowerc disabled">Compra cancelada</a></li>
+
 			<% }else if(!evaluation_purchase) { %>
 				<li>
 					<a href="#" class="button small sky-blue radius btn-shadow btn-lowerc evaluation-sales">Calificar</a>

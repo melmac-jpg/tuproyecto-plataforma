@@ -144,11 +144,24 @@ app || (app = {});
 				'_token': $('meta[name="csrf-token"]').attr('content')
 			};
 
-			this.model.save( data, {patch: true, wait:true,
-				success: function (model, resp, opts) {
-					_this.onEvaluation(e);
+			// Confirm cancel
+			this.confirmCancel = new app.ConfirmWindow({
+				model: this.model,
+				parameters: {
+					template: _.template( ($('#purchase-confirm-cancel-tpl').html() || '') ),
+					titleConfirm : '¡Cancelar la compra!',
+					onConfirm: function () {
+						var _self = this;
+
+						this.model.save(data, {patch: true, wait:true,
+							success: function (model, resp, opts) {
+								_this.onEvaluation(e);
+							}
+						});
+					}
 				}
-			} );
+			});
+			this.confirmCancel.render();
 		},
 
 		/**
@@ -197,7 +210,7 @@ app || (app = {});
 				'state_purchase': this.model.get('state_purchase'),
 				'_token': $('meta[name="csrf-token"]').attr('content'),
 				'confirm_offer': true,
-				titleConfirm: '¡Confirmar oferta!'
+				titleConfirm: '¡Aceptar oferta!'
 			};
 
 			// Confirm offer

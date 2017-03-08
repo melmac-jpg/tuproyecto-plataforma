@@ -214,6 +214,7 @@
 											</p>
 										</div>
 									</div>
+									<hr class="h-hollow-top">
 								</div>
 							@endif
 
@@ -296,7 +297,7 @@
 													{{-- Render Pagination--}}
 												</div>
 												<div class="content-data-list">
-													@include('public.noresults')
+													@include('public.noresults', ['message' => 'No tiene compras realizadas.'])
 													<ul id='my-purchases-list' class="mobile-block-grid-1 small-block-grid-2 tablet-block-grid-4 browse-list-mask list-my-purchases">
 														<!-- Render mypurchases list -->
 													</ul>
@@ -312,7 +313,7 @@
 														{{-- Render Pagination--}}
 													</div>
 													<div class="content-data-list">
-														@include('public.noresults')
+														@include('public.noresults', ['message' => 'No tiene ventas.'])
 														<ul id='my-sales-list' class="mobile-block-grid-1 small-block-grid-2 tablet-block-grid-4 browse-list-mask list-my-sales">
 															<!-- Render mysales list -->
 														</ul>
@@ -338,14 +339,14 @@
 	<script type="text/template" id="trending-product-item-list-tpl">
 		<div class="item-wrap-list radius">
 			<div class="row collapse col-equal-height">
-				<div class="mobile-4 small-3 columns">
+				<div class="mobile-4 tablet-4 xxlarge-3 columns">
 					<div class="top-item-list no-border">
 						<a href="<%- Route.route('marketplace.show', {'marketplace': url_producto}) %>" title="<%- nombre_producto %>" class="item-thumb">
 							<img src="<%= imagen_producto %>" alt="<%= nombre_producto %>"/>
 						</a>
 					</div>
 				</div>
-				<div class="mobile-8 small-9 columns">
+				<div class="mobile-8 tablet-8 xxlarge-9 columns">
 					<div class="content-item-list">
 						<h6 class="title-trending-marketplace bold-header">
 							<a href="<%- Route.route('marketplace.show', {'marketplace': url_producto}) %>" title="<%- nombre_producto %>" class="dark-text is-hovered">
@@ -869,7 +870,7 @@
 	@if( Auth::check() )
 		{{-- item my buy list --}}
 		<script type="text/template" id="my-buy-item-list-tpl">
-			<div style="position:relative" class="clearfix">
+			<div style="position:relative;height:100%" class="clearfix">
 				<div class="item-wrap-list radius">
 					<div class="top-item-list no-border">
 						<a href="<%= Route.route('marketplace.show', {'marketplace': url_producto}) %>" class="item-thumb">
@@ -881,51 +882,82 @@
 							<a href="<%= Route.route('marketplace.show', {'marketplace': url_producto}) %>"><%- nombre_producto %></a>
 						</h6>
 						<ul class="list-info-data no-bullet">
+							<% if( !_.isUndefined(valor_total_compra) && valor_total_compra > 0 ) { %>
+								<li>
+									<span class="gray-base-text text-sm normal-text"><%- state_purchase == 'offered' ? 'Oferta actual' : 'Precio'%>: </span><span class="lighter-text text-md normal-text"><%- window.copCurrencyF.to(parseFloat(valor_total_compra)) %></span>
+								</li>
+							<% } %>
+							<% if( precio_producto && state_purchase == 'offered' ) { %>
+								<li>
+									<span class="gray-base-text text-sm normal-text">Precio: </span><span class="lighter-text text-md normal-text"><%- window.copCurrencyF.to(parseFloat(precio_producto)) %></span>
+								</li>
+							<% } %>
 							<li>
-								<% if( !_.isUndefined(valor_total_compra) && valor_total_compra > 0) { %>
-									<span class="lighter-text text-md normal-text"><%- window.copCurrencyF.to(parseFloat(valor_total_compra)) %></span>
-								<% } %>
+								<span class="gray-base-text text-sm normal-text">Cantidad: </span><span class="lighter-text text-md normal-text"><%- unidad_producto %></span>
 							</li>
-							<li>
-								<span class="gray-base-text text-md normal-text">Cantidad: </span><span class="lighter-text text-md normal-text"><%- unidad_producto %></span>
-							</li>
-							<li>
-								<label class="label single lighter-text dark-text text-xmd">Acuerdo de compra</label>
-								<ul class="inline-list-grid no-bullet align-center">
-									<% if(acuerdo_compra) { %>
-										<% if(state_agreement === window._tp.getState['confirm']) { %>
-											<li class="has-image">
-												<i class="mdi mdi-clock mdi-24 sky-blue vcenter"></i>
-											</li>
-											<li>
-												<span class="gray-dark-text text-sm linear-span vcenter-text">Esperando aprobación de la insitución</span>
-											</li>
-										<% } else if(state_agreement === window._tp.getState['confirmed']) { %>
-											<li class="has-image">
-												<i class="mdi mdi-check-all mdi-24 success vcenter"></i>
-											</li>
-											<li>
-												<span class="gray-dark-text text-sm linear-span vcenter-text">Aprobado (<a href="<%- Route.route('marketplace.compras.acuerdo.show', {acuerdo: codigo_acuerdo_compra}) %>" class="sky-blue-text">ver acuerdo</a>)</span>
-											</li>
-										<% } else { %>
-											<li class="has-image">
-												<i class="mdi mdi-check mdi-24 success vcenter"></i>
-											</li>
-											<li>
-												<span class="gray-dark-text text-sm linear-span vcenter-text">Creado (<a href="<%- Route.route('marketplace.compras.acuerdo.show', {acuerdo: codigo_acuerdo_compra}) %>" class="sky-blue-text">ver acuerdo</a>)</span>
-											</li>
-										<% } %>
-
-									<% } else { %>
+							<% if(state_purchase == 'cancelled') { %>
+								<li>
+									<label class="label single lighter-text dark-text text-xmd">Compra cancelada</label>
+									<ul class="inline-list-grid no-bullet align-center">
+										<li class="has-image">
+											<i class="mdi mdi-block-helper mdi-21 gray-base vcenter"></i>
+										</li>
+										<li>
+											<span class="gray-dark-text text-sm linear-span vcenter-text">Cancelada</span>
+										</li>
+									</ul>
+								<li>
+							<% }else if(state_purchase == 'offered') { %>
+								<li>
+									<label class="label single lighter-text dark-text text-xmd">Compra ofertada</label>
+									<ul class="inline-list-grid no-bullet align-center">
 										<li class="has-image">
 											<i class="mdi mdi-clock mdi-24 gray-light vcenter"></i>
 										</li>
 										<li>
-											<span class="gray-dark-text text-sm linear-span vcenter-text">Esperando acuerdo del vendedor</span>
+											<span class="gray-dark-text text-sm linear-span vcenter-text">Esperando aprobación</span>
 										</li>
-									<% } %>
-								</ul>
-							</li>
+									</ul>
+								<li>
+							<% }else if(acuerdo_servicios_marketplace && state_purchase == 'confirm') { %>
+								<li>
+									<label class="label single lighter-text dark-text text-xmd">Acuerdo de compra</label>
+									<ul class="inline-list-grid no-bullet align-center">
+										<% if(acuerdo_compra) { %>
+											<% if(state_agreement === window._tp.getState['confirm']) { %>
+												<li class="has-image">
+													<i class="mdi mdi-clock mdi-24 sky-blue vcenter"></i>
+												</li>
+												<li>
+													<span class="gray-dark-text text-sm linear-span vcenter-text">Esperando aprobación de la institución</span>
+												</li>
+											<% } else if(state_agreement === window._tp.getState['confirmed']) { %>
+												<li class="has-image">
+													<i class="mdi mdi-check-all mdi-24 success vcenter"></i>
+												</li>
+												<li>
+													<span class="gray-dark-text text-sm linear-span vcenter-text">Aprobado (<a href="<%- Route.route('marketplace.compras.acuerdo.show', {acuerdo: codigo_acuerdo_compra}) %>" class="sky-blue-text">ver acuerdo</a>)</span>
+												</li>
+											<% } else { %>
+												<li class="has-image">
+													<i class="mdi mdi-check mdi-24 success vcenter"></i>
+												</li>
+												<li>
+													<span class="gray-dark-text text-sm linear-span vcenter-text">Creado (<a href="<%- Route.route('marketplace.compras.acuerdo.show', {acuerdo: codigo_acuerdo_compra}) %>" class="sky-blue-text">ver acuerdo</a>)</span>
+												</li>
+											<% } %>
+
+										<% } else { %>
+											<li class="has-image">
+												<i class="mdi mdi-clock mdi-24 gray-light vcenter"></i>
+											</li>
+											<li>
+												<span class="gray-dark-text text-sm linear-span vcenter-text">Esperando acuerdo del vendedor</span>
+											</li>
+										<% } %>
+									</ul>
+								</li>
+							<% } %>
 						</ul>
 					</div>
 					<div class="bottom-item-list">
@@ -1003,7 +1035,7 @@
 
 		{{-- item My Sales list --}}
 		<script type="text/template" id="my-sales-item-list-tpl">
-			<div style="position:relative" class="clearfix">
+			<div style="position:relative;height:100%" class="clearfix">
 				<div class="item-wrap-list radius">
 					<div class="top-item-list no-border">
 						<a href="<%= Route.route('marketplace.show', {'marketplace': url_producto}) %>" class="item-thumb">
@@ -1011,54 +1043,85 @@
 						</a>
 					</div>
 					<div class="content-item-list">
-						<h6 class="title-item-list is-hovered">
+						<h6 class="title-item-list is-hovered ellipsis">
 							<a href="<%= Route.route('marketplace.show', {'marketplace': url_producto}) %>"><%- nombre_producto %></a>
 						</h6>
 						<ul class="list-info-data no-bullet">
+							<% if( !_.isUndefined(valor_total_compra) && valor_total_compra > 0) { %>
+								<li>
+									<span class="gray-base-text text-sm normal-text"><%- state_purchase == 'offered' ? 'Oferta actual' : 'Precio'%>: </span><span class="lighter-text text-md normal-text"><%- window.copCurrencyF.to(parseFloat(valor_total_compra)) %></span>
+								</li>
+							<% } %>
+							<% if( precio_producto && state_purchase == 'offered' ) { %>
+								<li>
+									<span class="gray-base-text text-sm normal-text">Precio: </span><span class="lighter-text text-md normal-text"><%- window.copCurrencyF.to(parseFloat(precio_producto)) %></span>
+								</li>
+							<% } %>
 							<li>
-								<% if( !_.isUndefined(valor_total_compra) && valor_total_compra > 0) { %>
-									<span class="lighter-text text-md normal-text"><%- window.copCurrencyF.to(parseFloat(valor_total_compra)) %></span>
-								<% } %>
+								<span class="gray-base-text text-sm normal-text">Cantidad: </span><span class="lighter-text text-md normal-text"><%- unidad_producto %></span>
 							</li>
-							<li>
-								<span class="gray-base-text text-md normal-text">Cantidad: </span><span class="lighter-text text-md normal-text"><%- unidad_producto %></span>
-							</li>
-							<li>
-								<label class="label single lighter-text dark-text text-xmd">Acuerdo de compra</label>
-								<ul class="inline-list-grid no-bullet align-center">
-									<% if(acuerdo_compra) { %>
-										<% if(state_agreement === window._tp.getState['confirm']) { %>
-											<li class="has-image">
-												<i class="mdi mdi-clock mdi-24 sky-blue vcenter"></i>
-											</li>
-											<li>
-												<span class="gray-dark-text text-sm linear-span vcenter-text">Esperando aprobación de la insitución</span>
-											</li>
-										<% } else if(state_agreement === window._tp.getState['confirmed']) { %>
-											<li class="has-image">
-												<i class="mdi mdi-check-all mdi-24 success vcenter"></i>
-											</li>
-											<li>
-												<span class="gray-dark-text text-sm linear-span vcenter-text">Aprobado (<a href="<%- Route.route('marketplace.compras.acuerdo.show', {acuerdo: codigo_acuerdo_compra}) %>">ver acuerdo</a>)</span>
-											</li>
-										<% } else { %>
-											<li class="has-image">
-												<i class="mdi mdi-clock mdi-24 gray-light vcenter"></i>
-											</li>
-											<li>
-												<span class="gray-dark-text text-sm linear-span vcenter-text">Esperando confirmación (<a href="<%- Route.route('marketplace.ventas.acuerdo.edit', {acuerdo: codigo_acuerdo_compra }) %>" class="sky-blue-text">editar acuerdo</a>)</span>
-											</li>
-										<% } %>
-									<% } else { %>
+							<% if(state_purchase == 'cancelled') { %>
+								<li>
+									<label class="label single lighter-text dark-text text-xmd">Compra cancelada</label>
+									<ul class="inline-list-grid no-bullet align-center">
 										<li class="has-image">
-											<i class="mdi mdi-human-greeting mdi-24 gray-light vcenter"></i>
+											<i class="mdi mdi-block-helper mdi-21 gray-base vcenter"></i>
 										</li>
 										<li>
-											<span class="gray-dark-text text-sm linear-span vcenter-text">Acuerdo solicitado (<a href="<%- Route.route('marketplace.ventas.acuerdo.create', {venta: codigo_compra }) %>" class="sky-blue-text">crear acuerdo</a>)</span>
+											<span class="gray-dark-text text-sm linear-span vcenter-text">Cancelada</span>
 										</li>
-									<% } %>
-								</ul>
-							</li>
+									</ul>
+								<li>
+							<% }else if(state_purchase == 'offered') { %>
+								<li>
+									<label class="label single lighter-text dark-text text-xmd">Compra ofertada</label>
+									<ul class="inline-list-grid no-bullet align-center">
+										<li class="has-image">
+											<i class="mdi mdi-clock mdi-24 gray-light vcenter"></i>
+										</li>
+										<li>
+											<span class="gray-dark-text text-sm linear-span vcenter-text">Validar oferta</span>
+										</li>
+									</ul>
+								<li>
+							<% }else if(acuerdo_servicios_marketplace && state_purchase == 'confirm') { %>
+								<li>
+									<label class="label single lighter-text dark-text text-xmd">Acuerdo de compra</label>
+									<ul class="inline-list-grid no-bullet align-center">
+										<% if(acuerdo_compra) { %>
+											<% if(state_agreement === window._tp.getState['confirm']) { %>
+												<li class="has-image">
+													<i class="mdi mdi-clock mdi-24 sky-blue vcenter"></i>
+												</li>
+												<li>
+													<span class="gray-dark-text text-sm linear-span vcenter-text">Esperando aprobación de la institución</span>
+												</li>
+											<% } else if(state_agreement === window._tp.getState['confirmed']) { %>
+												<li class="has-image">
+													<i class="mdi mdi-check-all mdi-24 success vcenter"></i>
+												</li>
+												<li>
+													<span class="gray-dark-text text-sm linear-span vcenter-text">Aprobado (<a href="<%- Route.route('marketplace.compras.acuerdo.show', {acuerdo: codigo_acuerdo_compra}) %>" class="sky-blue-text">ver acuerdo</a>)</span>
+												</li>
+											<% } else { %>
+												<li class="has-image">
+													<i class="mdi mdi-clock mdi-24 gray-light vcenter"></i>
+												</li>
+												<li>
+													<span class="gray-dark-text text-sm linear-span vcenter-text">Esperando confirmación (<a href="<%- Route.route('marketplace.ventas.acuerdo.edit', {acuerdo: codigo_acuerdo_compra }) %>" class="sky-blue-text">editar acuerdo</a>)</span>
+												</li>
+											<% } %>
+										<% } else { %>
+											<li class="has-image">
+												<i class="mdi mdi-human-greeting mdi-24 gray-light vcenter"></i>
+											</li>
+											<li>
+												<span class="gray-dark-text text-sm linear-span vcenter-text">Acuerdo solicitado (<a href="<%- Route.route('marketplace.ventas.acuerdo.create', {venta: codigo_compra }) %>" class="sky-blue-text">crear acuerdo</a>)</span>
+											</li>
+										<% } %>
+									</ul>
+								</li>
+							<% } %>
 						</ul>
 					</div>
 					<div class="bottom-item-list">
@@ -1358,36 +1421,38 @@
 									<% } %>
 
 
-									<div class="row">
-										<div class="small-12 columns">
-											<% if(tab == 'compras') { %>
-												<p class="text-md">En el siguiente checklist, marca las casillas únicamente de las condiciones que se cumplieron en el proceso de tu compra.</p>
-											<% } else { %>
-												<p class="text-md">Carga aquí los entregables necesarios para completar el proceso de calificación de la compra.</p>
-											<% } %>
-											<br>
+									<% if( !_.isEmpty(acuerdos_adjuntos) && state_purchase != 'cancelled' && state_purchase != 'removed' ) { %>
+										<div class="row">
+											<div class="small-12 columns">
+												<% if(tab == 'compras') { %>
+													<p class="text-md">En el siguiente checklist, marca las casillas únicamente de las condiciones que se cumplieron en el proceso de tu compra.</p>
+												<% } else { %>
+													<p class="text-md">Carga aquí los entregables necesarios para completar el proceso de calificación de la compra.</p>
+												<% } %>
+												<br>
 
-											<table id="attachements-deliverables-purchase" class="strip-separate radius align-center">
-												<tbody>
-													<% _.each(acuerdos_adjuntos, function (deliverable) { %>
-														<tr>
-															<td class="text-md dark-text">
-																<% if(tab == 'compras') { %>
-																	<input type="checkbox" name="entregable_adjunto_<%- deliverable.codigo_entregable_acuerdo %>" id="check_deliverable-<%- deliverable.codigo_entregable_acuerdo %>" class="filled-in" required>
-																<% } %>
-																<label for="check_deliverable-<%- deliverable.codigo_entregable_acuerdo %>" class="dark-text"><%- deliverable.descripcion_entregable %></label>
-															</td>
-															<td>
-																<div class="uploader-attachments-deliverables">
-																	{{-- Render attachements deliverables --}}
-																</div>
-															</td>
-														</tr>
-													<% }) %>
-												</tbody>
-											</table>
+												<table id="attachements-deliverables-purchase" class="strip-separate radius align-center">
+													<tbody>
+														<% _.each(acuerdos_adjuntos, function (deliverable) { %>
+															<tr>
+																<td class="text-md dark-text">
+																	<% if(tab == 'compras') { %>
+																		<input type="checkbox" name="entregable_adjunto_<%- deliverable.codigo_entregable_acuerdo %>" id="check_deliverable-<%- deliverable.codigo_entregable_acuerdo %>" class="filled-in" required>
+																	<% } %>
+																	<label for="check_deliverable-<%- deliverable.codigo_entregable_acuerdo %>" class="dark-text"><%- deliverable.descripcion_entregable %></label>
+																</td>
+																<td>
+																	<div class="uploader-attachments-deliverables">
+																		{{-- Render attachements deliverables --}}
+																	</div>
+																</td>
+															</tr>
+														<% }) %>
+													</tbody>
+												</table>
+											</div>
 										</div>
-									</div>
+									<% } %>
 
 									<% if(state_purchase == 'cancelled' || state_purchase == 'removed'){ %>
 										<div class="row">
@@ -1406,7 +1471,7 @@
 
 									<div class="row col-equal-height align-bottom">
 										<div class="tablet-7 columns input-field">
-											<textarea required name="cometario_evaluacion_compra" id="cometario_evaluacion_compra" cols="50" rows="2" pattern="min_char_textarea" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"></textarea>
+											<textarea required name="cometario_evaluacion_compra" id="cometario_evaluacion_compra" cols="50" rows="2" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"></textarea>
 											<label for="cometario_evaluacion_compra" data-error="El campo esta vació o tiene muy pocos caracteres">Escribe un comentario (opcional)</label>
 
 											<input type="hidden" name="codigo_compra" value="<%= codigo_compra %>" />
@@ -1424,13 +1489,13 @@
 
 
 									<div class="row">
-										<% if(_.isObject(acuerdos_adjuntos) && acuerdos_adjuntos.length) { %>
+										<% if( (acuerdo_servicios_marketplace === true && !_.isEmpty(acuerdos_adjuntos)) || state_purchase == 'cancelled' || state_purchase == 'removed' ) { %>
 											<div class="small-11 tablet-4 medium-3 small-centered columns">
 												<button class="button expand xmedium sky-blue radius btn-shadow register-calification btn-submit" type="submit">Enviar</button>
 											</div>
 										<% } else { %>
 											<div class="small-12 columns save-section">
-												<p class="text-md alert-text text-center">Tienes que esperar a que el vendedor cargue los entregables para seguir el proceso de calificación de la compra.</p>
+												<p class="text-md alert-text text-center">Debes esperar a que el vendedor cargue los entregables para seguir el proceso de calificación de la compra.</p>
 											</div>
 										<% } %>
 									</div>

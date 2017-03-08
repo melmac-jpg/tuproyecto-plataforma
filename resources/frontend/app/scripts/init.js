@@ -2065,18 +2065,6 @@ var app = app || {};
 		}
 	};
 
-	//
-	// default image
-	// ------------
-	// @parem imgEl Element
-	// @param imgDefault String default image url
-	//
-	window.imageDefault = function(imgEl, imgDefault) {
-		imgDefault || (imgDefault = '');
-
-		if ($(imgEl).attr('src') != imgDefault) $(imgEl).attr('src', imgDefault);
-	}
-
 	// load globalize for internationalization and localization
 	// --------------------------------------------------------
 	// loadGlobalize

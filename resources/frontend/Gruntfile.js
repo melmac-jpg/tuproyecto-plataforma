@@ -15,10 +15,10 @@ module.exports = function(grunt) {
 			options: {
 				banner: '/*! <%= pkg.name %> - v<%= pkg.version %> - <%= grunt.template.today("yyyy-mm-dd") %> */\n',
 				compress: {
-					drop_console: false
+					drop_console: true
 				},
-				beautify: true,
-				mangle: false
+				beautify: false,
+				mangle: true
 				// mangle: {
 				// 	except: ['moment']
 				// }
@@ -602,6 +602,7 @@ module.exports = function(grunt) {
 				compass: true,
 				update: false
 			},
+
 			// app: {
 			// 	options: {
 			// 		loadPath: [
@@ -616,7 +617,8 @@ module.exports = function(grunt) {
 			// 		// '../../public/css/app.css': './app/scss/app.scss',
 			// 		'../../public/css/application.css': './app/scss/application.scss'
 			// 	}
-			// }
+			// },
+
 			landing: {
 				options: {
 					loadPath: [
@@ -845,5 +847,5 @@ module.exports = function(grunt) {
 	grunt.loadNpmTasks('grunt-cache-bust');
 
 	// Default task(s).
-	grunt.registerTask('default', ['cssmin', 'sass', 'uglify', 'copy', 'cacheBust:original', 'watch']);
+	grunt.registerTask('default', ['cssmin', 'sass', 'uglify', 'copy', 'cacheBust:production', 'watch']);
 };
