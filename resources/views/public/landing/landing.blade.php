@@ -218,18 +218,40 @@
 			{{-- Main menu options --}}
 			@include('layout.mainmenu')
 		@endif
+			<div id="banner-land-top">
 
-		<div id="banner-land-top">
-			<figure class="content-image-banner" {!! (isset($parameters['parallax_banner']) && $parameters['parallax_banner'] ? 'data-stellar-background-ratio="0.5"' : '') !!}></figure>
-			<div class="content-banner">
-				<div class="row">
-					<div class="mobile-12 medium-11 medium-centered columns">
-						<div class="text-content-banner panel-content radius text-center">
-							<div class="text-banner text-center">{!! (isset($parameters['text_banner']) ? $parameters['text_banner'] : '') !!}</div>
+				{{-- <figure class="content-image-banner" {!! (isset($parameters['parallax_banner']) && $parameters['parallax_banner'] ? 'data-stellar-background-ratio="0.5"' : '') !!}></figure> --}}
+
+
+				<figure class="slick-slider-banner">
+					<div>
+						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/terpel-landing-header.jpg" alt="">
+					</div>
+					<div>
+						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/terpel-landing-header.jpg" alt="">
+					</div>
+					<div>
+						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/terpel-landing-header.jpg" alt="">
+					</div>
+					<div>
+						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/terpel-landing-header.jpg" alt="">
+					</div>
+					<div>
+						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/terpel-landing-header.jpg" alt="">
+					</div>
+					<div>
+						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/terpel-landing-header.jpg" alt="">
+					</div>
+				</figure>
+				<div class="content-banner">
+					<div class="row">
+						<div class="mobile-12 medium-11 medium-centered columns">
+							<div class="text-content-banner panel-content radius text-center">
+								<div class="text-banner text-center">{!! (isset($parameters['text_banner']) ? $parameters['text_banner'] : '') !!}</div>
+							</div>
 						</div>
 					</div>
 				</div>
-			</div>
 
 			@if($institution->video_institucion)
 				<a href="#" data-reveal-id="modal-video-landing" class="play-video-land">
@@ -259,6 +281,7 @@
 					</div>
 					<a class="close content-close close-reveal-modal">&#215;</a>
 				</div>
+
 			@endif
 		</div>
 

@@ -442,6 +442,20 @@ var app = app || {};
 					// prevArrow: '<a href="#" style="background: red"><i class="fa fa-angle-left"></i></a>',
 					// nextArrow: '<a href="#" style="background: red"><i class="fa fa-angle-right"></i></a>'
 					// pauseOnDotsHover: true
+				},
+				'.slick-slider-banner': {
+					dots: true,
+					slidesToShow: 1,
+					slidesToScroll: 1,
+					centerMode: false,
+					infinite: true,
+					speed: 350,
+					cssEase: 'ease',
+					arrows: true,
+					adaptiveHeight: true,
+					verticalSwiping: false,
+					prevArrow: '<button type="button" class="slick-prev">Previous</button>',
+					nextArrow: '<button type="button" class="slick-next">Next</button>',
 				}
 			};
 
