@@ -222,13 +222,12 @@
 
 				{{-- <figure class="content-image-banner" {!! (isset($parameters['parallax_banner']) && $parameters['parallax_banner'] ? 'data-stellar-background-ratio="0.5"' : '') !!}></figure> --}}
 
-
 				<figure class="slick-slider-banner">
 					<div>
 						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/terpel-landing-header.jpg" alt="">
 					</div>
 					<div>
-						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/terpel-landing-header.jpg" alt="">
+						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disena-el-cambio-yopuedo-2.jpg" alt="">
 					</div>
 					<div>
 						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/terpel-landing-header.jpg" alt="">
@@ -253,7 +252,7 @@
 					</div>
 				</div>
 
-			@if($institution->video_institucion)
+				@if($institution->video_institucion)
 				<a href="#" data-reveal-id="modal-video-landing" class="play-video-land">
 					<i class="icon-play-land mdi mdi-play-circle"></i>
 					<span>Ver video</span>
@@ -281,7 +280,6 @@
 					</div>
 					<a class="close content-close close-reveal-modal">&#215;</a>
 				</div>
-
 			@endif
 		</div>
 
