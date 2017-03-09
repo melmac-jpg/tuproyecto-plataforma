@@ -586,9 +586,15 @@ a{
 	.slick-slider-banner.slick-slider {
 
 		.slick-prev, .slick-next {
+			&:before {
+				color: #{$secondary-color};
+			}
+
 			&:hover {
+				background-color: #{$secondary-color};
+
 				&:before {
-					color: #{$secondary-color};
+					color: #{$white};
 				}
 			}
 		}

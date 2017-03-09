@@ -6,8 +6,8 @@
 	<head>
 		@include('public.meta')
 
-		{!! HTML::style('css/vendor-landing.min.b5648af8c6d89214.css') !!}
-		{!! HTML::style('css/landing.a98b5064fe0e87d2.css') !!}
+		{!! HTML::style('css/vendor-landing.min.e9a8996cf0a97fb3.css') !!}
+		{!! HTML::style('css/landing.f6d93dd73142ea94.css') !!}
 
 		{!! HTML::style('css/institution/'.$institution->slug_institucion.'_landing.css') !!}
 		{{-- Modernizr --}}
@@ -27,8 +27,8 @@
 	    <script>window.document.url = "{{ URL::to('/') }}";</script>
 		{{-- Libraries so: jQuery, underscore, backbone --}}
 
-		{!! HTML::script('js/vendor/vendor-landing.min.b070ec340be039da.js') !!}
-		{!! HTML::script('js/landing.min.4cc0436a51a48d74.js') !!}
+		{!! HTML::script('js/vendor/vendor-landing.min.f803732737c0b973.js') !!}
+		{!! HTML::script('js/landing.min.32e2e62061a21b36.js') !!}
 
 		@if (Auth::check())
 			{{-- Realtime script --}}

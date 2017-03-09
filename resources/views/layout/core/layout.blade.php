@@ -6,7 +6,7 @@
 <head>
 	@include('public.meta')
 
-	{!! HTML::style('css/vendor.min.e93e28d3fd2d30be.css') !!}
+	{!! HTML::style('css/vendor.min.78c189ee0a8106ce.css') !!}
 
 	@if( !in_array(Request::segment(1), ['muro', 'foro']) )
 		{!! HTML::style('css/application.d3125ef1877a20b5.css') !!}
@@ -111,8 +111,8 @@
     <script>window.document.url = "{{ URL::to('/') }}";</script>
     {{-- Libraries so: jQuery, foundation, underscore, backbone --}}
 
-	{!! HTML::script('js/vendor/vendor.min.a94874b91e6937f8.js') !!}
-	{!! HTML::script('js/app.min.3996b4dc669eace6.js') !!}
+	{!! HTML::script('js/vendor/vendor.min.8c2565c5aafefbca.js') !!}
+	{!! HTML::script('js/app.min.f5e7d2d610655f6e.js') !!}
 
 	@if (Auth::check() && $app->environment('production'))
 		{{-- Realtime script --}}
