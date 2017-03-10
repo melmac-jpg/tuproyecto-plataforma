@@ -112,7 +112,7 @@
     {{-- Libraries so: jQuery, foundation, underscore, backbone --}}
 
 	{!! HTML::script('js/vendor/vendor.min.660006cf32c62597.js') !!}
-	{!! HTML::script('js/app.min.97832fcd7e6105ab.js') !!}
+	{!! HTML::script('js/app.min.43cf5396cbff7eb6.js') !!}
 
 	@if (Auth::check() && $app->environment('production'))
 		{{-- Realtime script --}}
