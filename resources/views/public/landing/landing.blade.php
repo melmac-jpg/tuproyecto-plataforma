@@ -220,9 +220,8 @@
 		@endif
 			<div id="banner-land-top">
 
-				{{-- <figure class="content-image-banner" {!! (isset($parameters['parallax_banner']) && $parameters['parallax_banner'] ? 'data-stellar-background-ratio="0.5"' : '') !!}></figure> --}}
-
-				<figure class="slick-slider-banner">
+				<figure class="content-image-banner" {!! (isset($parameters['parallax_banner']) && $parameters['parallax_banner'] ? 'data-stellar-background-ratio="0.5"' : '') !!}></figure>
+				{{-- <figure class="slick-slider-banner">
 					<div>
 						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/terpel-landing-header.jpg" alt="">
 					</div>
@@ -241,7 +240,8 @@
 					<div>
 						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/terpel-landing-header.jpg" alt="">
 					</div>
-				</figure>
+				</figure> --}}
+
 				<div class="content-banner">
 					<div class="row">
 						<div class="mobile-12 medium-11 medium-centered columns">
@@ -305,7 +305,7 @@
 					@endif
 				@endforeach
 			@endif
-			@include('public.landing.institutions.terpel')
+			{{-- @include('public.landing.institutions.terpel') --}}
 		</div>
 
 		{{-- Footer --}}

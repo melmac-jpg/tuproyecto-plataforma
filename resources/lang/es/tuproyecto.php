@@ -12,6 +12,15 @@ return [
 		'evaluations' => 'Evaluar emprendimientos'
 	],
 
+	// Entidades
+	'entities' => [
+		'project' => [
+			'placeholder' => [
+				'description' => 'Describe tu proyecto'
+			]
+		]
+	],
+
 	// Convocatorias
 	'programs' => [
 		'apply' => 'Participa',

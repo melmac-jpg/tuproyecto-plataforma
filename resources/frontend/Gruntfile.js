@@ -614,7 +614,7 @@ module.exports = function(grunt) {
 			// 		],
 			// 	},
 			// 	files: {
-			// 		// '../../public/css/app.css': './app/scss/app.scss',
+			// 		'../../public/css/app.css': './app/scss/app.scss',
 			// 		'../../public/css/application.css': './app/scss/application.scss'
 			// 	}
 			// },
@@ -847,5 +847,5 @@ module.exports = function(grunt) {
 	grunt.loadNpmTasks('grunt-cache-bust');
 
 	// Default task(s).
-	grunt.registerTask('default', ['cssmin', 'sass', 'uglify', 'copy', 'cacheBust:original', 'watch']);
+	grunt.registerTask('default', ['cssmin', 'sass', 'uglify', 'copy', 'cacheBust:production', 'watch']);
 };
