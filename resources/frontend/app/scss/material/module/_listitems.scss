@@ -421,7 +421,7 @@ ul.settings-section-browse {
 				overflow: hidden;
 				font: {
 					size: rem-calc($text-medium);
-					weight: $font-weight-bold;
+					weight: $font-weight-normal;
 				}
 
 				a {
@@ -557,7 +557,7 @@ ul.settings-section-browse {
 							margin-top: 0;
 							font: {
 								size: rem-calc(15);
-								weight: 700;
+								weight: $font-weight-normal;
 							}
 						}
 

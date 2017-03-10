@@ -15,10 +15,10 @@ module.exports = function(grunt) {
 			options: {
 				banner: '/*! <%= pkg.name %> - v<%= pkg.version %> - <%= grunt.template.today("yyyy-mm-dd") %> */\n',
 				compress: {
-					drop_console: true
+					drop_console: false
 				},
-				beautify: false,
-				mangle: true
+				beautify: true,
+				mangle: false
 				// mangle: {
 				// 	except: ['moment']
 				// }
@@ -602,23 +602,21 @@ module.exports = function(grunt) {
 				compass: true,
 				update: false
 			},
-
-			app: {
-				options: {
-					loadPath: [
-						'./app/libs/foundation/scss',
-						'./app/libs/Materialize/sass',
-						'./app/libs/fontawesome/scss',
-						'./app/libs/slick.js/slick',
-						'./app/libs/'
-					],
-				},
-				files: {
-					'../../public/css/app.css': './app/scss/app.scss',
-					'../../public/css/application.css': './app/scss/application.scss'
-				}
-			},
-
+			// app: {
+			// 	options: {
+			// 		loadPath: [
+			// 			'./app/libs/foundation/scss',
+			// 			'./app/libs/Materialize/sass',
+			// 			'./app/libs/fontawesome/scss',
+			// 			'./app/libs/slick.js/slick',
+			// 			'./app/libs/'
+			// 		],
+			// 	},
+			// 	files: {
+			// 		'../../public/css/app.css': './app/scss/app.scss',
+			// 		'../../public/css/application.css': './app/scss/application.scss'
+			// 	}
+			// },
 			landing: {
 				options: {
 					loadPath: [
@@ -847,5 +845,5 @@ module.exports = function(grunt) {
 	grunt.loadNpmTasks('grunt-cache-bust');
 
 	// Default task(s).
-	grunt.registerTask('default', ['cssmin', 'sass', 'uglify', 'copy', 'cacheBust:production', 'watch']);
+	grunt.registerTask('default', ['cssmin', 'sass', 'uglify', 'copy', 'cacheBust:original', 'watch']);
 };

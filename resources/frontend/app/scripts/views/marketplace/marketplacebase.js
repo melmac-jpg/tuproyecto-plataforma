@@ -50,7 +50,6 @@ app || (app = {});
 			});
 
 			// Events Listeners
-			this.listenTo(this.marketPlaceList, 'update', this.render);
 			this.on('beforeRender', this.beforeRender);
 			this.on('afterRender', this.afterRender);
 		},
@@ -63,7 +62,6 @@ app || (app = {});
 			var attributes = {};
 			attributes.tab = this.parameters.tab;
 			attributes.action = this.parameters.action;
-			attributes['dataFilter'] = this.parameters.dataFilter;
 
 			// console.log( 'render base view::', attributes, this.marketPlaceList );
 
@@ -233,7 +231,7 @@ app || (app = {});
 					dataFilter: this.parameters.dataFilter
 			   }
 			});
-			this.marketplaceBrowseListView.render();
+			// this.marketplaceBrowseListView.render();
 			this.marketplaceBrowseListView.trigger('getdata');
 		},
 

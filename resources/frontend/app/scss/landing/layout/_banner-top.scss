@@ -12,6 +12,14 @@
 	padding-bottom: rem-calc(20);
 	// margin-top: -#{$topbar-height};
 
+	// Styles for slick slider banner
+	// ----------------------------
+	.slick-slider-banner {
+		overflow: hidden;
+		height: rem-calc(500);
+		max-height: rem-calc(500);
+	}
+
 	// banner background image
 	.content-image-banner {
 		position: relative;

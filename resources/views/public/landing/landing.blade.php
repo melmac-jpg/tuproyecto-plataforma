@@ -220,27 +220,27 @@
 		@endif
 			<div id="banner-land-top">
 
-				<figure class="content-image-banner" {!! (isset($parameters['parallax_banner']) && $parameters['parallax_banner'] ? 'data-stellar-background-ratio="0.5"' : '') !!}></figure>
-				{{-- <figure class="slick-slider-banner">
-					<div>
+				{{-- <figure class="content-image-banner" {!! (isset($parameters['parallax_banner']) && $parameters['parallax_banner'] ? 'data-stellar-background-ratio="0.5"' : '') !!}></figure>
+ --}}			<figure class="slick-slider-banner">
+					<div class="wrap-img-slider">
 						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/terpel-landing-header.jpg" alt="">
 					</div>
-					<div>
+					<div class="wrap-img-slider">
 						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disena-el-cambio-yopuedo-2.jpg" alt="">
 					</div>
-					<div>
+					<div class="wrap-img-slider">
 						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/terpel-landing-header.jpg" alt="">
 					</div>
-					<div>
+					<div class="wrap-img-slider">
 						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/terpel-landing-header.jpg" alt="">
 					</div>
-					<div>
+					<div class="wrap-img-slider">
 						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/terpel-landing-header.jpg" alt="">
 					</div>
-					<div>
+					<div class="wrap-img-slider">
 						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/terpel-landing-header.jpg" alt="">
 					</div>
-				</figure> --}}
+				</figure>
 
 				<div class="content-banner">
 					<div class="row">
@@ -253,34 +253,34 @@
 				</div>
 
 				@if($institution->video_institucion)
-				<a href="#" data-reveal-id="modal-video-landing" class="play-video-land">
-					<i class="icon-play-land mdi mdi-play-circle"></i>
-					<span>Ver video</span>
-				</a>
-				<div id="modal-video-landing" class="reveal-modal-ground full clearfix" data-reveal>
-					{{-- Content modal --}}
-					<div class="content-modal">
-						<div id="container-video-land" class="flex-player full-player">
-							<video id="player-video-landing" class="" controls preload="auto" showinfo="0" width="640" height="264">
-								<source type="video/youtube" src="{{ $institution->video_institucion }}" />
-								<object class="" width="640" height="264" type="application/x-shockwave-flash"
-									data="{!! asset('js/vendor/flashmediaelement.swf') !!}">
-									<param name="movie" value="{!! asset('js/vendor/flashmediaelement.swf') !!}" />
-									<param name="allowfullscreen" value="true" />
-									<param name="allowScriptAccess" value="always">
-									<param name="allowNetworking" value="all">
-									<param name="wmode" value="opaque">
-									<param name="bgcolor" value="#000000">
-									<param name="flashvars" value="" />
+					<a href="#" data-reveal-id="modal-video-landing" class="play-video-land">
+						<i class="icon-play-land mdi mdi-play-circle"></i>
+						<span>Ver video</span>
+					</a>
+					<div id="modal-video-landing" class="reveal-modal-ground full clearfix" data-reveal>
+						{{-- Content modal --}}
+						<div class="content-modal">
+							<div id="container-video-land" class="flex-player full-player">
+								<video id="player-video-landing" class="" controls preload="auto" showinfo="0" width="640" height="264">
+									<source type="video/youtube" src="{{ $institution->video_institucion }}" />
+									<object class="" width="640" height="264" type="application/x-shockwave-flash"
+										data="{!! asset('js/vendor/flashmediaelement.swf') !!}">
+										<param name="movie" value="{!! asset('js/vendor/flashmediaelement.swf') !!}" />
+										<param name="allowfullscreen" value="true" />
+										<param name="allowScriptAccess" value="always">
+										<param name="allowNetworking" value="all">
+										<param name="wmode" value="opaque">
+										<param name="bgcolor" value="#000000">
+										<param name="flashvars" value="" />
 
-									{{-- <img src="http://video-js.zencoder.com/oceans-clip.png" width="640" height="264" alt="Poster Image" title="No video playback capabilities." /> --}}
-								</object>
-							</video>
+										{{-- <img src="http://video-js.zencoder.com/oceans-clip.png" width="640" height="264" alt="Poster Image" title="No video playback capabilities." /> --}}
+									</object>
+								</video>
+							</div>
 						</div>
+						<a class="close content-close close-reveal-modal">&#215;</a>
 					</div>
-					<a class="close content-close close-reveal-modal">&#215;</a>
-				</div>
-			@endif
+				@endif
 		</div>
 
 		<div id="main-land" class="main-section" data-stellar-offset-parent="true">

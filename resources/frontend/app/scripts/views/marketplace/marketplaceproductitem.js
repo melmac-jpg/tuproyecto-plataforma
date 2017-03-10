@@ -68,10 +68,6 @@ app || (app = {});
 				}
 			});
 
-			// reload plugins
-			if( typeof window.initComponent.configEllipsis == 'function' && _.has($.fn, 'dotdotdot') )
-				window.initComponent.configEllipsis();
-
 			return this;
 		}
 	});

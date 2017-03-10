@@ -458,7 +458,45 @@ var app = app || {};
 					adaptiveHeight: true,
 					verticalSwiping: false,
 					prevArrow: '<button type="button" class="slick-prev">Previous</button>',
-					nextArrow: '<button type="button" class="slick-next">Next</button>'
+					nextArrow: '<button type="button" class="slick-next">Next</button>',
+					responsive: [
+						// {
+						// 	breakpoint: 1440,
+						// 	settings: {
+						// 		slidesToShow: 8
+						// 	}
+						// },
+						// {
+						// 	breakpoint: 1200,
+						// 	settings: {
+						// 		slidesToShow: 6,
+						// 		arrows: false
+						// 	}
+						// },
+						// {
+						// 	breakpoint: 980,
+						// 	settings: {
+						// 		slidesToShow: 3,
+						// 		centerPadding: '20px',
+						// 		arrows: false
+						// 	}
+						// },
+						{
+							breakpoint: 640,
+							settings: {
+								arrows: false
+							}
+						},
+						{
+							breakpoint: 480,
+							settings: {
+								arrows: false
+							}
+						}
+						// You can unslick at a given breakpoint now by adding:
+						// settings: "unslick"
+						// instead of a settings object
+					]
 				}
 			};
 
