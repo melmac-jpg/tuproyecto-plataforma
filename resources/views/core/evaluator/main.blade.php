@@ -241,12 +241,13 @@
 								<div class="info-inner-evaluation">
 								 	<ul class="list-info-inner-evaluation">
 								 		<li>
+								 			<label class="label single text-sm gray-base-text">Industria</label>
+											<p class="text-sm dark-text"><%- nombre_categoria_proyecto %></p>
+								 		</li>
+								 		<li>
 								 			<label class="label single text-sm gray-base-text">Descripción</label>
 											<p class="description-project-evaluation text-sm dark-text"><%- biografia_usuario_proyecto %></p>
 								 		</li>
-								 		<!-- li>
-								 			<label class="label single text-sm gray-base-text">Industria</label>
-								 		</li -->
 								 		<li>
 								 			<label class="label single text-sm gray-base-text">Creador</label>
 								 			<div class="content-creator-info content-data-list">
