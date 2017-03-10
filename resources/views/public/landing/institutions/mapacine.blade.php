@@ -17,15 +17,15 @@
 	<div class="row">
 		<div class="small-12 columns">
 			<div class="content-data-list">
-				<ul class="browse-list-mask mobile-block-grid-1 tablet-block-grid-2 medium-block-grid-4">
+				<ul class="browse-list-mask mobile-block-grid-1 tablet-block-grid-3 medium-block-grid-3">
 					<li>
 						<div class="item-wrap-list radius text-center functionalities-boxes">
 							<i class="mdi mdi-school functionalities-icons vtop"></i>
 							<div class="functionalities-title-box text-center">
-								<h5 class="title-small functionalities-title">Cursos Virtuales</h5>
+								<h5 class="title-small functionalities-title">Formación</h5>
 							</div>
 							<div class="functionalities-desc-box paragraph-hpadding-both">
-								<p class="functionalities-desc">Cursos online con video clases, presentaciones, mensajes con los instructores y webinars en vivo para resolver dudas.</p>
+								<p class="functionalities-desc">Cursos y masterclasses online, foros moderados por los docentes y webinars en vivo.</p>
 							</div>
 						</div>
 					</li>
@@ -33,21 +33,10 @@
 						<div class="item-wrap-list radius text-center functionalities-boxes">
 							<i class="mdi mdi-presentation functionalities-icons vtop"></i>
 							<div class="functionalities-title-box text-center">
-								<h5 class="title-small functionalities-title">Mentorías</h5>
+								<h5 class="title-small functionalities-title">Asesorías</h5>
 							</div>
 							<div class="functionalities-desc-box paragraph-hpadding-both">
-								<p class="functionalities-desc">Contacta asesores expertos en áreas específicas y solicita su mentoría. Todo en un solo lugar y desde cualquier lugar sin necesidad de trasladarte.</p>
-							</div>
-						</div>
-					</li>
-					<li>
-						<div class="item-wrap-list radius text-center functionalities-boxes">
-							<i class="mdi mdi-cart functionalities-icons vtop"></i>
-							<div class="functionalities-title-box text-center">
-								<h5 class="title-small functionalities-title">Marketplace</h5>
-							</div>
-							<div class="functionalities-desc-box paragraph-hpadding-both">
-								<p class="functionalities-desc">Encuentra proveedores de servicios para tu proyecto audiovisual. Puedes ver sus evaluaciones y evaluarlos para asegurar escoger a los mejores.</p>
+								<p class="functionalities-desc">Conéctate con asesores expertos en áreas específicas y solicita tu asesoría. Todo en un solo lugar y desde cualquier lugar sin necesidad de trasladarte.</p>
 							</div>
 						</div>
 					</li>
@@ -55,10 +44,10 @@
 						<div class="item-wrap-list radius text-center functionalities-boxes">
 							<i class="mdi mdi-account-network functionalities-icons vtop"></i>
 							<div class="functionalities-title-box text-center">
-								<h5 class="title-small functionalities-title">Red Social</h5>
+								<h5 class="title-small functionalities-title">Comunidad</h5>
 							</div>
 							<div class="functionalities-desc-box paragraph-hpadding-both">
-								<p class="functionalities-desc">Conéctate con otros realizadores, publica tu perfil y da a conocer tus proyectos para hacer networking.</p>
+								<p class="functionalities-desc">Conéctate con otros cineastas o aspirantes cineastas, da a conocer tu perfil y sube todos los proyectos que quieras si te interesa armar tu portafolio.</p>
 							</div>
 						</div>
 					</li>

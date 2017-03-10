@@ -1,4 +1,4 @@
-@if(isset($events) && count($events) > 0)
+	@if(isset($events) && count($events) > 0)
 <section id="events-land" class="section-land events-land block-vpadding-both" data-stellar-background-ratio="0.5">
 	@if(isset($parameters['title_eventos']))
 		<div class="row">
