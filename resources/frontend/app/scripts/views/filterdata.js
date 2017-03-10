@@ -39,6 +39,8 @@ app || (app = {});
 			this.listenTo( this.collection, 'reset', this.render );
 			this.listenTo( this.collection, 'request', this.requestServer );
 			this.listenTo( this.collection, 'sync', this.responseServer );
+
+			this.render();
 		},
 
 		/*

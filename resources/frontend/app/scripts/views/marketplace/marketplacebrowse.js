@@ -12,6 +12,7 @@ app || (app = {});
 	app.MarketplaceBrowseListView = Backbone.View.extend({
 
 		el: '#catalogo-marketplace',
+		template: _.template( ($('#browse-product-tpl').html() || '') ),
 		templateResultCount: _.template( ($('#browse-result-count-tpl').html() || '') ),
 		events: {
 			'change #marketplace-ordering': 'onOrdering'
@@ -33,6 +34,7 @@ app || (app = {});
 			this.pageOld = this.collection.state.currentPage;
 
 			// Events Listeners
+			this.listenTo( this.collection, 'reset', this.render );
 			this.listenTo( this.collection, 'add', this.addOne );
 			this.listenTo( this.collection, 'reset', this.addAll );
 			this.listenTo( this.collection, 'request', this.loadSpinner);
@@ -49,7 +51,12 @@ app || (app = {});
 			var attributes = {},
 				_this = this;
 
-			// initialize reference
+			attributes.tab = this.parameters.tab;
+			attributes['dataFilter'] = this.parameters.dataFilter;
+
+			this.$el.html( this.template(attributes) );
+
+			// initialize reference to elements
 			this.$postsWrap = this.$('#marketplace-product-list');
 			this.$noResults = this.$('.no-results-filter');
 			this.$blockFiltersMenu = $('#side-menu-filter');
@@ -70,6 +77,7 @@ app || (app = {});
 
 			}.bind(this));
 
+			console.log( 'render browse product::', this.$blockFiltersMenu );
 			// set block filter
 			this.$blockFiltersMenu.each(function(index, el) {
 				var blockFilterMenu = new app.FilterData({
@@ -105,6 +113,9 @@ app || (app = {});
 					}
 				});
 			});
+
+			// reload material select plugin
+			$('select').material_select();
 		},
 
 		/**
@@ -141,6 +152,10 @@ app || (app = {});
 			});
 
 			this.$postsWrap.append( view.render().el );
+
+			// reload plugins
+			if( typeof window.initComponent.configEllipsis == 'function' && _.has($.fn, 'dotdotdot') )
+				window.initComponent.configEllipsis();
 		},
 
 		/**

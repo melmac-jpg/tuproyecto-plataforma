@@ -223,71 +223,9 @@
 									{{-- section marketplace content --}}
 									<div class="tabs-content section-content-marketplace">
 										<section class="content <%- $.inArray(tab,['createSeller','browse','myProducts','myFavorites']) != -1 ? 'active' : '' %>" id="catalogo-marketplace">
-											<%
-												var routePath = {
-													'browse': 'marketplace.index',
-													'myProducts': 'marketplace.tab',
-													'myFavorites': 'marketplace.tab'
-												}, routeTab = {
-													'myProducts': 'misproductos',
-													'myFavorites': 'favoritos'
-												};
-
-												var parameters = dataFilter;
-												if(routeTab[tab]) _.extend( parameters, {tab:routeTab[tab]} );
-											%>
-											<ul class="settings-section-browse">
-												<li class="has-image no-wrap">
-													<ul class="views-filter-nav inline-list-grid no-spacing">
-														<li class="<%- dataFilter.v == 'list' ? 'active' : '' %>">
-															<a href="<%- Route.route(routePath[tab], _.extend({}, parameters, {'v': 'list'}) ) %>" title="Ver en lista">
-																<i class="mdi mdi-format-list-bulleted"></i>
-															</a>
-														</li>
-														<li class="<%- dataFilter.v == 'grid' ? 'active' : '' %>">
-															<a href="<%- Route.route(routePath[tab], _.extend({}, parameters, {'v': 'grid'}) ) %>" title="Ver en grilla">
-																<i class="mdi mdi-view-grid"></i>
-															</a>
-														</li>
-													</ul>
-												</li>
-												<li class="has-image no-wrap">
-													<div class="wrap-result-count">{{-- Render browse result count template --}}</div>
-												</li>
-												<li class="text-right">
-													<ul class="inline-list-items">
-														<li>
-															<span class="gray-base-text text-md normal-text show-for-tablet-up">Ordernar por:</span>
-														</li>
-														<li>
-															<select name="ordering" id="marketplace-ordering" class="select-ordering">
-																<option value="" selected disabled>Ordenar por</option>
-																<option value="desc" <%- parameters.orderBy && parameters.orderBy == 'desc' ? 'selected' : ''%> >Mayor relevancia</option>
-																<option value="asc" <%- parameters.orderBy && parameters.orderBy == 'asc' ? 'selected' : ''%>>Menor relevancia</option>
-																<option value=">" <%- parameters.orderBy && parameters.orderBy == '>' ? 'selected' : ''%>>Mayor precio</option>
-																<option value="<" <%- parameters.orderBy && parameters.orderBy == '<' ? 'selected' : ''%>>Menor precio</option>
-															</select>
-														</li>
-													</ul>
-												</li>
-											</ul>
-											<div id="content-marketplace-list" class="content-browse-list content-data-list h-hollow-bottom">
-												@include('public.noresults')
-												<ul id='marketplace-product-list' class="mobile-block-grid-1 small-block-grid-<%- dataFilter.v =='grid' ? '2' : 1 %> medium-block-grid-<%- dataFilter.v =='grid' ? '3' : 1 %> xxlarge-block-grid-<%- dataFilter.v =='grid' ? '4' : 1 %> browse-list-mask browse-list-marketplaces responsive-browse adaptive-images">
-													<!-- Render marketplace list -->
-												</ul>
-											</div>
-											<ul class="inline-list-grid no-bullet align-center">
-												<li>
-													<div class="wrap-result-count">{{-- Render browse result count template --}}</div>
-												</li>
-												<li>
-													<div class="wrap-pagination">
-														{{-- Render Pagination--}}
-													</div>
-												</li>
-											</ul>
+											{{-- Render browse product template id:browse-product-tpl --}}
 										</section>
+
 										@if( Auth::check() )
 											<section class="content <%- $.inArray(tab,['createProduct']) != -1 ? 'active' : '' %>" id="create-product-marketplace">
 													{{-- Render create product form--}}
@@ -324,6 +262,7 @@
 												</section>
 											@endif
 										@endif
+
 									</div>
 								</div>
 							</div>
@@ -333,6 +272,73 @@
 			</div>
 		</div>
 
+	</script>
+
+	<script type="text/template" id="browse-product-tpl">
+		<%
+			var routePath = {
+				'browse': 'marketplace.index',
+				'myProducts': 'marketplace.tab',
+				'myFavorites': 'marketplace.tab'
+			}, routeTab = {
+				'myProducts': 'misproductos',
+				'myFavorites': 'favoritos'
+			};
+
+			var parameters = dataFilter;
+			if(routeTab[tab]) _.extend( parameters, {tab:routeTab[tab]} );
+		%>
+		<ul class="settings-section-browse">
+			<li class="has-image no-wrap">
+				<ul class="views-filter-nav inline-list-grid no-spacing">
+					<li class="<%- dataFilter.v == 'list' ? 'active' : '' %>">
+						<a href="<%- Route.route(routePath[tab], _.extend({}, parameters, {'v': 'list'}) ) %>" title="Ver en lista">
+							<i class="mdi mdi-format-list-bulleted"></i>
+						</a>
+					</li>
+					<li class="<%- dataFilter.v == 'grid' ? 'active' : '' %>">
+						<a href="<%- Route.route(routePath[tab], _.extend({}, parameters, {'v': 'grid'}) ) %>" title="Ver en grilla">
+							<i class="mdi mdi-view-grid"></i>
+						</a>
+					</li>
+				</ul>
+			</li>
+			<li class="has-image no-wrap">
+				<div class="wrap-result-count">{{-- Render browse result count template --}}</div>
+			</li>
+			<li class="text-right">
+				<ul class="inline-list-items">
+					<li>
+						<span class="gray-base-text text-md normal-text show-for-tablet-up">Ordernar por:</span>
+					</li>
+					<li>
+						<select name="ordering" id="marketplace-ordering" class="select-ordering">
+							<option value="" selected disabled>Ordenar por</option>
+							<option value="desc" <%- dataFilter.orderBy && dataFilter.orderBy == 'desc' ? 'selected' : ''%>>Mayor relevancia</option>
+							<option value="asc" <%- dataFilter.orderBy && dataFilter.orderBy == 'asc' ? 'selected' : ''%>>Menor relevancia</option>
+							<option value=">" <%- dataFilter.orderBy && dataFilter.orderBy == '>' ? 'selected' : ''%>>Mayor precio</option>
+							<option value="<" <%- dataFilter.orderBy && dataFilter.orderBy == '<' ? 'selected' : ''%>>Menor precio</option>
+						</select>
+					</li>
+				</ul>
+			</li>
+		</ul>
+		<div id="content-marketplace-list" class="content-browse-list content-data-list h-hollow-bottom">
+			@include('public.noresults')
+			<ul id='marketplace-product-list' class="mobile-block-grid-1 small-block-grid-<%- dataFilter.v =='grid' ? '2' : 1 %> medium-block-grid-<%- dataFilter.v =='grid' ? '3' : 1 %> xxlarge-block-grid-<%- dataFilter.v =='grid' ? '4' : 1 %> browse-list-mask browse-list-marketplaces responsive-browse adaptive-images">
+				<!-- Render marketplace list -->
+			</ul>
+		</div>
+		<ul class="inline-list-grid no-bullet align-center">
+			<li>
+				<div class="wrap-result-count">{{-- Render browse result count template --}}</div>
+			</li>
+			<li>
+				<div class="wrap-pagination">
+					{{-- Render Pagination--}}
+				</div>
+			</li>
+		</ul>
 	</script>
 
 	{{-- item MarketPlace Trending list --}}
