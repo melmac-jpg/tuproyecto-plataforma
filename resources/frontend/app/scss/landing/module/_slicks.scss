@@ -14,7 +14,7 @@
     left: 50%;
     top: 50%;
 		border: 6px solid $vapor;
-    border-top: 6px solid $gainsboro;
+    border-top: 6px solid $black;
     border-radius: 50%;
     width: 60px;
     height: 60px;
@@ -111,7 +111,7 @@
 .slick-slider-banner.slick-slider {
 	margin: 0;
 	overflow: hidden;
-	max-height: rem-calc(500);
+	height: rem-calc(500);
 
 	.slick-slide {
 		position: relative;
