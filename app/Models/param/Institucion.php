@@ -10,6 +10,7 @@ use scssc;
 use Config, Request, DB;
 
 class Institucion extends Model {
+
 	/**
 	 * The database table used by the model.
 	 *
@@ -82,6 +83,12 @@ class Institucion extends Model {
 		$modules = VisibilidadInstitucion::getInstitutionModules();
 		$parameters = ParametroModulo::getParametersLanding();
 		$parameters_institution = ParametroInstitucion::getParametersLanding();
+		$images_carrusel = [];
+
+		// Images carrusel
+		if($institution->carrousel_institucion) {
+			$images_carrusel = Carrusel::getImages();;
+		}
 
 		foreach ($modules as $module) {
 			if(!$module->bloque_texto_modulo) {
@@ -117,6 +124,7 @@ class Institucion extends Model {
 			'modules' => $modules,
 			'parameters' => $parameters,
 			'parameters_institution' => $parameters_institution,
+			'images_carrusel' => $images_carrusel,
 			'stadistics' => isset($stadistics) ? $stadistics :[],
 			'entities' => isset($entities) ? $entities :[],
 			'articles' => isset($articles) ? $articles :[],

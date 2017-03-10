@@ -529,7 +529,7 @@ a{
 				&:hover {
 					&:before {
 					@include transition(all ease-out 300ms);
-					color: $secondary-color;
+					color: #{$secondary-color};
 					}
 				}
 			}
@@ -586,6 +586,9 @@ a{
 	.slick-slider-banner.slick-slider {
 
 		.slick-prev, .slick-next {
+			border-top: 1px solid #{$secondary-color};
+			border-bottom: 1px solid #{$secondary-color};
+
 			&:before {
 				color: #{$secondary-color};
 			}
@@ -597,6 +600,14 @@ a{
 					color: #{$white};
 				}
 			}
+		}
+
+		.slick-prev {
+			border-right: 1px solid #{$secondary-color};
+		}
+
+		.slick-next {
+			border-left: 1px solid #{$secondary-color};
 		}
 	}
 
