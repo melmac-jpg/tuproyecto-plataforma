@@ -123,9 +123,8 @@ class AsignacionJurado extends Model
 
    	public static function getDataEvaluation(Usuario $user, $phase)
    	{
-
    		$query = AsignacionJurado::query();
-		$query->select('asignacion_jurado.codigo_asignacion_jurado', 'evaluacion_emprendimiento.sugerencias_marketplace', 'evaluacion_emprendimiento.observaciones_fase', 'evaluacion_emprendimiento.subgrupos_evaluacion_emprendimiento', 'evaluacion_emprendimiento.promedio_acumulado_evaluacion_emprendimiento', 'asignacion_jurado.lugar_evaluacion_jurado', 'asignacion_jurado.fecha_evaluacion_jurado', 'fase.codigo_evaluacion_emprendimiento','asignacion_jurado.codigo_convocatoria','convocatoria.url_convocatoria','asignacion_jurado.codigo_usuario', 'registro_fase_usuario.codigo_usuario as seg_codigo_usuario', 'fecha_asignacion_jurado',DB::raw("(CASE person.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN person.nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE person.nombre_usuario END) as nombre_usuario"), 'ciudad.nombre_ciudad', 'pais.nombre_pais', 'cityproject.nombre_ciudad as nombre_ciudad_proyecto', 'countryproject.nombre_pais as nombre_pais_proyecto', 'convocatoria.codigo_encuesta', 'comentario_resultado_evaluacion', 'codigo_resultado_evaluacion', DB::raw('(CASE  WHEN codigo_resultado_evaluacion IS NULL THEN false ELSE true END) as evaluation'), 'person.imagen_usuario as imagen_usuario', 'person.imagen_usuario as imagen_usuario', 'person.codigo_usuario as owner', 'encuesta.url_encuesta', 'asignacion_jurado.codigo_registro_fase_usuario', 'fase.nombre_fase', 'fase.url_fase',
+		$query->select('asignacion_jurado.codigo_asignacion_jurado', 'evaluacion_emprendimiento.sugerencias_marketplace', 'evaluacion_emprendimiento.observaciones_fase', 'evaluacion_emprendimiento.subgrupos_evaluacion_emprendimiento', 'evaluacion_emprendimiento.promedio_acumulado_evaluacion_emprendimiento', 'asignacion_jurado.lugar_evaluacion_jurado', 'asignacion_jurado.fecha_evaluacion_jurado', 'fase.codigo_evaluacion_emprendimiento','asignacion_jurado.codigo_convocatoria','convocatoria.url_convocatoria','asignacion_jurado.codigo_usuario', 'registro_fase_usuario.codigo_usuario as seg_codigo_usuario', 'fecha_asignacion_jurado',DB::raw("(CASE person.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN person.nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE person.nombre_usuario END) as nombre_usuario"), 'ciudad.nombre_ciudad', 'pais.nombre_pais', 'cityproject.nombre_ciudad as nombre_ciudad_proyecto', 'countryproject.nombre_pais as nombre_pais_proyecto', 'convocatoria.codigo_encuesta', 'comentario_resultado_evaluacion', 'codigo_resultado_evaluacion', DB::raw('(CASE  WHEN codigo_resultado_evaluacion IS NULL THEN false ELSE true END) as evaluation'), 'person.imagen_usuario as imagen_usuario', 'person.imagen_usuario as imagen_usuario', 'person.codigo_usuario as owner', 'encuesta.url_encuesta', 'asignacion_jurado.codigo_registro_fase_usuario', 'fase.nombre_fase', 'fase.url_fase', 'nombre_categoria_proyecto',
 
 		// Project data
 			DB::raw("usuario.nombre_usuario as nombre_usuario_proyecto"),
@@ -142,7 +141,6 @@ class AsignacionJurado extends Model
 		$query->leftJoin('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario');
 
 		$query->join('core.entidad', 'registro_fase_usuario.codigo_usuario', '=', 'entidad.codigo_usuario');
-
 		$query->join('seguridad.usuario as person', 'entidad.seg_codigo_usuario', '=', 'person.codigo_usuario');
 
 		// User institution
@@ -151,6 +149,8 @@ class AsignacionJurado extends Model
 				->where('usuario_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
 				->where('usuario_institucion.codigo_estado', '=', Estado::getState('active'));
         });
+        $query->join('core.dato_entidad', 'usuario_institucion.codigo_usuario_institucion', '=', 'dato_entidad.codigo_usuario_institucion');
+		$query->leftjoin('core.categoria_proyecto', 'dato_entidad.codigo_categoria_proyecto', '=', 'categoria_proyecto.codigo_categoria_proyecto');
 
         $query->join('core.convocatoria', 'fase.codigo_convocatoria', '=', 'convocatoria.codigo_convocatoria');
 		$query->join('core.encuesta', 'convocatoria.codigo_encuesta', '=', 'encuesta.codigo_encuesta');
@@ -206,6 +206,7 @@ class AsignacionJurado extends Model
 		$object->biografia_usuario_proyecto = $evaluation->biografia_usuario_proyecto;
 		$object->imagen_usuario_proyecto = $evaluation->imagen_usuario_proyecto;
 		$object->nickname_usuario_proyecto = $evaluation->nickname_usuario_proyecto;
+		$object->nombre_categoria_proyecto = $evaluation->nombre_categoria_proyecto;
 		$object->nombre_ciudad_proyecto = $evaluation->nombre_ciudad_proyecto;
 		$object->nombre_pais_proyecto = $evaluation->nombre_pais_proyecto;
 		$object->codigo_tipo_evaluacion_item = $evaluation->codigo_tipo_evaluacion_item;

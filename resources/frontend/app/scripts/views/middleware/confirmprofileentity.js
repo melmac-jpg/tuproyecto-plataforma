@@ -386,10 +386,10 @@ app || (app = {});
         },
 
         onStore: function (e) {
-             e.preventDefault();
+            e.preventDefault();
 
             var data = window.Misc.formToJson( e.target );
-            if(!_.isUndefined(data.year) && !_.isNull(data.year)){
+            if(!_.isUndefined(data.year) && !_.isNull(data.yer)){
                 data.fecha_nacimiento_usuario = [data.year, data.month, data.day].join('-');
             }
             _.extend( data, {

@@ -604,6 +604,7 @@ app || (app = {});
 			var _this = this;
 
 			var data = window.Misc.formToJson(this.$formSurvey);
+			data.current_page = this.surveyQuestions.state.currentPage;
 
 			// reach to the end
 			if( this.surveyQuestions.state.currentPage == this.surveyQuestions.state.lastPage  ) data['ended'] = true;

@@ -219,28 +219,18 @@
 			@include('layout.mainmenu')
 		@endif
 			<div id="banner-land-top">
+				@if($institution->carrousel_institucion)
 
-				{{-- <figure class="content-image-banner" {!! (isset($parameters['parallax_banner']) && $parameters['parallax_banner'] ? 'data-stellar-background-ratio="0.5"' : '') !!}></figure>
- --}}			<figure class="slick-slider-banner">
-					<div class="wrap-img-slider">
-						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/terpel-landing-header.jpg" alt="">
-					</div>
-					<div class="wrap-img-slider">
-						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disena-el-cambio-yopuedo-2.jpg" alt="">
-					</div>
-					<div class="wrap-img-slider">
-						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/terpel-landing-header.jpg" alt="">
-					</div>
-					<div class="wrap-img-slider">
-						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/terpel-landing-header.jpg" alt="">
-					</div>
-					<div class="wrap-img-slider">
-						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/terpel-landing-header.jpg" alt="">
-					</div>
-					<div class="wrap-img-slider">
-						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/terpel-landing-header.jpg" alt="">
-					</div>
-				</figure>
+	 				<figure class="slick-slider-banner">
+						@foreach($images_carrusel as $imagen)
+							<div class="wrap-img-slider">
+								<img src="{{ $imagen->direccion_adjunto }}" alt="{{ $imagen->nombre_adjunto }}">
+							</div>
+						@endforeach
+					</figure>
+				@else
+					<figure class="content-image-banner" {!! (isset($parameters['parallax_banner']) && $parameters['parallax_banner'] ? 'data-stellar-background-ratio="0.5"' : '') !!}></figure>
+				@endif
 
 				<div class="content-banner">
 					<div class="row">
@@ -252,7 +242,7 @@
 					</div>
 				</div>
 
-				@if($institution->video_institucion)
+				@if($institution->video_institucion && !$institution->carrousel_institucion)
 					<a href="#" data-reveal-id="modal-video-landing" class="play-video-land">
 						<i class="icon-play-land mdi mdi-play-circle"></i>
 						<span>Ver video</span>
