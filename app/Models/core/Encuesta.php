@@ -366,15 +366,6 @@ class Encuesta extends Model {
 		$surveyInstitution = $this->encuesta_institucion()->where('codigo_institucion', RegistroSesion::getInstitution())->first();
 		if($surveyInstitution instanceof EncuestaInstitucion && $surveyInstitution->codigo_lugar_aplicacion == 1)
 		{
-			// Terpel valid register
-			if(in_array($this->codigo_encuesta, [Terpel::$register])) {
-				$valid = Terpel::validRegister($this, $request);
-				if(!$valid->success) {
-					$response->data = $valid->data;
-					return $response;
-				}
-			}
-
 			// Prepare data user
 			$data = [];
 			$questions = PreguntaRegistroInstitucion::where('codigo_institucion', RegistroSesion::getInstitution())->where('codigo_estado', Estado::getState('active'))->get();

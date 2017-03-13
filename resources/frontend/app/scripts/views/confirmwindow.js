@@ -111,9 +111,6 @@ app || (app = {});
 						if( resp.success ){
 							if( typeof _this.parameters.callBack == 'function' ) _this.parameters.callBack.call(null, true, _this.parameters.dataFilter);
 
-							if(text.length) {
-								window.Misc.showAlertBox( _this.configAlert );
-							}
 						}else{
 							window.Misc.showAlertBox( _this.configAlert );
 							if( typeof _this.parameters.callBack == 'function' ) _this.parameters.callBack.call(null, false, _this.parameters.dataFilter);

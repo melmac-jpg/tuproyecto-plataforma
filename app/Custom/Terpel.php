@@ -22,30 +22,6 @@ class Terpel
     }
 
    	/**
-	 * Custom valid create survey register.
-	 *
- 	 * @var Array request $request
- 	 * @var Encuesta $survey data
-	 */
-	public static function validRegister(Encuesta $survey, $request)
-	{
-		$response = new \stdClass();
-		$response->success = true;
-
-		// Valid survey
-		if(isset($request['pregunta_561'])) {
-			$answer = RespuestaEncuesta::where('respuesta_encuesta.codigo_pregunta_encuesta', 561)->where('respuesta_encuesta.texto_respuesta_encuesta', $request['pregunta_561'])->first();
-			if($answer instanceof RespuestaEncuesta) {
-				$response->success = false;
-				$response->data = "Ya se encuentra registrada una institución con este código DANE.";
-				return $response;
-			}
-		}
-
-		return $response;
-	}
-
-   	/**
 	 * Custom valid create survey apply.
 	 *
  	 * @var Array request $request
@@ -56,7 +32,18 @@ class Terpel
 		$response = new \stdClass();
 		$response->success = true;
 
-		if(isset($request['current_page']) && $request['current_page'] == 1) {
+
+		// Valid survey
+		if(isset($request['pregunta_1888'])) {
+			$answer = RespuestaEncuesta::where('respuesta_encuesta.codigo_pregunta_encuesta', 1888)->where('respuesta_encuesta.texto_respuesta_encuesta', $request['pregunta_1888'])->first();
+			if($answer instanceof RespuestaEncuesta) {
+				$response->success = false;
+				$response->data = "Ya se encuentra registrada una institución con este código DANE.";
+				return $response;
+			}
+		}
+
+		if(isset($request['current_page']) && $request['current_page'] == 2) {
 			// Validar maximo 1 tematicas por proyecto
 			$query = OpcionPreguntaEncuesta::query();
 			$query->select('opcion_encuesta.codigo_pregunta_encuesta', 'codigo_opcion_encuesta', 'texto_opcion_encuesta');
@@ -106,37 +93,5 @@ class Terpel
 
 		$query->where('entidad.seg_codigo_usuario', Auth::user()->codigo_usuario);
 		return $query->first();
-	}
-
-   	/**
-	 * Custom actions create survey haz terpel.
-	 *
- 	 * @var Array request $request
- 	 * @var Encuesta $survey data
-	 */
-	public static function haz(Encuesta $survey, $request)
-	{
-		$response = new \stdClass();
-		$response->success = true;
-
-		$query = PreguntaEncuesta::query();
-		$query->select('pregunta_encuesta.codigo_pregunta_encuesta');
-		$query->where('pregunta_encuesta.codigo_estado', Estado::getState('active'));
-		$query->where('pregunta_encuesta.codigo_encuesta', $survey->codigo_encuesta);
-		$query->where('pregunta_encuesta.codigo_grupo_pregunta_encuesta', 11);
-		$questions = $query->get();
-
-		$sumanswers = 0;
-		foreach ($questions as $question) {
-			if(isset($request["pregunta_{$question->codigo_pregunta_encuesta}"])) {
-				$sumanswers += $request["pregunta_{$question->codigo_pregunta_encuesta}"];
-			}
-		}
-		if($sumanswers == 0) {
-			$response->success = false;
-			$response->data = 'El número de docentes por asignatura que participan o apoyan el proyecto debe ser mayor a cero en al menos una asignatura.';
-		}
-
-		return $response;
 	}
 }

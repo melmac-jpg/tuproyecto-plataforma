@@ -312,7 +312,7 @@ app || (app = {});
 					callBack: function (respStage, dataFilter) {
 
 						if(respStage) {
-							app.AppRouter.navigate( window.Misc.urlFull(Route.route('evaluacion.index')) );
+							app.AppRouter.navigate( Route.route('evaluacion.index'), {trigger: true} );
 						}
 					}
 				}
