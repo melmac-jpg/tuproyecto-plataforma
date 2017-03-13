@@ -216,6 +216,38 @@ class EvaluacionEmprendimientoController extends Controller
 	 */
 	public function destroy($id)
 	{
-		//
+        if ($request->ajax()) {
+            $data = $request->all();
+
+            // Decrypt src-params
+            list($codigo_usuario) = TuProyecto::decryptSrcParams($request->input('seg_codigo_usuario'));
+            if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
+                abort(403);
+            }
+
+            $userEntrepreneurship = Usuario::find($codigo_usuario);
+            if(!$userEntrepreneurship instanceof Usuario) {
+                abort(404);
+            }
+
+            DB::beginTransaction();
+            try {
+
+				DB::rollback();
+                return response()->json(['success' => false, 'errors' => 'Error controlado']);
+
+
+	    		// Commit Transaction
+				DB::commit();
+				return response()->json(['success' => true]);
+
+            }catch(\Exception $e){
+                DB::rollback();
+                Log::error($e->getMessage());
+                return response()->json(['success' => false, 'errors' => trans('app.exception')]);
+            }
+
+       	}
+        abort(404)
 	}
 }
