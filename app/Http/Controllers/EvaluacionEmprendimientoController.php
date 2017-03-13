@@ -214,11 +214,9 @@ class EvaluacionEmprendimientoController extends Controller
 	 * @param  int  $id
 	 * @return \Illuminate\Http\Response
 	 */
-	public function destroy($id)
+	public function destroy(Request $request, $id)
 	{
         if ($request->ajax()) {
-            $data = $request->all();
-
             // Decrypt src-params
             list($codigo_usuario) = TuProyecto::decryptSrcParams($request->input('seg_codigo_usuario'));
             if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
@@ -234,7 +232,7 @@ class EvaluacionEmprendimientoController extends Controller
             try {
 
 				DB::rollback();
-                return response()->json(['success' => false, 'errors' => 'Error controlado']);
+                return response()->json(['success' => true, 'message' => 'Error controlado*']);
 
 
 	    		// Commit Transaction
@@ -248,6 +246,6 @@ class EvaluacionEmprendimientoController extends Controller
             }
 
        	}
-        abort(404)
+        abort(404);
 	}
 }

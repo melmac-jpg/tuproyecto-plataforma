@@ -294,24 +294,27 @@ app || (app = {});
 		onReturnStage: function (e) {
 			e.preventDefault();
 
+			var data = {
+				codigo_evaluacion_emprendimiento : this.model.get('codigo_evaluacion_emprendimiento'),
+				codigo_asignacion_jurado : this.model.get('codigo_asignacion_jurado'),
+				seg_codigo_usuario : this.model.get('seg_codigo_usuario'),
+				evaluation : this.model.get('evaluation'),
+				url_fase : this.model.get('url_fase')
+			};
+
 			// Confirm cancel
 			this.confirmReturnStage = new app.ConfirmWindow({
 				model: this.model,
 				parameters: {
 					template: _.template( ($('#return-evaluation-confirm-tpl').html() || '') ),
-					titleConfirm : '¡Devolver evaluación!',
+					titleConfirm : '¡Devolver emprendimiento!',
+					dataFilter: _.extend({}, data),
 					callBack: function (respStage, dataFilter) {
-						console.log('respuesta confirmación::', respStage, dataFilter );
-					}
-					// onConfirm: function () {
-					// 	var _self = this;
 
-					// 	this.model.save(data, {patch: true, wait:true,
-					// 		success: function (model, resp, opts) {
-					// 			_this.onEvaluation(e);
-					// 		}
-					// 	});
-					// }
+						if(respStage) {
+							app.AppRouter.navigate( window.Misc.urlFull(Route.route('evaluacion.index')) );
+						}
+					}
 				}
 			});
 			this.confirmReturnStage.render();

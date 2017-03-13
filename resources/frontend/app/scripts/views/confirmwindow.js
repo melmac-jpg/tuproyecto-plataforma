@@ -87,7 +87,7 @@ app || (app = {});
 						 // response success or error
 						var type = resp.success ? 'success' : 'alert',
 							text = resp.success ?
-								(resp.message !== undefined ? resp.message : '...')
+								(resp.message !== undefined ? resp.message : '')
 								: resp.errors;
 
 						if( _.isObject( resp.errors ) ) {
@@ -110,6 +110,10 @@ app || (app = {});
 
 						if( resp.success ){
 							if( typeof _this.parameters.callBack == 'function' ) _this.parameters.callBack.call(null, true, _this.parameters.dataFilter);
+
+							if(text.length) {
+								window.Misc.showAlertBox( _this.configAlert );
+							}
 						}else{
 							window.Misc.showAlertBox( _this.configAlert );
 							if( typeof _this.parameters.callBack == 'function' ) _this.parameters.callBack.call(null, false, _this.parameters.dataFilter);

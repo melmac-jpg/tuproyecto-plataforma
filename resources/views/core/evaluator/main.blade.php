@@ -349,9 +349,11 @@
 											<div class="row">
 												<div class="small-12 columns text-right">
 													<ul class="inline-list-items">
-														<li>
-															<a href="#" class="button xsmall inst-secondary-outline radius btn-clean-margin to-return-evaluation">Devolver</a>
-														</li>
+														<% if(fase_cancelacion && !evaluation) { %>
+															<li>
+																<a href="#" class="button xsmall inst-secondary-outline radius btn-clean-margin to-return-evaluation">Devolver</a>
+															</li>
+														<% } %>
 														<li>
 															<button class="button xsmall sky-blue radius btn-shadow btn-clean-margin" type="submit"><%- evaluation ? 'Editar' : 'Calificar' %></button>
 														</li>
