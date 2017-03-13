@@ -311,7 +311,7 @@
 		height: auto;
 		max-height: 80%;
 		// max-height: rem-calc(550);
-		top: 15%;
+		top: 15% !important;
 
 		.content-modal {
 			height: 100%;
@@ -328,7 +328,7 @@
 		position: fixed;
 		height: 80%;
 		overflow: hidden;
-		top: #{$topbar-height + rem-calc(10)};
+		top: #{$topbar-height + rem-calc(10)} !important;
 
 		.content-modal {
 			position: absolute;
@@ -357,7 +357,14 @@
 	}
 
 	@media #{$mobile-only}, #{$small-only} {
-		top: 0px !important;
+		&.is-fixed,
+			&#modal-form-project:not(.no-fixed),
+				&.modal-form-resource:not(.no-fixed),
+					&#modal-login:not(.no-fixed),
+						&#modal-base-create-entity:not(.no-fixed) {
+
+			top: 0px !important;
+		}
 
 		&#modal-form-project,
 			&.modal-form-resource,
