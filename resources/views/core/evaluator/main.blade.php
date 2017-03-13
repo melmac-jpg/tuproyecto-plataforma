@@ -347,8 +347,15 @@
 										</div>
 										<% if( !window.moment(fecha_evaluacion_jurado).isValid() || window.moment().diff(window.moment(fecha_evaluacion_jurado), 'days') == 0 ) { %>
 											<div class="row">
-												<div class="small-12 columns">
-													<button class="right button xsmall sky-blue radius btn-shadow btn-clean-margin" type="submit"><%- evaluation ? 'Editar' : 'Calificar' %></button>
+												<div class="small-12 columns text-right">
+													<ul class="inline-list-items">
+														<li>
+															<a href="#" class="button xsmall inst-secondary-outline radius btn-clean-margin to-return-evaluation">Devolver</a>
+														</li>
+														<li>
+															<button class="button xsmall sky-blue radius btn-shadow btn-clean-margin" type="submit"><%- evaluation ? 'Editar' : 'Calificar' %></button>
+														</li>
+													</ul>
 												</div>
 											</div>
 										<% } else if(window.moment().diff(window.moment(fecha_evaluacion_jurado), 'days') > 0) { %>

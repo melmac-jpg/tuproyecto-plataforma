@@ -22,4 +22,9 @@
 
 	{{-- include survey templates --}}
 	@include('public.surveytemplates')
+
+	{{-- Confirm window by evaluation return stage --}}
+	<script type="text/template" id="return-evaluation-confirm-tpl">
+		<p></p>
+	</script>
 @stop

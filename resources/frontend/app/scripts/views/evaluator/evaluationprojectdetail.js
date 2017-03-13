@@ -16,7 +16,8 @@ app || (app = {});
 		templateTotalEvaluation: _.template( ($('#total-evaluation-tpl').html() || '') ),
 		templateAcomulatedAverage: _.template( ($('#acomulated-average-evaluation-tpl').html() || '') ),
 		events: {
-			'submit #form-evaluation-project': 'onStore'
+			'submit #form-evaluation-project': 'onStore',
+			'click .to-return-evaluation': 'onReturnStage'
 		},
 		parameters: {
 		  //
@@ -285,6 +286,35 @@ app || (app = {});
 		renderAcomulatedAverage: function () {
 			this.$('#content-acomulated-average').html( this.templateAcomulatedAverage(this.model.toJSON()) );
 			this.ready();
+		},
+
+		/**
+		* return project stage to previous stage
+		*/
+		onReturnStage: function (e) {
+			e.preventDefault();
+
+			// Confirm cancel
+			this.confirmReturnStage = new app.ConfirmWindow({
+				model: this.model,
+				parameters: {
+					template: _.template( ($('#return-evaluation-confirm-tpl').html() || '') ),
+					titleConfirm : '¡Devolver evaluación!',
+					callBack: function (respStage, dataFilter) {
+						console.log('respuesta confirmación::', respStage, dataFilter );
+					}
+					// onConfirm: function () {
+					// 	var _self = this;
+
+					// 	this.model.save(data, {patch: true, wait:true,
+					// 		success: function (model, resp, opts) {
+					// 			_this.onEvaluation(e);
+					// 		}
+					// 	});
+					// }
+				}
+			});
+			this.confirmReturnStage.render();
 		}
    });
 
