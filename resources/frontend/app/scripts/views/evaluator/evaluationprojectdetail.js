@@ -75,6 +75,7 @@ app || (app = {});
 		*/
 		render: function() {
 
+			console.log( 'model', this.model );
 			var attributes = this.model.toJSON();
 			this.$el.html( this.template(attributes) );
 
