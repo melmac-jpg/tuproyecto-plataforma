@@ -58,7 +58,7 @@ class Confirm
         {
     		switch ($this->auth->user()->tipo_usuario) {
     			case $this->auth->user()->typeUser('person'):
-       	 			if (empty($this->auth->user()->nombre_usuario) || empty($this->auth->user()->codigo_ciudad)) {
+       	 			if (empty($this->auth->user()->nombre_usuario) || empty($this->auth->user()->codigo_ciudad) || empty($this->auth->user()->fecha_nacimiento_usuario)) {
             			return redirect()->route('confirmar.persona', ['id-user' => TuProyecto::encryptSrcParams([Auth::user()->codigo_usuario])]);
    					}
     			break;

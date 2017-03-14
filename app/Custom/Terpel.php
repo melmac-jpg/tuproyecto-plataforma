@@ -32,14 +32,30 @@ class Terpel
 		$response = new \stdClass();
 		$response->success = true;
 
-
-		// Valid survey
-		if(isset($request['pregunta_1888'])) {
-			$answer = RespuestaEncuesta::where('respuesta_encuesta.codigo_pregunta_encuesta', 1888)->where('respuesta_encuesta.texto_respuesta_encuesta', $request['pregunta_1888'])->first();
-			if($answer instanceof RespuestaEncuesta) {
+		// Valid user
+		if(isset($request['codigo_usuario'])) {
+			list($codigo_usuario) = TuProyecto::decryptSrcParams($request['codigo_usuario']);
+			if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
+				abort(403);
+			}
+			$user = Usuario::find($codigo_usuario);
+			if(!$user instanceof Usuario) {
 				$response->success = false;
-				$response->data = "Ya se encuentra registrada una institución con este código DANE.";
+				$response->data = trans('app.exception');
 				return $response;
+			}
+
+			// Valid survey
+			if(isset($request['pregunta_1888'])) {
+				$answer = RespuestaEncuesta::where('respuesta_encuesta.codigo_pregunta_encuesta', 1888)
+					->where('respuesta_encuesta.texto_respuesta_encuesta', $request['pregunta_1888'])
+					->where('respuesta_encuesta.codigo_usuario', '!=', $user->codigo_usuario)
+					->first();
+				if($answer instanceof RespuestaEncuesta) {
+					$response->success = false;
+					$response->data = "Ya se encuentra registrada una institución con este código DANE.";
+					return $response;
+				}
 			}
 		}
 
