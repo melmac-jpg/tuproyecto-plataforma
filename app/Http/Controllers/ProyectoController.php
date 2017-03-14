@@ -434,6 +434,11 @@ class ProyectoController extends Controller {
 
 		$data = [];
 		$data['entity'] = $user;
+
+
+		if(RegistroSesion::getInstitution() == Institucion::getInstitution('terpel')){
+			return View::make('core/project/institutions/mainterpel', $data);
+		}
 		return View::make('core/project/main', $data);
 	}
 
