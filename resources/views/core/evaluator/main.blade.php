@@ -109,10 +109,16 @@
 		<div class="row mobile-collapse tablet-uncollapse">
 			<div class="small-12 columns">
 
-				<div class="wrap-pagination">
-					<!-- Render Pagination-->
-				</div>
-
+				<ul class="inline-list-grid no-bullet align-center">
+					<li>
+						<div class="wrap-result-count">{{-- Render browse result count template --}}</div>
+					</li>
+					<li>
+						<div class="wrap-pagination">
+							{{-- Render Pagination--}}
+						</div>
+					</li>
+				</ul>
 				<hr class="h-hollow-top no-margin">
 
 				<div class="fx-main-content">
@@ -141,10 +147,16 @@
 					</div>
 
 				</div>
-				<div class="wrap-pagination">
-					<!-- Render Pagination-->
-				</div>
-
+				<ul class="inline-list-grid no-bullet align-center">
+					<li>
+						<div class="wrap-result-count">{{-- Render browse result count template --}}</div>
+					</li>
+					<li>
+						<div class="wrap-pagination">
+							{{-- Render Pagination--}}
+						</div>
+					</li>
+				</ul>
 			</div>
 		</div>
 	</script>
@@ -205,6 +217,19 @@
 
 	{{-- View evaluation project detail --}}
 	<script type="text/template" id="evaluation-detail-tpl">
+		<% if(true){ %>
+			{{-- dropdown edit form --}}
+			<div id="drop-edit-form" data-dropdown-content class="md-dropdown drop-editing radius content medium" aria-hidden="true">
+				{{-- Render profile edit form --}}
+			</div>
+			<div id="drop-edit-form-alt" data-dropdown-content class="md-dropdown radius content medium" aria-hidden="true">
+				{{-- Render profile edit form --}}
+			</div>
+			<div id="drop-edit-form-lg" data-dropdown-content class="md-dropdown radius content large" aria-hidden="true">
+				{{-- Render profile edit form --}}
+			</div>
+		<% } %>
+
 		<div class="content-header-panel no-shadow with-gradient header-section">
 			<div class="row">
 				<div class="small-12 columns">
@@ -242,7 +267,9 @@
 								 	<ul class="list-info-inner-evaluation">
 								 		<li>
 								 			<label class="label single text-sm gray-base-text">Industria</label>
-											<p class="text-sm dark-text"><%- nombre_categoria_proyecto %></p>
+											<div id="project-industry-container" class="editable-item">
+												{{-- Render info industry --}}
+											</div>
 								 		</li>
 								 		<li>
 								 			<label class="label single text-sm gray-base-text">Descripción</label>
@@ -250,34 +277,28 @@
 								 		</li>
 								 		<li>
 								 			<label class="label single text-sm gray-base-text">Creador</label>
-								 			<div class="content-creator-info content-data-list">
-								 				<ul class="project-creator-list small-block-grid-1 browse-list-users">
-								 					<li>
-								 						<div class="item-wrap-list radius">
-								 							<ul class="inline-list-grid align-center">
-								 								<li class="has-image">
-								 									<a href="<%- window.Misc.urlFull( url_profile ) %>" title="<%- nombre_usuario %>" class="item-thumb">
-																		<img src="<%= imagen_usuario %>" alt="<%- nombre_usuario %>" class="img-carduser size50">
-																	</a>
-								 								</li>
-								 								<li>
-								 									<ul class="no-bullet">
-								 										<li>
-								 											<h6 class="carduser-namename-user bold-header clean-header inst-color-secondary">
-																				<a href="<%- window.Misc.urlFull( url_profile ) %>" title="<%- nombre_usuario %>"><%- nombre_usuario %></a>
-																			</h6>
-								 										</li>
-								 										<% if(!_.isUndefined(nombre_ciudad) && !_.isNull(nombre_ciudad) && nombre_ciudad.length) { %>
-																			<li>
-																				<span class="text-sm gray-base-text linear-span"><i class="mdi mdi-map-marker-radius mdi-14 mdi-center"></i><%- nombre_ciudad %>, <%- nombre_pais %></span>
-																			</li>
-																		<% } %>
-								 									</ul>
-								 								</li>
-								 							</ul>
-								 						</div>
-								 					</li>
-								 				</ul>
+								 			<div class="card-creator-info card-user-info">
+					 							<ul class="inline-list-grid no-spacing align-center">
+					 								<li class="has-image">
+					 									<a href="<%- window.Misc.urlFull( url_profile ) %>" title="<%- nombre_usuario %>" class="rounded-thumb">
+															<img src="<%= imagen_usuario %>" alt="<%- nombre_usuario %>" class="rounded-img size45">
+														</a>
+					 								</li>
+					 								<li>
+					 									<ul class="list-info-data no-bullet">
+					 										<li>
+					 											<h6 class="carduser-namename-user bold-header clean-header inst-color-secondary">
+																	<a href="<%- window.Misc.urlFull( url_profile ) %>" title="<%- nombre_usuario %>"><%- nombre_usuario %></a>
+																</h6>
+					 										</li>
+					 										<% if(!_.isUndefined(nombre_ciudad) && !_.isNull(nombre_ciudad) && nombre_ciudad.length) { %>
+																<li>
+																	<span class="text-sm gray-base-text linear-span"><i class="mdi mdi-map-marker-radius mdi-14 mdi-center"></i><%- nombre_ciudad %>, <%- nombre_pais %></span>
+																</li>
+															<% } %>
+					 									</ul>
+					 								</li>
+					 							</ul>
 								 			</div>
 								 		</li>
 								 		<li class="text-right">

@@ -57,20 +57,13 @@
 			}
 		}
 
-		// content project creator
-		.content-creator-info {
-			ul.project-creator-list {
-				@include redefine-padding-gb(rem-calc(0 10 10));
-				padding-top: 0;
-
-				.item-wrap-list {
-					padding: 0;
-
-					&:hover {
-						@include box-shadow(none !important);
-					}
-				}
+		// card project creator
+		.card-creator-info {
+			margin: {
+				left: rem-calc(-15);
+				right: rem-calc(-15);
 			}
+			padding: rem-calc(15 15);
 		}
 
 		// inner content evaluation

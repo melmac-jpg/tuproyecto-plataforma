@@ -274,7 +274,7 @@ app || (app = {});
 
                     // trigger fuctions plugin
                     if( _.has($.fn, 'foundation') ) {
-                        this[this.editForms[nameForm].nameView].$el.foundation('abide');
+                    	$(document).foundation('abide', 'reflow');
                     }
 
                     // fire plugins

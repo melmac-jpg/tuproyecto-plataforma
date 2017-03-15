@@ -20,6 +20,9 @@
 
 	</section>
 
+	{{-- Templates edit forms --}}
+	@include('core.evaluator.form.templates')
+
 	{{-- include survey templates --}}
 	@include('public.surveytemplates')
 

@@ -12,8 +12,10 @@ app || (app = {});
 	app.EvaluationProjectListView = Backbone.View.extend({
 		el: '#evaluation-inner-content',
 		template: _.template( ($('#evaluation-project-list-tpl').html() || '') ),
+		templateIndustry: _.template( ($('#info-industry-project-tpl').html() || '') ),
+		templateResultCount: _.template( ($('#browse-result-count-tpl').html() || '') ),
 		events: {
-			//
+			'click .edit-field': 'onRenderToEdit'
 		},
 		parameters: {
 			dataFilter: {}
@@ -46,6 +48,7 @@ app || (app = {});
 
 			// Events listener
 			this.listenTo( this.collection, 'change', this.render );
+			this.listenTo( this.model, 'change:codigo_categoria_proyecto', this.renderInfoIndustry );
 			this.listenTo( this.collection, 'add', this.addOne );
 			this.listenTo( this.collection, 'reset', this.addAll );
 			this.listenTo( this.collection, 'request', this.loadSpinner );
@@ -111,6 +114,9 @@ app || (app = {});
 			if( this.collection.length )
 				this.$noResults.css('display', 'none');
 
+			// render template industry
+			this.renderInfoIndustry();
+
 			return this;
 		},
 
@@ -135,16 +141,13 @@ app || (app = {});
 		ready: function () {
 			// trigger libraries
 			if( _.has($.fn, 'foundation') ){
-			    this.$el.foundation('abide');
+				$(document).foundation('abide', 'reflow');
+				$(document).foundation('dropdown', 'reflow');
 			}
 
 			// reload plugins
             if( typeof(window.initComponent.spinnerTrigger) == 'function' && _.has($.fn, 'spinner') )
                 window.initComponent.spinnerTrigger();
-
-            // reload plugins
-            if( typeof window.initComponent.chosenTrigger == 'function' && _.has($.fn, 'chosen') )
-                window.initComponent.chosenTrigger();
 
             if( typeof window.initComponent.select2Trigger == 'function' && _.has($.fn, 'select2') )
                 window.initComponent.select2Trigger();
@@ -221,6 +224,76 @@ app || (app = {});
 				'wrap': this.$el,
 				'direct': false
 			});
+
+			// set result count
+			this.resultCount(this.collection.state);
+		},
+
+		/**
+		* set result count
+		* @param Object states
+		*/
+		resultCount: function (states) {
+
+			if( !(this.collection instanceof Backbone.PageableCollection) )
+				return;
+
+			var fromResult = this.collection.state.currentPage <= this.collection.state.firstPage ? 1 : (this.collection.state.currentPage * this.collection.state.pageSize) + 1,
+				toResult = (this.collection.state.firstPage ? this.collection.state.currentPage : this.collection.state.currentPage + 1) * this.collection.state.pageSize;
+
+			this.$('.wrap-result-count').html(this.templateResultCount({
+				'from': fromResult,
+				'to': toResult > this.collection.state.totalRecords ? this.collection.state.totalRecords : toResult,
+				'totalRecords': this.collection.state.totalRecords
+			}));
+		},
+
+		/**
+		* render info Industry
+		*/
+		renderInfoIndustry: function (model, value, opts) {
+			this.$('#project-industry-container').html( this.templateIndustry(this.model.toJSON()) );
+			this.ready();
+		},
+
+		/**
+		* render to edit industry
+		*/
+		onRenderToEdit: function (e) {
+			e.preventDefault();
+
+			var _this = this;
+			var templateRender = $(e.currentTarget).data('edit-template') || '',
+				setViewEdit = {
+					'industry-project': function () {
+						if( app.ProjectEditIndustry === undefined )
+							return
+
+						if( _this.projectEditIndustryView instanceof Backbone.View ){
+							_this.projectEditIndustryView.stopListening();
+							_this.projectEditIndustryView.undelegateEvents();
+						}
+
+						_this.projectEditIndustryView = new app.ProjectEditIndustry({
+							model: _this.model
+						});
+
+						$( '#'+ $(e.currentTarget).data('dropdown') ).html( _this.projectEditIndustryView.render().el );
+
+						// refresh plugis
+						_this.ready();
+					},
+
+					default: function () {
+						//
+					}
+				};
+
+			if (setViewEdit[templateRender]) {
+                setViewEdit[templateRender]();
+            } else {
+                setViewEdit['default']();
+            }
 		}
 	});
 
