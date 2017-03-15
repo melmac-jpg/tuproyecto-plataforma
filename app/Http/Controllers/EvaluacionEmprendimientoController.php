@@ -232,7 +232,8 @@ class EvaluacionEmprendimientoController extends Controller
             try {
 
 				DB::rollback();
-                return response()->json(['success' => true, 'message' => 'Error controlado*']);
+                // return response()->json(['success' => false, 'errors' => trans('app.exception')]);
+                return response()->json(['success' => true, 'message' => transtp('evaluations.return')]);
 
 
 	    		// Commit Transaction

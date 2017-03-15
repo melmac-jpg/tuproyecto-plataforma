@@ -28,6 +28,6 @@
 
 	{{-- Confirm window by evaluation return stage --}}
 	<script type="text/template" id="return-evaluation-confirm-tpl">
-		<p>¿Esta seguro de que quiere devolver este proyecto? Tenga en cuenta que si devuelve este proyecto quedara bloqueado por 3 meses a partir de su aceptación.</p>
+		<p>¿Esta seguro de que quiere devolver este proyecto? Tenga en cuenta que si devuelve este proyecto quedara bloqueado por 3 meses a partir de su aceptación, el usuario sera notificado de esta acción una ves confirmada.</p>
 	</script>
 @stop

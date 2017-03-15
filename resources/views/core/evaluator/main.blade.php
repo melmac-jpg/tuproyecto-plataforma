@@ -217,7 +217,7 @@
 
 	{{-- View evaluation project detail --}}
 	<script type="text/template" id="evaluation-detail-tpl">
-		<% if(true){ %>
+		<% if(fase_entidad_editable){ %>
 			{{-- dropdown edit form --}}
 			<div id="drop-edit-form" data-dropdown-content class="md-dropdown drop-editing radius content medium" aria-hidden="true">
 				{{-- Render profile edit form --}}
@@ -247,67 +247,8 @@
 		<div id="evaluation-project-detail-content">
 			<div class="row">
 				<div class="tablet-4 medium-3 columns">
-					<div class="info-project-evaluation panel-content radius">
-
-						<ul class="list-info-project-evaluation list-separator">
-							<li>
-								<img src="<%- imagen_usuario_proyecto %>" alt="<%- nombre_usuario_proyecto %>" onerror="imageDefault(this,'{{ config('tuproyecto.no_image') }}')" class="image-project-evaluation" />
-								<div class="info-inner-evaluation">
-									<h4 class="lighter-header gray-dark-text"><%- nombre_usuario_proyecto %></h4>
-									<% if(!_.isUndefined(nombre_ciudad_proyecto) && !_.isNull(nombre_ciudad_proyecto)) { %>
-										<span class="gray-base-text thin-text text-sm">
-											<i class="mdi mdi-map-marker-radius mdi-16"></i>
-											<%- nombre_ciudad_proyecto %>, <%- nombre_pais_proyecto %>
-										</span>
-									<% } %>
-								</div>
-							</li>
-							<li>
-								<div class="info-inner-evaluation">
-								 	<ul class="list-info-inner-evaluation">
-								 		<li>
-								 			<label class="label single text-sm gray-base-text">Industria</label>
-											<div id="project-industry-container" class="editable-item">
-												{{-- Render info industry --}}
-											</div>
-								 		</li>
-								 		<li>
-								 			<label class="label single text-sm gray-base-text">Descripción</label>
-											<p class="description-project-evaluation text-sm dark-text"><%- biografia_usuario_proyecto %></p>
-								 		</li>
-								 		<li>
-								 			<label class="label single text-sm gray-base-text">Creador</label>
-								 			<div class="card-creator-info card-user-info">
-					 							<ul class="inline-list-grid no-spacing align-center">
-					 								<li class="has-image">
-					 									<a href="<%- window.Misc.urlFull( url_profile ) %>" title="<%- nombre_usuario %>" class="rounded-thumb">
-															<img src="<%= imagen_usuario %>" alt="<%- nombre_usuario %>" class="rounded-img size45">
-														</a>
-					 								</li>
-					 								<li>
-					 									<ul class="list-info-data no-bullet">
-					 										<li>
-					 											<h6 class="carduser-namename-user bold-header clean-header inst-color-secondary">
-																	<a href="<%- window.Misc.urlFull( url_profile ) %>" title="<%- nombre_usuario %>"><%- nombre_usuario %></a>
-																</h6>
-					 										</li>
-					 										<% if(!_.isUndefined(nombre_ciudad) && !_.isNull(nombre_ciudad) && nombre_ciudad.length) { %>
-																<li>
-																	<span class="text-sm gray-base-text linear-span"><i class="mdi mdi-map-marker-radius mdi-14 mdi-center"></i><%- nombre_ciudad %>, <%- nombre_pais %></span>
-																</li>
-															<% } %>
-					 									</ul>
-					 								</li>
-					 							</ul>
-								 			</div>
-								 		</li>
-								 		<li class="text-right">
-											<a href="<%= window.Misc.urlFull( url_profile_proyecto ) %>" title="{{ transtp('entities.see') }}" target="_blank" class="inst-color-secondary text-sm">{{ transtp('entities.see') }}</a>
-										</li>
-								 	</ul>
-								</div>
-							</li>
-						</ul>
+					<div id="info-project-evaluation" class="info-project-evaluation panel-content radius <%- fase_entidad_editable ? 'editable' : '' %>">
+						{{-- Render info project - temaple id:project-info-tpl --}}
 					</div>
 				</div>
 
@@ -421,6 +362,68 @@
 				</div>
 			</div>
 		</div>
+	</script>
+
+	<script type="text/template" id="project-info-tpl">
+		<ul class="list-info-project-evaluation list-separator">
+			<li>
+				<img src="<%- imagen_usuario %>" alt="<%- nombre_usuario %>" onerror="imageDefault(this,'{{ config('tuproyecto.no_image') }}')" class="image-project-evaluation" />
+				<div class="info-inner-evaluation">
+					<h4 class="lighter-header gray-dark-text"><%- nombre_usuario %></h4>
+					<% if(!_.isUndefined(nombre_ciudad) && !_.isNull(nombre_ciudad)) { %>
+						<span class="gray-base-text thin-text text-sm">
+							<i class="mdi mdi-map-marker-radius mdi-16"></i>
+							<%- nombre_ciudad %>, <%- nombre_pais %>
+						</span>
+					<% } %>
+				</div>
+			</li>
+			<li>
+				<div class="info-inner-evaluation">
+				 	<ul class="list-info-inner-evaluation">
+				 		<li>
+				 			<label class="label single text-sm gray-base-text">Industria</label>
+							<div id="project-industry-container" class="editable-item">
+								{{-- Render info industry --}}
+							</div>
+				 		</li>
+				 		<li>
+				 			<label class="label single text-sm gray-base-text">Descripción</label>
+							<p class="description-project-evaluation text-sm dark-text"><%- biografia_usuario %></p>
+				 		</li>
+				 		<li>
+				 			<label class="label single text-sm gray-base-text">Creador</label>
+				 			<div class="card-creator-info card-user-info">
+	 							<ul class="inline-list-grid no-spacing align-center">
+	 								<li class="has-image">
+	 									<a href="<%- window.Misc.urlFull( Route.route('usuario.nickname.tab', {nickname:nickname_founder, tab:'muro'}) ) %>" title="<%- nombre_founder %>" class="rounded-thumb">
+											<img src="<%= imagen_founder %>" alt="<%- nombre_founder %>" class="rounded-img size45">
+										</a>
+	 								</li>
+	 								<li>
+	 									<ul class="list-info-data no-bullet">
+	 										<li>
+	 											<h6 class="carduser-namename-user bold-header clean-header inst-color-secondary">
+													<a href="<%- window.Misc.urlFull( Route.route('usuario.nickname.tab', {nickname:nickname_founder, tab:'muro'}) ) %>" title="<%- nombre_founder %>"><%- nombre_founder %></a>
+												</h6>
+	 										</li>
+	 										<% if(!_.isUndefined(ciudad_founder) && !_.isNull(ciudad_founder) && ciudad_founder.length) { %>
+												<li>
+													<span class="text-sm gray-base-text linear-span"><i class="mdi mdi-map-marker-radius mdi-14 mdi-center"></i><%- ciudad_founder %>, <%- pais_founder %></span>
+												</li>
+											<% } %>
+	 									</ul>
+	 								</li>
+	 							</ul>
+				 			</div>
+				 		</li>
+				 		<li class="text-right">
+							<a href="<%- window.Misc.urlFull( Route.route('proyecto.proyecto.tab', {proyecto:url_nickname,tab:'basico'}) ) %>" title="{{ transtp('entities.see') }}" target="_blank" class="inst-color-secondary text-sm">{{ transtp('entities.see') }}</a>
+						</li>
+				 	</ul>
+				</div>
+			</li>
+		</ul>
 	</script>
 
 	{{-- Item Evaluation View --}}

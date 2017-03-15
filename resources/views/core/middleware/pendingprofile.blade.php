@@ -60,6 +60,38 @@
 								</div>
 
 								<div class="row">
+									<div class="small-12 columns">
+										<label class="label single">Fecha de nacimiento</label>
+										<div class="row">
+											<div class="mobile-4 tablet-2 columns">
+												<select name="year" required data-placeholder="{{ Lang::choice('app.year', 1) }}" placeholder="{{ Lang::choice('app.year', 1) }}">
+													<option value="" disabled selected>{{ Lang::choice('app.year', 1) }}</option>
+													@foreach( TuProyecto::getPastYears() as $key => $value)
+														<option value="{{ $key }}" <%- window.moment(fecha_nacimiento_usuario).format('YYYY') == '{{ $key }}' ? 'selected': ''%>>{{ $value }}</option>
+													@endforeach
+												</select>
+											</div>
+											<div class="mobile-4 tablet-2 columns">
+												<select name="month" required data-placeholder="{{ Lang::choice('app.month', 1) }}" placeholder="{{ Lang::choice('app.month', 1) }}">
+													<option value="" disabled selected>{{ Lang::choice('app.month', 1) }}</option>
+													@foreach( TuProyecto::getMonths() as $key => $value)
+														<option value="{{ $key }}" <%- window.moment(fecha_nacimiento_usuario).format('M') == '{{ $key }}' ? 'selected': ''%>>{{ $value }}</option>
+													@endforeach
+												</select>
+											</div>
+											<div class="mobile-4 tablet-2 end columns">
+												<select name="day" required data-placeholder="{{ Lang::choice('app.day', 1) }}" placeholder="{{ Lang::choice('app.day', 1) }}">
+													<option value="" disabled selected>{{ Lang::choice('app.day', 1) }}</option>
+													@for($i = 1; $i <= 31; $i++)
+														<option value="{{ $i  }}" <%- window.moment(fecha_nacimiento_usuario).format('D') == '{{ $i }}' ? 'selected': ''%>>{{ $i }}</option>
+													@endfor
+												</select>
+											</div>
+										</div>
+									</div>
+								</div>
+
+								<div class="row">
 									<div class="small-12 tablet-4 medium-3 tablet-centered columns">
 										{!! Form::submit('Continuar', ['class' => 'button small sky-blue expand btn-shadow radius']) !!}
 									</div>

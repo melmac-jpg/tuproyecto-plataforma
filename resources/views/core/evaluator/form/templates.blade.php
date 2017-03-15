@@ -28,8 +28,14 @@
 {{-- for edit sections templates --}}
 {{-- --------------------------- --}}
 <script type="text/template" id="info-industry-project-tpl">
-	<p class="edit-field" data-dropdown="drop-edit-form-alt" aria-controls="drop-edit-form-alt" data-options="align:right" aria-expanded="false" data-edit-template="industry-project">>
-		<span class="text-sm dark-text"><%- nombre_categoria_proyecto %><%= (_.isUndefined(nombre_categoria_proyecto) || _.isNull(nombre_categoria_proyecto)) && owner ? '<span class="edit-no-result project-top-info-item text-dmd">Categoria...</span>' : '' %></span>
-		<button class="edit-field-button vtop"><i class="mdi mdi-pencil"></i></button>
-	<p>
+	<div class="edit-field" data-dropdown="drop-edit-form-alt" aria-controls="drop-edit-form-alt" data-options="align:right" aria-expanded="false" data-edit-template="industry-project">
+		<ul class="inline-list-grid no-spacing align-top">
+			<li>
+				<p class="text-sm dark-text"><%- nombre_categoria_proyecto %><%= (_.isUndefined(nombre_categoria_proyecto) || _.isNull(nombre_categoria_proyecto)) && owner ? '<span class="edit-no-result project-top-info-item text-dmd">Categoria...</span>' : '' %></p>
+			</li>
+			<li class="has-image">
+				<button class="edit-field-button vtop"><i class="mdi mdi-pencil"></i></button>
+			</li>
+		</ul>
+	</div>
 </script>

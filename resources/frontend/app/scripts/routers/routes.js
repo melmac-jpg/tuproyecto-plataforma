@@ -1384,7 +1384,6 @@ app || (app = {});
 		*/
 		getEvaluationProject: function (projectEval, queryString) {
 
-
 			var queries = this.parseQueryString(queryString);
 
 			this.projectEvaluationModel = new app.ProjectEvaluationModel();
