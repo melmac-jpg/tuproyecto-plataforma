@@ -13,11 +13,14 @@ app || (app = {});
 
 		el: '#evaluation-project-content',
 		template: _.template( ($('#evaluation-detail-tpl').html() || '') ),
+		templateProject: _.template( ($('#project-info-tpl').html() || '') ),
+		templateIndustry: _.template( ($('#info-industry-project-tpl').html() || '') ),
 		templateTotalEvaluation: _.template( ($('#total-evaluation-tpl').html() || '') ),
 		templateAcomulatedAverage: _.template( ($('#acomulated-average-evaluation-tpl').html() || '') ),
 		events: {
 			'submit #form-evaluation-project': 'onStore',
-			'click .to-return-evaluation': 'onReturnStage'
+			'click .to-return-evaluation': 'onReturnStage',
+			'click .edit-field': 'onRenderToEdit'
 		},
 		parameters: {
 		  //
@@ -36,6 +39,7 @@ app || (app = {});
 			// Init Attributes
 			this.itemEvaluationList = new app.ItemEvaluationList();
 			this.modelReviewSurvey = new app.SurveyModel();
+			this.modelProject = new app.ProjectModel();
 			this.$contentQuestions = null;
 
 			this.configAlert = {
@@ -63,6 +67,9 @@ app || (app = {});
 			this.listenTo( this.model, 'change:promedio_acumulado', this.renderAcomulatedAverage );
 			this.listenTo( this.model, 'request', this.loadSpinner );
 			this.listenTo( this.model, 'sync', this.responseServer );
+			this.listenTo( this.modelProject, 'change:codigo_entidad', this.renderInfoProject );
+			this.listenTo( this.modelProject, 'change:codigo_categoria_proyecto', this.renderInfoIndustry );
+			this.listenTo( this.modelProject, 'request', this.loadSpinnerInfoProject );
 			this.listenTo( this.itemEvaluationList, 'reset', this.addAll);
 
 			// Events Listener custome
@@ -76,7 +83,9 @@ app || (app = {});
 		*/
 		render: function() {
 
-			var attributes = this.model.toJSON();
+			var _this = this,
+				attributes = this.model.toJSON();
+
 			this.$el.html( this.template(attributes) );
 
 			// Initialize reference to elements
@@ -89,14 +98,41 @@ app || (app = {});
 				this.model.idAttribute = 'nickname_usuario';
 				this.model.set({'nickname_usuario': this.model.get('nickname_usuario_proyecto')}, {'silent':true});
 
+				// render template total evaluation
 				this.renderTotalEvaluation();
+
+				// fetch project data
+				this.modelProject.idAttribute = 'url_nickname';
+				this.modelProject.set({'url_nickname': this.model.get('nickname_usuario_proyecto')}, {'silent':true});
+				this.modelProject.fetch();
 
 				$(window).scrollTop(0);
 			}
 			this.itemEvaluationList.reset(this.model.get('grupos'));
+		},
+
+		/**
+		* Render view project
+		*/
+		renderInfoProject: function () {
+
+			var attributes = this.modelProject.toJSON();
+
+			this.$('#info-project-evaluation').html( this.templateProject(attributes) );
+
+			if( this.modelProject.changed.codigo_entidad !== undefined ) {
+				// Overwrite id attribute of the model
+				this.modelProject.idAttribute = 'codigo_entidad';
+				this.modelProject.set({'codigo_entidad': this.modelProject.get('codigo_entidad')}, {'silent':true});
+
+				// render template industry
+				this.renderInfoIndustry();
+			}
 
 			// summary project for view more
 			window.Misc.showMore({'container': this.$('.description-project-evaluation'), 'maxlen': 350});
+
+			this.ready();
 		},
 
 		/**
@@ -127,8 +163,9 @@ app || (app = {});
 
 			// trigger libraries
 			if( _.has($.fn, 'foundation') ){
-				this.$('#form-evaluation-project').foundation('abide');
+				$(document).foundation('abide', 'reflow');
 				$(document).foundation('tab', 'reflow');
+				$(document).foundation('dropdown', 'reflow');
 			}
 
 			// reload plugins
@@ -173,6 +210,15 @@ app || (app = {});
 		*/
 		loadSpinner: function () {
 			 window.Misc.setSpinner( this.$el );
+		},
+
+		/**
+		* Load spinner on the request
+		*/
+		loadSpinnerInfoProject: function () {
+
+			if( !this.modelProject.changed.codigo_entidad )
+			 	window.Misc.setSpinner( this.$('#info-project-evaluation') );
 		},
 
 		/**
@@ -289,6 +335,14 @@ app || (app = {});
 		},
 
 		/**
+		* render info Industry
+		*/
+		renderInfoIndustry: function (model, value, opts) {
+			this.$('#project-industry-container').html( this.templateIndustry(this.modelProject.toJSON()) );
+			this.ready();
+		},
+
+		/**
 		* return project stage to previous stage
 		*/
 		onReturnStage: function (e) {
@@ -318,6 +372,49 @@ app || (app = {});
 				}
 			});
 			this.confirmReturnStage.render();
+		},
+
+		/**
+		* render to edit industry
+		*/
+		onRenderToEdit: function (e) {
+			e.preventDefault();
+
+			var _this = this;
+			var templateRender = $(e.currentTarget).data('edit-template') || '',
+				setViewEdit = {
+					'industry-project': function () {
+						if( app.ProjectEditIndustry === undefined )
+							return
+
+						if( _this.projectEditIndustryView instanceof Backbone.View ){
+							_this.projectEditIndustryView.stopListening();
+							_this.projectEditIndustryView.undelegateEvents();
+						}
+
+						_this.projectEditIndustryView = new app.ProjectEditIndustry({
+							model: _this.modelProject,
+							parameters: {
+								dropdown: '#'+ $(e.currentTarget).data('dropdown')
+							}
+						});
+
+						$( '#'+ $(e.currentTarget).data('dropdown') ).html( _this.projectEditIndustryView.render().el );
+
+						// refresh plugis
+						_this.ready();
+					},
+
+					default: function () {
+						//
+					}
+				};
+
+			if (setViewEdit[templateRender]) {
+                setViewEdit[templateRender]();
+            } else {
+                setViewEdit['default']();
+            }
 		}
    });
 

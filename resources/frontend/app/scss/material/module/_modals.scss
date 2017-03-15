@@ -20,14 +20,14 @@
 	&.radius { @include reveal-modal-style($radius:true); }
 	&.round  { @include reveal-modal-style($radius:$reveal-round); }
 	&.collapse { @include reveal-modal-style($padding:0); }
-	&.xtiny  { @include reveal-modal-base(false, 25%); }
-	&.tiny  { @include reveal-modal-base(false, 30%); }
-	&.xsmall { @include reveal-modal-base(false, 35%); }
-	&.small { @include reveal-modal-base(false, 40%); }
-	&.xmedium  { @include reveal-modal-base(false, 50%); }
-	&.medium  { @include reveal-modal-base(false, 60%); }
-	&.large { @include reveal-modal-base(false, 70%); }
-	&.xlarge { @include reveal-modal-base(false, 95%); }
+	&.xtiny  { @include reveal-modal-base(false, rem-calc(480)); }
+	&.tiny  { @include reveal-modal-base(false, rem-calc(575)); }
+	&.xsmall { @include reveal-modal-base(false, rem-calc(670)); }
+	&.small { @include reveal-modal-base(false, rem-calc(766)); }
+	&.xmedium  { @include reveal-modal-base(false, rem-calc(958)); }
+	&.medium  { @include reveal-modal-base(false, rem-calc(1150)); }
+	&.large { @include reveal-modal-base(false, rem-calc(1200)); }
+	&.xlarge { @include reveal-modal-base(false, rem-calc(1200)); }
 	&.full {
 		@include reveal-modal-base(false, 100vw);
 		top:0;
@@ -207,8 +207,9 @@
 	}
 
 	@media #{$mobile-only}, #{$small-only} {
+		top: 0px !important;
+
 		&.is-fixed, &#modal-base-tp:not(.no-fixed), &#modal-base-material:not(.no-fixed) {
-			top: 0px !important;
 			max-height: 100vh;
 		}
 	}
@@ -238,14 +239,14 @@
 	&.radius { @include reveal-modal-style($radius:true); }
 	&.round  { @include reveal-modal-style($radius:$reveal-round); }
 	&.collapse { @include reveal-modal-style($padding:0); }
-	&.xtiny  { @include reveal-modal-base(false, 25%); }
-	&.tiny  { @include reveal-modal-base(false, 30%); }
-	&.xsmall { @include reveal-modal-base(false, 35%); }
-	&.small { @include reveal-modal-base(false, 40%); }
-	&.xmedium  { @include reveal-modal-base(false, 50%); }
-	&.medium  { @include reveal-modal-base(false, 60%); }
-	&.large { @include reveal-modal-base(false, 70%); }
-	&.xlarge { @include reveal-modal-base(false, 95%); }
+	&.xtiny  { @include reveal-modal-base(false, rem-calc(480)); }
+	&.tiny  { @include reveal-modal-base(false, rem-calc(575)); }
+	&.xsmall { @include reveal-modal-base(false, rem-calc(670)); }
+	&.small { @include reveal-modal-base(false, rem-calc(766)); }
+	&.xmedium  { @include reveal-modal-base(false, rem-calc(958)); }
+	&.medium  { @include reveal-modal-base(false, rem-calc(1150)); }
+	&.large { @include reveal-modal-base(false, rem-calc(1200)); }
+	&.xlarge { @include reveal-modal-base(false, rem-calc(1200)); }
 	&.full {
 		@include reveal-modal-base(false, 100vw);
 		top: $topbar-height;
@@ -357,18 +358,13 @@
 	}
 
 	@media #{$mobile-only}, #{$small-only} {
+		top: 0px !important;
+
 		&.is-fixed,
 			&#modal-form-project:not(.no-fixed),
 				&.modal-form-resource:not(.no-fixed),
 					&#modal-login:not(.no-fixed),
 						&#modal-base-create-entity:not(.no-fixed) {
-
-			top: 0px !important;
-		}
-
-		&#modal-form-project,
-			&.modal-form-resource,
-				&#modal-base-create-entity {
 
 			top: 0px !important;
 		}

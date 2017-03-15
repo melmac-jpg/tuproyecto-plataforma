@@ -77,7 +77,6 @@ app || (app = {});
 
 			}.bind(this));
 
-			console.log( 'render browse product::', this.$blockFiltersMenu );
 			// set block filter
 			this.$blockFiltersMenu.each(function(index, el) {
 				var blockFilterMenu = new app.FilterData({

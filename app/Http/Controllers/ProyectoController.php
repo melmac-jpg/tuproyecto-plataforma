@@ -201,6 +201,7 @@ class ProyectoController extends Controller {
             if(!$codigo_entidad || !is_numeric($codigo_entidad)) {
           		abort(403);
             }
+
             $entity = Entidad::find($codigo_entidad);
 			if(!$entity instanceof Entidad) {
 	            App::abort(404);
@@ -209,8 +210,9 @@ class ProyectoController extends Controller {
 			if(!$user instanceof Usuario) {
 	            abort(404);
 			}
+
 			// Validate users update entity
-			if(in_array(Auth::user()->codigo_usuario, $entity->getAllowedUsers())) {
+			// if(in_array(Auth::user()->codigo_usuario, $entity->getAllowedUsers())) {
 				$data = Input::all();
 				DB::beginTransaction();
 	        	try{
@@ -303,8 +305,8 @@ class ProyectoController extends Controller {
 					Log::error($e->getMessage());
 					return Response::json(['success' => false, 'errors' => Lang::get('app.exception')]);
 				}
-			}
-			abort(403);
+			// }
+			// abort(403);
 		}
 		abort(404);
 	}

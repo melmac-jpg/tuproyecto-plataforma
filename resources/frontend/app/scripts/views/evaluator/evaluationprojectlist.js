@@ -12,6 +12,7 @@ app || (app = {});
 	app.EvaluationProjectListView = Backbone.View.extend({
 		el: '#evaluation-inner-content',
 		template: _.template( ($('#evaluation-project-list-tpl').html() || '') ),
+		templateResultCount: _.template( ($('#browse-result-count-tpl').html() || '') ),
 		events: {
 			//
 		},
@@ -135,16 +136,12 @@ app || (app = {});
 		ready: function () {
 			// trigger libraries
 			if( _.has($.fn, 'foundation') ){
-			    this.$el.foundation('abide');
+				$(document).foundation('abide', 'reflow');
 			}
 
 			// reload plugins
             if( typeof(window.initComponent.spinnerTrigger) == 'function' && _.has($.fn, 'spinner') )
                 window.initComponent.spinnerTrigger();
-
-            // reload plugins
-            if( typeof window.initComponent.chosenTrigger == 'function' && _.has($.fn, 'chosen') )
-                window.initComponent.chosenTrigger();
 
             if( typeof window.initComponent.select2Trigger == 'function' && _.has($.fn, 'select2') )
                 window.initComponent.select2Trigger();
@@ -221,6 +218,28 @@ app || (app = {});
 				'wrap': this.$el,
 				'direct': false
 			});
+
+			// set result count
+			this.resultCount(this.collection.state);
+		},
+
+		/**
+		* set result count
+		* @param Object states
+		*/
+		resultCount: function (states) {
+
+			if( !(this.collection instanceof Backbone.PageableCollection) )
+				return;
+
+			var fromResult = this.collection.state.currentPage <= this.collection.state.firstPage ? 1 : (this.collection.state.currentPage * this.collection.state.pageSize) + 1,
+				toResult = (this.collection.state.firstPage ? this.collection.state.currentPage : this.collection.state.currentPage + 1) * this.collection.state.pageSize;
+
+			this.$('.wrap-result-count').html(this.templateResultCount({
+				'from': fromResult,
+				'to': toResult > this.collection.state.totalRecords ? this.collection.state.totalRecords : toResult,
+				'totalRecords': this.collection.state.totalRecords
+			}));
 		}
 	});
 
