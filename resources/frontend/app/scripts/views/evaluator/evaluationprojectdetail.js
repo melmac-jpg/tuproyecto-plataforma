@@ -393,7 +393,10 @@ app || (app = {});
 						}
 
 						_this.projectEditIndustryView = new app.ProjectEditIndustry({
-							model: _this.modelProject
+							model: _this.modelProject,
+							parameters: {
+								dropdown: '#'+ $(e.currentTarget).data('dropdown')
+							}
 						});
 
 						$( '#'+ $(e.currentTarget).data('dropdown') ).html( _this.projectEditIndustryView.render().el );
