@@ -6,12 +6,21 @@
 	<head>
 		@include('public.meta')
 
-		{!! HTML::style('css/vendor-landing.min.css') !!}
-		{!! HTML::style('css/landing.css') !!}
+		{!! HTML::style('css/vendor-landing.min.e9a8996cf0a97fb3.css') !!}
+		{!! HTML::style('css/landing.a8cf29c21864c1f0.css') !!}
 
 		{!! HTML::style('css/institution/'.$institution->slug_institucion.'_landing.css') !!}
 		{{-- Modernizr --}}
 		{!! HTML::script('js/vendor/modernizr.min.js') !!}
+
+		<script>
+			/**
+			* default image
+			* @parem imgEl Element
+			* @param imgDefault String default image url
+			*/
+			function imageDefault (imgEl, imgDefault) { imgDefault || (imgDefault = ''); if (imgEl.getAttribute('src') != imgDefault) imgEl.setAttribute('src', imgDefault); }
+		</script>
 	</head>
 	<body>
 		<!--[if lt IE 7]>
@@ -27,12 +36,12 @@
 	    <script>window.document.url = "{{ URL::to('/') }}";</script>
 		{{-- Libraries so: jQuery, underscore, backbone --}}
 
-		{!! HTML::script('js/vendor/vendor-landing.min.js') !!}
-		{!! HTML::script('js/landing.min.js') !!}
+		{!! HTML::script('js/vendor/vendor-landing.min.cbf824a7415d3bee.js') !!}
+		{!! HTML::script('js/landing.min.1fa28e54193c7c4d.js') !!}
 
-		@if (Auth::check())
+		@if (Auth::check() && $app->environment('production'))
 			{{-- Realtime script --}}
-			{!! HTML::script('js/realtime.app.js') !!}
+			{!! HTML::script('js/realtime.app.10408eae51e5ce98.js') !!}
 		@endif
 		{{-- <script src="//localhost:35729/livereload.js"></script> --}}
 

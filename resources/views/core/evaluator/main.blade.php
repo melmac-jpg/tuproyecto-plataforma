@@ -397,7 +397,7 @@
 	 							<ul class="inline-list-grid no-spacing align-center">
 	 								<li class="has-image">
 	 									<a href="<%- window.Misc.urlFull( Route.route('usuario.nickname.tab', {nickname:nickname_founder, tab:'muro'}) ) %>" title="<%- nombre_founder %>" class="rounded-thumb">
-											<img src="<%= imagen_founder %>" alt="<%- nombre_founder %>" class="rounded-img size45">
+											<img src="<%= imagen_founder %>" alt="<%- nombre_founder %>" class="rounded-img size45" onerror="imageDefault(this, '{{ config('tuproyecto.avatar_image') }}')">
 										</a>
 	 								</li>
 	 								<li>
