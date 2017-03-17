@@ -20,7 +20,7 @@ return [
 			'stage' => 'Tiempo',
 			'industry' => 'Tipo institución',
 			'placeholder' => [
-				'description' => 'Cuéntanos de qué se trata tu proyecto, qué impacto pretende lograr y cómo medirás estos impactos',
+				'description' => 'Cuéntanos de qué se trata tu proyecto.',
 				'stage' => 'Selecciona tiempo',
 				'industry' => 'Selecciona tipo'
 			]
