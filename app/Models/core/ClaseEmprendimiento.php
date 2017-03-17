@@ -4,7 +4,7 @@ namespace App;
 
 use Illuminate\Database\Eloquent\Model;
 
-use Cache;
+use Cache, DB;
 
 use App\Models;
 
@@ -59,14 +59,20 @@ class ClaseEmprendimiento extends Model {
 
 	public static function getClassEntity()
 	{
-		$cache = sprintf('_%s', 'class_entity');
+		$cache = sprintf('_%s_%s', 'class_entity', RegistroSesion::getInstitution());
 		if (Cache::has($cache)) {
 			return Cache::get($cache);
 		}
 
-		return Cache::rememberForever($cache, function() {
+		// return Cache::rememberForever($cache, function() {
 			$query = ClaseEmprendimiento::query();
+			$query->select('clase_emprendimiento.*', DB::raw('COALESCE(clase_emprendimiento_insti.descripcion_clase_emprendimiento, clase_emprendimiento.descripcion_clase_emprendimiento) AS descripcion_clase_emprendimiento'));
+			$query->join('core.clase_emprendimiento_insti', function($join) {
+				$join->on('clase_emprendimiento.codigo_clase_emprendimiento', '=', 'clase_emprendimiento_insti.codigo_clase_emprendimiento')
+					->where('clase_emprendimiento_insti.codigo_institucion', '=', RegistroSesion::getInstitution())
+					->where('clase_emprendimiento_insti.codigo_estado', '=', Estado::getState('active'));
+			});
 			return $query->get();
-		});
+		// });
 	}
 }

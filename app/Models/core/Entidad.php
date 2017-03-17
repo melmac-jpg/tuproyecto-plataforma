@@ -304,13 +304,16 @@ class Entidad extends BaseModel {
 
 	public function getAllowedUsers()
   	{
-  		// by default, the creator of the resource is allowed
+  		// By default, the creator of the resource is allowed
   		$allowed = [$this->attributes['seg_codigo_usuario']];
 
-  		// entity session
+  		// Entity session
   		if(Auth::check() && Auth::user()->codigo_usuario == $this->attributes['codigo_usuario'] ){
   			$allowed[] = $this->attributes['codigo_usuario'];
   		}
+
+  		// Evaluators from step editable
+  		// dd($allowed, $this->attributes['codigo_usuario']);
   		return $allowed;
   	}
 

@@ -12,15 +12,6 @@ return [
 		'evaluations' => 'Evaluar emprendimientos'
 	],
 
-	// Entidades
-	'entities' => [
-		'project' => [
-			'placeholder' => [
-				'description' => 'Describe tu proyecto'
-			]
-		]
-	],
-
 	// Convocatorias
 	'programs' => [
 		'apply' => 'Participa',
@@ -43,7 +34,17 @@ return [
 	'entities' => [
 		'create' => 'Registro de entidad',
 		'submit' => 'Crear',
-		'see' => 'Ver entidad'
+		'see' => 'Ver entidad',
+
+		'project' => [
+			'stage' => 'Etapa',
+			'industry' => 'Industria',
+			'placeholder' => [
+				'description' => 'Describe tu proyecto',
+				'stage' => 'Selecciona etapa',
+				'industry' => 'Selecciona industria'
+			]
+		]
 	],
 
 	// Evaluaciones

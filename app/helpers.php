@@ -4,7 +4,7 @@ function transtp($keyname)
 {
 	$localKey = sprintf('%s.%s', App\RegistroSesion::getInstitutionSlug(), $keyname);
 	$value = trans($localKey);
-	if($value != $localKey){
+	if($value != $localKey) {
 		return $value;
 	}
 
