@@ -6,12 +6,12 @@
 <head>
 	@include('public.meta')
 
-	{!! HTML::style('css/vendor.min.css') !!}
+	<link rel="stylesheet" href="{{ elixir('css/vendor.min.css') }}">
 
 	@if( !in_array(Request::segment(1), ['muro', 'foro']) )
-		{!! HTML::style('css/application.css') !!}
+		<link rel="stylesheet" href="{{ elixir('css/application.css') }}">
 	@else
-		{!! HTML::style('css/app.css') !!}
+		<link rel="stylesheet" href="{{ elixir('css/app.css') }}">
 	@endif
 	{!! HTML::style('css/institution/'.App\RegistroSesion::getInstitutionSlug().'.css') !!}
 
@@ -111,12 +111,12 @@
     <script>window.document.url = "{{ URL::to('/') }}";</script>
     {{-- Libraries so: jQuery, foundation, underscore, backbone --}}
 
-	{!! HTML::script('js/vendor/vendor.min.js') !!}
-	{!! HTML::script('js/app.min.js') !!}
+	<script src="{{ elixir('js/vendor/vendor.min.js') }}"></script>
+	<script src="{{ elixir('js/app.min.js') }}"></script>
 
 	@if (Auth::check() && $app->environment('production'))
 		{{-- Realtime script --}}
-		{!! HTML::script('js/realtime.app.js') !!}
+		<script src="{{ elixir('js/realtime.app.js') }}"></script>
 	@endif
 
 	{{-- Facebook SDK --}}

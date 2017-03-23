@@ -18,5 +18,8 @@
 	"loginsecure": false,
 	"key": "",
 	"cert": "",
-	"sentry": "dsn"
+	"sentry": "dsn",
+	"assetsPath": "/resources/assets",
+	"publicPath": "/public",
+	"relativePath": "../"
 }

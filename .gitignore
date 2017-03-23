@@ -8,12 +8,10 @@ Homestead.json
 .phpintel
 
 # Front-end
-resources/frontend/.DS_Store
-resources/frontend/.sass-cache
-resources/frontend/app/.sass-cache
-resources/frontend/node_modules
-resources/frontend/npm-debug.log
-resources/frontend/app/libs
+.DS_Store
+*.sass-cache*
+*.log
+resources/assets/libs
 
 # Public
 /public/css/institution

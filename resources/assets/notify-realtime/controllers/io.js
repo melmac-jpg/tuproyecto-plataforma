@@ -1,13 +1,13 @@
-//File: controllers/io.js
+// File: controllers/io.js
 // Require dependencies for realtime notifications
 var sharedsession = require("express-socket.io-session"),
 	Redis = require('ioredis'),
 	redis = new Redis(),
 	_ = require('underscore'),
-	Misc = require('../../js/helpers/misc.js'),
-	laroute = require('../../../frontend/app/scripts/helpers/routes.min.js'),
-	tpStates = require('../../../frontend/app/scripts/helpers/states'),
-	config = require('../../config/config'),
+	config = require( getAssetPath(__dirname, 'config/config') ),
+	Misc = require( getAssetPath(__dirname, 'js/helpers/misc.js') ),
+	laroute = require( getAssetPath(__dirname, 'js/helpers/routes.min.js') ),
+	tpStates = require( getAssetPath(__dirname, 'js/helpers/states') ),
 	mongoose = require('mongoose'),
 	User = mongoose.model('User'),
 	Notifications = require('./notifications');

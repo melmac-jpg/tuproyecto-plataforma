@@ -1,0 +1,13 @@
+{
+	"js": {
+		"browserify": {
+			"options": {
+				"paths": ["./resources/assets"]
+			}
+		}
+	},
+
+	"versioning": {
+		"buildFolder": "build"
+	}
+}
