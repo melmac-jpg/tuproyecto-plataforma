@@ -204,7 +204,7 @@ class ProductoController extends Controller {
 			// Get all data
 			$data = Input::all();
 			// Validate users update product
-			if(Auth::user()->codigo_usuario == $product->codigo_usuario) {
+			// if(Auth::user()->codigo_usuario == $product->codigo_usuario) {
 
 				DB::beginTransaction();
 	        	try {
@@ -297,7 +297,7 @@ class ProductoController extends Controller {
 					Log::error($e->getMessage());
 					return Response::json(array('success' => false, 'errors' => Lang::get('app.exception')));
 				}
-			}
+			// }
 			return Response::json(array('success' => false, 'errors' => $product->errors));
 		}
 		App::abort(404);
