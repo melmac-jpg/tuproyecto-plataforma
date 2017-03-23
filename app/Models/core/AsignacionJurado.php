@@ -41,8 +41,7 @@ class AsignacionJurado extends Model
 		// User institution
 		$query->join('core.usuario_institucion', function($join) {
 			$join->on('usuario_institucion.codigo_usuario', '=', 'usuario.codigo_usuario')
-				->where('usuario_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
-				->where('usuario_institucion.codigo_estado', '=', Estado::getState('active'));
+				->where('usuario_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
         });
         $query->join('core.dato_entidad', 'usuario_institucion.codigo_usuario_institucion', '=', 'dato_entidad.codigo_usuario_institucion');
 
@@ -146,8 +145,7 @@ class AsignacionJurado extends Model
 		// User institution
 		$query->join('core.usuario_institucion', function($join) {
 			$join->on('usuario_institucion.codigo_usuario', '=', 'usuario.codigo_usuario')
-				->where('usuario_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
-				->where('usuario_institucion.codigo_estado', '=', Estado::getState('active'));
+				->where('usuario_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
         });
         $query->join('core.dato_entidad', 'usuario_institucion.codigo_usuario_institucion', '=', 'dato_entidad.codigo_usuario_institucion');
 		$query->leftjoin('core.categoria_proyecto', 'dato_entidad.codigo_categoria_proyecto', '=', 'categoria_proyecto.codigo_categoria_proyecto');
@@ -175,8 +173,6 @@ class AsignacionJurado extends Model
 		$query->where('fase.url_fase', $phase);
 		$query->whereIn('asignacion_jurado.codigo_estado', [Estado::getState('active'), Estado::getState('evaluated')]);
    		$query->orderBy('registro_fase_usuario.codigo_usuario','desc');
-
-   		// dd('Inst: ', RegistroSesion::getInstitution(), 'Usuario: ', Auth::user()->codigo_usuario, 'Seg Usuario: ', $user->codigo_usuario, 'Nick: ', $user->nickname_usuario);
 
 		return $query->first();
    	}
