@@ -49998,7 +49998,7 @@ app || (app = {});
 		resetFields: function (parentForm) {
 			// reset inputs
 			$(document).foundation('abide', 'reset', parentForm);
-			$(':input', parentForm).not(':button, :submit, :reset, :hidden, :checkbox, :radio, .select-dropdown').val('').removeAttr(Foundation.libs.abide.invalid_attr);
+			var $resetedInputs = $(':input', parentForm).not(':button, :submit, :reset, :hidden, :checkbox, :radio, .select-dropdown').val('').removeAttr(Foundation.libs.abide.invalid_attr);
 
 			// reset selects
 			parentForm[0].reset();
@@ -53262,8 +53262,8 @@ app || (app = {});
 			var $target = $(e.target).find(':input[data-invalid]:eq(0)').parents('.item-question-survey');
 
 			var $parentScroll = $target.parents().filter(function () {
-						return ( _.contains(['fixed','relative'], $(this).css('position')) && _.contains(['auto','scroll'], $(this).css('overflow')) ) || $(this).is('body');
-					}).eq(0);
+					return ( _.contains(['fixed','relative'], $(this).css('position')) && _.contains(['auto','scroll'], $(this).css('overflow')) ) || $(this).is('body');
+				}).eq(0);
 
 			if( $parentScroll.is('body') ) {
 
@@ -59469,7 +59469,7 @@ var app = app || {};
 			var config = {
 				'.sticky-aside-general': {
 					wrapperClassName: 'sticky-wrapper-general',
-					topSpacing: 85,
+					topSpacing: 85
 				},
 				'.sticky-aside': {
 					wrapperClassName: 'sticky-wrapper-aside',
@@ -59678,9 +59678,14 @@ var app = app || {};
 			$(document).off('invalid.fndtn.abide valid.fndtn.abide', 'form[data-abide]');
 			$(document).on('invalid.fndtn.abide valid.fndtn.abide', 'form[data-abide]', function (e) {
 
+				var settings = $(this).data(Foundation.libs.abide.attr_name(true) + '-init') || {};
 				var $invalid_fields = $(this).find('[data-invalid]:not([type="submit"]), .invalid:not([type="submit"])');
 
+				// validate fields
 				_this.validateFields($invalid_fields);
+
+				// focus and scroll to fields that they are invalid
+				if(e.type == 'invalid' && settings.focus_on_invalid) _this.invalidFocusField(this);
 			})
 			.on('blur.fndtn.abide change.fndtn.abide', 'input:not([data-abide-ignore],[type="submit"]), textarea:not([data-abide-ignore]), select:not([data-abide-ignore])', function (e) {
 
@@ -59766,6 +59771,38 @@ var app = app || {};
 			});
 
 			return _return;
+		},
+
+		/**
+		* focus scroll in invalid inputs
+		* @parem Element formInvalid
+		*/
+		invalidFocusField: function (formInvalid) {
+			var $target = $(formInvalid).find(':input[data-invalid]:eq(0)').parent();
+
+			var $parentScroll = $target.parents().filter(function () {
+					return ( _.contains(['fixed','relative'], $(this).css('position')) && _.contains(['auto','scroll'], $(this).css('overflow')) ) || $(this).is('body');
+				}).eq(0);
+
+			if( $parentScroll.is('body') ) {
+
+				$parentScroll.animate({
+					scrollTop: ( $target.offset().top - 85 ) + 'px'
+				}, {
+					duration: 1000,
+					easing: 'swing',
+					complete: null
+				});
+
+			}else {
+				$parentScroll.animate({
+					scrollTop: '+=' + ( $target.offset().top - 85 ) + 'px'
+				}, {
+					duration: 1000,
+					easing: 'swing',
+					complete: null
+				});
+			}
 		},
 
 		/**
@@ -60737,18 +60774,23 @@ var app = app || {};
 								}
 							});
 
-							// get change change event to inputs
+							// get change event to inputs
 							if( inputsRange.length ) {
 
-								$( inputsRange.map(function (selectInput) {
+								var $inputsRange = $( inputsRange.map(function (selectInput) {
 									return '#'+ selectInput;
-								}).join(',') ).on('keyup change', function (e) {
-
+								}).join(',') ).on('keyup input', function (e) {
 									var setRangeVal = [null, null];
 
 									setRangeVal[ inputsRange.indexOf($(this).attr('id')) ] = $(this).inputmask('hasMaskedValue') ? $(this).inputmask('unmaskedvalue') : $(this).val();
 
 									elRange.noUiSlider.set(setRangeVal);
+								});
+
+								// slider reset
+								$inputsRange.closest('form').on('reset', function(event) {
+
+									elRange.noUiSlider.set(config[selector].start, false);
 								});
 							}
 						}

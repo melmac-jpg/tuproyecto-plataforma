@@ -735,8 +735,8 @@ app || (app = {});
 			var $target = $(e.target).find(':input[data-invalid]:eq(0)').parents('.item-question-survey');
 
 			var $parentScroll = $target.parents().filter(function () {
-						return ( _.contains(['fixed','relative'], $(this).css('position')) && _.contains(['auto','scroll'], $(this).css('overflow')) ) || $(this).is('body');
-					}).eq(0);
+					return ( _.contains(['fixed','relative'], $(this).css('position')) && _.contains(['auto','scroll'], $(this).css('overflow')) ) || $(this).is('body');
+				}).eq(0);
 
 			if( $parentScroll.is('body') ) {
 

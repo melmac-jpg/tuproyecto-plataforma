@@ -36,13 +36,14 @@
     "select2": "^4.0.2",
     "slick.js": "~1.4.1",
     "stellar": "~0.6.2",
-    "sticky": "~1.0.1",
+    "sticky": "1.0.1",
     "swfobject": "*",
     "underscore": "~1.8.3",
     "wysiwyg.js": "wysiwygjs/wysiwyg.js",
     "foundation": "5.5.3",
     "nouislider": "^9.1.0",
-    "fineuploader-dist": "fine-uploader#5.10"
+    "fineuploader-dist": "fine-uploader#5.10",
+    "wnumb": "^1.1.0"
   },
   "devDependencies": {}
 }

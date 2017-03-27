@@ -210,7 +210,7 @@ app || (app = {});
 		resetFields: function (parentForm) {
 			// reset inputs
 			$(document).foundation('abide', 'reset', parentForm);
-			$(':input', parentForm).not(':button, :submit, :reset, :hidden, :checkbox, :radio, .select-dropdown').val('').removeAttr(Foundation.libs.abide.invalid_attr);
+			var $resetedInputs = $(':input', parentForm).not(':button, :submit, :reset, :hidden, :checkbox, :radio, .select-dropdown').val('').removeAttr(Foundation.libs.abide.invalid_attr);
 
 			// reset selects
 			parentForm[0].reset();

@@ -109,18 +109,6 @@
 		<div class="row mobile-collapse tablet-uncollapse">
 			<div class="small-12 columns">
 
-				<ul class="inline-list-grid no-bullet align-center">
-					<li>
-						<div class="wrap-result-count">{{-- Render browse result count template --}}</div>
-					</li>
-					<li>
-						<div class="wrap-pagination">
-							{{-- Render Pagination--}}
-						</div>
-					</li>
-				</ul>
-				<hr class="h-hollow-top no-margin">
-
 				<div class="fx-main-content">
 
 					<div class="fx-col-left">
@@ -134,29 +122,41 @@
 					<div class="fx-col-content">
 						<div class="row">
 							<div class="small-12 columns">
+								<ul class="inline-list-grid no-bullet align-center">
+									<li>
+										<div class="wrap-result-count">{{-- Render browse result count template --}}</div>
+									</li>
+									<li>
+										<div class="wrap-pagination">
+											{{-- Render Pagination--}}
+										</div>
+									</li>
+								</ul>
 
-								<div id="content-evaluation-projects" class="content-data-list">
+								<div id="content-evaluation-projects" class="content-data-list h-hollow-both">
 									@include('public.noresults')
 									<ul class="browse-list-evaluation-project mobile-block-grid-1 small-block-grid-2 tablet-block-grid-3 medium-block-grid-3 xxlarge-block-grid-4 browse-list-mask responsive-browse">
 										{{-- Render view:evaluation-item-project-tpl --}}
 									</ul>
 								</div>
 
+								<ul class="inline-list-grid no-bullet align-center">
+									<li>
+										<div class="wrap-result-count">{{-- Render browse result count template --}}</div>
+									</li>
+									<li>
+										<div class="wrap-pagination">
+											{{-- Render Pagination--}}
+										</div>
+									</li>
+								</ul>
+
 							</div>
 						</div>
 					</div>
 
 				</div>
-				<ul class="inline-list-grid no-bullet align-center">
-					<li>
-						<div class="wrap-result-count">{{-- Render browse result count template --}}</div>
-					</li>
-					<li>
-						<div class="wrap-pagination">
-							{{-- Render Pagination--}}
-						</div>
-					</li>
-				</ul>
+
 			</div>
 		</div>
 	</script>
@@ -397,7 +397,7 @@
 	 							<ul class="inline-list-grid no-spacing align-center">
 	 								<li class="has-image">
 	 									<a href="<%- window.Misc.urlFull( Route.route('usuario.nickname.tab', {nickname:nickname_founder, tab:'muro'}) ) %>" title="<%- nombre_founder %>" class="rounded-thumb">
-											<img src="<%= imagen_founder %>" alt="<%- nombre_founder %>" class="rounded-img size45">
+											<img src="<%= imagen_founder %>" alt="<%- nombre_founder %>" class="rounded-img size45" onerror="imageDefault(this, '{{ config('tuproyecto.avatar_image') }}')">
 										</a>
 	 								</li>
 	 								<li>

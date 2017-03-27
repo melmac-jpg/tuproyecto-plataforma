@@ -139,7 +139,7 @@ class Institucion extends Model {
 	{
         $scss_compiler = new scssc();
         $scss_compiler->setFormatter('scss_formatter_compressed');
-        $scss_compiler->setImportPaths(base_path().'/resources/frontend/app/scss/');
+        $scss_compiler->setImportPaths(base_path().'/resources/assets/sass/');
 
 		$sass_params = NULL;
 		// Prepare primary colors (Default landing colors)
@@ -184,7 +184,7 @@ class Institucion extends Model {
 			$sass_params .= ';';
 		}
 
-        $string_sass = $sass_params.file_get_contents(base_path().'/resources/frontend/app/scss/institution_landing.scss');
+        $string_sass = $sass_params.file_get_contents(base_path().'/resources/assets/sass/institution_landing.scss');
         $string_css = $scss_compiler->compile($string_sass);
 		$file = public_path().'/css/institution/'.$institution->slug_institucion.'_landing.css';
 		file_put_contents($file, $string_css);
@@ -194,7 +194,7 @@ class Institucion extends Model {
 	{
         $scss_compiler = new scssc();
         $scss_compiler->setFormatter('scss_formatter_compressed');
-        $scss_compiler->setImportPaths(base_path().'/resources/frontend/app/scss/');
+        $scss_compiler->setImportPaths(base_path().'/resources/assets/sass/');
 
 		$sass_params = NULL;
 		$query = $institution->parametros();
@@ -232,7 +232,7 @@ class Institucion extends Model {
 			$sass_params .= sprintf('$roles-color:%s;', implode(',', $colors));
 		}
 
-        $string_sass = $sass_params.file_get_contents(base_path().'/resources/frontend/app/scss/institution.scss');
+        $string_sass = $sass_params.file_get_contents(base_path().'/resources/assets/sass/institution.scss');
         $string_css = $scss_compiler->compile($string_sass);
 
 		$file = public_path().'/css/institution/'.$institution->slug_institucion.'.css';

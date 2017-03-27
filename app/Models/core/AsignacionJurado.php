@@ -173,8 +173,10 @@ class AsignacionJurado extends Model
 		$query->where('usuario.nickname_usuario', $user->nickname_usuario);
 		$query->where('asignacion_jurado.codigo_usuario', Auth::user()->codigo_usuario);
 		$query->where('fase.url_fase', $phase);
-
+		$query->whereIn('asignacion_jurado.codigo_estado', [Estado::getState('active'), Estado::getState('evaluated')]);
    		$query->orderBy('registro_fase_usuario.codigo_usuario','desc');
+
+   		// dd('Inst: ', RegistroSesion::getInstitution(), 'Usuario: ', Auth::user()->codigo_usuario, 'Seg Usuario: ', $user->codigo_usuario, 'Nick: ', $user->nickname_usuario);
 
 		return $query->first();
    	}

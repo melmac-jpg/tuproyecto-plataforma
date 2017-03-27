@@ -125,6 +125,8 @@ var PATHS = {
 		 	libsPath +'/Materialize/js/slider.js',
 		 	libsPath +'/Materialize/js/collapsible.js',
 		 	libsPath +'/Materialize/js/sideNav.js',
+		 	// libsPath +'/wnumb/wNumb.js',
+		 	// libsPath +'/nouislider/distribute/nouislider.js',
 		 	libsPath +'/Materialize/extras/noUiSlider/nouislider.js',
 		 	libsPath +'/foundation/js/foundation.js',
 		 	libsPath +'/underscore/underscore.js',
@@ -741,10 +743,10 @@ elixir(function (mix) {
 		mix.scripts( libsPath + '/foundation/js/vendor/modernizr.js', elixir.config.publicPath +'/js/vendor/modernizr.min.js');
 
 		// Sass compile with compass
-		// ------------
+		// -------------------------
 		if(!onlyLanding && !copiying) {
 			mix.compass("application.scss", elixir.config.publicPath +'/css', {
-				sourcemap: ! elixir.config.production.production,
+				sourcemap: ! elixir.config.production,
 				import_path: PATHS.sass['app'],
 				javascript: elixir.config.publicPath + '/build/' + elixir.config.js.outputFolder,
 				css: elixir.config.publicPath +'/css',
@@ -752,7 +754,7 @@ elixir(function (mix) {
 				font: 'build/css/fonts'
 			})
 			.compass("app.scss", elixir.config.publicPath +'/css', {
-				sourcemap: ! elixir.config.production.production,
+				sourcemap: ! elixir.config.production,
 				import_path: PATHS.sass['app'],
 				javascript: elixir.config.publicPath + '/build/' + elixir.config.js.outputFolder,
 				css: elixir.config.publicPath +'/css',
@@ -763,7 +765,7 @@ elixir(function (mix) {
 
 		if(!onlyApplication && !copiying) {
 			mix.compass("landing.scss", elixir.config.publicPath +'/css', {
-				sourcemap: ! elixir.config.production.production,
+				sourcemap: ! elixir.config.production,
 				import_path: PATHS.sass['landing'],
 				javascript: elixir.config.publicPath + '/build/' + elixir.config.js.outputFolder,
 				css: elixir.config.publicPath +'/css',

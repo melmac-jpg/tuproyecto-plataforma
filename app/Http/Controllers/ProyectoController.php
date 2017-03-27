@@ -194,7 +194,6 @@ class ProyectoController extends Controller {
 	 */
 	public function update($id)
 	{
-		// dd('sdfhksdhf');
 		if(Request::ajax()) {
 			// Decrypt src-params
             list($codigo_entidad) = TuProyecto::decryptSrcParams($id);
@@ -212,7 +211,7 @@ class ProyectoController extends Controller {
 			}
 
 			// Validate users update entity
-			// if(in_array(Auth::user()->codigo_usuario, $entity->getAllowedUsers())) {
+			if(in_array(Auth::user()->codigo_usuario, $entity->getAllowedUsers())) {
 				$data = Input::all();
 				DB::beginTransaction();
 	        	try{
@@ -305,8 +304,8 @@ class ProyectoController extends Controller {
 					Log::error($e->getMessage());
 					return Response::json(['success' => false, 'errors' => Lang::get('app.exception')]);
 				}
-			// }
-			// abort(403);
+			}
+			abort(403);
 		}
 		abort(404);
 	}

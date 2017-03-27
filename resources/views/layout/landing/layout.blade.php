@@ -12,6 +12,15 @@
 		{!! HTML::style('css/institution/'.$institution->slug_institucion.'_landing.css') !!}
 		{{-- Modernizr --}}
 		{!! HTML::script('js/vendor/modernizr.min.js') !!}
+
+		<script>
+			/**
+			* default image
+			* @parem imgEl Element
+			* @param imgDefault String default image url
+			*/
+			function imageDefault (imgEl, imgDefault) { imgDefault || (imgDefault = ''); if (imgEl.getAttribute('src') != imgDefault) imgEl.setAttribute('src', imgDefault); }
+		</script>
 	</head>
 	<body>
 		<!--[if lt IE 7]>
