@@ -156,8 +156,6 @@
 		width: 56px;
 		height: 56px;
 		background: rgba($white, 0.1);
-		border-top: 1px solid $terpel-magenta-color;
-		border-bottom: 1px solid $terpel-magenta-color;
 
 		&:before{
 			@extend %font-mdi;
@@ -175,7 +173,6 @@
 	.slick-prev {
 		left: rem-calc(0);
 		@include side-radius(right, 3px);
-		border-right: 1px solid $terpel-magenta-color;
 		padding-right: rem-calc(4);
 
 		&:before {
@@ -186,7 +183,6 @@
 	.slick-next {
 		right: rem-calc(0);
 		@include side-radius(left, 3px);
-		border-left: 1px solid $terpel-magenta-color;
 		padding-left: rem-calc(4);
 
 		&:before {
