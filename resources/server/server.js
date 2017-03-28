@@ -2,7 +2,15 @@
 var express = require('express'),
 	app = express(),
 	server = require('http').Server(app),
-	config = require('../assets/config/config');
+	config = require('../assets/config/config'),
+	path = require('path');
+
+// define paths of application
+process.env.NODE_PATH = __dirname;
+global.__base = __dirname +'/../assets/';
+global.getAssetPath = function (currentPath, topath) {
+	return path.relative(currentPath, path.resolve(__base, topath) );
+}
 
 app.use( express.static('../../public') );
 
@@ -11,7 +19,7 @@ app.use( express.static('../../public') );
 // });
 
 // Get notification application
-var notification = require('../assets/notify-realtime/notification')(app, config);
+var notification = require( getAssetPath(__dirname, 'notify-realtime/notification') )(app, config);
 
 // Import io notification
 require('./io')(server, config, notification.sessionStore);

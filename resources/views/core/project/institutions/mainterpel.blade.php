@@ -348,27 +348,28 @@
 							</div>
 
 							<div class="card-action project-action-detail">
-								<ul class="inline-list-grid">
+								<ul class="inline-list-grid align-center">
+									<!-- Card settings is only seen by the owner or creator -->
+									<% if(owner || creator) { %>
+										<li>
+											<span class="icon-circle-active card-title activator">
+												<i class="mdi mdi-settings"></i>
+											</span>
+										</li>
+									<% } %>
 									<li>
-										<span class="icon-circle-active card-title activator">
-											<i class="mdi mdi-dots-vertical"></i>
-										</span>
+										<div class="container-selection-text">
+											<i class="activator-selection mdi mdi-link mdi-24 gray-dark-text vcenter tip-top radius" data-tooltip aria-haspopup="true" title="Haz click para copiar vínculo del proyecto"></i>
+											<span class="selection-text text-sm gray-light-text">
+												<%- window.Misc.urlFull( Route.route('proyecto.proyecto', {'proyecto': nickname_usuario}) ) %>
+											</span>
+										</div>
 									</li>
-									<!--<li>
+									<li class="no-wrap">
 										<div id="project-socials-container" class="text-right" >
 											{{-- Render Socials Group --}}
 										</div>
-									</li>-->
-									<% if(owner){ %>
-									<div class="text-right" >
-										<li>
-											<a href="<%= window.Misc.urlFull(Route.route('encuesta.show', {'encuesta': 'disena-el-cambio-proyecto'})) %>" class="button small sky-blue radius btn-bold btn-shadow btn-lowerc">
-											   <i class="mdi mdi-pencil"></i>
-												Editar
-											</a>
-										</li>
-									</div>
-								<% } %>
+									</li>
 								</ul>
 							</div>
 
@@ -387,9 +388,11 @@
 					<div class="small-12 columns">
 						<div id="project-submenu-tabs" class="clearfix">
 							<ul id="project-tabs-filter" class="tabs-sub-nav tabs tabs-route" data-tab data-tab-init="is_hover:false">
-								<li class="tab-title <%- tab=='encuestas' ? 'active' : '' %> ">
-									<a href="#project-survey" title="{{ transtp('surveys') }}" class="get-surveys-project" aria-controls="project-survey">{{ transtp('surveys') }} </a>
-								</li>
+								<% if(owner || creator || permissions.see_programs_apply) { %>
+									<li class="tab-title <%- tab=='convocatorias' ? 'active' : '' %>">
+										<a href="#project-programs" title="Convocatorias" class="get-programs-project" aria-controls="project-programs">Convocatorias</a>
+									</li>
+								<% } %>
 								<li class="tab-title <%- tab=='discusiones' ? 'active' : '' %> ">
 									<a href="#project-discussion" title="{{ transtp('conversations')}}" class="get-discussion-project" aria-controls="project-discussion">{{ transtp('conversations')}}</a>
 								</li>
@@ -436,18 +439,9 @@
 					</div>
 					<div class="small-9 columns">
 						<div class="tabs-content">
-							{{-- Content project survey --}}
-							<div class="content <%- tab=='encuestas' ? 'active' : '' %>" id="project-survey">
-								<div class="row">
-									<div class="small-12 columns">
-										<div id="content-survey-list" class="content-browse-list content-data-list h-hollow-top">
-											@include('public.noresults')
-											<ul id='project-survey-list' class="tablet-block-grid-4 medium-block-grid-4 browse-list-mask">
-												<!-- Render survey list -->
-											</ul>
-										</div>
-									</div>
-								</div>
+							{{-- Content project program --}}
+							<div class="content <%- tab=='convocatorias' ? 'active' : '' %>" id="project-programs">
+								{{-- Render programs section --}}
 							</div>
 
 							{{-- Content project discussion --}}

@@ -104,8 +104,6 @@ class EvaluacionEmprendimientoController extends Controller
 	public function update(Request $request, $id)
 	{
         if ($request->ajax()) {
-            $data = $request->all();
-
             // Decrypt src-params
             list($codigo_usuario) = TuProyecto::decryptSrcParams($request->input('seg_codigo_usuario'));
             if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
@@ -123,87 +121,86 @@ class EvaluacionEmprendimientoController extends Controller
             	->where('registro_fase_usuario.codigo_usuario', $userEntrepreneurship->codigo_usuario)
             	->where('asignacion_jurado.codigo_usuario', Auth::user()->codigo_usuario)
             	->where('url_fase', $request->input('url_fase') )
+            	->whereIn('asignacion_jurado.codigo_estado', [Estado::getState('active'), Estado::getState('evaluated')])
             	->first();
 
-            if( $request->input('codigo_asignacion_jurado') ==  $assignment->codigo_asignacion_jurado ) {
+            // Validate asignacion jurado
+            if( $request->input('codigo_asignacion_jurado') !=  $assignment->codigo_asignacion_jurado ) {
+	        	return response()->json(['success' => false, 'errors' => trans('evaluation.change.assignment')]);
+        	}
 
-	            $evalEntrepreneurship = ResultadoEvaluacionEmprendimiento::where('codigo_asignacion_jurado', $request->input('codigo_asignacion_jurado'))->first();
-	            if(!$evalEntrepreneurship instanceof ResultadoEvaluacionEmprendimiento) {
-	            	$evalEntrepreneurship = new ResultadoEvaluacionEmprendimiento;
-	        	}
+            $evalEntrepreneurship = ResultadoEvaluacionEmprendimiento::where('codigo_asignacion_jurado', $request->input('codigo_asignacion_jurado'))->first();
+            if(!$evalEntrepreneurship instanceof ResultadoEvaluacionEmprendimiento) {
+				$evalEntrepreneurship = new ResultadoEvaluacionEmprendimiento;
+				$evalEntrepreneurship->codigo_estado = Estado::getState('active');
+				$evalEntrepreneurship->codigo_evaluacion_emprendimiento = $request->input('codigo_evaluacion_emprendimiento');
+				$evalEntrepreneurship->codigo_usuario = Auth::user()->codigo_usuario;
+				$evalEntrepreneurship->seg_codigo_usuario = $userEntrepreneurship->codigo_usuario;
+				$evalEntrepreneurship->codigo_asignacion_jurado = $request->input('codigo_asignacion_jurado');
+        	}
 
-	            if ($evalEntrepreneurship->isValid($data))
-	            {
-	            	// Get items
-	                $items = ItemEvaluacionEmprendimiento::where('codigo_estado' , Estado::getState('active'))->orderBy('codigo_item_evaluacion', 'asc')->get();
+        	$data = $request->all();
+            if ($evalEntrepreneurship->isValid($data))
+            {
+            	// Get items
+                $items = ItemEvaluacionEmprendimiento::where('codigo_estado' , Estado::getState('active'))->orderBy('codigo_item_evaluacion', 'asc')->get();
 
-	                $answers = [];
-	                $response = new \stdClass();
-	                DB::beginTransaction();
-	                try {
+                $answers = [];
+                $response = new \stdClass();
+                DB::beginTransaction();
+                try {
+                    $evalEntrepreneurship->fecha_resultado_evaluacion = date('Y-m-d');
+                    $evalEntrepreneurship->hora_resultado_evaluacion = date('H:i:s');
+	                $evalEntrepreneurship->comentario_resultado_evaluacion = $request->input('comentario_resultado_evaluacion');
+	                $evalEntrepreneurship->save();
 
-	                	if(!$request->input('evaluation')) {
-	                    	// Eval Result Entrepreneurship
-		                    $evalEntrepreneurship->codigo_estado = Estado::getState('active');
-		                    $evalEntrepreneurship->codigo_evaluacion_emprendimiento = $request->input('codigo_evaluacion_emprendimiento');
-		                    $evalEntrepreneurship->codigo_usuario = Auth::user()->codigo_usuario;
-		                    $evalEntrepreneurship->seg_codigo_usuario = $userEntrepreneurship->codigo_usuario;
-		                    $evalEntrepreneurship->codigo_asignacion_jurado = $request->input('codigo_asignacion_jurado');
-		                }
-	                    $evalEntrepreneurship->fecha_resultado_evaluacion = date('Y-m-d');
-	                    $evalEntrepreneurship->hora_resultado_evaluacion = date('H:i:s');
-		                $evalEntrepreneurship->comentario_resultado_evaluacion = $request->input('comentario_resultado_evaluacion');
-		                $evalEntrepreneurship->save();
+                    foreach ($items as $item)
+                    {
+                        if($request->has("codigo_evaluacion_item_$item->codigo_item_evaluacion"))
+                        {
+                        	$choice = OpcionEvaluacionPregunta::find($request->input('codigo_evaluacion_item_'.$item->codigo_item_evaluacion));
+                        	if(!$choice instanceof OpcionEvaluacionPregunta) {
+    							throw new \Exception(sprintf('%s:%s', 'EvaluacionEmprendimientoController update', "Recuperando opción evaluación pregunta"));
+                        	}
 
-	                    foreach ($items as $item)
-	                    {
-	                        if($request->has("codigo_evaluacion_item_$item->codigo_item_evaluacion"))
-	                        {
-	                        	$choice = OpcionEvaluacionPregunta::find($request->input('codigo_evaluacion_item_'.$item->codigo_item_evaluacion));
-	                        	if(!$choice instanceof OpcionEvaluacionPregunta) {
-        							throw new \Exception(sprintf('%s:%s', 'EvaluacionEmprendimientoController update', "Recuperando opción evaluación pregunta"));
-	                        	}
+                        	$evalItemEntrepreneurship = EvaluacionItemEmprendimiento::where('evaluacion_item_emprendimiento.codigo_resultado_evaluacion', $evalEntrepreneurship->codigo_resultado_evaluacion)->where('evaluacion_item_emprendimiento.codigo_item_evaluacion', $item->codigo_item_evaluacion)->first();
 
-	                        	$evalItemEntrepreneurship = EvaluacionItemEmprendimiento::where('evaluacion_item_emprendimiento.codigo_resultado_evaluacion', $evalEntrepreneurship->codigo_resultado_evaluacion)->where('evaluacion_item_emprendimiento.codigo_item_evaluacion', $item->codigo_item_evaluacion)->first();
+							if(!$evalItemEntrepreneurship instanceof EvaluacionItemEmprendimiento) {
+								// Evaluation Item Entrepreneurship
+	                            $evalItemEntrepreneurship = new EvaluacionItemEmprendimiento();
+	                            $evalItemEntrepreneurship->codigo_resultado_evaluacion = $evalEntrepreneurship->codigo_resultado_evaluacion;
+	                            $evalItemEntrepreneurship->codigo_estado = Estado::getState('active');
+	                            $evalItemEntrepreneurship->codigo_item_evaluacion = $item->codigo_item_evaluacion;
+							}
 
-								if(!$evalItemEntrepreneurship instanceof EvaluacionItemEmprendimiento) {
-									// Evaluation Item Entrepreneurship
-		                            $evalItemEntrepreneurship = new EvaluacionItemEmprendimiento();
-		                            $evalItemEntrepreneurship->codigo_resultado_evaluacion = $evalEntrepreneurship->codigo_resultado_evaluacion;
-		                            $evalItemEntrepreneurship->codigo_estado = Estado::getState('active');
-		                            $evalItemEntrepreneurship->codigo_item_evaluacion = $item->codigo_item_evaluacion;
-								}
+                            $evalItemEntrepreneurship->puntaje_resul_eval_empren = $choice->valor_opc_eval_pregunta;
+                            $evalItemEntrepreneurship->valor_evaluacion_item = $choice->codigo_opc_eval_pregunta;
+                            $evalItemEntrepreneurship->save();
+                        }
+                    }
 
-	                            $evalItemEntrepreneurship->puntaje_resul_eval_empren = $choice->valor_opc_eval_pregunta;
-	                            $evalItemEntrepreneurship->valor_evaluacion_item = $choice->codigo_opc_eval_pregunta;
-	                            $evalItemEntrepreneurship->save();
-	                        }
-	                    }
+                 	// Set state evaluation
+                    AsignacionJurado::where('codigo_asignacion_jurado', $request->input('codigo_asignacion_jurado'))->update(['codigo_estado' => Estado::getState('evaluated')]);
 
-                     	// Set state evaluation
-	                    AsignacionJurado::where('codigo_asignacion_jurado', $request->input('codigo_asignacion_jurado'))->update(['codigo_estado' => Estado::getState('evaluated')]);
+                    // Callback
+					$evalEntrepreneurship->callback($userEntrepreneurship, $evalEntrepreneurship);
 
-	                    // Callback
-						$evalEntrepreneurship->callback($userEntrepreneurship, $evalEntrepreneurship);
+                    // Prepare response
+                    $response = AsignacionJurado::buildEvaluation(AsignacionJurado::getDataEvaluation($userEntrepreneurship,$request->input('url_fase')));
+                    $response->success = true;
+                    $response->message = transtp('evaluations.success');
 
-	                    // Prepare response
-	                    $response = AsignacionJurado::buildEvaluation(AsignacionJurado::getDataEvaluation($userEntrepreneurship,$request->input('url_fase')));
-	                    $response->success = true;
-	                    $response->message = transtp('evaluations.success');
+					// Commit Transaction
+					DB::commit();
+					return response()->json($response);
 
-						// Commit Transaction
-						DB::commit();
-						return response()->json($response);
-
-	                }catch(\Exception $e){
-	                    DB::rollback();
-	                    Log::error($e->getMessage());
-	                    return response()->json(['success' => false, 'errors' => Lang::get('app.exception')]);
-	                }
-	            }
-	            return response()->json(['success' => false, 'errors' => $evalEntrepreneurship->errors]);
-	        }
-	        return response()->json(['success' => false, 'errors' => Lang::get('evaluation.change.assignment')]);
+                }catch(\Exception $e){
+                    DB::rollback();
+                    Log::error($e->getMessage());
+                    return response()->json(['success' => false, 'errors' => Lang::get('app.exception')]);
+                }
+            }
+            return response()->json(['success' => false, 'errors' => $evalEntrepreneurship->errors]);
         }
         abort(404);
 	}
@@ -214,8 +211,39 @@ class EvaluacionEmprendimientoController extends Controller
 	 * @param  int  $id
 	 * @return \Illuminate\Http\Response
 	 */
-	public function destroy($id)
+	public function destroy(Request $request, $id)
 	{
-		//
+        if ($request->ajax()) {
+            // Decrypt src-params
+            list($codigo_usuario) = TuProyecto::decryptSrcParams($request->input('seg_codigo_usuario'));
+            if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
+                abort(403);
+            }
+
+            $userEntrepreneurship = Usuario::find($codigo_usuario);
+            if(!$userEntrepreneurship instanceof Usuario) {
+                abort(404);
+            }
+
+            DB::beginTransaction();
+            try {
+
+				DB::rollback();
+                // return response()->json(['success' => false, 'errors' => trans('app.exception')]);
+                return response()->json(['success' => true, 'message' => transtp('evaluations.return')]);
+
+
+	    		// Commit Transaction
+				DB::commit();
+				return response()->json(['success' => true]);
+
+            }catch(\Exception $e){
+                DB::rollback();
+                Log::error($e->getMessage());
+                return response()->json(['success' => false, 'errors' => trans('app.exception')]);
+            }
+
+       	}
+        abort(404);
 	}
 }

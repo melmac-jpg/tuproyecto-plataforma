@@ -1280,7 +1280,7 @@
 		<div class="row">
 			<div class="small-12 columns">
 				<div class="class-detail-container">
-					<p class="text-sm gray-base-text">{{ App\ClaseEmprendimiento::getClassEntity()->where('codigo_clase_emprendimiento', App\ClaseEmprendimiento::getClass('company'))->first()->descripcion_clase_emprendimiento }}</p>
+					<p class="text-sm gray-base-text">{{ @App\ClaseEmprendimiento::getClassEntity()->where('codigo_clase_emprendimiento', App\ClaseEmprendimiento::getClass('company'))->first()->descripcion_clase_emprendimiento }}</p>
 					&nbsp;
 				</div>
 			</div>
@@ -1329,7 +1329,7 @@
 		<div class="row">
 			<div class="small-12 columns">
 				<div class="class-detail-container">
-					<p class="text-sm gray-light-text">{{ App\ClaseEmprendimiento::getClassEntity()->where('codigo_clase_emprendimiento', App\ClaseEmprendimiento::getClass('entrepreneurship'))->first()->descripcion_clase_emprendimiento }}</p>
+					<p class="text-sm gray-light-text">{{ @App\ClaseEmprendimiento::getClassEntity()->where('codigo_clase_emprendimiento', App\ClaseEmprendimiento::getClass('entrepreneurship'))->first()->descripcion_clase_emprendimiento }}</p>
 				</div>
 			</div>
 		</div>
@@ -1340,22 +1340,22 @@
 				<label for="nombre_usuario">Nombre</label>
 			</div>
 			<div class="tablet-4 columns input-field">
-				<select id="codigo_etapa_proyecto" name="codigo_etapa_proyecto" class="" required data-placeholder="Selecciona etapa" placeholder="Selecciona etapa">
-					<option value="" disabled selected>Selecciona etapa</option>
+				<select id="codigo_etapa_proyecto" name="codigo_etapa_proyecto" class="" required data-placeholder="{{ transtp('entities.project.placeholder.stage') }}" placeholder="{{ transtp('entities.project.placeholder.stage') }}">
+					<option value="" disabled selected>{{ transtp('entities.project.placeholder.stage') }}</option>
 					@foreach( App\EtapaProyecto::getStages() as $value)
 						<option value="{{ $value->codigo_etapa_proyecto }}" <%- codigo_etapa_proyecto == '{{ $value->codigo_etapa_proyecto }}' ? 'selected' : '' %> >{{ $value->nombre_etapa_proyecto }}</option>
 					@endforeach
 				</select>
-				<label>Etapa:</label>
+				<label>{{ transtp('entities.project.stage') }}:</label>
 			</div>
 			<div class="tablet-4 columns input-field">
-				<select id="codigo_categoria_proyecto" name="codigo_categoria_proyecto" class="" data-placeholder="Selecciona industria" placeholder="Selecciona industria" required>
-					<option value="" disabled selected>Selecciona industria</option>
+				<select id="codigo_categoria_proyecto" name="codigo_categoria_proyecto" class="" data-placeholder="{{ transtp('entities.project.placeholder.industry') }}" placeholder="{{ transtp('entities.project.placeholder.industry') }}" required>
+					<option value="" disabled selected>{{ transtp('entities.project.placeholder.industry') }}</option>
 					@foreach( App\CategoriaProyecto::getCategoriesList() as $value )
 						<option value="{{ $value->key }}" <%- codigo_categoria_proyecto == '{{ $value->key }}' ? 'selected' : ''%> >{{ $value->value }}</option>
 					@endforeach
 				</select>
-				<label>Industria:</label>
+				<label>{{ transtp('entities.project.industry') }}:</label>
 			</div>
 		</div>
 
@@ -1373,7 +1373,7 @@
 		<div class="row">
 			<div class="small-12 columns">
 				<div class="class-detail-container">
-					<p class="text-sm gray-light-text">{{ App\ClaseEmprendimiento::getClassEntity()->where('codigo_clase_emprendimiento', App\ClaseEmprendimiento::getClass('group'))->first()->descripcion_clase_emprendimiento }}</p>
+					<p class="text-sm gray-light-text">{{ @App\ClaseEmprendimiento::getClassEntity()->where('codigo_clase_emprendimiento', App\ClaseEmprendimiento::getClass('group'))->first()->descripcion_clase_emprendimiento }}</p>
 				</div>
 			</div>
 		</div>

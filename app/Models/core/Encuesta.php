@@ -405,6 +405,13 @@ class Encuesta extends Model {
 					return $response;
 				}
 
+			}else if(in_array($this->codigo_encuesta, [Terpel::$challenge])) {
+				// Terpel valid apply challenge
+				$valid = Terpel::validApplyChallenge($this, $request);
+				if(!$valid->success) {
+					$response->data = $valid->data;
+					return $response;
+				}
 			}
 		}
 		$response->success = true;

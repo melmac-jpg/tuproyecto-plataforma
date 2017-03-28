@@ -6,12 +6,21 @@
 	<head>
 		@include('public.meta')
 
-		{!! HTML::style('css/vendor-landing.min.css') !!}
-		{!! HTML::style('css/landing.css') !!}
+		<link rel="stylesheet" href="{{ elixir('css/vendor-landing.min.css') }}">
+		<link rel="stylesheet" href="{{ elixir('css/landing.css') }}">
 
 		{!! HTML::style('css/institution/'.$institution->slug_institucion.'_landing.css') !!}
 		{{-- Modernizr --}}
 		{!! HTML::script('js/vendor/modernizr.min.js') !!}
+
+		<script>
+			/**
+			* default image
+			* @parem imgEl Element
+			* @param imgDefault String default image url
+			*/
+			function imageDefault (imgEl, imgDefault) { imgDefault || (imgDefault = ''); if (imgEl.getAttribute('src') != imgDefault) imgEl.setAttribute('src', imgDefault); }
+		</script>
 	</head>
 	<body>
 		<!--[if lt IE 7]>
@@ -26,13 +35,12 @@
 		{{-- js libraries --}}
 	    <script>window.document.url = "{{ URL::to('/') }}";</script>
 		{{-- Libraries so: jQuery, underscore, backbone --}}
+		<script src="{{ elixir('js/vendor/vendor-landing.min.js') }}"></script>
+		<script src="{{ elixir('js/landing.min.js') }}"></script>
 
-		{!! HTML::script('js/vendor/vendor-landing.min.js') !!}
-		{!! HTML::script('js/landing.min.js') !!}
-
-		@if (Auth::check())
+		@if (Auth::check() && $app->environment('production'))
 			{{-- Realtime script --}}
-			{!! HTML::script('js/realtime.app.js') !!}
+			<script src="{{ elixir('js/realtime.app.js') }}"></script>
 		@endif
 		{{-- <script src="//localhost:35729/livereload.js"></script> --}}
 

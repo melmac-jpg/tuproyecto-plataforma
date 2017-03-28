@@ -284,8 +284,7 @@ class Entidad extends BaseModel {
 
 		$query->join('core.usuario_institucion', function($join){
        		$join->on('entidad.codigo_usuario', '=', 'usuario_institucion.codigo_usuario')
-				->where('usuario_institucion.codigo_institucion', '=',RegistroSesion::getInstitution())
-				->where('usuario_institucion.codigo_estado', '=', Estado::getState('active'));
+				->where('usuario_institucion.codigo_institucion', '=',RegistroSesion::getInstitution());
       	});
 
 		$query->join('core.dato_entidad', 'usuario_institucion.codigo_usuario_institucion', '=', 'dato_entidad.codigo_usuario_institucion');
@@ -304,10 +303,10 @@ class Entidad extends BaseModel {
 
 	public function getAllowedUsers()
   	{
-  		// by default, the creator of the resource is allowed
+  		// By default, the creator of the resource is allowed
   		$allowed = [$this->attributes['seg_codigo_usuario']];
 
-  		// entity session
+  		// Entity session
   		if(Auth::check() && Auth::user()->codigo_usuario == $this->attributes['codigo_usuario'] ){
   			$allowed[] = $this->attributes['codigo_usuario'];
   		}

@@ -38,7 +38,7 @@
 										<li class="content-opt-avatar-land">
 											<div id="drop-avatar-land" class="drop-options-md">
 												<a class="avatar avatar-small" data-dropdown="drop-opt-avatar-land" data-options="align:right;is_hover:false;hover_timeout:0" aria-controls="drop-opt-avatar-land" aria-expanded="false" tabindex="-1">
-									    			{!! HTML::image(Auth::user()->imagen_usuario, Auth::user()->nombre_usuarionombre) !!}
+									    			<img src="{{ Auth::user()->imagen_usuario }}" alt="{{ Auth::user()->nombre_usuario }}" onerror="imageDefault(this, '{{ config('tuproyecto.avatar_image') }}')">
 												</a>
 												<ul id="drop-opt-avatar-land" class="drop-opt-md" data-dropdown-content aria-hidden="true">
 													<li>
@@ -124,7 +124,7 @@
 
 									    	<li class="has-dropdown">
 									    		<a class="avatar" data-options="align:bottom;is_hover:false;hover_timeout:0" data-dropdown="user-opt-menu">
-									    			{!! HTML::image(Auth::user()->imagen_usuario, Auth::user()->nombre_usuarionombre) !!}
+									    			<img src="{{ Auth::user()->imagen_usuario }}" alt="{{ Auth::user()->nombre_usuario }}" onerror="imageDefault(this, '{{ config('tuproyecto.avatar_image') }}')">
 												</a>
 												<ul id="user-opt-menu" class="notification-layer-dropdown gutter-side small radius" data-dropdown-content aria-autoclose="false" aria-hidden="true">
 													<li>
@@ -219,28 +219,18 @@
 			@include('layout.mainmenu')
 		@endif
 			<div id="banner-land-top">
-
-				<figure class="content-image-banner" {!! (isset($parameters['parallax_banner']) && $parameters['parallax_banner'] ? 'data-stellar-background-ratio="0.5"' : '') !!}></figure>
-			{{-- <figure class="slick-slider-banner">
-					<div class="wrap-img-slider">
-						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/terpel-landing-header.jpg" alt="">
-					</div>
-					<div class="wrap-img-slider">
-						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disena-el-cambio-yopuedo-2.jpg" alt="">
-					</div>
-					<div class="wrap-img-slider">
-						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/terpel-landing-header.jpg" alt="">
-					</div>
-					<div class="wrap-img-slider">
-						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/terpel-landing-header.jpg" alt="">
-					</div>
-					<div class="wrap-img-slider">
-						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/terpel-landing-header.jpg" alt="">
-					</div>
-					<div class="wrap-img-slider">
-						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/terpel-landing-header.jpg" alt="">
-					</div>
-				</figure> --}}
+				@if($institution->carrousel_institucion)
+	 				<figure class="slick-slider-banner">
+						@foreach($images_carrusel as $imagen)
+							<div class="wrap-img-slider">
+								<img src="{{ $imagen->direccion_adjunto }}" alt="{{ $imagen->nombre_adjunto }}">
+							</div>
+						@endforeach
+					</figure>
+				@else
+					<figure class="content-image-banner" {!! (isset($parameters['parallax_banner']) && $parameters['parallax_banner'] ? 'data-stellar-background-ratio="0.5"' : '') !!}>
+					</figure>
+				@endif
 
 				<div class="content-banner">
 					<div class="row">
@@ -252,7 +242,7 @@
 					</div>
 				</div>
 
-				@if($institution->video_institucion)
+				@if($institution->video_institucion && !$institution->carrousel_institucion)
 					<a href="#" data-reveal-id="modal-video-landing" class="play-video-land">
 						<i class="icon-play-land mdi mdi-play-circle"></i>
 						<span>Ver video</span>

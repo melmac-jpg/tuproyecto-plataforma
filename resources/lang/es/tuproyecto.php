@@ -12,15 +12,6 @@ return [
 		'evaluations' => 'Evaluar emprendimientos'
 	],
 
-	// Entidades
-	'entities' => [
-		'project' => [
-			'placeholder' => [
-				'description' => 'Describe tu proyecto'
-			]
-		]
-	],
-
 	// Convocatorias
 	'programs' => [
 		'apply' => 'Participa',
@@ -43,7 +34,17 @@ return [
 	'entities' => [
 		'create' => 'Registro de entidad',
 		'submit' => 'Crear',
-		'see' => 'Ver entidad'
+		'see' => 'Ver entidad',
+
+		'project' => [
+			'stage' => 'Etapa',
+			'industry' => 'Industria',
+			'placeholder' => [
+				'description' => 'Describe tu proyecto',
+				'stage' => 'Selecciona etapa',
+				'industry' => 'Selecciona industria'
+			]
+		]
 	],
 
 	// Evaluaciones
@@ -51,7 +52,8 @@ return [
 		'title' => 'Evaluación de emprendimientos',
 		'titlesurvey' => 'Aplicación',
 		'titlecomment' => 'Comentario',
-		'success' => '¡Gracias! Tu evaluación ha sido registrada exitosamente.'
+		'success' => '¡Gracias! Tu evaluación ha sido registrada exitosamente.',
+		'return' => 'El proyecto fue devuelto debido a inconsistencias en la información o a que este se encontraba incompleto y se ha borrado de la lista de proyectos a evaluar. El usuario ha sido notificado.'
 	],
 
 	// Marketplace

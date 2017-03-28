@@ -346,7 +346,7 @@ Route::resource('marketplace', 'ProductoController', ['only' => ['index','create
 /*
 | Prefix Evaluador
 */
-Route::resource('evaluacion', 'EvaluacionEmprendimientoController', ['only' => ['index', 'show', 'update']]);
+Route::resource('evaluacion', 'EvaluacionEmprendimientoController', ['only' => ['index', 'show', 'update', 'destroy']]);
 
 
 /*
