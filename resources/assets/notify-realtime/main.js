@@ -1,11 +1,11 @@
 // Include notiftication dependencies for client side
 require('notification-polyfill/notification');
-var config = require('../config/config'),
-	FriendshipNotifyView =  require('../../frontend/app/scripts/views/notification/friendshipnotify'),
-	GeneralNotifyView =  require('../../frontend/app/scripts/views/notification/generalnotify'),
-	NotifyViewList = require('../../frontend/app/scripts/views/notification/notifylist'),
-	NotificationModel = require('../../frontend/app/scripts/models/notification'),
-	NotificationList = require('../../frontend/app/scripts/collections/notifications');
+var config = require('config/config'),
+	FriendshipNotifyView = require('js/views/notification/friendshipnotify'),
+	GeneralNotifyView = require('js/views/notification/generalnotify'),
+	NotifyViewList = require('js/views/notification/notifylist'),
+	NotificationModel = require('js/models/notification'),
+	NotificationList = require('js/collections/notifications');
 
 // socket.io client
 var ioNotify = require('socket.io-client').connect( window.location.host +':'+ config.port +'/nsp-notify', { 'forceNew': true });

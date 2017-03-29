@@ -1,7 +1,0 @@
-{
-	"directory": "app/libs",
-	"scripts": {
-    "preinstall": "npm install cldr-data-downloader",
-    "postinstall": "node ./node_modules/cldr-data-downloader/bin/download.js -i app/libs/cldr-data/index.json -o app/libs/cldr-data/"
-	}
-}

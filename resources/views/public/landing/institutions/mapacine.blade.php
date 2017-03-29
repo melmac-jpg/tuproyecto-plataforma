@@ -112,26 +112,32 @@
 
 					<li>
 						<div class="text-center mapacine-team-member-box">
-							<img class="mapacine-team-member-img" src="http://static.tuproyecto.com/images/institutions/mapacine/mapacine-team-mariel-garcia-spooner.png">
-							<h5 class="mapacine-team-member-name">Mariel García Spooner</h5>
-							<label class="mapacine-team-member-country">Panamá - Costa Rica</label>
-							<p class="mapacine-team-member-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum viverra suscipit odio a sollicitudin.</p>
+							<a href="http://elmapacine.com/usuario/marielgarcia/basico">
+								<img class="mapacine-team-member-img" src="http://static.tuproyecto.com/images/institutions/mapacine/mapacine-team-mariel-garcia-spooner.png">
+								<h5 class="mapacine-team-member-name">Mariel García Spooner</h5>
+								<label class="mapacine-team-member-country">Panamá - Costa Rica</label>
+								<p class="mapacine-team-member-description">Realizadora. CEO Fundación Casa del Cine. Directora del Hayah Festival Internacional de Cortometrajes de Panamá desde 2007 y Directora del Panama Film Lab. En 2015 fue becada por la Escola Superior de Cinema i Audiovisuals de Catalunya, ESCAC, para cursar el Máster en Dirección Cinematográfica. Máster en Dirección de Producción de Cine 2013,ESCAC de Barcelona. Licenciada en Producción de Radio y Televisión por la Universidad de Panamá.</p>
+							</a>
 						</div>
 					</li>
 					<li>
 						<div class="text-center mapacine-team-member-box">
-							<img class="mapacine-team-member-img" src="http://static.tuproyecto.com/images/institutions/mapacine/mapacine-team-elisa-fevrier.png">
-							<h5 class="mapacine-team-member-name">Elisa Puerto Aubel</h5>
-							<label class="mapacine-team-member-country">España - Francia</label>
-							<p class="mapacine-team-member-description">Nunc vulputate vehicula nulla quis commodo. Vestibulum aliquet nibh id neque vehicula rhoncus. Quisque vel orci molestie nisl sagittis vehicula eu ut dui.</p>
+							<a href="http://elmapacine.com/usuario/elisa1">
+								<img class="mapacine-team-member-img" src="http://static.tuproyecto.com/images/institutions/mapacine/mapacine-team-elisa-fevrier.png">
+								<h5 class="mapacine-team-member-name">Elisa Puerto Aubel</h5>
+								<label class="mapacine-team-member-country">España - Francia</label>
+								<p class="mapacine-team-member-description">Guionista, script doctor y profesora de guión. Estudió Filosofía en la Universidad Complutense de Madrid, es egresada del curso regular de la EICTV, Cuba (Especialidad Guión), y licenciada del Programa Internacional de Guión de la FAMU (Praga, Rep. Checa).</p>
+							</a>
 						</div>
 					</li>
 					<li>
 						<div class="text-center mapacine-team-member-box">
-							<img class="mapacine-team-member-img" src="http://static.tuproyecto.com/images/institutions/mapacine/mapacine-team-patricia-renjifo.png">
-							<h5 class="mapacine-team-member-name">Patricia Renjifo</h5>
-							<label class="mapacine-team-member-country">Colombia</label>
-							<p class="mapacine-team-member-description">Donec augue felis, gravida nec accumsan nec, feugiat eget mauris. Fusce dictum ac enim eget eleifend. Sed fringilla ac turpis sed molestie. </p>
+							<a href="http://elmapacine.com/usuario/leyenmovimiento">
+								<img class="mapacine-team-member-img" src="http://static.tuproyecto.com/images/institutions/mapacine/mapacine-team-patricia-renjifo.png">
+								<h5 class="mapacine-team-member-name">Patricia Renjifo</h5>
+								<label class="mapacine-team-member-country">Colombia</label>
+								<p class="mapacine-team-member-description">Abogada, candidata a Magister en Derecho con énfasis en Propiedad Intelectual, estudios de Producción Ejecutiva de Cine, en “Curaduría, Gestión y Networking de muestras y festivales de cine” de la EICTV, estudios de inmersión en la Industria del Cine de E.E.U.U.</p>
+							</a>
 						</div>
 					</li>
 				</ul>

@@ -6,8 +6,8 @@
 	<head>
 		@include('public.meta')
 
-		{!! HTML::style('css/vendor-landing.min.e9a8996cf0a97fb3.css') !!}
-		{!! HTML::style('css/landing.a8cf29c21864c1f0.css') !!}
+		<link rel="stylesheet" href="{{ elixir('css/vendor-landing.min.css') }}">
+		<link rel="stylesheet" href="{{ elixir('css/landing.css') }}">
 
 		{!! HTML::style('css/institution/'.$institution->slug_institucion.'_landing.css') !!}
 		{{-- Modernizr --}}
@@ -35,13 +35,12 @@
 		{{-- js libraries --}}
 	    <script>window.document.url = "{{ URL::to('/') }}";</script>
 		{{-- Libraries so: jQuery, underscore, backbone --}}
-
-		{!! HTML::script('js/vendor/vendor-landing.min.cbf824a7415d3bee.js') !!}
-		{!! HTML::script('js/landing.min.1fa28e54193c7c4d.js') !!}
+		<script src="{{ elixir('js/vendor/vendor-landing.min.js') }}"></script>
+		<script src="{{ elixir('js/landing.min.js') }}"></script>
 
 		@if (Auth::check() && $app->environment('production'))
 			{{-- Realtime script --}}
-			{!! HTML::script('js/realtime.app.10408eae51e5ce98.js') !!}
+			<script src="{{ elixir('js/realtime.app.js') }}"></script>
 		@endif
 		{{-- <script src="//localhost:35729/livereload.js"></script> --}}
 

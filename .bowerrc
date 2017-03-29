@@ -1,0 +1,7 @@
+{
+	"directory": "resources/assets/libs",
+	"scripts": {
+    "preinstall": "npm install cldr-data-downloader",
+    "postinstall": "node node_modules/cldr-data-downloader/bin/download.js -i resources/assets/libs/cldr-data/index.json -o resources/assets/libs/cldr-data/"
+	}
+}
