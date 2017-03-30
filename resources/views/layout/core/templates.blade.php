@@ -1134,7 +1134,7 @@
 
 	{{-- section Buttons Marketplace Sales --}}
 	<script type="text/template" id="buttons-sales-tpl">
-		<% if( !_.isUndefined(state_purchase) && !_.isNull(state_purchase) ){ %>
+		<% if( !_.isUndefined(state_purchase) && !_.isNull(state_purchase) && state_purchase !== 'pending' ){ %>
 			<% if(state_purchase == 'confirm'){ %>
 				<li>
 					<a class="button small sky-blue radius btn-shadow btn-lowerc" data-dropdown="drop-opts-sale-<%- id %>-<%- index %>" aria-controls="drop-opts-sale-<%- id %>-<%- index %>" data-options="is_hover:true;">

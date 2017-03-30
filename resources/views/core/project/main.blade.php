@@ -257,7 +257,7 @@
 								</ul>
 								<% if(owner){ %>
 									<div id="opt-edit-gallery-project" class="editable-item">
-										<input type="checkbox" name="edit-gallery-project" id="edit-gallery-project" value="0" class="edit-gallery-images">
+										<input type="checkbox" name="edit-gallery-project" id="edit-gallery-project" value="0" class="edit-gallery-images" checked>
 										<label for="edit-gallery-project">Galería editable</label>
 									</div>
 								<% } %>
