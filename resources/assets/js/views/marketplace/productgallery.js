@@ -1,5 +1,5 @@
 /**
-* Class DiscussionProductListView of Backbone View
+* Class ProductGallery of Backbone View
 * @author TuProyecto || Desarrollador : @krobing
 * @link http://TuProyecto.com
 */

@@ -20,6 +20,7 @@ class TipoAdjunto extends Model {
 		    case 'vimeo': return 4;
 		    case 'html': return 5;
 		    case 'image': return 6;
+		    case 'gallery': return 7;
 			default: return 'Not attached identified';
 		endswitch;
     }

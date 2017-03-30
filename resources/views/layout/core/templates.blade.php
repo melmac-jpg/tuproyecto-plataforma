@@ -405,6 +405,16 @@
     </div>
 </script>
 
+{{-- gallery image template --}}
+<script type="text/template" id="gallery-image-item-tpl">
+	<div class="item-gallery-image <%- editable ? 'image-area-drop' : 'light-preview-image' %>" data-gallery-img="g-img-<%- codigo_adjunto %>" data-lightbox="<%- direccion_adjunto ? direccion_adjunto : '{{ config('tuproyecto.no_image') }}' %>">
+		<a href="#" class="<%- editable ? 'change-image-gallery' : '' %>" data-gallery-img="g-img-<%- codigo_adjunto %>">
+			<img src="<%- direccion_adjunto ? direccion_adjunto : '{{ config('tuproyecto.no_image') }}' %>" alt="">
+			<i class="mdi mdi-plus hidesoft"></i>
+		</a>
+	</div>
+</script>
+
 @if (Auth::check())
 	{{-- Templates for wall section --}}
 	{{-- preview post wall --}}

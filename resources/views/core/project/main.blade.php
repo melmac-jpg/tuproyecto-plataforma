@@ -247,11 +247,21 @@
 				<div class="row col-equal-height">
 					<div class="medium-6 columns">
 						<div class="card card-project-detail <%- owner ? 'editable' : '' %>">
-							<div id="project-main-image" class="card-image wrapper-image-edit image-area-drop">
+							<div id="project-main-image" class="card-image wrapper-image-edit image-area-drop card-image">
 								{{-- Render image template--}}
 							</div>
 
 							<div class="card-content project-info-detail">
+								<ul id="project-gallery" class="mobile-block-grid-3 tablet-block-grid-6 slick-gallery">
+									{{-- Render gallery --}}
+								</ul>
+								<% if(owner){ %>
+									<div id="opt-edit-gallery-project" class="editable-item">
+										<input type="checkbox" name="edit-gallery-project" id="edit-gallery-project" value="0" class="edit-gallery-images">
+										<label for="edit-gallery-project">Galería editable</label>
+									</div>
+								<% } %>
+
 								<div id="project-name-container" class="editable-item">
 									{{-- Render info basic --}}
 								</div>
@@ -373,7 +383,7 @@
 									<!-- Card settings is only seen by the owner or creator -->
 									<% if(owner || creator) { %>
 										<li>
-											<span class="icon-circle-active card-title activator">
+											<span class="icon-circle-active card-title activator" title="Ajustes">
 												<i class="mdi mdi-settings"></i>
 											</span>
 										</li>

@@ -16,11 +16,11 @@
 			z-index: 81;
 
 			.card-project-detail, .card-project-detail-info {
+				max-width: 100%;
+				padding-bottom: rem-calc(70);
 				margin: {
 					top: 0;
 				}
-				height: 100%;
-				padding-bottom: rem-calc(70);
 
 				.project-action-detail {
 					position: absolute;
@@ -440,6 +440,11 @@
 					}
 				}
 			}
+		}
+
+		// product gallery image
+		ul#project-gallery {
+			margin: rem-calc(0 0 10);
 		}
 	}
 

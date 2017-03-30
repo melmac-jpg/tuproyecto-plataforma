@@ -23,6 +23,16 @@ img {
 		$count-size: $count-size + 5;
 	}
 
+	&.radius-img { @include border-radius($global-radius !important);	}
+
+	&.radius-top-img { @include side-radius(top); }
+
+	&.radius-right-img { @include side-radius(right); }
+
+	&.radius-bottom-img { @include side-radius(bottom); }
+
+	&.radius-left-img { @include side-radius(left); }
+
 	&.rounded-img {
 		@include border-radius(50% !important);
 	}

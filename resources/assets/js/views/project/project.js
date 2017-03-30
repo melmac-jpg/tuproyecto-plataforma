@@ -32,7 +32,8 @@ app || (app = {});
 			'click .get-documents-project': 'onGetDocument',
 			'click .get-surveys-project': 'onGetSurvey',
 			'click #change-image-project': 'onChangeImage',
-			'click .on-remove-project': 'onRemove'
+			'click .on-remove-project': 'onRemove',
+			'change .editable .edit-gallery-images': 'onEditGallery'
 		},
 		parameters: {
 			tab: 'basico'
@@ -52,6 +53,7 @@ app || (app = {});
 				this.parameters = $.extend({}, this.parameters, opts.parameters);
 
 			//Init Attribute
+			this.$modalBase = $('#modal-base-tp');
 			this.$modalImageCrop = $('#modal-image-project');
 			this.likeList = new app.LikeList();
 			this.marketPlaceList = new app.MarketPlaceList();
@@ -65,15 +67,13 @@ app || (app = {});
 			this.projectTeamList = new app.ProjectTeamList();
 			this.projectSponsorList = new app.ProjectSponsorList();
 			this.surveysList = new app.SurveysList();
+			this.gallery = new app.ProjectAttachmentList();
 			this.configAlert = {
 				'wrapper': '#main-wrap',
 				'closeTime': 6000,
 				'speedOpen': 500,
 				'speedClose': 500
 			};
-
-
-			this.$modalBase = $('#modal-base-tp');
 
 			var _this = this;
 			this.render = _.wrap(this.render, function(render) {
@@ -98,9 +98,9 @@ app || (app = {});
 			this.listenTo( this.model, 'change:descripcion_entidad', this.renderInfoDescription );
 			this.listenTo( this.model, 'change:biografia_usuario', this.renderInfoSummary );
 			this.listenTo( this.model, 'change:facebook_usuario change:twitter_usuario change:linkedin_usuario', this.renderInfoSocials );
-
 			this.listenTo( this.model, 'request', this.loadSpinner );
 			this.listenTo( this.model, 'sync', this.responseServer );
+			this.listenTo( this.gallery, 'change:direccion_adjunto', this.updateGallery );
 
 			// Events Listener custome
 			this.on( 'beforeRender', this.beforeRender );
@@ -127,6 +127,7 @@ app || (app = {});
 			this.$wrapperSurvey = this.$('#project-survey');
 			this.$buttonsActions = this.$('#buttons-project-privacy-action');
 			this.$wrapperDocuments = this.$('#wrap-documents');
+			this.$galleryEdit = this.$('#project-gallery');
 
 			// overwrite model id attribute
 			if( this.model.changed.id_entidad !== undefined ) {
@@ -193,6 +194,12 @@ app || (app = {});
 
 			if( typeof(window.initComponent.initTabs) == 'function' )
 				window.initComponent.initTabs();
+
+			if( typeof(window.initComponent.configSlick) == 'function' && _.has($.fn, 'slick') )
+				window.initComponent.configSlick();
+
+			if( typeof(window.initComponent.initLightBox) == 'function' && _.has($.fn, 'imageLightbox') )
+				window.initComponent.initLightBox();
 
 			// summary project for view more
 			window.Misc.showMore({'container': this.$('.text-summary-project'), 'maxlen': 350});
@@ -326,8 +333,23 @@ app || (app = {});
 					'data-srcparams': this.model.get('srcparams')
 				}
 			});
-
 			this.likeLinkView.$countLikes = this.$countLikes;
+
+			// Instance gallery image collection
+			this.galleryImages = new app.GalleryListView({
+				el: this.$galleryEdit,
+				collection: this.gallery,
+				parameters: {
+					viewItemImage: 'GalleryEditItemView',
+					'codigo_involved': this.model.get('codigo_usuario'),
+					thumbs: 9,
+					dataFilter: {
+						'codigo_usuario': this.model.get('codigo_usuario'),
+						'codigo_tipo_adjunto': window._tp.getTypeAttached['gallery']
+					}
+				}
+			});
+			this.galleryImages.trigger('getdata');
 
 		},
 
@@ -679,6 +701,26 @@ app || (app = {});
 		},
 
 		/**
+		* on edit gallery
+		*/
+		onEditGallery: function (e) {
+			e.preventDefault();
+
+			var $productGallery = this.$('#project-gallery .item-gallery-image');
+
+			if( $(e.target).is(':checked') ) {
+				$productGallery.removeClass('light-preview-image');
+				$productGallery.addClass('image-area-drop');
+				$productGallery.find('> a').addClass('change-image-gallery');
+
+			} else {
+				$productGallery.removeClass('image-area-drop');
+				$productGallery.addClass('light-preview-image');
+				$productGallery.find('> a').removeClass('change-image-gallery');
+			}
+		},
+
+		/**
 		* render main image
 		*/
 		renderMainImage: function (model, value, opts) {
@@ -756,6 +798,20 @@ app || (app = {});
 
 			this.$('#project-socials-container').html( this.templateSocials(this.model.toJSON()) );
 			this.ready();
+		},
+
+		/**
+		* update gallery
+		*/
+		updateGallery: function (galleryModel) {
+
+			galleryModel.save({
+				'codigo_usuario': this.model.get('codigo_usuario'),
+				'codigo_privacidad_contenido': window._tp.typePrivacy['public'],
+				'codigo_tipo_adjunto': window._tp.getTypeAttached['gallery'],
+				'codigo_documento': window._tp.docAttached['image'],
+				'_token': $('meta[name="csrf-token"]').attr('content')
+			}, {patch:true, wait:true});
 		},
 
 		/**
