@@ -620,7 +620,7 @@
 				<div class="row col-equal-height">
 					<div class="tablet-6 columns">
 						<div class="card card-product-detail">
-							<div id="product-main-image" class="wrapper-image-edit image-area-drop product-img-main">
+							<div id="product-main-image" class="wrapper-image-edit image-area-drop product-img-main card-image">
 								{{-- Render image template--}}
 							</div>
 

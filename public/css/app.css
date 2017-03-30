@@ -40443,12 +40443,41 @@ img.size150 {
   width: 9.375rem !important;
   height: 9.375rem !important; }
 /* line 26, ../../resources/assets/sass/material/module/_images.scss */
+img.radius-img {
+  -moz-border-radius: 4px !important;
+  -webkit-border-radius: 4px;
+  border-radius: 4px !important; }
+/* line 28, ../../resources/assets/sass/material/module/_images.scss */
+img.radius-top-img {
+  -webkit-top-left-radius: 4px;
+  -webkit-top-right-radius: 4px;
+  border-top-left-radius: 4px;
+  border-top-right-radius: 4px; }
+/* line 30, ../../resources/assets/sass/material/module/_images.scss */
+img.radius-right-img {
+  -webkit-border-bottom-right-radius: 4px;
+  -webkit-border-top-right-radius: 4px;
+  border-bottom-right-radius: 4px;
+  border-top-right-radius: 4px; }
+/* line 32, ../../resources/assets/sass/material/module/_images.scss */
+img.radius-bottom-img {
+  -webkit-bottom-left-radius: 4px;
+  -webkit-bottom-right-radius: 4px;
+  border-bottom-left-radius: 4px;
+  border-bottom-right-radius: 4px; }
+/* line 34, ../../resources/assets/sass/material/module/_images.scss */
+img.radius-left-img {
+  -webkit-border-bottom-left-radius: 4px;
+  -webkit-border-top-left-radius: 4px;
+  border-bottom-left-radius: 4px;
+  border-top-left-radius: 4px; }
+/* line 36, ../../resources/assets/sass/material/module/_images.scss */
 img.rounded-img {
   -moz-border-radius: 50% !important;
   -webkit-border-radius: 50%;
   border-radius: 50% !important; }
 
-/* line 32, ../../resources/assets/sass/material/module/_images.scss */
+/* line 42, ../../resources/assets/sass/material/module/_images.scss */
 .editable-profile-circle,
 .wrapper-image-edit.editable-profile-circle,
 .image-area-drop.editable-profile-circle {
@@ -40540,23 +40569,23 @@ img.rounded-img {
       -moz-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
       -webkit-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
       box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0; }
-  /* line 51, ../../resources/assets/sass/material/module/_images.scss */
+  /* line 61, ../../resources/assets/sass/material/module/_images.scss */
   .editable-profile-circle > img,
   .wrapper-image-edit.editable-profile-circle > img,
   .image-area-drop.editable-profile-circle > img {
     width: 100%;
     height: auto; }
 
-/* line 59, ../../resources/assets/sass/material/module/_images.scss */
+/* line 69, ../../resources/assets/sass/material/module/_images.scss */
 img.no-image {
   position: relative;
   background-color: #EEEEEE;
   font-size: 25rem;
   color: transparent; }
-  /* line 66, ../../resources/assets/sass/material/module/_images.scss */
+  /* line 76, ../../resources/assets/sass/material/module/_images.scss */
   img.no-image * {
     border: none !important; }
-  /* line 70, ../../resources/assets/sass/material/module/_images.scss */
+  /* line 80, ../../resources/assets/sass/material/module/_images.scss */
   img.no-image:before {
     color: #FFFFFF;
     position: absolute;
@@ -40565,11 +40594,11 @@ img.no-image {
     margin-top: -.5em;
     margin-left: -.5em;
     font-size: 1em; }
-  /* line 84, ../../resources/assets/sass/material/module/_images.scss */
+  /* line 94, ../../resources/assets/sass/material/module/_images.scss */
   img.no-image[data-text]:before {
     left: 70%;
     font-size: .7em; }
-  /* line 91, ../../resources/assets/sass/material/module/_images.scss */
+  /* line 101, ../../resources/assets/sass/material/module/_images.scss */
   img.no-image:after {
     position: absolute;
     content: attr(data-text);
@@ -40578,7 +40607,7 @@ img.no-image {
     left: 0px;
     font-size: 18px; }
 
-/* line 103, ../../resources/assets/sass/material/module/_images.scss */
+/* line 113, ../../resources/assets/sass/material/module/_images.scss */
 .rounded-thumb {
   display: inline-block;
   -moz-border-radius: 50%;
@@ -40589,7 +40618,7 @@ img.no-image {
   -webkit-box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
   box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
   margin-right: 0.625rem; }
-  /* line 110, ../../resources/assets/sass/material/module/_images.scss */
+  /* line 120, ../../resources/assets/sass/material/module/_images.scss */
   .rounded-thumb img {
     width: 3.125rem;
     height: 3.125rem;

@@ -320,8 +320,8 @@
 		</div>
 		<% if(owner){ %>
 			<div class="row save-section">
-				<div class="small-6 medium-6 medium-offset-3 columns">
-					{!! Form::submit('Cargar archivos', array('class' => 'button tiny expand sky-blue btn-shadow radius')) !!}
+				<div class="mobile-11 tablet-3 mobile-centered columns">
+					{!! Form::submit('Cargar archivos', array('class' => 'button small expand sky-blue btn-shadow radius')) !!}
 				</div>
 			</div>
 		<% } %>
@@ -334,8 +334,8 @@
 
 	<div class="qq-uploader-selector qq-uploader qq-uploader-attachments" qq-drop-area-text="Documentos">
 		<div class="row">
-			<div class="small-12 tablet-3 tablet-centered columns">
-				<div id="button-upload" class="qq-upload-button-selector qq-upload-btn-file button tiny expand sky-blue btn-shadow radius">
+			<div class="mobile-12 small-10 tablet-4 tablet-centered columns">
+				<div id="button-upload" class="qq-upload-button-selector qq-upload-btn-file button xsmall expand sky-blue btn-shadow radius">
 					<div>Selecciona tu archivo</div>
 				</div>
 			</div>
