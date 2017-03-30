@@ -21765,6 +21765,7 @@ app || (app = {});
 		updateGallery: function (galleryModel) {
 
 			galleryModel.save({
+				'direccion_adjunto': galleryModel.get('direccion_adjunto'),
 				'codigo_usuario': this.model.get('codigo_usuario'),
 				'codigo_privacidad_contenido': window._tp.typePrivacy['public'],
 				'codigo_tipo_adjunto': window._tp.getTypeAttached['gallery'],

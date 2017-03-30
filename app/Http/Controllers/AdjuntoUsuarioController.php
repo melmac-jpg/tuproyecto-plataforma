@@ -30,7 +30,7 @@ class AdjuntoUsuarioController extends Controller {
 		if (Request::ajax()) {
 			return Response::json(AdjuntoUsuario::getAttachedUser(Request::get('codigo_tipo_adjunto')));
 		}
-		App::abort(404);
+		abort(404);
 	}
 
 
@@ -57,11 +57,11 @@ class AdjuntoUsuarioController extends Controller {
 		 	// Decrypt src-params
 			list($codigo_usuario) = TuProyecto::decryptSrcParams(Input::get('codigo_usuario'));
 			if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
-				App::abort(403);
+				abort(403);
 			}
 			$user = Usuario::find($codigo_usuario);
 			if(!$user instanceof Usuario) {
-	            App::abort(404);
+	            abort(404);
 			}
 
 			$attachedUser = new AdjuntoUsuario;
@@ -122,7 +122,7 @@ class AdjuntoUsuarioController extends Controller {
 			}
 			return Response::json(['success' => false, 'errors' => $attachedUser->errors]);
 		}
-    	App::abort(404);
+    	abort(404);
 	}
 
 
@@ -158,7 +158,54 @@ class AdjuntoUsuarioController extends Controller {
 	 */
 	public function update($id)
 	{
-		//
+		// if (Request::ajax()) {
+			DB::beginTransaction();
+			try {
+				if(!Request::has('codigo_usuario')) {
+					throw new \Exception("Error recuperando codigo de usuario");
+				}
+
+				// Decrypt src-params
+				list($codigo_usuario) = TuProyecto::decryptSrcParams(Input::get('codigo_usuario'));
+				if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
+					abort(403);
+				}
+
+				$user = Usuario::find($codigo_usuario);
+				if(!$user instanceof Usuario) {
+		            abort(404);
+				}
+
+				// Validate users update attach
+				if(in_array(Auth::user()->codigo_usuario, $user->getAllowedUsers())) {
+
+					// Decrypt src-params
+					list($codigo_adjunto) = TuProyecto::decryptSrcParams($id);
+					if(!$codigo_adjunto || !is_numeric($codigo_adjunto)) {
+						abort(403);
+					}
+
+					$attached = Adjunto::find($codigo_adjunto);
+					if(!$attached instanceof Adjunto) {
+						abort(404);
+					}
+
+					$attached->direccion_adjunto = Request::get('direccion_adjunto');
+					$attached->save();
+
+					DB::commit();
+					return Response::json(['success' => true]);
+				}
+
+				DB::rollback();
+				abort(403);
+			}catch(\Exception $e){
+				DB::rollback();
+				Log::error($e->getMessage());
+				return Response::json(['success' => false, 'errors' => trans('app.exception')]);
+			}
+		// }
+    	// abort(404);
 	}
 
 
@@ -176,12 +223,12 @@ class AdjuntoUsuarioController extends Controller {
 				// Decrypt src-params
 				list($codigo_usuario) = TuProyecto::decryptSrcParams(Input::get('codigo_usuario'));
 				if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
-					App::abort(403);
+					abort(403);
 				}
 
 				$user = Usuario::find($codigo_usuario);
 				if(!$user instanceof Usuario) {
-		            App::abort(404);
+		            abort(404);
 				}
 
 				// Validate users update attach
@@ -189,12 +236,12 @@ class AdjuntoUsuarioController extends Controller {
 					// Decrypt src-params
 					list($codigo_adjunto) = TuProyecto::decryptSrcParams($id);
 					if(!$codigo_adjunto || !is_numeric($codigo_adjunto)) {
-						App::abort(403);
+						abort(403);
 					}
 
 					$attachedUser = AdjuntoUsuario::getDataAttached($codigo_adjunto, $user->codigo_usuario);
 					if(!$attachedUser instanceof AdjuntoUsuario) {
-						App::abort(404);
+						abort(404);
 					}
 
 					// Set removed state
@@ -205,14 +252,14 @@ class AdjuntoUsuarioController extends Controller {
 					return Response::json(array('success' => true));
 				}
 				DB::rollback();
-				App::abort(403);
+				abort(403);
 			}catch(\Exception $e){
 				DB::rollback();
 				Log::error($e->getMessage());
 				return Response::json(array('success' => false, 'errors' => trans('app.exception')));
 			}
 		}
-    	App::abort(404);
+    	abort(404);
 	}
 
 
