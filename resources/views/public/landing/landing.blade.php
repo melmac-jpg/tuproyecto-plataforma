@@ -220,7 +220,6 @@
 		@endif
 			<div id="banner-land-top">
 				@if($institution->carrousel_institucion)
-
 	 				<figure class="slick-slider-banner">
 						@foreach($images_carrusel as $imagen)
 							<div class="wrap-img-slider">
@@ -229,7 +228,8 @@
 						@endforeach
 					</figure>
 				@else
-					<figure class="content-image-banner" {!! (isset($parameters['parallax_banner']) && $parameters['parallax_banner'] ? 'data-stellar-background-ratio="0.5"' : '') !!}></figure>
+					<figure class="content-image-banner" {!! (isset($parameters['parallax_banner']) && $parameters['parallax_banner'] ? 'data-stellar-background-ratio="0.5"' : '') !!}>
+					</figure>
 				@endif
 
 				<div class="content-banner">
@@ -295,7 +295,7 @@
 					@endif
 				@endforeach
 			@endif
-			{{-- @include('public.landing.institutions.terpel') --}}
+			@include('public.landing.institutions.mapacine')
 		</div>
 
 		{{-- Footer --}}
