@@ -32,6 +32,7 @@ return [
 
 	// Entidades
 	'entities' => [
+		'entity' => 'Entidad',
 		'create' => 'Registro de entidad',
 		'submit' => 'Crear',
 		'see' => 'Ver entidad',
@@ -58,12 +59,17 @@ return [
 
 	// Marketplace
 	'marketplace' => [
+		'products' => 'Mis Productos',
+
 		'agreement' => [
 			'create' => 'El acuerdo de compra de servicio se ha registrado, ahora debes esperar a que el comprador realice algún comentario (si lo tiene) o acepte el acuerdo para comenzar a trabajar en tu servicio. Recibirás una notificación en tu correo cuando esto ocurra.',
-			'confirmed' => 'Has aceptado el acuerdo registrado por el proveedor, deberás esperar a que iNNpulsa Colombia apruebe el acuerdo al que han llegado. Recibirás una notificación en tu correo cuando esto acurra.'
+			'confirmed' => 'Has aceptado el acuerdo registrado por el proveedor, deberás esperar a que se apruebe el acuerdo al que han llegado. Recibirás una notificación en tu correo cuando esto acurra.',
+			'categories' => 'Este servicio no está cubierto por las llaves de acceso que tienes asignadas <span class="gray-base-text text-sm">(puedes continuar con el proceso de compra y efectuar otra forma de pago)',
+			'confirm' => 'Esperando aprobación de la institución'
 		],
 
 		'purchase' => [
+			'seller' => 'Datos del vendedor',
 			'success' => '¡Felicitaciones, has finalizado tu compra!',
 			'instructions' => 'Solo debes comunicarte con tu vendedor para acordar el pago y el envío.'
 		],
@@ -73,6 +79,13 @@ return [
 			'instructions' => 'Recibirás una notificación cuando el vendedor acepte o rechace tu oferta.',
 			'confirmed' => 'Oferta confirmada, sera notificado el comprador para continuar con el proceso.',
 			'rejected' => 'Oferta rechazada, sera notificado al comprador.'
+		],
+
+		'filters' => [
+			'provider' => 'Nombre del proveedor',
+			'product' => 'Nombre de producto',
+			'upscore' => 'Mayor calificación',
+			'downscore' => 'Menor calificación'
 		]
 	]
 ];
