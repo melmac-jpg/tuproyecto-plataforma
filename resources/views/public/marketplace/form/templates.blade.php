@@ -226,7 +226,7 @@
 				<li>
 					<div data-alert class="notice-box-tp gray-dark info radius">
 						<i class="icon-alert white-text"></i>
-						<span class="white-text reset-case-text normal-text text-sm">Este producto no está cubierto por las llaves de acceso que tienes asignadas <span class="gray-base-text text-sm">(puedes continuar con el proceso de compra y efectuar otra forma de pago)</span></span>
+						<span class="white-text reset-case-text normal-text text-sm">{!! transtp('marketplace.agreement.categories') !!} </span></span>
 					</div>
 				</li>
 			<% } %>
