@@ -111,12 +111,8 @@ app || (app = {});
 		* Render View Element
 		*/
 		render: function() {
-
 			var attributes = this.model.toJSON();
-
-			this.parameters.tab = (this.model.get('institution') == window._tp.getInstitution['terpel'] && this.parameters.tab == 'basico' ) ? 'encuestas' : this.parameters.tab;
-
-			attributes.tab = (this.model.get('institution') == window._tp.getInstitution['terpel'] && this.parameters.tab == 'basico' ) ? 'encuestas' : this.parameters.tab;
+			attributes.tab = this.parameters.tab;
 
 			this.$el.html( this.template(attributes) );
 
@@ -252,6 +248,7 @@ app || (app = {});
 				}
 			});
 
+			// Products
 			this.projectProductListView = new app.ProjectProductListView({
 				el: this.$wrapperProduct,
 				collection: this.marketPlaceList,
@@ -263,6 +260,7 @@ app || (app = {});
 			   }
 			});
 
+			// Discussions
 			this.userDiscussionListView = new app.UserDiscussionListView({
 				collection: this.userDiscussionList,
 				parameters: {
@@ -270,27 +268,23 @@ app || (app = {});
 				}
 			});
 
-		   if(this.model.get('institution') != window._tp.getInstitution['terpel']) {
-				// Interests
-				this.interestsList.fetch({
-					data: {codigo_usuario: this.model.get('codigo_usuario')},
-					reset: true
-				});
+			// Interests
+			this.interestsList.fetch({
+				data: {codigo_usuario: this.model.get('codigo_usuario')},
+				reset: true
+			});
 
-				// Sponsors
-				this.projectSponsorList.fetch({
-					data: {codigo_entidad: this.model.get('codigo_entidad')},
-					reset: true
-				});
-			}
+			// Sponsors
+			this.projectSponsorList.fetch({
+				data: {codigo_entidad: this.model.get('codigo_entidad')},
+				reset: true
+			});
 
-			if(this.model.get('institution') != window._tp.getInstitution['terpel']) {
-				// Members
-				this.projectTeamList.fetch({
-					data: {codigo_usuario: this.model.get('codigo_usuario')},
-					reset: true
-				});
-			}
+			// Members
+			this.projectTeamList.fetch({
+				data: {codigo_usuario: this.model.get('codigo_usuario')},
+				reset: true
+			});
 
 			// Surveys
 			this.projectSurveyListView = new app.ProjectSurveyListView({
@@ -321,7 +315,7 @@ app || (app = {});
 			}
 
 			// to check project tabs
-			if( this.parameters.tab.length ){
+			if( this.parameters.tab ){
 				this.stuffTab(this.parameters.tab);
 			}
 
@@ -350,7 +344,6 @@ app || (app = {});
 				}
 			});
 			this.galleryImages.trigger('getdata');
-
 		},
 
 		// ==============================================
@@ -633,7 +626,6 @@ app || (app = {});
 			}
 
 			this.parameters.tab = 'convocatorias';
-
 		},
 
 		onGetDocument: function (e) {

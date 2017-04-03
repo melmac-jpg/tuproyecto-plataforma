@@ -334,7 +334,7 @@ app || (app = {});
 				if( this.$btnsActions != undefined ) this.$btnsActions.removeClass('hidesoft');
 			}
 
-			$(window).scrollTop(0);
+			$(window).scrollTop(this.$el.offset().top + (-85));
 			this.$contentQuestions.html('');
 
 			this.surveyQuestions.forEach( this.addOne, this );
@@ -622,7 +622,7 @@ app || (app = {});
 				if( !resp.success )
 					return;
 
-				// to merge answer results
+				// merge answer results
 				if( _.isArray(resp.respuestas) )
 					_this.surveyQuestions.fullCollection.set(resp.respuestas, {merge:true, add:false, remove:false});
 

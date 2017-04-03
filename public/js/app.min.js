@@ -21070,12 +21070,8 @@ app || (app = {});
 		* Render View Element
 		*/
 		render: function() {
-
 			var attributes = this.model.toJSON();
-
-			this.parameters.tab = (this.model.get('institution') == window._tp.getInstitution['terpel'] && this.parameters.tab == 'basico' ) ? 'encuestas' : this.parameters.tab;
-
-			attributes.tab = (this.model.get('institution') == window._tp.getInstitution['terpel'] && this.parameters.tab == 'basico' ) ? 'encuestas' : this.parameters.tab;
+			attributes.tab = this.parameters.tab;
 
 			this.$el.html( this.template(attributes) );
 
@@ -21211,6 +21207,7 @@ app || (app = {});
 				}
 			});
 
+			// Products
 			this.projectProductListView = new app.ProjectProductListView({
 				el: this.$wrapperProduct,
 				collection: this.marketPlaceList,
@@ -21222,6 +21219,7 @@ app || (app = {});
 			   }
 			});
 
+			// Discussions
 			this.userDiscussionListView = new app.UserDiscussionListView({
 				collection: this.userDiscussionList,
 				parameters: {
@@ -21229,27 +21227,23 @@ app || (app = {});
 				}
 			});
 
-		   if(this.model.get('institution') != window._tp.getInstitution['terpel']) {
-				// Interests
-				this.interestsList.fetch({
-					data: {codigo_usuario: this.model.get('codigo_usuario')},
-					reset: true
-				});
+			// Interests
+			this.interestsList.fetch({
+				data: {codigo_usuario: this.model.get('codigo_usuario')},
+				reset: true
+			});
 
-				// Sponsors
-				this.projectSponsorList.fetch({
-					data: {codigo_entidad: this.model.get('codigo_entidad')},
-					reset: true
-				});
-			}
+			// Sponsors
+			this.projectSponsorList.fetch({
+				data: {codigo_entidad: this.model.get('codigo_entidad')},
+				reset: true
+			});
 
-			if(this.model.get('institution') != window._tp.getInstitution['terpel']) {
-				// Members
-				this.projectTeamList.fetch({
-					data: {codigo_usuario: this.model.get('codigo_usuario')},
-					reset: true
-				});
-			}
+			// Members
+			this.projectTeamList.fetch({
+				data: {codigo_usuario: this.model.get('codigo_usuario')},
+				reset: true
+			});
 
 			// Surveys
 			this.projectSurveyListView = new app.ProjectSurveyListView({
@@ -21280,7 +21274,7 @@ app || (app = {});
 			}
 
 			// to check project tabs
-			if( this.parameters.tab.length ){
+			if( this.parameters.tab ){
 				this.stuffTab(this.parameters.tab);
 			}
 
@@ -21309,7 +21303,6 @@ app || (app = {});
 				}
 			});
 			this.galleryImages.trigger('getdata');
-
 		},
 
 		// ==============================================
@@ -21592,7 +21585,6 @@ app || (app = {});
 			}
 
 			this.parameters.tab = 'convocatorias';
-
 		},
 
 		onGetDocument: function (e) {
@@ -22753,6 +22745,7 @@ app || (app = {});
 				parameters: {
 					'content-review': this.$('#content-review-program-project'),
 					'codigo_usuario': this.parameters.entityModel ? this.parameters.entityModel.get('codigo_usuario') : 0,
+					'owner': this.parameters.entityModel ? this.parameters.entityModel.get('owner') : false,
 					dataFilter: this.parameters.dataFilter
 				}
 			});
@@ -22827,7 +22820,8 @@ app || (app = {});
         parameters: {
         	dataFilter: {},
         	'content-review': null,
-			'codigo_usuario': 0
+			'codigo_usuario': 0,
+			'owner': false
         },
 
         /**
@@ -22910,7 +22904,7 @@ app || (app = {});
 					});
 				}.bind(this));
 
-			}else {
+			} else {
 				// render program review form
 				this.renderForm()
 			}
@@ -22945,19 +22939,33 @@ app || (app = {});
 			this.modelReviewSurvey.idAttribute = 'url_encuesta';
 			this.modelReviewSurvey.set({'url_encuesta': this.model.get('url_encuesta')}, {'silent':true});
 
-			if( this.surveyReviewView instanceof Backbone.View ) {
-				this.surveyReviewView.stopListening();
-				this.surveyReviewView.undelegateEvents();
+			if( this.parameters.owner ) {
+				if( this.surveyEditView instanceof Backbone.View ) {
+					this.surveyEditView.stopListening();
+					this.surveyEditView.undelegateEvents();
+				}
+				this.surveyEditView = new app.SurveyView({
+					el: this.parameters['content-review'] && this.parameters['content-review'].length ? this.parameters['content-review'] : $('#content-review-program-project'),
+					model: this.modelReviewSurvey,
+					parameters: {
+						params: sendParams
+					}
+				});
+			}else {
+				if( this.surveyReviewView instanceof Backbone.View ) {
+					this.surveyReviewView.stopListening();
+					this.surveyReviewView.undelegateEvents();
+				}
+				this.surveyReviewView = new app.SurveyReview({
+					el: this.parameters['content-review'] && this.parameters['content-review'].length ? this.parameters['content-review'] : $('#content-review-program-project'),
+					model: this.modelReviewSurvey,
+					parameters: {
+						params: sendParams,
+						review: true
+					}
+				});
 			}
 
-			this.surveyReviewView = new app.SurveyReview({
-				el: this.parameters['content-review'] && this.parameters['content-review'].length ? this.parameters['content-review'] : $('#content-review-program-project'),
-				model: this.modelReviewSurvey,
-				parameters: {
-					params: sendParams,
-					review: true
-				}
-			});
 			this.modelReviewSurvey.fetch({data: sendParams});
 		},
 
@@ -52925,7 +52933,7 @@ app || (app = {});
 				if( this.$btnsActions != undefined ) this.$btnsActions.removeClass('hidesoft');
 			}
 
-			$(window).scrollTop(0);
+			$(window).scrollTop(this.$el.offset().top + (-85));
 			this.$contentQuestions.html('');
 
 			this.surveyQuestions.forEach( this.addOne, this );
@@ -53213,7 +53221,7 @@ app || (app = {});
 				if( !resp.success )
 					return;
 
-				// to merge answer results
+				// merge answer results
 				if( _.isArray(resp.respuestas) )
 					_this.surveyQuestions.fullCollection.set(resp.respuestas, {merge:true, add:false, remove:false});
 

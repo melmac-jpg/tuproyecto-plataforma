@@ -226,8 +226,7 @@ class Entidad extends BaseModel {
 		}
 
 		// Get total posts
-		$total_entries = 1000;
-		// $total_entries = $query->count();
+		$total_entries = $query->count();
 
         // Get posts
    		$query->orderByRaw('important desc');

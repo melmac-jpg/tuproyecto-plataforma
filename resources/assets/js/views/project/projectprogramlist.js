@@ -104,6 +104,7 @@ app || (app = {});
 				parameters: {
 					'content-review': this.$('#content-review-program-project'),
 					'codigo_usuario': this.parameters.entityModel ? this.parameters.entityModel.get('codigo_usuario') : 0,
+					'owner': this.parameters.entityModel ? this.parameters.entityModel.get('owner') : false,
 					dataFilter: this.parameters.dataFilter
 				}
 			});
