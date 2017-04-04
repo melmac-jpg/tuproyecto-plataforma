@@ -54,6 +54,8 @@ class RegistroFaseUsuarioController extends Controller
 				$object->codigo_convocatoria = TuProyecto::encryptSrcParams([$program->codigo_convocatoria]);
 				$object->codigo_encuesta = TuProyecto::encryptSrcParams([$program->codigo_encuesta]);
 				$object->codigo_fase = TuProyecto::encryptSrcParams([$program->codigo_fase]);
+				$object->edicion_formulario_registro = $program->edicion_formulario_registro;
+				$object->fecha_edicion_formulario_registro = $program->fecha_edicion_formulario_registro;
 				$object->nombre_convocatoria = $program->nombre_convocatoria;
 				$object->nombre_fase = $program->nombre_fase;
 				$object->url_encuesta = $program->url_encuesta;
