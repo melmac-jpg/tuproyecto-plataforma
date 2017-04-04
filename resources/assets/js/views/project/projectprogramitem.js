@@ -1,6 +1,6 @@
 /**
 * Class ProjectProgramItemView extends of Backbone View
-* @author TuProyecto || Desarrollador : @xindykatalina, @krobing
+* @author TuProyecto || Desarrolladores : @xindykatalina, @krobing
 * @link http://TuProyecto.com
 */
 
@@ -139,7 +139,8 @@ app || (app = {});
 			this.modelReviewSurvey.idAttribute = 'url_encuesta';
 			this.modelReviewSurvey.set({'url_encuesta': this.model.get('url_encuesta')}, {'silent':true});
 
-			if( this.parameters.owner ) {
+            // validate if is owner and also the time for editing is available, otherwise just preview
+			if( this.parameters.owner && window.moment(this.model.get('fecha_edicion_formulario_registro')).add(1, 'd').diff(window.moment(), 'seconds', true) > 0 ) {
 				if( this.surveyEditView instanceof Backbone.View ) {
 					this.surveyEditView.stopListening();
 					this.surveyEditView.undelegateEvents();
