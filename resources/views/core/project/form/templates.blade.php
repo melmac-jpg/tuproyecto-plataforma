@@ -519,11 +519,7 @@
 {{-- Info industry project template --}}
 <script type="text/template" id="info-industry-project-tpl">
 	<div class="edit-field" data-dropdown="drop-edit-form-alt" aria-controls="drop-edit-form-alt" data-options="align:right" aria-expanded="false" data-edit-template="industry-project">
-		@if(App\RegistroSesion::getInstitution() == App\Institucion::getInstitution('terpel'))
-			<span class="project-top-info-item text-md field-text"><%- cargo_entidad %><%= (_.isUndefined(cargo_entidad) || _.isNull(cargo_entidad)) && owner ? '<span class="edit-no-result project-top-info-item text-dmd">Institución</span>' : '' %></span>
-		@else
-			<span class="project-top-info-item text-md field-text"><%- nombre_categoria_proyecto %><%= (_.isUndefined(nombre_categoria_proyecto) || _.isNull(nombre_categoria_proyecto)) && owner ? '<span class="edit-no-result project-top-info-item text-dmd">Categoria...</span>' : '' %></span>
-		@endif
+		<span class="project-top-info-item text-md field-text"><%- nombre_categoria_proyecto %><%= (_.isUndefined(nombre_categoria_proyecto) || _.isNull(nombre_categoria_proyecto)) && owner ? '<span class="edit-no-result project-top-info-item text-dmd">Categoria...</span>' : '' %></span>
 		<button class="edit-field-button vtop"><i class="mdi mdi-pencil"></i></button>
 	</div>
 </script>
