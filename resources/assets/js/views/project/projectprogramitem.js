@@ -140,7 +140,7 @@ app || (app = {});
 			this.modelReviewSurvey.set({'url_encuesta': this.model.get('url_encuesta')}, {'silent':true});
 
             // validate if is owner and also the time for editing is available, otherwise just preview
-			if( this.parameters.owner && window.moment(this.model.get('fecha_edicion_formulario_registro')).add(1, 'd').diff(window.moment(), 'seconds', true) > 0 ) {
+			if( this.parameters.owner && this.model.get('edicion_formulario_registro') && window.moment(this.model.get('fecha_edicion_formulario_registro')).add(1, 'd').diff(window.moment(), 'seconds', true) > 0 ) {
 				if( this.surveyEditView instanceof Backbone.View ) {
 					this.surveyEditView.stopListening();
 					this.surveyEditView.undelegateEvents();
