@@ -48,13 +48,13 @@
 	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-project-industry') ) !!}
 		<div class="row">
 			<div class="small-12 columns input-field">
-				<select name="codigo_categoria_proyecto" required data-placeholder="Seleccione una categoria" placeholder="Seleccione una categoria">
-					<option value="" disabled selected>Seleccione una categoria</option>
+				<select name="codigo_categoria_proyecto" required data-placeholder="{{ transtp('entities.project.placeholder.industry') }}" placeholder="{{ transtp('entities.project.placeholder.industry') }}">
+					<option value="" disabled selected>{{ transtp('entities.project.placeholder.industry') }}</option>
 					@foreach( App\CategoriaProyecto::getCategoriesList() as $category)
 						<option value="{{ $category->key }}" <%- codigo_categoria_proyecto == '{{ $category->key }}' ? 'selected': ''%> >{{ $category->value }}</option>
 					@endforeach
 				</select>
-				<label>Categorias:</label>
+				<label>{{ transtp('entities.project.industry') }}:</label>
 			</div>
 		</div>
 

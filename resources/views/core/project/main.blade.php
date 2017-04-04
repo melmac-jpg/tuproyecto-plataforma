@@ -332,7 +332,7 @@
 										</div>
 									</li>
 									<li>
-										<h6 class="dark-text bold-header">Industria</h6>
+										<h6 class="dark-text bold-header">{{ transtp('entities.project.industry') }}</h6>
 										<div id="project-industry-container" class="editable-item">
 											{{-- Render info summary --}}
 										</div>
