@@ -62,7 +62,13 @@
 		        'flash': 3,
 		        'vimeo': 4,
 		        'html': 5,
-		        'curriculum': 10
+		        'imagen': 6,
+		        'gallery': 7
+		    },
+
+		    docAttached: {
+		    	'image': 5,
+		    	'curriculum': 10
 		    },
 
 		    typePart: {

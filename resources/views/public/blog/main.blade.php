@@ -302,7 +302,7 @@
 								<h6 class="inner-title-section">Artículos recomendados</h6>
 							</div>
 							<div class="content">
-								@include('public.noresults')
+								@include('public.noresults', ['message' => 'No hay artículos recomendados'])
 								<ul id='most-viewed-articles' class="small-block-grid-1 browse-list-data browse-list-most-viewed-articles">
 									<!-- Render blog list -->
 								</ul>

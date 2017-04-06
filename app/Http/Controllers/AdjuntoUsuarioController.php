@@ -28,9 +28,9 @@ class AdjuntoUsuarioController extends Controller {
 	public function index()
 	{
 		if (Request::ajax()) {
-			return Response::json(AdjuntoUsuario::getAttachedUser());
+			return Response::json(AdjuntoUsuario::getAttachedUser(Request::get('codigo_tipo_adjunto')));
 		}
-		App::abort(404);
+		abort(404);
 	}
 
 
@@ -57,19 +57,28 @@ class AdjuntoUsuarioController extends Controller {
 		 	// Decrypt src-params
 			list($codigo_usuario) = TuProyecto::decryptSrcParams(Input::get('codigo_usuario'));
 			if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
-				App::abort(403);
+				abort(403);
 			}
 			$user = Usuario::find($codigo_usuario);
 			if(!$user instanceof Usuario) {
-	            App::abort(404);
+	            abort(404);
 			}
 
 			$attachedUser = new AdjuntoUsuario;
 			if ($attachedUser->isValid($data)) {
 				DB::beginTransaction();
 	        	try {
-	        		if (Request::hasFile('file'))
-					{
+	        		$attached = null;
+
+	        		if(Request::has('codigo_tipo_adjunto') && Request::get('codigo_tipo_adjunto') == TipoAdjunto::getTypeAttached('gallery')) {
+						// Adjunto
+			   			$attached = new Adjunto();
+						$attached->codigo_tipo_adjunto = TipoAdjunto::getTypeAttached('gallery');
+			   			$attached->direccion_adjunto = Request::get('direccion_adjunto');
+						$attached->codigo_privacidad_contenido =  Input::get('codigo_privacidad_contenido');
+			   			$attached->save();
+
+	        		}elseif (Request::hasFile('file')) {
 						$file = Input::file('file');
 						$result = Adjunto::upload($file->getRealPath(), $file->getClientOriginalName(), 'document');
 						if(is_object($result) && $result->success === true) {
@@ -79,38 +88,41 @@ class AdjuntoUsuarioController extends Controller {
 				   			$attached->direccion_adjunto = $result->file_path;
 							$attached->nombre_adjunto = $file->getClientOriginalName();
 				   			$attached->save();
-
-							// Adjunto Usuario
-							$attachedUser->fill($data);
-							$attachedUser->codigo_adjunto = $attached->codigo_adjunto;
-							$attachedUser->codigo_usuario = $user->codigo_usuario;
-							$attachedUser->codigo_institucion = RegistroSesion::getInstitution();
-							$attachedUser->codigo_estado = Estado::getState('active');
-							$attachedUser->codigo_privacidad_contenido = Input::get('codigo_privacidad_contenido');
-							$attachedUser->fecha_adjunto_usuario = date('Y-m-d');
-		   					$attachedUser->hora_adjunto_usuario = date('H:i:s');
-				   			$attachedUser->save();
-
-				   			// Prepare response
-							$response = AdjuntoUsuario::buildAttached(AdjuntoUsuario::getDataAttached($attachedUser->codigo_adjunto, $attachedUser->codigo_usuario));
-							$response->success = true;
-
-							// Commit Transaction
-							DB::commit();
-							return Response::json($response);
 						}
 					}
+
+					if($attached instanceof Adjunto) {
+						// Adjunto Usuario
+						$attachedUser->fill($data);
+						$attachedUser->codigo_adjunto = $attached->codigo_adjunto;
+						$attachedUser->codigo_usuario = $user->codigo_usuario;
+						$attachedUser->codigo_institucion = RegistroSesion::getInstitution();
+						$attachedUser->codigo_estado = Estado::getState('active');
+						$attachedUser->codigo_privacidad_contenido = Input::get('codigo_privacidad_contenido');
+						$attachedUser->fecha_adjunto_usuario = date('Y-m-d');
+	   					$attachedUser->hora_adjunto_usuario = date('H:i:s');
+			   			$attachedUser->save();
+
+			   			// Prepare response
+						$response = AdjuntoUsuario::buildAttached(AdjuntoUsuario::getDataAttached($attachedUser->codigo_adjunto, $attachedUser->codigo_usuario));
+						$response->success = true;
+
+						// Commit Transaction
+						DB::commit();
+						return Response::json($response);
+					}
+
 				    DB::rollback();
-					return Response::json(['success' => false, 'errors' => Lang::get('app.exception')]);
+					return Response::json(['success' => false, 'errors' => trans('app.exception')]);
 				}catch(\Exception $e){
 				    DB::rollback();
 					Log::error($e->getMessage());
-					return Response::json(['success' => false, 'errors' => Lang::get('app.exception')]);
+					return Response::json(['success' => false, 'errors' => trans('app.exception')]);
 				}
 			}
-			return Response::json(array('success' => false, 'errors' => $attachedUser->errors));
+			return Response::json(['success' => false, 'errors' => $attachedUser->errors]);
 		}
-    	App::abort(404);
+    	abort(404);
 	}
 
 
@@ -146,7 +158,54 @@ class AdjuntoUsuarioController extends Controller {
 	 */
 	public function update($id)
 	{
-		// 
+		// if (Request::ajax()) {
+			DB::beginTransaction();
+			try {
+				if(!Request::has('codigo_usuario')) {
+					throw new \Exception("Error recuperando codigo de usuario");
+				}
+
+				// Decrypt src-params
+				list($codigo_usuario) = TuProyecto::decryptSrcParams(Input::get('codigo_usuario'));
+				if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
+					abort(403);
+				}
+
+				$user = Usuario::find($codigo_usuario);
+				if(!$user instanceof Usuario) {
+		            abort(404);
+				}
+
+				// Validate users update attach
+				if(in_array(Auth::user()->codigo_usuario, $user->getAllowedUsers())) {
+
+					// Decrypt src-params
+					list($codigo_adjunto) = TuProyecto::decryptSrcParams($id);
+					if(!$codigo_adjunto || !is_numeric($codigo_adjunto)) {
+						abort(403);
+					}
+
+					$attached = Adjunto::find($codigo_adjunto);
+					if(!$attached instanceof Adjunto) {
+						abort(404);
+					}
+
+					$attached->direccion_adjunto = Request::get('direccion_adjunto');
+					$attached->save();
+
+					DB::commit();
+					return Response::json(['success' => true]);
+				}
+
+				DB::rollback();
+				abort(403);
+			}catch(\Exception $e){
+				DB::rollback();
+				Log::error($e->getMessage());
+				return Response::json(['success' => false, 'errors' => trans('app.exception')]);
+			}
+		// }
+    	// abort(404);
 	}
 
 
@@ -164,25 +223,25 @@ class AdjuntoUsuarioController extends Controller {
 				// Decrypt src-params
 				list($codigo_usuario) = TuProyecto::decryptSrcParams(Input::get('codigo_usuario'));
 				if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
-					App::abort(403);
+					abort(403);
 				}
 
 				$user = Usuario::find($codigo_usuario);
 				if(!$user instanceof Usuario) {
-		            App::abort(404);
+		            abort(404);
 				}
-				
+
 				// Validate users update attach
 				if(in_array(Auth::user()->codigo_usuario, $user->getAllowedUsers())) {
 					// Decrypt src-params
 					list($codigo_adjunto) = TuProyecto::decryptSrcParams($id);
 					if(!$codigo_adjunto || !is_numeric($codigo_adjunto)) {
-						App::abort(403);
+						abort(403);
 					}
 
 					$attachedUser = AdjuntoUsuario::getDataAttached($codigo_adjunto, $user->codigo_usuario);
 					if(!$attachedUser instanceof AdjuntoUsuario) {
-						App::abort(404);
+						abort(404);
 					}
 
 					// Set removed state
@@ -193,14 +252,14 @@ class AdjuntoUsuarioController extends Controller {
 					return Response::json(array('success' => true));
 				}
 				DB::rollback();
-				App::abort(403);
+				abort(403);
 			}catch(\Exception $e){
 				DB::rollback();
 				Log::error($e->getMessage());
-				return Response::json(array('success' => false, 'errors' => Lang::get('app.exception')));
+				return Response::json(array('success' => false, 'errors' => trans('app.exception')));
 			}
 		}
-    	App::abort(404);
+    	abort(404);
 	}
 
 

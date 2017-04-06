@@ -10,8 +10,6 @@ use Input, Validator;
 
 use TuProyecto, Auth, App, DB;
 
-use App\Estado, App\Usuario;
-
 class AdjuntoUsuario extends Model {
 
 	/**
@@ -42,7 +40,7 @@ class AdjuntoUsuario extends Model {
         return false;
     }
 
-	public static function getAttachedUser()
+	public static function getAttachedUser($tipo_adjunto = null)
    	{
 		// Decrypt src-params
 		list($codigo_usuario) = TuProyecto::decryptSrcParams(Input::get('codigo_usuario'));
@@ -63,14 +61,19 @@ class AdjuntoUsuario extends Model {
     	$query->join('seguridad.usuario', 'adjunto_usuario.codigo_usuario', '=', 'usuario.codigo_usuario');
     	$query->leftJoin('core.entidad', 'usuario.codigo_usuario', '=', 'entidad.codigo_usuario');
 		$query->where('adjunto_usuario.codigo_estado', '=', Estado::getState('active'));
-
  		$query->where('adjunto_usuario.codigo_usuario', '=', $user->codigo_usuario);
 
  		if( !Auth::check() || ( Auth::check() && !in_array(Auth::user()->codigo_usuario, $user->getAllowedUsers()))) {
  			$query->where('adjunto_usuario.codigo_privacidad_contenido', '=', PrivacidadContenido::getPrivacy('public'));
  		}
 
-		$query->orderBy('adjunto_usuario.codigo_usuario','desc');
+ 		if(!is_null($tipo_adjunto)) {
+			$query->where('codigo_tipo_adjunto', '=', $tipo_adjunto);
+ 		}else{
+			$query->where('codigo_tipo_adjunto', '!=', TipoAdjunto::getTypeAttached('gallery'));
+ 		}
+
+ 		$query->orderBy('adjunto_usuario.codigo_usuario','desc');
         // Get posts
 		$data = $query->get();
 
@@ -89,6 +92,7 @@ class AdjuntoUsuario extends Model {
    	{
 		$object = new \stdClass();
 		$object->uuid = TuProyecto::encryptSrcParams([$attached->codigo_adjunto]);
+		$object->codigo_adjunto = TuProyecto::encryptSrcParams([$attached->codigo_adjunto]);
 		$object->codigo_tipo_adjunto = $attached->codigo_tipo_adjunto;
 		$object->codigo_privacidad_contenido = $attached->codigo_privacidad_contenido;
 		$object->label_privacidad_contenido = $attached->nombre_privacidad_contenido;

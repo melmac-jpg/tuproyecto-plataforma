@@ -459,7 +459,7 @@
 			<div class="tablet-6 medium-5 columns end input-field">
 				<select name="pregunta_<%- codigo_pregunta_encuesta %>_opcion" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_0" data-placeholder="Selecciona tu respuesta..." placeholder="Selecciona tu respuesta..." <%- !opcional_pregunta_encuesta ? 'required' : '' %> data-abide-validator="<%- pregunta_padre ? ' requiredOf' : '' %>" <%- pregunta_padre ? 'data-requiredof=pregunta_'+ pregunta_padre + '_opcion_'+ (codigo_opcion_encuesta ? codigo_opcion_encuesta : '0') : '' %> <%- subpregunta_pregunta ? 'area-has-subquestion' : '' %> multiple class="choice-select browser-default" >
 					<option value=""></option>
-					<% _.each(opciones, function (option) { %>
+					<% _.each(opciones, function (option) {	%>
 						<option value="<%- option.codigo_opcion_encuesta %>" <%- _.isArray(respuesta) ? (_.contains(respuesta, option.codigo_opcion_encuesta) ? 'selected' : '') : (respuesta == option.codigo_opcion_encuesta ? 'selected' : '')%> id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_<%- option.codigo_opcion_encuesta %>" ><%- option.texto_opcion_encuesta %></option>
 					<% }) %>
 				</select>

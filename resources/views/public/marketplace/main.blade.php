@@ -23,7 +23,7 @@
 							<div class="row">
 								<div class="small-12 columns input-field">
 									<input type="text" name="name_provider" id="nombre_proveedor" value="<%- '' %>" class="keyup-search">
-									<label for="nombre_proveedor">Nombre del proveedor</label>
+									<label for="nombre_proveedor">{{ transtp('marketplace.filters.provider') }}</label>
 								</div>
 							</div>
 						</li>
@@ -31,7 +31,7 @@
 							<div class="row">
 								<div class="small-12 columns input-field">
 									<input type="text" name="name" id="nombre_producto" value="<%- '' %>" class="keyup-search">
-									<label for="nombre_producto">Nombre del producto</label>
+									<label for="nombre_producto">{{ transtp('marketplace.filters.product') }}</label>
 								</div>
 							</div>
 						</li>
@@ -157,7 +157,7 @@
 								<a href="<%- Route.route('marketplace.ventas.index') %>" title="Mis Ventas" aria-controls="my-sales">Mis Ventas</a>
 							</li>
 							<li class="tab-title <%- tab == 'myProducts' ? 'active' : '' %>">
-								<a href="<%- Route.route('marketplace.tab', {tab: 'misproductos'})%>" title="Mis Productos" aria-controls="catalogo-marketplace">Mis Productos</a>
+								<a href="<%- Route.route('marketplace.tab', {tab: 'misproductos'})%>" title="{{ transtp('marketplace.products') }}" aria-controls="catalogo-marketplace">{{ transtp('marketplace.products') }}</a>
 							</li>
 							<li class="tab-title <%- tab == 'myFavorites' ? 'active' : '' %>">
 								<a href="<%- Route.route('marketplace.tab', {tab: 'favoritos'})%>" title="Mis Favoritos" aria-controls="catalogo-marketplace">Mis Favoritos</a>
@@ -314,8 +314,8 @@
 					<li>
 						<select name="ordering" id="marketplace-ordering" class="select-ordering">
 							<option value="" selected disabled>Ordenar por</option>
-							<option value="desc" <%- dataFilter.orderBy && dataFilter.orderBy == 'desc' ? 'selected' : ''%>>Mayor relevancia</option>
-							<option value="asc" <%- dataFilter.orderBy && dataFilter.orderBy == 'asc' ? 'selected' : ''%>>Menor relevancia</option>
+							<option value="desc" <%- dataFilter.orderBy && dataFilter.orderBy == 'desc' ? 'selected' : ''%>>{{ transtp('marketplace.filters.upscore') }}</option>
+							<option value="asc" <%- dataFilter.orderBy && dataFilter.orderBy == 'asc' ? 'selected' : ''%>>{{ transtp('marketplace.filters.downscore') }}</option>
 							<option value=">" <%- dataFilter.orderBy && dataFilter.orderBy == '>' ? 'selected' : ''%>>Mayor precio</option>
 							<option value="<" <%- dataFilter.orderBy && dataFilter.orderBy == '<' ? 'selected' : ''%>>Menor precio</option>
 						</select>
@@ -620,7 +620,7 @@
 				<div class="row col-equal-height">
 					<div class="tablet-6 columns">
 						<div class="card card-product-detail">
-							<div id="product-main-image" class="wrapper-image-edit image-area-drop product-img-main">
+							<div id="product-main-image" class="wrapper-image-edit image-area-drop product-img-main card-image">
 								{{-- Render image template--}}
 							</div>
 
@@ -709,7 +709,7 @@
 									</li>
 									<% if(!_.isUndefined(entidad_usuario) && !_.isNull(entidad_usuario)) { %>
 										<li>
-											<h6 class="dark-text bold-header">Entidad</h6>
+											<h6 class="dark-text bold-header">{{ transtp('entities.entity') }}</h6>
 											<div id="product-infoentity-container" class="editable-item">
 												{{-- Render info entity --}}
 											</div>
@@ -1100,7 +1100,7 @@
 													<i class="mdi mdi-clock mdi-24 sky-blue vcenter"></i>
 												</li>
 												<li>
-													<span class="gray-dark-text text-sm linear-span vcenter-text">Esperando aprobación de la institución</span>
+													<span class="gray-dark-text text-sm linear-span vcenter-text">{{ transtp('marketplace.agreement.confirm') }}</span>
 												</li>
 											<% } else if(state_agreement === window._tp.getState['confirmed']) { %>
 												<li class="has-image">
@@ -1122,7 +1122,7 @@
 												<i class="mdi mdi-human-greeting mdi-24 gray-light vcenter"></i>
 											</li>
 											<li>
-												<span class="gray-dark-text text-sm linear-span vcenter-text">Acuerdo solicitado (<a href="<%- Route.route('marketplace.ventas.acuerdo.create', {venta: codigo_compra }) %>" class="sky-blue-text">crear acuerdo</a>)</span>
+												<span class="gray-dark-text text-sm linear-span vcenter-text">Acuerdo solicitado (<a href="<%- Route.route('marketplace.ventas.acuerdo.create', {venta: codigo_compra }) %>" class="sky-blue-text">crear acuerdo de negociación</a>)</span>
 											</li>
 										<% } %>
 									</ul>

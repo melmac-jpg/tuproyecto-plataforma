@@ -15,7 +15,6 @@
 	@endif
 	{!! HTML::style('css/institution/'.App\RegistroSesion::getInstitutionSlug().'.css') !!}
 
-
 	@if (Auth::check() && $app->environment('production'))
 		{{-- Comet Chat Css --}}
 		{{-- <link type="text/css" rel="stylesheet" media="all" href="/chat/cometchatcss.php" /> --}}

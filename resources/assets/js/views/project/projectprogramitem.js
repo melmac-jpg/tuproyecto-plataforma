@@ -1,6 +1,6 @@
 /**
 * Class ProjectProgramItemView extends of Backbone View
-* @author TuProyecto || Desarrollador : @xindykatalina, @krobing
+* @author TuProyecto || Desarrolladores : @xindykatalina, @krobing
 * @link http://TuProyecto.com
 */
 
@@ -20,7 +20,8 @@ app || (app = {});
         parameters: {
         	dataFilter: {},
         	'content-review': null,
-			'codigo_usuario': 0
+			'codigo_usuario': 0,
+			'owner': false
         },
 
         /**
@@ -103,7 +104,7 @@ app || (app = {});
 					});
 				}.bind(this));
 
-			}else {
+			} else {
 				// render program review form
 				this.renderForm()
 			}
@@ -138,19 +139,34 @@ app || (app = {});
 			this.modelReviewSurvey.idAttribute = 'url_encuesta';
 			this.modelReviewSurvey.set({'url_encuesta': this.model.get('url_encuesta')}, {'silent':true});
 
-			if( this.surveyReviewView instanceof Backbone.View ) {
-				this.surveyReviewView.stopListening();
-				this.surveyReviewView.undelegateEvents();
+            // validate if is owner and also the time for editing is available, otherwise just preview
+			if( this.parameters.owner && this.model.get('edicion_formulario_registro') && window.moment(this.model.get('fecha_edicion_formulario_registro')).add(1, 'd').diff(window.moment(), 'seconds', true) > 0 ) {
+				if( this.surveyEditView instanceof Backbone.View ) {
+					this.surveyEditView.stopListening();
+					this.surveyEditView.undelegateEvents();
+				}
+				this.surveyEditView = new app.SurveyView({
+					el: this.parameters['content-review'] && this.parameters['content-review'].length ? this.parameters['content-review'] : $('#content-review-program-project'),
+					model: this.modelReviewSurvey,
+					parameters: {
+						params: sendParams
+					}
+				});
+			}else {
+				if( this.surveyReviewView instanceof Backbone.View ) {
+					this.surveyReviewView.stopListening();
+					this.surveyReviewView.undelegateEvents();
+				}
+				this.surveyReviewView = new app.SurveyReview({
+					el: this.parameters['content-review'] && this.parameters['content-review'].length ? this.parameters['content-review'] : $('#content-review-program-project'),
+					model: this.modelReviewSurvey,
+					parameters: {
+						params: sendParams,
+						review: true
+					}
+				});
 			}
 
-			this.surveyReviewView = new app.SurveyReview({
-				el: this.parameters['content-review'] && this.parameters['content-review'].length ? this.parameters['content-review'] : $('#content-review-program-project'),
-				model: this.modelReviewSurvey,
-				parameters: {
-					params: sendParams,
-					review: true
-				}
-			});
 			this.modelReviewSurvey.fetch({data: sendParams});
 		},
 
