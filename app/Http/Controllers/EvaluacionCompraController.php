@@ -80,7 +80,7 @@ class EvaluacionCompraController extends Controller
                             case 'compras':
                                 $evaluationPurchase->tipo_evaluacion_compra = Compra::getTypeUser('seller');
                             break;
-                            
+
                             case 'ventas':
                                 $evaluationPurchase->tipo_evaluacion_compra = Compra::getTypeUser('purchaser');
                             break;
@@ -88,7 +88,7 @@ class EvaluacionCompraController extends Controller
                             default:
                                 DB::rollback();
                                 Log::error('Origen evaluacion no definido');
-                                return response()->json(['success' => false, 'errors' => Lang::get('app.exception')]);                                
+                                return response()->json(['success' => false, 'errors' => Lang::get('app.exception')]);
                             break;
                         }
                         $evaluationPurchase->codigo_compra = $purchase->codigo_compra;
@@ -96,7 +96,7 @@ class EvaluacionCompraController extends Controller
                         $evaluationPurchase->fecha_evaluacion_compra = date('Y-m-d H:m:s');
                         $evaluationPurchase->save();
 
-                        if( in_array($purchase->codigo_estado, [Estado::getState('confirmed')] )) { 
+                        if( in_array($purchase->codigo_estado, [Estado::getState('confirmed')] )) {
                             foreach ($items as $item) {
                                 if($request->has("evaluacion_item_compra_$item->codigo_item_evaluacion_compra")) {
                                     $responseEvalPurchase = new RespuestaEvalCompra;
@@ -107,7 +107,7 @@ class EvaluacionCompraController extends Controller
                                 }
                             }
                         }
-                    
+
                         // Commit Transaction
                         DB::commit();
                         return response()->json(['success' => true, 'message' => Lang::get('purchase.evaluation.success')]);
@@ -119,7 +119,7 @@ class EvaluacionCompraController extends Controller
                 }
                 abort(403);
             }
-            return response()->json(['success' => false, 'errors' => $evaluationPurchase->errors]); 
+            return response()->json(['success' => false, 'errors' => $evaluationPurchase->errors]);
         }
         abort(404);
     }
@@ -143,7 +143,7 @@ class EvaluacionCompraController extends Controller
      */
     public function edit($id)
     {
-        // 
+        //
     }
 
     /**
@@ -155,7 +155,7 @@ class EvaluacionCompraController extends Controller
      */
     public function update($id)
     {
-        // 
+        //
     }
 
     /**
