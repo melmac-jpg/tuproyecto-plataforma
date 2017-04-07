@@ -249,6 +249,9 @@ class Producto extends BaseModel {
 		$query->orderBy('producto.codigo_producto','desc');
 		$data = $query->get();
 
+		// echo 'OK';
+		// dd();
+
 		if(count($data) > 0) {
 			foreach ($data as $product) {
 				$products[] = Producto::buildProduct($product);
@@ -369,8 +372,9 @@ class Producto extends BaseModel {
 		$object->url_profile = $product->usuario->getProfileUrl();
 		$object->owner = (Auth::check() && Auth::user()->codigo_usuario == $product->codigo_usuario) ? true : false;
 
-		// Validate virtual coin categories
-		$object->message_categorias_marketplace = (Auth::check() && $vcategories && $product->validacion_categorias_marketplace) ? (!in_array($product->codigo_categoria_producto, TipoPago::getCategoriasMarketplace()) ? true : false ) : false;
+		// dd($product->validacion_categorias_marketplace);
+		// // Validate virtual coin categories
+		// // $object->message_categorias_marketplace = (Auth::check() && $vcategories && $product->validacion_categorias_marketplace) ? (!in_array($product->codigo_categoria_producto, TipoPago::getCategoriasMarketplace()) ? true : false ) : false;
 
 		// Secure srcparams
 		$object->srcparams = TuProyecto::encryptSrcParams([$product->codigo_producto, Recurso::getResource('producto.gestion')]);
