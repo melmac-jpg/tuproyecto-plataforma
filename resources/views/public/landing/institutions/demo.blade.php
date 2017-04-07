@@ -150,33 +150,6 @@
 							<p class="demo-team-member-description">Mauris aliquam sapien velit, nec scelerisque enim consequat a. Duis volutpat orci tristique augue sodales, eu sagittis ante convallis. Nullam id sagittis orci, vel porttitor dui.</p>
 						</div>
 					</li>
-					<li>
-						<div class="text-left demo-team-member-box">
-							<img class="demo-team-member-img" src="http://static.tuproyecto.com/images/landing/demo/demo-team-profile-img.png">
-							<h5 class="demo-team-member-name landing-color-secondary">Mauris Finibus Neque</h5>
-							{{-- <a class="cecar-member-email" href="mailto:Nestor.Bravo@cecar.edu.co">Nestor.Bravo@cecar.edu.co</a> --}}
-							<label class="demo-team-member-profession">• Sed mattis molestie lacus / sit amet accumsan</label>
-							<p class="demo-team-member-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed vel nisl vel neque convallis lacinia vitae viverra risus.</p>
-						</div>
-					</li>
-					<li>
-						<div class="text-left demo-team-member-box">
-							<img class="demo-team-member-img" src="http://static.tuproyecto.com/images/landing/demo/demo-team-profile-img.png">
-							<h5 class="demo-team-member-name landing-color-secondary">Pellentesque Habitant Morbi</h5>
-							{{-- <a class="cecar-member-email" href="mailto:Nestor.Bravo@cecar.edu.co">Nestor.Bravo@cecar.edu.co</a> --}}
-							<label class="demo-team-member-profession">• Tristique senectus et netus et malesuada</label>
-							<p class="demo-team-member-description">Pellentesque mi tortor, interdum sit amet odio a, consectetur maximus neque. Duis ipsum nulla, molestie eget diam ac, mattis sodales orci.</p>
-						</div>
-					</li>
-					<li>
-						<div class="text-left demo-team-member-box">
-							<img class="demo-team-member-img" src="http://static.tuproyecto.com/images/landing/demo/demo-team-profile-img.png">
-							<h5 class="demo-team-member-name landing-color-secondary">Fames Ac Turpis Egestas</h5>
-							{{-- <a class="cecar-member-email" href="mailto:Nestor.Bravo@cecar.edu.co">Nestor.Bravo@cecar.edu.co</a> --}}
-							<label class="demo-team-member-profession">• Aenean dapibus consequat</label>
-							<p class="demo-team-member-description">Justo, bibendum aliquam massa dapibus quis. Etiam sed suscipit massa.</p>
-						</div>
-					</li>
 				</ul>
 			</div>
 		</div>
