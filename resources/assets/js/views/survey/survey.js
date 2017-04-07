@@ -298,7 +298,7 @@ app || (app = {});
 			}
 
 			// call libraries and dependencies
-			if( this.surveyQuestions.fullCollection.indexOf(questionModel) >= this.surveyQuestions.fullCollection.length-1 )
+			if( this.surveyQuestions.indexOf(questionModel) >= this.surveyQuestions.length-1 )
 				this.ready();
 
 			// if( (this.surveyQuestions.indexOf(questionModel) + 1) >= this.surveyQuestions.length ) {
