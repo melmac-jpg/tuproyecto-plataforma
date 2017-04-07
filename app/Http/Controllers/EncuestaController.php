@@ -83,6 +83,7 @@ class EncuestaController extends Controller
 
 		if ($request->ajax()) {
 
+			$user = null;
 			// Decrypt src-params
 			if($request->has('codigo_usuario')) {
 				list($codigo_usuario) = TuProyecto::decryptSrcParams($request->codigo_usuario);
@@ -103,7 +104,7 @@ class EncuestaController extends Controller
 				$answers = $query->get();
 			}
 
-			return response()->json(Encuesta::buildSurvey($survey, $answers));
+			return response()->json(Encuesta::buildSurvey($survey, $user, $answers));
 		}
 
 		return view('core.survey.main');

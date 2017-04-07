@@ -48,13 +48,13 @@
 	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-project-industry') ) !!}
 		<div class="row">
 			<div class="small-12 columns input-field">
-				<select name="codigo_categoria_proyecto" required data-placeholder="Seleccione una categoria" placeholder="Seleccione una categoria">
-					<option value="" disabled selected>Seleccione una categoria</option>
+				<select name="codigo_categoria_proyecto" required data-placeholder="{{ transtp('entities.project.placeholder.industry') }}" placeholder="{{ transtp('entities.project.placeholder.industry') }}">
+					<option value="" disabled selected>{{ transtp('entities.project.placeholder.industry') }}</option>
 					@foreach( App\CategoriaProyecto::getCategoriesList() as $category)
 						<option value="{{ $category->key }}" <%- codigo_categoria_proyecto == '{{ $category->key }}' ? 'selected': ''%> >{{ $category->value }}</option>
 					@endforeach
 				</select>
-				<label>Categorias:</label>
+				<label>{{ transtp('entities.project.industry') }}:</label>
 			</div>
 		</div>
 
@@ -519,11 +519,7 @@
 {{-- Info industry project template --}}
 <script type="text/template" id="info-industry-project-tpl">
 	<div class="edit-field" data-dropdown="drop-edit-form-alt" aria-controls="drop-edit-form-alt" data-options="align:right" aria-expanded="false" data-edit-template="industry-project">
-		@if(App\RegistroSesion::getInstitution() == App\Institucion::getInstitution('terpel'))
-			<span class="project-top-info-item text-md field-text"><%- cargo_entidad %><%= (_.isUndefined(cargo_entidad) || _.isNull(cargo_entidad)) && owner ? '<span class="edit-no-result project-top-info-item text-dmd">Institución</span>' : '' %></span>
-		@else
-			<span class="project-top-info-item text-md field-text"><%- nombre_categoria_proyecto %><%= (_.isUndefined(nombre_categoria_proyecto) || _.isNull(nombre_categoria_proyecto)) && owner ? '<span class="edit-no-result project-top-info-item text-dmd">Categoria...</span>' : '' %></span>
-		@endif
+		<span class="project-top-info-item text-md field-text"><%- nombre_categoria_proyecto %><%= (_.isUndefined(nombre_categoria_proyecto) || _.isNull(nombre_categoria_proyecto)) && owner ? '<span class="edit-no-result project-top-info-item text-dmd">Categoria...</span>' : '' %></span>
 		<button class="edit-field-button vtop"><i class="mdi mdi-pencil"></i></button>
 	</div>
 </script>

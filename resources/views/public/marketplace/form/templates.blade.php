@@ -222,14 +222,6 @@
 					</div>
 				</li>
 			<% } %>
-			<% if(message_categorias_marketplace) { %>
-				<li>
-					<div data-alert class="notice-box-tp gray-dark info radius">
-						<i class="icon-alert white-text"></i>
-						<span class="white-text reset-case-text normal-text text-sm">{!! transtp('marketplace.agreement.categories') !!} </span></span>
-					</div>
-				</li>
-			<% } %>
 			<li>
 				<div class="panel-section-form gray-light-alt-bg">
 					<div class="row valign-middle">
