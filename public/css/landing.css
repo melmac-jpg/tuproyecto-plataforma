@@ -23036,10 +23036,10 @@ ul.pagination {
   /* line 974, ../../resources/assets/sass/site/_base.scss */
   .next-events-top-section table.data-info-events a {
     color: #000000; }
-    /* line 21, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+    /* line 21, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
     .next-events-top-section table.data-info-events a:focus {
       color: #555555; }
-    /* line 24, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+    /* line 24, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
     .next-events-top-section table.data-info-events a:hover {
       color: #555555; }
   /* line 978, ../../resources/assets/sass/site/_base.scss */
@@ -24279,13 +24279,13 @@ ul.pagination {
   .description-wysiwyg a {
     color: #001FF4;
     text-decoration: none; }
-    /* line 18, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+    /* line 18, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
     .description-wysiwyg a:visited {
       color: #750149; }
-    /* line 24, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+    /* line 24, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
     .description-wysiwyg a:hover {
       color: #001FF4; }
-    /* line 4, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+    /* line 4, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
     .description-wysiwyg a:hover, .description-wysiwyg a:focus {
       text-decoration: underline; }
 
@@ -24323,10 +24323,10 @@ ul.pagination {
     text-decoration: none;
     text-decoration: underline;
     cursor: auto; }
-    /* line 18, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+    /* line 18, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
     .wysiwyg-container .wysiwyg-editor a:visited {
       color: #3199D3; }
-    /* line 4, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+    /* line 4, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
     .wysiwyg-container .wysiwyg-editor a:hover, .wysiwyg-container .wysiwyg-editor a:focus {
       text-decoration: underline; }
 
@@ -24931,7 +24931,7 @@ input.wysiwyg-input {
       color: #999999 !important;
       font-weight: 200;
       text-decoration: none; }
-      /* line 4, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+      /* line 4, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
       .tp-dropdown .drop-footer a:hover, .tp-dropdown .drop-footer a:focus {
         text-decoration: underline; }
   /* line 2248, ../../resources/assets/sass/site/_base.scss */
@@ -44280,8 +44280,11 @@ ul.list-circles-entrepreneurship {
     /* line 147, ../../resources/assets/sass/material/module/_slicks.scss */
     .slick-gallery .slick-next:before {
       content: "\F142"; }
+  /* line 152, ../../resources/assets/sass/material/module/_slicks.scss */
+  .slick-gallery .item-gallery-image {
+    padding: 0 0.3125rem; }
 
-/* line 155, ../../resources/assets/sass/material/module/_slicks.scss */
+/* line 159, ../../resources/assets/sass/material/module/_slicks.scss */
 .slick-survey .slick-prev, .slick-survey .slick-next {
   top: 100%;
   width: auto;
@@ -44290,23 +44293,23 @@ ul.list-circles-entrepreneurship {
   overflow: hidden;
   margin: 1.5625rem 0 0.3125rem;
   line-height: 1.5; }
-  /* line 165, ../../resources/assets/sass/material/module/_slicks.scss */
+  /* line 169, ../../resources/assets/sass/material/module/_slicks.scss */
   .slick-survey .slick-prev:before, .slick-survey .slick-next:before {
     content: ''; }
-  /* line 169, ../../resources/assets/sass/material/module/_slicks.scss */
+  /* line 173, ../../resources/assets/sass/material/module/_slicks.scss */
   .slick-survey .slick-prev:disabled, .slick-survey .slick-prev.disabled, .slick-survey .slick-next:disabled, .slick-survey .slick-next.disabled {
     background: transparent;
     color: transparent; }
-/* line 174, ../../resources/assets/sass/material/module/_slicks.scss */
+/* line 178, ../../resources/assets/sass/material/module/_slicks.scss */
 .slick-survey .slick-prev {
   left: auto;
   right: 12%; }
-/* line 179, ../../resources/assets/sass/material/module/_slicks.scss */
+/* line 183, ../../resources/assets/sass/material/module/_slicks.scss */
 .slick-survey .slick-next {
   left: auto;
   right: 0; }
 
-/* line 188, ../../resources/assets/sass/material/module/_slicks.scss */
+/* line 192, ../../resources/assets/sass/material/module/_slicks.scss */
 .slick-tabs .slick-prev, .slick-tabs .slick-next {
   top: 50%;
   margin-top: -.5em;
@@ -44314,22 +44317,22 @@ ul.list-circles-entrepreneurship {
   font-size: 1.875rem;
   width: 1em;
   height: 1em; }
-  /* line 196, ../../resources/assets/sass/material/module/_slicks.scss */
+  /* line 200, ../../resources/assets/sass/material/module/_slicks.scss */
   .slick-tabs .slick-prev:before, .slick-tabs .slick-next:before {
     color: #555555; }
-/* line 202, ../../resources/assets/sass/material/module/_slicks.scss */
+/* line 206, ../../resources/assets/sass/material/module/_slicks.scss */
 .slick-tabs .slick-prev {
   left: -35px; }
-  /* line 205, ../../resources/assets/sass/material/module/_slicks.scss */
+  /* line 209, ../../resources/assets/sass/material/module/_slicks.scss */
   .slick-tabs .slick-prev:before {
     content: "\F141"; }
-/* line 210, ../../resources/assets/sass/material/module/_slicks.scss */
+/* line 214, ../../resources/assets/sass/material/module/_slicks.scss */
 .slick-tabs .slick-next {
   right: -35px; }
-  /* line 213, ../../resources/assets/sass/material/module/_slicks.scss */
+  /* line 217, ../../resources/assets/sass/material/module/_slicks.scss */
   .slick-tabs .slick-next:before {
     content: "\F142"; }
-/* line 218, ../../resources/assets/sass/material/module/_slicks.scss */
+/* line 222, ../../resources/assets/sass/material/module/_slicks.scss */
 .slick-tabs .slick-list {
   padding-bottom: 6.25rem !important;
   margin-bottom: -6.25rem; }
@@ -44437,25 +44440,25 @@ form input, form textarea, form select {
   /* line 456, ../../resources/assets/sass/material/module/_forms.scss */
   form input:focus, form textarea:focus, form select:focus {
     outline: none; }
-  /* line 61, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 61, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:-moz-placeholder, form textarea:-moz-placeholder, form select:-moz-placeholder {
     font-size: 0.875rem;
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 64, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 64, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input::-moz-placeholder, form textarea::-moz-placeholder, form select::-moz-placeholder {
     font-size: 0.875rem;
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 67, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 67, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:-ms-input-placeholder, form textarea:-ms-input-placeholder, form select:-ms-input-placeholder {
     font-size: 0.875rem;
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 56, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 56, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input::-webkit-input-placeholder, form textarea::-webkit-input-placeholder, form select::-webkit-input-placeholder {
     font-size: 0.875rem;
     font-weight: 200;
@@ -49042,7 +49045,7 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
   /* line 51, ../../resources/assets/sass/landing/module/_modals.scss */
   #modal-login-email ul.links-recoverpass > li a {
     text-decoration: none; }
-    /* line 4, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+    /* line 4, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
     #modal-login-email ul.links-recoverpass > li a:hover, #modal-login-email ul.links-recoverpass > li a:focus {
       text-decoration: underline; }
 
@@ -65705,8 +65708,8 @@ ul.drop-opt-create, ul.drop-opt-md {
   * =========================
   */ }
   /* line 9, ../../resources/assets/sass/landing/themes/terpel/_terpel-main.scss */
-  #wrapper-land.wrapper-fundacionterpel #news-land h2#title-section {
-    text-align: center !important; }
+  #wrapper-land.wrapper-fundacionterpel #news-land #title-section {
+    text-align: center; }
 
 /* line 1, ../../resources/assets/sass/landing/themes/reb/_reb-main.scss */
 #wrapper-land.wrapper-redemprendedoresbavaria {
@@ -65967,5 +65970,8 @@ ul.drop-opt-create, ul.drop-opt-md {
   * Sections styles
   * =========================
   */ }
+  /* line 9, ../../resources/assets/sass/landing/themes/demo/_demo-main.scss */
+  #wrapper-land.wrapper-demo #news-land #title-section, #wrapper-land.wrapper-demo #events-land #title-section {
+    text-align: center; }
 
 /*# sourceMappingURL=landing.css.map */

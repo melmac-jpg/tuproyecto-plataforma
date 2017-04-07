@@ -31,7 +31,7 @@
 			<div class="small-12 columns">
 
 				<div class="strip-title-white">
-					<h2 class="text-left title-section-land">Convocatorias</h2>
+					<h2 class="title-section-land">Convocatorias</h2>
 				</div>
 
 			</div>
