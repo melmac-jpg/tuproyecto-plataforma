@@ -162,6 +162,14 @@ class Encuesta extends Model {
 				$query->leftJoin('core.subpregunta_encuesta as pregunta', 'pregunta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta.codigo_pregunta_encuesta');
 				$query->leftJoin('core.moneda', 'pregunta_encuesta.codigo_moneda', '=', 'moneda.codigo_moneda');
 				$query->where('pregunta_encuesta.codigo_estado', Estado::getState('active'))->orderBy('pregunta_encuesta.numero_pregunta_encuesta', 'asc')->orderBy('pregunta_encuesta.codigo_pregunta_encuesta', 'asc');
+				// $query->where(function ($query)
+				// {
+    //             	$query->orWhere(function ($query) {
+    //                     $query->whereNull("fecha_visibilidad_pregunta");
+    //                     $query->orWhereRaw("fecha_visibilidad_pregunta >= now()");
+    //                 });
+    //             });
+
 				$arQuestions = $query->get();
 
 				if($arQuestions->count() > 0) {
