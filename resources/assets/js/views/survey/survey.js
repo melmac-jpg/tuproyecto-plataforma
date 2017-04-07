@@ -240,6 +240,7 @@ app || (app = {});
 			if( _.isNumber(opts.at) && (this.surveyQuestions.at(opts.at - 1) instanceof Backbone.Model) ) {
 
 				this.surveyQuestions.at(opts.at - 1).trigger('addAfter', view.render().el);
+				this.ready();
 			}else {
 
 				wrapperQuestion = _.findWhere( this.model.get('agrupaciones'), {codigo_grupo_pregunta_encuesta: questionModel.get('codigo_grupo_pregunta_encuesta')} );

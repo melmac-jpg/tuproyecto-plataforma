@@ -373,7 +373,7 @@
 			        <a type="button" role="button" class="qq-download-button action-hover-circle qq-hide" title="Descargar adjunto" target="_blank">
 			        	<i class="mdi mdi-download"></i>
 			        </a>
-			        <span class="message-no-attachment text-md gray-dark-text qq-hide">!No hay adjunto!</span>
+			        <span class="message-no-attachment text-md gray-dark-text qq-hide">¡No hay adjunto!</span>
 	            </li>
         	</ul>
         	<input type="hidden" class="qq-attachment-required" name="qq-attachment-required[]" value="" required>

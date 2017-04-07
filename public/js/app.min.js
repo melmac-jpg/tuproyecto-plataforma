@@ -45545,6 +45545,7 @@ app || (app = {});
 				}else if( _this.parameters.tab == 'compras' ) {
 					$element.find('.qq-upload-button-selector').addClass('qq-hide');
 					$element.find('.message-no-attachment').removeClass('qq-hide');
+					$element.find('.qq-attachment-required').removeAttr('required');
 				}
             });
         },
@@ -52841,6 +52842,7 @@ app || (app = {});
 			if( _.isNumber(opts.at) && (this.surveyQuestions.at(opts.at - 1) instanceof Backbone.Model) ) {
 
 				this.surveyQuestions.at(opts.at - 1).trigger('addAfter', view.render().el);
+				this.ready();
 			}else {
 
 				wrapperQuestion = _.findWhere( this.model.get('agrupaciones'), {codigo_grupo_pregunta_encuesta: questionModel.get('codigo_grupo_pregunta_encuesta')} );

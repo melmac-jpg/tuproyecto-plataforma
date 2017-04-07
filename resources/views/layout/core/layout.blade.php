@@ -97,7 +97,6 @@
 
 		</div>
 
-		</div>
 		@if (Auth::check())
 			{{-- Modal create project --}}
 			{{-- Templates Js --}}
@@ -107,8 +106,8 @@
 	</div>
 
 	{{-- js libraries --}}
-    <script>window.document.url = "{{ URL::to('/') }}";</script>
-    {{-- Libraries so: jQuery, foundation, underscore, backbone --}}
+	<script>window.document.url = "{{ URL::to('/') }}";</script>
+	{{-- Libraries so: jQuery, foundation, underscore, backbone --}}
 
 	<script src="{{ elixir('js/vendor/vendor.min.js') }}"></script>
 	<script src="{{ elixir('js/app.min.js') }}"></script>
