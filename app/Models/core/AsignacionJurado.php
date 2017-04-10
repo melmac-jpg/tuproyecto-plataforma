@@ -390,8 +390,7 @@ class AsignacionJurado extends Model
 								$campos_opciones = [];
 								if(in_array($q->tipo_pregunta_encuesta, [PreguntaEncuesta::getType('matriz')])) {
 									// Choices closed questions
-									$arChoicesx = OpcionPreguntaEncuesta::where('codigo_estado', Estado::getState('active'))
-									->where('eje_opcion', OpcionPreguntaEncuesta::getAxis('x'))
+									$arChoicesx = OpcionPreguntaEncuesta::where('eje_opcion', OpcionPreguntaEncuesta::getAxis('x'))
 									->where('codigo_pregunta_encuesta', $q->codigo_pregunta_encuesta)
 									->orderBy('orden_opcion_encuesta', 'asc')->orderBy('codigo_opcion_encuesta', 'asc')
 									->get();
