@@ -3,6 +3,10 @@
 		background-color: $white-smoke;
 		@extend %top-line-transition !optional;
 
+		.title-section {
+			text-align: center;
+		}
+
 		ul.list-news-land {
 			overflow: hidden;
 			background-color: transparent;

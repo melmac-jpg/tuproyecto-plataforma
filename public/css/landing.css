@@ -51231,16 +51231,19 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
 #main-land #news-land {
   background-color: #F5F5F5; }
   /* line 6, ../../resources/assets/sass/landing/layout/sections/_news-land.scss */
+  #main-land #news-land .title-section {
+    text-align: center; }
+  /* line 10, ../../resources/assets/sass/landing/layout/sections/_news-land.scss */
   #main-land #news-land ul.list-news-land {
     overflow: hidden;
     background-color: transparent; }
-    /* line 12, ../../resources/assets/sass/landing/layout/sections/_news-land.scss */
+    /* line 16, ../../resources/assets/sass/landing/layout/sections/_news-land.scss */
     #main-land #news-land ul.list-news-land li.item-news .news-item-land {
       background-color: #FBFBFB; }
-      /* line 14, ../../resources/assets/sass/landing/layout/sections/_news-land.scss */
+      /* line 18, ../../resources/assets/sass/landing/layout/sections/_news-land.scss */
       #main-land #news-land ul.list-news-land li.item-news .news-item-land:hover {
         background-color: #FFFFFF; }
-      /* line 18, ../../resources/assets/sass/landing/layout/sections/_news-land.scss */
+      /* line 22, ../../resources/assets/sass/landing/layout/sections/_news-land.scss */
       #main-land #news-land ul.list-news-land li.item-news .news-item-land .news-item-title {
         background-color: transparent;
         overflow: hidden;
@@ -51248,26 +51251,26 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
         height: 4.6875rem;
         padding: 0.375rem 0.5rem 0;
         margin: 0; }
-      /* line 26, ../../resources/assets/sass/landing/layout/sections/_news-land.scss */
+      /* line 30, ../../resources/assets/sass/landing/layout/sections/_news-land.scss */
       #main-land #news-land ul.list-news-land li.item-news .news-item-land .news-image-land {
         background-color: transparent; }
-        /* line 29, ../../resources/assets/sass/landing/layout/sections/_news-land.scss */
+        /* line 33, ../../resources/assets/sass/landing/layout/sections/_news-land.scss */
         #main-land #news-land ul.list-news-land li.item-news .news-item-land .news-image-land img {
           border-radius: 3px 3px 0 0;
           width: 100%;
           height: auto; }
-      /* line 35, ../../resources/assets/sass/landing/layout/sections/_news-land.scss */
+      /* line 39, ../../resources/assets/sass/landing/layout/sections/_news-land.scss */
       #main-land #news-land ul.list-news-land li.item-news .news-item-land .news-description-land {
         background-color: transparent;
         margin: 0;
         padding-bottom: 0; }
-      /* line 46, ../../resources/assets/sass/landing/layout/sections/_news-land.scss */
+      /* line 50, ../../resources/assets/sass/landing/layout/sections/_news-land.scss */
       #main-land #news-land ul.list-news-land li.item-news .news-item-land .bottom-item-list {
         border: none;
         background-color: transparent;
         margin: 0 0 0.625rem 0;
         padding-top: 0.25rem; }
-        /* line 51, ../../resources/assets/sass/landing/layout/sections/_news-land.scss */
+        /* line 55, ../../resources/assets/sass/landing/layout/sections/_news-land.scss */
         #main-land #news-land ul.list-news-land li.item-news .news-item-land .bottom-item-list .news-bottom-land {
           border: 0;
           padding: 0 0.5rem;
@@ -51277,44 +51280,47 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
 #main-land #events-land {
   background-color: #FBFBFB; }
   /* line 7, ../../resources/assets/sass/landing/layout/sections/_events-land.scss */
+  #main-land #events-land .title-section {
+    text-align: center; }
+  /* line 11, ../../resources/assets/sass/landing/layout/sections/_events-land.scss */
   #main-land #events-land ul.list-events-land {
     overflow: hidden;
     background-color: transparent; }
-    /* line 13, ../../resources/assets/sass/landing/layout/sections/_events-land.scss */
+    /* line 17, ../../resources/assets/sass/landing/layout/sections/_events-land.scss */
     #main-land #events-land ul.list-events-land li.item-events .events-item-land {
       background-color: #FFFFFF; }
-      /* line 16, ../../resources/assets/sass/landing/layout/sections/_events-land.scss */
+      /* line 20, ../../resources/assets/sass/landing/layout/sections/_events-land.scss */
       #main-land #events-land ul.list-events-land li.item-events .events-item-land:hover {
         background-color: #FFFFFF; }
-      /* line 20, ../../resources/assets/sass/landing/layout/sections/_events-land.scss */
+      /* line 24, ../../resources/assets/sass/landing/layout/sections/_events-land.scss */
       #main-land #events-land ul.list-events-land li.item-events .events-item-land .events-title-land {
         background-color: transparent;
         overflow: hidden;
         height: 4.6875rem;
         padding: 1.25rem 1.25rem 0;
         margin: 0; }
-        /* line 27, ../../resources/assets/sass/landing/layout/sections/_events-land.scss */
+        /* line 31, ../../resources/assets/sass/landing/layout/sections/_events-land.scss */
         #main-land #events-land ul.list-events-land li.item-events .events-item-land .events-title-land .events-title-anchor-land {
           font-size: 1.3125rem;
           font-weight: 100; }
-      /* line 35, ../../resources/assets/sass/landing/layout/sections/_events-land.scss */
+      /* line 39, ../../resources/assets/sass/landing/layout/sections/_events-land.scss */
       #main-land #events-land ul.list-events-land li.item-events .events-item-land .event-date {
         font-size: 2rem;
         font-weight: 300;
         padding: 1.25rem 1.25rem 0; }
-        /* line 42, ../../resources/assets/sass/landing/layout/sections/_events-land.scss */
+        /* line 46, ../../resources/assets/sass/landing/layout/sections/_events-land.scss */
         #main-land #events-land ul.list-events-land li.item-events .events-item-land .event-date .event-date-month-year {
           padding-bottom: 1.25rem;
           position: relative;
           line-height: 1; }
-          /* line 47, ../../resources/assets/sass/landing/layout/sections/_events-land.scss */
+          /* line 51, ../../resources/assets/sass/landing/layout/sections/_events-land.scss */
           #main-land #events-land ul.list-events-land li.item-events .events-item-land .event-date .event-date-month-year .event-date-month,
           #main-land #events-land ul.list-events-land li.item-events .events-item-land .event-date .event-date-month-year .event-date-year {
             display: inline-block;
             font-size: 1rem;
             font-weight: 200;
             color: #AAAAAA; }
-          /* line 57, ../../resources/assets/sass/landing/layout/sections/_events-land.scss */
+          /* line 61, ../../resources/assets/sass/landing/layout/sections/_events-land.scss */
           #main-land #events-land ul.list-events-land li.item-events .events-item-land .event-date .event-date-month-year:after {
             content: "";
             display: inline-block;
@@ -51323,20 +51329,20 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
             position: absolute;
             left: 0;
             bottom: 0; }
-        /* line 68, ../../resources/assets/sass/landing/layout/sections/_events-land.scss */
+        /* line 72, ../../resources/assets/sass/landing/layout/sections/_events-land.scss */
         #main-land #events-land ul.list-events-land li.item-events .events-item-land .event-date .event-date-day {
           font-size: 2rem;
           font-weight: 200;
           color: #AAAAAA; }
-          /* line 75, ../../resources/assets/sass/landing/layout/sections/_events-land.scss */
+          /* line 79, ../../resources/assets/sass/landing/layout/sections/_events-land.scss */
           #main-land #events-land ul.list-events-land li.item-events .events-item-land .event-date .event-date-day b {
             color: #555555; }
-      /* line 82, ../../resources/assets/sass/landing/layout/sections/_events-land.scss */
+      /* line 86, ../../resources/assets/sass/landing/layout/sections/_events-land.scss */
       #main-land #events-land ul.list-events-land li.item-events .events-item-land .event-place {
         height: 6.4375rem;
         overflow: hidden;
         padding: 1.25rem 1.25rem 1.25rem; }
-        /* line 87, ../../resources/assets/sass/landing/layout/sections/_events-land.scss */
+        /* line 91, ../../resources/assets/sass/landing/layout/sections/_events-land.scss */
         #main-land #events-land ul.list-events-land li.item-events .events-item-land .event-place .place {
           color: #777777;
           font-size: 0.875rem;
@@ -51348,17 +51354,20 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
 #main-land #programs-land {
   background-color: #F2F2F2; }
   /* line 7, ../../resources/assets/sass/landing/layout/sections/_programs-land.scss */
+  #main-land #programs-land .title-section {
+    text-align: center; }
+  /* line 11, ../../resources/assets/sass/landing/layout/sections/_programs-land.scss */
   #main-land #programs-land ul.list-programs-land {
     overflow: hidden;
     background-color: transparent; }
-    /* line 11, ../../resources/assets/sass/landing/layout/sections/_programs-land.scss */
+    /* line 15, ../../resources/assets/sass/landing/layout/sections/_programs-land.scss */
     #main-land #programs-land ul.list-programs-land li.item-programs {
       padding: 0 0.8125rem; }
-      /* line 14, ../../resources/assets/sass/landing/layout/sections/_programs-land.scss */
+      /* line 18, ../../resources/assets/sass/landing/layout/sections/_programs-land.scss */
       #main-land #programs-land ul.list-programs-land li.item-programs .programs-item-land {
         background-color: #FBFBFB;
         padding: 1.875rem; }
-        /* line 18, ../../resources/assets/sass/landing/layout/sections/_programs-land.scss */
+        /* line 22, ../../resources/assets/sass/landing/layout/sections/_programs-land.scss */
         #main-land #programs-land ul.list-programs-land li.item-programs .programs-item-land:hover {
           background-color: #FFFFFF;
           box-shadow: 4px 4px 8px #CCCCCC;
@@ -51366,7 +51375,7 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
           -o-transition: all 300ms ease-out;
           -webkit-transition: all 300ms ease-out;
           transition: all 300ms ease-out; }
-        /* line 28, ../../resources/assets/sass/landing/layout/sections/_programs-land.scss */
+        /* line 32, ../../resources/assets/sass/landing/layout/sections/_programs-land.scss */
         #main-land #programs-land ul.list-programs-land li.item-programs .programs-item-land .programs-call-category-title {
           color: #555555;
           font-weight: 700;
@@ -51374,7 +51383,7 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
           padding-bottom: 1.6875rem;
           position: relative;
           margin-bottom: 0; }
-          /* line 36, ../../resources/assets/sass/landing/layout/sections/_programs-land.scss */
+          /* line 40, ../../resources/assets/sass/landing/layout/sections/_programs-land.scss */
           #main-land #programs-land ul.list-programs-land li.item-programs .programs-item-land .programs-call-category-title:after {
             content: "";
             display: inline-block;
@@ -51383,30 +51392,33 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
             position: absolute;
             left: 0;
             bottom: 0; }
-        /* line 47, ../../resources/assets/sass/landing/layout/sections/_programs-land.scss */
+        /* line 51, ../../resources/assets/sass/landing/layout/sections/_programs-land.scss */
         #main-land #programs-land ul.list-programs-land li.item-programs .programs-item-land .programs-title {
           height: 7.1875rem;
           overflow: hidden;
           padding-top: 1.125rem;
           margin-bottom: 1.25rem; }
-          /* line 53, ../../resources/assets/sass/landing/layout/sections/_programs-land.scss */
+          /* line 57, ../../resources/assets/sass/landing/layout/sections/_programs-land.scss */
           #main-land #programs-land ul.list-programs-land li.item-programs .programs-item-land .programs-title .programs-title-anchor-land {
             font-size: 1.5rem;
             font-weight: 100;
             line-height: 1.4; }
-        /* line 62, ../../resources/assets/sass/landing/layout/sections/_programs-land.scss */
+        /* line 66, ../../resources/assets/sass/landing/layout/sections/_programs-land.scss */
         #main-land #programs-land ul.list-programs-land li.item-programs .programs-item-land .programs-call-date {
           color: #888888;
           font-size: 0.875rem; }
-          /* line 65, ../../resources/assets/sass/landing/layout/sections/_programs-land.scss */
+          /* line 69, ../../resources/assets/sass/landing/layout/sections/_programs-land.scss */
           #main-land #programs-land ul.list-programs-land li.item-programs .programs-item-land .programs-call-date b {
             color: #444444; }
-        /* line 70, ../../resources/assets/sass/landing/layout/sections/_programs-land.scss */
+        /* line 74, ../../resources/assets/sass/landing/layout/sections/_programs-land.scss */
         #main-land #programs-land ul.list-programs-land li.item-programs .programs-item-land .view-programs-cta {
           display: inline-block;
           margin-top: 1.25rem; }
 
-/* line 4, ../../resources/assets/sass/landing/layout/sections/_partners-land.scss */
+/* line 5, ../../resources/assets/sass/landing/layout/sections/_partners-land.scss */
+#main-land #partners-land .title-section {
+  text-align: center; }
+/* line 9, ../../resources/assets/sass/landing/layout/sections/_partners-land.scss */
 #main-land #partners-land .partners-section-title {
   font-weight: 100;
   font-size: 2.125rem; }
@@ -51415,28 +51427,31 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
 #main-land #projects-land {
   background-color: #F5F5F5; }
   /* line 6, ../../resources/assets/sass/landing/layout/sections/_projects-land.scss */
+  #main-land #projects-land .title-section {
+    text-align: center; }
+  /* line 10, ../../resources/assets/sass/landing/layout/sections/_projects-land.scss */
   #main-land #projects-land .feature-project-boxes {
     background-color: #FBFBFB;
     position: relative; }
-    /* line 9, ../../resources/assets/sass/landing/layout/sections/_projects-land.scss */
+    /* line 13, ../../resources/assets/sass/landing/layout/sections/_projects-land.scss */
     #main-land #projects-land .feature-project-boxes:hover {
       background-color: #FFFFFF; }
-    /* line 14, ../../resources/assets/sass/landing/layout/sections/_projects-land.scss */
+    /* line 18, ../../resources/assets/sass/landing/layout/sections/_projects-land.scss */
     #main-land #projects-land .feature-project-boxes .flex-video iframe {
       border-radius: 3px 3px 0 0; }
-    /* line 19, ../../resources/assets/sass/landing/layout/sections/_projects-land.scss */
+    /* line 23, ../../resources/assets/sass/landing/layout/sections/_projects-land.scss */
     #main-land #projects-land .feature-project-boxes .feature-project-title-box {
       margin-bottom: 1.5625rem;
       padding: 0 1.25rem;
       text-overflow: ellipsis;
       overflow: hidden;
       height: 60px; }
-      /* line 26, ../../resources/assets/sass/landing/layout/sections/_projects-land.scss */
+      /* line 30, ../../resources/assets/sass/landing/layout/sections/_projects-land.scss */
       #main-land #projects-land .feature-project-boxes .feature-project-title-box .feature-project-title {
         color: #666666;
         font-weight: 200;
         font-size: 1.125rem; }
-        /* line 31, ../../resources/assets/sass/landing/layout/sections/_projects-land.scss */
+        /* line 35, ../../resources/assets/sass/landing/layout/sections/_projects-land.scss */
         #main-land #projects-land .feature-project-boxes .feature-project-title-box .feature-project-title:hover {
           color: #56D1E6; }
 
@@ -51444,6 +51459,9 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
 #main-land #team-land {
   background-color: #F7F7F7; }
   /* line 7, ../../resources/assets/sass/landing/layout/sections/_team-land.scss */
+  #main-land #team-land .title-section {
+    text-align: center; }
+  /* line 11, ../../resources/assets/sass/landing/layout/sections/_team-land.scss */
   #main-land #team-land .team-member-box {
     padding: 1.25rem;
     -moz-box-shadow: none;
@@ -51452,7 +51470,7 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
     -moz-border-radius: 4px;
     -webkit-border-radius: 4px;
     border-radius: 4px; }
-    /* line 12, ../../resources/assets/sass/landing/layout/sections/_team-land.scss */
+    /* line 16, ../../resources/assets/sass/landing/layout/sections/_team-land.scss */
     #main-land #team-land .team-member-box:hover {
       background-color: #FFFFFF;
       -moz-box-shadow: 4px 4px 8px #CCCCCC;
@@ -51462,16 +51480,16 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
       -o-transition: all 300ms ease-out;
       -webkit-transition: all 300ms ease-out;
       transition: all 300ms ease-out; }
-    /* line 18, ../../resources/assets/sass/landing/layout/sections/_team-land.scss */
+    /* line 22, ../../resources/assets/sass/landing/layout/sections/_team-land.scss */
     #main-land #team-land .team-member-box .team-member-img {
       margin-bottom: 1.25rem; }
-    /* line 22, ../../resources/assets/sass/landing/layout/sections/_team-land.scss */
+    /* line 26, ../../resources/assets/sass/landing/layout/sections/_team-land.scss */
     #main-land #team-land .team-member-box .team-member-name {
       color: #AAAAAA;
       font-size: 1.125rem;
       font-weight: 200;
       margin-bottom: 1.25rem; }
-    /* line 29, ../../resources/assets/sass/landing/layout/sections/_team-land.scss */
+    /* line 33, ../../resources/assets/sass/landing/layout/sections/_team-land.scss */
     #main-land #team-land .team-member-box .team-member-profession {
       color: #888888;
       font-size: 0.875rem;
@@ -51479,7 +51497,7 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
       font-style: italic;
       height: 38px;
       margin-bottom: 1.25rem; }
-    /* line 38, ../../resources/assets/sass/landing/layout/sections/_team-land.scss */
+    /* line 42, ../../resources/assets/sass/landing/layout/sections/_team-land.scss */
     #main-land #team-land .team-member-box .team-member-description {
       color: #555555;
       font-size: 0.875rem;
@@ -53935,14 +53953,6 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
   * Banner landing
   * ---------------
   */ }
-  @media only screen and (min-width: 0) {
-    /* line 9, ../../resources/assets/sass/landing/layout/sections/destapafuturo/_destapafuturo-banner.scss */
-    #wrapper-land.wrapper-redemprendedoresbavaria #banner-land-top .content-image-banner, #wrapper-land.wrapper-destapafuturo #banner-land-top .content-image-banner {
-      background-image: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/redbavaria/reb-df-header-480x500.jpg"); } }
-  @media only screen and (min-width: 40.063em) {
-    /* line 9, ../../resources/assets/sass/landing/layout/sections/destapafuturo/_destapafuturo-banner.scss */
-    #wrapper-land.wrapper-redemprendedoresbavaria #banner-land-top .content-image-banner, #wrapper-land.wrapper-destapafuturo #banner-land-top .content-image-banner {
-      background-image: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/redbavaria/reb-df-header-980x500.jpg"); } }
   @media only screen and (min-width: 61.3125em) {
     /* line 9, ../../resources/assets/sass/landing/layout/sections/destapafuturo/_destapafuturo-banner.scss */
     #wrapper-land.wrapper-redemprendedoresbavaria #banner-land-top .content-image-banner, #wrapper-land.wrapper-destapafuturo #banner-land-top .content-image-banner {
@@ -65970,8 +65980,5 @@ ul.drop-opt-create, ul.drop-opt-md {
   * Sections styles
   * =========================
   */ }
-  /* line 9, ../../resources/assets/sass/landing/themes/demo/_demo-main.scss */
-  #wrapper-land.wrapper-demo #news-land #title-section, #wrapper-land.wrapper-demo #events-land #title-section {
-    text-align: center; }
 
 /*# sourceMappingURL=landing.css.map */
