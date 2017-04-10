@@ -27,7 +27,6 @@ return [
 		'agreement' => [
 			'create' => 'El acuerdo de compra de servicio se ha registrado, ahora debes esperar a que el empresario realice algún comentario (si lo tiene) o acepte el acuerdo para comenzar a trabajar en tu servicio. Recibirás una notificación en tu correo cuando esto ocurra.',
 			'confirmed' => 'Has aceptado el acuerdo de negociación enviado por el asesor, ahora debes esperar a que iNNpulsa Colombia revise y apruebe el acuerdo. Recibirás una notificación a tu correo electrónico cuando esto ocurra',
-			'categories' => 'Este servicio no está cubierto por las llaves de acceso que tienes asignadas <span class="gray-base-text text-sm">(puedes continuar con el proceso de compra y efectuar otra forma de pago)',
 			'confirm' => 'Esperando aprobación de iNNpulsa Colombia.'
 		],
 

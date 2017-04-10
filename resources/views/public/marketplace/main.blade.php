@@ -99,17 +99,6 @@
 								</div>
 							</div>
 						</li>
-						<li><span class="title-side-nav text-sm">Filtrar por tipo de producto</span></li>
-						<li>
-							<input type="radio" name="class_product" id="class_product_all" value="" class="check-filter with-gap" <%- category == '' ? 'checked' : '' %> >
-							<label for="class_product_all" class="gray-base-text">Todos</label>
-						</li>
-						@foreach( App\ClaseProducto::getClassProductList() as $key => $value)
-							<li>
-								<input type="radio" name="class_product" id="class_product_{{ $key }}" value="{{ $key }}" class="check-filter with-gap" <%- class_product == '{{ $key }}' ? 'checked' : '' %>>
-								<label for="class_product_{{ $key }}" class="gray-base-text">{{ $value }}</label>
-							</li>
-						@endforeach
 						<li class="divider"></li>
 						<li>
 							<div class="row">

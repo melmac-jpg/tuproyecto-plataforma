@@ -43,20 +43,30 @@ class TipoPago extends Model
 
 	public static function getCategoriasMarketplace()
 	{
-		$query = TipoPagoInstitucion::query();
-		$query->select('codigo_categoria_producto');
-		$query->join('core.fase', 'fase.codigo_fase', '=', 'tipo_pago_institucion.fase_asignacion_tipo_pago');
-		$query->join('core.entidad', function($join) {
-			$join->where('entidad.seg_codigo_usuario', '=', Auth::user()->codigo_usuario);
-		});
-		$query->join('core.registro_fase_usuario', function($join) {
-			$join->on('registro_fase_usuario.codigo_fase', '=', 'fase.codigo_fase');
-			$join->on('registro_fase_usuario.codigo_usuario', '=', 'entidad.codigo_usuario');
-		});
-		$query->join('core.recom_producto_eval', 'recom_producto_eval.codigo_registro_fase_usuario', '=', 'registro_fase_usuario.codigo_registro_fase_usuario');
+		$types = [];
+		if(Auth::check())
+		{
+			$query = TipoPagoInstitucion::query();
+			$query->join('core.fase', 'fase.codigo_fase', '=', 'tipo_pago_institucion.fase_asignacion_tipo_pago');
+			$query->join('core.entidad', function($join) {
+				$join->where('entidad.seg_codigo_usuario', '=', Auth::user()->codigo_usuario);
+			});
+			$query->join('core.registro_fase_usuario', function($join) {
+				$join->on('registro_fase_usuario.codigo_fase', '=', 'fase.codigo_fase');
+				$join->on('registro_fase_usuario.codigo_usuario', '=', 'entidad.codigo_usuario');
+			});
+			$query->join('core.recom_producto_eval', 'recom_producto_eval.codigo_registro_fase_usuario', '=', 'registro_fase_usuario.codigo_registro_fase_usuario');
 
-		$query->where('tipo_pago_institucion.codigo_institucion', RegistroSesion::getInstitution());
-		$query->where('tipo_pago_institucion.moneda_virtual', true);
-		return $query->lists('codigo_categoria_producto')->toArray();
+		    $query->join('core.categoria_producto_insti', function($join) {
+		        $join->on('categoria_producto_insti.codigo_categoria_producto', '=', 'recom_producto_eval.codigo_categoria_producto')
+		            ->where('categoria_producto_insti.codigo_institucion', '=', RegistroSesion::getInstitution())
+		            ->where('categoria_producto_insti.codigo_estado', '=', Estado::getState('active'));
+		    });
+
+			$query->where('tipo_pago_institucion.codigo_institucion', RegistroSesion::getInstitution());
+			$query->where('tipo_pago_institucion.moneda_virtual', true);
+			$types = $query->lists('codigo_categoria_prod_insti')->toArray();
+		}
+		return $types;
 	}
 }

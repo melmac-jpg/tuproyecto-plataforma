@@ -135,7 +135,7 @@ class Encuesta extends Model {
 			->first();
    	}
 
-   	public static function buildSurvey(Encuesta $survey, $arAnswers = null)
+   	public static function buildSurvey(Encuesta $survey, $user = null, $arAnswers = null)
    	{
    		$object = new \stdClass();
 		$object->codigo_encuesta = TuProyecto::encryptSrcParams([$survey->codigo_encuesta]);
@@ -162,13 +162,30 @@ class Encuesta extends Model {
 				$query->leftJoin('core.subpregunta_encuesta as pregunta', 'pregunta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta.codigo_pregunta_encuesta');
 				$query->leftJoin('core.moneda', 'pregunta_encuesta.codigo_moneda', '=', 'moneda.codigo_moneda');
 				$query->where('pregunta_encuesta.codigo_estado', Estado::getState('active'))->orderBy('pregunta_encuesta.numero_pregunta_encuesta', 'asc')->orderBy('pregunta_encuesta.codigo_pregunta_encuesta', 'asc');
-				// $query->where(function ($query)
-				// {
-    //             	$query->orWhere(function ($query) {
-    //                     $query->whereNull("fecha_visibilidad_pregunta");
-    //                     $query->orWhereRaw("fecha_visibilidad_pregunta >= now()");
-    //                 });
-    //             });
+
+				if( $user instanceof Usuario )
+				{
+					$query->leftJoin('core.usuario_encuesta', function($join) use($user) {
+			       		$join->on('usuario_encuesta.codigo_encuesta', '=', 'pregunta_encuesta.codigo_encuesta')
+							->where('usuario_encuesta.codigo_usuario', '=', $user->codigo_usuario);
+			      	});
+
+					$query->where(function ($query)
+					{
+	                    $query->whereNull("fecha_visibilidad_pregunta");
+
+	                    $query->orWhere(function ($query) {
+	                        $query->whereNotNull("fecha_visibilidad_pregunta");
+	                        $query->whereNull("fecha_usuario_encuesta");
+	                    });
+
+	                    $query->orWhere(function ($query) {
+	                        $query->whereNotNull("fecha_visibilidad_pregunta");
+	                        $query->whereNotNull("fecha_usuario_encuesta");
+	                        $query->whereRaw("fecha_usuario_encuesta >= fecha_visibilidad_pregunta");
+	                    });
+	                });
+           		}
 
 				$arQuestions = $query->get();
 
