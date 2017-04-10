@@ -217,8 +217,11 @@ class EncuestaController extends Controller
 										$answer->codigo_pregunta_encuesta = $question->codigo_pregunta_encuesta;
 										$answer->codigo_usuario = $user->codigo_usuario;
 									}
+
+
 									$answer->codigo_estado = Estado::getState('active');
 									$answer->texto_respuesta_encuesta = trim($request->input("pregunta_$question->codigo_pregunta_encuesta"));
+									$answer->periodo_respuesta_encuesta = $question->periodo_pregunta_encuesta;
 									$answer->fecha_respuesta_encuesta = date('Y-m-d');
 									$answer->hora_respuesta_encuesta = date('H:i:s');
 									$answer->save();
@@ -248,6 +251,7 @@ class EncuestaController extends Controller
 									$answer->codigo_estado = Estado::getState('active');
 									$answer->codigo_opcion_encuesta = $choice->codigo_opcion_encuesta;
 									$answer->puntaje_respuesta_encuesta = $choice->puntaje_opcion_encuesta;
+									$answer->periodo_respuesta_encuesta = $question->periodo_pregunta_encuesta;
 									$answer->fecha_respuesta_encuesta = date('Y-m-d');
 									$answer->hora_respuesta_encuesta = date('H:i:s');
 									$answer->save();
@@ -277,6 +281,7 @@ class EncuestaController extends Controller
 										$answer->codigo_estado = Estado::getState('active');
 										$answer->codigo_opcion_encuesta = intval($request->input(sprintf("pregunta_%s_opcion_%s", $question->codigo_pregunta_encuesta, $choice->codigo_opcion_encuesta)));
 										$answer->puntaje_respuesta_encuesta = $choice->puntaje_opcion_encuesta;
+										$answer->periodo_respuesta_encuesta = $question->periodo_pregunta_encuesta;
 										$answer->fecha_respuesta_encuesta = date('Y-m-d');
 										$answer->hora_respuesta_encuesta = date('H:i:s');
 										$answer->save();
@@ -303,6 +308,7 @@ class EncuestaController extends Controller
 									}
 									$answer->codigo_estado = Estado::getState('active');
 									$answer->texto_respuesta_encuesta = $request->input("pregunta_$question->codigo_pregunta_encuesta");
+									$answer->periodo_respuesta_encuesta = $question->periodo_pregunta_encuesta;
 									$answer->fecha_respuesta_encuesta = date('Y-m-d');
 									$answer->hora_respuesta_encuesta = date('H:i:s');
 									$answer->save();
@@ -361,6 +367,7 @@ class EncuestaController extends Controller
 											}
 											$answer->codigo_estado = Estado::getState('active');
 											$answer->texto_respuesta_encuesta = $request->get(sprintf("pregunta_%s_opcion_%s_campo_%s", $question->codigo_pregunta_encuesta, $choice->codigo_opcion_encuesta, $field->codigo_opcion_encuesta));
+											$answer->periodo_respuesta_encuesta = $question->periodo_pregunta_encuesta;
 											$answer->fecha_respuesta_encuesta = date('Y-m-d');
 											$answer->hora_respuesta_encuesta = date('H:i:s');
 											$answer->save();

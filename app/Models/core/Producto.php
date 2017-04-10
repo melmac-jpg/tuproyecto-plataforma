@@ -172,7 +172,6 @@ class Producto extends BaseModel {
 
     		case 'owner':
 					$query->where('producto.codigo_usuario', Auth::user()->codigo_usuario);
-					// $query->where('producto.codigo_estado', '=', Estado::getState('active'));
 	        break;
 
 	        case 'favorites':
