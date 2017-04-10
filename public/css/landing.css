@@ -51231,7 +51231,7 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
 #main-land #news-land {
   background-color: #F5F5F5; }
   /* line 6, ../../resources/assets/sass/landing/layout/sections/_news-land.scss */
-  #main-land #news-land .title-section {
+  #main-land #news-land .title-section-land {
     text-align: center; }
   /* line 10, ../../resources/assets/sass/landing/layout/sections/_news-land.scss */
   #main-land #news-land ul.list-news-land {
@@ -51280,7 +51280,7 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
 #main-land #events-land {
   background-color: #FBFBFB; }
   /* line 7, ../../resources/assets/sass/landing/layout/sections/_events-land.scss */
-  #main-land #events-land .title-section {
+  #main-land #events-land .title-section-land {
     text-align: center; }
   /* line 11, ../../resources/assets/sass/landing/layout/sections/_events-land.scss */
   #main-land #events-land ul.list-events-land {
@@ -51354,7 +51354,7 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
 #main-land #programs-land {
   background-color: #F2F2F2; }
   /* line 7, ../../resources/assets/sass/landing/layout/sections/_programs-land.scss */
-  #main-land #programs-land .title-section {
+  #main-land #programs-land .title-section-land {
     text-align: center; }
   /* line 11, ../../resources/assets/sass/landing/layout/sections/_programs-land.scss */
   #main-land #programs-land ul.list-programs-land {
@@ -51416,7 +51416,7 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
           margin-top: 1.25rem; }
 
 /* line 5, ../../resources/assets/sass/landing/layout/sections/_partners-land.scss */
-#main-land #partners-land .title-section {
+#main-land #partners-land .title-section-land {
   text-align: center; }
 /* line 9, ../../resources/assets/sass/landing/layout/sections/_partners-land.scss */
 #main-land #partners-land .partners-section-title {
@@ -51427,7 +51427,7 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
 #main-land #projects-land {
   background-color: #F5F5F5; }
   /* line 6, ../../resources/assets/sass/landing/layout/sections/_projects-land.scss */
-  #main-land #projects-land .title-section {
+  #main-land #projects-land .title-section-land {
     text-align: center; }
   /* line 10, ../../resources/assets/sass/landing/layout/sections/_projects-land.scss */
   #main-land #projects-land .feature-project-boxes {
@@ -51459,7 +51459,7 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
 #main-land #team-land {
   background-color: #F7F7F7; }
   /* line 7, ../../resources/assets/sass/landing/layout/sections/_team-land.scss */
-  #main-land #team-land .title-section {
+  #main-land #team-land .title-section-land {
     text-align: center; }
   /* line 11, ../../resources/assets/sass/landing/layout/sections/_team-land.scss */
   #main-land #team-land .team-member-box {
