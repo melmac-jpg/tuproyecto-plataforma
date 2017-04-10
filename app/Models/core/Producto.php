@@ -194,11 +194,11 @@ class Producto extends BaseModel {
 
 		// Filters
 		if(Input::has('name_provider')) {
-            $query->whereRaw("entity.nombre_usuario ilike '%".Input::get('name_provider')."%'");
+            $query->whereRaw("entity.nombre_usuario ILIKE '%".Input::get('name_provider')."%'");
         }
 
 		if(Input::has('name')) {
-            $query->whereRaw("producto.nombre_producto ilike '%".Input::get('name')."%'");
+            $query->whereRaw("producto.nombre_producto ILIKE '%".Input::get('name')."%'");
         }
 
         if(Input::has('city')){
@@ -222,7 +222,7 @@ class Producto extends BaseModel {
 		}
 
 		// Institucion
-		if(RegistroSesion::institution()->validacion_categorias_marketplace) {
+		if(RegistroSesion::institution()->validacion_categorias_marketplace && !in_array(Input::get('type'), ['owner']) ) {
 			$query->whereIn('categoria_producto_insti.codigo_categoria_prod_insti', TipoPago::getCategoriasMarketplace());
 		}
 
@@ -323,7 +323,12 @@ class Producto extends BaseModel {
 
 		// Institucion
 		if(RegistroSesion::institution()->validacion_categorias_marketplace) {
-			$query->whereIn('categoria_producto_insti.codigo_categoria_prod_insti', TipoPago::getCategoriasMarketplace());
+			$query->where(function ($query) {
+                $query->whereIn('categoria_producto_insti.codigo_categoria_prod_insti', TipoPago::getCategoriasMarketplace());
+                if(Auth::check()) {
+	                $query->orWhere('producto.codigo_usuario', Auth::user()->codigo_usuario);
+        		}
+            });
 		}
 
 		$query->whereRaw("trim(lower(url_producto)) = trim(lower('$product'))");

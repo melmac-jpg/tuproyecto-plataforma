@@ -143,7 +143,6 @@ class ProductoController extends Controller {
 	public function show($url)
 	{
 		$product = Producto::getProductUrl($url);
-		dd($product);
 		if(!$product instanceof Producto) {
             App::abort(404);
 		}
