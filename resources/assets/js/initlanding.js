@@ -591,10 +591,15 @@ var app = app || {};
 					getWidthFrom: $('#header-land'),
 					topSpacing: 0
 				},
-
 				'.sticky-sub-nav': {
 					wrapperClassName: 'sticky-wrapper-subnav',
 					getWidthFrom: $('#destapafuturo-navmenu'),
+					responsiveWidth: true,
+					topSpacing: 0
+				},
+				'.sticky-sub-nav-reb': {
+					wrapperClassName: 'sticky-wrapper-subnav',
+					getWidthFrom: $('#reb-navmenu'),
 					responsiveWidth: true,
 					topSpacing: 0
 				}
