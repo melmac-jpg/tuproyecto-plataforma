@@ -11,8 +11,8 @@
 
 			&:hover {
 				background-color: $white;
-				@include box-shadow(4px 4px 8px $iron);
-				@include transition(all ease-out 300ms);
+				@include box-shadow($box-shadow-item);
+				@include transition($box-transition-item);
 			}
 
 			.demo-team-member-img {

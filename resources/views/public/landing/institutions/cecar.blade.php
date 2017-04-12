@@ -69,7 +69,7 @@
 <section id="cecar-team" class="section-land block-vpadding-both">
 	<div class="row">
         <div class="small-12 columns">
-            <h2 class="text-left title-section-land">Nuestro equipo</h2>
+            <h2 class="text-center title-section-land">Nuestro equipo</h2>
         </div>
     </div>
 	<div class="row">

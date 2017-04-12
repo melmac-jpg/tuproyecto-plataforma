@@ -1,81 +1,135 @@
 %reb-tenth-cycle-stages {
 	#reb-tenth-cycle-stages {
-		background: $smoke url('http://static.tuproyecto.com/images/landing/redbavaria/reb-fases-ciclo10-bg.jpg') no-repeat center top;
-		background-size: cover;
+		background: $white url('http://static.tuproyecto.com/images/landing/redbavaria/reb-df-program-stages-bg.jpg') no-repeat center center/cover;
 
-		.title-section-land {
-			color: $white;
-		}
+		ul.list-program-stages {
+			width: 100%;
 
-		.reb-stages-list {
+			li.tab-item-stage {
+				padding: rem-calc(0 10);
 
-			.stage-item-box {
-				@include border-radius(100%);
-				width: 228px;
-				height: 228px;
-				position: relative;
-				float: none;
-				display: inline-block;
+				> a {
+					position: relative;
+					display: block;
+					padding: 0;
+				}
 
-				.stage-item {
-					width: 130px;
-					height: 130px;
-					margin-top: -65px;
-					margin-left: -65px;
+				.vline-timeline {
 					position: absolute;
+					display: block;
+					top: 100%;
+					left: 50%;
+					margin-left: -.5px;
+					height: rem-calc(100);
+					width: 1px;
+					background: transparent;
+
+					&:before {
+						content: '';
+						display: block;
+						width: 100%;
+						height: 50%;
+						background-color: $destapafuturo-bright-red-color;
+						@include transition(all 250ms ease-out);
+					}
+
+					&:after {
+						content: '';
+						position: absolute;
 						top: 50%;
 						left: 50%;
-
-					.stage-number {
-						display: block;
-						font-size: rem-calc(24);
-						font-weight: 700;
-						color: $charcoal;
-						margin-bottom: rem-calc(10);
-					}
-
-					.stage-text {
-						display: block;
-						margin-bottom: rem-calc(10);
-					}
-
-					.stage-icons {
-						display: block;
-						font-size: rem-calc(56);
+						margin: {
+							top: rem-calc(-8);
+							left: rem-calc(-8);
+						}
+						display: inline-block;
+						width: rem-calc(16);
+						height: rem-calc(16);
+						background-color: $destapafuturo-bright-red-color;
+						@include border-radius(50%);
+						@include transition(all 250ms ease-out);
+						@include box-sizing(border-box);
 					}
 				}
-			}
-			@media #{$tablet-only} {
-				.stage-item-box {
-					width: 200px;
-					height: 200px;
-				}
-			}
-			@media #{$mobile-only} {
-				.stage-item-box {
-					width: 130px;
-					height: 130px;
 
-					.stage-item {
-						width: 100px;
-						height: 100px;
-						margin-top: -50px;
-						margin-left: -50px;
+				&:hover, &:not(.slick-slide).active, &.slick-center {
 
+					.item-stage-box {
 						.stage-number {
-							font-size: rem-calc(20);
-							margin-bottom: rem-calc(5);
-						}
-
-						.stage-text {
-							margin-bottom: rem-calc(5);
-
-						}
-						.stage-icons {
-							font-size: rem-calc(38);
+							color: $oil !important;
 						}
 					}
 				}
+
+				&:not(.slick-slide).active, &.slick-center {
+					.vline-timeline {
+						&:before {
+							height: 100%;
+						}
+
+						&:after {
+							background-color: $white;
+							border: 4px solid $destapafuturo-bright-red-color;
+							width: rem-calc(20);
+							height: rem-calc(20);
+							margin: {
+								top: rem-calc(-10);
+								left: rem-calc(-10);
+							}
+						}
+					}
+				}
+
+				.item-stage-box {
+					position: relative;
+					padding: rem-calc(15 0);
+					background-color: $white;
+					@include box-shadow($box-shadow-item);
+					@include border-radius($global-radius);
+					@include transition(box-shadow 250ms ease-out);
+					text-align: center;
+
+					.stage-number{
+						display: inline-block;
+						width: 100%;
+						color: $aluminum;
+						padding: 0;
+						margin-bottom: rem-calc(10);
+					}
+
+					.stage-title {
+						display: inline-block;
+						width: 100%;
+						color: $jumbo;
+						font-size: rem-calc(13);
+						font-weight: 100;
+						margin-bottom: rem-calc(10);
+					}
+
+					&:hover {
+						@include box-shadow($box-shadow-item-hover);
+					}
+				}
+			}
+		}
+
+		.dots-timeline {
+			background: transparent url('http://static.tuproyecto.com/images/landing/redbavaria/dot-line.png') left center repeat-x;
+			width: 100%;
+			height: rem-calc(100);
+		}
+
+		.stage-program-content {
+
+			.current-stage {
+				display: block;
+				color: $iron;
+				margin-bottom: rem-calc(20);
+				font-weight: 100;
+			}
+
+			> .content {
+				padding: 0;
 			}
 		}
 	}

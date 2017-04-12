@@ -1,26 +1,36 @@
 %reb-entrepreneurship {
 	#reb-entrepreneurship {
 		background-color: $white-smoke;
-		.reb-entrepreneurship-boxes {
-			background-color: $gray-lighter;
-			position: relative;
-			&:hover {
-				background-color: $white;
+
+		ul.carousel-feature-entrepreneurship {
+			@include redefine-padding-gb( rem-calc(0 10 20) );
+
+			.inner-item-feature-entrepreneurship {
+				padding: rem-calc(0 10 20);
 			}
-		}
-		.reb-entrepreneurship-section-title {
-			color: $base;
-			margin-bottom: rem-calc(50);
-		}
-		.reb-entrepreneurship-title {
-			padding: rem-calc(6 20 0);
-			margin-bottom: rem-calc(40);
-			text-overflow: ellipsis;
-			overflow: hidden;
-			.reb-entrepreneurship-title-anchor {
-				color: $secondary-color;
+
+			.feature-entrepreneurship-boxes {
+				background-color: $gray-lighter;
+				position: relative;
+
 				&:hover {
-					color: $primary-color
+					background-color: $white;
+				}
+
+				.flex-video {
+					iframe {
+						border-radius: 3px 3px 0 0;
+					}
+				}
+
+				.feature-entrepreneurship-title {
+					margin-bottom: rem-calc(20);
+					overflow: hidden;
+					height: 54px;
+				}
+
+				.content-item-list {
+					margin: 0;
 				}
 			}
 		}

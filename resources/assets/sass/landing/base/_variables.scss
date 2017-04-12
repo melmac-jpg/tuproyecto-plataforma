@@ -178,6 +178,7 @@ $box-shadow-item: 1px 1px 8px rgba($black, .3) !default;
 $box-shadow-item-hover: 2px 8px 8px rgba($black, .3) !default;
 $panel-shadow: 0px 2px 5px rgba($black, 0.3) !default;
 $gradient-function-factor: 8% !default;
+$box-transition-item: box-shadow 250ms ease-out, background-color 250ms ease-out !default;
 
 // Instituciones
 // -------------

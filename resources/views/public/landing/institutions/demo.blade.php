@@ -116,7 +116,7 @@
 <section id="demo-team-section" class="section-land block-vpadding-both">
 	<div class="row">
         <div class="small-12 columns">
-            <h2 class="text-left title-section-land">Nuestro equipo</h2>
+            <h2 class="text-center title-section-land">Nuestro equipo</h2>
         </div>
     </div>
 	<div class="row">
@@ -124,30 +124,30 @@
 			<div class="content-data-list">
 				<ul class="browse-list-mask mobile-block-grid-1 tablet-block-grid-2 medium-block-grid-3">
 					<li>
-						<div class="text-left demo-team-member-box">
+						<div class="text-center demo-team-member-box">
 							<img class="demo-team-member-img" src="http://static.tuproyecto.com/images/landing/demo/demo-team-profile-img.png">
-							<h5 class="demo-team-member-name landing-color-secondary">Proin Sed Lorem Porttitor</h5>
+							<h5 class="text-center demo-team-member-name landing-color-secondary">Proin Sed Lorem Porttitor</h5>
 							{{-- <a class="cecar-member-email"href="mailto:piedad.buelvas@cecar.edu.co">piedad.buelvas@cecar.edu.co</a> --}}
-							<label class="demo-team-member-profession">• Quisque fringilla vitae metus nec tempus.</label>
-							<p class="demo-team-member-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed vel nisl vel neque convallis lacinia vitae viverra risus.</p>
+							<label class="text-center demo-team-member-profession">Quisque fringilla vitae metus nec tempus.</label>
+							<p class="text-center demo-team-member-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed vel nisl vel neque convallis lacinia vitae viverra risus.</p>
 						</div>
 					</li>
 					<li>
-						<div class="text-left demo-team-member-box">
+						<div class="text-center demo-team-member-box">
 							<img class="demo-team-member-img" src="http://static.tuproyecto.com/images/landing/demo/demo-team-profile-img.png">
-							<h5 class="demo-team-member-name landing-color-secondary">Proin Auctor Metus</h5>
+							<h5 class="text-center demo-team-member-name landing-color-secondary">Proin Auctor Metus</h5>
 							{{-- <a class="cecar-member-email" href="mailto:julio.cogollo@cecar.edu.co">julio.cogollo@cecar.edu.co</a> --}}
-							<label class="demo-team-member-profession">• Vivamus in urna elit. Donec gravida vitae nisl ac fermentum</label>
-							<p class="demo-team-member-description">Donec in hendrerit ex. Cras accumsan ligula in lacus vestibulum, quis cursus nulla rutrum. Sed vitae mi vel massa tincidunt egestas. Vivamus cursus interdum congue.</p>
+							<label class="text-center demo-team-member-profession">Vivamus in urna elit. Donec gravida vitae nisl ac fermentum</label>
+							<p class="text-center demo-team-member-description">Donec in hendrerit ex. Cras accumsan ligula in lacus vestibulum, quis cursus nulla rutrum. Sed vitae mi vel massa tincidunt egestas. Vivamus cursus interdum congue.</p>
 						</div>
 					</li>
 					<li>
-						<div class="text-left demo-team-member-box">
+						<div class="text-center demo-team-member-box">
 							<img class="demo-team-member-img" src="http://static.tuproyecto.com/images/landing/demo/demo-team-profile-img.png">
-							<h5 class="demo-team-member-name landing-color-secondary">Donec Luctus Viverra</h5>
+							<h5 class="text-center demo-team-member-name landing-color-secondary">Donec Luctus Viverra</h5>
 							{{-- <a class="cecar-member-email" href="mailto:hernando.puentes@cecar.edu.co">hernando.puentes@cecar.edu.co</a> --}}
-							<label class="demo-team-member-profession">• Etiam et commodo justo</label>
-							<p class="demo-team-member-description">Mauris aliquam sapien velit, nec scelerisque enim consequat a. Duis volutpat orci tristique augue sodales, eu sagittis ante convallis. Nullam id sagittis orci, vel porttitor dui.</p>
+							<label class="text-center demo-team-member-profession">Etiam et commodo justo</label>
+							<p class="text-center demo-team-member-description">Mauris aliquam sapien velit, nec scelerisque enim consequat a. Duis volutpat orci tristique augue sodales, eu sagittis ante convallis. Nullam id sagittis orci, vel porttitor dui.</p>
 						</div>
 					</li>
 				</ul>
