@@ -151,7 +151,7 @@
 							<li class="tab-title <%- tab == 'myFavorites' ? 'active' : '' %>">
 								<a href="<%- Route.route('marketplace.tab', {tab: 'favoritos'})%>" title="Mis Favoritos" aria-controls="catalogo-marketplace">Mis Favoritos</a>
 							</li>
-							@if( Auth::user()->hasRole(['seller']) )
+							@if( Auth::user()->hasRole(['seller']) && App\RegistroSesion::institution()->registro_marketplace )
 								<li class="tab-title right <%- tab == 'createProduct' ? 'active' : '' %>">
 									<a href="<%- Route.route('marketplace.create') %>" class="link-option-submenu">
 										<i class="mdi mdi-shopping mdi-21 vcenter icon-tab"></i>
@@ -180,18 +180,20 @@
 
 						<div class="fx-col-content">
 							{{-- marketplace trending --}}
-							<% if( jQuery.inArray(tab, ['browse', 'createSeller']) !== -1 ) { %>
-								<div class="row">
-									<div class="small-12 columns">
-										<div id="content-marketplace-trending-list" class="content-data-list content-marketplace-trending-list h-hollow-bottom">
-											@include('public.noresults', ['message' => 'No hay productos destacados'])
-											<ul id='marketplace-product-trending-list' class="mobile-block-grid-1 small-block-grid-3 medium-block-grid-5 browse-list-mask browse-list-marketplaces-trending slick-browse adaptive-images">
-												<!-- Render marketplace Trending list -->
-											</ul>
+							@if( App\RegistroSesion::institution()->lista_favoritos_marketplace )
+								<% if( jQuery.inArray(tab, ['browse', 'createSeller']) !== -1 ) { %>
+									<div class="row">
+										<div class="small-12 columns">
+											<div id="content-marketplace-trending-list" class="content-data-list content-marketplace-trending-list h-hollow-bottom">
+												@include('public.noresults', ['message' => 'No hay productos destacados'])
+												<ul id='marketplace-product-trending-list' class="mobile-block-grid-1 small-block-grid-3 medium-block-grid-5 browse-list-mask browse-list-marketplaces-trending slick-browse adaptive-images">
+													<!-- Render marketplace Trending list -->
+												</ul>
+											</div>
 										</div>
 									</div>
-								</div>
-							<% } %>
+								<% } %>
+							@endif
 
 							{{-- content create seller --}}
 							@if( Auth::check() && Auth::user()->hasRole(['seller']) === false )

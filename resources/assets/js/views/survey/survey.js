@@ -237,10 +237,16 @@ app || (app = {});
 			});
 
 			// add a question to position
-			if( _.isNumber(opts.at) && (this.surveyQuestions.at(opts.at - 1) instanceof Backbone.Model) ) {
+			if( opts.addTo == 'question' && _.isNumber(opts.at) && (this.surveyQuestions.at(opts.at - 1) instanceof Backbone.Model) ) {
 
 				this.surveyQuestions.at(opts.at - 1).trigger('addAfter', view.render().el);
 				this.ready();
+
+			}else if( _.isNumber(opts.at) && (this.surveyQuestions.fullCollection.at(opts.at - 1) instanceof Backbone.Model) ) {
+
+				this.surveyQuestions.fullCollection.at(opts.at - 1).trigger('addAfter', view.render().el);
+				this.ready();
+
 			}else {
 
 				wrapperQuestion = _.findWhere( this.model.get('agrupaciones'), {codigo_grupo_pregunta_encuesta: questionModel.get('codigo_grupo_pregunta_encuesta')} );
@@ -691,9 +697,16 @@ app || (app = {});
 			isChecked || (isChecked = false);
 
 			var toAddQuestions = [],
-				toRemoveQuestions = [];
+				toRemoveQuestions = [],
+				addAt = -1,
+				addTo = 'question';
 
-			var addAt = this.surveyQuestions.indexOf( this.surveyQuestions.findWhere({'codigo_pregunta_encuesta':parseInt(dataQuestion['pregunta'])}) ) + 1;
+			if( this.surveyQuestions.indexOf( this.surveyQuestions.findWhere({'codigo_pregunta_encuesta':parseInt(dataQuestion['pregunta'])}) ) !== -1 ) {
+				addAt = this.surveyQuestions.indexOf( this.surveyQuestions.findWhere({'codigo_pregunta_encuesta':parseInt(dataQuestion['pregunta'])}) ) + 1;
+			}else {
+				addAt = this.surveyQuestions.fullCollection.indexOf( this.surveyQuestions.fullCollection.findWhere({'codigo_pregunta_encuesta':parseInt(dataQuestion['pregunta'])}) ) + 1;
+				addTo = 'subquestion';
+			}
 
 			// find relate questions
 			if( isChecked ) {
@@ -718,7 +731,7 @@ app || (app = {});
 			}
 
 			// add questions
-			this.surveyQuestions.fullCollection.add(toAddQuestions, {at: addAt});
+			this.surveyQuestions.fullCollection.add(toAddQuestions, {at: addAt, addTo: addTo});
 
 			// console.log(this.surveyQuestions, this.surveyQuestions.state );
 		},
