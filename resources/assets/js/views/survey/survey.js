@@ -254,7 +254,6 @@ app || (app = {});
 				// add question on wrapper or not
 				if( wrapperQuestion ) {
 
-
 					if( $('#grouping-survey-'+ wrapperQuestion['codigo_grupo_pregunta_encuesta']).length ) {
 
 						htmlWrap = $('#grouping-survey-'+ wrapperQuestion['codigo_grupo_pregunta_encuesta']);
