@@ -63,22 +63,19 @@ class EvaluacionEmprendimientoController extends Controller
 	 */
 	public function show(Request $request, $id)
 	{
-		$user = Usuario::where('nickname_usuario', '=', $id)->first();
-	   	if(!$user instanceof Usuario) {
-	            abort(404);
-	    }
-
-		$dataEvaluation = AsignacionJurado::getDataEvaluation($user, $request->phase);
-		if(!$dataEvaluation instanceof AsignacionJurado) {
-            abort(404);
-		}
-
-		if(!Auth::user()->codigo_usuario == $dataEvaluation->codigo_usuario) {
+		 // Decrypt url
+		list($url, $codigo_asignacion_jurado) = explode('-', $id);
+		if(!$codigo_asignacion_jurado || !is_numeric($codigo_asignacion_jurado)) {
 			abort(403);
 		}
 
+		$assignment = AsignacionJurado::getDataEvaluation($codigo_asignacion_jurado);
+		if(!$assignment instanceof AsignacionJurado) {
+            abort(404);
+		}
+
 		if ($request->ajax()) {
-			return response()->json( AsignacionJurado::buildEvaluation($dataEvaluation) );
+			return response()->json( AsignacionJurado::buildEvaluation($assignment) );
 		}
 		return view('core/evaluator/main');
 	}
@@ -104,39 +101,37 @@ class EvaluacionEmprendimientoController extends Controller
 	public function update(Request $request, $id)
 	{
         if ($request->ajax()) {
-            // Decrypt src-params
-            list($codigo_usuario) = TuProyecto::decryptSrcParams($request->input('seg_codigo_usuario'));
-            if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
-                abort(403);
-            }
+    		 // Decrypt url
+			list($url, $codigo_asignacion_jurado) = explode('-', $id);
+			if(!$codigo_asignacion_jurado || !is_numeric($codigo_asignacion_jurado)) {
+				abort(403);
+			}
 
-            $userEntrepreneurship = Usuario::find($codigo_usuario);
-            if(!$userEntrepreneurship instanceof Usuario) {
-                abort(404);
-            }
+			// Assignment
+			$assignment = AsignacionJurado::select('asignacion_jurado.*', 'fase.codigo_evaluacion_emprendimiento')->join('core.registro_fase_usuario', 'registro_fase_usuario.codigo_registro_fase_usuario', '=', 'asignacion_jurado.codigo_registro_fase_usuario')->join('core.fase', 'fase.codigo_fase', '=', 'registro_fase_usuario.codigo_fase')->find($codigo_asignacion_jurado);
+			if(!$assignment instanceof AsignacionJurado) {
+	            abort(404);
+			}
 
-            $assignment = RegistroFaseUsuario::select('codigo_asignacion_jurado')
-            	->join('core.fase', 'registro_fase_usuario.codigo_fase', '=', 'fase.codigo_fase')
-            	->join('core.asignacion_jurado', 'registro_fase_usuario.codigo_registro_fase_usuario', '=', 'asignacion_jurado.codigo_registro_fase_usuario')
-            	->where('registro_fase_usuario.codigo_usuario', $userEntrepreneurship->codigo_usuario)
-            	->where('asignacion_jurado.codigo_usuario', Auth::user()->codigo_usuario)
-            	->where('url_fase', $request->input('url_fase') )
-            	->whereIn('asignacion_jurado.codigo_estado', [Estado::getState('active'), Estado::getState('evaluated')])
-            	->first();
+			// Get phase register
+			$register = RegistroFaseUsuario::find($assignment->codigo_registro_fase_usuario);
+			if(!$register instanceof RegistroFaseUsuario) {
+				abort(404);
+			}
 
-            // Validate asignacion jurado
-            if( $request->input('codigo_asignacion_jurado') !=  $assignment->codigo_asignacion_jurado ) {
-	        	return response()->json(['success' => false, 'errors' => trans('evaluation.change.assignment')]);
-        	}
+			// Validate evaluator
+			if(!in_array($assignment->codigo_usuario, [Auth::user()->codigo_usuario])) {
+				abort(403);
+			}
 
-            $evalEntrepreneurship = ResultadoEvaluacionEmprendimiento::where('codigo_asignacion_jurado', $request->input('codigo_asignacion_jurado'))->first();
+			// Evaluation
+            $evalEntrepreneurship = ResultadoEvaluacionEmprendimiento::where('codigo_asignacion_jurado', $assignment->codigo_asignacion_jurado)->first();
             if(!$evalEntrepreneurship instanceof ResultadoEvaluacionEmprendimiento) {
 				$evalEntrepreneurship = new ResultadoEvaluacionEmprendimiento;
 				$evalEntrepreneurship->codigo_estado = Estado::getState('active');
-				$evalEntrepreneurship->codigo_evaluacion_emprendimiento = $request->input('codigo_evaluacion_emprendimiento');
 				$evalEntrepreneurship->codigo_usuario = Auth::user()->codigo_usuario;
-				$evalEntrepreneurship->seg_codigo_usuario = $userEntrepreneurship->codigo_usuario;
-				$evalEntrepreneurship->codigo_asignacion_jurado = $request->input('codigo_asignacion_jurado');
+				$evalEntrepreneurship->codigo_asignacion_jurado = $assignment->codigo_asignacion_jurado;
+				$evalEntrepreneurship->codigo_evaluacion_emprendimiento = $assignment->codigo_evaluacion_emprendimiento;
         	}
 
         	$data = $request->all();
@@ -180,13 +175,14 @@ class EvaluacionEmprendimientoController extends Controller
                     }
 
                  	// Set state evaluation
-                    AsignacionJurado::where('codigo_asignacion_jurado', $request->input('codigo_asignacion_jurado'))->update(['codigo_estado' => Estado::getState('evaluated')]);
+                 	$assignment->codigo_estado = Estado::getState('evaluated');
+                 	$assignment->save();
 
-                    // Callback
-					$evalEntrepreneurship->callback($userEntrepreneurship, $evalEntrepreneurship);
+                    // callback
+					$evalEntrepreneurship->callback($register);
 
                     // Prepare response
-                    $response = AsignacionJurado::buildEvaluation(AsignacionJurado::getDataEvaluation($userEntrepreneurship,$request->input('url_fase')));
+                    $response = AsignacionJurado::buildEvaluation(AsignacionJurado::getDataEvaluation($assignment->codigo_asignacion_jurado));
                     $response->success = true;
                     $response->message = transtp('evaluations.success');
 
@@ -229,9 +225,7 @@ class EvaluacionEmprendimientoController extends Controller
             try {
 
 				DB::rollback();
-                // return response()->json(['success' => false, 'errors' => trans('app.exception')]);
                 return response()->json(['success' => true, 'message' => transtp('evaluations.return')]);
-
 
 	    		// Commit Transaction
 				DB::commit();

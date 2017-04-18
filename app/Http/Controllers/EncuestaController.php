@@ -83,7 +83,7 @@ class EncuestaController extends Controller
 
 		if ($request->ajax()) {
 
-			$user = null;
+			$user = $userSurvey = null;
 			// Decrypt src-params
 			if($request->has('codigo_usuario')) {
 				list($codigo_usuario) = TuProyecto::decryptSrcParams($request->codigo_usuario);
@@ -94,14 +94,29 @@ class EncuestaController extends Controller
 			}
 
 			$answers = [];
-			if(Auth::check() || (isset($user) && $user instanceof Usuario)) {
-				$query = RespuestaEncuesta::query();
-				$query->select('pregunta_encuesta.codigo_pregunta_encuesta', 'respuesta_encuesta.texto_respuesta_encuesta', 'respuesta_encuesta.codigo_opcion_encuesta', 'respuesta_encuesta.cor_codigo_opcion_encuesta');
-				$query->join('core.pregunta_encuesta', 'respuesta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
-				$query->where('pregunta_encuesta.codigo_encuesta', $survey->codigo_encuesta);
-				$query->where('respuesta_encuesta.codigo_usuario', (isset($user) && $user instanceof Usuario) ? $user->codigo_usuario : Auth::user()->codigo_usuario);
-				$query->where('respuesta_encuesta.codigo_estado', Estado::getState('active'));
-				$answers = $query->get();
+			if(Auth::check() || (isset($user) && $user instanceof Usuario))
+			{
+				if($request->has('codigo_usuario_encuesta')) {
+					dd('Ingreso por aca');
+				}else{
+					$codigo_usuario = (isset($user) && $user instanceof Usuario) ? $user->codigo_usuario : Auth::user()->codigo_usuario;
+					$resource = $survey->getResource($request);
+
+					if(!is_null($resource->resource) && !is_null($resource->module)) {
+						// Usuario encuesta
+						$userSurvey = UsuarioEncuesta::where('codigo_encuesta', $survey->codigo_encuesta)->where('codigo_usuario', $codigo_usuario)->where('codigo_modulo', $resource->module)->where('id_recurso', $resource->resource)->where('codigo_estado', Estado::getState('active'))->first();
+					}
+				}
+
+				if($userSurvey instanceof UsuarioEncuesta)
+				{
+					$query = RespuestaEncuesta::query();
+					$query->select('pregunta_encuesta.codigo_pregunta_encuesta', 'respuesta_encuesta.texto_respuesta_encuesta', 'respuesta_encuesta.codigo_opcion_encuesta', 'respuesta_encuesta.cor_codigo_opcion_encuesta');
+					$query->join('core.pregunta_encuesta', 'respuesta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
+					$query->where('respuesta_encuesta.codigo_usuario_encuesta', $userSurvey->codigo_usuario_encuesta);
+					$query->where('respuesta_encuesta.codigo_estado', Estado::getState('active'));
+					$answers = $query->get();
+				}
 			}
 
 			return response()->json(Encuesta::buildSurvey($survey, $user, $answers));
@@ -199,7 +214,38 @@ class EncuestaController extends Controller
 				// Init save survey
 				DB::beginTransaction();
 				try {
-					foreach ($questions as $question)
+					// Resource
+					$resource = $module = null;
+					if($request->has('codigo_convocatoria')) {
+						// Decrypt src-params
+						list($codigo_convocatoria) = TuProyecto::decryptSrcParams($request->codigo_convocatoria);
+						if(!$codigo_convocatoria || !is_numeric($codigo_convocatoria)) {
+							throw new \Exception(sprintf('%s:%s', 'Encuesta resource', "decryptSrcParams codigo_convocatoria $codigo_convocatoria"));
+						}
+
+				 		$resource = $codigo_convocatoria;
+				 		$module = Modulo::getModule('calls');
+					}
+
+					if(is_null($resource) || is_null($module)) {
+						throw new \Exception(sprintf('%s:%s', 'Encuesta resource', "No es posible definir modulo ($resource) y recurso ($module)"));
+					}
+
+					// Valid usuario encuesta
+					$userSurvey = UsuarioEncuesta::where('codigo_encuesta', $survey->codigo_encuesta)->where('codigo_usuario', $user->codigo_usuario)->where('codigo_modulo', $module)->where('id_recurso', $resource)->where('codigo_estado', Estado::getState('active'))->first();
+					if(!$userSurvey instanceof UsuarioEncuesta) {
+						$userSurvey = new UsuarioEncuesta;
+						$userSurvey->codigo_encuesta = $survey->codigo_encuesta;
+						$userSurvey->codigo_usuario = $user->codigo_usuario;
+						$userSurvey->codigo_modulo = $module;
+						$userSurvey->id_recurso = $resource;
+						$userSurvey->codigo_estado = Estado::getState('active');
+						$userSurvey->fecha_usuario_encuesta = date('Y-m-d');
+						$userSurvey->hora_usuario_encuesta = date('H:i:s');
+						$userSurvey->save();
+					}
+
+                    foreach ($questions as $question)
 					{
 						// Prepare answer response
 						$answerResponse = new \stdClass();
@@ -208,16 +254,16 @@ class EncuestaController extends Controller
 						switch ($question->tipo_pregunta_encuesta) {
 							// Case open questions
 							case PreguntaEncuesta::getType('open'):
-								if($request->has("pregunta_$question->codigo_pregunta_encuesta")) {
-
-									$answer = RespuestaEncuesta::where('respuesta_encuesta.codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta)->where('respuesta_encuesta.codigo_usuario', $user->codigo_usuario)->first();
+								if($request->has("pregunta_$question->codigo_pregunta_encuesta"))
+								{
+									$answer = RespuestaEncuesta::where('codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta)->where('codigo_usuario', $user->codigo_usuario)->where('codigo_usuario_encuesta', $userSurvey->codigo_usuario_encuesta)->first();
 
 									if(!$answer instanceof RespuestaEncuesta) {
 										$answer = new RespuestaEncuesta;
+										$answer->codigo_usuario_encuesta = $userSurvey->codigo_usuario_encuesta;
 										$answer->codigo_pregunta_encuesta = $question->codigo_pregunta_encuesta;
 										$answer->codigo_usuario = $user->codigo_usuario;
 									}
-
 
 									$answer->codigo_estado = Estado::getState('active');
 									$answer->texto_respuesta_encuesta = trim($request->input("pregunta_$question->codigo_pregunta_encuesta"));
@@ -230,7 +276,6 @@ class EncuestaController extends Controller
 									$answerResponse->respuesta = $answer->texto_respuesta_encuesta;
 									$answers[] = $answerResponse;
 								}
-
 							break;
 
 							// Case single questions
@@ -242,9 +287,10 @@ class EncuestaController extends Controller
 										throw new \Exception(sprintf('%s:%s', 'EncuestaController update', "Error recuperando opción para $question->codigo_pregunta_encuesta single"));
 									}
 
-									$answer = RespuestaEncuesta::where('respuesta_encuesta.codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta)->where('respuesta_encuesta.codigo_usuario', $user->codigo_usuario)->first();
+									$answer = RespuestaEncuesta::where('codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta)->where('codigo_usuario', $user->codigo_usuario)->where('codigo_usuario_encuesta', $userSurvey->codigo_usuario_encuesta)->first();
 									if(!$answer instanceof RespuestaEncuesta) {
 										$answer = new RespuestaEncuesta;
+										$answer->codigo_usuario_encuesta = $userSurvey->codigo_usuario_encuesta;
 										$answer->codigo_pregunta_encuesta = $question->codigo_pregunta_encuesta;
 										$answer->codigo_usuario = $user->codigo_usuario;
 									}
@@ -260,7 +306,6 @@ class EncuestaController extends Controller
 									$answerResponse->respuesta = $answer->codigo_opcion_encuesta;
 									$answers[] = $answerResponse;
 								}
-
 							break;
 
 							// Case multiple questions
@@ -272,10 +317,11 @@ class EncuestaController extends Controller
 								foreach ($choices as $choice) {
 									if($request->has(sprintf("pregunta_%s_opcion_%s", $question->codigo_pregunta_encuesta, $choice->codigo_opcion_encuesta))) {
 										if($flag){
-											$answer = RespuestaEncuesta::where('respuesta_encuesta.codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta)->where('respuesta_encuesta.codigo_usuario', $user->codigo_usuario)->delete();
+											$answer = RespuestaEncuesta::where('codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta)->where('codigo_usuario', $user->codigo_usuario)->where('codigo_usuario_encuesta', $userSurvey->codigo_usuario_encuesta)->delete();
 											$flag = false;
 										}
 										$answer = new RespuestaEncuesta;
+										$answer->codigo_usuario_encuesta = $userSurvey->codigo_usuario_encuesta;
 										$answer->codigo_pregunta_encuesta = $question->codigo_pregunta_encuesta;
 										$answer->codigo_usuario = $user->codigo_usuario;
 										$answer->codigo_estado = Estado::getState('active');
@@ -299,10 +345,11 @@ class EncuestaController extends Controller
 
 							case PreguntaEncuesta::getType('upload'):
 								if($request->has("pregunta_$question->codigo_pregunta_encuesta")) {
-									$answer = RespuestaEncuesta::where('respuesta_encuesta.codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta)->where('respuesta_encuesta.codigo_usuario', $user->codigo_usuario)->first();
+									$answer = RespuestaEncuesta::where('codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta)->where('codigo_usuario', $user->codigo_usuario)->where('codigo_usuario_encuesta', $userSurvey->codigo_usuario_encuesta)->first();
 
 									if(!$answer instanceof RespuestaEncuesta) {
 										$answer = new RespuestaEncuesta;
+										$answer->codigo_usuario_encuesta = $userSurvey->codigo_usuario_encuesta;
 										$answer->codigo_pregunta_encuesta = $question->codigo_pregunta_encuesta;
 										$answer->codigo_usuario = $user->codigo_usuario;
 									}
@@ -357,11 +404,12 @@ class EncuestaController extends Controller
 									foreach ($fields as $field) {
 										if( $request->has(sprintf("pregunta_%s_opcion_%s_campo_%s", $question->codigo_pregunta_encuesta, $choice->codigo_opcion_encuesta, $field->codigo_opcion_encuesta)) ) {
 
-											$answer = RespuestaEncuesta::where('respuesta_encuesta.codigo_usuario', $user->codigo_usuario)->where('respuesta_encuesta.codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta)->where('respuesta_encuesta.codigo_opcion_encuesta', $choice->codigo_opcion_encuesta)->where('respuesta_encuesta.cor_codigo_opcion_encuesta', $field->codigo_opcion_encuesta)->first();
+											$answer = RespuestaEncuesta::where('codigo_usuario', $user->codigo_usuario)->where('codigo_pregunta_encuesta', $question->codigo_pregunta_encuesta)->where('codigo_opcion_encuesta', $choice->codigo_opcion_encuesta)->where('cor_codigo_opcion_encuesta', $field->codigo_opcion_encuesta)->where('codigo_usuario_encuesta', $userSurvey->codigo_usuario_encuesta)->first();
 											if(!$answer instanceof RespuestaEncuesta) {
 												$answer = new RespuestaEncuesta;
-												$answer->codigo_usuario = $user->codigo_usuario;
+												$answer->codigo_usuario_encuesta = $userSurvey->codigo_usuario_encuesta;
 												$answer->codigo_pregunta_encuesta = $question->codigo_pregunta_encuesta;
+												$answer->codigo_usuario = $user->codigo_usuario;
 												$answer->codigo_opcion_encuesta = $choice->codigo_opcion_encuesta;
 												$answer->cor_codigo_opcion_encuesta = $field->codigo_opcion_encuesta;
 											}
@@ -388,7 +436,7 @@ class EncuestaController extends Controller
 
 					// custom actions after insert survey
 					if ($request->has('ended')) {
-						$survey->callback($user, $request);
+						$survey->callback($user, $request, $userSurvey);
 					}
 
 					// Custom actions standby insert survey

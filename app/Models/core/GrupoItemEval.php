@@ -33,20 +33,20 @@ class GrupoItemEval extends Model
 		endswitch;
 	}
 
-	public function averageGroup($user)
+	public function averageGroup(RegistroFaseUsuario $register)
 	{
 		if(in_array($this->codigo_grupo_item_eval, [self::getGroup('average_differential'), self::getGroup('average_commercial'), self::getGroup('validation_commercial'), self::getGroup('average_work_team'), self::getGroup('enterprising_team'), self::getGroup('market'), self::getGroup('product'), self::getGroup('productive_chains')]))
 		{
-			return Innpulsa::averageGroup($this, $user);
+			return Innpulsa::averageGroup($this, $register);
 		}
 		return null;
 	}
 
-	public function generalAverageGroup($user)
+	public function generalAverageGroup(RegistroFaseUsuario $register)
 	{
 		if(in_array($this->codigo_grupo_item_eval, [self::getGroup('enterprising_team'), self::getGroup('market'), self::getGroup('product'), self::getGroup('productive_chains')]))
 		{
-			return Innpulsa::generalAverageGroup($this, $user);
+			return Innpulsa::generalAverageGroup($this, $register);
 		}
 		return null;
 	}

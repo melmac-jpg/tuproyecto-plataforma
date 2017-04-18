@@ -289,7 +289,7 @@ class Encuesta extends Model {
 	/**
 	 * Callback response resource.
 	 */
-   	public function callback(Usuario $user, Request $request, Convocatoria $call = null)
+   	public function callback(Usuario $user, Request $request, UsuarioEncuesta $userSurvey)
    	{
 		// Check middleware requirements
 		$step = PasoIngresoInstitucion::query()
@@ -319,22 +319,12 @@ class Encuesta extends Model {
 		}
 
 		// Calculate score survey
-		$total_score = $this->calculateScore($user);
+		$total_score = $this->calculateScore($userSurvey);
 
 		// Set complete user survey
-		$userSurvey = UsuarioEncuesta::where('codigo_encuesta', '=', $this->codigo_encuesta)->where('codigo_usuario', '=', $user->codigo_usuario)->first();
-		if($userSurvey instanceof UsuarioEncuesta) {
-			UsuarioEncuesta::where('codigo_encuesta', $this->codigo_encuesta)->where('codigo_usuario', $user->codigo_usuario)->update(['codigo_estado' => Estado::getState('complete'), 'puntaje_total_encuesta' => $total_score]);
-		}else{
-			$userSurvey = new UsuarioEncuesta;
-			$userSurvey->codigo_encuesta = $this->codigo_encuesta;
-			$userSurvey->codigo_usuario = $user->codigo_usuario;
-			$userSurvey->puntaje_total_encuesta = $total_score;
-			$userSurvey->codigo_estado = Estado::getState('complete');
-			$userSurvey->fecha_usuario_encuesta = date('Y-m-d');
-			$userSurvey->hora_usuario_encuesta = date('H:i:s');
-			$userSurvey->save();
-		}
+		$userSurvey->puntaje_total_encuesta = $total_score;
+		$userSurvey->codigo_estado = Estado::getState('complete');
+		$userSurvey->save();
 
 		// If survey is required for apply program
 		if($request->has('codigo_convocatoria'))
@@ -348,7 +338,7 @@ class Encuesta extends Model {
 			if(!$call instanceof Convocatoria) {
 				throw new \Exception(sprintf('%s:%s', 'Encuesta callback', "find codigo_convocatoria $codigo_convocatoria"));
 			}
-			$call->apply($user);
+			$call->apply($user, $userSurvey);
 
 			// Send apply message
 			if(in_array($this->codigo_encuesta, [RedBavaria::$mujer, RedBavaria::$transicion, RedBavaria::$abierta, RedBavaria::$reto, RedBavaria::$climatica])) {
@@ -444,13 +434,36 @@ class Encuesta extends Model {
    	}
 
    	/**
+	 * Custom resource and module.
+	 */
+   	public function getResource(Request $request)
+	{
+		$response = new \stdClass();
+		$response->module = null;
+		$response->resource = null;
+
+		if($request->has('codigo_convocatoria')) {
+			// Decrypt src-params
+			list($codigo_convocatoria) = TuProyecto::decryptSrcParams($request->codigo_convocatoria);
+			if(!$codigo_convocatoria || !is_numeric($codigo_convocatoria)) {
+				throw new \Exception(sprintf('%s:%s', 'Encuesta resource', "decryptSrcParams codigo_convocatoria $codigo_convocatoria"));
+			}
+
+	 		$response->module = Modulo::getModule('calls');
+	 		$response->resource = $codigo_convocatoria;
+		}
+
+		return $response;
+	}
+
+	 /**
 	 * Custom custom store.
 	 */
-   	public function calculateScore(Usuario $user)
+   	public function calculateScore(UsuarioEncuesta $userSurvey)
 	{
 		$score = 0;
 		if(in_array($this->codigo_encuesta, [Innpulsa::$challenge])) {
-			$score = Innpulsa::scoreChallenge_1($user);
+			$score = Innpulsa::scoreChallenge_1($userSurvey);
 		}
 		return $score;
 	}

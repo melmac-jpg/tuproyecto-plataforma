@@ -273,10 +273,11 @@ class Convocatoria extends Model {
 		return $object;
 	}
 
-	public function apply(Usuario $user)
+	public function apply(Usuario $user, UsuarioEncuesta $userSurvey)
 	{
 		// Register call
 		$register = new RegistroConvocatoria;
+		$register->codigo_usuario_encuesta = $userSurvey->codigo_usuario_encuesta;
 		$register->codigo_convocatoria = $this->codigo_convocatoria;
 		$register->codigo_usuario = $user->codigo_usuario;
 		$register->codigo_estado = Estado::getState('active');

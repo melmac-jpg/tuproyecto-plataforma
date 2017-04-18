@@ -65,7 +65,7 @@ app || (app = {});
 			'register(/)': 'initRegister',
 			'notificaciones(/)': 'getNotificationMain',
 			'discusion/:discusion': 'getDiscussion',
-			'evaluacion/:evaluacion(?*queryString)': 'getEvaluationProject',
+			'evaluacion/:evaluacion': 'getEvaluationProject',
 			'evaluacion(/)(?*queryString)': 'getEvaluationProjectsMain',
 			'step/compromiso/:compromiso/edit': 'getCommitmentMiddleware'
 		},
@@ -1382,13 +1382,11 @@ app || (app = {});
 		/**
 		* show view evaluator
 		*/
-		getEvaluationProject: function (projectEval, queryString) {
-
-			var queries = this.parseQueryString(queryString);
+		getEvaluationProject: function (evaluation) {
 
 			this.projectEvaluationModel = new app.ProjectEvaluationModel();
-			this.projectEvaluationModel.idAttribute = 'nickname_usuario';
-			this.projectEvaluationModel.set({'nickname_usuario': projectEval}, {'silent':true});
+			this.projectEvaluationModel.set({'url_asignacion_jurado': evaluation}, {'silent':true});
+
 
             if ( this.evaluationProjectDetailView instanceof Backbone.View ){
                 this.evaluationProjectDetailView.stopListening();
@@ -1396,9 +1394,7 @@ app || (app = {});
             }
 
             this.evaluationProjectDetailView = new app.EvaluationProjectDetailView({ model: this.projectEvaluationModel });
-            this.projectEvaluationModel.fetch({
-                data: {phase: queries.phase}
-            });
+            this.projectEvaluationModel.fetch();
 		},
 
 		/**
