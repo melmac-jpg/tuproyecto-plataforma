@@ -630,6 +630,7 @@ app || (app = {});
 
 				// merge answer results
 				if( _.isArray(resp.respuestas) )
+					console.log( 'store::', _this.surveyQuestions.fullCollection, resp.respuestas );
 					_this.surveyQuestions.fullCollection.set(resp.respuestas, {merge:true, add:false, remove:false});
 
 				// redirect to
