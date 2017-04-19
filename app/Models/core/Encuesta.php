@@ -359,15 +359,34 @@ class Encuesta extends Model {
    	}
 
    	/**
-	 * Standby response resource.
+	 * Custom validate before insert.
 	 */
-   	public function standby(Usuario $user, Request $request)
+   	public function validate(UsuarioEncuesta $userSurvey, $request)
 	{
 		$response = new \stdClass();
-		UsuarioEncuesta::where('codigo_usuario', $user->codigo_usuario)->where('codigo_encuesta', $this->codigo_encuesta)->update(['codigo_estado' => Estado::getState('pending')]);
+		$response->success = false;
 
+		// Others surveys
+		if(in_array($this->codigo_encuesta, [Innpulsa::$challenge])) {
+			// Aldea valid apply first challenge
+			$valid = Innpulsa::validFirstChallenge($userSurvey, $request);
+			if(!$valid->success) {
+				$response->error = $valid->data;
+				return $response;
+			}
+
+		}else if(in_array($this->codigo_encuesta, [Terpel::$challenge])) {
+			// Terpel valid apply challenge
+			$valid = Terpel::validApplyChallenge($userSurvey, $request);
+			if(!$valid->success) {
+				$response->error = $valid->data;
+				return $response;
+			}
+		}
+
+		$response->success = true;
 		return $response;
-   	}
+	}
 
    	/**
 	 * Custom actions before insert.
@@ -410,24 +429,6 @@ class Encuesta extends Model {
 			}
 			$response->data = $user;
 
-		}else{
-			// Others surveys
-			if(in_array($this->codigo_encuesta, [Innpulsa::$challenge])) {
-				// Aldea valid apply first challenge
-				$valid = Innpulsa::validFirstChallenge($this, $request);
-				if(!$valid->success) {
-					$response->data = $valid->data;
-					return $response;
-				}
-
-			}else if(in_array($this->codigo_encuesta, [Terpel::$challenge])) {
-				// Terpel valid apply challenge
-				$valid = Terpel::validApplyChallenge($this, $request);
-				if(!$valid->success) {
-					$response->data = $valid->data;
-					return $response;
-				}
-			}
 		}
 		$response->success = true;
 		return $response;

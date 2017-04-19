@@ -67,51 +67,50 @@ class Innpulsa
  	 * @var Array request $request
  	 * @var Encuesta $survey data
 	 */
-	public static function validFirstChallenge(Encuesta $survey, $request)
+	public static function validFirstChallenge(UsuarioEncuesta $userSurvey, $request)
 	{
 		$response = new \stdClass();
 		$response->success = true;
 
-		// Valid user
-		// Decrypt src-params
-		if(isset($request['codigo_usuario']) && $request['codigo_usuario'] != '')
-		{
-			list($codigo_usuario) = TuProyecto::decryptSrcParams($request['codigo_usuario']);
-			if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
+		// // Valid user
+		// // Decrypt src-params
+		// if(isset($request['codigo_usuario']) && $request['codigo_usuario'] != '')
+		// {
+		// 	list($codigo_usuario) = TuProyecto::decryptSrcParams($request['codigo_usuario']);
+		// 	if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
+		// 		$response->success = false;
+		// 		$response->data = trans('app.exception');
+		// 		return $response;
+		// 	}
+
+		// Get user entity
+		$query = Usuario::query();
+		$query->select('entidad.codigo_entidad', 'entidad.codigo_usuario', 'entidad.codigo_clase_empre_insti');
+		$query->join('core.entidad', 'usuario.codigo_usuario', '=', 'entidad.codigo_usuario');
+		$query->where('usuario.codigo_usuario', $userSurvey->codigo_usuario);
+		$user = $query->first();
+
+		if(!$user instanceof Usuario) {
+			$response->success = false;
+			$response->data = trans('app.exception');
+			return $response;
+		}
+
+		// Empresas Aldea
+		if($user->codigo_clase_empre_insti == 2) {
+			// Numero contacto
+			if(isset($request['pregunta_1232']) && (trim($request['pregunta_1232']) == '' || trim($request['pregunta_1232']) == '____-__-__')) {
 				$response->success = false;
-				$response->data = trans('app.exception');
+				$response->data = "Por favor ingrese fecha de constitución legal de la Empresa (registro ante la Cámara de Comercio). ";
 				return $response;
 			}
 
-			// Get user entity
-			$query = Usuario::query();
-			$query->select('entidad.codigo_entidad', 'entidad.codigo_usuario', 'entidad.codigo_clase_empre_insti');
-			$query->join('core.entidad', 'usuario.codigo_usuario', '=', 'entidad.codigo_usuario');
-			$query->where('usuario.codigo_usuario', $codigo_usuario);
-			$user = $query->first();
-
-			if(!$user instanceof Usuario) {
+			// Fecha registro empresa
+			$error = "La fecha de constitución legal de la Empresa (registro ante la Cámara de Comercio) no puede ser mayor a %s. (Valor actual %s)";
+			if(isset($request['pregunta_1232']) && ($request['pregunta_1232'] == '' || $request['pregunta_1232'] > date('Y-m-d'))) {
 				$response->success = false;
-				$response->data = trans('app.exception');
+				$response->data = sprintf($error, date('Y-m-d'), $request['pregunta_1232']);
 				return $response;
-			}
-
-			// Empresas Aldea
-			if($user->codigo_clase_empre_insti == 2) {
-				// Numero contacto
-				if(isset($request['pregunta_1232']) && (trim($request['pregunta_1232']) == '' || trim($request['pregunta_1232']) == '____-__-__')) {
-					$response->success = false;
-					$response->data = "Por favor ingrese fecha de constitución legal de la Empresa (registro ante la Cámara de Comercio). ";
-					return $response;
-				}
-
-				// Fecha registro empresa
-				$error = "La fecha de constitución legal de la Empresa (registro ante la Cámara de Comercio) no puede ser mayor a %s. (Valor actual %s)";
-				if(isset($request['pregunta_1232']) && $request['pregunta_1232'] != '' && $request['pregunta_1232'] > date('Y-m-d')) {
-					$response->success = false;
-					$response->data = sprintf($error, date('Y-m-d'), $request['pregunta_1232']);
-					return $response;
-				}
 			}
 		}
 
@@ -181,7 +180,7 @@ class Innpulsa
 
 		// Fecha inicio operacion
 		$error = "La fecha en la que la empresa o negocio inició operaciones no puede ser mayor a %s. (Valor actual %s)";
-		if(isset($request['pregunta_1231']) && $request['pregunta_1231'] != '' && $request['pregunta_1231'] > date('Y-m-d')) {
+		if(isset($request['pregunta_1231']) && ($request['pregunta_1231'] == '' || $request['pregunta_1231'] > date('Y-m-d'))) {
 			$response->success = false;
 			$response->data = sprintf($error, date('Y-m-d'), $request['pregunta_1231']);
 			return $response;
@@ -194,7 +193,7 @@ class Innpulsa
 			return $response;
 		}
 
-		// Numero contacto
+		// Numero celular contacto
 		if(isset($request['pregunta_1226']) && ($request['pregunta_1226'] == '' || strlen(trim($request['pregunta_1226'])) != 10)) {
 			$response->success = false;
 			$response->data = "Por favor ingrese un número celular de contacto válido, (Indicativo operador) + Número de celular.";

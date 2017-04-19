@@ -97,8 +97,15 @@ class EncuestaController extends Controller
 			if(Auth::check() || (isset($user) && $user instanceof Usuario))
 			{
 				if($request->has('codigo_usuario_encuesta')) {
-					dd('Ingreso por aca');
+					// Detail form
+					list($codigo_usuario_encuesta) = TuProyecto::decryptSrcParams($request->codigo_usuario_encuesta);
+					if(!$codigo_usuario_encuesta || !is_numeric($codigo_usuario_encuesta)) {
+						abort(403);
+					}
+					$userSurvey = UsuarioEncuesta::find($codigo_usuario_encuesta);
+
 				}else{
+					// Active form
 					$codigo_usuario = (isset($user) && $user instanceof Usuario) ? $user->codigo_usuario : Auth::user()->codigo_usuario;
 					$resource = $survey->getResource($request);
 
@@ -164,25 +171,17 @@ class EncuestaController extends Controller
 			$questions = $survey->questions()->where('pregunta_encuesta.codigo_estado', Estado::getState('active'))->get();
 			if($questions->count()) {
 
-				// custom actions before insert survey
+				// Custom actions before insert survey
 				try {
+					// Resources
+					$userSurvey = $user = null;
+
+					// Before
 					$result = $survey->before($request->all());
 					if(!$result->success){
 						return response()->json(['success' => false, 'errors' => $result->data]);
 					}
 
-					// Overwrite redirect_to custom
-					if(isset($result->redirect_to)) {
-						$response->redirect_to = $result->redirect_to;
-					}
-
-					// Overwrite message custom
-					if(isset($result->message)) {
-						$response->message = $result->message;
-					}
-
-					// Validate and define user
-					$user = null;
 					// User manual
 					if($request->has('codigo_usuario')) {
 						// Decrypt src-params
@@ -206,6 +205,46 @@ class EncuestaController extends Controller
 						}
 					}
 
+					// Usuario encuesta
+					if($request->has('codigo_usuario_encuesta')) {
+						// Decrypt src-params
+						list($codigo_usuario_encuesta) = TuProyecto::decryptSrcParams($request->codigo_usuario_encuesta);
+						if(!$codigo_usuario_encuesta || !is_numeric($codigo_usuario_encuesta)) {
+							throw new \Exception(sprintf('%s:%s', 'Encuesta usuario encuesta', "decryptSrcParams codigo_usuario_encuesta $codigo_usuario_encuesta"));
+						}
+
+						$userSurvey = UsuarioEncuesta::find($codigo_usuario_encuesta);
+						$user = Usuario::find($userSurvey->codigo_usuario);
+
+					}else{
+						$resource = $survey->getResource($request);
+						if(is_null($resource->resource) || is_null($resource->module)) {
+							throw new \Exception(sprintf('%s:%s', 'Encuesta resource', "No es posible definir modulo ($resource->resource) y recurso ($resource->module)"));
+						}
+
+						$userSurvey = UsuarioEncuesta::where('codigo_encuesta', $survey->codigo_encuesta)->where('codigo_usuario', $user->codigo_usuario)->where('codigo_modulo', $resource->module)->where('id_recurso', $resource->resource)->where('codigo_estado', Estado::getState('active'))->first();
+						if(!$userSurvey instanceof UsuarioEncuesta) {
+							$userSurvey = new UsuarioEncuesta;
+							$userSurvey->codigo_encuesta = $survey->codigo_encuesta;
+							$userSurvey->codigo_usuario = $user->codigo_usuario;
+							$userSurvey->codigo_modulo = $resource->module;
+							$userSurvey->id_recurso = $resource->resource;
+							$userSurvey->codigo_estado = Estado::getState('active');
+							$userSurvey->fecha_usuario_encuesta = date('Y-m-d');
+							$userSurvey->hora_usuario_encuesta = date('H:i:s');
+							$userSurvey->save();
+						}
+					}
+
+					if(!$userSurvey instanceof UsuarioEncuesta) {
+						throw new \Exception(sprintf('%s:%s', 'Encuesta resource', "No es posible definir usuario encuesta"));
+					}
+
+					// Validations
+					$result = $survey->validate($userSurvey, $request->all());
+					if(!$result->success){
+						return response()->json(['success' => false, 'errors' => $result->error]);
+					}
 				}catch(\Exception $e){
 					Log::error($e->getMessage());
 					return response()->json(['success' => false, 'errors' => Lang::get('app.exception')]);
@@ -214,37 +253,6 @@ class EncuestaController extends Controller
 				// Init save survey
 				DB::beginTransaction();
 				try {
-					// Resource
-					$resource = $module = null;
-					if($request->has('codigo_convocatoria')) {
-						// Decrypt src-params
-						list($codigo_convocatoria) = TuProyecto::decryptSrcParams($request->codigo_convocatoria);
-						if(!$codigo_convocatoria || !is_numeric($codigo_convocatoria)) {
-							throw new \Exception(sprintf('%s:%s', 'Encuesta resource', "decryptSrcParams codigo_convocatoria $codigo_convocatoria"));
-						}
-
-				 		$resource = $codigo_convocatoria;
-				 		$module = Modulo::getModule('calls');
-					}
-
-					if(is_null($resource) || is_null($module)) {
-						throw new \Exception(sprintf('%s:%s', 'Encuesta resource', "No es posible definir modulo ($resource) y recurso ($module)"));
-					}
-
-					// Valid usuario encuesta
-					$userSurvey = UsuarioEncuesta::where('codigo_encuesta', $survey->codigo_encuesta)->where('codigo_usuario', $user->codigo_usuario)->where('codigo_modulo', $module)->where('id_recurso', $resource)->where('codigo_estado', Estado::getState('active'))->first();
-					if(!$userSurvey instanceof UsuarioEncuesta) {
-						$userSurvey = new UsuarioEncuesta;
-						$userSurvey->codigo_encuesta = $survey->codigo_encuesta;
-						$userSurvey->codigo_usuario = $user->codigo_usuario;
-						$userSurvey->codigo_modulo = $module;
-						$userSurvey->id_recurso = $resource;
-						$userSurvey->codigo_estado = Estado::getState('active');
-						$userSurvey->fecha_usuario_encuesta = date('Y-m-d');
-						$userSurvey->hora_usuario_encuesta = date('H:i:s');
-						$userSurvey->save();
-					}
-
                     foreach ($questions as $question)
 					{
 						// Prepare answer response
@@ -439,20 +447,6 @@ class EncuestaController extends Controller
 						$survey->callback($user, $request, $userSurvey);
 					}
 
-					// Custom actions standby insert survey
-					if ($request->has('continue_after')) {
-						$result = $survey->standby($user, $request);
-						// Overwrite redirect_to custom on standby
-						if(isset($result->redirect_to)) {
-							$response->redirect_to = $result->redirect_to;
-						}
-
-						// Overwrite message custom on standby
-						if(isset($result->message)) {
-							$response->message = $result->message;
-						}
-					}
-
 					$response->success = true;
 					$response->respuestas = $answers;
 
@@ -504,7 +498,7 @@ class EncuestaController extends Controller
 	 * @param  string  $url
 	 * @return \Illuminate\Http\Response
 	 */
-	public function revision(Request $request, $url, $user)
+	public function revision(Request $request, $url, $userSurvey)
 	{
 		$survey = Encuesta::getSurveyUrl($url);
 		if(!$survey instanceof Encuesta) {
@@ -512,13 +506,13 @@ class EncuestaController extends Controller
 		}
 
 		// Decrypt src-params
-		list($codigo_usuario) = TuProyecto::decryptSrcParams($user);
-		if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
+		list($codigo_usuario_encuesta) = TuProyecto::decryptSrcParams($userSurvey);
+		if(!$codigo_usuario_encuesta || !is_numeric($codigo_usuario_encuesta)) {
 			abort(403);
 		}
 
-		$user = Usuario::find($codigo_usuario);
-		if(!$user instanceof Usuario) {
+		$userSurvey = UsuarioEncuesta::find($codigo_usuario_encuesta);
+		if(!$userSurvey instanceof UsuarioEncuesta) {
 			abort(404);
 		}
 
