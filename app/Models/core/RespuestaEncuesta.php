@@ -19,7 +19,7 @@ class RespuestaEncuesta extends Model
     public $timestamps = false;
 
     public static function buildAnswer(Collection $arAnswers, $tipo_pregunta, $codigo_pregunta)
-    {    	
+    {
     	$respuesta = null;
        	switch ($tipo_pregunta) {
 			case PreguntaEncuesta::getType('open'):
@@ -58,7 +58,7 @@ class RespuestaEncuesta extends Model
 		return $respuesta;
     }
 
-    public static function getUserResponseSurvey($user_code, $survey_code)
+    public static function getUserResponseSurvey(UsuarioEncuesta $userSurvey)
     {
     	return RespuestaEncuesta::select(
     			'pe.codigo_pregunta_encuesta as question_id',
@@ -76,8 +76,7 @@ class RespuestaEncuesta extends Model
     		->join('core.pregunta_encuesta as pe','respuesta_encuesta.codigo_pregunta_encuesta','=','pe.codigo_pregunta_encuesta')
     		->leftjoin('core.opcion_encuesta as ro','respuesta_encuesta.codigo_opcion_encuesta','=','ro.codigo_opcion_encuesta')
     		->leftjoin('core.opcion_encuesta as oex','respuesta_encuesta.cor_codigo_opcion_encuesta','=','oex.codigo_opcion_encuesta')
-            ->where('respuesta_encuesta.codigo_usuario', '=', $user_code)
-            ->where('pe.codigo_encuesta', '=', $survey_code)
+            ->where('respuesta_encuesta.codigo_usuario_encuesta', '=', $userSurvey->codigo_usuario_encuesta)
             ->where('pe.codigo_estado', '=', Estado::getState('active'))
             ->orderby('pe.numero_pregunta_encuesta','ASC')
         ->get();

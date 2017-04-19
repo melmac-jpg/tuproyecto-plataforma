@@ -553,33 +553,33 @@ class EncuestaController extends Controller
 	{
 		if($request->ajax())
     	{
-			if($request->has('codigo_usuario') && $request->has('codigo_encuesta'))
+			if($request->has('codigo_usuario_encuesta'))
     		{
 				// Decrypt src-params
-	            list($codigo_usuario) = TuProyecto::decryptSrcParams($request->codigo_usuario);
-	            if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
+	            list($codigo_usuario_encuesta) = TuProyecto::decryptSrcParams($request->codigo_usuario_encuesta);
+	            if(!$codigo_usuario_encuesta || !is_numeric($codigo_usuario_encuesta)) {
 	                abort(403);
 	            }
-	            $user = Usuario::find($codigo_usuario);
-	            if(!$user instanceof Usuario){
+
+	            $userSurvey = UsuarioEncuesta::find($codigo_usuario_encuesta);
+	            if(!$userSurvey instanceof UsuarioEncuesta){
 	            	abort(403);
 	            }
 
-	            // Decrypt src-params
-	            list($codigo_encuesta) = TuProyecto::decryptSrcParams($request->codigo_encuesta);
-	            if(!$codigo_encuesta || !is_numeric($codigo_encuesta)) {
-	                abort(403);
+	            $user = Usuario::find($userSurvey->codigo_usuario);
+	            if(!$user instanceof Usuario) {
+	            	abort(403);
 	            }
 
 	            // Get data
-        		$answers = RespuestaEncuesta::getUserResponseSurvey($user->codigo_usuario, $codigo_encuesta);
+        		$answers = RespuestaEncuesta::getUserResponseSurvey($userSurvey);
 
         		// Prepare response
         		$response = new \stdClass();
-				switch ($codigo_encuesta) {
+				switch ($userSurvey->codigo_encuesta) {
 					case Innpulsa::$challenge:
 						$response->identificacion_usuario = $user->identificacion_usuario;
-						$response->report = Innpulsa::aldeaReport($answers, $user);
+						$response->report = Innpulsa::aldeaReport($answers, $userSurvey);
 					break;
 				}
 

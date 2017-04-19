@@ -20,7 +20,6 @@ app || (app = {});
         parameters: {
         	dataFilter: {},
         	'content-review': null,
-			'codigo_usuario': 0,
 			'owner': false
         },
 
@@ -92,9 +91,7 @@ app || (app = {});
 
 				window.Misc.setSpinner( $elToRender );
 				$.get( window.Misc.urlFull( Route.route('encuesta.informe') ), {
-
-					'codigo_usuario': this.parameters['codigo_usuario'],
-					'codigo_encuesta': this.model.get('codigo_encuesta')
+					'codigo_usuario_encuesta': this.model.get('codigo_usuario_encuesta')
 
 				}, this.responseDataReview).always(function() {
 
