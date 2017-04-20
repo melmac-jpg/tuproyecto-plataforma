@@ -99,11 +99,10 @@ app || (app = {});
 		*/
 		addOne: function (callModel) {
 
-		   var view = new app.ProjectProgramItemView({
+		   	var view = new app.ProjectProgramItemView({
 				model: callModel,
 				parameters: {
 					'content-review': this.$('#content-review-program-project'),
-					'codigo_usuario': this.parameters.entityModel ? this.parameters.entityModel.get('codigo_usuario') : 0,
 					'owner': this.parameters.entityModel ?
 								(this.parameters.entityModel.get('owner') || this.parameters.entityModel.get('creator')) : false,
 					dataFilter: this.parameters.dataFilter

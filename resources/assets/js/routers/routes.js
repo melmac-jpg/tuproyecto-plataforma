@@ -59,13 +59,13 @@ app || (app = {});
 			'grupo/:grupo(/:tab)': 'getGroup',
 			'grupo(/)(?*queryString)': 'getGroupMain',
 			'encuesta/:survey(?*queryString)': 'getSurvey',
-			'encuesta/revision/:survey/:encriptuser': 'getSurveyReview',
+			'encuesta/revision/:survey/:usersurvey': 'getSurveyReview',
 			'confirmar/persona/:user': 'getStepProfile',
 			'confirmar/entidad/:user': 'getConfirmProfileEntity',
 			'register(/)': 'initRegister',
 			'notificaciones(/)': 'getNotificationMain',
 			'discusion/:discusion': 'getDiscussion',
-			'evaluacion/:evaluacion(?*queryString)': 'getEvaluationProject',
+			'evaluacion/:evaluacion': 'getEvaluationProject',
 			'evaluacion(/)(?*queryString)': 'getEvaluationProjectsMain',
 			'step/compromiso/:compromiso/edit': 'getCommitmentMiddleware'
 		},
@@ -1152,7 +1152,7 @@ app || (app = {});
 		* get survey preview
 		* @param survey
 		*/
-		getSurveyReview: function (survey, encriptuser) {
+		getSurveyReview: function (survey, usersurvey) {
 
 			this.surveyModel = new app.SurveyModel();
 			this.surveyModel.idAttribute = 'url_encuesta';
@@ -1163,9 +1163,9 @@ app || (app = {});
 				this.surveyPreview.undelegateEvents();
 			}
 
-			this.surveyPreview = new app.SurveyReview( {model:this.surveyModel, parameters: {'pageSize': 100}} );
+			this.surveyPreview = new app.SurveyReview({ model:this.surveyModel });
 
-			this.surveyModel.fetch({ data:{'codigo_usuario':encriptuser} });
+			this.surveyModel.fetch({ data:{'codigo_usuario_encuesta' : usersurvey} });
 		},
 
 		/**
@@ -1382,13 +1382,11 @@ app || (app = {});
 		/**
 		* show view evaluator
 		*/
-		getEvaluationProject: function (projectEval, queryString) {
-
-			var queries = this.parseQueryString(queryString);
+		getEvaluationProject: function (evaluation) {
 
 			this.projectEvaluationModel = new app.ProjectEvaluationModel();
-			this.projectEvaluationModel.idAttribute = 'nickname_usuario';
-			this.projectEvaluationModel.set({'nickname_usuario': projectEval}, {'silent':true});
+			this.projectEvaluationModel.set({'url_asignacion_jurado': evaluation}, {'silent':true});
+
 
             if ( this.evaluationProjectDetailView instanceof Backbone.View ){
                 this.evaluationProjectDetailView.stopListening();
@@ -1396,9 +1394,7 @@ app || (app = {});
             }
 
             this.evaluationProjectDetailView = new app.EvaluationProjectDetailView({ model: this.projectEvaluationModel });
-            this.projectEvaluationModel.fetch({
-                data: {phase: queries.phase}
-            });
+            this.projectEvaluationModel.fetch();
 		},
 
 		/**

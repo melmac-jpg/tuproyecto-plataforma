@@ -170,8 +170,6 @@ class TuProyecto
 		// Path Home
 		$breadcrumbs[] = (object) ['title' => trans('app.home'), 'url' => url('/'), 'type' => 'home', 'current' => false, 'unavailable' => false];
 
-		// dd($routes);
-
 		$path_url = '';
 		foreach ($routes as $route) {
 			if($route) {

@@ -154,7 +154,7 @@ return [
 		Aws\Laravel\AwsServiceProvider::class,
 		Zizaco\Entrust\EntrustServiceProvider::class,
 		Barryvdh\DomPDF\ServiceProvider::class,
- 		// Jenssegers\Mongodb\MongodbServiceProvider::class
+ 		Jenssegers\Mongodb\MongodbServiceProvider::class
 	],
 
 	/*
@@ -203,10 +203,8 @@ return [
 		'URL'       => Illuminate\Support\Facades\URL::class,
 		'Validator' => Illuminate\Support\Facades\Validator::class,
 		'View'      => Illuminate\Support\Facades\View::class,
-
 		'Form'      => Illuminate\Html\FormFacade::class,
 		'HTML'      => Illuminate\Html\HtmlFacade::class,
-
 		'Socialite' => Laravel\Socialite\Facades\Socialite::class,
 		'Image'     => Intervention\Image\Facades\Image::class,
 		'AWS'       => Aws\Laravel\AwsFacade::class,

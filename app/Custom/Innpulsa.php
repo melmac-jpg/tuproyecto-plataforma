@@ -8,7 +8,7 @@ use TuProyecto;
 
 use Auth, Log, DB, URL, SendEmail, Lang;
 
-use App\Usuario, App\Encuesta, App\SectorInteres, App\RespuestaEncuesta, App\Estado, App\RegistroFaseUsuario, App\GrupoItemEval, App\ResultadoEvaluacionEmprendimiento;
+use App\Usuario, App\Encuesta, App\SectorInteres, App\RespuestaEncuesta, App\Estado, App\RegistroFaseUsuario, App\GrupoItemEval, App\ResultadoEvaluacionEmprendimiento, App\AsignacionJurado, App\UsuarioEncuesta, App\RegistroConvocatoria;
 
 class Innpulsa
 {
@@ -67,51 +67,39 @@ class Innpulsa
  	 * @var Array request $request
  	 * @var Encuesta $survey data
 	 */
-	public static function validFirstChallenge(Encuesta $survey, $request)
+	public static function validFirstChallenge(UsuarioEncuesta $userSurvey, $request)
 	{
 		$response = new \stdClass();
 		$response->success = true;
 
-		// Valid user
-		// Decrypt src-params
-		if(isset($request['codigo_usuario']) && $request['codigo_usuario'] != '')
-		{
-			list($codigo_usuario) = TuProyecto::decryptSrcParams($request['codigo_usuario']);
-			if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
+		// Get user entity
+		$query = Usuario::query();
+		$query->select('entidad.codigo_entidad', 'entidad.codigo_usuario', 'entidad.codigo_clase_empre_insti');
+		$query->join('core.entidad', 'usuario.codigo_usuario', '=', 'entidad.codigo_usuario');
+		$query->where('usuario.codigo_usuario', $userSurvey->codigo_usuario);
+		$user = $query->first();
+
+		if(!$user instanceof Usuario) {
+			$response->success = false;
+			$response->data = trans('app.exception');
+			return $response;
+		}
+
+		// Empresas Aldea
+		if($user->codigo_clase_empre_insti == 2) {
+			// Numero contacto
+			if(isset($request['pregunta_1232']) && (trim($request['pregunta_1232']) == '' || trim($request['pregunta_1232']) == '____-__-__')) {
 				$response->success = false;
-				$response->data = trans('app.exception');
+				$response->data = "Por favor ingrese fecha de constitución legal de la Empresa (registro ante la Cámara de Comercio). ";
 				return $response;
 			}
 
-			// Get user entity
-			$query = Usuario::query();
-			$query->select('entidad.codigo_entidad', 'entidad.codigo_usuario', 'entidad.codigo_clase_empre_insti');
-			$query->join('core.entidad', 'usuario.codigo_usuario', '=', 'entidad.codigo_usuario');
-			$query->where('usuario.codigo_usuario', $codigo_usuario);
-			$user = $query->first();
-
-			if(!$user instanceof Usuario) {
+			// Fecha registro empresa
+			$error = "La fecha de constitución legal de la Empresa (registro ante la Cámara de Comercio) no puede ser mayor a %s. (Valor actual %s)";
+			if(isset($request['pregunta_1232']) && ($request['pregunta_1232'] == '' || $request['pregunta_1232'] > date('Y-m-d'))) {
 				$response->success = false;
-				$response->data = trans('app.exception');
+				$response->data = sprintf($error, date('Y-m-d'), $request['pregunta_1232']);
 				return $response;
-			}
-
-			// Empresas Aldea
-			if($user->codigo_clase_empre_insti == 2) {
-				// Numero contacto
-				if(isset($request['pregunta_1232']) && (trim($request['pregunta_1232']) == '' || trim($request['pregunta_1232']) == '____-__-__')) {
-					$response->success = false;
-					$response->data = "Por favor ingrese fecha de constitución legal de la Empresa (registro ante la Cámara de Comercio). ";
-					return $response;
-				}
-
-				// Fecha registro empresa
-				$error = "La fecha de constitución legal de la Empresa (registro ante la Cámara de Comercio) no puede ser mayor a %s. (Valor actual %s)";
-				if(isset($request['pregunta_1232']) && $request['pregunta_1232'] != '' && $request['pregunta_1232'] > date('Y-m-d')) {
-					$response->success = false;
-					$response->data = sprintf($error, date('Y-m-d'), $request['pregunta_1232']);
-					return $response;
-				}
 			}
 		}
 
@@ -119,9 +107,9 @@ class Innpulsa
 		$data = [
 			// ['ano' => 2013, 'ventas' => 'pregunta_1239', 'activos' => 'pregunta_1390_opcion_1921_campo_1824', 'pasivos' => 'pregunta_1391_opcion_1924_campo_1833', 'patrimonio' => 'pregunta_1392_opcion_1928_campo_1839', 'pyg' => 'pregunta_1393_opcion_1842_campo_1856'],
 
-			['ano' => 2014, 'ventas' => 'pregunta_1258', 'activos' => 'pregunta_1390_opcion_1921_campo_1825', 'pasivos' => 'pregunta_1391_opcion_1924_campo_1834', 'patrimonio' => 'pregunta_1392_opcion_1928_campo_1840', 'pyg' => 'pregunta_1393_opcion_1842_campo_1857'],
+			['ano' => 2015, 'ventas' => 'pregunta_1258', 'activos' => 'pregunta_1390_opcion_1921_campo_1825', 'pasivos' => 'pregunta_1391_opcion_1924_campo_1834', 'patrimonio' => 'pregunta_1392_opcion_1928_campo_1840', 'pyg' => 'pregunta_1393_opcion_1842_campo_1857'],
 
-			['ano' => 2015, 'ventas' => 'pregunta_1259', 'activos' => 'pregunta_1390_opcion_1921_campo_1826', 'pasivos' => 'pregunta_1391_opcion_1924_campo_1835', 'patrimonio' => 'pregunta_1392_opcion_1928_campo_1841', 'pyg' => 'pregunta_1393_opcion_1842_campo_1858']
+			['ano' => 2016, 'ventas' => 'pregunta_1259', 'activos' => 'pregunta_1390_opcion_1921_campo_1826', 'pasivos' => 'pregunta_1391_opcion_1924_campo_1835', 'patrimonio' => 'pregunta_1392_opcion_1928_campo_1841', 'pyg' => 'pregunta_1393_opcion_1842_campo_1858']
 		];
 
 		$error = "Tu producto (bien o servicio innovador) registra ventas (%s) para el año %s, por favor ingrese información de %s para este período.";
@@ -181,7 +169,7 @@ class Innpulsa
 
 		// Fecha inicio operacion
 		$error = "La fecha en la que la empresa o negocio inició operaciones no puede ser mayor a %s. (Valor actual %s)";
-		if(isset($request['pregunta_1231']) && $request['pregunta_1231'] != '' && $request['pregunta_1231'] > date('Y-m-d')) {
+		if(isset($request['pregunta_1231']) && ($request['pregunta_1231'] == '' || $request['pregunta_1231'] > date('Y-m-d'))) {
 			$response->success = false;
 			$response->data = sprintf($error, date('Y-m-d'), $request['pregunta_1231']);
 			return $response;
@@ -194,21 +182,12 @@ class Innpulsa
 			return $response;
 		}
 
-		// Numero contacto
+		// Numero celular contacto
 		if(isset($request['pregunta_1226']) && ($request['pregunta_1226'] == '' || strlen(trim($request['pregunta_1226'])) != 10)) {
 			$response->success = false;
 			$response->data = "Por favor ingrese un número celular de contacto válido, (Indicativo operador) + Número de celular.";
 			return $response;
 		}
-
-		// Validacion ano cierre contable
-		$error = "El ultimo año de cierre financiero no puede ser mayor a %s. (Valor actual %s)";
-		if(isset($request['pregunta_1493']) && $request['pregunta_1493'] != '' && $request['pregunta_1493'] > date('Y')) {
-			$response->success = false;
-			$response->data = sprintf($error, date('Y'), $request['pregunta_1493']);
-			return $response;
-		}
-
 		return $response;
 	}
 
@@ -216,7 +195,7 @@ class Innpulsa
 	 * Custom data report.
 	 *
 	 */
-	public static function aldeaReport(Collection $answers, Usuario $user)
+	public static function aldeaReport(Collection $answers, UsuarioEncuesta $userSurvey)
 	{
 		$report = new \stdClass();
 		// Empresa
@@ -228,9 +207,9 @@ class Innpulsa
 		$report->data_financial_management = self::getResultScoreFinancialManagement($answers);
 		$report->data_commercial_management = self::getResultScoreCommercialManagement($answers);
 		$report->data_production_management = self::getResultScoreProductionManagement($answers);
-		$report->data_general = self::getResultGeneral($answers, $user, $report);
+		$report->data_general = self::getResultGeneral($answers, $userSurvey, $report);
 
-		// Financiero
+		// // Financiero
 		$report->cash_flow = self::getCashFlow($answers);
 		@$report->ebita_2014 = $answers->where('question_id', 1393)->where('option_code_x', 1857)->where('option_code_y', 1934)->first()->answer;
 		@$report->ebita_2015 = $answers->where('question_id', 1393)->where('option_code_x', 1858)->where('option_code_y', 1934)->first()->answer;
@@ -242,7 +221,7 @@ class Innpulsa
 		return $report;
 	}
 
-	public static function getResultGeneral(Collection $answers, Usuario $user, $report)
+	public static function getResultGeneral(Collection $answers, UsuarioEncuesta $userSurvey, $report)
 	{
 		$result = new \stdClass();
 		$texto_respuesta = '';
@@ -253,16 +232,16 @@ class Innpulsa
 		$query->select(DB::raw("initcap(owner.nombre_usuario) as nombre_usuario"), 'owner.correo_electronico as correo_electronico');
 		$query->join('core.entidad', 'usuario.codigo_usuario', '=', 'entidad.codigo_usuario');
 		$query->join('seguridad.usuario as owner', 'entidad.seg_codigo_usuario', '=', 'owner.codigo_usuario');
-		$query->where('usuario.codigo_usuario', $user->codigo_usuario);
+		$query->where('usuario.codigo_usuario', $userSurvey->codigo_usuario);
 		$founder = $query->first();
 
 		// Proxima aplicacion
 		$query = RegistroFaseUsuario::query();
-		$query->join('core.fase', 'registro_fase_usuario.codigo_fase', '=', 'fase.codigo_fase');
-		$query->join('core.convocatoria','fase.codigo_convocatoria', '=', 'convocatoria.codigo_convocatoria');
+        $query->join('core.registro_convocatoria', 'registro_fase_usuario.codigo_registro_convocatoria', '=', 'registro_convocatoria.codigo_registro_convocatoria');
+		$query->join('core.convocatoria','registro_convocatoria.codigo_convocatoria', '=', 'convocatoria.codigo_convocatoria');
 		$query->join('seguridad.usuario','registro_fase_usuario.codigo_usuario', '=', 'usuario.codigo_usuario');
-        $query->where('usuario.codigo_usuario', $user->codigo_usuario);
-        $query->where('convocatoria.codigo_convocatoria', self::$program_challenge);
+        $query->where('registro_convocatoria.codigo_usuario_encuesta', $userSurvey->codigo_usuario_encuesta);
+        $query->where('registro_convocatoria.codigo_convocatoria', self::$program_challenge);
         $query->where('registro_fase_usuario.codigo_fase', self::$stage_challenge);
         $registered = $query->first();
         $proximo_registro = date('Y-m-d', strtotime('+3 month', strtotime($registered->fecha_registro_fase_usuario)));
@@ -298,176 +277,21 @@ class Innpulsa
 			<p>Te invitamos a seguir adelante y a  incluir mejoras que le aporten un mayor valor a tu oferta y te diferencien de la competencia, y a su vez, te permitan tener una mejor percepción de tus clientes.</p>";
 
 		// Scoring reto 1
-		$query = RespuestaEncuesta::query();
-        $query->select(
-            DB::raw('
-                SUM(
-                    puntaje_opcion_encuesta +
-                    (CASE WHEN (pregunta_encuesta.codigo_pregunta_encuesta = 1395 and respuesta_encuesta.codigo_opcion_encuesta = 1851)
-                        THEN ( CASE
-                            WHEN (
-                                (SELECT COALESCE(r1260.texto_respuesta_encuesta::double precision, 0)
-                                FROM core.respuesta_encuesta as r1260
-                                WHERE r1260.codigo_usuario = respuesta_encuesta.codigo_usuario and r1260.codigo_pregunta_encuesta = 1260) >= 300000
-                            )
-                            THEN 7.5 ELSE -7.5
-                        END)
-                    ELSE 0 END) +
-                    (CASE WHEN (pregunta_encuesta.codigo_pregunta_encuesta = 1256 and respuesta_encuesta.codigo_opcion_encuesta = 1668)
-                        THEN ( CASE
-                            WHEN (
-                                (
-                                    SELECT SUM(COALESCE(resp.texto_respuesta_encuesta::double precision, 0)) FROM core.respuesta_encuesta as resp
-                                    WHERE resp.codigo_usuario = respuesta_encuesta.codigo_usuario
-                                    and resp.codigo_pregunta_encuesta in (1258, 1259, 1260)
-                                ) < 300000
-                            )
-                            THEN -100 ELSE 0
-                        END)
-                        ELSE 0 END) +
-                    (CASE WHEN (pregunta_encuesta.codigo_pregunta_encuesta = 1395 and respuesta_encuesta.codigo_opcion_encuesta = 1851)
-                            THEN (
-                                CASE WHEN (
-                                    (
-                                        (SELECT SUM(COALESCE(resp.texto_respuesta_encuesta::double precision, 0))
-                                        FROM core.respuesta_encuesta as resp WHERE resp.codigo_usuario = respuesta_encuesta.codigo_usuario
-                                        and ( resp.codigo_pregunta_encuesta = 1236 or
-                                            (resp.codigo_pregunta_encuesta = 1393 and resp.codigo_opcion_encuesta = 1842
-                                                and resp.cor_codigo_opcion_encuesta in (1856, 1857, 1858) )
-                                        )
-                                        ) < 300000
-                                    )
-                                    AND
-                                    (
-                                        (SELECT SUM(COALESCE(resp.texto_respuesta_encuesta::double precision, 0))
-                                        FROM core.respuesta_encuesta as resp WHERE resp.codigo_usuario = respuesta_encuesta.codigo_usuario
-                                        and resp.codigo_pregunta_encuesta in (1258, 1259, 1260)
-                                        ) < 300000
-                                    )
-                                ) THEN -100 ELSE 0 END)
-                            ELSE 0 END
-                        )
-                ) AS total_evaluation
-            ')
-        );
-        $query->join('core.pregunta_encuesta', 'respuesta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
-        $query->leftjoin('core.opcion_encuesta','respuesta_encuesta.codigo_opcion_encuesta','=','opcion_encuesta.codigo_opcion_encuesta');
-
-        $query->where('pregunta_encuesta.codigo_encuesta', self::$challenge);
-        $query->where('respuesta_encuesta.codigo_usuario', $user->codigo_usuario);
-        $query->whereIn('pregunta_encuesta.codigo_pregunta_encuesta', [1245, 1246, 1247, 1248, 1249, 1250, 1251, 1252, 1253, 1254, 1256, 1395]);
-        $query->where('respuesta_encuesta.codigo_estado', Estado::getState('active'));
-        $scoring = $query->first();
+		$scoring_1 = $userSurvey->puntaje_total_encuesta;
 
         // Scoring reto 1.2
-		$query = RegistroFaseUsuario::query();
-    	$query->select('rango_superior_eval_fase', 'rango_inferior_eval_fase',
-           DB::raw(
-                "(CASE fase.codigo_fase WHEN 150 THEN (
-                    SELECT ROUND(SUM( ( t.evaluacion + t.scoring ) / t.divisor ), 2)
-                    FROM (
-                        SELECT codigo_grupo_item_eval,
-                        SUM( COALESCE(valor_opc_eval_pregunta, 0) ) AS evaluacion,
-                        (CASE codigo_grupo_item_eval
-                            WHEN 1 THEN (
-                                SELECT SUM(puntaje_opcion_encuesta)
-                                FROM core.respuesta_encuesta
-                                INNER JOIN core.pregunta_encuesta ON respuesta_encuesta.codigo_pregunta_encuesta = pregunta_encuesta.codigo_pregunta_encuesta
-                                LEFT JOIN core.opcion_encuesta ON respuesta_encuesta.codigo_opcion_encuesta = opcion_encuesta.codigo_opcion_encuesta
-                                WHERE pregunta_encuesta.codigo_encuesta = 49
-                                AND respuesta_encuesta.codigo_usuario = registro_fase_usuario.codigo_usuario
-                                AND pregunta_encuesta.codigo_pregunta_encuesta in (1245, 1249, 1246, 1247)
-                                AND respuesta_encuesta.codigo_estado = 8
-                            )
-                            WHEN 2 THEN (
-                                    SELECT SUM(
-                                        (CASE pregunta_encuesta.codigo_pregunta_encuesta
-                                            WHEN 1395
-                                            THEN (
-                                                (CASE WHEN (pregunta_encuesta.codigo_pregunta_encuesta = 1395 and respuesta_encuesta.codigo_opcion_encuesta = 1851)
-                                                    THEN ( CASE
-                                                        WHEN (
-                                                            (SELECT COALESCE(r1260.texto_respuesta_encuesta::double precision, 0)
-                                                                FROM core.respuesta_encuesta as r1260
-                                                                WHERE r1260.codigo_usuario = respuesta_encuesta.codigo_usuario and r1260.codigo_pregunta_encuesta = 1260
-                                                            ) >= 300000
-                                                        )
-                                                    THEN 7.5 ELSE -7.5 END)
-                                                ELSE 0 END)
-                                            )
-                                            ELSE puntaje_opcion_encuesta
-                                        END)
-                                    )
-                                FROM core.respuesta_encuesta
-                                INNER JOIN core.pregunta_encuesta ON respuesta_encuesta.codigo_pregunta_encuesta = pregunta_encuesta.codigo_pregunta_encuesta
-                                LEFT JOIN core.opcion_encuesta ON respuesta_encuesta.codigo_opcion_encuesta = opcion_encuesta.codigo_opcion_encuesta
-                                WHERE pregunta_encuesta.codigo_encuesta = 49
-                                AND respuesta_encuesta.codigo_usuario = registro_fase_usuario.codigo_usuario
-                                AND pregunta_encuesta.codigo_pregunta_encuesta in (1252, 1253, 1248, 1395)
-                                AND respuesta_encuesta.codigo_estado = 8
-                            )
-                            WHEN 3 THEN (
-                                SELECT SUM(puntaje_opcion_encuesta)
-                                FROM core.respuesta_encuesta
-                                INNER JOIN core.pregunta_encuesta ON respuesta_encuesta.codigo_pregunta_encuesta = pregunta_encuesta.codigo_pregunta_encuesta
-                                LEFT JOIN core.opcion_encuesta ON respuesta_encuesta.codigo_opcion_encuesta = opcion_encuesta.codigo_opcion_encuesta
-                                WHERE pregunta_encuesta.codigo_encuesta = 49
-                                AND respuesta_encuesta.codigo_usuario = registro_fase_usuario.codigo_usuario
-                                AND pregunta_encuesta.codigo_pregunta_encuesta in (1254, 1395, 1256)
-                                AND respuesta_encuesta.codigo_estado = 8
-                            )
-                            WHEN 4 THEN (
-                                SELECT SUM(puntaje_opcion_encuesta)
-                                FROM core.respuesta_encuesta
-                                INNER JOIN core.pregunta_encuesta ON respuesta_encuesta.codigo_pregunta_encuesta = pregunta_encuesta.codigo_pregunta_encuesta
-                                LEFT JOIN core.opcion_encuesta ON respuesta_encuesta.codigo_opcion_encuesta = opcion_encuesta.codigo_opcion_encuesta
-                                WHERE pregunta_encuesta.codigo_encuesta = 49
-                                AND respuesta_encuesta.codigo_usuario = registro_fase_usuario.codigo_usuario
-                                AND pregunta_encuesta.codigo_pregunta_encuesta in (1250, 1251)
-                                AND respuesta_encuesta.codigo_estado = 8
-                            )
-                        ELSE 0 END) AS scoring,
-                        (CASE codigo_grupo_item_eval
-                            WHEN 1 THEN 2
-                            WHEN 2 THEN 2
-                        ELSE 1 END) AS divisor
-
-                        FROM core.item_evaluacion_emprendimiento
-                        LEFT JOIN core.evaluacion_item_emprendimiento ON evaluacion_item_emprendimiento.codigo_item_evaluacion = item_evaluacion_emprendimiento.codigo_item_evaluacion
-                        LEFT JOIN core.resultado_evaluacion_emprendimiento ON resultado_evaluacion_emprendimiento.codigo_resultado_evaluacion = evaluacion_item_emprendimiento.codigo_resultado_evaluacion
-                        LEFT JOIN core.opc_eval_pregunta ON evaluacion_item_emprendimiento.valor_evaluacion_item = opc_eval_pregunta.codigo_opc_eval_pregunta
-
-                        WHERE
-                        item_evaluacion_emprendimiento.codigo_evaluacion_emprendimiento = 9
-                        AND (resultado_evaluacion_emprendimiento.seg_codigo_usuario = registro_fase_usuario.codigo_usuario OR seg_codigo_usuario IS NULL)
-
-                        GROUP BY codigo_grupo_item_eval
-                        ORDER BY codigo_grupo_item_eval
-                    ) AS t
-                )
-            END) AS total_evaluation")
-        );
-
-        $query->join('core.fase', 'registro_fase_usuario.codigo_fase', '=', 'fase.codigo_fase');
-        $query->join('seguridad.usuario as entity', 'registro_fase_usuario.codigo_usuario', '=', 'entity.codigo_usuario');
-        $query->join('core.entidad', 'entity.codigo_usuario', '=', 'entidad.codigo_usuario');
-        $query->join('seguridad.usuario as person', 'entidad.seg_codigo_usuario', '=', 'person.codigo_usuario');
-        $query->leftJoin('core.persona', 'person.codigo_usuario', '=', 'persona.codigo_usuario');
-        $query->join('core.convocatoria', 'fase.codigo_convocatoria', '=', 'convocatoria.codigo_convocatoria');
-        $query->join('core.convocatoria_institucion', function($join) {
-            $join->on('convocatoria.codigo_convocatoria', '=', 'convocatoria_institucion.codigo_convocatoria')
-                ->where('convocatoria_institucion.codigo_institucion', '=', 51)
-                ->where('convocatoria_institucion.codigo_estado', '=', Estado::getState('active'));
-        });
-        $query->join('core.clase_emprendimiento_insti', 'entidad.codigo_clase_empre_insti', '=', 'clase_emprendimiento_insti.codigo_clase_empre_insti');
-        $query->join('core.clase_emprendimiento', 'clase_emprendimiento_insti.codigo_clase_emprendimiento', '=', 'clase_emprendimiento.codigo_clase_emprendimiento');
-        $query->where('convocatoria.codigo_convocatoria', self::$program_challenge);
-        $query->where('registro_fase_usuario.codigo_usuario', $user->codigo_usuario);
-        $query->where('fase.codigo_fase', Innpulsa::$stage_challenge_1_2);
+        $query = RegistroFaseUsuario::query();
+        $query->select('rango_superior_eval_fase', 'rango_inferior_eval_fase', 'puntaje_total_eval_emprendi');
+        $query->join('core.registro_convocatoria', 'registro_fase_usuario.codigo_registro_convocatoria', '=', 'registro_convocatoria.codigo_registro_convocatoria');
+        $query->join('core.asignacion_jurado', 'registro_fase_usuario.codigo_registro_fase_usuario', '=', 'asignacion_jurado.codigo_registro_fase_usuario');
+        $query->join('core.resultado_evaluacion_emprendimiento', 'asignacion_jurado.codigo_asignacion_jurado', '=', 'resultado_evaluacion_emprendimiento.codigo_asignacion_jurado');
+        $query->where('registro_convocatoria.codigo_usuario_encuesta', $userSurvey->codigo_usuario_encuesta);
+        $query->where('registro_convocatoria.codigo_convocatoria', self::$program_challenge);
+        $query->where('registro_fase_usuario.codigo_fase', self::$stage_challenge_1_2);
         $scoring_1_2 = $query->first();
 
         // Validaciones
-		if($scoring->total_evaluation <= $registered->rango_inferior_eval_fase || ($scoring_1_2 != null && ($scoring_1_2->total_evaluation < $scoring_1_2->rango_inferior_eval_fase || $scoring_1_2->total_evaluation > $scoring_1_2->rango_superior_eval_fase)))
+		if($scoring_1 <= $registered->rango_inferior_eval_fase || ($scoring_1_2 != null && ($scoring_1_2->puntaje_total_eval_emprendi < $scoring_1_2->rango_inferior_eval_fase || $scoring_1_2->puntaje_total_eval_emprendi > $scoring_1_2->rango_superior_eval_fase)))
 		{
 			// Carta no pasan
 			$texto_carta = sprintf($carta, $founder->nombre_usuario, '
@@ -542,11 +366,11 @@ class Innpulsa
 
 		$result->texto_carta = $texto_carta;
 		$result->texto_respuesta = $texto_respuesta;
-		$result->oportunidades = self::getOportunidades($answers, $scoring, $report);
+		$result->oportunidades = self::getOportunidades($answers, $report);
 		return $result;
 	}
 
-	public static function getOportunidades(Collection $answers, $scoring, $report)
+	public static function getOportunidades(Collection $answers, $report)
 	{
 		$oportunidades = $cursos = [];
 
@@ -1337,19 +1161,20 @@ class Innpulsa
 		return $interpretation_financial_reasons;
 	}
 
-	public static function averageGroup($groupItem, $user) {
-
-		switch ($groupItem->codigo_grupo_item_eval) :
+	public static function averageGroup(GrupoItemEval $group, RegistroFaseUsuario $register)
+	{
+		switch ($group->codigo_grupo_item_eval) :
 		    // Evaluacion reto 1.2
 		    case GrupoItemEval::getGroup('average_differential'):
-
 			    $query = RespuestaEncuesta::query();
 		        $query->join('core.pregunta_encuesta', 'respuesta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
+		        $query->join('core.usuario_encuesta', 'respuesta_encuesta.codigo_usuario_encuesta', '=', 'usuario_encuesta.codigo_usuario_encuesta');
+		        $query->join('core.registro_convocatoria', 'usuario_encuesta.codigo_usuario_encuesta', '=', 'registro_convocatoria.codigo_usuario_encuesta');
 		        $query->leftjoin('core.opcion_encuesta','respuesta_encuesta.codigo_opcion_encuesta','=','opcion_encuesta.codigo_opcion_encuesta');
-		        $query->where('pregunta_encuesta.codigo_encuesta', self::$challenge);
-		        $query->where('respuesta_encuesta.codigo_usuario', $user);
 		        $query->whereIn('pregunta_encuesta.codigo_pregunta_encuesta', [1245, 1249, 1246, 1247]);
 		        $query->where('respuesta_encuesta.codigo_estado', Estado::getState('active'));
+		        $query->where('pregunta_encuesta.codigo_encuesta', self::$challenge);
+		        $query->where('registro_convocatoria.codigo_registro_convocatoria', $register->codigo_registro_convocatoria);
 		        return $query->sum('puntaje_opcion_encuesta');
 		    break;
 
@@ -1365,7 +1190,10 @@ class Innpulsa
 										WHEN (
 											(SELECT COALESCE(r1260.texto_respuesta_encuesta::double precision, 0)
 												FROM core.respuesta_encuesta as r1260
-												WHERE r1260.codigo_usuario = respuesta_encuesta.codigo_usuario and r1260.codigo_pregunta_encuesta = 1260
+												INNER JOIN core.usuario_encuesta as ue1260 ON r1260.codigo_usuario_encuesta = ue1260.codigo_usuario_encuesta
+												INNER JOIN core.registro_convocatoria as rc1260 ON ue1260.codigo_usuario_encuesta = rc1260.codigo_usuario_encuesta
+												WHERE rc1260.codigo_registro_convocatoria = registro_convocatoria.codigo_registro_convocatoria AND r1260.codigo_pregunta_encuesta = 1260
+
 											) >= 300000
 										)
 									THEN 7.5 ELSE -7.5 END)
@@ -1376,11 +1204,13 @@ class Innpulsa
 		           	)
 		        );
 		        $query->join('core.pregunta_encuesta', 'respuesta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
+		        $query->join('core.usuario_encuesta', 'respuesta_encuesta.codigo_usuario_encuesta', '=', 'usuario_encuesta.codigo_usuario_encuesta');
+		        $query->join('core.registro_convocatoria', 'usuario_encuesta.codigo_usuario_encuesta', '=', 'registro_convocatoria.codigo_usuario_encuesta');
 		        $query->leftjoin('core.opcion_encuesta','respuesta_encuesta.codigo_opcion_encuesta','=','opcion_encuesta.codigo_opcion_encuesta');
 		        $query->where('pregunta_encuesta.codigo_encuesta', self::$challenge);
-		        $query->where('respuesta_encuesta.codigo_usuario', $user);
 		        $query->whereIn('pregunta_encuesta.codigo_pregunta_encuesta', [1395, 1252, 1253, 1248]);
 		        $query->where('respuesta_encuesta.codigo_estado', Estado::getState('active'));
+		        $query->where('registro_convocatoria.codigo_registro_convocatoria', $register->codigo_registro_convocatoria);
 		        $scoring = $query->first();
 		        return $scoring->total_average_commercial;
 		    break;
@@ -1388,22 +1218,26 @@ class Innpulsa
 		    case GrupoItemEval::getGroup('validation_commercial'):
 		    	$query = RespuestaEncuesta::query();
 		        $query->join('core.pregunta_encuesta', 'respuesta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
+		        $query->join('core.usuario_encuesta', 'respuesta_encuesta.codigo_usuario_encuesta', '=', 'usuario_encuesta.codigo_usuario_encuesta');
+		        $query->join('core.registro_convocatoria', 'usuario_encuesta.codigo_usuario_encuesta', '=', 'registro_convocatoria.codigo_usuario_encuesta');
 		        $query->leftjoin('core.opcion_encuesta','respuesta_encuesta.codigo_opcion_encuesta','=','opcion_encuesta.codigo_opcion_encuesta');
 		        $query->where('pregunta_encuesta.codigo_encuesta', self::$challenge);
-		        $query->where('respuesta_encuesta.codigo_usuario', $user);
 		        $query->whereIn('pregunta_encuesta.codigo_pregunta_encuesta', [1254, 1395, 1256]);
 		        $query->where('respuesta_encuesta.codigo_estado', Estado::getState('active'));
+		        $query->where('registro_convocatoria.codigo_registro_convocatoria', $register->codigo_registro_convocatoria);
 		        return $query->sum('puntaje_opcion_encuesta');
 		    break;
 
 		    case GrupoItemEval::getGroup('average_work_team'):
 				$query = RespuestaEncuesta::query();
 		        $query->join('core.pregunta_encuesta', 'respuesta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
+		        $query->join('core.usuario_encuesta', 'respuesta_encuesta.codigo_usuario_encuesta', '=', 'usuario_encuesta.codigo_usuario_encuesta');
+		        $query->join('core.registro_convocatoria', 'usuario_encuesta.codigo_usuario_encuesta', '=', 'registro_convocatoria.codigo_usuario_encuesta');
 		        $query->leftjoin('core.opcion_encuesta','respuesta_encuesta.codigo_opcion_encuesta','=','opcion_encuesta.codigo_opcion_encuesta');
 		        $query->where('pregunta_encuesta.codigo_encuesta', self::$challenge);
-		        $query->where('respuesta_encuesta.codigo_usuario', $user);
 		        $query->whereIn('pregunta_encuesta.codigo_pregunta_encuesta', [1250, 1251]);
 		        $query->where('respuesta_encuesta.codigo_estado', Estado::getState('active'));
+		        $query->where('registro_convocatoria.codigo_registro_convocatoria', $register->codigo_registro_convocatoria);
 		        return $query->sum('puntaje_opcion_encuesta');
 		    break;
 
@@ -1414,10 +1248,10 @@ class Innpulsa
 		        $query->join('core.item_evaluacion_emprendimiento', 'evaluacion_item_emprendimiento.codigo_item_evaluacion', '=', 'item_evaluacion_emprendimiento.codigo_item_evaluacion');
 		        $query->join('core.asignacion_jurado', 'asignacion_jurado.codigo_asignacion_jurado', '=', 'resultado_evaluacion_emprendimiento.codigo_asignacion_jurado');
 				$query->join('core.registro_fase_usuario', 'registro_fase_usuario.codigo_registro_fase_usuario', '=', 'asignacion_jurado.codigo_registro_fase_usuario');
-				$query->where('registro_fase_usuario.codigo_usuario', $user);
 				$query->where('resultado_evaluacion_emprendimiento.codigo_evaluacion_emprendimiento', 10);
 				$query->where('resultado_evaluacion_emprendimiento.codigo_usuario', Auth::user()->codigo_usuario);
 				$query->where('item_evaluacion_emprendimiento.codigo_grupo_item_eval', GrupoItemEval::getGroup('enterprising_team'));
+				$query->where('registro_fase_usuario.codigo_registro_fase_usuario', $register->codigo_registro_fase_usuario);
 				return round(($query->sum('puntaje_resul_eval_empren') / 40) * 100);
 		    break;
 
@@ -1427,10 +1261,10 @@ class Innpulsa
 		        $query->join('core.item_evaluacion_emprendimiento', 'evaluacion_item_emprendimiento.codigo_item_evaluacion', '=', 'item_evaluacion_emprendimiento.codigo_item_evaluacion');
 				$query->join('core.asignacion_jurado', 'asignacion_jurado.codigo_asignacion_jurado', '=', 'resultado_evaluacion_emprendimiento.codigo_asignacion_jurado');
 				$query->join('core.registro_fase_usuario', 'registro_fase_usuario.codigo_registro_fase_usuario', '=', 'asignacion_jurado.codigo_registro_fase_usuario');
-				$query->where('registro_fase_usuario.codigo_usuario', $user);
 				$query->where('resultado_evaluacion_emprendimiento.codigo_evaluacion_emprendimiento', 10);
 				$query->where('resultado_evaluacion_emprendimiento.codigo_usuario', Auth::user()->codigo_usuario);
 				$query->where('item_evaluacion_emprendimiento.codigo_grupo_item_eval', GrupoItemEval::getGroup('market'));
+				$query->where('registro_fase_usuario.codigo_registro_fase_usuario', $register->codigo_registro_fase_usuario);
 				return round(($query->sum('puntaje_resul_eval_empren') / 25) * 100);
 		    break;
 
@@ -1440,10 +1274,10 @@ class Innpulsa
 		        $query->join('core.item_evaluacion_emprendimiento', 'evaluacion_item_emprendimiento.codigo_item_evaluacion', '=', 'item_evaluacion_emprendimiento.codigo_item_evaluacion');
 		        $query->join('core.asignacion_jurado', 'asignacion_jurado.codigo_asignacion_jurado', '=', 'resultado_evaluacion_emprendimiento.codigo_asignacion_jurado');
 				$query->join('core.registro_fase_usuario', 'registro_fase_usuario.codigo_registro_fase_usuario', '=', 'asignacion_jurado.codigo_registro_fase_usuario');
-				$query->where('registro_fase_usuario.codigo_usuario', $user);
 				$query->where('resultado_evaluacion_emprendimiento.codigo_evaluacion_emprendimiento', 10);
 				$query->where('resultado_evaluacion_emprendimiento.codigo_usuario', Auth::user()->codigo_usuario);
 				$query->where('item_evaluacion_emprendimiento.codigo_grupo_item_eval', GrupoItemEval::getGroup('product'));
+				$query->where('registro_fase_usuario.codigo_registro_fase_usuario', $register->codigo_registro_fase_usuario);
 				return round(($query->sum('puntaje_resul_eval_empren') / 25) * 100);
 		    break;
 
@@ -1453,10 +1287,10 @@ class Innpulsa
 		        $query->join('core.item_evaluacion_emprendimiento', 'evaluacion_item_emprendimiento.codigo_item_evaluacion', '=', 'item_evaluacion_emprendimiento.codigo_item_evaluacion');
 		        $query->join('core.asignacion_jurado', 'asignacion_jurado.codigo_asignacion_jurado', '=', 'resultado_evaluacion_emprendimiento.codigo_asignacion_jurado');
 				$query->join('core.registro_fase_usuario', 'registro_fase_usuario.codigo_registro_fase_usuario', '=', 'asignacion_jurado.codigo_registro_fase_usuario');
-				$query->where('registro_fase_usuario.codigo_usuario', $user);
 				$query->where('resultado_evaluacion_emprendimiento.codigo_evaluacion_emprendimiento', 10);
 				$query->where('resultado_evaluacion_emprendimiento.codigo_usuario', Auth::user()->codigo_usuario);
 				$query->where('item_evaluacion_emprendimiento.codigo_grupo_item_eval', GrupoItemEval::getGroup('productive_chains'));
+				$query->where('registro_fase_usuario.codigo_registro_fase_usuario', $register->codigo_registro_fase_usuario);
 				return round(($query->sum('puntaje_resul_eval_empren') / 10) * 100);
 		    break;
 
@@ -1466,9 +1300,9 @@ class Innpulsa
 		endswitch;
 	}
 
-	public static function generalAverageGroup($groupItem, $user) {
+	public static function generalAverageGroup(GrupoItemEval $group, RegistroFaseUsuario $register) {
 
-		switch ($groupItem->codigo_grupo_item_eval) :
+		switch ($group->codigo_grupo_item_eval) :
 		    // Evaluacion reto 2
 		    case GrupoItemEval::getGroup('enterprising_team'):
 				$query = ResultadoEvaluacionEmprendimiento::query();
@@ -1477,9 +1311,9 @@ class Innpulsa
 		        $query->join('core.opc_eval_pregunta', 'opc_eval_pregunta.codigo_opc_eval_pregunta', '=', 'evaluacion_item_emprendimiento.valor_evaluacion_item');
 		        $query->join('core.asignacion_jurado', 'asignacion_jurado.codigo_asignacion_jurado', '=', 'resultado_evaluacion_emprendimiento.codigo_asignacion_jurado');
 				$query->join('core.registro_fase_usuario', 'registro_fase_usuario.codigo_registro_fase_usuario', '=', 'asignacion_jurado.codigo_registro_fase_usuario');
-				$query->where('registro_fase_usuario.codigo_usuario', $user);
 				$query->where('resultado_evaluacion_emprendimiento.codigo_evaluacion_emprendimiento', 10);
 				$query->where('item_evaluacion_emprendimiento.codigo_grupo_item_eval', GrupoItemEval::getGroup('enterprising_team'));
+				$query->where('registro_fase_usuario.codigo_registro_fase_usuario', $register->codigo_registro_fase_usuario);
 				return round( ( ($query->sum('valor_opc_eval_pregunta') / 3) / 40) * 100);
 		    break;
 
@@ -1490,9 +1324,9 @@ class Innpulsa
 		        $query->join('core.opc_eval_pregunta', 'opc_eval_pregunta.codigo_opc_eval_pregunta', '=', 'evaluacion_item_emprendimiento.valor_evaluacion_item');
 				$query->join('core.asignacion_jurado', 'asignacion_jurado.codigo_asignacion_jurado', '=', 'resultado_evaluacion_emprendimiento.codigo_asignacion_jurado');
 				$query->join('core.registro_fase_usuario', 'registro_fase_usuario.codigo_registro_fase_usuario', '=', 'asignacion_jurado.codigo_registro_fase_usuario');
-				$query->where('registro_fase_usuario.codigo_usuario', $user);
 				$query->where('resultado_evaluacion_emprendimiento.codigo_evaluacion_emprendimiento', 10);
 				$query->where('item_evaluacion_emprendimiento.codigo_grupo_item_eval', GrupoItemEval::getGroup('market'));
+				$query->where('registro_fase_usuario.codigo_registro_fase_usuario', $register->codigo_registro_fase_usuario);
 				return round( ( ($query->sum('valor_opc_eval_pregunta') / 3) / 25) * 100);
 		    break;
 
@@ -1503,9 +1337,9 @@ class Innpulsa
 		        $query->join('core.opc_eval_pregunta', 'opc_eval_pregunta.codigo_opc_eval_pregunta', '=', 'evaluacion_item_emprendimiento.valor_evaluacion_item');
 		        $query->join('core.asignacion_jurado', 'asignacion_jurado.codigo_asignacion_jurado', '=', 'resultado_evaluacion_emprendimiento.codigo_asignacion_jurado');
 				$query->join('core.registro_fase_usuario', 'registro_fase_usuario.codigo_registro_fase_usuario', '=', 'asignacion_jurado.codigo_registro_fase_usuario');
-				$query->where('registro_fase_usuario.codigo_usuario', $user);
 				$query->where('resultado_evaluacion_emprendimiento.codigo_evaluacion_emprendimiento', 10);
 				$query->where('item_evaluacion_emprendimiento.codigo_grupo_item_eval', GrupoItemEval::getGroup('product'));
+				$query->where('registro_fase_usuario.codigo_registro_fase_usuario', $register->codigo_registro_fase_usuario);
 				return round( ( ($query->sum('valor_opc_eval_pregunta') / 3) / 25) * 100);
 		    break;
 
@@ -1516,9 +1350,9 @@ class Innpulsa
 		        $query->join('core.opc_eval_pregunta', 'opc_eval_pregunta.codigo_opc_eval_pregunta', '=', 'evaluacion_item_emprendimiento.valor_evaluacion_item');
 		        $query->join('core.asignacion_jurado', 'asignacion_jurado.codigo_asignacion_jurado', '=', 'resultado_evaluacion_emprendimiento.codigo_asignacion_jurado');
 				$query->join('core.registro_fase_usuario', 'registro_fase_usuario.codigo_registro_fase_usuario', '=', 'asignacion_jurado.codigo_registro_fase_usuario');
-				$query->where('registro_fase_usuario.codigo_usuario', $user);
 				$query->where('resultado_evaluacion_emprendimiento.codigo_evaluacion_emprendimiento', 10);
 				$query->where('item_evaluacion_emprendimiento.codigo_grupo_item_eval', GrupoItemEval::getGroup('productive_chains'));
+				$query->where('registro_fase_usuario.codigo_registro_fase_usuario', $register->codigo_registro_fase_usuario);
 				return round( ( ($query->sum('valor_opc_eval_pregunta') / 3) / 10) * 100);
 		    break;
 
@@ -1531,7 +1365,7 @@ class Innpulsa
 	/**
 	 * Custom scoring reto 1.
 	 */
-	public static function scoreChallenge_1(Usuario $user)
+	public static function scoreChallenge_1(UsuarioEncuesta $userSurvey)
 	{
 		$query = RespuestaEncuesta::query();
         $query->select(
@@ -1543,7 +1377,9 @@ class Innpulsa
                             WHEN (
                                 (SELECT COALESCE(r1260.texto_respuesta_encuesta::double precision, 0)
                                 FROM core.respuesta_encuesta as r1260
-                                WHERE r1260.codigo_usuario = respuesta_encuesta.codigo_usuario and r1260.codigo_pregunta_encuesta = 1260) >= 300000
+                                WHERE r1260.codigo_usuario = respuesta_encuesta.codigo_usuario
+                                AND r1260.codigo_usuario_encuesta = respuesta_encuesta.codigo_usuario_encuesta
+                                AND r1260.codigo_pregunta_encuesta = 1260) >= 300000
                             )
                             THEN 7.5 ELSE -7.5
                         END)
@@ -1554,7 +1390,8 @@ class Innpulsa
                                 (
                                     SELECT SUM(COALESCE(resp.texto_respuesta_encuesta::double precision, 0)) FROM core.respuesta_encuesta as resp
                                     WHERE resp.codigo_usuario = respuesta_encuesta.codigo_usuario
-                                    and resp.codigo_pregunta_encuesta in (1258, 1259, 1260)
+                                    AND resp.codigo_usuario_encuesta = respuesta_encuesta.codigo_usuario_encuesta
+                                    AND resp.codigo_pregunta_encuesta in (1258, 1259, 1260)
                                 ) < 300000
                             )
                             THEN -100 ELSE 0
@@ -1565,8 +1402,10 @@ class Innpulsa
                                 CASE WHEN (
                                     (
                                         (SELECT SUM(COALESCE(resp.texto_respuesta_encuesta::double precision, 0))
-                                        FROM core.respuesta_encuesta as resp WHERE resp.codigo_usuario = respuesta_encuesta.codigo_usuario
-                                        and ( resp.codigo_pregunta_encuesta = 1236 or
+                                        FROM core.respuesta_encuesta as resp
+                                        WHERE resp.codigo_usuario = respuesta_encuesta.codigo_usuario
+                                        AND resp.codigo_usuario_encuesta = respuesta_encuesta.codigo_usuario_encuesta
+                                        AND ( resp.codigo_pregunta_encuesta = 1236 or
                                             (resp.codigo_pregunta_encuesta = 1393 and resp.codigo_opcion_encuesta = 1842
                                                 and resp.cor_codigo_opcion_encuesta in (1856, 1857, 1858) )
                                         )
@@ -1575,8 +1414,10 @@ class Innpulsa
                                     AND
                                     (
                                         (SELECT SUM(COALESCE(resp.texto_respuesta_encuesta::double precision, 0))
-                                        FROM core.respuesta_encuesta as resp WHERE resp.codigo_usuario = respuesta_encuesta.codigo_usuario
-                                        and resp.codigo_pregunta_encuesta in (1258, 1259, 1260)
+                                        FROM core.respuesta_encuesta as resp
+                                        WHERE resp.codigo_usuario = respuesta_encuesta.codigo_usuario
+                                        AND resp.codigo_usuario_encuesta = respuesta_encuesta.codigo_usuario_encuesta
+                                        AND resp.codigo_pregunta_encuesta in (1258, 1259, 1260)
                                         ) < 300000
                                     )
                                 ) THEN -100 ELSE 0 END)
@@ -1586,17 +1427,16 @@ class Innpulsa
             ')
         );
         $query->join('core.pregunta_encuesta', 'respuesta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
-        $query->where('pregunta_encuesta.codigo_encuesta', self::$challenge);
-        $query->where('respuesta_encuesta.codigo_usuario', $user->codigo_usuario);
         $query->whereIn('pregunta_encuesta.codigo_pregunta_encuesta', [1245, 1246, 1247, 1248, 1249, 1250, 1251, 1252, 1253, 1254, 1256, 1395]);
         $query->where('respuesta_encuesta.codigo_estado', Estado::getState('active'));
+        $query->where('respuesta_encuesta.codigo_usuario_encuesta', $userSurvey->codigo_usuario_encuesta);
         return $query->pluck('total_evaluation');
 	}
 
 	/**
 	 * Custom scoring reto 1.2.
 	 */
-	public static function scoreChallenge_1_2(Usuario $user)
+	public static function scoreChallenge_1_2(RegistroFaseUsuario $register)
 	{
 		// Scoring reto 1.2
 		$query = RegistroFaseUsuario::query();
@@ -1612,8 +1452,10 @@ class Innpulsa
                                 SELECT SUM(puntaje_respuesta_encuesta)
                                 FROM core.respuesta_encuesta
                                 INNER JOIN core.pregunta_encuesta ON respuesta_encuesta.codigo_pregunta_encuesta = pregunta_encuesta.codigo_pregunta_encuesta
-                                WHERE pregunta_encuesta.codigo_encuesta = 49
-                                AND respuesta_encuesta.codigo_usuario = registro_fase_usuario.codigo_usuario
+                                INNER JOIN core.usuario_encuesta ON respuesta_encuesta.codigo_usuario_encuesta = usuario_encuesta.codigo_usuario_encuesta
+								INNER JOIN core.registro_convocatoria ON usuario_encuesta.codigo_usuario_encuesta = registro_convocatoria.codigo_usuario_encuesta
+                                WHERE registro_fase_usuario.codigo_registro_convocatoria = registro_convocatoria.codigo_registro_convocatoria
+                                AND pregunta_encuesta.codigo_encuesta = 49
                                 AND pregunta_encuesta.codigo_pregunta_encuesta in (1245, 1249, 1246, 1247)
                                 AND respuesta_encuesta.codigo_estado = 8
                             )
@@ -1627,7 +1469,11 @@ class Innpulsa
                                                         WHEN (
                                                             (SELECT COALESCE(r1260.texto_respuesta_encuesta::double precision, 0)
                                                                 FROM core.respuesta_encuesta as r1260
-                                                                WHERE r1260.codigo_usuario = respuesta_encuesta.codigo_usuario and r1260.codigo_pregunta_encuesta = 1260
+                                                                INNER JOIN core.usuario_encuesta as ue1260 ON r1260.codigo_usuario_encuesta = ue1260.codigo_usuario_encuesta
+																INNER JOIN core.registro_convocatoria as rc1260 ON ue1260.codigo_usuario_encuesta = rc1260.codigo_usuario_encuesta
+                                                                WHERE
+                                                                rc1260.codigo_registro_convocatoria = registro_convocatoria.codigo_registro_convocatoria
+                                                                AND r1260.codigo_pregunta_encuesta = 1260
                                                             ) >= 300000
                                                         )
                                                     THEN 7.5 ELSE -7.5 END)
@@ -1638,8 +1484,10 @@ class Innpulsa
                                     )
                                 FROM core.respuesta_encuesta
                                 INNER JOIN core.pregunta_encuesta ON respuesta_encuesta.codigo_pregunta_encuesta = pregunta_encuesta.codigo_pregunta_encuesta
-                                WHERE pregunta_encuesta.codigo_encuesta = 49
-                                AND respuesta_encuesta.codigo_usuario = registro_fase_usuario.codigo_usuario
+                                INNER JOIN core.usuario_encuesta ON respuesta_encuesta.codigo_usuario_encuesta = usuario_encuesta.codigo_usuario_encuesta
+								INNER JOIN core.registro_convocatoria ON usuario_encuesta.codigo_usuario_encuesta = registro_convocatoria.codigo_usuario_encuesta
+                                WHERE registro_fase_usuario.codigo_registro_convocatoria = registro_convocatoria.codigo_registro_convocatoria
+                                AND pregunta_encuesta.codigo_encuesta = 49
                                 AND pregunta_encuesta.codigo_pregunta_encuesta in (1252, 1253, 1248, 1395)
                                 AND respuesta_encuesta.codigo_estado = 8
                             )
@@ -1647,8 +1495,10 @@ class Innpulsa
                                 SELECT SUM(puntaje_respuesta_encuesta)
                                 FROM core.respuesta_encuesta
                                 INNER JOIN core.pregunta_encuesta ON respuesta_encuesta.codigo_pregunta_encuesta = pregunta_encuesta.codigo_pregunta_encuesta
-                                WHERE pregunta_encuesta.codigo_encuesta = 49
-                                AND respuesta_encuesta.codigo_usuario = registro_fase_usuario.codigo_usuario
+                                INNER JOIN core.usuario_encuesta ON respuesta_encuesta.codigo_usuario_encuesta = usuario_encuesta.codigo_usuario_encuesta
+								INNER JOIN core.registro_convocatoria ON usuario_encuesta.codigo_usuario_encuesta = registro_convocatoria.codigo_usuario_encuesta
+                                WHERE registro_fase_usuario.codigo_registro_convocatoria = registro_convocatoria.codigo_registro_convocatoria
+                                AND pregunta_encuesta.codigo_encuesta = 49
                                 AND pregunta_encuesta.codigo_pregunta_encuesta in (1254, 1395, 1256)
                                 AND respuesta_encuesta.codigo_estado = 8
                             )
@@ -1656,8 +1506,10 @@ class Innpulsa
                                 SELECT SUM(puntaje_respuesta_encuesta)
                                 FROM core.respuesta_encuesta
                                 INNER JOIN core.pregunta_encuesta ON respuesta_encuesta.codigo_pregunta_encuesta = pregunta_encuesta.codigo_pregunta_encuesta
-                                WHERE pregunta_encuesta.codigo_encuesta = 49
-                                AND respuesta_encuesta.codigo_usuario = registro_fase_usuario.codigo_usuario
+                                INNER JOIN core.usuario_encuesta ON respuesta_encuesta.codigo_usuario_encuesta = usuario_encuesta.codigo_usuario_encuesta
+								INNER JOIN core.registro_convocatoria ON usuario_encuesta.codigo_usuario_encuesta = registro_convocatoria.codigo_usuario_encuesta
+                                WHERE registro_fase_usuario.codigo_registro_convocatoria = registro_convocatoria.codigo_registro_convocatoria
+                                AND pregunta_encuesta.codigo_encuesta = 49
                                 AND pregunta_encuesta.codigo_pregunta_encuesta in (1250, 1251)
                                 AND respuesta_encuesta.codigo_estado = 8
                             )
@@ -1690,16 +1542,14 @@ class Innpulsa
         $query->join('core.convocatoria', 'fase.codigo_convocatoria', '=', 'convocatoria.codigo_convocatoria');
         $query->join('core.clase_emprendimiento_insti', 'entidad.codigo_clase_empre_insti', '=', 'clase_emprendimiento_insti.codigo_clase_empre_insti');
         $query->join('core.clase_emprendimiento', 'clase_emprendimiento_insti.codigo_clase_emprendimiento', '=', 'clase_emprendimiento.codigo_clase_emprendimiento');
-        $query->where('convocatoria.codigo_convocatoria', self::$program_challenge);
-        $query->where('registro_fase_usuario.codigo_usuario', $user->codigo_usuario);
-        $query->where('fase.codigo_fase', Innpulsa::$stage_challenge_1_2);
+        $query->where('registro_fase_usuario.codigo_registro_fase_usuario', $register->codigo_registro_fase_usuario);
         return $query->pluck('total_evaluation');
 	}
 
 	/**
 	 * Custom scoring reto 2.
 	 */
-	public static function scoreChallenge_2(Usuario $user)
+	public static function scoreChallenge_2(RegistroFaseUsuario $register)
 	{
 		// Score
 		$score = 0;
@@ -1716,14 +1566,51 @@ class Innpulsa
 
 		foreach ($groups as $group) {
 			if( in_array($group->codigo_grupo_item_eval, [GrupoItemEval::getGroup('enterprising_team')]) ) {
-				$score += (self::averageGroup($group, $user->codigo_usuario) / 100) * 40;
+				$score += (self::averageGroup($group, $register) / 100) * 40;
 			}elseif ( in_array($group->codigo_grupo_item_eval, [GrupoItemEval::getGroup('market'), GrupoItemEval::getGroup('product')]) ) {
-				$score += (self::averageGroup($group, $user->codigo_usuario) / 100) * 25;
+				$score += (self::averageGroup($group, $register) / 100) * 25;
 			}elseif ( in_array($group->codigo_grupo_item_eval, [GrupoItemEval::getGroup('productive_chains')]) ) {
-				$score += (self::averageGroup($group, $user->codigo_usuario) / 100) * 10;
+				$score += (self::averageGroup($group, $register) / 100) * 10;
 			}
 		}
 
 		return $score;
+	}
+
+	/**
+	 * Custom keys reto 2.
+	 */
+	public static function keysChallenge_2(RegistroFaseUsuario $register)
+	{
+		// Groups Item Evaluation
+		$query = GrupoItemEval::query();
+		$query->select('item_evaluacion_emprendimiento.codigo_grupo_item_eval', 'nombre_grupo_item_eval', 'promedio_conmutado');
+		$query->join('core.item_evaluacion_emprendimiento', 'grupo_item_eval.codigo_grupo_item_eval', '=', 'item_evaluacion_emprendimiento.codigo_grupo_item_eval');
+		$query->where('codigo_evaluacion_emprendimiento', self::$evaluation_challenge_2);
+		$query->where('item_evaluacion_emprendimiento.codigo_estado', Estado::getState('active'));
+		$query->orderBy('grupo_item_eval.orden_grupo_item_eval','asc');
+		$query->groupBy('grupo_item_eval.codigo_grupo_item_eval','item_evaluacion_emprendimiento.codigo_grupo_item_eval','nombre_grupo_item_eval');
+		$groups = $query->get();
+
+		$promedio_total = $llaves_acceso = 0;
+		foreach ($groups as $group) {
+			// Promedio grupo
+			$promedio_grupo = self::generalAverageGroup($group, $register);
+			if( in_array($group->codigo_grupo_item_eval, [GrupoItemEval::getGroup('enterprising_team')]) ) {
+				$promedio_total += ( ($promedio_grupo / 100) * 40);
+			}elseif ( in_array($group->codigo_grupo_item_eval, [GrupoItemEval::getGroup('market'), GrupoItemEval::getGroup('product')]) ) {
+				$promedio_total += ( ($promedio_grupo / 100) * 25);
+			}elseif ( in_array($group->codigo_grupo_item_eval, [GrupoItemEval::getGroup('productive_chains')]) ) {
+				$promedio_total += ( ($promedio_grupo / 100) * 10);
+			}
+
+			// Llaves de acceso
+			if($promedio_grupo >= 70){
+				if( in_array($group->codigo_grupo_item_eval, [GrupoItemEval::getGroup('enterprising_team'), GrupoItemEval::getGroup('market'), GrupoItemEval::getGroup('product')]) ) {
+					$llaves_acceso += 20000000;
+				}
+			}
+		}
+		return round($promedio_total) >= 70 ? $llaves_acceso : 0;
 	}
 }
