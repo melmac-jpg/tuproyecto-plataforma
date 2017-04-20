@@ -298,7 +298,6 @@
 				@endforeach
 			@endif
 			{{-- @include('public.landing.institutions.selectrain') --}}
-
 		</div>
 
 		{{-- Footer --}}
