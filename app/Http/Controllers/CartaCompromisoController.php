@@ -69,6 +69,10 @@ class CartaCompromisoController extends Controller
 		$registrofase->codigo_estado = Estado::getState('linked');
 		$registrofase->save();
 
+		$llave_deacceso = DetalleVoucher::getVoucherByUser();
+		$llave_deacceso->codigo_estado = Estado::getState('active')
+		$llave_deacceso->save();
+
 		return redirect()->route('marketplace.index');
 	}
 
@@ -98,10 +102,11 @@ class CartaCompromisoController extends Controller
 			$data['title'] = "Carta de compromiso";
 
 			// Get Register phase two for the categories
-			$oldRegister = RegistroFaseUsuario::where('codigo_usuario',$dataCommitment->codigo_usuario)->where('codigo_fase',Fase::getIdPhase('two_challenge'))->first();
+			$oldRegister = RegistroFaseUsuario::where('codigo_usuario', $dataCommitment->codigo_usuario)->where('codigo_fase', Fase::getIdPhase('two_challenge'))->first();
 			$data['categories'] = CategoriaProducto::getCategoriesList($oldRegister->codigo_registro_fase_usuario);
 			$llave_deacceso = DetalleVoucher::getVoucherByUser();
 			$data['valor_llave_acceso'] = $llave_deacceso->valor_detalle_voucher;
+
 			// Export pdf
 			$pdf = App::make('dompdf.wrapper');
 

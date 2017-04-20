@@ -18,18 +18,18 @@ class DetalleVoucher extends Model{
 
 	public $timestamps = false;
 
-	public static function getBalanceVoucher() {
-
+	public static function getBalanceVoucher()
+	{
 		return DetalleVoucher::where('codigo_usuario', '=', Auth::user()->codigo_usuario)
 			->where('codigo_estado', '=',Estado::getState('active'))
 			->sum('saldo_detalle_voucher');
 	}
 
-	public static function getVoucherByUser() {
-
+	public static function getVoucherByUser()
+	{
 		return DetalleVoucher::where('codigo_usuario', '=', Auth::user()->codigo_usuario)
 			->where('codigo_estado', '=',Estado::getState('active'))
 			->first();
-	}	
+	}
 
 }
