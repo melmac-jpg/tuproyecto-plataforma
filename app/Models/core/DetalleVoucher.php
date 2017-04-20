@@ -28,7 +28,7 @@ class DetalleVoucher extends Model{
 	public static function getVoucherByUser()
 	{
 		return DetalleVoucher::where('codigo_usuario', '=', Auth::user()->codigo_usuario)
-			->where('codigo_estado', '=',Estado::getState('active'))
+			->where('codigo_estado', '=', Estado::getState('pending'))
 			->first();
 	}
 
