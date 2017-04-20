@@ -33,10 +33,10 @@ class CartaCompromisoCompra extends Model
 			'nombre_representante_legal',
 			'apellidos_representante_legal',
 			'identificacion_rep_legal',
-			'ciudad_expedicion_id_rep_legal', 
+			'ciudad_expedicion_id_rep_legal',
 			'ciudad_empresa',
 			'nit_empresa',
-			DB::raw("(CASE person.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN person.nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE person.nombre_usuario END) as nombre_usuario"), 
+			DB::raw("(CASE person.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN person.nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE person.nombre_usuario END) as nombre_usuario"),
 			'registro_fase_usuario.codigo_registro_fase_usuario'
 		);
 
@@ -71,13 +71,12 @@ class CartaCompromisoCompra extends Model
 		});
 
 		$query->leftJoin('core.clase_emprendimiento', 'clase_emprendimiento_insti.codigo_clase_emprendimiento', '=', 'clase_emprendimiento.codigo_clase_emprendimiento');
-
 		$query->join('core.carta_compormiso_compra', 'registro_fase_usuario.codigo_registro_fase_usuario', '=', 'carta_compormiso_compra.codigo_registro_fase_usuario');
-
-		$query-> where('entidad.seg_codigo_usuario', Auth::user()->codigo_usuario);
-		$query-> where('registro_fase_usuario.codigo_fase', Fase::getIdPhase('three_challenge'));
-		$query-> where('registro_fase_usuario.codigo_estado', Estado::getState('no_linked'));
-		$query-> where('convocatoria.codigo_estado', Estado::getState('active'));
+		$query->where('entidad.seg_codigo_usuario', Auth::user()->codigo_usuario);
+		$query->where('registro_fase_usuario.codigo_fase', Fase::getIdPhase('three_challenge'));
+		$query->where('registro_fase_usuario.codigo_estado', Estado::getState('no_linked'));
+		$query->where('convocatoria.codigo_estado', Estado::getState('active'));
+		$query->where('carta_compormiso_compra.codigo_estado', Estado::getState('closed'));
 		return $query->first();
 	}
 }
