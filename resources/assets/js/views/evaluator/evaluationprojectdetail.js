@@ -94,10 +94,6 @@ app || (app = {});
 
 			// overwrite model id attribute
 			if( this.model.changed.id_proyecto !== undefined ) {
-				// Overwrite id attribute of the model
-				this.model.idAttribute = 'nickname_usuario';
-				this.model.set({'nickname_usuario': this.model.get('nickname_usuario_proyecto')}, {'silent':true});
-
 				// render template total evaluation
 				this.renderTotalEvaluation();
 
@@ -181,7 +177,7 @@ app || (app = {});
 		*/
 		renderReviewAnswers: function () {
 			var sendParams = {
-				'codigo_usuario': this.model.get('seg_codigo_usuario')
+				'codigo_usuario_encuesta': this.model.get('codigo_usuario_encuesta')
 			};
 
 			this.modelReviewSurvey.idAttribute = 'url_encuesta';

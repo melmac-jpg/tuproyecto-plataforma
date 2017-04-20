@@ -15,7 +15,7 @@ class RegistroSesion extends Model {
 	 * @var string
 	 */
 	protected $table = 'bita.session';
-	
+
 	// Cookies prepare
 	public static function dataPrepare(Institucion $institution)
 	{
@@ -32,14 +32,14 @@ class RegistroSesion extends Model {
 			Cookie::queue(Cookie::forever('_inst_facebook', $social_links->facebook ? $social_links->facebook : Config::get('tuproyecto.social_facebook')));
 			Cookie::queue(Cookie::forever('_inst_twitter', $social_links->twitter ? $social_links->twitter : Config::get('tuproyecto.social_twitter')));
 			Cookie::queue(Cookie::forever('_inst_youtube', $social_links->youtube ? $social_links->youtube : Config::get('tuproyecto.social_youtube')));
-		}	
+		}
 
 		// Auth user used Commetchat and Broadcast events
 		if(Auth::check()) {
 			Cookie::queue(Cookie::forever('_inst_id', $institution->codigo_institucion));
 			Cookie::queue(Cookie::forever('_user_id', Auth::user()->codigo_usuario));
 		}
-		
+
 		// Session prepare
 		Session::put('_inst_key', $institution->codigo_institucion);
 		Session::put('_inst_privacy', $institution->privacidad_institucion);
@@ -63,14 +63,14 @@ class RegistroSesion extends Model {
 	{
         $query = PasoIngresoInstitucion::query();
         $query->select("paso_ingreso_institucion.*");
-        
+
         // Paso usuario
         $query->leftJoin('core.paso_usuario', function($join) {
             $join->on('paso_ingreso_institucion.codigo_paso_ingreso', '=', 'paso_usuario.codigo_paso_ingreso')
                 ->on('paso_ingreso_institucion.codigo_institucion', '=', 'paso_usuario.codigo_institucion')
                 ->where('paso_usuario.codigo_usuario', '=', Auth::user()->codigo_usuario);
         });
-        
+
         // Usuario institucion
         $query->join('core.usuario_institucion', function($join) {
             $join->on('paso_ingreso_institucion.codigo_institucion', '=', 'usuario_institucion.codigo_institucion')
@@ -80,7 +80,7 @@ class RegistroSesion extends Model {
         $query->where('paso_ingreso_institucion.codigo_institucion', RegistroSesion::getInstitution());
         $query->where('paso_ingreso_institucion.codigo_estado', Estado::getState('active'));
         $query->whereNull('paso_usuario.fecha_paso_usuario');
-        
+
 		return $query->get();
 	}
 
@@ -129,7 +129,7 @@ class RegistroSesion extends Model {
 	}
 
     public static function getTwitterApiKey() {
-    	return session('_twitter_api_key', config('services.twitter.client_id'));    
+    	return session('_twitter_api_key', config('services.twitter.client_id'));
     }
 
     public static function getTwitterSecretKey() {

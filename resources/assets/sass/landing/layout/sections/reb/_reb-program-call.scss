@@ -14,7 +14,7 @@
 				repeat: no-repeat;
 				position: left center;
 			}
-			padding: rem-calc(20 0 12 42);
+			padding: rem-calc(15 0 5 80);
 
 			.program-call-list-title {
 				font-size: rem-calc(24);
@@ -22,23 +22,30 @@
 				margin-bottom: rem-calc(16);
 			}
 
+			@media #{$mobile-only}, #{$small-only}, #{$tablet-only} {
+				.program-call-list-title {
+					text-align: center;
+				}
+			}
+
 			.program-call-boxes {
-				padding: rem-calc(16);
+				padding: rem-calc(8 8 2 8);
 
 				.program-box-list {
 					display: inline-block;
 					margin-left: 0;
 
-					.reb-df-programs-icons {
-						display: inline-block;
-						width: 115px;
-						height: 115px;
+					.reb-programs-icons-box {
+
+						.reb-programs-icons {
+							min-width: 82px;
+							min-height: 82px;
+						}
 					}
 
-					.adf-program-text-box {
-						display: inline-block;
+					.reb-program-text-box {
 
-						.adf-program-text {
+						.reb-program-text {
 							font-size: rem-calc(18);
 							font-weight: 100;
 							color: $aluminum;
@@ -47,7 +54,14 @@
 						}
 					}
 				}
+			}
+		}
 
+		@media #{$mobile-only}, #{$small-only}, #{$tablet-only} {
+			.reb-program-call-list {
+				background-image: none;
+				padding: 0;
+				margin-top: 40px;
 			}
 		}
 	}

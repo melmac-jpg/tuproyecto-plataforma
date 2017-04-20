@@ -51,7 +51,7 @@ app || (app = {});
 			this.$wrapperData = this.$('#marketplace-product-trending-list');
 
 			// Fires plugins
-			if( typeof window.initComponent.configSlick == 'function' ){
+			if( typeof window.initComponent.configSlick == 'function' && _.has($.fn, 'slick') ){
 				window.initComponent.configSlick();
 				this.slickTrending = this.$wrapperData.slick('getSlick');
 			}

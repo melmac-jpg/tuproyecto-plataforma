@@ -246,8 +246,11 @@ app || (app = {});
 			}
 
 			this.marketplaceTrendingListView = new app.MarketplaceTrendingListView( {collection: this.marketPlaceTrendingList} );
-			this.marketplaceTrendingListView.render();
-			this.marketplaceTrendingListView.trigger('getdata');
+
+			if( this.marketplaceTrendingListView.$el.length ) {
+				this.marketplaceTrendingListView.render();
+				this.marketplaceTrendingListView.trigger('getdata');
+			}
 		},
 
 		/**
