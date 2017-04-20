@@ -70,7 +70,7 @@ class CartaCompromisoController extends Controller
 		$registrofase->save();
 
 		$llave_deacceso = DetalleVoucher::getVoucherByUser();
-		$llave_deacceso->codigo_estado = Estado::getState('active')
+		$llave_deacceso->codigo_estado = Estado::getState('active');
 		$llave_deacceso->save();
 
 		return redirect()->route('marketplace.index');
