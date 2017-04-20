@@ -194,6 +194,7 @@
   @import "material/layout/sections/login/login";
 
   // terpel
+  @import "landing/layout/sections/terpel/terpel-header";
   @import "landing/layout/sections/terpel/terpel-banner";
   @import "landing/layout/sections/terpel/terpel-institution-register";
   @import "landing/layout/sections/terpel/terpel-stages-design-for-change";
@@ -280,6 +281,13 @@
 	@import "landing/layout/sections/amcham/amcham-cycle-stages";
 	@import "landing/layout/sections/amcham/amcham-partners-section";
 
+	// selectrain
+	@import "landing/layout/sections/selectrain/selectrain-banner";
+	@import "landing/layout/sections/selectrain/selectrain-recruiting";
+	@import "landing/layout/sections/selectrain/selectrain-getstarted-services";
+	@import "landing/layout/sections/selectrain/selectrain-testimonial-section";
+	@import "landing/layout/sections/selectrain/selectrain-institution-register";
+
 	//demo
 	@import "landing/layout/sections/demo/demo-intro-section";
 	@import "landing/layout/sections/demo/block-title-text-cta-section";
@@ -338,6 +346,9 @@
 
 	// amcham
 	@import "landing/themes/amcham/amcham-main";
+
+	// selectrain
+	@import "landing/themes/selectrain/selectrain-main";
 
 	// demo
 	@import "landing/themes/demo/demo-main";
