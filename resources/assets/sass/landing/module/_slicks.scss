@@ -237,3 +237,49 @@
 		}
 	}
 }
+
+// Styles for slick slider testimonial
+// ----------------------------
+.slick-slider-testimonial {
+	position: relative;
+
+	.slick-prev, .slick-next {
+		border-top: 1px solid $jumbo;
+		position: absolute;
+    overflow: hidden;
+    display: inline-block;
+    font-size: 8px; /*set the size for arrow*/
+    width: 4em;
+	  height: 4em;
+		cursor: pointer;
+
+		&:before{
+			content: '';
+		}
+
+		&:hover {
+			border-top-color: $selectrain-dark-green-color;
+		}
+
+	}
+
+	.slick-prev {
+		left: rem-calc(0);
+	  border-left: 1px solid $jumbo;
+    transform: rotate(-45deg);
+
+    &:hover {
+			border-left-color: $selectrain-dark-green-color;
+		}
+	}
+
+	.slick-next {
+		right: rem-calc(0);
+	  border-right: 1px solid $jumbo;
+    transform: rotate(45deg);
+
+    &:hover {
+			border-right-color: $selectrain-dark-green-color;
+		}
+	}
+}

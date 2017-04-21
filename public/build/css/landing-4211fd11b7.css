@@ -28167,19 +28167,22 @@ span.linear-span {
 .title-large {
   font-weight: 300;
   font-size: 2rem;
-  margin-bottom: 1.875rem; }
+  margin-bottom: 1.875rem;
+  color: #555555; }
 
-/* line 30, ../../resources/assets/sass/landing/base/_typography.scss */
+/* line 31, ../../resources/assets/sass/landing/base/_typography.scss */
 .title-medium {
   font-weight: 300;
-  font-size: 1.75rem; }
+  font-size: 1.75rem;
+  color: #555555; }
 
-/* line 34, ../../resources/assets/sass/landing/base/_typography.scss */
+/* line 36, ../../resources/assets/sass/landing/base/_typography.scss */
 .title-small {
   font-weight: 300;
-  font-size: 1.375rem; }
+  font-size: 1.375rem;
+  color: #555555; }
 
-/* line 39, ../../resources/assets/sass/landing/base/_typography.scss */
+/* line 42, ../../resources/assets/sass/landing/base/_typography.scss */
 .text-paragraph-large {
   color: #777777;
   font-weight: 200;
@@ -28187,7 +28190,7 @@ span.linear-span {
   line-height: 1.5;
   margin-bottom: 1.875rem; }
 
-/* line 47, ../../resources/assets/sass/landing/base/_typography.scss */
+/* line 50, ../../resources/assets/sass/landing/base/_typography.scss */
 .text-paragraph-normal {
   color: #777777;
   font-weight: 200;
@@ -28195,7 +28198,7 @@ span.linear-span {
   line-height: 1.5;
   margin-bottom: 1.875rem; }
 
-/* line 55, ../../resources/assets/sass/landing/base/_typography.scss */
+/* line 58, ../../resources/assets/sass/landing/base/_typography.scss */
 .text-paragraph-medium {
   color: #777777;
   font-weight: 200;
@@ -28203,7 +28206,7 @@ span.linear-span {
   line-height: 1.5;
   margin-bottom: 1.875rem; }
 
-/* line 62, ../../resources/assets/sass/landing/base/_typography.scss */
+/* line 65, ../../resources/assets/sass/landing/base/_typography.scss */
 .text-paragraph-small {
   color: #777777;
   font-weight: 200;
@@ -49424,6 +49427,43 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
       -webkit-transform: translate(-50%, 0);
       transform: translate(-50%, 0); } }
 
+/* line 243, ../../resources/assets/sass/landing/module/_slicks.scss */
+.slick-slider-testimonial {
+  position: relative; }
+  /* line 246, ../../resources/assets/sass/landing/module/_slicks.scss */
+  .slick-slider-testimonial .slick-prev, .slick-slider-testimonial .slick-next {
+    border-top: 1px solid #888888;
+    position: absolute;
+    overflow: hidden;
+    display: inline-block;
+    font-size: 8px;
+    /*set the size for arrow*/
+    width: 4em;
+    height: 4em;
+    cursor: pointer; }
+    /* line 256, ../../resources/assets/sass/landing/module/_slicks.scss */
+    .slick-slider-testimonial .slick-prev:before, .slick-slider-testimonial .slick-next:before {
+      content: ''; }
+    /* line 260, ../../resources/assets/sass/landing/module/_slicks.scss */
+    .slick-slider-testimonial .slick-prev:hover, .slick-slider-testimonial .slick-next:hover {
+      border-top-color: #37d146; }
+  /* line 266, ../../resources/assets/sass/landing/module/_slicks.scss */
+  .slick-slider-testimonial .slick-prev {
+    left: 0;
+    border-left: 1px solid #888888;
+    transform: rotate(-45deg); }
+    /* line 271, ../../resources/assets/sass/landing/module/_slicks.scss */
+    .slick-slider-testimonial .slick-prev:hover {
+      border-left-color: #37d146; }
+  /* line 276, ../../resources/assets/sass/landing/module/_slicks.scss */
+  .slick-slider-testimonial .slick-next {
+    right: 0;
+    border-right: 1px solid #888888;
+    transform: rotate(45deg); }
+    /* line 281, ../../resources/assets/sass/landing/module/_slicks.scss */
+    .slick-slider-testimonial .slick-next:hover {
+      border-right-color: #37d146; }
+
 /* line 5, ../../resources/assets/sass/landing/layout/sections/_general.scss */
 #main-land .section-land .title-section-land {
   font-weight: 100;
@@ -53708,6 +53748,10 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
 .content-modal #login-section.wrapper-signin {
   background-image: none; }
 
+/* line 2, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-header.scss */
+#wrapper-land.wrapper-fundacionterpel #header-land {
+  background-color: rgba(255, 255, 255, 0.8); }
+
 /* line 1, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-banner.scss */
 #wrapper-land.wrapper-fundacionterpel {
   /*
@@ -57579,6 +57623,181 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
 #wrapper-land.wrapper-amcham #main-land #amcham-partners-section .partners-section-title {
   font-weight: 100;
   font-size: 2.125rem; }
+
+/* line 1, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-banner.scss */
+#wrapper-land.wrapper-selectrain {
+  /*
+  * Banner landing
+  * ---------------
+  */ }
+  /* line 6, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-banner.scss */
+  #wrapper-land.wrapper-selectrain #banner-land-top {
+    padding-bottom: 0; }
+    /* line 10, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-banner.scss */
+    #wrapper-land.wrapper-selectrain #banner-land-top .content-image-banner {
+      position: relative;
+      height: 35rem;
+      background-color: #00c354;
+      background-image: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/selectrain/selectrain-landing.png");
+      background-image: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/selectrain/selectrain-landing.png),  -webkit-linear-gradient(top, #00c354 0%, #0096b8 99%);
+      background-image: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/selectrain/selectrain-landing.png),  -moz-linear-gradient(top, #00c354 0%, #0096b8 99%);
+      background-image: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/selectrain/selectrain-landing.png),  -ms-linear-gradient(top, #00c354 0%, #0096b8 99%);
+      background-image: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/selectrain/selectrain-landing.png),  -o-linear-gradient(top, #00c354 0%, #0096b8 99%);
+      background-image: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/selectrain/selectrain-landing.png),  linear-gradient(to bottom top, #00c354 0%, #0096b8 99%);
+      filter: progid:DXImageTransform.Microsoft.gradient(startColorStr='#00c354', endColorStr='#0096b8', GradientType=0); }
+      /* line 29, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-banner.scss */
+      #wrapper-land.wrapper-selectrain #banner-land-top .content-image-banner .banner-intro-grandbox {
+        position: relative;
+        height: 560px; }
+        /* line 33, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-banner.scss */
+        #wrapper-land.wrapper-selectrain #banner-land-top .content-image-banner .banner-intro-grandbox .banner-intro-text-box {
+          position: absolute;
+          top: 50%;
+          height: 300px;
+          margin-top: -100px; }
+          /* line 39, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-banner.scss */
+          #wrapper-land.wrapper-selectrain #banner-land-top .content-image-banner .banner-intro-grandbox .banner-intro-text-box .banner-intro-text {
+            font-size: 5rem;
+            font-weight: 900;
+            color: #FFFFFF;
+            line-height: 88px;
+            margin-bottom: 3.75rem; }
+        @media only screen and (min-width: 64.0625em) and (max-width: 75em), only screen and (min-width: 61.3125em) and (max-width: 64em) {
+          /* line 49, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-banner.scss */
+          #wrapper-land.wrapper-selectrain #banner-land-top .content-image-banner .banner-intro-grandbox .banner-intro-text-box {
+            top: 50%;
+            height: 300px;
+            margin-top: -100px; }
+            /* line 54, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-banner.scss */
+            #wrapper-land.wrapper-selectrain #banner-land-top .content-image-banner .banner-intro-grandbox .banner-intro-text-box .banner-intro-text {
+              font-size: 3.75rem;
+              font-weight: 900;
+              color: #FFFFFF;
+              line-height: 68px;
+              margin-bottom: 2.5rem; } }
+        @media only screen and (min-width: 40.063em) and (max-width: 61.25em), only screen and (max-width: 40em) {
+          /* line 65, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-banner.scss */
+          #wrapper-land.wrapper-selectrain #banner-land-top .content-image-banner .banner-intro-grandbox .banner-intro-text-box {
+            top: 50%;
+            height: 300px;
+            margin-top: -100px; }
+            /* line 70, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-banner.scss */
+            #wrapper-land.wrapper-selectrain #banner-land-top .content-image-banner .banner-intro-grandbox .banner-intro-text-box .banner-intro-text {
+              font-size: 2.5rem;
+              font-weight: 900;
+              color: #FFFFFF;
+              line-height: 48px;
+              margin-bottom: 1.875rem; } }
+    /* line 83, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-banner.scss */
+    #wrapper-land.wrapper-selectrain #banner-land-top .content-banner {
+      margin-top: -6.375rem; }
+
+/* line 2, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-recruiting.scss */
+#wrapper-land.wrapper-selectrain #main-land #selectrain-recruiting {
+  background-color: #FAFAFA; }
+  /* line 5, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-recruiting.scss */
+  #wrapper-land.wrapper-selectrain #main-land #selectrain-recruiting .selectrain-recruiting-title {
+    font-size: 1.75rem;
+    font-weight: 200;
+    color: #555555; }
+  /* line 11, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-recruiting.scss */
+  #wrapper-land.wrapper-selectrain #main-land #selectrain-recruiting .selectrain-recruiting-paragraph {
+    margin-bottom: 0.375rem; }
+  /* line 15, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-recruiting.scss */
+  #wrapper-land.wrapper-selectrain #main-land #selectrain-recruiting .selectrain-recruiting-subtitle {
+    font-size: 0.875rem;
+    display: block;
+    margin-top: 1.5625rem; }
+
+/* line 2, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-getstarted-services.scss */
+#wrapper-land.wrapper-selectrain #main-land #selectrain-getstarted-services {
+  position: relative; }
+  /* line 5, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-getstarted-services.scss */
+  #wrapper-land.wrapper-selectrain #main-land #selectrain-getstarted-services .title-section-land {
+    color: #555555; }
+  /* line 9, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-getstarted-services.scss */
+  #wrapper-land.wrapper-selectrain #main-land #selectrain-getstarted-services .intro-boxes {
+    background-color: #FFFFFF;
+    padding: 1.875rem 0 1.875rem;
+    -moz-box-shadow: none;
+    -webkit-box-shadow: none;
+    box-shadow: none; }
+    /* line 14, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-getstarted-services.scss */
+    #wrapper-land.wrapper-selectrain #main-land #selectrain-getstarted-services .intro-boxes:hover {
+      background-color: #FAFAFA; }
+    /* line 21, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-getstarted-services.scss */
+    #wrapper-land.wrapper-selectrain #main-land #selectrain-getstarted-services .intro-boxes .services-icons-img {
+      width: 95px;
+      height: auto; }
+    /* line 26, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-getstarted-services.scss */
+    #wrapper-land.wrapper-selectrain #main-land #selectrain-getstarted-services .intro-boxes .title-box {
+      height: 80px;
+      text-align: center;
+      display: table;
+      width: 100%; }
+      /* line 32, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-getstarted-services.scss */
+      #wrapper-land.wrapper-selectrain #main-land #selectrain-getstarted-services .intro-boxes .title-box .title-intro-boxes {
+        color: #666666;
+        font-weight: 200;
+        vertical-align: middle;
+        display: table-cell; }
+  /* line 41, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-getstarted-services.scss */
+  #wrapper-land.wrapper-selectrain #main-land #selectrain-getstarted-services .text-paragraph-medium {
+    height: 6rem; }
+
+/* line 2, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-testimonial-section.scss */
+#wrapper-land.wrapper-selectrain #main-land #selectrain-testimonial-section {
+  background: transparent url("	https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/selectrain/selectrain-testimonial-bg-img.jpg") no-repeat center; }
+  /* line 5, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-testimonial-section.scss */
+  #wrapper-land.wrapper-selectrain #main-land #selectrain-testimonial-section .slick-slider-testimonial {
+    padding-left: 3.75rem;
+    padding-right: 3.75rem; }
+    /* line 11, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-testimonial-section.scss */
+    #wrapper-land.wrapper-selectrain #main-land #selectrain-testimonial-section .slick-slider-testimonial .testimonial-person-img {
+      width: 160px;
+      height: 160px;
+      min-width: 160px;
+      margin-right: 40px; }
+    /* line 18, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-testimonial-section.scss */
+    #wrapper-land.wrapper-selectrain #main-land #selectrain-testimonial-section .slick-slider-testimonial .selectrain-testimonial-quotee {
+      font-style: italic; }
+    /* line 22, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-testimonial-section.scss */
+    #wrapper-land.wrapper-selectrain #main-land #selectrain-testimonial-section .slick-slider-testimonial .testimonial-person-name {
+      margin-bottom: 0; }
+    /* line 26, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-testimonial-section.scss */
+    #wrapper-land.wrapper-selectrain #main-land #selectrain-testimonial-section .slick-slider-testimonial .testimonial-person-charge {
+      font-size: 0.75rem; }
+  @media only screen and (max-width: 40em), only screen and (min-width: 0) and (max-width: 30em) {
+    /* line 32, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-testimonial-section.scss */
+    #wrapper-land.wrapper-selectrain #main-land #selectrain-testimonial-section .slick-slider-testimonial {
+      padding: 0 0.9375rem; }
+      /* line 35, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-testimonial-section.scss */
+      #wrapper-land.wrapper-selectrain #main-land #selectrain-testimonial-section .slick-slider-testimonial .testimonial-person-img {
+        width: 100px;
+        height: 100px;
+        min-width: 100px;
+        margin-right: 15px; }
+      /* line 42, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-testimonial-section.scss */
+      #wrapper-land.wrapper-selectrain #main-land #selectrain-testimonial-section .slick-slider-testimonial .selectrain-testimonial-quotee {
+        font-size: 0.875rem; } }
+
+/* line 3, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-institution-register.scss */
+#wrapper-land.wrapper-selectrain #main-land #selectrain-institution-register {
+  background-color: #F5F5F5; }
+  /* line 6, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-institution-register.scss */
+  #wrapper-land.wrapper-selectrain #main-land #selectrain-institution-register .selectrain-reg-video {
+    margin-top: 0.625rem; }
+  @media only screen and (min-width: 0) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.063em) and (max-width: 61.25em) {
+    /* line 13, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-institution-register.scss */
+    #wrapper-land.wrapper-selectrain #main-land #selectrain-institution-register .selectrain-reg-video {
+      margin-top: 0; }
+    /* line 17, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-institution-register.scss */
+    #wrapper-land.wrapper-selectrain #main-land #selectrain-institution-register .selectrain-reg-title {
+      margin-top: 0.625rem; } }
+  /* line 22, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-institution-register.scss */
+  #wrapper-land.wrapper-selectrain #main-land #selectrain-institution-register .selectrain-reg-title {
+    font-weight: 200;
+    margin-bottom: 0.625rem; }
 
 /* line 2, ../../resources/assets/sass/landing/layout/sections/demo/_demo-intro-section.scss */
 #wrapper-land.wrapper-demo #demo-intro-section {
@@ -67151,6 +67370,19 @@ ul.drop-opt-create, ul.drop-opt-md {
   /* line 11, ../../resources/assets/sass/landing/themes/amcham/_amcham-main.scss */
   #wrapper-land.wrapper-amcham #header-land {
     background-color: rgba(255, 255, 255, 0.8); }
+
+/* line 1, ../../resources/assets/sass/landing/themes/selectrain/_selectrain-main.scss */
+#wrapper-land.wrapper-selectrain {
+  /**
+  * =========================
+  * General styles
+  * =========================
+  */
+  /**
+  * =========================
+  * Sections styles
+  * =========================
+  */ }
 
 /* line 1, ../../resources/assets/sass/landing/themes/demo/_demo-main.scss */
 #wrapper-land.wrapper-demo {
