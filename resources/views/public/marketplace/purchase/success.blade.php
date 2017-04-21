@@ -34,7 +34,7 @@
 
 				<div class="row">
 					<div class="mobile-11 small-10 mobile-centered columns">
-						<h5 class="thin-header dark-text title-info text-center">Datos del vendedor</h5>
+						<h5 class="thin-header dark-text title-info text-center">{{ transtp('marketplace.purchase.seller') }}</h5>
 						<ul class="tablet-block-grid-2 medium-block-grid-4 list-seller-info">
 							<li>
 								<div class="item-info text-center">

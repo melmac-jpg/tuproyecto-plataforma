@@ -85,6 +85,8 @@ class Terpel
 				$response->data = "No puede seleccionar más de una temática y/o subtemática abordar por el proyecto, por favor seleccione únicamente la principal.";
 				return $response;
 			}
+
+			RespuestaEncuesta::where('codigo_usuario', $user->codigo_usuario)->whereIn('codigo_pregunta_encuesta', [1800,1801,1802,1803,1804,1805,1806,1807,1808])->delete();
 		}
 
 		return $response;

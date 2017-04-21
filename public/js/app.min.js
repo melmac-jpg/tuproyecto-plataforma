@@ -299,7 +299,13 @@
 		        'flash': 3,
 		        'vimeo': 4,
 		        'html': 5,
-		        'curriculum': 10
+		        'imagen': 6,
+		        'gallery': 7
+		    },
+
+		    docAttached: {
+		    	'image': 5,
+		    	'curriculum': 10
 		    },
 
 		    typePart: {
@@ -5974,61 +5980,61 @@ app || (app = {});
 
 (function (window, document, undefined) {
 
-    app.AttachmentModel = Backbone.Model.extend({
+	app.AttachmentModel = Backbone.Model.extend({
 
-        urlRoot: function () {
-            return window.Misc.urlFull( Route.route('adjunto.index') );
-        },
-        idAttribute: 'codigo_adjunto',
-        defaults: {
-            'codigo_adjunto': null,
-            'direccion_adjunto': '',
-            'owner': false
-        },
+		// urlRoot: function () {
+		//     return window.Misc.urlFull( Route.route('adjunto.index') );
+		// },
+		idAttribute: 'codigo_adjunto',
+		defaults: {
+			'codigo_adjunto': null,
+			'direccion_adjunto': '',
+			'owner': false
+		},
 
-        /**
-        * Constructor Method
-        * @param Object attrs, model attributes
-        * @param Object opts, model Options
-        */
-        initialize: function(attrs, opts){
-            //Init attributes
-        },
+		/**
+		* Constructor Method
+		* @param Object attrs, model attributes
+		* @param Object opts, model Options
+		*/
+		initialize: function(attrs, opts){
+			//Init attributes
+		},
 
-        /**
-        * validate attributes model in the change
-        * @param Object. modified attributes model
-        */
-        validate: function (attrs) {
-            var err = new Error();
+		/**
+		* validate attributes model in the change
+		* @param Object. modified attributes model
+		*/
+		validate: function (attrs) {
+			var err = new Error();
 
-            // if( ! attrs.direccion_adjunto.length ){
-            //     err.message = "No hay items.";
-            //     return err;
-            // }
-        },
+			// if( ! attrs.direccion_adjunto.length ){
+			//     err.message = "No hay items.";
+			//     return err;
+			// }
+		},
 
-        /**
-        * JSON object to String
-        */
-        toStrJSON: function () {
-            return JSON.stringify( this );
-        },
+		/**
+		* JSON object to String
+		*/
+		toStrJSON: function () {
+			return JSON.stringify( this );
+		},
 
-        /**
-        * reset attributes in default
-        */
-        resetAttrs: function (opts) {
-            opts || (opts = {});
+		/**
+		* reset attributes in default
+		*/
+		resetAttrs: function (opts) {
+			opts || (opts = {});
 
-            var setAttrs = {};
-            setAttrs[this.idAttribute] = null;
+			var setAttrs = {};
+			setAttrs[this.idAttribute] = null;
 
-            this.clear({silent:true});
-            _.extend(setAttrs, this.defaults);
-            this.set( setAttrs, opts );
-        }
-    });
+			this.clear({silent:true});
+			_.extend(setAttrs, this.defaults);
+			this.set( setAttrs, opts );
+		}
+	});
 
 })(this, this.document);
 
@@ -20985,7 +20991,8 @@ app || (app = {});
 			'click .get-documents-project': 'onGetDocument',
 			'click .get-surveys-project': 'onGetSurvey',
 			'click #change-image-project': 'onChangeImage',
-			'click .on-remove-project': 'onRemove'
+			'click .on-remove-project': 'onRemove',
+			'change .editable .edit-gallery-images': 'onEditGallery'
 		},
 		parameters: {
 			tab: 'basico'
@@ -21005,6 +21012,7 @@ app || (app = {});
 				this.parameters = $.extend({}, this.parameters, opts.parameters);
 
 			//Init Attribute
+			this.$modalBase = $('#modal-base-tp');
 			this.$modalImageCrop = $('#modal-image-project');
 			this.likeList = new app.LikeList();
 			this.marketPlaceList = new app.MarketPlaceList();
@@ -21018,15 +21026,13 @@ app || (app = {});
 			this.projectTeamList = new app.ProjectTeamList();
 			this.projectSponsorList = new app.ProjectSponsorList();
 			this.surveysList = new app.SurveysList();
+			this.gallery = new app.ProjectAttachmentList();
 			this.configAlert = {
 				'wrapper': '#main-wrap',
 				'closeTime': 6000,
 				'speedOpen': 500,
 				'speedClose': 500
 			};
-
-
-			this.$modalBase = $('#modal-base-tp');
 
 			var _this = this;
 			this.render = _.wrap(this.render, function(render) {
@@ -21051,9 +21057,9 @@ app || (app = {});
 			this.listenTo( this.model, 'change:descripcion_entidad', this.renderInfoDescription );
 			this.listenTo( this.model, 'change:biografia_usuario', this.renderInfoSummary );
 			this.listenTo( this.model, 'change:facebook_usuario change:twitter_usuario change:linkedin_usuario', this.renderInfoSocials );
-
 			this.listenTo( this.model, 'request', this.loadSpinner );
 			this.listenTo( this.model, 'sync', this.responseServer );
+			this.listenTo( this.gallery, 'change:direccion_adjunto', this.updateGallery );
 
 			// Events Listener custome
 			this.on( 'beforeRender', this.beforeRender );
@@ -21064,12 +21070,8 @@ app || (app = {});
 		* Render View Element
 		*/
 		render: function() {
-
 			var attributes = this.model.toJSON();
-
-			this.parameters.tab = (this.model.get('institution') == window._tp.getInstitution['terpel'] && this.parameters.tab == 'basico' ) ? 'encuestas' : this.parameters.tab;
-
-			attributes.tab = (this.model.get('institution') == window._tp.getInstitution['terpel'] && this.parameters.tab == 'basico' ) ? 'encuestas' : this.parameters.tab;
+			attributes.tab = this.parameters.tab;
 
 			this.$el.html( this.template(attributes) );
 
@@ -21080,6 +21082,7 @@ app || (app = {});
 			this.$wrapperSurvey = this.$('#project-survey');
 			this.$buttonsActions = this.$('#buttons-project-privacy-action');
 			this.$wrapperDocuments = this.$('#wrap-documents');
+			this.$galleryEdit = this.$('#project-gallery');
 
 			// overwrite model id attribute
 			if( this.model.changed.id_entidad !== undefined ) {
@@ -21147,6 +21150,12 @@ app || (app = {});
 			if( typeof(window.initComponent.initTabs) == 'function' )
 				window.initComponent.initTabs();
 
+			if( typeof(window.initComponent.configSlick) == 'function' && _.has($.fn, 'slick') )
+				window.initComponent.configSlick();
+
+			if( typeof(window.initComponent.initLightBox) == 'function' && _.has($.fn, 'imageLightbox') )
+				window.initComponent.initLightBox();
+
 			// summary project for view more
 			window.Misc.showMore({'container': this.$('.text-summary-project'), 'maxlen': 350});
 		},
@@ -21198,6 +21207,7 @@ app || (app = {});
 				}
 			});
 
+			// Products
 			this.projectProductListView = new app.ProjectProductListView({
 				el: this.$wrapperProduct,
 				collection: this.marketPlaceList,
@@ -21209,6 +21219,7 @@ app || (app = {});
 			   }
 			});
 
+			// Discussions
 			this.userDiscussionListView = new app.UserDiscussionListView({
 				collection: this.userDiscussionList,
 				parameters: {
@@ -21216,27 +21227,23 @@ app || (app = {});
 				}
 			});
 
-		   if(this.model.get('institution') != window._tp.getInstitution['terpel']) {
-				// Interests
-				this.interestsList.fetch({
-					data: {codigo_usuario: this.model.get('codigo_usuario')},
-					reset: true
-				});
+			// Interests
+			this.interestsList.fetch({
+				data: {codigo_usuario: this.model.get('codigo_usuario')},
+				reset: true
+			});
 
-				// Sponsors
-				this.projectSponsorList.fetch({
-					data: {codigo_entidad: this.model.get('codigo_entidad')},
-					reset: true
-				});
-			}
+			// Sponsors
+			this.projectSponsorList.fetch({
+				data: {codigo_entidad: this.model.get('codigo_entidad')},
+				reset: true
+			});
 
-			if(this.model.get('institution') != window._tp.getInstitution['terpel']) {
-				// Members
-				this.projectTeamList.fetch({
-					data: {codigo_usuario: this.model.get('codigo_usuario')},
-					reset: true
-				});
-			}
+			// Members
+			this.projectTeamList.fetch({
+				data: {codigo_usuario: this.model.get('codigo_usuario')},
+				reset: true
+			});
 
 			// Surveys
 			this.projectSurveyListView = new app.ProjectSurveyListView({
@@ -21267,7 +21274,7 @@ app || (app = {});
 			}
 
 			// to check project tabs
-			if( this.parameters.tab.length ){
+			if( this.parameters.tab ){
 				this.stuffTab(this.parameters.tab);
 			}
 
@@ -21279,9 +21286,23 @@ app || (app = {});
 					'data-srcparams': this.model.get('srcparams')
 				}
 			});
-
 			this.likeLinkView.$countLikes = this.$countLikes;
 
+			// Instance gallery image collection
+			this.galleryImages = new app.GalleryListView({
+				el: this.$galleryEdit,
+				collection: this.gallery,
+				parameters: {
+					viewItemImage: 'GalleryEditItemView',
+					'codigo_involved': this.model.get('codigo_usuario'),
+					thumbs: 9,
+					dataFilter: {
+						'codigo_usuario': this.model.get('codigo_usuario'),
+						'codigo_tipo_adjunto': window._tp.getTypeAttached['gallery']
+					}
+				}
+			});
+			this.galleryImages.trigger('getdata');
 		},
 
 		// ==============================================
@@ -21564,7 +21585,6 @@ app || (app = {});
 			}
 
 			this.parameters.tab = 'convocatorias';
-
 		},
 
 		onGetDocument: function (e) {
@@ -21629,6 +21649,26 @@ app || (app = {});
 			this.$modalBase.find('.content-modal').append( this.viewUserLikes.$wrapViewMore );
 
 			this.$modalBase.foundation('reveal','open');
+		},
+
+		/**
+		* on edit gallery
+		*/
+		onEditGallery: function (e) {
+			e.preventDefault();
+
+			var $productGallery = this.$('#project-gallery .item-gallery-image');
+
+			if( $(e.target).is(':checked') ) {
+				$productGallery.removeClass('light-preview-image');
+				$productGallery.addClass('image-area-drop');
+				$productGallery.find('> a').addClass('change-image-gallery');
+
+			} else {
+				$productGallery.removeClass('image-area-drop');
+				$productGallery.addClass('light-preview-image');
+				$productGallery.find('> a').removeClass('change-image-gallery');
+			}
 		},
 
 		/**
@@ -21709,6 +21749,21 @@ app || (app = {});
 
 			this.$('#project-socials-container').html( this.templateSocials(this.model.toJSON()) );
 			this.ready();
+		},
+
+		/**
+		* update gallery
+		*/
+		updateGallery: function (galleryModel) {
+
+			galleryModel.save({
+				'direccion_adjunto': galleryModel.get('direccion_adjunto'),
+				'codigo_usuario': this.model.get('codigo_usuario'),
+				'codigo_privacidad_contenido': window._tp.typePrivacy['public'],
+				'codigo_tipo_adjunto': window._tp.getTypeAttached['gallery'],
+				'codigo_documento': window._tp.docAttached['image'],
+				'_token': $('meta[name="csrf-token"]').attr('content')
+			}, {patch:true, wait:true});
 		},
 
 		/**
@@ -22690,6 +22745,8 @@ app || (app = {});
 				parameters: {
 					'content-review': this.$('#content-review-program-project'),
 					'codigo_usuario': this.parameters.entityModel ? this.parameters.entityModel.get('codigo_usuario') : 0,
+					'owner': this.parameters.entityModel ?
+								(this.parameters.entityModel.get('owner') || this.parameters.entityModel.get('creator')) : false,
 					dataFilter: this.parameters.dataFilter
 				}
 			});
@@ -22744,7 +22801,7 @@ app || (app = {});
 
 /**
 * Class ProjectProgramItemView extends of Backbone View
-* @author TuProyecto || Desarrollador : @xindykatalina, @krobing
+* @author TuProyecto || Desarrolladores : @xindykatalina, @krobing
 * @link http://TuProyecto.com
 */
 
@@ -22764,7 +22821,8 @@ app || (app = {});
         parameters: {
         	dataFilter: {},
         	'content-review': null,
-			'codigo_usuario': 0
+			'codigo_usuario': 0,
+			'owner': false
         },
 
         /**
@@ -22847,7 +22905,7 @@ app || (app = {});
 					});
 				}.bind(this));
 
-			}else {
+			} else {
 				// render program review form
 				this.renderForm()
 			}
@@ -22882,19 +22940,34 @@ app || (app = {});
 			this.modelReviewSurvey.idAttribute = 'url_encuesta';
 			this.modelReviewSurvey.set({'url_encuesta': this.model.get('url_encuesta')}, {'silent':true});
 
-			if( this.surveyReviewView instanceof Backbone.View ) {
-				this.surveyReviewView.stopListening();
-				this.surveyReviewView.undelegateEvents();
+            // validate if is owner and also the time for editing is available, otherwise just preview
+			if( this.parameters.owner && this.model.get('edicion_formulario_registro') && window.moment(this.model.get('fecha_edicion_formulario_registro')).add(1, 'd').diff(window.moment(), 'seconds', true) > 0 ) {
+				if( this.surveyEditView instanceof Backbone.View ) {
+					this.surveyEditView.stopListening();
+					this.surveyEditView.undelegateEvents();
+				}
+				this.surveyEditView = new app.SurveyView({
+					el: this.parameters['content-review'] && this.parameters['content-review'].length ? this.parameters['content-review'] : $('#content-review-program-project'),
+					model: this.modelReviewSurvey,
+					parameters: {
+						params: sendParams
+					}
+				});
+			}else {
+				if( this.surveyReviewView instanceof Backbone.View ) {
+					this.surveyReviewView.stopListening();
+					this.surveyReviewView.undelegateEvents();
+				}
+				this.surveyReviewView = new app.SurveyReview({
+					el: this.parameters['content-review'] && this.parameters['content-review'].length ? this.parameters['content-review'] : $('#content-review-program-project'),
+					model: this.modelReviewSurvey,
+					parameters: {
+						params: sendParams,
+						review: true
+					}
+				});
 			}
 
-			this.surveyReviewView = new app.SurveyReview({
-				el: this.parameters['content-review'] && this.parameters['content-review'].length ? this.parameters['content-review'] : $('#content-review-program-project'),
-				model: this.modelReviewSurvey,
-				parameters: {
-					params: sendParams,
-					review: true
-				}
-			});
 			this.modelReviewSurvey.fetch({data: sendParams});
 		},
 
@@ -42850,6 +42923,7 @@ app || (app = {});
 				}
 			});
 
+			// Instance gallery image collection
 			this.galleryImages = new app.ProductGallery({
 				el: this.$galleryEdit,
 				collection: this.gallery,
@@ -44633,8 +44707,8 @@ app || (app = {});
         		this.remove();
         	}
 
-        	// reload element when the purchase state change to confirm
-        	if( this.model.changed['state_purchase'] === 'confirm' ) {
+        	// reload element when the purchase state change to confirm or pending
+        	if( _.contains(['confirm','pending'], this.model.changed['state_purchase']) ) {
         		this.render();
         	}
         },
@@ -47873,7 +47947,7 @@ app || (app = {});
 })(jQuery, this, this.document);
 
 /**
-* Class DiscussionProductListView of Backbone View
+* Class ProductGallery of Backbone View
 * @author TuProyecto || Desarrollador : @krobing
 * @link http://TuProyecto.com
 */
@@ -52861,7 +52935,7 @@ app || (app = {});
 				if( this.$btnsActions != undefined ) this.$btnsActions.removeClass('hidesoft');
 			}
 
-			$(window).scrollTop(0);
+			$(window).scrollTop(this.$el.offset().top + (-85));
 			this.$contentQuestions.html('');
 
 			this.surveyQuestions.forEach( this.addOne, this );
@@ -53149,7 +53223,7 @@ app || (app = {});
 				if( !resp.success )
 					return;
 
-				// to merge answer results
+				// merge answer results
 				if( _.isArray(resp.respuestas) )
 					_this.surveyQuestions.fullCollection.set(resp.respuestas, {merge:true, add:false, remove:false});
 
@@ -57253,6 +57327,469 @@ app || (app = {});
 			this.$el.removeClass('disabled');
 		}
 	});
+
+})(jQuery, this, this.document);
+
+/**
+* Class GalleryEditItemView extends of Backbone View
+* @author TuProyecto || Desarrollador : @krobing
+* @link http://TuProyecto.com
+*/
+
+//Global App Backbone
+app || (app = {});
+
+(function ($, window, document, undefined) {
+
+    app.GalleryEditItemView = Backbone.View.extend({
+
+        tagName: 'li',
+        className: function () {
+        	return 'img-gallery-item-'+ this.cid;
+        },
+        template: _.template( ($('#gallery-image-item-tpl').html() || '') ),
+        events: {
+        	'click .change-image-gallery': 'onChangeImage'
+        },
+        parameters: {
+            cod_involved: null
+        },
+
+        /**
+        * Constructor Method
+        */
+        initialize: function(opts){
+            _.bindAll(this, 'beforeRender', 'render', 'afterRender', 'openModalImg', 'closeModalImg');
+
+            if( opts !== undefined && _.isObject(opts.parameters) )
+                this.parameters = $.extend({}, this.parameters, opts.parameters);
+
+            //Init Attributes
+            this.$modalImageCrop = $('#modal-image-gallery');
+
+            this.configAlert = {
+                'wrapper': '#main-wrap',
+                'closeTime': 6000,
+                'speedOpen': 500,
+                'speedClose': 500
+            };
+
+            var _this = this;
+            this.render = _.wrap(this.render, function(render) {
+
+                _this.trigger('beforeRender');
+
+                render();
+
+                _this.trigger('afterRender');
+
+                return _this;
+            });
+
+            // Events Listener
+            this.listenTo( this.model, "change", this.render );
+            this.listenTo( this.model, 'change:direccion_adjunto', this.changedImage );
+            this.on( 'beforeRender', this.beforeRender );
+            this.on( 'afterRender', this.afterRender );
+
+            // Events customize
+        },
+
+        /*
+        * Render View Element
+        */
+        render: function(){
+
+            var attributes = this.model.toJSON();
+            attributes['editable'] = !!$('.edit-gallery-images:checked').length;
+
+            this.$el.html( this.template(attributes) );
+
+            return this;
+        },
+
+        /**
+        * Fires before of run render function
+        */
+        beforeRender: function() {
+            //
+        },
+
+        /**
+        * Fires before of run render function
+        */
+        afterRender: function() {
+
+            this.ready();
+        },
+
+        /**
+        * fires libraries js
+        */
+        ready: function () {
+
+            var _this = this;
+
+            // trigger functions
+
+            this.renderUploaderGalleryImg();
+        },
+
+        /**
+        * when the image changed
+        */
+        changedImage: function () {
+
+			var _this = this;
+
+			// replace clone also
+			$('.img-gallery-item-'+ this.cid +' > [data-gallery-img="'+ this.$('.item-gallery-image').data('gallery-img') +'"]').each(function(index, el) {
+
+				var attributes = _this.model.toJSON();
+				attributes['editable'] = !!$('#edit-gallery-images:checked').length;
+				$(el).closest('.slick-cloned').html( _this.template(attributes) );
+			});
+        },
+
+        // ===============================================================
+		//              start of image uploader crop
+		// ===============================================================
+
+		/**
+		* set image uploader crop
+		*/
+		renderUploaderGalleryImg: function () {
+
+			var _this = this;
+
+			this.$el.imageUploaderCrop({
+				formCrop: $('#form-gallery-crop'),
+				imgCrop: $('#image-gallery-tocrop'),
+				previewImg: $('#gallery-preview-tocrop'),
+				uploaderImg: $('#uploader-image-gallery'),
+				templateImgUploader: 'qq-img-uploader-template',
+				configImg: {
+					maxWidthImg : 646 * 4,
+					maxHeightImg : 374 * 4,
+					minWidthImg : 646,
+					minHeightImg : 374
+				},
+				uploadding: {
+					inputName: 'file',
+					endpoint: document.url + Route.route('file.temp'),
+					customHeaders: {
+						'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content'),
+						'X-XSRF-TOKEN': window.Misc.getCsrf().getCookie('XSRF-TOKEN')
+					},
+					params: {
+						'_token': $('meta[name="csrf-token"]').attr('content')
+					}
+				},
+				cropping: {
+					endpoint: document.url + Route.route('file.crop'),
+					params: {}
+				},
+				extraDropzones: [_this.$('.image-area-drop'), $('#image-crop-gallery')],
+				// Events handlers
+				callbacks: {
+					onLoadImg: function ($uploaderImg, id, name) {
+
+						var $areaDrop = $uploaderImg.fineUploader('getDropTarget', id);
+
+						if( $areaDrop !== undefined && $areaDrop.length ){
+							if( $areaDrop.hasClass('image-area-drop') ){
+								_this.$('.change-image-gallery:eq(0)').trigger('click');
+
+								$(document).on('closed.fndtn.reveal', _this.$modalImageCrop, _this.closeModalImg);
+								_this.$modalImageCrop.foundation('reveal', 'open');
+							}
+						}
+
+						window.Misc.setSpinner( _this.$modalImageCrop.find('.content-modal') );
+					},
+					onCompleteLoad: function ($uploaderImg, id, name, res) {
+						$uploaderImg.find('.qq-uploader').css( {'border': 'none'} );
+
+						window.Misc.removeSpinner({
+							'wrap': _this.$modalImageCrop,
+							'direct': false
+						});
+					},
+					onCropping: function (jcrop_img) {
+						window.Misc.setSpinner( _this.$modalImageCrop.find('.content-modal') );
+					},
+					onCropComplete: function (jcrop_img, resp, jqXHR) {
+						// response success or error
+						var confCrop = {},
+							type = resp.success ? 'success' : 'alert',
+							text = resp.success ?
+								(resp.message !== undefined ? resp.message : '')
+								: resp.errors;
+
+						if( _.isObject( resp.errors ) ){
+
+							var listError = '<ul>';
+
+							$.each(resp.errors, function(field, item) {
+								 listError += '<li>'+ item[0] +'</li>';
+							});
+							listError += '</ul>';
+
+							text = listError;
+						}
+
+						var conf = {
+							wrapper: _this.$modalImageCrop.find('.content-modal'),
+							text: text,
+							type: type
+						};
+						confCrop = $.extend({}, _this.configAlert, conf);
+
+						if( resp.success !== undefined ) {
+							if( resp.success ){
+								_this.model.set('direccion_adjunto', resp.file_path);
+
+								_this.$modalImageCrop.foundation('reveal', 'close');
+							}else{
+								window.Misc.showAlertBox( confCrop );
+							}
+						}
+
+						window.Misc.removeSpinner({
+							'wrap': _this.$modalImageCrop,
+							'direct': false
+						});
+					},
+					onCropError: function (jcrop_img, jqXHR, error) {
+						var confCrop = {},
+							conf = {
+								wrapper: _this.$modalImageCrop.find('.content-modal'),
+								text: 'La imagen no puede ser ajustada.',
+								type: 'alert',
+								close: true
+							};
+
+						confCrop = $.extend({}, _this.configAlert, conf);
+
+						window.Misc.removeSpinner({
+							'wrap': _this.$modalImageCrop,
+							'direct': false
+						});
+						window.Misc.showAlertBox( confCrop );
+					}
+				}
+			});
+		},
+
+		/**
+		* change project image main
+		*/
+		onChangeImage: function (e) {
+
+			if( e !== undefined )
+				e.preventDefault();
+
+			this.$modalImageCrop.on('opened.fndtn.reveal', this.openModalImg);
+			$(document).on('closed.fndtn.reveal', this.$modalImageCrop, this.closeModalImg);
+
+			this.$modalImageCrop.foundation('reveal', 'open');
+		},
+
+		/**
+		* handler event with avatar modal is opened
+		*/
+		openModalImg: function (e) {
+
+			var _this = this;
+
+			if( this.$el.data('imageUploaderCrop') !== undefined )
+				this.$el.imageUploaderCrop('changeImage', this.model.get('direccion_adjunto'));
+		},
+
+		/**
+		* handler event on crop modal is closed
+		*/
+		closeModalImg: function (e) {
+
+			if(e.namespace != 'fndtn.reveal') return;
+
+			var $imgCrop = this.$el.imageUploaderCrop('getImgCrop'),
+				$imgPreview = this.$el.imageUploaderCrop('getPreviewImg'),
+				jcrop_img = null;
+
+			// check out if already was assigned the jcrop library
+			if( $imgCrop.data('Jcrop') !== undefined ){
+				$imgCrop.attr('src', '');
+				$imgPreview.attr('src', '');
+				jcrop_img = $imgCrop.data('Jcrop');
+				jcrop_img.destroy();
+			}
+
+			// detach events
+			this.$modalImageCrop.off('opened.fndtn.reveal');
+			$(document).off('closed.fndtn.reveal', this.$modalImageCrop);
+		}
+    });
+
+})(jQuery, this, this.document);
+
+/**
+* Class GalleryListView extends of Backbone View
+* @author TuProyecto || Desarrollador : @krobing
+* @link http://TuProyecto.com
+*/
+
+//Global App Backbone
+app || (app = {});
+
+(function ($, window, document, undefined) {
+
+	app.GalleryListView = Backbone.View.extend({
+
+		el: '#product-gallery-edit',
+		events: {
+		},
+		parameters: {
+			viewItemImage: 'GalleryEditItemView',
+			codigo_involved: null,
+			thumbs: 9,
+			dataFilter: {}
+		},
+
+		/**
+		* Constructor Method
+		*/
+		initialize : function(opts){
+
+			// Extend options parameters
+			if( opts !== undefined && _.isObject(opts.parameters) ){
+				this.parameters = $.extend({},this.parameters, opts.parameters);
+			}
+
+			//Init Attributes
+
+			// Events Listener
+			this.listenTo( this.collection, 'add', this.addOne );
+			this.listenTo( this.collection, 'reset', this.addAll );
+			this.listenTo( this.collection, 'request', this.loadSpinner);
+			this.listenTo( this.collection, 'sync', this.responseServer);
+			this.listenTo( this.collection, 'all', this.render);
+			this.listenTo( this.collection, 'change', this.changeGallery);
+
+			this.on('getdata', this.getFirstData);
+		},
+
+		/*
+		* Render View Element
+		*/
+		render: function(){
+			//
+		},
+
+		/**
+		* get reset data
+		*
+		*/
+		getFirstData: function  (dataFilter, replace) {
+
+			dataFilter || (dataFilter = {});
+			replace || (replace = false);
+
+			if(replace) {
+				this.parameters.dataFilter = dataFilter;
+			}else{
+				_.extend( this.parameters.dataFilter, dataFilter );
+			}
+
+			this.collection.fetch( {reset:true, data:_.clone(this.parameters.dataFilter)} );
+		},
+
+		/**
+		* Render view comment by model
+		* @param Object discussionModel Model instance
+		*/
+		addOne: function (galleryImageModel) {
+
+			var _this = this;
+
+			var view = new app[ this.parameters.viewItemImage ]({
+				model: galleryImageModel,
+				parameters: {
+					cod_involved: this.parameters.codigo_involved
+				}
+			});
+
+			// if element content is a carrousel to do another thing
+			if( this.$el.hasClass('slick-initialized') ) {
+
+				this.$el.slick('slickAdd', view.render().el );
+
+				// refresh form slick
+				window.setTimeout(function () {
+					_this.$el.slick('setPosition');
+				}, 100);
+
+			}else {
+				this.$el.append( view.render().el );
+			}
+
+			if( typeof(window.initComponent.initLightBox) == 'function' && _.has($.fn, 'imageLightbox') )
+				window.initComponent.initLightBox();
+		},
+
+		/**
+		* Render all view comment of the collection
+		*/
+		addAll: function () {
+
+			while( this.collection.length < parseInt(this.parameters.thumbs) ){
+				this.collection.push( new app.AttachmentModel(), {silent:true} );
+			}
+
+			if( this.$el.hasClass('slick-initialized') ) {
+				this.$el.find('.slick-track').html('');
+			}else {
+				this.$el.html('');
+			}
+
+			this.collection.forEach( this.addOne, this );
+		},
+
+		/**
+		* Load spinner on the request
+		*/
+		loadSpinner: function ( target, xhr, opts ) {
+
+			window.Misc.setSpinner( this.$el );
+		},
+
+		/**
+		* response of the server
+		*/
+		responseServer: function ( target, resp, opts ) {
+
+			// complete process
+			window.Misc.removeSpinner({
+				'wrap': this.$el,
+				'direct': false
+			});
+		},
+
+		/**
+		* change gallery
+		*/
+		changeGallery: function () {
+
+			var _this = this;
+
+			if( this.$el.hasClass('slick-initialized') ) {
+
+				window.setTimeout(function () {
+					_this.$el.slick('setPosition');
+				}, 100);
+			}
+		}
+   });
 
 })(jQuery, this, this.document);
 

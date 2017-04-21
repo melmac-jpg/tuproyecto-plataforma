@@ -600,6 +600,8 @@ var PATHS = {
 			// 'views/evaluator/evaluationitemlist.js',
 			'views/evaluator/evaluationitem.js',
 			'views/favorite.js',
+			'views/gallery/galleryedititem.js',
+			'views/gallery/gallerylist.js',
 
 			// Route application
 			'routers/routes.js',

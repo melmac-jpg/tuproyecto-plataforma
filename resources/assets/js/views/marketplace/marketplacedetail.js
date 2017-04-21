@@ -208,6 +208,7 @@ app || (app = {});
 				}
 			});
 
+			// Instance gallery image collection
 			this.galleryImages = new app.ProductGallery({
 				el: this.$galleryEdit,
 				collection: this.gallery,

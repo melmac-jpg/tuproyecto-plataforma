@@ -65,8 +65,8 @@ app || (app = {});
         		this.remove();
         	}
 
-        	// reload element when the purchase state change to confirm
-        	if( this.model.changed['state_purchase'] === 'confirm' ) {
+        	// reload element when the purchase state change to confirm or pending
+        	if( _.contains(['confirm','pending'], this.model.changed['state_purchase']) ) {
         		this.render();
         	}
         },

@@ -220,8 +220,8 @@ class CompraController extends Controller
 						}
 
 						if($request->has('confirm_offer') && $request->confirm_offer) {
-							$purchase->codigo_estado = Estado::getState('confirm');
-							$state_purchase = 'confirm';
+							$purchase->codigo_estado = Estado::getState('pending');
+							$state_purchase = 'pending';
 							$message = transtp('marketplace.offer.confirmed');
 
 						}else if($request->has('confirm_offer') && !$request->confirm_offer) {
