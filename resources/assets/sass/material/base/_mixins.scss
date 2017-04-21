@@ -143,6 +143,7 @@ $breakpoint-queries:
 	}
 }
 
+// Gradient diagonal
 @mixin gradient-diagonal($startColor: #3C3C3C, $endColor: #999999, $image: false) {
 	background-color: $startColor;
 
@@ -159,6 +160,7 @@ $breakpoint-queries:
 
 }
 
+// Gradient vertical
 @mixin gradient-vertical( $startColor: #3C3C3C, $endColor: #999999, $image: false ) {
 	background-color: $startColor;
 
@@ -174,4 +176,3 @@ $breakpoint-queries:
   filter:            progid:DXImageTransform.Microsoft.gradient(startColorStr='#{$startColor}', endColorStr='#{$endColor}', GradientType=0);
 
 }
-

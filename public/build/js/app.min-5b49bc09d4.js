@@ -6737,61 +6737,59 @@ app || (app = {});
 
 (function (window, document, undefined) {
 
-     app.ProjectEvaluationModel = app.ProjectModel.extend({
+	 app.ProjectEvaluationModel = app.ProjectModel.extend({
 
-        urlRoot: function () {
-            return window.Misc.urlFull( Route.route('evaluacion.index') );
-        },
-        idAttribute: 'seg_codigo_usuario',
-        defaults: {
-            'id_proyecto': 0,
-            'codigo_usuario': 0,
-            'fecha_asignacion_jurado': '',
-            'nombre_usuario': '',
-            'url_profile': '',
-            'url_fase': '',
-            'imagen_usuario': '',
-            'nombre_ciudad': '',
-            'nombre_pais': '',
-            'url_convocatoria': '',
-            'nombre_convocatoria': '',
-            'codigo_convocatoria': 0,
-            'nombre_usuario_proyecto': '',
-            'url_profile_proyecto': '',
-            'biografia_usuario_proyecto': '',
-            'imagen_usuario_proyecto': '',
-            'nickname_usuario_proyecto': '',
-            'nombre_ciudad_proyecto': '',
-            'nombre_pais_proyecto': '',
-            'nombre_fase': '',
-            'codigo_evaluacion_emprendimiento': 0,
-            'codigo_registro_fase_usuario': 0,
-            'codigo_asignacion_jurado': 0,
-            'preguntas': [],
-            'grupos': [],
-            'evaluation': false,
-            'calification': 0,
-            'valor_total_evaluacion': 0,
-            'category': 0
-        },
+		urlRoot: function () {
+			return window.Misc.urlFull( Route.route('evaluacion.index') );
+		},
+		idAttribute: 'url_asignacion_jurado',
+		defaults: {
+			'id_proyecto': 0,
+			'codigo_usuario': 0,
+			'fecha_asignacion_jurado': '',
+			'nombre_usuario': '',
+			'url_profile': '',
+			'url_fase': '',
+			'imagen_usuario': '',
+			'nombre_ciudad': '',
+			'nombre_pais': '',
+			'url_convocatoria': '',
+			'nombre_convocatoria': '',
+			'codigo_convocatoria': 0,
+			'nombre_usuario_proyecto': '',
+			'url_profile_proyecto': '',
+			'biografia_usuario_proyecto': '',
+			'imagen_usuario_proyecto': '',
+			'nickname_usuario_proyecto': '',
+			'nombre_ciudad_proyecto': '',
+			'nombre_pais_proyecto': '',
+			'nombre_fase': '',
+			'codigo_evaluacion_emprendimiento': 0,
+			'codigo_registro_fase_usuario': 0,
+			'preguntas': [],
+			'grupos': [],
+			'evaluation': false,
+			'calification': 0,
+			'valor_total_evaluacion': 0,
+			'category': 0
+		},
 
-        /**
-        * Constructor Method
-        * @param Object attrs, model attributes
-        * @param Object opts, model Options
-        */
-        initialize: function(attrs, opts){
-            //
-        },
+		/**
+		* Constructor Method
+		* @param Object attrs, model attributes
+		* @param Object opts, model Options
+		*/
+		initialize: function(attrs, opts){
+		},
 
-        /**
-        * validate attributes model in the change
-        * @param Object. modified attributes model
-        */
-        validate: function (attrs) {
-            //
-        }
-    });
+		/**
+		* validate attributes model in the change
+		* @param Object. modified attributes model
+		*/
+		validate: function (attrs) {
+			//
+		}
+	});
 
 })(this, this.document);
 
@@ -22740,11 +22738,10 @@ app || (app = {});
 		*/
 		addOne: function (callModel) {
 
-		   var view = new app.ProjectProgramItemView({
+		   	var view = new app.ProjectProgramItemView({
 				model: callModel,
 				parameters: {
 					'content-review': this.$('#content-review-program-project'),
-					'codigo_usuario': this.parameters.entityModel ? this.parameters.entityModel.get('codigo_usuario') : 0,
 					'owner': this.parameters.entityModel ?
 								(this.parameters.entityModel.get('owner') || this.parameters.entityModel.get('creator')) : false,
 					dataFilter: this.parameters.dataFilter
@@ -22821,7 +22818,6 @@ app || (app = {});
         parameters: {
         	dataFilter: {},
         	'content-review': null,
-			'codigo_usuario': 0,
 			'owner': false
         },
 
@@ -22893,9 +22889,7 @@ app || (app = {});
 
 				window.Misc.setSpinner( $elToRender );
 				$.get( window.Misc.urlFull( Route.route('encuesta.informe') ), {
-
-					'codigo_usuario': this.parameters['codigo_usuario'],
-					'codigo_encuesta': this.model.get('codigo_encuesta')
+					'codigo_usuario_encuesta': this.model.get('codigo_usuario_encuesta')
 
 				}, this.responseDataReview).always(function() {
 
@@ -22934,7 +22928,7 @@ app || (app = {});
 		renderForm: function () {
 
 			var sendParams = {
-				'codigo_usuario': this.parameters['codigo_usuario']
+				'codigo_usuario_encuesta': this.model.get('codigo_usuario_encuesta')
 			};
 
 			this.modelReviewSurvey.idAttribute = 'url_encuesta';
@@ -53235,7 +53229,6 @@ app || (app = {});
 
 				// merge answer results
 				if( _.isArray(resp.respuestas) )
-					console.log( 'store::', _this.surveyQuestions.fullCollection, resp.respuestas );
 					_this.surveyQuestions.fullCollection.set(resp.respuestas, {merge:true, add:false, remove:false});
 
 				// redirect to
@@ -56785,10 +56778,6 @@ app || (app = {});
 
 			// overwrite model id attribute
 			if( this.model.changed.id_proyecto !== undefined ) {
-				// Overwrite id attribute of the model
-				this.model.idAttribute = 'nickname_usuario';
-				this.model.set({'nickname_usuario': this.model.get('nickname_usuario_proyecto')}, {'silent':true});
-
 				// render template total evaluation
 				this.renderTotalEvaluation();
 
@@ -56872,7 +56861,7 @@ app || (app = {});
 		*/
 		renderReviewAnswers: function () {
 			var sendParams = {
-				'codigo_usuario': this.model.get('seg_codigo_usuario')
+				'codigo_usuario_encuesta': this.model.get('codigo_usuario_encuesta')
 			};
 
 			this.modelReviewSurvey.idAttribute = 'url_encuesta';
@@ -57872,13 +57861,13 @@ app || (app = {});
 			'grupo/:grupo(/:tab)': 'getGroup',
 			'grupo(/)(?*queryString)': 'getGroupMain',
 			'encuesta/:survey(?*queryString)': 'getSurvey',
-			'encuesta/revision/:survey/:encriptuser': 'getSurveyReview',
+			'encuesta/revision/:survey/:usersurvey': 'getSurveyReview',
 			'confirmar/persona/:user': 'getStepProfile',
 			'confirmar/entidad/:user': 'getConfirmProfileEntity',
 			'register(/)': 'initRegister',
 			'notificaciones(/)': 'getNotificationMain',
 			'discusion/:discusion': 'getDiscussion',
-			'evaluacion/:evaluacion(?*queryString)': 'getEvaluationProject',
+			'evaluacion/:evaluacion': 'getEvaluationProject',
 			'evaluacion(/)(?*queryString)': 'getEvaluationProjectsMain',
 			'step/compromiso/:compromiso/edit': 'getCommitmentMiddleware'
 		},
@@ -58965,7 +58954,7 @@ app || (app = {});
 		* get survey preview
 		* @param survey
 		*/
-		getSurveyReview: function (survey, encriptuser) {
+		getSurveyReview: function (survey, usersurvey) {
 
 			this.surveyModel = new app.SurveyModel();
 			this.surveyModel.idAttribute = 'url_encuesta';
@@ -58976,9 +58965,9 @@ app || (app = {});
 				this.surveyPreview.undelegateEvents();
 			}
 
-			this.surveyPreview = new app.SurveyReview( {model:this.surveyModel, parameters: {'pageSize': 100}} );
+			this.surveyPreview = new app.SurveyReview({ model:this.surveyModel });
 
-			this.surveyModel.fetch({ data:{'codigo_usuario':encriptuser} });
+			this.surveyModel.fetch({ data:{'codigo_usuario_encuesta' : usersurvey} });
 		},
 
 		/**
@@ -59195,13 +59184,11 @@ app || (app = {});
 		/**
 		* show view evaluator
 		*/
-		getEvaluationProject: function (projectEval, queryString) {
-
-			var queries = this.parseQueryString(queryString);
+		getEvaluationProject: function (evaluation) {
 
 			this.projectEvaluationModel = new app.ProjectEvaluationModel();
-			this.projectEvaluationModel.idAttribute = 'nickname_usuario';
-			this.projectEvaluationModel.set({'nickname_usuario': projectEval}, {'silent':true});
+			this.projectEvaluationModel.set({'url_asignacion_jurado': evaluation}, {'silent':true});
+
 
             if ( this.evaluationProjectDetailView instanceof Backbone.View ){
                 this.evaluationProjectDetailView.stopListening();
@@ -59209,9 +59196,7 @@ app || (app = {});
             }
 
             this.evaluationProjectDetailView = new app.EvaluationProjectDetailView({ model: this.projectEvaluationModel });
-            this.projectEvaluationModel.fetch({
-                data: {phase: queries.phase}
-            });
+            this.projectEvaluationModel.fetch();
 		},
 
 		/**

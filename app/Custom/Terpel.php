@@ -27,35 +27,29 @@ class Terpel
  	 * @var Array request $request
  	 * @var Encuesta $survey data
 	 */
-	public static function validApplyChallenge(Encuesta $survey, $request)
+	public static function validApplyChallenge(UsuarioEncuesta $userSurvey, $request)
 	{
 		$response = new \stdClass();
 		$response->success = true;
 
 		// Valid user
-		if(isset($request['codigo_usuario'])) {
-			list($codigo_usuario) = TuProyecto::decryptSrcParams($request['codigo_usuario']);
-			if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
-				abort(403);
-			}
-			$user = Usuario::find($codigo_usuario);
-			if(!$user instanceof Usuario) {
-				$response->success = false;
-				$response->data = trans('app.exception');
-				return $response;
-			}
+		$user = Usuario::find($userSurvey->codigo_usuario);
+		if(!$user instanceof Usuario) {
+			$response->success = false;
+			$response->data = trans('app.exception');
+			return $response;
+		}
 
-			// Valid survey
-			if(isset($request['pregunta_1888'])) {
-				$answer = RespuestaEncuesta::where('respuesta_encuesta.codigo_pregunta_encuesta', 1888)
-					->where('respuesta_encuesta.texto_respuesta_encuesta', $request['pregunta_1888'])
-					->where('respuesta_encuesta.codigo_usuario', '!=', $user->codigo_usuario)
-					->first();
-				if($answer instanceof RespuestaEncuesta) {
-					$response->success = false;
-					$response->data = "Ya se encuentra registrada una institución con este código DANE.";
-					return $response;
-				}
+		// Valid survey
+		if(isset($request['pregunta_1888'])) {
+			$answer = RespuestaEncuesta::where('codigo_pregunta_encuesta', 1888)
+				->where('texto_respuesta_encuesta', $request['pregunta_1888'])
+				->where('codigo_usuario_encuesta', '!=', $userSurvey->codigo_usuario_encuesta)
+				->first();
+			if($answer instanceof RespuestaEncuesta) {
+				$response->success = false;
+				$response->data = "Ya se encuentra registrada una institución con este código DANE.";
+				return $response;
 			}
 		}
 
@@ -65,7 +59,7 @@ class Terpel
 			$query->select('opcion_encuesta.codigo_pregunta_encuesta', 'codigo_opcion_encuesta', 'texto_opcion_encuesta');
 			$query->join('core.pregunta_encuesta', 'opcion_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
 			$query->where('pregunta_encuesta.codigo_estado', Estado::getState('active'));
-			$query->where('pregunta_encuesta.codigo_encuesta', $survey->codigo_encuesta);
+			$query->where('pregunta_encuesta.codigo_encuesta', $userSurvey->codigo_encuesta);
 			$query->where('pregunta_encuesta.codigo_grupo_pregunta_encuesta', 127);
 			$thematics = $query->get();
 
@@ -75,6 +69,7 @@ class Terpel
 					$ctrThematics ++;
 				}
 			}
+
 			if($ctrThematics == 0) {
 				$response->success = false;
 				$response->data = "Seleccione una temática y/o subtemática abordar por el proyecto.";
@@ -86,9 +81,8 @@ class Terpel
 				return $response;
 			}
 
-			RespuestaEncuesta::where('codigo_usuario', $user->codigo_usuario)->whereIn('codigo_pregunta_encuesta', [1800,1801,1802,1803,1804,1805,1806,1807,1808])->delete();
+			RespuestaEncuesta::where('codigo_usuario_encuesta', $userSurvey->codigo_usuario_encuesta)->whereIn('codigo_pregunta_encuesta', [1800,1801,1802,1803,1804,1805,1806,1807,1808])->delete();
 		}
-
 		return $response;
 	}
 
