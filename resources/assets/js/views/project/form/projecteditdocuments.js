@@ -103,12 +103,12 @@ app || (app = {});
 
         	// trigger functions
             if( _.has($.fn, 'foundation') ){
-                this.$el.foundation('abide');
+				$(document).foundation('abide', 'reflow');
             }
 
         	// reload plugins
-            if( _.has($.fn, 'chosen') && typeof window.initComponent.chosenTrigger == 'function' )
-                window.initComponent.chosenTrigger();
+            if( _.has($.fn, 'select2') && typeof window.initComponent.select2Trigger == 'function' )
+                window.initComponent.select2Trigger();
 
             if( _.has($.fn, 'perfectScrollbar') && typeof window.initComponent.configScrollbar == 'function' )
             	window.initComponent.configScrollbar();
@@ -221,8 +221,8 @@ app || (app = {});
                 },
                 thumbnails: {
                     placeholders: {
-                        waitingPath: 'img/waiting-generic.png',
-                        notAvailablePath: 'img/not_available-generic.png'
+                        waitingPath: window.Misc.urlFull('img/waiting-generic.png'),
+                        notAvailablePath: window.Misc.urlFull('img/not_available-generic.png')
                     }
                 },
                 autoUpload: false,
@@ -324,11 +324,15 @@ app || (app = {});
 
             $itemFile.find('.preview-link').attr('href', fileObj.direccion_adjunto);
 
-             if(!this.model.get('owner')){
+            if(!this.model.get('owner')){
                 $itemFile.find(".qq-upload-delete").css('display', 'none');
             }
 
-            $itemFile.find('select').addClass('qq-hide');
+			// reload plugins function
+	        this.onReadyFile();
+
+            $itemFile.find('select').addClass('qq-hide')
+					 .next('.select2-container').addClass('qq-hide');
 
             if( fileObj['codigo_documento'] !== undefined ){
                 $itemFile.find('#codigo_documento option[value='+ fileObj.codigo_documento +']')
@@ -343,9 +347,6 @@ app || (app = {});
 
                 $itemFile.find('.label-codigo_privacidad').text(fileObj.label_privacidad_contenido).removeClass('qq-hide');
             }
-
-	        // reload plugins function
-	        this.onReadyFile();
         }
     });
 

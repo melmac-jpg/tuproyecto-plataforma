@@ -47987,29 +47987,27 @@ ul.list-info-editing:not(:last-of-type) {
     z-index: 0;
     filter: progid:DXImageTransform.Microsoft.Alpha(Opacity=0);
     opacity: 0; }
-    /* line 87, ../../resources/assets/sass/material/module/_uploaders.scss */
+    /* line 88, ../../resources/assets/sass/material/module/_uploaders.scss */
     .uploader-image .qq-uploader-project-img ul.qq-upload-list-selector li {
-      list-style: none none outside; }
-  /* line 93, ../../resources/assets/sass/material/module/_uploaders.scss */
+      list-style: none none outside;
+      position: relative;
+      z-index: 1;
+      background: #FFFFFF;
+      padding: 0px; }
+    /* line 96, ../../resources/assets/sass/material/module/_uploaders.scss */
+    .uploader-image .qq-uploader-project-img ul.qq-upload-list-selector .image-project {
+      width: auto;
+      height: auto;
+      margin: 0px auto; }
+  /* line 104, ../../resources/assets/sass/material/module/_uploaders.scss */
   .uploader-image .qq-uploader-project-img .qq-upload-button-selector.button {
     margin: 0px;
     text-transform: normal; }
-  /* line 101, ../../resources/assets/sass/material/module/_uploaders.scss */
-  .uploader-image .qq-uploader-project-img .qq-upload-list-selector > li {
-    position: relative;
-    z-index: 1;
-    background: #FFFFFF;
-    padding: 0px; }
-  /* line 107, ../../resources/assets/sass/material/module/_uploaders.scss */
-  .uploader-image .qq-uploader-project-img .qq-upload-list-selector .image-project {
-    width: auto;
-    height: auto;
-    margin: 0px auto; }
 
-/* line 119, ../../resources/assets/sass/material/module/_uploaders.scss */
+/* line 115, ../../resources/assets/sass/material/module/_uploaders.scss */
 .uploader-avatar .qq-uploader-avatar, .uploader-avatar .qq-uploader-picture, .uploader-image .qq-uploader-avatar, .uploader-image .qq-uploader-picture {
   /* <dialog> element styles */ }
-  /* line 120, ../../resources/assets/sass/material/module/_uploaders.scss */
+  /* line 116, ../../resources/assets/sass/material/module/_uploaders.scss */
   .uploader-avatar .qq-uploader-avatar ul.qq-upload-list-selector, .uploader-avatar .qq-uploader-picture ul.qq-upload-list-selector, .uploader-image .qq-uploader-avatar ul.qq-upload-list-selector, .uploader-image .qq-uploader-picture ul.qq-upload-list-selector {
     position: absolute;
     top: 0;
@@ -48017,10 +48015,10 @@ ul.list-info-editing:not(:last-of-type) {
     z-index: 0;
     filter: progid:DXImageTransform.Microsoft.Alpha(Opacity=0);
     opacity: 0; }
-    /* line 126, ../../resources/assets/sass/material/module/_uploaders.scss */
+    /* line 122, ../../resources/assets/sass/material/module/_uploaders.scss */
     .uploader-avatar .qq-uploader-avatar ul.qq-upload-list-selector li, .uploader-avatar .qq-uploader-picture ul.qq-upload-list-selector li, .uploader-image .qq-uploader-avatar ul.qq-upload-list-selector li, .uploader-image .qq-uploader-picture ul.qq-upload-list-selector li {
       list-style: none none outside; }
-  /* line 130, ../../resources/assets/sass/material/module/_uploaders.scss */
+  /* line 126, ../../resources/assets/sass/material/module/_uploaders.scss */
   .uploader-avatar .qq-uploader-avatar .qq-upload-btn-avatar, .uploader-avatar .qq-uploader-avatar .qq-upload-btn-picture, .uploader-avatar .qq-uploader-picture .qq-upload-btn-avatar, .uploader-avatar .qq-uploader-picture .qq-upload-btn-picture, .uploader-image .qq-uploader-avatar .qq-upload-btn-avatar, .uploader-image .qq-uploader-avatar .qq-upload-btn-picture, .uploader-image .qq-uploader-picture .qq-upload-btn-avatar, .uploader-image .qq-uploader-picture .qq-upload-btn-picture {
     display: inline-block;
     vertical-align: top;
@@ -48028,44 +48026,44 @@ ul.list-info-editing:not(:last-of-type) {
     font-size: inherit;
     font-weight: 200;
     color: #3199D3; }
-    /* line 139, ../../resources/assets/sass/material/module/_uploaders.scss */
+    /* line 135, ../../resources/assets/sass/material/module/_uploaders.scss */
     .uploader-avatar .qq-uploader-avatar .qq-upload-btn-avatar.qq-upload-button-hover, .uploader-avatar .qq-uploader-avatar .qq-upload-btn-picture.qq-upload-button-hover, .uploader-avatar .qq-uploader-picture .qq-upload-btn-avatar.qq-upload-button-hover, .uploader-avatar .qq-uploader-picture .qq-upload-btn-picture.qq-upload-button-hover, .uploader-image .qq-uploader-avatar .qq-upload-btn-avatar.qq-upload-button-hover, .uploader-image .qq-uploader-avatar .qq-upload-btn-picture.qq-upload-button-hover, .uploader-image .qq-uploader-picture .qq-upload-btn-avatar.qq-upload-button-hover, .uploader-image .qq-uploader-picture .qq-upload-btn-picture.qq-upload-button-hover {
       background: transparent;
       text-decoration: underline; }
-  /* line 144, ../../resources/assets/sass/material/module/_uploaders.scss */
+  /* line 140, ../../resources/assets/sass/material/module/_uploaders.scss */
   .uploader-avatar .qq-uploader-avatar .qq-upload-drop-area-selector, .uploader-avatar .qq-uploader-picture .qq-upload-drop-area-selector, .uploader-image .qq-uploader-avatar .qq-upload-drop-area-selector, .uploader-image .qq-uploader-picture .qq-upload-drop-area-selector {
     filter: progid:DXImageTransform.Microsoft.Alpha(Opacity=0);
     opacity: 0;
     z-index: 0; }
-    /* line 147, ../../resources/assets/sass/material/module/_uploaders.scss */
+    /* line 143, ../../resources/assets/sass/material/module/_uploaders.scss */
     .uploader-avatar .qq-uploader-avatar .qq-upload-drop-area-selector.qq-upload-drop-area-active, .uploader-avatar .qq-uploader-picture .qq-upload-drop-area-selector.qq-upload-drop-area-active, .uploader-image .qq-uploader-avatar .qq-upload-drop-area-selector.qq-upload-drop-area-active, .uploader-image .qq-uploader-picture .qq-upload-drop-area-selector.qq-upload-drop-area-active {
       background: transparent;
       border: none;
       -moz-border-radius: 0px;
       -webkit-border-radius: 0px;
       border-radius: 0px; }
-  /* line 155, ../../resources/assets/sass/material/module/_uploaders.scss */
+  /* line 151, ../../resources/assets/sass/material/module/_uploaders.scss */
   .uploader-avatar .qq-uploader-avatar DIALOG, .uploader-avatar .qq-uploader-picture DIALOG, .uploader-image .qq-uploader-avatar DIALOG, .uploader-image .qq-uploader-picture DIALOG {
     display: none; }
-    /* line 158, ../../resources/assets/sass/material/module/_uploaders.scss */
+    /* line 154, ../../resources/assets/sass/material/module/_uploaders.scss */
     .uploader-avatar .qq-uploader-avatar DIALOG[open], .uploader-avatar .qq-uploader-picture DIALOG[open], .uploader-image .qq-uploader-avatar DIALOG[open], .uploader-image .qq-uploader-picture DIALOG[open] {
       display: block; }
-    /* line 162, ../../resources/assets/sass/material/module/_uploaders.scss */
+    /* line 158, ../../resources/assets/sass/material/module/_uploaders.scss */
     .uploader-avatar .qq-uploader-avatar DIALOG .qq-dialog-buttons, .uploader-avatar .qq-uploader-picture DIALOG .qq-dialog-buttons, .uploader-image .qq-uploader-avatar DIALOG .qq-dialog-buttons, .uploader-image .qq-uploader-picture DIALOG .qq-dialog-buttons {
       text-align: center;
       padding-top: 10px; }
-      /* line 166, ../../resources/assets/sass/material/module/_uploaders.scss */
+      /* line 162, ../../resources/assets/sass/material/module/_uploaders.scss */
       .uploader-avatar .qq-uploader-avatar DIALOG .qq-dialog-buttons BUTTON, .uploader-avatar .qq-uploader-picture DIALOG .qq-dialog-buttons BUTTON, .uploader-image .qq-uploader-avatar DIALOG .qq-dialog-buttons BUTTON, .uploader-image .qq-uploader-picture DIALOG .qq-dialog-buttons BUTTON {
         margin-left: 5px;
         margin-right: 5px; }
-    /* line 172, ../../resources/assets/sass/material/module/_uploaders.scss */
+    /* line 168, ../../resources/assets/sass/material/module/_uploaders.scss */
     .uploader-avatar .qq-uploader-avatar DIALOG .qq-dialog-message-selector, .uploader-avatar .qq-uploader-picture DIALOG .qq-dialog-message-selector, .uploader-image .qq-uploader-avatar DIALOG .qq-dialog-message-selector, .uploader-image .qq-uploader-picture DIALOG .qq-dialog-message-selector {
       padding-bottom: 10px; }
-    /* line 176, ../../resources/assets/sass/material/module/_uploaders.scss */
+    /* line 172, ../../resources/assets/sass/material/module/_uploaders.scss */
     .uploader-avatar .qq-uploader-avatar DIALOG::backdrop, .uploader-avatar .qq-uploader-picture DIALOG::backdrop, .uploader-image .qq-uploader-avatar DIALOG::backdrop, .uploader-image .qq-uploader-picture DIALOG::backdrop {
       background-color: rgba(0, 0, 0, 0.7); }
 
-/* line 185, ../../resources/assets/sass/material/module/_uploaders.scss */
+/* line 181, ../../resources/assets/sass/material/module/_uploaders.scss */
 .qq-uploader-attachments {
   position: relative;
   border: 1px dashed #CCCCCC;
@@ -48078,7 +48076,7 @@ ul.list-info-editing:not(:last-of-type) {
   -webkit-border-radius: 4px;
   border-radius: 4px;
   /* <dialog> element styles */ }
-  /* line 195, ../../resources/assets/sass/material/module/_uploaders.scss */
+  /* line 191, ../../resources/assets/sass/material/module/_uploaders.scss */
   .qq-uploader-attachments:before {
     content: attr(qq-drop-area-text) " ";
     position: absolute;
@@ -48089,7 +48087,7 @@ ul.list-info-editing:not(:last-of-type) {
     top: 45%;
     filter: progid:DXImageTransform.Microsoft.Alpha(Opacity=25);
     opacity: 0.25; }
-  /* line 207, ../../resources/assets/sass/material/module/_uploaders.scss */
+  /* line 203, ../../resources/assets/sass/material/module/_uploaders.scss */
   .qq-uploader-attachments .qq-total-progress-bar-container {
     display: block;
     background-color: #FFFFFF;
@@ -48098,7 +48096,7 @@ ul.list-info-editing:not(:last-of-type) {
     border: 1px solid #3199D3;
     float: none;
     border-radius: 4px; }
-  /* line 216, ../../resources/assets/sass/material/module/_uploaders.scss */
+  /* line 212, ../../resources/assets/sass/material/module/_uploaders.scss */
   .qq-uploader-attachments .qq-total-progress-bar {
     background: #3199D3;
     height: 18px;
@@ -48106,15 +48104,15 @@ ul.list-info-editing:not(:last-of-type) {
     -moz-border-radius: 0px;
     -webkit-border-radius: 0px;
     border-radius: 0px; }
-  /* line 223, ../../resources/assets/sass/material/module/_uploaders.scss */
+  /* line 219, ../../resources/assets/sass/material/module/_uploaders.scss */
   .qq-uploader-attachments .qq-upload-file {
     width: 15.625rem;
     height: auto; }
-  /* line 227, ../../resources/assets/sass/material/module/_uploaders.scss */
+  /* line 223, ../../resources/assets/sass/material/module/_uploaders.scss */
   .qq-uploader-attachments .qq-edit-filename {
     display: inline-block;
     width: 15.625rem; }
-  /* line 237, ../../resources/assets/sass/material/module/_uploaders.scss */
+  /* line 232, ../../resources/assets/sass/material/module/_uploaders.scss */
   .qq-uploader-attachments .content-list-attachments {
     position: relative;
     width: auto;
@@ -48122,30 +48120,33 @@ ul.list-info-editing:not(:last-of-type) {
     max-height: 21.875rem;
     overflow-y: auto;
     overflow-x: hidden; }
-  /* line 246, ../../resources/assets/sass/material/module/_uploaders.scss */
+  /* line 241, ../../resources/assets/sass/material/module/_uploaders.scss */
   .qq-uploader-attachments .qq-upload-list-attachments {
     list-style: outside none none;
     margin: 0; }
-    /* line 250, ../../resources/assets/sass/material/module/_uploaders.scss */
+    /* line 245, ../../resources/assets/sass/material/module/_uploaders.scss */
+    .qq-uploader-attachments .qq-upload-list-attachments .columns, .qq-uploader-attachments .qq-upload-list-attachments [class*="column"] {
+      position: static; }
+    /* line 249, ../../resources/assets/sass/material/module/_uploaders.scss */
     .qq-uploader-attachments .qq-upload-list-attachments > li {
       padding: 0.625rem;
       background-color: #F5F5F5; }
-      /* line 254, ../../resources/assets/sass/material/module/_uploaders.scss */
+      /* line 253, ../../resources/assets/sass/material/module/_uploaders.scss */
       .qq-uploader-attachments .qq-upload-list-attachments > li:nth-of-type(2n+2) {
         background-color: #EEEEEE; }
-      /* line 258, ../../resources/assets/sass/material/module/_uploaders.scss */
+      /* line 257, ../../resources/assets/sass/material/module/_uploaders.scss */
       .qq-uploader-attachments .qq-upload-list-attachments > li select {
         margin-bottom: 0; }
-        /* line 260, ../../resources/assets/sass/material/module/_uploaders.scss */
+        /* line 259, ../../resources/assets/sass/material/module/_uploaders.scss */
         .qq-uploader-attachments .qq-upload-list-attachments > li select + .chosen-container {
           margin-bottom: 0; }
-  /* line 267, ../../resources/assets/sass/material/module/_uploaders.scss */
+  /* line 266, ../../resources/assets/sass/material/module/_uploaders.scss */
   .qq-uploader-attachments .qq-thumbnail-selector {
     display: inline-block; }
-  /* line 272, ../../resources/assets/sass/material/module/_uploaders.scss */
+  /* line 271, ../../resources/assets/sass/material/module/_uploaders.scss */
   .qq-uploader-attachments DIALOG {
     display: none; }
-    /* line 275, ../../resources/assets/sass/material/module/_uploaders.scss */
+    /* line 274, ../../resources/assets/sass/material/module/_uploaders.scss */
     .qq-uploader-attachments DIALOG + .backdrop, .qq-uploader-attachments DIALOG ~ .backdrop {
       background: #000000;
       background: rgba(0, 0, 0, 0.45);
@@ -48157,53 +48158,53 @@ ul.list-info-editing:not(:last-of-type) {
       top: 0;
       z-index: auto;
       left: 0; }
-    /* line 279, ../../resources/assets/sass/material/module/_uploaders.scss */
+    /* line 278, ../../resources/assets/sass/material/module/_uploaders.scss */
     .qq-uploader-attachments DIALOG[open] {
       display: block;
       visibility: visible; }
-      /* line 283, ../../resources/assets/sass/material/module/_uploaders.scss */
+      /* line 282, ../../resources/assets/sass/material/module/_uploaders.scss */
       .qq-uploader-attachments DIALOG[open] + .backdrop, .qq-uploader-attachments DIALOG[open] ~ .backdrop {
         display: block;
         z-index: 1004; }
-    /* line 289, ../../resources/assets/sass/material/module/_uploaders.scss */
+    /* line 288, ../../resources/assets/sass/material/module/_uploaders.scss */
     .qq-uploader-attachments DIALOG .qq-dialog-buttons {
       text-align: center;
       padding-top: 0.625rem; }
-      /* line 293, ../../resources/assets/sass/material/module/_uploaders.scss */
+      /* line 292, ../../resources/assets/sass/material/module/_uploaders.scss */
       .qq-uploader-attachments DIALOG .qq-dialog-buttons BUTTON {
         margin-left: 0.3125rem;
         margin-right: 0.3125rem; }
-    /* line 301, ../../resources/assets/sass/material/module/_uploaders.scss */
+    /* line 300, ../../resources/assets/sass/material/module/_uploaders.scss */
     .qq-uploader-attachments DIALOG .qq-dialog-message-selector {
       padding-bottom: 0.625rem; }
-  /* line 309, ../../resources/assets/sass/material/module/_uploaders.scss */
+  /* line 308, ../../resources/assets/sass/material/module/_uploaders.scss */
   .qq-uploader-attachments .file-field .btn, .qq-uploader-attachments .file-field .btn-large, .qq-uploader-attachments .file-field .button {
     position: static !important;
     height: 2.1875rem;
     line-height: 2.1875rem; }
-    /* line 314, ../../resources/assets/sass/material/module/_uploaders.scss */
+    /* line 313, ../../resources/assets/sass/material/module/_uploaders.scss */
     .qq-uploader-attachments .file-field .btn.btn-lowerc, .qq-uploader-attachments .file-field .btn-lowerc.btn-large, .qq-uploader-attachments .file-field .btn.btn-resetc, .qq-uploader-attachments .file-field .btn-resetc.btn-large, .qq-uploader-attachments .file-field .button.btn-lowerc, .qq-uploader-attachments .file-field .button.btn-resetc {
       text-transform: none !important; }
-  /* line 319, ../../resources/assets/sass/material/module/_uploaders.scss */
+  /* line 318, ../../resources/assets/sass/material/module/_uploaders.scss */
   .qq-uploader-attachments .file-field input.file-path {
     height: 2.1875rem; }
 
-/* line 325, ../../resources/assets/sass/material/module/_uploaders.scss */
+/* line 324, ../../resources/assets/sass/material/module/_uploaders.scss */
 .error .qq-uploader-attachments {
   border-color: #F44336; }
 
-/* line 337, ../../resources/assets/sass/material/module/_uploaders.scss */
+/* line 336, ../../resources/assets/sass/material/module/_uploaders.scss */
 .qq-uploader-one-attachment .content-attachment .qq-upload-list-selector input[type="text"] {
   height: auto;
   line-height: initial;
   margin-bottom: 0; }
-/* line 345, ../../resources/assets/sass/material/module/_uploaders.scss */
+/* line 344, ../../resources/assets/sass/material/module/_uploaders.scss */
 .qq-uploader-one-attachment .qq-upload-btn-icon, .qq-uploader-one-attachment .qq-download-button {
   vertical-align: middle; }
-  /* line 348, ../../resources/assets/sass/material/module/_uploaders.scss */
+  /* line 347, ../../resources/assets/sass/material/module/_uploaders.scss */
   .qq-uploader-one-attachment .qq-upload-btn-icon.qq-upload-button, .qq-uploader-one-attachment .qq-download-button.qq-upload-button {
     background: #E5E5E5; }
-/* line 353, ../../resources/assets/sass/material/module/_uploaders.scss */
+/* line 352, ../../resources/assets/sass/material/module/_uploaders.scss */
 .qq-uploader-one-attachment .qq-btn {
   background: transparent;
   vertical-align: middle;
@@ -48211,7 +48212,7 @@ ul.list-info-editing:not(:last-of-type) {
   -moz-box-shadow: none;
   -webkit-box-shadow: none;
   box-shadow: none; }
-  /* line 359, ../../resources/assets/sass/material/module/_uploaders.scss */
+  /* line 358, ../../resources/assets/sass/material/module/_uploaders.scss */
   .qq-uploader-one-attachment .qq-btn:hover, .qq-uploader-one-attachment .qq-btn:focus {
     background-color: transparent; }
 
