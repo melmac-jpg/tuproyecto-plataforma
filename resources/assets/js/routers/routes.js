@@ -206,7 +206,7 @@ app || (app = {});
 		start: function () {
 			var config = { pushState: true };
 
-			if( document.domain.search(/(<192 class="168 1 27"></192>|localhost)/gi) != '-1' )
+			if( document.domain.search(/(192.168.1.17|localhost)/gi) != '-1' )
 				config.root = '/plataforma/public/';
 
 			Backbone.history.start( config );
