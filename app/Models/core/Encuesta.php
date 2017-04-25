@@ -397,7 +397,7 @@ class Encuesta extends Model {
 			$user = Usuario::getUserMail($data['correo_electronico']);
 			if($user instanceof Usuario) {
 				// Validate user
-				$userSurvey = UsuarioEncuesta::where('codigo_encuesta', $this->codigo_encuesta)->where('codigo_usuario', $user->codigo_usuario)->where('codigo_modulo', $surveyInstitution->codigo_modulo)->where('id_recurso', $surveyInstitution->codigo_recurso)->where('codigo_estado', Estado::getState('active'))->first();
+				$userSurvey = UsuarioEncuesta::where('codigo_encuesta', $this->codigo_encuesta)->where('codigo_usuario', $user->codigo_usuario)->where('codigo_modulo', $surveyInstitution->codigo_modulo)->where('id_recurso', $surveyInstitution->codigo_recurso)->first();
 				if($userSurvey instanceof UsuarioEncuesta) {
 					$response->data = "Ya se encuentra registrado un usuario con este correo electrónico.";
 					return $response;
