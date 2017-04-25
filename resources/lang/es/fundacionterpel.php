@@ -1,8 +1,6 @@
 <?php
 
 return [
-    'register' => 'Registra tu institución',
-
 	'myprojects' => 'Mis proyectos',
 	'surveys' => 'Metodología',
 	'conversations' => 'Comentarios',
@@ -10,7 +8,7 @@ return [
 
 	// Convocatorias
 	'programs' => [
-		'wmessage' => '<p>Selecciona la categoría que mejor se adapte a tu emprendimiento.<strong class="inst-color-secondary"> Solo se puede aplicar a una categoría por persona o por emprendimiento</strong>.</p>',
+		'wmessage' => '<p>Solo puedes postular un proyecto para que represente tu <strong class="inst-color-secondary">Institución Educativa</strong>.</p>',
 		'choose' => 'Selecciona tu <strong class="dark-text">Proyecto</strong> si lo has creado anteriormente, de lo contrario debes crearlo haciendo click en el botón “más” (+).'
 	],
 

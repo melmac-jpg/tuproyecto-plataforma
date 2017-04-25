@@ -135,7 +135,7 @@ class Encuesta extends Model {
 			->first();
    	}
 
-   	public static function buildSurvey(Encuesta $survey, $user = null, $arAnswers = null)
+   	public static function buildSurvey(Encuesta $survey, $userSurvey = null, $arAnswers = null)
    	{
    		$object = new \stdClass();
 		$object->codigo_encuesta = TuProyecto::encryptSrcParams([$survey->codigo_encuesta]);
@@ -159,34 +159,18 @@ class Encuesta extends Model {
 
 				$query = $survey->questions();
 				$query->select('pregunta_encuesta.*', 'pregunta.cor_codigo_pregunta_encuesta as pregunta_padre', 'pregunta.codigo_opcion_encuesta', 'sigla_moneda');
+				$query->join('core.ver_preg_encuesta', 'pregunta_encuesta.codigo_pregunta_encuesta', '=', 'ver_preg_encuesta.codigo_pregunta_encuesta');
 				$query->leftJoin('core.subpregunta_encuesta as pregunta', 'pregunta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta.codigo_pregunta_encuesta');
 				$query->leftJoin('core.moneda', 'pregunta_encuesta.codigo_moneda', '=', 'moneda.codigo_moneda');
-				$query->where('pregunta_encuesta.codigo_estado', Estado::getState('active'))->orderBy('pregunta_encuesta.numero_pregunta_encuesta', 'asc')->orderBy('pregunta_encuesta.codigo_pregunta_encuesta', 'asc');
-
-				if( $user instanceof Usuario )
-				{
-					$query->leftJoin('core.usuario_encuesta', function($join) use($user) {
-			       		$join->on('usuario_encuesta.codigo_encuesta', '=', 'pregunta_encuesta.codigo_encuesta')
-							->where('usuario_encuesta.codigo_usuario', '=', $user->codigo_usuario);
-			      	});
-
-					$query->where(function ($query)
-					{
-	                    $query->whereNull("fecha_visibilidad_pregunta");
-
-	                    $query->orWhere(function ($query) {
-	                        $query->whereNotNull("fecha_visibilidad_pregunta");
-	                        $query->whereNull("fecha_usuario_encuesta");
-	                    });
-
-	                    $query->orWhere(function ($query) {
-	                        $query->whereNotNull("fecha_visibilidad_pregunta");
-	                        $query->whereNotNull("fecha_usuario_encuesta");
-	                        $query->whereRaw("fecha_usuario_encuesta >= fecha_visibilidad_pregunta");
-	                    });
-	                });
-           		}
-
+				$query->where('pregunta_encuesta.codigo_estado', Estado::getState('active'));
+				$query->where('ver_preg_encuesta.codigo_estado', Estado::getState('active'));
+				// Version encuesta
+				if($userSurvey instanceof UsuarioEncuesta && $userSurvey->codigo_estado == Estado::getState('complete')) {
+					$query->where('ver_preg_encuesta.codigo_version_encuesta', $userSurvey->codigo_version_encuesta);
+				}else {
+					$query->where('ver_preg_encuesta.codigo_version_encuesta', $survey->codigo_version_encuesta);
+				}
+				$query->orderBy('pregunta_encuesta.numero_pregunta_encuesta', 'asc')->orderBy('pregunta_encuesta.codigo_pregunta_encuesta', 'asc');
 				$arQuestions = $query->get();
 
 				if($arQuestions->count() > 0) {
@@ -322,8 +306,9 @@ class Encuesta extends Model {
 		$total_score = $this->calculateScore($userSurvey);
 
 		// Set complete user survey
-		$userSurvey->puntaje_total_encuesta = $total_score;
+		$userSurvey->version_encuesta = $this->version_actual_encuesta;
 		$userSurvey->codigo_estado = Estado::getState('complete');
+		$userSurvey->puntaje_total_encuesta = $total_score;
 		$userSurvey->save();
 
 		// If survey is required for apply program

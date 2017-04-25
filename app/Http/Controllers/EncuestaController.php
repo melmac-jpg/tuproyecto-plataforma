@@ -20,7 +20,7 @@ class EncuestaController extends Controller
 	 */
 	public function __construct()
 	{
-		$this->middleware('auth', ['except' => ['index', 'register', 'update', 'revision', 'show']]);
+		$this->middleware('auth', ['except' => ['index', 'register', 'update', 'show']]);
 	}
 
 	/**
@@ -83,50 +83,47 @@ class EncuestaController extends Controller
 
 		if ($request->ajax()) {
 
-			$user = $userSurvey = null;
-			// Decrypt src-params
-			if($request->has('codigo_usuario')) {
-				list($codigo_usuario) = TuProyecto::decryptSrcParams($request->codigo_usuario);
-				if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
+			$user = $userSurvey = $answers = null;
+			if($request->has('codigo_usuario_encuesta')) {
+				// Detail form
+				list($codigo_usuario_encuesta) = TuProyecto::decryptSrcParams($request->codigo_usuario_encuesta);
+				if(!$codigo_usuario_encuesta || !is_numeric($codigo_usuario_encuesta)) {
 					abort(403);
 				}
-				$user = Usuario::findOrfail($codigo_usuario);
-			}
+				$userSurvey = UsuarioEncuesta::find($codigo_usuario_encuesta);
 
-			$answers = [];
-			if(Auth::check() || (isset($user) && $user instanceof Usuario))
-			{
-				if($request->has('codigo_usuario_encuesta')) {
-					// Detail form
-					list($codigo_usuario_encuesta) = TuProyecto::decryptSrcParams($request->codigo_usuario_encuesta);
-					if(!$codigo_usuario_encuesta || !is_numeric($codigo_usuario_encuesta)) {
+			}else{
+				// Decrypt src-params
+				if($request->has('codigo_usuario')) {
+					list($codigo_usuario) = TuProyecto::decryptSrcParams($request->codigo_usuario);
+					if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
 						abort(403);
 					}
-					$userSurvey = UsuarioEncuesta::find($codigo_usuario_encuesta);
-
-				}else{
-					// Active form
-					$codigo_usuario = (isset($user) && $user instanceof Usuario) ? $user->codigo_usuario : Auth::user()->codigo_usuario;
-					$resource = $survey->getResource($request);
-
-					if(!is_null($resource->resource) && !is_null($resource->module)) {
-						// Usuario encuesta
-						$userSurvey = UsuarioEncuesta::where('codigo_encuesta', $survey->codigo_encuesta)->where('codigo_usuario', $codigo_usuario)->where('codigo_modulo', $resource->module)->where('id_recurso', $resource->resource)->where('codigo_estado', Estado::getState('active'))->first();
-					}
+					$user = Usuario::findOrfail($codigo_usuario);
 				}
 
-				if($userSurvey instanceof UsuarioEncuesta)
-				{
-					$query = RespuestaEncuesta::query();
-					$query->select('pregunta_encuesta.codigo_pregunta_encuesta', 'respuesta_encuesta.texto_respuesta_encuesta', 'respuesta_encuesta.codigo_opcion_encuesta', 'respuesta_encuesta.cor_codigo_opcion_encuesta');
-					$query->join('core.pregunta_encuesta', 'respuesta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
-					$query->where('respuesta_encuesta.codigo_usuario_encuesta', $userSurvey->codigo_usuario_encuesta);
-					$query->where('respuesta_encuesta.codigo_estado', Estado::getState('active'));
-					$answers = $query->get();
+				// Active form
+				$codigo_usuario = (isset($user) && $user instanceof Usuario) ? $user->codigo_usuario : Auth::user()->codigo_usuario;
+				$resource = $survey->getResource($request);
+
+				if(!is_null($resource->resource) && !is_null($resource->module)) {
+					// Usuario encuesta
+					$userSurvey = UsuarioEncuesta::where('codigo_encuesta', $survey->codigo_encuesta)->where('codigo_usuario', $codigo_usuario)->where('codigo_modulo', $resource->module)->where('id_recurso', $resource->resource)->where('codigo_estado', Estado::getState('active'))->first();
 				}
 			}
 
-			return response()->json(Encuesta::buildSurvey($survey, $user, $answers));
+			if(Auth::check() && $userSurvey instanceof UsuarioEncuesta)
+			{
+				$query = RespuestaEncuesta::query();
+				$query->select('pregunta_encuesta.codigo_pregunta_encuesta', 'respuesta_encuesta.texto_respuesta_encuesta', 'respuesta_encuesta.codigo_opcion_encuesta', 'respuesta_encuesta.cor_codigo_opcion_encuesta');
+				$query->join('core.pregunta_encuesta', 'respuesta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
+				$query->where('respuesta_encuesta.codigo_usuario_encuesta', $userSurvey->codigo_usuario_encuesta);
+				$query->where('respuesta_encuesta.codigo_estado', Estado::getState('active'));
+				$answers = $query->get();
+			}
+
+
+			return response()->json(Encuesta::buildSurvey($survey, $userSurvey, $answers));
 		}
 
 		return view('core.survey.main');

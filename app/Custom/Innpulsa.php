@@ -244,7 +244,7 @@ class Innpulsa
         $query->where('registro_convocatoria.codigo_convocatoria', self::$program_challenge);
         $query->where('registro_fase_usuario.codigo_fase', self::$stage_challenge);
         $registered = $query->first();
-        $proximo_registro = date('Y-m-d', strtotime('+3 month', strtotime($registered->fecha_registro_fase_usuario)));
+        $proximo_registro = date('Y-m-d', strtotime("+$registered->tiempo_espera_nueva_aplicacion day", strtotime($registered->fecha_registro_convocatoria)));
 
 		$carta = '
 			<div class="inner-section-program-review text-justify">
