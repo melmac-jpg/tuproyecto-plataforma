@@ -20,7 +20,7 @@
 					</div>
 				</div>
 
-				{!! Form::open(array('route' => 'step.compromiso.store', 'id' => 'form-commitment-middleware', 'data-abide' => '')) !!}
+				
 					<div class="content-persistent-inner">
 						<div class="row">
 							<div class="small-11 tablet-8 medium-7 tablet-centered columns">
@@ -32,14 +32,14 @@
 							</div>
 						</div>
 					</div>
-
+				{!! Form::open(array('route' => 'step.compromiso.store', 'id' => 'form-commitment-middleware', 'data-abide' => '')) !!}
 					<div class="row">
+					<input type="hidden" name="codigo_carta_compromiso" value="{{ $compromiso }}">
 						<div class="small-12 text-center">
 							{!! Form::submit('Aceptar carta de compromiso', ['class' => 'button xmedium sky-blue btn-shadow radius btn-bold']) !!}
 						</div>
 					</div>
 				{!! Form::close() !!}
-
 			</div>
 		</div>
 	</div>
