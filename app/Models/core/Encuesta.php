@@ -403,10 +403,10 @@ class Encuesta extends Model {
 					return $response;
 				}
 
-				// Validate usuario institucon
-				$userInstitution = UsuarioInstitucion::where('codigo_usuario', '=', $user->codigo_usuario)->where('codigo_institucion', '=', RegistroSesion::getInstitution())->first();
-				if($userInstitution instanceof UsuarioInstitucion) {
-					$response->data = "Ya se encuentra registrado un usuario con este correo electrónico.";
+				// Validate usuario institucion
+				$userInstitution = UsuarioInstitucion::getUserInstitution($user->codigo_usuario);
+				if(!$userInstitution instanceof UsuarioInstitucion) {
+					$response->data = trans('app.exception');
 					return $response;
 				}
 			}else{
