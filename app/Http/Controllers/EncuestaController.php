@@ -105,7 +105,6 @@ class EncuestaController extends Controller
 				// Active form
 				$codigo_usuario = (isset($user) && $user instanceof Usuario) ? $user->codigo_usuario : Auth::user()->codigo_usuario;
 				$resource = $survey->getResource($request);
-
 				if(!is_null($resource->resource) && !is_null($resource->module)) {
 					// Usuario encuesta
 					$userSurvey = UsuarioEncuesta::where('codigo_encuesta', $survey->codigo_encuesta)->where('codigo_usuario', $codigo_usuario)->where('codigo_modulo', $resource->module)->where('id_recurso', $resource->resource)->where('codigo_estado', Estado::getState('active'))->first();

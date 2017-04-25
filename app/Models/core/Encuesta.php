@@ -382,8 +382,8 @@ class Encuesta extends Model {
 		$response->success = false;
 
 		// Register surveys
-		$surveyInstitution = $this->encuesta_institucion()->where('codigo_institucion', RegistroSesion::getInstitution())->first();
-		if($surveyInstitution instanceof EncuestaInstitucion && $surveyInstitution->codigo_lugar_aplicacion == 1)
+		$surveyInstitution = $this->encuesta_institucion()->join('core.lugar_aplicacion', 'lugar_aplicacion.codigo_lugar_aplicacion', '=', 'encuesta_institucion.codigo_lugar_aplicacion')->where('codigo_institucion', RegistroSesion::getInstitution())->first();
+		if($surveyInstitution instanceof EncuestaInstitucion && $surveyInstitution->codigo_lugar_aplicacion == LugarAplicacion::getPlace('register'))
 		{
 			// Prepare data user
 			$data = [];
@@ -397,7 +397,7 @@ class Encuesta extends Model {
 			$user = Usuario::getUserMail($data['correo_electronico']);
 			if($user instanceof Usuario) {
 				// Validate user
-				$userSurvey = UsuarioEncuesta::where('codigo_encuesta', '=', $this->codigo_encuesta)->where('codigo_usuario', '=', $user->codigo_usuario)->first();
+				$userSurvey = UsuarioEncuesta::where('codigo_encuesta', $this->codigo_encuesta)->where('codigo_usuario', $user->codigo_usuario)->where('codigo_modulo', $surveyInstitution->codigo_modulo)->where('id_recurso', $surveyInstitution->codigo_recurso)->where('codigo_estado', Estado::getState('active'))->first();
 				if($userSurvey instanceof UsuarioEncuesta) {
 					$response->data = "Ya se encuentra registrado un usuario con este correo electrónico.";
 					return $response;
@@ -428,6 +428,7 @@ class Encuesta extends Model {
 		$response->module = null;
 		$response->resource = null;
 
+		$surveyInstitution = null;
 		if($request->has('codigo_convocatoria')) {
 			// Decrypt src-params
 			list($codigo_convocatoria) = TuProyecto::decryptSrcParams($request->codigo_convocatoria);
@@ -435,10 +436,18 @@ class Encuesta extends Model {
 				throw new \Exception(sprintf('%s:%s', 'Encuesta resource', "decryptSrcParams codigo_convocatoria $codigo_convocatoria"));
 			}
 
-	 		$response->module = Modulo::getModule('calls');
-	 		$response->resource = $codigo_convocatoria;
+			$surveyInstitution = $this->encuesta_institucion()->join('core.lugar_aplicacion', 'lugar_aplicacion.codigo_lugar_aplicacion', '=', 'encuesta_institucion.codigo_lugar_aplicacion')->where('codigo_institucion', RegistroSesion::getInstitution())->where('codigo_recurso', $codigo_convocatoria)->where('codigo_modulo', Modulo::getModule('calls'))->first();
+		}else{
+			// Default register
+			$surveyInstitution = $this->encuesta_institucion()->join('core.lugar_aplicacion', 'lugar_aplicacion.codigo_lugar_aplicacion', '=', 'encuesta_institucion.codigo_lugar_aplicacion')->where('codigo_institucion', RegistroSesion::getInstitution())->where('codigo_recurso', RegistroSesion::getInstitution())->where('codigo_modulo', Modulo::getModule('register'))->first();
 		}
 
+		// Set module and resource
+		if($surveyInstitution instanceof EncuestaInstitucion)
+		{
+	 		$response->module = $surveyInstitution->codigo_modulo;
+	 		$response->resource = $surveyInstitution->codigo_recurso;
+		}
 		return $response;
 	}
 
