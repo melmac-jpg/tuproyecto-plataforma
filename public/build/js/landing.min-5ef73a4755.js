@@ -2918,7 +2918,7 @@ app || (app = {});
 		start: function () {
 			var config = { pushState: true, hashChange: false };
 
-			if( document.domain.search("localhost") != '-1' )
+			if( document.domain.search(/(192.168.1.17|localhost)/gi) != '-1' )
 				config.root = '/plataforma/public/';
 
 			Backbone.history.start( config );
@@ -3343,6 +3343,7 @@ var app = app || {};
 					verticalSwiping: true,
 					asNavFor: '.slick-content',
 					focusOnSelect: true,
+					swipeToSlide: true,
 					responsive: [
 						// {
 						// 	breakpoint: 1440,
