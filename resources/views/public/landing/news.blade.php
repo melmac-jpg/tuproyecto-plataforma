@@ -3,7 +3,7 @@
 	@if(isset($parameters['title_blog']) && $parameters['title_blog'])
 		<div class="row">
 	        <div class="small-12 columns">
-	            <h2 id="title-section" class="text-left title-section-land">
+	            <h2 id="title-section" class="title-section-land">
 	            	{!! isset($parameters['title_blog']) ? $parameters['title_blog'] : '' !!}
 	           	</h2>
 	        </div>

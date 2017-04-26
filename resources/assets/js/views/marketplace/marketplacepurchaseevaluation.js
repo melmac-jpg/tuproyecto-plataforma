@@ -294,6 +294,7 @@ app || (app = {});
 				}else if( _this.parameters.tab == 'compras' ) {
 					$element.find('.qq-upload-button-selector').addClass('qq-hide');
 					$element.find('.message-no-attachment').removeClass('qq-hide');
+					$element.find('.qq-attachment-required').removeAttr('required');
 				}
             });
         },

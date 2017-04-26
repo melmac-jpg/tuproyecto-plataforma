@@ -6,8 +6,8 @@
 	* =========================
 	*/
 	#news-land {
-		h2#title-section {
-			text-align: center !important;
+		#title-section {
+			text-align: center;
 		}
 	}
 	// Paddings
@@ -19,6 +19,7 @@
 	* =========================
 	*/
 	@extend %terpel-banner !optional;
+	@extend %terpel-header !optional;
 
 
 	/**

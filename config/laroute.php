@@ -5,7 +5,7 @@ return [
     /*
      * The destination path for the javascript file.
      */
-    'path' => 'resources/frontend/app/scripts/helpers',
+    'path' => 'resources/assets/js/helpers',
 
     /*
      * The destination filename for the javascript file.

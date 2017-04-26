@@ -164,12 +164,12 @@
 	<script type="text/template" id="evaluation-item-project-tpl">
 		<div class="item-wrap-list radius">
 			<div class="top-item-list no-border">
-				<a href="<%- Route.route('evaluacion.show', {'evaluacion' : nickname_usuario_proyecto,'phase': url_fase }) %>" title="" class="item-thumb">
+				<a href="<%- Route.route('evaluacion.show', {'evaluacion' : url_asignacion_jurado }) %>" title="" class="item-thumb">
 					<img src="<%- imagen_usuario_proyecto %>" alt="<%- nombre_usuario_proyecto %>" onerror="imageDefault(this,'{{ config('tuproyecto.no_image') }}')" />
 				</a>
 			</div>
 			<div class="content-item-list">
-				<h5 class="title-item-list is-hovered ellipsis dark-text"><a href="<%- Route.route('evaluacion.show', {'evaluacion' : nickname_usuario_proyecto, 'phase': url_fase }) %>" title=""><%- nombre_usuario_proyecto %></a></h5>
+				<h5 class="title-item-list is-hovered ellipsis dark-text"><a href="<%- Route.route('evaluacion.show', {'evaluacion' : url_asignacion_jurado }) %>" title=""><%- nombre_usuario_proyecto %></a></h5>
 				<ul class="no-bullet">
 
 					<li>
@@ -210,7 +210,7 @@
 			</div>
 
 			<div class="bottom-item-list text-center">
-				<a href="<%- Route.route('evaluacion.show', {'evaluacion' : nickname_usuario_proyecto, 'phase': url_fase }) %>" class="button xsmall inst-secondary-outline btn-bold btn-clean-margin radius is-hovered"><%- evaluation ? 'Editar' : 'Evaluar' %></a>
+				<a href="<%- Route.route('evaluacion.show', {'evaluacion' : url_asignacion_jurado }) %>" class="button xsmall inst-secondary-outline btn-bold btn-clean-margin radius is-hovered"><%- evaluation ? 'Editar' : 'Evaluar' %></a>
 			</div>
 		</div>
 	</script>
@@ -627,7 +627,7 @@
 					<ul class="no-bullet">
 						<li>
 							<label class="label single text-lg bold-text gray-dark-text">Nombre del evaluador:</label>
-							<p class="thin-text text-md">{{ Auth::user()->getName() }}</p>
+							<p class="thin-text text-md"><%- nombre_usuario_jurado %></p>
 						</li>
 						<li>
 							<label class="label single text-lg bold-text gray-dark-text">Nombre de la postulación:</label>

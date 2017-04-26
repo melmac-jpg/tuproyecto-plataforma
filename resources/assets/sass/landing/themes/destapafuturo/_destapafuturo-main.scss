@@ -11,6 +11,7 @@
 	* Sections styles
 	* =========================
 	*/
+	@extend %destapafuturo-header !optional;
 	@extend %destapafuturo-banner !optional;
 
 	#{$main-land} {

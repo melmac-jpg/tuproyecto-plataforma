@@ -18,6 +18,14 @@ use App\Compra, App\AcuerdoCompra, App\ActividadAcuerdo, App\UsuarioAcuerdo, App
 class AcuerdoController extends Controller
 {
 	/**
+	 * Instantiate a new AdjuntoCursoController instance.
+	 */
+	public function __construct()
+	{
+		$this->middleware('auth');
+	}
+
+	/**
 	 * Display a listing of the resource.
 	 *
 	 * @return \Illuminate\Http\Response
@@ -157,6 +165,12 @@ class AcuerdoController extends Controller
 	 */
 	public function edit($id)
 	{
+		// Decrypt src-params
+		list($codigo_acuerdo_compra) = TuProyecto::decryptSrcParams($id);
+		if(!$codigo_acuerdo_compra || !is_numeric($codigo_acuerdo_compra)) {
+			abort(403);
+		}
+
 		return view('public.marketplace.main');
 	}
 

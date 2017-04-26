@@ -4,6 +4,10 @@
 		background-color: $gray-light;
 		@extend %top-line-transition !optional;
 
+		.title-section-land {
+			text-align: center;
+		}
+
 		.team-member-box {
 			padding: rem-calc(20);
 			@include box-shadow(none);

@@ -135,7 +135,7 @@ class Encuesta extends Model {
 			->first();
    	}
 
-   	public static function buildSurvey(Encuesta $survey, $arAnswers = null)
+   	public static function buildSurvey(Encuesta $survey, $user = null, $arAnswers = null)
    	{
    		$object = new \stdClass();
 		$object->codigo_encuesta = TuProyecto::encryptSrcParams([$survey->codigo_encuesta]);
@@ -162,6 +162,31 @@ class Encuesta extends Model {
 				$query->leftJoin('core.subpregunta_encuesta as pregunta', 'pregunta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta.codigo_pregunta_encuesta');
 				$query->leftJoin('core.moneda', 'pregunta_encuesta.codigo_moneda', '=', 'moneda.codigo_moneda');
 				$query->where('pregunta_encuesta.codigo_estado', Estado::getState('active'))->orderBy('pregunta_encuesta.numero_pregunta_encuesta', 'asc')->orderBy('pregunta_encuesta.codigo_pregunta_encuesta', 'asc');
+
+				if( $user instanceof Usuario )
+				{
+					$query->leftJoin('core.usuario_encuesta', function($join) use($user) {
+			       		$join->on('usuario_encuesta.codigo_encuesta', '=', 'pregunta_encuesta.codigo_encuesta')
+							->where('usuario_encuesta.codigo_usuario', '=', $user->codigo_usuario);
+			      	});
+
+					$query->where(function ($query)
+					{
+	                    $query->whereNull("fecha_visibilidad_pregunta");
+
+	                    $query->orWhere(function ($query) {
+	                        $query->whereNotNull("fecha_visibilidad_pregunta");
+	                        $query->whereNull("fecha_usuario_encuesta");
+	                    });
+
+	                    $query->orWhere(function ($query) {
+	                        $query->whereNotNull("fecha_visibilidad_pregunta");
+	                        $query->whereNotNull("fecha_usuario_encuesta");
+	                        $query->whereRaw("fecha_usuario_encuesta >= fecha_visibilidad_pregunta");
+	                    });
+	                });
+           		}
+
 				$arQuestions = $query->get();
 
 				if($arQuestions->count() > 0) {
@@ -264,7 +289,7 @@ class Encuesta extends Model {
 	/**
 	 * Callback response resource.
 	 */
-   	public function callback(Usuario $user, Request $request, Convocatoria $call = null)
+   	public function callback(Usuario $user, Request $request, UsuarioEncuesta $userSurvey)
    	{
 		// Check middleware requirements
 		$step = PasoIngresoInstitucion::query()
@@ -294,22 +319,12 @@ class Encuesta extends Model {
 		}
 
 		// Calculate score survey
-		$total_score = $this->calculateScore($user);
+		$total_score = $this->calculateScore($userSurvey);
 
 		// Set complete user survey
-		$userSurvey = UsuarioEncuesta::where('codigo_encuesta', '=', $this->codigo_encuesta)->where('codigo_usuario', '=', $user->codigo_usuario)->first();
-		if($userSurvey instanceof UsuarioEncuesta) {
-			UsuarioEncuesta::where('codigo_encuesta', $this->codigo_encuesta)->where('codigo_usuario', $user->codigo_usuario)->update(['codigo_estado' => Estado::getState('complete'), 'puntaje_total_encuesta' => $total_score]);
-		}else{
-			$userSurvey = new UsuarioEncuesta;
-			$userSurvey->codigo_encuesta = $this->codigo_encuesta;
-			$userSurvey->codigo_usuario = $user->codigo_usuario;
-			$userSurvey->puntaje_total_encuesta = $total_score;
-			$userSurvey->codigo_estado = Estado::getState('complete');
-			$userSurvey->fecha_usuario_encuesta = date('Y-m-d');
-			$userSurvey->hora_usuario_encuesta = date('H:i:s');
-			$userSurvey->save();
-		}
+		$userSurvey->puntaje_total_encuesta = $total_score;
+		$userSurvey->codigo_estado = Estado::getState('complete');
+		$userSurvey->save();
 
 		// If survey is required for apply program
 		if($request->has('codigo_convocatoria'))
@@ -323,7 +338,7 @@ class Encuesta extends Model {
 			if(!$call instanceof Convocatoria) {
 				throw new \Exception(sprintf('%s:%s', 'Encuesta callback', "find codigo_convocatoria $codigo_convocatoria"));
 			}
-			$call->apply($user);
+			$call->apply($user, $userSurvey);
 
 			// Send apply message
 			if(in_array($this->codigo_encuesta, [RedBavaria::$mujer, RedBavaria::$transicion, RedBavaria::$abierta, RedBavaria::$reto, RedBavaria::$climatica])) {
@@ -344,15 +359,34 @@ class Encuesta extends Model {
    	}
 
    	/**
-	 * Standby response resource.
+	 * Custom validate before insert.
 	 */
-   	public function standby(Usuario $user, Request $request)
+   	public function validate(UsuarioEncuesta $userSurvey, $request)
 	{
 		$response = new \stdClass();
-		UsuarioEncuesta::where('codigo_usuario', $user->codigo_usuario)->where('codigo_encuesta', $this->codigo_encuesta)->update(['codigo_estado' => Estado::getState('pending')]);
+		$response->success = false;
 
+		// Others surveys
+		if(in_array($this->codigo_encuesta, [Innpulsa::$challenge])) {
+			// Aldea valid apply first challenge
+			$valid = Innpulsa::validFirstChallenge($userSurvey, $request);
+			if(!$valid->success) {
+				$response->error = $valid->data;
+				return $response;
+			}
+
+		}else if(in_array($this->codigo_encuesta, [Terpel::$challenge])) {
+			// Terpel valid apply challenge
+			$valid = Terpel::validApplyChallenge($userSurvey, $request);
+			if(!$valid->success) {
+				$response->error = $valid->data;
+				return $response;
+			}
+		}
+
+		$response->success = true;
 		return $response;
-   	}
+	}
 
    	/**
 	 * Custom actions before insert.
@@ -395,37 +429,42 @@ class Encuesta extends Model {
 			}
 			$response->data = $user;
 
-		}else{
-			// Others surveys
-			if(in_array($this->codigo_encuesta, [Innpulsa::$challenge])) {
-				// Aldea valid apply first challenge
-				$valid = Innpulsa::validFirstChallenge($this, $request);
-				if(!$valid->success) {
-					$response->data = $valid->data;
-					return $response;
-				}
-
-			}else if(in_array($this->codigo_encuesta, [Terpel::$challenge])) {
-				// Terpel valid apply challenge
-				$valid = Terpel::validApplyChallenge($this, $request);
-				if(!$valid->success) {
-					$response->data = $valid->data;
-					return $response;
-				}
-			}
 		}
 		$response->success = true;
 		return $response;
    	}
 
    	/**
+	 * Custom resource and module.
+	 */
+   	public function getResource(Request $request)
+	{
+		$response = new \stdClass();
+		$response->module = null;
+		$response->resource = null;
+
+		if($request->has('codigo_convocatoria')) {
+			// Decrypt src-params
+			list($codigo_convocatoria) = TuProyecto::decryptSrcParams($request->codigo_convocatoria);
+			if(!$codigo_convocatoria || !is_numeric($codigo_convocatoria)) {
+				throw new \Exception(sprintf('%s:%s', 'Encuesta resource', "decryptSrcParams codigo_convocatoria $codigo_convocatoria"));
+			}
+
+	 		$response->module = Modulo::getModule('calls');
+	 		$response->resource = $codigo_convocatoria;
+		}
+
+		return $response;
+	}
+
+	 /**
 	 * Custom custom store.
 	 */
-   	public function calculateScore(Usuario $user)
+   	public function calculateScore(UsuarioEncuesta $userSurvey)
 	{
 		$score = 0;
 		if(in_array($this->codigo_encuesta, [Innpulsa::$challenge])) {
-			$score = Innpulsa::scoreChallenge_1($user);
+			$score = Innpulsa::scoreChallenge_1($userSurvey);
 		}
 		return $score;
 	}

@@ -32,17 +32,26 @@ class Documento extends Model {
 		endswitch;
     }
 
-	public static function getDocuments()
+	public static function getClass($class) {
+    	switch ($class) :
+		    case 'person': return 1;
+		    case 'entity': return 2;
+			default: return 'Not class identified';
+		endswitch;
+    }
+
+	public static function getDocuments($class)
 	{
-		$cache = sprintf('_%s_%s', 'documents', RegistroSesion::getInstitution());
+		$cache = sprintf('_%s_%s_%s', 'documents', $class, RegistroSesion::getInstitution());
 		if (Cache::has($cache)) {
 			return Cache::get($cache);
 		}
 
-		return Cache::rememberForever($cache, function() {
+		return Cache::rememberForever($cache, function() use($class) {
 			$query = Documento::query();
 			$query->join('param.institucion_documento', 'documento.codigo_documento', '=', 'institucion_documento.codigo_documento');
 			$query->where('codigo_institucion', RegistroSesion::getInstitution());
+			$query->where('clasificacion_documento_institucion', Documento::getClass($class));
 			$query->where('codigo_estado', Estado::getState('active'));
 			$query->orderby('nombre_documento','asc');
 			return $query->get();

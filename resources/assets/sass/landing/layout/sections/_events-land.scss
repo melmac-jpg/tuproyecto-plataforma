@@ -4,6 +4,10 @@
 		background-color: $gray-lighter;
 		@extend %top-line-transition !optional;
 
+		.title-section-land {
+			text-align: center;
+		}
+
 		ul.list-events-land {
 			overflow: hidden;
 			background-color: transparent;

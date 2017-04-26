@@ -377,7 +377,7 @@
 								<div class="small-6 columns">
 									<select id="codigo_documento" name="codigo_documento" class="" required data-placeholder="Tipo" placeholder="Tipo">
 										<option value="" disabled selected>Tipo</option>
-										@foreach( App\Documento::getDocuments() as $document)
+										@foreach( App\Documento::getDocuments('entity') as $document)
 											<option value="{{ $document->codigo_documento }}">{{ $document->nombre_documento }}</option>
 										@endforeach
 									</select>
