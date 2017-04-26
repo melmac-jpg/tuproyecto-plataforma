@@ -135,7 +135,7 @@ class Encuesta extends Model {
 			->first();
    	}
 
-   	public static function buildSurvey(Encuesta $survey, $user = null, $arAnswers = null)
+   	public static function buildSurvey(Encuesta $survey, $userSurvey = null, $arAnswers = null)
    	{
    		$object = new \stdClass();
 		$object->codigo_encuesta = TuProyecto::encryptSrcParams([$survey->codigo_encuesta]);
@@ -159,34 +159,18 @@ class Encuesta extends Model {
 
 				$query = $survey->questions();
 				$query->select('pregunta_encuesta.*', 'pregunta.cor_codigo_pregunta_encuesta as pregunta_padre', 'pregunta.codigo_opcion_encuesta', 'sigla_moneda');
+				$query->join('core.ver_preg_encuesta', 'pregunta_encuesta.codigo_pregunta_encuesta', '=', 'ver_preg_encuesta.codigo_pregunta_encuesta');
 				$query->leftJoin('core.subpregunta_encuesta as pregunta', 'pregunta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta.codigo_pregunta_encuesta');
 				$query->leftJoin('core.moneda', 'pregunta_encuesta.codigo_moneda', '=', 'moneda.codigo_moneda');
-				$query->where('pregunta_encuesta.codigo_estado', Estado::getState('active'))->orderBy('pregunta_encuesta.numero_pregunta_encuesta', 'asc')->orderBy('pregunta_encuesta.codigo_pregunta_encuesta', 'asc');
-
-				if( $user instanceof Usuario )
-				{
-					$query->leftJoin('core.usuario_encuesta', function($join) use($user) {
-			       		$join->on('usuario_encuesta.codigo_encuesta', '=', 'pregunta_encuesta.codigo_encuesta')
-							->where('usuario_encuesta.codigo_usuario', '=', $user->codigo_usuario);
-			      	});
-
-					$query->where(function ($query)
-					{
-	                    $query->whereNull("fecha_visibilidad_pregunta");
-
-	                    $query->orWhere(function ($query) {
-	                        $query->whereNotNull("fecha_visibilidad_pregunta");
-	                        $query->whereNull("fecha_usuario_encuesta");
-	                    });
-
-	                    $query->orWhere(function ($query) {
-	                        $query->whereNotNull("fecha_visibilidad_pregunta");
-	                        $query->whereNotNull("fecha_usuario_encuesta");
-	                        $query->whereRaw("fecha_usuario_encuesta >= fecha_visibilidad_pregunta");
-	                    });
-	                });
-           		}
-
+				$query->where('pregunta_encuesta.codigo_estado', Estado::getState('active'));
+				$query->where('ver_preg_encuesta.codigo_estado', Estado::getState('active'));
+				// Version encuesta
+				if($userSurvey instanceof UsuarioEncuesta && $userSurvey->codigo_estado == Estado::getState('complete')) {
+					$query->where('ver_preg_encuesta.codigo_version_encuesta', $userSurvey->codigo_version_encuesta);
+				}else {
+					$query->where('ver_preg_encuesta.codigo_version_encuesta', $survey->codigo_version_encuesta);
+				}
+				$query->orderBy('pregunta_encuesta.numero_pregunta_encuesta', 'asc')->orderBy('pregunta_encuesta.codigo_pregunta_encuesta', 'asc');
 				$arQuestions = $query->get();
 
 				if($arQuestions->count() > 0) {
@@ -322,8 +306,9 @@ class Encuesta extends Model {
 		$total_score = $this->calculateScore($userSurvey);
 
 		// Set complete user survey
-		$userSurvey->puntaje_total_encuesta = $total_score;
+		$userSurvey->codigo_version_encuesta = $this->codigo_version_encuesta;
 		$userSurvey->codigo_estado = Estado::getState('complete');
+		$userSurvey->puntaje_total_encuesta = $total_score;
 		$userSurvey->save();
 
 		// If survey is required for apply program
@@ -397,8 +382,8 @@ class Encuesta extends Model {
 		$response->success = false;
 
 		// Register surveys
-		$surveyInstitution = $this->encuesta_institucion()->where('codigo_institucion', RegistroSesion::getInstitution())->first();
-		if($surveyInstitution instanceof EncuestaInstitucion && $surveyInstitution->codigo_lugar_aplicacion == 1)
+		$surveyInstitution = $this->encuesta_institucion()->join('core.lugar_aplicacion', 'lugar_aplicacion.codigo_lugar_aplicacion', '=', 'encuesta_institucion.codigo_lugar_aplicacion')->where('codigo_institucion', RegistroSesion::getInstitution())->first();
+		if($surveyInstitution instanceof EncuestaInstitucion && $surveyInstitution->codigo_lugar_aplicacion == LugarAplicacion::getPlace('register'))
 		{
 			// Prepare data user
 			$data = [];
@@ -412,16 +397,16 @@ class Encuesta extends Model {
 			$user = Usuario::getUserMail($data['correo_electronico']);
 			if($user instanceof Usuario) {
 				// Validate user
-				$userSurvey = UsuarioEncuesta::where('codigo_encuesta', '=', $this->codigo_encuesta)->where('codigo_usuario', '=', $user->codigo_usuario)->first();
+				$userSurvey = UsuarioEncuesta::where('codigo_encuesta', $this->codigo_encuesta)->where('codigo_usuario', $user->codigo_usuario)->where('codigo_modulo', $surveyInstitution->codigo_modulo)->where('id_recurso', $surveyInstitution->codigo_recurso)->first();
 				if($userSurvey instanceof UsuarioEncuesta) {
 					$response->data = "Ya se encuentra registrado un usuario con este correo electrónico.";
 					return $response;
 				}
 
-				// Validate usuario institucon
-				$userInstitution = UsuarioInstitucion::where('codigo_usuario', '=', $user->codigo_usuario)->where('codigo_institucion', '=', RegistroSesion::getInstitution())->first();
-				if($userInstitution instanceof UsuarioInstitucion) {
-					$response->data = "Ya se encuentra registrado un usuario con este correo electrónico.";
+				// Validate usuario institucion
+				$userInstitution = UsuarioInstitucion::getUserInstitution($user->codigo_usuario);
+				if(!$userInstitution instanceof UsuarioInstitucion) {
+					$response->data = trans('app.exception');
 					return $response;
 				}
 			}else{
@@ -443,6 +428,7 @@ class Encuesta extends Model {
 		$response->module = null;
 		$response->resource = null;
 
+		$surveyInstitution = null;
 		if($request->has('codigo_convocatoria')) {
 			// Decrypt src-params
 			list($codigo_convocatoria) = TuProyecto::decryptSrcParams($request->codigo_convocatoria);
@@ -450,10 +436,18 @@ class Encuesta extends Model {
 				throw new \Exception(sprintf('%s:%s', 'Encuesta resource', "decryptSrcParams codigo_convocatoria $codigo_convocatoria"));
 			}
 
-	 		$response->module = Modulo::getModule('calls');
-	 		$response->resource = $codigo_convocatoria;
+			$surveyInstitution = $this->encuesta_institucion()->join('core.lugar_aplicacion', 'lugar_aplicacion.codigo_lugar_aplicacion', '=', 'encuesta_institucion.codigo_lugar_aplicacion')->where('codigo_institucion', RegistroSesion::getInstitution())->where('codigo_recurso', $codigo_convocatoria)->where('codigo_modulo', Modulo::getModule('calls'))->first();
+		}else{
+			// Default register
+			$surveyInstitution = $this->encuesta_institucion()->join('core.lugar_aplicacion', 'lugar_aplicacion.codigo_lugar_aplicacion', '=', 'encuesta_institucion.codigo_lugar_aplicacion')->where('codigo_institucion', RegistroSesion::getInstitution())->where('codigo_recurso', RegistroSesion::getInstitution())->where('codigo_modulo', Modulo::getModule('register'))->first();
 		}
 
+		// Set module and resource
+		if($surveyInstitution instanceof EncuestaInstitucion)
+		{
+	 		$response->module = $surveyInstitution->codigo_modulo;
+	 		$response->resource = $surveyInstitution->codigo_recurso;
+		}
 		return $response;
 	}
 
