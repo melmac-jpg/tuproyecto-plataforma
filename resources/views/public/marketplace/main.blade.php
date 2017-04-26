@@ -226,7 +226,7 @@
 													{{-- Render Pagination--}}
 												</div>
 												<div class="content-data-list">
-													@include('public.noresults', ['message' => 'No tiene compras realizadas.'])
+													@include('public.noresults', ['message' => 'No tienes compras realizadas.'])
 													<ul id='my-purchases-list' class="mobile-block-grid-1 small-block-grid-2 tablet-block-grid-4 browse-list-mask list-my-purchases">
 														<!-- Render mypurchases list -->
 													</ul>
@@ -242,7 +242,7 @@
 														{{-- Render Pagination--}}
 													</div>
 													<div class="content-data-list">
-														@include('public.noresults', ['message' => 'No tiene ventas.'])
+														@include('public.noresults', ['message' => 'No tienes ventas.'])
 														<ul id='my-sales-list' class="mobile-block-grid-1 small-block-grid-2 tablet-block-grid-4 browse-list-mask list-my-sales">
 															<!-- Render mysales list -->
 														</ul>
@@ -981,7 +981,7 @@
 										<ul class="inline-list-grid no-bullet align-center no-spacing">
 											<li class="has-image">
 												<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="rounded-thumb" title="<%- nickname_usuario %>">
-													<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%- nickname_usuario %>" class="rounded-img size40">
+													<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%- nickname_usuario %>" class="rounded-img size40" onerror="imageDefault(this, '{{ config('tuproyecto.avatar_image') }}')">
 												</a>
 											</li>
 											<li>
@@ -1145,7 +1145,7 @@
 										<ul class="inline-list-grid no-bullet align-center no-spacing">
 											<li class="has-image">
 												<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="rounded-thumb" title="<%- nickname_usuario %>">
-													<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%- nickname_usuario %>" class="rounded-img size40">
+													<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%- nickname_usuario %>" class="rounded-img size40" onerror="imageDefault(this, '{{ config('tuproyecto.avatar_image') }}')">
 												</a>
 											</li>
 											<li>
