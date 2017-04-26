@@ -209,7 +209,7 @@ class ProyectoController extends Controller {
 			}
 
 			// Validate users update entity
-			// if(in_array(Auth::user()->codigo_usuario, $entity->getAllowedUsers())) {
+			if(in_array(Auth::user()->codigo_usuario, $entity->getAllowedUsers())) {
 				$data = Input::all();
 				DB::beginTransaction();
 	        	try{
@@ -242,14 +242,19 @@ class ProyectoController extends Controller {
 					if (Input::has('nombre_usuario')) {
 						$user->nombre_usuario = Input::get('nombre_usuario');
 					}
+
 					// user Institution
 					$userInstitution = UsuarioInstitucion::getUserInstitution($entity->codigo_usuario);
+
 					//data Entity
 		   			$entityData = DatoEntidad::where('codigo_usuario_institucion',$userInstitution->codigo_usuario_institucion)->where('codigo_estado', Estado::getState('active'))->first();
 		   			if($entityData instanceof DatoEntidad) {
 		   				$data = [];
 		   				if(Input::has('codigo_categoria_proyecto') && Input::get('codigo_categoria_proyecto')!=0){
 		   					$data['codigo_categoria_proyecto'] = Input::get('codigo_categoria_proyecto');
+						}
+						if(Input::has('cor_codigo_categoria_proyecto') && Input::get('cor_codigo_categoria_proyecto')!=0){
+		   					$data['cor_codigo_categoria_proyecto'] = Input::get('cor_codigo_categoria_proyecto');
 						}
 						if(Input::has('codigo_privacidad_contenido') && Input::get('codigo_privacidad_contenido')!=0 ){
 							$data['codigo_privacidad_contenido'] = Input::get('codigo_privacidad_contenido');
@@ -302,8 +307,8 @@ class ProyectoController extends Controller {
 					Log::error($e->getMessage());
 					return Response::json(['success' => false, 'errors' => Lang::get('app.exception')]);
 				}
-			// }
-			// abort(403);
+			}
+			abort(403);
 		}
 		abort(404);
 	}

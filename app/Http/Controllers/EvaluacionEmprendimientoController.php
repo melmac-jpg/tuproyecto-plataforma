@@ -9,7 +9,7 @@ use App\Http\Controllers\Controller;
 
 use TuProyecto, Auth, DB, Log, Lang;
 
-use App\ResultadoEvaluacionEmprendimiento, App\EvaluacionItemEmprendimiento, App\Estado, App\ItemEvaluacionEmprendimiento, App\AsignacionJurado, App\Usuario, App\Convocatoria, App\RegistroFaseUsuario, App\OpcionEvaluacionPregunta;
+use App\ResultadoEvaluacionEmprendimiento, App\EvaluacionItemEmprendimiento, App\Estado, App\ItemEvaluacionEmprendimiento, App\AsignacionJurado, App\Usuario, App\Convocatoria, App\RegistroFaseUsuario, App\OpcionEvaluacionPregunta, App\DatoEntidad, App\Entidad, App\UsuarioInstitucion, App\CategoriaProyecto;
 
 class EvaluacionEmprendimientoController extends Controller
 {
@@ -239,5 +239,52 @@ class EvaluacionEmprendimientoController extends Controller
 
        	}
         abort(404);
+	}
+
+	/**
+	 * Update entity in evaluation.
+	 *
+	 * @param  \Illuminate\Http\Request  $request
+	 * @param  int  $id
+	 * @return \Illuminate\Http\Response
+	 */
+	public function entity(Request $request, $id)
+	{
+		if ($request->ajax()) {
+			// Decrypt src-params
+	        list($codigo_entidad) = TuProyecto::decryptSrcParams($id);
+	        if(!$codigo_entidad || !is_numeric($codigo_entidad)) {
+	      		abort(403);
+	        }
+
+	        // Entity
+            $entity = Entidad::find($codigo_entidad);
+			if(!$entity instanceof Entidad) {
+	            abort(403);
+			}
+
+			// User institution
+			$userInstitution = UsuarioInstitucion::getUserInstitution($entity->codigo_usuario);
+
+			// Data entity
+			$entityData = DatoEntidad::where('codigo_usuario_institucion', $userInstitution->codigo_usuario_institucion)->where('codigo_estado', Estado::getState('active'))->first();
+			if($entityData instanceof DatoEntidad)
+			{
+   				if($request->has('cor_codigo_categoria_proyecto') && $request->cor_codigo_categoria_proyecto != 0 ) {
+					$category = CategoriaProyecto::find($request->cor_codigo_categoria_proyecto);
+					if(!$category instanceof CategoriaProyecto) {
+						abort(500);
+					}
+
+					$entityData->cor_codigo_categoria_proyecto = $category->codigo_categoria_proyecto;
+				}
+				$entityData->save();
+
+		     	return response()->json(['success' => true, 'codigo_entidad' => TuProyecto::encryptSrcParams([$entity->codigo_entidad]), 'cor_codigo_categoria_proyecto' => $category->codigo_categoria_proyecto, 'cor_nombre_categoria_proyecto' => $category->nombre_categoria_proyecto]);
+			}
+			abort(500);
+  	 	}
+        abort(404);
+
 	}
 }

@@ -68,7 +68,6 @@ app || (app = {});
 			this.listenTo( this.model, 'request', this.loadSpinner );
 			this.listenTo( this.model, 'sync', this.responseServer );
 			this.listenTo( this.modelProject, 'change:codigo_entidad', this.renderInfoProject );
-			this.listenTo( this.modelProject, 'change:codigo_categoria_proyecto', this.renderInfoIndustry );
 			this.listenTo( this.modelProject, 'request', this.loadSpinnerInfoProject );
 			this.listenTo( this.itemEvaluationList, 'reset', this.addAll);
 
@@ -334,7 +333,7 @@ app || (app = {});
 		* render info Industry
 		*/
 		renderInfoIndustry: function (model, value, opts) {
-			this.$('#project-industry-container').html( this.templateIndustry(this.modelProject.toJSON()) );
+			this.$('#project-industry-evaluator-container').html( this.templateIndustry(this.modelProject.toJSON()) );
 			this.ready();
 		},
 
@@ -375,8 +374,12 @@ app || (app = {});
 		*/
 		onRenderToEdit: function (e) {
 			e.preventDefault();
-
 			var _this = this;
+
+			this.modelProject.url = function () {
+				return window.Misc.urlFull( Route.route('evaluacion.categoria', {entity: _this.modelProject.get('codigo_entidad')}) );
+			};
+
 			var templateRender = $(e.currentTarget).data('edit-template') || '',
 				setViewEdit = {
 					'industry-project': function () {
