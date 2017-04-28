@@ -343,13 +343,7 @@ app || (app = {});
 		onReturnStage: function (e) {
 			e.preventDefault();
 
-			var data = {
-				codigo_evaluacion_emprendimiento : this.model.get('codigo_evaluacion_emprendimiento'),
-				codigo_asignacion_jurado : this.model.get('codigo_asignacion_jurado'),
-				seg_codigo_usuario : this.model.get('seg_codigo_usuario'),
-				evaluation : this.model.get('evaluation'),
-				url_fase : this.model.get('url_fase')
-			};
+			var data = { };
 
 			// Confirm cancel
 			this.confirmReturnStage = new app.ConfirmWindow({

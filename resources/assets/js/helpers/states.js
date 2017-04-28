@@ -23,7 +23,8 @@
 		        'removed': 13,
 		        'pending': 14,
 		        'evaluated': 15,
-		        'closed': 16
+		        'closed': 16,
+		        'returned': 26
 		    },
 
 			typeEvent: {
