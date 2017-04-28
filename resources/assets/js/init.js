@@ -1662,6 +1662,13 @@ var app = app || {};
 				config = {
 				  '.choice-select' : {language:"es", placeholder:'Seleccione una opción'},
 				  '.choice-select-deselect'  : {language:"es", placeholder:'Seleccione una opción', allowClear: true},
+				  '.choice-select-nosearch' : {language:"es", placeholder:'Seleccione una opción', minimumResultsForSearch: Infinity},
+				  '.choice-select-deselect-nosearch' : {
+					  language:"es",
+					  placeholder:'Seleccione una opción',
+					  allowClear: true,
+					  minimumResultsForSearch: Infinity
+				  },
 				  '.choice-select-no-single' : {},
 				  '.choice-select-multiple': {},
 				  '.choice-select-autocomplete': {

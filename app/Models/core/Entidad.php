@@ -156,7 +156,7 @@ class Entidad extends BaseModel {
 
     public static function getEntitys()
    	{
-   		$entitys = [];
+		$entitys = [];
 		$query = Entidad::query();
 		$query->select('entidad.codigo_entidad','clase_emprendimiento.codigo_clase_emprendimiento', 'nombre_clase_emprendimiento','nombre_usuario', 'imagen_usuario', 'biografia_usuario', 'nickname_usuario', 'contador_comentario', 'contador_like',
 			DB::raw('(COALESCE(entidad.contador_like, 0) + ( COALESCE(entidad.contador_comentario,0)/5 )) as important'), 'entidad.seg_codigo_usuario','identificacion_usuario','descripcion_entidad', 'entidad.codigo_usuario');
@@ -223,6 +223,10 @@ class Entidad extends BaseModel {
 
 		if(Input::has('category')) {
 			$query->where('dato_entidad.codigo_categoria_proyecto', Input::get('category'));
+		}
+
+		if(Input::has('name')) {
+			$query->whereRaw("usuario.nombre_usuario ilike '%".Input::get('name')."%' ");
 		}
 
 		// Get total posts

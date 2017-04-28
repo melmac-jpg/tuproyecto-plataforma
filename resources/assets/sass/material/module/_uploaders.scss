@@ -84,8 +84,19 @@
 			left: 0;
 			z-index: 0;
 			@include opacity(0);
+
 			li{
 				list-style: none none outside;
+				position: relative;
+				z-index: 1;
+				background: $white;
+				padding: 0px;
+			}
+
+			.image-project {
+				width: auto;
+				height: auto;
+				margin: 0px auto;
 			}
 		}
 
@@ -93,21 +104,6 @@
 			&.button{
 				margin: 0px;
 				text-transform: normal;
-			}
-		}
-
-		.qq-upload-list-selector{
-
-			> li{
-				position: relative;
-				z-index: 1;
-				background: $white;
-				padding: 0px;
-			}
-			.image-project {
-				width: auto;
-				height: auto;
-				margin: 0px auto;
 			}
 		}
 	}
@@ -232,7 +228,6 @@
 			&.qq-editing {
 			}
 		}
-		// .qq-upload-drop-area-active
 
 		.content-list-attachments {
 			position: relative;
@@ -246,6 +241,10 @@
 		.qq-upload-list-attachments {
 			list-style: outside none none;
 			margin: 0;
+
+			.columns, [class*="column"] {
+				position: static;
+			}
 
 			> li {
 				padding: rem-calc(10);

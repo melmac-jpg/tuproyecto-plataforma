@@ -118,7 +118,7 @@ class CartaCompromisoController extends Controller
 				case ClaseEmprendimiento::getTypeClass('company'):
 					$pdf->loadHTML(view('reports.marketplace.innpulsa.cartacompromiso', $data)->render());
 				break;
-			}
+			}			
 
 			return $pdf->stream(sprintf('%s.pdf', 'Carta Compromiso'));
 		}

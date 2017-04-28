@@ -21,6 +21,7 @@ class ProyectoController extends Controller {
         $this->middleware('intended', ['only' => ['index', 'showUrl']]);
     }
 
+
 	/**
 	 * Display a listing of the resource.
 	 *
@@ -28,6 +29,7 @@ class ProyectoController extends Controller {
 	 */
 	public function index()
 	{
+		// return Response::json(Entidad::getEntitys());
 		if(Request::ajax()) {
 			return Response::json(Entidad::getEntitys());
 		}

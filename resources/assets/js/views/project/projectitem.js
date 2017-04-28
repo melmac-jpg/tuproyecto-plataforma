@@ -87,15 +87,15 @@ app || (app = {});
             this.$likeLink = this.$('.data-post-share.TPlikelink');
 
              //to render like link for post
-            this.likeLinkView = new window.app.LikeView({
-                el: this.$likeLink,
-                collection: this.likeList,
-                attributes: {
-                    'data-srcparams': this.model.get('srcparams')
-                }
-            });
-
-            this.likeLinkView.$countLikes = this.$countLikes;
+            // this.likeLinkView = new window.app.LikeView({
+            //     el: this.$likeLink,
+            //     collection: this.likeList,
+            //     attributes: {
+            //         'data-srcparams': this.model.get('srcparams')
+            //     }
+            // });
+            //
+            // this.likeLinkView.$countLikes = this.$countLikes;
 
             return this;
         },
