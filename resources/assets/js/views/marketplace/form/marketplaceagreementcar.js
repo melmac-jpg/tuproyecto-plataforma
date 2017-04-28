@@ -15,6 +15,7 @@ app || (app = {});
 		templateActivity: _.template( ($('#item-agreement-sale-activity-tpl').html() || '') ),
 		templateAdviser: _.template( ($('#item-agreement-sale-adviser-tpl').html() || '') ),
 		templateDeliverable: _.template( ($('#item-agreement-sale-deliverable-tpl').html() || '') ),
+		templateWorkteam: _.template( ($('#item-agreement-sale-workteam-tpl').html() || '') ),
 		events: {
 			'click .remove-item-agreement': 'onRemove'
 		},

@@ -1587,5 +1587,15 @@
 				</td>
 			<% } %>
 		</script>
+		<script type="text/template" id="item-agreement-sale-workteam-tpl">
+			<td><%- nombre_usuario_empresario %></td>
+			<td><%- cargo_usuario_empresario %></td>
+			<td><%- correo_usuario_empresario %></td>
+			<% if(tab.toLowerCase() == 'ventas') { %>
+				<td class="text-right">
+					<a href="#" title="Quitar elemento" class="remove-item-agreement close-hover-circle"><i class="mdi mdi-window-close"></i></a>
+				</td>
+			<% } %>
+		</script>
 	@endif
 @stop

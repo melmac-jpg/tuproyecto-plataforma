@@ -46860,6 +46860,7 @@ app || (app = {});
 			'click #add-agreement-activity': 'onAddActivity',
 			'click #add-agreement-adviser': 'onAddAdviser',
 			'click #add-agreement-deliverable': 'onAddDeliverable',
+			'click #add-agreement-workteam': 'onAddWorkteam',
             'submit #form-create-sale-agreement': 'onStore',
 			'click #confirm-sale-agreement': 'onConfirm'
         },
@@ -46892,6 +46893,9 @@ app || (app = {});
             this.deliverablesList = new ( Backbone.Collection.extend({
             	model: Backbone.Model.extend({ idAttribute: 'codigo_entregable_acuerdo' })
             }) );
+            this.workteamList = new ( Backbone.Collection.extend({
+            	model: Backbone.Model.extend({ idAttribute: 'codigo_usuario_empresario' })
+            }) );
             this.configAlert = {
                 'wrapper': '#main-wrap',
                 'closeTime': 20000,
@@ -46921,6 +46925,7 @@ app || (app = {});
             this.listenTo( this.advisorsList, 'add', this.addOneAdviser );
             this.listenTo( this.deliverablesList, 'add', this.addOneDeliverable );
             this.listenTo( this.deliverablesList, 'remove', this.removeDeliverable );
+			this.listenTo( this.workteamList, 'add', this.addOneWorkteamMember );
 
             // Events customize
             this.on( 'beforeRender', this.beforeRender );
@@ -46945,6 +46950,7 @@ app || (app = {});
         	this.$wrapperActivities = this.$('#sale-agreement-activities');
         	this.$wrapperAdvisors = this.$('#sale-agreement-advisors');
         	this.$wrapperDeliverables = this.$('#sale-agreement-deliverables');
+        	this.$wrapperWorkteam = this.$('#sale-agreement-workteam');
         	this.$wrapperDiscussion = this.$('#wrapper-sale-agreement-discussion');
         	this.$wrapperParticipants = this.$('#participant-discussion');
 
@@ -46994,10 +47000,12 @@ app || (app = {});
         	this.activitiesList.reset({silent:true});
         	this.advisorsList.reset({silent:true});
         	this.deliverablesList.reset({silent:true});
+			this.workteamList.reset({silent:true});
 
         	this.activitiesList.set( this.model.get('actividad_acuerdo') );
         	this.advisorsList.set( this.model.get('asesor_acuerdo') );
         	this.deliverablesList.set( this.model.get('entregable_acuerdo') );
+			this.workteamList.set( this.model.get('equipo_trabajo_acuerdo') );
         },
 
         /**
@@ -47213,6 +47221,38 @@ app || (app = {});
 		},
 
 		/**
+		* add one member to work team
+		* @param Object deliverable model
+		*/
+		addOneWorkteamMember: function (workteamMember) {
+			var view = new app.SaleAgreementCarView({
+				model: workteamMember,
+				parameters: _.extend({
+					template: 'templateWorkteam'
+				}, this.parameters)
+			});
+
+			this.$wrapperWorkteam.append( view.render().el );
+
+			// reset fieldset inputs
+			this.resetFields( this.$formCreate.find('[name="fields_agreement_workteam"]') );
+		},
+
+		/**
+		* add new member to work team
+		*/
+		onAddWorkteam: function (e) {
+			e.preventDefault();
+
+			var data = window.Misc.formToJson(this.$formCreate),
+				newData = _.pick(data, 'nombre_usuario_empresario', 'cargo_usuario_empresario', 'correo_usuario_empresario');
+
+			// validate fieldset inputs
+			if( this.validateFields('[name="fields_agreement_workteam"]') )
+				this.workteamList.add(newData);
+		},
+
+		/**
 		* reset form fields
 		* @param parentForm Element
 		*/
@@ -47230,7 +47270,7 @@ app || (app = {});
 		* @param e Event|Object with property type
 		*/
 		validateFields: function (fieldSet, e) {
-			return Foundation.libs.abide.validate($(fieldSet, this.$formCreate).find('input, textarea, select').get(), {type:'submit'}, false);
+			return Foundation.libs.abide.validate($(fieldSet, this.$formCreate).find('input[data-abide-ignore], textarea[data-abide-ignore], select[data-abide-ignore]').get(), {type:'submit'}, false);
 		},
 
 		/**
@@ -47246,6 +47286,7 @@ app || (app = {});
 			storeData['actividad_acuerdo'] = this.activitiesList.toJSON();
 			storeData['asesor_acuerdo'] = this.advisorsList.toJSON();
 			storeData['entregable_acuerdo'] = this.deliverablesList.toJSON();
+			storeData['equipo_trabajo_acuerdo'] = this.workteamList.toJSON();
 
 			this.model.save(storeData, {patch: true, wait:true});
 		},
@@ -47318,6 +47359,7 @@ app || (app = {});
 		templateActivity: _.template( ($('#item-agreement-sale-activity-tpl').html() || '') ),
 		templateAdviser: _.template( ($('#item-agreement-sale-adviser-tpl').html() || '') ),
 		templateDeliverable: _.template( ($('#item-agreement-sale-deliverable-tpl').html() || '') ),
+		templateWorkteam: _.template( ($('#item-agreement-sale-workteam-tpl').html() || '') ),
 		events: {
 			'click .remove-item-agreement': 'onRemove'
 		},
@@ -58009,7 +58051,7 @@ app || (app = {});
 		start: function () {
 			var config = { pushState: true };
 
-			if( document.domain.search(/(192.168.1.17|localhost)/gi) != '-1' )
+			if( document.domain.search(/(192.168.1.19|localhost)/gi) != '-1' )
 				config.root = '/plataforma/public/';
 
 			Backbone.history.start( config );
