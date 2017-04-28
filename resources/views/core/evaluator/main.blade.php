@@ -383,8 +383,12 @@
 				 	<ul class="list-info-inner-evaluation">
 				 		<li>
 				 			<label class="label single text-sm gray-base-text">Industria</label>
-							<div id="project-industry-container" class="editable-item">
-								{{-- Render info industry --}}
+							<p class="text-sm dark-text"><%- nombre_categoria_proyecto %></p>
+				 		</li>
+				 		<li>
+				 			<label class="label single text-sm gray-base-text">Industria evaluador</label>
+							<div id="project-industry-evaluator-container" class="editable-item">
+								{{-- Render info industry evaluator --}}
 							</div>
 				 		</li>
 				 		<li>

@@ -5,10 +5,10 @@
 	{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-project-industry') ) !!}
 		<div class="row">
 			<div class="small-12 columns input-field">
-				<select name="codigo_categoria_proyecto" required data-placeholder="Seleccione una categoria" placeholder="Seleccione una categoria">
+				<select name="cor_codigo_categoria_proyecto" required data-placeholder="Seleccione una categoria" placeholder="Seleccione una categoria">
 					<option value="" disabled selected>Seleccione una categoria</option>
 					@foreach( App\CategoriaProyecto::getCategoriesList() as $category)
-						<option value="{{ $category->key }}" <%- codigo_categoria_proyecto == '{{ $category->key }}' ? 'selected': ''%> >{{ $category->value }}</option>
+						<option value="{{ $category->key }}" <%- cor_codigo_categoria_proyecto == '{{ $category->key }}' ? 'selected': ''%> >{{ $category->value }}</option>
 					@endforeach
 				</select>
 				<label>Categorias:</label>
@@ -31,7 +31,7 @@
 	<div class="edit-field" data-dropdown="drop-edit-form-alt" aria-controls="drop-edit-form-alt" data-options="align:right" aria-expanded="false" data-edit-template="industry-project">
 		<ul class="inline-list-grid no-spacing align-top">
 			<li>
-				<p class="text-sm dark-text"><%- nombre_categoria_proyecto %><%= (_.isUndefined(nombre_categoria_proyecto) || _.isNull(nombre_categoria_proyecto)) && owner ? '<span class="edit-no-result project-top-info-item text-dmd">Categoria...</span>' : '' %></p>
+				<p class="text-sm dark-text"><%- !_.isUndefined(cor_nombre_categoria_proyecto) && !_.isNull(cor_nombre_categoria_proyecto) ? cor_nombre_categoria_proyecto : nombre_categoria_proyecto %></p>
 			</li>
 			<li class="has-image">
 				<button class="edit-field-button vtop"><i class="mdi mdi-pencil"></i></button>
