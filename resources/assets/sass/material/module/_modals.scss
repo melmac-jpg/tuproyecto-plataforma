@@ -199,9 +199,9 @@
 			.content-modal {
 				overflow-y: auto;
 				overflow-x: hidden;
-		    min-height: auto;
-		    height: auto;
-		    max-height: 100%;
+			    min-height: auto;
+			    height: auto;
+			    max-height: 100%;
 			}
 		}
 	}
@@ -209,8 +209,10 @@
 	@media #{$mobile-only}, #{$small-only} {
 		top: 0px !important;
 
-		&.is-fixed, &#modal-base-tp:not(.no-fixed), &#modal-base-material:not(.no-fixed) {
-			max-height: 100vh;
+		&.is-fixed, &#modal-base-tp:not(.no-fixed), &#modal-base-material:not(.no-fixed), &.content-scroll.is-fixed  {
+			top: 0px !important;
+			max-height: 90%;
+			max-height: 90vh;
 		}
 	}
 }

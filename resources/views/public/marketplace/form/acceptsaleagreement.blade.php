@@ -63,6 +63,25 @@
 		</div>
 	</div>
 
+	<div class="row">
+		<div class="small-12 columns">
+			<h4 class="thin-header sky-blue-text">Equipo de trabajo</h4>
+			<table id="sale-agreement-workteam" class="table-content no-border striped align-top responsive-table">
+				<thead>
+					<tr>
+						<th style="width:40%" class="sky-blue-text">Nombre</th>
+						<th style="width:30%" class="sky-blue-text">Cargo</th>
+						<th style="width:30%" class="sky-blue-text">Datos</th>
+					</tr>
+				</thead>
+				<tbody class="gray-light-alt-bg">
+					{{-- Render items adviser:id = item-agreement-sale-workteam-tpl --}}
+				</tbody>
+			</table>
+			<br/><br/>
+		</div>
+	</div>
+
 	<div class="panel-detail gray-light-alt-bg">
 		<table class="table-content responsive-table">
 			<thead>

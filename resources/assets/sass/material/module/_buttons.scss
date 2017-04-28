@@ -165,7 +165,7 @@ $box-shadow-button-active: 0px 2px 12px rgba($black, .3) !default;
 
 	  // modal close button
 	  &.#{$close-reveal-modal-class} {
-	    color: inherit !important;
+	    color: initial;
 	    position: static !important;
 
 	    font: {
@@ -189,8 +189,8 @@ $box-shadow-button-active: 0px 2px 12px rgba($black, .3) !default;
 	      text-decoration: none;
 	    }
 
-	    &:not(.white) {
-	    	color: $white !important;
+	    &:not(.white):not(.white-skyblue) {
+	    	color: $white;
 	    }
 	  }
 	}
