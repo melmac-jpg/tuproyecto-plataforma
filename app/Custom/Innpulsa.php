@@ -1535,7 +1535,7 @@ class Innpulsa
 
                         WHERE
                         item_evaluacion_emprendimiento.codigo_evaluacion_emprendimiento = 9
-                        AND (asignacion_jurado.codigo_registro_fase_usuario = 11669 OR asignacion_jurado.codigo_registro_fase_usuario IS NULL)
+                        AND (asignacion_jurado.codigo_registro_fase_usuario = registro_fase_usuario.codigo_registro_fase_usuario OR asignacion_jurado.codigo_registro_fase_usuario IS NULL)
 
                         GROUP BY codigo_grupo_item_eval
                         ORDER BY codigo_grupo_item_eval
