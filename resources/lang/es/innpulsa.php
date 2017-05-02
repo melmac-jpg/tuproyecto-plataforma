@@ -40,8 +40,7 @@ return [
 
 		'filters' => [
 			'provider' => 'Nombre del asesor',
-			'product' => 'Nombre del servicio',
-			'project' => 'Nombre del proyecto'
+			'product' => 'Nombre del servicio'
 		]
 	]
 ];

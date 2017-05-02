@@ -45,6 +45,10 @@ return [
 				'stage' => 'Selecciona etapa',
 				'industry' => 'Selecciona industria'
 			]
+		],
+
+		'filters' => [
+			'project' => 'Nombre del proyecto'
 		]
 	],
 
@@ -54,7 +58,12 @@ return [
 		'titlesurvey' => 'Aplicación',
 		'titlecomment' => 'Comentario',
 		'success' => '¡Gracias! Tu evaluación ha sido registrada exitosamente.',
-		'return' => 'El proyecto fue devuelto debido a inconsistencias en la información o a que este se encontraba incompleto y se ha borrado de la lista de proyectos a evaluar. El usuario ha sido notificado.'
+		'return' => 'El proyecto fue devuelto debido a inconsistencias en la información o a que este se encontraba incompleto y se ha borrado de la lista de proyectos a evaluar. El usuario ha sido notificado.',
+		'emails' => [
+			'returned' => [
+				'subject' => 'Conoce los resultados de tu aplicación Reto1 - ALDEA'
+			]
+		]
 	],
 
 	// Marketplace

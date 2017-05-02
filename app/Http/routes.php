@@ -346,6 +346,10 @@ Route::resource('marketplace', 'ProductoController', ['only' => ['index','create
 /*
 | Prefix Evaluador
 */
+Route::group(['prefix' => 'evaluacion'], function()
+{
+	Route::patch('categoria/{entity}', ['as' => 'evaluacion.categoria', 'uses' => 'EvaluacionEmprendimientoController@entity']);
+});
 Route::resource('evaluacion', 'EvaluacionEmprendimientoController', ['only' => ['index', 'show', 'update', 'destroy']]);
 
 

@@ -26,7 +26,7 @@ class AsignacionJurado extends Model
    	{
    		$projects = [];
 		$query = AsignacionJurado::query();
-		$query->select('registro_convocatoria.numero_registro_convocatoria as id_aplication','asignacion_jurado.codigo_asignacion_jurado', 'asignacion_jurado.lugar_evaluacion_jurado', 'asignacion_jurado.fecha_evaluacion_jurado', 'asignacion_jurado.codigo_usuario as owner','asignacion_jurado.codigo_convocatoria', 'convocatoria.url_convocatoria', 'asignacion_jurado.codigo_usuario', 'fecha_asignacion_jurado', 'imagen_usuario', 'nombre_usuario', 'nickname_usuario', 'convocatoria.nombre_convocatoria', DB::raw('(CASE  WHEN codigo_resultado_evaluacion IS NULL THEN false ELSE true END) as evaluation'), 'registro_fase_usuario.codigo_fase', 'fase.codigo_evaluacion_emprendimiento', 'registro_fase_usuario.fecha_registro_fase_usuario', 'registro_fase_usuario.hora_registro_fase_usuario', 'asignacion_jurado.codigo_registro_fase_usuario', 'fase.url_fase', 'fase.nombre_fase',
+		$query->select('registro_convocatoria.numero_registro_convocatoria as id_aplication','asignacion_jurado.codigo_asignacion_jurado', 'asignacion_jurado.lugar_evaluacion_jurado', 'asignacion_jurado.fecha_evaluacion_jurado', 'asignacion_jurado.codigo_usuario as owner','asignacion_jurado.codigo_convocatoria', 'convocatoria.url_convocatoria', 'asignacion_jurado.codigo_usuario', 'fecha_asignacion_jurado', 'imagen_usuario', 'nombre_usuario', 'nickname_usuario', 'convocatoria.nombre_convocatoria', DB::raw('(CASE  WHEN codigo_resultado_evaluacion IS NULL THEN false ELSE true END) as evaluation'), 'registro_fase_usuario.codigo_fase', 'fase.codigo_evaluacion_emprendimiento', 'registro_fase_usuario.fecha_registro_fase_usuario', 'registro_fase_usuario.hora_registro_fase_usuario', 'asignacion_jurado.codigo_registro_fase_usuario', 'fase.url_fase', 'fase.nombre_fase', 'asignacion_jurado.codigo_estado',
 			DB::raw('current_date - fecha_registro_fase_usuario as postulation_days'));
 
 		// User project
@@ -94,6 +94,7 @@ class AsignacionJurado extends Model
 				$entrepreneurship->id_aplication = $project->id_aplication;
 				$entrepreneurship->codigo_fase = $project->codigo_fase;
 				$entrepreneurship->nombre_fase = $project->nombre_fase;
+				$entrepreneurship->codigo_estado = $project->codigo_estado;
 				$entrepreneurship->lugar_evaluacion_jurado = $project->lugar_evaluacion_jurado;
 				$entrepreneurship->fecha_evaluacion_jurado = $project->fecha_evaluacion_jurado;
 				$entrepreneurship->url_fase = $project->url_fase;

@@ -24,6 +24,7 @@ app || (app = {});
             'descripcion_entidad': null,
             'codigo_etapa_proyecto': 0,
             'codigo_categoria_proyecto': 0,
+            'cor_codigo_categoria_proyecto': null,
             'codigo_clase_emprendimiento': 0,
             'codigo_ciudad': '',
             'nombre_ciudad': '',

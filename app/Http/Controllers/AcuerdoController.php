@@ -13,7 +13,7 @@ use TuProyecto;
 
 use DB, Lang, Log, Auth;
 
-use App\Compra, App\AcuerdoCompra, App\ActividadAcuerdo, App\UsuarioAcuerdo, App\EntregableAcuerdo, App\Estado;
+use App\Compra, App\AcuerdoCompra, App\ActividadAcuerdo, App\UsuarioAcuerdo, App\EntregableAcuerdo, App\UsuarioEmpresario, App\Estado;
 
 class AcuerdoController extends Controller
 {
@@ -118,6 +118,20 @@ class AcuerdoController extends Controller
 						$deliverableAgreement->save();
 					}
 
+					// Work team agreement
+					$workteamAgreement = collect($request->input('equipo_trabajo_acuerdo'));
+					foreach ($workteamAgreement as $member_workteam_agreement) {
+
+						// Insert member to agreement work team
+						$memberWorkteamAgreement = new UsuarioEmpresario();
+						$memberWorkteamAgreement->codigo_acuerdo_compra = $purchaseAgreement->codigo_acuerdo_compra;
+						$memberWorkteamAgreement->codigo_estado = Estado::getState('active');
+						$memberWorkteamAgreement->nombre_usuario_empresario = $member_workteam_agreement['nombre_usuario_empresario'];
+						$memberWorkteamAgreement->cargo_usuario_empresario = $member_workteam_agreement['cargo_usuario_empresario'];
+						$memberWorkteamAgreement->correo_usuario_empresario = $member_workteam_agreement['correo_usuario_empresario'];
+						$memberWorkteamAgreement->save();
+					}
+
 					// Commit Transaction
 					DB::commit();
 					return response()->json(['success' => true, 'message' => transtp('marketplace.agreement.create')]);
@@ -201,7 +215,6 @@ class AcuerdoController extends Controller
 				$purchaseAgreement->alcance_acuerdo_compra = $request->input('alcance_acuerdo_compra');
 				$purchaseAgreement->resultados_acuerdo_compra = $request->input('resultados_acuerdo_compra');
 				$purchaseAgreement->save();
-
 				$activities = collect($request->input('actividad_acuerdo'));
 				$arActivities = $activities->pluck('codigo_actividad_acuerdo');
 				foreach ($activities as $act_agreement) {
@@ -271,6 +284,28 @@ class AcuerdoController extends Controller
 				// Set removed users
                 EntregableAcuerdo::whereNotIn('codigo_entregable_acuerdo', $filteredDeliverable->all())->where('codigo_acuerdo_compra', $purchaseAgreement->codigo_acuerdo_compra )
                     ->update(['codigo_estado' => Estado::getState('removed')]);
+
+				// Work team agreement
+				$workteamAgreement = collect($request->input('equipo_trabajo_acuerdo'));
+				$arWorkteamAgreement = $workteamAgreement->pluck('codigo_usuario_empresario');
+				foreach ($workteamAgreement as $member_workteam_agreement) {
+					if(!isset($member_workteam_agreement['codigo_usuario_empresario'])) {
+
+						// Insert member to agreement work team
+						$memberWorkteamAgreement = new UsuarioEmpresario();
+						$memberWorkteamAgreement->nombre_usuario_empresario = $member_workteam_agreement['nombre_usuario_empresario'];
+						$memberWorkteamAgreement->cargo_usuario_empresario = $member_workteam_agreement['cargo_usuario_empresario'];
+						$memberWorkteamAgreement->correo_usuario_empresario = $member_workteam_agreement['correo_usuario_empresario'];
+						$memberWorkteamAgreement->save();
+
+						$arWorkteamAgreement[] = $memberWorkteamAgreement->codigo_usuario_empresario;
+					}
+				}
+
+				$filterWorkteamAgreement = $arWorkteamAgreement->filter(function ($item) { return $item != NULL; });
+				// Set removed users
+				UsuarioEmpresario::whereNotIn('codigo_usuario_empresario', $filterWorkteamAgreement->all())->where('codigo_acuerdo_compra', $purchaseAgreement->codigo_acuerdo_compra )
+					->update(['codigo_estado' => Estado::getState('removed')]);
 
 	            // Commit Transaction
 				DB::commit();

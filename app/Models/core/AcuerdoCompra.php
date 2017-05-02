@@ -67,6 +67,8 @@ class AcuerdoCompra extends Model
 		$object->asesor_acuerdo = $agreement->userAgreement()->where('codigo_estado', '=', Estado::getState('active'))->get();
 		// Get deliverables agreement
 		$object->entregable_acuerdo = $agreement->deliverableAgreement()->where('codigo_estado', '=', Estado::getState('active'))->get();
+		// Get work team agreement
+		$object->equipo_trabajo_acuerdo = $agreement->workteamAgreement()->where('codigo_estado', '=', Estado::getState('active'))->get();
 		return $object;
    	}
 
@@ -84,5 +86,10 @@ class AcuerdoCompra extends Model
     {
         return $this->hasMany('App\EntregableAcuerdo','codigo_acuerdo_compra','codigo_acuerdo_compra');
     }
+
+	public function workteamAgreement()
+	{
+		return $this->hasMany('App\UsuarioEmpresario','codigo_acuerdo_compra','codigo_acuerdo_compra');
+	}
 
 }

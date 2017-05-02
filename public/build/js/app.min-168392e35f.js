@@ -47,7 +47,7 @@
 
             absolute: false,
             rootUrl: 'http://localhost',
-            routes : [{"host":null,"methods":["GET","HEAD"],"uri":"language\/{lang}","name":"language","action":"App\Http\Controllers\AuthController@language"},{"host":null,"methods":["GET","HEAD"],"uri":"password\/email","name":null,"action":"App\Http\Controllers\Auth\PasswordController@getEmail"},{"host":null,"methods":["POST"],"uri":"password\/email","name":null,"action":"App\Http\Controllers\Auth\PasswordController@postEmail"},{"host":null,"methods":["GET","HEAD"],"uri":"password\/reset\/{token}","name":null,"action":"App\Http\Controllers\Auth\PasswordController@getReset"},{"host":null,"methods":["POST"],"uri":"password\/reset","name":null,"action":"App\Http\Controllers\Auth\PasswordController@postReset"},{"host":null,"methods":["GET","HEAD"],"uri":"auth\/exist","name":"auth.valid.exist","action":"App\Http\Controllers\AuthController@validateEmail"},{"host":null,"methods":["POST"],"uri":"auth\/login","name":"auth.login","action":"App\Http\Controllers\AuthController@login"},{"host":null,"methods":["GET","HEAD"],"uri":"auth\/twitter","name":"auth.twitter","action":"App\Http\Controllers\AuthController@loginTwitter"},{"host":null,"methods":["POST"],"uri":"auth\/social","name":"auth.social","action":"App\Http\Controllers\AuthController@LoginSocial"},{"host":null,"methods":["GET","HEAD"],"uri":"auth\/identityswitch","name":"auth.identityswitch","action":"App\Http\Controllers\AuthController@identitySwitch"},{"host":null,"methods":["GET","HEAD"],"uri":"login","name":"login","action":"App\Http\Controllers\AuthController@login"},{"host":null,"methods":["GET","HEAD"],"uri":"register","name":"register","action":"App\Http\Controllers\AuthController@register"},{"host":null,"methods":["GET","HEAD"],"uri":"\/","name":"home","action":"App\Http\Controllers\HomeController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"logout","name":"logout","action":"App\Http\Controllers\AuthController@logOut"},{"host":null,"methods":["GET","HEAD"],"uri":"muro\/metadata","name":"muro.metadata","action":"App\Http\Controllers\MuroController@metadata"},{"host":null,"methods":["GET","HEAD"],"uri":"muro\/comentario","name":"muro.comentario.index","action":"App\Http\Controllers\ComentarioMuroController@index"},{"host":null,"methods":["POST"],"uri":"muro\/comentario","name":"muro.comentario.store","action":"App\Http\Controllers\ComentarioMuroController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"muro","name":"muro.index","action":"App\Http\Controllers\MuroController@index"},{"host":null,"methods":["POST"],"uri":"muro","name":"muro.store","action":"App\Http\Controllers\MuroController@store"},{"host":null,"methods":["DELETE"],"uri":"muro\/{muro}","name":"muro.destroy","action":"App\Http\Controllers\MuroController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"mentoria\/preguntas\/discusion","name":"mentoria.preguntas.discusion.index","action":"App\Http\Controllers\DiscusionAsesoriaController@index"},{"host":null,"methods":["POST"],"uri":"mentoria\/preguntas\/discusion","name":"mentoria.preguntas.discusion.store","action":"App\Http\Controllers\DiscusionAsesoriaController@store"},{"host":null,"methods":["DELETE"],"uri":"mentoria\/preguntas\/discusion\/{discusion}","name":"mentoria.preguntas.discusion.destroy","action":"App\Http\Controllers\DiscusionAsesoriaController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"mentoria\/preguntas\/evaluacion\/mentor","name":"mentoria.preguntas.evaluacion.mentor.index","action":"App\Http\Controllers\EvaluacionAsesoriaController@index"},{"host":null,"methods":["POST"],"uri":"mentoria\/preguntas\/evaluacion\/mentor","name":"mentoria.preguntas.evaluacion.mentor.store","action":"App\Http\Controllers\EvaluacionAsesoriaController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"mentoria\/preguntas\/evaluacion\/mentor\/create\/{user}","name":"mentoria.preguntas.evaluacion.mentor.create","action":"App\Http\Controllers\EvaluacionAsesoriaController@create"},{"host":null,"methods":["GET","HEAD"],"uri":"mentoria\/preguntas","name":"mentoria.preguntas.index","action":"App\Http\Controllers\AsesoriaController@index"},{"host":null,"methods":["POST"],"uri":"mentoria\/preguntas","name":"mentoria.preguntas.store","action":"App\Http\Controllers\AsesoriaController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"mentoria\/preguntas\/{preguntas}","name":"mentoria.preguntas.show","action":"App\Http\Controllers\AsesoriaController@show"},{"host":null,"methods":["GET","HEAD"],"uri":"mentoria\/mentores","name":"mentoria.mentores.index","action":"App\Http\Controllers\MentorController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"mentoria\/mentores\/create","name":"mentoria.mentores.create","action":"App\Http\Controllers\MentorController@create"},{"host":null,"methods":["POST"],"uri":"mentoria\/mentores","name":"mentoria.mentores.store","action":"App\Http\Controllers\MentorController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"mentoria\/mentores\/{mentores}","name":"mentoria.mentores.show","action":"App\Http\Controllers\MentorController@show"},{"host":null,"methods":["PUT"],"uri":"mentoria\/mentores\/{mentores}","name":"mentoria.mentores.update","action":"App\Http\Controllers\MentorController@update"},{"host":null,"methods":["PATCH"],"uri":"mentoria\/mentores\/{mentores}","name":null,"action":"App\Http\Controllers\MentorController@update"},{"host":null,"methods":["GET","HEAD"],"uri":"mentoria","name":"mentoria.index","action":"App\Http\Controllers\MentoriaController@index"},{"host":null,"methods":["POST"],"uri":"file\/temp","name":"file.temp","action":"App\Http\Controllers\FileController@temp"},{"host":null,"methods":["POST"],"uri":"file\/crop","name":"file.crop","action":"App\Http\Controllers\FileController@crop"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario\/economicos","name":"usuario.economicos.index","action":"App\Http\Controllers\SectorEconomicoPersonaController@index"},{"host":null,"methods":["PUT"],"uri":"usuario\/economicos\/{economicos}","name":"usuario.economicos.update","action":"App\Http\Controllers\SectorEconomicoPersonaController@update"},{"host":null,"methods":["PATCH"],"uri":"usuario\/economicos\/{economicos}","name":null,"action":"App\Http\Controllers\SectorEconomicoPersonaController@update"},{"host":null,"methods":["DELETE"],"uri":"usuario\/economicos\/{economicos}","name":"usuario.economicos.destroy","action":"App\Http\Controllers\SectorEconomicoPersonaController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario\/razones","name":"usuario.razones.index","action":"App\Http\Controllers\RazonRegistroUsuarioController@index"},{"host":null,"methods":["PUT"],"uri":"usuario\/razones\/{razones}","name":"usuario.razones.update","action":"App\Http\Controllers\RazonRegistroUsuarioController@update"},{"host":null,"methods":["PATCH"],"uri":"usuario\/razones\/{razones}","name":null,"action":"App\Http\Controllers\RazonRegistroUsuarioController@update"},{"host":null,"methods":["DELETE"],"uri":"usuario\/razones\/{razones}","name":"usuario.razones.destroy","action":"App\Http\Controllers\RazonRegistroUsuarioController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario\/especialidades","name":"usuario.especialidades.index","action":"App\Http\Controllers\EspecialidadUsuarioController@index"},{"host":null,"methods":["PUT"],"uri":"usuario\/especialidades\/{especialidades}","name":"usuario.especialidades.update","action":"App\Http\Controllers\EspecialidadUsuarioController@update"},{"host":null,"methods":["PATCH"],"uri":"usuario\/especialidades\/{especialidades}","name":null,"action":"App\Http\Controllers\EspecialidadUsuarioController@update"},{"host":null,"methods":["DELETE"],"uri":"usuario\/especialidades\/{especialidades}","name":"usuario.especialidades.destroy","action":"App\Http\Controllers\EspecialidadUsuarioController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario\/intereses","name":"usuario.intereses.index","action":"App\Http\Controllers\SectorInteresUsuarioController@index"},{"host":null,"methods":["PUT"],"uri":"usuario\/intereses\/{intereses}","name":"usuario.intereses.update","action":"App\Http\Controllers\SectorInteresUsuarioController@update"},{"host":null,"methods":["PATCH"],"uri":"usuario\/intereses\/{intereses}","name":null,"action":"App\Http\Controllers\SectorInteresUsuarioController@update"},{"host":null,"methods":["DELETE"],"uri":"usuario\/intereses\/{intereses}","name":"usuario.intereses.destroy","action":"App\Http\Controllers\SectorInteresUsuarioController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario\/educaciones","name":"usuario.educaciones.index","action":"App\Http\Controllers\NivelEducacionUsuarioController@index"},{"host":null,"methods":["POST"],"uri":"usuario\/educaciones","name":"usuario.educaciones.store","action":"App\Http\Controllers\NivelEducacionUsuarioController@store"},{"host":null,"methods":["DELETE"],"uri":"usuario\/educaciones\/{educaciones}","name":"usuario.educaciones.destroy","action":"App\Http\Controllers\NivelEducacionUsuarioController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario\/redusuario","name":"usuario.redusuario.index","action":"App\Http\Controllers\RedUsuarioController@index"},{"host":null,"methods":["POST"],"uri":"usuario\/redusuario","name":"usuario.redusuario.store","action":"App\Http\Controllers\RedUsuarioController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario\/redusuario\/{redusuario}","name":"usuario.redusuario.show","action":"App\Http\Controllers\RedUsuarioController@show"},{"host":null,"methods":["PUT"],"uri":"usuario\/redusuario\/{redusuario}","name":"usuario.redusuario.update","action":"App\Http\Controllers\RedUsuarioController@update"},{"host":null,"methods":["PATCH"],"uri":"usuario\/redusuario\/{redusuario}","name":null,"action":"App\Http\Controllers\RedUsuarioController@update"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario\/conceptos","name":"usuario.conceptos.index","action":"App\Http\Controllers\ConceptoController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario\/discusion","name":"usuario.discusion.index","action":"App\Http\Controllers\DiscusionUsuarioController@index"},{"host":null,"methods":["POST"],"uri":"usuario\/discusion","name":"usuario.discusion.store","action":"App\Http\Controllers\DiscusionUsuarioController@store"},{"host":null,"methods":["DELETE"],"uri":"usuario\/discusion\/{discusion}","name":"usuario.discusion.destroy","action":"App\Http\Controllers\DiscusionUsuarioController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario\/convocatorias","name":"usuario.convocatorias.index","action":"App\Http\Controllers\RegistroFaseUsuarioController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario\/auth","name":"usuario.auth","action":"App\Http\Controllers\UsuarioController@auth"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario\/confirmdeactivation","name":"usuario.confirmdeactivation","action":"App\Http\Controllers\UsuarioController@confirmdeactivation"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario\/valid","name":"usuario.valid.email","action":"App\Http\Controllers\UsuarioController@verifyEmail"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario\/confirmacion\/correo","name":"usuario.confirmacion","action":"App\Http\Controllers\UsuarioController@confirmAccount"},{"host":null,"methods":["POST"],"uri":"usuario\/confirmacion\/correo","name":"usuario.confirmacion.email","action":"App\Http\Controllers\UsuarioController@sendMailConfirmation"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario\/confirmacion\/confirmar","name":"usuario.confirmacion.confirmar","action":"App\Http\Controllers\RedUsuarioController@confirm"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario\/equipo\/confirmar","name":"usuario.equipo.confirmar","action":"App\Http\Controllers\GrupoUsuarioController@confirmar"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario\/equipo","name":"usuario.equipo.index","action":"App\Http\Controllers\GrupoUsuarioController@index"},{"host":null,"methods":["POST"],"uri":"usuario\/equipo","name":"usuario.equipo.store","action":"App\Http\Controllers\GrupoUsuarioController@store"},{"host":null,"methods":["DELETE"],"uri":"usuario\/equipo\/{equipo}","name":"usuario.equipo.destroy","action":"App\Http\Controllers\GrupoUsuarioController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario\/{nickname}","name":"usuario.nickname","action":"App\Http\Controllers\UsuarioController@showUrl"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario\/{nickname}\/{tab?}","name":"usuario.nickname.tab","action":"App\Http\Controllers\UsuarioController@showUrl"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario","name":"usuario.index","action":"App\Http\Controllers\UsuarioController@index"},{"host":null,"methods":["POST"],"uri":"usuario","name":"usuario.store","action":"App\Http\Controllers\UsuarioController@store"},{"host":null,"methods":["PUT"],"uri":"usuario\/{usuario}","name":"usuario.update","action":"App\Http\Controllers\UsuarioController@update"},{"host":null,"methods":["PATCH"],"uri":"usuario\/{usuario}","name":null,"action":"App\Http\Controllers\UsuarioController@update"},{"host":null,"methods":["DELETE"],"uri":"usuario\/{usuario}","name":"usuario.destroy","action":"App\Http\Controllers\UsuarioController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"deactivation","name":"usuario.deactivation","action":"App\Http\Controllers\UsuarioController@deactivation"},{"host":null,"methods":["GET","HEAD"],"uri":"like","name":"like.index","action":"App\Http\Controllers\LikeController@index"},{"host":null,"methods":["POST"],"uri":"like","name":"like.store","action":"App\Http\Controllers\LikeController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"like\/{like}","name":"like.show","action":"App\Http\Controllers\LikeController@show"},{"host":null,"methods":["DELETE"],"uri":"like\/{like}","name":"like.destroy","action":"App\Http\Controllers\LikeController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"fav","name":"fav.index","action":"App\Http\Controllers\FavController@index"},{"host":null,"methods":["POST"],"uri":"fav","name":"fav.store","action":"App\Http\Controllers\FavController@store"},{"host":null,"methods":["PUT"],"uri":"fav\/{fav}","name":"fav.update","action":"App\Http\Controllers\FavController@update"},{"host":null,"methods":["PATCH"],"uri":"fav\/{fav}","name":null,"action":"App\Http\Controllers\FavController@update"},{"host":null,"methods":["GET","HEAD"],"uri":"tag","name":"tag.index","action":"App\Http\Controllers\TagController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"foro\/respuesta","name":"foro.respuesta.index","action":"App\Http\Controllers\RespuestaForoController@index"},{"host":null,"methods":["POST"],"uri":"foro\/respuesta","name":"foro.respuesta.store","action":"App\Http\Controllers\RespuestaForoController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"foro\/respuesta\/{respuesta}","name":"foro.respuesta.show","action":"App\Http\Controllers\RespuestaForoController@show"},{"host":null,"methods":["GET","HEAD"],"uri":"foro\/categoria","name":"foro.categoria.index","action":"App\Http\Controllers\CategoriaForoController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"foro\/categoria\/{categoria}","name":"foro.categoria.show","action":"App\Http\Controllers\CategoriaForoController@show"},{"host":null,"methods":["GET","HEAD"],"uri":"foro\/tag","name":"foro.tag.index","action":"App\Http\Controllers\TagForoController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"foro\/{category}","name":"foro.categoria","action":"App\Http\Controllers\CategoriaForoController@showUrl"},{"host":null,"methods":["GET","HEAD"],"uri":"foro\/{category}\/{theme}","name":"foro.categoria.tema","action":"App\Http\Controllers\ForoController@showUrl"},{"host":null,"methods":["GET","HEAD"],"uri":"foro","name":"foro.index","action":"App\Http\Controllers\ForoController@index"},{"host":null,"methods":["POST"],"uri":"foro","name":"foro.store","action":"App\Http\Controllers\ForoController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"proyecto\/intereses","name":"proyecto.intereses.index","action":"App\Http\Controllers\SectorInteresProyectoController@index"},{"host":null,"methods":["PUT"],"uri":"proyecto\/intereses\/{intereses}","name":"proyecto.intereses.update","action":"App\Http\Controllers\SectorInteresProyectoController@update"},{"host":null,"methods":["PATCH"],"uri":"proyecto\/intereses\/{intereses}","name":null,"action":"App\Http\Controllers\SectorInteresProyectoController@update"},{"host":null,"methods":["DELETE"],"uri":"proyecto\/intereses\/{intereses}","name":"proyecto.intereses.destroy","action":"App\Http\Controllers\SectorInteresProyectoController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"proyecto\/patrocinador","name":"proyecto.patrocinador.index","action":"App\Http\Controllers\PatrocinadorEntidadController@index"},{"host":null,"methods":["PUT"],"uri":"proyecto\/patrocinador\/{patrocinador}","name":"proyecto.patrocinador.update","action":"App\Http\Controllers\PatrocinadorEntidadController@update"},{"host":null,"methods":["PATCH"],"uri":"proyecto\/patrocinador\/{patrocinador}","name":null,"action":"App\Http\Controllers\PatrocinadorEntidadController@update"},{"host":null,"methods":["DELETE"],"uri":"proyecto\/patrocinador\/{patrocinador}","name":"proyecto.patrocinador.destroy","action":"App\Http\Controllers\PatrocinadorEntidadController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"proyecto\/categoriaclase\/{categoriaclase}","name":"proyecto.categoriaclase.show","action":"App\Http\Controllers\CategoriaClaseEspacioController@show"},{"host":null,"methods":["GET","HEAD"],"uri":"proyecto\/mentoremprendimiento\/confirmar","name":"proyecto.mentoremprendimiento.confirmar","action":"App\Http\Controllers\MentorEmprendimientoController@confirm"},{"host":null,"methods":["GET","HEAD"],"uri":"proyecto\/mentoremprendimiento","name":"proyecto.mentoremprendimiento.index","action":"App\Http\Controllers\MentorEmprendimientoController@index"},{"host":null,"methods":["POST"],"uri":"proyecto\/mentoremprendimiento","name":"proyecto.mentoremprendimiento.store","action":"App\Http\Controllers\MentorEmprendimientoController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"proyecto\/{type}","name":"proyecto.tipo","action":"App\Http\Controllers\ProyectoController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"proyecto\/{proyecto}","name":"proyecto.proyecto","action":"App\Http\Controllers\ProyectoController@showUrl"},{"host":null,"methods":["GET","HEAD"],"uri":"proyecto\/{proyecto}\/convocatorias","name":"proyecto.proyecto.tab.convocatorias","action":"App\Http\Controllers\ProyectoController@showPrograms"},{"host":null,"methods":["GET","HEAD"],"uri":"proyecto\/{proyecto}\/{tab?}","name":"proyecto.proyecto.tab","action":"App\Http\Controllers\ProyectoController@showUrl"},{"host":null,"methods":["GET","HEAD"],"uri":"proyecto","name":"proyecto.index","action":"App\Http\Controllers\ProyectoController@index"},{"host":null,"methods":["POST"],"uri":"proyecto","name":"proyecto.store","action":"App\Http\Controllers\ProyectoController@store"},{"host":null,"methods":["PUT"],"uri":"proyecto\/{proyecto}","name":"proyecto.update","action":"App\Http\Controllers\ProyectoController@update"},{"host":null,"methods":["PATCH"],"uri":"proyecto\/{proyecto}","name":null,"action":"App\Http\Controllers\ProyectoController@update"},{"host":null,"methods":["DELETE"],"uri":"proyecto\/{proyecto}","name":"proyecto.destroy","action":"App\Http\Controllers\ProyectoController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"grupo\/equipo","name":"grupo.equipo.index","action":"App\Http\Controllers\GrupoEquipoController@index"},{"host":null,"methods":["POST"],"uri":"grupo\/equipo","name":"grupo.equipo.store","action":"App\Http\Controllers\GrupoEquipoController@store"},{"host":null,"methods":["PUT"],"uri":"grupo\/equipo\/{equipo}","name":"grupo.equipo.update","action":"App\Http\Controllers\GrupoEquipoController@update"},{"host":null,"methods":["PATCH"],"uri":"grupo\/equipo\/{equipo}","name":null,"action":"App\Http\Controllers\GrupoEquipoController@update"},{"host":null,"methods":["GET","HEAD"],"uri":"grupo\/cluster","name":"grupo.cluster.index","action":"App\Http\Controllers\AgrupacionProyectoController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"grupo\/{grupo}","name":"grupo.grupo","action":"App\Http\Controllers\GrupoController@showUrl"},{"host":null,"methods":["GET","HEAD"],"uri":"grupo\/{grupo}\/{tab?}","name":"grupo.grupo.tab","action":"App\Http\Controllers\GrupoController@showUrl"},{"host":null,"methods":["GET","HEAD"],"uri":"grupo","name":"grupo.index","action":"App\Http\Controllers\GrupoController@index"},{"host":null,"methods":["PUT"],"uri":"grupo\/{grupo}","name":"grupo.update","action":"App\Http\Controllers\GrupoController@update"},{"host":null,"methods":["PATCH"],"uri":"grupo\/{grupo}","name":null,"action":"App\Http\Controllers\GrupoController@update"},{"host":null,"methods":["GET","HEAD"],"uri":"convocatoria\/discusion","name":"convocatoria.discusion.index","action":"App\Http\Controllers\DiscusionConvocatoriaController@index"},{"host":null,"methods":["POST"],"uri":"convocatoria\/discusion","name":"convocatoria.discusion.store","action":"App\Http\Controllers\DiscusionConvocatoriaController@store"},{"host":null,"methods":["DELETE"],"uri":"convocatoria\/discusion\/{discusion}","name":"convocatoria.discusion.destroy","action":"App\Http\Controllers\DiscusionConvocatoriaController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"convocatoria\/aplicar\/validacion","name":"convocatoria.aplicar.validacion","action":"App\Http\Controllers\ConvocatoriaController@validApply"},{"host":null,"methods":["GET","HEAD"],"uri":"convocatoria\/{convocatoria}\/aplicar\/{step}","name":"convocatoria.aplicar","action":"App\Http\Controllers\ConvocatoriaController@apply"},{"host":null,"methods":["GET","HEAD"],"uri":"convocatoria\/usuario","name":"convocatoria.usuario.index","action":"App\Http\Controllers\FaseUsuarioController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"convocatoria\/{convocatoria}","name":"convocatoria.convocatoria","action":"App\Http\Controllers\ConvocatoriaController@showUrl"},{"host":null,"methods":["GET","HEAD"],"uri":"convocatoria","name":"convocatoria.index","action":"App\Http\Controllers\ConvocatoriaController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"aprende\/{type}\/{category}\/{course}\/contenido\/{theme}\/{class}","name":"aprende.curso.tema.clase","action":"App\Http\Controllers\AprendeController@showCourseThemeClass"},{"host":null,"methods":["GET","HEAD"],"uri":"aprende\/{type}\/{category}\/{course}\/contenido","name":"aprende.contenido","action":"App\Http\Controllers\AprendeController@showContentCourse"},{"host":null,"methods":["GET","HEAD"],"uri":"aprende\/{type}\/{category}\/{course}","name":"aprende.categoria.curso","action":"App\Http\Controllers\AprendeController@showCategoryCourse"},{"host":null,"methods":["GET","HEAD"],"uri":"aprende\/{type}\/{category}","name":"aprende.categoria","action":"App\Http\Controllers\AprendeController@filterCategory"},{"host":null,"methods":["GET","HEAD"],"uri":"aprende\/{type}","name":"aprende.tipo","action":"App\Http\Controllers\CursoController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"aprende\/curso\/inscripcioncurso","name":"aprende.curso.inscripcioncurso.index","action":"App\Http\Controllers\InscripcionCursoController@index"},{"host":null,"methods":["POST"],"uri":"aprende\/curso\/inscripcioncurso","name":"aprende.curso.inscripcioncurso.store","action":"App\Http\Controllers\InscripcionCursoController@store"},{"host":null,"methods":["PUT"],"uri":"aprende\/curso\/inscripcioncurso\/{inscripcioncurso}","name":"aprende.curso.inscripcioncurso.update","action":"App\Http\Controllers\InscripcionCursoController@update"},{"host":null,"methods":["PATCH"],"uri":"aprende\/curso\/inscripcioncurso\/{inscripcioncurso}","name":null,"action":"App\Http\Controllers\InscripcionCursoController@update"},{"host":null,"methods":["DELETE"],"uri":"aprende\/curso\/inscripcioncurso\/{inscripcioncurso}","name":"aprende.curso.inscripcioncurso.destroy","action":"App\Http\Controllers\InscripcionCursoController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"aprende\/curso\/adjunto","name":"aprende.curso.adjunto.index","action":"App\Http\Controllers\AdjuntoCursoController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"aprende\/curso\/notausuario","name":"aprende.curso.notausuario.index","action":"App\Http\Controllers\NotaUsuarioController@index"},{"host":null,"methods":["POST"],"uri":"aprende\/curso\/notausuario","name":"aprende.curso.notausuario.store","action":"App\Http\Controllers\NotaUsuarioController@store"},{"host":null,"methods":["DELETE"],"uri":"aprende\/curso\/notausuario\/{notausuario}","name":"aprende.curso.notausuario.destroy","action":"App\Http\Controllers\NotaUsuarioController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"aprende\/curso\/discusion","name":"aprende.curso.discusion.index","action":"App\Http\Controllers\DiscusionCursoController@index"},{"host":null,"methods":["POST"],"uri":"aprende\/curso\/discusion","name":"aprende.curso.discusion.store","action":"App\Http\Controllers\DiscusionCursoController@store"},{"host":null,"methods":["DELETE"],"uri":"aprende\/curso\/discusion\/{discusion}","name":"aprende.curso.discusion.destroy","action":"App\Http\Controllers\DiscusionCursoController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"aprende\/curso\/tema\/adjunto","name":"aprende.curso.tema.adjunto.index","action":"App\Http\Controllers\AdjuntoTemaController@index"},{"host":null,"methods":["PUT"],"uri":"aprende\/curso\/tema\/adjunto\/{adjunto}","name":"aprende.curso.tema.adjunto.update","action":"App\Http\Controllers\AdjuntoTemaController@update"},{"host":null,"methods":["PATCH"],"uri":"aprende\/curso\/tema\/adjunto\/{adjunto}","name":null,"action":"App\Http\Controllers\AdjuntoTemaController@update"},{"host":null,"methods":["GET","HEAD"],"uri":"aprende\/curso\/tema","name":"aprende.curso.tema.index","action":"App\Http\Controllers\TemaCursoController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"aprende\/curso\/{curso}","name":"aprende.curso.curso","action":"App\Http\Controllers\CursoController@showUrl"},{"host":null,"methods":["GET","HEAD"],"uri":"aprende\/curso","name":"aprende.curso.index","action":"App\Http\Controllers\CursoController@index"},{"host":null,"methods":["PUT"],"uri":"aprende\/curso\/{curso}","name":"aprende.curso.update","action":"App\Http\Controllers\CursoController@update"},{"host":null,"methods":["PATCH"],"uri":"aprende\/curso\/{curso}","name":null,"action":"App\Http\Controllers\CursoController@update"},{"host":null,"methods":["GET","HEAD"],"uri":"aprende","name":"aprende.index","action":"App\Http\Controllers\AprendeController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"discusion\/participantes","name":"discusion.participantes.index","action":"App\Http\Controllers\ParticipanteDiscusionController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"discusion\/comentario","name":"discusion.comentario.index","action":"App\Http\Controllers\ComentarioDiscusionController@index"},{"host":null,"methods":["POST"],"uri":"discusion\/comentario","name":"discusion.comentario.store","action":"App\Http\Controllers\ComentarioDiscusionController@store"},{"host":null,"methods":["DELETE"],"uri":"discusion\/comentario\/{comentario}","name":"discusion.comentario.destroy","action":"App\Http\Controllers\ComentarioDiscusionController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"discusion","name":"discusion.index","action":"App\Http\Controllers\DiscusionController@index"},{"host":null,"methods":["POST"],"uri":"discusion","name":"discusion.store","action":"App\Http\Controllers\DiscusionController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"discusion\/{discusion}","name":"discusion.show","action":"App\Http\Controllers\DiscusionController@show"},{"host":null,"methods":["DELETE"],"uri":"discusion\/{discusion}","name":"discusion.destroy","action":"App\Http\Controllers\DiscusionController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"blog\/discusion","name":"blog.discusion.index","action":"App\Http\Controllers\DiscusionContenidoController@index"},{"host":null,"methods":["POST"],"uri":"blog\/discusion","name":"blog.discusion.store","action":"App\Http\Controllers\DiscusionContenidoController@store"},{"host":null,"methods":["DELETE"],"uri":"blog\/discusion\/{discusion}","name":"blog.discusion.destroy","action":"App\Http\Controllers\DiscusionContenidoController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"blog\/{category}","name":"blog.categoria","action":"App\Http\Controllers\BlogController@filterCategory"},{"host":null,"methods":["GET","HEAD"],"uri":"blog\/{category}\/{article}","name":"blog.categoria.articulo","action":"App\Http\Controllers\BlogController@showUrl"},{"host":null,"methods":["GET","HEAD"],"uri":"blog","name":"blog.index","action":"App\Http\Controllers\BlogController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"calendario\/evento","name":"calendario.evento.index","action":"App\Http\Controllers\EventoController@index"},{"host":null,"methods":["POST"],"uri":"calendario\/evento","name":"calendario.evento.store","action":"App\Http\Controllers\EventoController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"calendario\/evento\/{evento}","name":"calendario.evento.show","action":"App\Http\Controllers\EventoController@show"},{"host":null,"methods":["PUT"],"uri":"calendario\/evento\/{evento}","name":"calendario.evento.update","action":"App\Http\Controllers\EventoController@update"},{"host":null,"methods":["PATCH"],"uri":"calendario\/evento\/{evento}","name":null,"action":"App\Http\Controllers\EventoController@update"},{"host":null,"methods":["DELETE"],"uri":"calendario\/evento\/{evento}","name":"calendario.evento.destroy","action":"App\Http\Controllers\EventoController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"calendario","name":"calendario.index","action":"App\Http\Controllers\CalendarioController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/discusion","name":"marketplace.discusion.index","action":"App\Http\Controllers\DiscusionProductoController@index"},{"host":null,"methods":["POST"],"uri":"marketplace\/discusion","name":"marketplace.discusion.store","action":"App\Http\Controllers\DiscusionProductoController@store"},{"host":null,"methods":["DELETE"],"uri":"marketplace\/discusion\/{discusion}","name":"marketplace.discusion.destroy","action":"App\Http\Controllers\DiscusionProductoController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/evaluacion","name":"marketplace.evaluacion.index","action":"App\Http\Controllers\EvaluacionCompraController@index"},{"host":null,"methods":["POST"],"uri":"marketplace\/evaluacion","name":"marketplace.evaluacion.store","action":"App\Http\Controllers\EvaluacionCompraController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/{tab}\/evaluacion\/{purchase}","name":"marketplace.evaluacion.purchase","action":"App\Http\Controllers\EvaluacionCompraController@evaluate"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/ventas\/acuerdo\/discusion","name":"marketplace.ventas.acuerdo.discusion.index","action":"App\Http\Controllers\DiscusionAcuerdoController@index"},{"host":null,"methods":["POST"],"uri":"marketplace\/ventas\/acuerdo\/discusion","name":"marketplace.ventas.acuerdo.discusion.store","action":"App\Http\Controllers\DiscusionAcuerdoController@store"},{"host":null,"methods":["DELETE"],"uri":"marketplace\/ventas\/acuerdo\/discusion\/{discusion}","name":"marketplace.ventas.acuerdo.discusion.destroy","action":"App\Http\Controllers\DiscusionAcuerdoController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/ventas\/acuerdo\/create\/{venta}","name":"marketplace.ventas.acuerdo.create","action":"App\Http\Controllers\AcuerdoController@create"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/ventas\/acuerdo","name":"marketplace.ventas.acuerdo.index","action":"App\Http\Controllers\AcuerdoController@index"},{"host":null,"methods":["POST"],"uri":"marketplace\/ventas\/acuerdo","name":"marketplace.ventas.acuerdo.store","action":"App\Http\Controllers\AcuerdoController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/ventas\/acuerdo\/{acuerdo}","name":"marketplace.ventas.acuerdo.show","action":"App\Http\Controllers\AcuerdoController@show"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/ventas\/acuerdo\/{acuerdo}\/edit","name":"marketplace.ventas.acuerdo.edit","action":"App\Http\Controllers\AcuerdoController@edit"},{"host":null,"methods":["PUT"],"uri":"marketplace\/ventas\/acuerdo\/{acuerdo}","name":"marketplace.ventas.acuerdo.update","action":"App\Http\Controllers\AcuerdoController@update"},{"host":null,"methods":["PATCH"],"uri":"marketplace\/ventas\/acuerdo\/{acuerdo}","name":null,"action":"App\Http\Controllers\AcuerdoController@update"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/ventas","name":"marketplace.ventas.index","action":"App\Http\Controllers\VendedorController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/ventas\/create","name":"marketplace.ventas.create","action":"App\Http\Controllers\VendedorController@create"},{"host":null,"methods":["POST"],"uri":"marketplace\/ventas","name":"marketplace.ventas.store","action":"App\Http\Controllers\VendedorController@store"},{"host":null,"methods":["POST"],"uri":"marketplace\/compras\/acuerdo\/confirmar","name":"marketplace.compras.acuerdo.confirmar","action":"App\Http\Controllers\AcuerdoController@confirmar"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/compras\/acuerdo\/{acuerdo}","name":"marketplace.compras.acuerdo.show","action":"App\Http\Controllers\AcuerdoController@show"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/compras\/offer","name":"marketplace.compras.offer.index","action":"App\Http\Controllers\OfertaController@index"},{"host":null,"methods":["POST"],"uri":"marketplace\/compras\/offer","name":"marketplace.compras.offer.store","action":"App\Http\Controllers\OfertaController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/compras\/shipping\/{shipping}\/edit","name":"marketplace.compras.shipping.edit","action":"App\Http\Controllers\EnvioCompraController@edit"},{"host":null,"methods":["PUT"],"uri":"marketplace\/compras\/shipping\/{shipping}","name":"marketplace.compras.shipping.update","action":"App\Http\Controllers\EnvioCompraController@update"},{"host":null,"methods":["PATCH"],"uri":"marketplace\/compras\/shipping\/{shipping}","name":null,"action":"App\Http\Controllers\EnvioCompraController@update"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/compras\/payment\/{payment}\/edit","name":"marketplace.compras.payment.edit","action":"App\Http\Controllers\PagoCompraController@edit"},{"host":null,"methods":["PUT"],"uri":"marketplace\/compras\/payment\/{payment}","name":"marketplace.compras.payment.update","action":"App\Http\Controllers\PagoCompraController@update"},{"host":null,"methods":["PATCH"],"uri":"marketplace\/compras\/payment\/{payment}","name":null,"action":"App\Http\Controllers\PagoCompraController@update"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/compras\/confirm\/{confirm}\/edit","name":"marketplace.compras.confirm.edit","action":"App\Http\Controllers\ConfirmarCompraController@edit"},{"host":null,"methods":["PUT"],"uri":"marketplace\/compras\/confirm\/{confirm}","name":"marketplace.compras.confirm.update","action":"App\Http\Controllers\ConfirmarCompraController@update"},{"host":null,"methods":["PATCH"],"uri":"marketplace\/compras\/confirm\/{confirm}","name":null,"action":"App\Http\Controllers\ConfirmarCompraController@update"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/compras\/success\/{purchase}","name":"marketplace.compras.success","action":"App\Http\Controllers\ConfirmarCompraController@success"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/compras\/validvoucher\/{purchase}","name":"marketplace.compras.validvoucher","action":"App\Http\Controllers\CompraController@validVoucher"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/compras","name":"marketplace.compras.index","action":"App\Http\Controllers\CompraController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/compras\/create","name":"marketplace.compras.create","action":"App\Http\Controllers\CompraController@create"},{"host":null,"methods":["POST"],"uri":"marketplace\/compras","name":"marketplace.compras.store","action":"App\Http\Controllers\CompraController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/compras\/{compras}","name":"marketplace.compras.show","action":"App\Http\Controllers\CompraController@show"},{"host":null,"methods":["PUT"],"uri":"marketplace\/compras\/{compras}","name":"marketplace.compras.update","action":"App\Http\Controllers\CompraController@update"},{"host":null,"methods":["PATCH"],"uri":"marketplace\/compras\/{compras}","name":null,"action":"App\Http\Controllers\CompraController@update"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/{tab}","name":"marketplace.tab","action":"App\Http\Controllers\ProductoController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace","name":"marketplace.index","action":"App\Http\Controllers\ProductoController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/create","name":"marketplace.create","action":"App\Http\Controllers\ProductoController@create"},{"host":null,"methods":["POST"],"uri":"marketplace","name":"marketplace.store","action":"App\Http\Controllers\ProductoController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/{marketplace}","name":"marketplace.show","action":"App\Http\Controllers\ProductoController@show"},{"host":null,"methods":["PUT"],"uri":"marketplace\/{marketplace}","name":"marketplace.update","action":"App\Http\Controllers\ProductoController@update"},{"host":null,"methods":["PATCH"],"uri":"marketplace\/{marketplace}","name":null,"action":"App\Http\Controllers\ProductoController@update"},{"host":null,"methods":["DELETE"],"uri":"marketplace\/{marketplace}","name":"marketplace.destroy","action":"App\Http\Controllers\ProductoController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"evaluacion","name":"evaluacion.index","action":"App\Http\Controllers\EvaluacionEmprendimientoController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"evaluacion\/{evaluacion}","name":"evaluacion.show","action":"App\Http\Controllers\EvaluacionEmprendimientoController@show"},{"host":null,"methods":["PUT"],"uri":"evaluacion\/{evaluacion}","name":"evaluacion.update","action":"App\Http\Controllers\EvaluacionEmprendimientoController@update"},{"host":null,"methods":["PATCH"],"uri":"evaluacion\/{evaluacion}","name":null,"action":"App\Http\Controllers\EvaluacionEmprendimientoController@update"},{"host":null,"methods":["DELETE"],"uri":"evaluacion\/{evaluacion}","name":"evaluacion.destroy","action":"App\Http\Controllers\EvaluacionEmprendimientoController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"adjunto\/producto","name":"adjunto.producto.index","action":"App\Http\Controllers\AdjuntoProductoController@index"},{"host":null,"methods":["PUT"],"uri":"adjunto\/producto\/{producto}","name":"adjunto.producto.update","action":"App\Http\Controllers\AdjuntoProductoController@update"},{"host":null,"methods":["PATCH"],"uri":"adjunto\/producto\/{producto}","name":null,"action":"App\Http\Controllers\AdjuntoProductoController@update"},{"host":null,"methods":["DELETE"],"uri":"adjunto\/producto\/{producto}","name":"adjunto.producto.destroy","action":"App\Http\Controllers\AdjuntoProductoController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"adjunto\/usuario","name":"adjunto.usuario.index","action":"App\Http\Controllers\AdjuntoUsuarioController@index"},{"host":null,"methods":["POST"],"uri":"adjunto\/usuario","name":"adjunto.usuario.store","action":"App\Http\Controllers\AdjuntoUsuarioController@store"},{"host":null,"methods":["PUT"],"uri":"adjunto\/usuario\/{usuario}","name":"adjunto.usuario.update","action":"App\Http\Controllers\AdjuntoUsuarioController@update"},{"host":null,"methods":["PATCH"],"uri":"adjunto\/usuario\/{usuario}","name":null,"action":"App\Http\Controllers\AdjuntoUsuarioController@update"},{"host":null,"methods":["DELETE"],"uri":"adjunto\/usuario\/{usuario}","name":"adjunto.usuario.destroy","action":"App\Http\Controllers\AdjuntoUsuarioController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"adjunto\/asesoria","name":"adjunto.asesoria.index","action":"App\Http\Controllers\AdjuntoAsesoriaController@index"},{"host":null,"methods":["POST"],"uri":"adjunto\/asesoria","name":"adjunto.asesoria.store","action":"App\Http\Controllers\AdjuntoAsesoriaController@store"},{"host":null,"methods":["DELETE"],"uri":"adjunto\/asesoria\/{asesoria}","name":"adjunto.asesoria.destroy","action":"App\Http\Controllers\AdjuntoAsesoriaController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"adjunto\/encuesta","name":"adjunto.encuesta.index","action":"App\Http\Controllers\AdjuntoEncuestaController@index"},{"host":null,"methods":["POST"],"uri":"adjunto\/encuesta","name":"adjunto.encuesta.store","action":"App\Http\Controllers\AdjuntoEncuestaController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"adjunto\/entregable","name":"adjunto.entregable.index","action":"App\Http\Controllers\AdjuntoEntregableAcuerdoController@index"},{"host":null,"methods":["POST"],"uri":"adjunto\/entregable","name":"adjunto.entregable.store","action":"App\Http\Controllers\AdjuntoEntregableAcuerdoController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"adjunto","name":"adjunto.index","action":"App\Http\Controllers\AdjuntoController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"faq\/faqconvocatoria","name":"faq.faqconvocatoria.index","action":"App\Http\Controllers\FaqConvocatoriaController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"faq","name":"faq.index","action":"App\Http\Controllers\PreguntaFrecuenteController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"encuesta\/register","name":"encuesta.register","action":"App\Http\Controllers\EncuestaController@register"},{"host":null,"methods":["GET","HEAD"],"uri":"encuesta\/revision\/{encuesta}\/{usuario}","name":"encuesta.revision","action":"App\Http\Controllers\EncuestaController@revision"},{"host":null,"methods":["GET","HEAD"],"uri":"encuesta\/cancelar\/{encuesta}","name":"encuesta.cancelar","action":"App\Http\Controllers\EncuestaController@cancelar"},{"host":null,"methods":["GET","HEAD"],"uri":"encuesta\/informe","name":"encuesta.informe","action":"App\Http\Controllers\EncuestaController@informe"},{"host":null,"methods":["GET","HEAD"],"uri":"encuesta","name":"encuesta.index","action":"App\Http\Controllers\EncuestaController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"encuesta\/{encuesta}","name":"encuesta.show","action":"App\Http\Controllers\EncuestaController@show"},{"host":null,"methods":["PUT"],"uri":"encuesta\/{encuesta}","name":"encuesta.update","action":"App\Http\Controllers\EncuestaController@update"},{"host":null,"methods":["PATCH"],"uri":"encuesta\/{encuesta}","name":null,"action":"App\Http\Controllers\EncuestaController@update"},{"host":null,"methods":["GET","HEAD"],"uri":"voto\/confirmar\/{srcparams}\/{user}","name":"voto.confirmar","action":"App\Http\Controllers\VotoController@confirmVote"},{"host":null,"methods":["POST"],"uri":"voto\/voto","name":"voto.voto.store","action":"App\Http\Controllers\VotoController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"recomendacion","name":"recomendacion.index","action":"App\Http\Controllers\RecomendacionController@index"},{"host":null,"methods":["POST"],"uri":"recomendacion","name":"recomendacion.store","action":"App\Http\Controllers\RecomendacionController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"search","name":"search.index","action":"App\Http\Controllers\SearchController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"live","name":"live.index","action":"App\Http\Controllers\LiveController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"enlaconversa","name":"enlaconversa.index","action":"App\Http\Controllers\EnLaConversaController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"laconversa","name":"laconversa","action":"App\Http\Controllers\EnLaConversaController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"notificaciones","name":"notificaciones.index","action":"App\Http\Controllers\NotificacionesController@index"},{"host":null,"methods":["PUT"],"uri":"notificaciones\/{notificaciones}","name":"notificaciones.update","action":"App\Http\Controllers\NotificacionesController@update"},{"host":null,"methods":["PATCH"],"uri":"notificaciones\/{notificaciones}","name":null,"action":"App\Http\Controllers\NotificacionesController@update"},{"host":null,"methods":["DELETE"],"uri":"notificaciones\/{notificaciones}","name":"notificaciones.destroy","action":"App\Http\Controllers\NotificacionesController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"breadcrumb","name":"breadcrumb","action":"App\Http\Controllers\HomeController@breadcrumb"},{"host":null,"methods":["GET","HEAD"],"uri":"terminos","name":"terminos","action":"App\Http\Controllers\HomeController@terminos"},{"host":null,"methods":["GET","HEAD"],"uri":"privacidad","name":"privacidad","action":"App\Http\Controllers\HomeController@privacidad"},{"host":null,"methods":["GET","HEAD"],"uri":"politica-ventas","name":"politica-ventas","action":"App\Http\Controllers\HomeController@politicaventas"},{"host":null,"methods":["GET","HEAD"],"uri":"terminos-mentoria","name":"terminos-mentoria","action":"App\Http\Controllers\HomeController@terminosmentoria"},{"host":null,"methods":["GET","HEAD"],"uri":"step\/terminos","name":"step.terminos.index","action":"App\Http\Controllers\TerminosController@index"},{"host":null,"methods":["POST"],"uri":"step\/terminos","name":"step.terminos.store","action":"App\Http\Controllers\TerminosController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"step\/confirmar","name":"step.confirmar","action":"App\Http\Controllers\UsuarioController@confirm"},{"host":null,"methods":["GET","HEAD"],"uri":"step\/compromiso","name":"step.compromiso.index","action":"App\Http\Controllers\CartaCompromisoController@index"},{"host":null,"methods":["POST"],"uri":"step\/compromiso","name":"step.compromiso.store","action":"App\Http\Controllers\CartaCompromisoController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"step\/compromiso\/{compromiso}","name":"step.compromiso.show","action":"App\Http\Controllers\CartaCompromisoController@show"},{"host":null,"methods":["GET","HEAD"],"uri":"step\/compromiso\/{compromiso}\/edit","name":"step.compromiso.edit","action":"App\Http\Controllers\CartaCompromisoController@edit"},{"host":null,"methods":["GET","HEAD"],"uri":"confirmar\/persona\/{user}","name":"confirmar.persona","action":"App\Http\Controllers\AuthController@profilePerson"},{"host":null,"methods":["GET","HEAD"],"uri":"confirmar\/entidad\/{user}","name":"confirmar.entidad","action":"App\Http\Controllers\AuthController@profileEntity"},{"host":null,"methods":["GET","HEAD"],"uri":"{slug}","name":"landing","action":"App\Http\Controllers\AuthController@show"}],
+            routes : [{"host":null,"methods":["GET","HEAD"],"uri":"language\/{lang}","name":"language","action":"App\Http\Controllers\AuthController@language"},{"host":null,"methods":["GET","HEAD"],"uri":"password\/email","name":null,"action":"App\Http\Controllers\Auth\PasswordController@getEmail"},{"host":null,"methods":["POST"],"uri":"password\/email","name":null,"action":"App\Http\Controllers\Auth\PasswordController@postEmail"},{"host":null,"methods":["GET","HEAD"],"uri":"password\/reset\/{token}","name":null,"action":"App\Http\Controllers\Auth\PasswordController@getReset"},{"host":null,"methods":["POST"],"uri":"password\/reset","name":null,"action":"App\Http\Controllers\Auth\PasswordController@postReset"},{"host":null,"methods":["GET","HEAD"],"uri":"auth\/exist","name":"auth.valid.exist","action":"App\Http\Controllers\AuthController@validateEmail"},{"host":null,"methods":["POST"],"uri":"auth\/login","name":"auth.login","action":"App\Http\Controllers\AuthController@login"},{"host":null,"methods":["GET","HEAD"],"uri":"auth\/twitter","name":"auth.twitter","action":"App\Http\Controllers\AuthController@loginTwitter"},{"host":null,"methods":["POST"],"uri":"auth\/social","name":"auth.social","action":"App\Http\Controllers\AuthController@LoginSocial"},{"host":null,"methods":["GET","HEAD"],"uri":"auth\/identityswitch","name":"auth.identityswitch","action":"App\Http\Controllers\AuthController@identitySwitch"},{"host":null,"methods":["GET","HEAD"],"uri":"login","name":"login","action":"App\Http\Controllers\AuthController@login"},{"host":null,"methods":["GET","HEAD"],"uri":"register","name":"register","action":"App\Http\Controllers\AuthController@register"},{"host":null,"methods":["GET","HEAD"],"uri":"\/","name":"home","action":"App\Http\Controllers\HomeController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"logout","name":"logout","action":"App\Http\Controllers\AuthController@logOut"},{"host":null,"methods":["GET","HEAD"],"uri":"muro\/metadata","name":"muro.metadata","action":"App\Http\Controllers\MuroController@metadata"},{"host":null,"methods":["GET","HEAD"],"uri":"muro\/comentario","name":"muro.comentario.index","action":"App\Http\Controllers\ComentarioMuroController@index"},{"host":null,"methods":["POST"],"uri":"muro\/comentario","name":"muro.comentario.store","action":"App\Http\Controllers\ComentarioMuroController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"muro","name":"muro.index","action":"App\Http\Controllers\MuroController@index"},{"host":null,"methods":["POST"],"uri":"muro","name":"muro.store","action":"App\Http\Controllers\MuroController@store"},{"host":null,"methods":["DELETE"],"uri":"muro\/{muro}","name":"muro.destroy","action":"App\Http\Controllers\MuroController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"mentoria\/preguntas\/discusion","name":"mentoria.preguntas.discusion.index","action":"App\Http\Controllers\DiscusionAsesoriaController@index"},{"host":null,"methods":["POST"],"uri":"mentoria\/preguntas\/discusion","name":"mentoria.preguntas.discusion.store","action":"App\Http\Controllers\DiscusionAsesoriaController@store"},{"host":null,"methods":["DELETE"],"uri":"mentoria\/preguntas\/discusion\/{discusion}","name":"mentoria.preguntas.discusion.destroy","action":"App\Http\Controllers\DiscusionAsesoriaController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"mentoria\/preguntas\/evaluacion\/mentor","name":"mentoria.preguntas.evaluacion.mentor.index","action":"App\Http\Controllers\EvaluacionAsesoriaController@index"},{"host":null,"methods":["POST"],"uri":"mentoria\/preguntas\/evaluacion\/mentor","name":"mentoria.preguntas.evaluacion.mentor.store","action":"App\Http\Controllers\EvaluacionAsesoriaController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"mentoria\/preguntas\/evaluacion\/mentor\/create\/{user}","name":"mentoria.preguntas.evaluacion.mentor.create","action":"App\Http\Controllers\EvaluacionAsesoriaController@create"},{"host":null,"methods":["GET","HEAD"],"uri":"mentoria\/preguntas","name":"mentoria.preguntas.index","action":"App\Http\Controllers\AsesoriaController@index"},{"host":null,"methods":["POST"],"uri":"mentoria\/preguntas","name":"mentoria.preguntas.store","action":"App\Http\Controllers\AsesoriaController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"mentoria\/preguntas\/{preguntas}","name":"mentoria.preguntas.show","action":"App\Http\Controllers\AsesoriaController@show"},{"host":null,"methods":["GET","HEAD"],"uri":"mentoria\/mentores","name":"mentoria.mentores.index","action":"App\Http\Controllers\MentorController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"mentoria\/mentores\/create","name":"mentoria.mentores.create","action":"App\Http\Controllers\MentorController@create"},{"host":null,"methods":["POST"],"uri":"mentoria\/mentores","name":"mentoria.mentores.store","action":"App\Http\Controllers\MentorController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"mentoria\/mentores\/{mentores}","name":"mentoria.mentores.show","action":"App\Http\Controllers\MentorController@show"},{"host":null,"methods":["PUT"],"uri":"mentoria\/mentores\/{mentores}","name":"mentoria.mentores.update","action":"App\Http\Controllers\MentorController@update"},{"host":null,"methods":["PATCH"],"uri":"mentoria\/mentores\/{mentores}","name":null,"action":"App\Http\Controllers\MentorController@update"},{"host":null,"methods":["GET","HEAD"],"uri":"mentoria","name":"mentoria.index","action":"App\Http\Controllers\MentoriaController@index"},{"host":null,"methods":["POST"],"uri":"file\/temp","name":"file.temp","action":"App\Http\Controllers\FileController@temp"},{"host":null,"methods":["POST"],"uri":"file\/crop","name":"file.crop","action":"App\Http\Controllers\FileController@crop"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario\/economicos","name":"usuario.economicos.index","action":"App\Http\Controllers\SectorEconomicoPersonaController@index"},{"host":null,"methods":["PUT"],"uri":"usuario\/economicos\/{economicos}","name":"usuario.economicos.update","action":"App\Http\Controllers\SectorEconomicoPersonaController@update"},{"host":null,"methods":["PATCH"],"uri":"usuario\/economicos\/{economicos}","name":null,"action":"App\Http\Controllers\SectorEconomicoPersonaController@update"},{"host":null,"methods":["DELETE"],"uri":"usuario\/economicos\/{economicos}","name":"usuario.economicos.destroy","action":"App\Http\Controllers\SectorEconomicoPersonaController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario\/razones","name":"usuario.razones.index","action":"App\Http\Controllers\RazonRegistroUsuarioController@index"},{"host":null,"methods":["PUT"],"uri":"usuario\/razones\/{razones}","name":"usuario.razones.update","action":"App\Http\Controllers\RazonRegistroUsuarioController@update"},{"host":null,"methods":["PATCH"],"uri":"usuario\/razones\/{razones}","name":null,"action":"App\Http\Controllers\RazonRegistroUsuarioController@update"},{"host":null,"methods":["DELETE"],"uri":"usuario\/razones\/{razones}","name":"usuario.razones.destroy","action":"App\Http\Controllers\RazonRegistroUsuarioController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario\/especialidades","name":"usuario.especialidades.index","action":"App\Http\Controllers\EspecialidadUsuarioController@index"},{"host":null,"methods":["PUT"],"uri":"usuario\/especialidades\/{especialidades}","name":"usuario.especialidades.update","action":"App\Http\Controllers\EspecialidadUsuarioController@update"},{"host":null,"methods":["PATCH"],"uri":"usuario\/especialidades\/{especialidades}","name":null,"action":"App\Http\Controllers\EspecialidadUsuarioController@update"},{"host":null,"methods":["DELETE"],"uri":"usuario\/especialidades\/{especialidades}","name":"usuario.especialidades.destroy","action":"App\Http\Controllers\EspecialidadUsuarioController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario\/intereses","name":"usuario.intereses.index","action":"App\Http\Controllers\SectorInteresUsuarioController@index"},{"host":null,"methods":["PUT"],"uri":"usuario\/intereses\/{intereses}","name":"usuario.intereses.update","action":"App\Http\Controllers\SectorInteresUsuarioController@update"},{"host":null,"methods":["PATCH"],"uri":"usuario\/intereses\/{intereses}","name":null,"action":"App\Http\Controllers\SectorInteresUsuarioController@update"},{"host":null,"methods":["DELETE"],"uri":"usuario\/intereses\/{intereses}","name":"usuario.intereses.destroy","action":"App\Http\Controllers\SectorInteresUsuarioController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario\/educaciones","name":"usuario.educaciones.index","action":"App\Http\Controllers\NivelEducacionUsuarioController@index"},{"host":null,"methods":["POST"],"uri":"usuario\/educaciones","name":"usuario.educaciones.store","action":"App\Http\Controllers\NivelEducacionUsuarioController@store"},{"host":null,"methods":["DELETE"],"uri":"usuario\/educaciones\/{educaciones}","name":"usuario.educaciones.destroy","action":"App\Http\Controllers\NivelEducacionUsuarioController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario\/redusuario","name":"usuario.redusuario.index","action":"App\Http\Controllers\RedUsuarioController@index"},{"host":null,"methods":["POST"],"uri":"usuario\/redusuario","name":"usuario.redusuario.store","action":"App\Http\Controllers\RedUsuarioController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario\/redusuario\/{redusuario}","name":"usuario.redusuario.show","action":"App\Http\Controllers\RedUsuarioController@show"},{"host":null,"methods":["PUT"],"uri":"usuario\/redusuario\/{redusuario}","name":"usuario.redusuario.update","action":"App\Http\Controllers\RedUsuarioController@update"},{"host":null,"methods":["PATCH"],"uri":"usuario\/redusuario\/{redusuario}","name":null,"action":"App\Http\Controllers\RedUsuarioController@update"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario\/conceptos","name":"usuario.conceptos.index","action":"App\Http\Controllers\ConceptoController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario\/discusion","name":"usuario.discusion.index","action":"App\Http\Controllers\DiscusionUsuarioController@index"},{"host":null,"methods":["POST"],"uri":"usuario\/discusion","name":"usuario.discusion.store","action":"App\Http\Controllers\DiscusionUsuarioController@store"},{"host":null,"methods":["DELETE"],"uri":"usuario\/discusion\/{discusion}","name":"usuario.discusion.destroy","action":"App\Http\Controllers\DiscusionUsuarioController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario\/convocatorias","name":"usuario.convocatorias.index","action":"App\Http\Controllers\RegistroFaseUsuarioController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario\/auth","name":"usuario.auth","action":"App\Http\Controllers\UsuarioController@auth"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario\/confirmdeactivation","name":"usuario.confirmdeactivation","action":"App\Http\Controllers\UsuarioController@confirmdeactivation"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario\/valid","name":"usuario.valid.email","action":"App\Http\Controllers\UsuarioController@verifyEmail"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario\/confirmacion\/correo","name":"usuario.confirmacion","action":"App\Http\Controllers\UsuarioController@confirmAccount"},{"host":null,"methods":["POST"],"uri":"usuario\/confirmacion\/correo","name":"usuario.confirmacion.email","action":"App\Http\Controllers\UsuarioController@sendMailConfirmation"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario\/confirmacion\/confirmar","name":"usuario.confirmacion.confirmar","action":"App\Http\Controllers\RedUsuarioController@confirm"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario\/equipo\/confirmar","name":"usuario.equipo.confirmar","action":"App\Http\Controllers\GrupoUsuarioController@confirmar"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario\/equipo","name":"usuario.equipo.index","action":"App\Http\Controllers\GrupoUsuarioController@index"},{"host":null,"methods":["POST"],"uri":"usuario\/equipo","name":"usuario.equipo.store","action":"App\Http\Controllers\GrupoUsuarioController@store"},{"host":null,"methods":["DELETE"],"uri":"usuario\/equipo\/{equipo}","name":"usuario.equipo.destroy","action":"App\Http\Controllers\GrupoUsuarioController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario\/{nickname}","name":"usuario.nickname","action":"App\Http\Controllers\UsuarioController@showUrl"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario\/{nickname}\/{tab?}","name":"usuario.nickname.tab","action":"App\Http\Controllers\UsuarioController@showUrl"},{"host":null,"methods":["GET","HEAD"],"uri":"usuario","name":"usuario.index","action":"App\Http\Controllers\UsuarioController@index"},{"host":null,"methods":["POST"],"uri":"usuario","name":"usuario.store","action":"App\Http\Controllers\UsuarioController@store"},{"host":null,"methods":["PUT"],"uri":"usuario\/{usuario}","name":"usuario.update","action":"App\Http\Controllers\UsuarioController@update"},{"host":null,"methods":["PATCH"],"uri":"usuario\/{usuario}","name":null,"action":"App\Http\Controllers\UsuarioController@update"},{"host":null,"methods":["DELETE"],"uri":"usuario\/{usuario}","name":"usuario.destroy","action":"App\Http\Controllers\UsuarioController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"deactivation","name":"usuario.deactivation","action":"App\Http\Controllers\UsuarioController@deactivation"},{"host":null,"methods":["GET","HEAD"],"uri":"like","name":"like.index","action":"App\Http\Controllers\LikeController@index"},{"host":null,"methods":["POST"],"uri":"like","name":"like.store","action":"App\Http\Controllers\LikeController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"like\/{like}","name":"like.show","action":"App\Http\Controllers\LikeController@show"},{"host":null,"methods":["DELETE"],"uri":"like\/{like}","name":"like.destroy","action":"App\Http\Controllers\LikeController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"fav","name":"fav.index","action":"App\Http\Controllers\FavController@index"},{"host":null,"methods":["POST"],"uri":"fav","name":"fav.store","action":"App\Http\Controllers\FavController@store"},{"host":null,"methods":["PUT"],"uri":"fav\/{fav}","name":"fav.update","action":"App\Http\Controllers\FavController@update"},{"host":null,"methods":["PATCH"],"uri":"fav\/{fav}","name":null,"action":"App\Http\Controllers\FavController@update"},{"host":null,"methods":["GET","HEAD"],"uri":"tag","name":"tag.index","action":"App\Http\Controllers\TagController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"foro\/respuesta","name":"foro.respuesta.index","action":"App\Http\Controllers\RespuestaForoController@index"},{"host":null,"methods":["POST"],"uri":"foro\/respuesta","name":"foro.respuesta.store","action":"App\Http\Controllers\RespuestaForoController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"foro\/respuesta\/{respuesta}","name":"foro.respuesta.show","action":"App\Http\Controllers\RespuestaForoController@show"},{"host":null,"methods":["GET","HEAD"],"uri":"foro\/categoria","name":"foro.categoria.index","action":"App\Http\Controllers\CategoriaForoController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"foro\/categoria\/{categoria}","name":"foro.categoria.show","action":"App\Http\Controllers\CategoriaForoController@show"},{"host":null,"methods":["GET","HEAD"],"uri":"foro\/tag","name":"foro.tag.index","action":"App\Http\Controllers\TagForoController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"foro\/{category}","name":"foro.categoria","action":"App\Http\Controllers\CategoriaForoController@showUrl"},{"host":null,"methods":["GET","HEAD"],"uri":"foro\/{category}\/{theme}","name":"foro.categoria.tema","action":"App\Http\Controllers\ForoController@showUrl"},{"host":null,"methods":["GET","HEAD"],"uri":"foro","name":"foro.index","action":"App\Http\Controllers\ForoController@index"},{"host":null,"methods":["POST"],"uri":"foro","name":"foro.store","action":"App\Http\Controllers\ForoController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"proyecto\/intereses","name":"proyecto.intereses.index","action":"App\Http\Controllers\SectorInteresProyectoController@index"},{"host":null,"methods":["PUT"],"uri":"proyecto\/intereses\/{intereses}","name":"proyecto.intereses.update","action":"App\Http\Controllers\SectorInteresProyectoController@update"},{"host":null,"methods":["PATCH"],"uri":"proyecto\/intereses\/{intereses}","name":null,"action":"App\Http\Controllers\SectorInteresProyectoController@update"},{"host":null,"methods":["DELETE"],"uri":"proyecto\/intereses\/{intereses}","name":"proyecto.intereses.destroy","action":"App\Http\Controllers\SectorInteresProyectoController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"proyecto\/patrocinador","name":"proyecto.patrocinador.index","action":"App\Http\Controllers\PatrocinadorEntidadController@index"},{"host":null,"methods":["PUT"],"uri":"proyecto\/patrocinador\/{patrocinador}","name":"proyecto.patrocinador.update","action":"App\Http\Controllers\PatrocinadorEntidadController@update"},{"host":null,"methods":["PATCH"],"uri":"proyecto\/patrocinador\/{patrocinador}","name":null,"action":"App\Http\Controllers\PatrocinadorEntidadController@update"},{"host":null,"methods":["DELETE"],"uri":"proyecto\/patrocinador\/{patrocinador}","name":"proyecto.patrocinador.destroy","action":"App\Http\Controllers\PatrocinadorEntidadController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"proyecto\/categoriaclase\/{categoriaclase}","name":"proyecto.categoriaclase.show","action":"App\Http\Controllers\CategoriaClaseEspacioController@show"},{"host":null,"methods":["GET","HEAD"],"uri":"proyecto\/mentoremprendimiento\/confirmar","name":"proyecto.mentoremprendimiento.confirmar","action":"App\Http\Controllers\MentorEmprendimientoController@confirm"},{"host":null,"methods":["GET","HEAD"],"uri":"proyecto\/mentoremprendimiento","name":"proyecto.mentoremprendimiento.index","action":"App\Http\Controllers\MentorEmprendimientoController@index"},{"host":null,"methods":["POST"],"uri":"proyecto\/mentoremprendimiento","name":"proyecto.mentoremprendimiento.store","action":"App\Http\Controllers\MentorEmprendimientoController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"proyecto\/{type}","name":"proyecto.tipo","action":"App\Http\Controllers\ProyectoController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"proyecto\/{proyecto}","name":"proyecto.proyecto","action":"App\Http\Controllers\ProyectoController@showUrl"},{"host":null,"methods":["GET","HEAD"],"uri":"proyecto\/{proyecto}\/convocatorias","name":"proyecto.proyecto.tab.convocatorias","action":"App\Http\Controllers\ProyectoController@showPrograms"},{"host":null,"methods":["GET","HEAD"],"uri":"proyecto\/{proyecto}\/{tab?}","name":"proyecto.proyecto.tab","action":"App\Http\Controllers\ProyectoController@showUrl"},{"host":null,"methods":["GET","HEAD"],"uri":"proyecto","name":"proyecto.index","action":"App\Http\Controllers\ProyectoController@index"},{"host":null,"methods":["POST"],"uri":"proyecto","name":"proyecto.store","action":"App\Http\Controllers\ProyectoController@store"},{"host":null,"methods":["PUT"],"uri":"proyecto\/{proyecto}","name":"proyecto.update","action":"App\Http\Controllers\ProyectoController@update"},{"host":null,"methods":["PATCH"],"uri":"proyecto\/{proyecto}","name":null,"action":"App\Http\Controllers\ProyectoController@update"},{"host":null,"methods":["DELETE"],"uri":"proyecto\/{proyecto}","name":"proyecto.destroy","action":"App\Http\Controllers\ProyectoController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"grupo\/equipo","name":"grupo.equipo.index","action":"App\Http\Controllers\GrupoEquipoController@index"},{"host":null,"methods":["POST"],"uri":"grupo\/equipo","name":"grupo.equipo.store","action":"App\Http\Controllers\GrupoEquipoController@store"},{"host":null,"methods":["PUT"],"uri":"grupo\/equipo\/{equipo}","name":"grupo.equipo.update","action":"App\Http\Controllers\GrupoEquipoController@update"},{"host":null,"methods":["PATCH"],"uri":"grupo\/equipo\/{equipo}","name":null,"action":"App\Http\Controllers\GrupoEquipoController@update"},{"host":null,"methods":["GET","HEAD"],"uri":"grupo\/cluster","name":"grupo.cluster.index","action":"App\Http\Controllers\AgrupacionProyectoController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"grupo\/{grupo}","name":"grupo.grupo","action":"App\Http\Controllers\GrupoController@showUrl"},{"host":null,"methods":["GET","HEAD"],"uri":"grupo\/{grupo}\/{tab?}","name":"grupo.grupo.tab","action":"App\Http\Controllers\GrupoController@showUrl"},{"host":null,"methods":["GET","HEAD"],"uri":"grupo","name":"grupo.index","action":"App\Http\Controllers\GrupoController@index"},{"host":null,"methods":["PUT"],"uri":"grupo\/{grupo}","name":"grupo.update","action":"App\Http\Controllers\GrupoController@update"},{"host":null,"methods":["PATCH"],"uri":"grupo\/{grupo}","name":null,"action":"App\Http\Controllers\GrupoController@update"},{"host":null,"methods":["GET","HEAD"],"uri":"convocatoria\/discusion","name":"convocatoria.discusion.index","action":"App\Http\Controllers\DiscusionConvocatoriaController@index"},{"host":null,"methods":["POST"],"uri":"convocatoria\/discusion","name":"convocatoria.discusion.store","action":"App\Http\Controllers\DiscusionConvocatoriaController@store"},{"host":null,"methods":["DELETE"],"uri":"convocatoria\/discusion\/{discusion}","name":"convocatoria.discusion.destroy","action":"App\Http\Controllers\DiscusionConvocatoriaController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"convocatoria\/aplicar\/validacion","name":"convocatoria.aplicar.validacion","action":"App\Http\Controllers\ConvocatoriaController@validApply"},{"host":null,"methods":["GET","HEAD"],"uri":"convocatoria\/{convocatoria}\/aplicar\/{step}","name":"convocatoria.aplicar","action":"App\Http\Controllers\ConvocatoriaController@apply"},{"host":null,"methods":["GET","HEAD"],"uri":"convocatoria\/usuario","name":"convocatoria.usuario.index","action":"App\Http\Controllers\FaseUsuarioController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"convocatoria\/{convocatoria}","name":"convocatoria.convocatoria","action":"App\Http\Controllers\ConvocatoriaController@showUrl"},{"host":null,"methods":["GET","HEAD"],"uri":"convocatoria","name":"convocatoria.index","action":"App\Http\Controllers\ConvocatoriaController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"aprende\/{type}\/{category}\/{course}\/contenido\/{theme}\/{class}","name":"aprende.curso.tema.clase","action":"App\Http\Controllers\AprendeController@showCourseThemeClass"},{"host":null,"methods":["GET","HEAD"],"uri":"aprende\/{type}\/{category}\/{course}\/contenido","name":"aprende.contenido","action":"App\Http\Controllers\AprendeController@showContentCourse"},{"host":null,"methods":["GET","HEAD"],"uri":"aprende\/{type}\/{category}\/{course}","name":"aprende.categoria.curso","action":"App\Http\Controllers\AprendeController@showCategoryCourse"},{"host":null,"methods":["GET","HEAD"],"uri":"aprende\/{type}\/{category}","name":"aprende.categoria","action":"App\Http\Controllers\AprendeController@filterCategory"},{"host":null,"methods":["GET","HEAD"],"uri":"aprende\/{type}","name":"aprende.tipo","action":"App\Http\Controllers\CursoController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"aprende\/curso\/inscripcioncurso","name":"aprende.curso.inscripcioncurso.index","action":"App\Http\Controllers\InscripcionCursoController@index"},{"host":null,"methods":["POST"],"uri":"aprende\/curso\/inscripcioncurso","name":"aprende.curso.inscripcioncurso.store","action":"App\Http\Controllers\InscripcionCursoController@store"},{"host":null,"methods":["PUT"],"uri":"aprende\/curso\/inscripcioncurso\/{inscripcioncurso}","name":"aprende.curso.inscripcioncurso.update","action":"App\Http\Controllers\InscripcionCursoController@update"},{"host":null,"methods":["PATCH"],"uri":"aprende\/curso\/inscripcioncurso\/{inscripcioncurso}","name":null,"action":"App\Http\Controllers\InscripcionCursoController@update"},{"host":null,"methods":["DELETE"],"uri":"aprende\/curso\/inscripcioncurso\/{inscripcioncurso}","name":"aprende.curso.inscripcioncurso.destroy","action":"App\Http\Controllers\InscripcionCursoController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"aprende\/curso\/adjunto","name":"aprende.curso.adjunto.index","action":"App\Http\Controllers\AdjuntoCursoController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"aprende\/curso\/notausuario","name":"aprende.curso.notausuario.index","action":"App\Http\Controllers\NotaUsuarioController@index"},{"host":null,"methods":["POST"],"uri":"aprende\/curso\/notausuario","name":"aprende.curso.notausuario.store","action":"App\Http\Controllers\NotaUsuarioController@store"},{"host":null,"methods":["DELETE"],"uri":"aprende\/curso\/notausuario\/{notausuario}","name":"aprende.curso.notausuario.destroy","action":"App\Http\Controllers\NotaUsuarioController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"aprende\/curso\/discusion","name":"aprende.curso.discusion.index","action":"App\Http\Controllers\DiscusionCursoController@index"},{"host":null,"methods":["POST"],"uri":"aprende\/curso\/discusion","name":"aprende.curso.discusion.store","action":"App\Http\Controllers\DiscusionCursoController@store"},{"host":null,"methods":["DELETE"],"uri":"aprende\/curso\/discusion\/{discusion}","name":"aprende.curso.discusion.destroy","action":"App\Http\Controllers\DiscusionCursoController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"aprende\/curso\/tema\/adjunto","name":"aprende.curso.tema.adjunto.index","action":"App\Http\Controllers\AdjuntoTemaController@index"},{"host":null,"methods":["PUT"],"uri":"aprende\/curso\/tema\/adjunto\/{adjunto}","name":"aprende.curso.tema.adjunto.update","action":"App\Http\Controllers\AdjuntoTemaController@update"},{"host":null,"methods":["PATCH"],"uri":"aprende\/curso\/tema\/adjunto\/{adjunto}","name":null,"action":"App\Http\Controllers\AdjuntoTemaController@update"},{"host":null,"methods":["GET","HEAD"],"uri":"aprende\/curso\/tema","name":"aprende.curso.tema.index","action":"App\Http\Controllers\TemaCursoController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"aprende\/curso\/{curso}","name":"aprende.curso.curso","action":"App\Http\Controllers\CursoController@showUrl"},{"host":null,"methods":["GET","HEAD"],"uri":"aprende\/curso","name":"aprende.curso.index","action":"App\Http\Controllers\CursoController@index"},{"host":null,"methods":["PUT"],"uri":"aprende\/curso\/{curso}","name":"aprende.curso.update","action":"App\Http\Controllers\CursoController@update"},{"host":null,"methods":["PATCH"],"uri":"aprende\/curso\/{curso}","name":null,"action":"App\Http\Controllers\CursoController@update"},{"host":null,"methods":["GET","HEAD"],"uri":"aprende","name":"aprende.index","action":"App\Http\Controllers\AprendeController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"discusion\/participantes","name":"discusion.participantes.index","action":"App\Http\Controllers\ParticipanteDiscusionController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"discusion\/comentario","name":"discusion.comentario.index","action":"App\Http\Controllers\ComentarioDiscusionController@index"},{"host":null,"methods":["POST"],"uri":"discusion\/comentario","name":"discusion.comentario.store","action":"App\Http\Controllers\ComentarioDiscusionController@store"},{"host":null,"methods":["DELETE"],"uri":"discusion\/comentario\/{comentario}","name":"discusion.comentario.destroy","action":"App\Http\Controllers\ComentarioDiscusionController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"discusion","name":"discusion.index","action":"App\Http\Controllers\DiscusionController@index"},{"host":null,"methods":["POST"],"uri":"discusion","name":"discusion.store","action":"App\Http\Controllers\DiscusionController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"discusion\/{discusion}","name":"discusion.show","action":"App\Http\Controllers\DiscusionController@show"},{"host":null,"methods":["DELETE"],"uri":"discusion\/{discusion}","name":"discusion.destroy","action":"App\Http\Controllers\DiscusionController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"blog\/discusion","name":"blog.discusion.index","action":"App\Http\Controllers\DiscusionContenidoController@index"},{"host":null,"methods":["POST"],"uri":"blog\/discusion","name":"blog.discusion.store","action":"App\Http\Controllers\DiscusionContenidoController@store"},{"host":null,"methods":["DELETE"],"uri":"blog\/discusion\/{discusion}","name":"blog.discusion.destroy","action":"App\Http\Controllers\DiscusionContenidoController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"blog\/{category}","name":"blog.categoria","action":"App\Http\Controllers\BlogController@filterCategory"},{"host":null,"methods":["GET","HEAD"],"uri":"blog\/{category}\/{article}","name":"blog.categoria.articulo","action":"App\Http\Controllers\BlogController@showUrl"},{"host":null,"methods":["GET","HEAD"],"uri":"blog","name":"blog.index","action":"App\Http\Controllers\BlogController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"calendario\/evento","name":"calendario.evento.index","action":"App\Http\Controllers\EventoController@index"},{"host":null,"methods":["POST"],"uri":"calendario\/evento","name":"calendario.evento.store","action":"App\Http\Controllers\EventoController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"calendario\/evento\/{evento}","name":"calendario.evento.show","action":"App\Http\Controllers\EventoController@show"},{"host":null,"methods":["PUT"],"uri":"calendario\/evento\/{evento}","name":"calendario.evento.update","action":"App\Http\Controllers\EventoController@update"},{"host":null,"methods":["PATCH"],"uri":"calendario\/evento\/{evento}","name":null,"action":"App\Http\Controllers\EventoController@update"},{"host":null,"methods":["DELETE"],"uri":"calendario\/evento\/{evento}","name":"calendario.evento.destroy","action":"App\Http\Controllers\EventoController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"calendario","name":"calendario.index","action":"App\Http\Controllers\CalendarioController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/discusion","name":"marketplace.discusion.index","action":"App\Http\Controllers\DiscusionProductoController@index"},{"host":null,"methods":["POST"],"uri":"marketplace\/discusion","name":"marketplace.discusion.store","action":"App\Http\Controllers\DiscusionProductoController@store"},{"host":null,"methods":["DELETE"],"uri":"marketplace\/discusion\/{discusion}","name":"marketplace.discusion.destroy","action":"App\Http\Controllers\DiscusionProductoController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/evaluacion","name":"marketplace.evaluacion.index","action":"App\Http\Controllers\EvaluacionCompraController@index"},{"host":null,"methods":["POST"],"uri":"marketplace\/evaluacion","name":"marketplace.evaluacion.store","action":"App\Http\Controllers\EvaluacionCompraController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/{tab}\/evaluacion\/{purchase}","name":"marketplace.evaluacion.purchase","action":"App\Http\Controllers\EvaluacionCompraController@evaluate"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/ventas\/acuerdo\/discusion","name":"marketplace.ventas.acuerdo.discusion.index","action":"App\Http\Controllers\DiscusionAcuerdoController@index"},{"host":null,"methods":["POST"],"uri":"marketplace\/ventas\/acuerdo\/discusion","name":"marketplace.ventas.acuerdo.discusion.store","action":"App\Http\Controllers\DiscusionAcuerdoController@store"},{"host":null,"methods":["DELETE"],"uri":"marketplace\/ventas\/acuerdo\/discusion\/{discusion}","name":"marketplace.ventas.acuerdo.discusion.destroy","action":"App\Http\Controllers\DiscusionAcuerdoController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/ventas\/acuerdo\/create\/{venta}","name":"marketplace.ventas.acuerdo.create","action":"App\Http\Controllers\AcuerdoController@create"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/ventas\/acuerdo","name":"marketplace.ventas.acuerdo.index","action":"App\Http\Controllers\AcuerdoController@index"},{"host":null,"methods":["POST"],"uri":"marketplace\/ventas\/acuerdo","name":"marketplace.ventas.acuerdo.store","action":"App\Http\Controllers\AcuerdoController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/ventas\/acuerdo\/{acuerdo}","name":"marketplace.ventas.acuerdo.show","action":"App\Http\Controllers\AcuerdoController@show"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/ventas\/acuerdo\/{acuerdo}\/edit","name":"marketplace.ventas.acuerdo.edit","action":"App\Http\Controllers\AcuerdoController@edit"},{"host":null,"methods":["PUT"],"uri":"marketplace\/ventas\/acuerdo\/{acuerdo}","name":"marketplace.ventas.acuerdo.update","action":"App\Http\Controllers\AcuerdoController@update"},{"host":null,"methods":["PATCH"],"uri":"marketplace\/ventas\/acuerdo\/{acuerdo}","name":null,"action":"App\Http\Controllers\AcuerdoController@update"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/ventas","name":"marketplace.ventas.index","action":"App\Http\Controllers\VendedorController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/ventas\/create","name":"marketplace.ventas.create","action":"App\Http\Controllers\VendedorController@create"},{"host":null,"methods":["POST"],"uri":"marketplace\/ventas","name":"marketplace.ventas.store","action":"App\Http\Controllers\VendedorController@store"},{"host":null,"methods":["POST"],"uri":"marketplace\/compras\/acuerdo\/confirmar","name":"marketplace.compras.acuerdo.confirmar","action":"App\Http\Controllers\AcuerdoController@confirmar"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/compras\/acuerdo\/{acuerdo}","name":"marketplace.compras.acuerdo.show","action":"App\Http\Controllers\AcuerdoController@show"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/compras\/offer","name":"marketplace.compras.offer.index","action":"App\Http\Controllers\OfertaController@index"},{"host":null,"methods":["POST"],"uri":"marketplace\/compras\/offer","name":"marketplace.compras.offer.store","action":"App\Http\Controllers\OfertaController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/compras\/shipping\/{shipping}\/edit","name":"marketplace.compras.shipping.edit","action":"App\Http\Controllers\EnvioCompraController@edit"},{"host":null,"methods":["PUT"],"uri":"marketplace\/compras\/shipping\/{shipping}","name":"marketplace.compras.shipping.update","action":"App\Http\Controllers\EnvioCompraController@update"},{"host":null,"methods":["PATCH"],"uri":"marketplace\/compras\/shipping\/{shipping}","name":null,"action":"App\Http\Controllers\EnvioCompraController@update"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/compras\/payment\/{payment}\/edit","name":"marketplace.compras.payment.edit","action":"App\Http\Controllers\PagoCompraController@edit"},{"host":null,"methods":["PUT"],"uri":"marketplace\/compras\/payment\/{payment}","name":"marketplace.compras.payment.update","action":"App\Http\Controllers\PagoCompraController@update"},{"host":null,"methods":["PATCH"],"uri":"marketplace\/compras\/payment\/{payment}","name":null,"action":"App\Http\Controllers\PagoCompraController@update"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/compras\/confirm\/{confirm}\/edit","name":"marketplace.compras.confirm.edit","action":"App\Http\Controllers\ConfirmarCompraController@edit"},{"host":null,"methods":["PUT"],"uri":"marketplace\/compras\/confirm\/{confirm}","name":"marketplace.compras.confirm.update","action":"App\Http\Controllers\ConfirmarCompraController@update"},{"host":null,"methods":["PATCH"],"uri":"marketplace\/compras\/confirm\/{confirm}","name":null,"action":"App\Http\Controllers\ConfirmarCompraController@update"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/compras\/success\/{purchase}","name":"marketplace.compras.success","action":"App\Http\Controllers\ConfirmarCompraController@success"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/compras\/validvoucher\/{purchase}","name":"marketplace.compras.validvoucher","action":"App\Http\Controllers\CompraController@validVoucher"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/compras","name":"marketplace.compras.index","action":"App\Http\Controllers\CompraController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/compras\/create","name":"marketplace.compras.create","action":"App\Http\Controllers\CompraController@create"},{"host":null,"methods":["POST"],"uri":"marketplace\/compras","name":"marketplace.compras.store","action":"App\Http\Controllers\CompraController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/compras\/{compras}","name":"marketplace.compras.show","action":"App\Http\Controllers\CompraController@show"},{"host":null,"methods":["PUT"],"uri":"marketplace\/compras\/{compras}","name":"marketplace.compras.update","action":"App\Http\Controllers\CompraController@update"},{"host":null,"methods":["PATCH"],"uri":"marketplace\/compras\/{compras}","name":null,"action":"App\Http\Controllers\CompraController@update"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/{tab}","name":"marketplace.tab","action":"App\Http\Controllers\ProductoController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace","name":"marketplace.index","action":"App\Http\Controllers\ProductoController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/create","name":"marketplace.create","action":"App\Http\Controllers\ProductoController@create"},{"host":null,"methods":["POST"],"uri":"marketplace","name":"marketplace.store","action":"App\Http\Controllers\ProductoController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"marketplace\/{marketplace}","name":"marketplace.show","action":"App\Http\Controllers\ProductoController@show"},{"host":null,"methods":["PUT"],"uri":"marketplace\/{marketplace}","name":"marketplace.update","action":"App\Http\Controllers\ProductoController@update"},{"host":null,"methods":["PATCH"],"uri":"marketplace\/{marketplace}","name":null,"action":"App\Http\Controllers\ProductoController@update"},{"host":null,"methods":["DELETE"],"uri":"marketplace\/{marketplace}","name":"marketplace.destroy","action":"App\Http\Controllers\ProductoController@destroy"},{"host":null,"methods":["POST"],"uri":"evaluacion\/categoria\/{entity}","name":"evaluacion.categoria","action":"App\Http\Controllers\EvaluacionEmprendimientoController@entity"},{"host":null,"methods":["GET","HEAD"],"uri":"evaluacion","name":"evaluacion.index","action":"App\Http\Controllers\EvaluacionEmprendimientoController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"evaluacion\/{evaluacion}","name":"evaluacion.show","action":"App\Http\Controllers\EvaluacionEmprendimientoController@show"},{"host":null,"methods":["PUT"],"uri":"evaluacion\/{evaluacion}","name":"evaluacion.update","action":"App\Http\Controllers\EvaluacionEmprendimientoController@update"},{"host":null,"methods":["PATCH"],"uri":"evaluacion\/{evaluacion}","name":null,"action":"App\Http\Controllers\EvaluacionEmprendimientoController@update"},{"host":null,"methods":["DELETE"],"uri":"evaluacion\/{evaluacion}","name":"evaluacion.destroy","action":"App\Http\Controllers\EvaluacionEmprendimientoController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"adjunto\/producto","name":"adjunto.producto.index","action":"App\Http\Controllers\AdjuntoProductoController@index"},{"host":null,"methods":["PUT"],"uri":"adjunto\/producto\/{producto}","name":"adjunto.producto.update","action":"App\Http\Controllers\AdjuntoProductoController@update"},{"host":null,"methods":["PATCH"],"uri":"adjunto\/producto\/{producto}","name":null,"action":"App\Http\Controllers\AdjuntoProductoController@update"},{"host":null,"methods":["DELETE"],"uri":"adjunto\/producto\/{producto}","name":"adjunto.producto.destroy","action":"App\Http\Controllers\AdjuntoProductoController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"adjunto\/usuario","name":"adjunto.usuario.index","action":"App\Http\Controllers\AdjuntoUsuarioController@index"},{"host":null,"methods":["POST"],"uri":"adjunto\/usuario","name":"adjunto.usuario.store","action":"App\Http\Controllers\AdjuntoUsuarioController@store"},{"host":null,"methods":["PUT"],"uri":"adjunto\/usuario\/{usuario}","name":"adjunto.usuario.update","action":"App\Http\Controllers\AdjuntoUsuarioController@update"},{"host":null,"methods":["PATCH"],"uri":"adjunto\/usuario\/{usuario}","name":null,"action":"App\Http\Controllers\AdjuntoUsuarioController@update"},{"host":null,"methods":["DELETE"],"uri":"adjunto\/usuario\/{usuario}","name":"adjunto.usuario.destroy","action":"App\Http\Controllers\AdjuntoUsuarioController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"adjunto\/asesoria","name":"adjunto.asesoria.index","action":"App\Http\Controllers\AdjuntoAsesoriaController@index"},{"host":null,"methods":["POST"],"uri":"adjunto\/asesoria","name":"adjunto.asesoria.store","action":"App\Http\Controllers\AdjuntoAsesoriaController@store"},{"host":null,"methods":["DELETE"],"uri":"adjunto\/asesoria\/{asesoria}","name":"adjunto.asesoria.destroy","action":"App\Http\Controllers\AdjuntoAsesoriaController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"adjunto\/encuesta","name":"adjunto.encuesta.index","action":"App\Http\Controllers\AdjuntoEncuestaController@index"},{"host":null,"methods":["POST"],"uri":"adjunto\/encuesta","name":"adjunto.encuesta.store","action":"App\Http\Controllers\AdjuntoEncuestaController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"adjunto\/entregable","name":"adjunto.entregable.index","action":"App\Http\Controllers\AdjuntoEntregableAcuerdoController@index"},{"host":null,"methods":["POST"],"uri":"adjunto\/entregable","name":"adjunto.entregable.store","action":"App\Http\Controllers\AdjuntoEntregableAcuerdoController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"adjunto","name":"adjunto.index","action":"App\Http\Controllers\AdjuntoController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"faq\/faqconvocatoria","name":"faq.faqconvocatoria.index","action":"App\Http\Controllers\FaqConvocatoriaController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"faq","name":"faq.index","action":"App\Http\Controllers\PreguntaFrecuenteController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"encuesta\/register","name":"encuesta.register","action":"App\Http\Controllers\EncuestaController@register"},{"host":null,"methods":["GET","HEAD"],"uri":"encuesta\/revision\/{encuesta}\/{usuario}","name":"encuesta.revision","action":"App\Http\Controllers\EncuestaController@revision"},{"host":null,"methods":["GET","HEAD"],"uri":"encuesta\/cancelar\/{encuesta}","name":"encuesta.cancelar","action":"App\Http\Controllers\EncuestaController@cancelar"},{"host":null,"methods":["GET","HEAD"],"uri":"encuesta\/informe","name":"encuesta.informe","action":"App\Http\Controllers\EncuestaController@informe"},{"host":null,"methods":["GET","HEAD"],"uri":"encuesta","name":"encuesta.index","action":"App\Http\Controllers\EncuestaController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"encuesta\/{encuesta}","name":"encuesta.show","action":"App\Http\Controllers\EncuestaController@show"},{"host":null,"methods":["PUT"],"uri":"encuesta\/{encuesta}","name":"encuesta.update","action":"App\Http\Controllers\EncuestaController@update"},{"host":null,"methods":["PATCH"],"uri":"encuesta\/{encuesta}","name":null,"action":"App\Http\Controllers\EncuestaController@update"},{"host":null,"methods":["GET","HEAD"],"uri":"voto\/confirmar\/{srcparams}\/{user}","name":"voto.confirmar","action":"App\Http\Controllers\VotoController@confirmVote"},{"host":null,"methods":["POST"],"uri":"voto\/voto","name":"voto.voto.store","action":"App\Http\Controllers\VotoController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"recomendacion","name":"recomendacion.index","action":"App\Http\Controllers\RecomendacionController@index"},{"host":null,"methods":["POST"],"uri":"recomendacion","name":"recomendacion.store","action":"App\Http\Controllers\RecomendacionController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"search","name":"search.index","action":"App\Http\Controllers\SearchController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"live","name":"live.index","action":"App\Http\Controllers\LiveController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"enlaconversa","name":"enlaconversa.index","action":"App\Http\Controllers\EnLaConversaController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"laconversa","name":"laconversa","action":"App\Http\Controllers\EnLaConversaController@index"},{"host":null,"methods":["GET","HEAD"],"uri":"notificaciones","name":"notificaciones.index","action":"App\Http\Controllers\NotificacionesController@index"},{"host":null,"methods":["PUT"],"uri":"notificaciones\/{notificaciones}","name":"notificaciones.update","action":"App\Http\Controllers\NotificacionesController@update"},{"host":null,"methods":["PATCH"],"uri":"notificaciones\/{notificaciones}","name":null,"action":"App\Http\Controllers\NotificacionesController@update"},{"host":null,"methods":["DELETE"],"uri":"notificaciones\/{notificaciones}","name":"notificaciones.destroy","action":"App\Http\Controllers\NotificacionesController@destroy"},{"host":null,"methods":["GET","HEAD"],"uri":"breadcrumb","name":"breadcrumb","action":"App\Http\Controllers\HomeController@breadcrumb"},{"host":null,"methods":["GET","HEAD"],"uri":"terminos","name":"terminos","action":"App\Http\Controllers\HomeController@terminos"},{"host":null,"methods":["GET","HEAD"],"uri":"privacidad","name":"privacidad","action":"App\Http\Controllers\HomeController@privacidad"},{"host":null,"methods":["GET","HEAD"],"uri":"politica-ventas","name":"politica-ventas","action":"App\Http\Controllers\HomeController@politicaventas"},{"host":null,"methods":["GET","HEAD"],"uri":"terminos-mentoria","name":"terminos-mentoria","action":"App\Http\Controllers\HomeController@terminosmentoria"},{"host":null,"methods":["GET","HEAD"],"uri":"step\/terminos","name":"step.terminos.index","action":"App\Http\Controllers\TerminosController@index"},{"host":null,"methods":["POST"],"uri":"step\/terminos","name":"step.terminos.store","action":"App\Http\Controllers\TerminosController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"step\/confirmar","name":"step.confirmar","action":"App\Http\Controllers\UsuarioController@confirm"},{"host":null,"methods":["GET","HEAD"],"uri":"step\/compromiso","name":"step.compromiso.index","action":"App\Http\Controllers\CartaCompromisoController@index"},{"host":null,"methods":["POST"],"uri":"step\/compromiso","name":"step.compromiso.store","action":"App\Http\Controllers\CartaCompromisoController@store"},{"host":null,"methods":["GET","HEAD"],"uri":"step\/compromiso\/{compromiso}","name":"step.compromiso.show","action":"App\Http\Controllers\CartaCompromisoController@show"},{"host":null,"methods":["GET","HEAD"],"uri":"step\/compromiso\/{compromiso}\/edit","name":"step.compromiso.edit","action":"App\Http\Controllers\CartaCompromisoController@edit"},{"host":null,"methods":["GET","HEAD"],"uri":"confirmar\/persona\/{user}","name":"confirmar.persona","action":"App\Http\Controllers\AuthController@profilePerson"},{"host":null,"methods":["GET","HEAD"],"uri":"confirmar\/entidad\/{user}","name":"confirmar.entidad","action":"App\Http\Controllers\AuthController@profileEntity"},{"host":null,"methods":["GET","HEAD"],"uri":"{slug}","name":"landing","action":"App\Http\Controllers\AuthController@show"}],
             prefix: '',
 
             route : function (name, parameters, route) {
@@ -260,7 +260,8 @@
 		        'removed': 13,
 		        'pending': 14,
 		        'evaluated': 15,
-		        'closed': 16
+		        'closed': 16,
+		        'returned': 26
 		    },
 
 			typeEvent: {
@@ -4430,6 +4431,7 @@ app || (app = {});
             'descripcion_entidad': null,
             'codigo_etapa_proyecto': 0,
             'codigo_categoria_proyecto': 0,
+            'cor_codigo_categoria_proyecto': null,
             'codigo_clase_emprendimiento': 0,
             'codigo_ciudad': '',
             'nombre_ciudad': '',
@@ -6737,61 +6739,59 @@ app || (app = {});
 
 (function (window, document, undefined) {
 
-     app.ProjectEvaluationModel = app.ProjectModel.extend({
+	 app.ProjectEvaluationModel = app.ProjectModel.extend({
 
-        urlRoot: function () {
-            return window.Misc.urlFull( Route.route('evaluacion.index') );
-        },
-        idAttribute: 'seg_codigo_usuario',
-        defaults: {
-            'id_proyecto': 0,
-            'codigo_usuario': 0,
-            'fecha_asignacion_jurado': '',
-            'nombre_usuario': '',
-            'url_profile': '',
-            'url_fase': '',
-            'imagen_usuario': '',
-            'nombre_ciudad': '',
-            'nombre_pais': '',
-            'url_convocatoria': '',
-            'nombre_convocatoria': '',
-            'codigo_convocatoria': 0,
-            'nombre_usuario_proyecto': '',
-            'url_profile_proyecto': '',
-            'biografia_usuario_proyecto': '',
-            'imagen_usuario_proyecto': '',
-            'nickname_usuario_proyecto': '',
-            'nombre_ciudad_proyecto': '',
-            'nombre_pais_proyecto': '',
-            'nombre_fase': '',
-            'codigo_evaluacion_emprendimiento': 0,
-            'codigo_registro_fase_usuario': 0,
-            'codigo_asignacion_jurado': 0,
-            'preguntas': [],
-            'grupos': [],
-            'evaluation': false,
-            'calification': 0,
-            'valor_total_evaluacion': 0,
-            'category': 0
-        },
+		urlRoot: function () {
+			return window.Misc.urlFull( Route.route('evaluacion.index') );
+		},
+		idAttribute: 'url_asignacion_jurado',
+		defaults: {
+			'id_proyecto': 0,
+			'codigo_usuario': 0,
+			'fecha_asignacion_jurado': '',
+			'nombre_usuario': '',
+			'url_profile': '',
+			'url_fase': '',
+			'imagen_usuario': '',
+			'nombre_ciudad': '',
+			'nombre_pais': '',
+			'url_convocatoria': '',
+			'nombre_convocatoria': '',
+			'codigo_convocatoria': 0,
+			'nombre_usuario_proyecto': '',
+			'url_profile_proyecto': '',
+			'biografia_usuario_proyecto': '',
+			'imagen_usuario_proyecto': '',
+			'nickname_usuario_proyecto': '',
+			'nombre_ciudad_proyecto': '',
+			'nombre_pais_proyecto': '',
+			'nombre_fase': '',
+			'codigo_evaluacion_emprendimiento': 0,
+			'codigo_registro_fase_usuario': 0,
+			'preguntas': [],
+			'grupos': [],
+			'evaluation': false,
+			'calification': 0,
+			'valor_total_evaluacion': 0,
+			'category': 0
+		},
 
-        /**
-        * Constructor Method
-        * @param Object attrs, model attributes
-        * @param Object opts, model Options
-        */
-        initialize: function(attrs, opts){
-            //
-        },
+		/**
+		* Constructor Method
+		* @param Object attrs, model attributes
+		* @param Object opts, model Options
+		*/
+		initialize: function(attrs, opts){
+		},
 
-        /**
-        * validate attributes model in the change
-        * @param Object. modified attributes model
-        */
-        validate: function (attrs) {
-            //
-        }
-    });
+		/**
+		* validate attributes model in the change
+		* @param Object. modified attributes model
+		*/
+		validate: function (attrs) {
+			//
+		}
+	});
 
 })(this, this.document);
 
@@ -8061,7 +8061,6 @@ app || (app = {});
    });
 
 })(this, this.document);
-
 
 /**
 * Class MostViewedArticlesList extends of Backbone Collection
@@ -10418,6 +10417,7 @@ app || (app = {});
 						type : '',
 						category: '',
 						grade: '',
+						name: '',
 						dataFilter: ''
 					};
 
@@ -22129,15 +22129,15 @@ app || (app = {});
             this.$likeLink = this.$('.data-post-share.TPlikelink');
 
              //to render like link for post
-            this.likeLinkView = new window.app.LikeView({
-                el: this.$likeLink,
-                collection: this.likeList,
-                attributes: {
-                    'data-srcparams': this.model.get('srcparams')
-                }
-            });
-
-            this.likeLinkView.$countLikes = this.$countLikes;
+            // this.likeLinkView = new window.app.LikeView({
+            //     el: this.$likeLink,
+            //     collection: this.likeList,
+            //     attributes: {
+            //         'data-srcparams': this.model.get('srcparams')
+            //     }
+            // });
+            //
+            // this.likeLinkView.$countLikes = this.$countLikes;
 
             return this;
         },
@@ -22740,11 +22740,10 @@ app || (app = {});
 		*/
 		addOne: function (callModel) {
 
-		   var view = new app.ProjectProgramItemView({
+		   	var view = new app.ProjectProgramItemView({
 				model: callModel,
 				parameters: {
 					'content-review': this.$('#content-review-program-project'),
-					'codigo_usuario': this.parameters.entityModel ? this.parameters.entityModel.get('codigo_usuario') : 0,
 					'owner': this.parameters.entityModel ?
 								(this.parameters.entityModel.get('owner') || this.parameters.entityModel.get('creator')) : false,
 					dataFilter: this.parameters.dataFilter
@@ -22821,7 +22820,6 @@ app || (app = {});
         parameters: {
         	dataFilter: {},
         	'content-review': null,
-			'codigo_usuario': 0,
 			'owner': false
         },
 
@@ -22893,9 +22891,7 @@ app || (app = {});
 
 				window.Misc.setSpinner( $elToRender );
 				$.get( window.Misc.urlFull( Route.route('encuesta.informe') ), {
-
-					'codigo_usuario': this.parameters['codigo_usuario'],
-					'codigo_encuesta': this.model.get('codigo_encuesta')
+					'codigo_usuario_encuesta': this.model.get('codigo_usuario_encuesta')
 
 				}, this.responseDataReview).always(function() {
 
@@ -22934,7 +22930,7 @@ app || (app = {});
 		renderForm: function () {
 
 			var sendParams = {
-				'codigo_usuario': this.parameters['codigo_usuario']
+				'codigo_usuario_encuesta': this.model.get('codigo_usuario_encuesta')
 			};
 
 			this.modelReviewSurvey.idAttribute = 'url_encuesta';
@@ -26121,12 +26117,12 @@ app || (app = {});
 
         	// trigger functions
             if( _.has($.fn, 'foundation') ){
-                this.$el.foundation('abide');
+				$(document).foundation('abide', 'reflow');
             }
 
         	// reload plugins
-            if( _.has($.fn, 'chosen') && typeof window.initComponent.chosenTrigger == 'function' )
-                window.initComponent.chosenTrigger();
+            if( _.has($.fn, 'select2') && typeof window.initComponent.select2Trigger == 'function' )
+                window.initComponent.select2Trigger();
 
             if( _.has($.fn, 'perfectScrollbar') && typeof window.initComponent.configScrollbar == 'function' )
             	window.initComponent.configScrollbar();
@@ -26239,8 +26235,8 @@ app || (app = {});
                 },
                 thumbnails: {
                     placeholders: {
-                        waitingPath: 'img/waiting-generic.png',
-                        notAvailablePath: 'img/not_available-generic.png'
+                        waitingPath: window.Misc.urlFull('img/waiting-generic.png'),
+                        notAvailablePath: window.Misc.urlFull('img/not_available-generic.png')
                     }
                 },
                 autoUpload: false,
@@ -26342,11 +26338,15 @@ app || (app = {});
 
             $itemFile.find('.preview-link').attr('href', fileObj.direccion_adjunto);
 
-             if(!this.model.get('owner')){
+            if(!this.model.get('owner')){
                 $itemFile.find(".qq-upload-delete").css('display', 'none');
             }
 
-            $itemFile.find('select').addClass('qq-hide');
+			// reload plugins function
+	        this.onReadyFile();
+
+            $itemFile.find('select').addClass('qq-hide')
+					 .next('.select2-container').addClass('qq-hide');
 
             if( fileObj['codigo_documento'] !== undefined ){
                 $itemFile.find('#codigo_documento option[value='+ fileObj.codigo_documento +']')
@@ -26361,9 +26361,6 @@ app || (app = {});
 
                 $itemFile.find('.label-codigo_privacidad').text(fileObj.label_privacidad_contenido).removeClass('qq-hide');
             }
-
-	        // reload plugins function
-	        this.onReadyFile();
         }
     });
 
@@ -42416,8 +42413,11 @@ app || (app = {});
 			}
 
 			this.marketplaceTrendingListView = new app.MarketplaceTrendingListView( {collection: this.marketPlaceTrendingList} );
-			this.marketplaceTrendingListView.render();
-			this.marketplaceTrendingListView.trigger('getdata');
+
+			if( this.marketplaceTrendingListView.$el.length ) {
+				this.marketplaceTrendingListView.render();
+				this.marketplaceTrendingListView.trigger('getdata');
+			}
 		},
 
 		/**
@@ -43563,7 +43563,7 @@ app || (app = {});
 			this.$wrapperData = this.$('#marketplace-product-trending-list');
 
 			// Fires plugins
-			if( typeof window.initComponent.configSlick == 'function' ){
+			if( typeof window.initComponent.configSlick == 'function' && _.has($.fn, 'slick') ){
 				window.initComponent.configSlick();
 				this.slickTrending = this.$wrapperData.slick('getSlick');
 			}
@@ -44757,7 +44757,7 @@ app || (app = {});
         parameters: {
             'type_action': ''
         },
-        
+
         /**
         * Constructor Method
         */
@@ -44778,10 +44778,10 @@ app || (app = {});
             this.confirmHide = new app.UserContactConfirmHideView({
                 model:this.model,
                 parameters: {
-                    // 
-                } 
+                    //
+                }
             });
-       
+
             this.$modalBase = $('#modal-base-message-tp');
 
             // Events Listener
@@ -44801,7 +44801,7 @@ app || (app = {});
             attributes.type_action = this.parameters['type_action'];
 
             this.$el.html( this.template(attributes) );
-            
+
             if( _.has($.fn, 'foundation') ) {
                 $(document).foundation('dropdown', 'reflow');
             }
@@ -44872,11 +44872,11 @@ app || (app = {});
         onCancelRequest: function (e) {
             e.preventDefault();
 
-            var data = { 
+            var data = {
                 'codigo_producto': this.model.get('codigo_producto'),
-                'state_product': this.model.get('state_product'), 
-                'cancel_request': true, 
-                '_token': $('meta[name="csrf-token"]').attr('content') 
+                'state_product': this.model.get('state_product'),
+                'cancel_request': true,
+                '_token': $('meta[name="csrf-token"]').attr('content')
             };
 
             this.model.save( data, {patch: true, wait:true} );
@@ -44889,11 +44889,11 @@ app || (app = {});
 
             e.preventDefault();
 
-            var data = { 
+            var data = {
                 'codigo_producto': this.model.get('codigo_producto'),
-                'state_product': this.model.get('state_product'), 
-                'add_request': true, 
-                '_token': $('meta[name="csrf-token"]').attr('content') 
+                'state_product': this.model.get('state_product'),
+                'add_request': true,
+                '_token': $('meta[name="csrf-token"]').attr('content')
             };
 
             this.model.save( data, {patch: true, wait:true} );
@@ -44906,11 +44906,11 @@ app || (app = {});
 
             e.preventDefault();
 
-            var data = { 
+            var data = {
                 'codigo_producto': this.model.get('codigo_producto'),
-                'state_product': this.model.get('state_product'), 
-                'finish_request': true, 
-                '_token': $('meta[name="csrf-token"]').attr('content') 
+                'state_product': this.model.get('state_product'),
+                'finish_request': true,
+                '_token': $('meta[name="csrf-token"]').attr('content')
             };
 
             this.model.save( data, {patch: true, wait:true} );
@@ -44932,6 +44932,7 @@ app || (app = {});
     });
 
 })(jQuery, this, this.document);
+
 /**
 * Class MarketPlaceSaleActionsView extends of Backbone View
 * @author TuProyecto || Desarrollador : @xindykatalina
@@ -46862,6 +46863,7 @@ app || (app = {});
 			'click #add-agreement-activity': 'onAddActivity',
 			'click #add-agreement-adviser': 'onAddAdviser',
 			'click #add-agreement-deliverable': 'onAddDeliverable',
+			'click #add-agreement-workteam': 'onAddWorkteam',
             'submit #form-create-sale-agreement': 'onStore',
 			'click #confirm-sale-agreement': 'onConfirm'
         },
@@ -46894,6 +46896,9 @@ app || (app = {});
             this.deliverablesList = new ( Backbone.Collection.extend({
             	model: Backbone.Model.extend({ idAttribute: 'codigo_entregable_acuerdo' })
             }) );
+            this.workteamList = new ( Backbone.Collection.extend({
+            	model: Backbone.Model.extend({ idAttribute: 'codigo_usuario_empresario' })
+            }) );
             this.configAlert = {
                 'wrapper': '#main-wrap',
                 'closeTime': 20000,
@@ -46923,6 +46928,7 @@ app || (app = {});
             this.listenTo( this.advisorsList, 'add', this.addOneAdviser );
             this.listenTo( this.deliverablesList, 'add', this.addOneDeliverable );
             this.listenTo( this.deliverablesList, 'remove', this.removeDeliverable );
+			this.listenTo( this.workteamList, 'add', this.addOneWorkteamMember );
 
             // Events customize
             this.on( 'beforeRender', this.beforeRender );
@@ -46947,6 +46953,7 @@ app || (app = {});
         	this.$wrapperActivities = this.$('#sale-agreement-activities');
         	this.$wrapperAdvisors = this.$('#sale-agreement-advisors');
         	this.$wrapperDeliverables = this.$('#sale-agreement-deliverables');
+        	this.$wrapperWorkteam = this.$('#sale-agreement-workteam');
         	this.$wrapperDiscussion = this.$('#wrapper-sale-agreement-discussion');
         	this.$wrapperParticipants = this.$('#participant-discussion');
 
@@ -46996,10 +47003,12 @@ app || (app = {});
         	this.activitiesList.reset({silent:true});
         	this.advisorsList.reset({silent:true});
         	this.deliverablesList.reset({silent:true});
+			this.workteamList.reset({silent:true});
 
         	this.activitiesList.set( this.model.get('actividad_acuerdo') );
         	this.advisorsList.set( this.model.get('asesor_acuerdo') );
         	this.deliverablesList.set( this.model.get('entregable_acuerdo') );
+			this.workteamList.set( this.model.get('equipo_trabajo_acuerdo') );
         },
 
         /**
@@ -47215,6 +47224,38 @@ app || (app = {});
 		},
 
 		/**
+		* add one member to work team
+		* @param Object deliverable model
+		*/
+		addOneWorkteamMember: function (workteamMember) {
+			var view = new app.SaleAgreementCarView({
+				model: workteamMember,
+				parameters: _.extend({
+					template: 'templateWorkteam'
+				}, this.parameters)
+			});
+
+			this.$wrapperWorkteam.append( view.render().el );
+
+			// reset fieldset inputs
+			this.resetFields( this.$formCreate.find('[name="fields_agreement_workteam"]') );
+		},
+
+		/**
+		* add new member to work team
+		*/
+		onAddWorkteam: function (e) {
+			e.preventDefault();
+
+			var data = window.Misc.formToJson(this.$formCreate),
+				newData = _.pick(data, 'nombre_usuario_empresario', 'cargo_usuario_empresario', 'correo_usuario_empresario');
+
+			// validate fieldset inputs
+			if( this.validateFields('[name="fields_agreement_workteam"]') )
+				this.workteamList.add(newData);
+		},
+
+		/**
 		* reset form fields
 		* @param parentForm Element
 		*/
@@ -47232,7 +47273,7 @@ app || (app = {});
 		* @param e Event|Object with property type
 		*/
 		validateFields: function (fieldSet, e) {
-			return Foundation.libs.abide.validate($(fieldSet, this.$formCreate).find('input, textarea, select').get(), {type:'submit'}, false);
+			return Foundation.libs.abide.validate($(fieldSet, this.$formCreate).find('input[data-abide-ignore], textarea[data-abide-ignore], select[data-abide-ignore]').get(), {type:'submit'}, false);
 		},
 
 		/**
@@ -47248,6 +47289,7 @@ app || (app = {});
 			storeData['actividad_acuerdo'] = this.activitiesList.toJSON();
 			storeData['asesor_acuerdo'] = this.advisorsList.toJSON();
 			storeData['entregable_acuerdo'] = this.deliverablesList.toJSON();
+			storeData['equipo_trabajo_acuerdo'] = this.workteamList.toJSON();
 
 			this.model.save(storeData, {patch: true, wait:true});
 		},
@@ -47320,6 +47362,7 @@ app || (app = {});
 		templateActivity: _.template( ($('#item-agreement-sale-activity-tpl').html() || '') ),
 		templateAdviser: _.template( ($('#item-agreement-sale-adviser-tpl').html() || '') ),
 		templateDeliverable: _.template( ($('#item-agreement-sale-deliverable-tpl').html() || '') ),
+		templateWorkteam: _.template( ($('#item-agreement-sale-workteam-tpl').html() || '') ),
 		events: {
 			'click .remove-item-agreement': 'onRemove'
 		},
@@ -52839,17 +52882,22 @@ app || (app = {});
 			});
 
 			// add a question to position
-			if( _.isNumber(opts.at) && (this.surveyQuestions.at(opts.at - 1) instanceof Backbone.Model) ) {
+			if( opts.addTo == 'question' && _.isNumber(opts.at) && (this.surveyQuestions.at(opts.at - 1) instanceof Backbone.Model) ) {
 
 				this.surveyQuestions.at(opts.at - 1).trigger('addAfter', view.render().el);
 				this.ready();
+
+			}else if( _.isNumber(opts.at) && (this.surveyQuestions.fullCollection.at(opts.at - 1) instanceof Backbone.Model) ) {
+
+				this.surveyQuestions.fullCollection.at(opts.at - 1).trigger('addAfter', view.render().el);
+				this.ready();
+
 			}else {
 
 				wrapperQuestion = _.findWhere( this.model.get('agrupaciones'), {codigo_grupo_pregunta_encuesta: questionModel.get('codigo_grupo_pregunta_encuesta')} );
 
 				// add question on wrapper or not
 				if( wrapperQuestion ) {
-
 
 					if( $('#grouping-survey-'+ wrapperQuestion['codigo_grupo_pregunta_encuesta']).length ) {
 
@@ -53293,9 +53341,16 @@ app || (app = {});
 			isChecked || (isChecked = false);
 
 			var toAddQuestions = [],
-				toRemoveQuestions = [];
+				toRemoveQuestions = [],
+				addAt = -1,
+				addTo = 'question';
 
-			var addAt = this.surveyQuestions.indexOf( this.surveyQuestions.findWhere({'codigo_pregunta_encuesta':parseInt(dataQuestion['pregunta'])}) ) + 1;
+			if( this.surveyQuestions.indexOf( this.surveyQuestions.findWhere({'codigo_pregunta_encuesta':parseInt(dataQuestion['pregunta'])}) ) !== -1 ) {
+				addAt = this.surveyQuestions.indexOf( this.surveyQuestions.findWhere({'codigo_pregunta_encuesta':parseInt(dataQuestion['pregunta'])}) ) + 1;
+			}else {
+				addAt = this.surveyQuestions.fullCollection.indexOf( this.surveyQuestions.fullCollection.findWhere({'codigo_pregunta_encuesta':parseInt(dataQuestion['pregunta'])}) ) + 1;
+				addTo = 'subquestion';
+			}
 
 			// find relate questions
 			if( isChecked ) {
@@ -53320,7 +53375,7 @@ app || (app = {});
 			}
 
 			// add questions
-			this.surveyQuestions.fullCollection.add(toAddQuestions, {at: addAt});
+			this.surveyQuestions.fullCollection.add(toAddQuestions, {at: addAt, addTo: addTo});
 
 			// console.log(this.surveyQuestions, this.surveyQuestions.state );
 		},
@@ -56743,7 +56798,6 @@ app || (app = {});
 			this.listenTo( this.model, 'request', this.loadSpinner );
 			this.listenTo( this.model, 'sync', this.responseServer );
 			this.listenTo( this.modelProject, 'change:codigo_entidad', this.renderInfoProject );
-			this.listenTo( this.modelProject, 'change:codigo_categoria_proyecto', this.renderInfoIndustry );
 			this.listenTo( this.modelProject, 'request', this.loadSpinnerInfoProject );
 			this.listenTo( this.itemEvaluationList, 'reset', this.addAll);
 
@@ -56769,10 +56823,6 @@ app || (app = {});
 
 			// overwrite model id attribute
 			if( this.model.changed.id_proyecto !== undefined ) {
-				// Overwrite id attribute of the model
-				this.model.idAttribute = 'nickname_usuario';
-				this.model.set({'nickname_usuario': this.model.get('nickname_usuario_proyecto')}, {'silent':true});
-
 				// render template total evaluation
 				this.renderTotalEvaluation();
 
@@ -56856,7 +56906,7 @@ app || (app = {});
 		*/
 		renderReviewAnswers: function () {
 			var sendParams = {
-				'codigo_usuario': this.model.get('seg_codigo_usuario')
+				'codigo_usuario_encuesta': this.model.get('codigo_usuario_encuesta')
 			};
 
 			this.modelReviewSurvey.idAttribute = 'url_encuesta';
@@ -57013,7 +57063,7 @@ app || (app = {});
 		* render info Industry
 		*/
 		renderInfoIndustry: function (model, value, opts) {
-			this.$('#project-industry-container').html( this.templateIndustry(this.modelProject.toJSON()) );
+			this.$('#project-industry-evaluator-container').html( this.templateIndustry(this.modelProject.toJSON()) );
 			this.ready();
 		},
 
@@ -57023,13 +57073,7 @@ app || (app = {});
 		onReturnStage: function (e) {
 			e.preventDefault();
 
-			var data = {
-				codigo_evaluacion_emprendimiento : this.model.get('codigo_evaluacion_emprendimiento'),
-				codigo_asignacion_jurado : this.model.get('codigo_asignacion_jurado'),
-				seg_codigo_usuario : this.model.get('seg_codigo_usuario'),
-				evaluation : this.model.get('evaluation'),
-				url_fase : this.model.get('url_fase')
-			};
+			var data = { };
 
 			// Confirm cancel
 			this.confirmReturnStage = new app.ConfirmWindow({
@@ -57054,8 +57098,12 @@ app || (app = {});
 		*/
 		onRenderToEdit: function (e) {
 			e.preventDefault();
-
 			var _this = this;
+
+			this.modelProject.url = function () {
+				return window.Misc.urlFull( Route.route('evaluacion.categoria', {entity: _this.modelProject.get('codigo_entidad')}) );
+			};
+
 			var templateRender = $(e.currentTarget).data('edit-template') || '',
 				setViewEdit = {
 					'industry-project': function () {
@@ -57856,13 +57904,13 @@ app || (app = {});
 			'grupo/:grupo(/:tab)': 'getGroup',
 			'grupo(/)(?*queryString)': 'getGroupMain',
 			'encuesta/:survey(?*queryString)': 'getSurvey',
-			'encuesta/revision/:survey/:encriptuser': 'getSurveyReview',
+			'encuesta/revision/:survey/:usersurvey': 'getSurveyReview',
 			'confirmar/persona/:user': 'getStepProfile',
 			'confirmar/entidad/:user': 'getConfirmProfileEntity',
 			'register(/)': 'initRegister',
 			'notificaciones(/)': 'getNotificationMain',
 			'discusion/:discusion': 'getDiscussion',
-			'evaluacion/:evaluacion(?*queryString)': 'getEvaluationProject',
+			'evaluacion/:evaluacion': 'getEvaluationProject',
 			'evaluacion(/)(?*queryString)': 'getEvaluationProjectsMain',
 			'step/compromiso/:compromiso/edit': 'getCommitmentMiddleware'
 		},
@@ -58003,7 +58051,7 @@ app || (app = {});
 		start: function () {
 			var config = { pushState: true };
 
-			if( document.domain.search(/(192.168.1.27|localhost)/gi) != '-1' )
+			if( document.domain.search(/(192.168.1.19|localhost)/gi) != '-1' )
 				config.root = '/plataforma/public/';
 
 			Backbone.history.start( config );
@@ -58949,7 +58997,7 @@ app || (app = {});
 		* get survey preview
 		* @param survey
 		*/
-		getSurveyReview: function (survey, encriptuser) {
+		getSurveyReview: function (survey, usersurvey) {
 
 			this.surveyModel = new app.SurveyModel();
 			this.surveyModel.idAttribute = 'url_encuesta';
@@ -58960,9 +59008,9 @@ app || (app = {});
 				this.surveyPreview.undelegateEvents();
 			}
 
-			this.surveyPreview = new app.SurveyReview( {model:this.surveyModel, parameters: {'pageSize': 100}} );
+			this.surveyPreview = new app.SurveyReview({ model:this.surveyModel });
 
-			this.surveyModel.fetch({ data:{'codigo_usuario':encriptuser} });
+			this.surveyModel.fetch({ data:{'codigo_usuario_encuesta' : usersurvey} });
 		},
 
 		/**
@@ -59179,13 +59227,11 @@ app || (app = {});
 		/**
 		* show view evaluator
 		*/
-		getEvaluationProject: function (projectEval, queryString) {
-
-			var queries = this.parseQueryString(queryString);
+		getEvaluationProject: function (evaluation) {
 
 			this.projectEvaluationModel = new app.ProjectEvaluationModel();
-			this.projectEvaluationModel.idAttribute = 'nickname_usuario';
-			this.projectEvaluationModel.set({'nickname_usuario': projectEval}, {'silent':true});
+			this.projectEvaluationModel.set({'url_asignacion_jurado': evaluation}, {'silent':true});
+
 
             if ( this.evaluationProjectDetailView instanceof Backbone.View ){
                 this.evaluationProjectDetailView.stopListening();
@@ -59193,9 +59239,7 @@ app || (app = {});
             }
 
             this.evaluationProjectDetailView = new app.EvaluationProjectDetailView({ model: this.projectEvaluationModel });
-            this.projectEvaluationModel.fetch({
-                data: {phase: queries.phase}
-            });
+            this.projectEvaluationModel.fetch();
 		},
 
 		/**
@@ -60894,6 +60938,13 @@ var app = app || {};
 				config = {
 				  '.choice-select' : {language:"es", placeholder:'Seleccione una opción'},
 				  '.choice-select-deselect'  : {language:"es", placeholder:'Seleccione una opción', allowClear: true},
+				  '.choice-select-nosearch' : {language:"es", placeholder:'Seleccione una opción', minimumResultsForSearch: Infinity},
+				  '.choice-select-deselect-nosearch' : {
+					  language:"es",
+					  placeholder:'Seleccione una opción',
+					  allowClear: true,
+					  minimumResultsForSearch: Infinity
+				  },
 				  '.choice-select-no-single' : {},
 				  '.choice-select-multiple': {},
 				  '.choice-select-autocomplete': {

@@ -29,6 +29,10 @@
 							<label for="state-evaluated">Evaluados</label>
 						</li>
 						<li>
+							<input type="radio" name="state" id="state-returned" value="26" class="check-filter with-gap" <%- state == '26' ? 'checked' : '' %> >
+							<label for="state-returned">Devueltos</label>
+						</li>
+						<li>
 							<div class="row">
 								<div class="small-12 columns input-field">
 									<input type="text" name="entrepreneurship" id="entrepreneurship" value="<%- entrepreneurship %>" class="keyup-search">
@@ -164,12 +168,14 @@
 	<script type="text/template" id="evaluation-item-project-tpl">
 		<div class="item-wrap-list radius">
 			<div class="top-item-list no-border">
-				<a href="<%- Route.route('evaluacion.show', {'evaluacion' : url_asignacion_jurado }) %>" title="" class="item-thumb">
-					<img src="<%- imagen_usuario_proyecto %>" alt="<%- nombre_usuario_proyecto %>" onerror="imageDefault(this,'{{ config('tuproyecto.no_image') }}')" />
+				<a href="<%- Route.route('evaluacion.show', {'evaluacion' : url_asignacion_jurado }) %>" title="" class="item-thumb <%- codigo_estado == window._tp.getState['returned'] ? 'disabled' : '' %>">
+					<img src="<%- imagen_usuario_proyecto %>" alt="<%- nombre_usuario_proyecto %>" onerror="imageDefault(this,'{{ config('tuproyecto.no_image') }}')"/>
 				</a>
 			</div>
 			<div class="content-item-list">
-				<h5 class="title-item-list is-hovered ellipsis dark-text"><a href="<%- Route.route('evaluacion.show', {'evaluacion' : url_asignacion_jurado }) %>" title=""><%- nombre_usuario_proyecto %></a></h5>
+				<h5 class="title-item-list is-hovered ellipsis dark-text">
+					<a href="<%- Route.route('evaluacion.show', {'evaluacion' : url_asignacion_jurado }) %>" title="" class="<%- codigo_estado == window._tp.getState['returned'] ? 'disabled' : '' %>"><%- nombre_usuario_proyecto %></a>
+				</h5>
 				<ul class="no-bullet">
 
 					<li>
@@ -193,7 +199,7 @@
 						<span class="text-sm thin-text gray-base-text">Código aplicación: <span class="dark-text"><%- id_aplication %></span></span>
 					</li>
 
-					<% if(!evaluation) { %>
+					<% if(!evaluation && codigo_estado != window._tp.getState['returned']) { %>
 						<li>
 							<span class="text-sm thin-header <%- postulation_days >= 20 ? 'alert-text' : (postulation_days >= 15 ? 'warning-text' : 'success-text') %>"><%
 								if( postulation_days >= 20 ) { %>
@@ -209,9 +215,11 @@
 				</ul>
 			</div>
 
-			<div class="bottom-item-list text-center">
-				<a href="<%- Route.route('evaluacion.show', {'evaluacion' : url_asignacion_jurado }) %>" class="button xsmall inst-secondary-outline btn-bold btn-clean-margin radius is-hovered"><%- evaluation ? 'Editar' : 'Evaluar' %></a>
-			</div>
+			<% if(codigo_estado != window._tp.getState['returned']) { %>
+				<div class="bottom-item-list text-center">
+					<a href="<%- Route.route('evaluacion.show', {'evaluacion' : url_asignacion_jurado }) %>" class="button xsmall inst-secondary-outline btn-bold btn-clean-margin radius is-hovered"><%- evaluation ? 'Editar' : 'Evaluar' %></a>
+				</div>
+			<% } %>
 		</div>
 	</script>
 
@@ -383,8 +391,12 @@
 				 	<ul class="list-info-inner-evaluation">
 				 		<li>
 				 			<label class="label single text-sm gray-base-text">Industria</label>
-							<div id="project-industry-container" class="editable-item">
-								{{-- Render info industry --}}
+							<p class="text-sm dark-text"><%- nombre_categoria_proyecto %></p>
+				 		</li>
+				 		<li>
+				 			<label class="label single text-sm gray-base-text">Industria evaluador</label>
+							<div id="project-industry-evaluator-container" class="editable-item">
+								{{-- Render info industry evaluator --}}
 							</div>
 				 		</li>
 				 		<li>

@@ -29654,7 +29654,7 @@ button, .button {
     margin-right: 0.3125rem; }
   /* line 167, ../../resources/assets/sass/material/module/_buttons.scss */
   button.close-reveal-modal, .button.close-reveal-modal {
-    color: inherit !important;
+    color: initial;
     position: static !important;
     font-family: "San Francisco", "Helvetica Neue", Helvetica, Roboto, Arial, sans-serif !important;
     font-weight: 400 !important;
@@ -29700,8 +29700,8 @@ button, .button {
     button.close-reveal-modal:hover, .button.close-reveal-modal:hover {
       text-decoration: none; }
     /* line 192, ../../resources/assets/sass/material/module/_buttons.scss */
-    button.close-reveal-modal:not(.white), .button.close-reveal-modal:not(.white) {
-      color: #FFFFFF !important; }
+    button.close-reveal-modal:not(.white):not(.white-skyblue), .button.close-reveal-modal:not(.white):not(.white-skyblue) {
+      color: #FFFFFF; }
 
 /* line 199, ../../resources/assets/sass/material/module/_buttons.scss */
 button::-moz-focus-inner {
@@ -43083,7 +43083,7 @@ ul.list-circles-entrepreneurship {
 
 /* line 343, ../../resources/assets/sass/material/module/_forms.scss */
 form .panel-section-form {
-  margin: 0.3125rem 0;
+  margin: 0.3125rem 0 1.25rem;
   border: none;
   background-color: #FBFBFB;
   padding: 1.5625rem 1.25rem; }
@@ -45077,10 +45077,12 @@ ul.list-info-editing:not(:last-of-type) {
     .reveal-modal-main {
       top: 0px !important; }
       /* line 212, ../../resources/assets/sass/material/module/_modals.scss */
-      .reveal-modal-main.is-fixed, .reveal-modal-main#modal-base-tp:not(.no-fixed), .reveal-modal-main#modal-base-material:not(.no-fixed) {
-        max-height: 100vh; } }
+      .reveal-modal-main.is-fixed, .reveal-modal-main#modal-base-tp:not(.no-fixed), .reveal-modal-main#modal-base-material:not(.no-fixed), .reveal-modal-main.content-scroll.is-fixed {
+        top: 0px !important;
+        max-height: 90%;
+        max-height: 90vh; } }
 
-/* line 219, ../../resources/assets/sass/material/module/_modals.scss */
+/* line 221, ../../resources/assets/sass/material/module/_modals.scss */
 .reveal-modal-bgform {
   background: #000000;
   background: rgba(0, 0, 0, 0.45);
@@ -45094,7 +45096,7 @@ ul.list-info-editing:not(:last-of-type) {
   left: 0;
   background: rgba(255, 255, 255, 0.9) !important; }
 
-/* line 226, ../../resources/assets/sass/material/module/_modals.scss */
+/* line 228, ../../resources/assets/sass/material/module/_modals.scss */
 .reveal-modal-form {
   border-radius: 4px;
   display: none;
@@ -45108,7 +45110,7 @@ ul.list-info-editing:not(:last-of-type) {
   box-shadow: 0 7px 15px rgba(0, 0, 0, 0.4);
   border-radius: 4px; }
   @media only screen and (max-width: 40em) {
-    /* line 226, ../../resources/assets/sass/material/module/_modals.scss */
+    /* line 228, ../../resources/assets/sass/material/module/_modals.scss */
     .reveal-modal-form {
       min-height: 100vh; } }
   /* line 89, ../../resources/assets/libs/foundation/scss/foundation/components/_reveal.scss */
@@ -45121,7 +45123,7 @@ ul.list-info-editing:not(:last-of-type) {
   .reveal-modal-form > :last-child {
     margin-bottom: 0; }
   @media only screen and (min-width: 61.3125em) {
-    /* line 226, ../../resources/assets/sass/material/module/_modals.scss */
+    /* line 228, ../../resources/assets/sass/material/module/_modals.scss */
     .reveal-modal-form {
       left: 0;
       margin: 0 auto;
@@ -45129,23 +45131,23 @@ ul.list-info-editing:not(:last-of-type) {
       right: 0;
       width: 60%; } }
   @media only screen and (min-width: 61.3125em) {
-    /* line 226, ../../resources/assets/sass/material/module/_modals.scss */
+    /* line 228, ../../resources/assets/sass/material/module/_modals.scss */
     .reveal-modal-form {
       top: 6.25rem; } }
-  /* line 239, ../../resources/assets/sass/material/module/_modals.scss */
+  /* line 241, ../../resources/assets/sass/material/module/_modals.scss */
   .reveal-modal-form.radius {
     box-shadow: none;
     border-radius: 4px; }
-  /* line 240, ../../resources/assets/sass/material/module/_modals.scss */
+  /* line 242, ../../resources/assets/sass/material/module/_modals.scss */
   .reveal-modal-form.round {
     box-shadow: none;
     border-radius: 1000px; }
-  /* line 241, ../../resources/assets/sass/material/module/_modals.scss */
+  /* line 243, ../../resources/assets/sass/material/module/_modals.scss */
   .reveal-modal-form.collapse {
     padding: 0;
     box-shadow: none; }
   @media only screen and (min-width: 61.3125em) {
-    /* line 242, ../../resources/assets/sass/material/module/_modals.scss */
+    /* line 244, ../../resources/assets/sass/material/module/_modals.scss */
     .reveal-modal-form.xtiny, .buttons-sub-nav > li button.reveal-modal-form.xtiny, .buttons-sub-nav > li .reveal-modal-form.button.xtiny, .buttons-sub-nav > dd button.reveal-modal-form.xtiny, .buttons-sub-nav > dd .reveal-modal-form.button.xtiny, .views-sub-nav > li button.reveal-modal-form.xtiny, .views-sub-nav > li .reveal-modal-form.button.xtiny, .views-sub-nav > dd button.reveal-modal-form.xtiny, .views-sub-nav > dd .reveal-modal-form.button.xtiny, .views-filter-nav > li button.reveal-modal-form.xtiny, .views-filter-nav > li .reveal-modal-form.button.xtiny, .views-filter-nav > dd button.reveal-modal-form.xtiny, .views-filter-nav > dd .reveal-modal-form.button.xtiny, .anchors-sub-nav > li button.reveal-modal-form.xtiny, .anchors-sub-nav > li .reveal-modal-form.button.xtiny, .anchors-sub-nav > dd button.reveal-modal-form.xtiny, .anchors-sub-nav > dd .reveal-modal-form.button.xtiny {
       left: 0;
       margin: 0 auto;
@@ -45153,7 +45155,7 @@ ul.list-info-editing:not(:last-of-type) {
       right: 0;
       width: 30rem; } }
   @media only screen and (min-width: 61.3125em) {
-    /* line 243, ../../resources/assets/sass/material/module/_modals.scss */
+    /* line 245, ../../resources/assets/sass/material/module/_modals.scss */
     .reveal-modal-form.tiny, .buttons-sub-nav > li button.reveal-modal-form.tiny, .buttons-sub-nav > li .reveal-modal-form.button.tiny, .buttons-sub-nav > dd button.reveal-modal-form.tiny, .buttons-sub-nav > dd .reveal-modal-form.button.tiny, .views-sub-nav > li button.reveal-modal-form.tiny, .views-sub-nav > li .reveal-modal-form.button.tiny, .views-sub-nav > dd button.reveal-modal-form.tiny, .views-sub-nav > dd .reveal-modal-form.button.tiny, .views-filter-nav > li button.reveal-modal-form.tiny, .views-filter-nav > li .reveal-modal-form.button.tiny, .views-filter-nav > dd button.reveal-modal-form.tiny, .views-filter-nav > dd .reveal-modal-form.button.tiny, .anchors-sub-nav > li button.reveal-modal-form.tiny, .anchors-sub-nav > li .reveal-modal-form.button.tiny, .anchors-sub-nav > dd button.reveal-modal-form.tiny, .anchors-sub-nav > dd .reveal-modal-form.button.tiny {
       left: 0;
       margin: 0 auto;
@@ -45161,7 +45163,7 @@ ul.list-info-editing:not(:last-of-type) {
       right: 0;
       width: 35.9375rem; } }
   @media only screen and (min-width: 61.3125em) {
-    /* line 244, ../../resources/assets/sass/material/module/_modals.scss */
+    /* line 246, ../../resources/assets/sass/material/module/_modals.scss */
     .reveal-modal-form.xsmall {
       left: 0;
       margin: 0 auto;
@@ -45169,7 +45171,7 @@ ul.list-info-editing:not(:last-of-type) {
       right: 0;
       width: 41.875rem; } }
   @media only screen and (min-width: 61.3125em) {
-    /* line 245, ../../resources/assets/sass/material/module/_modals.scss */
+    /* line 247, ../../resources/assets/sass/material/module/_modals.scss */
     .reveal-modal-form.small, .buttons-sub-nav > li button.reveal-modal-form.small, .buttons-sub-nav > li .reveal-modal-form.button.small, .buttons-sub-nav > dd button.reveal-modal-form.small, .buttons-sub-nav > dd .reveal-modal-form.button.small, .views-sub-nav > li button.reveal-modal-form.small, .views-sub-nav > li .reveal-modal-form.button.small, .views-sub-nav > dd button.reveal-modal-form.small, .views-sub-nav > dd .reveal-modal-form.button.small, .views-filter-nav > li button.reveal-modal-form.small, .views-filter-nav > li .reveal-modal-form.button.small, .views-filter-nav > dd button.reveal-modal-form.small, .views-filter-nav > dd .reveal-modal-form.button.small, .anchors-sub-nav > li button.reveal-modal-form.small, .anchors-sub-nav > li .reveal-modal-form.button.small, .anchors-sub-nav > dd button.reveal-modal-form.small, .anchors-sub-nav > dd .reveal-modal-form.button.small {
       left: 0;
       margin: 0 auto;
@@ -45177,7 +45179,7 @@ ul.list-info-editing:not(:last-of-type) {
       right: 0;
       width: 47.875rem; } }
   @media only screen and (min-width: 61.3125em) {
-    /* line 246, ../../resources/assets/sass/material/module/_modals.scss */
+    /* line 248, ../../resources/assets/sass/material/module/_modals.scss */
     .reveal-modal-form.xmedium {
       left: 0;
       margin: 0 auto;
@@ -45185,7 +45187,7 @@ ul.list-info-editing:not(:last-of-type) {
       right: 0;
       width: 59.875rem; } }
   @media only screen and (min-width: 61.3125em) {
-    /* line 247, ../../resources/assets/sass/material/module/_modals.scss */
+    /* line 249, ../../resources/assets/sass/material/module/_modals.scss */
     .reveal-modal-form.medium, .buttons-sub-nav > li button.reveal-modal-form.medium, .buttons-sub-nav > li .reveal-modal-form.button.medium, .buttons-sub-nav > dd button.reveal-modal-form.medium, .buttons-sub-nav > dd .reveal-modal-form.button.medium, .views-sub-nav > li button.reveal-modal-form.medium, .views-sub-nav > li .reveal-modal-form.button.medium, .views-sub-nav > dd button.reveal-modal-form.medium, .views-sub-nav > dd .reveal-modal-form.button.medium, .views-filter-nav > li button.reveal-modal-form.medium, .views-filter-nav > li .reveal-modal-form.button.medium, .views-filter-nav > dd button.reveal-modal-form.medium, .views-filter-nav > dd .reveal-modal-form.button.medium, .anchors-sub-nav > li button.reveal-modal-form.medium, .anchors-sub-nav > li .reveal-modal-form.button.medium, .anchors-sub-nav > dd button.reveal-modal-form.medium, .anchors-sub-nav > dd .reveal-modal-form.button.medium {
       left: 0;
       margin: 0 auto;
@@ -45193,7 +45195,7 @@ ul.list-info-editing:not(:last-of-type) {
       right: 0;
       width: 71.875rem; } }
   @media only screen and (min-width: 61.3125em) {
-    /* line 248, ../../resources/assets/sass/material/module/_modals.scss */
+    /* line 250, ../../resources/assets/sass/material/module/_modals.scss */
     .reveal-modal-form.large, .buttons-sub-nav > li button.reveal-modal-form.large, .buttons-sub-nav > li .reveal-modal-form.button.large, .buttons-sub-nav > dd button.reveal-modal-form.large, .buttons-sub-nav > dd .reveal-modal-form.button.large, .views-sub-nav > li button.reveal-modal-form.large, .views-sub-nav > li .reveal-modal-form.button.large, .views-sub-nav > dd button.reveal-modal-form.large, .views-sub-nav > dd .reveal-modal-form.button.large, .views-filter-nav > li button.reveal-modal-form.large, .views-filter-nav > li .reveal-modal-form.button.large, .views-filter-nav > dd button.reveal-modal-form.large, .views-filter-nav > dd .reveal-modal-form.button.large, .anchors-sub-nav > li button.reveal-modal-form.large, .anchors-sub-nav > li .reveal-modal-form.button.large, .anchors-sub-nav > dd button.reveal-modal-form.large, .anchors-sub-nav > dd .reveal-modal-form.button.large {
       left: 0;
       margin: 0 auto;
@@ -45201,14 +45203,14 @@ ul.list-info-editing:not(:last-of-type) {
       right: 0;
       width: 75rem; } }
   @media only screen and (min-width: 61.3125em) {
-    /* line 249, ../../resources/assets/sass/material/module/_modals.scss */
+    /* line 251, ../../resources/assets/sass/material/module/_modals.scss */
     .reveal-modal-form.xlarge {
       left: 0;
       margin: 0 auto;
       max-width: 75rem;
       right: 0;
       width: 75rem; } }
-  /* line 250, ../../resources/assets/sass/material/module/_modals.scss */
+  /* line 252, ../../resources/assets/sass/material/module/_modals.scss */
   .reveal-modal-form.full {
     top: 4.6875rem;
     left: 0;
@@ -45217,14 +45219,14 @@ ul.list-info-editing:not(:last-of-type) {
     max-width: 100vw !important;
     margin-left: 0 !important; }
     @media only screen and (min-width: 61.3125em) {
-      /* line 250, ../../resources/assets/sass/material/module/_modals.scss */
+      /* line 252, ../../resources/assets/sass/material/module/_modals.scss */
       .reveal-modal-form.full {
         left: 0;
         margin: 0 auto;
         max-width: 75rem;
         right: 0;
         width: 100vw; } }
-  /* line 261, ../../resources/assets/sass/material/module/_modals.scss */
+  /* line 263, ../../resources/assets/sass/material/module/_modals.scss */
   .reveal-modal-form .close-reveal-modal {
     color: #FFFFFF;
     cursor: pointer;
@@ -45235,49 +45237,49 @@ ul.list-info-editing:not(:last-of-type) {
     top: 0;
     right: 1.375rem;
     top: 0.1875rem; }
-    /* line 267, ../../resources/assets/sass/material/module/_modals.scss */
+    /* line 269, ../../resources/assets/sass/material/module/_modals.scss */
     .reveal-modal-form .close-reveal-modal:hover, .reveal-modal-form .close-reveal-modal:focus {
       text-decoration: none; }
-    /* line 270, ../../resources/assets/sass/material/module/_modals.scss */
+    /* line 272, ../../resources/assets/sass/material/module/_modals.scss */
     .reveal-modal-form .close-reveal-modal:hover {
       text-shadow: 0px 0px 3px rgba(0, 0, 0, 0.3); }
-  /* line 286, ../../resources/assets/sass/material/module/_modals.scss */
+  /* line 288, ../../resources/assets/sass/material/module/_modals.scss */
   .reveal-modal-form#modal-create-project {
     top: 4.375rem; }
-    /* line 289, ../../resources/assets/sass/material/module/_modals.scss */
+    /* line 291, ../../resources/assets/sass/material/module/_modals.scss */
     .reveal-modal-form#modal-create-project .content-modal {
       padding: 0.9375rem 5.3125rem 1.5rem; }
-  /* line 294, ../../resources/assets/sass/material/module/_modals.scss */
+  /* line 296, ../../resources/assets/sass/material/module/_modals.scss */
   .reveal-modal-form#modal-form-project, .reveal-modal-form.modal-form-resource {
     position: fixed;
     height: 100%;
     overflow-y: auto;
     top: 0px !important; }
-    /* line 300, ../../resources/assets/sass/material/module/_modals.scss */
+    /* line 302, ../../resources/assets/sass/material/module/_modals.scss */
     .reveal-modal-form#modal-form-project .content-modal, .reveal-modal-form.modal-form-resource .content-modal {
       padding-top: 3.75rem; }
-      /* line 304, ../../resources/assets/sass/material/module/_modals.scss */
+      /* line 306, ../../resources/assets/sass/material/module/_modals.scss */
       .reveal-modal-form#modal-form-project .content-modal .alert-box-tp, .reveal-modal-form.modal-form-resource .content-modal .alert-box-tp {
         position: absolute; }
-  /* line 310, ../../resources/assets/sass/material/module/_modals.scss */
+  /* line 312, ../../resources/assets/sass/material/module/_modals.scss */
   .reveal-modal-form#modal-login {
     position: fixed;
     height: auto;
     max-height: 80%;
     top: 15% !important; }
-    /* line 317, ../../resources/assets/sass/material/module/_modals.scss */
+    /* line 319, ../../resources/assets/sass/material/module/_modals.scss */
     .reveal-modal-form#modal-login .content-modal {
       height: 100%; }
-    /* line 322, ../../resources/assets/sass/material/module/_modals.scss */
+    /* line 324, ../../resources/assets/sass/material/module/_modals.scss */
     .reveal-modal-form#modal-login .close-reveal-modal {
       color: #8E8E8E; }
-  /* line 328, ../../resources/assets/sass/material/module/_modals.scss */
+  /* line 330, ../../resources/assets/sass/material/module/_modals.scss */
   .reveal-modal-form#modal-base-create-entity {
     position: fixed;
     height: 80%;
     overflow: hidden;
     top: 5.3125rem !important; }
-    /* line 334, ../../resources/assets/sass/material/module/_modals.scss */
+    /* line 336, ../../resources/assets/sass/material/module/_modals.scss */
     .reveal-modal-form#modal-base-create-entity .content-modal {
       position: absolute;
       top: 7.5rem;
@@ -45286,7 +45288,7 @@ ul.list-info-editing:not(:last-of-type) {
       overflow-y: auto;
       height: auto;
       padding-bottom: 0; }
-    /* line 344, ../../resources/assets/sass/material/module/_modals.scss */
+    /* line 346, ../../resources/assets/sass/material/module/_modals.scss */
     .reveal-modal-form#modal-base-create-entity .footer-modal {
       position: absolute;
       bottom: 0px;
@@ -45297,55 +45299,55 @@ ul.list-info-editing:not(:last-of-type) {
       -moz-box-sizing: border-box;
       -webkit-box-sizing: border-box;
       box-sizing: border-box; }
-    /* line 354, ../../resources/assets/sass/material/module/_modals.scss */
+    /* line 356, ../../resources/assets/sass/material/module/_modals.scss */
     .reveal-modal-form#modal-base-create-entity #content-modal-create-entity {
       position: static !important; }
-      /* line 356, ../../resources/assets/sass/material/module/_modals.scss */
+      /* line 358, ../../resources/assets/sass/material/module/_modals.scss */
       .reveal-modal-form#modal-base-create-entity #content-modal-create-entity > form {
         position: static !important; }
   @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
-    /* line 226, ../../resources/assets/sass/material/module/_modals.scss */
+    /* line 228, ../../resources/assets/sass/material/module/_modals.scss */
     .reveal-modal-form {
       top: 0px !important; }
-      /* line 363, ../../resources/assets/sass/material/module/_modals.scss */
+      /* line 365, ../../resources/assets/sass/material/module/_modals.scss */
       .reveal-modal-form.is-fixed, .reveal-modal-form#modal-form-project:not(.no-fixed), .reveal-modal-form.modal-form-resource:not(.no-fixed), .reveal-modal-form#modal-login:not(.no-fixed), .reveal-modal-form#modal-base-create-entity:not(.no-fixed) {
         top: 0px !important; } }
 
-/* line 376, ../../resources/assets/sass/material/module/_modals.scss */
+/* line 378, ../../resources/assets/sass/material/module/_modals.scss */
 .dialog-confirm {
   position: fixed;
   top: 25% !important;
   z-index: 1020; }
-  /* line 381, ../../resources/assets/sass/material/module/_modals.scss */
+  /* line 383, ../../resources/assets/sass/material/module/_modals.scss */
   .dialog-confirm p {
     margin-bottom: 0.625rem; }
 
-/* line 390, ../../resources/assets/sass/material/module/_modals.scss */
+/* line 392, ../../resources/assets/sass/material/module/_modals.scss */
 .modal-basic-jq {
   z-index: 1010;
   padding: 0px;
   border-radius: 0px;
   border: none; }
-  /* line 397, ../../resources/assets/sass/material/module/_modals.scss */
+  /* line 399, ../../resources/assets/sass/material/module/_modals.scss */
   .modal-basic-jq img.image-to-crop {
     margin: 0 auto;
     width: 100%;
     height: auto; }
-  /* line 403, ../../resources/assets/sass/material/module/_modals.scss */
+  /* line 405, ../../resources/assets/sass/material/module/_modals.scss */
   .modal-basic-jq .jcrop-holder {
     margin-left: auto;
     margin-right: auto; }
-  /* line 410, ../../resources/assets/sass/material/module/_modals.scss */
+  /* line 412, ../../resources/assets/sass/material/module/_modals.scss */
   .modal-basic-jq .ui-dialog-titlebar {
     border-radius: 0px;
     border: none; }
-    /* line 415, ../../resources/assets/sass/material/module/_modals.scss */
+    /* line 417, ../../resources/assets/sass/material/module/_modals.scss */
     .modal-basic-jq .ui-dialog-titlebar .ui-dialog-title {
       font-family: "San Francisco", "Helvetica Neue", Helvetica, Roboto, Arial, sans-serif;
       font-size: 0.875rem;
       font-weight: 600;
       text-transform: uppercase; }
-    /* line 425, ../../resources/assets/sass/material/module/_modals.scss */
+    /* line 427, ../../resources/assets/sass/material/module/_modals.scss */
     .modal-basic-jq .ui-dialog-titlebar .ui-dialog-titlebar-close {
       background: transparent;
       border-radius: 0px;
@@ -45356,7 +45358,7 @@ ul.list-info-editing:not(:last-of-type) {
       -webkit-transition: all 5s ease-in;
       -webkit-transition-delay: 0s;
       transition: all 5s ease-in 0s; }
-      /* line 434, ../../resources/assets/sass/material/module/_modals.scss */
+      /* line 436, ../../resources/assets/sass/material/module/_modals.scss */
       .modal-basic-jq .ui-dialog-titlebar .ui-dialog-titlebar-close:before {
         display: inline-block;
         font: normal normal normal 14px/1 FontAwesome;
@@ -45367,22 +45369,22 @@ ul.list-info-editing:not(:last-of-type) {
         transform: translate(0, 0);
         content: "";
         color: #acacac; }
-      /* line 441, ../../resources/assets/sass/material/module/_modals.scss */
+      /* line 443, ../../resources/assets/sass/material/module/_modals.scss */
       .modal-basic-jq .ui-dialog-titlebar .ui-dialog-titlebar-close:hover:before, .modal-basic-jq .ui-dialog-titlebar .ui-dialog-titlebar-close:focus:before {
         color: #bdbdbd; }
-  /* line 448, ../../resources/assets/sass/material/module/_modals.scss */
+  /* line 450, ../../resources/assets/sass/material/module/_modals.scss */
   .modal-basic-jq .alert-box-tp {
     position: absolute;
     top: 0px; }
 
-/* line 456, ../../resources/assets/sass/material/module/_modals.scss */
+/* line 458, ../../resources/assets/sass/material/module/_modals.scss */
 .alertify-cover {
   background: #000000;
   background: rgba(0, 0, 0, 0.45);
   filter: progid:DXImageTransform.Microsoft.Alpha(enabled=false);
   opacity: 1; }
 
-/* line 461, ../../resources/assets/sass/material/module/_modals.scss */
+/* line 463, ../../resources/assets/sass/material/module/_modals.scss */
 .alertify {
   background-color: #EDEDED;
   padding: 0px;
@@ -45390,7 +45392,7 @@ ul.list-info-editing:not(:last-of-type) {
   border-radius: 0px;
   border: none; }
   @media only screen and (min-width: 61.3125em) {
-    /* line 461, ../../resources/assets/sass/material/module/_modals.scss */
+    /* line 463, ../../resources/assets/sass/material/module/_modals.scss */
     .alertify {
       left: 0;
       margin: 0 auto;
@@ -45398,22 +45400,22 @@ ul.list-info-editing:not(:last-of-type) {
       right: 0;
       width: 40%; } }
   @media only screen and (min-width: 61.3125em) {
-    /* line 461, ../../resources/assets/sass/material/module/_modals.scss */
+    /* line 463, ../../resources/assets/sass/material/module/_modals.scss */
     .alertify {
       top: 6.25rem; } }
-  /* line 474, ../../resources/assets/sass/material/module/_modals.scss */
+  /* line 476, ../../resources/assets/sass/material/module/_modals.scss */
   .alertify .alertify-dialog {
     padding: 0.9375rem; }
-  /* line 480, ../../resources/assets/sass/material/module/_modals.scss */
+  /* line 482, ../../resources/assets/sass/material/module/_modals.scss */
   .alertify .alertify-inner .alertify-message {
     text-align: left;
     font-family: "San Francisco", "Helvetica Neue", Helvetica, Roboto, Arial, sans-serif;
     font-size: 1rem;
     color: #2E2E2E; }
-  /* line 489, ../../resources/assets/sass/material/module/_modals.scss */
+  /* line 491, ../../resources/assets/sass/material/module/_modals.scss */
   .alertify .alertify-inner .alertify-buttons {
     text-align: right; }
-    /* line 492, ../../resources/assets/sass/material/module/_modals.scss */
+    /* line 494, ../../resources/assets/sass/material/module/_modals.scss */
     .alertify .alertify-inner .alertify-buttons .alertify-button {
       border: none;
       background-color: #FFFFFF;

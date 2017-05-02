@@ -14,7 +14,7 @@
 				</div>
 			</div>
 		</div>
-
+		{{-- agreement activities --}}
 		<fieldset class="panel-section-form" name="fields_agreement_activities">
 			<div class="row">
 				<div class="tablet-6 columns">
@@ -85,32 +85,32 @@
 
 			<div class="row">
 				<div class="small-12 columns text-center">
-					<a id="add-agreement-activity" class="button xtiny sky-blue radius btn-shadow btn-lowerc btn-clean-margin text-dmd"><i class="mdi mdi-plus mdi-24 vcenter"></i>Agregar</a>
+					<a id="add-agreement-activity" class="button xtiny sky-blue radius btn-shadow btn-lowerc text-dmd"><i class="mdi mdi-plus mdi-24 vcenter"></i>Agregar</a>
+				</div>
+			</div>
+			<div class="row">
+				<div class="small-12 columns">
+					<table id="sale-agreement-activities" class="strip-separate align-top responsive-table">
+						<thead>
+							<tr>
+								<th style="width:30%" class="dark-text">Actividades a desarrollar</th>
+								<th style="width:13%" class="dark-text">Responsable</th>
+								<th style="width:13%" class="dark-text">Fecha inicio</th>
+								<th style="width:13%" class="dark-text">Fecha fin</th>
+								<th style="width:13%" class="dark-text">No. sesiones trabajo presencial</th>
+								<th style="width:13%" class="dark-text">No. sesiones trabajo virtual</th>
+								<th style="width:5%" class="dark-text">&nbsp;</th>
+							</tr>
+						</thead>
+						<tbody>
+							{{-- Render items activity:id = item-agreement-sale-activity-tpl --}}
+						</tbody>
+					</table>
 				</div>
 			</div>
 		</fieldset>
 
-		<div class="row">
-			<div class="small-12 columns">
-				<table id="sale-agreement-activities" class="strip-separate align-top responsive-table">
-					<thead>
-						<tr>
-							<th style="width:30%" class="dark-text">Actividades a desarrollar</th>
-							<th style="width:13%" class="dark-text">Responsable</th>
-							<th style="width:13%" class="dark-text">Fecha inicio</th>
-							<th style="width:13%" class="dark-text">Fecha fin</th>
-							<th style="width:13%" class="dark-text">No. sesiones trabajo presencial</th>
-							<th style="width:13%" class="dark-text">No. sesiones trabajo virtual</th>
-							<th style="width:5%" class="dark-text">&nbsp;</th>
-						</tr>
-					</thead>
-					<tbody>
-						{{-- Render items activity:id = item-agreement-sale-activity-tpl --}}
-					</tbody>
-				</table>
-			</div>
-		</div>
-
+		{{-- agreement deliverables  --}}
 		<fieldset class="panel-section-form" name="fields_agreement_deliverables">
 			<div class="row">
 				<div class="small-12 columns">
@@ -128,22 +128,21 @@
 			</div>
 			<div class="row">
 				<div class="small-12 columns text-center">
-					<a id="add-agreement-deliverable" class="button xtiny sky-blue radius btn-shadow btn-lowerc btn-clean-margin text-dmd"><i class="mdi mdi-plus mdi-24 vcenter"></i>Agregar</a>
+					<a id="add-agreement-deliverable" class="button xtiny sky-blue radius btn-shadow btn-lowerc text-dmd"><i class="mdi mdi-plus mdi-24 vcenter"></i>Agregar</a>
+				</div>
+			</div>
+			<div class="row">
+				<div class="small-12 columns">
+					<input type="hidden" name="deliverables_required" id="deliverables_required" value="" required>
+					<small class="error text-center">Debes agregar mínimo un entregable</small>
+					<table id="sale-agreement-deliverables" class="strip-separate align-top responsive-table">
+						<tbody>
+							{{-- Render items deliverable:id = item-agreement-sale-deliverable-tpl --}}
+						</tbody>
+					</table>
 				</div>
 			</div>
 		</fieldset>
-
-		<div class="row">
-			<div class="small-12 columns">
-				<input type="hidden" name="deliverables_required" id="deliverables_required" value="" required>
-				<small class="error text-center">Debes agregar mínimo un entregable</small>
-				<table id="sale-agreement-deliverables" class="strip-separate align-top responsive-table">
-					<tbody>
-						{{-- Render items deliverable:id = item-agreement-sale-deliverable-tpl --}}
-					</tbody>
-				</table>
-			</div>
-		</div>
 
 		<div class="row">
 			<div class="small-12 columns">
@@ -159,22 +158,20 @@
 			</div>
 		</div>
 
+		{{-- agreement advisors --}}
 		<fieldset class="panel-section-form" name="fields_agreement_advisors">
 			<h4 class="thin-header sky-blue-text">Por parte del asesor</h4>
 
 			<div class="row">
-				<div class="tablet-6 columns input-field">
+				<div class="tablet-4 columns input-field">
 					<input type="text" name="nombre_usuario_acuerdo" id="nombre_usuario_acuerdo" value="" required data-abide-ignore>
 					<label for="nombre_usuario_acuerdo">Nombre</label>
 				</div>
-				<div class="tablet-6 columns input-field">
+				<div class="tablet-4 columns input-field">
 					<input type="text" name="cargo_usuario_acuerdo" id="cargo_usuario_acuerdo" value="" required data-abide-ignore>
 					<label for="cargo_usuario_acuerdo">Cargo</label>
 				</div>
-			</div>
-
-			<div class="row">
-				<div class="mobile-12 tablet-6 columns input-field">
+				<div class="tablet-4 columns input-field">
 					<input type="text" name="correo_usuario_acuerdo" id="correo_usuario_acuerdo" value="" pattern="email" required data-abide-ignore>
 					<label for="correo_usuario_acuerdo">Correo electronico</label>
 				</div>
@@ -182,28 +179,72 @@
 
 			<div class="row">
 				<div class="small-12 columns text-center">
-					<a id="add-agreement-adviser" class="button xtiny sky-blue radius btn-shadow btn-lowerc btn-clean-margin text-dmd"><i class="mdi mdi-plus mdi-24 vcenter"></i>Agregar</a>
+					<a id="add-agreement-adviser" class="button xtiny sky-blue radius btn-shadow btn-lowerc text-dmd"><i class="mdi mdi-plus mdi-24 vcenter"></i>Agregar</a>
+				</div>
+			</div>
+
+			<div class="row">
+				<div class="small-12 columns">
+					<table id="sale-agreement-advisors" class="strip-separate align-top responsive-table">
+						<thead>
+							<tr>
+								<th style="width:30%" class="dark-text">Nombre</th>
+								<th style="width:30%" class="dark-text">Cargo</th>
+								<th style="width:30%" class="dark-text">Datos</th>
+								<th style="width:10%" class="dark-text">&nbsp;</th>
+							</tr>
+						</thead>
+						<tbody>
+							{{-- Render items adviser:id = item-agreement-sale-adviser-tpl --}}
+						</tbody>
+					</table>
 				</div>
 			</div>
 		</fieldset>
 
-		<div class="row">
-			<div class="small-12 columns">
-				<table id="sale-agreement-advisors" class="strip-separate align-top responsive-table">
-					<thead>
-						<tr>
-							<th style="width:30%" class="dark-text">Nombre</th>
-							<th style="width:30%" class="dark-text">Cargo</th>
-							<th style="width:30%" class="dark-text">Datos</th>
-							<th style="width:10%" class="dark-text">&nbsp;</th>
-						</tr>
-					</thead>
-					<tbody>
-						{{-- Render items adviser:id = item-agreement-sale-adviser-tpl --}}
-					</tbody>
-				</table>
+		{{-- agreement work team --}}
+		<fieldset class="panel-section-form" name="fields_agreement_workteam">
+			<h4 class="thin-header sky-blue-text">Equipo de trabajo</h4>
+
+			<div class="row">
+				<div class="tablet-4 columns input-field">
+					<input type="text" name="nombre_usuario_empresario" id="nombre_usuario_empresario" value="" required data-abide-ignore>
+					<label for="nombre_usuario_empresario">Nombre</label>
+				</div>
+				<div class="tablet-4 columns input-field">
+					<input type="text" name="cargo_usuario_empresario" id="cargo_usuario_empresario" value="" required data-abide-ignore>
+					<label for="cargo_usuario_empresario">Cargo</label>
+				</div>
+				<div class="tablet-4 columns input-field">
+					<input type="text" name="correo_usuario_empresario" id="correo_usuario_empresario" value="" pattern="email" required data-abide-ignore>
+					<label for="correo_usuario_empresario">Correo electronico</label>
+				</div>
 			</div>
-		</div>
+
+			<div class="row">
+				<div class="small-12 columns text-center">
+					<a id="add-agreement-workteam" class="button xtiny sky-blue radius btn-shadow btn-lowerc text-dmd"><i class="mdi mdi-plus mdi-24 vcenter"></i>Agregar</a>
+				</div>
+			</div>
+
+			<div class="row">
+				<div class="small-12 columns">
+					<table id="sale-agreement-workteam" class="strip-separate align-top responsive-table">
+						<thead>
+							<tr>
+								<th style="width:30%" class="dark-text">Nombre</th>
+								<th style="width:30%" class="dark-text">Cargo</th>
+								<th style="width:30%" class="dark-text">Datos</th>
+								<th style="width:10%" class="dark-text">&nbsp;</th>
+							</tr>
+						</thead>
+						<tbody>
+							{{-- Render items adviser:id = item-agreement-sale-adviser-tpl --}}
+						</tbody>
+					</table>
+				</div>
+			</div>
+		</fieldset>
 
 		<div class="row">
 			<div class="small-12 columns">
@@ -219,6 +260,7 @@
 				</ul>
 			</div>
 		</div>
+
 		<div class="panel-detail gray-light-alt-bg">
 			<table class="table-content responsive-table">
 				<thead>

@@ -24,14 +24,4 @@ return [
 			]
 		]
 	],
-
-	// Marketplace
-	'marketplace' => [
-		'filters' => [
-			'provider' => 'Nombre del proveedor',
-			'product' => 'Nombre de producto',
-			'upscore' => 'Mayor calificación',
-			'downscore' => 'Menor calificación'
-		]
-	]
 ];

@@ -23,20 +23,7 @@
 							<div class="row">
 								<div class="small-12 columns input-field">
 									<input type="text" name="name" id="nombre_producto" value="<%- '' %>" class="keyup-search">
-									<label for="nombre_producto">{{ transtp('marketplace.filters.project') }}</label>
-								</div>
-							</div>
-						</li>
-						<li>
-							<div class="row">
-								<div class="small-12 columns input-field">
-									<select name="category" placeholder="Categorías" class="change-choice">
-										<option value="" <%- category == '' ? 'selected' : '' %>>Todos</option>
-										@foreach(App\CategoriaProyecto::getCategories() as $key => $value)
-										<option value="{{ $key }}" <%- category == '{{ $key }}' ? 'selected' : '' %>>{{ $value }}</option>
-										@endforeach
-									</select>
-									<label>Categoría:</label>
+									<label for="nombre_producto">{{ transtp('entities.filters.project') }}</label>
 								</div>
 							</div>
 						</li>
@@ -56,7 +43,20 @@
 						<li>
 							<div class="row">
 								<div class="small-12 columns input-field">
-									<select id="codigo_etapa_proyecto" name="codigo_etapa_proyecto" class="" required data-placeholder="{{ transtp('entities.project.placeholder.stage') }}" placeholder="{{ transtp('entities.project.placeholder.stage') }}">
+									<select name="program" id="program" class="browser-default choice-select-deselect change-choice" required data-placeholder="Selecciona una convocatoria" placeholder="Selecciona una convocatoria">
+										<option></option>
+										@foreach( App\Convocatoria::getProgramList() as $value)
+											<option value="{{ $value->key }}" <%- '' == '{{ $value->key }}' ? 'selected': ''%>>{{ $value->value}}</option>
+										@endforeach
+									</select>
+									<label>Convocatoria:</label>
+								</div>
+							</div>
+						</li>
+						<li>
+							<div class="row">
+								<div class="small-12 columns input-field">
+									<select id="codigo_etapa_proyecto" name="codigo_etapa_proyecto" class="browser-default choice-select-deselect change-choice" required data-placeholder="{{ transtp('entities.project.placeholder.stage') }}" placeholder="{{ transtp('entities.project.placeholder.stage') }}">
 										<option value="" disabled selected>{{ transtp('entities.project.placeholder.stage') }}</option>
 										@foreach( App\EtapaProyecto::getStages() as $value)
 											<option value="{{ $value->codigo_etapa_proyecto }}" <%- '' == '{{ $value->codigo_etapa_proyecto }}' ? 'selected': ''%>>{{ $value->nombre_etapa_proyecto }}</option>
@@ -69,7 +69,7 @@
 						<li>
 							<div class="row">
 								<div class="small-12 columns input-field">
-									<select id="codigo_categoria_proyecto" name="codigo_categoria_proyecto" class="" data-placeholder="{{ transtp('entities.project.placeholder.industry') }}" placeholder="{{ transtp('entities.project.placeholder.industry') }}" required>
+									<select id="codigo_categoria_proyecto" name="codigo_categoria_proyecto" class="browser-default choice-select-deselect change-choice" data-placeholder="{{ transtp('entities.project.placeholder.industry') }}" placeholder="{{ transtp('entities.project.placeholder.industry') }}" required>
 										<option value="" disabled selected>{{ transtp('entities.project.placeholder.industry') }}</option>
 										@foreach( App\CategoriaProyecto::getCategoriesList() as $value )
 											<option value="{{ $value->key }}" <%- '' == '{{ $value->key }}' ? 'selected' : ''%> >{{ $value->value }}</option>
