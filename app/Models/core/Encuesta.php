@@ -325,20 +325,15 @@ class Encuesta extends Model {
 			$call->apply($user, $userSurvey);
 
 			// Send apply message
-			if(in_array($this->codigo_encuesta, [RedBavaria::$mujer, RedBavaria::$transicion, RedBavaria::$abierta, RedBavaria::$reto, RedBavaria::$climatica])) {
-				// Queue email RedBavaria
-				Queue::push('Custom\RedBavaria@notification', ['codigo_usuario' => $user->codigo_usuario, 'codigo_convocatoria' => $call->codigo_convocatoria, 'codigo_institucion' => RegistroSesion::getInstitution()]);
-
-			}elseif(in_array($this->codigo_encuesta, [Innpulsa::$challenge])){
+			if(in_array($this->codigo_encuesta, [Innpulsa::$challenge])){
 				// Queue email Innpulsa
 				Queue::push('Custom\Innpulsa@notification', ['codigo_usuario' => $user->codigo_usuario, 'codigo_convocatoria' => $call->codigo_convocatoria, 'codigo_institucion' => RegistroSesion::getInstitution()]);
 			}
 		}
 
 		// After actions
-		if(in_array($this->codigo_encuesta, [Terpel::$register])) {
-			// Register terpel
-			Auth::loginUsingId($user->codigo_usuario);
+		if(in_array($this->codigo_encuesta, [Terpel::$challenge])) {
+			Terpel::challenge($user);
 		}
    	}
 
