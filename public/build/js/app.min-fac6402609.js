@@ -21103,6 +21103,7 @@ app || (app = {});
 				this.renderInfoDescription();
 				this.renderInfoSummary();
 			}
+
 		},
 
 		/**
@@ -21767,8 +21768,16 @@ app || (app = {});
 			this.confirmRemove = new app.ConfirmWindow({
 				model:this.model,
 				parameters: {
-				   'titleConfirm' 	: '¿Estás seguro que quieres eliminarlo?',
-				   'template'	: _.template('<p>Al eliminar este proyecto no lo podrás recuperar.</p>')
+				   'titleConfirm' 	: _.template( ($('#project-title-confirm-remove-tpl').html() || '') ),
+				   'template'		: _.template('<p>¿Estás seguro que quieres eliminarlo?</p>'),
+				   'dataFilter': {
+					   'codigo_usuario': this.model.get('codigo_usuario')
+				   },
+				   callBack: function (respState) {
+					   if(respState) {
+						   window.location = window.Misc.urlFull( Route.route('proyecto.tipo', {type:'micontenido'}) );
+					   }
+				   }
 				}
 			});
 			this.confirmRemove.render();
@@ -54197,11 +54206,11 @@ app || (app = {});
 						_.extend( _this.configAlert, config );
 
 						if( resp.success ){
-							if( typeof _this.parameters.callBack == 'function' ) _this.parameters.callBack.call(null, true, _this.parameters.dataFilter);
+							if( typeof _this.parameters.callBack == 'function' ) _this.parameters.callBack.call(_this, true, _this.parameters.dataFilter);
 
 						}else{
 							window.Misc.showAlertBox( _this.configAlert );
-							if( typeof _this.parameters.callBack == 'function' ) _this.parameters.callBack.call(null, false, _this.parameters.dataFilter);
+							if( typeof _this.parameters.callBack == 'function' ) _this.parameters.callBack.call(_this, false, _this.parameters.dataFilter);
 						}
 					}
 				});

@@ -110,11 +110,11 @@ app || (app = {});
 						_.extend( _this.configAlert, config );
 
 						if( resp.success ){
-							if( typeof _this.parameters.callBack == 'function' ) _this.parameters.callBack.call(null, true, _this.parameters.dataFilter);
+							if( typeof _this.parameters.callBack == 'function' ) _this.parameters.callBack.call(_this, true, _this.parameters.dataFilter);
 
 						}else{
 							window.Misc.showAlertBox( _this.configAlert );
-							if( typeof _this.parameters.callBack == 'function' ) _this.parameters.callBack.call(null, false, _this.parameters.dataFilter);
+							if( typeof _this.parameters.callBack == 'function' ) _this.parameters.callBack.call(_this, false, _this.parameters.dataFilter);
 						}
 					}
 				});
