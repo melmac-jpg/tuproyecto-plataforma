@@ -23036,10 +23036,10 @@ ul.pagination {
   /* line 974, ../../resources/assets/sass/site/_base.scss */
   .next-events-top-section table.data-info-events a {
     color: #000000; }
-    /* line 21, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+    /* line 21, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
     .next-events-top-section table.data-info-events a:focus {
       color: #555555; }
-    /* line 24, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+    /* line 24, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
     .next-events-top-section table.data-info-events a:hover {
       color: #555555; }
   /* line 978, ../../resources/assets/sass/site/_base.scss */
@@ -24279,13 +24279,13 @@ ul.pagination {
   .description-wysiwyg a {
     color: #001FF4;
     text-decoration: none; }
-    /* line 18, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+    /* line 18, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
     .description-wysiwyg a:visited {
       color: #750149; }
-    /* line 24, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+    /* line 24, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
     .description-wysiwyg a:hover {
       color: #001FF4; }
-    /* line 4, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+    /* line 4, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
     .description-wysiwyg a:hover, .description-wysiwyg a:focus {
       text-decoration: underline; }
 
@@ -24323,10 +24323,10 @@ ul.pagination {
     text-decoration: none;
     text-decoration: underline;
     cursor: auto; }
-    /* line 18, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+    /* line 18, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
     .wysiwyg-container .wysiwyg-editor a:visited {
       color: #3199D3; }
-    /* line 4, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+    /* line 4, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
     .wysiwyg-container .wysiwyg-editor a:hover, .wysiwyg-container .wysiwyg-editor a:focus {
       text-decoration: underline; }
 
@@ -24931,7 +24931,7 @@ input.wysiwyg-input {
       color: #999999 !important;
       font-weight: 200;
       text-decoration: none; }
-      /* line 4, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+      /* line 4, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
       .tp-dropdown .drop-footer a:hover, .tp-dropdown .drop-footer a:focus {
         text-decoration: underline; }
   /* line 2248, ../../resources/assets/sass/site/_base.scss */
@@ -28167,22 +28167,19 @@ span.linear-span {
 .title-large {
   font-weight: 300;
   font-size: 2rem;
-  margin-bottom: 1.875rem;
-  color: #555555; }
+  margin-bottom: 1.875rem; }
 
-/* line 31, ../../resources/assets/sass/landing/base/_typography.scss */
+/* line 30, ../../resources/assets/sass/landing/base/_typography.scss */
 .title-medium {
   font-weight: 300;
-  font-size: 1.75rem;
-  color: #555555; }
+  font-size: 1.75rem; }
 
-/* line 36, ../../resources/assets/sass/landing/base/_typography.scss */
+/* line 34, ../../resources/assets/sass/landing/base/_typography.scss */
 .title-small {
   font-weight: 300;
-  font-size: 1.375rem;
-  color: #555555; }
+  font-size: 1.375rem; }
 
-/* line 42, ../../resources/assets/sass/landing/base/_typography.scss */
+/* line 39, ../../resources/assets/sass/landing/base/_typography.scss */
 .text-paragraph-large {
   color: #777777;
   font-weight: 200;
@@ -28190,7 +28187,7 @@ span.linear-span {
   line-height: 1.5;
   margin-bottom: 1.875rem; }
 
-/* line 50, ../../resources/assets/sass/landing/base/_typography.scss */
+/* line 47, ../../resources/assets/sass/landing/base/_typography.scss */
 .text-paragraph-normal {
   color: #777777;
   font-weight: 200;
@@ -28198,7 +28195,7 @@ span.linear-span {
   line-height: 1.5;
   margin-bottom: 1.875rem; }
 
-/* line 58, ../../resources/assets/sass/landing/base/_typography.scss */
+/* line 55, ../../resources/assets/sass/landing/base/_typography.scss */
 .text-paragraph-medium {
   color: #777777;
   font-weight: 200;
@@ -28206,7 +28203,7 @@ span.linear-span {
   line-height: 1.5;
   margin-bottom: 1.875rem; }
 
-/* line 65, ../../resources/assets/sass/landing/base/_typography.scss */
+/* line 62, ../../resources/assets/sass/landing/base/_typography.scss */
 .text-paragraph-small {
   color: #777777;
   font-weight: 200;
@@ -33234,7 +33231,7 @@ button, .button {
     margin-right: 0.3125rem; }
   /* line 167, ../../resources/assets/sass/material/module/_buttons.scss */
   button.close-reveal-modal, .button.close-reveal-modal {
-    color: initial;
+    color: inherit !important;
     position: static !important;
     font-family: "San Francisco", "Helvetica Neue", Helvetica, Roboto, Arial, sans-serif !important;
     font-weight: 300 !important;
@@ -33280,8 +33277,8 @@ button, .button {
     button.close-reveal-modal:hover, .button.close-reveal-modal:hover {
       text-decoration: none; }
     /* line 192, ../../resources/assets/sass/material/module/_buttons.scss */
-    button.close-reveal-modal:not(.white):not(.white-skyblue), .button.close-reveal-modal:not(.white):not(.white-skyblue) {
-      color: #FFFFFF; }
+    button.close-reveal-modal:not(.white), .button.close-reveal-modal:not(.white) {
+      color: #FFFFFF !important; }
 
 /* line 199, ../../resources/assets/sass/material/module/_buttons.scss */
 button::-moz-focus-inner {
@@ -33915,12 +33912,10 @@ img.no-image {
     .reveal-modal-main {
       top: 0px !important; }
       /* line 212, ../../resources/assets/sass/material/module/_modals.scss */
-      .reveal-modal-main.is-fixed, .reveal-modal-main#modal-base-tp:not(.no-fixed), .reveal-modal-main#modal-base-material:not(.no-fixed), .reveal-modal-main.content-scroll.is-fixed {
-        top: 0px !important;
-        max-height: 90%;
-        max-height: 90vh; } }
+      .reveal-modal-main.is-fixed, .reveal-modal-main#modal-base-tp:not(.no-fixed), .reveal-modal-main#modal-base-material:not(.no-fixed) {
+        max-height: 100vh; } }
 
-/* line 221, ../../resources/assets/sass/material/module/_modals.scss */
+/* line 219, ../../resources/assets/sass/material/module/_modals.scss */
 .reveal-modal-bgform {
   background: #000000;
   background: rgba(0, 0, 0, 0.45);
@@ -33934,7 +33929,7 @@ img.no-image {
   left: 0;
   background: rgba(255, 255, 255, 0.9) !important; }
 
-/* line 228, ../../resources/assets/sass/material/module/_modals.scss */
+/* line 226, ../../resources/assets/sass/material/module/_modals.scss */
 .reveal-modal-form {
   border-radius: 4px;
   display: none;
@@ -33948,7 +33943,7 @@ img.no-image {
   box-shadow: 0 7px 15px rgba(0, 0, 0, 0.4);
   border-radius: 4px; }
   @media only screen and (max-width: 40em) {
-    /* line 228, ../../resources/assets/sass/material/module/_modals.scss */
+    /* line 226, ../../resources/assets/sass/material/module/_modals.scss */
     .reveal-modal-form {
       min-height: 100vh; } }
   /* line 89, ../../resources/assets/libs/foundation/scss/foundation/components/_reveal.scss */
@@ -33961,7 +33956,7 @@ img.no-image {
   .reveal-modal-form > :last-child {
     margin-bottom: 0; }
   @media only screen and (min-width: 61.3125em) {
-    /* line 228, ../../resources/assets/sass/material/module/_modals.scss */
+    /* line 226, ../../resources/assets/sass/material/module/_modals.scss */
     .reveal-modal-form {
       left: 0;
       margin: 0 auto;
@@ -33969,23 +33964,23 @@ img.no-image {
       right: 0;
       width: 60%; } }
   @media only screen and (min-width: 61.3125em) {
-    /* line 228, ../../resources/assets/sass/material/module/_modals.scss */
+    /* line 226, ../../resources/assets/sass/material/module/_modals.scss */
     .reveal-modal-form {
       top: 6.25rem; } }
-  /* line 241, ../../resources/assets/sass/material/module/_modals.scss */
+  /* line 239, ../../resources/assets/sass/material/module/_modals.scss */
   .reveal-modal-form.radius {
     box-shadow: none;
     border-radius: 4px; }
-  /* line 242, ../../resources/assets/sass/material/module/_modals.scss */
+  /* line 240, ../../resources/assets/sass/material/module/_modals.scss */
   .reveal-modal-form.round {
     box-shadow: none;
     border-radius: 1000px; }
-  /* line 243, ../../resources/assets/sass/material/module/_modals.scss */
+  /* line 241, ../../resources/assets/sass/material/module/_modals.scss */
   .reveal-modal-form.collapse {
     padding: 0;
     box-shadow: none; }
   @media only screen and (min-width: 61.3125em) {
-    /* line 244, ../../resources/assets/sass/material/module/_modals.scss */
+    /* line 242, ../../resources/assets/sass/material/module/_modals.scss */
     .reveal-modal-form.xtiny, .buttons-sub-nav > li button.reveal-modal-form.xtiny, .buttons-sub-nav > li .reveal-modal-form.button.xtiny, .buttons-sub-nav > dd button.reveal-modal-form.xtiny, .buttons-sub-nav > dd .reveal-modal-form.button.xtiny, .views-sub-nav > li button.reveal-modal-form.xtiny, .views-sub-nav > li .reveal-modal-form.button.xtiny, .views-sub-nav > dd button.reveal-modal-form.xtiny, .views-sub-nav > dd .reveal-modal-form.button.xtiny, .views-filter-nav > li button.reveal-modal-form.xtiny, .views-filter-nav > li .reveal-modal-form.button.xtiny, .views-filter-nav > dd button.reveal-modal-form.xtiny, .views-filter-nav > dd .reveal-modal-form.button.xtiny, .anchors-sub-nav > li button.reveal-modal-form.xtiny, .anchors-sub-nav > li .reveal-modal-form.button.xtiny, .anchors-sub-nav > dd button.reveal-modal-form.xtiny, .anchors-sub-nav > dd .reveal-modal-form.button.xtiny {
       left: 0;
       margin: 0 auto;
@@ -33993,7 +33988,7 @@ img.no-image {
       right: 0;
       width: 30rem; } }
   @media only screen and (min-width: 61.3125em) {
-    /* line 245, ../../resources/assets/sass/material/module/_modals.scss */
+    /* line 243, ../../resources/assets/sass/material/module/_modals.scss */
     .reveal-modal-form.tiny, .buttons-sub-nav > li button.reveal-modal-form.tiny, .buttons-sub-nav > li .reveal-modal-form.button.tiny, .buttons-sub-nav > dd button.reveal-modal-form.tiny, .buttons-sub-nav > dd .reveal-modal-form.button.tiny, .views-sub-nav > li button.reveal-modal-form.tiny, .views-sub-nav > li .reveal-modal-form.button.tiny, .views-sub-nav > dd button.reveal-modal-form.tiny, .views-sub-nav > dd .reveal-modal-form.button.tiny, .views-filter-nav > li button.reveal-modal-form.tiny, .views-filter-nav > li .reveal-modal-form.button.tiny, .views-filter-nav > dd button.reveal-modal-form.tiny, .views-filter-nav > dd .reveal-modal-form.button.tiny, .anchors-sub-nav > li button.reveal-modal-form.tiny, .anchors-sub-nav > li .reveal-modal-form.button.tiny, .anchors-sub-nav > dd button.reveal-modal-form.tiny, .anchors-sub-nav > dd .reveal-modal-form.button.tiny {
       left: 0;
       margin: 0 auto;
@@ -34001,7 +33996,7 @@ img.no-image {
       right: 0;
       width: 35.9375rem; } }
   @media only screen and (min-width: 61.3125em) {
-    /* line 246, ../../resources/assets/sass/material/module/_modals.scss */
+    /* line 244, ../../resources/assets/sass/material/module/_modals.scss */
     .reveal-modal-form.xsmall {
       left: 0;
       margin: 0 auto;
@@ -34009,7 +34004,7 @@ img.no-image {
       right: 0;
       width: 41.875rem; } }
   @media only screen and (min-width: 61.3125em) {
-    /* line 247, ../../resources/assets/sass/material/module/_modals.scss */
+    /* line 245, ../../resources/assets/sass/material/module/_modals.scss */
     .reveal-modal-form.small, .buttons-sub-nav > li button.reveal-modal-form.small, .buttons-sub-nav > li .reveal-modal-form.button.small, .buttons-sub-nav > dd button.reveal-modal-form.small, .buttons-sub-nav > dd .reveal-modal-form.button.small, .views-sub-nav > li button.reveal-modal-form.small, .views-sub-nav > li .reveal-modal-form.button.small, .views-sub-nav > dd button.reveal-modal-form.small, .views-sub-nav > dd .reveal-modal-form.button.small, .views-filter-nav > li button.reveal-modal-form.small, .views-filter-nav > li .reveal-modal-form.button.small, .views-filter-nav > dd button.reveal-modal-form.small, .views-filter-nav > dd .reveal-modal-form.button.small, .anchors-sub-nav > li button.reveal-modal-form.small, .anchors-sub-nav > li .reveal-modal-form.button.small, .anchors-sub-nav > dd button.reveal-modal-form.small, .anchors-sub-nav > dd .reveal-modal-form.button.small {
       left: 0;
       margin: 0 auto;
@@ -34017,7 +34012,7 @@ img.no-image {
       right: 0;
       width: 47.875rem; } }
   @media only screen and (min-width: 61.3125em) {
-    /* line 248, ../../resources/assets/sass/material/module/_modals.scss */
+    /* line 246, ../../resources/assets/sass/material/module/_modals.scss */
     .reveal-modal-form.xmedium {
       left: 0;
       margin: 0 auto;
@@ -34025,7 +34020,7 @@ img.no-image {
       right: 0;
       width: 59.875rem; } }
   @media only screen and (min-width: 61.3125em) {
-    /* line 249, ../../resources/assets/sass/material/module/_modals.scss */
+    /* line 247, ../../resources/assets/sass/material/module/_modals.scss */
     .reveal-modal-form.medium, .buttons-sub-nav > li button.reveal-modal-form.medium, .buttons-sub-nav > li .reveal-modal-form.button.medium, .buttons-sub-nav > dd button.reveal-modal-form.medium, .buttons-sub-nav > dd .reveal-modal-form.button.medium, .views-sub-nav > li button.reveal-modal-form.medium, .views-sub-nav > li .reveal-modal-form.button.medium, .views-sub-nav > dd button.reveal-modal-form.medium, .views-sub-nav > dd .reveal-modal-form.button.medium, .views-filter-nav > li button.reveal-modal-form.medium, .views-filter-nav > li .reveal-modal-form.button.medium, .views-filter-nav > dd button.reveal-modal-form.medium, .views-filter-nav > dd .reveal-modal-form.button.medium, .anchors-sub-nav > li button.reveal-modal-form.medium, .anchors-sub-nav > li .reveal-modal-form.button.medium, .anchors-sub-nav > dd button.reveal-modal-form.medium, .anchors-sub-nav > dd .reveal-modal-form.button.medium {
       left: 0;
       margin: 0 auto;
@@ -34033,7 +34028,7 @@ img.no-image {
       right: 0;
       width: 71.875rem; } }
   @media only screen and (min-width: 61.3125em) {
-    /* line 250, ../../resources/assets/sass/material/module/_modals.scss */
+    /* line 248, ../../resources/assets/sass/material/module/_modals.scss */
     .reveal-modal-form.large, .buttons-sub-nav > li button.reveal-modal-form.large, .buttons-sub-nav > li .reveal-modal-form.button.large, .buttons-sub-nav > dd button.reveal-modal-form.large, .buttons-sub-nav > dd .reveal-modal-form.button.large, .views-sub-nav > li button.reveal-modal-form.large, .views-sub-nav > li .reveal-modal-form.button.large, .views-sub-nav > dd button.reveal-modal-form.large, .views-sub-nav > dd .reveal-modal-form.button.large, .views-filter-nav > li button.reveal-modal-form.large, .views-filter-nav > li .reveal-modal-form.button.large, .views-filter-nav > dd button.reveal-modal-form.large, .views-filter-nav > dd .reveal-modal-form.button.large, .anchors-sub-nav > li button.reveal-modal-form.large, .anchors-sub-nav > li .reveal-modal-form.button.large, .anchors-sub-nav > dd button.reveal-modal-form.large, .anchors-sub-nav > dd .reveal-modal-form.button.large {
       left: 0;
       margin: 0 auto;
@@ -34041,14 +34036,14 @@ img.no-image {
       right: 0;
       width: 75rem; } }
   @media only screen and (min-width: 61.3125em) {
-    /* line 251, ../../resources/assets/sass/material/module/_modals.scss */
+    /* line 249, ../../resources/assets/sass/material/module/_modals.scss */
     .reveal-modal-form.xlarge {
       left: 0;
       margin: 0 auto;
       max-width: 75rem;
       right: 0;
       width: 75rem; } }
-  /* line 252, ../../resources/assets/sass/material/module/_modals.scss */
+  /* line 250, ../../resources/assets/sass/material/module/_modals.scss */
   .reveal-modal-form.full {
     top: 5rem;
     left: 0;
@@ -34057,14 +34052,14 @@ img.no-image {
     max-width: 100vw !important;
     margin-left: 0 !important; }
     @media only screen and (min-width: 61.3125em) {
-      /* line 252, ../../resources/assets/sass/material/module/_modals.scss */
+      /* line 250, ../../resources/assets/sass/material/module/_modals.scss */
       .reveal-modal-form.full {
         left: 0;
         margin: 0 auto;
         max-width: 75rem;
         right: 0;
         width: 100vw; } }
-  /* line 263, ../../resources/assets/sass/material/module/_modals.scss */
+  /* line 261, ../../resources/assets/sass/material/module/_modals.scss */
   .reveal-modal-form .close-reveal-modal {
     color: #FFFFFF;
     cursor: pointer;
@@ -34075,49 +34070,49 @@ img.no-image {
     top: 0;
     right: 1.375rem;
     top: 0.1875rem; }
-    /* line 269, ../../resources/assets/sass/material/module/_modals.scss */
+    /* line 267, ../../resources/assets/sass/material/module/_modals.scss */
     .reveal-modal-form .close-reveal-modal:hover, .reveal-modal-form .close-reveal-modal:focus {
       text-decoration: none; }
-    /* line 272, ../../resources/assets/sass/material/module/_modals.scss */
+    /* line 270, ../../resources/assets/sass/material/module/_modals.scss */
     .reveal-modal-form .close-reveal-modal:hover {
       text-shadow: 0px 0px 3px rgba(0, 0, 0, 0.3); }
-  /* line 288, ../../resources/assets/sass/material/module/_modals.scss */
+  /* line 286, ../../resources/assets/sass/material/module/_modals.scss */
   .reveal-modal-form#modal-create-project {
     top: 4.375rem; }
-    /* line 291, ../../resources/assets/sass/material/module/_modals.scss */
+    /* line 289, ../../resources/assets/sass/material/module/_modals.scss */
     .reveal-modal-form#modal-create-project .content-modal {
       padding: 0.9375rem 5.3125rem 1.5rem; }
-  /* line 296, ../../resources/assets/sass/material/module/_modals.scss */
+  /* line 294, ../../resources/assets/sass/material/module/_modals.scss */
   .reveal-modal-form#modal-form-project, .reveal-modal-form.modal-form-resource {
     position: fixed;
     height: 100%;
     overflow-y: auto;
     top: 0px !important; }
-    /* line 302, ../../resources/assets/sass/material/module/_modals.scss */
+    /* line 300, ../../resources/assets/sass/material/module/_modals.scss */
     .reveal-modal-form#modal-form-project .content-modal, .reveal-modal-form.modal-form-resource .content-modal {
       padding-top: 3.75rem; }
-      /* line 306, ../../resources/assets/sass/material/module/_modals.scss */
+      /* line 304, ../../resources/assets/sass/material/module/_modals.scss */
       .reveal-modal-form#modal-form-project .content-modal .alert-box-tp, .reveal-modal-form.modal-form-resource .content-modal .alert-box-tp {
         position: absolute; }
-  /* line 312, ../../resources/assets/sass/material/module/_modals.scss */
+  /* line 310, ../../resources/assets/sass/material/module/_modals.scss */
   .reveal-modal-form#modal-login {
     position: fixed;
     height: auto;
     max-height: 80%;
     top: 15% !important; }
-    /* line 319, ../../resources/assets/sass/material/module/_modals.scss */
+    /* line 317, ../../resources/assets/sass/material/module/_modals.scss */
     .reveal-modal-form#modal-login .content-modal {
       height: 100%; }
-    /* line 324, ../../resources/assets/sass/material/module/_modals.scss */
+    /* line 322, ../../resources/assets/sass/material/module/_modals.scss */
     .reveal-modal-form#modal-login .close-reveal-modal {
       color: #8E8E8E; }
-  /* line 330, ../../resources/assets/sass/material/module/_modals.scss */
+  /* line 328, ../../resources/assets/sass/material/module/_modals.scss */
   .reveal-modal-form#modal-base-create-entity {
     position: fixed;
     height: 80%;
     overflow: hidden;
     top: 5.625rem !important; }
-    /* line 336, ../../resources/assets/sass/material/module/_modals.scss */
+    /* line 334, ../../resources/assets/sass/material/module/_modals.scss */
     .reveal-modal-form#modal-base-create-entity .content-modal {
       position: absolute;
       top: 7.5rem;
@@ -34126,7 +34121,7 @@ img.no-image {
       overflow-y: auto;
       height: auto;
       padding-bottom: 0; }
-    /* line 346, ../../resources/assets/sass/material/module/_modals.scss */
+    /* line 344, ../../resources/assets/sass/material/module/_modals.scss */
     .reveal-modal-form#modal-base-create-entity .footer-modal {
       position: absolute;
       bottom: 0px;
@@ -34137,55 +34132,55 @@ img.no-image {
       -moz-box-sizing: border-box;
       -webkit-box-sizing: border-box;
       box-sizing: border-box; }
-    /* line 356, ../../resources/assets/sass/material/module/_modals.scss */
+    /* line 354, ../../resources/assets/sass/material/module/_modals.scss */
     .reveal-modal-form#modal-base-create-entity #content-modal-create-entity {
       position: static !important; }
-      /* line 358, ../../resources/assets/sass/material/module/_modals.scss */
+      /* line 356, ../../resources/assets/sass/material/module/_modals.scss */
       .reveal-modal-form#modal-base-create-entity #content-modal-create-entity > form {
         position: static !important; }
   @media only screen and (min-width: 0) and (max-width: 30em), only screen and (max-width: 40em) {
-    /* line 228, ../../resources/assets/sass/material/module/_modals.scss */
+    /* line 226, ../../resources/assets/sass/material/module/_modals.scss */
     .reveal-modal-form {
       top: 0px !important; }
-      /* line 365, ../../resources/assets/sass/material/module/_modals.scss */
+      /* line 363, ../../resources/assets/sass/material/module/_modals.scss */
       .reveal-modal-form.is-fixed, .reveal-modal-form#modal-form-project:not(.no-fixed), .reveal-modal-form.modal-form-resource:not(.no-fixed), .reveal-modal-form#modal-login:not(.no-fixed), .reveal-modal-form#modal-base-create-entity:not(.no-fixed) {
         top: 0px !important; } }
 
-/* line 378, ../../resources/assets/sass/material/module/_modals.scss */
+/* line 376, ../../resources/assets/sass/material/module/_modals.scss */
 .dialog-confirm {
   position: fixed;
   top: 25% !important;
   z-index: 1020; }
-  /* line 383, ../../resources/assets/sass/material/module/_modals.scss */
+  /* line 381, ../../resources/assets/sass/material/module/_modals.scss */
   .dialog-confirm p {
     margin-bottom: 0.625rem; }
 
-/* line 392, ../../resources/assets/sass/material/module/_modals.scss */
+/* line 390, ../../resources/assets/sass/material/module/_modals.scss */
 .modal-basic-jq {
   z-index: 1010;
   padding: 0px;
   border-radius: 0px;
   border: none; }
-  /* line 399, ../../resources/assets/sass/material/module/_modals.scss */
+  /* line 397, ../../resources/assets/sass/material/module/_modals.scss */
   .modal-basic-jq img.image-to-crop {
     margin: 0 auto;
     width: 100%;
     height: auto; }
-  /* line 405, ../../resources/assets/sass/material/module/_modals.scss */
+  /* line 403, ../../resources/assets/sass/material/module/_modals.scss */
   .modal-basic-jq .jcrop-holder {
     margin-left: auto;
     margin-right: auto; }
-  /* line 412, ../../resources/assets/sass/material/module/_modals.scss */
+  /* line 410, ../../resources/assets/sass/material/module/_modals.scss */
   .modal-basic-jq .ui-dialog-titlebar {
     border-radius: 0px;
     border: none; }
-    /* line 417, ../../resources/assets/sass/material/module/_modals.scss */
+    /* line 415, ../../resources/assets/sass/material/module/_modals.scss */
     .modal-basic-jq .ui-dialog-titlebar .ui-dialog-title {
       font-family: "San Francisco", "Helvetica Neue", Helvetica, Roboto, Arial, sans-serif;
       font-size: 0.875rem;
       font-weight: 600;
       text-transform: uppercase; }
-    /* line 427, ../../resources/assets/sass/material/module/_modals.scss */
+    /* line 425, ../../resources/assets/sass/material/module/_modals.scss */
     .modal-basic-jq .ui-dialog-titlebar .ui-dialog-titlebar-close {
       background: transparent;
       border-radius: 0px;
@@ -34196,7 +34191,7 @@ img.no-image {
       -webkit-transition: all 5s ease-in;
       -webkit-transition-delay: 0s;
       transition: all 5s ease-in 0s; }
-      /* line 436, ../../resources/assets/sass/material/module/_modals.scss */
+      /* line 434, ../../resources/assets/sass/material/module/_modals.scss */
       .modal-basic-jq .ui-dialog-titlebar .ui-dialog-titlebar-close:before {
         display: inline-block;
         font: normal normal normal 14px/1 FontAwesome;
@@ -34207,22 +34202,22 @@ img.no-image {
         transform: translate(0, 0);
         content: "";
         color: #acacac; }
-      /* line 443, ../../resources/assets/sass/material/module/_modals.scss */
+      /* line 441, ../../resources/assets/sass/material/module/_modals.scss */
       .modal-basic-jq .ui-dialog-titlebar .ui-dialog-titlebar-close:hover:before, .modal-basic-jq .ui-dialog-titlebar .ui-dialog-titlebar-close:focus:before {
         color: #bdbdbd; }
-  /* line 450, ../../resources/assets/sass/material/module/_modals.scss */
+  /* line 448, ../../resources/assets/sass/material/module/_modals.scss */
   .modal-basic-jq .alert-box-tp {
     position: absolute;
     top: 0px; }
 
-/* line 458, ../../resources/assets/sass/material/module/_modals.scss */
+/* line 456, ../../resources/assets/sass/material/module/_modals.scss */
 .alertify-cover {
   background: #000000;
   background: rgba(0, 0, 0, 0.45);
   filter: progid:DXImageTransform.Microsoft.Alpha(enabled=false);
   opacity: 1; }
 
-/* line 463, ../../resources/assets/sass/material/module/_modals.scss */
+/* line 461, ../../resources/assets/sass/material/module/_modals.scss */
 .alertify {
   background-color: #EDEDED;
   padding: 0px;
@@ -34230,7 +34225,7 @@ img.no-image {
   border-radius: 0px;
   border: none; }
   @media only screen and (min-width: 61.3125em) {
-    /* line 463, ../../resources/assets/sass/material/module/_modals.scss */
+    /* line 461, ../../resources/assets/sass/material/module/_modals.scss */
     .alertify {
       left: 0;
       margin: 0 auto;
@@ -34238,22 +34233,22 @@ img.no-image {
       right: 0;
       width: 40%; } }
   @media only screen and (min-width: 61.3125em) {
-    /* line 463, ../../resources/assets/sass/material/module/_modals.scss */
+    /* line 461, ../../resources/assets/sass/material/module/_modals.scss */
     .alertify {
       top: 6.25rem; } }
-  /* line 476, ../../resources/assets/sass/material/module/_modals.scss */
+  /* line 474, ../../resources/assets/sass/material/module/_modals.scss */
   .alertify .alertify-dialog {
     padding: 0.9375rem; }
-  /* line 482, ../../resources/assets/sass/material/module/_modals.scss */
+  /* line 480, ../../resources/assets/sass/material/module/_modals.scss */
   .alertify .alertify-inner .alertify-message {
     text-align: left;
     font-family: "San Francisco", "Helvetica Neue", Helvetica, Roboto, Arial, sans-serif;
     font-size: 1rem;
     color: #2E2E2E; }
-  /* line 491, ../../resources/assets/sass/material/module/_modals.scss */
+  /* line 489, ../../resources/assets/sass/material/module/_modals.scss */
   .alertify .alertify-inner .alertify-buttons {
     text-align: right; }
-    /* line 494, ../../resources/assets/sass/material/module/_modals.scss */
+    /* line 492, ../../resources/assets/sass/material/module/_modals.scss */
     .alertify .alertify-inner .alertify-buttons .alertify-button {
       border: none;
       background-color: #FFFFFF;
@@ -44357,7 +44352,7 @@ ul.list-circles-entrepreneurship {
 
 /* line 343, ../../resources/assets/sass/material/module/_forms.scss */
 form .panel-section-form {
-  margin: 0.3125rem 0 1.25rem;
+  margin: 0.3125rem 0;
   border: none;
   background-color: #FBFBFB;
   padding: 1.5625rem 1.25rem; }
@@ -44445,25 +44440,25 @@ form input, form textarea, form select {
   /* line 456, ../../resources/assets/sass/material/module/_forms.scss */
   form input:focus, form textarea:focus, form select:focus {
     outline: none; }
-  /* line 61, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 61, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:-moz-placeholder, form textarea:-moz-placeholder, form select:-moz-placeholder {
     font-size: 0.875rem;
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 64, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 64, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input::-moz-placeholder, form textarea::-moz-placeholder, form select::-moz-placeholder {
     font-size: 0.875rem;
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 67, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 67, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:-ms-input-placeholder, form textarea:-ms-input-placeholder, form select:-ms-input-placeholder {
     font-size: 0.875rem;
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 56, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 56, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input::-webkit-input-placeholder, form textarea::-webkit-input-placeholder, form select::-webkit-input-placeholder {
     font-size: 0.875rem;
     font-weight: 200;
@@ -49050,7 +49045,7 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
   /* line 51, ../../resources/assets/sass/landing/module/_modals.scss */
   #modal-login-email ul.links-recoverpass > li a {
     text-decoration: none; }
-    /* line 4, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+    /* line 4, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
     #modal-login-email ul.links-recoverpass > li a:hover, #modal-login-email ul.links-recoverpass > li a:focus {
       text-decoration: underline; }
 
@@ -49428,43 +49423,6 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
       -ms-transform: translate(-50%, 0);
       -webkit-transform: translate(-50%, 0);
       transform: translate(-50%, 0); } }
-
-/* line 243, ../../resources/assets/sass/landing/module/_slicks.scss */
-.slick-slider-testimonial {
-  position: relative; }
-  /* line 246, ../../resources/assets/sass/landing/module/_slicks.scss */
-  .slick-slider-testimonial .slick-prev, .slick-slider-testimonial .slick-next {
-    border-top: 1px solid #888888;
-    position: absolute;
-    overflow: hidden;
-    display: inline-block;
-    font-size: 8px;
-    /*set the size for arrow*/
-    width: 4em;
-    height: 4em;
-    cursor: pointer; }
-    /* line 256, ../../resources/assets/sass/landing/module/_slicks.scss */
-    .slick-slider-testimonial .slick-prev:before, .slick-slider-testimonial .slick-next:before {
-      content: ''; }
-    /* line 260, ../../resources/assets/sass/landing/module/_slicks.scss */
-    .slick-slider-testimonial .slick-prev:hover, .slick-slider-testimonial .slick-next:hover {
-      border-top-color: #37d146; }
-  /* line 266, ../../resources/assets/sass/landing/module/_slicks.scss */
-  .slick-slider-testimonial .slick-prev {
-    left: 0;
-    border-left: 1px solid #888888;
-    transform: rotate(-45deg); }
-    /* line 271, ../../resources/assets/sass/landing/module/_slicks.scss */
-    .slick-slider-testimonial .slick-prev:hover {
-      border-left-color: #37d146; }
-  /* line 276, ../../resources/assets/sass/landing/module/_slicks.scss */
-  .slick-slider-testimonial .slick-next {
-    right: 0;
-    border-right: 1px solid #888888;
-    transform: rotate(45deg); }
-    /* line 281, ../../resources/assets/sass/landing/module/_slicks.scss */
-    .slick-slider-testimonial .slick-next:hover {
-      border-right-color: #37d146; }
 
 /* line 5, ../../resources/assets/sass/landing/layout/sections/_general.scss */
 #main-land .section-land .title-section-land {
@@ -51273,19 +51231,16 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
 #main-land #news-land {
   background-color: #F5F5F5; }
   /* line 6, ../../resources/assets/sass/landing/layout/sections/_news-land.scss */
-  #main-land #news-land .title-section-land {
-    text-align: center; }
-  /* line 10, ../../resources/assets/sass/landing/layout/sections/_news-land.scss */
   #main-land #news-land ul.list-news-land {
     overflow: hidden;
     background-color: transparent; }
-    /* line 16, ../../resources/assets/sass/landing/layout/sections/_news-land.scss */
+    /* line 12, ../../resources/assets/sass/landing/layout/sections/_news-land.scss */
     #main-land #news-land ul.list-news-land li.item-news .news-item-land {
       background-color: #FBFBFB; }
-      /* line 18, ../../resources/assets/sass/landing/layout/sections/_news-land.scss */
+      /* line 14, ../../resources/assets/sass/landing/layout/sections/_news-land.scss */
       #main-land #news-land ul.list-news-land li.item-news .news-item-land:hover {
         background-color: #FFFFFF; }
-      /* line 22, ../../resources/assets/sass/landing/layout/sections/_news-land.scss */
+      /* line 18, ../../resources/assets/sass/landing/layout/sections/_news-land.scss */
       #main-land #news-land ul.list-news-land li.item-news .news-item-land .news-item-title {
         background-color: transparent;
         overflow: hidden;
@@ -51293,26 +51248,26 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
         height: 4.6875rem;
         padding: 0.375rem 0.5rem 0;
         margin: 0; }
-      /* line 30, ../../resources/assets/sass/landing/layout/sections/_news-land.scss */
+      /* line 26, ../../resources/assets/sass/landing/layout/sections/_news-land.scss */
       #main-land #news-land ul.list-news-land li.item-news .news-item-land .news-image-land {
         background-color: transparent; }
-        /* line 33, ../../resources/assets/sass/landing/layout/sections/_news-land.scss */
+        /* line 29, ../../resources/assets/sass/landing/layout/sections/_news-land.scss */
         #main-land #news-land ul.list-news-land li.item-news .news-item-land .news-image-land img {
           border-radius: 3px 3px 0 0;
           width: 100%;
           height: auto; }
-      /* line 39, ../../resources/assets/sass/landing/layout/sections/_news-land.scss */
+      /* line 35, ../../resources/assets/sass/landing/layout/sections/_news-land.scss */
       #main-land #news-land ul.list-news-land li.item-news .news-item-land .news-description-land {
         background-color: transparent;
         margin: 0;
         padding-bottom: 0; }
-      /* line 50, ../../resources/assets/sass/landing/layout/sections/_news-land.scss */
+      /* line 46, ../../resources/assets/sass/landing/layout/sections/_news-land.scss */
       #main-land #news-land ul.list-news-land li.item-news .news-item-land .bottom-item-list {
         border: none;
         background-color: transparent;
         margin: 0 0 0.625rem 0;
         padding-top: 0.25rem; }
-        /* line 55, ../../resources/assets/sass/landing/layout/sections/_news-land.scss */
+        /* line 51, ../../resources/assets/sass/landing/layout/sections/_news-land.scss */
         #main-land #news-land ul.list-news-land li.item-news .news-item-land .bottom-item-list .news-bottom-land {
           border: 0;
           padding: 0 0.5rem;
@@ -51322,47 +51277,44 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
 #main-land #events-land {
   background-color: #FBFBFB; }
   /* line 7, ../../resources/assets/sass/landing/layout/sections/_events-land.scss */
-  #main-land #events-land .title-section-land {
-    text-align: center; }
-  /* line 11, ../../resources/assets/sass/landing/layout/sections/_events-land.scss */
   #main-land #events-land ul.list-events-land {
     overflow: hidden;
     background-color: transparent; }
-    /* line 17, ../../resources/assets/sass/landing/layout/sections/_events-land.scss */
+    /* line 13, ../../resources/assets/sass/landing/layout/sections/_events-land.scss */
     #main-land #events-land ul.list-events-land li.item-events .events-item-land {
       background-color: #FFFFFF; }
-      /* line 20, ../../resources/assets/sass/landing/layout/sections/_events-land.scss */
+      /* line 16, ../../resources/assets/sass/landing/layout/sections/_events-land.scss */
       #main-land #events-land ul.list-events-land li.item-events .events-item-land:hover {
         background-color: #FFFFFF; }
-      /* line 24, ../../resources/assets/sass/landing/layout/sections/_events-land.scss */
+      /* line 20, ../../resources/assets/sass/landing/layout/sections/_events-land.scss */
       #main-land #events-land ul.list-events-land li.item-events .events-item-land .events-title-land {
         background-color: transparent;
         overflow: hidden;
         height: 4.6875rem;
         padding: 1.25rem 1.25rem 0;
         margin: 0; }
-        /* line 31, ../../resources/assets/sass/landing/layout/sections/_events-land.scss */
+        /* line 27, ../../resources/assets/sass/landing/layout/sections/_events-land.scss */
         #main-land #events-land ul.list-events-land li.item-events .events-item-land .events-title-land .events-title-anchor-land {
           font-size: 1.3125rem;
           font-weight: 100; }
-      /* line 39, ../../resources/assets/sass/landing/layout/sections/_events-land.scss */
+      /* line 35, ../../resources/assets/sass/landing/layout/sections/_events-land.scss */
       #main-land #events-land ul.list-events-land li.item-events .events-item-land .event-date {
         font-size: 2rem;
         font-weight: 300;
         padding: 1.25rem 1.25rem 0; }
-        /* line 46, ../../resources/assets/sass/landing/layout/sections/_events-land.scss */
+        /* line 42, ../../resources/assets/sass/landing/layout/sections/_events-land.scss */
         #main-land #events-land ul.list-events-land li.item-events .events-item-land .event-date .event-date-month-year {
           padding-bottom: 1.25rem;
           position: relative;
           line-height: 1; }
-          /* line 51, ../../resources/assets/sass/landing/layout/sections/_events-land.scss */
+          /* line 47, ../../resources/assets/sass/landing/layout/sections/_events-land.scss */
           #main-land #events-land ul.list-events-land li.item-events .events-item-land .event-date .event-date-month-year .event-date-month,
           #main-land #events-land ul.list-events-land li.item-events .events-item-land .event-date .event-date-month-year .event-date-year {
             display: inline-block;
             font-size: 1rem;
             font-weight: 200;
             color: #AAAAAA; }
-          /* line 61, ../../resources/assets/sass/landing/layout/sections/_events-land.scss */
+          /* line 57, ../../resources/assets/sass/landing/layout/sections/_events-land.scss */
           #main-land #events-land ul.list-events-land li.item-events .events-item-land .event-date .event-date-month-year:after {
             content: "";
             display: inline-block;
@@ -51371,20 +51323,20 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
             position: absolute;
             left: 0;
             bottom: 0; }
-        /* line 72, ../../resources/assets/sass/landing/layout/sections/_events-land.scss */
+        /* line 68, ../../resources/assets/sass/landing/layout/sections/_events-land.scss */
         #main-land #events-land ul.list-events-land li.item-events .events-item-land .event-date .event-date-day {
           font-size: 2rem;
           font-weight: 200;
           color: #AAAAAA; }
-          /* line 79, ../../resources/assets/sass/landing/layout/sections/_events-land.scss */
+          /* line 75, ../../resources/assets/sass/landing/layout/sections/_events-land.scss */
           #main-land #events-land ul.list-events-land li.item-events .events-item-land .event-date .event-date-day b {
             color: #555555; }
-      /* line 86, ../../resources/assets/sass/landing/layout/sections/_events-land.scss */
+      /* line 82, ../../resources/assets/sass/landing/layout/sections/_events-land.scss */
       #main-land #events-land ul.list-events-land li.item-events .events-item-land .event-place {
         height: 6.4375rem;
         overflow: hidden;
         padding: 1.25rem 1.25rem 1.25rem; }
-        /* line 91, ../../resources/assets/sass/landing/layout/sections/_events-land.scss */
+        /* line 87, ../../resources/assets/sass/landing/layout/sections/_events-land.scss */
         #main-land #events-land ul.list-events-land li.item-events .events-item-land .event-place .place {
           color: #777777;
           font-size: 0.875rem;
@@ -51396,20 +51348,17 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
 #main-land #programs-land {
   background-color: #F2F2F2; }
   /* line 7, ../../resources/assets/sass/landing/layout/sections/_programs-land.scss */
-  #main-land #programs-land .title-section-land {
-    text-align: center; }
-  /* line 11, ../../resources/assets/sass/landing/layout/sections/_programs-land.scss */
   #main-land #programs-land ul.list-programs-land {
     overflow: hidden;
     background-color: transparent; }
-    /* line 15, ../../resources/assets/sass/landing/layout/sections/_programs-land.scss */
+    /* line 11, ../../resources/assets/sass/landing/layout/sections/_programs-land.scss */
     #main-land #programs-land ul.list-programs-land li.item-programs {
       padding: 0 0.8125rem; }
-      /* line 18, ../../resources/assets/sass/landing/layout/sections/_programs-land.scss */
+      /* line 14, ../../resources/assets/sass/landing/layout/sections/_programs-land.scss */
       #main-land #programs-land ul.list-programs-land li.item-programs .programs-item-land {
         background-color: #FBFBFB;
         padding: 1.875rem; }
-        /* line 22, ../../resources/assets/sass/landing/layout/sections/_programs-land.scss */
+        /* line 18, ../../resources/assets/sass/landing/layout/sections/_programs-land.scss */
         #main-land #programs-land ul.list-programs-land li.item-programs .programs-item-land:hover {
           background-color: #FFFFFF;
           box-shadow: 4px 4px 8px #CCCCCC;
@@ -51417,7 +51366,7 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
           -o-transition: all 300ms ease-out;
           -webkit-transition: all 300ms ease-out;
           transition: all 300ms ease-out; }
-        /* line 32, ../../resources/assets/sass/landing/layout/sections/_programs-land.scss */
+        /* line 28, ../../resources/assets/sass/landing/layout/sections/_programs-land.scss */
         #main-land #programs-land ul.list-programs-land li.item-programs .programs-item-land .programs-call-category-title {
           color: #555555;
           font-weight: 700;
@@ -51425,7 +51374,7 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
           padding-bottom: 1.6875rem;
           position: relative;
           margin-bottom: 0; }
-          /* line 40, ../../resources/assets/sass/landing/layout/sections/_programs-land.scss */
+          /* line 36, ../../resources/assets/sass/landing/layout/sections/_programs-land.scss */
           #main-land #programs-land ul.list-programs-land li.item-programs .programs-item-land .programs-call-category-title:after {
             content: "";
             display: inline-block;
@@ -51434,33 +51383,30 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
             position: absolute;
             left: 0;
             bottom: 0; }
-        /* line 51, ../../resources/assets/sass/landing/layout/sections/_programs-land.scss */
+        /* line 47, ../../resources/assets/sass/landing/layout/sections/_programs-land.scss */
         #main-land #programs-land ul.list-programs-land li.item-programs .programs-item-land .programs-title {
           height: 7.1875rem;
           overflow: hidden;
           padding-top: 1.125rem;
           margin-bottom: 1.25rem; }
-          /* line 57, ../../resources/assets/sass/landing/layout/sections/_programs-land.scss */
+          /* line 53, ../../resources/assets/sass/landing/layout/sections/_programs-land.scss */
           #main-land #programs-land ul.list-programs-land li.item-programs .programs-item-land .programs-title .programs-title-anchor-land {
             font-size: 1.5rem;
             font-weight: 100;
             line-height: 1.4; }
-        /* line 66, ../../resources/assets/sass/landing/layout/sections/_programs-land.scss */
+        /* line 62, ../../resources/assets/sass/landing/layout/sections/_programs-land.scss */
         #main-land #programs-land ul.list-programs-land li.item-programs .programs-item-land .programs-call-date {
           color: #888888;
           font-size: 0.875rem; }
-          /* line 69, ../../resources/assets/sass/landing/layout/sections/_programs-land.scss */
+          /* line 65, ../../resources/assets/sass/landing/layout/sections/_programs-land.scss */
           #main-land #programs-land ul.list-programs-land li.item-programs .programs-item-land .programs-call-date b {
             color: #444444; }
-        /* line 74, ../../resources/assets/sass/landing/layout/sections/_programs-land.scss */
+        /* line 70, ../../resources/assets/sass/landing/layout/sections/_programs-land.scss */
         #main-land #programs-land ul.list-programs-land li.item-programs .programs-item-land .view-programs-cta {
           display: inline-block;
           margin-top: 1.25rem; }
 
-/* line 5, ../../resources/assets/sass/landing/layout/sections/_partners-land.scss */
-#main-land #partners-land .title-section-land {
-  text-align: center; }
-/* line 9, ../../resources/assets/sass/landing/layout/sections/_partners-land.scss */
+/* line 4, ../../resources/assets/sass/landing/layout/sections/_partners-land.scss */
 #main-land #partners-land .partners-section-title {
   font-weight: 100;
   font-size: 2.125rem; }
@@ -51469,31 +51415,28 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
 #main-land #projects-land {
   background-color: #F5F5F5; }
   /* line 6, ../../resources/assets/sass/landing/layout/sections/_projects-land.scss */
-  #main-land #projects-land .title-section-land {
-    text-align: center; }
-  /* line 10, ../../resources/assets/sass/landing/layout/sections/_projects-land.scss */
   #main-land #projects-land .feature-project-boxes {
     background-color: #FBFBFB;
     position: relative; }
-    /* line 13, ../../resources/assets/sass/landing/layout/sections/_projects-land.scss */
+    /* line 9, ../../resources/assets/sass/landing/layout/sections/_projects-land.scss */
     #main-land #projects-land .feature-project-boxes:hover {
       background-color: #FFFFFF; }
-    /* line 18, ../../resources/assets/sass/landing/layout/sections/_projects-land.scss */
+    /* line 14, ../../resources/assets/sass/landing/layout/sections/_projects-land.scss */
     #main-land #projects-land .feature-project-boxes .flex-video iframe {
       border-radius: 3px 3px 0 0; }
-    /* line 23, ../../resources/assets/sass/landing/layout/sections/_projects-land.scss */
+    /* line 19, ../../resources/assets/sass/landing/layout/sections/_projects-land.scss */
     #main-land #projects-land .feature-project-boxes .feature-project-title-box {
       margin-bottom: 1.5625rem;
       padding: 0 1.25rem;
       text-overflow: ellipsis;
       overflow: hidden;
       height: 60px; }
-      /* line 30, ../../resources/assets/sass/landing/layout/sections/_projects-land.scss */
+      /* line 26, ../../resources/assets/sass/landing/layout/sections/_projects-land.scss */
       #main-land #projects-land .feature-project-boxes .feature-project-title-box .feature-project-title {
         color: #666666;
         font-weight: 200;
         font-size: 1.125rem; }
-        /* line 35, ../../resources/assets/sass/landing/layout/sections/_projects-land.scss */
+        /* line 31, ../../resources/assets/sass/landing/layout/sections/_projects-land.scss */
         #main-land #projects-land .feature-project-boxes .feature-project-title-box .feature-project-title:hover {
           color: #56D1E6; }
 
@@ -51501,9 +51444,6 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
 #main-land #team-land {
   background-color: #F7F7F7; }
   /* line 7, ../../resources/assets/sass/landing/layout/sections/_team-land.scss */
-  #main-land #team-land .title-section-land {
-    text-align: center; }
-  /* line 11, ../../resources/assets/sass/landing/layout/sections/_team-land.scss */
   #main-land #team-land .team-member-box {
     padding: 1.25rem;
     -moz-box-shadow: none;
@@ -51512,7 +51452,7 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
     -moz-border-radius: 4px;
     -webkit-border-radius: 4px;
     border-radius: 4px; }
-    /* line 16, ../../resources/assets/sass/landing/layout/sections/_team-land.scss */
+    /* line 12, ../../resources/assets/sass/landing/layout/sections/_team-land.scss */
     #main-land #team-land .team-member-box:hover {
       background-color: #FFFFFF;
       -moz-box-shadow: 4px 4px 8px #CCCCCC;
@@ -51522,16 +51462,16 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
       -o-transition: all 300ms ease-out;
       -webkit-transition: all 300ms ease-out;
       transition: all 300ms ease-out; }
-    /* line 22, ../../resources/assets/sass/landing/layout/sections/_team-land.scss */
+    /* line 18, ../../resources/assets/sass/landing/layout/sections/_team-land.scss */
     #main-land #team-land .team-member-box .team-member-img {
       margin-bottom: 1.25rem; }
-    /* line 26, ../../resources/assets/sass/landing/layout/sections/_team-land.scss */
+    /* line 22, ../../resources/assets/sass/landing/layout/sections/_team-land.scss */
     #main-land #team-land .team-member-box .team-member-name {
       color: #AAAAAA;
       font-size: 1.125rem;
       font-weight: 200;
       margin-bottom: 1.25rem; }
-    /* line 33, ../../resources/assets/sass/landing/layout/sections/_team-land.scss */
+    /* line 29, ../../resources/assets/sass/landing/layout/sections/_team-land.scss */
     #main-land #team-land .team-member-box .team-member-profession {
       color: #888888;
       font-size: 0.875rem;
@@ -51539,7 +51479,7 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
       font-style: italic;
       height: 38px;
       margin-bottom: 1.25rem; }
-    /* line 42, ../../resources/assets/sass/landing/layout/sections/_team-land.scss */
+    /* line 38, ../../resources/assets/sass/landing/layout/sections/_team-land.scss */
     #main-land #team-land .team-member-box .team-member-description {
       color: #555555;
       font-size: 0.875rem;
@@ -53750,10 +53690,6 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
 .content-modal #login-section.wrapper-signin {
   background-image: none; }
 
-/* line 2, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-header.scss */
-#wrapper-land.wrapper-fundacionterpel #header-land {
-  background-color: rgba(255, 255, 255, 0.8); }
-
 /* line 1, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-banner.scss */
 #wrapper-land.wrapper-fundacionterpel {
   /*
@@ -53941,851 +53877,6 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
   #wrapper-land.wrapper-fundacionterpel #institution-description .share {
     color: #1f97d6; }
 
-/* line 2, ../../resources/assets/sass/landing/layout/sections/reb/_reb-header.scss */
-#wrapper-land.wrapper-redemprendedoresbavaria #header-land {
-  background-color: rgba(255, 255, 255, 0.8); }
-
-/* line 1, ../../resources/assets/sass/landing/layout/sections/reb/_reb-banner.scss */
-#wrapper-land.wrapper-redemprendedoresbavaria {
-  /*
-  * Banner landing
-  * ---------------
-  */ }
-  @media only screen and (min-width: 0) {
-    /* line 9, ../../resources/assets/sass/landing/layout/sections/reb/_reb-banner.scss */
-    #wrapper-land.wrapper-redemprendedoresbavaria #banner-land-top .content-image-banner {
-      background-image: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/redbavaria/reb-df-header-480x289.jpg");
-      background-size: 100%;
-      height: 19.375rem; } }
-  @media only screen and (min-width: 40.063em) {
-    /* line 9, ../../resources/assets/sass/landing/layout/sections/reb/_reb-banner.scss */
-    #wrapper-land.wrapper-redemprendedoresbavaria #banner-land-top .content-image-banner {
-      background-image: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/redbavaria/reb-df-header-980x416.jpg");
-      background-size: 100%;
-      height: 25rem; } }
-  @media only screen and (min-width: 61.3125em) {
-    /* line 9, ../../resources/assets/sass/landing/layout/sections/reb/_reb-banner.scss */
-    #wrapper-land.wrapper-redemprendedoresbavaria #banner-land-top .content-image-banner {
-      background-image: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/redbavaria/reb-df-header-1920x840.jpg");
-      height: 35rem; } }
-  /* line 30, ../../resources/assets/sass/landing/layout/sections/reb/_reb-banner.scss */
-  #wrapper-land.wrapper-redemprendedoresbavaria #banner-land-top .content-banner {
-    margin-top: -6.375rem; }
-
-/* line 2, ../../resources/assets/sass/landing/layout/sections/reb/_reb-entrepreneurship.scss */
-#wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship {
-  background-color: #F5F5F5; }
-  @media only screen and (min-width: 0) {
-    /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
-    #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.mobile-block-grid-1 {
-      margin-left: -0.625rem;
-      margin-right: -0.625rem; }
-      /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.mobile-block-grid-1 > li:nth-of-type(n) {
-        padding: 0 0.625rem 1.25rem; }
-      /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.mobile-block-grid-1 > li:nth-of-type(1n+1) {
-        padding-right: 0.625rem; }
-      /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.mobile-block-grid-1 > li:nth-of-type(1n+1) {
-        padding-left: 0.625rem; }
-    /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
-    #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.mobile-block-grid-2 {
-      margin-left: -0.625rem;
-      margin-right: -0.625rem; }
-      /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.mobile-block-grid-2 > li:nth-of-type(n) {
-        padding: 0 0.625rem 1.25rem; }
-      /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.mobile-block-grid-2 > li:nth-of-type(2n+2) {
-        padding-right: 0.625rem; }
-      /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.mobile-block-grid-2 > li:nth-of-type(2n+1) {
-        padding-left: 0.625rem; }
-    /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
-    #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.mobile-block-grid-3 {
-      margin-left: -0.625rem;
-      margin-right: -0.625rem; }
-      /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.mobile-block-grid-3 > li:nth-of-type(n) {
-        padding: 0 0.625rem 1.25rem; }
-      /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.mobile-block-grid-3 > li:nth-of-type(3n+3) {
-        padding-right: 0.625rem; }
-      /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.mobile-block-grid-3 > li:nth-of-type(3n+1) {
-        padding-left: 0.625rem; }
-    /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
-    #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.mobile-block-grid-4 {
-      margin-left: -0.625rem;
-      margin-right: -0.625rem; }
-      /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.mobile-block-grid-4 > li:nth-of-type(n) {
-        padding: 0 0.625rem 1.25rem; }
-      /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.mobile-block-grid-4 > li:nth-of-type(4n+4) {
-        padding-right: 0.625rem; }
-      /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.mobile-block-grid-4 > li:nth-of-type(4n+1) {
-        padding-left: 0.625rem; }
-    /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
-    #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.mobile-block-grid-5 {
-      margin-left: -0.625rem;
-      margin-right: -0.625rem; }
-      /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.mobile-block-grid-5 > li:nth-of-type(n) {
-        padding: 0 0.625rem 1.25rem; }
-      /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.mobile-block-grid-5 > li:nth-of-type(5n+5) {
-        padding-right: 0.625rem; }
-      /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.mobile-block-grid-5 > li:nth-of-type(5n+1) {
-        padding-left: 0.625rem; }
-    /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
-    #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.mobile-block-grid-6 {
-      margin-left: -0.625rem;
-      margin-right: -0.625rem; }
-      /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.mobile-block-grid-6 > li:nth-of-type(n) {
-        padding: 0 0.625rem 1.25rem; }
-      /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.mobile-block-grid-6 > li:nth-of-type(6n+6) {
-        padding-right: 0.625rem; }
-      /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.mobile-block-grid-6 > li:nth-of-type(6n+1) {
-        padding-left: 0.625rem; }
-    /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
-    #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.mobile-block-grid-7 {
-      margin-left: -0.625rem;
-      margin-right: -0.625rem; }
-      /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.mobile-block-grid-7 > li:nth-of-type(n) {
-        padding: 0 0.625rem 1.25rem; }
-      /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.mobile-block-grid-7 > li:nth-of-type(7n+7) {
-        padding-right: 0.625rem; }
-      /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.mobile-block-grid-7 > li:nth-of-type(7n+1) {
-        padding-left: 0.625rem; }
-    /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
-    #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.mobile-block-grid-8 {
-      margin-left: -0.625rem;
-      margin-right: -0.625rem; }
-      /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.mobile-block-grid-8 > li:nth-of-type(n) {
-        padding: 0 0.625rem 1.25rem; }
-      /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.mobile-block-grid-8 > li:nth-of-type(8n+8) {
-        padding-right: 0.625rem; }
-      /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.mobile-block-grid-8 > li:nth-of-type(8n+1) {
-        padding-left: 0.625rem; }
-    /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
-    #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.mobile-block-grid-9 {
-      margin-left: -0.625rem;
-      margin-right: -0.625rem; }
-      /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.mobile-block-grid-9 > li:nth-of-type(n) {
-        padding: 0 0.625rem 1.25rem; }
-      /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.mobile-block-grid-9 > li:nth-of-type(9n+9) {
-        padding-right: 0.625rem; }
-      /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.mobile-block-grid-9 > li:nth-of-type(9n+1) {
-        padding-left: 0.625rem; }
-    /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
-    #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.mobile-block-grid-10 {
-      margin-left: -0.625rem;
-      margin-right: -0.625rem; }
-      /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.mobile-block-grid-10 > li:nth-of-type(n) {
-        padding: 0 0.625rem 1.25rem; }
-      /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.mobile-block-grid-10 > li:nth-of-type(10n+10) {
-        padding-right: 0.625rem; }
-      /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.mobile-block-grid-10 > li:nth-of-type(10n+1) {
-        padding-left: 0.625rem; }
-    /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
-    #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.mobile-block-grid-11 {
-      margin-left: -0.625rem;
-      margin-right: -0.625rem; }
-      /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.mobile-block-grid-11 > li:nth-of-type(n) {
-        padding: 0 0.625rem 1.25rem; }
-      /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.mobile-block-grid-11 > li:nth-of-type(11n+11) {
-        padding-right: 0.625rem; }
-      /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.mobile-block-grid-11 > li:nth-of-type(11n+1) {
-        padding-left: 0.625rem; }
-    /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
-    #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.mobile-block-grid-12 {
-      margin-left: -0.625rem;
-      margin-right: -0.625rem; }
-      /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.mobile-block-grid-12 > li:nth-of-type(n) {
-        padding: 0 0.625rem 1.25rem; }
-      /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.mobile-block-grid-12 > li:nth-of-type(12n+12) {
-        padding-right: 0.625rem; }
-      /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.mobile-block-grid-12 > li:nth-of-type(12n+1) {
-        padding-left: 0.625rem; } }
-  @media only screen and (min-width: 30.0625em) {
-    /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
-    #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.small-block-grid-1 {
-      margin-left: -0.625rem;
-      margin-right: -0.625rem; }
-      /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.small-block-grid-1 > li:nth-of-type(n) {
-        padding: 0 0.625rem 1.25rem; }
-      /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.small-block-grid-1 > li:nth-of-type(1n+1) {
-        padding-right: 0.625rem; }
-      /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.small-block-grid-1 > li:nth-of-type(1n+1) {
-        padding-left: 0.625rem; }
-    /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
-    #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.small-block-grid-2 {
-      margin-left: -0.625rem;
-      margin-right: -0.625rem; }
-      /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.small-block-grid-2 > li:nth-of-type(n) {
-        padding: 0 0.625rem 1.25rem; }
-      /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.small-block-grid-2 > li:nth-of-type(2n+2) {
-        padding-right: 0.625rem; }
-      /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.small-block-grid-2 > li:nth-of-type(2n+1) {
-        padding-left: 0.625rem; }
-    /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
-    #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.small-block-grid-3 {
-      margin-left: -0.625rem;
-      margin-right: -0.625rem; }
-      /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.small-block-grid-3 > li:nth-of-type(n) {
-        padding: 0 0.625rem 1.25rem; }
-      /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.small-block-grid-3 > li:nth-of-type(3n+3) {
-        padding-right: 0.625rem; }
-      /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.small-block-grid-3 > li:nth-of-type(3n+1) {
-        padding-left: 0.625rem; }
-    /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
-    #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.small-block-grid-4 {
-      margin-left: -0.625rem;
-      margin-right: -0.625rem; }
-      /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.small-block-grid-4 > li:nth-of-type(n) {
-        padding: 0 0.625rem 1.25rem; }
-      /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.small-block-grid-4 > li:nth-of-type(4n+4) {
-        padding-right: 0.625rem; }
-      /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.small-block-grid-4 > li:nth-of-type(4n+1) {
-        padding-left: 0.625rem; }
-    /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
-    #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.small-block-grid-5 {
-      margin-left: -0.625rem;
-      margin-right: -0.625rem; }
-      /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.small-block-grid-5 > li:nth-of-type(n) {
-        padding: 0 0.625rem 1.25rem; }
-      /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.small-block-grid-5 > li:nth-of-type(5n+5) {
-        padding-right: 0.625rem; }
-      /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.small-block-grid-5 > li:nth-of-type(5n+1) {
-        padding-left: 0.625rem; }
-    /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
-    #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.small-block-grid-6 {
-      margin-left: -0.625rem;
-      margin-right: -0.625rem; }
-      /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.small-block-grid-6 > li:nth-of-type(n) {
-        padding: 0 0.625rem 1.25rem; }
-      /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.small-block-grid-6 > li:nth-of-type(6n+6) {
-        padding-right: 0.625rem; }
-      /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.small-block-grid-6 > li:nth-of-type(6n+1) {
-        padding-left: 0.625rem; }
-    /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
-    #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.small-block-grid-7 {
-      margin-left: -0.625rem;
-      margin-right: -0.625rem; }
-      /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.small-block-grid-7 > li:nth-of-type(n) {
-        padding: 0 0.625rem 1.25rem; }
-      /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.small-block-grid-7 > li:nth-of-type(7n+7) {
-        padding-right: 0.625rem; }
-      /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.small-block-grid-7 > li:nth-of-type(7n+1) {
-        padding-left: 0.625rem; }
-    /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
-    #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.small-block-grid-8 {
-      margin-left: -0.625rem;
-      margin-right: -0.625rem; }
-      /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.small-block-grid-8 > li:nth-of-type(n) {
-        padding: 0 0.625rem 1.25rem; }
-      /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.small-block-grid-8 > li:nth-of-type(8n+8) {
-        padding-right: 0.625rem; }
-      /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.small-block-grid-8 > li:nth-of-type(8n+1) {
-        padding-left: 0.625rem; }
-    /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
-    #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.small-block-grid-9 {
-      margin-left: -0.625rem;
-      margin-right: -0.625rem; }
-      /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.small-block-grid-9 > li:nth-of-type(n) {
-        padding: 0 0.625rem 1.25rem; }
-      /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.small-block-grid-9 > li:nth-of-type(9n+9) {
-        padding-right: 0.625rem; }
-      /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.small-block-grid-9 > li:nth-of-type(9n+1) {
-        padding-left: 0.625rem; }
-    /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
-    #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.small-block-grid-10 {
-      margin-left: -0.625rem;
-      margin-right: -0.625rem; }
-      /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.small-block-grid-10 > li:nth-of-type(n) {
-        padding: 0 0.625rem 1.25rem; }
-      /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.small-block-grid-10 > li:nth-of-type(10n+10) {
-        padding-right: 0.625rem; }
-      /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.small-block-grid-10 > li:nth-of-type(10n+1) {
-        padding-left: 0.625rem; }
-    /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
-    #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.small-block-grid-11 {
-      margin-left: -0.625rem;
-      margin-right: -0.625rem; }
-      /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.small-block-grid-11 > li:nth-of-type(n) {
-        padding: 0 0.625rem 1.25rem; }
-      /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.small-block-grid-11 > li:nth-of-type(11n+11) {
-        padding-right: 0.625rem; }
-      /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.small-block-grid-11 > li:nth-of-type(11n+1) {
-        padding-left: 0.625rem; }
-    /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
-    #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.small-block-grid-12 {
-      margin-left: -0.625rem;
-      margin-right: -0.625rem; }
-      /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.small-block-grid-12 > li:nth-of-type(n) {
-        padding: 0 0.625rem 1.25rem; }
-      /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.small-block-grid-12 > li:nth-of-type(12n+12) {
-        padding-right: 0.625rem; }
-      /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.small-block-grid-12 > li:nth-of-type(12n+1) {
-        padding-left: 0.625rem; } }
-  @media only screen and (min-width: 40.063em) {
-    /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
-    #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.tablet-block-grid-1 {
-      margin-left: -0.625rem;
-      margin-right: -0.625rem; }
-      /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.tablet-block-grid-1 > li:nth-of-type(n) {
-        padding: 0 0.625rem 1.25rem; }
-      /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.tablet-block-grid-1 > li:nth-of-type(1n+1) {
-        padding-right: 0.625rem; }
-      /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.tablet-block-grid-1 > li:nth-of-type(1n+1) {
-        padding-left: 0.625rem; }
-    /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
-    #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.tablet-block-grid-2 {
-      margin-left: -0.625rem;
-      margin-right: -0.625rem; }
-      /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.tablet-block-grid-2 > li:nth-of-type(n) {
-        padding: 0 0.625rem 1.25rem; }
-      /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.tablet-block-grid-2 > li:nth-of-type(2n+2) {
-        padding-right: 0.625rem; }
-      /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.tablet-block-grid-2 > li:nth-of-type(2n+1) {
-        padding-left: 0.625rem; }
-    /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
-    #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.tablet-block-grid-3 {
-      margin-left: -0.625rem;
-      margin-right: -0.625rem; }
-      /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.tablet-block-grid-3 > li:nth-of-type(n) {
-        padding: 0 0.625rem 1.25rem; }
-      /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.tablet-block-grid-3 > li:nth-of-type(3n+3) {
-        padding-right: 0.625rem; }
-      /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.tablet-block-grid-3 > li:nth-of-type(3n+1) {
-        padding-left: 0.625rem; }
-    /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
-    #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.tablet-block-grid-4 {
-      margin-left: -0.625rem;
-      margin-right: -0.625rem; }
-      /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.tablet-block-grid-4 > li:nth-of-type(n) {
-        padding: 0 0.625rem 1.25rem; }
-      /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.tablet-block-grid-4 > li:nth-of-type(4n+4) {
-        padding-right: 0.625rem; }
-      /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.tablet-block-grid-4 > li:nth-of-type(4n+1) {
-        padding-left: 0.625rem; }
-    /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
-    #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.tablet-block-grid-5 {
-      margin-left: -0.625rem;
-      margin-right: -0.625rem; }
-      /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.tablet-block-grid-5 > li:nth-of-type(n) {
-        padding: 0 0.625rem 1.25rem; }
-      /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.tablet-block-grid-5 > li:nth-of-type(5n+5) {
-        padding-right: 0.625rem; }
-      /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.tablet-block-grid-5 > li:nth-of-type(5n+1) {
-        padding-left: 0.625rem; }
-    /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
-    #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.tablet-block-grid-6 {
-      margin-left: -0.625rem;
-      margin-right: -0.625rem; }
-      /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.tablet-block-grid-6 > li:nth-of-type(n) {
-        padding: 0 0.625rem 1.25rem; }
-      /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.tablet-block-grid-6 > li:nth-of-type(6n+6) {
-        padding-right: 0.625rem; }
-      /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.tablet-block-grid-6 > li:nth-of-type(6n+1) {
-        padding-left: 0.625rem; }
-    /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
-    #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.tablet-block-grid-7 {
-      margin-left: -0.625rem;
-      margin-right: -0.625rem; }
-      /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.tablet-block-grid-7 > li:nth-of-type(n) {
-        padding: 0 0.625rem 1.25rem; }
-      /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.tablet-block-grid-7 > li:nth-of-type(7n+7) {
-        padding-right: 0.625rem; }
-      /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.tablet-block-grid-7 > li:nth-of-type(7n+1) {
-        padding-left: 0.625rem; }
-    /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
-    #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.tablet-block-grid-8 {
-      margin-left: -0.625rem;
-      margin-right: -0.625rem; }
-      /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.tablet-block-grid-8 > li:nth-of-type(n) {
-        padding: 0 0.625rem 1.25rem; }
-      /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.tablet-block-grid-8 > li:nth-of-type(8n+8) {
-        padding-right: 0.625rem; }
-      /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.tablet-block-grid-8 > li:nth-of-type(8n+1) {
-        padding-left: 0.625rem; }
-    /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
-    #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.tablet-block-grid-9 {
-      margin-left: -0.625rem;
-      margin-right: -0.625rem; }
-      /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.tablet-block-grid-9 > li:nth-of-type(n) {
-        padding: 0 0.625rem 1.25rem; }
-      /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.tablet-block-grid-9 > li:nth-of-type(9n+9) {
-        padding-right: 0.625rem; }
-      /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.tablet-block-grid-9 > li:nth-of-type(9n+1) {
-        padding-left: 0.625rem; }
-    /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
-    #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.tablet-block-grid-10 {
-      margin-left: -0.625rem;
-      margin-right: -0.625rem; }
-      /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.tablet-block-grid-10 > li:nth-of-type(n) {
-        padding: 0 0.625rem 1.25rem; }
-      /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.tablet-block-grid-10 > li:nth-of-type(10n+10) {
-        padding-right: 0.625rem; }
-      /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.tablet-block-grid-10 > li:nth-of-type(10n+1) {
-        padding-left: 0.625rem; }
-    /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
-    #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.tablet-block-grid-11 {
-      margin-left: -0.625rem;
-      margin-right: -0.625rem; }
-      /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.tablet-block-grid-11 > li:nth-of-type(n) {
-        padding: 0 0.625rem 1.25rem; }
-      /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.tablet-block-grid-11 > li:nth-of-type(11n+11) {
-        padding-right: 0.625rem; }
-      /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.tablet-block-grid-11 > li:nth-of-type(11n+1) {
-        padding-left: 0.625rem; }
-    /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
-    #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.tablet-block-grid-12 {
-      margin-left: -0.625rem;
-      margin-right: -0.625rem; }
-      /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.tablet-block-grid-12 > li:nth-of-type(n) {
-        padding: 0 0.625rem 1.25rem; }
-      /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.tablet-block-grid-12 > li:nth-of-type(12n+12) {
-        padding-right: 0.625rem; }
-      /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.tablet-block-grid-12 > li:nth-of-type(12n+1) {
-        padding-left: 0.625rem; } }
-  @media only screen and (min-width: 61.3125em) {
-    /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
-    #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.medium-block-grid-1 {
-      margin-left: -0.625rem;
-      margin-right: -0.625rem; }
-      /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.medium-block-grid-1 > li:nth-of-type(n) {
-        padding: 0 0.625rem 1.25rem; }
-      /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.medium-block-grid-1 > li:nth-of-type(1n+1) {
-        padding-right: 0.625rem; }
-      /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.medium-block-grid-1 > li:nth-of-type(1n+1) {
-        padding-left: 0.625rem; }
-    /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
-    #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.medium-block-grid-2 {
-      margin-left: -0.625rem;
-      margin-right: -0.625rem; }
-      /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.medium-block-grid-2 > li:nth-of-type(n) {
-        padding: 0 0.625rem 1.25rem; }
-      /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.medium-block-grid-2 > li:nth-of-type(2n+2) {
-        padding-right: 0.625rem; }
-      /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.medium-block-grid-2 > li:nth-of-type(2n+1) {
-        padding-left: 0.625rem; }
-    /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
-    #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.medium-block-grid-3 {
-      margin-left: -0.625rem;
-      margin-right: -0.625rem; }
-      /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.medium-block-grid-3 > li:nth-of-type(n) {
-        padding: 0 0.625rem 1.25rem; }
-      /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.medium-block-grid-3 > li:nth-of-type(3n+3) {
-        padding-right: 0.625rem; }
-      /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.medium-block-grid-3 > li:nth-of-type(3n+1) {
-        padding-left: 0.625rem; }
-    /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
-    #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.medium-block-grid-4 {
-      margin-left: -0.625rem;
-      margin-right: -0.625rem; }
-      /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.medium-block-grid-4 > li:nth-of-type(n) {
-        padding: 0 0.625rem 1.25rem; }
-      /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.medium-block-grid-4 > li:nth-of-type(4n+4) {
-        padding-right: 0.625rem; }
-      /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.medium-block-grid-4 > li:nth-of-type(4n+1) {
-        padding-left: 0.625rem; }
-    /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
-    #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.medium-block-grid-5 {
-      margin-left: -0.625rem;
-      margin-right: -0.625rem; }
-      /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.medium-block-grid-5 > li:nth-of-type(n) {
-        padding: 0 0.625rem 1.25rem; }
-      /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.medium-block-grid-5 > li:nth-of-type(5n+5) {
-        padding-right: 0.625rem; }
-      /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.medium-block-grid-5 > li:nth-of-type(5n+1) {
-        padding-left: 0.625rem; }
-    /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
-    #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.medium-block-grid-6 {
-      margin-left: -0.625rem;
-      margin-right: -0.625rem; }
-      /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.medium-block-grid-6 > li:nth-of-type(n) {
-        padding: 0 0.625rem 1.25rem; }
-      /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.medium-block-grid-6 > li:nth-of-type(6n+6) {
-        padding-right: 0.625rem; }
-      /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.medium-block-grid-6 > li:nth-of-type(6n+1) {
-        padding-left: 0.625rem; }
-    /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
-    #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.medium-block-grid-7 {
-      margin-left: -0.625rem;
-      margin-right: -0.625rem; }
-      /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.medium-block-grid-7 > li:nth-of-type(n) {
-        padding: 0 0.625rem 1.25rem; }
-      /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.medium-block-grid-7 > li:nth-of-type(7n+7) {
-        padding-right: 0.625rem; }
-      /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.medium-block-grid-7 > li:nth-of-type(7n+1) {
-        padding-left: 0.625rem; }
-    /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
-    #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.medium-block-grid-8 {
-      margin-left: -0.625rem;
-      margin-right: -0.625rem; }
-      /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.medium-block-grid-8 > li:nth-of-type(n) {
-        padding: 0 0.625rem 1.25rem; }
-      /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.medium-block-grid-8 > li:nth-of-type(8n+8) {
-        padding-right: 0.625rem; }
-      /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.medium-block-grid-8 > li:nth-of-type(8n+1) {
-        padding-left: 0.625rem; }
-    /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
-    #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.medium-block-grid-9 {
-      margin-left: -0.625rem;
-      margin-right: -0.625rem; }
-      /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.medium-block-grid-9 > li:nth-of-type(n) {
-        padding: 0 0.625rem 1.25rem; }
-      /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.medium-block-grid-9 > li:nth-of-type(9n+9) {
-        padding-right: 0.625rem; }
-      /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.medium-block-grid-9 > li:nth-of-type(9n+1) {
-        padding-left: 0.625rem; }
-    /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
-    #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.medium-block-grid-10 {
-      margin-left: -0.625rem;
-      margin-right: -0.625rem; }
-      /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.medium-block-grid-10 > li:nth-of-type(n) {
-        padding: 0 0.625rem 1.25rem; }
-      /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.medium-block-grid-10 > li:nth-of-type(10n+10) {
-        padding-right: 0.625rem; }
-      /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.medium-block-grid-10 > li:nth-of-type(10n+1) {
-        padding-left: 0.625rem; }
-    /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
-    #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.medium-block-grid-11 {
-      margin-left: -0.625rem;
-      margin-right: -0.625rem; }
-      /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.medium-block-grid-11 > li:nth-of-type(n) {
-        padding: 0 0.625rem 1.25rem; }
-      /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.medium-block-grid-11 > li:nth-of-type(11n+11) {
-        padding-right: 0.625rem; }
-      /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.medium-block-grid-11 > li:nth-of-type(11n+1) {
-        padding-left: 0.625rem; }
-    /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
-    #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.medium-block-grid-12 {
-      margin-left: -0.625rem;
-      margin-right: -0.625rem; }
-      /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.medium-block-grid-12 > li:nth-of-type(n) {
-        padding: 0 0.625rem 1.25rem; }
-      /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.medium-block-grid-12 > li:nth-of-type(12n+12) {
-        padding-right: 0.625rem; }
-      /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.medium-block-grid-12 > li:nth-of-type(12n+1) {
-        padding-left: 0.625rem; } }
-  @media only screen and (min-width: 64.0625em) {
-    /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
-    #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.large-block-grid-1 {
-      margin-left: -0.625rem;
-      margin-right: -0.625rem; }
-      /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.large-block-grid-1 > li:nth-of-type(n) {
-        padding: 0 0.625rem 1.25rem; }
-      /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.large-block-grid-1 > li:nth-of-type(1n+1) {
-        padding-right: 0.625rem; }
-      /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.large-block-grid-1 > li:nth-of-type(1n+1) {
-        padding-left: 0.625rem; }
-    /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
-    #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.large-block-grid-2 {
-      margin-left: -0.625rem;
-      margin-right: -0.625rem; }
-      /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.large-block-grid-2 > li:nth-of-type(n) {
-        padding: 0 0.625rem 1.25rem; }
-      /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.large-block-grid-2 > li:nth-of-type(2n+2) {
-        padding-right: 0.625rem; }
-      /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.large-block-grid-2 > li:nth-of-type(2n+1) {
-        padding-left: 0.625rem; }
-    /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
-    #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.large-block-grid-3 {
-      margin-left: -0.625rem;
-      margin-right: -0.625rem; }
-      /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.large-block-grid-3 > li:nth-of-type(n) {
-        padding: 0 0.625rem 1.25rem; }
-      /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.large-block-grid-3 > li:nth-of-type(3n+3) {
-        padding-right: 0.625rem; }
-      /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.large-block-grid-3 > li:nth-of-type(3n+1) {
-        padding-left: 0.625rem; }
-    /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
-    #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.large-block-grid-4 {
-      margin-left: -0.625rem;
-      margin-right: -0.625rem; }
-      /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.large-block-grid-4 > li:nth-of-type(n) {
-        padding: 0 0.625rem 1.25rem; }
-      /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.large-block-grid-4 > li:nth-of-type(4n+4) {
-        padding-right: 0.625rem; }
-      /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.large-block-grid-4 > li:nth-of-type(4n+1) {
-        padding-left: 0.625rem; }
-    /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
-    #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.large-block-grid-5 {
-      margin-left: -0.625rem;
-      margin-right: -0.625rem; }
-      /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.large-block-grid-5 > li:nth-of-type(n) {
-        padding: 0 0.625rem 1.25rem; }
-      /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.large-block-grid-5 > li:nth-of-type(5n+5) {
-        padding-right: 0.625rem; }
-      /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.large-block-grid-5 > li:nth-of-type(5n+1) {
-        padding-left: 0.625rem; }
-    /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
-    #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.large-block-grid-6 {
-      margin-left: -0.625rem;
-      margin-right: -0.625rem; }
-      /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.large-block-grid-6 > li:nth-of-type(n) {
-        padding: 0 0.625rem 1.25rem; }
-      /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.large-block-grid-6 > li:nth-of-type(6n+6) {
-        padding-right: 0.625rem; }
-      /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.large-block-grid-6 > li:nth-of-type(6n+1) {
-        padding-left: 0.625rem; }
-    /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
-    #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.large-block-grid-7 {
-      margin-left: -0.625rem;
-      margin-right: -0.625rem; }
-      /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.large-block-grid-7 > li:nth-of-type(n) {
-        padding: 0 0.625rem 1.25rem; }
-      /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.large-block-grid-7 > li:nth-of-type(7n+7) {
-        padding-right: 0.625rem; }
-      /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.large-block-grid-7 > li:nth-of-type(7n+1) {
-        padding-left: 0.625rem; }
-    /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
-    #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.large-block-grid-8 {
-      margin-left: -0.625rem;
-      margin-right: -0.625rem; }
-      /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.large-block-grid-8 > li:nth-of-type(n) {
-        padding: 0 0.625rem 1.25rem; }
-      /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.large-block-grid-8 > li:nth-of-type(8n+8) {
-        padding-right: 0.625rem; }
-      /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.large-block-grid-8 > li:nth-of-type(8n+1) {
-        padding-left: 0.625rem; }
-    /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
-    #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.large-block-grid-9 {
-      margin-left: -0.625rem;
-      margin-right: -0.625rem; }
-      /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.large-block-grid-9 > li:nth-of-type(n) {
-        padding: 0 0.625rem 1.25rem; }
-      /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.large-block-grid-9 > li:nth-of-type(9n+9) {
-        padding-right: 0.625rem; }
-      /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.large-block-grid-9 > li:nth-of-type(9n+1) {
-        padding-left: 0.625rem; }
-    /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
-    #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.large-block-grid-10 {
-      margin-left: -0.625rem;
-      margin-right: -0.625rem; }
-      /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.large-block-grid-10 > li:nth-of-type(n) {
-        padding: 0 0.625rem 1.25rem; }
-      /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.large-block-grid-10 > li:nth-of-type(10n+10) {
-        padding-right: 0.625rem; }
-      /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.large-block-grid-10 > li:nth-of-type(10n+1) {
-        padding-left: 0.625rem; }
-    /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
-    #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.large-block-grid-11 {
-      margin-left: -0.625rem;
-      margin-right: -0.625rem; }
-      /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.large-block-grid-11 > li:nth-of-type(n) {
-        padding: 0 0.625rem 1.25rem; }
-      /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.large-block-grid-11 > li:nth-of-type(11n+11) {
-        padding-right: 0.625rem; }
-      /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.large-block-grid-11 > li:nth-of-type(11n+1) {
-        padding-left: 0.625rem; }
-    /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
-    #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.large-block-grid-12 {
-      margin-left: -0.625rem;
-      margin-right: -0.625rem; }
-      /* line 58, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.large-block-grid-12 > li:nth-of-type(n) {
-        padding: 0 0.625rem 1.25rem; }
-      /* line 63, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.large-block-grid-12 > li:nth-of-type(12n+12) {
-        padding-right: 0.625rem; }
-      /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
-      #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship.large-block-grid-12 > li:nth-of-type(12n+1) {
-        padding-left: 0.625rem; } }
-  /* line 8, ../../resources/assets/sass/landing/layout/sections/reb/_reb-entrepreneurship.scss */
-  #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship .inner-item-feature-entrepreneurship {
-    padding: 0 0.625rem 1.25rem; }
-  /* line 12, ../../resources/assets/sass/landing/layout/sections/reb/_reb-entrepreneurship.scss */
-  #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship .feature-entrepreneurship-boxes {
-    background-color: #FBFBFB;
-    position: relative; }
-    /* line 16, ../../resources/assets/sass/landing/layout/sections/reb/_reb-entrepreneurship.scss */
-    #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship .feature-entrepreneurship-boxes:hover {
-      background-color: #FFFFFF; }
-    /* line 21, ../../resources/assets/sass/landing/layout/sections/reb/_reb-entrepreneurship.scss */
-    #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship .feature-entrepreneurship-boxes .flex-video iframe {
-      border-radius: 3px 3px 0 0; }
-    /* line 26, ../../resources/assets/sass/landing/layout/sections/reb/_reb-entrepreneurship.scss */
-    #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship .feature-entrepreneurship-boxes .feature-entrepreneurship-title {
-      margin-bottom: 1.25rem;
-      overflow: hidden;
-      height: 54px; }
-    /* line 32, ../../resources/assets/sass/landing/layout/sections/reb/_reb-entrepreneurship.scss */
-    #wrapper-land.wrapper-redemprendedoresbavaria #main-land #reb-entrepreneurship ul.carousel-feature-entrepreneurship .feature-entrepreneurship-boxes .content-item-list {
-      margin: 0; }
-
-/* line 2, ../../resources/assets/sass/landing/layout/sections/destapafuturo/_destapafuturo-header.scss */
-#wrapper-land.wrapper-destapafuturo #header-land {
-  background-color: rgba(255, 255, 255, 0.8); }
-
 /* line 2, ../../resources/assets/sass/landing/layout/sections/destapafuturo/_destapafuturo-navmenu.scss */
 #wrapper-land.wrapper-redemprendedoresbavaria #main-land #destapafuturo-navmenu, #wrapper-land.wrapper-destapafuturo #main-land #destapafuturo-navmenu {
   padding: 0 1.5625rem; }
@@ -54839,30 +53930,25 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
         font-size: 0.8125rem; } }
 
 /* line 1, ../../resources/assets/sass/landing/layout/sections/destapafuturo/_destapafuturo-banner.scss */
-#wrapper-land.wrapper-destapafuturo {
+#wrapper-land.wrapper-redemprendedoresbavaria, #wrapper-land.wrapper-destapafuturo {
   /*
   * Banner landing
   * ---------------
   */ }
   @media only screen and (min-width: 0) {
     /* line 9, ../../resources/assets/sass/landing/layout/sections/destapafuturo/_destapafuturo-banner.scss */
-    #wrapper-land.wrapper-destapafuturo #banner-land-top .content-image-banner {
-      background-image: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/redbavaria/reb-df-header-480x277.jpg");
-      background-size: 100%;
-      height: 19.375rem; } }
+    #wrapper-land.wrapper-redemprendedoresbavaria #banner-land-top .content-image-banner, #wrapper-land.wrapper-destapafuturo #banner-land-top .content-image-banner {
+      background-image: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/redbavaria/reb-df-header-480x500.jpg"); } }
   @media only screen and (min-width: 40.063em) {
     /* line 9, ../../resources/assets/sass/landing/layout/sections/destapafuturo/_destapafuturo-banner.scss */
-    #wrapper-land.wrapper-destapafuturo #banner-land-top .content-image-banner {
-      background-image: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/redbavaria/reb-df-header-980x416.jpg");
-      background-size: 100%;
-      height: 19.375rem; } }
+    #wrapper-land.wrapper-redemprendedoresbavaria #banner-land-top .content-image-banner, #wrapper-land.wrapper-destapafuturo #banner-land-top .content-image-banner {
+      background-image: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/redbavaria/reb-df-header-980x500.jpg"); } }
   @media only screen and (min-width: 61.3125em) {
     /* line 9, ../../resources/assets/sass/landing/layout/sections/destapafuturo/_destapafuturo-banner.scss */
-    #wrapper-land.wrapper-destapafuturo #banner-land-top .content-image-banner {
-      background-image: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/redbavaria/reb-df-header-1920x840.jpg");
-      height: 31.25rem; } }
-  /* line 30, ../../resources/assets/sass/landing/layout/sections/destapafuturo/_destapafuturo-banner.scss */
-  #wrapper-land.wrapper-destapafuturo #banner-land-top .content-banner {
+    #wrapper-land.wrapper-redemprendedoresbavaria #banner-land-top .content-image-banner, #wrapper-land.wrapper-destapafuturo #banner-land-top .content-image-banner {
+      background-image: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/redbavaria/reb-df-header-1920x840.jpg"); } }
+  /* line 25, ../../resources/assets/sass/landing/layout/sections/destapafuturo/_destapafuturo-banner.scss */
+  #wrapper-land.wrapper-redemprendedoresbavaria #banner-land-top .content-banner, #wrapper-land.wrapper-destapafuturo #banner-land-top .content-banner {
     margin-top: -6.375rem; }
 
 /* line 2, ../../resources/assets/sass/landing/layout/sections/destapafuturo/_destapafuturo-program-call.scss */
@@ -56716,11 +55802,11 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
         border-radius: 3px; }
 
 /* line 2, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-stats-numbers.scss */
-#wrapper-land.wrapper-redcoo #main-land #coomeva-stats-numbers {
+#wrapper-land.wrapper-redcoo #coomeva-stats-numbers {
   background-color: #EDEDED;
   position: relative; }
   /* line 6, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-stats-numbers.scss */
-  #wrapper-land.wrapper-redcoo #main-land #coomeva-stats-numbers .coomeva-stats-numbers-boxes {
+  #wrapper-land.wrapper-redcoo #coomeva-stats-numbers .coomeva-stats-numbers-boxes {
     background-color: #EDEDED;
     padding-top: 0.625rem;
     padding-bottom: 0.625rem;
@@ -56728,7 +55814,7 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
     -webkit-box-shadow: none;
     box-shadow: none; }
     /* line 12, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-stats-numbers.scss */
-    #wrapper-land.wrapper-redcoo #main-land #coomeva-stats-numbers .coomeva-stats-numbers-boxes:hover {
+    #wrapper-land.wrapper-redcoo #coomeva-stats-numbers .coomeva-stats-numbers-boxes:hover {
       background-color: #F6F6F6;
       -moz-box-shadow: 4px 4px 8px #CCCCCC;
       -webkit-box-shadow: 4px 4px 8px #CCCCCC;
@@ -56738,134 +55824,37 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
       -webkit-transition: all 300ms ease-out;
       transition: all 300ms ease-out; }
     /* line 18, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-stats-numbers.scss */
-    #wrapper-land.wrapper-redcoo #main-land #coomeva-stats-numbers .coomeva-stats-numbers-boxes .stats-numbers-box {
+    #wrapper-land.wrapper-redcoo #coomeva-stats-numbers .coomeva-stats-numbers-boxes .stats-numbers-box {
       height: 80px;
       display: table;
       width: 100%; }
       /* line 23, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-stats-numbers.scss */
-      #wrapper-land.wrapper-redcoo #main-land #coomeva-stats-numbers .coomeva-stats-numbers-boxes .stats-numbers-box .stats-numbers {
+      #wrapper-land.wrapper-redcoo #coomeva-stats-numbers .coomeva-stats-numbers-boxes .stats-numbers-box .stats-numbers {
         color: #555555;
         font-weight: 400;
         vertical-align: middle;
         display: table-cell; }
     /* line 31, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-stats-numbers.scss */
-    #wrapper-land.wrapper-redcoo #main-land #coomeva-stats-numbers .coomeva-stats-numbers-boxes .stats-numbers-icons {
+    #wrapper-land.wrapper-redcoo #coomeva-stats-numbers .coomeva-stats-numbers-boxes .stats-numbers-icons {
       font-size: 5.375rem;
-      color: #79d379;
+      color: #6FBE15;
       margin-bottom: 1.25rem; }
     /* line 37, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-stats-numbers.scss */
-    #wrapper-land.wrapper-redcoo #main-land #coomeva-stats-numbers .coomeva-stats-numbers-boxes .stats-numbers-title-box {
+    #wrapper-land.wrapper-redcoo #coomeva-stats-numbers .coomeva-stats-numbers-boxes .stats-numbers-title-box {
       margin-top: 0;
       margin-bottom: 1.875rem;
       height: 44px;
       display: table;
       width: 100%; }
       /* line 44, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-stats-numbers.scss */
-      #wrapper-land.wrapper-redcoo #main-land #coomeva-stats-numbers .coomeva-stats-numbers-boxes .stats-numbers-title-box .stats-numbers-title {
+      #wrapper-land.wrapper-redcoo #coomeva-stats-numbers .coomeva-stats-numbers-boxes .stats-numbers-title-box .stats-numbers-title {
         display: block;
         font-weight: 200;
         color: #777777;
         vertical-align: middle;
         display: table-cell; }
   /* line 54, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-stats-numbers.scss */
-  #wrapper-land.wrapper-redcoo #main-land #coomeva-stats-numbers .text-paragraph-medium {
-    height: 6rem; }
-
-/* line 2, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-services-section.scss */
-#wrapper-land.wrapper-redcoo #main-land #coomeva-services-section {
-  background-color: #F2F2F2;
-  position: relative; }
-  /* line 6, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-services-section.scss */
-  #wrapper-land.wrapper-redcoo #main-land #coomeva-services-section .coomeva-services-boxes {
-    background-color: #FFFFFF;
-    padding-top: 2.875rem;
-    padding-bottom: 0.625rem;
-    -moz-box-shadow: none;
-    -webkit-box-shadow: none;
-    box-shadow: none; }
-    /* line 12, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-services-section.scss */
-    #wrapper-land.wrapper-redcoo #main-land #coomeva-services-section .coomeva-services-boxes:hover {
-      -moz-box-shadow: 4px 4px 8px #CCCCCC;
-      -webkit-box-shadow: 4px 4px 8px #CCCCCC;
-      box-shadow: 4px 4px 8px #CCCCCC;
-      -moz-transition: all 300ms ease-out;
-      -o-transition: all 300ms ease-out;
-      -webkit-transition: all 300ms ease-out;
-      transition: all 300ms ease-out; }
-    /* line 17, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-services-section.scss */
-    #wrapper-land.wrapper-redcoo #main-land #coomeva-services-section .coomeva-services-boxes .coomeva-services-item-img {
-      width: 170px;
-      height: 130px;
-      min-width: 170px;
-      min-height: auto;
-      margin-bottom: 3.125rem; }
-    /* line 25, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-services-section.scss */
-    #wrapper-land.wrapper-redcoo #main-land #coomeva-services-section .coomeva-services-boxes .services-title-box {
-      margin-top: 0;
-      margin-bottom: 1.875rem;
-      height: 78px;
-      display: table;
-      width: 100%; }
-      /* line 32, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-services-section.scss */
-      #wrapper-land.wrapper-redcoo #main-land #coomeva-services-section .coomeva-services-boxes .services-title-box .services-title {
-        display: block;
-        font-weight: 100;
-        font-size: 1.875rem;
-        color: #777777;
-        vertical-align: middle;
-        display: table-cell; }
-  /* line 43, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-services-section.scss */
-  #wrapper-land.wrapper-redcoo #main-land #coomeva-services-section .text-paragraph-medium {
-    height: 6rem; }
-
-/* line 2, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-galardon-section.scss */
-#wrapper-land.wrapper-redcoo #main-land #coomeva-galardon-section {
-  background-color: #F2F2F2;
-  position: relative; }
-  /* line 6, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-galardon-section.scss */
-  #wrapper-land.wrapper-redcoo #main-land #coomeva-galardon-section .coomeva-galardon-boxes {
-    background-color: #FFFFFF;
-    padding-top: 2.875rem;
-    padding-bottom: 0.625rem;
-    -moz-box-shadow: none;
-    -webkit-box-shadow: none;
-    box-shadow: none; }
-    /* line 12, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-galardon-section.scss */
-    #wrapper-land.wrapper-redcoo #main-land #coomeva-galardon-section .coomeva-galardon-boxes:hover {
-      -moz-box-shadow: 4px 4px 8px #CCCCCC;
-      -webkit-box-shadow: 4px 4px 8px #CCCCCC;
-      box-shadow: 4px 4px 8px #CCCCCC;
-      -moz-transition: all 300ms ease-out;
-      -o-transition: all 300ms ease-out;
-      -webkit-transition: all 300ms ease-out;
-      transition: all 300ms ease-out; }
-    /* line 17, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-galardon-section.scss */
-    #wrapper-land.wrapper-redcoo #main-land #coomeva-galardon-section .coomeva-galardon-boxes .coomeva-galardon-item-img {
-      width: 139px;
-      height: 103px;
-      min-width: 139px;
-      min-height: auto;
-      margin-bottom: 3.125rem; }
-    /* line 25, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-galardon-section.scss */
-    #wrapper-land.wrapper-redcoo #main-land #coomeva-galardon-section .coomeva-galardon-boxes .galardon-title-box {
-      margin-top: 0;
-      margin-bottom: 1.875rem;
-      height: 78px;
-      display: table;
-      width: 100%; }
-      /* line 32, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-galardon-section.scss */
-      #wrapper-land.wrapper-redcoo #main-land #coomeva-galardon-section .coomeva-galardon-boxes .galardon-title-box .galardon-title {
-        display: block;
-        font-weight: 400;
-        font-size: 1.125rem;
-        color: #777777;
-        vertical-align: middle;
-        display: table-cell; }
-        /* line 39, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-galardon-section.scss */
-        #wrapper-land.wrapper-redcoo #main-land #coomeva-galardon-section .coomeva-galardon-boxes .galardon-title-box .galardon-title em {
-          font-weight: 100; }
-  /* line 46, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-galardon-section.scss */
-  #wrapper-land.wrapper-redcoo #main-land #coomeva-galardon-section .text-paragraph-medium {
+  #wrapper-land.wrapper-redcoo #coomeva-stats-numbers .text-paragraph-medium {
     height: 6rem; }
 
 /* line 3, ../../resources/assets/sass/landing/layout/sections/mapacine/_mapacine-institution-description.scss */
@@ -57397,181 +56386,6 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
   font-weight: 100;
   font-size: 2.125rem; }
 
-/* line 1, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-banner.scss */
-#wrapper-land.wrapper-selectrain {
-  /*
-  * Banner landing
-  * ---------------
-  */ }
-  /* line 6, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-banner.scss */
-  #wrapper-land.wrapper-selectrain #banner-land-top {
-    padding-bottom: 0; }
-    /* line 10, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-banner.scss */
-    #wrapper-land.wrapper-selectrain #banner-land-top .content-image-banner {
-      position: relative;
-      height: 35rem;
-      background-color: #00c354;
-      background-image: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/selectrain/selectrain-landing.png");
-      background-image: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/selectrain/selectrain-landing.png),  -webkit-linear-gradient(top, #00c354 0%, #0096b8 99%);
-      background-image: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/selectrain/selectrain-landing.png),  -moz-linear-gradient(top, #00c354 0%, #0096b8 99%);
-      background-image: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/selectrain/selectrain-landing.png),  -ms-linear-gradient(top, #00c354 0%, #0096b8 99%);
-      background-image: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/selectrain/selectrain-landing.png),  -o-linear-gradient(top, #00c354 0%, #0096b8 99%);
-      background-image: url(https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/selectrain/selectrain-landing.png),  linear-gradient(to bottom top, #00c354 0%, #0096b8 99%);
-      filter: progid:DXImageTransform.Microsoft.gradient(startColorStr='#00c354', endColorStr='#0096b8', GradientType=0); }
-      /* line 29, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-banner.scss */
-      #wrapper-land.wrapper-selectrain #banner-land-top .content-image-banner .banner-intro-grandbox {
-        position: relative;
-        height: 560px; }
-        /* line 33, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-banner.scss */
-        #wrapper-land.wrapper-selectrain #banner-land-top .content-image-banner .banner-intro-grandbox .banner-intro-text-box {
-          position: absolute;
-          top: 50%;
-          height: 300px;
-          margin-top: -100px; }
-          /* line 39, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-banner.scss */
-          #wrapper-land.wrapper-selectrain #banner-land-top .content-image-banner .banner-intro-grandbox .banner-intro-text-box .banner-intro-text {
-            font-size: 5rem;
-            font-weight: 900;
-            color: #FFFFFF;
-            line-height: 88px;
-            margin-bottom: 3.75rem; }
-        @media only screen and (min-width: 64.0625em) and (max-width: 75em), only screen and (min-width: 61.3125em) and (max-width: 64em) {
-          /* line 49, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-banner.scss */
-          #wrapper-land.wrapper-selectrain #banner-land-top .content-image-banner .banner-intro-grandbox .banner-intro-text-box {
-            top: 50%;
-            height: 300px;
-            margin-top: -100px; }
-            /* line 54, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-banner.scss */
-            #wrapper-land.wrapper-selectrain #banner-land-top .content-image-banner .banner-intro-grandbox .banner-intro-text-box .banner-intro-text {
-              font-size: 3.75rem;
-              font-weight: 900;
-              color: #FFFFFF;
-              line-height: 68px;
-              margin-bottom: 2.5rem; } }
-        @media only screen and (min-width: 40.063em) and (max-width: 61.25em), only screen and (max-width: 40em) {
-          /* line 65, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-banner.scss */
-          #wrapper-land.wrapper-selectrain #banner-land-top .content-image-banner .banner-intro-grandbox .banner-intro-text-box {
-            top: 50%;
-            height: 300px;
-            margin-top: -100px; }
-            /* line 70, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-banner.scss */
-            #wrapper-land.wrapper-selectrain #banner-land-top .content-image-banner .banner-intro-grandbox .banner-intro-text-box .banner-intro-text {
-              font-size: 2.5rem;
-              font-weight: 900;
-              color: #FFFFFF;
-              line-height: 48px;
-              margin-bottom: 1.875rem; } }
-    /* line 83, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-banner.scss */
-    #wrapper-land.wrapper-selectrain #banner-land-top .content-banner {
-      margin-top: -6.375rem; }
-
-/* line 2, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-recruiting.scss */
-#wrapper-land.wrapper-selectrain #main-land #selectrain-recruiting {
-  background-color: #FAFAFA; }
-  /* line 5, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-recruiting.scss */
-  #wrapper-land.wrapper-selectrain #main-land #selectrain-recruiting .selectrain-recruiting-title {
-    font-size: 1.75rem;
-    font-weight: 200;
-    color: #555555; }
-  /* line 11, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-recruiting.scss */
-  #wrapper-land.wrapper-selectrain #main-land #selectrain-recruiting .selectrain-recruiting-paragraph {
-    margin-bottom: 0.375rem; }
-  /* line 15, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-recruiting.scss */
-  #wrapper-land.wrapper-selectrain #main-land #selectrain-recruiting .selectrain-recruiting-subtitle {
-    font-size: 0.875rem;
-    display: block;
-    margin-top: 1.5625rem; }
-
-/* line 2, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-getstarted-services.scss */
-#wrapper-land.wrapper-selectrain #main-land #selectrain-getstarted-services {
-  position: relative; }
-  /* line 5, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-getstarted-services.scss */
-  #wrapper-land.wrapper-selectrain #main-land #selectrain-getstarted-services .title-section-land {
-    color: #555555; }
-  /* line 9, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-getstarted-services.scss */
-  #wrapper-land.wrapper-selectrain #main-land #selectrain-getstarted-services .intro-boxes {
-    background-color: #FFFFFF;
-    padding: 1.875rem 0 1.875rem;
-    -moz-box-shadow: none;
-    -webkit-box-shadow: none;
-    box-shadow: none; }
-    /* line 14, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-getstarted-services.scss */
-    #wrapper-land.wrapper-selectrain #main-land #selectrain-getstarted-services .intro-boxes:hover {
-      background-color: #FAFAFA; }
-    /* line 21, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-getstarted-services.scss */
-    #wrapper-land.wrapper-selectrain #main-land #selectrain-getstarted-services .intro-boxes .services-icons-img {
-      width: 95px;
-      height: auto; }
-    /* line 26, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-getstarted-services.scss */
-    #wrapper-land.wrapper-selectrain #main-land #selectrain-getstarted-services .intro-boxes .title-box {
-      height: 80px;
-      text-align: center;
-      display: table;
-      width: 100%; }
-      /* line 32, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-getstarted-services.scss */
-      #wrapper-land.wrapper-selectrain #main-land #selectrain-getstarted-services .intro-boxes .title-box .title-intro-boxes {
-        color: #666666;
-        font-weight: 200;
-        vertical-align: middle;
-        display: table-cell; }
-  /* line 41, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-getstarted-services.scss */
-  #wrapper-land.wrapper-selectrain #main-land #selectrain-getstarted-services .text-paragraph-medium {
-    height: 6rem; }
-
-/* line 2, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-testimonial-section.scss */
-#wrapper-land.wrapper-selectrain #main-land #selectrain-testimonial-section {
-  background: transparent url("	https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/selectrain/selectrain-testimonial-bg-img.jpg") no-repeat center; }
-  /* line 5, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-testimonial-section.scss */
-  #wrapper-land.wrapper-selectrain #main-land #selectrain-testimonial-section .slick-slider-testimonial {
-    padding-left: 3.75rem;
-    padding-right: 3.75rem; }
-    /* line 11, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-testimonial-section.scss */
-    #wrapper-land.wrapper-selectrain #main-land #selectrain-testimonial-section .slick-slider-testimonial .testimonial-person-img {
-      width: 160px;
-      height: 160px;
-      min-width: 160px;
-      margin-right: 40px; }
-    /* line 18, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-testimonial-section.scss */
-    #wrapper-land.wrapper-selectrain #main-land #selectrain-testimonial-section .slick-slider-testimonial .selectrain-testimonial-quotee {
-      font-style: italic; }
-    /* line 22, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-testimonial-section.scss */
-    #wrapper-land.wrapper-selectrain #main-land #selectrain-testimonial-section .slick-slider-testimonial .testimonial-person-name {
-      margin-bottom: 0; }
-    /* line 26, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-testimonial-section.scss */
-    #wrapper-land.wrapper-selectrain #main-land #selectrain-testimonial-section .slick-slider-testimonial .testimonial-person-charge {
-      font-size: 0.75rem; }
-  @media only screen and (max-width: 40em), only screen and (min-width: 0) and (max-width: 30em) {
-    /* line 32, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-testimonial-section.scss */
-    #wrapper-land.wrapper-selectrain #main-land #selectrain-testimonial-section .slick-slider-testimonial {
-      padding: 0 0.9375rem; }
-      /* line 35, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-testimonial-section.scss */
-      #wrapper-land.wrapper-selectrain #main-land #selectrain-testimonial-section .slick-slider-testimonial .testimonial-person-img {
-        width: 100px;
-        height: 100px;
-        min-width: 100px;
-        margin-right: 15px; }
-      /* line 42, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-testimonial-section.scss */
-      #wrapper-land.wrapper-selectrain #main-land #selectrain-testimonial-section .slick-slider-testimonial .selectrain-testimonial-quotee {
-        font-size: 0.875rem; } }
-
-/* line 3, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-institution-register.scss */
-#wrapper-land.wrapper-selectrain #main-land #selectrain-institution-register {
-  background-color: #F5F5F5; }
-  /* line 6, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-institution-register.scss */
-  #wrapper-land.wrapper-selectrain #main-land #selectrain-institution-register .selectrain-reg-video {
-    margin-top: 0.625rem; }
-  @media only screen and (min-width: 0) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.063em) and (max-width: 61.25em) {
-    /* line 13, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-institution-register.scss */
-    #wrapper-land.wrapper-selectrain #main-land #selectrain-institution-register .selectrain-reg-video {
-      margin-top: 0; }
-    /* line 17, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-institution-register.scss */
-    #wrapper-land.wrapper-selectrain #main-land #selectrain-institution-register .selectrain-reg-title {
-      margin-top: 0.625rem; } }
-  /* line 22, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-institution-register.scss */
-  #wrapper-land.wrapper-selectrain #main-land #selectrain-institution-register .selectrain-reg-title {
-    font-weight: 200;
-    margin-bottom: 0.625rem; }
-
 /* line 2, ../../resources/assets/sass/landing/layout/sections/demo/_demo-intro-section.scss */
 #wrapper-land.wrapper-demo #demo-intro-section {
   position: relative; }
@@ -57850,7 +56664,7 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
 
 /* line 2, ../../resources/assets/sass/landing/layout/sections/demo/_demo-header.scss */
 #wrapper-land.wrapper-demo #header-land {
-  background-color: rgba(255, 255, 255, 0.8); }
+  background-color: rgba(0, 0, 0, 0.5); }
 
 /* line 3, ../../resources/assets/sass/landing/layout/sections/demo/_demo-team-section.scss */
 #wrapper-land.wrapper-demo #demo-team-section {
@@ -57867,13 +56681,13 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
     /* line 12, ../../resources/assets/sass/landing/layout/sections/demo/_demo-team-section.scss */
     #wrapper-land.wrapper-demo #demo-team-section .demo-team-member-box:hover {
       background-color: #FFFFFF;
-      -moz-box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.3);
-      -webkit-box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.3);
-      box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.3);
-      -moz-transition: box-shadow 250ms ease-out, background-color 250ms ease-out;
-      -o-transition: box-shadow 250ms ease-out, background-color 250ms ease-out;
-      -webkit-transition: box-shadow 250ms ease-out, background-color 250ms ease-out;
-      transition: box-shadow 250ms ease-out, background-color 250ms ease-out; }
+      -moz-box-shadow: 4px 4px 8px #CCCCCC;
+      -webkit-box-shadow: 4px 4px 8px #CCCCCC;
+      box-shadow: 4px 4px 8px #CCCCCC;
+      -moz-transition: all 300ms ease-out;
+      -o-transition: all 300ms ease-out;
+      -webkit-transition: all 300ms ease-out;
+      transition: all 300ms ease-out; }
     /* line 18, ../../resources/assets/sass/landing/layout/sections/demo/_demo-team-section.scss */
     #wrapper-land.wrapper-demo #demo-team-section .demo-team-member-box .demo-team-member-img {
       margin-bottom: 1.25rem; }
@@ -66894,8 +65708,8 @@ ul.drop-opt-create, ul.drop-opt-md {
   * =========================
   */ }
   /* line 9, ../../resources/assets/sass/landing/themes/terpel/_terpel-main.scss */
-  #wrapper-land.wrapper-fundacionterpel #news-land #title-section {
-    text-align: center; }
+  #wrapper-land.wrapper-fundacionterpel #news-land h2#title-section {
+    text-align: center !important; }
 
 /* line 1, ../../resources/assets/sass/landing/themes/reb/_reb-main.scss */
 #wrapper-land.wrapper-redemprendedoresbavaria {
@@ -67143,19 +65957,6 @@ ul.drop-opt-create, ul.drop-opt-md {
   /* line 11, ../../resources/assets/sass/landing/themes/amcham/_amcham-main.scss */
   #wrapper-land.wrapper-amcham #header-land {
     background-color: rgba(255, 255, 255, 0.8); }
-
-/* line 1, ../../resources/assets/sass/landing/themes/selectrain/_selectrain-main.scss */
-#wrapper-land.wrapper-selectrain {
-  /**
-  * =========================
-  * General styles
-  * =========================
-  */
-  /**
-  * =========================
-  * Sections styles
-  * =========================
-  */ }
 
 /* line 1, ../../resources/assets/sass/landing/themes/demo/_demo-main.scss */
 #wrapper-land.wrapper-demo {

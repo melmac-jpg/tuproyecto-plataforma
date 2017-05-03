@@ -290,8 +290,17 @@ class Innpulsa
         $query->where('registro_fase_usuario.codigo_fase', self::$stage_challenge_1_2);
         $scoring_1_2 = $query->first();
 
+        // Registe reto 1.2
+        $query = RegistroFaseUsuario::query();
+        $query->select('registro_fase_usuario.*');
+        $query->join('core.registro_convocatoria', 'registro_fase_usuario.codigo_registro_convocatoria', '=', 'registro_convocatoria.codigo_registro_convocatoria');
+        $query->where('registro_convocatoria.codigo_usuario_encuesta', $userSurvey->codigo_usuario_encuesta);
+        $query->where('registro_convocatoria.codigo_convocatoria', self::$program_challenge);
+        $query->where('registro_fase_usuario.codigo_fase', self::$stage_challenge_1_2);
+        $register_1_2 = $query->first();
+
         // Validaciones
-		if($scoring_1 <= $registered->rango_inferior_eval_fase || ($scoring_1_2 != null && ($scoring_1_2->puntaje_total_eval_emprendi < $scoring_1_2->rango_inferior_eval_fase || $scoring_1_2->puntaje_total_eval_emprendi > $scoring_1_2->rango_superior_eval_fase)))
+		if( $scoring_1 <= $registered->rango_inferior_eval_fase || ($scoring_1_2 != null && ($scoring_1_2->puntaje_total_eval_emprendi < $scoring_1_2->rango_inferior_eval_fase || $scoring_1_2->puntaje_total_eval_emprendi > $scoring_1_2->rango_superior_eval_fase)) || ($register_1_2 instanceof RegistroFaseUsuario && $register_1_2->codigo_estado == Estado::getState('returned')) )
 		{
 			// Carta no pasan
 			$texto_carta = sprintf($carta, $founder->nombre_usuario, '
@@ -1522,10 +1531,11 @@ class Innpulsa
                         FROM core.item_evaluacion_emprendimiento
                         LEFT JOIN core.evaluacion_item_emprendimiento ON evaluacion_item_emprendimiento.codigo_item_evaluacion = item_evaluacion_emprendimiento.codigo_item_evaluacion
                         LEFT JOIN core.resultado_evaluacion_emprendimiento ON resultado_evaluacion_emprendimiento.codigo_resultado_evaluacion = evaluacion_item_emprendimiento.codigo_resultado_evaluacion
+                        LEFT JOIN core.asignacion_jurado ON resultado_evaluacion_emprendimiento.codigo_asignacion_jurado = asignacion_jurado.codigo_asignacion_jurado
 
                         WHERE
                         item_evaluacion_emprendimiento.codigo_evaluacion_emprendimiento = 9
-                        AND (resultado_evaluacion_emprendimiento.seg_codigo_usuario = registro_fase_usuario.codigo_usuario OR seg_codigo_usuario IS NULL)
+                        AND (asignacion_jurado.codigo_registro_fase_usuario = registro_fase_usuario.codigo_registro_fase_usuario OR asignacion_jurado.codigo_registro_fase_usuario IS NULL)
 
                         GROUP BY codigo_grupo_item_eval
                         ORDER BY codigo_grupo_item_eval

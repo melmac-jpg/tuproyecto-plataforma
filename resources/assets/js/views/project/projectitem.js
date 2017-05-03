@@ -34,12 +34,6 @@ app || (app = {});
 
             this.likeList = new app.LikeList();
 
-            this.confirmRemove = new app.ConfirmRemoveProjectView({
-                model:this.model,
-                parameters: {
-                   'titleConfirm' : '¿Estás seguro que quieres eliminarlo?'
-                }
-            });
             this.$modalConfirm = $('#modal-base-confirm-tp');
             this.configAlert = {
                 'wrapper': '#main-wrap',
@@ -87,15 +81,15 @@ app || (app = {});
             this.$likeLink = this.$('.data-post-share.TPlikelink');
 
              //to render like link for post
-            this.likeLinkView = new window.app.LikeView({
-                el: this.$likeLink,
-                collection: this.likeList,
-                attributes: {
-                    'data-srcparams': this.model.get('srcparams')
-                }
-            });
-
-            this.likeLinkView.$countLikes = this.$countLikes;
+            // this.likeLinkView = new window.app.LikeView({
+            //     el: this.$likeLink,
+            //     collection: this.likeList,
+            //     attributes: {
+            //         'data-srcparams': this.model.get('srcparams')
+            //     }
+            // });
+            //
+            // this.likeLinkView.$countLikes = this.$countLikes;
 
             return this;
         },
@@ -157,6 +151,12 @@ app || (app = {});
         onRemove: function (e) {
 
             e.preventDefault();
+            this.confirmRemove = new app.ConfirmWindow({
+                model:this.model,
+                parameters: {
+                   'titleConfirm' : '¿Estás seguro que quieres eliminarlo?'
+                }
+            });
             this.confirmRemove.render();
         },
 

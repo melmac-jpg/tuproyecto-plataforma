@@ -21,7 +21,7 @@ app || (app = {});
         parameters: {
             'type_action': ''
         },
-        
+
         /**
         * Constructor Method
         */
@@ -42,10 +42,10 @@ app || (app = {});
             this.confirmHide = new app.UserContactConfirmHideView({
                 model:this.model,
                 parameters: {
-                    // 
-                } 
+                    //
+                }
             });
-       
+
             this.$modalBase = $('#modal-base-message-tp');
 
             // Events Listener
@@ -65,7 +65,7 @@ app || (app = {});
             attributes.type_action = this.parameters['type_action'];
 
             this.$el.html( this.template(attributes) );
-            
+
             if( _.has($.fn, 'foundation') ) {
                 $(document).foundation('dropdown', 'reflow');
             }
@@ -136,11 +136,11 @@ app || (app = {});
         onCancelRequest: function (e) {
             e.preventDefault();
 
-            var data = { 
+            var data = {
                 'codigo_producto': this.model.get('codigo_producto'),
-                'state_product': this.model.get('state_product'), 
-                'cancel_request': true, 
-                '_token': $('meta[name="csrf-token"]').attr('content') 
+                'state_product': this.model.get('state_product'),
+                'cancel_request': true,
+                '_token': $('meta[name="csrf-token"]').attr('content')
             };
 
             this.model.save( data, {patch: true, wait:true} );
@@ -153,11 +153,11 @@ app || (app = {});
 
             e.preventDefault();
 
-            var data = { 
+            var data = {
                 'codigo_producto': this.model.get('codigo_producto'),
-                'state_product': this.model.get('state_product'), 
-                'add_request': true, 
-                '_token': $('meta[name="csrf-token"]').attr('content') 
+                'state_product': this.model.get('state_product'),
+                'add_request': true,
+                '_token': $('meta[name="csrf-token"]').attr('content')
             };
 
             this.model.save( data, {patch: true, wait:true} );
@@ -170,11 +170,11 @@ app || (app = {});
 
             e.preventDefault();
 
-            var data = { 
+            var data = {
                 'codigo_producto': this.model.get('codigo_producto'),
-                'state_product': this.model.get('state_product'), 
-                'finish_request': true, 
-                '_token': $('meta[name="csrf-token"]').attr('content') 
+                'state_product': this.model.get('state_product'),
+                'finish_request': true,
+                '_token': $('meta[name="csrf-token"]').attr('content')
             };
 
             this.model.save( data, {patch: true, wait:true} );

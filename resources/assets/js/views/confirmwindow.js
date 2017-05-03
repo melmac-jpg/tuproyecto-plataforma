@@ -12,7 +12,6 @@ app || (app = {});
 	app.ConfirmWindow = Backbone.View.extend({
 
 		el: '#modal-base-confirm-tp',
-		// template: _.template( ($('#project-confirm-remove-tpl').html() || '') ),
 		parameters: {
 			template: _.template( ($('#project-confirm-remove-tpl').html() || '') ),
 			titleConfirm: '',
@@ -50,7 +49,9 @@ app || (app = {});
 			if( this.modal instanceof Backbone.Model ) _.extend(attributes, this.modal.toJSON(), this.parameters.dataFilter);
 
 			// Change modal title and content
-			this.$el.find('.content-modal').html( this.parameters.template(attributes) );
+			this.$el.find('.content-modal').html( this.model instanceof Backbone.Model && typeof this.parameters.template == 'function' ?
+                this.parameters.template(this.model.toJSON())
+                : ( typeof this.parameters.template == 'function' ? this.parameters.template({}) : this.parameters.template) );
 			this.$el.find('.inner-title-modal').html( this.parameters['titleConfirm'] );
 			this.$el.foundation('reveal', 'open');
 
@@ -109,11 +110,11 @@ app || (app = {});
 						_.extend( _this.configAlert, config );
 
 						if( resp.success ){
-							if( typeof _this.parameters.callBack == 'function' ) _this.parameters.callBack.call(null, true, _this.parameters.dataFilter);
+							if( typeof _this.parameters.callBack == 'function' ) _this.parameters.callBack.call(_this, true, _this.parameters.dataFilter);
 
 						}else{
 							window.Misc.showAlertBox( _this.configAlert );
-							if( typeof _this.parameters.callBack == 'function' ) _this.parameters.callBack.call(null, false, _this.parameters.dataFilter);
+							if( typeof _this.parameters.callBack == 'function' ) _this.parameters.callBack.call(_this, false, _this.parameters.dataFilter);
 						}
 					}
 				});
