@@ -151,8 +151,8 @@
 								<div class="row">
 									<div class="small-12 columns">
 										<ul class="settings-section-browse">
-											<li>
-												<ul class="views-filter-nav">
+											<li class="has-image no-wrap">
+												<ul class="views-filter-nav inline-list-grid no-spacing">
 													<li class="<%- dataFilter.v == 'list' ? 'active' : '' %>">
 														<a href="<%- Route.route( 'proyecto.index', jQuery.extend({}, dataFilter, {'v': 'list'}) ) %>" title="Ver en lista" class="">
 															<i class="mdi mdi-format-list-bulleted"></i>
@@ -164,6 +164,9 @@
 														</a>
 													</li>
 												</ul>
+											</li>
+											<li>
+												<div class="wrap-result-count">{{-- Render browse result count template --}}</div>
 											</li>
 										</ul>
 										<% if(dataFilter.v !== undefined) { %>
