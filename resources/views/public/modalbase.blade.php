@@ -42,7 +42,7 @@
 </div>
 
 {{-- Modal base confirm --}}
-<div id="modal-base-confirm-tp" class="reveal-modal-main xsmall dialog-confirm clearfix" data-reveal>
+<div id="modal-base-confirm-tp" class="reveal-modal-main xsmall dialog-confirm clearfix" data-reveal data-noclose>
 	{{-- Title modal --}}
 	<div class="title-modal-top">
 		<div class="row">
