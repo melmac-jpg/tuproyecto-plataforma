@@ -17,7 +17,7 @@
 			</a>
 
 			<div id="slide-out" class="content-filters-sidemenu">
-				{!! Form::open(array('url' => null, 'method' => 'POST', 'id' => 'form-filters-marketplace'))  !!}
+				{!! Form::open(array('url' => null, 'method' => 'POST', 'id' => 'form-filters-marketplace')) !!}
 					<ul class="side-nav-slide">
 						<li>
 							<div class="row">
@@ -916,7 +916,7 @@
 										</li>
 									</ul>
 								<li>
-							<% }else if(acuerdo_servicios_marketplace && state_purchase == 'confirm') { %>
+							<% }else if(acuerdo_servicios_marketplace && _.contains(['confirm','confirmed'], state_purchase) ) { %>
 								<li>
 									<label class="label single lighter-text dark-text text-xmd">Acuerdo de compra</label>
 									<ul class="inline-list-grid no-bullet align-center">
@@ -1081,7 +1081,7 @@
 										</li>
 									</ul>
 								<li>
-							<% }else if(acuerdo_servicios_marketplace && state_purchase == 'confirm') { %>
+							<% }else if(acuerdo_servicios_marketplace && _.contains(['confirm','confirmed'], state_purchase)) { %>
 								<li>
 									<label class="label single lighter-text dark-text text-xmd">Acuerdo de compra</label>
 									<ul class="inline-list-grid no-bullet align-center">
@@ -1339,7 +1339,7 @@
 								</div>
 								<div class="description-content text-center">
 									<h5 class="lighter-header sky-blue-text title-info">Calificación de la <%- tab == 'compras' ? 'compra' : 'venta' %></h5>
-									<p class="text-md thin-text">Nos gustaría saber si salió todo bien. Tu comentario es muy importante para el para el resto de los usuarios.</p>
+									<p class="text-md thin-text">Nos gustaría saber si salió todo bien. Tu comentario es muy importante para el resto de los usuarios.</p>
 								</div>
 							</div>
 						</div>
@@ -1417,40 +1417,6 @@
 										</div>
 									<% } %>
 
-
-									<% if( !_.isEmpty(acuerdos_adjuntos) && state_purchase != 'cancelled' && state_purchase != 'removed' ) { %>
-										<div class="row">
-											<div class="small-12 columns">
-												<% if(tab == 'compras') { %>
-													<p class="text-md">En el siguiente checklist, marca las casillas únicamente de las condiciones que se cumplieron en el proceso de tu compra.</p>
-												<% } else { %>
-													<p class="text-md">Carga aquí los entregables necesarios para completar el proceso de calificación de la compra.</p>
-												<% } %>
-												<br>
-
-												<table id="attachements-deliverables-purchase" class="strip-separate radius align-center">
-													<tbody>
-														<% _.each(acuerdos_adjuntos, function (deliverable) { %>
-															<tr>
-																<td class="text-md dark-text">
-																	<% if(tab == 'compras') { %>
-																		<input type="checkbox" name="entregable_adjunto_<%- deliverable.codigo_entregable_acuerdo %>" id="check_deliverable-<%- deliverable.codigo_entregable_acuerdo %>" class="filled-in" required>
-																	<% } %>
-																	<label for="check_deliverable-<%- deliverable.codigo_entregable_acuerdo %>" class="dark-text"><%- deliverable.descripcion_entregable %></label>
-																</td>
-																<td>
-																	<div class="uploader-attachments-deliverables">
-																		{{-- Render attachements deliverables --}}
-																	</div>
-																</td>
-															</tr>
-														<% }) %>
-													</tbody>
-												</table>
-											</div>
-										</div>
-									<% } %>
-
 									<% if(state_purchase == 'cancelled' || state_purchase == 'removed'){ %>
 										<div class="row">
 											<div class="small-12 columns input-field">
@@ -1484,6 +1450,39 @@
 										</div>
 									</div>
 
+									<% if( !_.isEmpty(acuerdos_adjuntos) && state_purchase != 'cancelled' && state_purchase != 'removed' ) { %>
+										</br>
+										<div class="row">
+											<div class="small-12 columns">
+												<% if(tab == 'compras') { %>
+													<p class="text-md">En el siguiente checklist, marca las casillas únicamente de las condiciones que se cumplieron en el proceso de tu compra.</p>
+												<% } else { %>
+													<p class="text-md">Carga aquí los entregables necesarios para completar el proceso de calificación de la compra.</p>
+												<% } %>
+												</br>
+
+												<table id="attachements-deliverables-purchase" class="strip-separate radius align-center">
+													<tbody>
+														<% _.each(acuerdos_adjuntos, function (deliverable) { %>
+															<tr>
+																<td class="text-md dark-text">
+																	<% if(tab == 'compras') { %>
+																		<input type="checkbox" name="entregable_adjunto_<%- deliverable.codigo_entregable_acuerdo %>" id="check_deliverable-<%- deliverable.codigo_entregable_acuerdo %>" class="filled-in" required>
+																	<% } %>
+																	<label for="check_deliverable-<%- deliverable.codigo_entregable_acuerdo %>" class="dark-text"><%- deliverable.descripcion_entregable %></label>
+																</td>
+																<td>
+																	<div class="uploader-attachments-deliverables">
+																		{{-- Render attachements deliverables --}}
+																	</div>
+																</td>
+															</tr>
+														<% }) %>
+													</tbody>
+												</table>
+											</div>
+										</div>
+									<% } %>
 
 									<div class="row">
 										<% if( (acuerdo_servicios_marketplace === true && !_.isEmpty(acuerdos_adjuntos)) || state_purchase == 'cancelled' || state_purchase == 'removed' ) { %>
