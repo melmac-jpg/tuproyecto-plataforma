@@ -126,7 +126,7 @@
 								<a href="<%- Route.route('proyecto.tipo', {'type': 'proyectos'}) %>" title="Proyectos">Proyectos</a>
 							</li>
 							<li class="tab-title <%- type == 'micontenido' ? 'active' : '' %>">
-								<a href="<%- Route.route('proyecto.tipo', {'type': 'micontenido'}) %>" title="Mi contenido"><i class="mdi mdi-clipboard-text mdi-21 vcenter icon-tab"></i>Mi contenido</a>
+								<a href="<%- Route.route('proyecto.tipo', {'type': 'micontenido'}) %>" title="{{ transtp('entities.mycontent') }}"><i class="mdi mdi-clipboard-text mdi-21 vcenter icon-tab"></i>{{ transtp('entities.mycontent') }}</a>
 							</li>
 						</ul>
 					</div>
@@ -468,8 +468,8 @@
 														</ul>
 													</li>
 							 						<li>
-														<a href="#" title="Eliminar" class="text-sm gray-dark-text normal-text on-remove-project">
-							 								<i class="mdi mdi-delete-forever mdi-21 gray-base-text vcenter"></i>Eliminar emprendimiento
+														<a href="#" title="{{ transtp('entities.remove') }}" class="text-sm gray-dark-text normal-text on-remove-project">
+							 								<i class="mdi mdi-delete-forever mdi-21 gray-base-text vcenter"></i>{{ transtp('entities.remove') }}
 														</a>
 													</li>
 												</ul>
