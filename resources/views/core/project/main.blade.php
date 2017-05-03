@@ -22,7 +22,7 @@
 						<li>
 							<div class="row">
 								<div class="small-12 columns input-field">
-									<input type="text" name="name" id="nombre_producto" value="<%- '' %>" class="keyup-search">
+									<input type="text" name="name" id="nombre_producto" value="<%- name %>" class="keyup-search">
 									<label for="nombre_producto">{{ transtp('entities.filters.project') }}</label>
 								</div>
 							</div>
@@ -33,7 +33,7 @@
 									<select name="city" class="browser-default choice-select-deselect change-choice" data-placeholder="Seleccione una ubicación">
 										<option value=""></option>
 										@foreach( App\Ciudad::getCities() as $city)
-											<option value="{{ $city->key }}" <%- '' == '{{ $city->key }}' ? 'selected': ''%> >{{ $city->value }}</option>
+											<option value="{{ $city->key }}" <%- typeof(city) !== 'undefined' && city == '{{ $city->key }}' ? 'selected': ''%> >{{ $city->value }}</option>
 										@endforeach
 									</select>
 									<label>Ciudad:</label>
@@ -44,9 +44,9 @@
 							<div class="row">
 								<div class="small-12 columns input-field">
 									<select name="program" id="program" class="browser-default choice-select-deselect change-choice" required data-placeholder="Selecciona una convocatoria" placeholder="Selecciona una convocatoria">
-										<option></option>
+										<option value=""></option>
 										@foreach( App\Convocatoria::getProgramList() as $value)
-											<option value="{{ $value->key }}" <%- '' == '{{ $value->key }}' ? 'selected': ''%>>{{ $value->value}}</option>
+											<option value="{{ $value->key }}" <%- typeof(program) !== 'undefined' && program == '{{ $value->key }}' ? 'selected': ''%>>{{ $value->value}}</option>
 										@endforeach
 									</select>
 									<label>Convocatoria:</label>
@@ -56,10 +56,10 @@
 						<li>
 							<div class="row">
 								<div class="small-12 columns input-field">
-									<select id="codigo_etapa_proyecto" name="codigo_etapa_proyecto" class="browser-default choice-select-deselect change-choice" required data-placeholder="{{ transtp('entities.project.placeholder.stage') }}" placeholder="{{ transtp('entities.project.placeholder.stage') }}">
-										<option value="" disabled selected>{{ transtp('entities.project.placeholder.stage') }}</option>
+									<select id="stage" name="stage" class="browser-default choice-select-deselect change-choice" required data-placeholder="{{ transtp('entities.project.placeholder.stage') }}" placeholder="{{ transtp('entities.project.placeholder.stage') }}">
+										<option value=""></option>
 										@foreach( App\EtapaProyecto::getStages() as $value)
-											<option value="{{ $value->codigo_etapa_proyecto }}" <%- '' == '{{ $value->codigo_etapa_proyecto }}' ? 'selected': ''%>>{{ $value->nombre_etapa_proyecto }}</option>
+											<option value="{{ $value->codigo_etapa_proyecto }}" <%- typeof(stage) !== 'undefined' && stage == '{{ $value->codigo_etapa_proyecto }}' ? 'selected': ''%>>{{ $value->nombre_etapa_proyecto }}</option>
 										@endforeach
 									</select>
 									<label>{{ transtp('entities.project.stage') }}:</label>
@@ -69,10 +69,10 @@
 						<li>
 							<div class="row">
 								<div class="small-12 columns input-field">
-									<select id="codigo_categoria_proyecto" name="codigo_categoria_proyecto" class="browser-default choice-select-deselect change-choice" data-placeholder="{{ transtp('entities.project.placeholder.industry') }}" placeholder="{{ transtp('entities.project.placeholder.industry') }}" required>
-										<option value="" disabled selected>{{ transtp('entities.project.placeholder.industry') }}</option>
+									<select id="category" name="category" class="browser-default choice-select-deselect change-choice" data-placeholder="{{ transtp('entities.project.placeholder.industry') }}" placeholder="{{ transtp('entities.project.placeholder.industry') }}" required>
+										<option value=""></option>
 										@foreach( App\CategoriaProyecto::getCategoriesList() as $value )
-											<option value="{{ $value->key }}" <%- '' == '{{ $value->key }}' ? 'selected' : ''%> >{{ $value->value }}</option>
+											<option value="{{ $value->key }}" <%- category == '{{ $value->key }}' ? 'selected' : ''%> >{{ $value->value }}</option>
 										@endforeach
 									</select>
 									<label>{{ transtp('entities.project.industry') }}:</label>

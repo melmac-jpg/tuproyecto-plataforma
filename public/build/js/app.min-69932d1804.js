@@ -21178,14 +21178,6 @@ app || (app = {});
 				}
 			});
 
-			this.confirmRemove = new app.ConfirmRemoveProjectView({
-				model:this.model,
-				parameters: {
-				   'titleConfirm' : '¿Estás seguro que quieres eliminarlo?',
-				   'codigo_usuario': this.model.get('codigo_usuario')
-				}
-			});
-
 			if( this.editProject )
 				this.editProject.render();
 
@@ -21770,8 +21762,15 @@ app || (app = {});
 		* destroy project
 		*/
 		onRemove: function (e) {
-
 			e.preventDefault();
+
+			this.confirmRemove = new app.ConfirmWindow({
+				model:this.model,
+				parameters: {
+				   'titleConfirm' 	: '¿Estás seguro que quieres eliminarlo?',
+				   'template'	: _.template('<p>Al eliminar este proyecto no lo podrás recuperar.</p>')
+				}
+			});
 			this.confirmRemove.render();
 		}
    });
@@ -22076,12 +22075,6 @@ app || (app = {});
 
             this.likeList = new app.LikeList();
 
-            this.confirmRemove = new app.ConfirmRemoveProjectView({
-                model:this.model,
-                parameters: {
-                   'titleConfirm' : '¿Estás seguro que quieres eliminarlo?'
-                }
-            });
             this.$modalConfirm = $('#modal-base-confirm-tp');
             this.configAlert = {
                 'wrapper': '#main-wrap',
@@ -22199,6 +22192,12 @@ app || (app = {});
         onRemove: function (e) {
 
             e.preventDefault();
+            this.confirmRemove = new app.ConfirmWindow({
+                model:this.model,
+                parameters: {
+                   'titleConfirm' : '¿Estás seguro que quieres eliminarlo?'
+                }
+            });
             this.confirmRemove.render();
         },
 
@@ -22314,112 +22313,6 @@ app || (app = {});
     });
 
 })(jQuery, this, this.document);
-/**
-* Class ConfirmRemoveProjectView extends of Backbone View
-* @author TuProyecto || Desarrolladora : @cindykatalina
-* @link http://TuProyecto.com
-*/
-
-//Global App Backbone
-app || (app = {});
-
-(function ($, window, document, undefined) {
-
-    app.ConfirmRemoveProjectView = Backbone.View.extend({
-
-        el: '#modal-base-confirm-tp',
-        template: _.template( ($('#project-confirm-remove-tpl').html() || '') ),
-        parameters: {
-        	'titleConfirm': ''
-        },
-
-        /**
-        * Constructor Method
-        */
-        initialize : function(opts) {
-        	// extends attributtes
-        	_.extend( this.parameters, opts.parameters );
-
-            this.configAlert = {
-                'wrapper': '#main-wrap',
-                'closeTime': 6000,
-                'speedOpen': 500,
-                'speedClose': 500
-            };
-
-        	// Init Attributes
-        },
-
-        /*
-        * Render View Element
-        */
-        render: function() {
-        	var attributes = {};
-            this.$el.find('.content-modal').html( this.template(attributes) );
-
-            // Change modal title
-            this.$el.find('.inner-title-modal').html( this.parameters['titleConfirm'] );
-            this.$el.foundation('reveal', 'open');
-
-        	// delegate events
-        	$(this.el).off();
-            this.delegateEvents({
-            	'click .confirm-action': 'onConfirm'
-            });
-
-            return this;
-        },
-
-        /**
-        * Project Close Confirm
-        */
-        onConfirm: function (e) {
-
-            e.preventDefault();
-            this.$el.foundation('reveal', 'close');
-            this.model.destroy({
-                processData: true,
-                wait: true,
-                data: { '_token': $('meta[name="csrf-token"]').attr('content'), 'codigo_usuario': this.parameters['codigo_usuario']},
-                success: function(model, resp) {
-
-                     // response success or error
-                    var type = resp.success ? 'success' : 'alert',
-                        text = resp.success ?
-                            (resp.message !== undefined ? resp.message : '...')
-                            : resp.errors;
-
-                    if( _.isObject( resp.errors ) ){
-
-                        var listError = '<ul>';
-
-                        $.each(resp.errors, function(field, item) {
-                             listError += '<li>'+ item[0] +'</li>';
-                        });
-                        listError += '</ul>';
-
-                        text = listError;
-                    }
-
-                    var config = {
-                        'text': text,
-                        'type': type
-                    };
-                    _.extend( this.configAlert, config );
-
-                    if( resp.success ){
-                        // Redirect to List Content Owner Entity
-                        window.location = window.Misc.urlFull( Route.route('proyecto.index')+'?v=list&type=owner');
-                    }else{
-                        window.Misc.showAlertBox( this.configAlert );
-                    }
-                }
-            });
-        }
-   });
-
-})(jQuery, this, this.document);
-
 /**
 * Class ProjectProductListView of Backbone View
 * @author TuProyecto || Desarrollador : @xindykatalina
@@ -50537,7 +50430,7 @@ app || (app = {});
         /**
         * Constructor Method
         */
-        initialize: function(opts){ 
+        initialize: function(opts){
 
             // extends parameters
             if( opts !== undefined && _.isObject(opts.parameters) )
@@ -50547,12 +50440,6 @@ app || (app = {});
 
             this.likeList = new app.LikeList();
 
-            this.confirmRemove = new app.ConfirmRemoveProjectView({
-                model:this.model,
-                parameters: {
-                   'titleConfirm' : '¿Estás seguro que quieres eliminarlo?'
-                }
-            });
             this.$modalConfirm = $('#modal-base-confirm-tp');
             this.configAlert = {
                 'wrapper': '#main-wrap',
@@ -50561,16 +50448,16 @@ app || (app = {});
                 'speedClose': 500
             };
 
-            var _this = this; 
-            this.render = _.wrap(this.render, function(render) { 
+            var _this = this;
+            this.render = _.wrap(this.render, function(render) {
 
                 _this.trigger('beforeRender');
 
-                render(); 
+                render();
 
                 _this.trigger('afterRender');
 
-                return _this; 
+                return _this;
             });
 
             //Init Attributes
@@ -50592,7 +50479,7 @@ app || (app = {});
             var attributes = this.model.toJSON();
 
             attributes.dataFilter = this.parameters['dataFilter'];
-            
+
             this.$el.html( this.template(attributes) );
 
             // reference to elements
@@ -50660,18 +50547,18 @@ app || (app = {});
             e.preventDefault();
 
             var clase = this.model.get('codigo_clase_emprendimiento');
-           
+
              switch (clase) {
                 case window._tp.getClassEntrepreneurship['idea']:
                     //Init Attributes Idea
-          
+
                 break;
                 case window._tp.getClassEntrepreneurship['entrepreneurship']:
                      //Init Attributes Entrepreneurship
                 break;
                 case window._tp.getClassEntrepreneurship['group']:
                      //Init Attributes Group;
-                    
+
                 break;
                 case window._tp.getClassEntrepreneurship['company']:
                      //Init Attributes Company
@@ -50695,6 +50582,13 @@ app || (app = {});
         onRemove: function (e) {
 
             e.preventDefault();
+
+            this.confirmRemove = new app.ConfirmWindow({
+                model:this.model,
+                parameters: {
+                   'titleConfirm' : '¿Estás seguro que quieres eliminarlo?'
+                }
+            });
             this.confirmRemove.render();
         },
 
@@ -50719,7 +50613,7 @@ app || (app = {});
 
                 text = listError;
             }
-             
+
             var config = {
                 'text': text,
                 'type': type
@@ -50741,10 +50635,11 @@ app || (app = {});
                     }
                 })(this.configAlert, resp, this)
             });
-        }    
+        }
     });
 
 })(jQuery, this, this.document);
+
 /**
 * Class GroupItemRosterView extend of Backbone View
 * @author TuProyecto || Desarrollador : @xindykatalina
@@ -54204,7 +54099,6 @@ app || (app = {});
 	app.ConfirmWindow = Backbone.View.extend({
 
 		el: '#modal-base-confirm-tp',
-		// template: _.template( ($('#project-confirm-remove-tpl').html() || '') ),
 		parameters: {
 			template: _.template( ($('#project-confirm-remove-tpl').html() || '') ),
 			titleConfirm: '',
@@ -54242,7 +54136,9 @@ app || (app = {});
 			if( this.modal instanceof Backbone.Model ) _.extend(attributes, this.modal.toJSON(), this.parameters.dataFilter);
 
 			// Change modal title and content
-			this.$el.find('.content-modal').html( this.parameters.template(attributes) );
+			this.$el.find('.content-modal').html( this.model instanceof Backbone.Model && typeof this.parameters.template == 'function' ?
+                this.parameters.template(this.model.toJSON())
+                : ( typeof this.parameters.template == 'function' ? this.parameters.template({}) : this.parameters.template) );
 			this.$el.find('.inner-title-modal').html( this.parameters['titleConfirm'] );
 			this.$el.foundation('reveal', 'open');
 

@@ -397,7 +397,6 @@ var PATHS = {
 			'views/project/projectlist.js',
 			'views/project/projectitem.js',
 			'views/project/projectbusinessmodel.js',
-			'views/project/confirmremoveproject.js',
 			'views/project/projectproductlist.js',
 			'views/project/projectproductitem.js',
 			'views/project/projectprogramlist.js',

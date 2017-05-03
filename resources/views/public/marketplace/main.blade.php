@@ -51,11 +51,11 @@
 						<li>
 							<div class="row">
 								<div class="small-12 columns input-field">
-									<select name="modality" class="browser-default choice-select-deselect change-choice" data-placeholder="Seleccione una modalidad">
-										<option value="" selected disabled>Seleccione una modalidad</option>
-										<option value="1">Virtual</option>
-										<option value="2">Semipresencial</option>
-										<option value="3">Presencial</option>
+									<select name="modality" class="browser-default choice-select-deselect change-choice" data-placeholder="Seleccione una modalidad" placeholder="Seleccione una modalidad">
+										<option value=""></option>
+										<option value="1" <%- modality == 1 ? 'selected': ''%>>Virtual</option>
+										<option value="2" <%- modality == 2 ? 'selected': ''%>>Semipresencial</option>
+										<option value="3" <%- modality == 3 ? 'selected': ''%>>Presencial</option>
 									</select>
 									<label>Modalidad:</label>
 								</div>

@@ -25,7 +25,7 @@ app || (app = {});
         /**
         * Constructor Method
         */
-        initialize: function(opts){ 
+        initialize: function(opts){
 
             // extends parameters
             if( opts !== undefined && _.isObject(opts.parameters) )
@@ -35,12 +35,6 @@ app || (app = {});
 
             this.likeList = new app.LikeList();
 
-            this.confirmRemove = new app.ConfirmRemoveProjectView({
-                model:this.model,
-                parameters: {
-                   'titleConfirm' : '¿Estás seguro que quieres eliminarlo?'
-                }
-            });
             this.$modalConfirm = $('#modal-base-confirm-tp');
             this.configAlert = {
                 'wrapper': '#main-wrap',
@@ -49,16 +43,16 @@ app || (app = {});
                 'speedClose': 500
             };
 
-            var _this = this; 
-            this.render = _.wrap(this.render, function(render) { 
+            var _this = this;
+            this.render = _.wrap(this.render, function(render) {
 
                 _this.trigger('beforeRender');
 
-                render(); 
+                render();
 
                 _this.trigger('afterRender');
 
-                return _this; 
+                return _this;
             });
 
             //Init Attributes
@@ -80,7 +74,7 @@ app || (app = {});
             var attributes = this.model.toJSON();
 
             attributes.dataFilter = this.parameters['dataFilter'];
-            
+
             this.$el.html( this.template(attributes) );
 
             // reference to elements
@@ -148,18 +142,18 @@ app || (app = {});
             e.preventDefault();
 
             var clase = this.model.get('codigo_clase_emprendimiento');
-           
+
              switch (clase) {
                 case window._tp.getClassEntrepreneurship['idea']:
                     //Init Attributes Idea
-          
+
                 break;
                 case window._tp.getClassEntrepreneurship['entrepreneurship']:
                      //Init Attributes Entrepreneurship
                 break;
                 case window._tp.getClassEntrepreneurship['group']:
                      //Init Attributes Group;
-                    
+
                 break;
                 case window._tp.getClassEntrepreneurship['company']:
                      //Init Attributes Company
@@ -183,6 +177,13 @@ app || (app = {});
         onRemove: function (e) {
 
             e.preventDefault();
+
+            this.confirmRemove = new app.ConfirmWindow({
+                model:this.model,
+                parameters: {
+                   'titleConfirm' : '¿Estás seguro que quieres eliminarlo?'
+                }
+            });
             this.confirmRemove.render();
         },
 
@@ -207,7 +208,7 @@ app || (app = {});
 
                 text = listError;
             }
-             
+
             var config = {
                 'text': text,
                 'type': type
@@ -229,7 +230,7 @@ app || (app = {});
                     }
                 })(this.configAlert, resp, this)
             });
-        }    
+        }
     });
 
 })(jQuery, this, this.document);

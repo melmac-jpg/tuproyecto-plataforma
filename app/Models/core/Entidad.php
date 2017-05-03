@@ -233,11 +233,8 @@ class Entidad extends BaseModel {
 			$query->where('usuario.codigo_ciudad', Input::get('city'));
 		}
 
-		if(Input::has('codigo_categoria_proyecto')){
-			$query->where('dato_entidad.codigo_categoria_proyecto', Input::get('codigo_categoria_proyecto'));
-		}
-        if(Input::has('codigo_etapa_proyecto')){
-			$query->where('dato_entidad.codigo_etapa_proyecto', Input::get('codigo_etapa_proyecto'));
+        if(Input::has('stage')){
+			$query->where('dato_entidad.codigo_etapa_proyecto', Input::get('stage'));
 		}
 
 		if(Input::has('category')) {

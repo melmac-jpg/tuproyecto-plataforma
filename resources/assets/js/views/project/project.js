@@ -219,14 +219,6 @@ app || (app = {});
 				}
 			});
 
-			this.confirmRemove = new app.ConfirmRemoveProjectView({
-				model:this.model,
-				parameters: {
-				   'titleConfirm' : '¿Estás seguro que quieres eliminarlo?',
-				   'codigo_usuario': this.model.get('codigo_usuario')
-				}
-			});
-
 			if( this.editProject )
 				this.editProject.render();
 
@@ -811,8 +803,15 @@ app || (app = {});
 		* destroy project
 		*/
 		onRemove: function (e) {
-
 			e.preventDefault();
+
+			this.confirmRemove = new app.ConfirmWindow({
+				model:this.model,
+				parameters: {
+				   'titleConfirm' 	: '¿Estás seguro que quieres eliminarlo?',
+				   'template'	: _.template('<p>Al eliminar este proyecto no lo podrás recuperar.</p>')
+				}
+			});
 			this.confirmRemove.render();
 		}
    });
