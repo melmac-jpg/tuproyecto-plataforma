@@ -36,6 +36,8 @@ return [
 		'create' => 'Registro de entidad',
 		'submit' => 'Crear',
 		'see' => 'Ver entidad',
+		'mycontent' => 'Mi contenido',
+		'remove' => 'Eliminar emprendimiento',
 
 		'project' => [
 			'stage' => 'Etapa',

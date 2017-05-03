@@ -14,6 +14,9 @@ return [
 
 	// Entidades
 	'entities' => [
+		'mycontent' => 'Mis proyectos',
+		'remove' => 'Eliminar proyecto',
+
 		'project' => [
 			'stage' => 'Tiempo',
 			'industry' => 'Tipo institución',
