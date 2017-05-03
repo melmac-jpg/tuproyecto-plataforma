@@ -88,8 +88,8 @@ class Terpel
 
 	public static function challenge(Usuario $user)
 	{
-		$user->descripcion_adicional_usuario = '<b>Hola mundo<b>';
-		$user->save();
+		// $user->descripcion_adicional_usuario = '<b>Hola mundo<b>';
+		// $user->save();
 	}
 
 	/**

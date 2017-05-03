@@ -408,14 +408,38 @@ class AsignacionJurado extends Model
 		}
 
 		// Calculo total evaluacion
-		$object->valor_total_evaluacion = $evaluation->puntaje_total_eval_emprendi;
+		$object->valor_total_evaluacion = null;
 		$object->recomendacion_evaluacion = null;
 		if($evaluation->codigo_evaluacion_emprendimiento == Innpulsa::$evaluation_challenge_1_2)
 		{
+			$valor_total_evaluacion = 0;
+			foreach ($groups as $group) {
+				$scroring = $valor_total_evaluacion = Innpulsa::averageGroup($group, $register);
+				if($califications instanceof Collection) {
+					$evaluationsgrop = $califications->where('codigo_grupo_item_eval', $group->codigo_grupo_item_eval);
+					$calification = $evaluationsgrop->sum('valor_opc_eval_pregunta');
+					if($evaluationsgrop->count() > 0){
+						$valor_total_evaluacion = ($scroring + $calification) /2;
+					}
+				}
+				$object->valor_total_evaluacion += $valor_total_evaluacion;
+			}
+
 			if($object->valor_total_evaluacion >= 60) {
 				$object->recomendacion_evaluacion = "Se recomienda para Reto 2: Conversa Con Expertos";
 			}else{
 				$object->recomendacion_evaluacion = "Aunque tienes un producto (bien o servicio) validado comercialmente, te recomendamos analizar  el valor agregado que tu producto o servicio aporta a los clientes, para que puedas identificar cómo tu  producto resuelve la necesidad de tu cliente, qué beneficios debe esperar el cliente de tu producto y por qué te debe elegir a ti y no a tu competencia.";
+			}
+
+		}elseif ($evaluation->codigo_evaluacion_emprendimiento == Innpulsa::$evaluation_challenge_2) {
+			foreach ($groups as $group) {
+				if( in_array($group->codigo_grupo_item_eval, [GrupoItemEval::getGroup('enterprising_team')]) ) {
+					$object->valor_total_evaluacion += ($group->averageGroup($register) / 100) * 40;
+				}elseif ( in_array($group->codigo_grupo_item_eval, [GrupoItemEval::getGroup('market'), GrupoItemEval::getGroup('product')]) ) {
+					$object->valor_total_evaluacion += ($group->averageGroup($register) / 100) * 25;
+				}elseif ( in_array($group->codigo_grupo_item_eval, [GrupoItemEval::getGroup('productive_chains')]) ) {
+					$object->valor_total_evaluacion += ($group->averageGroup($register) / 100) * 10;
+				}
 			}
 		}
 
