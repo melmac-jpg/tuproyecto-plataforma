@@ -12,6 +12,7 @@ app || (app = {});
 	app.ProjectListView = Backbone.View.extend({
 		el: '#project-content',
 		template: _.template( ($('#project-list-tpl').html() || '') ),
+		templateResultCount: _.template( ($('#browse-result-count-tpl').html() || '') ),
 		events: {
 			//
 		},
@@ -228,6 +229,9 @@ app || (app = {});
 					};
 				})(this.$spinnerProduct)
 			});
+
+			// set result count
+			this.resultCount(this.collection.state);
 		},
 
 		/**
@@ -255,7 +259,26 @@ app || (app = {});
 					});
 				}
 			}
-		}
+		},
+
+		/**
+		* set result count
+		* @param Object states
+		*/
+		resultCount: function (states) {
+
+			if( !(this.collection instanceof Backbone.PageableCollection) )
+				return;
+
+			var fromResult = this.collection.state.currentPage <= this.collection.state.firstPage ? 1 : (this.collection.state.currentPage * this.collection.state.pageSize) + 1,
+				toResult = (this.collection.state.firstPage ? this.collection.state.currentPage : this.collection.state.currentPage + 1) * this.collection.state.pageSize;
+
+			this.$('.wrap-result-count').html(this.templateResultCount({
+				'from': fromResult,
+				'to': toResult > this.collection.state.totalRecords ? this.collection.state.totalRecords : toResult,
+				'totalRecords': this.collection.state.totalRecords
+			}));
+		},
 	});
 
 })(jQuery, this, this.document);
