@@ -190,26 +190,27 @@ class ConvocatoriaController extends Controller {
 				return response()->json(['success' => false, 'errors' => trans('app.exception')]);
 			}
 
-			if($program->permanente_convocatoria)
+			// Validate apply
+			$query = RegistroConvocatoria::query();
+			$query->where('codigo_usuario', $user->codigo_usuario);
+			$query->orderBy('codigo_registro_convocatoria', 'desc');
+			$register = $query->first();
+
+			if($register instanceof RegistroConvocatoria)
 			{
-				// Validate apply
-				$query = RegistroConvocatoria::query();
-				$query->where('codigo_usuario', $user->codigo_usuario);
-				$query->orderBy('codigo_registro_convocatoria', 'desc');
-				$register = $query->first();
-
-				if($register instanceof RegistroConvocatoria)
-				{
-					if(is_null($program->tiempo_espera_nueva_aplicacion) || $program->tiempo_espera_nueva_aplicacion <= 0) {
-						return response()->json(['success' => true, 'applied' => true, 'nombre_usuario' => $user->nombre_usuario]);
-					}
-
-					// Valid days next apply
-			        $next = date('Y-m-d', strtotime("+$program->tiempo_espera_nueva_aplicacion day", strtotime($register->fecha_registro_convocatoria)));
-			        if( $next > date('Y-m-d') ) {
-						return response()->json(['success' => true, 'applied' => true, 'nombre_usuario' => $user->nombre_usuario]);
-			        }
+				if(!$program->permanente_convocatoria) {
+					return response()->json(['success' => true, 'applied' => true, 'nombre_usuario' => $user->nombre_usuario]);
 				}
+
+				if(is_null($program->tiempo_espera_nueva_aplicacion) || $program->tiempo_espera_nueva_aplicacion <= 0) {
+					return response()->json(['success' => true, 'applied' => true, 'nombre_usuario' => $user->nombre_usuario]);
+				}
+
+				// Valid days next apply
+		        $next = date('Y-m-d', strtotime("+$program->tiempo_espera_nueva_aplicacion day", strtotime($register->fecha_registro_convocatoria)));
+		        if( $next > date('Y-m-d') ) {
+					return response()->json(['success' => true, 'applied' => true, 'nombre_usuario' => $user->nombre_usuario]);
+		        }
 			}
 			return response()->json(['success' => true, 'applied' => false, 'url_nickname' => $user->nickname_usuario]);
     	}
