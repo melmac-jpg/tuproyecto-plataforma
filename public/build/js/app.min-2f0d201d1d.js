@@ -21873,7 +21873,7 @@ app || (app = {});
 			this.$noResults = this.$('#content-project-list .no-results-filter');
 			this.$wrapperData = this.$('.browse-list-projects');
 			this.pageOld = this.collection.state.currentPage;
-			this.$blockFiltersMenu = this.$('#side-menu-filter');
+			this.$blockFiltersMenu = $('#side-menu-filter');
 
 			// set block filter
 			this.$blockFiltersMenu.each(function(index, el) {
@@ -21883,12 +21883,30 @@ app || (app = {});
 					parameters: {
 						'nameForm': '#form-filters-project',
 						'callBackFilter': function (newDataFilter) {
-							app.AppRouter.navigate( Route.route('proyecto.index', newDataFilter), {trigger: false, replace: false} );
-							_this.trigger('getdata', newDataFilter, true);
-						},
-						'dataFilter': _.extend({
 
-						}, _this.parameters.dataFilter)
+							var routePath = {
+								'principal'		: 'proyecto.index',
+								'empresas'	: 'proyecto.tipo',
+								'proyectos'	: 'proyecto.tipo',
+								'micontenido'		: 'proyecto.tipo'
+							};
+
+							var parameters = newDataFilter;
+							if(_this.parameters.type && _this.parameters.type !== 'principal') _.extend( parameters, {type:_this.parameters.type} );
+
+							// navigate to route
+							app.AppRouter.navigate( Route.route(routePath[_this.parameters.type], parameters), {trigger: false, replace: true} );
+
+							// filter new data
+							_this.trigger('getdata', _.extend({
+								type: _this.parameters.dataFilter['type'],
+								v: _this.parameters.dataFilter['v']
+							}, newDataFilter), true);
+
+							// app.AppRouter.navigate( Route.route('proyecto.index', newDataFilter), {trigger: false, replace: false} );
+							// _this.trigger('getdata', newDataFilter, true);
+						},
+						'dataFilter': _.extend({}, delete _.clone(_this.parameters.dataFilter).type )
 					}
 				});
 			});
