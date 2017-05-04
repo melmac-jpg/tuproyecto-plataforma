@@ -3,10 +3,10 @@
   "css/application.css": "css/application-f37f242874.css",
   "css/landing.css": "css/landing-4c1ef9d30b.css",
   "css/vendor-landing.min.css": "css/vendor-landing.min-d87ba82225.css",
-  "css/vendor.min.css": "css/vendor.min-ea8b769d76.css",
-  "js/app.min.js": "js/app.min-090046a967.js",
+  "css/vendor.min.css": "css/vendor.min-08087b7646.css",
+  "js/app.min.js": "js/app.min-beee19dac9.js",
   "js/landing.min.js": "js/landing.min-e0692d8139.js",
   "js/realtime.app.js": "js/realtime.app-dbd8174df8.js",
   "js/vendor/vendor-landing.min.js": "js/vendor/vendor-landing.min-acbf660b5a.js",
-  "js/vendor/vendor.min.js": "js/vendor/vendor.min-8ea9cd65c8.js"
+  "js/vendor/vendor.min.js": "js/vendor/vendor.min-9078e0222a.js"
 }
