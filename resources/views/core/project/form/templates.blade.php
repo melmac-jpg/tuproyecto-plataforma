@@ -375,7 +375,7 @@
 						<div class="tablet-4 columns">
 							<div class="row">
 								<div class="small-6 columns">
-									<select id="codigo_documento" name="codigo_documento" class="browser-default choice-select-nosearch" required data-placeholder="Tipo" placeholder="Tipo">
+									<select name="codigo_documento" class="browser-default choice-select-nosearch" required data-placeholder="Tipo" placeholder="Tipo">
 										<option value=""></option>
 										@foreach( App\Documento::getDocuments('entity') as $document)
 											<option value="{{ $document->codigo_documento }}">{{ $document->nombre_documento }}</option>
@@ -384,7 +384,7 @@
 									<span class="label-codigo-documento dark-text qq-hide">tipo de documento</span>
 								</div>
 								<div class="small-6 columns">
-									<select id="codigo_privacidad_contenido" name="codigo_privacidad_contenido" class="browser-default choice-select-nosearch" required data-placeholder="Privacidad" placeholder="Privacidad">
+									<select name="codigo_privacidad_contenido" class="browser-default choice-select-nosearch" required data-placeholder="Privacidad" placeholder="Privacidad">
 										<option value=""></option>
 										@foreach( App\PrivacidadContenido::getPrivacyContent() as $item)
 											<option value="{{ $item->codigo_privacidad_contenido }}" {{ App\PrivacidadContenido::getPrivacy('public') == $item->codigo_privacidad_contenido ? 'selected' : '' }}>{{ $item->nombre_privacidad_contenido }}</option>
@@ -580,6 +580,10 @@
 <script type="text/template" id="info-description-project-tpl">
 	<div class="content-description-project field-for-edit edit-field clearfix" data-edit-template="description">
 		<div class="prepared-to-edit text-md"><%= window.Misc.stripTags(descripcion_entidad) ? descripcion_entidad : '' %><%= !window.Misc.stripTags(descripcion_entidad) && owner ? '<div class="center"><span class="edit-no-result text-dmd">Agrega una descripción...</span></div>' : '' %></div>
+
+		<% if( !_.isUndefined(descripcion_adicional_usuario) &&  !_.isNull(descripcion_adicional_usuario)) { %>
+			<div><%= descripcion_adicional_usuario %></div>
+		<% } %>
 	</div>
 	<div class="field-editing">
 		{{-- Render template edit form--}}

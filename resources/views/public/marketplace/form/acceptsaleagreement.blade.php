@@ -86,9 +86,10 @@
 		<table class="table-content responsive-table">
 			<thead>
 				<tr>
-					<th class="sky-blue-text" style="width:40%">Servicio</th>
-					<th class="sky-blue-text" style="width:30%">Valor unidad</th>
-					<th class="sky-blue-text" style="width:30%">Valor empresario</th>
+					<th class="sky-blue-text" style="width:31%">Servicio</th>
+					<th class="sky-blue-text" style="width:23%">Valor unidad</th>
+					<th class="sky-blue-text" style="width:23%">Valor empresario</th>
+					<th class="sky-blue-text" style="width:23%">Total</th>
 				</tr>
 			</thead>
 			<tbody>
@@ -96,10 +97,6 @@
 					<td><%- sale.nombre_producto %></td>
 					<td><%- window.copCurrencyF.to(parseFloat(sale.valor_total_compra)) %></td>
 					<td><%- window.copCurrencyF.to(0) %></td>
-				</tr>
-				<tr>
-					<th class="dark-text">Total</th>
-					<td>&nbsp;</td>
 					<td><%- window.copCurrencyF.to(parseFloat(sale.valor_total_compra)) %></td>
 				</tr>
 			</tbody>

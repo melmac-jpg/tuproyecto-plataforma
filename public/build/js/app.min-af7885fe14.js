@@ -26027,7 +26027,7 @@ app || (app = {});
         className: 'edit-form',
         template: _.template( ($('#edit-project-documents-form-tpl').html() || '') ),
         events: {
-           //
+           'submit #form-edit-project-documents': 'onUploadFiles'
         },
         parameters: {
             //
@@ -26230,7 +26230,7 @@ app || (app = {});
                 },
                 form: {
                     element: 'form-edit-project-documents',
-                    interceptSubmit: true
+                    interceptSubmit: false
                 },
                 thumbnails: {
                     placeholders: {
@@ -26248,6 +26248,19 @@ app || (app = {});
                 // Events handlers
                 callbacks: {
                     onSubmitted: _this.onReadyFile,
+					onUpload: function (id, name) {
+						var $itemFile = _this.$uploaderFile.fineUploader('getItemByFileId', id);
+						console.log( 'onUpload::', id, $itemFile, $itemFile.find('select[name="codigo_documento"]').val(), $itemFile.find('select[name="codigo_privacidad_contenido"]').val());
+
+						var params = {
+							'_token': $('meta[name="csrf-token"]').attr('content'),
+	                        'codigo_usuario': _this.model.get('codigo_usuario'),
+							'codigo_documento': $itemFile.find('select[name="codigo_documento"]').val(),
+							'codigo_privacidad_contenido': $itemFile.find('select[name="codigo_privacidad_contenido"]').val()
+						};
+
+						_this.$uploaderFile.fineUploader('setParams', params, id);
+					},
                     onComplete: _this.onCompleteLoadFile,
                     onSessionRequestComplete: _this.onCompleteFetchFiles
                 },
@@ -26282,6 +26295,15 @@ app || (app = {});
                 }
             });
         },
+
+		/**
+		* upload files
+		*/
+		onUploadFiles: function (e) {
+			e.preventDefault();
+
+			this.$uploaderFile.fineUploader('uploadStoredFiles');
+		},
 
         /**
         * when the file is put over loader
@@ -26342,7 +26364,7 @@ app || (app = {});
             }
 
 			// reload plugins function
-	        this.onReadyFile();
+	        this.ready();
 
             $itemFile.find('select').addClass('qq-hide')
 					 .next('.select2-container').addClass('qq-hide');

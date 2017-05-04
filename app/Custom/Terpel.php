@@ -86,6 +86,12 @@ class Terpel
 		return $response;
 	}
 
+	public static function challenge(Usuario $user)
+	{
+		// $user->descripcion_adicional_usuario = '<b>Hola mundo<b>';
+		// $user->save();
+	}
+
 	/**
 	 * Get project user terpel.
 	 *

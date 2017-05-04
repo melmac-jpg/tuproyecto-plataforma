@@ -109,7 +109,7 @@
 				<ul class="post-user-card">
 					<li>
 						<a href="<%= window.Misc.urlFull( url_profile ) %>" class="post-avatar" title="<%- nombre_usuario %>">
-							<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>" class="rounded-img size45">
+							<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>" class="rounded-img size45" onerror="imageDefault(this, '{{ config('tuproyecto.avatar_image') }}')">
 						</a>
 					</li>
 					<li>
@@ -173,7 +173,7 @@
 													<ul class="post-user-card">
 														<li>
 															<a href="{{ URL::route('usuario.nickname', Auth::user()->nickname_usuario) }}" class="picture-comment-post" title="{{ Auth::user()->nombre_usuario }}">
-																<img src="{{{ Auth::user()->imagen_usuario ? Auth::user()->imagen_usuario :  Config::get('tuproyecto.avatar_image') }}}" alt="{{{ Auth::user()->nickname_usuario }}}" class="rounded-img size35" />
+																<img src="{{{ Auth::user()->imagen_usuario ? Auth::user()->imagen_usuario :  Config::get('tuproyecto.avatar_image') }}}" alt="{{{ Auth::user()->nickname_usuario }}}" class="rounded-img size35" onerror="imageDefault(this, '{{ config('tuproyecto.avatar_image') }}')" />
 															</a>
 														</li>
 														<li>
@@ -217,7 +217,7 @@
 			<ul class="post-user-card">
 				<li>
 					<a href="<%= window.Misc.urlFull( url_profile ) %>" title="" class="picture-comment-post">
-						<img src="<%- imagen_usuario ? imagen_usuario : window.Misc.dv().avatar %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>" class="rounded-img size35">
+						<img src="<%- imagen_usuario ? imagen_usuario : window.Misc.dv().avatar %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>" class="rounded-img size35" onerror="imageDefault(this, '{{ config('tuproyecto.avatar_image') }}')">
 					</a>
 				</li>
 				<li>
