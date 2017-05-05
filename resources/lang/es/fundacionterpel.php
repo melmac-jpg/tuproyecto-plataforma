@@ -20,6 +20,7 @@ return [
 		'project' => [
 			'stage' => 'Tiempo',
 			'industry' => 'Tipo institución',
+			'appointment' => 'Institución Educativa',
 			'placeholder' => [
 				'description' => 'Cuéntanos de qué se trata tu proyecto.',
 				'stage' => 'Selecciona tiempo',

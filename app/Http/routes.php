@@ -206,7 +206,7 @@ Route::group(['prefix' => 'proyecto'], function()
 
 	Route::get('{proyecto}/convocatorias', ['as' => 'proyecto.proyecto.tab.convocatorias', 'uses' => 'ProyectoController@showPrograms']);
 
-	// Route::get('{proyecto}/{tab?}', ['as' => 'proyecto.proyecto.tab', 'uses' => 'ProyectoController@showUrl'])->where('tab', 'basico|integrantes|productos|convocatorias|discusiones|documentos|encuestas');
+	Route::get('{proyecto}/{tab?}', ['as' => 'proyecto.proyecto.tab', 'uses' => 'ProyectoController@showUrl'])->where('tab', 'basico|integrantes|productos|convocatorias|discusiones|documentos|encuestas');
 });
 Route::resource('proyecto', 'ProyectoController', ['only' => ['index','store','update', 'destroy']]);
 

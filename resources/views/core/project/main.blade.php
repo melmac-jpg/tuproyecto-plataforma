@@ -383,6 +383,14 @@
 											{{-- Render info summary --}}
 										</div>
 									</li>
+									<% if( !_.isUndefined(cargo_entidad) &&  !_.isNull(cargo_entidad)) { %>
+										<li>
+											<h6 class="dark-text bold-header">{{ transtp('entities.project.appointment') }}</h6>
+											<div id="project-appointment-container">
+												<span class="project-top-info-item text-md field-text"><%- cargo_entidad %></span>
+											</div>
+										</li>
+									<% } %>
 									<li>
 										<h6 class="dark-text bold-header">{{ transtp('entities.project.industry') }}</h6>
 										<div id="project-industry-container" class="editable-item">
@@ -550,6 +558,9 @@
 												<div class="wrapper-description-project project-bottom-info-item">
 													{{-- Render info description--}}
 												</div>
+												<% if( !_.isUndefined(descripcion_adicional_usuario) &&  !_.isNull(descripcion_adicional_usuario)) { %>
+													<div><%= descripcion_adicional_usuario %></div>
+												<% } %>
 											</div>
 
 

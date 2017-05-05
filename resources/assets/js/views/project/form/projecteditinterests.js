@@ -18,7 +18,8 @@ app || (app = {});
             'submit #form-edit-project-interests': 'onEditForm'
         },
         parameters: {
-            codigo_usuario: ''
+            codigo_usuario: '',
+			creator: false
         },
 
         /**
@@ -56,6 +57,16 @@ app || (app = {});
 
             // Initialize references
             this.$formEdit = this.$('#form-edit-project-interests');
+
+            // if the collection is empty initially
+            if( !this.collection.length && !this.parameters.creator ) {
+				this.$el.css('display', 'none');
+			}
+
+			// show message no result if the collection is empty
+			if( !this.collection.length && this.parameters.creator ) {
+				this.$noResults.fadeIn('fast');
+			}
 
             return this;
         },
@@ -97,6 +108,13 @@ app || (app = {});
         */
         addAll: function () {
 
+			if( !this.collection.length && !this.parameters.creator ) {
+				this.$el.remove();
+				return;
+			}else {
+                this.$el.css('display', 'block');
+            }
+
             this.$wrapperData.html('');
             this.collection.forEach( this.addOne, this );
         },
@@ -105,8 +123,6 @@ app || (app = {});
         * Load spinner on the request
         */
         loadSpinner: function ( target, xhr, opts ) {
-
-            this.$noResults.css('display', 'none');
 
             if( target instanceof Backbone.Collection )
                 window.Misc.setSpinner( this.$wrapperData );
@@ -117,8 +133,11 @@ app || (app = {});
         */
         responseServer: function ( target, resp, opts ) {
 
-            if( target instanceof Backbone.Collection && !target.length )
-                this.$noResults.fadeIn('fast');
+            if( !this.collection.length && this.parameters.creator ) {
+				this.$noResults.fadeIn('fast');
+			}else {
+				this.$noResults.css('display', 'none');
+			}
 
             window.Misc.removeSpinner({
                 'wrap': this.$el,

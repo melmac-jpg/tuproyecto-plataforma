@@ -32,7 +32,7 @@
 
 	{{-- section title Confirm Remove Project --}}
 	<script type="text/template" id="project-title-confirm-remove-tpl">
-		<h5>{{ transtp('entities.remove') }}</h5>
+		{{ transtp('entities.remove') }}
 	</script>
 
 	{{-- Templates edit forms --}}

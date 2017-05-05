@@ -33485,6 +33485,10 @@ function closure ( target, options ){
 
 (function() {
   var $, AbstractChosen, Chosen, SelectParser, _ref,
+<<<<<<< HEAD
+=======
+    __bind = function(fn, me){ return function(){ return fn.apply(me, arguments); }; },
+>>>>>>> 232112694f62d1a798bb9b6e4987ebe5ed2c5d6f
     __hasProp = {}.hasOwnProperty,
     __extends = function(child, parent) { for (var key in parent) { if (__hasProp.call(parent, key)) child[key] = parent[key]; } function ctor() { this.constructor = child; } ctor.prototype = parent.prototype; child.prototype = new ctor(); child.__super__ = parent.prototype; return child; };
 
@@ -33594,6 +33598,10 @@ function closure ( target, options ){
     function AbstractChosen(form_field, options) {
       this.form_field = form_field;
       this.options = options != null ? options : {};
+<<<<<<< HEAD
+=======
+      this.label_click_handler = __bind(this.label_click_handler, this);
+>>>>>>> 232112694f62d1a798bb9b6e4987ebe5ed2c5d6f
       if (!AbstractChosen.browser_is_supported()) {
         return;
       }
@@ -33618,6 +33626,10 @@ function closure ( target, options ){
       this.mouse_on_container = false;
       this.results_showing = false;
       this.result_highlighted = null;
+<<<<<<< HEAD
+=======
+      this.is_rtl = this.options.rtl || /\bchosen-rtl\b/.test(this.form_field.className);
+>>>>>>> 232112694f62d1a798bb9b6e4987ebe5ed2c5d6f
       this.allow_single_deselect = (this.options.allow_single_deselect != null) && (this.form_field.options[0] != null) && this.form_field.options[0].text === "" ? this.options.allow_single_deselect : false;
       this.disable_search_threshold = this.options.disable_search_threshold || 0;
       this.disable_search = this.options.disable_search || false;
@@ -33631,7 +33643,12 @@ function closure ( target, options ){
       this.display_disabled_options = this.options.display_disabled_options != null ? this.options.display_disabled_options : true;
       this.include_group_label_in_selected = this.options.include_group_label_in_selected || false;
       this.max_shown_results = this.options.max_shown_results || Number.POSITIVE_INFINITY;
+<<<<<<< HEAD
       return this.case_sensitive_search = this.options.case_sensitive_search || false;
+=======
+      this.case_sensitive_search = this.options.case_sensitive_search || false;
+      return this.hide_results_on_select = this.options.hide_results_on_select != null ? this.options.hide_results_on_select : true;
+>>>>>>> 232112694f62d1a798bb9b6e4987ebe5ed2c5d6f
     };
 
     AbstractChosen.prototype.set_default_text = function() {
@@ -33642,6 +33659,10 @@ function closure ( target, options ){
       } else {
         this.default_text = this.options.placeholder_text_single || this.options.placeholder_text || AbstractChosen.default_single_text;
       }
+<<<<<<< HEAD
+=======
+      this.default_text = this.escape_html(this.default_text);
+>>>>>>> 232112694f62d1a798bb9b6e4987ebe5ed2c5d6f
       return this.results_none_found = this.form_field.getAttribute("data-no_results_text") || this.options.no_results_text || AbstractChosen.default_no_result_text;
     };
 
@@ -33686,6 +33707,17 @@ function closure ( target, options ){
       }
     };
 
+<<<<<<< HEAD
+=======
+    AbstractChosen.prototype.label_click_handler = function(evt) {
+      if (this.is_multiple) {
+        return this.container_mousedown(evt);
+      } else {
+        return this.activate_field();
+      }
+    };
+
+>>>>>>> 232112694f62d1a798bb9b6e4987ebe5ed2c5d6f
     AbstractChosen.prototype.results_option_build = function(options) {
       var content, data, data_content, shown_results, _i, _len, _ref;
       content = '';
@@ -33818,13 +33850,22 @@ function closure ( target, options ){
     };
 
     AbstractChosen.prototype.winnow_results = function() {
+<<<<<<< HEAD
       var escapedSearchText, option, regex, results, results_group, searchText, startpos, text, zregex, _i, _len, _ref;
+=======
+      var escapedSearchText, highlightRegex, option, regex, results, results_group, searchText, startpos, text, _i, _len, _ref;
+>>>>>>> 232112694f62d1a798bb9b6e4987ebe5ed2c5d6f
       this.no_results_clear();
       results = 0;
       searchText = this.get_search_text();
       escapedSearchText = searchText.replace(/[-[\]{}()*+?.,\\^$|#\s]/g, "\\$&");
+<<<<<<< HEAD
       zregex = new RegExp(escapedSearchText, 'i');
       regex = this.get_search_regex(escapedSearchText);
+=======
+      regex = this.get_search_regex(escapedSearchText);
+      highlightRegex = this.get_highlight_regex(escapedSearchText);
+>>>>>>> 232112694f62d1a798bb9b6e4987ebe5ed2c5d6f
       _ref = this.results_data;
       for (_i = 0, _len = _ref.length; _i < _len; _i++) {
         option = _ref[_i];
@@ -33850,7 +33891,11 @@ function closure ( target, options ){
             }
             if (option.search_match) {
               if (searchText.length) {
+<<<<<<< HEAD
                 startpos = option.search_text.search(zregex);
+=======
+                startpos = option.search_text.search(highlightRegex);
+>>>>>>> 232112694f62d1a798bb9b6e4987ebe5ed2c5d6f
                 text = option.search_text.substr(0, startpos + searchText.length) + '</em>' + option.search_text.substr(startpos + searchText.length);
                 option.search_text = text.substr(0, startpos) + '<em>' + text.substr(startpos);
               }
@@ -33880,6 +33925,16 @@ function closure ( target, options ){
       return new RegExp(regex_anchor + escaped_search_string, regex_flag);
     };
 
+<<<<<<< HEAD
+=======
+    AbstractChosen.prototype.get_highlight_regex = function(escaped_search_string) {
+      var regex_anchor, regex_flag;
+      regex_anchor = this.search_contains ? "" : "\\b";
+      regex_flag = this.case_sensitive_search ? "" : "i";
+      return new RegExp(regex_anchor + escaped_search_string, regex_flag);
+    };
+
+>>>>>>> 232112694f62d1a798bb9b6e4987ebe5ed2c5d6f
     AbstractChosen.prototype.search_string_match = function(search_string, regex) {
       var part, parts, _i, _len;
       if (regex.test(search_string)) {
@@ -33915,11 +33970,61 @@ function closure ( target, options ){
 
     AbstractChosen.prototype.choices_click = function(evt) {
       evt.preventDefault();
+<<<<<<< HEAD
+=======
+      this.activate_field();
+>>>>>>> 232112694f62d1a798bb9b6e4987ebe5ed2c5d6f
       if (!(this.results_showing || this.is_disabled)) {
         return this.results_show();
       }
     };
 
+<<<<<<< HEAD
+=======
+    AbstractChosen.prototype.keydown_checker = function(evt) {
+      var stroke, _ref;
+      stroke = (_ref = evt.which) != null ? _ref : evt.keyCode;
+      this.search_field_scale();
+      if (stroke !== 8 && this.pending_backstroke) {
+        this.clear_backstroke();
+      }
+      switch (stroke) {
+        case 8:
+          this.backstroke_length = this.get_search_field_value().length;
+          break;
+        case 9:
+          if (this.results_showing && !this.is_multiple) {
+            this.result_select(evt);
+          }
+          this.mouse_on_container = false;
+          break;
+        case 13:
+          if (this.results_showing) {
+            evt.preventDefault();
+          }
+          break;
+        case 27:
+          if (this.results_showing) {
+            evt.preventDefault();
+          }
+          break;
+        case 32:
+          if (this.disable_search) {
+            evt.preventDefault();
+          }
+          break;
+        case 38:
+          evt.preventDefault();
+          this.keyup_arrow();
+          break;
+        case 40:
+          evt.preventDefault();
+          this.keydown_arrow();
+          break;
+      }
+    };
+
+>>>>>>> 232112694f62d1a798bb9b6e4987ebe5ed2c5d6f
     AbstractChosen.prototype.keyup_checker = function(evt) {
       var stroke, _ref;
       stroke = (_ref = evt.which) != null ? _ref : evt.keyCode;
@@ -33927,22 +34032,34 @@ function closure ( target, options ){
       switch (stroke) {
         case 8:
           if (this.is_multiple && this.backstroke_length < 1 && this.choices_count() > 0) {
+<<<<<<< HEAD
             return this.keydown_backstroke();
           } else if (!this.pending_backstroke) {
             this.result_clear_highlight();
             return this.results_search();
+=======
+            this.keydown_backstroke();
+          } else if (!this.pending_backstroke) {
+            this.result_clear_highlight();
+            this.results_search();
+>>>>>>> 232112694f62d1a798bb9b6e4987ebe5ed2c5d6f
           }
           break;
         case 13:
           evt.preventDefault();
           if (this.results_showing) {
+<<<<<<< HEAD
             return this.result_select(evt);
+=======
+            this.result_select(evt);
+>>>>>>> 232112694f62d1a798bb9b6e4987ebe5ed2c5d6f
           }
           break;
         case 27:
           if (this.results_showing) {
             this.results_hide();
           }
+<<<<<<< HEAD
           return true;
         case 9:
         case 38:
@@ -33954,11 +34071,31 @@ function closure ( target, options ){
           break;
         default:
           return this.results_search();
+=======
+          break;
+        case 9:
+        case 16:
+        case 17:
+        case 18:
+        case 38:
+        case 40:
+        case 91:
+          break;
+        default:
+          this.results_search();
+          break;
+>>>>>>> 232112694f62d1a798bb9b6e4987ebe5ed2c5d6f
       }
     };
 
     AbstractChosen.prototype.clipboard_event_checker = function(evt) {
       var _this = this;
+<<<<<<< HEAD
+=======
+      if (this.is_disabled) {
+        return;
+      }
+>>>>>>> 232112694f62d1a798bb9b6e4987ebe5ed2c5d6f
       return setTimeout((function() {
         return _this.results_search();
       }), 50);
@@ -34011,6 +34148,21 @@ function closure ( target, options ){
       return tmp.innerHTML;
     };
 
+<<<<<<< HEAD
+=======
+    AbstractChosen.prototype.get_single_html = function() {
+      return "<a class=\"chosen-single chosen-default\">\n  <span>" + this.default_text + "</span>\n  <div><b></b></div>\n</a>\n<div class=\"chosen-drop\">\n  <div class=\"chosen-search\">\n    <input class=\"chosen-search-input\" type=\"text\" autocomplete=\"off\" />\n  </div>\n  <ul class=\"chosen-results\"></ul>\n</div>";
+    };
+
+    AbstractChosen.prototype.get_multi_html = function() {
+      return "<ul class=\"chosen-choices\">\n  <li class=\"search-field\">\n    <input class=\"chosen-search-input\" type=\"text\" autocomplete=\"off\" value=\"" + this.default_text + "\" />\n  </li>\n</ul>\n<div class=\"chosen-drop\">\n  <ul class=\"chosen-results\"></ul>\n</div>";
+    };
+
+    AbstractChosen.prototype.get_no_results_html = function(terms) {
+      return "<li class=\"no-results\">\n  " + this.results_none_found + " <span>" + terms + "</span>\n</li>";
+    };
+
+>>>>>>> 232112694f62d1a798bb9b6e4987ebe5ed2c5d6f
     AbstractChosen.browser_is_supported = function() {
       if ("Microsoft Internet Explorer" === window.navigator.appName) {
         return document.documentMode >= 8;
@@ -34065,8 +34217,12 @@ function closure ( target, options ){
 
     Chosen.prototype.setup = function() {
       this.form_field_jq = $(this.form_field);
+<<<<<<< HEAD
       this.current_selectedIndex = this.form_field.selectedIndex;
       return this.is_rtl = this.form_field_jq.hasClass("chosen-rtl");
+=======
+      return this.current_selectedIndex = this.form_field.selectedIndex;
+>>>>>>> 232112694f62d1a798bb9b6e4987ebe5ed2c5d6f
     };
 
     Chosen.prototype.set_up_html = function() {
@@ -34081,17 +34237,28 @@ function closure ( target, options ){
       }
       container_props = {
         'class': container_classes.join(' '),
+<<<<<<< HEAD
         'style': "width: " + (this.container_width()) + ";",
+=======
+>>>>>>> 232112694f62d1a798bb9b6e4987ebe5ed2c5d6f
         'title': this.form_field.title
       };
       if (this.form_field.id.length) {
         container_props.id = this.form_field.id.replace(/[^\w]/g, '_') + "_chosen";
       }
       this.container = $("<div />", container_props);
+<<<<<<< HEAD
       if (this.is_multiple) {
         this.container.html('<ul class="chosen-choices"><li class="search-field"><input type="text" value="' + this.default_text + '" class="default" autocomplete="off" style="width:25px;" /></li></ul><div class="chosen-drop"><ul class="chosen-results"></ul></div>');
       } else {
         this.container.html('<a class="chosen-single chosen-default"><span>' + this.default_text + '</span><div><b></b></div></a><div class="chosen-drop"><div class="chosen-search"><input type="text" autocomplete="off" /></div><ul class="chosen-results"></ul></div>');
+=======
+      this.container.width(this.container_width());
+      if (this.is_multiple) {
+        this.container.html(this.get_multi_html());
+      } else {
+        this.container.html(this.get_single_html());
+>>>>>>> 232112694f62d1a798bb9b6e4987ebe5ed2c5d6f
       }
       this.form_field_jq.hide().after(this.container);
       this.dropdown = this.container.find('div.chosen-drop').first();
@@ -34121,11 +34288,17 @@ function closure ( target, options ){
       var _this = this;
       this.container.bind('touchstart.chosen', function(evt) {
         _this.container_mousedown(evt);
+<<<<<<< HEAD
         return evt.preventDefault();
       });
       this.container.bind('touchend.chosen', function(evt) {
         _this.container_mouseup(evt);
         return evt.preventDefault();
+=======
+      });
+      this.container.bind('touchend.chosen', function(evt) {
+        _this.container_mouseup(evt);
+>>>>>>> 232112694f62d1a798bb9b6e4987ebe5ed2c5d6f
       });
       this.container.bind('mousedown.chosen', function(evt) {
         _this.container_mousedown(evt);
@@ -34170,7 +34343,11 @@ function closure ( target, options ){
         _this.container_mousedown(evt);
       });
       this.form_field_jq.bind("chosen:close.chosen", function(evt) {
+<<<<<<< HEAD
         _this.input_blur(evt);
+=======
+        _this.close_field(evt);
+>>>>>>> 232112694f62d1a798bb9b6e4987ebe5ed2c5d6f
       });
       this.search_field.bind('blur.chosen', function(evt) {
         _this.input_blur(evt);
@@ -34202,7 +34379,14 @@ function closure ( target, options ){
     };
 
     Chosen.prototype.destroy = function() {
+<<<<<<< HEAD
       $(this.container[0].ownerDocument).unbind("click.chosen", this.click_test_action);
+=======
+      $(this.container[0].ownerDocument).unbind('click.chosen', this.click_test_action);
+      if (this.form_field_label.length > 0) {
+        this.form_field_label.unbind('click.chosen');
+      }
+>>>>>>> 232112694f62d1a798bb9b6e4987ebe5ed2c5d6f
       if (this.search_field[0].tabIndex) {
         this.form_field_jq[0].tabIndex = this.search_field[0].tabIndex;
       }
@@ -34212,6 +34396,7 @@ function closure ( target, options ){
     };
 
     Chosen.prototype.search_field_disabled = function() {
+<<<<<<< HEAD
       this.is_disabled = this.form_field_jq[0].disabled;
       if (this.is_disabled) {
         this.container.addClass('chosen-disabled');
@@ -34226,10 +34411,23 @@ function closure ( target, options ){
         if (!this.is_multiple) {
           return this.selected_item.bind("focus.chosen", this.activate_action);
         }
+=======
+      this.is_disabled = this.form_field.disabled || this.form_field_jq.parents('fieldset').is(':disabled');
+      this.container.toggleClass('chosen-disabled', this.is_disabled);
+      this.search_field[0].disabled = this.is_disabled;
+      if (!this.is_multiple) {
+        this.selected_item.unbind('focus.chosen', this.activate_field);
+      }
+      if (this.is_disabled) {
+        return this.close_field();
+      } else if (!this.is_multiple) {
+        return this.selected_item.bind('focus.chosen', this.activate_field);
+>>>>>>> 232112694f62d1a798bb9b6e4987ebe5ed2c5d6f
       }
     };
 
     Chosen.prototype.container_mousedown = function(evt) {
+<<<<<<< HEAD
       if (!this.is_disabled) {
         if (evt && evt.type === "mousedown" && !this.results_showing) {
           evt.preventDefault();
@@ -34247,6 +34445,27 @@ function closure ( target, options ){
           }
           return this.activate_field();
         }
+=======
+      var _ref1;
+      if (this.is_disabled) {
+        return;
+      }
+      if (evt && ((_ref1 = evt.type) === 'mousedown' || _ref1 === 'touchstart') && !this.results_showing) {
+        evt.preventDefault();
+      }
+      if (!((evt != null) && ($(evt.target)).hasClass("search-choice-close"))) {
+        if (!this.active_field) {
+          if (this.is_multiple) {
+            this.search_field.val("");
+          }
+          $(this.container[0].ownerDocument).bind('click.chosen', this.click_test_action);
+          this.results_show();
+        } else if (!this.is_multiple && evt && (($(evt.target)[0] === this.selected_item[0]) || $(evt.target).parents("a.chosen-single").length)) {
+          evt.preventDefault();
+          this.results_toggle();
+        }
+        return this.activate_field();
+>>>>>>> 232112694f62d1a798bb9b6e4987ebe5ed2c5d6f
       }
     };
 
@@ -34283,10 +34502,21 @@ function closure ( target, options ){
       this.container.removeClass("chosen-container-active");
       this.clear_backstroke();
       this.show_search_field_default();
+<<<<<<< HEAD
       return this.search_field_scale();
     };
 
     Chosen.prototype.activate_field = function() {
+=======
+      this.search_field_scale();
+      return this.search_field.blur();
+    };
+
+    Chosen.prototype.activate_field = function() {
+      if (this.is_disabled) {
+        return;
+      }
+>>>>>>> 232112694f62d1a798bb9b6e4987ebe5ed2c5d6f
       this.container.addClass("chosen-container-active");
       this.active_field = true;
       this.search_field.val(this.search_field.val());
@@ -34364,7 +34594,11 @@ function closure ( target, options ){
       this.container.addClass("chosen-with-drop");
       this.results_showing = true;
       this.search_field.focus();
+<<<<<<< HEAD
       this.search_field.val(this.search_field.val());
+=======
+      this.search_field.val(this.get_search_field_value());
+>>>>>>> 232112694f62d1a798bb9b6e4987ebe5ed2c5d6f
       this.winnow_results();
       return this.form_field_jq.trigger("chosen:showing_dropdown", {
         chosen: this
@@ -34396,12 +34630,16 @@ function closure ( target, options ){
     };
 
     Chosen.prototype.set_label_behavior = function() {
+<<<<<<< HEAD
       var _this = this;
+=======
+>>>>>>> 232112694f62d1a798bb9b6e4987ebe5ed2c5d6f
       this.form_field_label = this.form_field_jq.parents("label");
       if (!this.form_field_label.length && this.form_field.id.length) {
         this.form_field_label = $("label[for='" + this.form_field.id + "']");
       }
       if (this.form_field_label.length > 0) {
+<<<<<<< HEAD
         return this.form_field_label.bind('click.chosen', function(evt) {
           if (_this.is_multiple) {
             return _this.container_mousedown(evt);
@@ -34409,6 +34647,9 @@ function closure ( target, options ){
             return _this.activate_field();
           }
         });
+=======
+        return this.form_field_label.bind('click.chosen', this.label_click_handler);
+>>>>>>> 232112694f62d1a798bb9b6e4987ebe5ed2c5d6f
       }
     };
 
@@ -34477,8 +34718,17 @@ function closure ( target, options ){
 
     Chosen.prototype.choice_destroy = function(link) {
       if (this.result_deselect(link[0].getAttribute("data-option-array-index"))) {
+<<<<<<< HEAD
         this.show_search_field_default();
         if (this.is_multiple && this.choices_count() > 0 && this.search_field.val().length < 1) {
+=======
+        if (this.active_field) {
+          this.search_field.focus();
+        } else {
+          this.show_search_field_default();
+        }
+        if (this.is_multiple && this.choices_count() > 0 && this.get_search_field_value().length < 1) {
+>>>>>>> 232112694f62d1a798bb9b6e4987ebe5ed2c5d6f
           this.results_hide();
         }
         link.parents('li').first().remove();
@@ -34492,7 +34742,11 @@ function closure ( target, options ){
       this.single_set_selected_text();
       this.show_search_field_default();
       this.results_reset_cleanup();
+<<<<<<< HEAD
       this.form_field_jq.trigger("change");
+=======
+      this.trigger_form_field_change();
+>>>>>>> 232112694f62d1a798bb9b6e4987ebe5ed2c5d6f
       if (this.active_field) {
         return this.results_hide();
       }
@@ -34529,6 +34783,7 @@ function closure ( target, options ){
         } else {
           this.single_set_selected_text(this.choice_label(item));
         }
+<<<<<<< HEAD
         if (!((evt.metaKey || evt.ctrlKey) && this.is_multiple)) {
           this.results_hide();
         }
@@ -34536,6 +34791,15 @@ function closure ( target, options ){
         if (this.is_multiple || this.form_field.selectedIndex !== this.current_selectedIndex) {
           this.form_field_jq.trigger("change", {
             'selected': this.form_field.options[item.options_index].value
+=======
+        if (!(this.is_multiple && (!this.hide_results_on_select || (evt.metaKey || evt.ctrlKey)))) {
+          this.results_hide();
+          this.show_search_field_default();
+        }
+        if (this.is_multiple || this.form_field.selectedIndex !== this.current_selectedIndex) {
+          this.trigger_form_field_change({
+            selected: this.form_field.options[item.options_index].value
+>>>>>>> 232112694f62d1a798bb9b6e4987ebe5ed2c5d6f
           });
         }
         this.current_selectedIndex = this.form_field.selectedIndex;
@@ -34568,7 +34832,11 @@ function closure ( target, options ){
         if (this.results_showing) {
           this.winnow_results();
         }
+<<<<<<< HEAD
         this.form_field_jq.trigger("change", {
+=======
+        this.trigger_form_field_change({
+>>>>>>> 232112694f62d1a798bb9b6e4987ebe5ed2c5d6f
           deselected: this.form_field.options[result_data.options_index].value
         });
         this.search_field_scale();
@@ -34588,8 +34856,21 @@ function closure ( target, options ){
       return this.selected_item.addClass("chosen-single-with-deselect");
     };
 
+<<<<<<< HEAD
     Chosen.prototype.get_search_text = function() {
       return $('<div/>').text($.trim(this.search_field.val())).html();
+=======
+    Chosen.prototype.get_search_field_value = function() {
+      return this.search_field.val();
+    };
+
+    Chosen.prototype.get_search_text = function() {
+      return this.escape_html($.trim(this.get_search_field_value()));
+    };
+
+    Chosen.prototype.escape_html = function(text) {
+      return $('<div/>').text(text).html();
+>>>>>>> 232112694f62d1a798bb9b6e4987ebe5ed2c5d6f
     };
 
     Chosen.prototype.winnow_results_set_highlight = function() {
@@ -34603,8 +34884,12 @@ function closure ( target, options ){
 
     Chosen.prototype.no_results = function(terms) {
       var no_results_html;
+<<<<<<< HEAD
       no_results_html = $('<li class="no-results">' + this.results_none_found + ' "<span></span>"</li>');
       no_results_html.find("span").first().html(terms);
+=======
+      no_results_html = this.get_no_results_html(terms);
+>>>>>>> 232112694f62d1a798bb9b6e4987ebe5ed2c5d6f
       this.search_results.append(no_results_html);
       return this.form_field_jq.trigger("chosen:no_results", {
         chosen: this
@@ -34669,6 +34954,7 @@ function closure ( target, options ){
       return this.pending_backstroke = null;
     };
 
+<<<<<<< HEAD
     Chosen.prototype.keydown_checker = function(evt) {
       var stroke, _ref1;
       stroke = (_ref1 = evt.which) != null ? _ref1 : evt.keyCode;
@@ -34733,6 +35019,38 @@ function closure ( target, options ){
           'width': w + 'px'
         });
       }
+=======
+    Chosen.prototype.search_field_scale = function() {
+      var container_width, div, style, style_block, styles, width, _i, _len;
+      if (!this.is_multiple) {
+        return;
+      }
+      style_block = {
+        position: 'absolute',
+        left: '-1000px',
+        top: '-1000px',
+        display: 'none',
+        whiteSpace: 'pre'
+      };
+      styles = ['fontSize', 'fontStyle', 'fontWeight', 'fontFamily', 'lineHeight', 'textTransform', 'letterSpacing'];
+      for (_i = 0, _len = styles.length; _i < _len; _i++) {
+        style = styles[_i];
+        style_block[style] = this.search_field.css(style);
+      }
+      div = $('<div />').css(style_block);
+      div.text(this.get_search_field_value());
+      $('body').append(div);
+      width = div.width() + 25;
+      div.remove();
+      container_width = this.container.outerWidth();
+      width = Math.min(container_width - 10, width);
+      return this.search_field.width(width);
+    };
+
+    Chosen.prototype.trigger_form_field_change = function(extra) {
+      this.form_field_jq.trigger("input", extra);
+      return this.form_field_jq.trigger("change", extra);
+>>>>>>> 232112694f62d1a798bb9b6e4987ebe5ed2c5d6f
     };
 
     return Chosen;
