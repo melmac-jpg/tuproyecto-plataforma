@@ -34783,7 +34783,7 @@ app || (app = {});
 
 (function ($, window, document, undefined) {
 
-    app.UserDiscussionListView = Backbone.View.extend({ 
+    app.UserDiscussionListView = Backbone.View.extend({
 
         el: '#wrapper-posts-discussion',
         templateBtnMore: _.template( ($('#btn-view-more-tpl').html() || '') ),
@@ -34836,7 +34836,7 @@ app || (app = {});
         render: function(){
 
             if( this.collection.length )
-                this.$noResults.css('display', 'none');            
+                this.$noResults.css('display', 'none');
 
             this.$el.append( this.$wrapViewMore );
         },
@@ -34848,14 +34848,14 @@ app || (app = {});
         addOne: function (discussionModel) {
 
             var view = new app.UserDiscussionItemView({
-                model: discussionModel,  
+                model: discussionModel,
                 parameters: {
-                    // 
+                    //
                 }
             });
 
             if( discussionModel.isNew() ) {
-                this.$postsWrap.prepend( view.render().el );    
+                this.$postsWrap.prepend( view.render().el );
             }else{
                 this.$postsWrap.append( view.render().el );
             }
@@ -34865,7 +34865,7 @@ app || (app = {});
         * Render all view comment of the collection
         */
         addAll: function () {
-            
+
             this.$postsWrap.html('');
             this.collection.forEach( this.addOne, this );
         },
@@ -34905,7 +34905,7 @@ app || (app = {});
             this.$elmSpinner = this.$wrapViewMore;
 
             if( target instanceof Backbone.Collection ){
-           
+
                 this.$spinnerPosts.appendTo( this.$elmSpinner );
             }else{
 
@@ -34939,7 +34939,7 @@ app || (app = {});
                 this.$wrapViewMore.hide();
             }else{
                 this.$wrapViewMore.show();
-            } 
+            }
         },
 
         /**
@@ -34950,7 +34950,7 @@ app || (app = {});
 
             this.$wrapViewMore.hide();
             this.collection.getFirstPage( {reset:true, data: this.dataFilter} );
-        }, 
+        },
 
         /**
         * Show more discussion project
@@ -34959,7 +34959,7 @@ app || (app = {});
             e.preventDefault();
 
             if( this.collection.hasNextPage() ){
-                this.collection.getNextPage( {wait:true, data: this.dataFilter} );   
+                this.collection.getNextPage( {wait:true, data: this.dataFilter} );
             }
         }
    });
@@ -38163,7 +38163,7 @@ app || (app = {});
 			this.$el.html( this.template(attributes) );
 
 			//Init Attributes
-			this.$wrapperDiscussion = this.$('#wrapper-posts-discussion');
+			this.$wrapperDiscussion = this.$('#wrapper-course-discussion');
 			this.$wrapperUserRegistration = this.$('#side-course-students');
 
 			// init reference to sections
@@ -38193,9 +38193,12 @@ app || (app = {});
 				el: this.$wrapperDiscussion,
 				collection: this.discussionPostList,
 				parameters: {
-					'course': this.model.get('url_curso'),
-					'viewDiscussion': 'DiscussionPostView',
-					'viewDiscussionComment': 'CourseDiscussionCommentView'
+					'formDiscussion': '#form-discussion-course',
+					dataFilter: {
+						'course': this.model.get('url_curso')
+					}
+					// 'viewDiscussion': 'DiscussionPostView',
+					// 'viewDiscussionComment': 'CourseDiscussionCommentView'
 				}
 			});
 
@@ -38453,7 +38456,7 @@ app || (app = {});
             // initialize elements
             this.$themesCourse = this.$('#side-course-themes');
             this.$lectureVideo = this.$('#course-lecture-video');
-            this.$wrapperDiscussion = this.$('#wrapper-posts-discussion');
+            this.$wrapperDiscussion = this.$('#wrapper-lecture-discussion');
             this.$wrapperAttached = this.$('#side-course-attachments');
             this.$wrapperUserNote = this.$('#side-course-notes');
         },
@@ -38497,9 +38500,12 @@ app || (app = {});
                 el: this.$wrapperDiscussion,
                 collection: this.discussionPostList,
                 parameters: {
-                    'course': this.parameters.course,
-                    'viewDiscussion': 'DiscussionPostClassView',
-                    'viewDiscussionComment': 'DiscussionCommentClasstView'
+					'formDiscussion': '#form-discussion-course',
+					dataFilter: {
+						'course': this.parameters.course
+					}
+                    // 'viewDiscussion': 'DiscussionPostClassView',
+                    // 'viewDiscussionComment': 'DiscussionCommentClasstView'
                 }
             });
 
@@ -39026,898 +39032,6 @@ app || (app = {});
 
 })(jQuery, this, this.document);
 
-/**
-* Class DiscussionListView of Backbone View
-* @author TuProyecto || Desarrollador : @xindykatalina
-* @link http://TuProyecto.com
-*/
-
-//Global App Backbone
-app || (app = {});
-
-(function ($, window, document, undefined) {
-
-	app.DiscussionListView = Backbone.View.extend({
-
-		el: '#wrapper-posts-discussion',
-		events: {
-			'submit #form-discussion-course': 'onStore',
-			'click .load-posts': 'onLoadMore',
-		},
-		parameters: {
-			course: '',
-			'viewDiscussion': '',
-			'viewDiscussionComment': ''
-		},
-
-		/**
-		* Constructor Method
-		*/
-		initialize : function(opts){
-			_.bindAll(this, 'onLoadMore');
-
-			// Extend options parameters
-			if( opts !== undefined && _.isObject(opts.parameters) ){
-				this.parameters = _.extend({}, this.parameters, opts.parameters);
-			}
-
-			//Init Attributes
-			this.$postsWrap = this.$('#discussion-posts-wrap');
-			this.$textDiscussion = this.$('#texto_discucion');
-
-			this.$wysiwygDiscussion = this.$('.wysiwyg-single');
-			this.$noResults = this.$('.no-results-filter');
-			this.$spinnerPosts = $('<div>').attr('id','spinner-load-posts');
-			this.pageOld = this.collection.state.currentPage;
-
-			this.dataFilter = {'course': this.parameters['course']};
-
-			// Events Listener
-			this.listenTo( this.collection, 'add', this.addOne );
-			this.listenTo( this.collection, 'reset', this.addAll );
-			this.listenTo( this.collection, 'store', this.storeOne );
-			this.listenTo( this.collection, 'request', this.loadSpinner);
-			this.listenTo( this.collection, 'sync', this.responseServer);
-			this.listenTo( this.collection, 'all', this.render);
-			this.on('getdata', this.getFirstData);
-
-			$( window ).off("scroll", this.onLoadMore);
-			$( window ).on("scroll", this.onLoadMore);
-
-			this.trigger('getdata');
-			this.wysiwygTrigger();
-		},
-
-		/**
-		* get reset data
-		*
-		*/
-		getFirstData: function  () {
-			this.collection.getFirstPage( {reset:true, data: this.dataFilter} );
-		},
-
-		/*
-		* Render View Element
-		*/
-		render: function(){
-			if( this.collection.length )
-				this.$noResults.css('display', 'none');
-		},
-
-		/**
-		* Render view comment by model
-		* @param Object discussionModel Model instance
-		*/
-		addOne: function (discussionModel) {
-
-			var view = new app[this.parameters['viewDiscussion']]({
-				model: discussionModel,
-				parameters: {
-					'viewDiscussionComment': this.parameters['viewDiscussionComment']
-				}
-			});
-			this.$postsWrap.prepend( view.render().el );
-		},
-
-		/**
-		* Render all view comment of the collection
-		*/
-		addAll: function () {
-
-			this.$postsWrap.html('');
-			this.collection.forEach( this.addOne, this );
-		},
-
-		/**
-		* stores a forum comment
-		* @param form element
-		*/
-		storeOne: function ( data ) {
-
-			this.collection.create( data, {patch:true, wait:true} );
-			window.Misc.setSpinner( '#form-discussion-course' );
-		},
-
-		/**
-		* Store posts
-		*/
-		onStore: function (e) {
-
-			e.preventDefault();
-			var data = window.Misc.formToJson( e.target );
-
-			data.texto_discucion = window.Misc.stripTags( data.texto_discucion, 'a' );
-			data.texto_discucion = data.texto_discucion.replace(/(\&nbsp;|<[a-z\?\!\/]([a-z0-9\_\:\.])*(\s[^>]*)?(>|$))/gi, ' $&');
-			data.texto_discucion = window.Misc.urlWrapLink( data.texto_discucion );
-
-			this.collection.trigger('store', data);
-		},
-
-		/**
-		* Load spinner on the request
-		*/
-		loadSpinner: function ( target, xhr, opts ) {
-
-			this.$noResults.css('display', 'none');
-
-			if( Backbone.Collection.prototype.isPrototypeOf(target) ){
-				this.$spinnerPosts.appendTo( this.$postsWrap );
-			}else{
-				this.$spinnerPosts.prependTo( this.$postsWrap );
-			}
-			window.Misc.setSpinner( this.$spinnerPosts );
-		},
-
-		/**
-		* response of the server
-		*/
-		responseServer: function ( target, resp, opts ) {
-
-			if( !target.length )
-				this.$noResults.fadeIn('fast');
-
-			window.Misc.removeSpinner({
-				'wrap': this.$el,
-				'direct': false,
-				'callback': (function ($elSpinner) {
-					return function () {
-						$( '#form-discussion-course [name="texto_discucion"]' ).val('')
-							.end().find( '.wysiwyg-editor' ).html('');
-						$elSpinner.remove();
-					};
-				})(this.$spinnerPosts)
-			});
-
-			window.Misc.removeSpinner({'wrap': '#form-discussion-course'})
-		},
-
-		/**
-		* load more posts
-		*/
-		onLoadMore: function (e) {
-
-			e.preventDefault();
-			var _this = this;
-
-			var scrollHeight = $(document).height();
-			var scrollPosition = $(window).height() + $(window).scrollTop();
-
-			if ((scrollHeight - scrollPosition) / scrollHeight <= 0.001) {
-				// when scroll to bottom of the page
-				if( this.collection.state.currentPage < this.collection.state.lastPage && this.pageOld == this.collection.state.currentPage ){
-
-					this.collection.getNextPage({
-						data: this.dataFilter,
-						wait: true,
-						success: function (collection) {
-							_this.pageOld = collection.state.currentPage;
-						}
-					});
-				}
-			}
-		},
-
-		/**
-		* Trigger wysiwyg
-		*/
-		wysiwygTrigger:  function () {
-			window.wysiwygConfig.initialize('.wysiwyg-single', this.$wysiwygDiscussion );
-		}
-   });
-
-})(jQuery, this, this.document);
-
-/**
-* Class DiscussionPostView of Backbone View
-* @author TuProyecto || Desarrollador : @xindykatalina
-* @link http://TuProyecto.com
-*/
-
-//Global App Backbone
-app || (app = {});
-
-(function ($, window, document, undefined) {
-
-    app.DiscussionPostView = Backbone.View.extend({
-
-        tagName: 'article',
-        className: 'discussion-post-box',
-        template: _.template( ($('#discussion-item-tpl').html() || '') ),
-        events: {
-            'submit .form-comment-discussion': 'onStoreComment',
-            'click .discussion-post-hide': 'onHide',
-            'click .show-comment-field': 'onShowField',
-            'click .post-footer-box .show-user-likes': 'onShowUserLikes'
-        },
-        parameters: {
-            'viewDiscussionComment': ''
-        },
-
-        /**
-        * Constructor Method
-        */
-        initialize : function(opts){
-
-            // Extend options parameters
-            if( _.isObject(opts.parameters) ){
-                _.extend(this.parameters, opts.parameters);
-            }
-
-            //Init Attributes
-            this.$wrapperPosts = $('#wrapper-posts-discussion');
-            this.collectionComments = new window.app.DiscussionCommentsList();
-            this.confirmHide = new app.DiscussionConfirmHideView({ model:this.model });
-
-            this.likeList = new window.app.LikeList();
-            this.$modalBase = $('#modal-base-tp');
-
-            this.configAlert = {
-                'wrapper': '#main-wrap',
-                'closeTime': 6000,
-                'speedOpen': 500,
-                'speedClose': 500
-            };
-            // Events Listener
-            this.listenTo( this.model, "change", this.render );
-            this.listenTo( this.model, "change:contador_comentarios_discucion", this.incrementComments );
-            this.listenTo( this.model, 'destroy', this.remove );
-            this.listenTo( this.model, 'sync', this.responseServer );
-            this.listenTo( this.collectionComments, 'add', this.countNewComment );
-        },
-
-        /*
-        * Render View Element
-        */
-        render: function () {
-
-            if( this.model.id === undefined || this.model.changed.contador_comentarios_discucion !== undefined )
-                return this;
-
-            var attributes = this.model.toJSON();
-
-            this.$el.html( this.template(attributes) )
-
-            this.$formComment = this.$('.form-comment-discussion');
-            this.$commentsList = this.$('.comments-discussion-list');
-            this.$dataCountComments = this.$('.data-count-comments');
-            this.$containerMore = this.$('.container-more');
-            this.$likeLink = this.$('.post-footer-box .TPlikelink');
-            this.$countLikes = this.$('.post-footer-box .data-count-likes');
-
-            // link show more
-            window.Misc.showMore({'container': this.$containerMore, 'maxlen': 260});
-
-            //to render view of the comment list
-            this.viewComments = new window.app.CourseDiscussionCommentListView({
-                el: this.$commentsList,
-                collection: this.collectionComments,
-                parameters: {
-                    'codigo_discucion': this.model.id,
-                    dataFilter: {
-                        'codigo_discucion': this.model.get('codigo_discucion')
-                    },
-                    'viewDiscussionComment': this.parameters['viewDiscussionComment']
-                }
-            });
-
-            //to render like link for post
-            this.likeLinkView = new window.app.LikeView({
-                el: this.$likeLink,
-                collection: this.likeList,
-                attributes: {
-                    'data-srcparams': this.model.get('srcparams')
-                }
-            });
-            this.likeLinkView.$countLikes = this.$countLikes;
-
-            // Trigger libraries
-            if( _.has($.fn, 'foundation') ){
-                this.$formComment.foundation('abide');
-            }
-
-            // Fire plugins
-            if( typeof(window.initComponent.initConfigForm) == 'function' )
-                window.initComponent.initConfigForm();
-
-            return this;
-        },
-
-        /**
-        * Show comment field
-        */
-        onShowField: function (e) {
-
-            e.preventDefault();
-
-            this.showField();
-            this.$formComment.find('.wysiwyg-commentdiscussion').focus();
-        },
-        /**
-        * Show comments
-        */
-        showField: function () {
-
-            this.$el.find('.discussion-comments-box').slideToggle(100);
-
-            if( !this.collectionComments.length ){
-
-                this.viewComments.render();
-                this.viewComments.trigger('getdata');
-                return;
-            }
-
-            this.viewComments.render();
-        },
-
-        /*
-        * Remove View Element
-        */
-        remove: function(){
-
-            var _this = this;
-            this.$el.fadeOut('normal', function (){
-                _this.$el.remove();
-            });
-        },
-
-        /**
-        * Load spinner on the request
-        */
-        loadSpinner: function () {
-
-            window.Misc.setSpinner( this.$el );
-        },
-
-        /**
-        * response of the server
-        */
-        responseServer: function (target, resp, opts) {
-            // response success or error
-            var text = !resp.success ? resp.errors: '',
-                type = resp.success ? 'success' : 'alert';
-
-
-            if( _.isObject(resp.errors) ){
-
-                var listError = '<ul>';
-
-                $.each(resp.errors, function(field, item) {
-                     listError += '<li>'+ item[0] +'</li>';
-                });
-                listError += '</ul>';
-
-                text = listError;
-            }
-
-            var config = {
-                'text': text,
-                'type': type
-            };
-            _.extend( this.configAlert, config );
-
-            //complete proccess
-            window.Misc.removeSpinner({
-                'wrap': this.$wrapperPosts,
-                'direct': false,
-                'callback': (function (conf, re, $wrap) {
-                    return function () {
-                        $wrap.find('#spinner-load-posts').remove();
-
-                        if( !re.success )
-                            window.Misc.showAlertBox( conf );
-
-                        if( re.success ){
-                        $wrap.find('#spinner-load-posts').remove();
-                        }
-                    }
-                })(this.configAlert, resp, this.$wrapperPosts)
-            });
-        },
-
-        /**
-        * hides discussion post
-        */
-        onHide: function (e) {
-            e.preventDefault();
-            this.confirmHide.render();
-        },
-
-        /**
-        * show user likes
-        */
-        onShowUserLikes: function (e) {
-            e.preventDefault();
-
-            // to render view user likes
-            this.viewUserLikes = new window.app.UserLikesListView({
-                attributes: {
-                    'data-srcparams': this.model.get('srcparams')
-                }
-            });
-            this.$modalBase.find('.content-modal').html( this.viewUserLikes.render().el );
-            this.$modalBase.find('.content-modal').append( this.viewUserLikes.$wrapViewMore );
-
-            this.$modalBase.foundation('reveal','open');
-        },
-
-        /**
-        * Count the new commnet
-        */
-        countNewComment: function () {
-            var count = parseInt( this.model.get('contador_comentarios_discucion') );
-            count++;
-
-            this.model.set( {'contador_comentarios_discucion': count} );
-        },
-
-        /**
-        *  increment comments value
-        */
-        incrementComments: function (model, value) {
-            this.$dataCountComments.html( value );
-        },
-
-        /**
-        * Event for store a comment
-        */
-        onStoreComment: function (e) {
-            e.preventDefault();
-
-            var data = window.Misc.formToJson( e.target );
-
-            data.texto_comentario_discucion = window.Misc.stripTags(data.texto_comentario_discucion, 'a');
-            data.texto_comentario_discucion = data.texto_comentario_discucion.replace(/(\&nbsp;|<[a-z\?\!\/]([a-z0-9\_\:\.])*(\s[^>]*)?(>|$))/gi, ' $&');
-            data.texto_comentario_discucion = window.Misc.urlWrapLink(data.texto_comentario_discucion);
-            this.collectionComments.trigger('store', data, e.target);
-        }
-    });
-
-})(jQuery, this, this.document);
-
-/**
-* Class CourseDiscussionCommentListView of Backbone View
-* @author TuProyecto || Desarrollador : @xindykatalina
-* @link http://TuProyecto.com
-*/
-
-//Global App Backbone
-app || (app = {});
-
-(function ($, window, document, undefined) {
-
-    app.CourseDiscussionCommentListView = Backbone.View.extend({
-
-        className: 'comments-discussion-list',
-        templateBtnMore: _.template( ($('#btn-view-more-tpl').html() || '') ),
-        events: {
-        },
-        parameters: {
-            viewDiscussionComment: '',
-            dataFilter: {
-                codigo_discucion: ''
-           }
-        },
-
-        /**
-        * Constructor Method
-        */
-        initialize : function(opts){
-
-            _.bindAll(this, 'showMore');
-
-            // Extend options parameters
-            if( opts !== undefined && _.isObject(opts.parameters) ){
-                this.parameters = _.extend({},this.parameters, opts.parameters);
-            }
-
-            //Init Attributes
-            this.$wrapViewMore = $( this.templateBtnMore() );
-            this.$spinnerComments = $('<div>').attr('id','spinner-load-comments');
-
-            // Events Listener
-            this.listenTo( this.collection, 'add', this.addOne );
-            this.listenTo( this.collection, 'reset', this.addAll );
-            this.listenTo( this.collection, 'store', this.storeOne );
-            this.listenTo( this.collection, 'request', this.loadSpinner);
-            this.listenTo( this.collection, 'sync', this.responseServer);
-            // this.listenTo( this.collection, 'update', this.render);
-
-            this.$wrapViewMore.on( 'click', '.btn-view-more', this.showMore);
-
-            this.on('getdata', this.getFirstData);
-
-            this.collection.setSorting('id_comentario', '1');
-        },
-
-        /*
-        * Render View Element
-        */
-        render: function(){
-
-            this.$el.slideToggle('normal');
-            this.$el.parent().append( this.$wrapViewMore );
-        },
-
-        /**
-        * Render view comment by model
-        * @param Object commentDiscussionModel Model instance
-        */
-        addOne: function (commentDiscussionModel) {
-
-            var view = new app[this.parameters['viewDiscussionComment']]( {model: commentDiscussionModel} );
-
-            if( commentDiscussionModel.isNew() || commentDiscussionModel.changed.id_comentario !== undefined ) {
-                this.$el.prepend( view.render().el );
-            }else{
-                this.$el.append( view.render().el );
-            }
-        },
-
-        /**
-        * Render all view comment of the collection
-        */
-        addAll: function () {
-            this.$el.html('');
-            this.collection.forEach( this.addOne, this );
-        },
-
-        /**
-        * stores a forum comment
-        * @param form element
-        */
-        storeOne: function ( data, form ) {
-
-            this.collection.create( data, {patch:true, wait:true} );
-            $(form).find(':submit').addClass('disabled');
-        },
-
-        /**
-        * Load spinner on the request
-        */
-        loadSpinner: function ( target, xhr, opts ) {
-
-            this.$elmSpinner = this.$wrapViewMore;
-
-            if( target instanceof Backbone.Collection ){
-                this.$spinnerComments.appendTo( this.$elmSpinner );
-            }else{
-                this.$spinnerComments.prependTo( this.$elmSpinner );
-            }
-
-            window.Misc.setSpinner( this.$elmSpinner );
-        },
-
-        /**
-        * response of the server
-        */
-        responseServer: function ( target, resp, opts ) {
-
-            //complete process
-            window.Misc.removeSpinner({
-                'wrap': this.$elmSpinner,
-                'direct': false,
-                'callback': (function ($spinner) {
-                    return function () {
-                        $spinner.remove();
-                    };
-                })(this.$spinnerComments)
-            });
-
-            if( this.collection.state.currentPage >= this.collection.state.lastPage){
-                this.$wrapViewMore.hide();
-            }else{
-                this.$wrapViewMore.show();
-            }
-        },
-
-        /**
-        * get reset data
-        *
-        */
-        getFirstData: function  (dataFilter) {
-
-            dataFilter || (dataFilter = {});
-
-            _.extend(this.parameters.dataFilter, dataFilter);
-
-            this.$wrapViewMore.hide();
-            this.collection.getFirstPage( {reset:true, data: this.parameters.dataFilter} );
-        },
-
-        /**
-        * Show more comments
-        */
-        showMore: function (e) {
-            e.preventDefault();
-
-            if( this.collection.hasNextPage() ){
-                this.collection.getNextPage( {wait:true, data: this.parameters.dataFilter} );
-            }
-        }
-   });
-
-})(jQuery, this, this.document);
-
-/**
-* Class CourseDiscussionCommentView of Backbone View
-* @author TuProyecto || Desarrollador : @xindykatalina
-* @link http://TuProyecto.com
-*/
-
-//Global App Backbone
-app || (app = {});
-
-(function ($, window, document, undefined) {
-
-    app.CourseDiscussionCommentView = Backbone.View.extend({
-
-        tagName: 'article',
-        className: 'user-comment',
-        template: _.template( ($('#comment-discussion-tpl').html() || '') ),
-        events: {
-            'click .comment-icons-list .show-user-likes': 'onShowUserLikes'
-        },
-
-        /**
-        * Constructor Method
-        */
-        initialize : function(){
-            //Init Attributes
-            this.likeList = new window.app.LikeList();
-            this.$modalBase = $('#modal-base-tp');
-
-            this.configAlert = {
-                'wrapper': '#main-wrap',
-                'closeTime': 6000,
-                'speedOpen': 500,
-                'speedClose': 500
-            };
-
-            // Events Listener
-            this.listenTo( this.model, "change", this.render );
-            this.listenTo( this.model, 'destroy', this.remove );
-            this.listenTo( this.model, 'request', this.loadSpinner );
-            this.listenTo( this.model, 'sync', this.responseServer );
-        },
-
-        /*
-        * Render View Element
-        */
-        render: function () {
-            var attributes = this.model.toJSON();
-            this.$el.html( this.template(attributes) );
-
-            //Initialize Reference to elements
-            this.$likeLink = this.$('.TPlikelink');
-            this.$countLikes = this.$('.data-count-likes');
-            this.$containerMore = this.$('.container-more');
-
-            // link show more
-            window.Misc.showMore({'container': this.$containerMore, 'maxlen': 150});
-            
-            //to render like link for post
-            this.likeLinkView = new window.app.LikeView({
-                el: this.$likeLink,
-                collection: this.likeList,
-                attributes: {
-                    'data-srcparams': this.model.get('srcparams')
-                }
-            });
-            this.likeLinkView.$countLikes = this.$countLikes;
-
-            return this;
-        },
-
-        /*
-        * Remove View Element
-        */
-        remove: function(){
-            var _this = this;
-            this.$el.fadeOut('normal', function (){
-                _this.$el.remove();
-            });
-        },
-
-        /**
-        * Load spinner on the request
-        */
-        loadSpinner: function () {
-
-            window.Misc.setSpinner( this.$el );
-        },
-
-        /**
-        * response of the server
-        */
-        responseServer: function (model, resp, opts) {
-
-            var $formComment = this.$el.parents('.discussion-comments-box').find('.form-comment-discussion');
-            
-            // response success or error
-            var text = !resp.success ? resp.errors: '',
-                type = resp.success ? 'success' : 'alert';
-
-
-            if( _.isObject(resp.errors) ){
-
-                var listError = '<ul>';
-
-                $.each(resp.errors, function(field, item) {
-                     listError += '<li>'+ item[0] +'</li>';
-                });
-                listError += '</ul>';
-
-                text = listError;
-            }
-             
-            var config = {
-                'text': text,
-                'type': type
-            };
-            _.extend( this.configAlert, config );
-
-            //complete proccess
-            window.Misc.removeSpinner({
-                'wrap': this.$el,
-                'direct': true,
-                'callback': (function (conf, re, $formReset) {
-                    return function () {
-
-                        if( !re.success )
-                            window.Misc.showAlertBox( conf );
-
-                        if( re.success ){
-                            $formReset[0].reset();
-
-                            $formReset.find(':submit').removeClass('disabled');
-                            $formReset.find('.chosen-select')
-                                      .trigger("chosen:updated");
-                        }
-                    }
-                })(this.configAlert, resp, $formComment)
-            });
-        },
-
-        /**
-        * show user likes
-        */
-        onShowUserLikes: function (e) {
-            e.preventDefault();
-
-            // to render view user likes
-            this.viewUserLikes = new window.app.UserLikesListView({
-                attributes: {
-                    'data-srcparams': this.model.get('srcparams')
-                }
-            });
-            this.$modalBase.find('.content-modal').html( this.viewUserLikes.render().el );
-            this.$modalBase.find('.content-modal').append( this.viewUserLikes.$wrapViewMore );
-
-            this.$modalBase.foundation('reveal','open');
-        }
-    });
-
-})(jQuery, this, this.document);
-
-/**
-* Class DiscussionConfirmHideView extend of Backbone View
-* @author TuProyecto || Desarrollador : @xindykatalina
-* @link http://TuProyecto.com
-*/
-
-//Global App Backbone
-app || (app = {});
-
-(function ($, window, document, undefined) {
-
-    app.DiscussionConfirmHideView = Backbone.View.extend({
-
-        el: '#modal-base-confirm-tp',
-        template: _.template( ($('#discussion-confirm-hide-tpl').html() || '') ),
-        parameters: {
-            'titleConfirm': 'Eliminar Discusión'
-        },
-
-        /**
-        * Constructor Method
-        */
-        initialize : function(opts) {   
-            // Init Attributes
-        },
-
-        /*
-        * Render View Element
-        */
-        render: function() {
-            var attributes = {};
-            this.$el.find('.content-modal').html( this.template(attributes) );
-
-            // Change modal title
-            this.$el.find('.inner-title-modal').html( this.parameters['titleConfirm'] );
-            this.$el.foundation('reveal', 'open');
-
-            // delegate events
-            $(this.el).off();
-            this.delegateEvents({
-                'click .confirm-action': 'onConfirm'
-            });
-
-            return this;
-        },
-
-        /**
-        * Discussion confirm hide
-        */
-        onConfirm: function (e) {
-            e.preventDefault();
-            this.$el.foundation('reveal', 'close');
-            this.model.destroy({
-                processData: true,
-                wait: true,
-                data: {
-                    '_token': $('meta[name="csrf-token"]').attr('content') 
-                }
-            });
-        }
-   });
-
-})(jQuery, this, this.document);
-/**
-* Class DiscussionPostClassView extend of Backbone View
-* @author TuProyecto || Desarrollador : @xindykatalina
-* @link http://TuProyecto.com
-*/
-
-//Global App Backbone
-app || (app = {});
-
-(function  ($, window, document, undefined) {
-
-    app.DiscussionPostClassView = window.app.DiscussionPostView.extend({
-
-        template: _.template( ($('#discussion-post-class-tpl').html() || ''))
-
-    });
-    
-})(jQuery, this, this.document);
-/**
-* Class DiscussionCommentClasstView extend of Backbone View
-* @author TuProyecto || Desarrollador : @xindykatalina
-* @link http://TuProyecto.com
-*/
-
-//Global App Backbone
-app || (app = {});
-
-(function  ($, window, document, undefined) {
-
-    app.DiscussionCommentClasstView = window.app.CourseDiscussionCommentView.extend({
-
-        template: _.template( ($('#comment-discussion-class-tpl').html() || ''))
-
-    });
-    
-})(jQuery, this, this.document);
 /**
 * Class CourseAttachedListView of Backbone View
 * @author TuProyecto || Desarrollador : @xindykatalina
@@ -42005,7 +41119,7 @@ app || (app = {});
         */
         render: function(){
             if( this.collection.length )
-                this.$noResults.css('display', 'none');            
+                this.$noResults.css('display', 'none');
 
             this.$el.append( this.$wrapViewMore );
         },
@@ -42017,14 +41131,14 @@ app || (app = {});
         addOne: function (discussionModel) {
 
             var view = new app.ArticleDiscussionView({
-                model: discussionModel,  
+                model: discussionModel,
                 parameters: {
-                	// 
+                	//
                 }
             });
 
             if( discussionModel.isNew() ) {
-                this.$postsWrap.prepend( view.render().el );    
+                this.$postsWrap.prepend( view.render().el );
             }else{
                 this.$postsWrap.append( view.render().el );
             }
@@ -42034,7 +41148,7 @@ app || (app = {});
         * Render all view comment of the collection
         */
         addAll: function () {
-            
+
             this.$postsWrap.html('');
             this.collection.forEach( this.addOne, this );
         },
@@ -42074,7 +41188,7 @@ app || (app = {});
             this.$elmSpinner = this.$wrapViewMore;
 
             if( target instanceof Backbone.Collection ){
-           
+
                 this.$spinnerPosts.appendTo( this.$elmSpinner );
             }else{
 
@@ -42108,7 +41222,7 @@ app || (app = {});
                 this.$wrapViewMore.hide();
             }else{
                 this.$wrapViewMore.show();
-            } 
+            }
         },
 
         /**
@@ -42128,7 +41242,7 @@ app || (app = {});
             e.preventDefault();
 
             if( this.collection.hasNextPage() ){
-                this.collection.getNextPage( {wait:true, data: this.dataFilter} );   
+                this.collection.getNextPage( {wait:true, data: this.dataFilter} );
             }
         }
    });
@@ -55112,7 +54226,6 @@ app || (app = {});
 
 })(jQuery, this, this.document);
 
-
 /**
 * Class DiscussionListView extends of Backbone View
 * @author TuProyecto || Desarrollador : @krobing
@@ -55134,7 +54247,7 @@ app || (app = {});
         parameters: {
         	formDiscussion: '',
         	postsWrap: '#discussion-posts-wrap',
-            dataFilter: {}
+            dataFilter: {},
         },
 
         /**
@@ -55247,7 +54360,6 @@ app || (app = {});
         * @param form element
         */
         storeOne: function ( data ) {
-
             this.collection.create( data, {patch:true, wait:false} );
             this.$formDiscussion.find(':submit').addClass('disabled');
         },
@@ -55678,7 +54790,7 @@ app || (app = {});
             var view = new app.DiscussionCommentItemView({
                 model: commentDiscussionModel
             });
-            
+
             if( commentDiscussionModel.isNew() || commentDiscussionModel.changed.id_comentario !== undefined ) {
                 //anteponer
                 this.$el.prepend( view.render().el );
@@ -55727,6 +54839,7 @@ app || (app = {});
         * response of the server
         */
         responseServer: function ( target, resp, opts ) {
+
             //complete process
             window.Misc.removeSpinner({
                 'wrap': this.$elmSpinner,
@@ -55772,8 +54885,6 @@ app || (app = {});
    });
 
 })(jQuery, this, this.document);
-
-
 
 /**
 * Class DiscussionCommentItemView of Backbone View
@@ -56092,9 +55203,6 @@ app || (app = {});
    });
 
 })(jQuery, this, this.document);
-
-
-
 
 /**
 * Class DiscussionParticipantsItemView of Backbone View
