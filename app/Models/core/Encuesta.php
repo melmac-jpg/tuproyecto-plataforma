@@ -333,7 +333,7 @@ class Encuesta extends Model {
 
 		// After actions
 		if(in_array($this->codigo_encuesta, [Terpel::$challenge])) {
-			Terpel::challenge($user);
+			Terpel::challenge($user, $userSurvey);
 		}
    	}
 

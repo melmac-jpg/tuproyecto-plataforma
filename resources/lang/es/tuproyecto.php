@@ -42,6 +42,7 @@ return [
 		'project' => [
 			'stage' => 'Etapa',
 			'industry' => 'Industria',
+			'appointment' => 'Cargo',
 			'placeholder' => [
 				'description' => 'Describe tu proyecto',
 				'stage' => 'Selecciona etapa',

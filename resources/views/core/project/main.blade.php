@@ -30,7 +30,7 @@
 						<li>
 							<div class="row">
 								<div class="small-12 columns input-field">
-									<select name="city" class="change-choice" data-placeholder="Seleccione una ubicación" placeholder="Seleccione una ubicación">
+									<select name="city" class="browser-default choice-select-deselect change-choice" data-placeholder="Seleccione una ubicación" placeholder="Seleccione una ubicación">
 										<option value="">Seleccione una ubicación</option>
 										@foreach( App\Ciudad::getCities() as $city)
 											<option value="{{ $city->key }}" <%- typeof(city) !== 'undefined' && city == '{{ $city->key }}' ? 'selected': ''%> >{{ $city->value }}</option>
@@ -383,6 +383,14 @@
 											{{-- Render info summary --}}
 										</div>
 									</li>
+									<% if( !_.isUndefined(cargo_entidad) &&  !_.isNull(cargo_entidad)) { %>
+										<li>
+											<h6 class="dark-text bold-header">{{ transtp('entities.project.appointment') }}</h6>
+											<div id="project-appointment-container">
+												<span class="project-top-info-item text-md field-text"><%- cargo_entidad %></span>
+											</div>
+										</li>
+									<% } %>
 									<li>
 										<h6 class="dark-text bold-header">{{ transtp('entities.project.industry') }}</h6>
 										<div id="project-industry-container" class="editable-item">
@@ -550,6 +558,9 @@
 												<div class="wrapper-description-project project-bottom-info-item">
 													{{-- Render info description--}}
 												</div>
+												<% if( !_.isUndefined(descripcion_adicional_usuario) &&  !_.isNull(descripcion_adicional_usuario)) { %>
+													<div><%= descripcion_adicional_usuario %></div>
+												<% } %>
 											</div>
 
 

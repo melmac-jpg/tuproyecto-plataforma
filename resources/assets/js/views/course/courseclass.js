@@ -74,7 +74,7 @@ app || (app = {});
             // initialize elements
             this.$themesCourse = this.$('#side-course-themes');
             this.$lectureVideo = this.$('#course-lecture-video');
-            this.$wrapperDiscussion = this.$('#wrapper-posts-discussion');
+            this.$wrapperDiscussion = this.$('#wrapper-lecture-discussion');
             this.$wrapperAttached = this.$('#side-course-attachments');
             this.$wrapperUserNote = this.$('#side-course-notes');
         },
@@ -118,9 +118,12 @@ app || (app = {});
                 el: this.$wrapperDiscussion,
                 collection: this.discussionPostList,
                 parameters: {
-                    'course': this.parameters.course,
-                    'viewDiscussion': 'DiscussionPostClassView',
-                    'viewDiscussionComment': 'DiscussionCommentClasstView'
+					'formDiscussion': '#form-discussion-course',
+					dataFilter: {
+						'course': this.parameters.course
+					}
+                    // 'viewDiscussion': 'DiscussionPostClassView',
+                    // 'viewDiscussionComment': 'DiscussionCommentClasstView'
                 }
             });
 
