@@ -42504,52 +42504,10 @@ app || (app = {});
 				this.parameters = $.extend({}, this.parameters, opts.parameters);
 
 			//Init Attributes
+			this.$blockFiltersMenu = $('#side-menu-filter');
 			this.pageOld = this.collection.state.currentPage;
 
-			// Events Listeners
-			this.listenTo( this.collection, 'reset', this.render );
-			this.listenTo( this.collection, 'add', this.addOne );
-			this.listenTo( this.collection, 'reset', this.addAll );
-			this.listenTo( this.collection, 'request', this.loadSpinner);
-			this.listenTo( this.collection, 'sync', this.responseServer);
-			// this.listenTo( this.collection, 'pageable:state:change', this.resultCount );
-			this.on('getdata', this.getFirstData);
-		},
-
-		/*
-		* Render View Element
-		*/
-		render: function() {
-
-			var attributes = {},
-				_this = this;
-
-			attributes.tab = this.parameters.tab;
-			attributes['dataFilter'] = this.parameters.dataFilter;
-
-			this.$el.html( this.template(attributes) );
-
-			// initialize reference to elements
-			this.$postsWrap = this.$('#marketplace-product-list');
-			this.$noResults = this.$('.no-results-filter');
-			this.$blockFiltersMenu = $('#side-menu-filter');
-			this.$wrapPagination = this.$('.wrap-pagination');
-
-			// set paginations
-			this.$wrapPagination.each(function(index, el) {
-
-				var pagination = new app.Paginator({
-					className: 'right pagination tablet-text-right',
-					collection: _this.collection,
-					parameters: {
-						'nameForm': '#form-filters-marketplace',
-						'data': _this.parameters.dataFilter
-					}
-				});
-				$(el).html( pagination.render().el );
-
-			}.bind(this));
-
+			var _this = this;
 			// set block filter
 			this.$blockFiltersMenu.each(function(index, el) {
 				var blockFilterMenu = new app.FilterData({
@@ -42585,6 +42543,49 @@ app || (app = {});
 					}
 				});
 			});
+
+			// Events Listeners
+			this.listenTo( this.collection, 'reset', this.render );
+			this.listenTo( this.collection, 'add', this.addOne );
+			this.listenTo( this.collection, 'reset', this.addAll );
+			this.listenTo( this.collection, 'request', this.loadSpinner);
+			this.listenTo( this.collection, 'sync', this.responseServer);
+			// this.listenTo( this.collection, 'pageable:state:change', this.resultCount );
+			this.on('getdata', this.getFirstData);
+		},
+
+		/*
+		* Render View Element
+		*/
+		render: function() {
+
+			var attributes = {},
+				_this = this;
+
+			attributes.tab = this.parameters.tab;
+			attributes['dataFilter'] = this.parameters.dataFilter;
+
+			this.$el.html( this.template(attributes) );
+
+			// initialize reference to elements
+			this.$postsWrap = this.$('#marketplace-product-list');
+			this.$noResults = this.$('.no-results-filter');
+			this.$wrapPagination = this.$('.wrap-pagination');
+
+			// set paginations
+			this.$wrapPagination.each(function(index, el) {
+
+				var pagination = new app.Paginator({
+					className: 'right pagination tablet-text-right',
+					collection: _this.collection,
+					parameters: {
+						'nameForm': '#form-filters-marketplace',
+						'data': _this.parameters.dataFilter
+					}
+				});
+				$(el).html( pagination.render().el );
+
+			}.bind(this));
 
 			// reload material select plugin
 			$('select').material_select();
@@ -49909,7 +49910,10 @@ app || (app = {});
 
 		className: 'block-filters-choice',
 		events: {
-			//
+			'change select.change-choice': 'onChoice',
+			'change .check-filter': 'onChecked',
+			'keydown .keyup-search': 'onSearchName',
+			'click .clean-filters': 'onCleanFilters'
 		},
 		parameters: {
 			nameForm: '',
@@ -49922,13 +49926,18 @@ app || (app = {});
 		/**
 		* Constructor Method
 		*/
-		initialize: function(opts){
+		initialize: function(opts) {
 
 			if(opts !== undefined && _.isObject(opts.parameters))
 				this.parameters = _.extend({}, this.parameters, opts.parameters);
 
 			//Init Attributes
 			this.$formFilter = this.$(this.parameters.nameForm);
+
+			// delegate events
+			this.events['submit '+ this.parameters.nameForm] = 'onSubmitFilter';
+			this.undelegateEvents();
+			this.delegateEvents(this.events);
 
 			// Events Listener
 			// this.listenTo( this.collection, 'add', this.addOne );
@@ -49944,17 +49953,6 @@ app || (app = {});
 		*/
 		render: function () {
 
-			var delegateEvents = {
-				'change select.change-choice': 'onChoice',
-				'change .check-filter': 'onChecked',
-				'keydown .keyup-search': 'onSearchName',
-				'click .clean-filters': 'onCleanFilters'
-			};
-			delegateEvents['submit '+ this.parameters.nameForm] = 'onSubmitFilter';
-
-			this.undelegateEvents();
-			this.delegateEvents(delegateEvents);
-
 			return this;
 		},
 
@@ -49964,6 +49962,7 @@ app || (app = {});
 		requestServer: function (target, xhr, opts) {
 
 			if(this.oldXhr) this.oldXhr.abort();
+			delete this.oldXhr;
 
 			this.oldXhr = xhr;
 		},
@@ -50091,8 +50090,10 @@ app || (app = {});
 		*/
 		searchTimeout: function ($formFilter, replaces) {
 
-			clearTimeout( this.searching );
-			this.searching = setTimeout(function () {
+			window.clearTimeout( this.searching );
+			delete this.searching;
+
+			this.searching = window.setTimeout(function () {
 
 	   			this.filter( $formFilter, replaces);
 
@@ -52964,7 +52965,7 @@ app || (app = {});
 				'direct': false
 			});
 
-			// Remove questions than was added dynamically
+			// Remove questions that was added dynamically
 			if( _.isObject(this.showHideQuestions) && this.showHideQuestions[window._tp.classQuestionSurvey['visible']] ) {
 				this.surveyQuestions.fullCollection.set( this.showHideQuestions[window._tp.classQuestionSurvey['visible']], {merge:false, add:false, remove:true} );
 			}
@@ -53266,8 +53267,16 @@ app || (app = {});
 					return;
 
 				// merge answer results
-				if( _.isArray(resp.respuestas) )
+				if( _.isArray(resp.respuestas) ) {
 					_this.surveyQuestions.fullCollection.set(resp.respuestas, {merge:true, add:false, remove:false});
+
+					// Extend the hidden questions with their respective answers
+					_.each(resp.respuestas, function (answer) {
+						_.chain(_this.showHideQuestions[window._tp.classQuestionSurvey['hidden']])
+							.findWhere({'codigo_pregunta_encuesta': answer.codigo_pregunta_encuesta})
+							.extend(answer).value();
+					});
+				}
 
 				// redirect to
 				if( !_this.surveyQuestions.hasNextPage() ) {
