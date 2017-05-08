@@ -98,9 +98,9 @@ app || (app = {});
 
 							var routePath = {
 								'principal'		: 'proyecto.index',
-								'empresas'	: 'proyecto.tipo',
-								'proyectos'	: 'proyecto.tipo',
-								'micontenido'		: 'proyecto.tipo'
+								'empresas'		: 'proyecto.tipo',
+								'proyectos'		: 'proyecto.tipo',
+								'micontenido'	: 'proyecto.tipo'
 							};
 
 							var parameters = newDataFilter;
@@ -115,8 +115,6 @@ app || (app = {});
 								v: _this.parameters.dataFilter['v']
 							}, newDataFilter), true);
 
-							// app.AppRouter.navigate( Route.route('proyecto.index', newDataFilter), {trigger: false, replace: false} );
-							// _this.trigger('getdata', newDataFilter, true);
 						},
 						'dataFilter': _.extend({}, delete _.clone(_this.parameters.dataFilter).type )
 					}

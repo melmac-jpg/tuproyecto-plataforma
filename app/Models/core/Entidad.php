@@ -148,6 +148,7 @@ class Entidad extends BaseModel {
 
     public static function getEntitys()
    	{
+		$val_time = 0;
 		$entitys = [];
 		$query = Entidad::query();
 		$query->select('entidad.codigo_entidad','clase_emprendimiento.codigo_clase_emprendimiento', 'nombre_clase_emprendimiento','nombre_usuario', 'imagen_usuario', 'biografia_usuario', 'nickname_usuario', 'contador_comentario', 'contador_like',
@@ -236,16 +237,29 @@ class Entidad extends BaseModel {
 		if(Input::has('name')) {
 			$query->whereRaw("usuario.nombre_usuario ilike '%".Input::get('name')."%' ");
 		}
+
 		// Get total posts
 		$total_entries = $query->count();
 
-        // Get posts
+		// Get posts
    		$query->orderByRaw('important desc');
    		$query->orderBy('entidad.contador_like','desc');
    		$query->orderBy('entidad.contador_comentario','desc');
    		$query->orderBy('entidad.codigo_entidad','desc');
 
     	$data = $query->skip(Input::get('offset'))->take(Input::get('limit'))->get();
+
+		$start = microtime(TRUE);
+		$query;
+		$end = microtime(TRUE);
+		$time = $end - $start;
+		$milisegundos = $time * 1000;
+		$segundo = $milisegundos % 60;
+		$hours = floor($time / 3600);
+		$mins = floor($time / 60 % 60);
+		$secs = floor($time % 60);
+
+		$timeFormat = sprintf('%02d:%02d:%02d', $hours, $mins, $secs);
 
 		if(count($data) > 0) {
 			foreach ($data as $entity) {
@@ -272,6 +286,8 @@ class Entidad extends BaseModel {
 		$response = new \stdClass();
 		$response->total_entries = $total_entries;
 		$response->items = $entitys;
+		$response->$val_time = $timeFormat;
+
    		return $response;
    	}
 
