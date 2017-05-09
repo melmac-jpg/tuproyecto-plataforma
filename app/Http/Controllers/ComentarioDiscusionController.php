@@ -27,7 +27,7 @@ class ComentarioDiscusionController extends Controller
      * @return \Illuminate\Http\Response
      */
     public function index(Request $request)
-    {
+    {return 'entra';
         if($request->ajax()){
             if(Input::has('codigo_discucion')) {
 

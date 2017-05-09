@@ -30,7 +30,7 @@
 						<li>
 							<div class="row">
 								<div class="small-12 columns input-field">
-									<select name="city" class="change-choice" data-placeholder="Seleccione una ubicación" placeholder="Seleccione una ubicación">
+									<select name="city" class="browser-default choice-select-deselect change-choice" data-placeholder="Seleccione una ubicación" placeholder="Seleccione una ubicación">
 										<option value="">Seleccione una ubicación</option>
 										@foreach( App\Ciudad::getCities() as $city)
 											<option value="{{ $city->key }}" <%- typeof(city) !== 'undefined' && city == '{{ $city->key }}' ? 'selected': ''%> >{{ $city->value }}</option>

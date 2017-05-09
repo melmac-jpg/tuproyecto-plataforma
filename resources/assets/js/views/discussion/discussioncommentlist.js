@@ -71,7 +71,7 @@ app || (app = {});
             var view = new app.DiscussionCommentItemView({
                 model: commentDiscussionModel
             });
-            
+
             if( commentDiscussionModel.isNew() || commentDiscussionModel.changed.id_comentario !== undefined ) {
                 //anteponer
                 this.$el.prepend( view.render().el );
@@ -120,6 +120,7 @@ app || (app = {});
         * response of the server
         */
         responseServer: function ( target, resp, opts ) {
+
             //complete process
             window.Misc.removeSpinner({
                 'wrap': this.$elmSpinner,
@@ -165,5 +166,3 @@ app || (app = {});
    });
 
 })(jQuery, this, this.document);
-
-
