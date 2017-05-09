@@ -13,7 +13,10 @@ app || (app = {});
 
 		className: 'block-filters-choice',
 		events: {
-			//
+			'change select.change-choice': 'onChoice',
+			'change .check-filter': 'onChecked',
+			'keydown .keyup-search': 'onSearchName',
+			'click .clean-filters': 'onCleanFilters'
 		},
 		parameters: {
 			nameForm: '',
@@ -26,13 +29,18 @@ app || (app = {});
 		/**
 		* Constructor Method
 		*/
-		initialize: function(opts){
+		initialize: function(opts) {
 
 			if(opts !== undefined && _.isObject(opts.parameters))
 				this.parameters = _.extend({}, this.parameters, opts.parameters);
 
 			//Init Attributes
 			this.$formFilter = this.$(this.parameters.nameForm);
+
+			// delegate events
+			this.events['submit '+ this.parameters.nameForm] = 'onSubmitFilter';
+			this.undelegateEvents();
+			this.delegateEvents(this.events);
 
 			// Events Listener
 			// this.listenTo( this.collection, 'add', this.addOne );
@@ -48,17 +56,6 @@ app || (app = {});
 		*/
 		render: function () {
 
-			var delegateEvents = {
-				'change select.change-choice': 'onChoice',
-				'change .check-filter': 'onChecked',
-				'keydown .keyup-search': 'onSearchName',
-				'click .clean-filters': 'onCleanFilters'
-			};
-			delegateEvents['submit '+ this.parameters.nameForm] = 'onSubmitFilter';
-
-			this.undelegateEvents();
-			this.delegateEvents(delegateEvents);
-
 			return this;
 		},
 
@@ -68,6 +65,7 @@ app || (app = {});
 		requestServer: function (target, xhr, opts) {
 
 			if(this.oldXhr) this.oldXhr.abort();
+			delete this.oldXhr;
 
 			this.oldXhr = xhr;
 		},
@@ -195,8 +193,10 @@ app || (app = {});
 		*/
 		searchTimeout: function ($formFilter, replaces) {
 
-			clearTimeout( this.searching );
-			this.searching = setTimeout(function () {
+			window.clearTimeout( this.searching );
+			delete this.searching;
+
+			this.searching = window.setTimeout(function () {
 
 	   			this.filter( $formFilter, replaces);
 

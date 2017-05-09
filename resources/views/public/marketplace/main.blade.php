@@ -22,7 +22,7 @@
 						<li>
 							<div class="row">
 								<div class="small-12 columns input-field">
-									<input type="text" name="name_provider" id="nombre_proveedor" value="<%- '' %>" class="keyup-search">
+									<input type="text" name="name_provider" id="nombre_proveedor" value="<%- typeof(name_provider) !== 'undefined' ? name_provider : '' %>" class="keyup-search">
 									<label for="nombre_proveedor">{{ transtp('marketplace.filters.provider') }}</label>
 								</div>
 							</div>
@@ -30,7 +30,7 @@
 						<li>
 							<div class="row">
 								<div class="small-12 columns input-field">
-									<input type="text" name="name" id="nombre_producto" value="<%- '' %>" class="keyup-search">
+									<input type="text" name="name" id="nombre_producto" value="<%- typeof(name) !== 'undefined' ? name : '' %>" class="keyup-search">
 									<label for="nombre_producto">{{ transtp('marketplace.filters.product') }}</label>
 								</div>
 							</div>
@@ -41,7 +41,7 @@
 									<select name="category" placeholder="Categorías" class="change-choice">
 										<option value="" <%- category == '' ? 'selected' : '' %>>Todos</option>
 										@foreach(App\CategoriaProducto::getCategories() as $key => $value)
-											<option value="{{ $key }}" <%- category == '{{ $key }}' ? 'selected' : '' %>>{{ $value }}</option>
+											<option value="{{ $key }}" <%- typeof(category) !== 'undefined' && category == '{{ $key }}' ? 'selected' : '' %>>{{ $value }}</option>
 										@endforeach
 									</select>
 									<label>Categoría:</label>
@@ -53,9 +53,9 @@
 								<div class="small-12 columns input-field">
 									<select name="modality" class="browser-default choice-select-deselect change-choice" data-placeholder="Seleccione una modalidad" placeholder="Seleccione una modalidad">
 										<option value=""></option>
-										<option value="1" <%- modality == 1 ? 'selected': ''%>>Virtual</option>
-										<option value="2" <%- modality == 2 ? 'selected': ''%>>Semipresencial</option>
-										<option value="3" <%- modality == 3 ? 'selected': ''%>>Presencial</option>
+										<option value="1" <%- typeof(modality) !== 'undefined' && modality == 1 ? 'selected': ''%>>Virtual</option>
+										<option value="2" <%- typeof(modality) !== 'undefined' && modality == 2 ? 'selected': ''%>>Semipresencial</option>
+										<option value="3" <%- typeof(modality) !== 'undefined' && modality == 3 ? 'selected': ''%>>Presencial</option>
 									</select>
 									<label>Modalidad:</label>
 								</div>
@@ -67,7 +67,7 @@
 									<select name="city" class="browser-default choice-select-deselect change-choice" data-placeholder="Seleccione una ubicación">
 										<option value=""></option>
 										@foreach( App\Ciudad::getCities() as $city)
-											<option value="{{ $city->key }}" <%- '' == '{{ $city->key }}' ? 'selected': ''%> >{{ $city->value }}</option>
+											<option value="{{ $city->key }}" <%- typeof(city) !== 'undefined' && city == '{{ $city->key }}' ? 'selected': ''%> >{{ $city->value }}</option>
 										@endforeach
 									</select>
 									<label>Ciudad:</label>
