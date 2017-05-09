@@ -521,7 +521,6 @@ app || (app = {});
 				dataFilter: queries
 			};
 
-
 			if ( this.projectListView instanceof Backbone.View ){
 				this.projectListView.stopListening();
 				this.projectListView.undelegateEvents();

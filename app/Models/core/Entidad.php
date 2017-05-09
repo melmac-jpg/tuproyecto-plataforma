@@ -148,7 +148,6 @@ class Entidad extends BaseModel {
 
     public static function getEntitys()
    	{
-		$val_time = 0;
 		$entitys = [];
 		$query = Entidad::query();
 		$query->select('entidad.codigo_entidad','clase_emprendimiento.codigo_clase_emprendimiento', 'nombre_clase_emprendimiento','nombre_usuario', 'imagen_usuario', 'biografia_usuario', 'nickname_usuario', 'contador_comentario', 'contador_like',
@@ -246,47 +245,20 @@ class Entidad extends BaseModel {
    		$query->orderBy('entidad.contador_like','desc');
    		$query->orderBy('entidad.contador_comentario','desc');
    		$query->orderBy('entidad.codigo_entidad','desc');
-
-    	$data = $query->skip(Input::get('offset'))->take(Input::get('limit'))->get();
-
-		$start = microtime(TRUE);
-		$query;
-		$end = microtime(TRUE);
-		$time = $end - $start;
-		$milisegundos = $time * 1000;
-		$segundo = $milisegundos % 60;
-		$hours = floor($time / 3600);
-		$mins = floor($time / 60 % 60);
-		$secs = floor($time % 60);
-
-		$timeFormat = sprintf('%02d:%02d:%02d', $hours, $mins, $secs);
+		$data = $query->skip(Input::get('offset'))->take(Input::get('limit'))->get();
 
 		if(count($data) > 0) {
 			foreach ($data as $entity) {
-				$entidad = new \stdClass();
-				$entidad->codigo_entidad = $entity->codigo_entidad;
-				$entidad->nickname_usuario = $entity->nickname_usuario;
-				$entidad->nombre_usuario = $entity->nombre_usuario;
-				$entidad->imagen_usuario = $entity->imagen_usuario;
-				$entidad->codigo_clase_emprendimiento = $entity->codigo_clase_emprendimiento;
-				$entidad->nombre_clase_emprendimiento = $entity->nombre_clase_emprendimiento;
-				$entidad->identificacion_usuario = $entity->identificacion_usuario;
-				$entidad->biografia_usuario = $entity->biografia_usuario;
-
-				$entidad->contador_comentario = $entity->contador_comentario;
-				$entidad->contador_like = $entity->contador_like;
-
-				$entidad->owner = Auth::check() && in_array(Auth::user()->codigo_usuario, $entity->getAllowedUsers() ) ? true : false;
+				$entity->owner = Auth::check() && in_array(Auth::user()->codigo_usuario, $entity->getAllowedUsers() ) ? true : false;
 
 				// Secure srcparams
-				$entidad->srcparams = TuProyecto::encryptSrcParams([$entity->codigo_entidad, Recurso::getResource('proyectos.gestion')]);
-				$entitys[] = $entidad;
+				$entity->srcparams = TuProyecto::encryptSrcParams([$entity->codigo_entidad, Recurso::getResource('proyectos.gestion')]);
 			}
 		}
+
 		$response = new \stdClass();
 		$response->total_entries = $total_entries;
-		$response->items = $entitys;
-		$response->$val_time = $timeFormat;
+		$response->items = $data;
 
    		return $response;
    	}

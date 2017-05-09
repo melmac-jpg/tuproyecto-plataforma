@@ -127,6 +127,7 @@ app || (app = {});
 		* Fires before of run render function
 		*/
 		beforeRender: function() {
+			//
 		},
 
 		/**
@@ -147,14 +148,11 @@ app || (app = {});
 			}
 
 			// trigger functions
-			if( _.has($.fn, 'chosen') && typeof window.initComponent.chosenTrigger == 'function' )
-				window.initComponent.chosenTrigger();
-
-			if( typeof window.initComponent.initConfigForm == 'function' )
-				window.initComponent.initConfigForm();
-
 			if( typeof window.initComponent.initTabs == 'function' )
 				window.initComponent.initTabs();
+
+			if( typeof window.initComponent.configEllipsis == 'function' )
+				window.initComponent.configEllipsis();
 		},
 
 		/**
@@ -175,6 +173,8 @@ app || (app = {});
 
 			this.collection.getFirstPage( {reset:true, data:_.clone(this.parameters.dataFilter)} );
 			this.pageOld = this.collection.state.currentPage;
+
+			$(window).scrollTop(0);
 		},
 
 		/**
@@ -182,11 +182,9 @@ app || (app = {});
 		* @param Object projectModel Model instance
 		*/
 		addOne: function (projectModel) {
-
 			var nameViewClass = 'ProjectItemView';
 
 			if( this.parameters.dataFilter.v !== undefined ){
-
 				if( this.parameters.dataFilter.v == 'list'){
 					nameViewClass = 'ProjectItemRosterView';
 				}
@@ -196,7 +194,12 @@ app || (app = {});
 				model: projectModel,
 				parameters: { dataFilter: this.parameters.dataFilter }
 			});
+
 			this.$wrapperData.append( view.render().el );
+
+			if( (this.collection.indexOf(projectModel) + 1)  >= this.collection.length ) {
+				this.ready();
+			}
 		},
 
 		/**
@@ -205,8 +208,6 @@ app || (app = {});
 		addAll: function () {
 			this.$wrapperData.html('');
 			this.collection.forEach(this.addOne, this);
-
-			$(window).scrollTop(0);
 		},
 
 		/**

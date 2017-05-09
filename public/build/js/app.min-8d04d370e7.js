@@ -21916,6 +21916,7 @@ app || (app = {});
 		* Fires before of run render function
 		*/
 		beforeRender: function() {
+			//
 		},
 
 		/**
@@ -21936,14 +21937,11 @@ app || (app = {});
 			}
 
 			// trigger functions
-			if( _.has($.fn, 'chosen') && typeof window.initComponent.chosenTrigger == 'function' )
-				window.initComponent.chosenTrigger();
-
-			if( typeof window.initComponent.initConfigForm == 'function' )
-				window.initComponent.initConfigForm();
-
 			if( typeof window.initComponent.initTabs == 'function' )
 				window.initComponent.initTabs();
+
+			if( typeof window.initComponent.configEllipsis == 'function' )
+				window.initComponent.configEllipsis();
 		},
 
 		/**
@@ -21964,6 +21962,8 @@ app || (app = {});
 
 			this.collection.getFirstPage( {reset:true, data:_.clone(this.parameters.dataFilter)} );
 			this.pageOld = this.collection.state.currentPage;
+
+			$(window).scrollTop(0);
 		},
 
 		/**
@@ -21971,11 +21971,9 @@ app || (app = {});
 		* @param Object projectModel Model instance
 		*/
 		addOne: function (projectModel) {
-
 			var nameViewClass = 'ProjectItemView';
 
 			if( this.parameters.dataFilter.v !== undefined ){
-
 				if( this.parameters.dataFilter.v == 'list'){
 					nameViewClass = 'ProjectItemRosterView';
 				}
@@ -21985,7 +21983,12 @@ app || (app = {});
 				model: projectModel,
 				parameters: { dataFilter: this.parameters.dataFilter }
 			});
+
 			this.$wrapperData.append( view.render().el );
+
+			if( (this.collection.indexOf(projectModel) + 1)  >= this.collection.length ) {
+				this.ready();
+			}
 		},
 
 		/**
@@ -21994,8 +21997,6 @@ app || (app = {});
 		addAll: function () {
 			this.$wrapperData.html('');
 			this.collection.forEach(this.addOne, this);
-
-			$(window).scrollTop(0);
 		},
 
 		/**
@@ -22115,13 +22116,13 @@ app || (app = {});
         * Constructor Method
         */
         initialize: function(opts){
+			_.bindAll(this, 'beforeRender', 'render', 'afterRender');
 
             // extends parameters
             if( opts !== undefined && _.isObject(opts.parameters) )
                 this.parameters = $.extend({},this.parameters, opts.parameters);
 
-             _.bindAll(this, 'beforeRender', 'render', 'afterRender');
-
+			// initializ
             this.likeList = new app.LikeList();
 
             this.$modalConfirm = $('#modal-base-confirm-tp');
@@ -22171,15 +22172,15 @@ app || (app = {});
             this.$likeLink = this.$('.data-post-share.TPlikelink');
 
              //to render like link for post
-            // this.likeLinkView = new window.app.LikeView({
-            //     el: this.$likeLink,
-            //     collection: this.likeList,
-            //     attributes: {
-            //         'data-srcparams': this.model.get('srcparams')
-            //     }
-            // });
-            //
-            // this.likeLinkView.$countLikes = this.$countLikes;
+            this.likeLinkView = new window.app.LikeView({
+                el: this.$likeLink,
+                collection: this.likeList,
+                attributes: {
+                    'data-srcparams': this.model.get('srcparams')
+                }
+            });
+
+            this.likeLinkView.$countLikes = this.$countLikes;
 
             return this;
         },
@@ -22199,13 +22200,10 @@ app || (app = {});
             var _this = this;
             // reflow foundation plugins
             if( _.has($.fn, 'foundation') ){
-                this.$el.foundation('abide');
                 $(document).foundation('dropdown', 'reflow');
             }
 
             // trigger functions
-            if( _.has($.fn, 'dotdotdot') && typeof window.initComponent.configEllipsis == 'function' )
-                window.initComponent.configEllipsis();
         },
 
         /**
@@ -22256,7 +22254,6 @@ app || (app = {});
         responseServer: function (target, resp, opts) {
 
             // response success or error
-
             var text = resp.success ? '' : resp.errors,
                 type = resp.success ? 'success' : 'alert';
 
@@ -57465,7 +57462,6 @@ app || (app = {});
 				dataFilter: queries
 			};
 
-
 			if ( this.projectListView instanceof Backbone.View ){
 				this.projectListView.stopListening();
 				this.projectListView.undelegateEvents();
@@ -60105,8 +60101,6 @@ var app = app || {};
 
 					if( $el.data('dotdotdot') == undefined ){
 						$el.dotdotdot(config[selector]);
-					}else {
-						$el.trigger("update.dot");
 					}
 				});
 			}
