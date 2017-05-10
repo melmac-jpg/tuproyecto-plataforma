@@ -17,29 +17,29 @@ Documentation for the framework can be found on the [Laravel website](http://lar
 ### Install
 
     composer install
-    
+
 ### Requirements
 ```sh
-    PHP >= 5.4.0
+PHP >= 5.4.0
 ```
 
-### Front-end Requirements
+## Front-end Requirements
 ```sh
 Tener instalado Ruby en su ultima versión junto con su gestor de paquetes gem, installar sass con el comando por consola "gem install sass"; instalar la libreria de compass para sass con los comando "apt-get install ruby-dev", seguido "gem install compass".
 ```
 ### Install (front-end)
 1. Descargar Node.js junto con su gestor de paquetes(npm).
-2. Ir a la ruta del directorio "./resources/front-end" y desde consola ejecutar "npm install" (se instalaran todas las dependencias del proyecto).
-3. Installar bower de forma global, con el comando "npm isntall -g bower"
-4. Ejecutar desde la terminal en la ruta del proyecto "bower install" (se instala las dependencias para el front-end).
-5. Ejecutar desde la terminal "npm install -g grunt-cli" para instalar el administrador de tareas CLI
-6. Si desea realizar cambios a los archivos del proyecto ejecutar las tareas de Grunt.js primordialmente desde la terminal haciendo referencia a la ruta del proyecto con el comando "grunt". y modificar unicamente los archivos en el directorio "tuproyectoco-frontend/app".
+2. Desde la terminal (consola), posicionarse en la raiz del proyecto **-- /plataforma --** y ejecutar **-- npm install --** (se instalaran todas las dependencias del proyecto en la raiz **-- /plataforma/node_modules**).
+3. Installar bower de forma global, con el comando **-- npm isntall -g bower**
+4. Ejecutar desde la terminal (consola) en la ruta del proyecto **-- bower install --** (se instala las dependencias para el front-end en la ruta **-- /plataforma/resources/assets/libs**).
+5. Ejecutar desde la terminal (consola) **-- npm install -g gulp-cli --** para instalar el administrador de tareas y su CLI
+6. Si desea realizar cambios a los archivos del proyecto ejecutar las tareas de gulpfile.js primordialmente desde la terminal haciendo referencia a la ruta del proyecto y con el comando **-- gulp --**. y modificar unicamente los archivos en el directorio **-- /plataforma/resources/assets**... **_Para otras opciones de gulp ejecutar ->_ gulp --application** (Ejecuta solo tareas de la plataforma), **gulp --landing** (Ejecuta solo tareas para el landing), **gulp --realtime** (Ejecuta solo tareas para el realtime), **gulp --copy** (Ejecuta tareas de copiado solamente).
 
 > Nota: Despues de haber instalado las dependencias de front-end con **bower** ir a la carpeta "../libs o ../bower_componets" segun la haya nombrado e ir a la carpeta del plugin **fine-uploader** y realizar lo siguiente:
 ```sh
-    - Desde la terminal acceder a la carpeta con el comando "cd fine-uploader"
-    - Correr desde la ubicación de fine-uploader - "npm install"
-    - Y luego ejecutar "grunt package"
+- Desde la terminal acceder a la carpeta con el comando "cd fine-uploader"
+- Correr desde la ubicación de fine-uploader - "npm install"
+- Y luego ejecutar "grunt package"
 ```
 
 ### Preparación del componente para notificaciones - Realtime
@@ -64,9 +64,9 @@ $ npm install
 ```
 Compilar proyecto realtime:
 ```sh
-$ gulp
+$ gulp --realtime
 ```
-Abra dos ventanas de linea de comandos:
+**_Abra las siguientes ventanas/pestañas en la terminal (consola):_**
 * En la primera inicie el servidor node:
 ```sh
 $ npm start
@@ -74,6 +74,14 @@ $ npm start
 * En la segunda inicie el servidor redis:
 ```sh
 $ redis-server (--port 3001)
+```
+* En la tercera inicie la base de datos **mongodb**
+```sh
+$ mongod
+```
+* (opcional) En la cuarta inicia la _SHELL_ para la base de datos **mongodb**
+```sh
+$ mongo start
 ```
 ### Branch
 Lista las ramas disponibles

@@ -71,7 +71,7 @@ module.exports = function (server, io, sessionStore) {
 					if(err) return console.log('getUserFromHS::', err);
 
 					// message.data.receivedBy = 180;
-					var notify = message.data;
+					var notify = message.data || {};
 
 					notify.deliveredBy = user;
 
@@ -84,8 +84,10 @@ module.exports = function (server, io, sessionStore) {
 							var paramNotify = {
 								title: message.data['title'],
 								content: message.data['content'],
-								icon: notify.type != tpStates.typeNotify['general'] ? notify.deliveredBy.avatar : message.data['image'],
-								url: notify.type != tpStates.typeNotify['general'] ? urlNotify[notify.type](notify.deliveredBy.nickname) : message.data['url']
+								icon: notify.type == tpStates.typeNotify['friendship'] ? notify.deliveredBy.avatar : message.data['image'],
+								url: notify.type == tpStates.typeNotify['friendship'] ? urlNotify[notify.type](notify.deliveredBy.nickname)
+										: ( typeof(urlNotify[notify.type]) == 'function' ? urlNotify[notify.type](message.data['url'])
+											: urlNotify['default'](message.data['url']) )
 							};
 							notifyio.to(host).connected[ioUsers[message.data.receivedBy]].emit(channel + ':' + message.event, paramNotify);
 

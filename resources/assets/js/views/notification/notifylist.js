@@ -26,7 +26,8 @@ window.app || (window.app = {});
 
 		},
 		parameters: {
-			'NotifyView': window.app.FriendshipNotifyView
+			'NotifyView': window.app.GeneralNotifyView,
+			'renderTemplate': 'template'
 		},
 
 		/**
@@ -109,7 +110,10 @@ window.app || (window.app = {});
 		addOne: function (notificationModel) {
 
 			var view = new this.parameters.NotifyView({
-				model: notificationModel
+				model: notificationModel,
+				parameters: {
+					renderTemplate: this.parameters.renderTemplate
+				}
 			});
 
 			this.$wrapperData.append( view.render().el );

@@ -81,6 +81,7 @@
 
 				{{-- Templates Js --}}
 				@include('layout.core.templates')
+				@include ('core.notification.templates')
 
 				{{-- Modal base --}}
 				@include('public.modalbase')
@@ -112,10 +113,10 @@
 	<script src="{{ elixir('js/vendor/vendor.min.js') }}"></script>
 	<script src="{{ elixir('js/app.min.js') }}"></script>
 
-	@if (Auth::check() && $app->environment('production'))
+	{{-- @if (Auth::check() && $app->environment('production')) --}}
 		{{-- Realtime script --}}
 		<script src="{{ elixir('js/realtime.app.js') }}"></script>
-	@endif
+	{{-- @endif --}}
 
 	{{-- Facebook SDK --}}
 	@include('public.initfacebook')

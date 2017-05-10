@@ -407,7 +407,9 @@
 
 		    typeNotify: {
 		    	'general': 1,
-		    	'friendship': 2
+		    	'friendship': 2,
+				'like': 3,
+				'favorite': 4
 		    },
 
 		    getTypePayment: {
@@ -53600,12 +53602,13 @@ window.app || (window.app = {});
 		tagName: 'li',
 		className: 'without-read',
 		template: _.template( ($('#general-notification-tpl').html() || '') ),
+		templateFriendship: _.template( ($('#friendship-notification-tpl').html() || '') ),
 		events: {
 			'click .toNotifyLink': 'onToLink',
 			'click .remove-notify': 'onHide'
 		},
 		parameters: {
-
+			renderTemplate: 'template'
 		},
 
 		/**
@@ -53638,7 +53641,7 @@ window.app || (window.app = {});
 		render: function () {
 			var attributes = this.model.toJSON();
 
-			this.$el.html( this.template(attributes) ).fadeIn('fast');
+			this.$el.html( this.parameters['renderTemplate'](attributes) ).fadeIn('fast');
 
 			if( this.model.attributes.readBy ) this.$el.toggleClass('without-read', !(!!this.model.get('readBy').length) );
 			if( this.model.attributes.read ) this.$el.toggleClass('without-read', !this.model.get('read') );

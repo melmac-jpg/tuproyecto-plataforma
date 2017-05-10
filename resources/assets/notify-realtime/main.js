@@ -1,7 +1,7 @@
 // Include notiftication dependencies for client side
 require('notification-polyfill/notification');
 var config = require('config/config'),
-	FriendshipNotifyView = require('js/views/notification/friendshipnotify'),
+	// FriendshipNotifyView = require('js/views/notification/friendshipnotify'),
 	GeneralNotifyView = require('js/views/notification/generalnotify'),
 	NotifyViewList = require('js/views/notification/notifylist'),
 	NotificationModel = require('js/models/notification'),
@@ -73,7 +73,7 @@ function renderFriendshipNotify (data) {
 				el: el,
 				collection: new NotificationList(data.notifications),
 				parameters: {
-					NotifyView : FriendshipNotifyView
+					renderTemplate: 'templateFriendship'
 				}
 			});
 		});
@@ -106,7 +106,7 @@ function renderGeneralNotify (data) {
 				el: el,
 				collection: new NotificationList(data.notifications),
 				parameters: {
-					NotifyView : GeneralNotifyView
+					renderTemplate: 'template'
 				}
 			});
 		});

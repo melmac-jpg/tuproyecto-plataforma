@@ -44,10 +44,10 @@
 				</div>
 			</li>
 		</ul> --}}
+		@include('public.noresults', ['message' => '<span class="text-md">No tienes notificaciones</span>'])
 		<ul class="notifications-list list-inner-dropdown list-separator scroll-general-v">
 			{{-- Render general notifications --}}
 		</ul>
-		@include('public.noresults', ['message' => '<span class="text-md">No tienes notificaciones</span>'])
 		<ul class="settings-bottom-notificication">
 			<li class="text-right">
 				<a href="{{ route('notificaciones.index') }}" class="text-sm gray-base-text thin-text">Ver todas</a>
