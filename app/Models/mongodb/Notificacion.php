@@ -25,6 +25,8 @@ class Notificacion extends Model
     	switch ($type) :
 		    case 'general': return 1;
 		    case 'friendship': return 2;
+		    case 'like': return 3;
+		    case 'favorite': return 4;
 		endswitch;
     }
 
@@ -36,7 +38,7 @@ class Notificacion extends Model
 	   	$data = Notificacion::raw(function($collection) use ($user)
 		{
 		    return $collection->aggregate([
-   				[ '$match' => ['institution' => ['$eq' => RegistroSesion::getInstitution()]] ],				
+   				[ '$match' => ['institution' => ['$eq' => RegistroSesion::getInstitution()]] ],
 				[ '$match' => ['$or' => [ ['receivedBy' => ['$in' => [new ObjectID($user->_id)]]], ['isGlobal' => ['$eq' => true]] ] ] ],
 				[ '$match' => ['deletedBy' => ['$nin' => [new ObjectID($user->_id)]]] ],
 				[ '$match' => ['type' => ['$eq' => Notificacion::getType('general')]] ],

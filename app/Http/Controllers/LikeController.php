@@ -93,6 +93,8 @@ class LikeController extends Controller {
 				$response = Like::buildLike($like);
 				$response->success = true;
 
+				// throw new \Exception("Controlado pcamargo");
+
 				// Commit Transaction
 				DB::commit();
 

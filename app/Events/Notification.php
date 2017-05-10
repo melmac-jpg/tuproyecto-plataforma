@@ -43,7 +43,7 @@ class Notification extends Event implements ShouldBroadcast
 
 		// Set image if exist
 		if(isset($data['image'])) {
-			$this->content = $data['image'];
+			$this->image = $data['image'];
 		}
 
 		// Set url if exist
@@ -59,6 +59,11 @@ class Notification extends Event implements ShouldBroadcast
 		// Set receivedBy if exist
 		if(isset($data['receivedBy'])) {
 			$this->receivedBy = $data['receivedBy'];
+		}
+
+		// Set module if exist
+		if(isset($data['resource'])) {
+			$this->resource = $data['resource'];
 		}
 	}
 
