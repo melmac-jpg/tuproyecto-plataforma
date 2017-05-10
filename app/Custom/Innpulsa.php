@@ -138,7 +138,7 @@ class Innpulsa
 					return $response;
 				}
 
-				// patrimonio
+				// pyg
 				if(!isset($request[$value['pyg']]) || $request[$value['pyg']] == 0) {
 					$response->success = false;
 					$response->data = sprintf($error, number_format($request[$value['ventas']], 0,'.',','), $value['ano'], 'PERDIDAS Y GANANCIAS');
