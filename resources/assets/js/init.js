@@ -1733,8 +1733,6 @@ var app = app || {};
 
 					if( $el.data('dotdotdot') == undefined ){
 						$el.dotdotdot(config[selector]);
-					}else {
-						$el.trigger("update.dot");
 					}
 				});
 			}

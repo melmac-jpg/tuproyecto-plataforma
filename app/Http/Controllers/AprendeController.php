@@ -168,8 +168,8 @@ class AprendeController extends Controller {
 		return $this->showCategoryCourse($type, $category, $course);
 	}
 
-	public function showCourseThemeClass($type,$category,$course, $theme, $class){
-
+	public function showCourseThemeClass($type,$category,$course, $theme, $class)
+	{
 		$dataCourse = Curso::getCourseUrl($course, $category, $theme, $class);
 		if(!$dataCourse instanceof Curso) {
             App::abort(404);

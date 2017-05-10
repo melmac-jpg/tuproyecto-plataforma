@@ -25,13 +25,13 @@ app || (app = {});
         * Constructor Method
         */
         initialize: function(opts){
+			_.bindAll(this, 'beforeRender', 'render', 'afterRender');
 
             // extends parameters
             if( opts !== undefined && _.isObject(opts.parameters) )
                 this.parameters = $.extend({},this.parameters, opts.parameters);
 
-             _.bindAll(this, 'beforeRender', 'render', 'afterRender');
-
+			// initializ
             this.likeList = new app.LikeList();
 
             this.$modalConfirm = $('#modal-base-confirm-tp');
@@ -81,15 +81,15 @@ app || (app = {});
             this.$likeLink = this.$('.data-post-share.TPlikelink');
 
              //to render like link for post
-            // this.likeLinkView = new window.app.LikeView({
-            //     el: this.$likeLink,
-            //     collection: this.likeList,
-            //     attributes: {
-            //         'data-srcparams': this.model.get('srcparams')
-            //     }
-            // });
-            //
-            // this.likeLinkView.$countLikes = this.$countLikes;
+            this.likeLinkView = new window.app.LikeView({
+                el: this.$likeLink,
+                collection: this.likeList,
+                attributes: {
+                    'data-srcparams': this.model.get('srcparams')
+                }
+            });
+
+            this.likeLinkView.$countLikes = this.$countLikes;
 
             return this;
         },
@@ -109,13 +109,10 @@ app || (app = {});
             var _this = this;
             // reflow foundation plugins
             if( _.has($.fn, 'foundation') ){
-                this.$el.foundation('abide');
                 $(document).foundation('dropdown', 'reflow');
             }
 
             // trigger functions
-            if( _.has($.fn, 'dotdotdot') && typeof window.initComponent.configEllipsis == 'function' )
-                window.initComponent.configEllipsis();
         },
 
         /**
@@ -166,7 +163,6 @@ app || (app = {});
         responseServer: function (target, resp, opts) {
 
             // response success or error
-
             var text = resp.success ? '' : resp.errors,
                 type = resp.success ? 'success' : 'alert';
 
