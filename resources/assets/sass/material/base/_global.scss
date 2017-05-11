@@ -913,6 +913,7 @@ ul.format-countdown {
 				.description-item-notify {
 					line-height: normal;
 					margin-bottom: rem-calc(3);
+					word-break: break-word;
 
 					p {
 						margin-bottom: 0;
@@ -946,8 +947,8 @@ ul.format-countdown {
 
 				.wrapper-link-notify {
 					display: block;
-					padding: 0;
-					margin: 0;
+					padding: rem-calc(0 15 0 0) !important;
+					margin: 0 !important;
 
 					&:hover, &:focus {
 						text-decoration: none;
