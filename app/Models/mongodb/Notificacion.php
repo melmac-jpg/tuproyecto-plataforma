@@ -41,7 +41,7 @@ class Notificacion extends Model
    				[ '$match' => ['institution' => ['$eq' => RegistroSesion::getInstitution()]] ],
 				[ '$match' => ['$or' => [ ['receivedBy' => ['$in' => [new ObjectID($user->_id)]]], ['isGlobal' => ['$eq' => true]] ] ] ],
 				[ '$match' => ['deletedBy' => ['$nin' => [new ObjectID($user->_id)]]] ],
-				[ '$match' => ['type' => ['$eq' => Notificacion::getType('general')]] ],
+				[ '$match' => ['type' => ['$in' => [Notificacion::getType('general'), Notificacion::getType('like'), Notificacion::getType('favorite')]]] ],
 	 			[ '$skip' => intval(Input::get('offset')) ],
 	 			[ '$limit' => intval(Input::get('limit')) ],
 			   	[
