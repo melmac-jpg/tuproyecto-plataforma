@@ -39,31 +39,22 @@ class LikeObserver
 			$receivedBy = 403;
 
 			// Only send notification $url and $receivedBy != null
-			if( !is_null($url) && !is_null($receivedBy) ) {
+			if( !is_null($url) && !is_null($receivedBy) )
+			{
 		    	// Get userReceivedBy
     			$userReceivedBy = MDBUsuario::where('cod', $receivedBy)->first();
-
     			if( $userReceivedBy instanceof MDBUsuario)
     			{
-					$query = MDBNotificacion::query();
-					$query->where('institution', RegistroSesion::getInstitution());
-					$query->where('type', MDBNotificacion::getType('like'));
-					$query->whereIn('receivedBy', [new ObjectID($userReceivedBy->_id)]);
-	                $query->whereNotIn('readBy', [new ObjectID($userReceivedBy->_id)]);
-					$query->where('resource', $model->codigo_like);
-					$notification = $query->first();
-
-					if( !$notification instanceof MDBNotificacion) {
-					   	// Broadcasting event
-						event(new Notification([
-							'title' => $title,
-							'content' => !is_null($content) ? $content : $title,
-							'url' => $url,
-							'receivedBy' => $receivedBy,
-							'type' => MDBNotificacion::getType('like'),
-							'resource' => $model->codigo_like
-						]));
-					}
+				   	// Broadcasting event
+					event(new Notification([
+						'title' => $title,
+						'content' => !is_null($content) ? $content : $title,
+						'url' => $url,
+						'receivedBy' => $receivedBy,
+						'type' => MDBNotificacion::getType('like'),
+						'module' => $model->id_recurso,
+						'resource' => $model->codigo_recurso_modulo
+					]));
 				}
 			}
 		}catch(\Exception $e){
@@ -94,7 +85,7 @@ class LikeObserver
 
 				Log::error("Buscar notificacion like para eliminar");
 
-				$receivedBy = 403;
+				// $receivedBy = 403;
 
 				// Only remove notification $receivedBy != null
 	// 			if( !is_null($url) && !is_null($receivedBy) ) {

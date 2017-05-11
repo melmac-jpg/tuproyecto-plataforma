@@ -103,8 +103,8 @@ return [
 	'notifications' => [
 		'like' => [
 			'title' => [
-				'general' => 'A :user le gusta tu publicación.',
-				'product' => 'A :user le gusta tu producto.'
+				'general' => 'gusta tu publicación.',
+				'product' => 'gusta tu producto.'
 			]
 		]
 	]
