@@ -23,6 +23,7 @@ class Notification extends Event implements ShouldBroadcast
     public $url;
     public $receivedBy;
     public $deliveredBy;
+    public $module;
     public $resource;
 
     /**
@@ -63,6 +64,11 @@ class Notification extends Event implements ShouldBroadcast
 		}
 
 		// Set module if exist
+		if(isset($data['module'])) {
+			$this->module = $data['module'];
+		}
+
+		// Set resource if exist
 		if(isset($data['resource'])) {
 			$this->resource = $data['resource'];
 		}
