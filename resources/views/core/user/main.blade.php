@@ -11,7 +11,7 @@
 					<div class="row">
 						<div class="tablet-2 columns">
 							<div id="profile-picture-avatar" class="wrapper-image-edit image-area-drop">
-								<img src="<%- imagen_usuario %>" alt="<%- nombre_usuario %>" title="<%- nombre_usuario %>" class="image-user-profile">
+								<img src="<%- imagen_usuario %>" alt="<%- nombre_usuario %>" title="<%- nombre_usuario %>" class="image-user-profile" onerror="imageDefault(this, '{{ config('tuproyecto.avatar_image') }}')">
 								<% if(owner){ %>
 									<button id="change-photo-user" class="edit-photo change-photo small">
 										<div class="edit-photo-content">
