@@ -1,6 +1,6 @@
 <?php
 
-function transtp($keyname)
+function transtp($keyname, $parameters = [], $domain = 'messages', $locale = null)
 {
 	$localKey = sprintf('%s.%s', App\RegistroSesion::getInstitutionSlug(), $keyname);
 	$value = trans($localKey);
@@ -8,7 +8,7 @@ function transtp($keyname)
 		return $value;
 	}
 
-	return trans(sprintf('tuproyecto.%s', $keyname));
+	return trans(sprintf('tuproyecto.%s', $keyname), $parameters, $domain, $locale);
 }
 
 /**

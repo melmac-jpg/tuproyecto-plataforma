@@ -49,6 +49,38 @@ ioNotify.on("sendNotifications", function (nots, countNot, typeNot) {
 });
 
 /**
+* Render general notifications
+* @param data Object
+*/
+function renderGeneralNotify (data) {
+	console.log( 'renderGeneralNotify::', data );
+
+	// Render notifications quantity
+	if( data.count ) {
+		$('.general-notify-quantity').append( _.template(($('#count-notify-tpl').html() || ''))( {count: data.count} ) );
+	}
+
+	// Render notifications collection
+	if( data.notifications ){
+
+		$('.notification-opt-notify').each(function(index, el) {
+			if ( generalNotifyList instanceof Backbone.View ){
+				generalNotifyList.stopListening();
+				generalNotifyList.undelegateEvents();
+			}
+
+			var generalNotifyList = new NotifyViewList({
+				el: el,
+				collection: new NotificationList(data.notifications),
+				parameters: {
+					renderTemplate: 'template'
+				}
+			});
+		});
+	}
+}
+
+/**
 * Render friendship notifications
 * @param data Object
 */
@@ -78,38 +110,6 @@ function renderFriendshipNotify (data) {
 			});
 		});
 
-	}
-}
-
-/**
-* Render general notifications
-* @param data Object
-*/
-function renderGeneralNotify (data) {
-	console.log( 'renderGeneralNotify::', data );
-
-	// Render notifications quantity
-	if( data.count ) {
-		$('.general-notify-quantity').append( _.template(($('#count-notify-tpl').html() || ''))( {count: data.count} ) );
-	}
-
-	// Render notifications collection
-	if( data.notifications ){
-
-		$('.notification-opt-notify').each(function(index, el) {
-			if ( generalNotifyList instanceof Backbone.View ){
-				generalNotifyList.stopListening();
-				generalNotifyList.undelegateEvents();
-			}
-
-			var generalNotifyList = new NotifyViewList({
-				el: el,
-				collection: new NotificationList(data.notifications),
-				parameters: {
-					renderTemplate: 'template'
-				}
-			});
-		});
 	}
 }
 

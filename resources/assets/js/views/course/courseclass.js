@@ -144,12 +144,12 @@ app || (app = {});
                     'course': this.parameters.course
                 }
             });
-
             // fecth course themes
             this.courseThemeList.fetch({
                 data: { 'course': this.parameters.course, 'content': true, 'advance': true },
                 reset: true,
                 success: function (collection, resp, opts) {
+					console.log('entra');
                     var lecture = _this.courseThemeList.getLecture( _this.parameters.course, _this.parameters.theme, _this.parameters.lecture );
                     var model = _this.courseThemeList.findWhere( {'url_tema_curso': _this.parameters.theme} );
 

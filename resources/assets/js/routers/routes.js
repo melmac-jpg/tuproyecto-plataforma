@@ -22,9 +22,6 @@ app || (app = {});
 			'mentoria/mentores/:mentor': 'getMentorProfile',
 			'mentoria/mentores(?*queryString)': 'getMentorsMain',
 			'mentoria(?*queryString)': 'getMentorsMain',
-			// 'mentoria/:rol/sesiones/:session(?*queryString)': 'getMentoringSession',
-			// 'mentoria/:rol/sesiones/calificacion/create(?*queryString)': 'getMentoringCalificationTask',
-			// 'mentoria/:rol/sesiones/evaluacion/create(?*queryString)': 'toMentoringEvalSession',
 			'proyecto/:proyecto(/:tab)': 'getProject',
 			'proyecto(/:type)(?*queryString)': 'getProjectMain',
 			'convocatoria(/)(?*queryString)': 'getCallMain',
@@ -523,7 +520,6 @@ app || (app = {});
 				type: type,
 				dataFilter: queries
 			};
-
 
 			if ( this.projectListView instanceof Backbone.View ){
 				this.projectListView.stopListening();

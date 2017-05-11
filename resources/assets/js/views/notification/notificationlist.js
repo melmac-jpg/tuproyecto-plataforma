@@ -58,6 +58,7 @@ app || (app = {});
             this.listenTo(this.collection, 'reset', this.addAll);
             this.listenTo(this.collection, 'request', this.loadSpinner);
             this.listenTo(this.collection, 'sync', this.responseServer);
+            // custome events
             this.on( 'getdata', this.getFirstData );
             this.on( 'beforeRender', this.beforeRender );
             this.on( 'afterRender', this.afterRender );

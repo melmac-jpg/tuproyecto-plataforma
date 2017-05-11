@@ -98,5 +98,14 @@ return [
 			'upscore' => 'Mayor calificación',
 			'downscore' => 'Menor calificación'
 		]
+	],
+
+	'notifications' => [
+		'like' => [
+			'title' => [
+				'general' => 'A :user le gusta tu publicación.',
+				'product' => 'A :user le gusta tu producto.'
+			]
+		]
 	]
 ];

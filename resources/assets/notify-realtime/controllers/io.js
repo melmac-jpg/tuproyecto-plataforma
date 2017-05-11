@@ -49,6 +49,10 @@ module.exports = function (server, io, sessionStore) {
 		hs = {},
 		host = null;
 
+	var whereTypes = _.chain(tpStates.typeNotify)
+						.values()
+						.without(tpStates.typeNotify['friendship']).value();
+
 	// Namespace for notifications and share session with io sockets
 	var notifyio = io.of('/nsp-notify').use( sharedsession(sessionStore, { autoSave: false }) );
 
@@ -91,20 +95,21 @@ module.exports = function (server, io, sessionStore) {
 							};
 							notifyio.to(host).connected[ioUsers[message.data.receivedBy]].emit(channel + ':' + message.event, paramNotify);
 
+							// get user that receive from handshake
 							getUserFromHS( notifyio.to(host).connected[ioUsers[message.data.receivedBy]].handshake, function (err, user) {
 								if(err) console.log('getUserFromHS::', err);
 
 								if(user) {
 
-									// Get last 5 general notifications and count them
-									Notifications.getNotsNCountOfUser(user, { limit:15, fields:'name nickname avatar cod -_id', where:{'type':tpStates.typeNotify['general'], 'institution': hs[user.cod].session['inst_id']} }, function (notificationsUser, notifyCount, err) {
+									// Get last 15 general notifications and count them
+									Notifications.getNotsNCountOfUser(user, { limit:15, fields:'name nickname avatar cod -_id', where:{'type': {$in:whereTypes}, 'institution': hs[user.cod].session['inst_id']} }, function (notificationsUser, notifyCount, err) {
 
 										// Send notifications for user
 										notifyio.to(host).connected[ioUsers[user.cod]].emit('sendNotifications', notificationsUser, notifyCount, tpStates.typeNotify['general']);
 									});
 
-									// Get last 5 friendship notifications and count them
-									Notifications.getNotsNCountOfUser(user, { limit:15, fields:'name nickname avatar cod -_id', where:{'type':tpStates.typeNotify['friendship'], 'institution': hs[user.cod].session['inst_id']} }, function (notificationsUser, notifyCount, err) {
+									// Get last 15 friendship notifications and count them
+									Notifications.getNotsNCountOfUser(user, { limit:15, fields:'name nickname avatar cod -_id', where:{'type': tpStates.typeNotify['friendship'], 'institution': hs[user.cod].session['inst_id']} }, function (notificationsUser, notifyCount, err) {
 
 										// Send notifications for user
 										notifyio.to(host).connected[ioUsers[user.cod]].emit('sendNotifications', notificationsUser, notifyCount, tpStates.typeNotify['friendship']);
@@ -171,15 +176,15 @@ module.exports = function (server, io, sessionStore) {
 
 					hs[user.cod] = socket.handshake;
 
-					// Get last 5 general notifications and count them
-					Notifications.getNotsNCountOfUser(user, { limit:15, fields:'name nickname avatar cod -_id', where:{'type': tpStates.typeNotify['general'], 'institution': socket.handshake.session['inst_id']} }, function (notificationsUser, notifyCount, err) {
+					// Get last 15 general notifications and count them
+					Notifications.getNotsNCountOfUser(user, { limit:15, fields:'name nickname avatar cod -_id', where:{'type': {$in:whereTypes}, 'institution': socket.handshake.session['inst_id']} }, function (notificationsUser, notifyCount, err) {
 						if(err) console.log( 'general notifications::', err );
 
 						// Send notifications for user
 						socket.emit('sendNotifications', notificationsUser, notifyCount, tpStates.typeNotify['general']);
 					});
 
-					// Get last 5 friendship notifications and count them
+					// Get last 15 friendship notifications and count them
 					Notifications.getNotsNCountOfUser(user, { limit:15, fields:'name nickname avatar cod -_id', where:{'type': tpStates.typeNotify['friendship'], 'institution': socket.handshake.session['inst_id']} }, function (notificationsUser, notifyCount, err) {
 						if(err) console.log( 'friendship notifications::', err );
 
