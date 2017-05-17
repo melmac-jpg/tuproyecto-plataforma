@@ -50,6 +50,7 @@ class Notificacion extends Model
 						'title' => 1,
 						'content' => 1,
 						'image' => 1,
+						'type' => 1,
 						'url' => 1,
 						'created' => 1,
 						'read' => [

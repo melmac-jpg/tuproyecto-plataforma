@@ -2,7 +2,48 @@
 var mongoose = require('mongoose'),
 	Notification = mongoose.model('Notification'),
 	User = mongoose.model('User'),
-	_ = require('underscore');
+	_ = require('underscore'),
+	Globalize = require( getAssetPath(__dirname, 'libs/globalize/dist/globalize') );
+
+// include globalize dependencies required
+require( getAssetPath(__dirname, 'libs/globalize/dist/globalize/message') );
+require( getAssetPath(__dirname, 'libs/globalize/dist/globalize/plural') );
+
+// load required CLDR JSON
+Globalize.load(
+	require( getAssetPath(__dirname, "libs/cldr-data/supplemental/likelySubtags") ),
+	require( getAssetPath(__dirname, "libs/cldr-data/supplemental/plurals") ),
+	require( getAssetPath(__dirname, "libs/cldr-data/supplemental/ordinals") )
+);
+
+Globalize.loadMessages({
+	"en": {
+		"like": [
+				"{0, plural, offset:1",
+				"     =0 {Be the first to like this}",
+				"     =1 {You liked this}",
+				"    one {You and someone else liked this}",
+				"  other {You and # others liked this}",
+				"}"
+			]
+	},
+	"es-CO": {
+		"likedBy": [
+			"A {count, plural, offset:2",
+			"	 =1   {{firstLikedName} le}",
+			"	 =2   {{firstLikedName} y a {secondLikedName} les}",
+			"	other {{firstLikedName}, {secondLikedName} y a # más les}",
+			"} {lastConcat}"
+		]
+	}
+});
+
+var locale = 'es-CO';
+
+Globalize.locale( locale );
+
+// Use Globalize to format a message with plural inflection.
+var likedBy = Globalize.messageFormatter( "likedBy" );
 
 /**
 * Save new notification
@@ -11,16 +52,60 @@ var mongoose = require('mongoose'),
 */
 exports.saveOne = function (notify, done) {
 
+	var notification = null;
+
 	// check out, whether the user that receives to exists
 	User.findOne({cod: notify.receivedBy }, function (err, user) {
-		if(err) console.log('saving notifications::', err);
+		if(err) console.log("have not authenticate the user to notify::", err);
 
-		if(!err && user) {
-			notify.receivedBy = user;
+		if(!err && user) { // save the notification for the current user
 
-			var notification = new Notification(notify);
+			var notifyPromise = Notification.findResource(notify, user);
 
-			notification.save(done);
+			notifyPromise.then(function (notifyExists) {
+
+				// if notification already exists then overwrite it
+				if(notifyExists) {
+					notification = notifyExists;
+					notification.deliveredBy.push( notify.deliveredBy );
+
+					notification.title = likedBy({
+						count : notification.deliveredBy.length,
+						firstLikedName : _.last(notification.deliveredBy).name,
+						secondLikedName : _.chain(notification.deliveredBy).initial().sample().value().name,
+						lastConcat : notify.title || null
+					});
+
+					notification.save(done);
+
+				}else {
+					notify.receivedBy = user;
+					notify.title = likedBy({
+						count : _.isArray(notify.deliveredBy) ? notify.deliveredBy.length : 1,
+						firstLikedName : _.isArray(notify.deliveredBy) ? _.last(notify.deliveredBy).name : notify.deliveredBy.name,
+						secondLikedName : _.isArray(notify.deliveredBy) ? _.sample(notify.deliveredBy).name : notify.deliveredBy.name,
+						lastConcat : notify.title || null
+					});
+
+					notification = new Notification(notify);
+
+					notification.save(done);
+				}
+
+			}, function (err) {
+				notify.receivedBy = user;
+				notify.title = likedBy({
+					count : _.isArray(notify.deliveredBy) ? notify.deliveredBy.length : 1,
+					firstLikedName : _.isArray(notify.deliveredBy) ? _.last(notify.deliveredBy).name : notify.deliveredBy.name,
+					secondLikedName : _.isArray(notify.deliveredBy) ? _.sample(notify.deliveredBy).name : notify.deliveredBy.name,
+					lastConcat : notify.title || null
+				});
+
+				notification = new Notification(notify);
+
+				notification.save(done);
+			});
+
 		}else {
 			// notify.receivedBy = parseInt(notify.receivedBy);
 
@@ -31,8 +116,14 @@ exports.saveOne = function (notify, done) {
 				if(err) return err;
 
 				notify.receivedBy = newUser;
+				notify.title = likedBy({
+					count : _.isArray(notify.deliveredBy) ? notify.deliveredBy.length : 1,
+					firstLikedName : _.isArray(notify.deliveredBy) ? _.last(notify.deliveredBy).name : notify.deliveredBy.name,
+					secondLikedName : _.isArray(notify.deliveredBy) ? _.sample(notify.deliveredBy).name : notify.deliveredBy.name,
+					lastConcat : notify.title || null
+				});
 
-				var notification = new Notification(notify);
+				notification = new Notification(notify);
 
 				notification.save(done);
 			});
@@ -61,79 +152,14 @@ exports.getNotsNCountOfUser = function (user, options, done) {
 
 	if(user instanceof mongoose.Document) {
 
-		return getNotsNCount(user, settings, done);
+		return Notification.getNotsNCount(user, settings, done);
 	}else {
 		var queryOne = User.findOne({cod: parseInt(user)}, function (err, user) {
 			if(err) err;
 		});
 
 		return ( queryOne.then(function (user) {
-			return getNotsNCount(user, settings, done);
+			return Notification.getNotsNCount(user, settings, done);
 		}) );
 	}
-
 };
-function getNotsNCount(user, settings, done) {
-	// Query notifications
-	var notificationsUser = {},
-		notifyCount = 0,
-		notifyQuery = Notification.find({
-			$or: [{"receivedBy": user}, {isGlobal:true}],
-			deletedBy: { $nin: [user] }
-		}, 'title content image deliveredBy isGlobal created readBy institution url type').where(settings.where),
-		countQuery = Notification.find({
-			$or: [{"receivedBy": user}, {isGlobal:true}],
-			deletedBy: { $nin: [user] }
-		}, 'title content image deliveredBy isGlobal created readBy institution url type').where(settings.where);
-
-
-   //  	Notification.aggregate([
-			// { $match: { $or: [{"receivedBy": mongoose.Types.ObjectId(user.id)}, {isGlobal:true}], deletedBy: { $nin: [mongoose.Types.ObjectId(user.id)] } } },
-	  //  		{
-	  //  			$project: { _id: 1, title: 1, content: 1, image: 1, url: 1, created: 1, deliveredBy: 1, read: {
-		 //   			$anyElementTrue: [ {$ifNull: [{ $map: { "input": "$readBy", "as": "el", "in": { $eq: [ "$$el", mongoose.Types.ObjectId(user.id)] }} }, [false]]} ]
-		 //   			}
-	  //  			}
-	  //  		}
-	  //   ]).exe(function (err, nots) {
-	  //       if (err) {
-	  //           console.log(err);
-	  //           return;
-	  //       }
-	  //       console.log(nots);
-	  //   });
-
-		// return [notificationsUser, notifyCount];
-
-	// Get notifications quantity
-	countQuery.where( {readBy: { $nin: [user] }} ).count(function (err, count) {
-
-		if(!err) {
-			notifyCount = count;
-
-		}else { console.log( 'Count notification::', err); }
-
-		// Get notifications
-		notifyQuery.sort( {created:-1} ).limit(settings.limit)
-			.populate('receivedBy deliveredBy', settings.fields)
-			.populate({
-				path: 'readBy',
-				match: { '_id': user._id },
-				select: 'cod _id',
-				options: { limit: 1 }
-			})
-			.exec(function (err, nots) {
-				if(err) return done(notificationsUser, notifyCount, err);
-
-				notificationsUser = nots;
-
-			}).then(function (nots) {
-
-				done(notificationsUser, notifyCount);
-			});
-	});
-
-	return ( notifyQuery.then(function () {
-		return [notificationsUser, notifyCount];
-	}) );
-}
