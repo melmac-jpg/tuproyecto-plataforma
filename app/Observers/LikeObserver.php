@@ -46,15 +46,15 @@ class LikeObserver
     			if( $userReceivedBy instanceof MDBUsuario)
     			{
 				   	// Broadcasting event
-					event(new Notification([
-						'title' => $title,
-						'content' => !is_null($content) ? $content : $title,
-						'url' => $url,
-						'receivedBy' => $receivedBy,
-						'type' => MDBNotificacion::getType('like'),
-						'module' => $model->id_recurso,
-						'resource' => $model->codigo_recurso_modulo
-					]));
+					// event(new Notification([
+					// 	'title' => $title,
+					// 	'content' => !is_null($content) ? $content : $title,
+					// 	'url' => $url,
+					// 	'receivedBy' => $receivedBy,
+					// 	'type' => MDBNotificacion::getType('like'),
+					// 	'module' => $model->id_recurso,
+					// 	'resource' => $model->codigo_recurso_modulo
+					// ]));
 				}
 			}
 		}catch(\Exception $e){
@@ -83,7 +83,7 @@ class LikeObserver
 					break;
 				}
 
-				Log::error("Buscar notificacion like para eliminar");
+				// Log::error("Buscar notificacion like para eliminar");
 
 				// $receivedBy = 403;
 
