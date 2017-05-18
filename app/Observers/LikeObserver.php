@@ -30,7 +30,7 @@ class LikeObserver
 			// Prepare
 			switch ($model->id_recurso) {
 				case Recurso::getResource('producto.gestion'):
-					$title = transtp('notifications.like.title.product', ['user' => Auth::user()->getName()]);
+					$title = transtp('notifications.like.title.product');
 					$content = $objResource->resource->nombre_producto;
 					$url = route('marketplace.show', ['marketplace' => $objResource->resource->url_producto]);
 					$receivedBy = $objResource->resource->codigo_usuario;
@@ -68,8 +68,23 @@ class LikeObserver
 		try{
 			if($model->codigo_estado == Estado::getState('removed'))
 			{
+				$title = null;
+
+				// Get source like
+				$objResource = Like::getResourceLike($model->id_recurso, $model->codigo_recurso_modulo);
+				if(is_null($objResource->resource)) {
+					throw new \Exception("Error recuperando Recurso ($model->id_recurso) Modulo ($model->codigo_recurso_modulo)");
+				}
+
+				// Prepare
+				switch ($model->id_recurso) {
+					case Recurso::getResource('producto.gestion'):
+						$title = transtp('notifications.like.title.product');
+					break;
+				}
 		   		// Broadcasting event
 				event(new LeaveNotification([
+					'title' => $title,
 					'type' => MDBNotificacion::getType('like'),
 					'module' => $model->id_recurso,
 					'resource' => $model->codigo_recurso_modulo

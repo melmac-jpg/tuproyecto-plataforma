@@ -75,7 +75,7 @@ exports.saveOne = function (notify, done) {
 						notification.title = likedBy({
 							count : notification.deliveredBy.length,
 							firstLikedName : _.last(notification.deliveredBy).name,
-							secondLikedName : _.chain(notification.deliveredBy).initial().sample().value().name,
+							secondLikedName : !_.isEmpty(_.initial(notification.deliveredBy)) ? _.chain(notification.deliveredBy).initial().sample().value().name : null,
 							lastConcat : notify.title || null
 						});
 
@@ -170,19 +170,43 @@ exports.getNotsNCountOfUser = function (user, options, done) {
 
 /**
 * remove user from the notification
-* @param
+* @param leaveNotify Object
+* @param done Function
 */
 exports.removeNotificationUser = function (leaveNotify, done) {
 
-	Notification.findOne({module: leaveNotify.module, resource: leaveNotify.resource }, function (err, notification) {
+	Notification.findOne({ module: leaveNotify.module, resource: leaveNotify.resource, type: leaveNotify.type }, function (err, notification) {
 		if (err) return console.log("Removing user from the notification::", err);
 
 		if(notification) {
-			notification.deliveredBy.pull(notification._id);
 
-			console.log( 'remove deliveredBy::', notification );
+			notification
+			.populate('receivedBy')
+			.populate({
+				path: 'deliveredBy',
+				select: 'name nickname avatar cod'
+			}, function (errIn, notify) {
+				if(errIn) return console.log( "didn't could remove user from the notification::", errIn );
+
+				// remove user from the collection of delivered by
+				notify.deliveredBy.pull(leaveNotify.user._id);
+
+				// If deliveredBy array is empty the notification will removing, else the notification will updating
+				if( notify.deliveredBy.length <= 0 ) {
+
+					notify.remove(done);
+				} else {
+
+					notify.title = likedBy({
+						count : notify.deliveredBy.length,
+						firstLikedName : !_.isEmpty(notify.deliveredBy) ? _.last(notify.deliveredBy).name : null,
+						secondLikedName : !_.isEmpty(notify.deliveredBy) && !_.isEmpty(_.initial(notify.deliveredBy))  ? _.chain(notify.deliveredBy).initial().sample().value().name : null,
+						lastConcat : leaveNotify.title || null
+					});
+
+					notify.save(done);
+				}
+			});
 		}
 	});
-
-	Notification.findOneAndUpdate({});
 };
