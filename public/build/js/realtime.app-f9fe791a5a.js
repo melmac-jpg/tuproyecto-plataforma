@@ -7464,11 +7464,11 @@ function toArray(list, index) {
 },{}],50:[function(require,module,exports){
 module.exports={
 	"port": 3001,
-	"host": "http://tuproyecto.com",
+	"host": "http://localhost",
 	"db": {
 		"name": "tuproyecto",
 		"host": "localhost",
-		"username": "tuproyecto",
+		"username": "",
 		"password": "mongoTupr0y3ct0"
 	},
 	"session": {
@@ -7672,150 +7672,6 @@ window.app || (window.app = {});
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
 
 /**
-* Class FriendshipNotifyView extends of Backbone View
-* @author TuProyecto || Desarrollador : @krobing
-* @link http://TuProyecto.com
-*/
-
-//Global App Backbone
-window.app || (window.app = {});
-
-(function (factory) {
-	if (typeof define === 'function' && define.amd) {
-		// AMD. Register as an anonymous module.
-		define(['jquery', 'underscore', 'backbone'], factory);
-	} else if ((typeof module === 'undefined' ? 'undefined' : _typeof(module)) === 'object' && module.exports) {
-		// Node/CommonJS
-		exports = module.exports = factory(jQuery, window._, window.Backbone);
-	} else {
-		// Browser globals
-		factory(jQuery, window._, window.Backbone);
-	}
-})(function ($, _, Backbone) {
-
-	window.app.FriendshipNotifyView = Backbone.View.extend({
-		tagName: 'li',
-		className: 'without-read',
-		template: _.template($('#friendship-notification-tpl').html() || ''),
-		events: {
-			'click .toNotifyLink': 'onToLink',
-			'click .remove-notify': 'onHide'
-		},
-		parameters: {},
-
-		/**
-  * Constructor Method
-  */
-		initialize: function initialize(opts) {
-
-			// Extend parameters options
-			if (opts != undefined && _.isObject(opts.parameters)) this.parameters = _.extend({}, this.parameters, opts.parameters);
-
-			//Init Attributes
-			this.configAlert = {
-				'wrapper': '#main-wrap',
-				'closeTime': 6000,
-				'speedOpen': 500,
-				'speedClose': 500
-			};
-
-			// Events Listener
-			this.listenTo(this.model, "change", this.render);
-			this.listenTo(this.model, 'destroy', this.remove);
-			this.listenTo(this.model, 'request', this.loadSpinner);
-			// this.listenTo( this.model, 'sync', this.responseServer);
-		},
-
-		/**
-  * Render View Element
-  */
-		render: function render() {
-			var attributes = this.model.toJSON();
-
-			this.$el.html(this.template(attributes)).fadeIn('fast');
-
-			if (this.model.attributes.readBy) this.$el.toggleClass('without-read', !!!this.model.get('readBy').length);
-			if (this.model.attributes.read) this.$el.toggleClass('without-read', !this.model.get('read'));
-
-			// Initialize renference to elements
-
-			// overwrite model id attribute
-			// if( this.model.attributes.codigo_pregunta_encuesta ) {
-
-			//     this.model.idAttribute = 'codigo_pregunta_encuesta';
-			//     this.model.set( {'codigo_pregunta_encuesta': this.model.get('codigo_pregunta_encuesta')}, {'silent':false} );
-			// }
-
-			return this;
-		},
-
-		/*
-        * Remove View Element
-        */
-		remove: function remove() {
-
-			var _this = this;
-			this.$el.fadeOut('normal', function () {
-				_this.$el.remove();
-			});
-		},
-
-		/**
-  * Load spinner on the request
-  */
-		loadSpinner: function loadSpinner() {
-
-			window.Misc.setSpinner(this.$el);
-		},
-
-		/**
-  * response of the server
-  */
-		responseServer: function responseServer(target, resp, opts) {
-
-			window.Misc.removeSpinner({
-				'wrap': this.$el,
-				'direct': false
-			});
-		},
-
-		/**
-  * go to notification link
-  */
-		onToLink: function onToLink(e) {
-			// e.preventDefault();
-
-			var $toLink = $(e.currentTarget);
-
-			if (this.model.attributes.readBy && !this.model.get('readBy').length || !this.model.get('read')) {
-				this.model.save({}, { patch: true, wait: true, success: function success(model, resp, opts) {
-
-						// window.Misc.redirect( $toLink.attr('href') );
-					} });
-			}
-		},
-
-		/**
-  * remove notification
-  */
-		onHide: function onHide(e) {
-			e.preventDefault();
-
-			var _this = this;
-
-			this.model.destroy({ wait: true });
-		}
-	});
-
-	return window.app.FriendshipNotifyView;
-});
-
-},{}],54:[function(require,module,exports){
-'use strict';
-
-var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
-
-/**
 * Class GeneralNotifyView extends of Backbone View
 * @author TuProyecto || Desarrollador : @krobing
 * @link http://TuProyecto.com
@@ -7841,11 +7697,16 @@ window.app || (window.app = {});
 		tagName: 'li',
 		className: 'without-read',
 		template: _.template($('#general-notification-tpl').html() || ''),
+		templateFriendship: _.template($('#friendship-notification-tpl').html() || ''),
+		templateLike: _.template($('#like-notification-tpl').html() || ''),
+		templateFavorite: _.template($('#like-notification-tpl').html() || ''),
 		events: {
 			'click .toNotifyLink': 'onToLink',
 			'click .remove-notify': 'onHide'
 		},
-		parameters: {},
+		parameters: {
+			renderTemplate: 'template'
+		},
 
 		/**
   * Constructor Method
@@ -7876,7 +7737,7 @@ window.app || (window.app = {});
 		render: function render() {
 			var attributes = this.model.toJSON();
 
-			this.$el.html(this.template(attributes)).fadeIn('fast');
+			this.$el.html(this[this.parameters['renderTemplate']](attributes)).fadeIn('fast');
 
 			if (this.model.attributes.readBy) this.$el.toggleClass('without-read', !!!this.model.get('readBy').length);
 			if (this.model.attributes.read) this.$el.toggleClass('without-read', !this.model.get('read'));
@@ -7952,7 +7813,7 @@ window.app || (window.app = {});
 	return window.app.GeneralNotifyView;
 });
 
-},{}],55:[function(require,module,exports){
+},{}],54:[function(require,module,exports){
 'use strict';
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -7983,7 +7844,8 @@ window.app || (window.app = {});
 		el: '.container-notifications',
 		events: {},
 		parameters: {
-			'NotifyView': window.app.FriendshipNotifyView
+			'NotifyView': window.app.GeneralNotifyView,
+			'renderTemplate': 'template'
 		},
 
 		/**
@@ -8061,9 +7923,20 @@ window.app || (window.app = {});
   * @param Object question Model instance
   */
 		addOne: function addOne(notificationModel) {
+			var renderTemplate = this.parameters.renderTemplate;
+
+			switch (notificationModel.get('type')) {
+				case window._tp.typeNotify['like']:
+					renderTemplate = 'templateLike';break;
+				case window._tp.typeNotify['favorite']:
+					renderTemplate = 'templateFavorite';break;
+			}
 
 			var view = new this.parameters.NotifyView({
-				model: notificationModel
+				model: notificationModel,
+				parameters: {
+					renderTemplate: renderTemplate
+				}
 			});
 
 			this.$wrapperData.append(view.render().el);
@@ -8094,14 +7967,15 @@ window.app || (window.app = {});
 	return window.app.NotifyViewList;
 });
 
-},{}],56:[function(require,module,exports){
+},{}],55:[function(require,module,exports){
 'use strict';
 
 // Include notiftication dependencies for client side
 require('notification-polyfill/notification');
 var config = require('config/config'),
-    FriendshipNotifyView = require('js/views/notification/friendshipnotify'),
-    GeneralNotifyView = require('js/views/notification/generalnotify'),
+
+// FriendshipNotifyView = require('js/views/notification/friendshipnotify'),
+GeneralNotifyView = require('js/views/notification/generalnotify'),
     NotifyViewList = require('js/views/notification/notifylist'),
     NotificationModel = require('js/models/notification'),
     NotificationList = require('js/collections/notifications');
@@ -8151,38 +8025,6 @@ ioNotify.on("sendNotifications", function (nots, countNot, typeNot) {
 });
 
 /**
-* Render friendship notifications
-* @param data Object
-*/
-function renderFriendshipNotify(data) {
-	console.log('renderFriendshipNotify::', data);
-
-	// Render notifications quantity
-	if (data.count) {
-		$('.friendship-notify-quantity').append(_.template($('#count-notify-tpl').html() || '')({ count: data.count }));
-	}
-
-	// Render notifications collection
-	if (data.notifications) {
-
-		$('.friendship-opt-notify').each(function (index, el) {
-			if (friendshipNotifyList instanceof Backbone.View) {
-				friendshipNotifyList.stopListening();
-				friendshipNotifyList.undelegateEvents();
-			}
-
-			var friendshipNotifyList = new NotifyViewList({
-				el: el,
-				collection: new NotificationList(data.notifications),
-				parameters: {
-					NotifyView: FriendshipNotifyView
-				}
-			});
-		});
-	}
-}
-
-/**
 * Render general notifications
 * @param data Object
 */
@@ -8207,7 +8049,39 @@ function renderGeneralNotify(data) {
 				el: el,
 				collection: new NotificationList(data.notifications),
 				parameters: {
-					NotifyView: GeneralNotifyView
+					renderTemplate: 'template'
+				}
+			});
+		});
+	}
+}
+
+/**
+* Render friendship notifications
+* @param data Object
+*/
+function renderFriendshipNotify(data) {
+	console.log('renderFriendshipNotify::', data);
+
+	// Render notifications quantity
+	if (data.count) {
+		$('.friendship-notify-quantity').append(_.template($('#count-notify-tpl').html() || '')({ count: data.count }));
+	}
+
+	// Render notifications collection
+	if (data.notifications) {
+
+		$('.friendship-opt-notify').each(function (index, el) {
+			if (friendshipNotifyList instanceof Backbone.View) {
+				friendshipNotifyList.stopListening();
+				friendshipNotifyList.undelegateEvents();
+			}
+
+			var friendshipNotifyList = new NotifyViewList({
+				el: el,
+				collection: new NotificationList(data.notifications),
+				parameters: {
+					renderTemplate: 'templateFriendship'
 				}
 			});
 		});
@@ -8262,6 +8136,6 @@ window.addEventListener('load', function () {
 	}
 }, false);
 
-},{"config/config":50,"js/collections/notifications":51,"js/models/notification":52,"js/views/notification/friendshipnotify":53,"js/views/notification/generalnotify":54,"js/views/notification/notifylist":55,"notification-polyfill/notification":2,"socket.io-client":3}]},{},[56]);
+},{"config/config":50,"js/collections/notifications":51,"js/models/notification":52,"js/views/notification/generalnotify":53,"js/views/notification/notifylist":54,"notification-polyfill/notification":2,"socket.io-client":3}]},{},[55]);
 
 //# sourceMappingURL=realtime.app.js.map

@@ -103,6 +103,7 @@ module.exports = function (server, io, sessionStore) {
 
 									// Get last 15 general notifications and count them
 									Notifications.getNotsNCountOfUser(user, { limit:15, fields:'name nickname avatar cod -_id', where:{'type': {$in:whereTypes}, 'institution': hs[user.cod].session['inst_id']} }, function (notificationsUser, notifyCount, err) {
+										if(err) console.log( 'general notifications::', err );
 
 										// Send notifications for user
 										notifyio.to(host).connected[ioUsers[user.cod]].emit('sendNotifications', notificationsUser, notifyCount, tpStates.typeNotify['general']);
@@ -110,6 +111,7 @@ module.exports = function (server, io, sessionStore) {
 
 									// Get last 15 friendship notifications and count them
 									Notifications.getNotsNCountOfUser(user, { limit:15, fields:'name nickname avatar cod -_id', where:{'type': tpStates.typeNotify['friendship'], 'institution': hs[user.cod].session['inst_id']} }, function (notificationsUser, notifyCount, err) {
+										if(err) console.log( 'friendship notifications::', err );
 
 										// Send notifications for user
 										notifyio.to(host).connected[ioUsers[user.cod]].emit('sendNotifications', notificationsUser, notifyCount, tpStates.typeNotify['friendship']);
@@ -142,7 +144,7 @@ module.exports = function (server, io, sessionStore) {
 		// Join to room
 		socket.join(host);
 
-		console.log( 'Un cliente se conecto a notificaciones::', host);
+		console.log( 'Un cliente se conecto a las notificaciones::', host);
 
 		// When client was connected
 		socket.on('checkuser', function (addUser) {

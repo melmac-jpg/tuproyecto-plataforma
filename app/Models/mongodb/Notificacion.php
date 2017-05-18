@@ -50,8 +50,10 @@ class Notificacion extends Model
 						'title' => 1,
 						'content' => 1,
 						'image' => 1,
+						'type' => 1,
 						'url' => 1,
 						'created' => 1,
+						'deliveredBy' => 1,
 						'read' => [
 			                '$anyElementTrue' =>
 			                [
@@ -75,6 +77,11 @@ class Notificacion extends Model
 				]
 		   	]);
 		});
+
+		// Prepare deliveredBy
+		foreach ($data as $item) {
+			$item->deliveredBy = Usuario::find(end($item->deliveredBy));
+		}
 
 		// Get count posts
     	$query = self::query();
