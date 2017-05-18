@@ -4,8 +4,8 @@
 	"db": {
 		"name": "tuproyecto",
 		"host": "localhost",
-		"username": "",
-		"password": "mongoTupr0y3ct0"
+		"username": "tuproyecto",
+		"password": ""
 	},
 	"session": {
 		"secret": "TuProyecto",

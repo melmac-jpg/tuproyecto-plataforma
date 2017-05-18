@@ -3,6 +3,7 @@
 namespace App\Observers;
 
 use App\Events\Notification;
+use App\Events\LeaveNotification;
 use App\Models\mongodb\Notificacion as MDBNotificacion;
 use App\Models\mongodb\Usuario as MDBUsuario;
 
@@ -65,56 +66,14 @@ class LikeObserver
 	public function updated($model)
 	{
 		try{
-			// Log::error("Updated -> $model");
-			if($model->codigo_estado == Estado::getState('removed')) {
-				// Default values
-				$receivedBy = null;
-
-				// Get source like
-				$objResource = Like::getResourceLike($model->id_recurso, $model->codigo_recurso_modulo);
-				if(is_null($objResource->resource)) {
-					throw new \Exception("Error recuperando Recurso ($model->id_recurso) Modulo ($model->codigo_recurso_modulo)");
-				}
-
-				// Prepare
-				switch ($model->id_recurso) {
-					case Recurso::getResource('producto.gestion'):
-						$receivedBy = $objResource->resource->codigo_usuario;
-					break;
-				}
-
-				Log::error("Buscar notificacion like para eliminar");
-
-				// $receivedBy = 403;
-
-				// Only remove notification $receivedBy != null
-	// 			if( !is_null($url) && !is_null($receivedBy) ) {
-
-	// 		    	// Get userReceivedBy
-	//     			$userReceivedBy = MDBUsuario::where('cod', $receivedBy)->first();
-
-	// 		    	// Get userDeliveredBy
- //        			$userDeliveredBy = Usuario::where('cod', Auth::user()->codigo_usuario)->first()
-
-	//     			if( $userReceivedBy instanceof MDBUsuario)
-	//     			{
-	// 					$query = MDBNotificacion::query();
-	// 					$query->where('institution', RegistroSesion::getInstitution());
-	// 					$query->where('type', MDBNotificacion::getType('general'));
-	// 					// // $query->where('type', MDBNotificacion::getType('like'));
-	// 					$query->whereIn('receivedBy', [new ObjectID($userReceivedBy->_id)]);
-	// 	                $query->whereNotIn('readBy', [new ObjectID($userReceivedBy->_id)]);
-	// 					$query->where('resource', $model->codigo_like);
-	// 					$notification = $query->first();
-	// 					Log::error($notification);
-
-	// 					if($notification instanceof MDBNotificacion && in_array(new ObjectID($userDeliveredBy->_id), $notification->deliveredBy)) {
-	// 						Log::error("Propia ingreso a eliminar pa");
-
-	// // //                        $notification->delete();
-	//                     }
-	// 				}
-	// 			}
+			if($model->codigo_estado == Estado::getState('removed'))
+			{
+		   		// Broadcasting event
+				event(new LeaveNotification([
+					'type' => MDBNotificacion::getType('like'),
+					'module' => $model->id_recurso,
+					'resource' => $model->codigo_recurso_modulo
+				]));
 			}
 		}catch(\Exception $e){
 			Log::error( sprintf('%s:%s', 'LikeObserver:updated', $e->getMessage()) );
