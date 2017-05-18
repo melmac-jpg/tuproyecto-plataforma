@@ -45,14 +45,6 @@ Globalize.locale( locale );
 // Use Globalize to format a message with plural inflection.
 var likedBy = Globalize.messageFormatter( "likedBy" );
 
-//
-// Private methods
-//
-
-function buildNotification (notify) {
-	// body...
-}
-
 /**
 * Save new notification
 * @param notify Object
@@ -64,7 +56,7 @@ exports.saveOne = function (notify, done) {
 
 	// check out, whether the user that receives to exists
 	User.findOne({cod: notify.receivedBy }, function (err, user) {
-		if(err) console.log("have not authenticate the user to notify::", err);
+		if(err) console.log("Finding user to notify::", err);
 
 		if(!err && user) { // save the notification for the current user
 
@@ -176,6 +168,21 @@ exports.getNotsNCountOfUser = function (user, options, done) {
 	}
 };
 
-exports.removeNotificationUser = function (user, done) {
-	// body...
+/**
+* remove user from the notification
+* @param
+*/
+exports.removeNotificationUser = function (leaveNotify, done) {
+
+	Notification.findOne({module: leaveNotify.module, resource: leaveNotify.resource }, function (err, notification) {
+		if (err) return console.log("Removing user from the notification::", err);
+
+		if(notification) {
+			notification.deliveredBy.pull(notification._id);
+
+			console.log( 'remove deliveredBy::', notification );
+		}
+	});
+
+	Notification.findOneAndUpdate({});
 };

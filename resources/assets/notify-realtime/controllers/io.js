@@ -73,7 +73,7 @@ module.exports = function (server, io, sessionStore) {
 				// Save user notification
 				if( message.event == 'App\\Events\\Notification' ){
 					getUserFromHS(hs[message.data.deliveredBy], function (err, user) {
-						if(err) return console.log('getUserFromHS::', err);
+						if(err) return console.log('Notification getUserFromHS::', err);
 
 						// message.data.receivedBy = 180;
 						var notify = message.data || {};
@@ -123,8 +123,16 @@ module.exports = function (server, io, sessionStore) {
 						});
 					});
 				} else if(message.event == 'App\\Events\\LeaveNotification') {
+					getUserFromHS(hs[message.data.user], function (err, user) {
+						if(err) return console.log('leave notification getUserFromHS::', err);
 
+						var leaveNotify = message.data || {};
+						leaveNotify.user = user;
 
+						// remove user from the notification
+						Notifications.removeNotificationUser(leaveNotify)
+
+					});
 
 				} else {
 					console.log( 'El evento broadcast no esta registrado a los canales de stream de Redis' );
