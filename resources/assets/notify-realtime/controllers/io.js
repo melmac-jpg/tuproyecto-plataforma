@@ -71,56 +71,64 @@ module.exports = function (server, io, sessionStore) {
 			// Store user notification
 			'notification-channel': function () {
 				// Save user notification
-				getUserFromHS(hs[message.data.deliveredBy], function (err, user) {
-					if(err) return console.log('getUserFromHS::', err);
+				if( message.event == 'App\\Events\\Notification' ){
+					getUserFromHS(hs[message.data.deliveredBy], function (err, user) {
+						if(err) return console.log('getUserFromHS::', err);
 
-					// message.data.receivedBy = 180;
-					var notify = message.data || {};
+						// message.data.receivedBy = 180;
+						var notify = message.data || {};
 
-					notify.deliveredBy = user;
+						notify.deliveredBy = user;
 
-					Notifications.saveOne(_.clone(notify), function (err) {
-						if(err) console.log('Notification save::', err);
+						Notifications.saveOne(_.clone(notify), function (err, savedNotify) {
+							if(err) console.log('Notification save::', err);
 
-						// Emit notifications
-						if( message.data.receivedBy && notifyio.to(host).connected[ioUsers[message.data.receivedBy]] && notify.deliveredBy ) {
-							// console.log( 'send socket::', notifyio.to(host).connected[ioUsers[message.data.receivedBy]] );
-							var paramNotify = {
-								title: message.data['title'],
-								content: message.data['content'],
-								icon: notify.type == tpStates.typeNotify['friendship'] ? notify.deliveredBy.avatar : message.data['image'],
-								url: notify.type == tpStates.typeNotify['friendship'] ? urlNotify[notify.type](notify.deliveredBy.nickname)
-										: ( typeof(urlNotify[notify.type]) == 'function' ? urlNotify[notify.type](message.data['url'])
-											: urlNotify['default'](message.data['url']) )
-							};
-							notifyio.to(host).connected[ioUsers[message.data.receivedBy]].emit(channel + ':' + message.event, paramNotify);
+							// Emit notifications
+							if( message.data.receivedBy && notifyio.to(host).connected[ioUsers[message.data.receivedBy]] && notify.deliveredBy ) {
+								// console.log( 'send socket::', notifyio.to(host).connected[ioUsers[message.data.receivedBy]] );
+								var paramNotify = {
+									title: savedNotify.title,
+									content: message.data['content'],
+									icon: notify.type == tpStates.typeNotify['friendship'] ? notify.deliveredBy.avatar : message.data['image'],
+									url: notify.type == tpStates.typeNotify['friendship'] ? urlNotify[notify.type](notify.deliveredBy.nickname)
+											: ( typeof(urlNotify[notify.type]) == 'function' ? urlNotify[notify.type](message.data['url'])
+												: urlNotify['default'](message.data['url']) )
+								};
+								notifyio.to(host).connected[ioUsers[message.data.receivedBy]].emit(channel + ':' + message.event, paramNotify);
 
-							// get user that receive from handshake
-							getUserFromHS( notifyio.to(host).connected[ioUsers[message.data.receivedBy]].handshake, function (err, user) {
-								if(err) console.log('getUserFromHS::', err);
+								// get user that receive from handshake
+								getUserFromHS( notifyio.to(host).connected[ioUsers[message.data.receivedBy]].handshake, function (err, user) {
+									if(err) console.log('getUserFromHS::', err);
 
-								if(user) {
+									if(user) {
 
-									// Get last 15 general notifications and count them
-									Notifications.getNotsNCountOfUser(user, { limit:15, fields:'name nickname avatar cod -_id', where:{'type': {$in:whereTypes}, 'institution': hs[user.cod].session['inst_id']} }, function (notificationsUser, notifyCount, err) {
-										if(err) console.log( 'general notifications::', err );
+										// Get last 15 general notifications and count them
+										Notifications.getNotsNCountOfUser(user, { limit:15, fields:'name nickname avatar cod -_id', where:{'type': {$in:whereTypes}, 'institution': hs[user.cod].session['inst_id']} }, function (notificationsUser, notifyCount, err) {
+											if(err) console.log( 'general notifications::', err );
 
-										// Send notifications for user
-										notifyio.to(host).connected[ioUsers[user.cod]].emit('sendNotifications', notificationsUser, notifyCount, tpStates.typeNotify['general']);
-									});
+											// Send notifications for user
+											notifyio.to(host).connected[ioUsers[user.cod]].emit('sendNotifications', notificationsUser, notifyCount, tpStates.typeNotify['general']);
+										});
 
-									// Get last 15 friendship notifications and count them
-									Notifications.getNotsNCountOfUser(user, { limit:15, fields:'name nickname avatar cod -_id', where:{'type': tpStates.typeNotify['friendship'], 'institution': hs[user.cod].session['inst_id']} }, function (notificationsUser, notifyCount, err) {
-										if(err) console.log( 'friendship notifications::', err );
+										// Get last 15 friendship notifications and count them
+										Notifications.getNotsNCountOfUser(user, { limit:15, fields:'name nickname avatar cod -_id', where:{'type': tpStates.typeNotify['friendship'], 'institution': hs[user.cod].session['inst_id']} }, function (notificationsUser, notifyCount, err) {
+											if(err) console.log( 'friendship notifications::', err );
 
-										// Send notifications for user
-										notifyio.to(host).connected[ioUsers[user.cod]].emit('sendNotifications', notificationsUser, notifyCount, tpStates.typeNotify['friendship']);
-									});
-								}
-							});
-						}
+											// Send notifications for user
+											notifyio.to(host).connected[ioUsers[user.cod]].emit('sendNotifications', notificationsUser, notifyCount, tpStates.typeNotify['friendship']);
+										});
+									}
+								});
+							}
+						});
 					});
-				});
+				} else if(message.event == 'App\\Events\\LeaveNotification') {
+
+
+
+				} else {
+					console.log( 'El evento broadcast no esta registrado a los canales de stream de Redis' );
+				}
 			},
 			// Save new user in mongodb
 			'user-channel': function () {

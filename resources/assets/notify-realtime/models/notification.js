@@ -48,7 +48,7 @@ exports = module.exports = function (app, mongoose) {
 		}, 'title deliveredBy')
 		.populate(
 			'deliveredBy',
-			'name nickname avatar cod -_id'
+			'name nickname avatar cod'
 		)
 		.exec(function (err) {
 			if(err) return console.log( 'Error when retrieve a notification::', err );

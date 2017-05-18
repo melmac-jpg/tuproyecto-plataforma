@@ -45,6 +45,14 @@ Globalize.locale( locale );
 // Use Globalize to format a message with plural inflection.
 var likedBy = Globalize.messageFormatter( "likedBy" );
 
+//
+// Private methods
+//
+
+function buildNotification (notify) {
+	// body...
+}
+
 /**
 * Save new notification
 * @param notify Object
@@ -67,16 +75,20 @@ exports.saveOne = function (notify, done) {
 				// if notification already exists then overwrite it
 				if(notifyExists) {
 					notification = notifyExists;
-					notification.deliveredBy.push( notify.deliveredBy );
 
-					notification.title = likedBy({
-						count : notification.deliveredBy.length,
-						firstLikedName : _.last(notification.deliveredBy).name,
-						secondLikedName : _.chain(notification.deliveredBy).initial().sample().value().name,
-						lastConcat : notify.title || null
-					});
+					// check out if the user already liked
+					if( _.findWhere(notification.deliveredBy, { id: notify.deliveredBy.id }) === undefined ) {
+						notification.deliveredBy.push( notify.deliveredBy );
 
-					notification.save(done);
+						notification.title = likedBy({
+							count : notification.deliveredBy.length,
+							firstLikedName : _.last(notification.deliveredBy).name,
+							secondLikedName : _.chain(notification.deliveredBy).initial().sample().value().name,
+							lastConcat : notify.title || null
+						});
+
+						notification.save(done);
+					}
 
 				}else {
 					notify.receivedBy = user;
@@ -162,4 +174,8 @@ exports.getNotsNCountOfUser = function (user, options, done) {
 			return Notification.getNotsNCount(user, settings, done);
 		}) );
 	}
+};
+
+exports.removeNotificationUser = function (user, done) {
+	// body...
 };
