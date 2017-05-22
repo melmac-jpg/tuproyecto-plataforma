@@ -2,6 +2,7 @@
 var mongoose = require('mongoose'),
 	Notification = mongoose.model('Notification'),
 	User = mongoose.model('User'),
+	tpStates = require( getAssetPath(__dirname, 'js/helpers/states') ),
 	_ = require('underscore'),
 	Globalize = require( getAssetPath(__dirname, 'libs/globalize/dist/globalize') );
 
@@ -45,6 +46,43 @@ Globalize.locale( locale );
 // Use Globalize to format a message with plural inflection.
 var likedBy = Globalize.messageFormatter( "likedBy" );
 
+//
+// Methods
+//
+
+/**
+* build title for notification
+* @param notify Document|object
+* @return builtTitle String
+*/
+function buildTitle(notifyTitle, notify) {
+
+	var builtTitle = notifyTitle || '';
+
+	switch(notify.type) {
+		case tpStates.typeNotify['like']:
+
+				builtTitle = likedBy({
+					count : _.isArray(notify.deliveredBy) ? notify.deliveredBy.length : 1,
+					firstLikedName : !_.isEmpty(notify.deliveredBy) ?
+										(_.isArray(notify.deliveredBy) ? _.last(notify.deliveredBy).name : notify.deliveredBy.name)
+											: null,
+					secondLikedName : !_.isEmpty(notify.deliveredBy) ?
+										(_.isArray(notify.deliveredBy) ?
+												(!_.isEmpty(_.initial(notify.deliveredBy)) ? _.chain(notify.deliveredBy).initial().sample().value().name : null)
+													: notify.deliveredBy.name)
+											: null,
+					lastConcat : notifyTitle || null
+				});
+
+			break;
+
+		default: builtTitle = notifyTitle || '';
+	}
+
+	return builtTitle;
+}
+
 /**
 * Save new notification
 * @param notify Object
@@ -71,25 +109,14 @@ exports.saveOne = function (notify, done) {
 					// check out if the user already liked
 					if( _.findWhere(notification.deliveredBy, { id: notify.deliveredBy.id }) === undefined ) {
 						notification.deliveredBy.push( notify.deliveredBy );
-
-						notification.title = likedBy({
-							count : notification.deliveredBy.length,
-							firstLikedName : _.last(notification.deliveredBy).name,
-							secondLikedName : !_.isEmpty(_.initial(notification.deliveredBy)) ? _.chain(notification.deliveredBy).initial().sample().value().name : null,
-							lastConcat : notify.title || null
-						});
+						notification.title = buildTitle(notify.title, notification);
 
 						notification.save(done);
 					}
 
 				}else {
 					notify.receivedBy = user;
-					notify.title = likedBy({
-						count : _.isArray(notify.deliveredBy) ? notify.deliveredBy.length : 1,
-						firstLikedName : _.isArray(notify.deliveredBy) ? _.last(notify.deliveredBy).name : notify.deliveredBy.name,
-						secondLikedName : _.isArray(notify.deliveredBy) ? _.sample(notify.deliveredBy).name : notify.deliveredBy.name,
-						lastConcat : notify.title || null
-					});
+					notify.title = buildTitle(notify.title, notify);
 
 					notification = new Notification(notify);
 
@@ -97,13 +124,9 @@ exports.saveOne = function (notify, done) {
 				}
 
 			}, function (err) {
+
 				notify.receivedBy = user;
-				notify.title = likedBy({
-					count : _.isArray(notify.deliveredBy) ? notify.deliveredBy.length : 1,
-					firstLikedName : _.isArray(notify.deliveredBy) ? _.last(notify.deliveredBy).name : notify.deliveredBy.name,
-					secondLikedName : _.isArray(notify.deliveredBy) ? _.sample(notify.deliveredBy).name : notify.deliveredBy.name,
-					lastConcat : notify.title || null
-				});
+				notify.title = buildTitle(notify.title, notify);
 
 				notification = new Notification(notify);
 
@@ -120,12 +143,7 @@ exports.saveOne = function (notify, done) {
 				if(err) return err;
 
 				notify.receivedBy = newUser;
-				notify.title = likedBy({
-					count : _.isArray(notify.deliveredBy) ? notify.deliveredBy.length : 1,
-					firstLikedName : _.isArray(notify.deliveredBy) ? _.last(notify.deliveredBy).name : notify.deliveredBy.name,
-					secondLikedName : _.isArray(notify.deliveredBy) ? _.sample(notify.deliveredBy).name : notify.deliveredBy.name,
-					lastConcat : notify.title || null
-				});
+				notify.title = buildTitle(notify.title, notify);
 
 				notification = new Notification(notify);
 
@@ -197,12 +215,7 @@ exports.removeNotificationUser = function (leaveNotify, done) {
 					notify.remove(done);
 				} else {
 
-					notify.title = likedBy({
-						count : notify.deliveredBy.length,
-						firstLikedName : !_.isEmpty(notify.deliveredBy) ? _.last(notify.deliveredBy).name : null,
-						secondLikedName : !_.isEmpty(notify.deliveredBy) && !_.isEmpty(_.initial(notify.deliveredBy))  ? _.chain(notify.deliveredBy).initial().sample().value().name : null,
-						lastConcat : leaveNotify.title || null
-					});
+					notify.title = buildTitle(leaveNotify.title, notify);
 
 					notify.save(done);
 				}

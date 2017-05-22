@@ -31,13 +31,6 @@ function getUserFromHS(hs, callback) {
 	}
 }
 
-/**
-*
-*/
-function function_name (argument) {
-	// body...
-}
-
 // Switch notification url type
 var urlNotify = {
 	'default': function (url) {
@@ -102,7 +95,7 @@ module.exports = function (server, io, sessionStore) {
 								var paramNotify = {
 									title: savedNotify.title,
 									content: message.data['content'],
-									icon: notify.type == tpStates.typeNotify['friendship'] ? notify.deliveredBy.avatar : message.data['image'],
+									icon: notify.type == tpStates.typeNotify['general'] ? message.data['image'] : notify.deliveredBy.avatar,
 									url: notify.type == tpStates.typeNotify['friendship'] ? urlNotify[notify.type](notify.deliveredBy.nickname)
 											: ( typeof(urlNotify[notify.type]) == 'function' ? urlNotify[notify.type](message.data['url'])
 												: urlNotify['default'](message.data['url']) )

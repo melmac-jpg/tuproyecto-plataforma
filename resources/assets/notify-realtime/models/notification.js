@@ -34,18 +34,17 @@ exports = module.exports = function (app, mongoose) {
 	*/
 	notificationSchema.statics.findResource = function (notify, user) {
 
-		if(!notify.resource || !notify.module) return false;
-
 		var notifyQuery = this.findOne({
 
-			resource: notify.resource,
-			module: notify.module,
+			resource: notify.resource || null,
+			module: notify.module || null,
 			readBy: { $nin: [user] },
 			deletedBy: { $nin: [user] },
 			receivedBy: { $in: [user] },
-			type: notify.type
+			type: { $in: [3,4] },
+			$and: [ { type: notify.type } ]
 
-		}, 'title deliveredBy')
+		}, 'title type resource module deliveredBy')
 		.populate(
 			'deliveredBy',
 			'name nickname avatar cod'
