@@ -9,11 +9,9 @@ use Illuminate\Support\Collection as Collection;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
-use TuProyecto;
+use DB, Lang, Log, Auth, TuProyecto, SendEmail;
 
-use DB, Lang, Log, Auth;
-
-use App\Compra, App\AcuerdoCompra, App\ActividadAcuerdo, App\UsuarioAcuerdo, App\EntregableAcuerdo, App\UsuarioEmpresario, App\Estado;
+use App\Compra, App\AcuerdoCompra, App\ActividadAcuerdo, App\UsuarioAcuerdo, App\EntregableAcuerdo, App\UsuarioEmpresario, App\Estado, App\RegistroSesion, App\Usuario, App\Producto;
 
 class AcuerdoController extends Controller
 {
@@ -59,9 +57,29 @@ class AcuerdoController extends Controller
 			if ($purchaseAgreement->isValid($data)) {
 
 				// Decrypt src-params
-				list($codigo_compra) = TuProyecto::decryptSrcParams($request->input('codigo_compra'));
+				list($codigo_compra) = TuProyecto::decryptSrcParams($request->codigo_compra);
 				if(!$codigo_compra || !is_numeric($codigo_compra)) {
 					App::abort(403);
+				}
+
+				$purchase = Compra::find($codigo_compra);
+				if(!$purchase instanceof Compra) {
+					abort(404);
+				}
+
+				$purchaser = Usuario::find($purchase->codigo_usuario);
+				if(!$purchaser instanceof Usuario){
+					abort(404);
+				}
+
+				$seller = Usuario::find($purchase->seg_codigo_usuario);
+				if(!$seller instanceof Usuario){
+					abort(404);
+				}
+
+				$product = Producto::find($purchase->codigo_producto);
+				if(!$product instanceof Producto) {
+					abort(404);
 				}
 
 				DB::beginTransaction();
@@ -77,6 +95,7 @@ class AcuerdoController extends Controller
 					// Activity agreement
 					$activities = collect($request->input('actividad_acuerdo'));
 					foreach ($activities as $act_agreement) {
+
 						// Insert Activity Agreement
 						$activityAgreement = new ActividadAcuerdo();
 						$activityAgreement->codigo_acuerdo_compra = $purchaseAgreement->codigo_acuerdo_compra;
@@ -131,6 +150,18 @@ class AcuerdoController extends Controller
 						$memberWorkteamAgreement->correo_usuario_empresario = $member_workteam_agreement['correo_usuario_empresario'];
 						$memberWorkteamAgreement->save();
 					}
+
+					// Send notification
+					$data = [];
+					$data['_template'] = 'emails.marketplace.agreement';
+					$data['_inst'] = RegistroSesion::getInstitution();
+					$data['_subject'] = 'Creación de acuerdo compra';
+					$data['_to'] = $purchaser->correo_electronico;
+					$data['_to_name'] = ucwords(strtolower($purchaser->nombre_usuario));
+					$data['_url_action'] = route('marketplace.compras.acuerdo.show', ['acuerdo' => TuProyecto::encryptSrcParams([$purchaseAgreement->codigo_acuerdo_compra])]);
+					$data['_seller'] = ucwords(strtolower($seller->nombre_usuario));
+					$data['_product'] = $product->nombre_producto;
+					SendEmail::notification($data);
 
 					// Commit Transaction
 					DB::commit();

@@ -688,7 +688,7 @@
 					<h5 class="thin-header clean-header inst-color-secondary">Inicia la conversación:</h5>
 					<div class="row">
 						<div class="small-12 columns input-field">
-							<textarea required name="descripcion_asesoria" id="descripcion_asesoria" cols="50" rows="4" pattern="min_char_textarea" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"></textarea>
+							<textarea required name="descripcion_asesoria" id="descripcion_asesoria" cols="50" rows="4" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"></textarea>
 							<label for="descripcion_asesoria">Mensaje</label>
 						</div>
 					</div>
@@ -1327,7 +1327,7 @@
 
 		<div class="row">
 			<div class="small-12 columns input-field">
-				<textarea required name="biografia_usuario" id="biografia_usuario" cols="50" rows="2" pattern="min_char_textarea" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"><%- biografia_usuario %></textarea>
+				<textarea required name="biografia_usuario" id="biografia_usuario" cols="50" rows="2" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"><%- biografia_usuario %></textarea>
 				<label for="biografia_usuario">Describe tu empresa</label>
 			</div>
 		</div>
@@ -1371,7 +1371,7 @@
 
 		<div class="row">
 			<div class="tablet-12 columns input-field">
-				<textarea required name="biografia_usuario" id="biografia_usuario" cols="50" rows="4" pattern="min_char_textarea" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"><%- biografia_usuario %></textarea>
+				<textarea required name="biografia_usuario" id="biografia_usuario" cols="50" rows="4" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"><%- biografia_usuario %></textarea>
 				<label for="biografia_usuario">{{ transtp('entities.project.placeholder.description') }}</label>
 			</div>
 		</div>

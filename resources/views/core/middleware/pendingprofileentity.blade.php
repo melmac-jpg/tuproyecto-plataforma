@@ -126,7 +126,7 @@
 
 								<div class="row">
 									<div class="small-12 columns input-field">
-										<textarea required name="biografia_usuario" id="biografia_usuario" cols="50" rows="4" pattern="min_char_textarea" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"><%- biografia_usuario %></textarea>
+										<textarea required name="biografia_usuario" id="biografia_usuario" cols="50" rows="4" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"><%- biografia_usuario %></textarea>
 										<label for="biografia_usuario">Información adicional</label>
 									</div>
 								</div>

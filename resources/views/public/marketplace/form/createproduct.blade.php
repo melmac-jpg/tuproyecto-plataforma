@@ -77,7 +77,7 @@
 
 		<div class="row">
 			<div class="tablet-6 columns input-field">
-				<textarea required name="resumen_producto" id="resumen_producto" cols="50" rows="4" pattern="min_char_textarea" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"></textarea>
+				<textarea required name="resumen_producto" id="resumen_producto" cols="50" rows="4" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"></textarea>
 				<label for="resumen_producto">Describe tu producto</label>
 			</div>
 
