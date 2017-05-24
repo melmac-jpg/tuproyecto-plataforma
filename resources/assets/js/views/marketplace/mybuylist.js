@@ -12,6 +12,7 @@ app || (app = {});
     app.MyBuysListView = Backbone.View.extend({
 
         el: '#marketplace-content',
+		templateResultCount: _.template( ($('#browse-result-count-tpl').html() || '') ),
         events: {
             //
         },
@@ -115,7 +116,29 @@ app || (app = {});
                 'wrap': this.$el,
                 'direct': false
             });
-        }
+
+			// set result count
+			this.resultCount(this.collection.state);
+        },
+
+		/**
+		* set result count
+		* @param Object states
+		*/
+		resultCount: function (states) {
+
+			if( !(this.collection instanceof Backbone.PageableCollection) )
+				return;
+
+			var fromResult = this.collection.state.currentPage <= this.collection.state.firstPage ? 1 : (this.collection.state.currentPage * this.collection.state.pageSize) + 1,
+				toResult = (this.collection.state.firstPage ? this.collection.state.currentPage : this.collection.state.currentPage + 1) * this.collection.state.pageSize;
+
+			this.$('.wrap-result-count').html(this.templateResultCount({
+				'from': fromResult,
+				'to': toResult > this.collection.state.totalRecords ? this.collection.state.totalRecords : toResult,
+				'totalRecords': this.collection.state.totalRecords
+			}));
+		},
    });
 
 })(jQuery, this, this.document);

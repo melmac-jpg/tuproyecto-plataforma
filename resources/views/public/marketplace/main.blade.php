@@ -222,34 +222,61 @@
 													{{-- Render create product form--}}
 											</section>
 											<section class="content <%- $.inArray(tab,['myBuys']) != -1 ? 'active' : '' %>" id="my-purchases">
-												<div class="wrap-pagination clearfix">
-													{{-- Render Pagination--}}
-												</div>
+												<ul class="inline-list-grid no-bullet align-center">
+													<li class="has-image no-wrap">
+														<div class="wrap-result-count">{{-- Render browse result count template --}}</div>
+													</li>
+													<li>
+														<div class="wrap-pagination clearfix">
+															{{-- Render Pagination--}}
+														</div>
+													</li>
+												</ul>
 												<div class="content-data-list">
 													@include('public.noresults', ['message' => 'No tienes compras realizadas.'])
 													<ul id='my-purchases-list' class="mobile-block-grid-1 small-block-grid-2 tablet-block-grid-4 browse-list-mask list-my-purchases">
 														<!-- Render mypurchases list -->
 													</ul>
 												</div>
-
-												<div class="wrap-pagination clearfix">
-													{{-- Render Pagination--}}
-												</div>
+												<ul class="inline-list-grid no-bullet align-center">
+													<li class="has-image no-wrap">
+														<div class="wrap-result-count">{{-- Render browse result count template --}}</div>
+													</li>
+													<li>
+														<div class="wrap-pagination clearfix">
+															{{-- Render Pagination--}}
+														</div>
+													</li>
+												</ul>
 											</section>
 											@if( Auth::user()->hasRole(['seller']) )
 												<section class="content <%- $.inArray(tab,['mySales']) != -1 ? 'active' : '' %>" id="my-sales">
-													<div class="wrap-pagination clearfix">
-														{{-- Render Pagination--}}
-													</div>
+													<ul class="inline-list-grid no-bullet align-center">
+														<li class="has-image no-wrap">
+															<div class="wrap-result-count">{{-- Render browse result count template --}}</div>
+														</li>
+														<li>
+															<div class="wrap-pagination clearfix">
+																{{-- Render Pagination--}}
+															</div>
+														</li>
+													</ul>
 													<div class="content-data-list">
 														@include('public.noresults', ['message' => 'No tienes ventas.'])
 														<ul id='my-sales-list' class="mobile-block-grid-1 small-block-grid-2 tablet-block-grid-4 browse-list-mask list-my-sales">
 															<!-- Render mysales list -->
 														</ul>
 													</div>
-													<div class="wrap-pagination clearfix">
-														{{-- Render Pagination--}}
-													</div>
+													<ul class="inline-list-grid no-bullet align-center">
+														<li class="has-image no-wrap">
+															<div class="wrap-result-count">{{-- Render browse result count template --}}</div>
+														</li>
+														<li>
+															<div class="wrap-pagination clearfix">
+																{{-- Render Pagination--}}
+															</div>
+														</li>
+													</ul>
 												</section>
 											@endif
 										@endif

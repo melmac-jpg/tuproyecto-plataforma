@@ -8,7 +8,7 @@
 
 				<div class="row">
 					<div class="small-12 columns input-field">
-						<textarea name="alcance_acuerdo_compra" id="alcance_acuerdo_compra" cols="50" rows="2" pattern="min_char_textarea" class="materialize-textarea" data-abide-validator="maxWords" data-maxlen="200" required><%- alcance_acuerdo_compra %></textarea>
+						<textarea name="alcance_acuerdo_compra" id="alcance_acuerdo_compra" cols="50" rows="2" class="materialize-textarea" data-abide-validator="maxWords" data-maxlen="200" required><%- alcance_acuerdo_compra %></textarea>
 						<label for="alcance_acuerdo_compra">Descripción</label>
 					</div>
 				</div>
@@ -23,7 +23,7 @@
 
 					<div class="row">
 						<div class="small-12 columns input-field">
-							<textarea name="desc_actividad_acuerdo" id="desc_actividad_acuerdo" cols="5" rows="2" pattern="min_char_textarea" class="materialize-textarea" data-abide-validator="maxWords" data-maxlen="200" required data-abide-ignore></textarea>
+							<textarea name="desc_actividad_acuerdo" id="desc_actividad_acuerdo" cols="5" rows="2" class="materialize-textarea" data-abide-validator="maxWords" data-maxlen="200" required data-abide-ignore></textarea>
 							<label for="desc_actividad_acuerdo">Descripción</label>
 						</div>
 					</div>
@@ -43,7 +43,7 @@
 			<div class="row">
 				<div class="tablet-6 columns">
 					<h4 class="thin-header sky-blue-text">Responsable</h4>
-					<p class="gray-dark-text text-md">Indique si el responsable de la actividad es el empresario/emprendedor o el asesor/provedor.</p>
+					<p class="gray-dark-text text-md">Indique si el responsable de la actividad es el empresario/emprendedor o el asesor/proveedor.</p>
 
 					<div class="row">
 						<div class="mobile-6 columns">
@@ -52,7 +52,7 @@
 						</div>
 						<div class="mobile-6 columns">
 							<input type="radio" name="resp_actividad_acuerdo" value="resp_proveedor_actividad" id="resp_proveedor_actividad" class="with-gap" required data-abide-ignore>
-							<label for="resp_proveedor_actividad">Provedor</label>
+							<label for="resp_proveedor_actividad">Proveedor</label>
 						</div>
 					</div>
 				</div>
@@ -119,7 +119,7 @@
 
 					<div class="row">
 						<div class="small-12 columns input-field">
-							<textarea name="descripcion_entregable" id="descripcion_entregable" cols="50" rows="2" pattern="min_char_textarea" class="materialize-textarea" data-abide-validator="maxWords" data-maxlen="200" required data-abide-ignore></textarea>
+							<textarea name="descripcion_entregable" id="descripcion_entregable" cols="50" rows="2" class="materialize-textarea" data-abide-validator="maxWords" data-maxlen="200" required data-abide-ignore></textarea>
 							<label for="descripcion_entregable">Descripción</label>
 
 						</div>
@@ -151,7 +151,7 @@
 
 				<div class="row">
 					<div class="small-12 columns input-field">
-						<textarea name="resultados_acuerdo_compra" id="resultados_acuerdo_compra" cols="50" rows="2" pattern="min_char_textarea" class="materialize-textarea" data-abide-validator="maxWords" data-maxlen="200" required><%- resultados_acuerdo_compra %></textarea>
+						<textarea name="resultados_acuerdo_compra" id="resultados_acuerdo_compra" cols="50" rows="2" class="materialize-textarea" data-abide-validator="maxWords" data-maxlen="200" required><%- resultados_acuerdo_compra %></textarea>
 						<label for="resultados_acuerdo_compra">Descripción</label>
 					</div>
 				</div>
