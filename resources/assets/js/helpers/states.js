@@ -170,7 +170,9 @@
 
 		    typeNotify: {
 		    	'general': 1,
-		    	'friendship': 2
+		    	'friendship': 2,
+				'like': 3,
+				'favorite': 4
 		    },
 
 		    getTypePayment: {

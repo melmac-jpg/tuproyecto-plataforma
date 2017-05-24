@@ -25,6 +25,8 @@ class Notificacion extends Model
     	switch ($type) :
 		    case 'general': return 1;
 		    case 'friendship': return 2;
+		    case 'like': return 3;
+		    case 'favorite': return 4;
 		endswitch;
     }
 
@@ -36,10 +38,10 @@ class Notificacion extends Model
 	   	$data = Notificacion::raw(function($collection) use ($user)
 		{
 		    return $collection->aggregate([
-   				[ '$match' => ['institution' => ['$eq' => RegistroSesion::getInstitution()]] ],				
+   				[ '$match' => ['institution' => ['$eq' => RegistroSesion::getInstitution()]] ],
 				[ '$match' => ['$or' => [ ['receivedBy' => ['$in' => [new ObjectID($user->_id)]]], ['isGlobal' => ['$eq' => true]] ] ] ],
 				[ '$match' => ['deletedBy' => ['$nin' => [new ObjectID($user->_id)]]] ],
-				[ '$match' => ['type' => ['$eq' => Notificacion::getType('general')]] ],
+				[ '$match' => ['type' => ['$in' => [Notificacion::getType('general'), Notificacion::getType('like'), Notificacion::getType('favorite')]]] ],
 	 			[ '$skip' => intval(Input::get('offset')) ],
 	 			[ '$limit' => intval(Input::get('limit')) ],
 			   	[
@@ -48,8 +50,10 @@ class Notificacion extends Model
 						'title' => 1,
 						'content' => 1,
 						'image' => 1,
+						'type' => 1,
 						'url' => 1,
 						'created' => 1,
+						'deliveredBy' => 1,
 						'read' => [
 			                '$anyElementTrue' =>
 			                [
@@ -73,6 +77,11 @@ class Notificacion extends Model
 				]
 		   	]);
 		});
+
+		// Prepare deliveredBy
+		foreach ($data as $item) {
+			$item->deliveredBy = Usuario::find(end($item->deliveredBy));
+		}
 
 		// Get count posts
     	$query = self::query();

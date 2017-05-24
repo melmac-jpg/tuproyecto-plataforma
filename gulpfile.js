@@ -575,7 +575,7 @@ var PATHS = {
 			'views/survey/surveyquestion.js',
 			'views/survey/surveyreview.js',
 			'views/confirmwindow.js',
-			'views/notification/friendshipnotify.js',
+			// 'views/notification/friendshipnotify.js',
 			'views/notification/generalnotify.js',
 			'views/notification/notificationlist.js',
 			'views/discussion/discussion.js',

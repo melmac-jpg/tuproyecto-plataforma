@@ -120,8 +120,6 @@ class EncuestaController extends Controller
 				$query->where('respuesta_encuesta.codigo_estado', Estado::getState('active'));
 				$answers = $query->get();
 			}
-
-
 			return response()->json(Encuesta::buildSurvey($survey, $userSurvey, $answers));
 		}
 

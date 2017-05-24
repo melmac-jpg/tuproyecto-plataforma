@@ -55522,156 +55522,307 @@ ul.format-countdown > li {
   height: auto; }
   /* line 806, ../../resources/assets/sass/material/base/_global.scss */
   .notify-quantity .quantity-value {
+    min-width: 1em;
+    min-height: 1em;
+    width: auto;
+    height: auto;
+    display: inline-block;
+    line-height: 1;
+    color: #FFFFFF;
+    background-color: #EB3F3F;
+    text-align: center;
+    padding: 0.125rem;
+    font-size: 10px;
+    -moz-border-radius: 50%;
+    -webkit-border-radius: 50%;
+    border-radius: 50%;
+    -moz-box-sizing: content-box;
+    -webkit-box-sizing: content-box;
+    box-sizing: content-box;
     position: absolute;
     bottom: -3px;
     right: -9px;
-    background-color: #DB0010;
-    color: #FFFFFF;
-    padding: 0.1875rem 0.375rem;
-    font-size: 10px;
     font-weight: 500; }
+    /* line 53, ../../resources/assets/sass/material/module/_icons.scss */
+    .notify-quantity .quantity-value > i {
+      vertical-align: top; }
+    /* line 59, ../../resources/assets/sass/material/module/_icons.scss */
+    .notify-quantity .quantity-value.white {
+      color: #FFFFFF;
+      background-color: #FFFFFF; }
+    /* line 63, ../../resources/assets/sass/material/module/_icons.scss */
+    .notify-quantity .quantity-value.success {
+      color: #FFFFFF;
+      background-color: #5EB741; }
+    /* line 67, ../../resources/assets/sass/material/module/_icons.scss */
+    .notify-quantity .quantity-value.alert {
+      color: #FFFFFF;
+      background-color: #EB3F3F; }
+    /* line 71, ../../resources/assets/sass/material/module/_icons.scss */
+    .notify-quantity .quantity-value.warning {
+      color: #FFFFFF;
+      background-color: #E2AC00; }
+    /* line 75, ../../resources/assets/sass/material/module/_icons.scss */
+    .notify-quantity .quantity-value.info {
+      color: #FFFFFF;
+      background-color: #a0d3e8; }
+    /* line 79, ../../resources/assets/sass/material/module/_icons.scss */
+    .notify-quantity .quantity-value.secondary {
+      color: #FFFFFF;
+      background-color: #3199D3; }
+    /* line 83, ../../resources/assets/sass/material/module/_icons.scss */
+    .notify-quantity .quantity-value.purple-blue {
+      color: #FFFFFF;
+      background-color: #2A3670; }
+    /* line 87, ../../resources/assets/sass/material/module/_icons.scss */
+    .notify-quantity .quantity-value.sky-blue {
+      color: #FFFFFF;
+      background-color: #3199D3; }
+    /* line 91, ../../resources/assets/sass/material/module/_icons.scss */
+    .notify-quantity .quantity-value.gray {
+      color: #FFFFFF;
+      background-color: #AAAAAA; }
+    /* line 95, ../../resources/assets/sass/material/module/_icons.scss */
+    .notify-quantity .quantity-value.gray-base {
+      color: #FFFFFF;
+      background-color: #8E8E8E; }
+    /* line 99, ../../resources/assets/sass/material/module/_icons.scss */
+    .notify-quantity .quantity-value.gray-light {
+      color: #FFFFFF;
+      background-color: #F7F7F7; }
+    /* line 103, ../../resources/assets/sass/material/module/_icons.scss */
+    .notify-quantity .quantity-value.gray-lighter {
+      color: #FFFFFF;
+      background-color: #cfcfcf; }
+    /* line 107, ../../resources/assets/sass/material/module/_icons.scss */
+    .notify-quantity .quantity-value.gray-dark {
+      color: #FFFFFF;
+      background-color: #5c5c5c; }
+    /* line 115, ../../resources/assets/sass/material/module/_icons.scss */
+    .notify-quantity .quantity-value.xtiny {
+      padding: 0.125rem; }
+    /* line 118, ../../resources/assets/sass/material/module/_icons.scss */
+    .notify-quantity .quantity-value.tiny {
+      padding: 0.25rem; }
+    /* line 121, ../../resources/assets/sass/material/module/_icons.scss */
+    .notify-quantity .quantity-value.xsmall {
+      padding: 0.375rem; }
+    /* line 124, ../../resources/assets/sass/material/module/_icons.scss */
+    .notify-quantity .quantity-value.small {
+      padding: 0.5rem; }
+    /* line 127, ../../resources/assets/sass/material/module/_icons.scss */
+    .notify-quantity .quantity-value.medium {
+      padding: 0.625rem; }
+    /* line 130, ../../resources/assets/sass/material/module/_icons.scss */
+    .notify-quantity .quantity-value.large {
+      padding: 0.8125rem; }
+    /* line 133, ../../resources/assets/sass/material/module/_icons.scss */
+    .notify-quantity .quantity-value.xlarge {
+      padding: 0.9375rem; }
+    /* line 137, ../../resources/assets/sass/material/module/_icons.scss */
+    .notify-quantity .quantity-value.icon-12 {
+      font-size: 0.75rem; }
+    /* line 138, ../../resources/assets/sass/material/module/_icons.scss */
+    .notify-quantity .quantity-value.icon-14 {
+      font-size: 0.875rem; }
+    /* line 139, ../../resources/assets/sass/material/module/_icons.scss */
+    .notify-quantity .quantity-value.icon-16 {
+      font-size: 1rem; }
+    /* line 140, ../../resources/assets/sass/material/module/_icons.scss */
+    .notify-quantity .quantity-value.icon-18 {
+      font-size: 1.125rem; }
+    /* line 141, ../../resources/assets/sass/material/module/_icons.scss */
+    .notify-quantity .quantity-value.icon-21 {
+      font-size: 1.3125rem; }
+    /* line 142, ../../resources/assets/sass/material/module/_icons.scss */
+    .notify-quantity .quantity-value.icon-24 {
+      font-size: 1.5rem; }
+    /* line 143, ../../resources/assets/sass/material/module/_icons.scss */
+    .notify-quantity .quantity-value.icon-30 {
+      font-size: 1.875rem; }
+    /* line 144, ../../resources/assets/sass/material/module/_icons.scss */
+    .notify-quantity .quantity-value.icon-36 {
+      font-size: 2.25rem; }
+    /* line 145, ../../resources/assets/sass/material/module/_icons.scss */
+    .notify-quantity .quantity-value.icon-42 {
+      font-size: 2.625rem; }
+    /* line 146, ../../resources/assets/sass/material/module/_icons.scss */
+    .notify-quantity .quantity-value.icon-48 {
+      font-size: 3rem; }
+    /* line 150, ../../resources/assets/sass/material/module/_icons.scss */
+    .notify-quantity .quantity-value.vtop {
+      vertical-align: top; }
+    /* line 153, ../../resources/assets/sass/material/module/_icons.scss */
+    .notify-quantity .quantity-value.vcenter {
+      vertical-align: middle; }
+    /* line 156, ../../resources/assets/sass/material/module/_icons.scss */
+    .notify-quantity .quantity-value.vbottom {
+      vertical-align: bottom; }
+    /* line 161, ../../resources/assets/sass/material/module/_icons.scss */
+    .notify-quantity .quantity-value.circle-shadow, .notify-quantity .content-data-list ul.browse-list-piece .item-piece-list:hover .list-icons-browse .quantity-value.item-icon:hover, .content-data-list ul.browse-list-piece .item-piece-list:hover .list-icons-browse .notify-quantity .quantity-value.item-icon:hover, .notify-quantity .content-data-list ul.browse-list-piece .item-wrap-list:hover .list-icons-browse .quantity-value.item-icon:hover, .content-data-list ul.browse-list-piece .item-wrap-list:hover .list-icons-browse .notify-quantity .quantity-value.item-icon:hover, .notify-quantity .editable:hover .quantity-value.edit-field-button:hover, .editable:hover .notify-quantity .quantity-value.edit-field-button:hover, .notify-quantity .editable:hover .quantity-value.edit-field-button:focus, .editable:hover .notify-quantity .quantity-value.edit-field-button:focus, .notify-quantity .editable:focus .quantity-value.edit-field-button:hover, .editable:focus .notify-quantity .quantity-value.edit-field-button:hover, .notify-quantity .editable:focus .quantity-value.edit-field-button:focus, .editable:focus .notify-quantity .quantity-value.edit-field-button:focus {
+      -moz-box-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7);
+      -webkit-box-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7);
+      box-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7); }
+    /* line 165, ../../resources/assets/sass/material/module/_icons.scss */
+    .notify-quantity .quantity-value.circle-reflex-bottom {
+      position: relative; }
+      /* line 167, ../../resources/assets/sass/material/module/_icons.scss */
+      .notify-quantity .quantity-value.circle-reflex-bottom:after {
+        content: "";
+        position: absolute;
+        top: 100%;
+        background-color: #CACACA;
+        width: 35%;
+        height: 2px;
+        left: 32%;
+        -moz-border-radius: 50%;
+        -webkit-border-radius: 50%;
+        border-radius: 50%;
+        -moz-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
+        -webkit-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
+        box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0; }
 
-/* line 820, ../../resources/assets/sass/material/base/_global.scss */
+/* line 823, ../../resources/assets/sass/material/base/_global.scss */
 .content-notifications {
-  width: 25rem !important;
+  width: 28.125rem !important;
   padding: 1.875rem 0 1.875rem !important;
   -moz-box-sizing: content-box;
   -webkit-box-sizing: content-box;
   box-sizing: content-box; }
   @media only screen and (min-width: 0) and (max-width: 30em), only screen and (max-width: 40em) {
-    /* line 820, ../../resources/assets/sass/material/base/_global.scss */
+    /* line 823, ../../resources/assets/sass/material/base/_global.scss */
     .content-notifications {
       position: fixed !important;
       width: 100% !important;
       min-width: 100% !important;
       height: 70% !important;
       max-height: 100% !important; }
-      /* line 832, ../../resources/assets/sass/material/base/_global.scss */
+      /* line 835, ../../resources/assets/sass/material/base/_global.scss */
       .content-notifications.open {
         right: 0px !important;
         left: auto !important; }
-      /* line 837, ../../resources/assets/sass/material/base/_global.scss */
+      /* line 840, ../../resources/assets/sass/material/base/_global.scss */
       .content-notifications:before, .content-notifications:after {
         border: none !important; } }
-  /* line 842, ../../resources/assets/sass/material/base/_global.scss */
+  /* line 845, ../../resources/assets/sass/material/base/_global.scss */
   .content-notifications .no-results-filter {
-    position: absolute;
-    width: 100%;
-    top: 1.875rem; }
-  /* line 848, ../../resources/assets/sass/material/base/_global.scss */
+    width: 100%; }
+  /* line 851, ../../resources/assets/sass/material/base/_global.scss */
   .content-notifications ul.notifications-list {
     display: block;
     position: relative;
     height: 100% !important;
     max-height: inherit;
     overflow-y: auto; }
-    /* line 855, ../../resources/assets/sass/material/base/_global.scss */
+    /* line 858, ../../resources/assets/sass/material/base/_global.scss */
     .content-notifications ul.notifications-list > li {
+      width: 100%;
       list-style: outside none none;
       padding: 0px; }
-      /* line 859, ../../resources/assets/sass/material/base/_global.scss */
+      /* line 863, ../../resources/assets/sass/material/base/_global.scss */
       .content-notifications ul.notifications-list > li .content-close {
         top: 50%;
         margin-top: -0.6875rem;
         font-weight: 300;
         filter: progid:DXImageTransform.Microsoft.Alpha(Opacity=0);
         opacity: 0; }
-      /* line 868, ../../resources/assets/sass/material/base/_global.scss */
+      /* line 872, ../../resources/assets/sass/material/base/_global.scss */
       .content-notifications ul.notifications-list > li:hover, .content-notifications ul.notifications-list > li.without-read {
         background-color: #F7F7F7; }
-        /* line 871, ../../resources/assets/sass/material/base/_global.scss */
+        /* line 875, ../../resources/assets/sass/material/base/_global.scss */
         .content-notifications ul.notifications-list > li:hover .item-friendship-notify, .content-notifications ul.notifications-list > li:hover .item-notify, .content-notifications ul.notifications-list > li.without-read .item-friendship-notify, .content-notifications ul.notifications-list > li.without-read .item-notify {
           background-color: #F7F7F7; }
-          /* line 874, ../../resources/assets/sass/material/base/_global.scss */
+          /* line 878, ../../resources/assets/sass/material/base/_global.scss */
           .content-notifications ul.notifications-list > li:hover .item-friendship-notify a, .content-notifications ul.notifications-list > li:hover .item-friendship-notify .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .content-notifications ul.notifications-list > li:hover .item-friendship-notify a, .content-notifications ul.notifications-list > li:hover .item-notify a, .content-notifications ul.notifications-list > li:hover .item-notify .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .content-notifications ul.notifications-list > li:hover .item-notify a, .content-notifications ul.notifications-list > li.without-read .item-friendship-notify a, .content-notifications ul.notifications-list > li.without-read .item-friendship-notify .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .content-notifications ul.notifications-list > li.without-read .item-friendship-notify a, .content-notifications ul.notifications-list > li.without-read .item-notify a, .content-notifications ul.notifications-list > li.without-read .item-notify .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .content-notifications ul.notifications-list > li.without-read .item-notify a {
             background: inherit; }
-          /* line 879, ../../resources/assets/sass/material/base/_global.scss */
+          /* line 883, ../../resources/assets/sass/material/base/_global.scss */
           .content-notifications ul.notifications-list > li:hover .item-friendship-notify ul li, .content-notifications ul.notifications-list > li:hover .item-notify ul li, .content-notifications ul.notifications-list > li.without-read .item-friendship-notify ul li, .content-notifications ul.notifications-list > li.without-read .item-notify ul li {
             font: inherit;
             color: inherit;
             background: inherit; }
-      /* line 888, ../../resources/assets/sass/material/base/_global.scss */
+      /* line 892, ../../resources/assets/sass/material/base/_global.scss */
       .content-notifications ul.notifications-list > li:hover .content-close {
         filter: progid:DXImageTransform.Microsoft.Alpha(enabled=false);
         opacity: 1; }
-      /* line 893, ../../resources/assets/sass/material/base/_global.scss */
+      /* line 897, ../../resources/assets/sass/material/base/_global.scss */
       .content-notifications ul.notifications-list > li .item-friendship-notify {
         position: relative;
         padding: 0.9375rem; }
-        /* line 898, ../../resources/assets/sass/material/base/_global.scss */
+        /* line 902, ../../resources/assets/sass/material/base/_global.scss */
         .content-notifications ul.notifications-list > li .item-friendship-notify li:first-child {
           padding-right: 0.625rem !important; }
-      /* line 904, ../../resources/assets/sass/material/base/_global.scss */
+      /* line 908, ../../resources/assets/sass/material/base/_global.scss */
       .content-notifications ul.notifications-list > li .item-notify {
         position: relative;
         background-color: #FFFFFF;
         padding: 0.9375rem; }
-        /* line 909, ../../resources/assets/sass/material/base/_global.scss */
+        /* line 913, ../../resources/assets/sass/material/base/_global.scss */
         .content-notifications ul.notifications-list > li .item-notify .description-item-notify {
           line-height: normal;
-          margin-bottom: 0.1875rem; }
-          /* line 913, ../../resources/assets/sass/material/base/_global.scss */
+          margin-bottom: 0.1875rem;
+          word-break: break-word; }
+          /* line 918, ../../resources/assets/sass/material/base/_global.scss */
           .content-notifications ul.notifications-list > li .item-notify .description-item-notify p {
             margin-bottom: 0; }
-        /* line 921, ../../resources/assets/sass/material/base/_global.scss */
+        /* line 926, ../../resources/assets/sass/material/base/_global.scss */
         .content-notifications ul.notifications-list > li .item-notify ul.card-info-notify > li:not(:last-child) {
           padding-right: 0.625rem !important; }
-        /* line 926, ../../resources/assets/sass/material/base/_global.scss */
+        /* line 931, ../../resources/assets/sass/material/base/_global.scss */
         .content-notifications ul.notifications-list > li .item-notify ul.card-info-notify .image-item-notify {
           width: 100%;
           height: auto;
           min-width: 3.125rem; }
-        /* line 935, ../../resources/assets/sass/material/base/_global.scss */
+        /* line 940, ../../resources/assets/sass/material/base/_global.scss */
         .content-notifications ul.notifications-list > li .item-notify ul.sub-items-notification > li:not(:first-of-type) {
           margin-left: 0.3125rem; }
-        /* line 943, ../../resources/assets/sass/material/base/_global.scss */
+        /* line 948, ../../resources/assets/sass/material/base/_global.scss */
         .content-notifications ul.notifications-list > li .item-notify .wrapper-link-notify {
           display: block;
-          padding: 0;
-          margin: 0; }
-          /* line 948, ../../resources/assets/sass/material/base/_global.scss */
+          padding: 0 0.9375rem 0 0 !important;
+          margin: 0 !important; }
+          /* line 953, ../../resources/assets/sass/material/base/_global.scss */
           .content-notifications ul.notifications-list > li .item-notify .wrapper-link-notify:hover, .content-notifications ul.notifications-list > li .item-notify .wrapper-link-notify:focus {
             text-decoration: none; }
-  /* line 956, ../../resources/assets/sass/material/base/_global.scss */
+  /* line 961, ../../resources/assets/sass/material/base/_global.scss */
   .content-notifications .settings-top-notificication, .content-notifications .settings-bottom-notificication {
     position: absolute;
     width: 100%;
     margin: 0;
     padding: 0 0.625rem; }
-    /* line 962, ../../resources/assets/sass/material/base/_global.scss */
+    /* line 967, ../../resources/assets/sass/material/base/_global.scss */
     .content-notifications .settings-top-notificication li, .content-notifications .settings-bottom-notificication li {
       list-style: outside none none;
       width: 100%;
       line-height: 1; }
-      /* line 967, ../../resources/assets/sass/material/base/_global.scss */
+      /* line 972, ../../resources/assets/sass/material/base/_global.scss */
       .content-notifications .settings-top-notificication li a, .content-notifications .settings-top-notificication li .wall-post-box .post-content-box .text-description-post a, .wall-post-box .post-content-box .text-description-post .content-notifications .settings-top-notificication li a, .content-notifications .settings-top-notificication li .comment-post-box .post-content-box .text-description-post a, .comment-post-box .post-content-box .text-description-post .content-notifications .settings-top-notificication li a, .content-notifications .settings-top-notificication li .discussion-post-box .post-content-box .text-description-post a, .discussion-post-box .post-content-box .text-description-post .content-notifications .settings-top-notificication li a, .content-notifications .settings-top-notificication li .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .content-notifications .settings-top-notificication li a, .content-notifications .settings-bottom-notificication li a, .content-notifications .settings-bottom-notificication li .wall-post-box .post-content-box .text-description-post a, .wall-post-box .post-content-box .text-description-post .content-notifications .settings-bottom-notificication li a, .content-notifications .settings-bottom-notificication li .comment-post-box .post-content-box .text-description-post a, .comment-post-box .post-content-box .text-description-post .content-notifications .settings-bottom-notificication li a, .content-notifications .settings-bottom-notificication li .discussion-post-box .post-content-box .text-description-post a, .discussion-post-box .post-content-box .text-description-post .content-notifications .settings-bottom-notificication li a, .content-notifications .settings-bottom-notificication li .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .content-notifications .settings-bottom-notificication li a {
         display: inline-block;
         padding: 0 !important;
         height: auto !important;
         text-transform: none; }
-        /* line 973, ../../resources/assets/sass/material/base/_global.scss */
+        /* line 978, ../../resources/assets/sass/material/base/_global.scss */
         .content-notifications .settings-top-notificication li a:hover, .content-notifications .settings-top-notificication li .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:hover, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .content-notifications .settings-top-notificication li a:hover, .content-notifications .settings-bottom-notificication li a:hover, .content-notifications .settings-bottom-notificication li .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:hover, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .content-notifications .settings-bottom-notificication li a:hover {
           text-decoration: underline !important;
           border-bottom: none !important; }
-  /* line 981, ../../resources/assets/sass/material/base/_global.scss */
+  /* line 986, ../../resources/assets/sass/material/base/_global.scss */
   .content-notifications .settings-top-notificication {
     top: 0px;
     height: 1.875rem !important;
     border-bottom: 1px solid #DDDDDD; }
-    /* line 986, ../../resources/assets/sass/material/base/_global.scss */
+    /* line 991, ../../resources/assets/sass/material/base/_global.scss */
     .content-notifications .settings-top-notificication li {
       height: 100%; }
-      /* line 988, ../../resources/assets/sass/material/base/_global.scss */
+      /* line 993, ../../resources/assets/sass/material/base/_global.scss */
       .content-notifications .settings-top-notificication li a, .content-notifications .settings-top-notificication li .wall-post-box .post-content-box .text-description-post a, .wall-post-box .post-content-box .text-description-post .content-notifications .settings-top-notificication li a, .content-notifications .settings-top-notificication li .comment-post-box .post-content-box .text-description-post a, .comment-post-box .post-content-box .text-description-post .content-notifications .settings-top-notificication li a, .content-notifications .settings-top-notificication li .discussion-post-box .post-content-box .text-description-post a, .discussion-post-box .post-content-box .text-description-post .content-notifications .settings-top-notificication li a, .content-notifications .settings-top-notificication li .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .content-notifications .settings-top-notificication li a {
         line-height: 1.8125rem !important; }
-  /* line 993, ../../resources/assets/sass/material/base/_global.scss */
+  /* line 998, ../../resources/assets/sass/material/base/_global.scss */
   .content-notifications .settings-bottom-notificication {
     bottom: 0px;
     height: 1.875rem !important; }
-    /* line 998, ../../resources/assets/sass/material/base/_global.scss */
+    /* line 1003, ../../resources/assets/sass/material/base/_global.scss */
     .content-notifications .settings-bottom-notificication li {
       height: 100%; }
-      /* line 1000, ../../resources/assets/sass/material/base/_global.scss */
+      /* line 1005, ../../resources/assets/sass/material/base/_global.scss */
       .content-notifications .settings-bottom-notificication li a, .content-notifications .settings-bottom-notificication li .wall-post-box .post-content-box .text-description-post a, .wall-post-box .post-content-box .text-description-post .content-notifications .settings-bottom-notificication li a, .content-notifications .settings-bottom-notificication li .comment-post-box .post-content-box .text-description-post a, .comment-post-box .post-content-box .text-description-post .content-notifications .settings-bottom-notificication li a, .content-notifications .settings-bottom-notificication li .discussion-post-box .post-content-box .text-description-post a, .discussion-post-box .post-content-box .text-description-post .content-notifications .settings-bottom-notificication li a, .content-notifications .settings-bottom-notificication li .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .content-notifications .settings-bottom-notificication li a {
         line-height: 1.8125rem !important; }
 

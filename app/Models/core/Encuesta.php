@@ -169,7 +169,9 @@ class Encuesta extends Model {
 				}else {
 					$query->where('ver_preg_encuesta.codigo_version_encuesta', $survey->codigo_version_encuesta);
 				}
-				$query->orderBy('ver_preg_encuesta.numero_pregunta_version', 'asc')->orderBy('pregunta_encuesta.codigo_pregunta_encuesta', 'asc');
+				$query->orderBy('ver_preg_encuesta.numero_pregunta_version', 'asc');
+				$query->orderBy('pregunta.orden_subpregunta_encuesta', 'desc');
+				$query->orderBy('pregunta_encuesta.codigo_pregunta_encuesta', 'asc');
 				$arQuestions = $query->get();
 
 				if($arQuestions->count() > 0) {

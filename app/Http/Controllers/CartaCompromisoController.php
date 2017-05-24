@@ -104,8 +104,11 @@ class CartaCompromisoController extends Controller
 			// Get Register phase two for the categories
 			$oldRegister = RegistroFaseUsuario::where('codigo_usuario', $dataCommitment->codigo_usuario)->where('codigo_fase', Fase::getIdPhase('two_challenge'))->first();
 			$data['categories'] = CategoriaProducto::getCategoriesList($oldRegister->codigo_registro_fase_usuario);
+
+			// keys
 			$llave_deacceso = DetalleVoucher::getVoucherByUser();
 			$data['valor_llave_acceso'] = $llave_deacceso->valor_detalle_voucher;
+			$data['valor_llave_acceso_letras'] = \NumeroALetras::convertir($llave_deacceso->valor_detalle_voucher, 'PESOS M/CTE');
 
 			// Export pdf
 			$pdf = App::make('dompdf.wrapper');
@@ -118,7 +121,7 @@ class CartaCompromisoController extends Controller
 				case ClaseEmprendimiento::getTypeClass('company'):
 					$pdf->loadHTML(view('reports.marketplace.innpulsa.cartacompromiso', $data)->render());
 				break;
-			}			
+			}
 
 			return $pdf->stream(sprintf('%s.pdf', 'Carta Compromiso'));
 		}

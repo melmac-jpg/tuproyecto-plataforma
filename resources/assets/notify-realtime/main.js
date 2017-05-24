@@ -1,7 +1,7 @@
 // Include notiftication dependencies for client side
 require('notification-polyfill/notification');
 var config = require('config/config'),
-	FriendshipNotifyView = require('js/views/notification/friendshipnotify'),
+	// FriendshipNotifyView = require('js/views/notification/friendshipnotify'),
 	GeneralNotifyView = require('js/views/notification/generalnotify'),
 	NotifyViewList = require('js/views/notification/notifylist'),
 	NotificationModel = require('js/models/notification'),
@@ -49,39 +49,6 @@ ioNotify.on("sendNotifications", function (nots, countNot, typeNot) {
 });
 
 /**
-* Render friendship notifications
-* @param data Object
-*/
-function renderFriendshipNotify (data) {
-	console.log( 'renderFriendshipNotify::', data );
-
-	// Render notifications quantity
-	if( data.count ) {
-		$('.friendship-notify-quantity').append( _.template(($('#count-notify-tpl').html() || ''))( {count: data.count} ) );
-	}
-
-	// Render notifications collection
-	if( data.notifications ){
-
-		$('.friendship-opt-notify').each(function(index, el) {
-			if ( friendshipNotifyList instanceof Backbone.View ){
-				friendshipNotifyList.stopListening();
-				friendshipNotifyList.undelegateEvents();
-			}
-
-			var friendshipNotifyList = new NotifyViewList({
-				el: el,
-				collection: new NotificationList(data.notifications),
-				parameters: {
-					NotifyView : FriendshipNotifyView
-				}
-			});
-		});
-
-	}
-}
-
-/**
 * Render general notifications
 * @param data Object
 */
@@ -106,10 +73,43 @@ function renderGeneralNotify (data) {
 				el: el,
 				collection: new NotificationList(data.notifications),
 				parameters: {
-					NotifyView : GeneralNotifyView
+					renderTemplate: 'template'
 				}
 			});
 		});
+	}
+}
+
+/**
+* Render friendship notifications
+* @param data Object
+*/
+function renderFriendshipNotify (data) {
+	console.log( 'renderFriendshipNotify::', data );
+
+	// Render notifications quantity
+	if( data.count ) {
+		$('.friendship-notify-quantity').append( _.template(($('#count-notify-tpl').html() || ''))( {count: data.count} ) );
+	}
+
+	// Render notifications collection
+	if( data.notifications ){
+
+		$('.friendship-opt-notify').each(function(index, el) {
+			if ( friendshipNotifyList instanceof Backbone.View ){
+				friendshipNotifyList.stopListening();
+				friendshipNotifyList.undelegateEvents();
+			}
+
+			var friendshipNotifyList = new NotifyViewList({
+				el: el,
+				collection: new NotificationList(data.notifications),
+				parameters: {
+					renderTemplate: 'templateFriendship'
+				}
+			});
+		});
+
 	}
 }
 

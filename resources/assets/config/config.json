@@ -1,11 +1,11 @@
 {
 	"port": 3001,
-	"host": "http://tuproyecto.com",
+	"host": "http://localhost",
 	"db": {
 		"name": "tuproyecto",
 		"host": "localhost",
 		"username": "tuproyecto",
-		"password": "mongoTupr0y3ct0"
+		"password": ""
 	},
 	"session": {
 		"secret": "TuProyecto",

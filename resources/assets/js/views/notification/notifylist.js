@@ -26,7 +26,8 @@ window.app || (window.app = {});
 
 		},
 		parameters: {
-			'NotifyView': window.app.FriendshipNotifyView
+			'NotifyView': window.app.GeneralNotifyView,
+			'renderTemplate': 'template'
 		},
 
 		/**
@@ -107,9 +108,18 @@ window.app || (window.app = {});
 		* @param Object question Model instance
 		*/
 		addOne: function (notificationModel) {
+			var renderTemplate = this.parameters.renderTemplate;
+
+			switch( notificationModel.get('type') ) {
+				case window._tp.typeNotify['like']: renderTemplate = 'templateLike'; break;
+				case window._tp.typeNotify['favorite']: renderTemplate = 'templateFavorite'; break;
+			}
 
 			var view = new this.parameters.NotifyView({
-				model: notificationModel
+				model: notificationModel,
+				parameters: {
+					renderTemplate: renderTemplate
+				}
 			});
 
 			this.$wrapperData.append( view.render().el );

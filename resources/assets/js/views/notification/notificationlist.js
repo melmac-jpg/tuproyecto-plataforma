@@ -16,7 +16,8 @@ app || (app = {});
             //
         },
         parameters: {
-            dataFilter: {}
+            dataFilter: {},
+            renderTemplate: 'template'
         },
 
         /**
@@ -58,6 +59,7 @@ app || (app = {});
             this.listenTo(this.collection, 'reset', this.addAll);
             this.listenTo(this.collection, 'request', this.loadSpinner);
             this.listenTo(this.collection, 'sync', this.responseServer);
+            // custome events
             this.on( 'getdata', this.getFirstData );
             this.on( 'beforeRender', this.beforeRender );
             this.on( 'afterRender', this.afterRender );
@@ -145,9 +147,19 @@ app || (app = {});
         */
         addOne: function (notificationModel) {
 
+        	var renderTemplate = this.parameters.renderTemplate;
+
+			switch( notificationModel.get('type') ) {
+				case window._tp.typeNotify['like']: renderTemplate = 'templateLike'; break;
+				case window._tp.typeNotify['favorite']: renderTemplate = 'templateFavorite'; break;
+			}
+
             var view = new app.GeneralNotifyView({
                 model: notificationModel,
-                parameters: { dataFilter: this.parameters.dataFilter }
+                parameters: {
+                	dataFilter: this.parameters.dataFilter,
+                	renderTemplate: renderTemplate
+                }
             });
 
             this.$wrapperData.append( view.render().el );
