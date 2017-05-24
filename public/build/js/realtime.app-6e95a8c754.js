@@ -7842,7 +7842,9 @@ window.app || (window.app = {});
 
 	window.app.NotifyViewList = Backbone.View.extend({
 		el: '.container-notifications',
-		events: {},
+		events: {
+			'opened.fndtn.dropdown': 'onOpened'
+		},
 		parameters: {
 			'NotifyView': window.app.GeneralNotifyView,
 			'renderTemplate': 'template'
@@ -7961,6 +7963,16 @@ window.app || (window.app = {});
 			this.$wrapperData.html('');
 
 			this.collection.forEach(this.addOne, this);
+		},
+
+		/**
+  *
+  */
+		onOpened: function onOpened(e) {
+
+			console.log('onOpened::', e);
+
+			this.$el.siblings('.notification-notify').find('.quantity-value').fadeOut('fast');
 		}
 	});
 
@@ -8040,12 +8052,14 @@ function renderGeneralNotify(data) {
 	if (data.notifications) {
 
 		$('.notification-opt-notify').each(function (index, el) {
+			var generalNotifyList = null;
+
 			if (generalNotifyList instanceof Backbone.View) {
 				generalNotifyList.stopListening();
 				generalNotifyList.undelegateEvents();
 			}
 
-			var generalNotifyList = new NotifyViewList({
+			generalNotifyList = new NotifyViewList({
 				el: el,
 				collection: new NotificationList(data.notifications),
 				parameters: {

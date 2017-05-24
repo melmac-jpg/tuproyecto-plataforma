@@ -14,7 +14,7 @@ var sharedsession = require("express-socket.io-session"),
 
 
 //
-// methods and attributes
+// Methods and attributes
 //
 
 /**
@@ -61,10 +61,12 @@ module.exports = function (server, io, sessionStore) {
 	// Namespace for notifications and share session with io sockets
 	var notifyio = io.of('/nsp-notify').use( sharedsession(sessionStore, { autoSave: false }) );
 
-	// Redis broadcasting
+	// Redis broadcasting | subscribe channels
 	redis.subscribe('user-channel', 'notification-channel', function(err, count) {});
 
+	// ------------------------
 	// Listen message broadcast
+	// ------------------------
 	redis.on('message', function(channel, message) {
 		// console.log('Message Recieved: ' + message);
 
@@ -187,14 +189,17 @@ module.exports = function (server, io, sessionStore) {
 			toChannel['default']();
 		}
 	});
+
+	// ------------------------
 	// Listen socket connection
+	// ------------------------
 	notifyio.on('connection', function (socket) {
 
 		host = socket.handshake.headers.host.split(":").shift();
 		// Join to room
 		socket.join(host);
 
-		console.log( 'Un cliente se conecto a las notificaciones::', host);
+		console.log( 'Un cliente se conecto a las notificaciones por::', host);
 
 		// When client was connected
 		socket.on('checkuser', function (addUser) {
@@ -250,7 +255,7 @@ module.exports = function (server, io, sessionStore) {
 		// When client was disconnected
 		socket.on('disconnect', function() {
 
-			// if session is enabled, its disabled
+			// if session is enabled, then it will be disabled
 			if(socket.handshake.session) {
 				socket.handshake.session.destroy();
 			}

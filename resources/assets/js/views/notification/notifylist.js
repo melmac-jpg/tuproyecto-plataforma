@@ -23,7 +23,7 @@ window.app || (window.app = {});
 	window.app.NotifyViewList = Backbone.View.extend({
 		el: '.container-notifications',
 		events: {
-
+			'opened.fndtn.dropdown': 'onOpened'
 		},
 		parameters: {
 			'NotifyView': window.app.GeneralNotifyView,
@@ -144,6 +144,18 @@ window.app || (window.app = {});
 			this.$wrapperData.html('');
 
 			this.collection.forEach( this.addOne, this );
+		},
+
+		/**
+		*
+		*/
+		onOpened: function (e) {
+
+			console.log( 'onOpened::', e );
+
+			this.$el.siblings('.notification-notify')
+					.find('.quantity-value')
+					.fadeOut('fast');
 		}
 	});
 

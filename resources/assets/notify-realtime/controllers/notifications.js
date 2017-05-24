@@ -158,12 +158,14 @@ exports.saveOne = function (notify, done) {
 * @param user Object
 * @param limit Number
 * @param done Function
+* @return _return Array|null, optional
 */
 exports.getNotsNCountOfUser = function (user, options, done) {
 
 	if( typeof arguments[1] === 'function' ) done = arguments[1];
 
-	var defaults = {
+	var _return =  null,
+		defaults = {
 			limit : 0,
 			fields : null,
 			where : null
@@ -180,9 +182,11 @@ exports.getNotsNCountOfUser = function (user, options, done) {
 			if(err) err;
 		});
 
-		return ( queryOne.then(function (user) {
-			return Notification.getNotsNCount(user, settings, done);
-		}) );
+		queryOne.then(function (user) {
+			_return = Notification.getNotsNCount(user, settings, done);
+		});
+
+		return _return;
 	}
 };
 

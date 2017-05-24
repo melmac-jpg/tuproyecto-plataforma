@@ -1408,4 +1408,31 @@
 			</ul>
 		</div>
 	</script>
+
+	{{-- notification permission template --}}
+	<script type="text/template" id="desktop-notify-permission-tpl">
+		<h6>Notificaciones de escritorio</h6>
+		<% if(permissionLevel === 'default') {%>
+			<a href="#" class="request-permission-notify button skyblue xsmall radius btn-resetc bold-btn btn-clean-margin"><i class="mdi mdi-bell mdi-16 vtop icon-btn"></i>Habilitar notificaciones de escritorio</a>
+		<% } else if(permissionLevel === 'waiting') { %>
+			<div class="notice-outline-tp info radius">
+				<i class="icon-alert mdi-24"></i>
+				<span class="reset-case-text text-xmd normal-text">Dale "Permitir" en el pop-up del navegador para habilitar las notificaciones.</span>
+			</div>
+		<% } else if(permissionLevel === 'granted') { %>
+			<div class="notice-outline-tp success radius">
+				<i class="icon-alert mdi-24"></i>
+				<span class="reset-case-text text-xmd normal-text">¡Notificaciones de escritorio habilitadas!</span>
+			</div>
+		<% } else if(permissionLevel === 'denied') { %>
+			<div class="notice-outline-tp warning radius">
+				<i class="icon-alert mdi-24"></i>
+				<span class="reset-case-text text-xmd normal-text">No haz permitido las notificaciones en tu navegador. Necesitaras abrir las preferencias de tu navegador para cambiar esto.</span>
+			</div>
+		<% } else if(permissionLevel === 'unknown') { %>
+			<div class="notice-outline-tp gray-light radius">
+				<span class="reset-case-text text-xmd normal-text">Tu navegador no soporta las notificaciones de escritorio.</span>
+			</div>
+		<% } %>
+	</script>
 @endif

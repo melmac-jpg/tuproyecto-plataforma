@@ -13,6 +13,7 @@ exports = module.exports = function (app, mongoose) {
 		deliveredBy: [{type: Schema.Types.ObjectId, ref: 'User'}],
 		readBy: [{type: Schema.Types.ObjectId, ref: 'User'}],
 		deletedBy: [{type: Schema.Types.ObjectId, ref: 'User'}],
+		openedBy: [{type: Schema.Types.ObjectId, ref: 'User'}],
 		// read: { type: Boolean, 'default': false },
 		isGlobal: { type: Boolean, 'default': false },
 		created: { type: Date, 'default': Date.now() },
@@ -38,6 +39,7 @@ exports = module.exports = function (app, mongoose) {
 
 			resource: notify.resource || null,
 			module: notify.module || null,
+			institution: notify.institution,
 			readBy: { $nin: [user] },
 			deletedBy: { $nin: [user] },
 			receivedBy: { $in: [user] },
@@ -67,7 +69,8 @@ exports = module.exports = function (app, mongoose) {
 	*/
 	notificationSchema.statics.getNotsNCount = function (user, settings, done) {
 		// Query notifications
-		var Notification = this,
+		var _return = null,
+			Notification = this,
 			notificationsUser = {},
 			notifyCount = 0,
 			notifyQuery = Notification.find({
@@ -76,7 +79,8 @@ exports = module.exports = function (app, mongoose) {
 			}, 'title content image deliveredBy isGlobal created readBy institution url type').where(settings.where),
 			countQuery = Notification.find({
 				$or: [{"receivedBy": user}, {isGlobal:true}],
-				deletedBy: { $nin: [user] }
+				deletedBy: { $nin: [user] },
+				openedBy: { $nin: [user] }
 			}, 'title content image deliveredBy isGlobal created readBy institution url type').where(settings.where);
 
 
@@ -130,9 +134,11 @@ exports = module.exports = function (app, mongoose) {
 				});
 		});
 
-		return ( notifyQuery.then(function () {
-			return [notificationsUser, notifyCount];
-		}) );
+		notifyQuery.then(function () {
+			_return = [notificationsUser, notifyCount];
+		});
+
+		return _return;
 	};
 
 	var Notification = mongoose.model('Notification', notificationSchema);

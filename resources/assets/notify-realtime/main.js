@@ -64,12 +64,14 @@ function renderGeneralNotify (data) {
 	if( data.notifications ){
 
 		$('.notification-opt-notify').each(function(index, el) {
+			var generalNotifyList = null;
+
 			if ( generalNotifyList instanceof Backbone.View ){
 				generalNotifyList.stopListening();
 				generalNotifyList.undelegateEvents();
 			}
 
-			var generalNotifyList = new NotifyViewList({
+			generalNotifyList = new NotifyViewList({
 				el: el,
 				collection: new NotificationList(data.notifications),
 				parameters: {
@@ -153,7 +155,7 @@ window.addEventListener('load', function() {
 
 	if( permissionLevel !== PERMISSION_GRANTED ){
 
-		Notification.requestPermission(function (result) {
+		Notification.requestPermission(function (permission) {
 			console.log( 'Permitio Notificaciones' );
 		});
 	}
