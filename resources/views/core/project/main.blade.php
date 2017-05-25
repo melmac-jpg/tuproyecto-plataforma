@@ -213,7 +213,7 @@
 								<span class="lighter-text light-text">A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
 							</li>
 						</ul>
-						<a class="data-post-share TPlikelink no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta" data-dropdown="drop-liked-project-<%- codigo_entidad %>" aria-controls="drop-liked-project-<%- codigo_entidad %>" data-options="align:top;is_hover:true;hover_timeout:500">
+						<a class="data-post-share TPlikelink no-text-like {{ (!Auth::check() && App\RegistroSesion::institution()->votacion_entidades) ? 'vote-system' : '' }}" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta" data-dropdown="drop-liked-project-<%- codigo_entidad %>" aria-controls="drop-liked-project-<%- codigo_entidad %>" data-options="align:top;is_hover:true;hover_timeout:500">
 							<i class="mdi mdi-thumb-up-outline mdi-21"></i>
 							<span class="data-count-likes text-xmd"><%- contador_like %></span>
 						</a>
@@ -246,7 +246,7 @@
 								<li>
 									<ul class="social-box-icons">
 										<li>
-											<a href="#" class="data-post-share TPlikelink no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta">
+											<a href="#" class="data-post-share TPlikelink no-text-like {{ (!Auth::check() && App\RegistroSesion::institution()->votacion_entidades) ? 'vote-system' : '' }}" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta">
 												<i class="mdi mdi-thumb-up-outline sky-blue mdi-18"></i>
 											</a>
 										</li>
@@ -361,7 +361,7 @@
 														<span class="lighter-text light-text">A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
 													</li>
 												</ul>
-												<a class="data-post-share TPlikelink no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta" data-dropdown="drop-liked-project" aria-controls="drop-liked-project" data-options="align:top;is_hover:true;hover_timeout:500">
+												<a class="data-post-share TPlikelink no-text-like {{ (!Auth::check() && App\RegistroSesion::institution()->votacion_entidades) ? 'vote-system' : '' }}" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta" data-dropdown="drop-liked-project" aria-controls="drop-liked-project" data-options="align:top;is_hover:true;hover_timeout:500">
 													<i class="mdi mdi-thumb-up-outline mdi-21"></i>
 													<span class="data-count-likes text-xmd"><%- contador_like %></span>
 												</a>
