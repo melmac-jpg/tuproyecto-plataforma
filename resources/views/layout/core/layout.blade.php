@@ -81,6 +81,7 @@
 
 				{{-- Templates Js --}}
 				@include('layout.core.templates')
+				@include ('core.notification.templates')
 
 				{{-- Modal base --}}
 				@include('public.modalbase')

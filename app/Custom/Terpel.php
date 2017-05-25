@@ -86,6 +86,37 @@ class Terpel
 		return $response;
 	}
 
+	public static function challenge(Usuario $user, UsuarioEncuesta $userSurvey)
+	{
+		$query = RespuestaEncuesta::query();
+		$query->join('core.pregunta_encuesta', 'pregunta_encuesta.codigo_pregunta_encuesta', '=', 'respuesta_encuesta.codigo_pregunta_encuesta');
+		$query->where('respuesta_encuesta.codigo_usuario_encuesta', $userSurvey->codigo_usuario_encuesta);
+		$query->whereIn('respuesta_encuesta.codigo_pregunta_encuesta', [1887,1816,1817,1818,1819,1822,1874,1860]);
+		$query->orderBy('respuesta_encuesta.codigo_respuesta_encuesta', 'asc');
+		$answers = $query->get();
+
+		// Institucion
+		$institution = $answers->where('codigo_pregunta_encuesta', 1887)->first();
+		if(!is_null($institution) && $institution instanceof RespuestaEncuesta) {
+			$user->cargo_entidad = $institution->texto_respuesta_encuesta;
+		}
+
+		// Info
+		$html = '<dl>';
+		foreach ($answers as $answer)
+		{
+			if(!in_array($answer->codigo_pregunta_encuesta, [1887])) {
+				$html.= "<dt>{$answer->texto_pregunta_encuesta}</dt>";
+				$html.= "<dd>{$answer->texto_respuesta_encuesta}</dd>";
+			}
+		}
+		$html.= '</dl>';
+
+		// Set aditional information
+		$user->descripcion_adicional_usuario = $html;
+		$user->save();
+	}
+
 	/**
 	 * Get project user terpel.
 	 *

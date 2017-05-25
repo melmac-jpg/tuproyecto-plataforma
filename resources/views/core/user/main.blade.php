@@ -11,7 +11,7 @@
 					<div class="row">
 						<div class="tablet-2 columns">
 							<div id="profile-picture-avatar" class="wrapper-image-edit image-area-drop">
-								<img src="<%- imagen_usuario %>" alt="<%- nombre_usuario %>" title="<%- nombre_usuario %>" class="image-user-profile">
+								<img src="<%- imagen_usuario %>" alt="<%- nombre_usuario %>" title="<%- nombre_usuario %>" class="image-user-profile" onerror="imageDefault(this, '{{ config('tuproyecto.avatar_image') }}')">
 								<% if(owner){ %>
 									<button id="change-photo-user" class="edit-photo change-photo small">
 										<div class="edit-photo-content">
@@ -559,8 +559,18 @@
 						<div class="small-12 columns">
 							<div class="row">
 								<div class="small-12 tablet-6 tablet-centered columns">
-									<div class="panel-info radius with-title">
-										<a href="<%= window.Misc.urlFull(Route.route( 'usuario.confirmdeactivation'))%>" title="Desactivar mi cuenta">Desactivar mi cuenta</a>
+									<div class="panel-content radius">
+										<ul class="no-bullet list-highlighted">
+											<li>
+												<a href="<%= window.Misc.urlFull(Route.route( 'usuario.confirmdeactivation'))%>" title="Desactivar mi cuenta">
+													<i class="mdi mdi-close-circle mdi-21 vcenter"></i>
+													Desactivar mi cuenta
+												</a>
+											</li>
+											<li id="stage-permission-notification">
+												{{-- Render template stage permission notification - id::stage-permission-notification --}}
+											</li>
+										</ul>
 									</div>
 								</div>
 							</div>

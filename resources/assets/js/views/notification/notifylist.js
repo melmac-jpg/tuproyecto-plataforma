@@ -23,10 +23,11 @@ window.app || (window.app = {});
 	window.app.NotifyViewList = Backbone.View.extend({
 		el: '.container-notifications',
 		events: {
-
+			'opened.fndtn.dropdown': 'onOpened'
 		},
 		parameters: {
-			'NotifyView': window.app.FriendshipNotifyView
+			'NotifyView': window.app.GeneralNotifyView,
+			'renderTemplate': 'template'
 		},
 
 		/**
@@ -107,9 +108,18 @@ window.app || (window.app = {});
 		* @param Object question Model instance
 		*/
 		addOne: function (notificationModel) {
+			var renderTemplate = this.parameters.renderTemplate;
+
+			switch( notificationModel.get('type') ) {
+				case window._tp.typeNotify['like']: renderTemplate = 'templateLike'; break;
+				case window._tp.typeNotify['favorite']: renderTemplate = 'templateFavorite'; break;
+			}
 
 			var view = new this.parameters.NotifyView({
-				model: notificationModel
+				model: notificationModel,
+				parameters: {
+					renderTemplate: renderTemplate
+				}
 			});
 
 			this.$wrapperData.append( view.render().el );
@@ -134,6 +144,18 @@ window.app || (window.app = {});
 			this.$wrapperData.html('');
 
 			this.collection.forEach( this.addOne, this );
+		},
+
+		/**
+		*
+		*/
+		onOpened: function (e) {
+
+			console.log( 'onOpened::', e );
+
+			this.$el.siblings('.notification-notify')
+					.find('.quantity-value')
+					.fadeOut('fast');
 		}
 	});
 

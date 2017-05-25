@@ -90,16 +90,15 @@ class NotificacionesController extends Controller
             try
             {
                 $notification = Notificacion::find($id);
-                if(!$notification instanceof Notificacion) {
-                    abort(404);
-                }
+                if(!$notification instanceof Notificacion)
+                {
+	                $user = Usuario::where('cod', Auth::user()->codigo_usuario)->first();
+	                if(!$user instanceof Usuario) {
+	                    abort(404);
+	                }
 
-                $user = Usuario::where('cod', Auth::user()->codigo_usuario)->first();
-                if(!$user instanceof Usuario) {
-                    abort(404);
-                }
-
-                $notification->push('readBy', new ObjectID($user->_id), true);
+	                $notification->push('readBy', new ObjectID($user->_id), true);
+	            }
                 return response()->json(['success' => true]);
 
             }catch(\Exception $e){
@@ -118,34 +117,32 @@ class NotificacionesController extends Controller
      */
     public function destroy(Request $request, $id)
     {
-        if($request->ajax()) { 
+        if($request->ajax()) {
             try
-            {                
+            {
                 $notification = Notificacion::find($id);
-                if(!$notification instanceof Notificacion) {
-                    abort(404);
-                }
+                if($notification instanceof Notificacion)
+                {
+	                $user = Usuario::where('cod', Auth::user()->codigo_usuario)->first();
+	                if(!$user instanceof Usuario) {
+	                    abort(404);
+	                }
 
-                $user = Usuario::where('cod', Auth::user()->codigo_usuario)->first();
-                if(!$user instanceof Usuario) {
-                    abort(404);
-                }
+	                if($notification->isGlobal) {
+	                    $notification->push('deletedBy', new ObjectID($user->_id), true);
 
-                if($notification->isGlobal) {
-                    $notification->push('deletedBy', new ObjectID($user->_id), true);
-
-                }else{
-                    if(in_array(new ObjectID($user->_id), $notification->receivedBy)) {
-                        $notification->delete();
-                    }
-                }
-
+	                }else{
+	                    if(in_array(new ObjectID($user->_id), $notification->receivedBy)) {
+	                        $notification->delete();
+	                    }
+	                }
+               	}
                 return response()->json(['success' => true]);
 
             }catch(\Exception $e){
                 Log::error($e->getMessage());
                 return response()->json(['success' => false]);
-            }   
+            }
         }
         abort(404);
     }

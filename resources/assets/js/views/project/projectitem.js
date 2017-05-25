@@ -25,21 +25,15 @@ app || (app = {});
         * Constructor Method
         */
         initialize: function(opts){
+			_.bindAll(this, 'beforeRender', 'render', 'afterRender');
 
             // extends parameters
             if( opts !== undefined && _.isObject(opts.parameters) )
                 this.parameters = $.extend({},this.parameters, opts.parameters);
 
-             _.bindAll(this, 'beforeRender', 'render', 'afterRender');
-
+			// initializ
             this.likeList = new app.LikeList();
 
-            this.confirmRemove = new app.ConfirmRemoveProjectView({
-                model:this.model,
-                parameters: {
-                   'titleConfirm' : '¿Estás seguro que quieres eliminarlo?'
-                }
-            });
             this.$modalConfirm = $('#modal-base-confirm-tp');
             this.configAlert = {
                 'wrapper': '#main-wrap',
@@ -115,13 +109,10 @@ app || (app = {});
             var _this = this;
             // reflow foundation plugins
             if( _.has($.fn, 'foundation') ){
-                this.$el.foundation('abide');
                 $(document).foundation('dropdown', 'reflow');
             }
 
             // trigger functions
-            if( _.has($.fn, 'dotdotdot') && typeof window.initComponent.configEllipsis == 'function' )
-                window.initComponent.configEllipsis();
         },
 
         /**
@@ -157,6 +148,12 @@ app || (app = {});
         onRemove: function (e) {
 
             e.preventDefault();
+            this.confirmRemove = new app.ConfirmWindow({
+                model:this.model,
+                parameters: {
+                   'titleConfirm' : '¿Estás seguro que quieres eliminarlo?'
+                }
+            });
             this.confirmRemove.render();
         },
 
@@ -166,7 +163,6 @@ app || (app = {});
         responseServer: function (target, resp, opts) {
 
             // response success or error
-
             var text = resp.success ? '' : resp.errors,
                 type = resp.success ? 'success' : 'alert';
 

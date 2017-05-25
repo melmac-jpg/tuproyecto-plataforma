@@ -114,7 +114,6 @@ class Compra extends Model
 
 			    $query->where('compra.codigo_usuario', Auth::user()->codigo_usuario);
 
-				// $query->whereNotIn('compra.codigo_estado', [Estado::getState('rejected')]);
 				$query->where(function($query)
 	        	{
 					$query->whereNotIn('compra.codigo_estado', [Estado::getState('rejected'), Estado::getState('removed')]);
@@ -142,6 +141,8 @@ class Compra extends Model
         $query->leftJoin('core.clase_emprendimiento', 'clase_emprendimiento_insti.codigo_clase_emprendimiento', '=', 'clase_emprendimiento.codigo_clase_emprendimiento');
 		$query->leftjoin('core.ciudad', 'usuario.codigo_ciudad', '=', 'ciudad.codigo_ciudad');
 		$query->leftjoin('core.pais', 'ciudad.codigo_pais', '=', 'pais.codigo_pais');
+
+		$query->where('core.compra.codigo_institucion', '=', RegistroSesion::getInstitution());
 
    		$query->orderBy('compra.fecha_compra','desc');
    		$query->orderBy('compra.hora_compra','desc');

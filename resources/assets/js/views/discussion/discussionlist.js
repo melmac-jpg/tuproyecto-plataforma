@@ -19,7 +19,7 @@ app || (app = {});
         parameters: {
         	formDiscussion: '',
         	postsWrap: '#discussion-posts-wrap',
-            dataFilter: {}
+            dataFilter: {},
         },
 
         /**
@@ -132,7 +132,6 @@ app || (app = {});
         * @param form element
         */
         storeOne: function ( data ) {
-
             this.collection.create( data, {patch:true, wait:false} );
             this.$formDiscussion.find(':submit').addClass('disabled');
         },

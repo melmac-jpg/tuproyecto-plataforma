@@ -17,12 +17,12 @@
 			</a>
 
 			<div id="slide-out" class="content-filters-sidemenu">
-				{!! Form::open(array('url' => null, 'method' => 'POST', 'id' => 'form-filters-marketplace'))  !!}
+				{!! Form::open(array('url' => null, 'method' => 'POST', 'id' => 'form-filters-marketplace')) !!}
 					<ul class="side-nav-slide">
 						<li>
 							<div class="row">
 								<div class="small-12 columns input-field">
-									<input type="text" name="name_provider" id="nombre_proveedor" value="<%- '' %>" class="keyup-search">
+									<input type="text" name="name_provider" id="nombre_proveedor" value="<%- typeof(name_provider) !== 'undefined' ? name_provider : '' %>" class="keyup-search">
 									<label for="nombre_proveedor">{{ transtp('marketplace.filters.provider') }}</label>
 								</div>
 							</div>
@@ -30,7 +30,7 @@
 						<li>
 							<div class="row">
 								<div class="small-12 columns input-field">
-									<input type="text" name="name" id="nombre_producto" value="<%- '' %>" class="keyup-search">
+									<input type="text" name="name" id="nombre_producto" value="<%- typeof(name) !== 'undefined' ? name : '' %>" class="keyup-search">
 									<label for="nombre_producto">{{ transtp('marketplace.filters.product') }}</label>
 								</div>
 							</div>
@@ -41,7 +41,7 @@
 									<select name="category" placeholder="Categorías" class="change-choice">
 										<option value="" <%- category == '' ? 'selected' : '' %>>Todos</option>
 										@foreach(App\CategoriaProducto::getCategories() as $key => $value)
-											<option value="{{ $key }}" <%- category == '{{ $key }}' ? 'selected' : '' %>>{{ $value }}</option>
+											<option value="{{ $key }}" <%- typeof(category) !== 'undefined' && category == '{{ $key }}' ? 'selected' : '' %>>{{ $value }}</option>
 										@endforeach
 									</select>
 									<label>Categoría:</label>
@@ -51,11 +51,11 @@
 						<li>
 							<div class="row">
 								<div class="small-12 columns input-field">
-									<select name="modality" class="browser-default choice-select-deselect change-choice" data-placeholder="Seleccione una modalidad">
-										<option value="" selected disabled>Seleccione una modalidad</option>
-										<option value="1">Virtual</option>
-										<option value="2">Semipresencial</option>
-										<option value="3">Presencial</option>
+									<select name="modality" class="browser-default choice-select-deselect change-choice" data-placeholder="Seleccione una modalidad" placeholder="Seleccione una modalidad">
+										<option value=""></option>
+										<option value="1" <%- typeof(modality) !== 'undefined' && modality == 1 ? 'selected': ''%>>Virtual</option>
+										<option value="2" <%- typeof(modality) !== 'undefined' && modality == 2 ? 'selected': ''%>>Semipresencial</option>
+										<option value="3" <%- typeof(modality) !== 'undefined' && modality == 3 ? 'selected': ''%>>Presencial</option>
 									</select>
 									<label>Modalidad:</label>
 								</div>
@@ -67,7 +67,7 @@
 									<select name="city" class="browser-default choice-select-deselect change-choice" data-placeholder="Seleccione una ubicación">
 										<option value=""></option>
 										@foreach( App\Ciudad::getCities() as $city)
-											<option value="{{ $city->key }}" <%- '' == '{{ $city->key }}' ? 'selected': ''%> >{{ $city->value }}</option>
+											<option value="{{ $city->key }}" <%- typeof(city) !== 'undefined' && city == '{{ $city->key }}' ? 'selected': ''%> >{{ $city->value }}</option>
 										@endforeach
 									</select>
 									<label>Ciudad:</label>
@@ -222,34 +222,61 @@
 													{{-- Render create product form--}}
 											</section>
 											<section class="content <%- $.inArray(tab,['myBuys']) != -1 ? 'active' : '' %>" id="my-purchases">
-												<div class="wrap-pagination clearfix">
-													{{-- Render Pagination--}}
-												</div>
+												<ul class="inline-list-grid no-bullet align-center">
+													<li class="has-image no-wrap">
+														<div class="wrap-result-count">{{-- Render browse result count template --}}</div>
+													</li>
+													<li>
+														<div class="wrap-pagination clearfix">
+															{{-- Render Pagination--}}
+														</div>
+													</li>
+												</ul>
 												<div class="content-data-list">
-													@include('public.noresults', ['message' => 'No tiene compras realizadas.'])
+													@include('public.noresults', ['message' => 'No tienes compras realizadas.'])
 													<ul id='my-purchases-list' class="mobile-block-grid-1 small-block-grid-2 tablet-block-grid-4 browse-list-mask list-my-purchases">
 														<!-- Render mypurchases list -->
 													</ul>
 												</div>
-
-												<div class="wrap-pagination clearfix">
-													{{-- Render Pagination--}}
-												</div>
+												<ul class="inline-list-grid no-bullet align-center">
+													<li class="has-image no-wrap">
+														<div class="wrap-result-count">{{-- Render browse result count template --}}</div>
+													</li>
+													<li>
+														<div class="wrap-pagination clearfix">
+															{{-- Render Pagination--}}
+														</div>
+													</li>
+												</ul>
 											</section>
 											@if( Auth::user()->hasRole(['seller']) )
 												<section class="content <%- $.inArray(tab,['mySales']) != -1 ? 'active' : '' %>" id="my-sales">
-													<div class="wrap-pagination clearfix">
-														{{-- Render Pagination--}}
-													</div>
+													<ul class="inline-list-grid no-bullet align-center">
+														<li class="has-image no-wrap">
+															<div class="wrap-result-count">{{-- Render browse result count template --}}</div>
+														</li>
+														<li>
+															<div class="wrap-pagination clearfix">
+																{{-- Render Pagination--}}
+															</div>
+														</li>
+													</ul>
 													<div class="content-data-list">
-														@include('public.noresults', ['message' => 'No tiene ventas.'])
+														@include('public.noresults', ['message' => 'No tienes ventas.'])
 														<ul id='my-sales-list' class="mobile-block-grid-1 small-block-grid-2 tablet-block-grid-4 browse-list-mask list-my-sales">
 															<!-- Render mysales list -->
 														</ul>
 													</div>
-													<div class="wrap-pagination clearfix">
-														{{-- Render Pagination--}}
-													</div>
+													<ul class="inline-list-grid no-bullet align-center">
+														<li class="has-image no-wrap">
+															<div class="wrap-result-count">{{-- Render browse result count template --}}</div>
+														</li>
+														<li>
+															<div class="wrap-pagination clearfix">
+																{{-- Render Pagination--}}
+															</div>
+														</li>
+													</ul>
 												</section>
 											@endif
 										@endif
@@ -916,7 +943,7 @@
 										</li>
 									</ul>
 								<li>
-							<% }else if(acuerdo_servicios_marketplace && state_purchase == 'confirm') { %>
+							<% }else if(acuerdo_servicios_marketplace && _.contains(['confirm','confirmed'], state_purchase) ) { %>
 								<li>
 									<label class="label single lighter-text dark-text text-xmd">Acuerdo de compra</label>
 									<ul class="inline-list-grid no-bullet align-center">
@@ -981,7 +1008,7 @@
 										<ul class="inline-list-grid no-bullet align-center no-spacing">
 											<li class="has-image">
 												<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="rounded-thumb" title="<%- nickname_usuario %>">
-													<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%- nickname_usuario %>" class="rounded-img size40">
+													<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%- nickname_usuario %>" class="rounded-img size40" onerror="imageDefault(this, '{{ config('tuproyecto.avatar_image') }}')">
 												</a>
 											</li>
 											<li>
@@ -1081,7 +1108,7 @@
 										</li>
 									</ul>
 								<li>
-							<% }else if(acuerdo_servicios_marketplace && state_purchase == 'confirm') { %>
+							<% }else if(acuerdo_servicios_marketplace && _.contains(['confirm','confirmed'], state_purchase)) { %>
 								<li>
 									<label class="label single lighter-text dark-text text-xmd">Acuerdo de compra</label>
 									<ul class="inline-list-grid no-bullet align-center">
@@ -1145,7 +1172,7 @@
 										<ul class="inline-list-grid no-bullet align-center no-spacing">
 											<li class="has-image">
 												<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="rounded-thumb" title="<%- nickname_usuario %>">
-													<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%- nickname_usuario %>" class="rounded-img size40">
+													<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%- nickname_usuario %>" class="rounded-img size40" onerror="imageDefault(this, '{{ config('tuproyecto.avatar_image') }}')">
 												</a>
 											</li>
 											<li>
@@ -1339,7 +1366,7 @@
 								</div>
 								<div class="description-content text-center">
 									<h5 class="lighter-header sky-blue-text title-info">Calificación de la <%- tab == 'compras' ? 'compra' : 'venta' %></h5>
-									<p class="text-md thin-text">Nos gustaría saber si salió todo bien. Tu comentario es muy importante para el para el resto de los usuarios.</p>
+									<p class="text-md thin-text">Nos gustaría saber si salió todo bien. Tu comentario es muy importante para el resto de los usuarios.</p>
 								</div>
 							</div>
 						</div>
@@ -1417,40 +1444,6 @@
 										</div>
 									<% } %>
 
-
-									<% if( !_.isEmpty(acuerdos_adjuntos) && state_purchase != 'cancelled' && state_purchase != 'removed' ) { %>
-										<div class="row">
-											<div class="small-12 columns">
-												<% if(tab == 'compras') { %>
-													<p class="text-md">En el siguiente checklist, marca las casillas únicamente de las condiciones que se cumplieron en el proceso de tu compra.</p>
-												<% } else { %>
-													<p class="text-md">Carga aquí los entregables necesarios para completar el proceso de calificación de la compra.</p>
-												<% } %>
-												<br>
-
-												<table id="attachements-deliverables-purchase" class="strip-separate radius align-center">
-													<tbody>
-														<% _.each(acuerdos_adjuntos, function (deliverable) { %>
-															<tr>
-																<td class="text-md dark-text">
-																	<% if(tab == 'compras') { %>
-																		<input type="checkbox" name="entregable_adjunto_<%- deliverable.codigo_entregable_acuerdo %>" id="check_deliverable-<%- deliverable.codigo_entregable_acuerdo %>" class="filled-in" required>
-																	<% } %>
-																	<label for="check_deliverable-<%- deliverable.codigo_entregable_acuerdo %>" class="dark-text"><%- deliverable.descripcion_entregable %></label>
-																</td>
-																<td>
-																	<div class="uploader-attachments-deliverables">
-																		{{-- Render attachements deliverables --}}
-																	</div>
-																</td>
-															</tr>
-														<% }) %>
-													</tbody>
-												</table>
-											</div>
-										</div>
-									<% } %>
-
 									<% if(state_purchase == 'cancelled' || state_purchase == 'removed'){ %>
 										<div class="row">
 											<div class="small-12 columns input-field">
@@ -1484,6 +1477,39 @@
 										</div>
 									</div>
 
+									<% if( !_.isEmpty(acuerdos_adjuntos) && state_purchase != 'cancelled' && state_purchase != 'removed' ) { %>
+										</br>
+										<div class="row">
+											<div class="small-12 columns">
+												<% if(tab == 'compras') { %>
+													<p class="text-md">En el siguiente checklist, marca las casillas únicamente de las condiciones que se cumplieron en el proceso de tu compra.</p>
+												<% } else { %>
+													<p class="text-md">Carga aquí los entregables necesarios para completar el proceso de calificación de la compra.</p>
+												<% } %>
+												</br>
+
+												<table id="attachements-deliverables-purchase" class="strip-separate radius align-center">
+													<tbody>
+														<% _.each(acuerdos_adjuntos, function (deliverable) { %>
+															<tr>
+																<td class="text-md dark-text">
+																	<% if(tab == 'compras') { %>
+																		<input type="checkbox" name="entregable_adjunto_<%- deliverable.codigo_entregable_acuerdo %>" id="check_deliverable-<%- deliverable.codigo_entregable_acuerdo %>" class="filled-in" required>
+																	<% } %>
+																	<label for="check_deliverable-<%- deliverable.codigo_entregable_acuerdo %>" class="dark-text"><%- deliverable.descripcion_entregable %></label>
+																</td>
+																<td>
+																	<div class="uploader-attachments-deliverables">
+																		{{-- Render attachements deliverables --}}
+																	</div>
+																</td>
+															</tr>
+														<% }) %>
+													</tbody>
+												</table>
+											</div>
+										</div>
+									<% } %>
 
 									<div class="row">
 										<% if( (acuerdo_servicios_marketplace === true && !_.isEmpty(acuerdos_adjuntos)) || state_purchase == 'cancelled' || state_purchase == 'removed' ) { %>
@@ -1583,6 +1609,16 @@
 			<td style="width:90%"><%- descripcion_entregable %></td>
 			<% if(tab.toLowerCase() == 'ventas') { %>
 				<td class="text-right" style="width:10%">
+					<a href="#" title="Quitar elemento" class="remove-item-agreement close-hover-circle"><i class="mdi mdi-window-close"></i></a>
+				</td>
+			<% } %>
+		</script>
+		<script type="text/template" id="item-agreement-sale-workteam-tpl">
+			<td><%- nombre_usuario_empresario %></td>
+			<td><%- cargo_usuario_empresario %></td>
+			<td><%- correo_usuario_empresario %></td>
+			<% if(tab.toLowerCase() == 'ventas') { %>
+				<td class="text-right">
 					<a href="#" title="Quitar elemento" class="remove-item-agreement close-hover-circle"><i class="mdi mdi-window-close"></i></a>
 				</td>
 			<% } %>

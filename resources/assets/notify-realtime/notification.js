@@ -14,7 +14,7 @@ exports = module.exports = function (app, config) {
 	var connection = mongoose.connection;
 
 	// Events handler to the connection DB
-	connection.on('error', console.error.bind(console, 'connection error:'));
+	connection.on('error', console.error.bind(console, 'Connection error:'));
 	connection.once('open', function() { console.log('Connected to Database'); });
 
 	// Session configuration
@@ -39,7 +39,7 @@ exports = module.exports = function (app, config) {
 	app.use( passport.initialize() );
 	app.use( passport.session() );
 
-	// Import Models and controllers
+	// Import models and controllers
 	var User = require('./models/user')(app, mongoose);
 	require('./models/notification')(app, mongoose);
 	// require('./controllers/notifications');

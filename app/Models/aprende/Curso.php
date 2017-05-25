@@ -67,14 +67,15 @@ class Curso extends Model {
 		if($theme){
 			$query->join('aprende.tema_curso', 'curso.codigo_curso','=', 'tema_curso.codigo_curso');
 			$query->leftJoin('aprende.adjunto_tema', 'tema_curso.codigo_tema_curso','=', 'adjunto_tema.codigo_tema_curso');
-			$query->where('tema_curso.url_tema_curso', '=', strtolower(trim($theme)));
+			$query->whereRaw("lower(trim(tema_curso.url_tema_curso)) = '".strtolower(trim($theme))."'");
 
 			if($class){
 				$query->leftJoin('core.adjunto', 'adjunto_tema.codigo_adjunto','=', 'adjunto.codigo_adjunto');
-				$query->where('adjunto_tema.url_adjunto', '=', strtolower(trim($class)));
+				$query->whereRaw("lower(trim(adjunto_tema.url_adjunto)) = '".strtolower(trim($class))."'");
 			}
 		}
 		$query->where('url_curso', '=', strtolower(trim($course)));
+
 		return $query->first();
 	}
 

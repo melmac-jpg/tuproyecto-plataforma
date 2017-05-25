@@ -109,7 +109,7 @@
 				<ul class="post-user-card">
 					<li>
 						<a href="<%= window.Misc.urlFull( url_profile ) %>" class="post-avatar" title="<%- nombre_usuario %>">
-							<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>" class="rounded-img size45">
+							<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>" class="rounded-img size45" onerror="imageDefault(this, '{{ config('tuproyecto.avatar_image') }}')">
 						</a>
 					</li>
 					<li>
@@ -173,7 +173,7 @@
 													<ul class="post-user-card">
 														<li>
 															<a href="{{ URL::route('usuario.nickname', Auth::user()->nickname_usuario) }}" class="picture-comment-post" title="{{ Auth::user()->nombre_usuario }}">
-																<img src="{{{ Auth::user()->imagen_usuario ? Auth::user()->imagen_usuario :  Config::get('tuproyecto.avatar_image') }}}" alt="{{{ Auth::user()->nickname_usuario }}}" class="rounded-img size35" />
+																<img src="{{{ Auth::user()->imagen_usuario ? Auth::user()->imagen_usuario :  Config::get('tuproyecto.avatar_image') }}}" alt="{{{ Auth::user()->nickname_usuario }}}" class="rounded-img size35" onerror="imageDefault(this, '{{ config('tuproyecto.avatar_image') }}')" />
 															</a>
 														</li>
 														<li>
@@ -217,7 +217,7 @@
 			<ul class="post-user-card">
 				<li>
 					<a href="<%= window.Misc.urlFull( url_profile ) %>" title="" class="picture-comment-post">
-						<img src="<%- imagen_usuario ? imagen_usuario : window.Misc.dv().avatar %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>" class="rounded-img size35">
+						<img src="<%- imagen_usuario ? imagen_usuario : window.Misc.dv().avatar %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>" class="rounded-img size35" onerror="imageDefault(this, '{{ config('tuproyecto.avatar_image') }}')">
 					</a>
 				</li>
 				<li>
@@ -688,7 +688,7 @@
 					<h5 class="thin-header clean-header inst-color-secondary">Inicia la conversación:</h5>
 					<div class="row">
 						<div class="small-12 columns input-field">
-							<textarea required name="descripcion_asesoria" id="descripcion_asesoria" cols="50" rows="4" pattern="min_char_textarea" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"></textarea>
+							<textarea required name="descripcion_asesoria" id="descripcion_asesoria" cols="50" rows="4" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"></textarea>
 							<label for="descripcion_asesoria">Mensaje</label>
 						</div>
 					</div>
@@ -1245,46 +1245,6 @@
 		<p>{{ Lang::get('user.contact.remove.confirm') }}</p>
 	</script>
 
-	{{-- Templates for notification --}}
-	<script type="text/template" id="count-notify-tpl">
-		<span class="quantity-value label round"><%- count %></span>
-	</script>
-	<script type="text/template" id="friendship-notification-tpl">
-		<div class="item-friendship-notify">
-			<ul class="inline-list-grid valign-top">
-				<li class="has-image">
-					<a href="<%- window.Misc.urlFull(Route.route('usuario.nickname', {nickname: deliveredBy.nickname})) %>" title="<%- window.Misc.strToNickname(deliveredBy.nickname) %>" class="toNotifyLink">
-						<img src="<%- deliveredBy.avatar %>" alt="<%- window.Misc.strToNickname(deliveredBy.nickname) %>" class="rounded-img size45">
-					</a>
-				</li>
-				<li>
-					<a href="<%- window.Misc.urlFull(Route.route('usuario.nickname', {nickname: deliveredBy.nickname})) %>" title="<%- window.Misc.strToNickname(deliveredBy.nickname) %>" class="toNotifyLink text-md dark-text normal-text"><%- deliveredBy.name %></a>
-					<div class="text-xmd gray-base-text lighter-text"><%- content %></div>
-				</li>
-			</ul>
-			<a href="#" title="Quitar notificación" class="remove-notify content-close">&times;</a>
-		</div>
-	</script>
-	<script type="text/template" id="general-notification-tpl">
-		<div class="item-notify">
-			<a href="<%- url %>" title="<%- title %>" class="wrapper-link-notify toNotifyLink">
-				<ul class="card-info-notify inline-list-grid valign-top">
-					<li class="has-image">
-						<img src="<%- image %>" alt="<%- title %>" class="image-item-notify">
-					</li>
-					<li>
-						<div class="description-item-notify text-md gray-base-text lighter-text"><%- content %></div>
-						<ul class="sub-items-notification inline-list-items">
-							<li><i class="mdi mdi-clipboard-text mdi-18 sky-blue vcenter"></i></li>
-							<li><span class="text-sm gray-light-text thin-text"><%- window.moment(created).fromNow() %></span></li>
-						</ul>
-					</li>
-				</ul>
-			</a>
-			<a href="#" title="Quitar notificación" class="remove-notify content-close">&times;</a>
-		</div>
-	</script>
-
 	{{-- Templates for create company --}}
 	<script type="text/template" id="form-create-company-tpl">
 		<div class="row">
@@ -1327,7 +1287,7 @@
 
 		<div class="row">
 			<div class="small-12 columns input-field">
-				<textarea required name="biografia_usuario" id="biografia_usuario" cols="50" rows="2" pattern="min_char_textarea" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"><%- biografia_usuario %></textarea>
+				<textarea required name="biografia_usuario" id="biografia_usuario" cols="50" rows="2" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"><%- biografia_usuario %></textarea>
 				<label for="biografia_usuario">Describe tu empresa</label>
 			</div>
 		</div>
@@ -1371,7 +1331,7 @@
 
 		<div class="row">
 			<div class="tablet-12 columns input-field">
-				<textarea required name="biografia_usuario" id="biografia_usuario" cols="50" rows="4" pattern="min_char_textarea" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"><%- biografia_usuario %></textarea>
+				<textarea required name="biografia_usuario" id="biografia_usuario" cols="50" rows="4" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"><%- biografia_usuario %></textarea>
 				<label for="biografia_usuario">{{ transtp('entities.project.placeholder.description') }}</label>
 			</div>
 		</div>
@@ -1447,5 +1407,32 @@
 				</li>
 			</ul>
 		</div>
+	</script>
+
+	{{-- notification permission template --}}
+	<script type="text/template" id="desktop-notify-permission-tpl">
+		<h6>Notificaciones de escritorio</h6>
+		<% if(permissionLevel === 'default') {%>
+			<a href="#" class="request-permission-notify button skyblue xsmall radius btn-resetc bold-btn btn-clean-margin"><i class="mdi mdi-bell mdi-16 vtop icon-btn"></i>Habilitar notificaciones de escritorio</a>
+		<% } else if(permissionLevel === 'waiting') { %>
+			<div class="notice-outline-tp info radius">
+				<i class="icon-alert mdi-24"></i>
+				<span class="reset-case-text text-xmd normal-text">Dale "Permitir" en el pop-up del navegador para habilitar las notificaciones.</span>
+			</div>
+		<% } else if(permissionLevel === 'granted') { %>
+			<div class="notice-outline-tp success radius">
+				<i class="icon-alert mdi-24"></i>
+				<span class="reset-case-text text-xmd normal-text">¡Notificaciones de escritorio habilitadas!</span>
+			</div>
+		<% } else if(permissionLevel === 'denied') { %>
+			<div class="notice-outline-tp warning radius">
+				<i class="icon-alert mdi-24"></i>
+				<span class="reset-case-text text-xmd normal-text">No haz permitido las notificaciones en tu navegador. Necesitaras abrir las preferencias de tu navegador para cambiar esto.</span>
+			</div>
+		<% } else if(permissionLevel === 'unknown') { %>
+			<div class="notice-outline-tp gray-light radius">
+				<span class="reset-case-text text-xmd normal-text">Tu navegador no soporta las notificaciones de escritorio.</span>
+			</div>
+		<% } %>
 	</script>
 @endif

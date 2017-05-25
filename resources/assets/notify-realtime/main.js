@@ -1,7 +1,7 @@
 // Include notiftication dependencies for client side
 require('notification-polyfill/notification');
 var config = require('config/config'),
-	FriendshipNotifyView = require('js/views/notification/friendshipnotify'),
+	// FriendshipNotifyView = require('js/views/notification/friendshipnotify'),
 	GeneralNotifyView = require('js/views/notification/generalnotify'),
 	NotifyViewList = require('js/views/notification/notifylist'),
 	NotificationModel = require('js/models/notification'),
@@ -49,6 +49,40 @@ ioNotify.on("sendNotifications", function (nots, countNot, typeNot) {
 });
 
 /**
+* Render general notifications
+* @param data Object
+*/
+function renderGeneralNotify (data) {
+	console.log( 'renderGeneralNotify::', data );
+
+	// Render notifications quantity
+	if( data.count ) {
+		$('.general-notify-quantity').append( _.template(($('#count-notify-tpl').html() || ''))( {count: data.count} ) );
+	}
+
+	// Render notifications collection
+	if( data.notifications ){
+
+		$('.notification-opt-notify').each(function(index, el) {
+			var generalNotifyList = null;
+
+			if ( generalNotifyList instanceof Backbone.View ){
+				generalNotifyList.stopListening();
+				generalNotifyList.undelegateEvents();
+			}
+
+			generalNotifyList = new NotifyViewList({
+				el: el,
+				collection: new NotificationList(data.notifications),
+				parameters: {
+					renderTemplate: 'template'
+				}
+			});
+		});
+	}
+}
+
+/**
 * Render friendship notifications
 * @param data Object
 */
@@ -73,43 +107,11 @@ function renderFriendshipNotify (data) {
 				el: el,
 				collection: new NotificationList(data.notifications),
 				parameters: {
-					NotifyView : FriendshipNotifyView
+					renderTemplate: 'templateFriendship'
 				}
 			});
 		});
 
-	}
-}
-
-/**
-* Render general notifications
-* @param data Object
-*/
-function renderGeneralNotify (data) {
-	console.log( 'renderGeneralNotify::', data );
-
-	// Render notifications quantity
-	if( data.count ) {
-		$('.general-notify-quantity').append( _.template(($('#count-notify-tpl').html() || ''))( {count: data.count} ) );
-	}
-
-	// Render notifications collection
-	if( data.notifications ){
-
-		$('.notification-opt-notify').each(function(index, el) {
-			if ( generalNotifyList instanceof Backbone.View ){
-				generalNotifyList.stopListening();
-				generalNotifyList.undelegateEvents();
-			}
-
-			var generalNotifyList = new NotifyViewList({
-				el: el,
-				collection: new NotificationList(data.notifications),
-				parameters: {
-					NotifyView : GeneralNotifyView
-				}
-			});
-		});
 	}
 }
 
@@ -153,7 +155,7 @@ window.addEventListener('load', function() {
 
 	if( permissionLevel !== PERMISSION_GRANTED ){
 
-		Notification.requestPermission(function (result) {
+		Notification.requestPermission(function (permission) {
 			console.log( 'Permitio Notificaciones' );
 		});
 	}

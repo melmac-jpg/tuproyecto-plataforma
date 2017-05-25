@@ -1,10 +1,10 @@
 @extends('reports.layout', ['title' => $title, 'type' => 'PDF'])
 @section('content')
 <table class="rtable" border="0" cellspacing="0" cellpadding="0">
-    <tbody>        
+    <tbody>
         <tr>
             <th class="center titleespecial">CARTA DE COMPROMISO SUSCRITA POR {{ $data->nombre_empresa }} A FAVOR DEL BANCO DE COMERCIO EXTERIOR DE COLOMBIA S.A. - BANCÓLDEX, QUIEN ACTÚA COMO ADMINISTRADOR DE LA UNIDAD DE GESTIÓN DE CRECIMIENTO EMPRESARIAL DE CONFORMIDAD CON LO ESTABLECIDO EN EL ARTÍCULO 13 DE LA LEY 1753 DE 2015 Y EL CONVENIO INTERADMINISTRATIVO N° 375 DE 2015</th>
-        </tr>        
+        </tr>
     </tbody>
 </table>
 <br>
@@ -32,7 +32,7 @@
 	<li class="justify">El objetivo principal de la Unidad (iNNpulsa Colombia por su marca comercial) es intervenir  sobre los diferentes actores del sector productivo para conseguir que más innovadores y empresarios incursionen en procesos de desarrollo empresarial jalonados por la innovación. LA UNIDAD estimula la creación de alianzas entre el sector público, el sector privado y la academia, como eje fundamental del desarrollo empresarial y pilar de la estrategia nacional de innovación y trabaja por generar una cultura del emprendimiento y la innovación en el país.</li>
 	<li class="justify">Que el día 03 de Octubre de 2016, LA UNIDAD abrió la invitación pública “ALDEA Emprendamos juntos una aventura que nos conecta” la cual tiene por objeto “Apoyar a empresarios y emprendedores innovadores en Colombia a superar sus obstáculos y encontrar financiación, dinamizando sus entornos regionales de innovación y emprendimiento, para que alcancen el máximo potencial de sus empresas, a través de una comunidad en la que pueden encontrar conexiones claves.”</li>
 	<li class="justify">Que en cumplimiento de sus objetivos, LA UNIDAD busca por medio de ALDEA construir una comunidad donde empresarios y emprendedores innovadores tienen la oportunidad de superar las barreras más difíciles, a través de un proceso que incluye cuatro retos: Primer Reto: ¡Conozcámonos!, Segundo Reto: ¡Conversa con Expertos!, Tercer Reto: ¡Conéctate con tus asesores!, y Cuarto Reto: ¡Levantemos Capital!.</li>
-	<li class="justify">Que luego de realizados el primer y segundo reto definido en los términos de la invitación ALDEA, identificadas y priorizadas las necesidades empresariales respectivas, LA EMPRESA ha sido acreedora de la(s)llave(s) de acceso por valor de ${{ number_format($valor_llave_acceso,0,',','.') }} para redimir en servicios ofrecidos por asesores de servicios especializados (En adelante ASESOR) habilitados previamente por iNNpulsa Colombia.</li>
+	<li class="justify">Que luego de realizados el primer y segundo reto definido en los términos de la invitación ALDEA, identificadas y priorizadas las necesidades empresariales respectivas, LA EMPRESA ha sido acreedora de la(s) llave(s) de acceso por valor de {{ $valor_llave_acceso_letras }} (${{ number_format($valor_llave_acceso,0,',','.') }}) para redimir en servicios ofrecidos por asesores de servicios especializados (En adelante ASESOR) habilitados previamente por iNNpulsa Colombia.</li>
 	<li class="justify">Que la(s) llave(s) de acceso solo podrá(n) utilizarse para redimir servicios en las siguientes temáticas :
 		@foreach($categories as $category)
 		<ul>
@@ -62,7 +62,7 @@
 	<li class="justify">Informar a LA UNIDAD el desempeño, disposición y compromiso del ASESOR prestador del servicio.</li>
 	<li class="justify">Reconocer y pagar al ASESOR la remuneración que le corresponda conforme a la diferencia entre el valor total del servicio seleccionado y el valor de la llave otorgada por la UNIDAD, de acuerdo con lo establecido en el acuerdo de negociación, previamente validado por la UNIDAD.</li>
 	<li class="justify">Si el precio del servicio supera el valor de la Llave de Acceso, bien sea por que la tarifa negociada con el ASESOR es superior al monto de la Llave de Acceso o por un aumento en la tasa de cambio (en el caso de servicios ofertados por asesores extranjeros en monedas diferentes a pesos colombianos - COP), este deberá ser asumido por LA EMPRESA por lo que LA UNIDAD no tendrá ninguna responsabilidad sobre el valor que supere el monto de la Llave de Acceso.</li>
-	<li class="justify">Autorizar expresa e irrevocablemente a iNNpulsa Colombia para reproducir, distribuir, comunicar públicamente en cualquier forma y por cualquier medio la socialización sobre su experiencia en el programa ALDEA de LA UNIDAD y para el cual recibió la llave de acceso.</li>	
+	<li class="justify">Autorizar expresa e irrevocablemente a iNNpulsa Colombia para reproducir, distribuir, comunicar públicamente en cualquier forma y por cualquier medio la socialización sobre su experiencia en el programa ALDEA de LA UNIDAD y para el cual recibió la llave de acceso.</li>
 </ol>
 <p class="justify">
 	SEGUNDA.- El presente compromiso será irrevocable y su plazo dependerá de la duración del servicio pactado en el acuerdo de negociación entre LA EMPRESA y LA UNIDAD y (3) tres meses más.
@@ -71,7 +71,7 @@
 	TERCERA.-.LA UNIDAD no se hace responsable bajo ningún concepto de la calidad del servicio prestado por EL ASESOR de Servicios Especializados, por lo que LA EMPRESA deberá prever en el Acuerdo de negociación que celebre con EL ASESOR, lo que considere necesario para recibir el servicio a satisfacción.
 </p>
 <p class="justify">
-	CUARTA.- LA EMPRESA promete pagar incondicionalmente, en caso del incumplimiento total o parcial, o aún por el simple retardo en el cumplimiento, de cualquiera de las obligaciones señaladas en el presente instrumento a la orden de BANCÓLDEX, COMO ADMINISTRADOR DE LA UNIDAD DE GESTION DE CRECIMIENTO EMPRESARIAL, la suma de ${{ number_format($valor_llave_acceso,0,',','.') }}, correspondiente al valor de la llave de acceso otorgada por LA UNIDAD., BANCÓLDEX ACTUANDO COMO ADMINISTRADOR DE LA UNIDAD DE GESTIÓN DE CRECIMIENTO EMPRESARIAL hará exigible esta suma, la cual podrá ser exigida ejecutivamente, sin necesidad de requerimiento judicial o privado alguno ni constitución en mora a LA EMPRESA.  Lo anterior, sin perjuicio de que BANCÓLDEX, COMO ADMINISTRADOR DE LA UNIDAD DE GESTIÓN DE CRECIMIENTO EMPRESARIAL pueda exigir adicionalmente las prestaciones e indemnizaciones derivadas del incumplimiento de esta CARTA DE COMPROMISO, y sin que se extinga por ello la obligación principal.
+	CUARTA.- LA EMPRESA promete pagar incondicionalmente, en caso del incumplimiento total o parcial, o aún por el simple retardo en el cumplimiento, de cualquiera de las obligaciones señaladas en el presente instrumento a la orden de BANCÓLDEX, COMO ADMINISTRADOR DE LA UNIDAD DE GESTION DE CRECIMIENTO EMPRESARIAL, la suma de {{ $valor_llave_acceso_letras }} ${{ number_format($valor_llave_acceso,0,',','.') }}, correspondiente al valor de la llave de acceso otorgada por LA UNIDAD., BANCÓLDEX ACTUANDO COMO ADMINISTRADOR DE LA UNIDAD DE GESTIÓN DE CRECIMIENTO EMPRESARIAL hará exigible esta suma, la cual podrá ser exigida ejecutivamente, sin necesidad de requerimiento judicial o privado alguno ni constitución en mora a LA EMPRESA.  Lo anterior, sin perjuicio de que BANCÓLDEX, COMO ADMINISTRADOR DE LA UNIDAD DE GESTIÓN DE CRECIMIENTO EMPRESARIAL pueda exigir adicionalmente las prestaciones e indemnizaciones derivadas del incumplimiento de esta CARTA DE COMPROMISO, y sin que se extinga por ello la obligación principal.
 </p>
 <p class="justify">
 	QUINTA.- LA EMPRESA certifica a BANCÓLDEX, COMO ADMINISTRADOR DE LA UNIDAD DE GESTION DE CRECIMIENTO EMPRESARIAL que sus recursos no provienen ni se destinan al ejercicio de ninguna actividad ilícita o de actividades de lavado de dineros provenientes de éstas o de actividades relacionadas con la financiación del terrorismo.

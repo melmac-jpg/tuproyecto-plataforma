@@ -327,7 +327,7 @@ app || (app = {});
 				'direct': false
 			});
 
-			// Remove questions than was added dynamically
+			// Remove questions that was added dynamically
 			if( _.isObject(this.showHideQuestions) && this.showHideQuestions[window._tp.classQuestionSurvey['visible']] ) {
 				this.surveyQuestions.fullCollection.set( this.showHideQuestions[window._tp.classQuestionSurvey['visible']], {merge:false, add:false, remove:true} );
 			}
@@ -629,8 +629,16 @@ app || (app = {});
 					return;
 
 				// merge answer results
-				if( _.isArray(resp.respuestas) )
+				if( _.isArray(resp.respuestas) ) {
 					_this.surveyQuestions.fullCollection.set(resp.respuestas, {merge:true, add:false, remove:false});
+
+					// Extend the hidden questions with their respective answers
+					_.each(resp.respuestas, function (answer) {
+						_.chain(_this.showHideQuestions[window._tp.classQuestionSurvey['hidden']])
+							.findWhere({'codigo_pregunta_encuesta': answer.codigo_pregunta_encuesta})
+							.extend(answer).value();
+					});
+				}
 
 				// redirect to
 				if( !_this.surveyQuestions.hasNextPage() ) {

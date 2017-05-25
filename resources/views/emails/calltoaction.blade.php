@@ -1,7 +1,7 @@
 {{--*/
 	$color_inst_alt = $color;
 	$color_inst_alt_dark = $color_inst_alt;
-	
+
 	$font = "'Lucida Sans Unicode', 'Lucida Grande', sans-serif";
 	$font_family = "font-family:$font;";
 	$font_size_text = "font-size:13.5px;";

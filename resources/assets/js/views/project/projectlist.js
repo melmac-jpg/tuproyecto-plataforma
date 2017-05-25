@@ -12,6 +12,7 @@ app || (app = {});
 	app.ProjectListView = Backbone.View.extend({
 		el: '#project-content',
 		template: _.template( ($('#project-list-tpl').html() || '') ),
+		templateResultCount: _.template( ($('#browse-result-count-tpl').html() || '') ),
 		events: {
 			//
 		},
@@ -84,7 +85,7 @@ app || (app = {});
 			this.$noResults = this.$('#content-project-list .no-results-filter');
 			this.$wrapperData = this.$('.browse-list-projects');
 			this.pageOld = this.collection.state.currentPage;
-			this.$blockFiltersMenu = this.$('#side-menu-filter');
+			this.$blockFiltersMenu = $('#side-menu-filter');
 
 			// set block filter
 			this.$blockFiltersMenu.each(function(index, el) {
@@ -94,12 +95,28 @@ app || (app = {});
 					parameters: {
 						'nameForm': '#form-filters-project',
 						'callBackFilter': function (newDataFilter) {
-							app.AppRouter.navigate( Route.route('proyecto.index', newDataFilter), {trigger: false, replace: false} );
-							_this.trigger('getdata', newDataFilter, true);
-						},
-						'dataFilter': _.extend({
 
-						}, _this.parameters.dataFilter)
+							var routePath = {
+								'principal'		: 'proyecto.index',
+								'empresas'		: 'proyecto.tipo',
+								'proyectos'		: 'proyecto.tipo',
+								'micontenido'	: 'proyecto.tipo'
+							};
+
+							var parameters = newDataFilter;
+							if(_this.parameters.type && _this.parameters.type !== 'principal') _.extend( parameters, {type:_this.parameters.type} );
+
+							// navigate to route
+							app.AppRouter.navigate( Route.route(routePath[_this.parameters.type], parameters), {trigger: false, replace: true} );
+
+							// filter new data
+							_this.trigger('getdata', _.extend({
+								type: _this.parameters.dataFilter['type'],
+								v: _this.parameters.dataFilter['v']
+							}, newDataFilter), true);
+
+						},
+						'dataFilter': _.extend({}, delete _.clone(_this.parameters.dataFilter).type )
 					}
 				});
 			});
@@ -110,6 +127,7 @@ app || (app = {});
 		* Fires before of run render function
 		*/
 		beforeRender: function() {
+			//
 		},
 
 		/**
@@ -130,14 +148,11 @@ app || (app = {});
 			}
 
 			// trigger functions
-			if( _.has($.fn, 'chosen') && typeof window.initComponent.chosenTrigger == 'function' )
-				window.initComponent.chosenTrigger();
-
-			if( typeof window.initComponent.initConfigForm == 'function' )
-				window.initComponent.initConfigForm();
-
 			if( typeof window.initComponent.initTabs == 'function' )
 				window.initComponent.initTabs();
+
+			if( typeof window.initComponent.configEllipsis == 'function' )
+				window.initComponent.configEllipsis();
 		},
 
 		/**
@@ -158,6 +173,8 @@ app || (app = {});
 
 			this.collection.getFirstPage( {reset:true, data:_.clone(this.parameters.dataFilter)} );
 			this.pageOld = this.collection.state.currentPage;
+
+			$(window).scrollTop(0);
 		},
 
 		/**
@@ -165,11 +182,9 @@ app || (app = {});
 		* @param Object projectModel Model instance
 		*/
 		addOne: function (projectModel) {
-
 			var nameViewClass = 'ProjectItemView';
 
 			if( this.parameters.dataFilter.v !== undefined ){
-
 				if( this.parameters.dataFilter.v == 'list'){
 					nameViewClass = 'ProjectItemRosterView';
 				}
@@ -179,7 +194,12 @@ app || (app = {});
 				model: projectModel,
 				parameters: { dataFilter: this.parameters.dataFilter }
 			});
+
 			this.$wrapperData.append( view.render().el );
+
+			if( (this.collection.indexOf(projectModel) + 1)  >= this.collection.length ) {
+				this.ready();
+			}
 		},
 
 		/**
@@ -188,8 +208,6 @@ app || (app = {});
 		addAll: function () {
 			this.$wrapperData.html('');
 			this.collection.forEach(this.addOne, this);
-
-			$(window).scrollTop(0);
 		},
 
 		/**
@@ -228,6 +246,9 @@ app || (app = {});
 					};
 				})(this.$spinnerProduct)
 			});
+
+			// set result count
+			this.resultCount(this.collection.state);
 		},
 
 		/**
@@ -255,7 +276,26 @@ app || (app = {});
 					});
 				}
 			}
-		}
+		},
+
+		/**
+		* set result count
+		* @param Object states
+		*/
+		resultCount: function (states) {
+
+			if( !(this.collection instanceof Backbone.PageableCollection) )
+				return;
+
+			var fromResult = this.collection.state.currentPage <= this.collection.state.firstPage ? 1 : (this.collection.state.currentPage * this.collection.state.pageSize) + 1,
+				toResult = (this.collection.state.firstPage ? this.collection.state.currentPage : this.collection.state.currentPage + 1) * this.collection.state.pageSize;
+
+			this.$('.wrap-result-count').html(this.templateResultCount({
+				'from': fromResult,
+				'to': toResult > this.collection.state.totalRecords ? this.collection.state.totalRecords : toResult,
+				'totalRecords': this.collection.state.totalRecords
+			}));
+		},
 	});
 
 })(jQuery, this, this.document);

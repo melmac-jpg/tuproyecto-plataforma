@@ -7,9 +7,11 @@ use Illuminate\Http\Request;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
-use TuProyecto, Auth, DB, Log, Lang;
+use Custom\Innpulsa;
 
-use App\ResultadoEvaluacionEmprendimiento, App\EvaluacionItemEmprendimiento, App\Estado, App\ItemEvaluacionEmprendimiento, App\AsignacionJurado, App\Usuario, App\Convocatoria, App\RegistroFaseUsuario, App\OpcionEvaluacionPregunta;
+use TuProyecto, SendEmail, Auth, DB, Log, Lang;
+
+use App\ResultadoEvaluacionEmprendimiento, App\EvaluacionItemEmprendimiento, App\Estado, App\ItemEvaluacionEmprendimiento, App\AsignacionJurado, App\Usuario, App\Convocatoria, App\RegistroFaseUsuario, App\OpcionEvaluacionPregunta, App\DatoEntidad, App\Entidad, App\UsuarioInstitucion, App\CategoriaProyecto;
 
 class EvaluacionEmprendimientoController extends Controller
 {
@@ -210,34 +212,130 @@ class EvaluacionEmprendimientoController extends Controller
 	public function destroy(Request $request, $id)
 	{
         if ($request->ajax()) {
-            // Decrypt src-params
-            list($codigo_usuario) = TuProyecto::decryptSrcParams($request->input('seg_codigo_usuario'));
-            if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
-                abort(403);
-            }
+    		 // Decrypt url
+			list($url, $codigo_asignacion_jurado) = explode('-', $id);
+			if(!$codigo_asignacion_jurado || !is_numeric($codigo_asignacion_jurado)) {
+				abort(403);
+			}
 
-            $userEntrepreneurship = Usuario::find($codigo_usuario);
-            if(!$userEntrepreneurship instanceof Usuario) {
-                abort(404);
-            }
+			// Assignment
+			$assignment = AsignacionJurado::select('asignacion_jurado.*', 'fase.codigo_fase', 'fase.codigo_evaluacion_emprendimiento', 'fase.fase_cancelacion')->join('core.registro_fase_usuario', 'registro_fase_usuario.codigo_registro_fase_usuario', '=', 'asignacion_jurado.codigo_registro_fase_usuario')->join('core.fase', 'fase.codigo_fase', '=', 'registro_fase_usuario.codigo_fase')->find($codigo_asignacion_jurado);
+			if(!$assignment instanceof AsignacionJurado) {
+	            abort(404);
+			}
+
+			// Validate evaluator
+			if(!in_array($assignment->codigo_usuario, [Auth::user()->codigo_usuario])) {
+				abort(403);
+			}
 
             DB::beginTransaction();
             try {
+            	// Valid
+            	if(!$assignment->fase_cancelacion) {
+					throw new \Exception("La fase $assignment->codigo_fase no permite cancelacion.");
+				}
 
-				DB::rollback();
-                return response()->json(['success' => true, 'message' => transtp('evaluations.return')]);
+				// register
+				$register = RegistroFaseUsuario::find($assignment->codigo_registro_fase_usuario);
+				if(!$register instanceof RegistroFaseUsuario) {
+					throw new \Exception("No es posible recuperar registro fase usuario $assignment->codigo_registro_fase_usuario.");
+				}
+
+				$user = Usuario::getUserByEntity($register->codigo_usuario);
+				if(!$user instanceof Usuario) {
+					throw new \Exception("No es posible recuperar registro usuario $register->codigo_usuario.");
+				}
+
+				$register->visualizacion_usuario = true;
+				$register->notificacion_registro_fase_usuario = true;
+				$register->notificacion_cambio_registro_fase = date('Y-m-d H:m:s');
+				$register->seg_codigo_usuario = Auth::user()->codigo_usuario;
+				$register->codigo_estado = Estado::getState('returned');
+				$register->save();
+
+				$assignment->codigo_estado = Estado::getState('returned');
+				$assignment->save();
+
+				switch ($assignment->codigo_fase) {
+					case Innpulsa::$stage_challenge_1_2:
+						// Registro fase - reto 1
+						$registerOne = RegistroFaseUsuario::where('codigo_registro_convocatoria', $register->codigo_registro_convocatoria)->where('codigo_fase', Innpulsa::$stage_challenge)->first();
+						if(!$registerOne instanceof RegistroFaseUsuario) {
+							throw new \Exception("No es posible recuperar registro fase usuario para la reto 1.");
+						}
+
+						$registerOne->visualizacion_usuario = true;
+						$registerOne->save();
+				}
+
+                // Mail notification
+                $data = [];
+                $data['_subject'] = transtp('evaluations.emails.returned.subject');
+                $data['_template'] = 'emails.evaluation.returned';
+                $data['_to'] = $user->correo_electronico;
+                $data['_to_name'] = $user->user_name;
+
+                SendEmail::notification($data);
 
 	    		// Commit Transaction
 				DB::commit();
-				return response()->json(['success' => true]);
+                return response()->json(['success' => true, 'message' => transtp('evaluations.return')]);
 
             }catch(\Exception $e){
                 DB::rollback();
-                Log::error($e->getMessage());
+				Log::error(sprintf('%s:%s', 'EvaluacionEmprendimientoController destroy', $e->getMessage()));
                 return response()->json(['success' => false, 'errors' => trans('app.exception')]);
             }
 
        	}
         abort(404);
+	}
+
+	/**
+	 * Update entity in evaluation.
+	 *
+	 * @param  \Illuminate\Http\Request  $request
+	 * @param  int  $id
+	 * @return \Illuminate\Http\Response
+	 */
+	public function entity(Request $request, $id)
+	{
+		if ($request->ajax()) {
+			// Decrypt src-params
+	        list($codigo_entidad) = TuProyecto::decryptSrcParams($id);
+	        if(!$codigo_entidad || !is_numeric($codigo_entidad)) {
+	      		abort(403);
+	        }
+
+	        // Entity
+            $entity = Entidad::find($codigo_entidad);
+			if(!$entity instanceof Entidad) {
+	            abort(403);
+			}
+
+			// User institution
+			$userInstitution = UsuarioInstitucion::getUserInstitution($entity->codigo_usuario);
+
+			// Data entity
+			$entityData = DatoEntidad::where('codigo_usuario_institucion', $userInstitution->codigo_usuario_institucion)->where('codigo_estado', Estado::getState('active'))->first();
+			if($entityData instanceof DatoEntidad)
+			{
+   				if($request->has('cor_codigo_categoria_proyecto') && $request->cor_codigo_categoria_proyecto != 0 ) {
+					$category = CategoriaProyecto::find($request->cor_codigo_categoria_proyecto);
+					if(!$category instanceof CategoriaProyecto) {
+						abort(500);
+					}
+
+					$entityData->cor_codigo_categoria_proyecto = $category->codigo_categoria_proyecto;
+				}
+				$entityData->save();
+
+		     	return response()->json(['success' => true, 'codigo_entidad' => TuProyecto::encryptSrcParams([$entity->codigo_entidad]), 'cor_codigo_categoria_proyecto' => $category->codigo_categoria_proyecto, 'cor_nombre_categoria_proyecto' => $category->nombre_categoria_proyecto]);
+			}
+			abort(500);
+  	 	}
+        abort(404);
+
 	}
 }

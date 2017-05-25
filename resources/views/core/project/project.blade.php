@@ -30,6 +30,11 @@
 
 	</section>
 
+	{{-- section title Confirm Remove Project --}}
+	<script type="text/template" id="project-title-confirm-remove-tpl">
+		{{ transtp('entities.remove') }}
+	</script>
+
 	{{-- Templates edit forms --}}
 	@include('core.project.form.templates')
 	@include('public.surveytemplates')
