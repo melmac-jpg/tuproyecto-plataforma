@@ -4,6 +4,7 @@ namespace App\Models\mongodb;
 
 use Jenssegers\Mongodb\Eloquent\Model;
 use MongoDB\BSON\ObjectID;
+use MongoDB\Model\BSONArray;
 
 use Auth, Input;
 
@@ -80,7 +81,7 @@ class Notificacion extends Model
 
 		// Prepare deliveredBy
 		foreach ($data as $item) {
-			$item->deliveredBy = Usuario::find(end($item->deliveredBy));
+			$item->deliveredBy = Usuario::find( $item->deliveredBy instanceof BSONArray ? end($item->deliveredBy) : $item->deliveredBy );
 		}
 
 		// Get count posts
