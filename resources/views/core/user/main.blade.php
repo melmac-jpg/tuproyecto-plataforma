@@ -559,8 +559,18 @@
 						<div class="small-12 columns">
 							<div class="row">
 								<div class="small-12 tablet-6 tablet-centered columns">
-									<div class="panel-info radius with-title">
-										<a href="<%= window.Misc.urlFull(Route.route( 'usuario.confirmdeactivation'))%>" title="Desactivar mi cuenta">Desactivar mi cuenta</a>
+									<div class="panel-content radius">
+										<ul class="no-bullet list-highlighted">
+											<li>
+												<a href="<%= window.Misc.urlFull(Route.route( 'usuario.confirmdeactivation'))%>" title="Desactivar mi cuenta">
+													<i class="mdi mdi-close-circle mdi-21 vcenter"></i>
+													Desactivar mi cuenta
+												</a>
+											</li>
+											<li id="stage-permission-notification">
+												{{-- Render template stage permission notification - id::stage-permission-notification --}}
+											</li>
+										</ul>
 									</div>
 								</div>
 							</div>

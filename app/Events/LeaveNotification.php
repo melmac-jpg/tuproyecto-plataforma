@@ -8,11 +8,12 @@ use Illuminate\Contracts\Broadcasting\ShouldBroadcast;
 
 use Auth;
 
-class LeaveNotification extends Event
+class LeaveNotification extends Event implements ShouldBroadcast
 {
     use SerializesModels;
 
     public $user;
+    public $title;
     public $type;
     public $module;
     public $resource;
@@ -26,6 +27,7 @@ class LeaveNotification extends Event
     {
 		$this->user = Auth::user()->codigo_usuario;
 		$this->type = $data['type'];
+		$this->title = $data['title'];
 		$this->module = $data['module'];
 		$this->resource = $data['resource'];
     }

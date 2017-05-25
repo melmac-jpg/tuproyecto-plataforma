@@ -25,7 +25,7 @@
 							<div class="small-12 columns">
 								<h4 class="thin-header sky-blue-text">Experiencia profesional</h4>
 								<p class="clean-bottom gray-dark-text"> ¿Qué roles ha desempeñado durante su carrera profesional? ¿Qué experiencia le gustaría compartir en una relación de mentoría? ¿De qué logros se siente más orgulloso?</p>
-								<textarea required name="experiencia_usuario" id="experiencia_usuario" cols="50" rows="2" pattern="min_char_textarea" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200" placeholder="Descripción"><%- experiencia_usuario %></textarea>
+								<textarea required name="experiencia_usuario" id="experiencia_usuario" cols="50" rows="2" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200" placeholder="Descripción"><%- experiencia_usuario %></textarea>
 							</div>
 						</div>
 
@@ -33,7 +33,7 @@
 							<div class="small-12 columns">
 								<h4 class="thin-header sky-blue-text">¿Cómo le gustaría ayudar?</h4>
 								<p class="clean-bottom gray-dark-text">¿Qué clase de retos de negocios le interesan más? ¿Qué actividades prefiere cuando brinda consejo a otros? ¿De qué manera cree que su ayuda puede generar más valor?</p>
-								<textarea required name="forma_ayuda_mentoria" id="forma_ayuda_mentoria" cols="50" rows="2" pattern="min_char_textarea" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200" placeholder="Descripción"><%- forma_ayuda_mentoria %></textarea>
+								<textarea required name="forma_ayuda_mentoria" id="forma_ayuda_mentoria" cols="50" rows="2" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200" placeholder="Descripción"><%- forma_ayuda_mentoria %></textarea>
 							</div>
 						</div>
 
@@ -140,5 +140,3 @@
 		</section>
 	</div>
 </div>
-
-

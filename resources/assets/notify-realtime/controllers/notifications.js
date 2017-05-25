@@ -2,6 +2,7 @@
 var mongoose = require('mongoose'),
 	Notification = mongoose.model('Notification'),
 	User = mongoose.model('User'),
+	tpStates = require( getAssetPath(__dirname, 'js/helpers/states') ),
 	_ = require('underscore'),
 	Globalize = require( getAssetPath(__dirname, 'libs/globalize/dist/globalize') );
 
@@ -45,6 +46,43 @@ Globalize.locale( locale );
 // Use Globalize to format a message with plural inflection.
 var likedBy = Globalize.messageFormatter( "likedBy" );
 
+//
+// Methods
+//
+
+/**
+* build title for notification
+* @param notify Document|object
+* @return builtTitle String
+*/
+function buildTitle(notifyTitle, notify) {
+
+	var builtTitle = notifyTitle || '';
+
+	switch(notify.type) {
+		case tpStates.typeNotify['like']:
+
+				builtTitle = likedBy({
+					count : _.isArray(notify.deliveredBy) ? notify.deliveredBy.length : 1,
+					firstLikedName : !_.isEmpty(notify.deliveredBy) ?
+										(_.isArray(notify.deliveredBy) ? _.last(notify.deliveredBy).name : notify.deliveredBy.name)
+											: null,
+					secondLikedName : !_.isEmpty(notify.deliveredBy) ?
+										(_.isArray(notify.deliveredBy) ?
+												(!_.isEmpty(_.initial(notify.deliveredBy)) ? _.chain(notify.deliveredBy).initial().sample().value().name : null)
+													: notify.deliveredBy.name)
+											: null,
+					lastConcat : notifyTitle || null
+				});
+
+			break;
+
+		default: builtTitle = notifyTitle || '';
+	}
+
+	return builtTitle;
+}
+
 /**
 * Save new notification
 * @param notify Object
@@ -56,7 +94,7 @@ exports.saveOne = function (notify, done) {
 
 	// check out, whether the user that receives to exists
 	User.findOne({cod: notify.receivedBy }, function (err, user) {
-		if(err) console.log("have not authenticate the user to notify::", err);
+		if(err) console.log("Finding user to notify::", err);
 
 		if(!err && user) { // save the notification for the current user
 
@@ -67,25 +105,18 @@ exports.saveOne = function (notify, done) {
 				// if notification already exists then overwrite it
 				if(notifyExists) {
 					notification = notifyExists;
-					notification.deliveredBy.push( notify.deliveredBy );
 
-					notification.title = likedBy({
-						count : notification.deliveredBy.length,
-						firstLikedName : _.last(notification.deliveredBy).name,
-						secondLikedName : _.chain(notification.deliveredBy).initial().sample().value().name,
-						lastConcat : notify.title || null
-					});
+					// check out if the user already liked
+					if( _.findWhere(notification.deliveredBy, { id: notify.deliveredBy.id }) === undefined ) {
+						notification.deliveredBy.push( notify.deliveredBy );
+						notification.title = buildTitle(notify.title, notification);
 
-					notification.save(done);
+						notification.save(done);
+					}
 
 				}else {
 					notify.receivedBy = user;
-					notify.title = likedBy({
-						count : _.isArray(notify.deliveredBy) ? notify.deliveredBy.length : 1,
-						firstLikedName : _.isArray(notify.deliveredBy) ? _.last(notify.deliveredBy).name : notify.deliveredBy.name,
-						secondLikedName : _.isArray(notify.deliveredBy) ? _.sample(notify.deliveredBy).name : notify.deliveredBy.name,
-						lastConcat : notify.title || null
-					});
+					notify.title = buildTitle(notify.title, notify);
 
 					notification = new Notification(notify);
 
@@ -93,13 +124,9 @@ exports.saveOne = function (notify, done) {
 				}
 
 			}, function (err) {
+
 				notify.receivedBy = user;
-				notify.title = likedBy({
-					count : _.isArray(notify.deliveredBy) ? notify.deliveredBy.length : 1,
-					firstLikedName : _.isArray(notify.deliveredBy) ? _.last(notify.deliveredBy).name : notify.deliveredBy.name,
-					secondLikedName : _.isArray(notify.deliveredBy) ? _.sample(notify.deliveredBy).name : notify.deliveredBy.name,
-					lastConcat : notify.title || null
-				});
+				notify.title = buildTitle(notify.title, notify);
 
 				notification = new Notification(notify);
 
@@ -116,12 +143,7 @@ exports.saveOne = function (notify, done) {
 				if(err) return err;
 
 				notify.receivedBy = newUser;
-				notify.title = likedBy({
-					count : _.isArray(notify.deliveredBy) ? notify.deliveredBy.length : 1,
-					firstLikedName : _.isArray(notify.deliveredBy) ? _.last(notify.deliveredBy).name : notify.deliveredBy.name,
-					secondLikedName : _.isArray(notify.deliveredBy) ? _.sample(notify.deliveredBy).name : notify.deliveredBy.name,
-					lastConcat : notify.title || null
-				});
+				notify.title = buildTitle(notify.title, notify);
 
 				notification = new Notification(notify);
 
@@ -136,12 +158,14 @@ exports.saveOne = function (notify, done) {
 * @param user Object
 * @param limit Number
 * @param done Function
+* @return _return Array|null, optional
 */
 exports.getNotsNCountOfUser = function (user, options, done) {
 
 	if( typeof arguments[1] === 'function' ) done = arguments[1];
 
-	var defaults = {
+	var _return =  null,
+		defaults = {
 			limit : 0,
 			fields : null,
 			where : null
@@ -158,8 +182,48 @@ exports.getNotsNCountOfUser = function (user, options, done) {
 			if(err) err;
 		});
 
-		return ( queryOne.then(function (user) {
-			return Notification.getNotsNCount(user, settings, done);
-		}) );
+		queryOne.then(function (user) {
+			_return = Notification.getNotsNCount(user, settings, done);
+		});
+
+		return _return;
 	}
+};
+
+/**
+* remove user from the notification
+* @param leaveNotify Object
+* @param done Function
+*/
+exports.removeNotificationUser = function (leaveNotify, done) {
+
+	Notification.findOne({ module: leaveNotify.module, resource: leaveNotify.resource, type: leaveNotify.type }, function (err, notification) {
+		if (err) return console.log("Removing user from the notification::", err);
+
+		if(notification) {
+
+			notification
+			.populate('receivedBy')
+			.populate({
+				path: 'deliveredBy',
+				select: 'name nickname avatar cod'
+			}, function (errIn, notify) {
+				if(errIn) return console.log( "didn't could remove user from the notification::", errIn );
+
+				// remove user from the collection of delivered by
+				notify.deliveredBy.pull(leaveNotify.user._id);
+
+				// If deliveredBy array is empty the notification will removing, else the notification will updating
+				if( notify.deliveredBy.length <= 0 ) {
+
+					notify.remove(done);
+				} else {
+
+					notify.title = buildTitle(leaveNotify.title, notify);
+
+					notify.save(done);
+				}
+			});
+		}
+	});
 };

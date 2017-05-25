@@ -688,7 +688,7 @@
 					<h5 class="thin-header clean-header inst-color-secondary">Inicia la conversación:</h5>
 					<div class="row">
 						<div class="small-12 columns input-field">
-							<textarea required name="descripcion_asesoria" id="descripcion_asesoria" cols="50" rows="4" pattern="min_char_textarea" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"></textarea>
+							<textarea required name="descripcion_asesoria" id="descripcion_asesoria" cols="50" rows="4" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"></textarea>
 							<label for="descripcion_asesoria">Mensaje</label>
 						</div>
 					</div>
@@ -1287,7 +1287,7 @@
 
 		<div class="row">
 			<div class="small-12 columns input-field">
-				<textarea required name="biografia_usuario" id="biografia_usuario" cols="50" rows="2" pattern="min_char_textarea" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"><%- biografia_usuario %></textarea>
+				<textarea required name="biografia_usuario" id="biografia_usuario" cols="50" rows="2" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"><%- biografia_usuario %></textarea>
 				<label for="biografia_usuario">Describe tu empresa</label>
 			</div>
 		</div>
@@ -1331,7 +1331,7 @@
 
 		<div class="row">
 			<div class="tablet-12 columns input-field">
-				<textarea required name="biografia_usuario" id="biografia_usuario" cols="50" rows="4" pattern="min_char_textarea" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"><%- biografia_usuario %></textarea>
+				<textarea required name="biografia_usuario" id="biografia_usuario" cols="50" rows="4" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"><%- biografia_usuario %></textarea>
 				<label for="biografia_usuario">{{ transtp('entities.project.placeholder.description') }}</label>
 			</div>
 		</div>
@@ -1407,5 +1407,32 @@
 				</li>
 			</ul>
 		</div>
+	</script>
+
+	{{-- notification permission template --}}
+	<script type="text/template" id="desktop-notify-permission-tpl">
+		<h6>Notificaciones de escritorio</h6>
+		<% if(permissionLevel === 'default') {%>
+			<a href="#" class="request-permission-notify button skyblue xsmall radius btn-resetc bold-btn btn-clean-margin"><i class="mdi mdi-bell mdi-16 vtop icon-btn"></i>Habilitar notificaciones de escritorio</a>
+		<% } else if(permissionLevel === 'waiting') { %>
+			<div class="notice-outline-tp info radius">
+				<i class="icon-alert mdi-24"></i>
+				<span class="reset-case-text text-xmd normal-text">Dale "Permitir" en el pop-up del navegador para habilitar las notificaciones.</span>
+			</div>
+		<% } else if(permissionLevel === 'granted') { %>
+			<div class="notice-outline-tp success radius">
+				<i class="icon-alert mdi-24"></i>
+				<span class="reset-case-text text-xmd normal-text">¡Notificaciones de escritorio habilitadas!</span>
+			</div>
+		<% } else if(permissionLevel === 'denied') { %>
+			<div class="notice-outline-tp warning radius">
+				<i class="icon-alert mdi-24"></i>
+				<span class="reset-case-text text-xmd normal-text">No haz permitido las notificaciones en tu navegador. Necesitaras abrir las preferencias de tu navegador para cambiar esto.</span>
+			</div>
+		<% } else if(permissionLevel === 'unknown') { %>
+			<div class="notice-outline-tp gray-light radius">
+				<span class="reset-case-text text-xmd normal-text">Tu navegador no soporta las notificaciones de escritorio.</span>
+			</div>
+		<% } %>
 	</script>
 @endif

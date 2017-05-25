@@ -156,7 +156,7 @@ var PATHS = {
 		 	libsPath +'/froogaloop/froogaloop.js',
 		 	libsPath +'/mediaelement/build/mediaelement-and-player.js',
 		 	libsPath +'/imagelightbox/src/imagelightbox.js',
-		 	libsPath +'/HTML5-Desktop-Notifications/dist/Notification.js',
+		 	libsPath +'/notify/notification.js',
 		 	libsPath +'/select2/dist/js/select2.js',
 		 	libsPath +'/select2/dist/js/i18n/es.js',
 		 	libsPath +'/cldrjs/dist/cldr.js',

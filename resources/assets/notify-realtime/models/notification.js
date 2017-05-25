@@ -13,6 +13,7 @@ exports = module.exports = function (app, mongoose) {
 		deliveredBy: [{type: Schema.Types.ObjectId, ref: 'User'}],
 		readBy: [{type: Schema.Types.ObjectId, ref: 'User'}],
 		deletedBy: [{type: Schema.Types.ObjectId, ref: 'User'}],
+		openedBy: [{type: Schema.Types.ObjectId, ref: 'User'}],
 		// read: { type: Boolean, 'default': false },
 		isGlobal: { type: Boolean, 'default': false },
 		created: { type: Date, 'default': Date.now() },
@@ -34,21 +35,21 @@ exports = module.exports = function (app, mongoose) {
 	*/
 	notificationSchema.statics.findResource = function (notify, user) {
 
-		if(!notify.resource || !notify.module) return false;
-
 		var notifyQuery = this.findOne({
 
-			resource: notify.resource,
-			module: notify.module,
+			resource: notify.resource || null,
+			module: notify.module || null,
+			institution: notify.institution,
 			readBy: { $nin: [user] },
 			deletedBy: { $nin: [user] },
 			receivedBy: { $in: [user] },
-			type: notify.type
+			type: { $in: [3,4] },
+			$and: [ { type: notify.type } ]
 
-		}, 'title deliveredBy')
+		}, 'title type resource module deliveredBy')
 		.populate(
 			'deliveredBy',
-			'name nickname avatar cod -_id'
+			'name nickname avatar cod'
 		)
 		.exec(function (err) {
 			if(err) return console.log( 'Error when retrieve a notification::', err );
@@ -68,7 +69,8 @@ exports = module.exports = function (app, mongoose) {
 	*/
 	notificationSchema.statics.getNotsNCount = function (user, settings, done) {
 		// Query notifications
-		var Notification = this,
+		var _return = null,
+			Notification = this,
 			notificationsUser = {},
 			notifyCount = 0,
 			notifyQuery = Notification.find({
@@ -77,7 +79,8 @@ exports = module.exports = function (app, mongoose) {
 			}, 'title content image deliveredBy isGlobal created readBy institution url type').where(settings.where),
 			countQuery = Notification.find({
 				$or: [{"receivedBy": user}, {isGlobal:true}],
-				deletedBy: { $nin: [user] }
+				deletedBy: { $nin: [user] },
+				openedBy: { $nin: [user] }
 			}, 'title content image deliveredBy isGlobal created readBy institution url type').where(settings.where);
 
 
@@ -131,9 +134,11 @@ exports = module.exports = function (app, mongoose) {
 				});
 		});
 
-		return ( notifyQuery.then(function () {
-			return [notificationsUser, notifyCount];
-		}) );
+		notifyQuery.then(function () {
+			_return = [notificationsUser, notifyCount];
+		});
+
+		return _return;
 	};
 
 	var Notification = mongoose.model('Notification', notificationSchema);

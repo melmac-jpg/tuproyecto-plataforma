@@ -7,9 +7,9 @@ use Illuminate\Http\Request;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
-use Auth, Lang, Log, DB, TuProyecto, Input;
+use Auth, Lang, Log, DB, TuProyecto, Input, SendEmail;
 
-use App\Producto, App\ClaseProducto, App\Compra, App\DetalleCompra, App\Estado, App\DetalleVoucher;
+use App\RegistroSesion, App\Producto, App\ClaseProducto, App\Compra, App\DetalleCompra, App\Estado, App\DetalleVoucher, App\Usuario;
 
 class OfertaController extends Controller
 {
@@ -61,6 +61,11 @@ class OfertaController extends Controller
                     abort(404);
                 }
 
+				$seller = Usuario::find($product->codigo_usuario);
+				if(!$seller instanceof Usuario){
+					abort(404);
+				}
+
                 // Only units to validate product classes that require it
                 if($class->manejo_unidades) {
                     if( intval($request->unidades) === 0) {
@@ -78,14 +83,25 @@ class OfertaController extends Controller
 					$purchase->codigo_producto = $product->codigo_producto;
 					$purchase->valor_total_compra = $request->precio_oferta;
 					if($class->manejo_unidades) {
-                        $purchase->unidad_producto = intval($request->unidades);
-                    }
+						$purchase->unidad_producto = intval($request->unidades);
+					}
 					$purchase->codigo_usuario = Auth::user()->codigo_usuario;
-					$purchase->seg_codigo_usuario = $product->codigo_usuario;
+					$purchase->seg_codigo_usuario = $seller->codigo_usuario;
 					$purchase->codigo_estado = Estado::getState('offer');
 					$purchase->fecha_compra = date('Y-m-d');
 					$purchase->hora_compra = date('H:i:s');
+					$purchase->codigo_institucion = RegistroSesion::getInstitution();
 					$purchase->save();
+
+					// Send notification
+					$data = [];
+					$data['_template'] = 'emails.marketplace.offer';
+					$data['_inst'] = RegistroSesion::getInstitution();
+					$data['_subject'] = 'Oferta';
+					$data['_to'] = $seller->correo_electronico;
+					$data['_to_name'] = ucwords(strtolower($seller->nombre_usuario));
+					$data['_url_action'] = route('marketplace.ventas.index');
+					SendEmail::notification($data);
 
 					// Commit Transaction
 					DB::commit();

@@ -11,8 +11,8 @@
 				</a>
 			</li>
 			<li>
-				<a href="<%- window.Misc.urlFull(Route.route('usuario.nickname', {nickname: _.flatten([deliveredBy])[0].nickname})) %>" title="<%- window.Misc.strToNickname(_.flatten([deliveredBy])[0].nickname) %>" class="toNotifyLink text-md dark-text normal-text"><%- _.flatten([deliveredBy])[0].name %></a>
-				<div class="text-xmd gray-dark-text lighter-text"><%- content %></div>
+				<a href="<%- window.Misc.urlFull(Route.route('usuario.nickname', {nickname: _.flatten([deliveredBy])[0].nickname})) %>" title="<%- window.Misc.strToNickname(_.flatten([deliveredBy])[0].nickname) %>" class="toNotifyLink text-xmd dark-text normal-text"><%- _.flatten([deliveredBy])[0].name %></a>
+				<div class="text-xmd gray-dark-text"><%- content %></div>
 			</li>
 		</ul>
 		<a href="#" title="Quitar notificación" class="remove-notify content-close">&times;</a>
@@ -26,7 +26,7 @@
 					<img src="<%- image %>" alt="<%- title %>" class="image-item-notify">
 				</li>
 				<li>
-					<div class="description-item-notify text-md gray-dark-text lighter-text"><%- content %></div>
+					<div class="description-item-notify text-xmd gray-dark-text"><%- content %></div>
 					<ul class="sub-items-notification inline-list-items">
 						<li><i class="mdi mdi-clipboard-text mdi-16 sky-blue vcenter"></i></li>
 						<li><span class="text-sm gray-base-text thin-text"><%- window.moment(created).fromNow() %></span></li>
@@ -45,8 +45,8 @@
 					<img src="<%- _.flatten([deliveredBy])[0].avatar %>" alt="<%- window.Misc.strToNickname(_.flatten([deliveredBy])[0].nickname) %>" class="rounded-img size45" onerror="imageDefault(this, '{{ config('tuproyecto.avatar_image') }}')">
 				</li>
 				<li>
-					<span class="text-md dark-text normal-text linear-span"><%- title %></span>
-					<div class="description-item-notify text-md gray-dark-text lighter-text"><%- content %></div>
+					<span class="text-xmd dark-text normal-text linear-span"><%- title %></span>
+					<div class="description-item-notify text-xmd gray-dark-text"><%- content %></div>
 					<ul class="sub-items-notification inline-list-items">
 						<% if(type == window._tp.typeNotify['like']) { %>
 							<li><i class="mdi mdi-thumb-up mdi-16 sky-blue vcenter"></i></li>
