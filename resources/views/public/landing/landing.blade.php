@@ -297,12 +297,9 @@
 					@endif
 				@endforeach
 			@endif
-<<<<<<< HEAD
-			@include('public.landing.institutions.coomeva')
 
-=======
-			{{-- @include('public.landing.institutions.selectrain') --}}
->>>>>>> be14921d4cb170c7bc5b7f8615005dbd974dab5d
+			@include('public.landing.institutions.selectrain')
+
 		</div>
 
 		{{-- Footer --}}

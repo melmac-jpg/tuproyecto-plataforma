@@ -5,7 +5,7 @@
 				<div class="banner-intro-grandbox">
 					<div class="banner-intro-text-box text-center">
 						<h1 class="banner-intro-text text-center">Make recruiting your competitive advantage</h1>
-						<a href="#" class="button large thin-text button-inst-secondary radius btn-lowerc text-center">REGISTRARME</a>
+						<a href="/register" class="button large thin-text button-inst-secondary radius btn-lowerc text-center">REGISTRARME</a>
 					</div>
 				</div>
 			</div>
@@ -19,7 +19,7 @@
         	<div class="paragraph-vpadding-top">
 	        	<h3 class="title-medium selectrain-recruiting-title">Aenean mattis rhoncus justo.</h3>
 				<p class="text-paragraph-small selectrain-recruiting-paragraph paragraph-vpadding-both">Morbi vitae pulvinar magna, id blandit diam. Ut et elit eu nisl finibus blandit molestie sit amet metus.</p>
-				<a href="#" class="button large thin-text button-inst-secondary radius btn-lowerc">Descargar</a>
+				<a href="#" class="button large thin-text button-inst-secondary radius btn-lowerc">Saber más</a>
 				<a href="" class="selectrain-recruiting-subtitle landing-color-secondary">Aenean mattis rhoncus justo a ornare</a>
 			</div>
 		</div>
@@ -56,7 +56,7 @@
 							<div class="item-wrap-list radius text-center intro-boxes">
 								<img class="services-icons-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/selectrain/selectrain-icon-2.png" alt="">
 								<div class="title-box">
-									<h5 class="title-small title-intro-boxes">Implementacion y entrenamiento</h5>
+									<h5 class="title-small title-intro-boxes">Implementación y entrenamiento</h5>
 								</div>
 							</div>
 						</a>
@@ -66,7 +66,7 @@
 							<div class="item-wrap-list radius text-center intro-boxes">
 								<img class="services-icons-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/selectrain/selectrain-icon-3.png" alt="">
 								<div class="title-box">
-									<h5 class="title-small title-intro-boxes">Migracion de datos</h5>
+									<h5 class="title-small title-intro-boxes">Migración de datos</h5>
 								</div>
 							</div>
 						</a>
@@ -160,7 +160,7 @@
 			<div class="mobile-12 tablet-12 medium-8 columns">
 				<h3 class="title-medium selectrain-reg-title">Nam accumsan augue id lacus</h3>
 				<p class="text-paragraph-medium">Sed at efficitur arcu, blandit gravida odio. Nam accumsan augue id lacus sollicitudin accumsan id non nisi. Nunc eget pharetra risus. Praesent in aliquet ligula. Etiam laoreet lobortis ullamcorper. Donec nisl magna, iaculis fermentum ultricies ut, viverra quis metus.</p>
-				<a href="#" class="button medium thin-text button-inst-secondary radius btn-lowerc">REGISTRARME</a>
+				<a href="/register" class="button medium thin-text button-inst-secondary radius btn-lowerc">REGISTRARME</a>
 			</div>
 		</div>
 	</div>

@@ -23036,10 +23036,10 @@ ul.pagination {
   /* line 974, ../../resources/assets/sass/site/_base.scss */
   .next-events-top-section table.data-info-events a {
     color: #000000; }
-    /* line 21, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+    /* line 21, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
     .next-events-top-section table.data-info-events a:focus {
       color: #555555; }
-    /* line 24, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+    /* line 24, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
     .next-events-top-section table.data-info-events a:hover {
       color: #555555; }
   /* line 978, ../../resources/assets/sass/site/_base.scss */
@@ -24279,13 +24279,13 @@ ul.pagination {
   .description-wysiwyg a {
     color: #001FF4;
     text-decoration: none; }
-    /* line 18, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+    /* line 18, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
     .description-wysiwyg a:visited {
       color: #750149; }
-    /* line 24, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+    /* line 24, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
     .description-wysiwyg a:hover {
       color: #001FF4; }
-    /* line 4, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+    /* line 4, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
     .description-wysiwyg a:hover, .description-wysiwyg a:focus {
       text-decoration: underline; }
 
@@ -24323,10 +24323,10 @@ ul.pagination {
     text-decoration: none;
     text-decoration: underline;
     cursor: auto; }
-    /* line 18, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+    /* line 18, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
     .wysiwyg-container .wysiwyg-editor a:visited {
       color: #3199D3; }
-    /* line 4, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+    /* line 4, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
     .wysiwyg-container .wysiwyg-editor a:hover, .wysiwyg-container .wysiwyg-editor a:focus {
       text-decoration: underline; }
 
@@ -24931,7 +24931,7 @@ input.wysiwyg-input {
       color: #999999 !important;
       font-weight: 200;
       text-decoration: none; }
-      /* line 4, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+      /* line 4, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
       .tp-dropdown .drop-footer a:hover, .tp-dropdown .drop-footer a:focus {
         text-decoration: underline; }
   /* line 2248, ../../resources/assets/sass/site/_base.scss */
@@ -44443,25 +44443,25 @@ form input, form textarea, form select {
   /* line 456, ../../resources/assets/sass/material/module/_forms.scss */
   form input:focus, form textarea:focus, form select:focus {
     outline: none; }
-  /* line 61, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 61, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:-moz-placeholder, form textarea:-moz-placeholder, form select:-moz-placeholder {
     font-size: 0.875rem;
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 64, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 64, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input::-moz-placeholder, form textarea::-moz-placeholder, form select::-moz-placeholder {
     font-size: 0.875rem;
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 67, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 67, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:-ms-input-placeholder, form textarea:-ms-input-placeholder, form select:-ms-input-placeholder {
     font-size: 0.875rem;
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 56, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 56, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input::-webkit-input-placeholder, form textarea::-webkit-input-placeholder, form select::-webkit-input-placeholder {
     font-size: 0.875rem;
     font-weight: 200;
@@ -49048,7 +49048,7 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
   /* line 51, ../../resources/assets/sass/landing/module/_modals.scss */
   #modal-login-email ul.links-recoverpass > li a {
     text-decoration: none; }
-    /* line 4, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+    /* line 4, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
     #modal-login-email ul.links-recoverpass > li a:hover, #modal-login-email ul.links-recoverpass > li a:focus {
       text-decoration: underline; }
 
@@ -57149,7 +57149,7 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
   /* line 6, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-galardon-section.scss */
   #wrapper-land.wrapper-redcoo #main-land #coomeva-galardon-section .coomeva-galardon-boxes {
     background-color: #FFFFFF;
-    padding-top: 2.875rem;
+    padding-top: 2.1875rem;
     padding-bottom: 0.625rem;
     -moz-box-shadow: none;
     -webkit-box-shadow: none;
@@ -57169,7 +57169,7 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
       height: 103px;
       min-width: 139px;
       min-height: auto;
-      margin-bottom: 3.125rem; }
+      margin-bottom: 1.25rem; }
     /* line 25, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-galardon-section.scss */
     #wrapper-land.wrapper-redcoo #main-land #coomeva-galardon-section .coomeva-galardon-boxes .galardon-title-box {
       margin-top: 0;
@@ -57186,7 +57186,7 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
         vertical-align: middle;
         display: table-cell; }
         /* line 39, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-galardon-section.scss */
-        #wrapper-land.wrapper-redcoo #main-land #coomeva-galardon-section .coomeva-galardon-boxes .galardon-title-box .galardon-title em {
+        #wrapper-land.wrapper-redcoo #main-land #coomeva-galardon-section .coomeva-galardon-boxes .galardon-title-box .galardon-title b {
           font-weight: 100; }
   /* line 46, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-galardon-section.scss */
   #wrapper-land.wrapper-redcoo #main-land #coomeva-galardon-section .text-paragraph-medium {
@@ -57805,6 +57805,14 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
     font-size: 0.875rem;
     display: block;
     margin-top: 1.5625rem; }
+  @media only screen and (min-width: 40.063em) and (max-width: 61.25em), only screen and (max-width: 40em), only screen and (min-width: 0) and (max-width: 30em) {
+    /* line 22, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-recruiting.scss */
+    #wrapper-land.wrapper-selectrain #main-land #selectrain-recruiting .selectrain-recruiting-title, #wrapper-land.wrapper-selectrain #main-land #selectrain-recruiting .selectrain-recruiting-paragraph, #wrapper-land.wrapper-selectrain #main-land #selectrain-recruiting .selectrain-recruiting-subtitle {
+      text-align: center; } }
+@media only screen and (min-width: 40.063em) and (max-width: 61.25em), only screen and (max-width: 40em), only screen and (min-width: 0) and (max-width: 30em) {
+  /* line 29, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-recruiting.scss */
+  #wrapper-land.wrapper-selectrain #main-land #selectrain-recruiting {
+    text-align: center; } }
 
 /* line 2, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-getstarted-services.scss */
 #wrapper-land.wrapper-selectrain #main-land #selectrain-getstarted-services {
@@ -57880,7 +57888,7 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
 
 /* line 3, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-institution-register.scss */
 #wrapper-land.wrapper-selectrain #main-land #selectrain-institution-register {
-  background-color: #F5F5F5; }
+  background-color: #FFFFFF; }
   /* line 6, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-institution-register.scss */
   #wrapper-land.wrapper-selectrain #main-land #selectrain-institution-register .selectrain-reg-video {
     margin-top: 0.625rem; }
