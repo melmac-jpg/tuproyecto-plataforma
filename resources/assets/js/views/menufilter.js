@@ -205,6 +205,7 @@ app || (app = {});
 						type : '',
 						category: '',
 						grade: '',
+						name: '',
 						dataFilter: ''
 					};
 

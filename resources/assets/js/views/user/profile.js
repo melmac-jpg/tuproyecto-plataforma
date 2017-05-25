@@ -13,6 +13,7 @@ app || (app = {});
 
         el: '#user-content',
         template: _.template( ($('#user-profile-tpl').html() || '') ),
+        templateDeskNotify: _.template( ($('#desktop-notify-permission-tpl').html() || '') ),
         events: {
             'click .get-databasic-user': 'onGetDataBasic',
             'click .get-wall-user': 'onGetWall',
@@ -24,7 +25,8 @@ app || (app = {});
             'click .get-product-user': 'onGetProducts',
             // 'click .get-surveys-user': 'onGetSurveys',
             'click #change-photo-user': 'onChangeAvatar',
-            'click #request-mentoring': 'onRequestMentoring'
+            'click #request-mentoring': 'onRequestMentoring',
+            'click .request-permission-notify': 'onPermissionNotify'
         },
         parameters: {
             tab: 'muro',
@@ -66,6 +68,7 @@ app || (app = {});
             this.userNetworkList = new app.UserNetworkList();
             this.pendingFriendshipList = new app.UserNetworkList();
             this.marketPlaceList = new app.MarketPlaceList();
+            this.notifyPermissionLevel = Notification.permission;
 
 
             this.configAvatar = {
@@ -130,6 +133,7 @@ app || (app = {});
             this.$wrapperPendingFriendship = this.$('#pending-users-confirm');
             this.$wrapperUserMessage = this.$('#user-messages');
             this.$wrapperProduct = this.$('#user-product');
+            this.$wrapperPermissionNotify = this.$('#stage-permission-notification');
 
             // overwrite model id attribute
             if( this.model.changed.codigo_usuario !== undefined ) {
@@ -140,6 +144,9 @@ app || (app = {});
 
             // Instance views tabs content
             this.referenceToViews();
+
+            // render template permission notification
+            this.$wrapperPermissionNotify.html( this.templateDeskNotify({permissionLevel : this.notifyPermissionLevel}) );
         },
 
         /**
@@ -626,13 +633,13 @@ app || (app = {});
             }
 
             $(content).addClass('active')
-                           .siblings('.content').removeClass('active');
+                      .siblings('.content').removeClass('active');
         },
         // ---------End of event handler for tabs content------------------
 
         //-----------------------------------------------------------------
 
-        //---------Functions and Event handler for user profile image------
+        //---------Functions and event handler for user profile image------
         /**
         * open modal for edit or change avatar
         */
@@ -1046,7 +1053,7 @@ app || (app = {});
             window.Misc.showAlertBox( confCrop );
          },
 
-         /**
+        /**
         * Event request mentoring
         */
         onRequestMentoring: function (e) {
@@ -1062,6 +1069,25 @@ app || (app = {});
             requestMentoring.ready();
 
             this.$modalBase.foundation('reveal', 'open');
+        },
+
+        /**
+		* request permission for desktop notification
+        */
+        onPermissionNotify: function (e) {
+        	e.preventDefault();
+
+        	var _this = this;
+
+        	if( this.notifyPermissionLevel !== 'granted' ) {
+
+        		// render template permission notification
+            	this.$wrapperPermissionNotify.html( this.templateDeskNotify({permissionLevel : 'waiting'}) );
+
+				Notification.requestPermission(function (permission) {
+					_this.$wrapperPermissionNotify.html( _this.templateDeskNotify({permissionLevel : permission}) );
+				});
+			}
         }
    });
 

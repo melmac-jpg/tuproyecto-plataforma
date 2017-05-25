@@ -190,7 +190,8 @@ app || (app = {});
                         el: '#project-interests-container',
                         collection: _this.parameters['interests'],
                         parameters: {
-                            'codigo_usuario': _this.parameters['user']
+                            'codigo_usuario': _this.model.get('codigo_usuario'),
+							'creator': _this.model.get('creator')
                         }
                     };
 

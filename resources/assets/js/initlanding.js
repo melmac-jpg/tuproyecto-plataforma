@@ -397,6 +397,7 @@ var app = app || {};
 					verticalSwiping: true,
 					asNavFor: '.slick-content',
 					focusOnSelect: true,
+					swipeToSlide: true,
 					responsive: [
 						// {
 						// 	breakpoint: 1440,

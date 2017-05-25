@@ -11,7 +11,6 @@ use App\Curso, App\AdjuntoCurso;
 
 class AdjuntoCursoController extends Controller
 {
-
     /**
      * Instantiate a new AdjuntoCursoController instance.
      */

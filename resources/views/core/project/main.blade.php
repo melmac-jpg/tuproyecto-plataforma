@@ -16,28 +16,77 @@
 				<span class="title-side-nav text-sm">Filtrar el contenido</span>
 			</a>
 
-			<div id="slide-out" class="content-filters-sidemenu scroll-general-v">
+			<div id="slide-out" class="content-filters-sidemenu">
 				{!! Form::open(array('url' => null, 'method' => 'POST', 'id' => 'form-filters-project'))  !!}
 					<ul class="side-nav-slide">
-						{{-- <li>
-							<input type="checkbox" name="type" id="type-trending" value="trending" class="check-filter filled-in" <%- type == 'trending' ? 'checked' : '' %> >
-							<label for="type-trending">
-								Destacados
-								<i class="right mdi mdi-star mdi-18"></i>
-							</label>
-						</li> --}}
-
-						<li><span class="title-side-nav text-sm">Filtrar por Categoria</span></li>
 						<li>
-							<input type="radio" name="category" id="category-all" value="" class="check-filter with-gap" <%- category == '' ? 'checked' : '' %> >
-							<label for="category-all">Todos</label>
+							<div class="row">
+								<div class="small-12 columns input-field">
+									<input type="text" name="name" id="nombre_producto" value="<%- name %>" class="keyup-search">
+									<label for="nombre_producto">{{ transtp('entities.filters.project') }}</label>
+								</div>
+							</div>
 						</li>
-						@foreach( App\CategoriaProyecto::getCategories() as $key => $value)
-							<li>
-								<input type="radio" name="category" id="category-{{ $key }}" value="{{ $key }}" class="check-filter with-gap" <%- category == '{{ $key }}' ? 'checked' : '' %> >
-								<label for="category-{{ $key }}">{{ $value }}</label>
-							</li>
-						@endforeach
+						<li>
+							<div class="row">
+								<div class="small-12 columns input-field">
+									<select name="city" class="browser-default choice-select-deselect change-choice" data-placeholder="Seleccione una ubicación" placeholder="Seleccione una ubicación">
+										<option value="">Seleccione una ubicación</option>
+										@foreach( App\Ciudad::getCities() as $city)
+											<option value="{{ $city->key }}" <%- typeof(city) !== 'undefined' && city == '{{ $city->key }}' ? 'selected': ''%> >{{ $city->value }}</option>
+										@endforeach
+									</select>
+									<label>Ciudad:</label>
+								</div>
+							</div>
+						</li>
+						<li>
+							<div class="row">
+								<div class="small-12 columns input-field">
+									<select name="program" id="program" class="change-choice" required data-placeholder="Selecciona una convocatoria" placeholder="Selecciona una convocatoria">
+										<option value="">Selecciona una convocatoria</option>
+										@foreach( App\Convocatoria::getProgramList() as $value)
+											<option value="{{ $value->key }}" <%- typeof(program) !== 'undefined' && program == '{{ $value->key }}' ? 'selected': ''%>>{{ $value->value}}</option>
+										@endforeach
+									</select>
+									<label>Convocatoria:</label>
+								</div>
+							</div>
+						</li>
+						<li>
+							<div class="row">
+								<div class="small-12 columns input-field">
+									<select id="stage" name="stage" class="change-choice" required data-placeholder="{{ transtp('entities.project.placeholder.stage') }}" placeholder="{{ transtp('entities.project.placeholder.stage') }}">
+										<option value="">Todos</option>
+										@foreach( App\EtapaProyecto::getStages() as $value)
+											<option value="{{ $value->codigo_etapa_proyecto }}" <%- typeof(stage) !== 'undefined' && stage == '{{ $value->codigo_etapa_proyecto }}' ? 'selected': ''%>>{{ $value->nombre_etapa_proyecto }}</option>
+										@endforeach
+									</select>
+									<label>{{ transtp('entities.project.stage') }}:</label>
+								</div>
+							</div>
+						</li>
+						<li>
+							<div class="row">
+								<div class="small-12 columns input-field">
+									<select id="category" name="category" class="change-choice" data-placeholder="{{ transtp('entities.project.placeholder.industry') }}" placeholder="{{ transtp('entities.project.placeholder.industry') }}" required>
+										<option value="">Todos</option>
+										@foreach( App\CategoriaProyecto::getCategoriesList() as $value )
+											<option value="{{ $value->key }}" <%- category == '{{ $value->key }}' ? 'selected' : ''%> >{{ $value->value }}</option>
+										@endforeach
+									</select>
+									<label>{{ transtp('entities.project.industry') }}:</label>
+								</div>
+							</div>
+						</li>
+						<li class="divider"></li>
+						<li>
+							<div class="row">
+								<div class="mobile-12 small-11 small-centered columns">
+									<a href="#" class="clean-filters button xsmall inst-secondary-outline expand radius btn-clean-margin btn-lowerc">Borrar todos los filtros</a>
+								</div>
+							</div>
+						</li>
 					</ul>
 				{!! Form::close() !!}
 			</div>
@@ -77,7 +126,7 @@
 								<a href="<%- Route.route('proyecto.tipo', {'type': 'proyectos'}) %>" title="Proyectos">Proyectos</a>
 							</li>
 							<li class="tab-title <%- type == 'micontenido' ? 'active' : '' %>">
-								<a href="<%- Route.route('proyecto.tipo', {'type': 'micontenido'}) %>" title="Mi contenido"><i class="mdi mdi-clipboard-text mdi-21 vcenter icon-tab"></i>Mi contenido</a>
+								<a href="<%- Route.route('proyecto.tipo', {'type': 'micontenido'}) %>" title="{{ transtp('entities.mycontent') }}"><i class="mdi mdi-clipboard-text mdi-21 vcenter icon-tab"></i>{{ transtp('entities.mycontent') }}</a>
 							</li>
 						</ul>
 					</div>
@@ -102,8 +151,8 @@
 								<div class="row">
 									<div class="small-12 columns">
 										<ul class="settings-section-browse">
-											<li>
-												<ul class="views-filter-nav">
+											<li class="has-image no-wrap">
+												<ul class="views-filter-nav inline-list-grid no-spacing">
 													<li class="<%- dataFilter.v == 'list' ? 'active' : '' %>">
 														<a href="<%- Route.route( 'proyecto.index', jQuery.extend({}, dataFilter, {'v': 'list'}) ) %>" title="Ver en lista" class="">
 															<i class="mdi mdi-format-list-bulleted"></i>
@@ -115,6 +164,9 @@
 														</a>
 													</li>
 												</ul>
+											</li>
+											<li>
+												<div class="wrap-result-count">{{-- Render browse result count template --}}</div>
 											</li>
 										</ul>
 										<% if(dataFilter.v !== undefined) { %>
@@ -331,6 +383,14 @@
 											{{-- Render info summary --}}
 										</div>
 									</li>
+									<% if( !_.isUndefined(cargo_entidad) &&  !_.isNull(cargo_entidad)) { %>
+										<li>
+											<h6 class="dark-text bold-header">{{ transtp('entities.project.appointment') }}</h6>
+											<div id="project-appointment-container">
+												<span class="project-top-info-item text-md field-text"><%- cargo_entidad %></span>
+											</div>
+										</li>
+									<% } %>
 									<li>
 										<h6 class="dark-text bold-header">{{ transtp('entities.project.industry') }}</h6>
 										<div id="project-industry-container" class="editable-item">
@@ -419,8 +479,8 @@
 														</ul>
 													</li>
 							 						<li>
-														<a href="#" title="Eliminar" class="text-sm gray-dark-text normal-text on-remove-project">
-							 								<i class="mdi mdi-delete-forever mdi-21 gray-base-text vcenter"></i>Eliminar emprendimiento
+														<a href="#" title="{{ transtp('entities.remove') }}" class="text-sm gray-dark-text normal-text on-remove-project">
+							 								<i class="mdi mdi-delete-forever mdi-21 gray-base-text vcenter"></i>{{ transtp('entities.remove') }}
 														</a>
 													</li>
 												</ul>
@@ -498,7 +558,11 @@
 												<div class="wrapper-description-project project-bottom-info-item">
 													{{-- Render info description--}}
 												</div>
+												<% if( !_.isUndefined(descripcion_adicional_usuario) &&  !_.isNull(descripcion_adicional_usuario)) { %>
+													<div><%= descripcion_adicional_usuario %></div>
+												<% } %>
 											</div>
+
 
 											<div id="project-interests-container" class="editable-item">
 												<h5 class="title-panel-single dark-text text-left clearfix">

@@ -10,7 +10,7 @@ use TuProyecto;
 
 use Request, View, Response, App, Auth, Input;
 
-use App\Convocatoria, App\OrientacionConvocatoria, App\Usuario, App\RegistroFaseUsuario, App\Estado;
+use App\Convocatoria, App\OrientacionConvocatoria, App\Usuario, App\RegistroConvocatoria, App\Estado;
 
 class ConvocatoriaController extends Controller {
 
@@ -191,14 +191,26 @@ class ConvocatoriaController extends Controller {
 			}
 
 			// Validate apply
-			$query = RegistroFaseUsuario::query();
-			$query->join('core.fase', 'registro_fase_usuario.codigo_fase', '=', 'fase.codigo_fase');
-			$query->where('registro_fase_usuario.codigo_estado', Estado::getState('active'));
-			$query->where('registro_fase_usuario.codigo_usuario', $user->codigo_usuario);
-			$query->where('fase.codigo_convocatoria', $program->codigo_convocatoria);
-			$stages = $query->get();
-			if($stages->count() > 0) {
-				return response()->json(['success' => true, 'applied' => true, 'nombre_usuario' => $user->nombre_usuario]);
+			$query = RegistroConvocatoria::query();
+			$query->where('codigo_usuario', $user->codigo_usuario);
+			$query->orderBy('codigo_registro_convocatoria', 'desc');
+			$register = $query->first();
+
+			if($register instanceof RegistroConvocatoria)
+			{
+				if(!$program->permanente_convocatoria) {
+					return response()->json(['success' => true, 'applied' => true, 'nombre_usuario' => $user->nombre_usuario]);
+				}
+
+				if(is_null($program->tiempo_espera_nueva_aplicacion) || $program->tiempo_espera_nueva_aplicacion <= 0) {
+					return response()->json(['success' => true, 'applied' => true, 'nombre_usuario' => $user->nombre_usuario]);
+				}
+
+				// Valid days next apply
+		        $next = date('Y-m-d', strtotime("+$program->tiempo_espera_nueva_aplicacion day", strtotime($register->fecha_registro_convocatoria)));
+		        if( $next > date('Y-m-d') ) {
+					return response()->json(['success' => true, 'applied' => true, 'nombre_usuario' => $user->nombre_usuario]);
+		        }
 			}
 			return response()->json(['success' => true, 'applied' => false, 'url_nickname' => $user->nickname_usuario]);
     	}

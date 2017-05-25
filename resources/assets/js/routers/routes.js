@@ -22,9 +22,6 @@ app || (app = {});
 			'mentoria/mentores/:mentor': 'getMentorProfile',
 			'mentoria/mentores(?*queryString)': 'getMentorsMain',
 			'mentoria(?*queryString)': 'getMentorsMain',
-			// 'mentoria/:rol/sesiones/:session(?*queryString)': 'getMentoringSession',
-			// 'mentoria/:rol/sesiones/calificacion/create(?*queryString)': 'getMentoringCalificationTask',
-			// 'mentoria/:rol/sesiones/evaluacion/create(?*queryString)': 'toMentoringEvalSession',
 			'proyecto/:proyecto(/:tab)': 'getProject',
 			'proyecto(/:type)(?*queryString)': 'getProjectMain',
 			'convocatoria(/)(?*queryString)': 'getCallMain',
@@ -206,7 +203,7 @@ app || (app = {});
 		start: function () {
 			var config = { pushState: true };
 
-			if( document.domain.search(/(192.168.1.17|localhost)/gi) != '-1' )
+			if( document.domain.search(/(192.168.1.19|localhost)/gi) != '-1' )
 				config.root = '/plataforma/public/';
 
 			Backbone.history.start( config );
@@ -523,7 +520,6 @@ app || (app = {});
 				type: type,
 				dataFilter: queries
 			};
-
 
 			if ( this.projectListView instanceof Backbone.View ){
 				this.projectListView.stopListening();

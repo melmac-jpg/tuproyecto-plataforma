@@ -17,7 +17,6 @@
     "froogaloop": "~1.0.0",
     "fullcalendar": "~2.3.1",
     "globalize": "^1.1.1",
-    "HTML5-Desktop-Notifications": "html5-desktop-notifications#*",
     "imagelightbox": "imagelightbox2#^0.3.4",
     "jcrop": "~0.9.12",
     "jqcloud2": "~2.0.1",
@@ -43,7 +42,8 @@
     "foundation": "5.5.3",
     "nouislider": "^9.1.0",
     "fineuploader-dist": "fine-uploader#5.10",
-    "wnumb": "^1.1.0"
+    "wnumb": "^1.1.0",
+    "notify": "^0.0.1"
   },
   "devDependencies": {}
 }

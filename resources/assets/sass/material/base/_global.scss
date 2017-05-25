@@ -804,21 +804,24 @@ ul.format-countdown {
 	height: auto;
 
 	.quantity-value {
+		@include icon-circle(
+			$font-size: 10px,
+			$padding: rem-calc(2),
+			$color: $white,
+			$bgcolor: $alert-color,
+			$colors-custom: true,
+			$sizes-custom: true,
+			$has-transition: false
+		);
 		position: absolute;
-    bottom: -3px;
-    right: -9px;
-    background-color: #DB0010;
-    color: $white;
-    padding: rem-calc(3 6);
-    font:{
-    	size: 10px;
-    	weight: 500;
-    }
+		bottom: -3px;
+		right: -9px;
+		font-weight: 500;
 	}
 }
-
+// notification content dropdown
 .content-notifications {
-	width: rem-calc(400) !important;
+	width: rem-calc(450) !important;
 	padding: rem-calc(30 0 30) !important;
 	@include box-sizing(content-box);
 
@@ -840,9 +843,9 @@ ul.format-countdown {
 	}
 
 	.no-results-filter {
-		position: absolute;
+		// position: absolute;
 		width: 100%;
-		top: rem-calc(30);
+		// top: rem-calc(30);
 	}
 
 	ul.notifications-list {
@@ -853,6 +856,7 @@ ul.format-countdown {
 		overflow-y: auto;
 
 		> li {
+			width: 100%;
 			list-style: outside none none;
     	padding: 0px;
 
@@ -909,6 +913,7 @@ ul.format-countdown {
 				.description-item-notify {
 					line-height: normal;
 					margin-bottom: rem-calc(3);
+					word-break: break-word;
 
 					p {
 						margin-bottom: 0;
@@ -942,8 +947,8 @@ ul.format-countdown {
 
 				.wrapper-link-notify {
 					display: block;
-					padding: 0;
-					margin: 0;
+					padding: rem-calc(0 15 0 0) !important;
+					margin: 0 !important;
 
 					&:hover, &:focus {
 						text-decoration: none;

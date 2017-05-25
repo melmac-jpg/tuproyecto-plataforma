@@ -1330,7 +1330,7 @@
 
 								<div class="row">
 									<div class="small-12 columns input-field">
-										<textarea required name="comentario_evaluacion_asesoria" id="comentario_evaluacion_asesoria" cols="50" rows="2" pattern="min_char_textarea" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"></textarea>
+										<textarea required name="comentario_evaluacion_asesoria" id="comentario_evaluacion_asesoria" cols="50" rows="2" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"></textarea>
 										<label for="comentario_evaluacion_asesoria">Descripción</label>
 									</div>
 								</div>

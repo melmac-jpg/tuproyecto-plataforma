@@ -81,7 +81,7 @@
 						@foreach( App\EtapaProyecto::getStages() as $value)
 							<li>
 								<input type="checkbox" name="codigo_etapa_proyecto_{{ $value->codigo_etapa_proyecto }}" id="codigo_etapa_proyecto_{{ $value->codigo_etapa_proyecto }}" value="{{ $value->codigo_etapa_proyecto }}" class="filled-in" <%- (_.contains(stage_mentoring, {{ $value->codigo_etapa_proyecto }}) ? 'checked' : '')%> >
-								<label for="codigo_etapa_proyecto_{{ $value->codigo_etapa_proyecto }}">	
+								<label for="codigo_etapa_proyecto_{{ $value->codigo_etapa_proyecto }}">
 									{{ $value->nombre_etapa_proyecto }}
 									<span class="text-sm">{{ $value->descripcionetapa_proyecto }}</span>
 								</label>
@@ -121,7 +121,7 @@
 				@foreach( App\EtapaProyecto::getStages() as $value)
 					<li>
 						<input type="checkbox" name="codigo_etapa_proyecto_{{ $value->codigo_etapa_proyecto }}" id="codigo_etapa_proyecto_{{ $value->codigo_etapa_proyecto }}" value="{{ $value->codigo_etapa_proyecto }}" class="filled-in" <%- (_.contains(stage_mentoring, {{ $value->codigo_etapa_proyecto }}) ? 'checked' : '')%> >
-						<label for="codigo_etapa_proyecto_{{ $value->codigo_etapa_proyecto }}">	
+						<label for="codigo_etapa_proyecto_{{ $value->codigo_etapa_proyecto }}">
 							{{ $value->nombre_etapa_proyecto }}
 							<span class="text-sm">{{ $value->descripcionetapa_proyecto }}</span>
 						</label>
@@ -235,7 +235,7 @@
 
             <div class="row">
                 <div class="tablet-12 columns input-field">
-                    <textarea required name="mensaje_recomendacion" id="mensaje_recomendacion" cols="50" rows="4" pattern="min_char_textarea" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"></textarea>
+                    <textarea required name="mensaje_recomendacion" id="mensaje_recomendacion" cols="50" rows="4" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"></textarea>
                     <label for="mensaje_recomendacion">mensaje</label>
                 </div>
             </div>
@@ -285,7 +285,7 @@
 					<a href="<%- linkedin_usuario %>" title="Linkedin" class="<%- linkedin_usuario ? 'linkedin' : 'disabled' %>" target="_blank"><i class="mdi mdi-linkedin mdi-24 <%- linkedin_usuario ? 'linkedin' : '' %>" ></i></a>
 				</li>
 			</ul>
-		</div>	
+		</div>
 	</script>
 
 	<script type="text/template" id="mentor-attachment-form-tpl">

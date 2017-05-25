@@ -7,9 +7,9 @@ use Illuminate\Http\Request;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
-use Auth, Log, DB, TuProyecto, Input;
+use Auth, Log, DB, TuProyecto, Input, SendEmail;
 
-use App\RegistroSesion, App\Producto, App\ClaseProducto, App\Compra, App\DetalleCompra, App\Estado, App\DetalleVoucher, App\EntregableAcuerdo, App\TipoPagoInstitucion;
+use App\RegistroSesion, App\Producto, App\ClaseProducto, App\Compra, App\DetalleCompra, App\Estado, App\DetalleVoucher, App\EntregableAcuerdo, App\TipoPagoInstitucion, App\Usuario;
 
 class CompraController extends Controller
 {
@@ -82,6 +82,11 @@ class CompraController extends Controller
 					abort(404);
 				}
 
+				$seller = Usuario::find($product->codigo_usuario);
+				if(!$seller instanceof Usuario){
+					abort(404);
+				}
+
 				// Only units to validate product classes that require it
 				if($class->manejo_unidades) {
 					if( intval($request->get('unidades')) === 0) {
@@ -102,11 +107,22 @@ class CompraController extends Controller
 					}
 					$purchase->valor_total_compra = $product->precio_producto;
 					$purchase->codigo_usuario = Auth::user()->codigo_usuario;
-					$purchase->seg_codigo_usuario = $product->codigo_usuario;
+					$purchase->seg_codigo_usuario = $seller->codigo_usuario;
 					$purchase->codigo_estado = Estado::getState('pending');
 					$purchase->fecha_compra = date('Y-m-d');
 					$purchase->hora_compra = date('H:i:s');
+					$purchase->codigo_institucion = RegistroSesion::getInstitution();
 					$purchase->save();
+
+					// Send notification
+					$data = [];
+					$data['_template'] = 'emails.marketplace.purchase';
+					$data['_inst'] = RegistroSesion::getInstitution();
+					$data['_subject'] = 'Compra';
+					$data['_to'] = $seller->correo_electronico;
+					$data['_to_name'] = ucwords(strtolower($seller->nombre_usuario));
+					$data['_url_action'] = route('marketplace.ventas.index');
+					SendEmail::notification($data);
 
 					// Commit Transaction
 					DB::commit();
@@ -178,6 +194,7 @@ class CompraController extends Controller
 	 */
 	public function update(Request $request, $id)
 	{
+		// return $request->all();
 		if ($request->ajax()) {
 
 			// Decrypt src-params
@@ -188,6 +205,21 @@ class CompraController extends Controller
 
 			$purchase = Compra::find($codigo_compra);
 			if(!$purchase instanceof Compra) {
+				abort(404);
+			}
+
+			$purchaser = Usuario::find($purchase->codigo_usuario);
+			if(!$purchaser instanceof Usuario){
+				abort(404);
+			}
+
+			$seller = Usuario::find($purchase->seg_codigo_usuario);
+			if(!$seller instanceof Usuario){
+				abort(404);
+			}
+
+			$product = Producto::find($purchase->codigo_producto);
+			if(!$product instanceof Producto) {
 				abort(404);
 			}
 
@@ -214,6 +246,9 @@ class CompraController extends Controller
 					break;
 
 					case 'offered':
+						$data = [];
+						$data['_inst'] = RegistroSesion::getInstitution();
+
 						// Only seller
 						if(!in_array(Auth::user()->codigo_usuario, [$purchase->seg_codigo_usuario])) {
 							throw new \Exception('La oferta solo puede ser verificada por el vendedor.');
@@ -224,11 +259,25 @@ class CompraController extends Controller
 							$state_purchase = 'pending';
 							$message = transtp('marketplace.offer.confirmed');
 
+							// Send notification
+							$data['_template'] = 'emails.marketplace.offeracceptance';
+							$data['_subject'] = 'Aceptación de oferta';
+
 						}else if($request->has('confirm_offer') && !$request->confirm_offer) {
 							$purchase->codigo_estado = Estado::getState('rejected');
 							$state_purchase = 'rejected';
 							$message = transtp('marketplace.offer.rejected');
+
+							// Send notification
+							$data['_template'] = 'emails.marketplace.offerrejection';
+							$data['_subject'] = 'Rechazo de oferta';
+							$data['_product'] = $product->nombre_producto;
 						}
+
+						$data['_to'] = $purchaser->correo_electronico;
+						$data['_to_name'] = ucwords(strtolower($purchaser->nombre_usuario));
+						$data['_seller'] = ucwords(strtolower($seller->nombre_usuario));
+						SendEmail::notification($data);
 					break;
 				}
 				$purchase->save();

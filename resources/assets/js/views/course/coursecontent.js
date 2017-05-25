@@ -73,7 +73,7 @@ app || (app = {});
 			this.$el.html( this.template(attributes) );
 
 			//Init Attributes
-			this.$wrapperDiscussion = this.$('#wrapper-posts-discussion');
+			this.$wrapperDiscussion = this.$('#wrapper-course-discussion');
 			this.$wrapperUserRegistration = this.$('#side-course-students');
 
 			// init reference to sections
@@ -103,9 +103,12 @@ app || (app = {});
 				el: this.$wrapperDiscussion,
 				collection: this.discussionPostList,
 				parameters: {
-					'course': this.model.get('url_curso'),
-					'viewDiscussion': 'DiscussionPostView',
-					'viewDiscussionComment': 'CourseDiscussionCommentView'
+					'formDiscussion': '#form-discussion-course',
+					dataFilter: {
+						'course': this.model.get('url_curso')
+					}
+					// 'viewDiscussion': 'DiscussionPostView',
+					// 'viewDiscussionComment': 'CourseDiscussionCommentView'
 				}
 			});
 

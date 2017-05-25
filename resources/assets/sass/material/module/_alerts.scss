@@ -13,6 +13,10 @@ $fontsize-icon-alert: 28px !default;
 $color-icon-alert: #876d00 !default; //#685400
 $bgcolor-icon-alert: $white !default;
 
+$lightness-per: 20% !default;
+$margin-icon: 0 !default;
+$size-icon: rem-calc(18) !default;
+
 .alert-box-tp {
 
 	@include alert( transparentize($bgcolor-alert-primary, $opacity-alert) );
@@ -144,10 +148,6 @@ $bgcolor-icon-alert: $white !default;
 
 //customize alerts
 .notice-box-tp {
-	$lightness-per: 20%;
-	$margin-icon: 0;
-	$size-icon: rem-calc(18);
-
 	@include alert;
 	font: {
 		family: $font-family-sanfrancisco;
@@ -172,7 +172,7 @@ $bgcolor-icon-alert: $white !default;
 		}
 	}
 
-	.icon-alert{
+	.icon-alert {
 		display: table-cell;
 		vertical-align: top;
 		width: auto;
@@ -183,29 +183,28 @@ $bgcolor-icon-alert: $white !default;
 		@extend %font-mdi;
 	}
 
-	&.success   {
+	&.success {
 		@include alert-style($success-color);
 		@include background-image(
 			linear-gradient(scale-color($success-color, $lightness: $lightness-per),
 				$success-color)
 		);
-		.icon-alert{
-			&:before{
+		.icon-alert {
+			&:before {
 				content: mdi('check-circle-outline');
 				// content: $fa-var-check-square;
 				// color: $warning-color;
 			}
 		}
 	}
-	&.alert     {
+	&.alert {
 		@include alert-style($alert-color);
 		@include background-image(
 			linear-gradient(scale-color($alert-color, $lightness: $lightness-per),
 				$alert-color)
 		);
-		// @include
-		.icon-alert{
-			&:before{
+		.icon-alert {
+			&:before {
 				content: mdi('alert-circle-outline');
 				// content: $fa-var-times-circle;
 				// color: $warning-color;
@@ -218,8 +217,8 @@ $bgcolor-icon-alert: $white !default;
 			linear-gradient(scale-color($secondary-color, $lightness: $lightness-per),
 				$secondary-color)
 		);
-		.icon-alert{
-			&:before{
+		.icon-alert {
+			&:before {
 				content: mdi('alert-circle-outline');
 				// content: $fa-var-times-circle-o;
 				// color: $warning-color;
@@ -232,8 +231,8 @@ $bgcolor-icon-alert: $white !default;
 			linear-gradient(scale-color($warning-color, $lightness: $lightness-per),
 				$warning-color)
 		);
-		.icon-alert{
-			&:before{
+		.icon-alert {
+			&:before {
 				content: mdi('alert-outline');
 				// content: $fa-var-exclamation-triangle;
 				// color: $warning-color;
@@ -247,7 +246,7 @@ $bgcolor-icon-alert: $white !default;
 				$info-color)
 		);
 		.icon-alert{
-			&:before{
+			&:before {
 				content: mdi('information-outline');
 				// content: $fa-var-info-circle;
 				// color: $warning-color;
@@ -294,25 +293,86 @@ $bgcolor-icon-alert: $white !default;
 		line-height: 1;
 	}
 
+	> span {
+		display: table-cell;
+		vertical-align: top;
+		width: 100%;
+		line-height: 1.3;
+		padding: {
+			left: rem-calc(5);
+		}
+	}
+
+	.icon-alert {
+		display: table-cell;
+		vertical-align: top;
+		width: auto;
+		margin: $margin-icon;
+		font: {
+			size: $size-icon;
+		}
+		@extend %font-mdi;
+	}
+
 	&.success   {
 		border-color: $success-color;
 		color: $success-color;
+
+		.icon-alert {
+			&:before {
+				content: mdi('check-circle-outline');
+				// content: $fa-var-check-square;
+				// color: $warning-color;
+			}
+		}
 	}
 	&.alert     {
 		border-color: $alert-color;
 		color: $alert-color;
+
+		.icon-alert {
+			&:before {
+				content: mdi('alert-circle-outline');
+				// content: $fa-var-times-circle;
+				// color: $warning-color;
+			}
+		}
 	}
 	&.secondary {
 		border-color: $secondary-color;
 		color: $secondary-color;
+
+		.icon-alert {
+			&:before {
+				content: mdi('alert-circle-outline');
+				// content: $fa-var-times-circle-o;
+				// color: $warning-color;
+			}
+		}
 	}
 	&.warning {
 		border-color: $warning-color;
 		color: $warning-color;
+
+		.icon-alert {
+			&:before {
+				content: mdi('alert-outline');
+				// content: $fa-var-exclamation-triangle;
+				// color: $warning-color;
+			}
+		}
 	}
 	&.info {
-		border-color: $info-color;
-		color: $info-color;
+		border-color: scale-color($info-color, $lightness: -20%);
+		color: scale-color($info-color, $lightness: -20%);
+
+		.icon-alert{
+			&:before {
+				content: mdi('information-outline');
+				// content: $fa-var-info-circle;
+				// color: $warning-color;
+			}
+		}
 	}
 	&.gray-base {
 		border-color: $gray-base;

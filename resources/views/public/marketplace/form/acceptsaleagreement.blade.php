@@ -63,13 +63,33 @@
 		</div>
 	</div>
 
+	<div class="row">
+		<div class="small-12 columns">
+			<h4 class="thin-header sky-blue-text">Equipo de trabajo</h4>
+			<table id="sale-agreement-workteam" class="table-content no-border striped align-top responsive-table">
+				<thead>
+					<tr>
+						<th style="width:40%" class="sky-blue-text">Nombre</th>
+						<th style="width:30%" class="sky-blue-text">Cargo</th>
+						<th style="width:30%" class="sky-blue-text">Datos</th>
+					</tr>
+				</thead>
+				<tbody class="gray-light-alt-bg">
+					{{-- Render items adviser:id = item-agreement-sale-workteam-tpl --}}
+				</tbody>
+			</table>
+			<br/><br/>
+		</div>
+	</div>
+
 	<div class="panel-detail gray-light-alt-bg">
 		<table class="table-content responsive-table">
 			<thead>
 				<tr>
-					<th class="sky-blue-text" style="width:40%">Servicio</th>
-					<th class="sky-blue-text" style="width:30%">Valor unidad</th>
-					<th class="sky-blue-text" style="width:30%">Valor empresario</th>
+					<th class="sky-blue-text" style="width:31%">Servicio</th>
+					<th class="sky-blue-text" style="width:23%">Valor unidad</th>
+					<th class="sky-blue-text" style="width:23%">Valor empresario</th>
+					<th class="sky-blue-text" style="width:23%">Total</th>
 				</tr>
 			</thead>
 			<tbody>
@@ -77,10 +97,6 @@
 					<td><%- sale.nombre_producto %></td>
 					<td><%- window.copCurrencyF.to(parseFloat(sale.valor_total_compra)) %></td>
 					<td><%- window.copCurrencyF.to(0) %></td>
-				</tr>
-				<tr>
-					<th class="dark-text">Total</th>
-					<td>&nbsp;</td>
 					<td><%- window.copCurrencyF.to(parseFloat(sale.valor_total_compra)) %></td>
 				</tr>
 			</tbody>

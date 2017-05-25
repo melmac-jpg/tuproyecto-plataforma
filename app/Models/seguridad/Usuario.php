@@ -630,6 +630,28 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 
    	}
 
+	public static function getUserByEntity($codigo_usuario)
+	{
+		return Usuario::select(
+				'usuario.identificacion_usuario as entity_id',
+				'usuario.biografia_usuario as entity_description',
+				DB::raw("(owner.nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '')) as user_name"),
+				'usuario.codigo_usuario',
+				'usuario.nickname_usuario',
+				'ciudad.nombre_ciudad',
+				'owner.correo_electronico',
+				'persona.genero_persona',
+				'owner.fecha_nacimiento_usuario',
+				'owner.codigo_usuario as owner_id'
+			)
+			->join('core.entidad','usuario.codigo_usuario','=','entidad.codigo_usuario')
+			->join('seguridad.usuario as owner','entidad.seg_codigo_usuario','=','owner.codigo_usuario')
+			->join('core.persona','owner.codigo_usuario','=','persona.codigo_usuario')
+			->join('core.ciudad','owner.codigo_ciudad','=','ciudad.codigo_ciudad')
+			->where('usuario.codigo_usuario', '=', $codigo_usuario)
+			->first();
+	}
+
    	public function getName()
    	{
    		$name = $this->attributes['nombre_usuario'];

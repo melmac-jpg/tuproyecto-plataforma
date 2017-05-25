@@ -1,10 +1,10 @@
 @extends('reports.layout', ['title' => $title, 'type' => 'PDF'])
 @section('content')
 <table class="rtable" border="0" cellspacing="0" cellpadding="0">
-    <tbody>        
+    <tbody>
         <tr>
             <th class="center titleespecial">CARTA DE COMPROMISO SUSCRITA POR {{ $data->nombre_representante_legal }} {{ $data->apellidos_representante_legal }}  A FAVOR DEL BANCO DE COMERCIO EXTERIOR DE COLOMBIA S.A. - BANCÓLDEX, QUIEN ACTÚA COMO ADMINISTRADOR DE LA UNIDAD DE GESTIÓN DE CRECIMIENTO EMPRESARIAL DE CONFORMIDAD CON LO ESTABLECIDO EN EL ARTÍCULO 13 DE LA LEY 1753 DE 2015 Y EL CONVENIO INTERADMINISTRATIVO N° 375  DE 2015</th>
-        </tr>        
+        </tr>
     </tbody>
 </table>
 <br>
@@ -12,7 +12,7 @@
 <h3 class="justify">CONSIDERACIONES: </h3>
 <ol>
 	<li class="justify">Que la Ley 1753 de 2015 (Plan Nacional de Desarrollo 2014-2018) en su artículo 13 ordenó la unificación del Fondo de Modernización e Innovación para las Micro, Pequeñas y Medianas Empresas y de la Unidad de Desarrollo e Innovación en los siguientes términos:
-		<p class="justify">Artículo 13º. Fondo de Modernización e Innovación para las Micro, Pequeñas y Medianas Empresas y Unidad de Desarrollo e Innovación: Unifíquese en un sólo patrimonio autónomo el Fondo de Modernización e Innovación para las Micro, Pequeñas y Medianas Empresas  y Unidad de Desarrollo e Innovación, creados por la Ley 590 de 2000 y 1450 de 2011.  Este patrimonio autónomo, se regirá por normas de derecho privado, y será administrado por el Banco de Comercio Exterior S.A. (Bancóldex), de acuerdo con los lineamientos  que fije el Gobierno Nacional a través de la Política pública que para el efecto defina el Ministerio  de  Comercio, Industria  y Turismo.</p>	
+		<p class="justify">Artículo 13º. Fondo de Modernización e Innovación para las Micro, Pequeñas y Medianas Empresas y Unidad de Desarrollo e Innovación: Unifíquese en un sólo patrimonio autónomo el Fondo de Modernización e Innovación para las Micro, Pequeñas y Medianas Empresas  y Unidad de Desarrollo e Innovación, creados por la Ley 590 de 2000 y 1450 de 2011.  Este patrimonio autónomo, se regirá por normas de derecho privado, y será administrado por el Banco de Comercio Exterior S.A. (Bancóldex), de acuerdo con los lineamientos  que fije el Gobierno Nacional a través de la Política pública que para el efecto defina el Ministerio  de  Comercio, Industria  y Turismo.</p>
 		Los recursos que integrarán el patrimonio autónomo son los siguientes:
 		<ul>
 			<li>Recursos provenientes del Presupuesto General de la Nación</li>
@@ -29,7 +29,7 @@
 	<li class="justify">El objetivo principal de LA UNIDAD (iNNpulsa Colombia por su marca comercial) es intervenir  sobre los diferentes actores del sector productivo para conseguir que más innovadores y empresarios incursionen en procesos de desarrollo empresarial jalonados por la innovación. LA UNIDAD estimula la creación de alianzas entre el sector público, el sector privado y la academia como eje fundamental del desarrollo empresarial y pilar de la estrategia nacional de innovación y trabaja por generar una cultura del emprendimiento y la innovación en el país.</li>
 	<li class="justify">Que el día 03 de Octubre de 2016, LA UNIDAD abrió la invitación pública “ALDEA Emprendamos juntos una aventura que nos conecta” la cual tiene por objeto “Apoyar a empresarios y emprendedores innovadores en Colombia a superar sus obstáculos y encontrar financiación, dinamizando sus entornos regionales de innovación y emprendimiento, para que alcancen el máximo potencial de sus empresas, a través de una comunidad en la que pueden encontrar conexiones claves.”</li>
 	<li class="justify">Que en cumplimiento de sus objetivos, LA UNIDAD busca por medio de ALDEA construir una comunidad donde empresarios y emprendedores innovadores tienen la oportunidad de superar las barreras más difíciles, a través de un proceso que incluye cuatro retos: Primer Reto: ¡Conozcámonos!, Segundo Reto: ¡Conversa con Expertos!, Tercer Reto: ¡Conéctate con tus asesores!, y Cuarto Reto: ¡Levantemos Capital!.</li>
-	<li class="justify">Que luego de realizados el primer y segundo reto definido en los términos de la invitación ALDEA, identificadas y priorizadas las necesidades empresariales respectivas, EL EMPRENDEDOR ha sido acreedor de la(s)  llave(s) de acceso por valor de ${{ number_format($valor_llave_acceso,0,',','.') }} para redimir en servicios ofrecidos por asesores de servicios especializados (En adelante  ASESOR) habilitados previamente por iNNpulsa Colombia.</li>
+	<li class="justify">Que luego de realizados el primer y segundo reto definido en los términos de la invitación ALDEA, identificadas y priorizadas las necesidades empresariales respectivas, EL EMPRENDEDOR ha sido acreedor de la(s)  llave(s) de acceso por valor de {{ $valor_llave_acceso_letras }} (${{ number_format($valor_llave_acceso,0,',','.') }}) para redimir en servicios ofrecidos por asesores de servicios especializados (En adelante  ASESOR) habilitados previamente por iNNpulsa Colombia.</li>
 	<li class="justify">Que la(s) llave(s) de acceso solo podrá(n) utilizarse para redimir servicios en las siguientes temáticas :
 	@foreach($categories as $category)
 	<ul>
@@ -69,7 +69,7 @@
 
 
 <p class="justify">
-	CUARTA.- EL EMPRENDEDOR promete pagar incondicionalmente, en caso del incumplimiento total o parcial, o aún por el simple retardo en el cumplimiento de cualquiera de las obligaciones señaladas en el presente instrumento a la orden de BANCÓLDEX, COMO ADMINISTRADOR DE LA UNIDAD DE GESTION DE CRECIMIENTO EMPRESARIAL, la suma de ${{ number_format($valor_llave_acceso,0,',','.') }}, correspondiente al valor de la Llave de acceso otorgada por LA UNIDAD. BANCÓLDEX ACTUANDO COMO ADMINISTRADOR DE LA UNIDAD DE GESTIÓN DE CRECIMIENTO EMPRESARIAL hará exigible esta suma, la cual podrá ser exigida ejecutivamente, sin necesidad de requerimiento judicial o privado alguno ni constitución en mora al EMPRENDEDOR. Lo anterior, sin perjuicio de que BANCÓLDEX, COMO ADMINISTRADOR DE LA UNIDAD DE GESTIÓN DE CRECIMIENTO EMPRESARIAL pueda exigir adicionalmente las prestaciones e indemnizaciones derivadas del incumplimiento de esta CARTA DE COMPROMISO, y sin que se extinga por ello la obligación principal.
+	CUARTA.- EL EMPRENDEDOR promete pagar incondicionalmente, en caso del incumplimiento total o parcial, o aún por el simple retardo en el cumplimiento de cualquiera de las obligaciones señaladas en el presente instrumento a la orden de BANCÓLDEX, COMO ADMINISTRADOR DE LA UNIDAD DE GESTION DE CRECIMIENTO EMPRESARIAL, la suma de {{ $valor_llave_acceso_letras }} (${{ number_format($valor_llave_acceso,0,',','.') }}), correspondiente al valor de la Llave de acceso otorgada por LA UNIDAD. BANCÓLDEX ACTUANDO COMO ADMINISTRADOR DE LA UNIDAD DE GESTIÓN DE CRECIMIENTO EMPRESARIAL hará exigible esta suma, la cual podrá ser exigida ejecutivamente, sin necesidad de requerimiento judicial o privado alguno ni constitución en mora al EMPRENDEDOR. Lo anterior, sin perjuicio de que BANCÓLDEX, COMO ADMINISTRADOR DE LA UNIDAD DE GESTIÓN DE CRECIMIENTO EMPRESARIAL pueda exigir adicionalmente las prestaciones e indemnizaciones derivadas del incumplimiento de esta CARTA DE COMPROMISO, y sin que se extinga por ello la obligación principal.
 </p>
 
 <p class="justify">

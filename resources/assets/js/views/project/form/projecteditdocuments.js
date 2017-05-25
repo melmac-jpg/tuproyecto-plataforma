@@ -14,7 +14,7 @@ app || (app = {});
         className: 'edit-form',
         template: _.template( ($('#edit-project-documents-form-tpl').html() || '') ),
         events: {
-           //
+           'submit #form-edit-project-documents': 'onUploadFiles'
         },
         parameters: {
             //
@@ -24,7 +24,7 @@ app || (app = {});
         * Constructor Method
         */
         initialize : function(opts) {
-            _.bindAll(this, 'beforeRender', 'render', 'afterRender', 'onReadyFile', 'onCompleteLoadFile', 'onCompleteFetchFiles');
+            _.bindAll(this, 'beforeRender', 'render', 'afterRender', 'onReadyFile', 'onPrepareUpload', 'onCompleteLoadFile', 'onCompleteFetchFiles');
 
             if ( opts !== undefined && _.isObject(opts.parameters) ) {
                 this.parameters = $.extend({},this.parameters, opts.parameters);
@@ -215,10 +215,10 @@ app || (app = {});
                     },
                     forceConfirm: true
                 },
-                form: {
-                    element: 'form-edit-project-documents',
-                    interceptSubmit: true
-                },
+                // form: {
+                //     element: 'form-edit-project-documents',
+                //     interceptSubmit: false
+                // },
                 thumbnails: {
                     placeholders: {
                         waitingPath: window.Misc.urlFull('img/waiting-generic.png'),
@@ -235,6 +235,7 @@ app || (app = {});
                 // Events handlers
                 callbacks: {
                     onSubmitted: _this.onReadyFile,
+					onUpload: _this.onPrepareUpload,
                     onComplete: _this.onCompleteLoadFile,
                     onSessionRequestComplete: _this.onCompleteFetchFiles
                 },
@@ -270,6 +271,15 @@ app || (app = {});
             });
         },
 
+		/**
+		* upload files
+		*/
+		onUploadFiles: function (e) {
+			e.preventDefault();
+
+			this.$uploaderFile.fineUploader('uploadStoredFiles');
+		},
+
         /**
         * when the file is put over loader
         * @param Number id
@@ -279,6 +289,22 @@ app || (app = {});
 
             this.ready();
         },
+
+		/**
+		* prepare files params for upload
+		*/
+		onPrepareUpload: function (id, name) {
+			var $itemFile = this.$uploaderFile.fineUploader('getItemByFileId', id);
+
+			var params = {
+				'_token': $('meta[name="csrf-token"]').attr('content'),
+				'codigo_usuario': this.model.get('codigo_usuario'),
+				'codigo_documento': $itemFile.find('select[name="codigo_documento"]').val(),
+				'codigo_privacidad_contenido': $itemFile.find('select[name="codigo_privacidad_contenido"]').val()
+			};
+
+			this.$uploaderFile.fineUploader('setParams', params, id);
+		},
 
         /**
         * complete upload of file
@@ -329,7 +355,7 @@ app || (app = {});
             }
 
 			// reload plugins function
-	        this.onReadyFile();
+	        this.ready();
 
             $itemFile.find('select').addClass('qq-hide')
 					 .next('.select2-container').addClass('qq-hide');

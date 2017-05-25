@@ -144,6 +144,7 @@ app || (app = {});
 				this.renderInfoDescription();
 				this.renderInfoSummary();
 			}
+
 		},
 
 		/**
@@ -216,14 +217,6 @@ app || (app = {});
 					'members': this.projectTeamList,
 					'user': this.model.get('codigo_usuario'),
 					'entity': this.model.get('codigo_entidad')
-				}
-			});
-
-			this.confirmRemove = new app.ConfirmRemoveProjectView({
-				model:this.model,
-				parameters: {
-				   'titleConfirm' : '¿Estás seguro que quieres eliminarlo?',
-				   'codigo_usuario': this.model.get('codigo_usuario')
 				}
 			});
 
@@ -811,8 +804,23 @@ app || (app = {});
 		* destroy project
 		*/
 		onRemove: function (e) {
-
 			e.preventDefault();
+
+			this.confirmRemove = new app.ConfirmWindow({
+				model:this.model,
+				parameters: {
+				    'titleConfirm' 	: _.template( ($('#project-title-confirm-remove-tpl').html() || '') ),
+				    'template'		: _.template('<p>¿Estás seguro que quieres eliminarlo?</p>'),
+				    'dataFilter': {
+					   'codigo_usuario': this.model.get('codigo_usuario')
+				    },
+				    callBack: function (respState) {
+					   if(respState) {
+						   window.location = window.Misc.urlFull( Route.route('proyecto.tipo', {type:'micontenido'}) );
+					   }
+				    }
+				}
+			});
 			this.confirmRemove.render();
 		}
    });

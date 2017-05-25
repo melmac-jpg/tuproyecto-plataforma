@@ -415,10 +415,10 @@
 					</div>
 				</div>
 				<div class="tablet-6 columns">
-					<div class="course-interactive-nav">
-						<ul class="nav-interactive tabs-sub-nav" data-tab>
+					<div class="course-interactive-nav panel-content radius with-title">
+						<ul class="nav-interactive tabs-sub-nav title-panel" data-tab>
 							<li class="tab-title active">
-								<a href="#wrapper-posts-discussion">Discusiones</a>
+								<a href="#wrapper-course-discussion">Discusiones</a>
 							</li>
 							<li class="tab-title">
 								<a href="#side-course-students">Estudiantes</i></a>
@@ -428,13 +428,13 @@
 							</li>
 						</ul>
 						<div class="tabs-content">
-							<div class="content active" id="wrapper-posts-discussion">
+							<div class="content active" id="wrapper-course-discussion">
 								{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-discussion-course') ) !!}
-									<div class="textarea-post-discussion clearfix">
-										<textarea placeholder="Comenta aquí" required name="texto_discucion" id="texto_discucion" cols="50" rows="2" pattern="max_char_textarea" class="wysiwyg-single materialize-textarea validate"></textarea>
-										<button class="right button tiny sky-blue radius btn-shadow btn-lowerc" type="submit">Comentar</button>
-									</div>
-									<input type="hidden" name="codigo_curso" value="<%= codigo_curso %>" />
+								<div class="textarea-post-discussion clearfix">
+									<textarea placeholder="Comenta aquí" required name="texto_discucion" id="texto_discucion" cols="50" rows="2" class="wysiwyg-single materialize-textarea validate"></textarea>
+									<button class="right button tiny sky-blue radius btn-shadow btn-lowerc" type="submit">Comentar</button>
+								</div>
+								<input type="hidden" name="codigo_curso" value="<%= codigo_curso %>" />
 								{!! Form::close() !!}
 								@include('public.noresults', ['message' => 'No hay discusiones'])
 								<section id="discussion-posts-wrap" class="">
@@ -582,7 +582,7 @@
 						<a href="#side-course-notes"><i class="mdi mdi-file-document mdi-30"></i></a>
 					</li>
 					<li class="tab-title">
-						<a href="#wrapper-posts-discussion"><i class="mdi mdi-comment-multiple-outline mdi-30"></i></a>
+						<a href="#wrapper-lecture-discussion"><i class="mdi mdi-comment-multiple-outline mdi-30"></i></a>
 					</li>
 				</ul>
 				<div class="tabs-content">
@@ -611,7 +611,7 @@
 							{{-- Render Tasks template --}}
 						</ul>
 					</div>
-					<div class="content" id="wrapper-posts-discussion">
+					<div class="content" id="wrapper-lecture-discussion">
 						{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-discussion-course') ) !!}
 							<div class="textarea-post-discussion clearfix">
 								<textarea placeholder="Comenta sobre el curso" required="required" name="texto_discucion" id="texto_discucion" cols="50" rows="3" pattern="max_char_textarea" class="wysiwyg-single">

@@ -31,52 +31,10 @@ app || (app = {});
 				this.parameters = $.extend({}, this.parameters, opts.parameters);
 
 			//Init Attributes
+			this.$blockFiltersMenu = $('#side-menu-filter');
 			this.pageOld = this.collection.state.currentPage;
 
-			// Events Listeners
-			this.listenTo( this.collection, 'reset', this.render );
-			this.listenTo( this.collection, 'add', this.addOne );
-			this.listenTo( this.collection, 'reset', this.addAll );
-			this.listenTo( this.collection, 'request', this.loadSpinner);
-			this.listenTo( this.collection, 'sync', this.responseServer);
-			// this.listenTo( this.collection, 'pageable:state:change', this.resultCount );
-			this.on('getdata', this.getFirstData);
-		},
-
-		/*
-		* Render View Element
-		*/
-		render: function() {
-
-			var attributes = {},
-				_this = this;
-
-			attributes.tab = this.parameters.tab;
-			attributes['dataFilter'] = this.parameters.dataFilter;
-
-			this.$el.html( this.template(attributes) );
-
-			// initialize reference to elements
-			this.$postsWrap = this.$('#marketplace-product-list');
-			this.$noResults = this.$('.no-results-filter');
-			this.$blockFiltersMenu = $('#side-menu-filter');
-			this.$wrapPagination = this.$('.wrap-pagination');
-
-			// set paginations
-			this.$wrapPagination.each(function(index, el) {
-
-				var pagination = new app.Paginator({
-					className: 'right pagination tablet-text-right',
-					collection: _this.collection,
-					parameters: {
-						'nameForm': '#form-filters-marketplace',
-						'data': _this.parameters.dataFilter
-					}
-				});
-				$(el).html( pagination.render().el );
-
-			}.bind(this));
-
+			var _this = this;
 			// set block filter
 			this.$blockFiltersMenu.each(function(index, el) {
 				var blockFilterMenu = new app.FilterData({
@@ -112,6 +70,49 @@ app || (app = {});
 					}
 				});
 			});
+
+			// Events Listeners
+			this.listenTo( this.collection, 'reset', this.render );
+			this.listenTo( this.collection, 'add', this.addOne );
+			this.listenTo( this.collection, 'reset', this.addAll );
+			this.listenTo( this.collection, 'request', this.loadSpinner);
+			this.listenTo( this.collection, 'sync', this.responseServer);
+			// this.listenTo( this.collection, 'pageable:state:change', this.resultCount );
+			this.on('getdata', this.getFirstData);
+		},
+
+		/*
+		* Render View Element
+		*/
+		render: function() {
+
+			var attributes = {},
+				_this = this;
+
+			attributes.tab = this.parameters.tab;
+			attributes['dataFilter'] = this.parameters.dataFilter;
+
+			this.$el.html( this.template(attributes) );
+
+			// initialize reference to elements
+			this.$postsWrap = this.$('#marketplace-product-list');
+			this.$noResults = this.$('.no-results-filter');
+			this.$wrapPagination = this.$('.wrap-pagination');
+
+			// set paginations
+			this.$wrapPagination.each(function(index, el) {
+
+				var pagination = new app.Paginator({
+					className: 'right pagination tablet-text-right',
+					collection: _this.collection,
+					parameters: {
+						'nameForm': '#form-filters-marketplace',
+						'data': _this.parameters.dataFilter
+					}
+				});
+				$(el).html( pagination.render().el );
+
+			}.bind(this));
 
 			// reload material select plugin
 			$('select').material_select();

@@ -375,7 +375,7 @@
 						<div class="tablet-4 columns">
 							<div class="row">
 								<div class="small-6 columns">
-									<select id="codigo_documento" name="codigo_documento" class="browser-default choice-select-nosearch" required data-placeholder="Tipo" placeholder="Tipo">
+									<select name="codigo_documento" class="browser-default choice-select-nosearch" required data-placeholder="Tipo" placeholder="Tipo">
 										<option value=""></option>
 										@foreach( App\Documento::getDocuments('entity') as $document)
 											<option value="{{ $document->codigo_documento }}">{{ $document->nombre_documento }}</option>
@@ -384,7 +384,7 @@
 									<span class="label-codigo-documento dark-text qq-hide">tipo de documento</span>
 								</div>
 								<div class="small-6 columns">
-									<select id="codigo_privacidad_contenido" name="codigo_privacidad_contenido" class="browser-default choice-select-nosearch" required data-placeholder="Privacidad" placeholder="Privacidad">
+									<select name="codigo_privacidad_contenido" class="browser-default choice-select-nosearch" required data-placeholder="Privacidad" placeholder="Privacidad">
 										<option value=""></option>
 										@foreach( App\PrivacidadContenido::getPrivacyContent() as $item)
 											<option value="{{ $item->codigo_privacidad_contenido }}" {{ App\PrivacidadContenido::getPrivacy('public') == $item->codigo_privacidad_contenido ? 'selected' : '' }}>{{ $item->nombre_privacidad_contenido }}</option>
