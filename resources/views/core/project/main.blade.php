@@ -117,13 +117,7 @@
 					<div class="small-12 columns">
 						<ul id="project-tabs-navs" class="tabs-sub-nav-alt tabs-route text-left" data-tab data-tab-init="is_hover:false">
 							<li class="tab-title <%- type == 'principal' ? 'active' : '' %>">
-								<a href="<%- Route.route('proyecto.index') %>" title="Principal" class="linkto-inst-color">Principal</a>
-							</li>
-							<li class="tab-title <%- type == 'empresas' ? 'active' : '' %>">
-								<a href="<%- Route.route('proyecto.tipo', {'type': 'empresas'}) %>" title="Empresas">Empresas</a>
-							</li>
-							<li class="tab-title <%- type == 'proyectos' ? 'active' : '' %>">
-								<a href="<%- Route.route('proyecto.tipo', {'type': 'proyectos'}) %>" title="Proyectos">Proyectos</a>
+								<a href="<%- Route.route('proyecto.index') %>" title="{{ transtp('entities.main') }}" class="linkto-inst-color">{{ transtp('entities.main') }}</a>
 							</li>
 							<li class="tab-title <%- type == 'micontenido' ? 'active' : '' %>">
 								<a href="<%- Route.route('proyecto.tipo', {'type': 'micontenido'}) %>" title="{{ transtp('entities.mycontent') }}"><i class="mdi mdi-clipboard-text mdi-21 vcenter icon-tab"></i>{{ transtp('entities.mycontent') }}</a>
