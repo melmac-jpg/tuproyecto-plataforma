@@ -37,8 +37,6 @@ class LikeObserver
 				break;
 			}
 
-			$receivedBy = 403;
-
 			// Only send notification $url and $receivedBy != null
 			if( !is_null($url) && !is_null($receivedBy) )
 			{
