@@ -57579,6 +57579,10 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
   font-weight: 100;
   font-size: 2.125rem; }
 
+/* line 2, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-header.scss */
+#wrapper-land.wrapper-selectrain #header-land {
+  background-color: #FFFFFF; }
+
 /* line 1, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-banner.scss */
 #wrapper-land.wrapper-selectrain {
   /*
