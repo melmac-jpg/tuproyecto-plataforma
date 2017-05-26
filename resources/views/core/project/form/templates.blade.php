@@ -526,7 +526,7 @@
 
 {{-- Info Tags Project template--}}
 <script type="text/template" id="info-tag-project-tpl">
-	<div class="edit-field" data-edit-template="tags">
+	<div class="field-for-edit edit-field" data-edit-template="tags">
 		<% if(tags.length) { %>
 			<ul class="tags-icon-list field-text project-top-info-item">
 				<% _.each(tags.split(','), function (tag) { %>
