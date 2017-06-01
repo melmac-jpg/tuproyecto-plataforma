@@ -12,6 +12,7 @@
 	* =========================
 	*/
 
+	@extend %selectrain-header !optional;
 	@extend %selectrain-banner !optional;
 
 	#{$main-land} {

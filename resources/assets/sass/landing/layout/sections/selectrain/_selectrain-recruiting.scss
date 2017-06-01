@@ -17,5 +17,17 @@
 			display: block;
 			margin-top: rem-calc(25);
 		}
+
+		@media #{$tablet-only}, #{$small-only}, #{$mobile-only} {
+			.selectrain-recruiting-title, .selectrain-recruiting-paragraph, .selectrain-recruiting-subtitle {
+				text-align: center;
+			}
+		}
+	}
+
+	@media #{$tablet-only}, #{$small-only}, #{$mobile-only} {
+		#selectrain-recruiting {
+			text-align: center;
+		}
 	}
 }

@@ -1539,6 +1539,7 @@ class Innpulsa
 		$groups = $query->get();
 
 		$promedio_total = $llaves_acceso = 0;
+		$promedio_grupos = collect([]);
 		foreach ($groups as $group) {
 			// Promedio grupo
 			$promedio_grupo = self::generalAverageGroup($group, $register);
@@ -1551,12 +1552,29 @@ class Innpulsa
 			}
 
 			// Llaves de acceso
-			if($promedio_grupo >= 70){
+			if($promedio_grupo >= 70) {
 				if( in_array($group->codigo_grupo_item_eval, [GrupoItemEval::getGroup('enterprising_team'), GrupoItemEval::getGroup('market'), GrupoItemEval::getGroup('product')]) ) {
-					$llaves_acceso += 20000000;
+
+					$promedio_grupos[$group->codigo_grupo_item_eval] = $promedio_grupo;
+					// $llaves_acceso += 20000000;
 				}
 			}
 		}
+
+		// LLaves de acceso
+		$_95 = $promedio_grupos->filter(function ($value) { return $value >= 95; });
+		$_80 = $promedio_grupos->filter(function ($value) { return $value >= 80; });
+		$_70 = $promedio_grupos->filter(function ($value) { return $value >= 70; });
+		if( $_95->count() == 3 ) {
+			$llaves_acceso = 60000000;
+
+		}else if( $_80->count() >= 2 ) {
+			$llaves_acceso = 40000000;
+
+		}else if( $_70->count() >= 1 ) {
+			$llaves_acceso = 20000000;
+		}
+
 		return round($promedio_total) >= 70 ? $llaves_acceso : 0;
 	}
 }
