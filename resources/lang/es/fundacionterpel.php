@@ -15,6 +15,7 @@ return [
 	// Entidades
 	'entities' => [
 		'mycontent' => 'Mis proyectos',
+		'main' => 'Banco de proyectos',
 		'remove' => 'Eliminar proyecto',
 
 		'project' => [

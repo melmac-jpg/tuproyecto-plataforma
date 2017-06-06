@@ -193,6 +193,7 @@ class ConvocatoriaController extends Controller {
 			// Validate apply
 			$query = RegistroConvocatoria::query();
 			$query->where('codigo_usuario', $user->codigo_usuario);
+			$query->where('codigo_convocatoria', $program->codigo_convocatoria);
 			$query->orderBy('codigo_registro_convocatoria', 'desc');
 			$register = $query->first();
 

@@ -103,70 +103,6 @@ class Innpulsa
 			}
 		}
 
-		// Si registra ventas totales para el año X, obligar a registrar estados financieros para el respectivo año
-		$data = [
-			// ['ano' => 2013, 'ventas' => 'pregunta_1239', 'activos' => 'pregunta_1390_opcion_1921_campo_1824', 'pasivos' => 'pregunta_1391_opcion_1924_campo_1833', 'patrimonio' => 'pregunta_1392_opcion_1928_campo_1839', 'pyg' => 'pregunta_1393_opcion_1842_campo_1856'],
-
-			['ano' => 2015, 'ventas' => 'pregunta_1258', 'activos' => 'pregunta_1390_opcion_1921_campo_1825', 'pasivos' => 'pregunta_1391_opcion_1924_campo_1834', 'patrimonio' => 'pregunta_1392_opcion_1928_campo_1840', 'pyg' => 'pregunta_1393_opcion_1842_campo_1857'],
-
-			['ano' => 2016, 'ventas' => 'pregunta_1259', 'activos' => 'pregunta_1390_opcion_1921_campo_1826', 'pasivos' => 'pregunta_1391_opcion_1924_campo_1835', 'patrimonio' => 'pregunta_1392_opcion_1928_campo_1841', 'pyg' => 'pregunta_1393_opcion_1842_campo_1858']
-		];
-
-		$error = "Tu producto (bien o servicio innovador) registra ventas (%s) para el año %s, por favor ingrese información de %s para este período.";
-		foreach ($data as $value) {
-			// Ventas
-			if(isset($request[$value['ventas']]) && $request[$value['ventas']] > 0)
-			{
-				// Activos
-				if(!isset($request[$value['activos']]) || $request[$value['activos']] == 0) {
-					$response->success = false;
-					$response->data = sprintf($error, number_format($request[$value['ventas']], 0,'.',','), $value['ano'], 'ACTIVOS');
-					return $response;
-				}
-
-				// pasivos
-				if(!isset($request[$value['pasivos']]) || $request[$value['pasivos']] == 0) {
-					$response->success = false;
-					$response->data = sprintf($error, number_format($request[$value['ventas']], 0,'.',','), $value['ano'], 'PASIVOS');
-					return $response;
-				}
-
-				// patrimonio
-				if(!isset($request[$value['patrimonio']]) || $request[$value['patrimonio']] == 0) {
-					$response->success = false;
-					$response->data = sprintf($error, number_format($request[$value['ventas']], 0,'.',','), $value['ano'], 'PATRIMONIO');
-					return $response;
-				}
-
-				// pyg
-				if(!isset($request[$value['pyg']]) || $request[$value['pyg']] == 0) {
-					$response->success = false;
-					$response->data = sprintf($error, number_format($request[$value['ventas']], 0,'.',','), $value['ano'], 'PERDIDAS Y GANANCIAS');
-					return $response;
-				}
-			}
-		}
-
-		// PASIVO + PATRIMONIO - ACTIVOS = 0
-		$data = [
-			['ano' => 2013, 'pasivo_patrimonio' => 'pregunta_1392_opcion_1929_campo_1839', 'activos' => 'pregunta_1390_opcion_1921_campo_1824'],
-			['ano' => 2014, 'pasivo_patrimonio' => 'pregunta_1392_opcion_1929_campo_1840', 'activos' => 'pregunta_1390_opcion_1921_campo_1825'],
-			['ano' => 2015, 'pasivo_patrimonio' => 'pregunta_1392_opcion_1929_campo_1841', 'activos' => 'pregunta_1390_opcion_1921_campo_1826']
-		];
-
-		$error = "El resultado de PASIVO + PATRIMONIO - ACTIVOS debe ser igual a 0 para el año %s, por favor verifique la información financiera para este año. (Valor actual %s)";
-		foreach ($data as $value) {
-			if(isset($request[$value['pasivo_patrimonio']]) && isset($request[$value['activos']]))
-			{
-				$valor = $request[$value['pasivo_patrimonio']] - $request[$value['activos']];
-				if($valor != 0) {
-					$response->success = false;
-					$response->data = sprintf($error, $value['ano'], number_format($valor, 0,'.',','));
-					return $response;
-				}
-			}
-		}
-
 		// Fecha inicio operacion
 		$error = "La fecha en la que la empresa o negocio inició operaciones no puede ser mayor a %s. (Valor actual %s)";
 		if(isset($request['pregunta_1231']) && ($request['pregunta_1231'] == '' || $request['pregunta_1231'] > date('Y-m-d'))) {
@@ -1603,6 +1539,7 @@ class Innpulsa
 		$groups = $query->get();
 
 		$promedio_total = $llaves_acceso = 0;
+		$promedio_grupos = collect([]);
 		foreach ($groups as $group) {
 			// Promedio grupo
 			$promedio_grupo = self::generalAverageGroup($group, $register);
@@ -1615,12 +1552,29 @@ class Innpulsa
 			}
 
 			// Llaves de acceso
-			if($promedio_grupo >= 70){
+			if($promedio_grupo >= 70) {
 				if( in_array($group->codigo_grupo_item_eval, [GrupoItemEval::getGroup('enterprising_team'), GrupoItemEval::getGroup('market'), GrupoItemEval::getGroup('product')]) ) {
-					$llaves_acceso += 20000000;
+
+					$promedio_grupos[$group->codigo_grupo_item_eval] = $promedio_grupo;
+					// $llaves_acceso += 20000000;
 				}
 			}
 		}
+
+		// LLaves de acceso
+		$_95 = $promedio_grupos->filter(function ($value) { return $value >= 95; });
+		$_80 = $promedio_grupos->filter(function ($value) { return $value >= 80; });
+		$_70 = $promedio_grupos->filter(function ($value) { return $value >= 70; });
+		if( $_95->count() == 3 ) {
+			$llaves_acceso = 60000000;
+
+		}else if( $_80->count() >= 2 ) {
+			$llaves_acceso = 40000000;
+
+		}else if( $_70->count() >= 1 ) {
+			$llaves_acceso = 20000000;
+		}
+
 		return round($promedio_total) >= 70 ? $llaves_acceso : 0;
 	}
 }

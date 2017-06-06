@@ -19,7 +19,7 @@ class LikeObserver
 		try{
 			// Default values
 			$receivedBy = $content = $url = null;
-			$title = transtp('notifications.like.title.general', ['user' => Auth::user()->getName()]);
+			$title = transtp('notifications.like.title.general');
 
 			// Get source like
 			$objResource = Like::getResourceLike($model->id_recurso, $model->codigo_recurso_modulo);
@@ -36,8 +36,6 @@ class LikeObserver
 					$receivedBy = $objResource->resource->codigo_usuario;
 				break;
 			}
-
-			$receivedBy = 403;
 
 			// Only send notification $url and $receivedBy != null
 			if( !is_null($url) && !is_null($receivedBy) )
