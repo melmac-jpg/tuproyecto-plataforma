@@ -29198,7 +29198,7 @@ app || (app = {});
 			this.$formEdit = this.$('#form-edit-entity-program');
 
 			// overwrite model id attribute
-            if( this.model.changed.id_entidad !== undefined ) {
+            if( this.model.changed.codigo_entidad !== undefined ) {
 
                 // Overwrite id attribute of the model
                 this.model.idAttribute = 'codigo_entidad';
