@@ -22026,7 +22026,7 @@ app || (app = {});
 
 			this.$wrapperData.append( view.render().el );
 
-			if( (this.collection.indexOf(projectModel) + 1)  >= this.collection.length ) {
+			if( (this.collection.indexOf(projectModel) + 1) >= this.collection.length ) {
 				this.ready();
 			}
 		},
@@ -22116,7 +22116,7 @@ app || (app = {});
 			if( !(this.collection instanceof Backbone.PageableCollection) )
 				return;
 
-			var fromResult = 1,
+			var fromResult = this.collection.state.currentPage <= this.collection.state.firstPage ? 1 : (this.collection.state.currentPage * this.collection.state.pageSize) + 1,
 				toResult = (this.collection.state.firstPage ? this.collection.state.currentPage : this.collection.state.currentPage + 1) * this.collection.state.pageSize;
 
 			this.$('.wrap-result-count').html(this.templateResultCount({
@@ -28762,7 +28762,16 @@ app || (app = {});
 			var codEntity = $(e.target).find('option:selected').val();
 
 			window.Misc.setSpinner( this.$('#content-data-entity-program') );
-			$.get(window.Misc.urlFull( Route.route('convocatoria.aplicar.validacion', {codigo_convocatoria: this.parameters.programModel.get('codigo_convocatoria'), codigo_usuario: codEntity}) ), this.responseValidateProgram);
+			$.get(
+				window.Misc.urlFull( Route.route('convocatoria.aplicar.validacion', {codigo_convocatoria: this.parameters.programModel.get('codigo_convocatoria'), codigo_usuario: codEntity}) ),
+				this.responseValidateProgram
+			)
+			.fail(function() {
+				window.Misc.removeSpinner({
+					'wrap': this.$('#content-data-entity-program'),
+					'direct': true
+				});
+			}.bind(this));
 		},
 
 		/**
@@ -28824,11 +28833,6 @@ app || (app = {});
 				}else {
 					window.Misc.showAlertBox(this.configAlert);
 				}
-
-				window.Misc.removeSpinner({
-					'wrap': this.$('#content-data-entity-program'),
-					'direct': true
-				});
 			}
 		}
 
@@ -52130,6 +52134,28 @@ app || (app = {});
 			view.ready();
 
 			// trigger change of checkes and radios
+			this.evaluateQuestionOptions(questionModel);
+
+
+			// call libraries and dependencies
+			if( this.surveyQuestions.indexOf(questionModel) >= this.surveyQuestions.length-1 )
+				this.ready();
+
+			// if( (this.surveyQuestions.indexOf(questionModel) + 1) >= this.surveyQuestions.length ) {
+			//     if ( this.$('[area-has-subquestion]').length ) {
+
+			//         window.setTimeout(function () {
+			//             this.$('[area-has-subquestion]').trigger('change');
+			//         }.bind(this), 500)
+			//     }
+			// }
+		},
+
+		/**
+		* evaluate options' sub questions if they are checked or selected
+		* @param questionModel Object, question model
+		*/
+		evaluateQuestionOptions: function (questionModel) {
 			var subOptions = questionModel.get('subpregunta_pregunta') ? questionModel.get('opciones') : {};
 
 			if( subOptions.length ) {
@@ -52159,21 +52185,9 @@ app || (app = {});
 						this.renderSubQuestion(dataQuestion, typeCheck, isChecked);
 
 					}.bind(this));
+
 				}.bind(this), 500);
 			}
-
-			// call libraries and dependencies
-			if( this.surveyQuestions.indexOf(questionModel) >= this.surveyQuestions.length-1 )
-				this.ready();
-
-			// if( (this.surveyQuestions.indexOf(questionModel) + 1) >= this.surveyQuestions.length ) {
-			//     if ( this.$('[area-has-subquestion]').length ) {
-
-			//         window.setTimeout(function () {
-			//             this.$('[area-has-subquestion]').trigger('change');
-			//         }.bind(this), 500)
-			//     }
-			// }
 		},
 
 		/**
@@ -52329,7 +52343,9 @@ app || (app = {});
 
 				// reassign add handler event to full collection
 				this.stopListening(this.surveyQuestions.fullCollection, 'add');
+				this.stopListening(this.surveyQuestions.fullCollection, 'remove');
 				this.listenTo(this.surveyQuestions.fullCollection, 'add', this.addOne);
+				this.listenTo(this.surveyQuestions.fullCollection, 'remove', this.removeSubQuestion);
 
 				// remove preview button if survey is on the first page
 				if( !this.surveyQuestions.hasPreviousPage() ){
@@ -52525,7 +52541,7 @@ app || (app = {});
 
 			var $checkEl = $(e.currentTarget);
 
-			// if field is a select
+			// field is a select
 			if($checkEl.is('select')) $checkEl = $(e.currentTarget).find(':selected');
 
 			var indx = $checkEl.prop('id'),
@@ -52600,6 +52616,15 @@ app || (app = {});
 			this.surveyQuestions.fullCollection.add(toAddQuestions, {at: addAt, addTo: addTo});
 
 			// console.log(this.surveyQuestions, this.surveyQuestions.state );
+		},
+
+		/**
+		* remove subquestion from parent questions
+		*/
+		removeSubQuestion: function (model, collection, opts) {
+
+			// trigger change of checkes and radios
+			evaluateQuestionOptions(model)
 		},
 
 		/**
@@ -60088,7 +60113,7 @@ var app = app || {};
 				'.ellipsis': {}
 			};
 
-			for (var selector in config){
+			for (var selector in config) {
 				 $(selector).each(function(index, el) {
 					var $el = $(el);
 

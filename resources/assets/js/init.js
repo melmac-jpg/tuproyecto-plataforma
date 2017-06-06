@@ -1727,7 +1727,7 @@ var app = app || {};
 				'.ellipsis': {}
 			};
 
-			for (var selector in config){
+			for (var selector in config) {
 				 $(selector).each(function(index, el) {
 					var $el = $(el);
 
@@ -1842,6 +1842,7 @@ var app = app || {};
 					max: null,
 					unmaskAsNumber: true,
 					removeMaskOnSubmit: true,
+					clearMaskOnLostFocus: false,
 					oncleared: function  (event) {
 						var $input = $(this);
 
@@ -1859,6 +1860,7 @@ var app = app || {};
 					min: 0,
 					unmaskAsNumber: true,
 					removeMaskOnSubmit: true,
+					clearMaskOnLostFocus: false,
 					oncleared: function  (event) {
 						var $input = $(this);
 
@@ -1882,10 +1884,12 @@ var app = app || {};
 				'.integer-mask': {
 					alias: 'integer',
 					placeholder: '0',
+					autoUnmask: true,
 					min: 0,
 					allowMinus: false,
 					unmaskAsNumber: true,
 					removeMaskOnSubmit: true,
+					clearMaskOnLostFocus: false,
 					oncleared: function  (event) {
 						var $input = $(this);
 

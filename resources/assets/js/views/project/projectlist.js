@@ -197,7 +197,7 @@ app || (app = {});
 
 			this.$wrapperData.append( view.render().el );
 
-			if( (this.collection.indexOf(projectModel) + 1)  >= this.collection.length ) {
+			if( (this.collection.indexOf(projectModel) + 1) >= this.collection.length ) {
 				this.ready();
 			}
 		},
