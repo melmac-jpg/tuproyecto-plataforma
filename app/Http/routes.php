@@ -419,6 +419,11 @@ Route::get('laconversa', ['as' => 'laconversa', 'uses' => 'EnLaConversaControlle
 Route::resource('notificaciones', 'NotificacionesController', ['only' => ['index', 'update', 'destroy']]);
 
 /*
+| CaracteristicasController
+*/
+Route::resource('caracteristicas', 'CaracteristicasController', ['only' => ['index']]);
+
+/*
 | HomeController
 */
 Route::get('breadcrumb', ['as' => 'breadcrumb', 'uses' => 'HomeController@breadcrumb']);
@@ -445,7 +450,6 @@ Route::group(['prefix' => 'confirmar', 'middleware' => 'auth'], function()
 	Route::get('persona/{user}', ['as' => 'confirmar.persona', 'uses' => 'AuthController@profilePerson']);
 	Route::get('entidad/{user}', ['as' => 'confirmar.entidad', 'uses' => 'AuthController@profileEntity']);
 });
-
 
 /*
 | Auth Landing
