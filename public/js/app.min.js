@@ -52104,7 +52104,7 @@ app || (app = {});
 			if( opts.addTo == 'question' && _.isNumber(opts.at) && (this.surveyQuestions.at(opts.at - 1) instanceof Backbone.Model) ) {
 
 				this.surveyQuestions.at(opts.at - 1).trigger('addAfter', view.render().el);
-				// this.ready();
+				this.ready();
 
 			}else if( _.isNumber(opts.at) && (this.surveyQuestions.fullCollection.at(opts.at - 1) instanceof Backbone.Model) ) {
 
