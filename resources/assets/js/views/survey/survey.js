@@ -271,6 +271,29 @@ app || (app = {});
 			view.ready();
 
 			// trigger change of checkes and radios
+			this.evaluateQuestionOptions(questionModel);
+
+			// call libraries and dependencies
+			if( this.surveyQuestions.indexOf(questionModel) >= this.surveyQuestions.length-1 )
+				this.ready();
+
+			// if( (this.surveyQuestions.indexOf(questionModel) + 1) >= this.surveyQuestions.length ) {
+			//     if ( this.$('[area-has-subquestion]').length ) {
+
+			//         window.setTimeout(function () {
+			//             this.$('[area-has-subquestion]').trigger('change');
+			//         }.bind(this), 500)
+			//     }
+			// }
+		},
+
+		/**
+		* evaluate options' sub questions if they are checked or selected
+		* @param questionModel Object, question model
+		*/
+		evaluateQuestionOptions: function (questionModel, altChecked) {
+			_.isBoolean(altChecked) || (altChecked = null);
+
 			var subOptions = questionModel.get('subpregunta_pregunta') ? questionModel.get('opciones') : {};
 
 			if( subOptions.length ) {
@@ -287,11 +310,11 @@ app || (app = {});
 						switch( questionModel.get('tipo_pregunta_encuesta') ){
 							case window._tp.typeQuestionSurvey['single']:
 								typeCheck = 'radio';
-								isChecked = (questionModel.get('respuesta') == option.codigo_opcion_encuesta);
+								isChecked = !_.isNull(altChecked) ? altChecked : (questionModel.get('respuesta') == option.codigo_opcion_encuesta);
 								break;
 							case window._tp.typeQuestionSurvey['multiple']:
 								typeCheck = 'checkbox';
-								isChecked = _.isArray(questionModel.get('respuesta')) ? _.contains(questionModel.get('respuesta'), option.codigo_opcion_encuesta) : (questionModel.get('respuesta') == option.codigo_opcion_encuesta);
+								isChecked = !_.isNull(altChecked) ? altChecked : (_.isArray(questionModel.get('respuesta')) ? _.contains(questionModel.get('respuesta'), option.codigo_opcion_encuesta) : (questionModel.get('respuesta') == option.codigo_opcion_encuesta));
 								break;
 							default: typeCheck = null; isChecked = false; break;
 						}
@@ -300,21 +323,9 @@ app || (app = {});
 						this.renderSubQuestion(dataQuestion, typeCheck, isChecked);
 
 					}.bind(this));
+
 				}.bind(this), 500);
 			}
-
-			// call libraries and dependencies
-			if( this.surveyQuestions.indexOf(questionModel) >= this.surveyQuestions.length-1 )
-				this.ready();
-
-			// if( (this.surveyQuestions.indexOf(questionModel) + 1) >= this.surveyQuestions.length ) {
-			//     if ( this.$('[area-has-subquestion]').length ) {
-
-			//         window.setTimeout(function () {
-			//             this.$('[area-has-subquestion]').trigger('change');
-			//         }.bind(this), 500)
-			//     }
-			// }
 		},
 
 		/**
@@ -470,7 +481,9 @@ app || (app = {});
 
 				// reassign add handler event to full collection
 				this.stopListening(this.surveyQuestions.fullCollection, 'add');
+				this.stopListening(this.surveyQuestions.fullCollection, 'remove');
 				this.listenTo(this.surveyQuestions.fullCollection, 'add', this.addOne);
+				this.listenTo(this.surveyQuestions.fullCollection, 'remove', this.removeSubQuestion);
 
 				// remove preview button if survey is on the first page
 				if( !this.surveyQuestions.hasPreviousPage() ){
@@ -666,7 +679,7 @@ app || (app = {});
 
 			var $checkEl = $(e.currentTarget);
 
-			// if field is a select
+			// field is a select
 			if($checkEl.is('select')) $checkEl = $(e.currentTarget).find(':selected');
 
 			var indx = $checkEl.prop('id'),
@@ -741,6 +754,15 @@ app || (app = {});
 			this.surveyQuestions.fullCollection.add(toAddQuestions, {at: addAt, addTo: addTo});
 
 			// console.log(this.surveyQuestions, this.surveyQuestions.state );
+		},
+
+		/**
+		* remove subquestion from parent questions
+		*/
+		removeSubQuestion: function (model, collection, opts) {
+
+			// trigger change of checkes and radios
+			this.evaluateQuestionOptions(model, false);
 		},
 
 		/**

@@ -43,17 +43,17 @@ app || (app = {});
             this.$modalCreateEntity = $('#modal-base-create-entity');
             this.$modalBase = $('#modal-base-tp');
 
-            var _this = this; 
-            this.render = _.wrap(this.render, function(render) { 
+            var _this = this;
+            this.render = _.wrap(this.render, function(render) {
 
                 _this.trigger('beforeRender');
 
-                render(); 
+                render();
 
                 _this.trigger('afterRender');
 
-                return _this; 
-            }); 
+                return _this;
+            });
 
             // Events Listener
             this.listenTo( this.model, "request", this.loadSpinner );
@@ -95,10 +95,10 @@ app || (app = {});
                     'project' : function() {
 
                         _this.$modalCreateEntity.find('#form-create-entity').attr( {
-                            'data-type': "call", 
+                            'data-type': "call",
                             'data-call': _this.codigo_convocatoria
                         });
-                        _this.$modalCreateEntity.foundation('reveal', 'open'); 
+                        _this.$modalCreateEntity.foundation('reveal', 'open');
                     },
 
                     'default' : function() {
@@ -115,13 +115,13 @@ app || (app = {});
         /**
         * Fires before of run render function
         */
-        beforeRender: function() { 
-        }, 
+        beforeRender: function() {
+        },
 
         /**
         * Fires after of run render function
         */
-        afterRender: function() { 
+        afterRender: function() {
             // this.ready();
         },
 
@@ -165,7 +165,7 @@ app || (app = {});
 
             // response success or error
             var type = resp.success ? 'success' : 'alert',
-                text = resp.success ? 
+                text = resp.success ?
                     (resp.message !== undefined ? resp.message : '...')
                     : resp.errors;
 
@@ -181,7 +181,7 @@ app || (app = {});
 
                 text = listError;
             }
-             
+
             var config = {
                 'text': text,
                 'type': type
@@ -201,7 +201,7 @@ app || (app = {});
                             $formReset[0].reset();
                             $formReset.find('.chosen-select')
                                       .trigger("chosen:updated");
-                                      
+
                         }else if( !re.success && re.success !== undefined ){
 
                             window.Misc.showAlertBox( conf );
@@ -211,7 +211,7 @@ app || (app = {});
             });
 
             if( resp.success ){
-                window.location.reload();    
+                window.location.reload();
             }
         }
     });
