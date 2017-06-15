@@ -297,7 +297,7 @@
 					@endif
 				@endforeach
 			@endif
-			@include('public.landing.institutions.selectrain')
+			{{-- @include('public.landing.institutions.selectrain') --}}
 		</div>
 
 		{{-- Footer --}}

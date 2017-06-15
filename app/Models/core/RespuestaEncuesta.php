@@ -63,7 +63,6 @@ class RespuestaEncuesta extends Model
     	return RespuestaEncuesta::select(
     			'pe.codigo_pregunta_encuesta as question_id',
     			'pe.tipo_pregunta_encuesta as question_type',
-    			'pe.clase_pregunta_encuesta as question_class',
     			'pe.tipo_campo_pregunta as field_type',
     			'pe.texto_pregunta_encuesta as question',
     			'respuesta_encuesta.texto_respuesta_encuesta as answer',
