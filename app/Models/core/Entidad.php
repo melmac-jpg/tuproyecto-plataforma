@@ -28,10 +28,10 @@ class Entidad extends BaseModel {
 	*/
    	public function isValid($data)
     {
-        $rules = array(
+        $rules = [
             'nombre_usuario' => 'required',
             'biografia_usuario' => 'required|string'
-        );
+        ];
 
      	$validator = Validator::make($data, $rules);
         if ($validator->passes()) {
@@ -119,7 +119,6 @@ class Entidad extends BaseModel {
 		}
 
 		return $entitys;
-
    	}
 
    	public static function getLastEntitys()
@@ -202,13 +201,6 @@ class Entidad extends BaseModel {
     		break;
 
     		default:
-				$query->whereNotIn('usuario.imagen_usuario', [
-					'https://lh5.googleusercontent.com/-NzhKr_iafRU/VG5tNVnWJbI/AAAAAAAAKPk/I4uuQCQPJT4/w770-h343-no/proyecto_desarrollo.png',
-					'https://lh5.googleusercontent.com/-smTUYpMTfv4/UjH44X0eqvI/AAAAAAAABLs/tC3E7y7UbZ0/s444/noimagen.jpg',
-					'http://tuproyecto.com/img/no-project.png',
-					'http://static.tuproyecto.com/images/svg/no-image.svg'
-				]);
-		    	$query->whereNotNull('usuario.imagen_usuario');
 		    	$query->where('dato_entidad.codigo_privacidad_contenido', '=', PrivacidadContenido::getPrivacy('public'));
     		break;
 		}
@@ -216,7 +208,7 @@ class Entidad extends BaseModel {
 		if(Input::has('program')) {
 			$query->join('core.registro_convocatoria', function($join) {
 	       		$join->on('entidad.codigo_usuario', '=', 'registro_convocatoria.codigo_usuario')
-					->where('registro_convocatoria.codigo_convocatoria', '=',Input::get('program'))
+					->where('registro_convocatoria.codigo_convocatoria', '=', Input::get('program'))
 					->where('registro_convocatoria.codigo_estado', '=', Estado::getState('active'));
 	      	});
 		}

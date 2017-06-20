@@ -17,27 +17,8 @@ Globalize.load(
 	require( getAssetPath(__dirname, "libs/cldr-data/supplemental/ordinals") )
 );
 
-Globalize.loadMessages({
-	"en": {
-		"like": [
-				"{0, plural, offset:1",
-				"     =0 {Be the first to like this}",
-				"     =1 {You liked this}",
-				"    one {You and someone else liked this}",
-				"  other {You and # others liked this}",
-				"}"
-			]
-	},
-	"es-CO": {
-		"likedBy": [
-			"A {count, plural, offset:2",
-			"	 =1   {{firstLikedName} le}",
-			"	 =2   {{firstLikedName} y a {secondLikedName} les}",
-			"	other {{firstLikedName}, {secondLikedName} y a # más les}",
-			"} {lastConcat}"
-		]
-	}
-});
+// load globalize messages from json file
+Globalize.loadMessages( require(getAssetPath(__dirname, "../lang/es/messages.json")) );
 
 var locale = 'es-CO';
 

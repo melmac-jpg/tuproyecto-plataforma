@@ -157,10 +157,15 @@ class Encuesta extends Model {
 				$object->tipo_paginacion_encuesta = $survey->tipo_paginacion_encuesta;
 
 				$query = $survey->questions();
-				$query->select('pregunta_encuesta.*', 'ver_preg_encuesta.numero_pregunta_version as numero_pregunta_encuesta', 'pregunta.cor_codigo_pregunta_encuesta as pregunta_padre', 'pregunta.codigo_opcion_encuesta', 'sigla_moneda');
+				$query->select('pregunta_encuesta.*', 'ver_preg_encuesta.numero_pregunta_version as numero_pregunta_encuesta', 'pregunta.cor_codigo_pregunta_encuesta as pregunta_padre', 'pregunta.codigo_opcion_encuesta', 'sigla_moneda', 'ver_preg_encuesta.clase_pregunta_encuesta');
+
 				$query->join('core.ver_preg_encuesta', 'pregunta_encuesta.codigo_pregunta_encuesta', '=', 'ver_preg_encuesta.codigo_pregunta_encuesta');
-				$query->leftJoin('core.subpregunta_encuesta as pregunta', 'pregunta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta.codigo_pregunta_encuesta');
+				$query->leftJoin('core.subpregunta_encuesta as pregunta', function($join) {
+					$join->on('pregunta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
+					$join->on('pregunta.codigo_version_encuesta', '=', 'ver_preg_encuesta.codigo_version_encuesta');
+		        });
 				$query->leftJoin('core.moneda', 'pregunta_encuesta.codigo_moneda', '=', 'moneda.codigo_moneda');
+
 				$query->where('pregunta_encuesta.codigo_estado', Estado::getState('active'));
 				$query->where('ver_preg_encuesta.codigo_estado', Estado::getState('active'));
 				// Version encuesta
@@ -169,12 +174,14 @@ class Encuesta extends Model {
 				}else {
 					$query->where('ver_preg_encuesta.codigo_version_encuesta', $survey->codigo_version_encuesta);
 				}
+
 				$query->orderBy('ver_preg_encuesta.numero_pregunta_version', 'asc');
 				$query->orderBy('pregunta.orden_subpregunta_encuesta', 'desc');
 				$query->orderBy('pregunta_encuesta.codigo_pregunta_encuesta', 'asc');
 				$arQuestions = $query->get();
 
-				dd($arQuestions);
+				// dd($query->toSql());
+
 				if($arQuestions->count() > 0) {
 
 					$questions = [];

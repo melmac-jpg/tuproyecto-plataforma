@@ -1,6 +1,7 @@
 # Framework
 /vendor
 /node_modules
+/storage/temp
 Homestead.yaml
 Homestead.json
 *.rdb

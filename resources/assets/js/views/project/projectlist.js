@@ -197,7 +197,7 @@ app || (app = {});
 
 			this.$wrapperData.append( view.render().el );
 
-			if( (this.collection.indexOf(projectModel) + 1)  >= this.collection.length ) {
+			if( (this.collection.indexOf(projectModel) + 1) >= this.collection.length ) {
 				this.ready();
 			}
 		},
@@ -287,7 +287,7 @@ app || (app = {});
 			if( !(this.collection instanceof Backbone.PageableCollection) )
 				return;
 
-			var fromResult = this.collection.state.currentPage <= this.collection.state.firstPage ? 1 : (this.collection.state.currentPage * this.collection.state.pageSize) + 1,
+			var fromResult = 1,
 				toResult = (this.collection.state.firstPage ? this.collection.state.currentPage : this.collection.state.currentPage + 1) * this.collection.state.pageSize;
 
 			this.$('.wrap-result-count').html(this.templateResultCount({
