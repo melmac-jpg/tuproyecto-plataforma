@@ -1,0 +1,111 @@
+// Styles for features
+// -------------------------------------
+
+%features-main {
+	.features-vertical-menu {
+		background-color: $selectrain-dark-blue-color;
+		list-style: none;
+		margin-left: 0;
+
+		.features-menu-item {
+			border-bottom: 1px solid $selectrain-bright-blue-color;
+
+			.features-menu-anchor {
+				display: block;
+				color: $white;
+				font-size: rem-calc(15);
+				font-weight: 400;
+				padding: rem-calc(12 26);
+				text-decoration: none;
+
+				&:hover {
+					background-color: $selectrain-secondary-color;
+				}
+			}
+		}
+
+		.active {
+			background-color: $selectrain-secondary-color;
+			position: relative;
+
+			&:after{
+				content: '';
+				width: 0;
+			  height: 0;
+			  border-top: 10px solid transparent;
+			  border-bottom: 10px solid transparent;
+			  border-left: 10px solid $selectrain-secondary-color;
+			  position: absolute;
+			  right: -10px;
+			  top: 14px;
+			  z-index: 1;
+			}
+		}
+	}
+
+	.features-section-header {
+		padding: rem-calc(80 100);
+		background-color: $white-smoke;
+
+		.features-section-header-title {
+			margin-bottom: rem-calc(38);
+			font-weight: 100;
+		}
+
+		.features-section-header-text {
+			color: $monsoon;
+			font-size: rem-calc(24);
+		}
+	}
+
+	.features-section {
+		padding: rem-calc(40 100 60);
+		background-color: $white;
+
+		.features-section-item {
+			padding: rem-calc(50 0);
+			border-bottom: 1px solid $gainsboro;
+			text-align: left;
+
+			.features-section-img {
+				width: 320px;
+				min-width: 320px;
+				margin-right: rem-calc(47);
+			}
+
+			@media  #{$tablet-only}, #{$medium-only}, #{$large-only} {
+
+				.features-section-img {
+					width: 260px;
+					min-width: 260px;
+					margin-right: rem-calc(30);
+				}
+			}
+
+			@media  #{$mobile-only}, #{$small-only} {
+
+				.features-section-img {
+					width: 200px;
+					min-width: 200px;
+					margin-right: rem-calc(15);
+				}
+			}
+
+			.features-section-text {
+				font-size: rem-calc(18);
+				color: $tuatara;
+			}
+		}
+
+		.features-next {
+			display: block;
+			margin: rem-calc(12 0);
+		}
+
+		.features-next-feature-link {
+			font-size: rem-calc(34);
+			text-decoration: none;
+
+		}
+	}
+}
