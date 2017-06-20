@@ -55,8 +55,7 @@ class CartaCompromisoCompra extends Model
 
 		$query->join('core.clase_emprendimiento_insti', function($join) {
 			$join->on('entidad.codigo_clase_empre_insti', '=', 'clase_emprendimiento_insti.codigo_clase_empre_insti')
-				->where('clase_emprendimiento_insti.codigo_institucion', '=',RegistroSesion::getInstitution())
-				->where('clase_emprendimiento_insti.codigo_estado', '=', Estado::getState('active'));
+				->where('clase_emprendimiento_insti.codigo_institucion', '=',RegistroSesion::getInstitution());
 		});
 
 		$query->leftJoin('core.clase_emprendimiento', 'clase_emprendimiento_insti.codigo_clase_emprendimiento', '=', 'clase_emprendimiento.codigo_clase_emprendimiento');
