@@ -25,10 +25,10 @@ class BlogController extends Controller {
 	 * @return Response
 	 */
 	public function index()
-	{	
+	{
 		if(Request::ajax()){
 			return Response::json(Contenido::getArticles());
-		}	
+		}
 		return View::make('public/blog/main');
     }
 
@@ -66,7 +66,7 @@ class BlogController extends Controller {
 	 */
 	public function show($url)
 	{
-		// 
+		//
 	}
 
 
@@ -125,7 +125,7 @@ class BlogController extends Controller {
 		if (Request::ajax()) {
 			return Response::json(Contenido::buildArticle($article));
 		}
-		$data = [];	
+		$data = [];
 		$data['article'] = $article;
 
 		return View::make('public/blog/main', $data);
