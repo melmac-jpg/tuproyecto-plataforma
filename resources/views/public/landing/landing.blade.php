@@ -12,7 +12,6 @@
 
 		@if($modules->where('codigo_modulo', App\Modulo::getModule('header'))->first() instanceof App\VisibilidadInstitucion)
 			<header id="header-land" class="fixed header">
-
 				<div class="contain-top-bar sticky-top-menu">
 					<nav id="nav-header" class="top-bar" data-topbar role="navigation" {{-- data-options="sticky_on: small" --}}>
 
@@ -213,13 +212,13 @@
 						</section>
 					</nav>
 				</div>
-
 			</header>
 			{{-- Main menu options --}}
 			@include('layout.mainmenu')
 		@endif
-			<div id="banner-land-top">
 
+		@if($modules->where('codigo_modulo', App\Modulo::getModule('banner'))->first() instanceof App\VisibilidadInstitucion)
+			<div id="banner-land-top">
 				@if($institution->carrousel_institucion)
 	 				<figure class="slick-slider-banner">
 						@foreach($images_carrusel as $imagen)
@@ -273,7 +272,8 @@
 						<a class="close content-close close-reveal-modal">&#215;</a>
 					</div>
 				@endif
-		</div>
+			</div>
+		@endif
 
 		<div id="main-land" class="main-section" data-stellar-offset-parent="true">
 			@if(isset($modules))
