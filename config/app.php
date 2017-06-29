@@ -154,7 +154,8 @@ return [
 		Aws\Laravel\AwsServiceProvider::class,
 		Zizaco\Entrust\EntrustServiceProvider::class,
 		Barryvdh\DomPDF\ServiceProvider::class,
- 		Jenssegers\Mongodb\MongodbServiceProvider::class
+ 		Jenssegers\Mongodb\MongodbServiceProvider::class,
+ 		Laravel\Cashier\CashierServiceProvider::class
 	],
 
 	/*
@@ -169,7 +170,6 @@ return [
 	*/
 
 	'aliases' => [
-
 		'App'       => Illuminate\Support\Facades\App::class,
 		'Artisan'   => Illuminate\Support\Facades\Artisan::class,
 		'Auth'      => Illuminate\Support\Facades\Auth::class,

@@ -4,7 +4,7 @@ namespace App;
 
 use Illuminate\Database\Eloquent\Model;
 
-use TuProyecto, Custom\Terpel;
+use TuProyecto;
 
 use Input, Auth;
 
@@ -41,13 +41,6 @@ class AdjuntoRespuestaEncuesta extends Model
 				abort(403);
 			}
 			$user = Usuario::findOrfail($codigo_usuario);
-
-		}else{
-			// Response fundacionterpel
-			if(in_array($survey->codigo_encuesta, [Terpel::$siente, Terpel::$imagina, Terpel::$haz, Terpel::$comparte])) {
-				// Terpel siente, imagina, haz, comparte
-				$user = Terpel::entity();
-			}
 		}
 
    		$attachedAnswer = [];
