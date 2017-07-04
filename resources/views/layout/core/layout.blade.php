@@ -64,7 +64,7 @@
 
 	<div id="wrapper-main-all" class="off-canvas-wrap" data-offcanvas>
 		<div id="wrapper-inner-all" class="inner-wrap">
-			{{-- Strip of login and register buttons --}}
+			{{-- Strip for login and register buttons --}}
 			@if( !in_array(Request::segment(1), ['login', 'register']) && Auth::guest() )
 				@include('public.login.stripsignup')
 			@endif

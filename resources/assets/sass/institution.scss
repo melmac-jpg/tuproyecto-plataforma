@@ -230,10 +230,8 @@ ul.list-circles-entrepreneurship {
 		> li {
 			ul.list-menu-opts {
 				> li {
-					> a {
-						&:hover, &:focus {
-								color: #{$secondary-color} !important;
-						}
+					&:hover, &:focus {
+							color: #{$secondary-color} !important;
 					}
 				}
 			}

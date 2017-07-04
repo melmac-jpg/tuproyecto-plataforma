@@ -782,8 +782,9 @@
 							'min-height': '30px',
 							'height': '100%',
 							'z-index': '99'
-						  }).find('.inner-spinner')
-							  .css({
+						})
+						.find('.inner-spinner')
+							.css({
 								'display': 'block',
 								'position': 'absolute',
 								'top': '50%',
@@ -794,19 +795,19 @@
 								'margin-top': function (dim) {
 									return '-'+ ( $(this).outerHeight(true) / 2 ) +'px';
 								}
-							  })
+							})
 							.end().parent()
-								  .css({
-										'position': function (indx, pos) {
+								.css({
+									'position': function (indx, pos) {
 
-											var posUp = pos;
-											if( posUp == 'static' ) posUp = 'relative';
-											return posUp;
-										},
-										'min-height': function (dim) {
-											return $(elm).css('min-height');
-										}
-								  });
+										var posUp = pos;
+										if( posUp == 'static' ) posUp = 'relative';
+										return posUp;
+									},
+									'min-height': function (dim) {
+										return $(elm).css('min-height');
+									}
+								});
 				});
 			}
 
