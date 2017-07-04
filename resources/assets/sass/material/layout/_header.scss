@@ -160,6 +160,31 @@
 						padding: 0 rem-calc(15) !important;
 					}
 				}
+
+				ul.singin-buttons-top-menu {
+					> li {
+						height: $topbar-height;
+
+						&:not(:first-child) {
+							padding-left: rem-calc(15);
+						}
+					}
+				}
+			}
+
+			ul li {
+				> button, > .button {
+					&.inst-secondary-outline {
+						@include button-style($bg: transparent, $bg-hover: $secondary-button-bg-hover, $border-color: $secondary-color);
+						color: $secondary-color;
+
+						&:hover, &:focus {
+							color: $white;
+						}
+					}
+
+					&.sky-blue { @include button-style($bg:$sky-blue, $bg-hover:$sky-blue-button-bg-hover, $border-color:$sky-blue-button-border-color); }
+				}
 			}
 		}
 	}
@@ -468,16 +493,18 @@
 					margin: 0;
 
 					> li {
+						color: $tuatara;
+
+						&:hover, &:focus {
+							color: $sky-blue;
+							text-decoration: none;
+						}
 						> a {
-							color: $tuatara;
+							color: inherit;
 							font: {
 								size: rem-calc(15);
 							}
 
-							&:hover, &:focus {
-								color: $sky-blue;
-								text-decoration: none;
-							}
 						}
 					}
 				}
