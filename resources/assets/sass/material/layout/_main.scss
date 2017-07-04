@@ -246,6 +246,18 @@
 		}
 	}
 
+	/**
+	* ==============================
+	* Styles for features
+	* ==============================
+	*/
+	#features-wrapper {
+		@extend %features-main !optional;
+
+	}
+
+	@extend %app-errors !optional;
+
 }
 
 /**

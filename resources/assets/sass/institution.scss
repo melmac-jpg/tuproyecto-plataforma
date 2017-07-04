@@ -381,4 +381,55 @@ ul.list-circles-entrepreneurship {
 			@include gradient-vertical($secondary-bg-color, lighten($secondary-bg-color, $gradient-function-factor), 'https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/general/aprende-header-bg-grid-pattern.png');
 		}
 	}
+
+	/**
+	* =========================
+	* Styles for features section
+	* =========================
+	*/
+	#features-wrapper {
+		.features-vertical-menu {
+			background-color: #{$primary-color};
+
+			.features-menu-item {
+				.features-menu-anchor {
+					&:hover {
+						background-color: #{$secondary-color};
+					}
+				}
+			}
+
+			.active {
+				background-color: #{$secondary-color};
+
+				&:after {
+				  border-top: 10px solid transparent;
+				  border-bottom: 10px solid transparent;
+				  border-left: 10px solid #{$secondary-color};
+				}
+			}
+		}
+	}
+
+	/**
+	* =========================
+	* Styles for app errors section
+	* =========================
+	*/
+	.app-errors {
+		.app-errors-menu {
+			.app-errors-boxes {
+				.app-errors-menu-list {
+					.app-errors-menu-item {
+						.app-errors-menu-anchor {
+							&:hover {
+								color: #{$secondary-color};
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
 }
