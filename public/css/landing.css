@@ -57637,13 +57637,16 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
             color: #FFFFFF;
             line-height: 88px;
             margin-bottom: 3.75rem; }
+          /* line 47, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-banner.scss */
+          #wrapper-land.wrapper-selectrain #banner-land-top .content-image-banner .banner-intro-grandbox .banner-intro-text-box .selectrain-button-text {
+            font-weight: 200; }
         @media only screen and (min-width: 64.0625em) and (max-width: 75em), only screen and (min-width: 61.3125em) and (max-width: 64em) {
-          /* line 49, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-banner.scss */
+          /* line 53, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-banner.scss */
           #wrapper-land.wrapper-selectrain #banner-land-top .content-image-banner .banner-intro-grandbox .banner-intro-text-box {
             top: 50%;
             height: 300px;
             margin-top: -100px; }
-            /* line 54, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-banner.scss */
+            /* line 58, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-banner.scss */
             #wrapper-land.wrapper-selectrain #banner-land-top .content-image-banner .banner-intro-grandbox .banner-intro-text-box .banner-intro-text {
               font-size: 3.75rem;
               font-weight: 900;
@@ -57651,19 +57654,19 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
               line-height: 68px;
               margin-bottom: 2.5rem; } }
         @media only screen and (min-width: 40.063em) and (max-width: 61.25em), only screen and (max-width: 40em) {
-          /* line 65, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-banner.scss */
+          /* line 69, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-banner.scss */
           #wrapper-land.wrapper-selectrain #banner-land-top .content-image-banner .banner-intro-grandbox .banner-intro-text-box {
             top: 50%;
             height: 300px;
             margin-top: -100px; }
-            /* line 70, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-banner.scss */
+            /* line 74, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-banner.scss */
             #wrapper-land.wrapper-selectrain #banner-land-top .content-image-banner .banner-intro-grandbox .banner-intro-text-box .banner-intro-text {
               font-size: 2.5rem;
               font-weight: 900;
               color: #FFFFFF;
               line-height: 48px;
               margin-bottom: 1.875rem; } }
-    /* line 83, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-banner.scss */
+    /* line 87, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-banner.scss */
     #wrapper-land.wrapper-selectrain #banner-land-top .content-banner {
       margin-top: -6.375rem; }
 
@@ -57679,16 +57682,19 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
   #wrapper-land.wrapper-selectrain #main-land #selectrain-recruiting .selectrain-recruiting-paragraph {
     margin-bottom: 0.375rem; }
   /* line 15, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-recruiting.scss */
+  #wrapper-land.wrapper-selectrain #main-land #selectrain-recruiting .selectrain-button-text {
+    font-weight: 200; }
+  /* line 19, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-recruiting.scss */
   #wrapper-land.wrapper-selectrain #main-land #selectrain-recruiting .selectrain-recruiting-subtitle {
     font-size: 0.875rem;
     display: block;
     margin-top: 1.5625rem; }
   @media only screen and (min-width: 40.063em) and (max-width: 61.25em), only screen and (max-width: 40em), only screen and (min-width: 0) and (max-width: 30em) {
-    /* line 22, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-recruiting.scss */
+    /* line 26, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-recruiting.scss */
     #wrapper-land.wrapper-selectrain #main-land #selectrain-recruiting .selectrain-recruiting-title, #wrapper-land.wrapper-selectrain #main-land #selectrain-recruiting .selectrain-recruiting-paragraph, #wrapper-land.wrapper-selectrain #main-land #selectrain-recruiting .selectrain-recruiting-subtitle {
       text-align: center; } }
 @media only screen and (min-width: 40.063em) and (max-width: 61.25em), only screen and (max-width: 40em), only screen and (min-width: 0) and (max-width: 30em) {
-  /* line 29, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-recruiting.scss */
+  /* line 33, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-recruiting.scss */
   #wrapper-land.wrapper-selectrain #main-land #selectrain-recruiting {
     text-align: center; } }
 
@@ -57781,6 +57787,9 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
   #wrapper-land.wrapper-selectrain #main-land #selectrain-institution-register .selectrain-reg-title {
     font-weight: 200;
     margin-bottom: 0.625rem; }
+  /* line 27, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-institution-register.scss */
+  #wrapper-land.wrapper-selectrain #main-land #selectrain-institution-register .selectrain-button-text {
+    font-weight: 200; }
 
 /* line 2, ../../resources/assets/sass/landing/layout/sections/startupcitymed/_startupcitymed-header.scss */
 #wrapper-land.wrapper-startupcitymed #header-land {
