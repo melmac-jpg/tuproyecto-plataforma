@@ -2,7 +2,7 @@
   "private": true,
   "main": "gulpfile.js",
   "scripts": {
-  	"dev": "next resources/assets/js",
+    "dev": "next resources/assets/js",
     "build": "next build",
     "start": "nodemon resources/server/server.js",
     "test": "echo \"Error: no test specified\" && exit 1"
