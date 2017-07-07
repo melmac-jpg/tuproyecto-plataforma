@@ -444,6 +444,80 @@ var app = app || {};
 					// nextArrow: '<a href="#" style="background: red"><i class="fa fa-angle-right"></i></a>'
 					// pauseOnDotsHover: true
 				},
+
+				'.slick-content-five-activearrow': {
+					slidesToShow: 1,
+					slidesToScroll: 1,
+					arrows: false,
+					fade: true,
+					adaptiveHeight: false,
+					asNavFor: '.slick-tabs-five-activearrow'
+				},
+
+				'.slick-tabs-five-activearrow': {
+					dots: false,
+					slidesToShow: 5,
+					slidesToScroll: 1,
+					centerMode: false,
+					autoplay: false,
+					autoplaySpeed: 6000,
+					infinite: false,
+					speed: 350,
+					cssEase: 'ease',
+					arrows: false,
+					centerPadding: '0',
+					adaptiveHeight: false,
+					variableWidth: false,
+					verticalSwiping: true,
+					asNavFor: '.slick-content-five-activearrow',
+					focusOnSelect: true,
+					swipeToSlide: true,
+					responsive: [
+						{
+							breakpoint: 1200,
+							settings: {
+								slidesToShow: 4,
+								centerMode: true,
+								infinite: true,
+								centerPadding: '35px',
+							}
+						},
+						{
+							breakpoint: 980,
+							settings: {
+								slidesToShow: 3,
+								centerMode: true,
+								infinite: true,
+								centerPadding: '30px'
+							}
+						},
+						{
+							breakpoint: 640,
+							settings: {
+								slidesToShow: 2,
+								centerMode: true,
+								infinite: true,
+								centerPadding: '30px'
+							}
+						},
+						{
+							breakpoint: 480,
+							settings: {
+								slidesToShow: 1,
+								centerMode: true,
+								infinite: true,
+								centerPadding: '20px'
+							}
+						}
+						// You can unslick at a given breakpoint now by adding:
+						// settings: "unslick"
+						// instead of a settings object
+					]
+					// prevArrow: '<a href="#" style="background: red"><i class="fa fa-angle-left"></i></a>',
+					// nextArrow: '<a href="#" style="background: red"><i class="fa fa-angle-right"></i></a>'
+					// pauseOnDotsHover: true
+				},
+
 				'.slick-slider-banner': {
 					dots: true,
 					slidesToShow: 1,

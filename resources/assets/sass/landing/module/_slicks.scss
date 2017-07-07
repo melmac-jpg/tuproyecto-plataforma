@@ -5,7 +5,7 @@
 
 // Slick slider loader
 // ----------------------------
-.slick-slider, .slick-slider-banner {
+.slick-slider, .slick-slider-banner, .slick-tabs-five-activearrow {
 	min-height: 80px;
 
 	&:before {
@@ -63,7 +63,6 @@
 	.item-carousel {
 		padding: rem-calc(0 13);
 	}
-
 
 	.slick-prev, .slick-next {
 		font-size: rem-calc(32);
@@ -283,3 +282,4 @@
 		}
 	}
 }
+

@@ -150,13 +150,15 @@
 <!-- registro + video -->
 <section id="selectrain-institution-register" class="block-vpadding-both">
 	<div class="row">
-		<div class="block-vpadding-both">
-			<div class="mobile-12 tablet-12 medium-4 columns">
+		<div class="mobile-12 tablet-12 medium-4 columns">
+			<div class="block-vpadding-both">
 				<div class="flex-video widescreen vimeo selectrain-reg-video radius">
 					<iframe class="radius" width="380" height="220" src="https://www.youtube.com/embed/oubT2Kf4jQk?ecver=2" frameborder="0" allowfullscreen></iframe>
 				</div>
 			</div>
-			<div class="mobile-12 tablet-12 medium-8 columns">
+		</div>
+		<div class="mobile-12 tablet-12 medium-8 columns">
+			<div class="block-vpadding-both">
 				<h3 class="title-medium selectrain-reg-title">Nam accumsan augue id lacus</h3>
 				<p class="text-paragraph-medium">Sed at efficitur arcu, blandit gravida odio. Nam accumsan augue id lacus sollicitudin accumsan id non nisi. Nunc eget pharetra risus. Praesent in aliquet ligula. Etiam laoreet lobortis ullamcorper. Donec nisl magna, iaculis fermentum ultricies ut, viverra quis metus.</p>
 				<a href="/register" class="button medium thin-text button-inst-secondary radius btn-lowerc">REGISTRARME</a>

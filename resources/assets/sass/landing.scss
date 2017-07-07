@@ -291,6 +291,13 @@
 	@import "landing/layout/sections/selectrain/selectrain-testimonial-section";
 	@import "landing/layout/sections/selectrain/selectrain-institution-register";
 
+	// startupcitymed
+	@import "landing/layout/sections/startupcitymed/startupcitymed-header";
+	@import "landing/layout/sections/startupcitymed/startupcitymed-banner";
+	@import "landing/layout/sections/startupcitymed/startupcitymed-about";
+	@import "landing/layout/sections/startupcitymed/startupcitymed-stages";
+	@import "landing/layout/sections/startupcitymed/startupcitymed-team";
+
 	//demo
 	@import "landing/layout/sections/demo/demo-intro-section";
 	@import "landing/layout/sections/demo/block-title-text-cta-section";
@@ -352,6 +359,9 @@
 
 	// selectrain
 	@import "landing/themes/selectrain/selectrain-main";
+
+	//startupcitymed
+	@import "landing/themes/startupcitymed/_startupcitymed-main";
 
 	// demo
 	@import "landing/themes/demo/demo-main";
