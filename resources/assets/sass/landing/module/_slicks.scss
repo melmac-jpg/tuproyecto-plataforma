@@ -29,7 +29,7 @@
 		}
 	}
 
-	.wrap-img-slider {
+	.wrap-img-slider, .slick-slide {
 		opacity: 0;
 		@include transition(opacity 0.5s ease-in);
 	}
@@ -45,7 +45,7 @@
     	content: none;
     }
 
-    .wrap-img-slider {
+    .wrap-img-slider, .slick-slide {
     	opacity: 1;
     }
 

@@ -3613,6 +3613,12 @@ var app = app || {};
 
           						if (settingsTab.is_hover) $(document).foundation('tab', 'toggle_active_tab', Foundation.libs.tab.S(this).parent());
 							});
+
+							$el.on('afterChange', function (slick, currentSlide) {
+								var $currentTab = currentSlide.$slides.eq(currentSlide.currentSlide);
+
+								$(document).foundation('tab', 'toggle_active_tab', $currentTab);
+							});
 						}
 					}
 				});
@@ -3772,17 +3778,26 @@ var app = app || {};
 
         	$('[data-tab].tabs-route, [data-tab].tabs-progress-bar').off('toggled');
 			$('[data-tab].tabs-route').on('toggled', function(event, tab) {
-
 				var $elTab = $(event.currentTarget),
 					$linkActive = $elTab.find('dd.active a, .tab-title.active a'),
 					refTab = $linkActive.attr('aria-controls');
 
-				// if is url to go that
-				if( window.Misc.isUrl($linkActive.attr('href')) && $elTab.hasClass('tabs-redirect') ) {
+				var settings = $elTab.data(Foundation.libs.tab.attr_name(true) + '-init') || {};
+
+				// if it's url to go there
+				if( settings.is_hover && Modernizr.touch && window.Misc.isUrl($linkActive.attr('href')) ) {
+
+					window.Misc.redirect($linkActive.attr('href'));
+
+					if( refTab != '' ) {
+						$('#'+refTab).addClass('active')
+									 .siblings('.content').removeClass('active');
+					}
+
+				}else if( window.Misc.isUrl($linkActive.attr('href')) && $elTab.hasClass('tabs-redirect') ) {
 					window.Misc.redirect($linkActive.attr('href'));
 
 				}else {
-
 					if( refTab != '' ) {
 						$('#'+refTab).addClass('active')
 									 .siblings('.content').removeClass('active');
