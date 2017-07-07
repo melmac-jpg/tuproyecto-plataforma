@@ -116,25 +116,4 @@ class Terpel
 		$user->descripcion_adicional_usuario = $html;
 		$user->save();
 	}
-
-	/**
-	 * Get project user terpel.
-	 *
- 	 * @var Array request $request
- 	 * @var Encuesta $survey data
-	 */
-	public static function entity()
-	{
-		$query = Usuario::query();
-		$query->join('core.entidad', 'usuario.codigo_usuario', '=', 'entidad.codigo_usuario');
-
-		$query->join('core.usuario_institucion', function($join) {
-       		$join->on('entidad.codigo_usuario', '=', 'usuario_institucion.codigo_usuario')
-				->where('usuario_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
-				->where('usuario_institucion.codigo_estado', '=', Estado::getState('active'));
-      	});
-
-		$query->where('entidad.seg_codigo_usuario', Auth::user()->codigo_usuario);
-		return $query->first();
-	}
 }

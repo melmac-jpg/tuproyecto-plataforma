@@ -5,7 +5,7 @@
 // Developer: @krobing
 // Created: 04/03/2016
 // Website: tuproyecto.co
-// Description: cropping and uploader of images
+// Description: cropper and uploader of images that uses another libraries
 
 (function (factory) {
 	if (typeof define === 'function' && define.amd) {
@@ -22,6 +22,7 @@
 	var slice = Array.prototype.slice; // save ref to original slice()
 	var splice = Array.prototype.splice; // save ref to original slice()
 
+	// default options
 	var defaults = {
 		formCrop: null,
 		imgCrop: null,
@@ -35,8 +36,8 @@
 			minHeightImg : 0,
 			allowedExtensions: ['jpeg', 'jpg', 'png'],
 			sizeLimit: 0, // 50 kB = 50 * 1024 bytes,
-			sendOriginal: true, //send images original in true
-			defaultQuality: 100 //quality of the image, range( 1 - 100 )
+			sendOriginal: true, // send images original in true
+			defaultQuality: 100 // quality of the image, range( 1 - 100 )
 		},
 		uploadding: {
 			inputName: 'file',

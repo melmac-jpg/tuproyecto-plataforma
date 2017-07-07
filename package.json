@@ -2,6 +2,8 @@
   "private": true,
   "main": "gulpfile.js",
   "scripts": {
+    "dev": "next resources/assets/js",
+    "build": "next build",
     "start": "nodemon resources/server/server.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
@@ -28,13 +30,18 @@
     "ioredis": "^1.15.1",
     "laravel-elixir": "^4.0.0",
     "mongoose": "^4.4.17",
+    "next": "^2.4.3",
+    "next-redux-wrapper": "^1.1.2",
     "notification-polyfill": "^1.0.0",
     "passport": "^0.3.2",
     "passport-local": "^1.0.0",
     "passport-local-mongoose": "^4.0.0",
     "react": "^15.5.4",
     "react-dom": "^15.5.4",
+    "react-redux": "^5.0.5",
     "redux": "^3.6.0",
+    "redux-devtools-extension": "^2.13.2",
+    "redux-thunk": "^2.2.0",
     "socket.io": "^1.4.5",
     "socket.io-client": "^1.4.6",
     "underscore": "^1.8.3"
