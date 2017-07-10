@@ -296,7 +296,7 @@
 					@endif
 				@endforeach
 			@endif
-			{{-- @include('public.landing.institutions.startupcitymed') --}}
+			@include('public.landing.institutions.startupcitymed')
 		</div>
 
 		{{-- Footer --}}

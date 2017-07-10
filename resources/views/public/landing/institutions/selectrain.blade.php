@@ -159,9 +159,9 @@
 		</div>
 		<div class="mobile-12 tablet-12 medium-8 columns">
 			<div class="block-vpadding-both">
-				<h3 class="title-medium selectrain-reg-title">Mas fácil, menores costos, mejores resultados.</h3>
+				<h3 class="title-medium selectrain-reg-title">Más fácil, menores costos, mejores resultados.</h3>
 				<p class="text-paragraph-medium">Planes mensuales con precios económicos y la posibilidad de adicionar solo que necesites. Nuestras herramientas facilitan los procesos de selección y entrenamiento con una implementación sencilla que no requiere de expertos. </p>
-				<a href="/register" class="selectrain-button-text button medium thin-text button-inst-secondary radius btn-lowerc">SABER MÁS</a>
+				<a href="/register" class="selectrain-button-text button medium button-inst-secondary radius btn-lowerc">SABER MÁS</a>
 			</div>
 		</div>
 	</div>

@@ -12,25 +12,28 @@
 		.startupcitymed-team-box {
 			padding: rem-calc(20);
 
-			.startupcitymed-team-img {
-				margin: rem-calc(10 0 20);
-			}
+			.startupcitymed-team-anchor {
+				display: block;
 
-			.startupcitymed-team-name {
-				font-size: rem-calc(18);
-				font-weight: 400;
-				margin-bottom: rem-calc(15);
-				margin-top: rem-calc(20);
-			}
+				.startupcitymed-team-img {
+					margin: rem-calc(10 0 20);
+				}
 
-			.startupcitymed-team-description {
-				color: $base;
-				font-size: rem-calc(14);
-				font-weight: 200;
-				margin-bottom: rem-calc(10);
+				.startupcitymed-team-name {
+					font-size: rem-calc(18);
+					font-weight: 400;
+					margin-bottom: rem-calc(15);
+					margin-top: rem-calc(20);
+				}
 
+				.startupcitymed-team-description {
+					color: $base;
+					font-size: rem-calc(14);
+					font-weight: 200;
+					margin-bottom: rem-calc(10);
+
+				}
 			}
 		}
-
 	}
 }

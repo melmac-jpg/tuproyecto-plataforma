@@ -58055,20 +58055,23 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
   #wrapper-land.wrapper-startupcitymed #main-land #startupcitymed-team .startupcitymed-team-box {
     padding: 1.25rem; }
     /* line 15, ../../resources/assets/sass/landing/layout/sections/startupcitymed/_startupcitymed-team.scss */
-    #wrapper-land.wrapper-startupcitymed #main-land #startupcitymed-team .startupcitymed-team-box .startupcitymed-team-img {
-      margin: 0.625rem 0 1.25rem; }
-    /* line 19, ../../resources/assets/sass/landing/layout/sections/startupcitymed/_startupcitymed-team.scss */
-    #wrapper-land.wrapper-startupcitymed #main-land #startupcitymed-team .startupcitymed-team-box .startupcitymed-team-name {
-      font-size: 1.125rem;
-      font-weight: 400;
-      margin-bottom: 0.9375rem;
-      margin-top: 1.25rem; }
-    /* line 26, ../../resources/assets/sass/landing/layout/sections/startupcitymed/_startupcitymed-team.scss */
-    #wrapper-land.wrapper-startupcitymed #main-land #startupcitymed-team .startupcitymed-team-box .startupcitymed-team-description {
-      color: #AAAAAA;
-      font-size: 0.875rem;
-      font-weight: 200;
-      margin-bottom: 0.625rem; }
+    #wrapper-land.wrapper-startupcitymed #main-land #startupcitymed-team .startupcitymed-team-box .startupcitymed-team-anchor {
+      display: block; }
+      /* line 18, ../../resources/assets/sass/landing/layout/sections/startupcitymed/_startupcitymed-team.scss */
+      #wrapper-land.wrapper-startupcitymed #main-land #startupcitymed-team .startupcitymed-team-box .startupcitymed-team-anchor .startupcitymed-team-img {
+        margin: 0.625rem 0 1.25rem; }
+      /* line 22, ../../resources/assets/sass/landing/layout/sections/startupcitymed/_startupcitymed-team.scss */
+      #wrapper-land.wrapper-startupcitymed #main-land #startupcitymed-team .startupcitymed-team-box .startupcitymed-team-anchor .startupcitymed-team-name {
+        font-size: 1.125rem;
+        font-weight: 400;
+        margin-bottom: 0.9375rem;
+        margin-top: 1.25rem; }
+      /* line 29, ../../resources/assets/sass/landing/layout/sections/startupcitymed/_startupcitymed-team.scss */
+      #wrapper-land.wrapper-startupcitymed #main-land #startupcitymed-team .startupcitymed-team-box .startupcitymed-team-anchor .startupcitymed-team-description {
+        color: #AAAAAA;
+        font-size: 0.875rem;
+        font-weight: 200;
+        margin-bottom: 0.625rem; }
 
 /* line 2, ../../resources/assets/sass/landing/layout/sections/demo/_demo-intro-section.scss */
 #wrapper-land.wrapper-demo #demo-intro-section {

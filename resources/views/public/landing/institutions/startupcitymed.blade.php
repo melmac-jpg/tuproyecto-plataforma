@@ -6,7 +6,7 @@
 				<div class="mobile-12 medium-10 medium-centered columns">
 					<h1 class="banner-intro-text-title">¿Eres un emprendedor en potencia?</h1>
 					<h4 class="banner-intro-text">Postúlate en nuestra convocatoria <strong>Medellín Startup City 2017</strong>, un programa de acompañamiento y financiación pensado para las nuevas ideas de negocio en Medellín</h4>
-					<a class="banner-intro-cta" href="/register" class="thin-text text-center">Ver convocatoria</a>
+					<a class="banner-intro-cta" href="http://demo.tuproyecto.com/convocatoria/medellin-startup-city" target="_blank" class="thin-text text-center">Ver convocatoria</a>
 				</div>
 			</div>
 		</div>
@@ -165,7 +165,7 @@
 				<ul class="browse-list-mask mobile-block-grid-1 tablet-block-grid-1 medium-block-grid-3">
 					<li>
 						<div class="text-center startupcitymed-team-box">
-							<a href="http://elmapacine.com/usuario/marielgarcia/basico">
+							<a class="startupcitymed-team-anchor" target="_blank" href="http://demo.tuproyecto.com/usuario/alejalopez">
 								<img class="startupcitymed-team-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/startupcitymed/alejandro-lopez-r.png">
 								<h5 class="startupcitymed-team-name white-text">Alejandro López R</h5>
 								<p class="startupcitymed-team-description">Fundador y líder del programa Fundador y CEO de Turbo Boy</p>
@@ -174,7 +174,7 @@
 					</li>
 					<li>
 						<div class="text-center startupcitymed-team-box">
-							<a href="http://elmapacine.com/usuario/elisa1">
+							<a class="startupcitymed-team-anchor" target="_blank" href="http://demo.tuproyecto.com/usuario/estebanmancuso">
 								<img class="startupcitymed-team-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/startupcitymed/esteban-mancuso-p.png">
 								<h5 class="startupcitymed-team-name white-text">Esteban Mancuso P</h5>
 								<p class="startupcitymed-team-description">Líder estratégico, creador de #LeanStrategy - Venture Manager</p>
@@ -183,7 +183,7 @@
 					</li>
 					<li>
 						<div class="text-center startupcitymed-team-box">
-							<a href="http://elmapacine.com/usuario/leyenmovimiento">
+							<a class="startupcitymed-team-anchor" target="_blank" href="http://demo.tuproyecto.com/usuario/sebsiachoque">
 								<img class="startupcitymed-team-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/startupcitymed/sebastian-siachoque-g.png">
 								<h5 class="startupcitymed-team-name white-text">Sebastián Siachoque</h5>
 								<p class="startupcitymed-team-description">Líder tecnológico Fundador de Tu Proyecto S.A.S</p>
