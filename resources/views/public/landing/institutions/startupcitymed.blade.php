@@ -109,35 +109,35 @@
 				<div class="tabs-content slick-content-five-activearrow startupcity-stages-content">
 				  	<div id="stage-1" class="content active text-center">
 				  		<div class="startupcity-stages-content-item block-vpadding-both">
-					    	<h4 class="startupcitymed-stages-content-title title-stage-1 title-medium">Convocatoria</h4>
+					    	<h4 class="startupcitymed-stages-content-title thin-text title-stage-1 title-medium">Convocatoria</h4>
 					    	<p class="startupcitymed-content-text text-paragraph-normal">Inicia tu proceso registrando tu empresa o idea de negocio</p>
 					    	<span class="startupcitymed-stages-date">Fecha de inscripción: 1 de Julio al 31 de Julio de 2017</span>
 					    </div>
 				 	</div>
 				  	<div id="stage-2" class="content text-center">
 				  		<div class="startupcity-stages-content-item block-vpadding-both">
-					    	<h4 class="startupcitymed-stages-content-title title-stage-2 title-medium">Evaluación y selección</h4>
+					    	<h4 class="startupcitymed-stages-content-title thin-text title-stage-2 title-medium">Evaluación y selección</h4>
 					    	<p class="startupcitymed-content-text text-paragraph-normal">Inicia tu proceso registrando tu empresa o idea de negocio</p>
 					    	<span class="startupcitymed-stages-date">Fecha de inscripción: 1 de Julio al 31 de Julio de 2017</span>
 					    </div>
 				  	</div>
 				  	<div id="stage-3" class="content text-center">
 				  		<div class="startupcity-stages-content-item block-vpadding-both">
-					    	<h4 class="startupcitymed-stages-content-title title-stage-3 title-medium">Capacitación</h4>
+					    	<h4 class="startupcitymed-stages-content-title thin-text title-stage-3 title-medium">Capacitación</h4>
 					    	<p class="startupcitymed-content-text text-paragraph-normal">Inicia tu proceso registrando tu empresa o idea de negocio</p>
 					    	<span class="startupcitymed-stages-date">Fecha de inscripción: 1 de Julio al 31 de Julio de 2017</span>
 					    </div>
 				  	</div>
 				  	<div id="stage-4" class="content text-center">
 				  		<div class="startupcity-stages-content-item block-vpadding-both">
-					    	<h4 class="startupcitymed-stages-content-title title-stage-4 title-medium">Pitch de jurados</h4>
+					    	<h4 class="startupcitymed-stages-content-title thin-text title-stage-4 title-medium">Pitch de jurados</h4>
 					    	<p class="startupcitymed-content-text text-paragraph-normal">Inicia tu proceso registrando tu empresa o idea de negocio</p>
 					    	<span class="startupcitymed-stages-date">Fecha de inscripción: 1 de Julio al 31 de Julio de 2017</span>
 					    </div>
 				  	</div>
 				  	<div id="stage-5" class="content text-center">
 				  		<div class="startupcity-stages-content-item block-vpadding-both">
-					    	<h4 class="startupcitymed-stages-content-title title-stage-5 title-medium">Premiación</h4>
+					    	<h4 class="startupcitymed-stages-content-title thin-text title-stage-5 title-medium">Premiación</h4>
 					    	<p class="startupcitymed-content-text text-paragraph-normal">Inicia tu proceso registrando tu empresa o idea de negocio</p>
 					    	<span class="startupcitymed-stages-date">Fecha de inscripción: 1 de Julio al 31 de Julio de 2017</span>
 					    </div>
