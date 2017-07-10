@@ -5,7 +5,7 @@
 				<div class="banner-intro-grandbox">
 					<div class="banner-intro-text-box text-center">
 						<h1 class="banner-intro-text text-center">Haz que el reclutamiento sea tu ventaja competitiva</h1>
-						<a href="/register" class="selectrain-button-text button large thin-text button-inst-secondary radius btn-lowerc text-center">REGISTRARME</a>
+						<a href="/register" class="selectrain-button-text button large button-inst-secondary radius btn-lowerc text-center normal-text">REGISTRARME</a>
 					</div>
 				</div>
 			</div>
@@ -19,7 +19,7 @@
         	<div class="paragraph-vpadding-top">
 	        	<h3 class="title-medium selectrain-recruiting-title">Reclutamiento, selección y capacitación</h3>
 				<p class="text-paragraph-small selectrain-recruiting-paragraph paragraph-vpadding-both">Hacemos uso de las mejores tecnologías y estamos en constante evolución para asegurar que el proceso de selección y entrenamiento de personal sea efectivo y eficiente.</p>
-				<a href="#" class="selectrain-button-text button large thin-text button-inst-secondary radius btn-lowerc">SABER MÁS</a>
+				<a href="#" class="selectrain-button-text button large button-inst-secondary normal-text radius btn-lowerc">SABER MÁS</a>
 				<a href="" class="selectrain-recruiting-subtitle landing-color-secondary">Prestamos un servicio web disponible en versiones de escritorio y para móviles.</a>
 			</div>
 		</div>
@@ -44,9 +44,9 @@
 					<li>
 						<a href="blog/general/mision-cecar">
 							<div class="item-wrap-list radius text-center intro-boxes">
-								<img class="services-icons-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/selectrain/selectrain-icon-1.png" alt="">
+								<img class="services-icons-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/selectrain/bullhorn.png" alt="">
 								<div class="title-box">
-									<h5 class="title-small title-intro-boxes">Servicios y precios</h5>
+									<h5 class="title-small title-intro-boxes">Publicación de vacantes</h5>
 								</div>
 							</div>
 						</a>
@@ -54,9 +54,9 @@
 					<li>
 						<a href="blog/general/objetivos-cecar">
 							<div class="item-wrap-list radius text-center intro-boxes">
-								<img class="services-icons-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/selectrain/selectrain-icon-2.png" alt="">
+								<img class="services-icons-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/selectrain/virtual.png" alt="">
 								<div class="title-box">
-									<h5 class="title-small title-intro-boxes">Implementación y entrenamiento</h5>
+									<h5 class="title-small title-intro-boxes">Entrevistas virtuales (En vivo)</h5>
 								</div>
 							</div>
 						</a>
@@ -64,9 +64,9 @@
 					<li>
 						<a href="blog/general/contextualizacion-cecar">
 							<div class="item-wrap-list radius text-center intro-boxes">
-								<img class="services-icons-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/selectrain/selectrain-icon-3.png" alt="">
+								<img class="services-icons-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/selectrain/file-checkboxes.png" alt="">
 								<div class="title-box">
-									<h5 class="title-small title-intro-boxes">Migración de datos</h5>
+									<h5 class="title-small title-intro-boxes">Proceso de selección</h5>
 								</div>
 							</div>
 						</a>
@@ -74,9 +74,9 @@
 					<li>
 						<a href="blog/general/estructura-cecar">
 							<div class="item-wrap-list radius text-center intro-boxes">
-								<img class="services-icons-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/selectrain/selectrain-icon-4.png" alt="">
+								<img class="services-icons-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/selectrain/teaching.png" alt="">
 								<div class="title-box">
-									<h5 class="title-small title-intro-boxes">Seguridad</h5>
+									<h5 class="title-small title-intro-boxes">Capacitación</h5>
 								</div>
 							</div>
 						</a>
@@ -84,9 +84,9 @@
 					<li>
 						<a href="blog/general/proceso-formacion-cecar">
 							<div class="item-wrap-list radius text-center intro-boxes">
-								<img class="services-icons-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/selectrain/selectrain-icon-5.png" alt="">
+								<img class="services-icons-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/selectrain/money.png" alt="">
 								<div class="title-box">
-									<h5 class="title-small title-intro-boxes">Soporte</h5>
+									<h5 class="title-small title-intro-boxes">Precios</h5>
 								</div>
 							</div>
 						</a>
@@ -161,7 +161,7 @@
 			<div class="block-vpadding-both">
 				<h3 class="title-medium selectrain-reg-title">Más fácil, menores costos, mejores resultados.</h3>
 				<p class="text-paragraph-medium">Planes mensuales con precios económicos y la posibilidad de adicionar solo que necesites. Nuestras herramientas facilitan los procesos de selección y entrenamiento con una implementación sencilla que no requiere de expertos. </p>
-				<a href="/register" class="selectrain-button-text button medium button-inst-secondary radius btn-lowerc">SABER MÁS</a>
+				<a href="/register" class="selectrain-button-text normal-text button medium button-inst-secondary radius btn-lowerc">SABER MÁS</a>
 			</div>
 		</div>
 	</div>

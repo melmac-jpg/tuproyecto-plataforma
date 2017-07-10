@@ -12,19 +12,20 @@
 			@include box-shadow(none);
 
 			&:hover {
-				background-color: $ghost;
+				background-color: $selectrain-light-green-color;
 				// @include box-shadow(4px 4px 8px $iron);
-				// @include transition(all ease-out 300ms);
+				@include transition(all ease-out 300ms);
 			}
 
 
 			.services-icons-img {
-				width: 95px;
+				width: 110px;
 				height: auto;
 			}
 
 			.title-box {
 				height: 80px;
+				padding: rem-calc(0 20px);
 				text-align:center;
     			display:table;
     			width:100%;

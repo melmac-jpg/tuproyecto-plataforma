@@ -57713,24 +57713,29 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
     box-shadow: none; }
     /* line 14, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-getstarted-services.scss */
     #wrapper-land.wrapper-selectrain #main-land #selectrain-getstarted-services .intro-boxes:hover {
-      background-color: #FAFAFA; }
+      background-color: #f4f9f5;
+      -moz-transition: all 300ms ease-out;
+      -o-transition: all 300ms ease-out;
+      -webkit-transition: all 300ms ease-out;
+      transition: all 300ms ease-out; }
     /* line 21, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-getstarted-services.scss */
     #wrapper-land.wrapper-selectrain #main-land #selectrain-getstarted-services .intro-boxes .services-icons-img {
-      width: 95px;
+      width: 110px;
       height: auto; }
     /* line 26, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-getstarted-services.scss */
     #wrapper-land.wrapper-selectrain #main-land #selectrain-getstarted-services .intro-boxes .title-box {
       height: 80px;
+      padding: 0 1.25rem;
       text-align: center;
       display: table;
       width: 100%; }
-      /* line 32, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-getstarted-services.scss */
+      /* line 33, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-getstarted-services.scss */
       #wrapper-land.wrapper-selectrain #main-land #selectrain-getstarted-services .intro-boxes .title-box .title-intro-boxes {
         color: #666666;
         font-weight: 200;
         vertical-align: middle;
         display: table-cell; }
-  /* line 41, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-getstarted-services.scss */
+  /* line 42, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-getstarted-services.scss */
   #wrapper-land.wrapper-selectrain #main-land #selectrain-getstarted-services .text-paragraph-medium {
     height: 6rem; }
 
