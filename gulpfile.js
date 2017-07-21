@@ -665,7 +665,7 @@ var PATHS = {
   	]
   },
 
-  // copy path declare
+  // copy paths object declare
   copy: {}
 };
 

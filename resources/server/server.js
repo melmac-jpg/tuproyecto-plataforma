@@ -5,11 +5,12 @@ var express = require('express'),
 	config = require('../assets/config/config'),
 	path = require('path');
 
-// define paths of application
+// define assets paths of application
 process.env.NODE_PATH = __dirname;
-global.__base = __dirname +'/../assets/';
-global.getAssetPath = function (currentPath, topath) {
-	return path.relative(currentPath, path.resolve(__base, topath) );
+global._baseDir = __dirname +'/../assets/';
+global.getAssetsPath = function (topath, currentPath) {
+	currentPath || (currentPath = __dirname);
+	return path.relative(currentPath, path.resolve(_baseDir, topath) );
 }
 
 app.use( express.static('../../public') );
@@ -18,13 +19,19 @@ app.use( express.static('../../public') );
 //  	res.send('Hello World!');
 // });
 
-// Get notification application
-var notification = require( getAssetPath(__dirname, 'notify-realtime/notification') )(app, config);
+// include server side render
+require('./ssrender')(server, app);
 
-// Import io notification
+// get notifications application
+var notification = require( getAssetsPath('notify-realtime/notification', __dirname) )(app, config);
+
+// we require websokects with socket.io
 require('./io')(server, config, notification.sessionStore);
 
 // Server listening on port 3000
-server.listen(config.port, function () {
+server.listen(config.port, function (err) {
+	if (err) throw err;
+
 	console.log( 'Servidor corriendo en '+ config.host +':'+ config.port );
 });
+
