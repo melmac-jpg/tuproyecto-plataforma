@@ -1,6 +1,6 @@
 {
 	"port": 3001,
-	"host": "http://tuproyecto.com",
+	"host": "localhost",
 	"db": {
 		"name": "tuproyecto",
 		"host": "localhost",

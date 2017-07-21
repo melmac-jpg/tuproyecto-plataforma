@@ -9,6 +9,7 @@
 		"laravel/framework": "5.1.*",
 		"laravel/cashier": "~5.0",
 		"illuminate/html": "5.*",
+		"guzzlehttp/guzzle": "~6.0",
 		"aws/aws-sdk-php-laravel": "~3.0",
 		"yaoshanliang/entrust": "dev-ucenter",
 		"laravel/socialite": "^2.0",
