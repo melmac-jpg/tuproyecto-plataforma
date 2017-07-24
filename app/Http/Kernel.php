@@ -35,6 +35,7 @@ class Kernel extends HttpKernel
         'auth' => \App\Http\Middleware\Authenticate::class,
         'auth.basic' => \Illuminate\Auth\Middleware\AuthenticateWithBasicAuth::class,
         'guest' => \App\Http\Middleware\RedirectIfAuthenticated::class,
-        'intended' => \App\Http\Middleware\Intended::class
+        'intended' => \App\Http\Middleware\Intended::class,
+        'react' => \App\Http\Middleware\React::class
     ];
 }
