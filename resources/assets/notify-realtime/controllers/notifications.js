@@ -18,14 +18,14 @@ Globalize.load(
 );
 
 // load globalize messages from json file
-// Globalize.loadMessages( require(getAssetPath(__dirname, "../lang/es/messages.json")) );
+Globalize.loadMessages( require(getAssetPath(__dirname, "../lang/es/messages.json")) );
 
-// var locale = 'es-CO';
+var locale = 'es-CO';
 
-// Globalize.locale( locale );
+Globalize.locale( locale );
 
 // Use Globalize to format a message with plural inflection.
-// var likedBy = Globalize.messageFormatter( "likedBy" );
+var likedBy = Globalize.messageFormatter( "likedBy" );
 
 //
 // Methods
