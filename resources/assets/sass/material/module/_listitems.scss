@@ -131,6 +131,11 @@ $box-shadow-browse-item: $box-shadow-item !default;
 
 		&.has-image {
 			width: 1%;
+
+			> img {
+				max-width: none;
+				width: 100%;
+			}
 		}
 
 		&.no-warp, &.no-wrap {

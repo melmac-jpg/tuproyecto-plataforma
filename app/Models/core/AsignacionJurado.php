@@ -300,13 +300,13 @@ class AsignacionJurado extends Model
 					$item->nombre_grup_opc_eval_pregunta = $itemeval->nombre_grup_opc_eval_pregunta;
 
 					$item->preguntas = [];
-					$argquestions= AgrupacionItemEval::select('pregunta_encuesta.*', 'pregunta.cor_codigo_pregunta_encuesta as pregunta_padre', 'pregunta.codigo_opcion_encuesta', 'texto_pregunta_encuesta', 'agrupacion_item_ejex', 'agrupacion_item_ejey', 'sigla_moneda')
-							->join('core.pregunta_encuesta', 'agrupacion_item_eval.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta')
-							->leftJoin('core.subpregunta_encuesta as pregunta', 'pregunta_encuesta.codigo_pregunta_encuesta', '=', 'pregunta.codigo_pregunta_encuesta')
-							->leftJoin('core.moneda', 'pregunta_encuesta.codigo_moneda', '=', 'moneda.codigo_moneda')
-							->where('codigo_item_evaluacion',$itemeval->codigo_item_evaluacion)
-							->where('agrupacion_item_eval.codigo_estado', Estado::getState('active'))
-							->get();
+					$query = AgrupacionItemEval::query();
+					$query->select('pregunta_encuesta.*', 'agrupacion_item_ejex', 'agrupacion_item_ejey', 'sigla_moneda');
+					$query->join('core.pregunta_encuesta', 'agrupacion_item_eval.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
+					$query->leftJoin('core.moneda', 'pregunta_encuesta.codigo_moneda', '=', 'moneda.codigo_moneda');
+					$query->where('codigo_item_evaluacion',$itemeval->codigo_item_evaluacion);
+					$query->where('agrupacion_item_eval.codigo_estado', Estado::getState('active'));
+					$argquestions = $query->get();
 
 					if($argquestions instanceof Collection && $argquestions->count() > 0) {
 						$questiongroups = [];
@@ -319,7 +319,6 @@ class AsignacionJurado extends Model
 								$itemq->codigo_moneda = $q->codigo_moneda;
 								$itemq->sigla_moneda = $q->sigla_moneda;
 								$itemq->clase_pregunta_encuesta = $q->clase_pregunta_encuesta;
-								$itemq->pregunta_padre = $q->pregunta_padre;
 								$itemq->codigo_opcion_encuesta = $q->codigo_opcion_encuesta;
 								$itemq->tipo_pregunta_encuesta = $q->tipo_pregunta_encuesta;
 								$itemq->agrupacion_item_ejex = $q->agrupacion_item_ejex;

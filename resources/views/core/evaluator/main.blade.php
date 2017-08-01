@@ -460,10 +460,6 @@
 							<label class="label single text-md bold-text gray-dark-text"><%- item.nombre_item_evaluacion %></label>
 						<% } %>
 						<% _.each(item.preguntas, function (question) { %>
-
-							<% if( question.pregunta_padre ) { %>
-								<h6 class="dark-text"><%- question.pregunta_padre %></h6>
-							<% } %>
 							<% if( question.tipo_pregunta_encuesta ==  window._tp.typeQuestionSurvey['open'] ) { %>
 								<!-- Matriz field answer -->
 								<% var answerQuestion = question.respuesta %>

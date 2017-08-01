@@ -24299,10 +24299,10 @@ ul.pagination {
   /* line 974, ../../resources/assets/sass/site/_base.scss */
   .next-events-top-section table.data-info-events a, .next-events-top-section table.data-info-events .wall-post-box .post-content-box .text-description-post a, .wall-post-box .post-content-box .text-description-post .next-events-top-section table.data-info-events a, .next-events-top-section table.data-info-events .comment-post-box .post-content-box .text-description-post a, .comment-post-box .post-content-box .text-description-post .next-events-top-section table.data-info-events a, .next-events-top-section table.data-info-events .discussion-post-box .post-content-box .text-description-post a, .discussion-post-box .post-content-box .text-description-post .next-events-top-section table.data-info-events a, .next-events-top-section table.data-info-events .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .next-events-top-section table.data-info-events a {
     color: #000000; }
-    /* line 21, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+    /* line 21, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
     .next-events-top-section table.data-info-events a:focus, .next-events-top-section table.data-info-events .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:focus, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .next-events-top-section table.data-info-events a:focus {
       color: #555555; }
-    /* line 24, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+    /* line 24, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
     .next-events-top-section table.data-info-events a:hover, .next-events-top-section table.data-info-events .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:hover, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .next-events-top-section table.data-info-events a:hover {
       color: #555555; }
   /* line 978, ../../resources/assets/sass/site/_base.scss */
@@ -25542,13 +25542,13 @@ ul.pagination {
   .description-wysiwyg a, .description-wysiwyg .wall-post-box .post-content-box .text-description-post a, .wall-post-box .post-content-box .text-description-post .description-wysiwyg a, .description-wysiwyg .comment-post-box .post-content-box .text-description-post a, .comment-post-box .post-content-box .text-description-post .description-wysiwyg a, .description-wysiwyg .discussion-post-box .post-content-box .text-description-post a, .discussion-post-box .post-content-box .text-description-post .description-wysiwyg a, .description-wysiwyg .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .description-wysiwyg a {
     color: #001FF4;
     text-decoration: none; }
-    /* line 18, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+    /* line 18, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
     .description-wysiwyg a:visited, .description-wysiwyg .wall-post-box .post-content-box .text-description-post a:visited, .wall-post-box .post-content-box .text-description-post .description-wysiwyg a:visited, .description-wysiwyg .comment-post-box .post-content-box .text-description-post a:visited, .comment-post-box .post-content-box .text-description-post .description-wysiwyg a:visited, .description-wysiwyg .discussion-post-box .post-content-box .text-description-post a:visited, .discussion-post-box .post-content-box .text-description-post .description-wysiwyg a:visited, .description-wysiwyg .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:visited, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .description-wysiwyg a:visited {
       color: #750149; }
-    /* line 24, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+    /* line 24, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
     .description-wysiwyg a:hover, .description-wysiwyg .wall-post-box .post-content-box .text-description-post a:hover, .wall-post-box .post-content-box .text-description-post .description-wysiwyg a:hover, .description-wysiwyg .comment-post-box .post-content-box .text-description-post a:hover, .comment-post-box .post-content-box .text-description-post .description-wysiwyg a:hover, .description-wysiwyg .discussion-post-box .post-content-box .text-description-post a:hover, .discussion-post-box .post-content-box .text-description-post .description-wysiwyg a:hover, .description-wysiwyg .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:hover, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .description-wysiwyg a:hover {
       color: #001FF4; }
-    /* line 4, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+    /* line 4, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
     .description-wysiwyg a:hover, .description-wysiwyg .wall-post-box .post-content-box .text-description-post a:hover, .wall-post-box .post-content-box .text-description-post .description-wysiwyg a:hover, .description-wysiwyg .comment-post-box .post-content-box .text-description-post a:hover, .comment-post-box .post-content-box .text-description-post .description-wysiwyg a:hover, .description-wysiwyg .discussion-post-box .post-content-box .text-description-post a:hover, .discussion-post-box .post-content-box .text-description-post .description-wysiwyg a:hover, .description-wysiwyg .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:hover, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .description-wysiwyg a:hover, .description-wysiwyg a:focus, .description-wysiwyg .wall-post-box .post-content-box .text-description-post a:focus, .wall-post-box .post-content-box .text-description-post .description-wysiwyg a:focus, .description-wysiwyg .comment-post-box .post-content-box .text-description-post a:focus, .comment-post-box .post-content-box .text-description-post .description-wysiwyg a:focus, .description-wysiwyg .discussion-post-box .post-content-box .text-description-post a:focus, .discussion-post-box .post-content-box .text-description-post .description-wysiwyg a:focus, .description-wysiwyg .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:focus, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .description-wysiwyg a:focus {
       text-decoration: underline; }
 
@@ -25586,10 +25586,10 @@ ul.pagination {
     text-decoration: none;
     text-decoration: underline;
     cursor: auto; }
-    /* line 18, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+    /* line 18, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
     .wysiwyg-container .wysiwyg-editor a:visited, .wysiwyg-container .wysiwyg-editor .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:visited, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .wysiwyg-container .wysiwyg-editor a:visited {
       color: #3199D3; }
-    /* line 4, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+    /* line 4, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
     .wysiwyg-container .wysiwyg-editor a:hover, .wysiwyg-container .wysiwyg-editor .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:hover, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .wysiwyg-container .wysiwyg-editor a:hover, .wysiwyg-container .wysiwyg-editor a:focus, .wysiwyg-container .wysiwyg-editor .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:focus, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .wysiwyg-container .wysiwyg-editor a:focus {
       text-decoration: underline; }
 
@@ -26246,7 +26246,7 @@ input.wysiwyg-input {
       color: #999999 !important;
       font-weight: 200;
       text-decoration: none; }
-      /* line 4, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+      /* line 4, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
       .tp-dropdown .drop-footer a:hover, .tp-dropdown .drop-footer .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:hover, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tp-dropdown .drop-footer a:hover, .tp-dropdown .drop-footer a:focus, .tp-dropdown .drop-footer .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:focus, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tp-dropdown .drop-footer a:focus {
         text-decoration: underline; }
   /* line 2248, ../../resources/assets/sass/site/_base.scss */
@@ -33711,10 +33711,10 @@ div.tagsinput {
     color: #3199D3;
     text-decoration: none;
     text-decoration: underline; }
-    /* line 18, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+    /* line 18, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
     .terms-institution a:visited, .terms-institution .wall-post-box .post-content-box .text-description-post a:visited, .wall-post-box .post-content-box .text-description-post .terms-institution a:visited, .terms-institution .comment-post-box .post-content-box .text-description-post a:visited, .comment-post-box .post-content-box .text-description-post .terms-institution a:visited, .terms-institution .discussion-post-box .post-content-box .text-description-post a:visited, .discussion-post-box .post-content-box .text-description-post .terms-institution a:visited, .terms-institution .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:visited, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .terms-institution a:visited {
       color: #3199D3; }
-    /* line 4, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+    /* line 4, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
     .terms-institution a:hover, .terms-institution .wall-post-box .post-content-box .text-description-post a:hover, .wall-post-box .post-content-box .text-description-post .terms-institution a:hover, .terms-institution .comment-post-box .post-content-box .text-description-post a:hover, .comment-post-box .post-content-box .text-description-post .terms-institution a:hover, .terms-institution .discussion-post-box .post-content-box .text-description-post a:hover, .discussion-post-box .post-content-box .text-description-post .terms-institution a:hover, .terms-institution .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:hover, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .terms-institution a:hover, .terms-institution a:focus, .terms-institution .wall-post-box .post-content-box .text-description-post a:focus, .wall-post-box .post-content-box .text-description-post .terms-institution a:focus, .terms-institution .comment-post-box .post-content-box .text-description-post a:focus, .comment-post-box .post-content-box .text-description-post .terms-institution a:focus, .terms-institution .discussion-post-box .post-content-box .text-description-post a:focus, .discussion-post-box .post-content-box .text-description-post .terms-institution a:focus, .terms-institution .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:focus, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .terms-institution a:focus {
       text-decoration: underline; }
   /* line 2694, ../../resources/assets/sass/site/_structure.scss */
@@ -40802,10 +40802,10 @@ img.no-image {
       text-decoration: none;
       text-decoration: underline;
       cursor: auto; }
-      /* line 18, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+      /* line 18, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
       .wysiwyg-container .wysiwyg-editor a:visited, .wysiwyg-container .wysiwyg-editor .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:visited, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .wysiwyg-container .wysiwyg-editor a:visited {
         color: #3199D3; }
-      /* line 4, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+      /* line 4, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
       .wysiwyg-container .wysiwyg-editor a:hover, .wysiwyg-container .wysiwyg-editor .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:hover, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .wysiwyg-container .wysiwyg-editor a:hover, .wysiwyg-container .wysiwyg-editor a:focus, .wysiwyg-container .wysiwyg-editor .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:focus, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .wysiwyg-container .wysiwyg-editor a:focus {
         text-decoration: underline; }
   /* line 200, ../../resources/assets/sass/material/module/_editors.scss */
@@ -40874,37 +40874,37 @@ img.no-image {
       background-color: #3199D3;
       color: #FFFFFF; }
 
-/* line 186, ../../resources/assets/sass/material/module/_listitems.scss */
+/* line 191, ../../resources/assets/sass/material/module/_listitems.scss */
 ul.no-bullet ul.no-bullet {
   margin-left: 0; }
 
-/* line 201, ../../resources/assets/sass/material/module/_listitems.scss */
+/* line 206, ../../resources/assets/sass/material/module/_listitems.scss */
 ul.inline-list-items {
   margin: 0px;
   list-style: outside none none; }
-  /* line 205, ../../resources/assets/sass/material/module/_listitems.scss */
+  /* line 210, ../../resources/assets/sass/material/module/_listitems.scss */
   ul.inline-list-items > li {
     display: inline-block;
     vertical-align: middle;
     float: none !important; }
-    /* line 210, ../../resources/assets/sass/material/module/_listitems.scss */
+    /* line 215, ../../resources/assets/sass/material/module/_listitems.scss */
     ul.inline-list-items > li:not(:first-of-type) {
       margin-left: 0.625rem; }
 
-/* line 220, ../../resources/assets/sass/material/module/_listitems.scss */
+/* line 225, ../../resources/assets/sass/material/module/_listitems.scss */
 ul.list-icons-browse {
   margin: 0px;
   list-style: outside none none; }
-  /* line 224, ../../resources/assets/sass/material/module/_listitems.scss */
+  /* line 229, ../../resources/assets/sass/material/module/_listitems.scss */
   ul.list-icons-browse > li {
     display: inline-block;
     vertical-align: top;
     float: none !important; }
-    /* line 229, ../../resources/assets/sass/material/module/_listitems.scss */
+    /* line 234, ../../resources/assets/sass/material/module/_listitems.scss */
     ul.list-icons-browse > li:not(:first-child) {
       margin-left: 0.625rem; }
 
-/* line 239, ../../resources/assets/sass/material/module/_listitems.scss */
+/* line 244, ../../resources/assets/sass/material/module/_listitems.scss */
 ul.inline-list-grid {
   width: 100%;
   display: table;
@@ -40919,72 +40919,76 @@ ul.inline-list-grid {
     /* line 132, ../../resources/assets/sass/material/module/_listitems.scss */
     ul.inline-list-grid > li.has-image, ul.inline-list-grid .base-item-grid.has-image {
       width: 1%; }
-    /* line 136, ../../resources/assets/sass/material/module/_listitems.scss */
+      /* line 135, ../../resources/assets/sass/material/module/_listitems.scss */
+      ul.inline-list-grid > li.has-image > img, ul.inline-list-grid .base-item-grid.has-image > img {
+        max-width: none;
+        width: 100%; }
+    /* line 141, ../../resources/assets/sass/material/module/_listitems.scss */
     ul.inline-list-grid > li.no-warp, ul.inline-list-grid > li.no-wrap, ul.inline-list-grid .base-item-grid.no-warp, ul.inline-list-grid .base-item-grid.no-wrap {
       white-space: nowrap; }
-    /* line 140, ../../resources/assets/sass/material/module/_listitems.scss */
+    /* line 145, ../../resources/assets/sass/material/module/_listitems.scss */
     ul.inline-list-grid > li:not(:last-of-type), ul.inline-list-grid .base-item-grid:not(:last-of-type) {
       padding-right: 0.5rem; }
-    /* line 146, ../../resources/assets/sass/material/module/_listitems.scss */
+    /* line 151, ../../resources/assets/sass/material/module/_listitems.scss */
     ul.inline-list-grid > li.vtop, ul.inline-list-grid .base-item-grid.vtop {
       vertical-align: top; }
-    /* line 150, ../../resources/assets/sass/material/module/_listitems.scss */
+    /* line 155, ../../resources/assets/sass/material/module/_listitems.scss */
     ul.inline-list-grid > li.vcenter, ul.inline-list-grid .base-item-grid.vcenter {
       vertical-align: middle; }
-    /* line 154, ../../resources/assets/sass/material/module/_listitems.scss */
+    /* line 159, ../../resources/assets/sass/material/module/_listitems.scss */
     ul.inline-list-grid > li.vbottom, ul.inline-list-grid .base-item-grid.vbottom {
       vertical-align: bottom; }
-  /* line 160, ../../resources/assets/sass/material/module/_listitems.scss */
+  /* line 165, ../../resources/assets/sass/material/module/_listitems.scss */
   ul.inline-list-grid.align-top > li, ul.inline-list-grid.align-top .base-item-grid, ul.inline-list-grid.valign-top > li, ul.inline-list-grid.valign-top .base-item-grid {
     vertical-align: top; }
-  /* line 166, ../../resources/assets/sass/material/module/_listitems.scss */
+  /* line 171, ../../resources/assets/sass/material/module/_listitems.scss */
   ul.inline-list-grid.align-center > li, ul.inline-list-grid.align-center .base-item-grid, ul.inline-list-grid.valign-center > li, ul.inline-list-grid.valign-center .base-item-grid {
     vertical-align: middle; }
-  /* line 172, ../../resources/assets/sass/material/module/_listitems.scss */
+  /* line 177, ../../resources/assets/sass/material/module/_listitems.scss */
   ul.inline-list-grid.align-bottom > li, ul.inline-list-grid.align-bottom .base-item-grid, ul.inline-list-grid.valign-bottom > li, ul.inline-list-grid.valign-bottom .base-item-grid {
     vertical-align: bottom; }
-  /* line 178, ../../resources/assets/sass/material/module/_listitems.scss */
+  /* line 183, ../../resources/assets/sass/material/module/_listitems.scss */
   ul.inline-list-grid.no-spacing > li, ul.inline-list-grid.no-spacing .base-item-grid {
     padding: 0 !important; }
 
-/* line 244, ../../resources/assets/sass/material/module/_listitems.scss */
+/* line 249, ../../resources/assets/sass/material/module/_listitems.scss */
 .list-separator {
   margin: 0;
   list-style-position: inside; }
-  /* line 248, ../../resources/assets/sass/material/module/_listitems.scss */
+  /* line 253, ../../resources/assets/sass/material/module/_listitems.scss */
   .list-separator > li {
     padding: 0.75rem 0;
     border-bottom: 1px solid #DDDDDD; }
-    /* line 252, ../../resources/assets/sass/material/module/_listitems.scss */
+    /* line 257, ../../resources/assets/sass/material/module/_listitems.scss */
     .list-separator > li .content-close {
       top: auto; }
 
-/* line 259, ../../resources/assets/sass/material/module/_listitems.scss */
+/* line 264, ../../resources/assets/sass/material/module/_listitems.scss */
 .list-highlighted {
   margin: 0;
   list-style-position: inside; }
-  /* line 263, ../../resources/assets/sass/material/module/_listitems.scss */
+  /* line 268, ../../resources/assets/sass/material/module/_listitems.scss */
   .list-highlighted:not(.ordered) {
     list-style: outside none none; }
-  /* line 267, ../../resources/assets/sass/material/module/_listitems.scss */
+  /* line 272, ../../resources/assets/sass/material/module/_listitems.scss */
   .list-highlighted > li {
     padding: 0.625rem 0.9375rem; }
-    /* line 270, ../../resources/assets/sass/material/module/_listitems.scss */
+    /* line 275, ../../resources/assets/sass/material/module/_listitems.scss */
     .list-highlighted > li:hover {
       background-color: #F7F7F7; }
 
-/* line 277, ../../resources/assets/sass/material/module/_listitems.scss */
+/* line 282, ../../resources/assets/sass/material/module/_listitems.scss */
 ul.list-info-data {
   list-style: outside none none; }
-  /* line 280, ../../resources/assets/sass/material/module/_listitems.scss */
+  /* line 285, ../../resources/assets/sass/material/module/_listitems.scss */
   ul.list-info-data > li {
     line-height: 1.1;
     font-size: 0.75rem; }
-    /* line 286, ../../resources/assets/sass/material/module/_listitems.scss */
+    /* line 291, ../../resources/assets/sass/material/module/_listitems.scss */
     ul.list-info-data > li:not(:last-of-type) {
       padding-bottom: 0.3125rem; }
 
-/* line 295, ../../resources/assets/sass/material/module/_listitems.scss */
+/* line 300, ../../resources/assets/sass/material/module/_listitems.scss */
 ul.settings-section-browse {
   width: 100%;
   display: table;
@@ -41000,35 +41004,39 @@ ul.settings-section-browse {
     /* line 132, ../../resources/assets/sass/material/module/_listitems.scss */
     ul.settings-section-browse > li.has-image, ul.settings-section-browse .base-item-grid.has-image {
       width: 1%; }
-    /* line 136, ../../resources/assets/sass/material/module/_listitems.scss */
+      /* line 135, ../../resources/assets/sass/material/module/_listitems.scss */
+      ul.settings-section-browse > li.has-image > img, ul.settings-section-browse .base-item-grid.has-image > img {
+        max-width: none;
+        width: 100%; }
+    /* line 141, ../../resources/assets/sass/material/module/_listitems.scss */
     ul.settings-section-browse > li.no-warp, ul.settings-section-browse > li.no-wrap, ul.settings-section-browse .base-item-grid.no-warp, ul.settings-section-browse .base-item-grid.no-wrap {
       white-space: nowrap; }
-    /* line 140, ../../resources/assets/sass/material/module/_listitems.scss */
+    /* line 145, ../../resources/assets/sass/material/module/_listitems.scss */
     ul.settings-section-browse > li:not(:last-of-type), ul.settings-section-browse .base-item-grid:not(:last-of-type) {
       padding-right: 0.5rem; }
-    /* line 146, ../../resources/assets/sass/material/module/_listitems.scss */
+    /* line 151, ../../resources/assets/sass/material/module/_listitems.scss */
     ul.settings-section-browse > li.vtop, ul.settings-section-browse .base-item-grid.vtop {
       vertical-align: top; }
-    /* line 150, ../../resources/assets/sass/material/module/_listitems.scss */
+    /* line 155, ../../resources/assets/sass/material/module/_listitems.scss */
     ul.settings-section-browse > li.vcenter, ul.settings-section-browse .base-item-grid.vcenter {
       vertical-align: middle; }
-    /* line 154, ../../resources/assets/sass/material/module/_listitems.scss */
+    /* line 159, ../../resources/assets/sass/material/module/_listitems.scss */
     ul.settings-section-browse > li.vbottom, ul.settings-section-browse .base-item-grid.vbottom {
       vertical-align: bottom; }
-  /* line 160, ../../resources/assets/sass/material/module/_listitems.scss */
+  /* line 165, ../../resources/assets/sass/material/module/_listitems.scss */
   ul.settings-section-browse.align-top > li, ul.settings-section-browse.align-top .base-item-grid, ul.settings-section-browse.valign-top > li, ul.settings-section-browse.valign-top .base-item-grid {
     vertical-align: top; }
-  /* line 166, ../../resources/assets/sass/material/module/_listitems.scss */
+  /* line 171, ../../resources/assets/sass/material/module/_listitems.scss */
   ul.settings-section-browse.align-center > li, ul.settings-section-browse.align-center .base-item-grid, ul.settings-section-browse.valign-center > li, ul.settings-section-browse.valign-center .base-item-grid {
     vertical-align: middle; }
-  /* line 172, ../../resources/assets/sass/material/module/_listitems.scss */
+  /* line 177, ../../resources/assets/sass/material/module/_listitems.scss */
   ul.settings-section-browse.align-bottom > li, ul.settings-section-browse.align-bottom .base-item-grid, ul.settings-section-browse.valign-bottom > li, ul.settings-section-browse.valign-bottom .base-item-grid {
     vertical-align: bottom; }
-  /* line 178, ../../resources/assets/sass/material/module/_listitems.scss */
+  /* line 183, ../../resources/assets/sass/material/module/_listitems.scss */
   ul.settings-section-browse.no-spacing > li, ul.settings-section-browse.no-spacing .base-item-grid {
     padding: 0 !important; }
 
-/* line 310, ../../resources/assets/sass/material/module/_listitems.scss */
+/* line 315, ../../resources/assets/sass/material/module/_listitems.scss */
 .content-data-list ul.browse-list-mask {
   margin-left: 0;
   list-style: outside none none;
@@ -41818,7 +41826,7 @@ ul.settings-section-browse {
       /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
       .content-data-list ul.browse-list-mask.large-block-grid-12 > li:nth-of-type(12n+1) {
         padding-left: 0.625rem; } }
-  /* line 314, ../../resources/assets/sass/material/module/_listitems.scss */
+  /* line 319, ../../resources/assets/sass/material/module/_listitems.scss */
   .content-data-list ul.browse-list-mask .item-mask-list, .content-data-list ul.browse-list-mask .item-wrap-list {
     float: left;
     width: 100%;
@@ -41908,26 +41916,26 @@ ul.settings-section-browse {
       color: #FFFFFF;
       background-color: #3199D3;
       border-color: #3199D3; }
-    /* line 317, ../../resources/assets/sass/material/module/_listitems.scss */
+    /* line 322, ../../resources/assets/sass/material/module/_listitems.scss */
     .content-data-list ul.browse-list-mask .item-mask-list .top-item-mask, .content-data-list ul.browse-list-mask .item-mask-list .top-item-list, .content-data-list ul.browse-list-mask .item-wrap-list .top-item-mask, .content-data-list ul.browse-list-mask .item-wrap-list .top-item-list {
       background-color: #FFFFFF;
       margin: 0.3125rem; }
-      /* line 321, ../../resources/assets/sass/material/module/_listitems.scss */
+      /* line 326, ../../resources/assets/sass/material/module/_listitems.scss */
       .content-data-list ul.browse-list-mask .item-mask-list .top-item-mask.no-border, .content-data-list ul.browse-list-mask .item-mask-list .top-item-list.no-border, .content-data-list ul.browse-list-mask .item-wrap-list .top-item-mask.no-border, .content-data-list ul.browse-list-mask .item-wrap-list .top-item-list.no-border {
         margin: 0;
         padding: 0;
         border: none; }
-    /* line 327, ../../resources/assets/sass/material/module/_listitems.scss */
+    /* line 332, ../../resources/assets/sass/material/module/_listitems.scss */
     .content-data-list ul.browse-list-mask .item-mask-list .content-item-mask, .content-data-list ul.browse-list-mask .item-mask-list .content-item-list, .content-data-list ul.browse-list-mask .item-wrap-list .content-item-mask, .content-data-list ul.browse-list-mask .item-wrap-list .content-item-list {
       background-color: #FFFFFF;
       margin: 0.3125rem;
       padding: 0.625rem 0.75rem; }
-      /* line 332, ../../resources/assets/sass/material/module/_listitems.scss */
+      /* line 337, ../../resources/assets/sass/material/module/_listitems.scss */
       .content-data-list ul.browse-list-mask .item-mask-list .content-item-mask.no-border, .content-data-list ul.browse-list-mask .item-mask-list .content-item-list.no-border, .content-data-list ul.browse-list-mask .item-wrap-list .content-item-mask.no-border, .content-data-list ul.browse-list-mask .item-wrap-list .content-item-list.no-border {
         margin: 0;
         padding: 0;
         border: none; }
-    /* line 338, ../../resources/assets/sass/material/module/_listitems.scss */
+    /* line 343, ../../resources/assets/sass/material/module/_listitems.scss */
     .content-data-list ul.browse-list-mask .item-mask-list .bottom-item-mask, .content-data-list ul.browse-list-mask .item-mask-list .bottom-item-list, .content-data-list ul.browse-list-mask .item-wrap-list .bottom-item-mask, .content-data-list ul.browse-list-mask .item-wrap-list .bottom-item-list {
       position: static;
       background-color: #FFFFFF;
@@ -41936,12 +41944,12 @@ ul.settings-section-browse {
       border-top: 2px solid #D6E3E5;
       left: 0px;
       right: 0px; }
-      /* line 347, ../../resources/assets/sass/material/module/_listitems.scss */
+      /* line 352, ../../resources/assets/sass/material/module/_listitems.scss */
       .content-data-list ul.browse-list-mask .item-mask-list .bottom-item-mask.no-border, .content-data-list ul.browse-list-mask .item-mask-list .bottom-item-list.no-border, .content-data-list ul.browse-list-mask .item-wrap-list .bottom-item-mask.no-border, .content-data-list ul.browse-list-mask .item-wrap-list .bottom-item-list.no-border {
         margin: 0;
         padding: 0;
         border: none; }
-      /* line 353, ../../resources/assets/sass/material/module/_listitems.scss */
+      /* line 358, ../../resources/assets/sass/material/module/_listitems.scss */
       .content-data-list ul.browse-list-mask .item-mask-list .bottom-item-mask .reveal-data-info, .content-data-list ul.browse-list-mask .item-mask-list .bottom-item-list .reveal-data-info, .content-data-list ul.browse-list-mask .item-wrap-list .bottom-item-mask .reveal-data-info, .content-data-list ul.browse-list-mask .item-wrap-list .bottom-item-list .reveal-data-info {
         position: absolute;
         top: 100%;
@@ -41964,69 +41972,69 @@ ul.settings-section-browse {
         filter: progid:DXImageTransform.Microsoft.Alpha(Opacity=0);
         opacity: 0;
         clip: rect(-20px, 2000px, 0px, -20px); }
-      /* line 372, ../../resources/assets/sass/material/module/_listitems.scss */
+      /* line 377, ../../resources/assets/sass/material/module/_listitems.scss */
       .content-data-list ul.browse-list-mask .item-mask-list .bottom-item-mask .card-user-info, .content-data-list ul.browse-list-mask .item-mask-list .bottom-item-list .card-user-info, .content-data-list ul.browse-list-mask .item-wrap-list .bottom-item-mask .card-user-info, .content-data-list ul.browse-list-mask .item-wrap-list .bottom-item-list .card-user-info {
         word-break: break-all;
         margin-left: -1.0625rem;
         margin-right: -1.0625rem;
         padding-left: 1.0625rem;
         padding-right: 1.0625rem; }
-        /* line 383, ../../resources/assets/sass/material/module/_listitems.scss */
+        /* line 388, ../../resources/assets/sass/material/module/_listitems.scss */
         .content-data-list ul.browse-list-mask .item-mask-list .bottom-item-mask .card-user-info ul, .content-data-list ul.browse-list-mask .item-mask-list .bottom-item-list .card-user-info ul, .content-data-list ul.browse-list-mask .item-wrap-list .bottom-item-mask .card-user-info ul, .content-data-list ul.browse-list-mask .item-wrap-list .bottom-item-list .card-user-info ul {
           line-height: 1.1; }
-      /* line 389, ../../resources/assets/sass/material/module/_listitems.scss */
+      /* line 394, ../../resources/assets/sass/material/module/_listitems.scss */
       .content-data-list ul.browse-list-mask .item-mask-list .bottom-item-mask .toggle-reveal-info + label, .content-data-list ul.browse-list-mask .item-mask-list .bottom-item-list .toggle-reveal-info + label, .content-data-list ul.browse-list-mask .item-wrap-list .bottom-item-mask .toggle-reveal-info + label, .content-data-list ul.browse-list-mask .item-wrap-list .bottom-item-list .toggle-reveal-info + label {
         position: absolute;
         right: 1.0625rem;
         margin-top: -32.5px;
         z-index: 1; }
-      /* line 397, ../../resources/assets/sass/material/module/_listitems.scss */
+      /* line 402, ../../resources/assets/sass/material/module/_listitems.scss */
       .content-data-list ul.browse-list-mask .item-mask-list .bottom-item-mask .toggle-reveal-info:checked ~ .reveal-data-info, .content-data-list ul.browse-list-mask .item-mask-list .bottom-item-list .toggle-reveal-info:checked ~ .reveal-data-info, .content-data-list ul.browse-list-mask .item-wrap-list .bottom-item-mask .toggle-reveal-info:checked ~ .reveal-data-info, .content-data-list ul.browse-list-mask .item-wrap-list .bottom-item-list .toggle-reveal-info:checked ~ .reveal-data-info {
         filter: progid:DXImageTransform.Microsoft.Alpha(enabled=false);
         opacity: 1;
         clip: rect(-20px, 2000px, 1000px, -20px); }
-      /* line 402, ../../resources/assets/sass/material/module/_listitems.scss */
+      /* line 407, ../../resources/assets/sass/material/module/_listitems.scss */
       .content-data-list ul.browse-list-mask .item-mask-list .bottom-item-mask .toggle-reveal-info:checked + label, .content-data-list ul.browse-list-mask .item-mask-list .bottom-item-list .toggle-reveal-info:checked + label, .content-data-list ul.browse-list-mask .item-wrap-list .bottom-item-mask .toggle-reveal-info:checked + label, .content-data-list ul.browse-list-mask .item-wrap-list .bottom-item-list .toggle-reveal-info:checked + label {
         z-index: 3; }
-    /* line 409, ../../resources/assets/sass/material/module/_listitems.scss */
+    /* line 414, ../../resources/assets/sass/material/module/_listitems.scss */
     .content-data-list ul.browse-list-mask .item-mask-list .mask-thumb, .content-data-list ul.browse-list-mask .item-mask-list .item-thumb, .content-data-list ul.browse-list-mask .item-wrap-list .mask-thumb, .content-data-list ul.browse-list-mask .item-wrap-list .item-thumb {
       display: block;
       width: 100%; }
-      /* line 413, ../../resources/assets/sass/material/module/_listitems.scss */
+      /* line 418, ../../resources/assets/sass/material/module/_listitems.scss */
       .content-data-list ul.browse-list-mask .item-mask-list .mask-thumb img, .content-data-list ul.browse-list-mask .item-mask-list .item-thumb img, .content-data-list ul.browse-list-mask .item-wrap-list .mask-thumb img, .content-data-list ul.browse-list-mask .item-wrap-list .item-thumb img {
         width: 100%;
         height: auto; }
-    /* line 419, ../../resources/assets/sass/material/module/_listitems.scss */
+    /* line 424, ../../resources/assets/sass/material/module/_listitems.scss */
     .content-data-list ul.browse-list-mask .item-mask-list .title-item-mask, .content-data-list ul.browse-list-mask .item-mask-list .title-item-list, .content-data-list ul.browse-list-mask .item-wrap-list .title-item-mask, .content-data-list ul.browse-list-mask .item-wrap-list .title-item-list {
       height: 2.5rem;
       overflow: hidden;
       font-size: 0.9375rem;
       font-weight: 500; }
-      /* line 427, ../../resources/assets/sass/material/module/_listitems.scss */
+      /* line 432, ../../resources/assets/sass/material/module/_listitems.scss */
       .content-data-list ul.browse-list-mask .item-mask-list .title-item-mask a, .content-data-list ul.browse-list-mask .item-mask-list .title-item-mask .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .content-data-list ul.browse-list-mask .item-mask-list .title-item-mask a, .content-data-list ul.browse-list-mask .item-mask-list .title-item-list a, .content-data-list ul.browse-list-mask .item-mask-list .title-item-list .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .content-data-list ul.browse-list-mask .item-mask-list .title-item-list a, .content-data-list ul.browse-list-mask .item-wrap-list .title-item-mask a, .content-data-list ul.browse-list-mask .item-wrap-list .title-item-mask .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .content-data-list ul.browse-list-mask .item-wrap-list .title-item-mask a, .content-data-list ul.browse-list-mask .item-wrap-list .title-item-list a, .content-data-list ul.browse-list-mask .item-wrap-list .title-item-list .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .content-data-list ul.browse-list-mask .item-wrap-list .title-item-list a {
         color: inherit; }
-    /* line 432, ../../resources/assets/sass/material/module/_listitems.scss */
+    /* line 437, ../../resources/assets/sass/material/module/_listitems.scss */
     .content-data-list ul.browse-list-mask .item-mask-list ul.list-info-mask, .content-data-list ul.browse-list-mask .item-wrap-list ul.list-info-mask {
       margin: 0px; }
-    /* line 436, ../../resources/assets/sass/material/module/_listitems.scss */
+    /* line 441, ../../resources/assets/sass/material/module/_listitems.scss */
     .content-data-list ul.browse-list-mask .item-mask-list .foot-info-mask, .content-data-list ul.browse-list-mask .item-wrap-list .foot-info-mask {
       position: relative; }
-      /* line 439, ../../resources/assets/sass/material/module/_listitems.scss */
+      /* line 444, ../../resources/assets/sass/material/module/_listitems.scss */
       .content-data-list ul.browse-list-mask .item-mask-list .foot-info-mask span, .content-data-list ul.browse-list-mask .item-wrap-list .foot-info-mask span {
         font-size: 0.875rem; }
-    /* line 445, ../../resources/assets/sass/material/module/_listitems.scss */
+    /* line 450, ../../resources/assets/sass/material/module/_listitems.scss */
     .content-data-list ul.browse-list-mask .item-mask-list ul.list-icons-mask, .content-data-list ul.browse-list-mask .item-wrap-list ul.list-icons-mask {
       display: inline-block;
       position: absolute;
       right: 0px;
       top: -0.0625rem; }
-      /* line 452, ../../resources/assets/sass/material/module/_listitems.scss */
+      /* line 457, ../../resources/assets/sass/material/module/_listitems.scss */
       .content-data-list ul.browse-list-mask .item-mask-list ul.list-icons-mask > li .icon-circle, .content-data-list ul.browse-list-mask .item-mask-list ul.list-icons-mask > li .icon-circle-o, .content-data-list ul.browse-list-mask .item-mask-list ul.list-icons-mask > li ul.browse-list-piece .item-piece-list .list-icons-browse .item-icon, .content-data-list ul.browse-list-piece .item-piece-list .list-icons-browse ul.browse-list-mask .item-mask-list ul.list-icons-mask > li .item-icon, .content-data-list ul.browse-list-mask .item-mask-list ul.list-icons-mask > li ul.browse-list-piece .item-wrap-list .list-icons-browse .item-icon, .content-data-list ul.browse-list-piece .item-wrap-list .list-icons-browse ul.browse-list-mask .item-mask-list ul.list-icons-mask > li .item-icon, .content-data-list ul.browse-list-mask .item-wrap-list ul.list-icons-mask > li .icon-circle, .content-data-list ul.browse-list-mask .item-wrap-list ul.list-icons-mask > li .icon-circle-o, .content-data-list ul.browse-list-mask .item-wrap-list ul.list-icons-mask > li ul.browse-list-piece .item-piece-list .list-icons-browse .item-icon, .content-data-list ul.browse-list-piece .item-piece-list .list-icons-browse ul.browse-list-mask .item-wrap-list ul.list-icons-mask > li .item-icon, .content-data-list ul.browse-list-mask ul.browse-list-piece .item-wrap-list ul.list-icons-mask > li .list-icons-browse .item-icon, .content-data-list ul.browse-list-piece ul.browse-list-mask .item-wrap-list ul.list-icons-mask > li .list-icons-browse .item-icon, .content-data-list ul.browse-list-mask ul.browse-list-piece .item-wrap-list .list-icons-browse ul.list-icons-mask > li .item-icon, .content-data-list ul.browse-list-piece ul.browse-list-mask .item-wrap-list .list-icons-browse ul.list-icons-mask > li .item-icon {
         font-size: 1rem; }
-  /* line 463, ../../resources/assets/sass/material/module/_listitems.scss */
+  /* line 468, ../../resources/assets/sass/material/module/_listitems.scss */
   .content-data-list ul.browse-list-mask.adaptive-images .top-item-list {
     width: 100%; }
-    /* line 466, ../../resources/assets/sass/material/module/_listitems.scss */
+    /* line 471, ../../resources/assets/sass/material/module/_listitems.scss */
     .content-data-list ul.browse-list-mask.adaptive-images .top-item-list .mask-thumb, .content-data-list ul.browse-list-mask.adaptive-images .top-item-list .item-thumb {
       position: relative;
       display: block;
@@ -42034,12 +42042,12 @@ ul.settings-section-browse {
       height: 11.25rem;
       min-height: 100%;
       overflow: hidden; }
-      /* line 474, ../../resources/assets/sass/material/module/_listitems.scss */
+      /* line 479, ../../resources/assets/sass/material/module/_listitems.scss */
       .content-data-list ul.browse-list-mask.adaptive-images .top-item-list .mask-thumb:before, .content-data-list ul.browse-list-mask.adaptive-images .top-item-list .item-thumb:before {
         content: '';
         display: block;
         padding-left: 100%; }
-      /* line 480, ../../resources/assets/sass/material/module/_listitems.scss */
+      /* line 485, ../../resources/assets/sass/material/module/_listitems.scss */
       .content-data-list ul.browse-list-mask.adaptive-images .top-item-list .mask-thumb img, .content-data-list ul.browse-list-mask.adaptive-images .top-item-list .item-thumb img {
         position: relative;
         width: auto;
@@ -42054,10 +42062,10 @@ ul.settings-section-browse {
         -webkit-transform: translate(-50%, 0);
         transform: translate(-50%, 0); }
   @media only screen and (min-width: 0) and (max-width: 30em) {
-    /* line 499, ../../resources/assets/sass/material/module/_listitems.scss */
+    /* line 504, ../../resources/assets/sass/material/module/_listitems.scss */
     .content-data-list ul.browse-list-mask.responsive-browse > li, .content-data-list ul.browse-list-mask.responsive-browse li.slick-slide {
       padding: 0 !important; }
-      /* line 502, ../../resources/assets/sass/material/module/_listitems.scss */
+      /* line 507, ../../resources/assets/sass/material/module/_listitems.scss */
       .content-data-list ul.browse-list-mask.responsive-browse > li .item-wrap-list, .content-data-list ul.browse-list-mask.responsive-browse > li .item-mask-list, .content-data-list ul.browse-list-mask.responsive-browse li.slick-slide .item-wrap-list, .content-data-list ul.browse-list-mask.responsive-browse li.slick-slide .item-mask-list {
         display: table;
         border-bottom: 1px solid #DDDDDD;
@@ -42067,24 +42075,24 @@ ul.settings-section-browse {
         -moz-border-radius: 0px;
         -webkit-border-radius: 0px;
         border-radius: 0px; }
-        /* line 508, ../../resources/assets/sass/material/module/_listitems.scss */
+        /* line 513, ../../resources/assets/sass/material/module/_listitems.scss */
         .content-data-list ul.browse-list-mask.responsive-browse > li .item-wrap-list .top-item-mask, .content-data-list ul.browse-list-mask.responsive-browse > li .item-wrap-list .top-item-list, .content-data-list ul.browse-list-mask.responsive-browse > li .item-mask-list .top-item-mask, .content-data-list ul.browse-list-mask.responsive-browse > li .item-mask-list .top-item-list, .content-data-list ul.browse-list-mask.responsive-browse li.slick-slide .item-wrap-list .top-item-mask, .content-data-list ul.browse-list-mask.responsive-browse li.slick-slide .item-wrap-list .top-item-list, .content-data-list ul.browse-list-mask.responsive-browse li.slick-slide .item-mask-list .top-item-mask, .content-data-list ul.browse-list-mask.responsive-browse li.slick-slide .item-mask-list .top-item-list {
           display: table-cell;
           vertical-align: top;
           padding: 0.625rem 0 0.625rem 0.625rem;
           width: 35%; }
-          /* line 514, ../../resources/assets/sass/material/module/_listitems.scss */
+          /* line 519, ../../resources/assets/sass/material/module/_listitems.scss */
           .content-data-list ul.browse-list-mask.responsive-browse > li .item-wrap-list .top-item-mask .mask-thumb, .content-data-list ul.browse-list-mask.responsive-browse > li .item-wrap-list .top-item-mask .item-thumb, .content-data-list ul.browse-list-mask.responsive-browse > li .item-wrap-list .top-item-list .mask-thumb, .content-data-list ul.browse-list-mask.responsive-browse > li .item-wrap-list .top-item-list .item-thumb, .content-data-list ul.browse-list-mask.responsive-browse > li .item-mask-list .top-item-mask .mask-thumb, .content-data-list ul.browse-list-mask.responsive-browse > li .item-mask-list .top-item-mask .item-thumb, .content-data-list ul.browse-list-mask.responsive-browse > li .item-mask-list .top-item-list .mask-thumb, .content-data-list ul.browse-list-mask.responsive-browse > li .item-mask-list .top-item-list .item-thumb, .content-data-list ul.browse-list-mask.responsive-browse li.slick-slide .item-wrap-list .top-item-mask .mask-thumb, .content-data-list ul.browse-list-mask.responsive-browse li.slick-slide .item-wrap-list .top-item-mask .item-thumb, .content-data-list ul.browse-list-mask.responsive-browse li.slick-slide .item-wrap-list .top-item-list .mask-thumb, .content-data-list ul.browse-list-mask.responsive-browse li.slick-slide .item-wrap-list .top-item-list .item-thumb, .content-data-list ul.browse-list-mask.responsive-browse li.slick-slide .item-mask-list .top-item-mask .mask-thumb, .content-data-list ul.browse-list-mask.responsive-browse li.slick-slide .item-mask-list .top-item-mask .item-thumb, .content-data-list ul.browse-list-mask.responsive-browse li.slick-slide .item-mask-list .top-item-list .mask-thumb, .content-data-list ul.browse-list-mask.responsive-browse li.slick-slide .item-mask-list .top-item-list .item-thumb {
             position: relative;
             display: block;
             width: 100%;
             overflow: hidden; }
-            /* line 520, ../../resources/assets/sass/material/module/_listitems.scss */
+            /* line 525, ../../resources/assets/sass/material/module/_listitems.scss */
             .content-data-list ul.browse-list-mask.responsive-browse > li .item-wrap-list .top-item-mask .mask-thumb:before, .content-data-list ul.browse-list-mask.responsive-browse > li .item-wrap-list .top-item-mask .item-thumb:before, .content-data-list ul.browse-list-mask.responsive-browse > li .item-wrap-list .top-item-list .mask-thumb:before, .content-data-list ul.browse-list-mask.responsive-browse > li .item-wrap-list .top-item-list .item-thumb:before, .content-data-list ul.browse-list-mask.responsive-browse > li .item-mask-list .top-item-mask .mask-thumb:before, .content-data-list ul.browse-list-mask.responsive-browse > li .item-mask-list .top-item-mask .item-thumb:before, .content-data-list ul.browse-list-mask.responsive-browse > li .item-mask-list .top-item-list .mask-thumb:before, .content-data-list ul.browse-list-mask.responsive-browse > li .item-mask-list .top-item-list .item-thumb:before, .content-data-list ul.browse-list-mask.responsive-browse li.slick-slide .item-wrap-list .top-item-mask .mask-thumb:before, .content-data-list ul.browse-list-mask.responsive-browse li.slick-slide .item-wrap-list .top-item-mask .item-thumb:before, .content-data-list ul.browse-list-mask.responsive-browse li.slick-slide .item-wrap-list .top-item-list .mask-thumb:before, .content-data-list ul.browse-list-mask.responsive-browse li.slick-slide .item-wrap-list .top-item-list .item-thumb:before, .content-data-list ul.browse-list-mask.responsive-browse li.slick-slide .item-mask-list .top-item-mask .mask-thumb:before, .content-data-list ul.browse-list-mask.responsive-browse li.slick-slide .item-mask-list .top-item-mask .item-thumb:before, .content-data-list ul.browse-list-mask.responsive-browse li.slick-slide .item-mask-list .top-item-list .mask-thumb:before, .content-data-list ul.browse-list-mask.responsive-browse li.slick-slide .item-mask-list .top-item-list .item-thumb:before {
               content: '';
               display: block;
               padding-top: 100%; }
-            /* line 526, ../../resources/assets/sass/material/module/_listitems.scss */
+            /* line 531, ../../resources/assets/sass/material/module/_listitems.scss */
             .content-data-list ul.browse-list-mask.responsive-browse > li .item-wrap-list .top-item-mask .mask-thumb img, .content-data-list ul.browse-list-mask.responsive-browse > li .item-wrap-list .top-item-mask .item-thumb img, .content-data-list ul.browse-list-mask.responsive-browse > li .item-wrap-list .top-item-list .mask-thumb img, .content-data-list ul.browse-list-mask.responsive-browse > li .item-wrap-list .top-item-list .item-thumb img, .content-data-list ul.browse-list-mask.responsive-browse > li .item-mask-list .top-item-mask .mask-thumb img, .content-data-list ul.browse-list-mask.responsive-browse > li .item-mask-list .top-item-mask .item-thumb img, .content-data-list ul.browse-list-mask.responsive-browse > li .item-mask-list .top-item-list .mask-thumb img, .content-data-list ul.browse-list-mask.responsive-browse > li .item-mask-list .top-item-list .item-thumb img, .content-data-list ul.browse-list-mask.responsive-browse li.slick-slide .item-wrap-list .top-item-mask .mask-thumb img, .content-data-list ul.browse-list-mask.responsive-browse li.slick-slide .item-wrap-list .top-item-mask .item-thumb img, .content-data-list ul.browse-list-mask.responsive-browse li.slick-slide .item-wrap-list .top-item-list .mask-thumb img, .content-data-list ul.browse-list-mask.responsive-browse li.slick-slide .item-wrap-list .top-item-list .item-thumb img, .content-data-list ul.browse-list-mask.responsive-browse li.slick-slide .item-mask-list .top-item-mask .mask-thumb img, .content-data-list ul.browse-list-mask.responsive-browse li.slick-slide .item-mask-list .top-item-mask .item-thumb img, .content-data-list ul.browse-list-mask.responsive-browse li.slick-slide .item-mask-list .top-item-list .mask-thumb img, .content-data-list ul.browse-list-mask.responsive-browse li.slick-slide .item-mask-list .top-item-list .item-thumb img {
               position: absolute;
               width: auto;
@@ -42098,32 +42106,32 @@ ul.settings-section-browse {
               -ms-transform: translate(0, 1em);
               -webkit-transform: translate(0, 1em);
               transform: translate(0, 1em); }
-        /* line 540, ../../resources/assets/sass/material/module/_listitems.scss */
+        /* line 545, ../../resources/assets/sass/material/module/_listitems.scss */
         .content-data-list ul.browse-list-mask.responsive-browse > li .item-wrap-list .content-item-mask, .content-data-list ul.browse-list-mask.responsive-browse > li .item-wrap-list .content-item-list, .content-data-list ul.browse-list-mask.responsive-browse > li .item-mask-list .content-item-mask, .content-data-list ul.browse-list-mask.responsive-browse > li .item-mask-list .content-item-list, .content-data-list ul.browse-list-mask.responsive-browse li.slick-slide .item-wrap-list .content-item-mask, .content-data-list ul.browse-list-mask.responsive-browse li.slick-slide .item-wrap-list .content-item-list, .content-data-list ul.browse-list-mask.responsive-browse li.slick-slide .item-mask-list .content-item-mask, .content-data-list ul.browse-list-mask.responsive-browse li.slick-slide .item-mask-list .content-item-list {
           display: table-cell;
           vertical-align: top;
           margin: 0; }
-          /* line 545, ../../resources/assets/sass/material/module/_listitems.scss */
+          /* line 550, ../../resources/assets/sass/material/module/_listitems.scss */
           .content-data-list ul.browse-list-mask.responsive-browse > li .item-wrap-list .content-item-mask .bottom-item-mask, .content-data-list ul.browse-list-mask.responsive-browse > li .item-wrap-list .content-item-mask .bottom-item-list, .content-data-list ul.browse-list-mask.responsive-browse > li .item-wrap-list .content-item-list .bottom-item-mask, .content-data-list ul.browse-list-mask.responsive-browse > li .item-wrap-list .content-item-list .bottom-item-list, .content-data-list ul.browse-list-mask.responsive-browse > li .item-mask-list .content-item-mask .bottom-item-mask, .content-data-list ul.browse-list-mask.responsive-browse > li .item-mask-list .content-item-mask .bottom-item-list, .content-data-list ul.browse-list-mask.responsive-browse > li .item-mask-list .content-item-list .bottom-item-mask, .content-data-list ul.browse-list-mask.responsive-browse > li .item-mask-list .content-item-list .bottom-item-list, .content-data-list ul.browse-list-mask.responsive-browse li.slick-slide .item-wrap-list .content-item-mask .bottom-item-mask, .content-data-list ul.browse-list-mask.responsive-browse li.slick-slide .item-wrap-list .content-item-mask .bottom-item-list, .content-data-list ul.browse-list-mask.responsive-browse li.slick-slide .item-wrap-list .content-item-list .bottom-item-mask, .content-data-list ul.browse-list-mask.responsive-browse li.slick-slide .item-wrap-list .content-item-list .bottom-item-list, .content-data-list ul.browse-list-mask.responsive-browse li.slick-slide .item-mask-list .content-item-mask .bottom-item-mask, .content-data-list ul.browse-list-mask.responsive-browse li.slick-slide .item-mask-list .content-item-mask .bottom-item-list, .content-data-list ul.browse-list-mask.responsive-browse li.slick-slide .item-mask-list .content-item-list .bottom-item-mask, .content-data-list ul.browse-list-mask.responsive-browse li.slick-slide .item-mask-list .content-item-list .bottom-item-list {
             margin: 0; }
-        /* line 550, ../../resources/assets/sass/material/module/_listitems.scss */
+        /* line 555, ../../resources/assets/sass/material/module/_listitems.scss */
         .content-data-list ul.browse-list-mask.responsive-browse > li .item-wrap-list > .bottom-item-mask, .content-data-list ul.browse-list-mask.responsive-browse > li .item-wrap-list > .bottom-item-list, .content-data-list ul.browse-list-mask.responsive-browse > li .item-mask-list > .bottom-item-mask, .content-data-list ul.browse-list-mask.responsive-browse > li .item-mask-list > .bottom-item-list, .content-data-list ul.browse-list-mask.responsive-browse li.slick-slide .item-wrap-list > .bottom-item-mask, .content-data-list ul.browse-list-mask.responsive-browse li.slick-slide .item-wrap-list > .bottom-item-list, .content-data-list ul.browse-list-mask.responsive-browse li.slick-slide .item-mask-list > .bottom-item-mask, .content-data-list ul.browse-list-mask.responsive-browse li.slick-slide .item-mask-list > .bottom-item-list {
           display: none; }
-        /* line 554, ../../resources/assets/sass/material/module/_listitems.scss */
+        /* line 559, ../../resources/assets/sass/material/module/_listitems.scss */
         .content-data-list ul.browse-list-mask.responsive-browse > li .item-wrap-list .title-item-mask, .content-data-list ul.browse-list-mask.responsive-browse > li .item-wrap-list .title-item-list, .content-data-list ul.browse-list-mask.responsive-browse > li .item-mask-list .title-item-mask, .content-data-list ul.browse-list-mask.responsive-browse > li .item-mask-list .title-item-list, .content-data-list ul.browse-list-mask.responsive-browse li.slick-slide .item-wrap-list .title-item-mask, .content-data-list ul.browse-list-mask.responsive-browse li.slick-slide .item-wrap-list .title-item-list, .content-data-list ul.browse-list-mask.responsive-browse li.slick-slide .item-mask-list .title-item-mask, .content-data-list ul.browse-list-mask.responsive-browse li.slick-slide .item-mask-list .title-item-list {
           height: auto;
           max-height: 2.5rem;
           margin-top: 0;
           font-size: 0.9375rem;
           font-weight: 500; }
-        /* line 565, ../../resources/assets/sass/material/module/_listitems.scss */
+        /* line 570, ../../resources/assets/sass/material/module/_listitems.scss */
         .content-data-list ul.browse-list-mask.responsive-browse > li .item-wrap-list *:not(.columns) > .top-item-mask, .content-data-list ul.browse-list-mask.responsive-browse > li .item-wrap-list *:not(.columns) > .top-item-list, .content-data-list ul.browse-list-mask.responsive-browse > li .item-mask-list *:not(.columns) > .top-item-mask, .content-data-list ul.browse-list-mask.responsive-browse > li .item-mask-list *:not(.columns) > .top-item-list, .content-data-list ul.browse-list-mask.responsive-browse li.slick-slide .item-wrap-list *:not(.columns) > .top-item-mask, .content-data-list ul.browse-list-mask.responsive-browse li.slick-slide .item-wrap-list *:not(.columns) > .top-item-list, .content-data-list ul.browse-list-mask.responsive-browse li.slick-slide .item-mask-list *:not(.columns) > .top-item-mask, .content-data-list ul.browse-list-mask.responsive-browse li.slick-slide .item-mask-list *:not(.columns) > .top-item-list {
           display: block;
           width: 100%; }
-        /* line 570, ../../resources/assets/sass/material/module/_listitems.scss */
+        /* line 575, ../../resources/assets/sass/material/module/_listitems.scss */
         .content-data-list ul.browse-list-mask.responsive-browse > li .item-wrap-list *:not(.columns) > .content-item-mask, .content-data-list ul.browse-list-mask.responsive-browse > li .item-wrap-list *:not(.columns) > .content-item-list, .content-data-list ul.browse-list-mask.responsive-browse > li .item-mask-list *:not(.columns) > .content-item-mask, .content-data-list ul.browse-list-mask.responsive-browse > li .item-mask-list *:not(.columns) > .content-item-list, .content-data-list ul.browse-list-mask.responsive-browse li.slick-slide .item-wrap-list *:not(.columns) > .content-item-mask, .content-data-list ul.browse-list-mask.responsive-browse li.slick-slide .item-wrap-list *:not(.columns) > .content-item-list, .content-data-list ul.browse-list-mask.responsive-browse li.slick-slide .item-mask-list *:not(.columns) > .content-item-mask, .content-data-list ul.browse-list-mask.responsive-browse li.slick-slide .item-mask-list *:not(.columns) > .content-item-list {
           display: block; } }
-/* line 581, ../../resources/assets/sass/material/module/_listitems.scss */
+/* line 586, ../../resources/assets/sass/material/module/_listitems.scss */
 .content-data-list ul.browse-list-block {
   margin-left: 0;
   list-style: outside none none;
@@ -42913,7 +42921,7 @@ ul.settings-section-browse {
       /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
       .content-data-list ul.browse-list-block.large-block-grid-12 > li:nth-of-type(12n+1) {
         padding-left: 0.625rem; } }
-  /* line 585, ../../resources/assets/sass/material/module/_listitems.scss */
+  /* line 590, ../../resources/assets/sass/material/module/_listitems.scss */
   .content-data-list ul.browse-list-block .item-block-list, .content-data-list ul.browse-list-block .item-wrap-list {
     float: left;
     width: 100%;
@@ -43003,34 +43011,34 @@ ul.settings-section-browse {
       color: #FFFFFF;
       background-color: #3199D3;
       border-color: #3199D3; }
-    /* line 588, ../../resources/assets/sass/material/module/_listitems.scss */
+    /* line 593, ../../resources/assets/sass/material/module/_listitems.scss */
     .content-data-list ul.browse-list-block .item-block-list .picture-item-block, .content-data-list ul.browse-list-block .item-block-list .top-item-list, .content-data-list ul.browse-list-block .item-wrap-list .picture-item-block, .content-data-list ul.browse-list-block .item-wrap-list .top-item-list {
       margin: 0.3125rem; }
-      /* line 591, ../../resources/assets/sass/material/module/_listitems.scss */
+      /* line 596, ../../resources/assets/sass/material/module/_listitems.scss */
       .content-data-list ul.browse-list-block .item-block-list .picture-item-block img, .content-data-list ul.browse-list-block .item-block-list .top-item-list img, .content-data-list ul.browse-list-block .item-wrap-list .picture-item-block img, .content-data-list ul.browse-list-block .item-wrap-list .top-item-list img {
         width: 100%;
         height: auto; }
-      /* line 596, ../../resources/assets/sass/material/module/_listitems.scss */
+      /* line 601, ../../resources/assets/sass/material/module/_listitems.scss */
       .content-data-list ul.browse-list-block .item-block-list .picture-item-block.no-border, .content-data-list ul.browse-list-block .item-block-list .top-item-list.no-border, .content-data-list ul.browse-list-block .item-wrap-list .picture-item-block.no-border, .content-data-list ul.browse-list-block .item-wrap-list .top-item-list.no-border {
         margin: 0;
         padding: 0;
         border: none; }
-    /* line 602, ../../resources/assets/sass/material/module/_listitems.scss */
+    /* line 607, ../../resources/assets/sass/material/module/_listitems.scss */
     .content-data-list ul.browse-list-block .item-block-list .content-item-block, .content-data-list ul.browse-list-block .item-block-list .content-item-list, .content-data-list ul.browse-list-block .item-wrap-list .content-item-block, .content-data-list ul.browse-list-block .item-wrap-list .content-item-list {
       margin: 0.3125rem;
       padding: 0.75rem; }
-      /* line 606, ../../resources/assets/sass/material/module/_listitems.scss */
+      /* line 611, ../../resources/assets/sass/material/module/_listitems.scss */
       .content-data-list ul.browse-list-block .item-block-list .content-item-block.no-border, .content-data-list ul.browse-list-block .item-block-list .content-item-list.no-border, .content-data-list ul.browse-list-block .item-wrap-list .content-item-block.no-border, .content-data-list ul.browse-list-block .item-wrap-list .content-item-list.no-border {
         margin: 0;
         padding: 0;
         border: none; }
-    /* line 613, ../../resources/assets/sass/material/module/_listitems.scss */
+    /* line 618, ../../resources/assets/sass/material/module/_listitems.scss */
     .content-data-list ul.browse-list-block .item-block-list .title-item-block, .content-data-list ul.browse-list-block .item-block-list .title-item-list, .content-data-list ul.browse-list-block .item-wrap-list .title-item-block, .content-data-list ul.browse-list-block .item-wrap-list .title-item-list {
       border-bottom: 2px solid #EEEEEE; }
-      /* line 616, ../../resources/assets/sass/material/module/_listitems.scss */
+      /* line 621, ../../resources/assets/sass/material/module/_listitems.scss */
       .content-data-list ul.browse-list-block .item-block-list .title-item-block a, .content-data-list ul.browse-list-block .item-block-list .title-item-block .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .content-data-list ul.browse-list-block .item-block-list .title-item-block a, .content-data-list ul.browse-list-block .item-block-list .title-item-list a, .content-data-list ul.browse-list-block .item-block-list .title-item-list .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .content-data-list ul.browse-list-block .item-block-list .title-item-list a, .content-data-list ul.browse-list-block .item-wrap-list .title-item-block a, .content-data-list ul.browse-list-block .item-wrap-list .title-item-block .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .content-data-list ul.browse-list-block .item-wrap-list .title-item-block a, .content-data-list ul.browse-list-block .item-wrap-list .title-item-list a, .content-data-list ul.browse-list-block .item-wrap-list .title-item-list .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .content-data-list ul.browse-list-block .item-wrap-list .title-item-list a {
         color: inherit; }
-/* line 624, ../../resources/assets/sass/material/module/_listitems.scss */
+/* line 629, ../../resources/assets/sass/material/module/_listitems.scss */
 .content-data-list ul.browse-list-card {
   margin-left: 0;
   list-style: outside none none;
@@ -43820,7 +43828,7 @@ ul.settings-section-browse {
       /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
       .content-data-list ul.browse-list-card.large-block-grid-12 > li:nth-of-type(12n+1) {
         padding-left: 0.625rem; } }
-  /* line 627, ../../resources/assets/sass/material/module/_listitems.scss */
+  /* line 632, ../../resources/assets/sass/material/module/_listitems.scss */
   .content-data-list ul.browse-list-card .item-card-list, .content-data-list ul.browse-list-card .item-wrap-list {
     float: left;
     width: 100%;
@@ -43910,39 +43918,39 @@ ul.settings-section-browse {
       color: #FFFFFF;
       background-color: #3199D3;
       border-color: #3199D3; }
-    /* line 631, ../../resources/assets/sass/material/module/_listitems.scss */
+    /* line 636, ../../resources/assets/sass/material/module/_listitems.scss */
     .content-data-list ul.browse-list-card .item-card-list .top-item-card img, .content-data-list ul.browse-list-card .item-card-list .top-item-list img, .content-data-list ul.browse-list-card .item-wrap-list .top-item-card img, .content-data-list ul.browse-list-card .item-wrap-list .top-item-list img {
       width: 100%;
       height: auto; }
-    /* line 637, ../../resources/assets/sass/material/module/_listitems.scss */
+    /* line 642, ../../resources/assets/sass/material/module/_listitems.scss */
     .content-data-list ul.browse-list-card .item-card-list .content-item-card, .content-data-list ul.browse-list-card .item-card-list .content-item-list, .content-data-list ul.browse-list-card .item-wrap-list .content-item-card, .content-data-list ul.browse-list-card .item-wrap-list .content-item-list {
       padding: 1.25rem 1.5625rem 0.625rem; }
-      /* line 640, ../../resources/assets/sass/material/module/_listitems.scss */
+      /* line 645, ../../resources/assets/sass/material/module/_listitems.scss */
       .content-data-list ul.browse-list-card .item-card-list .content-item-card.no-border, .content-data-list ul.browse-list-card .item-card-list .content-item-list.no-border, .content-data-list ul.browse-list-card .item-wrap-list .content-item-card.no-border, .content-data-list ul.browse-list-card .item-wrap-list .content-item-list.no-border {
         margin: 0;
         padding: 0;
         border: none; }
-    /* line 647, ../../resources/assets/sass/material/module/_listitems.scss */
+    /* line 652, ../../resources/assets/sass/material/module/_listitems.scss */
     .content-data-list ul.browse-list-card .item-card-list .bottom-item-card, .content-data-list ul.browse-list-card .item-card-list .bottom-item-list, .content-data-list ul.browse-list-card .item-wrap-list .bottom-item-card, .content-data-list ul.browse-list-card .item-wrap-list .bottom-item-list {
       padding: 0.625rem 1.5625rem 1.25rem; }
-      /* line 650, ../../resources/assets/sass/material/module/_listitems.scss */
+      /* line 655, ../../resources/assets/sass/material/module/_listitems.scss */
       .content-data-list ul.browse-list-card .item-card-list .bottom-item-card.no-border, .content-data-list ul.browse-list-card .item-card-list .bottom-item-list.no-border, .content-data-list ul.browse-list-card .item-wrap-list .bottom-item-card.no-border, .content-data-list ul.browse-list-card .item-wrap-list .bottom-item-list.no-border {
         margin: 0;
         padding: 0;
         border: none; }
-    /* line 658, ../../resources/assets/sass/material/module/_listitems.scss */
+    /* line 663, ../../resources/assets/sass/material/module/_listitems.scss */
     .content-data-list ul.browse-list-card .item-card-list .card-thumb img, .content-data-list ul.browse-list-card .item-card-list .item-thumb img, .content-data-list ul.browse-list-card .item-wrap-list .card-thumb img, .content-data-list ul.browse-list-card .item-wrap-list .item-thumb img {
       width: 100%;
       height: auto; }
-    /* line 664, ../../resources/assets/sass/material/module/_listitems.scss */
+    /* line 669, ../../resources/assets/sass/material/module/_listitems.scss */
     .content-data-list ul.browse-list-card .item-card-list .title-item-card, .content-data-list ul.browse-list-card .item-card-list .title-item-list, .content-data-list ul.browse-list-card .item-wrap-list .title-item-card, .content-data-list ul.browse-list-card .item-wrap-list .title-item-list {
       height: 2.875rem;
       overflow: hidden;
       font-weight: 300; }
-      /* line 671, ../../resources/assets/sass/material/module/_listitems.scss */
+      /* line 676, ../../resources/assets/sass/material/module/_listitems.scss */
       .content-data-list ul.browse-list-card .item-card-list .title-item-card a, .content-data-list ul.browse-list-card .item-card-list .title-item-card .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .content-data-list ul.browse-list-card .item-card-list .title-item-card a, .content-data-list ul.browse-list-card .item-card-list .title-item-list a, .content-data-list ul.browse-list-card .item-card-list .title-item-list .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .content-data-list ul.browse-list-card .item-card-list .title-item-list a, .content-data-list ul.browse-list-card .item-wrap-list .title-item-card a, .content-data-list ul.browse-list-card .item-wrap-list .title-item-card .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .content-data-list ul.browse-list-card .item-wrap-list .title-item-card a, .content-data-list ul.browse-list-card .item-wrap-list .title-item-list a, .content-data-list ul.browse-list-card .item-wrap-list .title-item-list .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .content-data-list ul.browse-list-card .item-wrap-list .title-item-list a {
         color: inherit; }
-/* line 679, ../../resources/assets/sass/material/module/_listitems.scss */
+/* line 684, ../../resources/assets/sass/material/module/_listitems.scss */
 .content-data-list ul.browse-list-data {
   margin-left: 0;
   list-style: outside none none;
@@ -44732,10 +44740,10 @@ ul.settings-section-browse {
       /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
       .content-data-list ul.browse-list-data.large-block-grid-12 > li:nth-of-type(12n+1) {
         padding-left: 0; } }
-  /* line 682, ../../resources/assets/sass/material/module/_listitems.scss */
+  /* line 687, ../../resources/assets/sass/material/module/_listitems.scss */
   .content-data-list ul.browse-list-data > li {
     border-bottom: 1px solid #DDDDDD; }
-  /* line 686, ../../resources/assets/sass/material/module/_listitems.scss */
+  /* line 691, ../../resources/assets/sass/material/module/_listitems.scss */
   .content-data-list ul.browse-list-data .item-data-list, .content-data-list ul.browse-list-data .item-wrap-list {
     float: left;
     width: 100%;
@@ -44825,25 +44833,25 @@ ul.settings-section-browse {
       color: #FFFFFF;
       background-color: #3199D3;
       border-color: #3199D3; }
-    /* line 689, ../../resources/assets/sass/material/module/_listitems.scss */
+    /* line 694, ../../resources/assets/sass/material/module/_listitems.scss */
     .content-data-list ul.browse-list-data .item-data-list .picture-item-data, .content-data-list ul.browse-list-data .item-data-list .top-item-list, .content-data-list ul.browse-list-data .item-wrap-list .picture-item-data, .content-data-list ul.browse-list-data .item-wrap-list .top-item-list {
       display: inline-block;
       vertical-align: top; }
-    /* line 694, ../../resources/assets/sass/material/module/_listitems.scss */
+    /* line 699, ../../resources/assets/sass/material/module/_listitems.scss */
     .content-data-list ul.browse-list-data .item-data-list .content-item-data, .content-data-list ul.browse-list-data .item-data-list .content-item-list, .content-data-list ul.browse-list-data .item-wrap-list .content-item-data, .content-data-list ul.browse-list-data .item-wrap-list .content-item-list {
       display: inline-block;
       vertical-align: top;
       padding: 0.625rem 0.625rem 0.625rem 0.9375rem; }
-      /* line 699, ../../resources/assets/sass/material/module/_listitems.scss */
+      /* line 704, ../../resources/assets/sass/material/module/_listitems.scss */
       .content-data-list ul.browse-list-data .item-data-list .content-item-data.no-border, .content-data-list ul.browse-list-data .item-data-list .content-item-list.no-border, .content-data-list ul.browse-list-data .item-wrap-list .content-item-data.no-border, .content-data-list ul.browse-list-data .item-wrap-list .content-item-list.no-border {
         margin: 0;
         padding: 0;
         border: none; }
-    /* line 707, ../../resources/assets/sass/material/module/_listitems.scss */
+    /* line 712, ../../resources/assets/sass/material/module/_listitems.scss */
     .content-data-list ul.browse-list-data .item-data-list .data-thumbnail img, .content-data-list ul.browse-list-data .item-data-list .item-thumb img, .content-data-list ul.browse-list-data .item-wrap-list .data-thumbnail img, .content-data-list ul.browse-list-data .item-wrap-list .item-thumb img {
       width: 100%;
       height: auto; }
-/* line 716, ../../resources/assets/sass/material/module/_listitems.scss */
+/* line 721, ../../resources/assets/sass/material/module/_listitems.scss */
 .content-data-list ul.browse-list-event {
   margin-left: 0;
   list-style: outside none none;
@@ -45633,7 +45641,7 @@ ul.settings-section-browse {
       /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
       .content-data-list ul.browse-list-event.large-block-grid-12 > li:nth-of-type(12n+1) {
         padding-left: 0.625rem; } }
-  /* line 719, ../../resources/assets/sass/material/module/_listitems.scss */
+  /* line 724, ../../resources/assets/sass/material/module/_listitems.scss */
   .content-data-list ul.browse-list-event .item-event-list, .content-data-list ul.browse-list-event .item-wrap-list {
     float: left;
     width: 100%;
@@ -45723,55 +45731,55 @@ ul.settings-section-browse {
       color: #FFFFFF;
       background-color: #3199D3;
       border-color: #3199D3; }
-    /* line 722, ../../resources/assets/sass/material/module/_listitems.scss */
+    /* line 727, ../../resources/assets/sass/material/module/_listitems.scss */
     .content-data-list ul.browse-list-event .item-event-list .top-item-event, .content-data-list ul.browse-list-event .item-event-list .top-item-list, .content-data-list ul.browse-list-event .item-wrap-list .top-item-event, .content-data-list ul.browse-list-event .item-wrap-list .top-item-list {
       padding: 0.9375rem 0.9375rem 0.625rem; }
-      /* line 725, ../../resources/assets/sass/material/module/_listitems.scss */
+      /* line 730, ../../resources/assets/sass/material/module/_listitems.scss */
       .content-data-list ul.browse-list-event .item-event-list .top-item-event.no-border, .content-data-list ul.browse-list-event .item-event-list .top-item-list.no-border, .content-data-list ul.browse-list-event .item-wrap-list .top-item-event.no-border, .content-data-list ul.browse-list-event .item-wrap-list .top-item-list.no-border {
         margin: 0;
         padding: 0;
         border: none; }
-    /* line 732, ../../resources/assets/sass/material/module/_listitems.scss */
+    /* line 737, ../../resources/assets/sass/material/module/_listitems.scss */
     .content-data-list ul.browse-list-event .item-event-list .content-item-event, .content-data-list ul.browse-list-event .item-event-list .content-item-list, .content-data-list ul.browse-list-event .item-wrap-list .content-item-event, .content-data-list ul.browse-list-event .item-wrap-list .content-item-list {
       padding: 0.625rem 0.9375rem 0.9375rem; }
-      /* line 735, ../../resources/assets/sass/material/module/_listitems.scss */
+      /* line 740, ../../resources/assets/sass/material/module/_listitems.scss */
       .content-data-list ul.browse-list-event .item-event-list .content-item-event.no-border, .content-data-list ul.browse-list-event .item-event-list .content-item-list.no-border, .content-data-list ul.browse-list-event .item-wrap-list .content-item-event.no-border, .content-data-list ul.browse-list-event .item-wrap-list .content-item-list.no-border {
         margin: 0;
         padding: 0;
         border: none; }
-      /* line 741, ../../resources/assets/sass/material/module/_listitems.scss */
+      /* line 746, ../../resources/assets/sass/material/module/_listitems.scss */
       .content-data-list ul.browse-list-event .item-event-list .content-item-event a:hover, .content-data-list ul.browse-list-event .item-event-list .content-item-list a:hover, .content-data-list ul.browse-list-event .item-wrap-list .content-item-event a:hover, .content-data-list ul.browse-list-event .item-wrap-list .content-item-list a:hover {
         color: #3199D3; }
-    /* line 746, ../../resources/assets/sass/material/module/_listitems.scss */
+    /* line 751, ../../resources/assets/sass/material/module/_listitems.scss */
     .content-data-list ul.browse-list-event .item-event-list .bottom-item-event, .content-data-list ul.browse-list-event .item-event-list .bottom-item-list, .content-data-list ul.browse-list-event .item-wrap-list .bottom-item-event, .content-data-list ul.browse-list-event .item-wrap-list .bottom-item-list {
       padding: 0.9375rem;
       background-color: #F7F7F7;
       font-size: 0.875rem; }
-      /* line 753, ../../resources/assets/sass/material/module/_listitems.scss */
+      /* line 758, ../../resources/assets/sass/material/module/_listitems.scss */
       .content-data-list ul.browse-list-event .item-event-list .bottom-item-event.no-border, .content-data-list ul.browse-list-event .item-event-list .bottom-item-list.no-border, .content-data-list ul.browse-list-event .item-wrap-list .bottom-item-event.no-border, .content-data-list ul.browse-list-event .item-wrap-list .bottom-item-list.no-border {
         margin: 0;
         padding: 0;
         border: none; }
-    /* line 760, ../../resources/assets/sass/material/module/_listitems.scss */
+    /* line 765, ../../resources/assets/sass/material/module/_listitems.scss */
     .content-data-list ul.browse-list-event .item-event-list .title-item-event, .content-data-list ul.browse-list-event .item-event-list .title-item-list, .content-data-list ul.browse-list-event .item-wrap-list .title-item-event, .content-data-list ul.browse-list-event .item-wrap-list .title-item-list {
       color: #3199D3;
       height: 4.375rem;
       margin-top: 0; }
-      /* line 767, ../../resources/assets/sass/material/module/_listitems.scss */
+      /* line 772, ../../resources/assets/sass/material/module/_listitems.scss */
       .content-data-list ul.browse-list-event .item-event-list .title-item-event a, .content-data-list ul.browse-list-event .item-event-list .title-item-event .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .content-data-list ul.browse-list-event .item-event-list .title-item-event a, .content-data-list ul.browse-list-event .item-event-list .title-item-list a, .content-data-list ul.browse-list-event .item-event-list .title-item-list .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .content-data-list ul.browse-list-event .item-event-list .title-item-list a, .content-data-list ul.browse-list-event .item-wrap-list .title-item-event a, .content-data-list ul.browse-list-event .item-wrap-list .title-item-event .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .content-data-list ul.browse-list-event .item-wrap-list .title-item-event a, .content-data-list ul.browse-list-event .item-wrap-list .title-item-list a, .content-data-list ul.browse-list-event .item-wrap-list .title-item-list .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .content-data-list ul.browse-list-event .item-wrap-list .title-item-list a {
         color: inherit; }
-    /* line 772, ../../resources/assets/sass/material/module/_listitems.scss */
+    /* line 777, ../../resources/assets/sass/material/module/_listitems.scss */
     .content-data-list ul.browse-list-event .item-event-list .info-basic-event, .content-data-list ul.browse-list-event .item-wrap-list .info-basic-event {
       font-weight: 900;
       text-transform: uppercase;
       color: #646F93; }
-      /* line 779, ../../resources/assets/sass/material/module/_listitems.scss */
+      /* line 784, ../../resources/assets/sass/material/module/_listitems.scss */
       .content-data-list ul.browse-list-event .item-event-list .info-basic-event > span, .content-data-list ul.browse-list-event .item-wrap-list .info-basic-event > span {
         font-weight: 300; }
-    /* line 786, ../../resources/assets/sass/material/module/_listitems.scss */
+    /* line 791, ../../resources/assets/sass/material/module/_listitems.scss */
     .content-data-list ul.browse-list-event .item-event-list .date-event, .content-data-list ul.browse-list-event .item-wrap-list .date-event {
       text-transform: capitalize; }
-/* line 793, ../../resources/assets/sass/material/module/_listitems.scss */
+/* line 798, ../../resources/assets/sass/material/module/_listitems.scss */
 .content-data-list ul.browse-list-piece {
   margin-left: 0;
   list-style: outside none none;
@@ -46561,7 +46569,7 @@ ul.settings-section-browse {
       /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
       .content-data-list ul.browse-list-piece.large-block-grid-12 > li:nth-of-type(12n+1) {
         padding-left: 0.625rem; } }
-  /* line 796, ../../resources/assets/sass/material/module/_listitems.scss */
+  /* line 801, ../../resources/assets/sass/material/module/_listitems.scss */
   .content-data-list ul.browse-list-piece .item-piece-list, .content-data-list ul.browse-list-piece .item-wrap-list {
     float: left;
     width: 100%;
@@ -46651,51 +46659,51 @@ ul.settings-section-browse {
       color: #FFFFFF;
       background-color: #3199D3;
       border-color: #3199D3; }
-    /* line 799, ../../resources/assets/sass/material/module/_listitems.scss */
+    /* line 804, ../../resources/assets/sass/material/module/_listitems.scss */
     .content-data-list ul.browse-list-piece .item-piece-list .picture-item-piece, .content-data-list ul.browse-list-piece .item-piece-list .top-item-list, .content-data-list ul.browse-list-piece .item-wrap-list .picture-item-piece, .content-data-list ul.browse-list-piece .item-wrap-list .top-item-list {
       padding: 0.9375rem 0 0.9375rem 0.9375rem; }
-      /* line 802, ../../resources/assets/sass/material/module/_listitems.scss */
+      /* line 807, ../../resources/assets/sass/material/module/_listitems.scss */
       .content-data-list ul.browse-list-piece .item-piece-list .picture-item-piece img, .content-data-list ul.browse-list-piece .item-piece-list .top-item-list img, .content-data-list ul.browse-list-piece .item-wrap-list .picture-item-piece img, .content-data-list ul.browse-list-piece .item-wrap-list .top-item-list img {
         width: 100%;
         height: auto; }
-      /* line 807, ../../resources/assets/sass/material/module/_listitems.scss */
+      /* line 812, ../../resources/assets/sass/material/module/_listitems.scss */
       .content-data-list ul.browse-list-piece .item-piece-list .picture-item-piece.no-border, .content-data-list ul.browse-list-piece .item-piece-list .top-item-list.no-border, .content-data-list ul.browse-list-piece .item-wrap-list .picture-item-piece.no-border, .content-data-list ul.browse-list-piece .item-wrap-list .top-item-list.no-border {
         margin: 0;
         padding: 0;
         border: none; }
-    /* line 814, ../../resources/assets/sass/material/module/_listitems.scss */
+    /* line 819, ../../resources/assets/sass/material/module/_listitems.scss */
     .content-data-list ul.browse-list-piece .item-piece-list .title-item-piece, .content-data-list ul.browse-list-piece .item-piece-list .title-item-list, .content-data-list ul.browse-list-piece .item-wrap-list .title-item-piece, .content-data-list ul.browse-list-piece .item-wrap-list .title-item-list {
       display: block; }
-      /* line 817, ../../resources/assets/sass/material/module/_listitems.scss */
+      /* line 822, ../../resources/assets/sass/material/module/_listitems.scss */
       .content-data-list ul.browse-list-piece .item-piece-list .title-item-piece a, .content-data-list ul.browse-list-piece .item-piece-list .title-item-piece .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .content-data-list ul.browse-list-piece .item-piece-list .title-item-piece a, .content-data-list ul.browse-list-piece .item-piece-list .title-item-list a, .content-data-list ul.browse-list-piece .item-piece-list .title-item-list .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .content-data-list ul.browse-list-piece .item-piece-list .title-item-list a, .content-data-list ul.browse-list-piece .item-wrap-list .title-item-piece a, .content-data-list ul.browse-list-piece .item-wrap-list .title-item-piece .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .content-data-list ul.browse-list-piece .item-wrap-list .title-item-piece a, .content-data-list ul.browse-list-piece .item-wrap-list .title-item-list a, .content-data-list ul.browse-list-piece .item-wrap-list .title-item-list .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .content-data-list ul.browse-list-piece .item-wrap-list .title-item-list a {
         color: inherit; }
-    /* line 822, ../../resources/assets/sass/material/module/_listitems.scss */
+    /* line 827, ../../resources/assets/sass/material/module/_listitems.scss */
     .content-data-list ul.browse-list-piece .item-piece-list .content-item-piece, .content-data-list ul.browse-list-piece .item-piece-list .content-item-list, .content-data-list ul.browse-list-piece .item-wrap-list .content-item-piece, .content-data-list ul.browse-list-piece .item-wrap-list .content-item-list {
       padding: 0.9375rem; }
-      /* line 826, ../../resources/assets/sass/material/module/_listitems.scss */
+      /* line 831, ../../resources/assets/sass/material/module/_listitems.scss */
       .content-data-list ul.browse-list-piece .item-piece-list .content-item-piece .description-piece-content > p, .content-data-list ul.browse-list-piece .item-piece-list .content-item-list .description-piece-content > p, .content-data-list ul.browse-list-piece .item-wrap-list .content-item-piece .description-piece-content > p, .content-data-list ul.browse-list-piece .item-wrap-list .content-item-list .description-piece-content > p {
         margin-bottom: 0.625rem; }
-      /* line 833, ../../resources/assets/sass/material/module/_listitems.scss */
+      /* line 838, ../../resources/assets/sass/material/module/_listitems.scss */
       .content-data-list ul.browse-list-piece .item-piece-list .content-item-piece.no-border, .content-data-list ul.browse-list-piece .item-piece-list .content-item-list.no-border, .content-data-list ul.browse-list-piece .item-wrap-list .content-item-piece.no-border, .content-data-list ul.browse-list-piece .item-wrap-list .content-item-list.no-border {
         margin: 0;
         padding: 0;
         border: none; }
-      /* line 839, ../../resources/assets/sass/material/module/_listitems.scss */
+      /* line 844, ../../resources/assets/sass/material/module/_listitems.scss */
       .content-data-list ul.browse-list-piece .item-piece-list .content-item-piece .footer-piece-content, .content-data-list ul.browse-list-piece .item-piece-list .content-item-list .footer-piece-content, .content-data-list ul.browse-list-piece .item-wrap-list .content-item-piece .footer-piece-content, .content-data-list ul.browse-list-piece .item-wrap-list .content-item-list .footer-piece-content {
         position: absolute;
         width: 100%;
         left: 0px;
         bottom: 0px;
         padding: 0 0.9375rem 0.9375rem; }
-        /* line 846, ../../resources/assets/sass/material/module/_listitems.scss */
+        /* line 851, ../../resources/assets/sass/material/module/_listitems.scss */
         .content-data-list ul.browse-list-piece .item-piece-list .content-item-piece .footer-piece-content.no-border, .content-data-list ul.browse-list-piece .item-piece-list .content-item-list .footer-piece-content.no-border, .content-data-list ul.browse-list-piece .item-wrap-list .content-item-piece .footer-piece-content.no-border, .content-data-list ul.browse-list-piece .item-wrap-list .content-item-list .footer-piece-content.no-border {
           margin: 0;
           padding: 0;
           border: none; }
-    /* line 855, ../../resources/assets/sass/material/module/_listitems.scss */
+    /* line 860, ../../resources/assets/sass/material/module/_listitems.scss */
     .content-data-list ul.browse-list-piece .item-piece-list .list-icons-browse .item-icon, .content-data-list ul.browse-list-piece .item-wrap-list .list-icons-browse .item-icon {
       border: 1px solid transparent; }
-    /* line 863, ../../resources/assets/sass/material/module/_listitems.scss */
+    /* line 868, ../../resources/assets/sass/material/module/_listitems.scss */
     .content-data-list ul.browse-list-piece .item-piece-list:hover .list-icons-browse .item-icon, .content-data-list ul.browse-list-piece .item-wrap-list:hover .list-icons-browse .item-icon {
       min-width: 1em;
       min-height: 1em;
@@ -46747,7 +46755,7 @@ ul.settings-section-browse {
           -moz-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
           -webkit-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
           box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0; }
-      /* line 871, ../../resources/assets/sass/material/module/_listitems.scss */
+      /* line 876, ../../resources/assets/sass/material/module/_listitems.scss */
       .content-data-list ul.browse-list-piece .item-piece-list:hover .list-icons-browse .item-icon:hover, .content-data-list ul.browse-list-piece .item-wrap-list:hover .list-icons-browse .item-icon:hover {
         min-width: 1em;
         min-height: 1em;
@@ -46799,7 +46807,7 @@ ul.settings-section-browse {
             -moz-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
             -webkit-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
             box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0; }
-/* line 886, ../../resources/assets/sass/material/module/_listitems.scss */
+/* line 891, ../../resources/assets/sass/material/module/_listitems.scss */
 .content-data-list ul.browse-list-carduser {
   margin-left: 0;
   list-style: outside none none;
@@ -47589,7 +47597,7 @@ ul.settings-section-browse {
       /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
       .content-data-list ul.browse-list-carduser.large-block-grid-12 > li:nth-of-type(12n+1) {
         padding-left: 0.625rem; } }
-  /* line 890, ../../resources/assets/sass/material/module/_listitems.scss */
+  /* line 895, ../../resources/assets/sass/material/module/_listitems.scss */
   .content-data-list ul.browse-list-carduser .item-carduser-list, .content-data-list ul.browse-list-carduser .item-wrap-list {
     float: left;
     width: 100%;
@@ -47679,92 +47687,92 @@ ul.settings-section-browse {
       color: #FFFFFF;
       background-color: #3199D3;
       border-color: #3199D3; }
-    /* line 893, ../../resources/assets/sass/material/module/_listitems.scss */
+    /* line 898, ../../resources/assets/sass/material/module/_listitems.scss */
     .content-data-list ul.browse-list-carduser .item-carduser-list .top-item-carduser, .content-data-list ul.browse-list-carduser .item-carduser-list .top-item-list, .content-data-list ul.browse-list-carduser .item-wrap-list .top-item-carduser, .content-data-list ul.browse-list-carduser .item-wrap-list .top-item-list {
       padding: 0.75rem;
       border-bottom: 1px solid #DDDDDD; }
-    /* line 898, ../../resources/assets/sass/material/module/_listitems.scss */
+    /* line 903, ../../resources/assets/sass/material/module/_listitems.scss */
     .content-data-list ul.browse-list-carduser .item-carduser-list .content-item-carduser, .content-data-list ul.browse-list-carduser .item-carduser-list .content-item-list, .content-data-list ul.browse-list-carduser .item-wrap-list .content-item-carduser, .content-data-list ul.browse-list-carduser .item-wrap-list .content-item-list {
       padding: 0.3125rem 0.75rem; }
-      /* line 901, ../../resources/assets/sass/material/module/_listitems.scss */
+      /* line 906, ../../resources/assets/sass/material/module/_listitems.scss */
       .content-data-list ul.browse-list-carduser .item-carduser-list .content-item-carduser.no-border, .content-data-list ul.browse-list-carduser .item-carduser-list .content-item-list.no-border, .content-data-list ul.browse-list-carduser .item-wrap-list .content-item-carduser.no-border, .content-data-list ul.browse-list-carduser .item-wrap-list .content-item-list.no-border {
         margin: 0;
         padding: 0;
         border: none; }
-    /* line 908, ../../resources/assets/sass/material/module/_listitems.scss */
+    /* line 913, ../../resources/assets/sass/material/module/_listitems.scss */
     .content-data-list ul.browse-list-carduser .item-carduser-list .bottom-item-carduser, .content-data-list ul.browse-list-carduser .item-carduser-list .bottom-item-list, .content-data-list ul.browse-list-carduser .item-wrap-list .bottom-item-carduser, .content-data-list ul.browse-list-carduser .item-wrap-list .bottom-item-list {
       padding: 0.625rem 0.75rem; }
-      /* line 911, ../../resources/assets/sass/material/module/_listitems.scss */
+      /* line 916, ../../resources/assets/sass/material/module/_listitems.scss */
       .content-data-list ul.browse-list-carduser .item-carduser-list .bottom-item-carduser.no-border, .content-data-list ul.browse-list-carduser .item-carduser-list .bottom-item-list.no-border, .content-data-list ul.browse-list-carduser .item-wrap-list .bottom-item-carduser.no-border, .content-data-list ul.browse-list-carduser .item-wrap-list .bottom-item-list.no-border {
         margin: 0;
         padding: 0;
         border: none; }
-    /* line 918, ../../resources/assets/sass/material/module/_listitems.scss */
+    /* line 923, ../../resources/assets/sass/material/module/_listitems.scss */
     .content-data-list ul.browse-list-carduser .item-carduser-list .img-carduser, .content-data-list ul.browse-list-carduser .item-wrap-list .img-carduser {
       width: 4.0625rem;
       height: 4.0625rem;
       border-radius: 50%; }
-    /* line 924, ../../resources/assets/sass/material/module/_listitems.scss */
+    /* line 929, ../../resources/assets/sass/material/module/_listitems.scss */
     .content-data-list ul.browse-list-carduser .item-carduser-list .carduser-name, .content-data-list ul.browse-list-carduser .item-wrap-list .carduser-name {
       margin-bottom: 0; }
-    /* line 930, ../../resources/assets/sass/material/module/_listitems.scss */
+    /* line 935, ../../resources/assets/sass/material/module/_listitems.scss */
     .content-data-list ul.browse-list-carduser .item-carduser-list .title-small, .content-data-list ul.browse-list-carduser .item-wrap-list .title-small {
       font-size: 0.875rem; }
-    /* line 936, ../../resources/assets/sass/material/module/_listitems.scss */
+    /* line 941, ../../resources/assets/sass/material/module/_listitems.scss */
     .content-data-list ul.browse-list-carduser .item-carduser-list .btn-viewmore-item, .content-data-list ul.browse-list-carduser .item-wrap-list .btn-viewmore-item {
       margin: 1.5625rem 0 0.9375rem; }
-    /* line 940, ../../resources/assets/sass/material/module/_listitems.scss */
+    /* line 945, ../../resources/assets/sass/material/module/_listitems.scss */
     .content-data-list ul.browse-list-carduser .item-carduser-list ul.carduser-info-basic, .content-data-list ul.browse-list-carduser .item-wrap-list ul.carduser-info-basic {
       display: table;
       list-style: outside none none;
       margin: 0; }
-      /* line 945, ../../resources/assets/sass/material/module/_listitems.scss */
+      /* line 950, ../../resources/assets/sass/material/module/_listitems.scss */
       .content-data-list ul.browse-list-carduser .item-carduser-list ul.carduser-info-basic > li, .content-data-list ul.browse-list-carduser .item-wrap-list ul.carduser-info-basic > li {
         display: table-cell;
         vertical-align: middle; }
-        /* line 949, ../../resources/assets/sass/material/module/_listitems.scss */
+        /* line 954, ../../resources/assets/sass/material/module/_listitems.scss */
         .content-data-list ul.browse-list-carduser .item-carduser-list ul.carduser-info-basic > li:first-child, .content-data-list ul.browse-list-carduser .item-wrap-list ul.carduser-info-basic > li:first-child {
           width: 30%;
           padding-right: 0.5rem; }
-        /* line 957, ../../resources/assets/sass/material/module/_listitems.scss */
+        /* line 962, ../../resources/assets/sass/material/module/_listitems.scss */
         .content-data-list ul.browse-list-carduser .item-carduser-list ul.carduser-info-basic > li > ul > li, .content-data-list ul.browse-list-carduser .item-wrap-list ul.carduser-info-basic > li > ul > li {
           line-height: 1.1; }
-    /* line 964, ../../resources/assets/sass/material/module/_listitems.scss */
+    /* line 969, ../../resources/assets/sass/material/module/_listitems.scss */
     .content-data-list ul.browse-list-carduser .item-carduser-list .inner-sections-carduser, .content-data-list ul.browse-list-carduser .item-wrap-list .inner-sections-carduser {
       list-style: outside none none;
       margin: 0; }
-      /* line 968, ../../resources/assets/sass/material/module/_listitems.scss */
+      /* line 973, ../../resources/assets/sass/material/module/_listitems.scss */
       .content-data-list ul.browse-list-carduser .item-carduser-list .inner-sections-carduser > dd, .content-data-list ul.browse-list-carduser .item-carduser-list .inner-sections-carduser > li, .content-data-list ul.browse-list-carduser .item-wrap-list .inner-sections-carduser > dd, .content-data-list ul.browse-list-carduser .item-wrap-list .inner-sections-carduser > li {
         list-style: none;
         position: relative;
         margin: 0;
         padding: 0.625rem 1.375rem; }
-        /* line 974, ../../resources/assets/sass/material/module/_listitems.scss */
+        /* line 979, ../../resources/assets/sass/material/module/_listitems.scss */
         .content-data-list ul.browse-list-carduser .item-carduser-list .inner-sections-carduser > dd:not(:last-of-type), .content-data-list ul.browse-list-carduser .item-carduser-list .inner-sections-carduser > li:not(:last-of-type), .content-data-list ul.browse-list-carduser .item-wrap-list .inner-sections-carduser > dd:not(:last-of-type), .content-data-list ul.browse-list-carduser .item-wrap-list .inner-sections-carduser > li:not(:last-of-type) {
           border-bottom: 1px solid #DDDDDD; }
-      /* line 979, ../../resources/assets/sass/material/module/_listitems.scss */
+      /* line 984, ../../resources/assets/sass/material/module/_listitems.scss */
       .content-data-list ul.browse-list-carduser .item-carduser-list .inner-sections-carduser .icon-info-card, .content-data-list ul.browse-list-carduser .item-wrap-list .inner-sections-carduser .icon-info-card {
         position: absolute;
         top: 0.625rem;
         left: 0px; }
-    /* line 987, ../../resources/assets/sass/material/module/_listitems.scss */
+    /* line 992, ../../resources/assets/sass/material/module/_listitems.scss */
     .content-data-list ul.browse-list-carduser .item-carduser-list .section-description-card > label, .content-data-list ul.browse-list-carduser .item-wrap-list .section-description-card > label {
       margin-bottom: 0.3125rem; }
-    /* line 992, ../../resources/assets/sass/material/module/_listitems.scss */
+    /* line 997, ../../resources/assets/sass/material/module/_listitems.scss */
     .content-data-list ul.browse-list-carduser .item-carduser-list .section-description-card h1, .content-data-list ul.browse-list-carduser .item-carduser-list .section-description-card h2, .content-data-list ul.browse-list-carduser .item-carduser-list .section-description-card h3, .content-data-list ul.browse-list-carduser .item-carduser-list .section-description-card h4, .content-data-list ul.browse-list-carduser .item-carduser-list .section-description-card h5, .content-data-list ul.browse-list-carduser .item-carduser-list .section-description-card h6, .content-data-list ul.browse-list-carduser .item-wrap-list .section-description-card h1, .content-data-list ul.browse-list-carduser .item-wrap-list .section-description-card h2, .content-data-list ul.browse-list-carduser .item-wrap-list .section-description-card h3, .content-data-list ul.browse-list-carduser .item-wrap-list .section-description-card h4, .content-data-list ul.browse-list-carduser .item-wrap-list .section-description-card h5, .content-data-list ul.browse-list-carduser .item-wrap-list .section-description-card h6 {
       margin: 0 0 0.3125rem;
       line-height: 1; }
-    /* line 996, ../../resources/assets/sass/material/module/_listitems.scss */
+    /* line 1001, ../../resources/assets/sass/material/module/_listitems.scss */
     .content-data-list ul.browse-list-carduser .item-carduser-list .section-description-card p, .content-data-list ul.browse-list-carduser .item-wrap-list .section-description-card p {
       margin-bottom: 0; }
-    /* line 1005, ../../resources/assets/sass/material/module/_listitems.scss */
+    /* line 1010, ../../resources/assets/sass/material/module/_listitems.scss */
     .content-data-list ul.browse-list-carduser .item-carduser-list .section-detail p:first-of-type, .content-data-list ul.browse-list-carduser .item-wrap-list .section-detail p:first-of-type {
       overflow: hidden;
       height: 5.625rem; }
-    /* line 1011, ../../resources/assets/sass/material/module/_listitems.scss */
+    /* line 1016, ../../resources/assets/sass/material/module/_listitems.scss */
     .content-data-list ul.browse-list-carduser .item-carduser-list .section-footer, .content-data-list ul.browse-list-carduser .item-wrap-list .section-footer {
       height: 4.375rem; }
-/* line 1018, ../../resources/assets/sass/material/module/_listitems.scss */
+/* line 1023, ../../resources/assets/sass/material/module/_listitems.scss */
 .content-data-list ul.browse-list-info {
   margin-left: 0;
   list-style: outside none none;
@@ -48554,7 +48562,7 @@ ul.settings-section-browse {
       /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
       .content-data-list ul.browse-list-info.large-block-grid-12 > li:nth-of-type(12n+1) {
         padding-left: 0.625rem; } }
-  /* line 1021, ../../resources/assets/sass/material/module/_listitems.scss */
+  /* line 1026, ../../resources/assets/sass/material/module/_listitems.scss */
   .content-data-list ul.browse-list-info .item-wrap-list {
     float: left;
     width: 100%;
@@ -48644,53 +48652,53 @@ ul.settings-section-browse {
       color: #FFFFFF;
       background-color: #3199D3;
       border-color: #3199D3; }
-    /* line 1024, ../../resources/assets/sass/material/module/_listitems.scss */
+    /* line 1029, ../../resources/assets/sass/material/module/_listitems.scss */
     .content-data-list ul.browse-list-info .item-wrap-list table.data-info-item {
       margin-bottom: 0; }
-      /* line 1030, ../../resources/assets/sass/material/module/_listitems.scss */
+      /* line 1035, ../../resources/assets/sass/material/module/_listitems.scss */
       .content-data-list ul.browse-list-info .item-wrap-list table.data-info-item tr th, .content-data-list ul.browse-list-info .item-wrap-list table.data-info-item tr td {
         padding: 0.3125rem 0.9375rem; }
-    /* line 1036, ../../resources/assets/sass/material/module/_listitems.scss */
+    /* line 1041, ../../resources/assets/sass/material/module/_listitems.scss */
     .content-data-list ul.browse-list-info .item-wrap-list .top-item-list {
       background-color: #F7F7F7;
       padding: 0.625rem; }
-      /* line 1040, ../../resources/assets/sass/material/module/_listitems.scss */
+      /* line 1045, ../../resources/assets/sass/material/module/_listitems.scss */
       .content-data-list ul.browse-list-info .item-wrap-list .top-item-list.no-border {
         margin: 0;
         padding: 0;
         border: none; }
-      /* line 1047, ../../resources/assets/sass/material/module/_listitems.scss */
+      /* line 1052, ../../resources/assets/sass/material/module/_listitems.scss */
       .content-data-list ul.browse-list-info .item-wrap-list .top-item-list table.data-info-item tr {
         background-color: #F7F7F7; }
-        /* line 1050, ../../resources/assets/sass/material/module/_listitems.scss */
+        /* line 1055, ../../resources/assets/sass/material/module/_listitems.scss */
         .content-data-list ul.browse-list-info .item-wrap-list .top-item-list table.data-info-item tr th {
           color: #888888;
           font-size: 0.9375rem;
           font-weight: 300; }
-    /* line 1061, ../../resources/assets/sass/material/module/_listitems.scss */
+    /* line 1066, ../../resources/assets/sass/material/module/_listitems.scss */
     .content-data-list ul.browse-list-info .item-wrap-list .content-item-list {
       background-color: #FFFFFF;
       padding: 0.9375rem; }
-      /* line 1065, ../../resources/assets/sass/material/module/_listitems.scss */
+      /* line 1070, ../../resources/assets/sass/material/module/_listitems.scss */
       .content-data-list ul.browse-list-info .item-wrap-list .content-item-list.no-border {
         margin: 0;
         padding: 0;
         border: none; }
-      /* line 1072, ../../resources/assets/sass/material/module/_listitems.scss */
+      /* line 1077, ../../resources/assets/sass/material/module/_listitems.scss */
       .content-data-list ul.browse-list-info .item-wrap-list .content-item-list table.data-info-item tr {
         background-color: #FFFFFF; }
-        /* line 1075, ../../resources/assets/sass/material/module/_listitems.scss */
+        /* line 1080, ../../resources/assets/sass/material/module/_listitems.scss */
         .content-data-list ul.browse-list-info .item-wrap-list .content-item-list table.data-info-item tr td {
           color: #666666; }
-    /* line 1082, ../../resources/assets/sass/material/module/_listitems.scss */
+    /* line 1087, ../../resources/assets/sass/material/module/_listitems.scss */
     .content-data-list ul.browse-list-info .item-wrap-list .bottom-item-list {
       padding: 0.625rem; }
-      /* line 1085, ../../resources/assets/sass/material/module/_listitems.scss */
+      /* line 1090, ../../resources/assets/sass/material/module/_listitems.scss */
       .content-data-list ul.browse-list-info .item-wrap-list .bottom-item-list.no-border {
         margin: 0;
         padding: 0;
         border: none; }
-/* line 1095, ../../resources/assets/sass/material/module/_listitems.scss */
+/* line 1100, ../../resources/assets/sass/material/module/_listitems.scss */
 .content-data-list ul.browse-list-users {
   margin-left: 0;
   list-style: outside none none;
@@ -49480,7 +49488,7 @@ ul.settings-section-browse {
       /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
       .content-data-list ul.browse-list-users.large-block-grid-12 > li:nth-of-type(12n+1) {
         padding-left: 0.625rem; } }
-  /* line 1098, ../../resources/assets/sass/material/module/_listitems.scss */
+  /* line 1103, ../../resources/assets/sass/material/module/_listitems.scss */
   .content-data-list ul.browse-list-users .item-wrap-list {
     float: left;
     width: 100%;
@@ -49576,7 +49584,7 @@ ul.settings-section-browse {
       color: #FFFFFF;
       background-color: #3199D3;
       border-color: #3199D3; }
-    /* line 1104, ../../resources/assets/sass/material/module/_listitems.scss */
+    /* line 1109, ../../resources/assets/sass/material/module/_listitems.scss */
     .content-data-list ul.browse-list-users .item-wrap-list .item-thumb {
       display: inline-block;
       -moz-border-radius: 50%;
@@ -49587,41 +49595,41 @@ ul.settings-section-browse {
       -webkit-box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
       box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
       margin-right: 0.5rem; }
-      /* line 1111, ../../resources/assets/sass/material/module/_listitems.scss */
+      /* line 1116, ../../resources/assets/sass/material/module/_listitems.scss */
       .content-data-list ul.browse-list-users .item-wrap-list .item-thumb img {
         width: 3.125rem;
         height: 3.125rem;
         -moz-border-radius: 50%;
         -webkit-border-radius: 50%;
         border-radius: 50%; }
-    /* line 1118, ../../resources/assets/sass/material/module/_listitems.scss */
+    /* line 1123, ../../resources/assets/sass/material/module/_listitems.scss */
     .content-data-list ul.browse-list-users .item-wrap-list:hover {
       background-color: #FFFFFF; }
 
-/* line 1129, ../../resources/assets/sass/material/module/_listitems.scss */
+/* line 1134, ../../resources/assets/sass/material/module/_listitems.scss */
 ul.list-chip-info {
   margin: 0.625rem 0 0.625rem;
   list-style: outside none none; }
-  /* line 1133, ../../resources/assets/sass/material/module/_listitems.scss */
+  /* line 1138, ../../resources/assets/sass/material/module/_listitems.scss */
   ul.list-chip-info > li {
     display: block;
     margin-bottom: 0.625rem; }
-    /* line 1139, ../../resources/assets/sass/material/module/_listitems.scss */
+    /* line 1144, ../../resources/assets/sass/material/module/_listitems.scss */
     ul.list-chip-info > li .item-chip-info {
       position: relative;
       background-color: #FFFFFF;
       border: 1px solid #DDDDDD;
       padding: 0.0625rem; }
-      /* line 1145, ../../resources/assets/sass/material/module/_listitems.scss */
+      /* line 1150, ../../resources/assets/sass/material/module/_listitems.scss */
       ul.list-chip-info > li .item-chip-info .img-chip-info {
         display: inline-block;
         vertical-align: middle;
         width: auto; }
-        /* line 1150, ../../resources/assets/sass/material/module/_listitems.scss */
+        /* line 1155, ../../resources/assets/sass/material/module/_listitems.scss */
         ul.list-chip-info > li .item-chip-info .img-chip-info img {
           width: 100%;
           height: auto; }
-      /* line 1156, ../../resources/assets/sass/material/module/_listitems.scss */
+      /* line 1161, ../../resources/assets/sass/material/module/_listitems.scss */
       ul.list-chip-info > li .item-chip-info .content-chip-info {
         display: inline-block;
         vertical-align: middle;
@@ -49629,19 +49637,19 @@ ul.list-chip-info {
         color: #444444;
         font-family: "San Francisco", "Helvetica Neue", Helvetica, Roboto, Arial, sans-serif;
         font-weight: 300; }
-    /* line 1170, ../../resources/assets/sass/material/module/_listitems.scss */
+    /* line 1175, ../../resources/assets/sass/material/module/_listitems.scss */
     ul.list-chip-info > li .info-item-list {
       list-style: outside none none;
       margin: 0; }
-      /* line 1174, ../../resources/assets/sass/material/module/_listitems.scss */
+      /* line 1179, ../../resources/assets/sass/material/module/_listitems.scss */
       ul.list-chip-info > li .info-item-list label {
         margin: 0;
         font-size: 0.875rem;
         font-weight: 500; }
-      /* line 1181, ../../resources/assets/sass/material/module/_listitems.scss */
+      /* line 1186, ../../resources/assets/sass/material/module/_listitems.scss */
       ul.list-chip-info > li .info-item-list > li {
         font-size: 0.8125rem; }
-    /* line 1188, ../../resources/assets/sass/material/module/_listitems.scss */
+    /* line 1193, ../../resources/assets/sass/material/module/_listitems.scss */
     ul.list-chip-info > li .close {
       position: absolute;
       right: 0.625rem;
@@ -49652,20 +49660,20 @@ ul.list-chip-info {
       font-style: normal;
       margin-top: -0.8125rem; }
 
-/* line 1206, ../../resources/assets/sass/material/module/_listitems.scss */
+/* line 1211, ../../resources/assets/sass/material/module/_listitems.scss */
 ul.list-circles-entrepreneurship {
   margin: 0;
   list-style: outside none none; }
-  /* line 1210, ../../resources/assets/sass/material/module/_listitems.scss */
+  /* line 1215, ../../resources/assets/sass/material/module/_listitems.scss */
   ul.list-circles-entrepreneurship > li {
     display: inline-block;
     vertical-align: middle;
     font-size: 0.9375rem;
     color: #DDDDDD; }
-    /* line 1217, ../../resources/assets/sass/material/module/_listitems.scss */
+    /* line 1222, ../../resources/assets/sass/material/module/_listitems.scss */
     ul.list-circles-entrepreneurship > li:not(:first-child) {
       margin-left: 0.9375rem; }
-    /* line 1223, ../../resources/assets/sass/material/module/_listitems.scss */
+    /* line 1228, ../../resources/assets/sass/material/module/_listitems.scss */
     ul.list-circles-entrepreneurship > li .circle-entrepreneurship {
       min-width: 1em;
       min-height: 1em;
@@ -49821,25 +49829,25 @@ form input, form textarea, form select {
   /* line 456, ../../resources/assets/sass/material/module/_forms.scss */
   form input:focus, form textarea:focus, form select:focus {
     outline: none; }
-  /* line 61, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 61, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:-moz-placeholder, form textarea:-moz-placeholder, form select:-moz-placeholder {
     font-size: 0.875rem;
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 64, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 64, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input::-moz-placeholder, form textarea::-moz-placeholder, form select::-moz-placeholder {
     font-size: 0.875rem;
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 67, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 67, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:-ms-input-placeholder, form textarea:-ms-input-placeholder, form select:-ms-input-placeholder {
     font-size: 0.875rem;
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 56, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 56, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input::-webkit-input-placeholder, form textarea::-webkit-input-placeholder, form select::-webkit-input-placeholder {
     font-size: 0.875rem;
     font-weight: 200;
@@ -50647,31 +50655,35 @@ ul.field-and-button-edit {
     /* line 132, ../../resources/assets/sass/material/module/_listitems.scss */
     ul.field-and-button-edit > li.has-image, ul.field-and-button-edit .base-item-grid.has-image {
       width: 1%; }
-    /* line 136, ../../resources/assets/sass/material/module/_listitems.scss */
+      /* line 135, ../../resources/assets/sass/material/module/_listitems.scss */
+      ul.field-and-button-edit > li.has-image > img, ul.field-and-button-edit .base-item-grid.has-image > img {
+        max-width: none;
+        width: 100%; }
+    /* line 141, ../../resources/assets/sass/material/module/_listitems.scss */
     ul.field-and-button-edit > li.no-warp, ul.field-and-button-edit > li.no-wrap, ul.field-and-button-edit .base-item-grid.no-warp, ul.field-and-button-edit .base-item-grid.no-wrap {
       white-space: nowrap; }
-    /* line 140, ../../resources/assets/sass/material/module/_listitems.scss */
+    /* line 145, ../../resources/assets/sass/material/module/_listitems.scss */
     ul.field-and-button-edit > li:not(:last-of-type), ul.field-and-button-edit .base-item-grid:not(:last-of-type) {
       padding-right: 0.5rem; }
-    /* line 146, ../../resources/assets/sass/material/module/_listitems.scss */
+    /* line 151, ../../resources/assets/sass/material/module/_listitems.scss */
     ul.field-and-button-edit > li.vtop, ul.field-and-button-edit .base-item-grid.vtop {
       vertical-align: top; }
-    /* line 150, ../../resources/assets/sass/material/module/_listitems.scss */
+    /* line 155, ../../resources/assets/sass/material/module/_listitems.scss */
     ul.field-and-button-edit > li.vcenter, ul.field-and-button-edit .base-item-grid.vcenter {
       vertical-align: middle; }
-    /* line 154, ../../resources/assets/sass/material/module/_listitems.scss */
+    /* line 159, ../../resources/assets/sass/material/module/_listitems.scss */
     ul.field-and-button-edit > li.vbottom, ul.field-and-button-edit .base-item-grid.vbottom {
       vertical-align: bottom; }
-  /* line 160, ../../resources/assets/sass/material/module/_listitems.scss */
+  /* line 165, ../../resources/assets/sass/material/module/_listitems.scss */
   ul.field-and-button-edit.align-top > li, ul.field-and-button-edit.align-top .base-item-grid, ul.field-and-button-edit.valign-top > li, ul.field-and-button-edit.valign-top .base-item-grid {
     vertical-align: top; }
-  /* line 166, ../../resources/assets/sass/material/module/_listitems.scss */
+  /* line 171, ../../resources/assets/sass/material/module/_listitems.scss */
   ul.field-and-button-edit.align-center > li, ul.field-and-button-edit.align-center .base-item-grid, ul.field-and-button-edit.valign-center > li, ul.field-and-button-edit.valign-center .base-item-grid {
     vertical-align: middle; }
-  /* line 172, ../../resources/assets/sass/material/module/_listitems.scss */
+  /* line 177, ../../resources/assets/sass/material/module/_listitems.scss */
   ul.field-and-button-edit.align-bottom > li, ul.field-and-button-edit.align-bottom .base-item-grid, ul.field-and-button-edit.valign-bottom > li, ul.field-and-button-edit.valign-bottom .base-item-grid {
     vertical-align: bottom; }
-  /* line 178, ../../resources/assets/sass/material/module/_listitems.scss */
+  /* line 183, ../../resources/assets/sass/material/module/_listitems.scss */
   ul.field-and-button-edit.no-spacing > li, ul.field-and-button-edit.no-spacing .base-item-grid {
     padding: 0 !important; }
   /* line 1041, ../../resources/assets/sass/material/module/_forms.scss */
@@ -54931,31 +54943,35 @@ ul.post-social-shared {
       /* line 132, ../../resources/assets/sass/material/module/_listitems.scss */
       ul.post-social-shared.extend > li.has-image, ul.post-social-shared.extend .base-item-grid.has-image {
         width: 1%; }
-      /* line 136, ../../resources/assets/sass/material/module/_listitems.scss */
+        /* line 135, ../../resources/assets/sass/material/module/_listitems.scss */
+        ul.post-social-shared.extend > li.has-image > img, ul.post-social-shared.extend .base-item-grid.has-image > img {
+          max-width: none;
+          width: 100%; }
+      /* line 141, ../../resources/assets/sass/material/module/_listitems.scss */
       ul.post-social-shared.extend > li.no-warp, ul.post-social-shared.extend > li.no-wrap, ul.post-social-shared.extend .base-item-grid.no-warp, ul.post-social-shared.extend .base-item-grid.no-wrap {
         white-space: nowrap; }
-      /* line 140, ../../resources/assets/sass/material/module/_listitems.scss */
+      /* line 145, ../../resources/assets/sass/material/module/_listitems.scss */
       ul.post-social-shared.extend > li:not(:last-of-type), ul.post-social-shared.extend .base-item-grid:not(:last-of-type) {
         padding-right: 0.5rem; }
-      /* line 146, ../../resources/assets/sass/material/module/_listitems.scss */
+      /* line 151, ../../resources/assets/sass/material/module/_listitems.scss */
       ul.post-social-shared.extend > li.vtop, ul.post-social-shared.extend .base-item-grid.vtop {
         vertical-align: top; }
-      /* line 150, ../../resources/assets/sass/material/module/_listitems.scss */
+      /* line 155, ../../resources/assets/sass/material/module/_listitems.scss */
       ul.post-social-shared.extend > li.vcenter, ul.post-social-shared.extend .base-item-grid.vcenter {
         vertical-align: middle; }
-      /* line 154, ../../resources/assets/sass/material/module/_listitems.scss */
+      /* line 159, ../../resources/assets/sass/material/module/_listitems.scss */
       ul.post-social-shared.extend > li.vbottom, ul.post-social-shared.extend .base-item-grid.vbottom {
         vertical-align: bottom; }
-    /* line 160, ../../resources/assets/sass/material/module/_listitems.scss */
+    /* line 165, ../../resources/assets/sass/material/module/_listitems.scss */
     ul.post-social-shared.extend.align-top > li, ul.post-social-shared.extend.align-top .base-item-grid, ul.post-social-shared.extend.valign-top > li, ul.post-social-shared.extend.valign-top .base-item-grid {
       vertical-align: top; }
-    /* line 166, ../../resources/assets/sass/material/module/_listitems.scss */
+    /* line 171, ../../resources/assets/sass/material/module/_listitems.scss */
     ul.post-social-shared.extend.align-center > li, ul.post-social-shared.extend.align-center .base-item-grid, ul.post-social-shared.extend.valign-center > li, ul.post-social-shared.extend.valign-center .base-item-grid {
       vertical-align: middle; }
-    /* line 172, ../../resources/assets/sass/material/module/_listitems.scss */
+    /* line 177, ../../resources/assets/sass/material/module/_listitems.scss */
     ul.post-social-shared.extend.align-bottom > li, ul.post-social-shared.extend.align-bottom .base-item-grid, ul.post-social-shared.extend.valign-bottom > li, ul.post-social-shared.extend.valign-bottom .base-item-grid {
       vertical-align: bottom; }
-    /* line 178, ../../resources/assets/sass/material/module/_listitems.scss */
+    /* line 183, ../../resources/assets/sass/material/module/_listitems.scss */
     ul.post-social-shared.extend.no-spacing > li, ul.post-social-shared.extend.no-spacing .base-item-grid {
       padding: 0 !important; }
   /* line 417, ../../resources/assets/sass/material/base/_global.scss */

@@ -53,7 +53,7 @@ $font-weight-lighter: 300;
 $modules : ('button');
 
 // =========================================================
-// b. Override Fontawesome & Material design icons Variables
+// b. Overwrite Fontawesome & Material design icons Variables
 // =========================================================
 
 $fa-font-path:        "fonts";
@@ -116,7 +116,7 @@ $color-entrepreneur:  #FF9100 !default;
 $color-mentor:  #40BFFF !default;
 
 // ==================================
-// d. Override Materialize variables
+// d. Overwrite Materialize variables
 // ==================================
 // general
 $placeholder-text-color: $iron;
@@ -209,3 +209,8 @@ $letterspacing-header: .3px !default;
 $texttransform-header: uppercase !default;
 $color-body:           $white !default;
 $background-body:      $black !default;
+
+// Selectrain
+$selectrain-secondary-color: #37d146;
+$selectrain-dark-blue-color: #00507c;
+$selectrain-bright-blue-color: #108bc1;

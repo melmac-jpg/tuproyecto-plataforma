@@ -111,7 +111,7 @@ class CartaCompromisoController extends Controller
 			$data['valor_llave_acceso_letras'] = \NumeroALetras::convertir($llave_deacceso->valor_detalle_voucher, 'PESOS M/CTE');
 
 			// Export pdf
-			$pdf = App::make('dompdf.wrapper');
+			$pdf = App::make('dompdf.wrapper');			
 
 			switch ($dataCommitment->codigo_clase_emprendimiento) {
 				case ClaseEmprendimiento::getTypeClass('project'):
