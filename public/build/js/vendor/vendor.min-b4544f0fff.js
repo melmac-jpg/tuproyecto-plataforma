@@ -33485,6 +33485,7 @@ function closure ( target, options ){
 
 (function() {
   var $, AbstractChosen, Chosen, SelectParser, _ref,
+    __bind = function(fn, me){ return function(){ return fn.apply(me, arguments); }; },
     __hasProp = {}.hasOwnProperty,
     __extends = function(child, parent) { for (var key in parent) { if (__hasProp.call(parent, key)) child[key] = parent[key]; } function ctor() { this.constructor = child; } ctor.prototype = parent.prototype; child.prototype = new ctor(); child.__super__ = parent.prototype; return child; };
 
@@ -33594,6 +33595,7 @@ function closure ( target, options ){
     function AbstractChosen(form_field, options) {
       this.form_field = form_field;
       this.options = options != null ? options : {};
+      this.label_click_handler = __bind(this.label_click_handler, this);
       if (!AbstractChosen.browser_is_supported()) {
         return;
       }
@@ -33618,6 +33620,7 @@ function closure ( target, options ){
       this.mouse_on_container = false;
       this.results_showing = false;
       this.result_highlighted = null;
+      this.is_rtl = this.options.rtl || /\bchosen-rtl\b/.test(this.form_field.className);
       this.allow_single_deselect = (this.options.allow_single_deselect != null) && (this.form_field.options[0] != null) && this.form_field.options[0].text === "" ? this.options.allow_single_deselect : false;
       this.disable_search_threshold = this.options.disable_search_threshold || 0;
       this.disable_search = this.options.disable_search || false;
@@ -33631,7 +33634,8 @@ function closure ( target, options ){
       this.display_disabled_options = this.options.display_disabled_options != null ? this.options.display_disabled_options : true;
       this.include_group_label_in_selected = this.options.include_group_label_in_selected || false;
       this.max_shown_results = this.options.max_shown_results || Number.POSITIVE_INFINITY;
-      return this.case_sensitive_search = this.options.case_sensitive_search || false;
+      this.case_sensitive_search = this.options.case_sensitive_search || false;
+      return this.hide_results_on_select = this.options.hide_results_on_select != null ? this.options.hide_results_on_select : true;
     };
 
     AbstractChosen.prototype.set_default_text = function() {
@@ -33642,6 +33646,7 @@ function closure ( target, options ){
       } else {
         this.default_text = this.options.placeholder_text_single || this.options.placeholder_text || AbstractChosen.default_single_text;
       }
+      this.default_text = this.escape_html(this.default_text);
       return this.results_none_found = this.form_field.getAttribute("data-no_results_text") || this.options.no_results_text || AbstractChosen.default_no_result_text;
     };
 
@@ -33683,6 +33688,14 @@ function closure ( target, options ){
         return setTimeout((function() {
           return _this.blur_test();
         }), 100);
+      }
+    };
+
+    AbstractChosen.prototype.label_click_handler = function(evt) {
+      if (this.is_multiple) {
+        return this.container_mousedown(evt);
+      } else {
+        return this.activate_field();
       }
     };
 
@@ -33818,13 +33831,13 @@ function closure ( target, options ){
     };
 
     AbstractChosen.prototype.winnow_results = function() {
-      var escapedSearchText, option, regex, results, results_group, searchText, startpos, text, zregex, _i, _len, _ref;
+      var escapedSearchText, highlightRegex, option, regex, results, results_group, searchText, startpos, text, _i, _len, _ref;
       this.no_results_clear();
       results = 0;
       searchText = this.get_search_text();
       escapedSearchText = searchText.replace(/[-[\]{}()*+?.,\\^$|#\s]/g, "\\$&");
-      zregex = new RegExp(escapedSearchText, 'i');
       regex = this.get_search_regex(escapedSearchText);
+      highlightRegex = this.get_highlight_regex(escapedSearchText);
       _ref = this.results_data;
       for (_i = 0, _len = _ref.length; _i < _len; _i++) {
         option = _ref[_i];
@@ -33850,7 +33863,7 @@ function closure ( target, options ){
             }
             if (option.search_match) {
               if (searchText.length) {
-                startpos = option.search_text.search(zregex);
+                startpos = option.search_text.search(highlightRegex);
                 text = option.search_text.substr(0, startpos + searchText.length) + '</em>' + option.search_text.substr(startpos + searchText.length);
                 option.search_text = text.substr(0, startpos) + '<em>' + text.substr(startpos);
               }
@@ -33876,6 +33889,13 @@ function closure ( target, options ){
     AbstractChosen.prototype.get_search_regex = function(escaped_search_string) {
       var regex_anchor, regex_flag;
       regex_anchor = this.search_contains ? "" : "^";
+      regex_flag = this.case_sensitive_search ? "" : "i";
+      return new RegExp(regex_anchor + escaped_search_string, regex_flag);
+    };
+
+    AbstractChosen.prototype.get_highlight_regex = function(escaped_search_string) {
+      var regex_anchor, regex_flag;
+      regex_anchor = this.search_contains ? "" : "\\b";
       regex_flag = this.case_sensitive_search ? "" : "i";
       return new RegExp(regex_anchor + escaped_search_string, regex_flag);
     };
@@ -33915,8 +33935,52 @@ function closure ( target, options ){
 
     AbstractChosen.prototype.choices_click = function(evt) {
       evt.preventDefault();
+      this.activate_field();
       if (!(this.results_showing || this.is_disabled)) {
         return this.results_show();
+      }
+    };
+
+    AbstractChosen.prototype.keydown_checker = function(evt) {
+      var stroke, _ref;
+      stroke = (_ref = evt.which) != null ? _ref : evt.keyCode;
+      this.search_field_scale();
+      if (stroke !== 8 && this.pending_backstroke) {
+        this.clear_backstroke();
+      }
+      switch (stroke) {
+        case 8:
+          this.backstroke_length = this.get_search_field_value().length;
+          break;
+        case 9:
+          if (this.results_showing && !this.is_multiple) {
+            this.result_select(evt);
+          }
+          this.mouse_on_container = false;
+          break;
+        case 13:
+          if (this.results_showing) {
+            evt.preventDefault();
+          }
+          break;
+        case 27:
+          if (this.results_showing) {
+            evt.preventDefault();
+          }
+          break;
+        case 32:
+          if (this.disable_search) {
+            evt.preventDefault();
+          }
+          break;
+        case 38:
+          evt.preventDefault();
+          this.keyup_arrow();
+          break;
+        case 40:
+          evt.preventDefault();
+          this.keydown_arrow();
+          break;
       }
     };
 
@@ -33927,38 +33991,42 @@ function closure ( target, options ){
       switch (stroke) {
         case 8:
           if (this.is_multiple && this.backstroke_length < 1 && this.choices_count() > 0) {
-            return this.keydown_backstroke();
+            this.keydown_backstroke();
           } else if (!this.pending_backstroke) {
             this.result_clear_highlight();
-            return this.results_search();
+            this.results_search();
           }
           break;
         case 13:
           evt.preventDefault();
           if (this.results_showing) {
-            return this.result_select(evt);
+            this.result_select(evt);
           }
           break;
         case 27:
           if (this.results_showing) {
             this.results_hide();
           }
-          return true;
+          break;
         case 9:
-        case 38:
-        case 40:
         case 16:
-        case 91:
         case 17:
         case 18:
+        case 38:
+        case 40:
+        case 91:
           break;
         default:
-          return this.results_search();
+          this.results_search();
+          break;
       }
     };
 
     AbstractChosen.prototype.clipboard_event_checker = function(evt) {
       var _this = this;
+      if (this.is_disabled) {
+        return;
+      }
       return setTimeout((function() {
         return _this.results_search();
       }), 50);
@@ -34009,6 +34077,18 @@ function closure ( target, options ){
       tmp = document.createElement("div");
       tmp.appendChild(element);
       return tmp.innerHTML;
+    };
+
+    AbstractChosen.prototype.get_single_html = function() {
+      return "<a class=\"chosen-single chosen-default\">\n  <span>" + this.default_text + "</span>\n  <div><b></b></div>\n</a>\n<div class=\"chosen-drop\">\n  <div class=\"chosen-search\">\n    <input class=\"chosen-search-input\" type=\"text\" autocomplete=\"off\" />\n  </div>\n  <ul class=\"chosen-results\"></ul>\n</div>";
+    };
+
+    AbstractChosen.prototype.get_multi_html = function() {
+      return "<ul class=\"chosen-choices\">\n  <li class=\"search-field\">\n    <input class=\"chosen-search-input\" type=\"text\" autocomplete=\"off\" value=\"" + this.default_text + "\" />\n  </li>\n</ul>\n<div class=\"chosen-drop\">\n  <ul class=\"chosen-results\"></ul>\n</div>";
+    };
+
+    AbstractChosen.prototype.get_no_results_html = function(terms) {
+      return "<li class=\"no-results\">\n  " + this.results_none_found + " <span>" + terms + "</span>\n</li>";
     };
 
     AbstractChosen.browser_is_supported = function() {
@@ -34065,8 +34145,7 @@ function closure ( target, options ){
 
     Chosen.prototype.setup = function() {
       this.form_field_jq = $(this.form_field);
-      this.current_selectedIndex = this.form_field.selectedIndex;
-      return this.is_rtl = this.form_field_jq.hasClass("chosen-rtl");
+      return this.current_selectedIndex = this.form_field.selectedIndex;
     };
 
     Chosen.prototype.set_up_html = function() {
@@ -34081,17 +34160,17 @@ function closure ( target, options ){
       }
       container_props = {
         'class': container_classes.join(' '),
-        'style': "width: " + (this.container_width()) + ";",
         'title': this.form_field.title
       };
       if (this.form_field.id.length) {
         container_props.id = this.form_field.id.replace(/[^\w]/g, '_') + "_chosen";
       }
       this.container = $("<div />", container_props);
+      this.container.width(this.container_width());
       if (this.is_multiple) {
-        this.container.html('<ul class="chosen-choices"><li class="search-field"><input type="text" value="' + this.default_text + '" class="default" autocomplete="off" style="width:25px;" /></li></ul><div class="chosen-drop"><ul class="chosen-results"></ul></div>');
+        this.container.html(this.get_multi_html());
       } else {
-        this.container.html('<a class="chosen-single chosen-default"><span>' + this.default_text + '</span><div><b></b></div></a><div class="chosen-drop"><div class="chosen-search"><input type="text" autocomplete="off" /></div><ul class="chosen-results"></ul></div>');
+        this.container.html(this.get_single_html());
       }
       this.form_field_jq.hide().after(this.container);
       this.dropdown = this.container.find('div.chosen-drop').first();
@@ -34121,11 +34200,9 @@ function closure ( target, options ){
       var _this = this;
       this.container.bind('touchstart.chosen', function(evt) {
         _this.container_mousedown(evt);
-        return evt.preventDefault();
       });
       this.container.bind('touchend.chosen', function(evt) {
         _this.container_mouseup(evt);
-        return evt.preventDefault();
       });
       this.container.bind('mousedown.chosen', function(evt) {
         _this.container_mousedown(evt);
@@ -34170,7 +34247,7 @@ function closure ( target, options ){
         _this.container_mousedown(evt);
       });
       this.form_field_jq.bind("chosen:close.chosen", function(evt) {
-        _this.input_blur(evt);
+        _this.close_field(evt);
       });
       this.search_field.bind('blur.chosen', function(evt) {
         _this.input_blur(evt);
@@ -34202,7 +34279,10 @@ function closure ( target, options ){
     };
 
     Chosen.prototype.destroy = function() {
-      $(this.container[0].ownerDocument).unbind("click.chosen", this.click_test_action);
+      $(this.container[0].ownerDocument).unbind('click.chosen', this.click_test_action);
+      if (this.form_field_label.length > 0) {
+        this.form_field_label.unbind('click.chosen');
+      }
       if (this.search_field[0].tabIndex) {
         this.form_field_jq[0].tabIndex = this.search_field[0].tabIndex;
       }
@@ -34212,41 +34292,39 @@ function closure ( target, options ){
     };
 
     Chosen.prototype.search_field_disabled = function() {
-      this.is_disabled = this.form_field_jq[0].disabled;
+      this.is_disabled = this.form_field.disabled || this.form_field_jq.parents('fieldset').is(':disabled');
+      this.container.toggleClass('chosen-disabled', this.is_disabled);
+      this.search_field[0].disabled = this.is_disabled;
+      if (!this.is_multiple) {
+        this.selected_item.unbind('focus.chosen', this.activate_field);
+      }
       if (this.is_disabled) {
-        this.container.addClass('chosen-disabled');
-        this.search_field[0].disabled = true;
-        if (!this.is_multiple) {
-          this.selected_item.unbind("focus.chosen", this.activate_action);
-        }
         return this.close_field();
-      } else {
-        this.container.removeClass('chosen-disabled');
-        this.search_field[0].disabled = false;
-        if (!this.is_multiple) {
-          return this.selected_item.bind("focus.chosen", this.activate_action);
-        }
+      } else if (!this.is_multiple) {
+        return this.selected_item.bind('focus.chosen', this.activate_field);
       }
     };
 
     Chosen.prototype.container_mousedown = function(evt) {
-      if (!this.is_disabled) {
-        if (evt && evt.type === "mousedown" && !this.results_showing) {
-          evt.preventDefault();
-        }
-        if (!((evt != null) && ($(evt.target)).hasClass("search-choice-close"))) {
-          if (!this.active_field) {
-            if (this.is_multiple) {
-              this.search_field.val("");
-            }
-            $(this.container[0].ownerDocument).bind('click.chosen', this.click_test_action);
-            this.results_show();
-          } else if (!this.is_multiple && evt && (($(evt.target)[0] === this.selected_item[0]) || $(evt.target).parents("a.chosen-single").length)) {
-            evt.preventDefault();
-            this.results_toggle();
+      var _ref1;
+      if (this.is_disabled) {
+        return;
+      }
+      if (evt && ((_ref1 = evt.type) === 'mousedown' || _ref1 === 'touchstart') && !this.results_showing) {
+        evt.preventDefault();
+      }
+      if (!((evt != null) && ($(evt.target)).hasClass("search-choice-close"))) {
+        if (!this.active_field) {
+          if (this.is_multiple) {
+            this.search_field.val("");
           }
-          return this.activate_field();
+          $(this.container[0].ownerDocument).bind('click.chosen', this.click_test_action);
+          this.results_show();
+        } else if (!this.is_multiple && evt && (($(evt.target)[0] === this.selected_item[0]) || $(evt.target).parents("a.chosen-single").length)) {
+          evt.preventDefault();
+          this.results_toggle();
         }
+        return this.activate_field();
       }
     };
 
@@ -34283,10 +34361,14 @@ function closure ( target, options ){
       this.container.removeClass("chosen-container-active");
       this.clear_backstroke();
       this.show_search_field_default();
-      return this.search_field_scale();
+      this.search_field_scale();
+      return this.search_field.blur();
     };
 
     Chosen.prototype.activate_field = function() {
+      if (this.is_disabled) {
+        return;
+      }
       this.container.addClass("chosen-container-active");
       this.active_field = true;
       this.search_field.val(this.search_field.val());
@@ -34364,7 +34446,7 @@ function closure ( target, options ){
       this.container.addClass("chosen-with-drop");
       this.results_showing = true;
       this.search_field.focus();
-      this.search_field.val(this.search_field.val());
+      this.search_field.val(this.get_search_field_value());
       this.winnow_results();
       return this.form_field_jq.trigger("chosen:showing_dropdown", {
         chosen: this
@@ -34396,19 +34478,12 @@ function closure ( target, options ){
     };
 
     Chosen.prototype.set_label_behavior = function() {
-      var _this = this;
       this.form_field_label = this.form_field_jq.parents("label");
       if (!this.form_field_label.length && this.form_field.id.length) {
         this.form_field_label = $("label[for='" + this.form_field.id + "']");
       }
       if (this.form_field_label.length > 0) {
-        return this.form_field_label.bind('click.chosen', function(evt) {
-          if (_this.is_multiple) {
-            return _this.container_mousedown(evt);
-          } else {
-            return _this.activate_field();
-          }
-        });
+        return this.form_field_label.bind('click.chosen', this.label_click_handler);
       }
     };
 
@@ -34477,8 +34552,12 @@ function closure ( target, options ){
 
     Chosen.prototype.choice_destroy = function(link) {
       if (this.result_deselect(link[0].getAttribute("data-option-array-index"))) {
-        this.show_search_field_default();
-        if (this.is_multiple && this.choices_count() > 0 && this.search_field.val().length < 1) {
+        if (this.active_field) {
+          this.search_field.focus();
+        } else {
+          this.show_search_field_default();
+        }
+        if (this.is_multiple && this.choices_count() > 0 && this.get_search_field_value().length < 1) {
           this.results_hide();
         }
         link.parents('li').first().remove();
@@ -34492,7 +34571,7 @@ function closure ( target, options ){
       this.single_set_selected_text();
       this.show_search_field_default();
       this.results_reset_cleanup();
-      this.form_field_jq.trigger("change");
+      this.trigger_form_field_change();
       if (this.active_field) {
         return this.results_hide();
       }
@@ -34529,13 +34608,13 @@ function closure ( target, options ){
         } else {
           this.single_set_selected_text(this.choice_label(item));
         }
-        if (!((evt.metaKey || evt.ctrlKey) && this.is_multiple)) {
+        if (!(this.is_multiple && (!this.hide_results_on_select || (evt.metaKey || evt.ctrlKey)))) {
           this.results_hide();
+          this.show_search_field_default();
         }
-        this.show_search_field_default();
         if (this.is_multiple || this.form_field.selectedIndex !== this.current_selectedIndex) {
-          this.form_field_jq.trigger("change", {
-            'selected': this.form_field.options[item.options_index].value
+          this.trigger_form_field_change({
+            selected: this.form_field.options[item.options_index].value
           });
         }
         this.current_selectedIndex = this.form_field.selectedIndex;
@@ -34568,7 +34647,7 @@ function closure ( target, options ){
         if (this.results_showing) {
           this.winnow_results();
         }
-        this.form_field_jq.trigger("change", {
+        this.trigger_form_field_change({
           deselected: this.form_field.options[result_data.options_index].value
         });
         this.search_field_scale();
@@ -34588,8 +34667,16 @@ function closure ( target, options ){
       return this.selected_item.addClass("chosen-single-with-deselect");
     };
 
+    Chosen.prototype.get_search_field_value = function() {
+      return this.search_field.val();
+    };
+
     Chosen.prototype.get_search_text = function() {
-      return $('<div/>').text($.trim(this.search_field.val())).html();
+      return this.escape_html($.trim(this.get_search_field_value()));
+    };
+
+    Chosen.prototype.escape_html = function(text) {
+      return $('<div/>').text(text).html();
     };
 
     Chosen.prototype.winnow_results_set_highlight = function() {
@@ -34603,8 +34690,7 @@ function closure ( target, options ){
 
     Chosen.prototype.no_results = function(terms) {
       var no_results_html;
-      no_results_html = $('<li class="no-results">' + this.results_none_found + ' "<span></span>"</li>');
-      no_results_html.find("span").first().html(terms);
+      no_results_html = this.get_no_results_html(terms);
       this.search_results.append(no_results_html);
       return this.form_field_jq.trigger("chosen:no_results", {
         chosen: this
@@ -34669,70 +34755,36 @@ function closure ( target, options ){
       return this.pending_backstroke = null;
     };
 
-    Chosen.prototype.keydown_checker = function(evt) {
-      var stroke, _ref1;
-      stroke = (_ref1 = evt.which) != null ? _ref1 : evt.keyCode;
-      this.search_field_scale();
-      if (stroke !== 8 && this.pending_backstroke) {
-        this.clear_backstroke();
+    Chosen.prototype.search_field_scale = function() {
+      var container_width, div, style, style_block, styles, width, _i, _len;
+      if (!this.is_multiple) {
+        return;
       }
-      switch (stroke) {
-        case 8:
-          this.backstroke_length = this.search_field.val().length;
-          break;
-        case 9:
-          if (this.results_showing && !this.is_multiple) {
-            this.result_select(evt);
-          }
-          this.mouse_on_container = false;
-          break;
-        case 13:
-          if (this.results_showing) {
-            evt.preventDefault();
-          }
-          break;
-        case 32:
-          if (this.disable_search) {
-            evt.preventDefault();
-          }
-          break;
-        case 38:
-          evt.preventDefault();
-          this.keyup_arrow();
-          break;
-        case 40:
-          evt.preventDefault();
-          this.keydown_arrow();
-          break;
+      style_block = {
+        position: 'absolute',
+        left: '-1000px',
+        top: '-1000px',
+        display: 'none',
+        whiteSpace: 'pre'
+      };
+      styles = ['fontSize', 'fontStyle', 'fontWeight', 'fontFamily', 'lineHeight', 'textTransform', 'letterSpacing'];
+      for (_i = 0, _len = styles.length; _i < _len; _i++) {
+        style = styles[_i];
+        style_block[style] = this.search_field.css(style);
       }
+      div = $('<div />').css(style_block);
+      div.text(this.get_search_field_value());
+      $('body').append(div);
+      width = div.width() + 25;
+      div.remove();
+      container_width = this.container.outerWidth();
+      width = Math.min(container_width - 10, width);
+      return this.search_field.width(width);
     };
 
-    Chosen.prototype.search_field_scale = function() {
-      var div, f_width, h, style, style_block, styles, w, _i, _len;
-      if (this.is_multiple) {
-        h = 0;
-        w = 0;
-        style_block = "position:absolute; left: -1000px; top: -1000px; display:none;";
-        styles = ['font-size', 'font-style', 'font-weight', 'font-family', 'line-height', 'text-transform', 'letter-spacing'];
-        for (_i = 0, _len = styles.length; _i < _len; _i++) {
-          style = styles[_i];
-          style_block += style + ":" + this.search_field.css(style) + ";";
-        }
-        div = $('<div />', {
-          'style': style_block
-        });
-        div.text(this.search_field.val());
-        $('body').append(div);
-        w = div.width() + 25;
-        div.remove();
-        f_width = this.container.outerWidth();
-        if (w > f_width - 10) {
-          w = f_width - 10;
-        }
-        return this.search_field.css({
-          'width': w + 'px'
-        });
-      }
+    Chosen.prototype.trigger_form_field_change = function(extra) {
+      this.form_field_jq.trigger("input", extra);
+      return this.form_field_jq.trigger("change", extra);
     };
 
     return Chosen;
@@ -99448,316 +99500,224 @@ $.extend(mejs.MepDefaults,
     };
 })( jQuery, window, document );
 
-/*! HTML5 Notification - v3.0.0 - 2016-09-19
+/**
+ * Notification JS
+ * Shims up the Notification API
+ *
+ * @author Andrew Dodson
+ * @website http://adodson.com/notification.js/
+ */
 
-Copyright 2016 Tsvetan Tsvetkov
+//
+// Does the browser support the the Notification API?
+// .. and does it have a permission property?
+//
 
-Licensed under the Apache License, Version 2.0 (the "License");
-you may not use this file except in compliance with the License.
-You may obtain a copy of the License at
+(function(window, document){
 
-     http://www.apache.org/licenses/LICENSE-2.0
+	var PERMISSION_GRANTED = 'granted',
+		PERMISSION_DENIED = 'denied',
+		PERMISSION_UNKNOWN = 'unknown';
+	
+	var a = [], iv, i=0;
 
-Unless required by applicable law or agreed to in writing, software
-distributed under the License is distributed on an "AS IS" BASIS,
-WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-See the License for the specific language governing permissions and
-limitations under the License.
-*/
+	//
+	// Swap the document.title with the notification
+	//
+	function swaptitle(title){
+	
+		if(a.length===0){
+			a = [document.title];
+		}
 
-/** @namespace window */
-/** @namespace window.webkitNotifications */
-/** @namespace window.external */
-(function() {
-    /*
-     Safari native methods required for Notifications do NOT run in strict mode.
-     */
-    //'use strict';
-    // local variables
-    var PERMISSION_DEFAULT = "default";
-    // The user decision is unknown; in this case the application will act as if permission was denied.
-    var PERMISSION_GRANTED = "granted";
-    // The user has explicitly granted permission for the current origin to display system notifications.
-    var PERMISSION_DENIED = "denied";
-    // The user has explicitly denied permission for the current origin to display system notifications.
-    var PERMISSION_NOTSUPPORTED = "notsupported";
-    // The Notification API is not supported on current environment
-    // map for the old permission values
-    var PERMISSIONS = [ PERMISSION_GRANTED, PERMISSION_DEFAULT, PERMISSION_DENIED, PERMISSION_NOTSUPPORTED ];
-    var DIRESCTIONS = [ "auto", "ltr", "rtl" ];
-    /*
-        IE does not support Notifications in the same meaning as other modern browsers.
-        On the other side, IE9+(except MS Edge) implement flashing pinned site taskbar buttons.
-        Each time new IE Notification is create, previous flashing and icon overlay is cleared.
-        So, we need to keep track of the notification that calls close method.
-     */
-    var IENotificationIndex = -1;
-    var IECloseNotificationEvents = [ "click", "scroll", "focus" ];
-    var getIco = function(icon) {
-        var lastIndex = icon.lastIndexOf(".");
-        return (lastIndex !== -1 ? icon.substr(0, lastIndex) : icon) + ".ico";
-    };
-    /*
-     * Internal Notificaiton constructor. Keeps the original Notification
-     * constructor if any or use empty function constructor for browsers
-     * that do not support Notifications
-     */
-    var _Notification = window.Notification || /* Opera Mobile/Android Browser */
-    window.webkitNotifications && WebKitNotification || /* IE9+ pinned site */
-    "external" in window && "msIsSiteMode" in window.external && window.external.msIsSiteMode() !== undefined && IENotification || /* Notifications Not supported. Return dummy constructor */
-    DummyNotification;
-    /**
-     * @constructor DummyNotification
-     */
-    function DummyNotification() {
-        var dummyElement = document.createElement("div");
-        this.addEventListener = function(eventName, callback) {
-            dummyElement.addEventListener(eventName, callback.bind(this));
-        };
-        this.removeEventListener = function(eventName, callback) {
-            dummyElement.removeEventListener(eventName, callback.bind(this));
-        };
-        this.dispatchEvent = function(eventName) {
-            if (typeof eventName !== "string") {
-                return;
-            }
-            try {
-                dummyElement.dispatchEvent(new Event(eventName));
-            } catch (e) {
-                var event = document.createEvent("Event");
-                event.initEvent(eventName, false, true);
-                dummyElement.dispatchEvent(event);
-            }
-        };
-    }
-    Object.defineProperty(DummyNotification, "permission", {
-        enumerable: true,
-        get: function() {
-            return PERMISSION_NOTSUPPORTED;
-        }
-    });
-    Object.defineProperty(DummyNotification, "requestPermission", {
-        enumerable: true,
-        writable: true,
-        value: function(callback) {
-            callback(this.permission);
-        }
-    });
-    /**
-     * @constructor IENotification
-     */
-    function IENotification(title, options) {
-        DummyNotification.call(this);
-        var notificationIndex = IENotificationIndex;
-        Object.defineProperties(this, {
-            close: {
-                value: function(event) {
-                    if (notificationIndex === IENotificationIndex) {
-                        window.external.msSiteModeClearIconOverlay();
-                        // Remove close events
-                        IECloseNotificationEvents.forEach(function(event) {
-                            window.removeEventListener(event, this.close);
-                        }.bind(this));
-                        this.dispatchEvent("click");
-                        this.dispatchEvent("close");
-                        notificationIndex = null;
-                    }
-                }.bind(this)
-            }
-        });
-        // Clear any previous icon overlay
-        this.close();
-        // Set icon
-        if (this.icon) {
-            window.external.msSiteModeSetIconOverlay(getIco(this.icon), this.description || this.title);
-        }
-        // Blink icon
-        window.external.msSiteModeActivate();
-        // Trigger show event
-        this.dispatchEvent("show");
-        // Attach close event to window
-        IECloseNotificationEvents.forEach(function(event) {
-            window.addEventListener(event, this.close);
-        }.bind(this));
-        // Increment notification index
-        notificationIndex = ++IENotificationIndex;
-    }
-    Object.defineProperty(IENotification, "permission", {
-        enumerable: true,
-        get: function() {
-            var isTabPinned = window.external.msIsSiteMode();
-            return isTabPinned ? PERMISSION_GRANTED : PERMISSION_DENIED;
-        }
-    });
-    Object.defineProperty(IENotification, "requestPermission", {
-        enumerable: true,
-        writable: true,
-        value: function(callback) {
-            return new Promise(function(resolve, reject) {
-                if (this.permission === PERMISSION_DENIED) {
-                    alert(this.PERMISSION_REQUEST_MESSAGE);
-                }
-                resolve(this.permission);
-            }.bind(this));
-        }
-    });
-    Object.defineProperty(IENotification, "PERMISSION_REQUEST_MESSAGE", {
-        writable: true,
-        value: "IE supports notifications in pinned mode only. Pin this page on your taskbar to receive notifications."
-    });
-    /**
-     * @constructor WebKitNotification
-     */
-    function WebKitNotification() {}
-    Object.defineProperty(WebKitNotification, "permission", {
-        enumerable: true,
-        get: function() {
-            return PERMISSIONS[window.webkitNotifications.checkPermission()];
-        }
-    });
-    Object.defineProperty(WebKitNotification, "requestPermission", {
-        enumerable: true,
-        writable: true,
-        value: function(callback) {
-            return new Promise(function(resolve, reject) {
-                window.webkitNotifications.requestPermission(function(permission) {
-                    resolve(permission);
-                });
-            });
-        }
-    });
-    /*
-        [Safari] Safari6 do not support Notification.permission.
-        Instead, it support Notification.permissionLevel()
-     */
-    if (!_Notification.permission) {
-        Object.defineProperty(_Notification, "permission", {
-            enumerable: true,
-            get: function() {
-                return _Notification.permissionLevel && _Notification.permissionLevel();
-            }
-        });
-    }
-    /**
-     * @constructor Notification
-     */
-    function Notification(title, options) {
-        var dir;
-        var notification;
-        if (!arguments.length) {
-            throw TypeError('Failed to construct "Notification": 1 argument required, but only 0 present.');
-        }
-        /*
-            Chrome display notifications when title is empty screen, but
-            Safari do NOT.
+		a.push(title);
 
-            Set title to non-display characted in order to display notifications
-            in Safari as well when title is empty.
-         */
-        if (title === "") {
-            title = "\b";
-        }
-        if (arguments.length > 1 && "object" !== typeof options) {
-            throw TypeError('Failed to construct "Notification": parameter 2 ("options") is not an object.');
-        }
-        dir = Object(options).dir;
-        if (dir !== undefined && DIRESCTIONS.indexOf(dir) === -1) {
-            throw TypeError('Failed to construct "Notification": The provided value "' + dir + '" is not a valid enum value of type NotificationDirection.');
-        }
-        options = Object(options);
-        notification = new _Notification(title, options);
-        /* TODO: actions property */
-        /* TODO: badge property */
-        if (!notification.body) {
-            Object.defineProperty(notification, "body", {
-                value: String(options.body || "")
-            });
-        }
-        if (!notification.data) {
-            Object.defineProperty(notification, "data", {
-                value: options.data || null
-            });
-        }
-        if (!notification.dir) {
-            Object.defineProperty(notification, "dir", {
-                value: dir || DIRESCTIONS[0]
-            });
-        }
-        if (!notification.icon) {
-            Object.defineProperty(notification, "icon", {
-                value: String(options.icon || "")
-            });
-        }
-        if (!notification.lang) {
-            Object.defineProperty(notification, "lang", {
-                value: String(options.lang || "")
-            });
-        }
-        /* TODO: noscreen property */
-        /* TODO: renotify property */
-        if (!notification.requireInteraction) {
-            Object.defineProperty(notification, "requireInteraction", {
-                value: Boolean(options.requireInteraction)
-            });
-        }
-        /* TODO: sound property */
-        if (!notification.silent) {
-            Object.defineProperty(notification, "silent", {
-                value: Boolean(options.silent)
-            });
-        }
-        if (!notification.tag) {
-            Object.defineProperty(notification, "tag", {
-                value: String(options.tag || "")
-            });
-        }
-        if (!notification.title) {
-            Object.defineProperty(notification, "title", {
-                value: String(title)
-            });
-        }
-        if (!notification.timestamp) {
-            Object.defineProperty(notification, "timestamp", {
-                value: new Date().getTime()
-            });
-        }
-        /* TODO: vibrate property */
-        return notification;
-    }
-    Object.defineProperty(Notification, "permission", {
-        enumerable: true,
-        get: function() {
-            return _Notification.permission;
-        }
-    });
-    /*
-        Notification.requestPermission should return a Promise(by spec).
-        Keep the original method and replace it with a custom one that
-        checks if the call of Notification.requestPermission returns a promise
-        and if not, then return a custom object that simulates the Promise object.
+		if(!iv){
+			iv = setInterval(function(){
 
-        Specification:
-        Notification.requestPermission().then(callback);
+				// has document.title changed externally?
+				if(a.indexOf(document.title) === -1 ){
+					// update the default title
+					a[0] = document.title;
+				}
+				
+				document.title = a[++i%a.length];
+			}, 1000);
+		}
+	}
 
-        Old Spec:
-        Notification.requestPermission(callback);
-     */
-    Object.defineProperty(Notification, "requestPermission", {
-        enumerable: true,
-        value: function() {
-            return new Promise(function(resolve, reject) {
-                var promise = _Notification.requestPermission(function(permission) {
-                    resolve(permission);
-                });
-                if (!(promise instanceof Promise)) {
-                    return;
-                }
-                resolve(promise);
-            });
-        }
-    });
-    window.Notification = Notification;
-})();
+	function swapTitleCancel(){
+
+		// dont do any more if we haven't got anything open
+		if(a.length===0){
+			return;
+		}
+		
+		// if an IE overlay is present, kill it
+		if("external" in window && "msSiteModeClearIconOverlay" in window.external ){
+			window.external.msSiteModeClearIconOverlay();
+		}
+
+		clearInterval(iv);
+		
+		iv = false;
+		document.title = a[0];
+		a = [];
+	}
+	
+	//
+	// Add aevent handlers
+	function addEvent(el,name,func){
+		if(name.match(" ")){
+			var a = name.split(' ');
+			for(var i=0;i<a.length;i++){
+				addEvent( el, a[i], func);
+			}
+		}
+		if(el.addEventListener){
+			el.removeEventListener(name, func, false);
+			el.addEventListener(name, func, false);
+		}
+		else {
+			el.detachEvent('on'+name, func);
+			el.attachEvent('on'+name, func);
+		}
+	}
+
+
+	function check_permission(){
+		// Check whether the current desktop supports notifications and if they are authorised,
+		// PERMISSION_GRANTED (yes they are supported and permission is granted),
+		// PERMISSION_DENIED (yes they are supported, permission has not been granted),
+		// -1 (Notifications are not supported)
+		
+		// IE9
+		if(("external" in window) && ("msIsSiteMode" in window.external)){
+			return window.external.msIsSiteMode()? PERMISSION_GRANTED : PERMISSION_UNKNOWN;
+		}
+		else if("webkitNotifications" in window){
+			return window.webkitNotifications.checkPermission() === 0 ? PERMISSION_GRANTED : PERMISSION_DENIED;
+		}
+		else if("mozNotification" in window.navigator){
+			return PERMISSION_GRANTED;
+		}
+		else {
+			return PERMISSION_UNKNOWN;
+		}
+	}
+
+	function update_permission(){
+		// Define the current state
+		window.Notification.permission = check_permission();
+		return window.Notification.permission;
+	}
+
+
+	if(!Object(window.Notification).permission){
+
+		//
+		// Bind event handlers to the body
+		addEvent(window, "focus scroll click", swapTitleCancel);
+
+		// Assign it.
+		window.Notification = function(message, options){
+
+			// ensure this is an instance
+			if(!(this instanceof window.Notification)){
+				return new window.Notification(message,options);
+			}
+
+			var n, self = this;
+
+			//
+			options = options || {};
+
+			this.body = options.body || '';
+			this.icon = options.icon || '';
+			this.lang = options.lang || '';
+			this.tag = options.tag || '';
+			this.close = function(){
+
+				// remove swapTitle
+				swapTitleCancel();
+
+				// Close
+				if(Object(n).close){
+					n.close();
+				}
+
+				self.onclose();
+			};
+			this.onclick = function(){};
+			this.onclose = function(){};
+
+			//
+			// Swap document.title
+			//
+			swaptitle(message);
+
+			//
+			// Create Desktop Notifications
+			//
+			if(("external" in window) && ("msIsSiteMode" in window.external)){
+				if(window.external.msIsSiteMode()){
+					window.external.msSiteModeActivate();
+					if(this.icon){
+						window.external.msSiteModeSetIconOverlay(this.icon, message);
+					}
+				}
+			}
+			else if("webkitNotifications" in window){
+				if(window.webkitNotifications.checkPermission() === 0){
+					n = window.webkitNotifications.createNotification(this.icon, message, this.body );
+					n.show();
+					n.onclick = function(){
+
+						// Fire any user bound events to the onclick function
+						self.onclick();
+
+						// redirect the user back to the page
+						window.focus();
+						setTimeout( function(){ n.cancel(); }, 1000);
+					};
+				}
+			}
+			else if( "mozNotification" in window.navigator ){
+				var m = window.navigator.mozNotification.createNotification( message, this.body, this.icon );
+				m.show();
+			}
+		};
+
+		window.Notification.requestPermission = function(cb){
+			// Setup
+			// triggers the authentication to create a notification
+			cb = cb || function(){};
+	
+			// IE9
+			if(("external" in window) && ("msIsSiteMode" in window.external)){
+				try{
+					if( !window.external.msIsSiteMode() ){
+						window.external.msAddSiteMode();
+						cb( PERMISSION_UNKNOWN );
+					}
+				}
+				catch(e){}
+				cb( update_permission() );
+			}
+			else if("webkitNotifications" in window){
+				window.webkitNotifications.requestPermission(function(){
+					cb( update_permission() );
+				});
+			}
+			else {
+				cb( update_permission() );
+			}
+		};
+
+		// Get the current permission
+		update_permission();
+	}
+})(window, document);
 /*!
  * Select2 4.0.3
  * https://select2.github.io

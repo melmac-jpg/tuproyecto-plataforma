@@ -45340,7 +45340,6 @@ app || (app = {});
 
 })(jQuery, this, this.document);
 
-
 /**
 * Class MarketplaceEdit extends of Backbone View
 * @author TuProyecto || Desarrollador : @xindykatalina
@@ -58551,11 +58550,12 @@ var app = app || {};
 				$elCounter.insertAfter($el);
 			});
 
-			// Render Materialize field form
+			// Initialize Materialize field form
 			Materialize.updateTextFields();
 			$('select').material_select();
 			$('textarea.materialize-textarea').trigger('autoresize');
 			$('input[data-abide-validator*=maxLength], textarea[data-abide-validator*=maxLength], input[length], textarea[length]').characterCounter();
+			$('.button-collapse').sideNav();
 
 			// reload plugins
 			$('select').trigger('change.select2');
