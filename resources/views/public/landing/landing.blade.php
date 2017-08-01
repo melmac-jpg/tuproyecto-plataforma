@@ -232,7 +232,6 @@
 					</figure>
 				@endif
 
-
 				<div class="content-banner">
 					<div class="row">
 						<div class="mobile-12 medium-11 medium-centered columns">
@@ -297,7 +296,7 @@
 					@endif
 				@endforeach
 			@endif
-			{{-- @include('public.landing.institutions.selectrain') --}}
+			{{-- @include('public.landing.institutions.startupcitymed') --}}
 		</div>
 
 		{{-- Footer --}}

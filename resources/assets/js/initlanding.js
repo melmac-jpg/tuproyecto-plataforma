@@ -444,6 +444,80 @@ var app = app || {};
 					// nextArrow: '<a href="#" style="background: red"><i class="fa fa-angle-right"></i></a>'
 					// pauseOnDotsHover: true
 				},
+
+				'.slick-content-five-activearrow': {
+					slidesToShow: 1,
+					slidesToScroll: 1,
+					arrows: false,
+					fade: true,
+					adaptiveHeight: false,
+					asNavFor: '.slick-tabs-five-activearrow'
+				},
+
+				'.slick-tabs-five-activearrow': {
+					dots: false,
+					slidesToShow: 5,
+					slidesToScroll: 1,
+					centerMode: false,
+					autoplay: false,
+					autoplaySpeed: 6000,
+					infinite: false,
+					speed: 350,
+					cssEase: 'ease',
+					arrows: false,
+					centerPadding: '0',
+					adaptiveHeight: false,
+					variableWidth: false,
+					verticalSwiping: true,
+					asNavFor: '.slick-content-five-activearrow',
+					focusOnSelect: true,
+					swipeToSlide: true,
+					responsive: [
+						{
+							breakpoint: 1200,
+							settings: {
+								slidesToShow: 4,
+								centerMode: true,
+								infinite: true,
+								centerPadding: '35px',
+							}
+						},
+						{
+							breakpoint: 980,
+							settings: {
+								slidesToShow: 3,
+								centerMode: true,
+								infinite: true,
+								centerPadding: '30px'
+							}
+						},
+						{
+							breakpoint: 640,
+							settings: {
+								slidesToShow: 2,
+								centerMode: true,
+								infinite: true,
+								centerPadding: '30px'
+							}
+						},
+						{
+							breakpoint: 480,
+							settings: {
+								slidesToShow: 1,
+								centerMode: true,
+								infinite: true,
+								centerPadding: '20px'
+							}
+						}
+						// You can unslick at a given breakpoint now by adding:
+						// settings: "unslick"
+						// instead of a settings object
+					]
+					// prevArrow: '<a href="#" style="background: red"><i class="fa fa-angle-left"></i></a>',
+					// nextArrow: '<a href="#" style="background: red"><i class="fa fa-angle-right"></i></a>'
+					// pauseOnDotsHover: true
+				},
+
 				'.slick-slider-banner': {
 					dots: true,
 					slidesToShow: 1,
@@ -586,6 +660,12 @@ var app = app || {};
 								var settingsTab = Foundation.libs.tab.S(this).closest('[data-tab]').data('tab-init');
 
           						if (settingsTab.is_hover) $(document).foundation('tab', 'toggle_active_tab', Foundation.libs.tab.S(this).parent());
+							});
+
+							$el.on('afterChange', function (slick, currentSlide) {
+								var $currentTab = currentSlide.$slides.eq(currentSlide.currentSlide);
+
+								$(document).foundation('tab', 'toggle_active_tab', $currentTab);
 							});
 						}
 					}
@@ -746,17 +826,26 @@ var app = app || {};
 
         	$('[data-tab].tabs-route, [data-tab].tabs-progress-bar').off('toggled');
 			$('[data-tab].tabs-route').on('toggled', function(event, tab) {
-
 				var $elTab = $(event.currentTarget),
 					$linkActive = $elTab.find('dd.active a, .tab-title.active a'),
 					refTab = $linkActive.attr('aria-controls');
 
-				// if is url to go that
-				if( window.Misc.isUrl($linkActive.attr('href')) && $elTab.hasClass('tabs-redirect') ) {
+				var settings = $elTab.data(Foundation.libs.tab.attr_name(true) + '-init') || {};
+
+				// if it's url to go there
+				if( settings.is_hover && Modernizr.touch && window.Misc.isUrl($linkActive.attr('href')) ) {
+
+					window.Misc.redirect($linkActive.attr('href'));
+
+					if( refTab != '' ) {
+						$('#'+refTab).addClass('active')
+									 .siblings('.content').removeClass('active');
+					}
+
+				}else if( window.Misc.isUrl($linkActive.attr('href')) && $elTab.hasClass('tabs-redirect') ) {
 					window.Misc.redirect($linkActive.attr('href'));
 
 				}else {
-
 					if( refTab != '' ) {
 						$('#'+refTab).addClass('active')
 									 .siblings('.content').removeClass('active');

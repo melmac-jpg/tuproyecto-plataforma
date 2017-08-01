@@ -49416,10 +49416,10 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
         position: absolute; }
 
 /* line 8, ../../resources/assets/sass/landing/module/_slicks.scss */
-.slick-slider, .slick-slider-banner {
+.slick-slider, .slick-slider-banner, .slick-tabs-five-activearrow {
   min-height: 80px; }
   /* line 11, ../../resources/assets/sass/landing/module/_slicks.scss */
-  .slick-slider:before, .slick-slider-banner:before {
+  .slick-slider:before, .slick-slider-banner:before, .slick-tabs-five-activearrow:before {
     content: '';
     position: absolute;
     left: 50%;
@@ -49451,14 +49451,14 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
   100% {
     transform: rotate(360deg); } }
   /* line 32, ../../resources/assets/sass/landing/module/_slicks.scss */
-  .slick-slider .wrap-img-slider, .slick-slider-banner .wrap-img-slider {
+  .slick-slider .wrap-img-slider, .slick-slider .slick-slide, .slick-slider-banner .wrap-img-slider, .slick-slider-banner .slick-slide, .slick-tabs-five-activearrow .wrap-img-slider, .slick-tabs-five-activearrow .slick-slide {
     opacity: 0;
     -moz-transition: opacity 0.5s ease-in;
     -o-transition: opacity 0.5s ease-in;
     -webkit-transition: opacity 0.5s ease-in;
     transition: opacity 0.5s ease-in; }
   /* line 37, ../../resources/assets/sass/landing/module/_slicks.scss */
-  .slick-slider .slick-list, .slick-slider-banner .slick-list {
+  .slick-slider .slick-list, .slick-slider-banner .slick-list, .slick-tabs-five-activearrow .slick-list {
     position: absolute;
     opacity: 0;
     -moz-transition: opacity 0.2s ease-in;
@@ -49466,13 +49466,13 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
     -webkit-transition: opacity 0.2s ease-in;
     transition: opacity 0.2s ease-in; }
   /* line 44, ../../resources/assets/sass/landing/module/_slicks.scss */
-  .slick-slider.slick-initialized:before, .slick-slider-banner.slick-initialized:before {
+  .slick-slider.slick-initialized:before, .slick-slider-banner.slick-initialized:before, .slick-tabs-five-activearrow.slick-initialized:before {
     content: none; }
   /* line 48, ../../resources/assets/sass/landing/module/_slicks.scss */
-  .slick-slider.slick-initialized .wrap-img-slider, .slick-slider-banner.slick-initialized .wrap-img-slider {
+  .slick-slider.slick-initialized .wrap-img-slider, .slick-slider.slick-initialized .slick-slide, .slick-slider-banner.slick-initialized .wrap-img-slider, .slick-slider-banner.slick-initialized .slick-slide, .slick-tabs-five-activearrow.slick-initialized .wrap-img-slider, .slick-tabs-five-activearrow.slick-initialized .slick-slide {
     opacity: 1; }
   /* line 52, ../../resources/assets/sass/landing/module/_slicks.scss */
-  .slick-slider.slick-initialized .slick-list, .slick-slider-banner.slick-initialized .slick-list {
+  .slick-slider.slick-initialized .slick-list, .slick-slider-banner.slick-initialized .slick-list, .slick-tabs-five-activearrow.slick-initialized .slick-list {
     opacity: 1;
     position: relative; }
 
@@ -49482,59 +49482,59 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
   /* line 63, ../../resources/assets/sass/landing/module/_slicks.scss */
   .slick-browse .item-carousel {
     padding: 0 0.8125rem; }
-  /* line 68, ../../resources/assets/sass/landing/module/_slicks.scss */
+  /* line 67, ../../resources/assets/sass/landing/module/_slicks.scss */
   .slick-browse .slick-prev, .slick-browse .slick-next {
     font-size: 2rem;
     overflow: hidden; }
-    /* line 72, ../../resources/assets/sass/landing/module/_slicks.scss */
+    /* line 71, ../../resources/assets/sass/landing/module/_slicks.scss */
     .slick-browse .slick-prev:before, .slick-browse .slick-next:before {
       color: #CCCCCC; }
-  /* line 77, ../../resources/assets/sass/landing/module/_slicks.scss */
+  /* line 76, ../../resources/assets/sass/landing/module/_slicks.scss */
   .slick-browse .slick-prev {
     right: 2.25rem; }
-  /* line 81, ../../resources/assets/sass/landing/module/_slicks.scss */
+  /* line 80, ../../resources/assets/sass/landing/module/_slicks.scss */
   .slick-browse .slick-next {
     right: 0.25rem; }
-  /* line 85, ../../resources/assets/sass/landing/module/_slicks.scss */
+  /* line 84, ../../resources/assets/sass/landing/module/_slicks.scss */
   .slick-browse .slick-dots {
     margin: 0 3.125rem 0.625rem; }
-    /* line 90, ../../resources/assets/sass/landing/module/_slicks.scss */
+    /* line 89, ../../resources/assets/sass/landing/module/_slicks.scss */
     .slick-browse .slick-dots > li button:before {
       font-size: 10px; }
-  /* line 97, ../../resources/assets/sass/landing/module/_slicks.scss */
+  /* line 96, ../../resources/assets/sass/landing/module/_slicks.scss */
   .slick-browse .slick-list {
     padding-left: 0 !important; }
-    /* line 101, ../../resources/assets/sass/landing/module/_slicks.scss */
+    /* line 100, ../../resources/assets/sass/landing/module/_slicks.scss */
     .slick-browse .slick-list .slick-track {
       padding: 0.625rem 0; }
 
-/* line 107, ../../resources/assets/sass/landing/module/_slicks.scss */
+/* line 106, ../../resources/assets/sass/landing/module/_slicks.scss */
 .slick-slider {
   margin-bottom: 0; }
 
-/* line 112, ../../resources/assets/sass/landing/module/_slicks.scss */
+/* line 111, ../../resources/assets/sass/landing/module/_slicks.scss */
 .slick-tabs .slick-list {
   padding-bottom: 6.25rem !important;
   margin-bottom: -6.25rem; }
 
-/* line 120, ../../resources/assets/sass/landing/module/_slicks.scss */
+/* line 119, ../../resources/assets/sass/landing/module/_slicks.scss */
 .slick-slider-banner {
   margin: 0;
   overflow: hidden;
   height: 31.25rem;
   max-height: 31.25rem; }
-  /* line 126, ../../resources/assets/sass/landing/module/_slicks.scss */
+  /* line 125, ../../resources/assets/sass/landing/module/_slicks.scss */
   .slick-slider-banner .slick-slide, .slick-slider-banner .wrap-img-slider {
     position: relative;
     width: 100%;
     height: 31.25rem;
     overflow: hidden; }
-    /* line 132, ../../resources/assets/sass/landing/module/_slicks.scss */
+    /* line 131, ../../resources/assets/sass/landing/module/_slicks.scss */
     .slick-slider-banner .slick-slide:before, .slick-slider-banner .wrap-img-slider:before {
       content: '';
       display: block;
       padding-left: 100%; }
-    /* line 138, ../../resources/assets/sass/landing/module/_slicks.scss */
+    /* line 137, ../../resources/assets/sass/landing/module/_slicks.scss */
     .slick-slider-banner .slick-slide img, .slick-slider-banner .wrap-img-slider img {
       position: relative;
       max-width: none;
@@ -49549,7 +49549,7 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
       -ms-transform: translate(0, -30%);
       -webkit-transform: translate(0, -30%);
       transform: translate(0, -30%); }
-  /* line 152, ../../resources/assets/sass/landing/module/_slicks.scss */
+  /* line 151, ../../resources/assets/sass/landing/module/_slicks.scss */
   .slick-slider-banner .slick-prev, .slick-slider-banner .slick-next {
     cursor: pointer;
     font-size: 2rem;
@@ -49557,16 +49557,16 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
     width: 56px;
     height: 56px;
     background: rgba(255, 255, 255, 0.1); }
-    /* line 160, ../../resources/assets/sass/landing/module/_slicks.scss */
+    /* line 159, ../../resources/assets/sass/landing/module/_slicks.scss */
     .slick-slider-banner .slick-prev:before, .slick-slider-banner .slick-next:before {
       font-size: 2.5rem;
       line-height: 1;
       opacity: .75;
       -webkit-font-smoothing: antialiased; }
-    /* line 168, ../../resources/assets/sass/landing/module/_slicks.scss */
+    /* line 167, ../../resources/assets/sass/landing/module/_slicks.scss */
     .slick-slider-banner .slick-prev:hover, .slick-slider-banner .slick-next:hover {
       background: rgba(255, 255, 255, 0.6); }
-  /* line 173, ../../resources/assets/sass/landing/module/_slicks.scss */
+  /* line 172, ../../resources/assets/sass/landing/module/_slicks.scss */
   .slick-slider-banner .slick-prev {
     left: 0;
     -webkit-border-bottom-right-radius: 3px;
@@ -49574,10 +49574,10 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
     border-bottom-right-radius: 3px;
     border-top-right-radius: 3px;
     padding-right: 0.25rem; }
-    /* line 178, ../../resources/assets/sass/landing/module/_slicks.scss */
+    /* line 177, ../../resources/assets/sass/landing/module/_slicks.scss */
     .slick-slider-banner .slick-prev:before {
       content: "\F141"; }
-  /* line 183, ../../resources/assets/sass/landing/module/_slicks.scss */
+  /* line 182, ../../resources/assets/sass/landing/module/_slicks.scss */
   .slick-slider-banner .slick-next {
     right: 0;
     -webkit-border-bottom-left-radius: 3px;
@@ -49585,33 +49585,33 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
     border-bottom-left-radius: 3px;
     border-top-left-radius: 3px;
     padding-left: 0.25rem; }
-    /* line 188, ../../resources/assets/sass/landing/module/_slicks.scss */
+    /* line 187, ../../resources/assets/sass/landing/module/_slicks.scss */
     .slick-slider-banner .slick-next:before {
       content: "\F142"; }
-  /* line 193, ../../resources/assets/sass/landing/module/_slicks.scss */
+  /* line 192, ../../resources/assets/sass/landing/module/_slicks.scss */
   .slick-slider-banner .slick-dots {
     bottom: 100px; }
-    /* line 196, ../../resources/assets/sass/landing/module/_slicks.scss */
+    /* line 195, ../../resources/assets/sass/landing/module/_slicks.scss */
     .slick-slider-banner .slick-dots li {
       width: 8px;
       height: 8px;
       margin-right: 0.4375rem; }
-      /* line 201, ../../resources/assets/sass/landing/module/_slicks.scss */
+      /* line 200, ../../resources/assets/sass/landing/module/_slicks.scss */
       .slick-slider-banner .slick-dots li button {
         border: 2px solid #FFFFFF;
         border-radius: 7px;
         background-color: transparent;
         width: 8px;
         height: 8px; }
-        /* line 208, ../../resources/assets/sass/landing/module/_slicks.scss */
+        /* line 207, ../../resources/assets/sass/landing/module/_slicks.scss */
         .slick-slider-banner .slick-dots li button:before {
           content: none; }
-      /* line 214, ../../resources/assets/sass/landing/module/_slicks.scss */
+      /* line 213, ../../resources/assets/sass/landing/module/_slicks.scss */
       .slick-slider-banner .slick-dots li.slick-active button {
         background-color: #DD0065;
         border: 2px solid #DD0065; }
   @media only screen and (min-width: 0) and (max-width: 30em), only screen and (max-width: 40em) {
-    /* line 225, ../../resources/assets/sass/landing/module/_slicks.scss */
+    /* line 224, ../../resources/assets/sass/landing/module/_slicks.scss */
     .slick-slider-banner .slick-slide img {
       position: relative;
       width: auto;
@@ -49627,10 +49627,10 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
       -webkit-transform: translate(-50%, 0);
       transform: translate(-50%, 0); } }
 
-/* line 243, ../../resources/assets/sass/landing/module/_slicks.scss */
+/* line 242, ../../resources/assets/sass/landing/module/_slicks.scss */
 .slick-slider-testimonial {
   position: relative; }
-  /* line 246, ../../resources/assets/sass/landing/module/_slicks.scss */
+  /* line 245, ../../resources/assets/sass/landing/module/_slicks.scss */
   .slick-slider-testimonial .slick-prev, .slick-slider-testimonial .slick-next {
     border-top: 1px solid #888888;
     position: absolute;
@@ -49641,26 +49641,26 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
     width: 4em;
     height: 4em;
     cursor: pointer; }
-    /* line 256, ../../resources/assets/sass/landing/module/_slicks.scss */
+    /* line 255, ../../resources/assets/sass/landing/module/_slicks.scss */
     .slick-slider-testimonial .slick-prev:before, .slick-slider-testimonial .slick-next:before {
       content: ''; }
-    /* line 260, ../../resources/assets/sass/landing/module/_slicks.scss */
+    /* line 259, ../../resources/assets/sass/landing/module/_slicks.scss */
     .slick-slider-testimonial .slick-prev:hover, .slick-slider-testimonial .slick-next:hover {
       border-top-color: #37d146; }
-  /* line 266, ../../resources/assets/sass/landing/module/_slicks.scss */
+  /* line 265, ../../resources/assets/sass/landing/module/_slicks.scss */
   .slick-slider-testimonial .slick-prev {
     left: 0;
     border-left: 1px solid #888888;
     transform: rotate(-45deg); }
-    /* line 271, ../../resources/assets/sass/landing/module/_slicks.scss */
+    /* line 270, ../../resources/assets/sass/landing/module/_slicks.scss */
     .slick-slider-testimonial .slick-prev:hover {
       border-left-color: #37d146; }
-  /* line 276, ../../resources/assets/sass/landing/module/_slicks.scss */
+  /* line 275, ../../resources/assets/sass/landing/module/_slicks.scss */
   .slick-slider-testimonial .slick-next {
     right: 0;
     border-right: 1px solid #888888;
     transform: rotate(45deg); }
-    /* line 281, ../../resources/assets/sass/landing/module/_slicks.scss */
+    /* line 280, ../../resources/assets/sass/landing/module/_slicks.scss */
     .slick-slider-testimonial .slick-next:hover {
       border-right-color: #37d146; }
 
@@ -57637,13 +57637,16 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
             color: #FFFFFF;
             line-height: 88px;
             margin-bottom: 3.75rem; }
+          /* line 47, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-banner.scss */
+          #wrapper-land.wrapper-selectrain #banner-land-top .content-image-banner .banner-intro-grandbox .banner-intro-text-box .selectrain-button-text {
+            font-weight: 200; }
         @media only screen and (min-width: 64.0625em) and (max-width: 75em), only screen and (min-width: 61.3125em) and (max-width: 64em) {
-          /* line 49, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-banner.scss */
+          /* line 53, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-banner.scss */
           #wrapper-land.wrapper-selectrain #banner-land-top .content-image-banner .banner-intro-grandbox .banner-intro-text-box {
             top: 50%;
             height: 300px;
             margin-top: -100px; }
-            /* line 54, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-banner.scss */
+            /* line 58, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-banner.scss */
             #wrapper-land.wrapper-selectrain #banner-land-top .content-image-banner .banner-intro-grandbox .banner-intro-text-box .banner-intro-text {
               font-size: 3.75rem;
               font-weight: 900;
@@ -57651,19 +57654,19 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
               line-height: 68px;
               margin-bottom: 2.5rem; } }
         @media only screen and (min-width: 40.063em) and (max-width: 61.25em), only screen and (max-width: 40em) {
-          /* line 65, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-banner.scss */
+          /* line 69, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-banner.scss */
           #wrapper-land.wrapper-selectrain #banner-land-top .content-image-banner .banner-intro-grandbox .banner-intro-text-box {
             top: 50%;
             height: 300px;
             margin-top: -100px; }
-            /* line 70, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-banner.scss */
+            /* line 74, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-banner.scss */
             #wrapper-land.wrapper-selectrain #banner-land-top .content-image-banner .banner-intro-grandbox .banner-intro-text-box .banner-intro-text {
               font-size: 2.5rem;
               font-weight: 900;
               color: #FFFFFF;
               line-height: 48px;
               margin-bottom: 1.875rem; } }
-    /* line 83, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-banner.scss */
+    /* line 87, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-banner.scss */
     #wrapper-land.wrapper-selectrain #banner-land-top .content-banner {
       margin-top: -6.375rem; }
 
@@ -57679,16 +57682,19 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
   #wrapper-land.wrapper-selectrain #main-land #selectrain-recruiting .selectrain-recruiting-paragraph {
     margin-bottom: 0.375rem; }
   /* line 15, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-recruiting.scss */
+  #wrapper-land.wrapper-selectrain #main-land #selectrain-recruiting .selectrain-button-text {
+    font-weight: 200; }
+  /* line 19, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-recruiting.scss */
   #wrapper-land.wrapper-selectrain #main-land #selectrain-recruiting .selectrain-recruiting-subtitle {
     font-size: 0.875rem;
     display: block;
     margin-top: 1.5625rem; }
   @media only screen and (min-width: 40.063em) and (max-width: 61.25em), only screen and (max-width: 40em), only screen and (min-width: 0) and (max-width: 30em) {
-    /* line 22, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-recruiting.scss */
+    /* line 26, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-recruiting.scss */
     #wrapper-land.wrapper-selectrain #main-land #selectrain-recruiting .selectrain-recruiting-title, #wrapper-land.wrapper-selectrain #main-land #selectrain-recruiting .selectrain-recruiting-paragraph, #wrapper-land.wrapper-selectrain #main-land #selectrain-recruiting .selectrain-recruiting-subtitle {
       text-align: center; } }
 @media only screen and (min-width: 40.063em) and (max-width: 61.25em), only screen and (max-width: 40em), only screen and (min-width: 0) and (max-width: 30em) {
-  /* line 29, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-recruiting.scss */
+  /* line 33, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-recruiting.scss */
   #wrapper-land.wrapper-selectrain #main-land #selectrain-recruiting {
     text-align: center; } }
 
@@ -57707,24 +57713,29 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
     box-shadow: none; }
     /* line 14, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-getstarted-services.scss */
     #wrapper-land.wrapper-selectrain #main-land #selectrain-getstarted-services .intro-boxes:hover {
-      background-color: #FAFAFA; }
+      background-color: #f4f9f5;
+      -moz-transition: all 300ms ease-out;
+      -o-transition: all 300ms ease-out;
+      -webkit-transition: all 300ms ease-out;
+      transition: all 300ms ease-out; }
     /* line 21, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-getstarted-services.scss */
     #wrapper-land.wrapper-selectrain #main-land #selectrain-getstarted-services .intro-boxes .services-icons-img {
-      width: 95px;
+      width: 110px;
       height: auto; }
     /* line 26, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-getstarted-services.scss */
     #wrapper-land.wrapper-selectrain #main-land #selectrain-getstarted-services .intro-boxes .title-box {
       height: 80px;
+      padding: 0 1.25rem;
       text-align: center;
       display: table;
       width: 100%; }
-      /* line 32, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-getstarted-services.scss */
+      /* line 33, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-getstarted-services.scss */
       #wrapper-land.wrapper-selectrain #main-land #selectrain-getstarted-services .intro-boxes .title-box .title-intro-boxes {
         color: #666666;
         font-weight: 200;
         vertical-align: middle;
         display: table-cell; }
-  /* line 41, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-getstarted-services.scss */
+  /* line 42, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-getstarted-services.scss */
   #wrapper-land.wrapper-selectrain #main-land #selectrain-getstarted-services .text-paragraph-medium {
     height: 6rem; }
 
@@ -57781,6 +57792,291 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
   #wrapper-land.wrapper-selectrain #main-land #selectrain-institution-register .selectrain-reg-title {
     font-weight: 200;
     margin-bottom: 0.625rem; }
+  /* line 27, ../../resources/assets/sass/landing/layout/sections/selectrain/_selectrain-institution-register.scss */
+  #wrapper-land.wrapper-selectrain #main-land #selectrain-institution-register .selectrain-button-text {
+    font-weight: 200; }
+
+/* line 2, ../../resources/assets/sass/landing/layout/sections/startupcitymed/_startupcitymed-header.scss */
+#wrapper-land.wrapper-startupcitymed #header-land {
+  background-color: rgba(0, 0, 0, 0.6); }
+
+/* line 1, ../../resources/assets/sass/landing/layout/sections/startupcitymed/_startupcitymed-banner.scss */
+#wrapper-land.wrapper-startupcitymed #main-land {
+  /*
+  * Banner landing
+  * ---------------
+  */ }
+  /* line 6, ../../resources/assets/sass/landing/layout/sections/startupcitymed/_startupcitymed-banner.scss */
+  #wrapper-land.wrapper-startupcitymed #main-land #banner-land-top {
+    padding-bottom: 0; }
+    /* line 10, ../../resources/assets/sass/landing/layout/sections/startupcitymed/_startupcitymed-banner.scss */
+    #wrapper-land.wrapper-startupcitymed #main-land #banner-land-top .content-image-banner {
+      position: relative;
+      height: 49.6875rem;
+      background: transparent url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/startupcitymed/startupcitymed-banner-img.jpg") 50% 30%/cover no-repeat; }
+      /* line 15, ../../resources/assets/sass/landing/layout/sections/startupcitymed/_startupcitymed-banner.scss */
+      #wrapper-land.wrapper-startupcitymed #main-land #banner-land-top .content-image-banner .banner-intro-grandbox {
+        height: auto;
+        padding: 2.8125rem 0;
+        background-color: rgba(0, 0, 0, 0.6);
+        position: absolute;
+        top: 50%;
+        margin-top: -111px;
+        width: 100%; }
+        /* line 24, ../../resources/assets/sass/landing/layout/sections/startupcitymed/_startupcitymed-banner.scss */
+        #wrapper-land.wrapper-startupcitymed #main-land #banner-land-top .content-image-banner .banner-intro-grandbox .banner-intro-text-title {
+          font-size: 2.25rem;
+          font-weight: 700;
+          color: #FFFFFF;
+          margin-bottom: 1.4375rem; }
+        /* line 31, ../../resources/assets/sass/landing/layout/sections/startupcitymed/_startupcitymed-banner.scss */
+        #wrapper-land.wrapper-startupcitymed #main-land #banner-land-top .content-image-banner .banner-intro-grandbox .banner-intro-text {
+          color: #FFFFFF;
+          font-size: 1.25rem;
+          font-weight: 200; }
+        /* line 38, ../../resources/assets/sass/landing/layout/sections/startupcitymed/_startupcitymed-banner.scss */
+        #wrapper-land.wrapper-startupcitymed #main-land #banner-land-top .content-image-banner .banner-intro-grandbox .banner-intro-cta {
+          color: #62bc33;
+          font-size: 1.25rem;
+          display: block; }
+        @media only screen and (min-width: 64.0625em) and (max-width: 75em), only screen and (min-width: 61.3125em) and (max-width: 64em) {
+          /* line 45, ../../resources/assets/sass/landing/layout/sections/startupcitymed/_startupcitymed-banner.scss */
+          #wrapper-land.wrapper-startupcitymed #main-land #banner-land-top .content-image-banner .banner-intro-grandbox .banner-intro-text-box {
+            top: 50%;
+            height: 300px;
+            margin-top: -100px; }
+            /* line 50, ../../resources/assets/sass/landing/layout/sections/startupcitymed/_startupcitymed-banner.scss */
+            #wrapper-land.wrapper-startupcitymed #main-land #banner-land-top .content-image-banner .banner-intro-grandbox .banner-intro-text-box .banner-intro-text-title {
+              font-size: 3.75rem;
+              font-weight: 900;
+              color: #FFFFFF;
+              line-height: 68px;
+              margin-bottom: 2.5rem; } }
+        @media only screen and (min-width: 40.063em) and (max-width: 61.25em), only screen and (max-width: 40em) {
+          /* line 61, ../../resources/assets/sass/landing/layout/sections/startupcitymed/_startupcitymed-banner.scss */
+          #wrapper-land.wrapper-startupcitymed #main-land #banner-land-top .content-image-banner .banner-intro-grandbox .banner-intro-text-box {
+            top: 50%;
+            height: 300px;
+            margin-top: -100px; }
+            /* line 66, ../../resources/assets/sass/landing/layout/sections/startupcitymed/_startupcitymed-banner.scss */
+            #wrapper-land.wrapper-startupcitymed #main-land #banner-land-top .content-image-banner .banner-intro-grandbox .banner-intro-text-box .banner-intro-text-title {
+              font-size: 2.5rem;
+              font-weight: 900;
+              color: #FFFFFF;
+              line-height: 48px;
+              margin-bottom: 1.875rem; } }
+    /* line 79, ../../resources/assets/sass/landing/layout/sections/startupcitymed/_startupcitymed-banner.scss */
+    #wrapper-land.wrapper-startupcitymed #main-land #banner-land-top .content-banner {
+      margin-top: -6.375rem; }
+
+/* line 2, ../../resources/assets/sass/landing/layout/sections/startupcitymed/_startupcitymed-about.scss */
+#wrapper-land.wrapper-startupcitymed #main-land #startupcitymed-about {
+  background-color: #F6F6F6; }
+  /* line 5, ../../resources/assets/sass/landing/layout/sections/startupcitymed/_startupcitymed-about.scss */
+  #wrapper-land.wrapper-startupcitymed #main-land #startupcitymed-about .startupcitymed-about-video {
+    margin-top: 0.625rem; }
+  @media only screen and (min-width: 0) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.063em) and (max-width: 61.25em) {
+    /* line 12, ../../resources/assets/sass/landing/layout/sections/startupcitymed/_startupcitymed-about.scss */
+    #wrapper-land.wrapper-startupcitymed #main-land #startupcitymed-about .startupcitymed-about-video {
+      margin-top: 0; }
+    /* line 16, ../../resources/assets/sass/landing/layout/sections/startupcitymed/_startupcitymed-about.scss */
+    #wrapper-land.wrapper-startupcitymed #main-land #startupcitymed-about .startupcitymed-about-title {
+      margin-top: 0.625rem; } }
+  /* line 21, ../../resources/assets/sass/landing/layout/sections/startupcitymed/_startupcitymed-about.scss */
+  #wrapper-land.wrapper-startupcitymed #main-land #startupcitymed-about .startupcitymed-about-title {
+    font-size: 1.875rem;
+    font-weight: 100;
+    margin-bottom: 0.625rem;
+    color: #000000; }
+
+/* line 2, ../../resources/assets/sass/landing/layout/sections/startupcitymed/_startupcitymed-stages.scss */
+#wrapper-land.wrapper-startupcitymed #main-land #startupcitymed-stages {
+  background-color: #FFFFFF;
+  position: relative; }
+  /* line 7, ../../resources/assets/sass/landing/layout/sections/startupcitymed/_startupcitymed-stages.scss */
+  #wrapper-land.wrapper-startupcitymed #main-land #startupcitymed-stages.section-land .title-section-land {
+    color: #000000; }
+  /* line 11, ../../resources/assets/sass/landing/layout/sections/startupcitymed/_startupcitymed-stages.scss */
+  #wrapper-land.wrapper-startupcitymed #main-land #startupcitymed-stages .list-stages {
+    width: 100%; }
+    /* line 14, ../../resources/assets/sass/landing/layout/sections/startupcitymed/_startupcitymed-stages.scss */
+    #wrapper-land.wrapper-startupcitymed #main-land #startupcitymed-stages .list-stages .startupcitymed-stages-item {
+      padding: 2.0625rem 0.8125rem; }
+      /* line 17, ../../resources/assets/sass/landing/layout/sections/startupcitymed/_startupcitymed-stages.scss */
+      #wrapper-land.wrapper-startupcitymed #main-land #startupcitymed-stages .list-stages .startupcitymed-stages-item .item-wrap-list {
+        background-color: transparent; }
+      /* line 21, ../../resources/assets/sass/landing/layout/sections/startupcitymed/_startupcitymed-stages.scss */
+      #wrapper-land.wrapper-startupcitymed #main-land #startupcitymed-stages .list-stages .startupcitymed-stages-item > a {
+        display: block;
+        padding: 0;
+        background-color: #F6F6F6;
+        -webkit-bottom-left-radius: 4px;
+        -webkit-bottom-right-radius: 4px;
+        border-bottom-left-radius: 4px;
+        border-bottom-right-radius: 4px;
+        -moz-transition: box-shadow 300ms ease-out;
+        -o-transition: box-shadow 300ms ease-out;
+        -webkit-transition: box-shadow 300ms ease-out;
+        transition: box-shadow 300ms ease-out; }
+        /* line 239, ../../resources/assets/libs/foundation/scss/foundation/components/_global.scss */
+        #wrapper-land.wrapper-startupcitymed #main-land #startupcitymed-stages .list-stages .startupcitymed-stages-item > a:before, #wrapper-land.wrapper-startupcitymed #main-land #startupcitymed-stages .list-stages .startupcitymed-stages-item > a:after {
+          content: " ";
+          display: table; }
+        /* line 240, ../../resources/assets/libs/foundation/scss/foundation/components/_global.scss */
+        #wrapper-land.wrapper-startupcitymed #main-land #startupcitymed-stages .list-stages .startupcitymed-stages-item > a:after {
+          clear: both; }
+        /* line 29, ../../resources/assets/sass/landing/layout/sections/startupcitymed/_startupcitymed-stages.scss */
+        #wrapper-land.wrapper-startupcitymed #main-land #startupcitymed-stages .list-stages .startupcitymed-stages-item > a:hover {
+          background-color: #FFFFFF;
+          box-shadow: 0px 4px 12px 1px rgba(0, 0, 0, 0.22); }
+      /* line 37, ../../resources/assets/sass/landing/layout/sections/startupcitymed/_startupcitymed-stages.scss */
+      #wrapper-land.wrapper-startupcitymed #main-land #startupcitymed-stages .list-stages .startupcitymed-stages-item.active > a, #wrapper-land.wrapper-startupcitymed #main-land #startupcitymed-stages .list-stages .startupcitymed-stages-item.slick-center > a {
+        background-color: #FFFFFF;
+        -moz-box-shadow: 0px 5px 10px 0px rgba(0, 0, 0, 0.22);
+        -webkit-box-shadow: 0px 5px 10px 0px rgba(0, 0, 0, 0.22);
+        box-shadow: 0px 5px 10px 0px rgba(0, 0, 0, 0.22);
+        z-index: 3; }
+      /* line 43, ../../resources/assets/sass/landing/layout/sections/startupcitymed/_startupcitymed-stages.scss */
+      #wrapper-land.wrapper-startupcitymed #main-land #startupcitymed-stages .list-stages .startupcitymed-stages-item.active:after, #wrapper-land.wrapper-startupcitymed #main-land #startupcitymed-stages .list-stages .startupcitymed-stages-item.slick-center:after {
+        content: '';
+        width: 0;
+        height: 0;
+        position: absolute;
+        z-index: 2;
+        border: 20px solid white;
+        bottom: 18px;
+        left: 50%;
+        margin-left: -20px;
+        transform: rotate(45deg); }
+      /* line 56, ../../resources/assets/sass/landing/layout/sections/startupcitymed/_startupcitymed-stages.scss */
+      #wrapper-land.wrapper-startupcitymed #main-land #startupcitymed-stages .list-stages .startupcitymed-stages-item.active:before, #wrapper-land.wrapper-startupcitymed #main-land #startupcitymed-stages .list-stages .startupcitymed-stages-item.slick-center:before {
+        content: '';
+        width: 0;
+        height: 0;
+        border: 30px solid rgba(255, 255, 255, 0);
+        position: absolute;
+        bottom: 16px;
+        left: 50%;
+        margin-left: -15px;
+        z-index: 1;
+        -webkit-transition: all 300ms ease-out;
+        transition: all 300ms ease-out;
+        background: transparent;
+        box-shadow: 4px 4px 8px 1px rgba(0, 0, 0, 0.14), -2px -2px 0px #ffffff;
+        transform: rotate(45deg);
+        border-top: 0px;
+        border-left: 0px; }
+      /* line 76, ../../resources/assets/sass/landing/layout/sections/startupcitymed/_startupcitymed-stages.scss */
+      #wrapper-land.wrapper-startupcitymed #main-land #startupcitymed-stages .list-stages .startupcitymed-stages-item .startupcitymed-stages-boxes {
+        position: relative;
+        -moz-box-shadow: none;
+        -webkit-box-shadow: none;
+        box-shadow: none; }
+        /* line 84, ../../resources/assets/sass/landing/layout/sections/startupcitymed/_startupcitymed-stages.scss */
+        #wrapper-land.wrapper-startupcitymed #main-land #startupcitymed-stages .list-stages .startupcitymed-stages-item .startupcitymed-stages-boxes .startupcitymed-item-img-box {
+          padding: 1.5625rem 0;
+          -webkit-top-left-radius: 4px;
+          -webkit-top-right-radius: 4px;
+          border-top-left-radius: 4px;
+          border-top-right-radius: 4px; }
+          /* line 88, ../../resources/assets/sass/landing/layout/sections/startupcitymed/_startupcitymed-stages.scss */
+          #wrapper-land.wrapper-startupcitymed #main-land #startupcitymed-stages .list-stages .startupcitymed-stages-item .startupcitymed-stages-boxes .startupcitymed-item-img-box.stage1 {
+            background-color: #70d645; }
+          /* line 92, ../../resources/assets/sass/landing/layout/sections/startupcitymed/_startupcitymed-stages.scss */
+          #wrapper-land.wrapper-startupcitymed #main-land #startupcitymed-stages .list-stages .startupcitymed-stages-item .startupcitymed-stages-boxes .startupcitymed-item-img-box.stage2 {
+            background-color: #f2b800; }
+          /* line 96, ../../resources/assets/sass/landing/layout/sections/startupcitymed/_startupcitymed-stages.scss */
+          #wrapper-land.wrapper-startupcitymed #main-land #startupcitymed-stages .list-stages .startupcitymed-stages-item .startupcitymed-stages-boxes .startupcitymed-item-img-box.stage3 {
+            background-color: #1ba9ef; }
+          /* line 100, ../../resources/assets/sass/landing/layout/sections/startupcitymed/_startupcitymed-stages.scss */
+          #wrapper-land.wrapper-startupcitymed #main-land #startupcitymed-stages .list-stages .startupcitymed-stages-item .startupcitymed-stages-boxes .startupcitymed-item-img-box.stage4 {
+            background-color: #e27820; }
+          /* line 104, ../../resources/assets/sass/landing/layout/sections/startupcitymed/_startupcitymed-stages.scss */
+          #wrapper-land.wrapper-startupcitymed #main-land #startupcitymed-stages .list-stages .startupcitymed-stages-item .startupcitymed-stages-boxes .startupcitymed-item-img-box.stage5 {
+            background-color: #e83161; }
+          /* line 108, ../../resources/assets/sass/landing/layout/sections/startupcitymed/_startupcitymed-stages.scss */
+          #wrapper-land.wrapper-startupcitymed #main-land #startupcitymed-stages .list-stages .startupcitymed-stages-item .startupcitymed-stages-boxes .startupcitymed-item-img-box .startupcitymed-item-img {
+            width: 139px;
+            height: 103px;
+            min-width: 139px;
+            min-height: auto;
+            margin: 0 auto; }
+        /* line 117, ../../resources/assets/sass/landing/layout/sections/startupcitymed/_startupcitymed-stages.scss */
+        #wrapper-land.wrapper-startupcitymed #main-land #startupcitymed-stages .list-stages .startupcitymed-stages-item .startupcitymed-stages-boxes .startupcitymed-title-box {
+          margin: 1.875rem 0;
+          height: 78px;
+          display: table;
+          width: 100%; }
+          /* line 124, ../../resources/assets/sass/landing/layout/sections/startupcitymed/_startupcitymed-stages.scss */
+          #wrapper-land.wrapper-startupcitymed #main-land #startupcitymed-stages .list-stages .startupcitymed-stages-item .startupcitymed-stages-boxes .startupcitymed-title-box .startupcitymed-title {
+            display: block;
+            font-weight: 200;
+            font-size: 1.125rem;
+            color: #777777;
+            vertical-align: middle;
+            display: table-cell; }
+            /* line 132, ../../resources/assets/sass/landing/layout/sections/startupcitymed/_startupcitymed-stages.scss */
+            #wrapper-land.wrapper-startupcitymed #main-land #startupcitymed-stages .list-stages .startupcitymed-stages-item .startupcitymed-stages-boxes .startupcitymed-title-box .startupcitymed-title b {
+              font-weight: 400; }
+  /* line 145, ../../resources/assets/sass/landing/layout/sections/startupcitymed/_startupcitymed-stages.scss */
+  #wrapper-land.wrapper-startupcitymed #main-land #startupcitymed-stages .startupcity-stages-content .content {
+    padding: 0 0.8125rem; }
+    /* line 148, ../../resources/assets/sass/landing/layout/sections/startupcitymed/_startupcitymed-stages.scss */
+    #wrapper-land.wrapper-startupcitymed #main-land #startupcitymed-stages .startupcity-stages-content .content .startupcity-stages-content-item {
+      background-color: #F6F6F6;
+      border-radius: 4px;
+      margin-top: 4px; }
+      /* line 153, ../../resources/assets/sass/landing/layout/sections/startupcitymed/_startupcitymed-stages.scss */
+      #wrapper-land.wrapper-startupcitymed #main-land #startupcitymed-stages .startupcity-stages-content .content .startupcity-stages-content-item .startupcitymed-stages-content-title {
+        color: #70d645;
+        margin-bottom: 2.125rem; }
+        /* line 157, ../../resources/assets/sass/landing/layout/sections/startupcitymed/_startupcitymed-stages.scss */
+        #wrapper-land.wrapper-startupcitymed #main-land #startupcitymed-stages .startupcity-stages-content .content .startupcity-stages-content-item .startupcitymed-stages-content-title.title-stage-1 {
+          color: #70d645; }
+        /* line 161, ../../resources/assets/sass/landing/layout/sections/startupcitymed/_startupcitymed-stages.scss */
+        #wrapper-land.wrapper-startupcitymed #main-land #startupcitymed-stages .startupcity-stages-content .content .startupcity-stages-content-item .startupcitymed-stages-content-title.title-stage-2 {
+          color: #f2b800; }
+        /* line 165, ../../resources/assets/sass/landing/layout/sections/startupcitymed/_startupcitymed-stages.scss */
+        #wrapper-land.wrapper-startupcitymed #main-land #startupcitymed-stages .startupcity-stages-content .content .startupcity-stages-content-item .startupcitymed-stages-content-title.title-stage-3 {
+          color: #1ba9ef; }
+        /* line 169, ../../resources/assets/sass/landing/layout/sections/startupcitymed/_startupcitymed-stages.scss */
+        #wrapper-land.wrapper-startupcitymed #main-land #startupcitymed-stages .startupcity-stages-content .content .startupcity-stages-content-item .startupcitymed-stages-content-title.title-stage-4 {
+          color: #e27820; }
+        /* line 173, ../../resources/assets/sass/landing/layout/sections/startupcitymed/_startupcitymed-stages.scss */
+        #wrapper-land.wrapper-startupcitymed #main-land #startupcitymed-stages .startupcity-stages-content .content .startupcity-stages-content-item .startupcitymed-stages-content-title.title-stage-5 {
+          color: #e83161; }
+      /* line 178, ../../resources/assets/sass/landing/layout/sections/startupcitymed/_startupcitymed-stages.scss */
+      #wrapper-land.wrapper-startupcitymed #main-land #startupcitymed-stages .startupcity-stages-content .content .startupcity-stages-content-item .startupcitymed-stages-date {
+        margin-bottom: 20px;
+        display: block; }
+
+/* line 3, ../../resources/assets/sass/landing/layout/sections/startupcitymed/_startupcitymed-team.scss */
+#wrapper-land.wrapper-startupcitymed #main-land #startupcitymed-team {
+  background: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/startupcitymed/startupcitymed-team-img-bg.jpg") center/cover no-repeat; }
+  /* line 7, ../../resources/assets/sass/landing/layout/sections/startupcitymed/_startupcitymed-team.scss */
+  #wrapper-land.wrapper-startupcitymed #main-land #startupcitymed-team.section-land .title-section-land {
+    color: #70d645; }
+  /* line 12, ../../resources/assets/sass/landing/layout/sections/startupcitymed/_startupcitymed-team.scss */
+  #wrapper-land.wrapper-startupcitymed #main-land #startupcitymed-team .startupcitymed-team-box {
+    padding: 1.25rem; }
+    /* line 15, ../../resources/assets/sass/landing/layout/sections/startupcitymed/_startupcitymed-team.scss */
+    #wrapper-land.wrapper-startupcitymed #main-land #startupcitymed-team .startupcitymed-team-box .startupcitymed-team-anchor {
+      display: block; }
+      /* line 18, ../../resources/assets/sass/landing/layout/sections/startupcitymed/_startupcitymed-team.scss */
+      #wrapper-land.wrapper-startupcitymed #main-land #startupcitymed-team .startupcitymed-team-box .startupcitymed-team-anchor .startupcitymed-team-img {
+        margin: 0.625rem 0 1.25rem; }
+      /* line 22, ../../resources/assets/sass/landing/layout/sections/startupcitymed/_startupcitymed-team.scss */
+      #wrapper-land.wrapper-startupcitymed #main-land #startupcitymed-team .startupcitymed-team-box .startupcitymed-team-anchor .startupcitymed-team-name {
+        font-size: 1.125rem;
+        font-weight: 400;
+        margin-bottom: 0.9375rem;
+        margin-top: 1.25rem; }
+      /* line 29, ../../resources/assets/sass/landing/layout/sections/startupcitymed/_startupcitymed-team.scss */
+      #wrapper-land.wrapper-startupcitymed #main-land #startupcitymed-team .startupcitymed-team-box .startupcitymed-team-anchor .startupcitymed-team-description {
+        color: #AAAAAA;
+        font-size: 0.875rem;
+        font-weight: 200;
+        margin-bottom: 0.625rem; }
 
 /* line 2, ../../resources/assets/sass/landing/layout/sections/demo/_demo-intro-section.scss */
 #wrapper-land.wrapper-demo #demo-intro-section {
@@ -67364,6 +67660,19 @@ ul.drop-opt-create, ul.drop-opt-md {
 
 /* line 1, ../../resources/assets/sass/landing/themes/selectrain/_selectrain-main.scss */
 #wrapper-land.wrapper-selectrain {
+  /**
+  * =========================
+  * General styles
+  * =========================
+  */
+  /**
+  * =========================
+  * Sections styles
+  * =========================
+  */ }
+
+/* line 1, ../../resources/assets/sass/landing/themes/startupcitymed/_startupcitymed-main.scss */
+#wrapper-land.wrapper-startupcitymed {
   /**
   * =========================
   * General styles

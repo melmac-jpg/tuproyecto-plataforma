@@ -31,6 +31,19 @@
 				<li class="right-nav-top-bar">
 					{{-- Right Nav Section --}}
 					<ul class="right right-top-menu inline-list-grid">
+						@if (Auth::guest())
+							<li>
+								{{-- sign-in buttons --}}
+								<ul class="right singin-buttons-top-menu inline-list-grid valign-center">
+									<li class="no-warp">
+										<a href="{{ URL::route('login') }}" class="button small radius inst-secondary-outline" data-reveal-id="modal-login">Iniciar Sesión</a>
+									</li>
+									<li class="no-warp">
+										<a href="{{ URL::route('register') }}" class="button small radius sky-blue">{{ transtp('register') }}</a>
+									</li>
+								</ul>
+							</li>
+						@endif
 
 						@if (Auth::check())
 							{{-- Notification dropdowns --}}

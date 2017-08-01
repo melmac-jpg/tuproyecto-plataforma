@@ -25,6 +25,7 @@ var app = app || {};
 		* Constructor or Initializer Method
 		*/
 		initialize: function () {
+			// fix error about getAttribute method for comment object dom
 			Object.getPrototypeOf(document.createComment('')).getAttribute = function() {}
 
 			this.initApp();
@@ -1406,20 +1407,28 @@ var app = app || {};
 		* init tab config
 		*/
 		initTabs: function () {
-
 			$('[data-tab].tabs-route, [data-tab].tabs-progress-bar, [data-tab].slick-tabs').off('toggled');
 			$('[data-tab].tabs-route').on('toggled', function(event, tab) {
-
 				var $elTab = $(event.currentTarget),
 					$linkActive = $elTab.find('dd.active a, .tab-title.active a'),
 					refTab = $linkActive.attr('aria-controls');
 
-				// if is url to go that
-				if( window.Misc.isUrl($linkActive.attr('href')) && $elTab.hasClass('tabs-redirect') ) {
+				var settings = $elTab.data(Foundation.libs.tab.attr_name(true) + '-init') || {};
+
+				// if it's url to go there
+				if( settings.is_hover && Modernizr.touch && window.Misc.isUrl($linkActive.attr('href')) ) {
+
+					window.Misc.redirect($linkActive.attr('href'));
+
+					if( refTab != '' ) {
+						$('#'+refTab).addClass('active')
+									 .siblings('.content').removeClass('active');
+					}
+
+				}else if( window.Misc.isUrl($linkActive.attr('href')) && $elTab.hasClass('tabs-redirect') ) {
 					window.Misc.redirect($linkActive.attr('href'));
 
 				}else {
-
 					if( refTab != '' ) {
 						$('#'+refTab).addClass('active')
 									 .siblings('.content').removeClass('active');
@@ -1446,6 +1455,7 @@ var app = app || {};
 					$tabChildren = $elTab.find('dd, .tab-title'),
 					$barProgress = $elTab.find('.bar__fill');
 
+				// calculate percentage of progress bar
 				var percentageBar =  ($tabChildren.index($tabChildren.filter('.active'))) / ($tabChildren.length - 1) * 100;
 				$barProgress.css({'width': percentageBar + '%' });
 			});

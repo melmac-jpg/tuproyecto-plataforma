@@ -5,7 +5,7 @@
 
 // Slick slider loader
 // ----------------------------
-.slick-slider, .slick-slider-banner {
+.slick-slider, .slick-slider-banner, .slick-tabs-five-activearrow {
 	min-height: 80px;
 
 	&:before {
@@ -29,7 +29,7 @@
 		}
 	}
 
-	.wrap-img-slider {
+	.wrap-img-slider, .slick-slide {
 		opacity: 0;
 		@include transition(opacity 0.5s ease-in);
 	}
@@ -45,7 +45,7 @@
     	content: none;
     }
 
-    .wrap-img-slider {
+    .wrap-img-slider, .slick-slide {
     	opacity: 1;
     }
 
@@ -63,7 +63,6 @@
 	.item-carousel {
 		padding: rem-calc(0 13);
 	}
-
 
 	.slick-prev, .slick-next {
 		font-size: rem-calc(32);
@@ -283,3 +282,4 @@
 		}
 	}
 }
+

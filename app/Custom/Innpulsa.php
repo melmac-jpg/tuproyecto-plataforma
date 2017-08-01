@@ -8,7 +8,7 @@ use TuProyecto;
 
 use Auth, Log, DB, URL, SendEmail, Lang;
 
-use App\Usuario, App\Encuesta, App\SectorInteres, App\RespuestaEncuesta, App\Estado, App\RegistroFaseUsuario, App\GrupoItemEval, App\ResultadoEvaluacionEmprendimiento, App\AsignacionJurado, App\UsuarioEncuesta, App\RegistroConvocatoria;
+use App\Usuario, App\Encuesta, App\SectorInteres, App\RespuestaEncuesta, App\Estado, App\RegistroFaseUsuario, App\GrupoItemEval, App\ResultadoEvaluacionEmprendimiento, App\AsignacionJurado, App\UsuarioEncuesta, App\RegistroConvocatoria, App\Fase;
 
 class Innpulsa
 {
@@ -173,9 +173,11 @@ class Innpulsa
 
 		// Proxima aplicacion
 		$query = RegistroFaseUsuario::query();
+		$query->select('tiempo_espera_nueva_aplicacion', 'fecha_registro_convocatoria', DB::raw('COALESCE(registro_fase_usuario.rango_inferior_eval_fase, fase.rango_inferior_evaluacion) as rango_inferior_eval_fase'));
         $query->join('core.registro_convocatoria', 'registro_fase_usuario.codigo_registro_convocatoria', '=', 'registro_convocatoria.codigo_registro_convocatoria');
 		$query->join('core.convocatoria','registro_convocatoria.codigo_convocatoria', '=', 'convocatoria.codigo_convocatoria');
 		$query->join('seguridad.usuario','registro_fase_usuario.codigo_usuario', '=', 'usuario.codigo_usuario');
+		$query->join('core.fase','registro_fase_usuario.codigo_fase', '=', 'fase.codigo_fase');
         $query->where('registro_convocatoria.codigo_usuario_encuesta', $userSurvey->codigo_usuario_encuesta);
         $query->where('registro_convocatoria.codigo_convocatoria', self::$program_challenge);
         $query->where('registro_fase_usuario.codigo_fase', self::$stage_challenge);
@@ -217,10 +219,11 @@ class Innpulsa
 
         // Scoring reto 1.2
         $query = RegistroFaseUsuario::query();
-        $query->select('rango_superior_eval_fase', 'rango_inferior_eval_fase', 'puntaje_total_eval_emprendi');
+        $query->select(DB::raw('COALESCE(registro_fase_usuario.rango_inferior_eval_fase, fase.rango_inferior_evaluacion) as rango_inferior_eval_fase'), DB::raw('COALESCE(registro_fase_usuario.rango_superior_eval_fase, fase.rango_superior_evaluacion) as rango_superior_eval_fase'), 'puntaje_total_eval_emprendi');
         $query->join('core.registro_convocatoria', 'registro_fase_usuario.codigo_registro_convocatoria', '=', 'registro_convocatoria.codigo_registro_convocatoria');
         $query->join('core.asignacion_jurado', 'registro_fase_usuario.codigo_registro_fase_usuario', '=', 'asignacion_jurado.codigo_registro_fase_usuario');
         $query->join('core.resultado_evaluacion_emprendimiento', 'asignacion_jurado.codigo_asignacion_jurado', '=', 'resultado_evaluacion_emprendimiento.codigo_asignacion_jurado');
+		$query->join('core.fase','registro_fase_usuario.codigo_fase', '=', 'fase.codigo_fase');
         $query->where('registro_convocatoria.codigo_usuario_encuesta', $userSurvey->codigo_usuario_encuesta);
         $query->where('registro_convocatoria.codigo_convocatoria', self::$program_challenge);
         $query->where('registro_fase_usuario.codigo_fase', self::$stage_challenge_1_2);
@@ -230,13 +233,14 @@ class Innpulsa
         $query = RegistroFaseUsuario::query();
         $query->select('registro_fase_usuario.*');
         $query->join('core.registro_convocatoria', 'registro_fase_usuario.codigo_registro_convocatoria', '=', 'registro_convocatoria.codigo_registro_convocatoria');
+		$query->join('core.fase','registro_fase_usuario.codigo_fase', '=', 'fase.codigo_fase');
         $query->where('registro_convocatoria.codigo_usuario_encuesta', $userSurvey->codigo_usuario_encuesta);
         $query->where('registro_convocatoria.codigo_convocatoria', self::$program_challenge);
         $query->where('registro_fase_usuario.codigo_fase', self::$stage_challenge_1_2);
         $register_1_2 = $query->first();
 
         // Validaciones
-		if( $scoring_1 <= $registered->rango_inferior_eval_fase || ($scoring_1_2 != null && ($scoring_1_2->puntaje_total_eval_emprendi < $scoring_1_2->rango_inferior_eval_fase || $scoring_1_2->puntaje_total_eval_emprendi > $scoring_1_2->rango_superior_eval_fase)) || ($register_1_2 instanceof RegistroFaseUsuario && $register_1_2->codigo_estado == Estado::getState('returned')) )
+		if( $scoring_1 <= $registered->rango_inferior_eval_fase || ($scoring_1_2 != null && ($scoring_1_2->puntaje_total_eval_emprendi < $scoring_1_2->rango_inferior_eval_fase || $scoring_1_2->puntaje_total_eval_emprendi > $scoring_1_2->rango_superior_eval_fase)) || ($register_1_2 instanceof RegistroFaseUsuario && $register_1_2->codigo_estado == Estado::getState('returned')) || (!$scoring_1_2 instanceof RegistroFaseUsuario))
 		{
 			// Carta no pasan
 			$texto_carta = sprintf($carta, $founder->nombre_usuario, '

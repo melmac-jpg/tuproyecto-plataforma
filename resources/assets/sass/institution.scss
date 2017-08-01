@@ -13,6 +13,7 @@
 // custome variables
 $roles: () !default;
 $color-roles: () !default;
+$color-function-factor: -15% !default;
 
 // ==================
 // list global styles
@@ -219,6 +220,29 @@ ul.list-circles-entrepreneurship {
 					}
 				}
 			}
+
+			ul li {
+				> button, > .button {
+					&.inst-secondary-outline {
+						color: #{$secondary-color};
+						border-color: #{$secondary-color};
+
+						&:hover, &:focus {
+							background-color: #{$secondary-color};
+							border-color: #{$secondary-color};
+						}
+					}
+
+					&.sky-blue {
+						background-color: #{$secondary-color};
+						border-color: scale-color($secondary-bg-color, $lightness: $color-function-factor);
+
+						&:hover {
+							background-color: scale-color($secondary-bg-color, $lightness: $color-function-factor);
+						}
+					}
+				}
+			}
 		}
 	}
 }
@@ -230,10 +254,8 @@ ul.list-circles-entrepreneurship {
 		> li {
 			ul.list-menu-opts {
 				> li {
-					> a {
-						&:hover, &:focus {
-								color: #{$secondary-color} !important;
-						}
+					&:hover, &:focus {
+							color: #{$secondary-color} !important;
 					}
 				}
 			}
