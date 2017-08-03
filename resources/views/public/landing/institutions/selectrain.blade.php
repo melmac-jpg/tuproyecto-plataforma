@@ -4,8 +4,8 @@
 			<div class="mobile-12 medium-10 medium-centered columns text-center">
 				<div class="banner-intro-grandbox">
 					<div class="banner-intro-text-box text-center">
-						<h1 class="banner-intro-text text-center">Make recruiting your competitive advantage</h1>
-						<a href="/register" class="button large thin-text button-inst-secondary radius btn-lowerc text-center">REGISTRARME</a>
+						<h1 class="banner-intro-text text-center">Haz que el reclutamiento sea tu ventaja competitiva</h1>
+						<a href="/register" class="selectrain-button-text button large button-inst-secondary radius btn-lowerc text-center normal-text">REGISTRARME</a>
 					</div>
 				</div>
 			</div>
@@ -17,10 +17,10 @@
 	<div class="row col-equal-height">
         <div class="medium-4 columns vcenter">
         	<div class="paragraph-vpadding-top">
-	        	<h3 class="title-medium selectrain-recruiting-title">Aenean mattis rhoncus justo.</h3>
-				<p class="text-paragraph-small selectrain-recruiting-paragraph paragraph-vpadding-both">Morbi vitae pulvinar magna, id blandit diam. Ut et elit eu nisl finibus blandit molestie sit amet metus.</p>
-				<a href="#" class="button large thin-text button-inst-secondary radius btn-lowerc">Saber más</a>
-				<a href="" class="selectrain-recruiting-subtitle landing-color-secondary">Aenean mattis rhoncus justo a ornare</a>
+	        	<h3 class="title-medium selectrain-recruiting-title">Reclutamiento, selección y capacitación</h3>
+				<p class="text-paragraph-small selectrain-recruiting-paragraph paragraph-vpadding-both">Hacemos uso de las mejores tecnologías y estamos en constante evolución para asegurar que el proceso de selección y entrenamiento de personal sea efectivo y eficiente.</p>
+				<a href="#" class="selectrain-button-text button large button-inst-secondary normal-text radius btn-lowerc">SABER MÁS</a>
+				<a href="" class="selectrain-recruiting-subtitle landing-color-secondary">Prestamos un servicio web disponible en versiones de escritorio y para móviles.</a>
 			</div>
 		</div>
         <div class="medium-8 columns block-vpadding-top">
@@ -34,7 +34,7 @@
 <section id="selectrain-getstarted-services" class="block-vpadding-both">
 	<div class="row">
         <div class="medium-12 columns block-vpadding-both">
-            <h2 class="title-section-land text-center">Lorem ipsum dolor sit amet</h2>
+            <h2 class="title-section-land text-center">Conócenos más y convéncete.</h2>
         </div>
     </div>
 	<div class="row">
@@ -44,9 +44,9 @@
 					<li>
 						<a href="blog/general/mision-cecar">
 							<div class="item-wrap-list radius text-center intro-boxes">
-								<img class="services-icons-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/selectrain/selectrain-icon-1.png" alt="">
+								<img class="services-icons-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/selectrain/bullhorn.png" alt="">
 								<div class="title-box">
-									<h5 class="title-small title-intro-boxes">Servicios y precios</h5>
+									<h5 class="title-small title-intro-boxes">Publicación de vacantes</h5>
 								</div>
 							</div>
 						</a>
@@ -54,9 +54,9 @@
 					<li>
 						<a href="blog/general/objetivos-cecar">
 							<div class="item-wrap-list radius text-center intro-boxes">
-								<img class="services-icons-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/selectrain/selectrain-icon-2.png" alt="">
+								<img class="services-icons-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/selectrain/virtual.png" alt="">
 								<div class="title-box">
-									<h5 class="title-small title-intro-boxes">Implementación y entrenamiento</h5>
+									<h5 class="title-small title-intro-boxes">Entrevistas virtuales (En vivo)</h5>
 								</div>
 							</div>
 						</a>
@@ -64,9 +64,9 @@
 					<li>
 						<a href="blog/general/contextualizacion-cecar">
 							<div class="item-wrap-list radius text-center intro-boxes">
-								<img class="services-icons-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/selectrain/selectrain-icon-3.png" alt="">
+								<img class="services-icons-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/selectrain/file-checkboxes.png" alt="">
 								<div class="title-box">
-									<h5 class="title-small title-intro-boxes">Migración de datos</h5>
+									<h5 class="title-small title-intro-boxes">Proceso de selección</h5>
 								</div>
 							</div>
 						</a>
@@ -74,9 +74,9 @@
 					<li>
 						<a href="blog/general/estructura-cecar">
 							<div class="item-wrap-list radius text-center intro-boxes">
-								<img class="services-icons-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/selectrain/selectrain-icon-4.png" alt="">
+								<img class="services-icons-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/selectrain/teaching.png" alt="">
 								<div class="title-box">
-									<h5 class="title-small title-intro-boxes">Seguridad</h5>
+									<h5 class="title-small title-intro-boxes">Capacitación</h5>
 								</div>
 							</div>
 						</a>
@@ -84,9 +84,9 @@
 					<li>
 						<a href="blog/general/proceso-formacion-cecar">
 							<div class="item-wrap-list radius text-center intro-boxes">
-								<img class="services-icons-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/selectrain/selectrain-icon-5.png" alt="">
+								<img class="services-icons-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/selectrain/money.png" alt="">
 								<div class="title-box">
-									<h5 class="title-small title-intro-boxes">Soporte</h5>
+									<h5 class="title-small title-intro-boxes">Precios</h5>
 								</div>
 							</div>
 						</a>
@@ -159,9 +159,9 @@
 		</div>
 		<div class="mobile-12 tablet-12 medium-8 columns">
 			<div class="block-vpadding-both">
-				<h3 class="title-medium selectrain-reg-title">Nam accumsan augue id lacus</h3>
-				<p class="text-paragraph-medium">Sed at efficitur arcu, blandit gravida odio. Nam accumsan augue id lacus sollicitudin accumsan id non nisi. Nunc eget pharetra risus. Praesent in aliquet ligula. Etiam laoreet lobortis ullamcorper. Donec nisl magna, iaculis fermentum ultricies ut, viverra quis metus.</p>
-				<a href="/register" class="button medium thin-text button-inst-secondary radius btn-lowerc">REGISTRARME</a>
+				<h3 class="title-medium selectrain-reg-title">Más fácil, menores costos, mejores resultados.</h3>
+				<p class="text-paragraph-medium">Planes mensuales con precios económicos y la posibilidad de adicionar solo que necesites. Nuestras herramientas facilitan los procesos de selección y entrenamiento con una implementación sencilla que no requiere de expertos. </p>
+				<a href="/register" class="selectrain-button-text normal-text button medium button-inst-secondary radius btn-lowerc">SABER MÁS</a>
 			</div>
 		</div>
 	</div>

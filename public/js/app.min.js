@@ -480,7 +480,7 @@
 	} else if (typeof module === 'object' && module.exports) {
 		// Node/CommonJS
 		if(global) {
-			exports = module.exports = factory({}, this, this.document);
+			exports = module.exports = factory({}, this, this);
 		}else {
 			exports = module.exports = factory(jQuery, window, window.document);
 		}

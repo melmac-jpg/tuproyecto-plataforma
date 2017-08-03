@@ -180,8 +180,6 @@ class Encuesta extends Model {
 				$query->orderBy('pregunta_encuesta.codigo_pregunta_encuesta', 'asc');
 				$arQuestions = $query->get();
 
-				// dd($query->toSql());
-
 				if($arQuestions->count() > 0) {
 
 					$questions = [];

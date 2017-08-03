@@ -1,66 +1,55 @@
+// resources/server/ssrender.js
 // dependencies require
-const http = require('http'),
-	  url = require('url'),
-	  next = require('next'),
-	  config = require( getAssetsPath('config/config') ),
-	  dev = process.env.NODE_ENV !== 'production',
-	  ssr = next({ dev, dir: `.${config.assetsPath}/js` }),
-	  handleRequest = ssr.getRequestHandler();
+const config = require( getAssetsPath('config/config', __dirname) ),
+	  React = require('react'),
+	  ReactDOMServer = require('react-dom/server'),
+	  { StaticRouter } = require('react-router-dom'),
+	  { matchRoutes, renderRoutes } = require('react-router-config');
 
-//The url we want is `localhost:80/`
-var options = {
-  host: 'localhost',
-  path: '/plataforma/public/',
-  //since we are listening on a custom port, we need to specify it by hand
-  port: '80',
-  //This is what changes the request to a POST request
-  method: 'GET'
-  // headers: {
-  //   'Content-Type': 'application/x-www-form-urlencoded',
-  //   'Content-Length': Buffer.byteLength(postData)
-  // }
-};
+const routes = require( getAssetsPath('js/routers/reactroutes', __dirname) );
 
-module.exports = function (server, app) {
-	ssr.prepare()
-	.then(() => {
+const store = require( getAssetsPath('js/stores/store', __dirname) ),
+	  { Provider } = require('react-redux');
 
-		app.post('*', (req, res) => {
-			return handleRequest(req, res);
-		});
+const handlerRequest = (req, res) => {
+	const branch = matchRoutes(routes.default, req.url);
+	const promises = branch.map(({route}) => {
+		let fetchData = route.component.fetchData;
+
+		return fetchData instanceof Function ? fetchData(store) : Promise.resolve(null);
 	});
 
+	return Promise.all(promises).then((data) => {
+		let context = {};
 
+		const markup = ReactDOMServer.renderToString(
+			<Provider store={store}>
+				<StaticRouter basename="/plataforma/public" location={req.url} context={context} >
+					{renderRoutes( routes.default )}
+				</StaticRouter>
+			</Provider>
+		);
 
-	//
-	// triying make a request to domain external
-	//
-	// ssr.prepare()
-	// .then(() => {
-	// 	var res,
-	// 		req;
+		if (context.url) {
+			res.writeHead(301, {
+				Location: context.url
+			});
 
-	// 	req = http.request(options, function (response) {
-	// 		// var parsedUrl = url.parse(req.url, true);
-	// 		res = response;
-	// 		// console.log( response );
-	// 		// console.log(`STATUS: ${response.statusCode}`);
-	//   // 		console.log(`HEADERS: ${JSON.stringify(response.headers)}`);
+			return res.end();
+		}
 
-	// 		var str = ''
-	// 		response.on('data', function (chunk) {
-	// 			str += chunk;
-	// 		});
+		return res.status(context.statusCode || 200).send(markup);
+	});
+}
 
-	// 		response.on('end', function () {
-	// 			// console.log(str);
-	// 		});
+module.exports = function (app) {
 
-	// 		console.log( req, response );
+	app.post('/messaging', (req, res) => {
+		return handlerRequest(req, res);
+	});
 
-	// 		handleRequest(req, res, parsedUrl);
-	// 	});
-
-	// 	req.end();
-	// });
+	// universal routing and rendering
+	app.post('*', (req, res) => {
+		return handlerRequest(req, res);
+	});
 }

@@ -108,10 +108,11 @@
 
 	{{-- js libraries --}}
 	<script>window.document.url = "{{ URL::to('/') }}";</script>
-	{{-- Libraries so: jQuery, foundation, underscore, backbone --}}
+	{{-- Libraries like: jQuery, foundation, underscore, backbone --}}
 
 	<script src="{{ elixir('js/vendor/vendor.min.js') }}"></script>
 	<script src="{{ elixir('js/app.min.js') }}"></script>
+	<script src="{{ elixir('js/bundle.js') }}"></script>
 
 	@if (Auth::check() && $app->environment('production'))
 		{{-- Realtime script --}}

@@ -388,6 +388,11 @@ Route::group(['prefix' => 'encuesta'], function()
 Route::resource('encuesta', 'EncuestaController', ['only' => ['index', 'show', 'update']]);
 
 /*
+| Prefix messaging
+*/
+Route::resource('messaging', 'MessagingController', ['only' => ['index']]);
+
+/*
 | Prefix Vote
 */
 Route::group(['prefix' => 'voto'], function()

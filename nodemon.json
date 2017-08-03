@@ -1,0 +1,5 @@
+{
+  "verbose": true,
+  "ignore": ["resources/assets/js/**/**.js"],
+  "delay": "3000"
+}

@@ -7464,7 +7464,7 @@ function toArray(list, index) {
 },{}],50:[function(require,module,exports){
 module.exports={
 	"port": 3001,
-	"host": "http://tuproyecto.com",
+	"host": "localhost",
 	"db": {
 		"name": "tuproyecto",
 		"host": "localhost",

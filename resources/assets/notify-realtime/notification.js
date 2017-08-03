@@ -1,6 +1,5 @@
 // Notification main file app
 var mongoose = require('mongoose'),
-	Misc = require( getAssetsPath('js/helpers/misc.js', __dirname) ),
 	cookieParser = require('cookie-parser'),
 	session = require('express-session'),
 	passport = require('passport'),
