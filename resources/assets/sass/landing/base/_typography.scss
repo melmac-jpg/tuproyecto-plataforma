@@ -1,9 +1,11 @@
 	.paragraph-hpadding-right {
 		padding-right: rem-calc(20);
 	}
+
 	.paragraph-hpadding-left {
 		padding-left: rem-calc(20);
 	}
+
 	.paragraph-hpadding-both {
 		@extend .paragraph-hpadding-right;
 		@extend .paragraph-hpadding-left;
@@ -12,9 +14,11 @@
 	.paragraph-vpadding-top {
 		padding-top: rem-calc(20);
 	}
+
 	.paragraph-vpadding-bottom {
 		padding-bottom: rem-calc(20);
 	}
+
 	.paragraph-vpadding-both {
 		@extend .paragraph-vpadding-top;
 		@extend .paragraph-vpadding-bottom;
@@ -28,11 +32,13 @@
 		margin-bottom: rem-calc(30);
 		color: $charcoal;
 	}
+
 	.title-medium {
 		font-weight: 300;
 		font-size: rem-calc(28);
 		color: $charcoal;
 	}
+
 	.title-small {
 		font-weight: 300;
 		font-size: rem-calc(22);
@@ -62,6 +68,7 @@
 		line-height: 1.5;
 		margin-bottom: rem-calc(30);
 	}
+
 	.text-paragraph-small {
 		color: $monsoon;
 		font-weight: 200;
