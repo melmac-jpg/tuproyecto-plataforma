@@ -233,7 +233,7 @@
 
 
 
-{{-- <!-- achievements -->
+{{-- <!- achievements ->
 <section id="andifuturo-achievements-section" class="section-land block-vpadding-both">
 	<div class="text-center">
 		<h2 class="title-section-land paragraph-vpadding-bottom">¿Qué queremos?</h2>
