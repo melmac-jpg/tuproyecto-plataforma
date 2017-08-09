@@ -15,9 +15,7 @@
 					@foreach ($entities as $entity)
 						<li class="item-projects item-carousel">
 							<div class="item-wrap-list radius text-left feature-project-boxes">
-								<div class="flex-video widescreen vimeo">
-									<iframe width="380" height="220" src="{{ $entity->video_entidad }}" frameborder="0" allowfullscreen></iframe>
-								</div>
+								{!! HTML::image($entity->imagen_usuario, 'Proyecto') !!}
 								<h3 class="feature-project-title-box">
 									<a class="feature-project-title" href="{{ URL::route('proyecto.proyecto', $entity->nickname_usuario) }}">{{{ $entity->nombre_usuario }}}</a>
 								</h3>
