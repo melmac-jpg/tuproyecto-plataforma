@@ -21,6 +21,9 @@
 	* Sections styles
 	* =========================
 	*/
+
+	@extend %andifuturo-header !optional;
+
 	#{$main-land} {
 		@extend %andifuturo-achievements-section !optional;
 		@extend %andifuturo-stats-numbers !optional;
