@@ -200,7 +200,7 @@
 		<div class="medium-6 columns">
 			<h4 class="adf-reg-titles paragraph-vpadding-both">¿Quieres ser parte de nuestra comunidad ADF?</h4>
 			<p class="text-paragraph-normal">Es importante para nosotros que nuestra comunidad crezca y podamos seguir fortaleciendo las empresas colombianas.</p>
-			<a class="button large button-inst-secondary btn-shadow radius btn-lowerc">Postúlate Ahora</a>
+			<a href="register" class="button large button-inst-secondary btn-shadow radius btn-lowerc">Postúlate Ahora</a>
 		</div>
 	</div>
 </section>
