@@ -67626,8 +67626,8 @@ ul.drop-opt-create, ul.drop-opt-md {
   * Sections styles
   * =========================
   */ }
-  /* line 9, ../../resources/assets/sass/landing/themes/andifuturo/_andifuturo-main.scss */
-  #wrapper-land.wrapper-andifuturo .title-section-land {
+  /* line 22, ../../resources/assets/sass/landing/themes/andifuturo/_andifuturo-main.scss */
+  #wrapper-land.wrapper-andifuturo #main-land .section-land .title-section-land {
     color: #000000;
     font-weight: 400; }
 
