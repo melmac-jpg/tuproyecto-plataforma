@@ -1,31 +1,54 @@
 // resources/server/ssrender.js
 // dependencies require
-const config = require( getAssetsPath('config/config', __dirname) ),
-	  React = require('react'),
-	  ReactDOMServer = require('react-dom/server'),
-	  { StaticRouter } = require('react-router-dom'),
-	  { matchRoutes, renderRoutes } = require('react-router-config');
+const config                        = require( getAssetsPath('config/config', __dirname) );
+const React                         = require('react');
+const ReactDOMServer                = require('react-dom/server');
+const { StaticRouter }              = require('react-router-dom');
+const { matchRoutes, renderRoutes } = require('react-router-config');
 
-const routes = require( getAssetsPath('js/routers/reactroutes', __dirname) );
+const routes = require( getAssetsPath('js/routers/reactroutes', __dirname) ).default;
+const factoryStore = require( getAssetsPath('js/stores/store', __dirname) ).default;
+const { Provider } = require('react-redux');
 
-const store = require( getAssetsPath('js/stores/store', __dirname) ),
-	  { Provider } = require('react-redux');
-
+//
+// request handler function
+// @param req
+// @param res
+//
 const handlerRequest = (req, res) => {
-	const branch = matchRoutes(routes.default, req.url);
-	const promises = branch.map(({route}) => {
-		let fetchData = route.component.fetchData;
+	let store = null;
+	// retrive data from the server request
+	let promiseData = new Promise((resolve, reject) => {
+		req.on('data', (chunk) => {
+			resolve(chunk);
+		});
 
-		return fetchData instanceof Function ? fetchData(store) : Promise.resolve(null);
+		req.on('error', (e) => {
+			reject( new Error(`Problem with request: ${e.message}`) );
+		});
 	});
 
-	return Promise.all(promises).then((data) => {
+	return promiseData.then((rawData) => {
+		let parsedData = JSON.parse(rawData);
+		const branch = matchRoutes(routes, req.url);
+
+		store = factoryStore(parsedData);
+
+		const promises = branch.map(({route}) => {
+			let fetchData = route.component.fetchData;
+
+			return fetchData instanceof Function ? fetchData(store) : Promise.resolve(null);
+		});
+
+		return Promise.all(promises);
+	})
+	.then((data) => {
 		let context = {};
 
 		const markup = ReactDOMServer.renderToString(
 			<Provider store={store}>
 				<StaticRouter basename="/plataforma/public" location={req.url} context={context} >
-					{renderRoutes( routes.default )}
+					{renderRoutes(routes)}
 				</StaticRouter>
 			</Provider>
 		);

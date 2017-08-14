@@ -22,8 +22,8 @@
 			</div>
 		</div>
 		<div class="mobile-12 tablet-12 medium-8 columns">
-			<h3 class="title-medium startupcitymed-about-title">Nam accumsan augue id lacus</h3>
-			<p class="text-paragraph-large">Sed at efficitur arcu, blandit gravida odio. Nam accumsan augue id lacus sollicitudin accumsan id non nisi. Nunc eget pharetra risus. Praesent in aliquet ligula. Etiam laoreet lobortis ullamcorper. Donec nisl magna, iaculis fermentum ultricies ut, viverra quis metus.</p>
+			<h3 class="title-medium startupcitymed-about-title">¿Qué es Medellín Startup City?</h3>
+			<p class="text-paragraph-large">Somos una aceleradora de Startups, promovemos la innovación y el emprendimiento. Nuestro objetivo es apoyar a los mejores emprendedores de Medellín para formar empresas exitosas que ayuden al desarrollo colombiano </p>
 		</div>
 	</div>
 </section>
@@ -33,7 +33,7 @@
 	<div class="row">
 		<div class="small-12 columns">
 			<div class="text-center">
-				<h2 class="title-section-land paragraph-vpadding-bottom">Conoce las Fases de este décimo ciclo</b></h2>
+				<h2 class="title-section-land paragraph-vpadding-bottom">Conoce las fases de este primer ciclo</b></h2>
 				<p class="text-paragraph-large">Queremos que tus ideas crezcan, por esta razón construimos una convocatoria para que postules tu emprendimiento y puedas ser evaluado por expertos emprendedores, brindándote muchos beneficios</p>
 			</div>
 		</div>
@@ -117,29 +117,30 @@
 				  	<div id="stage-2" class="content text-center">
 				  		<div class="startupcity-stages-content-item block-vpadding-both">
 					    	<h4 class="startupcitymed-stages-content-title thin-text title-stage-2 title-medium">Evaluación y selección</h4>
-					    	<p class="startupcitymed-content-text text-paragraph-normal">Inicia tu proceso registrando tu empresa o idea de negocio</p>
-					    	<span class="startupcitymed-stages-date">Fecha de inscripción: 1 de Julio al 31 de Julio de 2017</span>
+					    	<p class="startupcitymed-content-text text-paragraph-normal">Seleccionaremos 30 de los mejores proyectos registrados por medio de una evaluación rigurosa por parte de nuestro equipo experto</p>
+					    	<span class="startupcitymed-stages-date">Fecha de evaluación: 1 de agosto al 15 de agosto de 2017</span>
 					    </div>
 				  	</div>
 				  	<div id="stage-3" class="content text-center">
 				  		<div class="startupcity-stages-content-item block-vpadding-both">
 					    	<h4 class="startupcitymed-stages-content-title thin-text title-stage-3 title-medium">Capacitación</h4>
-					    	<p class="startupcitymed-content-text text-paragraph-normal">Inicia tu proceso registrando tu empresa o idea de negocio</p>
-					    	<span class="startupcitymed-stages-date">Fecha de inscripción: 1 de Julio al 31 de Julio de 2017</span>
+					    	<p class="startupcitymed-content-text text-paragraph-normal">Capacitación presencial en temas financieros, legales y la creación de estrategias de implementación bajo la metodología #LeanStrategy</p>
+					    	{{-- <span class="startupcitymed-stages-date">Fecha de inscripción: 1 de Julio al 31 de Julio de 2017</span> --}}
 					    </div>
 				  	</div>
 				  	<div id="stage-4" class="content text-center">
 				  		<div class="startupcity-stages-content-item block-vpadding-both">
 					    	<h4 class="startupcitymed-stages-content-title thin-text title-stage-4 title-medium">Pitch de jurados</h4>
-					    	<p class="startupcitymed-content-text text-paragraph-normal">Inicia tu proceso registrando tu empresa o idea de negocio</p>
+					    	<p class="startupcitymed-content-text text-paragraph-normal">Presentación y sustentación de los proyectos ante un jurado experto en emprendimiento que a su vez elegirá 3 proyectos ganadores</p>
 					    	<span class="startupcitymed-stages-date">Fecha de inscripción: 1 de Julio al 31 de Julio de 2017</span>
 					    </div>
 				  	</div>
 				  	<div id="stage-5" class="content text-center">
 				  		<div class="startupcity-stages-content-item block-vpadding-both">
 					    	<h4 class="startupcitymed-stages-content-title thin-text title-stage-5 title-medium">Premiación</h4>
-					    	<p class="startupcitymed-content-text text-paragraph-normal">Inicia tu proceso registrando tu empresa o idea de negocio</p>
-					    	<span class="startupcitymed-stages-date">Fecha de inscripción: 1 de Julio al 31 de Julio de 2017</span>
+					    	<p class="startupcitymed-content-text text-paragraph-normal">Entrega de los beneficios a los 3 finalistas</p>
+					    	<span class="startupcitymed-stages-date">4 horas de consultoría por parte de Esteban Mancuso en #LeanStrategy <br>
+					    	4 horas de mentorías de expertos en temas a definir según la oportunidad<br> 2 horas de asesoría legal</span>
 					    </div>
 				  	</div>
 				</div>

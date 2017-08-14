@@ -6,7 +6,7 @@ var express = require('express'),
 	config = require('../assets/config/config'),
 	path = require('path');
 
-// define assets paths of application
+// define assets paths of the application
 process.env.NODE_PATH = __dirname;
 global._baseDir = __dirname +'/../assets/';
 global.getAssetsPath = function (topath, currentPath) {
@@ -14,10 +14,10 @@ global.getAssetsPath = function (topath, currentPath) {
 	return path.relative(currentPath, path.resolve(_baseDir, topath) );
 }
 
-// set static directory for express
+// Serve static files
 app.use( express.static('../../public') );
 
-// include server side render to components
+// include components server side render
 require('./ssrender')(app);
 
 // get notifications application

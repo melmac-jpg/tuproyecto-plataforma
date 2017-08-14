@@ -20,9 +20,9 @@ Globalize.load(
 // load globalize messages from json file
 // Globalize.loadMessages( require(getAssetsPath("../lang/es/messages.json", __dirname)) );
 
-// var locale = 'es-CO';
+var locale = 'es-CO';
 
-// Globalize.locale( locale );
+Globalize.locale( locale );
 
 // // Use Globalize to format a message with plural inflection.
 // var likedBy = Globalize.messageFormatter( "likedBy" );

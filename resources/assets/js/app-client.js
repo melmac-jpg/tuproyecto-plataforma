@@ -1,4 +1,5 @@
-// resources/assets/js/components/approutes.js
+// resources/assets/js/components/app-client.js
+import initApp from './init-app';
 import React from 'react';
 import ReactDOM from 'react-dom';
 import { BrowserRouter } from 'react-router-dom';
@@ -6,10 +7,10 @@ import { renderRoutes } from 'react-router-config';
 import routes from './routers/reactroutes';
 
 import { Provider } from 'react-redux';
-import store from './stores/store';
+import factoryStore from './stores/store';
 
 const AppRouter = () => (
-	<Provider store={store}>
+	<Provider store={factoryStore()}>
 		<BrowserRouter basename="/plataforma/public">
 			{renderRoutes(routes)}
 		</BrowserRouter>
@@ -18,4 +19,7 @@ const AppRouter = () => (
 
 window.onload = () => {
 	ReactDOM.render(<AppRouter />, document.getElementById('wrap-components'));
+
+	// initialize app plugins
+	initApp();
 };

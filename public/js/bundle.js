@@ -28020,7 +28020,272 @@ module.exports = warning;
 })(typeof self !== 'undefined' ? self : this);
 
 },{}],353:[function(require,module,exports){
+(function (global){
 'use strict';
+
+var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
+
+/**
+* Animation for application elements
+* @author TuPoryecto
+* @author Desarrollador: @krobing
+* @link tuproyecto.com
+*/
+
+(function ($, window, document, undefined) {
+
+	var InitAnimated = function InitAnimated() {
+		//
+	};
+
+	InitAnimated.prototype = {
+
+		defaults: {},
+
+		/**
+  * Constructor or Initialize Method
+  */
+		initialize: function initialize(opts) {
+
+			// Extends default config
+			this.settings = $.extend({}, this.defaults, opts);
+
+			// Initialize Methods
+			this.slidingMenuSide();
+			// this.dropdownsMotion();
+			this.configOffCanvas();
+			this.focusTo();
+			this.toggleMainMenu();
+			this.slidingDropdown();
+			this.toggleSignUp();
+		},
+
+		/**
+  * slide of side menu
+  */
+		slidingMenuSide: function slidingMenuSide() {
+
+			$(document).on('click', '.hide-fx-left-btn, .hide-fx-right-btn', function (event) {
+				event.preventDefault();
+
+				var $btnShow = $(event.currentTarget),
+				    $colLeft = $('.fx-main-content .fx-col-left'),
+				    $colRight = $('.fx-main-content .fx-col-right');
+
+				if ($btnShow.hasClass('hide-fx-left-btn')) {
+
+					if ($colLeft.hasClass('is-hide')) {
+						$colLeft.css({
+							'margin-left': '0px'
+						}).removeClass('is-hide');
+
+						$('.hide-fx-left-btn').removeClass('on');
+					} else {
+						$colLeft.css({
+							'margin-left': function marginLeft(dim) {
+								return '-' + ($(this).outerWidth(true) + 5) + 'px';
+							}
+						}).addClass('is-hide');
+
+						$('.hide-fx-left-btn').addClass('on');
+					}
+
+					$('.is-sticky > [class*="sticky-"]').sticky('update');
+					// $('.is-sticky > [class*="sticky-"]').each(function(index, el) {
+					//     $(el).sticky('update');
+					// });
+				} else if ($btnShow.hasClass('hide-fx-right-btn')) {
+
+					if ($colRight.hasClass('is-hide')) {
+						$colRight.css({
+							'margin-right': '0px'
+						}).removeClass('is-hide');
+
+						$('.hide-fx-right-btn').removeClass('on');
+					} else {
+						$colRight.css({
+							'margin-right': function marginRight(dim) {
+								return '-' + ($(this).outerWidth(true) + 5) + 'px';
+							}
+						}).addClass('is-hide');
+
+						$('.hide-fx-right-btn').addClass('on');
+					}
+
+					$('.is-sticky > [class*="sticky-"]').sticky('update');
+				}
+			});
+		},
+
+		/**
+  * sliding aside dropdown
+  */
+		slidingDropdown: function slidingDropdown() {
+
+			var _this = this;
+
+			// handler with click event
+			$(document).on('click', '.toggle-slide-drop', function (event) {
+				event.preventDefault();
+
+				// if browser window is least 1024px
+				if ($(window).width() <= 1024) {
+
+					if (!$('.content-filters-sidemenu').hasClass('dd')) {
+
+						$('.content-filters-sidemenu').removeClass('dropdown-transition-md').addClass('dd');
+						$(event.currentTarget).removeClass('on');
+					} else {
+						$('.content-filters-sidemenu').removeClass('dd').addClass('dropdown-transition-md');
+						$(event.currentTarget).addClass('on');
+					}
+				}
+			});
+
+			// handler with resize window event
+			this.breakpointsDropdown();
+			$(window).on('resize load', function (event) {
+				_this.breakpointsDropdown();
+			});
+		},
+
+		/**
+  * breakpoints dropdown
+  */
+		breakpointsDropdown: function breakpointsDropdown() {
+			// if browser window is least 1024px
+			if ($(window).width() <= 1024) {
+
+				$('.content-filters-sidemenu').removeClass('dropdown-transition-md').addClass('dd');
+				$('.toggle-slide-drop').removeClass('on');
+			} else {
+				$('.content-filters-sidemenu').addClass('dropdown-transition-md').removeClass('dd');
+				// $('.toggle-slide-drop').addClass('on');
+			}
+		},
+
+		/**
+  *
+  */
+		dropdownsMotion: function dropdownsMotion() {
+			$(document).on('click.fndtn.dropdown', '.btn-plus-create', function (event) {
+				event.preventDefault();
+				event.stopPropagation();
+
+				var $linkDrop = $(event.currentTarget);
+
+				if ($linkDrop.data('dropdown')) {
+					var $dropdown = $('#' + $linkDrop.data('dropdown'));
+					$dropdown.foundation('dropdown', 'toggle', $linkDrop);
+				}
+			});
+		},
+
+		/**
+  * configuring show and hide of offCanvas menu
+  */
+		configOffCanvas: function configOffCanvas() {
+			$(document).on('open.fndtn.offcanvas', '[data-offcanvas]', function (event) {
+
+				var $btnToggle = $('.left-off-canvas-toggle.md-animated-icon.md-hamburger__icon');
+
+				if ($(event.target).data('offcanvas') !== undefined) {
+					$('.left-off-canvas-menu').addClass('show-right-off-canvas');
+					$('.bottom-off-canvas-menu').addClass('show-top-off-canvas');
+
+					$btnToggle.addClass('active');
+					$btnToggle.removeClass('no-active');
+				}
+			});
+
+			$(document).on('close.fndtn.offcanvas', '[data-offcanvas]', function (event) {
+
+				var $btnToggle = $('.left-off-canvas-toggle.md-animated-icon.md-hamburger__icon');
+
+				$('.left-off-canvas-menu').removeClass('show-right-off-canvas');
+				$('.bottom-off-canvas-menu').removeClass('show-top-off-canvas');
+
+				$btnToggle.removeClass('active');
+				$btnToggle.addClass('no-active');
+			});
+		},
+
+		/**
+  * focus to
+  */
+		focusTo: function focusTo() {
+			$(document).on('click', '[data-focuses]', function (event) {
+				event.preventDefault();
+
+				var $el = $(this);
+
+				if ($el.data('focuses')) {
+					$('#' + $el.data('focuses')).focus();
+				}
+			});
+		},
+
+		/**
+  * toggle main menu
+  */
+		toggleMainMenu: function toggleMainMenu() {
+			$(document).off('click', '.md-hamburger-close__icon');
+			$(document).on('click', '.md-hamburger-close__icon', function (event) {
+				event.preventDefault();
+
+				var $toggleMenu = $(this),
+				    $topMenuOpts = $('#topmenu-main-options'),
+				    isActive = $toggleMenu.hasClass('active');
+
+				$toggleMenu.toggleClass('active', !isActive);
+				$toggleMenu.toggleClass('no-active', isActive);
+
+				if ($toggleMenu.hasClass('main-menu-toggle')) {
+					$topMenuOpts.toggleClass('show-topmenu-options', !isActive);
+					$('body').css('overflow', isActive ? 'auto' : 'hidden');
+				}
+			});
+		},
+
+		/**
+  *
+  */
+		toggleSignUp: function toggleSignUp() {
+
+			$(document).on('click', '.show-strip-signup', function (event) {
+				event.preventDefault();
+
+				$('.strip-sign-up-mobile').slideToggle('fast');
+			});
+		}
+	};
+
+	/**
+     * Expose the class either via AMD, CommonJS or the global object
+     */
+	if (typeof define === 'function' && define.amd) {
+		define(function () {
+			return InitAnimated;
+		});
+	} else if ((typeof module === 'undefined' ? 'undefined' : _typeof(module)) === 'object' && module.exports) {
+		module.exports = InitAnimated;
+	} else {
+		//Initialize animated components
+		//------------------------------
+		$(function () {
+			window.initAnimated = new InitAnimated();
+			window.initAnimated.initialize();
+		});
+	}
+})(undefined && undefined.jQuery || (typeof window !== "undefined" ? window['jQuery'] : typeof global !== "undefined" ? global['jQuery'] : null), undefined || global, undefined && undefined.document || global.document);
+
+}).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
+},{}],354:[function(require,module,exports){
+'use strict';
+
+var _initApp = require('./init-app');
+
+var _initApp2 = _interopRequireDefault(_initApp);
 
 var _react = require('react');
 
@@ -28046,24 +28311,27 @@ var _store2 = _interopRequireDefault(_store);
 
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
+// resources/assets/js/components/app-client.js
 var AppRouter = function AppRouter() {
 	return _react2.default.createElement(
 		_reactRedux.Provider,
-		{ store: _store2.default },
+		{ store: (0, _store2.default)() },
 		_react2.default.createElement(
 			_reactRouterDom.BrowserRouter,
 			{ basename: '/plataforma/public' },
 			(0, _reactRouterConfig.renderRoutes)(_reactroutes2.default)
 		)
 	);
-}; // resources/assets/js/components/approutes.js
-
+};
 
 window.onload = function () {
 	_reactDom2.default.render(_react2.default.createElement(AppRouter, null), document.getElementById('wrap-components'));
+
+	// initialize app plugins
+	(0, _initApp2.default)();
 };
 
-},{"./routers/reactroutes":360,"./stores/store":363,"react":336,"react-dom":139,"react-redux":277,"react-router-config":283,"react-router-dom":297}],354:[function(require,module,exports){
+},{"./init-app":357,"./routers/reactroutes":364,"./stores/store":368,"react":336,"react-dom":139,"react-redux":277,"react-router-config":283,"react-router-dom":297}],355:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -28119,7 +28387,1784 @@ var Button = function (_Component) {
 
 exports.default = Button;
 
-},{"react":336}],355:[function(require,module,exports){
+},{"react":336}],356:[function(require,module,exports){
+(function (global){
+'use strict';
+
+var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
+
+/**
+ * Utilities for seg component
+ *
+ */
+(function (factory) {
+	if (typeof define === 'function' && define.amd) {
+		// AMD. Register as an anonymous module.
+		define(['jquery', window, window.document], factory);
+	} else if ((typeof module === 'undefined' ? 'undefined' : _typeof(module)) === 'object' && module.exports) {
+		// Node/CommonJS
+		if (global) {
+			exports = module.exports = factory({}, global, global);
+		} else {
+			exports = module.exports = factory(jQuery, window, window.document);
+		}
+	} else {
+		// Browser globals
+		window.Misc = factory(jQuery, window, window.document);
+	}
+})(function ($, window, document, undefined) {
+
+	var Misc = {
+		/**
+   *  Serialize form into json format
+   *
+   *  @param { string } name class or id of the html element to embed the loader
+   *  @return { object } form into json
+   *
+   */
+		formToJson: function formToJson(selector) {
+
+			var o = {},
+			    a = [];
+			if ($.prototype.isPrototypeOf(selector)) {
+				a = selector.serializeArray();
+			} else {
+				a = $(selector).serializeArray();
+			}
+
+			$.each(a, function () {
+				if (o[this.name] !== undefined) {
+					if (!o[this.name].push) {
+						o[this.name] = [o[this.name]];
+					}
+
+					o[this.name].push(this.value || '');
+				} else {
+					o[this.name] = this.value || '';
+				}
+			});
+
+			return o;
+		}
+
+		/**
+  * Helps in the process of making a ajax requests
+  *
+  * @param { object } Options for configuring the ajax request
+  * @param { object } data object to be sent
+  */
+		, ajaxHandler: function ajaxHandler(options, data) {
+
+			var result,
+			    defaults = {
+				type: 'post',
+				url: 'index.php',
+				data: data,
+				async: false,
+				success: function success(data) {
+					result = data;
+				},
+
+				error: function error(XMLHttpRequest, textStatus, errorThrown) {
+					console.log("error :" + XMLHttpRequest.responseText);
+				}
+			};
+
+			// Merge defaults and options
+			options = $.extend({}, defaults, options);
+
+			// Do the ajax request
+			$.ajax(options);
+
+			// Return the response object
+			return result;
+		}
+
+		/**
+  * Given an array of required fields, this function
+  * checks whether the second argument have them
+  */
+		, validateEmptyFields: function validateEmptyFields(required, objectData, errors) {
+
+			$.each(required, function (key, value) {
+
+				if (objectData[value] == null || objectData[value] == "") {
+
+					errors.push(value);
+				}
+			});
+
+			return errors;
+		}
+
+		/**
+  * Given an array of required fields, this function
+  * checks whether the second argument have them
+  */
+		, validateEmptyObjectAttrs: function validateEmptyObjectAttrs(_object, errors) {
+
+			$.each(_object, function (key, value) {
+
+				if (value == null || value == "") {
+
+					errors.push(key);
+				}
+			});
+
+			return errors;
+		}
+
+		/**
+  *
+  * Validate only numbers
+  * @param { string } the string to validate
+  *
+  */
+		, justNumbers: function justNumbers(value) {
+
+			var pattern = /^\d+$/,
+			    exp = new RegExp(pattern);
+
+			if (typeof value == 'undefined') return false;
+
+			return exp.test(value);
+		}
+
+		/**
+  *
+  * Validate only letters
+  * @param { string } the string to validate
+  *
+  */
+		, justLetters: function justLetters(value) {
+
+			var pattern = /^[ñA-Za-z _]*[ñA-Za-z][ñA-Za-z _]*$/,
+			    exp = new RegExp(pattern);
+
+			if (typeof value == 'undefined') return false;
+
+			return exp.test(value);
+		}
+
+		/**
+  * Converts latin string to anglo
+  *
+  * @param { string } the string to be sanitized
+  * @param { bool } numbers are allowed or not
+  * @param { bool } special characters are allowed or not
+  * @param { bool } blank spaces are allowed or not
+  * @param { string } blank spaces are allowed or not
+  * @param { string } blank spaces are replaced to
+  * @return { string } the string sanitized
+  *
+  */
+		, latinToAnglo: function latinToAnglo(value, allowNumbers, allowSpecial, allowSpaces, replace) {
+
+			if (typeof replace == 'undefined' || replace == null) replace = '';
+
+			value = value.replace(/[ÀÁÂÃÄÅ]/, "A");
+			value = value.replace(/[àáâãäå]/, "a");
+			value = value.replace(/[ÈÉÊË]/, "E");
+			value = value.replace(/[èéêë]/, "e");
+			value = value.replace(/[íìîï]/, "i");
+			value = value.replace(/[ÍÌÎÏ]/, "I");
+			value = value.replace(/[óòôö]/, "o");
+			value = value.replace(/[ÒÓÔÖ]/, "O");
+			value = value.replace(/[úùûü]/, "u");
+			value = value.replace(/[ÚÙÛÜ]/, "U");
+			value = value.replace(/[çÇ]/, "c");
+			value = value.replace(/[ñ]/, "n");
+			value = value.replace(/[Ñ]/, "N");
+
+			if (!allowNumbers) value = value.replace(/[1234567890]/g, '');
+
+			if (!allowSpecial) value = value.replace(/[&\/\\#,+()$~%.'":*?<>{}]/g, '');
+
+			if (!allowSpaces) value = value.replace(/[  ]/g, replace);
+
+			return value;
+		}
+
+		/**
+  * Check whether an string is a correct email
+  * @param { str } String to test
+  * @return { bool }
+  */
+		, isEmail: function isEmail(string) {
+
+			var emailExpression = /^([a-zA-Z0-9_\.\-])+\@(([a-zA-Z0-9\-])+\.)+([a-zA-Z0-9]{2,4})+$/;
+
+			return emailExpression.test(string);
+		}
+
+		/**
+  * Sets a countdown
+  *
+  * @param { object } arguments to set: count, limit, selector, callback
+  * @return { function } the callback passed, return otherwise
+  *
+  */
+		, setCountdown: function setCountdown(args) {
+
+			var counter = setInterval(reverse, 1000); //1000 will  run it every 1 second
+
+			function reverse() {
+
+				args.count = args.count - 1;
+
+				if (args.count <= args.limit) {
+
+					clearInterval(counter);
+
+					if (args.callback !== null) {
+
+						args.callback.call();
+					}
+
+					return;
+				}
+
+				$(args.selector).text(args.count);
+			}
+		}
+
+		/**
+  * Sets a countdown a display the text in a HTML Object, triggers a function callback when reaches the limit
+  *
+  * @param { object } args with data {
+  				duration: ( int ) duration in milliseconds
+  		,   interval: ( int ) interval of the count down in milliseconds
+  		,   limit: ( int ) limit until callback executes
+  		,   selector: ( string ) jQuery selector string
+  		,   callback: ( function ) function callback
+  	}
+  *
+  * @return { function } Callback function
+  *
+  */
+		, humanCountDown: function humanCountDown(args) {
+
+			var counter = setInterval(humanReverse, 1000),
+			    _this = this;
+
+			function humanReverse() {
+
+				args.duration = args.duration - args.interval;
+
+				var mom = moment(args.duration).format('mm:ss');
+
+				if (args.duration < args.limit) {
+
+					clearInterval(counter);
+
+					if (args.callback !== null) {
+
+						args.callback.call();
+					}
+
+					return;
+				}
+
+				$(args.selector).text(mom);
+			}
+		},
+
+		showNotification: function showNotification(type, message, time) {
+
+			var div = $('<div>'),
+			    span = $('<span>'),
+			    elmIcon = $('<i>');
+
+			span.html(message);
+
+			div.addClass('global-notification');
+			div.addClass(type); //error, success, warning, info
+			div.css('display', 'none');
+			div.append(elmIcon);
+			div.append(span);
+
+			$('body').append(div);
+			$('.global-notification').fadeIn();
+
+			// $( '.global-notification' ).removeClass( 'error, success, warning, info' );
+			// $( '.global-notification' ).addClass( type );
+			// $( '.global-notification' ).text( message );
+			// $( '.global-notification' ).fadeIn();
+
+			this.closeOnClickOut(div[0], true);
+
+			if (time != 0) {
+				setTimeout(function () {
+					$('.global-notification').fadeOut('normal', function () {
+						$(this).remove();
+					});
+				}, time);
+				return;
+			}
+		}
+
+		/**
+  * validates if object is empty
+  *
+  */
+		, isEmptyObject: function isEmptyObject(obj) {
+
+			// Speed up calls to hasOwnProperty
+			var hasOwnProperty = Object.prototype.hasOwnProperty;
+
+			// null and undefined are "empty"
+			if (obj == null) return true;
+
+			// Assume if it has a length property with a non-zero value
+			// that that property is correct.
+			if (obj.length && obj.length > 0) return false;
+			if (obj.length === 0) return true;
+
+			// Otherwise, does it have any properties of its own?
+			// Note that this doesn't handle
+			// toString and toValue enumeration bugs in IE < 9
+			for (var key in obj) {
+				if (hasOwnProperty.call(obj, key)) return false;
+			}
+
+			return true;
+		}
+
+		/**
+  * Hides an element when it is clicked outiside
+  * @param { string } string for the jQuery selector like: ".my-class"
+  * @return { null }
+  */
+		, closeOnClickOut: function closeOnClickOut(selector, remove, callback) {
+
+			if (typeof remove == 'undefined') ;
+			remove = false;
+
+			$(document).mouseup(function (e) {
+
+				if (!$(selector).is(":visible")) {
+					return;
+				}
+
+				if ($(selector).has(e.target).length === 0) {
+
+					if (remove) {
+						$(selector).fadeOut('normal', function () {
+							$(this).remove();
+						});
+					} else {
+						$(selector).fadeOut();
+					}
+					if (callback != null) {
+						callback.call();
+					}
+				}
+			});
+		}
+
+		/**
+  * Sets dots in numbers
+  *
+  * @param { numeric } the number to be changed
+  * @return { string } the number with dots
+  *
+  */
+		, numberDots: function numberDots(num) {
+
+			var number = new String(num);
+
+			var result = '';
+
+			while (number.length > 3) {
+
+				result = '.' + number.substr(number.length - 3) + result;
+
+				number = number.substring(0, number.length - 3);
+			}
+
+			result = number + result;
+
+			return result;
+		}
+
+		/**
+  * Clear all window intervals started previously
+  *
+  */
+		, clearAllIntervals: function clearAllIntervals() {
+
+			var interval_id = window.setInterval("", 9999);
+			// Get a reference to the last interval +1
+			for (var i = 1; i < interval_id; i++) {
+				window.clearInterval(i);
+			}
+		}
+
+		/**
+  * Show modal window and render a template, runs a callback function too
+  *
+  * @param { object } configuration object {
+  		  @param { string } modal header title
+  	, @param { string } html content
+  	, @param { numeric } width
+  	, @param { numeric } height
+  	, @param { function } a callback function to be called after show
+  }
+  *
+  */
+		, showModalWindow: function showModalWindow(config) {
+			// console.log( config );
+
+			if (!{}.toString.call(config).slice(8, -1) === 'Object') return;
+
+			var modalHtml = '<div class="modal-over-screen"></div><div class="box-modal-single">';
+			modalHtml += '<a href="../images" class="close-modal-button"></a>';
+			if (_typeof(config.title) != undefined) {
+				modalHtml += '<h4 class="title-modal-single">' + config.title + '</h4>';
+			}
+			modalHtml += '<div class="content-modal-single">' + config.content + '</div>';
+			modalHtml += '</div>';
+
+			$('body ').append(modalHtml);
+
+			//estilos a la ventana modal
+			$('.box-modal-pqr').css({
+				'display': 'none',
+				'position': 'fixed',
+				'z-index': '99999',
+				'left': '50%',
+				'top': '50%',
+				'width': config.width - 28,
+				'height': config.height - 28,
+				'margin-left': '-' + config.width / 2 + 'px',
+				'margin-top': '-' + config.height / 2 + 'px'
+			});
+
+			//estilos a la pantalla negra de fondo
+			$('.modal-over-screen').css({
+				'display': 'none',
+				'position': 'fixed',
+				'top': '0',
+				'left': '0',
+				'width': '100%',
+				'height': '100%',
+				'z-index': '9999',
+				'background-color': 'rgba(0, 0, 0, 0.5)',
+				'color': '#FFF'
+			});
+
+			//estilos a el contenido que se le pasa
+			$('.content-modal-pqr').css({
+				'width': '100%',
+				'height': '100%'
+			});
+
+			$('.titulo-modal-pqr').css({
+				'text-align': 'left',
+				'margin': '0px',
+				'padding': '0px',
+				'font-family': 'Open Sans',
+				'font-style': 'italic',
+				'font-weight': 'bold',
+				'font-size': '16px',
+				'color': '#E02229'
+			});
+
+			$('.modal-over-screen').fadeIn();
+			$('.box-modal-pqr').fadeIn();
+
+			this.closeModalWindow();
+
+			// runs a callback after show
+			if (typeof callback != 'undefined') {
+				callback.call();
+			}
+		}
+
+		/**
+  * Close modal window
+  *
+  */
+		, closeModalWindow: function closeModalWindow() {
+
+			var callback_remove = function callback_remove() {
+				$(this).remove();
+			};
+
+			$(document).ready(function () {
+
+				$('body').delegate('.close-modal-button', 'click', function (e) {
+
+					e.preventDefault();
+
+					$('.content-modal-pqr').html('');
+					$('.modal-over-screen').fadeOut('normal', callback_remove);
+					$('.box-modal-pqr').fadeOut('normal', callback_remove);
+				});
+
+				$('body').delegate('.modal-over-screen', 'click', function (e) {
+
+					$('.content-modal-pqr').html('');
+					$('.modal-over-screen').fadeOut('normal', callback_remove);
+					$('.box-modal-pqr').fadeOut('normal', callback_remove);
+				});
+			});
+
+			// Esc key press
+			$(document).keyup(function (e) {
+
+				var keyCode = e.which || e.keyCode;
+
+				if (keyCode == 27) {
+					$('.content-modal-pqr').html('');
+					$('.modal-over-screen').fadeOut('normal', callback_remove);
+					$('.box-modal-pqr').fadeOut('normal', callback_remove);
+				}
+			});
+		}
+
+		/**
+  * Close modal window
+  *
+  */
+		, _closeModalWindow: function _closeModalWindow() {
+
+			$('.box-modal-pqr .body').html('');
+			$('.modal-over-screen').fadeOut();
+			$('.box-modal-pqr').fadeOut();
+		}
+
+		/**
+  *
+  *
+  */
+		, htmlEntities: function htmlEntities(str) {
+			return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+		}
+
+		/**
+  * Parse a json string to JS format
+  *
+  */
+		, jsonToObject: function jsonToObject(text) {
+
+			text = text.replace(/'/g, '"');
+
+			var object = JSON.parse(text, function (key, value) {
+				var type;
+				if (value && (typeof value === 'undefined' ? 'undefined' : _typeof(value)) === 'object') {
+					type = value.type;
+					if (typeof type === 'string' && typeof window[type] === 'function') {
+						return new window[type](value);
+					}
+				}
+				return value;
+			});
+
+			return object;
+		}
+
+		/**
+  * Gets any elements from array in random and withot repeat
+  *
+  * @param { array } array of elements
+  * @param { numeric } number of items to be get
+  *
+  *
+  */
+		, randomFrom: function randomFrom(array, n) {
+			var at = 0;
+			var tmp,
+			    current,
+			    top = array.length;
+
+			if (top) while (--top && at++ < n) {
+				current = Math.floor(Math.random() * (top - 1));
+				tmp = array[current];
+				array[current] = array[top];
+				array[top] = tmp;
+			}
+
+			return array.slice(-n);
+		}
+
+		/**
+  * Customize some functions from Date
+  *
+  */
+		, customizeDate: function customizeDate() {
+
+			Date.prototype.getHoursTwoDigits = function () {
+				var retval = this.getHours();
+				if (retval < 10) {
+					return "0" + retval.toString();
+				} else {
+					return retval.toString();
+				}
+			};
+
+			Date.prototype.getMinutesTwoDigits = function () {
+				var retval = this.getMinutes();
+				if (retval < 10) {
+					return "0" + retval.toString();
+				} else {
+					return retval.toString();
+				}
+			};
+		}
+
+		/**
+  * Redirect to an specific url or refresh the page
+  * @param { string } the url to be redirect to
+  *
+  */
+		, redirect: function redirect(url) {
+			if (url != undefined && url != '' && this.isUrl(url)) {
+				window.location = url;
+			} else {
+				window.location.reload();
+			}
+		}
+
+		/**
+  	* random array
+  	*
+  	* @param { Array } the number to be changed
+  	* @return { Array } the number with dots
+  	*
+  	*/
+		, shuffle: function shuffle(array) {
+			var j, temp;
+			for (var i = array.length - 1; i > 0; i--) {
+				j = Math.floor(Math.random() * (i + 1));
+				temp = array[i];
+				array[i] = array[j];
+				array[j] = temp;
+			}
+			return array;
+		}
+
+		/**
+  * metodo rtrim como el del lenguaje php
+  */
+		, rtrim: function rtrim(str, filter) {
+
+			if (str === null || str === undefined) return str;
+
+			filter || (filter = '\\s|\\&nbsp;');
+
+			var pattern = new RegExp('(' + filter + ')*$', 'g');
+			return str.toString().replace(pattern, "");
+		}
+
+		/**
+  * metodo ltrim como el del lenguaje php
+  */
+		, ltrim: function ltrim(str, filter) {
+
+			if (str === null || str === undefined) return str;
+
+			filter || (filter = '\\s|\\&nbsp;');
+
+			var pattern = new RegExp('^(' + filter + ')*', 'g');
+			return str.toString().replace(pattern, "");
+		}
+
+		/**
+  * metodo trim como el del lenguaje php
+  */
+		, trim: function trim(str, filter) {
+
+			filter || (filter = '\\s|\\&nbsp;');
+			return this.ltrim(this.rtrim(str, filter), filter);
+		}
+
+		/**
+  * validate the urls
+  */
+		, isUrl: function isUrl(str) {
+
+			// var patt = /^(http[s]?:\/\/(www\.)?|ftp:\/\/(www\.)?|www\.){1}([0-9A-Za-z-\.@:%_\+~#=]+)+\.[a-zA-Z]{2,3}(\/([^\n\r\s])*)?(\?([^\n\r\s])*)?/i;
+			var patt = /^(http[s]?:\/\/(www\.)?|ftp:\/\/(www\.)?|www\.){1}([0-9A-Za-z-\.@:%_\+~#=]+)+(\/(.)*)?(\?(.)*)?/i;
+
+			return patt.test(str);
+		}
+
+		/**
+  * extrac the urls
+  */
+		, pullUrl: function pullUrl(str) {
+
+			var patt = /((http[s]?:\/\/(www\.)?|ftp:\/\/(www\.)?|www\.){1}([0-9A-Za-z-\.@:%_\+~#=]+)+\.[a-zA-Z]{2,3}(\/([^\n\r\s])*)?(\?([^\n\r\s])*)?)/gi;
+
+			var _return = patt.exec(str);
+
+			if ({}.toString.call(_return).slice(8, -1) === 'Array') return _return[0];
+
+			return _return;
+		}
+
+		/**
+  * wrap url to a link element
+  */
+		, urlWrapLink: function urlWrapLink(str) {
+
+			var patt = /((http[s]?:\/\/(www\.)?|ftp:\/\/(www\.)?|www\.){1}([0-9A-Za-z-\.@:%_\+~#=]+)+\.[a-zA-Z]{2,3}(\/([^\n\r\s])*)?(\?([^\n\r\s])*)?)/gi;
+
+			return str.replace(patt, '<a href="$&" target="_blank">$&</a>');
+		}
+
+		/**
+  *  Sets a loading spinner in a box
+  * @param { selector } String|Object Selector jQuery
+  * @param { text } String Message of alert
+  */
+		, setSpinner: function setSpinner(selector, text) {
+			text || (text = '');
+			if (!selector) return;
+
+			var $spinner = $(selector).find('.wrapper-spinner').length ? $(selector).find('.wrapper-spinner') : $('<div class="wrapper-spinner">');
+
+			$spinner.html('<div class="inner-spinner"><div class="loader">Loading...</div></div>');
+			if (text.length) {
+				$spinner.find('> .inner-spinner').prepend('<p>' + text + '</p>');
+			}
+
+			// attach the spinner to the selector
+			$spinner.appendTo(selector);
+
+			$spinner.each(function (index, elm) {
+
+				$parent = $(elm).parent();
+				var parentWidth = $parent.outerWidth(true);
+				var parentHeight = $parent.outerHeight(true);
+
+				$(elm).css({
+					'display': 'block',
+					'position': 'absolute',
+					'opacity': '0.99',
+					'top': '0px',
+					'left': '0px',
+					'width': parentWidth,
+					'min-height': '30px',
+					'height': '100%',
+					'z-index': '99'
+				}).find('.inner-spinner').css({
+					'display': 'block',
+					'position': 'absolute',
+					'top': '50%',
+					'left': '50%',
+					'margin-left': function marginLeft(dim) {
+						return '-' + $(this).outerWidth(true) / 2 + 'px';
+					},
+					'margin-top': function marginTop(dim) {
+						return '-' + $(this).outerHeight(true) / 2 + 'px';
+					}
+				}).end().parent().css({
+					'position': function position(indx, pos) {
+
+						var posUp = pos;
+						if (posUp == 'static') posUp = 'relative';
+						return posUp;
+					},
+					'min-height': function minHeight(dim) {
+						return $(elm).css('min-height');
+					}
+				});
+			});
+		}
+
+		/**
+  * Removes the loading spinner and trigger a callback
+  * @param { time } Integer timeout
+  * @param { callback } Function
+  * @param { wrap } String|Object wrapper jQuery element
+  * @return { type } return description
+  *
+  */
+		, removeSpinner: function removeSpinner(options) {
+
+			options || (options = {});
+
+			var defaults = {
+				'time': 0,
+				'callback': null,
+				'wrap': 'body',
+				'direct': false
+			},
+			    settings = {};
+
+			settings = $.extend({}, defaults, options);
+
+			var selector = settings.direct && settings.wrap ? '> .wrapper-spinner' : '.wrapper-spinner',
+			    $selector = null;
+
+			//Remove spinner of parent element if wrap is passed
+			if ($.prototype.isPrototypeOf(settings.wrap)) {
+				$selector = settings.wrap.find(selector);
+			} else if (settings.wrap) {
+				$selector = $(settings.wrap).find(selector);
+			} else {
+				$selector = $(selector);
+			}
+
+			setTimeout(function () {
+
+				$selector.remove();
+				if ({}.toString.call(settings.callback).slice(8, -1) === 'Function') settings.callback.call();
+			}, settings.time);
+
+			return;
+		}
+
+		/**
+  * convierte por el momento links de youtube a url embed
+  * @param { String } url video
+  * @return { String } url video embed
+  */
+		, convertVideoEmbed: function convertVideoEmbed(urlVideo, type) {
+			urlVideo = this.trim(urlVideo);
+			type || (type = 'default');
+			var isVideo = false;
+
+			if (!this.isUrl(urlVideo)) {
+				return '';
+			}
+
+			var patt = null;
+			var convertVideo = {
+				'youtube': function youtube(type) {
+					patt = /watch\?v\=/gi;
+
+					switch (type.toLowerCase()) {
+						case 'videoid':
+							patt = /^(http[s]?:\/\/(www\.)?|ftp:\/\/(www\.)?|www\.){1}youtube\.com\/(watch\?v=|v\/|embed\/)/i;
+							break;
+
+						case 'watch':
+							patt = /(v\/|u\/\w\/|embed\/|\&v=)/gi;
+							break;
+
+						case 'embed':
+							patt || (patt = patt);
+							break;
+
+						default:
+							patt = '';break;
+					}
+
+					var typeEmbed = {
+						'embed': 'embed/',
+						'swfobject': 'v/',
+						'videoid': '',
+						'default': 'embed/',
+						'watch': 'watch?v='
+					};
+
+					urlVideo = urlVideo.replace(patt, typeEmbed[type]);
+				},
+				'youtu.be': function youtuBe(type) {
+					patt = /^http[s]?:\/\/youtu\.be\/([\w]+)/gi;
+
+					switch (type.toLowerCase()) {
+						case 'videoid':
+							patt = /^(http[s]?:\/\/youtu\.be\/)/gi;
+							break;
+
+						case 'embed':
+							patt || (patt = patt);
+							break;
+
+						default:
+							patt = '';break;
+					}
+
+					var typeEmbed = {
+						'embed': 'https://www.youtube.com/embed/$1',
+						'swfobject': 'https://www.youtube.com/v/$1',
+						'videoid': '',
+						'default': 'https://www.youtube.com/embed/$1',
+						'watch': 'https://www.youtube.com/watch?v=$1'
+					};
+
+					urlVideo = urlVideo.replace(patt, typeEmbed[type]);
+				},
+				'vimeo': function vimeo(type) {},
+				'default': function _default(type) {/*urlVideo = false;*/}
+			};
+
+			$.each(convertVideo, function (index, value) {
+
+				if (urlVideo.search(index) !== -1) {
+					convertVideo[index](type);
+					isVideo = true;
+				}
+			});
+
+			if (!isVideo) {
+				convertVideo['default'](type);
+			}
+
+			return urlVideo;
+		}
+		/**
+  * formatear fecha a lenguaje humano
+  * @param { Object | String } date
+  * @return { String } date formate
+  */
+		, formatDateSpanish: function formatDateSpanish(fecha, mark) {
+
+			// var reg = /^\d{4}\-\d{2}\-\d{2}\s\d{2}\:\d{2}:\d{2}$/;
+			//  reg.test( fecha );
+
+			if (typeof mark == 'undefined') mark = false;
+
+			var dayNames = ["Domingo", "Lunes", "Martes", "Miercoles", "Jueves", "Viernes", "Sabado"],
+			    monthNames = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+
+			if (!fecha instanceof Date) return false;
+
+			var curr_date = fecha.getDate();
+			var curr_month = fecha.getMonth();
+			var curr_year = fecha.getFullYear();
+
+			var strReturn = monthNames[curr_month] + ' ' + curr_date + ' de ' + curr_year;
+
+			if (mark) {
+
+				var date_day = curr_date,
+				    date_month = curr_month + 1,
+				    date_year = curr_year;
+
+				if (date_day.length == 1) date_day = '0' + date_day;
+
+				if (date_month.length == 1) date_month = '0' + date_month;
+
+				strReturn = date_year + '-' + date_month + '-' + date_day;
+			}
+
+			return strReturn;
+		}
+
+		/**
+  * Build URI with route and base url
+  */
+		, urlFull: function urlFull(route) {
+
+			if (!this.isUrl(document.url) || this.isUrl(route)) return route;
+
+			route || (route = '');
+			var patt = /^\//;
+			patt.test(route) || (route = '/' + route);
+
+			return document.url + route;
+		}
+
+		/**
+  * Show Alert box
+  * @param Object options
+  */
+		, showAlertBox: function showAlertBox(options) {
+
+			options || (options = {});
+
+			var defaults = {
+				'text': '',
+				'wrapper': 'body',
+				'type': '',
+				'close': true,
+				'closeTime': 0,
+				'speedOpen': 'slow',
+				'speedClose': 'slow'
+			},
+			    settings = {};
+
+			settings = $.extend({}, defaults, options);
+
+			var $alertBox = $('<div>'),
+			    contentHtml = '<i class="fa icon-alert"></i><span>' + settings.text + '</span>';
+
+			$alertBox.attr({ 'class': 'alert-box-tp', 'tabindex': 0, 'data-alert': '' }).css({ 'display': 'none' }).addClass(settings.type);
+
+			if (settings.close) contentHtml += '<a href="#" class="close">&times;</a>';
+
+			$alertBox.html(contentHtml);
+
+			//comprobar si ya existe la alerta en el elemento wrapper
+			if ($(settings.wrapper).find('> .alert-box-tp').length) {
+				$alertBox = $(settings.wrapper).find('> .alert-box-tp');
+				$alertBox.find('> span').html(settings.text).end().addClass(settings.type).slideDown(settings.speedOpen);
+			} else {
+				$(settings.wrapper).prepend($alertBox);
+				$alertBox.slideDown(settings.speedOpen);
+			}
+
+			if (settings.closeTime > 0 && $.isNumeric(settings.closeTime)) {
+				$alertBox.delay(settings.closeTime).slideUp(settings.speedClose);
+			}
+
+			$alertBox.foundation('alert', 'reflow');
+		}
+
+		/**
+  * Anchor with animation
+  * @param Object options
+  */
+		, anchorJumpTo: function anchorJumpTo(options) {
+
+			options || (options = {});
+
+			var defaults = {
+				'parentDelegate': 'body',
+				'anchorLink': '',
+				'duration': 500,
+				'easing': 'swing',
+				'complete': null,
+				'gutter': 0,
+				'activation': false
+			},
+			    settings = {};
+
+			settings = $.extend({}, defaults, options);
+			var $parentDeleg = '';
+
+			if ($.prototype.isPrototypeOf(settings.parentDelegate)) {
+				$parentDeleg = settings.parentDelegate;
+			} else {
+				$parentDeleg = $(settings.parentDelegate);
+			}
+
+			$parentDeleg.on('click', settings.anchorLink, function (event) {
+				event.preventDefault();
+				// event.stopPropagation();
+				$target = $($(this).attr("href"));
+
+				if (navigator.userAgent.match(/(iPod|iPhone|iPad|Android)/)) {
+					window.scrollTo(0, $target.offset().top + settings.gutter); // first value for left offset, second value for top offset
+				} else {
+
+					$("html, body").animate({
+						scrollTop: $target.offset().top + settings.gutter + "px"
+					}, {
+						duration: settings.duration,
+						easing: settings.easing,
+						complete: settings.complete
+					});
+				}
+
+				if (settings.activation) {
+					$parentDeleg.find(settings.anchorLink).parent().removeClass('active');
+					$(this).parent().addClass('active');
+				}
+			});
+		}
+
+		/**
+  * Parse String True or false to Boolean value
+  * @param String str
+  */
+		, strToBool: function strToBool(str) {
+
+			return (/^(true|1)$/i.test(str.toString())
+			);
+		}
+
+		/**
+  * Removes html tags
+  * @param String str
+  */
+		, stripTags: function stripTags(str, tags) {
+
+			tags || (tags = 'a-z0-9');
+			if (str === null || str === undefined) return str;
+
+			// var pattern = /(<\?[a-z]*(\s[^>]*)?\?(>|$)|<!\[[a-z]*\[|\]\]>|<!DOCTYPE[^>]*?(>|$)|<\!\-\-[\s\S]*?(\-\->|$)|<[a-z\?\!\/]([a-z0-9\_\:\.])*(\s[^>]*)?(>|$))/gi;
+
+			var pattern = new RegExp('(<\\?[' + tags + ']*(\\s[^>]*)?\\?(>|$)|<!\\[[' + tags + ']*\\[|\\]\\]>|<!DOCTYPE[^>]*?(>|$)|<\\!\\-\\-[\\s\\S]*?(\\-\\->|$)|<[' + tags + '\\?\\!\\/]([' + tags + '\\_\\:\\.])*(\\s[^>]*)?(>|$))', 'gi');
+
+			return str.replace(pattern, "");
+		}
+
+		/**
+  * Removes html tags
+  * @param String str
+  */
+		, strToNickname: function strToNickname(str, prefix) {
+			prefix || (prefix = '@');
+
+			return prefix + str;
+		}
+
+		/**
+  * link show more
+  * @param Object options
+  */
+		, showMore: function showMore(options) {
+
+			options || (options = {});
+
+			var defaults = {
+				'parentDelegate': document,
+				'container': '.container-more',
+				'maxlen': 150,
+				'toggle': false
+
+			},
+			    settings = {};
+
+			settings = $.extend({}, defaults, options);
+			var $container = '',
+			    $parentDeleg = '',
+			    $wrapperMore = '',
+			    fullContent = '',
+			    trunk = '';
+
+			if ($.prototype.isPrototypeOf(settings.container)) {
+				$container = settings.container;
+			} else {
+				$container = $(settings.container);
+			}
+
+			if ($container.find('.wrapper-more').length) return;
+
+			$container.wrapInner('<div class="wrapper-more"></div>');
+			$wrapperMore = $container.find('.wrapper-more');
+
+			var $moreLink = $('<a href="#" class="link-more">').text('Ver más');
+			var $lessLink = $('<a href="#" class="link-less">').text('Ver menos');
+
+			$moreLink.appendTo($container);
+			$lessLink.appendTo($container);
+
+			fullContent = $wrapperMore.html();
+
+			if ($wrapperMore.text().length > settings.maxlen) {
+
+				trunk = $wrapperMore.text().slice(0, settings.maxlen) + "...";
+				$wrapperMore.text(trunk);
+			}
+
+			$moreLink.click(function (event) {
+				event.stopPropagation();
+				event.preventDefault();
+				$wrapperMore.html(fullContent);
+				$moreLink.hide();
+				$lessLink.show();
+			});
+
+			$lessLink.click(function (event) {
+				event.stopPropagation();
+				event.preventDefault();
+				$wrapperMore.text(trunk);
+				$moreLink.show();
+				$lessLink.hide();
+			});
+
+			if ($wrapperMore.text().length < settings.maxlen) {
+
+				$moreLink.hide();
+				$lessLink.hide();
+				return;
+			}
+
+			$moreLink.show();
+			$lessLink.hide();
+		}
+		/**
+  * link show more
+  * @param Object options
+  */
+		, getCsrf: function getCsrf() {
+
+			var csrf = {};
+
+			return csrf = {
+				getCookie: function getCookie(name) {
+					var cookieValue = null;
+					if (document.cookie && document.cookie != '') {
+						var cookies = document.cookie.split(';');
+						for (var i = 0; i < cookies.length; i++) {
+							var cookie = jQuery.trim(cookies[i]);
+							// Does this cookie string begin with the name we want?
+							if (cookie.substring(0, name.length + 1) == name + '=') {
+								cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+								break;
+							}
+						}
+					}
+					return cookieValue;
+				},
+				sameOrigin: function sameOrigin(url) {
+					// url could be relative or scheme relative or absolute
+					var host = document.location.host; // host + port
+					var protocol = document.location.protocol;
+					var sr_origin = '//' + host;
+					var origin = protocol + sr_origin;
+					// Allow absolute or scheme relative URLs to same origin
+					return url == origin || url.slice(0, origin.length + 1) == origin + '/' || url == sr_origin || url.slice(0, sr_origin.length + 1) == sr_origin + '/' ||
+					// or any other URL that isn't scheme relative or absolute i.e relative.
+					!/^(\/\/|http:|https:).*/.test(url);
+				},
+				safeMethod: function safeMethod(method) {
+					return (/^(GET|HEAD|OPTIONS|TRACE)$/.test(method)
+					);
+				}
+			};
+		}
+
+		/**
+  * Check session app
+  * @param { redirect } the boolean to action redirect
+  */
+		, checkSession: function checkSession(redirect) {
+			redirect = redirect === undefined ? true : redirect;
+			var login_tp = $('meta[name="login-tp"]').attr('content');
+
+			if (parseInt(login_tp) === 1) {
+				return true;
+			}
+
+			if (redirect === true) {
+				this.redirect();
+			}
+			return false;
+		}
+
+		/**
+  * get platform stata
+  * @param String state
+  */
+		, getState: function getState(state) {
+
+			switch (state) {
+				case 'progress':
+					return 1;
+				case 'review':
+					return 2;
+				case 'cancelled':
+					return 3;
+				case 'live':
+					return 4;
+				case 'correction':
+					return 5;
+				case 'confirm':
+					return 6;
+				case 'confirmed':
+					return 7;
+				case 'active':
+					return 8;
+				case 'inactive':
+					return 9;
+				case 'feedback':
+					return 10;
+				case 'complete':
+					return 11;
+				case 'qualified':
+					return 12;
+				case 'removed':
+					return 13;
+				case 'pending':
+					return 14;
+				case 'evaluated':
+					return 15;
+				case 'closed':
+					return 16;
+				default:
+					return 'Not state identified';
+			}
+		}
+
+		/**
+  * get platform stata
+  * @param String orientation
+  */
+		, getOrientation: function getOrientation(orientation) {
+
+			switch (orientation) {
+				case 'internal':
+					return 1;
+				case 'external':
+					return 2;
+				default:
+					return 'Not orientation identified';
+			}
+		}
+
+		/**
+  * get param (Default values)
+  */
+		, dv: function dv() {
+
+			return {
+				'avatar': 'http://static.tuproyecto.com/images/svg/no-user-image.svg'
+			};
+		}
+
+		/**
+  * reload social buttons share
+  */
+		, renderSocialBtns: function renderSocialBtns() {
+			// Render twitter button share
+			if (window.twttr && window.twttr.widgets) {
+				window.twttr.widgets.load();
+			}
+			// Render facebook button share
+			if (window.FB && window.FB.XFBML) {
+				window.FB.XFBML.parse();
+			}
+			// Render linkedin button share
+			if (window.IN && typeof window.IN.parse == 'function') {
+				window.IN.parse();
+			}
+		}
+
+		/**
+  * set max length in a string
+  * @param String str
+  * @param Number maxlength
+  * @return String strTrunk
+  */
+		, maxLen: function maxLen(str, maxlength, strCont) {
+
+			if ({}.toString.call(str).slice(8, -1) !== 'String') return false;
+
+			maxlength || (maxlength = str.length);
+			strCont || (strCont = '...');
+
+			var strTrunk = str.slice(0, maxlength);
+
+			if (str.length != strTrunk.length) {
+				strTrunk += '...';
+			}
+
+			return strTrunk;
+		}
+
+		/**
+  * validate type file of attached
+  * @param Numeric cod_type_attached
+  * @return String inDoc
+  */
+		, codInDoc: function codInDoc(cod_type_attached) {
+
+			var inDoc = _.findIndex(window._tp.inDocs, function (value, index, list) {
+
+				var typeFile = _.findKey(window._tp.getTypeAttached, function (v, k, o) {
+					return v == cod_type_attached;
+				});
+
+				return typeFile == value;
+			});
+
+			return inDoc;
+		}
+
+		/**
+  * Format time
+  * @param Numeric timeInSeconds
+  * @return String
+  */
+		, formatTime: function formatTime(timeInSeconds) {
+
+			var sec_numb = parseInt(timeInSeconds);
+			var hours = Math.floor(sec_numb / 3600);
+			var minutes = Math.floor((sec_numb - hours * 3600) / 60) + hours * 60;
+			var seconds = sec_numb - hours * 3600 - minutes * 60;
+
+			if (seconds < 10) {
+				seconds = "0" + seconds;
+			}
+			return minutes + ':' + seconds;
+		}
+
+		/**
+  * get cookies
+  * @param String name
+  * @return Mix cookieValue
+  */
+		, getCookie: function getCookie(name) {
+			var cookieValue = null;
+
+			if (document.cookie && document.cookie != '') {
+				var cookies = document.cookie.split(';');
+				for (var i = 0; i < cookies.length; i++) {
+					var cookie = jQuery.trim(cookies[i]);
+					// Does this cookie string begin with the name we want?
+					if (cookie.substring(0, name.length + 1) == name + '=') {
+						cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+						break;
+					}
+				}
+			}
+			return cookieValue;
+		}
+
+		/**
+  * get cookies as object
+  * @param String name
+  * @return Object list
+  */
+		, parseCookies: function parseCookies(cookies) {
+			cookies || (cookies = document.cookie);
+
+			var list = {};
+
+			cookies && cookies.split(';').forEach(function (cookie) {
+				var parts = cookie.split('=');
+				list[parts.shift().trim()] = decodeURI(parts.join('='));
+			});
+
+			return list;
+		}
+
+		/**
+  * validate math expressions
+  * @param String optsFun
+  * @return Array matchesFun
+  */
+		, validateMathExpressions: function validateMathExpressions(optsFun) {
+
+			var patt = /((p\d+)?[xy]?\d+)|(\s*[\+\-\*\/]\s*)|(\((\(?(p\d+)?[xy]?\d+(\s*[\+\-\*\/]\s*(p\d+)?([xy]?\d+)?)+\)?)+\))/g,
+			    pattValid = /\(?(\(?(p\d+)?([xy]?\d+)?((\s*[\+\-\*\/]\s*)(p\d+)?([xy]?\d+)?)+\)?)+\)?/g,
+			    matchesFun = [];
+
+			// If the function expression is valid
+			if (pattValid.test(optsFun)) {
+
+				matchesFun = optsFun.match(patt);
+
+				_.each(matchesFun, function (matchCal, index) {
+
+					if (/^\(.+\)$/.test(matchCal)) {
+						matchesFun[index] = this.validateMathExpressions(matchCal.replace(/^\(|\)$/, ''));
+					}
+				}.bind(this));
+			}
+
+			return matchesFun;
+		}
+
+		/**
+  * calculate average stars
+  * @param average Number|String
+  * @return Number 0 - 5
+  */
+		, inStar: function inStar(average) {
+			average = parseFloat(average);
+
+			if (average >= 4.3 && average <= 5) return 5;
+			if (average >= 3.3 && average <= 4.2) return 4;
+			if (average >= 2.3 && average <= 3.2) return 3;
+			if (average >= 1.3 && average <= 2.2) return 2;
+			if (average >= 0.3 && average <= 1.2) return 1;
+
+			return 0;
+		}
+
+		/**
+  * calculate average stars
+  * @param average Number|String
+  * @return Number 0 - 5
+  */
+		, inStarHalf: function inStarHalf(average) {
+			average = parseFloat(average);
+
+			if (average >= 4.3 && average < 4.8) return 5;
+			if (average >= 3.3 && average < 3.8) return 4;
+			if (average >= 2.3 && average < 2.8) return 3;
+			if (average >= 1.3 && average < 1.8) return 2;
+			if (average >= 0.3 && average < 0.8) return 1;
+
+			return 0;
+		}
+	};
+
+	return Misc;
+});
+
+}).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
+},{}],357:[function(require,module,exports){
+(function (global){
+'use strict';
+
+var _jquery = (typeof window !== "undefined" ? window['jQuery'] : typeof global !== "undefined" ? global['jQuery'] : null);
+
+var _jquery2 = _interopRequireDefault(_jquery);
+
+var _animated = require('./animated');
+
+var _animated2 = _interopRequireDefault(_animated);
+
+var _Misc = require('./helpers/Misc');
+
+var _Misc2 = _interopRequireDefault(_Misc);
+
+function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
+
+// Function to initialize plugins
+module.exports = function initApp() {
+	initFoundation();
+	initConfigForm();
+	new _animated2.default().initialize();
+}; // import dependencies
+
+
+var document = window.document;
+
+/*
+* Initialize foundation
+*/
+var initFoundation = function initFoundation() {
+	(0, _jquery2.default)(document).foundation({
+		abide: {
+			timeout: 100,
+			error_labels: false,
+			patterns: {
+				'max_char_textarea': /[^\s](.[\n\r]*?){10,}/,
+				'min_char_textarea': /[^\s](.[\n\r]*?){10,}/,
+				'alpha_numeric_esp': /^[\s\wá-źÁ-Ź]+$/,
+				'alpha_dash': /^[a-zA-Z_-]+$/,
+				'alpha_num_dash': /^[a-zA-Z0-9_-]+$/,
+				'greater_than_zero': /^[1-9]\d*(\.?\d+)?$/,
+				'number_positive': /^[0-9]\d*(\.?\d+)?$/,
+				'full_year': /[1-9][0-9]{3}/,
+				'url_simple': /^(http[s]?:\/\/(www\.)?|ftp:\/\/(www\.)?|www\.){1}([0-9A-Za-z-\.@:%_\+~#=]+)+(\/(.)*)?(\?(.)*)?/i,
+				'nickname': /^[a-zA-Z0-9\._-]{0,15}$/,
+				'singleText': /[^\s](.|[\n\r])*/i,
+				'longText': /[^\s](.[\n\r]*?)*/i,
+				'number_format': /^[-+]?\d+((([,.]{1})\d{3})(\3\d{3})*)*([.,]{1}\d+)?$/
+			},
+			validators: {
+				maxLength: function maxLength(el, required, parent) {
+					// validate required and patterns again
+					var el_patterns = this.pattern(el),
+					    value = el.value.trim(),
+					    valid_length = required ? el.value.length > 0 : true,
+					    el_validation = true;
+					el_validation = el_patterns[1].test(value) && valid_length || !required && el.value.length < 1 || (0, _jquery2.default)(el).attr('disabled') ? true : false;
+
+					var $el = (0, _jquery2.default)(el),
+					    textFld = $el.val(),
+					    maxLength = parseInt($el.data('maxlen')) || parseInt($el.attr('length')),
+					    $counter = $el.next('span.count-field-char').length ? $el.next('span.count-field-char') : (0, _jquery2.default)('<span>').addClass('count-field-char');
+
+					if ($el.data('maxlen') != undefined) {
+						$counter.text(maxLength - textFld.length + ' Caracteres');
+						$counter.insertAfter($el);
+					}
+
+					return textFld.length > maxLength || !el_validation ? false : true;
+				},
+				maxWords: function maxWords(el, required, parent) {
+					// validate required and patterns again
+					var el_patterns = this.pattern(el),
+					    value = el.value.trim(),
+					    valid_length = required ? el.value.length > 0 : true,
+					    el_validation = true;
+					el_validation = el_patterns[1].test(value) && valid_length || !required && el.value.length < 1 || (0, _jquery2.default)(el).attr('disabled') ? true : false;
+
+					var $el = (0, _jquery2.default)(el),
+					    textFld = $el.val(),
+					    maxLength = parseInt($el.data('maxlen')),
+					    hasLength = 0,
+					    $counter = $el.next('span.count-field-char').length ? $el.next('span.count-field-char') : (0, _jquery2.default)('<span>').addClass('count-field-char');
+
+					hasLength = textFld.length ? _Misc2.default.trim(textFld.replace(/\s{2,}|\t/g, ' ')).split(' ').length : 0;
+					$counter.text(maxLength - hasLength + ' Palabras');
+					$counter.insertAfter($el);
+
+					return hasLength > maxLength || !el_validation ? false : true;
+				},
+				onChecked: function onChecked(el, required, parent) {
+					var $el = (0, _jquery2.default)(el);
+					var checked = 0;
+
+					if ($el.is(":checkbox")) {
+
+						(0, _jquery2.default)('input[type="checkbox"][data-relchecks="' + $el.data('relchecks') + '"]:checked').each(function (index, el) {
+							checked++;
+						});
+
+						// validate associated checks
+						if (checked) {
+							(0, _jquery2.default)('input[type="checkbox"][data-relchecks="' + $el.data('relchecks') + '"]').parent().removeClass('error');
+						} else {
+							(0, _jquery2.default)('input[type="checkbox"][data-relchecks="' + $el.data('relchecks') + '"]').parent().addClass('error');
+						}
+					}
+
+					return checked;
+				},
+				oneDataMinimun: function oneDataMinimun(el, required, parent) {
+					var $el = (0, _jquery2.default)(el),
+					    quantity = 0;
+
+					(0, _jquery2.default)('input[data-reldata="' + $el.data('reldata') + '"]').each(function (index, el) {
+
+						if ((0, _jquery2.default)(el).val().length && (0, _jquery2.default)(el).data('invalid') == undefined) quantity++;
+					});
+
+					// validate associated checks
+					if (quantity) {
+						(0, _jquery2.default)('input[data-reldata="' + $el.data('reldata') + '"]').parent().removeClass('error');
+					} else {
+						(0, _jquery2.default)('input[data-reldata="' + $el.data('reldata') + '"]').parent().addClass('error');
+					}
+
+					return quantity;
+				},
+				requiredOf: function requiredOf(el, required, parent) {
+					var $el = (0, _jquery2.default)(el);
+
+					var from = (0, _jquery2.default)('#' + $el.data('requiredof')),
+					    //document.getElementById( el.getAttribute(this.add_namespace('data-requiredof')) ).value,
+					to = $el,
+					    valid = from.length ? from.val().length || from.is(':checked') ? !!(to.val().length || to.is(':checked')) : true : true;
+
+					return valid;
+				}
+			}
+		},
+		accordion: {
+			multi_expand: false,
+			toggleable: true
+		},
+		dropdown: {
+			opened: function opened() {
+				// Reposition dropdown using jquery.ui position
+				var $dropdown = (0, _jquery2.default)(this),
+				    targetEl = Foundation.libs.dropdown.S(this).data('target');
+
+				var reloadPositions = function reloadPositions($dropdown, targetEl) {
+					var offsetTop = $dropdown.offset().top,
+					    offsetLeft = $dropdown.offset().left;
+
+					// redefine dropdown arrow
+					if (!$dropdown.hasClass('drop-right') && !$dropdown.hasClass('drop-left')) {
+
+						// change arrow direction
+						if (Math.round(offsetTop) < Math.round((0, _jquery2.default)(targetEl).offset().top)) {
+							$dropdown.removeClass('drop-left drop-right drop-bottom').addClass('drop-top');
+						} else {
+							$dropdown.removeClass('drop-left drop-right drop-top').addClass('drop-bottom');
+						}
+					} else {
+						// change arrow direction
+						if (Math.round(offsetLeft) < Math.round((0, _jquery2.default)(targetEl).offset().left)) {
+							$dropdown.removeClass('drop-top drop-right drop-bottom').addClass('drop-left');
+						} else {
+							$dropdown.removeClass('drop-left drop-right drop-top').addClass('drop-right');
+						}
+					}
+
+					// invert arrow
+					if (Math.round(offsetLeft) < Math.round((0, _jquery2.default)(targetEl).offset().left)) {
+						$dropdown.addClass('arrow-inverted-left');
+					} else {
+						$dropdown.removeClass('arrow-inverted-left');
+					}
+					if (Math.round(offsetTop) < Math.round((0, _jquery2.default)(targetEl).offset().top)) {
+						$dropdown.addClass('arrow-inverted-top');
+					} else {
+						$dropdown.removeClass('arrow-inverted-top');
+					}
+
+					// calculate pos at target
+					var gutterTop = $dropdown.hasClass('drop-top') ? parseFloat($dropdown.css('margin-top')) - $dropdown.outerHeight() : parseFloat($dropdown.css('margin-top')),
+					    gutterLeft = $dropdown.hasClass('drop-left') ? parseFloat($dropdown.css('margin-left')) - $dropdown.outerWidth() : parseFloat($dropdown.css('margin-left')),
+					    posAtHorizontal = $dropdown.hasClass('drop-right') ? 'right' : 'left',
+					    posAtVertical = $dropdown.hasClass('drop-bottom') ? 'bottom' : 'top';
+
+					// set position of the dropdown
+					$dropdown.position({
+						of: targetEl || $dropdown.offsetParent(),
+						my: 'left+' + gutterLeft + ' top+' + gutterTop,
+						at: posAtHorizontal + ' ' + posAtVertical,
+						collision: 'flip'
+					});
+
+					if (typeof callback == 'function') callback.call(null, $dropdown, targetEl);
+				};
+
+				// redefine dropdown position
+				var cloop = 1;
+				do {
+					reloadPositions($dropdown, targetEl);
+				} while (++cloop <= 2);
+
+				// // redefine dropdown position
+				// reloadPositions( $dropdown, targetEl, reloadPositions );
+			},
+			closed: function closed() {
+				var $dropdown = (0, _jquery2.default)(this);
+
+				$dropdown.css('top', '0px');
+			}
+		}
+	});
+};
+
+/*
+* initialize form config
+*/
+var initConfigForm = function initConfigForm() {
+	// Show maxLength
+	(0, _jquery2.default)('[data-maxlen]').each(function (index, el) {
+		var $el = (0, _jquery2.default)(el),
+		    textFld = $el.val(),
+		    maxLength = parseInt($el.data('maxlen')),
+		    typeLength = $el.data('abide-validator'),
+		    hasLength = 0,
+		    textLen = '',
+		    $elCounter = $el.next('span.count-field-char').length ? $el.next('span.count-field-char') : (0, _jquery2.default)('<span>').addClass('count-field-char');
+
+		switch (typeLength) {
+			case 'maxLength':
+				hasLength = textFld.length;
+				textLen = ' Caracteres';
+				break;
+
+			case 'maxWords':
+				hasLength = textFld.length ? _Misc2.default.trim(textFld.replace(/\s{2,}|\t/g, ' ')).split(' ').length : 0;
+				textLen = ' Palabras';
+				break;
+
+			default:
+				hasLength = textFld.length;textLen = ' Caracteres';
+				break;
+		}
+
+		$elCounter.text(maxLength - hasLength + textLen);
+		$elCounter.insertAfter($el);
+	});
+
+	// Initialize Materialize form fields
+	Materialize.updateTextFields();
+	(0, _jquery2.default)('select').material_select();
+	(0, _jquery2.default)('textarea.materialize-textarea').trigger('autoresize');
+	(0, _jquery2.default)('input[data-abide-validator*=maxLength], textarea[data-abide-validator*=maxLength], input[length], textarea[length]').characterCounter();
+	(0, _jquery2.default)('.button-collapse').sideNav();
+
+	// reload plugins
+	(0, _jquery2.default)('select').trigger('change.select2');
+
+	(0, _jquery2.default)(document).off('focus blur', '.tagsinput input');
+	(0, _jquery2.default)(document).on('focus', '.tagsinput input', function (e) {
+
+		var $inputEl = (0, _jquery2.default)(e.target);
+
+		$inputEl.parents('.tagsinput').addClass('is-focused').prev('input').triggerHandler('focus');
+	});
+	(0, _jquery2.default)(document).on('blur', '.tagsinput input', function (e) {
+
+		var $inputEl = (0, _jquery2.default)(e.target);
+
+		$inputEl.parents('.tagsinput').removeClass('is-focused');
+	});
+};
+
+}).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
+},{"./animated":353,"./helpers/Misc":356}],358:[function(require,module,exports){
 "use strict";
 
 Object.defineProperty(exports, "__esModule", {
@@ -28138,11 +30183,10 @@ var IndexPage = function IndexPage() {
     { className: "home" },
     "Pagina principal"
   );
-};
-
+}; // resources/assets/js/pages/indexpage.js
 exports.default = IndexPage;
 
-},{"react":336}],356:[function(require,module,exports){
+},{"react":336}],359:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -28166,10 +30210,10 @@ var Layout = function Layout(_ref) {
     { className: 'layout-components' },
     (0, _reactRouterConfig.renderRoutes)(route.routes)
   );
-}; // resources/assets/js/components/layout.js
+}; // resources/assets/js/pages/layout.js
 exports.default = Layout;
 
-},{"react":336,"react-router-config":283,"react-router-dom":297}],357:[function(require,module,exports){
+},{"react":336,"react-router-config":283,"react-router-dom":297}],360:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -28182,7 +30226,7 @@ var _react2 = _interopRequireDefault(_react);
 
 var _reactRouterDom = require('react-router-dom');
 
-var _button = require('./button');
+var _button = require('../components/button');
 
 var _button2 = _interopRequireDefault(_button);
 
@@ -28192,6 +30236,7 @@ var _reactNoSsr2 = _interopRequireDefault(_reactNoSsr);
 
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
+// resources/assets/js/pages/messaging.js
 var Loading = function Loading() {
 	return _react2.default.createElement(
 		'span',
@@ -28220,7 +30265,7 @@ var Messaging = function Messaging() {
 
 exports.default = Messaging;
 
-},{"./button":354,"react":336,"react-no-ssr":267,"react-router-dom":297}],358:[function(require,module,exports){
+},{"../components/button":355,"react":336,"react-no-ssr":267,"react-router-dom":297}],361:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -28235,8 +30280,8 @@ var _reactRouterDom = require('react-router-dom');
 
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
-// resources/assets/js/components/notfoundpage.js
-var NotFoundPage = function NotFoundPage() {
+// resources/assets/js/components/notfound.js
+var NotFound = function NotFound() {
 	return _react2.default.createElement(_reactRouterDom.Route, { render: function render(_ref) {
 			var staticContext = _ref.staticContext;
 
@@ -28269,9 +30314,9 @@ var NotFoundPage = function NotFoundPage() {
 		} });
 };
 
-exports.default = NotFoundPage;
+exports.default = NotFound;
 
-},{"react":336,"react-router-dom":297}],359:[function(require,module,exports){
+},{"react":336,"react-router-dom":297}],362:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -28292,35 +30337,542 @@ exports.default = function () {
 	);
 };
 
-},{"react":336}],360:[function(require,module,exports){
+},{"react":336}],363:[function(require,module,exports){
+"use strict";
+
+Object.defineProperty(exports, "__esModule", {
+	value: true
+});
+
+var _react = require("react");
+
+var _react2 = _interopRequireDefault(_react);
+
+function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
+
+var Payment = function Payment() {
+	return _react2.default.createElement(
+		"section",
+		{ id: "payment-wrapper" },
+		_react2.default.createElement(
+			"div",
+			{ className: "row" },
+			_react2.default.createElement(
+				"div",
+				{ className: "small-12 columns" },
+				_react2.default.createElement(
+					"h2",
+					{ className: "lighter-header black-text" },
+					"Confirmaci\xF3n y m\xE9todo de pago"
+				),
+				_react2.default.createElement("hr", { className: "h-hollow-top" })
+			)
+		),
+		_react2.default.createElement(
+			"div",
+			{ className: "payment-confirm-content" },
+			_react2.default.createElement(
+				"div",
+				{ className: "row" },
+				_react2.default.createElement(
+					"div",
+					{ className: "medium-6 columns" },
+					_react2.default.createElement(
+						"div",
+						{ className: "panel-payment-detail panel-content radius" },
+						_react2.default.createElement(
+							"label",
+							{ className: "label title text-dmd gray-dark-text" },
+							"Has elegido"
+						),
+						_react2.default.createElement(
+							"h4",
+							{ className: "inst-color-secondary" },
+							"Programaci\xF3n de Android desde Cero +35 horas"
+						),
+						_react2.default.createElement(
+							"span",
+							{ className: "gray-base-text heavy-text text-xbg" },
+							"$289.900"
+						),
+						_react2.default.createElement("hr", null),
+						_react2.default.createElement(
+							"label",
+							{ className: "label title text-dmd gray-dark-text" },
+							"Incluye:"
+						),
+						_react2.default.createElement(
+							"ul",
+							{ className: "list-info-data no-bullet" },
+							_react2.default.createElement(
+								"li",
+								null,
+								_react2.default.createElement("i", { className: "mdi mdi-video mdi-14 gray-dark gutter-right" }),
+								_react2.default.createElement(
+									"span",
+									{ className: "dark-text text-sm" },
+									"1 hora de video bajo demanda"
+								)
+							),
+							_react2.default.createElement(
+								"li",
+								null,
+								_react2.default.createElement("i", { className: "mdi mdi-pen mdi-14 gray-dark gutter-right" }),
+								_react2.default.createElement(
+									"span",
+									{ className: "dark-text text-sm" },
+									"1 art\xEDculo"
+								)
+							),
+							_react2.default.createElement(
+								"li",
+								null,
+								_react2.default.createElement("i", { className: "mdi mdi-account-card-details mdi-14 gray-dark gutter-right" }),
+								_react2.default.createElement(
+									"span",
+									{ className: "dark-text text-sm" },
+									"Acceso de por vida"
+								)
+							),
+							_react2.default.createElement(
+								"li",
+								null,
+								_react2.default.createElement("i", { className: "mdi mdi-cellphone-android mdi-14 gray-dark gutter-right" }),
+								_react2.default.createElement(
+									"span",
+									{ className: "dark-text text-sm" },
+									"Acceso en dispositivos m\xF3viles y TV"
+								)
+							),
+							_react2.default.createElement(
+								"li",
+								null,
+								_react2.default.createElement("i", { className: "mdi mdi-certificate mdi-14 gray-dark gutter-right" }),
+								_react2.default.createElement(
+									"span",
+									{ className: "dark-text text-sm" },
+									"Certificado de finalizaci\xF3n"
+								)
+							)
+						)
+					),
+					_react2.default.createElement(
+						"div",
+						{ className: "panel-payment-resumen panel-content with-title radius" },
+						_react2.default.createElement(
+							"h6",
+							{ className: "title-panel gray-dark-text thin-header" },
+							"Resumen"
+						),
+						_react2.default.createElement(
+							"table",
+							{ className: "table-content" },
+							_react2.default.createElement(
+								"tbody",
+								null,
+								_react2.default.createElement(
+									"tr",
+									null,
+									_react2.default.createElement(
+										"td",
+										{ className: "black-text normal-text text-sm" },
+										"Programaci\xF3n de Android desde Cero +35 horas"
+									),
+									_react2.default.createElement(
+										"td",
+										{ className: "black-text normal-text text-sm text-right" },
+										"$289.900"
+									)
+								),
+								_react2.default.createElement(
+									"tr",
+									null,
+									_react2.default.createElement(
+										"td",
+										{ className: "black-text normal-text text-sm" },
+										"Total"
+									),
+									_react2.default.createElement(
+										"td",
+										{ className: "inst-color-secondary normal-text text-sm text-right" },
+										"$289.900"
+									)
+								)
+							)
+						)
+					)
+				),
+				_react2.default.createElement(
+					"div",
+					{ className: "medium-6 columns" },
+					_react2.default.createElement(
+						"form",
+						{ action: "" },
+						_react2.default.createElement(
+							"div",
+							{ className: "panel-payment-billing panel-content radius" },
+							_react2.default.createElement(
+								"label",
+								{ className: "label title text-dmd gray-dark-text" },
+								"Datos de facturaci\xF3n"
+							),
+							_react2.default.createElement(
+								"div",
+								{ className: "row" },
+								_react2.default.createElement(
+									"div",
+									{ className: "small-12 columns input-field" },
+									_react2.default.createElement("input", { type: "text", id: "nombre", className: "validate" }),
+									_react2.default.createElement(
+										"label",
+										{ htmlFor: "nombre" },
+										"Nombre"
+									)
+								)
+							),
+							_react2.default.createElement(
+								"div",
+								{ className: "row" },
+								_react2.default.createElement(
+									"div",
+									{ className: "small-12 columns input-field" },
+									_react2.default.createElement("input", { type: "text", id: "direccion", className: "validate" }),
+									_react2.default.createElement(
+										"label",
+										{ htmlFor: "direccion" },
+										"Direcci\xF3n"
+									)
+								)
+							),
+							_react2.default.createElement(
+								"div",
+								{ className: "row" },
+								_react2.default.createElement(
+									"div",
+									{ className: "tablet-6 columns input-field" },
+									_react2.default.createElement("input", { type: "text", id: "telefono", className: "validate" }),
+									_react2.default.createElement(
+										"label",
+										{ htmlFor: "telefono" },
+										"Tel\xE9fono"
+									)
+								),
+								_react2.default.createElement(
+									"div",
+									{ className: "tablet-6 columns input-field" },
+									_react2.default.createElement("input", { type: "text", id: "email", className: "validate" }),
+									_react2.default.createElement(
+										"label",
+										{ htmlFor: "email" },
+										"Email"
+									)
+								)
+							),
+							_react2.default.createElement(
+								"div",
+								{ className: "row" },
+								_react2.default.createElement(
+									"div",
+									{ className: "tablet-6 columns input-field" },
+									_react2.default.createElement(
+										"select",
+										{ className: "", defaultValue: "" },
+										_react2.default.createElement(
+											"option",
+											{ value: "", disabled: true },
+											"Tipo de identificaci\xF3n"
+										),
+										_react2.default.createElement(
+											"option",
+											{ value: "1" },
+											"opt 1"
+										),
+										_react2.default.createElement(
+											"option",
+											{ value: "2" },
+											"opt 2"
+										),
+										_react2.default.createElement(
+											"option",
+											{ value: "3" },
+											"opt 3"
+										)
+									)
+								),
+								_react2.default.createElement(
+									"div",
+									{ className: "tablet-6 columns input-field" },
+									_react2.default.createElement("input", { type: "text", id: "numero_identificacion" }),
+									_react2.default.createElement(
+										"label",
+										{ htmlFor: "numero_identificacion" },
+										"N\xFAmero"
+									)
+								)
+							),
+							_react2.default.createElement(
+								"div",
+								{ className: "row" },
+								_react2.default.createElement(
+									"div",
+									{ className: "tablet-6 columns input-field" },
+									_react2.default.createElement(
+										"select",
+										{ className: "browser-default", defaultValue: "" },
+										_react2.default.createElement(
+											"option",
+											{ value: "", disabled: true },
+											"Pa\xEDs"
+										),
+										_react2.default.createElement(
+											"option",
+											{ value: "1" },
+											"opt 1"
+										),
+										_react2.default.createElement(
+											"option",
+											{ value: "2" },
+											"opt 2"
+										),
+										_react2.default.createElement(
+											"option",
+											{ value: "3" },
+											"opt 3"
+										)
+									)
+								),
+								_react2.default.createElement(
+									"div",
+									{ className: "tablet-6 columns input-field" },
+									_react2.default.createElement(
+										"select",
+										{ className: "browser-default", defaultValue: "" },
+										_react2.default.createElement(
+											"option",
+											{ value: "", disabled: true },
+											"Ciudad"
+										),
+										_react2.default.createElement(
+											"option",
+											{ value: "1" },
+											"opt 1"
+										),
+										_react2.default.createElement(
+											"option",
+											{ value: "2" },
+											"opt 2"
+										),
+										_react2.default.createElement(
+											"option",
+											{ value: "3" },
+											"opt 3"
+										)
+									)
+								)
+							)
+						),
+						_react2.default.createElement(
+							"div",
+							{ className: "panel-payment-mode panel-content radius" },
+							_react2.default.createElement(
+								"label",
+								{ className: "label title text-dmd gray-dark-text" },
+								"Medio de pago"
+							),
+							_react2.default.createElement(
+								"div",
+								{ className: "row" },
+								_react2.default.createElement(
+									"div",
+									{ className: "small-12 columns" },
+									_react2.default.createElement(
+										"ul",
+										{ className: "list-info-data no-bullet" },
+										_react2.default.createElement(
+											"li",
+											null,
+											_react2.default.createElement("input", { type: "radio", name: "payment_mode", id: "credit_card_mode", className: "with-gap", defaultChecked: true }),
+											_react2.default.createElement(
+												"label",
+												{ htmlFor: "credit_card_mode", style: { height: 'auto' } },
+												_react2.default.createElement("img", { src: "https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/general/aprende-payment-cards.png", alt: "Tarjeta de credito" })
+											)
+										),
+										_react2.default.createElement(
+											"li",
+											null,
+											_react2.default.createElement("input", { type: "radio", name: "payment_mode", id: "paypal_mode", className: "with-gap" }),
+											_react2.default.createElement(
+												"label",
+												{ htmlFor: "paypal_mode" },
+												"Paypal"
+											)
+										),
+										_react2.default.createElement(
+											"li",
+											null,
+											_react2.default.createElement("input", { type: "radio", name: "payment_mode", id: "bank_deposit_mode", className: "with-gap" }),
+											_react2.default.createElement(
+												"label",
+												{ htmlFor: "bank_deposit_mode" },
+												"Dep\xF3sito bancario"
+											)
+										)
+									)
+								)
+							),
+							_react2.default.createElement(
+								"div",
+								{ className: "row" },
+								_react2.default.createElement(
+									"div",
+									{ className: "tablet-6 columns input-field" },
+									_react2.default.createElement("input", { type: "text", id: "numero_tarjeta" }),
+									_react2.default.createElement(
+										"label",
+										{ htmlFor: "numero_tarjeta" },
+										"N\xFAmero de la tarjeta"
+									)
+								),
+								_react2.default.createElement(
+									"div",
+									{ className: "tablet-6 columns input-field" },
+									_react2.default.createElement("input", { type: "text", id: "nombre_usuario_tarjeta" }),
+									_react2.default.createElement(
+										"label",
+										{ htmlFor: "nombre_usuario_tarjeta" },
+										"Nombre como aparece en la tarjeta"
+									)
+								)
+							),
+							_react2.default.createElement(
+								"div",
+								{ className: "row" },
+								_react2.default.createElement(
+									"div",
+									{ className: "tablet-6 columns input-field" },
+									_react2.default.createElement("input", { type: "text", id: "numero_seguridad_tarjeta" }),
+									_react2.default.createElement(
+										"label",
+										{ htmlFor: "numero_seguridad_tarjeta" },
+										"N\xFAmero de seguridad"
+									)
+								),
+								_react2.default.createElement(
+									"div",
+									{ className: "tablet-6 columns input-field" },
+									_react2.default.createElement(
+										"label",
+										{ className: "active gray-dark-text" },
+										"Fecha de vencimiento"
+									),
+									_react2.default.createElement(
+										"div",
+										{ className: "row" },
+										_react2.default.createElement(
+											"div",
+											{ className: "medium-6 columns" },
+											_react2.default.createElement("input", { type: "text", id: "mes_fecha_vence", placeholder: "01" })
+										),
+										_react2.default.createElement(
+											"div",
+											{ className: "medium-6 columns" },
+											_react2.default.createElement("input", { type: "text", id: "anio_fecha_vence", placeholder: "2017" })
+										)
+									)
+								)
+							),
+							_react2.default.createElement(
+								"div",
+								{ className: "row" },
+								_react2.default.createElement(
+									"div",
+									{ className: "small-12 columns" },
+									_react2.default.createElement(
+										"p",
+										{ className: "save-section" },
+										_react2.default.createElement("input", { type: "checkbox", id: "terms_conditions_payment", className: "filled-in" }),
+										_react2.default.createElement(
+											"label",
+											{ htmlFor: "terms_conditions_payment" },
+											"Acepto los ",
+											_react2.default.createElement(
+												"a",
+												{ href: "#" },
+												"t\xE9rminos y condiciones"
+											)
+										)
+									)
+								)
+							),
+							_react2.default.createElement(
+								"div",
+								{ className: "row align-middle" },
+								_react2.default.createElement(
+									"div",
+									{ className: "mobile-6 tablet-4 columns" },
+									_react2.default.createElement(
+										"a",
+										{ className: "button small sky-blue radius btn-bold expand btn-clean-margin" },
+										"Pagar"
+									)
+								),
+								_react2.default.createElement(
+									"div",
+									{ className: "mobile-6 tablet-8 columns" },
+									_react2.default.createElement(
+										"p",
+										{ className: "clean-bottom text-xsm gray-dark-text" },
+										_react2.default.createElement("i", { className: "mdi mdi-lock mdi-14 vcenter gutter-right" }),
+										"Pago seguro"
+									)
+								)
+							)
+						)
+					)
+				)
+			)
+		)
+	);
+}; // resources/assets/js/pages/purchase.js
+exports.default = Payment;
+
+},{"react":336}],364:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
 	value: true
 });
 
-var _layout = require('../components/layout');
+var _layout = require('../pages/layout');
 
 var _layout2 = _interopRequireDefault(_layout);
 
-var _indexpage = require('../components/indexpage');
+var _indexpage = require('../pages/indexpage');
 
 var _indexpage2 = _interopRequireDefault(_indexpage);
 
-var _messaging = require('../components/messaging');
+var _messaging = require('../pages/messaging');
 
 var _messaging2 = _interopRequireDefault(_messaging);
 
-var _notfoundpage = require('../components/notfoundpage');
+var _payment = require('../pages/payment');
 
-var _notfoundpage2 = _interopRequireDefault(_notfoundpage);
+var _payment2 = _interopRequireDefault(_payment);
 
-var _otra = require('../components/otra');
+var _notfound = require('../pages/notfound');
+
+var _notfound2 = _interopRequireDefault(_notfound);
+
+var _otra = require('../pages/otra');
 
 var _otra2 = _interopRequireDefault(_otra);
 
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
+// resources/assets/js/routers/reactroutes.js
+
+// Page components
 var routes = [{ component: _layout2.default,
 	routes: [
 	// {
@@ -28332,18 +30884,20 @@ var routes = [{ component: _layout2.default,
 		path: '/messaging',
 		component: _messaging2.default
 	}, {
+		path: '/comprar',
+		component: _payment2.default
+	}, {
 		path: '/otra',
 		component: _otra2.default
 	}, {
 		path: '*',
-		component: _notfoundpage2.default
+		component: _notfound2.default
 	}]
-}]; // resources/assets/js/routers/reactroutes.js
+}];
 
-// Components
 exports.default = routes;
 
-},{"../components/indexpage":355,"../components/layout":356,"../components/messaging":357,"../components/notfoundpage":358,"../components/otra":359}],361:[function(require,module,exports){
+},{"../pages/indexpage":358,"../pages/layout":359,"../pages/messaging":360,"../pages/notfound":361,"../pages/otra":362,"../pages/payment":363}],365:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -28359,9 +30913,18 @@ Object.defineProperty(exports, 'messaging', {
   }
 });
 
+var _payment = require('./payment');
+
+Object.defineProperty(exports, 'payment', {
+  enumerable: true,
+  get: function get() {
+    return _interopRequireDefault(_payment).default;
+  }
+});
+
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
-},{"./messaging":362}],362:[function(require,module,exports){
+},{"./messaging":366,"./payment":367}],366:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -28386,12 +30949,38 @@ function reducer() {
 	}
 }
 
-},{"isomorphic-fetch":119}],363:[function(require,module,exports){
+},{"isomorphic-fetch":119}],367:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
-  value: true
+	value: true
 });
+exports.default = reducer;
+// resources/assets/js/stores/purchase.js
+
+var initialState = {
+	items: []
+};
+
+// actions type
+var type = exports.type = {
+	ADD_ITEM: 'ADD_ITEM'
+};
+
+function reducer() {
+	var state = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : initialState;
+	var action = arguments[1];
+
+	return state;
+}
+
+},{}],368:[function(require,module,exports){
+'use strict';
+
+Object.defineProperty(exports, "__esModule", {
+	value: true
+});
+exports.default = factoryStore;
 
 var _redux = require('redux');
 
@@ -28410,16 +30999,16 @@ function _interopRequireWildcard(obj) { if (obj && obj.__esModule) { return obj;
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
 // resources/assets/js/stores/store.js
-
 var rootReducer = (0, _redux.combineReducers)(reducers);
 
 // reducers
+function factoryStore(initialData) {
 
+	var store = (0, _redux.createStore)(rootReducer, initialData, (0, _redux.applyMiddleware)(_reduxThunk2.default));
 
-var store = (0, _redux.createStore)(rootReducer, undefined, (0, _redux.applyMiddleware)(_reduxThunk2.default));
+	return store;
+}
 
-exports.default = store;
-
-},{"./":361,"redux":344,"redux-devtools-extension":337,"redux-thunk":338}]},{},[353]);
+},{"./":365,"redux":344,"redux-devtools-extension":337,"redux-thunk":338}]},{},[354]);
 
 //# sourceMappingURL=bundle.js.map

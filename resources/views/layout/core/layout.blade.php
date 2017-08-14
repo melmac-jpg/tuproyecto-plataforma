@@ -82,7 +82,6 @@
 				{{-- Templates Js --}}
 				@include('layout.core.templates')
 				@include ('core.notification.templates')
-
 				{{-- Modal base --}}
 				@include('public.modalbase')
 			</section>
@@ -95,7 +94,6 @@
 			@endif  --}}
 
 			<a class="exit-off-canvas"></a>
-
 		</div>
 
 		@if (Auth::check())
@@ -112,7 +110,6 @@
 
 	<script src="{{ elixir('js/vendor/vendor.min.js') }}"></script>
 	<script src="{{ elixir('js/app.min.js') }}"></script>
-	<script src="{{ elixir('js/bundle.js') }}"></script>
 
 	@if (Auth::check() && $app->environment('production'))
 		{{-- Realtime script --}}

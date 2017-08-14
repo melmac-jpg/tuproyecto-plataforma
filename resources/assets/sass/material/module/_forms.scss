@@ -322,6 +322,7 @@
 		}
 	}
 }
+
 // Materialize form style
 .check-succes {
 	margin: {
@@ -821,6 +822,7 @@ form {
 	.input-field {
 		label {
 			top: 0.5rem;
+			font-size: rem-calc(14);
 		}
 	}
 
@@ -841,6 +843,7 @@ form {
 				&.dropdown-content {
 					white-space: nowrap;
 					width: auto !important;
+					opacity: 1 !important;
 				}
 			}
 		}
@@ -852,6 +855,7 @@ form {
 				&.dropdown-content {
 					white-space: nowrap;
 					width: auto !important;
+					opacity: 1 !important;
 				}
 			}
 		}

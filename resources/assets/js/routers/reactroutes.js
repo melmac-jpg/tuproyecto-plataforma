@@ -1,11 +1,12 @@
 // resources/assets/js/routers/reactroutes.js
 
-// Components
-import Layout from '../components/layout';
-import IndexPage from '../components/indexpage';
-import Messaging from '../components/messaging';
-import NotFoundPage from '../components/notfoundpage';
-import Otra from '../components/otra';
+// Page components
+import Layout from '../pages/layout';
+import IndexPage from '../pages/indexpage';
+import Messaging from '../pages/messaging';
+import Payment from '../pages/payment';
+import NotFoundPage from '../pages/notfound';
+import Otra from '../pages/otra';
 
 const routes = [
 	{	component: Layout,
@@ -18,6 +19,10 @@ const routes = [
 			{
 				path: '/messaging',
 				component: Messaging
+			},
+			{
+				path: '/comprar',
+				component: Payment
 			},
 			{
 				path: '/otra',

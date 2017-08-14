@@ -161,7 +161,7 @@ var app = app || {};
 				$elCounter.insertAfter($el);
 			});
 
-			// Initialize Materialize field form
+			// Initialize Materialize form fields
 			Materialize.updateTextFields();
 			$('select').material_select();
 			$('textarea.materialize-textarea').trigger('autoresize');

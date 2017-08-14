@@ -596,7 +596,7 @@ span {
 .label {
 	&.single {
 		@include label($bg: transparent);
-		color: $gray-base;
+		color: $gray-dark;
 		padding: {
 			left: 0px;
 		}

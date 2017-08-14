@@ -214,7 +214,7 @@
 				event.preventDefault();
 
 				var $toggleMenu = $(this),
-					$topMenuOpts = $('#topmenu-main-options');
+					$topMenuOpts = $('#topmenu-main-options'),
 					isActive = $toggleMenu.hasClass('active');
 
 				$toggleMenu.toggleClass('active', !isActive);
@@ -240,11 +240,28 @@
 		}
 	};
 
-	//Initialize animated components
-	//-----------------------
-	$(function() {
-		window.initAnimated = new InitAnimated();
-		window.initAnimated.initialize();
-	});
+	/**
+     * Expose the class either via AMD, CommonJS or the global object
+     */
+    if (typeof define === 'function' && define.amd) {
+        define(function () {
+            return InitAnimated;
+        });
+    }
+    else if (typeof module === 'object' && module.exports){
+        module.exports = InitAnimated;
+    }
+    else {
+    	//Initialize animated components
+		//------------------------------
+		$(function() {
+	    	window.initAnimated = new InitAnimated();
+			window.initAnimated.initialize();
+		});
+    }
 
-})(jQuery, this, this.document);
+})(
+	(this && this.jQuery) || require('jquery'),
+	this || global,
+	(this && this.document) || global.document
+);

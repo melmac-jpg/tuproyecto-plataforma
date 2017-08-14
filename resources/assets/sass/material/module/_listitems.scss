@@ -290,7 +290,7 @@ ul.list-info-data {
 
 		&:not(:last-of-type){
 			padding: {
-				bottom: rem-calc(5);
+				bottom: rem-calc(8);
 			}
 		}
 	}
@@ -537,7 +537,7 @@ ul.settings-section-browse {
 									left: -100%;
 									right: -100%;
 									margin: 0 auto !important;
-									@include translate(0);
+									@include translate(0, 0);
 								}
 							}
 						}

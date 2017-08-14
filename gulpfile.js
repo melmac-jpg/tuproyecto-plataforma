@@ -95,6 +95,26 @@ var PATHS = {
 			'initlanding.js',
 			'animated.js'
   	],
+  	thirdParty: [
+  		libsPath +'/jquery/dist/jquery.js',
+  		libsPath +'/foundation/js/foundation.js',
+  		libsPath +'/Materialize/js/initial.js',
+		 	libsPath +'/Materialize/js/global.js',
+		 	libsPath +'/Materialize/js/animation.js',
+		 	libsPath +'/Materialize/js/waves.js',
+		 	libsPath +'/Materialize/js/buttons.js',
+		 	libsPath +'/Materialize/js/dropdown.js',
+		 	libsPath +'/Materialize/js/character_counter.js',
+		 	libsPath +'/Materialize/js/velocity.min.js',
+		 	libsPath +'/Materialize/js/forms.js',
+		 	libsPath +'/Materialize/js/cards.js',
+		 	libsPath +'/Materialize/js/scrollspy.js',
+		 	libsPath +'/Materialize/js/hammer.min.js',
+		 	libsPath +'/Materialize/js/jquery.hammer.js',
+		 	libsPath +'/Materialize/js/slider.js',
+		 	libsPath +'/Materialize/js/collapsible.js',
+		 	libsPath +'/Materialize/js/sideNav.js'
+  	],
   	vendorApp: [
   		libsPath +'/jquery/dist/jquery.js',
 	 		libsPath +'/jquery-ui/ui/core.js',
@@ -691,6 +711,8 @@ PATHS.copy[libsPath +'/mediaelement/build/*.{png,gif}'] = elixir.config.publicPa
 //move jQuery ui images to public/img/jquery-ui/ directory
 PATHS.copy[libsPath +'/jquery-ui/themes/base/images/**.png'] = elixir.config.publicPath +'/img/jquery.ui/';
 
+PATHS.copy[libsPath +'/fine-uploader/dist/edit.gif'] = elixir.config.publicPath +'/css/edit.gif';
+
 // javascript
 // ----------
 // move extra for jquery.inputmask
@@ -732,6 +754,9 @@ elixir(function (mix) {
 			)
 			.scripts(PATHS.javascript['app'],
 				elixir.config.publicPath +'/js/app.min.js'
+			)
+			.scripts(PATHS.javascript['thirdParty'],
+				elixir.config.publicPath +'/js/vendor/third-party.js'
 			);
 		}
 		mix.scripts( libsPath + '/foundation/js/vendor/modernizr.js', elixir.config.publicPath +'/js/vendor/modernizr.min.js');
@@ -830,6 +855,7 @@ elixir(function (mix) {
   	'js/landing.min.js',
   	'js/vendor/vendor-landing.min.js',
   	'js/vendor/vendor.min.js',
+  	'js/vendor/third-party.js',
   	'js/bundle.js',
   	'js/realtime.app.js'
   ]);
