@@ -831,7 +831,7 @@ elixir(function (mix) {
 			}
 		});
 		elixir.config.js.browserify.transformers.push({ name: 'uglifyify' });
-		elixir.config.js.browserify.plugis.push({ name: 'bundle-collapser/plugin' });
+		elixir.config.js.browserify.plugins.push({ name: 'bundle-collapser/plugin' });
 	}
 
 	// run if --realtime flag was passed
