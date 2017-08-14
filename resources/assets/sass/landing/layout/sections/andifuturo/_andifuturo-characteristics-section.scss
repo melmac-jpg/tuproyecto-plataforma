@@ -1,15 +1,23 @@
 %andifuturo-characteristics-section {
 	#andifuturo-characteristics-section {
+		background-color: $moon;
 		position: relative;
 
 		.title-section-land {
-			color: $white;
+			color: $black;
 		}
 
 		.intro-boxes {
-			background-color: transparent;
-			padding-top: rem-calc(10);
-			padding-bottom: rem-calc(10);
+			background-color: $vapor;
+			padding: rem-calc(34 34);
+			border: 1px solid $silver;
+			@include transition(all ease-out 300ms);
+
+			&:hover {
+				background-color: $white;
+
+			}
+
 
 			.description-box {
 				height: 138px;
@@ -17,37 +25,24 @@
   			width:100%;
 
 				.text-intro-boxes {
-					font-weight: 100;
-					color: $white;
+					font-weight: 300;
+					margin-bottom: 0;
 				}
 			}
+
+			@media #{$tablet-only}, #{$small-only},#{$mobile-only} {
+				.description-box {
+					height: auto;
+
+					.text-paragraph-medium {
+						height: auto;
+					}
+				}
+			}
+
 
 			.andifuturo-intro-icons {
-				font-size: rem-calc(86);
-				color: $andifuturo-bright-blue-color;
-				margin-bottom: rem-calc(20);
-			}
-			@media #{$tablet-only}, #{$small-only}, #{$mobile-only} {
-				.andifuturo-intro-icons {
-					margin-bottom: rem-calc(10);
-					font-size: rem-calc(60);
-				}
-
-				.description-box {
-					height: 88px;
-
-					.text-paragraph-normal {
-						margin-bottom: 0;
-					}
-				}
-			}
-			@media #{$mobile-only} {
-				.description-box {
-					height: 70px;
-					.text-paragraph-normal {
-						font-size: rem-calc(16);
-					}
-				}
+				margin-bottom: rem-calc(30);
 			}
 
 			.view-more-cta {

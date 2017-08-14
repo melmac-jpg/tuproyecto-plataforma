@@ -23036,10 +23036,10 @@ ul.pagination {
   /* line 974, ../../resources/assets/sass/site/_base.scss */
   .next-events-top-section table.data-info-events a {
     color: #000000; }
-    /* line 21, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+    /* line 21, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
     .next-events-top-section table.data-info-events a:focus {
       color: #555555; }
-    /* line 24, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+    /* line 24, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
     .next-events-top-section table.data-info-events a:hover {
       color: #555555; }
   /* line 978, ../../resources/assets/sass/site/_base.scss */
@@ -24279,13 +24279,13 @@ ul.pagination {
   .description-wysiwyg a {
     color: #001FF4;
     text-decoration: none; }
-    /* line 18, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+    /* line 18, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
     .description-wysiwyg a:visited {
       color: #750149; }
-    /* line 24, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+    /* line 24, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
     .description-wysiwyg a:hover {
       color: #001FF4; }
-    /* line 4, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+    /* line 4, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
     .description-wysiwyg a:hover, .description-wysiwyg a:focus {
       text-decoration: underline; }
 
@@ -24323,10 +24323,10 @@ ul.pagination {
     text-decoration: none;
     text-decoration: underline;
     cursor: auto; }
-    /* line 18, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+    /* line 18, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
     .wysiwyg-container .wysiwyg-editor a:visited {
       color: #3199D3; }
-    /* line 4, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+    /* line 4, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
     .wysiwyg-container .wysiwyg-editor a:hover, .wysiwyg-container .wysiwyg-editor a:focus {
       text-decoration: underline; }
 
@@ -24931,7 +24931,7 @@ input.wysiwyg-input {
       color: #999999 !important;
       font-weight: 200;
       text-decoration: none; }
-      /* line 4, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+      /* line 4, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
       .tp-dropdown .drop-footer a:hover, .tp-dropdown .drop-footer a:focus {
         text-decoration: underline; }
   /* line 2248, ../../resources/assets/sass/site/_base.scss */
@@ -28151,38 +28151,38 @@ span.linear-span {
 .paragraph-hpadding-right, .paragraph-hpadding-both {
   padding-right: 1.25rem; }
 
-/* line 4, ../../resources/assets/sass/landing/base/_typography.scss */
+/* line 5, ../../resources/assets/sass/landing/base/_typography.scss */
 .paragraph-hpadding-left, .paragraph-hpadding-both {
   padding-left: 1.25rem; }
 
-/* line 12, ../../resources/assets/sass/landing/base/_typography.scss */
+/* line 14, ../../resources/assets/sass/landing/base/_typography.scss */
 .paragraph-vpadding-top, .paragraph-vpadding-both {
   padding-top: 1.25rem; }
 
-/* line 15, ../../resources/assets/sass/landing/base/_typography.scss */
+/* line 18, ../../resources/assets/sass/landing/base/_typography.scss */
 .paragraph-vpadding-bottom, .paragraph-vpadding-both {
   padding-bottom: 1.25rem; }
 
-/* line 25, ../../resources/assets/sass/landing/base/_typography.scss */
+/* line 29, ../../resources/assets/sass/landing/base/_typography.scss */
 .title-large {
   font-weight: 300;
   font-size: 2rem;
   margin-bottom: 1.875rem;
   color: #555555; }
 
-/* line 31, ../../resources/assets/sass/landing/base/_typography.scss */
+/* line 36, ../../resources/assets/sass/landing/base/_typography.scss */
 .title-medium {
   font-weight: 300;
   font-size: 1.75rem;
   color: #555555; }
 
-/* line 36, ../../resources/assets/sass/landing/base/_typography.scss */
+/* line 42, ../../resources/assets/sass/landing/base/_typography.scss */
 .title-small {
   font-weight: 300;
   font-size: 1.375rem;
   color: #555555; }
 
-/* line 42, ../../resources/assets/sass/landing/base/_typography.scss */
+/* line 48, ../../resources/assets/sass/landing/base/_typography.scss */
 .text-paragraph-large {
   color: #777777;
   font-weight: 200;
@@ -28190,7 +28190,7 @@ span.linear-span {
   line-height: 1.5;
   margin-bottom: 1.875rem; }
 
-/* line 50, ../../resources/assets/sass/landing/base/_typography.scss */
+/* line 56, ../../resources/assets/sass/landing/base/_typography.scss */
 .text-paragraph-normal {
   color: #777777;
   font-weight: 200;
@@ -28198,7 +28198,7 @@ span.linear-span {
   line-height: 1.5;
   margin-bottom: 1.875rem; }
 
-/* line 58, ../../resources/assets/sass/landing/base/_typography.scss */
+/* line 64, ../../resources/assets/sass/landing/base/_typography.scss */
 .text-paragraph-medium {
   color: #777777;
   font-weight: 200;
@@ -28206,7 +28206,7 @@ span.linear-span {
   line-height: 1.5;
   margin-bottom: 1.875rem; }
 
-/* line 65, ../../resources/assets/sass/landing/base/_typography.scss */
+/* line 72, ../../resources/assets/sass/landing/base/_typography.scss */
 .text-paragraph-small {
   color: #777777;
   font-weight: 200;
@@ -44484,25 +44484,25 @@ form input, form textarea, form select {
   /* line 456, ../../resources/assets/sass/material/module/_forms.scss */
   form input:focus, form textarea:focus, form select:focus {
     outline: none; }
-  /* line 61, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 61, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:-moz-placeholder, form textarea:-moz-placeholder, form select:-moz-placeholder {
     font-size: 0.875rem;
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 64, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 64, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input::-moz-placeholder, form textarea::-moz-placeholder, form select::-moz-placeholder {
     font-size: 0.875rem;
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 67, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 67, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:-ms-input-placeholder, form textarea:-ms-input-placeholder, form select:-ms-input-placeholder {
     font-size: 0.875rem;
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 56, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 56, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input::-webkit-input-placeholder, form textarea::-webkit-input-placeholder, form select::-webkit-input-placeholder {
     font-size: 0.875rem;
     font-weight: 200;
@@ -49248,7 +49248,7 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
   /* line 51, ../../resources/assets/sass/landing/module/_modals.scss */
   #modal-login-email ul.links-recoverpass > li a {
     text-decoration: none; }
-    /* line 4, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+    /* line 4, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
     #modal-login-email ul.links-recoverpass > li a:hover, #modal-login-email ul.links-recoverpass > li a:focus {
       text-decoration: underline; }
 
@@ -49608,8 +49608,8 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
           content: none; }
       /* line 213, ../../resources/assets/sass/landing/module/_slicks.scss */
       .slick-slider-banner .slick-dots li.slick-active button {
-        background-color: #DD0065;
-        border: 2px solid #DD0065; }
+        background-color: #56D1E6;
+        border: 2px solid #56D1E6; }
   @media only screen and (min-width: 0) and (max-width: 30em), only screen and (max-width: 40em) {
     /* line 224, ../../resources/assets/sass/landing/module/_slicks.scss */
     .slick-slider-banner .slick-slide img {
@@ -56543,58 +56543,133 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
       height: 102px;
       margin-bottom: 0; }
 
+/* line 2, ../../resources/assets/sass/landing/layout/sections/andifuturo/_andifuturo-header.scss */
+#wrapper-land.wrapper-andifuturo #header-land {
+  background-color: rgba(255, 255, 255, 0.9); }
+
 /* line 2, ../../resources/assets/sass/landing/layout/sections/andifuturo/_andifuturo-characteristics-section.scss */
 #wrapper-land.wrapper-andifuturo #main-land #andifuturo-characteristics-section {
+  background-color: #E5E5E5;
   position: relative; }
-  /* line 5, ../../resources/assets/sass/landing/layout/sections/andifuturo/_andifuturo-characteristics-section.scss */
+  /* line 6, ../../resources/assets/sass/landing/layout/sections/andifuturo/_andifuturo-characteristics-section.scss */
   #wrapper-land.wrapper-andifuturo #main-land #andifuturo-characteristics-section .title-section-land {
-    color: #FFFFFF; }
-  /* line 9, ../../resources/assets/sass/landing/layout/sections/andifuturo/_andifuturo-characteristics-section.scss */
+    color: #000000; }
+  /* line 10, ../../resources/assets/sass/landing/layout/sections/andifuturo/_andifuturo-characteristics-section.scss */
   #wrapper-land.wrapper-andifuturo #main-land #andifuturo-characteristics-section .intro-boxes {
-    background-color: transparent;
-    padding-top: 0.625rem;
-    padding-bottom: 0.625rem; }
-    /* line 14, ../../resources/assets/sass/landing/layout/sections/andifuturo/_andifuturo-characteristics-section.scss */
+    background-color: #F6F6F6;
+    padding: 2.125rem 2.125rem;
+    border: 1px solid #EFEFEF;
+    -moz-transition: all 300ms ease-out;
+    -o-transition: all 300ms ease-out;
+    -webkit-transition: all 300ms ease-out;
+    transition: all 300ms ease-out; }
+    /* line 16, ../../resources/assets/sass/landing/layout/sections/andifuturo/_andifuturo-characteristics-section.scss */
+    #wrapper-land.wrapper-andifuturo #main-land #andifuturo-characteristics-section .intro-boxes:hover {
+      background-color: #FFFFFF; }
+    /* line 22, ../../resources/assets/sass/landing/layout/sections/andifuturo/_andifuturo-characteristics-section.scss */
     #wrapper-land.wrapper-andifuturo #main-land #andifuturo-characteristics-section .intro-boxes .description-box {
       height: 138px;
       text-align: center;
       width: 100%; }
-      /* line 19, ../../resources/assets/sass/landing/layout/sections/andifuturo/_andifuturo-characteristics-section.scss */
+      /* line 27, ../../resources/assets/sass/landing/layout/sections/andifuturo/_andifuturo-characteristics-section.scss */
       #wrapper-land.wrapper-andifuturo #main-land #andifuturo-characteristics-section .intro-boxes .description-box .text-intro-boxes {
-        font-weight: 100;
-        color: #FFFFFF; }
-    /* line 25, ../../resources/assets/sass/landing/layout/sections/andifuturo/_andifuturo-characteristics-section.scss */
-    #wrapper-land.wrapper-andifuturo #main-land #andifuturo-characteristics-section .intro-boxes .andifuturo-intro-icons {
-      font-size: 5.375rem;
-      color: #80cfff;
-      margin-bottom: 1.25rem; }
+        font-weight: 300;
+        margin-bottom: 0; }
     @media only screen and (min-width: 40.063em) and (max-width: 61.25em), only screen and (max-width: 40em), only screen and (min-width: 0) and (max-width: 30em) {
-      /* line 31, ../../resources/assets/sass/landing/layout/sections/andifuturo/_andifuturo-characteristics-section.scss */
-      #wrapper-land.wrapper-andifuturo #main-land #andifuturo-characteristics-section .intro-boxes .andifuturo-intro-icons {
-        margin-bottom: 0.625rem;
-        font-size: 3.75rem; }
-      /* line 36, ../../resources/assets/sass/landing/layout/sections/andifuturo/_andifuturo-characteristics-section.scss */
+      /* line 34, ../../resources/assets/sass/landing/layout/sections/andifuturo/_andifuturo-characteristics-section.scss */
       #wrapper-land.wrapper-andifuturo #main-land #andifuturo-characteristics-section .intro-boxes .description-box {
-        height: 88px; }
-        /* line 39, ../../resources/assets/sass/landing/layout/sections/andifuturo/_andifuturo-characteristics-section.scss */
-        #wrapper-land.wrapper-andifuturo #main-land #andifuturo-characteristics-section .intro-boxes .description-box .text-paragraph-normal {
-          margin-bottom: 0; } }
-    @media only screen and (min-width: 0) and (max-width: 30em) {
-      /* line 45, ../../resources/assets/sass/landing/layout/sections/andifuturo/_andifuturo-characteristics-section.scss */
-      #wrapper-land.wrapper-andifuturo #main-land #andifuturo-characteristics-section .intro-boxes .description-box {
-        height: 70px; }
-        /* line 47, ../../resources/assets/sass/landing/layout/sections/andifuturo/_andifuturo-characteristics-section.scss */
-        #wrapper-land.wrapper-andifuturo #main-land #andifuturo-characteristics-section .intro-boxes .description-box .text-paragraph-normal {
-          font-size: 1rem; } }
-    /* line 53, ../../resources/assets/sass/landing/layout/sections/andifuturo/_andifuturo-characteristics-section.scss */
+        height: auto; }
+        /* line 37, ../../resources/assets/sass/landing/layout/sections/andifuturo/_andifuturo-characteristics-section.scss */
+        #wrapper-land.wrapper-andifuturo #main-land #andifuturo-characteristics-section .intro-boxes .description-box .text-paragraph-medium {
+          height: auto; } }
+    /* line 44, ../../resources/assets/sass/landing/layout/sections/andifuturo/_andifuturo-characteristics-section.scss */
+    #wrapper-land.wrapper-andifuturo #main-land #andifuturo-characteristics-section .intro-boxes .andifuturo-intro-icons {
+      margin-bottom: 1.875rem; }
+    /* line 48, ../../resources/assets/sass/landing/layout/sections/andifuturo/_andifuturo-characteristics-section.scss */
     #wrapper-land.wrapper-andifuturo #main-land #andifuturo-characteristics-section .intro-boxes .view-more-cta {
       color: #999999;
       display: block;
       font-weight: 200;
       margin-top: 0; }
-  /* line 61, ../../resources/assets/sass/landing/layout/sections/andifuturo/_andifuturo-characteristics-section.scss */
+  /* line 56, ../../resources/assets/sass/landing/layout/sections/andifuturo/_andifuturo-characteristics-section.scss */
   #wrapper-land.wrapper-andifuturo #main-land #andifuturo-characteristics-section .text-paragraph-medium {
     height: 6rem; }
+
+/* line 2, ../../resources/assets/sass/landing/layout/sections/andifuturo/_andifuturo-stats-numbers.scss */
+#wrapper-land.wrapper-andifuturo #main-land #andifuturo-stats-numbers {
+  background-color: #FFFFFF; }
+  /* line 5, ../../resources/assets/sass/landing/layout/sections/andifuturo/_andifuturo-stats-numbers.scss */
+  #wrapper-land.wrapper-andifuturo #main-land #andifuturo-stats-numbers .title-section-land {
+    color: #000000;
+    font-weight: 400; }
+  /* line 10, ../../resources/assets/sass/landing/layout/sections/andifuturo/_andifuturo-stats-numbers.scss */
+  #wrapper-land.wrapper-andifuturo #main-land #andifuturo-stats-numbers .adf-stats-numbers-boxes {
+    padding: 18px 0 36px 0; }
+    /* line 15, ../../resources/assets/sass/landing/layout/sections/andifuturo/_andifuturo-stats-numbers.scss */
+    #wrapper-land.wrapper-andifuturo #main-land #andifuturo-stats-numbers .adf-stats-numbers-boxes .stats-number {
+      font-size: 3.75rem;
+      font-weight: bold;
+      color: #3f4a5a; }
+    /* line 21, ../../resources/assets/sass/landing/layout/sections/andifuturo/_andifuturo-stats-numbers.scss */
+    #wrapper-land.wrapper-andifuturo #main-land #andifuturo-stats-numbers .adf-stats-numbers-boxes .stats-numbers-title {
+      color: #2890dd;
+      font-weight: 400;
+      padding-top: 0.625rem;
+      padding-bottom: 0.625rem; }
+
+/* line 3, ../../resources/assets/sass/landing/layout/sections/andifuturo/_andifuturo-entrepreneurs-comunity.scss */
+#wrapper-land.wrapper-andifuturo #main-land #andifuturo-entrepreneurs-comunity {
+  background: #FFFFFF url("http://static.tuproyecto.com/images/landing/andi/adf-caracteristicas-img.jpg") no-repeat center; }
+  /* line 6, ../../resources/assets/sass/landing/layout/sections/andifuturo/_andifuturo-entrepreneurs-comunity.scss */
+  #wrapper-land.wrapper-andifuturo #main-land #andifuturo-entrepreneurs-comunity .title-section-land {
+    color: #43c0ff;
+    font-weight: 400; }
+  /* line 13, ../../resources/assets/sass/landing/layout/sections/andifuturo/_andifuturo-entrepreneurs-comunity.scss */
+  #wrapper-land.wrapper-andifuturo #main-land #andifuturo-entrepreneurs-comunity .adf-es-comunity-boxes.adf-es-comunity-first-item {
+    padding-right: 1.875rem;
+    border-right: 1px solid #777777; }
+  /* line 18, ../../resources/assets/sass/landing/layout/sections/andifuturo/_andifuturo-entrepreneurs-comunity.scss */
+  #wrapper-land.wrapper-andifuturo #main-land #andifuturo-entrepreneurs-comunity .adf-es-comunity-boxes.adf-es-comunity-second-item {
+    padding-left: 1.875rem; }
+  /* line 22, ../../resources/assets/sass/landing/layout/sections/andifuturo/_andifuturo-entrepreneurs-comunity.scss */
+  #wrapper-land.wrapper-andifuturo #main-land #andifuturo-entrepreneurs-comunity .adf-es-comunity-boxes .adf-es-comunity-whiteicon {
+    width: 70px;
+    margin-right: 0.625rem; }
+  /* line 27, ../../resources/assets/sass/landing/layout/sections/andifuturo/_andifuturo-entrepreneurs-comunity.scss */
+  #wrapper-land.wrapper-andifuturo #main-land #andifuturo-entrepreneurs-comunity .adf-es-comunity-boxes .adf-es-comunity-text {
+    line-height: 1.5; }
+  @media only screen and (max-width: 40em), only screen and (min-width: 0) and (max-width: 30em) {
+    /* line 32, ../../resources/assets/sass/landing/layout/sections/andifuturo/_andifuturo-entrepreneurs-comunity.scss */
+    #wrapper-land.wrapper-andifuturo #main-land #andifuturo-entrepreneurs-comunity .adf-es-comunity-boxes.adf-es-comunity-second-item, #wrapper-land.wrapper-andifuturo #main-land #andifuturo-entrepreneurs-comunity .adf-es-comunity-boxes.adf-es-comunity-first-item {
+      border: none;
+      padding: 0 1.875rem;
+      margin: 1.875rem 0; } }
+
+/* line 4, ../../resources/assets/sass/landing/layout/sections/andifuturo/_andifuturo-register-section.scss */
+#wrapper-land.wrapper-andifuturo #main-land #andifuturo-register-section .adf-reg-item {
+  margin-bottom: 20px; }
+  /* line 7, ../../resources/assets/sass/landing/layout/sections/andifuturo/_andifuturo-register-section.scss */
+  #wrapper-land.wrapper-andifuturo #main-land #andifuturo-register-section .adf-reg-item > li {
+    list-style: none; }
+  /* line 11, ../../resources/assets/sass/landing/layout/sections/andifuturo/_andifuturo-register-section.scss */
+  #wrapper-land.wrapper-andifuturo #main-land #andifuturo-register-section .adf-reg-item .adf-reg-check-icon {
+    color: #2890dd; }
+
+/* line 2, ../../resources/assets/sass/landing/layout/sections/andifuturo/_andifuturo-contact-section.scss */
+#wrapper-land.wrapper-andifuturo #main-land #andifuturo-contact-section {
+  background-color: #3f4a5a; }
+  /* line 5, ../../resources/assets/sass/landing/layout/sections/andifuturo/_andifuturo-contact-section.scss */
+  #wrapper-land.wrapper-andifuturo #main-land #andifuturo-contact-section .title-section-land {
+    color: #FFFFFF; }
+  /* line 9, ../../resources/assets/sass/landing/layout/sections/andifuturo/_andifuturo-contact-section.scss */
+  #wrapper-land.wrapper-andifuturo #main-land #andifuturo-contact-section .adf-city-title {
+    font-weight: 800; }
+  /* line 15, ../../resources/assets/sass/landing/layout/sections/andifuturo/_andifuturo-contact-section.scss */
+  #wrapper-land.wrapper-andifuturo #main-land #andifuturo-contact-section .adf-map > iframe {
+    width: 100%;
+    min-width: 100%;
+    height: auto;
+    min-height: 340px; }
 
 /* line 2, ../../resources/assets/sass/landing/layout/sections/andifuturo/_andifuturo-achievements-section.scss */
 #wrapper-land.wrapper-andifuturo #main-land #andifuturo-achievements-section {
@@ -56902,12 +56977,15 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
 #wrapper-land.wrapper-andifuturo #main-land #andifuturo-success-stories {
   background-color: #F5F5F5; }
   /* line 5, ../../resources/assets/sass/landing/layout/sections/andifuturo/_andifuturo-success-stories.scss */
+  #wrapper-land.wrapper-andifuturo #main-land #andifuturo-success-stories .title-section-land {
+    color: #000000; }
+  /* line 9, ../../resources/assets/sass/landing/layout/sections/andifuturo/_andifuturo-success-stories.scss */
   #wrapper-land.wrapper-andifuturo #main-land #andifuturo-success-stories .success-stories-boxes {
     background-color: #FBFBFB; }
-    /* line 8, ../../resources/assets/sass/landing/layout/sections/andifuturo/_andifuturo-success-stories.scss */
+    /* line 12, ../../resources/assets/sass/landing/layout/sections/andifuturo/_andifuturo-success-stories.scss */
     #wrapper-land.wrapper-andifuturo #main-land #andifuturo-success-stories .success-stories-boxes .flex-video {
       margin-bottom: 0; }
-      /* line 11, ../../resources/assets/sass/landing/layout/sections/andifuturo/_andifuturo-success-stories.scss */
+      /* line 15, ../../resources/assets/sass/landing/layout/sections/andifuturo/_andifuturo-success-stories.scss */
       #wrapper-land.wrapper-andifuturo #main-land #andifuturo-success-stories .success-stories-boxes .flex-video iframe {
         -moz-border-radius: 3px;
         -webkit-border-radius: 3px;
@@ -67548,6 +67626,10 @@ ul.drop-opt-create, ul.drop-opt-md {
   * Sections styles
   * =========================
   */ }
+  /* line 22, ../../resources/assets/sass/landing/themes/andifuturo/_andifuturo-main.scss */
+  #wrapper-land.wrapper-andifuturo #main-land .section-land .title-section-land {
+    color: #000000;
+    font-weight: 400; }
 
 /* line 1, ../../resources/assets/sass/landing/themes/innpulsa/_innpulsa-main.scss */
 .wrapper-innpulsa {
