@@ -256,6 +256,16 @@
 
 	}
 
+	/**
+	* ==============================
+	* Styles for pricing
+	* ==============================
+	*/
+	#pricing-wrapper {
+		@extend %pricing-main !optional;
+
+	}
+
 	@extend %app-errors !optional;
 
 }

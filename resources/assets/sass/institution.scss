@@ -437,6 +437,72 @@ ul.list-circles-entrepreneurship {
 
 	/**
 	* =========================
+	* Styles for payments section
+	* =========================
+	*/
+	#pricing-wrapper {
+		#pricing-main {
+			.pricing-large-devices {
+				.pricing-plans-boxes {
+					&.premium {
+						border: 1px solid $secondary-color;
+
+						.pricing-plans-head {
+							.price-number {
+								color: $secondary-color;
+							}
+						}
+					}
+
+					.plans-checkbox {
+						.plans-checkbox-icon {
+							&.mdi-check {
+								&:before {
+									color: $secondary-color;
+								}
+							}
+						}
+					}
+				}
+			}
+
+			.pricing-ms-devices {
+				.accordion-pricing-plans {
+					.accordion-pricing-plans-item {
+						&.premium {
+							border: 1px solid $secondary-color;
+
+							.accordion-plan-name {
+								color: $secondary-color;
+							}
+
+							.accordion-plan-price-number {
+								color: $secondary-color;
+							}
+
+						}
+
+						.accordion-plans-content-list {
+							.accordion-plans-content-item {
+								&.accordion-icon {
+									&.icon-check {
+										&:after {
+											color: $secondary-color;
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+
+
+	/**
+	* =========================
 	* Styles for app errors section
 	* =========================
 	*/
