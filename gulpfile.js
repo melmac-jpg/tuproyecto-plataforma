@@ -95,6 +95,26 @@ var PATHS = {
 			'initlanding.js',
 			'animated.js'
   	],
+  	thirdParty: [
+  		libsPath +'/jquery/dist/jquery.js',
+  		libsPath +'/foundation/js/foundation.js',
+  		libsPath +'/Materialize/js/initial.js',
+		 	libsPath +'/Materialize/js/global.js',
+		 	libsPath +'/Materialize/js/animation.js',
+		 	libsPath +'/Materialize/js/waves.js',
+		 	libsPath +'/Materialize/js/buttons.js',
+		 	libsPath +'/Materialize/js/dropdown.js',
+		 	libsPath +'/Materialize/js/character_counter.js',
+		 	libsPath +'/Materialize/js/velocity.min.js',
+		 	libsPath +'/Materialize/js/forms.js',
+		 	libsPath +'/Materialize/js/cards.js',
+		 	libsPath +'/Materialize/js/scrollspy.js',
+		 	libsPath +'/Materialize/js/hammer.min.js',
+		 	libsPath +'/Materialize/js/jquery.hammer.js',
+		 	libsPath +'/Materialize/js/slider.js',
+		 	libsPath +'/Materialize/js/collapsible.js',
+		 	libsPath +'/Materialize/js/sideNav.js'
+  	],
   	vendorApp: [
   		libsPath +'/jquery/dist/jquery.js',
 	 		libsPath +'/jquery-ui/ui/core.js',
@@ -665,7 +685,7 @@ var PATHS = {
   	]
   },
 
-  // copy path declare
+  // copy paths object declare
   copy: {}
 };
 
@@ -734,6 +754,9 @@ elixir(function (mix) {
 			)
 			.scripts(PATHS.javascript['app'],
 				elixir.config.publicPath +'/js/app.min.js'
+			)
+			.scripts(PATHS.javascript['thirdParty'],
+				elixir.config.publicPath +'/js/vendor/third-party.js'
 			);
 		}
 		mix.scripts( libsPath + '/foundation/js/vendor/modernizr.js', elixir.config.publicPath +'/js/vendor/modernizr.min.js');
@@ -792,11 +815,32 @@ elixir(function (mix) {
 	  }
 	}
 
+	// Compile with browserify
+	// ------------------------
+	elixir.config.js.browserify.transformers.push({
+		name: 'browserify-shim',
+		options: {
+			global: true
+		}
+	});
+	if(elixir.config.production) {
+		elixir.config.js.browserify.transformers.push({
+			name: 'envify',
+			options: {
+				NODE_ENV: 'production'
+			}
+		});
+		elixir.config.js.browserify.transformers.push({ name: 'uglifyify' });
+		elixir.config.js.browserify.plugins.push({ name: 'bundle-collapser/plugin' });
+	}
+
 	// run if --realtime flag was passed
 	if(runRealtime || elixir.config.production) {
-		// compile with browserify
-		// ------------------------
 		mix.browserify('/notify-realtime/main.js', elixir.config.publicPath +'/js/realtime.app.js', elixir.config.assetsPath);
+	}
+	// bundle application with browserify
+	if(!onlyLanding && !copiying && !runRealtime) {
+		mix.browserify('/js/app-client.js', elixir.config.publicPath +'/js/bundle.js', elixir.config.assetsPath );
 	}
 
 	// Cache busting
@@ -811,6 +855,8 @@ elixir(function (mix) {
   	'js/landing.min.js',
   	'js/vendor/vendor-landing.min.js',
   	'js/vendor/vendor.min.js',
+  	'js/vendor/third-party.js',
+  	'js/bundle.js',
   	'js/realtime.app.js'
   ]);
 

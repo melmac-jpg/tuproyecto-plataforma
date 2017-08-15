@@ -7,7 +7,6 @@ Homestead.json
 *.rdb
 .env
 .phpintel
-dump.rdb
 
 # Front-end
 .DS_Store
@@ -16,5 +15,5 @@ dump.rdb
 resources/assets/libs
 
 # Public
-/public/css/institution
-/public/temp
+public/css/institution
+public/temp

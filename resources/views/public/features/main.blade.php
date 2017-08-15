@@ -25,7 +25,7 @@
 							<a class="features-menu-anchor" href="{{ route('caracteristicas.show', 'cursos-propios') }}">Cursos online propios</a>
 						</li>
 						<li class="features-menu-item">
-							<a class="features-menu-anchor" href="{{ route('caracteristicas.show', 'evaluaciones-desempeno') }}">Evaluaciones de desempeño</a>
+							<a class="features-menu-anchor" hre	f="{{ route('caracteristicas.show', 'evaluaciones-desempeno') }}">Evaluaciones de desempeño</a>
 						</li>
 						<li class="features-menu-item">
 							<a class="features-menu-anchor" href="{{ route('caracteristicas.show', 'soporte') }}">Soporte</a>
