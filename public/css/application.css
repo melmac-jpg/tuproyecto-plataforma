@@ -62937,56 +62937,100 @@ ul.format-countdown > li {
       right: -10px;
       top: 14px;
       z-index: 1; }
-/* line 47, ../../resources/assets/sass/material/layout/sections/features/_features-main.scss */
+/* line 49, ../../resources/assets/sass/material/layout/sections/features/_features-main.scss */
 #main-wrap #features-wrapper .features-section-header {
   padding: 5rem 6.25rem;
   background-color: #F5F5F5; }
-  /* line 51, ../../resources/assets/sass/material/layout/sections/features/_features-main.scss */
+  /* line 53, ../../resources/assets/sass/material/layout/sections/features/_features-main.scss */
   #main-wrap #features-wrapper .features-section-header .features-section-header-title {
     margin-bottom: 2.375rem;
     font-weight: 100; }
-  /* line 56, ../../resources/assets/sass/material/layout/sections/features/_features-main.scss */
+  /* line 58, ../../resources/assets/sass/material/layout/sections/features/_features-main.scss */
   #main-wrap #features-wrapper .features-section-header .features-section-header-text {
     color: #777777;
     font-size: 1.5rem; }
-@media only screen and (min-width: 64.0625em) and (max-width: 75em), only screen and (min-width: 61.3125em) and (max-width: 64em) {
-  /* line 63, ../../resources/assets/sass/material/layout/sections/features/_features-main.scss */
+@media only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em) {
+  /* line 65, ../../resources/assets/sass/material/layout/sections/features/_features-main.scss */
   #main-wrap #features-wrapper .features-section-header {
-    padding: 2.5rem 3.75rem; } }
-/* line 68, ../../resources/assets/sass/material/layout/sections/features/_features-main.scss */
+    padding: 1.875rem 3.125rem; } }
+@media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
+  /* line 71, ../../resources/assets/sass/material/layout/sections/features/_features-main.scss */
+  #main-wrap #features-wrapper .features-section-header {
+    padding: 1.5625rem 2.5rem; } }
+@media only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em) {
+  /* line 78, ../../resources/assets/sass/material/layout/sections/features/_features-main.scss */
+  #main-wrap #features-wrapper .features-section-header .features-section-header-title {
+    font-size: 2rem;
+    margin-bottom: 22px; }
+  /* line 83, ../../resources/assets/sass/material/layout/sections/features/_features-main.scss */
+  #main-wrap #features-wrapper .features-section-header .features-section-header-text {
+    font-size: 1.125rem; } }
+@media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
+  /* line 91, ../../resources/assets/sass/material/layout/sections/features/_features-main.scss */
+  #main-wrap #features-wrapper .features-section-header .features-section-header-title {
+    font-size: 1.75rem;
+    margin-bottom: 18px; }
+  /* line 96, ../../resources/assets/sass/material/layout/sections/features/_features-main.scss */
+  #main-wrap #features-wrapper .features-section-header .features-section-header-text {
+    font-size: 1.125rem; } }
+/* line 104, ../../resources/assets/sass/material/layout/sections/features/_features-main.scss */
 #main-wrap #features-wrapper .features-section {
   padding: 2.5rem 6.25rem 3.75rem;
   background-color: #FFFFFF; }
-  /* line 72, ../../resources/assets/sass/material/layout/sections/features/_features-main.scss */
+  /* line 108, ../../resources/assets/sass/material/layout/sections/features/_features-main.scss */
   #main-wrap #features-wrapper .features-section .features-section-item {
     padding: 3.125rem 0;
-    border-bottom: 1px solid #DDDDDD;
-    text-align: left; }
-    /* line 77, ../../resources/assets/sass/material/layout/sections/features/_features-main.scss */
+    text-align: left;
+    border-bottom: 1px solid #DDDDDD; }
+    /* line 113, ../../resources/assets/sass/material/layout/sections/features/_features-main.scss */
     #main-wrap #features-wrapper .features-section .features-section-item .features-section-img {
-      width: 320px;
+      width: 100%;
+      height: auto;
       margin-right: 1.875rem; }
-    @media only screen and (min-width: 64.0625em) and (max-width: 75em), only screen and (min-width: 61.3125em) and (max-width: 64em) {
-      /* line 83, ../../resources/assets/sass/material/layout/sections/features/_features-main.scss */
-      #main-wrap #features-wrapper .features-section .features-section-item .features-section-img {
-        width: 220px;
-        margin-right: 1.25rem; } }
-    /* line 89, ../../resources/assets/sass/material/layout/sections/features/_features-main.scss */
+    /* line 119, ../../resources/assets/sass/material/layout/sections/features/_features-main.scss */
     #main-wrap #features-wrapper .features-section .features-section-item .features-section-text {
       font-size: 1.125rem;
-      color: #444444; }
-  /* line 95, ../../resources/assets/sass/material/layout/sections/features/_features-main.scss */
-  #main-wrap #features-wrapper .features-section .features-next {
-    display: block;
-    margin: 0.75rem 0; }
-  /* line 100, ../../resources/assets/sass/material/layout/sections/features/_features-main.scss */
-  #main-wrap #features-wrapper .features-section .features-next-feature-link {
-    font-size: 2.125rem;
-    text-decoration: none; }
-@media only screen and (min-width: 64.0625em) and (max-width: 75em), only screen and (min-width: 61.3125em) and (max-width: 64em) {
-  /* line 108, ../../resources/assets/sass/material/layout/sections/features/_features-main.scss */
+      color: #444444;
+      margin-left: 28px;
+      margin-top: -5px; }
+    @media only screen and (min-width: 61.3125em) and (max-width: 64em) {
+      /* line 127, ../../resources/assets/sass/material/layout/sections/features/_features-main.scss */
+      #main-wrap #features-wrapper .features-section .features-section-item .features-section-text {
+        font-size: 16px; } }
+    @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
+      /* line 133, ../../resources/assets/sass/material/layout/sections/features/_features-main.scss */
+      #main-wrap #features-wrapper .features-section .features-section-item .features-section-text {
+        font-size: 15px;
+        margin-left: 0;
+        margin-top: 20px; } }
+  @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
+    /* line 142, ../../resources/assets/sass/material/layout/sections/features/_features-main.scss */
+    #main-wrap #features-wrapper .features-section .features-section-item {
+      padding: 2rem 0 0.375rem; } }
+  /* line 147, ../../resources/assets/sass/material/layout/sections/features/_features-main.scss */
+  #main-wrap #features-wrapper .features-section .features-next-footer {
+    margin: 40px 0; }
+    /* line 150, ../../resources/assets/sass/material/layout/sections/features/_features-main.scss */
+    #main-wrap #features-wrapper .features-section .features-next-footer .features-next {
+      display: block;
+      margin: 0.75rem 0;
+      color: #AAAAAA;
+      font-size: 0.8125rem; }
+    /* line 158, ../../resources/assets/sass/material/layout/sections/features/_features-main.scss */
+    #main-wrap #features-wrapper .features-section .features-next-footer .features-next-feature-link {
+      text-decoration: none; }
+  @media only screen and (min-width: 64.0625em) {
+    /* line 166, ../../resources/assets/sass/material/layout/sections/features/_features-main.scss */
+    #main-wrap #features-wrapper .features-section .features-next-feature-link {
+      font-size: 1.625rem; } }
+@media only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em) {
+  /* line 174, ../../resources/assets/sass/material/layout/sections/features/_features-main.scss */
   #main-wrap #features-wrapper .features-section {
-    padding: 0.625rem 3.75rem; } }
+    padding: 0.625rem 3.125rem; } }
+@media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
+  /* line 180, ../../resources/assets/sass/material/layout/sections/features/_features-main.scss */
+  #main-wrap #features-wrapper .features-section {
+    padding: 0.625rem 2.5rem; } }
 
 /* line 6, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
 #main-wrap #pricing-wrapper .pricing-title {
