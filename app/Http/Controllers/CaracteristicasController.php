@@ -48,7 +48,7 @@ class CaracteristicasController extends Controller
      */
     public function show($id)
     {
-        //
+        return view("public.features.institutions.selectrain.$id");
     }
 
     /**
