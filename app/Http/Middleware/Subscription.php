@@ -22,7 +22,11 @@ class Subscription
 			if(RegistroSesion::institution()->suscripcion) {
 				return redirect()->route('precios');
 			}else{
-				return redirect()->route('aprende.categoria.curso', ['type' => $request->segment(2), 'category' => $request->segment(3), 'course' => $request->segment(4)]);
+				$data = [];
+				if(in_array($request->segment(1), ['aprende'])) {
+					$data['course'] = $request->segment(4);
+				}
+				return redirect()->route('comprar.index', $data);
 			}
 		}
 

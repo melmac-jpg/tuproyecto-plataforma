@@ -22,10 +22,10 @@ class CartaCompromisoCompra extends Model
 	public $timestamps = false;
 
 
-	public static function getDataCommitment()
+	public static function getDataCommitment($codigo_carta_compormiso_compra = null)
 	{
 		$query = RegistroFaseUsuario::query();
-		$query->select('registro_fase_usuario.codigo_usuario', 'codigo_carta_compormiso_compra as id_commitment', 'clase_emprendimiento.codigo_clase_emprendimiento', 'nombre_empresa', 'carta_compormiso_compra.nombre_representante_legal', 'apellidos_representante_legal', 'identificacion_rep_legal', 'nit_empresa', 'registro_fase_usuario.codigo_registro_fase_usuario','ciudad_empresa.nombre_ciudad as ciudad_empresa','ciudad_rep_legal.nombre_ciudad as ciudad_rep_legal',
+		$query->select('registro_fase_usuario.codigo_usuario', 'valor_asignacion_rfu', 'codigo_carta_compormiso_compra as id_commitment', 'clase_emprendimiento.codigo_clase_emprendimiento', 'nombre_empresa', 'carta_compormiso_compra.nombre_representante_legal', 'apellidos_representante_legal', 'identificacion_rep_legal', 'nit_empresa', 'registro_fase_usuario.codigo_registro_fase_usuario','ciudad_empresa.nombre_ciudad as ciudad_empresa','ciudad_rep_legal.nombre_ciudad as ciudad_rep_legal',
 			DB::raw("(CASE person.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN person.nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE person.nombre_usuario END) as nombre_usuario")
 		);
 
@@ -64,11 +64,16 @@ class CartaCompromisoCompra extends Model
 		$query->join('core.ciudad as ciudad_rep_legal', 'carta_compormiso_compra.codigo_ciudad', '=', 'ciudad_rep_legal.codigo_ciudad');
 		$query->join('core.ciudad as ciudad_empresa', 'carta_compormiso_compra.cor_codigo_ciudad', '=', 'ciudad_empresa.codigo_ciudad');
 
-		$query->where('entidad.seg_codigo_usuario', Auth::user()->codigo_usuario);
 		$query->where('registro_fase_usuario.codigo_fase', Fase::getIdPhase('three_challenge'));
 		$query->where('registro_fase_usuario.codigo_estado', Estado::getState('no_linked'));
 		$query->where('convocatoria.codigo_estado', Estado::getState('active'));
 		$query->where('carta_compormiso_compra.codigo_estado', Estado::getState('closed'));
+
+        if( $codigo_carta_compormiso_compra != null ) {
+			$query->where('carta_compormiso_compra.codigo_carta_compormiso_compra', $codigo_carta_compormiso_compra);
+		}else{
+			$query->where('entidad.seg_codigo_usuario', Auth::user()->codigo_usuario);
+		}
 		return $query->first();
 	}
 }
