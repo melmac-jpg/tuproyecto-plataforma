@@ -37,7 +37,7 @@ const handlerRequest = (req, res) => {
 		const promises = branch.map(({route}) => {
 			let fetchData = route.component.fetchData;
 
-			return fetchData instanceof Function ? fetchData(store) : Promise.resolve(null);
+			return fetchData instanceof Function ? fetchData(store, parsedData) : Promise.resolve(null);
 		});
 
 		return Promise.all(promises);

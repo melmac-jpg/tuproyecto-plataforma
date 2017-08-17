@@ -6,7 +6,6 @@ import IndexPage from '../pages/indexpage';
 import Messaging from '../pages/messaging';
 import Payment from '../pages/payment';
 import NotFoundPage from '../pages/notfound';
-import Otra from '../pages/otra';
 
 const routes = [
 	{	component: Layout,
@@ -23,10 +22,6 @@ const routes = [
 			{
 				path: '/comprar',
 				component: Payment
-			},
-			{
-				path: '/otra',
-				component: Otra
 			},
 			{
 				path: '*',
