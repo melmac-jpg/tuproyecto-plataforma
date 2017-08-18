@@ -14,7 +14,7 @@ class PaymentsController extends Controller
 	*/
 	public function __construct()
 	{
-		$this->middleware('react');
+		$this->middleware('react', ['only' => ['index']]);
 	}
 
 	/**
@@ -22,8 +22,25 @@ class PaymentsController extends Controller
 	 *
 	 * @return \Illuminate\Http\Response
 	 */
-	public function index()
+	public function index(Request $request)
 	{
+		$data['key'] = 'pk_test_PusmBBxmdVmMBWs42wQvDa2q';
+		if($request->has('course')) {
+			$data['title'] = 'Programación de Android desde Cero +35 horas';
+			$data['pricing'] = '289900';
+			$data['detail'] = '1 hora de video bajo demanda';
+		}
+
+		$user = $request->user();
+		$purchaser = [
+			'name' => $user->getName(),
+			'documentid' => $user->identificacion_usuario,
+			'email' => $user->correo_electronico,
+			'address' => $user->direccion_usuario,
+			'cellphone' => $user->movil_usuario
+		];
+		$data['purchaser'] = $purchaser;
+
 		return view('layout.document.layout', ['usuario' => 'Robinson Perdomo']);
 	}
 
