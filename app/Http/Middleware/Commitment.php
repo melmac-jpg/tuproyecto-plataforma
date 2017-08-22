@@ -7,7 +7,7 @@ use Illuminate\Contracts\Auth\Guard;
 
 use Auth, TuProyecto;
 
-use App\CartaCompromisoCompra, App\RegistroFaseUsuario;
+use App\CartaCompromisoCompra;
 
 class Commitment
 {
@@ -50,9 +50,9 @@ class Commitment
 		if ($this->auth->check() && !$this->shouldPassThrough($request) && !$request->ajax())
 		{
 			if($request->segment(1) == 'marketplace') {
-				$dataCommitment = CartaCompromisoCompra::getDataCommitment();
-				if($dataCommitment instanceof RegistroFaseUsuario){
-					return redirect()->route('step.compromiso.edit',['compromiso' => TuProyecto::encryptSrcParams([$dataCommitment->id_commitment])]);
+				$dataCommitment = CartaCompromisoCompra::getNotLinkedCommitment();
+				if($dataCommitment instanceof CartaCompromisoCompra){
+					return redirect()->route('step.compromiso.edit',['compromiso' => TuProyecto::encryptSrcParams([$dataCommitment->codigo_carta_compormiso_compra])]);
 				}
 			}
 		}
