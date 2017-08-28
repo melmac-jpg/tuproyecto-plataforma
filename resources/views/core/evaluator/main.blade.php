@@ -315,7 +315,18 @@
 												</div>
 											</div>
 										</div>
+
 										<% if( !window.moment(fecha_evaluacion_jurado).isValid() || window.moment().diff(window.moment(fecha_evaluacion_jurado), 'days') == 0 ) { %>
+
+											<% if(aceptacion_termnos_evaluacion) { %>
+												<div class="panel-content radius inner-section-evaluation">
+													{!! Form::checkbox('aceptacion_terminos', 'yes', false, ['required' => 'required', 'id' => 'aceptacion_terminos']) !!}
+													<label for="aceptacion_terminos" class="label-terms dark-text" data-error="{{ transtp('evaluations.terms.error') }}">
+														<%= terminos_evaluacion %>
+													</label>
+												</div>
+											<% } %>
+
 											<div class="row">
 												<div class="small-12 columns text-right">
 													<ul class="inline-list-items">

@@ -9,7 +9,7 @@ use App\Http\Controllers\Controller;
 
 use Custom\Innpulsa;
 
-use TuProyecto, SendEmail, Auth, DB, Log, Lang;
+use TuProyecto, SendEmail, Auth, DB, Log, Lang, App;
 
 use App\ResultadoEvaluacionEmprendimiento, App\EvaluacionItemEmprendimiento, App\Estado, App\ItemEvaluacionEmprendimiento, App\AsignacionJurado, App\Usuario, App\Convocatoria, App\RegistroFaseUsuario, App\OpcionEvaluacionPregunta, App\DatoEntidad, App\Entidad, App\UsuarioInstitucion, App\CategoriaProyecto;
 
@@ -336,6 +336,40 @@ class EvaluacionEmprendimientoController extends Controller
 			abort(500);
   	 	}
         abort(404);
+	}
 
+	/**
+	 * Display a listing of the resource.
+	 *
+	 * @return \Illuminate\Http\Response
+	 */
+	public function terminos(Request $request, $asignacion_jurado)
+	{
+		// Decrypt src-params
+		list($url, $asignacion_jurado) = explode('-', $asignacion_jurado);
+        if(!$asignacion_jurado || !is_numeric($asignacion_jurado)) {
+      		abort(403);
+        }
+
+   		$query = AsignacionJurado::query();
+   		$query->select('fecha_evaluacion_jurado', 'lugar_evaluacion_jurado', DB::raw("(usuario.nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '')) as nombre_jurado"));
+		$query->join('seguridad.usuario', 'asignacion_jurado.codigo_usuario', '=', 'usuario.codigo_usuario');
+		$query->leftJoin('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario');
+		$query->where('asignacion_jurado.codigo_asignacion_jurado', $asignacion_jurado);
+		$query->where('asignacion_jurado.codigo_usuario', Auth::user()->codigo_usuario);
+   		$asignacion = $query->first();
+
+   		if(!$asignacion instanceof AsignacionJurado) {
+   			abort(404);
+   		}
+
+		$data = [];
+		$data['title'] = transtp('evaluations.terms.title');
+		$data['asignacion'] = $asignacion;
+
+		// Export pdf
+		$pdf = App::make('dompdf.wrapper');
+		$pdf->loadHTML(view('core.evaluator.terms', $data)->render());
+		return $pdf->stream(sprintf('%s.pdf', str_slug($data['title'])));
 	}
 }
