@@ -15,8 +15,13 @@
 			.startupcitymed-team-anchor {
 				display: block;
 
+				&.no-link {
+					cursor: default;
+				}
+
 				.startupcitymed-team-img {
 					margin: rem-calc(10 0 20);
+					display: inline-block;
 				}
 
 				.startupcitymed-team-name {
@@ -37,3 +42,4 @@
 		}
 	}
 }
+
