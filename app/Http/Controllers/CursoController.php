@@ -88,7 +88,7 @@ class CursoController extends Controller {
 	 */
 	public function update($id)
 	{
-		// 
+		//
 	}
 
 

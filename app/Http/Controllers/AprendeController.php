@@ -18,6 +18,7 @@ class AprendeController extends Controller {
     {
         $this->middleware('auth', ['except' => ['index', 'showUrl', 'filterCategory', 'showCategoryCourse']]);
         $this->middleware('intended', ['only' => ['index', 'showUrl', 'filterCategory', 'showCategoryCourse']]);
+        // $this->middleware('subscription', ['only' => ['showContentCourse']]);
     }
 
 	/**

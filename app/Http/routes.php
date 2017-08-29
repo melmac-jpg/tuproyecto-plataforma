@@ -388,6 +388,17 @@ Route::group(['prefix' => 'encuesta'], function()
 Route::resource('encuesta', 'EncuestaController', ['only' => ['index', 'show', 'update']]);
 
 /*
+| Prefix messaging
+*/
+Route::resource('messaging', 'MessagingController', ['only' => ['index']]);
+
+/*
+| Prefix payments
+*/
+Route::get('precios', ['as' => 'precios', 'uses' => 'PaymentsController@pricing']);
+Route::resource('comprar', 'PaymentsController', ['only' => ['index', 'store']]);
+
+/*
 | Prefix Vote
 */
 Route::group(['prefix' => 'voto'], function()
