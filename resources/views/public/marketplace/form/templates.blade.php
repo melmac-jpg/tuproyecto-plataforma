@@ -59,7 +59,7 @@
 			</div>
 			<div class="row">
 				<div class="columns small-12 input-field">
-					<select name="codigo_clase_producto" class="" required data-placeholder="Seleccione clase de producto" placeholder="Seleccione clase de producto">
+					<select name="codigo_clase_producto" id="codigo_clase_producto" class="" required data-placeholder="Seleccione clase de producto" placeholder="Seleccione clase de producto">
 						<option value="" disabled selected>Seleccione clase de producto</option>
 						@foreach( App\ClaseProducto::getClassProductList() as $key => $value)
 							<option value="{{ $key }}" <%- codigo_clase_producto == '{{ $key }}' ? 'selected': ''%> >{{ $value }}</option>
@@ -75,25 +75,43 @@
 				</div>
 			</div>
 			<div class="row">
-				<div class="columns small-12">
-					<label>Cantidad</label>
-					<input type="text" name="cantidad_producto" id="quantity-buy" value="<%- cantidad_producto %>" class="spinner-quantity no-change validate" required pattern="greater_than_zero" />
+				<div class="columns small-12 input-field">
+					<div id="clasifications-options">
+						{{-- Render clasifications options --}}
+					</div>
 				</div>
 			</div>
-
-			<div class="row">
-				<div class="columns small-12">
-					<input type="checkbox" name="domicilio_producto" id="domicilio_producto" placeholder="envío domicilio" class="filled-in" <%- domicilio_producto == true ? 'checked' : '' %> >
-					<label for="domicilio_producto">Envío Domicilio</label>
-				</div>
-			</div>
-
 			<div class="row">
 				<div class="columns mobile-4 mobile-offset-8 tablet-3 tablet-offset-9">
 					{!! Form::submit('Guardar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) !!}
 				</div>
 			</div>
 		{!! Form::close() !!}
+	</script>
+
+	{{-- template product modality --}}
+	<script type="text/template" id="edit-product-modality-form-tpl">
+		<select name="modalidad_prestacion_servicio" id="modalidad_prestacion_servicio" class="" required data-placeholder="Seleccione prestación de servicio" placeholder="Seleccione prestación de servicio">
+			<option value="" disabled selected>Seleccione prestación de servicio</option>
+			@foreach( App\Producto::$provisionServices as $key => $value)
+				<option value="{{ $key }}" <%- modalidad_prestacion_servicio == '{{ $key }}' ? 'selected': ''%> >{{ $value }}</option>
+			@endforeach
+		</select>
+		<label>Modalidad:</label>
+	</script>
+
+	{{-- template product quantity --}}
+	<script type="text/template" id="edit-product-quantity-form-tpl">
+		<div class="row">
+			<div class="columns small-6 input-field">
+				<input type="text" name="cantidad_producto" id="quantity-buy" value="<%- cantidad_producto %>" class="spinner-quantity no-change" required pattern="greater_than_zero" />
+				<label for="quantity-buy" class="active">Cantidad:</label>
+			</div>
+			<div class="columns small-6 input-field">
+				<input type="checkbox" name="domicilio_producto" id="domicilio_producto" placeholder="envío domicilio" class="filled-in" <%- domicilio_producto == true ? 'checked' : '' %> >
+				<label for="domicilio_producto">Envío Domicilio</label>
+			</div>
+		</div>
 	</script>
 
 	<script type="text/template" id="edit-product-description-form-tpl">
@@ -206,6 +224,12 @@
 				<li>
 					<em class="text-md light-text">Envío Domicilio: </em>
 					<span class="dark-text"><%- domicilio_producto ? 'Si':'No' %></span>
+				</li>
+			<% } %>
+			<% if(window._tp.classProduct['service'] == codigo_clase_producto) { %>
+				<li>
+					<em class="text-md light-text">Modalidad: </em>
+					<span class="dark-text"><%- modalidad_texto %></span>
 				</li>
 			<% } %>
 			<% if(manejo_unidades) { %>

@@ -1,7 +1,7 @@
 // import dependencies
 import $ from 'jquery';
 import InitAnimated from './animated';
-import Misc from './helpers/Misc';
+import Misc from './helpers/misc';
 
 // Function to initialize plugins
 module.exports = function initApp () {

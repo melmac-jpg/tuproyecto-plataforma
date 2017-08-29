@@ -209,7 +209,13 @@
 		        'product': 1,
 		        'reward': 2,
 		        'service': 3
-		    }
+		    },
+
+			modalityProduct: {
+				'virtual': 1,
+				'blended': 2,
+				'presential': 3
+			}
 		};
 
 	}).call(this);

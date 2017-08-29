@@ -210,11 +210,20 @@ class ProductoController extends Controller {
 	        	try {
 		            $product->fill($data);
 
-		            if(Input::has('domicilio_producto')){
-		            	$product->domicilio_producto = true;
-		            }else{
-		            	$product->domicilio_producto = false;
-		            }
+					if(Input::has('modalidad_prestacion_servicio')){
+						$product->modalidad_prestacion_servicio = Input::get('modalidad_prestacion_servicio');
+					}
+
+					if(Input::get('cantidad_producto')){
+						$product->cantidad_producto = Input::get('cantidad_producto');
+
+						if(Input::has('domicilio_producto')){
+							$product->domicilio_producto = true;
+						}else{
+							$product->domicilio_producto = false;
+						}
+					}
+
 
 		            if(Input::has('entidad_usuario') && Input::get('entidad_usuario') !=""){
 						// Set entity

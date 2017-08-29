@@ -24299,10 +24299,10 @@ ul.pagination {
   /* line 974, ../../resources/assets/sass/site/_base.scss */
   .next-events-top-section table.data-info-events a, .next-events-top-section table.data-info-events .wall-post-box .post-content-box .text-description-post a, .wall-post-box .post-content-box .text-description-post .next-events-top-section table.data-info-events a, .next-events-top-section table.data-info-events .comment-post-box .post-content-box .text-description-post a, .comment-post-box .post-content-box .text-description-post .next-events-top-section table.data-info-events a, .next-events-top-section table.data-info-events .discussion-post-box .post-content-box .text-description-post a, .discussion-post-box .post-content-box .text-description-post .next-events-top-section table.data-info-events a, .next-events-top-section table.data-info-events .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .next-events-top-section table.data-info-events a {
     color: #000000; }
-    /* line 21, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+    /* line 21, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
     .next-events-top-section table.data-info-events a:focus, .next-events-top-section table.data-info-events .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:focus, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .next-events-top-section table.data-info-events a:focus {
       color: #555555; }
-    /* line 24, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+    /* line 24, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
     .next-events-top-section table.data-info-events a:hover, .next-events-top-section table.data-info-events .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:hover, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .next-events-top-section table.data-info-events a:hover {
       color: #555555; }
   /* line 978, ../../resources/assets/sass/site/_base.scss */
@@ -25542,13 +25542,13 @@ ul.pagination {
   .description-wysiwyg a, .description-wysiwyg .wall-post-box .post-content-box .text-description-post a, .wall-post-box .post-content-box .text-description-post .description-wysiwyg a, .description-wysiwyg .comment-post-box .post-content-box .text-description-post a, .comment-post-box .post-content-box .text-description-post .description-wysiwyg a, .description-wysiwyg .discussion-post-box .post-content-box .text-description-post a, .discussion-post-box .post-content-box .text-description-post .description-wysiwyg a, .description-wysiwyg .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .description-wysiwyg a {
     color: #001FF4;
     text-decoration: none; }
-    /* line 18, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+    /* line 18, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
     .description-wysiwyg a:visited, .description-wysiwyg .wall-post-box .post-content-box .text-description-post a:visited, .wall-post-box .post-content-box .text-description-post .description-wysiwyg a:visited, .description-wysiwyg .comment-post-box .post-content-box .text-description-post a:visited, .comment-post-box .post-content-box .text-description-post .description-wysiwyg a:visited, .description-wysiwyg .discussion-post-box .post-content-box .text-description-post a:visited, .discussion-post-box .post-content-box .text-description-post .description-wysiwyg a:visited, .description-wysiwyg .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:visited, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .description-wysiwyg a:visited {
       color: #750149; }
-    /* line 24, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+    /* line 24, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
     .description-wysiwyg a:hover, .description-wysiwyg .wall-post-box .post-content-box .text-description-post a:hover, .wall-post-box .post-content-box .text-description-post .description-wysiwyg a:hover, .description-wysiwyg .comment-post-box .post-content-box .text-description-post a:hover, .comment-post-box .post-content-box .text-description-post .description-wysiwyg a:hover, .description-wysiwyg .discussion-post-box .post-content-box .text-description-post a:hover, .discussion-post-box .post-content-box .text-description-post .description-wysiwyg a:hover, .description-wysiwyg .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:hover, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .description-wysiwyg a:hover {
       color: #001FF4; }
-    /* line 4, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+    /* line 4, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
     .description-wysiwyg a:hover, .description-wysiwyg .wall-post-box .post-content-box .text-description-post a:hover, .wall-post-box .post-content-box .text-description-post .description-wysiwyg a:hover, .description-wysiwyg .comment-post-box .post-content-box .text-description-post a:hover, .comment-post-box .post-content-box .text-description-post .description-wysiwyg a:hover, .description-wysiwyg .discussion-post-box .post-content-box .text-description-post a:hover, .discussion-post-box .post-content-box .text-description-post .description-wysiwyg a:hover, .description-wysiwyg .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:hover, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .description-wysiwyg a:hover, .description-wysiwyg a:focus, .description-wysiwyg .wall-post-box .post-content-box .text-description-post a:focus, .wall-post-box .post-content-box .text-description-post .description-wysiwyg a:focus, .description-wysiwyg .comment-post-box .post-content-box .text-description-post a:focus, .comment-post-box .post-content-box .text-description-post .description-wysiwyg a:focus, .description-wysiwyg .discussion-post-box .post-content-box .text-description-post a:focus, .discussion-post-box .post-content-box .text-description-post .description-wysiwyg a:focus, .description-wysiwyg .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:focus, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .description-wysiwyg a:focus {
       text-decoration: underline; }
 
@@ -25586,10 +25586,10 @@ ul.pagination {
     text-decoration: none;
     text-decoration: underline;
     cursor: auto; }
-    /* line 18, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+    /* line 18, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
     .wysiwyg-container .wysiwyg-editor a:visited, .wysiwyg-container .wysiwyg-editor .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:visited, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .wysiwyg-container .wysiwyg-editor a:visited {
       color: #3199D3; }
-    /* line 4, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+    /* line 4, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
     .wysiwyg-container .wysiwyg-editor a:hover, .wysiwyg-container .wysiwyg-editor .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:hover, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .wysiwyg-container .wysiwyg-editor a:hover, .wysiwyg-container .wysiwyg-editor a:focus, .wysiwyg-container .wysiwyg-editor .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:focus, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .wysiwyg-container .wysiwyg-editor a:focus {
       text-decoration: underline; }
 
@@ -26246,7 +26246,7 @@ input.wysiwyg-input {
       color: #999999 !important;
       font-weight: 200;
       text-decoration: none; }
-      /* line 4, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+      /* line 4, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
       .tp-dropdown .drop-footer a:hover, .tp-dropdown .drop-footer .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:hover, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tp-dropdown .drop-footer a:hover, .tp-dropdown .drop-footer a:focus, .tp-dropdown .drop-footer .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:focus, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tp-dropdown .drop-footer a:focus {
         text-decoration: underline; }
   /* line 2248, ../../resources/assets/sass/site/_base.scss */
@@ -33711,10 +33711,10 @@ div.tagsinput {
     color: #3199D3;
     text-decoration: none;
     text-decoration: underline; }
-    /* line 18, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+    /* line 18, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
     .terms-institution a:visited, .terms-institution .wall-post-box .post-content-box .text-description-post a:visited, .wall-post-box .post-content-box .text-description-post .terms-institution a:visited, .terms-institution .comment-post-box .post-content-box .text-description-post a:visited, .comment-post-box .post-content-box .text-description-post .terms-institution a:visited, .terms-institution .discussion-post-box .post-content-box .text-description-post a:visited, .discussion-post-box .post-content-box .text-description-post .terms-institution a:visited, .terms-institution .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:visited, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .terms-institution a:visited {
       color: #3199D3; }
-    /* line 4, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+    /* line 4, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
     .terms-institution a:hover, .terms-institution .wall-post-box .post-content-box .text-description-post a:hover, .wall-post-box .post-content-box .text-description-post .terms-institution a:hover, .terms-institution .comment-post-box .post-content-box .text-description-post a:hover, .comment-post-box .post-content-box .text-description-post .terms-institution a:hover, .terms-institution .discussion-post-box .post-content-box .text-description-post a:hover, .discussion-post-box .post-content-box .text-description-post .terms-institution a:hover, .terms-institution .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:hover, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .terms-institution a:hover, .terms-institution a:focus, .terms-institution .wall-post-box .post-content-box .text-description-post a:focus, .wall-post-box .post-content-box .text-description-post .terms-institution a:focus, .terms-institution .comment-post-box .post-content-box .text-description-post a:focus, .comment-post-box .post-content-box .text-description-post .terms-institution a:focus, .terms-institution .discussion-post-box .post-content-box .text-description-post a:focus, .discussion-post-box .post-content-box .text-description-post .terms-institution a:focus, .terms-institution .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:focus, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .terms-institution a:focus {
       text-decoration: underline; }
   /* line 2694, ../../resources/assets/sass/site/_structure.scss */
@@ -40802,10 +40802,10 @@ img.no-image {
       text-decoration: none;
       text-decoration: underline;
       cursor: auto; }
-      /* line 18, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+      /* line 18, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
       .wysiwyg-container .wysiwyg-editor a:visited, .wysiwyg-container .wysiwyg-editor .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:visited, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .wysiwyg-container .wysiwyg-editor a:visited {
         color: #3199D3; }
-      /* line 4, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+      /* line 4, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
       .wysiwyg-container .wysiwyg-editor a:hover, .wysiwyg-container .wysiwyg-editor .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:hover, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .wysiwyg-container .wysiwyg-editor a:hover, .wysiwyg-container .wysiwyg-editor a:focus, .wysiwyg-container .wysiwyg-editor .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:focus, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .wysiwyg-container .wysiwyg-editor a:focus {
         text-decoration: underline; }
   /* line 200, ../../resources/assets/sass/material/module/_editors.scss */
@@ -49829,25 +49829,25 @@ form input, form textarea, form select {
   /* line 457, ../../resources/assets/sass/material/module/_forms.scss */
   form input:focus, form textarea:focus, form select:focus {
     outline: none; }
-  /* line 61, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 61, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:-moz-placeholder, form textarea:-moz-placeholder, form select:-moz-placeholder {
     font-size: 0.875rem;
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 64, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 64, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input::-moz-placeholder, form textarea::-moz-placeholder, form select::-moz-placeholder {
     font-size: 0.875rem;
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 67, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 67, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:-ms-input-placeholder, form textarea:-ms-input-placeholder, form select:-ms-input-placeholder {
     font-size: 0.875rem;
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 56, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 56, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input::-webkit-input-placeholder, form textarea::-webkit-input-placeholder, form select::-webkit-input-placeholder {
     font-size: 0.875rem;
     font-weight: 200;
