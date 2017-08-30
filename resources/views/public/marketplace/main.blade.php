@@ -677,17 +677,17 @@
 														<label class="label single gray-base-text">Compartir en redes:</label>
 														<ul class="inline-list-grid align-top">
 															<li class="text-center">
-																<a href="http://www.facebook.com/share.php?u=<%- window.Misc.urlFull( Route.route( 'proyecto.proyecto', {proyecto: 'url_nickname'}) ) %>&title=<%- 'nombre_usuario' %>" title="Compartir en facebook" class="tp_facebook_share">
+																<a href="http://www.facebook.com/share.php?u=<%- window.Misc.urlFull( Route.route( 'marketplace.show', {marketplace: url_producto}) ) %>&title=<%- nombre_producto %>" title="Compartir en facebook" class="tp_facebook_share">
 																	<i class="mdi mdi-facebook mdi-21 facebook"></i>
 																</a>
 															</li>
 															<li class="text-center">
-																<a href="http://www.linkedin.com/shareArticle?mini=true&url=<%= window.Misc.urlFull( Route.route( 'proyecto.proyecto', {proyecto: 'url_nickname'}) ) %>&title=<%- 'nombre_usuario' %>&source=DOMAIN" title="Compartir en linkedin" class="tp_linkedin_share">
+																<a href="http://www.linkedin.com/shareArticle?mini=true&url=<%= window.Misc.urlFull( Route.route( 'marketplace.show', {marketplace: url_producto}) ) %>&title=<%- nombre_producto %>&source=DOMAIN" title="Compartir en linkedin" class="tp_linkedin_share">
 																	<i class="mdi mdi-linkedin mdi-21 linkedin"></i>
 																</a>
 															</li>
 															<li class="text-center">
-																<a href="http://twitter.com/intent/tweet?status=<%- 'nombre_usuario' %>+<%- window.Misc.urlFull( Route.route( 'proyecto.proyecto', {proyecto: 'url_nickname'}) ) %>" title="Compartir en twitter" class="">
+																<a href="http://twitter.com/intent/tweet?status=<%- nombre_producto %>+<%- window.Misc.urlFull( Route.route( 'marketplace.show', {marketplace: url_producto}) ) %>" title="Compartir en twitter" class="">
 																	<i class="mdi mdi-twitter mdi-21 twitter"></i>
 																</a>
 															</li>

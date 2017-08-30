@@ -8,7 +8,7 @@ use Request, Response, Redirect, View, Auth, Input, App, DB, Log, Lang, URL, std
 
 use Custom\Innpulsa, TuProyecto;
 
-use App\Producto, App\Estado, App\ClaseProducto, App\ProductoInstitucion, App\RegistroSesion, App\Compra, App\Usuario, App\Adjunto, App\AdjuntoProducto, App\TipoAdjunto, App\PrivacidadContenido, App\ProductoEntidad, App\Institucion;
+use App\Producto, App\Estado, App\ClaseProducto, App\ProductoInstitucion, App\RegistroSesion, App\Compra, App\Usuario, App\Adjunto, App\AdjuntoProducto, App\TipoAdjunto, App\PrivacidadContenido, App\Institucion;
 
 class ProductoController extends Controller {
 

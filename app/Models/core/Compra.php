@@ -128,11 +128,10 @@ class Compra extends Model
 		}
 
 		$query->join('param.institucion', 'usuario_institucion.codigo_institucion', '=', 'institucion.codigo_institucion');
-		$query->leftJoin('core.producto_entidad', 'producto.codigo_producto', '=', 'producto_entidad.codigo_producto');
-		$query->leftJoin('core.entidad', 'producto_entidad.codigo_usuario', '=', 'entidad.codigo_usuario');
-		$query->leftJoin('seguridad.usuario as entity', 'entidad.codigo_usuario', '=', 'entity.codigo_usuario');
+		$query->leftJoin('seguridad.usuario as entity', 'producto.seg_codigo_usuario', '=', 'entity.codigo_usuario');
+		$query->leftJoin('core.entidad', 'entity.codigo_usuario', '=', 'entidad.codigo_usuario');
 
-		$query->join('core.clase_emprendimiento_insti', function($join) {
+		$query->leftJoin('core.clase_emprendimiento_insti', function($join) {
             $join->on('entidad.codigo_clase_empre_insti', '=', 'clase_emprendimiento_insti.codigo_clase_empre_insti')
                 ->where('clase_emprendimiento_insti.codigo_institucion', '=',RegistroSesion::getInstitution())
                 ->where('clase_emprendimiento_insti.codigo_estado', '=', Estado::getState('active'));

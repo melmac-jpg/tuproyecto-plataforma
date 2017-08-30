@@ -13,7 +13,7 @@
 			<% if(!_.isUndefined(entidad_usuario) && !_.isNull(entidad_usuario)){ %>
 				<div class="row">
 					<div class="small-12 columns input-field">
-						<select name="entidad_usuario" class="" data-placeholder="Seleccione una empresa" placeholder="Seleccione una empresa">
+						<select name="seg_codigo_usuario" class="" data-placeholder="Seleccione una empresa" placeholder="Seleccione una empresa">
 							<option value="" disabled selected>Seleccione una empresa</option>
 							@foreach( App\Entidad::getEntitysList() as $entity)
 								<option value="{{ $entity->key }}" <%- entidad_usuario == '{{ $entity->key }}' ? 'selected': ''%> >{{ $entity->value }}</option>
