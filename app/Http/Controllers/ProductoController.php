@@ -6,9 +6,9 @@ use App\Http\Controllers\Controller;
 
 use Request, Response, Redirect, View, Auth, Input, App, DB, Log, Lang, URL, stdClass;
 
-use TuProyecto;
+use Custom\Innpulsa, TuProyecto;
 
-use App\Producto, App\Estado, App\ClaseProducto, App\ProductoInstitucion, App\RegistroSesion, App\Compra, App\Usuario, App\Adjunto, App\AdjuntoProducto, App\TipoAdjunto, App\PrivacidadContenido, App\ProductoEntidad;
+use App\Producto, App\Estado, App\ClaseProducto, App\ProductoInstitucion, App\RegistroSesion, App\Compra, App\Usuario, App\Adjunto, App\AdjuntoProducto, App\TipoAdjunto, App\PrivacidadContenido, App\ProductoEntidad, App\Institucion;
 
 class ProductoController extends Controller {
 
@@ -83,15 +83,6 @@ class ProductoController extends Controller {
                     $productInstitution->fecha_producto_institucion = date('Y-m-d');
                     $productInstitution->hora_producto_institucion = date('H:i:s');
 					$productInstitution->save();
-
-					if(Input::has('entidad_usuario') && Input::get('entidad_usuario') !=""){
-						// Product Entity
-			   			$productEntity = new ProductoEntidad;
-			            $productEntity->codigo_producto = $product->codigo_producto;
-						$productEntity->codigo_estado = Estado::getState('active');
-			            $productEntity->codigo_usuario = Input::get('entidad_usuario');
-						$productEntity->save();
-					}
 
 					// Images gallery
 					$images_gallery = Input::get('images_gallery');
@@ -203,38 +194,44 @@ class ProductoController extends Controller {
 
 			// Get all data
 			$data = Input::all();
+
 			// Validate users update product
 			if(Auth::user()->codigo_usuario == $product->codigo_usuario) {
 
 				DB::beginTransaction();
 	        	try {
 		            $product->fill($data);
-
-					if(Input::has('modalidad_prestacion_servicio')){
-						$product->modalidad_prestacion_servicio = Input::get('modalidad_prestacion_servicio');
+					// Domicile
+					$product->domicilio_producto = false;
+					if(Input::has('domicilio_producto')) {
+						$product->domicilio_producto = true;
 					}
 
-					if(Input::get('cantidad_producto')){
-						$product->cantidad_producto = Input::get('cantidad_producto');
-
-						if(Input::has('domicilio_producto')){
-							$product->domicilio_producto = true;
-						}else{
-							$product->domicilio_producto = false;
+					// Valid state edit fields institution
+					$institution = RegistroSesion::institution();
+					if(!$institution->revision_productos_marketplace) {
+						$fieldsValidation = [];
+						switch ($institution->codigo_institucion) {
+							case Institucion::getInstitution('innpulsa'):
+								$fieldsValidation = Innpulsa::$fields_validation;
+								break;
 						}
-					}
 
-
-		            if(Input::has('entidad_usuario') && Input::get('entidad_usuario') !=""){
-						// Set entity
-						ProductoEntidad::where('codigo_producto', '=', $product->codigo_producto)
-						->update(array('codigo_usuario' => Input::get('entidad_usuario')));
+						if(count($fieldsValidation) > 0) {
+							foreach ($fieldsValidation as $value) {
+								if(array_key_exists($value, $data)) {
+									$product->solicitud_revision_producto = true;
+									break;
+								}
+							}
+						}
 					}
 
 					switch (Input::get('state_product')) {
 					    case 'pending':
 					    	// Valid publication
 					    	if(Input::has('add_request')){
+
 					    		if ( $product->isValidPublication($product->toArray()) ) {
 	    			                // Only units to validate product classes that require it
 					                if($class->manejo_unidades) {
@@ -243,7 +240,12 @@ class ProductoController extends Controller {
 					                        return response()->json([ 'success' => false, 'errors' => Lang::get('validation.required', ['attribute' => 'unidades']) ]);
 					                    }
 					                }
-				    				$product->codigo_estado = Estado::getState('review');
+
+									// Valid state edit fields institution
+									$product->codigo_estado = Estado::getState('review');
+									if(!$institution->revision_productos_marketplace && $product->solicitud_revision_producto == false) {
+										$product->codigo_estado = Estado::getState('active');
+									}
 					    		}else{
 					    			DB::rollback();
 	    							return response()->json(['success' => false, 'errors' => $product->errors]);

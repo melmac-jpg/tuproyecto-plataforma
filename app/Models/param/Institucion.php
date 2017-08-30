@@ -69,6 +69,7 @@ class Institucion extends Model {
     public static function getInstitution($institution) {
     	switch ($institution) :
 		    case 'terpel': return 37;
+		    case 'innpulsa': return 51;
 		    case 'ecopetrol': return 53;
 			default: return 'Not institution identified';
 		endswitch;
