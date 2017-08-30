@@ -122,7 +122,7 @@ class AsignacionJurado extends Model
    	public static function getDataEvaluation($codigo_asignacion_jurado)
    	{
    		$query = AsignacionJurado::query();
-		$query->select('asignacion_jurado.codigo_asignacion_jurado', 'evaluacion_emprendimiento.sugerencias_marketplace', 'evaluacion_emprendimiento.observaciones_fase', 'evaluacion_emprendimiento.subgrupos_evaluacion_emprendimiento', 'evaluacion_emprendimiento.promedio_acumulado_evaluacion_emprendimiento', 'asignacion_jurado.lugar_evaluacion_jurado', 'asignacion_jurado.fecha_evaluacion_jurado', 'fase.codigo_evaluacion_emprendimiento','asignacion_jurado.codigo_convocatoria','convocatoria.url_convocatoria','asignacion_jurado.codigo_usuario', 'registro_fase_usuario.codigo_usuario as seg_codigo_usuario', 'fecha_asignacion_jurado', 'convocatoria.codigo_encuesta', 'comentario_resultado_evaluacion', 'codigo_resultado_evaluacion', DB::raw('COALESCE(puntaje_total_eval_emprendi, 0) AS puntaje_total_eval_emprendi'), DB::raw('(CASE WHEN codigo_resultado_evaluacion IS NULL THEN false ELSE true END) as evaluation'), 'encuesta.url_encuesta', 'asignacion_jurado.codigo_registro_fase_usuario', 'fase.nombre_fase', 'fase.url_fase', 'fase_cancelacion', 'fase_entidad_editable', 'usuario.nickname_usuario as nickname_usuario_proyecto', 'usuario.nombre_usuario as nombre_usuario_proyecto',
+		$query->select('asignacion_jurado.codigo_asignacion_jurado', 'evaluacion_emprendimiento.aceptacion_termnos_evaluacion', 'evaluacion_emprendimiento.sugerencias_marketplace', 'evaluacion_emprendimiento.observaciones_fase', 'evaluacion_emprendimiento.subgrupos_evaluacion_emprendimiento', 'evaluacion_emprendimiento.promedio_acumulado_evaluacion_emprendimiento', 'asignacion_jurado.lugar_evaluacion_jurado', 'asignacion_jurado.fecha_evaluacion_jurado', 'fase.codigo_evaluacion_emprendimiento','asignacion_jurado.codigo_convocatoria','convocatoria.url_convocatoria','asignacion_jurado.codigo_usuario', 'registro_fase_usuario.codigo_usuario as seg_codigo_usuario', 'fecha_asignacion_jurado', 'convocatoria.codigo_encuesta', 'comentario_resultado_evaluacion', 'codigo_resultado_evaluacion', DB::raw('COALESCE(puntaje_total_eval_emprendi, 0) AS puntaje_total_eval_emprendi'), DB::raw('(CASE WHEN codigo_resultado_evaluacion IS NULL THEN false ELSE true END) as evaluation'), 'encuesta.url_encuesta', 'asignacion_jurado.codigo_registro_fase_usuario', 'fase.nombre_fase', 'fase.url_fase', 'fase_cancelacion', 'fase_entidad_editable', 'usuario.nickname_usuario as nickname_usuario_proyecto', 'usuario.nombre_usuario as nombre_usuario_proyecto',
 			DB::raw("(jurado.nombre_usuario || ' ' || COALESCE(pjurado.primer_apellido_persona, '') || ' ' || COALESCE(pjurado.segundo_apellido_persona, '')) as nombre_usuario_jurado"), 'registro_convocatoria.codigo_usuario_encuesta'
 		);
 
@@ -182,6 +182,11 @@ class AsignacionJurado extends Model
 		$object->url_fase = $evaluation->url_fase;
 		$object->subgrupos_evaluacion_emprendimiento = $evaluation->subgrupos_evaluacion_emprendimiento;
 		$object->promedio_acumulado_evaluacion_emprendimiento = $evaluation->promedio_acumulado_evaluacion_emprendimiento;
+
+		$object->aceptacion_termnos_evaluacion = $evaluation->aceptacion_termnos_evaluacion;
+		if($evaluation->aceptacion_termnos_evaluacion) {
+			$object->terminos_evaluacion = transtp('evaluations.terms.link', ['route' => route('evaluacion.terminos', "evaluacion-$evaluation->codigo_asignacion_jurado")]);
+		}
 
 		// Categorias producto
 		$object->categorias_producto = $evaluation->sugerencias_marketplace ? CategoriaProducto::getCategories(): null;

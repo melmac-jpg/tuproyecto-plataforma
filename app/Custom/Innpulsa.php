@@ -24,6 +24,8 @@ class Innpulsa
 
 	public static $evaluation_challenge_1_2 = 9;
 
+	public static $fields_validation = ['precio_producto', 'descripcion_producto', 'modalidad_prestacion_servicio', 'codigo_categoria_prod_insti'];
+
 	/**
 	 * Custom actions send mail challenge.
 	 *

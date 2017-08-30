@@ -52,7 +52,9 @@ app || (app = {});
             'nombre_entidad': '',
             'nickname_entidad': '',
             'avg_purchase_user': 0,
-            'message_categorias_marketplace': false
+            'message_categorias_marketplace': false,
+			'modalidad_prestacion_servicio': '',
+			'modalidad_texto': ''
         },
 
         /**

@@ -20,6 +20,20 @@ return [
 		'submit' => 'Registrar'
 	],
 
+	// Evaluaciones
+	'evaluations' => [
+		'terms' => [
+			'title' => 'Compromiso de confidencialidad y no conflicto de intereses',
+			'link' => 'Acepto <a href=":route" target="_blank" class="sky-blue-text bold-text">Compromiso de confidencialidad y no conflicto de intereses</a>.',
+			'error' => 'Debes aceptar el compromiso de confidencialidad.'
+		],
+		'emails' => [
+			'returned' => [
+				'subject' => 'Conoce los resultados de tu aplicación Reto 1 - ALDEA'
+			]
+		]
+	],
+
 	// Marketplace
 	'marketplace' => [
 		'products' => 'Mis Servicios',

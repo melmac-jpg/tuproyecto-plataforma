@@ -71,7 +71,7 @@ app || (app = {});
 			this.listenTo( this.model, 'change:resumen_producto', this.renderInfoSummary );
 			this.listenTo( this.model, 'change:entidad_usuario', this.renderInfoEntity );
 			this.listenTo( this.model, 'change:nombre_ciudad change:nombre_pais', this.renderInfoLocation );
-			this.listenTo( this.model, 'change:codigo_categoria_prod_insti change:codigo_clase_producto change:precio_producto change:cantidad_producto change:domicilio_producto', this.renderInfoClassification );
+			this.listenTo( this.model, 'change:codigo_categoria_prod_insti change:codigo_clase_producto change:precio_producto change:cantidad_producto change:domicilio_producto change:modalidad_texto', this.renderInfoClassification );
 			this.listenTo( this.model, 'change:descripcion_producto', this.renderInfoDescription );
 			this.listenTo( this.model, 'request', this.loadSpinner );
 			this.listenTo( this.model, 'sync', this.responseServer );
