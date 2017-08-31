@@ -63,9 +63,14 @@ return [
 		'titlecomment' => 'Comentario',
 		'success' => '¡Gracias! Tu evaluación ha sido registrada exitosamente.',
 		'return' => 'El proyecto fue devuelto debido a inconsistencias en la información o a que este se encontraba incompleto y se ha borrado de la lista de proyectos a evaluar. El usuario ha sido notificado.',
+		'terms' => [
+			'title' => 'Términos y Condiciones.',
+			'link' => 'Acepto <a href=":route" target="_blank" class="sky-blue-text bold-text">Términos y Condiciones</a> de evaluador.',
+			'error' => 'Debes aceptar los terminos y condiciones.'
+		],
 		'emails' => [
 			'returned' => [
-				'subject' => 'Conoce los resultados de tu aplicación Reto1 - ALDEA'
+				'subject' => 'Conoce los resultados de tu aplicación'
 			]
 		]
 	],

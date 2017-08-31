@@ -2,7 +2,7 @@
 
 @section('discussion.content')
 
-	{{-- Section view  only Discussion --}}
+	{{-- Section view only Discussion --}}
 	<script type="text/template" id="discussion-tpl">
 
 		<div id="main-wrapper-discussion">

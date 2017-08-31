@@ -43,5 +43,10 @@
 	// 		}
 	// 	}
 	// }
-	@extend %unisabana-intro-section !optional;
+	@extend %unisabana-header !optional;
+	@extend %unisabana-banner !optional;
+
+	#{$main-land} {
+		@extend %unisabana-intro-section !optional;
+	}
 }

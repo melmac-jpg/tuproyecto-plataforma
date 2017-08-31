@@ -2,30 +2,30 @@
 var mongoose = require('mongoose'),
 	Notification = mongoose.model('Notification'),
 	User = mongoose.model('User'),
-	tpStates = require( getAssetPath(__dirname, 'js/helpers/states') ),
+	tpStates = require( getAssetsPath('js/helpers/states', __dirname) ),
 	_ = require('underscore'),
-	Globalize = require( getAssetPath(__dirname, 'libs/globalize/dist/globalize') );
+	Globalize = require( getAssetsPath('libs/globalize/dist/globalize', __dirname) );
 
 // include globalize dependencies required
-require( getAssetPath(__dirname, 'libs/globalize/dist/globalize/message') );
-require( getAssetPath(__dirname, 'libs/globalize/dist/globalize/plural') );
+require( getAssetsPath('libs/globalize/dist/globalize/message', __dirname) );
+require( getAssetsPath('libs/globalize/dist/globalize/plural', __dirname) );
 
 // load required CLDR JSON
 Globalize.load(
-	require( getAssetPath(__dirname, "libs/cldr-data/supplemental/likelySubtags") ),
-	require( getAssetPath(__dirname, "libs/cldr-data/supplemental/plurals") ),
-	require( getAssetPath(__dirname, "libs/cldr-data/supplemental/ordinals") )
+	require( getAssetsPath("libs/cldr-data/supplemental/likelySubtags", __dirname) ),
+	require( getAssetsPath("libs/cldr-data/supplemental/plurals", __dirname) ),
+	require( getAssetsPath("libs/cldr-data/supplemental/ordinals", __dirname) )
 );
 
 // load globalize messages from json file
-Globalize.loadMessages( require(getAssetPath(__dirname, "../lang/es/messages.json")) );
+// Globalize.loadMessages( require(getAssetsPath("../lang/es/messages.json", __dirname)) );
 
 var locale = 'es-CO';
 
 Globalize.locale( locale );
 
-// Use Globalize to format a message with plural inflection.
-var likedBy = Globalize.messageFormatter( "likedBy" );
+// // Use Globalize to format a message with plural inflection.
+// var likedBy = Globalize.messageFormatter( "likedBy" );
 
 //
 // Methods

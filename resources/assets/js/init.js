@@ -161,7 +161,7 @@ var app = app || {};
 				$elCounter.insertAfter($el);
 			});
 
-			// Initialize Materialize field form
+			// Initialize Materialize form fields
 			Materialize.updateTextFields();
 			$('select').material_select();
 			$('textarea.materialize-textarea').trigger('autoresize');
@@ -1345,22 +1345,22 @@ var app = app || {};
 		* animate accordion
 		*/
 		animatedAccordion: function () {
-			$(document).on('click.fndtn.accordion', '.accordion-theme > dd > a, .accordion-theme-alt > dd > a', function (event) {
+			$(document).on('click.fndtn.accordion', '.accordion-theme > dd > a, .accordion-theme-alt > dd > a, .accordion-pricing-plans > li > a', function (event) {
 				var $link = $(event.currentTarget),
 					$dd_parent = $link.parent(),
-					$content = $dd_parent.find('.content-theme');
+					$content = $dd_parent.find('.content-theme, .accordion-pricing-content');
 
-				$dd_parent.siblings().find('.content-theme').slideUp(100);
+				$dd_parent.siblings().find('.content-theme, .accordion-pricing-content').slideUp(250);
 
 				if( $content.hasClass('active') ){
 
 					$content.removeClass('active');
-					$content.slideDown(100, function () {
+					$content.slideDown(250, function () {
 						 $content.addClass('active');
 					});
 
 				}else{
-					$content.slideUp(100);
+					$content.slideUp(250);
 				}
 			});
 		},

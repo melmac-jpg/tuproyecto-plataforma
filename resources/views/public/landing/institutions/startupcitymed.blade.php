@@ -1,5 +1,5 @@
 {{-- Banner --}}
-<div id="banner-land-top">
+{{-- <div id="banner-land-top">
 	<figure class="content-image-banner">
 		<div class="banner-intro-grandbox full-width text-center">
 			<div class="row">
@@ -11,7 +11,47 @@
 			</div>
 		</div>
 	</figure>
-</div>
+</div> --}}
+
+{{-- Slider --}}
+<figure class="slick-slider-text-btn">
+	<div class="wrap-img-slider">
+		<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/startupcitymed/startupcitymed-medellin.jpg" alt="">
+		<div class="slick-slider-text-btn-content">
+			<div class="row align-middle">
+				<div class="small-6 columns end">
+					<h2 class="slick-title-1">Bienvenidos a Medellín Startup City o si prefieres llamarla, Medellín Emprendedora.</h2>
+					<p class="slick-title-2">Un enorme esfuerzo por volver a poner a Medellín en el lugar que se merece en términos de emprendimiento.</p>
+					<a href="http://medellinstartupcity.com/register" class="button medium btn-shadow radius btn-resetc inst-secondary-outline">POSTÚLATE</a>
+				</div>			</div>
+		</div>
+	</div>
+	<div class="wrap-img-slider">
+		<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/startupcitymed/startupcity-medellin-2.jpg" alt="">
+		<div class="slick-slider-text-btn-content">
+			<div class="row align-middle">
+				<div class="small-6 columns end">
+					<h2 class="slick-title-1">Queremos que seas parte del grupo que nos ayude a impactar y dinamizar la economía de la ciudad.</h2>
+					<p class="slick-title-2">En Medellín, debemos volver a lo básico, sin tanto humo! Con el primer programa de formación de iniciativas enfocada en detección de oportunidades haremos que el emprendedor entienda su motivación y comprenda el contexto.</p>
+					<a href="http://medellinstartupcity.com/register" class="button medium btn-shadow radius
+				btn-resetc inst-secondary-outline">POSTÚLATE</a>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="wrap-img-slider">
+		<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/startupcitymed/startupcitymed-emancuso.jpg" alt="">
+		<div class="slick-slider-text-btn-content">
+			<div class="row align-middle">
+				<div class="small-6 columns end">
+					<h2 class="slick-title-1">Te obligaremos a que te enamores del problema y no de la solución! Ese es nuestro propósito:</h2>
+					<p class="slick-title-2">Postúlate y ayúdanos a demostrarle a todos que en Medellín podemos ser un ecosistema de emprendimiento relevante y sin necesidad de imitar a otros!</p>
+					<a href="http://medellinstartupcity.com/register" class="button medium btn-shadow radius btn-resetc inst-secondary-outline">POSTÚLATE</a>
+				</div>
+			</div>
+		</div>
+	</div>
+</figure>
 
 {{-- About --}}
 <section id="startupcitymed-about" class="block-vpadding-both">
@@ -23,7 +63,8 @@
 		</div>
 		<div class="mobile-12 tablet-12 medium-8 columns">
 			<h3 class="title-medium startupcitymed-about-title">¿Qué es Medellín Startup City?</h3>
-			<p class="text-paragraph-large">Somos una aceleradora de Startups, promovemos la innovación y el emprendimiento. Nuestro objetivo es apoyar a los mejores emprendedores de Medellín para formar empresas exitosas que ayuden al desarrollo colombiano </p>
+			<p class="text-paragraph-large">Somos un programa, dedicado a la formación, incubación y aceleración de iniciativas emprendedoras, donde promovemos fundamentalmente la innovación en la ciudad. Nuestro objetivo es apoyar a las mejores ideas para formar empresas exitosas que impacten positivamente el desarrollo y dinamismo de nuestra economía por medio de la formación en detección de oportunidades.</p>
+			<p class="text-paragraph-large">Y aunque muchos lo hayan dicho, realmente somos el primer programa de Emprendedores para Emprendedores.</p>
 		</div>
 	</div>
 </section>
@@ -33,8 +74,8 @@
 	<div class="row">
 		<div class="small-12 columns">
 			<div class="text-center">
-				<h2 class="title-section-land paragraph-vpadding-bottom">Conoce las fases de este primer ciclo</b></h2>
-				<p class="text-paragraph-large">Queremos que tus ideas crezcan, por esta razón construimos una convocatoria para que postules tu emprendimiento y puedas ser evaluado por expertos emprendedores, brindándote muchos beneficios</p>
+				<h2 class="title-section-land paragraph-vpadding-bottom">Conoce las Fases de este primer ciclo</b></h2>
+				<p class="text-paragraph-large">Queremos que tus ideas crezcan, por esta razón construimos una convocatoria para que postules tu emprendimiento o idea de negocio y puedas ser evaluado por emprendedores que no solo son expertos sino REALES.</p>
 			</div>
 		</div>
 	</div>
@@ -91,7 +132,7 @@
 							</div>
 						</a>
 					</li>
-					<li class="tab-title startupcitymed-stages-item">
+					{{-- <li class="tab-title startupcitymed-stages-item">
 						<a href="#stage-5" aria-controls="stage-5">
 							<div class="item-wrap-list radius text-center startupcitymed-stages-boxes">
 								<div class="startupcitymed-item-img-box stage5">
@@ -102,7 +143,7 @@
 								</div>
 							</div>
 						</a>
-					</li>
+					</li> --}}
 				</ul>
 
 
@@ -135,14 +176,14 @@
 					    	<span class="startupcitymed-stages-date">Fecha de inscripción: 1 de Julio al 31 de Julio de 2017</span>
 					    </div>
 				  	</div>
-				  	<div id="stage-5" class="content text-center">
+				  	{{-- <div id="stage-5" class="content text-center">
 				  		<div class="startupcity-stages-content-item block-vpadding-both">
 					    	<h4 class="startupcitymed-stages-content-title thin-text title-stage-5 title-medium">Premiación</h4>
 					    	<p class="startupcitymed-content-text text-paragraph-normal">Entrega de los beneficios a los 3 finalistas</p>
 					    	<span class="startupcitymed-stages-date">4 horas de consultoría por parte de Esteban Mancuso en #LeanStrategy <br>
 					    	4 horas de mentorías de expertos en temas a definir según la oportunidad<br> 2 horas de asesoría legal</span>
 					    </div>
-				  	</div>
+				  	</div> --}}
 				</div>
 
 			</div>
@@ -150,8 +191,72 @@
 	</div>
 </section>
 
+{{-- startupcitymed team  --}}
+<section id="startupcitymed-team" class="block-vpadding-both" data-stellar-background-ratio="0.5">
+	<div class="row">
+		<div class="small-12 columns">
+			<div class="slick-carousel-team block-vpadding-both">
+				<div class="wrap-img-slider">
+
+					<div class="text-center startupcitymed-team-box">
+						<a class="startupcitymed-team-anchor" target="_blank" href="http://demo.tuproyecto.com/usuario/alejalopez">
+							<img class="startupcitymed-team-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/startupcitymed/alejandro-lopez-r.png">
+							<h5 class="startupcitymed-team-name white-text">Alejandro López R</h5>
+							<p class="startupcitymed-team-description">Fundador y líder del programa Fundador y CEO de Turbo Boy</p>
+						</a>
+					</div>
+
+				</div>
+				<div class="wrap-img-slider">
+					<div class="text-center startupcitymed-team-box">
+						<a class="startupcitymed-team-anchor" target="_blank" href="http://demo.tuproyecto.com/usuario/estebanmancuso">
+							<img class="startupcitymed-team-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/startupcitymed/esteban-mancuso-p.png">
+							<h5 class="startupcitymed-team-name white-text">Esteban Mancuso P</h5>
+							<p class="startupcitymed-team-description">Líder estratégico, creador de #LeanStrategy - Venture Manager</p>
+						</a>
+					</div>
+				</div>
+				<div class="wrap-img-slider">
+					<div class="text-center startupcitymed-team-box">
+						<a class="startupcitymed-team-anchor" target="_blank" href="http://demo.tuproyecto.com/usuario/sebsiachoque">
+							<img class="startupcitymed-team-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/startupcitymed/sebastian-siachoque-g.png">
+							<h5 class="startupcitymed-team-name white-text">Sebastián Siachoque</h5>
+							<p class="startupcitymed-team-description">Líder tecnológico Fundador de Tu Proyecto S.A.S</p>
+						</a>
+					</div>
+				</div>
+
+				<div class="wrap-img-slider">
+					<div class="text-center startupcitymed-team-box">
+						<a class="startupcitymed-team-anchor no-link" target="_blank" href="">
+							<img class="startupcitymed-team-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/startupcitymed/julian-oquendo.png">
+							<h5 class="startupcitymed-team-name white-text">Julian Oquendo</h5>
+							<small class="text-center white-text text-sm">Mentor invitado</small>
+							<p class="startupcitymed-team-description">Emprendedor serial, CEO y Co-Fundador de Te Hatsu, empresa de el sector de Bebidas y alimentos y que recientemente fue invertida por Postobon S.A.</p>
+						</a>
+					</div>
+				</div>
+
+				<div class="wrap-img-slider">
+					<div class="text-center startupcitymed-team-box">
+						<a class="startupcitymed-team-anchor no-link" target="_blank" href="">
+							<img class="startupcitymed-team-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/startupcitymed/ricardo-pelaez.png">
+							<h5 class="startupcitymed-team-name white-text">Ricardo Peláez</h5>
+							<small class="text-center white-text text-sm">Mentor invitado</small>
+							<p class="startupcitymed-team-description">Graduado de Negocios Internacionales de EAFIT, con Executive MBA de Entertainment Business & Sports en Harvard, es CEO y Co-Fundador de D Groupe, empresa especializada en hospitalidad y eventos con reconocidas marcas como; Hotel Park 10, Kukaramakara, Sixttina, Delaire, Lussac y Bruuttal</p>
+						</a>
+					</div>
+				</div>
+
+
+
+			</div>
+		</div>
+	</div>
+</section>
+
 <!-- Startupcitymed Team -->
-<section id="startupcitymed-team" class="section-land block-vpadding-both"  data-stellar-background-ratio="0.5">
+{{-- <section id="startupcitymed-team" class="section-land block-vpadding-both"  data-stellar-background-ratio="0.5">
 	<div class="row">
 		<div class="small-12 columns">
 			<div class="text-center">
@@ -165,20 +270,23 @@
 			<div class="content-data-list">
 				<ul class="browse-list-mask mobile-block-grid-1 tablet-block-grid-1 medium-block-grid-3">
 					<li>
-						<div class="text-center startupcitymed-team-box">
-							<a class="startupcitymed-team-anchor" target="_blank" href="http://demo.tuproyecto.com/usuario/alejalopez">
-								<img class="startupcitymed-team-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/startupcitymed/alejandro-lopez-r.png">
-								<h5 class="startupcitymed-team-name white-text">Alejandro López R</h5>
-								<p class="startupcitymed-team-description">Fundador y líder del programa Fundador y CEO de Turbo Boy</p>
-							</a>
-						</div>
+
 					</li>
 					<li>
+
+					</li>
+					<li>
+
+					</li>
+				</ul>
+				<ul class="browse-list-mask mobile-block-grid-1 tablet-block-grid-1 medium-block-grid-2">
+					<h5 class="text-center white-text">Mentores invitados</h5>
+					<li>
 						<div class="text-center startupcitymed-team-box">
-							<a class="startupcitymed-team-anchor" target="_blank" href="http://demo.tuproyecto.com/usuario/estebanmancuso">
-								<img class="startupcitymed-team-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/startupcitymed/esteban-mancuso-p.png">
-								<h5 class="startupcitymed-team-name white-text">Esteban Mancuso P</h5>
-								<p class="startupcitymed-team-description">Líder estratégico, creador de #LeanStrategy - Venture Manager</p>
+							<a class="startupcitymed-team-anchor" target="_blank" href="http://demo.tuproyecto.com/usuario/sebsiachoque">
+								<img class="startupcitymed-team-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/startupcitymed/sebastian-siachoque-g.png">
+								<h5 class="startupcitymed-team-name white-text">Ricardo Peláez</h5>
+								<p class="startupcitymed-team-description">Líder tecnológico Fundador de Tu Proyecto S.A.S</p>
 							</a>
 						</div>
 					</li>
@@ -195,6 +303,6 @@
 			</div>
 		</div>
 	</div>
-</section>
+</section> --}}
 
 

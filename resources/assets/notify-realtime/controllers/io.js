@@ -4,14 +4,13 @@ var sharedsession = require("express-socket.io-session"),
 	Redis = require('ioredis'),
 	redis = new Redis(),
 	_ = require('underscore'),
-	config = require( getAssetPath(__dirname, 'config/config') ),
-	Misc = require( getAssetPath(__dirname, 'js/helpers/misc.js') ),
-	laroute = require( getAssetPath(__dirname, 'js/helpers/routes.min.js') ),
-	tpStates = require( getAssetPath(__dirname, 'js/helpers/states') ),
+	config = require( getAssetsPath('config/config', __dirname) ),
+	Misc = require( getAssetsPath('js/helpers/misc.js', __dirname) ),
+	laroute = require( getAssetsPath('js/helpers/routes.min.js', __dirname) ),
+	tpStates = require( getAssetsPath('js/helpers/states', __dirname) ),
 	mongoose = require('mongoose'),
 	User = mongoose.model('User'),
 	Notifications = require('./notifications');
-
 
 //
 // Methods and attributes

@@ -1,0 +1,78 @@
+// resources/server/ssrender.js
+// dependencies require
+const config                        = require( getAssetsPath('config/config', __dirname) );
+const React                         = require('react');
+const ReactDOMServer                = require('react-dom/server');
+const { StaticRouter }              = require('react-router-dom');
+const { matchRoutes, renderRoutes } = require('react-router-config');
+
+const routes = require( getAssetsPath('js/routers/reactroutes', __dirname) ).default;
+const factoryStore = require( getAssetsPath('js/stores/store', __dirname) ).default;
+const { Provider } = require('react-redux');
+
+//
+// request handler function
+// @param req
+// @param res
+//
+const handlerRequest = (req, res) => {
+	let store = null;
+	// retrive data from the server request
+	let promiseData = new Promise((resolve, reject) => {
+		req.on('data', (chunk) => {
+			resolve(chunk);
+		});
+
+		req.on('error', (e) => {
+			reject( new Error(`Problem with request: ${e.message}`) );
+		});
+	});
+
+	return promiseData.then((rawData) => {
+		let parsedData = JSON.parse(rawData);
+		const branch = matchRoutes(routes, req.url);
+
+		store = factoryStore(parsedData);
+
+		const promises = branch.map(({route}) => {
+			let fetchData = route.component.fetchData;
+
+			return fetchData instanceof Function ? fetchData(store) : Promise.resolve(null);
+		});
+
+		return Promise.all(promises);
+	})
+	.then((data) => {
+		let context = {};
+
+		const markup = ReactDOMServer.renderToString(
+			<Provider store={store}>
+				<StaticRouter basename="/plataforma/public" location={req.url} context={context} >
+					{renderRoutes(routes)}
+				</StaticRouter>
+			</Provider>
+		);
+
+		if (context.url) {
+			res.writeHead(301, {
+				Location: context.url
+			});
+
+			return res.end();
+		}
+
+		return res.status(context.statusCode || 200).send(markup);
+	});
+}
+
+module.exports = function (app) {
+
+	app.post('/messaging', (req, res) => {
+		return handlerRequest(req, res);
+	});
+
+	// universal routing and rendering
+	app.post('*', (req, res) => {
+		return handlerRequest(req, res);
+	});
+}

@@ -2,7 +2,7 @@
 // a. Override Foundation Variables
 // b. Override Fontawesome & Material design icons Variables
 // c. Custom Application Variables
-// d. Override Materialize variables
+// d. Overwrite Materialize variables
 // 1. Colors
 // 2. Fonts
 // 3. Alert Boxes
@@ -123,7 +123,8 @@ $placeholder-text-color: $iron;
 $radio-empty-color: $gray-base;
 $gutter-width: 1.25rem;
 // form
-$input-border-color: $gray-dark;
+$input-border-color: $gray-base;
+// $label-font-size: 0.875rem;
 $input-success-color: initial;
 $input-height: 2.5rem;
 // dropdown

@@ -1,6 +1,6 @@
 // require dependencies for realtime
 var sharedsession = require("express-socket.io-session"),
-	Misc = require( getAssetPath(__dirname,'js/helpers/misc.js') );
+	Misc = require( getAssetsPath('js/helpers/misc.js') );
 
 module.exports = function (server, config, sessionStore) {
 
@@ -22,5 +22,5 @@ module.exports = function (server, config, sessionStore) {
 	});
 
 	// Import notification io controller
-	require( getAssetPath(__dirname, 'notify-realtime/controllers/io' ) )(server, io, sessionStore);
+	require( getAssetsPath('notify-realtime/controllers/io' ) )(server, io, sessionStore);
 };

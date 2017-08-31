@@ -82,7 +82,6 @@
 				{{-- Templates Js --}}
 				@include('layout.core.templates')
 				@include ('core.notification.templates')
-
 				{{-- Modal base --}}
 				@include('public.modalbase')
 			</section>
@@ -95,7 +94,6 @@
 			@endif  --}}
 
 			<a class="exit-off-canvas"></a>
-
 		</div>
 
 		@if (Auth::check())
@@ -108,7 +106,7 @@
 
 	{{-- js libraries --}}
 	<script>window.document.url = "{{ URL::to('/') }}";</script>
-	{{-- Libraries so: jQuery, foundation, underscore, backbone --}}
+	{{-- Libraries like: jQuery, foundation, underscore, backbone --}}
 
 	<script src="{{ elixir('js/vendor/vendor.min.js') }}"></script>
 	<script src="{{ elixir('js/app.min.js') }}"></script>

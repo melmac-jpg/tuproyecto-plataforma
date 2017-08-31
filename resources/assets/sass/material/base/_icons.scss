@@ -46,6 +46,9 @@
 .#{$mdi-css-prefix},
 	.#{$icon-css-prefix} {
 
+	&.gutter-right { margin-right: 5px; }
+	&.gutter-left { margin-left: 5px; }
+
 	// vertical position for icons
 	&.vtop {
 		vertical-align: top !important;

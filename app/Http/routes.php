@@ -349,6 +349,7 @@ Route::resource('marketplace', 'ProductoController', ['only' => ['index','create
 Route::group(['prefix' => 'evaluacion'], function()
 {
 	Route::patch('categoria/{entity}', ['as' => 'evaluacion.categoria', 'uses' => 'EvaluacionEmprendimientoController@entity']);
+	Route::get('terminos/{assignment}', ['as' => 'evaluacion.terminos', 'uses' => 'EvaluacionEmprendimientoController@terminos']);
 });
 Route::resource('evaluacion', 'EvaluacionEmprendimientoController', ['only' => ['index', 'show', 'update', 'destroy']]);
 
@@ -432,7 +433,7 @@ Route::resource('notificaciones', 'NotificacionesController', ['only' => ['index
 /*
 | CaracteristicasController
 */
-Route::resource('caracteristicas', 'CaracteristicasController', ['only' => ['index']]);
+Route::resource('caracteristicas', 'CaracteristicasController', ['only' => ['index', 'show']]);
 
 /*
 | HomeController

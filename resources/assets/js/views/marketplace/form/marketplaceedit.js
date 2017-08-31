@@ -185,10 +185,6 @@ app || (app = {});
                     	$(document).foundation('abide', 'reflow');
                     }
 
-                    if( typeof window.initComponent.chosenTrigger == 'function' && _.has($.fn, 'chosen') ) {
-                        window.initComponent.chosenTrigger();
-                    }
-
                     if( typeof window.initComponent.select2Trigger == 'function' && _.has($.fn, 'select2') ) {
                         window.initComponent.select2Trigger();
                     }

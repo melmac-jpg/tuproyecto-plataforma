@@ -5,7 +5,7 @@
 
 // Slick slider loader
 // ----------------------------
-.slick-slider, .slick-slider-banner, .slick-tabs-five-activearrow {
+.slick-slider, .slick-slider-banner, .slick-slider-text-btn, .slick-tabs-five-activearrow {
 	min-height: 80px;
 
 	&:before {
@@ -114,9 +114,9 @@
 	}
 }
 
-// Styles for slick slider banner
+// Styles for slick slider banner and slick slider text btn
 // ----------------------------
-.slick-slider-banner {
+.slick-slider-banner, .slick-slider-text-btn {
 	margin: 0;
 	overflow: hidden;
 	height: rem-calc(500);
@@ -237,13 +237,52 @@
 	}
 }
 
+// Styles for slick slider text btn Content
+// ----------------------------
+
+.slick-slider-text-btn {
+
+
+	.slick-slide, .wrap-img-slider {
+
+		.slick-slider-text-btn-content {
+			position: absolute;
+	    top: 0;
+	    width: 100%;
+	    height: 100%;
+
+	    > .row {
+	    	height: 100%
+	    }
+
+			.slick-title-1 {
+				color: $white;
+			}
+
+			.slick-title-2 {
+				color: $white;
+			}
+
+		}
+
+	}
+
+	@media #{$mobile-only}, #{$small-only} {
+
+	}
+}
+
 // Styles for slick slider testimonial
 // ----------------------------
-.slick-slider-testimonial {
+.slick-slider-testimonial, .slick-carousel-team {
 	position: relative;
+	padding: {
+		left: rem-calc(60);
+		right: rem-calc(60);
+	}
 
 	.slick-prev, .slick-next {
-		border-top: 1px solid $jumbo;
+		border-top: 1px solid $white;
 		position: absolute;
     overflow: hidden;
     display: inline-block;
@@ -257,28 +296,28 @@
 		}
 
 		&:hover {
-			border-top-color: $selectrain-dark-green-color;
+			border-top-color: $white;
 		}
 
 	}
 
 	.slick-prev {
 		left: rem-calc(0);
-	  border-left: 1px solid $jumbo;
+	  border-left: 1px solid $white;
     transform: rotate(-45deg);
 
     &:hover {
-			border-left-color: $selectrain-dark-green-color;
+			border-left-color: $white;
 		}
 	}
 
 	.slick-next {
 		right: rem-calc(0);
-	  border-right: 1px solid $jumbo;
+	  border-right: 1px solid $white;
     transform: rotate(45deg);
 
     &:hover {
-			border-right-color: $selectrain-dark-green-color;
+			border-right-color: $white;
 		}
 	}
 }

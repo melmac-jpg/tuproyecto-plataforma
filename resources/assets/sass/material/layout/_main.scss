@@ -5,6 +5,9 @@
 // @link tuproyecto.co
 // ----------------------------------------
 
+body {
+	padding-top: $topbar-height + rem-calc(4);
+}
 // heights and posotions of main wrappers
 // --------------------------------------
 #wrapper-main-all {
@@ -253,6 +256,16 @@
 	*/
 	#features-wrapper {
 		@extend %features-main !optional;
+
+	}
+
+	/**
+	* ==============================
+	* Styles for pricing
+	* ==============================
+	*/
+	#pricing-wrapper {
+		@extend %pricing-main !optional;
 
 	}
 

@@ -12,47 +12,47 @@ use App\Usuario, App\ResultadoEvaluacionEmprendimiento;
 
 class ResultadoEvaluacionEmprendimiento extends Model
 {
-    /**
+	/**
 	 * The database table used by the model.
 	 *
 	 * @var string
 	 */
-    protected $table = 'core.resultado_evaluacion_emprendimiento';
+	protected $table = 'core.resultado_evaluacion_emprendimiento';
 
-   	protected $primaryKey = 'codigo_resultado_evaluacion';
+	protected $primaryKey = 'codigo_resultado_evaluacion';
 
-   	public $timestamps = false;
+	public $timestamps = false;
 
-   	public function isValid($data)
-    {
-        $rules = array(
-            'comentario_resultado_evaluacion' => 'required|string'
-        );
+	public function isValid($data)
+	{
+		$rules = array(
+			'comentario_resultado_evaluacion' => 'required|string'
+		);
 
-     	$validator = Validator::make($data, $rules);
-        if ($validator->passes()) {
-     		return true;
-        }
-        $this->errors = $validator->errors();
-        return false;
-    }
+		$validator = Validator::make($data, $rules);
+		if ($validator->passes()) {
+			return true;
+		}
+		$this->errors = $validator->errors();
+		return false;
+	}
 
 	/**
 	 * Callback response resource.
 	 */
-   	public function callback(RegistroFaseUsuario $register)
-   	{
-   		// Calculate score survey
+	public function callback(RegistroFaseUsuario $register)
+	{
+		// Calculate score survey
 		$this->puntaje_total_eval_emprendi = $this->calculateScore($register);
 		$this->save();
 
 		// Calculate total keys
 		$register->valor_asignacion_rfu = $this->calculateKeyassignment($register);
 		$register->save();
-   	}
+	}
 
-   	public function calculateScore(RegistroFaseUsuario $register)
-   	{
+	public function calculateScore(RegistroFaseUsuario $register)
+	{
 		$score = 0;
 		if(in_array($this->codigo_evaluacion_emprendimiento, [Innpulsa::$evaluation_challenge_1_2])) {
 			$score = Innpulsa::scoreChallenge_1_2($register);
@@ -61,14 +61,14 @@ class ResultadoEvaluacionEmprendimiento extends Model
 			$score = Innpulsa::scoreChallenge_2($register);
 		}
 		return $score;
-   	}
+	}
 
-   	public function calculateKeyassignment(RegistroFaseUsuario $register)
-   	{
-   		$keys = 0;
-   		if(in_array($this->codigo_evaluacion_emprendimiento, [Innpulsa::$evaluation_challenge_2])) {
+	public function calculateKeyassignment(RegistroFaseUsuario $register)
+	{
+		$keys = 0;
+		if(in_array($this->codigo_evaluacion_emprendimiento, [Innpulsa::$evaluation_challenge_2])) {
 			$keys = Innpulsa::keysChallenge_2($register);
 		}
 		return $keys;
-   	}
+	}
 }
