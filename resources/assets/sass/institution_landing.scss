@@ -582,8 +582,8 @@ a{
 		}
 	}
 
-	// slick slider baner
-	.slick-slider-banner {
+	// slick slider banner
+	.slick-slider-banner, .slick-slider-text-btn {
 
 		.slick-prev, .slick-next {
 			border-top: 1px solid #{$secondary-color};
@@ -616,6 +616,29 @@ a{
 					background-color: #{$secondary-color};
 					border: 2px solid #{$secondary-color};
 				}
+			}
+		}
+	}
+
+	// slick slider testimonial, team
+	.slick-slider-testimonial, .slick-carousel-team {
+
+		.slick-prev, .slick-next {
+			&:hover {
+				border-top-color: #{$secondary-color};
+			}
+
+		}
+
+		.slick-prev {
+	    &:hover {
+				border-left-color: #{$secondary-color};
+			}
+		}
+
+		.slick-next {
+	    &:hover {
+				border-right-color: #{$secondary-color};
 			}
 		}
 	}

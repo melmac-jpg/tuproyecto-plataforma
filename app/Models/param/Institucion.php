@@ -48,6 +48,8 @@ class Institucion extends Model {
 			return 'redcoo';
 		}elseif (strpos(Request::getHost(), 'mapacine') !== false) {
 			return 'mapacine';
+		}elseif (strpos(Request::getHost(), 'medellinstartupcity') !== false) {
+			return 'startupcitymed';
 		}elseif (strpos(Request::getHost(), 'bavariadestapafuturo') !== false) {
 			return 'destapafuturo';
 		}
@@ -67,6 +69,7 @@ class Institucion extends Model {
     public static function getInstitution($institution) {
     	switch ($institution) :
 		    case 'terpel': return 37;
+		    case 'innpulsa': return 51;
 		    case 'ecopetrol': return 53;
 			default: return 'Not institution identified';
 		endswitch;

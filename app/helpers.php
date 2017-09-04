@@ -3,7 +3,7 @@
 function transtp($keyname, $parameters = [], $domain = 'messages', $locale = null)
 {
 	$localKey = sprintf('%s.%s', App\RegistroSesion::getInstitutionSlug(), $keyname);
-	$value = trans($localKey);
+	$value = trans($localKey, $parameters, $domain, $locale);
 	if($value != $localKey) {
 		return $value;
 	}

@@ -14661,7 +14661,7 @@ th.hide-for-touch {
   font-weight: normal;
   font-style: normal; }
 /* line 1, ../../resources/assets/libs/mdi/scss/_core.scss */
-.mdi, .toggle-reveal-info + label:before, .alert-box-tp > i, .alert-box-tp i.icon-alert, .notice-box-tp .icon-alert, .notice-outline-tp .icon-alert, .slick-browse .slick-prev:before, .slick-browse .slick-next:before, .slick-gallery .slick-prev:before, .slick-gallery .slick-next:before, .slick-tabs .slick-prev:before, .slick-tabs .slick-next:before, form input[type="radio"].filter-check + label:before, form input[type="radio"].filter-radio + label:before, form input[type="radio"].md-check + label:before, form input[type="radio"].md-radio + label:before, form input[type="checkbox"].filter-check + label:before, form input[type="checkbox"].filter-radio + label:before, form input[type="checkbox"].md-check + label:before, form input[type="checkbox"].md-radio + label:before, .mejs-container .mejs-controls .mejs-button button, .friendship-dropdown.items-checked > li.active > a:before, .opts-action-dropdown.items-checked > li.active > a:before, .stars-rating:not(old) > label i[class*=star], ul.social-box-icons > li .TPlikelink i, .TPfavoritelink i, .slick-slider-banner .slick-prev:before, .slick-slider-banner .slick-next:before, #wrapper-land.wrapper-unisabana #unisabana-intro-section .through-box .through-icon {
+.mdi, .toggle-reveal-info + label:before, .alert-box-tp > i, .alert-box-tp i.icon-alert, .notice-box-tp .icon-alert, .notice-outline-tp .icon-alert, .slick-browse .slick-prev:before, .slick-browse .slick-next:before, .slick-gallery .slick-prev:before, .slick-gallery .slick-next:before, .slick-tabs .slick-prev:before, .slick-tabs .slick-next:before, form input[type="radio"].filter-check + label:before, form input[type="radio"].filter-radio + label:before, form input[type="radio"].md-check + label:before, form input[type="radio"].md-radio + label:before, form input[type="checkbox"].filter-check + label:before, form input[type="checkbox"].filter-radio + label:before, form input[type="checkbox"].md-check + label:before, form input[type="checkbox"].md-radio + label:before, .mejs-container .mejs-controls .mejs-button button, .friendship-dropdown.items-checked > li.active > a:before, .opts-action-dropdown.items-checked > li.active > a:before, .stars-rating:not(old) > label i[class*=star], ul.social-box-icons > li .TPlikelink i, .TPfavoritelink i, .slick-slider-banner .slick-prev:before, .slick-slider-banner .slick-next:before, .slick-slider-text-btn .slick-prev:before, .slick-slider-text-btn .slick-next:before, #wrapper-land.wrapper-unisabana #main-land #unisabana-intro-section .through-box .through-icon {
   display: inline-block;
   font: normal normal normal 24px/1 "Material Design Icons";
   font-size: inherit;
@@ -23036,10 +23036,10 @@ ul.pagination {
   /* line 974, ../../resources/assets/sass/site/_base.scss */
   .next-events-top-section table.data-info-events a {
     color: #000000; }
-    /* line 21, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+    /* line 21, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
     .next-events-top-section table.data-info-events a:focus {
       color: #555555; }
-    /* line 24, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+    /* line 24, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
     .next-events-top-section table.data-info-events a:hover {
       color: #555555; }
   /* line 978, ../../resources/assets/sass/site/_base.scss */
@@ -24279,13 +24279,13 @@ ul.pagination {
   .description-wysiwyg a {
     color: #001FF4;
     text-decoration: none; }
-    /* line 18, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+    /* line 18, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
     .description-wysiwyg a:visited {
       color: #750149; }
-    /* line 24, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+    /* line 24, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
     .description-wysiwyg a:hover {
       color: #001FF4; }
-    /* line 4, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+    /* line 4, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
     .description-wysiwyg a:hover, .description-wysiwyg a:focus {
       text-decoration: underline; }
 
@@ -24323,10 +24323,10 @@ ul.pagination {
     text-decoration: none;
     text-decoration: underline;
     cursor: auto; }
-    /* line 18, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+    /* line 18, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
     .wysiwyg-container .wysiwyg-editor a:visited {
       color: #3199D3; }
-    /* line 4, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+    /* line 4, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
     .wysiwyg-container .wysiwyg-editor a:hover, .wysiwyg-container .wysiwyg-editor a:focus {
       text-decoration: underline; }
 
@@ -24931,7 +24931,7 @@ input.wysiwyg-input {
       color: #999999 !important;
       font-weight: 200;
       text-decoration: none; }
-      /* line 4, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+      /* line 4, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
       .tp-dropdown .drop-footer a:hover, .tp-dropdown .drop-footer a:focus {
         text-decoration: underline; }
   /* line 2248, ../../resources/assets/sass/site/_base.scss */
@@ -27553,202 +27553,202 @@ span.linear-span {
   content: "w"; }
 
 /* line 13, ../../resources/assets/sass/material/base/_icons.scss */
-.mdi.mdi-12, .toggle-reveal-info + label.mdi-12:before, .alert-box-tp > i.mdi-12, .alert-box-tp i.mdi-12.icon-alert, .notice-box-tp .mdi-12.icon-alert, .notice-outline-tp .mdi-12.icon-alert, .slick-browse .mdi-12.slick-prev:before, .slick-browse .mdi-12.slick-next:before, .slick-gallery .mdi-12.slick-prev:before, .slick-gallery .mdi-12.slick-next:before, .slick-tabs .mdi-12.slick-prev:before, .slick-tabs .mdi-12.slick-next:before, form input[type="radio"].filter-check + label.mdi-12:before, form input[type="radio"].filter-radio + label.mdi-12:before, form input[type="radio"].md-check + label.mdi-12:before, form input[type="radio"].md-radio + label.mdi-12:before, form input[type="checkbox"].filter-check + label.mdi-12:before, form input[type="checkbox"].filter-radio + label.mdi-12:before, form input[type="checkbox"].md-check + label.mdi-12:before, form input[type="checkbox"].md-radio + label.mdi-12:before, .mejs-container .mejs-controls .mejs-button button.mdi-12, .friendship-dropdown.items-checked > li.active > a.mdi-12:before, .opts-action-dropdown.items-checked > li.active > a.mdi-12:before, .stars-rating:not(old) > label i.mdi-12[class*=star], ul.social-box-icons > li .TPlikelink i.mdi-12, .TPfavoritelink i.mdi-12, .slick-slider-banner .mdi-12.slick-prev:before, .slick-slider-banner .mdi-12.slick-next:before, #wrapper-land.wrapper-unisabana #unisabana-intro-section .through-box .mdi-12.through-icon,
+.mdi.mdi-12, .toggle-reveal-info + label.mdi-12:before, .alert-box-tp > i.mdi-12, .alert-box-tp i.mdi-12.icon-alert, .notice-box-tp .mdi-12.icon-alert, .notice-outline-tp .mdi-12.icon-alert, .slick-browse .mdi-12.slick-prev:before, .slick-browse .mdi-12.slick-next:before, .slick-gallery .mdi-12.slick-prev:before, .slick-gallery .mdi-12.slick-next:before, .slick-tabs .mdi-12.slick-prev:before, .slick-tabs .mdi-12.slick-next:before, form input[type="radio"].filter-check + label.mdi-12:before, form input[type="radio"].filter-radio + label.mdi-12:before, form input[type="radio"].md-check + label.mdi-12:before, form input[type="radio"].md-radio + label.mdi-12:before, form input[type="checkbox"].filter-check + label.mdi-12:before, form input[type="checkbox"].filter-radio + label.mdi-12:before, form input[type="checkbox"].md-check + label.mdi-12:before, form input[type="checkbox"].md-radio + label.mdi-12:before, .mejs-container .mejs-controls .mejs-button button.mdi-12, .friendship-dropdown.items-checked > li.active > a.mdi-12:before, .opts-action-dropdown.items-checked > li.active > a.mdi-12:before, .stars-rating:not(old) > label i.mdi-12[class*=star], ul.social-box-icons > li .TPlikelink i.mdi-12, .TPfavoritelink i.mdi-12, .slick-slider-banner .mdi-12.slick-prev:before, .slick-slider-banner .mdi-12.slick-next:before, .slick-slider-text-btn .mdi-12.slick-prev:before, .slick-slider-text-btn .mdi-12.slick-next:before, #wrapper-land.wrapper-unisabana #main-land #unisabana-intro-section .through-box .mdi-12.through-icon,
 .icon.icon-12,
 .icon-12[data-icon]:before {
   font-size: 0.75rem !important; }
 
 /* line 15, ../../resources/assets/sass/material/base/_icons.scss */
-.mdi.mdi-14, .toggle-reveal-info + label.mdi-14:before, .alert-box-tp > i.mdi-14, .alert-box-tp i.mdi-14.icon-alert, .notice-box-tp .mdi-14.icon-alert, .notice-outline-tp .mdi-14.icon-alert, .slick-browse .mdi-14.slick-prev:before, .slick-browse .mdi-14.slick-next:before, .slick-gallery .mdi-14.slick-prev:before, .slick-gallery .mdi-14.slick-next:before, .slick-tabs .mdi-14.slick-prev:before, .slick-tabs .mdi-14.slick-next:before, form input[type="radio"].filter-check + label.mdi-14:before, form input[type="radio"].filter-radio + label.mdi-14:before, form input[type="radio"].md-check + label.mdi-14:before, form input[type="radio"].md-radio + label.mdi-14:before, form input[type="checkbox"].filter-check + label.mdi-14:before, form input[type="checkbox"].filter-radio + label.mdi-14:before, form input[type="checkbox"].md-check + label.mdi-14:before, form input[type="checkbox"].md-radio + label.mdi-14:before, .mejs-container .mejs-controls .mejs-button button.mdi-14, .friendship-dropdown.items-checked > li.active > a.mdi-14:before, .opts-action-dropdown.items-checked > li.active > a.mdi-14:before, .stars-rating:not(old) > label i.mdi-14[class*=star], ul.social-box-icons > li .TPlikelink i.mdi-14, .TPfavoritelink i.mdi-14, .slick-slider-banner .mdi-14.slick-prev:before, .slick-slider-banner .mdi-14.slick-next:before, #wrapper-land.wrapper-unisabana #unisabana-intro-section .through-box .mdi-14.through-icon,
+.mdi.mdi-14, .toggle-reveal-info + label.mdi-14:before, .alert-box-tp > i.mdi-14, .alert-box-tp i.mdi-14.icon-alert, .notice-box-tp .mdi-14.icon-alert, .notice-outline-tp .mdi-14.icon-alert, .slick-browse .mdi-14.slick-prev:before, .slick-browse .mdi-14.slick-next:before, .slick-gallery .mdi-14.slick-prev:before, .slick-gallery .mdi-14.slick-next:before, .slick-tabs .mdi-14.slick-prev:before, .slick-tabs .mdi-14.slick-next:before, form input[type="radio"].filter-check + label.mdi-14:before, form input[type="radio"].filter-radio + label.mdi-14:before, form input[type="radio"].md-check + label.mdi-14:before, form input[type="radio"].md-radio + label.mdi-14:before, form input[type="checkbox"].filter-check + label.mdi-14:before, form input[type="checkbox"].filter-radio + label.mdi-14:before, form input[type="checkbox"].md-check + label.mdi-14:before, form input[type="checkbox"].md-radio + label.mdi-14:before, .mejs-container .mejs-controls .mejs-button button.mdi-14, .friendship-dropdown.items-checked > li.active > a.mdi-14:before, .opts-action-dropdown.items-checked > li.active > a.mdi-14:before, .stars-rating:not(old) > label i.mdi-14[class*=star], ul.social-box-icons > li .TPlikelink i.mdi-14, .TPfavoritelink i.mdi-14, .slick-slider-banner .mdi-14.slick-prev:before, .slick-slider-banner .mdi-14.slick-next:before, .slick-slider-text-btn .mdi-14.slick-prev:before, .slick-slider-text-btn .mdi-14.slick-next:before, #wrapper-land.wrapper-unisabana #main-land #unisabana-intro-section .through-box .mdi-14.through-icon,
 .icon.icon-14,
 .icon-14[data-icon]:before {
   font-size: 0.875rem !important; }
 
 /* line 17, ../../resources/assets/sass/material/base/_icons.scss */
-.mdi.mdi-16, .toggle-reveal-info + label.mdi-16:before, .alert-box-tp > i.mdi-16, .alert-box-tp i.mdi-16.icon-alert, .notice-box-tp .mdi-16.icon-alert, .notice-outline-tp .mdi-16.icon-alert, .slick-browse .mdi-16.slick-prev:before, .slick-browse .mdi-16.slick-next:before, .slick-gallery .mdi-16.slick-prev:before, .slick-gallery .mdi-16.slick-next:before, .slick-tabs .mdi-16.slick-prev:before, .slick-tabs .mdi-16.slick-next:before, form input[type="radio"].filter-check + label.mdi-16:before, form input[type="radio"].filter-radio + label.mdi-16:before, form input[type="radio"].md-check + label.mdi-16:before, form input[type="radio"].md-radio + label.mdi-16:before, form input[type="checkbox"].filter-check + label.mdi-16:before, form input[type="checkbox"].filter-radio + label.mdi-16:before, form input[type="checkbox"].md-check + label.mdi-16:before, form input[type="checkbox"].md-radio + label.mdi-16:before, .mejs-container .mejs-controls .mejs-button button.mdi-16, .friendship-dropdown.items-checked > li.active > a.mdi-16:before, .opts-action-dropdown.items-checked > li.active > a.mdi-16:before, .stars-rating:not(old) > label i.mdi-16[class*=star], ul.social-box-icons > li .TPlikelink i.mdi-16, .TPfavoritelink i.mdi-16, .slick-slider-banner .mdi-16.slick-prev:before, .slick-slider-banner .mdi-16.slick-next:before, #wrapper-land.wrapper-unisabana #unisabana-intro-section .through-box .mdi-16.through-icon,
+.mdi.mdi-16, .toggle-reveal-info + label.mdi-16:before, .alert-box-tp > i.mdi-16, .alert-box-tp i.mdi-16.icon-alert, .notice-box-tp .mdi-16.icon-alert, .notice-outline-tp .mdi-16.icon-alert, .slick-browse .mdi-16.slick-prev:before, .slick-browse .mdi-16.slick-next:before, .slick-gallery .mdi-16.slick-prev:before, .slick-gallery .mdi-16.slick-next:before, .slick-tabs .mdi-16.slick-prev:before, .slick-tabs .mdi-16.slick-next:before, form input[type="radio"].filter-check + label.mdi-16:before, form input[type="radio"].filter-radio + label.mdi-16:before, form input[type="radio"].md-check + label.mdi-16:before, form input[type="radio"].md-radio + label.mdi-16:before, form input[type="checkbox"].filter-check + label.mdi-16:before, form input[type="checkbox"].filter-radio + label.mdi-16:before, form input[type="checkbox"].md-check + label.mdi-16:before, form input[type="checkbox"].md-radio + label.mdi-16:before, .mejs-container .mejs-controls .mejs-button button.mdi-16, .friendship-dropdown.items-checked > li.active > a.mdi-16:before, .opts-action-dropdown.items-checked > li.active > a.mdi-16:before, .stars-rating:not(old) > label i.mdi-16[class*=star], ul.social-box-icons > li .TPlikelink i.mdi-16, .TPfavoritelink i.mdi-16, .slick-slider-banner .mdi-16.slick-prev:before, .slick-slider-banner .mdi-16.slick-next:before, .slick-slider-text-btn .mdi-16.slick-prev:before, .slick-slider-text-btn .mdi-16.slick-next:before, #wrapper-land.wrapper-unisabana #main-land #unisabana-intro-section .through-box .mdi-16.through-icon,
 .icon.icon-16,
 .icon-16[data-icon]:before {
   font-size: 1rem !important; }
 
 /* line 19, ../../resources/assets/sass/material/base/_icons.scss */
-.mdi.mdi-18, .toggle-reveal-info + label.mdi-18:before, .alert-box-tp > i.mdi-18, .alert-box-tp i.mdi-18.icon-alert, .notice-box-tp .mdi-18.icon-alert, .notice-outline-tp .mdi-18.icon-alert, .slick-browse .mdi-18.slick-prev:before, .slick-browse .mdi-18.slick-next:before, .slick-gallery .mdi-18.slick-prev:before, .slick-gallery .mdi-18.slick-next:before, .slick-tabs .mdi-18.slick-prev:before, .slick-tabs .mdi-18.slick-next:before, form input[type="radio"].filter-check + label.mdi-18:before, form input[type="radio"].filter-radio + label.mdi-18:before, form input[type="radio"].md-check + label.mdi-18:before, form input[type="radio"].md-radio + label.mdi-18:before, form input[type="checkbox"].filter-check + label.mdi-18:before, form input[type="checkbox"].filter-radio + label.mdi-18:before, form input[type="checkbox"].md-check + label.mdi-18:before, form input[type="checkbox"].md-radio + label.mdi-18:before, .mejs-container .mejs-controls .mejs-button button.mdi-18, .friendship-dropdown.items-checked > li.active > a.mdi-18:before, .opts-action-dropdown.items-checked > li.active > a.mdi-18:before, .stars-rating:not(old) > label i.mdi-18[class*=star], ul.social-box-icons > li .TPlikelink i.mdi-18, .TPfavoritelink i.mdi-18, .slick-slider-banner .mdi-18.slick-prev:before, .slick-slider-banner .mdi-18.slick-next:before, #wrapper-land.wrapper-unisabana #unisabana-intro-section .through-box .mdi-18.through-icon,
+.mdi.mdi-18, .toggle-reveal-info + label.mdi-18:before, .alert-box-tp > i.mdi-18, .alert-box-tp i.mdi-18.icon-alert, .notice-box-tp .mdi-18.icon-alert, .notice-outline-tp .mdi-18.icon-alert, .slick-browse .mdi-18.slick-prev:before, .slick-browse .mdi-18.slick-next:before, .slick-gallery .mdi-18.slick-prev:before, .slick-gallery .mdi-18.slick-next:before, .slick-tabs .mdi-18.slick-prev:before, .slick-tabs .mdi-18.slick-next:before, form input[type="radio"].filter-check + label.mdi-18:before, form input[type="radio"].filter-radio + label.mdi-18:before, form input[type="radio"].md-check + label.mdi-18:before, form input[type="radio"].md-radio + label.mdi-18:before, form input[type="checkbox"].filter-check + label.mdi-18:before, form input[type="checkbox"].filter-radio + label.mdi-18:before, form input[type="checkbox"].md-check + label.mdi-18:before, form input[type="checkbox"].md-radio + label.mdi-18:before, .mejs-container .mejs-controls .mejs-button button.mdi-18, .friendship-dropdown.items-checked > li.active > a.mdi-18:before, .opts-action-dropdown.items-checked > li.active > a.mdi-18:before, .stars-rating:not(old) > label i.mdi-18[class*=star], ul.social-box-icons > li .TPlikelink i.mdi-18, .TPfavoritelink i.mdi-18, .slick-slider-banner .mdi-18.slick-prev:before, .slick-slider-banner .mdi-18.slick-next:before, .slick-slider-text-btn .mdi-18.slick-prev:before, .slick-slider-text-btn .mdi-18.slick-next:before, #wrapper-land.wrapper-unisabana #main-land #unisabana-intro-section .through-box .mdi-18.through-icon,
 .icon.icon-18,
 .icon-18[data-icon]:before {
   font-size: 1.125rem !important; }
 
 /* line 21, ../../resources/assets/sass/material/base/_icons.scss */
-.mdi.mdi-21, .toggle-reveal-info + label.mdi-21:before, .alert-box-tp > i.mdi-21, .alert-box-tp i.mdi-21.icon-alert, .notice-box-tp .mdi-21.icon-alert, .notice-outline-tp .mdi-21.icon-alert, .slick-browse .mdi-21.slick-prev:before, .slick-browse .mdi-21.slick-next:before, .slick-gallery .mdi-21.slick-prev:before, .slick-gallery .mdi-21.slick-next:before, .slick-tabs .mdi-21.slick-prev:before, .slick-tabs .mdi-21.slick-next:before, form input[type="radio"].filter-check + label.mdi-21:before, form input[type="radio"].filter-radio + label.mdi-21:before, form input[type="radio"].md-check + label.mdi-21:before, form input[type="radio"].md-radio + label.mdi-21:before, form input[type="checkbox"].filter-check + label.mdi-21:before, form input[type="checkbox"].filter-radio + label.mdi-21:before, form input[type="checkbox"].md-check + label.mdi-21:before, form input[type="checkbox"].md-radio + label.mdi-21:before, .mejs-container .mejs-controls .mejs-button button.mdi-21, .friendship-dropdown.items-checked > li.active > a.mdi-21:before, .opts-action-dropdown.items-checked > li.active > a.mdi-21:before, .stars-rating:not(old) > label i.mdi-21[class*=star], ul.social-box-icons > li .TPlikelink i.mdi-21, .TPfavoritelink i.mdi-21, .slick-slider-banner .mdi-21.slick-prev:before, .slick-slider-banner .mdi-21.slick-next:before, #wrapper-land.wrapper-unisabana #unisabana-intro-section .through-box .mdi-21.through-icon,
+.mdi.mdi-21, .toggle-reveal-info + label.mdi-21:before, .alert-box-tp > i.mdi-21, .alert-box-tp i.mdi-21.icon-alert, .notice-box-tp .mdi-21.icon-alert, .notice-outline-tp .mdi-21.icon-alert, .slick-browse .mdi-21.slick-prev:before, .slick-browse .mdi-21.slick-next:before, .slick-gallery .mdi-21.slick-prev:before, .slick-gallery .mdi-21.slick-next:before, .slick-tabs .mdi-21.slick-prev:before, .slick-tabs .mdi-21.slick-next:before, form input[type="radio"].filter-check + label.mdi-21:before, form input[type="radio"].filter-radio + label.mdi-21:before, form input[type="radio"].md-check + label.mdi-21:before, form input[type="radio"].md-radio + label.mdi-21:before, form input[type="checkbox"].filter-check + label.mdi-21:before, form input[type="checkbox"].filter-radio + label.mdi-21:before, form input[type="checkbox"].md-check + label.mdi-21:before, form input[type="checkbox"].md-radio + label.mdi-21:before, .mejs-container .mejs-controls .mejs-button button.mdi-21, .friendship-dropdown.items-checked > li.active > a.mdi-21:before, .opts-action-dropdown.items-checked > li.active > a.mdi-21:before, .stars-rating:not(old) > label i.mdi-21[class*=star], ul.social-box-icons > li .TPlikelink i.mdi-21, .TPfavoritelink i.mdi-21, .slick-slider-banner .mdi-21.slick-prev:before, .slick-slider-banner .mdi-21.slick-next:before, .slick-slider-text-btn .mdi-21.slick-prev:before, .slick-slider-text-btn .mdi-21.slick-next:before, #wrapper-land.wrapper-unisabana #main-land #unisabana-intro-section .through-box .mdi-21.through-icon,
 .icon.icon-21,
 .icon-21[data-icon]:before {
   font-size: 1.3125rem !important; }
 
 /* line 23, ../../resources/assets/sass/material/base/_icons.scss */
-.mdi.mdi-24, .toggle-reveal-info + label.mdi-24:before, .alert-box-tp > i.mdi-24, .alert-box-tp i.mdi-24.icon-alert, .notice-box-tp .mdi-24.icon-alert, .notice-outline-tp .mdi-24.icon-alert, .slick-browse .mdi-24.slick-prev:before, .slick-browse .mdi-24.slick-next:before, .slick-gallery .mdi-24.slick-prev:before, .slick-gallery .mdi-24.slick-next:before, .slick-tabs .mdi-24.slick-prev:before, .slick-tabs .mdi-24.slick-next:before, form input[type="radio"].filter-check + label.mdi-24:before, form input[type="radio"].filter-radio + label.mdi-24:before, form input[type="radio"].md-check + label.mdi-24:before, form input[type="radio"].md-radio + label.mdi-24:before, form input[type="checkbox"].filter-check + label.mdi-24:before, form input[type="checkbox"].filter-radio + label.mdi-24:before, form input[type="checkbox"].md-check + label.mdi-24:before, form input[type="checkbox"].md-radio + label.mdi-24:before, .mejs-container .mejs-controls .mejs-button button.mdi-24, .friendship-dropdown.items-checked > li.active > a.mdi-24:before, .opts-action-dropdown.items-checked > li.active > a.mdi-24:before, .stars-rating:not(old) > label i.mdi-24[class*=star], ul.social-box-icons > li .TPlikelink i.mdi-24, .TPfavoritelink i.mdi-24, .slick-slider-banner .mdi-24.slick-prev:before, .slick-slider-banner .mdi-24.slick-next:before, #wrapper-land.wrapper-unisabana #unisabana-intro-section .through-box .mdi-24.through-icon,
+.mdi.mdi-24, .toggle-reveal-info + label.mdi-24:before, .alert-box-tp > i.mdi-24, .alert-box-tp i.mdi-24.icon-alert, .notice-box-tp .mdi-24.icon-alert, .notice-outline-tp .mdi-24.icon-alert, .slick-browse .mdi-24.slick-prev:before, .slick-browse .mdi-24.slick-next:before, .slick-gallery .mdi-24.slick-prev:before, .slick-gallery .mdi-24.slick-next:before, .slick-tabs .mdi-24.slick-prev:before, .slick-tabs .mdi-24.slick-next:before, form input[type="radio"].filter-check + label.mdi-24:before, form input[type="radio"].filter-radio + label.mdi-24:before, form input[type="radio"].md-check + label.mdi-24:before, form input[type="radio"].md-radio + label.mdi-24:before, form input[type="checkbox"].filter-check + label.mdi-24:before, form input[type="checkbox"].filter-radio + label.mdi-24:before, form input[type="checkbox"].md-check + label.mdi-24:before, form input[type="checkbox"].md-radio + label.mdi-24:before, .mejs-container .mejs-controls .mejs-button button.mdi-24, .friendship-dropdown.items-checked > li.active > a.mdi-24:before, .opts-action-dropdown.items-checked > li.active > a.mdi-24:before, .stars-rating:not(old) > label i.mdi-24[class*=star], ul.social-box-icons > li .TPlikelink i.mdi-24, .TPfavoritelink i.mdi-24, .slick-slider-banner .mdi-24.slick-prev:before, .slick-slider-banner .mdi-24.slick-next:before, .slick-slider-text-btn .mdi-24.slick-prev:before, .slick-slider-text-btn .mdi-24.slick-next:before, #wrapper-land.wrapper-unisabana #main-land #unisabana-intro-section .through-box .mdi-24.through-icon,
 .icon.icon-24,
 .icon-24[data-icon]:before {
   font-size: 1.5rem !important; }
 
 /* line 25, ../../resources/assets/sass/material/base/_icons.scss */
-.mdi.mdi-30, .toggle-reveal-info + label.mdi-30:before, .alert-box-tp > i.mdi-30, .alert-box-tp i.mdi-30.icon-alert, .notice-box-tp .mdi-30.icon-alert, .notice-outline-tp .mdi-30.icon-alert, .slick-browse .mdi-30.slick-prev:before, .slick-browse .mdi-30.slick-next:before, .slick-gallery .mdi-30.slick-prev:before, .slick-gallery .mdi-30.slick-next:before, .slick-tabs .mdi-30.slick-prev:before, .slick-tabs .mdi-30.slick-next:before, form input[type="radio"].filter-check + label.mdi-30:before, form input[type="radio"].filter-radio + label.mdi-30:before, form input[type="radio"].md-check + label.mdi-30:before, form input[type="radio"].md-radio + label.mdi-30:before, form input[type="checkbox"].filter-check + label.mdi-30:before, form input[type="checkbox"].filter-radio + label.mdi-30:before, form input[type="checkbox"].md-check + label.mdi-30:before, form input[type="checkbox"].md-radio + label.mdi-30:before, .mejs-container .mejs-controls .mejs-button button.mdi-30, .friendship-dropdown.items-checked > li.active > a.mdi-30:before, .opts-action-dropdown.items-checked > li.active > a.mdi-30:before, .stars-rating:not(old) > label i.mdi-30[class*=star], ul.social-box-icons > li .TPlikelink i.mdi-30, .TPfavoritelink i.mdi-30, .slick-slider-banner .mdi-30.slick-prev:before, .slick-slider-banner .mdi-30.slick-next:before, #wrapper-land.wrapper-unisabana #unisabana-intro-section .through-box .mdi-30.through-icon,
+.mdi.mdi-30, .toggle-reveal-info + label.mdi-30:before, .alert-box-tp > i.mdi-30, .alert-box-tp i.mdi-30.icon-alert, .notice-box-tp .mdi-30.icon-alert, .notice-outline-tp .mdi-30.icon-alert, .slick-browse .mdi-30.slick-prev:before, .slick-browse .mdi-30.slick-next:before, .slick-gallery .mdi-30.slick-prev:before, .slick-gallery .mdi-30.slick-next:before, .slick-tabs .mdi-30.slick-prev:before, .slick-tabs .mdi-30.slick-next:before, form input[type="radio"].filter-check + label.mdi-30:before, form input[type="radio"].filter-radio + label.mdi-30:before, form input[type="radio"].md-check + label.mdi-30:before, form input[type="radio"].md-radio + label.mdi-30:before, form input[type="checkbox"].filter-check + label.mdi-30:before, form input[type="checkbox"].filter-radio + label.mdi-30:before, form input[type="checkbox"].md-check + label.mdi-30:before, form input[type="checkbox"].md-radio + label.mdi-30:before, .mejs-container .mejs-controls .mejs-button button.mdi-30, .friendship-dropdown.items-checked > li.active > a.mdi-30:before, .opts-action-dropdown.items-checked > li.active > a.mdi-30:before, .stars-rating:not(old) > label i.mdi-30[class*=star], ul.social-box-icons > li .TPlikelink i.mdi-30, .TPfavoritelink i.mdi-30, .slick-slider-banner .mdi-30.slick-prev:before, .slick-slider-banner .mdi-30.slick-next:before, .slick-slider-text-btn .mdi-30.slick-prev:before, .slick-slider-text-btn .mdi-30.slick-next:before, #wrapper-land.wrapper-unisabana #main-land #unisabana-intro-section .through-box .mdi-30.through-icon,
 .icon.icon-30,
 .icon-30[data-icon]:before {
   font-size: 1.875rem !important; }
 
 /* line 27, ../../resources/assets/sass/material/base/_icons.scss */
-.mdi.mdi-36, .toggle-reveal-info + label.mdi-36:before, .alert-box-tp > i.mdi-36, .alert-box-tp i.mdi-36.icon-alert, .notice-box-tp .mdi-36.icon-alert, .notice-outline-tp .mdi-36.icon-alert, .slick-browse .mdi-36.slick-prev:before, .slick-browse .mdi-36.slick-next:before, .slick-gallery .mdi-36.slick-prev:before, .slick-gallery .mdi-36.slick-next:before, .slick-tabs .mdi-36.slick-prev:before, .slick-tabs .mdi-36.slick-next:before, form input[type="radio"].filter-check + label.mdi-36:before, form input[type="radio"].filter-radio + label.mdi-36:before, form input[type="radio"].md-check + label.mdi-36:before, form input[type="radio"].md-radio + label.mdi-36:before, form input[type="checkbox"].filter-check + label.mdi-36:before, form input[type="checkbox"].filter-radio + label.mdi-36:before, form input[type="checkbox"].md-check + label.mdi-36:before, form input[type="checkbox"].md-radio + label.mdi-36:before, .mejs-container .mejs-controls .mejs-button button.mdi-36, .friendship-dropdown.items-checked > li.active > a.mdi-36:before, .opts-action-dropdown.items-checked > li.active > a.mdi-36:before, .stars-rating:not(old) > label i.mdi-36[class*=star], ul.social-box-icons > li .TPlikelink i.mdi-36, .TPfavoritelink i.mdi-36, .slick-slider-banner .mdi-36.slick-prev:before, .slick-slider-banner .mdi-36.slick-next:before, #wrapper-land.wrapper-unisabana #unisabana-intro-section .through-box .mdi-36.through-icon,
+.mdi.mdi-36, .toggle-reveal-info + label.mdi-36:before, .alert-box-tp > i.mdi-36, .alert-box-tp i.mdi-36.icon-alert, .notice-box-tp .mdi-36.icon-alert, .notice-outline-tp .mdi-36.icon-alert, .slick-browse .mdi-36.slick-prev:before, .slick-browse .mdi-36.slick-next:before, .slick-gallery .mdi-36.slick-prev:before, .slick-gallery .mdi-36.slick-next:before, .slick-tabs .mdi-36.slick-prev:before, .slick-tabs .mdi-36.slick-next:before, form input[type="radio"].filter-check + label.mdi-36:before, form input[type="radio"].filter-radio + label.mdi-36:before, form input[type="radio"].md-check + label.mdi-36:before, form input[type="radio"].md-radio + label.mdi-36:before, form input[type="checkbox"].filter-check + label.mdi-36:before, form input[type="checkbox"].filter-radio + label.mdi-36:before, form input[type="checkbox"].md-check + label.mdi-36:before, form input[type="checkbox"].md-radio + label.mdi-36:before, .mejs-container .mejs-controls .mejs-button button.mdi-36, .friendship-dropdown.items-checked > li.active > a.mdi-36:before, .opts-action-dropdown.items-checked > li.active > a.mdi-36:before, .stars-rating:not(old) > label i.mdi-36[class*=star], ul.social-box-icons > li .TPlikelink i.mdi-36, .TPfavoritelink i.mdi-36, .slick-slider-banner .mdi-36.slick-prev:before, .slick-slider-banner .mdi-36.slick-next:before, .slick-slider-text-btn .mdi-36.slick-prev:before, .slick-slider-text-btn .mdi-36.slick-next:before, #wrapper-land.wrapper-unisabana #main-land #unisabana-intro-section .through-box .mdi-36.through-icon,
 .icon.icon-36,
 .icon-36[data-icon]:before {
   font-size: 2.25rem !important; }
 
 /* line 29, ../../resources/assets/sass/material/base/_icons.scss */
-.mdi.mdi-42, .toggle-reveal-info + label.mdi-42:before, .alert-box-tp > i.mdi-42, .alert-box-tp i.mdi-42.icon-alert, .notice-box-tp .mdi-42.icon-alert, .notice-outline-tp .mdi-42.icon-alert, .slick-browse .mdi-42.slick-prev:before, .slick-browse .mdi-42.slick-next:before, .slick-gallery .mdi-42.slick-prev:before, .slick-gallery .mdi-42.slick-next:before, .slick-tabs .mdi-42.slick-prev:before, .slick-tabs .mdi-42.slick-next:before, form input[type="radio"].filter-check + label.mdi-42:before, form input[type="radio"].filter-radio + label.mdi-42:before, form input[type="radio"].md-check + label.mdi-42:before, form input[type="radio"].md-radio + label.mdi-42:before, form input[type="checkbox"].filter-check + label.mdi-42:before, form input[type="checkbox"].filter-radio + label.mdi-42:before, form input[type="checkbox"].md-check + label.mdi-42:before, form input[type="checkbox"].md-radio + label.mdi-42:before, .mejs-container .mejs-controls .mejs-button button.mdi-42, .friendship-dropdown.items-checked > li.active > a.mdi-42:before, .opts-action-dropdown.items-checked > li.active > a.mdi-42:before, .stars-rating:not(old) > label i.mdi-42[class*=star], ul.social-box-icons > li .TPlikelink i.mdi-42, .TPfavoritelink i.mdi-42, .slick-slider-banner .mdi-42.slick-prev:before, .slick-slider-banner .mdi-42.slick-next:before, #wrapper-land.wrapper-unisabana #unisabana-intro-section .through-box .mdi-42.through-icon,
+.mdi.mdi-42, .toggle-reveal-info + label.mdi-42:before, .alert-box-tp > i.mdi-42, .alert-box-tp i.mdi-42.icon-alert, .notice-box-tp .mdi-42.icon-alert, .notice-outline-tp .mdi-42.icon-alert, .slick-browse .mdi-42.slick-prev:before, .slick-browse .mdi-42.slick-next:before, .slick-gallery .mdi-42.slick-prev:before, .slick-gallery .mdi-42.slick-next:before, .slick-tabs .mdi-42.slick-prev:before, .slick-tabs .mdi-42.slick-next:before, form input[type="radio"].filter-check + label.mdi-42:before, form input[type="radio"].filter-radio + label.mdi-42:before, form input[type="radio"].md-check + label.mdi-42:before, form input[type="radio"].md-radio + label.mdi-42:before, form input[type="checkbox"].filter-check + label.mdi-42:before, form input[type="checkbox"].filter-radio + label.mdi-42:before, form input[type="checkbox"].md-check + label.mdi-42:before, form input[type="checkbox"].md-radio + label.mdi-42:before, .mejs-container .mejs-controls .mejs-button button.mdi-42, .friendship-dropdown.items-checked > li.active > a.mdi-42:before, .opts-action-dropdown.items-checked > li.active > a.mdi-42:before, .stars-rating:not(old) > label i.mdi-42[class*=star], ul.social-box-icons > li .TPlikelink i.mdi-42, .TPfavoritelink i.mdi-42, .slick-slider-banner .mdi-42.slick-prev:before, .slick-slider-banner .mdi-42.slick-next:before, .slick-slider-text-btn .mdi-42.slick-prev:before, .slick-slider-text-btn .mdi-42.slick-next:before, #wrapper-land.wrapper-unisabana #main-land #unisabana-intro-section .through-box .mdi-42.through-icon,
 .icon.icon-42,
 .icon-42[data-icon]:before {
   font-size: 2.625rem !important; }
 
 /* line 31, ../../resources/assets/sass/material/base/_icons.scss */
-.mdi.mdi-48, .toggle-reveal-info + label.mdi-48:before, .alert-box-tp > i.mdi-48, .alert-box-tp i.mdi-48.icon-alert, .notice-box-tp .mdi-48.icon-alert, .notice-outline-tp .mdi-48.icon-alert, .slick-browse .mdi-48.slick-prev:before, .slick-browse .mdi-48.slick-next:before, .slick-gallery .mdi-48.slick-prev:before, .slick-gallery .mdi-48.slick-next:before, .slick-tabs .mdi-48.slick-prev:before, .slick-tabs .mdi-48.slick-next:before, form input[type="radio"].filter-check + label.mdi-48:before, form input[type="radio"].filter-radio + label.mdi-48:before, form input[type="radio"].md-check + label.mdi-48:before, form input[type="radio"].md-radio + label.mdi-48:before, form input[type="checkbox"].filter-check + label.mdi-48:before, form input[type="checkbox"].filter-radio + label.mdi-48:before, form input[type="checkbox"].md-check + label.mdi-48:before, form input[type="checkbox"].md-radio + label.mdi-48:before, .mejs-container .mejs-controls .mejs-button button.mdi-48, .friendship-dropdown.items-checked > li.active > a.mdi-48:before, .opts-action-dropdown.items-checked > li.active > a.mdi-48:before, .stars-rating:not(old) > label i.mdi-48[class*=star], ul.social-box-icons > li .TPlikelink i.mdi-48, .TPfavoritelink i.mdi-48, .slick-slider-banner .mdi-48.slick-prev:before, .slick-slider-banner .mdi-48.slick-next:before, #wrapper-land.wrapper-unisabana #unisabana-intro-section .through-box .mdi-48.through-icon,
+.mdi.mdi-48, .toggle-reveal-info + label.mdi-48:before, .alert-box-tp > i.mdi-48, .alert-box-tp i.mdi-48.icon-alert, .notice-box-tp .mdi-48.icon-alert, .notice-outline-tp .mdi-48.icon-alert, .slick-browse .mdi-48.slick-prev:before, .slick-browse .mdi-48.slick-next:before, .slick-gallery .mdi-48.slick-prev:before, .slick-gallery .mdi-48.slick-next:before, .slick-tabs .mdi-48.slick-prev:before, .slick-tabs .mdi-48.slick-next:before, form input[type="radio"].filter-check + label.mdi-48:before, form input[type="radio"].filter-radio + label.mdi-48:before, form input[type="radio"].md-check + label.mdi-48:before, form input[type="radio"].md-radio + label.mdi-48:before, form input[type="checkbox"].filter-check + label.mdi-48:before, form input[type="checkbox"].filter-radio + label.mdi-48:before, form input[type="checkbox"].md-check + label.mdi-48:before, form input[type="checkbox"].md-radio + label.mdi-48:before, .mejs-container .mejs-controls .mejs-button button.mdi-48, .friendship-dropdown.items-checked > li.active > a.mdi-48:before, .opts-action-dropdown.items-checked > li.active > a.mdi-48:before, .stars-rating:not(old) > label i.mdi-48[class*=star], ul.social-box-icons > li .TPlikelink i.mdi-48, .TPfavoritelink i.mdi-48, .slick-slider-banner .mdi-48.slick-prev:before, .slick-slider-banner .mdi-48.slick-next:before, .slick-slider-text-btn .mdi-48.slick-prev:before, .slick-slider-text-btn .mdi-48.slick-next:before, #wrapper-land.wrapper-unisabana #main-land #unisabana-intro-section .through-box .mdi-48.through-icon,
 .icon.icon-48,
 .icon-48[data-icon]:before {
   font-size: 3rem !important; }
 
 /* line 35, ../../resources/assets/sass/material/base/_icons.scss */
-.mdi.mdi-dark, .toggle-reveal-info + label.mdi-dark:before, .alert-box-tp > i.mdi-dark, .alert-box-tp i.mdi-dark.icon-alert, .notice-box-tp .mdi-dark.icon-alert, .notice-outline-tp .mdi-dark.icon-alert, .slick-browse .mdi-dark.slick-prev:before, .slick-browse .mdi-dark.slick-next:before, .slick-gallery .mdi-dark.slick-prev:before, .slick-gallery .mdi-dark.slick-next:before, .slick-tabs .mdi-dark.slick-prev:before, .slick-tabs .mdi-dark.slick-next:before, form input[type="radio"].filter-check + label.mdi-dark:before, form input[type="radio"].filter-radio + label.mdi-dark:before, form input[type="radio"].md-check + label.mdi-dark:before, form input[type="radio"].md-radio + label.mdi-dark:before, form input[type="checkbox"].filter-check + label.mdi-dark:before, form input[type="checkbox"].filter-radio + label.mdi-dark:before, form input[type="checkbox"].md-check + label.mdi-dark:before, form input[type="checkbox"].md-radio + label.mdi-dark:before, .mejs-container .mejs-controls .mejs-button button.mdi-dark, .friendship-dropdown.items-checked > li.active > a.mdi-dark:before, .opts-action-dropdown.items-checked > li.active > a.mdi-dark:before, .stars-rating:not(old) > label i.mdi-dark[class*=star], ul.social-box-icons > li .TPlikelink i.mdi-dark, .TPfavoritelink i.mdi-dark, .slick-slider-banner .mdi-dark.slick-prev:before, .slick-slider-banner .mdi-dark.slick-next:before, #wrapper-land.wrapper-unisabana #unisabana-intro-section .through-box .mdi-dark.through-icon,
+.mdi.mdi-dark, .toggle-reveal-info + label.mdi-dark:before, .alert-box-tp > i.mdi-dark, .alert-box-tp i.mdi-dark.icon-alert, .notice-box-tp .mdi-dark.icon-alert, .notice-outline-tp .mdi-dark.icon-alert, .slick-browse .mdi-dark.slick-prev:before, .slick-browse .mdi-dark.slick-next:before, .slick-gallery .mdi-dark.slick-prev:before, .slick-gallery .mdi-dark.slick-next:before, .slick-tabs .mdi-dark.slick-prev:before, .slick-tabs .mdi-dark.slick-next:before, form input[type="radio"].filter-check + label.mdi-dark:before, form input[type="radio"].filter-radio + label.mdi-dark:before, form input[type="radio"].md-check + label.mdi-dark:before, form input[type="radio"].md-radio + label.mdi-dark:before, form input[type="checkbox"].filter-check + label.mdi-dark:before, form input[type="checkbox"].filter-radio + label.mdi-dark:before, form input[type="checkbox"].md-check + label.mdi-dark:before, form input[type="checkbox"].md-radio + label.mdi-dark:before, .mejs-container .mejs-controls .mejs-button button.mdi-dark, .friendship-dropdown.items-checked > li.active > a.mdi-dark:before, .opts-action-dropdown.items-checked > li.active > a.mdi-dark:before, .stars-rating:not(old) > label i.mdi-dark[class*=star], ul.social-box-icons > li .TPlikelink i.mdi-dark, .TPfavoritelink i.mdi-dark, .slick-slider-banner .mdi-dark.slick-prev:before, .slick-slider-banner .mdi-dark.slick-next:before, .slick-slider-text-btn .mdi-dark.slick-prev:before, .slick-slider-text-btn .mdi-dark.slick-next:before, #wrapper-land.wrapper-unisabana #main-land #unisabana-intro-section .through-box .mdi-dark.through-icon,
 .icon.icon-dark,
 .icon-dark[data-icon]:before {
   color: rgba(0, 0, 0, 0.54); }
 
 /* line 37, ../../resources/assets/sass/material/base/_icons.scss */
-.mdi.mdi-dark.mdi-inactive, .toggle-reveal-info + label.mdi-dark.mdi-inactive:before, .alert-box-tp > i.mdi-dark.mdi-inactive, .alert-box-tp i.mdi-dark.mdi-inactive.icon-alert, .notice-box-tp .mdi-dark.mdi-inactive.icon-alert, .notice-outline-tp .mdi-dark.mdi-inactive.icon-alert, .slick-browse .mdi-dark.mdi-inactive.slick-prev:before, .slick-browse .mdi-dark.mdi-inactive.slick-next:before, .slick-gallery .mdi-dark.mdi-inactive.slick-prev:before, .slick-gallery .mdi-dark.mdi-inactive.slick-next:before, .slick-tabs .mdi-dark.mdi-inactive.slick-prev:before, .slick-tabs .mdi-dark.mdi-inactive.slick-next:before, form input[type="radio"].filter-check + label.mdi-dark.mdi-inactive:before, form input[type="radio"].filter-radio + label.mdi-dark.mdi-inactive:before, form input[type="radio"].md-check + label.mdi-dark.mdi-inactive:before, form input[type="radio"].md-radio + label.mdi-dark.mdi-inactive:before, form input[type="checkbox"].filter-check + label.mdi-dark.mdi-inactive:before, form input[type="checkbox"].filter-radio + label.mdi-dark.mdi-inactive:before, form input[type="checkbox"].md-check + label.mdi-dark.mdi-inactive:before, form input[type="checkbox"].md-radio + label.mdi-dark.mdi-inactive:before, .mejs-container .mejs-controls .mejs-button button.mdi-dark.mdi-inactive, .friendship-dropdown.items-checked > li.active > a.mdi-dark.mdi-inactive:before, .opts-action-dropdown.items-checked > li.active > a.mdi-dark.mdi-inactive:before, .stars-rating:not(old) > label i.mdi-dark.mdi-inactive[class*=star], ul.social-box-icons > li .TPlikelink i.mdi-dark.mdi-inactive, .TPfavoritelink i.mdi-dark.mdi-inactive, .slick-slider-banner .mdi-dark.mdi-inactive.slick-prev:before, .slick-slider-banner .mdi-dark.mdi-inactive.slick-next:before, #wrapper-land.wrapper-unisabana #unisabana-intro-section .through-box .mdi-dark.mdi-inactive.through-icon,
+.mdi.mdi-dark.mdi-inactive, .toggle-reveal-info + label.mdi-dark.mdi-inactive:before, .alert-box-tp > i.mdi-dark.mdi-inactive, .alert-box-tp i.mdi-dark.mdi-inactive.icon-alert, .notice-box-tp .mdi-dark.mdi-inactive.icon-alert, .notice-outline-tp .mdi-dark.mdi-inactive.icon-alert, .slick-browse .mdi-dark.mdi-inactive.slick-prev:before, .slick-browse .mdi-dark.mdi-inactive.slick-next:before, .slick-gallery .mdi-dark.mdi-inactive.slick-prev:before, .slick-gallery .mdi-dark.mdi-inactive.slick-next:before, .slick-tabs .mdi-dark.mdi-inactive.slick-prev:before, .slick-tabs .mdi-dark.mdi-inactive.slick-next:before, form input[type="radio"].filter-check + label.mdi-dark.mdi-inactive:before, form input[type="radio"].filter-radio + label.mdi-dark.mdi-inactive:before, form input[type="radio"].md-check + label.mdi-dark.mdi-inactive:before, form input[type="radio"].md-radio + label.mdi-dark.mdi-inactive:before, form input[type="checkbox"].filter-check + label.mdi-dark.mdi-inactive:before, form input[type="checkbox"].filter-radio + label.mdi-dark.mdi-inactive:before, form input[type="checkbox"].md-check + label.mdi-dark.mdi-inactive:before, form input[type="checkbox"].md-radio + label.mdi-dark.mdi-inactive:before, .mejs-container .mejs-controls .mejs-button button.mdi-dark.mdi-inactive, .friendship-dropdown.items-checked > li.active > a.mdi-dark.mdi-inactive:before, .opts-action-dropdown.items-checked > li.active > a.mdi-dark.mdi-inactive:before, .stars-rating:not(old) > label i.mdi-dark.mdi-inactive[class*=star], ul.social-box-icons > li .TPlikelink i.mdi-dark.mdi-inactive, .TPfavoritelink i.mdi-dark.mdi-inactive, .slick-slider-banner .mdi-dark.mdi-inactive.slick-prev:before, .slick-slider-banner .mdi-dark.mdi-inactive.slick-next:before, .slick-slider-text-btn .mdi-dark.mdi-inactive.slick-prev:before, .slick-slider-text-btn .mdi-dark.mdi-inactive.slick-next:before, #wrapper-land.wrapper-unisabana #main-land #unisabana-intro-section .through-box .mdi-dark.mdi-inactive.through-icon,
 .icon.icon-dark.icon-inactive,
 .icon-dark.icon-inactive[data-icon]:before {
   color: rgba(0, 0, 0, 0.26); }
 
 /* line 41, ../../resources/assets/sass/material/base/_icons.scss */
-.mdi.mdi-light, .toggle-reveal-info + label.mdi-light:before, .alert-box-tp > i.mdi-light, .alert-box-tp i.mdi-light.icon-alert, .notice-box-tp .mdi-light.icon-alert, .notice-outline-tp .mdi-light.icon-alert, .slick-browse .mdi-light.slick-prev:before, .slick-browse .mdi-light.slick-next:before, .slick-gallery .mdi-light.slick-prev:before, .slick-gallery .mdi-light.slick-next:before, .slick-tabs .mdi-light.slick-prev:before, .slick-tabs .mdi-light.slick-next:before, form input[type="radio"].filter-check + label.mdi-light:before, form input[type="radio"].filter-radio + label.mdi-light:before, form input[type="radio"].md-check + label.mdi-light:before, form input[type="radio"].md-radio + label.mdi-light:before, form input[type="checkbox"].filter-check + label.mdi-light:before, form input[type="checkbox"].filter-radio + label.mdi-light:before, form input[type="checkbox"].md-check + label.mdi-light:before, form input[type="checkbox"].md-radio + label.mdi-light:before, .mejs-container .mejs-controls .mejs-button button.mdi-light, .friendship-dropdown.items-checked > li.active > a.mdi-light:before, .opts-action-dropdown.items-checked > li.active > a.mdi-light:before, .stars-rating:not(old) > label i.mdi-light[class*=star], ul.social-box-icons > li .TPlikelink i.mdi-light, .TPfavoritelink i.mdi-light, .slick-slider-banner .mdi-light.slick-prev:before, .slick-slider-banner .mdi-light.slick-next:before, #wrapper-land.wrapper-unisabana #unisabana-intro-section .through-box .mdi-light.through-icon,
+.mdi.mdi-light, .toggle-reveal-info + label.mdi-light:before, .alert-box-tp > i.mdi-light, .alert-box-tp i.mdi-light.icon-alert, .notice-box-tp .mdi-light.icon-alert, .notice-outline-tp .mdi-light.icon-alert, .slick-browse .mdi-light.slick-prev:before, .slick-browse .mdi-light.slick-next:before, .slick-gallery .mdi-light.slick-prev:before, .slick-gallery .mdi-light.slick-next:before, .slick-tabs .mdi-light.slick-prev:before, .slick-tabs .mdi-light.slick-next:before, form input[type="radio"].filter-check + label.mdi-light:before, form input[type="radio"].filter-radio + label.mdi-light:before, form input[type="radio"].md-check + label.mdi-light:before, form input[type="radio"].md-radio + label.mdi-light:before, form input[type="checkbox"].filter-check + label.mdi-light:before, form input[type="checkbox"].filter-radio + label.mdi-light:before, form input[type="checkbox"].md-check + label.mdi-light:before, form input[type="checkbox"].md-radio + label.mdi-light:before, .mejs-container .mejs-controls .mejs-button button.mdi-light, .friendship-dropdown.items-checked > li.active > a.mdi-light:before, .opts-action-dropdown.items-checked > li.active > a.mdi-light:before, .stars-rating:not(old) > label i.mdi-light[class*=star], ul.social-box-icons > li .TPlikelink i.mdi-light, .TPfavoritelink i.mdi-light, .slick-slider-banner .mdi-light.slick-prev:before, .slick-slider-banner .mdi-light.slick-next:before, .slick-slider-text-btn .mdi-light.slick-prev:before, .slick-slider-text-btn .mdi-light.slick-next:before, #wrapper-land.wrapper-unisabana #main-land #unisabana-intro-section .through-box .mdi-light.through-icon,
 .icon.icon-light,
 .icon-light[data-icon]:before {
   color: white; }
 
 /* line 43, ../../resources/assets/sass/material/base/_icons.scss */
-.mdi.mdi-light.mdi-inactive, .toggle-reveal-info + label.mdi-light.mdi-inactive:before, .alert-box-tp > i.mdi-light.mdi-inactive, .alert-box-tp i.mdi-light.mdi-inactive.icon-alert, .notice-box-tp .mdi-light.mdi-inactive.icon-alert, .notice-outline-tp .mdi-light.mdi-inactive.icon-alert, .slick-browse .mdi-light.mdi-inactive.slick-prev:before, .slick-browse .mdi-light.mdi-inactive.slick-next:before, .slick-gallery .mdi-light.mdi-inactive.slick-prev:before, .slick-gallery .mdi-light.mdi-inactive.slick-next:before, .slick-tabs .mdi-light.mdi-inactive.slick-prev:before, .slick-tabs .mdi-light.mdi-inactive.slick-next:before, form input[type="radio"].filter-check + label.mdi-light.mdi-inactive:before, form input[type="radio"].filter-radio + label.mdi-light.mdi-inactive:before, form input[type="radio"].md-check + label.mdi-light.mdi-inactive:before, form input[type="radio"].md-radio + label.mdi-light.mdi-inactive:before, form input[type="checkbox"].filter-check + label.mdi-light.mdi-inactive:before, form input[type="checkbox"].filter-radio + label.mdi-light.mdi-inactive:before, form input[type="checkbox"].md-check + label.mdi-light.mdi-inactive:before, form input[type="checkbox"].md-radio + label.mdi-light.mdi-inactive:before, .mejs-container .mejs-controls .mejs-button button.mdi-light.mdi-inactive, .friendship-dropdown.items-checked > li.active > a.mdi-light.mdi-inactive:before, .opts-action-dropdown.items-checked > li.active > a.mdi-light.mdi-inactive:before, .stars-rating:not(old) > label i.mdi-light.mdi-inactive[class*=star], ul.social-box-icons > li .TPlikelink i.mdi-light.mdi-inactive, .TPfavoritelink i.mdi-light.mdi-inactive, .slick-slider-banner .mdi-light.mdi-inactive.slick-prev:before, .slick-slider-banner .mdi-light.mdi-inactive.slick-next:before, #wrapper-land.wrapper-unisabana #unisabana-intro-section .through-box .mdi-light.mdi-inactive.through-icon,
+.mdi.mdi-light.mdi-inactive, .toggle-reveal-info + label.mdi-light.mdi-inactive:before, .alert-box-tp > i.mdi-light.mdi-inactive, .alert-box-tp i.mdi-light.mdi-inactive.icon-alert, .notice-box-tp .mdi-light.mdi-inactive.icon-alert, .notice-outline-tp .mdi-light.mdi-inactive.icon-alert, .slick-browse .mdi-light.mdi-inactive.slick-prev:before, .slick-browse .mdi-light.mdi-inactive.slick-next:before, .slick-gallery .mdi-light.mdi-inactive.slick-prev:before, .slick-gallery .mdi-light.mdi-inactive.slick-next:before, .slick-tabs .mdi-light.mdi-inactive.slick-prev:before, .slick-tabs .mdi-light.mdi-inactive.slick-next:before, form input[type="radio"].filter-check + label.mdi-light.mdi-inactive:before, form input[type="radio"].filter-radio + label.mdi-light.mdi-inactive:before, form input[type="radio"].md-check + label.mdi-light.mdi-inactive:before, form input[type="radio"].md-radio + label.mdi-light.mdi-inactive:before, form input[type="checkbox"].filter-check + label.mdi-light.mdi-inactive:before, form input[type="checkbox"].filter-radio + label.mdi-light.mdi-inactive:before, form input[type="checkbox"].md-check + label.mdi-light.mdi-inactive:before, form input[type="checkbox"].md-radio + label.mdi-light.mdi-inactive:before, .mejs-container .mejs-controls .mejs-button button.mdi-light.mdi-inactive, .friendship-dropdown.items-checked > li.active > a.mdi-light.mdi-inactive:before, .opts-action-dropdown.items-checked > li.active > a.mdi-light.mdi-inactive:before, .stars-rating:not(old) > label i.mdi-light.mdi-inactive[class*=star], ul.social-box-icons > li .TPlikelink i.mdi-light.mdi-inactive, .TPfavoritelink i.mdi-light.mdi-inactive, .slick-slider-banner .mdi-light.mdi-inactive.slick-prev:before, .slick-slider-banner .mdi-light.mdi-inactive.slick-next:before, .slick-slider-text-btn .mdi-light.mdi-inactive.slick-prev:before, .slick-slider-text-btn .mdi-light.mdi-inactive.slick-next:before, #wrapper-land.wrapper-unisabana #main-land #unisabana-intro-section .through-box .mdi-light.mdi-inactive.through-icon,
 .icon.icon-light.icon-inactive,
 .icon-light.icon-inactive[data-icon]:before {
   color: rgba(255, 255, 255, 0.3); }
 
 /* line 49, ../../resources/assets/sass/material/base/_icons.scss */
-.mdi.gutter-right, .toggle-reveal-info + label.gutter-right:before, .alert-box-tp > i.gutter-right, .alert-box-tp i.gutter-right.icon-alert, .notice-box-tp .gutter-right.icon-alert, .notice-outline-tp .gutter-right.icon-alert, .slick-browse .gutter-right.slick-prev:before, .slick-browse .gutter-right.slick-next:before, .slick-gallery .gutter-right.slick-prev:before, .slick-gallery .gutter-right.slick-next:before, .slick-tabs .gutter-right.slick-prev:before, .slick-tabs .gutter-right.slick-next:before, form input[type="radio"].filter-check + label.gutter-right:before, form input[type="radio"].filter-radio + label.gutter-right:before, form input[type="radio"].md-check + label.gutter-right:before, form input[type="radio"].md-radio + label.gutter-right:before, form input[type="checkbox"].filter-check + label.gutter-right:before, form input[type="checkbox"].filter-radio + label.gutter-right:before, form input[type="checkbox"].md-check + label.gutter-right:before, form input[type="checkbox"].md-radio + label.gutter-right:before, .mejs-container .mejs-controls .mejs-button button.gutter-right, .friendship-dropdown.items-checked > li.active > a.gutter-right:before, .opts-action-dropdown.items-checked > li.active > a.gutter-right:before, .stars-rating:not(old) > label i.gutter-right[class*=star], ul.social-box-icons > li .TPlikelink i.gutter-right, .TPfavoritelink i.gutter-right, .slick-slider-banner .gutter-right.slick-prev:before, .slick-slider-banner .gutter-right.slick-next:before, #wrapper-land.wrapper-unisabana #unisabana-intro-section .through-box .gutter-right.through-icon,
+.mdi.gutter-right, .toggle-reveal-info + label.gutter-right:before, .alert-box-tp > i.gutter-right, .alert-box-tp i.gutter-right.icon-alert, .notice-box-tp .gutter-right.icon-alert, .notice-outline-tp .gutter-right.icon-alert, .slick-browse .gutter-right.slick-prev:before, .slick-browse .gutter-right.slick-next:before, .slick-gallery .gutter-right.slick-prev:before, .slick-gallery .gutter-right.slick-next:before, .slick-tabs .gutter-right.slick-prev:before, .slick-tabs .gutter-right.slick-next:before, form input[type="radio"].filter-check + label.gutter-right:before, form input[type="radio"].filter-radio + label.gutter-right:before, form input[type="radio"].md-check + label.gutter-right:before, form input[type="radio"].md-radio + label.gutter-right:before, form input[type="checkbox"].filter-check + label.gutter-right:before, form input[type="checkbox"].filter-radio + label.gutter-right:before, form input[type="checkbox"].md-check + label.gutter-right:before, form input[type="checkbox"].md-radio + label.gutter-right:before, .mejs-container .mejs-controls .mejs-button button.gutter-right, .friendship-dropdown.items-checked > li.active > a.gutter-right:before, .opts-action-dropdown.items-checked > li.active > a.gutter-right:before, .stars-rating:not(old) > label i.gutter-right[class*=star], ul.social-box-icons > li .TPlikelink i.gutter-right, .TPfavoritelink i.gutter-right, .slick-slider-banner .gutter-right.slick-prev:before, .slick-slider-banner .gutter-right.slick-next:before, .slick-slider-text-btn .gutter-right.slick-prev:before, .slick-slider-text-btn .gutter-right.slick-next:before, #wrapper-land.wrapper-unisabana #main-land #unisabana-intro-section .through-box .gutter-right.through-icon,
 .icon.gutter-right,
 .gutter-right[data-icon]:before {
   margin-right: 5px; }
 /* line 50, ../../resources/assets/sass/material/base/_icons.scss */
-.mdi.gutter-left, .toggle-reveal-info + label.gutter-left:before, .alert-box-tp > i.gutter-left, .alert-box-tp i.gutter-left.icon-alert, .notice-box-tp .gutter-left.icon-alert, .notice-outline-tp .gutter-left.icon-alert, .slick-browse .gutter-left.slick-prev:before, .slick-browse .gutter-left.slick-next:before, .slick-gallery .gutter-left.slick-prev:before, .slick-gallery .gutter-left.slick-next:before, .slick-tabs .gutter-left.slick-prev:before, .slick-tabs .gutter-left.slick-next:before, form input[type="radio"].filter-check + label.gutter-left:before, form input[type="radio"].filter-radio + label.gutter-left:before, form input[type="radio"].md-check + label.gutter-left:before, form input[type="radio"].md-radio + label.gutter-left:before, form input[type="checkbox"].filter-check + label.gutter-left:before, form input[type="checkbox"].filter-radio + label.gutter-left:before, form input[type="checkbox"].md-check + label.gutter-left:before, form input[type="checkbox"].md-radio + label.gutter-left:before, .mejs-container .mejs-controls .mejs-button button.gutter-left, .friendship-dropdown.items-checked > li.active > a.gutter-left:before, .opts-action-dropdown.items-checked > li.active > a.gutter-left:before, .stars-rating:not(old) > label i.gutter-left[class*=star], ul.social-box-icons > li .TPlikelink i.gutter-left, .TPfavoritelink i.gutter-left, .slick-slider-banner .gutter-left.slick-prev:before, .slick-slider-banner .gutter-left.slick-next:before, #wrapper-land.wrapper-unisabana #unisabana-intro-section .through-box .gutter-left.through-icon,
+.mdi.gutter-left, .toggle-reveal-info + label.gutter-left:before, .alert-box-tp > i.gutter-left, .alert-box-tp i.gutter-left.icon-alert, .notice-box-tp .gutter-left.icon-alert, .notice-outline-tp .gutter-left.icon-alert, .slick-browse .gutter-left.slick-prev:before, .slick-browse .gutter-left.slick-next:before, .slick-gallery .gutter-left.slick-prev:before, .slick-gallery .gutter-left.slick-next:before, .slick-tabs .gutter-left.slick-prev:before, .slick-tabs .gutter-left.slick-next:before, form input[type="radio"].filter-check + label.gutter-left:before, form input[type="radio"].filter-radio + label.gutter-left:before, form input[type="radio"].md-check + label.gutter-left:before, form input[type="radio"].md-radio + label.gutter-left:before, form input[type="checkbox"].filter-check + label.gutter-left:before, form input[type="checkbox"].filter-radio + label.gutter-left:before, form input[type="checkbox"].md-check + label.gutter-left:before, form input[type="checkbox"].md-radio + label.gutter-left:before, .mejs-container .mejs-controls .mejs-button button.gutter-left, .friendship-dropdown.items-checked > li.active > a.gutter-left:before, .opts-action-dropdown.items-checked > li.active > a.gutter-left:before, .stars-rating:not(old) > label i.gutter-left[class*=star], ul.social-box-icons > li .TPlikelink i.gutter-left, .TPfavoritelink i.gutter-left, .slick-slider-banner .gutter-left.slick-prev:before, .slick-slider-banner .gutter-left.slick-next:before, .slick-slider-text-btn .gutter-left.slick-prev:before, .slick-slider-text-btn .gutter-left.slick-next:before, #wrapper-land.wrapper-unisabana #main-land #unisabana-intro-section .through-box .gutter-left.through-icon,
 .icon.gutter-left,
 .gutter-left[data-icon]:before {
   margin-left: 5px; }
 /* line 53, ../../resources/assets/sass/material/base/_icons.scss */
-.mdi.vtop, .toggle-reveal-info + label.vtop:before, .alert-box-tp > i.vtop, .alert-box-tp i.vtop.icon-alert, .notice-box-tp .vtop.icon-alert, .notice-outline-tp .vtop.icon-alert, .slick-browse .vtop.slick-prev:before, .slick-browse .vtop.slick-next:before, .slick-gallery .vtop.slick-prev:before, .slick-gallery .vtop.slick-next:before, .slick-tabs .vtop.slick-prev:before, .slick-tabs .vtop.slick-next:before, form input[type="radio"].filter-check + label.vtop:before, form input[type="radio"].filter-radio + label.vtop:before, form input[type="radio"].md-check + label.vtop:before, form input[type="radio"].md-radio + label.vtop:before, form input[type="checkbox"].filter-check + label.vtop:before, form input[type="checkbox"].filter-radio + label.vtop:before, form input[type="checkbox"].md-check + label.vtop:before, form input[type="checkbox"].md-radio + label.vtop:before, .mejs-container .mejs-controls .mejs-button button.vtop, .friendship-dropdown.items-checked > li.active > a.vtop:before, .opts-action-dropdown.items-checked > li.active > a.vtop:before, .stars-rating:not(old) > label i.vtop[class*=star], ul.social-box-icons > li .TPlikelink i.vtop, .TPfavoritelink i.vtop, .slick-slider-banner .vtop.slick-prev:before, .slick-slider-banner .vtop.slick-next:before, #wrapper-land.wrapper-unisabana #unisabana-intro-section .through-box .vtop.through-icon,
+.mdi.vtop, .toggle-reveal-info + label.vtop:before, .alert-box-tp > i.vtop, .alert-box-tp i.vtop.icon-alert, .notice-box-tp .vtop.icon-alert, .notice-outline-tp .vtop.icon-alert, .slick-browse .vtop.slick-prev:before, .slick-browse .vtop.slick-next:before, .slick-gallery .vtop.slick-prev:before, .slick-gallery .vtop.slick-next:before, .slick-tabs .vtop.slick-prev:before, .slick-tabs .vtop.slick-next:before, form input[type="radio"].filter-check + label.vtop:before, form input[type="radio"].filter-radio + label.vtop:before, form input[type="radio"].md-check + label.vtop:before, form input[type="radio"].md-radio + label.vtop:before, form input[type="checkbox"].filter-check + label.vtop:before, form input[type="checkbox"].filter-radio + label.vtop:before, form input[type="checkbox"].md-check + label.vtop:before, form input[type="checkbox"].md-radio + label.vtop:before, .mejs-container .mejs-controls .mejs-button button.vtop, .friendship-dropdown.items-checked > li.active > a.vtop:before, .opts-action-dropdown.items-checked > li.active > a.vtop:before, .stars-rating:not(old) > label i.vtop[class*=star], ul.social-box-icons > li .TPlikelink i.vtop, .TPfavoritelink i.vtop, .slick-slider-banner .vtop.slick-prev:before, .slick-slider-banner .vtop.slick-next:before, .slick-slider-text-btn .vtop.slick-prev:before, .slick-slider-text-btn .vtop.slick-next:before, #wrapper-land.wrapper-unisabana #main-land #unisabana-intro-section .through-box .vtop.through-icon,
 .icon.vtop,
 .vtop[data-icon]:before {
   vertical-align: top !important; }
 /* line 56, ../../resources/assets/sass/material/base/_icons.scss */
-.mdi.vcenter, .toggle-reveal-info + label.vcenter:before, .alert-box-tp > i.vcenter, .alert-box-tp i.vcenter.icon-alert, .notice-box-tp .vcenter.icon-alert, .notice-outline-tp .vcenter.icon-alert, .slick-browse .vcenter.slick-prev:before, .slick-browse .vcenter.slick-next:before, .slick-gallery .vcenter.slick-prev:before, .slick-gallery .vcenter.slick-next:before, .slick-tabs .vcenter.slick-prev:before, .slick-tabs .vcenter.slick-next:before, form input[type="radio"].filter-check + label.vcenter:before, form input[type="radio"].filter-radio + label.vcenter:before, form input[type="radio"].md-check + label.vcenter:before, form input[type="radio"].md-radio + label.vcenter:before, form input[type="checkbox"].filter-check + label.vcenter:before, form input[type="checkbox"].filter-radio + label.vcenter:before, form input[type="checkbox"].md-check + label.vcenter:before, form input[type="checkbox"].md-radio + label.vcenter:before, .mejs-container .mejs-controls .mejs-button button.vcenter, .friendship-dropdown.items-checked > li.active > a.vcenter:before, .opts-action-dropdown.items-checked > li.active > a.vcenter:before, .stars-rating:not(old) > label i.vcenter[class*=star], ul.social-box-icons > li .TPlikelink i.vcenter, .TPfavoritelink i.vcenter, .slick-slider-banner .vcenter.slick-prev:before, .slick-slider-banner .vcenter.slick-next:before, #wrapper-land.wrapper-unisabana #unisabana-intro-section .through-box .vcenter.through-icon,
+.mdi.vcenter, .toggle-reveal-info + label.vcenter:before, .alert-box-tp > i.vcenter, .alert-box-tp i.vcenter.icon-alert, .notice-box-tp .vcenter.icon-alert, .notice-outline-tp .vcenter.icon-alert, .slick-browse .vcenter.slick-prev:before, .slick-browse .vcenter.slick-next:before, .slick-gallery .vcenter.slick-prev:before, .slick-gallery .vcenter.slick-next:before, .slick-tabs .vcenter.slick-prev:before, .slick-tabs .vcenter.slick-next:before, form input[type="radio"].filter-check + label.vcenter:before, form input[type="radio"].filter-radio + label.vcenter:before, form input[type="radio"].md-check + label.vcenter:before, form input[type="radio"].md-radio + label.vcenter:before, form input[type="checkbox"].filter-check + label.vcenter:before, form input[type="checkbox"].filter-radio + label.vcenter:before, form input[type="checkbox"].md-check + label.vcenter:before, form input[type="checkbox"].md-radio + label.vcenter:before, .mejs-container .mejs-controls .mejs-button button.vcenter, .friendship-dropdown.items-checked > li.active > a.vcenter:before, .opts-action-dropdown.items-checked > li.active > a.vcenter:before, .stars-rating:not(old) > label i.vcenter[class*=star], ul.social-box-icons > li .TPlikelink i.vcenter, .TPfavoritelink i.vcenter, .slick-slider-banner .vcenter.slick-prev:before, .slick-slider-banner .vcenter.slick-next:before, .slick-slider-text-btn .vcenter.slick-prev:before, .slick-slider-text-btn .vcenter.slick-next:before, #wrapper-land.wrapper-unisabana #main-land #unisabana-intro-section .through-box .vcenter.through-icon,
 .icon.vcenter,
 .vcenter[data-icon]:before {
   vertical-align: middle !important; }
 /* line 59, ../../resources/assets/sass/material/base/_icons.scss */
-.mdi.vbottom, .toggle-reveal-info + label.vbottom:before, .alert-box-tp > i.vbottom, .alert-box-tp i.vbottom.icon-alert, .notice-box-tp .vbottom.icon-alert, .notice-outline-tp .vbottom.icon-alert, .slick-browse .vbottom.slick-prev:before, .slick-browse .vbottom.slick-next:before, .slick-gallery .vbottom.slick-prev:before, .slick-gallery .vbottom.slick-next:before, .slick-tabs .vbottom.slick-prev:before, .slick-tabs .vbottom.slick-next:before, form input[type="radio"].filter-check + label.vbottom:before, form input[type="radio"].filter-radio + label.vbottom:before, form input[type="radio"].md-check + label.vbottom:before, form input[type="radio"].md-radio + label.vbottom:before, form input[type="checkbox"].filter-check + label.vbottom:before, form input[type="checkbox"].filter-radio + label.vbottom:before, form input[type="checkbox"].md-check + label.vbottom:before, form input[type="checkbox"].md-radio + label.vbottom:before, .mejs-container .mejs-controls .mejs-button button.vbottom, .friendship-dropdown.items-checked > li.active > a.vbottom:before, .opts-action-dropdown.items-checked > li.active > a.vbottom:before, .stars-rating:not(old) > label i.vbottom[class*=star], ul.social-box-icons > li .TPlikelink i.vbottom, .TPfavoritelink i.vbottom, .slick-slider-banner .vbottom.slick-prev:before, .slick-slider-banner .vbottom.slick-next:before, #wrapper-land.wrapper-unisabana #unisabana-intro-section .through-box .vbottom.through-icon,
+.mdi.vbottom, .toggle-reveal-info + label.vbottom:before, .alert-box-tp > i.vbottom, .alert-box-tp i.vbottom.icon-alert, .notice-box-tp .vbottom.icon-alert, .notice-outline-tp .vbottom.icon-alert, .slick-browse .vbottom.slick-prev:before, .slick-browse .vbottom.slick-next:before, .slick-gallery .vbottom.slick-prev:before, .slick-gallery .vbottom.slick-next:before, .slick-tabs .vbottom.slick-prev:before, .slick-tabs .vbottom.slick-next:before, form input[type="radio"].filter-check + label.vbottom:before, form input[type="radio"].filter-radio + label.vbottom:before, form input[type="radio"].md-check + label.vbottom:before, form input[type="radio"].md-radio + label.vbottom:before, form input[type="checkbox"].filter-check + label.vbottom:before, form input[type="checkbox"].filter-radio + label.vbottom:before, form input[type="checkbox"].md-check + label.vbottom:before, form input[type="checkbox"].md-radio + label.vbottom:before, .mejs-container .mejs-controls .mejs-button button.vbottom, .friendship-dropdown.items-checked > li.active > a.vbottom:before, .opts-action-dropdown.items-checked > li.active > a.vbottom:before, .stars-rating:not(old) > label i.vbottom[class*=star], ul.social-box-icons > li .TPlikelink i.vbottom, .TPfavoritelink i.vbottom, .slick-slider-banner .vbottom.slick-prev:before, .slick-slider-banner .vbottom.slick-next:before, .slick-slider-text-btn .vbottom.slick-prev:before, .slick-slider-text-btn .vbottom.slick-next:before, #wrapper-land.wrapper-unisabana #main-land #unisabana-intro-section .through-box .vbottom.through-icon,
 .icon.vbottom,
 .vbottom[data-icon]:before {
   vertical-align: bottom !important; }
 /* line 64, ../../resources/assets/sass/material/base/_icons.scss */
-.mdi.white, .toggle-reveal-info + label.white:before, .alert-box-tp > i.white, .alert-box-tp i.white.icon-alert, .notice-box-tp .white.icon-alert, .notice-outline-tp .white.icon-alert, .slick-browse .white.slick-prev:before, .slick-browse .white.slick-next:before, .slick-gallery .white.slick-prev:before, .slick-gallery .white.slick-next:before, .slick-tabs .white.slick-prev:before, .slick-tabs .white.slick-next:before, form input[type="radio"].filter-check + label.white:before, form input[type="radio"].filter-radio + label.white:before, form input[type="radio"].md-check + label.white:before, form input[type="radio"].md-radio + label.white:before, form input[type="checkbox"].filter-check + label.white:before, form input[type="checkbox"].filter-radio + label.white:before, form input[type="checkbox"].md-check + label.white:before, form input[type="checkbox"].md-radio + label.white:before, .mejs-container .mejs-controls .mejs-button button.white, .friendship-dropdown.items-checked > li.active > a.white:before, .opts-action-dropdown.items-checked > li.active > a.white:before, .stars-rating:not(old) > label i.white[class*=star], ul.social-box-icons > li .TPlikelink i.white, .TPfavoritelink i.white, .slick-slider-banner .white.slick-prev:before, .slick-slider-banner .white.slick-next:before, #wrapper-land.wrapper-unisabana #unisabana-intro-section .through-box .white.through-icon,
+.mdi.white, .toggle-reveal-info + label.white:before, .alert-box-tp > i.white, .alert-box-tp i.white.icon-alert, .notice-box-tp .white.icon-alert, .notice-outline-tp .white.icon-alert, .slick-browse .white.slick-prev:before, .slick-browse .white.slick-next:before, .slick-gallery .white.slick-prev:before, .slick-gallery .white.slick-next:before, .slick-tabs .white.slick-prev:before, .slick-tabs .white.slick-next:before, form input[type="radio"].filter-check + label.white:before, form input[type="radio"].filter-radio + label.white:before, form input[type="radio"].md-check + label.white:before, form input[type="radio"].md-radio + label.white:before, form input[type="checkbox"].filter-check + label.white:before, form input[type="checkbox"].filter-radio + label.white:before, form input[type="checkbox"].md-check + label.white:before, form input[type="checkbox"].md-radio + label.white:before, .mejs-container .mejs-controls .mejs-button button.white, .friendship-dropdown.items-checked > li.active > a.white:before, .opts-action-dropdown.items-checked > li.active > a.white:before, .stars-rating:not(old) > label i.white[class*=star], ul.social-box-icons > li .TPlikelink i.white, .TPfavoritelink i.white, .slick-slider-banner .white.slick-prev:before, .slick-slider-banner .white.slick-next:before, .slick-slider-text-btn .white.slick-prev:before, .slick-slider-text-btn .white.slick-next:before, #wrapper-land.wrapper-unisabana #main-land #unisabana-intro-section .through-box .white.through-icon,
 .icon.white,
 .white[data-icon]:before {
   color: #FFFFFF;
   background-color: transparent !important; }
 /* line 68, ../../resources/assets/sass/material/base/_icons.scss */
-.mdi.success, .toggle-reveal-info + label.success:before, .alert-box-tp > i.success, .alert-box-tp i.success.icon-alert, .notice-box-tp .success.icon-alert, .notice-outline-tp .success.icon-alert, .slick-browse .success.slick-prev:before, .slick-browse .success.slick-next:before, .slick-gallery .success.slick-prev:before, .slick-gallery .success.slick-next:before, .slick-tabs .success.slick-prev:before, .slick-tabs .success.slick-next:before, form input[type="radio"].filter-check + label.success:before, form input[type="radio"].filter-radio + label.success:before, form input[type="radio"].md-check + label.success:before, form input[type="radio"].md-radio + label.success:before, form input[type="checkbox"].filter-check + label.success:before, form input[type="checkbox"].filter-radio + label.success:before, form input[type="checkbox"].md-check + label.success:before, form input[type="checkbox"].md-radio + label.success:before, .mejs-container .mejs-controls .mejs-button button.success, .friendship-dropdown.items-checked > li.active > a.success:before, .opts-action-dropdown.items-checked > li.active > a.success:before, .stars-rating:not(old) > label i.success[class*=star], ul.social-box-icons > li .TPlikelink i.success, .TPfavoritelink i.success, .slick-slider-banner .success.slick-prev:before, .slick-slider-banner .success.slick-next:before, #wrapper-land.wrapper-unisabana #unisabana-intro-section .through-box .success.through-icon,
+.mdi.success, .toggle-reveal-info + label.success:before, .alert-box-tp > i.success, .alert-box-tp i.success.icon-alert, .notice-box-tp .success.icon-alert, .notice-outline-tp .success.icon-alert, .slick-browse .success.slick-prev:before, .slick-browse .success.slick-next:before, .slick-gallery .success.slick-prev:before, .slick-gallery .success.slick-next:before, .slick-tabs .success.slick-prev:before, .slick-tabs .success.slick-next:before, form input[type="radio"].filter-check + label.success:before, form input[type="radio"].filter-radio + label.success:before, form input[type="radio"].md-check + label.success:before, form input[type="radio"].md-radio + label.success:before, form input[type="checkbox"].filter-check + label.success:before, form input[type="checkbox"].filter-radio + label.success:before, form input[type="checkbox"].md-check + label.success:before, form input[type="checkbox"].md-radio + label.success:before, .mejs-container .mejs-controls .mejs-button button.success, .friendship-dropdown.items-checked > li.active > a.success:before, .opts-action-dropdown.items-checked > li.active > a.success:before, .stars-rating:not(old) > label i.success[class*=star], ul.social-box-icons > li .TPlikelink i.success, .TPfavoritelink i.success, .slick-slider-banner .success.slick-prev:before, .slick-slider-banner .success.slick-next:before, .slick-slider-text-btn .success.slick-prev:before, .slick-slider-text-btn .success.slick-next:before, #wrapper-land.wrapper-unisabana #main-land #unisabana-intro-section .through-box .success.through-icon,
 .icon.success,
 .success[data-icon]:before {
   color: #5EB741; }
 /* line 71, ../../resources/assets/sass/material/base/_icons.scss */
-.mdi.alert, .toggle-reveal-info + label.alert:before, .alert-box-tp > i.alert, .alert-box-tp i.alert.icon-alert, .notice-box-tp .alert.icon-alert, .notice-outline-tp .alert.icon-alert, .slick-browse .alert.slick-prev:before, .slick-browse .alert.slick-next:before, .slick-gallery .alert.slick-prev:before, .slick-gallery .alert.slick-next:before, .slick-tabs .alert.slick-prev:before, .slick-tabs .alert.slick-next:before, form input[type="radio"].filter-check + label.alert:before, form input[type="radio"].filter-radio + label.alert:before, form input[type="radio"].md-check + label.alert:before, form input[type="radio"].md-radio + label.alert:before, form input[type="checkbox"].filter-check + label.alert:before, form input[type="checkbox"].filter-radio + label.alert:before, form input[type="checkbox"].md-check + label.alert:before, form input[type="checkbox"].md-radio + label.alert:before, .mejs-container .mejs-controls .mejs-button button.alert, .friendship-dropdown.items-checked > li.active > a.alert:before, .opts-action-dropdown.items-checked > li.active > a.alert:before, .stars-rating:not(old) > label i.alert[class*=star], ul.social-box-icons > li .TPlikelink i.alert, .TPfavoritelink i.alert, .slick-slider-banner .alert.slick-prev:before, .slick-slider-banner .alert.slick-next:before, #wrapper-land.wrapper-unisabana #unisabana-intro-section .through-box .alert.through-icon,
+.mdi.alert, .toggle-reveal-info + label.alert:before, .alert-box-tp > i.alert, .alert-box-tp i.alert.icon-alert, .notice-box-tp .alert.icon-alert, .notice-outline-tp .alert.icon-alert, .slick-browse .alert.slick-prev:before, .slick-browse .alert.slick-next:before, .slick-gallery .alert.slick-prev:before, .slick-gallery .alert.slick-next:before, .slick-tabs .alert.slick-prev:before, .slick-tabs .alert.slick-next:before, form input[type="radio"].filter-check + label.alert:before, form input[type="radio"].filter-radio + label.alert:before, form input[type="radio"].md-check + label.alert:before, form input[type="radio"].md-radio + label.alert:before, form input[type="checkbox"].filter-check + label.alert:before, form input[type="checkbox"].filter-radio + label.alert:before, form input[type="checkbox"].md-check + label.alert:before, form input[type="checkbox"].md-radio + label.alert:before, .mejs-container .mejs-controls .mejs-button button.alert, .friendship-dropdown.items-checked > li.active > a.alert:before, .opts-action-dropdown.items-checked > li.active > a.alert:before, .stars-rating:not(old) > label i.alert[class*=star], ul.social-box-icons > li .TPlikelink i.alert, .TPfavoritelink i.alert, .slick-slider-banner .alert.slick-prev:before, .slick-slider-banner .alert.slick-next:before, .slick-slider-text-btn .alert.slick-prev:before, .slick-slider-text-btn .alert.slick-next:before, #wrapper-land.wrapper-unisabana #main-land #unisabana-intro-section .through-box .alert.through-icon,
 .icon.alert,
 .alert[data-icon]:before {
   color: #f9cd74; }
 /* line 74, ../../resources/assets/sass/material/base/_icons.scss */
-.mdi.warning, .toggle-reveal-info + label.warning:before, .alert-box-tp > i.warning, .alert-box-tp i.warning.icon-alert, .notice-box-tp .warning.icon-alert, .notice-outline-tp .warning.icon-alert, .slick-browse .warning.slick-prev:before, .slick-browse .warning.slick-next:before, .slick-gallery .warning.slick-prev:before, .slick-gallery .warning.slick-next:before, .slick-tabs .warning.slick-prev:before, .slick-tabs .warning.slick-next:before, form input[type="radio"].filter-check + label.warning:before, form input[type="radio"].filter-radio + label.warning:before, form input[type="radio"].md-check + label.warning:before, form input[type="radio"].md-radio + label.warning:before, form input[type="checkbox"].filter-check + label.warning:before, form input[type="checkbox"].filter-radio + label.warning:before, form input[type="checkbox"].md-check + label.warning:before, form input[type="checkbox"].md-radio + label.warning:before, .mejs-container .mejs-controls .mejs-button button.warning, .friendship-dropdown.items-checked > li.active > a.warning:before, .opts-action-dropdown.items-checked > li.active > a.warning:before, .stars-rating:not(old) > label i.warning[class*=star], ul.social-box-icons > li .TPlikelink i.warning, .TPfavoritelink i.warning, .slick-slider-banner .warning.slick-prev:before, .slick-slider-banner .warning.slick-next:before, #wrapper-land.wrapper-unisabana #unisabana-intro-section .through-box .warning.through-icon,
+.mdi.warning, .toggle-reveal-info + label.warning:before, .alert-box-tp > i.warning, .alert-box-tp i.warning.icon-alert, .notice-box-tp .warning.icon-alert, .notice-outline-tp .warning.icon-alert, .slick-browse .warning.slick-prev:before, .slick-browse .warning.slick-next:before, .slick-gallery .warning.slick-prev:before, .slick-gallery .warning.slick-next:before, .slick-tabs .warning.slick-prev:before, .slick-tabs .warning.slick-next:before, form input[type="radio"].filter-check + label.warning:before, form input[type="radio"].filter-radio + label.warning:before, form input[type="radio"].md-check + label.warning:before, form input[type="radio"].md-radio + label.warning:before, form input[type="checkbox"].filter-check + label.warning:before, form input[type="checkbox"].filter-radio + label.warning:before, form input[type="checkbox"].md-check + label.warning:before, form input[type="checkbox"].md-radio + label.warning:before, .mejs-container .mejs-controls .mejs-button button.warning, .friendship-dropdown.items-checked > li.active > a.warning:before, .opts-action-dropdown.items-checked > li.active > a.warning:before, .stars-rating:not(old) > label i.warning[class*=star], ul.social-box-icons > li .TPlikelink i.warning, .TPfavoritelink i.warning, .slick-slider-banner .warning.slick-prev:before, .slick-slider-banner .warning.slick-next:before, .slick-slider-text-btn .warning.slick-prev:before, .slick-slider-text-btn .warning.slick-next:before, #wrapper-land.wrapper-unisabana #main-land #unisabana-intro-section .through-box .warning.through-icon,
 .icon.warning,
 .warning[data-icon]:before {
   color: #E2AC00; }
 /* line 77, ../../resources/assets/sass/material/base/_icons.scss */
-.mdi.info, .toggle-reveal-info + label.info:before, .alert-box-tp > i.info, .alert-box-tp i.info.icon-alert, .notice-box-tp .info.icon-alert, .notice-outline-tp .info.icon-alert, .slick-browse .info.slick-prev:before, .slick-browse .info.slick-next:before, .slick-gallery .info.slick-prev:before, .slick-gallery .info.slick-next:before, .slick-tabs .info.slick-prev:before, .slick-tabs .info.slick-next:before, form input[type="radio"].filter-check + label.info:before, form input[type="radio"].filter-radio + label.info:before, form input[type="radio"].md-check + label.info:before, form input[type="radio"].md-radio + label.info:before, form input[type="checkbox"].filter-check + label.info:before, form input[type="checkbox"].filter-radio + label.info:before, form input[type="checkbox"].md-check + label.info:before, form input[type="checkbox"].md-radio + label.info:before, .mejs-container .mejs-controls .mejs-button button.info, .friendship-dropdown.items-checked > li.active > a.info:before, .opts-action-dropdown.items-checked > li.active > a.info:before, .stars-rating:not(old) > label i.info[class*=star], ul.social-box-icons > li .TPlikelink i.info, .TPfavoritelink i.info, .slick-slider-banner .info.slick-prev:before, .slick-slider-banner .info.slick-next:before, #wrapper-land.wrapper-unisabana #unisabana-intro-section .through-box .info.through-icon,
+.mdi.info, .toggle-reveal-info + label.info:before, .alert-box-tp > i.info, .alert-box-tp i.info.icon-alert, .notice-box-tp .info.icon-alert, .notice-outline-tp .info.icon-alert, .slick-browse .info.slick-prev:before, .slick-browse .info.slick-next:before, .slick-gallery .info.slick-prev:before, .slick-gallery .info.slick-next:before, .slick-tabs .info.slick-prev:before, .slick-tabs .info.slick-next:before, form input[type="radio"].filter-check + label.info:before, form input[type="radio"].filter-radio + label.info:before, form input[type="radio"].md-check + label.info:before, form input[type="radio"].md-radio + label.info:before, form input[type="checkbox"].filter-check + label.info:before, form input[type="checkbox"].filter-radio + label.info:before, form input[type="checkbox"].md-check + label.info:before, form input[type="checkbox"].md-radio + label.info:before, .mejs-container .mejs-controls .mejs-button button.info, .friendship-dropdown.items-checked > li.active > a.info:before, .opts-action-dropdown.items-checked > li.active > a.info:before, .stars-rating:not(old) > label i.info[class*=star], ul.social-box-icons > li .TPlikelink i.info, .TPfavoritelink i.info, .slick-slider-banner .info.slick-prev:before, .slick-slider-banner .info.slick-next:before, .slick-slider-text-btn .info.slick-prev:before, .slick-slider-text-btn .info.slick-next:before, #wrapper-land.wrapper-unisabana #main-land #unisabana-intro-section .through-box .info.through-icon,
 .icon.info,
 .info[data-icon]:before {
   color: #a0d3e8; }
 /* line 80, ../../resources/assets/sass/material/base/_icons.scss */
-.mdi.secondary, .toggle-reveal-info + label.secondary:before, .alert-box-tp > i.secondary, .alert-box-tp i.secondary.icon-alert, .notice-box-tp .secondary.icon-alert, .notice-outline-tp .secondary.icon-alert, .slick-browse .secondary.slick-prev:before, .slick-browse .secondary.slick-next:before, .slick-gallery .secondary.slick-prev:before, .slick-gallery .secondary.slick-next:before, .slick-tabs .secondary.slick-prev:before, .slick-tabs .secondary.slick-next:before, form input[type="radio"].filter-check + label.secondary:before, form input[type="radio"].filter-radio + label.secondary:before, form input[type="radio"].md-check + label.secondary:before, form input[type="radio"].md-radio + label.secondary:before, form input[type="checkbox"].filter-check + label.secondary:before, form input[type="checkbox"].filter-radio + label.secondary:before, form input[type="checkbox"].md-check + label.secondary:before, form input[type="checkbox"].md-radio + label.secondary:before, .mejs-container .mejs-controls .mejs-button button.secondary, .friendship-dropdown.items-checked > li.active > a.secondary:before, .opts-action-dropdown.items-checked > li.active > a.secondary:before, .stars-rating:not(old) > label i.secondary[class*=star], ul.social-box-icons > li .TPlikelink i.secondary, .TPfavoritelink i.secondary, .slick-slider-banner .secondary.slick-prev:before, .slick-slider-banner .secondary.slick-next:before, #wrapper-land.wrapper-unisabana #unisabana-intro-section .through-box .secondary.through-icon,
+.mdi.secondary, .toggle-reveal-info + label.secondary:before, .alert-box-tp > i.secondary, .alert-box-tp i.secondary.icon-alert, .notice-box-tp .secondary.icon-alert, .notice-outline-tp .secondary.icon-alert, .slick-browse .secondary.slick-prev:before, .slick-browse .secondary.slick-next:before, .slick-gallery .secondary.slick-prev:before, .slick-gallery .secondary.slick-next:before, .slick-tabs .secondary.slick-prev:before, .slick-tabs .secondary.slick-next:before, form input[type="radio"].filter-check + label.secondary:before, form input[type="radio"].filter-radio + label.secondary:before, form input[type="radio"].md-check + label.secondary:before, form input[type="radio"].md-radio + label.secondary:before, form input[type="checkbox"].filter-check + label.secondary:before, form input[type="checkbox"].filter-radio + label.secondary:before, form input[type="checkbox"].md-check + label.secondary:before, form input[type="checkbox"].md-radio + label.secondary:before, .mejs-container .mejs-controls .mejs-button button.secondary, .friendship-dropdown.items-checked > li.active > a.secondary:before, .opts-action-dropdown.items-checked > li.active > a.secondary:before, .stars-rating:not(old) > label i.secondary[class*=star], ul.social-box-icons > li .TPlikelink i.secondary, .TPfavoritelink i.secondary, .slick-slider-banner .secondary.slick-prev:before, .slick-slider-banner .secondary.slick-next:before, .slick-slider-text-btn .secondary.slick-prev:before, .slick-slider-text-btn .secondary.slick-next:before, #wrapper-land.wrapper-unisabana #main-land #unisabana-intro-section .through-box .secondary.through-icon,
 .icon.secondary,
 .secondary[data-icon]:before {
   color: #21c1dc; }
 /* line 83, ../../resources/assets/sass/material/base/_icons.scss */
-.mdi.light-purple-blue, .toggle-reveal-info + label.light-purple-blue:before, .alert-box-tp > i.light-purple-blue, .alert-box-tp i.light-purple-blue.icon-alert, .notice-box-tp .light-purple-blue.icon-alert, .notice-outline-tp .light-purple-blue.icon-alert, .slick-browse .light-purple-blue.slick-prev:before, .slick-browse .light-purple-blue.slick-next:before, .slick-gallery .light-purple-blue.slick-prev:before, .slick-gallery .light-purple-blue.slick-next:before, .slick-tabs .light-purple-blue.slick-prev:before, .slick-tabs .light-purple-blue.slick-next:before, form input[type="radio"].filter-check + label.light-purple-blue:before, form input[type="radio"].filter-radio + label.light-purple-blue:before, form input[type="radio"].md-check + label.light-purple-blue:before, form input[type="radio"].md-radio + label.light-purple-blue:before, form input[type="checkbox"].filter-check + label.light-purple-blue:before, form input[type="checkbox"].filter-radio + label.light-purple-blue:before, form input[type="checkbox"].md-check + label.light-purple-blue:before, form input[type="checkbox"].md-radio + label.light-purple-blue:before, .mejs-container .mejs-controls .mejs-button button.light-purple-blue, .friendship-dropdown.items-checked > li.active > a.light-purple-blue:before, .opts-action-dropdown.items-checked > li.active > a.light-purple-blue:before, .stars-rating:not(old) > label i.light-purple-blue[class*=star], ul.social-box-icons > li .TPlikelink i.light-purple-blue, .TPfavoritelink i.light-purple-blue, .slick-slider-banner .light-purple-blue.slick-prev:before, .slick-slider-banner .light-purple-blue.slick-next:before, #wrapper-land.wrapper-unisabana #unisabana-intro-section .through-box .light-purple-blue.through-icon,
+.mdi.light-purple-blue, .toggle-reveal-info + label.light-purple-blue:before, .alert-box-tp > i.light-purple-blue, .alert-box-tp i.light-purple-blue.icon-alert, .notice-box-tp .light-purple-blue.icon-alert, .notice-outline-tp .light-purple-blue.icon-alert, .slick-browse .light-purple-blue.slick-prev:before, .slick-browse .light-purple-blue.slick-next:before, .slick-gallery .light-purple-blue.slick-prev:before, .slick-gallery .light-purple-blue.slick-next:before, .slick-tabs .light-purple-blue.slick-prev:before, .slick-tabs .light-purple-blue.slick-next:before, form input[type="radio"].filter-check + label.light-purple-blue:before, form input[type="radio"].filter-radio + label.light-purple-blue:before, form input[type="radio"].md-check + label.light-purple-blue:before, form input[type="radio"].md-radio + label.light-purple-blue:before, form input[type="checkbox"].filter-check + label.light-purple-blue:before, form input[type="checkbox"].filter-radio + label.light-purple-blue:before, form input[type="checkbox"].md-check + label.light-purple-blue:before, form input[type="checkbox"].md-radio + label.light-purple-blue:before, .mejs-container .mejs-controls .mejs-button button.light-purple-blue, .friendship-dropdown.items-checked > li.active > a.light-purple-blue:before, .opts-action-dropdown.items-checked > li.active > a.light-purple-blue:before, .stars-rating:not(old) > label i.light-purple-blue[class*=star], ul.social-box-icons > li .TPlikelink i.light-purple-blue, .TPfavoritelink i.light-purple-blue, .slick-slider-banner .light-purple-blue.slick-prev:before, .slick-slider-banner .light-purple-blue.slick-next:before, .slick-slider-text-btn .light-purple-blue.slick-prev:before, .slick-slider-text-btn .light-purple-blue.slick-next:before, #wrapper-land.wrapper-unisabana #main-land #unisabana-intro-section .through-box .light-purple-blue.through-icon,
 .icon.light-purple-blue,
 .light-purple-blue[data-icon]:before {
   color: #646F93; }
 /* line 86, ../../resources/assets/sass/material/base/_icons.scss */
-.mdi.purple-blue, .toggle-reveal-info + label.purple-blue:before, .alert-box-tp > i.purple-blue, .alert-box-tp i.purple-blue.icon-alert, .notice-box-tp .purple-blue.icon-alert, .notice-outline-tp .purple-blue.icon-alert, .slick-browse .purple-blue.slick-prev:before, .slick-browse .purple-blue.slick-next:before, .slick-gallery .purple-blue.slick-prev:before, .slick-gallery .purple-blue.slick-next:before, .slick-tabs .purple-blue.slick-prev:before, .slick-tabs .purple-blue.slick-next:before, form input[type="radio"].filter-check + label.purple-blue:before, form input[type="radio"].filter-radio + label.purple-blue:before, form input[type="radio"].md-check + label.purple-blue:before, form input[type="radio"].md-radio + label.purple-blue:before, form input[type="checkbox"].filter-check + label.purple-blue:before, form input[type="checkbox"].filter-radio + label.purple-blue:before, form input[type="checkbox"].md-check + label.purple-blue:before, form input[type="checkbox"].md-radio + label.purple-blue:before, .mejs-container .mejs-controls .mejs-button button.purple-blue, .friendship-dropdown.items-checked > li.active > a.purple-blue:before, .opts-action-dropdown.items-checked > li.active > a.purple-blue:before, .stars-rating:not(old) > label i.purple-blue[class*=star], ul.social-box-icons > li .TPlikelink i.purple-blue, .TPfavoritelink i.purple-blue, .slick-slider-banner .purple-blue.slick-prev:before, .slick-slider-banner .purple-blue.slick-next:before, #wrapper-land.wrapper-unisabana #unisabana-intro-section .through-box .purple-blue.through-icon,
+.mdi.purple-blue, .toggle-reveal-info + label.purple-blue:before, .alert-box-tp > i.purple-blue, .alert-box-tp i.purple-blue.icon-alert, .notice-box-tp .purple-blue.icon-alert, .notice-outline-tp .purple-blue.icon-alert, .slick-browse .purple-blue.slick-prev:before, .slick-browse .purple-blue.slick-next:before, .slick-gallery .purple-blue.slick-prev:before, .slick-gallery .purple-blue.slick-next:before, .slick-tabs .purple-blue.slick-prev:before, .slick-tabs .purple-blue.slick-next:before, form input[type="radio"].filter-check + label.purple-blue:before, form input[type="radio"].filter-radio + label.purple-blue:before, form input[type="radio"].md-check + label.purple-blue:before, form input[type="radio"].md-radio + label.purple-blue:before, form input[type="checkbox"].filter-check + label.purple-blue:before, form input[type="checkbox"].filter-radio + label.purple-blue:before, form input[type="checkbox"].md-check + label.purple-blue:before, form input[type="checkbox"].md-radio + label.purple-blue:before, .mejs-container .mejs-controls .mejs-button button.purple-blue, .friendship-dropdown.items-checked > li.active > a.purple-blue:before, .opts-action-dropdown.items-checked > li.active > a.purple-blue:before, .stars-rating:not(old) > label i.purple-blue[class*=star], ul.social-box-icons > li .TPlikelink i.purple-blue, .TPfavoritelink i.purple-blue, .slick-slider-banner .purple-blue.slick-prev:before, .slick-slider-banner .purple-blue.slick-next:before, .slick-slider-text-btn .purple-blue.slick-prev:before, .slick-slider-text-btn .purple-blue.slick-next:before, #wrapper-land.wrapper-unisabana #main-land #unisabana-intro-section .through-box .purple-blue.through-icon,
 .icon.purple-blue,
 .purple-blue[data-icon]:before {
   color: #2A3670; }
 /* line 89, ../../resources/assets/sass/material/base/_icons.scss */
-.mdi.sky-blue, .toggle-reveal-info + label.sky-blue:before, .alert-box-tp > i.sky-blue, .alert-box-tp i.sky-blue.icon-alert, .notice-box-tp .sky-blue.icon-alert, .notice-outline-tp .sky-blue.icon-alert, .slick-browse .sky-blue.slick-prev:before, .slick-browse .sky-blue.slick-next:before, .slick-gallery .sky-blue.slick-prev:before, .slick-gallery .sky-blue.slick-next:before, .slick-tabs .sky-blue.slick-prev:before, .slick-tabs .sky-blue.slick-next:before, form input[type="radio"].filter-check + label.sky-blue:before, form input[type="radio"].filter-radio + label.sky-blue:before, form input[type="radio"].md-check + label.sky-blue:before, form input[type="radio"].md-radio + label.sky-blue:before, form input[type="checkbox"].filter-check + label.sky-blue:before, form input[type="checkbox"].filter-radio + label.sky-blue:before, form input[type="checkbox"].md-check + label.sky-blue:before, form input[type="checkbox"].md-radio + label.sky-blue:before, .mejs-container .mejs-controls .mejs-button button.sky-blue, .friendship-dropdown.items-checked > li.active > a.sky-blue:before, .opts-action-dropdown.items-checked > li.active > a.sky-blue:before, .stars-rating:not(old) > label i.sky-blue[class*=star], ul.social-box-icons > li .TPlikelink i.sky-blue, .TPfavoritelink i.sky-blue, .slick-slider-banner .sky-blue.slick-prev:before, .slick-slider-banner .sky-blue.slick-next:before, #wrapper-land.wrapper-unisabana #unisabana-intro-section .through-box .sky-blue.through-icon,
+.mdi.sky-blue, .toggle-reveal-info + label.sky-blue:before, .alert-box-tp > i.sky-blue, .alert-box-tp i.sky-blue.icon-alert, .notice-box-tp .sky-blue.icon-alert, .notice-outline-tp .sky-blue.icon-alert, .slick-browse .sky-blue.slick-prev:before, .slick-browse .sky-blue.slick-next:before, .slick-gallery .sky-blue.slick-prev:before, .slick-gallery .sky-blue.slick-next:before, .slick-tabs .sky-blue.slick-prev:before, .slick-tabs .sky-blue.slick-next:before, form input[type="radio"].filter-check + label.sky-blue:before, form input[type="radio"].filter-radio + label.sky-blue:before, form input[type="radio"].md-check + label.sky-blue:before, form input[type="radio"].md-radio + label.sky-blue:before, form input[type="checkbox"].filter-check + label.sky-blue:before, form input[type="checkbox"].filter-radio + label.sky-blue:before, form input[type="checkbox"].md-check + label.sky-blue:before, form input[type="checkbox"].md-radio + label.sky-blue:before, .mejs-container .mejs-controls .mejs-button button.sky-blue, .friendship-dropdown.items-checked > li.active > a.sky-blue:before, .opts-action-dropdown.items-checked > li.active > a.sky-blue:before, .stars-rating:not(old) > label i.sky-blue[class*=star], ul.social-box-icons > li .TPlikelink i.sky-blue, .TPfavoritelink i.sky-blue, .slick-slider-banner .sky-blue.slick-prev:before, .slick-slider-banner .sky-blue.slick-next:before, .slick-slider-text-btn .sky-blue.slick-prev:before, .slick-slider-text-btn .sky-blue.slick-next:before, #wrapper-land.wrapper-unisabana #main-land #unisabana-intro-section .through-box .sky-blue.through-icon,
 .icon.sky-blue,
 .sky-blue[data-icon]:before {
   color: #3199D3; }
 /* line 92, ../../resources/assets/sass/material/base/_icons.scss */
-.mdi.gray-base, .toggle-reveal-info + label.gray-base:before, .alert-box-tp > i.gray-base, .alert-box-tp i.gray-base.icon-alert, .notice-box-tp .gray-base.icon-alert, .notice-outline-tp .gray-base.icon-alert, .slick-browse .gray-base.slick-prev:before, .slick-browse .gray-base.slick-next:before, .slick-gallery .gray-base.slick-prev:before, .slick-gallery .gray-base.slick-next:before, .slick-tabs .gray-base.slick-prev:before, .slick-tabs .gray-base.slick-next:before, form input[type="radio"].filter-check + label.gray-base:before, form input[type="radio"].filter-radio + label.gray-base:before, form input[type="radio"].md-check + label.gray-base:before, form input[type="radio"].md-radio + label.gray-base:before, form input[type="checkbox"].filter-check + label.gray-base:before, form input[type="checkbox"].filter-radio + label.gray-base:before, form input[type="checkbox"].md-check + label.gray-base:before, form input[type="checkbox"].md-radio + label.gray-base:before, .mejs-container .mejs-controls .mejs-button button.gray-base, .friendship-dropdown.items-checked > li.active > a.gray-base:before, .opts-action-dropdown.items-checked > li.active > a.gray-base:before, .stars-rating:not(old) > label i.gray-base[class*=star], ul.social-box-icons > li .TPlikelink i.gray-base, .TPfavoritelink i.gray-base, .slick-slider-banner .gray-base.slick-prev:before, .slick-slider-banner .gray-base.slick-next:before, #wrapper-land.wrapper-unisabana #unisabana-intro-section .through-box .gray-base.through-icon,
+.mdi.gray-base, .toggle-reveal-info + label.gray-base:before, .alert-box-tp > i.gray-base, .alert-box-tp i.gray-base.icon-alert, .notice-box-tp .gray-base.icon-alert, .notice-outline-tp .gray-base.icon-alert, .slick-browse .gray-base.slick-prev:before, .slick-browse .gray-base.slick-next:before, .slick-gallery .gray-base.slick-prev:before, .slick-gallery .gray-base.slick-next:before, .slick-tabs .gray-base.slick-prev:before, .slick-tabs .gray-base.slick-next:before, form input[type="radio"].filter-check + label.gray-base:before, form input[type="radio"].filter-radio + label.gray-base:before, form input[type="radio"].md-check + label.gray-base:before, form input[type="radio"].md-radio + label.gray-base:before, form input[type="checkbox"].filter-check + label.gray-base:before, form input[type="checkbox"].filter-radio + label.gray-base:before, form input[type="checkbox"].md-check + label.gray-base:before, form input[type="checkbox"].md-radio + label.gray-base:before, .mejs-container .mejs-controls .mejs-button button.gray-base, .friendship-dropdown.items-checked > li.active > a.gray-base:before, .opts-action-dropdown.items-checked > li.active > a.gray-base:before, .stars-rating:not(old) > label i.gray-base[class*=star], ul.social-box-icons > li .TPlikelink i.gray-base, .TPfavoritelink i.gray-base, .slick-slider-banner .gray-base.slick-prev:before, .slick-slider-banner .gray-base.slick-next:before, .slick-slider-text-btn .gray-base.slick-prev:before, .slick-slider-text-btn .gray-base.slick-next:before, #wrapper-land.wrapper-unisabana #main-land #unisabana-intro-section .through-box .gray-base.through-icon,
 .icon.gray-base,
 .gray-base[data-icon]:before {
   color: #8E8E8E; }
 /* line 95, ../../resources/assets/sass/material/base/_icons.scss */
-.mdi.gray-light, .toggle-reveal-info + label.gray-light:before, .alert-box-tp > i.gray-light, .alert-box-tp i.gray-light.icon-alert, .notice-box-tp .gray-light.icon-alert, .notice-outline-tp .gray-light.icon-alert, .slick-browse .gray-light.slick-prev:before, .slick-browse .gray-light.slick-next:before, .slick-gallery .gray-light.slick-prev:before, .slick-gallery .gray-light.slick-next:before, .slick-tabs .gray-light.slick-prev:before, .slick-tabs .gray-light.slick-next:before, form input[type="radio"].filter-check + label.gray-light:before, form input[type="radio"].filter-radio + label.gray-light:before, form input[type="radio"].md-check + label.gray-light:before, form input[type="radio"].md-radio + label.gray-light:before, form input[type="checkbox"].filter-check + label.gray-light:before, form input[type="checkbox"].filter-radio + label.gray-light:before, form input[type="checkbox"].md-check + label.gray-light:before, form input[type="checkbox"].md-radio + label.gray-light:before, .mejs-container .mejs-controls .mejs-button button.gray-light, .friendship-dropdown.items-checked > li.active > a.gray-light:before, .opts-action-dropdown.items-checked > li.active > a.gray-light:before, .stars-rating:not(old) > label i.gray-light[class*=star], ul.social-box-icons > li .TPlikelink i.gray-light, .TPfavoritelink i.gray-light, .slick-slider-banner .gray-light.slick-prev:before, .slick-slider-banner .gray-light.slick-next:before, #wrapper-land.wrapper-unisabana #unisabana-intro-section .through-box .gray-light.through-icon,
+.mdi.gray-light, .toggle-reveal-info + label.gray-light:before, .alert-box-tp > i.gray-light, .alert-box-tp i.gray-light.icon-alert, .notice-box-tp .gray-light.icon-alert, .notice-outline-tp .gray-light.icon-alert, .slick-browse .gray-light.slick-prev:before, .slick-browse .gray-light.slick-next:before, .slick-gallery .gray-light.slick-prev:before, .slick-gallery .gray-light.slick-next:before, .slick-tabs .gray-light.slick-prev:before, .slick-tabs .gray-light.slick-next:before, form input[type="radio"].filter-check + label.gray-light:before, form input[type="radio"].filter-radio + label.gray-light:before, form input[type="radio"].md-check + label.gray-light:before, form input[type="radio"].md-radio + label.gray-light:before, form input[type="checkbox"].filter-check + label.gray-light:before, form input[type="checkbox"].filter-radio + label.gray-light:before, form input[type="checkbox"].md-check + label.gray-light:before, form input[type="checkbox"].md-radio + label.gray-light:before, .mejs-container .mejs-controls .mejs-button button.gray-light, .friendship-dropdown.items-checked > li.active > a.gray-light:before, .opts-action-dropdown.items-checked > li.active > a.gray-light:before, .stars-rating:not(old) > label i.gray-light[class*=star], ul.social-box-icons > li .TPlikelink i.gray-light, .TPfavoritelink i.gray-light, .slick-slider-banner .gray-light.slick-prev:before, .slick-slider-banner .gray-light.slick-next:before, .slick-slider-text-btn .gray-light.slick-prev:before, .slick-slider-text-btn .gray-light.slick-next:before, #wrapper-land.wrapper-unisabana #main-land #unisabana-intro-section .through-box .gray-light.through-icon,
 .icon.gray-light,
 .gray-light[data-icon]:before {
   color: #F7F7F7; }
 /* line 98, ../../resources/assets/sass/material/base/_icons.scss */
-.mdi.gray-dark, .toggle-reveal-info + label.gray-dark:before, .alert-box-tp > i.gray-dark, .alert-box-tp i.gray-dark.icon-alert, .notice-box-tp .gray-dark.icon-alert, .notice-outline-tp .gray-dark.icon-alert, .slick-browse .gray-dark.slick-prev:before, .slick-browse .gray-dark.slick-next:before, .slick-gallery .gray-dark.slick-prev:before, .slick-gallery .gray-dark.slick-next:before, .slick-tabs .gray-dark.slick-prev:before, .slick-tabs .gray-dark.slick-next:before, form input[type="radio"].filter-check + label.gray-dark:before, form input[type="radio"].filter-radio + label.gray-dark:before, form input[type="radio"].md-check + label.gray-dark:before, form input[type="radio"].md-radio + label.gray-dark:before, form input[type="checkbox"].filter-check + label.gray-dark:before, form input[type="checkbox"].filter-radio + label.gray-dark:before, form input[type="checkbox"].md-check + label.gray-dark:before, form input[type="checkbox"].md-radio + label.gray-dark:before, .mejs-container .mejs-controls .mejs-button button.gray-dark, .friendship-dropdown.items-checked > li.active > a.gray-dark:before, .opts-action-dropdown.items-checked > li.active > a.gray-dark:before, .stars-rating:not(old) > label i.gray-dark[class*=star], ul.social-box-icons > li .TPlikelink i.gray-dark, .TPfavoritelink i.gray-dark, .slick-slider-banner .gray-dark.slick-prev:before, .slick-slider-banner .gray-dark.slick-next:before, #wrapper-land.wrapper-unisabana #unisabana-intro-section .through-box .gray-dark.through-icon,
+.mdi.gray-dark, .toggle-reveal-info + label.gray-dark:before, .alert-box-tp > i.gray-dark, .alert-box-tp i.gray-dark.icon-alert, .notice-box-tp .gray-dark.icon-alert, .notice-outline-tp .gray-dark.icon-alert, .slick-browse .gray-dark.slick-prev:before, .slick-browse .gray-dark.slick-next:before, .slick-gallery .gray-dark.slick-prev:before, .slick-gallery .gray-dark.slick-next:before, .slick-tabs .gray-dark.slick-prev:before, .slick-tabs .gray-dark.slick-next:before, form input[type="radio"].filter-check + label.gray-dark:before, form input[type="radio"].filter-radio + label.gray-dark:before, form input[type="radio"].md-check + label.gray-dark:before, form input[type="radio"].md-radio + label.gray-dark:before, form input[type="checkbox"].filter-check + label.gray-dark:before, form input[type="checkbox"].filter-radio + label.gray-dark:before, form input[type="checkbox"].md-check + label.gray-dark:before, form input[type="checkbox"].md-radio + label.gray-dark:before, .mejs-container .mejs-controls .mejs-button button.gray-dark, .friendship-dropdown.items-checked > li.active > a.gray-dark:before, .opts-action-dropdown.items-checked > li.active > a.gray-dark:before, .stars-rating:not(old) > label i.gray-dark[class*=star], ul.social-box-icons > li .TPlikelink i.gray-dark, .TPfavoritelink i.gray-dark, .slick-slider-banner .gray-dark.slick-prev:before, .slick-slider-banner .gray-dark.slick-next:before, .slick-slider-text-btn .gray-dark.slick-prev:before, .slick-slider-text-btn .gray-dark.slick-next:before, #wrapper-land.wrapper-unisabana #main-land #unisabana-intro-section .through-box .gray-dark.through-icon,
 .icon.gray-dark,
 .gray-dark[data-icon]:before {
   color: #5c5c5c; }
 /* line 102, ../../resources/assets/sass/material/base/_icons.scss */
-.mdi.facebook, .toggle-reveal-info + label.facebook:before, .alert-box-tp > i.facebook, .alert-box-tp i.facebook.icon-alert, .notice-box-tp .facebook.icon-alert, .notice-outline-tp .facebook.icon-alert, .slick-browse .facebook.slick-prev:before, .slick-browse .facebook.slick-next:before, .slick-gallery .facebook.slick-prev:before, .slick-gallery .facebook.slick-next:before, .slick-tabs .facebook.slick-prev:before, .slick-tabs .facebook.slick-next:before, form input[type="radio"].filter-check + label.facebook:before, form input[type="radio"].filter-radio + label.facebook:before, form input[type="radio"].md-check + label.facebook:before, form input[type="radio"].md-radio + label.facebook:before, form input[type="checkbox"].filter-check + label.facebook:before, form input[type="checkbox"].filter-radio + label.facebook:before, form input[type="checkbox"].md-check + label.facebook:before, form input[type="checkbox"].md-radio + label.facebook:before, .mejs-container .mejs-controls .mejs-button button.facebook, .friendship-dropdown.items-checked > li.active > a.facebook:before, .opts-action-dropdown.items-checked > li.active > a.facebook:before, .stars-rating:not(old) > label i.facebook[class*=star], ul.social-box-icons > li .TPlikelink i.facebook, .TPfavoritelink i.facebook, .slick-slider-banner .facebook.slick-prev:before, .slick-slider-banner .facebook.slick-next:before, #wrapper-land.wrapper-unisabana #unisabana-intro-section .through-box .facebook.through-icon,
+.mdi.facebook, .toggle-reveal-info + label.facebook:before, .alert-box-tp > i.facebook, .alert-box-tp i.facebook.icon-alert, .notice-box-tp .facebook.icon-alert, .notice-outline-tp .facebook.icon-alert, .slick-browse .facebook.slick-prev:before, .slick-browse .facebook.slick-next:before, .slick-gallery .facebook.slick-prev:before, .slick-gallery .facebook.slick-next:before, .slick-tabs .facebook.slick-prev:before, .slick-tabs .facebook.slick-next:before, form input[type="radio"].filter-check + label.facebook:before, form input[type="radio"].filter-radio + label.facebook:before, form input[type="radio"].md-check + label.facebook:before, form input[type="radio"].md-radio + label.facebook:before, form input[type="checkbox"].filter-check + label.facebook:before, form input[type="checkbox"].filter-radio + label.facebook:before, form input[type="checkbox"].md-check + label.facebook:before, form input[type="checkbox"].md-radio + label.facebook:before, .mejs-container .mejs-controls .mejs-button button.facebook, .friendship-dropdown.items-checked > li.active > a.facebook:before, .opts-action-dropdown.items-checked > li.active > a.facebook:before, .stars-rating:not(old) > label i.facebook[class*=star], ul.social-box-icons > li .TPlikelink i.facebook, .TPfavoritelink i.facebook, .slick-slider-banner .facebook.slick-prev:before, .slick-slider-banner .facebook.slick-next:before, .slick-slider-text-btn .facebook.slick-prev:before, .slick-slider-text-btn .facebook.slick-next:before, #wrapper-land.wrapper-unisabana #main-land #unisabana-intro-section .through-box .facebook.through-icon,
 .icon.facebook,
 .facebook[data-icon]:before {
   color: #3b5998; }
 /* line 105, ../../resources/assets/sass/material/base/_icons.scss */
-.mdi.twitter, .toggle-reveal-info + label.twitter:before, .alert-box-tp > i.twitter, .alert-box-tp i.twitter.icon-alert, .notice-box-tp .twitter.icon-alert, .notice-outline-tp .twitter.icon-alert, .slick-browse .twitter.slick-prev:before, .slick-browse .twitter.slick-next:before, .slick-gallery .twitter.slick-prev:before, .slick-gallery .twitter.slick-next:before, .slick-tabs .twitter.slick-prev:before, .slick-tabs .twitter.slick-next:before, form input[type="radio"].filter-check + label.twitter:before, form input[type="radio"].filter-radio + label.twitter:before, form input[type="radio"].md-check + label.twitter:before, form input[type="radio"].md-radio + label.twitter:before, form input[type="checkbox"].filter-check + label.twitter:before, form input[type="checkbox"].filter-radio + label.twitter:before, form input[type="checkbox"].md-check + label.twitter:before, form input[type="checkbox"].md-radio + label.twitter:before, .mejs-container .mejs-controls .mejs-button button.twitter, .friendship-dropdown.items-checked > li.active > a.twitter:before, .opts-action-dropdown.items-checked > li.active > a.twitter:before, .stars-rating:not(old) > label i.twitter[class*=star], ul.social-box-icons > li .TPlikelink i.twitter, .TPfavoritelink i.twitter, .slick-slider-banner .twitter.slick-prev:before, .slick-slider-banner .twitter.slick-next:before, #wrapper-land.wrapper-unisabana #unisabana-intro-section .through-box .twitter.through-icon,
+.mdi.twitter, .toggle-reveal-info + label.twitter:before, .alert-box-tp > i.twitter, .alert-box-tp i.twitter.icon-alert, .notice-box-tp .twitter.icon-alert, .notice-outline-tp .twitter.icon-alert, .slick-browse .twitter.slick-prev:before, .slick-browse .twitter.slick-next:before, .slick-gallery .twitter.slick-prev:before, .slick-gallery .twitter.slick-next:before, .slick-tabs .twitter.slick-prev:before, .slick-tabs .twitter.slick-next:before, form input[type="radio"].filter-check + label.twitter:before, form input[type="radio"].filter-radio + label.twitter:before, form input[type="radio"].md-check + label.twitter:before, form input[type="radio"].md-radio + label.twitter:before, form input[type="checkbox"].filter-check + label.twitter:before, form input[type="checkbox"].filter-radio + label.twitter:before, form input[type="checkbox"].md-check + label.twitter:before, form input[type="checkbox"].md-radio + label.twitter:before, .mejs-container .mejs-controls .mejs-button button.twitter, .friendship-dropdown.items-checked > li.active > a.twitter:before, .opts-action-dropdown.items-checked > li.active > a.twitter:before, .stars-rating:not(old) > label i.twitter[class*=star], ul.social-box-icons > li .TPlikelink i.twitter, .TPfavoritelink i.twitter, .slick-slider-banner .twitter.slick-prev:before, .slick-slider-banner .twitter.slick-next:before, .slick-slider-text-btn .twitter.slick-prev:before, .slick-slider-text-btn .twitter.slick-next:before, #wrapper-land.wrapper-unisabana #main-land #unisabana-intro-section .through-box .twitter.through-icon,
 .icon.twitter,
 .twitter[data-icon]:before {
   color: #55acee; }
 /* line 108, ../../resources/assets/sass/material/base/_icons.scss */
-.mdi.linkedin, .toggle-reveal-info + label.linkedin:before, .alert-box-tp > i.linkedin, .alert-box-tp i.linkedin.icon-alert, .notice-box-tp .linkedin.icon-alert, .notice-outline-tp .linkedin.icon-alert, .slick-browse .linkedin.slick-prev:before, .slick-browse .linkedin.slick-next:before, .slick-gallery .linkedin.slick-prev:before, .slick-gallery .linkedin.slick-next:before, .slick-tabs .linkedin.slick-prev:before, .slick-tabs .linkedin.slick-next:before, form input[type="radio"].filter-check + label.linkedin:before, form input[type="radio"].filter-radio + label.linkedin:before, form input[type="radio"].md-check + label.linkedin:before, form input[type="radio"].md-radio + label.linkedin:before, form input[type="checkbox"].filter-check + label.linkedin:before, form input[type="checkbox"].filter-radio + label.linkedin:before, form input[type="checkbox"].md-check + label.linkedin:before, form input[type="checkbox"].md-radio + label.linkedin:before, .mejs-container .mejs-controls .mejs-button button.linkedin, .friendship-dropdown.items-checked > li.active > a.linkedin:before, .opts-action-dropdown.items-checked > li.active > a.linkedin:before, .stars-rating:not(old) > label i.linkedin[class*=star], ul.social-box-icons > li .TPlikelink i.linkedin, .TPfavoritelink i.linkedin, .slick-slider-banner .linkedin.slick-prev:before, .slick-slider-banner .linkedin.slick-next:before, #wrapper-land.wrapper-unisabana #unisabana-intro-section .through-box .linkedin.through-icon,
+.mdi.linkedin, .toggle-reveal-info + label.linkedin:before, .alert-box-tp > i.linkedin, .alert-box-tp i.linkedin.icon-alert, .notice-box-tp .linkedin.icon-alert, .notice-outline-tp .linkedin.icon-alert, .slick-browse .linkedin.slick-prev:before, .slick-browse .linkedin.slick-next:before, .slick-gallery .linkedin.slick-prev:before, .slick-gallery .linkedin.slick-next:before, .slick-tabs .linkedin.slick-prev:before, .slick-tabs .linkedin.slick-next:before, form input[type="radio"].filter-check + label.linkedin:before, form input[type="radio"].filter-radio + label.linkedin:before, form input[type="radio"].md-check + label.linkedin:before, form input[type="radio"].md-radio + label.linkedin:before, form input[type="checkbox"].filter-check + label.linkedin:before, form input[type="checkbox"].filter-radio + label.linkedin:before, form input[type="checkbox"].md-check + label.linkedin:before, form input[type="checkbox"].md-radio + label.linkedin:before, .mejs-container .mejs-controls .mejs-button button.linkedin, .friendship-dropdown.items-checked > li.active > a.linkedin:before, .opts-action-dropdown.items-checked > li.active > a.linkedin:before, .stars-rating:not(old) > label i.linkedin[class*=star], ul.social-box-icons > li .TPlikelink i.linkedin, .TPfavoritelink i.linkedin, .slick-slider-banner .linkedin.slick-prev:before, .slick-slider-banner .linkedin.slick-next:before, .slick-slider-text-btn .linkedin.slick-prev:before, .slick-slider-text-btn .linkedin.slick-next:before, #wrapper-land.wrapper-unisabana #main-land #unisabana-intro-section .through-box .linkedin.through-icon,
 .icon.linkedin,
 .linkedin[data-icon]:before {
   color: #0077b5; }
 /* line 112, ../../resources/assets/sass/material/base/_icons.scss */
-.mdi.investor, .toggle-reveal-info + label.investor:before, .alert-box-tp > i.investor, .alert-box-tp i.investor.icon-alert, .notice-box-tp .investor.icon-alert, .notice-outline-tp .investor.icon-alert, .slick-browse .investor.slick-prev:before, .slick-browse .investor.slick-next:before, .slick-gallery .investor.slick-prev:before, .slick-gallery .investor.slick-next:before, .slick-tabs .investor.slick-prev:before, .slick-tabs .investor.slick-next:before, form input[type="radio"].filter-check + label.investor:before, form input[type="radio"].filter-radio + label.investor:before, form input[type="radio"].md-check + label.investor:before, form input[type="radio"].md-radio + label.investor:before, form input[type="checkbox"].filter-check + label.investor:before, form input[type="checkbox"].filter-radio + label.investor:before, form input[type="checkbox"].md-check + label.investor:before, form input[type="checkbox"].md-radio + label.investor:before, .mejs-container .mejs-controls .mejs-button button.investor, .friendship-dropdown.items-checked > li.active > a.investor:before, .opts-action-dropdown.items-checked > li.active > a.investor:before, .stars-rating:not(old) > label i.investor[class*=star], ul.social-box-icons > li .TPlikelink i.investor, .TPfavoritelink i.investor, .slick-slider-banner .investor.slick-prev:before, .slick-slider-banner .investor.slick-next:before, #wrapper-land.wrapper-unisabana #unisabana-intro-section .through-box .investor.through-icon,
+.mdi.investor, .toggle-reveal-info + label.investor:before, .alert-box-tp > i.investor, .alert-box-tp i.investor.icon-alert, .notice-box-tp .investor.icon-alert, .notice-outline-tp .investor.icon-alert, .slick-browse .investor.slick-prev:before, .slick-browse .investor.slick-next:before, .slick-gallery .investor.slick-prev:before, .slick-gallery .investor.slick-next:before, .slick-tabs .investor.slick-prev:before, .slick-tabs .investor.slick-next:before, form input[type="radio"].filter-check + label.investor:before, form input[type="radio"].filter-radio + label.investor:before, form input[type="radio"].md-check + label.investor:before, form input[type="radio"].md-radio + label.investor:before, form input[type="checkbox"].filter-check + label.investor:before, form input[type="checkbox"].filter-radio + label.investor:before, form input[type="checkbox"].md-check + label.investor:before, form input[type="checkbox"].md-radio + label.investor:before, .mejs-container .mejs-controls .mejs-button button.investor, .friendship-dropdown.items-checked > li.active > a.investor:before, .opts-action-dropdown.items-checked > li.active > a.investor:before, .stars-rating:not(old) > label i.investor[class*=star], ul.social-box-icons > li .TPlikelink i.investor, .TPfavoritelink i.investor, .slick-slider-banner .investor.slick-prev:before, .slick-slider-banner .investor.slick-next:before, .slick-slider-text-btn .investor.slick-prev:before, .slick-slider-text-btn .investor.slick-next:before, #wrapper-land.wrapper-unisabana #main-land #unisabana-intro-section .through-box .investor.through-icon,
 .icon.investor,
 .investor[data-icon]:before {
   color: #727272; }
 /* line 116, ../../resources/assets/sass/material/base/_icons.scss */
-.mdi.entrepreneur, .toggle-reveal-info + label.entrepreneur:before, .alert-box-tp > i.entrepreneur, .alert-box-tp i.entrepreneur.icon-alert, .notice-box-tp .entrepreneur.icon-alert, .notice-outline-tp .entrepreneur.icon-alert, .slick-browse .entrepreneur.slick-prev:before, .slick-browse .entrepreneur.slick-next:before, .slick-gallery .entrepreneur.slick-prev:before, .slick-gallery .entrepreneur.slick-next:before, .slick-tabs .entrepreneur.slick-prev:before, .slick-tabs .entrepreneur.slick-next:before, form input[type="radio"].filter-check + label.entrepreneur:before, form input[type="radio"].filter-radio + label.entrepreneur:before, form input[type="radio"].md-check + label.entrepreneur:before, form input[type="radio"].md-radio + label.entrepreneur:before, form input[type="checkbox"].filter-check + label.entrepreneur:before, form input[type="checkbox"].filter-radio + label.entrepreneur:before, form input[type="checkbox"].md-check + label.entrepreneur:before, form input[type="checkbox"].md-radio + label.entrepreneur:before, .mejs-container .mejs-controls .mejs-button button.entrepreneur, .friendship-dropdown.items-checked > li.active > a.entrepreneur:before, .opts-action-dropdown.items-checked > li.active > a.entrepreneur:before, .stars-rating:not(old) > label i.entrepreneur[class*=star], ul.social-box-icons > li .TPlikelink i.entrepreneur, .TPfavoritelink i.entrepreneur, .slick-slider-banner .entrepreneur.slick-prev:before, .slick-slider-banner .entrepreneur.slick-next:before, #wrapper-land.wrapper-unisabana #unisabana-intro-section .through-box .entrepreneur.through-icon,
+.mdi.entrepreneur, .toggle-reveal-info + label.entrepreneur:before, .alert-box-tp > i.entrepreneur, .alert-box-tp i.entrepreneur.icon-alert, .notice-box-tp .entrepreneur.icon-alert, .notice-outline-tp .entrepreneur.icon-alert, .slick-browse .entrepreneur.slick-prev:before, .slick-browse .entrepreneur.slick-next:before, .slick-gallery .entrepreneur.slick-prev:before, .slick-gallery .entrepreneur.slick-next:before, .slick-tabs .entrepreneur.slick-prev:before, .slick-tabs .entrepreneur.slick-next:before, form input[type="radio"].filter-check + label.entrepreneur:before, form input[type="radio"].filter-radio + label.entrepreneur:before, form input[type="radio"].md-check + label.entrepreneur:before, form input[type="radio"].md-radio + label.entrepreneur:before, form input[type="checkbox"].filter-check + label.entrepreneur:before, form input[type="checkbox"].filter-radio + label.entrepreneur:before, form input[type="checkbox"].md-check + label.entrepreneur:before, form input[type="checkbox"].md-radio + label.entrepreneur:before, .mejs-container .mejs-controls .mejs-button button.entrepreneur, .friendship-dropdown.items-checked > li.active > a.entrepreneur:before, .opts-action-dropdown.items-checked > li.active > a.entrepreneur:before, .stars-rating:not(old) > label i.entrepreneur[class*=star], ul.social-box-icons > li .TPlikelink i.entrepreneur, .TPfavoritelink i.entrepreneur, .slick-slider-banner .entrepreneur.slick-prev:before, .slick-slider-banner .entrepreneur.slick-next:before, .slick-slider-text-btn .entrepreneur.slick-prev:before, .slick-slider-text-btn .entrepreneur.slick-next:before, #wrapper-land.wrapper-unisabana #main-land #unisabana-intro-section .through-box .entrepreneur.through-icon,
 .icon.entrepreneur,
 .entrepreneur[data-icon]:before {
   color: #FF9100; }
 /* line 120, ../../resources/assets/sass/material/base/_icons.scss */
-.mdi.mentor, .toggle-reveal-info + label.mentor:before, .alert-box-tp > i.mentor, .alert-box-tp i.mentor.icon-alert, .notice-box-tp .mentor.icon-alert, .notice-outline-tp .mentor.icon-alert, .slick-browse .mentor.slick-prev:before, .slick-browse .mentor.slick-next:before, .slick-gallery .mentor.slick-prev:before, .slick-gallery .mentor.slick-next:before, .slick-tabs .mentor.slick-prev:before, .slick-tabs .mentor.slick-next:before, form input[type="radio"].filter-check + label.mentor:before, form input[type="radio"].filter-radio + label.mentor:before, form input[type="radio"].md-check + label.mentor:before, form input[type="radio"].md-radio + label.mentor:before, form input[type="checkbox"].filter-check + label.mentor:before, form input[type="checkbox"].filter-radio + label.mentor:before, form input[type="checkbox"].md-check + label.mentor:before, form input[type="checkbox"].md-radio + label.mentor:before, .mejs-container .mejs-controls .mejs-button button.mentor, .friendship-dropdown.items-checked > li.active > a.mentor:before, .opts-action-dropdown.items-checked > li.active > a.mentor:before, .stars-rating:not(old) > label i.mentor[class*=star], ul.social-box-icons > li .TPlikelink i.mentor, .TPfavoritelink i.mentor, .slick-slider-banner .mentor.slick-prev:before, .slick-slider-banner .mentor.slick-next:before, #wrapper-land.wrapper-unisabana #unisabana-intro-section .through-box .mentor.through-icon,
+.mdi.mentor, .toggle-reveal-info + label.mentor:before, .alert-box-tp > i.mentor, .alert-box-tp i.mentor.icon-alert, .notice-box-tp .mentor.icon-alert, .notice-outline-tp .mentor.icon-alert, .slick-browse .mentor.slick-prev:before, .slick-browse .mentor.slick-next:before, .slick-gallery .mentor.slick-prev:before, .slick-gallery .mentor.slick-next:before, .slick-tabs .mentor.slick-prev:before, .slick-tabs .mentor.slick-next:before, form input[type="radio"].filter-check + label.mentor:before, form input[type="radio"].filter-radio + label.mentor:before, form input[type="radio"].md-check + label.mentor:before, form input[type="radio"].md-radio + label.mentor:before, form input[type="checkbox"].filter-check + label.mentor:before, form input[type="checkbox"].filter-radio + label.mentor:before, form input[type="checkbox"].md-check + label.mentor:before, form input[type="checkbox"].md-radio + label.mentor:before, .mejs-container .mejs-controls .mejs-button button.mentor, .friendship-dropdown.items-checked > li.active > a.mentor:before, .opts-action-dropdown.items-checked > li.active > a.mentor:before, .stars-rating:not(old) > label i.mentor[class*=star], ul.social-box-icons > li .TPlikelink i.mentor, .TPfavoritelink i.mentor, .slick-slider-banner .mentor.slick-prev:before, .slick-slider-banner .mentor.slick-next:before, .slick-slider-text-btn .mentor.slick-prev:before, .slick-slider-text-btn .mentor.slick-next:before, #wrapper-land.wrapper-unisabana #main-land #unisabana-intro-section .through-box .mentor.through-icon,
 .icon.mentor,
 .mentor[data-icon]:before {
   color: #40BFFF; }
@@ -44494,25 +44494,25 @@ form input, form textarea, form select {
   /* line 457, ../../resources/assets/sass/material/module/_forms.scss */
   form input:focus, form textarea:focus, form select:focus {
     outline: none; }
-  /* line 61, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 61, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:-moz-placeholder, form textarea:-moz-placeholder, form select:-moz-placeholder {
     font-size: 0.875rem;
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 64, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 64, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input::-moz-placeholder, form textarea::-moz-placeholder, form select::-moz-placeholder {
     font-size: 0.875rem;
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 67, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 67, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:-ms-input-placeholder, form textarea:-ms-input-placeholder, form select:-ms-input-placeholder {
     font-size: 0.875rem;
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 56, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 56, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input::-webkit-input-placeholder, form textarea::-webkit-input-placeholder, form select::-webkit-input-placeholder {
     font-size: 0.875rem;
     font-weight: 200;
@@ -49261,7 +49261,7 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
   /* line 51, ../../resources/assets/sass/landing/module/_modals.scss */
   #modal-login-email ul.links-recoverpass > li a {
     text-decoration: none; }
-    /* line 4, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+    /* line 4, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
     #modal-login-email ul.links-recoverpass > li a:hover, #modal-login-email ul.links-recoverpass > li a:focus {
       text-decoration: underline; }
 
@@ -49429,14 +49429,15 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
         position: absolute; }
 
 /* line 8, ../../resources/assets/sass/landing/module/_slicks.scss */
-.slick-slider, .slick-slider-banner, .slick-tabs-five-activearrow {
+.slick-slider, .slick-slider-banner, .slick-slider-text-btn, .slick-tabs-five-activearrow {
+  position: relative;
   min-height: 80px; }
-  /* line 11, ../../resources/assets/sass/landing/module/_slicks.scss */
-  .slick-slider:before, .slick-slider-banner:before, .slick-tabs-five-activearrow:before {
+  /* line 12, ../../resources/assets/sass/landing/module/_slicks.scss */
+  .slick-slider:before, .slick-slider-banner:before, .slick-slider-text-btn:before, .slick-tabs-five-activearrow:before {
     content: '';
     position: absolute;
     left: 50%;
-    top: 40%;
+    top: 50%;
     border: 6px solid #F6F6F6;
     border-top: 6px solid #AAAAAA;
     border-radius: 50%;
@@ -49463,92 +49464,96 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
     transform: rotate(0deg); }
   100% {
     transform: rotate(360deg); } }
-  /* line 32, ../../resources/assets/sass/landing/module/_slicks.scss */
-  .slick-slider .wrap-img-slider, .slick-slider .slick-slide, .slick-slider-banner .wrap-img-slider, .slick-slider-banner .slick-slide, .slick-tabs-five-activearrow .wrap-img-slider, .slick-tabs-five-activearrow .slick-slide {
+  /* line 33, ../../resources/assets/sass/landing/module/_slicks.scss */
+  .slick-slider .wrap-img-slider, .slick-slider .slick-slide, .slick-slider-banner .wrap-img-slider, .slick-slider-banner .slick-slide, .slick-slider-text-btn .wrap-img-slider, .slick-slider-text-btn .slick-slide, .slick-tabs-five-activearrow .wrap-img-slider, .slick-tabs-five-activearrow .slick-slide {
     opacity: 0;
     -moz-transition: opacity 0.5s ease-in;
     -o-transition: opacity 0.5s ease-in;
     -webkit-transition: opacity 0.5s ease-in;
     transition: opacity 0.5s ease-in; }
-  /* line 37, ../../resources/assets/sass/landing/module/_slicks.scss */
-  .slick-slider .slick-list, .slick-slider-banner .slick-list, .slick-tabs-five-activearrow .slick-list {
+  /* line 38, ../../resources/assets/sass/landing/module/_slicks.scss */
+  .slick-slider .slick-list, .slick-slider-banner .slick-list, .slick-slider-text-btn .slick-list, .slick-tabs-five-activearrow .slick-list {
     position: absolute;
     opacity: 0;
     -moz-transition: opacity 0.2s ease-in;
     -o-transition: opacity 0.2s ease-in;
     -webkit-transition: opacity 0.2s ease-in;
     transition: opacity 0.2s ease-in; }
-  /* line 44, ../../resources/assets/sass/landing/module/_slicks.scss */
-  .slick-slider.slick-initialized:before, .slick-slider-banner.slick-initialized:before, .slick-tabs-five-activearrow.slick-initialized:before {
+  /* line 45, ../../resources/assets/sass/landing/module/_slicks.scss */
+  .slick-slider.slick-initialized:before, .slick-slider-banner.slick-initialized:before, .slick-slider-text-btn.slick-initialized:before, .slick-tabs-five-activearrow.slick-initialized:before {
     content: none; }
-  /* line 48, ../../resources/assets/sass/landing/module/_slicks.scss */
-  .slick-slider.slick-initialized .wrap-img-slider, .slick-slider.slick-initialized .slick-slide, .slick-slider-banner.slick-initialized .wrap-img-slider, .slick-slider-banner.slick-initialized .slick-slide, .slick-tabs-five-activearrow.slick-initialized .wrap-img-slider, .slick-tabs-five-activearrow.slick-initialized .slick-slide {
+  /* line 49, ../../resources/assets/sass/landing/module/_slicks.scss */
+  .slick-slider.slick-initialized .wrap-img-slider, .slick-slider.slick-initialized .slick-slide, .slick-slider-banner.slick-initialized .wrap-img-slider, .slick-slider-banner.slick-initialized .slick-slide, .slick-slider-text-btn.slick-initialized .wrap-img-slider, .slick-slider-text-btn.slick-initialized .slick-slide, .slick-tabs-five-activearrow.slick-initialized .wrap-img-slider, .slick-tabs-five-activearrow.slick-initialized .slick-slide {
     opacity: 1; }
-  /* line 52, ../../resources/assets/sass/landing/module/_slicks.scss */
-  .slick-slider.slick-initialized .slick-list, .slick-slider-banner.slick-initialized .slick-list, .slick-tabs-five-activearrow.slick-initialized .slick-list {
+  /* line 53, ../../resources/assets/sass/landing/module/_slicks.scss */
+  .slick-slider.slick-initialized .slick-list, .slick-slider-banner.slick-initialized .slick-list, .slick-slider-text-btn.slick-initialized .slick-list, .slick-tabs-five-activearrow.slick-initialized .slick-list {
     opacity: 1;
     position: relative; }
 
 /* line 60, ../../resources/assets/sass/landing/module/_slicks.scss */
+.slick-slider-banner:before {
+  top: 40%; }
+
+/* line 66, ../../resources/assets/sass/landing/module/_slicks.scss */
 .slick-browse {
   padding-bottom: 2.8125rem !important; }
-  /* line 63, ../../resources/assets/sass/landing/module/_slicks.scss */
+  /* line 69, ../../resources/assets/sass/landing/module/_slicks.scss */
   .slick-browse .item-carousel {
     padding: 0 0.8125rem; }
-  /* line 67, ../../resources/assets/sass/landing/module/_slicks.scss */
+  /* line 73, ../../resources/assets/sass/landing/module/_slicks.scss */
   .slick-browse .slick-prev, .slick-browse .slick-next {
     font-size: 2rem;
     overflow: hidden; }
-    /* line 71, ../../resources/assets/sass/landing/module/_slicks.scss */
+    /* line 77, ../../resources/assets/sass/landing/module/_slicks.scss */
     .slick-browse .slick-prev:before, .slick-browse .slick-next:before {
       color: #CCCCCC; }
-  /* line 76, ../../resources/assets/sass/landing/module/_slicks.scss */
+  /* line 82, ../../resources/assets/sass/landing/module/_slicks.scss */
   .slick-browse .slick-prev {
     right: 2.25rem; }
-  /* line 80, ../../resources/assets/sass/landing/module/_slicks.scss */
+  /* line 86, ../../resources/assets/sass/landing/module/_slicks.scss */
   .slick-browse .slick-next {
     right: 0.25rem; }
-  /* line 84, ../../resources/assets/sass/landing/module/_slicks.scss */
+  /* line 90, ../../resources/assets/sass/landing/module/_slicks.scss */
   .slick-browse .slick-dots {
     margin: 0 3.125rem 0.625rem; }
-    /* line 89, ../../resources/assets/sass/landing/module/_slicks.scss */
+    /* line 95, ../../resources/assets/sass/landing/module/_slicks.scss */
     .slick-browse .slick-dots > li button:before {
       font-size: 10px; }
-  /* line 96, ../../resources/assets/sass/landing/module/_slicks.scss */
+  /* line 102, ../../resources/assets/sass/landing/module/_slicks.scss */
   .slick-browse .slick-list {
     padding-left: 0 !important; }
-    /* line 100, ../../resources/assets/sass/landing/module/_slicks.scss */
+    /* line 106, ../../resources/assets/sass/landing/module/_slicks.scss */
     .slick-browse .slick-list .slick-track {
       padding: 0.625rem 0; }
 
-/* line 106, ../../resources/assets/sass/landing/module/_slicks.scss */
+/* line 112, ../../resources/assets/sass/landing/module/_slicks.scss */
 .slick-slider {
   margin-bottom: 0; }
 
-/* line 111, ../../resources/assets/sass/landing/module/_slicks.scss */
+/* line 117, ../../resources/assets/sass/landing/module/_slicks.scss */
 .slick-tabs .slick-list {
   padding-bottom: 6.25rem !important;
   margin-bottom: -6.25rem; }
 
-/* line 119, ../../resources/assets/sass/landing/module/_slicks.scss */
-.slick-slider-banner {
+/* line 125, ../../resources/assets/sass/landing/module/_slicks.scss */
+.slick-slider-banner, .slick-slider-text-btn {
   margin: 0;
   overflow: hidden;
   height: 31.25rem;
   max-height: 31.25rem; }
-  /* line 125, ../../resources/assets/sass/landing/module/_slicks.scss */
-  .slick-slider-banner .slick-slide, .slick-slider-banner .wrap-img-slider {
+  /* line 131, ../../resources/assets/sass/landing/module/_slicks.scss */
+  .slick-slider-banner .slick-slide, .slick-slider-banner .wrap-img-slider, .slick-slider-text-btn .slick-slide, .slick-slider-text-btn .wrap-img-slider {
     position: relative;
     width: 100%;
     height: 31.25rem;
     overflow: hidden; }
-    /* line 131, ../../resources/assets/sass/landing/module/_slicks.scss */
-    .slick-slider-banner .slick-slide:before, .slick-slider-banner .wrap-img-slider:before {
+    /* line 137, ../../resources/assets/sass/landing/module/_slicks.scss */
+    .slick-slider-banner .slick-slide:before, .slick-slider-banner .wrap-img-slider:before, .slick-slider-text-btn .slick-slide:before, .slick-slider-text-btn .wrap-img-slider:before {
       content: '';
       display: block;
       padding-left: 100%; }
-    /* line 137, ../../resources/assets/sass/landing/module/_slicks.scss */
-    .slick-slider-banner .slick-slide img, .slick-slider-banner .wrap-img-slider img {
+    /* line 143, ../../resources/assets/sass/landing/module/_slicks.scss */
+    .slick-slider-banner .slick-slide img, .slick-slider-banner .wrap-img-slider img, .slick-slider-text-btn .slick-slide img, .slick-slider-text-btn .wrap-img-slider img {
       position: relative;
       max-width: none;
       min-height: auto;
@@ -49562,70 +49567,70 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
       -ms-transform: translate(0, -30%);
       -webkit-transform: translate(0, -30%);
       transform: translate(0, -30%); }
-  /* line 151, ../../resources/assets/sass/landing/module/_slicks.scss */
-  .slick-slider-banner .slick-prev, .slick-slider-banner .slick-next {
+  /* line 157, ../../resources/assets/sass/landing/module/_slicks.scss */
+  .slick-slider-banner .slick-prev, .slick-slider-banner .slick-next, .slick-slider-text-btn .slick-prev, .slick-slider-text-btn .slick-next {
     cursor: pointer;
     font-size: 2rem;
     overflow: hidden;
     width: 56px;
     height: 56px;
     background: rgba(255, 255, 255, 0.1); }
-    /* line 159, ../../resources/assets/sass/landing/module/_slicks.scss */
-    .slick-slider-banner .slick-prev:before, .slick-slider-banner .slick-next:before {
+    /* line 165, ../../resources/assets/sass/landing/module/_slicks.scss */
+    .slick-slider-banner .slick-prev:before, .slick-slider-banner .slick-next:before, .slick-slider-text-btn .slick-prev:before, .slick-slider-text-btn .slick-next:before {
       font-size: 2.5rem;
       line-height: 1;
       opacity: .75;
       -webkit-font-smoothing: antialiased; }
-    /* line 167, ../../resources/assets/sass/landing/module/_slicks.scss */
-    .slick-slider-banner .slick-prev:hover, .slick-slider-banner .slick-next:hover {
+    /* line 173, ../../resources/assets/sass/landing/module/_slicks.scss */
+    .slick-slider-banner .slick-prev:hover, .slick-slider-banner .slick-next:hover, .slick-slider-text-btn .slick-prev:hover, .slick-slider-text-btn .slick-next:hover {
       background: rgba(255, 255, 255, 0.6); }
-  /* line 172, ../../resources/assets/sass/landing/module/_slicks.scss */
-  .slick-slider-banner .slick-prev {
+  /* line 178, ../../resources/assets/sass/landing/module/_slicks.scss */
+  .slick-slider-banner .slick-prev, .slick-slider-text-btn .slick-prev {
     left: 0;
     -webkit-border-bottom-right-radius: 3px;
     -webkit-border-top-right-radius: 3px;
     border-bottom-right-radius: 3px;
     border-top-right-radius: 3px;
     padding-right: 0.25rem; }
-    /* line 177, ../../resources/assets/sass/landing/module/_slicks.scss */
-    .slick-slider-banner .slick-prev:before {
+    /* line 183, ../../resources/assets/sass/landing/module/_slicks.scss */
+    .slick-slider-banner .slick-prev:before, .slick-slider-text-btn .slick-prev:before {
       content: "\F141"; }
-  /* line 182, ../../resources/assets/sass/landing/module/_slicks.scss */
-  .slick-slider-banner .slick-next {
+  /* line 188, ../../resources/assets/sass/landing/module/_slicks.scss */
+  .slick-slider-banner .slick-next, .slick-slider-text-btn .slick-next {
     right: 0;
     -webkit-border-bottom-left-radius: 3px;
     -webkit-border-top-left-radius: 3px;
     border-bottom-left-radius: 3px;
     border-top-left-radius: 3px;
     padding-left: 0.25rem; }
-    /* line 187, ../../resources/assets/sass/landing/module/_slicks.scss */
-    .slick-slider-banner .slick-next:before {
+    /* line 193, ../../resources/assets/sass/landing/module/_slicks.scss */
+    .slick-slider-banner .slick-next:before, .slick-slider-text-btn .slick-next:before {
       content: "\F142"; }
-  /* line 192, ../../resources/assets/sass/landing/module/_slicks.scss */
-  .slick-slider-banner .slick-dots {
+  /* line 198, ../../resources/assets/sass/landing/module/_slicks.scss */
+  .slick-slider-banner .slick-dots, .slick-slider-text-btn .slick-dots {
     bottom: 100px; }
-    /* line 195, ../../resources/assets/sass/landing/module/_slicks.scss */
-    .slick-slider-banner .slick-dots li {
+    /* line 201, ../../resources/assets/sass/landing/module/_slicks.scss */
+    .slick-slider-banner .slick-dots li, .slick-slider-text-btn .slick-dots li {
       width: 8px;
       height: 8px;
       margin-right: 0.4375rem; }
-      /* line 200, ../../resources/assets/sass/landing/module/_slicks.scss */
-      .slick-slider-banner .slick-dots li button {
+      /* line 206, ../../resources/assets/sass/landing/module/_slicks.scss */
+      .slick-slider-banner .slick-dots li button, .slick-slider-text-btn .slick-dots li button {
         border: 2px solid #FFFFFF;
         border-radius: 7px;
         background-color: transparent;
         width: 8px;
         height: 8px; }
-        /* line 207, ../../resources/assets/sass/landing/module/_slicks.scss */
-        .slick-slider-banner .slick-dots li button:before {
+        /* line 213, ../../resources/assets/sass/landing/module/_slicks.scss */
+        .slick-slider-banner .slick-dots li button:before, .slick-slider-text-btn .slick-dots li button:before {
           content: none; }
-      /* line 213, ../../resources/assets/sass/landing/module/_slicks.scss */
-      .slick-slider-banner .slick-dots li.slick-active button {
+      /* line 219, ../../resources/assets/sass/landing/module/_slicks.scss */
+      .slick-slider-banner .slick-dots li.slick-active button, .slick-slider-text-btn .slick-dots li.slick-active button {
         background-color: #56D1E6;
         border: 2px solid #56D1E6; }
   @media only screen and (min-width: 0) and (max-width: 30em), only screen and (max-width: 40em) {
-    /* line 224, ../../resources/assets/sass/landing/module/_slicks.scss */
-    .slick-slider-banner .slick-slide img {
+    /* line 230, ../../resources/assets/sass/landing/module/_slicks.scss */
+    .slick-slider-banner .slick-slide img, .slick-slider-text-btn .slick-slide img {
       position: relative;
       width: auto;
       max-width: none;
@@ -49640,12 +49645,67 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
       -webkit-transform: translate(-50%, 0);
       transform: translate(-50%, 0); } }
 
-/* line 242, ../../resources/assets/sass/landing/module/_slicks.scss */
-.slick-slider-testimonial {
-  position: relative; }
-  /* line 245, ../../resources/assets/sass/landing/module/_slicks.scss */
-  .slick-slider-testimonial .slick-prev, .slick-slider-testimonial .slick-next {
-    border-top: 1px solid #888888;
+/* line 254, ../../resources/assets/sass/landing/module/_slicks.scss */
+.slick-slider-text-btn .slick-slide .slider-img, .slick-slider-text-btn .wrap-img-slider .slider-img {
+  width: auto;
+  height: auto;
+  min-width: 100%; }
+/* line 261, ../../resources/assets/sass/landing/module/_slicks.scss */
+.slick-slider-text-btn .slick-slide .slick-slider-content, .slick-slider-text-btn .wrap-img-slider .slick-slider-content {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: 100%; }
+  /* line 267, ../../resources/assets/sass/landing/module/_slicks.scss */
+  .slick-slider-text-btn .slick-slide .slick-slider-content > .row, .slick-slider-text-btn .wrap-img-slider .slick-slider-content > .row {
+    height: 100%; }
+  /* line 273, ../../resources/assets/sass/landing/module/_slicks.scss */
+  .slick-slider-text-btn .slick-slide .slick-slider-content .slider-content .slick-title-1, .slick-slider-text-btn .wrap-img-slider .slick-slider-content .slider-content .slick-title-1 {
+    color: #FFFFFF; }
+  @media only screen and (min-width: 0) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.063em) and (max-width: 61.25em) {
+    /* line 278, ../../resources/assets/sass/landing/module/_slicks.scss */
+    .slick-slider-text-btn .slick-slide .slick-slider-content .slider-content .slick-title-1, .slick-slider-text-btn .wrap-img-slider .slick-slider-content .slider-content .slick-title-1 {
+      font-size: 1.375rem;
+      line-height: 1.1;
+      margin-bottom: 20px; } }
+  @media only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em) {
+    /* line 286, ../../resources/assets/sass/landing/module/_slicks.scss */
+    .slick-slider-text-btn .slick-slide .slick-slider-content .slider-content .slick-title-1, .slick-slider-text-btn .wrap-img-slider .slick-slider-content .slider-content .slick-title-1 {
+      font-size: 1.6875rem;
+      line-height: 1.2; } }
+  /* line 292, ../../resources/assets/sass/landing/module/_slicks.scss */
+  .slick-slider-text-btn .slick-slide .slick-slider-content .slider-content .slick-title-2, .slick-slider-text-btn .wrap-img-slider .slick-slider-content .slider-content .slick-title-2 {
+    color: #FFFFFF;
+    font-size: 1.25rem;
+    line-height: 1.3; }
+  @media only screen and (min-width: 0) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.063em) and (max-width: 61.25em) {
+    /* line 299, ../../resources/assets/sass/landing/module/_slicks.scss */
+    .slick-slider-text-btn .slick-slide .slick-slider-content .slider-content .slick-title-2, .slick-slider-text-btn .wrap-img-slider .slick-slider-content .slider-content .slick-title-2 {
+      font-size: 1rem;
+      line-height: 1.2;
+      margin-bottom: 20px; } }
+  @media only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em) {
+    /* line 307, ../../resources/assets/sass/landing/module/_slicks.scss */
+    .slick-slider-text-btn .slick-slide .slick-slider-content .slider-content .slick-title-2, .slick-slider-text-btn .wrap-img-slider .slick-slider-content .slider-content .slick-title-2 {
+      font-size: 1.0625rem;
+      line-height: 1.2; } }
+  @media only screen and (max-width: 1440px) {
+    /* line 261, ../../resources/assets/sass/landing/module/_slicks.scss */
+    .slick-slider-text-btn .slick-slide .slick-slider-content, .slick-slider-text-btn .wrap-img-slider .slick-slider-content {
+      padding-left: 100px; } }
+  @media only screen and (max-width: 600px) {
+    /* line 261, ../../resources/assets/sass/landing/module/_slicks.scss */
+    .slick-slider-text-btn .slick-slide .slick-slider-content, .slick-slider-text-btn .wrap-img-slider .slick-slider-content {
+      padding-left: 0px; } }
+
+/* line 328, ../../resources/assets/sass/landing/module/_slicks.scss */
+.slick-slider-testimonial, .slick-carousel-team {
+  position: relative;
+  padding-left: 3.75rem;
+  padding-right: 3.75rem; }
+  /* line 335, ../../resources/assets/sass/landing/module/_slicks.scss */
+  .slick-slider-testimonial .slick-prev, .slick-slider-testimonial .slick-next, .slick-carousel-team .slick-prev, .slick-carousel-team .slick-next {
+    border-top: 1px solid #FFFFFF;
     position: absolute;
     overflow: hidden;
     display: inline-block;
@@ -49654,28 +49714,28 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
     width: 4em;
     height: 4em;
     cursor: pointer; }
-    /* line 255, ../../resources/assets/sass/landing/module/_slicks.scss */
-    .slick-slider-testimonial .slick-prev:before, .slick-slider-testimonial .slick-next:before {
+    /* line 345, ../../resources/assets/sass/landing/module/_slicks.scss */
+    .slick-slider-testimonial .slick-prev:before, .slick-slider-testimonial .slick-next:before, .slick-carousel-team .slick-prev:before, .slick-carousel-team .slick-next:before {
       content: ''; }
-    /* line 259, ../../resources/assets/sass/landing/module/_slicks.scss */
-    .slick-slider-testimonial .slick-prev:hover, .slick-slider-testimonial .slick-next:hover {
-      border-top-color: #37d146; }
-  /* line 265, ../../resources/assets/sass/landing/module/_slicks.scss */
-  .slick-slider-testimonial .slick-prev {
+    /* line 349, ../../resources/assets/sass/landing/module/_slicks.scss */
+    .slick-slider-testimonial .slick-prev:hover, .slick-slider-testimonial .slick-next:hover, .slick-carousel-team .slick-prev:hover, .slick-carousel-team .slick-next:hover {
+      border-top-color: #FFFFFF; }
+  /* line 355, ../../resources/assets/sass/landing/module/_slicks.scss */
+  .slick-slider-testimonial .slick-prev, .slick-carousel-team .slick-prev {
     left: 0;
-    border-left: 1px solid #888888;
+    border-left: 1px solid #FFFFFF;
     transform: rotate(-45deg); }
-    /* line 270, ../../resources/assets/sass/landing/module/_slicks.scss */
-    .slick-slider-testimonial .slick-prev:hover {
-      border-left-color: #37d146; }
-  /* line 275, ../../resources/assets/sass/landing/module/_slicks.scss */
-  .slick-slider-testimonial .slick-next {
+    /* line 360, ../../resources/assets/sass/landing/module/_slicks.scss */
+    .slick-slider-testimonial .slick-prev:hover, .slick-carousel-team .slick-prev:hover {
+      border-left-color: #FFFFFF; }
+  /* line 365, ../../resources/assets/sass/landing/module/_slicks.scss */
+  .slick-slider-testimonial .slick-next, .slick-carousel-team .slick-next {
     right: 0;
-    border-right: 1px solid #888888;
+    border-right: 1px solid #FFFFFF;
     transform: rotate(45deg); }
-    /* line 280, ../../resources/assets/sass/landing/module/_slicks.scss */
-    .slick-slider-testimonial .slick-next:hover {
-      border-right-color: #37d146; }
+    /* line 370, ../../resources/assets/sass/landing/module/_slicks.scss */
+    .slick-slider-testimonial .slick-next:hover, .slick-carousel-team .slick-next:hover {
+      border-right-color: #FFFFFF; }
 
 /* line 5, ../../resources/assets/sass/landing/layout/sections/_general.scss */
 #main-land .section-land .title-section-land {
@@ -57456,12 +57516,23 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
       .wrapper-leanstrategy #leanstrategy-testimony-section .ls-testimony-box .ls-testimony-description {
         height: auto; } }
 
+/* line 2, ../../resources/assets/sass/landing/layout/sections/unisabana/_unisabana-header.scss */
+#wrapper-land.wrapper-unisabana #header-land {
+  background-color: rgba(255, 255, 255, 0.8); }
+
+/* line 6, ../../resources/assets/sass/landing/layout/sections/unisabana/_unisabana-banner.scss */
+#wrapper-land.wrapper-unisabana #banner-land-top .play-video-land span {
+  color: #FFFFFF; }
+/* line 10, ../../resources/assets/sass/landing/layout/sections/unisabana/_unisabana-banner.scss */
+#wrapper-land.wrapper-unisabana #banner-land-top .play-video-land .icon-play-land {
+  color: #FFFFFF; }
+
 /* line 2, ../../resources/assets/sass/landing/layout/sections/unisabana/_unisabana-intro-section.scss */
-#wrapper-land.wrapper-unisabana #unisabana-intro-section {
+#wrapper-land.wrapper-unisabana #main-land #unisabana-intro-section {
   background-color: #F7F7F7;
   position: relative; }
   /* line 10, ../../resources/assets/sass/landing/layout/sections/unisabana/_unisabana-intro-section.scss */
-  #wrapper-land.wrapper-unisabana #unisabana-intro-section .intro-boxes {
+  #wrapper-land.wrapper-unisabana #main-land #unisabana-intro-section .intro-boxes {
     background-color: #EDEDED;
     padding-top: 0.625rem;
     padding-bottom: 0.625rem;
@@ -57469,57 +57540,57 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
     -webkit-box-shadow: none;
     box-shadow: none; }
     /* line 22, ../../resources/assets/sass/landing/layout/sections/unisabana/_unisabana-intro-section.scss */
-    #wrapper-land.wrapper-unisabana #unisabana-intro-section .intro-boxes .unisabana-intro-icons {
+    #wrapper-land.wrapper-unisabana #main-land #unisabana-intro-section .intro-boxes .unisabana-intro-icons {
       font-size: 3.125rem;
       color: #C53F49;
       margin-top: 1.25rem; }
     /* line 28, ../../resources/assets/sass/landing/layout/sections/unisabana/_unisabana-intro-section.scss */
-    #wrapper-land.wrapper-unisabana #unisabana-intro-section .intro-boxes .text-box {
+    #wrapper-land.wrapper-unisabana #main-land #unisabana-intro-section .intro-boxes .text-box {
       height: 80px;
       display: table;
       width: 100%; }
       /* line 33, ../../resources/assets/sass/landing/layout/sections/unisabana/_unisabana-intro-section.scss */
-      #wrapper-land.wrapper-unisabana #unisabana-intro-section .intro-boxes .text-box .title-intro-boxes {
+      #wrapper-land.wrapper-unisabana #main-land #unisabana-intro-section .intro-boxes .text-box .title-intro-boxes {
         color: #666666;
         font-weight: 100;
         margin: 1.5625rem 0;
         vertical-align: middle;
         display: table-cell; }
       /* line 42, ../../resources/assets/sass/landing/layout/sections/unisabana/_unisabana-intro-section.scss */
-      #wrapper-land.wrapper-unisabana #unisabana-intro-section .intro-boxes .text-box .objective {
+      #wrapper-land.wrapper-unisabana #main-land #unisabana-intro-section .intro-boxes .text-box .objective {
         color: #666666;
         font-size: 0.875rem;
         font-size: 100;
         vertical-align: middle;
         display: table-cell; }
         /* line 50, ../../resources/assets/sass/landing/layout/sections/unisabana/_unisabana-intro-section.scss */
-        #wrapper-land.wrapper-unisabana #unisabana-intro-section .intro-boxes .text-box .objective .opportunity-through {
+        #wrapper-land.wrapper-unisabana #main-land #unisabana-intro-section .intro-boxes .text-box .objective .opportunity-through {
           color: #C53F49;
           font-weight: 200; }
   /* line 61, ../../resources/assets/sass/landing/layout/sections/unisabana/_unisabana-intro-section.scss */
-  #wrapper-land.wrapper-unisabana #unisabana-intro-section .through-box {
+  #wrapper-land.wrapper-unisabana #main-land #unisabana-intro-section .through-box {
     background-color: inherit;
     padding: 3.625rem 0;
     display: table;
     width: 100%; }
     /* line 67, ../../resources/assets/sass/landing/layout/sections/unisabana/_unisabana-intro-section.scss */
-    #wrapper-land.wrapper-unisabana #unisabana-intro-section .through-box .through {
+    #wrapper-land.wrapper-unisabana #main-land #unisabana-intro-section .through-box .through {
       display: block;
       font-size: 0.875rem;
       font-size: 100; }
     /* line 73, ../../resources/assets/sass/landing/layout/sections/unisabana/_unisabana-intro-section.scss */
-    #wrapper-land.wrapper-unisabana #unisabana-intro-section .through-box .through-icon {
+    #wrapper-land.wrapper-unisabana #main-land #unisabana-intro-section .through-box .through-icon {
       color: #AAAAAA;
       font-size: 2.25rem; }
   @media only screen and (min-width: 0) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.063em) and (max-width: 61.25em) {
     /* line 80, ../../resources/assets/sass/landing/layout/sections/unisabana/_unisabana-intro-section.scss */
-    #wrapper-land.wrapper-unisabana #unisabana-intro-section .through-box {
+    #wrapper-land.wrapper-unisabana #main-land #unisabana-intro-section .through-box {
       padding: 1.25rem 0; }
     /* line 84, ../../resources/assets/sass/landing/layout/sections/unisabana/_unisabana-intro-section.scss */
-    #wrapper-land.wrapper-unisabana #unisabana-intro-section .through-icon:before {
+    #wrapper-land.wrapper-unisabana #main-land #unisabana-intro-section .through-icon:before {
       content: "\F13C"; } }
   /* line 90, ../../resources/assets/sass/landing/layout/sections/unisabana/_unisabana-intro-section.scss */
-  #wrapper-land.wrapper-unisabana #unisabana-intro-section .text-paragraph-medium {
+  #wrapper-land.wrapper-unisabana #main-land #unisabana-intro-section .text-paragraph-medium {
     height: 6rem; }
 
 /* line 1, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-banner.scss */
@@ -58147,27 +58218,31 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
   /* line 7, ../../resources/assets/sass/landing/layout/sections/startupcitymed/_startupcitymed-team.scss */
   #wrapper-land.wrapper-startupcitymed #main-land #startupcitymed-team.section-land .title-section-land {
     color: #70d645; }
-  /* line 12, ../../resources/assets/sass/landing/layout/sections/startupcitymed/_startupcitymed-team.scss */
-  #wrapper-land.wrapper-startupcitymed #main-land #startupcitymed-team .startupcitymed-team-box {
-    padding: 1.25rem; }
-    /* line 15, ../../resources/assets/sass/landing/layout/sections/startupcitymed/_startupcitymed-team.scss */
-    #wrapper-land.wrapper-startupcitymed #main-land #startupcitymed-team .startupcitymed-team-box .startupcitymed-team-anchor {
-      display: block; }
-      /* line 18, ../../resources/assets/sass/landing/layout/sections/startupcitymed/_startupcitymed-team.scss */
-      #wrapper-land.wrapper-startupcitymed #main-land #startupcitymed-team .startupcitymed-team-box .startupcitymed-team-anchor .startupcitymed-team-img {
-        margin: 0.625rem 0 1.25rem; }
-      /* line 22, ../../resources/assets/sass/landing/layout/sections/startupcitymed/_startupcitymed-team.scss */
-      #wrapper-land.wrapper-startupcitymed #main-land #startupcitymed-team .startupcitymed-team-box .startupcitymed-team-anchor .startupcitymed-team-name {
-        font-size: 1.125rem;
-        font-weight: 400;
-        margin-bottom: 0.9375rem;
-        margin-top: 1.25rem; }
-      /* line 29, ../../resources/assets/sass/landing/layout/sections/startupcitymed/_startupcitymed-team.scss */
-      #wrapper-land.wrapper-startupcitymed #main-land #startupcitymed-team .startupcitymed-team-box .startupcitymed-team-anchor .startupcitymed-team-description {
-        color: #AAAAAA;
-        font-size: 0.875rem;
-        font-weight: 200;
-        margin-bottom: 0.625rem; }
+  /* line 14, ../../resources/assets/sass/landing/layout/sections/startupcitymed/_startupcitymed-team.scss */
+  #wrapper-land.wrapper-startupcitymed #main-land #startupcitymed-team .startupcitymed-team-box .startupcitymed-team-anchor {
+    display: block; }
+    /* line 17, ../../resources/assets/sass/landing/layout/sections/startupcitymed/_startupcitymed-team.scss */
+    #wrapper-land.wrapper-startupcitymed #main-land #startupcitymed-team .startupcitymed-team-box .startupcitymed-team-anchor.no-link {
+      cursor: default; }
+    /* line 21, ../../resources/assets/sass/landing/layout/sections/startupcitymed/_startupcitymed-team.scss */
+    #wrapper-land.wrapper-startupcitymed #main-land #startupcitymed-team .startupcitymed-team-box .startupcitymed-team-anchor .startupcitymed-team-img {
+      margin: 0.625rem 0 0;
+      display: inline-block;
+      max-width: 160px;
+      height: auto; }
+    /* line 28, ../../resources/assets/sass/landing/layout/sections/startupcitymed/_startupcitymed-team.scss */
+    #wrapper-land.wrapper-startupcitymed #main-land #startupcitymed-team .startupcitymed-team-box .startupcitymed-team-anchor .startupcitymed-team-name {
+      font-size: 1.125rem;
+      font-weight: 400;
+      margin-bottom: 0.3125rem;
+      margin-top: 1.25rem; }
+    /* line 35, ../../resources/assets/sass/landing/layout/sections/startupcitymed/_startupcitymed-team.scss */
+    #wrapper-land.wrapper-startupcitymed #main-land #startupcitymed-team .startupcitymed-team-box .startupcitymed-team-anchor .startupcitymed-team-description {
+      color: #AAAAAA;
+      font-size: 0.875rem;
+      font-weight: 300;
+      margin-bottom: 0.625rem;
+      line-height: 1.2; }
 
 /* line 2, ../../resources/assets/sass/landing/layout/sections/demo/_demo-intro-section.scss */
 #wrapper-land.wrapper-demo #demo-intro-section {

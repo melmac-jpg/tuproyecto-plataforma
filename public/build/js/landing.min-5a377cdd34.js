@@ -194,7 +194,8 @@
 }).call(this);
 
 
-// parametrization file
+
+// parameterization file
 // --------------------
 
 (function () {
@@ -234,9 +235,6 @@
 		        },
 		        'global': function () {
 		            return 'http://static.tuproyecto.com/images/svg/no-image.svg';
-		        },
-		        'creditCards': function () {
-		        	return 'https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/general/aprende-payment-cards.png';
 		        }
 		    },
 
@@ -441,14 +439,14 @@
 	} else if (typeof module === 'object' && module.exports) {
 		// Node/CommonJS
 		if(global) {
-			exports = module.exports = factory(require('jquery'), global, global);
+			exports = module.exports = factory({}, global, global);
 		}else {
-			exports = module.exports = factory(window.jQuery || require('jquery'), window, window.document);
+			exports = module.exports = factory(jQuery, window, window.document);
 		}
 
 	} else {
 		// Browser globals
-		window.Misc = factory(window.jQuery, window, window.document);
+		window.Misc = factory(jQuery, window, window.document);
 	}
 }(function( $, window, document, undefined ){
 
@@ -3410,7 +3408,7 @@ var app = app || {};
 
 				'.slick-tabs-five-activearrow': {
 					dots: false,
-					slidesToShow: 5,
+					slidesToShow: 4,
 					slidesToScroll: 1,
 					centerMode: false,
 					autoplay: false,
@@ -3430,10 +3428,10 @@ var app = app || {};
 						{
 							breakpoint: 1200,
 							settings: {
-								slidesToShow: 4,
-								centerMode: true,
-								infinite: true,
-								centerPadding: '35px',
+								slidesToShow: 4
+								// centerMode: true,
+								// infinite: true,
+								// centerPadding: '35px',
 							}
 						},
 						{
@@ -3527,9 +3525,122 @@ var app = app || {};
 						// instead of a settings object
 					]
 				},
+
+				'.slick-slider-text-btn': {
+					dots: false,
+					slidesToShow: 1,
+					slidesToScroll: 1,
+					autoplay: true,
+					autoplaySpeed: 6000,
+					centerMode: false,
+					infinite: true,
+					speed: 350,
+					cssEase: 'linear',
+					fade:true,
+					arrows: true,
+					adaptiveHeight: true,
+					verticalSwiping: false,
+					prevArrow: '<button type="button" class="slick-prev">Previous</button>',
+					nextArrow: '<button type="button" class="slick-next">Next</button>',
+					responsive: [
+						// {
+						// 	breakpoint: 1440,
+						// 	settings: {
+						// 		slidesToShow: 8
+						// 	}
+						// },
+						// {
+						// 	breakpoint: 1200,
+						// 	settings: {
+						// 		slidesToShow: 6,
+						// 		arrows: false
+						// 	}
+						// },
+						// {
+						// 	breakpoint: 980,
+						// 	settings: {
+						// 		slidesToShow: 3,
+						// 		centerPadding: '20px',
+						// 		arrows: false
+						// 	}
+						// },
+						{
+							breakpoint: 640,
+							settings: {
+								arrows: false
+							}
+						},
+						{
+							breakpoint: 480,
+							settings: {
+								arrows: false
+							}
+						}
+						// You can unslick at a given breakpoint now by adding:
+						// settings: "unslick"
+						// instead of a settings object
+					]
+				},
+
 				'.slick-slider-testimonial': {
 					dots: false,
 					slidesToShow: 1,
+					slidesToScroll: 1,
+					autoplay: true,
+					autoplaySpeed: 6000,
+					centerMode: false,
+					infinite: true,
+					speed: 350,
+					cssEase: 'ease',
+					// fade: true,
+					arrows: true,
+					adaptiveHeight: false,
+					verticalSwiping: false,
+					prevArrow: '<button type="button" class="slick-prev">Previous</button>',
+					nextArrow: '<button type="button" class="slick-next">Next</button>',
+					responsive: [
+						// {
+						// 	breakpoint: 1440,
+						// 	settings: {
+						// 		slidesToShow: 8
+						// 	}
+						// },
+						// {
+						// 	breakpoint: 1200,
+						// 	settings: {
+						// 		slidesToShow: 6,
+						// 		arrows: false
+						// 	}
+						// },
+						// {
+						// 	breakpoint: 980,
+						// 	settings: {
+						// 		slidesToShow: 3,
+						// 		centerPadding: '20px',
+						// 		arrows: false
+						// 	}
+						// },
+						{
+							breakpoint: 640,
+							settings: {
+								arrows: false
+							}
+						},
+						{
+							breakpoint: 480,
+							settings: {
+								arrows: false
+							}
+						}
+						// You can unslick at a given breakpoint now by adding:
+						// settings: "unslick"
+						// instead of a settings object
+					]
+				},
+
+				'.slick-carousel-team': {
+					dots: false,
+					slidesToShow: 3,
 					slidesToScroll: 1,
 					autoplay: true,
 					autoplaySpeed: 6000,
