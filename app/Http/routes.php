@@ -432,7 +432,7 @@ Route::resource('notificaciones', 'NotificacionesController', ['only' => ['index
 /*
 | CaracteristicasController
 */
-Route::resource('caracteristicas', 'CaracteristicasController', ['only' => ['index']]);
+Route::resource('caracteristicas', 'CaracteristicasController', ['only' => ['index', 'show']]);
 
 /*
 | HomeController

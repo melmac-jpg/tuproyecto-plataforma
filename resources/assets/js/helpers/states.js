@@ -41,6 +41,9 @@
 		        },
 		        'creditCards': function () {
 		        	return 'https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/general/aprende-payment-cards.png';
+		        },
+		        'cvv': function () {
+		        	return 'https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/general/aprende-payment-card-2.png';
 		        }
 		    },
 

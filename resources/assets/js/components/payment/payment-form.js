@@ -1,9 +1,12 @@
 // resources/assets/components/payment/payment-form.js
 import React, { Component } from 'react';
-import { Link } from 'react-router-dom';
+import Form from '../form';
+import PropTypes from 'prop-types';
 import { bindActionCreators } from 'redux';
 import { connect } from 'react-redux';
 import { actionCreators } from '../../stores/payment';
+import { Link } from 'react-router-dom';
+import $ from 'jquery';
 import Misc from '../../helpers/misc.js';
 
 // app components
@@ -19,11 +22,10 @@ class PaymentForm extends Component {
 		this.handleToken = this.handleToken.bind(this);
 	}
 
-	handleToken(e) {
+	handleToken(e, formData) {
 		e.preventDefault();
 
-		let formEl = e.target;
-		let formData = Misc.formToJson(formEl);
+		let formEl = this.formEl;
 		let dataStripe = formEl.querySelectorAll('[data-stripe]');
 
 		dataStripe.forEach((el) => {
@@ -32,13 +34,24 @@ class PaymentForm extends Component {
 			formData['card'][el.getAttribute('data-stripe')] = el.value;
 		});
 
-		this.props.getCardToken(formData);
+		let cardToken = this.props.getCardToken(formData)
+
+		// send data to server
+		cardToken.then(() =>{
+			this.props.sendData();
+		});
 	}
 
 	render() {
+		let { purchaser } = this.props;
+
 		return(
-			<form id="form-payment-method" onSubmit={this.handleToken}>
-				<BillingData />
+			<Form
+				id="form_payment_method"
+				onSubmit={this.handleToken}
+				formRef={(node) => { this.formEl = node; }}
+			>
+				<BillingData { ...purchaser } />
 				<PaymentMode>
 					<div className="row align-middle">
 						<div className="mobile-6 tablet-4 columns">
@@ -49,12 +62,23 @@ class PaymentForm extends Component {
 						</div>
 					</div>
 				</PaymentMode>
-			</form>
+			</Form>
 		);
 	}
 }
 
-const mapStateToProps = (state) => ({});
+// Typechecking props
+PaymentForm.propTypes = {
+	fields: PropTypes.any,
+	purchaser: PropTypes.object.isRequired,
+	getCardToken: PropTypes.func.isRequired,
+	sendData: PropTypes.func.isRequired
+};
+
+const mapStateToProps = (state) => ({
+	purchaser: state.payment.purchaser,
+	fields: state.form['form_payment_method'] || {}
+});
 const mapDispatchToProps = (dispatch) => bindActionCreators(actionCreators, dispatch);
 
-export default connect(mapStateToProps, mapDispatchToProps)(PaymentForm);
+export default connect(mapStateToProps, mapDispatchToProps)(PaymentForm)

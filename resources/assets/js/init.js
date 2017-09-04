@@ -36,11 +36,12 @@ var app = app || {};
 			this.tagCloudTrigger();
 			this.datepickerTrigger();
 			this.configSlick();
+			this.configDateFormatter();
 			this.calendarTrigger();
 			this.initAnchor();
 			this.configSticky();
 			this.configScrollbar();
-			this.validateFormForEdit();
+			// this.validateFormForEdit();
 			this.autoOpenModal();
 			this.noCloseModal();
 			this.initModalForm();
@@ -61,30 +62,10 @@ var app = app || {};
 			this.copyingText();
 			this.configUiSlider();
 
-			// redefine moment locale
-			var monthsShortDot = 'Ene._Feb._Mar._Abr._May._Jun._Jul._Ago._Sep._Oct._Nov._Dic.'.split('_'),
-				monthsShort = 'Ene_Feb_Mar_Abr_May_Jun_Jul_Ago_Sep_Oct_Nov_Dic'.split('_');
-
-			if( moment !== undefined && moment !== null ){
-				moment.locale('es', {
-					months : 'Enero_Febrero_Marzo_Abril_Mayo_Junio_Julio_Agosto_Septiembre_Octubre_Noviembre_Diciembre'.split('_'),
-					monthsShort : function (m, format) {
-						if (/-MMM-/.test(format)) {
-							return monthsShort[m.month()];
-						} else {
-							return monthsShortDot[m.month()];
-						}
-					},
-					weekdays : 'Domingo_Lunes_Martes_Miércoles_Jueves_Viernes_Sábado'.split('_'),
-			        weekdaysShort : 'Dom._Lun._Mar._Mié._Jue._Vie._Sáb.'.split('_'),
-			        weekdaysMin : 'Do_Lu_Ma_Mi_Ju_Vi_Sá'.split('_')
-				});
-			}
 
 			// Chart global options
 			Chart.defaults.global.defaultFontFamily = '"San Francisco", "Helvetica Neue", Helvetica, Roboto, Arial, sans-serif';
 			Chart.defaults.global.defaultFontSize = 13;
-
 
 			// tell the embed parent frame the height of the content
 			if (window.parent && window.parent.parent){
@@ -93,6 +74,8 @@ var app = app || {};
 					slug: "MY7fY"
 				}], "*")
 			}
+			// override Materialize forms default validation
+			window.validate_field = () => {};
 		},
 
 		/**
@@ -713,6 +696,31 @@ var app = app || {};
 		},
 
 		/**
+		* config moment.js
+		*/
+		configDateFormatter() {
+			// redefine moment locale
+			var monthsShortDot = 'Ene._Feb._Mar._Abr._May._Jun._Jul._Ago._Sep._Oct._Nov._Dic.'.split('_'),
+				monthsShort = 'Ene_Feb_Mar_Abr_May_Jun_Jul_Ago_Sep_Oct_Nov_Dic'.split('_');
+
+			if( moment !== undefined && moment !== null ){
+				moment.locale('es', {
+					months : 'Enero_Febrero_Marzo_Abril_Mayo_Junio_Julio_Agosto_Septiembre_Octubre_Noviembre_Diciembre'.split('_'),
+					monthsShort : function (m, format) {
+						if (/-MMM-/.test(format)) {
+							return monthsShort[m.month()];
+						} else {
+							return monthsShortDot[m.month()];
+						}
+					},
+					weekdays : 'Domingo_Lunes_Martes_Miércoles_Jueves_Viernes_Sábado'.split('_'),
+			        weekdaysShort : 'Dom._Lun._Mar._Mié._Jue._Vie._Sáb.'.split('_'),
+			        weekdaysMin : 'Do_Lu_Ma_Mi_Ju_Vi_Sá'.split('_')
+				});
+			}
+		},
+
+		/**
 		* nav's slick
 		* @param Object slick
 		*/
@@ -892,11 +900,11 @@ var app = app || {};
 			Foundation.libs.abide['init'] = function (scope, method, options) {
 				this.bindings(method, options);
 
-				// delegate customize events
-				_this.validateFormEvents();
+				// delegate custome events
+				_this.validateFormEvents(scope);
 			};
 
-			// overwrite validate meythod for abide foundation library
+			// overwrite validate method for abide foundation library
 			Foundation.libs.abide['validate'] = function (els, e, is_ajax) {
 				var validations = this.parse_patterns(els),
 					validation_count = validations.length,
@@ -944,48 +952,82 @@ var app = app || {};
 		    };
 
 			Foundation.libs.abide['reflow'] = function(scope, options) {
+				(({}).toString.call(scope).slice(8, -1) === 'HTMLFormElement') || (scope = '[' + this.attr_name() + ']');
+
 				var self = this,
-				form = self.S('[' + this.attr_name() + ']').attr('novalidate', 'novalidate');
+				form = self.S(scope).attr('novalidate', 'novalidate');
 				self.S(form).each(function (idx, el) {
 					self.events(el);
+					// delegate customize events
+					_this.validateFormEvents(el);
 				});
-
-				// delegate customize events
-				_this.validateFormEvents();
 			};
 
 			// delegate customize events
-			this.validateFormEvents();
+			// this.validateFormEvents();
 		},
 
+		/**
+		* validate fields
+		* @param $invalid_fields collection or element
+		*/
+		validateFields: function ($invalid_fields) {
+
+			$invalid_fields = $($invalid_fields);
+
+			if( !$invalid_fields || !$invalid_fields.length )
+				return;
+
+			var _return = true;
+
+			$invalid_fields.each(function(index, el) {
+
+				var $fieldValid = $(el);
+				var invalidClass = typeof $fieldValid.attr('data-invalid') !== 'undefined' ? true : false;
+				$fieldValid.parents('.textarea-post').toggleClass('error', invalidClass);
+
+				if( !$fieldValid.is(':checkbox,:radio') ) {
+					$fieldValid.toggleClass('valid', !invalidClass);
+					$fieldValid.toggleClass('invalid', invalidClass);
+				}
+
+				invalidClass || (_return = invalidClass);
+			});
+
+			return _return;
+		},
 		validateFieldOne: function(form, originalSelf, e) {
 
-			var settings = form.data(Foundation.libs.abide.attr_name(true) + '-init') || {};
+			var _this = this,
+				settings = form.data(Foundation.libs.abide.attr_name(true) + '-init') || {};
 
 			clearTimeout(Foundation.libs.abide.timer);
 			Foundation.libs.abide.timer = setTimeout(function () {
 				Foundation.libs.abide.validate([originalSelf], e);
+				// customize validation
+				_this.validateFields(originalSelf);
 			}.bind(originalSelf), settings.timeout);
 		},
 
 		/**
 		* validate form events
 		*/
-		validateFormEvents: function () {
+		validateFormEvents: function (formScope) {
+			(({}).toString.call(formScope).slice(8, -1) === 'HTMLFormElement') || (formScope = 'form[data-abide]');
 
 			var _this = this;
 
 			// customize validations
-			$('form[data-abide]')
-				.off('submit.fndtn.abide')
-				.on('submit.fndtn.abide', function(e) {
+			$(formScope)
+			.off('submit.fndtn.abide')
+			.on('submit.fndtn.abide', function(e) {
 
-					var is_ajax = /ajax/i.test( Foundation.libs.abide.S(e.target).attr(Foundation.libs.abide.attr_name()) );
-					return Foundation.libs.abide.validate( Foundation.libs.abide.S(e.target).find('input, textarea, select').not("[data-abide-ignore]").get(), e, is_ajax );
-				});
+				var is_ajax = /ajax/i.test( Foundation.libs.abide.S(e.target).attr(Foundation.libs.abide.attr_name()) );
+				return Foundation.libs.abide.validate( Foundation.libs.abide.S(e.target).find('input, textarea, select').not("[data-abide-ignore]").get(), e, is_ajax );
+			});
 
-			$(document).off('invalid.fndtn.abide valid.fndtn.abide', 'form[data-abide]');
-			$(document).on('invalid.fndtn.abide valid.fndtn.abide', 'form[data-abide]', function (e) {
+			$(formScope).off('invalid.fndtn.abide valid.fndtn.abide', 'form[data-abide]');
+			$(formScope).on('invalid.fndtn.abide valid.fndtn.abide', 'form[data-abide]', function (e) {
 
 				var settings = $(this).data(Foundation.libs.abide.attr_name(true) + '-init') || {};
 				var $invalid_fields = $(this).find('[data-invalid]:not([type="submit"]), .invalid:not([type="submit"])');
@@ -996,6 +1038,7 @@ var app = app || {};
 				// focus and scroll to fields that they are invalid
 				if(e.type == 'invalid' && settings.focus_on_invalid) _this.invalidFocusField(this);
 			})
+			.off('blur.fndtn.abide change.fndtn.abide', 'input:not([data-abide-ignore],[type="submit"]), textarea:not([data-abide-ignore]), select:not([data-abide-ignore])')
 			.on('blur.fndtn.abide change.fndtn.abide', 'input:not([data-abide-ignore],[type="submit"]), textarea:not([data-abide-ignore]), select:not([data-abide-ignore])', function (e) {
 
 				// overwrite foundation validation
@@ -1018,10 +1061,8 @@ var app = app || {};
 	            if (settings.validate_on === 'change') {
 	              _this.validateFieldOne(form, this, e);
 	            }
-
-	            // customize validation
-				_this.validateFields(this);
 			})
+			.off('keydown.fndtn.abide', 'input:not(:radio,:checkbox,[data-abide-ignore],[type="submit"]), textarea:not([data-abide-ignore]), select:not([data-abide-ignore])')
 			.on('keydown.fndtn.abide', 'input:not(:radio,:checkbox,[data-abide-ignore],[type="submit"]), textarea:not([data-abide-ignore]), select:not([data-abide-ignore])', function (e) {
 
 				// overwrite foundation validation
@@ -1046,40 +1087,7 @@ var app = app || {};
 	            else if (settings.validate_on === 'change') {
 	              _this.validateFieldOne(form, this, e);
 	            }
-
-	            // customize validation
-				_this.validateFields(this);
 			});
-		},
-
-		/**
-		* validate fields
-		* @param $invalid_fields collection or element
-		*/
-		validateFields: function ($invalid_fields) {
-
-			$invalid_fields = $($invalid_fields);
-
-			if( !$invalid_fields || !$invalid_fields.length )
-				return;
-
-			var _return = true;
-
-			$invalid_fields.each(function(index, el) {
-
-				var $fieldValid = $(el);
-				var invalidClass = $fieldValid.attr('data-invalid') !== undefined ? true : false;
-				$fieldValid.parents('.textarea-post').toggleClass('error', invalidClass);
-
-				if( !$fieldValid.is(':checkbox,:radio') ) {
-					$fieldValid.toggleClass('valid', !invalidClass);
-					$fieldValid.toggleClass('invalid', invalidClass);
-				}
-
-				invalidClass || (_return = invalidClass);
-			});
-
-			return _return;
 		},
 
 		/**
@@ -2244,6 +2252,7 @@ var app = app || {};
 		}, 1000);
     }
 
+    InitComponent.prototype.validateFormForEdit.call(new InitComponent);
 	//Init Foundation Plugins
 	//-----------------------
 	$(document).foundation({

@@ -194,8 +194,7 @@
 }).call(this);
 
 
-
-// parameterization file
+// parametrization file
 // --------------------
 
 (function () {
@@ -235,6 +234,9 @@
 		        },
 		        'global': function () {
 		            return 'http://static.tuproyecto.com/images/svg/no-image.svg';
+		        },
+		        'creditCards': function () {
+		        	return 'https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/general/aprende-payment-cards.png';
 		        }
 		    },
 
@@ -439,14 +441,14 @@
 	} else if (typeof module === 'object' && module.exports) {
 		// Node/CommonJS
 		if(global) {
-			exports = module.exports = factory({}, global, global);
+			exports = module.exports = factory(require('jquery'), global, global);
 		}else {
-			exports = module.exports = factory(jQuery, window, window.document);
+			exports = module.exports = factory(window.jQuery || require('jquery'), window, window.document);
 		}
 
 	} else {
 		// Browser globals
-		window.Misc = factory(jQuery, window, window.document);
+		window.Misc = factory(window.jQuery, window, window.document);
 	}
 }(function( $, window, document, undefined ){
 

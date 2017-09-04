@@ -9,7 +9,7 @@
 	} else if (typeof module === 'object' && module.exports) {
 		// Node/CommonJS
 		if(global) {
-			exports = module.exports = factory(require('jquery'), global, global);
+			exports = module.exports = factory(require('jquery'), global, global.document);
 		}else {
 			exports = module.exports = factory(window.jQuery || require('jquery'), window, window.document);
 		}

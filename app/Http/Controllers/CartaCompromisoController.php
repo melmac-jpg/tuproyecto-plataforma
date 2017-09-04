@@ -56,15 +56,19 @@ class CartaCompromisoController extends Controller
 		if(!$codigo_carta_compromiso || !is_numeric($codigo_carta_compromiso)) {
 			abort(403);
 		}
+		// dd($codigo_carta_compromiso);
 		$commitment = CartaCompromisoCompra::find($codigo_carta_compromiso);
 		if(!$commitment instanceof CartaCompromisoCompra) {
 			abort(500);
 		}
 
+		// dd($commitment->codigo_registro_fase_usuario);
 		$registrofase = RegistroFaseUsuario::find($commitment->codigo_registro_fase_usuario);
 		if(!$registrofase instanceof RegistroFaseUsuario) {
 			abort(500);
 		}
+
+		dd(DetalleVoucher::getVoucherByUser(), $registrofase);
 
 		$registrofase->codigo_estado = Estado::getState('linked');
 		$registrofase->save();
@@ -89,14 +93,9 @@ class CartaCompromisoController extends Controller
 		if(!$codigo_carta_compromiso || !is_numeric($codigo_carta_compromiso)) {
 			abort(403);
 		}
-		$commitment = CartaCompromisoCompra::find($codigo_carta_compromiso);
-		if(!$commitment instanceof CartaCompromisoCompra) {
-			abort(404);
-		}
 
 		$dataCommitment = CartaCompromisoCompra::getDataCommitment();
-		if($dataCommitment instanceof RegistroFaseUsuario){
-
+		if($dataCommitment instanceof RegistroFaseUsuario) {
 			$data = [];
 			$data['data'] = $dataCommitment;
 			$data['title'] = "Carta de compromiso";
@@ -105,13 +104,11 @@ class CartaCompromisoController extends Controller
 			$oldRegister = RegistroFaseUsuario::where('codigo_usuario', $dataCommitment->codigo_usuario)->where('codigo_fase', Fase::getIdPhase('two_challenge'))->first();
 			$data['categories'] = CategoriaProducto::getCategoriesList($oldRegister->codigo_registro_fase_usuario);
 
-			// keys
-			$llave_deacceso = DetalleVoucher::getVoucherByUser();
-			$data['valor_llave_acceso'] = $llave_deacceso->valor_detalle_voucher;
-			$data['valor_llave_acceso_letras'] = \NumeroALetras::convertir($llave_deacceso->valor_detalle_voucher, 'PESOS M/CTE');
+			$data['valor_llave_acceso'] = $dataCommitment->valor_asignacion_rfu;
+			$data['valor_llave_acceso_letras'] = \NumeroALetras::convertir($dataCommitment->valor_asignacion_rfu, 'PESOS M/CTE');
 
 			// Export pdf
-			$pdf = App::make('dompdf.wrapper');			
+			$pdf = App::make('dompdf.wrapper');
 
 			switch ($dataCommitment->codigo_clase_emprendimiento) {
 				case ClaseEmprendimiento::getTypeClass('project'):
@@ -125,6 +122,7 @@ class CartaCompromisoController extends Controller
 
 			return $pdf->stream(sprintf('%s.pdf', 'Carta Compromiso'));
 		}
+		abort(404);
 	}
 
 	/**

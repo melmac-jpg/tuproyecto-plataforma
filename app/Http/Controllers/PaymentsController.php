@@ -14,7 +14,7 @@ class PaymentsController extends Controller
 	*/
 	public function __construct()
 	{
-		$this->middleware('react');
+		$this->middleware('react', ['only' => ['index']]);
 	}
 
 	/**
@@ -22,9 +22,26 @@ class PaymentsController extends Controller
 	 *
 	 * @return \Illuminate\Http\Response
 	 */
-	public function index()
+	public function index(Request $request)
 	{
-		return view('layout.document.layout', ['usuario' => 'Robinson Perdomo']);
+		$data['key'] = 'pk_test_PusmBBxmdVmMBWs42wQvDa2q';
+		if($request->has('course')) {
+			$data['title'] = 'Programación de Android desde Cero +35 horas';
+			$data['pricing'] = '289900';
+			$data['detail'] = '1 hora de video bajo demanda';
+		}
+
+		$user = $request->user();
+		$purchaser = [
+			'name' => $user->getName(),
+			'documentid' => $user->identificacion_usuario,
+			'email' => $user->correo_electronico,
+			'address' => $user->direccion_usuario,
+			'cellphone' => $user->movil_usuario
+		];
+		$data['purchaser'] = $purchaser;
+
+		return view('layout.document.layout', ['payment' => $data]);
 	}
 
 	/**
@@ -45,18 +62,20 @@ class PaymentsController extends Controller
 	 */
 	public function store(Request $request)
 	{
-		$token = [
-			'card' => [
-				'number'    => '4242424242424242',
-				'exp_month' => 10,
-				'cvc'       => 314,
-				'exp_year'  => 2020
-			]
-		];
+		// $token = [
+		// 	'card' => [
+		// 		'number'    => '4242424242424242',
+		// 		'exp_month' => 10,
+		// 		'cvc'       => 314,
+		// 		'exp_year'  => 2020
+		// 	]
+		// ];
 
-		$request->user()->subscription('monthly')->create($token, [
-			'email' => 'dropecamargo@gmail.com', 'description' => 'Our First Customer'
-		]);
+		return $request->all();
+
+		// $request->user()->subscription('monthly')->create($token, [
+		// 	'email' => 'dropecamargo@gmail.com', 'description' => 'Our First Customer'
+		// ]);
 	}
 
 	/**

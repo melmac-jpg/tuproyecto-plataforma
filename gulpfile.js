@@ -74,7 +74,7 @@ var PATHS = {
   	],
   	landing: [
   		// Helpers landing
-  		'helpers/routes.min.js',
+  		'helpers/laroute.js',
 			'helpers/states.js',
 			'helpers/misc.js',
 
@@ -97,7 +97,6 @@ var PATHS = {
   	],
   	thirdParty: [
   		libsPath +'/jquery/dist/jquery.js',
-  		libsPath +'/foundation/js/foundation.js',
   		libsPath +'/Materialize/js/initial.js',
 		 	libsPath +'/Materialize/js/global.js',
 		 	libsPath +'/Materialize/js/animation.js',
@@ -113,7 +112,10 @@ var PATHS = {
 		 	libsPath +'/Materialize/js/jquery.hammer.js',
 		 	libsPath +'/Materialize/js/slider.js',
 		 	libsPath +'/Materialize/js/collapsible.js',
-		 	libsPath +'/Materialize/js/sideNav.js'
+		 	libsPath +'/Materialize/js/sideNav.js',
+  		libsPath +'/foundation/js/foundation.js',
+  		libsPath +'/moment/moment.js',
+		 	libsPath +'/moment/locale/es.js'
   	],
   	vendorApp: [
   		libsPath +'/jquery/dist/jquery.js',
@@ -187,17 +189,17 @@ var PATHS = {
 		 	libsPath +'/globalize/dist/globalize/plural.js',
 		 	libsPath +'/globalize/dist/globalize/currency.js',
 			libsPath +'/jQuery.dotdotdot/src/jquery.dotdotdot.js',
-		 	libsPath +'/jquery.inputmask/dist/inputmask/inputmask.js',
-		 	libsPath +'/jquery.inputmask/dist/inputmask/inputmask.extensions.js',
-		 	libsPath +'/jquery.inputmask/dist/inputmask/inputmask.numeric.extensions.js',
-		 	libsPath +'/jquery.inputmask/dist/inputmask/inputmask.phone.extensions.js',
-		 	libsPath +'/jquery.inputmask/dist/inputmask/jquery.inputmask.js',
+		 	libsPath +'/inputmask/dist/inputmask/inputmask.js',
+		 	libsPath +'/inputmask/dist/inputmask/inputmask.extensions.js',
+		 	libsPath +'/inputmask/dist/inputmask/inputmask.numeric.extensions.js',
+		 	libsPath +'/inputmask/dist/inputmask/inputmask.phone.extensions.js',
+		 	libsPath +'/inputmask/dist/inputmask/jquery.inputmask.js',
 		 	libsPath +'/chart.js/dist/Chart.js'
   	],
   	app: [
   		// Helpers application
   		'helpers/events-priority.js',
-			'helpers/routes.min.js',
+			'helpers/laroute.js',
   		'helpers/states.js',
 			'helpers/misc.js',
 			'helpers/wysiwyg-config.js',
@@ -716,7 +718,7 @@ PATHS.copy[libsPath +'/fine-uploader/dist/edit.gif'] = elixir.config.publicPath 
 // javascript
 // ----------
 // move extra for jquery.inputmask
-PATHS.copy[libsPath +'/jquery.inputmask/extra/phone-codes/**.js'] = elixir.config.publicPath +'/build/js/vendor/phone-codes/';
+PATHS.copy[libsPath +'/inputmask/dist/inputmask/phone-codes/**.js'] = elixir.config.publicPath +'/build/js/vendor/phone-codes/';
 
 // others
 // ------
@@ -831,7 +833,7 @@ elixir(function (mix) {
 			}
 		});
 		elixir.config.js.browserify.transformers.push({ name: 'uglifyify' });
-		elixir.config.js.browserify.plugis.push({ name: 'bundle-collapser/plugin' });
+		elixir.config.js.browserify.plugins.push({ name: 'bundle-collapser/plugin' });
 	}
 
 	// run if --realtime flag was passed

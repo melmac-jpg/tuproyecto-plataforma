@@ -37,7 +37,7 @@ const handlerRequest = (req, res) => {
 		const promises = branch.map(({route}) => {
 			let fetchData = route.component.fetchData;
 
-			return fetchData instanceof Function ? fetchData(store, parsedData) : Promise.resolve(null);
+			return fetchData instanceof Function ? fetchData(store) : Promise.resolve(null);
 		});
 
 		return Promise.all(promises);
@@ -61,7 +61,10 @@ const handlerRequest = (req, res) => {
 			return res.end();
 		}
 
-		return res.status(context.statusCode || 200).send(markup);
+		return res.status(context.statusCode || 200).send({
+			content: markup,
+			preloadedState: store.getState()
+		});
 	});
 }
 
