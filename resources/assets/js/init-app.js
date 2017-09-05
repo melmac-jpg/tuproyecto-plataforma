@@ -1,21 +1,82 @@
-// import dependencies
-import $ from 'jquery';
-import InitAnimated from './animated';
-import Misc from './helpers/misc';
+const path = require('path');
 
-// Function to initialize plugins
-module.exports = function initApp () {
-	initFoundation();
-	initConfigForm();
-	(new InitAnimated()).initialize();
+// define assets path for application
+// global._baseDir = __dirname +'/../';
+// global.getAssetsPath = (toPath, currentPath) => {
+// 	currentPath || (currentPath = __dirname);
+// 	return path.relative( currentPath, path.resolve(_baseDir, toPath) )
+// 			.replace((new RegExp(`^[^\\.\\${path.sep}]`)), `.${path.sep}$&`);
+// };
+
+// include dependencies
+const jQuery       = require('jquery');
+const _            = require('underscore');
+const InitAnimated = require('./animated');
+const Misc         = require('./helpers/misc');
+
+// foundation zurb
+const Foundation = global && global.Foundation ? require('foundation') : null;
+
+// inputmask
+let Inputmask = null;
+if(typeof window !== 'undefined') {
+	require('../libs/inputmask/dist/inputmask/inputmask.extensions.js');
+	require('../libs/inputmask/dist/inputmask/inputmask.numeric.extensions.js');
+	Inputmask = require('../libs/inputmask/dist/inputmask/inputmask.phone.extensions.js');
+	require('../libs/inputmask/dist/inputmask/jquery.inputmask.js');
 }
 
-let document = window.document;
+// wnumb
+const wNumb = require('../libs/wnumb/wNumb.js');
+
+// Globalize
+const Globalize = require('globalize/dist/globalize');
+require('globalize/dist/globalize/message');
+require('globalize/dist/globalize/plural');
+
+// initialize variables
+let document = global.document;
+let locale = 'es-CO';
+
+// Function to initialize plugins
+const initApp = module.exports = exports = function () {
+	// override Materialize forms default validation
+	global.validate_field = () => {};
+
+	initConfigForm();
+	configInputMask();
+	(new InitAnimated()).initialize();
+};
+// initialize methods immediately
+!(function () {
+	// configFormatting();
+	configGlobalize();
+	if(global && global.document) {
+		validateForm();
+		initFoundation();
+	}
+}).call(this);
+
+// config formatting functions
+exports.copCurrencyF = wNumb({
+	mark: ',',
+	thousand: '.',
+	decimals: 0,
+	prefix: '$',
+	negativeBefore: '- '
+});
+exports.dolarCurrencyF = wNumb({
+	mark: '.',
+	thousand: ',',
+	decimals: 0,
+	prefix: 'USD ',
+	negativeBefore: '- '
+});
 
 /*
 * Initialize foundation
 */
-const initFoundation = () => {
+function initFoundation () {
 	$(document).foundation({
 		abide: {
 			timeout: 100,
@@ -33,7 +94,8 @@ const initFoundation = () => {
 				'nickname': /^[a-zA-Z0-9\._-]{0,15}$/,
 				'singleText': /[^\s](.|[\n\r])*/i,
 				'longText': /[^\s](.[\n\r]*?)*/i,
-				'number_format': /^[-+]?\d+((([,.]{1})\d{3})(\3\d{3})*)*([.,]{1}\d+)?$/
+				'number_format': /^[-+]?\d+((([,.]{1})\d{3})(\3\d{3})*)*([.,]{1}\d+)?$/,
+				'card_dash': /^(?:4\d{3}-?(?:\d{4}-?){2}\d?(?:\d{3})?|5[1-5]\d{2}-?(?:\d{4}-?){3}|6(?:011|5\d\d)-?(?:\d{4}-?){3}|3[47]\d{2}-?(?:\d{4}-?){3}|3(?:0[0-5]|[68]\d)\d-?(?:\d{4}-?){2}\d{2}|(?:2131|1800|35\d{3})-?(?:\d{4}-?){2}\d{3})$/
 			},
 			validators: {
 				maxLength: function(el, required, parent) {
@@ -211,7 +273,7 @@ const initFoundation = () => {
 			}
 		}
 	});
-}
+};
 
 /*
 * initialize form config
@@ -257,6 +319,7 @@ const initConfigForm = () => {
 	// reload plugins
 	$('select').trigger('change.select2');
 
+	// handler events plugins
 	$(document).off('focus blur', '.tagsinput input');
 	$(document).on('focus', '.tagsinput input', function (e) {
 
@@ -270,4 +333,434 @@ const initConfigForm = () => {
 
 		$inputEl.parents('.tagsinput').removeClass('is-focused');
 	});
+};
+
+/**
+* to validate forms with Editor
+*/
+function validateForm () {
+	Foundation.libs.abide['init'] = function (scope, method, options) {
+		this.bindings(method, options);
+
+		// delegate custom events
+		validateFormEvents(scope);
+	};
+
+	// overwrite validate method for abide foundation library
+	Foundation.libs.abide['validate'] = function (els, e, is_ajax) {
+		var validations = this.parse_patterns(els),
+			validation_count = validations.length,
+			form = this.S(els[0]).closest('form'),
+			submit_event = /submit/.test(e.type),
+			elsAdd = [].concat(els);
+
+		// add additional index for each validation
+		for (var i = 0; i < elsAdd.length; i++) {
+			var validators = [];
+
+			if( elsAdd[i].getAttribute(this.add_namespace('data-abide-validator')) ) {
+				validators = elsAdd[i].getAttribute(this.add_namespace('data-abide-validator')).split(' ');
+			}
+
+			for (var iv = 1; iv < validators.length; iv++) {
+				elsAdd.splice(i+iv, 0, elsAdd[i]);
+				i = i+iv;
+			}
+		};
+
+		// Has to count up to make sure the focus gets applied to the top error
+		for (var i = 0; i < validation_count; i++) {
+			if (!validations[i] && (submit_event || is_ajax)) {
+				if (this.settings.focus_on_invalid) {
+					elsAdd[i].focus();
+				}
+				form.trigger('invalid.fndtn.abide');
+				this.S(elsAdd[i]).closest('form').attr(this.invalid_attr, '');
+				return false;
+			}
+		}
+
+		if (submit_event || is_ajax) {
+			form.trigger('valid.fndtn.abide');
+		}
+
+		form.removeAttr(this.invalid_attr);
+
+		if (is_ajax) {
+			return false;
+		}
+
+		return true;
+    };
+
+	Foundation.libs.abide['reflow'] = function(scope, options) {
+		(({}).toString.call(scope).slice(8, -1) === 'HTMLFormElement') || (scope = '[' + this.attr_name() + ']');
+
+		var self = this,
+		form = self.S(scope).attr('novalidate', 'novalidate');
+		self.S(form).each(function (idx, el) {
+			self.events(el);
+			// delegate custome events
+			validateFormEvents(el);
+		});
+	};
+};
+/**
+* validate fields
+* @param $invalid_fields collection or element
+*/
+function validateFields ($invalid_fields) {
+	$invalid_fields = $($invalid_fields);
+
+	if( !$invalid_fields || !$invalid_fields.length ){
+		return;
+	}
+
+	var _return = true;
+
+	$invalid_fields.each(function(index, el) {
+
+		var $fieldValid = $(el);
+		var invalidClass = typeof $fieldValid.attr('data-invalid') !== 'undefined' ? true : false;
+		$fieldValid.parents('.textarea-post').toggleClass('error', invalidClass);
+
+		if( !$fieldValid.is(':checkbox,:radio') ) {
+			$fieldValid.toggleClass('valid', !invalidClass);
+			$fieldValid.toggleClass('invalid', invalidClass);
+		}
+
+		invalidClass || (_return = invalidClass);
+	});
+
+	return _return;
+};
+/**
+* focus scroll in invalid inputs
+* @parem Element formInvalid
+*/
+function invalidFocusField (formInvalid) {
+	var $target = $(formInvalid).find(':input[data-invalid]:eq(0)').parent();
+
+	var $parentScroll = $target.parents().filter(function () {
+			return ( _.contains(['fixed','relative'], $(this).css('position')) && _.contains(['auto','scroll'], $(this).css('overflow')) ) || $(this).is('body');
+		}).eq(0);
+
+	if( $parentScroll.is('body') ) {
+
+		$parentScroll.animate({
+			scrollTop: ( $target.offset().top - 85 ) + 'px'
+		}, {
+			duration: 1000,
+			easing: 'swing',
+			complete: null
+		});
+
+	}else {
+		$parentScroll.animate({
+			scrollTop: '+=' + ( $target.offset().top - 85 ) + 'px'
+		}, {
+			duration: 1000,
+			easing: 'swing',
+			complete: null
+		});
+	}
+};
+function validateFieldOne (form, originalSelf, e) {
+
+	var settings = form.data(Foundation.libs.abide.attr_name(true) + '-init') || {};
+
+	clearTimeout(Foundation.libs.abide.timer);
+	Foundation.libs.abide.timer = setTimeout(function () {
+		Foundation.libs.abide.validate([originalSelf], e);
+		// customize validation
+		validateFields(originalSelf);
+	}.bind(originalSelf), settings.timeout);
+};
+/**
+* validate form events
+*/
+function validateFormEvents (formScope) {
+	(({}).toString.call(formScope).slice(8, -1) === 'HTMLFormElement') || (formScope = 'form[data-abide]');
+
+	// customize validations
+	$(formScope)
+	.off('submit.fndtn.abide')
+	.on('submit.fndtn.abide', function(e) {
+
+		var is_ajax = /ajax/i.test( Foundation.libs.abide.S(e.target).attr(Foundation.libs.abide.attr_name()) );
+
+		return Foundation.libs.abide.validate( Foundation.libs.abide.S(e.target).find('input, textarea, select').not("[data-abide-ignore]").get(), e, is_ajax );;
+	});
+
+	$(formScope).off('invalid.fndtn.abide valid.fndtn.abide');
+	$(formScope).on('invalid.fndtn.abide valid.fndtn.abide', function (e) {
+
+		var settings = $(this).data(Foundation.libs.abide.attr_name(true) + '-init') || {};
+		var $invalid_fields = $(this).find('[data-invalid]:not([type="submit"]), .invalid:not([type="submit"])');
+
+		// validate fields
+		validateFields($invalid_fields);
+
+		// focus and scroll to fields that they are invalid
+		if(e.type == 'invalid' && settings.focus_on_invalid) invalidFocusField(this);
+	})
+	.off('blur.fndtn.abide change.fndtn.abide', 'input:not([data-abide-ignore],[type="submit"]), textarea:not([data-abide-ignore]), select:not([data-abide-ignore])')
+	.on('blur.fndtn.abide change.fndtn.abide', 'input:not([data-abide-ignore],[type="submit"]), textarea:not([data-abide-ignore]), select:not([data-abide-ignore])', function (e) {
+
+		// overwrite foundation validation
+		var form = Foundation.libs.abide.S($(e.target).closest('form[data-abide]')[0]).attr('novalidate', 'novalidate'),
+			settings = form.data(Foundation.libs.abide.attr_name(true) + '-init') || {};
+
+		var id = this.getAttribute('id'),
+        	eqTo = form.find('[data-equalto="'+ id +'"]');
+
+        // old settings fallback
+        // will be deprecated with F6 release
+        if (settings.validate_on_blur && settings.validate_on_blur === true) {
+          validateFieldOne(form, this, e);
+        }
+        // checks if there is an equalTo equivalent related by id
+        if(typeof eqTo.get(0) !== "undefined" && eqTo.val().length){
+          validateFieldOne(form, eqTo.get(0), e);
+        }
+        // new settings combining validate options into one setting
+        if (settings.validate_on === 'change') {
+          validateFieldOne(form, this, e);
+        }
+	})
+	.off('keydown.fndtn.abide', 'input:not(:radio,:checkbox,[data-abide-ignore],[type="submit"]), textarea:not([data-abide-ignore]), select:not([data-abide-ignore])')
+	.on('keydown.fndtn.abide', 'input:not(:radio,:checkbox,[data-abide-ignore],[type="submit"]), textarea:not([data-abide-ignore]), select:not([data-abide-ignore])', function (e) {
+
+		// overwrite foundation validation
+		var form = Foundation.libs.abide.S($(e.target).closest('form[data-abide]')[0]).attr('novalidate', 'novalidate'),
+			settings = form.data(Foundation.libs.abide.attr_name(true) + '-init') || {};
+
+		var id = this.getAttribute('id'),
+            eqTo = form.find('[data-equalto="'+ id +'"]');
+        // old settings fallback
+        // will be deprecated with F6 release
+        if (settings.live_validate && settings.live_validate === true && e.which != 9) {
+          validateFieldOne(form, this, e);
+        }
+        // checks if there is an equalTo equivalent related by id
+        if(typeof eqTo.get(0) !== "undefined" && eqTo.val().length){
+          validateFieldOne(form, eqTo.get(0), e);
+        }
+        // new settings combining validate options into one setting
+        if (settings.validate_on === 'tab' && e.which === 9) {
+          validateFieldOne(form, this, e);
+        }
+        else if (settings.validate_on === 'change') {
+          validateFieldOne(form, this, e);
+        }
+	});
+};
+
+/**
+* Trigger jquery.inputmask plugin config
+*/
+const configInputMask = () => {
+	Inputmask.extendAliases({
+		'currencySubmit': {
+			alias: 'currency',
+			autoUnmask: true,
+			unmaskAsNumber: true,
+			removeMaskOnSubmit: true,
+			allowMinus: false,
+			min: 0,
+			onBeforeMask: function (value, opts) {
+				var processedValue = value || 0;
+
+				return processedValue;
+			},
+			oncleared: function  (event) {
+				var $input = $(this);
+
+				if( this.inputmask.unmaskedvalue() == null || isNaN(parseFloat(this.inputmask.unmaskedvalue())) ) {
+					$input.inputmask('setvalue', 0);
+				}
+			},
+			onUnMask: function (maskedValue, unmaskedValue, opts) {
+				if (unmaskedValue === "" && opts.nullable === true) {
+					return unmaskedValue;
+				}
+
+				var processValue = maskedValue.replace(opts.prefix, "");
+				processValue = processValue.replace(opts.suffix, "");
+				processValue = processValue.replace(new RegExp(Inputmask.escapeRegex(opts.groupSeparator), "g"), "");
+				if (opts.radixPoint !== "" && processValue.indexOf(opts.radixPoint) !== -1) {
+					processValue = processValue.replace(Inputmask.escapeRegex.call(this, opts.radixPoint), ".");
+				}
+
+				return processValue;
+			}
+		}
+	});
+
+	var config = {
+		'.currency-mask-cop': {
+			radixPoint: ",",
+			groupSeparator: ".",
+			alias: 'currencySubmit',
+			digits: 0
+		},
+		'.currency-mask-usd': {
+			prefix: "USD ",
+			alias: 'currencySubmit'
+		},
+		'.ncurrency-mask-cop': {
+			radixPoint: ",",
+			groupSeparator: ".",
+			alias: 'currencySubmit',
+			digits: 0,
+			allowMinus: true,
+			min: null
+		},
+		'.ncurrency-mask-usd': {
+			prefix: "USD ",
+			alias: 'currencySubmit',
+			allowMinus: true,
+			min: null
+		},
+		'.phone-mask-co': {
+			// url: Misc.urlFull('js/vendor/phone-codes/phone-codes.js'),
+			// alias: 'phone',
+			// countrycode: '57',
+			mask: '(999)999-9999',
+			placeholder: '_',
+			greedy: true,
+			clearMaskOnLostFocus: false,
+			removeMaskOnSubmit: true
+		},
+		'.percentage-mask': {
+			alias: 'percentage',
+			placeholder: '',
+			min: 0,
+			max: null,
+			unmaskAsNumber: true,
+			removeMaskOnSubmit: true,
+			clearMaskOnLostFocus: false,
+			oncleared: function  (event) {
+				var $input = $(this);
+
+				if( this.inputmask.unmaskedvalue() == null || isNaN(parseFloat(this.inputmask.unmaskedvalue())) ) {
+					$input.inputmask('setvalue', 0);
+				}
+			}
+		},
+		'.number-mask': {
+			alias: 'decimal',
+			autoGroup: true,
+			radixPoint: ',',
+			groupSeparator: ".",
+			placeholder: '',
+			min: 0,
+			unmaskAsNumber: true,
+			removeMaskOnSubmit: true,
+			clearMaskOnLostFocus: false,
+			oncleared: function  (event) {
+				var $input = $(this);
+
+				if( this.inputmask.unmaskedvalue() == null || isNaN(parseFloat(this.inputmask.unmaskedvalue())) ) {
+					$input.inputmask('setvalue', 0);
+				}
+			},
+			onUnMask: function (maskedValue, unmaskedValue, opts) {
+				if (unmaskedValue === "" && opts.nullable === true) {
+					return unmaskedValue;
+				}
+				var processValue = maskedValue.replace(opts.prefix, "");
+				processValue = processValue.replace(opts.suffix, "");
+				processValue = processValue.replace(new RegExp(Inputmask.escapeRegex(opts.groupSeparator), "g"), "");
+				if (opts.radixPoint !== "" && processValue.indexOf(opts.radixPoint) !== -1)
+					processValue = processValue.replace(Inputmask.escapeRegex.call(this, opts.radixPoint), ".");
+
+				return processValue;
+			}
+		},
+		'.integer-mask': {
+			alias: 'integer',
+			placeholder: '0',
+			autoUnmask: true,
+			min: 0,
+			allowMinus: false,
+			unmaskAsNumber: true,
+			removeMaskOnSubmit: true,
+			clearMaskOnLostFocus: false,
+			oncleared: function  (event) {
+				var $input = $(this);
+
+				if( this.inputmask.unmaskedvalue() == null || isNaN(parseFloat(this.inputmask.unmaskedvalue())) ) {
+					$input.inputmask('setvalue', 0);
+				}
+			},
+			onUnMask: function (maskedValue, unmaskedValue, opts) {
+				if (unmaskedValue === "" && opts.nullable === true) {
+					return unmaskedValue;
+				}
+				var processValue = maskedValue.replace(opts.prefix, "");
+				processValue = processValue.replace(opts.suffix, "");
+				processValue = processValue.replace(new RegExp(Inputmask.escapeRegex(opts.groupSeparator), "g"), "");
+				if (opts.radixPoint !== "" && processValue.indexOf(opts.radixPoint) !== -1)
+					processValue = processValue.replace(Inputmask.escapeRegex.call(this, opts.radixPoint), ".");
+
+				return processValue;
+			}
+		},
+		'.indetification-mask': {
+			alias: 'numeric',
+			autoGroup: true,
+			digits: 0,
+			groupSeparator: "",
+			placeholder: '',
+			min: null,
+			allowMinus: false,
+			allowPlus: false,
+			unmaskAsNumber: true,
+			removeMaskOnSubmit: true
+		},
+		'.full_year': {
+			mask: '9999',
+			placeholder: 'YYYY',
+			clearMaskOnLostFocus: false
+		},
+		'.credit-card-mask': {
+			mask: '9999-9999-9999-9[99][9]',
+			greedy: false,
+			autoGroup: true,
+			digits: 0,
+			groupSeparator: '-',
+			placeholder: '_',
+			allowMinus: false,
+			allowPlus: false,
+			autoUnmask: true,
+			unmaskAsNumber: true,
+			removeMaskOnSubmit: true
+			// regex: '^(?:4\d{3}-?(?:\d{4}-?){2}\d?(?:\d{3})?|5[1-5]\d{2}-?(?:\d{4}-?){3}|6(?:011|5\d\d)-?(?:\d{4}-?){3}|3[47]\d{2}-?(?:\d{4}-?){3}|3(?:0[0-5]|[68]\d)\d-?(?:\d{4}-?){2}\d{2}|(?:2131|1800|35\d{3})-?(?:\d{4}-?){2}\d{3})$'
+		}
+	};
+
+	for (var selector in config){
+		$(selector).each(function(index, el) {
+			var $el = $(el);
+
+			$el.inputmask( config[selector] );
+		});
+	}
+};
+
+/*
+* load globalize for internationalization and localization
+*/
+function configGlobalize () {
+	// load required CLDR JSON
+	Globalize.load(
+		require('cldr-data/supplemental/likelySubtags.json'),
+		require('cldr-data/supplemental/plurals.json'),
+		require('cldr-data/supplemental/ordinals.json')
+	);
+	// load globalize messages from json file
+	Globalize.loadMessages( require('../../lang/es/messages.json') );
+
+	Globalize.locale( locale );
 }

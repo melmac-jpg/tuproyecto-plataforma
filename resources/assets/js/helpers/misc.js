@@ -9,14 +9,14 @@
 	} else if (typeof module === 'object' && module.exports) {
 		// Node/CommonJS
 		if(global) {
-			exports = module.exports = factory({}, global, global);
+			exports = module.exports = factory(require('jquery'), global, global.document);
 		}else {
-			exports = module.exports = factory(jQuery, window, window.document);
+			exports = module.exports = factory(window.jQuery || require('jquery'), window, window.document);
 		}
 
 	} else {
 		// Browser globals
-		window.Misc = factory(jQuery, window, window.document);
+		window.Misc = factory(window.jQuery, window, window.document);
 	}
 }(function( $, window, document, undefined ){
 

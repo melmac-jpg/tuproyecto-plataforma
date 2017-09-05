@@ -61,7 +61,10 @@ const handlerRequest = (req, res) => {
 			return res.end();
 		}
 
-		return res.status(context.statusCode || 200).send(markup);
+		return res.status(context.statusCode || 200).send({
+			content: markup,
+			preloadedState: store.getState()
+		});
 	});
 }
 

@@ -3,7 +3,19 @@
 		"browserify": {
 			"options": {
 				"paths": ["./resources/assets"]
-			}
+			},
+			"transformers": [
+				{
+					"name": "babelify",
+					"options": {
+						"presets": ["es2015", "react", "stage-3"]
+					}
+				},
+				{
+					"name": "partialify",
+					"options": {}
+				}
+      ]
 		}
 	},
 
