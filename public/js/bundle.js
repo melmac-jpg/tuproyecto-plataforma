@@ -53342,13 +53342,20 @@ var _Route2 = _interopRequireDefault(_Route);
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
 var renderRoutes = function renderRoutes(routes) {
+  var extraProps = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
   return routes ? _react2.default.createElement(
     _Switch2.default,
     null,
     routes.map(function (route, i) {
-      return _react2.default.createElement(_Route2.default, { key: i, path: route.path, exact: route.exact, strict: route.strict, render: function render(props) {
-          return _react2.default.createElement(route.component, _extends({}, props, { route: route }));
-        } });
+      return _react2.default.createElement(_Route2.default, {
+        key: route.key || i,
+        path: route.path,
+        exact: route.exact,
+        strict: route.strict,
+        render: function render(props) {
+          return _react2.default.createElement(route.component, _extends({}, props, extraProps, { route: route }));
+        }
+      });
     })
   ) : null;
 };
@@ -61321,8 +61328,7 @@ var PaymentForm = function (_Component) {
 
 			e.preventDefault();
 
-			var formEl = this.formEl;
-			var dataStripe = formEl.querySelectorAll('[data-stripe]');
+			var dataStripe = this.formEl.querySelectorAll('[data-stripe]');
 
 			dataStripe.forEach(function (el) {
 				_typeof(formData['card']) == 'object' || (formData['card'] = {});
@@ -61792,21 +61798,20 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 
 			var o = {},
 			    a = [];
-			if ($.prototype.isPrototypeOf(selector)) {
-				a = selector.serializeArray();
-			} else {
-				a = $(selector).serializeArray();
-			}
+
+			a = $(selector).find(':input'); //.serializeArray();
 
 			$.each(a, function () {
-				if (o[this.name] !== undefined) {
-					if (!o[this.name].push) {
-						o[this.name] = [o[this.name]];
-					}
+				if (this.name) {
+					if (o[this.name] !== undefined) {
+						if (!o[this.name].push) {
+							o[this.name] = [o[this.name]];
+						}
 
-					o[this.name].push(this.value || '');
-				} else {
-					o[this.name] = this.value || '';
+						o[this.name].push(this.value || '');
+					} else {
+						o[this.name] = this.value || '';
+					}
 				}
 			});
 
@@ -64025,14 +64030,17 @@ function validateFormEvents(formScope) {
 * Trigger jquery.inputmask plugin config
 */
 var configInputMask = function configInputMask() {
+	Inputmask.extendDefaults({
+		autoUnmask: true,
+		removeMaskOnSubmit: true
+	});
 	Inputmask.extendAliases({
 		'currencySubmit': {
 			alias: 'currency',
-			autoUnmask: true,
 			unmaskAsNumber: true,
-			removeMaskOnSubmit: true,
 			allowMinus: false,
 			min: 0,
+			removeMaskOnSubmit: true,
 			onBeforeMask: function onBeforeMask(value, opts) {
 				var processedValue = value || 0;
 
@@ -64064,26 +64072,26 @@ var configInputMask = function configInputMask() {
 
 	var config = {
 		'.currency-mask-cop': {
+			alias: 'currencySubmit',
 			radixPoint: ",",
 			groupSeparator: ".",
-			alias: 'currencySubmit',
 			digits: 0
 		},
 		'.currency-mask-usd': {
-			prefix: "USD ",
-			alias: 'currencySubmit'
+			alias: 'currencySubmit',
+			prefix: "USD "
 		},
 		'.ncurrency-mask-cop': {
+			alias: 'currencySubmit',
 			radixPoint: ",",
 			groupSeparator: ".",
-			alias: 'currencySubmit',
 			digits: 0,
 			allowMinus: true,
 			min: null
 		},
 		'.ncurrency-mask-usd': {
-			prefix: "USD ",
 			alias: 'currencySubmit',
+			prefix: "USD ",
 			allowMinus: true,
 			min: null
 		},
@@ -64093,9 +64101,7 @@ var configInputMask = function configInputMask() {
 			// countrycode: '57',
 			mask: '(999)999-9999',
 			placeholder: '_',
-			greedy: true,
-			clearMaskOnLostFocus: false,
-			removeMaskOnSubmit: true
+			greedy: true
 		},
 		'.percentage-mask': {
 			alias: 'percentage',
@@ -64103,7 +64109,6 @@ var configInputMask = function configInputMask() {
 			min: 0,
 			max: null,
 			unmaskAsNumber: true,
-			removeMaskOnSubmit: true,
 			clearMaskOnLostFocus: false,
 			oncleared: function oncleared(event) {
 				var $input = $(this);
@@ -64121,7 +64126,6 @@ var configInputMask = function configInputMask() {
 			placeholder: '',
 			min: 0,
 			unmaskAsNumber: true,
-			removeMaskOnSubmit: true,
 			clearMaskOnLostFocus: false,
 			oncleared: function oncleared(event) {
 				var $input = $(this);
@@ -64145,11 +64149,9 @@ var configInputMask = function configInputMask() {
 		'.integer-mask': {
 			alias: 'integer',
 			placeholder: '0',
-			autoUnmask: true,
 			min: 0,
 			allowMinus: false,
 			unmaskAsNumber: true,
-			removeMaskOnSubmit: true,
 			clearMaskOnLostFocus: false,
 			oncleared: function oncleared(event) {
 				var $input = $(this);
@@ -64178,27 +64180,22 @@ var configInputMask = function configInputMask() {
 			placeholder: '',
 			min: null,
 			allowMinus: false,
-			allowPlus: false,
-			unmaskAsNumber: true,
-			removeMaskOnSubmit: true
+			allowPlus: false
 		},
 		'.full_year': {
 			mask: '9999',
-			placeholder: 'YYYY',
+			greedy: true,
+			placeholder: 'Y',
 			clearMaskOnLostFocus: false
 		},
 		'.credit-card-mask': {
 			mask: '9999-9999-9999-9[99][9]',
 			greedy: false,
 			autoGroup: true,
-			digits: 0,
 			groupSeparator: '-',
 			placeholder: '_',
-			allowMinus: false,
-			allowPlus: false,
-			autoUnmask: true,
-			unmaskAsNumber: true,
-			removeMaskOnSubmit: true
+			numericInput: false,
+			rightAlign: false
 			// regex: '^(?:4\d{3}-?(?:\d{4}-?){2}\d?(?:\d{3})?|5[1-5]\d{2}-?(?:\d{4}-?){3}|6(?:011|5\d\d)-?(?:\d{4}-?){3}|3[47]\d{2}-?(?:\d{4}-?){3}|3(?:0[0-5]|[68]\d)\d-?(?:\d{4}-?){2}\d{2}|(?:2131|1800|35\d{3})-?(?:\d{4}-?){2}\d{3})$'
 		}
 	};
@@ -64251,7 +64248,7 @@ exports.default = IndexPage;
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
-  value: true
+	value: true
 });
 
 var _react = require('react');
@@ -64262,19 +64259,26 @@ var _reactRouterDom = require('react-router-dom');
 
 var _reactRouterConfig = require('react-router-config');
 
+var _qs = require('qs');
+
+var _qs2 = _interopRequireDefault(_qs);
+
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
+// resources/assets/js/pages/layout.js
 var Layout = function Layout(_ref) {
-  var route = _ref.route;
-  return _react2.default.createElement(
-    'div',
-    { className: 'layout-components' },
-    (0, _reactRouterConfig.renderRoutes)(route.routes)
-  );
-}; // resources/assets/js/pages/layout.js
+	var route = _ref.route,
+	    location = _ref.location;
+	return _react2.default.createElement(
+		'div',
+		{ className: 'layout-components' },
+		(0, _reactRouterConfig.renderRoutes)(route.routes, { queryParams: _qs2.default.parse(location.search, { ignoreQueryPrefix: true }) })
+	);
+};
+
 exports.default = Layout;
 
-},{"react":360,"react-router-config":307,"react-router-dom":321}],391:[function(require,module,exports){
+},{"qs":159,"react":360,"react-router-config":307,"react-router-dom":321}],391:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -64379,6 +64383,12 @@ Object.defineProperty(exports, "__esModule", {
 	value: true
 });
 
+var _extends = Object.assign || function (target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i]; for (var key in source) { if (Object.prototype.hasOwnProperty.call(source, key)) { target[key] = source[key]; } } } return target; }; // resources/assets/js/pages/purchase.js
+
+
+// app components
+
+
 var _react = require('react');
 
 var _react2 = _interopRequireDefault(_react);
@@ -64393,8 +64403,10 @@ var _paymentDetail2 = _interopRequireDefault(_paymentDetail);
 
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
-// app components
 var Payment = function Payment(props) {
+	var queryParams = props.queryParams;
+
+
 	return _react2.default.createElement(
 		'section',
 		{ id: 'payment-wrapper' },
@@ -64426,12 +64438,13 @@ var Payment = function Payment(props) {
 				_react2.default.createElement(
 					'div',
 					{ className: 'medium-6 columns' },
-					_react2.default.createElement(_paymentForm2.default, null)
+					_react2.default.createElement(_paymentForm2.default, { params: _extends({}, queryParams) })
 				)
 			)
 		)
 	);
-}; // resources/assets/js/pages/purchase.js
+};
+
 exports.default = Payment;
 
 },{"../components/payment/payment-detail":382,"../components/payment/payment-form":383,"react":360}],394:[function(require,module,exports){
@@ -64698,15 +64711,14 @@ var actionCreators = exports.actionCreators = {
 			if (payment.token.error) return Promise.resolve(null);
 
 			var dataToSend = Object.assign({}, form['form_payment_method'], { token: payment['token'] });
-			var customHeaders = new Headers({
+			var customHeaders = {
 				"X-Requested-With": "XMLHttpRequest",
-				"X-CSRF-TOKEN": (0, _jquery2.default)('meta[name="csrf-token"]').attr('content'),
-				"X-XSRF-TOKEN": _misc2.default.getCsrf().getCookie('XSRF-TOKEN')
-			});
+				"X-CSRF-TOKEN": (0, _jquery2.default)('meta[name="csrf-token"]').attr('content')
+			};
 
 			return fetch(_misc2.default.urlFull(_laroute2.default.route('comprar.index')), {
 				method: 'POST',
-				// credentials: "same-origin",
+				credentials: "same-origin",
 				headers: _extends({}, customHeaders, {
 					"Content-type": "application/x-www-form-urlencoded; charset=UTF-8"
 				}),

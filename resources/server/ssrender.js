@@ -48,7 +48,7 @@ const handlerRequest = (req, res) => {
 		const markup = ReactDOMServer.renderToString(
 			<Provider store={store}>
 				<StaticRouter basename="/plataforma/public" location={req.url} context={context} >
-					{renderRoutes(routes)}
+					{renderRoutes(routes, {queryParams: req.query})}
 				</StaticRouter>
 			</Provider>
 		);

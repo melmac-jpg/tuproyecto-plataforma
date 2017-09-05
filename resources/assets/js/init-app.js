@@ -560,14 +560,17 @@ function validateFormEvents (formScope) {
 * Trigger jquery.inputmask plugin config
 */
 const configInputMask = () => {
+	Inputmask.extendDefaults({
+		autoUnmask: true,
+		removeMaskOnSubmit: true,
+	});
 	Inputmask.extendAliases({
 		'currencySubmit': {
 			alias: 'currency',
-			autoUnmask: true,
 			unmaskAsNumber: true,
-			removeMaskOnSubmit: true,
 			allowMinus: false,
 			min: 0,
+			removeMaskOnSubmit: true,
 			onBeforeMask: function (value, opts) {
 				var processedValue = value || 0;
 
@@ -599,26 +602,26 @@ const configInputMask = () => {
 
 	var config = {
 		'.currency-mask-cop': {
+			alias: 'currencySubmit',
 			radixPoint: ",",
 			groupSeparator: ".",
-			alias: 'currencySubmit',
 			digits: 0
 		},
 		'.currency-mask-usd': {
-			prefix: "USD ",
-			alias: 'currencySubmit'
+			alias: 'currencySubmit',
+			prefix: "USD "
 		},
 		'.ncurrency-mask-cop': {
+			alias: 'currencySubmit',
 			radixPoint: ",",
 			groupSeparator: ".",
-			alias: 'currencySubmit',
 			digits: 0,
 			allowMinus: true,
 			min: null
 		},
 		'.ncurrency-mask-usd': {
-			prefix: "USD ",
 			alias: 'currencySubmit',
+			prefix: "USD ",
 			allowMinus: true,
 			min: null
 		},
@@ -628,9 +631,7 @@ const configInputMask = () => {
 			// countrycode: '57',
 			mask: '(999)999-9999',
 			placeholder: '_',
-			greedy: true,
-			clearMaskOnLostFocus: false,
-			removeMaskOnSubmit: true
+			greedy: true
 		},
 		'.percentage-mask': {
 			alias: 'percentage',
@@ -638,7 +639,6 @@ const configInputMask = () => {
 			min: 0,
 			max: null,
 			unmaskAsNumber: true,
-			removeMaskOnSubmit: true,
 			clearMaskOnLostFocus: false,
 			oncleared: function  (event) {
 				var $input = $(this);
@@ -656,7 +656,6 @@ const configInputMask = () => {
 			placeholder: '',
 			min: 0,
 			unmaskAsNumber: true,
-			removeMaskOnSubmit: true,
 			clearMaskOnLostFocus: false,
 			oncleared: function  (event) {
 				var $input = $(this);
@@ -681,11 +680,9 @@ const configInputMask = () => {
 		'.integer-mask': {
 			alias: 'integer',
 			placeholder: '0',
-			autoUnmask: true,
 			min: 0,
 			allowMinus: false,
 			unmaskAsNumber: true,
-			removeMaskOnSubmit: true,
 			clearMaskOnLostFocus: false,
 			oncleared: function  (event) {
 				var $input = $(this);
@@ -715,27 +712,22 @@ const configInputMask = () => {
 			placeholder: '',
 			min: null,
 			allowMinus: false,
-			allowPlus: false,
-			unmaskAsNumber: true,
-			removeMaskOnSubmit: true
+			allowPlus: false
 		},
 		'.full_year': {
 			mask: '9999',
-			placeholder: 'YYYY',
+			greedy: true,
+			placeholder: 'Y',
 			clearMaskOnLostFocus: false
 		},
 		'.credit-card-mask': {
 			mask: '9999-9999-9999-9[99][9]',
 			greedy: false,
 			autoGroup: true,
-			digits: 0,
 			groupSeparator: '-',
 			placeholder: '_',
-			allowMinus: false,
-			allowPlus: false,
-			autoUnmask: true,
-			unmaskAsNumber: true,
-			removeMaskOnSubmit: true
+			numericInput: false,
+			rightAlign: false
 			// regex: '^(?:4\d{3}-?(?:\d{4}-?){2}\d?(?:\d{3})?|5[1-5]\d{2}-?(?:\d{4}-?){3}|6(?:011|5\d\d)-?(?:\d{4}-?){3}|3[47]\d{2}-?(?:\d{4}-?){3}|3(?:0[0-5]|[68]\d)\d-?(?:\d{4}-?){2}\d{2}|(?:2131|1800|35\d{3})-?(?:\d{4}-?){2}\d{3})$'
 		}
 	};

@@ -68,15 +68,14 @@ export const actionCreators = {
 		if(payment.token.error) return Promise.resolve(null);
 
 		let dataToSend = Object.assign({}, form['form_payment_method'], {token: payment['token']});
-		let customHeaders = new Headers({
+		let customHeaders = {
 		    "X-Requested-With": "XMLHttpRequest",
-		    "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr('content'),
-		    "X-XSRF-TOKEN": Misc.getCsrf().getCookie('XSRF-TOKEN'),
-		});
+		    "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr('content')
+		};
 
 		return fetch(Misc.urlFull( laroute.route('comprar.index') ), {
 			method: 'POST',
-			// credentials: "same-origin",
+			credentials: "same-origin",
 			headers: {
 				...customHeaders,
 				"Content-type": "application/x-www-form-urlencoded; charset=UTF-8"
