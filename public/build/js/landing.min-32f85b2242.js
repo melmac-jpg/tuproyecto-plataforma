@@ -472,27 +472,25 @@
 			formToJson: function( selector ) {
 
 				var o = {}, a = [];
-				if( $.prototype.isPrototypeOf(selector) ){
-					a = selector.serializeArray();
-				}else{
-					a = $(selector).serializeArray();
-				}
+
+				a = $(selector).find(':input'); //.serializeArray();
 
 				$.each( a, function() {
-					if ( o[ this.name ] !== undefined ) {
-						if ( ! o[this.name].push ) {
-							o[ this.name ] = [ o[ this.name ] ];
+					if(this.name) {
+						if ( o[ this.name ] !== undefined ) {
+							if ( ! o[this.name].push ) {
+								o[ this.name ] = [ o[ this.name ] ];
+							}
+
+							o[ this.name ].push( this.value || '' );
+
+						} else {
+							o[ this.name ] = this.value || '';
 						}
-
-						o[ this.name ].push( this.value || '' );
-
-					} else {
-						o[ this.name ] = this.value || '';
 					}
 				});
 
 				return o;
-
 			}
 
 		   /**
