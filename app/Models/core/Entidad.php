@@ -364,6 +364,7 @@ class Entidad extends BaseModel {
 
 		// Permissions
 		$object->permissions = self::getPermissions();
+
 		// Secure srcparams
 		$object->srcparams = TuProyecto::encryptSrcParams([$entity->codigo_entidad, Recurso::getResource('proyectos.gestion')]);
 		return $object;
@@ -372,7 +373,10 @@ class Entidad extends BaseModel {
 	public static function getPermissions()
   	{
 		$permissions = new \stdClass();
-		$permissions->see_programs_apply = Auth::check() && Auth::user()->can('see-programs-apply') ? true : false;
+		// $permissions->see_programs_apply = Auth::check() && Auth::user()->can('see-programs-apply') ? true : false;
+		$permissions->see_programs_apply = Auth::check() && Auth::user()->ability('admin,super-admin', 'view-programs-results', ['module'  => '/proyecto']) ? true : false;
+		// $object->assignment = $agreement->assignment ? $agreement->assignment : (Auth::user()->hasRole(['admin','super-admin','administrador-marketplace']));
+
   		return $permissions;
   	}
 

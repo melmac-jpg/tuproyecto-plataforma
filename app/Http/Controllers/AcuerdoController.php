@@ -107,7 +107,7 @@ class AcuerdoController extends Controller
 						$activityAgreement->resp_proveedor_actividad = $act_agreement['resp_actividad_acuerdo'] == 'resp_proveedor_actividad' ? true : false;
 						$activityAgreement->fecha_inicial_actividad_acuerdo = $act_agreement['fecha_inicial_actividad_acuerdo'];
 						$activityAgreement->fecha_final_actividad_acuerdo = $act_agreement['fecha_final_actividad_acuerdo'];
-
+date('Y-m-d H:m:s');
 						$activityAgreement->save();
 					}
 
@@ -397,6 +397,7 @@ class AcuerdoController extends Controller
 
 		        // Agreement confirm
 		        $agreement->codigo_estado = Estado::getState('confirm');
+				$agreement->fecha_acuerdo_aceptacion_compra = date('Y-m-d H:m:s');
 		        $agreement->save();
 
 				// Commit Transaction

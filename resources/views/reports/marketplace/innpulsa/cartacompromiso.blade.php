@@ -107,7 +107,7 @@
 </p>
 
 <p class="justify">
-	Para constancia se firma por LA EMPRESA en la ciudad de _____________, en dos (2) ejemplares originales del mismo tenor y contenido, a los _______ días del mes de _________________________ de _________.
+	Para constancia se firma por LA EMPRESA a los _______ días del mes de _________________________ de _________.
 </p>
 <br>
 <p>{{ $data->nombre_empresa }}</p>
