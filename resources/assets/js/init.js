@@ -75,7 +75,7 @@ var app = app || {};
 				}], "*")
 			}
 			// override Materialize forms default validation
-			window.validate_field = () => {};
+			window.validate_field = function () {};
 		},
 
 		/**
@@ -698,7 +698,7 @@ var app = app || {};
 		/**
 		* config moment.js
 		*/
-		configDateFormatter() {
+		configDateFormatter: function () {
 			// redefine moment locale
 			var monthsShortDot = 'Ene._Feb._Mar._Abr._May._Jun._Jul._Ago._Sep._Oct._Nov._Dic.'.split('_'),
 				monthsShort = 'Ene_Feb_Mar_Abr_May_Jun_Jul_Ago_Sep_Oct_Nov_Dic'.split('_');
