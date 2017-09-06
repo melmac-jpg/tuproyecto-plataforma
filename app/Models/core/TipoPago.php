@@ -65,7 +65,7 @@ class TipoPago extends Model
 
 			$query->where('tipo_pago_institucion.codigo_institucion', RegistroSesion::getInstitution());
 			$query->where('tipo_pago_institucion.moneda_virtual', true);
-			$types = $query->lists('codigo_categoria_prod_insti')->toArray();
+			$types = $query->lists('codigo_cat_padre_producto')->toArray();
 		}
 		return $types;
 	}
