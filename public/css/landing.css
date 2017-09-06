@@ -45660,7 +45660,11 @@ ul.list-info-editing:not(:last-of-type) {
     box-sizing: border-box; }
   /* line 1261, ../../resources/assets/sass/material/module/_forms.scss */
   .ui-spinner.error {
+<<<<<<< HEAD
     border: 1px solid #F44336; }
+=======
+    border: 1px solid #f9cd74; }
+>>>>>>> 55dc3cfa7beeba3e3dff2747a0881e81a146744c
     /* line 1264, ../../resources/assets/sass/material/module/_forms.scss */
     .ui-spinner.error input {
       margin-bottom: 0 !important;
@@ -45814,7 +45818,11 @@ ul.list-info-editing:not(:last-of-type) {
       color: #9e9e9e !important; }
     /* line 1472, ../../resources/assets/sass/material/module/_forms.scss */
     .error .chosen-container .chosen-choices, .error .chosen-container .chosen-single {
+<<<<<<< HEAD
       border: 1px solid #F44336; }
+=======
+      border: 1px solid #f9cd74; }
+>>>>>>> 55dc3cfa7beeba3e3dff2747a0881e81a146744c
   /* line 1477, ../../resources/assets/sass/material/module/_forms.scss */
   .chosen-container .chosen-choices {
     padding-top: 0.5rem;
