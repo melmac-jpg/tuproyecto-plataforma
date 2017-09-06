@@ -29,5 +29,5 @@ return [
     */
 
     'host' => env('REACT_HOST', 'http://localhost'),
-    'port' => env('REACT_PORT', '3001)
+    'port' => env('REACT_PORT', 3001)
 ];
