@@ -53,7 +53,7 @@ return [
 		],
 
 		'offer' => [
-			'confirm' => 'Recuerda: Una vez ofertado el servicio no podrá ser modificado el valor.',
+			'confirmation' => 'Recuerda: Una vez ofertado el servicio no podrá ser modificado el valor.',
 			'instructions' => 'Recibirás una notificación cuando el asesor acepte o rechace tu oferta.',
 		],
 

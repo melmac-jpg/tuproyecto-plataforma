@@ -953,7 +953,7 @@
 													<i class="mdi mdi-clock mdi-24 sky-blue vcenter"></i>
 												</li>
 												<li>
-													<span class="gray-dark-text text-sm linear-span vcenter-text">Esperando aprobación de la institución</span>
+													<span class="gray-dark-text text-sm linear-span vcenter-text">{{ transtp('marketplace.agreement.waitconfirmation', ['institution' => App\RegistroSesion::getInstitutionName()]) }}</span>
 												</li>
 											<% } else if(state_agreement === window._tp.getState['confirmed']) { %>
 												<li class="has-image">

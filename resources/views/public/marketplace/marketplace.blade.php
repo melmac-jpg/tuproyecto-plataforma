@@ -79,12 +79,12 @@
 
 	{{-- content confirm sale agreement --}}
 	<script type="text/template" id="sale-agreement-confirm-tpl">
-		<p>Desea confirmar el acuerdo de negociación</p>
+		<p>{{ transtp('marketplace.agreement.confirmation', ['institution' => App\RegistroSesion::getInstitutionName()]) }}</p>
 	</script>
 
 	{{-- section Confirm Offer Product --}}
 	<script type="text/template" id="product-confirm-offer-tpl">
-		<p>{{ transtp('marketplace.offer.confirm') }}</p>
+		<p>{{ transtp('marketplace.offer.confirmation') }}</p>
 	</script>
 
 	{{-- section Confirm Offer Product --}}
