@@ -720,7 +720,7 @@
 							<div class="card-content product-info-detail info-product-detail">
 								<ul class="product-list-info no-bullet">
 									<li>
-										<h6 class="dark-text bold-header">Descripción de producto</h6>
+										<h6 class="dark-text bold-header">{{ transtp('marketplace.product.abstract') }}</h6>
 										<div id="product-summary-container" class="editable-item">
 											{{-- Render info summary --}}
 										</div>

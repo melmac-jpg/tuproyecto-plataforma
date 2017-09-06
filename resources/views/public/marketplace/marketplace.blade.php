@@ -84,7 +84,7 @@
 
 	{{-- section Confirm Offer Product --}}
 	<script type="text/template" id="product-confirm-offer-tpl">
-		<p>{{ Lang::get('purchase.close.confirm') }}</p>
+		<p>{{ transtp('marketplace.offer.confirm') }}</p>
 	</script>
 
 	{{-- section Confirm Offer Product --}}

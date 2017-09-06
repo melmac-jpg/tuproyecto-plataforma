@@ -38,6 +38,10 @@ return [
 	'marketplace' => [
 		'products' => 'Mis Servicios',
 
+		'product' => [
+			'abstract' => 'Descripción del servicio'
+		],
+
 		'agreement' => [
 			'create' => 'El acuerdo de compra de servicio se ha registrado, ahora debes esperar a que el empresario realice algún comentario (si lo tiene) o acepte el acuerdo para comenzar a trabajar en tu servicio. Recibirás una notificación en tu correo cuando esto ocurra.',
 			'confirmed' => 'Has aceptado el acuerdo de negociación enviado por el asesor, ahora debes esperar a que iNNpulsa Colombia revise y apruebe el acuerdo. Recibirás una notificación a tu correo electrónico cuando esto ocurra',
@@ -49,6 +53,7 @@ return [
 		],
 
 		'offer' => [
+			'confirm' => 'Recuerda: Una vez ofertado el servicio no podrá ser modificado el valor.',
 			'instructions' => 'Recibirás una notificación cuando el asesor acepte o rechace tu oferta.',
 		],
 

@@ -79,6 +79,10 @@ return [
 	'marketplace' => [
 		'products' => 'Mis Productos',
 
+		'product' => [
+			'abstract' => 'Descripción del producto'
+		],
+
 		'agreement' => [
 			'create' => 'El acuerdo de compra de servicio se ha registrado, ahora debes esperar a que el comprador realice algún comentario (si lo tiene) o acepte el acuerdo para comenzar a trabajar en tu servicio. Recibirás una notificación en tu correo cuando esto ocurra.',
 			'confirmed' => 'Has aceptado el acuerdo registrado por el proveedor, deberás esperar a que se apruebe el acuerdo al que han llegado. Recibirás una notificación en tu correo cuando esto acurra.',
@@ -92,6 +96,7 @@ return [
 		],
 
 		'offer' => [
+			'confirm' => 'Recuerda: Una vez ofertado no podrá ser modificado el valor.',
 			'success' => '¡Felicitaciones, has realizado una oferta!',
 			'instructions' => 'Recibirás una notificación cuando el vendedor acepte o rechace tu oferta.',
 			'confirmed' => 'Oferta confirmada, sera notificado el comprador para continuar con el proceso.',

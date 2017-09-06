@@ -7,7 +7,5 @@ return array(
 
     'confirm.sale.subject' => 'Vendiste :product',
 
-    'voucher.insufficient' => 'El saldo que tienes con la modalidad de pago :mediopago es inferior al precio del producto/servicio que estas adquiriendo, para completar la transacción cambia la forma de pago y continua con tu compra.',
-
-    'close.confirm' => 'Recuerda: Una vez ofertado el producto no podrá ser modificado el valor.'
+    'voucher.insufficient' => 'El saldo que tienes con la modalidad de pago :mediopago es inferior al precio del producto/servicio que estas adquiriendo, para completar la transacción cambia la forma de pago y continua con tu compra.'
 );
