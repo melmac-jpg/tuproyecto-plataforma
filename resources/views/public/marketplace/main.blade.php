@@ -196,7 +196,7 @@
 							@endif
 
 							{{-- content create seller --}}
-							@if( Auth::check() && Auth::user()->hasRole(['seller']) === false )
+							@if( Auth::check() && Auth::user()->hasRole(['seller']) === false && App\RegistroSesion::institution()->registro_marketplace)
 								<div id="content-create-seller">
 									<div class="row">
 										<div class="small-12 columns">

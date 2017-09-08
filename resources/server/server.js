@@ -97345,8 +97345,8 @@ module.exports={
 	"db": {
 		"name": "tuproyecto",
 		"host": "localhost",
-		"username": "",
-		"password": ""
+		"username": "tuproyecto",
+		"password": "mongoTupr0y3ct0"
 	},
 	"session": {
 		"secret": "TuProyecto",
