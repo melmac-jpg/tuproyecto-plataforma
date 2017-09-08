@@ -49,7 +49,9 @@ return [
 		],
 
 		'purchase' => [
-			'seller' => 'Datos del asesor'
+			'seller' => 'Datos del asesor',
+			'instructions' => 'Solo debes comunicarte con tu asesor para acordar el pago y el envío.',
+			'product' => 'Servicio'
 		],
 
 		'offer' => [
