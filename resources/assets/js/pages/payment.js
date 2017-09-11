@@ -6,6 +6,8 @@ import PaymentForm from '../components/payment/payment-form';
 import PaymentDetail from '../components/payment/payment-detail';
 
 const Payment = (props) => {
+	const { queryParams } = props;
+
 	return (
 		<section id="payment-wrapper">
 			<div className="row">
@@ -22,7 +24,7 @@ const Payment = (props) => {
 					</div>
 
 					<div className="medium-6 columns">
-						<PaymentForm />
+						<PaymentForm params={{ ...queryParams }} />
 					</div>
 				</div>
 			</div>

@@ -25,11 +25,10 @@ class PaymentForm extends Component {
 	handleToken(e, formData) {
 		e.preventDefault();
 
-		let formEl = this.formEl;
-		let dataStripe = formEl.querySelectorAll('[data-stripe]');
+		let dataStripe = this.formEl.querySelectorAll('[data-stripe]');
 
 		dataStripe.forEach((el) => {
-			(typeof formData['card'] == 'object') || (formData['card'] = {});
+			(typeof formData['card'] === 'object') || (formData['card'] = {});
 
 			formData['card'][el.getAttribute('data-stripe')] = el.value;
 		});

@@ -31,11 +31,8 @@
 			formToJson: function( selector ) {
 
 				var o = {}, a = [];
-				if( $.prototype.isPrototypeOf(selector) ){
-					a = selector.serializeArray();
-				}else{
-					a = $(selector).serializeArray();
-				}
+
+				a = $(selector).serializeArray();
 
 				$.each( a, function() {
 					if ( o[ this.name ] !== undefined ) {
@@ -51,7 +48,6 @@
 				});
 
 				return o;
-
 			}
 
 		   /**

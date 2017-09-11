@@ -29,12 +29,12 @@ app || (app = {});
             currentPage: null,
             offset: function () { return this.state.currentPage * this.state.pageSize; }
         },
-        
+
         /**
         * Constructor Method
         */
         initialize : function(){
-
+        	//
         },
 
         /**

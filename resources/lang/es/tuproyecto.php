@@ -79,7 +79,13 @@ return [
 	'marketplace' => [
 		'products' => 'Mis Productos',
 
+		'product' => [
+			'abstract' => 'Descripción del producto'
+		],
+
 		'agreement' => [
+			'confirmation' => 'Al confirmar el acuerdo, éste se enviará a :institution para revisión ¿quieres confirmarlo?',
+			'waitconfirmation' => 'Esperando aprobación de :institution.',
 			'create' => 'El acuerdo de compra de servicio se ha registrado, ahora debes esperar a que el comprador realice algún comentario (si lo tiene) o acepte el acuerdo para comenzar a trabajar en tu servicio. Recibirás una notificación en tu correo cuando esto ocurra.',
 			'confirmed' => 'Has aceptado el acuerdo registrado por el proveedor, deberás esperar a que se apruebe el acuerdo al que han llegado. Recibirás una notificación en tu correo cuando esto acurra.',
 			'confirm' => 'Esperando aprobación de la institución'
@@ -88,10 +94,12 @@ return [
 		'purchase' => [
 			'seller' => 'Datos del vendedor',
 			'success' => '¡Felicitaciones, has finalizado tu compra!',
-			'instructions' => 'Solo debes comunicarte con tu vendedor para acordar el pago y el envío.'
+			'instructions' => 'Solo debes comunicarte con tu vendedor para acordar el pago y el envío.',
+			'product' => 'Producto'
 		],
 
 		'offer' => [
+			'confirmation' => 'Recuerda: Una vez ofertado no podrá ser modificado el valor.',
 			'success' => '¡Felicitaciones, has realizado una oferta!',
 			'instructions' => 'Recibirás una notificación cuando el vendedor acepte o rechace tu oferta.',
 			'confirmed' => 'Oferta confirmada, sera notificado el comprador para continuar con el proceso.',
