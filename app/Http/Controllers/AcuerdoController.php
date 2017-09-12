@@ -328,7 +328,7 @@ class AcuerdoController extends Controller
 						$memberWorkteamAgreement->nombre_usuario_empresario = $member_workteam_agreement['nombre_usuario_empresario'];
 						$memberWorkteamAgreement->cargo_usuario_empresario = $member_workteam_agreement['cargo_usuario_empresario'];
 						$memberWorkteamAgreement->correo_usuario_empresario = $member_workteam_agreement['correo_usuario_empresario'];
-						$memberWorkteamAgreement->save()
+						$memberWorkteamAgreement->save();
 
 						$arWorkteamAgreement[] = $memberWorkteamAgreement->codigo_usuario_empresario;
 					}
