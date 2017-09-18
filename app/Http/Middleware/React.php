@@ -80,6 +80,7 @@ class React
 	{
 		$content = $this->getResponse();
 		$contents = !is_object($content) ? compact('content') : $content;
+
 		foreach ($contents as $key => $value) {
 			$this->view->with($key, $value);
 		}
@@ -104,7 +105,6 @@ class React
 			])
 			->getBody()
 			->getContents();
-
 			if ($this->isJson($content)) {
 				$content = json_decode($content);
 			}

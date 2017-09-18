@@ -837,25 +837,23 @@ form {
 
 		@media #{$tablet-up} {
 			.select-dropdown {
-				&.active {
-					max-width: rem-calc(640);
-				}
 				&.dropdown-content {
-					white-space: nowrap;
+					// white-space: nowrap;
 					width: auto !important;
 					opacity: 1 !important;
+					margin-right: -100%;
+					max-width: rem-calc(640);
 				}
 			}
 		}
 		@media #{$medium-up} {
 			.select-dropdown {
-				&.active {
-					max-width: rem-calc(800);
-				}
 				&.dropdown-content {
-					white-space: nowrap;
+					// white-space: nowrap;
 					width: auto !important;
 					opacity: 1 !important;
+					margin-right: -100%;
+					max-width: rem-calc(800);
 				}
 			}
 		}

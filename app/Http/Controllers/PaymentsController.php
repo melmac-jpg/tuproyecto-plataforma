@@ -41,7 +41,7 @@ class PaymentsController extends Controller
 		];
 		$data['purchaser'] = $purchaser;
 
-		return view('layout.document.layout', ['usuario' => 'Robinson Perdomo']);
+		return view('layout.document.layout', ['payment' => $data]);
 	}
 
 	/**
@@ -62,18 +62,14 @@ class PaymentsController extends Controller
 	 */
 	public function store(Request $request)
 	{
-		$token = [
-			'card' => [
-				'number'    => '4242424242424242',
-				'exp_month' => 10,
-				'cvc'       => 314,
-				'exp_year'  => 2020
-			]
-		];
+		if( $request->has('token') ) {
 
-		$request->user()->subscription('monthly')->create($token, [
-			'email' => 'dropecamargo@gmail.com', 'description' => 'Our First Customer'
-		]);
+			$payment_mode = $request->payment_mode;
+
+			$request->user()->subscription('plan_anual')->create($request->token['id'], [
+				'email' => $request->purchaser_email
+			]);
+		}
 	}
 
 	/**

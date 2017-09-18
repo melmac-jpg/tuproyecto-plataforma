@@ -21,7 +21,7 @@
 	{!! HTML::script('js/vendor/modernizr.min.js') !!}
 </head>
 <body>
-	<!--[if lt IE 7]>
+	<!--[if lt IE 9]>
 		<p class="browsehappy">You are using an <strong>outdated</strong> browser. Please <a href="http://browsehappy.com/">upgrade your browser</a> to improve yourhttp://open.spotify.com/track/4sFbojhVXQv7dBC9PVCcRn experience.</p>
 	<![endif]-->
 
@@ -45,6 +45,9 @@
 
 				<div id="wrap-components">
 					{{-- Render components pages --}}
+					@if(isset($preloadedState))
+						<script>window.__PRELOADED_STATE__ = JSON.parse('{!! json_encode($preloadedState) !!}');</script>
+					@endif
 					{!! $content or '' !!}
 				</div>
 

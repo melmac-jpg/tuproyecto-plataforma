@@ -10,7 +10,7 @@ return [
     /*
      * The destination filename for the javascript file.
      */
-    'filename' => 'routes.min',
+    'filename' => 'laroute',
 
     /*
      * The namespace for the helper functions. By default this will bind them to

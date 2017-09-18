@@ -107,7 +107,6 @@
 	{{-- js libraries --}}
 	<script>window.document.url = "{{ URL::to('/') }}";</script>
 	{{-- Libraries like: jQuery, foundation, underscore, backbone --}}
-
 	<script src="{{ elixir('js/vendor/vendor.min.js') }}"></script>
 	<script src="{{ elixir('js/app.min.js') }}"></script>
 

@@ -9,14 +9,14 @@
 	} else if (typeof module === 'object' && module.exports) {
 		// Node/CommonJS
 		if(global) {
-			exports = module.exports = factory({}, global, global);
+			exports = module.exports = factory(require('jquery'), global, global.document);
 		}else {
-			exports = module.exports = factory(jQuery, window, window.document);
+			exports = module.exports = factory(window.jQuery || require('jquery'), window, window.document);
 		}
 
 	} else {
 		// Browser globals
-		window.Misc = factory(jQuery, window, window.document);
+		window.Misc = factory(window.jQuery, window, window.document);
 	}
 }(function( $, window, document, undefined ){
 
@@ -31,11 +31,8 @@
 			formToJson: function( selector ) {
 
 				var o = {}, a = [];
-				if( $.prototype.isPrototypeOf(selector) ){
-					a = selector.serializeArray();
-				}else{
-					a = $(selector).serializeArray();
-				}
+
+				a = $(selector).serializeArray();
 
 				$.each( a, function() {
 					if ( o[ this.name ] !== undefined ) {
@@ -51,7 +48,6 @@
 				});
 
 				return o;
-
 			}
 
 		   /**

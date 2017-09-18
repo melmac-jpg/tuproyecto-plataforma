@@ -42,7 +42,7 @@ app || (app = {});
         * Constructor Method
         */
         initialize: function(attrs, opts){
-
+        	//
         },
 
         /**
@@ -50,7 +50,7 @@ app || (app = {});
         */
         resetAttrs: function (opts) {
             opts || (opts = {});
-            
+
             var setAttrs = {};
             setAttrs[this.idAttribute] = null;
 

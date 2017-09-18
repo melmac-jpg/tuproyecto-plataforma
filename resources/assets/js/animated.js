@@ -1,7 +1,7 @@
 /**
 * Animation for application elements
 * @author TuPoryecto
-* @author Desarrollador: @krobing
+* @frontend Desarrollador: @krobing
 * @link tuproyecto.com
 */
 
@@ -241,14 +241,14 @@
 	};
 
 	/**
-     * Expose the class either via AMD, CommonJS or the global object
-     */
+	* Expose the class either via AMD, CommonJS or the global object
+	*/
     if (typeof define === 'function' && define.amd) {
         define(function () {
             return InitAnimated;
         });
     }
-    else if (typeof module === 'object' && module.exports){
+    else if (typeof module === 'object' && module.exports) {
         module.exports = InitAnimated;
     }
     else {

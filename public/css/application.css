@@ -43220,25 +43220,25 @@ form input, form textarea, form select {
   /* line 457, ../../resources/assets/sass/material/module/_forms.scss */
   form input:focus, form textarea:focus, form select:focus {
     outline: none; }
-  /* line 61, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 61, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:-moz-placeholder, form textarea:-moz-placeholder, form select:-moz-placeholder {
     font-size: 0.875rem;
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 64, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 64, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input::-moz-placeholder, form textarea::-moz-placeholder, form select::-moz-placeholder {
     font-size: 0.875rem;
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 67, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 67, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:-ms-input-placeholder, form textarea:-ms-input-placeholder, form select:-ms-input-placeholder {
     font-size: 0.875rem;
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 56, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 56, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input::-webkit-input-placeholder, form textarea::-webkit-input-placeholder, form select::-webkit-input-placeholder {
     font-size: 0.875rem;
     font-weight: 200;
@@ -43878,27 +43878,23 @@ form .select-wrapper .select-dropdown, form .select2-container .select-dropdown 
   min-width: 100%; }
 @media only screen and (min-width: 40.0625em) {
   /* line 840, ../../resources/assets/sass/material/module/_forms.scss */
-  form .select-wrapper .select-dropdown.active, form .select2-container .select-dropdown.active {
-    max-width: 40rem; }
-  /* line 843, ../../resources/assets/sass/material/module/_forms.scss */
   form .select-wrapper .select-dropdown.dropdown-content, form .select2-container .select-dropdown.dropdown-content {
-    white-space: nowrap;
     width: auto !important;
-    opacity: 1 !important; } }
+    opacity: 1 !important;
+    margin-right: -100%;
+    max-width: 40rem; } }
 @media only screen and (min-width: 61.3125em) {
-  /* line 852, ../../resources/assets/sass/material/module/_forms.scss */
-  form .select-wrapper .select-dropdown.active, form .select2-container .select-dropdown.active {
-    max-width: 50rem; }
-  /* line 855, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 851, ../../resources/assets/sass/material/module/_forms.scss */
   form .select-wrapper .select-dropdown.dropdown-content, form .select2-container .select-dropdown.dropdown-content {
-    white-space: nowrap;
     width: auto !important;
-    opacity: 1 !important; } }
-/* line 865, ../../resources/assets/sass/material/module/_forms.scss */
+    opacity: 1 !important;
+    margin-right: -100%;
+    max-width: 50rem; } }
+/* line 863, ../../resources/assets/sass/material/module/_forms.scss */
 form .save-section {
   margin-top: 2.1875rem !important;
   margin-bottom: 1.25rem !important; }
-/* line 873, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 871, ../../resources/assets/sass/material/module/_forms.scss */
 form .field-search {
   position: relative;
   top: 0px;
@@ -43908,7 +43904,7 @@ form .field-search {
   display: block;
   height: 4.6875rem;
   width: 100%; }
-  /* line 883, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 881, ../../resources/assets/sass/material/module/_forms.scss */
   form .field-search .btn-search {
     position: absolute;
     display: block;
@@ -43938,12 +43934,12 @@ form .field-search {
     -webkit-transition: all 200ms linear;
     transition: all 200ms linear;
     line-height: 2; }
-    /* line 918, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 916, ../../resources/assets/sass/material/module/_forms.scss */
     form .field-search .btn-search:focus ~ input[type="text"], form .field-search .btn-search:focus input[type="text"] {
       width: 100%;
       padding-left: 0.9375rem;
       padding-right: 3.125rem; }
-  /* line 928, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 926, ../../resources/assets/sass/material/module/_forms.scss */
   form .field-search input[type="text"] {
     position: absolute;
     top: 0.625rem;
@@ -43966,43 +43962,43 @@ form .field-search {
     -o-transition: all 200ms linear;
     -webkit-transition: all 200ms linear;
     transition: all 200ms linear; }
-    /* line 949, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 947, ../../resources/assets/sass/material/module/_forms.scss */
     form .field-search input[type="text"][aria-invalid*="true"] {
       margin-bottom: 0; }
-    /* line 955, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 953, ../../resources/assets/sass/material/module/_forms.scss */
     form .field-search input[type="text"]:focus, form .field-search input[type="text"]:hover {
       border: none; }
-    /* line 960, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 958, ../../resources/assets/sass/material/module/_forms.scss */
     form .field-search input[type="text"]:focus {
       width: 100%;
       clip: rect(0px, auto, auto, 0px);
       padding-right: 0.9375rem;
       padding-left: 2.5rem; }
-      /* line 968, ../../resources/assets/sass/material/module/_forms.scss */
+      /* line 966, ../../resources/assets/sass/material/module/_forms.scss */
       form .field-search input[type="text"]:focus ~ .btn-search {
         left: 0;
         right: auto; }
-/* line 976, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 974, ../../resources/assets/sass/material/module/_forms.scss */
 form .noUi-origin {
   width: auto; }
-/* line 979, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 977, ../../resources/assets/sass/material/module/_forms.scss */
 form .noUi-pips {
   padding-top: 0;
   height: 0; }
 
-/* line 990, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 988, ../../resources/assets/sass/material/module/_forms.scss */
 .editable-item {
   display: block; }
-  /* line 993, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 991, ../../resources/assets/sass/material/module/_forms.scss */
   .editable-item .close {
     visibility: hidden;
     display: none; }
 
-/* line 999, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 997, ../../resources/assets/sass/material/module/_forms.scss */
 .edit-field {
   display: inline-block; }
 
-/* line 1003, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1001, ../../resources/assets/sass/material/module/_forms.scss */
 .edit-no-result {
   display: inline-block;
   vertical-align: middle;
@@ -44011,30 +44007,30 @@ form .noUi-pips {
   font-weight: 200;
   color: #999999 !important; }
 
-/* line 1016, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1014, ../../resources/assets/sass/material/module/_forms.scss */
 .edit-field-button {
   display: none;
   visibility: hidden;
   height: 0;
   margin: 0 0.3125rem 0 0.3125rem; }
-  /* line 1022, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1020, ../../resources/assets/sass/material/module/_forms.scss */
   .edit-field-button:focus {
     outline: none; }
 
-/* line 1027, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1025, ../../resources/assets/sass/material/module/_forms.scss */
 .field-for-edit {
   width: 100%; }
-  /* line 1030, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1028, ../../resources/assets/sass/material/module/_forms.scss */
   .field-for-edit > p, .field-for-edit .prepared-to-edit {
     float: left;
     width: 100%; }
 
-/* line 1037, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1035, ../../resources/assets/sass/material/module/_forms.scss */
 .field-text {
   display: inline;
   vertical-align: middle; }
 
-/* line 1042, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1040, ../../resources/assets/sass/material/module/_forms.scss */
 ul.field-and-button-edit {
   width: 100%;
   display: table;
@@ -44080,14 +44076,14 @@ ul.field-and-button-edit {
   /* line 183, ../../resources/assets/sass/material/module/_listitems.scss */
   ul.field-and-button-edit.no-spacing > li, ul.field-and-button-edit.no-spacing .base-item-grid {
     padding: 0 !important; }
-  /* line 1045, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1043, ../../resources/assets/sass/material/module/_forms.scss */
   ul.field-and-button-edit > li:not(:last-of-type) {
     padding-right: 0; }
 
-/* line 1053, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1051, ../../resources/assets/sass/material/module/_forms.scss */
 .field-editing {
   display: none; }
-  /* line 1056, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1054, ../../resources/assets/sass/material/module/_forms.scss */
   .field-editing.content-form-editing {
     background-color: #F7F7F7;
     padding: 1.25rem;
@@ -44095,21 +44091,21 @@ ul.field-and-button-edit {
     -moz-border-radius: 4px;
     -webkit-border-radius: 4px;
     border-radius: 4px; }
-  /* line 1065, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1063, ../../resources/assets/sass/material/module/_forms.scss */
   .field-editing .edit-field-text {
     border: 1px solid #EFEFEF;
     padding: 0.625rem 0 0.9375rem;
     -moz-box-shadow: 1px 1px 4px #CCCCCC inset;
     -webkit-box-shadow: 1px 1px 4px #CCCCCC inset;
     box-shadow: 1px 1px 4px #CCCCCC inset; }
-  /* line 1076, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1074, ../../resources/assets/sass/material/module/_forms.scss */
   .field-editing:not(.content-form-editing) .col-equal-height.valign-bottom [type="submit"] {
     margin-bottom: 1.625rem; }
 
-/* line 1087, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1085, ../../resources/assets/sass/material/module/_forms.scss */
 ul.list-data-editing > li, ul.list-info-editing > li {
   position: relative; }
-  /* line 1090, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1088, ../../resources/assets/sass/material/module/_forms.scss */
   ul.list-data-editing > li .close, ul.list-info-editing > li .close {
     position: absolute;
     right: 10px;
@@ -44120,16 +44116,16 @@ ul.list-data-editing > li, ul.list-info-editing > li {
     font-weight: 200;
     color: #AAAAAA;
     cursor: pointer; }
-    /* line 1103, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 1101, ../../resources/assets/sass/material/module/_forms.scss */
     ul.list-data-editing > li .close:hover, ul.list-data-editing > li .close:focus, ul.list-info-editing > li .close:hover, ul.list-info-editing > li .close:focus {
       color: inherit;
       text-decoration: none; }
 
-/* line 1112, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1110, ../../resources/assets/sass/material/module/_forms.scss */
 ul.list-info-editing:not(:last-of-type) {
   padding: 0 0 0.625rem; }
 
-/* line 1120, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1118, ../../resources/assets/sass/material/module/_forms.scss */
 .editable .edit-field-button {
   min-width: 1em;
   min-height: 1em;
@@ -44187,19 +44183,19 @@ ul.list-info-editing:not(:last-of-type) {
       -moz-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
       -webkit-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
       box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0; }
-  /* line 1133, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1131, ../../resources/assets/sass/material/module/_forms.scss */
   .editable .edit-field-button.vtop, .editable #main-wrap #course-wrapper #course-content .wrapper-content-course ul.nav-interactive > li.edit-field-button, #main-wrap #course-wrapper #course-content .wrapper-content-course .editable ul.nav-interactive > li.edit-field-button {
     vertical-align: top !important; }
-  /* line 1134, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1132, ../../resources/assets/sass/material/module/_forms.scss */
   .editable .edit-field-button.vcenter {
     vertical-align: middle !important; }
-  /* line 1135, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1133, ../../resources/assets/sass/material/module/_forms.scss */
   .editable .edit-field-button.vbottom {
     vertical-align: bottom !important; }
-  /* line 1137, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1135, ../../resources/assets/sass/material/module/_forms.scss */
   .editable .edit-field-button > i {
     color: inherit; }
-/* line 1143, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1141, ../../resources/assets/sass/material/module/_forms.scss */
 .editable:hover .edit-field-button, .editable:focus .edit-field-button {
   min-width: 1em;
   min-height: 1em;
@@ -44252,7 +44248,7 @@ ul.list-info-editing:not(:last-of-type) {
       -moz-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
       -webkit-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
       box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0; }
-  /* line 1151, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1149, ../../resources/assets/sass/material/module/_forms.scss */
   .editable:hover .edit-field-button:hover, .editable:hover .edit-field-button:focus, .editable:focus .edit-field-button:hover, .editable:focus .edit-field-button:focus {
     min-width: 1em;
     min-height: 1em;
@@ -44304,39 +44300,39 @@ ul.list-info-editing:not(:last-of-type) {
         -moz-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
         -webkit-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
         box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0; }
-  /* line 1160, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1158, ../../resources/assets/sass/material/module/_forms.scss */
   .editable:hover .edit-field-button.invert-edit-button, .editable:hover .edit-field-button.invert-edit-button:hover, .editable:hover .edit-field-button.invert-edit-button:focus, .editable:focus .edit-field-button.invert-edit-button, .editable:focus .edit-field-button.invert-edit-button:hover, .editable:focus .edit-field-button.invert-edit-button:focus {
     color: white;
     border-color: white; }
-/* line 1167, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1165, ../../resources/assets/sass/material/module/_forms.scss */
 .editable .editing {
   width: 100%; }
-  /* line 1170, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1168, ../../resources/assets/sass/material/module/_forms.scss */
   .editable .editing .field-for-edit {
     display: none; }
-  /* line 1174, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1172, ../../resources/assets/sass/material/module/_forms.scss */
   .editable .editing .field-editing {
     display: block; }
-  /* line 1178, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1176, ../../resources/assets/sass/material/module/_forms.scss */
   .editable .editing .close {
     display: inline-block;
     visibility: visible; }
 
-/* line 1187, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1185, ../../resources/assets/sass/material/module/_forms.scss */
 .wrapper-image-edit, .wrapper-video-edit {
   overflow: hidden;
   position: relative; }
-  /* line 1192, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1190, ../../resources/assets/sass/material/module/_forms.scss */
   .wrapper-image-edit:hover .edit-photo, .wrapper-image-edit:hover .change-photo, .wrapper-image-edit:hover .edit-video, .wrapper-image-edit:hover .change-video, .wrapper-image-edit:focus .edit-photo, .wrapper-image-edit:focus .change-photo, .wrapper-image-edit:focus .edit-video, .wrapper-image-edit:focus .change-video, .wrapper-image-edit.qq-upload-drop-area-active .edit-photo, .wrapper-image-edit.qq-upload-drop-area-active .change-photo, .wrapper-image-edit.qq-upload-drop-area-active .edit-video, .wrapper-image-edit.qq-upload-drop-area-active .change-video, .wrapper-video-edit:hover .edit-photo, .wrapper-video-edit:hover .change-photo, .wrapper-video-edit:hover .edit-video, .wrapper-video-edit:hover .change-video, .wrapper-video-edit:focus .edit-photo, .wrapper-video-edit:focus .change-photo, .wrapper-video-edit:focus .edit-video, .wrapper-video-edit:focus .change-video, .wrapper-video-edit.qq-upload-drop-area-active .edit-photo, .wrapper-video-edit.qq-upload-drop-area-active .change-photo, .wrapper-video-edit.qq-upload-drop-area-active .edit-video, .wrapper-video-edit.qq-upload-drop-area-active .change-video {
     clip: auto;
     filter: progid:DXImageTransform.Microsoft.Alpha(enabled=false);
     opacity: 1; }
-  /* line 1198, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1196, ../../resources/assets/sass/material/module/_forms.scss */
   .wrapper-image-edit > img, .wrapper-video-edit > img {
     width: 100%;
     height: auto; }
 
-/* line 1204, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1202, ../../resources/assets/sass/material/module/_forms.scss */
 .edit-photo, .change-photo, .edit-video, .change-video {
   text-transform: none;
   position: absolute;
@@ -44352,33 +44348,33 @@ ul.list-info-editing:not(:last-of-type) {
   -o-transition: all 0.3s ease;
   -webkit-transition: all 0.3s ease;
   transition: all 0.3s ease; }
-  /* line 1218, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1216, ../../resources/assets/sass/material/module/_forms.scss */
   .edit-photo.icon-circle, .change-photo.icon-circle, .edit-video.icon-circle, .change-video.icon-circle {
     width: auto;
     height: auto;
     left: 50%;
     bottom: 6px;
     margin-left: -0.5em; }
-  /* line 1226, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1224, ../../resources/assets/sass/material/module/_forms.scss */
   .edit-photo:hover, .change-photo:hover, .edit-video:hover, .change-video:hover {
     background-color: rgba(0, 0, 0, 0.7); }
-  /* line 1230, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1228, ../../resources/assets/sass/material/module/_forms.scss */
   .edit-photo .editing-photo-message, .edit-photo .editing-video-message, .change-photo .editing-photo-message, .change-photo .editing-video-message, .edit-video .editing-photo-message, .edit-video .editing-video-message, .change-video .editing-photo-message, .change-video .editing-video-message {
     display: none; }
-  /* line 1235, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1233, ../../resources/assets/sass/material/module/_forms.scss */
   .edit-photo.change-photo span, .edit-photo.change-video span, .change-photo.change-photo span, .change-photo.change-video span, .edit-video.change-photo span, .edit-video.change-video span, .change-video.change-photo span, .change-video.change-video span {
     display: none; }
-  /* line 1238, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1236, ../../resources/assets/sass/material/module/_forms.scss */
   .edit-photo.change-photo .editing-photo-message, .edit-photo.change-photo .editing-video-message, .edit-photo.change-video .editing-photo-message, .edit-photo.change-video .editing-video-message, .change-photo.change-photo .editing-photo-message, .change-photo.change-photo .editing-video-message, .change-photo.change-video .editing-photo-message, .change-photo.change-video .editing-video-message, .edit-video.change-photo .editing-photo-message, .edit-video.change-photo .editing-video-message, .edit-video.change-video .editing-photo-message, .edit-video.change-video .editing-video-message, .change-video.change-photo .editing-photo-message, .change-video.change-photo .editing-video-message, .change-video.change-video .editing-photo-message, .change-video.change-video .editing-video-message {
     display: inline-block; }
 
-/* line 1248, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1246, ../../resources/assets/sass/material/module/_forms.scss */
 .ui-spinner {
   width: 100%;
   display: block;
   background-color: #FFFFFF;
   margin: 0 0 15px 0; }
-  /* line 1254, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1252, ../../resources/assets/sass/material/module/_forms.scss */
   .ui-spinner .ui-spinner-input {
     margin-bottom: 0px;
     border: none;
@@ -44388,31 +44384,31 @@ ul.list-info-editing:not(:last-of-type) {
     -moz-box-sizing: border-box;
     -webkit-box-sizing: border-box;
     box-sizing: border-box; }
-  /* line 1263, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1261, ../../resources/assets/sass/material/module/_forms.scss */
   .ui-spinner.error {
     border: 1px solid #F44336; }
-    /* line 1266, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 1264, ../../resources/assets/sass/material/module/_forms.scss */
     .ui-spinner.error input {
       margin-bottom: 0 !important;
       -moz-box-shadow: none;
       -webkit-box-shadow: none;
       box-shadow: none; }
-  /* line 1272, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1270, ../../resources/assets/sass/material/module/_forms.scss */
   .ui-spinner .spinner-currency {
     text-align: right;
     padding-right: 1.625rem; }
-  /* line 1277, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1275, ../../resources/assets/sass/material/module/_forms.scss */
   .ui-spinner .ui-icon-triangle-1-n {
     background-position: 0px 0px; }
-  /* line 1280, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1278, ../../resources/assets/sass/material/module/_forms.scss */
   .ui-spinner .ui-icon-triangle-1-s {
     background-position: -65px 0px; }
 
-/* line 1289, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1287, ../../resources/assets/sass/material/module/_forms.scss */
 .crop-load-img {
   margin-top: 0.9375rem; }
 
-/* line 1292, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1290, ../../resources/assets/sass/material/module/_forms.scss */
 .crop-preview-img-product, .crop-preview-img {
   position: relative;
   width: 100%;
@@ -44423,7 +44419,7 @@ ul.list-info-editing:not(:last-of-type) {
   margin-left: auto;
   margin-right: auto; }
 
-/* line 1304, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1302, ../../resources/assets/sass/material/module/_forms.scss */
 .crop-preview-avatar {
   margin-top: 0.9375rem;
   width: 240px;
@@ -44432,23 +44428,23 @@ ul.list-info-editing:not(:last-of-type) {
   margin-left: auto;
   margin-right: auto; }
 
-/* line 1314, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1312, ../../resources/assets/sass/material/module/_forms.scss */
 .crop-avatar-img {
   margin-top: 0.75rem; }
-  /* line 1317, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1315, ../../resources/assets/sass/material/module/_forms.scss */
   .crop-avatar-img > * {
     margin-left: auto;
     margin-right: auto; }
 
-/* line 1324, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1322, ../../resources/assets/sass/material/module/_forms.scss */
 .crop-project-img {
   margin-top: 0.9375rem; }
 
-/* line 1329, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1327, ../../resources/assets/sass/material/module/_forms.scss */
 .video-content-preview {
   position: relative;
   background-color: #F7F7F7; }
-  /* line 1333, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1331, ../../resources/assets/sass/material/module/_forms.scss */
   .video-content-preview .icon-placeholder {
     position: absolute;
     top: 50%;
@@ -44458,17 +44454,17 @@ ul.list-info-editing:not(:last-of-type) {
     font-size: 11.25rem;
     color: #E5E5E5; }
 
-/* line 1348, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1346, ../../resources/assets/sass/material/module/_forms.scss */
 .image-thumbnail-preview {
   background-color: #F7F7F7;
   min-height: 18.3125rem; }
-  /* line 1352, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1350, ../../resources/assets/sass/material/module/_forms.scss */
   .image-thumbnail-preview img {
     position: relative;
     width: 100%;
     height: auto;
     z-index: 2; }
-  /* line 1359, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1357, ../../resources/assets/sass/material/module/_forms.scss */
   .image-thumbnail-preview .icon-placeholder {
     position: absolute;
     top: 50%;
@@ -44478,43 +44474,43 @@ ul.list-info-editing:not(:last-of-type) {
     font-size: 11.25rem;
     color: #E5E5E5; }
 
-/* line 1378, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1376, ../../resources/assets/sass/material/module/_forms.scss */
 .chosen-container {
   margin-bottom: 1rem; }
-  /* line 1393, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1391, ../../resources/assets/sass/material/module/_forms.scss */
   .chosen-container.chosen-container-active.chosen-with-drop .chosen-default span {
     color: #3199D3;
     font-family: "San Francisco", "Helvetica Neue", Helvetica, Roboto, Arial, sans-serif;
     font-weight: 500;
     font-size: 0.875rem; }
-  /* line 1403, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1401, ../../resources/assets/sass/material/module/_forms.scss */
   .chosen-container.chosen-container-active.chosen-with-drop .chosen-choices, .chosen-container.chosen-container-active.chosen-with-drop .chosen-single {
     border: none;
     -moz-box-shadow: 0px 3px 8px rgba(0, 0, 0, 0.4);
     -webkit-box-shadow: 0px 3px 8px rgba(0, 0, 0, 0.4);
     box-shadow: 0px 3px 8px rgba(0, 0, 0, 0.4);
     background-image: none; }
-    /* line 1408, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 1406, ../../resources/assets/sass/material/module/_forms.scss */
     .chosen-container.chosen-container-active.chosen-with-drop .chosen-choices:hover, .chosen-container.chosen-container-active.chosen-with-drop .chosen-choices:focus, .chosen-container.chosen-container-active.chosen-with-drop .chosen-single:hover, .chosen-container.chosen-container-active.chosen-with-drop .chosen-single:focus {
       background: #FFFFFF; }
-  /* line 1414, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1412, ../../resources/assets/sass/material/module/_forms.scss */
   .chosen-container.chosen-container-active.chosen-with-drop .chosen-single .search-choice-close {
     display: none; }
-  /* line 1418, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1416, ../../resources/assets/sass/material/module/_forms.scss */
   .chosen-container.chosen-container-active.chosen-with-drop .chosen-single div {
     display: none; }
-  /* line 1423, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1421, ../../resources/assets/sass/material/module/_forms.scss */
   .chosen-container.chosen-container-active.chosen-with-drop .chosen-drop {
     filter: progid:DXImageTransform.Microsoft.Alpha(enabled=false);
     opacity: 1; }
-  /* line 1430, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1428, ../../resources/assets/sass/material/module/_forms.scss */
   .chosen-container .chosen-default span {
     text-transform: none;
     color: #9e9e9e;
     font-family: "San Francisco", "Helvetica Neue", Helvetica, Roboto, Arial, sans-serif;
     font-weight: 200;
     font-size: 0.875rem !important; }
-  /* line 1441, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1439, ../../resources/assets/sass/material/module/_forms.scss */
   .chosen-container .chosen-choices, .chosen-container .chosen-single {
     border: none;
     -moz-border-radius: 0px;
@@ -44532,41 +44528,41 @@ ul.list-info-editing:not(:last-of-type) {
     -webkit-transition: all 0.3s ease-in-out;
     -webkit-transition-delay: 0s;
     transition: all 0.3s ease-in-out 0s; }
-    /* line 1456, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 1454, ../../resources/assets/sass/material/module/_forms.scss */
     .chosen-container .chosen-choices:hover, .chosen-container .chosen-choices:focus, .chosen-container .chosen-single:hover, .chosen-container .chosen-single:focus {
       background: #FFFFFF !important; }
-    /* line 1462, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 1460, ../../resources/assets/sass/material/module/_forms.scss */
     .chosen-container .chosen-choices li.search-field input[type="text"], .chosen-container .chosen-single li.search-field input[type="text"] {
       font-family: "San Francisco", "Helvetica Neue", Helvetica, Roboto, Arial, sans-serif;
       font-weight: 200;
       font-size: 0.875rem !important;
       text-transform: none;
       color: #9e9e9e !important; }
-    /* line 1474, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 1472, ../../resources/assets/sass/material/module/_forms.scss */
     .error .chosen-container .chosen-choices, .error .chosen-container .chosen-single {
       border: 1px solid #F44336; }
-  /* line 1479, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1477, ../../resources/assets/sass/material/module/_forms.scss */
   .chosen-container .chosen-choices {
     padding-top: 0.5rem;
     padding-bottom: 0.5rem; }
-  /* line 1485, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1483, ../../resources/assets/sass/material/module/_forms.scss */
   .chosen-container .chosen-single {
     line-height: 1.5;
     padding: 0.5rem;
     height: auto; }
-    /* line 1490, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 1488, ../../resources/assets/sass/material/module/_forms.scss */
     .chosen-container .chosen-single b {
       background-position: 0 0.625rem !important; }
-    /* line 1494, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 1492, ../../resources/assets/sass/material/module/_forms.scss */
     .chosen-container .chosen-single .search-choice-close {
       background-image: url("../img/chosen-sprite.png");
       top: 0.875rem;
       right: 1.6875rem;
       cursor: pointer; }
-    /* line 1502, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 1500, ../../resources/assets/sass/material/module/_forms.scss */
     .chosen-container .chosen-single div b {
       background-image: url("../img/chosen-sprite.png"); }
-  /* line 1508, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1506, ../../resources/assets/sass/material/module/_forms.scss */
   .chosen-container .chosen-drop {
     border: none;
     filter: progid:DXImageTransform.Microsoft.Alpha(Opacity=0);
@@ -44587,33 +44583,33 @@ ul.list-info-editing:not(:last-of-type) {
     -webkit-transition: opacity 0.2s ease-out;
     -webkit-transition-delay: 0s;
     transition: opacity 0.2s ease-out 0s; }
-    /* line 1516, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 1514, ../../resources/assets/sass/material/module/_forms.scss */
     .chosen-container .chosen-drop ul.chosen-results {
       padding: 0;
       margin: 0; }
-      /* line 1520, ../../resources/assets/sass/material/module/_forms.scss */
+      /* line 1518, ../../resources/assets/sass/material/module/_forms.scss */
       .chosen-container .chosen-drop ul.chosen-results li {
         padding: 0.5rem;
         color: #3199D3;
         font-weight: 500;
         font-size: 0.875rem; }
-        /* line 1528, ../../resources/assets/sass/material/module/_forms.scss */
+        /* line 1526, ../../resources/assets/sass/material/module/_forms.scss */
         .chosen-container .chosen-drop ul.chosen-results li.highlighted {
           background: #EEEEEE;
           color: #3199D3; }
-  /* line 1536, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1534, ../../resources/assets/sass/material/module/_forms.scss */
   .chosen-container .chosen-search input[type=text] {
     background-image: url("../img/chosen-sprite-png"); }
 
-/* line 1542, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1540, ../../resources/assets/sass/material/module/_forms.scss */
 .select2-container {
   width: 100% !important; }
-  /* line 1545, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1543, ../../resources/assets/sass/material/module/_forms.scss */
   .select2-container + label {
     position: absolute;
     top: -14px;
     font-size: 0.8rem; }
-  /* line 1551, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1549, ../../resources/assets/sass/material/module/_forms.scss */
   .select2-container.select2 {
     margin: 0 0 15px 0;
     border: none;
@@ -44625,15 +44621,15 @@ ul.list-info-editing:not(:last-of-type) {
     -moz-box-shadow: none;
     -webkit-box-shadow: none;
     box-shadow: none; }
-    /* line 1560, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 1558, ../../resources/assets/sass/material/module/_forms.scss */
     .select2-container.select2:hover, .select2-container.select2:focus {
       background-color: transparent;
       outline: none; }
-    /* line 1565, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 1563, ../../resources/assets/sass/material/module/_forms.scss */
     .error .select2-container.select2 {
       border-bottom: 1px solid #F44336;
       box-shadow: 0 1px 0 0 #F44336; }
-  /* line 1571, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1569, ../../resources/assets/sass/material/module/_forms.scss */
   .select2-container .select2-selection {
     border: none;
     padding: 0;
@@ -44644,7 +44640,7 @@ ul.list-info-editing:not(:last-of-type) {
     cursor: pointer;
     outline: none;
     font-size: 0.875rem; }
-    /* line 1584, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 1582, ../../resources/assets/sass/material/module/_forms.scss */
     .select2-container .select2-selection .select2-selection__rendered {
       line-height: inherit;
       height: inherit;
@@ -44652,19 +44648,19 @@ ul.list-info-editing:not(:last-of-type) {
       color: #2E2E2E !important;
       padding-left: 0;
       font: inherit; }
-      /* line 1592, ../../resources/assets/sass/material/module/_forms.scss */
+      /* line 1590, ../../resources/assets/sass/material/module/_forms.scss */
       .select2-container .select2-selection .select2-selection__rendered .select2-selection__placeholder {
         text-transform: inherit;
         color: inherit;
         font: inherit; }
-    /* line 1599, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 1597, ../../resources/assets/sass/material/module/_forms.scss */
     .select2-container .select2-selection .select2-selection__arrow {
       color: #000000;
       height: 2.5rem; }
-      /* line 1603, ../../resources/assets/sass/material/module/_forms.scss */
+      /* line 1601, ../../resources/assets/sass/material/module/_forms.scss */
       .select2-container .select2-selection .select2-selection__arrow > b {
         border-color: #000000 transparent transparent; }
-  /* line 1607, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1605, ../../resources/assets/sass/material/module/_forms.scss */
   .select2-container .select2-dropdown {
     border: none;
     filter: progid:DXImageTransform.Microsoft.Alpha(Opacity=0);
@@ -44682,7 +44678,7 @@ ul.list-info-editing:not(:last-of-type) {
     -webkit-transition: opacity 0.2s ease-out;
     -webkit-transition-delay: 0s;
     transition: opacity 0.2s ease-out 0s; }
-    /* line 1615, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 1613, ../../resources/assets/sass/material/module/_forms.scss */
     .select2-container .select2-dropdown .select2-search .select2-search__field {
       display: block;
       margin-bottom: 0;
@@ -44695,7 +44691,7 @@ ul.list-info-editing:not(:last-of-type) {
       padding: 0.5rem 0;
       font-family: "San Francisco", "Helvetica Neue", Helvetica, Roboto, Arial, sans-serif;
       font-size: 0.875rem; }
-    /* line 1635, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 1633, ../../resources/assets/sass/material/module/_forms.scss */
     .select2-container .select2-dropdown .select2-results ul.select2-results__options li.select2-results__option {
       display: block;
       color: #3199D3;
@@ -44705,52 +44701,52 @@ ul.list-info-editing:not(:last-of-type) {
       color: #3199D3;
       font-weight: 300;
       font-size: 1rem; }
-      /* line 1647, ../../resources/assets/sass/material/module/_forms.scss */
+      /* line 1645, ../../resources/assets/sass/material/module/_forms.scss */
       .select2-container .select2-dropdown .select2-results ul.select2-results__options li.select2-results__option.select2-results__option--highlighted {
         background: #F7F7F7;
         color: #3199D3; }
-      /* line 1652, ../../resources/assets/sass/material/module/_forms.scss */
+      /* line 1650, ../../resources/assets/sass/material/module/_forms.scss */
       .select2-container .select2-dropdown .select2-results ul.select2-results__options li.select2-results__option[aria-selected="true"] {
         background: #eaeaea; }
-      /* line 1656, ../../resources/assets/sass/material/module/_forms.scss */
+      /* line 1654, ../../resources/assets/sass/material/module/_forms.scss */
       .select2-container .select2-dropdown .select2-results ul.select2-results__options li.select2-results__option.select2-results__message {
         color: #b6b6b6;
         font-style: italic; }
-  /* line 1665, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1663, ../../resources/assets/sass/material/module/_forms.scss */
   .select2-container.select2-container--open {
     background-color: #fff;
     min-width: 100%;
     width: auto !important; }
-    /* line 1670, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 1668, ../../resources/assets/sass/material/module/_forms.scss */
     .select2-container.select2-container--open:hover, .select2-container.select2-container--open:focus {
       background-color: #FFFFFF; }
-    /* line 1674, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 1672, ../../resources/assets/sass/material/module/_forms.scss */
     .select2-container.select2-container--open.select2-container--below {
       border: none;
       -moz-box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.2);
       -webkit-box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.2);
       box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.2); }
-    /* line 1678, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 1676, ../../resources/assets/sass/material/module/_forms.scss */
     .select2-container.select2-container--open.select2-container--above {
       -moz-box-shadow: 0px -2px 5px rgba(0, 0, 0, 0.2);
       -webkit-box-shadow: 0px -2px 5px rgba(0, 0, 0, 0.2);
       box-shadow: 0px -2px 5px rgba(0, 0, 0, 0.2); }
-    /* line 1682, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 1680, ../../resources/assets/sass/material/module/_forms.scss */
     .select2-container.select2-container--open .select2-dropdown {
       min-width: auto;
       filter: progid:DXImageTransform.Microsoft.Alpha(enabled=false);
       opacity: 1; }
-      /* line 1686, ../../resources/assets/sass/material/module/_forms.scss */
+      /* line 1684, ../../resources/assets/sass/material/module/_forms.scss */
       .select2-container.select2-container--open .select2-dropdown.select2-dropdown--below {
         -moz-box-shadow: 0px 3px 3px rgba(0, 0, 0, 0.2);
         -webkit-box-shadow: 0px 3px 3px rgba(0, 0, 0, 0.2);
         box-shadow: 0px 3px 3px rgba(0, 0, 0, 0.2); }
-      /* line 1689, ../../resources/assets/sass/material/module/_forms.scss */
+      /* line 1687, ../../resources/assets/sass/material/module/_forms.scss */
       .select2-container.select2-container--open .select2-dropdown.select2-dropdown--above {
         -moz-box-shadow: 0px -3px 3px rgba(0, 0, 0, 0.2);
         -webkit-box-shadow: 0px -3px 3px rgba(0, 0, 0, 0.2);
         box-shadow: 0px -3px 3px rgba(0, 0, 0, 0.2); }
-    /* line 1694, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 1692, ../../resources/assets/sass/material/module/_forms.scss */
     .select2-container.select2-container--open .select2-selection__rendered {
       color: #3199D3;
       line-height: 22px;
@@ -44759,27 +44755,27 @@ ul.list-info-editing:not(:last-of-type) {
       font-weight: 300;
       font-size: 1rem;
       color: rgba(0, 0, 0, 0.3) !important; }
-    /* line 1706, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 1704, ../../resources/assets/sass/material/module/_forms.scss */
     .select2-container.select2-container--open .select2-selection__arrow {
       display: none; }
   @media only screen and (min-width: 40.0625em) {
-    /* line 1712, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 1710, ../../resources/assets/sass/material/module/_forms.scss */
     .select2-container.select2-container--open {
       max-width: 40rem; }
-      /* line 1715, ../../resources/assets/sass/material/module/_forms.scss */
+      /* line 1713, ../../resources/assets/sass/material/module/_forms.scss */
       .select2-container.select2-container--open .select2-dropdown {
         width: auto !important;
         max-width: 40rem; } }
   @media only screen and (min-width: 61.3125em) {
-    /* line 1723, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 1721, ../../resources/assets/sass/material/module/_forms.scss */
     .select2-container.select2-container--open {
       max-width: 50rem; }
-      /* line 1726, ../../resources/assets/sass/material/module/_forms.scss */
+      /* line 1724, ../../resources/assets/sass/material/module/_forms.scss */
       .select2-container.select2-container--open .select2-dropdown {
         width: auto !important;
         max-width: 50rem; } }
 
-/* line 1738, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1736, ../../resources/assets/sass/material/module/_forms.scss */
 .select-wrapper.select-ordering input.select-dropdown, .select2-container.select-ordering input.select-dropdown {
   margin-bottom: 0px;
   background-color: #FFFFFF;
@@ -44794,12 +44790,12 @@ ul.list-info-editing:not(:last-of-type) {
   -moz-box-shadow: 0px 2px 2px rgba(0, 0, 0, 0.2);
   -webkit-box-shadow: 0px 2px 2px rgba(0, 0, 0, 0.2);
   box-shadow: 0px 2px 2px rgba(0, 0, 0, 0.2); }
-/* line 1748, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1746, ../../resources/assets/sass/material/module/_forms.scss */
 .select-wrapper.select-ordering .caret, .select2-container.select-ordering .caret {
   z-index: 10;
   right: 10px; }
 
-/* line 1760, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1758, ../../resources/assets/sass/material/module/_forms.scss */
 .noUi-target .range-label {
   padding: 0px 10px;
   text-align: center;
@@ -44813,12 +44809,12 @@ ul.list-info-editing:not(:last-of-type) {
   -ms-transform-origin: -50% -50%;
   -webkit-transform-origin: -50% -50%;
   transform-origin: -50% -50%; }
-  /* line 1768, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1766, ../../resources/assets/sass/material/module/_forms.scss */
   .noUi-target .range-label span {
     position: static;
     font-size: 13px;
     font-weight: 500; }
-/* line 1778, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1776, ../../resources/assets/sass/material/module/_forms.scss */
 .noUi-target .noUi-active .range-label {
   -moz-border-radius: 15px;
   -webkit-border-radius: 15px;
@@ -44833,7 +44829,7 @@ ul.list-info-editing:not(:last-of-type) {
   height: auto;
   min-width: 30px;
   min-height: none; }
-  /* line 1788, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1786, ../../resources/assets/sass/material/module/_forms.scss */
   .noUi-target .noUi-active .range-label:after {
     content: '';
     border: 10px solid transparent;
@@ -46241,10 +46237,10 @@ ul.list-info-editing:not(:last-of-type) {
       text-decoration: none;
       text-decoration: underline;
       cursor: auto; }
-      /* line 18, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+      /* line 18, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
       .wysiwyg-container .wysiwyg-editor a:visited, .wysiwyg-container .wysiwyg-editor .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:visited, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .wysiwyg-container .wysiwyg-editor a:visited {
         color: #3199D3; }
-      /* line 4, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+      /* line 4, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
       .wysiwyg-container .wysiwyg-editor a:hover, .wysiwyg-container .wysiwyg-editor .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:hover, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .wysiwyg-container .wysiwyg-editor a:hover, .wysiwyg-container .wysiwyg-editor a:focus, .wysiwyg-container .wysiwyg-editor .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:focus, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .wysiwyg-container .wysiwyg-editor a:focus {
         text-decoration: underline; }
   /* line 200, ../../resources/assets/sass/material/module/_editors.scss */

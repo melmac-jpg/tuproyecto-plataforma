@@ -6,6 +6,8 @@ use Zizaco\Entrust\EntrustRole;
 
 use Config;
 
+use App\Modulo;
+
 class Rol extends EntrustRole {
 
 	public static function getRole($role) {
@@ -55,6 +57,6 @@ class Rol extends EntrustRole {
      */
     public function perms()
     {
-        return $this->belongsToMany(Config::get('entrust.permission'), Config::get('entrust.permission_role_table'), 'role_id', 'permission_id');
+        return $this->belongsToMany(config('entrust.permission'), config('entrust.permission_role_table'), 'role_id', 'permission_id')->join('seguridad.modulo', 'modulo.codigo_modulo', '=', 'permiso_rol.codigo_modulo')->where('codigo_tipo_modulo', Modulo::getTypeModule('platform'));
     }
 }

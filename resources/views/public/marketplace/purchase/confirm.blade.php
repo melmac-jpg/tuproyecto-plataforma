@@ -20,7 +20,7 @@
 				<li>
 					<h4 class="sky-blue-text thin-header">
 						<i class="mdi mdi-barcode-scan mdi-36 vcenter gray-light"></i>
-						Producto
+						{{ transtp('marketplace.purchase.product') }}
 					</h4>
 					<ul class="inline-list-grid products-detail-purchase">
 						<li class="has-image">

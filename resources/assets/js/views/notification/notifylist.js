@@ -151,7 +151,7 @@ window.app || (window.app = {});
 		*/
 		onOpened: function (e) {
 
-			console.log( 'onOpened::', e );
+			// console.log( 'onOpened::', e );
 
 			this.$el.siblings('.notification-notify')
 					.find('.quantity-value')
