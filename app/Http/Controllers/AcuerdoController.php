@@ -107,7 +107,6 @@ class AcuerdoController extends Controller
 						$activityAgreement->resp_proveedor_actividad = $act_agreement['resp_actividad_acuerdo'] == 'resp_proveedor_actividad' ? true : false;
 						$activityAgreement->fecha_inicial_actividad_acuerdo = $act_agreement['fecha_inicial_actividad_acuerdo'];
 						$activityAgreement->fecha_final_actividad_acuerdo = $act_agreement['fecha_final_actividad_acuerdo'];
-
 						$activityAgreement->save();
 					}
 
@@ -324,6 +323,8 @@ class AcuerdoController extends Controller
 
 						// Insert member to agreement work team
 						$memberWorkteamAgreement = new UsuarioEmpresario();
+						$memberWorkteamAgreement->codigo_acuerdo_compra = $purchaseAgreement->codigo_acuerdo_compra;
+						$memberWorkteamAgreement->codigo_estado = Estado::getState('active');
 						$memberWorkteamAgreement->nombre_usuario_empresario = $member_workteam_agreement['nombre_usuario_empresario'];
 						$memberWorkteamAgreement->cargo_usuario_empresario = $member_workteam_agreement['cargo_usuario_empresario'];
 						$memberWorkteamAgreement->correo_usuario_empresario = $member_workteam_agreement['correo_usuario_empresario'];
@@ -397,6 +398,7 @@ class AcuerdoController extends Controller
 
 		        // Agreement confirm
 		        $agreement->codigo_estado = Estado::getState('confirm');
+				$agreement->fecha_acuerdo_aceptacion_compra = date('Y-m-d H:m:s');
 		        $agreement->save();
 
 				// Commit Transaction

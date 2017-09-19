@@ -196,7 +196,7 @@
 							@endif
 
 							{{-- content create seller --}}
-							@if( Auth::check() && Auth::user()->hasRole(['seller']) === false )
+							@if( Auth::check() && Auth::user()->hasRole(['seller']) === false && App\RegistroSesion::institution()->registro_marketplace)
 								<div id="content-create-seller">
 									<div class="row">
 										<div class="small-12 columns">
@@ -720,7 +720,7 @@
 							<div class="card-content product-info-detail info-product-detail">
 								<ul class="product-list-info no-bullet">
 									<li>
-										<h6 class="dark-text bold-header">Descripción de producto</h6>
+										<h6 class="dark-text bold-header">{{ transtp('marketplace.product.abstract') }}</h6>
 										<div id="product-summary-container" class="editable-item">
 											{{-- Render info summary --}}
 										</div>
@@ -953,7 +953,7 @@
 													<i class="mdi mdi-clock mdi-24 sky-blue vcenter"></i>
 												</li>
 												<li>
-													<span class="gray-dark-text text-sm linear-span vcenter-text">Esperando aprobación de la institución</span>
+													<span class="gray-dark-text text-sm linear-span vcenter-text">{{ transtp('marketplace.agreement.waitconfirmation', ['institution' => App\RegistroSesion::getInstitutionName()]) }}</span>
 												</li>
 											<% } else if(state_agreement === window._tp.getState['confirmed']) { %>
 												<li class="has-image">

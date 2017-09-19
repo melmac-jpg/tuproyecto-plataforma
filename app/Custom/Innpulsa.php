@@ -24,7 +24,7 @@ class Innpulsa
 
 	public static $evaluation_challenge_1_2 = 9;
 
-	public static $fields_validation = ['precio_producto', 'descripcion_producto', 'modalidad_prestacion_servicio', 'codigo_categoria_prod_insti'];
+	public static $fields_validation = ['precio_producto', 'resumen_producto', 'modalidad_prestacion_servicio', 'codigo_categoria_prod_insti'];
 
 	/**
 	 * Custom actions send mail challenge.
@@ -246,17 +246,17 @@ class Innpulsa
 		{
 			// Carta no pasan
 			$texto_carta = sprintf($carta, $founder->nombre_usuario, '
-				<p class="lighter-text">En esta ocasión, el área de Innovación y Emprendimiento de iNNpulsa Colombia te informa que <strong>no has sido seleccionado(a)</strong> para participar en el segundo reto "Conversa con expertos". Sin embargo, tienes en tus manos algunos consejos de acuerdo a las respuestas que nos diste en el primer reto "Conozcámonos", que esperamos sean de gran utilidad.</p>
+				<p class="lighter-text">En esta ocasión, el área emprendimiento de iNNpulsa Colombia te informa que <strong>no has sido seleccionado(a)</strong> para participar en el segundo reto "Conversa con expertos". Sin embargo, tienes en tus manos algunos consejos de acuerdo a las respuestas que nos diste en el primer reto "Conozcámonos", que esperamos sean de gran utilidad.</p>
 
 				<p class="lighter-text">Que puedes hacer ahora:</p>
 
 				<ul class="disc">
 					<li>Seguir los consejos que te entrega ALDEA <span class="text-sm">(Ver sección Diagnóstico)</span>.</li>
 					<li>Desarrollar los cursos virtuales de nuestros aliados y conocer la oferta pública de programas para el fomento empresarial <span class="text-sm">(Ver sección Oportunidades)</span>.</li>
-					<li>Profundizar en las finanzas de tu negocio <span class="text-sm">(Ver sección Análisis Financiero)</span>.</li>
+					<li>Profundizar en las finanzas de tu negocio.</li>
 				</ul>
 				<br/>
-				<p class="lighter-text">Recuerda que puedes volver a presentarte tres (3) meses después de haber diligenciado el primer formulario. Gracias por mostrar interés en ser parte de ALDEA. ¡Recuerda que eres el motor de nuestra organización!</p>',
+				<p class="lighter-text">Gracias por mostrar interés en ser parte de ALDEA. ¡Recuerda que eres el motor de nuestra organización!</p>',
 
 				'<hr class="no-margin">
 				<div class="inner-section-program-review">
@@ -307,14 +307,14 @@ class Innpulsa
 			// Avanzan a segunda fase
 			$texto_respuesta = '';
 			$texto_carta = sprintf($carta, $founder->nombre_usuario, '
-				<p class="lighter-text">El área de Innovación y Emprendimiento de iNNpulsa Colombia te informa que <strong>has sido seleccionado(a)</strong> para participar en el segundo reto "Conversemos con expertos". Tienes en tus manos algunos consejos de acuerdo a las respuestas que nos diste en el primer reto "Conozcámonos", que esperamos sean de gran utilidad.</p>
+				<p class="lighter-text">El área de emprendimiento de iNNpulsa Colombia te informa que <strong>has sido seleccionado(a)</strong> para participar en el segundo reto "Conversemos con expertos". Tienes en tus manos algunos consejos de acuerdo a las respuestas que nos diste en el primer reto "Conozcámonos", que esperamos sean de gran utilidad.</p>
 
 				<p class="lighter-text">Que puedes hacer ahora:</p>
 
 				<ul class="disc">
 					<li>Seguir los consejos que te entrega ALDEA <span class="text-sm">(Ver sección Diagnóstico)</span>.</li>
 					<li>Desarrollar los cursos virtuales de nuestros aliados y conocer la oferta pública de programas para el fomento empresarial <span class="text-sm">(Ver sección Oportunidades)</span>.</li>
-					<li>Profundizar en las finanzas de tu negocio <span class="text-sm">(Ver sección Análisis Financiero)</span>.</li>
+					<li>Profundizar en las finanzas de tu negocio.</li>
 				</ul>
 				<br/>
 				<p class="lighter-text">En un plazo máximo de 60 días estaremos en contacto contigo para indicarte lugar, fecha y hora de tu cita para conversar con expertos, el segundo reto de Aldea, en el que tendrás la oportunidad de competir para ganarte una llave de acceso a servicios especializados.</p>',

@@ -377,10 +377,5 @@
 				</div>
 			</div>
 		</footer>
-
-
-		{{-- Templates Js --}}
-		@include('layout.core.templates')
-
 	</div>
 @stop

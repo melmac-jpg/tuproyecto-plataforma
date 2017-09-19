@@ -2,7 +2,7 @@
 
 return [
 	'mail.subject' => 'Confirmación Inscripción Primer Reto',
-	'mail.body' => 'Acabas de completar el formulario de inscripción. Bienvenido a ALDEA, emprendamos juntos una Aventura que nos conecta. <br /> En los próximos días nos pondremos en contacto contigo.
+	'mail.body' => 'Acabas de completar el formulario de inscripción. Bienvenido a ALDEA, emprendamos juntos una Aventura que nos conecta.<br/>En un plazo aproximado de 60 días nos pondremos en contacto contigo y te comunicaremos el resultado de tu postulación.
 	<br/><br/>
 	Gracias por hacer parte de las empresas que construyen el futuro del país.',
 
@@ -38,6 +38,10 @@ return [
 	'marketplace' => [
 		'products' => 'Mis Servicios',
 
+		'product' => [
+			'abstract' => 'Descripción del servicio'
+		],
+
 		'agreement' => [
 			'create' => 'El acuerdo de compra de servicio se ha registrado, ahora debes esperar a que el empresario realice algún comentario (si lo tiene) o acepte el acuerdo para comenzar a trabajar en tu servicio. Recibirás una notificación en tu correo cuando esto ocurra.',
 			'confirmed' => 'Has aceptado el acuerdo de negociación enviado por el asesor, ahora debes esperar a que iNNpulsa Colombia revise y apruebe el acuerdo. Recibirás una notificación a tu correo electrónico cuando esto ocurra',
@@ -45,10 +49,13 @@ return [
 		],
 
 		'purchase' => [
-			'seller' => 'Datos del asesor'
+			'seller' => 'Datos del asesor',
+			'instructions' => 'Solo debes comunicarte con tu asesor para acordar el pago y el envío.',
+			'product' => 'Servicio'
 		],
 
 		'offer' => [
+			'confirmation' => 'Recuerda: Una vez ofertado el servicio no podrá ser modificado el valor.',
 			'instructions' => 'Recibirás una notificación cuando el asesor acepte o rechace tu oferta.',
 		],
 

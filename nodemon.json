@@ -20,7 +20,9 @@
   	"storage/logs/laravel.log"
   ],
   "watch": [
-  	"resources/assets/js/pages/"
+  	"resources/assets/js/pages/",
+  	"resources/assets/js/stores/",
+  	"resources/server/"
   ],
   "delay": "1000"
 }
