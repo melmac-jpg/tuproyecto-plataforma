@@ -713,6 +713,7 @@ PATHS.copy[libsPath +'/mediaelement/build/*.{png,gif}'] = elixir.config.publicPa
 //move jQuery ui images to public/img/jquery-ui/ directory
 PATHS.copy[libsPath +'/jquery-ui/themes/base/images/**.png'] = elixir.config.publicPath +'/img/jquery.ui/';
 
+PATHS.copy[libsPath +'/jcrop/css/Jcrop.gif'] = elixir.config.publicPath +'/build/css/Jcrop.gif';
 PATHS.copy[libsPath +'/fine-uploader/dist/edit.gif'] = elixir.config.publicPath +'/css/edit.gif';
 
 // javascript
