@@ -23036,10 +23036,10 @@ ul.pagination {
   /* line 974, ../../resources/assets/sass/site/_base.scss */
   .next-events-top-section table.data-info-events a {
     color: #000000; }
-    /* line 21, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+    /* line 21, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
     .next-events-top-section table.data-info-events a:focus {
       color: #555555; }
-    /* line 24, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+    /* line 24, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
     .next-events-top-section table.data-info-events a:hover {
       color: #555555; }
   /* line 978, ../../resources/assets/sass/site/_base.scss */
@@ -24279,13 +24279,13 @@ ul.pagination {
   .description-wysiwyg a {
     color: #001FF4;
     text-decoration: none; }
-    /* line 18, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+    /* line 18, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
     .description-wysiwyg a:visited {
       color: #750149; }
-    /* line 24, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+    /* line 24, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
     .description-wysiwyg a:hover {
       color: #001FF4; }
-    /* line 4, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+    /* line 4, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
     .description-wysiwyg a:hover, .description-wysiwyg a:focus {
       text-decoration: underline; }
 
@@ -24323,10 +24323,10 @@ ul.pagination {
     text-decoration: none;
     text-decoration: underline;
     cursor: auto; }
-    /* line 18, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+    /* line 18, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
     .wysiwyg-container .wysiwyg-editor a:visited {
       color: #3199D3; }
-    /* line 4, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+    /* line 4, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
     .wysiwyg-container .wysiwyg-editor a:hover, .wysiwyg-container .wysiwyg-editor a:focus {
       text-decoration: underline; }
 
@@ -24931,7 +24931,7 @@ input.wysiwyg-input {
       color: #999999 !important;
       font-weight: 200;
       text-decoration: none; }
-      /* line 4, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+      /* line 4, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
       .tp-dropdown .drop-footer a:hover, .tp-dropdown .drop-footer a:focus {
         text-decoration: underline; }
   /* line 2248, ../../resources/assets/sass/site/_base.scss */
@@ -44494,25 +44494,25 @@ form input, form textarea, form select {
   /* line 457, ../../resources/assets/sass/material/module/_forms.scss */
   form input:focus, form textarea:focus, form select:focus {
     outline: none; }
-  /* line 61, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 61, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:-moz-placeholder, form textarea:-moz-placeholder, form select:-moz-placeholder {
     font-size: 0.875rem;
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 64, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 64, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input::-moz-placeholder, form textarea::-moz-placeholder, form select::-moz-placeholder {
     font-size: 0.875rem;
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 67, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 67, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:-ms-input-placeholder, form textarea:-ms-input-placeholder, form select:-ms-input-placeholder {
     font-size: 0.875rem;
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 56, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 56, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input::-webkit-input-placeholder, form textarea::-webkit-input-placeholder, form select::-webkit-input-placeholder {
     font-size: 0.875rem;
     font-weight: 200;
@@ -49261,7 +49261,7 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
   /* line 51, ../../resources/assets/sass/landing/module/_modals.scss */
   #modal-login-email ul.links-recoverpass > li a {
     text-decoration: none; }
-    /* line 4, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+    /* line 4, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
     #modal-login-email ul.links-recoverpass > li a:hover, #modal-login-email ul.links-recoverpass > li a:focus {
       text-decoration: underline; }
 
@@ -58244,339 +58244,175 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
       margin-bottom: 0.625rem;
       line-height: 1.2; }
 
-/* line 2, ../../resources/assets/sass/landing/layout/sections/demo/_demo-intro-section.scss */
-#wrapper-land.wrapper-demo #demo-intro-section {
-  position: relative; }
-  /* line 5, ../../resources/assets/sass/landing/layout/sections/demo/_demo-intro-section.scss */
-  #wrapper-land.wrapper-demo #demo-intro-section .title-section-land {
-    color: #FFFFFF; }
-  /* line 9, ../../resources/assets/sass/landing/layout/sections/demo/_demo-intro-section.scss */
-  #wrapper-land.wrapper-demo #demo-intro-section .intro-boxes {
-    background-color: transparent;
-    padding-top: 0.625rem;
-    padding-bottom: 0.625rem; }
-    /* line 14, ../../resources/assets/sass/landing/layout/sections/demo/_demo-intro-section.scss */
-    #wrapper-land.wrapper-demo #demo-intro-section .intro-boxes .description-box {
-      height: 138px;
-      text-align: center;
-      width: 100%; }
-      /* line 19, ../../resources/assets/sass/landing/layout/sections/demo/_demo-intro-section.scss */
-      #wrapper-land.wrapper-demo #demo-intro-section .intro-boxes .description-box .text-intro-boxes {
-        font-weight: 100;
-        color: #FFFFFF; }
-    /* line 25, ../../resources/assets/sass/landing/layout/sections/demo/_demo-intro-section.scss */
-    #wrapper-land.wrapper-demo #demo-intro-section .intro-boxes .demo-intro-icons {
-      font-size: 5.375rem;
-      color: #FFFFFF;
-      margin-bottom: 1.25rem; }
-    @media only screen and (min-width: 40.063em) and (max-width: 61.25em), only screen and (max-width: 40em), only screen and (min-width: 0) and (max-width: 30em) {
-      /* line 31, ../../resources/assets/sass/landing/layout/sections/demo/_demo-intro-section.scss */
-      #wrapper-land.wrapper-demo #demo-intro-section .intro-boxes .andifuturo-intro-icons {
-        margin-bottom: 0.625rem;
-        font-size: 3.75rem; }
-      /* line 36, ../../resources/assets/sass/landing/layout/sections/demo/_demo-intro-section.scss */
-      #wrapper-land.wrapper-demo #demo-intro-section .intro-boxes .description-box {
-        height: 88px; }
-        /* line 39, ../../resources/assets/sass/landing/layout/sections/demo/_demo-intro-section.scss */
-        #wrapper-land.wrapper-demo #demo-intro-section .intro-boxes .description-box .text-paragraph-normal {
-          margin-bottom: 0; } }
-    @media only screen and (min-width: 0) and (max-width: 30em) {
-      /* line 45, ../../resources/assets/sass/landing/layout/sections/demo/_demo-intro-section.scss */
-      #wrapper-land.wrapper-demo #demo-intro-section .intro-boxes .description-box {
-        height: 70px; }
-        /* line 47, ../../resources/assets/sass/landing/layout/sections/demo/_demo-intro-section.scss */
-        #wrapper-land.wrapper-demo #demo-intro-section .intro-boxes .description-box .text-paragraph-normal {
-          font-size: 1rem; } }
-  /* line 54, ../../resources/assets/sass/landing/layout/sections/demo/_demo-intro-section.scss */
-  #wrapper-land.wrapper-demo #demo-intro-section .text-paragraph-medium {
-    height: 6rem; }
-
-/* line 3, ../../resources/assets/sass/landing/layout/sections/demo/_block-title-text-cta-section.scss */
-#wrapper-land.wrapper-demo #block-title-text-cta-section {
-  background: #FFFFFF url("http://static.tuproyecto.com/images/landing/demo/demo-landing-block-1.jpg") no-repeat center; }
-  /* line 6, ../../resources/assets/sass/landing/layout/sections/demo/_block-title-text-cta-section.scss */
-  #wrapper-land.wrapper-demo #block-title-text-cta-section .block-title-text-cta-generictext {
-    font-weight: 100;
-    color: #FFFFFF; }
-
-/* line 3, ../../resources/assets/sass/landing/layout/sections/demo/_demo-events-section.scss */
-#wrapper-land.wrapper-demo #events-land {
-  background: #FFFFFF url("http://static.tuproyecto.com/images/landing/demo/demo-landing-block-events.jpg") center/cover no-repeat; }
-
-/* line 2, ../../resources/assets/sass/landing/layout/sections/demo/_demo-achievements-section.scss */
-#wrapper-land.wrapper-demo #demo-achievements-section {
-  background-color: #F7F7F7; }
-  /* line 5, ../../resources/assets/sass/landing/layout/sections/demo/_demo-achievements-section.scss */
-  #wrapper-land.wrapper-demo #demo-achievements-section .demo-achievements-box {
-    margin-bottom: 5.625rem; }
-    /* line 8, ../../resources/assets/sass/landing/layout/sections/demo/_demo-achievements-section.scss */
-    #wrapper-land.wrapper-demo #demo-achievements-section .demo-achievements-box .has-image {
-      padding-right: 2.375rem; }
-      /* line 11, ../../resources/assets/sass/landing/layout/sections/demo/_demo-achievements-section.scss */
-      #wrapper-land.wrapper-demo #demo-achievements-section .demo-achievements-box .has-image:nth-child(2n+0) {
-        padding-right: 0;
-        padding-left: 2.375rem; }
-      /* line 16, ../../resources/assets/sass/landing/layout/sections/demo/_demo-achievements-section.scss */
-      #wrapper-land.wrapper-demo #demo-achievements-section .demo-achievements-box .has-image .achievements-icon-circle {
-        min-width: 1em;
-        min-height: 1em;
-        width: auto;
-        height: auto;
-        display: inline-block;
-        line-height: 1;
-        color: #D80053;
-        background-color: #B5004A;
-        text-align: center;
-        padding: 1.4375rem;
-        font-size: 5.75rem;
-        -moz-border-radius: 50%;
-        -webkit-border-radius: 50%;
-        border-radius: 50%;
-        -moz-box-sizing: content-box;
-        -webkit-box-sizing: content-box;
-        box-sizing: content-box;
-        border: 1px solid #FF92B1; }
-        /* line 53, ../../resources/assets/sass/material/module/_icons.scss */
-        #wrapper-land.wrapper-demo #demo-achievements-section .demo-achievements-box .has-image .achievements-icon-circle > i {
-          vertical-align: top; }
-        /* line 150, ../../resources/assets/sass/material/module/_icons.scss */
-        #wrapper-land.wrapper-demo #demo-achievements-section .demo-achievements-box .has-image .achievements-icon-circle.vtop {
-          vertical-align: top; }
-        /* line 153, ../../resources/assets/sass/material/module/_icons.scss */
-        #wrapper-land.wrapper-demo #demo-achievements-section .demo-achievements-box .has-image .achievements-icon-circle.vcenter {
-          vertical-align: middle; }
-        /* line 156, ../../resources/assets/sass/material/module/_icons.scss */
-        #wrapper-land.wrapper-demo #demo-achievements-section .demo-achievements-box .has-image .achievements-icon-circle.vbottom {
-          vertical-align: bottom; }
-        /* line 161, ../../resources/assets/sass/material/module/_icons.scss */
-        #wrapper-land.wrapper-demo #demo-achievements-section .demo-achievements-box .has-image .achievements-icon-circle.circle-shadow, #wrapper-land.wrapper-demo #demo-achievements-section .demo-achievements-box .has-image .content-data-list ul.browse-list-piece .item-piece-list:hover .list-icons-browse .achievements-icon-circle.item-icon:hover, .content-data-list ul.browse-list-piece .item-piece-list:hover .list-icons-browse #wrapper-land.wrapper-demo #demo-achievements-section .demo-achievements-box .has-image .achievements-icon-circle.item-icon:hover, #wrapper-land.wrapper-demo #demo-achievements-section .demo-achievements-box .has-image .content-data-list ul.browse-list-piece .item-wrap-list:hover .list-icons-browse .achievements-icon-circle.item-icon:hover, .content-data-list ul.browse-list-piece .item-wrap-list:hover .list-icons-browse #wrapper-land.wrapper-demo #demo-achievements-section .demo-achievements-box .has-image .achievements-icon-circle.item-icon:hover, #wrapper-land.wrapper-demo #demo-achievements-section .demo-achievements-box .has-image .editable:hover .achievements-icon-circle.edit-field-button:hover, .editable:hover #wrapper-land.wrapper-demo #demo-achievements-section .demo-achievements-box .has-image .achievements-icon-circle.edit-field-button:hover, #wrapper-land.wrapper-demo #demo-achievements-section .demo-achievements-box .has-image .editable:hover .achievements-icon-circle.edit-field-button:focus, .editable:hover #wrapper-land.wrapper-demo #demo-achievements-section .demo-achievements-box .has-image .achievements-icon-circle.edit-field-button:focus, #wrapper-land.wrapper-demo #demo-achievements-section .demo-achievements-box .has-image .editable:focus .achievements-icon-circle.edit-field-button:hover, .editable:focus #wrapper-land.wrapper-demo #demo-achievements-section .demo-achievements-box .has-image .achievements-icon-circle.edit-field-button:hover, #wrapper-land.wrapper-demo #demo-achievements-section .demo-achievements-box .has-image .editable:focus .achievements-icon-circle.edit-field-button:focus, .editable:focus #wrapper-land.wrapper-demo #demo-achievements-section .demo-achievements-box .has-image .achievements-icon-circle.edit-field-button:focus {
-          -moz-box-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7);
-          -webkit-box-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7);
-          box-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7); }
-        /* line 165, ../../resources/assets/sass/material/module/_icons.scss */
-        #wrapper-land.wrapper-demo #demo-achievements-section .demo-achievements-box .has-image .achievements-icon-circle.circle-reflex-bottom {
-          position: relative; }
-          /* line 167, ../../resources/assets/sass/material/module/_icons.scss */
-          #wrapper-land.wrapper-demo #demo-achievements-section .demo-achievements-box .has-image .achievements-icon-circle.circle-reflex-bottom:after {
-            content: "";
-            position: absolute;
-            top: 100%;
-            background-color: #CACACA;
-            width: 35%;
-            height: 2px;
-            left: 32%;
-            -moz-border-radius: 50%;
-            -webkit-border-radius: 50%;
-            border-radius: 50%;
-            -moz-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
-            -webkit-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
-            box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0; }
-        /* line 25, ../../resources/assets/sass/landing/layout/sections/demo/_demo-achievements-section.scss */
-        #wrapper-land.wrapper-demo #demo-achievements-section .demo-achievements-box .has-image .achievements-icon-circle .demo-achievements-icons {
-          color: #FFFFFF; }
-      @media only screen and (min-width: 40.063em) and (max-width: 61.25em), only screen and (max-width: 40em) {
-        /* line 31, ../../resources/assets/sass/landing/layout/sections/demo/_demo-achievements-section.scss */
-        #wrapper-land.wrapper-demo #demo-achievements-section .demo-achievements-box .has-image .achievements-icon-circle {
-          min-width: 1em;
-          min-height: 1em;
-          width: auto;
-          height: auto;
-          display: inline-block;
-          line-height: 1;
-          color: #D80053;
-          background-color: #B5004A;
-          text-align: center;
-          padding: 1.25rem;
-          font-size: 3.125rem;
-          -moz-border-radius: 50%;
-          -webkit-border-radius: 50%;
-          border-radius: 50%;
-          -moz-box-sizing: content-box;
-          -webkit-box-sizing: content-box;
-          box-sizing: content-box; }
-          /* line 53, ../../resources/assets/sass/material/module/_icons.scss */
-          #wrapper-land.wrapper-demo #demo-achievements-section .demo-achievements-box .has-image .achievements-icon-circle > i {
-            vertical-align: top; }
-          /* line 150, ../../resources/assets/sass/material/module/_icons.scss */
-          #wrapper-land.wrapper-demo #demo-achievements-section .demo-achievements-box .has-image .achievements-icon-circle.vtop {
-            vertical-align: top; }
-          /* line 153, ../../resources/assets/sass/material/module/_icons.scss */
-          #wrapper-land.wrapper-demo #demo-achievements-section .demo-achievements-box .has-image .achievements-icon-circle.vcenter {
-            vertical-align: middle; }
-          /* line 156, ../../resources/assets/sass/material/module/_icons.scss */
-          #wrapper-land.wrapper-demo #demo-achievements-section .demo-achievements-box .has-image .achievements-icon-circle.vbottom {
-            vertical-align: bottom; }
-          /* line 161, ../../resources/assets/sass/material/module/_icons.scss */
-          #wrapper-land.wrapper-demo #demo-achievements-section .demo-achievements-box .has-image .achievements-icon-circle.circle-shadow, #wrapper-land.wrapper-demo #demo-achievements-section .demo-achievements-box .has-image .content-data-list ul.browse-list-piece .item-piece-list:hover .list-icons-browse .achievements-icon-circle.item-icon:hover, .content-data-list ul.browse-list-piece .item-piece-list:hover .list-icons-browse #wrapper-land.wrapper-demo #demo-achievements-section .demo-achievements-box .has-image .achievements-icon-circle.item-icon:hover, #wrapper-land.wrapper-demo #demo-achievements-section .demo-achievements-box .has-image .content-data-list ul.browse-list-piece .item-wrap-list:hover .list-icons-browse .achievements-icon-circle.item-icon:hover, .content-data-list ul.browse-list-piece .item-wrap-list:hover .list-icons-browse #wrapper-land.wrapper-demo #demo-achievements-section .demo-achievements-box .has-image .achievements-icon-circle.item-icon:hover, #wrapper-land.wrapper-demo #demo-achievements-section .demo-achievements-box .has-image .editable:hover .achievements-icon-circle.edit-field-button:hover, .editable:hover #wrapper-land.wrapper-demo #demo-achievements-section .demo-achievements-box .has-image .achievements-icon-circle.edit-field-button:hover, #wrapper-land.wrapper-demo #demo-achievements-section .demo-achievements-box .has-image .editable:hover .achievements-icon-circle.edit-field-button:focus, .editable:hover #wrapper-land.wrapper-demo #demo-achievements-section .demo-achievements-box .has-image .achievements-icon-circle.edit-field-button:focus, #wrapper-land.wrapper-demo #demo-achievements-section .demo-achievements-box .has-image .editable:focus .achievements-icon-circle.edit-field-button:hover, .editable:focus #wrapper-land.wrapper-demo #demo-achievements-section .demo-achievements-box .has-image .achievements-icon-circle.edit-field-button:hover, #wrapper-land.wrapper-demo #demo-achievements-section .demo-achievements-box .has-image .editable:focus .achievements-icon-circle.edit-field-button:focus, .editable:focus #wrapper-land.wrapper-demo #demo-achievements-section .demo-achievements-box .has-image .achievements-icon-circle.edit-field-button:focus {
-            -moz-box-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7);
-            -webkit-box-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7);
-            box-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7); }
-          /* line 165, ../../resources/assets/sass/material/module/_icons.scss */
-          #wrapper-land.wrapper-demo #demo-achievements-section .demo-achievements-box .has-image .achievements-icon-circle.circle-reflex-bottom {
-            position: relative; }
-            /* line 167, ../../resources/assets/sass/material/module/_icons.scss */
-            #wrapper-land.wrapper-demo #demo-achievements-section .demo-achievements-box .has-image .achievements-icon-circle.circle-reflex-bottom:after {
-              content: "";
-              position: absolute;
-              top: 100%;
-              background-color: #CACACA;
-              width: 35%;
-              height: 2px;
-              left: 32%;
-              -moz-border-radius: 50%;
-              -webkit-border-radius: 50%;
-              border-radius: 50%;
-              -moz-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
-              -webkit-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
-              box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0; } }
-    /* line 42, ../../resources/assets/sass/landing/layout/sections/demo/_demo-achievements-section.scss */
-    #wrapper-land.wrapper-demo #demo-achievements-section .demo-achievements-box .demo-achievements-text {
-      font-size: 2rem;
-      font-weight: 100;
-      color: #FF92B1; }
-      /* line 47, ../../resources/assets/sass/landing/layout/sections/demo/_demo-achievements-section.scss */
-      #wrapper-land.wrapper-demo #demo-achievements-section .demo-achievements-box .demo-achievements-text .achievements-black {
-        color: #FFFFFF; }
-    @media only screen and (min-width: 40.063em) and (max-width: 61.25em), only screen and (max-width: 40em) {
-      /* line 53, ../../resources/assets/sass/landing/layout/sections/demo/_demo-achievements-section.scss */
-      #wrapper-land.wrapper-demo #demo-achievements-section .demo-achievements-box .has-image {
-        padding: 0 1rem; }
-        /* line 56, ../../resources/assets/sass/landing/layout/sections/demo/_demo-achievements-section.scss */
-        #wrapper-land.wrapper-demo #demo-achievements-section .demo-achievements-box .has-image:nth-child(2n+0) {
-          padding: 0 1rem; }
-      /* line 61, ../../resources/assets/sass/landing/layout/sections/demo/_demo-achievements-section.scss */
-      #wrapper-land.wrapper-demo #demo-achievements-section .demo-achievements-box .demo-achievements-text {
-        font-size: 1.375rem; } }
-    @media only screen and (min-width: 0) and (max-width: 30em) {
-      /* line 67, ../../resources/assets/sass/landing/layout/sections/demo/_demo-achievements-section.scss */
-      #wrapper-land.wrapper-demo #demo-achievements-section .demo-achievements-box .has-image {
-        padding: 0 1.5rem 0 0.5rem; }
-        /* line 70, ../../resources/assets/sass/landing/layout/sections/demo/_demo-achievements-section.scss */
-        #wrapper-land.wrapper-demo #demo-achievements-section .demo-achievements-box .has-image:nth-child(2n+0) {
-          padding: 0 0.5rem 0 1.5rem; }
-        /* line 74, ../../resources/assets/sass/landing/layout/sections/demo/_demo-achievements-section.scss */
-        #wrapper-land.wrapper-demo #demo-achievements-section .demo-achievements-box .has-image .achievements-icon-circle {
-          min-width: 1em;
-          min-height: 1em;
-          width: auto;
-          height: auto;
-          display: inline-block;
-          line-height: 1;
-          color: #D80053;
-          background-color: #B5004A;
-          text-align: center;
-          padding: 1rem;
-          font-size: 2.5rem;
-          -moz-border-radius: 50%;
-          -webkit-border-radius: 50%;
-          border-radius: 50%;
-          -moz-box-sizing: content-box;
-          -webkit-box-sizing: content-box;
-          box-sizing: content-box; }
-          /* line 53, ../../resources/assets/sass/material/module/_icons.scss */
-          #wrapper-land.wrapper-demo #demo-achievements-section .demo-achievements-box .has-image .achievements-icon-circle > i {
-            vertical-align: top; }
-          /* line 150, ../../resources/assets/sass/material/module/_icons.scss */
-          #wrapper-land.wrapper-demo #demo-achievements-section .demo-achievements-box .has-image .achievements-icon-circle.vtop {
-            vertical-align: top; }
-          /* line 153, ../../resources/assets/sass/material/module/_icons.scss */
-          #wrapper-land.wrapper-demo #demo-achievements-section .demo-achievements-box .has-image .achievements-icon-circle.vcenter {
-            vertical-align: middle; }
-          /* line 156, ../../resources/assets/sass/material/module/_icons.scss */
-          #wrapper-land.wrapper-demo #demo-achievements-section .demo-achievements-box .has-image .achievements-icon-circle.vbottom {
-            vertical-align: bottom; }
-          /* line 161, ../../resources/assets/sass/material/module/_icons.scss */
-          #wrapper-land.wrapper-demo #demo-achievements-section .demo-achievements-box .has-image .achievements-icon-circle.circle-shadow, #wrapper-land.wrapper-demo #demo-achievements-section .demo-achievements-box .has-image .content-data-list ul.browse-list-piece .item-piece-list:hover .list-icons-browse .achievements-icon-circle.item-icon:hover, .content-data-list ul.browse-list-piece .item-piece-list:hover .list-icons-browse #wrapper-land.wrapper-demo #demo-achievements-section .demo-achievements-box .has-image .achievements-icon-circle.item-icon:hover, #wrapper-land.wrapper-demo #demo-achievements-section .demo-achievements-box .has-image .content-data-list ul.browse-list-piece .item-wrap-list:hover .list-icons-browse .achievements-icon-circle.item-icon:hover, .content-data-list ul.browse-list-piece .item-wrap-list:hover .list-icons-browse #wrapper-land.wrapper-demo #demo-achievements-section .demo-achievements-box .has-image .achievements-icon-circle.item-icon:hover, #wrapper-land.wrapper-demo #demo-achievements-section .demo-achievements-box .has-image .editable:hover .achievements-icon-circle.edit-field-button:hover, .editable:hover #wrapper-land.wrapper-demo #demo-achievements-section .demo-achievements-box .has-image .achievements-icon-circle.edit-field-button:hover, #wrapper-land.wrapper-demo #demo-achievements-section .demo-achievements-box .has-image .editable:hover .achievements-icon-circle.edit-field-button:focus, .editable:hover #wrapper-land.wrapper-demo #demo-achievements-section .demo-achievements-box .has-image .achievements-icon-circle.edit-field-button:focus, #wrapper-land.wrapper-demo #demo-achievements-section .demo-achievements-box .has-image .editable:focus .achievements-icon-circle.edit-field-button:hover, .editable:focus #wrapper-land.wrapper-demo #demo-achievements-section .demo-achievements-box .has-image .achievements-icon-circle.edit-field-button:hover, #wrapper-land.wrapper-demo #demo-achievements-section .demo-achievements-box .has-image .editable:focus .achievements-icon-circle.edit-field-button:focus, .editable:focus #wrapper-land.wrapper-demo #demo-achievements-section .demo-achievements-box .has-image .achievements-icon-circle.edit-field-button:focus {
-            -moz-box-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7);
-            -webkit-box-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7);
-            box-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7); }
-          /* line 165, ../../resources/assets/sass/material/module/_icons.scss */
-          #wrapper-land.wrapper-demo #demo-achievements-section .demo-achievements-box .has-image .achievements-icon-circle.circle-reflex-bottom {
-            position: relative; }
-            /* line 167, ../../resources/assets/sass/material/module/_icons.scss */
-            #wrapper-land.wrapper-demo #demo-achievements-section .demo-achievements-box .has-image .achievements-icon-circle.circle-reflex-bottom:after {
-              content: "";
-              position: absolute;
-              top: 100%;
-              background-color: #CACACA;
-              width: 35%;
-              height: 2px;
-              left: 32%;
-              -moz-border-radius: 50%;
-              -webkit-border-radius: 50%;
-              border-radius: 50%;
-              -moz-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
-              -webkit-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
-              box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0; }
-      /* line 84, ../../resources/assets/sass/landing/layout/sections/demo/_demo-achievements-section.scss */
-      #wrapper-land.wrapper-demo #demo-achievements-section .demo-achievements-box .demo-achievements-text {
-        font-size: 1.125rem; } }
-  @media only screen and (min-width: 40.063em) and (max-width: 61.25em), only screen and (max-width: 40em), only screen and (min-width: 0) and (max-width: 30em) {
-    /* line 93, ../../resources/assets/sass/landing/layout/sections/demo/_demo-achievements-section.scss */
-    #wrapper-land.wrapper-demo #demo-achievements-section .demo-achievements-box {
-      margin-bottom: 2.75rem; } }
-  @media only screen and (min-width: 0) and (max-width: 30em) {
-    /* line 100, ../../resources/assets/sass/landing/layout/sections/demo/_demo-achievements-section.scss */
-    #wrapper-land.wrapper-demo #demo-achievements-section .demo-achievements-box > li {
-      vertical-align: top; } }
-
 /* line 2, ../../resources/assets/sass/landing/layout/sections/demo/_demo-header.scss */
 #wrapper-land.wrapper-demo #header-land {
-  background-color: rgba(255, 255, 255, 0.8); }
+  background-color: rgba(0, 0, 0, 0.6); }
 
-/* line 3, ../../resources/assets/sass/landing/layout/sections/demo/_demo-team-section.scss */
-#wrapper-land.wrapper-demo #demo-team-section {
-  background-color: #F7F7F7; }
-  /* line 7, ../../resources/assets/sass/landing/layout/sections/demo/_demo-team-section.scss */
-  #wrapper-land.wrapper-demo #demo-team-section .demo-team-member-box {
-    padding: 1.25rem;
-    -moz-box-shadow: none;
-    -webkit-box-shadow: none;
-    box-shadow: none;
-    -moz-border-radius: 4px;
-    -webkit-border-radius: 4px;
-    border-radius: 4px; }
-    /* line 12, ../../resources/assets/sass/landing/layout/sections/demo/_demo-team-section.scss */
-    #wrapper-land.wrapper-demo #demo-team-section .demo-team-member-box:hover {
-      background-color: #FFFFFF;
-      -moz-box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.3);
-      -webkit-box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.3);
-      box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.3);
-      -moz-transition: box-shadow 250ms ease-out, background-color 250ms ease-out;
-      -o-transition: box-shadow 250ms ease-out, background-color 250ms ease-out;
-      -webkit-transition: box-shadow 250ms ease-out, background-color 250ms ease-out;
-      transition: box-shadow 250ms ease-out, background-color 250ms ease-out; }
-    /* line 18, ../../resources/assets/sass/landing/layout/sections/demo/_demo-team-section.scss */
-    #wrapper-land.wrapper-demo #demo-team-section .demo-team-member-box .demo-team-member-img {
-      margin-bottom: 1.25rem; }
-    /* line 22, ../../resources/assets/sass/landing/layout/sections/demo/_demo-team-section.scss */
-    #wrapper-land.wrapper-demo #demo-team-section .demo-team-member-box .demo-team-member-name {
-      font-size: 1.125rem;
-      font-weight: 200;
-      margin-bottom: 0.625rem; }
-    /* line 28, ../../resources/assets/sass/landing/layout/sections/demo/_demo-team-section.scss */
-    #wrapper-land.wrapper-demo #demo-team-section .demo-team-member-box .cecar-member-email {
-      font-size: 0.75rem;
-      font-weight: 100;
-      display: block;
-      margin-bottom: 0.9375rem; }
-    /* line 35, ../../resources/assets/sass/landing/layout/sections/demo/_demo-team-section.scss */
-    #wrapper-land.wrapper-demo #demo-team-section .demo-team-member-box .demo-team-member-profession {
-      color: #888888;
-      font-size: 0.75rem;
-      font-weight: 100;
-      font-style: italic;
-      height: 33px;
-      margin-bottom: 0.9375rem;
-      display: block;
+/* line 2, ../../resources/assets/sass/landing/layout/sections/demo/_demo-banner.scss */
+#wrapper-land.wrapper-demo #demo-banner {
+  padding-bottom: 0; }
+  /* line 8, ../../resources/assets/sass/landing/layout/sections/demo/_demo-banner.scss */
+  #wrapper-land.wrapper-demo #demo-banner .content-image-banner {
+    margin: 0;
+    position: relative;
+    height: 49.6875rem;
+    background: transparent url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/demo/demo-landing-banner-img.jpg") 50% 30%/cover no-repeat; }
+    /* line 14, ../../resources/assets/sass/landing/layout/sections/demo/_demo-banner.scss */
+    #wrapper-land.wrapper-demo #demo-banner .content-image-banner .banner-intro-grandbox {
+      height: auto;
+      padding: 2.8125rem 0;
+      position: absolute;
+      top: 50%;
+      margin-top: -111px;
+      width: 100%; }
+      /* line 22, ../../resources/assets/sass/landing/layout/sections/demo/_demo-banner.scss */
+      #wrapper-land.wrapper-demo #demo-banner .content-image-banner .banner-intro-grandbox .banner-intro-text-title {
+        font-size: 3.75rem;
+        font-weight: 700;
+        color: #FFFFFF;
+        margin-bottom: 2.5rem;
+        line-height: 1.1;
+        position: relative;
+        padding-bottom: 2.5rem; }
+        /* line 31, ../../resources/assets/sass/landing/layout/sections/demo/_demo-banner.scss */
+        #wrapper-land.wrapper-demo #demo-banner .content-image-banner .banner-intro-grandbox .banner-intro-text-title:after {
+          position: absolute;
+          content: '';
+          height: 4px;
+          background-color: #f7286c;
+          width: 50px;
+          bottom: 0;
+          left: 50%;
+          margin-left: -25px; }
+      /* line 43, ../../resources/assets/sass/landing/layout/sections/demo/_demo-banner.scss */
+      #wrapper-land.wrapper-demo #demo-banner .content-image-banner .banner-intro-grandbox .banner-intro-text {
+        color: #FFFFFF;
+        font-size: 1.25rem;
+        font-weight: 200; }
+      /* line 50, ../../resources/assets/sass/landing/layout/sections/demo/_demo-banner.scss */
+      #wrapper-land.wrapper-demo #demo-banner .content-image-banner .banner-intro-grandbox .banner-intro-cta {
+        color: #62bc33;
+        font-size: 1.25rem;
+        display: block; }
+      @media only screen and (min-width: 64.0625em) and (max-width: 75em), only screen and (min-width: 61.3125em) and (max-width: 64em) {
+        /* line 57, ../../resources/assets/sass/landing/layout/sections/demo/_demo-banner.scss */
+        #wrapper-land.wrapper-demo #demo-banner .content-image-banner .banner-intro-grandbox .banner-intro-text-box {
+          top: 50%;
+          height: 300px;
+          margin-top: -100px; }
+          /* line 62, ../../resources/assets/sass/landing/layout/sections/demo/_demo-banner.scss */
+          #wrapper-land.wrapper-demo #demo-banner .content-image-banner .banner-intro-grandbox .banner-intro-text-box .banner-intro-text-title {
+            font-size: 3.75rem;
+            font-weight: 900;
+            color: #FFFFFF;
+            line-height: 68px;
+            margin-bottom: 2.5rem; } }
+      @media only screen and (min-width: 40.063em) and (max-width: 61.25em), only screen and (max-width: 40em) {
+        /* line 73, ../../resources/assets/sass/landing/layout/sections/demo/_demo-banner.scss */
+        #wrapper-land.wrapper-demo #demo-banner .content-image-banner .banner-intro-grandbox .banner-intro-text-box {
+          top: 50%;
+          height: 300px;
+          margin-top: -100px; }
+          /* line 78, ../../resources/assets/sass/landing/layout/sections/demo/_demo-banner.scss */
+          #wrapper-land.wrapper-demo #demo-banner .content-image-banner .banner-intro-grandbox .banner-intro-text-box .banner-intro-text-title {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #FFFFFF;
+            line-height: 48px;
+            margin-bottom: 1.875rem; } }
+  /* line 91, ../../resources/assets/sass/landing/layout/sections/demo/_demo-banner.scss */
+  #wrapper-land.wrapper-demo #demo-banner .content-banner {
+    margin-top: -6.375rem; }
+
+/* line 2, ../../resources/assets/sass/landing/layout/sections/demo/_demo-benefits-section.scss */
+#wrapper-land.wrapper-demo #main-land #demo-benefits-section {
+  background-color: #F5F5F5; }
+  /* line 5, ../../resources/assets/sass/landing/layout/sections/demo/_demo-benefits-section.scss */
+  #wrapper-land.wrapper-demo #main-land #demo-benefits-section .demo-benefits-section-title {
+    margin-bottom: 3.75rem;
+    padding-bottom: 3.75rem;
+    position: relative; }
+    /* line 10, ../../resources/assets/sass/landing/layout/sections/demo/_demo-benefits-section.scss */
+    #wrapper-land.wrapper-demo #main-land #demo-benefits-section .demo-benefits-section-title:after {
+      position: absolute;
+      content: '';
+      height: 4px;
+      background-color: #f7286c;
+      width: 50px;
+      bottom: 0;
+      left: 50%;
+      margin-left: -25px; }
+  /* line 22, ../../resources/assets/sass/landing/layout/sections/demo/_demo-benefits-section.scss */
+  #wrapper-land.wrapper-demo #main-land #demo-benefits-section .demo-benefits-boxes {
+    padding: 0 1.875rem; }
+    /* line 25, ../../resources/assets/sass/landing/layout/sections/demo/_demo-benefits-section.scss */
+    #wrapper-land.wrapper-demo #main-land #demo-benefits-section .demo-benefits-boxes .demo-benefits-icon {
+      width: 70px;
+      margin-right: 0.625rem; }
+    /* line 30, ../../resources/assets/sass/landing/layout/sections/demo/_demo-benefits-section.scss */
+    #wrapper-land.wrapper-demo #main-land #demo-benefits-section .demo-benefits-boxes .demo-benefits-subtitle {
+      color: #f7286c; }
+    /* line 34, ../../resources/assets/sass/landing/layout/sections/demo/_demo-benefits-section.scss */
+    #wrapper-land.wrapper-demo #main-land #demo-benefits-section .demo-benefits-boxes .demo-benefits-text {
       line-height: 1.5; }
-    /* line 46, ../../resources/assets/sass/landing/layout/sections/demo/_demo-team-section.scss */
-    #wrapper-land.wrapper-demo #demo-team-section .demo-team-member-box .demo-team-member-description {
-      color: #555555;
+
+/* line 3, ../../resources/assets/sass/landing/layout/sections/demo/_demo-events-section.scss */
+#wrapper-land.wrapper-demo #main-land #demo-events-section {
+  background: #FFFFFF url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/demo/demo-landing-block-events-bg.jpg") center/cover no-repeat; }
+  /* line 6, ../../resources/assets/sass/landing/layout/sections/demo/_demo-events-section.scss */
+  #wrapper-land.wrapper-demo #main-land #demo-events-section .demo-events-section-title {
+    margin-bottom: 3.75rem;
+    padding-bottom: 3.75rem;
+    position: relative; }
+    /* line 11, ../../resources/assets/sass/landing/layout/sections/demo/_demo-events-section.scss */
+    #wrapper-land.wrapper-demo #main-land #demo-events-section .demo-events-section-title:after {
+      position: absolute;
+      content: '';
+      height: 4px;
+      background-color: #f7286c;
+      width: 50px;
+      bottom: 0;
+      left: 50%;
+      margin-left: -25px; }
+  /* line 23, ../../resources/assets/sass/landing/layout/sections/demo/_demo-events-section.scss */
+  #wrapper-land.wrapper-demo #main-land #demo-events-section .demo-events-boxes {
+    margin-bottom: 3.4375rem; }
+    /* line 26, ../../resources/assets/sass/landing/layout/sections/demo/_demo-events-section.scss */
+    #wrapper-land.wrapper-demo #main-land #demo-events-section .demo-events-boxes.left {
+      padding-right: 1.25rem; }
+    /* line 30, ../../resources/assets/sass/landing/layout/sections/demo/_demo-events-section.scss */
+    #wrapper-land.wrapper-demo #main-land #demo-events-section .demo-events-boxes.right {
+      padding-left: 1.25rem; }
+    /* line 34, ../../resources/assets/sass/landing/layout/sections/demo/_demo-events-section.scss */
+    #wrapper-land.wrapper-demo #main-land #demo-events-section .demo-events-boxes .demo-events-image {
+      width: 168px;
+      margin: 0 1.25rem; }
+    @media only screen and (max-width: 40em), only screen and (min-width: 0) and (max-width: 30em) {
+      /* line 40, ../../resources/assets/sass/landing/layout/sections/demo/_demo-events-section.scss */
+      #wrapper-land.wrapper-demo #main-land #demo-events-section .demo-events-boxes .demo-events-image {
+        width: 100px; } }
+    @media only screen and (max-width: 40em), only screen and (min-width: 0) and (max-width: 30em) {
+      /* line 46, ../../resources/assets/sass/landing/layout/sections/demo/_demo-events-section.scss */
+      #wrapper-land.wrapper-demo #main-land #demo-events-section .demo-events-boxes .demo-events-subtitle {
+        font-size: 1.125rem; } }
+    @media only screen and (max-width: 40em), only screen and (min-width: 0) and (max-width: 30em) {
+      /* line 52, ../../resources/assets/sass/landing/layout/sections/demo/_demo-events-section.scss */
+      #wrapper-land.wrapper-demo #main-land #demo-events-section .demo-events-boxes .demo-events-text {
+        font-size: 0.875rem;
+        line-height: 1.3; } }
+    /* line 58, ../../resources/assets/sass/landing/layout/sections/demo/_demo-events-section.scss */
+    #wrapper-land.wrapper-demo #main-land #demo-events-section .demo-events-boxes .demo-events-text {
+      margin: 0; }
+    /* line 62, ../../resources/assets/sass/landing/layout/sections/demo/_demo-events-section.scss */
+    #wrapper-land.wrapper-demo #main-land #demo-events-section .demo-events-boxes .demo-events-date {
+      display: block;
+      margin-bottom: 8px;
       font-size: 0.875rem;
-      font-weight: 200;
-      height: 102px;
-      margin-bottom: 0; }
+      color: #888888; }
+    @media only screen and (max-width: 40em), only screen and (min-width: 0) and (max-width: 30em) {
+      /* line 70, ../../resources/assets/sass/landing/layout/sections/demo/_demo-events-section.scss */
+      #wrapper-land.wrapper-demo #main-land #demo-events-section .demo-events-boxes .demo-events-date {
+        font-size: 0.75rem; } }
 
 /* line 32, ../../resources/assets/sass/material/state/_animated.scss */
 .md-animated-icon.active.bubbleback:before, .md-animated-icon.open.bubbleback:before {
@@ -67680,10 +67516,10 @@ ul.drop-opt-create, ul.drop-opt-md {
   * =========================
   */ }
   /* line 9, ../../resources/assets/sass/landing/themes/cecar/_cecar-main.scss */
-  #wrapper-land.wrapper-cecar #main-land #news-land, #main-land #wrapper-land.wrapper-cecar #news-land, #wrapper-land.wrapper-cecar #main-land #events-land, #main-land #wrapper-land.wrapper-cecar #events-land, #wrapper-land.wrapper-cecar #main-land #programs-land, #main-land #wrapper-land.wrapper-cecar #programs-land, #wrapper-land.wrapper-cecar #main-land #team-land, #main-land #wrapper-land.wrapper-cecar #team-land, #wrapper-land.wrapper-cecar #main-land #cecar-team, #wrapper-land.wrapper-cecar .wrapper-mapacine #mapacine-team, .wrapper-mapacine #wrapper-land.wrapper-cecar #mapacine-team, #wrapper-land.wrapper-cecar .wrapper-leanstrategy #leanstrategy-testimony-section, .wrapper-leanstrategy #wrapper-land.wrapper-cecar #leanstrategy-testimony-section, #wrapper-land.wrapper-cecar #wrapper-land.wrapper-demo #demo-team-section, #wrapper-land.wrapper-demo #wrapper-land.wrapper-cecar #demo-team-section, #wrapper-land.wrapper-cecar .wrapper-innpulsa #news-land, .wrapper-innpulsa #wrapper-land.wrapper-cecar #news-land {
+  #wrapper-land.wrapper-cecar #main-land #news-land, #main-land #wrapper-land.wrapper-cecar #news-land, #wrapper-land.wrapper-cecar #main-land #events-land, #main-land #wrapper-land.wrapper-cecar #events-land, #wrapper-land.wrapper-cecar #main-land #programs-land, #main-land #wrapper-land.wrapper-cecar #programs-land, #wrapper-land.wrapper-cecar #main-land #team-land, #main-land #wrapper-land.wrapper-cecar #team-land, #wrapper-land.wrapper-cecar #main-land #cecar-team, #wrapper-land.wrapper-cecar .wrapper-mapacine #mapacine-team, .wrapper-mapacine #wrapper-land.wrapper-cecar #mapacine-team, #wrapper-land.wrapper-cecar .wrapper-leanstrategy #leanstrategy-testimony-section, .wrapper-leanstrategy #wrapper-land.wrapper-cecar #leanstrategy-testimony-section, #wrapper-land.wrapper-cecar .wrapper-innpulsa #news-land, .wrapper-innpulsa #wrapper-land.wrapper-cecar #news-land {
     position: relative; }
     /* line 12, ../../resources/assets/sass/landing/themes/cecar/_cecar-main.scss */
-    #wrapper-land.wrapper-cecar #main-land #news-land:before, #main-land #wrapper-land.wrapper-cecar #news-land:before, #wrapper-land.wrapper-cecar #main-land #events-land:before, #main-land #wrapper-land.wrapper-cecar #events-land:before, #wrapper-land.wrapper-cecar #main-land #programs-land:before, #main-land #wrapper-land.wrapper-cecar #programs-land:before, #wrapper-land.wrapper-cecar #main-land #team-land:before, #main-land #wrapper-land.wrapper-cecar #team-land:before, #wrapper-land.wrapper-cecar #main-land #cecar-team:before, #wrapper-land.wrapper-cecar .wrapper-mapacine #mapacine-team:before, .wrapper-mapacine #wrapper-land.wrapper-cecar #mapacine-team:before, #wrapper-land.wrapper-cecar .wrapper-leanstrategy #leanstrategy-testimony-section:before, .wrapper-leanstrategy #wrapper-land.wrapper-cecar #leanstrategy-testimony-section:before, #wrapper-land.wrapper-cecar #wrapper-land.wrapper-demo #demo-team-section:before, #wrapper-land.wrapper-demo #wrapper-land.wrapper-cecar #demo-team-section:before, #wrapper-land.wrapper-cecar .wrapper-innpulsa #news-land:before, .wrapper-innpulsa #wrapper-land.wrapper-cecar #news-land:before {
+    #wrapper-land.wrapper-cecar #main-land #news-land:before, #main-land #wrapper-land.wrapper-cecar #news-land:before, #wrapper-land.wrapper-cecar #main-land #events-land:before, #main-land #wrapper-land.wrapper-cecar #events-land:before, #wrapper-land.wrapper-cecar #main-land #programs-land:before, #main-land #wrapper-land.wrapper-cecar #programs-land:before, #wrapper-land.wrapper-cecar #main-land #team-land:before, #main-land #wrapper-land.wrapper-cecar #team-land:before, #wrapper-land.wrapper-cecar #main-land #cecar-team:before, #wrapper-land.wrapper-cecar .wrapper-mapacine #mapacine-team:before, .wrapper-mapacine #wrapper-land.wrapper-cecar #mapacine-team:before, #wrapper-land.wrapper-cecar .wrapper-leanstrategy #leanstrategy-testimony-section:before, .wrapper-leanstrategy #wrapper-land.wrapper-cecar #leanstrategy-testimony-section:before, #wrapper-land.wrapper-cecar .wrapper-innpulsa #news-land:before, .wrapper-innpulsa #wrapper-land.wrapper-cecar #news-land:before {
       content: '';
       background-color: #00bc50;
       width: 0;
@@ -67696,7 +67532,7 @@ ul.drop-opt-create, ul.drop-opt-md {
       -webkit-transition: width 1000ms ease;
       transition: width 1000ms ease; }
     /* line 24, ../../resources/assets/sass/landing/themes/cecar/_cecar-main.scss */
-    #wrapper-land.wrapper-cecar #main-land #news-land:hover:before, #main-land #wrapper-land.wrapper-cecar #news-land:hover:before, #wrapper-land.wrapper-cecar #main-land #events-land:hover:before, #main-land #wrapper-land.wrapper-cecar #events-land:hover:before, #wrapper-land.wrapper-cecar #main-land #programs-land:hover:before, #main-land #wrapper-land.wrapper-cecar #programs-land:hover:before, #wrapper-land.wrapper-cecar #main-land #team-land:hover:before, #main-land #wrapper-land.wrapper-cecar #team-land:hover:before, #wrapper-land.wrapper-cecar #main-land #cecar-team:hover:before, #wrapper-land.wrapper-cecar .wrapper-mapacine #mapacine-team:hover:before, .wrapper-mapacine #wrapper-land.wrapper-cecar #mapacine-team:hover:before, #wrapper-land.wrapper-cecar .wrapper-leanstrategy #leanstrategy-testimony-section:hover:before, .wrapper-leanstrategy #wrapper-land.wrapper-cecar #leanstrategy-testimony-section:hover:before, #wrapper-land.wrapper-cecar #wrapper-land.wrapper-demo #demo-team-section:hover:before, #wrapper-land.wrapper-demo #wrapper-land.wrapper-cecar #demo-team-section:hover:before, #wrapper-land.wrapper-cecar .wrapper-innpulsa #news-land:hover:before, .wrapper-innpulsa #wrapper-land.wrapper-cecar #news-land:hover:before {
+    #wrapper-land.wrapper-cecar #main-land #news-land:hover:before, #main-land #wrapper-land.wrapper-cecar #news-land:hover:before, #wrapper-land.wrapper-cecar #main-land #events-land:hover:before, #main-land #wrapper-land.wrapper-cecar #events-land:hover:before, #wrapper-land.wrapper-cecar #main-land #programs-land:hover:before, #main-land #wrapper-land.wrapper-cecar #programs-land:hover:before, #wrapper-land.wrapper-cecar #main-land #team-land:hover:before, #main-land #wrapper-land.wrapper-cecar #team-land:hover:before, #wrapper-land.wrapper-cecar #main-land #cecar-team:hover:before, #wrapper-land.wrapper-cecar .wrapper-mapacine #mapacine-team:hover:before, .wrapper-mapacine #wrapper-land.wrapper-cecar #mapacine-team:hover:before, #wrapper-land.wrapper-cecar .wrapper-leanstrategy #leanstrategy-testimony-section:hover:before, .wrapper-leanstrategy #wrapper-land.wrapper-cecar #leanstrategy-testimony-section:hover:before, #wrapper-land.wrapper-cecar .wrapper-innpulsa #news-land:hover:before, .wrapper-innpulsa #wrapper-land.wrapper-cecar #news-land:hover:before {
       width: 100%; }
   /* line 30, ../../resources/assets/sass/landing/themes/cecar/_cecar-main.scss */
   #wrapper-land.wrapper-cecar #header-land {
@@ -67737,10 +67573,10 @@ ul.drop-opt-create, ul.drop-opt-md {
   * =========================
   */ }
   /* line 9, ../../resources/assets/sass/landing/themes/innpulsa/_innpulsa-main.scss */
-  .wrapper-innpulsa #main-land #events-land, #main-land .wrapper-innpulsa #events-land, .wrapper-innpulsa #main-land #programs-land, #main-land .wrapper-innpulsa #programs-land, .wrapper-innpulsa #main-land #team-land, #main-land .wrapper-innpulsa #team-land, .wrapper-innpulsa #wrapper-land.wrapper-cecar #main-land #cecar-team, #wrapper-land.wrapper-cecar #main-land .wrapper-innpulsa #cecar-team, .wrapper-innpulsa .wrapper-mapacine #mapacine-team, .wrapper-mapacine .wrapper-innpulsa #mapacine-team, .wrapper-innpulsa .wrapper-leanstrategy #leanstrategy-testimony-section, .wrapper-leanstrategy .wrapper-innpulsa #leanstrategy-testimony-section, .wrapper-innpulsa #wrapper-land.wrapper-demo #demo-team-section, #wrapper-land.wrapper-demo .wrapper-innpulsa #demo-team-section, .wrapper-innpulsa #news-land {
+  .wrapper-innpulsa #main-land #events-land, #main-land .wrapper-innpulsa #events-land, .wrapper-innpulsa #main-land #programs-land, #main-land .wrapper-innpulsa #programs-land, .wrapper-innpulsa #main-land #team-land, #main-land .wrapper-innpulsa #team-land, .wrapper-innpulsa #wrapper-land.wrapper-cecar #main-land #cecar-team, #wrapper-land.wrapper-cecar #main-land .wrapper-innpulsa #cecar-team, .wrapper-innpulsa .wrapper-mapacine #mapacine-team, .wrapper-mapacine .wrapper-innpulsa #mapacine-team, .wrapper-innpulsa .wrapper-leanstrategy #leanstrategy-testimony-section, .wrapper-leanstrategy .wrapper-innpulsa #leanstrategy-testimony-section, .wrapper-innpulsa #news-land {
     position: relative; }
     /* line 12, ../../resources/assets/sass/landing/themes/innpulsa/_innpulsa-main.scss */
-    .wrapper-innpulsa #main-land #events-land:before, #main-land .wrapper-innpulsa #events-land:before, .wrapper-innpulsa #main-land #programs-land:before, #main-land .wrapper-innpulsa #programs-land:before, .wrapper-innpulsa #main-land #team-land:before, #main-land .wrapper-innpulsa #team-land:before, .wrapper-innpulsa #wrapper-land.wrapper-cecar #main-land #cecar-team:before, #wrapper-land.wrapper-cecar #main-land .wrapper-innpulsa #cecar-team:before, .wrapper-innpulsa .wrapper-mapacine #mapacine-team:before, .wrapper-mapacine .wrapper-innpulsa #mapacine-team:before, .wrapper-innpulsa .wrapper-leanstrategy #leanstrategy-testimony-section:before, .wrapper-leanstrategy .wrapper-innpulsa #leanstrategy-testimony-section:before, .wrapper-innpulsa #wrapper-land.wrapper-demo #demo-team-section:before, #wrapper-land.wrapper-demo .wrapper-innpulsa #demo-team-section:before, .wrapper-innpulsa #news-land:before {
+    .wrapper-innpulsa #main-land #events-land:before, #main-land .wrapper-innpulsa #events-land:before, .wrapper-innpulsa #main-land #programs-land:before, #main-land .wrapper-innpulsa #programs-land:before, .wrapper-innpulsa #main-land #team-land:before, #main-land .wrapper-innpulsa #team-land:before, .wrapper-innpulsa #wrapper-land.wrapper-cecar #main-land #cecar-team:before, #wrapper-land.wrapper-cecar #main-land .wrapper-innpulsa #cecar-team:before, .wrapper-innpulsa .wrapper-mapacine #mapacine-team:before, .wrapper-mapacine .wrapper-innpulsa #mapacine-team:before, .wrapper-innpulsa .wrapper-leanstrategy #leanstrategy-testimony-section:before, .wrapper-leanstrategy .wrapper-innpulsa #leanstrategy-testimony-section:before, .wrapper-innpulsa #news-land:before {
       content: '';
       background-color: #2c9bff;
       width: 0;
@@ -67753,7 +67589,7 @@ ul.drop-opt-create, ul.drop-opt-md {
       -webkit-transition: width 1000ms ease;
       transition: width 1000ms ease; }
     /* line 24, ../../resources/assets/sass/landing/themes/innpulsa/_innpulsa-main.scss */
-    .wrapper-innpulsa #main-land #events-land:hover:before, #main-land .wrapper-innpulsa #events-land:hover:before, .wrapper-innpulsa #main-land #programs-land:hover:before, #main-land .wrapper-innpulsa #programs-land:hover:before, .wrapper-innpulsa #main-land #team-land:hover:before, #main-land .wrapper-innpulsa #team-land:hover:before, .wrapper-innpulsa #wrapper-land.wrapper-cecar #main-land #cecar-team:hover:before, #wrapper-land.wrapper-cecar #main-land .wrapper-innpulsa #cecar-team:hover:before, .wrapper-innpulsa .wrapper-mapacine #mapacine-team:hover:before, .wrapper-mapacine .wrapper-innpulsa #mapacine-team:hover:before, .wrapper-innpulsa .wrapper-leanstrategy #leanstrategy-testimony-section:hover:before, .wrapper-leanstrategy .wrapper-innpulsa #leanstrategy-testimony-section:hover:before, .wrapper-innpulsa #wrapper-land.wrapper-demo #demo-team-section:hover:before, #wrapper-land.wrapper-demo .wrapper-innpulsa #demo-team-section:hover:before, .wrapper-innpulsa #news-land:hover:before {
+    .wrapper-innpulsa #main-land #events-land:hover:before, #main-land .wrapper-innpulsa #events-land:hover:before, .wrapper-innpulsa #main-land #programs-land:hover:before, #main-land .wrapper-innpulsa #programs-land:hover:before, .wrapper-innpulsa #main-land #team-land:hover:before, #main-land .wrapper-innpulsa #team-land:hover:before, .wrapper-innpulsa #wrapper-land.wrapper-cecar #main-land #cecar-team:hover:before, #wrapper-land.wrapper-cecar #main-land .wrapper-innpulsa #cecar-team:hover:before, .wrapper-innpulsa .wrapper-mapacine #mapacine-team:hover:before, .wrapper-mapacine .wrapper-innpulsa #mapacine-team:hover:before, .wrapper-innpulsa .wrapper-leanstrategy #leanstrategy-testimony-section:hover:before, .wrapper-leanstrategy .wrapper-innpulsa #leanstrategy-testimony-section:hover:before, .wrapper-innpulsa #news-land:hover:before {
       width: 100%; }
   /* line 50, ../../resources/assets/sass/landing/themes/innpulsa/_innpulsa-main.scss */
   .wrapper-innpulsa #news-land:hover:before {
@@ -67866,5 +67702,10 @@ ul.drop-opt-create, ul.drop-opt-md {
   * Sections styles
   * =========================
   */ }
+  /* line 22, ../../resources/assets/sass/landing/themes/demo/_demo-main.scss */
+  #wrapper-land.wrapper-demo #main-land .section-land .title-section-land {
+    color: #000000;
+    font-weight: 300;
+    font-size: 1.75rem; }
 
 /*# sourceMappingURL=landing.css.map */
