@@ -76264,13 +76264,20 @@ var _Route2 = _interopRequireDefault(_Route);
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
 var renderRoutes = function renderRoutes(routes) {
+  var extraProps = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
   return routes ? _react2.default.createElement(
     _Switch2.default,
     null,
     routes.map(function (route, i) {
-      return _react2.default.createElement(_Route2.default, { key: i, path: route.path, exact: route.exact, strict: route.strict, render: function render(props) {
-          return _react2.default.createElement(route.component, _extends({}, props, { route: route }));
-        } });
+      return _react2.default.createElement(_Route2.default, {
+        key: route.key || i,
+        path: route.path,
+        exact: route.exact,
+        strict: route.strict,
+        render: function render(props) {
+          return _react2.default.createElement(route.component, _extends({}, props, extraProps, { route: route }));
+        }
+      });
     })
   ) : null;
 };
