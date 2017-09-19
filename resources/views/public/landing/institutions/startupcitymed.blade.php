@@ -69,7 +69,7 @@
 	<div class="row">
 		<div class="mobile-12 tablet-12 medium-4 columns">
 			<div class="flex-video widescreen vimeo startupcitymed-about-video radius ">
-				<iframe class="radius" width="380" height="220" src="https://www.youtube.com/embed/oubT2Kf4jQk?ecver=2" frameborder="0" allowfullscreen></iframe>
+				<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/startupcitymed/startupcitymed-about.png" alt="">
 			</div>
 		</div>
 		<div class="mobile-12 tablet-12 medium-8 columns">
@@ -309,7 +309,6 @@
 							</a>
 						</div>
 					</li>
-
 					<li>
 						<div class="text-center startupcitymed-team-box">
 							<a class="startupcitymed-team-anchor no-link" target="_blank" href="">
@@ -330,9 +329,6 @@
 							</a>
 						</div>
 					</li>
-
-
-
 					<li>
 						<div class="text-center startupcitymed-team-box">
 							<a class="startupcitymed-team-anchor no-link" target="_blank" href="">
@@ -344,11 +340,8 @@
 						</div>
 					</li>
 				</ul>
-
 			</div>
-
 			<ul class="browse-list-mask mobile-block-grid-1 tablet-block-grid-1 medium-block-grid-2">
-
 			</ul>
 		</div>
 	</div>
