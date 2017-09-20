@@ -87,7 +87,7 @@ class VendedorController extends Controller
                 }
 
                 // Role seller
-                $role = Rol::join('core.rol_institucion', 'rol.id', '=', 'rol_institucion.role_id')->where('rol.id', Rol::getRole('seller'))->where('codigo_institucion', $userInstitution->codigo_institucion)->first();
+                $role = Rol::join('core.rol_institucion', 'rol.id', '=', 'rol_institucion.codigo_rol')->where('rol.id', Rol::getRole('seller'))->where('codigo_institucion', $userInstitution->codigo_institucion)->first();
                 if(!$role instanceof Rol){
                     DB::rollback();
                     Log::error('Institucion no contiene rol seller');
