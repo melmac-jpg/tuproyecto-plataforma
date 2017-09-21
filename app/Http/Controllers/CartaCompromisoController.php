@@ -112,7 +112,7 @@ class CartaCompromisoController extends Controller
 		if($dataCommitment instanceof RegistroFaseUsuario)
 		{
 			// Allowed users
-			if( in_array(Auth::user()->codigo_usuario, [$dataCommitment->owner]) || Auth::user()->hasRole(['admin']) )
+			if( in_array(Auth::user()->codigo_usuario, [$dataCommitment->owner]) || Auth::user()->ability('admin,super-admin', 'view-letter-of-engagement', ['module'  => '/marketplace']) )
 			{
 				$data = [];
 				$data['data'] = $dataCommitment;
