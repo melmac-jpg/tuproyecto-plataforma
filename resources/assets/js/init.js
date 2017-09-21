@@ -1692,27 +1692,31 @@ var app = app || {};
 				  '.choice-select-multiple': {},
 				  '.choice-select-autocomplete': {
 					language: "es",
+					allowClear: true,
 					placeholder:'Seleccione una opción',
 					ajax: {
 						delay: 250,
 						data: function (params) {
+
 							return {
 								q: params.term,
-								page: params.page
+								page: params.page,
+								dep: $(this).data('department') ? $(this).data('department') : false,
+								department: $('#department').find(":selected").val()
 							};
 						},
 						processResults: function (data, params) {
 							params.page = params.page || 1;
 
 							return {
-								results: data.items,
+								results: data,
 								pagination: {
 									more: (params.page * 30) < data.total_count
 								}
 							};
 						},
 						escapeMarkup: function (markup) { return markup; },
-						cache: true,
+						cache: false,
 						minimumInputLength: 1
 					}
 				  }
@@ -1733,6 +1737,38 @@ var app = app || {};
 
 							$('.select2-dropdown').css('min-width', w);
 						});
+
+						// set default option
+                        if(selector == '.choice-select-autocomplete') {
+
+                            var initialId = $el.data('initial-value');
+                            var $option = null;
+
+                            if(initialId) {
+                                var ajaxOptions = $el.data('select2').dataAdapter.ajaxOptions;
+
+                                $option = $('<option selected>Loading...</option>').val(initialId);
+                                $el.append($option).trigger('change.select2');
+
+                                $.get( ajaxOptions.url, {dataId:initialId}, function(data) {
+                                    $option.text(data[0].text).val(data[0].id);
+                                    $option.removeData();
+                                    $el.trigger('change.select2');
+                                });
+                            }
+
+                            $el.off('select2:unselect')
+                            $el.on('select2:unselect', function (event) {
+                                var $option = $('<option value="" selected></option>');
+                                var $selected = $(event.target);
+
+                                $selected.find('option:selected')
+                                .remove()
+                                .end()
+                                .append($option)
+                                .trigger('change.select2');
+                            });
+                        }
 					}
 				});
 			}

@@ -154,6 +154,11 @@ Route::resource('usuario', 'UsuarioController', ['only' => ['index', 'store', 'u
 Route::get('deactivation', ['as' => 'usuario.deactivation', 'uses' => 'UsuarioController@deactivation']);
 
 /*
+| Ciudades
+*/
+Route::resource('ciudades', 'CiudadController', ['only' => ['index']]);
+
+/*
 | Prefix Like
 */
 Route::resource('like', 'LikeController', ['only' => ['index','store','show','destroy']]);

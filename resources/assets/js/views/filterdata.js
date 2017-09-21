@@ -214,9 +214,9 @@ app || (app = {});
 
 			// reset selects
 			parentForm[0].reset();
-			$(parentForm).find('select').trigger('change.select2')
-										.prop('selectedIndex', 0)
-										.material_select();
+			$(parentForm).find('select').val('').trigger('change.select2')
+										// .prop('selectedIndex', 0)
+										// .material_select();
 		}
 	});
 
