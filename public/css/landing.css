@@ -23036,10 +23036,17 @@ ul.pagination {
   /* line 974, ../../resources/assets/sass/site/_base.scss */
   .next-events-top-section table.data-info-events a {
     color: #000000; }
+<<<<<<< HEAD
     /* line 21, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
     .next-events-top-section table.data-info-events a:focus {
       color: #555555; }
     /* line 24, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+=======
+    /* line 21, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+    .next-events-top-section table.data-info-events a:focus {
+      color: #555555; }
+    /* line 24, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+>>>>>>> da06d68bd7d23d1ea994f092938498dda2f7ae3e
     .next-events-top-section table.data-info-events a:hover {
       color: #555555; }
   /* line 978, ../../resources/assets/sass/site/_base.scss */
@@ -24279,6 +24286,7 @@ ul.pagination {
   .description-wysiwyg a {
     color: #001FF4;
     text-decoration: none; }
+<<<<<<< HEAD
     /* line 18, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
     .description-wysiwyg a:visited {
       color: #750149; }
@@ -24286,6 +24294,15 @@ ul.pagination {
     .description-wysiwyg a:hover {
       color: #001FF4; }
     /* line 4, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+=======
+    /* line 18, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+    .description-wysiwyg a:visited {
+      color: #750149; }
+    /* line 24, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+    .description-wysiwyg a:hover {
+      color: #001FF4; }
+    /* line 4, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+>>>>>>> da06d68bd7d23d1ea994f092938498dda2f7ae3e
     .description-wysiwyg a:hover, .description-wysiwyg a:focus {
       text-decoration: underline; }
 
@@ -24323,10 +24340,17 @@ ul.pagination {
     text-decoration: none;
     text-decoration: underline;
     cursor: auto; }
+<<<<<<< HEAD
     /* line 18, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
     .wysiwyg-container .wysiwyg-editor a:visited {
       color: #3199D3; }
     /* line 4, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+=======
+    /* line 18, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+    .wysiwyg-container .wysiwyg-editor a:visited {
+      color: #3199D3; }
+    /* line 4, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+>>>>>>> da06d68bd7d23d1ea994f092938498dda2f7ae3e
     .wysiwyg-container .wysiwyg-editor a:hover, .wysiwyg-container .wysiwyg-editor a:focus {
       text-decoration: underline; }
 
@@ -24931,7 +24955,11 @@ input.wysiwyg-input {
       color: #999999 !important;
       font-weight: 200;
       text-decoration: none; }
+<<<<<<< HEAD
       /* line 4, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+=======
+      /* line 4, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+>>>>>>> da06d68bd7d23d1ea994f092938498dda2f7ae3e
       .tp-dropdown .drop-footer a:hover, .tp-dropdown .drop-footer a:focus {
         text-decoration: underline; }
   /* line 2248, ../../resources/assets/sass/site/_base.scss */
@@ -44494,25 +44522,41 @@ form input, form textarea, form select {
   /* line 457, ../../resources/assets/sass/material/module/_forms.scss */
   form input:focus, form textarea:focus, form select:focus {
     outline: none; }
+<<<<<<< HEAD
   /* line 61, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+=======
+  /* line 61, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+>>>>>>> da06d68bd7d23d1ea994f092938498dda2f7ae3e
   form input:-moz-placeholder, form textarea:-moz-placeholder, form select:-moz-placeholder {
     font-size: 0.875rem;
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
+<<<<<<< HEAD
   /* line 64, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+=======
+  /* line 64, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+>>>>>>> da06d68bd7d23d1ea994f092938498dda2f7ae3e
   form input::-moz-placeholder, form textarea::-moz-placeholder, form select::-moz-placeholder {
     font-size: 0.875rem;
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
+<<<<<<< HEAD
   /* line 67, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+=======
+  /* line 67, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+>>>>>>> da06d68bd7d23d1ea994f092938498dda2f7ae3e
   form input:-ms-input-placeholder, form textarea:-ms-input-placeholder, form select:-ms-input-placeholder {
     font-size: 0.875rem;
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
+<<<<<<< HEAD
   /* line 56, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+=======
+  /* line 56, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+>>>>>>> da06d68bd7d23d1ea994f092938498dda2f7ae3e
   form input::-webkit-input-placeholder, form textarea::-webkit-input-placeholder, form select::-webkit-input-placeholder {
     font-size: 0.875rem;
     font-weight: 200;
@@ -49257,7 +49301,11 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
   /* line 51, ../../resources/assets/sass/landing/module/_modals.scss */
   #modal-login-email ul.links-recoverpass > li a {
     text-decoration: none; }
+<<<<<<< HEAD
     /* line 4, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+=======
+    /* line 4, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+>>>>>>> da06d68bd7d23d1ea994f092938498dda2f7ae3e
     #modal-login-email ul.links-recoverpass > li a:hover, #modal-login-email ul.links-recoverpass > li a:focus {
       text-decoration: underline; }
 
@@ -58247,13 +58295,21 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
 /* line 2, ../../resources/assets/sass/landing/layout/sections/demo/_demo-banner.scss */
 #wrapper-land.wrapper-demo #demo-banner {
   padding-bottom: 0; }
+<<<<<<< HEAD
   /* line 8, ../../resources/assets/sass/landing/layout/sections/demo/_demo-banner.scss */
+=======
+  /* line 6, ../../resources/assets/sass/landing/layout/sections/demo/_demo-banner.scss */
+>>>>>>> da06d68bd7d23d1ea994f092938498dda2f7ae3e
   #wrapper-land.wrapper-demo #demo-banner .content-image-banner {
     margin: 0;
     position: relative;
     height: 49.6875rem;
     background: transparent url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/demo/demo-landing-banner-img.jpg") 50% 30%/cover no-repeat; }
+<<<<<<< HEAD
     /* line 14, ../../resources/assets/sass/landing/layout/sections/demo/_demo-banner.scss */
+=======
+    /* line 12, ../../resources/assets/sass/landing/layout/sections/demo/_demo-banner.scss */
+>>>>>>> da06d68bd7d23d1ea994f092938498dda2f7ae3e
     #wrapper-land.wrapper-demo #demo-banner .content-image-banner .banner-intro-grandbox {
       height: auto;
       padding: 2.8125rem 0;
@@ -58261,7 +58317,11 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
       top: 50%;
       margin-top: -111px;
       width: 100%; }
+<<<<<<< HEAD
       /* line 22, ../../resources/assets/sass/landing/layout/sections/demo/_demo-banner.scss */
+=======
+      /* line 20, ../../resources/assets/sass/landing/layout/sections/demo/_demo-banner.scss */
+>>>>>>> da06d68bd7d23d1ea994f092938498dda2f7ae3e
       #wrapper-land.wrapper-demo #demo-banner .content-image-banner .banner-intro-grandbox .banner-intro-text-title {
         font-size: 3.75rem;
         font-weight: 700;
@@ -58270,7 +58330,11 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
         line-height: 1.1;
         position: relative;
         padding-bottom: 2.5rem; }
+<<<<<<< HEAD
         /* line 31, ../../resources/assets/sass/landing/layout/sections/demo/_demo-banner.scss */
+=======
+        /* line 29, ../../resources/assets/sass/landing/layout/sections/demo/_demo-banner.scss */
+>>>>>>> da06d68bd7d23d1ea994f092938498dda2f7ae3e
         #wrapper-land.wrapper-demo #demo-banner .content-image-banner .banner-intro-grandbox .banner-intro-text-title:after {
           position: absolute;
           content: '';
@@ -58280,23 +58344,39 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
           bottom: 0;
           left: 50%;
           margin-left: -25px; }
+<<<<<<< HEAD
       /* line 43, ../../resources/assets/sass/landing/layout/sections/demo/_demo-banner.scss */
+=======
+      /* line 41, ../../resources/assets/sass/landing/layout/sections/demo/_demo-banner.scss */
+>>>>>>> da06d68bd7d23d1ea994f092938498dda2f7ae3e
       #wrapper-land.wrapper-demo #demo-banner .content-image-banner .banner-intro-grandbox .banner-intro-text {
         color: #FFFFFF;
         font-size: 1.25rem;
         font-weight: 200; }
+<<<<<<< HEAD
       /* line 50, ../../resources/assets/sass/landing/layout/sections/demo/_demo-banner.scss */
+=======
+      /* line 48, ../../resources/assets/sass/landing/layout/sections/demo/_demo-banner.scss */
+>>>>>>> da06d68bd7d23d1ea994f092938498dda2f7ae3e
       #wrapper-land.wrapper-demo #demo-banner .content-image-banner .banner-intro-grandbox .banner-intro-cta {
         color: #62bc33;
         font-size: 1.25rem;
         display: block; }
       @media only screen and (min-width: 64.0625em) and (max-width: 75em), only screen and (min-width: 61.3125em) and (max-width: 64em) {
+<<<<<<< HEAD
         /* line 57, ../../resources/assets/sass/landing/layout/sections/demo/_demo-banner.scss */
+=======
+        /* line 55, ../../resources/assets/sass/landing/layout/sections/demo/_demo-banner.scss */
+>>>>>>> da06d68bd7d23d1ea994f092938498dda2f7ae3e
         #wrapper-land.wrapper-demo #demo-banner .content-image-banner .banner-intro-grandbox .banner-intro-text-box {
           top: 50%;
           height: 300px;
           margin-top: -100px; }
+<<<<<<< HEAD
           /* line 62, ../../resources/assets/sass/landing/layout/sections/demo/_demo-banner.scss */
+=======
+          /* line 60, ../../resources/assets/sass/landing/layout/sections/demo/_demo-banner.scss */
+>>>>>>> da06d68bd7d23d1ea994f092938498dda2f7ae3e
           #wrapper-land.wrapper-demo #demo-banner .content-image-banner .banner-intro-grandbox .banner-intro-text-box .banner-intro-text-title {
             font-size: 3.75rem;
             font-weight: 900;
@@ -58304,19 +58384,31 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
             line-height: 68px;
             margin-bottom: 2.5rem; } }
       @media only screen and (min-width: 40.063em) and (max-width: 61.25em), only screen and (max-width: 40em) {
+<<<<<<< HEAD
         /* line 73, ../../resources/assets/sass/landing/layout/sections/demo/_demo-banner.scss */
+=======
+        /* line 71, ../../resources/assets/sass/landing/layout/sections/demo/_demo-banner.scss */
+>>>>>>> da06d68bd7d23d1ea994f092938498dda2f7ae3e
         #wrapper-land.wrapper-demo #demo-banner .content-image-banner .banner-intro-grandbox .banner-intro-text-box {
           top: 50%;
           height: 300px;
           margin-top: -100px; }
+<<<<<<< HEAD
           /* line 78, ../../resources/assets/sass/landing/layout/sections/demo/_demo-banner.scss */
+=======
+          /* line 76, ../../resources/assets/sass/landing/layout/sections/demo/_demo-banner.scss */
+>>>>>>> da06d68bd7d23d1ea994f092938498dda2f7ae3e
           #wrapper-land.wrapper-demo #demo-banner .content-image-banner .banner-intro-grandbox .banner-intro-text-box .banner-intro-text-title {
             font-size: 2.5rem;
             font-weight: 900;
             color: #FFFFFF;
             line-height: 48px;
             margin-bottom: 1.875rem; } }
+<<<<<<< HEAD
   /* line 91, ../../resources/assets/sass/landing/layout/sections/demo/_demo-banner.scss */
+=======
+  /* line 89, ../../resources/assets/sass/landing/layout/sections/demo/_demo-banner.scss */
+>>>>>>> da06d68bd7d23d1ea994f092938498dda2f7ae3e
   #wrapper-land.wrapper-demo #demo-banner .content-banner {
     margin-top: -6.375rem; }
 
@@ -58410,6 +58502,301 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
       #wrapper-land.wrapper-demo #main-land #demo-events-section .demo-events-boxes .demo-events-date {
         font-size: 0.75rem; } }
 
+<<<<<<< HEAD
+=======
+/* line 2, ../../resources/assets/sass/landing/layout/sections/koideas/_koideas-header.scss */
+#wrapper-land.wrapper-demo #header-land {
+  background-color: rgba(0, 0, 0, 0.6); }
+
+/* line 4, ../../resources/assets/sass/landing/layout/sections/koideas/_koideas-banner.scss */
+#wrapper-land.wrapper-koideas #main-land #koideas-banner .content-image-banner {
+  position: relative;
+  height: 40rem;
+  background: transparent url("http://static.tuproyecto.com/images/landing/koideas/koideas-banner-img-1.jpg") 50% 30%/cover no-repeat;
+  margin: 0; }
+  /* line 18, ../../resources/assets/sass/landing/layout/sections/koideas/_koideas-banner.scss */
+  #wrapper-land.wrapper-koideas #main-land #koideas-banner .content-image-banner .koideas-banner-content {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 100%; }
+    /* line 24, ../../resources/assets/sass/landing/layout/sections/koideas/_koideas-banner.scss */
+    #wrapper-land.wrapper-koideas #main-land #koideas-banner .content-image-banner .koideas-banner-content > .row {
+      height: 100%; }
+    /* line 28, ../../resources/assets/sass/landing/layout/sections/koideas/_koideas-banner.scss */
+    #wrapper-land.wrapper-koideas #main-land #koideas-banner .content-image-banner .koideas-banner-content .banner-content {
+      padding: 40px;
+      background-color: rgba(0, 0, 0, 0.6); }
+      /* line 32, ../../resources/assets/sass/landing/layout/sections/koideas/_koideas-banner.scss */
+      #wrapper-land.wrapper-koideas #main-land #koideas-banner .content-image-banner .koideas-banner-content .banner-content .banner-title-1 {
+        color: #FFFFFF;
+        padding-bottom: 2.1875rem;
+        margin-bottom: 2.1875rem;
+        position: relative; }
+        /* line 38, ../../resources/assets/sass/landing/layout/sections/koideas/_koideas-banner.scss */
+        #wrapper-land.wrapper-koideas #main-land #koideas-banner .content-image-banner .koideas-banner-content .banner-content .banner-title-1:after {
+          position: absolute;
+          content: '';
+          height: 4px;
+          background-color: #ea241f;
+          width: 50px;
+          bottom: 0;
+          left: 0; }
+      @media only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em) {
+        /* line 50, ../../resources/assets/sass/landing/layout/sections/koideas/_koideas-banner.scss */
+        #wrapper-land.wrapper-koideas #main-land #koideas-banner .content-image-banner .koideas-banner-content .banner-content .banner-title-1 {
+          font-size: 1.6875rem;
+          line-height: 1.2; } }
+      @media only screen and (max-width: 40em), only screen and (min-width: 40.063em) and (max-width: 61.25em) {
+        /* line 57, ../../resources/assets/sass/landing/layout/sections/koideas/_koideas-banner.scss */
+        #wrapper-land.wrapper-koideas #main-land #koideas-banner .content-image-banner .koideas-banner-content .banner-content .banner-title-1 {
+          font-size: 1.125rem;
+          line-height: 1.1;
+          padding-bottom: 1.5625rem;
+          margin-bottom: 1.5625rem; }
+          /* line 63, ../../resources/assets/sass/landing/layout/sections/koideas/_koideas-banner.scss */
+          #wrapper-land.wrapper-koideas #main-land #koideas-banner .content-image-banner .koideas-banner-content .banner-content .banner-title-1:after {
+            height: 3px;
+            width: 40px;
+            bottom: 0;
+            left: 0; } }
+      @media only screen and (min-width: 0) and (max-width: 30em) {
+        /* line 73, ../../resources/assets/sass/landing/layout/sections/koideas/_koideas-banner.scss */
+        #wrapper-land.wrapper-koideas #main-land #koideas-banner .content-image-banner .koideas-banner-content .banner-content .banner-title-1 {
+          font-size: 1rem;
+          padding-bottom: 0.9375rem;
+          margin-bottom: 0.9375rem;
+          text-align: center; }
+          /* line 79, ../../resources/assets/sass/landing/layout/sections/koideas/_koideas-banner.scss */
+          #wrapper-land.wrapper-koideas #main-land #koideas-banner .content-image-banner .koideas-banner-content .banner-content .banner-title-1:after {
+            height: 2px;
+            width: 35px;
+            left: 50%;
+            margin-left: -20px; } }
+      /* line 88, ../../resources/assets/sass/landing/layout/sections/koideas/_koideas-banner.scss */
+      #wrapper-land.wrapper-koideas #main-land #koideas-banner .content-image-banner .koideas-banner-content .banner-content .banner-title-2 {
+        color: #FFFFFF;
+        font-size: 1.25rem;
+        line-height: 1.3; }
+      @media only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em) {
+        /* line 95, ../../resources/assets/sass/landing/layout/sections/koideas/_koideas-banner.scss */
+        #wrapper-land.wrapper-koideas #main-land #koideas-banner .content-image-banner .koideas-banner-content .banner-content .banner-title-2 {
+          font-size: 1.0625rem;
+          line-height: 1.2; } }
+      @media only screen and (max-width: 40em), only screen and (min-width: 40.063em) and (max-width: 61.25em) {
+        /* line 102, ../../resources/assets/sass/landing/layout/sections/koideas/_koideas-banner.scss */
+        #wrapper-land.wrapper-koideas #main-land #koideas-banner .content-image-banner .koideas-banner-content .banner-content .banner-title-2 {
+          font-size: 1rem;
+          line-height: 1.2;
+          margin-bottom: 20px; } }
+      @media only screen and (min-width: 0) and (max-width: 30em) {
+        /* line 110, ../../resources/assets/sass/landing/layout/sections/koideas/_koideas-banner.scss */
+        #wrapper-land.wrapper-koideas #main-land #koideas-banner .content-image-banner .koideas-banner-content .banner-content .banner-title-2 {
+          font-size: 0.8125rem;
+          line-height: 1.2;
+          margin-bottom: 20px;
+          text-align: center; } }
+    @media only screen and (max-width: 40em), only screen and (min-width: 40.063em) and (max-width: 61.25em) {
+      /* line 120, ../../resources/assets/sass/landing/layout/sections/koideas/_koideas-banner.scss */
+      #wrapper-land.wrapper-koideas #main-land #koideas-banner .content-image-banner .koideas-banner-content .banner-content {
+        padding: 1.875rem; } }
+    @media only screen and (min-width: 0) and (max-width: 30em) {
+      /* line 126, ../../resources/assets/sass/landing/layout/sections/koideas/_koideas-banner.scss */
+      #wrapper-land.wrapper-koideas #main-land #koideas-banner .content-image-banner .koideas-banner-content .banner-content {
+        padding: 0.9375rem; } }
+    @media only screen and (max-width: 1440px) {
+      /* line 18, ../../resources/assets/sass/landing/layout/sections/koideas/_koideas-banner.scss */
+      #wrapper-land.wrapper-koideas #main-land #koideas-banner .content-image-banner .koideas-banner-content {
+        padding-left: 100px; } }
+    @media only screen and (max-width: 600px) {
+      /* line 18, ../../resources/assets/sass/landing/layout/sections/koideas/_koideas-banner.scss */
+      #wrapper-land.wrapper-koideas #main-land #koideas-banner .content-image-banner .koideas-banner-content {
+        padding-left: 0px; } }
+@media only screen and (max-width: 40em), only screen and (min-width: 40.063em) and (max-width: 61.25em) {
+  /* line 141, ../../resources/assets/sass/landing/layout/sections/koideas/_koideas-banner.scss */
+  #wrapper-land.wrapper-koideas #main-land #koideas-banner .content-image-banner {
+    background-position-x: 66%;
+    height: 540px; } }
+@media only screen and (min-width: 0) and (max-width: 30em) {
+  /* line 148, ../../resources/assets/sass/landing/layout/sections/koideas/_koideas-banner.scss */
+  #wrapper-land.wrapper-koideas #main-land #koideas-banner .content-image-banner {
+    background-position-x: 66%;
+    height: 480px; } }
+
+/* line 2, ../../resources/assets/sass/landing/layout/sections/koideas/_koideas-about.scss */
+#wrapper-land.wrapper-koideas #main-land #koideas-about {
+  background-color: #FFFFFF; }
+  /* line 5, ../../resources/assets/sass/landing/layout/sections/koideas/_koideas-about.scss */
+  #wrapper-land.wrapper-koideas #main-land #koideas-about .about-video {
+    margin-top: 0.625rem; }
+  @media only screen and (min-width: 0) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.063em) and (max-width: 61.25em) {
+    /* line 12, ../../resources/assets/sass/landing/layout/sections/koideas/_koideas-about.scss */
+    #wrapper-land.wrapper-koideas #main-land #koideas-about .about-video {
+      margin-top: 0; }
+    /* line 16, ../../resources/assets/sass/landing/layout/sections/koideas/_koideas-about.scss */
+    #wrapper-land.wrapper-koideas #main-land #koideas-about .about-title {
+      margin-top: 0.625rem; } }
+  /* line 21, ../../resources/assets/sass/landing/layout/sections/koideas/_koideas-about.scss */
+  #wrapper-land.wrapper-koideas #main-land #koideas-about .about-title {
+    font-size: 2rem;
+    font-weight: 600;
+    margin-bottom: 0.625rem;
+    color: #ea241f; }
+
+/* line 2, ../../resources/assets/sass/landing/layout/sections/koideas/_koideas-infocategories.scss */
+#wrapper-land.wrapper-koideas #main-land #koideas-infocategories {
+  background-color: #F2F2F2; }
+  /* line 7, ../../resources/assets/sass/landing/layout/sections/koideas/_koideas-infocategories.scss */
+  #wrapper-land.wrapper-koideas #main-land #koideas-infocategories .infocategories-list > li {
+    padding: 0.625rem; }
+    /* line 10, ../../resources/assets/sass/landing/layout/sections/koideas/_koideas-infocategories.scss */
+    #wrapper-land.wrapper-koideas #main-land #koideas-infocategories .infocategories-list > li .infocategories-boxes {
+      background-color: #FFFFFF;
+      padding: 2.8125rem 1.25rem;
+      border-radius: 12px; }
+      /* line 15, ../../resources/assets/sass/landing/layout/sections/koideas/_koideas-infocategories.scss */
+      #wrapper-land.wrapper-koideas #main-land #koideas-infocategories .infocategories-list > li .infocategories-boxes .infocategories-subtitle {
+        color: #ea241f;
+        margin-bottom: 34px; }
+      /* line 20, ../../resources/assets/sass/landing/layout/sections/koideas/_koideas-infocategories.scss */
+      #wrapper-land.wrapper-koideas #main-land #koideas-infocategories .infocategories-list > li .infocategories-boxes .infocategories-icon {
+        margin-bottom: 34px; }
+      /* line 24, ../../resources/assets/sass/landing/layout/sections/koideas/_koideas-infocategories.scss */
+      #wrapper-land.wrapper-koideas #main-land #koideas-infocategories .infocategories-list > li .infocategories-boxes .infocategories-text-box .infocategories-text {
+        margin-bottom: 0; }
+      @media only screen and (min-width: 75.0625em) {
+        /* line 30, ../../resources/assets/sass/landing/layout/sections/koideas/_koideas-infocategories.scss */
+        #wrapper-land.wrapper-koideas #main-land #koideas-infocategories .infocategories-list > li .infocategories-boxes .infocategories-text-box {
+          height: 160px; } }
+      @media only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em) {
+        /* line 36, ../../resources/assets/sass/landing/layout/sections/koideas/_koideas-infocategories.scss */
+        #wrapper-land.wrapper-koideas #main-land #koideas-infocategories .infocategories-list > li .infocategories-boxes .infocategories-text-box {
+          height: 200px; } }
+      @media only screen and (min-width: 811px) and (max-width: 980px) {
+        /* line 42, ../../resources/assets/sass/landing/layout/sections/koideas/_koideas-infocategories.scss */
+        #wrapper-land.wrapper-koideas #main-land #koideas-infocategories .infocategories-list > li .infocategories-boxes .infocategories-text-box {
+          height: 166px; } }
+      @media only screen and (min-width: 641px) and (max-width: 810px) {
+        /* line 48, ../../resources/assets/sass/landing/layout/sections/koideas/_koideas-infocategories.scss */
+        #wrapper-land.wrapper-koideas #main-land #koideas-infocategories .infocategories-list > li .infocategories-boxes .infocategories-text-box {
+          height: 230px; } }
+
+/* line 2, ../../resources/assets/sass/landing/layout/sections/koideas/_koideas-popular-courses.scss */
+#wrapper-land.wrapper-koideas #main-land #koideas-popular-courses {
+  background: transparent url("http://static.tuproyecto.com/images/landing/koideas/koideas-popular-courses-img-bg.jpg") no-repeat center; }
+  /* line 5, ../../resources/assets/sass/landing/layout/sections/koideas/_koideas-popular-courses.scss */
+  #wrapper-land.wrapper-koideas #main-land #koideas-popular-courses .title-section-land {
+    text-align: center; }
+  /* line 9, ../../resources/assets/sass/landing/layout/sections/koideas/_koideas-popular-courses.scss */
+  #wrapper-land.wrapper-koideas #main-land #koideas-popular-courses .content-data-list {
+    position: relative; }
+    /* line 12, ../../resources/assets/sass/landing/layout/sections/koideas/_koideas-popular-courses.scss */
+    #wrapper-land.wrapper-koideas #main-land #koideas-popular-courses .content-data-list .koideas-popular-courses-button {
+      position: absolute;
+      right: 0;
+      bottom: -12px;
+      background-color: #ea241f;
+      font-weight: 800; }
+      /* line 19, ../../resources/assets/sass/landing/layout/sections/koideas/_koideas-popular-courses.scss */
+      #wrapper-land.wrapper-koideas #main-land #koideas-popular-courses .content-data-list .koideas-popular-courses-button:hover {
+        color: #FFFFFF; }
+  /* line 27, ../../resources/assets/sass/landing/layout/sections/koideas/_koideas-popular-courses.scss */
+  #wrapper-land.wrapper-koideas #main-land #koideas-popular-courses .slick-browse .slick-prev, #wrapper-land.wrapper-koideas #main-land #koideas-popular-courses .slick-browse .slick-next {
+    border-top: 1px solid #FFFFFF;
+    position: absolute;
+    overflow: hidden;
+    display: inline-block;
+    font-size: 4px;
+    /*set the size for arrow*/
+    width: 4em;
+    height: 4em;
+    cursor: pointer; }
+    /* line 37, ../../resources/assets/sass/landing/layout/sections/koideas/_koideas-popular-courses.scss */
+    #wrapper-land.wrapper-koideas #main-land #koideas-popular-courses .slick-browse .slick-prev:before, #wrapper-land.wrapper-koideas #main-land #koideas-popular-courses .slick-browse .slick-next:before {
+      content: ''; }
+    /* line 41, ../../resources/assets/sass/landing/layout/sections/koideas/_koideas-popular-courses.scss */
+    #wrapper-land.wrapper-koideas #main-land #koideas-popular-courses .slick-browse .slick-prev:hover, #wrapper-land.wrapper-koideas #main-land #koideas-popular-courses .slick-browse .slick-next:hover {
+      border-top-color: #FFFFFF; }
+  /* line 47, ../../resources/assets/sass/landing/layout/sections/koideas/_koideas-popular-courses.scss */
+  #wrapper-land.wrapper-koideas #main-land #koideas-popular-courses .slick-browse .slick-prev {
+    left: 1.125rem;
+    border-left: 1px solid #FFFFFF;
+    transform: rotate(-45deg); }
+    /* line 52, ../../resources/assets/sass/landing/layout/sections/koideas/_koideas-popular-courses.scss */
+    #wrapper-land.wrapper-koideas #main-land #koideas-popular-courses .slick-browse .slick-prev:hover {
+      border-left-color: #ea241f;
+      border-top-color: #ea241f; }
+  /* line 58, ../../resources/assets/sass/landing/layout/sections/koideas/_koideas-popular-courses.scss */
+  #wrapper-land.wrapper-koideas #main-land #koideas-popular-courses .slick-browse .slick-next {
+    left: 2.5rem;
+    border-right: 1px solid #FFFFFF;
+    transform: rotate(45deg); }
+    /* line 63, ../../resources/assets/sass/landing/layout/sections/koideas/_koideas-popular-courses.scss */
+    #wrapper-land.wrapper-koideas #main-land #koideas-popular-courses .slick-browse .slick-next:hover {
+      border-right-color: #ea241f;
+      border-top-color: #ea241f; }
+  /* line 70, ../../resources/assets/sass/landing/layout/sections/koideas/_koideas-popular-courses.scss */
+  #wrapper-land.wrapper-koideas #main-land #koideas-popular-courses .list-news-land {
+    overflow: hidden;
+    background-color: transparent; }
+    /* line 76, ../../resources/assets/sass/landing/layout/sections/koideas/_koideas-popular-courses.scss */
+    #wrapper-land.wrapper-koideas #main-land #koideas-popular-courses .list-news-land .item-news .news-item-land {
+      background-color: #FBFBFB; }
+      /* line 79, ../../resources/assets/sass/landing/layout/sections/koideas/_koideas-popular-courses.scss */
+      #wrapper-land.wrapper-koideas #main-land #koideas-popular-courses .list-news-land .item-news .news-item-land:hover {
+        background-color: #FFFFFF; }
+        /* line 83, ../../resources/assets/sass/landing/layout/sections/koideas/_koideas-popular-courses.scss */
+        #wrapper-land.wrapper-koideas #main-land #koideas-popular-courses .list-news-land .item-news .news-item-land:hover .news-item-title .news-title-anchor-land {
+          color: #ea241f; }
+      /* line 89, ../../resources/assets/sass/landing/layout/sections/koideas/_koideas-popular-courses.scss */
+      #wrapper-land.wrapper-koideas #main-land #koideas-popular-courses .list-news-land .item-news .news-item-land .news-item-title {
+        background-color: transparent;
+        overflow: hidden;
+        font-size: 1rem;
+        height: 4.6875rem;
+        padding: 0.375rem 0.5rem 0;
+        margin: 0; }
+        /* line 98, ../../resources/assets/sass/landing/layout/sections/koideas/_koideas-popular-courses.scss */
+        #wrapper-land.wrapper-koideas #main-land #koideas-popular-courses .list-news-land .item-news .news-item-land .news-item-title .news-title-anchor-land:hover {
+          color: #ea241f; }
+      /* line 104, ../../resources/assets/sass/landing/layout/sections/koideas/_koideas-popular-courses.scss */
+      #wrapper-land.wrapper-koideas #main-land #koideas-popular-courses .list-news-land .item-news .news-item-land .news-image-land {
+        background-color: transparent; }
+        /* line 107, ../../resources/assets/sass/landing/layout/sections/koideas/_koideas-popular-courses.scss */
+        #wrapper-land.wrapper-koideas #main-land #koideas-popular-courses .list-news-land .item-news .news-item-land .news-image-land img {
+          border-radius: 3px 3px 0 0;
+          width: 100%;
+          height: auto; }
+      /* line 114, ../../resources/assets/sass/landing/layout/sections/koideas/_koideas-popular-courses.scss */
+      #wrapper-land.wrapper-koideas #main-land #koideas-popular-courses .list-news-land .item-news .news-item-land .news-description-land {
+        background-color: transparent;
+        margin: 0;
+        padding-bottom: 0; }
+      /* line 120, ../../resources/assets/sass/landing/layout/sections/koideas/_koideas-popular-courses.scss */
+      #wrapper-land.wrapper-koideas #main-land #koideas-popular-courses .list-news-land .item-news .news-item-land .bottom-item-list {
+        border: none;
+        background-color: transparent;
+        margin: 0 0 0.625rem 0;
+        padding-top: 0.25rem; }
+        /* line 126, ../../resources/assets/sass/landing/layout/sections/koideas/_koideas-popular-courses.scss */
+        #wrapper-land.wrapper-koideas #main-land #koideas-popular-courses .list-news-land .item-news .news-item-land .bottom-item-list .news-bottom-land {
+          border: 0;
+          padding: 0 0.5rem;
+          font-size: 0.75rem; }
+
+/* line 4, ../../resources/assets/sass/landing/layout/sections/koideas/_koideas-achievements.scss */
+#wrapper-land.wrapper-koideas #main-land #koideas-achievements .koideas-achievements-lists {
+  margin-bottom: 20px; }
+  /* line 7, ../../resources/assets/sass/landing/layout/sections/koideas/_koideas-achievements.scss */
+  #wrapper-land.wrapper-koideas #main-land #koideas-achievements .koideas-achievements-lists .koideas-achievements-list-item {
+    list-style: none;
+    padding-right: 1.25rem; }
+    /* line 11, ../../resources/assets/sass/landing/layout/sections/koideas/_koideas-achievements.scss */
+    #wrapper-land.wrapper-koideas #main-land #koideas-achievements .koideas-achievements-lists .koideas-achievements-list-item .koideas-achievements-list-check-icon {
+      color: #ea241f;
+      font-size: 1.875rem; }
+
+>>>>>>> da06d68bd7d23d1ea994f092938498dda2f7ae3e
 /* line 32, ../../resources/assets/sass/material/state/_animated.scss */
 .md-animated-icon.active.bubbleback:before, .md-animated-icon.open.bubbleback:before {
   -moz-transform: scale(45, 45);
@@ -67704,4 +68091,24 @@ ul.drop-opt-create, ul.drop-opt-md {
     font-weight: 300;
     font-size: 1.75rem; }
 
+<<<<<<< HEAD
+=======
+/* line 1, ../../resources/assets/sass/landing/themes/koideas/_koideas-main.scss */
+#wrapper-land.wrapper-koideas {
+  /**
+  * =========================
+  * General styles
+  * =========================
+  */
+  /**
+  * =========================
+  * Sections styles
+  * =========================
+  */ }
+  /* line 21, ../../resources/assets/sass/landing/themes/koideas/_koideas-main.scss */
+  #wrapper-land.wrapper-koideas #main-land .section-land .title-section-land {
+    color: #ea241f;
+    font-weight: 600; }
+
+>>>>>>> da06d68bd7d23d1ea994f092938498dda2f7ae3e
 /*# sourceMappingURL=landing.css.map */
