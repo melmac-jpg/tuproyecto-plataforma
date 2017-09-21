@@ -315,6 +315,14 @@
 	// @import "landing/layout/sections/demo/demo-achievements-section";
 	// @import "landing/layout/sections/demo/demo-team-section";
 
+	//koideas
+	@import "landing/layout/sections/koideas/koideas-header";
+	@import "landing/layout/sections/koideas/koideas-banner";
+	@import "landing/layout/sections/koideas/koideas-about";
+	@import "landing/layout/sections/koideas/koideas-infocategories";
+	@import "landing/layout/sections/koideas/koideas-popular-courses";
+	@import "landing/layout/sections/koideas/koideas-achievements";
+
 // states
 // -----------------------------
 	@import "material/state/animated";
@@ -374,3 +382,6 @@
 
 	// demo
 	@import "landing/themes/demo/demo-main";
+
+	//koideas
+	@import "landing/themes/koideas/koideas-main";
