@@ -46,7 +46,7 @@
 
 	<div class="row">
 		<div class="small-12 columns">
-			<h4 class="thin-header sky-blue-text">Por parte del asesor</h4>
+			<h4 class="thin-header sky-blue-text">Equipo de trabajo del asesor</h4>
 			<table id="sale-agreement-advisors" class="table-content no-border striped align-top responsive-table">
 				<thead>
 					<tr>
@@ -65,7 +65,7 @@
 
 	<div class="row">
 		<div class="small-12 columns">
-			<h4 class="thin-header sky-blue-text">Equipo de trabajo</h4>
+			<h4 class="thin-header sky-blue-text">Equipo de trabajo del empresario</h4>
 			<table id="sale-agreement-workteam" class="table-content no-border striped align-top responsive-table">
 				<thead>
 					<tr>

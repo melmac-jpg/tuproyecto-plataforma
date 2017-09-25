@@ -78,17 +78,26 @@ return [
 	// Marketplace
 	'marketplace' => [
 		'products' => 'Mis Productos',
+		'seller' => 'Vendedor',
 
 		'product' => [
 			'abstract' => 'Descripción del producto'
 		],
 
+		'commitment' => [
+			'confirmation' => '¿Estás seguro de que leíste y validaste toda la información registrada en la carta de compromiso? Una vez aceptada la carta de compromiso, ésta no puede ser modificada.',
+		],
+
 		'agreement' => [
+			'waiting' => 'Esperando acuerdo del vendedor.',
 			'confirmation' => 'Al confirmar el acuerdo, éste se enviará a :institution para revisión ¿quieres confirmarlo?',
 			'waitconfirmation' => 'Esperando aprobación de :institution.',
-			'create' => 'El acuerdo de compra de servicio se ha registrado, ahora debes esperar a que el comprador realice algún comentario (si lo tiene) o acepte el acuerdo para comenzar a trabajar en tu servicio. Recibirás una notificación en tu correo cuando esto ocurra.',
+			'create' => 'El acuerdo de compra de servicio se ha creado, una vez este terminado debes enviarlo para que sea aprobado por el comprador.',
+			'confirmationsend' => 'El acuerdo de negociación será enviado al vendedor para su revisión y aprobación, ¿estás seguro?',
+			'waitconfirmationpurchaser' => 'Esperando confirmación del comprador.',
+			'send' => 'El acuerdo de compra de servicio se ha registrado, ahora debes esperar a que el comprador realice algún comentario (si lo tiene) o acepte el acuerdo para comenzar a trabajar en tu servicio. Recibirás una notificación en tu correo cuando esto ocurra.',
 			'confirmed' => 'Has aceptado el acuerdo registrado por el proveedor, deberás esperar a que se apruebe el acuerdo al que han llegado. Recibirás una notificación en tu correo cuando esto acurra.',
-			'confirm' => 'Esperando aprobación de la institución'
+			'confirm' => 'Esperando aprobación de :institution.'
 		],
 
 		'purchase' => [
@@ -103,7 +112,11 @@ return [
 			'success' => '¡Felicitaciones, has realizado una oferta!',
 			'instructions' => 'Recibirás una notificación cuando el vendedor acepte o rechace tu oferta.',
 			'confirmed' => 'Oferta confirmada, sera notificado el comprador para continuar con el proceso.',
-			'rejected' => 'Oferta rechazada, sera notificado al comprador.'
+			'rejected' => 'Oferta rechazada, sera notificado al comprador.',
+			'seller' => [
+				'confirmation' => '¿Está seguro que desea aceptar esta oferta?',
+				'cancel' => '¿Está seguro que desea rechazar esta oferta?'
+			]
 		],
 
 		'filters' => [

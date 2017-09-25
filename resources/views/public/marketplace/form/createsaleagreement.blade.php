@@ -160,7 +160,7 @@
 
 		{{-- agreement advisors --}}
 		<fieldset class="panel-section-form" name="fields_agreement_advisors">
-			<h4 class="thin-header sky-blue-text">Por parte del asesor</h4>
+			<h4 class="thin-header sky-blue-text">Equipo de trabajo del asesor</h4>
 
 			<div class="row">
 				<div class="tablet-4 columns input-field">
@@ -204,7 +204,7 @@
 
 		{{-- agreement work team --}}
 		<fieldset class="panel-section-form" name="fields_agreement_workteam">
-			<h4 class="thin-header sky-blue-text">Equipo de trabajo</h4>
+			<h4 class="thin-header sky-blue-text">Equipo de trabajo del empresario</h4>
 
 			<div class="row">
 				<div class="tablet-4 columns input-field">
@@ -291,6 +291,11 @@
 					<li>
 						<input type="submit" value="Guardar" class="button xmedium sky-blue btn-shadow bold-text radius btn-clean-margin">
 					</li>
+					<% if(codigo_estado === window._tp.getState['progress']) { %>
+					<li>
+						<input type="button" id="send-agreement-confirm" value="Enviar acuerdo a aprobación" class="button xmedium sky-blue btn-shadow bold-text radius btn-clean-margin">
+					</li>
+					<% } %>
 				</ul>
 			</div>
 		</div>

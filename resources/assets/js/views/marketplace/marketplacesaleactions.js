@@ -244,7 +244,7 @@ app || (app = {});
 
 			var _this = this,
 				optsData = {
-					titleConfirm : '¿Confirmar oferta?',
+					titleConfirm : '¡Confirmar oferta!',
 				};
 
 			_.extend(optsData, offerData);
@@ -253,7 +253,7 @@ app || (app = {});
 			this.confirmOffer = new app.ConfirmWindow({
 				model: this.model,
 				parameters: {
-					template: _.template( ($('#purchase-confirm-offer-tpl').html() || '') ),
+					template: _.template( ($( !offerData.confirm_offer ? '#purchase-cancel-offer-tpl' : '#purchase-confirm-offer-tpl' ).html() || '') ),
 					titleConfirm : optsData.titleConfirm,
 					onConfirm: function () {
 						var _self = this;
