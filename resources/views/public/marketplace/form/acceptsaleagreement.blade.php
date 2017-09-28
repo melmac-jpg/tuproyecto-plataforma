@@ -13,8 +13,10 @@
 					<tr>
 						<th style="width:40%" class="sky-blue-text">Actividades a desarrollar</th>
 						<th style="width:20%" class="sky-blue-text">Responsable</th>
-						<th style="width:20%" class="sky-blue-text">No. sesiones trabajo presencial</th>
-						<th style="width:20%" class="sky-blue-text">No. sesiones trabajo virtual</th>
+						<th style="width:10%" class="sky-blue-text">Fecha inicio</th>
+						<th style="width:10%" class="sky-blue-text">Fecha fin</th>
+						<th style="width:10%" class="sky-blue-text">No. sesiones trabajo presencial</th>
+						<th style="width:10%" class="sky-blue-text">No. sesiones trabajo virtual</th>
 					</tr>
 				</thead>
 				<tbody class="gray-light-alt-bg">

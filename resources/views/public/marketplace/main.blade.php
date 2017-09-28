@@ -916,9 +916,11 @@
 									<span class="gray-base-text text-sm normal-text">Precio: </span><span class="lighter-text text-md normal-text"><%- window.copCurrencyF.to(parseFloat(precio_producto)) %></span>
 								</li>
 							<% } %>
-							<li>
-								<span class="gray-base-text text-sm normal-text">Cantidad: </span><span class="lighter-text text-md normal-text"><%- unidad_producto %></span>
-							</li>
+							<% if(unidad_producto > 0) { %>
+								<li>
+									<span class="gray-base-text text-sm normal-text">Cantidad: </span><span class="lighter-text text-md normal-text"><%- unidad_producto %></span>
+								</li>
+							<% } %>
 							<% if(state_purchase == 'cancelled') { %>
 								<li>
 									<label class="label single lighter-text dark-text text-xmd">Compra cancelada</label>
@@ -955,7 +957,7 @@
 												<li>
 													<span class="gray-dark-text text-sm linear-span vcenter-text">En progreso.</span>
 												</li>
-											<% } else if(state_agreement === window._tp.getState['confirm']) { %>
+											<% } else if(state_agreement === window._tp.getState['confirm'] || state_agreement === window._tp.getState['correction']) { %>
 												<li class="has-image">
 													<i class="mdi mdi-clock mdi-24 sky-blue vcenter"></i>
 												</li>
@@ -1088,9 +1090,11 @@
 									<span class="gray-base-text text-sm normal-text">Precio: </span><span class="lighter-text text-md normal-text"><%- window.copCurrencyF.to(parseFloat(precio_producto)) %></span>
 								</li>
 							<% } %>
-							<li>
-								<span class="gray-base-text text-sm normal-text">Cantidad: </span><span class="lighter-text text-md normal-text"><%- unidad_producto %></span>
-							</li>
+							<% if(unidad_producto > 0) { %>
+								<li>
+									<span class="gray-base-text text-sm normal-text">Cantidad: </span><span class="lighter-text text-md normal-text"><%- unidad_producto %></span>
+								</li>
+							<% } %>
 							<% if(state_purchase == 'cancelled') { %>
 								<li>
 									<label class="label single lighter-text dark-text text-xmd">Compra cancelada</label>
@@ -1127,7 +1131,7 @@
 												<li>
 													<span class="gray-dark-text text-sm linear-span vcenter-text">En progreso (<a href="<%- Route.route('marketplace.ventas.acuerdo.edit', {acuerdo: codigo_acuerdo_compra }) %>" class="sky-blue-text">editar acuerdo</a>)</span>
 												</li>
-											<% } else if(state_agreement === window._tp.getState['confirm']) { %>
+											<% } else if(state_agreement === window._tp.getState['confirm'] || state_agreement === window._tp.getState['correction']) { %>
 												<li class="has-image">
 													<i class="mdi mdi-clock mdi-24 sky-blue vcenter"></i>
 												</li>
