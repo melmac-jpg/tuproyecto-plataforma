@@ -236,7 +236,7 @@ class Producto extends BaseModel {
 
 		// Institucion
 		if(RegistroSesion::institution()->validacion_categorias_marketplace && !in_array(Input::get('type'), ['owner']) ) {
-			$query->whereIn('categoria_producto_insti.codigo_categoria_prod_insti', TipoPago::getCategoriasMarketplace());
+			$query->whereIn('categoria_producto_insti.codigo_cat_padre_producto', TipoPago::getCategoriasMarketplace());
 		}
 
 		// Total entries
@@ -338,7 +338,7 @@ class Producto extends BaseModel {
 		// Institucion
 		if(RegistroSesion::institution()->validacion_categorias_marketplace) {
 			$query->where(function ($query) {
-                $query->whereIn('categoria_producto_insti.codigo_categoria_prod_insti', TipoPago::getCategoriasMarketplace());
+                $query->whereIn('categoria_producto_insti.codigo_cat_padre_producto', TipoPago::getCategoriasMarketplace());
                 if(Auth::check()) {
 	                $query->orWhere('producto.codigo_usuario', Auth::user()->codigo_usuario);
         		}

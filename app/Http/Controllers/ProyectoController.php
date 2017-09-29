@@ -28,8 +28,6 @@ class ProyectoController extends Controller {
 	 */
 	public function index()
 	{
-		// dd( ClaseEmprendimiento::getClasses() );
-
 		if(Request::ajax()) {
 			return Response::json(Entidad::getEntitys());
 		}
@@ -408,7 +406,7 @@ class ProyectoController extends Controller {
 	* @param  String  $project
 	* @return Response
 	*/
-	public function showPrograms($id)
+	public function showPrivadeUrl($id)
 	{
 		// Type encrypt params
 		switch (Input::has('type')) {

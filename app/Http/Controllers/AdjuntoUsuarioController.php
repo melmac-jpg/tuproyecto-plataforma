@@ -8,7 +8,7 @@ use Request, Response, Auth, Input, App, DB, Log, Lang;
 
 use TuProyecto;
 
-use App\Adjunto, App\AdjuntoUsuario, App\TipoAdjunto, App\Usuario, App\Estado, App\RegistroSesion;
+use App\Adjunto, App\AdjuntoUsuario, App\TipoAdjunto, App\Usuario, App\Estado, App\RegistroSesion, App\Documento;
 
 class AdjuntoUsuarioController extends Controller {
 
@@ -106,6 +106,25 @@ class AdjuntoUsuarioController extends Controller {
 			   			// Prepare response
 						$response = AdjuntoUsuario::buildAttached(AdjuntoUsuario::getDataAttached($attachedUser->codigo_adjunto, $attachedUser->codigo_usuario));
 						$response->success = true;
+
+						// Evaluate message required documents
+						$query = Documento::query();
+						$query->select('documento.codigo_documento', DB::raw('(CASE WHEN adjunto_usuario.codigo_adjunto IS NULL THEN false ELSE true END) as file'));
+						$query->join('param.institucion_documento', 'institucion_documento.codigo_documento', '=', 'documento.codigo_documento');
+						$query->leftJoin('core.adjunto_usuario', function($join) use($user) {
+							$join->on('adjunto_usuario.codigo_documento', '=', 'documento.codigo_documento')
+								->on('adjunto_usuario.codigo_institucion', '=', 'institucion_documento.codigo_institucion')
+								->where('adjunto_usuario.codigo_usuario', '=', $user->codigo_usuario)
+								->where('adjunto_usuario.codigo_estado', '=', Estado::getState('active'));
+						});
+						$query->where('institucion_documento.codigo_institucion', $attachedUser->codigo_institucion);
+						$query->where('institucion_documento.clasificacion_documento_institucion', Documento::getClass('entity'));
+						$query->where('institucion_documento.documento_requerido', true);
+						$required = $query->get();
+
+						if( $required->count() > 0 && ($required->count() == $required->where('file', true)->count()) ) {
+							$response->msg = 'Has cargado con éxitos los documentos requeridos, pronto te informaremos los pasos a seguir.';
+						}
 
 						// Commit Transaction
 						DB::commit();

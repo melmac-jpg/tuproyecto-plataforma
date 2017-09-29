@@ -22,7 +22,7 @@
 						<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/andi/adf-sharecompany-icon.png" class="andifuturo-intro-icons">
 						<div class="description-box">
 							<h4 class="landing-color-secondary">Relaciones empresariales</h4>
-							<p class="text-paragraph-medium paragraph-hpadding-both text-intro-boxes">La ADF genera espacios de discusión e intercambio de experiencias, que permite realizar contactos primordiales y especializados.</p>
+							<p class="text-paragraph-medium paragraph-hpadding-both text-intro-boxes">La ADF genera espacios de discusión e intercambio de experiencias, que permiten realizar contactos primordiales y especializados.</p>
 						</div>
 					</div>
 				</div>
@@ -200,7 +200,7 @@
 		<div class="medium-6 columns">
 			<h4 class="adf-reg-titles paragraph-vpadding-both">¿Quieres ser parte de nuestra comunidad ADF?</h4>
 			<p class="text-paragraph-normal">Es importante para nosotros que nuestra comunidad crezca y podamos seguir fortaleciendo las empresas colombianas.</p>
-			<a href="register" class="button large button-inst-secondary btn-shadow radius btn-lowerc">Postúlate Ahora</a>
+			<a href="/register" class="button large button-inst-secondary btn-shadow radius btn-lowerc">Postúlate Ahora</a>
 		</div>
 	</div>
 </section>

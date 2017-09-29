@@ -116,7 +116,7 @@ app || (app = {});
 							}, newDataFilter), true);
 
 						},
-						'dataFilter': _.extend({}, delete _.clone(_this.parameters.dataFilter).type )
+						'dataFilter': _.extend({}, _.omit(_this.parameters.dataFilter, 'type') )
 					}
 				});
 			});

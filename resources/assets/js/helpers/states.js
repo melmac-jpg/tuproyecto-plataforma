@@ -181,6 +181,7 @@
 		    },
 
 		    getTypePayment: {
+		    	'accord' : 1,
 		        'voucher': 2
 		    },
 

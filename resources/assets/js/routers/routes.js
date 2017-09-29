@@ -50,7 +50,7 @@ app || (app = {});
 			'marketplace/create': 'getMarketPlaceCreateProduct',
 			'marketplace/:product': 'getMarketPlaceProduct',
 			'marketplace(/)(?*queryString)': 'getMarketPlaceMain',
-			'calendario/evento/:event': 'getEvent',
+			'calendario/event8o/:event': 'getEvent',
 			'calendario(/evento)': 'getCalendarMain',
 			'search(/)(?*queryString)': 'getSearchMain',
 			'grupo/:grupo(/:tab)': 'getGroup',
@@ -1408,8 +1408,8 @@ app || (app = {});
 				this.confirmCommitment = new app.ConfirmWindow({
 					// model: this.model,
 					parameters: {
-						template: _.template( "¿Esta seguro de que leyó y valido toda la información registrada en el acuerdo? Una vez aceptado el acuerdo no puede ser modificado" ),
-						titleConfirm: '¿Acepta el compromiso?',
+						template: _.template( ($('#commitment-confirm-tpl').html() || '') ),
+						titleConfirm: '¡Aceptar carta de compromiso!',
 						onConfirm: function () {
 							var _self = this;
 
