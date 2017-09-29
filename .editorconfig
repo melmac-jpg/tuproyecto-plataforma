@@ -22,7 +22,7 @@ indent_style = space
 indent_size = 4
 
 # Matches the exact files either package.json or .travis.yml
-[{gulpfile.js,package.json,bower.json,elixir.json,.bowerrc,.jshintrc,config.rb}]
+[{gulpfile.js,package.json,bower.json,elixir.json,.bowerrc,.jshintrc,config.rb,.babelrc}]
 indent_size = 2
 insert_final_newline = false
 

@@ -2,10 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Http\Request;
+
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
-use Request, Response, View, Auth, Input, Validator, DB, App, Queue, Log, Lang, Entrust;
+use Auth, Input, Validator, DB, App, Queue, Log, Lang, Entrust;
 
 use TuProyecto, MetaData, SendEmail;
 
@@ -18,7 +20,7 @@ class MuroController extends Controller {
      */
     public function __construct()
     {
-
+    	$this->middleware('react', ['only' => ['index']]);
     }
 
 	/**
@@ -26,15 +28,11 @@ class MuroController extends Controller {
 	 *
 	 * @return Response
 	 */
-	public function index()
+	public function index(Request $request)
 	{
-		if (Request::ajax()) {
-			return Response::json(Muro::search());
-		}
-		$data = Muro::getGlobalData();
-		return View::make('core/wall/wall', $data);
+		$data['x'] = 'Hola mundo';
+		return view('layout.document.layout');
 	}
-
 
 	/**
 	 * Show the form for creating a new resource.
@@ -45,7 +43,6 @@ class MuroController extends Controller {
 	{
 		//
 	}
-
 
 	/**
 	 * Store a newly created resource in storage.

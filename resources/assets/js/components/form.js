@@ -35,11 +35,11 @@ class Form extends Component {
 
 	componentWillUnmount () {
 		this.$formEl.off('submit', this.handleSubmit);
+		this.updateState({});
 	}
 
 	_handleChange (evt) {
 		if(evt.target.name) {
-
 			this.updateState({ [evt.target.name]: evt.target.value });
 		}
 	}
@@ -83,7 +83,7 @@ class Form extends Component {
 		const { id, children, onSubmit, formRef, className, ...rest } = this.props;
 
 		return (
-			<form id={id} onSubmit={this._handleSubmit} onChange={this._handleChange} className={className} ref={(node) => { this.formRef(node); }} data-abide={true} {...rest}>
+			<form id={id} onSubmit={this._handleSubmit} onChange={this._handleChange} className={className} ref={node => { this.formRef(node); }} data-abide={true} {...rest}>
 				{children}
 			</form>
 		);

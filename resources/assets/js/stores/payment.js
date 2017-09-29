@@ -6,6 +6,7 @@ import Misc from '../helpers/misc';
 import Globalize from 'globalize';
 import laroute from '../helpers/laroute.js';
 import 'isomorphic-fetch';
+import { actionCreators as errorActions, TypedError } from './error-message';
 
 const initialState = {
 	key: '',
@@ -16,11 +17,11 @@ const initialState = {
 	token: {}
 };
 
-// actions type
+// action types
 export const types = {
-	CREATE_CARD_TOKEN: 'CREATE_CARD_TOKEN',
-	SEND_DATA: 'SEND_DATA',
-	CARD_ERROR: 'CARD_ERROR'
+	CREATE_CARD_TOKEN: '@@payment/CREATE_CARD_TOKEN',
+	SEND_DATA: '@@payment/SEND_DATA',
+	CARD_ERROR: '@@payment/CARD_ERROR'
 };
 
 // action creators
@@ -34,8 +35,8 @@ export const actionCreators = {
 	getCardToken : (formData = {}) => (dispatch, getState) => {
 		const { payment } = getState();
 		let dataToSend = pick(formData, 'card');
-
 		dataToSend.key = payment.key;
+
 		return fetch('https://api.stripe.com/v1/tokens', {
 			method: 'POST',
 			headers: {
@@ -47,10 +48,15 @@ export const actionCreators = {
 		.then(data => {
 			if(data.error) {
 				const { error } = data;
-				dispatch(actionCreators.setTokenError({
-					...error,
-					message: Globalize.messageFormatter(`payment/${error.type}/${error.code}`)()
-				}));
+
+				// set error message
+				dispatch(errorActions.errorMessage(new TypedError(
+					Globalize.messageFormatter(`payment/${error.type}/${error.code}`)(),
+					'alert'
+				)));
+
+				// set token error
+				dispatch(actionCreators.setTokenError(error));
 			}else {
 				dispatch({
 					type: types.CREATE_CARD_TOKEN,
@@ -59,15 +65,25 @@ export const actionCreators = {
 			}
 		})
 		.catch(error => {
-			dispatch(actionCreators.setTokenError(error));
+			// set error message
+			dispatch(errorActions.errorMessage(new TypedError(
+				error.message,
+				'alert'
+			)));
 		});
 	},
 
-	sendData: () => (dispatch, getState) => {
+	sendData: (addData) => (dispatch, getState) => {
 		const { payment, form } = getState();
 		if(payment.token.error) return Promise.resolve(null);
 
-		let dataToSend = Object.assign({}, form['form_payment_method'], {token: payment['token']});
+		let dataToSend = {
+			pricing: payment.pricing,
+			token: payment.token,
+			...form['form_payment_method'],
+			...addData
+		};
+
 		let customHeaders = {
 		    "X-Requested-With": "XMLHttpRequest",
 		    "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr('content')
@@ -84,11 +100,26 @@ export const actionCreators = {
 		})
 		.then(resp => resp.json())
 		.then(data => {
-			console.log( 'Response data::', data );
+			if(data.success === false) {
+				// set error message
+				dispatch(errorActions.errorMessage(new TypedError(
+					data.errors,
+					'alert'
+				)));
+			}else if(data.success) {
+				const { charge } = data;
+				dispatch(errorActions.errorMessage(new TypedError(
+					Globalize.messageFormatter(`payment/${charge.type}/${charge.network_status}`)(),
+					'success'
+				)));
+			}
 		})
 		.catch(error => {
-			console.log( 'Occured a request error::', error );
-			dispatch(actionCreators.setTokenError(error));
+			// set error message
+			dispatch(errorActions.errorMessage(new TypedError(
+				error.message,
+				'alert'
+			)));
 		});
 	}
 };
@@ -102,15 +133,7 @@ export default function reducer (state = initialState, action) {
 			return {...state, token: payload.token};
 
 		case types.CARD_ERROR :
-			if(error === true) {
-				Misc.showAlertBox({
-					'text': payload.message || payload,
-					'wrapper': '#main-wrap',
-					'type': 'alert',
-					'closeTime': 6000
-				});
-			}
-			return Object.assign({}, state, {token: {error: payload}});
+			return error ? { ...state, token: {error: payload} } : state;
 
 		default :
 			return state;

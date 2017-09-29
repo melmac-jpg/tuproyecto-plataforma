@@ -1,15 +1,15 @@
 // resources/assets/components/payment/payment-form.js
 import React, { Component } from 'react';
-import Form from '../form';
 import PropTypes from 'prop-types';
 import { bindActionCreators } from 'redux';
 import { connect } from 'react-redux';
-import { actionCreators } from '../../stores/payment';
+import { actionCreators } from '../../../stores/payment';
 import { Link } from 'react-router-dom';
 import $ from 'jquery';
-import Misc from '../../helpers/misc.js';
+import Misc from '../../../helpers/misc.js';
 
 // app components
+import Form from '../../form';
 import BillingData from './billing-data';
 import PaymentMode from './payment-mode';
 
@@ -25,7 +25,7 @@ class PaymentForm extends Component {
 	handleToken(e, formData) {
 		e.preventDefault();
 
-		let dataStripe = this.formEl.querySelectorAll('[data-stripe]');
+		const dataStripe = this.formEl.querySelectorAll('[data-stripe]');
 
 		dataStripe.forEach((el) => {
 			(typeof formData['card'] === 'object') || (formData['card'] = {});
@@ -33,16 +33,16 @@ class PaymentForm extends Component {
 			formData['card'][el.getAttribute('data-stripe')] = el.value;
 		});
 
-		let cardToken = this.props.getCardToken(formData)
+		const cardToken = this.props.getCardToken(formData)
 
 		// send data to server
 		cardToken.then(() =>{
-			this.props.sendData();
+			this.props.sendData(this.props.params);
 		});
 	}
 
 	render() {
-		let { purchaser } = this.props;
+		const { purchaser } = this.props;
 
 		return(
 			<Form
@@ -68,10 +68,19 @@ class PaymentForm extends Component {
 
 // Typechecking props
 PaymentForm.propTypes = {
+	params: PropTypes.object,
 	fields: PropTypes.any,
 	purchaser: PropTypes.object.isRequired,
 	getCardToken: PropTypes.func.isRequired,
 	sendData: PropTypes.func.isRequired
+};
+
+PaymentForm.defaultProps = {
+	params: {},
+	fields: {},
+	purchaser: {},
+	getCardToken: () => {},
+	sendData: () => {}
 };
 
 const mapStateToProps = (state) => ({

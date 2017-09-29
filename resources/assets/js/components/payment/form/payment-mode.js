@@ -1,7 +1,7 @@
 // resources/assets/components/payment/payment-mode.js
 import React from 'react';
 import { Link } from 'react-router-dom';
-import _tp from '../../helpers/states';
+import _tp from '../../../helpers/states';
 
 const styles = {
 	creditCardModeLabel: { height:'auto' },

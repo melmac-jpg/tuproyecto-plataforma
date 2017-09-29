@@ -20,7 +20,7 @@ $size-icon: rem-calc(18) !default;
 .alert-box-tp {
 
 	@include alert( transparentize($bgcolor-alert-primary, $opacity-alert) );
-	@include box-shadow(0px 2px 8px $iron, 0px 1px 8px $iron inset);
+	@include box-shadow(0px 2px 8px rgba($black, .3));
 
 	.close {
 		@include alert-close;
