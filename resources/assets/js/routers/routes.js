@@ -14,7 +14,7 @@ app || (app = {});
 			'foro(/)': 'getForumMain',
 			'foro/:category': 'getPostsCategory',
 			'foro/:category/:forum': 'getForum',
-			// 'muro(/)': 'getWallMain',
+			'muro(/)': 'getWallMain',
 			'mentoria/preguntas/evaluacion/mentor/create/:user': 'toEvaluationMentor',
 			'mentoria/preguntas/:question(?*queryString)': 'getMentoringQuestion',
 			'mentoria/preguntas(?*queryString)': 'getQuestionsMain',
