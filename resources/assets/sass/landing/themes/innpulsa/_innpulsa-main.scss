@@ -5,52 +5,32 @@
 	* General styles
 	* =========================
 	*/
-	// Transitions
-	%top-line-transition {
-		position: relative;
 
-		&:before {
-			content: '';
-			background-color: $innpulsa-bright-blue-color;
-			width: 0;
-			height: 1px;
-			position: absolute;
-			top: 0;
-			left: 0;
-			@include transition(width 1000ms ease);
-		}
 
-		&:hover {
-			&:before {
-				width: 100%;
-			}
-		}
-	}
-
-	// Paddings
 
 	/**
 	* =========================
 	* Structure styles
 	* =========================
 	*/
+
+
+	@extend %innpulsa-header !optional;
 	@extend %innpulsa-banner !optional;
 
-	/**
-	* =========================
-	* Sections styles
-	* =========================
-	*/
+	#{$main-land} {
+		@extend %innpulsa-about-subscribe !optional;
+		@extend %innpulsa-aldea-benefits !optional;
+		@extend %innpulsa-stages !optional;
+		@extend %innpulsa-successful-projects !optional;
+		@extend %innpulsa-stats !optional;
 
-	#news-land {
-
-		@extend %top-line-transition !optional;
-
-		&:hover {
-			&:before {
-				width: 0;
-			}
-		}
+		/**
+		* =========================
+		* Sections styles
+		* =========================
+		*/
 	}
+
 
 }

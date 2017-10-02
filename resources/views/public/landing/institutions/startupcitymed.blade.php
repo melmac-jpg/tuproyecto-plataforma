@@ -76,7 +76,7 @@
 			<h3 class="title-medium startupcitymed-about-title">¿Qué es Medellín Startup City?</h3>
 			<p class="text-paragraph-large">Somos un programa, dedicado a la formación, incubación y aceleración de iniciativas emprendedoras, donde promovemos fundamentalmente la innovación en la ciudad. Nuestro objetivo es apoyar a las mejores ideas para formar empresas exitosas que impacten positivamente el desarrollo y dinamismo de nuestra economía por medio de la formación en detección de oportunidades.</p>
 			<p class="text-paragraph-large">Y aunque muchos lo hayan dicho, realmente somos el primer programa de Emprendedores para Emprendedores.</p>
-			<a target="_blank" href="http://static.tuproyecto.com/documents/startupcitymed/Programa_de_Formacion_MSC_Cronograma.pdf" class="button medium btn-shadow radius btn-resetc button-inst-secondary">Saber más</a>
+			<a target="_blank" href="http://static.tuproyecto.com/documents/startupcitymed/Programa_de_Formacion_MSC_Cronograma.pdf" class="button medium btn-shadow radius btn-resetc button-inst-secondary">Conocer más</a>
 		</div>
 	</div>
 </section>

@@ -57589,15 +57589,441 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
   #wrapper-land.wrapper-unisabana #main-land #unisabana-intro-section .text-paragraph-medium {
     height: 6rem; }
 
-/* line 1, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-banner.scss */
-.wrapper-innpulsa {
-  /*
-  * Banner landing
-  * ---------------
-  */ }
-  /* line 8, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-banner.scss */
-  .wrapper-innpulsa #banner-land-top .content-banner {
-    margin-top: -6.4375rem; }
+/* line 2, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-header.scss */
+.wrapper-innpulsa #header-land {
+  background-color: #FFFFFF;
+  -moz-box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.3);
+  -webkit-box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.3);
+  box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.3); }
+
+/* line 2, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-banner.scss */
+.wrapper-innpulsa #innpulsa-banner {
+  padding-bottom: 0; }
+  /* line 6, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-banner.scss */
+  .wrapper-innpulsa #innpulsa-banner .content-image-banner {
+    margin: 0;
+    position: relative;
+    height: 49.6875rem;
+    background: transparent url("http://static.tuproyecto.com/images/landing/innpulsa/aldeainnpulsa-banner-img-1.png") 50% 30%/cover no-repeat;
+    padding-top: 3.125rem; }
+    /* line 13, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-banner.scss */
+    .wrapper-innpulsa #innpulsa-banner .content-image-banner .aldeainnpulsa-logo-banner {
+      margin-bottom: 1.875rem; }
+    /* line 17, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-banner.scss */
+    .wrapper-innpulsa #innpulsa-banner .content-image-banner .banner-intro-text-title {
+      font-size: 2.625rem;
+      font-weight: 300;
+      color: #47547a;
+      margin-bottom: 1.25rem;
+      line-height: 1.1;
+      position: relative; }
+    /* line 27, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-banner.scss */
+    .wrapper-innpulsa #innpulsa-banner .content-image-banner .banner-intro-text {
+      color: #47547a;
+      font-size: 1.375rem;
+      font-weight: 300;
+      margin-bottom: 1.25rem; }
+    @media only screen and (min-width: 0) and (max-width: 30em), only screen and (max-width: 40em) {
+      /* line 37, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-banner.scss */
+      .wrapper-innpulsa #innpulsa-banner .content-image-banner .banner-intro-text-title {
+        font-size: 2rem; }
+      /* line 41, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-banner.scss */
+      .wrapper-innpulsa #innpulsa-banner .content-image-banner .banner-intro-text {
+        font-size: 1.125rem; } }
+    /* line 48, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-banner.scss */
+    .wrapper-innpulsa #innpulsa-banner .content-image-banner .aldeainnpulsa-banner-social-list .aldeainnpulsa-banner-social-icons {
+      background-color: #47547a; }
+      /* line 51, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-banner.scss */
+      .wrapper-innpulsa #innpulsa-banner .content-image-banner .aldeainnpulsa-banner-social-list .aldeainnpulsa-banner-social-icons .mdi-aldeainnpulsa-banner-icon {
+        color: #FFFFFF; }
+  @media only screen and (min-width: 0) and (max-width: 30em) {
+    /* line 60, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-banner.scss */
+    .wrapper-innpulsa #innpulsa-banner .content-image-banner {
+      padding-top: 1.75rem; } }
+  /* line 66, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-banner.scss */
+  .wrapper-innpulsa #innpulsa-banner .content-banner {
+    margin-top: -6.375rem; }
+
+/* line 2, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-about-subscribe.scss */
+.wrapper-innpulsa #main-land #innpulsa-about-subscribe {
+  background-color: #F7F7F7; }
+  /* line 5, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-about-subscribe.scss */
+  .wrapper-innpulsa #main-land #innpulsa-about-subscribe .innpulsa-about-left {
+    padding: 0 2.5rem 5rem 0.9375rem;
+    border-right: 1px dashed #DDDDDD; }
+  /* line 10, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-about-subscribe.scss */
+  .wrapper-innpulsa #main-land #innpulsa-about-subscribe .innpulsa-about-right {
+    padding: 0 0.9375rem 5rem 2.5rem; }
+  @media only screen and (min-width: 0) and (max-width: 30em), only screen and (max-width: 40em) {
+    /* line 15, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-about-subscribe.scss */
+    .wrapper-innpulsa #main-land #innpulsa-about-subscribe .innpulsa-about-left {
+      padding: 0 0.9375rem 2.5rem 0.9375rem;
+      border-right: 0;
+      text-align: center; }
+    /* line 21, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-about-subscribe.scss */
+    .wrapper-innpulsa #main-land #innpulsa-about-subscribe .innpulsa-about-right {
+      padding: 0 0.9375rem 5rem 0.9375rem;
+      text-align: center; } }
+  /* line 27, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-about-subscribe.scss */
+  .wrapper-innpulsa #main-land #innpulsa-about-subscribe .innpulsa-about-subscribe-title {
+    font-size: 1.5rem;
+    color: #ef334e;
+    margin-bottom: 1.5625rem; }
+  /* line 33, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-about-subscribe.scss */
+  .wrapper-innpulsa #main-land #innpulsa-about-subscribe .innpulsa-about-subscribe-text {
+    font-size: 1.125rem;
+    color: #555555;
+    margin-bottom: 2.125rem; }
+  /* line 39, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-about-subscribe.scss */
+  .wrapper-innpulsa #main-land #innpulsa-about-subscribe .innpulsa-about-subscribe-button {
+    background-color: #ef334e;
+    margin-top: 1.6875rem; }
+
+/* line 2, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-aldea-benefits.scss */
+.wrapper-innpulsa #main-land #innpulsa-aldea-benefits {
+  background-color: #FFFFFF; }
+  /* line 5, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-aldea-benefits.scss */
+  .wrapper-innpulsa #main-land #innpulsa-aldea-benefits .innpulsa-benefits-title-box {
+    text-align: right;
+    background: #47547a url("http://static.tuproyecto.com/images/landing/innpulsa/aldeainnpulsa-benefits-bg.png") 50% 30%/cover no-repeat;
+    padding: 3.625rem; }
+    /* line 11, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-aldea-benefits.scss */
+    .wrapper-innpulsa #main-land #innpulsa-aldea-benefits .innpulsa-benefits-title-box .innpulsa-aldea-benefits-title {
+      font-size: 3rem;
+      line-height: 1.2;
+      padding-bottom: 2.5rem;
+      margin-bottom: 2.5rem;
+      position: relative; }
+      /* line 18, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-aldea-benefits.scss */
+      .wrapper-innpulsa #main-land #innpulsa-aldea-benefits .innpulsa-benefits-title-box .innpulsa-aldea-benefits-title:after {
+        content: '';
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        width: 115px;
+        height: 8px;
+        background-image: url("http://static.tuproyecto.com/images/landing/innpulsa/aldeainnpulsa-benefits-divline.png"); }
+      /* line 28, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-aldea-benefits.scss */
+      .wrapper-innpulsa #main-land #innpulsa-aldea-benefits .innpulsa-benefits-title-box .innpulsa-aldea-benefits-title .aldea-name {
+        color: #fffb71; }
+    /* line 33, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-aldea-benefits.scss */
+    .wrapper-innpulsa #main-land #innpulsa-aldea-benefits .innpulsa-benefits-title-box .innpulsa-aldea-benefits-text {
+      font-size: 1.25rem;
+      line-height: 1.2; }
+    @media only screen and (min-width: 75.0625em) and (max-width: 90em), only screen and (min-width: 64.0625em) and (max-width: 75em) {
+      /* line 41, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-aldea-benefits.scss */
+      .wrapper-innpulsa #main-land #innpulsa-aldea-benefits .innpulsa-benefits-title-box .innpulsa-aldea-benefits-title {
+        font-size: 2rem; }
+      /* line 45, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-aldea-benefits.scss */
+      .wrapper-innpulsa #main-land #innpulsa-aldea-benefits .innpulsa-benefits-title-box .innpulsa-aldea-benefits-text {
+        font-size: 1.125rem; } }
+    @media only screen and (min-width: 40.063em) and (max-width: 61.25em), only screen and (min-width: 61.3125em) and (max-width: 64em) {
+      /* line 51, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-aldea-benefits.scss */
+      .wrapper-innpulsa #main-land #innpulsa-aldea-benefits .innpulsa-benefits-title-box .innpulsa-aldea-benefits-title {
+        font-size: 1.625rem;
+        padding-bottom: 1.25rem;
+        margin-bottom: 1.25rem; }
+      /* line 57, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-aldea-benefits.scss */
+      .wrapper-innpulsa #main-land #innpulsa-aldea-benefits .innpulsa-benefits-title-box .innpulsa-aldea-benefits-text {
+        font-size: 0.9375rem; } }
+    @media only screen and (max-width: 40em) {
+      /* line 63, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-aldea-benefits.scss */
+      .wrapper-innpulsa #main-land #innpulsa-aldea-benefits .innpulsa-benefits-title-box .innpulsa-aldea-benefits-title {
+        font-size: 1.25rem;
+        margin-bottom: 1.25rem;
+        padding-bottom: 0;
+        text-align: center; }
+        /* line 69, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-aldea-benefits.scss */
+        .wrapper-innpulsa #main-land #innpulsa-aldea-benefits .innpulsa-benefits-title-box .innpulsa-aldea-benefits-title:after {
+          background-image: none; }
+      /* line 74, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-aldea-benefits.scss */
+      .wrapper-innpulsa #main-land #innpulsa-aldea-benefits .innpulsa-benefits-title-box .innpulsa-aldea-benefits-text {
+        font-size: 0.8125rem;
+        text-align: center; } }
+  @media only screen and (min-width: 0) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.063em) and (max-width: 61.25em), only screen and (min-width: 61.3125em) and (max-width: 64em) {
+    /* line 84, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-aldea-benefits.scss */
+    .wrapper-innpulsa #main-land #innpulsa-aldea-benefits .innpulsa-benefits-title-box {
+      padding: 2.375rem 1.25rem 1.25rem 1.25rem; } }
+  /* line 89, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-aldea-benefits.scss */
+  .wrapper-innpulsa #main-land #innpulsa-aldea-benefits .innpulsa-benefits-list {
+    padding: 3.625rem 2.375rem 2.375rem 2.375rem; }
+    /* line 93, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-aldea-benefits.scss */
+    .wrapper-innpulsa #main-land #innpulsa-aldea-benefits .innpulsa-benefits-list > li:nth-child(odd) {
+      padding: 0 1.25rem 0 0; }
+    /* line 96, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-aldea-benefits.scss */
+    .wrapper-innpulsa #main-land #innpulsa-aldea-benefits .innpulsa-benefits-list > li:nth-child(even) {
+      padding: 0; }
+    @media only screen and (min-width: 0) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.063em) and (max-width: 61.25em) {
+      /* line 104, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-aldea-benefits.scss */
+      .wrapper-innpulsa #main-land #innpulsa-aldea-benefits .innpulsa-benefits-list > li:nth-child(odd) {
+        padding: 0; }
+      /* line 107, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-aldea-benefits.scss */
+      .wrapper-innpulsa #main-land #innpulsa-aldea-benefits .innpulsa-benefits-list > li:nth-child(even) {
+        padding: 0; } }
+    /* line 116, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-aldea-benefits.scss */
+    .wrapper-innpulsa #main-land #innpulsa-aldea-benefits .innpulsa-benefits-list .innpulsa-benefits-list-item .innpulsa-benefits-icons {
+      width: 111px;
+      height: auto;
+      margin-right: 0.625rem; }
+    /* line 122, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-aldea-benefits.scss */
+    .wrapper-innpulsa #main-land #innpulsa-aldea-benefits .innpulsa-benefits-list .innpulsa-benefits-list-item .innpulsa-benefits-item-title {
+      font-size: 1.5rem;
+      font-weight: normal;
+      color: #ef334e; }
+    /* line 128, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-aldea-benefits.scss */
+    .wrapper-innpulsa #main-land #innpulsa-aldea-benefits .innpulsa-benefits-list .innpulsa-benefits-list-item .innpulsa-benefits-item-text {
+      font-weight: normal; }
+    @media only screen and (min-width: 64.0625em) and (max-width: 75em) {
+      /* line 134, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-aldea-benefits.scss */
+      .wrapper-innpulsa #main-land #innpulsa-aldea-benefits .innpulsa-benefits-list .innpulsa-benefits-list-item .innpulsa-benefits-icons {
+        width: 95px;
+        margin-right: 0.5rem; }
+      /* line 139, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-aldea-benefits.scss */
+      .wrapper-innpulsa #main-land #innpulsa-aldea-benefits .innpulsa-benefits-list .innpulsa-benefits-list-item .innpulsa-benefits-item-title {
+        font-size: 1.375rem; }
+      /* line 143, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-aldea-benefits.scss */
+      .wrapper-innpulsa #main-land #innpulsa-aldea-benefits .innpulsa-benefits-list .innpulsa-benefits-list-item .innpulsa-benefits-item-text {
+        font-size: 1rem; } }
+    @media only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 40.063em) and (max-width: 61.25em) {
+      /* line 150, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-aldea-benefits.scss */
+      .wrapper-innpulsa #main-land #innpulsa-aldea-benefits .innpulsa-benefits-list .innpulsa-benefits-list-item .innpulsa-benefits-icons {
+        width: 80px;
+        margin-right: 0.5rem; }
+      /* line 155, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-aldea-benefits.scss */
+      .wrapper-innpulsa #main-land #innpulsa-aldea-benefits .innpulsa-benefits-list .innpulsa-benefits-list-item .innpulsa-benefits-item-title {
+        font-size: 1.25rem; }
+      /* line 159, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-aldea-benefits.scss */
+      .wrapper-innpulsa #main-land #innpulsa-aldea-benefits .innpulsa-benefits-list .innpulsa-benefits-list-item .innpulsa-benefits-item-text {
+        font-size: 0.875rem; } }
+    @media only screen and (max-width: 40em) {
+      /* line 166, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-aldea-benefits.scss */
+      .wrapper-innpulsa #main-land #innpulsa-aldea-benefits .innpulsa-benefits-list .innpulsa-benefits-list-item .innpulsa-benefits-icons {
+        width: 60px;
+        margin-right: 0.375rem; }
+      /* line 171, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-aldea-benefits.scss */
+      .wrapper-innpulsa #main-land #innpulsa-aldea-benefits .innpulsa-benefits-list .innpulsa-benefits-list-item .innpulsa-benefits-item-title {
+        font-size: 1.125rem; }
+      /* line 175, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-aldea-benefits.scss */
+      .wrapper-innpulsa #main-land #innpulsa-aldea-benefits .innpulsa-benefits-list .innpulsa-benefits-list-item .innpulsa-benefits-item-text {
+        font-size: 0.8125rem; } }
+  @media only screen and (min-width: 0) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.063em) and (max-width: 61.25em), only screen and (min-width: 61.3125em) and (max-width: 64em) {
+    /* line 185, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-aldea-benefits.scss */
+    .wrapper-innpulsa #main-land #innpulsa-aldea-benefits .innpulsa-benefits-list {
+      padding: 2.375rem 1.25rem 1.25rem 1.25rem; } }
+
+/* line 2, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-stages.scss */
+.wrapper-innpulsa #main-land #innpulsa-stages {
+  background-color: #F7F7F7;
+  position: relative; }
+  /* line 7, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-stages.scss */
+  .wrapper-innpulsa #main-land #innpulsa-stages.section-land .title-section-land {
+    color: #47547a;
+    font-weight: normal;
+    position: relative;
+    padding-bottom: 2.1875rem;
+    margin-bottom: 1.625rem; }
+    /* line 14, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-stages.scss */
+    .wrapper-innpulsa #main-land #innpulsa-stages.section-land .title-section-land:after {
+      content: '';
+      background-image: url("http://static.tuproyecto.com/images/landing/innpulsa/aldea-stages-divline.png");
+      bottom: 0;
+      width: 88px;
+      height: 10px;
+      position: absolute;
+      left: 50%;
+      margin-left: -44px; }
+  /* line 27, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-stages.scss */
+  .wrapper-innpulsa #main-land #innpulsa-stages .list-stages {
+    width: 100%; }
+    /* line 30, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-stages.scss */
+    .wrapper-innpulsa #main-land #innpulsa-stages .list-stages .innpulsa-stages-item {
+      padding: 2.0625rem 0.8125rem 0 0.8125rem; }
+      /* line 33, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-stages.scss */
+      .wrapper-innpulsa #main-land #innpulsa-stages .list-stages .innpulsa-stages-item .item-wrap-list {
+        background-color: transparent; }
+      /* line 37, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-stages.scss */
+      .wrapper-innpulsa #main-land #innpulsa-stages .list-stages .innpulsa-stages-item > a {
+        display: block;
+        padding: 0;
+        background-color: #F6F6F6;
+        -webkit-top-left-radius: 4px;
+        -webkit-top-right-radius: 4px;
+        border-top-left-radius: 4px;
+        border-top-right-radius: 4px; }
+        /* line 239, ../../resources/assets/libs/foundation/scss/foundation/components/_global.scss */
+        .wrapper-innpulsa #main-land #innpulsa-stages .list-stages .innpulsa-stages-item > a:before, .wrapper-innpulsa #main-land #innpulsa-stages .list-stages .innpulsa-stages-item > a:after {
+          content: " ";
+          display: table; }
+        /* line 240, ../../resources/assets/libs/foundation/scss/foundation/components/_global.scss */
+        .wrapper-innpulsa #main-land #innpulsa-stages .list-stages .innpulsa-stages-item > a:after {
+          clear: both; }
+        /* line 45, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-stages.scss */
+        .wrapper-innpulsa #main-land #innpulsa-stages .list-stages .innpulsa-stages-item > a:hover {
+          background-color: #FFFFFF; }
+      /* line 53, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-stages.scss */
+      .wrapper-innpulsa #main-land #innpulsa-stages .list-stages .innpulsa-stages-item.active > a, .wrapper-innpulsa #main-land #innpulsa-stages .list-stages .innpulsa-stages-item.slick-center > a {
+        background-color: #FFFFFF; }
+      /* line 59, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-stages.scss */
+      .wrapper-innpulsa #main-land #innpulsa-stages .list-stages .innpulsa-stages-item .innpulsa-stages-boxes {
+        position: relative;
+        padding: 2.8125rem 0; }
+        /* line 63, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-stages.scss */
+        .wrapper-innpulsa #main-land #innpulsa-stages .list-stages .innpulsa-stages-item .innpulsa-stages-boxes .innpulsa-item-img {
+          width: 133px;
+          height: auto;
+          min-width: 133px;
+          min-height: auto;
+          margin: 0 auto;
+          margin-bottom: 2.1875rem; }
+        /* line 72, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-stages.scss */
+        .wrapper-innpulsa #main-land #innpulsa-stages .list-stages .innpulsa-stages-item .innpulsa-stages-boxes .innpulsa-stages-title {
+          font-weight: normal;
+          font-size: 1.5rem;
+          color: #ef334e; }
+        /* line 79, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-stages.scss */
+        .wrapper-innpulsa #main-land #innpulsa-stages .list-stages .innpulsa-stages-item .innpulsa-stages-boxes .innpulsa-stages-subtitle {
+          font-weight: 200;
+          font-size: 1.125rem;
+          color: #444444; }
+  /* line 107, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-stages.scss */
+  .wrapper-innpulsa #main-land #innpulsa-stages .innpulsa-stages-content {
+    background-color: transparent; }
+    /* line 110, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-stages.scss */
+    .wrapper-innpulsa #main-land #innpulsa-stages .innpulsa-stages-content .content {
+      padding: 0 0.8125rem 0.8125rem; }
+      /* line 113, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-stages.scss */
+      .wrapper-innpulsa #main-land #innpulsa-stages .innpulsa-stages-content .content .innpulsa-stages-content-item {
+        padding: 2.1875rem;
+        background-color: #FFFFFF;
+        -webkit-bottom-left-radius: 4px;
+        -webkit-bottom-right-radius: 4px;
+        border-bottom-left-radius: 4px;
+        border-bottom-right-radius: 4px; }
+
+/* line 2, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-successful-projects.scss */
+.wrapper-innpulsa #main-land #innpulsa-successful-projects {
+  background: #47547a url("http://static.tuproyecto.com/images/landing/innpulsa/aldeainnpulsa-emprendimientos-bg.png") no-repeat center; }
+  /* line 7, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-successful-projects.scss */
+  .wrapper-innpulsa #main-land #innpulsa-successful-projects.section-land .title-section-land {
+    font-weight: normal; }
+  /* line 12, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-successful-projects.scss */
+  .wrapper-innpulsa #main-land #innpulsa-successful-projects .content-data-list {
+    position: relative; }
+  /* line 18, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-successful-projects.scss */
+  .wrapper-innpulsa #main-land #innpulsa-successful-projects .slick-browse .slick-prev, .wrapper-innpulsa #main-land #innpulsa-successful-projects .slick-browse .slick-next {
+    border-top: 1px solid #FFFFFF;
+    position: absolute;
+    overflow: hidden;
+    display: inline-block;
+    font-size: 4px;
+    /*set the size for arrow*/
+    width: 4em;
+    height: 4em;
+    cursor: pointer; }
+    /* line 28, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-successful-projects.scss */
+    .wrapper-innpulsa #main-land #innpulsa-successful-projects .slick-browse .slick-prev:before, .wrapper-innpulsa #main-land #innpulsa-successful-projects .slick-browse .slick-next:before {
+      content: ''; }
+    /* line 32, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-successful-projects.scss */
+    .wrapper-innpulsa #main-land #innpulsa-successful-projects .slick-browse .slick-prev:hover, .wrapper-innpulsa #main-land #innpulsa-successful-projects .slick-browse .slick-next:hover {
+      border-top-color: #FFFFFF; }
+  /* line 38, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-successful-projects.scss */
+  .wrapper-innpulsa #main-land #innpulsa-successful-projects .slick-browse .slick-prev {
+    right: 2.125rem;
+    border-left: 1px solid #FFFFFF;
+    transform: rotate(-45deg); }
+    /* line 43, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-successful-projects.scss */
+    .wrapper-innpulsa #main-land #innpulsa-successful-projects .slick-browse .slick-prev:hover {
+      border-left-color: #fffb71;
+      border-top-color: #fffb71; }
+  /* line 49, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-successful-projects.scss */
+  .wrapper-innpulsa #main-land #innpulsa-successful-projects .slick-browse .slick-next {
+    right: 1.125rem;
+    border-right: 1px solid #FFFFFF;
+    transform: rotate(45deg); }
+    /* line 54, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-successful-projects.scss */
+    .wrapper-innpulsa #main-land #innpulsa-successful-projects .slick-browse .slick-next:hover {
+      border-right-color: #fffb71;
+      border-top-color: #fffb71; }
+  /* line 61, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-successful-projects.scss */
+  .wrapper-innpulsa #main-land #innpulsa-successful-projects .list-news-land {
+    overflow: hidden;
+    background-color: transparent; }
+    /* line 67, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-successful-projects.scss */
+    .wrapper-innpulsa #main-land #innpulsa-successful-projects .list-news-land .item-news .news-item-land {
+      background-color: #FBFBFB; }
+      /* line 70, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-successful-projects.scss */
+      .wrapper-innpulsa #main-land #innpulsa-successful-projects .list-news-land .item-news .news-item-land:hover {
+        background-color: #FFFFFF; }
+        /* line 74, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-successful-projects.scss */
+        .wrapper-innpulsa #main-land #innpulsa-successful-projects .list-news-land .item-news .news-item-land:hover .news-item-title .news-title-anchor-land {
+          color: #47547a; }
+      /* line 80, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-successful-projects.scss */
+      .wrapper-innpulsa #main-land #innpulsa-successful-projects .list-news-land .item-news .news-item-land .news-item-title {
+        background-color: transparent;
+        overflow: hidden;
+        font-size: 1rem;
+        height: 4.6875rem;
+        padding: 0.375rem 0.5rem 0;
+        margin: 0; }
+        /* line 89, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-successful-projects.scss */
+        .wrapper-innpulsa #main-land #innpulsa-successful-projects .list-news-land .item-news .news-item-land .news-item-title .news-title-anchor-land:hover {
+          color: #47547a; }
+      /* line 95, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-successful-projects.scss */
+      .wrapper-innpulsa #main-land #innpulsa-successful-projects .list-news-land .item-news .news-item-land .news-image-land {
+        background-color: transparent; }
+        /* line 98, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-successful-projects.scss */
+        .wrapper-innpulsa #main-land #innpulsa-successful-projects .list-news-land .item-news .news-item-land .news-image-land img {
+          border-radius: 3px 3px 0 0;
+          width: 100%;
+          height: auto; }
+      /* line 105, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-successful-projects.scss */
+      .wrapper-innpulsa #main-land #innpulsa-successful-projects .list-news-land .item-news .news-item-land .news-description-land {
+        background-color: transparent;
+        margin: 0;
+        padding-bottom: 0; }
+      /* line 111, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-successful-projects.scss */
+      .wrapper-innpulsa #main-land #innpulsa-successful-projects .list-news-land .item-news .news-item-land .bottom-item-list {
+        border: none;
+        background-color: transparent;
+        margin: 0 0 0.625rem 0;
+        padding-top: 0.25rem; }
+        /* line 117, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-successful-projects.scss */
+        .wrapper-innpulsa #main-land #innpulsa-successful-projects .list-news-land .item-news .news-item-land .bottom-item-list .news-bottom-land {
+          border: 0;
+          padding: 0 0.5rem;
+          font-size: 0.75rem; }
+
+/* line 2, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-stats.scss */
+.wrapper-innpulsa #main-land #innpulsa-stats {
+  background: #F7F7F7 url("http://static.tuproyecto.com/images/landing/innpulsa/aldeainnpulsa-stats-bg.png") no-repeat center; }
+  /* line 6, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-stats.scss */
+  .wrapper-innpulsa #main-land #innpulsa-stats.section-land .title-section-land {
+    color: #47547a;
+    font-weight: normal; }
+  /* line 12, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-stats.scss */
+  .wrapper-innpulsa #main-land #innpulsa-stats .title-section-land {
+    color: #000000;
+    font-weight: 400; }
+  /* line 17, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-stats.scss */
+  .wrapper-innpulsa #main-land #innpulsa-stats .innpulsa-stats-boxes {
+    background-color: #FFFFFF;
+    padding: 3.125rem 0 2.25rem 0;
+    border-radius: 4px;
+    -moz-box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.3);
+    -webkit-box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.3);
+    box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.3); }
+    /* line 23, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-stats.scss */
+    .wrapper-innpulsa #main-land #innpulsa-stats .innpulsa-stats-boxes .stats-number {
+      font-size: 3.75rem;
+      font-weight: bold;
+      color: #47547a;
+      display: block; }
+    /* line 30, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-stats.scss */
+    .wrapper-innpulsa #main-land #innpulsa-stats .innpulsa-stats-boxes .stats-numbers-title {
+      color: #47547a;
+      font-weight: 400;
+      padding-top: 0.625rem;
+      padding-bottom: 0.625rem; }
 
 /* line 1, ../../resources/assets/sass/landing/layout/sections/amcham/_amcham-banner.scss */
 #wrapper-land.wrapper-amcham {
@@ -67804,10 +68230,10 @@ ul.drop-opt-create, ul.drop-opt-md {
   * =========================
   */ }
   /* line 9, ../../resources/assets/sass/landing/themes/cecar/_cecar-main.scss */
-  #wrapper-land.wrapper-cecar #main-land #news-land, #main-land #wrapper-land.wrapper-cecar #news-land, #wrapper-land.wrapper-cecar #main-land #events-land, #main-land #wrapper-land.wrapper-cecar #events-land, #wrapper-land.wrapper-cecar #main-land #programs-land, #main-land #wrapper-land.wrapper-cecar #programs-land, #wrapper-land.wrapper-cecar #main-land #team-land, #main-land #wrapper-land.wrapper-cecar #team-land, #wrapper-land.wrapper-cecar #main-land #cecar-team, #wrapper-land.wrapper-cecar .wrapper-mapacine #mapacine-team, .wrapper-mapacine #wrapper-land.wrapper-cecar #mapacine-team, #wrapper-land.wrapper-cecar .wrapper-leanstrategy #leanstrategy-testimony-section, .wrapper-leanstrategy #wrapper-land.wrapper-cecar #leanstrategy-testimony-section, #wrapper-land.wrapper-cecar .wrapper-innpulsa #news-land, .wrapper-innpulsa #wrapper-land.wrapper-cecar #news-land {
+  #wrapper-land.wrapper-cecar #main-land #news-land, #main-land #wrapper-land.wrapper-cecar #news-land, #wrapper-land.wrapper-cecar #main-land #events-land, #main-land #wrapper-land.wrapper-cecar #events-land, #wrapper-land.wrapper-cecar #main-land #programs-land, #main-land #wrapper-land.wrapper-cecar #programs-land, #wrapper-land.wrapper-cecar #main-land #team-land, #main-land #wrapper-land.wrapper-cecar #team-land, #wrapper-land.wrapper-cecar #main-land #cecar-team, #wrapper-land.wrapper-cecar .wrapper-mapacine #mapacine-team, .wrapper-mapacine #wrapper-land.wrapper-cecar #mapacine-team, #wrapper-land.wrapper-cecar .wrapper-leanstrategy #leanstrategy-testimony-section, .wrapper-leanstrategy #wrapper-land.wrapper-cecar #leanstrategy-testimony-section {
     position: relative; }
     /* line 12, ../../resources/assets/sass/landing/themes/cecar/_cecar-main.scss */
-    #wrapper-land.wrapper-cecar #main-land #news-land:before, #main-land #wrapper-land.wrapper-cecar #news-land:before, #wrapper-land.wrapper-cecar #main-land #events-land:before, #main-land #wrapper-land.wrapper-cecar #events-land:before, #wrapper-land.wrapper-cecar #main-land #programs-land:before, #main-land #wrapper-land.wrapper-cecar #programs-land:before, #wrapper-land.wrapper-cecar #main-land #team-land:before, #main-land #wrapper-land.wrapper-cecar #team-land:before, #wrapper-land.wrapper-cecar #main-land #cecar-team:before, #wrapper-land.wrapper-cecar .wrapper-mapacine #mapacine-team:before, .wrapper-mapacine #wrapper-land.wrapper-cecar #mapacine-team:before, #wrapper-land.wrapper-cecar .wrapper-leanstrategy #leanstrategy-testimony-section:before, .wrapper-leanstrategy #wrapper-land.wrapper-cecar #leanstrategy-testimony-section:before, #wrapper-land.wrapper-cecar .wrapper-innpulsa #news-land:before, .wrapper-innpulsa #wrapper-land.wrapper-cecar #news-land:before {
+    #wrapper-land.wrapper-cecar #main-land #news-land:before, #main-land #wrapper-land.wrapper-cecar #news-land:before, #wrapper-land.wrapper-cecar #main-land #events-land:before, #main-land #wrapper-land.wrapper-cecar #events-land:before, #wrapper-land.wrapper-cecar #main-land #programs-land:before, #main-land #wrapper-land.wrapper-cecar #programs-land:before, #wrapper-land.wrapper-cecar #main-land #team-land:before, #main-land #wrapper-land.wrapper-cecar #team-land:before, #wrapper-land.wrapper-cecar #main-land #cecar-team:before, #wrapper-land.wrapper-cecar .wrapper-mapacine #mapacine-team:before, .wrapper-mapacine #wrapper-land.wrapper-cecar #mapacine-team:before, #wrapper-land.wrapper-cecar .wrapper-leanstrategy #leanstrategy-testimony-section:before, .wrapper-leanstrategy #wrapper-land.wrapper-cecar #leanstrategy-testimony-section:before {
       content: '';
       background-color: #00bc50;
       width: 0;
@@ -67820,7 +68246,7 @@ ul.drop-opt-create, ul.drop-opt-md {
       -webkit-transition: width 1000ms ease;
       transition: width 1000ms ease; }
     /* line 24, ../../resources/assets/sass/landing/themes/cecar/_cecar-main.scss */
-    #wrapper-land.wrapper-cecar #main-land #news-land:hover:before, #main-land #wrapper-land.wrapper-cecar #news-land:hover:before, #wrapper-land.wrapper-cecar #main-land #events-land:hover:before, #main-land #wrapper-land.wrapper-cecar #events-land:hover:before, #wrapper-land.wrapper-cecar #main-land #programs-land:hover:before, #main-land #wrapper-land.wrapper-cecar #programs-land:hover:before, #wrapper-land.wrapper-cecar #main-land #team-land:hover:before, #main-land #wrapper-land.wrapper-cecar #team-land:hover:before, #wrapper-land.wrapper-cecar #main-land #cecar-team:hover:before, #wrapper-land.wrapper-cecar .wrapper-mapacine #mapacine-team:hover:before, .wrapper-mapacine #wrapper-land.wrapper-cecar #mapacine-team:hover:before, #wrapper-land.wrapper-cecar .wrapper-leanstrategy #leanstrategy-testimony-section:hover:before, .wrapper-leanstrategy #wrapper-land.wrapper-cecar #leanstrategy-testimony-section:hover:before, #wrapper-land.wrapper-cecar .wrapper-innpulsa #news-land:hover:before, .wrapper-innpulsa #wrapper-land.wrapper-cecar #news-land:hover:before {
+    #wrapper-land.wrapper-cecar #main-land #news-land:hover:before, #main-land #wrapper-land.wrapper-cecar #news-land:hover:before, #wrapper-land.wrapper-cecar #main-land #events-land:hover:before, #main-land #wrapper-land.wrapper-cecar #events-land:hover:before, #wrapper-land.wrapper-cecar #main-land #programs-land:hover:before, #main-land #wrapper-land.wrapper-cecar #programs-land:hover:before, #wrapper-land.wrapper-cecar #main-land #team-land:hover:before, #main-land #wrapper-land.wrapper-cecar #team-land:hover:before, #wrapper-land.wrapper-cecar #main-land #cecar-team:hover:before, #wrapper-land.wrapper-cecar .wrapper-mapacine #mapacine-team:hover:before, .wrapper-mapacine #wrapper-land.wrapper-cecar #mapacine-team:hover:before, #wrapper-land.wrapper-cecar .wrapper-leanstrategy #leanstrategy-testimony-section:hover:before, .wrapper-leanstrategy #wrapper-land.wrapper-cecar #leanstrategy-testimony-section:hover:before {
       width: 100%; }
   /* line 30, ../../resources/assets/sass/landing/themes/cecar/_cecar-main.scss */
   #wrapper-land.wrapper-cecar #header-land {
@@ -67854,34 +68280,14 @@ ul.drop-opt-create, ul.drop-opt-md {
   * =========================
   * Structure styles
   * =========================
-  */
-  /**
-  * =========================
-  * Sections styles
-  * =========================
   */ }
-  /* line 9, ../../resources/assets/sass/landing/themes/innpulsa/_innpulsa-main.scss */
-  .wrapper-innpulsa #main-land #events-land, #main-land .wrapper-innpulsa #events-land, .wrapper-innpulsa #main-land #programs-land, #main-land .wrapper-innpulsa #programs-land, .wrapper-innpulsa #main-land #team-land, #main-land .wrapper-innpulsa #team-land, .wrapper-innpulsa #wrapper-land.wrapper-cecar #main-land #cecar-team, #wrapper-land.wrapper-cecar #main-land .wrapper-innpulsa #cecar-team, .wrapper-innpulsa .wrapper-mapacine #mapacine-team, .wrapper-mapacine .wrapper-innpulsa #mapacine-team, .wrapper-innpulsa .wrapper-leanstrategy #leanstrategy-testimony-section, .wrapper-leanstrategy .wrapper-innpulsa #leanstrategy-testimony-section, .wrapper-innpulsa #news-land {
-    position: relative; }
-    /* line 12, ../../resources/assets/sass/landing/themes/innpulsa/_innpulsa-main.scss */
-    .wrapper-innpulsa #main-land #events-land:before, #main-land .wrapper-innpulsa #events-land:before, .wrapper-innpulsa #main-land #programs-land:before, #main-land .wrapper-innpulsa #programs-land:before, .wrapper-innpulsa #main-land #team-land:before, #main-land .wrapper-innpulsa #team-land:before, .wrapper-innpulsa #wrapper-land.wrapper-cecar #main-land #cecar-team:before, #wrapper-land.wrapper-cecar #main-land .wrapper-innpulsa #cecar-team:before, .wrapper-innpulsa .wrapper-mapacine #mapacine-team:before, .wrapper-mapacine .wrapper-innpulsa #mapacine-team:before, .wrapper-innpulsa .wrapper-leanstrategy #leanstrategy-testimony-section:before, .wrapper-leanstrategy .wrapper-innpulsa #leanstrategy-testimony-section:before, .wrapper-innpulsa #news-land:before {
-      content: '';
-      background-color: #2c9bff;
-      width: 0;
-      height: 1px;
-      position: absolute;
-      top: 0;
-      left: 0;
-      -moz-transition: width 1000ms ease;
-      -o-transition: width 1000ms ease;
-      -webkit-transition: width 1000ms ease;
-      transition: width 1000ms ease; }
-    /* line 24, ../../resources/assets/sass/landing/themes/innpulsa/_innpulsa-main.scss */
-    .wrapper-innpulsa #main-land #events-land:hover:before, #main-land .wrapper-innpulsa #events-land:hover:before, .wrapper-innpulsa #main-land #programs-land:hover:before, #main-land .wrapper-innpulsa #programs-land:hover:before, .wrapper-innpulsa #main-land #team-land:hover:before, #main-land .wrapper-innpulsa #team-land:hover:before, .wrapper-innpulsa #wrapper-land.wrapper-cecar #main-land #cecar-team:hover:before, #wrapper-land.wrapper-cecar #main-land .wrapper-innpulsa #cecar-team:hover:before, .wrapper-innpulsa .wrapper-mapacine #mapacine-team:hover:before, .wrapper-mapacine .wrapper-innpulsa #mapacine-team:hover:before, .wrapper-innpulsa .wrapper-leanstrategy #leanstrategy-testimony-section:hover:before, .wrapper-leanstrategy .wrapper-innpulsa #leanstrategy-testimony-section:hover:before, .wrapper-innpulsa #news-land:hover:before {
-      width: 100%; }
-  /* line 50, ../../resources/assets/sass/landing/themes/innpulsa/_innpulsa-main.scss */
-  .wrapper-innpulsa #news-land:hover:before {
-    width: 0; }
+  /* line 21, ../../resources/assets/sass/landing/themes/innpulsa/_innpulsa-main.scss */
+  .wrapper-innpulsa #main-land {
+    /**
+    * =========================
+    * Sections styles
+    * =========================
+    */ }
 
 /* line 1, ../../resources/assets/sass/landing/themes/coomeva/_coomeva-main.scss */
 #wrapper-land.wrapper-redcoo {

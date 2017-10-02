@@ -1,0 +1,44 @@
+%innpulsa-about-subscribe {
+	#innpulsa-about-subscribe {
+		background-color: $gray-light;
+
+		.innpulsa-about-left {
+			padding: rem-calc(0 40 80 15);
+			border-right: 1px dashed $gainsboro;
+		}
+
+		.innpulsa-about-right {
+			padding: rem-calc(0 15 80 40);
+		}
+
+		@media #{$mobile-only}, #{$small-only} {
+			.innpulsa-about-left {
+				padding: rem-calc(0 15 40 15);
+				border-right: 0;
+				text-align: center;
+			}
+
+			.innpulsa-about-right {
+				padding: rem-calc(0 15 80 15);
+				text-align: center;
+			}
+		}
+
+		.innpulsa-about-subscribe-title {
+			font-size: rem-calc(24);
+			color: $innpulsa-bright-red-color;
+			margin-bottom: rem-calc(25);
+		}
+
+		.innpulsa-about-subscribe-text {
+			font-size: rem-calc(18);
+			color: $charcoal;
+			margin-bottom: rem-calc(34);
+		}
+
+		.innpulsa-about-subscribe-button {
+			background-color: $innpulsa-bright-red-color;
+			margin-top: rem-calc(27);
+		}
+	}
+}

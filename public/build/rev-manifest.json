@@ -1,14 +1,14 @@
 {
   "css/app.css": "css/app-233aab8fec.css",
   "css/application.css": "css/application-923d97613a.css",
-  "css/landing.css": "css/landing-bc6f452a3b.css",
+  "css/landing.css": "css/landing-a89cb967cc.css",
   "css/vendor-landing.min.css": "css/vendor-landing.min-d87ba82225.css",
   "css/vendor.min.css": "css/vendor.min-08087b7646.css",
   "js/app.min.js": "js/app.min-b1a47af2b7.js",
   "js/bundle.js": "js/bundle-eaeee6196d.js",
-  "js/landing.min.js": "js/landing.min-2519520ffd.js",
+  "js/landing.min.js": "js/landing.min-296721338c.js",
   "js/realtime.app.js": "js/realtime.app-9c13e561a6.js",
   "js/vendor/third-party.js": "js/vendor/third-party-b02f938467.js",
-  "js/vendor/vendor-landing.min.js": "js/vendor/vendor-landing.min-acbf660b5a.js",
+  "js/vendor/vendor-landing.min.js": "js/vendor/vendor-landing.min-cf7e04394f.js",
   "js/vendor/vendor.min.js": "js/vendor/vendor.min-1ee8f77bcc.js"
 }
