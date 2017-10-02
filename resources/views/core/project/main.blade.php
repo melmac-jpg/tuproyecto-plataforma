@@ -30,11 +30,16 @@
 						<li>
 							<div class="row">
 								<div class="small-12 columns input-field">
-									<select name="city" class="browser-default choice-select-deselect change-choice" data-placeholder="Seleccione una ubicación" placeholder="Seleccione una ubicación">
-										<option value="">Seleccione una ubicación</option>
-										@foreach( App\Ciudad::getCities() as $city)
-											<option value="{{ $city->key }}" <%- typeof(city) !== 'undefined' && city == '{{ $city->key }}' ? 'selected': ''%> >{{ $city->value }}</option>
-										@endforeach
+									<select name="department" id="department" class="browser-default choice-select-autocomplete  change-choice" data-ajax--url="<%= window.Misc.urlFull( Route.route('ciudades.index') ) %>" data-department="true" data-initial-value="<%- typeof(department) !== 'undefined' ? department : '' %>" data-placeholder="Seleccione un departamento" placeholder="Seleccione un departamento">
+									</select>
+									<label>Departamento:</label>
+								</div>
+							</div>
+						</li>
+						<li>
+							<div class="row">
+								<div class="small-12 columns input-field">
+									<select name="city" id="city" class="browser-default choice-select-autocomplete change-choice" data-ajax--url="<%= window.Misc.urlFull( Route.route('ciudades.index') ) %>" data-initial-value="<%- typeof(city) !== 'undefined' ? city : '' %>" data-placeholder="Seleccione una ciudad" placeholder="Seleccione una ciudad">
 									</select>
 									<label>Ciudad:</label>
 								</div>
@@ -44,7 +49,8 @@
 							<div class="row">
 								<div class="small-12 columns input-field">
 									<select name="program" id="program" class="change-choice" required data-placeholder="Selecciona una convocatoria" placeholder="Selecciona una convocatoria">
-										<option value="">Selecciona una convocatoria</option>
+										<option value="" selected disabled>Selecciona una convocatoria</option>
+										<option value="">Todas</option>
 										@foreach( App\Convocatoria::getProgramList() as $value)
 											<option value="{{ $value->key }}" <%- typeof(program) !== 'undefined' && program == '{{ $value->key }}' ? 'selected': ''%>>{{ $value->value}}</option>
 										@endforeach

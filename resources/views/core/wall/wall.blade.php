@@ -10,7 +10,6 @@
 					<div class="large-7 columns">
 						{!! Form::open( ['action' => null, 'data-abide' => '', 'id' => 'form-post-wall'] ) !!}
 
-
 							<div class="row collapse tool-sub-section">
 								<div class="small-10 columns">
 									<div class="block-tool-section textarea-post clearfix">

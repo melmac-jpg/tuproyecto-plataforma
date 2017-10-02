@@ -206,6 +206,7 @@ ul.no-bullet {
 ul.inline-list-items {
 	margin: 0px;
 	list-style: outside none none;
+	line-height: 1.1;
 
 	> li {
 		display: inline-block;

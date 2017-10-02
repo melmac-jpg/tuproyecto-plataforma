@@ -13,8 +13,10 @@
 					<tr>
 						<th style="width:40%" class="sky-blue-text">Actividades a desarrollar</th>
 						<th style="width:20%" class="sky-blue-text">Responsable</th>
-						<th style="width:20%" class="sky-blue-text">No. sesiones trabajo presencial</th>
-						<th style="width:20%" class="sky-blue-text">No. sesiones trabajo virtual</th>
+						<th style="width:10%" class="sky-blue-text">Fecha inicio</th>
+						<th style="width:10%" class="sky-blue-text">Fecha fin</th>
+						<th style="width:10%" class="sky-blue-text">No. sesiones trabajo presencial</th>
+						<th style="width:10%" class="sky-blue-text">No. sesiones trabajo virtual</th>
 					</tr>
 				</thead>
 				<tbody class="gray-light-alt-bg">
@@ -46,7 +48,7 @@
 
 	<div class="row">
 		<div class="small-12 columns">
-			<h4 class="thin-header sky-blue-text">Por parte del asesor</h4>
+			<h4 class="thin-header sky-blue-text">Equipo de trabajo del asesor</h4>
 			<table id="sale-agreement-advisors" class="table-content no-border striped align-top responsive-table">
 				<thead>
 					<tr>
@@ -65,7 +67,7 @@
 
 	<div class="row">
 		<div class="small-12 columns">
-			<h4 class="thin-header sky-blue-text">Equipo de trabajo</h4>
+			<h4 class="thin-header sky-blue-text">Equipo de trabajo del empresario</h4>
 			<table id="sale-agreement-workteam" class="table-content no-border striped align-top responsive-table">
 				<thead>
 					<tr>

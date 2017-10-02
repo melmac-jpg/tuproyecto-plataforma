@@ -916,9 +916,11 @@
 									<span class="gray-base-text text-sm normal-text">Precio: </span><span class="lighter-text text-md normal-text"><%- window.copCurrencyF.to(parseFloat(precio_producto)) %></span>
 								</li>
 							<% } %>
-							<li>
-								<span class="gray-base-text text-sm normal-text">Cantidad: </span><span class="lighter-text text-md normal-text"><%- unidad_producto %></span>
-							</li>
+							<% if(unidad_producto > 0) { %>
+								<li>
+									<span class="gray-base-text text-sm normal-text">Cantidad: </span><span class="lighter-text text-md normal-text"><%- unidad_producto %></span>
+								</li>
+							<% } %>
 							<% if(state_purchase == 'cancelled') { %>
 								<li>
 									<label class="label single lighter-text dark-text text-xmd">Compra cancelada</label>
@@ -948,7 +950,14 @@
 									<label class="label single lighter-text dark-text text-xmd">Acuerdo de compra</label>
 									<ul class="inline-list-grid no-bullet align-center">
 										<% if(acuerdo_compra) { %>
-											<% if(state_agreement === window._tp.getState['confirm']) { %>
+											<% if(state_agreement === window._tp.getState['progress']) { %>
+												<li class="has-image">
+													<i class="mdi mdi-table-edit mdi-24 gray-light vcenter"></i>
+												</li>
+												<li>
+													<span class="gray-dark-text text-sm linear-span vcenter-text">En progreso.</span>
+												</li>
+											<% } else if(state_agreement === window._tp.getState['confirm'] || state_agreement === window._tp.getState['correction']) { %>
 												<li class="has-image">
 													<i class="mdi mdi-clock mdi-24 sky-blue vcenter"></i>
 												</li>
@@ -976,7 +985,7 @@
 												<i class="mdi mdi-clock mdi-24 gray-light vcenter"></i>
 											</li>
 											<li>
-												<span class="gray-dark-text text-sm linear-span vcenter-text">Esperando acuerdo del vendedor</span>
+												<span class="gray-dark-text text-sm linear-span vcenter-text">{{ transtp('marketplace.agreement.waiting') }}</span>
 											</li>
 										<% } %>
 									</ul>
@@ -1003,7 +1012,7 @@
 									<span class="gray-dark-text text-sm"><%- id %></span>
 								</li>
 								<li>
-									<label class="label single lighter-text dark-text text-xmd">Vendedor</label>
+									<label class="label single lighter-text dark-text text-xmd">{{ transtp('marketplace.seller') }}</label>
 									<div class="card-user-info">
 										<ul class="inline-list-grid no-bullet align-center no-spacing">
 											<li class="has-image">
@@ -1081,9 +1090,11 @@
 									<span class="gray-base-text text-sm normal-text">Precio: </span><span class="lighter-text text-md normal-text"><%- window.copCurrencyF.to(parseFloat(precio_producto)) %></span>
 								</li>
 							<% } %>
-							<li>
-								<span class="gray-base-text text-sm normal-text">Cantidad: </span><span class="lighter-text text-md normal-text"><%- unidad_producto %></span>
-							</li>
+							<% if(unidad_producto > 0) { %>
+								<li>
+									<span class="gray-base-text text-sm normal-text">Cantidad: </span><span class="lighter-text text-md normal-text"><%- unidad_producto %></span>
+								</li>
+							<% } %>
 							<% if(state_purchase == 'cancelled') { %>
 								<li>
 									<label class="label single lighter-text dark-text text-xmd">Compra cancelada</label>
@@ -1113,12 +1124,19 @@
 									<label class="label single lighter-text dark-text text-xmd">Acuerdo de compra</label>
 									<ul class="inline-list-grid no-bullet align-center">
 										<% if(acuerdo_compra) { %>
-											<% if(state_agreement === window._tp.getState['confirm']) { %>
+											<% if(state_agreement === window._tp.getState['progress']) { %>
+												<li class="has-image">
+													<i class="mdi mdi-table-edit mdi-24 gray-light vcenter"></i>
+												</li>
+												<li>
+													<span class="gray-dark-text text-sm linear-span vcenter-text">En progreso (<a href="<%- Route.route('marketplace.ventas.acuerdo.edit', {acuerdo: codigo_acuerdo_compra }) %>" class="sky-blue-text">editar acuerdo</a>)</span>
+												</li>
+											<% } else if(state_agreement === window._tp.getState['confirm'] || state_agreement === window._tp.getState['correction']) { %>
 												<li class="has-image">
 													<i class="mdi mdi-clock mdi-24 sky-blue vcenter"></i>
 												</li>
 												<li>
-													<span class="gray-dark-text text-sm linear-span vcenter-text">{{ transtp('marketplace.agreement.confirm') }}</span>
+													<span class="gray-dark-text text-sm linear-span vcenter-text">{{ transtp('marketplace.agreement.confirm', ['institution' => App\RegistroSesion::getInstitutionName()]) }}</span>
 												</li>
 											<% } else if(state_agreement === window._tp.getState['confirmed']) { %>
 												<li class="has-image">
@@ -1132,7 +1150,7 @@
 													<i class="mdi mdi-clock mdi-24 gray-light vcenter"></i>
 												</li>
 												<li>
-													<span class="gray-dark-text text-sm linear-span vcenter-text">Esperando confirmación (<a href="<%- Route.route('marketplace.ventas.acuerdo.edit', {acuerdo: codigo_acuerdo_compra }) %>" class="sky-blue-text">editar acuerdo</a>)</span>
+													<span class="gray-dark-text text-sm linear-span vcenter-text">{{ transtp('marketplace.agreement.waitconfirmationpurchaser') }} (<a href="<%- Route.route('marketplace.ventas.acuerdo.edit', {acuerdo: codigo_acuerdo_compra }) %>" class="sky-blue-text">editar acuerdo</a>)</span>
 												</li>
 											<% } %>
 										<% } else { %>
@@ -1167,7 +1185,7 @@
 									<span class="gray-dark-text text-sm"><%- id %></span>
 								</li>
 								<li>
-									<label class="label single lighter-text dark-text text-xmd">Vendedor</label>
+									<label class="label single lighter-text dark-text text-xmd">{{ transtp('marketplace.seller') }}</label>
 									<div class="card-user-info">
 										<ul class="inline-list-grid no-bullet align-center no-spacing">
 											<li class="has-image">

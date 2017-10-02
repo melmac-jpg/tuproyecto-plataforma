@@ -10,19 +10,16 @@ use Illuminate\Auth\Passwords\CanResetPassword;
 use Illuminate\Contracts\Auth\Authenticatable as AuthenticatableContract;
 use Illuminate\Contracts\Auth\CanResetPassword as CanResetPasswordContract;
 
-use Laravel\Cashier\Billable;
-use Laravel\Cashier\Contracts\Billable as BillableContract;
-
 use Zizaco\Entrust\Traits\EntrustUserTrait;
 
 use TuProyecto, SendEmail;
 
-use Cookie, Config, DB, Auth, Lang, Input, App, Validator, Hash, URL,Log;
+use Cookie, Config, DB, Auth, Lang, Input, App, Validator, Hash, URL, Log;
 
 use App\Models;
 
-class Usuario extends BaseModel implements AuthenticatableContract, CanResetPasswordContract, BillableContract {
-	use Authenticatable, CanResetPassword, EntrustUserTrait, Billable;
+class Usuario extends BaseModel implements AuthenticatableContract, CanResetPasswordContract {
+	use Authenticatable, CanResetPassword, EntrustUserTrait;
 
 	/**
 	 * The database table used by the model.
@@ -683,7 +680,14 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 	/**
 	 * Defining Relations
 	*/
-	public function persona()
+	public function institucion()
+    {
+        return $this->hasOne('App\UsuarioInstitucion', 'codigo_usuario', 'codigo_usuario')
+        			->where('codigo_institucion', '=', Auth::user()->codigo_institucion)
+        			->first();
+   	}
+
+   	public function persona()
     {
         return $this->hasOne('App\Persona', 'codigo_usuario', 'codigo_usuario');
    	}

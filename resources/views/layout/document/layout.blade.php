@@ -36,12 +36,6 @@
 		<div id="wrapper-inner-all" class="inner-wrap">
 			{{-- Main Content Site --}}
 			<section id="main-wrap" class="main-section login-alert-display" style="position:relative;">
-				{{-- Alerts --}}
-				<div data-alert class="alert-box-tp">
-					<i class="icon-alert"></i>
-					<span></span>
-					<a href="#" class="close">&times;</a>
-				</div>
 
 				<div id="wrap-components">
 					{{-- Render components pages --}}

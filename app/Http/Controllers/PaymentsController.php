@@ -7,6 +7,8 @@ use Illuminate\Http\Request;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
+use Log;
+
 class PaymentsController extends Controller
 {
 	/**
@@ -32,6 +34,7 @@ class PaymentsController extends Controller
 		}
 
 		$user = $request->user();
+
 		$purchaser = [
 			'name' => $user->getName(),
 			'documentid' => $user->identificacion_usuario,
@@ -63,12 +66,41 @@ class PaymentsController extends Controller
 	public function store(Request $request)
 	{
 		if( $request->has('token') ) {
+			$user = $request->user();
+			$institution = $user->institucion();
 
-			$payment_mode = $request->payment_mode;
+			// check out if the payment is a subscription or another charges type
+			if( $request->has('course') ) {
 
-			$request->user()->subscription('plan_anual')->create($request->token['id'], [
-				'email' => $request->purchaser_email
-			]);
+				try {
+					$institution->subscription()->create($request->token['id']);
+
+					$optsPayment = [
+						'source' => $request->token['id'],
+						'receipt_email' => $request->purchaser_email,
+						'currency' => 'usd',
+						'description' => ''
+					];
+					$charge = $institution->charge($request->pricing, $optsPayment);
+
+					if( !isset($request->pricing) || !$charge ) {
+						throw new \Exception("Error performecing the charge", 1);
+
+					}else {
+						return response()->json(['success' => true, 'charge' => $charge->outcome]);
+					}
+
+				}catch(\Exception $e) {
+					Log::error( $e->getMessage() );
+					return response()->json(['success' => false, 'errors' => 'No se pudo realizar el pagó.']);
+				}
+
+			}else {
+
+				$institution->subscription('plan_anual')->create($request->token['id'], [
+					'email' => $request->purchaser_email
+				]);
+			}
 		}
 	}
 

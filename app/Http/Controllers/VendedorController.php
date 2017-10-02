@@ -60,10 +60,10 @@ class VendedorController extends Controller
         if ($request->ajax()) {
             DB::beginTransaction();
             try {
-                // Get session user 
+                // Get session user
                 $user = Auth::user();
 
-                // Set phone and cellphone 
+                // Set phone and cellphone
                 $user->telefono_usuario = $request->telefono_usuario;
                 $user->movil_usuario = $request->movil_usuario;
                 $user->correo_electronico = $request->correo_electronico;
@@ -72,7 +72,7 @@ class VendedorController extends Controller
                 // Get user institution
                 $userInstitution = UsuarioInstitucion::getUserInstitution($user->codigo_usuario);
 
-                // Terms and sales policies 
+                // Terms and sales policies
                 $terms = TerminosCondiciones::termsAndConditions(TerminosCondiciones::getTypeTerms('sales'));
                 if($terms instanceof TerminosCondiciones) {
                     $acceptanceTerms = AceptacionTerminos::where('codigo_usuario_institucion', $userInstitution->codigo_usuario_institucion)->where('codigo_version_terminos', $terms->codigo_version_terminos)->first();
@@ -92,7 +92,7 @@ class VendedorController extends Controller
                     DB::rollback();
                     Log::error('Institucion no contiene rol seller');
                     return response()->json(['success' => false, 'errors' => Lang::get('app.exception')]);
-                } 
+                }
                 $user->attachRole($role);
 
                 // Commit Transaction

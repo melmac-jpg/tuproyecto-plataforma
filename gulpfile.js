@@ -10,7 +10,8 @@ require('laravel-elixir-sass-compass');
 var runRealtime = !!(argv.realtime),
 		onlyLanding = !!(argv.landing),
 		onlyApplication = !!(argv.application),
-		copiying = !!(argv.copy);
+		copiying = !!(argv.copy),
+		onlyServer = !!(argv.server);
 
 // libs path
 var libsPath = './'+ elixir.config.assetsPath +'/libs';
@@ -713,7 +714,8 @@ PATHS.copy[libsPath +'/mediaelement/build/*.{png,gif}'] = elixir.config.publicPa
 //move jQuery ui images to public/img/jquery-ui/ directory
 PATHS.copy[libsPath +'/jquery-ui/themes/base/images/**.png'] = elixir.config.publicPath +'/img/jquery.ui/';
 
-PATHS.copy[libsPath +'/fine-uploader/dist/edit.gif'] = elixir.config.publicPath +'/css/edit.gif';
+PATHS.copy[libsPath +'/jcrop/css/Jcrop.gif'] = elixir.config.publicPath +'/build/css/Jcrop.gif';
+PATHS.copy[libsPath +'/fine-uploader/dist/edit.gif'] = elixir.config.publicPath +'/build/css/edit.gif';
 
 // javascript
 // ----------
@@ -819,12 +821,6 @@ elixir(function (mix) {
 
 	// Compile with browserify
 	// ------------------------
-	elixir.config.js.browserify.transformers.push({
-		name: 'browserify-shim',
-		options: {
-			global: true
-		}
-	});
 	if(elixir.config.production) {
 		elixir.config.js.browserify.transformers.push({
 			name: 'envify',

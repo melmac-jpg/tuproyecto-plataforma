@@ -46,7 +46,7 @@ urlNotify[ tpStates.typeNotify['friendship'] ] = function (nickname) {
 /**
 *
 */
-module.exports = function (server, io, sessionStore) {
+module.exports = function (io, sessionStore) {
 
 	// Initialize attributes
 	var ioUsers = {},

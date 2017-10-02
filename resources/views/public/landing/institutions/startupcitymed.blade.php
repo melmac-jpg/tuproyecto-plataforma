@@ -69,13 +69,14 @@
 	<div class="row">
 		<div class="mobile-12 tablet-12 medium-4 columns">
 			<div class="flex-video widescreen vimeo startupcitymed-about-video radius ">
-				<iframe class="radius" width="380" height="220" src="https://www.youtube.com/embed/oubT2Kf4jQk?ecver=2" frameborder="0" allowfullscreen></iframe>
+				<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/startupcitymed/startupcitymed-about.png" alt="">
 			</div>
 		</div>
 		<div class="mobile-12 tablet-12 medium-8 columns">
 			<h3 class="title-medium startupcitymed-about-title">¿Qué es Medellín Startup City?</h3>
 			<p class="text-paragraph-large">Somos un programa, dedicado a la formación, incubación y aceleración de iniciativas emprendedoras, donde promovemos fundamentalmente la innovación en la ciudad. Nuestro objetivo es apoyar a las mejores ideas para formar empresas exitosas que impacten positivamente el desarrollo y dinamismo de nuestra economía por medio de la formación en detección de oportunidades.</p>
 			<p class="text-paragraph-large">Y aunque muchos lo hayan dicho, realmente somos el primer programa de Emprendedores para Emprendedores.</p>
+			<a target="_blank" href="http://static.tuproyecto.com/documents/startupcitymed/Programa_de_Formacion_MSC_Cronograma.pdf" class="button medium btn-shadow radius btn-resetc button-inst-secondary">Conocer más</a>
 		</div>
 	</div>
 </section>
@@ -309,7 +310,6 @@
 							</a>
 						</div>
 					</li>
-
 					<li>
 						<div class="text-center startupcitymed-team-box">
 							<a class="startupcitymed-team-anchor no-link" target="_blank" href="">
@@ -330,9 +330,6 @@
 							</a>
 						</div>
 					</li>
-
-
-
 					<li>
 						<div class="text-center startupcitymed-team-box">
 							<a class="startupcitymed-team-anchor no-link" target="_blank" href="">
@@ -344,11 +341,8 @@
 						</div>
 					</li>
 				</ul>
-
 			</div>
-
 			<ul class="browse-list-mask mobile-block-grid-1 tablet-block-grid-1 medium-block-grid-2">
-
 			</ul>
 		</div>
 	</div>

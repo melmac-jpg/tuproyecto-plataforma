@@ -19,6 +19,7 @@ app || (app = {});
 			'click #add-agreement-deliverable': 'onAddDeliverable',
 			'click #add-agreement-workteam': 'onAddWorkteam',
             'submit #form-create-sale-agreement': 'onStore',
+			'click #send-agreement-confirm': 'onSendToConfirm',
 			'click #confirm-sale-agreement': 'onConfirm'
         },
         parameters: {
@@ -256,9 +257,14 @@ app || (app = {});
 	                        		window.Misc.showAlertBox( conf );
 	                        	}
 
-	                        	if( _this.model.isNew() || _this.model._changing ) {
+	                        	if( re.toedit ) {
+	                        		window.app.AppRouter.navigate( Route.route('marketplace.ventas.acuerdo.edit', {acuerdo: _this.model.get('codigo_acuerdo_compra') }), { trigger: true } );
+
+	                        	}else if( re.toconfirm ) {
 	                        		window.app.AppRouter.navigate( Route.route('marketplace.ventas.index'), { trigger: true } );
+
 	                        	}
+
 	                            return;
 	                        }
 	                        window.Misc.showAlertBox( conf );
@@ -446,6 +452,44 @@ app || (app = {});
 			storeData['equipo_trabajo_acuerdo'] = this.workteamList.toJSON();
 
 			this.model.save(storeData, {patch: true, wait:true});
+		},
+
+		/**
+		* send to confirm sale agreement
+		*/
+		onSendToConfirm: function (e) {
+			e.preventDefault();
+
+			var _this = this;
+
+			if( this.acceptSendConfirm instanceof Backbone.View ) {
+				this.acceptSendConfirm.stopListening();
+				this.acceptSendConfirm.undelegateEvents();
+			}
+
+			this.acceptSendConfirm = new app.ConfirmWindow({
+        		model: this.model,
+                parameters: {
+                    template: _.template($("#agreement-send-to-confirm-tpl").html() || ""),
+                    titleConfirm: "¡Enviar acuerdo de negociación!",
+	                onConfirm: function () {
+
+						var data = window.Misc.formToJson(_this.$formCreate),
+						storeData = _.pick(data, 'alcance_acuerdo_compra', 'resultados_acuerdo_compra', '_token');
+
+						_this.model.get('codigo_compra') || (storeData['codigo_compra'] = _this.parameters['sale']);
+						storeData['actividad_acuerdo'] = _this.activitiesList.toJSON();
+						storeData['asesor_acuerdo'] = _this.advisorsList.toJSON();
+						storeData['entregable_acuerdo'] = _this.deliverablesList.toJSON();
+						storeData['equipo_trabajo_acuerdo'] = _this.workteamList.toJSON();
+						storeData['send_confirm'] = true;
+
+						this.model.save(storeData, {patch: true, wait:true});
+	                }
+                }
+            });
+
+            this.acceptSendConfirm.render();
 		},
 
 		/**

@@ -11,7 +11,7 @@ $count-size: 30 !default;
 // sizes and rounded of images
 img {
 
-	@while $count-size <= 150 {
+	@while $count-size <= 250 {
 
 		&.size#{$count-size} {
 			max-width: rem-calc($count-size) !important;

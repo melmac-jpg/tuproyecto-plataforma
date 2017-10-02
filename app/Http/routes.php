@@ -154,6 +154,11 @@ Route::resource('usuario', 'UsuarioController', ['only' => ['index', 'store', 'u
 Route::get('deactivation', ['as' => 'usuario.deactivation', 'uses' => 'UsuarioController@deactivation']);
 
 /*
+| Ciudades
+*/
+Route::resource('ciudades', 'CiudadController', ['only' => ['index']]);
+
+/*
 | Prefix Like
 */
 Route::resource('like', 'LikeController', ['only' => ['index','store','show','destroy']]);
@@ -204,9 +209,8 @@ Route::group(['prefix' => 'proyecto'], function()
 	Route::get('{type}', ['as' => 'proyecto.tipo', 'uses' => 'ProyectoController@index'])->where('type', 'empresas|proyectos|grupos|micontenido');
 	Route::get('{proyecto}', ['as' => 'proyecto.proyecto', 'uses' => 'ProyectoController@showUrl']);
 
-	Route::get('{proyecto}/convocatorias', ['as' => 'proyecto.proyecto.tab.convocatorias', 'uses' => 'ProyectoController@showPrograms']);
-
-	Route::get('{proyecto}/{tab?}', ['as' => 'proyecto.proyecto.tab', 'uses' => 'ProyectoController@showUrl'])->where('tab', 'basico|integrantes|productos|convocatorias|discusiones|documentos|encuestas');
+	Route::get('{proyecto}/{tab?}', ['as' => 'proyecto.proyecto.tab', 'uses' => 'ProyectoController@showUrl'])->where('tab', 'basico|integrantes|productos|discusiones|encuestas');
+	Route::get('{proyecto}/{privadetab?}', ['as' => 'proyecto.proyecto.privadetab', 'uses' => 'ProyectoController@showPrivadeUrl'])->where('tab', 'documentos|convocatorias');
 });
 Route::resource('proyecto', 'ProyectoController', ['only' => ['index','store','update', 'destroy']]);
 

@@ -317,6 +317,16 @@ app || (app = {});
             var $itemFile = this.$uploaderFile.fineUploader('getItemByFileId', id);
             this.$uploaderFile.fineUploader('setUuid', id, resp.uuid);
             this.itemWasLoaded($itemFile, resp);
+
+			// Evaluate message success documents
+            if( !_.isUndefined(resp.msg) && !_.isNull(resp.msg) ) {
+	            var config = {
+	                'text': resp.msg,
+	                'type': 'success'
+	            };
+	            _.extend( this.configAlert, config );
+	            window.Misc.showAlertBox( this.configAlert );
+	        }
         },
 
         /**

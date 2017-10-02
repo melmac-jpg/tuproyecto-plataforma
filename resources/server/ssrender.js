@@ -2,7 +2,7 @@
 // dependencies require
 const config                        = require( getAssetsPath('config/config', __dirname) );
 const React                         = require('react');
-const ReactDOMServer                = require('react-dom/server');
+const { renderToString }            = require('react-dom/server');
 const { StaticRouter }              = require('react-router-dom');
 const { matchRoutes, renderRoutes } = require('react-router-config');
 
@@ -15,7 +15,7 @@ const { Provider } = require('react-redux');
 // @param req
 // @param res
 //
-const handlerRequest = (req, res) => {
+const handleRequest = (req, res) => {
 	let store = null;
 	// retrive data from the server request
 	let promiseData = new Promise((resolve, reject) => {
@@ -32,6 +32,7 @@ const handlerRequest = (req, res) => {
 		let parsedData = JSON.parse(rawData);
 		const branch = matchRoutes(routes, req.url);
 
+		// create redux store with preloaded state
 		store = factoryStore(parsedData);
 
 		const promises = branch.map(({route}) => {
@@ -45,9 +46,9 @@ const handlerRequest = (req, res) => {
 	.then((data) => {
 		let context = {};
 
-		const markup = ReactDOMServer.renderToString(
+		const markup = renderToString(
 			<Provider store={store}>
-				<StaticRouter basename="/plataforma/public" location={req.url} context={context} >
+				<StaticRouter basename="/plataforma/public" location={req.url} context={context}>
 					{renderRoutes(routes, {queryParams: req.query})}
 				</StaticRouter>
 			</Provider>
@@ -71,11 +72,11 @@ const handlerRequest = (req, res) => {
 module.exports = function (app) {
 
 	app.post('/messaging', (req, res) => {
-		return handlerRequest(req, res);
+		return handleRequest(req, res);
 	});
 
 	// universal routing and rendering
 	app.post('*', (req, res) => {
-		return handlerRequest(req, res);
+		return handleRequest(req, res);
 	});
 }

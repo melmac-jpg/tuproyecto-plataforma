@@ -5,6 +5,7 @@ import Layout from '../pages/layout';
 import IndexPage from '../pages/indexpage';
 import Messaging from '../pages/messaging';
 import Payment from '../pages/payment';
+import Wall from '../pages/wall';
 import NotFoundPage from '../pages/notfound';
 
 const routes = [
@@ -22,6 +23,10 @@ const routes = [
 			{
 				path: '/comprar',
 				component: Payment
+			},
+			{
+				path: '/muro',
+				component: Wall
 			},
 			{
 				path: '*',

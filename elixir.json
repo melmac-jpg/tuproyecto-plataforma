@@ -2,13 +2,28 @@
 	"js": {
 		"browserify": {
 			"options": {
-				"paths": ["./resources/assets"]
+				"paths": ["./resources/assets"],
+				"extensions": [".js", ".json", ".mjs"]
 			},
+			"externals": [
+				"utf-8-validate",
+				"bufferutil",
+				"http",
+				"module",
+				"fs"
+			],
 			"transformers": [
+				{
+					"name": "browserify-shim",
+					"options": {
+						"global": true
+					}
+				},
 				{
 					"name": "babelify",
 					"options": {
-						"presets": ["es2015", "react", "stage-3"]
+						"presets": ["es2015", "react", "stage-3"],
+						"extensions": [".js", ".es", "es6", ".jsx", ".mjs"]
 					}
 				},
 				{
