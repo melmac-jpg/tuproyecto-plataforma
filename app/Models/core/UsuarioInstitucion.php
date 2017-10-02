@@ -4,13 +4,17 @@ namespace App;
 
 use Illuminate\Database\Eloquent\Model;
 
+use Laravel\Cashier\Billable;
+use Laravel\Cashier\Contracts\Billable as BillableContract;
+
 use App\Models;
 
 use App\RegistroSesion, App\Rol, App\Estado, App\TerminosCondiciones, App\AceptacionTerminos;
 
 use Auth;
 
-class UsuarioInstitucion extends Model {
+class UsuarioInstitucion extends Model implements BillableContract {
+	use Billable;
 
 	/**
 	 * The database table used by the model.
@@ -23,6 +27,12 @@ class UsuarioInstitucion extends Model {
 
 	public $timestamps = false;
 
+	/**
+	 *
+	 * @var array
+ 	 */
+ 	protected $dates = ['trial_ends_at', 'subscription_ends_at'];
+
 	public static function getUserInstitution($codigo_usuario){
 		$userInstitution = UsuarioInstitucion::where('codigo_usuario', '=', $codigo_usuario)->where('codigo_institucion', '=', RegistroSesion::getInstitution())->first();
 		if(!$userInstitution instanceof UsuarioInstitucion) {
@@ -33,7 +43,7 @@ class UsuarioInstitucion extends Model {
 			$userInstitution->codigo_rol = Rol::getRole('user');
 			$userInstitution->fecha_registro_usuario = date('Y-m-d');
 			$userInstitution->hora_registro_usuario = date('H:i:s');
-			$userInstitution->save();	
+			$userInstitution->save();
 
 			// Terms
 			$terms = TerminosCondiciones::termsAndConditions(TerminosCondiciones::getTypeTerms('terms'));

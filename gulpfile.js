@@ -10,7 +10,8 @@ require('laravel-elixir-sass-compass');
 var runRealtime = !!(argv.realtime),
 		onlyLanding = !!(argv.landing),
 		onlyApplication = !!(argv.application),
-		copiying = !!(argv.copy);
+		copiying = !!(argv.copy),
+		onlyServer = !!(argv.server);
 
 // libs path
 var libsPath = './'+ elixir.config.assetsPath +'/libs';
@@ -820,12 +821,6 @@ elixir(function (mix) {
 
 	// Compile with browserify
 	// ------------------------
-	elixir.config.js.browserify.transformers.push({
-		name: 'browserify-shim',
-		options: {
-			global: true
-		}
-	});
 	if(elixir.config.production) {
 		elixir.config.js.browserify.transformers.push({
 			name: 'envify',

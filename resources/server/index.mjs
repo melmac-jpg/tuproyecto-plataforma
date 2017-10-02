@@ -1,10 +1,14 @@
 // resources/server/index.js
 // dependencies require
-var express = require('express'),
-	app = express(),
-	server = require('http').Server(app),
+
+// require = require("@std/esm")(module);
+require('babel-register');
+var http = require('http'),
+	express = require('express'),
 	config = require('../assets/config/config'),
-	path = require('path');
+	path = require('path'),
+	app = express(),
+	server = http.Server(app);
 
 // define assets paths of the application
 process.env.NODE_PATH = __dirname;

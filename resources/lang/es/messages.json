@@ -18,6 +18,9 @@
 				"incorrect_cvc": "El código de seguridad de la tarjeta es incorrecto.",
 				"card_declined": "La tarjeta fue rechazada.",
 				"processing_error": "Se ha producido un error al procesar la tarjeta."
+			},
+			"authorized": {
+				"approved_by_network": "Pago completo."
 			}
 		}
 	}

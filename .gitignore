@@ -13,6 +13,7 @@ Homestead.json
 *.sass-cache*
 *.log
 resources/assets/libs
+.esm-cache
 
 # Public
 public/css/institution

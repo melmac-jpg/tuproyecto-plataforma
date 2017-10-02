@@ -2,7 +2,7 @@
 import React from 'react';
 
 // app components
-import PaymentForm from '../components/payment/payment-form';
+import PaymentForm from '../components/payment/form/payment-form';
 import PaymentDetail from '../components/payment/payment-detail';
 
 const Payment = (props) => {

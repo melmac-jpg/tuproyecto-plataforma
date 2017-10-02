@@ -1,11 +1,22 @@
 // resources/assets/js/pages/layout.js
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { connect } from 'react-redux';
 import { renderRoutes } from 'react-router-config';
 import qs from 'qs';
 
-const Layout = ({ route, location }) => (
+// app components
+import AlertBox from '../components/alertbox.js';
+
+const Layout = ({ route, location, errorMessage }) => (
 	<div className="layout-components">
+		{errorMessage &&
+			<AlertBox
+				className="alert-box-tp radius"
+				type={errorMessage.type}
+				text={errorMessage.message}
+				alert={errorMessage.showAlert}
+			/>
+		}
 		{renderRoutes(
 			route.routes,
 			{ queryParams: qs.parse(location.search, { ignoreQueryPrefix: true }) }
@@ -13,4 +24,8 @@ const Layout = ({ route, location }) => (
 	</div>
 );
 
-export default Layout
+const mapStateToProps = (state) => ({
+	errorMessage: state.errorMessage
+});
+
+export default connect(mapStateToProps)(Layout)

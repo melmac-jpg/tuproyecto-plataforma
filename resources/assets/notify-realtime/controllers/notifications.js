@@ -4,17 +4,17 @@ var mongoose = require('mongoose'),
 	User = mongoose.model('User'),
 	tpStates = require( getAssetsPath('js/helpers/states', __dirname) ),
 	_ = require('underscore'),
-	Globalize = require( getAssetsPath('libs/globalize/dist/globalize', __dirname) );
+	Globalize = require('globalize/dist/globalize');
 
 // include globalize dependencies required
-require( getAssetsPath('libs/globalize/dist/globalize/message', __dirname) );
-require( getAssetsPath('libs/globalize/dist/globalize/plural', __dirname) );
+require('globalize/dist/globalize/message');
+require('globalize/dist/globalize/plural');
 
 // load required CLDR JSON
 Globalize.load(
-	require( getAssetsPath("libs/cldr-data/supplemental/likelySubtags", __dirname) ),
-	require( getAssetsPath("libs/cldr-data/supplemental/plurals", __dirname) ),
-	require( getAssetsPath("libs/cldr-data/supplemental/ordinals", __dirname) )
+	require("cldr-data/supplemental/likelySubtags"),
+	require("cldr-data/supplemental/plurals"),
+	require("cldr-data/supplemental/ordinals")
 );
 
 // load globalize messages from json file

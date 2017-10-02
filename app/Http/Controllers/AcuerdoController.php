@@ -67,26 +67,11 @@ class AcuerdoController extends Controller
 					abort(404);
 				}
 
-				$purchaser = Usuario::find($purchase->codigo_usuario);
-				if(!$purchaser instanceof Usuario){
-					abort(404);
-				}
-
-				$seller = Usuario::find($purchase->seg_codigo_usuario);
-				if(!$seller instanceof Usuario){
-					abort(404);
-				}
-
-				$product = Producto::find($purchase->codigo_producto);
-				if(!$product instanceof Producto) {
-					abort(404);
-				}
-
 				DB::beginTransaction();
 				try {
 					// Purchase agreement
-					$purchaseAgreement->codigo_compra = $codigo_compra;
-					$purchaseAgreement->codigo_estado = Estado::getState('active');
+					$purchaseAgreement->codigo_compra = $purchase->codigo_compra;
+					$purchaseAgreement->codigo_estado = Estado::getState('progress');
 					$purchaseAgreement->fecha_acuerdo_compra = date('Y-m-d H:m:s');
 					$purchaseAgreement->alcance_acuerdo_compra = $request->input('alcance_acuerdo_compra');
 					$purchaseAgreement->resultados_acuerdo_compra = $request->input('resultados_acuerdo_compra');
@@ -150,21 +135,9 @@ class AcuerdoController extends Controller
 						$memberWorkteamAgreement->save();
 					}
 
-					// Send notification
-					$data = [];
-					$data['_template'] = 'emails.marketplace.agreement';
-					$data['_inst'] = RegistroSesion::getInstitution();
-					$data['_subject'] = 'Creación de acuerdo compra';
-					$data['_to'] = $purchaser->correo_electronico;
-					$data['_to_name'] = ucwords(strtolower($purchaser->nombre_usuario));
-					$data['_url_action'] = route('marketplace.compras.acuerdo.show', ['acuerdo' => TuProyecto::encryptSrcParams([$purchaseAgreement->codigo_acuerdo_compra])]);
-					$data['_seller'] = ucwords(strtolower($seller->nombre_usuario));
-					$data['_product'] = $product->nombre_producto;
-					SendEmail::notification($data);
-
 					// Commit Transaction
 					DB::commit();
-					return response()->json(['success' => true, 'message' => transtp('marketplace.agreement.create')]);
+					return response()->json(['success' => true, 'toedit' => true, 'message' => transtp('marketplace.agreement.create'), 'codigo_acuerdo_compra' => TuProyecto::encryptSrcParams([$purchaseAgreement->codigo_acuerdo_compra])]);
 				}catch(\Exception $e){
 					DB::rollback();
 					Log::error($e->getMessage());
@@ -237,6 +210,27 @@ class AcuerdoController extends Controller
         if(!$purchaseAgreement instanceof AcuerdoCompra) {
             abort(404);
         }
+
+		$purchase = Compra::find($purchaseAgreement->codigo_compra);
+		if(!$purchase instanceof Compra) {
+			abort(404);
+		}
+
+		$purchaser = Usuario::find($purchase->codigo_usuario);
+		if(!$purchaser instanceof Usuario){
+			abort(404);
+		}
+
+		$seller = Usuario::find($purchase->seg_codigo_usuario);
+		if(!$seller instanceof Usuario){
+			abort(404);
+		}
+
+		$product = Producto::find($purchase->codigo_producto);
+		if(!$product instanceof Producto) {
+			abort(404);
+		}
+
 		if($request->ajax()) {
 			DB::beginTransaction();
             try
@@ -245,6 +239,7 @@ class AcuerdoController extends Controller
 				$purchaseAgreement->alcance_acuerdo_compra = $request->input('alcance_acuerdo_compra');
 				$purchaseAgreement->resultados_acuerdo_compra = $request->input('resultados_acuerdo_compra');
 				$purchaseAgreement->save();
+
 				$activities = collect($request->input('actividad_acuerdo'));
 				$arActivities = $activities->pluck('codigo_actividad_acuerdo');
 				foreach ($activities as $act_agreement) {
@@ -338,6 +333,28 @@ class AcuerdoController extends Controller
 				// Set removed users
 				UsuarioEmpresario::whereNotIn('codigo_usuario_empresario', $filterWorkteamAgreement->all())->where('codigo_acuerdo_compra', $purchaseAgreement->codigo_acuerdo_compra )
 					->update(['codigo_estado' => Estado::getState('removed')]);
+
+
+				if($request->has('send_confirm')) {
+			        // Agreement to active
+			        $purchaseAgreement->codigo_estado = Estado::getState('active');
+			        $purchaseAgreement->save();
+
+					// Send notification
+					$data = [];
+					$data['_template'] = 'emails.marketplace.agreement';
+					$data['_inst'] = RegistroSesion::getInstitution();
+					$data['_subject'] = 'Creación de acuerdo compra';
+					$data['_to'] = $purchaser->correo_electronico;
+					$data['_to_name'] = ucwords(strtolower($purchaser->nombre_usuario));
+					$data['_url_action'] = route('marketplace.compras.acuerdo.show', ['acuerdo' => TuProyecto::encryptSrcParams([$purchaseAgreement->codigo_acuerdo_compra])]);
+					$data['_seller'] = ucwords(strtolower($seller->nombre_usuario));
+					$data['_product'] = $product->nombre_producto;
+					SendEmail::notification($data);
+
+			        DB::commit();
+					return response()->json(['success' => true, 'toconfirm' => true, 'message' => transtp('marketplace.agreement.send')]);
+				}
 
 	            // Commit Transaction
 				DB::commit();

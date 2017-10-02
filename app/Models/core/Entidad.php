@@ -149,8 +149,7 @@ class Entidad extends BaseModel {
    	{
 		$entitys = [];
 		$query = Entidad::query();
-		$query->select('entidad.codigo_entidad','clase_emprendimiento.codigo_clase_emprendimiento', 'nombre_clase_emprendimiento','nombre_usuario', 'imagen_usuario', 'biografia_usuario', 'nickname_usuario', 'contador_comentario', 'contador_like',
-			DB::raw('(COALESCE(entidad.contador_like, 0) + ( COALESCE(entidad.contador_comentario,0)/5 )) as important'), 'entidad.seg_codigo_usuario','identificacion_usuario','descripcion_entidad', 'entidad.codigo_usuario');
+		$query->select('entidad.codigo_entidad','clase_emprendimiento.codigo_clase_emprendimiento', 'nombre_clase_emprendimiento','nombre_usuario', 'imagen_usuario', 'biografia_usuario', 'nickname_usuario', 'contador_comentario', 'contador_like', DB::raw('(COALESCE(entidad.contador_like, 0) + ( COALESCE(entidad.contador_comentario,0)/5 )) as important'), 'entidad.seg_codigo_usuario','identificacion_usuario','descripcion_entidad', 'entidad.codigo_usuario');
 
 		$query->join('seguridad.usuario', 'entidad.codigo_usuario', '=', 'usuario.codigo_usuario');
 		$query->join('core.usuario_institucion', function($join) {
@@ -166,6 +165,16 @@ class Entidad extends BaseModel {
                 ->where('clase_emprendimiento_insti.codigo_estado', '=', Estado::getState('active'));
         });
 		$query->join('core.clase_emprendimiento', 'clase_emprendimiento_insti.codigo_clase_emprendimiento', '=', 'clase_emprendimiento.codigo_clase_emprendimiento');
+
+		$query->leftJoin('core.ciudad', 'usuario.codigo_ciudad', '=', 'ciudad.codigo_ciudad');
+
+		$query->leftJoin('core.pais', 'ciudad.codigo_pais', '=', 'pais.codigo_pais');
+
+		$query->leftJoin('core.pais_institucion', function($join) {
+			$join->on('pais.codigo_pais', '=', 'pais_institucion.codigo_pais')
+			->where('pais_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
+			->where('pais_institucion.codigo_estado', '=', Estado::getState('active'));
+		});
 
 		switch (Input::get('type')) {
 		    case 'micontenido':
@@ -211,6 +220,10 @@ class Entidad extends BaseModel {
 					->where('registro_convocatoria.codigo_convocatoria', '=', Input::get('program'))
 					->where('registro_convocatoria.codigo_estado', '=', Estado::getState('active'));
 	      	});
+		}
+
+		if(Input::has('department')){
+			$query->whereRaw("distrito_ciudad ilike '%".Input::get('department')."%'");
 		}
 
 		if(Input::has('city')){

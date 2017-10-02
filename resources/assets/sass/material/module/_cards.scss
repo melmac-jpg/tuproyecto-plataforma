@@ -3,13 +3,17 @@
 // Styles for cards
 // ---------------------
 
+//
+// variables
+//
+
 // card panel
 .card-panel {
 	@include box-shadow($panel-shadow);
 	@include radius;
 }
 
-
+// Styles for general card
 .card {
 	@include box-shadow($panel-shadow);
 	@include radius;
@@ -43,5 +47,24 @@
 				background-color: $smoke;
 			}
 		}
+	}
+}
+
+// Styles for publishing card
+.card-published-entry {
+	@extend .card;
+
+	.card-user-entry {
+		margin-bottom: rem-calc(15);
+	}
+
+	.card-content-entry {
+		@extend .card-content;
+		padding: rem-calc(15);
+	}
+
+	.card-action-entry {
+		@extend .card-action;
+		padding: rem-calc(15);
 	}
 }

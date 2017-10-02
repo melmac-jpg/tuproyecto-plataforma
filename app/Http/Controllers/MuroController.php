@@ -2,10 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Http\Request;
+
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
-use Request, Response, View, Auth, Input, Validator, DB, App, Queue, Log, Lang, Entrust;
+use Auth, Input, Validator, DB, App, Queue, Log, Lang, Entrust;
 
 use TuProyecto, MetaData, SendEmail;
 
@@ -18,7 +20,9 @@ class MuroController extends Controller {
      */
     public function __construct()
     {
-
+    	if (App::environment('local')) {
+    		$this->middleware('react', ['only' => ['index']]);
+    	}
     }
 
 	/**
@@ -26,15 +30,19 @@ class MuroController extends Controller {
 	 *
 	 * @return Response
 	 */
-	public function index()
+	public function index(Request $request)
 	{
-		if (Request::ajax()) {
-			return Response::json(Muro::search());
+		if (App::environment('local')) {
+			$data['x'] = 'Hola mundo';
+			return view('layout.document.layout');
+		}
+
+		if ($request->ajax()) {
+	        return response()->json(Muro::search());
 		}
 		$data = Muro::getGlobalData();
-		return View::make('core/wall/wall', $data);
+		return view('core/wall/wall', $data);
 	}
-
 
 	/**
 	 * Show the form for creating a new resource.
@@ -46,15 +54,14 @@ class MuroController extends Controller {
 		//
 	}
 
-
 	/**
 	 * Store a newly created resource in storage.
 	 *
 	 * @return Response
 	 */
-	public function store()
+	public function store(Request $request)
 	{
-		if (Request::ajax()) {
+		if ($request->ajax()) {
 	        if(Auth::user()->codigo_estado != Estado::getState('active')){
 				App::abort(403);
 			}
@@ -109,14 +116,14 @@ class MuroController extends Controller {
 
 					// Commit Transaction
 					DB::commit();
-					return Response::json($response);
+					return response()->json($response);
 				}catch(\Exception $e){
 				    DB::rollback();
 					Log::error($e->getMessage());
-					return Response::json(array('success' => false, 'errors' => Lang::get('app.exception')));
+		            return response()->json(['success' => false, 'errors' => trans('app.exception')]);
 				}
 			}
-			return Response::json(['success' => false, 'errors' => $muro->errors]);
+            return response()->json(['success' => false, 'errors' => $muro->errors]);
 		}
     	App::abort(404);
 	}
@@ -164,9 +171,9 @@ class MuroController extends Controller {
 	 * @param  int  $id
 	 * @return Response
 	 */
-	public function destroy($id)
+	public function destroy(Request $request, $id)
 	{
-		if (Request::ajax()) {
+		if ($request->ajax()) {
 			DB::beginTransaction();
 			try {
 				$muro = Muro::find($id);
@@ -186,11 +193,11 @@ class MuroController extends Controller {
 				}else{
 					DB::rollback();
 				}
-				return Response::json(array('success' => true));
+	            return response()->json(['success' => true]);
 			}catch(\Exception $e){
 				DB::rollback();
 				Log::error($e->getMessage());
-				return Response::json(array('success' => false, 'errors' => Lang::get('app.exception')));
+	            return response()->json(['success' => false, 'errors' => trans('app.exception')]);
 			}
 		}
     	App::abort(404);
@@ -224,7 +231,7 @@ class MuroController extends Controller {
 				return Response::json($metaData);
 			}catch(\Exception $e){
 				Log::warning($e->getMessage());
-				return Response::json(array('success' => $e->getMessage()));
+	            return response()->json(['success' => false, 'errors' => trans('app.exception')]);
 			}
 		}
     	App::abort(404);
