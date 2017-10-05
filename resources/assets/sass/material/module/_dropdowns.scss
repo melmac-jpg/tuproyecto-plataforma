@@ -103,6 +103,15 @@ $drop-box-shadow: 0px 1px 15px rgba($black, .5) !default;
   	width: 100% !important;
   }
 
+  &.drop-account {
+  	padding: rem-calc(10 25 25);
+
+  	.card-user-info {
+			margin-left: rem-calc(-25);
+			margin-right: rem-calc(-25);
+  	}
+  }
+
   @media #{$mobile-only}, #{$small-only} {
   	&.open{
 	  	width: 100% !important;

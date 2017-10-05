@@ -1,0 +1,40 @@
+%innpulsa-stats {
+	#innpulsa-stats {
+		background: $gray-light url('http://static.tuproyecto.com/images/landing/innpulsa/aldeainnpulsa-stats-bg.png') no-repeat center;
+
+		&.section-land {
+			.title-section-land {
+				color: $innpulsa-dark-blue-color;
+				font-weight: normal;
+			}
+		}
+
+		.title-section-land {
+			color: $black;
+			font-weight: 400;
+		}
+
+		.innpulsa-stats-boxes {
+			background-color: $white;
+	    padding: rem-calc(50 0 36 0);
+	  	@include radius($global-radius);
+	  	@include box-shadow($box-shadow-item);
+
+			.stats-number {
+				font-size: rem-calc(60);
+				font-weight: bold;
+				color: $innpulsa-dark-blue-color;
+				display: block;
+			}
+
+			.stats-numbers-title {
+				color: $innpulsa-dark-blue-color;
+				font-weight: 400;
+				padding-top: rem-calc(10);
+				padding-bottom: rem-calc(10);
+			}
+		}
+	}
+}
+
+

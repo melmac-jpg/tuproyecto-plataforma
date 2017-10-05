@@ -1,0 +1,6 @@
+%innpulsa-header {
+	#{$header-land}{
+		background-color: $white;
+		@include box-shadow($box-shadow-item);
+	}
+}

@@ -5,7 +5,6 @@
 	<section id="wall-wrapper">
 		<div class="row collapse top-section">
 			<div class="small-12 columns">
-
 				<div class="row">
 					<div class="large-7 columns">
 						{!! Form::open( ['action' => null, 'data-abide' => '', 'id' => 'form-post-wall'] ) !!}
@@ -58,7 +57,6 @@
 		<div class="row">
 			<div class="small-12 columns">
 				<div class="row">
-
 					<div class="large-9 columns" id="wrapper-posts-wall">
 						<div id="wrapper-preview-post"></div>
 						<div id="wall-submenu-filter" class="title-section text-center">

@@ -33,8 +33,12 @@ class MuroController extends Controller {
 	public function index(Request $request)
 	{
 		if (App::environment('local')) {
-			$data['x'] = 'Hola mundo';
-			return view('layout.document.layout');
+			if ($request->ajax()) {
+	        	return response()->json(Muro::search());
+			}
+
+			$data['csrftoken'] = csrf_token();
+			return view('layout.document.layout', ['wall' => $data]);
 		}
 
 		if ($request->ajax()) {

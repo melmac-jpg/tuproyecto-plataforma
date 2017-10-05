@@ -61,12 +61,12 @@ Route::group(['middleware' => 'auth'], function()
 	/*
 	| Prefix Muro
 	*/
-	Route::group(['prefix' => 'muro'], function()
+	Route::group(['prefix' => 'comunidad'], function()
 	{
 		Route::get('metadata', array('as' => 'muro.metadata', 'uses' => 'MuroController@metadata'));
 		Route::resource('comentario', 'ComentarioMuroController', ['only' => ['index','store']]);
 	});
-	Route::resource('muro', 'MuroController', ['only' => ['index','store','destroy']]);
+	Route::resource('comunidad', 'MuroController', ['only' => ['index','store','destroy']]);
 
 	/*
 	| Prefix Mentoring
