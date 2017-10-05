@@ -70852,14 +70852,22 @@ exports.default = Publishing;
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
-	value: true
+    value: true
 });
+
+var _extends = Object.assign || function (target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i]; for (var key in source) { if (Object.prototype.hasOwnProperty.call(source, key)) { target[key] = source[key]; } } } return target; };
 
 var _createClass = function () { function defineProperties(target, props) { for (var i = 0; i < props.length; i++) { var descriptor = props[i]; descriptor.enumerable = descriptor.enumerable || false; descriptor.configurable = true; if ("value" in descriptor) descriptor.writable = true; Object.defineProperty(target, descriptor.key, descriptor); } } return function (Constructor, protoProps, staticProps) { if (protoProps) defineProperties(Constructor.prototype, protoProps); if (staticProps) defineProperties(Constructor, staticProps); return Constructor; }; }();
 
 var _react = require('react');
 
 var _react2 = _interopRequireDefault(_react);
+
+var _redux = require('redux');
+
+var _reactRedux = require('react-redux');
+
+var _wall = require('../../stores/wall');
 
 var _publishing = require('./publishing');
 
@@ -70882,36 +70890,48 @@ function _inherits(subClass, superClass) { if (typeof superClass !== "function" 
 
 
 var WallEntries = function (_Component) {
-	_inherits(WallEntries, _Component);
+    _inherits(WallEntries, _Component);
 
-	function WallEntries() {
-		_classCallCheck(this, WallEntries);
+    function WallEntries(props) {
+        _classCallCheck(this, WallEntries);
 
-		return _possibleConstructorReturn(this, (WallEntries.__proto__ || Object.getPrototypeOf(WallEntries)).apply(this, arguments));
-	}
+        return _possibleConstructorReturn(this, (WallEntries.__proto__ || Object.getPrototypeOf(WallEntries)).call(this, props));
+    }
 
-	_createClass(WallEntries, [{
-		key: 'render',
-		value: function render() {
-			return _react2.default.createElement(
-				'div',
-				{ id: 'wrapper-wall-entries' },
-				_react2.default.createElement(_publishing2.default, null),
-				_react2.default.createElement(
-					'section',
-					{ className: 'wrap-publishied-entries' },
-					_react2.default.createElement(_entry2.default, null)
-				)
-			);
-		}
-	}]);
+    _createClass(WallEntries, [{
+        key: 'componentWillMount',
+        value: function componentWillMount() {
+            this.props.loadEntries();
+        }
+    }, {
+        key: 'render',
+        value: function render() {
+            return _react2.default.createElement(
+                'div',
+                { id: 'wrapper-wall-entries' },
+                _react2.default.createElement(_publishing2.default, null),
+                _react2.default.createElement(
+                    'section',
+                    { className: 'wrap-publishied-entries' },
+                    _react2.default.createElement(_entry2.default, null)
+                )
+            );
+        }
+    }]);
 
-	return WallEntries;
+    return WallEntries;
 }(_react.Component);
 
-exports.default = WallEntries;
+var mapStateToProps = function mapStateToProps(state) {
+    return _extends({}, state.wall);
+};
+var mapDispatchToProps = function mapDispatchToProps(dispatch) {
+    return (0, _redux.bindActionCreators)(_wall.actionCreators, dispatch);
+};
 
-},{"./entry":465,"./publishing":466,"react":396}],468:[function(require,module,exports){
+exports.default = (0, _reactRedux.connect)(mapStateToProps, mapDispatchToProps)(WallEntries);
+
+},{"../../stores/wall":486,"./entry":465,"./publishing":466,"react":396,"react-redux":337,"redux":406}],468:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -73585,20 +73605,28 @@ var _humps = require('humps');
 
 // import fetch from 'isomorphic-fetch';
 
-var API_ROOT = exports.API_ROOT = 'http://localhost/plataforma/public/';
+var API_ROOT = exports.API_ROOT = 'http://localhost/plataforma/public';
 
 /**
  * Fetches an API response and normalizes the result JSON according to schema.
  * This makes every API response have the same shape, regardless of how nested it was.
  *
  * @param endpoint String
+ * @param data Object
+ * @param meta Object
  * @param schema Object
  * @return Promise
  */
-var callApi = function callApi(endpoint, schema) {
+var callApi = function callApi(endpoint, data, meta, schema) {
     var fullUrl = endpoint.indexOf(API_ROOT) === -1 ? API_ROOT + endpoint : endpoint;
+    var customHeaders = {
+        "X-Requested-With": "XMLHttpRequest"
+    };
+    meta && meta.csrftoken && (customHeaders['X-CSRF-TOKEN'] = meta.csrftoken);
 
-    return fetch(fullUrl).then(function (response) {
+    return fetch(fullUrl, {
+        headers: customHeaders
+    }).then(function (response) {
         return response.json().then(function (json) {
 
             if (!response.ok) {
@@ -73607,7 +73635,7 @@ var callApi = function callApi(endpoint, schema) {
 
             var camelizedJson = (0, _humps.camelizeKeys)(json);
 
-            return (0, _normalizr.normalize)(camelizedJson, schema);
+            return camelizedJson; //normalize(camelizedJson, schema);
         });
     });
 };
@@ -73628,7 +73656,9 @@ exports.default = function (store) {
             }
 
             var endpoint = callAPI.endpoint;
-            var schema = callAPI.schema,
+            var data = callAPI.data,
+                meta = callAPI.meta,
+                schema = callAPI.schema,
                 types = callAPI.types;
 
 
@@ -73640,22 +73670,20 @@ exports.default = function (store) {
                 throw new Error('Specify a string endpoint URL.');
             }
 
-            if (!schema) {
-                throw new Error('Specify one of the exported Schemas.');
-            }
+            // if( !schema ) {
+            //     throw new Error('Specify one of the exported Schemas.');
+            // }
 
             if (!Array.isArray(types) || types.length !== 3) {
                 throw new Error('Expected an array of three action types.');
             }
 
-            if (!types.every(function (type) {
-                return typeof type !== 'string';
-            })) {
-                throw new Error('Expected action types to be strings.');
-            }
+            // if( !types.every(type => typeof type !== 'string') ) {
+            //     throw new Error('Expected action types to be strings.');
+            // }
 
-            var actionWith = function actionWith(data) {
-                var finalAction = Object.assign({}, action, data);
+            var actionWith = function actionWith(newAction) {
+                var finalAction = Object.assign({}, action, newAction);
                 delete finalAction[CALL_API];
                 return finalAction;
             };
@@ -73667,10 +73695,10 @@ exports.default = function (store) {
 
             next(actionWith({ type: requestType }));
 
-            return callApi(endpoint, schema).then(function (response) {
+            return callApi(endpoint, data, meta, schema).then(function (response) {
                 return next(actionWith({
                     type: successType,
-                    payload: { response: response }
+                    payload: response
                 }));
             }, function (error) {
                 return next(actionWith({
@@ -73932,7 +73960,7 @@ exports.default = Payment;
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
-	value: true
+    value: true
 });
 
 var _react = require('react');
@@ -73947,29 +73975,29 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
 
 // resources/assets/js/pages/wall.js
 var Wall = function Wall(props) {
-	return _react2.default.createElement(
-		'section',
-		{ id: 'wall-wrapper' },
-		_react2.default.createElement(
-			'div',
-			{ className: 'row' },
-			_react2.default.createElement(
-				'div',
-				{ className: 'tablet-3 columns' },
-				'Secciones est\xE1ticas'
-			),
-			_react2.default.createElement(
-				'div',
-				{ className: 'tablet-6 columns' },
-				_react2.default.createElement(_wallEntries2.default, null)
-			),
-			_react2.default.createElement(
-				'div',
-				{ className: 'tablet-3 columns' },
-				'Secciones est\xE1ticas'
-			)
-		)
-	);
+    return _react2.default.createElement(
+        'section',
+        { id: 'wall-wrapper' },
+        _react2.default.createElement(
+            'div',
+            { className: 'row' },
+            _react2.default.createElement(
+                'div',
+                { className: 'tablet-3 columns' },
+                'Secciones est\xE1ticas'
+            ),
+            _react2.default.createElement(
+                'div',
+                { className: 'tablet-6 columns' },
+                _react2.default.createElement(_wallEntries2.default, null)
+            ),
+            _react2.default.createElement(
+                'div',
+                { className: 'tablet-3 columns' },
+                'Secciones est\xE1ticas'
+            )
+        )
+    );
 };
 
 // app components
@@ -74401,10 +74429,6 @@ function reducer() {
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-
-var _extends = Object.assign || function (target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i]; for (var key in source) { if (Object.prototype.hasOwnProperty.call(source, key)) { target[key] = source[key]; } } } return target; }; // resources/assets/js/stores/store.js
-
-
 exports.default = factoryStore;
 
 var _redux = require('redux');
@@ -74419,8 +74443,6 @@ var _api = require('../middleware/api');
 
 var _api2 = _interopRequireDefault(_api);
 
-var _violetPaginator = require('violet-paginator');
-
 var _ = require('./');
 
 var reducers = _interopRequireWildcard(_);
@@ -74430,16 +74452,13 @@ function _interopRequireWildcard(obj) { if (obj && obj.__esModule) { return obj;
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
 // compose
+// resources/assets/js/stores/store.js
 var composeEnhancers = (0, _developmentOnly.composeWithDevTools)({});
 
 // reducers
 
 
-var rootReducer = (0, _redux.combineReducers)(_extends({}, reducers, {
-    recipes: (0, _violetPaginator.createPaginator)({
-        listId: 'recipes'
-    })
-}));
+var rootReducer = (0, _redux.combineReducers)(reducers);
 
 function factoryStore(preloadedState) {
 
@@ -74448,7 +74467,7 @@ function factoryStore(preloadedState) {
     return store;
 }
 
-},{"../middleware/api":472,"./":482,"redux":406,"redux-devtools-extension/developmentOnly":397,"redux-thunk":400,"violet-paginator":442}],486:[function(require,module,exports){
+},{"../middleware/api":472,"./":482,"redux":406,"redux-devtools-extension/developmentOnly":397,"redux-thunk":400}],486:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -74457,18 +74476,26 @@ Object.defineProperty(exports, "__esModule", {
 exports.actionCreators = exports.actionTypes = undefined;
 exports.default = reducer;
 
+var _redux = require('redux');
+
 var _laroute = require('../helpers/laroute.js');
 
 var _laroute2 = _interopRequireDefault(_laroute);
 
 var _api = require('../middleware/api');
 
+var _violetPaginator = require('violet-paginator');
+
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
-function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; } // resources/assets/js/stores/wall.js
+function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+
+function _objectWithoutProperties(obj, keys) { var target = {}; for (var i in obj) { if (keys.indexOf(i) >= 0) continue; if (!Object.prototype.hasOwnProperty.call(obj, i)) continue; target[i] = obj[i]; } return target; } // resources/assets/js/stores/wall.js
 
 
-var initialState = {};
+var initialState = {
+    'csrftoken': null
+};
 
 // action types
 var actionTypes = exports.actionTypes = {
@@ -74482,21 +74509,42 @@ var actionTypes = exports.actionTypes = {
 var ENTRIES_REQUEST = actionTypes.ENTRIES_REQUEST,
     ENTRIES_SUCCESS = actionTypes.ENTRIES_SUCCESS,
     ENTRIES_FAILURE = actionTypes.ENTRIES_FAILURE;
+/**
+ * @param data Object
+ * @param params Object
+ */
 
-var fecthEntries = function fecthEntries() {
+var fecthEntries = function fecthEntries(data, params) {
+    var csrftoken = data.csrftoken,
+        restData = _objectWithoutProperties(data, ['csrftoken']);
+
     return _defineProperty({}, _api.CALL_API, {
         types: [ENTRIES_REQUEST, ENTRIES_SUCCESS, ENTRIES_FAILURE],
-        endpoint: _laroute2.default.route('wall.index')
+        endpoint: _laroute2.default.route('comunidad.index'),
+        data: restData,
+        meta: { csrftoken: csrftoken }
     });
 };
 
 var actionCreators = exports.actionCreators = {
-    loadEntries: function loadEntries() {
-        return function (dispatch, getState) {};
+    loadEntries: function loadEntries(pageInfo) {
+        return function (dispatch, getState) {
+            var _getState = getState(),
+                wall = _getState.wall;
+
+            // console.log( 'loadEntries::', pageInfo );
+
+
+            return dispatch(fecthEntries({ 'csrftoken': wall.csrftoken }));
+        };
     }
 };
 
 // reducer
+// const reducer = combineReducers({
+//     wall:
+// });
+
 function reducer() {
     var state = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : initialState;
     var action = arguments[1];
@@ -74514,7 +74562,7 @@ function reducer() {
     }
 }
 
-},{"../helpers/laroute.js":468,"../middleware/api":472}],487:[function(require,module,exports){
+},{"../helpers/laroute.js":468,"../middleware/api":472,"redux":406,"violet-paginator":442}],487:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };

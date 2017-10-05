@@ -1,8 +1,12 @@
 // resources/assets/js/stores/wall.js
+import { combineReducers } from 'redux';
 import laroute from '../helpers/laroute.js';
 import { CALL_API } from '../middleware/api';
+import { createPaginator } from 'violet-paginator';
 
-const initialState = {};
+const initialState = {
+    'csrftoken': null
+};
 
 // action types
 export const actionTypes = {
@@ -14,28 +18,44 @@ export const actionTypes = {
 
 // action creators
 const { ENTRIES_REQUEST, ENTRIES_SUCCESS, ENTRIES_FAILURE } = actionTypes;
-const fecthEntries = () => ({
-    [CALL_API]: {
-        types: [ ENTRIES_REQUEST, ENTRIES_SUCCESS, ENTRIES_FAILURE ],
-        endpoint: laroute.route('wall.index')
+/**
+ * @param data Object
+ * @param params Object
+ */
+const fecthEntries = (data, params) => {
+    const { csrftoken, ...restData } = data;
+    return {
+        [CALL_API]: {
+            types: [ ENTRIES_REQUEST, ENTRIES_SUCCESS, ENTRIES_FAILURE ],
+            endpoint: laroute.route('comunidad.index'),
+            data: restData,
+            meta: { csrftoken }
+        }
     }
-});
+};
 
 export const actionCreators = {
-    loadEntries: () => (dispatch, getState) => {
+    loadEntries: (pageInfo) => (dispatch, getState) => {
+        const { wall } = getState();
 
+        // console.log( 'loadEntries::', pageInfo );
+        return dispatch(fecthEntries({ 'csrftoken': wall.csrftoken }));
     }
 };
 
 // reducer
+// const reducer = combineReducers({
+//     wall:
+// });
+
 export default function reducer (state = initialState, action) {
-    const { type, peyload, error } = action;
+        const { type, peyload, error } = action;
 
-    switch(type) {
-        case actionTypes.LOAD_ENTRIES:
-            return state;
+        switch(type) {
+            case actionTypes.LOAD_ENTRIES:
+                return state;
 
-        default:
-            return state;
+            default:
+                return state;
+        }
     }
-}

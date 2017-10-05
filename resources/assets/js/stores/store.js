@@ -3,7 +3,6 @@ import { createStore, combineReducers, applyMiddleware } from 'redux';
 import { composeWithDevTools } from 'redux-devtools-extension/developmentOnly';
 import thunkMiddleware from 'redux-thunk';
 import apiMiddleware from '../middleware/api';
-import { createPaginator } from 'violet-paginator';
 
 // compose
 const composeEnhancers = composeWithDevTools({});
@@ -11,12 +10,7 @@ const composeEnhancers = composeWithDevTools({});
 // reducers
 import * as reducers from './';
 
-const rootReducer = combineReducers({
-    ...reducers,
-    recipes: createPaginator({
-        listId: 'recipes'
-    })
-});
+const rootReducer = combineReducers(reducers);
 
 export default function factoryStore (preloadedState) {
 
