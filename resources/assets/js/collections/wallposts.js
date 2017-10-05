@@ -13,7 +13,7 @@ app || (app = {});
 
         mode: 'server',
         url: function (){
-           return window.Misc.urlFull( Route.route('comunidad.index') );
+           return window.Misc.urlFull( Route.route('muro.index') );
         },
         model: app.WallPostModel,
 
