@@ -12,7 +12,7 @@ app || (app = {});
     app.WallPostModel = Backbone.Model.extend({
 
         urlRoot: function () {
-            return window.Misc.urlFull( Route.route('muro.index') );
+            return window.Misc.urlFull( Route.route('comunidad.index') );
         },
         idAttribute: 'codigo_muro',
         defaults: {
@@ -50,7 +50,7 @@ app || (app = {});
         * @param Object attrs. modified attributes model
         */
         validate: function (attrs) {
-            
+
             // var error = new Error();
 
             // if( !attrs.texto_muro.length ){

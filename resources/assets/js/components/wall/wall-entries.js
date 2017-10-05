@@ -16,8 +16,6 @@ class WallEntries extends Component {
 				{/* Render all filtered posts */}
 				<section className="wrap-publishied-entries">
 					<Entry />
-					<Entry />
-					<Entry />
 				</section>
 			</div>
 		);
