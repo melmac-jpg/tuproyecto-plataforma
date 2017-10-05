@@ -1,0 +1,190 @@
+%innpulsa-aldea-benefits {
+	#innpulsa-aldea-benefits {
+		background-color: $white;
+
+		.innpulsa-benefits-title-box {
+			text-align: right;
+			background: $innpulsa-dark-blue-color url('http://static.tuproyecto.com/images/landing/innpulsa/aldeainnpulsa-benefits-bg.png') 50% 30%/cover no-repeat;
+
+			padding: rem-calc(58);
+
+			.innpulsa-aldea-benefits-title {
+				font-size: rem-calc(48);
+				line-height: 1.2;
+				padding-bottom: rem-calc(40);
+				margin-bottom: rem-calc(40);
+				position: relative;
+
+				&:after {
+					content:'';
+					position: absolute;
+					right: 0;
+					bottom: 0;
+					width: 115px;
+					height: 8px;
+					background-image: url('http://static.tuproyecto.com/images/landing/innpulsa/aldeainnpulsa-benefits-divline.png');
+				}
+
+				.aldea-name {
+					color: $innpulsa-bright-yellow-color;
+				}
+			}
+
+			.innpulsa-aldea-benefits-text {
+				font-size: rem-calc(20);
+				line-height: 1.2;
+
+			}
+
+			@media #{$xlarge-only}, #{$large-only} {
+
+				.innpulsa-aldea-benefits-title {
+					font-size: rem-calc(32);
+				}
+
+				.innpulsa-aldea-benefits-text {
+					font-size: rem-calc(18);
+				}
+			}
+
+			@media #{$tablet-only}, #{$medium-only} {
+				.innpulsa-aldea-benefits-title {
+					font-size: rem-calc(26);
+					padding-bottom: rem-calc(20);
+					margin-bottom: rem-calc(20);
+				}
+
+				.innpulsa-aldea-benefits-text {
+					font-size: rem-calc(15);
+				}
+			}
+
+			@media #{$small-only} {
+				.innpulsa-aldea-benefits-title {
+					font-size: rem-calc(20);
+					margin-bottom: rem-calc(20);
+					padding-bottom: 0;
+					text-align: center;
+
+					&:after {
+						background-image: none;
+					}
+				}
+
+				.innpulsa-aldea-benefits-text {
+					font-size: rem-calc(13);
+					text-align: center;
+				}
+			}
+
+		}
+
+		@media  #{$mobile-only}, #{$small-only}, #{$tablet-only}, #{$medium-only} {
+
+			.innpulsa-benefits-title-box {
+				padding: rem-calc(38 20 20 20);
+			}
+		}
+
+		.innpulsa-benefits-list {
+			padding: rem-calc(58 38 38 38);
+
+			> li {
+				&:nth-child(odd) {
+					padding: rem-calc(0 20 0 0);
+				}
+				&:nth-child(even) {
+					padding: rem-calc(0);
+				}
+			}
+
+			@media #{$mobile-only}, #{$small-only}, #{$tablet-only}  {
+					> li {
+
+						&:nth-child(odd) {
+							padding: rem-calc(0);
+						}
+						&:nth-child(even) {
+							padding: rem-calc(0);
+						}
+
+				}
+			}
+
+			.innpulsa-benefits-list-item {
+
+				.innpulsa-benefits-icons {
+					width: 111px;
+					height: auto;
+					margin-right: rem-calc(10);
+				}
+
+				.innpulsa-benefits-item-title {
+					font-size: rem-calc(24);
+					font-weight: normal;
+					color: $innpulsa-bright-red-color;
+				}
+
+				.innpulsa-benefits-item-text {
+					font-weight: normal;
+				}
+
+				@media #{$large-only} {
+
+					.innpulsa-benefits-icons {
+						width: 95px;
+						margin-right: rem-calc(8);
+					}
+
+					.innpulsa-benefits-item-title {
+						font-size: rem-calc(22);
+					}
+
+					.innpulsa-benefits-item-text {
+						font-size: rem-calc(16);
+					}
+				}
+
+				@media #{$medium-only}, #{$tablet-only} {
+
+					.innpulsa-benefits-icons {
+						width: 80px;
+						margin-right: rem-calc(8);
+					}
+
+					.innpulsa-benefits-item-title {
+						font-size: rem-calc(20);
+					}
+
+					.innpulsa-benefits-item-text {
+						font-size: rem-calc(14);
+					}
+				}
+
+				@media #{$small-only} {
+
+					.innpulsa-benefits-icons {
+						width: 60px;
+						margin-right: rem-calc(6);
+					}
+
+					.innpulsa-benefits-item-title {
+						font-size: rem-calc(18);
+					}
+
+					.innpulsa-benefits-item-text {
+						font-size: rem-calc(13);
+					}
+				}
+
+			}
+		}
+
+		@media  #{$mobile-only}, #{$small-only}, #{$tablet-only}, #{$medium-only} {
+
+			.innpulsa-benefits-list {
+				padding: rem-calc(38 20 20 20);
+			}
+		}
+	}
+}
