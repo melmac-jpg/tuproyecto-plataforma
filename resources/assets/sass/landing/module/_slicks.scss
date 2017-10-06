@@ -373,3 +373,64 @@
 	}
 }
 
+// Styules for slick carousel two items
+// --------------------------------------
+
+.slick-carousel-pair {
+	position: relative;
+	padding: {
+		left: rem-calc(60);
+		right: rem-calc(60);
+	}
+
+	.slick-prev, .slick-next {
+		border-top: 1px solid $white;
+		position: absolute;
+    overflow: hidden;
+    display: inline-block;
+    font-size: 8px; /*set the size for arrow*/
+    width: 4em;
+	  height: 4em;
+		cursor: pointer;
+		bottom: 0;
+
+		&:before{
+			content: '';
+		}
+
+		&:hover {
+			border-top-color: $white;
+		}
+
+	}
+
+	.slick-prev {
+		left: rem-calc(0);
+		border-left: 1px solid $white;
+    transform: rotate(-45deg);
+
+    &:hover {
+			border-left-color: $white;
+		}
+	}
+
+	.slick-next {
+		right: rem-calc(0);
+	  border-right: 1px solid $white;
+    transform: rotate(45deg);
+
+    &:hover {
+			border-right-color: $white;
+		}
+	}
+}
+
+@media #{$mobile-only}, #{$small-only}, #{$tablet-only} {
+	.slick-carousel-pair {
+		position: relative;
+		padding: {
+			left: rem-calc(30);
+			right: rem-calc(30);
+		}
+	}
+}

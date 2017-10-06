@@ -17,7 +17,7 @@
 <section id="demo-benefits-section" class="section-land block-vpadding-both">
 	<div class="row">
         <div class="medium-12 columns block-vpadding-top">
-            <h2 class="title-section-land text-center demo-benefits-section-title">Interactúa en cada módulo de nuestra comunidad</h2>
+            <h2 class="title-section-land text-center demo-benefits-section-title">Interactúa con cada módulo de nuestra comunidad</h2>
         </div>
     </div>
 	<div class="row collapse">
@@ -105,38 +105,121 @@
 	</div>
 </section>
 
+
+
+
+
 <!-- events -->
-<section id="demo-events-section" class="section-land block-vpadding-both" data-stellar-background-ratio="0">
+<section id="demo-events-section" class="section-land block-vpadding-both" {{-- data-stellar-background-ratio="0" --}}>
 	<div class="row">
         <div class="medium-12 columns block-vpadding-top">
-            <h2 class="title-section-land text-center demo-events-section-title white-text">Eventos de interés</h2>
+            <h2 class="title-section-land text-center demo-events-section-title white-text">Conéctate</h2>
         </div>
     </div>
+
 	<div class="row">
-		<div class="small-12  tablet-12 medium-6 columns">
-			<ul class="inline-list-grid align-top demo-events-boxes left">
-				<li class="text-right">
-					<h5 class="demo-events-subtitle title-small white-text">EXPO MiPyme DIGITAL Bogotá</h5>
-					<span class="demo-events-date white-text">17 y 18 de agosto de 2017</span>
-					<p class="demo-events-text text-paragraph-medium white-text">Feria de tecnología para MiPymes de Colombia, con una programación enfocada en capacitar y actualizar en tecnología a sus asistentes.</p>
+		<div class="small-12 columns">
+
+			<ul class="mobile-block-grid-1 small-block-grid-2 tablet-block-grid-2 large-block-grid-2 slick-carousel-pair block-vpadding-bottom">
+
+				<li>
+					<ul class="inline-list-grid align-top demo-events-boxes left">
+
+						<li class="text-right">
+							<h5 class="demo-events-subtitle title-small white-text">EXPO MiPyme DIGITAL Bogotá</h5>
+							<span class="demo-events-date white-text">17 y 18 de agosto de 2017</span>
+							<p class="demo-events-text text-paragraph-medium white-text">Feria de tecnología para MiPymes de Colombia, con una programación enfocada en capacitar y actualizar en tecnología a sus asistentes.</p>
+						</li>
+						<li class="has-image">
+							<img class="demo-events-image img-left" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/demo/demo-event-image1.png">
+						</li>
+
+					</ul>
 				</li>
-				<li class="has-image">
-					<img class="demo-events-image" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/demo/demo-event-image1.png">
+
+
+
+				<li>
+					<ul class="inline-list-grid align-top demo-events-boxes right">
+						<li class="has-image">
+							<img class="demo-events-image img-right" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/demo/demo-event-image2.png">
+						</li>
+						<li clas="text-left">
+							<h5 class="demo-events-subtitle title-small white-text">Ecommerce Day Bogotá</h5>
+							<span class="demo-events-date white-text">14 de septiembre de 2017</span>
+							<p class="demo-events-text text-paragraph-medium white-text">Evento organizado por el Instituto Latinoamericano de Comercio Electrónico y por la Cámara Colombiana de Comercio Electrónico (CCCE).</p>
+						</li>
+					</ul>
 				</li>
+				<li>
+					<ul class="inline-list-grid align-top demo-events-boxes left">
+
+						<li class="text-right">
+							<h5 class="demo-events-subtitle title-small white-text">EXPO MiPyme DIGITAL Bogotá</h5>
+							<span class="demo-events-date white-text">17 y 18 de agosto de 2017</span>
+							<p class="demo-events-text text-paragraph-medium white-text">Feria de tecnología para MiPymes de Colombia, con una programación enfocada en capacitar y actualizar en tecnología a sus asistentes.</p>
+						</li>
+						<li class="has-image">
+							<img class="demo-events-image img-left" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/demo/demo-event-image1.png">
+						</li>
+
+					</ul>
+				</li>
+
+
+
+				<li>
+					<ul class="inline-list-grid align-top demo-events-boxes right">
+						<li class="has-image">
+							<img class="demo-events-image img-right" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/demo/demo-event-image2.png">
+						</li>
+						<li clas="text-left">
+							<h5 class="demo-events-subtitle title-small white-text">Ecommerce Day Bogotá</h5>
+							<span class="demo-events-date white-text">14 de septiembre de 2017</span>
+							<p class="demo-events-text text-paragraph-medium white-text">Evento organizado por el Instituto Latinoamericano de Comercio Electrónico y por la Cámara Colombiana de Comercio Electrónico (CCCE).</p>
+						</li>
+					</ul>
+				</li>
+				<li>
+					<ul class="inline-list-grid align-top demo-events-boxes left">
+
+						<li class="text-right">
+							<h5 class="demo-events-subtitle title-small white-text">EXPO MiPyme DIGITAL Bogotá</h5>
+							<span class="demo-events-date white-text">17 y 18 de agosto de 2017</span>
+							<p class="demo-events-text text-paragraph-medium white-text">Feria de tecnología para MiPymes de Colombia, con una programación enfocada en capacitar y actualizar en tecnología a sus asistentes.</p>
+						</li>
+						<li class="has-image">
+							<img class="demo-events-image img-left" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/demo/demo-event-image1.png">
+						</li>
+
+					</ul>
+				</li>
+
+
+
+				<li>
+					<ul class="inline-list-grid align-top demo-events-boxes right">
+						<li class="has-image">
+							<img class="demo-events-image img-right" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/demo/demo-event-image2.png">
+						</li>
+						<li clas="text-left">
+							<h5 class="demo-events-subtitle title-small white-text">Ecommerce Day Bogotá</h5>
+							<span class="demo-events-date white-text">14 de septiembre de 2017</span>
+							<p class="demo-events-text text-paragraph-medium white-text">Evento organizado por el Instituto Latinoamericano de Comercio Electrónico y por la Cámara Colombiana de Comercio Electrónico (CCCE).</p>
+						</li>
+					</ul>
+				</li>
+
+
+
+
+
+
+
+
 			</ul>
 		</div>
-		<div class="small-12  tablet-12 medium-6 columns">
-			<ul class="inline-list-grid align-top demo-events-boxes right">
-				<li class="has-image">
-					<img class="demo-events-image" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/demo/demo-event-image2.png">
-				</li>
-				<li clas="text-left">
-					<h5 class="demo-events-subtitle title-small white-text">Ecommerce Day Bogotá</h5>
-					<span class="demo-events-date white-text">14 de septiembre de 2017</span>
-					<p class="demo-events-text text-paragraph-medium white-text">Evento organizado por el Instituto Latinoamericano de Comercio Electrónico y por la Cámara Colombiana de Comercio Electrónico (CCCE).</p>
-				</li>
-			</ul>
-		</div>
+
 	</div>
 </section>
 

@@ -9,31 +9,50 @@
 .block-vpadding-top {
 	padding-top: rem-calc(50);
 }
+
 .block-vpadding-bottom {
 	padding-bottom: rem-calc(50);
 }
+
+@media #{$small-only}, #{$mobile-only} {
+		.block-vpadding-top {
+		padding-top: rem-calc(30);
+	}
+	.block-vpadding-bottom {
+		padding-bottom: rem-calc(30);
+	}
+}
+
 .block-vpadding-both {
 	@extend .block-vpadding-top;
 	@extend .block-vpadding-bottom;
 }
+
 // spacing vertical
+
 .block-spacing-top {
 	padding-top: rem-calc(50);
 }
+
 .block-spacing-bottom {
 	padding-bottom: rem-calc(50);
 }
+
 .block-vspacing-both {
 	@extend .block-spacing-top;
 	@extend .block-spacing-bottom;
 }
+
 // spacing horizontal
+
 .block-spacing-left {
 	padding-left: rem-calc(50);
 }
+
 .block-spacing-right {
 	padding-right: rem-calc(50);
 }
+
 .block-hspacing-both {
 	@extend .block-spacing-left;
 	@extend .block-spacing-right;
