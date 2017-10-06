@@ -66,5 +66,13 @@
 	.card-action-entry {
 		@extend .card-action;
 		padding: rem-calc(15);
+
+		a:not(.btn):not(.btn-large):not(.btn-large):not(.btn-floating) {
+			margin-right: 0;
+		}
+	}
+
+	.card-tags-entry {
+		margin-top: rem-calc(15);
 	}
 }

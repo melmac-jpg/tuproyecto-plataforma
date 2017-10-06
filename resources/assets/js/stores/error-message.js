@@ -20,11 +20,11 @@ export const actionCreators = {
 };
 
 // custome error object
-export function TypedError (message, ...args) {
+export function TypedError (message, { type }) {
 	this.name = 'TypedError';
 	this.message = message || 'Something went wrong.';
 	this.stack = (new Error()).stack;
-	this.type = args.shift() || 'warning';
+	this.type = type || 'warning';
 }
 TypedError.prototype = Object.create(Error.prototype);
 TypedError.prototype.constructor = TypedError;

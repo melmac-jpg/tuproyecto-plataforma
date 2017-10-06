@@ -296,7 +296,7 @@
 					@endif
 				@endforeach
 			@endif
-			@include('public.landing.institutions.demo')
+			{{-- @include('public.landing.institutions.demo') --}}
 		</div>
 
 		{{-- Footer --}}
@@ -378,4 +378,8 @@
 			</div>
 		</footer>
 	</div>
+
+
+	{{-- Macro --}}
+
 @stop

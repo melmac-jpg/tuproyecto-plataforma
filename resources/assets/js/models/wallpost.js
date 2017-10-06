@@ -50,7 +50,7 @@ app || (app = {});
         * @param Object attrs. modified attributes model
         */
         validate: function (attrs) {
-            
+
             // var error = new Error();
 
             // if( !attrs.texto_muro.length ){
