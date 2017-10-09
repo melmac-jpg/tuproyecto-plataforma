@@ -296,7 +296,7 @@
 					@endif
 				@endforeach
 			@endif
-			{{-- @include('public.landing.institutions.demo') --}}
+			{{-- @include('public.landing.institutions.koideas') --}}
 		</div>
 
 		{{-- Footer --}}
@@ -355,22 +355,32 @@
 					</div>
 
 					<div class="mobile-12 tablet-4 columns mobile-text-center tablet-text-right">
-						<ul class="mobile-block-grid-3 list-footer-social list-social-footer mobile-text-center tablet-text-right">
+						<ul class="list-social-footer text-small-right text-mobile-center">
+
 							<li>
 								<a href="{{{ Cookie::get('_inst_facebook', Config::get('tuproyecto.social_facebook')) }}}" target="_blank" class="icon-circle medium icon-24 footer-social-icons">
 									<i class="mdi mdi-facebook"></i>
 								</a>
 							</li>
+
 							<li>
 								<a href="{{{ Cookie::get('_inst_twitter', Config::get('tuproyecto.social_twitter')) }}}" target="_blank" class="icon-circle medium icon-24 footer-social-icons">
 									<i class="mdi mdi-twitter"></i>
 								</a>
 							</li>
+
 							<li>
 								<a href="{{{ Cookie::get('_inst_youtube', Config::get('tuproyecto.social_youtube')) }}}" target="_blank" class="icon-circle medium icon-24 footer-social-icons">
 									<i class="mdi mdi-youtube-play"></i>
 								</a>
 							</li>
+
+							<li>
+								<a href="" target="_blank" class="icon-circle medium icon-24 footer-social-icons">
+									<i class="mdi mdi-instagram"></i>
+								</a>
+							</li>
+
 						</ul>
 					</div>
 
