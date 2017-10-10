@@ -17,12 +17,12 @@ trim_trailing_whitespace = true
 charset = utf-8
 
 # Indentation override for all JS under lib directory
-[resources/assets/**/**.js,resources/server/**.js]
+[{resources/assets/**/*.js,resources/server/*.js}]
 indent_style = space
 indent_size = 4
 
 # Matches the exact files either package.json or .travis.yml
-[{gulpfile.js,package.json,bower.json,elixir.json,.bowerrc,.jshintrc,config.rb,.babelrc}]
+[{gulpfile.js,package.json,bower.json,elixir.json,.bowerrc,.jshintrc,config.rb,.babelrc,nodemon.json}]
 indent_size = 2
 insert_final_newline = false
 

@@ -83,6 +83,16 @@
 					}
 				}
 			}
+
+			@media #{$mobile-only} {
+				.banner-intro-grandbox {
+					margin-top: -260px;
+
+					.banner-intro-text-title {
+						font-size: rem-calc(32);
+					}
+				}
+			}
 		}
 
 		// banner central content

@@ -2,6 +2,7 @@
 import { createStore, combineReducers, applyMiddleware } from 'redux';
 import { composeWithDevTools } from 'redux-devtools-extension/developmentOnly';
 import thunkMiddleware from 'redux-thunk';
+import apiMiddleware from '../middleware/api';
 
 // compose
 const composeEnhancers = composeWithDevTools({});
@@ -11,11 +12,11 @@ import * as reducers from './';
 
 const rootReducer = combineReducers(reducers);
 
-export default function factoryStore (initialData) {
+export default function factoryStore (preloadedState) {
 
-	const store = createStore( rootReducer, initialData, composeEnhancers(
-		applyMiddleware(thunkMiddleware)
-	));
+    const store = createStore( rootReducer, preloadedState, composeEnhancers(
+        applyMiddleware(thunkMiddleware, apiMiddleware)
+    ));
 
-	return store;
+    return store;
 }

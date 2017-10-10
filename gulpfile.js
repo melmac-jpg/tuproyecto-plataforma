@@ -15,7 +15,7 @@ var runRealtime = !!(argv.realtime),
 
 // libs path
 var libsPath = './'+ elixir.config.assetsPath +'/libs';
-// File paths to various assets are defined here.
+// File paths to several assets are defined here.
 var PATHS = {
   sass: {
   	landing: [

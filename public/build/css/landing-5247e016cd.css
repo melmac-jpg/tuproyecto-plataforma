@@ -28137,23 +28137,31 @@ span.linear-span {
 .block-vpadding-top, .block-vpadding-both {
   padding-top: 3.125rem; }
 
-/* line 12, ../../resources/assets/sass/landing/base/_global.scss */
+/* line 13, ../../resources/assets/sass/landing/base/_global.scss */
 .block-vpadding-bottom, .block-vpadding-both {
   padding-bottom: 3.125rem; }
 
-/* line 20, ../../resources/assets/sass/landing/base/_global.scss */
+@media only screen and (max-width: 40em), only screen and (min-width: 0) and (max-width: 30em) {
+  /* line 18, ../../resources/assets/sass/landing/base/_global.scss */
+  .block-vpadding-top, .block-vpadding-both {
+    padding-top: 1.875rem; }
+
+  /* line 21, ../../resources/assets/sass/landing/base/_global.scss */
+  .block-vpadding-bottom, .block-vpadding-both {
+    padding-bottom: 1.875rem; } }
+/* line 33, ../../resources/assets/sass/landing/base/_global.scss */
 .block-spacing-top, .block-vspacing-both {
   padding-top: 3.125rem; }
 
-/* line 23, ../../resources/assets/sass/landing/base/_global.scss */
+/* line 37, ../../resources/assets/sass/landing/base/_global.scss */
 .block-spacing-bottom, .block-vspacing-both {
   padding-bottom: 3.125rem; }
 
-/* line 31, ../../resources/assets/sass/landing/base/_global.scss */
+/* line 48, ../../resources/assets/sass/landing/base/_global.scss */
 .block-spacing-left, .block-hspacing-both {
   padding-left: 3.125rem; }
 
-/* line 34, ../../resources/assets/sass/landing/base/_global.scss */
+/* line 52, ../../resources/assets/sass/landing/base/_global.scss */
 .block-spacing-right, .block-hspacing-both {
   padding-right: 3.125rem; }
 
@@ -49854,6 +49862,52 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
     .slick-slider-testimonial .slick-next:hover, .slick-carousel-team .slick-next:hover {
       border-right-color: #FFFFFF; }
 
+/* line 379, ../../resources/assets/sass/landing/module/_slicks.scss */
+.slick-carousel-pair {
+  position: relative;
+  padding-left: 3.75rem;
+  padding-right: 3.75rem; }
+  /* line 386, ../../resources/assets/sass/landing/module/_slicks.scss */
+  .slick-carousel-pair .slick-prev, .slick-carousel-pair .slick-next {
+    border-top: 1px solid #FFFFFF;
+    position: absolute;
+    overflow: hidden;
+    display: inline-block;
+    font-size: 8px;
+    /*set the size for arrow*/
+    width: 4em;
+    height: 4em;
+    cursor: pointer;
+    bottom: 0; }
+    /* line 397, ../../resources/assets/sass/landing/module/_slicks.scss */
+    .slick-carousel-pair .slick-prev:before, .slick-carousel-pair .slick-next:before {
+      content: ''; }
+    /* line 401, ../../resources/assets/sass/landing/module/_slicks.scss */
+    .slick-carousel-pair .slick-prev:hover, .slick-carousel-pair .slick-next:hover {
+      border-top-color: #FFFFFF; }
+  /* line 407, ../../resources/assets/sass/landing/module/_slicks.scss */
+  .slick-carousel-pair .slick-prev {
+    left: 0;
+    border-left: 1px solid #FFFFFF;
+    transform: rotate(-45deg); }
+    /* line 412, ../../resources/assets/sass/landing/module/_slicks.scss */
+    .slick-carousel-pair .slick-prev:hover {
+      border-left-color: #FFFFFF; }
+  /* line 417, ../../resources/assets/sass/landing/module/_slicks.scss */
+  .slick-carousel-pair .slick-next {
+    right: 0;
+    border-right: 1px solid #FFFFFF;
+    transform: rotate(45deg); }
+    /* line 422, ../../resources/assets/sass/landing/module/_slicks.scss */
+    .slick-carousel-pair .slick-next:hover {
+      border-right-color: #FFFFFF; }
+
+@media only screen and (min-width: 0) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.063em) and (max-width: 61.25em) {
+  /* line 429, ../../resources/assets/sass/landing/module/_slicks.scss */
+  .slick-carousel-pair {
+    position: relative;
+    padding-left: 1.875rem;
+    padding-right: 1.875rem; } }
 /* line 5, ../../resources/assets/sass/landing/layout/sections/_general.scss */
 #main-land .section-land .title-section-land {
   font-weight: 100;
@@ -58146,6 +58200,41 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
       padding-top: 0.625rem;
       padding-bottom: 0.625rem; }
 
+/* line 5, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-achievements.scss */
+.wrapper-innpulsa #main-land #innpulsa-achievements.section-land .title-section-land {
+  color: #47547a;
+  font-weight: normal; }
+/* line 11, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-achievements.scss */
+.wrapper-innpulsa #main-land #innpulsa-achievements #info-box {
+  display: none;
+  position: absolute;
+  top: 0px;
+  left: 0px;
+  z-index: 1;
+  background-color: #ffffff;
+  border: 2px solid #BF0A30;
+  border-radius: 5px;
+  padding: 5px;
+  font-family: arial; }
+/* line 24, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-achievements.scss */
+.wrapper-innpulsa #main-land #innpulsa-achievements .colombia-map-box {
+  position: relative; }
+  /* line 27, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-achievements.scss */
+  .wrapper-innpulsa #main-land #innpulsa-achievements .colombia-map-box #colombia-map {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%; }
+    /* line 35, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-achievements.scss */
+    .wrapper-innpulsa #main-land #innpulsa-achievements .colombia-map-box #colombia-map .colombian-departments {
+      cursor: pointer;
+      fill: #DDDDDD; }
+      /* line 39, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-achievements.scss */
+      .wrapper-innpulsa #main-land #innpulsa-achievements .colombia-map-box #colombia-map .colombian-departments:hover {
+        fill: #dbc24f; }
+
 /* line 1, ../../resources/assets/sass/landing/layout/sections/amcham/_amcham-banner.scss */
 #wrapper-land.wrapper-amcham {
   /*
@@ -58863,7 +58952,14 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
             color: #FFFFFF;
             line-height: 48px;
             margin-bottom: 1.875rem; } }
-  /* line 89, ../../resources/assets/sass/landing/layout/sections/demo/_demo-banner.scss */
+    @media only screen and (min-width: 0) and (max-width: 30em) {
+      /* line 88, ../../resources/assets/sass/landing/layout/sections/demo/_demo-banner.scss */
+      #wrapper-land.wrapper-demo #demo-banner .content-image-banner .banner-intro-grandbox {
+        margin-top: -260px; }
+        /* line 91, ../../resources/assets/sass/landing/layout/sections/demo/_demo-banner.scss */
+        #wrapper-land.wrapper-demo #demo-banner .content-image-banner .banner-intro-grandbox .banner-intro-text-title {
+          font-size: 2rem; } }
+  /* line 99, ../../resources/assets/sass/landing/layout/sections/demo/_demo-banner.scss */
   #wrapper-land.wrapper-demo #demo-banner .content-banner {
     margin-top: -6.375rem; }
 
@@ -58928,34 +59024,90 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
       padding-left: 1.25rem; }
     /* line 34, ../../resources/assets/sass/landing/layout/sections/demo/_demo-events-section.scss */
     #wrapper-land.wrapper-demo #main-land #demo-events-section .demo-events-boxes .demo-events-image {
-      width: 168px;
-      margin: 0 1.25rem; }
-    @media only screen and (max-width: 40em), only screen and (min-width: 0) and (max-width: 30em) {
-      /* line 40, ../../resources/assets/sass/landing/layout/sections/demo/_demo-events-section.scss */
-      #wrapper-land.wrapper-demo #main-land #demo-events-section .demo-events-boxes .demo-events-image {
-        width: 100px; } }
-    @media only screen and (max-width: 40em), only screen and (min-width: 0) and (max-width: 30em) {
-      /* line 46, ../../resources/assets/sass/landing/layout/sections/demo/_demo-events-section.scss */
+      width: 168px; }
+      /* line 37, ../../resources/assets/sass/landing/layout/sections/demo/_demo-events-section.scss */
+      #wrapper-land.wrapper-demo #main-land #demo-events-section .demo-events-boxes .demo-events-image.img-left {
+        margin: 0 0 0 1.25rem; }
+      /* line 41, ../../resources/assets/sass/landing/layout/sections/demo/_demo-events-section.scss */
+      #wrapper-land.wrapper-demo #main-land #demo-events-section .demo-events-boxes .demo-events-image.img-right {
+        margin: 0 1.25rem 0 0; }
+    @media only screen and (max-width: 40em), only screen and (min-width: 40.063em) and (max-width: 61.25em) {
+      /* line 50, ../../resources/assets/sass/landing/layout/sections/demo/_demo-events-section.scss */
       #wrapper-land.wrapper-demo #main-land #demo-events-section .demo-events-boxes .demo-events-subtitle {
-        font-size: 1.125rem; } }
-    @media only screen and (max-width: 40em), only screen and (min-width: 0) and (max-width: 30em) {
-      /* line 52, ../../resources/assets/sass/landing/layout/sections/demo/_demo-events-section.scss */
+        font-size: 1.125rem; }
+      /* line 54, ../../resources/assets/sass/landing/layout/sections/demo/_demo-events-section.scss */
       #wrapper-land.wrapper-demo #main-land #demo-events-section .demo-events-boxes .demo-events-text {
         font-size: 0.875rem;
         line-height: 1.3; } }
-    /* line 58, ../../resources/assets/sass/landing/layout/sections/demo/_demo-events-section.scss */
+    @media only screen and (min-width: 0) and (max-width: 30em) {
+      /* line 61, ../../resources/assets/sass/landing/layout/sections/demo/_demo-events-section.scss */
+      #wrapper-land.wrapper-demo #main-land #demo-events-section .demo-events-boxes .demo-events-subtitle {
+        font-size: 0.9375rem; }
+      /* line 65, ../../resources/assets/sass/landing/layout/sections/demo/_demo-events-section.scss */
+      #wrapper-land.wrapper-demo #main-land #demo-events-section .demo-events-boxes .demo-events-text {
+        font-size: 0.8125rem; } }
+    /* line 70, ../../resources/assets/sass/landing/layout/sections/demo/_demo-events-section.scss */
     #wrapper-land.wrapper-demo #main-land #demo-events-section .demo-events-boxes .demo-events-text {
       margin: 0; }
-    /* line 62, ../../resources/assets/sass/landing/layout/sections/demo/_demo-events-section.scss */
+    /* line 74, ../../resources/assets/sass/landing/layout/sections/demo/_demo-events-section.scss */
     #wrapper-land.wrapper-demo #main-land #demo-events-section .demo-events-boxes .demo-events-date {
       display: block;
       margin-bottom: 8px;
       font-size: 0.875rem;
       color: #888888; }
-    @media only screen and (max-width: 40em), only screen and (min-width: 0) and (max-width: 30em) {
-      /* line 70, ../../resources/assets/sass/landing/layout/sections/demo/_demo-events-section.scss */
+    @media only screen and (min-width: 0) and (max-width: 30em), only screen and (max-width: 40em) {
+      /* line 82, ../../resources/assets/sass/landing/layout/sections/demo/_demo-events-section.scss */
       #wrapper-land.wrapper-demo #main-land #demo-events-section .demo-events-boxes .demo-events-date {
         font-size: 0.75rem; } }
+  @media only screen and (max-width: 40em), only screen and (min-width: 40.063em) and (max-width: 61.25em) {
+    /* line 91, ../../resources/assets/sass/landing/layout/sections/demo/_demo-events-section.scss */
+    #wrapper-land.wrapper-demo #main-land #demo-events-section .demo-events-boxes.left {
+      padding-right: 1.25rem; }
+    /* line 95, ../../resources/assets/sass/landing/layout/sections/demo/_demo-events-section.scss */
+    #wrapper-land.wrapper-demo #main-land #demo-events-section .demo-events-boxes.right {
+      padding-left: 1.25rem; }
+    /* line 99, ../../resources/assets/sass/landing/layout/sections/demo/_demo-events-section.scss */
+    #wrapper-land.wrapper-demo #main-land #demo-events-section .demo-events-boxes .demo-events-image {
+      width: 100px; }
+      /* line 102, ../../resources/assets/sass/landing/layout/sections/demo/_demo-events-section.scss */
+      #wrapper-land.wrapper-demo #main-land #demo-events-section .demo-events-boxes .demo-events-image.img-left {
+        margin: 0 0 0 0.625rem; }
+      /* line 106, ../../resources/assets/sass/landing/layout/sections/demo/_demo-events-section.scss */
+      #wrapper-land.wrapper-demo #main-land #demo-events-section .demo-events-boxes .demo-events-image.img-right {
+        margin: 0 0.625rem 0 0; } }
+  @media only screen and (min-width: 0) and (max-width: 30em) {
+    /* line 116, ../../resources/assets/sass/landing/layout/sections/demo/_demo-events-section.scss */
+    #wrapper-land.wrapper-demo #main-land #demo-events-section .demo-events-boxes {
+      margin-bottom: 1.875rem; }
+      /* line 119, ../../resources/assets/sass/landing/layout/sections/demo/_demo-events-section.scss */
+      #wrapper-land.wrapper-demo #main-land #demo-events-section .demo-events-boxes.left {
+        padding-right: 0; }
+      /* line 123, ../../resources/assets/sass/landing/layout/sections/demo/_demo-events-section.scss */
+      #wrapper-land.wrapper-demo #main-land #demo-events-section .demo-events-boxes.right {
+        padding-left: 0; } }
+  /* line 130, ../../resources/assets/sass/landing/layout/sections/demo/_demo-events-section.scss */
+  #wrapper-land.wrapper-demo #main-land #demo-events-section .slick-carousel-pair .slick-prev, #wrapper-land.wrapper-demo #main-land #demo-events-section .slick-carousel-pair .slick-next {
+    bottom: 0;
+    top: auto;
+    font-size: 5px; }
+  /* line 136, ../../resources/assets/sass/landing/layout/sections/demo/_demo-events-section.scss */
+  #wrapper-land.wrapper-demo #main-land #demo-events-section .slick-carousel-pair .slick-prev {
+    left: 50%;
+    margin-left: -20px; }
+    /* line 140, ../../resources/assets/sass/landing/layout/sections/demo/_demo-events-section.scss */
+    #wrapper-land.wrapper-demo #main-land #demo-events-section .slick-carousel-pair .slick-prev:hover {
+      border-color: #f7286c; }
+  /* line 146, ../../resources/assets/sass/landing/layout/sections/demo/_demo-events-section.scss */
+  #wrapper-land.wrapper-demo #main-land #demo-events-section .slick-carousel-pair .slick-next {
+    right: 50%;
+    margin-right: -20px; }
+    /* line 150, ../../resources/assets/sass/landing/layout/sections/demo/_demo-events-section.scss */
+    #wrapper-land.wrapper-demo #main-land #demo-events-section .slick-carousel-pair .slick-next:hover {
+      border-color: #f7286c; }
+  @media only screen and (min-width: 0) and (max-width: 30em) {
+    /* line 157, ../../resources/assets/sass/landing/layout/sections/demo/_demo-events-section.scss */
+    #wrapper-land.wrapper-demo #main-land #demo-events-section .slick-carousel-pair {
+      padding: 0 0.625rem 0 0.625rem; } }
 
 /* line 2, ../../resources/assets/sass/landing/layout/sections/koideas/_koideas-header.scss */
 #wrapper-land.wrapper-demo #header-land {

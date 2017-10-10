@@ -22,6 +22,7 @@
   "watch": [
   	"resources/assets/js/pages/",
   	"resources/assets/js/stores/",
+  	"resources/assets/js/middleware/",
   	"resources/server/"
   ],
   "delay": "1000"

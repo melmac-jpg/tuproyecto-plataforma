@@ -52,7 +52,7 @@
 				</ul>
 			</div>
 			<div class="content-item-event">
-				<a href="<%= Route.route( 'calendario.evento.show', { evento: url_evento }) %>"><h5 class="title-item-event"><%- window.Misc.maxLen(nombre_evento, 65) %></h5>
+				<a href="<%= window.Misc.urlFull( Route.route( 'calendario.evento.show', { evento: url_evento }) ) %>"><h5 class="title-item-event"><%- window.Misc.maxLen(nombre_evento, 65) %></h5>
 				</a>
 			</div>
 			<div class="bottom-item-event">
