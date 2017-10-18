@@ -21,11 +21,11 @@ class ForoController extends Controller {
 	 */
 	public function index()
 	{
-		// if (Request::ajax()) {
-			return Response::json(App\Muro::search());
-		// }
-		// $data = Foro::getGlobalData();
-		// return View::make('public/forum/main', $data);
+		if (Request::ajax()) {
+			return Response::json(Foro::search());
+		}
+		$data = Foro::getGlobalData();
+		return View::make('public/forum/main', $data);
 	}
 
 
