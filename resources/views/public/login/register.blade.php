@@ -4,7 +4,7 @@
 <div id="register-section" class="wrapper-signin has-bgimage">
 
 	<div class="row">
-		<div class="small-12 columns">
+		<div class="small-12 tablet-10 medium-9 tablet-centered columns">
 			<div class="advise-login text-center">
 				<span class="">Si ya te has registrado antes, </span>
 				<a href="{{ URL::route('login') }}" class="button tiny sky-blue btn-lowerc btn-shadow radius bold-btn">Inicia sesión</a>

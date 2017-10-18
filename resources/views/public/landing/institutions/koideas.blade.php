@@ -19,12 +19,13 @@
 {{-- About --}}
 <section id="koideas-about" class="block-vpadding-both">
 	<div class="row">
-		<div class="mobile-12 tablet-12 medium-4 columns">
+		<div class="mobile-12 tablet-12 medium-5 columns">
 			<div class="flex-video widescreen vimeo about-video radius ">
-				<iframe width="380" height="230" src="https://www.youtube.com/embed/3hUbwDOcjQg?controls=0" frameborder="0" allowfullscreen></iframe>
+
+				<iframe width="380" height="230" src="https://www.youtube.com/embed/3hUbwDOcjQg?rel=0&amp;controls=0&amp;showinfo=0" frameborder="0" allowfullscreen></iframe>
 			</div>
 		</div>
-		<div class="mobile-12 tablet-12 medium-8 columns">
+		<div class="mobile-12 tablet-12 medium-7 columns">
 			<h3 class="title-medium about-title">¿Qué es Formación Corporativa?</h3>
 			<p class="text-paragraph-normal">Somos una iniciativa de formación virtual por parte de Koideas, brindamos la oportunidad a nuestros clientes que se formen virtualmente en temas que benefician el crecimiento corporativo en Colombia. Contamos con un gran portafolio en diferentes temáticas que se acomoda a las necesidades de nuestros usuarios.</p>
 			<p class="text-paragraph-normal">Aplicamos las últimas tendencias y metodologías que permiten impactar el 100% del proceso de aprendizaje.</p>
@@ -114,87 +115,92 @@
 
 	<div class="row">
 		<div class="mobile-12 columns">
-			<div class="content-data-list">
-				<ul class="mobile-block-grid-1 small-block-grid-2 tablet-block-grid-4 large-block-grid-5 slick-news slick-browse browse-list-mask list-news-land">
 
-					<li class="item-news item-carousel">
-						<div class="item-wrap-list radius news-item-land">
-							<div class="top-item-list news-image-land no-border">
-								<a href="" class="item-thumb">
-									<img src="http://static.tuproyecto.com/images/landing/koideas/courses-no-image.png" alt="">
-								</a>
-							</div>
-							<div class="content-item-list news-description-land">
-								<h5 class="news-item-title ellipsis">
-									<a class="news-title-anchor-land" href="" title="">Entrenamiento para vendedores</a>
-								</h5>
-							</div>
-						</div>
-					</li>
+			<div class="block-vpadding-bottom">
 
-					<li class="item-news item-carousel">
-						<div class="item-wrap-list radius news-item-land">
-							<div class="top-item-list news-image-land no-border">
-								<a href="" class="item-thumb">
-									<img src="http://static.tuproyecto.com/images/landing/koideas/courses-no-image.png" alt="">
-								</a>
-							</div>
-							<div class="content-item-list news-description-land">
-								<h5 class="news-item-title ellipsis">
-									<a class="news-title-anchor-land" href="" title="">Gerencia de ventas</a>
-								</h5>
-							</div>
-						</div>
-					</li>
+				<div class="content-data-list">
+					<ul class="mobile-block-grid-1 small-block-grid-2 tablet-block-grid-4 large-block-grid-5 slick-news slick-browse browse-list-mask list-news-land">
 
-					<li class="item-news item-carousel">
-						<div class="item-wrap-list radius news-item-land">
-							<div class="top-item-list news-image-land no-border">
-								<a href="" class="item-thumb">
-									<img src="http://static.tuproyecto.com/images/landing/koideas/courses-no-image.png" alt="">
-								</a>
+						<li class="item-news item-carousel">
+							<div class="item-wrap-list radius news-item-land">
+								<div class="top-item-list news-image-land no-border">
+									<a href="" class="item-thumb">
+										<img src="http://static.tuproyecto.com/images/landing/koideas/courses-no-image.png" alt="">
+									</a>
+								</div>
+								<div class="content-item-list news-description-land">
+									<h5 class="news-item-title ellipsis">
+										<a class="news-title-anchor-land" href="" title="">Entrenamiento para vendedores</a>
+									</h5>
+								</div>
 							</div>
-							<div class="content-item-list news-description-land">
-								<h5 class="news-item-title ellipsis">
-									<a class="news-title-anchor-land" href="" title="">Entrenamiento para Vendedores de Punto de Venta</a>
-								</h5>
-							</div>
-						</div>
-					</li>
+						</li>
 
-					<li class="item-news item-carousel">
-						<div class="item-wrap-list radius news-item-land">
-							<div class="top-item-list news-image-land no-border">
-								<a href="" class="item-thumb">
-									<img src="http://static.tuproyecto.com/images/landing/koideas/courses-no-image.png" alt="">
-								</a>
+						<li class="item-news item-carousel">
+							<div class="item-wrap-list radius news-item-land">
+								<div class="top-item-list news-image-land no-border">
+									<a href="" class="item-thumb">
+										<img src="http://static.tuproyecto.com/images/landing/koideas/courses-no-image.png" alt="">
+									</a>
+								</div>
+								<div class="content-item-list news-description-land">
+									<h5 class="news-item-title ellipsis">
+										<a class="news-title-anchor-land" href="" title="">Gerencia de ventas</a>
+									</h5>
+								</div>
 							</div>
-							<div class="content-item-list news-description-land">
-								<h5 class="news-item-title ellipsis">
-									<a class="news-title-anchor-land" href="" title="">Presentaciones exitosas</a>
-								</h5>
-							</div>
-						</div>
-					</li>
+						</li>
 
-					<li class="item-news item-carousel">
-						<div class="item-wrap-list radius news-item-land">
-							<div class="top-item-list news-image-land no-border">
-								<a href="" class="item-thumb">
-									<img src="http://static.tuproyecto.com/images/landing/koideas/courses-no-image.png" alt="">
-								</a>
+						<li class="item-news item-carousel">
+							<div class="item-wrap-list radius news-item-land">
+								<div class="top-item-list news-image-land no-border">
+									<a href="" class="item-thumb">
+										<img src="http://static.tuproyecto.com/images/landing/koideas/courses-no-image.png" alt="">
+									</a>
+								</div>
+								<div class="content-item-list news-description-land">
+									<h5 class="news-item-title ellipsis">
+										<a class="news-title-anchor-land" href="" title="">Entrenamiento para Vendedores de Punto de Venta</a>
+									</h5>
+								</div>
 							</div>
-							<div class="content-item-list news-description-land">
-								<h5 class="news-item-title ellipsis">
-									<a class="news-title-anchor-land" href="" title="">Fusce accumsan pulvinar auctor</a>
-								</h5>
+						</li>
+
+						<li class="item-news item-carousel">
+							<div class="item-wrap-list radius news-item-land">
+								<div class="top-item-list news-image-land no-border">
+									<a href="" class="item-thumb">
+										<img src="http://static.tuproyecto.com/images/landing/koideas/courses-no-image.png" alt="">
+									</a>
+								</div>
+								<div class="content-item-list news-description-land">
+									<h5 class="news-item-title ellipsis">
+										<a class="news-title-anchor-land" href="" title="">Presentaciones exitosas</a>
+									</h5>
+								</div>
 							</div>
-						</div>
-					</li>
+						</li>
 
-				</ul>
+						<li class="item-news item-carousel">
+							<div class="item-wrap-list radius news-item-land">
+								<div class="top-item-list news-image-land no-border">
+									<a href="" class="item-thumb">
+										<img src="http://static.tuproyecto.com/images/landing/koideas/courses-no-image.png" alt="">
+									</a>
+								</div>
+								<div class="content-item-list news-description-land">
+									<h5 class="news-item-title ellipsis">
+										<a class="news-title-anchor-land" href="" title="">Fusce accumsan pulvinar auctor</a>
+									</h5>
+								</div>
+							</div>
+						</li>
 
-				<a target="_blank" href="#" class="koideas-popular-courses-button button small btn-shadow radius btn-resetc">Ver todos los cursos</a>
+					</ul>
+
+					<a target="_blank" href="#" class="koideas-popular-courses-button button small btn-shadow radius btn-resetc">Ver todos los cursos</a>
+
+				</div>
 
 			</div>
 		</div>
@@ -208,32 +214,22 @@
 <!-- achievements -->
 <section id="koideas-achievements" class="section-land white-bg block-vpadding-both">
 	<div class="row">
-		<div class="medium-12 columns">
-			<h4 class="title-section-land paragraph-vpadding-both">Nuestros logros durante estos años</h4>
-
-
-			<ul class="inline-list-grid koideas-achievements-lists">
-				<li class="has-image vtop koideas-achievements-list-item">
-					<i class="mdi mdi-check koideas-achievements-list-check-icon"></i>
-				</li>
-				<li class="text-paragraph-large koideas-achievements-list-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod</li>
-			</ul>
-
-
+		<div class="medium-6 columns end">
+			<h4 class="title-section-land paragraph-vpadding-both">Nuestros logros</h4>
 
 			<ul class="inline-list-grid koideas-achievements-lists">
 				<li class="has-image vtop koideas-achievements-list-item">
 					<i class="mdi mdi-check koideas-achievements-list-check-icon"></i>
 				</li>
-				<li class="text-paragraph-large koideas-achievements-list-text">Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum</li>
+				<li class="text-paragraph-large koideas-achievements-list-text"><p>Con nuestra experiencia hemos tenido la oportunidad de entrenar con éxito a más de 9000 personas en más de 18 países.</p></li>
 			</ul>
 			<ul class="inline-list-grid koideas-achievements-lists">
 				<li class="has-image vtop koideas-achievements-list-item">
 					<i class="mdi mdi-check koideas-achievements-list-check-icon"></i>
 				</li>
-				<li class="text-paragraph-large koideas-achievements-list-text">Nor again is there anyone who loves or pursues or desires to obtain pain of itself, because it is pain</li>
+				<li class="text-paragraph-large koideas-achievements-list-text"><p>Los contenidos son construidos con los mejores estándares y metodologías que tiene la educación virtual empresarial.</p></li>
 			</ul>
-			<ul class="inline-list-grid koideas-achievements-lists">
+			{{-- <ul class="inline-list-grid koideas-achievements-lists">
 				<li class="has-image vtop koideas-achievements-list-item">
 					<i class="mdi mdi-check koideas-achievements-list-check-icon"></i>
 				</li>
@@ -250,7 +246,7 @@
 					<i class="mdi mdi-check koideas-achievements-list-check-icon"></i>
 				</li>
 				<li class="text-paragraph-large koideas-achievements-list-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit</li>
-			</ul>
+			</ul> --}}
 		</div>
 	</div>
 </section>

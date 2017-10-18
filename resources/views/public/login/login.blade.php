@@ -11,7 +11,6 @@
 			</div>
 
 			<div id="login-content" class="inner-signin panel-info">
-
 				@include ('public.login.loginform')
 			</div>
 		</div>

@@ -63,7 +63,7 @@ Route::group(['middleware' => 'auth'], function()
 	*/
 	Route::group(['prefix' => 'comunidad'], function()
 	{
-		Route::get('metadata', array('as' => 'muro.metadata', 'uses' => 'MuroController@metadata'));
+		Route::get('metadata', array('as' => 'comunidad.metadata', 'uses' => 'MuroController@metadata'));
 		Route::resource('comentario', 'ComentarioMuroController', ['only' => ['index','store']]);
 	});
 	Route::resource('comunidad', 'MuroController', ['only' => ['index','store','destroy']]);

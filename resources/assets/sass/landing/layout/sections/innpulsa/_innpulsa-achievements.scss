@@ -1,0 +1,48 @@
+%innpulsa-achievements {
+	#innpulsa-achievements{
+
+		&.section-land {
+			.title-section-land {
+				color: $innpulsa-dark-blue-color;
+				font-weight: normal;
+			}
+		}
+
+		#info-box {
+		  display: none;
+		  position: absolute;
+		  top: 0px;
+		  left: 0px;
+		  z-index: 1;
+		  background-color: #ffffff;
+		  border: 2px solid #BF0A30;
+		  border-radius: 5px;
+		  padding: 5px;
+		  font-family: arial;
+		}
+
+		.colombia-map-box {
+			position: relative;
+
+			#colombia-map {
+			  display: block;
+			  position: absolute;
+			  top: 0;
+			  left: 0;
+			  width: 100%;
+			  height: 100%;
+
+			  .colombian-departments {
+					cursor: pointer;
+					fill: $gainsboro;
+
+					&:hover {
+						fill: $innpulsa-dark-yellow-color ;
+					}
+			  }
+
+
+			}
+		}
+	}
+}

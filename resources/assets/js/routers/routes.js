@@ -50,7 +50,7 @@ app || (app = {});
             'marketplace/create': 'getMarketPlaceCreateProduct',
             'marketplace/:product': 'getMarketPlaceProduct',
             'marketplace(/)(?*queryString)': 'getMarketPlaceMain',
-            'calendario/event8o/:event': 'getEvent',
+            'calendario/evento/:event': 'getEvent',
             'calendario(/evento)': 'getCalendarMain',
             'search(/)(?*queryString)': 'getSearchMain',
             'grupo/:grupo(/:tab)': 'getGroup',

@@ -327,6 +327,50 @@ var app = app || {};
 					]
 					// pauseOnDotsHover: true
 				},
+				'.slick-carousel-pair': {
+					dots: false,
+					slidesToShow: 2,
+					slidesToScroll: 2,
+					centerMode: false,
+					infinite: true,
+					speed: 350,
+					cssEase: 'ease',
+					arrows: true,
+					centerPadding: '40px',
+					adaptiveHeight: false,
+					verticalSwiping: false,
+					prevArrow: '<button type="button" class="slick-prev">Previous</button>',
+					nextArrow: '<button type="button" class="slick-next">Next</button>',
+					responsive: [
+						{
+							breakpoint: 2440,
+							settings: {
+								slidesToShow: 2
+							}
+						},
+						{
+							breakpoint: 641,
+							settings: {
+								slidesToShow: 2,
+								centerPadding: '0px',
+								arrows: false
+							}
+						},
+						{
+							breakpoint: 481,
+							settings: {
+								slidesToShow: 1,
+								slidesToScroll: 1,
+								centerPadding: '0px',
+								arrows: false
+							}
+						}
+						// You can unslick at a given breakpoint now by adding:
+						// settings: "unslick"
+						// instead of a settings object
+					]
+					// pauseOnDotsHover: true
+				},
 				'.slick-feature-projects': {
 					dots: false,
 					slidesToShow: 3,
