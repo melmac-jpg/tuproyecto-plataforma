@@ -57,13 +57,12 @@ app || (app = {});
             'grupo(/)(?*queryString)': 'getGroupMain',
             'encuesta/:survey(?*queryString)': 'getSurvey',
             'encuesta/revision/:survey/:usersurvey': 'getSurveyReview',
-            'confirmar/persona/:user': 'getStepProfile',
-            'confirmar/entidad/:user': 'getConfirmProfileEntity',
             'register(/)': 'initRegister',
             'notificaciones(/)': 'getNotificationMain',
             'discusion/:discusion': 'getDiscussion',
             'evaluacion/:evaluacion': 'getEvaluationProject',
             'evaluacion(/)(?*queryString)': 'getEvaluationProjectsMain',
+            'step/perfil/:user': 'getStepProfile',
             'step/compromiso/:compromiso/edit': 'getCommitmentMiddleware'
         },
 
@@ -1182,25 +1181,6 @@ app || (app = {});
             this.stepProfileView = new app.StepProfileView( {model: this.userProfileModel } );
 
             this.userProfileModel.fetch({data: {type:'encrypt'}});
-        },
-
-        /**
-        * show user profile entity view
-        * @param String id
-        */
-        getConfirmProfileEntity: function (user) {
-
-            this.projectModel = new app.ProjectModel();
-            this.projectModel.idAttribute = 'codigo_usuario';
-            this.projectModel.set({'codigo_usuario': user}, {'silent':true});
-
-            if ( this.confirmProfileEntityView instanceof Backbone.View ){
-                this.confirmProfileEntityView.stopListening();
-                this.confirmProfileEntityView.undelegateEvents();
-            }
-
-            this.confirmProfileEntityView = new app.ConfirmProfileEntityView({ model: this.projectModel });
-            this.projectModel.fetch({data: {type:'encrypt'}});
         },
 
         /**

@@ -75,6 +75,7 @@
 
 	                {{-- content --}}
 	            	<table border="0" cellspacing="0" cellpadding="0" width="{{ $table_inner_width }}";>
+	            		@if( isset($_to_name) )
 	            		<tr>
 	                    	<td align="{{ $table_inner_align }}" valign="top" style="{{ $bg_gray_1 }} {{ $borders }}">
 	                        	<table border="0" cellpadding="0" cellspacing="0" width="{{ $table_inner_width_content }}">
@@ -85,7 +86,7 @@
 	                                                <td valign="top">
 	                                                    <div>
 	                                                    	<div style="text-align:center; margin-top: 15px;">
-	                                                    		<span style="{{ $font_family }} {{ $font_size_text }} {{ $text_color_2 }}">{{ Lang::get('app.hello') }}</span>
+	                                                    		<span style="{{ $font_family }} {{ $font_size_text }} {{ $text_color_2 }}">{{ trans('app.hello') }}</span>
 	                                                    		<span style="{{ $font_family }} {{ $font_size_text }} {{ $text_color_1 }}">{{ trim($_to_name) }}:</span><br><br>
 	                                                    	</div>
 	                                                    </div>
@@ -97,6 +98,7 @@
 	                        	</table>
 	                    	</td>
 	                	</tr>
+	                	@endif
 
 	                	<tr>
 	                    	<td align="{{ $table_inner_align }}" valign="top" style="{{ $bg_gray_1 }} {{ $borders }}">

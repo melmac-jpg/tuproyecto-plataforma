@@ -211,7 +211,7 @@
 		<div class="row">
 			<div class="small-12 columns text-center">
 				<span class="gray-dark-text text-sm">
-					Al registrarte, aceptas los <a href="{{ route('terminos') }}" target="_blank" class="sky-blue-text" title="Términos de Uso">Términos de Uso</a> y las <a href="{{ route('privacidad') }}" target="_blank" class="sky-blue-text" title="Políticas de Privacidad">Políticas de Privacidad</a>, incluyen el <a href="{{ route('privacidad') }}#cookies" target="_blank" class="sky-blue-text" title="Uso de Cookies">Uso de Cookies</a>.
+					Al registrarte, aceptas los <a href="{{ route('terminos') }}" target="_blank" class="sky-blue-text" title="Términos de Uso">Términos de Uso</a> y las <a href="{{ route('privacidad') }}" target="_blank" class="sky-blue-text" title="Políticas de Privacidad">Políticas de Privacidad</a>, incluyendo el <a href="{{ route('privacidad') }}#cookies" target="_blank" class="sky-blue-text" title="Uso de Cookies">Uso de Cookies</a>.
 				</span>
 			</div>
 		</div>

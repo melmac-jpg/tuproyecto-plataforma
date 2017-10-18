@@ -26,7 +26,7 @@ class Persona extends Model
 	public function isValid($data)
 	{
 		$rules = [
-			'primer_apellido_persona' => 'required|max:250'
+			'primer_apellido_persona' => 'max:250'
 		];
 
 		$validator = Validator::make($data, $rules);
@@ -42,7 +42,7 @@ class Persona extends Model
    		$mentors = [];
 		$query = Usuario::query();
 		$query->select('persona.codigo_persona', 'usuario.codigo_usuario', 'usuario.experiencia_usuario','usuario.tipo_usuario','persona.forma_ayuda_mentoria', 'nombre_ciudad', 'nombre_pais','nombre_especialidad','imagen_usuario', 'nickname_usuario', DB::raw("(CASE usuario.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE nombre_usuario END) as nombre_usuario"), DB::raw('(CASE WHEN rol_usuario.role_id IS NOT NULL THEN true ELSE false END) AS mentor'));
-		
+
 		// User Mentor
 		$query->join('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario');
 		$query->join('core.especialidad', 'persona.codigo_especialidad', '=', 'especialidad.codigo_especialidad');
