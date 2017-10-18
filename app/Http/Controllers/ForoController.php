@@ -12,8 +12,6 @@ use DB, Request, View, Response, Input, Lang, Log, Auth, App, URL;
 
 use App\Foro, App\Estado, App\TagForo, App\Tag, App\ForoInstitucion, App\RegistroSesion, App\PuntoUsuario, App\CategoriaForo;
 
-use App\Muro;
-
 class ForoController extends Controller {
 
 	/**
@@ -24,7 +22,7 @@ class ForoController extends Controller {
 	public function index()
 	{
 		// if (Request::ajax()) {
-			return Response::json(Muro::search());
+			return Response::json(App\Muro::search());
 		// }
 		// $data = Foro::getGlobalData();
 		// return View::make('public/forum/main', $data);

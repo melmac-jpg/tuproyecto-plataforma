@@ -101,7 +101,7 @@ class RegistroSesion extends Model {
 	}
 
 	public static function getInstitutionHome() {
-		return Session::get( '_inst_home', 'muro' );
+		return Session::get( '_inst_home', 'comunidad' );
 	}
 
 	public static function getPrivacy() {

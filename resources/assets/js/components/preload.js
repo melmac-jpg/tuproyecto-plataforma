@@ -1,6 +1,6 @@
-import React, { } from 'react';
+import React from 'react';
 import PropTypes from 'prop-types';
-import ProcessImage from 'react-imgpro';
+// import ProcessImage from 'react-imgpro';
 
 const Preload = ({ children, image, width, height, style, ...rest }) => {
 
