@@ -39754,7 +39754,7 @@ app || (app = {});
         * Render all view comment of the collection
         */
         addAll: function () {
-            
+
             this.$postsWrap.html('');
             this.collection.forEach( this.addOne, this );
         },
@@ -39807,8 +39807,8 @@ app || (app = {});
         * load more posts
         */
         onLoadMore: function (e) {
-
             e.preventDefault();
+
             var _this = this;
 
             var scrollHeight = $(document).height();
@@ -39818,7 +39818,7 @@ app || (app = {});
 
                 // when scroll to bottom of the page
                 if( this.collection.state.currentPage < this.collection.state.lastPage && this.pageOld == this.collection.state.currentPage ){
-                	
+
                     this.collection.getNextPage({
                         data: this.dataFilter,
                         wait: true,
