@@ -468,6 +468,13 @@ Route::group(['prefix' => 'confirmar', 'middleware' => 'auth'], function()
 });
 
 /*
+/ Prefix Api
+*/
+Route::group(['prefix' => 'api'], function() {
+	Route::resource('comunidad', 'ComunidadController', ['only' => ['index']]);
+});
+
+/*
 | Auth Landing
 */
 Route::get('{slug}', ['as' => 'landing', 'uses' => 'AuthController@show']);

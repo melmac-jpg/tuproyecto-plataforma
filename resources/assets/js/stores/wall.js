@@ -41,7 +41,7 @@ const fetchEntries = (data = {}, params = {}) => {
     return {
         [CALL_API]: {
             types: [ ENTRIES_REQUEST, ENTRIES_SUCCESS, ENTRIES_FAILURE ],
-            endpoint: laroute.route('foro.index', {...params}),
+            endpoint: laroute.route('api.comunidad.index', {...params}),
             data: restData,
             meta: { csrftoken }
         }
