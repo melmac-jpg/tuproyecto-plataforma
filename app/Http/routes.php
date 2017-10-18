@@ -59,14 +59,14 @@ Route::group(['middleware' => 'auth'], function()
 {
 	Route::get('logout', ['as' => 'logout', 'uses' => 'AuthController@logOut']);
 	/*
-	| Prefix Muro
+	| Prefix Comunidad
 	*/
-	Route::group(['prefix' => 'muro'], function()
+	Route::group(['prefix' => 'comunidad'], function()
 	{
-		Route::get('metadata', array('as' => 'muro.metadata', 'uses' => 'MuroController@metadata'));
+		Route::get('metadata', array('as' => 'comunidad.metadata', 'uses' => 'MuroController@metadata'));
 		Route::resource('comentario', 'ComentarioMuroController', ['only' => ['index','store']]);
 	});
-	Route::resource('muro', 'MuroController', ['only' => ['index','store','destroy']]);
+	Route::resource('comunidad', 'MuroController', ['only' => ['index','store','destroy']]);
 
 	/*
 	| Prefix Mentoring
@@ -150,7 +150,7 @@ Route::group(['prefix' => 'usuario'], function()
 	Route::resource('equipo', 'GrupoUsuarioController', ['only' => ['index','store','destroy']]);
 
 	Route::get('{nickname}', ['as' => 'usuario.nickname', 'uses' => 'UsuarioController@showUrl']);
-	Route::get('{nickname}/{tab?}', ['as' => 'usuario.nickname.tab', 'uses' => 'UsuarioController@showUrl'])->where('tab', 'basico|muro|calendario|proyectos|preferencias|contactos|mensajes|productos');
+	Route::get('{nickname}/{tab?}', ['as' => 'usuario.nickname.tab', 'uses' => 'UsuarioController@showUrl'])->where('tab', 'basico|comunidad|calendario|proyectos|preferencias|contactos|mensajes|productos');
 });
 Route::resource('usuario', 'UsuarioController', ['only' => ['index', 'store', 'update', 'destroy']]);
 Route::get('deactivation', ['as' => 'usuario.deactivation', 'uses' => 'UsuarioController@deactivation']);

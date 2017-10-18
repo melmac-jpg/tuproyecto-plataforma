@@ -53,6 +53,7 @@
 // Styles for publishing card
 .card-published-entry {
 	@extend .card;
+	margin-bottom: rem-calc(20);
 
 	.card-user-entry {
 		margin-bottom: rem-calc(15);

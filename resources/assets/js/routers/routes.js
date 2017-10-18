@@ -14,7 +14,7 @@ app || (app = {});
             'foro(/)': 'getForumMain',
             'foro/:category': 'getPostsCategory',
             'foro/:category/:forum': 'getForum',
-            'muro(/)': 'getWallMain',
+            'comunidad(/)': 'getWallMain',
             'mentoria/preguntas/evaluacion/mentor/create/:user': 'toEvaluationMentor',
             'mentoria/preguntas/:question(?*queryString)': 'getMentoringQuestion',
             'mentoria/preguntas(?*queryString)': 'getQuestionsMain',
@@ -618,7 +618,7 @@ app || (app = {});
                 this.userProfileView.undelegateEvents();
             }
 
-            tab || (tab = 'muro');
+            tab || (tab = 'comunidad');
             this.userProfileView = new app.UserProfileView( {model: this.userProfileModel, parameters: { tab: tab, 'dataFilter': queries } } );
 
             this.userProfileModel.fetch();

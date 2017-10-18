@@ -29,7 +29,7 @@ app || (app = {});
             'click .request-permission-notify': 'onPermissionNotify'
         },
         parameters: {
-            tab: 'muro',
+            tab: 'comunidad',
             dataFilter: {}
         },
         isDefault: true,
@@ -315,7 +315,7 @@ app || (app = {});
         stuffTab: function ( tab ) {
             var _this = this,
                 stuffTab = {
-                    'muro' : function() {
+                    'comunidad' : function() {
                         _this.onGetWall();
                     },
                     'basico' : function() {
@@ -609,10 +609,10 @@ app || (app = {});
 
             // set route
             if(!this.isDefault){
-                app.AppRouter.navigate( Route.route('usuario.nickname.tab', {nickname: this.model.get('nickname_usuario'), tab: 'muro'}), {trigger: false, replace: true} );
+                app.AppRouter.navigate( Route.route('usuario.nickname.tab', {nickname: this.model.get('nickname_usuario'), tab: 'comunidad'}), {trigger: false, replace: true} );
             }
 
-            this.parameters.tab = 'muro';
+            this.parameters.tab = 'comunidad';
         },
 
         /**
