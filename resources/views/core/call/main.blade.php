@@ -274,7 +274,7 @@
 															    		<li>NO tener más de 4 años de constitución legal a la fecha de postulación al Programa Aldea en el Primer Reto “Conozcámonos” para personas jurídicas.</li>
 															    		<li>Tener ventas anuales iguales o inferiores a $300.000.000 (trescientos millones de pesos M/CTE) en el año inmediatamente anterior o en lo corrido del año en curso, si se trata de empresas que hayan iniciado ventas en el presente año.</li>
 															    	</ul>
-															    	<a class="program-content-link" href="https://www.innpulsacolombia.com/es/oferta/convocatoria-de-capital-semillla-en-el-marco-del-programa-aldea-ccs-17" class="program-content-link">Revisa los términos de referencia de esta convocatoria aquí</a>
+															    	<a class="program-content-link" target="_blank" href="https://www.innpulsacolombia.com/es/oferta/convocatoria-de-capital-semillla-en-el-marco-del-programa-aldea-ccs-17" class="program-content-link">Revisa los términos de referencia de esta convocatoria aquí</a>
 														    	</div>
 														  	</div>
 														  	<div class="content" id="panel31">
@@ -310,7 +310,7 @@
 																		<li>Contar con una ventaja competitiva clara</li>
 																		<li>Potencial de ser escalable a nivel global</li>
 																	</ul>
-																	<a class="program-content-link" href="https://www.grupobancolombia.com/wps/portal/empresas/necesidades/empiece-un-negocio/emprendedores-alto-impacto">Obtén mayor información y valida los términos y condiciones aquí</a>
+																	<a class="program-content-link" target="_blank" href="https://www.grupobancolombia.com/wps/portal/empresas/necesidades/empiece-un-negocio/emprendedores-alto-impacto">Obtén mayor información y valida los términos y condiciones aquí</a>
 																	<p>En el marco de esta alianza con Bancolombia, para apoyar el proceso de otorgamiento de crédito a empresarios y emprendedores, iNNpulsa Colombia y el Fondo Nacional de Garantías (FNG) disponen del programa de Garantías Ampliadas para Emprendedores de Alto Impacto iNNpulsa - FNG, un programa donde se busca, mediante la entrega de incentivos, mejorar el acceso al crédito de empresas innovadoras en etapas temprana de desarrollo.</p>
 																	<p>Este programa de garantías ampliadas de crédito ofrece con una cobertura del 70% del valor del crédito por parte del FNG, en donde los recursos que iNNpulsa Colombia le entrega al FNG cubre el 50% de la comisión que cobra el FNG al emprendedor por el servicio de la garantía. De esta manera, el FNG ofrece una cobertura parcial del riesgo de cartera asociado a este segmento percibido como de mayor riesgo crediticio por las instituciones financieras, con lo que espera generar mayor acceso al crédito y reducir el costo financiero a los empresarios y emprendedores.</p>
 																	<h5 class="program-content-subtitle">Programa de Garantías Ampliadas para Emprendedores de Alto Impacto</h5>
