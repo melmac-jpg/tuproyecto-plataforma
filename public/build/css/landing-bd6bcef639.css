@@ -57894,7 +57894,7 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
   /* line 5, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-about-subscribe.scss */
   .wrapper-innpulsa #main-land #innpulsa-about-subscribe .innpulsa-about-left {
     padding: 0 2.5rem 5rem 0.9375rem;
-    border-right: 1px dashed #DDDDDD; }
+    border-right: 2px dashed #DDDDDD; }
   /* line 10, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-about-subscribe.scss */
   .wrapper-innpulsa #main-land #innpulsa-about-subscribe .innpulsa-about-right {
     padding: 0 0.9375rem 5rem 2.5rem; }

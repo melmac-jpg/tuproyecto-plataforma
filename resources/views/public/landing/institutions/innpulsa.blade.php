@@ -3682,7 +3682,7 @@
 
 		<div class="small-6 columns">
 			<h4 class="title-small">Título del contenido</h4>
-			<p>teSuspendisse in metus imperdiet, condimentum ligula id, dignissim turpis. Aliquam fringilla eget lorem accumsan interdum. Morbi quis neque nibh. Vivamus vitae odio justo. Sed dignissim a nunc eu elementum.xto</p><p>Vestibulum libero mi, tincidunt ut neque ut, mattis pellentesque quam. Aenean lacinia ut sapien a cursus. Nulla a ante non tellus iaculis egestas et id tellus.</p>
+			<p>Suspendisse in metus imperdiet, condimentum ligula id, dignissim turpis. Aliquam fringilla eget lorem accumsan interdum. Morbi quis neque nibh. Vivamus vitae odio justo. Sed dignissim a nunc eu elementum.xto</p><p>Vestibulum libero mi, tincidunt ut neque ut, mattis pellentesque quam. Aenean lacinia ut sapien a cursus. Nulla a ante non tellus iaculis egestas et id tellus.</p>
 		</div>
 	</div>
 </section>
