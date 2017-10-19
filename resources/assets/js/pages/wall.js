@@ -1,5 +1,6 @@
 // resources/assets/js/pages/wall.js
 import React from 'react';
+import { LIST_ID as listIdWall } from '../stores/wall';
 
 // app components
 import WallEntries from '../components/wall/wall-entries';
@@ -14,7 +15,7 @@ const Wall = (props) => {
                 </div>
                 <div className="tablet-6 columns">
                     {/* Render wall posts components */}
-                    <WallEntries />
+                    <WallEntries listId={listIdWall} />
                 </div>
                 <div className="tablet-3 columns">
                     {/* Show static sections */}

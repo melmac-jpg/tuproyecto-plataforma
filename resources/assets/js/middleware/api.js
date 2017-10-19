@@ -15,7 +15,7 @@ export const API_ROOT = 'http://localhost/plataforma/public';
  * @param schema Object
  * @return Promise
  */
-const callApi = (endpoint, data, meta, schema) => {
+const callApi = ({ endpoint, schema, data, meta }) => {
     const fullUrl = (endpoint.indexOf(API_ROOT) === -1) ? API_ROOT + endpoint : endpoint;
     let customHeaders = {
         "X-Requested-With": "XMLHttpRequest"
@@ -23,7 +23,8 @@ const callApi = (endpoint, data, meta, schema) => {
     meta && meta.csrftoken && (customHeaders['X-CSRF-TOKEN'] = meta.csrftoken);
 
     return fetch(fullUrl, {
-        headers: customHeaders
+        headers: customHeaders,
+        body: data
     })
     .then(response =>
         response.json().then(json => {
@@ -83,15 +84,18 @@ export default store => next => action => {
     const [ requestType, successType, failureType ] = types;
     next(actionWith({ type: requestType }));
 
-    return callApi(endpoint, data, meta, schema).then(
+    return callApi({ endpoint, schema, data, meta }).then(
         response => next(actionWith({
             type: successType,
-            payload: response
+            data: response
         })),
-        error => next(actionWith({
-            type: failureType,
-            payload: (error.message && error) || new Error('Something bad happened'),
-            error: true
-        }))
+        error => {
+            return next(actionWith({
+                type: failureType,
+                error: (error.message && error) || new Error('Something bad happened')
+            }));
+
+            throw error;
+        }
     );
 }

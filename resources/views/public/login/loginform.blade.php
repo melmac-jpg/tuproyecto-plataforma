@@ -2,7 +2,7 @@
 	@if(App\RegistroSesion::getLoginSocial())
 		<div class="tablet-6 columns">
 			<div class="content-social-register text-center">
-				<label class="label title text-center text-md gray-base-text lighter-text">Inicia sesión a través de:</label>
+				<label class="label title text-center text-md gray-base-text gray-dark-text">Inicia sesión a través de:</label>
 
 					<ul class="social-login mobile-block-grid-1 list-register-social text-center">
 						<li>
@@ -25,7 +25,7 @@
 						</li>
 					</ul>
 				<p class="text-info clean-bottom">
-					<span class="light-text text-sm">(Nunca compartiremos tu información con terceros)</span>
+					<span class="gray-dark-text text-sm">(Nunca compartiremos tu información con terceros)</span>
 				</p>
 			</div>
 		</div>
@@ -42,7 +42,7 @@
 
 		<div class="content-login-inner">
 			<div class="text-center">
-				<label class="label title text-center text-md gray-base-text lighter-text">Ingresa con tu e-mail y contraseña</label>
+				<label class="label title text-center text-md gray-base-text gray-dark-text">Ingresa con tu e-mail y contraseña</label>
 			</div>
 			{!! Form::open(array('route' => 'auth.login','id' => 'form-login-email', 'data-abide' => '')) !!}
 				<div class="row">
@@ -71,7 +71,7 @@
 				</div>
 				<div class="row">
 					<div class="small-12 columns">
-						{!! Form::submit(Lang::get('app.login'), array('class' => 'button xmedium sky-blue expand btn-lowerc btn-shadow radius')) !!}
+						{!! Form::submit(Lang::get('app.login'), ['class' => 'button xmedium sky-blue expand btn-lowerc btn-shadow radius']) !!}
 					</div>
 				</div>
 				<div class="row">

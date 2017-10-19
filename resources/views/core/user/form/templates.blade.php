@@ -40,8 +40,10 @@
 
 		<div class="row">
 			<div class="columns small-12 input-field">
-				<input type="text" name="nickname_usuario" id="nickname_usuario" value="<%- nickname_usuario %>" pattern="nickname" required>
+				<input type="text" name="nickname_usuario" id="nickname_usuario" value="<%- nickname_usuario %>" pattern="nickname" class="validate change-nickname-profile" data-abide-validator="usernameAvailable" maxlength="15" required>
 				<label for="nickname_usuario">Nickname</label>
+				<span class="nickname-field-message success-text text-sm hidesoft"></span>
+				<span class="nickname-field-path success-text text-sm"><%- window.Misc.urlFull(Route.route('usuario.nickname', {'nickname': nickname_usuario})) %></span>
 			</div>
 		</div>
 

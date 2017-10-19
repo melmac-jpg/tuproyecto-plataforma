@@ -32365,21 +32365,24 @@ img.no-image {
       .card .card-action .icon-circle-active:hover, .card-published-entry .card-action .icon-circle-active:hover, .card-published-entry .card-action-entry .icon-circle-active:hover {
         background-color: #EEEEEE; }
 
-/* line 57, ../../resources/assets/sass/material/module/_cards.scss */
-.card-published-entry .card-user-entry {
-  margin-bottom: 0.9375rem; }
-/* line 61, ../../resources/assets/sass/material/module/_cards.scss */
-.card-published-entry .card-content-entry {
-  padding: 0.9375rem; }
-/* line 66, ../../resources/assets/sass/material/module/_cards.scss */
-.card-published-entry .card-action-entry {
-  padding: 0.9375rem; }
-  /* line 70, ../../resources/assets/sass/material/module/_cards.scss */
-  .card-published-entry .card-action-entry a:not(.btn):not(.btn-large):not(.btn-large):not(.btn-large):not(.btn-floating) {
-    margin-right: 0; }
-/* line 75, ../../resources/assets/sass/material/module/_cards.scss */
-.card-published-entry .card-tags-entry {
-  margin-top: 0.9375rem; }
+/* line 54, ../../resources/assets/sass/material/module/_cards.scss */
+.card-published-entry {
+  margin-bottom: 1.25rem; }
+  /* line 58, ../../resources/assets/sass/material/module/_cards.scss */
+  .card-published-entry .card-user-entry {
+    margin-bottom: 0.9375rem; }
+  /* line 62, ../../resources/assets/sass/material/module/_cards.scss */
+  .card-published-entry .card-content-entry {
+    padding: 0.9375rem; }
+  /* line 67, ../../resources/assets/sass/material/module/_cards.scss */
+  .card-published-entry .card-action-entry {
+    padding: 0.9375rem; }
+    /* line 71, ../../resources/assets/sass/material/module/_cards.scss */
+    .card-published-entry .card-action-entry a:not(.btn):not(.btn-large):not(.btn-large):not(.btn-large):not(.btn-floating) {
+      margin-right: 0; }
+  /* line 76, ../../resources/assets/sass/material/module/_cards.scss */
+  .card-published-entry .card-tags-entry {
+    margin-top: 0.9375rem; }
 
 /* line 5, ../../resources/assets/sass/material/module/_breadcrumbs.scss */
 .breadcrumbs {
@@ -43369,25 +43372,25 @@ form input, form textarea, form select {
   /* line 457, ../../resources/assets/sass/material/module/_forms.scss */
   form input:focus, form textarea:focus, form select:focus {
     outline: none; }
-  /* line 61, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 61, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:-moz-placeholder, form textarea:-moz-placeholder, form select:-moz-placeholder {
     font-size: 0.875rem;
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 64, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 64, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input::-moz-placeholder, form textarea::-moz-placeholder, form select::-moz-placeholder {
     font-size: 0.875rem;
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 67, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 67, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:-ms-input-placeholder, form textarea:-ms-input-placeholder, form select:-ms-input-placeholder {
     font-size: 0.875rem;
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 56, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 56, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input::-webkit-input-placeholder, form textarea::-webkit-input-placeholder, form select::-webkit-input-placeholder {
     font-size: 0.875rem;
     font-weight: 200;
@@ -46386,10 +46389,10 @@ ul.list-info-editing:not(:last-of-type) {
       text-decoration: none;
       text-decoration: underline;
       cursor: auto; }
-      /* line 18, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+      /* line 18, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
       .wysiwyg-container .wysiwyg-editor a:visited, .wysiwyg-container .wysiwyg-editor .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:visited, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .wysiwyg-container .wysiwyg-editor a:visited {
         color: #3199D3; }
-      /* line 4, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+      /* line 4, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
       .wysiwyg-container .wysiwyg-editor a:hover, .wysiwyg-container .wysiwyg-editor .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:hover, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .wysiwyg-container .wysiwyg-editor a:hover, .wysiwyg-container .wysiwyg-editor a:focus, .wysiwyg-container .wysiwyg-editor .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:focus, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .wysiwyg-container .wysiwyg-editor a:focus {
         text-decoration: underline; }
   /* line 200, ../../resources/assets/sass/material/module/_editors.scss */
@@ -59806,87 +59809,7 @@ ul.format-countdown > li {
       /* line 361, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
       #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .content-close {
         font-size: 1.875rem; }
-      /* line 369, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
-      #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .tabs.vertical, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .vertical.tabs-navigation, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .vertical.tabs-sub-nav, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .vertical.tabs-sub-nav-alt, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .vertical.tabs-sidemenu, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .vertical.tabs-choice {
-        width: 30%;
-        display: table-cell; }
-      /* line 376, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
-      #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .tabs .tab-title .program-content-tabtitle-anchor, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .tabs-navigation .tab-title .program-content-tabtitle-anchor, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .tabs-sub-nav .tab-title .program-content-tabtitle-anchor, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .tabs-sub-nav-alt .tab-title .program-content-tabtitle-anchor, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .tabs-sidemenu .tab-title .program-content-tabtitle-anchor, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .tabs-choice .tab-title .program-content-tabtitle-anchor {
-        background-color: #FBFBFB;
-        color: #777777;
-        border-bottom: none;
-        font-size: 0.9375rem;
-        border-left: 4px solid #FBFBFB;
-        padding-left: 1.375rem; }
-        /* line 384, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
-        #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .tabs .tab-title .program-content-tabtitle-anchor:hover, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .tabs-navigation .tab-title .program-content-tabtitle-anchor:hover, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .tabs-sub-nav .tab-title .program-content-tabtitle-anchor:hover, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .tabs-sub-nav-alt .tab-title .program-content-tabtitle-anchor:hover, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .tabs-sidemenu .tab-title .program-content-tabtitle-anchor:hover, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .tabs-choice .tab-title .program-content-tabtitle-anchor:hover {
-          background-color: #FFFFFF;
-          color: #444444;
-          border-bottom: none;
-          border-left: 2px solid #3199D3;
-          padding-left: 1.5rem; }
-      /* line 394, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
-      #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .tabs .tab-title.active .program-content-tabtitle-anchor, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .tabs-navigation .tab-title.active .program-content-tabtitle-anchor, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .tabs-sub-nav .tab-title.active .program-content-tabtitle-anchor, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .tabs-sub-nav-alt .tab-title.active .program-content-tabtitle-anchor, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .tabs-sidemenu .tab-title.active .program-content-tabtitle-anchor, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .tabs-choice .tab-title.active .program-content-tabtitle-anchor {
-        background-color: #FFFFFF;
-        font-weight: 700;
-        color: #000000;
-        border-bottom: none;
-        border-left: 4px solid #3199D3;
-        padding-left: 1.375rem; }
-      @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
-        /* line 409, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
-        #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .tabs.vertical, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .vertical.tabs-navigation, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .vertical.tabs-sub-nav, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .vertical.tabs-sub-nav-alt, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .vertical.tabs-sidemenu, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .vertical.tabs-choice {
-          width: 100%;
-          display: block; } }
-      /* line 416, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
-      #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav #program-tabs-content {
-        width: auto;
-        display: table-cell; }
-        /* line 420, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
-        #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav #program-tabs-content .content {
-          box-shadow: none;
-          padding: 0; }
-          /* line 424, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
-          #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav #program-tabs-content .content .program-content {
-            padding-left: 5rem; }
-            /* line 427, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
-            #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav #program-tabs-content .content .program-content .program-content-title {
-              font-size: 2rem;
-              color: #3199D3;
-              font-weight: 200;
-              margin-bottom: 2.1875rem; }
-            /* line 434, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
-            #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav #program-tabs-content .content .program-content .program-content-list {
-              color: #000000;
-              font-size: 0.875rem;
-              margin: 0 0 3.125rem 1.875rem; }
-              /* line 439, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
-              #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav #program-tabs-content .content .program-content .program-content-list > li {
-                margin-bottom: 11px; }
-            /* line 444, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
-            #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav #program-tabs-content .content .program-content .program-content-subtitle {
-              color: #000000;
-              margin-top: 40px; }
-            /* line 450, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
-            #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav #program-tabs-content .content .program-content .program-content-link {
-              margin-bottom: 20px;
-              display: block; }
-            /* line 455, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
-            #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav #program-tabs-content .content .program-content .program-content-footer-note {
-              font-size: 0.8125rem;
-              color: #888888; }
-          @media only screen and (min-width: 40.0625em) and (max-width: 61.25em), only screen and (min-width: 61.3125em) and (max-width: 64em) {
-            /* line 463, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
-            #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav #program-tabs-content .content .program-content {
-              padding-left: 1.875rem; } }
-          @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
-            /* line 470, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
-            #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav #program-tabs-content .content .program-content {
-              padding: 3.125rem 1.25rem 0; }
-              /* line 473, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
-              #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav #program-tabs-content .content .program-content .program-content-list {
-                margin-left: 1.125rem; } }
-/* line 486, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+/* line 369, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
 #main-wrap #calls-wrapper #calls-content #content-program-detail .countdown-program-closing {
   position: absolute;
   z-index: 1;
@@ -59903,17 +59826,17 @@ ul.format-countdown > li {
   overflow: hidden;
   padding: 0 1.25rem;
   background-color: #FFFFFF; }
-  /* line 499, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+  /* line 382, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
   #main-wrap #calls-wrapper #calls-content #content-program-detail .countdown-program-closing ul.format-countdown {
     height: 100%; }
-    /* line 502, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+    /* line 385, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
     #main-wrap #calls-wrapper #calls-content #content-program-detail .countdown-program-closing ul.format-countdown > li {
       height: 100%; }
-      /* line 505, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+      /* line 388, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
       #main-wrap #calls-wrapper #calls-content #content-program-detail .countdown-program-closing ul.format-countdown > li:not(.vdivider) {
         text-align: center;
         padding: 0.5rem 0.625rem; }
-        /* line 509, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+        /* line 392, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
         #main-wrap #calls-wrapper #calls-content #content-program-detail .countdown-program-closing ul.format-countdown > li:not(.vdivider) .digit-date {
           display: inline-block;
           width: 100%;
@@ -59924,22 +59847,22 @@ ul.format-countdown > li {
           -moz-box-sizing: content-box;
           -webkit-box-sizing: content-box;
           box-sizing: content-box; }
-  /* line 528, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+  /* line 411, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
   #main-wrap #calls-wrapper #calls-content #content-program-detail .countdown-program-closing.closed ul.format-countdown > li .digit-date {
     color: #CCCCCC !important; }
-/* line 537, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+/* line 420, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
 #main-wrap #calls-wrapper #calls-content #content-program-detail #call-submenu-nav {
   background-color: #F7F7F7;
   -moz-box-shadow: 0px 2px 3px #CCCCCC;
   -webkit-box-shadow: 0px 2px 3px #CCCCCC;
   box-shadow: 0px 2px 3px #CCCCCC; }
-/* line 543, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+/* line 426, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
 #main-wrap #calls-wrapper #calls-content #content-program-detail .main-program-detail {
   padding-top: 1.25rem; }
-  /* line 549, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+  /* line 432, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
   #main-wrap #calls-wrapper #calls-content #content-program-detail .main-program-detail .call-content-inner * {
     font-size: 0.9375rem; }
-/* line 559, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+/* line 442, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
 #main-wrap #calls-wrapper #calls-content #content-program-detail .drop-shared-social-program > li {
   padding-left: 1.25rem;
   padding-right: 1.25rem; }
@@ -63480,6 +63403,10 @@ ul.format-countdown > li {
   /* line 284, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
   #main-wrap #pricing-wrapper .pricing-ms-devices {
     display: none; } }
+
+/* line 6, ../../resources/assets/sass/material/layout/sections/wall/_wall-main.scss */
+#main-wrap #wall-wrapper #panel-wall-publishing {
+  padding: 0.9375rem; }
 
 /* line 4, ../../resources/assets/sass/material/layout/_errors.scss */
 #main-wrap .app-errors.has-bgimage {

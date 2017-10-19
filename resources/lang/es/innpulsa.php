@@ -45,7 +45,8 @@ return [
 
 		'agreement' => [
 			'waiting' => 'Esperando acuerdo del asesor.',
-			'create' => 'El acuerdo de compra de servicio se ha creado, una vez este terminado debes enviarlo para que sea aprobado por el empresario.',
+			'create' => 'El acuerdo de negociación del servicio se ha creado, una vez esté terminado debes enviarlo para que sea aprobado por el empresario.',
+			'confirmationsend' => 'El acuerdo de negociación será enviado al empresario para su revisión y aprobación, ¿estás seguro?',
 			'waitconfirmationpurchaser' => 'Esperando confirmación del empresario.',
 			'send' => 'El acuerdo de compra de servicio se ha enviado, ahora debes esperar a que el empresario realice algún comentario (si lo tiene) o acepte el acuerdo para comenzar a trabajar en tu servicio. Recibirás una notificación en tu correo cuando esto ocurra.',
 			'confirmed' => 'Has aceptado el acuerdo de negociación enviado por el asesor, ahora debes esperar a que iNNpulsa Colombia revise y apruebe el acuerdo. Recibirás una notificación a tu correo electrónico cuando esto ocurra'
@@ -58,8 +59,9 @@ return [
 		],
 
 		'offer' => [
-			'confirmation' => 'Recuerda: Una vez ofertado el servicio no podrá ser modificado el valor.',
+			'confirmation' => 'Recuerda: Una vez ofertado el servicio no podrás modificar el valor.',
 			'instructions' => 'Recibirás una notificación cuando el asesor acepte o rechace tu oferta.',
+			'rejected' => 'Oferta rechazada, será notificado el empresario.'
 		],
 
 		'filters' => [

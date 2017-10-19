@@ -104,8 +104,8 @@
 				<div id="user-submenu-filter">
 					<ul id="user-tabs-filter" class="tabs-sub-nav tabs tabs-route" data-tab>
 						@if (Auth::check())
-							<li class="tab-title <%- tab=='muro' ? 'active' : '' %>">
-								<a href="#user-wall" title="Muro" class="get-wall-user" aria-controls="user-wall">Muro</a>
+							<li class="tab-title <%- tab=='comunidad' ? 'active' : '' %>">
+								<a href="#user-wall" title="Comunidad" class="get-wall-user" aria-controls="user-wall">Comunidad</a>
 							</li>
 						@endif
 						<li class="tab-title <%- tab=='basico' ? 'active' : '' %>">
@@ -377,7 +377,7 @@
 
 					@if (Auth::check())
 					{{-- Content user wall --}}
-					<div class="content <%- tab=='muro' ? 'active' : '' %>" id="user-wall">
+					<div class="content <%- tab=='comunidad' ? 'active' : '' %>" id="user-wall">
 
 						<div class="row">
 							<div class="small-12 columns">

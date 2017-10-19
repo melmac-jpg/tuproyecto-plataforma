@@ -143,21 +143,12 @@
 	</div>
 	<a class="close content-close close-reveal-modal">&#215;</a>
 </div>
+
 {{-- terms policy templates  --}}
 <script type="text/template" id="terms-policy-login-tpl">
 	<p class="text-info clean-bottom text-center">
-		<span class="light-text text-sm">Valoramos tu {!! link_to_route('privacidad', 'privacidad', [], ['class' => 'sky-blue-text', 'target' => '_blank']) !!} como si fuera la nuestra. Ante cualquier duda, nuestros {!! link_to_route('terminos', 'términos de uso', [], ['class' => 'sky-blue-text', 'target' => '_blank']) !!}.</span>
+		<span class="gray-dark-text text-sm">Valoramos tu {!! link_to_route('privacidad', 'privacidad', [], ['class' => 'sky-blue-text', 'target' => '_blank']) !!} como si fuera la nuestra. Ante cualquier duda, nuestros {!! link_to_route('terminos', 'términos de uso', [], ['class' => 'sky-blue-text', 'target' => '_blank']) !!}.</span>
 	</p>
-</script>
-<script type="text/template" id="terms-policy-login-check-tpl">
-	<div id="terms-content" class="terms-content text-center">
-		<label for="aceptacion_terminos_login" class="label-terms dark-text" data-error="Para poder utilizar nuestros servicios, debes aceptar las condiciones del servicio de {{ ucwords( App\RegistroSesion::getInstitutionName() ) }}.">
-			{!! Form::checkbox('aceptacion_terminos', 'yes', false, ['required' => 'required', 'id' => 'aceptacion_terminos_login', 'class' => 'validate']) !!}
-			Acepto los {!! link_to_route('terminos', 'Términos de Uso', [], ['target' => '_blank', 'class' => 'sky-blue-text bold-text']) !!} y
-			{!! link_to_route('privacidad', 'Políticas de Privacidad', [], ['target' => '_blank', 'class' => 'sky-blue-text bold-text']) !!} de
-			<span class="bold-text dark-text">{{ ucwords( App\RegistroSesion::getInstitutionName() ) }}.</span>
-		</label>
-	</div>
 </script>
 
 {{-- Modal base change avatar --}}

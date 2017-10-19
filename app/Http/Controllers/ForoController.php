@@ -80,7 +80,7 @@ class ForoController extends Controller {
 					// }
 
 					if(Input::has('tags_foro') && is_array($inputTags) && count($inputTags) > 0) {
-				   		foreach($inputTags as $item) {							
+				   		foreach($inputTags as $item) {
 							if(!$tags->contains('texto_tag', $item)){
 		   			  			$tag = Tag::firstOrCreate(['texto_tag' => $item]);
 								if(!$tag instanceof Tag) {
@@ -90,7 +90,7 @@ class ForoController extends Controller {
 							}
 					   	}
 					}
-					
+
 		   			$forumInstitution = new ForoInstitucion;
 		   			$forumInstitution->codigo_foro = $foro->codigo_foro;
 		   			$forumInstitution->codigo_institucion = RegistroSesion::getInstitution();

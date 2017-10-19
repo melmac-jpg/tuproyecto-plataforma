@@ -32365,6 +32365,7 @@ img.no-image {
       .card .card-action .icon-circle-active:hover, .card-published-entry .card-action .icon-circle-active:hover, .card-published-entry .card-action-entry .icon-circle-active:hover {
         background-color: #EEEEEE; }
 
+<<<<<<< HEAD
 /* line 57, ../../resources/assets/sass/material/module/_cards.scss */
 .card-published-entry .card-user-entry {
   margin-bottom: 0.9375rem; }
@@ -32380,6 +32381,26 @@ img.no-image {
 /* line 75, ../../resources/assets/sass/material/module/_cards.scss */
 .card-published-entry .card-tags-entry {
   margin-top: 0.9375rem; }
+=======
+/* line 54, ../../resources/assets/sass/material/module/_cards.scss */
+.card-published-entry {
+  margin-bottom: 1.25rem; }
+  /* line 58, ../../resources/assets/sass/material/module/_cards.scss */
+  .card-published-entry .card-user-entry {
+    margin-bottom: 0.9375rem; }
+  /* line 62, ../../resources/assets/sass/material/module/_cards.scss */
+  .card-published-entry .card-content-entry {
+    padding: 0.9375rem; }
+  /* line 67, ../../resources/assets/sass/material/module/_cards.scss */
+  .card-published-entry .card-action-entry {
+    padding: 0.9375rem; }
+    /* line 71, ../../resources/assets/sass/material/module/_cards.scss */
+    .card-published-entry .card-action-entry a:not(.btn):not(.btn-large):not(.btn-large):not(.btn-large):not(.btn-floating) {
+      margin-right: 0; }
+  /* line 76, ../../resources/assets/sass/material/module/_cards.scss */
+  .card-published-entry .card-tags-entry {
+    margin-top: 0.9375rem; }
+>>>>>>> 6f677e00c589c199f4fdae41f7f28858e4b78a87
 
 /* line 5, ../../resources/assets/sass/material/module/_breadcrumbs.scss */
 .breadcrumbs {
@@ -43369,25 +43390,41 @@ form input, form textarea, form select {
   /* line 457, ../../resources/assets/sass/material/module/_forms.scss */
   form input:focus, form textarea:focus, form select:focus {
     outline: none; }
+<<<<<<< HEAD
   /* line 61, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+=======
+  /* line 61, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+>>>>>>> 6f677e00c589c199f4fdae41f7f28858e4b78a87
   form input:-moz-placeholder, form textarea:-moz-placeholder, form select:-moz-placeholder {
     font-size: 0.875rem;
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
+<<<<<<< HEAD
   /* line 64, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+=======
+  /* line 64, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+>>>>>>> 6f677e00c589c199f4fdae41f7f28858e4b78a87
   form input::-moz-placeholder, form textarea::-moz-placeholder, form select::-moz-placeholder {
     font-size: 0.875rem;
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
+<<<<<<< HEAD
   /* line 67, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+=======
+  /* line 67, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+>>>>>>> 6f677e00c589c199f4fdae41f7f28858e4b78a87
   form input:-ms-input-placeholder, form textarea:-ms-input-placeholder, form select:-ms-input-placeholder {
     font-size: 0.875rem;
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
+<<<<<<< HEAD
   /* line 56, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+=======
+  /* line 56, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+>>>>>>> 6f677e00c589c199f4fdae41f7f28858e4b78a87
   form input::-webkit-input-placeholder, form textarea::-webkit-input-placeholder, form select::-webkit-input-placeholder {
     font-size: 0.875rem;
     font-weight: 200;
@@ -46386,10 +46423,17 @@ ul.list-info-editing:not(:last-of-type) {
       text-decoration: none;
       text-decoration: underline;
       cursor: auto; }
+<<<<<<< HEAD
       /* line 18, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
       .wysiwyg-container .wysiwyg-editor a:visited, .wysiwyg-container .wysiwyg-editor .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:visited, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .wysiwyg-container .wysiwyg-editor a:visited {
         color: #3199D3; }
       /* line 4, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+=======
+      /* line 18, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+      .wysiwyg-container .wysiwyg-editor a:visited, .wysiwyg-container .wysiwyg-editor .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:visited, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .wysiwyg-container .wysiwyg-editor a:visited {
+        color: #3199D3; }
+      /* line 4, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+>>>>>>> 6f677e00c589c199f4fdae41f7f28858e4b78a87
       .wysiwyg-container .wysiwyg-editor a:hover, .wysiwyg-container .wysiwyg-editor .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:hover, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .wysiwyg-container .wysiwyg-editor a:hover, .wysiwyg-container .wysiwyg-editor a:focus, .wysiwyg-container .wysiwyg-editor .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:focus, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .wysiwyg-container .wysiwyg-editor a:focus {
         text-decoration: underline; }
   /* line 200, ../../resources/assets/sass/material/module/_editors.scss */
@@ -59806,6 +59850,7 @@ ul.format-countdown > li {
       /* line 361, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
       #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .content-close {
         font-size: 1.875rem; }
+<<<<<<< HEAD
       /* line 369, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
       #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .tabs.vertical, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .vertical.tabs-navigation, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .vertical.tabs-sub-nav, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .vertical.tabs-sub-nav-alt, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .vertical.tabs-sidemenu, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .vertical.tabs-choice {
         width: 30%;
@@ -59887,6 +59932,9 @@ ul.format-countdown > li {
               #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav #program-tabs-content .content .program-content .program-content-list {
                 margin-left: 1.125rem; } }
 /* line 486, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+=======
+/* line 369, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+>>>>>>> 6f677e00c589c199f4fdae41f7f28858e4b78a87
 #main-wrap #calls-wrapper #calls-content #content-program-detail .countdown-program-closing {
   position: absolute;
   z-index: 1;
@@ -59903,6 +59951,7 @@ ul.format-countdown > li {
   overflow: hidden;
   padding: 0 1.25rem;
   background-color: #FFFFFF; }
+<<<<<<< HEAD
   /* line 499, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
   #main-wrap #calls-wrapper #calls-content #content-program-detail .countdown-program-closing ul.format-countdown {
     height: 100%; }
@@ -59914,6 +59963,19 @@ ul.format-countdown > li {
         text-align: center;
         padding: 0.5rem 0.625rem; }
         /* line 509, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+=======
+  /* line 382, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+  #main-wrap #calls-wrapper #calls-content #content-program-detail .countdown-program-closing ul.format-countdown {
+    height: 100%; }
+    /* line 385, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+    #main-wrap #calls-wrapper #calls-content #content-program-detail .countdown-program-closing ul.format-countdown > li {
+      height: 100%; }
+      /* line 388, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+      #main-wrap #calls-wrapper #calls-content #content-program-detail .countdown-program-closing ul.format-countdown > li:not(.vdivider) {
+        text-align: center;
+        padding: 0.5rem 0.625rem; }
+        /* line 392, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+>>>>>>> 6f677e00c589c199f4fdae41f7f28858e4b78a87
         #main-wrap #calls-wrapper #calls-content #content-program-detail .countdown-program-closing ul.format-countdown > li:not(.vdivider) .digit-date {
           display: inline-block;
           width: 100%;
@@ -59924,15 +59986,23 @@ ul.format-countdown > li {
           -moz-box-sizing: content-box;
           -webkit-box-sizing: content-box;
           box-sizing: content-box; }
+<<<<<<< HEAD
   /* line 528, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
   #main-wrap #calls-wrapper #calls-content #content-program-detail .countdown-program-closing.closed ul.format-countdown > li .digit-date {
     color: #CCCCCC !important; }
 /* line 537, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+=======
+  /* line 411, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+  #main-wrap #calls-wrapper #calls-content #content-program-detail .countdown-program-closing.closed ul.format-countdown > li .digit-date {
+    color: #CCCCCC !important; }
+/* line 420, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+>>>>>>> 6f677e00c589c199f4fdae41f7f28858e4b78a87
 #main-wrap #calls-wrapper #calls-content #content-program-detail #call-submenu-nav {
   background-color: #F7F7F7;
   -moz-box-shadow: 0px 2px 3px #CCCCCC;
   -webkit-box-shadow: 0px 2px 3px #CCCCCC;
   box-shadow: 0px 2px 3px #CCCCCC; }
+<<<<<<< HEAD
 /* line 543, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
 #main-wrap #calls-wrapper #calls-content #content-program-detail .main-program-detail {
   padding-top: 1.25rem; }
@@ -59940,6 +60010,15 @@ ul.format-countdown > li {
   #main-wrap #calls-wrapper #calls-content #content-program-detail .main-program-detail .call-content-inner * {
     font-size: 0.9375rem; }
 /* line 559, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+=======
+/* line 426, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+#main-wrap #calls-wrapper #calls-content #content-program-detail .main-program-detail {
+  padding-top: 1.25rem; }
+  /* line 432, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+  #main-wrap #calls-wrapper #calls-content #content-program-detail .main-program-detail .call-content-inner * {
+    font-size: 0.9375rem; }
+/* line 442, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+>>>>>>> 6f677e00c589c199f4fdae41f7f28858e4b78a87
 #main-wrap #calls-wrapper #calls-content #content-program-detail .drop-shared-social-program > li {
   padding-left: 1.25rem;
   padding-right: 1.25rem; }
@@ -63481,6 +63560,13 @@ ul.format-countdown > li {
   #main-wrap #pricing-wrapper .pricing-ms-devices {
     display: none; } }
 
+<<<<<<< HEAD
+=======
+/* line 6, ../../resources/assets/sass/material/layout/sections/wall/_wall-main.scss */
+#main-wrap #wall-wrapper #panel-wall-publishing {
+  padding: 0.9375rem; }
+
+>>>>>>> 6f677e00c589c199f4fdae41f7f28858e4b78a87
 /* line 4, ../../resources/assets/sass/material/layout/_errors.scss */
 #main-wrap .app-errors.has-bgimage {
   background: transparent url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/general/errores-bg.jpg") center/cover no-repeat;
