@@ -63805,11 +63805,42 @@ ul.format-countdown > li {
     /* line 119, ../../resources/assets/sass/material/layout/sections/registrationuser/_registration-process-main.scss */
     #main-wrap #registration-user-wrapper .registration-process-border .reg-process-info-box .reg-process-info-title {
       color: black;
-      font-weight: 400;
-      margin: 0; }
-/* line 127, ../../resources/assets/sass/material/layout/sections/registrationuser/_registration-process-main.scss */
+      font-weight: 400; }
+    /* line 125, ../../resources/assets/sass/material/layout/sections/registrationuser/_registration-process-main.scss */
+    #main-wrap #registration-user-wrapper .registration-process-border .reg-process-info-box .reg-process-info-text {
+      margin-bottom: 1.25rem; }
+    /* line 129, ../../resources/assets/sass/material/layout/sections/registrationuser/_registration-process-main.scss */
+    #main-wrap #registration-user-wrapper .registration-process-border .reg-process-info-box .upload-profile-img-main {
+      position: relative;
+      width: 128px;
+      margin-bottom: 1.25rem; }
+      /* line 134, ../../resources/assets/sass/material/layout/sections/registrationuser/_registration-process-main.scss */
+      #main-wrap #registration-user-wrapper .registration-process-border .reg-process-info-box .upload-profile-img-main .upload-profile-img-box {
+        width: 128px;
+        height: 128px;
+        background-color: white;
+        border-radius: 64px;
+        border: 2px dashed #CCCCCC;
+        overflow: hidden; }
+      /* line 147, ../../resources/assets/sass/material/layout/sections/registrationuser/_registration-process-main.scss */
+      #main-wrap #registration-user-wrapper .registration-process-border .reg-process-info-box .upload-profile-img-main .upload-img-icon-circle {
+        position: absolute;
+        bottom: 0;
+        right: 0; }
+    /* line 154, ../../resources/assets/sass/material/layout/sections/registrationuser/_registration-process-main.scss */
+    #main-wrap #registration-user-wrapper .registration-process-border .reg-process-info-box .upload-image-note {
+      display: block;
+      font-size: 0.75rem;
+      color: #AAAAAA; }
+/* line 162, ../../resources/assets/sass/material/layout/sections/registrationuser/_registration-process-main.scss */
 #main-wrap #registration-user-wrapper .reg-content-box {
   padding: 1.875rem 1.25rem; }
+  /* line 165, ../../resources/assets/sass/material/layout/sections/registrationuser/_registration-process-main.scss */
+  #main-wrap #registration-user-wrapper .reg-content-box .registration-next-email-button {
+    margin: 1.25rem 0; }
+/* line 170, ../../resources/assets/sass/material/layout/sections/registrationuser/_registration-process-main.scss */
+#main-wrap #registration-user-wrapper .registration-process-form {
+  margin: 1.25rem 0; }
 
 /* line 5, ../../resources/assets/sass/material/layout/sections/registrationuser/_registration-mail-confirmation.scss */
 #main-wrap #registration-user-wrapper #mail-confirmation .mail-confirmation-text {

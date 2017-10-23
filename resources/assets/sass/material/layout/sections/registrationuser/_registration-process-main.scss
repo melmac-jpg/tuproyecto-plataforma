@@ -119,12 +119,55 @@
 			.reg-process-info-title {
 				color: black;
 				font-weight: 400;
-				margin: 0;
+
+			}
+
+			.reg-process-info-text {
+				margin-bottom: rem-calc(20);
+			}
+
+			.upload-profile-img-main {
+			  position: relative;
+		    width: 128px;
+		    margin-bottom: rem-calc(20);
+
+				.upload-profile-img-box {
+					width: 128px;
+			    height: 128px;
+			    background-color: white;
+			    border-radius: 64px;
+			    border: 2px dashed $iron;
+			    overflow: hidden;
+
+					.upload-profile-img {
+
+					}
+				}
+
+				.upload-img-icon-circle {
+					position: absolute;
+					bottom: 0;
+					right: 0;
+				}
+			}
+
+			.upload-image-note {
+				display: block;
+				font-size: rem-calc(12);
+				color: $base;
 			}
 		}
 	}
 
 	.reg-content-box {
 		padding: rem-calc(30 20);
+
+		.registration-next-email-button {
+			margin: rem-calc(20 0);
+		}
+	}
+
+	.registration-process-form {
+		margin: rem-calc(20 0);
 	}
 }

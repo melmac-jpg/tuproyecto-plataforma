@@ -522,4 +522,37 @@ ul.list-circles-entrepreneurship {
 		}
 	}
 
+	/**
+	* =========================
+	* Styles for app errors section
+	* =========================
+	*/
+
+	#registration-user-wrapper {
+		.registration-process-menu {
+
+			.tab-title {
+				margin-right: rem-calc(40);
+
+				&:last-child {
+					margin-right: 0;
+				}
+
+				.registration-menu-item {
+					border-bottom-color: $secondary-color;
+
+					.registration-steps-number {
+
+						&.registration-check {
+
+							&:before {
+								color: $secondary-color;
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
 }
