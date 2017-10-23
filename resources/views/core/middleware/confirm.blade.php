@@ -1,7 +1,114 @@
 @extends('layout.core.layout')
 
 @section('content')
-<div id="verify-account-section" class="wrapper-signin">
+<div id="registration-user-wrapper" class="wrapper-signin">
+	<div class="row">
+		<div class="mobile-12 columns">
+			<div class="card">
+			    <div class="card-content">
+			      <h3 class="registration-process-title">Crea tu perfil en cuatro pasos</h3>
+			    </div>
+			    <div class="card-tabs registration-process-menu">
+			      <ul class="tabs tabs-fixed-width " data-tab>
+			        <li class="tab tab-title">
+			        	<a class="registration-menu-item" href="#mail-confirmation">
+			        		<span class="registration-circle-number icon-circle"><i class="registration-steps-number number-1 registration-check"></i></span>CONFIRMA TU CORREO
+			        	</a>
+			        </li>
+			        <li class="tab tab-title active">
+			        	<a class="registration-menu-item active" href="#general-user-info">
+			        		<span class="registration-circle-number icon-circle"><i class="registration-steps-number registration-active number-2"></i></span>EDITA TU PERFIL
+			        	</a>
+			        </li>
+			        <li class="tab tab-title">
+			        	<a class="registration-menu-item" href="#social-community-channels">
+			        		<span class="registration-circle-number icon-circle"><i class="registration-steps-number number-3"></i></span>ELIGE TUS CANALES
+			        	</a>
+			        </li>
+			        <li class="tab tab-title">
+			        	<a class="registration-menu-item" href="#entity-creation">
+			        		<span class="registration-circle-number icon-circle"><i class="registration-steps-number number-4"></i></span>CREA UNA ENTIDAD
+			        	</a>
+			        </li>
+			      </ul>
+			    </div>
+			    <div class="card-content tabs-content grey lighten-4">
+
+			      	<section id="mail-confirmation" class="content active">
+
+						<div class="row col-equal-height">
+							<div class="small-12 tablet-4 columns">
+								<div class="registration-process-border">
+									<div class="reg-process-info-box">
+										<small class="reg-process-info-steps">PASO 1 DE 4</small>
+										<h5 class="reg-process-info-title">Confirma tu dirección de correo electrónico</h5>
+									</div>
+
+								</div>
+							</div>
+
+							<div class="small-12 tablet-8 columns">
+								<div class="reg-content-box">
+
+										<p class="mail-confirmation-text">¡Gracias por unirte a nuestra red!</p>
+										<p class="mail-confirmation-text">Confirma tu correo electrónico para tener acceso a las funciones de la plataforma <b>(nombre plataforma)</b>. Un mensaje de confirmación fue enviado a <b>elcorreodelusuario@email.com</b></p>
+										<span class="mail-confirmation-note">* Puedes cambiar tu dirección de correo electrónico y/o reenviar un nuevo mensaje de confirmación.</span>
+
+										<div class="row">
+											<div class="small-12 columns">
+												<form action="">
+													<div class="row">
+														<div class="small-12 columns input-field">
+															<input type="text" id="email_confirm">
+															<label for="email_confirm">Correo electrónico de confirmación</label>
+														</div>
+													</div>
+
+													<input type="submit" class="registration-confirm-email-button button small btn-shadow radius btn-resetc" value="REENVIAR MENSAJE DE CONFIRMACIÓN">
+												</form>
+											</div>
+										</div>
+								</div>
+							</div>
+
+						</div>
+			      	</section>
+
+
+			      	<section id="general-user-info" class="content">
+
+
+						<div class="row col-equal-height">
+							<div class="small-12 tablet-4 columns">
+								<div class="registration-process-general">
+									<div class="reg-process-info-box">
+										<small class="reg-process-info-steps">PASO 2 DE 4</small>
+										<h5 class="reg-process-info-title">Datos generales</h5>
+										<p class="reg-process-info-text"></p>
+									</div>
+
+								</div>
+
+							</div>
+						</div>
+
+
+
+			      	</section>
+
+
+
+
+
+			      	<section id="social-community-channels" class="content">Elige tus canales</section>
+			      	<section id="entity-creation" class="content">Crea una entidad</section>
+			    </div>
+			  </div>
+		</div>
+	</div>
+</div>
+
+{{-- <div id="verify-account-section" class="wrapper-signin">
 	<div class="row">
 		<div class="mobile-12 small-11 tablet-7 medium-5 small-centered columns">
 			<div id="verify-account-content" class="inner-signin panel-info radius">
@@ -49,5 +156,5 @@
 			</div>
 		</div>
 	</div>
-</div>
+</div> --}}
 @stop
