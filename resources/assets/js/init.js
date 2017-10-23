@@ -2410,7 +2410,8 @@ var app = app || {};
                         valid_length = (required) ? (el.value.length > 0) : true,
                         el_validation = el_patterns[1].test(value) ? true : false;
 
-                    var valid = (!el_validation || !valid_length || !_.isBoolean(available)) ? false : available;
+                    available = _.isBoolean(available) ? available : true;
+                    var valid = (!el_validation || !valid_length) ? false : available;
                     if(!valid) {
                         $el.addClass('invalid');
                         $el.removeClass('valid');

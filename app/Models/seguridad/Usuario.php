@@ -41,7 +41,7 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 	 */
 	protected $hidden = ['password', 'remember_token'];
 
-	protected $fillable = ['correo_electronico', 'nombre_usuario', 'nickname_usuario', 'codigo_estado', 'codigo_ciudad', 'password', 'biografia_usuario', 'imagen_usuario', 'codigo_canal_registro', 'profesion_usuario', 'codigo_ciudad', 'telefono_usuario', 'movil_usuario', 'estado_civil', 'barrio_usuario', 'direccion_usuario', 'pagina_web_usuario', 'experiencia_usuario', 'twitter_usuario', 'facebook_usuario', 'linkedin_usuario', 'identificacion_usuario', 'fecha_nacimiento_usuario', 'codigo_clase_usuario'];
+	protected $fillable = ['correo_electronico', 'nombre_usuario', 'nickname_usuario', 'codigo_estado', 'codigo_ciudad', 'password', 'biografia_usuario', 'imagen_usuario', 'codigo_canal_registro', 'profesion_usuario', 'codigo_ciudad', 'telefono_usuario', 'movil_usuario', 'estado_civil', 'barrio_usuario', 'direccion_usuario', 'pagina_web_usuario', 'experiencia_usuario', 'twitter_usuario', 'facebook_usuario', 'linkedin_usuario', 'tipo_identificacion_usuario', 'identificacion_usuario', 'fecha_nacimiento_usuario', 'codigo_clase_usuario'];
 
 	/**
 	 * The attributes nulleables from the model.
@@ -62,7 +62,14 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 	 *
 	 * @var array
 	 */
- 	public static $gender = [1 => 'Hombre', 2  => 'Mujer'];
+ 	public static $typesDocument = [1 => 'Cedula Ciudadanía', 2 => 'Cedula Extranjería', 3 => 'NIT', 4 => 'Tarjeta de Identidad', 5 => 'Pasaporte', 6 => 'Registro Civil', 8 => 'Numero único de identificación'];
+
+ 	/**
+	 * Marital status
+	 *
+	 * @var array
+	 */
+ 	public static $gender = [1 => 'Hombre', 2  => 'Mujer', 3 => 'Prefiero no decirlo'];
 
 	public function isValid($data)
 	{
@@ -343,6 +350,16 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 		$query->whereRaw("trim(lower(nickname_usuario)) != ''");
 		$query->whereNotNull('nickname_usuario');
 
+		return $query->first();
+   	}
+
+   	public static function getUserId($id)
+   	{
+   		$query = Usuario::query();
+		$query->select('usuario.*', 'codigo_persona', 'primer_apellido_persona', 'segundo_apellido_persona', 'genero_persona', DB::raw('trim(lower(nickname_usuario)) as nickname_usuario')
+		);
+		$query->join('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario');
+		$query->whereRaw("usuario.codigo_usuario = $id");
 		return $query->first();
    	}
 

@@ -19,6 +19,7 @@ app || (app = {});
             'id': 0,
             'codigo_persona': 0,
             'nickname_usuario': '',
+            'tipo_identificacion_usuario': '',
             'identificacion_usuario': '',
             'nombre_usuario': '',
             'primer_apellido_persona': '',
@@ -57,7 +58,7 @@ app || (app = {});
             'tipo_usuario': 0,
             'forma_ayuda_mentoria': '',
             'stage_mentoring': 0,
-            'codigo_especialidad': 0
+            'codigo_especialidad': 0,
         },
 
         /**

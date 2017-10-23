@@ -90,10 +90,12 @@ app || (app = {});
                 this.model.idAttribute = 'codigo_usuario';
                 this.model.set({'codigo_usuario': this.model.get('codigo_usuario')},{'silent':true});
 
+                // return to url initial of model
+                this.model.returnToUrlRoot();
+
                 // reference to views
                 this.renderMainImage();
             }
-
         },
 
         /**

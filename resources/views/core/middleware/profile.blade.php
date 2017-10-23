@@ -40,16 +40,16 @@
 
 								<div class="row">
 									<div class="columns tablet-4 input-field">
-										<select name="genero_persona" required data-placeholder="Seleccione género" placeholder="Seleccione género">
-											<option value="" disabled selected>Seleccione género</option>
+										<select name="genero_persona" required data-placeholder="Seleccione" placeholder="Seleccione">
+											<option value="" disabled selected>Seleccione</option>
 											@foreach( App\Usuario::$gender as $key => $value)
 												<option value="{{ $key }}" <%- genero_persona == '{{ $key }}' ? 'selected': ''%>>{{ $value }}</option>
 											@endforeach
 										</select>
-										<label>Género</label>
+										<label>Sexo</label>
 									</div>
 									<div class="columns tablet-4 input-field">
-										<select name="codigo_ciudad" class="browser-default choice-select" required data-placeholder="Seleccione una ubicación">
+										<select name="codigo_ciudad" class="browser-default choice-select" required data-placeholder="Seleccione">
 											<option value=""></option>
 											@foreach( App\Ciudad::getCities() as $city)
 												<option value="{{ $city->key }}" <%- codigo_ciudad == '{{ $city->key }}' ? 'selected': ''%> >{{ $city->value }}</option>
@@ -66,10 +66,10 @@
 								</div>
 
 								<div class="row">
-									<div class="small-12 columns">
+									<div class="tablet-6 columns">
 										<label class="label single">Fecha de nacimiento</label>
 										<div class="row">
-											<div class="mobile-4 tablet-2 columns">
+											<div class="mobile-4 tablet-4 columns">
 												<select name="year" required data-placeholder="{{ Lang::choice('app.year', 1) }}" placeholder="{{ Lang::choice('app.year', 1) }}">
 													<option value="" disabled selected>{{ Lang::choice('app.year', 1) }}</option>
 													@foreach( TuProyecto::getPastYears() as $key => $value)
@@ -77,7 +77,7 @@
 													@endforeach
 												</select>
 											</div>
-											<div class="mobile-4 tablet-2 columns">
+											<div class="mobile-4 tablet-4 columns">
 												<select name="month" required data-placeholder="{{ Lang::choice('app.month', 1) }}" placeholder="{{ Lang::choice('app.month', 1) }}">
 													<option value="" disabled selected>{{ Lang::choice('app.month', 1) }}</option>
 													@foreach( TuProyecto::getMonths() as $key => $value)
@@ -85,7 +85,7 @@
 													@endforeach
 												</select>
 											</div>
-											<div class="mobile-4 tablet-2 end columns">
+											<div class="mobile-4 tablet-4 end columns">
 												<select name="day" required data-placeholder="{{ Lang::choice('app.day', 1) }}" placeholder="{{ Lang::choice('app.day', 1) }}">
 													<option value="" disabled selected>{{ Lang::choice('app.day', 1) }}</option>
 													@for($i = 1; $i <= 31; $i++)
@@ -96,6 +96,24 @@
 										</div>
 									</div>
 								</div>
+
+								@if($institution->identificacion_registro)
+									<div class="row">
+										<div class="columns tablet-4 input-field">
+											<select name="tipo_identificacion_usuario" required data-placeholder="Seleccione" placeholder="Seleccione">
+												<option value="" disabled selected>Seleccione</option>
+												@foreach( App\Usuario::$typesDocument as $key => $value)
+													<option value="{{ $key }}" <%- tipo_identificacion_usuario == '{{ $key }}' ? 'selected': ''%>>{{ $value }}</option>
+												@endforeach
+											</select>
+											<label for="tipo_identificacion_usuario">Tipo de identificación</label>
+										</div>
+										<div class="columns tablet-4 end input-field">
+											<label for="identificacion_usuario">Número de identificación</label>
+											<input type="text" name="identificacion_usuario" id="identificacion_usuario" value="<%- identificacion_usuario %>" required>
+										</div>
+									</div>
+								@endif
 
 								<div class="row">
 									<div class="small-12 tablet-4 medium-3 tablet-centered columns">

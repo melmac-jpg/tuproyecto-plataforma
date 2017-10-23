@@ -29,7 +29,7 @@ class Requirements
         'step/terminos',
         'step/confirmar',
         'usuario/confirmacion/correo',
-        'step/perfil/*',
+        'step/perfil',
         'encuesta/*'
     ];
 

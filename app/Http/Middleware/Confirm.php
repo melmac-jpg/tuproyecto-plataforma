@@ -5,10 +5,6 @@ namespace App\Http\Middleware;
 use Closure;
 use Illuminate\Contracts\Auth\Guard;
 
-use TuProyecto, Auth;
-
-use App\Estado, App\RegistroSesion;
-
 class Confirm
 {
     /**
@@ -31,7 +27,7 @@ class Confirm
         'step/terminos',
         'step/confirmar',
         'usuario/confirmacion/*',
-        'step/perfil/*'
+        'step/perfil'
     ];
 
     /**
@@ -57,7 +53,7 @@ class Confirm
         if ($this->auth->check() && !$this->shouldPassThrough($request) && !$request->ajax())
         {
  			if (empty($this->auth->user()->nombre_usuario) || empty($this->auth->user()->codigo_ciudad) || empty($this->auth->user()->fecha_nacimiento_usuario)) {
-    			return redirect()->route('step.perfil', ['user' => TuProyecto::encryptSrcParams([Auth::user()->codigo_usuario])]);
+    			return redirect()->route('step.perfil');
 			}
         }
         return $next($request);
