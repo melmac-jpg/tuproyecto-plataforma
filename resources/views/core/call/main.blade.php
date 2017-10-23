@@ -178,7 +178,6 @@
 						</div>
 					</div>
 				</div>
-
 				<div id="content-stages-call" class="program-schedule">
 					<div class="row">
 						<div class="small-12 columns">
@@ -196,7 +195,6 @@
 			                                    	<span class="meter meter-progress-stage"></span>
 			                                    </div>
 			                                    <label class="label single text-lg"><%- fase.nombre_fase %></label>
-
 			                                    <span class="date-program">
 				                                    <% if(!permanente_convocatoria) { %>
 				                                    	Cierra el <%- window.moment(fase.fecha_fin_fase, "YYYY-MM-DD").format('D [de] MMMM') %><br><span><%- window.moment(fase.fecha_fin_fase, "YYYY-MM-DD").format('YYYY') %></span>
@@ -211,7 +209,6 @@
 		                    </ul>
 						</div>
 					</div>
-
 					<div class="program-schedule-contents tabs-content">
 						<% _.each(fases, function(fase, index) { %>
 							<%
@@ -223,17 +220,13 @@
 								<div class="row">
 									<div class="small-12 columns">
 										<div class="row">
-											<!-- div class="tablet-2 columns">
-												<label class="label single stage-label-content"><%- index+1 %><sup>a</sup><span class="inst-color-secondary">fase</span></label>
-											</div -->
 											<div class="tablet-12 columns">
 												<h4 class="thin-header dark-text">
-													<p class="sky-blue-text"><%- fase.nombre_fase %></p>
 													<% if(!permanente_convocatoria) { %>
 														<% if( diffStagePrev <= 0 && diffStageNext >= 0 && diffStage > 0 ) { %>
 															<span class="gray-light-text text-lg">(etapa actual)</span>
 														<% } %>
-														{{-- <span class="dark-text">&minus;</span> --}}
+														<span class="dark-text">&minus;</span>
 														<span><%- window.moment(fase.fecha_inicio_fase, 'YYYY-MM-DD').format('LL') %> a <%- window.moment(fase.fecha_fin_fase, 'YYYY-MM-DD').format('LL') %></span>
 													<% } %>
 												</h4>

@@ -14,7 +14,7 @@ body {
 	min-height: 100%;
 	overflow: visible;
 
-	#wrapper-inner-all{
+	#wrapper-inner-all {
 		position: static;
 		min-height: 100%;
 	}
@@ -277,6 +277,21 @@ body {
 	#wall-wrapper {
 		@extend  %wall-main !optional;
 	}
+
+	/**
+	* ==============================
+	* Styles for register user
+	* ==============================
+	*/
+
+	#registration-user-wrapper {
+		@extend %registration-process-main !optional;
+		@extend %registration-mail-confirmation !optional;
+		@extend %registration-general-info !optional;
+	}
+
+
+
 
 	@extend %app-errors !optional;
 

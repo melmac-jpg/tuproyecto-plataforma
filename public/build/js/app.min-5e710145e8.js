@@ -48224,7 +48224,7 @@ app || (app = {});
 
             return this;
         },
-        
+
         /**
         * post data by user confirm
         */
@@ -48245,8 +48245,8 @@ app || (app = {});
             window.Misc.removeSpinner({
                'wrap': this.$el,
                'direct': true
-            });     
-                   
+            });
+
             // response success or error
             var type = resp.success ? 'success' : 'alert',
                 text = resp.success ?

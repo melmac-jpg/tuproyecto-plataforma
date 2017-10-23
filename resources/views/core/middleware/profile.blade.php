@@ -1,6 +1,6 @@
-@extends('layout.core.layout')
+@extends('core.middleware.steps', ['step' => 'profile'])
 
-@section('content')
+@section('step')
 
 <section id="confirm-profile-section" class="wrapper-signin has-bgimage">
 	<script type="text/template" id="step-profile-tpl">

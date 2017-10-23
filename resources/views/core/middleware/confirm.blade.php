@@ -1,53 +1,46 @@
-@extends('layout.core.layout')
+@extends('core.middleware.steps', ['step' => 'confirmation'])
 
-@section('content')
-<div id="verify-account-section" class="wrapper-signin">
-	<div class="row">
-		<div class="mobile-12 small-11 tablet-7 medium-5 small-centered columns">
-			<div id="verify-account-content" class="inner-signin panel-info radius">
-				<div class="row">
-					<div class="small-12 columns">
-						<div class="content-verify-account-inner">
+@section('step')
+	<section id="mail-confirmation" class="content active">
+		<div class="row col-equal-height">
+			<div class="small-12 tablet-4 columns">
+				<div class="registration-process-border">
+					<div class="reg-process-info-box">
+						<small class="reg-process-info-steps">PASO 1 DE 4</small>
+						<h5 class="reg-process-info-title">Confirma tu dirección de correo electrónico</h5>
+					</div>
+				</div>
+			</div>
 
-							<div class="wrap-icon-confirm text-center">
-								<span class="confirm-circle circle-reflex-bottom">
-									<i class="mdi mdi-email"></i>
-								</span>
-							</div>
+			<div class="small-12 tablet-8 columns" id="verify-account-content">
+				<div class="reg-content-box">
+					<p class="mail-confirmation-text">¡Gracias por unirte a nuestra red!</p>
+					<p class="mail-confirmation-text">{!! empty(Auth::user()->correo_electronico) ? trans('app.confirm.mail.empty') : trans('app.confirm.mail', ['mail' => Auth::user()->correo_electronico, 'institution' => App\RegistroSesion::getInstitutionName()]) !!}</b></p>
+					<span class="mail-confirmation-note">* Puedes cambiar tu dirección de correo electrónico y/o reenviar un nuevo mensaje de confirmación.</span>
 
-							<p class="text-center text-md lighter-text">{!! empty(Auth::user()->correo_electronico) ? Lang::get('app.confirm.mail.empty') : Lang::get('app.confirm.mail', ['mail' => Auth::user()->correo_electronico, 'institution' => App\RegistroSesion::getInstitutionName()]) !!}</p>
-
+					<div class="row">
+						<div class="small-12 columns">
 							{!! Form::open(['route' => null, 'id' => 'form-forward-confirm', 'data-abide' => '']) !!}
-								<h6 class="inner-title-modal text-center">¡Actualiza los siguientes datos!</h6>
-								<br/>
-
-								<div class="row">
-									<div class="small-12 columns">
-										<small class="text-center">Puedes cambiar tu dirección de correo electrónico y/o reenviar un nuevo mensaje de confirmación.</small>
-									</div>
-								</div>
 								<div class="row">
 									<div class="small-12 columns input-field">
-										{!! Form::text('correo_electronico', Auth::user()->correo_electronico,
-											array(
-												'required' => 'required',
-												'class' => 'validate',
-												'pattern' => 'email'
-										)) !!}
-										<label for="correo_electronico" data-error="E-mail incorrecto.">E-mail</label>
+										<div class="small-12 columns input-field">
+											{!! Form::text('correo_electronico', Auth::user()->correo_electronico,
+												array(
+													'required' => 'required',
+													'class' => 'validate',
+													'pattern' => 'email'
+											)) !!}
+											<label for="correo_electronico" data-error="E-mail incorrecto.">Correo electrónico de confirmación</label>
+										</div>
 									</div>
 								</div>
-								<div class="row">
-									<div class="small-12 columns">
-										{!! Form::submit('Reenviar confirmación', ['class' => 'button xmedium sky-blue expand btn-shadow radius']) !!}
-									</div>
-								</div>
+
+								{!! Form::submit('REENVIAR MENSAJE DE CONFIRMACIÓN', ['class' => 'registration-confirm-email-button button small btn-shadow radius btn-resetc']) !!}
 							{!! Form::close() !!}
 						</div>
 					</div>
 				</div>
 			</div>
 		</div>
-	</div>
-</div>
+  	</section>
 @stop

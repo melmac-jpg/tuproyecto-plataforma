@@ -1,0 +1,19 @@
+%registration-mail-confirmation {
+
+	#mail-confirmation {
+
+		.mail-confirmation-text {
+			margin-bottom: rem-calc(20);
+		}
+
+		.mail-confirmation-note {
+			display: block;
+			font-size: rem-calc(13);
+			color: $aluminum;
+		}
+
+		.registration-confirm-email-button {
+			margin: rem-calc(20 0);
+		}
+	}
+}
