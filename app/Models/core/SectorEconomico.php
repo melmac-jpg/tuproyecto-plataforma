@@ -29,4 +29,19 @@ class SectorEconomico extends Model
             return $query->get();
         });
     }
+
+    public static function getEconomicSectorsList()
+    {
+        if (Cache::has('_get_economic_sectors')) {
+            return Cache::get('_get_economic_sectors');    
+        }
+
+        return Cache::rememberForever('_get_economic_sectors', function() {
+            $query = SectorEconomico::query();
+            $query->select('codigo_sector_economico', 'nombre_sector_economico');
+            // $query->where('codigo_institucion', RegistroSesion::getInstitution());
+            $query->orderby('nombre_sector_economico', 'asc');            
+            return $query->lists('nombre_sector_economico', 'codigo_sector_economico')->toArray();  
+        });
+    }
 }

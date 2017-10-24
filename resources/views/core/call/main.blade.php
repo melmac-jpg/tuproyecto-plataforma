@@ -178,7 +178,6 @@
 						</div>
 					</div>
 				</div>
-
 				<div id="content-stages-call" class="program-schedule">
 					<div class="row">
 						<div class="small-12 columns">
@@ -196,7 +195,6 @@
 			                                    	<span class="meter meter-progress-stage"></span>
 			                                    </div>
 			                                    <label class="label single text-lg"><%- fase.nombre_fase %></label>
-
 			                                    <span class="date-program">
 				                                    <% if(!permanente_convocatoria) { %>
 				                                    	Cierra el <%- window.moment(fase.fecha_fin_fase, "YYYY-MM-DD").format('D [de] MMMM') %><br><span><%- window.moment(fase.fecha_fin_fase, "YYYY-MM-DD").format('YYYY') %></span>
@@ -211,7 +209,6 @@
 		                    </ul>
 						</div>
 					</div>
-
 					<div class="program-schedule-contents tabs-content">
 						<% _.each(fases, function(fase, index) { %>
 							<%
@@ -228,16 +225,109 @@
 											</div -->
 											<div class="tablet-12 columns">
 												<h4 class="thin-header dark-text">
-													<p class="sky-blue-text"><%- fase.nombre_fase %></p>
-													<% if(!permanente_convocatoria) { %>
+													{{-- <p class="sky-blue-text"><%- fase.nombre_fase %></p> --}}
+													{{-- <% if(!permanente_convocatoria) { %>
 														<% if( diffStagePrev <= 0 && diffStageNext >= 0 && diffStage > 0 ) { %>
 															<span class="gray-light-text text-lg">(etapa actual)</span>
-														<% } %>
+														<% } %> --}}
 														{{-- <span class="dark-text">&minus;</span> --}}
-														<span><%- window.moment(fase.fecha_inicio_fase, 'YYYY-MM-DD').format('LL') %> a <%- window.moment(fase.fecha_fin_fase, 'YYYY-MM-DD').format('LL') %></span>
-													<% } %>
+														{{-- <span><%- window.moment(fase.fecha_inicio_fase, 'YYYY-MM-DD').format('LL') %> a <%- window.moment(fase.fecha_fin_fase, 'YYYY-MM-DD').format('LL') %></span>
+													<% } %> --}}
 												</h4>
 												<div class="scroll-general-v">
+													{{-- Start --}}
+													<div class="program-content-vertical-nav">
+														<ul class="tabs vertical" data-tab>
+														  <li class="tab-title active"><a class="program-content-tabtitle-anchor text-left" href="#panel11">Levantemos capital</a></li>
+														  <li class="tab-title"><a class="program-content-tabtitle-anchor text-left" href="#panel21">Capital semilla</a></li>
+														  <li class="tab-title"><a class="program-content-tabtitle-anchor text-left" href="#panel31">Crédito</a></li>
+														  <li class="tab-title"><a class="program-content-tabtitle-anchor text-left" href="#panel41">inversión</a></li>
+														</ul>
+														<div id="program-tabs-content" class="tabs-content">
+															<div class="content active" id="panel11">
+																<div class="program-content">
+																    <h3 class="program-content-title">Levantemos capital</h3>
+																    <p>Además de servicios especializados que has recibido en Reto 3: ¡Conéctate con tu Asesor!, ser emprendedor/empresario ALDEA, te permitirá tener  la  eventual oportunidad de recibir apoyo financiero para apalancar el crecimiento del negocio, a través del Reto 4: ¡Levantemos Capital! Las fuentes de financiamiento podrán ser de tres tipos y el acceso a cada una de ellas dependerá de las condiciones que establezca cada fuente:</p>
+																    <ul class="program-content-list">
+																    	<Li>Recursos no reembolsables de iNNpulsa Colombia – Convocatoria Capital Semilla</Li>
+																    	<Li>Productos y/o servicios de crédito </Li>
+																    	<Li>Capital a través de diferentes vehículos de inversión y/o ángeles inversionistas.</Li>
+																    </ul>
+																    <h5 class="program-content-subtitle">Condiciones de participación del Cuarto Reto</h5>
+																    <p>Las condiciones específicas de participación en este Reto, dependen de cada una de las fuentes financiamiento a gestionar. </p>
+																    <p class="program-content-footer-note">* Si el empresario o emprendedor incumple con alguna de las condiciones de participación en cualquiera de los 4 retos de Aldea, iNNpulsa Colombia determinará las medidas a tomar en cada caso.</p>
+																</div>
+															</div>
+														  	<div class="content" id="panel21">
+														  		<div class="program-content">
+														    		<h3 class="program-content-title">Capital semilla</h3>
+														    		<p>Recursos no reembolsables de iNNpulsa Colombia – Convocatoria Capital Semilla</p>
+														    		<h5 class="program-content-subtitle">Objetivo</h5>
+														    		<p>La convocatoria de capital semilla, es creada para fortalecer el crecimiento de los emprendedores de los beneficiarios del programa ALDEA, suministrando una fuente de financiación para empresas en etapa semilla, con el fin de catapultar el desarrollo del producto o servicio para suplir las necesidades que el mercado requiere.</p>
+														    		<h5 class="program-content-subtitle">Descripción</h5>
+														    		<p>Esta convocatoria, corresponde a recursos de cofinanciación (no reembolsables) en calidad  de capital semilla a personas jurídicas nacionales privadas que hayan superado los tres primeros retos del Programa Aldea, para el desarrollo de un plan de trabajo que responda a un producto o servicio innovador validado previamente por ALDEA. Esta fuente de financiamiento define, en sus términos de referencia, los requisitos y condiciones de acceso, y su permanencia dependerá, entre otros, de la disponibilidad de recursos.</p>
+														    		<h5 class="program-content-subtitle">¿Qué ofrece?</h5>
+														    		<p>Ofrece recursos de cofinanciación no reembolsables entre $50.000.000 y $120.000.000 para apoyar a los emprendedores en su crecimiento, el tiempo de duración del proyecto es de máximo 12 meses.</p>
+														    		<h5 class="program-content-subtitle">Requisitos:</h5>
+														    		 <ul class="program-content-list">
+															    		<li>Haber superado el Tercer Reto “Conéctate con tu Asesor”, lo que implica haber ejecutado el 100% del plan de trabajo para los casos en que el (los) servicio(s) seleccionado(s) tenga(n) una duración inferior a tres (3) meses o haber ejecutado al menos el 50% del plan de trabajo para el caso en que el (los) servicio(s) seleccionado(s) tenga(n) una duración superior a tres (3) meses. En ambos casos, es indispensable que la empresa o emprendimiento haya recibido una calificación igual o superior a tres (3) puntos en el Tercer Reto, en una tabla de calificación de máximo cinco (5) puntos.</li>
+															    		<li>NO tener más de 4 años de constitución legal a la fecha de postulación al Programa Aldea en el Primer Reto “Conozcámonos” para personas jurídicas.</li>
+															    		<li>Tener ventas anuales iguales o inferiores a $300.000.000 (trescientos millones de pesos M/CTE) en el año inmediatamente anterior o en lo corrido del año en curso, si se trata de empresas que hayan iniciado ventas en el presente año.</li>
+															    	</ul>
+															    	<a class="program-content-link" target="_blank" href="https://www.innpulsacolombia.com/es/oferta/convocatoria-de-capital-semillla-en-el-marco-del-programa-aldea-ccs-17" class="program-content-link">Revisa los términos de referencia de esta convocatoria aquí</a>
+														    	</div>
+														  	</div>
+														  	<div class="content" id="panel31">
+														  		<div class="program-content">
+														    		<h3 class="program-content-title">Crédito</h3>
+														    		<p>Productos y/o Servicios Crédito:</p>
+														    		<h5 class="program-content-subtitle">Objetivo</h5>
+														    		<p>Bancolombia ha diseñado productos y servicios financieros con una propuesta de valor diferenciada para empresas innovadoras para impulsar su crecimiento.</p>
+														    		<h5 class="program-content-subtitle">Descripción:</h5>
+														    		<p>A través de este programa iNNpulsa Colombia, presentará a Bancolombia los emprendimientos y/o empresas que superen el Tercer Reto del Aldea y que cumplan con los requisitos establecidos por Bancolombia para cada uno de los productos y servicios diseñados.</p>
+														    		<h5 class="program-content-subtitle">¿Qué Ofrece?</h5>
+														    		<p>Productos diferenciados  para acompañar a los Emprendedores de Alto Impacto de manera integral en todas sus necesidades:</p>
+														    		<p>Cupo de Sobregiro en cuenta corriente:</p>
+														    		<ul class="program-content-list">
+														    			<li>Producto desde la creación del emprendimiento para atender a necesidades de liquidez.</li>
+														    		</ul>
+														    		<p>Crédito de Emprendimiento de Alto Impacto:</p>
+														    		<ul class="program-content-list">
+														    			<li>Producto para personas jurídicas que llevan seis meses o más generando ventas.</li>
+														    		</ul>
+														    		<h5 class="program-content-subtitle">Requisitos</h5>
+																	<p>Para acceder al Cupo de Sobregiro en cuenta corriente:</p>
+																	<ul class="program-content-list">
+																		<li>Estar creado como persona jurídica.</li>
+																	</ul>
+																	<p>Para aplicar a Crédito de Emprendimiento de Alto Impacto, las empresas deben:</p>
+																	<ul class="program-content-list">
+																		<li>Ser persona Jurídica</li>
+																		<li>Contar con 6 meses de ventas o más.</li>
+																		<li>Contar con un equipo de trabajo con un nivel académico especializado</li>
+																		<li>Contar con un proyecto con crecimiento rápido, rentable y sostenido</li>
+																		<li>Preferiblemente hacer uso intensivo de nuevas tecnologías</li>
+																		<li>Contar con una ventaja competitiva clara</li>
+																		<li>Potencial de ser escalable a nivel global</li>
+																	</ul>
+																	<a class="program-content-link" target="_blank" href="https://www.grupobancolombia.com/wps/portal/empresas/necesidades/empiece-un-negocio/emprendedores-alto-impacto">Obtén mayor información y valida los términos y condiciones aquí</a>
+																	<p>En el marco de esta alianza con Bancolombia, para apoyar el proceso de otorgamiento de crédito a empresarios y emprendedores, iNNpulsa Colombia y el Fondo Nacional de Garantías (FNG) disponen del programa de Garantías Ampliadas para Emprendedores de Alto Impacto iNNpulsa - FNG, un programa donde se busca, mediante la entrega de incentivos, mejorar el acceso al crédito de empresas innovadoras en etapas temprana de desarrollo.</p>
+																	<p>Este programa de garantías ampliadas de crédito ofrece con una cobertura del 70% del valor del crédito por parte del FNG, en donde los recursos que iNNpulsa Colombia le entrega al FNG cubre el 50% de la comisión que cobra el FNG al emprendedor por el servicio de la garantía. De esta manera, el FNG ofrece una cobertura parcial del riesgo de cartera asociado a este segmento percibido como de mayor riesgo crediticio por las instituciones financieras, con lo que espera generar mayor acceso al crédito y reducir el costo financiero a los empresarios y emprendedores.</p>
+																	<h5 class="program-content-subtitle">Programa de Garantías Ampliadas para Emprendedores de Alto Impacto</h5>
+																	<p>En el marco de esta misma alianza, para apoyar el proceso de otorgamiento de crédito a empresarios y emprendedores, iNNpulsa Colombia y el Fondo Nacional de Garantías (FNG) disponen del programa de Garantías Ampliadas para Emprendedores de Alto Impacto iNNpulsa - FNG, un programa donde se busca, mediante la entrega de incentivos, mejorar el acceso alcrédito de empresas innovadoras en etapas temprana de desarrollo</p>
+																	<p>Este programa de garantías ampliadas de crédito ofrece con una cobertura del 70% del valor del crédito por parte del FNG, en donde los recursos que iNNpulsa Colombia le entrega al FNG cubre el 50% de la comisión que cobra el FNG al emprendedor por el servicio de la garantía. De esta manera, el FNG ofrece una cobertura parcial del riesgo de cartera asociado a este segmento percibido como de mayor riesgo crediticio por las instituciones financieras, con lo que espera generar mayor acceso al crédito y reducir el costo financiero a los empresarios y emprendedores.</p>
+														  		</div>
+														  	</div>
+														  	<div class="content" id="panel41">
+														  		<div class="program-content">
+															  		<h3 class="program-content-title">inversión</h3>
+															    	<p>Capital a través de diferentes vehículos de inversión y/o ángeles inversionistas:</p>
+															    	<p>iNNpulsa Colombia a través de sus 5 años de historia ha identificado y mantienen contacto permanente con diferentes actores en el ecosistema de inversión en empresas en etapas tempranas, entre los que se encuentran Ángeles Inversionistas, Vehículos de Inversión, Fondos de Venture Capital y Fondos de Capital Privado. A través del conocimiento de sus tesis de inversión, y de acuerdo con las características de cada empresa / emprendimiento se procederán a realizar las eventuales conexiones.</p>
+															    </div>
+														  	</div>
+														</div>
+													</div>
+													{{-- End --}}
 													<div class="text-md description-stage"><%= fase.descripcion_fase %></div>
 												</div>
 											</div>

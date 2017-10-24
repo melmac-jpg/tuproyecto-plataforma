@@ -55,8 +55,8 @@ class Muro extends Model {
 	 */
    	public static function search()
    	{
-        $query = Muro::query(); 
-		$query->select('muro.*', 'usuario.*', 'muro.codigo_usuario as owner', 'usuariom.nickname_usuario as nickname_reference',		
+        $query = Muro::query();
+		$query->select('muro.*', 'usuario.*', 'muro.codigo_usuario as owner', 'usuariom.nickname_usuario as nickname_reference',
 			DB::raw("usuario.nombre_usuario as nombre_usuario"), DB::raw("usuariom.nombre_usuario as nombre_reference")
 		);
 		$query->join('seguridad.usuario as usuario', 'muro.codigo_usuario', '=', 'usuario.codigo_usuario');
@@ -99,8 +99,8 @@ class Muro extends Model {
         	$join->on('muro.codigo_muro', '=', 'muro_institucion.codigo_muro')
     			->where('muro_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
 				->where('muro_institucion.codigo_estado', '=', Estado::getState('active'));
-      	});	
-		
+      	});
+
 		// Get total posts
    		$total_entries = $query->count();
 
@@ -130,13 +130,13 @@ class Muro extends Model {
 			DB::raw("usuario.nombre_usuario as nombre_usuario"), DB::raw("usuariom.nombre_usuario as nombre_reference")
         );
 		$query->join('seguridad.usuario', 'muro.codigo_usuario', '=', 'usuario.codigo_usuario');
-		
+
 		// User wall
 		$query->leftjoin('seguridad.usuario as usuariom', function($join) {
     		$join->on('muro.codigo_recurso_modulo', '=', 'usuariom.codigo_usuario');
     		$join->where('muro.codigo_modulo', '=', Modulo::getModule('users'));
 		});
-		
+
 		$query->where('muro.codigo_muro', $codigo_muro);
 		return $query->first();
    	}
@@ -145,10 +145,10 @@ class Muro extends Model {
 	 * Global data Wall.
 	 */
 	public static function getGlobalData()
-    {    	
+    {
 		$lastArticles = Contenido::getLastArticles();
     	return [
-			'lastArticles' => $lastArticles    			
+			'lastArticles' => $lastArticles
 		];
     }
 
@@ -175,7 +175,7 @@ class Muro extends Model {
 
 		$object->contador_comentario = $post->contador_comentario;
 		$object->contador_like = $post->contador_like;
-		$object->owner = Auth::user()->codigo_usuario == $post->owner ? true : false;
+		// $object->owner = Auth::user()->codigo_usuario == $post->owner ? true : false;
 
 		$object->url_profile = $post->usuario->getProfileUrl();
 		// Secure srcparams
@@ -205,7 +205,7 @@ class Muro extends Model {
 				if(!$user instanceof Usuario) {
 					throw new Exception("Usuario not found");
 				}
-				
+
 				$data['_url_user_action'] = $wall->usuario->getProfileUrl();
 
 				$data['_subject'] = Lang::get('wall.mail.individual.subject', array('user' => $wall->usuario->nombre_usuario));
@@ -214,7 +214,7 @@ class Muro extends Model {
 
 				$data['comment'] = $wall->texto_muro;
 				$data['url_wall'] = URL::route('usuario.nickname', array('nickname' => $user->nickname_usuario), false);
-				SendEmail::notification($data);	
+				SendEmail::notification($data);
 			}
 
 			// Delete Job

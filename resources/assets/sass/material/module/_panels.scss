@@ -4,21 +4,36 @@
 // ---------------------
 
 //
-// Variables
+// @Variables
 //
 $panel-padding: rem-calc(25 20);
 
-// panel for info
-// --------------
-.panel-info {
-	@include panel( $padding: $panel-padding );
-	border: 0px;
+//
+// @mixins
+//
+// based in foundation panel mixin with the next arguments:
+// $bg:$panel-bg,
+// $padding:$panel-padding,
+// $adjust:$panel-header-adjust,
+// $border:true
+@mixin panel-base($args...) {
+	@include panel($args...);
 	@include box-shadow($panel-shadow);
 	position: relative;
 
 	&.with-title {
 		padding: {
 			top: 0;
+		}
+	}
+
+	&.with-header {
+		.content-header-panel {
+			position: relative;
+			top: -#{nth($panel-padding, 1)};
+			left: -#{nth($panel-padding, 2)};
+			@include box-sizing(content-box);
+			padding: $panel-padding;
 		}
 	}
 
@@ -29,6 +44,7 @@ $panel-padding: rem-calc(25 20);
 			@include side-radius(top, $global-radius);
 		}
 	}
+
 	&.round {
 		@include border-radius($global-rounded);
 
@@ -52,7 +68,7 @@ $panel-padding: rem-calc(25 20);
 		top: 0;
 		left: -#{nth($panel-padding, 2)};
 		width: 100%;
-		line-height: rem-calc(40);
+		line-height: rem-calc(70);
 		padding: {
 			left: nth($panel-padding, 2);
 			right: nth($panel-padding, 2);
@@ -65,8 +81,24 @@ $panel-padding: rem-calc(25 20);
 
 		.icon-title {
 			margin-right: rem-calc(10);
-		}
+			// color: $white;
 
+			&:not(i){
+				background-color: $iron;
+			}
+		}
+	}
+}
+
+// panel for info
+// --------------
+.panel-info {
+	@include panel-base(
+		$padding: $panel-padding,
+		$border: false
+	);
+
+	.title-panel {
 		.edit-field-button {
 			margin: {
 				top: .5em;
@@ -86,75 +118,16 @@ $panel-padding: rem-calc(25 20);
 // panel for content
 // -----------------
 .panel-content {
-	@include panel( $padding: $panel-padding );
-	border: 0px;
-	@include box-shadow($panel-shadow);
-	position: relative;
-
-	&.with-title {
-		padding: {
-			top: 0;
-		}
-	}
-
-	&.with-header {
-		.content-header-panel {
-			position: relative;
-			top: -#{nth($panel-padding, 1)};
-			left: -#{nth($panel-padding, 2)};
-			@include box-sizing(content-box);
-			padding: $panel-padding;
-		}
-	}
-
-	&.radius {
-		@include border-radius($global-radius);
-
-		.title-panel {
-			@include side-radius(top, $global-radius);
-		}
-	}
-	&.round {
-		@include border-radius($global-rounded);
-
-		.title-panel {
-			@include side-radius(top, $global-rounded);
-		}
-	}
-
-	.panel-content:not(.radius):not(.round),
-		.panel-info:not(.radius):not(.round),
-			.panel-detail:not(.radius):not(.round) {
-
-				.title-panel {
-					@include side-radius(top, 0px);
-				}
-			}
+	@include panel-base(
+		$padding: $panel-padding,
+		$border: false
+	);
 
 	.title-panel {
-		@include box-sizing(content-box);
-		position: relative;
-		top: 0;
-		left: -#{nth($panel-padding, 2)};
-		width: 100%;
-		line-height: rem-calc(70);
-		padding: {
-			left: nth($panel-padding, 2);
-			right: nth($panel-padding, 2);
-		}
 		color: $tuatara;
-		background-color: $color-main-wrap-alt;
-		margin: {
-			top: 0px;
-		}
 
 		.icon-title {
-			margin-right: rem-calc(10);
 			color: $white;
-
-			&:not(i){
-				background-color: $iron;
-			}
 		}
 	}
 }
@@ -162,70 +135,14 @@ $panel-padding: rem-calc(25 20);
 // panel for detail
 // ----------------
 .panel-detail {
-	@include panel( $bg: $gray-lighter, $padding: $panel-padding );
-	border: 0px;
-	position: relative;
-
-	&.with-title {
-		padding: {
-			top: 0;
-		}
-	}
-
-	&.with-header {
-		.content-header-panel {
-			position: relative;
-			top: -#{nth($panel-padding, 1)};
-			left: -#{nth($panel-padding, 2)};
-			@include box-sizing(content-box);
-			padding: $panel-padding;
-		}
-	}
-
-	&.radius {
-		@include border-radius($global-radius);
-
-		.title-panel {
-			@include side-radius(top, $global-radius);
-		}
-	}
-	&.round {
-		@include border-radius($global-rounded);
-
-		.title-panel {
-			@include side-radius(top, $global-rounded);
-		}
-	}
-
-	.panel-content:not(.radius):not(.round),
-		.panel-info:not(.radius):not(.round),
-			.panel-detail:not(.radius):not(.round) {
-
-				.title-panel {
-					@include side-radius(top, 0px);
-				}
-			}
+	@include panel-base(
+		$bg: $gray-lighter,
+		$padding: $panel-padding,
+		$border: false
+	);
 
 	.title-panel {
-		@include box-sizing(content-box);
-		position: relative;
-		top: 0;
-		left: -#{nth($panel-padding, 2)};
-		width: 100%;
-		line-height: rem-calc(70);
-		padding: {
-			left: nth($panel-padding, 2);
-			right: nth($panel-padding, 2);
-		}
 		color: $tuatara;
-		background-color: $color-main-wrap-alt;
-		margin: {
-			top: 0px;
-		}
-
-		.icon-title {
-			margin-right: rem-calc(10);
-		}
 	}
 }
 

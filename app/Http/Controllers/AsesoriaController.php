@@ -8,7 +8,7 @@ use App\Http\Controllers\Controller;
 
 use TuProyecto;
 
-use Request, View, Response, Auth, Input, DB, Log, Lang, App;
+use Request, View, Response, Auth, Input, DB, Log, Lang, App, SendEmail;
 
 use App\Asesoria, App\Estado, App\Tag, App\TagAsesoria, App\AsesoriaInstitucion, App\RegistroSesion, App\Usuario, App\Entidad;
 
@@ -71,7 +71,13 @@ class AsesoriaController extends Controller {
             if(!$user instanceof Usuario) {
                 abort(404);
             }
-            $entity = Entidad::where('codigo_usuario', '=', $user_entity)->first();
+
+            $user_mentoring = Usuario::find(Auth::user()->codigo_usuario);
+            if(!$user instanceof Usuario) {
+                abort(404);
+            }
+
+            $entity = Entidad::select('usuario.codigo_usuario','usuario.nombre_usuario','entidad.codigo_entidad')->where('entidad.codigo_usuario', '=', $user_entity)->join('seguridad.usuario','entidad.codigo_usuario','=','usuario.codigo_usuario')->first();
             if(!$entity instanceof Entidad) {
                 App::abort(404);
             }
@@ -113,8 +119,23 @@ class AsesoriaController extends Controller {
 					$questionInstitution->codigo_estado = Estado::getState('active');
 		   			$questionInstitution->save();
 
+		   			// Send notification
+					$data = [];
+					$data['_template'] = 'emails.mentoring.requestprocess';
+					$data['_inst'] = RegistroSesion::getInstitution();
+					$data['_subject'] = 'Solicitud de proceso de acompañamiento';
+					$data['_to'] = $user->correo_electronico;
+					// $data['_to'] = "diego.gomez@me.com";
+					$data['_to_name'] = ucwords(strtolower($user->nombre_usuario));
+					$data['_url_action'] = route('mentoria.preguntas.show', ['pregunta' => sprintf("%s-%s", 'pregunta', $asesoria->codigo_asesoria)]);
+					$data['_requesting'] = ucwords(strtolower($user_mentoring->nombre_usuario));
+					$data['_entity'] = ucwords(strtolower($entity->nombre_usuario));
+					$data['_desc'] = $asesoria->descripcion_asesoria;
+					SendEmail::notification($data);
+
 					// Commit Transaction
 					DB::commit();
+
 					return Response::json(['success' => true, 'codigo_asesoria' => TuProyecto::encryptSrcParams([$asesoria->codigo_asesoria]), 'url_asesoria' => sprintf("%s-%s", 'pregunta', $asesoria->codigo_asesoria)]);
 				}catch(\Exception $e){
 				    DB::rollback();

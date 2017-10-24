@@ -48,7 +48,7 @@
 										</select>
 										<label>Género</label>
 									</div>
-									<div class="columns tablet-8 input-field">
+									<div class="columns tablet-4 input-field">
 										<select name="codigo_ciudad" class="browser-default choice-select" required data-placeholder="Seleccione una ubicación">
 											<option value=""></option>
 											@foreach( App\Ciudad::getCities() as $city)
@@ -56,6 +56,12 @@
 											@endforeach
 										</select>
 										<label>Ciudad</label>
+									</div>
+									<div class="columns tablet-4 input-field">
+										<input type="text" name="nickname_usuario" id="nickname_usuario" value="<%- nickname_usuario %>" pattern="nickname" class="validate change-nickname-profile" data-abide-validator="usernameAvailable" maxlength="15" required>
+										<label for="nickname_usuario">Nickname</label>
+										<span class="nickname-field-message success-text text-sm hidesoft"></span>
+										<span class="nickname-field-path success-text text-sm"><%- window.Misc.urlFull(Route.route('usuario.nickname', {'nickname': !_.isNull(nickname_usuario) ? nickname_usuario : '' })) %></span>
 									</div>
 								</div>
 
@@ -107,7 +113,7 @@
 
 	{{-- Image Profile template --}}
 	<script type="text/template" id="main-image-profile-tpl">
-		<img src="<%- imagen_usuario %>" alt="<%- nickname_usuario %>" title="<%- nickname_usuario %>" class="image-user-profile" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';">
+		<img src="<%- imagen_usuario %>" alt="<%- nickname_usuario %>" title="<%- nickname_usuario %>" class="image-user-profile" onerror="if (this.src != '{{ config('tuproyecto.avatar_image') }}') this.src = '{{ config('tuproyecto.avatar_image') }}';">
 		<% if(owner){ %>
 			<button id="change-image-step-profile" class="edit-photo change-photo icon-circle white xsmall icon-21 circle-shadow">
 				<div class="edit-photo-content">

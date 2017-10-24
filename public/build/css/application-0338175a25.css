@@ -32365,21 +32365,24 @@ img.no-image {
       .card .card-action .icon-circle-active:hover, .card-published-entry .card-action .icon-circle-active:hover, .card-published-entry .card-action-entry .icon-circle-active:hover {
         background-color: #EEEEEE; }
 
-/* line 57, ../../resources/assets/sass/material/module/_cards.scss */
-.card-published-entry .card-user-entry {
-  margin-bottom: 0.9375rem; }
-/* line 61, ../../resources/assets/sass/material/module/_cards.scss */
-.card-published-entry .card-content-entry {
-  padding: 0.9375rem; }
-/* line 66, ../../resources/assets/sass/material/module/_cards.scss */
-.card-published-entry .card-action-entry {
-  padding: 0.9375rem; }
-  /* line 70, ../../resources/assets/sass/material/module/_cards.scss */
-  .card-published-entry .card-action-entry a:not(.btn):not(.btn-large):not(.btn-large):not(.btn-large):not(.btn-floating) {
-    margin-right: 0; }
-/* line 75, ../../resources/assets/sass/material/module/_cards.scss */
-.card-published-entry .card-tags-entry {
-  margin-top: 0.9375rem; }
+/* line 54, ../../resources/assets/sass/material/module/_cards.scss */
+.card-published-entry {
+  margin-bottom: 1.25rem; }
+  /* line 58, ../../resources/assets/sass/material/module/_cards.scss */
+  .card-published-entry .card-user-entry {
+    margin-bottom: 0.9375rem; }
+  /* line 62, ../../resources/assets/sass/material/module/_cards.scss */
+  .card-published-entry .card-content-entry {
+    padding: 0.9375rem; }
+  /* line 67, ../../resources/assets/sass/material/module/_cards.scss */
+  .card-published-entry .card-action-entry {
+    padding: 0.9375rem; }
+    /* line 71, ../../resources/assets/sass/material/module/_cards.scss */
+    .card-published-entry .card-action-entry a:not(.btn):not(.btn-large):not(.btn-large):not(.btn-large):not(.btn-floating) {
+      margin-right: 0; }
+  /* line 76, ../../resources/assets/sass/material/module/_cards.scss */
+  .card-published-entry .card-tags-entry {
+    margin-top: 0.9375rem; }
 
 /* line 5, ../../resources/assets/sass/material/module/_breadcrumbs.scss */
 .breadcrumbs {
@@ -63400,6 +63403,10 @@ ul.format-countdown > li {
   /* line 284, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
   #main-wrap #pricing-wrapper .pricing-ms-devices {
     display: none; } }
+
+/* line 6, ../../resources/assets/sass/material/layout/sections/wall/_wall-main.scss */
+#main-wrap #wall-wrapper #panel-wall-publishing {
+  padding: 0.9375rem; }
 
 /* line 4, ../../resources/assets/sass/material/layout/_errors.scss */
 #main-wrap .app-errors.has-bgimage {

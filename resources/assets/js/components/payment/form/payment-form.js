@@ -9,7 +9,7 @@ import $ from 'jquery';
 import Misc from '../../../helpers/misc.js';
 
 // app components
-import Form from '../../form';
+import Form from '../../containers/form';
 import BillingData from './billing-data';
 import PaymentMode from './payment-mode';
 
