@@ -1,11 +1,11 @@
-import React, { } from 'react';
+import React from 'react';
 import PropTypes from 'prop-types';
-import ProcessImage from 'react-imgpro';
+// import ProcessImage from 'react-imgpro';
 
-const Preload = ({ children, image, width, height, style, ...rest }) => {
+const Preload = ({ children, className, image, width, height, ...props }) => {
 
     return (
-        <div className="preload-shape" style={style}>
+        <div className={`preload-shape ${className}`} {...props} >
             { children ?
                 children
                 :
@@ -22,8 +22,14 @@ const Preload = ({ children, image, width, height, style, ...rest }) => {
 Preload.propTypes = {
     children: PropTypes.element,
     image: PropTypes.string,
-    width: PropTypes.any,
-    height: PropTypes.any
+    width: PropTypes.oneOfType([
+        PropTypes.number,
+        PropTypes.string
+    ]),
+    height: PropTypes.oneOfType([
+        PropTypes.number,
+        PropTypes.string
+    ])
 };
 
 Preload.defaultProps = {

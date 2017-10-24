@@ -1,5 +1,5 @@
 // resources/assets/js/components/account-dropdown.js
-import React, { Component } from "React";
+import React, { Component } from "react";
 import PropTypes from 'prop-types';
 import $ from 'jquery';
 import Misc from '../helpers/misc';

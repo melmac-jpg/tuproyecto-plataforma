@@ -146,6 +146,7 @@ a.content-close {
 
 	&:hover{
 		 @include text-shadow(0px 0px 3px rgba($black, .2));
+		 color: $iron;
 	}
 }
 

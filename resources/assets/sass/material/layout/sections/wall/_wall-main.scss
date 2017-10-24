@@ -1,9 +1,60 @@
 %wall-main {
+
+	// wrapper entries list
 	#wrapper-wall-entries {
 
 	}
 
+	// section to publishing
 	#panel-wall-publishing {
 		padding: rem-calc(15);
+	}
+
+	.content-chosen-publishing {
+		a {
+			&:hover { text-decoration: none; }
+		}
+	}
+
+	.publishing-type-actions {
+
+		.choice-publishing-type {
+			position: relative;
+			display: block;
+			text-align: center;
+			background-color: transparent;
+			color: $gray-base;
+			@include border-radius($global-radius);
+			border: 1px solid $gray-light-alt;
+
+			&:before {
+				content: '';
+				display: block;
+				padding-bottom: 100%;
+				width: 100%;
+				height: 0px;
+			}
+
+			> i {
+				position: absolute;
+				left: 50%;
+				top: 35%;
+				transform: translate(-50%, -50%);
+			}
+
+			> span {
+				display: inline-block;
+				position: absolute;
+				left: 0px;
+				top: 50%;
+				width: 100%;
+				margin-top: 10px;
+			}
+
+			&:hover, &.active {
+				background-color: $gray-light-alt;
+				color: $gray-dark;
+			}
+		}
 	}
 }
