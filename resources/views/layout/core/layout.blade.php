@@ -8,7 +8,7 @@
 
 	<link rel="stylesheet" href="{{ elixir('css/vendor.min.css') }}">
 
-	@if( !in_array(Request::segment(1), ['muro', 'foro']) )
+	@if( !in_array(Request::segment(1), ['comunidad', 'foro']) )
 		<link rel="stylesheet" href="{{ elixir('css/application.css') }}">
 	@else
 		<link rel="stylesheet" href="{{ elixir('css/app.css') }}">

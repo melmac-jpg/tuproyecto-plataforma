@@ -20,7 +20,8 @@ app || (app = {});
         events: {
         	'submit #form-step-profile': 'onStore',
             'click #change-image-step-profile': 'onChangeImage',
-            'change .choice-filter-class': 'onChangeClass'
+            'change .choice-filter-class': 'onChangeClass',
+            'change .change-nickname-profile': 'onChangeNickname'
         },
         parameters: {
            //
@@ -63,7 +64,7 @@ app || (app = {});
             this.listenTo( this.model, 'change:codigo_usuario' , this.render );
             this.listenTo( this.model, 'change:imagen_usuario', this.renderMainImage );
 
-            // this.listenTo( this.model, 'request', this.loadSpinner );
+            this.listenTo( this.model, 'request', this.loadSpinner );
             this.listenTo( this.model, 'sync', this.responseServer );
 
             // Events Listener custome
@@ -77,17 +78,13 @@ app || (app = {});
         render: function() {
 
             var attributes = this.model.toJSON();
-
-            if(this.model.get('tipo_usuario') == window._tp.typeUser['person']){
-                this.$el.html( this.template(attributes) );
-
-            }else if(this.model.get('tipo_usuario') == window._tp.typeUser['entity']){
-                this.$el.html( this.templateEntity(attributes) );
-            }
+            this.$el.html( this.template(attributes) );
 
             // Initialize attributes
+            this.$usernameMessage = this.$('.nickname-field-message');
+            this.$usernamePath = this.$('.nickname-field-path');
 
-            // overwrite model id attribute
+            // Overwrite model id attribute
             if( this.model.changed.codigo_usuario !== undefined ) {
                 // Overwrite id attribute of the model
                 this.model.idAttribute = 'codigo_usuario';
@@ -125,7 +122,7 @@ app || (app = {});
 
             // trigger libraries
             if( _.has($.fn, 'foundation') ){
-                this.$el.foundation('abide');
+                $(document).foundation('abide', 'reflow');
             }
 
             // reload plugins
@@ -189,6 +186,30 @@ app || (app = {});
                         }
                     }
                 })(this.configAlert, resp, this)
+            });
+        },
+
+        /**
+        * change nickname validate
+        */
+        onChangeNickname: function (e) {
+            e.preventDefault();
+
+            var _this = this,
+                data = { nickname: $(e.currentTarget).val() };
+
+            $.get( window.Misc.urlFull(Route.route('usuario.usernameavailable')), data, function (resp) {
+                $(e.currentTarget).data( 'available', resp.success );
+
+                // Message
+                _this.$usernameMessage.removeClass('success-text alert-text hidesoft');
+                _this.$usernameMessage.addClass(resp.success ? 'success-text' : 'alert-text');
+                _this.$usernameMessage.html(resp.message);
+
+                // Path
+                _this.$usernamePath.removeClass('success-text alert-text hidesoft');
+                _this.$usernamePath.addClass(resp.success ? 'success-text' : 'alert-text');
+                _this.$usernamePath.html(resp.path);
             });
         },
 

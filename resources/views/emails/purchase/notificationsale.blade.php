@@ -5,13 +5,15 @@
 		<h1>Vendiste ¡Buen trabajo!<h1>
 		<br>
 		 	<img src="{{{ $_image_product }}}" alt="" style=" width: 70px; height: 70px;"/>
-		<br>	
+		<br>
 		 	<h4 class="clean-header sky-blue-text">{{{ $_name_product }}}</h4>
-		<br>	  
-			<span class="light-text text-md">Cantidad: </span><span class="dark-text text-lg">{{{ $_product_unit }}}</span>
+		@if(isset($_product_unit) && $_product_unit > 0)
+		<br>
+			<span class="light-text text-md">Cantidad: </span>
+			<span class="dark-text text-lg">{{{ $_product_unit }}}</span>
+		@endif
 		<br>
 			<span class="dark-text text-lg">$ {{{ $_total_value_purchase }}}</span>
-			{{-- <span class="dark-text text-lg">{{{ $_total_value_points }}} <em class="light-text">puntos</em></span> --}}
 		<br>
 		<h3 class="clean-header sky-blue-text">Pago</h3>
 		<span class="dark-text text-lg">{{{ $_payment }}}</span>
@@ -25,5 +27,5 @@
 		<span class="dark-text text-lg">{{{ $_email_purchaser }}}</span>
 		<br>
 		<span class="dark-text text-lg">{{{ $_phones_purchaser }}}</span>
-	</p>	
+	</p>
 @stop

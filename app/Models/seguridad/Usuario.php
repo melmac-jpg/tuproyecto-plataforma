@@ -67,13 +67,19 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 	public function isValid($data)
 	{
 		$rules = [
-			'nombre_usuario' => 'required|max:250',
+			'nombre_usuario' => 'max:250',
 			'correo_electronico' => 'email|unique:pgsql.seguridad.usuario'
 		];
 
 		$validator = Validator::make($data, $rules);
 		if ($validator->passes()) {
-			return true;
+            // Valid lower mails
+            $user = $this->getUserMail($data['correo_electronico']);
+            if($user instanceof Usuario) {
+                $this->errors = trans('validation.unique', ['attribute' => $data['correo_electronico']]);
+                return false;
+            }
+            return true;
 		}
 		$this->errors = $validator->errors();
 		return false;
@@ -386,7 +392,6 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 
 	public static function store($data)
 	{
-		DB::beginTransaction();
 		try
 		{
 			$user = new Usuario;
@@ -394,70 +399,37 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 			if (!$user->isValid($data)) {
 				throw new \Exception($user->errors);
 			}
+
 			// User
 			$user->fill($data);
 			$user->codigo_estado = Estado::getState('confirm');
-			if(isset($data['typeuser']) && $data['typeuser'] == Usuario::typeUser('entity')){
-				$user->tipo_usuario = Usuario::typeUser('entity');
-			}else{
-				$user->tipo_usuario = Usuario::typeUser('person');
-			}
-			// Valid requiere validation confirm email
-			if(!RegistroSesion::getConfirmEmail()) {
-				$user->codigo_estado = Estado::getState('active');
-			}
-
+			$user->tipo_usuario = Usuario::typeUser('person');
 			// Validate unique nickname
-			$username = TuProyecto::unwantedCharacters($data['nombre_usuario']);
-			$usernickname= Usuario::validateNinckname(str_slug(str_limit($username, 16), ""));
-			$user->nickname_usuario = $usernickname;
+			if(isset($data['nombre_usuario']) && !empty($data['nombre_usuario'])) {
+				$nickname_usuario = Usuario::validateNinckname(str_slug(str_limit($data['nombre_usuario'], 16), ""));
+				$user->nickname_usuario = $nickname_usuario;
+			}
 			$user->save();
 
 			// User institution
 			$userInstitution = UsuarioInstitucion::getUserInstitution($user->codigo_usuario);
 
-			if(isset($data['typeuser']) && $data['typeuser'] == Usuario::typeUser('entity'))
-			{
-				$entity = new Entidad;
-				// Basic data validate
-				if (!$entity->isValidRegister($data)) {
-					throw new \Exception($entity->errors);
-				}
-
-				// Entity
-				$entity->codigo_usuario = $user->codigo_usuario;
-		   		$entity->seg_codigo_usuario = $user->codigo_usuario;
-				$entity->save();
-
-				//Data Entity
-	   			$dataEntity = new DatoEntidad;
-	            $dataEntity->codigo_usuario_institucion = $userInstitution->codigo_usuario_institucion;
-				$dataEntity->codigo_privacidad_contenido = PrivacidadContenido::getPrivacy('public');
-				$dataEntity->codigo_estado = Estado::getState('active');
-				$dataEntity->save();
-
-			}else{
-				$person = new Persona;
-				// Basic data validate
-				if (!$person->isValid($data)) {
-					throw new \Exception($person->errors);
-				}
-				// Person
-				$person->fill($data);
-				$person->codigo_usuario = $user->codigo_usuario;
-				$person->save();
+			// Basic person validate
+			$person = new Persona;
+			if (!$person->isValid($data)) {
+				throw new \Exception($person->errors);
 			}
+			// Person
+			$person->fill($data);
+			$person->codigo_usuario = $user->codigo_usuario;
+			$person->save();
 
 			// User institution
 			UsuarioInstitucion::getUserInstitution($user->codigo_usuario);
 
-			// Commit Transaction
-			DB::commit();
 			// Return
 			return $user;
 		}catch(\Exception $e){
-		    DB::rollback();
-		    Log::error($e->getMessage());
 			throw new \Exception($e->getMessage());
 		}
 	}
@@ -552,29 +524,24 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 		$data = [];
 		$data['_template'] = 'emails.user.acceptinvitation';
 
-		$data['_subject'] = Lang::get('user.mail.acceptinvitation.subject');
+		$data['_subject'] = trans('user.mail.acceptinvitation.subject');
 		$data['_to'] = $user->correo_electronico;
 		$data['_to_name'] = $user->nombre_usuario;
 
-		$data['change_password'] = Lang::get('user.mail.acceptinvitation.password', ['password' => $password]);
+		$data['change_password'] = trans('user.mail.acceptinvitation.password', ['password' => $password]);
 		SendEmail::notification($data);
    	}
 
-   	public static function sendConfirmacionEmail(Usuario $user)
+   	public function sendConfirmacionEmail()
    	{
-   		$userInstitution = UsuarioInstitucion::getUserInstitution($user->codigo_usuario);
-
    		// Mail notification
 		$data = [];
 		$data['_template'] = 'emails.user.confirmmail';
+		$data['_subject'] = trans('app.confirm.mail.subject');
+		$data['_to'] = $this->correo_electronico;
+		$data['_url_action'] = URL::route('usuario.confirmacion', ['email' => TuProyecto::encryptSrcParams([$this->correo_electronico])], false);
 
-		$data['_subject'] = Lang::get('app.confirm.mail.subject', ['user' => $user->nombre_usuario]);
-		$data['_to'] = $user->correo_electronico;
-		$data['_to_name'] = $user->nombre_usuario;
-		$data['_url_action'] = URL::route('usuario.confirmacion',['email' => $user->correo_electronico], false);
-
-		$data['body'] = Lang::get('app.confirm.mail.body');
-
+		$data['body'] = trans('app.confirm.mail.body');
 		SendEmail::notification($data);
    	}
 

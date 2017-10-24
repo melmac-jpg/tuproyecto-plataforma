@@ -8,7 +8,7 @@ use App\Http\Controllers\Controller;
 
 use TuProyecto;
 
-use Request, Redirect, View, Response, Auth, App, Input, DB, Lang, Session, Validator, Log, Cache, Config;
+use Request, Redirect, View, Response, Auth, App, Input, DB, Session, Validator, Log, Cache, Config;
 
 use App\Usuario, App\RegistroSesion, App\Estado, App\UsuarioInstitucion, App\RolUsuarioInstitucion, App\RolInstitucion, App\Persona, App\Entidad, App\DatoEntidad, App\ClaseEmprendimiento, App\PrivacidadContenido, App\Rol;
 
@@ -55,69 +55,43 @@ class UsuarioController extends Controller {
 	 */
 	public function store()
 	{
+		// Basic data validate
 		$data = Input::all();
 		$user = new Usuario;
-		$type = Input::has('typeuser') && Input::get('typeuser') == Usuario::typeUser('person') ? 'person' : 'entity';
-
-		// Basic data validate
 		if ($user->isValid($data)) {
 			// Advanced data validation
-			$validator = Validator::make(Input::all(), array(
+			$validator = Validator::make(Input::all(), [
 				'password' => 'required|alpha_num|min:8|confirmed'
-			));
+			]);
 
 			if($validator->fails()) {
-        		return redirect()->route('register', ['type' => $type])->with('register_open', 'data-openauto')->withErrors($validator->errors())->withInput();
+        		return redirect()->route('register')->with('register_open', 'data-openauto')->withErrors($validator->errors())->withInput();
 			}
 
+			DB::beginTransaction();
 			try{
-				$user = Usuario::store(Input::all());
-				if(RegistroSesion::getConfirmEmail()) {
-					Usuario::sendConfirmacionEmail($user);
+				$user = Usuario::store($data);
+				if( !$user instanceof Usuario ) {
+					throw new \Exception("Error creando usuario");
 				}
-			}catch(\Exception $e){
-				Log::error($e->getMessage());
-				return redirect()->route('register', ['type' => $type])->with('register_open', 'data-openauto')->withErrors(Lang::get('app.exception'))->withInput();
-			}
-			// Login User
-        	Auth::loginUsingId($user->codigo_usuario);
-			return Redirect::intended(RegistroSesion::getInstitutionHome());
-		}
-		return redirect()->route('register', ['type' => $type])->with('register_open', 'data-openauto')->withErrors($user->errors)->withInput();
-	}
 
-	/**
-	 * Verify Email
-	 *
-	 * @return Response
-	 */
-	public function verifyEmail()
-	{
-		if (Request::ajax()) {
+				// Send mail confirmation
+				$user->sendConfirmacionEmail();
 
-			try {
-				if(Input::has('email'))
-				{
-					$user = Usuario::getUserMail(Input::get('email'));
-					if($user instanceof Usuario)
-					{
-						$lastname = '';
-						if($user->tipo_usuario == Usuario::typeUser('person')) {
-							$person = Persona::where('codigo_usuario', $user->codigo_usuario)->first();
-							$lastname = $person->primer_apellido_persona;
-						}
+				// Commit Transaction
+				DB::commit();
 
-						return Response::json(['success' => true, 'labelname' => $user->nombre_usuario, 'labellastname' => $lastname]);
-					}
-					return Response::json(['success' => false]);
-				}
-				return Response::json(['success' => false, 'errors' => 'email no valido']);
-			}catch(\Exception $e){
-				Log::error($e->getMessage());
-				return Response::json(['success' => false, 'errors' => trans('app.exception')]);
+				// Login User
+	        	Auth::loginUsingId($user->codigo_usuario);
+				return Redirect::intended(RegistroSesion::getInstitutionHome());
+
+			}catch(\Exception $e) {
+				DB::rollback();
+				Log::error(sprintf('%s:%s', 'UsuarioController store', $e->getMessage()));
+				return redirect()->route('register')->with('register_open', 'data-openauto')->withErrors(trans('app.exception'))->withInput();
 			}
 		}
-    	App::abort(404);
+		return redirect()->route('register')->with('register_open', 'data-openauto')->withErrors($user->errors)->withInput();
 	}
 
 	/**
@@ -156,30 +130,31 @@ class UsuarioController extends Controller {
 			// Decrypt src-params
 			list($codigo_usuario) = TuProyecto::decryptSrcParams($id);
 			if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
-				App::abort(403);
+				abort(403);
 			}
 
+			// User
 			$user = Usuario::find($codigo_usuario);
 			if(!$user instanceof Usuario) {
-    			App::abort(404);
+    			abort(404);
 			}
 
-			$data = Input::all();
+			// Person
 			$person = Persona::where('codigo_usuario', $user->codigo_usuario)->first();
 			if(!$person instanceof Persona) {
-    			App::abort(404);
+    			abort(404);
 			}
-
-
+			$data = Input::all();
 			if ($user->isValidUpdate($data)) {
-
 				// Validate user update
 				if(Auth::user()->codigo_usuario === $user->codigo_usuario) {
 					DB::beginTransaction();
 		        	try {
+		        		// User
 						$user->fill($data);
 			   			$user->save();
 
+			   			// Person
 			   			$person->fill($data);
 						$person->save();
 
@@ -193,15 +168,81 @@ class UsuarioController extends Controller {
 			   			return Response::json($response);
 					}catch(\Exception $e){
 					    DB::rollback();
-						Log::error($e->getMessage());
-						return Response::json(['success' => false, 'errors' => Lang::get('app.exception')]);
+						Log::error(sprintf('%s:%s', 'UsuarioController update', $e->getMessage()));
+						return Response::json(['success' => false, 'errors' => trans('app.exception')]);
 					}
 				}
-				App::abort(403);
+				abort(403);
 			}
 			return Response::json(['success' => false, 'errors' => $user->errors]);
 		}
-    	App::abort(404);
+    	abort(404);
+	}
+
+	/**
+	 * Verify Email
+	 *
+	 * @return Response
+	 */
+	public function verifyEmail()
+	{
+		if (Request::ajax()) {
+			try {
+				if(Input::has('email'))
+				{
+					$user = Usuario::getUserMail(Input::get('email'));
+					if($user instanceof Usuario)
+					{
+						$lastname = '';
+						if($user->tipo_usuario == Usuario::typeUser('person')) {
+							$person = Persona::where('codigo_usuario', $user->codigo_usuario)->first();
+							$lastname = $person->primer_apellido_persona;
+						}
+
+						return Response::json(['success' => true, 'labelname' => $user->nombre_usuario, 'labellastname' => $lastname]);
+					}
+					return Response::json(['success' => false]);
+				}
+				return Response::json(['success' => false, 'errors' => 'email no valido']);
+			}catch(\Exception $e){
+				Log::error($e->getMessage());
+				return Response::json(['success' => false, 'errors' => trans('app.exception')]);
+			}
+		}
+    	abort(404);
+	}
+
+	/**
+	 * Verify username available
+	 *
+	 * @return Response
+	 */
+	public function usernameAvailable()
+	{
+		if (Request::ajax()) {
+			// Path
+			$path = route('usuario.nickname', ['nickname' => Input::get('nickname')]);
+
+			// Validate nickname
+			$rules = [
+				'nickname' => 'regex:/^[a-zA-Z0-9_-]{0,15}$/'
+			];
+			$validator = Validator::make(['nickname' => trim(Input::get('nickname'))], $rules);
+			if (!$validator->passes()) {
+				return Response::json(['success' => false, 'message' => "Utiliza sólo letras, números y '_ -'", 'path' => $path]);
+			}
+
+			// Validate user
+			$user = Usuario::getUser(Input::get('nickname'));
+			if($user instanceof Usuario) {
+				if(Auth::user()->codigo_usuario == $user->codigo_usuario) {
+					return Response::json(['success' => true, 'message' => '¡Este/a eres tú!', 'path' => $path]);
+				}
+				return Response::json(['success' => false, 'message' => 'Este nombre de usuario ya está registrado', 'path' => $path]);
+			}
+			return Response::json(['success' => true, 'message' => '¡Disponible!', 'path' => $path]);
+		}
+    	abort(404);
 	}
 
 	/**
@@ -243,6 +284,7 @@ class UsuarioController extends Controller {
 	public function sendMailConfirmation()
 	{
 		if (Request::ajax()) {
+			DB::beginTransaction();
         	try {
         		$user = Usuario::getUserMail(Input::get('correo_electronico'));
         		if( !$user instanceof Usuario || ($user instanceof Usuario && $user->codigo_usuario == Auth::user()->codigo_usuario) ) {
@@ -252,18 +294,23 @@ class UsuarioController extends Controller {
 	        		$user->correo_electronico = Input::get('correo_electronico');
 	        		$user->save();
 
-	        		// Send mail confirmation
-					Usuario::sendConfirmacionEmail($user);
-		   			return Response::json(['success' => true, 'message' => Lang::get('app.confirm.mail.success', ['mail' => $user->correo_electronico])]);
+					// Send mail confirmation
+					$user->sendConfirmacionEmail();
+
+					// Commit Transaction
+					DB::commit();
+		   			return Response::json(['success' => true, 'message' => trans('app.confirm.mail.success', ['mail' => $user->correo_electronico])]);
         		}
-	   			return Response::json(['success' => false, 'errors' => Lang::get('validation.unique', ['attribute' => 'Correo electronico'])]);
+
+        		DB::rollback();
+	   			return Response::json(['success' => false, 'errors' => trans('validation.unique', ['attribute' => 'Correo electronico'])]);
 			}catch(\Exception $e){
 			    DB::rollback();
 				Log::error($e->getMessage());
-				return Response::json(['success' => false, 'errors' => Lang::get('app.exception')]);
+				return Response::json(['success' => false, 'errors' => trans('app.exception')]);
 			}
 		}
-    	App::abort(404);
+    	abort(404);
 	}
 
 	/**
@@ -271,11 +318,17 @@ class UsuarioController extends Controller {
 	 *
 	 * @return Response
 	 */
-	public function confirmAccount()
+	public function confirmAccount($correo_electronico)
 	{
-		$user = Usuario::getUserMail(Input::get('email'));
+		// Decrypt src-params
+        list($correo_electronico) = TuProyecto::decryptSrcParams($correo_electronico);
+        if(!$correo_electronico) {
+       		abort(403);
+        }
+
+		$user = Usuario::getUserMail($correo_electronico);
 		if(!$user instanceof Usuario) {
-			App::abort(404);
+			abort(403);
 		}
 
 		DB::beginTransaction();
@@ -291,6 +344,8 @@ class UsuarioController extends Controller {
 				// Login user
 				Auth::loginUsingId($user->codigo_usuario);
 			}
+
+			DB::rollback();
 			return redirect()->intended(RegistroSesion::getInstitutionHome());
 		}catch(\Exception $e){
 			DB::rollback();
@@ -310,7 +365,7 @@ class UsuarioController extends Controller {
 		// Decrypt src-params
 		list($codigo_usuario) = TuProyecto::decryptSrcParams($id);
 		if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
-			App::abort(403);
+			abort(403);
 		}
         $user = Usuario::find($codigo_usuario);
         if(!$user instanceof Usuario) {
@@ -333,7 +388,7 @@ class UsuarioController extends Controller {
             }catch(\Exception $e){
                 DB::rollback();
                 Log::error($e->getMessage());
-                return response()->json(['success' => false, 'errors' => Lang::get('app.exception')]);
+                return response()->json(['success' => false, 'errors' => trans('app.exception')]);
             }
         }
         abort(403);
@@ -353,7 +408,7 @@ class UsuarioController extends Controller {
 				// Decrypt src-params
 				list($codigo_usuario) = TuProyecto::decryptSrcParams($id);
 				if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
-					App::abort(403);
+					abort(403);
 		 		}
 		 		$user = Usuario::select('usuario.*', 'codigo_persona', 'primer_apellido_persona', 'segundo_apellido_persona', 'genero_persona', 'estado_civil_persona','forma_ayuda_mentoria')
 		 			->leftJoin('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario')
@@ -366,7 +421,7 @@ class UsuarioController extends Controller {
 		}
 
 		if(!$user instanceof Usuario) {
-            App::abort(404);
+            abort(404);
 		}
 
 		if (Request::ajax()) {

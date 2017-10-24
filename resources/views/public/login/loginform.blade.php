@@ -71,7 +71,7 @@
 				</div>
 				<div class="row">
 					<div class="small-12 columns">
-						{!! Form::submit(Lang::get('app.login'), array('class' => 'button xmedium sky-blue expand btn-lowerc btn-shadow radius')) !!}
+						{!! Form::submit(Lang::get('app.login'), ['class' => 'button xmedium sky-blue expand btn-lowerc btn-shadow radius']) !!}
 					</div>
 				</div>
 				<div class="row">
