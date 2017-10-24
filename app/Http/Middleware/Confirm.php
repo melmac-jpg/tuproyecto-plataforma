@@ -30,8 +30,8 @@ class Confirm
         'privacidad',
         'step/terminos',
         'step/confirmar',
-        'usuario/confirmacion/correo',
-        'confirmar/*'
+        'usuario/confirmacion/*',
+        'step/perfil/*'
     ];
 
     /**
@@ -56,19 +56,9 @@ class Confirm
     {
         if ($this->auth->check() && !$this->shouldPassThrough($request) && !$request->ajax())
         {
-    		switch ($this->auth->user()->tipo_usuario) {
-    			case $this->auth->user()->typeUser('person'):
-       	 			if (empty($this->auth->user()->nombre_usuario) || empty($this->auth->user()->codigo_ciudad) || empty($this->auth->user()->fecha_nacimiento_usuario)) {
-            			return redirect()->route('confirmar.persona', ['id-user' => TuProyecto::encryptSrcParams([Auth::user()->codigo_usuario])]);
-   					}
-    			break;
-
-    			case $this->auth->user()->typeUser('entity'):
-       	 			if (empty($this->auth->user()->nombre_usuario)) {
-            			return redirect()->route('confirmar.entidad', ['id-user' => TuProyecto::encryptSrcParams([Auth::user()->codigo_usuario])]);
-					}
-				break;
-    		}
+ 			if (empty($this->auth->user()->nombre_usuario) || empty($this->auth->user()->codigo_ciudad) || empty($this->auth->user()->fecha_nacimiento_usuario)) {
+    			return redirect()->route('step.perfil', ['user' => TuProyecto::encryptSrcParams([Auth::user()->codigo_usuario])]);
+			}
         }
         return $next($request);
     }

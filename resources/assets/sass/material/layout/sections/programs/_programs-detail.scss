@@ -361,6 +361,123 @@
 					.content-close {
 						font-size: rem-calc(30);
 					}
+
+					.program-content-vertical-nav {
+
+						.tabs {
+
+							&.vertical {
+								width: 30%;
+    						display: table-cell;
+							}
+
+							.tab-title {
+
+								.program-content-tabtitle-anchor {
+									background-color: $gray-lighter;
+									color: $monsoon;
+									border-bottom: none;
+									font-size: rem-calc(15);
+									border-left: 4px solid $gray-lighter;
+									padding-left: rem-calc(22);
+
+									&:hover {
+										background-color: $white;
+										color: $tuatara;
+										border-bottom: none;
+										border-left: 2px solid $sky-blue;
+										padding-left: rem-calc(24);
+									}
+								}
+
+								&.active {
+									.program-content-tabtitle-anchor {
+										background-color: $white;
+										font-weight: 700;
+										color: $black;
+										border-bottom: none;
+										border-left: 4px solid $sky-blue;
+										padding-left: rem-calc(22);
+
+									}
+								}
+							}
+						}
+
+						@media #{$mobile-only}, #{$small-only} {
+							.tabs {
+								&.vertical {
+									width: 100%;
+									display: block;
+								}
+							}
+						}
+
+						#program-tabs-content {
+							width: auto;
+							display: table-cell;
+
+							.content {
+								box-shadow: none;
+								padding: 0;
+
+								.program-content {
+									padding-left: rem-calc(80);
+
+									.program-content-title {
+										font-size: rem-calc(32);
+										color: $sky-blue;
+										font-weight: 200;
+										margin-bottom: rem-calc(35);
+									}
+
+									.program-content-list {
+										color: $black;
+										font-size: rem-calc(14);
+										margin: rem-calc(0 0 50 30);
+
+										> li {
+											margin-bottom: 11px;
+										}
+									}
+
+									.program-content-subtitle {
+										color: $black;
+										margin-top: 40px;
+
+									}
+
+									.program-content-link {
+									  margin-bottom: 20px;
+  									display: block;
+									}
+
+									.program-content-footer-note {
+										font-size: rem-calc(13);
+										color: $jumbo;
+									}
+								}
+
+								@media #{$tablet-only}, #{$medium-only} {
+
+									.program-content {
+										padding-left: rem-calc(30);
+									}
+								}
+
+								@media #{$mobile-only}, #{$small-only} {
+
+									.program-content {
+										padding: rem-calc(50 20 0);
+
+										.program-content-list {
+											margin-left: rem-calc(18);
+										}
+									}
+								}
+							}
+						}
+					}
 				}
 			}
 		}

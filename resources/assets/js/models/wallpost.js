@@ -12,7 +12,7 @@ app || (app = {});
     app.WallPostModel = Backbone.Model.extend({
 
         urlRoot: function () {
-            return window.Misc.urlFull( Route.route('muro.index') );
+            return window.Misc.urlFull( Route.route('comunidad.index') );
         },
         idAttribute: 'codigo_muro',
         defaults: {

@@ -41,8 +41,8 @@ const fetchEntries = (data = {}, params = {}) => {
 
     return {
         [CALL_API]: {
-            types: [ENTRIES_REQUEST, ENTRIES_SUCCESS, ENTRIES_FAILURE],
-            endpoint: laroute.route('foro.index', {...params}),
+            types: [ ENTRIES_REQUEST, ENTRIES_SUCCESS, ENTRIES_FAILURE ],
+            endpoint: laroute.route('api.comunidad.index', {...params}),
             data: restData,
             meta: { csrftoken }
         }
@@ -109,7 +109,11 @@ export const actionCreators = {
         const pageActions = composables({ listId: LIST_ID });
 
         const promise = dispatch(createEntry(
-            {'csrftoken': wall.csrftoken, ...form[nameForm]}
+            {
+                'csrftoken': wall.csrftoken,
+                '_token': wall.csrftoken,
+                ...form[nameForm]
+            }
         ));
     }
 };

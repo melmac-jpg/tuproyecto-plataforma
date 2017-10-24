@@ -2,7 +2,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { copCurrencyF } from '../../init-app';
+// import { copCurrencyF } from '../../init-app';
 
 const PaymentDetail = ({ title, pricing, detail }) => (
 	<section className="content-payment-detail">
@@ -10,7 +10,7 @@ const PaymentDetail = ({ title, pricing, detail }) => (
 			<label className="label title text-dmd gray-dark-text">Has elegido</label>
 
 			<h4 className="inst-color-secondary">{ title }</h4>
-			<span className="gray-base-text heavy-text text-xbg">{ copCurrencyF.to(parseFloat(pricing)) }</span>
+			<span className="gray-base-text heavy-text text-xbg">{ parseFloat(pricing) }</span>
 
 			<hr />
 

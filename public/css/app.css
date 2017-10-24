@@ -24299,10 +24299,10 @@ ul.pagination {
   /* line 974, ../../resources/assets/sass/site/_base.scss */
   .next-events-top-section table.data-info-events a, .next-events-top-section table.data-info-events .wall-post-box .post-content-box .text-description-post a, .wall-post-box .post-content-box .text-description-post .next-events-top-section table.data-info-events a, .next-events-top-section table.data-info-events .comment-post-box .post-content-box .text-description-post a, .comment-post-box .post-content-box .text-description-post .next-events-top-section table.data-info-events a, .next-events-top-section table.data-info-events .discussion-post-box .post-content-box .text-description-post a, .discussion-post-box .post-content-box .text-description-post .next-events-top-section table.data-info-events a, .next-events-top-section table.data-info-events .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .next-events-top-section table.data-info-events a {
     color: #000000; }
-    /* line 21, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+    /* line 21, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
     .next-events-top-section table.data-info-events a:focus, .next-events-top-section table.data-info-events .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:focus, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .next-events-top-section table.data-info-events a:focus {
       color: #555555; }
-    /* line 24, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+    /* line 24, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
     .next-events-top-section table.data-info-events a:hover, .next-events-top-section table.data-info-events .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:hover, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .next-events-top-section table.data-info-events a:hover {
       color: #555555; }
   /* line 978, ../../resources/assets/sass/site/_base.scss */
@@ -25542,13 +25542,13 @@ ul.pagination {
   .description-wysiwyg a, .description-wysiwyg .wall-post-box .post-content-box .text-description-post a, .wall-post-box .post-content-box .text-description-post .description-wysiwyg a, .description-wysiwyg .comment-post-box .post-content-box .text-description-post a, .comment-post-box .post-content-box .text-description-post .description-wysiwyg a, .description-wysiwyg .discussion-post-box .post-content-box .text-description-post a, .discussion-post-box .post-content-box .text-description-post .description-wysiwyg a, .description-wysiwyg .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .description-wysiwyg a {
     color: #001FF4;
     text-decoration: none; }
-    /* line 18, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+    /* line 18, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
     .description-wysiwyg a:visited, .description-wysiwyg .wall-post-box .post-content-box .text-description-post a:visited, .wall-post-box .post-content-box .text-description-post .description-wysiwyg a:visited, .description-wysiwyg .comment-post-box .post-content-box .text-description-post a:visited, .comment-post-box .post-content-box .text-description-post .description-wysiwyg a:visited, .description-wysiwyg .discussion-post-box .post-content-box .text-description-post a:visited, .discussion-post-box .post-content-box .text-description-post .description-wysiwyg a:visited, .description-wysiwyg .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:visited, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .description-wysiwyg a:visited {
       color: #750149; }
-    /* line 24, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+    /* line 24, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
     .description-wysiwyg a:hover, .description-wysiwyg .wall-post-box .post-content-box .text-description-post a:hover, .wall-post-box .post-content-box .text-description-post .description-wysiwyg a:hover, .description-wysiwyg .comment-post-box .post-content-box .text-description-post a:hover, .comment-post-box .post-content-box .text-description-post .description-wysiwyg a:hover, .description-wysiwyg .discussion-post-box .post-content-box .text-description-post a:hover, .discussion-post-box .post-content-box .text-description-post .description-wysiwyg a:hover, .description-wysiwyg .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:hover, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .description-wysiwyg a:hover {
       color: #001FF4; }
-    /* line 4, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+    /* line 4, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
     .description-wysiwyg a:hover, .description-wysiwyg .wall-post-box .post-content-box .text-description-post a:hover, .wall-post-box .post-content-box .text-description-post .description-wysiwyg a:hover, .description-wysiwyg .comment-post-box .post-content-box .text-description-post a:hover, .comment-post-box .post-content-box .text-description-post .description-wysiwyg a:hover, .description-wysiwyg .discussion-post-box .post-content-box .text-description-post a:hover, .discussion-post-box .post-content-box .text-description-post .description-wysiwyg a:hover, .description-wysiwyg .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:hover, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .description-wysiwyg a:hover, .description-wysiwyg a:focus, .description-wysiwyg .wall-post-box .post-content-box .text-description-post a:focus, .wall-post-box .post-content-box .text-description-post .description-wysiwyg a:focus, .description-wysiwyg .comment-post-box .post-content-box .text-description-post a:focus, .comment-post-box .post-content-box .text-description-post .description-wysiwyg a:focus, .description-wysiwyg .discussion-post-box .post-content-box .text-description-post a:focus, .discussion-post-box .post-content-box .text-description-post .description-wysiwyg a:focus, .description-wysiwyg .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:focus, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .description-wysiwyg a:focus {
       text-decoration: underline; }
 
@@ -25586,10 +25586,10 @@ ul.pagination {
     text-decoration: none;
     text-decoration: underline;
     cursor: auto; }
-    /* line 18, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+    /* line 18, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
     .wysiwyg-container .wysiwyg-editor a:visited, .wysiwyg-container .wysiwyg-editor .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:visited, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .wysiwyg-container .wysiwyg-editor a:visited {
       color: #3199D3; }
-    /* line 4, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+    /* line 4, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
     .wysiwyg-container .wysiwyg-editor a:hover, .wysiwyg-container .wysiwyg-editor .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:hover, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .wysiwyg-container .wysiwyg-editor a:hover, .wysiwyg-container .wysiwyg-editor a:focus, .wysiwyg-container .wysiwyg-editor .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:focus, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .wysiwyg-container .wysiwyg-editor a:focus {
       text-decoration: underline; }
 
@@ -26246,7 +26246,7 @@ input.wysiwyg-input {
       color: #999999 !important;
       font-weight: 200;
       text-decoration: none; }
-      /* line 4, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+      /* line 4, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
       .tp-dropdown .drop-footer a:hover, .tp-dropdown .drop-footer .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:hover, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tp-dropdown .drop-footer a:hover, .tp-dropdown .drop-footer a:focus, .tp-dropdown .drop-footer .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:focus, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .tp-dropdown .drop-footer a:focus {
         text-decoration: underline; }
   /* line 2248, ../../resources/assets/sass/site/_base.scss */
@@ -33711,10 +33711,10 @@ div.tagsinput {
     color: #3199D3;
     text-decoration: none;
     text-decoration: underline; }
-    /* line 18, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+    /* line 18, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
     .terms-institution a:visited, .terms-institution .wall-post-box .post-content-box .text-description-post a:visited, .wall-post-box .post-content-box .text-description-post .terms-institution a:visited, .terms-institution .comment-post-box .post-content-box .text-description-post a:visited, .comment-post-box .post-content-box .text-description-post .terms-institution a:visited, .terms-institution .discussion-post-box .post-content-box .text-description-post a:visited, .discussion-post-box .post-content-box .text-description-post .terms-institution a:visited, .terms-institution .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:visited, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .terms-institution a:visited {
       color: #3199D3; }
-    /* line 4, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+    /* line 4, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
     .terms-institution a:hover, .terms-institution .wall-post-box .post-content-box .text-description-post a:hover, .wall-post-box .post-content-box .text-description-post .terms-institution a:hover, .terms-institution .comment-post-box .post-content-box .text-description-post a:hover, .comment-post-box .post-content-box .text-description-post .terms-institution a:hover, .terms-institution .discussion-post-box .post-content-box .text-description-post a:hover, .discussion-post-box .post-content-box .text-description-post .terms-institution a:hover, .terms-institution .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:hover, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .terms-institution a:hover, .terms-institution a:focus, .terms-institution .wall-post-box .post-content-box .text-description-post a:focus, .wall-post-box .post-content-box .text-description-post .terms-institution a:focus, .terms-institution .comment-post-box .post-content-box .text-description-post a:focus, .comment-post-box .post-content-box .text-description-post .terms-institution a:focus, .terms-institution .discussion-post-box .post-content-box .text-description-post a:focus, .discussion-post-box .post-content-box .text-description-post .terms-institution a:focus, .terms-institution .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:focus, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .terms-institution a:focus {
       text-decoration: underline; }
   /* line 2694, ../../resources/assets/sass/site/_structure.scss */
@@ -40972,10 +40972,10 @@ img.no-image {
       text-decoration: none;
       text-decoration: underline;
       cursor: auto; }
-      /* line 18, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+      /* line 18, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
       .wysiwyg-container .wysiwyg-editor a:visited, .wysiwyg-container .wysiwyg-editor .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:visited, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .wysiwyg-container .wysiwyg-editor a:visited {
         color: #3199D3; }
-      /* line 4, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+      /* line 4, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
       .wysiwyg-container .wysiwyg-editor a:hover, .wysiwyg-container .wysiwyg-editor .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:hover, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .wysiwyg-container .wysiwyg-editor a:hover, .wysiwyg-container .wysiwyg-editor a:focus, .wysiwyg-container .wysiwyg-editor .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:focus, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .wysiwyg-container .wysiwyg-editor a:focus {
         text-decoration: underline; }
   /* line 209, ../../resources/assets/sass/material/module/_editors.scss */
@@ -50000,25 +50000,25 @@ form input, form textarea, form select {
   /* line 457, ../../resources/assets/sass/material/module/_forms.scss */
   form input:focus, form textarea:focus, form select:focus {
     outline: none; }
-  /* line 61, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 61, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:-moz-placeholder, form textarea:-moz-placeholder, form select:-moz-placeholder {
     font-size: 0.875rem;
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 64, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 64, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input::-moz-placeholder, form textarea::-moz-placeholder, form select::-moz-placeholder {
     font-size: 0.875rem;
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 67, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 67, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:-ms-input-placeholder, form textarea:-ms-input-placeholder, form select:-ms-input-placeholder {
     font-size: 0.875rem;
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 56, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 56, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input::-webkit-input-placeholder, form textarea::-webkit-input-placeholder, form select::-webkit-input-placeholder {
     font-size: 0.875rem;
     font-weight: 200;
@@ -51620,7 +51620,11 @@ ul.list-info-editing:not(:last-of-type) {
     margin-left: -10px;
     margin-top: -4px; }
 
+<<<<<<< HEAD
 /* line 94, ../../resources/assets/sass/material/module/_panels.scss */
+=======
+/* line 95, ../../resources/assets/sass/material/module/_panels.scss */
+>>>>>>> 07c61ce523cf84dcc9452e8fb678caef4767ceab
 .panel-info {
   border-style: none;
   border-width: 0;
@@ -51628,9 +51632,15 @@ ul.list-info-editing:not(:last-of-type) {
   padding: 1.5625rem 1.25rem;
   background: #f2f2f2;
   color: #2E2E2E;
+<<<<<<< HEAD
   -moz-box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.3);
   -webkit-box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.3);
   box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.3);
+=======
+  -moz-box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.3);
+  -webkit-box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.3);
+  box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.3);
+>>>>>>> 07c61ce523cf84dcc9452e8fb678caef4767ceab
   position: relative; }
   /* line 61, ../../resources/assets/libs/foundation/scss/foundation/components/_panels.scss */
   .panel-info > :first-child {
@@ -51671,18 +51681,30 @@ ul.list-info-editing:not(:last-of-type) {
       -webkit-top-right-radius: 4px;
       border-top-left-radius: 4px;
       border-top-right-radius: 4px; }
+<<<<<<< HEAD
   /* line 47, ../../resources/assets/sass/material/module/_panels.scss */
+=======
+  /* line 48, ../../resources/assets/sass/material/module/_panels.scss */
+>>>>>>> 07c61ce523cf84dcc9452e8fb678caef4767ceab
   .panel-info.round {
     -moz-border-radius: 1000px;
     -webkit-border-radius: 1000px;
     border-radius: 1000px; }
+<<<<<<< HEAD
     /* line 50, ../../resources/assets/sass/material/module/_panels.scss */
+=======
+    /* line 51, ../../resources/assets/sass/material/module/_panels.scss */
+>>>>>>> 07c61ce523cf84dcc9452e8fb678caef4767ceab
     .panel-info.round .title-panel {
       -webkit-top-left-radius: 1000px;
       -webkit-top-right-radius: 1000px;
       border-top-left-radius: 1000px;
       border-top-right-radius: 1000px; }
+<<<<<<< HEAD
   /* line 59, ../../resources/assets/sass/material/module/_panels.scss */
+=======
+  /* line 60, ../../resources/assets/sass/material/module/_panels.scss */
+>>>>>>> 07c61ce523cf84dcc9452e8fb678caef4767ceab
   .panel-info .panel-content:not(.radius):not(.round) .title-panel,
   .panel-info .panel-info:not(.radius):not(.round) .title-panel,
   .panel-info .panel-detail:not(.radius):not(.round) .title-panel {
@@ -51690,7 +51712,11 @@ ul.list-info-editing:not(:last-of-type) {
     -webkit-top-right-radius: 0px;
     border-top-left-radius: 0px;
     border-top-right-radius: 0px; }
+<<<<<<< HEAD
   /* line 64, ../../resources/assets/sass/material/module/_panels.scss */
+=======
+  /* line 65, ../../resources/assets/sass/material/module/_panels.scss */
+>>>>>>> 07c61ce523cf84dcc9452e8fb678caef4767ceab
   .panel-info .title-panel {
     -moz-box-sizing: content-box;
     -webkit-box-sizing: content-box;
@@ -51705,6 +51731,7 @@ ul.list-info-editing:not(:last-of-type) {
     color: #AAAAAA;
     background-color: #F7F7F7;
     margin-top: 0px; }
+<<<<<<< HEAD
     /* line 81, ../../resources/assets/sass/material/module/_panels.scss */
     .panel-info .title-panel .icon-title {
       margin-right: 0.625rem; }
@@ -51716,11 +51743,28 @@ ul.list-info-editing:not(:last-of-type) {
     margin-top: .5em;
     margin-right: 0; }
   /* line 109, ../../resources/assets/sass/material/module/_panels.scss */
+=======
+    /* line 82, ../../resources/assets/sass/material/module/_panels.scss */
+    .panel-info .title-panel .icon-title {
+      margin-right: 0.625rem; }
+      /* line 86, ../../resources/assets/sass/material/module/_panels.scss */
+      .panel-info .title-panel .icon-title:not(i) {
+        background-color: #CCCCCC; }
+  /* line 102, ../../resources/assets/sass/material/module/_panels.scss */
+  .panel-info .title-panel .edit-field-button {
+    margin-top: .5em;
+    margin-right: 0; }
+  /* line 110, ../../resources/assets/sass/material/module/_panels.scss */
+>>>>>>> 07c61ce523cf84dcc9452e8fb678caef4767ceab
   .panel-info .title-panel-single {
     margin-bottom: 1.5625rem;
     font-weight: 700; }
 
+<<<<<<< HEAD
 /* line 119, ../../resources/assets/sass/material/module/_panels.scss */
+=======
+/* line 120, ../../resources/assets/sass/material/module/_panels.scss */
+>>>>>>> 07c61ce523cf84dcc9452e8fb678caef4767ceab
 .panel-content {
   border-style: none;
   border-width: 0;
@@ -51728,9 +51772,15 @@ ul.list-info-editing:not(:last-of-type) {
   padding: 1.5625rem 1.25rem;
   background: #f2f2f2;
   color: #2E2E2E;
+<<<<<<< HEAD
   -moz-box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.3);
   -webkit-box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.3);
   box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.3);
+=======
+  -moz-box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.3);
+  -webkit-box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.3);
+  box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.3);
+>>>>>>> 07c61ce523cf84dcc9452e8fb678caef4767ceab
   position: relative; }
   /* line 61, ../../resources/assets/libs/foundation/scss/foundation/components/_panels.scss */
   .panel-content > :first-child {
@@ -51771,18 +51821,30 @@ ul.list-info-editing:not(:last-of-type) {
       -webkit-top-right-radius: 4px;
       border-top-left-radius: 4px;
       border-top-right-radius: 4px; }
+<<<<<<< HEAD
   /* line 47, ../../resources/assets/sass/material/module/_panels.scss */
+=======
+  /* line 48, ../../resources/assets/sass/material/module/_panels.scss */
+>>>>>>> 07c61ce523cf84dcc9452e8fb678caef4767ceab
   .panel-content.round {
     -moz-border-radius: 1000px;
     -webkit-border-radius: 1000px;
     border-radius: 1000px; }
+<<<<<<< HEAD
     /* line 50, ../../resources/assets/sass/material/module/_panels.scss */
+=======
+    /* line 51, ../../resources/assets/sass/material/module/_panels.scss */
+>>>>>>> 07c61ce523cf84dcc9452e8fb678caef4767ceab
     .panel-content.round .title-panel {
       -webkit-top-left-radius: 1000px;
       -webkit-top-right-radius: 1000px;
       border-top-left-radius: 1000px;
       border-top-right-radius: 1000px; }
+<<<<<<< HEAD
   /* line 59, ../../resources/assets/sass/material/module/_panels.scss */
+=======
+  /* line 60, ../../resources/assets/sass/material/module/_panels.scss */
+>>>>>>> 07c61ce523cf84dcc9452e8fb678caef4767ceab
   .panel-content .panel-content:not(.radius):not(.round) .title-panel,
   .panel-content .panel-info:not(.radius):not(.round) .title-panel,
   .panel-content .panel-detail:not(.radius):not(.round) .title-panel {
@@ -51790,7 +51852,11 @@ ul.list-info-editing:not(:last-of-type) {
     -webkit-top-right-radius: 0px;
     border-top-left-radius: 0px;
     border-top-right-radius: 0px; }
+<<<<<<< HEAD
   /* line 64, ../../resources/assets/sass/material/module/_panels.scss */
+=======
+  /* line 65, ../../resources/assets/sass/material/module/_panels.scss */
+>>>>>>> 07c61ce523cf84dcc9452e8fb678caef4767ceab
   .panel-content .title-panel {
     -moz-box-sizing: content-box;
     -webkit-box-sizing: content-box;
@@ -51805,6 +51871,7 @@ ul.list-info-editing:not(:last-of-type) {
     color: #AAAAAA;
     background-color: #F7F7F7;
     margin-top: 0px; }
+<<<<<<< HEAD
     /* line 81, ../../resources/assets/sass/material/module/_panels.scss */
     .panel-content .title-panel .icon-title {
       margin-right: 0.625rem; }
@@ -51819,6 +51886,22 @@ ul.list-info-editing:not(:last-of-type) {
       color: #FFFFFF; }
 
 /* line 136, ../../resources/assets/sass/material/module/_panels.scss */
+=======
+    /* line 82, ../../resources/assets/sass/material/module/_panels.scss */
+    .panel-content .title-panel .icon-title {
+      margin-right: 0.625rem; }
+      /* line 86, ../../resources/assets/sass/material/module/_panels.scss */
+      .panel-content .title-panel .icon-title:not(i) {
+        background-color: #CCCCCC; }
+  /* line 126, ../../resources/assets/sass/material/module/_panels.scss */
+  .panel-content .title-panel {
+    color: #444444; }
+    /* line 129, ../../resources/assets/sass/material/module/_panels.scss */
+    .panel-content .title-panel .icon-title {
+      color: #FFFFFF; }
+
+/* line 137, ../../resources/assets/sass/material/module/_panels.scss */
+>>>>>>> 07c61ce523cf84dcc9452e8fb678caef4767ceab
 .panel-detail {
   border-style: none;
   border-width: 0;
@@ -51826,9 +51909,15 @@ ul.list-info-editing:not(:last-of-type) {
   padding: 1.5625rem 1.25rem;
   background: #FBFBFB;
   color: #2E2E2E;
+<<<<<<< HEAD
   -moz-box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.3);
   -webkit-box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.3);
   box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.3);
+=======
+  -moz-box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.3);
+  -webkit-box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.3);
+  box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.3);
+>>>>>>> 07c61ce523cf84dcc9452e8fb678caef4767ceab
   position: relative; }
   /* line 61, ../../resources/assets/libs/foundation/scss/foundation/components/_panels.scss */
   .panel-detail > :first-child {
@@ -51869,18 +51958,30 @@ ul.list-info-editing:not(:last-of-type) {
       -webkit-top-right-radius: 4px;
       border-top-left-radius: 4px;
       border-top-right-radius: 4px; }
+<<<<<<< HEAD
   /* line 47, ../../resources/assets/sass/material/module/_panels.scss */
+=======
+  /* line 48, ../../resources/assets/sass/material/module/_panels.scss */
+>>>>>>> 07c61ce523cf84dcc9452e8fb678caef4767ceab
   .panel-detail.round {
     -moz-border-radius: 1000px;
     -webkit-border-radius: 1000px;
     border-radius: 1000px; }
+<<<<<<< HEAD
     /* line 50, ../../resources/assets/sass/material/module/_panels.scss */
+=======
+    /* line 51, ../../resources/assets/sass/material/module/_panels.scss */
+>>>>>>> 07c61ce523cf84dcc9452e8fb678caef4767ceab
     .panel-detail.round .title-panel {
       -webkit-top-left-radius: 1000px;
       -webkit-top-right-radius: 1000px;
       border-top-left-radius: 1000px;
       border-top-right-radius: 1000px; }
+<<<<<<< HEAD
   /* line 59, ../../resources/assets/sass/material/module/_panels.scss */
+=======
+  /* line 60, ../../resources/assets/sass/material/module/_panels.scss */
+>>>>>>> 07c61ce523cf84dcc9452e8fb678caef4767ceab
   .panel-detail .panel-content:not(.radius):not(.round) .title-panel,
   .panel-detail .panel-info:not(.radius):not(.round) .title-panel,
   .panel-detail .panel-detail:not(.radius):not(.round) .title-panel {
@@ -51888,7 +51989,11 @@ ul.list-info-editing:not(:last-of-type) {
     -webkit-top-right-radius: 0px;
     border-top-left-radius: 0px;
     border-top-right-radius: 0px; }
+<<<<<<< HEAD
   /* line 64, ../../resources/assets/sass/material/module/_panels.scss */
+=======
+  /* line 65, ../../resources/assets/sass/material/module/_panels.scss */
+>>>>>>> 07c61ce523cf84dcc9452e8fb678caef4767ceab
   .panel-detail .title-panel {
     -moz-box-sizing: content-box;
     -webkit-box-sizing: content-box;
@@ -51903,6 +52008,7 @@ ul.list-info-editing:not(:last-of-type) {
     color: #AAAAAA;
     background-color: #F7F7F7;
     margin-top: 0px; }
+<<<<<<< HEAD
     /* line 81, ../../resources/assets/sass/material/module/_panels.scss */
     .panel-detail .title-panel .icon-title {
       margin-right: 0.625rem; }
@@ -51917,16 +52023,40 @@ ul.list-info-editing:not(:last-of-type) {
 .content-panels {
   margin-bottom: 0.625rem; }
   /* line 156, ../../resources/assets/sass/material/module/_panels.scss */
+=======
+    /* line 82, ../../resources/assets/sass/material/module/_panels.scss */
+    .panel-detail .title-panel .icon-title {
+      margin-right: 0.625rem; }
+      /* line 86, ../../resources/assets/sass/material/module/_panels.scss */
+      .panel-detail .title-panel .icon-title:not(i) {
+        background-color: #CCCCCC; }
+  /* line 144, ../../resources/assets/sass/material/module/_panels.scss */
+  .panel-detail .title-panel {
+    color: #444444; }
+
+/* line 152, ../../resources/assets/sass/material/module/_panels.scss */
+.content-panels {
+  margin-bottom: 0.625rem; }
+  /* line 157, ../../resources/assets/sass/material/module/_panels.scss */
+>>>>>>> 07c61ce523cf84dcc9452e8fb678caef4767ceab
   .content-panels.radius {
     -moz-border-radius: 4px;
     -webkit-border-radius: 4px;
     border-radius: 4px; }
+<<<<<<< HEAD
   /* line 157, ../../resources/assets/sass/material/module/_panels.scss */
+=======
+  /* line 158, ../../resources/assets/sass/material/module/_panels.scss */
+>>>>>>> 07c61ce523cf84dcc9452e8fb678caef4767ceab
   .content-panels.round {
     -moz-border-radius: 1000px;
     -webkit-border-radius: 1000px;
     border-radius: 1000px; }
+<<<<<<< HEAD
   /* line 159, ../../resources/assets/sass/material/module/_panels.scss */
+=======
+  /* line 160, ../../resources/assets/sass/material/module/_panels.scss */
+>>>>>>> 07c61ce523cf84dcc9452e8fb678caef4767ceab
   .content-panels .panel-item {
     border-style: solid;
     border-width: 1px;
@@ -51958,11 +52088,19 @@ ul.list-info-editing:not(:last-of-type) {
       /* line 76, ../../resources/assets/libs/foundation/scss/foundation/components/_panels.scss */
       .content-panels .panel-item h1.subheader, .content-panels .panel-item h2.subheader, .content-panels .panel-item h3.subheader, .content-panels .panel-item h4.subheader, .content-panels .panel-item h5.subheader, .content-panels .panel-item h6.subheader {
         line-height: 1.4; }
+<<<<<<< HEAD
     /* line 167, ../../resources/assets/sass/material/module/_panels.scss */
     .content-panels .panel-item:not(:nth-last-of-type(1)) {
       margin-bottom: 1.25rem; }
 
 /* line 176, ../../resources/assets/sass/material/module/_panels.scss */
+=======
+    /* line 168, ../../resources/assets/sass/material/module/_panels.scss */
+    .content-panels .panel-item:not(:nth-last-of-type(1)) {
+      margin-bottom: 1.25rem; }
+
+/* line 177, ../../resources/assets/sass/material/module/_panels.scss */
+>>>>>>> 07c61ce523cf84dcc9452e8fb678caef4767ceab
 .content-header-panel, .title-modal-top, .reveal-modal-form .title-modal-top {
   display: block;
   position: relative;
@@ -51971,19 +52109,31 @@ ul.list-info-editing:not(:last-of-type) {
   width: 100%;
   border-bottom: 10px solid #FBFBFB;
   z-index: 80; }
+<<<<<<< HEAD
   /* line 185, ../../resources/assets/sass/material/module/_panels.scss */
+=======
+  /* line 186, ../../resources/assets/sass/material/module/_panels.scss */
+>>>>>>> 07c61ce523cf84dcc9452e8fb678caef4767ceab
   .content-header-panel:not(.no-shadow), .title-modal-top:not(.no-shadow) {
     -moz-box-shadow: 0px 1px 6px rgba(0, 0, 0, 0.2);
     -webkit-box-shadow: 0px 1px 6px rgba(0, 0, 0, 0.2);
     box-shadow: 0px 1px 6px rgba(0, 0, 0, 0.2); }
+<<<<<<< HEAD
   /* line 188, ../../resources/assets/sass/material/module/_panels.scss */
   .content-header-panel.no-border, .no-border.title-modal-top {
     border: none; }
   /* line 192, ../../resources/assets/sass/material/module/_panels.scss */
+=======
+  /* line 189, ../../resources/assets/sass/material/module/_panels.scss */
+  .content-header-panel.no-border, .no-border.title-modal-top {
+    border: none; }
+  /* line 193, ../../resources/assets/sass/material/module/_panels.scss */
+>>>>>>> 07c61ce523cf84dcc9452e8fb678caef4767ceab
   .content-header-panel .hpanel-title, .title-modal-top .hpanel-title {
     padding: 0;
     font-size: 1.625rem;
     color: #FFFFFF; }
+<<<<<<< HEAD
     /* line 199, ../../resources/assets/sass/material/module/_panels.scss */
     .content-header-panel .hpanel-title .icon-hpanel, .title-modal-top .hpanel-title .icon-hpanel {
       margin-left: 0.9375rem;
@@ -51993,23 +52143,46 @@ ul.list-info-editing:not(:last-of-type) {
         float: right;
         margin-top: -0.50313em; }
   /* line 210, ../../resources/assets/sass/material/module/_panels.scss */
+=======
+    /* line 200, ../../resources/assets/sass/material/module/_panels.scss */
+    .content-header-panel .hpanel-title .icon-hpanel, .title-modal-top .hpanel-title .icon-hpanel {
+      margin-left: 0.9375rem;
+      background-color: rgba(255, 255, 255, 0.1); }
+      /* line 204, ../../resources/assets/sass/material/module/_panels.scss */
+      .content-header-panel .hpanel-title .icon-hpanel.is-right, .title-modal-top .hpanel-title .icon-hpanel.is-right {
+        float: right;
+        margin-top: -0.50313em; }
+  /* line 211, ../../resources/assets/sass/material/module/_panels.scss */
+>>>>>>> 07c61ce523cf84dcc9452e8fb678caef4767ceab
   .content-header-panel.radius-top, .radius-top.title-modal-top {
     -webkit-top-left-radius: 4px;
     -webkit-top-right-radius: 4px;
     border-top-left-radius: 4px;
     border-top-right-radius: 4px; }
+<<<<<<< HEAD
   /* line 214, ../../resources/assets/sass/material/module/_panels.scss */
+=======
+  /* line 215, ../../resources/assets/sass/material/module/_panels.scss */
+>>>>>>> 07c61ce523cf84dcc9452e8fb678caef4767ceab
   .content-header-panel.radius-bottom, .radius-bottom.title-modal-top {
     -webkit-bottom-left-radius: 4px;
     -webkit-bottom-right-radius: 4px;
     border-bottom-left-radius: 4px;
     border-bottom-right-radius: 4px; }
+<<<<<<< HEAD
   /* line 218, ../../resources/assets/sass/material/module/_panels.scss */
+=======
+  /* line 219, ../../resources/assets/sass/material/module/_panels.scss */
+>>>>>>> 07c61ce523cf84dcc9452e8fb678caef4767ceab
   .content-header-panel.header-section, .header-section.title-modal-top {
     padding-top: 1.5625rem;
     padding-bottom: 1.5625rem;
     border-bottom: none; }
+<<<<<<< HEAD
   /* line 226, ../../resources/assets/sass/material/module/_panels.scss */
+=======
+  /* line 227, ../../resources/assets/sass/material/module/_panels.scss */
+>>>>>>> 07c61ce523cf84dcc9452e8fb678caef4767ceab
   .content-header-panel .circle-icon-hpanel, .title-modal-top .circle-icon-hpanel {
     min-width: 1em;
     min-height: 1em;
@@ -52073,10 +52246,17 @@ ul.list-info-editing:not(:last-of-type) {
         -moz-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
         -webkit-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
         box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0; }
+<<<<<<< HEAD
     /* line 242, ../../resources/assets/sass/material/module/_panels.scss */
     .content-header-panel .circle-icon-hpanel:not(.no-border), .title-modal-top .circle-icon-hpanel:not(.no-border) {
       border: 7px solid transparent; }
       /* line 245, ../../resources/assets/sass/material/module/_panels.scss */
+=======
+    /* line 243, ../../resources/assets/sass/material/module/_panels.scss */
+    .content-header-panel .circle-icon-hpanel:not(.no-border), .title-modal-top .circle-icon-hpanel:not(.no-border) {
+      border: 7px solid transparent; }
+      /* line 246, ../../resources/assets/sass/material/module/_panels.scss */
+>>>>>>> 07c61ce523cf84dcc9452e8fb678caef4767ceab
       .content-header-panel .circle-icon-hpanel:not(.no-border):after, .title-modal-top .circle-icon-hpanel:not(.no-border):after {
         content: '';
         position: absolute;
@@ -52091,6 +52271,7 @@ ul.list-info-editing:not(:last-of-type) {
         -webkit-box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.3);
         box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.3); }
   @media only screen and (min-width: 0) and (max-width: 30em), only screen and (max-width: 40em) {
+<<<<<<< HEAD
     /* line 176, ../../resources/assets/sass/material/module/_panels.scss */
     .content-header-panel, .title-modal-top, .reveal-modal-form .title-modal-top {
       padding: 1.25rem 1.25rem; }
@@ -52104,6 +52285,21 @@ ul.list-info-editing:not(:last-of-type) {
       .content-header-panel.header-section, .header-section.title-modal-top {
         padding: 0.9375rem 0.625rem; }
       /* line 276, ../../resources/assets/sass/material/module/_panels.scss */
+=======
+    /* line 177, ../../resources/assets/sass/material/module/_panels.scss */
+    .content-header-panel, .title-modal-top, .reveal-modal-form .title-modal-top {
+      padding: 1.25rem 1.25rem; }
+      /* line 265, ../../resources/assets/sass/material/module/_panels.scss */
+      .content-header-panel .hpanel-title, .title-modal-top .hpanel-title {
+        font-size: 1.625rem; }
+      /* line 269, ../../resources/assets/sass/material/module/_panels.scss */
+      .content-header-panel .icon-hpanel, .title-modal-top .icon-hpanel {
+        display: none; }
+      /* line 273, ../../resources/assets/sass/material/module/_panels.scss */
+      .content-header-panel.header-section, .header-section.title-modal-top {
+        padding: 0.9375rem 0.625rem; }
+      /* line 277, ../../resources/assets/sass/material/module/_panels.scss */
+>>>>>>> 07c61ce523cf84dcc9452e8fb678caef4767ceab
       .content-header-panel .circle-icon-hpanel, .title-modal-top .circle-icon-hpanel {
         min-width: 1em;
         min-height: 1em;

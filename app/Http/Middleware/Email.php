@@ -30,7 +30,7 @@ class Email
         'privacidad',
         'step/terminos',
         'step/confirmar',
-        'usuario/confirmacion/correo'
+        'usuario/confirmacion/*'
     ];
 
     /**

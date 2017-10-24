@@ -59,7 +59,7 @@ Route::group(['middleware' => 'auth'], function()
 {
 	Route::get('logout', ['as' => 'logout', 'uses' => 'AuthController@logOut']);
 	/*
-	| Prefix Muro
+	| Prefix Comunidad
 	*/
 	Route::group(['prefix' => 'comunidad'], function()
 	{
@@ -122,6 +122,7 @@ Route::group(['prefix' => 'usuario'], function()
 
 	Route::get('auth', ['as' => 'usuario.auth', 'uses' => 'UsuarioController@auth']);
 	Route::get('confirmdeactivation', ['as' => 'usuario.confirmdeactivation', 'uses' => 'UsuarioController@confirmdeactivation']);
+	Route::get('usernameavailable', ['as' => 'usuario.usernameavailable', 'uses' => 'UsuarioController@usernameAvailable']);
 
 	/*
 	| Prefix Verify email user
@@ -133,9 +134,10 @@ Route::group(['prefix' => 'usuario'], function()
 	*/
 	Route::group(['prefix' => 'confirmacion'], function()
 	{
-		Route::get('correo', ['as' => 'usuario.confirmacion', 'uses' => 'UsuarioController@confirmAccount']);
-		Route::post('correo', ['as' => 'usuario.confirmacion.email', 'uses' => 'UsuarioController@sendMailConfirmation']);
 		Route::get('confirmar', ['as' => 'usuario.confirmacion.confirmar', 'uses' => 'RedUsuarioController@confirm']);
+
+		Route::post('correo', ['as' => 'usuario.confirmacion.email', 'uses' => 'UsuarioController@sendMailConfirmation']);
+		Route::get('{email}', ['as' => 'usuario.confirmacion', 'uses' => 'UsuarioController@confirmAccount']);
 	});
 
 	/*
@@ -148,7 +150,7 @@ Route::group(['prefix' => 'usuario'], function()
 	Route::resource('equipo', 'GrupoUsuarioController', ['only' => ['index','store','destroy']]);
 
 	Route::get('{nickname}', ['as' => 'usuario.nickname', 'uses' => 'UsuarioController@showUrl']);
-	Route::get('{nickname}/{tab?}', ['as' => 'usuario.nickname.tab', 'uses' => 'UsuarioController@showUrl'])->where('tab', 'basico|muro|calendario|proyectos|preferencias|contactos|mensajes|productos');
+	Route::get('{nickname}/{tab?}', ['as' => 'usuario.nickname.tab', 'uses' => 'UsuarioController@showUrl'])->where('tab', 'basico|comunidad|calendario|proyectos|preferencias|contactos|mensajes|productos');
 });
 Route::resource('usuario', 'UsuarioController', ['only' => ['index', 'store', 'update', 'destroy']]);
 Route::get('deactivation', ['as' => 'usuario.deactivation', 'uses' => 'UsuarioController@deactivation']);
@@ -453,8 +455,9 @@ Route::get('terminos-mentoria', ['as' => 'terminos-mentoria', 'uses' => 'HomeCon
 */
 Route::group(['prefix' => 'step', 'middleware' => 'auth'], function()
 {
-	Route::resource('terminos', 'TerminosController', ['only' => ['index', 'store']]);
 	Route::get('confirmar', ['as' => 'step.confirmar', 'uses' => 'UsuarioController@confirm']);
+	Route::get('perfil/{user}', ['as' => 'step.perfil', 'uses' => 'AuthController@profilePerson']);
+	Route::resource('terminos', 'TerminosController', ['only' => ['index', 'store']]);
 	Route::resource('compromiso', 'CartaCompromisoController', ['only' => ['index', 'edit', 'show', 'store']]);
 });
 
@@ -465,6 +468,13 @@ Route::group(['prefix' => 'confirmar', 'middleware' => 'auth'], function()
 {
 	Route::get('persona/{user}', ['as' => 'confirmar.persona', 'uses' => 'AuthController@profilePerson']);
 	Route::get('entidad/{user}', ['as' => 'confirmar.entidad', 'uses' => 'AuthController@profileEntity']);
+});
+
+/*
+| Prefix Api
+*/
+Route::group(['prefix' => 'api'], function() {
+	Route::resource('comunidad', 'Api\ComunidadController', ['only' => ['index']]);
 });
 
 /*

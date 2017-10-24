@@ -70,7 +70,7 @@ class FormPost extends Component {
                         <div className="row">
                             <div className="small-12 columns">
                                 <div className="textarea-panel">
-                                    <textarea name="content_entry" rows="3" placeholder="Escribe tu publicación"></textarea>
+                                    <textarea name="texto_muro" rows="3" placeholder="Escribe tu publicación"></textarea>
                                 </div>
                             </div>
                         </div>

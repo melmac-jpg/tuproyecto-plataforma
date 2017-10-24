@@ -114,8 +114,8 @@ return [
 			'confirmed' => 'Oferta confirmada, sera notificado el comprador para continuar con el proceso.',
 			'rejected' => 'Oferta rechazada, sera notificado al comprador.',
 			'seller' => [
-				'confirmation' => '¿Está seguro que desea aceptar esta oferta?',
-				'cancel' => '¿Está seguro que desea rechazar esta oferta?'
+				'confirmation' => '¿Estás seguro que deseas aceptar esta oferta?',
+				'cancel' => '¿Estás seguro que deseas rechazar esta oferta?'
 			]
 		],
 

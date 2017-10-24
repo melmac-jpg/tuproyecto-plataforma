@@ -12,7 +12,7 @@ app || (app = {});
     app.WallCommentsList = Backbone.Collection.extend({
 
         url: function() {
-            return window.Misc.urlFull( Route.route('muro.comentario.index') );
+            return window.Misc.urlFull( Route.route('comunidad.comentario.index') );
         },
         model: app.WallCommentModel,
 
