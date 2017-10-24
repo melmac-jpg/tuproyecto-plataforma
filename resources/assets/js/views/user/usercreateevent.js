@@ -90,8 +90,6 @@ app || (app = {});
             if( _.has($.fn, 'foundation') ){
                 this.$el.foundation('abide');
             }
-
-            console.log( 'Ingresoooooo' );
         },
 
         /**

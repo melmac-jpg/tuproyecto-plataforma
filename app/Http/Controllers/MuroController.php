@@ -20,7 +20,7 @@ class MuroController extends Controller {
      */
     public function __construct()
     {
-    	if (App::environment('production')) {
+    	if (App::environment('local')) {
     		$this->middleware('react', ['only' => ['index']]);
     	}
     }
@@ -32,7 +32,7 @@ class MuroController extends Controller {
 	 */
 	public function index(Request $request)
 	{
-		if (App::environment('production')) {
+		if (App::environment('local')) {
 			$data['csrftoken'] = csrf_token();
 			return view('layout.document.layout', ['wall' => $data]);
 		}
