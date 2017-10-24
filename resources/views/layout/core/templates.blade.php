@@ -743,13 +743,9 @@
 			</div>
 			<div class="row">
 				<div class="small-6 columns input-field">
-					<select id="codigo_ciudad" name="codigo_ciudad" class="choice-filter-events type-event-calendar" required data-placeholder="Seleccione una ciudad" placeholder="Elige una ciudad">
-						<option value="" disabled selected>Elige una ciudad</option>
-						@foreach( App\Ciudad::getCitiesList() as $key => $value)
-							<option value="{{ $key }}" <%- codigo_ciudad == '{{ $key }}' ? 'selected': ''%> >{{ $value }}</option>
-						@endforeach
-					</select>
-					<label>Ciudad:</label>
+					<select name="codigo_ciudad" id="codigo_ciudad" class="browser-default choice-select-autocomplete change-choice" data-ajax--url="<%- window.Misc.urlFull( Route.route('ciudades.index') ) %>" data-initial-value="<%- typeof(codigo_ciudad) !== 'undefined' ? codigo_ciudad : '' %>" data-placeholder="Seleccione" placeholder="Seleccione" required>
+                    </select>
+                    <label for="codigo_ciudad">Ciudad</label>
 				</div>
 				<div class="tablet-6 columns input-field">
 					<input type="text" name="lugar_evento" id="lugar_evento" value="<%-lugar_evento %>" required class="validate" >

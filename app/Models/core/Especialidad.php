@@ -28,7 +28,7 @@ class Especialidad extends Model {
         return Cache::rememberForever('_get_user_specialties', function() {
             $query = Especialidad::query();
             $query->select('codigo_especialidad', 'nombre_especialidad');
-            $query->where('codigo_institucion', RegistroSesion::getInstitution());
+            $query->where('codigo_institucion', RegistroSesion::getInstitution());            
             $query->orderby('nombre_especialidad', 'asc');
             return $query->lists('nombre_especialidad', 'codigo_especialidad')->toArray();  
         });
