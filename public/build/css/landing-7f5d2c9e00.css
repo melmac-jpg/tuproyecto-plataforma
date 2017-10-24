@@ -34421,16 +34421,14 @@ img.no-image {
       border-radius: 0px;
       text-shadow: none; }
 
-/* line 13, ../../resources/assets/sass/material/module/_panels.scss */
+/* line 95, ../../resources/assets/sass/material/module/_panels.scss */
 .panel-info {
-  border-style: solid;
-  border-width: 1px;
-  border-color: #e3e3e3;
+  border-style: none;
+  border-width: 0;
   margin-bottom: 1.25rem;
   padding: 1.5625rem 1.25rem;
   background: #FFFFFF;
   color: #2E2E2E;
-  border: 0px;
   -moz-box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.3);
   -webkit-box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.3);
   box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.3);
@@ -34451,32 +34449,41 @@ img.no-image {
     /* line 76, ../../resources/assets/libs/foundation/scss/foundation/components/_panels.scss */
     .panel-info h1.subheader, .panel-info h2.subheader, .panel-info h3.subheader, .panel-info h4.subheader, .panel-info h5.subheader, .panel-info h6.subheader {
       line-height: 1.4; }
-  /* line 19, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 24, ../../resources/assets/sass/material/module/_panels.scss */
   .panel-info.with-title {
     padding-top: 0; }
-  /* line 25, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 31, ../../resources/assets/sass/material/module/_panels.scss */
+  .panel-info.with-header .content-header-panel, .panel-info.with-header .title-modal-top {
+    position: relative;
+    top: -1.5625rem;
+    left: -1.25rem;
+    -moz-box-sizing: content-box;
+    -webkit-box-sizing: content-box;
+    box-sizing: content-box;
+    padding: 1.5625rem 1.25rem; }
+  /* line 40, ../../resources/assets/sass/material/module/_panels.scss */
   .panel-info.radius {
     -moz-border-radius: 4px;
     -webkit-border-radius: 4px;
     border-radius: 4px; }
-    /* line 28, ../../resources/assets/sass/material/module/_panels.scss */
+    /* line 43, ../../resources/assets/sass/material/module/_panels.scss */
     .panel-info.radius .title-panel {
       -webkit-top-left-radius: 4px;
       -webkit-top-right-radius: 4px;
       border-top-left-radius: 4px;
       border-top-right-radius: 4px; }
-  /* line 32, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 48, ../../resources/assets/sass/material/module/_panels.scss */
   .panel-info.round {
     -moz-border-radius: 1000px;
     -webkit-border-radius: 1000px;
     border-radius: 1000px; }
-    /* line 35, ../../resources/assets/sass/material/module/_panels.scss */
+    /* line 51, ../../resources/assets/sass/material/module/_panels.scss */
     .panel-info.round .title-panel {
       -webkit-top-left-radius: 1000px;
       -webkit-top-right-radius: 1000px;
       border-top-left-radius: 1000px;
       border-top-right-radius: 1000px; }
-  /* line 44, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 60, ../../resources/assets/sass/material/module/_panels.scss */
   .panel-info .panel-content:not(.radius):not(.round) .title-panel,
   .panel-info .panel-info:not(.radius):not(.round) .title-panel,
   .panel-info .panel-detail:not(.radius):not(.round) .title-panel {
@@ -34484,7 +34491,7 @@ img.no-image {
     -webkit-top-right-radius: 0px;
     border-top-left-radius: 0px;
     border-top-right-radius: 0px; }
-  /* line 49, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 65, ../../resources/assets/sass/material/module/_panels.scss */
   .panel-info .title-panel {
     -moz-box-sizing: content-box;
     -webkit-box-sizing: content-box;
@@ -34493,34 +34500,35 @@ img.no-image {
     top: 0;
     left: -1.25rem;
     width: 100%;
-    line-height: 2.5rem;
+    line-height: 4.375rem;
     padding-left: 1.25rem;
     padding-right: 1.25rem;
     color: #AAAAAA;
     background-color: #F7F7F7;
     margin-top: 0px; }
-    /* line 66, ../../resources/assets/sass/material/module/_panels.scss */
+    /* line 82, ../../resources/assets/sass/material/module/_panels.scss */
     .panel-info .title-panel .icon-title {
       margin-right: 0.625rem; }
-    /* line 70, ../../resources/assets/sass/material/module/_panels.scss */
-    .panel-info .title-panel .edit-field-button {
-      margin-top: .5em;
-      margin-right: 0; }
-  /* line 78, ../../resources/assets/sass/material/module/_panels.scss */
+      /* line 86, ../../resources/assets/sass/material/module/_panels.scss */
+      .panel-info .title-panel .icon-title:not(i) {
+        background-color: #CCCCCC; }
+  /* line 102, ../../resources/assets/sass/material/module/_panels.scss */
+  .panel-info .title-panel .edit-field-button {
+    margin-top: .5em;
+    margin-right: 0; }
+  /* line 110, ../../resources/assets/sass/material/module/_panels.scss */
   .panel-info .title-panel-single {
     margin-bottom: 1.5625rem;
     font-weight: 700; }
 
-/* line 88, ../../resources/assets/sass/material/module/_panels.scss */
+/* line 120, ../../resources/assets/sass/material/module/_panels.scss */
 .panel-content {
-  border-style: solid;
-  border-width: 1px;
-  border-color: #e3e3e3;
+  border-style: none;
+  border-width: 0;
   margin-bottom: 1.25rem;
   padding: 1.5625rem 1.25rem;
   background: #FFFFFF;
   color: #2E2E2E;
-  border: 0px;
   -moz-box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.3);
   -webkit-box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.3);
   box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.3);
@@ -34541,10 +34549,10 @@ img.no-image {
     /* line 76, ../../resources/assets/libs/foundation/scss/foundation/components/_panels.scss */
     .panel-content h1.subheader, .panel-content h2.subheader, .panel-content h3.subheader, .panel-content h4.subheader, .panel-content h5.subheader, .panel-content h6.subheader {
       line-height: 1.4; }
-  /* line 94, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 24, ../../resources/assets/sass/material/module/_panels.scss */
   .panel-content.with-title {
     padding-top: 0; }
-  /* line 101, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 31, ../../resources/assets/sass/material/module/_panels.scss */
   .panel-content.with-header .content-header-panel, .panel-content.with-header .title-modal-top {
     position: relative;
     top: -1.5625rem;
@@ -34553,29 +34561,29 @@ img.no-image {
     -webkit-box-sizing: content-box;
     box-sizing: content-box;
     padding: 1.5625rem 1.25rem; }
-  /* line 110, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 40, ../../resources/assets/sass/material/module/_panels.scss */
   .panel-content.radius {
     -moz-border-radius: 4px;
     -webkit-border-radius: 4px;
     border-radius: 4px; }
-    /* line 113, ../../resources/assets/sass/material/module/_panels.scss */
+    /* line 43, ../../resources/assets/sass/material/module/_panels.scss */
     .panel-content.radius .title-panel {
       -webkit-top-left-radius: 4px;
       -webkit-top-right-radius: 4px;
       border-top-left-radius: 4px;
       border-top-right-radius: 4px; }
-  /* line 117, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 48, ../../resources/assets/sass/material/module/_panels.scss */
   .panel-content.round {
     -moz-border-radius: 1000px;
     -webkit-border-radius: 1000px;
     border-radius: 1000px; }
-    /* line 120, ../../resources/assets/sass/material/module/_panels.scss */
+    /* line 51, ../../resources/assets/sass/material/module/_panels.scss */
     .panel-content.round .title-panel {
       -webkit-top-left-radius: 1000px;
       -webkit-top-right-radius: 1000px;
       border-top-left-radius: 1000px;
       border-top-right-radius: 1000px; }
-  /* line 129, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 60, ../../resources/assets/sass/material/module/_panels.scss */
   .panel-content .panel-content:not(.radius):not(.round) .title-panel,
   .panel-content .panel-info:not(.radius):not(.round) .title-panel,
   .panel-content .panel-detail:not(.radius):not(.round) .title-panel {
@@ -34583,7 +34591,7 @@ img.no-image {
     -webkit-top-right-radius: 0px;
     border-top-left-radius: 0px;
     border-top-right-radius: 0px; }
-  /* line 134, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 65, ../../resources/assets/sass/material/module/_panels.scss */
   .panel-content .title-panel {
     -moz-box-sizing: content-box;
     -webkit-box-sizing: content-box;
@@ -34595,27 +34603,33 @@ img.no-image {
     line-height: 4.375rem;
     padding-left: 1.25rem;
     padding-right: 1.25rem;
-    color: #444444;
+    color: #AAAAAA;
     background-color: #F7F7F7;
     margin-top: 0px; }
-    /* line 151, ../../resources/assets/sass/material/module/_panels.scss */
+    /* line 82, ../../resources/assets/sass/material/module/_panels.scss */
     .panel-content .title-panel .icon-title {
-      margin-right: 0.625rem;
-      color: #FFFFFF; }
-      /* line 155, ../../resources/assets/sass/material/module/_panels.scss */
+      margin-right: 0.625rem; }
+      /* line 86, ../../resources/assets/sass/material/module/_panels.scss */
       .panel-content .title-panel .icon-title:not(i) {
         background-color: #CCCCCC; }
+  /* line 126, ../../resources/assets/sass/material/module/_panels.scss */
+  .panel-content .title-panel {
+    color: #444444; }
+    /* line 129, ../../resources/assets/sass/material/module/_panels.scss */
+    .panel-content .title-panel .icon-title {
+      color: #FFFFFF; }
 
-/* line 164, ../../resources/assets/sass/material/module/_panels.scss */
+/* line 137, ../../resources/assets/sass/material/module/_panels.scss */
 .panel-detail {
-  border-style: solid;
-  border-width: 1px;
-  border-color: #e3e3e3;
+  border-style: none;
+  border-width: 0;
   margin-bottom: 1.25rem;
   padding: 1.5625rem 1.25rem;
   background: #FBFBFB;
   color: #2E2E2E;
-  border: 0px;
+  -moz-box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.3);
+  -webkit-box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.3);
+  box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.3);
   position: relative; }
   /* line 61, ../../resources/assets/libs/foundation/scss/foundation/components/_panels.scss */
   .panel-detail > :first-child {
@@ -34633,10 +34647,10 @@ img.no-image {
     /* line 76, ../../resources/assets/libs/foundation/scss/foundation/components/_panels.scss */
     .panel-detail h1.subheader, .panel-detail h2.subheader, .panel-detail h3.subheader, .panel-detail h4.subheader, .panel-detail h5.subheader, .panel-detail h6.subheader {
       line-height: 1.4; }
-  /* line 169, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 24, ../../resources/assets/sass/material/module/_panels.scss */
   .panel-detail.with-title {
     padding-top: 0; }
-  /* line 176, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 31, ../../resources/assets/sass/material/module/_panels.scss */
   .panel-detail.with-header .content-header-panel, .panel-detail.with-header .title-modal-top {
     position: relative;
     top: -1.5625rem;
@@ -34645,29 +34659,29 @@ img.no-image {
     -webkit-box-sizing: content-box;
     box-sizing: content-box;
     padding: 1.5625rem 1.25rem; }
-  /* line 185, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 40, ../../resources/assets/sass/material/module/_panels.scss */
   .panel-detail.radius {
     -moz-border-radius: 4px;
     -webkit-border-radius: 4px;
     border-radius: 4px; }
-    /* line 188, ../../resources/assets/sass/material/module/_panels.scss */
+    /* line 43, ../../resources/assets/sass/material/module/_panels.scss */
     .panel-detail.radius .title-panel {
       -webkit-top-left-radius: 4px;
       -webkit-top-right-radius: 4px;
       border-top-left-radius: 4px;
       border-top-right-radius: 4px; }
-  /* line 192, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 48, ../../resources/assets/sass/material/module/_panels.scss */
   .panel-detail.round {
     -moz-border-radius: 1000px;
     -webkit-border-radius: 1000px;
     border-radius: 1000px; }
-    /* line 195, ../../resources/assets/sass/material/module/_panels.scss */
+    /* line 51, ../../resources/assets/sass/material/module/_panels.scss */
     .panel-detail.round .title-panel {
       -webkit-top-left-radius: 1000px;
       -webkit-top-right-radius: 1000px;
       border-top-left-radius: 1000px;
       border-top-right-radius: 1000px; }
-  /* line 204, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 60, ../../resources/assets/sass/material/module/_panels.scss */
   .panel-detail .panel-content:not(.radius):not(.round) .title-panel,
   .panel-detail .panel-info:not(.radius):not(.round) .title-panel,
   .panel-detail .panel-detail:not(.radius):not(.round) .title-panel {
@@ -34675,7 +34689,7 @@ img.no-image {
     -webkit-top-right-radius: 0px;
     border-top-left-radius: 0px;
     border-top-right-radius: 0px; }
-  /* line 209, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 65, ../../resources/assets/sass/material/module/_panels.scss */
   .panel-detail .title-panel {
     -moz-box-sizing: content-box;
     -webkit-box-sizing: content-box;
@@ -34687,27 +34701,33 @@ img.no-image {
     line-height: 4.375rem;
     padding-left: 1.25rem;
     padding-right: 1.25rem;
-    color: #444444;
+    color: #AAAAAA;
     background-color: #F7F7F7;
     margin-top: 0px; }
-    /* line 226, ../../resources/assets/sass/material/module/_panels.scss */
+    /* line 82, ../../resources/assets/sass/material/module/_panels.scss */
     .panel-detail .title-panel .icon-title {
       margin-right: 0.625rem; }
+      /* line 86, ../../resources/assets/sass/material/module/_panels.scss */
+      .panel-detail .title-panel .icon-title:not(i) {
+        background-color: #CCCCCC; }
+  /* line 144, ../../resources/assets/sass/material/module/_panels.scss */
+  .panel-detail .title-panel {
+    color: #444444; }
 
-/* line 235, ../../resources/assets/sass/material/module/_panels.scss */
+/* line 152, ../../resources/assets/sass/material/module/_panels.scss */
 .content-panels {
   margin-bottom: 0.625rem; }
-  /* line 240, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 157, ../../resources/assets/sass/material/module/_panels.scss */
   .content-panels.radius {
     -moz-border-radius: 4px;
     -webkit-border-radius: 4px;
     border-radius: 4px; }
-  /* line 241, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 158, ../../resources/assets/sass/material/module/_panels.scss */
   .content-panels.round {
     -moz-border-radius: 1000px;
     -webkit-border-radius: 1000px;
     border-radius: 1000px; }
-  /* line 243, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 160, ../../resources/assets/sass/material/module/_panels.scss */
   .content-panels .panel-item {
     border-style: solid;
     border-width: 1px;
@@ -34739,11 +34759,11 @@ img.no-image {
       /* line 76, ../../resources/assets/libs/foundation/scss/foundation/components/_panels.scss */
       .content-panels .panel-item h1.subheader, .content-panels .panel-item h2.subheader, .content-panels .panel-item h3.subheader, .content-panels .panel-item h4.subheader, .content-panels .panel-item h5.subheader, .content-panels .panel-item h6.subheader {
         line-height: 1.4; }
-    /* line 251, ../../resources/assets/sass/material/module/_panels.scss */
+    /* line 168, ../../resources/assets/sass/material/module/_panels.scss */
     .content-panels .panel-item:not(:nth-last-of-type(1)) {
       margin-bottom: 1.25rem; }
 
-/* line 260, ../../resources/assets/sass/material/module/_panels.scss */
+/* line 177, ../../resources/assets/sass/material/module/_panels.scss */
 .content-header-panel, .title-modal-top, .reveal-modal-form .title-modal-top, .reveal-modal-ground .title-modal-top {
   display: block;
   position: relative;
@@ -34752,45 +34772,45 @@ img.no-image {
   width: 100%;
   border-bottom: 10px solid #FBFBFB;
   z-index: 80; }
-  /* line 269, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 186, ../../resources/assets/sass/material/module/_panels.scss */
   .content-header-panel:not(.no-shadow), .title-modal-top:not(.no-shadow) {
     -moz-box-shadow: 0px 1px 6px rgba(0, 0, 0, 0.2);
     -webkit-box-shadow: 0px 1px 6px rgba(0, 0, 0, 0.2);
     box-shadow: 0px 1px 6px rgba(0, 0, 0, 0.2); }
-  /* line 272, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 189, ../../resources/assets/sass/material/module/_panels.scss */
   .content-header-panel.no-border, .no-border.title-modal-top {
     border: none; }
-  /* line 276, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 193, ../../resources/assets/sass/material/module/_panels.scss */
   .content-header-panel .hpanel-title, .title-modal-top .hpanel-title {
     padding: 0;
     font-size: 1.625rem;
     color: #FFFFFF; }
-    /* line 283, ../../resources/assets/sass/material/module/_panels.scss */
+    /* line 200, ../../resources/assets/sass/material/module/_panels.scss */
     .content-header-panel .hpanel-title .icon-hpanel, .title-modal-top .hpanel-title .icon-hpanel {
       margin-left: 0.9375rem;
       background-color: rgba(255, 255, 255, 0.1); }
-      /* line 287, ../../resources/assets/sass/material/module/_panels.scss */
+      /* line 204, ../../resources/assets/sass/material/module/_panels.scss */
       .content-header-panel .hpanel-title .icon-hpanel.is-right, .title-modal-top .hpanel-title .icon-hpanel.is-right {
         float: right;
         margin-top: -0.50313em; }
-  /* line 294, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 211, ../../resources/assets/sass/material/module/_panels.scss */
   .content-header-panel.radius-top, .radius-top.title-modal-top {
     -webkit-top-left-radius: 4px;
     -webkit-top-right-radius: 4px;
     border-top-left-radius: 4px;
     border-top-right-radius: 4px; }
-  /* line 298, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 215, ../../resources/assets/sass/material/module/_panels.scss */
   .content-header-panel.radius-bottom, .radius-bottom.title-modal-top {
     -webkit-bottom-left-radius: 4px;
     -webkit-bottom-right-radius: 4px;
     border-bottom-left-radius: 4px;
     border-bottom-right-radius: 4px; }
-  /* line 302, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 219, ../../resources/assets/sass/material/module/_panels.scss */
   .content-header-panel.header-section, .header-section.title-modal-top {
     padding-top: 1.5625rem;
     padding-bottom: 1.5625rem;
     border-bottom: none; }
-  /* line 310, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 227, ../../resources/assets/sass/material/module/_panels.scss */
   .content-header-panel .circle-icon-hpanel, .title-modal-top .circle-icon-hpanel {
     min-width: 1em;
     min-height: 1em;
@@ -34854,10 +34874,10 @@ img.no-image {
         -moz-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
         -webkit-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
         box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0; }
-    /* line 326, ../../resources/assets/sass/material/module/_panels.scss */
+    /* line 243, ../../resources/assets/sass/material/module/_panels.scss */
     .content-header-panel .circle-icon-hpanel:not(.no-border), .title-modal-top .circle-icon-hpanel:not(.no-border) {
       border: 7px solid transparent; }
-      /* line 329, ../../resources/assets/sass/material/module/_panels.scss */
+      /* line 246, ../../resources/assets/sass/material/module/_panels.scss */
       .content-header-panel .circle-icon-hpanel:not(.no-border):after, .title-modal-top .circle-icon-hpanel:not(.no-border):after {
         content: '';
         position: absolute;
@@ -34872,19 +34892,19 @@ img.no-image {
         -webkit-box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.3);
         box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.3); }
   @media only screen and (min-width: 0) and (max-width: 30em), only screen and (max-width: 40em) {
-    /* line 260, ../../resources/assets/sass/material/module/_panels.scss */
+    /* line 177, ../../resources/assets/sass/material/module/_panels.scss */
     .content-header-panel, .title-modal-top, .reveal-modal-form .title-modal-top, .reveal-modal-ground .title-modal-top {
       padding: 1.25rem 1.25rem; }
-      /* line 348, ../../resources/assets/sass/material/module/_panels.scss */
+      /* line 265, ../../resources/assets/sass/material/module/_panels.scss */
       .content-header-panel .hpanel-title, .title-modal-top .hpanel-title {
         font-size: 1.625rem; }
-      /* line 352, ../../resources/assets/sass/material/module/_panels.scss */
+      /* line 269, ../../resources/assets/sass/material/module/_panels.scss */
       .content-header-panel .icon-hpanel, .title-modal-top .icon-hpanel {
         display: none; }
-      /* line 356, ../../resources/assets/sass/material/module/_panels.scss */
+      /* line 273, ../../resources/assets/sass/material/module/_panels.scss */
       .content-header-panel.header-section, .header-section.title-modal-top {
         padding: 0.9375rem 0.9375rem; }
-      /* line 360, ../../resources/assets/sass/material/module/_panels.scss */
+      /* line 277, ../../resources/assets/sass/material/module/_panels.scss */
       .content-header-panel .circle-icon-hpanel, .title-modal-top .circle-icon-hpanel {
         min-width: 1em;
         min-height: 1em;
@@ -57894,7 +57914,7 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
   /* line 5, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-about-subscribe.scss */
   .wrapper-innpulsa #main-land #innpulsa-about-subscribe .innpulsa-about-left {
     padding: 0 2.5rem 5rem 0.9375rem;
-    border-right: 1px dashed #DDDDDD; }
+    border-right: 2px dashed #DDDDDD; }
   /* line 10, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-about-subscribe.scss */
   .wrapper-innpulsa #main-land #innpulsa-about-subscribe .innpulsa-about-right {
     padding: 0 0.9375rem 5rem 2.5rem; }

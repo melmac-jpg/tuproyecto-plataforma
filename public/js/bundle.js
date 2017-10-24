@@ -75369,11 +75369,10 @@ var _propTypes2 = _interopRequireDefault(_propTypes);
 
 var _reactRedux = require('react-redux');
 
-var _initApp = require('../../init-app');
-
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
-// resources/assets/components/payment/payment-detail.js
+// import { copCurrencyF } from '../../init-app';
+
 var PaymentDetail = function PaymentDetail(_ref) {
 	var title = _ref.title,
 	    pricing = _ref.pricing,
@@ -75397,7 +75396,7 @@ var PaymentDetail = function PaymentDetail(_ref) {
 			_react2.default.createElement(
 				'span',
 				{ className: 'gray-base-text heavy-text text-xbg' },
-				_initApp.copCurrencyF.to(parseFloat(pricing))
+				parseFloat(pricing)
 			),
 			_react2.default.createElement('hr', null),
 			_react2.default.createElement(
@@ -75466,7 +75465,8 @@ var PaymentDetail = function PaymentDetail(_ref) {
 			)
 		)
 	);
-};
+}; // resources/assets/components/payment/payment-detail.js
+
 
 var mapStateToProps = function mapStateToProps(state) {
 	return Object.assign({}, state.payment);
@@ -75474,7 +75474,7 @@ var mapStateToProps = function mapStateToProps(state) {
 
 exports.default = (0, _reactRedux.connect)(mapStateToProps)(PaymentDetail);
 
-},{"../../init-app":455,"prop-types":210,"react":414,"react-redux":355}],447:[function(require,module,exports){
+},{"prop-types":210,"react":414,"react-redux":355}],447:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
