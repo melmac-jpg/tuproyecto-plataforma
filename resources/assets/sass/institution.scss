@@ -522,4 +522,58 @@ ul.list-circles-entrepreneurship {
 		}
 	}
 
+	/**
+	* =========================
+	* Styles for user register section
+	* =========================
+	*/
+
+	#registration-user-wrapper {
+		.registration-process-menu {
+
+			.tab-title {
+				margin-right: rem-calc(40);
+
+				&:last-child {
+					margin-right: 0;
+				}
+
+				&.active {
+					border-bottom-color: $secondary-color;
+				}
+
+				.registration-menu-item {
+
+					&:hover {
+						border-bottom-color: $secondary-color;
+					}
+
+					&.active {
+						border-bottom-color: $secondary-color;
+					}
+
+					.registration-circle-number {
+						.registration-steps-number {
+							&.registration-check {
+								&:before {
+									color: $secondary-color;
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+
+		#general-user-info {
+			.reg-process-info-box {
+				.upload-profile-img-main {
+					.upload-img-icon-circle {
+						background-color: $secondary-color;
+					}
+				}
+			}
+		}
+	}
+
 }

@@ -5,6 +5,8 @@ namespace App\Http\Middleware;
 use Closure;
 use Illuminate\Contracts\Auth\Guard;
 
+use App\RegistroSesion;
+
 class Confirm
 {
     /**
@@ -52,7 +54,8 @@ class Confirm
     {
         if ($this->auth->check() && !$this->shouldPassThrough($request) && !$request->ajax())
         {
- 			if (empty($this->auth->user()->nombre_usuario) || empty($this->auth->user()->codigo_ciudad) || empty($this->auth->user()->fecha_nacimiento_usuario)) {
+ 			if ( empty($this->auth->user()->nombre_usuario) || empty($this->auth->user()->codigo_ciudad) || empty($this->auth->user()->fecha_nacimiento_usuario)
+ 					|| (RegistroSesion::institution()->identificacion_registro && (empty($this->auth->user()->tipo_identificacion_usuario) || empty($this->auth->user()->identificacion_usuario) )) ) {
     			return redirect()->route('step.perfil');
 			}
         }

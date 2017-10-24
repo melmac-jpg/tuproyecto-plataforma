@@ -21,7 +21,7 @@ class Persona extends Model
 
    	public $timestamps = false;
 
-   	protected $fillable = ['primer_apellido_persona','segundo_apellido_persona','genero_persona','estado_civil_persona'];
+   	protected $fillable = ['primer_apellido_persona', 'segundo_apellido_persona', 'genero_persona', 'estado_civil_persona', 'codigo_nivel_educacion'];
 
 	public function isValid($data)
 	{

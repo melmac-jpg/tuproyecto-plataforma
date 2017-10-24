@@ -6,21 +6,21 @@
 		<div class="mobile-12 columns">
 			<div class="card">
 			    <div class="card-content">
-			      <h3 class="registration-process-title">Crea tu perfil en cuatro pasos</h3>
+			      <h3 class="registration-process-title">Crea tu perfil en dos pasos</h3>
 			    </div>
 			    <div class="card-tabs registration-process-menu">
 			      <ul class="tabs tabs-fixed-width" data-tab>
-			        <li class="tab tab-title {{ in_array($step, ['confirmation']) ? 'active' : '' }}">
-			        	<a href="#mail-confirmation" class="registration-menu-item {{ in_array($step, ['confirmation']) ? 'active' : '' }}">
+			        <li class="tab tab-title {{ in_array($step, ['confirmation']) ? 'active' : 'disabled' }}">
+			        	<a href="{{ route('step.confirmar') }}" class="registration-menu-item {{ in_array($step, ['confirmation']) ? 'active' : '' }}">
 			        		<span class="registration-circle-number icon-circle"><i class="registration-steps-number {{ in_array($step, ['confirmation']) ? 'registration-active' : 'registration-check' }} number-1"></i></span>CONFIRMA TU CORREO
 			        	</a>
 			        </li>
-			        <li class="tab tab-title">
-			        	<a class="registration-menu-item" href="#general-user-info">
-			        		<span class="registration-circle-number icon-circle"><i class="registration-steps-number number-2"></i></span>EDITA TU PERFIL
+			        <li class="tab tab-title {{ in_array($step, ['profile']) ? 'active' : 'disabled' }}">
+			        	<a href="{{ route('step.perfil') }}" class="registration-menu-item {{ in_array($step, ['profile']) ? 'active' : '' }}">
+			        		<span class="registration-circle-number icon-circle"><i class="registration-steps-number {{ in_array($step, ['profile']) ? 'registration-active' : '' }} number-2"></i></span>EDITA TU PERFIL
 			        	</a>
 			        </li>
-			        <li class="tab tab-title">
+			        {{-- <li class="tab tab-title">
 			        	<a class="registration-menu-item" href="#social-community-channels">
 			        		<span class="registration-circle-number icon-circle"><i class="registration-steps-number number-3"></i></span>ELIGE TUS CANALES
 			        	</a>
@@ -29,7 +29,7 @@
 			        	<a class="registration-menu-item" href="#entity-creation">
 			        		<span class="registration-circle-number icon-circle"><i class="registration-steps-number number-4"></i></span>CREA UNA ENTIDAD
 			        	</a>
-			        </li>
+			        </li> --}}
 			      </ul>
 			    </div>
 			    <div class="card-content tabs-content grey lighten-4">
