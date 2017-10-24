@@ -1,9 +1,54 @@
-import React from 'react';
+import React, { Component } from 'react';
+import PropTypes from 'prop-types';
+import { Route, Link } from 'react-router-dom';
 
-export default class ChoosePublishing {
-    render() {
-        return(
-            <div>Elección</div>
-        );
-    }
-}
+// app components
+
+const ItemCheckLink = ({
+    to,
+    location,
+    label,
+    activeClassName='active',
+    className='',
+    iconClass="",
+    activeStyle={},
+    exact,
+    ...props
+}) => (
+    <Route path={to} exact={exact} children={({ match }) => (
+        <li className={match ? activeClassName : ''}>
+            <Link to={to} style={match ? activeStyle : ''} className={`choice-publishing-type ${className} ${match ? activeClassName : ''}`}>
+                <i className={iconClass}></i>
+                <span>{label}</span>
+            </Link>
+        </li>
+    )} />
+);
+
+const ChoosePublishing = ({ match, onClose }) => {
+    const handleClose = e => {
+        e.preventDefault();
+
+        if(typeof onClose !== 'function') return false;
+
+        onClose(e);
+    };
+
+    return(
+        <div className="panel-content radius">
+            <p className="gray-base-text text-md normal-text">Escoge el tipo de publicación que quieres hacer</p>
+
+            <ul className="publishing-type-actions small-block-grid-4">
+                <ItemCheckLink
+                    to={{ pathname: `${match.url}/post`, state: { modal: true } }}
+                    label="Post"
+                    iconClass="mdi mdi-pin sky-blue mdi-36"
+                />
+            </ul>
+
+            <a href="#" className="content-close" onClick={handleClose}>&times;</a>
+        </div>
+    );
+};
+
+export default ChoosePublishing

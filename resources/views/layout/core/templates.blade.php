@@ -742,24 +742,23 @@
 				</div>
 			</div>
 			<div class="row">
-				<div class="small-6 columns input-field">
-					<select id="codigo_ciudad" name="codigo_ciudad" class="choice-filter-events type-event-calendar" required data-placeholder="Seleccione una ciudad" placeholder="Elige una ciudad">
-						<option value="" disabled selected>Elige una ciudad</option>
-						@foreach( App\Ciudad::getCitiesList() as $key => $value)
-							<option value="{{ $key }}" <%- codigo_ciudad == '{{ $key }}' ? 'selected': ''%> >{{ $value }}</option>
-						@endforeach
-					</select>
-					<label>Ciudad:</label>
+				<div class="small-12 columns input-field">
+					<select name="codigo_ciudad" id="codigo_ciudad" class="browser-default choice-select-autocomplete change-choice" data-ajax--url="<%- window.Misc.urlFull( Route.route('ciudades.index') ) %>" data-initial-value="<%- typeof(codigo_ciudad) !== 'undefined' ? codigo_ciudad : '' %>" data-placeholder="Seleccione" placeholder="Seleccione" required>
+                    </select>
+                    <label for="codigo_ciudad">Ciudad</label>
 				</div>
-				<div class="tablet-6 columns input-field">
+			</div>
+
+			<div class="row">
+				<div class="small-12 columns input-field">
 					<input type="text" name="lugar_evento" id="lugar_evento" value="<%-lugar_evento %>" required class="validate" >
 					<label for="lugar_evento">Lugar</label>
 				</div>
 			</div>
-			<div class="row can-readonly-field">
 
+			<div class="row can-readonly-field">
 				<div class="tablet-12 columns input-field">
-					<input type="text" name="nombre_evento" id="nombre_evento" area-default="{{ Lang::get('event.mentoring.name.event') }}" value="<%- nombre_evento %>" required class="validate" <%- window._tp.typeEvent['mentoring'] == codigo_tipo_evento ? 'readonly':''%>>
+					<input type="text" name="nombre_evento" id="nombre_evento" area-default="{{ trans('event.mentoring.name.event') }}" value="<%- nombre_evento %>" required class="validate" <%- window._tp.typeEvent['mentoring'] == codigo_tipo_evento ? 'readonly':''%>>
 					<label for="nombre_evento">Titulo del evento</label>
 				</div>
 			</div>

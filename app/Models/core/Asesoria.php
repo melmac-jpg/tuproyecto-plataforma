@@ -58,11 +58,10 @@ class Asesoria extends Model {
    	public static function getMentoring($codigo_asesoria)
    	{
 		$query = Asesoria::query();
-		$query->select('asesoria.codigo_asesoria','fecha_asesoria','hora_asesoria','descripcion_asesoria', 'nombre_tipo_asesoria', 'url_tipo_asesoria','asesoria.codigo_usuario', 'asesoria.seg_codigo_usuario',
+		$query->select('asesoria.codigo_asesoria','fecha_asesoria','hora_asesoria','descripcion_asesoria', 'nombre_tipo_asesoria', 'url_tipo_asesoria','asesoria.codigo_usuario', 'asesoria.seg_codigo_usuario','emprendimiento.nombre_usuario as nombre_emprendimiento','emprendimiento.biografia_usuario as descripcion_emprendimiento','emprendimiento.nickname_usuario as url_emprendimiento',
 		// Entrepreneur data
 		DB::raw("emprendedor.codigo_usuario as emprendedor"),
 		DB::raw("(CASE emprendedor.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN emprendedor.nombre_usuario || ' ' || COALESCE(pemprendedor.primer_apellido_persona, '') || ' ' || COALESCE(pemprendedor.segundo_apellido_persona, '') ELSE emprendedor.nombre_usuario END) as nombre_usuario_emprendedor"),
-
 		DB::raw("COALESCE(emprendedor.imagen_usuario, '".Config::get('tuproyecto.avatar_image')."') as imagen_usuario_emprendedor"),
 		DB::raw("emprendedor.nickname_usuario as nickname_usuario_emprendedor"),
 		DB::raw("emprendedor.nombre_usuario as short_name_emprendedor"),
@@ -84,6 +83,12 @@ class Asesoria extends Model {
 		
 		$query->join('seguridad.usuario as emprendedor', 'asesoria.codigo_usuario', '=', 'emprendedor.codigo_usuario');
 		$query->leftJoin('core.persona as pemprendedor', 'emprendedor.codigo_usuario', '=', 'pemprendedor.codigo_usuario');
+
+		// Entrepreneurship
+		$query->join('core.entidad', 'asesoria.codigo_entidad', '=', 'entidad.codigo_entidad');
+		$query->join('seguridad.usuario as emprendimiento', 'entidad.codigo_usuario', '=', 'emprendimiento.codigo_usuario');
+		
+		
 
 		$query->join('core.tipo_asesoria', 'asesoria.codigo_tipo_asesoria', '=', 'tipo_asesoria.codigo_tipo_asesoria');
 
@@ -232,6 +237,11 @@ class Asesoria extends Model {
 		$object->short_name_emprendedor = $advice->short_name_emprendedor;
 		$object->evaluation_entrepreneur = $advice->evaluation_entrepreneur;
 		$object->emprendedor = Auth::user()->codigo_usuario == $advice->emprendedor ? true : false;
+
+		// data entrepreneurship
+		$object->nombre_emprendimiento = $advice->nombre_emprendimiento;
+		$object->descripcion_emprendimiento = $advice->descripcion_emprendimiento;
+		$object->url_emprendimiento = $advice->url_emprendimiento;		
 
 		// data mentor
 		$object->nombre_usuario_mentor = $advice->nombre_usuario_mentor;

@@ -15,8 +15,6 @@ app || (app = {});
         template: _.template( ($('#step-profile-tpl').html() || '') ),
         templateEntity: _.template( ($('#step-profile-entity-tpl').html() || '') ),
         templateMainImg: _.template( ($('#main-image-profile-tpl').html() || '') ),
-        templateDetailClass: _.template( ($('#detail-class-tpl').html() || '') ),
-        templateClassComplementary: _.template( ($('#info-class-complementary-tpl').html() || '') ),
         events: {
         	'submit #form-step-profile': 'onStore',
             'click #change-image-step-profile': 'onChangeImage',

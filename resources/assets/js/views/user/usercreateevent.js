@@ -41,16 +41,16 @@ app || (app = {});
                 'speedClose': 500
             };
 
-            var _this = this; 
-            this.render = _.wrap(this.render, function(render) { 
+            var _this = this;
+            this.render = _.wrap(this.render, function(render) {
 
                 _this.trigger('beforeRender');
 
-                render(); 
+                render();
 
                 _this.trigger('afterRender');
 
-                return _this; 
+                return _this;
             });
 
             // Events Listener
@@ -84,10 +84,14 @@ app || (app = {});
             if( typeof window.initComponent.chosenTrigger == 'function' )
                 window.initComponent.chosenTrigger();
 
+            if( _.has($.fn, 'select2') && typeof window.initComponent.select2Trigger == 'function' )
+                window.initComponent.select2Trigger();
 
             if( _.has($.fn, 'foundation') ){
                 this.$el.foundation('abide');
             }
+
+            console.log( 'Ingresoooooo' );
         },
 
         /**
@@ -204,13 +208,14 @@ app || (app = {});
             var typeEvent = $(e.currentTarget).find('option:selected').val();
 
             if( window._tp.typeEvent['mentoring'] == typeEvent ) {
-                this.$('.can-readonly-field :input').prop('readonly', true)
-                                                    .val(function (indx, val) {
-                                                        return $(this).attr('area-default');
-                                                    });
+                this.$('.can-readonly-field').addClass('hidesoft');
+                this.$('.can-readonly-field :input').prop('required', false);
+                                                    // .val('');
             }else {
-                this.$('.can-readonly-field :input').prop('readonly', false)
-                                                    .val('');
+                this.$('.can-readonly-field').removeClass('hidesoft');
+                this.$('.can-readonly-field :input').prop('required', true);
+                // this.$('.can-readonly-field :input').prop('readonly', false)
+                                                    // .val('');
             }
         },
 

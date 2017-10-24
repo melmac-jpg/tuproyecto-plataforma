@@ -24,7 +24,7 @@ class Muro extends Model {
 
 	public $timestamps = false;
 
-	protected $fillable = array('metadatos_muro', 'texto_muro');
+	protected $fillable = ['metadatos_muro', 'texto_muro'];
 
     public static function getVisibility($visibility)
     {
@@ -38,7 +38,6 @@ class Muro extends Model {
 	public function isValid($data)
 	{
 		$rules = array(
-			'metadatos_muro' => 'required',
 			'texto_muro' => 'required',
 		);
 

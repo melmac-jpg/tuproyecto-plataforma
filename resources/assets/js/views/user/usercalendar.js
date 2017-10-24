@@ -93,7 +93,7 @@ app || (app = {});
         * change user calendar
         */
         onChangeCalendar: function  (e) {
-            
+
             // this.$calendarUser.fullCalendar('');
         },
 
@@ -177,7 +177,7 @@ app || (app = {});
                     end: calendar.moment( calEvent.end ).format('YYYY-MM-DD HH:mm')
                 });
                 this.renderEventEdit(attrsSchedule, calEvent);
-                
+
             }else if( calEvent.className.indexOf('disabled') === -1 ){
                 this.renderEventShedule(attrsSchedule, calEvent);
             }
