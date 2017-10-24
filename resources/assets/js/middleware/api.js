@@ -1,9 +1,19 @@
 // resources/assets/js/middleware/api.js
 import { normalize, schema } from 'normalizr';
 import { camelizeKeys } from 'humps';
-// import fetch from 'isomorphic-fetch';
+import Misc from '../helpers/misc';
+import axios from 'axios';
 
 export const API_ROOT = 'http://localhost/plataforma/public';
+
+// create http api with axios to consume resources
+const httpApi = axios.create({
+    baseURL: API_ROOT,
+    xsrfHeaderName: 'X-CSRF-TOKEN',
+    headers: {
+        "X-Requested-With": "XMLHttpRequest"
+    }
+});
 
 /**
  * Fetches an API response and normalizes the result JSON according to schema.
@@ -15,29 +25,21 @@ export const API_ROOT = 'http://localhost/plataforma/public';
  * @param schema Object
  * @return Promise
  */
-const callApi = ({ endpoint, schema, data, meta }) => {
-    const fullUrl = (endpoint.indexOf(API_ROOT) === -1) ? API_ROOT + endpoint : endpoint;
-    let customHeaders = {
-        "X-Requested-With": "XMLHttpRequest"
+const callApi = ({ endpoint:fullUrl, schema, data, meta }) => {
+    let setConfig = {
+        method: meta && meta.method ? meta.method: 'get',
+        data
     };
-    meta && meta.csrftoken && (customHeaders['X-CSRF-TOKEN'] = meta.csrftoken);
+    meta && meta.csrftoken && (httpApi.defaults.headers.common['Authorization'] = meta.csrftoken);
+    httpApi.defaults.headers.post['Content-Type'] = "application/x-www-form-urlencoded; charset=UTF-8";
 
-    return fetch(fullUrl, {
-        headers: customHeaders,
-        body: data
-    })
-    .then(response =>
-        response.json().then(json => {
+    return httpApi(fullUrl, setConfig)
+        .then(({ data:json }) => {
 
-            if (!response.ok) {
-                return Promise.reject(json)
-            }
+        const camelizedJson = camelizeKeys(json);
 
-            const camelizedJson = camelizeKeys(json);
-
-            return camelizedJson; //normalize(camelizedJson, schema);
-        })
-    );
+        return camelizedJson; //normalize(camelizedJson, schema);
+    });
 }
 
 // Action key that carries API call info interpreted by this Redux middleware.

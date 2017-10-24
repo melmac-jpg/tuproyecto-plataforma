@@ -462,6 +462,22 @@ Route::group(['prefix' => 'step', 'middleware' => 'auth'], function()
 });
 
 /*
+| Middlewares person and entity
+*/
+Route::group(['prefix' => 'confirmar', 'middleware' => 'auth'], function()
+{
+	Route::get('persona/{user}', ['as' => 'confirmar.persona', 'uses' => 'AuthController@profilePerson']);
+	Route::get('entidad/{user}', ['as' => 'confirmar.entidad', 'uses' => 'AuthController@profileEntity']);
+});
+
+/*
+| Prefix Api
+*/
+Route::group(['prefix' => 'api'], function() {
+	Route::resource('comunidad', 'Api\ComunidadController', ['only' => ['index']]);
+});
+
+/*
 | Auth Landing
 */
 Route::get('{slug}', ['as' => 'landing', 'uses' => 'AuthController@show']);

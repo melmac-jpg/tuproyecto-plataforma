@@ -4,7 +4,7 @@
 // ---------------------
 
 //
-// variables
+// @variables
 //
 
 // card panel
@@ -75,5 +75,23 @@
 
 	.card-tags-entry {
 		margin-top: rem-calc(15);
+	}
+}
+
+// styles for forms
+.card-form {
+	@extend .card;
+
+	.card-content {
+		padding: {
+			top: rem-calc(15);
+			bottom: rem-calc(15)
+		}
+	}
+	.card-action {
+		padding: {
+			top: rem-calc(10);
+			bottom: rem-calc(10)
+		}
 	}
 }

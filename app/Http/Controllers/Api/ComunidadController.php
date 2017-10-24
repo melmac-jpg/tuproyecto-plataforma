@@ -1,11 +1,13 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Api;
 
 use Illuminate\Http\Request;
 
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
+
+use App\Muro;
 
 class ComunidadController extends Controller
 {
@@ -14,9 +16,11 @@ class ComunidadController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function index(Request $request)
     {
-        //
+		if($request->ajax()){
+			return response()->json(Muro::search());
+		}
     }
 
     /**

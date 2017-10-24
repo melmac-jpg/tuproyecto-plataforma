@@ -54,9 +54,9 @@ class Form extends Component {
         const { store } = this.context;
 
         this.setState({...fields}, () => {
-            store.dispatch( actionCreators.fillFormData({
+            store.dispatch(actionCreators.fillFormData({
                 [this.formEl.id]: this.state
-            }) );
+            }));
         });
     }
 
@@ -80,10 +80,10 @@ class Form extends Component {
     }
 
     render () {
-        const { id, children, onSubmit, formRef, className, ...rest } = this.props;
+        const { id, children, onSubmit, formRef, ...rest } = this.props;
 
         return (
-            <form id={id} onSubmit={this._handleSubmit} onChange={this._handleChange} className={className} ref={node => { this.formRef(node); }} data-abide={true} {...rest}>
+            <form id={id} onSubmit={this._handleSubmit} onChange={this._handleChange} ref={node => { this.formRef(node); }} data-abide={true} {...rest}>
                 {children}
             </form>
         );
@@ -100,15 +100,12 @@ Form.childContextTypes = {
 
 Form.propTypes = {
     id: PropTypes.string.isRequired,
-    className: PropTypes.string,
     onSubmit: PropTypes.func,
     formRef: PropTypes.func
 };
 
 Form.defaultProps = {
-    id: '',
-    className: '',
-    formRef: () => {}
+    id: ''
 };
 
 export default Form

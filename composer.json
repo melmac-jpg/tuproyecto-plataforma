@@ -19,7 +19,8 @@
 		"algolia/algoliasearch-client-php": "1.7.*",
 		"predis/predis": "^1.0",
 		"barryvdh/laravel-dompdf": "^0.7.0",
-		"arielcr/numero-a-letras": "dev-master"
+		"arielcr/numero-a-letras": "dev-master",
+		"jenssegers/mongodb": "^3.2"
 	},
 	"require-dev": {
 		"fzaninotto/faker": "~1.4",
