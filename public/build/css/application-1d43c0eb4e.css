@@ -63780,41 +63780,40 @@ ul.format-countdown > li {
           font-style: normal; }
         /* line 83, ../../resources/assets/sass/material/layout/sections/registrationuser/_registration-process-main.scss */
         #main-wrap #registration-user-wrapper .registration-process-menu .tab-title .registration-menu-item .registration-circle-number .registration-steps-number.registration-check:before {
-          content: "\F12C";
-          color: #3199D3; }
-        /* line 90, ../../resources/assets/sass/material/layout/sections/registrationuser/_registration-process-main.scss */
+          content: "\F12C"; }
+        /* line 89, ../../resources/assets/sass/material/layout/sections/registrationuser/_registration-process-main.scss */
         #main-wrap #registration-user-wrapper .registration-process-menu .tab-title .registration-menu-item .registration-circle-number .registration-steps-number.registration-active:before {
           color: #FFFFFF; }
-/* line 100, ../../resources/assets/sass/material/layout/sections/registrationuser/_registration-process-main.scss */
+/* line 99, ../../resources/assets/sass/material/layout/sections/registrationuser/_registration-process-main.scss */
 #main-wrap #registration-user-wrapper .card-content, #main-wrap #registration-user-wrapper .card-published-entry .card-content-entry, .card-published-entry #main-wrap #registration-user-wrapper .card-content-entry {
   padding-bottom: 0;
   padding-top: 0; }
-/* line 105, ../../resources/assets/sass/material/layout/sections/registrationuser/_registration-process-main.scss */
+/* line 104, ../../resources/assets/sass/material/layout/sections/registrationuser/_registration-process-main.scss */
 #main-wrap #registration-user-wrapper .registration-process-border {
   padding-right: 1.25rem;
   border-right: 1px solid #CCCCCC; }
-  /* line 109, ../../resources/assets/sass/material/layout/sections/registrationuser/_registration-process-main.scss */
+  /* line 108, ../../resources/assets/sass/material/layout/sections/registrationuser/_registration-process-main.scss */
   #main-wrap #registration-user-wrapper .registration-process-border .reg-process-info-box {
     padding: 1.875rem 0; }
-    /* line 112, ../../resources/assets/sass/material/layout/sections/registrationuser/_registration-process-main.scss */
+    /* line 111, ../../resources/assets/sass/material/layout/sections/registrationuser/_registration-process-main.scss */
     #main-wrap #registration-user-wrapper .registration-process-border .reg-process-info-box .reg-process-info-steps {
       display: block;
       font-size: 0.75rem;
       margin-bottom: 1.25rem;
       color: #999999; }
-    /* line 119, ../../resources/assets/sass/material/layout/sections/registrationuser/_registration-process-main.scss */
+    /* line 118, ../../resources/assets/sass/material/layout/sections/registrationuser/_registration-process-main.scss */
     #main-wrap #registration-user-wrapper .registration-process-border .reg-process-info-box .reg-process-info-title {
       color: black;
       font-weight: 400; }
-    /* line 125, ../../resources/assets/sass/material/layout/sections/registrationuser/_registration-process-main.scss */
+    /* line 124, ../../resources/assets/sass/material/layout/sections/registrationuser/_registration-process-main.scss */
     #main-wrap #registration-user-wrapper .registration-process-border .reg-process-info-box .reg-process-info-text {
       margin-bottom: 1.25rem; }
-    /* line 129, ../../resources/assets/sass/material/layout/sections/registrationuser/_registration-process-main.scss */
+    /* line 128, ../../resources/assets/sass/material/layout/sections/registrationuser/_registration-process-main.scss */
     #main-wrap #registration-user-wrapper .registration-process-border .reg-process-info-box .upload-profile-img-main {
       position: relative;
       width: 128px;
       margin-bottom: 1.25rem; }
-      /* line 134, ../../resources/assets/sass/material/layout/sections/registrationuser/_registration-process-main.scss */
+      /* line 133, ../../resources/assets/sass/material/layout/sections/registrationuser/_registration-process-main.scss */
       #main-wrap #registration-user-wrapper .registration-process-border .reg-process-info-box .upload-profile-img-main .upload-profile-img-box {
         width: 128px;
         height: 128px;
@@ -63822,23 +63821,23 @@ ul.format-countdown > li {
         border-radius: 64px;
         border: 2px dashed #CCCCCC;
         overflow: hidden; }
-      /* line 147, ../../resources/assets/sass/material/layout/sections/registrationuser/_registration-process-main.scss */
+      /* line 146, ../../resources/assets/sass/material/layout/sections/registrationuser/_registration-process-main.scss */
       #main-wrap #registration-user-wrapper .registration-process-border .reg-process-info-box .upload-profile-img-main .upload-img-icon-circle {
         position: absolute;
         bottom: 0;
         right: 0; }
-    /* line 154, ../../resources/assets/sass/material/layout/sections/registrationuser/_registration-process-main.scss */
+    /* line 153, ../../resources/assets/sass/material/layout/sections/registrationuser/_registration-process-main.scss */
     #main-wrap #registration-user-wrapper .registration-process-border .reg-process-info-box .upload-image-note {
       display: block;
       font-size: 0.75rem;
       color: #AAAAAA; }
-/* line 162, ../../resources/assets/sass/material/layout/sections/registrationuser/_registration-process-main.scss */
+/* line 161, ../../resources/assets/sass/material/layout/sections/registrationuser/_registration-process-main.scss */
 #main-wrap #registration-user-wrapper .reg-content-box {
   padding: 1.875rem 1.25rem; }
-  /* line 165, ../../resources/assets/sass/material/layout/sections/registrationuser/_registration-process-main.scss */
+  /* line 164, ../../resources/assets/sass/material/layout/sections/registrationuser/_registration-process-main.scss */
   #main-wrap #registration-user-wrapper .reg-content-box .registration-next-email-button {
     margin: 1.25rem 0; }
-/* line 170, ../../resources/assets/sass/material/layout/sections/registrationuser/_registration-process-main.scss */
+/* line 169, ../../resources/assets/sass/material/layout/sections/registrationuser/_registration-process-main.scss */
 #main-wrap #registration-user-wrapper .registration-process-form {
   margin: 1.25rem 0; }
 

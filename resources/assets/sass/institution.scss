@@ -524,7 +524,7 @@ ul.list-circles-entrepreneurship {
 
 	/**
 	* =========================
-	* Styles for app errors section
+	* Styles for user register section
 	* =========================
 	*/
 
@@ -538,17 +538,38 @@ ul.list-circles-entrepreneurship {
 					margin-right: 0;
 				}
 
-				.registration-menu-item {
+				&.active {
 					border-bottom-color: $secondary-color;
+				}
 
-					.registration-steps-number {
+				.registration-menu-item {
 
-						&.registration-check {
+					&:hover {
+						border-bottom-color: $secondary-color;
+					}
 
-							&:before {
-								color: $secondary-color;
+					&.active {
+						border-bottom-color: $secondary-color;
+					}
+
+					.registration-circle-number {
+						.registration-steps-number {
+							&.registration-check {
+								&:before {
+									color: $secondary-color;
+								}
 							}
 						}
+					}
+				}
+			}
+		}
+
+		#general-user-info {
+			.reg-process-info-box {
+				.upload-profile-img-main {
+					.upload-img-icon-circle {
+						background-color: $secondary-color;
 					}
 				}
 			}

@@ -90,7 +90,7 @@
 											<div class="upload-profile-img-box">
 												<img class="upload-profile-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/general/no-profile-image.svg" alt="">
 											</div>
-											<a class="upload-img-icon-circle btn-floating btn-small waves-effect waves-light bg-secondary-color"><i class="mdi mdi-plus"></i></a>
+											<a class="upload-img-icon-circle btn-floating btn-small waves-effect waves-light button-inst-secondary"><i class="mdi mdi-plus"></i></a>
 										</div>
 										<span class="upload-image-note">Sube una imagen de perfil</span>
 									</div>
