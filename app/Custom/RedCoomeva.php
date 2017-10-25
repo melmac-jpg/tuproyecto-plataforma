@@ -8,6 +8,23 @@ use App\Usuario, App\Institucion;
 
 class RedCoomeva
 {
+	public static function soapConsultarAsociadoVida(Usuario $user, SoapWrapper $soapWrapper)
+	{
+		$soapWrapper->add('RedCoomeva', function ($service) {
+			$service->wsdl('https://secure.coomeva.com.co/WsAsociado/services/datosAsociadoVida?wsdl');
+	    });
+
+		// Without classmap
+		$response = $soapWrapper->call('RedCoomeva.consultarAsociadoVida', [
+			// 'identificacion' => '31264675',
+			// 'identificacion' => '94412240',
+			'identificacion' => $user->identificacion_usuario,
+			'tipDocumento' => $user->tipo_identificacion_usuario
+		]);
+
+		return $response;
+	}
+
    	/**
 	 * Custom actions register user.
 	 */
@@ -46,20 +63,26 @@ class RedCoomeva
 		return 'OK';
 	}
 
-	public static function soapConsultarAsociadoVida(Usuario $user, SoapWrapper $soapWrapper)
+	/**
+	 * Verify account.
+	 */
+	public static function verifyaccount(Usuario $user, SoapWrapper $soapWrapper)
 	{
-		$soapWrapper->add('RedCoomeva', function ($service) {
-			$service->wsdl('https://secure.coomeva.com.co/WsAsociado/services/datosAsociadoVida?wsdl');
-	    });
+		//Prepare message
+		$message = "Esta acción esta habilitada para usuarios con pasaporte COOMEVA. Si quieres tener acceso a esta acción y a los beneficios que te ofrece el pasaporte COOMEVA haz click en el siguiente enlace";
 
-		// Without classmap
-		$response = $soapWrapper->call('RedCoomeva.consultarAsociadoVida', [
-			// 'identificacion' => '31264675',
-			// 'identificacion' => '94412240',
-			'identificacion' => $user->identificacion_usuario,
-			'tipDocumento' => $user->tipo_identificacion_usuario
-		]);
+		// Evaluate status
+		$response = self::soapConsultarAsociadoVida($user, $soapWrapper);
+		if($response->codRetornoWS) {
 
-		return $response;
+
+
+			if(isset($response->estado) && in_array($response->estado, [10, 11])) {
+				// $message = 'asdasd';
+			}
+		}
+
+
+		dd($message, $response);
 	}
 }

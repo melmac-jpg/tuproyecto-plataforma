@@ -156,6 +156,11 @@ Route::resource('usuario', 'UsuarioController', ['only' => ['index', 'store', 'u
 Route::get('deactivation', ['as' => 'usuario.deactivation', 'uses' => 'UsuarioController@deactivation']);
 
 /*
+| verify account
+*/
+Route::get('verifyaccount', ['as' => 'usuario.verify.account', 'uses' => 'UsuarioController@verifyaccount']);
+
+/*
 | Ciudades
 */
 Route::resource('ciudades', 'CiudadController', ['only' => ['index']]);

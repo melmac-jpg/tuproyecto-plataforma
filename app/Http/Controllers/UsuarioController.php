@@ -256,7 +256,7 @@ class UsuarioController extends Controller {
 	 */
 	public function confirmdeactivation()
 	{
-		return View::make('core/user/confirmdeactivation');
+		return View::make('core.user.confirmdeactivation');
 	}
 
 	/**
@@ -266,7 +266,7 @@ class UsuarioController extends Controller {
 	 */
 	public function deactivation()
 	{
-		return View::make('core/user/deactivation');
+		return View::make('core.user.deactivation');
 	}
 
 	/**
@@ -276,7 +276,30 @@ class UsuarioController extends Controller {
 	 */
 	public function confirm()
 	{
-		return View::make('core/middleware/confirm');
+		return View::make('core.middleware.confirm');
+	}
+
+	/**
+	 * Return view verify account .
+	 *
+	 * @return Response
+	 */
+	public function verifyaccount()
+	{
+		// Prepare data
+		$data = [];
+
+		// Before actions verify
+		switch (RegistroSesion::getInstitution()) {
+			case Institucion::getInstitution('redcoo'):
+				// $result = RedCoomeva::verifyaccount(Auth::user(), $this->soapWrapper);
+			break;
+			default:
+				abort(404);
+			break;
+		}
+
+		return view('core.user.verify', $data);
 	}
 
 	/**
