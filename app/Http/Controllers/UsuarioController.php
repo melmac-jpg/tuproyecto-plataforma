@@ -292,7 +292,8 @@ class UsuarioController extends Controller {
 		// Before actions verify
 		switch (RegistroSesion::getInstitution()) {
 			case Institucion::getInstitution('redcoo'):
-				// $result = RedCoomeva::verifyaccount(Auth::user(), $this->soapWrapper);
+				$result = RedCoomeva::verifyaccount(Auth::user(), $this->soapWrapper);
+				// dd($result);
 			break;
 			default:
 				abort(404);
