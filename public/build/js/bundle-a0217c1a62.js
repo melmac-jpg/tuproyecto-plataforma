@@ -1210,6 +1210,7 @@ function control(Table) {
     }
   }, _temp;
 }
+
 },{"immutable":213,"prop-types":244,"react":448}],17:[function(require,module,exports){
 'use strict';
 
@@ -1699,6 +1700,7 @@ function connect() {
     }(_react.Component);
   };
 }
+
 },{"./flux":30,"./resolveActions":31,"react":448}],30:[function(require,module,exports){
 'use strict';
 
@@ -76547,7 +76549,9 @@ var LoadMoreBound = function (_Component) {
 }(_react.Component);
 
 LoadMoreBound.propTypes = {
-    pageActions: _propTypes2.default.object.isRequired,
+    pageActions: _propTypes2.default.shape({
+        next: _propTypes2.default.func.isRequired
+    }).isRequired,
     hasPreviousPage: _propTypes2.default.bool,
     hasNextPage: _propTypes2.default.bool.isRequired,
     currentPage: _propTypes2.default.number.isRequired,
@@ -77475,10 +77479,11 @@ var ChoosePublishing = function ChoosePublishing(_ref3) {
 
     var handleClose = function handleClose(e) {
         e.preventDefault();
+        e.stopPropagation();
 
         if (typeof onClose !== 'function') return false;
 
-        onClose(e);
+        onClose();
     };
 
     return _react2.default.createElement(
@@ -77572,7 +77577,7 @@ var FormPost = function (_Component) {
 
             if (typeof this.props.onClose !== 'function') return false;
 
-            this.props.onClose(e);
+            this.props.onClose();
         }
     }, {
         key: 'handleSubmit',
@@ -77580,6 +77585,8 @@ var FormPost = function (_Component) {
             e.preventDefault();
 
             this.props.storeEntry(this.nodeForm.id);
+
+            this.props.onClose();
         }
     }, {
         key: 'render',
@@ -77845,8 +77852,10 @@ var Publishing = function (_Component) {
     }, {
         key: 'handleBack',
         value: function handleBack(e) {
-            e.preventDefault();
-            e.stopPropagation();
+            if (e) {
+                e.preventDefault;
+                e.stopPropagation();
+            }
 
             var _props = this.props,
                 history = _props.history,
@@ -78018,7 +78027,15 @@ var WallEntries = function (_Component) {
     function WallEntries(props) {
         _classCallCheck(this, WallEntries);
 
-        return _possibleConstructorReturn(this, (WallEntries.__proto__ || Object.getPrototypeOf(WallEntries)).call(this, props));
+        // initial state
+        var _this = _possibleConstructorReturn(this, (WallEntries.__proto__ || Object.getPrototypeOf(WallEntries)).call(this, props));
+
+        _this.state = {
+            ids: props.results.map(function (r) {
+                return r.codigoMuro;
+            })
+        };
+        return _this;
     }
 
     _createClass(WallEntries, [{
@@ -78028,13 +78045,35 @@ var WallEntries = function (_Component) {
             this.props.initPagination();
         }
     }, {
+        key: 'componentWillReceiveProps',
+        value: function componentWillReceiveProps(nextProps) {
+            if (this.props.results !== nextProps.results) {
+                this.setState({
+                    ids: nextProps.results.map(function (r) {
+                        return r.codigoMuro;
+                    })
+                });
+            }
+        }
+    }, {
+        key: 'shouldComponentUpdate',
+        value: function shouldComponentUpdate(nextProps) {
+            var _props = this.props,
+                results = _props.results,
+                isLoading = _props.isLoading,
+                shouldUpdate = _props.shouldUpdate;
+
+
+            return results !== nextProps.results || isLoading !== nextProps.isLoading || isAdding !== nextProps.isAdding;
+        }
+    }, {
         key: 'render',
         value: function render() {
-            var _props = this.props,
-                ids = _props.ids,
-                listId = _props.listId,
-                isLoading = _props.isLoading,
-                props = _objectWithoutProperties(_props, ['ids', 'listId', 'isLoading']);
+            var _props2 = this.props,
+                listId = _props2.listId,
+                isLoading = _props2.isLoading,
+                isAdding = _props2.isAdding,
+                props = _objectWithoutProperties(_props2, ['listId', 'isLoading', 'isAdding']);
 
             return _react2.default.createElement(
                 'div',
@@ -78046,7 +78085,8 @@ var WallEntries = function (_Component) {
                     _react2.default.createElement(
                         'section',
                         { className: 'wrap-publishied-entries' },
-                        ids.map(renderEntries(listId)),
+                        isAdding && renderPreload(1),
+                        this.state.ids.map(renderEntries(listId)),
                         isLoading && renderPreload(15),
                         _react2.default.createElement(_loadMoreBound2.default, { listId: listId, isLoading: isLoading })
                     )
@@ -78061,27 +78101,31 @@ var WallEntries = function (_Component) {
 WallEntries.propTypes = {
     pageActions: _propTypes2.default.object.isRequired,
     isLoading: _propTypes2.default.bool.isRequired,
+    isAdding: _propTypes2.default.bool.isRequired,
     initPagination: _propTypes2.default.func.isRequired,
     loadEntries: _propTypes2.default.func,
-    ids: _propTypes2.default.arrayOf(_propTypes2.default.oneOfType([_propTypes2.default.string, _propTypes2.default.number])),
+    results: _propTypes2.default.arrayOf(_propTypes2.default.object),
     listId: _propTypes2.default.string.isRequired
 };
 
 WallEntries.defaultProps = {
     isLoading: false,
+    isAdding: false,
+    results: [],
     listId: ''
 };
 
 var mapStateToProps = function mapStateToProps(state) {
     return {
-        wall: state.wall
+        wall: state.wall,
+        isAdding: state.recipeEntries.get('isAdding')
     };
 };
 var mapDispatchToProps = function mapDispatchToProps(dispatch) {
     return (0, _redux.bindActionCreators)(_wall.actionCreators, dispatch);
 };
 
-exports.default = (0, _reactRedux.connect)(mapStateToProps, mapDispatchToProps)(_paginateThis.decorators.tabulateLean(WallEntries));
+exports.default = (0, _reactRedux.connect)(mapStateToProps, mapDispatchToProps)(_paginateThis.decorators.tabulate(WallEntries));
 
 },{"../../stores/wall":500,"../load-more-bound":471,"../preload":476,"./entry":477,"./publishing":480,"@orange-marmalade/paginate-this":33,"lodash":227,"prop-types":244,"react":448,"react-no-ssr":379,"react-redux":389,"redux":456}],482:[function(require,module,exports){
 "use strict";
@@ -81657,6 +81701,8 @@ Object.defineProperty(exports, "__esModule", {
 });
 exports.recipeEntries = exports.actionCreators = exports.actionTypes = exports.LIST_ID = undefined;
 
+var _augmentWith;
+
 var _extends = Object.assign || function (target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i]; for (var key in source) { if (Object.prototype.hasOwnProperty.call(source, key)) { target[key] = source[key]; } } } return target; };
 
 exports.default = reducer;
@@ -81668,6 +81714,10 @@ var _laroute2 = _interopRequireDefault(_laroute);
 var _api = require('../middleware/api');
 
 var _paginateThis = require('@orange-marmalade/paginate-this');
+
+var _immutable = require('immutable');
+
+var _immutable2 = _interopRequireDefault(_immutable);
 
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
@@ -81689,6 +81739,9 @@ var initialState = {
 
 // set constant to define the list id name
 var LIST_ID = exports.LIST_ID = 'recipeEntries';
+
+// get the pagination's bound action creators
+var pageActions = (0, _paginateThis.composables)({ listId: LIST_ID });
 
 // ------------
 // action types
@@ -81712,6 +81765,7 @@ var ENTRIES_REQUEST = actionTypes.ENTRIES_REQUEST,
  * fetch to data to consume the api of application
  * @param data Object
  * @param params Object
+ * @return action Object
  */
 
 var fetchEntries = function fetchEntries() {
@@ -81731,6 +81785,12 @@ var fetchEntries = function fetchEntries() {
 var CREATE_ENTRY_REQUEST = actionTypes.CREATE_ENTRY_REQUEST,
     CREATE_ENTRY_SUCCESS = actionTypes.CREATE_ENTRY_SUCCESS,
     CREATE_ENTRY_FAILURE = actionTypes.CREATE_ENTRY_FAILURE;
+/**
+ * store new entry to the server
+ * @param data Object
+ * @param params Object
+ * @return action Object
+ */
 
 var createEntry = function createEntry() {
     var data = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {};
@@ -81758,17 +81818,22 @@ var actionCreators = exports.actionCreators = {
             attachResults: attachItems
         };
     },
+    addItem: function addItem(itemData) {
+        var listId = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : LIST_ID;
+        return {
+            type: '@@wall/ADD_ITEM_' + listId,
+            directionTo: 'start',
+            itemData: itemData
+        };
+    },
     initPagination: function initPagination() {
         return function (dispatch, getState) {
             var _getState = getState(),
                 recipe = _getState.recipeEntries;
 
-            var pageActions = (0, _paginateThis.composables)({ listId: LIST_ID, preloaded: recipe });
+            var _pageActions = (0, _paginateThis.composables)({ listId: LIST_ID, preloaded: recipe });
 
-            // create previous entries for the paginator
-            dispatch(actionCreators.attachEntries());
-
-            return dispatch(pageActions.initialize());
+            return dispatch(_pageActions.initialize());
         };
     },
     loadEntries: function loadEntries(pageInfo) {
@@ -81807,12 +81872,15 @@ var actionCreators = exports.actionCreators = {
                 form = _getState3.form,
                 recipeEntries = _getState3.recipeEntries;
 
-            var pageActions = (0, _paginateThis.composables)({ listId: LIST_ID });
-
             var promise = dispatch(createEntry(_extends({
                 'csrftoken': wall.csrftoken,
                 '_token': wall.csrftoken
             }, form[nameForm])));
+
+            dispatch({ type: '@@wall/ADDING_ITEM_recipeEntries' });
+            return promise.then(function (resp) {
+                dispatch(actionCreators.addItem(resp.data));
+            });
         };
     }
 };
@@ -81824,14 +81892,16 @@ var recipeEntries = exports.recipeEntries = (0, _paginateThis.createPaginator)({
     listId: LIST_ID,
     fetch: actionCreators.loadEntries,
     initialSettings: {
-        pageSize: 15
+        pageSize: 15,
+        prevResults: [],
+        isAdding: false
     },
     pageParams: {
         resultsProp: 'items',
         totalCountProp: 'totalEntries'
     },
     cache: true,
-    augmentWith: _defineProperty({}, '@@wall/ATTACH_ENTRIES_totalEntries', function wallATTACH_ENTRIES_totalEntries(state, action) {
+    augmentWith: (_augmentWith = {}, _defineProperty(_augmentWith, '@@wall/ATTACH_ENTRIES_recipeEntries', function wallATTACH_ENTRIES_recipeEntries(state, action) {
         var prevResults = [];
         if (Array.isArray(state.prevResults)) {
             prevResults = state.prevResults;
@@ -81840,7 +81910,17 @@ var recipeEntries = exports.recipeEntries = (0, _paginateThis.createPaginator)({
         return state.merge({
             prevResults: [].concat(_toConsumableArray(prevResults), _toConsumableArray(action.attachResults))
         });
-    })
+    }), _defineProperty(_augmentWith, '@@wall/ADDING_ITEM_recipeEntries', function wallADDING_ITEM_recipeEntries(state, action) {
+        return state.set('isAdding', true);
+    }), _defineProperty(_augmentWith, '@@wall/ADD_ITEM_recipeEntries', function wallADD_ITEM_recipeEntries(state, action) {
+        var directionTo = action.directionTo && action.directionTo === 'start' ? 'unshift' : 'push';
+
+        return state.merge({
+            totalCount: state.get('totalCount') + 1,
+            results: state.get('results').toList()[directionTo](_immutable2.default.fromJS(action.itemData)),
+            isAdding: false
+        });
+    }), _augmentWith)
 });
 function reducer() {
     var state = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : initialState;
@@ -81850,14 +81930,15 @@ function reducer() {
         error = action.error,
         data = action.data;
 
+    // switch(type) {
+    //     default:
+    //         return state;
+    // }
 
-    switch (type) {
-        default:
-            return state;
-    }
+    return state;
 };
 
-},{"../helpers/laroute.js":482,"../middleware/api":486,"@orange-marmalade/paginate-this":33}],501:[function(require,module,exports){
+},{"../helpers/laroute.js":482,"../middleware/api":486,"@orange-marmalade/paginate-this":33,"immutable":213}],501:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };

@@ -69,8 +69,10 @@ class Publishing extends Component {
     }
 
     handleBack(e) {
-        e.preventDefault();
-        e.stopPropagation();
+        if(e) {
+            e.preventDefault;
+            e.stopPropagation();
+        }
 
         const { history, match } = this.props;
 

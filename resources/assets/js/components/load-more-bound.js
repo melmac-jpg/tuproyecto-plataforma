@@ -44,7 +44,9 @@ class LoadMoreBound extends Component {
 }
 
 LoadMoreBound.propTypes = {
-    pageActions: PropTypes.object.isRequired,
+    pageActions: PropTypes.shape({
+        next: PropTypes.func.isRequired
+    }).isRequired,
     hasPreviousPage: PropTypes.bool,
     hasNextPage: PropTypes.bool.isRequired,
     currentPage: PropTypes.number.isRequired,

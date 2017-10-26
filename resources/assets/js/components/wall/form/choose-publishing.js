@@ -28,10 +28,11 @@ const ItemCheckLink = ({
 const ChoosePublishing = ({ match, onClose }) => {
     const handleClose = e => {
         e.preventDefault();
+        e.stopPropagation();
 
         if(typeof onClose !== 'function') return false;
 
-        onClose(e);
+        onClose();
     };
 
     return(

@@ -25,13 +25,15 @@ class FormPost extends Component {
 
         if(typeof this.props.onClose !== 'function') return false;
 
-        this.props.onClose(e);
+        this.props.onClose();
     }
 
     handleSubmit(e) {
         e.preventDefault();
 
         this.props.storeEntry( this.nodeForm.id );
+
+        this.props.onClose();
     }
 
     render() {
