@@ -156,6 +156,11 @@ Route::resource('usuario', 'UsuarioController', ['only' => ['index', 'store', 'u
 Route::get('deactivation', ['as' => 'usuario.deactivation', 'uses' => 'UsuarioController@deactivation']);
 
 /*
+| verify account
+*/
+Route::get('verifyaccount', ['as' => 'usuario.verify.account', 'uses' => 'UsuarioController@verifyaccount']);
+
+/*
 | Ciudades
 */
 Route::resource('ciudades', 'CiudadController', ['only' => ['index']]);
@@ -456,9 +461,25 @@ Route::get('terminos-mentoria', ['as' => 'terminos-mentoria', 'uses' => 'HomeCon
 Route::group(['prefix' => 'step', 'middleware' => 'auth'], function()
 {
 	Route::get('confirmar', ['as' => 'step.confirmar', 'uses' => 'UsuarioController@confirm']);
-	Route::get('perfil/{user}', ['as' => 'step.perfil', 'uses' => 'AuthController@profilePerson']);
+	Route::get('perfil', ['as' => 'step.perfil', 'uses' => 'UsuarioController@confirmprofile']);
 	Route::resource('terminos', 'TerminosController', ['only' => ['index', 'store']]);
 	Route::resource('compromiso', 'CartaCompromisoController', ['only' => ['index', 'edit', 'show', 'store']]);
+});
+
+/*
+| Middlewares person and entity
+*/
+Route::group(['prefix' => 'confirmar', 'middleware' => 'auth'], function()
+{
+	Route::get('persona/{user}', ['as' => 'confirmar.persona', 'uses' => 'AuthController@profilePerson']);
+	Route::get('entidad/{user}', ['as' => 'confirmar.entidad', 'uses' => 'AuthController@profileEntity']);
+});
+
+/*
+| Prefix Api
+*/
+Route::group(['prefix' => 'api'], function() {
+	Route::resource('comunidad', 'Api\ComunidadController', ['only' => ['index']]);
 });
 
 /*

@@ -1,4 +1,5 @@
 %registration-process-main {
+
 	.registration-process-title {
 		color: $black;
 		font-size: rem-calc(24);
@@ -99,6 +100,7 @@
 	.card-content {
 		padding-bottom: 0;
 		padding-top: 0;
+		background-color: $gray-light-alt;
 	}
 
 	.registration-process-border {

@@ -107,7 +107,6 @@ $editor-box-shadow: box-shadow( 1px 1px 4px $iron ) !default;
 // Wysiwyg Editor General Styles
 // -----------------------------
 .textarea-post {
-
 	@include editor-post(
 		$padding: rem-calc(20 20 10),
 		$separator: rem-calc(15),
@@ -115,8 +114,18 @@ $editor-box-shadow: box-shadow( 1px 1px 4px $iron ) !default;
 	);
 }
 
-.textarea-post-discussion {
+.textarea-panel {
+	@include editor-post(
+		$padding: rem-calc(15 0 0),
+		$bgcolor: $white
+	);
 
+	textarea {
+		border-bottom: none;
+	}
+}
+
+.textarea-post-discussion {
 	@include editor-post(
 		$padding: rem-calc(15 0 0),
 		$separator: rem-calc(15),

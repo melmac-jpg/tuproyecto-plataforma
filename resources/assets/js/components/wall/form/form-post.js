@@ -1,0 +1,101 @@
+import React, { Component } from 'react';
+import PropTypes from 'prop-types';
+import { connect } from 'react-redux';
+import { bindActionCreators } from 'redux';
+import { actionCreators } from '../../../stores/wall';
+
+// app components
+import Form from '../../containers/form';
+
+class FormPost extends Component {
+    constructor(props) {
+        super(props)
+
+        // bind event handlers
+        this.handleClose = this.handleClose.bind(this);
+        this.handleSubmit = this.handleSubmit.bind(this);
+    }
+
+    componentDidMount() {
+        $(document).foundation('tooltip', 'reflow');
+    }
+
+    handleClose(e) {
+        e.preventDefault();
+
+        if(typeof this.props.onClose !== 'function') return false;
+
+        this.props.onClose(e);
+    }
+
+    handleSubmit(e) {
+        e.preventDefault();
+
+        this.props.storeEntry( this.nodeForm.id );
+    }
+
+    render() {
+        return(
+            <Form id="form_publish_post" onSubmit={this.handleSubmit} formRef={node => { this.nodeForm = node; }}>
+                <div className="card-form">
+                    <div className="card-content">
+                        <div className="row">
+                            <div className="mobile-6 columns">
+                                <ul className="inline-list-grid align-center gray-dark-text">
+                                    <li className="has-image">
+                                        <img src="http://via.placeholder.com/200x200" alt="@Nickname" className="rounded-img size40" />
+                                    </li>
+                                    <li>
+                                        <span className="text-md">Raúl Gómez</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div className="mobile-6 columns">
+                                <ul className="inline-list-grid align-center text-right">
+                                    <li>
+                                        <span data-tooltip aria-haspopup="true" className="action-hover-circle tiny icon-18 tip-top radius" title="Post">
+                                            <i className="mdi mdi-pin"></i>
+                                        </span>
+                                    </li>
+                                    <li className="has-image">
+                                        <a href="#" title="cerrar" onClick={this.handleClose}>
+                                            <span className="action-hover-circle tiny icon-18">
+                                                <i className="mdi mdi-close"></i>
+                                            </span>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div className="row">
+                            <div className="small-12 columns">
+                                <div className="textarea-panel">
+                                    <textarea name="texto_muro" rows="3" placeholder="Escribe tu publicación"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div className="card-action">
+                        <ul className="inline-list-grid align-center text-right text-md no-spacing">
+                            <li>
+                                <a href="#" className="dark-text normal-text" onClick={this.handleClose}>Cancelar</a>
+                            </li>
+                            <li className="has-image">
+                                <button type="submit" className="btn waves-effect waves-light button small sky-blue radius btn-shadow btn-bold btn-clean-margin">Publicar</button>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </Form>
+        );
+    }
+}
+
+FormPost.propTypes = {
+    storeEntry: PropTypes.func.isRequired,
+    onClose: PropTypes.func
+};
+
+const mapDispatchToProps = dispatch => bindActionCreators(actionCreators, dispatch);
+
+export default connect(null, mapDispatchToProps)(FormPost)

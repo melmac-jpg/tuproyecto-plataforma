@@ -31,7 +31,7 @@ class LoadMoreBound extends Component {
         const { pageActions, hasNextPage } = this.props;
         const scrollPosition = window.scrollY + window.innerHeight;
 
-        if( scrollPosition >= this.nodeBound.offsetTop && hasNextPage && !this.state.isLoading ) {
+        if( (scrollPosition - 150) >= this.nodeBound.offsetTop && hasNextPage && !this.state.isLoading ) {
             pageActions.next();
         }
     }

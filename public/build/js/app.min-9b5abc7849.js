@@ -48376,6 +48376,9 @@ app || (app = {});
                 this.renderMainImage();
             }
 
+            this.model.url = function () {
+                return window.Misc.urlFull( Route.route('usuario.index') );
+            };
         },
 
         /**
@@ -56606,7 +56609,7 @@ app || (app = {});
             'discusion/:discusion': 'getDiscussion',
             'evaluacion/:evaluacion': 'getEvaluationProject',
             'evaluacion(/)(?*queryString)': 'getEvaluationProjectsMain',
-            'step/perfil/:user': 'getStepProfile',
+            'step/perfil': 'getStepProfile',
             'step/compromiso/:compromiso/edit': 'getCommitmentMiddleware'
         },
 
@@ -57711,20 +57714,19 @@ app || (app = {});
         * show step user profile view
         * @param String nickname
         */
-        getStepProfile: function (user) {
-
-            this.userProfileModel = new app.UserModel();
-            this.userProfileModel.idAttribute = 'codigo_usuario';
-            this.userProfileModel.set({'codigo_usuario': user}, {'silent':true});
+        getStepProfile: function () {
+            var userProfileModel = new app.UserModel();
+            userProfileModel.url = function () {
+                return window.Misc.urlFull( Route.route('usuario.auth') );
+            };
 
             if ( this.stepProfileView instanceof Backbone.View ){
                 this.stepProfileView.stopListening();
                 this.stepProfileView.undelegateEvents();
             }
 
-            this.stepProfileView = new app.StepProfileView( {model: this.userProfileModel } );
-
-            this.userProfileModel.fetch({data: {type:'encrypt'}});
+            this.stepProfileView = new app.StepProfileView( {model: userProfileModel } );
+            userProfileModel.fetch();
         },
 
         /**
@@ -60361,7 +60363,8 @@ var app = app || {};
                         valid_length = (required) ? (el.value.length > 0) : true,
                         el_validation = el_patterns[1].test(value) ? true : false;
 
-                    var valid = (!el_validation || !valid_length || !_.isBoolean(available)) ? false : available;
+                    available = _.isBoolean(available) ? available : true;
+                    var valid = (!el_validation || !valid_length) ? false : available;
                     if(!valid) {
                         $el.addClass('invalid');
                         $el.removeClass('valid');

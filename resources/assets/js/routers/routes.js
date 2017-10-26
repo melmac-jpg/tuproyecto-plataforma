@@ -62,7 +62,7 @@ app || (app = {});
             'discusion/:discusion': 'getDiscussion',
             'evaluacion/:evaluacion': 'getEvaluationProject',
             'evaluacion(/)(?*queryString)': 'getEvaluationProjectsMain',
-            'step/perfil/:user': 'getStepProfile',
+            'step/perfil': 'getStepProfile',
             'step/compromiso/:compromiso/edit': 'getCommitmentMiddleware'
         },
 
@@ -1167,20 +1167,19 @@ app || (app = {});
         * show step user profile view
         * @param String nickname
         */
-        getStepProfile: function (user) {
-
-            this.userProfileModel = new app.UserModel();
-            this.userProfileModel.idAttribute = 'codigo_usuario';
-            this.userProfileModel.set({'codigo_usuario': user}, {'silent':true});
+        getStepProfile: function () {
+            var userProfileModel = new app.UserModel();
+            userProfileModel.url = function () {
+                return window.Misc.urlFull( Route.route('usuario.auth') );
+            };
 
             if ( this.stepProfileView instanceof Backbone.View ){
                 this.stepProfileView.stopListening();
                 this.stepProfileView.undelegateEvents();
             }
 
-            this.stepProfileView = new app.StepProfileView( {model: this.userProfileModel } );
-
-            this.userProfileModel.fetch({data: {type:'encrypt'}});
+            this.stepProfileView = new app.StepProfileView( {model: userProfileModel } );
+            userProfileModel.fetch();
         },
 
         /**

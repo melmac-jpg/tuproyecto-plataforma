@@ -4,7 +4,7 @@
 <div id="register-section" class="wrapper-signin has-bgimage">
 
 	<div class="row">
-		<div class="small-12 tablet-10 medium-9 tablet-centered columns">
+		<div class="small-12 {{ App\RegistroSesion::getLoginSocial() ? 'tablet-10 medium-9' : 'tablet-6 medium-5' }} tablet-centered columns">
 			<div class="advise-login text-center">
 				<span class="">Si ya te has registrado antes, </span>
 				<a href="{{ URL::route('login') }}" class="button tiny sky-blue btn-lowerc btn-shadow radius bold-btn">Inicia sesión</a>
@@ -58,49 +58,13 @@
 							</div>
 						@endif
 
-						{{-- Default register form --}}
-						@if($institution->registro_persona  && $institution->registro_entidad)
-						<div id="content-tabs-register" class="content-tabs-choice">
-							<div class="row">
-								<div class="small-12 tablet-11 tablet-centered columns">
-
-									<label class="label title tabs-title text-center text-md white-text thin-text">Selecciona como deseas registrarte:</label>
-
-									<ul class="tabs-choice-register tabs-choice tabs-route tabs-redirect" data-tab data-tab-init="is_hover:false">
-										<li class="tab-title {{ $type == 'person' || !$type ? 'active' : '' }}">
-											<a href="{{ URL::route('register',['type'=>'person']) }}" class="" aria-controls="content-logindefault">
-												<i class="icon-tab mdi mdi-account mdi-24 vtop"></i>
-												Persona
-											</a>
-										</li>
-										<li class="tab-title {{ $type == 'entity' ? 'active' : '' }}">
-											<a href="{{ URL::route('register',['type'=>'entity']) }}" class="" aria-controls="content-loginentity">
-												<i class="icon-tab mdi mdi-city mdi-24 vtop"></i>
-												Entidad
-											</a>
-										</li>
-									</ul>
-									<span class="circle-icon-tabs hide-for-mobile-only"><i class="mdi mdi-lock"></i></span>
-
-								</div>
-							</div>
-						</div>
-						@endif
-
 						<div class="content-register-inner">
-
 							<div class="row">
 								<div class="small-12 tablet-11 tablet-centered columns">
 									<div class="tabs-content">
-										@if($institution->registro_entidad && $type == 'entity' || !$institution->registro_persona && $institution->registro_entidad)
-											<section class="content active" id="content-loginentity">
-												@include ('public.login.registerentity')
-											</section>
-										@else
-											<section class="content active" id="content-logindefault">
-												@include ('public.login.registerdefault')
-											</section>
-										@endif
+										<section class="content active" id="content-logindefault">
+											@include ('public.login.registerdefault')
+										</section>
 									</div>
 								</div>
 							</div>

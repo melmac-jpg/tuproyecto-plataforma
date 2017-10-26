@@ -24,7 +24,7 @@
 						<a href="#" class="close">&times;</a>
 					</div>
 			    @endif
-				{!! Form::open(['url' => 'password/reset', 'data-abide' => '', 'class' => 'text-center']) !!}
+				{!! Form::open(['url' => 'password/reset', 'data-abide' => '', 'class' => '']) !!}
 					<div class="row">
 						<div class="small-12 columns">
 							<div class="wrap-icon-reset-account text-center">
@@ -39,35 +39,35 @@
 					<div class="row">
 						<div class="small-12 columns input-field">
 					    	<i class="prefix mdi mdi-email"></i>
-							{!! Form::text('correo_electronico', old('email'), array(
+							{!! Form::text('correo_electronico', old('email'), [
+								'id' => 'correo_electronico',
 								'required' => '',
 								'pattern' => 'email',
 								'class' => 'validate'
-							)) !!}
+							]) !!}
 							<label for="correo_electronico" data-error="E-mail incorrecto.">E-mail</label>
 						</div>
 					</div>
 					<div class="row">
 						<div class="small-12 columns input-field">
 							<i class="prefix mdi mdi-lock"></i>
-							{!! Form::password('password', array(
+							{!! Form::password('password', [
 								'id' => 'password',
-								'required' => '',
-								'pattern' => 'alpha_numeric',
+								'required' => 'required',
 								'class' => 'validate'
-							)) !!}
+							]) !!}
 							<label for="password" data-error="Campo obligatorio.">Contraseña</label>
 						</div>
 					</div>
 					<div class="row">
 						<div class="small-12 columns input-field">
 							<i class="prefix mdi mdi-lock"></i>
-							{!! Form::password('password_confirmation', array(
-								'required' => '',
-								'pattern' => 'alpha_numeric',
+							{!! Form::password('password_confirmation', [
+								'id' => 'password_confirmation',
+								'required' => 'required',
 								'data-equalto' => 'password',
 								'class' => 'validate'
-							)) !!}
+							]) !!}
 							<label for="password_confirmation" data-error="Las contraseñas no coincide.">Confirmar contraseña</label>
 						</div>
 					</div>

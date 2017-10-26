@@ -30,7 +30,7 @@
 				</div>
 			</div>
 		@endif
-		<div class="tablet-6 columns">
+		<div class="{{ App\RegistroSesion::getLoginSocial() ? 'tablet-6' : 'small-12' }} columns">
 			<div class="content-login-inner">
 				<div class="text-center">
 					<label class="label title text-center text-md gray-base-text gray-dark-text">Crea una cuenta completando los siguientes campos:</label>
@@ -54,10 +54,9 @@
 						{!! Form::password('password', [
 							'id' => 'password',
 							'class' => 'validate',
-							'required' => 'required',
-							'pattern' => 'alpha_num_dash'
+							'required' => 'required'
 						]) !!}
-						<label for="password" data-error="La clave solo acepta caracteres alfanuméricos sin acentos, ni caracteres extraños.">Contraseña</label>
+						<label for="password">Contraseña</label>
 					</div>
 				</div>
 
@@ -68,7 +67,6 @@
 							'id' => 'password_confirmation',
 							'class' => 'validate',
 							'required' => 'required',
-							'pattern' => 'alpha_num_dash',
 							'data-equalto' => 'password'
 						]) !!}
 						<label for="password_confirmation" data-error="Las claves no coinciden">Confirmar contraseña</label>

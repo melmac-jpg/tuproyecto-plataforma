@@ -118,7 +118,7 @@ class AuthController extends Controller {
 		    // If code is provided get user data and sign in
 		    if (!empty(Input::get('oauth_token')) && !empty(Input::get('oauth_verifier')))
 		    {
-		    	$user = Socialite::with('twitter')->user();  
+		    	$user = Socialite::with('twitter')->user();
 		        if(is_object($user) && isset($user->id)) {
 					$data['tipo_credencial'] = 'twitter';
 			        $data['credencial'] = $user->id;
@@ -128,7 +128,7 @@ class AuthController extends Controller {
 		        	$data['imagen_usuario'] = $user->user['profile_image_url'] ?: '';
 		        	$data['biografia_usuario'] = $user->user['description'] ?: '';
 		        	$data['typeuser'] = Input::get('typeuser');
-		        
+
 		        	$user = $this->socialAuth($data);
 		        	if(isset($user['success']) && $user['success'] == true) {
 		   		    	return redirect()->intended(RegistroSesion::getInstitutionHome());
@@ -156,7 +156,7 @@ class AuthController extends Controller {
     	// Evaluate credencial
      	$credential = Credencial::where('credencial', '=', $data['credencial'])
           	->where('codigo_tipo_credencial', '=', TipoCredencial::getType($data['tipo_credencial']))
-          	->first();	            
+          	->first();
 		// Credential
 		if(!$credential instanceof Credencial) {
           	// Get user
@@ -247,33 +247,6 @@ class AuthController extends Controller {
    		$_lang = Cookie::forever('_lang', $lang);
 		return Redirect::route('home')->withCookie($_lang);
     }
-
-	/**
-	 * Return view .
-	 *
-	 * @return Response
-	 */
-	public function profilePerson()
-	{	
-		$data = [];
-		$data['userInstitution'] = UsuarioInstitucion::getUserInstitution(Auth::user()->codigo_usuario);
-		$data['birthdate'] = Auth::user()->getDateBirth();
-
-		return View::make('core/middleware/pendingprofile', $data);
-	}
-
-	/**
-	 * Return view .
-	 *
-	 * @return Response
-	 */
-	public function profileEntity()
-	{	
-		$data = [];
-		$data['userInstitution'] = UsuarioInstitucion::getUserInstitution(Auth::user()->codigo_usuario);
-
-		return View::make('core/middleware/pendingprofileentity', $data);
-	}
 
 	/**
 	 * Validation Identity User

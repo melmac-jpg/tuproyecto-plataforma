@@ -5,7 +5,7 @@
 	<div class="row">
 		<div class="mobile-12 columns">
 			<div class="card">
-			    <div class="card-content">
+			    <div class="card-content white-bg">
 			      <h3 class="registration-process-title">Crea tu perfil en cuatro pasos</h3>
 			    </div>
 			    <div class="card-tabs registration-process-menu">
@@ -32,10 +32,8 @@
 			        </li>
 			      </ul>
 			    </div>
-			    <div class="card-content tabs-content grey lighten-4">
-
+			    <div class="card-content tabs-content lighten-4">
 			      	<section id="mail-confirmation" class="content">
-
 						<div class="row col-equal-height">
 							<div class="small-12 tablet-4 columns">
 								<div class="registration-process-border">
@@ -43,41 +41,33 @@
 										<small class="reg-process-info-steps">PASO 1 DE 4</small>
 										<h5 class="reg-process-info-title">Confirma tu dirección de correo electrónico</h5>
 									</div>
-
 								</div>
 							</div>
-
 							<div class="small-12 tablet-8 columns">
 								<div class="reg-content-box">
+									<p class="mail-confirmation-text">¡Gracias por unirte a nuestra red!</p>
+									<p class="mail-confirmation-text">Confirma tu correo electrónico para tener acceso a las funciones de la plataforma <b>(nombre plataforma)</b>. Un mensaje de confirmación fue enviado a <b>elcorreodelusuario@email.com</b></p>
+									<span class="mail-confirmation-note">* Puedes cambiar tu dirección de correo electrónico y/o reenviar un nuevo mensaje de confirmación.</span>
 
-										<p class="mail-confirmation-text">¡Gracias por unirte a nuestra red!</p>
-										<p class="mail-confirmation-text">Confirma tu correo electrónico para tener acceso a las funciones de la plataforma <b>(nombre plataforma)</b>. Un mensaje de confirmación fue enviado a <b>elcorreodelusuario@email.com</b></p>
-										<span class="mail-confirmation-note">* Puedes cambiar tu dirección de correo electrónico y/o reenviar un nuevo mensaje de confirmación.</span>
-
-										<div class="row">
-											<div class="small-12 columns">
-												<form class="registration-process-form" action="">
-													<div class="row">
-														<div class="small-12 columns input-field">
-															<input type="text" id="email_confirm">
-															<label for="email_confirm">Correo electrónico de confirmación</label>
-														</div>
+									<div class="row">
+										<div class="small-12 columns">
+											<form class="registration-process-form" action="">
+												<div class="row">
+													<div class="small-12 columns input-field">
+														<input type="text" id="email_confirm">
+														<label for="email_confirm">Correo electrónico de confirmación</label>
 													</div>
+												</div>
 
-													<input type="submit" class="registration-confirm-email-button button small btn-shadow radius btn-resetc" value="REENVIAR MENSAJE DE CONFIRMACIÓN">
-												</form>
-											</div>
+												<input type="submit" class="registration-confirm-email-button button small btn-shadow radius btn-resetc" value="REENVIAR MENSAJE DE CONFIRMACIÓN">
+											</form>
 										</div>
+									</div>
 								</div>
 							</div>
-
 						</div>
 			      	</section>
-
-
 			      	<section id="general-user-info" class="content active">
-
-
 						<div class="row col-equal-height">
 							<div class="small-12 tablet-4 columns">
 								<div class="registration-process-border">
@@ -85,23 +75,18 @@
 										<small class="reg-process-info-steps">PASO 2 DE 4</small>
 										<h5 class="reg-process-info-title">Datos generales</h5>
 										<p class="reg-process-info-text">Completa los siguientes datos para continuar con el proceso de registro.</p>
-
 										<div class="upload-profile-img-main">
 											<div class="upload-profile-img-box">
 												<img class="upload-profile-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/general/no-profile-image.svg" alt="">
 											</div>
-											<a class="upload-img-icon-circle btn-floating btn-small waves-effect waves-light button-inst-secondary"><i class="mdi mdi-plus"></i></a>
+											<a class="upload-img-icon-circle btn-floating btn-small waves-effect waves-light"><i class="mdi mdi-plus"></i></a>
 										</div>
-										<span class="upload-image-note">Sube una imagen de perfil</span>
+										<span class="normal-text">Sube una imagen de perfil</span>
 									</div>
-
 								</div>
-
 							</div>
-
 							<div class="small-12 tablet-8 columns">
 								<div class="reg-content-box">
-
 									<div class="medium-6 columns">
 										<div class="row">
 											<div class="small-12 columns">
@@ -117,7 +102,6 @@
 											</div>
 										</div>
 									</div>
-
 									<div class="medium-6 columns">
 										<div class="row">
 											<div class="small-12 columns">
@@ -128,7 +112,6 @@
 															<label for="email_confirm">Primer apellido</label>
 														</div>
 													</div>
-
 													<input type="submit" class="registration-next-email-button right button small btn-shadow radius btn-resetc" value="SIGUIENTE">
 												</form>
 											</div>
@@ -137,13 +120,7 @@
 								</div>
 							</div>
 						</div>
-
 			      	</section>
-
-
-
-
-
 			      	<section id="social-community-channels" class="content">Elige tus canales</section>
 			      	<section id="entity-creation" class="content">Crea una entidad</section>
 			    </div>

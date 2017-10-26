@@ -21,7 +21,7 @@ class Persona extends Model
 
    	public $timestamps = false;
 
-   	protected $fillable = ['primer_apellido_persona','segundo_apellido_persona','genero_persona','estado_civil_persona'];
+   	protected $fillable = ['primer_apellido_persona', 'segundo_apellido_persona', 'genero_persona', 'estado_civil_persona', 'codigo_nivel_educacion'];
 
 	public function isValid($data)
 	{
@@ -45,7 +45,7 @@ class Persona extends Model
 
 		// User Mentor
 		$query->join('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario');
-		$query->join('core.especialidad', 'persona.codigo_especialidad', '=', 'especialidad.codigo_especialidad');
+		$query->join('core.especialidad', 'persona.codigo_especialidad', '=', 'especialidad.codigo_especialidad');		
 		$query->join('seguridad.rol_usuario', 'persona.codigo_usuario', '=', 'rol_usuario.user_id');
 
 		// City / Country
@@ -73,6 +73,19 @@ class Persona extends Model
             });
     	}
 
+    	if(Input::has('sectors')) {
+ 			$query->join('core.sector_economico_persona', function($join) {
+		        $join->on('persona.codigo_persona', '=', 'sector_economico_persona.codigo_persona')
+		            ->where('sector_economico_persona.codigo_sector_economico', '=', Input::get('sectors'));
+		    });
+    	}
+
+    	if(Input::has('level')) {
+    		$query->join('core.etapa_mentoria', function($join) {
+		        $join->on('usuario.codigo_usuario', '=', 'etapa_mentoria.codigo_usuario')
+		            ->where('etapa_mentoria.codigo_etapa_proyecto', '=', Input::get('level'));
+		    });
+    	}
 
 		// Get total posts
 		$total_entries = $query->count();

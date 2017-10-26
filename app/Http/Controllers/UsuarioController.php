@@ -3,24 +3,32 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests;
-
 use App\Http\Controllers\Controller;
 
-use TuProyecto;
+use Artisaninweb\SoapWrapper\SoapWrapper;
 
-use Request, Redirect, View, Response, Auth, App, Input, DB, Session, Validator, Log, Cache, Config;
+use Custom\RedCoomeva;
 
-use App\Usuario, App\RegistroSesion, App\Estado, App\UsuarioInstitucion, App\RolUsuarioInstitucion, App\RolInstitucion, App\Persona, App\Entidad, App\DatoEntidad, App\ClaseEmprendimiento, App\PrivacidadContenido, App\Rol;
+use App\Usuario, App\RegistroSesion, App\Estado, App\UsuarioInstitucion, App\RolUsuarioInstitucion, App\RolInstitucion, App\Persona, App\Entidad, App\DatoEntidad, App\ClaseEmprendimiento, App\PrivacidadContenido, App\Rol, App\Institucion;
+
+use TuProyecto, Request, Redirect, View, Response, Auth, App, Input, DB, Session, Validator, Log, Cache, Config;
 
 class UsuarioController extends Controller {
+
+	/**
+	* @var SoapWrapper
+	*/
+	protected $soapWrapper;
 
     /**
      * Instantiate a new UsuarioController instance.
      */
-    public function __construct()
+    public function __construct(SoapWrapper $soapWrapper)
     {
-        $this->middleware('auth', ['except' => ['deactivation', 'store', 'showUrl', 'confirmAccount', 'verifyEmail']]);
+        $this->middleware('auth', ['except' => ['deactivation', 'store', 'showUrl', 'confirmAccount', 'verifyEmail', 'verifyaccount']]);
         $this->middleware('intended', ['only' => ['showUrl']]);
+
+        $this->soapWrapper = $soapWrapper;
     }
 
 	/**
@@ -158,6 +166,17 @@ class UsuarioController extends Controller {
 			   			$person->fill($data);
 						$person->save();
 
+						// Other actions register
+						switch (RegistroSesion::getInstitution()) {
+							case Institucion::getInstitution('redcoo'):
+								$result = RedCoomeva::register($user, $this->soapWrapper);
+								if($result != 'OK') {
+									DB::rollback();
+									return Response::json(['success' => false, 'errors' => $result]);
+								}
+							break;
+						}
+
 						// Prepare response
 						$response = Usuario::buildUser(Usuario::getDataUser($user->nickname_usuario));
 						$response->success = true;
@@ -177,6 +196,110 @@ class UsuarioController extends Controller {
 			return Response::json(['success' => false, 'errors' => $user->errors]);
 		}
     	abort(404);
+	}
+
+	/**
+	 * Remove the specified resource from storage.
+	 *
+	 * @param  int  $id
+	 * @return Response
+	 */
+	public function destroy($id)
+	{
+		// Decrypt src-params
+		list($codigo_usuario) = TuProyecto::decryptSrcParams($id);
+		if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
+			abort(403);
+		}
+        $user = Usuario::find($codigo_usuario);
+        if(!$user instanceof Usuario) {
+            abort(404);
+        }
+
+        $userInstitution = UsuarioInstitucion::getUserInstitution($user->codigo_usuario);
+        // Validate user update Cancel Account
+        if(in_array(Auth::user()->codigo_usuario, [$userInstitution->codigo_usuario])) {
+            DB::beginTransaction();
+            try {
+
+                // Update Mentoring institution
+                UsuarioInstitucion::where('codigo_usuario_institucion', $userInstitution->codigo_usuario_institucion )->where('codigo_institucion', RegistroSesion::getInstitution())
+                    ->update(['codigo_estado' => Estado::getState('removed')]);
+
+                DB::commit();
+                Auth::logout();
+                return redirect('deactivation');
+            }catch(\Exception $e){
+                DB::rollback();
+                Log::error($e->getMessage());
+                return response()->json(['success' => false, 'errors' => trans('app.exception')]);
+            }
+        }
+        abort(403);
+	}
+
+	/**
+	 * Return view confirm profile.
+	 *
+	 * @return Response
+	 */
+	public function confirmprofile()
+	{
+		$institution = RegistroSesion::institution();
+		return View::make('core.middleware.profile', compact('institution'));
+	}
+
+	/**
+	 * Return view confirmdeactivation account .
+	 *
+	 * @return Response
+	 */
+	public function confirmdeactivation()
+	{
+		return View::make('core.user.confirmdeactivation');
+	}
+
+	/**
+	 * Return view deactivation account .
+	 *
+	 * @return Response
+	 */
+	public function deactivation()
+	{
+		return View::make('core.user.deactivation');
+	}
+
+	/**
+	 * Return view .
+	 *
+	 * @return Response
+	 */
+	public function confirm()
+	{
+		return View::make('core.middleware.confirm');
+	}
+
+	/**
+	 * Return view verify account .
+	 *
+	 * @return Response
+	 */
+	public function verifyaccount()
+	{
+		// Prepare data
+		$data = [];
+
+		// Before actions verify
+		switch (RegistroSesion::getInstitution()) {
+			case Institucion::getInstitution('redcoo'):
+				// $result = RedCoomeva::verifyaccount(Auth::user(), $this->soapWrapper);
+			break;
+			default:
+				abort(404);
+			break;
+		}
+
+		return view('core.user.verify', $data);
 	}
 
 	/**
@@ -221,15 +344,21 @@ class UsuarioController extends Controller {
 	{
 		if (Request::ajax()) {
 			// Path
-			$path = route('usuario.nickname', ['nickname' => Input::get('nickname')]);
+			$path = route('usuario.nickname', ['nickname' => trim(Input::get('nickname'))]);
 
 			// Validate nickname
 			$rules = [
-				'nickname' => 'regex:/^[a-zA-Z0-9_-]{0,15}$/'
+				'nickname' => 'required|min:3|regex:/^[a-zA-Z0-9_-]{0,15}$/'
 			];
-			$validator = Validator::make(['nickname' => trim(Input::get('nickname'))], $rules);
+			$messages = [
+				'nickname.min' => 'El nombre de usuario es demasiado corto',
+				'nickname.required' => 'El nombre de usuario es demasiado corto',
+				'nickname.regex' => "Utiliza sólo letras, números y '_ -'",
+			];
+			$validator = Validator::make(['nickname' => trim(Input::get('nickname'))], $rules, $messages);
 			if (!$validator->passes()) {
-				return Response::json(['success' => false, 'message' => "Utiliza sólo letras, números y '_ -'", 'path' => $path]);
+				$messages = $validator->errors();
+				return Response::json(['success' => false, 'message' => $messages->first(), 'path' => $path]);
 			}
 
 			// Validate user
@@ -244,37 +373,6 @@ class UsuarioController extends Controller {
 		}
     	abort(404);
 	}
-
-	/**
-	 * Return view confirmdeactivation account .
-	 *
-	 * @return Response
-	 */
-	public function confirmdeactivation()
-	{
-		return View::make('core/user/confirmdeactivation');
-	}
-
-	/**
-	 * Return view deactivation account .
-	 *
-	 * @return Response
-	 */
-	public function deactivation()
-	{
-		return View::make('core/user/deactivation');
-	}
-
-	/**
-	 * Return view .
-	 *
-	 * @return Response
-	 */
-	public function confirm()
-	{
-		return View::make('core/middleware/confirm');
-	}
-
 
 	/**
 	 * Send confirmation mail message.
@@ -355,46 +453,6 @@ class UsuarioController extends Controller {
 	}
 
 	/**
-	 * Remove the specified resource from storage.
-	 *
-	 * @param  int  $id
-	 * @return Response
-	 */
-	public function destroy($id)
-	{
-		// Decrypt src-params
-		list($codigo_usuario) = TuProyecto::decryptSrcParams($id);
-		if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
-			abort(403);
-		}
-        $user = Usuario::find($codigo_usuario);
-        if(!$user instanceof Usuario) {
-            abort(404);
-        }
-
-        $userInstitution = UsuarioInstitucion::getUserInstitution($user->codigo_usuario);
-        // Validate user update Cancel Account
-        if(in_array(Auth::user()->codigo_usuario, [$userInstitution->codigo_usuario])) {
-            DB::beginTransaction();
-            try {
-
-                // Update Mentoring institution
-                UsuarioInstitucion::where('codigo_usuario_institucion', $userInstitution->codigo_usuario_institucion )->where('codigo_institucion', RegistroSesion::getInstitution())
-                    ->update(['codigo_estado' => Estado::getState('removed')]);
-
-                DB::commit();
-                Auth::logout();
-                return redirect('deactivation');
-            }catch(\Exception $e){
-                DB::rollback();
-                Log::error($e->getMessage());
-                return response()->json(['success' => false, 'errors' => trans('app.exception')]);
-            }
-        }
-        abort(403);
-	}
-
-	/**
 	 * Display the resource from url.
 	 *
 	 * @param  String  $nickname
@@ -438,7 +496,7 @@ class UsuarioController extends Controller {
 	public function auth()
 	{
 		if (Request::ajax()) {
-			$user = Usuario::getDataUser(Auth::user()->nickname_usuario);
+			$user = Usuario::getUserId(Auth::user()->codigo_usuario);
 	 		if(!$user instanceof Usuario) {
 	            abort(404);
 			}

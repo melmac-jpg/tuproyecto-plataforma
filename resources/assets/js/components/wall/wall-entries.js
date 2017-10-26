@@ -42,7 +42,7 @@ class WallEntries extends Component {
         super(props);
     }
 
-    compinentWillMount() {
+    componentDidMount() {
         // initialize pagination
         this.props.initPagination();
     }

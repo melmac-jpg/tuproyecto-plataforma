@@ -6,8 +6,8 @@
 //
 // Variables
 //
-$box-shadow-button: 0px 2px 6px rgba($black, .3) !default;
-$box-shadow-button-active: 0px 2px 12px rgba($black, .3) !default;
+$box-shadow-button: 0px 3px 6px rgba($black, .3) !default;
+$box-shadow-button-active: 0px 3px 12px rgba($black, .3) !default;
 
 @if $include-html-button-classes {
 	button, .button {
@@ -50,7 +50,7 @@ $box-shadow-button-active: 0px 2px 12px rgba($black, .3) !default;
 		&:hover, &:focus {
 			text-decoration: none;
 		}
-		&:focus { background-color: transparent; }
+		&:focus { background-color: initial; }
 
 		// reset case
 		&.btn-lowerc, &.btn-resetc {
