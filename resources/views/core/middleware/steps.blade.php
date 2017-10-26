@@ -20,16 +20,16 @@
 			        		<span class="registration-circle-number icon-circle"><i class="registration-steps-number {{ in_array($step, ['profile']) ? 'registration-active' : '' }} number-2"></i></span>EDITA TU PERFIL
 			        	</a>
 			        </li>
-			        {{-- <li class="tab tab-title">
-			        	<a class="registration-menu-item" href="#social-community-channels">
-			        		<span class="registration-circle-number icon-circle"><i class="registration-steps-number number-3"></i></span>ELIGE TUS CANALES
+			        <li class="tab tab-title {{ in_array($step, ['channels']) ? 'active' : 'disabled' }}">
+			        	<a href="{{ route('step.canales') }}" class="registration-menu-item {{ in_array($step, ['channels']) ? 'active' : '' }}">
+			        		<span class="registration-circle-number icon-circle"><i class="registration-steps-number {{ in_array($step, ['channels']) ? 'registration-active' : '' }} number-3"></i></span>ELIGE TUS CANALES
 			        	</a>
 			        </li>
-			        <li class="tab tab-title">
-			        	<a class="registration-menu-item" href="#entity-creation">
-			        		<span class="registration-circle-number icon-circle"><i class="registration-steps-number number-4"></i></span>CREA UNA ENTIDAD
+			        <li class="tab tab-title {{ in_array($step, ['entity']) ? 'active' : 'disabled' }}">
+			        	<a href="{{ route('step.entidad') }}" class="registration-menu-item {{ in_array($step, ['entity']) ? 'active' : '' }}">
+			        		<span class="registration-circle-number icon-circle"><i class="registration-steps-number {{ in_array($step, ['entity']) ? 'registration-active' : '' }} number-4"></i></span>CREA UNA ENTIDAD
 			        	</a>
-			        </li> --}}
+			        </li>
 			      </ul>
 			    </div>
 			    <div class="card-content tabs-content grey lighten-4">

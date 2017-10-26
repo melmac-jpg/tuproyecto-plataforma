@@ -246,7 +246,7 @@ class UsuarioController extends Controller {
 	public function confirmprofile()
 	{
 		$institution = RegistroSesion::institution();
-		return View::make('core.middleware.profile', compact('institution'));
+		return view('core.middleware.profile', compact('institution'));
 	}
 
 	/**
@@ -256,7 +256,7 @@ class UsuarioController extends Controller {
 	 */
 	public function confirmdeactivation()
 	{
-		return View::make('core.user.confirmdeactivation');
+		return view('core.user.confirmdeactivation');
 	}
 
 	/**
@@ -266,7 +266,7 @@ class UsuarioController extends Controller {
 	 */
 	public function deactivation()
 	{
-		return View::make('core.user.deactivation');
+		return view('core.user.deactivation');
 	}
 
 	/**
@@ -276,7 +276,27 @@ class UsuarioController extends Controller {
 	 */
 	public function confirm()
 	{
-		return View::make('core.middleware.confirm');
+		return view('core.middleware.confirm');
+	}
+
+	/**
+	 * Return view choice channels.
+	 *
+	 * @return Response
+	 */
+	public function channelschoice()
+	{
+		return view('core.middleware.channels');
+	}
+
+	/**
+	 * Return view choice channels.
+	 *
+	 * @return Response
+	 */
+	public function createentity()
+	{
+		return view('core.middleware.entity');
 	}
 
 	/**
@@ -293,7 +313,7 @@ class UsuarioController extends Controller {
 		switch (RegistroSesion::getInstitution()) {
 			case Institucion::getInstitution('redcoo'):
 				$result = RedCoomeva::verifyaccount(Auth::user(), $this->soapWrapper);
-				// dd($result);
+				dd($result);
 			break;
 			default:
 				abort(404);
@@ -486,7 +506,7 @@ class UsuarioController extends Controller {
 		if (Request::ajax()) {
 			return Response::json( Usuario::buildUser($user) );
 		}
-		return View::make('core/user/main');
+		return view('core/user/main');
 	}
 
 	/**
