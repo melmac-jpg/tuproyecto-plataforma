@@ -3,11 +3,20 @@
 namespace App\Http\Middleware;
 
 use Illuminate\Config\Repository as Config;
+use Illuminate\Contracts\Auth\Guard;
+
 use GuzzleHttp\Client;
 use Closure;
 
 class React
 {
+    /**
+     * The Guard implementation.
+     *
+     * @var Guard
+     */
+    protected $auth;
+
 	/**
 	 * Request Path.
 	 * @var string
@@ -42,11 +51,13 @@ class React
 	 * New React Compiler Middleware.
 	 *
 	 * @param  \Illuminate\Config\Repository  $config
+     * @param  Illuminate\Contracts\Auth\Guard  $auth
 	 * @return void
 	 */
-	public function __construct(Config $config)
+	public function __construct(Config $config, Guard $auth)
 	{
 		$this->config = $config;
+	    $this->auth = $auth;
 	}
 
 	/**
@@ -97,9 +108,14 @@ class React
 	{
 		$client = $client ?: new Client;
 		try {
+			$data = $this->view->getData();
+			$data['session']['csrftoken'] = csrf_token();
+			if( $this->auth->check() ) {
+				$data['session']['user'] = $this->user();
+			}
 			$content = $client->request('POST', $this->getCompilerUrl(), [
 				'query' => $this->query,
-				'json' => $this->view->getData(),
+				'json' => $data,
 				'connect_timeout' => $this->config->get('react.connect_timeout', 0),
 				'timeout' => $this->config->get('react.timeout', 0)
 			])
@@ -140,5 +156,19 @@ class React
 	{
 		json_decode($string);
 		return json_last_error() == JSON_ERROR_NONE;
+	}
+
+	/**
+	 * Data user
+	 */
+	protected function user()
+	{
+		$user = $this->auth->user();
+		return [
+			'codigo_usuario' => $user->codigo_usuario,
+			'nombre_usuario' => "$user->nombre_usuario {$user->persona->primer_apellido_persona}",
+			'nickname_usuario' => $user->nickname_usuario,
+			'imagen_usuario' => $user->imagen_usuario
+		];
 	}
 }

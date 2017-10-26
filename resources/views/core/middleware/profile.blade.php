@@ -1,0 +1,142 @@
+@extends('core.middleware.steps', ['step' => 'profile'])
+
+@section('step')
+	<section id="general-user-info" class="content active">
+		{{-- Render info template --}}
+	</section>
+
+	<script type="text/template" id="step-profile-tpl">
+		{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-step-profile') ) !!}
+			<div class="row col-equal-height">
+				<div class="small-12 tablet-4 columns">
+					<div class="registration-process-border">
+						<div class="reg-process-info-box">
+							<small class="reg-process-info-steps">PASO 2 DE 4</small>
+							<h5 class="reg-process-info-title">Datos generales</h5>
+							<p class="reg-process-info-text">Completa los siguientes datos para continuar con el proceso de registro.</p>
+							<div id="step-profile-main-image" class="upload-profile-img-main">
+								{{-- Render image template--}}
+							</div>
+							<span class="upload-image-note">Sube una imagen de perfil</span>
+						</div>
+					</div>
+				</div>
+
+				<div class="small-12 tablet-8 columns">
+					<div class="reg-content-box">
+						<div class="row">
+							<div class="tablet-6 columns input-field">
+								<input type="text" name="nombre_usuario" value="<%- nombre_usuario %>" pattern="[a-zA-Z]+" class="validate" required>
+								<label for="nombre_usuario">Nombre</label>
+							</div>
+
+							<div class="tablet-6 columns input-field">
+								<input type="text" name="primer_apellido_persona" value="<%- primer_apellido_persona %>" class="validate" pattern="[a-zA-Z]+" required>
+								<label for="primer_apellido_persona">Primer apellido</label>
+							</div>
+						</div>
+						<div class="row">
+							<div class="tablet-6 columns input-field">
+								<input type="text" name="segundo_apellido_persona" value="<%- segundo_apellido_persona %>" pattern="[a-zA-Z]+" class="validate">
+								<label for="segundo_apellido_persona">Segundo apellido</label>
+							</div>
+
+							<div class="tablet-6 columns input-field">
+								<select name="genero_persona" data-placeholder="Seleccione" placeholder="Seleccione" class="validate" required>
+									<option value="" disabled selected>Seleccione</option>
+									@foreach( App\Usuario::$gender as $key => $value)
+										<option value="{{ $key }}" <%- genero_persona == '{{ $key }}' ? 'selected': ''%>>{{ $value }}</option>
+									@endforeach
+								</select>
+								<label for="genero_persona">Sexo</label>
+							</div>
+						</div>
+						<div class="row">
+							<div class="tablet-6 columns input-field">
+								<select name="codigo_ciudad" id="codigo_ciudad" class="browser-default choice-select-autocomplete change-choice" data-ajax--url="<%= window.Misc.urlFull( Route.route('ciudades.index') ) %>" data-initial-value="<%- typeof(codigo_ciudad) !== 'undefined' ? codigo_ciudad : '' %>" data-placeholder="Seleccione" placeholder="Seleccione" required>
+								</select>
+								<label for="codigo_ciudad">Ciudad</label>
+							</div>
+
+							<div class="tablet-6 columns input-field">
+								<div class="mobile-4 tablet-4 columns">
+									<select name="year" data-placeholder="{{ Lang::choice('app.year', 1) }}" placeholder="{{ Lang::choice('app.year', 1) }}" required>
+										<option value="" disabled selected>{{ Lang::choice('app.year', 1) }}</option>
+										@foreach( TuProyecto::getPastYears() as $key => $value)
+											<option value="{{ $key }}" <%- window.moment(fecha_nacimiento_usuario).format('YYYY') == '{{ $key }}' ? 'selected': ''%>>{{ $value }}</option>
+										@endforeach
+									</select>
+								</div>
+								<div class="mobile-4 tablet-4 columns">
+									<select name="month" data-placeholder="{{ Lang::choice('app.month', 1) }}" placeholder="{{ Lang::choice('app.month', 1) }}" required>
+										<option value="" disabled selected>{{ Lang::choice('app.month', 1) }}</option>
+										@foreach( TuProyecto::getMonths() as $key => $value)
+											<option value="{{ $key }}" <%- window.moment(fecha_nacimiento_usuario).format('M') == '{{ $key }}' ? 'selected': ''%>>{{ $value }}</option>
+										@endforeach
+									</select>
+								</div>
+								<div class="mobile-4 tablet-4 end columns">
+									<select name="day" data-placeholder="{{ Lang::choice('app.day', 1) }}" placeholder="{{ Lang::choice('app.day', 1) }}" required>
+										<option value="" disabled selected>{{ Lang::choice('app.day', 1) }}</option>
+										@for($i = 1; $i <= 31; $i++)
+											<option value="{{ $i  }}" <%- window.moment(fecha_nacimiento_usuario).format('D') == '{{ $i }}' ? 'selected': ''%>>{{ $i }}</option>
+										@endfor
+									</select>
+								</div>
+								<label class="active">Fecha de nacimiento</label>
+							</div>
+						</div>
+						@if($institution->identificacion_registro)
+							<div class="row">
+								<div class="tablet-6 columns input-field">
+									<select name="tipo_identificacion_usuario" required data-placeholder="Seleccione" placeholder="Seleccione">
+										<option value="" disabled selected>Seleccione</option>
+										@foreach( App\Usuario::$typesDocument as $key => $value)
+											<option value="{{ $key }}" <%- tipo_identificacion_usuario == '{{ $key }}' ? 'selected': ''%>>{{ $value }}</option>
+										@endforeach
+									</select>
+									<label for="tipo_identificacion_usuario">Tipo de identificación</label>
+								</div>
+
+								<div class="tablet-6 columns input-field">
+									<input type="text" name="identificacion_usuario" id="identificacion_usuario" value="<%- identificacion_usuario %>" class="validate" required>
+									<label for="identificacion_usuario">Número de identificación</label>
+								</div>
+							</div>
+						@endif
+
+						<div class="row">
+							<div class="tablet-6 columns input-field">
+								<input type="text" name="nickname_usuario" id="nickname_usuario" value="<%- nickname_usuario %>" pattern="nickname" class="validate change-nickname-profile" data-abide-validator="usernameAvailable" maxlength="15" required>
+								<label for="nickname_usuario">Nickname</label>
+								<span class="nickname-field-message success-text text-sm hidesoft"></span>
+								<span class="nickname-field-path success-text text-sm"><%- window.Misc.urlFull(Route.route('usuario.nickname', {'nickname': !_.isNull(nickname_usuario) ? nickname_usuario : '' })) %></span>
+							</div>
+
+							<div class="tablet-6 columns input-field">
+								<select name="codigo_nivel_educacion" data-placeholder="Seleccione" placeholder="Seleccione" class="validate" required>
+									<option value="" disabled selected>Seleccione</option>
+									@foreach( App\NivelEducacion::getLevels() as $level)
+										<option value="{{ $level->codigo_nivel_educacion }}" <%- codigo_nivel_educacion == '{{ $level->codigo_nivel_educacion }}' ? 'selected': ''%>>{{ $level->nombre_nivel_educacion }}</option>
+									@endforeach
+								</select>
+								<label for="codigo_nivel_educacion">Nivel educación:</label>
+							</div>
+						</div>
+						<input type="submit" class="registration-next-email-button right button small btn-shadow radius btn-resetc" value="SIGUIENTE">
+					</div>
+				</div>
+			</div>
+		{!! Form::close() !!}
+	</script>
+
+	{{-- Image Profile template --}}
+	<script type="text/template" id="main-image-profile-tpl">
+		<div class="upload-profile-img-box">
+			<img src="<%- imagen_usuario %>" alt="<%- nickname_usuario %>" title="<%- nickname_usuario %>" class="upload-profile-img" onerror="if (this.src != '{{ config('tuproyecto.avatar_image') }}') this.src = '{{ config('tuproyecto.avatar_image') }}';">
+			<img class="upload-profile-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/general/no-profile-image.svg" alt="">
+			<input type="hidden" id="imagen_usuario" name="imagen_usuario" value="<%- imagen_usuario %>">
+		</div>
+		<a id="change-image-step-profile" class="upload-img-icon-circle btn-floating btn-small waves-effect waves-light bg-secondary-color"><i class="mdi mdi-plus"></i></a>
+	</script>
+@stop

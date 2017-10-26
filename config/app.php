@@ -155,8 +155,8 @@ return [
 		Zizaco\Entrust\EntrustServiceProvider::class,
 		Barryvdh\DomPDF\ServiceProvider::class,
  		Jenssegers\Mongodb\MongodbServiceProvider::class,
- 		Laravel\Cashier\CashierServiceProvider::class
-
+ 		Laravel\Cashier\CashierServiceProvider::class,
+		Artisaninweb\SoapWrapper\ServiceProvider::class
 	],
 
 	/*
@@ -210,6 +210,7 @@ return [
 		'Image'     => Intervention\Image\Facades\Image::class,
 		'AWS'       => Aws\Laravel\AwsFacade::class,
 		'Entrust'   => Zizaco\Entrust\EntrustFacade::class,
-		'PDF'       => Barryvdh\DomPDF\Facade::class
+		'PDF'       => Barryvdh\DomPDF\Facade::class,
+		'SoapWrapper' => Artisaninweb\SoapWrapper\Facade::class
 	],
 ];
