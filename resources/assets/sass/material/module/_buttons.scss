@@ -50,7 +50,10 @@ $box-shadow-button-active: 0px 3px 12px rgba($black, .3) !default;
 		&:hover, &:focus {
 			text-decoration: none;
 		}
-		&:focus { background-color: $sky-blue; }
+
+		&:focus {
+			background-color: $secondary-color;
+		}
 
 		// reset case
 		&.btn-lowerc, &.btn-resetc {
@@ -73,22 +76,27 @@ $box-shadow-button-active: 0px 3px 12px rgba($black, .3) !default;
 	  &.white-skyblue { @include button-style($bg:$white, $bg-hover: scale-color($white, $lightness: -5%), $border-color: scale-color($white, $lightness: -5%));
 	  	color: $sky-blue;
 	  }
+
 	  &.secondary-skyblue {
 	    @include button-style($bg:$secondary-color, $bg-hover:$secondary-button-bg-hover, $border-color:$secondary-button-border-color);
 	    color: $sky-blue;
 	  }
+
 	  &.social-btn-facebook, &.facebook {
 	    @include button-style($bg:$facebook-color, $bg-hover: scale-color($facebook-color, $lightness: $button-function-factor), $border-color: scale-color($facebook-color, $lightness: $button-function-factor));
 	    color: $white;
 	  }
+
 	  &.social-btn-twitter, &.twitter {
 	    @include button-style($bg:$twitter-color, $bg-hover: scale-color($twitter-color, $lightness: $button-function-factor), $border-color: scale-color($twitter-color, $lightness: $button-function-factor));
 	    color: $white;
 	  }
+
 	  &.social-btn-linkedin, &.linkedin {
 	    @include button-style($bg:$linkedin-color, $bg-hover: scale-color($linkedin-color, $lightness: $button-function-factor), $border-color: scale-color($linkedin-color, $lightness: $button-function-factor));
 	    color: $white;
 	  }
+
 	  &.inst-secondary-outline {
 			@include button-style($bg: transparent, $bg-hover: $secondary-button-bg-hover, $border-color: $secondary-color);
 			color: $secondary-color;

@@ -17,7 +17,7 @@
 							<div id="step-profile-main-image" class="upload-profile-img-main">
 								{{-- Render image template--}}
 							</div>
-							<span class="upload-image-note">Sube una imagen de perfil</span>
+							<span class="text-sm">Sube una imagen de perfil</span>
 						</div>
 					</div>
 				</div>
@@ -109,8 +109,8 @@
 							<div class="tablet-6 columns input-field">
 								<input type="text" name="nickname_usuario" id="nickname_usuario" value="<%- nickname_usuario %>" pattern="nickname" class="validate change-nickname-profile" data-abide-validator="usernameAvailable" maxlength="15" required>
 								<label for="nickname_usuario">Nickname</label>
-								<span class="nickname-field-message success-text text-sm hidesoft"></span>
-								<span class="nickname-field-path success-text text-sm"><%- window.Misc.urlFull(Route.route('usuario.nickname', {'nickname': !_.isNull(nickname_usuario) ? nickname_usuario : '' })) %></span>
+								<span class="nickname-field-message success-text hidesoft"></span>
+								<span class="nickname-field-path success-text"><%- window.Misc.urlFull(Route.route('usuario.nickname', {'nickname': !_.isNull(nickname_usuario) ? nickname_usuario : '' })) %></span>
 							</div>
 
 							<div class="tablet-6 columns input-field">
