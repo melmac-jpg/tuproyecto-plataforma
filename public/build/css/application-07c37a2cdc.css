@@ -29376,7 +29376,7 @@ button, .button {
     text-decoration: none; }
   /* line 53, ../../resources/assets/sass/material/module/_buttons.scss */
   button:focus, .button:focus {
-    background-color: initial; }
+    background-color: #3199D3; }
   /* line 56, ../../resources/assets/sass/material/module/_buttons.scss */
   button.btn-lowerc, button.btn-resetc, .button.btn-lowerc, .button.btn-resetc {
     text-transform: none !important; }
@@ -63977,11 +63977,6 @@ ul.format-countdown > li {
 #main-wrap #registration-user-wrapper #mail-confirmation .mail-confirmation-text {
   margin-bottom: 1.25rem; }
 /* line 9, ../../resources/assets/sass/material/layout/sections/registrationuser/_registration-mail-confirmation.scss */
-#main-wrap #registration-user-wrapper #mail-confirmation .mail-confirmation-note {
-  display: block;
-  font-size: 0.8125rem;
-  color: #999999; }
-/* line 15, ../../resources/assets/sass/material/layout/sections/registrationuser/_registration-mail-confirmation.scss */
 #main-wrap #registration-user-wrapper #mail-confirmation .registration-confirm-email-button {
   margin: 1.25rem 0; }
 

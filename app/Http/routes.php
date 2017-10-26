@@ -462,6 +462,9 @@ Route::group(['prefix' => 'step', 'middleware' => 'auth'], function()
 {
 	Route::get('confirmar', ['as' => 'step.confirmar', 'uses' => 'UsuarioController@confirm']);
 	Route::get('perfil', ['as' => 'step.perfil', 'uses' => 'UsuarioController@confirmprofile']);
+	Route::get('canales', ['as' => 'step.canales', 'uses' => 'UsuarioController@channelschoice']);
+	Route::get('entidad', ['as' => 'step.entidad', 'uses' => 'UsuarioController@createentity']);
+
 	Route::resource('terminos', 'TerminosController', ['only' => ['index', 'store']]);
 	Route::resource('compromiso', 'CartaCompromisoController', ['only' => ['index', 'edit', 'show', 'store']]);
 });

@@ -39943,7 +39943,7 @@ button, .button {
     text-decoration: none; }
   /* line 53, ../../resources/assets/sass/material/module/_buttons.scss */
   button:focus, .button:focus {
-    background-color: initial; }
+    background-color: #3199D3; }
   /* line 56, ../../resources/assets/sass/material/module/_buttons.scss */
   button.btn-lowerc, button.btn-resetc, .button.btn-lowerc, .button.btn-resetc {
     text-transform: none !important; }

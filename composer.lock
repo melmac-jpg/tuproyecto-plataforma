@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#composer-lock-the-lock-file",
         "This file is @generated automatically"
     ],
-    "content-hash": "2b043558a0c8f750630b361a49e5d840",
+    "content-hash": "c27bc135cd9acc3fdd67e91df71443c2",
     "packages": [
         {
             "name": "algolia/algoliasearch-client-php",
@@ -3184,17 +3184,17 @@
             "time": "2015-05-30T15:59:26+00:00"
         },
         {
-            "name": "yaoshanliang/entrust",
-            "version": "dev-master",
+            "name": "zizaco/entrust",
+            "version": "5.2.x-dev",
             "source": {
                 "type": "git",
-                "url": "https://github.com/yaoshanliang/entrust.git",
-                "reference": "bfc516d2183f7263a268dc45e05090767139252a"
+                "url": "https://github.com/Zizaco/entrust.git",
+                "reference": "3623cc052937d9e62543402b50f24065720d44b9"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/yaoshanliang/entrust/zipball/bfc516d2183f7263a268dc45e05090767139252a",
-                "reference": "bfc516d2183f7263a268dc45e05090767139252a",
+                "url": "https://api.github.com/repos/Zizaco/entrust/zipball/3623cc052937d9e62543402b50f24065720d44b9",
+                "reference": "3623cc052937d9e62543402b50f24065720d44b9",
                 "shasum": ""
             },
             "require": {
@@ -3249,7 +3249,7 @@
                 "permission",
                 "roles"
             ],
-            "time": "2016-08-03T02:19:38+00:00"
+            "time": "2016-12-29T06:25:06+00:00"
         }
     ],
     "packages-dev": [
@@ -4645,7 +4645,7 @@
     "aliases": [],
     "minimum-stability": "stable",
     "stability-flags": {
-        "yaoshanliang/entrust": 20,
+        "zizaco/entrust": 20,
         "arielcr/numero-a-letras": 20
     },
     "prefer-stable": false,

@@ -123,7 +123,7 @@
 								<label for="codigo_nivel_educacion">Nivel educación:</label>
 							</div>
 						</div>
-						<input type="submit" class="registration-next-email-button right button small btn-shadow radius btn-resetc" value="SIGUIENTE">
+						<input type="submit" class="registration-next-email-button right button small radius btn-resetc" value="SIGUIENTE">
 					</div>
 				</div>
 			</div>

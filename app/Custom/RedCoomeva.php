@@ -68,21 +68,25 @@ class RedCoomeva
 	 */
 	public static function verifyaccount(Usuario $user, SoapWrapper $soapWrapper)
 	{
-		//Prepare message
-		$message = "Esta acción esta habilitada para usuarios con pasaporte COOMEVA. Si quieres tener acceso a esta acción y a los beneficios que te ofrece el pasaporte COOMEVA haz click en el siguiente enlace";
+		$message = null;
+		try {
+			//Prepare message
+			$message = "Esta acción esta habilitada para usuarios con pasaporte COOMEVA. Si quieres tener acceso a esta acción y a los beneficios que te ofrece el pasaporte COOMEVA haz click en el siguiente enlace";
 
-		// Evaluate status
-		$response = self::soapConsultarAsociadoVida($user, $soapWrapper);
-		if($response->codRetornoWS) {
+			// Evaluate status
+			$response = self::soapConsultarAsociadoVida($user, $soapWrapper);
+			if($response->codRetornoWS) {
 
 
 
-			if(isset($response->estado) && in_array($response->estado, [10, 11])) {
-				// $message = 'asdasd';
+				if(isset($response->estado) && in_array($response->estado, [10, 11])) {
+					// $message = 'asdasd';
+				}
 			}
+		}catch(\Exception $e){
+			$message = "Ocurrio un error";
+		} finally {
+			return $message;
 		}
-
-
-		dd($message, $response);
 	}
 }
