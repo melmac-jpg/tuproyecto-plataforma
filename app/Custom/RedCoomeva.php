@@ -71,7 +71,7 @@ class RedCoomeva
 		$message = null;
 		try {
 			//Prepare message
-			$message = "Esta acción esta habilitada para usuarios con pasaporte COOMEVA. Si quieres tener acceso a esta acción y a los beneficios que te ofrece el pasaporte COOMEVA haz click en el siguiente enlace";
+			$message = "Esta acción está habilitada para usuarios con pasaporte COOMEVA. Si quieres tener acceso a esta acción y a los beneficios que te ofrece el pasaporte COOMEVA haz click en el siguiente enlace";
 
 			// Evaluate status
 			$response = self::soapConsultarAsociadoVida($user, $soapWrapper);

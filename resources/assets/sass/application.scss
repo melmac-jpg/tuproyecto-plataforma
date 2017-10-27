@@ -228,6 +228,7 @@
 	@import "material/layout/sections/login/reset";
 	@import "material/layout/sections/login/deactivation";
 	@import "material/layout/sections/login/general-middleware";
+	@import "material/layout/sections/login/verify-account";
 	// search
 	@import "material/layout/sections/search/search-main";
 	// programs
@@ -258,7 +259,6 @@
 	@import "material/layout/sections/registrationuser/registration-process-main";
 	@import "material/layout/sections/registrationuser/registration-mail-confirmation";
 	@import "material/layout/sections/registrationuser/registration-general-info";
-
 
 
 	@import "material/layout/errors";

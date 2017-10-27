@@ -315,4 +315,5 @@ body {
 	@extend %reset-form !optional;
 	@extend %deactivation-account-form !optional;
 	@extend %general-middleware !optional;
+	@extend %verify-account !optional;
 }

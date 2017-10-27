@@ -5,7 +5,7 @@
 	<div class="row">
 		<div class="mobile-12 columns">
 			<div class="card">
-			    <div class="card-content">
+			    <div class="card-content registration-user-header white-bg">
 			      <h3 class="registration-process-title">Crea tu perfil en dos pasos</h3>
 			    </div>
 			    <div class="card-tabs registration-process-menu">
@@ -32,7 +32,7 @@
 			        </li>
 			      </ul>
 			    </div>
-			    <div class="card-content tabs-content grey lighten-4">
+			    <div class="card-content registration-user-content tabs-content lighten-4">
 			    	@yield('step')
 			    </div>
 			  </div>

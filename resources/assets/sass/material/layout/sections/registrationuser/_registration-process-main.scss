@@ -1,4 +1,9 @@
 %registration-process-main {
+
+	.registration-user-header {
+		@include side-radius(top, $global-radius);
+	}
+
 	.registration-process-title {
 		color: $black;
 		font-size: rem-calc(24);
@@ -82,7 +87,6 @@
 
 							&:before {
 								content: mdi('check');
-								color: $secondary-color;
 							}
 						}
 
@@ -100,6 +104,7 @@
 	.card-content {
 		padding-bottom: 0;
 		padding-top: 0;
+		background-color: $gray-light-alt;
 	}
 
 	.registration-process-border {
@@ -150,12 +155,13 @@
 					right: 0;
 				}
 			}
+		}
+	}
 
-			.upload-image-note {
-				display: block;
-				font-size: rem-calc(12);
-				color: $base;
-			}
+	@media #{$mobile-only}, #{$small-only} {
+		.registration-process-border {
+			border-right: 0;
+			padding: rem-calc(0 20);
 		}
 	}
 
@@ -164,6 +170,19 @@
 
 		.registration-next-email-button {
 			margin: rem-calc(20 0);
+		}
+
+		.nickname-field-path, .nickname-field-message {
+			font-size: rem-calc(12);
+			white-space: pre-wrap; /* css-3 */
+	    white-space: -moz-pre-wrap; /* Mozilla, since 1999 */
+	    white-space: -pre-wrap; /* Opera 4-6 */
+	    white-space: -o-pre-wrap; /* Opera 7 */
+	    word-wrap: break-word; /* Internet Explorer 5.5+ */
+		}
+
+		.input-field {
+			margin-bottom: rem-calc(35);
 		}
 	}
 
