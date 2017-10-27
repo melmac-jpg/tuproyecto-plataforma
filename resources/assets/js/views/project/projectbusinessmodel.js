@@ -111,7 +111,6 @@ app || (app = {});
 				});
 			}
 
-            console.log('GOLA MUNDI', sendParams);
 			this.modelReviewSurvey.fetch({data: sendParams});
 		},
 

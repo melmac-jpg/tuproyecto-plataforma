@@ -319,7 +319,7 @@ app || (app = {});
                 });
 
                 // Business model
-                this.projectBusinessModelListView = new app.ProjectBusinessModelListView({
+                this.projectBusinessModelView = new app.ProjectBusinessModelView({
                     model: this.businessModel,
                     parameters: {
                         'entityModel': this.model
