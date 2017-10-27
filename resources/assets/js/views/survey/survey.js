@@ -96,7 +96,6 @@ app || (app = {});
 
 			// overwrite model id attribute
 			if( this.model.changed.codigo_encuesta !== undefined ) {
-
 				this.model.idAttribute = 'codigo_encuesta';
 				this.model.set( {'codigo_encuesta': this.model.get('codigo_encuesta')}, {'silent':true} );
 
