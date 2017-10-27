@@ -95,6 +95,8 @@ class Muro extends Model {
 			$query->join('core.canal', 'muro.codigo_canal', '=', 'canal.codigo_canal');
 			$query->where('canal.codigo_institucion', RegistroSesion::getInstitution());
 			$query->where('canal.url_canal', Input::get('url_canal'));
+		}else{
+			$query->whereNull('muro.codigo_canal');
 		}
 
 		$query->where('muro.visibilidad_muro', Muro::getVisibility('public'));
