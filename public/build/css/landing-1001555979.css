@@ -23037,12 +23037,15 @@ ul.pagination {
   .next-events-top-section table.data-info-events a {
     color: #000000; }
 <<<<<<< HEAD
+<<<<<<< HEAD
     /* line 21, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
     .next-events-top-section table.data-info-events a:focus {
       color: #555555; }
     /* line 24, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
 =======
 <<<<<<< HEAD
+=======
+>>>>>>> bc26f534073b0b71372b64a38748b64db492a535
     /* line 21, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
     .next-events-top-section table.data-info-events a:focus {
       color: #555555; }
@@ -23053,6 +23056,9 @@ ul.pagination {
       color: #555555; }
     /* line 24, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
 >>>>>>> bd175a2a9df02e291cff94e260f03dfa5be8be5e
+<<<<<<< HEAD
+>>>>>>> bc26f534073b0b71372b64a38748b64db492a535
+=======
 >>>>>>> bc26f534073b0b71372b64a38748b64db492a535
     .next-events-top-section table.data-info-events a:hover {
       color: #555555; }
@@ -24294,9 +24300,12 @@ ul.pagination {
     color: #001FF4;
     text-decoration: none; }
 <<<<<<< HEAD
+<<<<<<< HEAD
     /* line 18, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
 =======
 <<<<<<< HEAD
+=======
+>>>>>>> bc26f534073b0b71372b64a38748b64db492a535
     /* line 18, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
     .description-wysiwyg a:visited {
       color: #750149; }
@@ -24317,6 +24326,9 @@ ul.pagination {
 =======
     /* line 4, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
 >>>>>>> bd175a2a9df02e291cff94e260f03dfa5be8be5e
+<<<<<<< HEAD
+>>>>>>> bc26f534073b0b71372b64a38748b64db492a535
+=======
 >>>>>>> bc26f534073b0b71372b64a38748b64db492a535
     .description-wysiwyg a:hover, .description-wysiwyg a:focus {
       text-decoration: underline; }
@@ -24356,12 +24368,15 @@ ul.pagination {
     text-decoration: underline;
     cursor: auto; }
 <<<<<<< HEAD
+<<<<<<< HEAD
     /* line 18, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
     .wysiwyg-container .wysiwyg-editor a:visited {
       color: #3199D3; }
     /* line 4, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
 =======
 <<<<<<< HEAD
+=======
+>>>>>>> bc26f534073b0b71372b64a38748b64db492a535
     /* line 18, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
     .wysiwyg-container .wysiwyg-editor a:visited {
       color: #3199D3; }
@@ -24372,6 +24387,9 @@ ul.pagination {
       color: #3199D3; }
     /* line 4, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
 >>>>>>> bd175a2a9df02e291cff94e260f03dfa5be8be5e
+<<<<<<< HEAD
+>>>>>>> bc26f534073b0b71372b64a38748b64db492a535
+=======
 >>>>>>> bc26f534073b0b71372b64a38748b64db492a535
     .wysiwyg-container .wysiwyg-editor a:hover, .wysiwyg-container .wysiwyg-editor a:focus {
       text-decoration: underline; }
@@ -24978,13 +24996,19 @@ input.wysiwyg-input {
       font-weight: 200;
       text-decoration: none; }
 <<<<<<< HEAD
+<<<<<<< HEAD
       /* line 4, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
 =======
 <<<<<<< HEAD
+=======
+>>>>>>> bc26f534073b0b71372b64a38748b64db492a535
       /* line 4, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
 =======
       /* line 4, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
 >>>>>>> bd175a2a9df02e291cff94e260f03dfa5be8be5e
+<<<<<<< HEAD
+>>>>>>> bc26f534073b0b71372b64a38748b64db492a535
+=======
 >>>>>>> bc26f534073b0b71372b64a38748b64db492a535
       .tp-dropdown .drop-footer a:hover, .tp-dropdown .drop-footer a:focus {
         text-decoration: underline; }
@@ -44710,13 +44734,19 @@ form input, form textarea, form select {
   form input:focus, form textarea:focus, form select:focus {
     outline: none; }
 <<<<<<< HEAD
+<<<<<<< HEAD
   /* line 61, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
 =======
 <<<<<<< HEAD
+=======
+>>>>>>> bc26f534073b0b71372b64a38748b64db492a535
   /* line 61, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
 =======
   /* line 61, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
 >>>>>>> bd175a2a9df02e291cff94e260f03dfa5be8be5e
+<<<<<<< HEAD
+>>>>>>> bc26f534073b0b71372b64a38748b64db492a535
+=======
 >>>>>>> bc26f534073b0b71372b64a38748b64db492a535
   form input:-moz-placeholder, form textarea:-moz-placeholder, form select:-moz-placeholder {
     font-size: 0.875rem;
@@ -44724,13 +44754,19 @@ form input, form textarea, form select {
     color: #9e9e9e;
     text-transform: none; }
 <<<<<<< HEAD
+<<<<<<< HEAD
   /* line 64, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
 =======
 <<<<<<< HEAD
+=======
+>>>>>>> bc26f534073b0b71372b64a38748b64db492a535
   /* line 64, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
 =======
   /* line 64, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
 >>>>>>> bd175a2a9df02e291cff94e260f03dfa5be8be5e
+<<<<<<< HEAD
+>>>>>>> bc26f534073b0b71372b64a38748b64db492a535
+=======
 >>>>>>> bc26f534073b0b71372b64a38748b64db492a535
   form input::-moz-placeholder, form textarea::-moz-placeholder, form select::-moz-placeholder {
     font-size: 0.875rem;
@@ -44738,13 +44774,19 @@ form input, form textarea, form select {
     color: #9e9e9e;
     text-transform: none; }
 <<<<<<< HEAD
+<<<<<<< HEAD
   /* line 67, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
 =======
 <<<<<<< HEAD
+=======
+>>>>>>> bc26f534073b0b71372b64a38748b64db492a535
   /* line 67, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
 =======
   /* line 67, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
 >>>>>>> bd175a2a9df02e291cff94e260f03dfa5be8be5e
+<<<<<<< HEAD
+>>>>>>> bc26f534073b0b71372b64a38748b64db492a535
+=======
 >>>>>>> bc26f534073b0b71372b64a38748b64db492a535
   form input:-ms-input-placeholder, form textarea:-ms-input-placeholder, form select:-ms-input-placeholder {
     font-size: 0.875rem;
@@ -44752,13 +44794,19 @@ form input, form textarea, form select {
     color: #9e9e9e;
     text-transform: none; }
 <<<<<<< HEAD
+<<<<<<< HEAD
   /* line 56, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
 =======
 <<<<<<< HEAD
+=======
+>>>>>>> bc26f534073b0b71372b64a38748b64db492a535
   /* line 56, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
 =======
   /* line 56, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
 >>>>>>> bd175a2a9df02e291cff94e260f03dfa5be8be5e
+<<<<<<< HEAD
+>>>>>>> bc26f534073b0b71372b64a38748b64db492a535
+=======
 >>>>>>> bc26f534073b0b71372b64a38748b64db492a535
   form input::-webkit-input-placeholder, form textarea::-webkit-input-placeholder, form select::-webkit-input-placeholder {
     font-size: 0.875rem;
@@ -49516,13 +49564,19 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
   #modal-login-email ul.links-recoverpass > li a {
     text-decoration: none; }
 <<<<<<< HEAD
+<<<<<<< HEAD
     /* line 4, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
 =======
 <<<<<<< HEAD
+=======
+>>>>>>> bc26f534073b0b71372b64a38748b64db492a535
     /* line 4, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
 =======
     /* line 4, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
 >>>>>>> bd175a2a9df02e291cff94e260f03dfa5be8be5e
+<<<<<<< HEAD
+>>>>>>> bc26f534073b0b71372b64a38748b64db492a535
+=======
 >>>>>>> bc26f534073b0b71372b64a38748b64db492a535
     #modal-login-email ul.links-recoverpass > li a:hover, #modal-login-email ul.links-recoverpass > li a:focus {
       text-decoration: underline; }
