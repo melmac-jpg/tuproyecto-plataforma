@@ -432,6 +432,7 @@ var PATHS = {
 			'views/project/projectsponsoritem.js',
 			'views/project/projectsurveylist.js',
 			'views/project/projectsurveyitem.js',
+			'views/project/projectbusinessmodellist.js',
 			'views/project/form/projectcreate.js',
 			'views/project/form/projectstepbase.js',
 			'views/project/form/editproject.js',

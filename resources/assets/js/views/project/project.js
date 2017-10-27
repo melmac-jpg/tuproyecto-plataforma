@@ -31,6 +31,7 @@ app || (app = {});
 			'click .get-basic-project': 'onGetBasic',
 			'click .get-documents-project': 'onGetDocument',
 			'click .get-surveys-project': 'onGetSurvey',
+			'click .get-business-model-project': 'onGetBusinessModel',
 			'click #change-image-project': 'onChangeImage',
 			'click .on-remove-project': 'onRemove',
 			'change .editable .edit-gallery-images': 'onEditGallery'
@@ -68,6 +69,9 @@ app || (app = {});
 			this.projectSponsorList = new app.ProjectSponsorList();
 			this.surveysList = new app.SurveysList();
 			this.gallery = new app.ProjectAttachmentList();
+
+            this.businessModel = new app.ProjectBusinessModel();
+
 			this.configAlert = {
 				'wrapper': '#main-wrap',
 				'closeTime': 6000,
@@ -306,6 +310,22 @@ app || (app = {});
 					'codigo_usuario': this.model.get('codigo_usuario')
 				});
 			}
+
+            if( this.model.get('modelo_negocio_institucion') ){
+                // Business Model
+                this.businessModel.fetch({
+                    data: {codigo_usuario: this.model.get('codigo_usuario')},
+                    reset: true
+                });
+
+                // Business model
+                this.projectBusinessModelListView = new app.ProjectBusinessModelListView({
+                    model: this.businessModel,
+                    parameters: {
+                        'entityModel': this.model
+                    }
+                });
+            }
 
 			// to check project tabs
 			if( this.parameters.tab ){
@@ -548,6 +568,9 @@ app || (app = {});
 					'encuestas' : function() {
 						_this.onGetSurvey();
 					},
+					'modelodenegocio' : function() {
+						_this.onGetBusinessModel();
+					},
 					'default': function () {
 						_this.onGetBasic();
 					}
@@ -643,6 +666,17 @@ app || (app = {});
 			}
 
 			this.parameters.tab = 'encuestas';
+
+		},
+
+		onGetBusinessModel: function (e) {
+
+		   // set route
+			if(!this.isDefault){
+				app.AppRouter.navigate( Route.route('proyecto.proyecto.tab', {proyecto: this.model.get('url_nickname'), tab: 'modelodenegocio'}), {trigger: false, replace: true} );
+			}
+
+			this.parameters.tab = 'modelodenegocio';
 
 		},
 

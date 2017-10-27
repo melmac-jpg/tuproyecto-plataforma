@@ -1187,7 +1187,11 @@ app || (app = {});
         */
         initRegister: function () {
 
-            var modelRegisterSurvey = new app.SurveyModel();
+            var modelRegisterSurvey = new app.SurveyModel(),
+                sendParams = {
+                    module: 'register'
+                };
+
             modelRegisterSurvey.url = function () {
                 return window.Misc.urlFull( Route.route('encuesta.register') );
             };
@@ -1197,9 +1201,13 @@ app || (app = {});
                 this.surveyView.undelegateEvents();
             }
 
+
             this.surveyView = new app.SurveyView({
                 el: $('#register-section #survey-content'),
-                model: modelRegisterSurvey
+                model: modelRegisterSurvey,
+                parameters: {
+                    params: sendParams
+                }
             });
 
             if( $('#register-section #survey-content').length )

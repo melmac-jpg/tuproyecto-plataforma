@@ -203,6 +203,7 @@ Route::group(['prefix' => 'proyecto'], function()
 	Route::resource('intereses', 'SectorInteresProyectoController', ['only' => ['index', 'update', 'destroy']]);
 	Route::resource('patrocinador', 'PatrocinadorEntidadController', ['only' => ['index', 'update', 'destroy']]);
 	Route::resource('categoriaclase', 'CategoriaClaseEspacioController', ['only' => ['show']]);
+	Route::resource('modelodenegocio', 'ModeloNegocioController', ['only' => ['index']]);
 
 	/*
 	| Prefix Mentor Emprendimiento
