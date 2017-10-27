@@ -98,6 +98,18 @@ var PATHS = {
   	],
   	thirdParty: [
   		libsPath +'/jquery/dist/jquery.js',
+  		libsPath +'/jquery-ui/ui/core.js',
+	 		libsPath +'/jquery-ui/ui/widget.js',
+	 		libsPath +'/jquery-ui/ui/menu.js',
+	 		libsPath +'/jquery-ui/ui/button.js',
+	 		libsPath +'/jquery-ui/ui/mouse.js',
+	 		libsPath +'/jquery-ui/ui/draggable.js',
+		 	libsPath +'/jquery-ui/ui/resizable.js',
+	 		libsPath +'/jquery-ui/ui/position.js',
+	 		libsPath +'/jquery-ui/ui/effect.js',
+	 		libsPath +'/jquery-ui/ui/autocomplete.js',
+		 	libsPath +'/jquery-ui/ui/dialog.js',
+		 	libsPath +'/jquery-ui/ui/spinner.js',
   		libsPath +'/Materialize/js/initial.js',
 		 	libsPath +'/Materialize/js/global.js',
 		 	libsPath +'/Materialize/js/animation.js',
@@ -774,15 +786,15 @@ elixir(function (mix) {
 				css: elixir.config.publicPath +'/css',
 				image: 'img',
 				font: 'build/css/fonts'
-			})
-			.compass("app.scss", elixir.config.publicPath +'/css', {
-				sourcemap: ! elixir.config.production,
-				import_path: PATHS.sass['app'],
-				javascript: elixir.config.publicPath + '/build/' + elixir.config.js.outputFolder,
-				css: elixir.config.publicPath +'/css',
-				image: 'img',
-				font: 'build/css/fonts'
 			});
+			// .compass("app.scss", elixir.config.publicPath +'/css', {
+			// 	sourcemap: ! elixir.config.production,
+			// 	import_path: PATHS.sass['app'],
+			// 	javascript: elixir.config.publicPath + '/build/' + elixir.config.js.outputFolder,
+			// 	css: elixir.config.publicPath +'/css',
+			// 	image: 'img',
+			// 	font: 'build/css/fonts'
+			// });
 		}
 
 		if(!onlyApplication && !copiying) {

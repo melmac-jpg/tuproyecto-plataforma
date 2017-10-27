@@ -75906,7 +75906,7 @@ window.onload = function () {
     });
 };
 
-},{"./init-app":485,"./routers/reactroutes":493,"./stores/store":499,"immutable":213,"lodash":227,"react":448,"react-dom":251,"react-redux":389,"react-router-config":395,"react-router-dom":409}],468:[function(require,module,exports){
+},{"./init-app":487,"./routers/reactroutes":495,"./stores/store":503,"immutable":213,"lodash":227,"react":448,"react-dom":251,"react-redux":389,"react-router-config":395,"react-router-dom":409}],468:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -76079,7 +76079,7 @@ AccountDropdown.defaultProps = {
 exports.default = AccountDropdown;
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../helpers/misc":483,"prop-types":244,"react":448}],469:[function(require,module,exports){
+},{"../helpers/misc":485,"prop-types":244,"react":448}],469:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -76461,7 +76461,75 @@ Form.defaultProps = {
 exports.default = Form;
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../../helpers/misc":483,"../../stores/form":495,"prop-types":244,"react":448}],471:[function(require,module,exports){
+},{"../../helpers/misc":485,"../../stores/form":498,"prop-types":244,"react":448}],471:[function(require,module,exports){
+'use strict';
+
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+
+var _react = require('react');
+
+var _react2 = _interopRequireDefault(_react);
+
+var _propTypes = require('prop-types');
+
+var _propTypes2 = _interopRequireDefault(_propTypes);
+
+var _reactRouterDom = require('react-router-dom');
+
+function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
+
+function _objectWithoutProperties(obj, keys) { var target = {}; for (var i in obj) { if (keys.indexOf(i) >= 0) continue; if (!Object.prototype.hasOwnProperty.call(obj, i)) continue; target[i] = obj[i]; } return target; } // resources/assets/js/components/item-nav-link.js
+
+
+var ItemNavLink = function ItemNavLink(_ref) {
+    var to = _ref.to,
+        location = _ref.location,
+        label = _ref.label,
+        _ref$activeClassName = _ref.activeClassName,
+        activeClassName = _ref$activeClassName === undefined ? 'active' : _ref$activeClassName,
+        _ref$className = _ref.className,
+        className = _ref$className === undefined ? '' : _ref$className,
+        _ref$iconClass = _ref.iconClass,
+        iconClass = _ref$iconClass === undefined ? '' : _ref$iconClass,
+        _ref$activeStyle = _ref.activeStyle,
+        activeStyle = _ref$activeStyle === undefined ? {} : _ref$activeStyle,
+        exact = _ref.exact,
+        props = _objectWithoutProperties(_ref, ['to', 'location', 'label', 'activeClassName', 'className', 'iconClass', 'activeStyle', 'exact']);
+
+    return _react2.default.createElement(_reactRouterDom.Route, { path: typeof to === 'string' ? to : to.pathname + to.search + to.hash, exact: exact, children: function children(_ref2) {
+            var match = _ref2.match;
+            return _react2.default.createElement(
+                'li',
+                { className: match ? activeClassName : '' },
+                _react2.default.createElement(
+                    _reactRouterDom.Link,
+                    { to: to, style: match ? activeStyle : {}, className: className + ' ' + (match ? activeClassName : '') },
+                    iconClass && _react2.default.createElement('i', { className: iconClass }),
+                    _react2.default.createElement(
+                        'span',
+                        null,
+                        label
+                    )
+                )
+            );
+        } });
+};
+
+ItemNavLink.propTypes = {
+    to: _propTypes2.default.oneOfType([_propTypes2.default.string, _propTypes2.default.object]).isRequired,
+    location: _propTypes2.default.object,
+    label: _propTypes2.default.oneOfType([_propTypes2.default.string, _propTypes2.default.object]),
+    activeClassName: _propTypes2.default.string,
+    className: _propTypes2.default.string,
+    iconClass: _propTypes2.default.string,
+    activeStyle: _propTypes2.default.object
+};
+
+exports.default = ItemNavLink;
+
+},{"prop-types":244,"react":448,"react-router-dom":409}],472:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -76574,7 +76642,7 @@ var styles = {
 
 exports.default = _paginateThis.decorators.paginate(LoadMoreBound);
 
-},{"@orange-marmalade/paginate-this":33,"prop-types":244,"react":448}],472:[function(require,module,exports){
+},{"@orange-marmalade/paginate-this":33,"prop-types":244,"react":448}],473:[function(require,module,exports){
 "use strict";
 
 Object.defineProperty(exports, "__esModule", {
@@ -76657,7 +76725,7 @@ var BillingData = function BillingData(_ref) {
 }; // resources/assets/components/payment/billing-data.js
 exports.default = BillingData;
 
-},{"react":448}],473:[function(require,module,exports){
+},{"react":448}],474:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -76832,7 +76900,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch) {
 exports.default = (0, _reactRedux.connect)(mapStateToProps, mapDispatchToProps)(PaymentForm);
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../../../helpers/misc.js":483,"../../../stores/payment":498,"../../containers/form":470,"./billing-data":472,"./payment-mode":474,"prop-types":244,"react":448,"react-redux":389,"react-router-dom":409,"redux":456}],474:[function(require,module,exports){
+},{"../../../helpers/misc.js":485,"../../../stores/payment":501,"../../containers/form":470,"./billing-data":473,"./payment-mode":475,"prop-types":244,"react":448,"react-redux":389,"react-router-dom":409,"redux":456}],475:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -76981,7 +77049,7 @@ var PaymentMode = function PaymentMode(_ref) {
 
 exports.default = PaymentMode;
 
-},{"../../../helpers/states":484,"react":448,"react-router-dom":409}],475:[function(require,module,exports){
+},{"../../../helpers/states":486,"react":448,"react-router-dom":409}],476:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -77103,7 +77171,7 @@ var mapStateToProps = function mapStateToProps(state) {
 
 exports.default = (0, _reactRedux.connect)(mapStateToProps)(PaymentDetail);
 
-},{"prop-types":244,"react":448,"react-redux":389}],476:[function(require,module,exports){
+},{"prop-types":244,"react":448,"react-redux":389}],477:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -77161,7 +77229,154 @@ Preload.defaultProps = {
 
 exports.default = Preload;
 
-},{"prop-types":244,"react":448}],477:[function(require,module,exports){
+},{"prop-types":244,"react":448}],478:[function(require,module,exports){
+(function (global){
+'use strict';
+
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+
+var _createClass = function () { function defineProperties(target, props) { for (var i = 0; i < props.length; i++) { var descriptor = props[i]; descriptor.enumerable = descriptor.enumerable || false; descriptor.configurable = true; if ("value" in descriptor) descriptor.writable = true; Object.defineProperty(target, descriptor.key, descriptor); } } return function (Constructor, protoProps, staticProps) { if (protoProps) defineProperties(Constructor.prototype, protoProps); if (staticProps) defineProperties(Constructor, staticProps); return Constructor; }; }();
+
+var _react = require('react');
+
+var _react2 = _interopRequireDefault(_react);
+
+var _propTypes = require('prop-types');
+
+var _propTypes2 = _interopRequireDefault(_propTypes);
+
+var _reactRedux = require('react-redux');
+
+var _reactRouterDom = require('react-router-dom');
+
+var _jquery = (typeof window !== "undefined" ? window['jQuery'] : typeof global !== "undefined" ? global['jQuery'] : null);
+
+var _jquery2 = _interopRequireDefault(_jquery);
+
+var _lodash = require('lodash');
+
+var _lodash2 = _interopRequireDefault(_lodash);
+
+var _itemNavLink = require('../item-nav-link');
+
+var _itemNavLink2 = _interopRequireDefault(_itemNavLink);
+
+function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
+
+function _classCallCheck(instance, Constructor) { if (!(instance instanceof Constructor)) { throw new TypeError("Cannot call a class as a function"); } }
+
+function _possibleConstructorReturn(self, call) { if (!self) { throw new ReferenceError("this hasn't been initialised - super() hasn't been called"); } return call && (typeof call === "object" || typeof call === "function") ? call : self; }
+
+function _inherits(subClass, superClass) { if (typeof superClass !== "function" && superClass !== null) { throw new TypeError("Super expression must either be null or a function, not " + typeof superClass); } subClass.prototype = Object.create(superClass && superClass.prototype, { constructor: { value: subClass, enumerable: false, writable: true, configurable: true } }); if (superClass) Object.setPrototypeOf ? Object.setPrototypeOf(subClass, superClass) : subClass.__proto__ = superClass; } // resources/assets/js/components/static
+
+
+// app components
+
+
+var renderItemChannel = function renderItemChannel() {
+    var isInside = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : false;
+
+    return function (ch, i) {
+        return _react2.default.createElement(_itemNavLink2.default, {
+            key: i,
+            to: {
+                pathname: '/comunidad/' + ch.urlCanal,
+                state: { channel: ch.codigoCanal }
+            },
+            label: ch.nombreCanal,
+            className: isInside ? 'text-xmd lighter-text' : '',
+            iconClass: 'mdi ' + (ch.canalAbierto ? 'mdi-pound' : 'mdi-lock') + ' gray-light ' + (isInside ? 'mdi-12' : 'mdi-14') + ' gutter-right'
+        });
+    };
+};
+
+var renderItemCategory = function renderItemCategory(channels) {
+    return function (ct, i) {
+        return _react2.default.createElement(
+            'li',
+            { key: i },
+            _react2.default.createElement(
+                'a',
+                { className: 'collapsible-header' },
+                ct.nombreCategoriaCanal
+            ),
+            _react2.default.createElement(
+                'div',
+                { className: 'collapsible-body' },
+                _react2.default.createElement(
+                    'ul',
+                    { className: 'side-navigation' },
+                    _lodash2.default.chain(channels).filter(function (ch) {
+                        return ch.codigoCategoriaCanal === ct.codigoCategoriaCanal;
+                    }).map(renderItemChannel(true)).value()
+                )
+            )
+        );
+    };
+};
+
+var ChannelsFilter = function (_Component) {
+    _inherits(ChannelsFilter, _Component);
+
+    function ChannelsFilter(props) {
+        _classCallCheck(this, ChannelsFilter);
+
+        return _possibleConstructorReturn(this, (ChannelsFilter.__proto__ || Object.getPrototypeOf(ChannelsFilter)).call(this, props));
+    }
+
+    _createClass(ChannelsFilter, [{
+        key: 'componentDidMount',
+        value: function componentDidMount() {
+            (0, _jquery2.default)(this.el).find('[data-collapsible]').collapsible();
+        }
+    }, {
+        key: 'render',
+        value: function render() {
+            var _this2 = this;
+
+            var _props = this.props,
+                channels = _props.channels,
+                categories = _props.categories;
+
+
+            return _react2.default.createElement(
+                'div',
+                { className: 'panel-content with-title radius', ref: function ref(node) {
+                        _this2.el = node;
+                    } },
+                _react2.default.createElement(
+                    'h6',
+                    { className: 'title-panel white-bg lighter-header clean-bottom text-sm gray-base-text' },
+                    'Canales'
+                ),
+                _react2.default.createElement(
+                    'ul',
+                    { className: 'side-navigation', 'data-collapsible': 'expandable' },
+                    _lodash2.default.chain(categories).map(renderItemCategory(channels)).value(),
+                    _lodash2.default.chain(channels).filter(function (ch) {
+                        return !ch.codigoCategoriaCanal;
+                    }).map(renderItemChannel()).value()
+                )
+            );
+        }
+    }]);
+
+    return ChannelsFilter;
+}(_react.Component);
+
+var mapStateToProps = function mapStateToProps(state) {
+    return {
+        channels: state.channel.channels,
+        categories: state.channel.categories
+    };
+};
+
+exports.default = (0, _reactRouterDom.withRouter)((0, _reactRedux.connect)(mapStateToProps)(ChannelsFilter));
+
+}).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
+},{"../item-nav-link":471,"lodash":227,"prop-types":244,"react":448,"react-redux":389,"react-router-dom":409}],479:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -77416,7 +77631,7 @@ Entry.defaultProps = {
 
 exports.default = _paginateThis.decorators.withRecordProps(Entry);
 
-},{"../../helpers/misc":483,"../account-dropdown":468,"@orange-marmalade/paginate-this":33,"moment":228,"prop-types":244,"react":448}],478:[function(require,module,exports){
+},{"../../helpers/misc":485,"../account-dropdown":468,"@orange-marmalade/paginate-this":33,"moment":228,"prop-types":244,"react":448}],480:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -77454,15 +77669,15 @@ var ItemCheckLink = function ItemCheckLink(_ref) {
         exact = _ref.exact,
         props = _objectWithoutProperties(_ref, ['to', 'location', 'label', 'activeClassName', 'className', 'iconClass', 'activeStyle', 'exact']);
 
-    return _react2.default.createElement(_reactRouterDom.Route, { path: to, exact: exact, children: function children(_ref2) {
+    return _react2.default.createElement(_reactRouterDom.Route, { path: typeof to === 'string' ? to : to.pathname + to.search + to.hash, exact: exact, children: function children(_ref2) {
             var match = _ref2.match;
             return _react2.default.createElement(
                 'li',
                 { className: match ? activeClassName : '' },
                 _react2.default.createElement(
                     _reactRouterDom.Link,
-                    { to: to, style: match ? activeStyle : '', className: 'choice-publishing-type ' + className + ' ' + (match ? activeClassName : '') },
-                    _react2.default.createElement('i', { className: iconClass }),
+                    { to: to, style: match ? activeStyle : {}, className: 'choice-publishing-type ' + className + ' ' + (match ? activeClassName : '') },
+                    iconClass && _react2.default.createElement('i', { className: iconClass }),
                     _react2.default.createElement(
                         'span',
                         null,
@@ -77475,7 +77690,8 @@ var ItemCheckLink = function ItemCheckLink(_ref) {
 
 var ChoosePublishing = function ChoosePublishing(_ref3) {
     var match = _ref3.match,
-        onClose = _ref3.onClose;
+        onClose = _ref3.onClose,
+        style = _ref3.style;
 
     var handleClose = function handleClose(e) {
         e.preventDefault();
@@ -77488,7 +77704,7 @@ var ChoosePublishing = function ChoosePublishing(_ref3) {
 
     return _react2.default.createElement(
         'div',
-        { className: 'panel-content radius' },
+        { className: 'panel-content radius', style: style },
         _react2.default.createElement(
             'p',
             { className: 'gray-base-text text-md normal-text' },
@@ -77513,7 +77729,7 @@ var ChoosePublishing = function ChoosePublishing(_ref3) {
 
 exports.default = ChoosePublishing;
 
-},{"prop-types":244,"react":448,"react-router-dom":409}],479:[function(require,module,exports){
+},{"prop-types":244,"react":448,"react-router-dom":409}],481:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -77574,6 +77790,7 @@ var FormPost = function (_Component) {
         key: 'handleClose',
         value: function handleClose(e) {
             e.preventDefault();
+            e.stopPropagation();
 
             if (typeof this.props.onClose !== 'function') return false;
 
@@ -77593,14 +77810,17 @@ var FormPost = function (_Component) {
         value: function render() {
             var _this2 = this;
 
+            var style = this.props.style;
+
+
             return _react2.default.createElement(
                 _form2.default,
                 { id: 'form_publish_post', onSubmit: this.handleSubmit, formRef: function formRef(node) {
                         _this2.nodeForm = node;
-                    } },
+                    }, style: style },
                 _react2.default.createElement(
                     'div',
-                    { className: 'card-form' },
+                    { className: 'card-form', style: { marginTop: 0 } },
                     _react2.default.createElement(
                         'div',
                         { className: 'card-content' },
@@ -77719,7 +77939,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch) {
 
 exports.default = (0, _reactRedux.connect)(null, mapDispatchToProps)(FormPost);
 
-},{"../../../stores/wall":500,"../../containers/form":470,"prop-types":244,"react":448,"react-redux":389,"redux":456}],480:[function(require,module,exports){
+},{"../../../stores/wall":504,"../../containers/form":470,"prop-types":244,"react":448,"react-redux":389,"redux":456}],482:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -77727,8 +77947,6 @@ Object.defineProperty(exports, "__esModule", {
 });
 
 var _extends = Object.assign || function (target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i]; for (var key in source) { if (Object.prototype.hasOwnProperty.call(source, key)) { target[key] = source[key]; } } } return target; };
-
-var _createClass = function () { function defineProperties(target, props) { for (var i = 0; i < props.length; i++) { var descriptor = props[i]; descriptor.enumerable = descriptor.enumerable || false; descriptor.configurable = true; if ("value" in descriptor) descriptor.writable = true; Object.defineProperty(target, descriptor.key, descriptor); } } return function (Constructor, protoProps, staticProps) { if (protoProps) defineProperties(Constructor.prototype, protoProps); if (staticProps) defineProperties(Constructor, staticProps); return Constructor; }; }();
 
 var _react = require('react');
 
@@ -77745,12 +77963,6 @@ var _formPost = require('./form/form-post');
 var _formPost2 = _interopRequireDefault(_formPost);
 
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
-
-function _classCallCheck(instance, Constructor) { if (!(instance instanceof Constructor)) { throw new TypeError("Cannot call a class as a function"); } }
-
-function _possibleConstructorReturn(self, call) { if (!self) { throw new ReferenceError("this hasn't been initialised - super() hasn't been called"); } return call && (typeof call === "object" || typeof call === "function") ? call : self; }
-
-function _inherits(subClass, superClass) { if (typeof superClass !== "function" && superClass !== null) { throw new TypeError("Super expression must either be null or a function, not " + typeof superClass); } subClass.prototype = Object.create(superClass && superClass.prototype, { constructor: { value: subClass, enumerable: false, writable: true, configurable: true } }); if (superClass) Object.setPrototypeOf ? Object.setPrototypeOf(subClass, superClass) : subClass.__proto__ = superClass; }
 
 function _objectWithoutProperties(obj, keys) { var target = {}; for (var i in obj) { if (keys.indexOf(i) >= 0) continue; if (!Object.prototype.hasOwnProperty.call(obj, i)) continue; target[i] = obj[i]; } return target; } // resources/assets/js/components/wall/publishing.js
 
@@ -77805,113 +78017,48 @@ var SwitchForm = function SwitchForm(_ref2) {
     }
 };
 
-var Publishing = function (_Component) {
-    _inherits(Publishing, _Component);
-
-    function Publishing(props) {
-        _classCallCheck(this, Publishing);
-
-        // initial attributes
-        var _this = _possibleConstructorReturn(this, (Publishing.__proto__ || Object.getPrototypeOf(Publishing)).call(this, props));
-
-        _this.unlistenHistory = null;
-
-        // initial state
-        _this.state = {
-            location: props.location
-            // bind event handlers
-        };_this.handleHistory = _this.handleHistory.bind(_this);
-        _this.handleBack = _this.handleBack.bind(_this);
-        return _this;
-    }
-
-    _createClass(Publishing, [{
-        key: 'componentDidMount',
-        value: function componentDidMount() {
-            var history = this.props.history;
+var Publishing = function Publishing(_ref3) {
+    var match = _ref3.match,
+        location = _ref3.location,
+        history = _ref3.history;
 
 
-            if (history && typeof history.listen === 'function') {
-                this.unlistenHistory = history.listen(this.handleHistory);
-            }
+    var handleBack = function handleBack(e) {
+        if (e) {
+            e.preventDefault;
+            e.stopPropagation();
         }
-    }, {
-        key: 'componentWillUnmount',
-        value: function componentWillUnmount() {
-            this.unlistenHistory();
-        }
-    }, {
-        key: 'handleHistory',
-        value: function handleHistory(location, action) {
-            if (this.props.location !== location) {
-                this.setState({
-                    location: location
+
+        history.replace('' + match.url);
+    };
+
+    var isModal = !!(location.state && location.state.modal);
+
+    return _react2.default.createElement(
+        'section',
+        { className: 'content-chosen-publishing' },
+        _react2.default.createElement(
+            _reactRouterDom.Switch,
+            null,
+            isModal ? _react2.default.createElement(_reactRouterDom.Route, { path: match.url + '/create/:formPublish', render: function render(props) {
+                    return _react2.default.createElement(SwitchForm, _extends({ onClose: handleBack, style: styles.choosingBox }, props));
+                } }) : null,
+            isModal ? _react2.default.createElement(_reactRouterDom.Route, { path: match.url + '/create', render: function render(props) {
+                    return _react2.default.createElement(_choosePublishing2.default, _extends({ onClose: handleBack, style: styles.choosingBox }, props));
+                } }) : null,
+            _react2.default.createElement(_reactRouterDom.Route, { path: '' + match.url, render: ButtonPublishing })
+        ),
+        isModal ? _react2.default.createElement(_reactRouterDom.Route, { path: match.url + '/create', render: function render() {
+                return _react2.default.createElement('span', {
+                    className: 'overlight',
+                    style: styles.overlight,
+                    onClick: handleBack
                 });
-            }
-        }
-    }, {
-        key: 'handleBack',
-        value: function handleBack(e) {
-            if (e) {
-                e.preventDefault;
-                e.stopPropagation();
-            }
-
-            var _props = this.props,
-                history = _props.history,
-                match = _props.match;
-
-
-            history.replace('' + match.url);
-        }
-    }, {
-        key: 'render',
-        value: function render() {
-            var _this2 = this;
-
-            var _props2 = this.props,
-                match = _props2.match,
-                location = _props2.location;
-            var stateLocation = this.state.location;
-
-
-            var isModal = !!(stateLocation.state && stateLocation.state.modal && stateLocation !== location);
-
-            return _react2.default.createElement(
-                'section',
-                { className: 'content-chosen-publishing' },
-                _react2.default.createElement(
-                    'div',
-                    { className: '', style: styles.choosingBox },
-                    _react2.default.createElement(
-                        _reactRouterDom.Switch,
-                        { location: stateLocation },
-                        _react2.default.createElement(_reactRouterDom.Route, { path: '' + match.url, exact: true, render: ButtonPublishing }),
-                        isModal ? _react2.default.createElement(_reactRouterDom.Route, { path: match.url + '/create', exact: true, render: function render(props) {
-                                return _react2.default.createElement(_choosePublishing2.default, _extends({ onClose: _this2.handleBack }, props));
-                            } }) : null,
-                        isModal ? _react2.default.createElement(_reactRouterDom.Route, { path: match.url + '/create/:formPublish', render: function render(props) {
-                                return _react2.default.createElement(SwitchForm, _extends({ onClose: _this2.handleBack }, props));
-                            } }) : null
-                    )
-                ),
-                isModal ? _react2.default.createElement(_reactRouterDom.Route, { path: match.url + '/create', location: stateLocation, render: function render() {
-                        return _react2.default.createElement('span', {
-                            className: 'overlight',
-                            style: styles.overlight,
-                            onClick: _this2.handleBack
-                        });
-                    } }) : null
-            );
-        }
-    }]);
-
-    return Publishing;
-}(_react.Component);
+            } }) : null
+    );
+};
 
 // styles for component
-
-
 var styles = {
     choosingBox: {
         position: 'relative',
@@ -77929,9 +78076,9 @@ var styles = {
     }
 };
 
-exports.default = (0, _reactRouterDom.withRouter)(Publishing);
+exports.default = Publishing;
 
-},{"./form/choose-publishing":478,"./form/form-post":479,"react":448,"react-router-dom":409}],481:[function(require,module,exports){
+},{"./form/choose-publishing":480,"./form/form-post":481,"react":448,"react-router-dom":409}],483:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -77951,6 +78098,8 @@ var _propTypes2 = _interopRequireDefault(_propTypes);
 var _redux = require('redux');
 
 var _reactRedux = require('react-redux');
+
+var _reactRouterDom = require('react-router-dom');
 
 var _wall = require('../../stores/wall');
 
@@ -78047,6 +78196,12 @@ var WallEntries = function (_Component) {
     }, {
         key: 'componentWillReceiveProps',
         value: function componentWillReceiveProps(nextProps) {
+            var _props = this.props,
+                match = _props.match,
+                location = _props.location,
+                pageActions = _props.pageActions;
+
+
             if (this.props.results !== nextProps.results) {
                 this.setState({
                     ids: nextProps.results.map(function (r) {
@@ -78054,14 +78209,22 @@ var WallEntries = function (_Component) {
                     })
                 });
             }
+
+            if (this.props.location !== nextProps.location) {
+
+                if (nextProps.history.action !== 'POP' && location.state && location.state.channel) {
+                    console.log(location, history, match);
+                    pageActions.setFilter('url_canal', match.params.channel);
+                }
+            }
         }
     }, {
         key: 'shouldComponentUpdate',
         value: function shouldComponentUpdate(nextProps) {
-            var _props = this.props,
-                results = _props.results,
-                isLoading = _props.isLoading,
-                shouldUpdate = _props.shouldUpdate;
+            var _props2 = this.props,
+                results = _props2.results,
+                isLoading = _props2.isLoading,
+                shouldUpdate = _props2.shouldUpdate;
 
 
             return results !== nextProps.results || isLoading !== nextProps.isLoading || isAdding !== nextProps.isAdding;
@@ -78069,16 +78232,17 @@ var WallEntries = function (_Component) {
     }, {
         key: 'render',
         value: function render() {
-            var _props2 = this.props,
-                listId = _props2.listId,
-                isLoading = _props2.isLoading,
-                isAdding = _props2.isAdding,
-                props = _objectWithoutProperties(_props2, ['listId', 'isLoading', 'isAdding']);
+            var _props3 = this.props,
+                match = _props3.match,
+                listId = _props3.listId,
+                isLoading = _props3.isLoading,
+                isAdding = _props3.isAdding,
+                props = _objectWithoutProperties(_props3, ['match', 'listId', 'isLoading', 'isAdding']);
 
             return _react2.default.createElement(
                 'div',
                 { id: 'wrapper-wall-entries' },
-                _react2.default.createElement(_publishing2.default, null),
+                _react2.default.createElement(_reactRouterDom.Route, { path: match.url + '/:channel', component: _publishing2.default }),
                 _react2.default.createElement(
                     _reactNoSsr2.default,
                     { onSSR: _react2.default.createElement(WrapPreload, null) },
@@ -78125,9 +78289,9 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch) {
     return (0, _redux.bindActionCreators)(_wall.actionCreators, dispatch);
 };
 
-exports.default = (0, _reactRedux.connect)(mapStateToProps, mapDispatchToProps)(_paginateThis.decorators.tabulate(WallEntries));
+exports.default = (0, _reactRouterDom.withRouter)((0, _reactRedux.connect)(mapStateToProps, mapDispatchToProps)(_paginateThis.decorators.tabulate(WallEntries)));
 
-},{"../../stores/wall":500,"../load-more-bound":471,"../preload":476,"./entry":477,"./publishing":480,"@orange-marmalade/paginate-this":33,"lodash":227,"prop-types":244,"react":448,"react-no-ssr":379,"react-redux":389,"redux":456}],482:[function(require,module,exports){
+},{"../../stores/wall":504,"../load-more-bound":472,"../preload":477,"./entry":479,"./publishing":482,"@orange-marmalade/paginate-this":33,"lodash":227,"prop-types":244,"react":448,"react-no-ssr":379,"react-redux":389,"react-router-dom":409,"redux":456}],484:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -78323,7 +78487,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     }
 }).call(undefined);
 
-},{}],483:[function(require,module,exports){
+},{}],485:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -79815,7 +79979,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 });
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{}],484:[function(require,module,exports){
+},{}],486:[function(require,module,exports){
 'use strict';
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -80042,7 +80206,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 	}
 }).call(undefined);
 
-},{}],485:[function(require,module,exports){
+},{}],487:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -80051,9 +80215,9 @@ var path = require('path');
 // define assets path for application
 // global._baseDir = __dirname +'/../';
 // global.getAssetsPath = (toPath, currentPath) => {
-// 	currentPath || (currentPath = __dirname);
-// 	return path.relative( currentPath, path.resolve(_baseDir, toPath) )
-// 			.replace((new RegExp(`^[^\\.\\${path.sep}]`)), `.${path.sep}$&`);
+//  currentPath || (currentPath = __dirname);
+//  return path.relative( currentPath, path.resolve(_baseDir, toPath) )
+//          .replace((new RegExp(`^[^\\.\\${path.sep}]`)), `.${path.sep}$&`);
 // };
 
 // include dependencies
@@ -80068,10 +80232,10 @@ var Foundation = global && global.Foundation ? (typeof window !== "undefined" ? 
 // inputmask
 var Inputmask = null;
 if (typeof window !== 'undefined') {
-	require('../libs/inputmask/dist/inputmask/inputmask.extensions.js');
-	require('../libs/inputmask/dist/inputmask/inputmask.numeric.extensions.js');
-	Inputmask = require('../libs/inputmask/dist/inputmask/inputmask.phone.extensions.js');
-	require('../libs/inputmask/dist/inputmask/jquery.inputmask.js');
+    require('../libs/inputmask/dist/inputmask/inputmask.extensions.js');
+    require('../libs/inputmask/dist/inputmask/inputmask.numeric.extensions.js');
+    Inputmask = require('../libs/inputmask/dist/inputmask/inputmask.phone.extensions.js');
+    require('../libs/inputmask/dist/inputmask/jquery.inputmask.js');
 }
 
 // wnumb
@@ -80088,703 +80252,703 @@ var locale = 'es-CO';
 
 // Function to initialize plugins
 var initApp = module.exports = exports = function exports() {
-	// override Materialize forms default validation
-	global.validate_field = function () {};
+    // override Materialize forms default validation
+    global.validate_field = function () {};
 
-	initConfigForm();
-	configInputMask();
-	new InitAnimated().initialize();
+    initConfigForm();
+    configInputMask();
+    new InitAnimated().initialize();
 };
 // initialize methods immediately
 !function () {
-	// configFormatting();
-	configGlobalize();
-	if (global && global.document) {
-		validateForm();
-		initFoundation();
-	}
+    // configFormatting();
+    configGlobalize();
+    if (global && global.document) {
+        validateForm();
+        initFoundation();
+    }
 }.call(undefined);
 
 // config formatting functions
 exports.copCurrencyF = wNumb({
-	mark: ',',
-	thousand: '.',
-	decimals: 0,
-	prefix: '$',
-	negativeBefore: '- '
+    mark: ',',
+    thousand: '.',
+    decimals: 0,
+    prefix: '$',
+    negativeBefore: '- '
 });
 exports.dolarCurrencyF = wNumb({
-	mark: '.',
-	thousand: ',',
-	decimals: 0,
-	prefix: 'USD ',
-	negativeBefore: '- '
+    mark: '.',
+    thousand: ',',
+    decimals: 0,
+    prefix: 'USD ',
+    negativeBefore: '- '
 });
 
-/*
-* Initialize foundation
-*/
+/**
+ * Initialize foundation
+ */
 function initFoundation() {
-	$(document).foundation({
-		abide: {
-			timeout: 100,
-			error_labels: false,
-			patterns: {
-				'max_char_textarea': /[^\s](.[\n\r]*?){10,}/,
-				'min_char_textarea': /[^\s](.[\n\r]*?){10,}/,
-				'alpha_numeric_esp': /^[\s\wá-źÁ-Ź]+$/,
-				'alpha_dash': /^[a-zA-Z_-]+$/,
-				'alpha_num_dash': /^[a-zA-Z0-9_-]+$/,
-				'greater_than_zero': /^[1-9]\d*(\.?\d+)?$/,
-				'number_positive': /^[0-9]\d*(\.?\d+)?$/,
-				'full_year': /[1-9][0-9]{3}/,
-				'url_simple': /^(http[s]?:\/\/(www\.)?|ftp:\/\/(www\.)?|www\.){1}([0-9A-Za-z-\.@:%_\+~#=]+)+(\/(.)*)?(\?(.)*)?/i,
-				'nickname': /^[a-zA-Z0-9\._-]{0,15}$/,
-				'singleText': /[^\s](.|[\n\r])*/i,
-				'longText': /[^\s](.[\n\r]*?)*/i,
-				'number_format': /^[-+]?\d+((([,.]{1})\d{3})(\3\d{3})*)*([.,]{1}\d+)?$/,
-				'card_dash': /^(?:4\d{3}-?(?:\d{4}-?){2}\d?(?:\d{3})?|5[1-5]\d{2}-?(?:\d{4}-?){3}|6(?:011|5\d\d)-?(?:\d{4}-?){3}|3[47]\d{2}-?(?:\d{4}-?){3}|3(?:0[0-5]|[68]\d)\d-?(?:\d{4}-?){2}\d{2}|(?:2131|1800|35\d{3})-?(?:\d{4}-?){2}\d{3})$/
-			},
-			validators: {
-				maxLength: function maxLength(el, required, parent) {
-					// validate required and patterns again
-					var el_patterns = this.pattern(el),
-					    value = el.value.trim(),
-					    valid_length = required ? el.value.length > 0 : true,
-					    el_validation = true;
-					el_validation = el_patterns[1].test(value) && valid_length || !required && el.value.length < 1 || $(el).attr('disabled') ? true : false;
+    $(document).foundation({
+        abide: {
+            timeout: 100,
+            error_labels: false,
+            patterns: {
+                'max_char_textarea': /[^\s](.[\n\r]*?){10,}/,
+                'min_char_textarea': /[^\s](.[\n\r]*?){10,}/,
+                'alpha_numeric_esp': /^[\s\wá-źÁ-Ź]+$/,
+                'alpha_dash': /^[a-zA-Z_-]+$/,
+                'alpha_num_dash': /^[a-zA-Z0-9_-]+$/,
+                'greater_than_zero': /^[1-9]\d*(\.?\d+)?$/,
+                'number_positive': /^[0-9]\d*(\.?\d+)?$/,
+                'full_year': /[1-9][0-9]{3}/,
+                'url_simple': /^(http[s]?:\/\/(www\.)?|ftp:\/\/(www\.)?|www\.){1}([0-9A-Za-z-\.@:%_\+~#=]+)+(\/(.)*)?(\?(.)*)?/i,
+                'nickname': /^[a-zA-Z0-9\._-]{0,15}$/,
+                'singleText': /[^\s](.|[\n\r])*/i,
+                'longText': /[^\s](.[\n\r]*?)*/i,
+                'number_format': /^[-+]?\d+((([,.]{1})\d{3})(\3\d{3})*)*([.,]{1}\d+)?$/,
+                'card_dash': /^(?:4\d{3}-?(?:\d{4}-?){2}\d?(?:\d{3})?|5[1-5]\d{2}-?(?:\d{4}-?){3}|6(?:011|5\d\d)-?(?:\d{4}-?){3}|3[47]\d{2}-?(?:\d{4}-?){3}|3(?:0[0-5]|[68]\d)\d-?(?:\d{4}-?){2}\d{2}|(?:2131|1800|35\d{3})-?(?:\d{4}-?){2}\d{3})$/
+            },
+            validators: {
+                maxLength: function maxLength(el, required, parent) {
+                    // validate required and patterns again
+                    var el_patterns = this.pattern(el),
+                        value = el.value.trim(),
+                        valid_length = required ? el.value.length > 0 : true,
+                        el_validation = true;
+                    el_validation = el_patterns[1].test(value) && valid_length || !required && el.value.length < 1 || $(el).attr('disabled') ? true : false;
 
-					var $el = $(el),
-					    textFld = $el.val(),
-					    maxLength = parseInt($el.data('maxlen')) || parseInt($el.attr('length')),
-					    $counter = $el.next('span.count-field-char').length ? $el.next('span.count-field-char') : $('<span>').addClass('count-field-char');
+                    var $el = $(el),
+                        textFld = $el.val(),
+                        maxLength = parseInt($el.data('maxlen')) || parseInt($el.attr('length')),
+                        $counter = $el.next('span.count-field-char').length ? $el.next('span.count-field-char') : $('<span>').addClass('count-field-char');
 
-					if ($el.data('maxlen') != undefined) {
-						$counter.text(maxLength - textFld.length + ' Caracteres');
-						$counter.insertAfter($el);
-					}
+                    if ($el.data('maxlen') != undefined) {
+                        $counter.text(maxLength - textFld.length + ' Caracteres');
+                        $counter.insertAfter($el);
+                    }
 
-					return textFld.length > maxLength || !el_validation ? false : true;
-				},
-				maxWords: function maxWords(el, required, parent) {
-					// validate required and patterns again
-					var el_patterns = this.pattern(el),
-					    value = el.value.trim(),
-					    valid_length = required ? el.value.length > 0 : true,
-					    el_validation = true;
-					el_validation = el_patterns[1].test(value) && valid_length || !required && el.value.length < 1 || $(el).attr('disabled') ? true : false;
+                    return textFld.length > maxLength || !el_validation ? false : true;
+                },
+                maxWords: function maxWords(el, required, parent) {
+                    // validate required and patterns again
+                    var el_patterns = this.pattern(el),
+                        value = el.value.trim(),
+                        valid_length = required ? el.value.length > 0 : true,
+                        el_validation = true;
+                    el_validation = el_patterns[1].test(value) && valid_length || !required && el.value.length < 1 || $(el).attr('disabled') ? true : false;
 
-					var $el = $(el),
-					    textFld = $el.val(),
-					    maxLength = parseInt($el.data('maxlen')),
-					    hasLength = 0,
-					    $counter = $el.next('span.count-field-char').length ? $el.next('span.count-field-char') : $('<span>').addClass('count-field-char');
+                    var $el = $(el),
+                        textFld = $el.val(),
+                        maxLength = parseInt($el.data('maxlen')),
+                        hasLength = 0,
+                        $counter = $el.next('span.count-field-char').length ? $el.next('span.count-field-char') : $('<span>').addClass('count-field-char');
 
-					hasLength = textFld.length ? Misc.trim(textFld.replace(/\s{2,}|\t/g, ' ')).split(' ').length : 0;
-					$counter.text(maxLength - hasLength + ' Palabras');
-					$counter.insertAfter($el);
+                    hasLength = textFld.length ? Misc.trim(textFld.replace(/\s{2,}|\t/g, ' ')).split(' ').length : 0;
+                    $counter.text(maxLength - hasLength + ' Palabras');
+                    $counter.insertAfter($el);
 
-					return hasLength > maxLength || !el_validation ? false : true;
-				},
-				onChecked: function onChecked(el, required, parent) {
-					var $el = $(el);
-					var checked = 0;
+                    return hasLength > maxLength || !el_validation ? false : true;
+                },
+                onChecked: function onChecked(el, required, parent) {
+                    var $el = $(el);
+                    var checked = 0;
 
-					if ($el.is(":checkbox")) {
+                    if ($el.is(":checkbox")) {
 
-						$('input[type="checkbox"][data-relchecks="' + $el.data('relchecks') + '"]:checked').each(function (index, el) {
-							checked++;
-						});
+                        $('input[type="checkbox"][data-relchecks="' + $el.data('relchecks') + '"]:checked').each(function (index, el) {
+                            checked++;
+                        });
 
-						// validate associated checks
-						if (checked) {
-							$('input[type="checkbox"][data-relchecks="' + $el.data('relchecks') + '"]').parent().removeClass('error');
-						} else {
-							$('input[type="checkbox"][data-relchecks="' + $el.data('relchecks') + '"]').parent().addClass('error');
-						}
-					}
+                        // validate associated checks
+                        if (checked) {
+                            $('input[type="checkbox"][data-relchecks="' + $el.data('relchecks') + '"]').parent().removeClass('error');
+                        } else {
+                            $('input[type="checkbox"][data-relchecks="' + $el.data('relchecks') + '"]').parent().addClass('error');
+                        }
+                    }
 
-					return checked;
-				},
-				oneDataMinimun: function oneDataMinimun(el, required, parent) {
-					var $el = $(el),
-					    quantity = 0;
+                    return checked;
+                },
+                oneDataMinimun: function oneDataMinimun(el, required, parent) {
+                    var $el = $(el),
+                        quantity = 0;
 
-					$('input[data-reldata="' + $el.data('reldata') + '"]').each(function (index, el) {
+                    $('input[data-reldata="' + $el.data('reldata') + '"]').each(function (index, el) {
 
-						if ($(el).val().length && $(el).data('invalid') == undefined) quantity++;
-					});
+                        if ($(el).val().length && $(el).data('invalid') == undefined) quantity++;
+                    });
 
-					// validate associated checks
-					if (quantity) {
-						$('input[data-reldata="' + $el.data('reldata') + '"]').parent().removeClass('error');
-					} else {
-						$('input[data-reldata="' + $el.data('reldata') + '"]').parent().addClass('error');
-					}
+                    // validate associated checks
+                    if (quantity) {
+                        $('input[data-reldata="' + $el.data('reldata') + '"]').parent().removeClass('error');
+                    } else {
+                        $('input[data-reldata="' + $el.data('reldata') + '"]').parent().addClass('error');
+                    }
 
-					return quantity;
-				},
-				requiredOf: function requiredOf(el, required, parent) {
-					var $el = $(el);
+                    return quantity;
+                },
+                requiredOf: function requiredOf(el, required, parent) {
+                    var $el = $(el);
 
-					var from = $('#' + $el.data('requiredof')),
-					    //document.getElementById( el.getAttribute(this.add_namespace('data-requiredof')) ).value,
-					to = $el,
-					    valid = from.length ? from.val().length || from.is(':checked') ? !!(to.val().length || to.is(':checked')) : true : true;
+                    var from = $('#' + $el.data('requiredof')),
+                        //document.getElementById( el.getAttribute(this.add_namespace('data-requiredof')) ).value,
+                    to = $el,
+                        valid = from.length ? from.val().length || from.is(':checked') ? !!(to.val().length || to.is(':checked')) : true : true;
 
-					return valid;
-				}
-			}
-		},
-		accordion: {
-			multi_expand: false,
-			toggleable: true
-		},
-		dropdown: {
-			opened: function opened() {
-				// Reposition dropdown using jquery.ui position
-				var $dropdown = $(this),
-				    targetEl = Foundation.libs.dropdown.S(this).data('target');
+                    return valid;
+                }
+            }
+        },
+        accordion: {
+            multi_expand: false,
+            toggleable: true
+        },
+        dropdown: {
+            opened: function opened() {
+                // Reposition dropdown using jquery.ui position
+                var $dropdown = $(this),
+                    targetEl = Foundation.libs.dropdown.S(this).data('target');
 
-				var reloadPositions = function reloadPositions($dropdown, targetEl) {
-					var offsetTop = $dropdown.offset().top,
-					    offsetLeft = $dropdown.offset().left;
+                var reloadPositions = function reloadPositions($dropdown, targetEl) {
+                    var offsetTop = $dropdown.offset().top,
+                        offsetLeft = $dropdown.offset().left;
 
-					// redefine dropdown arrow
-					if (!$dropdown.hasClass('drop-right') && !$dropdown.hasClass('drop-left')) {
+                    // redefine dropdown arrow
+                    if (!$dropdown.hasClass('drop-right') && !$dropdown.hasClass('drop-left')) {
 
-						// change arrow direction
-						if (Math.round(offsetTop) < Math.round($(targetEl).offset().top)) {
-							$dropdown.removeClass('drop-left drop-right drop-bottom').addClass('drop-top');
-						} else {
-							$dropdown.removeClass('drop-left drop-right drop-top').addClass('drop-bottom');
-						}
-					} else {
-						// change arrow direction
-						if (Math.round(offsetLeft) < Math.round($(targetEl).offset().left)) {
-							$dropdown.removeClass('drop-top drop-right drop-bottom').addClass('drop-left');
-						} else {
-							$dropdown.removeClass('drop-left drop-right drop-top').addClass('drop-right');
-						}
-					}
+                        // change arrow direction
+                        if (Math.round(offsetTop) < Math.round($(targetEl).offset().top)) {
+                            $dropdown.removeClass('drop-left drop-right drop-bottom').addClass('drop-top');
+                        } else {
+                            $dropdown.removeClass('drop-left drop-right drop-top').addClass('drop-bottom');
+                        }
+                    } else {
+                        // change arrow direction
+                        if (Math.round(offsetLeft) < Math.round($(targetEl).offset().left)) {
+                            $dropdown.removeClass('drop-top drop-right drop-bottom').addClass('drop-left');
+                        } else {
+                            $dropdown.removeClass('drop-left drop-right drop-top').addClass('drop-right');
+                        }
+                    }
 
-					// invert arrow
-					if (Math.round(offsetLeft) < Math.round($(targetEl).offset().left)) {
-						$dropdown.addClass('arrow-inverted-left');
-					} else {
-						$dropdown.removeClass('arrow-inverted-left');
-					}
-					if (Math.round(offsetTop) < Math.round($(targetEl).offset().top)) {
-						$dropdown.addClass('arrow-inverted-top');
-					} else {
-						$dropdown.removeClass('arrow-inverted-top');
-					}
+                    // invert arrow
+                    if (Math.round(offsetLeft) < Math.round($(targetEl).offset().left)) {
+                        $dropdown.addClass('arrow-inverted-left');
+                    } else {
+                        $dropdown.removeClass('arrow-inverted-left');
+                    }
+                    if (Math.round(offsetTop) < Math.round($(targetEl).offset().top)) {
+                        $dropdown.addClass('arrow-inverted-top');
+                    } else {
+                        $dropdown.removeClass('arrow-inverted-top');
+                    }
 
-					// calculate pos at target
-					var gutterTop = $dropdown.hasClass('drop-top') ? parseFloat($dropdown.css('margin-top')) - $dropdown.outerHeight() : parseFloat($dropdown.css('margin-top')),
-					    gutterLeft = $dropdown.hasClass('drop-left') ? parseFloat($dropdown.css('margin-left')) - $dropdown.outerWidth() : parseFloat($dropdown.css('margin-left')),
-					    posAtHorizontal = $dropdown.hasClass('drop-right') ? 'right' : 'left',
-					    posAtVertical = $dropdown.hasClass('drop-bottom') ? 'bottom' : 'top';
+                    // calculate pos at target
+                    var gutterTop = $dropdown.hasClass('drop-top') ? parseFloat($dropdown.css('margin-top')) - $dropdown.outerHeight() : parseFloat($dropdown.css('margin-top')),
+                        gutterLeft = $dropdown.hasClass('drop-left') ? parseFloat($dropdown.css('margin-left')) - $dropdown.outerWidth() : parseFloat($dropdown.css('margin-left')),
+                        posAtHorizontal = $dropdown.hasClass('drop-right') ? 'right' : 'left',
+                        posAtVertical = $dropdown.hasClass('drop-bottom') ? 'bottom' : 'top';
 
-					// set position of the dropdown
-					$dropdown.position({
-						of: targetEl || $dropdown.offsetParent(),
-						my: 'left+' + gutterLeft + ' top+' + gutterTop,
-						at: posAtHorizontal + ' ' + posAtVertical,
-						collision: 'flip'
-					});
+                    // set position of the dropdown
+                    $dropdown.position({
+                        of: targetEl || $dropdown.offsetParent(),
+                        my: 'left+' + gutterLeft + ' top+' + gutterTop,
+                        at: posAtHorizontal + ' ' + posAtVertical,
+                        collision: 'flip'
+                    });
 
-					if (typeof callback == 'function') callback.call(null, $dropdown, targetEl);
-				};
+                    if (typeof callback == 'function') callback.call(null, $dropdown, targetEl);
+                };
 
-				// redefine dropdown position
-				var cloop = 1;
-				do {
-					reloadPositions($dropdown, targetEl);
-				} while (++cloop <= 2);
+                // redefine dropdown position
+                var cloop = 1;
+                do {
+                    reloadPositions($dropdown, targetEl);
+                } while (++cloop <= 2);
 
-				// // redefine dropdown position
-				// reloadPositions( $dropdown, targetEl, reloadPositions );
-			},
-			closed: function closed() {
-				var $dropdown = $(this);
+                // // redefine dropdown position
+                // reloadPositions( $dropdown, targetEl, reloadPositions );
+            },
+            closed: function closed() {
+                var $dropdown = $(this);
 
-				$dropdown.css('top', '0px');
-			}
-		}
-	});
+                $dropdown.css('top', '0px');
+            }
+        }
+    });
 };
 
 /*
 * initialize form config
 */
 var initConfigForm = function initConfigForm() {
-	// Show maxLength
-	$('[data-maxlen]').each(function (index, el) {
-		var $el = $(el),
-		    textFld = $el.val(),
-		    maxLength = parseInt($el.data('maxlen')),
-		    typeLength = $el.data('abide-validator'),
-		    hasLength = 0,
-		    textLen = '',
-		    $elCounter = $el.next('span.count-field-char').length ? $el.next('span.count-field-char') : $('<span>').addClass('count-field-char');
+    // Show maxLength
+    $('[data-maxlen]').each(function (index, el) {
+        var $el = $(el),
+            textFld = $el.val(),
+            maxLength = parseInt($el.data('maxlen')),
+            typeLength = $el.data('abide-validator'),
+            hasLength = 0,
+            textLen = '',
+            $elCounter = $el.next('span.count-field-char').length ? $el.next('span.count-field-char') : $('<span>').addClass('count-field-char');
 
-		switch (typeLength) {
-			case 'maxLength':
-				hasLength = textFld.length;
-				textLen = ' Caracteres';
-				break;
+        switch (typeLength) {
+            case 'maxLength':
+                hasLength = textFld.length;
+                textLen = ' Caracteres';
+                break;
 
-			case 'maxWords':
-				hasLength = textFld.length ? Misc.trim(textFld.replace(/\s{2,}|\t/g, ' ')).split(' ').length : 0;
-				textLen = ' Palabras';
-				break;
+            case 'maxWords':
+                hasLength = textFld.length ? Misc.trim(textFld.replace(/\s{2,}|\t/g, ' ')).split(' ').length : 0;
+                textLen = ' Palabras';
+                break;
 
-			default:
-				hasLength = textFld.length;textLen = ' Caracteres';
-				break;
-		}
+            default:
+                hasLength = textFld.length;textLen = ' Caracteres';
+                break;
+        }
 
-		$elCounter.text(maxLength - hasLength + textLen);
-		$elCounter.insertAfter($el);
-	});
+        $elCounter.text(maxLength - hasLength + textLen);
+        $elCounter.insertAfter($el);
+    });
 
-	// Initialize Materialize form fields
-	Materialize.updateTextFields();
-	$('select').material_select();
-	$('textarea.materialize-textarea').trigger('autoresize');
-	$('input[data-abide-validator*=maxLength], textarea[data-abide-validator*=maxLength], input[length], textarea[length]').characterCounter();
-	$('.button-collapse').sideNav();
+    // Initialize Materialize form fields
+    Materialize.updateTextFields();
+    $('select').material_select();
+    $('textarea.materialize-textarea').trigger('autoresize');
+    $('input[data-abide-validator*=maxLength], textarea[data-abide-validator*=maxLength], input[length], textarea[length]').characterCounter();
+    $('.button-collapse').sideNav();
 
-	// reload plugins
-	$('select').trigger('change.select2');
+    // reload plugins
+    $('select').trigger('change.select2');
 
-	// handler events plugins
-	$(document).off('focus blur', '.tagsinput input');
-	$(document).on('focus', '.tagsinput input', function (e) {
+    // handler events plugins
+    $(document).off('focus blur', '.tagsinput input');
+    $(document).on('focus', '.tagsinput input', function (e) {
 
-		var $inputEl = $(e.target);
+        var $inputEl = $(e.target);
 
-		$inputEl.parents('.tagsinput').addClass('is-focused').prev('input').triggerHandler('focus');
-	});
-	$(document).on('blur', '.tagsinput input', function (e) {
+        $inputEl.parents('.tagsinput').addClass('is-focused').prev('input').triggerHandler('focus');
+    });
+    $(document).on('blur', '.tagsinput input', function (e) {
 
-		var $inputEl = $(e.target);
+        var $inputEl = $(e.target);
 
-		$inputEl.parents('.tagsinput').removeClass('is-focused');
-	});
+        $inputEl.parents('.tagsinput').removeClass('is-focused');
+    });
 };
 
 /**
 * to validate forms with Editor
 */
 function validateForm() {
-	Foundation.libs.abide['init'] = function (scope, method, options) {
-		this.bindings(method, options);
+    Foundation.libs.abide['init'] = function (scope, method, options) {
+        this.bindings(method, options);
 
-		// delegate custom events
-		validateFormEvents(scope);
-	};
+        // delegate custom events
+        validateFormEvents(scope);
+    };
 
-	// overwrite validate method for abide foundation library
-	Foundation.libs.abide['validate'] = function (els, e, is_ajax) {
-		var validations = this.parse_patterns(els),
-		    validation_count = validations.length,
-		    form = this.S(els[0]).closest('form'),
-		    submit_event = /submit/.test(e.type),
-		    elsAdd = [].concat(els);
+    // overwrite validate method for abide foundation library
+    Foundation.libs.abide['validate'] = function (els, e, is_ajax) {
+        var validations = this.parse_patterns(els),
+            validation_count = validations.length,
+            form = this.S(els[0]).closest('form'),
+            submit_event = /submit/.test(e.type),
+            elsAdd = [].concat(els);
 
-		// add additional index for each validation
-		for (var i = 0; i < elsAdd.length; i++) {
-			var validators = [];
+        // add additional index for each validation
+        for (var i = 0; i < elsAdd.length; i++) {
+            var validators = [];
 
-			if (elsAdd[i].getAttribute(this.add_namespace('data-abide-validator'))) {
-				validators = elsAdd[i].getAttribute(this.add_namespace('data-abide-validator')).split(' ');
-			}
+            if (elsAdd[i].getAttribute(this.add_namespace('data-abide-validator'))) {
+                validators = elsAdd[i].getAttribute(this.add_namespace('data-abide-validator')).split(' ');
+            }
 
-			for (var iv = 1; iv < validators.length; iv++) {
-				elsAdd.splice(i + iv, 0, elsAdd[i]);
-				i = i + iv;
-			}
-		};
+            for (var iv = 1; iv < validators.length; iv++) {
+                elsAdd.splice(i + iv, 0, elsAdd[i]);
+                i = i + iv;
+            }
+        };
 
-		// Has to count up to make sure the focus gets applied to the top error
-		for (var i = 0; i < validation_count; i++) {
-			if (!validations[i] && (submit_event || is_ajax)) {
-				if (this.settings.focus_on_invalid) {
-					elsAdd[i].focus();
-				}
-				form.trigger('invalid.fndtn.abide');
-				this.S(elsAdd[i]).closest('form').attr(this.invalid_attr, '');
-				return false;
-			}
-		}
+        // Has to count up to make sure the focus gets applied to the top error
+        for (var i = 0; i < validation_count; i++) {
+            if (!validations[i] && (submit_event || is_ajax)) {
+                if (this.settings.focus_on_invalid) {
+                    elsAdd[i].focus();
+                }
+                form.trigger('invalid.fndtn.abide');
+                this.S(elsAdd[i]).closest('form').attr(this.invalid_attr, '');
+                return false;
+            }
+        }
 
-		if (submit_event || is_ajax) {
-			form.trigger('valid.fndtn.abide');
-		}
+        if (submit_event || is_ajax) {
+            form.trigger('valid.fndtn.abide');
+        }
 
-		form.removeAttr(this.invalid_attr);
+        form.removeAttr(this.invalid_attr);
 
-		if (is_ajax) {
-			return false;
-		}
+        if (is_ajax) {
+            return false;
+        }
 
-		return true;
-	};
+        return true;
+    };
 
-	Foundation.libs.abide['reflow'] = function (scope, options) {
-		({}).toString.call(scope).slice(8, -1) === 'HTMLFormElement' || (scope = '[' + this.attr_name() + ']');
+    Foundation.libs.abide['reflow'] = function (scope, options) {
+        ({}).toString.call(scope).slice(8, -1) === 'HTMLFormElement' || (scope = '[' + this.attr_name() + ']');
 
-		var self = this,
-		    form = self.S(scope).attr('novalidate', 'novalidate');
-		self.S(form).each(function (idx, el) {
-			self.events(el);
-			// delegate custome events
-			validateFormEvents(el);
-		});
-	};
+        var self = this,
+            form = self.S(scope).attr('novalidate', 'novalidate');
+        self.S(form).each(function (idx, el) {
+            self.events(el);
+            // delegate custome events
+            validateFormEvents(el);
+        });
+    };
 };
 /**
 * validate fields
 * @param $invalid_fields collection or element
 */
 function validateFields($invalid_fields) {
-	$invalid_fields = $($invalid_fields);
+    $invalid_fields = $($invalid_fields);
 
-	if (!$invalid_fields || !$invalid_fields.length) {
-		return;
-	}
+    if (!$invalid_fields || !$invalid_fields.length) {
+        return;
+    }
 
-	var _return = true;
+    var _return = true;
 
-	$invalid_fields.each(function (index, el) {
+    $invalid_fields.each(function (index, el) {
 
-		var $fieldValid = $(el);
-		var invalidClass = typeof $fieldValid.attr('data-invalid') !== 'undefined' ? true : false;
-		$fieldValid.parents('.textarea-post').toggleClass('error', invalidClass);
+        var $fieldValid = $(el);
+        var invalidClass = typeof $fieldValid.attr('data-invalid') !== 'undefined' ? true : false;
+        $fieldValid.parents('.textarea-post').toggleClass('error', invalidClass);
 
-		if (!$fieldValid.is(':checkbox,:radio')) {
-			$fieldValid.toggleClass('valid', !invalidClass);
-			$fieldValid.toggleClass('invalid', invalidClass);
-		}
+        if (!$fieldValid.is(':checkbox,:radio')) {
+            $fieldValid.toggleClass('valid', !invalidClass);
+            $fieldValid.toggleClass('invalid', invalidClass);
+        }
 
-		invalidClass || (_return = invalidClass);
-	});
+        invalidClass || (_return = invalidClass);
+    });
 
-	return _return;
+    return _return;
 };
 /**
 * focus scroll in invalid inputs
 * @parem Element formInvalid
 */
 function invalidFocusField(formInvalid) {
-	var $target = $(formInvalid).find(':input[data-invalid]:eq(0)').parent();
+    var $target = $(formInvalid).find(':input[data-invalid]:eq(0)').parent();
 
-	var $parentScroll = $target.parents().filter(function () {
-		return _.contains(['fixed', 'relative'], $(this).css('position')) && _.contains(['auto', 'scroll'], $(this).css('overflow')) || $(this).is('body');
-	}).eq(0);
+    var $parentScroll = $target.parents().filter(function () {
+        return _.contains(['fixed', 'relative'], $(this).css('position')) && _.contains(['auto', 'scroll'], $(this).css('overflow')) || $(this).is('body');
+    }).eq(0);
 
-	if ($parentScroll.is('body')) {
+    if ($parentScroll.is('body')) {
 
-		$parentScroll.animate({
-			scrollTop: $target.offset().top - 85 + 'px'
-		}, {
-			duration: 1000,
-			easing: 'swing',
-			complete: null
-		});
-	} else {
-		$parentScroll.animate({
-			scrollTop: '+=' + ($target.offset().top - 85) + 'px'
-		}, {
-			duration: 1000,
-			easing: 'swing',
-			complete: null
-		});
-	}
+        $parentScroll.animate({
+            scrollTop: $target.offset().top - 85 + 'px'
+        }, {
+            duration: 1000,
+            easing: 'swing',
+            complete: null
+        });
+    } else {
+        $parentScroll.animate({
+            scrollTop: '+=' + ($target.offset().top - 85) + 'px'
+        }, {
+            duration: 1000,
+            easing: 'swing',
+            complete: null
+        });
+    }
 };
 function validateFieldOne(form, originalSelf, e) {
 
-	var settings = form.data(Foundation.libs.abide.attr_name(true) + '-init') || {};
+    var settings = form.data(Foundation.libs.abide.attr_name(true) + '-init') || {};
 
-	clearTimeout(Foundation.libs.abide.timer);
-	Foundation.libs.abide.timer = setTimeout(function () {
-		Foundation.libs.abide.validate([originalSelf], e);
-		// customize validation
-		validateFields(originalSelf);
-	}.bind(originalSelf), settings.timeout);
+    clearTimeout(Foundation.libs.abide.timer);
+    Foundation.libs.abide.timer = setTimeout(function () {
+        Foundation.libs.abide.validate([originalSelf], e);
+        // customize validation
+        validateFields(originalSelf);
+    }.bind(originalSelf), settings.timeout);
 };
 /**
 * validate form events
 */
 function validateFormEvents(formScope) {
-	({}).toString.call(formScope).slice(8, -1) === 'HTMLFormElement' || (formScope = 'form[data-abide]');
+    ({}).toString.call(formScope).slice(8, -1) === 'HTMLFormElement' || (formScope = 'form[data-abide]');
 
-	// customize validations
-	$(formScope).off('submit.fndtn.abide').on('submit.fndtn.abide', function (e) {
+    // customize validations
+    $(formScope).off('submit.fndtn.abide').on('submit.fndtn.abide', function (e) {
 
-		var is_ajax = /ajax/i.test(Foundation.libs.abide.S(e.target).attr(Foundation.libs.abide.attr_name()));
+        var is_ajax = /ajax/i.test(Foundation.libs.abide.S(e.target).attr(Foundation.libs.abide.attr_name()));
 
-		return Foundation.libs.abide.validate(Foundation.libs.abide.S(e.target).find('input, textarea, select').not("[data-abide-ignore]").get(), e, is_ajax);;
-	});
+        return Foundation.libs.abide.validate(Foundation.libs.abide.S(e.target).find('input, textarea, select').not("[data-abide-ignore]").get(), e, is_ajax);;
+    });
 
-	$(formScope).off('invalid.fndtn.abide valid.fndtn.abide');
-	$(formScope).on('invalid.fndtn.abide valid.fndtn.abide', function (e) {
+    $(formScope).off('invalid.fndtn.abide valid.fndtn.abide');
+    $(formScope).on('invalid.fndtn.abide valid.fndtn.abide', function (e) {
 
-		var settings = $(this).data(Foundation.libs.abide.attr_name(true) + '-init') || {};
-		var $invalid_fields = $(this).find('[data-invalid]:not([type="submit"]), .invalid:not([type="submit"])');
+        var settings = $(this).data(Foundation.libs.abide.attr_name(true) + '-init') || {};
+        var $invalid_fields = $(this).find('[data-invalid]:not([type="submit"]), .invalid:not([type="submit"])');
 
-		// validate fields
-		validateFields($invalid_fields);
+        // validate fields
+        validateFields($invalid_fields);
 
-		// focus and scroll to fields that they are invalid
-		if (e.type == 'invalid' && settings.focus_on_invalid) invalidFocusField(this);
-	}).off('blur.fndtn.abide change.fndtn.abide', 'input:not([data-abide-ignore],[type="submit"]), textarea:not([data-abide-ignore]), select:not([data-abide-ignore])').on('blur.fndtn.abide change.fndtn.abide', 'input:not([data-abide-ignore],[type="submit"]), textarea:not([data-abide-ignore]), select:not([data-abide-ignore])', function (e) {
+        // focus and scroll to fields that they are invalid
+        if (e.type == 'invalid' && settings.focus_on_invalid) invalidFocusField(this);
+    }).off('blur.fndtn.abide change.fndtn.abide', 'input:not([data-abide-ignore],[type="submit"]), textarea:not([data-abide-ignore]), select:not([data-abide-ignore])').on('blur.fndtn.abide change.fndtn.abide', 'input:not([data-abide-ignore],[type="submit"]), textarea:not([data-abide-ignore]), select:not([data-abide-ignore])', function (e) {
 
-		// overwrite foundation validation
-		var form = Foundation.libs.abide.S($(e.target).closest('form[data-abide]')[0]).attr('novalidate', 'novalidate'),
-		    settings = form.data(Foundation.libs.abide.attr_name(true) + '-init') || {};
+        // overwrite foundation validation
+        var form = Foundation.libs.abide.S($(e.target).closest('form[data-abide]')[0]).attr('novalidate', 'novalidate'),
+            settings = form.data(Foundation.libs.abide.attr_name(true) + '-init') || {};
 
-		var id = this.getAttribute('id'),
-		    eqTo = form.find('[data-equalto="' + id + '"]');
+        var id = this.getAttribute('id'),
+            eqTo = form.find('[data-equalto="' + id + '"]');
 
-		// old settings fallback
-		// will be deprecated with F6 release
-		if (settings.validate_on_blur && settings.validate_on_blur === true) {
-			validateFieldOne(form, this, e);
-		}
-		// checks if there is an equalTo equivalent related by id
-		if (typeof eqTo.get(0) !== "undefined" && eqTo.val().length) {
-			validateFieldOne(form, eqTo.get(0), e);
-		}
-		// new settings combining validate options into one setting
-		if (settings.validate_on === 'change') {
-			validateFieldOne(form, this, e);
-		}
-	}).off('keydown.fndtn.abide', 'input:not(:radio,:checkbox,[data-abide-ignore],[type="submit"]), textarea:not([data-abide-ignore]), select:not([data-abide-ignore])').on('keydown.fndtn.abide', 'input:not(:radio,:checkbox,[data-abide-ignore],[type="submit"]), textarea:not([data-abide-ignore]), select:not([data-abide-ignore])', function (e) {
+        // old settings fallback
+        // will be deprecated with F6 release
+        if (settings.validate_on_blur && settings.validate_on_blur === true) {
+            validateFieldOne(form, this, e);
+        }
+        // checks if there is an equalTo equivalent related by id
+        if (typeof eqTo.get(0) !== "undefined" && eqTo.val().length) {
+            validateFieldOne(form, eqTo.get(0), e);
+        }
+        // new settings combining validate options into one setting
+        if (settings.validate_on === 'change') {
+            validateFieldOne(form, this, e);
+        }
+    }).off('keydown.fndtn.abide', 'input:not(:radio,:checkbox,[data-abide-ignore],[type="submit"]), textarea:not([data-abide-ignore]), select:not([data-abide-ignore])').on('keydown.fndtn.abide', 'input:not(:radio,:checkbox,[data-abide-ignore],[type="submit"]), textarea:not([data-abide-ignore]), select:not([data-abide-ignore])', function (e) {
 
-		// overwrite foundation validation
-		var form = Foundation.libs.abide.S($(e.target).closest('form[data-abide]')[0]).attr('novalidate', 'novalidate'),
-		    settings = form.data(Foundation.libs.abide.attr_name(true) + '-init') || {};
+        // overwrite foundation validation
+        var form = Foundation.libs.abide.S($(e.target).closest('form[data-abide]')[0]).attr('novalidate', 'novalidate'),
+            settings = form.data(Foundation.libs.abide.attr_name(true) + '-init') || {};
 
-		var id = this.getAttribute('id'),
-		    eqTo = form.find('[data-equalto="' + id + '"]');
-		// old settings fallback
-		// will be deprecated with F6 release
-		if (settings.live_validate && settings.live_validate === true && e.which != 9) {
-			validateFieldOne(form, this, e);
-		}
-		// checks if there is an equalTo equivalent related by id
-		if (typeof eqTo.get(0) !== "undefined" && eqTo.val().length) {
-			validateFieldOne(form, eqTo.get(0), e);
-		}
-		// new settings combining validate options into one setting
-		if (settings.validate_on === 'tab' && e.which === 9) {
-			validateFieldOne(form, this, e);
-		} else if (settings.validate_on === 'change') {
-			validateFieldOne(form, this, e);
-		}
-	});
+        var id = this.getAttribute('id'),
+            eqTo = form.find('[data-equalto="' + id + '"]');
+        // old settings fallback
+        // will be deprecated with F6 release
+        if (settings.live_validate && settings.live_validate === true && e.which != 9) {
+            validateFieldOne(form, this, e);
+        }
+        // checks if there is an equalTo equivalent related by id
+        if (typeof eqTo.get(0) !== "undefined" && eqTo.val().length) {
+            validateFieldOne(form, eqTo.get(0), e);
+        }
+        // new settings combining validate options into one setting
+        if (settings.validate_on === 'tab' && e.which === 9) {
+            validateFieldOne(form, this, e);
+        } else if (settings.validate_on === 'change') {
+            validateFieldOne(form, this, e);
+        }
+    });
 };
 
 /**
 * Trigger jquery.inputmask plugin config
 */
 var configInputMask = function configInputMask() {
-	Inputmask.extendDefaults({
-		autoUnmask: true,
-		removeMaskOnSubmit: true
-	});
-	Inputmask.extendAliases({
-		'currencySubmit': {
-			alias: 'currency',
-			unmaskAsNumber: true,
-			allowMinus: false,
-			min: 0,
-			removeMaskOnSubmit: true,
-			onBeforeMask: function onBeforeMask(value, opts) {
-				var processedValue = value || 0;
+    Inputmask.extendDefaults({
+        autoUnmask: true,
+        removeMaskOnSubmit: true
+    });
+    Inputmask.extendAliases({
+        'currencySubmit': {
+            alias: 'currency',
+            unmaskAsNumber: true,
+            allowMinus: false,
+            min: 0,
+            removeMaskOnSubmit: true,
+            onBeforeMask: function onBeforeMask(value, opts) {
+                var processedValue = value || 0;
 
-				return processedValue;
-			},
-			oncleared: function oncleared(event) {
-				var $input = $(this);
+                return processedValue;
+            },
+            oncleared: function oncleared(event) {
+                var $input = $(this);
 
-				if (this.inputmask.unmaskedvalue() == null || isNaN(parseFloat(this.inputmask.unmaskedvalue()))) {
-					$input.inputmask('setvalue', 0);
-				}
-			},
-			onUnMask: function onUnMask(maskedValue, unmaskedValue, opts) {
-				if (unmaskedValue === "" && opts.nullable === true) {
-					return unmaskedValue;
-				}
+                if (this.inputmask.unmaskedvalue() == null || isNaN(parseFloat(this.inputmask.unmaskedvalue()))) {
+                    $input.inputmask('setvalue', 0);
+                }
+            },
+            onUnMask: function onUnMask(maskedValue, unmaskedValue, opts) {
+                if (unmaskedValue === "" && opts.nullable === true) {
+                    return unmaskedValue;
+                }
 
-				var processValue = maskedValue.replace(opts.prefix, "");
-				processValue = processValue.replace(opts.suffix, "");
-				processValue = processValue.replace(new RegExp(Inputmask.escapeRegex(opts.groupSeparator), "g"), "");
-				if (opts.radixPoint !== "" && processValue.indexOf(opts.radixPoint) !== -1) {
-					processValue = processValue.replace(Inputmask.escapeRegex.call(this, opts.radixPoint), ".");
-				}
+                var processValue = maskedValue.replace(opts.prefix, "");
+                processValue = processValue.replace(opts.suffix, "");
+                processValue = processValue.replace(new RegExp(Inputmask.escapeRegex(opts.groupSeparator), "g"), "");
+                if (opts.radixPoint !== "" && processValue.indexOf(opts.radixPoint) !== -1) {
+                    processValue = processValue.replace(Inputmask.escapeRegex.call(this, opts.radixPoint), ".");
+                }
 
-				return processValue;
-			}
-		}
-	});
+                return processValue;
+            }
+        }
+    });
 
-	var config = {
-		'.currency-mask-cop': {
-			alias: 'currencySubmit',
-			radixPoint: ",",
-			groupSeparator: ".",
-			digits: 0
-		},
-		'.currency-mask-usd': {
-			alias: 'currencySubmit',
-			prefix: "USD "
-		},
-		'.ncurrency-mask-cop': {
-			alias: 'currencySubmit',
-			radixPoint: ",",
-			groupSeparator: ".",
-			digits: 0,
-			allowMinus: true,
-			min: null
-		},
-		'.ncurrency-mask-usd': {
-			alias: 'currencySubmit',
-			prefix: "USD ",
-			allowMinus: true,
-			min: null
-		},
-		'.phone-mask-co': {
-			// url: Misc.urlFull('js/vendor/phone-codes/phone-codes.js'),
-			// alias: 'phone',
-			// countrycode: '57',
-			mask: '(999)999-9999',
-			placeholder: '_',
-			greedy: true
-		},
-		'.percentage-mask': {
-			alias: 'percentage',
-			placeholder: '',
-			min: 0,
-			max: null,
-			unmaskAsNumber: true,
-			clearMaskOnLostFocus: false,
-			oncleared: function oncleared(event) {
-				var $input = $(this);
+    var config = {
+        '.currency-mask-cop': {
+            alias: 'currencySubmit',
+            radixPoint: ",",
+            groupSeparator: ".",
+            digits: 0
+        },
+        '.currency-mask-usd': {
+            alias: 'currencySubmit',
+            prefix: "USD "
+        },
+        '.ncurrency-mask-cop': {
+            alias: 'currencySubmit',
+            radixPoint: ",",
+            groupSeparator: ".",
+            digits: 0,
+            allowMinus: true,
+            min: null
+        },
+        '.ncurrency-mask-usd': {
+            alias: 'currencySubmit',
+            prefix: "USD ",
+            allowMinus: true,
+            min: null
+        },
+        '.phone-mask-co': {
+            // url: Misc.urlFull('js/vendor/phone-codes/phone-codes.js'),
+            // alias: 'phone',
+            // countrycode: '57',
+            mask: '(999)999-9999',
+            placeholder: '_',
+            greedy: true
+        },
+        '.percentage-mask': {
+            alias: 'percentage',
+            placeholder: '',
+            min: 0,
+            max: null,
+            unmaskAsNumber: true,
+            clearMaskOnLostFocus: false,
+            oncleared: function oncleared(event) {
+                var $input = $(this);
 
-				if (this.inputmask.unmaskedvalue() == null || isNaN(parseFloat(this.inputmask.unmaskedvalue()))) {
-					$input.inputmask('setvalue', 0);
-				}
-			}
-		},
-		'.number-mask': {
-			alias: 'decimal',
-			autoGroup: true,
-			radixPoint: ',',
-			groupSeparator: ".",
-			placeholder: '',
-			min: 0,
-			unmaskAsNumber: true,
-			clearMaskOnLostFocus: false,
-			oncleared: function oncleared(event) {
-				var $input = $(this);
+                if (this.inputmask.unmaskedvalue() == null || isNaN(parseFloat(this.inputmask.unmaskedvalue()))) {
+                    $input.inputmask('setvalue', 0);
+                }
+            }
+        },
+        '.number-mask': {
+            alias: 'decimal',
+            autoGroup: true,
+            radixPoint: ',',
+            groupSeparator: ".",
+            placeholder: '',
+            min: 0,
+            unmaskAsNumber: true,
+            clearMaskOnLostFocus: false,
+            oncleared: function oncleared(event) {
+                var $input = $(this);
 
-				if (this.inputmask.unmaskedvalue() == null || isNaN(parseFloat(this.inputmask.unmaskedvalue()))) {
-					$input.inputmask('setvalue', 0);
-				}
-			},
-			onUnMask: function onUnMask(maskedValue, unmaskedValue, opts) {
-				if (unmaskedValue === "" && opts.nullable === true) {
-					return unmaskedValue;
-				}
-				var processValue = maskedValue.replace(opts.prefix, "");
-				processValue = processValue.replace(opts.suffix, "");
-				processValue = processValue.replace(new RegExp(Inputmask.escapeRegex(opts.groupSeparator), "g"), "");
-				if (opts.radixPoint !== "" && processValue.indexOf(opts.radixPoint) !== -1) processValue = processValue.replace(Inputmask.escapeRegex.call(this, opts.radixPoint), ".");
+                if (this.inputmask.unmaskedvalue() == null || isNaN(parseFloat(this.inputmask.unmaskedvalue()))) {
+                    $input.inputmask('setvalue', 0);
+                }
+            },
+            onUnMask: function onUnMask(maskedValue, unmaskedValue, opts) {
+                if (unmaskedValue === "" && opts.nullable === true) {
+                    return unmaskedValue;
+                }
+                var processValue = maskedValue.replace(opts.prefix, "");
+                processValue = processValue.replace(opts.suffix, "");
+                processValue = processValue.replace(new RegExp(Inputmask.escapeRegex(opts.groupSeparator), "g"), "");
+                if (opts.radixPoint !== "" && processValue.indexOf(opts.radixPoint) !== -1) processValue = processValue.replace(Inputmask.escapeRegex.call(this, opts.radixPoint), ".");
 
-				return processValue;
-			}
-		},
-		'.integer-mask': {
-			alias: 'integer',
-			placeholder: '0',
-			min: 0,
-			allowMinus: false,
-			unmaskAsNumber: true,
-			clearMaskOnLostFocus: false,
-			oncleared: function oncleared(event) {
-				var $input = $(this);
+                return processValue;
+            }
+        },
+        '.integer-mask': {
+            alias: 'integer',
+            placeholder: '0',
+            min: 0,
+            allowMinus: false,
+            unmaskAsNumber: true,
+            clearMaskOnLostFocus: false,
+            oncleared: function oncleared(event) {
+                var $input = $(this);
 
-				if (this.inputmask.unmaskedvalue() == null || isNaN(parseFloat(this.inputmask.unmaskedvalue()))) {
-					$input.inputmask('setvalue', 0);
-				}
-			},
-			onUnMask: function onUnMask(maskedValue, unmaskedValue, opts) {
-				if (unmaskedValue === "" && opts.nullable === true) {
-					return unmaskedValue;
-				}
-				var processValue = maskedValue.replace(opts.prefix, "");
-				processValue = processValue.replace(opts.suffix, "");
-				processValue = processValue.replace(new RegExp(Inputmask.escapeRegex(opts.groupSeparator), "g"), "");
-				if (opts.radixPoint !== "" && processValue.indexOf(opts.radixPoint) !== -1) processValue = processValue.replace(Inputmask.escapeRegex.call(this, opts.radixPoint), ".");
+                if (this.inputmask.unmaskedvalue() == null || isNaN(parseFloat(this.inputmask.unmaskedvalue()))) {
+                    $input.inputmask('setvalue', 0);
+                }
+            },
+            onUnMask: function onUnMask(maskedValue, unmaskedValue, opts) {
+                if (unmaskedValue === "" && opts.nullable === true) {
+                    return unmaskedValue;
+                }
+                var processValue = maskedValue.replace(opts.prefix, "");
+                processValue = processValue.replace(opts.suffix, "");
+                processValue = processValue.replace(new RegExp(Inputmask.escapeRegex(opts.groupSeparator), "g"), "");
+                if (opts.radixPoint !== "" && processValue.indexOf(opts.radixPoint) !== -1) processValue = processValue.replace(Inputmask.escapeRegex.call(this, opts.radixPoint), ".");
 
-				return processValue;
-			}
-		},
-		'.indetification-mask': {
-			alias: 'numeric',
-			autoGroup: true,
-			digits: 0,
-			groupSeparator: "",
-			placeholder: '',
-			min: null,
-			allowMinus: false,
-			allowPlus: false
-		},
-		'.full_year': {
-			mask: '9999',
-			greedy: true,
-			placeholder: 'Y',
-			clearMaskOnLostFocus: false
-		},
-		'.credit-card-mask': {
-			mask: '9999-9999-9999-9[99][9]',
-			greedy: false,
-			autoGroup: true,
-			groupSeparator: '-',
-			placeholder: '_',
-			numericInput: false,
-			rightAlign: false
-			// regex: '^(?:4\d{3}-?(?:\d{4}-?){2}\d?(?:\d{3})?|5[1-5]\d{2}-?(?:\d{4}-?){3}|6(?:011|5\d\d)-?(?:\d{4}-?){3}|3[47]\d{2}-?(?:\d{4}-?){3}|3(?:0[0-5]|[68]\d)\d-?(?:\d{4}-?){2}\d{2}|(?:2131|1800|35\d{3})-?(?:\d{4}-?){2}\d{3})$'
-		}
-	};
+                return processValue;
+            }
+        },
+        '.indetification-mask': {
+            alias: 'numeric',
+            autoGroup: true,
+            digits: 0,
+            groupSeparator: "",
+            placeholder: '',
+            min: null,
+            allowMinus: false,
+            allowPlus: false
+        },
+        '.full_year': {
+            mask: '9999',
+            greedy: true,
+            placeholder: 'Y',
+            clearMaskOnLostFocus: false
+        },
+        '.credit-card-mask': {
+            mask: '9999-9999-9999-9[99][9]',
+            greedy: false,
+            autoGroup: true,
+            groupSeparator: '-',
+            placeholder: '_',
+            numericInput: false,
+            rightAlign: false
+            // regex: '^(?:4\d{3}-?(?:\d{4}-?){2}\d?(?:\d{3})?|5[1-5]\d{2}-?(?:\d{4}-?){3}|6(?:011|5\d\d)-?(?:\d{4}-?){3}|3[47]\d{2}-?(?:\d{4}-?){3}|3(?:0[0-5]|[68]\d)\d-?(?:\d{4}-?){2}\d{2}|(?:2131|1800|35\d{3})-?(?:\d{4}-?){2}\d{3})$'
+        }
+    };
 
-	for (var selector in config) {
-		$(selector).each(function (index, el) {
-			var $el = $(el);
+    for (var selector in config) {
+        $(selector).each(function (index, el) {
+            var $el = $(el);
 
-			$el.inputmask(config[selector]);
-		});
-	}
+            $el.inputmask(config[selector]);
+        });
+    }
 };
 
 /*
 * load globalize for internationalization and localization
 */
 function configGlobalize() {
-	// load required CLDR JSON
-	Globalize.load(require('cldr-data/supplemental/likelySubtags.json'), require('cldr-data/supplemental/plurals.json'), require('cldr-data/supplemental/ordinals.json'));
-	// load globalize messages from json file
-	Globalize.loadMessages(require('../../lang/es/messages.json'));
+    // load required CLDR JSON
+    Globalize.load(require('cldr-data/supplemental/likelySubtags.json'), require('cldr-data/supplemental/plurals.json'), require('cldr-data/supplemental/ordinals.json'));
+    // load globalize messages from json file
+    Globalize.loadMessages(require('../../lang/es/messages.json'));
 
-	Globalize.locale(locale);
+    Globalize.locale(locale);
 }
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../../lang/es/messages.json":510,"../libs/inputmask/dist/inputmask/inputmask.extensions.js":504,"../libs/inputmask/dist/inputmask/inputmask.numeric.extensions.js":506,"../libs/inputmask/dist/inputmask/inputmask.phone.extensions.js":507,"../libs/inputmask/dist/inputmask/jquery.inputmask.js":508,"../libs/wnumb/wNumb.js":509,"./animated":466,"./helpers/misc":483,"cldr-data/supplemental/likelySubtags.json":88,"cldr-data/supplemental/ordinals.json":89,"cldr-data/supplemental/plurals.json":90,"globalize/dist/globalize":189,"globalize/dist/globalize/message":192,"globalize/dist/globalize/plural":194,"path":238,"underscore":462}],486:[function(require,module,exports){
+},{"../../lang/es/messages.json":514,"../libs/inputmask/dist/inputmask/inputmask.extensions.js":508,"../libs/inputmask/dist/inputmask/inputmask.numeric.extensions.js":510,"../libs/inputmask/dist/inputmask/inputmask.phone.extensions.js":511,"../libs/inputmask/dist/inputmask/jquery.inputmask.js":512,"../libs/wnumb/wNumb.js":513,"./animated":466,"./helpers/misc":485,"cldr-data/supplemental/likelySubtags.json":88,"cldr-data/supplemental/ordinals.json":89,"cldr-data/supplemental/plurals.json":90,"globalize/dist/globalize":189,"globalize/dist/globalize/message":192,"globalize/dist/globalize/plural":194,"path":238,"underscore":462}],488:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -80925,7 +81089,7 @@ exports.default = function (store) {
     };
 };
 
-},{"../helpers/misc":483,"axios":52,"humps":212,"normalizr":229}],487:[function(require,module,exports){
+},{"../helpers/misc":485,"axios":52,"humps":212,"normalizr":229}],489:[function(require,module,exports){
 "use strict";
 
 Object.defineProperty(exports, "__esModule", {
@@ -80947,7 +81111,7 @@ var IndexPage = function IndexPage() {
 }; // resources/assets/js/pages/indexpage.js
 exports.default = IndexPage;
 
-},{"react":448}],488:[function(require,module,exports){
+},{"react":448}],490:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -81001,7 +81165,7 @@ var mapStateToProps = function mapStateToProps(state) {
 
 exports.default = (0, _reactRedux.connect)(mapStateToProps)(Layout);
 
-},{"../components/alertbox.js":469,"qs":247,"react":448,"react-redux":389,"react-router-config":395}],489:[function(require,module,exports){
+},{"../components/alertbox.js":469,"qs":247,"react":448,"react-redux":389,"react-router-config":395}],491:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -81048,7 +81212,7 @@ var Messaging = function Messaging() {
 
 exports.default = Messaging;
 
-},{"react":448,"react-no-ssr":379,"react-router-dom":409}],490:[function(require,module,exports){
+},{"react":448,"react-no-ssr":379,"react-router-dom":409}],492:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -81099,7 +81263,7 @@ var NotFound = function NotFound() {
 
 exports.default = NotFound;
 
-},{"react":448,"react-router-dom":409}],491:[function(require,module,exports){
+},{"react":448,"react-router-dom":409}],493:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -81170,7 +81334,7 @@ var Payment = function Payment(props) {
 
 exports.default = Payment;
 
-},{"../components/payment/form/payment-form":473,"../components/payment/payment-detail":475,"react":448}],492:[function(require,module,exports){
+},{"../components/payment/form/payment-form":474,"../components/payment/payment-detail":476,"react":448}],494:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -81187,8 +81351,14 @@ var _wallEntries = require('../components/wall/wall-entries');
 
 var _wallEntries2 = _interopRequireDefault(_wallEntries);
 
+var _channelsFilter = require('../components/static/channels-filter');
+
+var _channelsFilter2 = _interopRequireDefault(_channelsFilter);
+
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
+// app components
+// resources/assets/js/pages/wall.js
 var Wall = function Wall(props) {
     return _react2.default.createElement(
         'section',
@@ -81199,7 +81369,11 @@ var Wall = function Wall(props) {
             _react2.default.createElement(
                 'div',
                 { className: 'tablet-3 columns' },
-                'Secciones est\xE1ticas'
+                _react2.default.createElement(
+                    'aside',
+                    { className: 'left-aside-wrapper' },
+                    _react2.default.createElement(_channelsFilter2.default, null)
+                )
             ),
             _react2.default.createElement(
                 'div',
@@ -81209,17 +81383,19 @@ var Wall = function Wall(props) {
             _react2.default.createElement(
                 'div',
                 { className: 'tablet-3 columns' },
-                'Secciones est\xE1ticas'
+                _react2.default.createElement(
+                    'aside',
+                    { className: 'right-aside-wrapper' },
+                    'Secciones est\xE1ticas'
+                )
             )
         )
     );
 };
 
-// app components
-// resources/assets/js/pages/wall.js
 exports.default = Wall;
 
-},{"../components/wall/wall-entries":481,"../stores/wall":500,"react":448}],493:[function(require,module,exports){
+},{"../components/static/channels-filter":478,"../components/wall/wall-entries":483,"../stores/wall":504,"react":448}],495:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -81279,7 +81455,48 @@ var routes = [{ component: _layout2.default,
 
 exports.default = routes;
 
-},{"../pages/indexpage":487,"../pages/layout":488,"../pages/messaging":489,"../pages/notfound":490,"../pages/payment":491,"../pages/wall":492}],494:[function(require,module,exports){
+},{"../pages/indexpage":489,"../pages/layout":490,"../pages/messaging":491,"../pages/notfound":492,"../pages/payment":493,"../pages/wall":494}],496:[function(require,module,exports){
+'use strict';
+
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports.default = reducer;
+
+var _normalizr = require('normalizr');
+
+var initialState = {
+    channels: [],
+    categories: []
+};
+
+// stablish schema entities
+// const categorySchema = new schema.Entity('categories', {}, { idAttribute: 'codigoCategoriaCanal' });
+
+// const channelSchema = new schema.Entity('channels', {}, { idAttribute: 'codigoCanal' });
+
+// export const Schemas = {
+//     CATEGORY_ARRAY: [ categorySchema ],
+//     CHANNEL_ARRAY: channelSchema,
+// };
+
+// ---------------
+// action creators
+// ---------------
+
+// --------
+// reducer
+// --------
+// resources/assets/js/stores/channel.js
+function reducer() {
+    var state = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : initialState;
+    var action = arguments[1];
+
+
+    return state;
+}
+
+},{"normalizr":229}],497:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -81342,7 +81559,7 @@ function reducer() {
 	}
 }
 
-},{}],495:[function(require,module,exports){
+},{}],498:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -81356,7 +81573,7 @@ exports.default = reducer;
 var initialState = {};
 
 // action types
-var types = exports.types = {
+var actionTypes = exports.actionTypes = {
 	FILL_DATA: '@@form/FILL_DATA'
 };
 
@@ -81364,7 +81581,7 @@ var types = exports.types = {
 var actionCreators = exports.actionCreators = {
 	fillFormData: function fillFormData(formFields) {
 		return {
-			type: types.FILL_DATA,
+			type: actionTypes.FILL_DATA,
 			payload: formFields
 		};
 	}
@@ -81379,18 +81596,27 @@ function reducer() {
 
 
 	switch (type) {
-		case types.FILL_DATA:
+		case actionTypes.FILL_DATA:
 			return _extends({}, state, payload);
 		default:
 			return state;
 	}
 }
 
-},{}],496:[function(require,module,exports){
+},{}],499:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
   value: true
+});
+
+var _session = require('./session');
+
+Object.defineProperty(exports, 'session', {
+  enumerable: true,
+  get: function get() {
+    return _interopRequireDefault(_session).default;
+  }
 });
 
 var _messaging = require('./messaging');
@@ -81444,9 +81670,18 @@ Object.defineProperty(exports, 'recipeEntries', {
   }
 });
 
+var _channel = require('./channel');
+
+Object.defineProperty(exports, 'channel', {
+  enumerable: true,
+  get: function get() {
+    return _interopRequireDefault(_channel).default;
+  }
+});
+
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
-},{"./error-message":494,"./form":495,"./messaging":497,"./payment":498,"./wall":500}],497:[function(require,module,exports){
+},{"./channel":496,"./error-message":497,"./form":498,"./messaging":500,"./payment":501,"./session":502,"./wall":504}],500:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -81471,7 +81706,7 @@ function reducer() {
 	}
 }
 
-},{"isomorphic-fetch":216}],498:[function(require,module,exports){
+},{"isomorphic-fetch":216}],501:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -81645,7 +81880,29 @@ function reducer() {
 }
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../helpers/laroute.js":482,"../helpers/misc":483,"./error-message":494,"globalize":197,"isomorphic-fetch":216,"lodash":227,"qs":247}],499:[function(require,module,exports){
+},{"../helpers/laroute.js":484,"../helpers/misc":485,"./error-message":497,"globalize":197,"isomorphic-fetch":216,"lodash":227,"qs":247}],502:[function(require,module,exports){
+'use strict';
+
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports.default = reducer;
+// resources/assets/js/stores/session.js
+
+var initialState = {
+    'csrftoken': null,
+    user: []
+
+    // reducer
+};function reducer() {
+    var state = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : initialState;
+    var action = arguments[1];
+
+
+    return state;
+}
+
+},{}],503:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -81693,7 +81950,7 @@ function factoryStore(preloadedState) {
     return store;
 }
 
-},{"../middleware/api":486,"./":496,"@orange-marmalade/paginate-this":33,"redux":456,"redux-devtools-extension/developmentOnly":449,"redux-thunk":450}],500:[function(require,module,exports){
+},{"../middleware/api":488,"./":499,"@orange-marmalade/paginate-this":33,"redux":456,"redux-devtools-extension/developmentOnly":449,"redux-thunk":450}],504:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -81728,14 +81985,12 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 function _objectWithoutProperties(obj, keys) { var target = {}; for (var i in obj) { if (keys.indexOf(i) >= 0) continue; if (!Object.prototype.hasOwnProperty.call(obj, i)) continue; target[i] = obj[i]; } return target; } // resources/assets/js/stores/wall.js
 
 
-// Initial configuration for pagination tools
+// Initial configuration for pagination config
 (0, _paginateThis.configurePageParams)({
     id: 'codigoMuro'
 });
 
-var initialState = {
-    'csrftoken': null
-};
+var initialState = {};
 
 // set constant to define the list id name
 var LIST_ID = exports.LIST_ID = 'recipeEntries';
@@ -81814,14 +82069,14 @@ var actionCreators = exports.actionCreators = {
         var attachItems = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : [];
         var listId = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : LIST_ID;
         return {
-            type: '@@wall/ATTACH_ENTRIES_' + listId,
+            type: '@@paginator/ATTACH_ENTRIES_' + listId,
             attachResults: attachItems
         };
     },
     addItem: function addItem(itemData) {
         var listId = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : LIST_ID;
         return {
-            type: '@@wall/ADD_ITEM_' + listId,
+            type: '@@paginator/ADD_ITEM_' + listId,
             directionTo: 'start',
             itemData: itemData
         };
@@ -81840,12 +82095,13 @@ var actionCreators = exports.actionCreators = {
         return function (dispatch, getState) {
             var _getState2 = getState(),
                 wall = _getState2.wall,
-                recipeEntries = _getState2.recipeEntries;
+                recipeEntries = _getState2.recipeEntries,
+                session = _getState2.session;
 
             var pageQuery = pageInfo.query;
 
 
-            var promise = dispatch(fetchEntries({ 'csrftoken': wall.csrftoken }, {
+            var promise = dispatch(fetchEntries({ 'csrftoken': session.csrftoken }, {
                 offset: (pageQuery.page - 1) * pageQuery.pageSize,
                 limit: pageQuery.pageSize
             }));
@@ -81854,7 +82110,7 @@ var actionCreators = exports.actionCreators = {
                 var attachItems = [].concat(_toConsumableArray(recipeEntries.get('results')), _toConsumableArray(resp.data.items));
 
                 // attach new entries to previous results
-                dispatch(actionCreators.attachEntries(attachItems));
+                dispatch(actionCreators.attachEntries(resp.data.items));
 
                 return {
                     data: {
@@ -81870,14 +82126,14 @@ var actionCreators = exports.actionCreators = {
             var _getState3 = getState(),
                 wall = _getState3.wall,
                 form = _getState3.form,
-                recipeEntries = _getState3.recipeEntries;
+                session = _getState3.session;
 
             var promise = dispatch(createEntry(_extends({
-                'csrftoken': wall.csrftoken,
-                '_token': wall.csrftoken
+                'csrftoken': session.csrftoken,
+                '_token': session.csrftoken
             }, form[nameForm])));
 
-            dispatch({ type: '@@wall/ADDING_ITEM_recipeEntries' });
+            dispatch({ type: '@@paginator/ADDING_ITEM_' + LIST_ID });
             return promise.then(function (resp) {
                 dispatch(actionCreators.addItem(resp.data));
             });
@@ -81901,7 +82157,7 @@ var recipeEntries = exports.recipeEntries = (0, _paginateThis.createPaginator)({
         totalCountProp: 'totalEntries'
     },
     cache: true,
-    augmentWith: (_augmentWith = {}, _defineProperty(_augmentWith, '@@wall/ATTACH_ENTRIES_recipeEntries', function wallATTACH_ENTRIES_recipeEntries(state, action) {
+    augmentWith: (_augmentWith = {}, _defineProperty(_augmentWith, '@@paginator/ATTACH_ENTRIES_' + LIST_ID, function undefined(state, action) {
         var prevResults = [];
         if (Array.isArray(state.prevResults)) {
             prevResults = state.prevResults;
@@ -81910,9 +82166,9 @@ var recipeEntries = exports.recipeEntries = (0, _paginateThis.createPaginator)({
         return state.merge({
             prevResults: [].concat(_toConsumableArray(prevResults), _toConsumableArray(action.attachResults))
         });
-    }), _defineProperty(_augmentWith, '@@wall/ADDING_ITEM_recipeEntries', function wallADDING_ITEM_recipeEntries(state, action) {
+    }), _defineProperty(_augmentWith, '@@paginator/ADDING_ITEM_' + LIST_ID, function undefined(state, action) {
         return state.set('isAdding', true);
-    }), _defineProperty(_augmentWith, '@@wall/ADD_ITEM_recipeEntries', function wallADD_ITEM_recipeEntries(state, action) {
+    }), _defineProperty(_augmentWith, '@@paginator/ADD_ITEM_' + LIST_ID, function undefined(state, action) {
         var directionTo = action.directionTo && action.directionTo === 'start' ? 'unshift' : 'push';
 
         return state.merge({
@@ -81938,7 +82194,7 @@ function reducer() {
     return state;
 };
 
-},{"../helpers/laroute.js":482,"../middleware/api":486,"@orange-marmalade/paginate-this":33,"immutable":213}],501:[function(require,module,exports){
+},{"../helpers/laroute.js":484,"../middleware/api":488,"@orange-marmalade/paginate-this":33,"immutable":213}],505:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -82126,7 +82382,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     }, DependencyLib.Event.prototype = window.Event.prototype, DependencyLib;
 });
 
-},{"../global/document":502,"../global/window":503}],502:[function(require,module,exports){
+},{"../global/document":506,"../global/window":507}],506:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -82143,7 +82399,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     return document;
 }) : "object" == (typeof exports === "undefined" ? "undefined" : _typeof(exports)) && (module.exports = document);
 
-},{}],503:[function(require,module,exports){
+},{}],507:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -82160,7 +82416,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     return window;
 }) : "object" == (typeof exports === "undefined" ? "undefined" : _typeof(exports)) && (module.exports = window);
 
-},{}],504:[function(require,module,exports){
+},{}],508:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -82261,7 +82517,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     }), Inputmask;
 });
 
-},{"./dependencyLibs/inputmask.dependencyLib":501,"./inputmask":505}],505:[function(require,module,exports){
+},{"./dependencyLibs/inputmask.dependencyLib":505,"./inputmask":509}],509:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -83915,7 +84171,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     }, Inputmask;
 });
 
-},{"./dependencyLibs/inputmask.dependencyLib":501,"./global/document":502,"./global/window":503}],506:[function(require,module,exports){
+},{"./dependencyLibs/inputmask.dependencyLib":505,"./global/document":506,"./global/window":507}],510:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -84226,7 +84482,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     }), Inputmask;
 });
 
-},{"./dependencyLibs/inputmask.dependencyLib":501,"./inputmask":505}],507:[function(require,module,exports){
+},{"./dependencyLibs/inputmask.dependencyLib":505,"./inputmask":509}],511:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -84294,7 +84550,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     }), Inputmask;
 });
 
-},{"./dependencyLibs/inputmask.dependencyLib":501,"./inputmask":505}],508:[function(require,module,exports){
+},{"./dependencyLibs/inputmask.dependencyLib":505,"./inputmask":509}],512:[function(require,module,exports){
 (function (global){
 "use strict";
 
@@ -84365,7 +84621,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 });
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"./inputmask":505}],509:[function(require,module,exports){
+},{"./inputmask":509}],513:[function(require,module,exports){
 'use strict';
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -84719,7 +84975,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 	return wNumb;
 });
 
-},{}],510:[function(require,module,exports){
+},{}],514:[function(require,module,exports){
 module.exports={
 	"es-CO": {
 		"likedBy": [

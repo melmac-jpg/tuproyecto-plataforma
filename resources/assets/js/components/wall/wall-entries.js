@@ -3,6 +3,7 @@ import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import { bindActionCreators } from 'redux';
 import { connect } from 'react-redux';
+import { Route, withRouter } from 'react-router-dom';
 import { actionCreators } from '../../stores/wall';
 import { decorators } from '@orange-marmalade/paginate-this';
 import { isEqual, range } from 'lodash';
@@ -53,10 +54,20 @@ class WallEntries extends Component {
     }
 
     componentWillReceiveProps(nextProps) {
+        const { match, location, pageActions } = this.props;
+
         if(this.props.results !== nextProps.results) {
             this.setState({
                 ids: nextProps.results.map(r => r.codigoMuro)
             });
+        }
+
+        if(this.props.location !== nextProps.location) {
+
+            if( nextProps.history.action !== 'POP' && (location.state && location.state.channel) ) {
+                console.log( location, history, match );
+                pageActions.setFilter('url_canal', match.params.channel);
+            }
         }
     }
 
@@ -69,12 +80,12 @@ class WallEntries extends Component {
     }
 
     render() {
-        const { listId, isLoading, isAdding, ...props } = this.props;
+        const { match, listId, isLoading, isAdding, ...props } = this.props;
 
         return (
             <div id="wrapper-wall-entries">
                 {/* Render forms for create posts */}
-                <Publishing />
+                <Route path={`${match.url}/:channel`} component={Publishing} />
 
                 {/* Render all filtered posts */}
                 <NoSSR onSSR={<WrapPreload />}>
@@ -113,4 +124,4 @@ const mapStateToProps = state => ({
 });
 const mapDispatchToProps = (dispatch) => bindActionCreators(actionCreators, dispatch);
 
-export default connect(mapStateToProps, mapDispatchToProps)(decorators.tabulate(WallEntries))
+export default withRouter(connect(mapStateToProps, mapDispatchToProps)(decorators.tabulate(WallEntries)))

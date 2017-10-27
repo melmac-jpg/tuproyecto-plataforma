@@ -22,6 +22,7 @@ class FormPost extends Component {
 
     handleClose(e) {
         e.preventDefault();
+        e.stopPropagation();
 
         if(typeof this.props.onClose !== 'function') return false;
 
@@ -37,9 +38,11 @@ class FormPost extends Component {
     }
 
     render() {
+        const { style } = this.props;
+
         return(
-            <Form id="form_publish_post" onSubmit={this.handleSubmit} formRef={node => { this.nodeForm = node; }}>
-                <div className="card-form">
+            <Form id="form_publish_post" onSubmit={this.handleSubmit} formRef={node => { this.nodeForm = node; }} style={style}>
+                <div className="card-form" style={{marginTop: 0}}>
                     <div className="card-content">
                         <div className="row">
                             <div className="mobile-6 columns">

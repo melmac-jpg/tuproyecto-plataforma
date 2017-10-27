@@ -93,6 +93,26 @@
 								</select>
 							</div>
 						</div>
+						<div class="row">
+							<div class="small-12 columns input-field">
+								<select name="sectors" id="sectors" class="browser-default choice-select-deselect change-choice" required data-placeholder="Seleccione sector interes" placeholder="Seleccione sector interes">
+									<option></option>
+									@foreach( App\SectorEconomico::getEconomicSectorsList() as $key => $value)
+										<option value="{{ $key }}" <%- dataFilter.sectors == '{{ $key }}' ? 'selected': ''%>>{{ $value }}</option>
+									@endforeach
+								</select>
+							</div>
+						</div>
+						<div class="row">
+							<div class="small-12 columns input-field">
+								<select name="level" id="level" class="browser-default choice-select-deselect change-choice" required data-placeholder="Seleccione nivel de desarrollo" placeholder="Seleccione nivel de desarrollo">
+									<option></option>
+									@foreach( App\EtapaProyecto::getStagesList() as $key => $value)
+										<option value="{{ $key }}" <%- dataFilter.level == '{{ $key }}' ? 'selected': ''%>>{{ $value }}</option>
+									@endforeach
+								</select>
+							</div>
+						</div>
 					{!! Form::close() !!}
 				</div>
 			</div>
@@ -495,8 +515,8 @@
 						<div class="panel-content radius">
 							<p class="text-md gray-base-text thin-text">Creaste esta conversación de mentoría con <strong><%- short_name_mentor %></strong>, el día <strong><%- window.moment([fecha_asesoria, hora_asesoria].join(''), "YYYY MM DD HH mm ss").format("D MMMM YYYY, h:mm a") %></strong></p>
 
-							<h5 class="gray-base-text">Emprendimiento:</h5>
-							<p class="text-md thin-text inst-color-secondary">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Quos dolor dolores aperiam eius, fuga veritatis sapiente assumenda similique, dignissimos incidunt porro, vel explicabo nostrum.</p>
+							<a target="_blank" href="<%- window.Misc.urlFull( Route.route('proyecto.proyecto', { 'proyecto' : url_emprendimiento }) ) %>" class="inst-color-secondary"><%- nombre_emprendimiento %></a>
+							<p class="text-md thin-text gray-base-text"><%- descripcion_asesoria %>.</p>
 
 							<div class="attachments-mentoring-feedback">
 								<h3 class="thin-header inst-color-secondary">Documentos adjuntos</h3>

@@ -2,16 +2,14 @@
 import laroute from '../helpers/laroute.js';
 import { CALL_API } from '../middleware/api';
 import { createPaginator, composables, configurePageParams } from '@orange-marmalade/paginate-this';
-import Immutable, { Set } from 'immutable';
+import Immutable from 'immutable';
 
-// Initial configuration for pagination tools
+// Initial configuration for pagination config
 configurePageParams({
     id: 'codigoMuro'
 });
 
-const initialState = {
-    'csrftoken': null
-};
+const initialState = {};
 
 // set constant to define the list id name
 export const LIST_ID = 'recipeEntries';
@@ -77,11 +75,11 @@ const createEntry = (data = {}, params = {}) => {
 };
 export const actionCreators = {
     attachEntries: (attachItems = [], listId = LIST_ID) => ({
-        type: `@@wall/ATTACH_ENTRIES_${listId}`,
+        type: `@@paginator/ATTACH_ENTRIES_${listId}`,
         attachResults: attachItems
     }),
     addItem : (itemData, listId = LIST_ID) => ({
-        type: `@@wall/ADD_ITEM_${listId}`,
+        type: `@@paginator/ADD_ITEM_${listId}`,
         directionTo: 'start',
         itemData
     }),
@@ -92,11 +90,11 @@ export const actionCreators = {
         return dispatch(_pageActions.initialize());
     },
     loadEntries: (pageInfo) => (dispatch, getState) => {
-        const { wall, recipeEntries } = getState();
+        const { wall, recipeEntries, session } = getState();
         const { query:pageQuery } = pageInfo;
 
         const promise = dispatch(fetchEntries(
-            { 'csrftoken': wall.csrftoken },
+            { 'csrftoken': session.csrftoken },
             {
                 offset: (pageQuery.page - 1) * pageQuery.pageSize,
                 limit: pageQuery.pageSize
@@ -107,7 +105,7 @@ export const actionCreators = {
             const attachItems = [...recipeEntries.get('results'), ...resp.data.items];
 
             // attach new entries to previous results
-            dispatch(actionCreators.attachEntries(attachItems));
+            dispatch(actionCreators.attachEntries(resp.data.items));
 
             return {
                 data: {
@@ -118,15 +116,15 @@ export const actionCreators = {
         });
     },
     storeEntry: (nameForm) => (dispatch, getState) => {
-        const { wall, form, recipeEntries } = getState();
+        const { wall, form, session } = getState();
 
         const promise = dispatch(createEntry({
-            'csrftoken': wall.csrftoken,
-            '_token': wall.csrftoken,
+            'csrftoken': session.csrftoken,
+            '_token': session.csrftoken,
             ...form[nameForm]
         }));
 
-        dispatch({type: `@@wall/ADDING_ITEM_recipeEntries`});
+        dispatch({type: `@@paginator/ADDING_ITEM_${LIST_ID}`});
         return promise.then(resp => {
             dispatch(actionCreators.addItem(resp.data));
         });
@@ -150,7 +148,7 @@ export const recipeEntries = createPaginator({
     },
     cache: true,
     augmentWith: {
-        ['@@wall/ATTACH_ENTRIES_recipeEntries']: (state, action) => {
+        [`@@paginator/ATTACH_ENTRIES_${LIST_ID}`]: (state, action) => {
             let prevResults = [];
             if( Array.isArray(state.prevResults) ) {
                 prevResults = state.prevResults;
@@ -160,10 +158,10 @@ export const recipeEntries = createPaginator({
                 prevResults: [...prevResults, ...action.attachResults]
             });
         },
-        ['@@wall/ADDING_ITEM_recipeEntries']: (state, action) => {
+        [`@@paginator/ADDING_ITEM_${LIST_ID}`]: (state, action) => {
             return state.set('isAdding', true);
         },
-        ['@@wall/ADD_ITEM_recipeEntries']: (state, action) => {
+        [`@@paginator/ADD_ITEM_${LIST_ID}`]: (state, action) => {
             const directionTo = (action.directionTo && action.directionTo === 'start') ? 'unshift' : 'push';
 
             return state.merge({

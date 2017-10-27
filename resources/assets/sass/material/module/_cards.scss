@@ -17,9 +17,9 @@
 .card {
 	@include box-shadow($panel-shadow);
 	@include radius;
+	position: relative;
 
 	.card-image {
-
 		img {
 			@include side-radius(top);
 		}
@@ -59,12 +59,12 @@
 		margin-bottom: rem-calc(15);
 	}
 
-	.card-content-entry {
+	.card-content-entry, .card-content {
 		@extend .card-content;
 		padding: rem-calc(15);
 	}
 
-	.card-action-entry {
+	.card-action-entry, .card-action {
 		@extend .card-action;
 		padding: rem-calc(15);
 

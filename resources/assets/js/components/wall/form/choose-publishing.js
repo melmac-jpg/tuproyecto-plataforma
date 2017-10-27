@@ -15,17 +15,17 @@ const ItemCheckLink = ({
     exact,
     ...props
 }) => (
-    <Route path={to} exact={exact} children={({ match }) => (
+    <Route path={(typeof to === 'string') ? to : to.pathname + to.search + to.hash} exact={exact} children={({ match }) => (
         <li className={match ? activeClassName : ''}>
-            <Link to={to} style={match ? activeStyle : ''} className={`choice-publishing-type ${className} ${match ? activeClassName : ''}`}>
-                <i className={iconClass}></i>
+            <Link to={to} style={match ? activeStyle : {}} className={`choice-publishing-type ${className} ${match ? activeClassName : ''}`}>
+                {iconClass && <i className={iconClass}></i>}
                 <span>{label}</span>
             </Link>
         </li>
     )} />
 );
 
-const ChoosePublishing = ({ match, onClose }) => {
+const ChoosePublishing = ({ match, onClose, style }) => {
     const handleClose = e => {
         e.preventDefault();
         e.stopPropagation();
@@ -36,7 +36,7 @@ const ChoosePublishing = ({ match, onClose }) => {
     };
 
     return(
-        <div className="panel-content radius">
+        <div className="panel-content radius" style={style}>
             <p className="gray-base-text text-md normal-text">Escoge el tipo de publicación que quieres hacer</p>
 
             <ul className="publishing-type-actions small-block-grid-4">

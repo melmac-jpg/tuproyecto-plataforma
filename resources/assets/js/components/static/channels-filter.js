@@ -1,0 +1,83 @@
+// resources/assets/js/components/static
+import React, { Component } from 'react';
+import PropTypes from 'prop-types';
+import { connect } from 'react-redux';
+import { Route, Link, withRouter } from 'react-router-dom';
+import $ from 'jquery';
+import _ from 'lodash';
+
+// app components
+import ItemNavLink from '../item-nav-link';
+
+const renderItemChannel = (isInside=false) => {
+    return (ch, i) => (
+        <ItemNavLink
+            key={i}
+            to={{
+                pathname: `/comunidad/${ch.urlCanal}`,
+                state: { channel: ch.codigoCanal }
+            }}
+            label={ch.nombreCanal}
+            className={isInside ? 'text-xmd lighter-text' : ''}
+            iconClass={`mdi ${ch.canalAbierto ? 'mdi-pound' : 'mdi-lock'} gray-light ${isInside ? 'mdi-12' : 'mdi-14'} gutter-right`}
+        />
+    );
+};
+
+const renderItemCategory = (channels) => {
+    return (ct, i) => (
+        <li key={i}>
+            <a className="collapsible-header">{ct.nombreCategoriaCanal}</a>
+            <div className="collapsible-body">
+                <ul className="side-navigation">
+                    {
+                        _.chain(channels)
+                            .filter(ch => ch.codigoCategoriaCanal === ct.codigoCategoriaCanal)
+                            .map( renderItemChannel(true) )
+                            .value()
+                    }
+                </ul>
+            </div>
+        </li>
+    )
+}
+
+class ChannelsFilter extends Component {
+    constructor(props) {
+        super(props);
+    }
+
+    componentDidMount() {
+        $(this.el).find('[data-collapsible]').collapsible();
+    }
+
+    render() {
+        const { channels, categories } = this.props;
+
+        return(
+            <div className="panel-content with-title radius" ref={node => { this.el = node; }}>
+                <h6 className="title-panel white-bg lighter-header clean-bottom text-sm gray-base-text">Canales</h6>
+                <ul className="side-navigation" data-collapsible="expandable">
+                    {
+                        _.chain(categories)
+                            .map(renderItemCategory(channels))
+                            .value()
+                    }
+                    {
+                        _.chain(channels)
+                            .filter(ch => !ch.codigoCategoriaCanal)
+                            .map(renderItemChannel())
+                            .value()
+                    }
+                </ul>
+            </div>
+        );
+    }
+}
+
+const mapStateToProps = state => ({
+    channels: state.channel.channels,
+    categories: state.channel.categories
+});
+
+export default withRouter(connect(mapStateToProps)(ChannelsFilter))

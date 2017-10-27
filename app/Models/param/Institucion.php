@@ -71,6 +71,7 @@ class Institucion extends Model {
 		    case 'terpel': return 37;
 		    case 'innpulsa': return 51;
 		    case 'ecopetrol': return 53;
+		    case 'redcoo': return 29;
 			default: return 'Not institution identified';
 		endswitch;
     }

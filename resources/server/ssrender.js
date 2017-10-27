@@ -5,6 +5,7 @@ const React                         = require('react');
 const { renderToString }            = require('react-dom/server');
 const { StaticRouter }              = require('react-router-dom');
 const { matchRoutes, renderRoutes } = require('react-router-config');
+const { camelizeKeys }              = require('humps');
 
 const routes = require( getAssetsPath('js/routers/reactroutes', __dirname) ).default;
 const factoryStore = require( getAssetsPath('js/stores/store', __dirname) ).default;
@@ -29,7 +30,7 @@ const handleRequest = (req, res) => {
 	});
 
 	return promiseData.then((rawData) => {
-		let parsedData = JSON.parse(rawData);
+		let parsedData = camelizeKeys(JSON.parse(rawData));
 		const branch = matchRoutes(routes, req.url);
 
 		// create redux store with preloaded state

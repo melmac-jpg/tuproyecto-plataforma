@@ -11,16 +11,13 @@ app || (app = {});
 
     app.StepProfileView = Backbone.View.extend({
 
-        el: '#confirm-profile-section',
+        el: '#general-user-info',
         template: _.template( ($('#step-profile-tpl').html() || '') ),
         templateEntity: _.template( ($('#step-profile-entity-tpl').html() || '') ),
         templateMainImg: _.template( ($('#main-image-profile-tpl').html() || '') ),
-        templateDetailClass: _.template( ($('#detail-class-tpl').html() || '') ),
-        templateClassComplementary: _.template( ($('#info-class-complementary-tpl').html() || '') ),
         events: {
         	'submit #form-step-profile': 'onStore',
             'click #change-image-step-profile': 'onChangeImage',
-            'change .choice-filter-class': 'onChangeClass',
             'change .change-nickname-profile': 'onChangeNickname'
         },
         parameters: {
@@ -90,10 +87,12 @@ app || (app = {});
                 this.model.idAttribute = 'codigo_usuario';
                 this.model.set({'codigo_usuario': this.model.get('codigo_usuario')},{'silent':true});
 
+                // return to url initial of model
+                this.model.returnToUrlRoot();
+
                 // reference to views
                 this.renderMainImage();
             }
-
         },
 
         /**
@@ -404,20 +403,7 @@ app || (app = {});
             _.extend( data, {'checkaccount': true, 'view': 'rol','fecha_nacimiento_usuario': [data.year, data.month, data.day].join('-')} );
 
             this.model.save( data, {patch: true, wait: true} );
-        },
-
-        onChangeClass: function (e) {
-            e.preventDefault();
-
-            var _this = this;
-            // _this.loadSpinner();
-
-            _this.$('#class-detail-container').html( _this.templateDetailClass({'typeclass': parseInt($(e.currentTarget).val()) }) );
-
-            _this.$('#class-complementary-container').html( _this.templateClassComplementary({'typeclass': parseInt($(e.currentTarget).val()) }) );
-
         }
-
    });
 
 })(jQuery, this, this.document);

@@ -11,7 +11,7 @@ use Auth, Input, Validator, DB, App, Queue, Log, Lang, Entrust;
 
 use TuProyecto, MetaData, SendEmail;
 
-use App\Muro, App\Estado, App\Modulo, App\MuroInstitucion, App\RegistroSesion;
+use App\Muro, App\Estado, App\Modulo, App\MuroInstitucion, App\RegistroSesion, App\Canal, App\CategoriaCanal;
 
 class MuroController extends Controller {
 
@@ -33,8 +33,10 @@ class MuroController extends Controller {
 	public function index(Request $request)
 	{
 		if (App::environment('local')) {
-			$data['csrftoken'] = csrf_token();
-			return view('layout.document.layout', ['wall' => $data]);
+
+			$channel['channels'] = Canal::getChannels();
+			$channel['categories'] = CategoriaCanal::getCategories();
+			return view('layout.document.layout', compact('channel'));
 		}
 
 		if ($request->ajax()) {
