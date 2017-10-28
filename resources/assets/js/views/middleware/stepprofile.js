@@ -178,7 +178,7 @@ app || (app = {});
                     return function () {
                         if(re.success != undefined) {
                             if( re.success ){
-                                window.Misc.redirect(re.redirect);
+                                window.Misc.redirect( window.Misc.urlFull( Route.route('step.entidad') ) );
                             }else{
                                 window.Misc.showAlertBox( conf );
                             }

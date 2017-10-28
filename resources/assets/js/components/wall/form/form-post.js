@@ -32,7 +32,9 @@ class FormPost extends Component {
     handleSubmit(e) {
         e.preventDefault();
 
-        this.props.storeEntry( this.nodeForm.id );
+        this.props.storeEntry( this.nodeForm.id, {
+            url_canal: this.props.channelUrl
+        });
 
         this.props.onClose();
     }
@@ -99,7 +101,11 @@ class FormPost extends Component {
 FormPost.propTypes = {
     storeEntry: PropTypes.func.isRequired,
     onClose: PropTypes.func,
-    urlChannel: PropTypes.number
+    channelUrl: PropTypes.string
+};
+
+FormPost.defaultProps = {
+    channelUrl: ''
 };
 
 const mapDispatchToProps = dispatch => bindActionCreators(actionCreators, dispatch);

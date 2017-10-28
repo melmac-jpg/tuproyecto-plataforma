@@ -117,13 +117,14 @@ export const actionCreators = {
             };
         });
     },
-    storeEntry: (nameForm) => (dispatch, getState) => {
+    storeEntry: (nameForm, data) => (dispatch, getState) => {
         const { wall, form, session } = getState();
 
         const promise = dispatch(createEntry({
             'csrftoken': session.csrftoken,
             '_token': session.csrftoken,
-            ...form[nameForm]
+            ...form[nameForm],
+            ...data
         }));
 
         dispatch({type: `@@paginator/ADDING_ITEM_${LIST_ID}`});

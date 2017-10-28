@@ -98,7 +98,7 @@ class WallEntries extends Component {
                                 <NoResults hasResults={false} message={`No hay entradas para este canal`} />
                         }
                         { isAdding && renderPreload(1) }
-                        { !isLoading && this.state.ids.map(renderEntries(listId)) }
+                        { this.state.ids.map(renderEntries(listId)) }
                         { isLoading && renderPreload(15) }
                         <LoadMoreBound listId={listId} isLoading={isLoading} />
                     </section>

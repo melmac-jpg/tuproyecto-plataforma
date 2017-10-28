@@ -288,6 +288,7 @@ body {
 		@extend %registration-process-main !optional;
 		@extend %registration-mail-confirmation !optional;
 		@extend %registration-general-info !optional;
+		@extend %registration-community-channels !optional;
 	}
 
 

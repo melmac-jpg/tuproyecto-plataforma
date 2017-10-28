@@ -63,6 +63,8 @@ app || (app = {});
             'evaluacion/:evaluacion': 'getEvaluationProject',
             'evaluacion(/)(?*queryString)': 'getEvaluationProjectsMain',
             'step/perfil': 'getStepProfile',
+            'step/entidad': 'getStepEntity',
+            'step/canales': 'getStepChannels',
             'step/compromiso/:compromiso/edit': 'getCommitmentMiddleware'
         },
 
@@ -1180,6 +1182,33 @@ app || (app = {});
 
             this.stepProfileView = new app.StepProfileView( {model: userProfileModel } );
             userProfileModel.fetch();
+        },
+
+        /**
+        * show step create entity view
+        */
+        getStepEntity: function () {
+            // Instance create project view
+            var projectCreateView = new app.ProjectCreateView({
+                el: '#step-entity-form',
+                model:new app.ProjectModel(),
+                parameters: {
+                    'redirect': window.Misc.urlFull( Route.route('step.canales') )
+                }
+            });
+        },
+
+        /**
+        * show step choice channels view
+        */
+        getStepChannels: function () {
+
+            if ( this.stepChannelsView instanceof Backbone.View ){
+                this.stepChannelsView.stopListening();
+                this.stepChannelsView.undelegateEvents();
+            }
+
+            this.stepChannelsView = new app.StepChannelsView({ });
         },
 
         /**
