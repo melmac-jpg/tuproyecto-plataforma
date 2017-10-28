@@ -48,7 +48,7 @@ const postEntry = (props) => (
             </ul>
         </div>
 
-        <div className="card-action-entry">
+        {/*<div className="card-action-entry">
             <ul className="inline-list-grid align-center">
                 <li>
                     <ul className="inline-list-items no-bullet gray-light-text text-sm">
@@ -74,7 +74,7 @@ const postEntry = (props) => (
                     </ul>
                 </li>
             </ul>
-        </div>
+        </div>*/}
     </article>
 );
 

@@ -3,6 +3,7 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { bindActionCreators } from 'redux';
 import { actionCreators } from '../../../stores/wall';
+import Misc from '../../../helpers/misc';
 
 // app components
 import Form from '../../containers/form';
@@ -40,7 +41,7 @@ class FormPost extends Component {
     }
 
     render() {
-        const { style } = this.props;
+        const { style, ownerData } = this.props;
 
         return(
             <Form id="form_publish_post" onSubmit={this.handleSubmit} formRef={node => { this.nodeForm = node; }} style={style}>
@@ -50,10 +51,10 @@ class FormPost extends Component {
                             <div className="mobile-6 columns">
                                 <ul className="inline-list-grid align-center gray-dark-text">
                                     <li className="has-image">
-                                        <img src="http://via.placeholder.com/200x200" alt="@Nickname" className="rounded-img size40" />
+                                        <img src={ownerData.imagenUsuario} alt={Misc.strToNickname(ownerData.nicknameUsuario)} className="rounded-img size40" />
                                     </li>
                                     <li>
-                                        <span className="text-md">Raúl Gómez</span>
+                                        <span className="text-md">{ownerData.nombreUsuario}</span>
                                     </li>
                                 </ul>
                             </div>
@@ -108,6 +109,10 @@ FormPost.defaultProps = {
     channelUrl: ''
 };
 
+const mapStateToProps = state => ({
+    ownerData: state.session.user
+});
+
 const mapDispatchToProps = dispatch => bindActionCreators(actionCreators, dispatch);
 
-export default connect(null, mapDispatchToProps)(FormPost)
+export default connect(mapStateToProps, mapDispatchToProps)(FormPost)

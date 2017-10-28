@@ -77583,81 +77583,6 @@ var postEntry = function postEntry(props) {
                     _react2.default.createElement('div', { className: 'text-description-entry', dangerouslySetInnerHTML: createMarkup(props.textoMuro) })
                 )
             )
-        ),
-        _react2.default.createElement(
-            'div',
-            { className: 'card-action-entry' },
-            _react2.default.createElement(
-                'ul',
-                { className: 'inline-list-grid align-center' },
-                _react2.default.createElement(
-                    'li',
-                    null,
-                    _react2.default.createElement(
-                        'ul',
-                        { className: 'inline-list-items no-bullet gray-light-text text-sm' },
-                        _react2.default.createElement(
-                            'li',
-                            null,
-                            _react2.default.createElement(
-                                'a',
-                                null,
-                                _react2.default.createElement('i', { className: 'mdi mdi-thumb-up-outline mdi-18 gutter-right vcenter' })
-                            ),
-                            _react2.default.createElement(
-                                'span',
-                                null,
-                                '546'
-                            )
-                        ),
-                        _react2.default.createElement(
-                            'li',
-                            null,
-                            _react2.default.createElement(
-                                'a',
-                                null,
-                                _react2.default.createElement('i', { className: 'mdi mdi-thumb-down-outline mdi-18 gutter-right vcenter' })
-                            ),
-                            _react2.default.createElement(
-                                'span',
-                                null,
-                                '21'
-                            )
-                        ),
-                        _react2.default.createElement(
-                            'li',
-                            null,
-                            _react2.default.createElement(
-                                'a',
-                                null,
-                                _react2.default.createElement('i', { className: 'mdi mdi-comment-outline mdi-18 gutter-right vcenter' })
-                            ),
-                            _react2.default.createElement(
-                                'span',
-                                null,
-                                '23'
-                            )
-                        )
-                    )
-                ),
-                _react2.default.createElement(
-                    'li',
-                    null,
-                    _react2.default.createElement(
-                        'ul',
-                        { className: 'inline-list-items no-bullet gray-light-text text-right' },
-                        _react2.default.createElement(
-                            'li',
-                            null,
-                            _react2.default.createElement(
-                                'a',
-                                null,
-                                _react2.default.createElement('i', { className: 'mdi mdi-share mdi-24 vcenter' })
-                            )
-                        )
-                    )
-                )
-            )
         )
     );
 };
@@ -77821,6 +77746,10 @@ var _redux = require('redux');
 
 var _wall = require('../../../stores/wall');
 
+var _misc = require('../../../helpers/misc');
+
+var _misc2 = _interopRequireDefault(_misc);
+
 var _form = require('../../containers/form');
 
 var _form2 = _interopRequireDefault(_form);
@@ -77881,7 +77810,9 @@ var FormPost = function (_Component) {
         value: function render() {
             var _this2 = this;
 
-            var style = this.props.style;
+            var _props = this.props,
+                style = _props.style,
+                ownerData = _props.ownerData;
 
 
             return _react2.default.createElement(
@@ -77907,7 +77838,7 @@ var FormPost = function (_Component) {
                                     _react2.default.createElement(
                                         'li',
                                         { className: 'has-image' },
-                                        _react2.default.createElement('img', { src: 'http://via.placeholder.com/200x200', alt: '@Nickname', className: 'rounded-img size40' })
+                                        _react2.default.createElement('img', { src: ownerData.imagenUsuario, alt: _misc2.default.strToNickname(ownerData.nicknameUsuario), className: 'rounded-img size40' })
                                     ),
                                     _react2.default.createElement(
                                         'li',
@@ -77915,7 +77846,7 @@ var FormPost = function (_Component) {
                                         _react2.default.createElement(
                                             'span',
                                             { className: 'text-md' },
-                                            'Ra\xFAl G\xF3mez'
+                                            ownerData.nombreUsuario
                                         )
                                     )
                                 )
@@ -78009,13 +77940,19 @@ FormPost.defaultProps = {
     channelUrl: ''
 };
 
+var mapStateToProps = function mapStateToProps(state) {
+    return {
+        ownerData: state.session.user
+    };
+};
+
 var mapDispatchToProps = function mapDispatchToProps(dispatch) {
     return (0, _redux.bindActionCreators)(_wall.actionCreators, dispatch);
 };
 
-exports.default = (0, _reactRedux.connect)(null, mapDispatchToProps)(FormPost);
+exports.default = (0, _reactRedux.connect)(mapStateToProps, mapDispatchToProps)(FormPost);
 
-},{"../../../stores/wall":506,"../../containers/form":470,"prop-types":244,"react":448,"react-redux":389,"redux":456}],484:[function(require,module,exports){
+},{"../../../helpers/misc":487,"../../../stores/wall":506,"../../containers/form":470,"prop-types":244,"react":448,"react-redux":389,"redux":456}],484:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
