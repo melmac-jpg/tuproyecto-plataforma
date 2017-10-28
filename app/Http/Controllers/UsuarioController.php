@@ -9,7 +9,7 @@ use Artisaninweb\SoapWrapper\SoapWrapper;
 
 use Custom\RedCoomeva;
 
-use App\Usuario, App\RegistroSesion, App\Estado, App\UsuarioInstitucion, App\RolUsuarioInstitucion, App\RolInstitucion, App\Persona, App\Entidad, App\DatoEntidad, App\ClaseEmprendimiento, App\PrivacidadContenido, App\Rol, App\Institucion;
+use App\Usuario, App\RegistroSesion, App\Estado, App\UsuarioInstitucion, App\RolUsuarioInstitucion, App\RolInstitucion, App\Persona, App\Entidad, App\DatoEntidad, App\ClaseEmprendimiento, App\PrivacidadContenido, App\Rol, App\Institucion, App\Canal, App\CategoriaCanal;
 
 use TuProyecto, Request, Redirect, View, Response, Auth, App, Input, DB, Session, Validator, Log, Cache, Config;
 
@@ -286,7 +286,10 @@ class UsuarioController extends Controller {
 	public function channelschoice()
 	{
 		// return redirect( RegistroSesion::getInstitutionHome() );
-		return view('core.middleware.channels');
+		$data = [];
+		$data['channels'] = Canal::getChannels();
+		$data['categories'] = CategoriaCanal::getCategories();
+		return view('core.middleware.channels', $data);
 	}
 
 	/**
