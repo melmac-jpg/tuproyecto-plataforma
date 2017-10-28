@@ -39,6 +39,7 @@ return [
 		'mycontent' => 'Mi contenido',
 		'main' => 'Principal',
 		'remove' => 'Eliminar emprendimiento',
+		'businessmodel' => 'Modelo de negocio',
 
 		'project' => [
 			'stage' => 'Etapa',

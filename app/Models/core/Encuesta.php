@@ -121,17 +121,24 @@ class Encuesta extends Model {
 	 *
 	 * @return Encuesta
 	 */
-   	public static function getSurveyRegister()
+   	public static function getSurveyApplication($module, Usuario $user = null)
    	{
-   		return Encuesta::join('core.encuesta_institucion', function($join) {
+   		$query = Encuesta::join('core.encuesta_institucion', function($join) {
 				$join->on('encuesta_institucion.codigo_encuesta', '=', 'encuesta.codigo_encuesta')
 					->where('encuesta_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
 					->where('encuesta_institucion.codigo_estado', '=', Estado::getState('active'));
 	        })
 			->join('core.lugar_aplicacion', 'encuesta_institucion.codigo_lugar_aplicacion', '=', 'lugar_aplicacion.codigo_lugar_aplicacion')
-   			->where('codigo_modulo', Modulo::getModule('register'))
-			->where('lugar_aplicacion.codigo_estado', Estado::getState('active'))
-			->first();
+   			->where('lugar_aplicacion.codigo_modulo', $module)
+			->where('lugar_aplicacion.codigo_estado', Estado::getState('active'));
+
+		if($user instanceof Usuario) {
+			$query->leftJoin('core.usuario_encuesta', function($join) use($user) {
+				$join->on('encuesta.codigo_encuesta', '=', 'usuario_encuesta.codigo_encuesta')
+					->where('usuario_encuesta.codigo_usuario', '=', $user->codigo_usuario);
+			});
+		}
+		return $query->first();
    	}
 
    	public static function buildSurvey(Encuesta $survey, $userSurvey = null, $arAnswers = null)
@@ -441,7 +448,7 @@ class Encuesta extends Model {
 			$surveyInstitution = $this->encuesta_institucion()->join('core.lugar_aplicacion', 'lugar_aplicacion.codigo_lugar_aplicacion', '=', 'encuesta_institucion.codigo_lugar_aplicacion')->where('codigo_institucion', RegistroSesion::getInstitution())->where('codigo_recurso', $codigo_convocatoria)->where('codigo_modulo', Modulo::getModule('calls'))->first();
 		}else{
 			// Default register
-			$surveyInstitution = $this->encuesta_institucion()->join('core.lugar_aplicacion', 'lugar_aplicacion.codigo_lugar_aplicacion', '=', 'encuesta_institucion.codigo_lugar_aplicacion')->where('codigo_institucion', RegistroSesion::getInstitution())->where('codigo_recurso', RegistroSesion::getInstitution())->where('codigo_modulo', Modulo::getModule('register'))->first();
+			$surveyInstitution = $this->encuesta_institucion()->join('core.lugar_aplicacion', 'lugar_aplicacion.codigo_lugar_aplicacion', '=', 'encuesta_institucion.codigo_lugar_aplicacion')->where('codigo_institucion', RegistroSesion::getInstitution())->where('codigo_recurso', RegistroSesion::getInstitution())->where('codigo_modulo', Modulo::getModule( $request->module ))->first();
 		}
 
 		// Set module and resource

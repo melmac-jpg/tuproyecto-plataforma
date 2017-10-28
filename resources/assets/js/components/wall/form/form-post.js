@@ -22,22 +22,29 @@ class FormPost extends Component {
 
     handleClose(e) {
         e.preventDefault();
+        e.stopPropagation();
 
         if(typeof this.props.onClose !== 'function') return false;
 
-        this.props.onClose(e);
+        this.props.onClose();
     }
 
     handleSubmit(e) {
         e.preventDefault();
 
-        this.props.storeEntry( this.nodeForm.id );
+        this.props.storeEntry( this.nodeForm.id, {
+            url_canal: this.props.channelUrl
+        });
+
+        this.props.onClose();
     }
 
     render() {
+        const { style } = this.props;
+
         return(
-            <Form id="form_publish_post" onSubmit={this.handleSubmit} formRef={node => { this.nodeForm = node; }}>
-                <div className="card-form">
+            <Form id="form_publish_post" onSubmit={this.handleSubmit} formRef={node => { this.nodeForm = node; }} style={style}>
+                <div className="card-form" style={{marginTop: 0}}>
                     <div className="card-content">
                         <div className="row">
                             <div className="mobile-6 columns">
@@ -93,7 +100,12 @@ class FormPost extends Component {
 
 FormPost.propTypes = {
     storeEntry: PropTypes.func.isRequired,
-    onClose: PropTypes.func
+    onClose: PropTypes.func,
+    channelUrl: PropTypes.string
+};
+
+FormPost.defaultProps = {
+    channelUrl: ''
 };
 
 const mapDispatchToProps = dispatch => bindActionCreators(actionCreators, dispatch);

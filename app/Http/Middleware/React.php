@@ -110,6 +110,7 @@ class React
 		try {
 			$data = $this->view->getData();
 			$data['session']['csrftoken'] = csrf_token();
+			$data['session']['rooturl'] = url('/');
 			if( $this->auth->check() ) {
 				$data['session']['user'] = $this->user();
 			}
@@ -168,7 +169,8 @@ class React
 			'codigo_usuario' => $user->codigo_usuario,
 			'nombre_usuario' => "$user->nombre_usuario {$user->persona->primer_apellido_persona}",
 			'nickname_usuario' => $user->nickname_usuario,
-			'imagen_usuario' => $user->imagen_usuario
+			'imagen_usuario' => $user->imagen_usuario,
+			'usuario_confirmado' => $user->usuario_confirmado
 		];
 	}
 }

@@ -125,8 +125,8 @@
 
 		<div class="row">
 			<div class="small-6 columns input-field">
-				<input disabled type="text" name="correo_electronico" id="correo_electronico" value="<%- correo_electronico %>">
-				<label for="correo_electronico">E-mail:</label>
+				<label><%- correo_electronico %></label>
+				<label class="active">E-mail</label>
 			</div>
 			<div class="small-4 columns input-field">
 				<input type="text" name="direccion_usuario" id="direccion_usuario" value="<%- direccion_usuario %>">
@@ -172,8 +172,8 @@
 
 		<div class="row">
 			<div class="small-6 columns input-field">
-				<input type="text" name="identificacion_usuario" id="identificacion_usuario" value="<%- identificacion_usuario %>">
-				<label for="identificacion_usuario">Número de identificación</label>
+				<label><%- identificacion_usuario %></label>
+				<label class="active">Número de identificación</label>
 			</div>
 		</div>
 

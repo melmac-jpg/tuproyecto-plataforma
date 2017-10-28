@@ -288,6 +288,7 @@ body {
 		@extend %registration-process-main !optional;
 		@extend %registration-mail-confirmation !optional;
 		@extend %registration-general-info !optional;
+		@extend %registration-community-channels !optional;
 	}
 
 
@@ -315,4 +316,5 @@ body {
 	@extend %reset-form !optional;
 	@extend %deactivation-account-form !optional;
 	@extend %general-middleware !optional;
+	@extend %verify-account !optional;
 }

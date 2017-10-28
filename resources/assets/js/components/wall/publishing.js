@@ -1,6 +1,6 @@
 // resources/assets/js/components/wall/publishing.js
 import React, { Component } from 'react';
-import { Route, Link, withRouter, Switch } from 'react-router-dom';
+import { Route, Link, Switch } from 'react-router-dom';
 
 // app componenets
 import ChoosePublishing from './form/choose-publishing';
@@ -32,96 +32,55 @@ const SwitchForm = ({ match, history, location, ...props }) => {
     }
 };
 
-class Publishing extends Component {
-    constructor(props) {
-        super(props);
+const Publishing = ({ match, location, history }) => {
 
-        // initial attributes
-        this.unlistenHistory = null;
-
-        // initial state
-        this.state = {
-            location: props.location
+    const handleBack = (e) => {
+        if(e) {
+            e.preventDefault;
+            e.stopPropagation();
         }
-        // bind event handlers
-        this.handleHistory = this.handleHistory.bind(this);
-        this.handleBack = this.handleBack.bind(this);
-    }
-
-    componentDidMount() {
-        const { history } = this.props;
-
-        if(history && typeof history.listen === 'function') {
-            this.unlistenHistory = history.listen(this.handleHistory);
-        }
-    }
-
-    componentWillUnmount() {
-        this.unlistenHistory();
-    }
-
-    handleHistory(location, action) {
-        if(this.props.location !== location) {
-            this.setState({
-                location: location
-            });
-        }
-    }
-
-    handleBack(e) {
-        e.preventDefault();
-        e.stopPropagation();
-
-        const { history, match } = this.props;
 
         history.replace(`${match.url}`);
     }
 
-    render() {
-        const { match, location } = this.props;
-        const { location:stateLocation } = this.state;
 
-        const isModal = !!(
-            stateLocation.state &&
-            stateLocation.state.modal &&
-            stateLocation !== location
-        )
+    const isModal = !!(
+        location.state &&
+        location.state.modal
+    );
 
-        return(
-            <section className="content-chosen-publishing">
-                <div className="" style={styles.choosingBox}>
-                    <Switch location={stateLocation}>
-                        <Route path={`${match.url}`} exact render={ButtonPublishing} />
-                        { isModal ?
-                            <Route path={`${match.url}/create`} exact render={props => (
-                                <ChoosePublishing onClose={this.handleBack} {...props} />
-                            )} />
-                            :
-                            null
-                        }
-                        { isModal ?
-                            <Route path={`${match.url}/create/:formPublish`} render={props => (
-                                <SwitchForm onClose={this.handleBack} {...props} />
-                            )} />
-                            :
-                            null
-                        }
-                    </Switch>
-                </div>
-
+    return(
+        <section className="content-chosen-publishing">
+            <Switch>
                 { isModal ?
-                    (<Route path={`${match.url}/create`} location={stateLocation} render={() => <span
-                        className="overlight"
-                        style={styles.overlight}
-                        onClick={this.handleBack}
-                    />} />)
+                    <Route path={`${match.url}/create/:formPublish`} render={props => (
+                        <SwitchForm onClose={handleBack} channelUrl={match.params.channel} style={styles.choosingBox} {...props} />
+                    )} />
                     :
                     null
                 }
-            </section>
-        );
-    }
-}
+                { isModal ?
+                    <Route path={`${match.url}/create`} render={props => (
+                        <ChoosePublishing onClose={handleBack} style={styles.choosingBox} {...props} />
+                    )} />
+                    :
+                    null
+                }
+                <Route path={`${match.url}`} render={ButtonPublishing} />
+            </Switch>
+
+            { isModal ?
+                (<Route path={`${match.url}/create`} render={() => <span
+                    className="overlight"
+                    style={styles.overlight}
+                    onClick={handleBack}
+                />} />)
+                :
+                null
+            }
+        </section>
+    );
+};
 
 // styles for component
 const styles = {
@@ -141,4 +100,4 @@ const styles = {
     }
 }
 
-export default withRouter(Publishing)
+export default Publishing

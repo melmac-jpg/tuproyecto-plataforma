@@ -14,7 +14,7 @@ use Zizaco\Entrust\Traits\EntrustUserTrait;
 
 use TuProyecto, SendEmail;
 
-use Cookie, Config, DB, Auth, Lang, Input, App, Validator, Hash, URL, Log;
+use Cookie, Cache, Config, DB, Auth, Lang, Input, App, Validator, Hash, URL, Log;
 
 use App\Models;
 
@@ -555,12 +555,21 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
    	{
    		// Mail notification
 		$data = [];
-		$data['_template'] = 'emails.user.confirmmail';
+		switch (RegistroSesion::getInstitution()) {
+			case Institucion::getInstitution('redcoo'):
+				$data['_template'] = 'emails.custom.redcoo.confirmmail';
+				break;
+
+			default:
+				$data['_template'] = 'emails.user.confirmmail';
+				$data['body'] = trans('app.confirm.mail.body');
+				break;
+		}
+
 		$data['_subject'] = trans('app.confirm.mail.subject');
 		$data['_to'] = $this->correo_electronico;
 		$data['_url_action'] = URL::route('usuario.confirmacion', ['email' => TuProyecto::encryptSrcParams([$this->correo_electronico])], false);
 
-		$data['body'] = trans('app.confirm.mail.body');
 		SendEmail::notification($data);
    	}
 
@@ -728,172 +737,168 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
        return $this->belongsToMany('App\Adjunto', 'core.adjunto_usuario', 'codigo_usuario', 'codigo_adjunto');
     }
 
-    /**
-     * Many-to-Many relations with Role.
-     *
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany
-     */
-    public function roles()
-    {
-   		return $this->belongsToMany(config('entrust.role'), config('entrust.role_user_table'), 'user_id', 'role_id')
-   			->where('codigo_institucion', '=', RegistroSesion::getInstitution());
-    }
+	/**
+	 * Many-to-Many relations with Role.
+	 *
+	 * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany
+	 */
+	public function roles()
+	{
+		return $this->belongsToMany(config('entrust.role'), config('entrust.role_user_table'), 'user_id', 'role_id')
+			->where('codigo_institucion', '=', RegistroSesion::getInstitution());
+	}
 
-        /**
-     * Check if user has a permission by its name.
-     *
-     * @param string|array $permission Permission string or array of permissions.
-     * @param bool         $requireAll All permissions in the array are required.
-     *
-     * @return bool
-     */
-    public function can($permission, $module = null, $requireAll = false)
-    {
-        if (is_array($permission)) {
-            foreach ($permission as $permName) {
-                $hasPerm = $this->can($permName);
+	//Big block of caching functionality.
+	public function cachedRoles()
+	{
+		$userPrimaryKey = $this->primaryKey;
+		$cacheKey = "entrust_roles_for_user_{$this->$userPrimaryKey}_".RegistroSesion::getInstitution();
+		return Cache::tags(Config::get('entrust.role_user_table'))->remember($cacheKey, Config::get('cache.ttl'), function () {
+			return $this->roles()->get();
+		});
+	}
 
-                if ($hasPerm && !$requireAll) {
-                    return true;
-                } elseif (!$hasPerm && $requireAll) {
-                    return false;
-                }
-            }
+	/**
+	 * Checks role(s) and permission(s).
+	 *
+	 * @param string|array $roles       Array of roles or comma separated string
+	 * @param string|array $permissions Array of permissions or comma separated string.
+	 * @param array        $options     validate_all (true|false) or return_type (boolean|array|both)
+	 *
+	 * @throws \InvalidArgumentException
+	 *
+	 * @return array|bool
+	 */
+	public function ability($roles, $permissions, $options = [])
+	{
+		// Convert string to array if that's what is passed in.
+		if (!is_array($roles)) {
+			$roles = explode(',', $roles);
+		}
+		if (!is_array($permissions)) {
+			$permissions = explode(',', $permissions);
+		}
 
-            // If we've made it this far and $requireAll is FALSE, then NONE of the perms were found
-            // If we've made it this far and $requireAll is TRUE, then ALL of the perms were found.
-            // Return the value of $requireAll;
-            return $requireAll;
-        } else {
-            foreach ($this->roles as $role) {
-                // Validate against the Permission table
+		// Set up default values and validate options.
+		if (!isset($options['validate_all'])) {
+			$options['validate_all'] = false;
+		} else {
+			if ($options['validate_all'] !== true && $options['validate_all'] !== false) {
+				throw new InvalidArgumentException();
+			}
+		}
+		if (!isset($options['return_type'])) {
+			$options['return_type'] = 'boolean';
+		} else {
+			if ($options['return_type'] != 'boolean' &&
+				$options['return_type'] != 'array' &&
+				$options['return_type'] != 'both') {
+				throw new InvalidArgumentException();
+			}
+		}
 
-                $query = $role->perms();
-                if(!is_null($module)) {
-                	$query->where('url_modulo', $module);
-                }
-                $perms = $query->get();
-                foreach ($perms as $perm) {
-                    if ($perm->name == $permission) {
-                        return true;
-                    }
-                }
-            }
-        }
+		// Loop through roles and permissions and check each.
+		$checkedRoles = [];
+		$checkedPermissions = [];
+		foreach ($roles as $role) {
+			$checkedRoles[$role] = $this->hasRole($role);
+		}
+		foreach ($permissions as $permission) {
+			$checkedPermissions[$permission] = $this->can($permission, isset($options['module']) ? $options['module'] : null);
+		}
 
-        return false;
-    }
+		// If validate all and there is a false in either
+		// Check that if validate all, then there should not be any false.
+		// Check that if not validate all, there must be at least one true.
+		if(($options['validate_all'] && !(in_array(false,$checkedRoles) || in_array(false,$checkedPermissions))) ||
+			(!$options['validate_all'] && (in_array(true,$checkedRoles) || in_array(true,$checkedPermissions)))) {
+			$validateAll = true;
+		} else {
+			$validateAll = false;
+		}
 
-    /**
-     * Checks role(s) and permission(s).
-     *
-     * @param string|array $roles       Array of roles or comma separated string
-     * @param string|array $permissions Array of permissions or comma separated string.
-     * @param array        $options     validate_all (true|false) or return_type (boolean|array|both)
-     *
-     * @throws \InvalidArgumentException
-     *
-     * @return array|bool
-     */
-    public function ability($roles, $permissions, $options = [])
-    {
-        // Convert string to array if that's what is passed in.
-        if (!is_array($roles)) {
-            $roles = explode(',', $roles);
-        }
-        if (!is_array($permissions)) {
-            $permissions = explode(',', $permissions);
-        }
+		// Return based on option
+		if ($options['return_type'] == 'boolean') {
+			return $validateAll;
+		} elseif ($options['return_type'] == 'array') {
+			return ['roles' => $checkedRoles, 'permissions' => $checkedPermissions];
+		} else {
+			return [$validateAll, ['roles' => $checkedRoles, 'permissions' => $checkedPermissions]];
+		}
+	}
 
-        // Set up default values and validate options.
-        if (!isset($options['validate_all'])) {
-            $options['validate_all'] = false;
-        } else {
-            if ($options['validate_all'] !== true && $options['validate_all'] !== false) {
-                throw new InvalidArgumentException();
-            }
-        }
-        if (!isset($options['return_type'])) {
-            $options['return_type'] = 'boolean';
-        } else {
-            if ($options['return_type'] != 'boolean' &&
-                $options['return_type'] != 'array' &&
-                $options['return_type'] != 'both') {
-                throw new InvalidArgumentException();
-            }
-        }
+	/**
+	 * Check if user has a permission by its name.
+	 *
+	 * @param string|array $permission Permission string or array of permissions.
+	 * @param bool         $requireAll All permissions in the array are required.
+	 *
+	 * @return bool
+	 */
+	public function can($permission, $module = null, $requireAll = false)
+	{
+		if (is_array($permission)) {
+			foreach ($permission as $permName) {
+				$hasPerm = $this->can($permName, $module);
 
-        // Loop through roles and permissions and check each.
-        $checkedRoles = [];
-        $checkedPermissions = [];
-        foreach ($roles as $role) {
-            $checkedRoles[$role] = $this->hasRole($role);
-        }
-        foreach ($permissions as $permission) {
-            $checkedPermissions[$permission] = $this->can($permission, isset($options['module']) ? $options['module'] : null);
-        }
+				if ($hasPerm && !$requireAll) {
+					return true;
+				} elseif (!$hasPerm && $requireAll) {
+					return false;
+				}
+			}
 
-        // If validate all and there is a false in either
-        // Check that if validate all, then there should not be any false.
-        // Check that if not validate all, there must be at least one true.
-        if(($options['validate_all'] && !(in_array(false,$checkedRoles) || in_array(false,$checkedPermissions))) ||
-            (!$options['validate_all'] && (in_array(true,$checkedRoles) || in_array(true,$checkedPermissions)))) {
-            $validateAll = true;
-        } else {
-            $validateAll = false;
-        }
+			// If we've made it this far and $requireAll is FALSE, then NONE of the perms were found
+			// If we've made it this far and $requireAll is TRUE, then ALL of the perms were found.
+			// Return the value of $requireAll;
+			return $requireAll;
+		} else {
+			foreach ($this->cachedRoles() as $role) {
+				// Validate against the Permission table
+				foreach ($role->cachedPermissions($module) as $perm) {
+					if (str_is( $permission, $perm->name) ) {
+						return true;
+					}
+				}
+			}
+		}
 
-        // Return based on option
-        if ($options['return_type'] == 'boolean') {
-            return $validateAll;
-        } elseif ($options['return_type'] == 'array') {
-            return ['roles' => $checkedRoles, 'permissions' => $checkedPermissions];
-        } else {
-            return [$validateAll, ['roles' => $checkedRoles, 'permissions' => $checkedPermissions]];
-        }
+		return false;
+	}
 
-    }
+	/**
+	 * Alias to eloquent many-to-many relation's attach() method.
+	 *
+	 * @param mixed $role
+	 */
+	public function attachRole($role)
+	{
+		if(is_object($role)) {
+			$role = $role->getKey();
+		}
 
-    /**
-     * Alias to eloquent many-to-many relation's attach() method.
-     *
-     * @param mixed $role
-     */
-    public function attachRole($role)
-    {
-        if(is_object($role)) {
-            $role = $role->getKey();
-        }
+		if(is_array($role)) {
+			$role = $role['id'];
+		}
 
-        if(is_array($role)) {
-            $role = $role['id'];
-        }
+		$this->roles()->attach($role, ['codigo_institucion' => RegistroSesion::getInstitution()]);
+	}
 
-        $roleUser = RolUsuario::where('role_id', $role)->where('user_id', $this->codigo_usuario)->where('codigo_institucion', RegistroSesion::getInstitution())->first();
-        if(!$roleUser instanceof RolUsuario) {
-	        $roleUser = new RolUsuario();
-	        $roleUser->role_id = $role;
-	        $roleUser->user_id = $this->codigo_usuario;
-	        $roleUser->codigo_institucion = RegistroSesion::getInstitution();
-	        $roleUser->save();
-	  	}
-    }
+	/**
+	 * Alias to eloquent many-to-many relation's detach() method.
+	 *
+	 * @param mixed $role
+	 */
+	public function detachRole($role)
+	{
+		if (is_object($role)) {
+			$role = $role->getKey();
+		}
 
-    /**
-     * Alias to eloquent many-to-many relation's detach() method.
-     *
-     * @param mixed $role
-     */
-    public function detachRole($role)
-    {
-        if (is_object($role)) {
-            $role = $role->getKey();
-        }
+		if (is_array($role)) {
+			$role = $role['id'];
+		}
 
-        if (is_array($role)) {
-            $role = $role['id'];
-        }
-
-        RolUsuario::where('role_id', $role)->where('user_id', $this->codigo_usuario)->where('codigo_institucion', RegistroSesion::getInstitution())->delete();
-    }
+		$this->roles()->detach($role, ['codigo_institucion' => RegistroSesion::getInstitution()]);
+	}
 }

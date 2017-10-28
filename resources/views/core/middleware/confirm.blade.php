@@ -35,7 +35,7 @@
 									</div>
 								</div>
 
-								{!! Form::submit('REENVIAR MENSAJE DE CONFIRMACIÓN', ['class' => 'registration-confirm-email-button button small btn-shadow radius btn-resetc']) !!}
+								{!! Form::submit('REENVIAR MENSAJE DE CONFIRMACIÓN', ['class' => 'registration-confirm-email-button button small radius btn-resetc']) !!}
 							{!! Form::close() !!}
 						</div>
 					</div>

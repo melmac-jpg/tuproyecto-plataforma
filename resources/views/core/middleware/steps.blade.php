@@ -5,8 +5,8 @@
 	<div class="row">
 		<div class="mobile-12 columns">
 			<div class="card">
-			    <div class="card-content">
-			      <h3 class="registration-process-title">Crea tu perfil en dos pasos</h3>
+			    <div class="card-content registration-user-header white-bg">
+			      <h3 class="registration-process-title">Crea tu perfil en cuatro pasos</h3>
 			    </div>
 			    <div class="card-tabs registration-process-menu">
 			      <ul class="tabs tabs-fixed-width" data-tab>
@@ -17,22 +17,22 @@
 			        </li>
 			        <li class="tab tab-title {{ in_array($step, ['profile']) ? 'active' : 'disabled' }}">
 			        	<a href="{{ route('step.perfil') }}" class="registration-menu-item {{ in_array($step, ['profile']) ? 'active' : '' }}">
-			        		<span class="registration-circle-number icon-circle"><i class="registration-steps-number {{ in_array($step, ['profile']) ? 'registration-active' : '' }} number-2"></i></span>EDITA TU PERFIL
+			        		<span class="registration-circle-number icon-circle"><i class="registration-steps-number {{ in_array($step, ['profile']) ? 'registration-active' : ( in_array($step, ['confirmation']) ? '' : 'registration-check') }} number-2"></i></span>EDITA TU PERFIL
 			        	</a>
 			        </li>
-			        {{-- <li class="tab tab-title">
-			        	<a class="registration-menu-item" href="#social-community-channels">
-			        		<span class="registration-circle-number icon-circle"><i class="registration-steps-number number-3"></i></span>ELIGE TUS CANALES
+			        <li class="tab tab-title {{ in_array($step, ['entity']) ? 'active' : 'disabled' }}">
+			        	<a href="{{ route('step.entidad') }}" class="registration-menu-item {{ in_array($step, ['entity']) ? 'active' : '' }}">
+			        		<span class="registration-circle-number icon-circle"><i class="registration-steps-number {{ in_array($step, ['entity']) ? 'registration-active' : ( in_array($step, ['confirmation', 'profile']) ? '' : 'registration-check') }} number-3"></i></span>CREA UNA ENTIDAD
 			        	</a>
 			        </li>
-			        <li class="tab tab-title">
-			        	<a class="registration-menu-item" href="#entity-creation">
-			        		<span class="registration-circle-number icon-circle"><i class="registration-steps-number number-4"></i></span>CREA UNA ENTIDAD
+			        <li class="tab tab-title {{ in_array($step, ['channels']) ? 'active' : 'disabled' }}">
+			        	<a href="{{ route('step.canales') }}" class="registration-menu-item {{ in_array($step, ['channels']) ? 'active' : '' }}">
+			        		<span class="registration-circle-number icon-circle"><i class="registration-steps-number {{ in_array($step, ['channels']) ? 'registration-active' : '' }} number-4"></i></span>ELIGE TUS CANALES
 			        	</a>
-			        </li> --}}
+			        </li>
 			      </ul>
 			    </div>
-			    <div class="card-content tabs-content grey lighten-4">
+			    <div class="card-content registration-user-content tabs-content lighten-4">
 			    	@yield('step')
 			    </div>
 			  </div>

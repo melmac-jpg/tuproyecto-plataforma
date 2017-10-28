@@ -4059,6 +4059,7 @@ app || (app = {});
             'id': 0,
             'codigo_persona': 0,
             'nickname_usuario': '',
+            'tipo_identificacion_usuario': '',
             'identificacion_usuario': '',
             'nombre_usuario': '',
             'primer_apellido_persona': '',
@@ -4066,6 +4067,7 @@ app || (app = {});
             'fecha_nacimiento_usuario': '',
             'codigo_ciudad': 0,
             'codigo_usuario_institucion': 0,
+            'codigo_nivel_educacion': '',
             'codigo_especialidad': 0,
             'rol_usuario_institucion': '',
             'nombre_ciudad': '',
@@ -4097,7 +4099,7 @@ app || (app = {});
             'tipo_usuario': 0,
             'forma_ayuda_mentoria': '',
             'stage_mentoring': 0,
-            'codigo_especialidad': 0
+            'codigo_especialidad': 0,
         },
 
         /**
@@ -32410,7 +32412,7 @@ app || (app = {});
         * change user calendar
         */
         onChangeCalendar: function  (e) {
-            
+
             // this.$calendarUser.fullCalendar('');
         },
 
@@ -32494,7 +32496,7 @@ app || (app = {});
                     end: calendar.moment( calEvent.end ).format('YYYY-MM-DD HH:mm')
                 });
                 this.renderEventEdit(attrsSchedule, calEvent);
-                
+
             }else if( calEvent.className.indexOf('disabled') === -1 ){
                 this.renderEventShedule(attrsSchedule, calEvent);
             }
@@ -32776,16 +32778,16 @@ app || (app = {});
                 'speedClose': 500
             };
 
-            var _this = this; 
-            this.render = _.wrap(this.render, function(render) { 
+            var _this = this;
+            this.render = _.wrap(this.render, function(render) {
 
                 _this.trigger('beforeRender');
 
-                render(); 
+                render();
 
                 _this.trigger('afterRender');
 
-                return _this; 
+                return _this;
             });
 
             // Events Listener
@@ -32819,6 +32821,8 @@ app || (app = {});
             if( typeof window.initComponent.chosenTrigger == 'function' )
                 window.initComponent.chosenTrigger();
 
+            if( _.has($.fn, 'select2') && typeof window.initComponent.select2Trigger == 'function' )
+                window.initComponent.select2Trigger();
 
             if( _.has($.fn, 'foundation') ){
                 this.$el.foundation('abide');
@@ -32939,13 +32943,14 @@ app || (app = {});
             var typeEvent = $(e.currentTarget).find('option:selected').val();
 
             if( window._tp.typeEvent['mentoring'] == typeEvent ) {
-                this.$('.can-readonly-field :input').prop('readonly', true)
-                                                    .val(function (indx, val) {
-                                                        return $(this).attr('area-default');
-                                                    });
+                this.$('.can-readonly-field').addClass('hidesoft');
+                this.$('.can-readonly-field :input').prop('required', false);
+                                                    // .val('');
             }else {
-                this.$('.can-readonly-field :input').prop('readonly', false)
-                                                    .val('');
+                this.$('.can-readonly-field').removeClass('hidesoft');
+                this.$('.can-readonly-field :input').prop('required', true);
+                // this.$('.can-readonly-field :input').prop('readonly', false)
+                                                    // .val('');
             }
         },
 
@@ -48223,7 +48228,7 @@ app || (app = {});
 
             return this;
         },
-        
+
         /**
         * post data by user confirm
         */
@@ -48244,8 +48249,8 @@ app || (app = {});
             window.Misc.removeSpinner({
                'wrap': this.$el,
                'direct': true
-            });     
-                   
+            });
+
             // response success or error
             var type = resp.success ? 'success' : 'alert',
                 text = resp.success ?
@@ -48293,16 +48298,13 @@ app || (app = {});
 
     app.StepProfileView = Backbone.View.extend({
 
-        el: '#confirm-profile-section',
+        el: '#general-user-info',
         template: _.template( ($('#step-profile-tpl').html() || '') ),
         templateEntity: _.template( ($('#step-profile-entity-tpl').html() || '') ),
         templateMainImg: _.template( ($('#main-image-profile-tpl').html() || '') ),
-        templateDetailClass: _.template( ($('#detail-class-tpl').html() || '') ),
-        templateClassComplementary: _.template( ($('#info-class-complementary-tpl').html() || '') ),
         events: {
         	'submit #form-step-profile': 'onStore',
             'click #change-image-step-profile': 'onChangeImage',
-            'change .choice-filter-class': 'onChangeClass',
             'change .change-nickname-profile': 'onChangeNickname'
         },
         parameters: {
@@ -48372,10 +48374,12 @@ app || (app = {});
                 this.model.idAttribute = 'codigo_usuario';
                 this.model.set({'codigo_usuario': this.model.get('codigo_usuario')},{'silent':true});
 
+                // return to url initial of model
+                this.model.returnToUrlRoot();
+
                 // reference to views
                 this.renderMainImage();
             }
-
         },
 
         /**
@@ -48686,20 +48690,7 @@ app || (app = {});
             _.extend( data, {'checkaccount': true, 'view': 'rol','fecha_nacimiento_usuario': [data.year, data.month, data.day].join('-')} );
 
             this.model.save( data, {patch: true, wait: true} );
-        },
-
-        onChangeClass: function (e) {
-            e.preventDefault();
-
-            var _this = this;
-            // _this.loadSpinner();
-
-            _this.$('#class-detail-container').html( _this.templateDetailClass({'typeclass': parseInt($(e.currentTarget).val()) }) );
-
-            _this.$('#class-complementary-container').html( _this.templateClassComplementary({'typeclass': parseInt($(e.currentTarget).val()) }) );
-
         }
-
    });
 
 })(jQuery, this, this.document);
@@ -56606,7 +56597,7 @@ app || (app = {});
             'discusion/:discusion': 'getDiscussion',
             'evaluacion/:evaluacion': 'getEvaluationProject',
             'evaluacion(/)(?*queryString)': 'getEvaluationProjectsMain',
-            'step/perfil/:user': 'getStepProfile',
+            'step/perfil': 'getStepProfile',
             'step/compromiso/:compromiso/edit': 'getCommitmentMiddleware'
         },
 
@@ -57711,20 +57702,19 @@ app || (app = {});
         * show step user profile view
         * @param String nickname
         */
-        getStepProfile: function (user) {
-
-            this.userProfileModel = new app.UserModel();
-            this.userProfileModel.idAttribute = 'codigo_usuario';
-            this.userProfileModel.set({'codigo_usuario': user}, {'silent':true});
+        getStepProfile: function () {
+            var userProfileModel = new app.UserModel();
+            userProfileModel.url = function () {
+                return window.Misc.urlFull( Route.route('usuario.auth') );
+            };
 
             if ( this.stepProfileView instanceof Backbone.View ){
                 this.stepProfileView.stopListening();
                 this.stepProfileView.undelegateEvents();
             }
 
-            this.stepProfileView = new app.StepProfileView( {model: this.userProfileModel } );
-
-            this.userProfileModel.fetch({data: {type:'encrypt'}});
+            this.stepProfileView = new app.StepProfileView( {model: userProfileModel } );
+            userProfileModel.fetch();
         },
 
         /**
@@ -60361,7 +60351,8 @@ var app = app || {};
                         valid_length = (required) ? (el.value.length > 0) : true,
                         el_validation = el_patterns[1].test(value) ? true : false;
 
-                    var valid = (!el_validation || !valid_length || !_.isBoolean(available)) ? false : available;
+                    available = _.isBoolean(available) ? available : true;
+                    var valid = (!el_validation || !valid_length) ? false : available;
                     if(!valid) {
                         $el.addClass('invalid');
                         $el.removeClass('valid');

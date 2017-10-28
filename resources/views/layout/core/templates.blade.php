@@ -1262,24 +1262,18 @@
 		</div>
 
 		<div class="row">
-			<div class="tablet-3 columns input-field">
-				<input type="text" name="identificacion_usuario" id="identificacion_usuario" value="<%- identificacion_usuario %>" required class="validate" pattern="number_positive">
-				<label for="identificacion_usuario">Nit (Sin dígito de verificación)</label>
+			<div class="tablet-6 columns input-field">
+				<input type="text" name="identificacion_usuario" id="identificacion_usuario" value="<%- identificacion_usuario %>" required class="validate" pattern="number_positive" maxLength="15">
+				<label for="identificacion_usuario" data-error="Ingrese únicamente caracteres numéricos">Nit (Sin dígito de verificación)</label>
 			</div>
-			<div class="tablet-3 columns input-field">
+			<div class="tablet-6 columns input-field">
 				<input type="text" name="nombre_usuario" id="nombre_usuario" value="<%- nombre_usuario %>" required pattern="[a-zA-Z]+" class="validate" length="80" maxlength="80">
 				<label for="nombre_usuario">Nombre</label>
 			</div>
-			<div class="tablet-3 columns input-field">
-				<select id="codigo_etapa_proyecto" name="codigo_etapa_proyecto" class="" required data-placeholder="Elige etapa" placeholder="Selecciona etapa">
-					<option value="" disabled selected>Selecciona etapa</option>
-					@foreach( App\EtapaProyecto::getStages() as $value)
-						<option value="{{ $value->codigo_etapa_proyecto }}" <%- codigo_etapa_proyecto == '{{ $value->codigo_etapa_proyecto }}' ? 'selected' : '' %> >{{ $value->nombre_etapa_proyecto }}</option>
-					@endforeach
-				</select>
-				<label>Etapa:</label>
-			</div>
-			<div class="tablet-3 columns input-field">
+		</div>
+
+		<div class="row">
+			<div class="tablet-6 columns input-field">
 				<select id="codigo_categoria_proyecto" name="codigo_categoria_proyecto" class="" data-placeholder="Selecciona industria" placeholder="Selecciona industria" required>
 					<option value="" disabled selected>Selecciona industria</option>
 					@foreach( App\CategoriaProyecto::getCategoriesList() as $value )
@@ -1287,6 +1281,15 @@
 					@endforeach
 				</select>
 				<label>Industria:</label>
+			</div>
+			<div class="tablet-6 columns input-field">
+				<select id="codigo_etapa_proyecto" name="codigo_etapa_proyecto" class="" required data-placeholder="Elige etapa" placeholder="Selecciona etapa">
+					<option value="" disabled selected>Selecciona etapa</option>
+					@foreach( App\EtapaProyecto::getStages() as $value)
+						<option value="{{ $value->codigo_etapa_proyecto }}" <%- codigo_etapa_proyecto == '{{ $value->codigo_etapa_proyecto }}' ? 'selected' : '' %> >{{ $value->nombre_etapa_proyecto }}</option>
+					@endforeach
+				</select>
+				<label>Etapa:</label>
 			</div>
 		</div>
 
@@ -1310,20 +1313,14 @@
 		</div>
 
 		<div class="row">
-			<div class="tablet-4 columns input-field">
+			<div class="tablet-12 columns input-field">
 				<input type="text" name="nombre_usuario" id="nombre_usuario" value="<%- nombre_usuario %>" required pattern="[a-zA-Z]+" class="validate" length="80" maxlength="80">
 				<label for="nombre_usuario">Nombre</label>
 			</div>
-			<div class="tablet-4 columns input-field">
-				<select id="codigo_etapa_proyecto" name="codigo_etapa_proyecto" class="" required data-placeholder="{{ transtp('entities.project.placeholder.stage') }}" placeholder="{{ transtp('entities.project.placeholder.stage') }}">
-					<option value="" disabled selected>{{ transtp('entities.project.placeholder.stage') }}</option>
-					@foreach( App\EtapaProyecto::getStages() as $value)
-						<option value="{{ $value->codigo_etapa_proyecto }}" <%- codigo_etapa_proyecto == '{{ $value->codigo_etapa_proyecto }}' ? 'selected' : '' %> >{{ $value->nombre_etapa_proyecto }}</option>
-					@endforeach
-				</select>
-				<label>{{ transtp('entities.project.stage') }}:</label>
-			</div>
-			<div class="tablet-4 columns input-field">
+		</div>
+
+		<div class="row">
+			<div class="tablet-6 columns input-field">
 				<select id="codigo_categoria_proyecto" name="codigo_categoria_proyecto" class="" data-placeholder="{{ transtp('entities.project.placeholder.industry') }}" placeholder="{{ transtp('entities.project.placeholder.industry') }}" required>
 					<option value="" disabled selected>{{ transtp('entities.project.placeholder.industry') }}</option>
 					@foreach( App\CategoriaProyecto::getCategoriesList() as $value )
@@ -1331,6 +1328,15 @@
 					@endforeach
 				</select>
 				<label>{{ transtp('entities.project.industry') }}:</label>
+			</div>
+			<div class="tablet-6 columns input-field">
+				<select id="codigo_etapa_proyecto" name="codigo_etapa_proyecto" class="" required data-placeholder="{{ transtp('entities.project.placeholder.stage') }}" placeholder="{{ transtp('entities.project.placeholder.stage') }}">
+					<option value="" disabled selected>{{ transtp('entities.project.placeholder.stage') }}</option>
+					@foreach( App\EtapaProyecto::getStages() as $value)
+						<option value="{{ $value->codigo_etapa_proyecto }}" <%- codigo_etapa_proyecto == '{{ $value->codigo_etapa_proyecto }}' ? 'selected' : '' %> >{{ $value->nombre_etapa_proyecto }}</option>
+					@endforeach
+				</select>
+				<label>{{ transtp('entities.project.stage') }}:</label>
 			</div>
 		</div>
 
