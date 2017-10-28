@@ -48815,6 +48815,41 @@ app || (app = {});
 })(jQuery, this, this.document);
 
 /**
+* Class StepChannelsView extends of Backbone View
+* @author TuProyecto || Desarrolladora : @dropecamargo
+* @link http://TuProyecto.com
+*/
+
+//Global App Backbone
+app || (app = {});
+
+(function ($, window, document, undefined) {
+
+    app.StepChannelsView = Backbone.View.extend({
+
+        el: '#general-user-info',
+        events: {
+            //
+        },
+        parameters: {
+           //
+        },
+
+        /**
+        * Constructor Method
+        */
+        initialize : function(opts) {
+            // extends parameters
+            if( opts.parameters !== undefined && _.isObject(opts.parameters) )
+                _.extend(this.parameters, opts.parameters);
+
+            console.log( 'initialize StepChannelsView' );
+        }
+   });
+
+})(jQuery, this, this.document);
+
+/**
 * Class FilterData extends of Backbone View
 * @author TuProyecto || Desarrollador : @krobing
 * @link http://TuProyecto.com
@@ -56717,6 +56752,7 @@ app || (app = {});
             'evaluacion(/)(?*queryString)': 'getEvaluationProjectsMain',
             'step/perfil': 'getStepProfile',
             'step/entidad': 'getStepEntity',
+            'step/canales': 'getStepChannels',
             'step/compromiso/:compromiso/edit': 'getCommitmentMiddleware'
         },
 
@@ -57838,7 +57874,6 @@ app || (app = {});
 
         /**
         * show step create entity view
-        * @param String nickname
         */
         getStepEntity: function () {
             // Instance create project view
@@ -57849,6 +57884,19 @@ app || (app = {});
                     'redirect': window.Misc.urlFull( Route.route('step.canales') )
                 }
             });
+        },
+
+        /**
+        * show step choice channels view
+        */
+        getStepChannels: function () {
+
+            if ( this.stepChannelsView instanceof Backbone.View ){
+                this.stepChannelsView.stopListening();
+                this.stepChannelsView.undelegateEvents();
+            }
+
+            this.stepChannelsView = new app.StepChannelsView({ });
         },
 
         /**

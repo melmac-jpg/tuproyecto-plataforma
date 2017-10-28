@@ -11,7 +11,7 @@ use Auth, Input, Validator, DB, App, Queue, Log, Lang, Entrust;
 
 use TuProyecto, MetaData, SendEmail;
 
-use App\Muro, App\Estado, App\Modulo, App\MuroInstitucion, App\RegistroSesion;
+use App\Muro, App\Estado, App\Modulo, App\MuroInstitucion, App\RegistroSesion, App\Canal;
 
 class MuroController extends Controller {
 
@@ -80,8 +80,12 @@ class MuroController extends Controller {
 		   			$muro->codigo_usuario = Auth::user()->codigo_usuario;
 
 		   			// Channel
-		   			if(Input::has('codigo_canal')) {
-		   				$muro->codigo_canal = Input::get('codigo_canal');
+		   			if(Input::has('url_canal')) {
+		   				$channel = Canal::where('url_canal', Input::get('url_canal'))->where('canal.codigo_institucion', RegistroSesion::getInstitution())->first();
+		   				if(!$channel instanceof Canal) {
+		   					throw new \Exception("No existe canal ".Input::get('url_canal'));
+		   				}
+		   				$muro->codigo_canal = $channel->codigo_canal;
 		   			}
 
 		   			if(Input::has('srcparams-user')) {

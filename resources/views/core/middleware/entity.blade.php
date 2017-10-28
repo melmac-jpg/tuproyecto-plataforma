@@ -6,7 +6,7 @@
 			<div class="small-12 tablet-4 columns">
 				<div class="registration-process-border">
 					<div class="reg-process-info-box">
-						<small class="reg-process-info-steps">PASO 4 DE 4</small>
+						<small class="reg-process-info-steps">PASO 3 DE 4</small>
 						<h5 class="reg-process-info-title">Crea una entidad</h5>
 						<p class="reg-process-info-text">Si tienes una empresa o un proyecto de emprendimiento, puedes empezar a crearlo ahora. si no, puedes omitir este paso y crearlo después.</p>
 					</div>
@@ -40,7 +40,6 @@
 								<a href="{{ route('step.canales') }}" type="button" class="registration-next-email-button right button small radius btn-resetc">CREAR DESPUÉS</a>
 							</div>
 						</div>
-
 					</div>
 				{!! Form::close() !!}
 			</div>

@@ -562,6 +562,7 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 
 			default:
 				$data['_template'] = 'emails.user.confirmmail';
+				$data['body'] = trans('app.confirm.mail.body');
 				break;
 		}
 
@@ -569,7 +570,6 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 		$data['_to'] = $this->correo_electronico;
 		$data['_url_action'] = URL::route('usuario.confirmacion', ['email' => TuProyecto::encryptSrcParams([$this->correo_electronico])], false);
 
-		$data['body'] = trans('app.confirm.mail.body');
 		SendEmail::notification($data);
    	}
 

@@ -285,7 +285,7 @@ class UsuarioController extends Controller {
 	 */
 	public function channelschoice()
 	{
-		return redirect( RegistroSesion::getInstitutionHome() );
+		// return redirect( RegistroSesion::getInstitutionHome() );
 		return view('core.middleware.channels');
 	}
 
