@@ -71,13 +71,18 @@ class MuroController extends Controller {
 
 				DB::beginTransaction();
 	        	try {
-					// Foro
+					// Wall
 					$muro->fill($data);
 					$muro->texto_muro = strip_tags(trim($muro->texto_muro),'<br><a>');
 					$muro->visibilidad_muro = Muro::getVisibility('public');
 					$muro->codigo_modulo = Modulo::getModule('wall');
 					$muro->codigo_estado = Estado::getState('active');
 		   			$muro->codigo_usuario = Auth::user()->codigo_usuario;
+
+		   			// Channel
+		   			if(Input::has('codigo_canal')) {
+		   				$muro->codigo_canal = Input::get('codigo_canal');
+		   			}
 
 		   			if(Input::has('srcparams-user')) {
    						// Decrypt src-params

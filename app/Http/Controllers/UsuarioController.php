@@ -180,7 +180,6 @@ class UsuarioController extends Controller {
 						// Prepare response
 						$response = Usuario::buildUser(Usuario::getDataUser($user->nickname_usuario));
 						$response->success = true;
-						$response->redirect = url(RegistroSesion::getInstitutionHome());
 
 						// Commit Transaction
 						DB::commit();
@@ -286,6 +285,7 @@ class UsuarioController extends Controller {
 	 */
 	public function channelschoice()
 	{
+		return redirect( RegistroSesion::getInstitutionHome() );
 		return view('core.middleware.channels');
 	}
 

@@ -1188,19 +1188,14 @@ app || (app = {});
         * @param String nickname
         */
         getStepEntity: function () {
-            console.log( 'OKOKO' );
-            // var userProfileModel = new app.UserModel();
-            // userProfileModel.url = function () {
-            //     return window.Misc.urlFull( Route.route('usuario.auth') );
-            // };
-
-            if ( this.stepEntityView instanceof Backbone.View ){
-                this.stepEntityView.stopListening();
-                this.stepEntityView.undelegateEvents();
-            }
-            // this.stepEntityView = new app.StepEntityView({ });
-            // this.stepProfileView = new app.StepProfileView( {model: userProfileModel } );
-            // userProfileModel.fetch();
+            // Instance create project view
+            var projectCreateView = new app.ProjectCreateView({
+                el: '#step-entity-form',
+                model:new app.ProjectModel(),
+                parameters: {
+                    'redirect': window.Misc.urlFull( Route.route('step.canales') )
+                }
+            });
         },
 
         /**
