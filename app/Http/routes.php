@@ -156,9 +156,13 @@ Route::resource('usuario', 'UsuarioController', ['only' => ['index', 'store', 'u
 Route::get('deactivation', ['as' => 'usuario.deactivation', 'uses' => 'UsuarioController@deactivation']);
 
 /*
-| verify account
+| Prefix VerifyAccount
 */
-Route::get('verifyaccount', ['as' => 'usuario.verify.account', 'uses' => 'UsuarioController@verifyaccount']);
+Route::group(['prefix' => 'verifyaccount'], function()
+{
+	Route::get('{user}', ['as' => 'verify.account.mail', 'uses' => 'UsuarioController@verifyaccountmail']);
+});
+Route::get('verifyaccount', ['as' => 'verify.account', 'uses' => 'UsuarioController@verifyaccount']);
 
 /*
 | Ciudades
@@ -203,6 +207,7 @@ Route::group(['prefix' => 'proyecto'], function()
 	Route::resource('intereses', 'SectorInteresProyectoController', ['only' => ['index', 'update', 'destroy']]);
 	Route::resource('patrocinador', 'PatrocinadorEntidadController', ['only' => ['index', 'update', 'destroy']]);
 	Route::resource('categoriaclase', 'CategoriaClaseEspacioController', ['only' => ['show']]);
+	Route::resource('modelodenegocio', 'ModeloNegocioController', ['only' => ['index']]);
 
 	/*
 	| Prefix Mentor Emprendimiento

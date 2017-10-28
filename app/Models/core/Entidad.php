@@ -273,8 +273,8 @@ class Entidad extends BaseModel {
 	*/
 	public static function getEntityUrl($nickname)
 	{
-		$query = Entidad::query();
-		$query->select('entidad.*', 'ciudad.nombre_ciudad', 'usuario.descripcion_adicional_usuario', 'pais.nombre_pais', 'nombre_privacidad_contenido', 'icono_privacidad_contenido', 'usuario.nombre_usuario', 'usuario.imagen_usuario', 'usuario.biografia_usuario', 'usuario.facebook_usuario', 'usuario.twitter_usuario', 'usuario.linkedin_usuario', 'usuario.pagina_web_usuario', 'usuario.nickname_usuario', 'usuario.identificacion_usuario','dato_entidad.codigo_etapa_proyecto', 'dato_entidad.codigo_privacidad_contenido','descripcion_entidad','usuario.codigo_ciudad', 'nombre_clase_emprendimiento','clase_emprendimiento_insti.codigo_clase_emprendimiento', 'usuario.cargo_entidad', 'founder.nickname_usuario as nickname_founder', 'founder.imagen_usuario as imagen_founder', 'ciudadf.nombre_ciudad as ciudad_founder', 'paisf.nombre_pais as pais_founder', DB::raw("(CASE WHEN founder.tipo_usuario = ".Usuario::typeUser('person')." THEN (trim(founder.nombre_usuario) || ' ' || trim(personaf.primer_apellido_persona) || ' ' || trim(personaf.segundo_apellido_persona)) ELSE founder.nombre_usuario END) as nombre_founder"), 'dato_entidad.codigo_categoria_proyecto', 'categoria_proyecto.nombre_categoria_proyecto', 'dato_entidad.cor_codigo_categoria_proyecto', 'scategoria.nombre_categoria_proyecto as cor_nombre_categoria_proyecto');
+        $query = Entidad::query();
+		$query->select('entidad.*', 'ciudad.nombre_ciudad', 'usuario.descripcion_adicional_usuario', 'pais.nombre_pais', 'nombre_privacidad_contenido', 'icono_privacidad_contenido', 'usuario.nombre_usuario', 'usuario.imagen_usuario', 'usuario.biografia_usuario', 'usuario.facebook_usuario', 'usuario.twitter_usuario', 'usuario.linkedin_usuario', 'usuario.pagina_web_usuario', 'usuario.nickname_usuario', 'usuario.identificacion_usuario','dato_entidad.codigo_etapa_proyecto', 'dato_entidad.codigo_privacidad_contenido','descripcion_entidad','usuario.codigo_ciudad', 'nombre_clase_emprendimiento','clase_emprendimiento_insti.codigo_clase_emprendimiento', 'usuario.cargo_entidad', 'founder.nickname_usuario as nickname_founder', 'founder.imagen_usuario as imagen_founder', 'ciudadf.nombre_ciudad as ciudad_founder', 'paisf.nombre_pais as pais_founder', DB::raw("(CASE WHEN founder.tipo_usuario = ".Usuario::typeUser('person')." THEN (trim(founder.nombre_usuario) || ' ' || trim(personaf.primer_apellido_persona) || ' ' || trim(personaf.segundo_apellido_persona)) ELSE founder.nombre_usuario END) as nombre_founder"), 'dato_entidad.codigo_categoria_proyecto', 'categoria_proyecto.nombre_categoria_proyecto', 'dato_entidad.cor_codigo_categoria_proyecto', 'scategoria.nombre_categoria_proyecto as cor_nombre_categoria_proyecto', 'modelo_negocio_institucion');
 
 		// User City / Country
 		$query->join('seguridad.usuario', 'entidad.codigo_usuario', '=', 'usuario.codigo_usuario');
@@ -291,6 +291,7 @@ class Entidad extends BaseModel {
        		$join->on('entidad.codigo_usuario', '=', 'usuario_institucion.codigo_usuario')
 				->where('usuario_institucion.codigo_institucion', '=',RegistroSesion::getInstitution());
       	});
+        $query->join('param.institucion', 'institucion.codigo_institucion', '=', 'usuario_institucion.codigo_institucion');
 
 		$query->join('core.dato_entidad', 'usuario_institucion.codigo_usuario_institucion', '=', 'dato_entidad.codigo_usuario_institucion');
 		$query->join('core.clase_emprendimiento_insti', function($join) {
@@ -377,6 +378,7 @@ class Entidad extends BaseModel {
 
 		// Permissions
 		$object->permissions = self::getPermissions();
+        $object->modelo_negocio_institucion = $entity->modelo_negocio_institucion;
 
 		// Secure srcparams
 		$object->srcparams = TuProyecto::encryptSrcParams([$entity->codigo_entidad, Recurso::getResource('proyectos.gestion')]);

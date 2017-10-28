@@ -4,6 +4,8 @@ namespace Custom;
 
 use Artisaninweb\SoapWrapper\SoapWrapper;
 
+use TuProyecto, SendEmail, Log;
+
 use App\Usuario, App\Institucion;
 
 class RedCoomeva
@@ -18,6 +20,7 @@ class RedCoomeva
 		$response = $soapWrapper->call('RedCoomeva.consultarAsociadoVida', [
 			// 'identificacion' => '31264675',
 			// 'identificacion' => '94412240',
+			// 'identificacion' => '1023878024',
 			'identificacion' => $user->identificacion_usuario,
 			'tipDocumento' => $user->tipo_identificacion_usuario
 		]);
@@ -68,25 +71,50 @@ class RedCoomeva
 	 */
 	public static function verifyaccount(Usuario $user, SoapWrapper $soapWrapper)
 	{
-		$message = null;
-		try {
-			//Prepare message
-			$message = "Esta acción está habilitada para usuarios con pasaporte COOMEVA. Si quieres tener acceso a esta acción y a los beneficios que te ofrece el pasaporte COOMEVA haz click en el siguiente enlace";
+		$response = new \stdClass();
+		$response->success = true;
+		$response->message = null;
+		$response->button = null;
+		$response->link = null;
 
+		try {
 			// Evaluate status
 			$response = self::soapConsultarAsociadoVida($user, $soapWrapper);
 			if($response->codRetornoWS) {
-
-
-
 				if(isset($response->estado) && in_array($response->estado, [10, 11])) {
-					// $message = 'asdasd';
+					if($response->email || empty($response->email)) {
+						$response->message = "Para conectar tu cuenta de <b>RED COOMEVA</b> con tu afiliación a la <b>COOPERATIVA COOMEVA</b> es necesario que tengas una dirección de correo electrónico en el registro de la cooperativa. En este momento no encontramos ninguna cuenta de correo electrónico vinculada a tu afiliación. Por favor ingresa al siguiente enlace y actualiza tu correo electrónico y teléfono celular.";
+						$response->link = "http://pasaporte.coomeva.com.co/pasaporte-web/";
+					}else{
+						$response->message = "Para conectar tu cuenta de <b>RED COOMEVA</b> con tu afiliación a la <b>COOPERATIVA COOMEVA</b> hemos enviado un correo electrónico a la dirección <b>".strtolower($response->email)."</b>. Si ya no tienes acceso a la cuenta de correo electrónico a la que fue enviado el correo de activación, debes actualizar tu correo electrónico y teléfono celular en el siguiente enlace y realizar de nuevo esta acción.";
+						$response->link = "http://pasaporte.coomeva.com.co/pasaporte-web/";
+						$response->button = "REENVIAR MENSAJE DE CONFIRMACIÓN";
+
+						// Mail verification
+						$data = [];
+						$data['_subject'] = 'Verificación cuenta';
+						$data['_template'] = 'emails.custom.redcoo.verification';
+						$data['_to'] = strtolower($response->email);
+						$data['_to_name'] = $user->nombre_usuario;
+
+						$data['_url_action'] = route('verify.account.mail', ['email' => TuProyecto::encryptSrcParams([$user->codigo_usuario])]);
+						SendEmail::notification($data);
+					}
+				}else{
+					$response->message = "Estas registrado en la <b>COOPERATIVA COOMEVA</b> y puedes tener acceso a todas las funciones de la plataforma, pero necesitamos que te contactes con la cooperativa para validar el estado de tu cuenta, una vez confirmes que todo esta en orden por favor intenta realizar esta acción de nuevo.";
 				}
+			}else{
+				$response->message = "Esta acción esta habilitada únicamente para usuarios asociados a la <b>COOPERATIVA COOMEVA</b>. Si quieres tener acceso a esta acción y a los beneficios que te ofrece ser asociado haz click en el siguiente enlace.";
+				$response->link = "http://www.coomeva.com.co/ss/coomeva/digital/que_es_coomeva.html";
 			}
-		}catch(\Exception $e){
-			$message = "Ocurrio un error";
+		}catch(\Exception $e) {
+			Log::error(sprintf('%s:%s', 'RedCoomeva verifyaccount', $e->getMessage()));
+
+			$response->success = false;
+			$response->button = "INTERTARLO DE NUEVO";
+			$response->message = "No hemos podido consultar la información de tu registro en la base de datos de la <b>COOPERATIVA COOMEVA</b>, puedes intentarlo de nuevo.";
 		} finally {
-			return $message;
+			return $response;
 		}
 	}
 }

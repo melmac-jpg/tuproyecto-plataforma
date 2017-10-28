@@ -1,5 +1,5 @@
 /**
-* Class ProjectBusinessResModel extend of Backbone Model
+* Class ProjectBusinessModel extend of Backbone Model
 * @author TuProyecto || Desarrollador : @krobing
 * @link http://TuProyecto.com
 */
@@ -9,10 +9,10 @@ app || (app = {});
 
 (function (window, document, undefined) {
 
-     app.ProjectBusinessResModel = Backbone.Model.extend({
+     app.ProjectBusinessModel = Backbone.Model.extend({
 
         urlRoot: function () {
-            return window.Misc.urlFull( Route.route('proyecto.modelonegocio.respuesta.index') );
+            return window.Misc.urlFull( Route.route('proyecto.modelodenegocio.index') );
         },
         idAttribute: 'codigo_respuesta_modelo_negocio',
         defaults: {
@@ -36,7 +36,7 @@ app || (app = {});
         * @param Object. modified attributes model
         */
         validate: function (attrs) {
-            // 
+            //
         }
     });
 

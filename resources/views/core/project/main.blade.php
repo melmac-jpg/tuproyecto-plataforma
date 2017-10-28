@@ -521,9 +521,14 @@
 								<li class="tab-title <%- tab=='documentos' ? 'active' : '' %>">
 									<a href="#project-document" title="Documentos" class="get-documents-project">Documentos</a>
 								</li>
-								<!--<li class="tab-title  <%- tab=='encuestas' ? 'active' : '' %>">
+								<% if(modelo_negocio_institucion){ %>
+									<li class="tab-title  <%- tab=='modelodenegocio' ? 'active' : '' %>">
+										<a href="#project-business-model" title="Modelo de negocio" class="get-business-model-project">Modelo de negocio</a>
+									</li>
+								<% } %>
+								{{--<li class="tab-title  <%- tab=='encuestas' ? 'active' : '' %>">
 									<a href="#project-survey" title="Encuestas" class="get-surveys-project">{{ transtp('surveys') }}</a>
-								</li>-->
+								</li>--}}
 							</ul>
 						</div>
 					</div>
@@ -701,7 +706,24 @@
 								</div>
 							</div>
 
+							{{-- Content business model --}}
+							<div class="content <%- tab=='modelodenegocio' ? 'active' : '' %>" id="project-business-model">
+								{{-- Render project busines model --}}
+							</div>
 						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</script>
+
+	{{-- Section business model --}}
+	<script type="text/template" id="project-section-business-model-tpl">
+		<div class="row">
+			<div class="tablet-12 medium-12 columns">
+				<div class="tabs-content">
+					<div id="content-review-business-model-project" class="content active section scrollspy">
+						{{-- Render review business-model --}}
 					</div>
 				</div>
 			</div>

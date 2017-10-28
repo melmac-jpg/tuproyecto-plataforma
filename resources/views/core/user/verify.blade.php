@@ -5,30 +5,23 @@
 		<div class="row">
 			<div class="mobile-12 columns">
 				<div class="card">
-
 					<div class="verify-account-header">
-
 						<div class="verify-account-header-box">
 				    		<h3 class="verify-account-title">Verifica tu cuenta</h3>
 				    	</div>
-
 				    </div>
 
 				    <div class="verify-account-content">
-
-						<div class="verify-account-content-box">
-				    		<p>No hemos encontrado ninguna cuenta de correo electrónico vinculada a tu <b>Pasaporte COOMEVA</b>. Para conectar tu cuenta con el <b>Pasaporte COOMEVA</b> debes contar con una dirección de correo electrónico.</p>
-				    		<a target="_blank" class="verify-account-link inst-color-secondary" href="http://pasaporte.coomeva.com.co/pasaporte-web/">http://pasaporte.coomeva.com.co/pasaporte-web/</a>
-							<a target="" class="button small radius btn-resetc sky-blue" href="#">Reenviar</a>
-				    	</div>
-
+				    	@if(isset($custom))
+				    		@include("core.user.verify.$institution->slug_institucion")
+				    	@else
+				    		<div class="verify-account-content-box">
+								<p>No hemos encontrado ningún metodo de verificación de cuenta activo.</p>
+							</div>
+				    	@endif
 				    </div>
-
 				</div>
 			</div>
 		</div>
 	</div>
-
-
-
 @stop
