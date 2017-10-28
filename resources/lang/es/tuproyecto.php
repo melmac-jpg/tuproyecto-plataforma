@@ -76,6 +76,11 @@ return [
 		]
 	],
 
+	// Mentorias
+	'mentoring' => [
+		'invitation' => 'Aún no eres mentor. <a href=":route" class="button xtiny sky-blue radius btn-shadow btn-lowerc btn-clean-margin">Conviértete en mentor</a> y obtén beneficios apoyando a emprendedores a lograr sus metas.',			
+	],
+
 	// Marketplace
 	'marketplace' => [
 		'products' => 'Mis Productos',
