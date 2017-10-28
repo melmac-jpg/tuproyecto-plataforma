@@ -8,14 +8,18 @@ import { decorators } from '@orange-marmalade/paginate-this';
 // app componenets
 import AccountDropdown from '../account-dropdown';
 
+const createMarkup = (markup) => {
+  return {__html: markup};
+}
+
 // entry type post
 const postEntry = (props) => (
     <article className="card-published-entry post-entry">
         <div className="card-content-entry">
             <ul className="card-user-entry inline-list-grid align-center no-spacing">
                 <li className="has-image">
-                    <a href={Misc.urlFull(props.urlProfile)} data-dropdown={`drop-account-info-${props.codigoMuro}`} aria-expanded={false} data-options="is_hover:true" className="rounded-thumb no-outline" title={props.nombreUsuario}><img src={props.imagenUsuario} alt={props.nombreUsuario} className="rounded-img size30" /></a>
-                    <AccountDropdown id={`drop-account-info-${props.codigoMuro}`} {...props} />
+                    <a href={Misc.urlFull(props.urlProfile)} data-dropdown={`drop-account-info-${props.codigoMuro}`} aria-expanded={false} data-options="is_hover:false" className="rounded-thumb no-outline" title={props.nombreUsuario}><img src={props.imagenUsuario} alt={props.nombreUsuario} className="rounded-img size30" /></a>
+                    {/*<AccountDropdown id={`drop-account-info-${props.codigoMuro}`} {...props} />*/}
                 </li>
                 <li>
                     <a href={Misc.urlFull(props.urlProfile)} className="bold-text">{Misc.strToNickname(props.nicknameUsuario)}</a>
@@ -27,18 +31,19 @@ const postEntry = (props) => (
             </ul>
 
             <ul className="inline-list-grid align-top">
-                <li className="has-image">
+                {/*<li className="has-image">
                     <img src="http://via.placeholder.com/200x200" alt="" className="radius-img size100" />
-                </li>
+                </li>*/}
                 <li>
-                    {props.textoMuro}
-                    {/*<h4>Vestibulum et sem tristique, sollicitudin purus et, faucibus lacus. Duis volutpat ut diam vitae facilisis.</h4>
-                    <p className="gray-dark-text text-md">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris sed varius odio. Vestibulum vel risus vitae risus posuere aliquam. Nunc dictum pretium urna</p>
-                    <ul className="card-tags-entry inline-list-items inst-color-secondary text-md">
-                        <li><a>#Tecnologia</a></li>
-                        <li><a>#Robotica</a></li>
-                        <li><a>#biotecnologia</a></li>
-                    </ul>*/}
+                    <div className="text-description-entry" dangerouslySetInnerHTML={createMarkup(props.textoMuro)}>
+                        {/*<h4>Vestibulum et sem tristique, sollicitudin purus et, faucibus lacus. Duis volutpat ut diam vitae facilisis.</h4>
+                        <p className="gray-dark-text text-md">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris sed varius odio. Vestibulum vel risus vitae risus posuere aliquam. Nunc dictum pretium urna</p>
+                        <ul className="card-tags-entry inline-list-items inst-color-secondary text-md">
+                            <li><a>#Tecnologia</a></li>
+                            <li><a>#Robotica</a></li>
+                            <li><a>#biotecnologia</a></li>
+                        </ul>*/}
+                    </div>
                 </li>
             </ul>
         </div>

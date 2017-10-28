@@ -17,101 +17,44 @@
 				{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-user-channels')) !!}
 					<div class="reg-content-box">
 						<div class="medium-12 columns">
-							<h6 class="channels-list-heading">Categoría 1</h6>
-							<ul class="mobile-block-grid-1 tablet-block-grid-2 medium-block-grid-2 channels-list-group">
-								<li>
-									<div class="channel-item-box">
-										<input type="checkbox" id="item-1">
-										<label for="item-1">Agroindustria</label>
-									</div>
-								</li>
+							@if(isset($categories))
+								@foreach($categories as $category)
+									{{--*/ $catchannels = $channels->where('codigo_categoria_canal', $category->codigo_categoria_canal); /*--}}
+									@if(isset($catchannels) && count($catchannels) > 0)
+										<h6 class="channels-list-heading">{{ $category->nombre_categoria_canal }}</h6>
+										<ul class="mobile-block-grid-1 tablet-block-grid-2 medium-block-grid-2 channels-list-group">
+										@foreach($catchannels as $channel)
+											<li>
+												<div class="channel-item-box">
+													<input type="checkbox" id="channel_{{ $channel->codigo_canal }}">
+													<label for="channel_{{ $channel->codigo_canal }}">{{ $channel->nombre_canal }}</label>
+												</div>
+											</li>
+										@endforeach
+										</ul>
+									@endif
+								@endforeach
+							@endif
 
-								<li>
-									<div class="channel-item-box">
-										<input type="checkbox" id="item-2">
-										<label for="item-2">Agroindustria</label>
-									</div>
-								</li>
+							{{-- Others --}}
+							{{--*/ $catchannels = $channels->where('codigo_categoria_canal', null); /*--}}
+							@if(isset($catchannels) && count($catchannels) > 0)
+								<h6 class="channels-list-heading">Otros</h6>
+								<ul class="mobile-block-grid-1 tablet-block-grid-2 medium-block-grid-2 channels-list-group">
+								@foreach($catchannels as $channel)
+									<li>
+										<div class="channel-item-box">
+											<input type="checkbox" id="channel_{{ $channel->codigo_canal }}">
+											<label for="channel_{{ $channel->codigo_canal }}">{{ $channel->nombre_canal }}</label>
+										</div>
+									</li>
+								@endforeach
+							@endif
+						</div>
 
-								<li>
-									<div class="channel-item-box">
-										<input type="checkbox" id="item-3">
-										<label for="item-3">Agroindustria</label>
-									</div>
-								</li>
-
-								<li>
-									<div class="channel-item-box">
-										<input type="checkbox" id="item-4">
-										<label for="item-4">Agroindustria</label>
-									</div>
-								</li>
-							</ul>
-							<h6 class="channels-list-heading">Categoría 2</h6>
-							<ul class="mobile-block-grid-1 tablet-block-grid-2 medium-block-grid-2 channels-list-group">
-								<li>
-									<div class="channel-item-box">
-										<input type="checkbox" id="item-1">
-										<label for="item-1">Agroindustria</label>
-									</div>
-								</li>
-
-								<li>
-									<div class="channel-item-box">
-										<input type="checkbox" id="item-2">
-										<label for="item-2">Agroindustria</label>
-									</div>
-								</li>
-
-								<li>
-									<div class="channel-item-box">
-										<input type="checkbox" id="item-3">
-										<label for="item-3">Agroindustria</label>
-									</div>
-								</li>
-
-								<li>
-									<div class="channel-item-box">
-										<input type="checkbox" id="item-4">
-										<label for="item-4">Agroindustria</label>
-									</div>
-								</li>
-							</ul>
-							<h6 class="channels-list-heading">Otros</h6>
-							<ul class="mobile-block-grid-1 tablet-block-grid-2 medium-block-grid-2 channels-list-group">
-								<li>
-									<div class="channel-item-box">
-										<input type="checkbox" id="item-1">
-										<label for="item-1">Agroindustria</label>
-									</div>
-								</li>
-
-								<li>
-									<div class="channel-item-box">
-										<input type="checkbox" id="item-2">
-										<label for="item-2">Agroindustria</label>
-									</div>
-								</li>
-
-								<li>
-									<div class="channel-item-box">
-										<input type="checkbox" id="item-3">
-										<label for="item-3">Agroindustria</label>
-									</div>
-								</li>
-
-								<li>
-									<div class="channel-item-box">
-										<input type="checkbox" id="item-4">
-										<label for="item-4">Agroindustria</label>
-									</div>
-								</li>
-							</ul>
-
-							<div class="row">
-								<div class="small-12 columns">
-									<input type="submit" class="registration-next-email-button right button small radius btn-resetc" value="FINALIZAR">
-								</div>
+						<div class="row">
+							<div class="small-12 columns">
+								<input type="submit" class="registration-next-email-button right button small radius btn-resetc" value="FINALIZAR">
 							</div>
 						</div>
 					</div>

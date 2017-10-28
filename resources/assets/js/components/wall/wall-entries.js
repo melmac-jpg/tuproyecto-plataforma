@@ -88,10 +88,7 @@ class WallEntries extends Component {
         return (
             <div id="wrapper-wall-entries">
                 {/* Render forms for create posts */}
-                <Switch>
-                    <Route path={`${match.url}`} component={Publishing} />
-                    <Route path={`${match.url}/:channel`} component={Publishing} />
-                </Switch>
+                <Route path={`${match.url}/:channel`} component={Publishing} />
 
                 {/* Render all filtered posts */}
                 <NoSSR onSSR={<WrapPreload />}>

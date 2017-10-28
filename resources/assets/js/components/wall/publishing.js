@@ -1,17 +1,19 @@
 // resources/assets/js/components/wall/publishing.js
 import React, { Component } from 'react';
+import { connect } from 'react-redux';
+import Misc from '../../helpers/misc';
 import { Route, Link, Switch } from 'react-router-dom';
 
 // app componenets
 import ChoosePublishing from './form/choose-publishing';
 import FormPost from './form/form-post';
 
-const ButtonPublishing = ({ match }) => (
+const ButtonPublishing = ({ match, ownerData }) => (
     <Link to={{ pathname: `${match.url}/create`, state: { modal: true } }} style={{ display:'block' }} >
         <div id="panel-wall-publishing" className="panel-content radius">
             <ul className="inline-list-grid vcenter">
                 <li className="has-image">
-                    <img src="http://via.placeholder.com/200x200" alt="@Nickname" className="rounded-img size40" />
+                    <img src={ownerData.imagenUsuario} alt={Misc.strToNickname(ownerData.nicknameUsuario)} className="rounded-img size40" />
                 </li>
                 <li>
                     <span className="gray-base-text text-md normal-text">Crea una publicación aquí</span>
@@ -32,7 +34,7 @@ const SwitchForm = ({ match, history, location, ...props }) => {
     }
 };
 
-const Publishing = ({ match, location, history }) => {
+const Publishing = ({ match, location, history, ownerData }) => {
 
     const handleBack = (e) => {
         if(e) {
@@ -66,11 +68,13 @@ const Publishing = ({ match, location, history }) => {
                     :
                     null
                 }
-                <Route path={`${match.url}${!match.params.channel ? 'general' : ''}`} render={ButtonPublishing} />
+                <Route path={`${match.url}${!match.params.channel ? 'general' : ''}`} render={(props) => (
+                    <ButtonPublishing ownerData={ownerData} {...props} />
+                )} />
             </Switch>
 
             { isModal ?
-                (<Route path={`${match.url}/create`} render={() => <span
+                (<Route path={`${match.url}`} render={() => <span
                     className="overlight"
                     style={styles.overlight}
                     onClick={handleBack}
@@ -100,4 +104,8 @@ const styles = {
     }
 }
 
-export default Publishing
+const mapStateToProps = state => ({
+    ownerData: state.session.user
+});
+
+export default connect(mapStateToProps)(Publishing)

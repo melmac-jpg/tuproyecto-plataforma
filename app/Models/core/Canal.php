@@ -20,6 +20,6 @@ class Canal extends Model
    		$query->select('codigo_canal', 'nombre_canal', 'canal_abierto', 'codigo_categoria_canal', 'url_canal');
    		$query->where('codigo_institucion', RegistroSesion::getInstitution());
    		$query->where('codigo_estado', Estado::getState('active'));
-   		return $query->get()->toArray();
+   		return $query->get();
    	}
 }

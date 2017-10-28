@@ -110,6 +110,7 @@ class React
 		try {
 			$data = $this->view->getData();
 			$data['session']['csrftoken'] = csrf_token();
+			$data['session']['rootUrl'] = url('/');
 			if( $this->auth->check() ) {
 				$data['session']['user'] = $this->user();
 			}

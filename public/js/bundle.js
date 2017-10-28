@@ -77285,15 +77285,26 @@ var _react = require('react');
 
 var _react2 = _interopRequireDefault(_react);
 
+var _propTypes = require('prop-types');
+
+var _propTypes2 = _interopRequireDefault(_propTypes);
+
 var _laroute = require('../../helpers/laroute');
 
 var _laroute2 = _interopRequireDefault(_laroute);
 
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
-// resources/assets/js/components/active-account.js
-var ActiveAccount = function ActiveAccount(_ref) {
+var ActiveAccount = function ActiveAccount(_ref, _ref2) {
     var text = _ref.text;
+    var store = _ref2.store;
+
+    var _store$getState = store.getState(),
+        session = _store$getState.session;
+
+    if (session.user.usuarioConfirmado) {
+        return null;
+    }
 
     return _react2.default.createElement(
         'div',
@@ -77305,10 +77316,15 @@ var ActiveAccount = function ActiveAccount(_ref) {
         ),
         _react2.default.createElement(
             'a',
-            { href: _laroute2.default.route('verify.account'), className: 'button small sky-blye btn-shadow radius btn-lowerc bold-text' },
+            { href: '' + session.rootUrl + _laroute2.default.route('verify.account'), className: 'button small sky-blye btn-shadow radius btn-lowerc bold-text' },
             'Activar cuenta'
         )
     );
+}; // resources/assets/js/components/active-account.js
+
+
+ActiveAccount.contextTypes = {
+    store: _propTypes2.default.object.isRequired
 };
 
 ActiveAccount.defaultProps = {
@@ -77317,7 +77333,7 @@ ActiveAccount.defaultProps = {
 
 exports.default = ActiveAccount;
 
-},{"../../helpers/laroute":486,"react":448}],480:[function(require,module,exports){
+},{"../../helpers/laroute":486,"prop-types":244,"react":448}],480:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -77482,12 +77498,6 @@ Object.defineProperty(exports, "__esModule", {
 
 var _createClass = function () { function defineProperties(target, props) { for (var i = 0; i < props.length; i++) { var descriptor = props[i]; descriptor.enumerable = descriptor.enumerable || false; descriptor.configurable = true; if ("value" in descriptor) descriptor.writable = true; Object.defineProperty(target, descriptor.key, descriptor); } } return function (Constructor, protoProps, staticProps) { if (protoProps) defineProperties(Constructor.prototype, protoProps); if (staticProps) defineProperties(Constructor, staticProps); return Constructor; }; }();
 
-var _extends = Object.assign || function (target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i]; for (var key in source) { if (Object.prototype.hasOwnProperty.call(source, key)) { target[key] = source[key]; } } } return target; }; // resources/assets/js/components/wall/entry.js
-
-
-// app componenets
-
-
 var _react = require('react');
 
 var _react2 = _interopRequireDefault(_react);
@@ -77516,7 +77526,15 @@ function _classCallCheck(instance, Constructor) { if (!(instance instanceof Cons
 
 function _possibleConstructorReturn(self, call) { if (!self) { throw new ReferenceError("this hasn't been initialised - super() hasn't been called"); } return call && (typeof call === "object" || typeof call === "function") ? call : self; }
 
-function _inherits(subClass, superClass) { if (typeof superClass !== "function" && superClass !== null) { throw new TypeError("Super expression must either be null or a function, not " + typeof superClass); } subClass.prototype = Object.create(superClass && superClass.prototype, { constructor: { value: subClass, enumerable: false, writable: true, configurable: true } }); if (superClass) Object.setPrototypeOf ? Object.setPrototypeOf(subClass, superClass) : subClass.__proto__ = superClass; }
+function _inherits(subClass, superClass) { if (typeof superClass !== "function" && superClass !== null) { throw new TypeError("Super expression must either be null or a function, not " + typeof superClass); } subClass.prototype = Object.create(superClass && superClass.prototype, { constructor: { value: subClass, enumerable: false, writable: true, configurable: true } }); if (superClass) Object.setPrototypeOf ? Object.setPrototypeOf(subClass, superClass) : subClass.__proto__ = superClass; } // resources/assets/js/components/wall/entry.js
+
+
+// app componenets
+
+
+var createMarkup = function createMarkup(markup) {
+    return { __html: markup };
+};
 
 // entry type post
 var postEntry = function postEntry(props) {
@@ -77534,10 +77552,9 @@ var postEntry = function postEntry(props) {
                     { className: 'has-image' },
                     _react2.default.createElement(
                         'a',
-                        { href: _misc2.default.urlFull(props.urlProfile), 'data-dropdown': 'drop-account-info-' + props.codigoMuro, 'aria-expanded': false, 'data-options': 'is_hover:true', className: 'rounded-thumb no-outline', title: props.nombreUsuario },
+                        { href: _misc2.default.urlFull(props.urlProfile), 'data-dropdown': 'drop-account-info-' + props.codigoMuro, 'aria-expanded': false, 'data-options': 'is_hover:false', className: 'rounded-thumb no-outline', title: props.nombreUsuario },
                         _react2.default.createElement('img', { src: props.imagenUsuario, alt: props.nombreUsuario, className: 'rounded-img size30' })
-                    ),
-                    _react2.default.createElement(_accountDropdown2.default, _extends({ id: 'drop-account-info-' + props.codigoMuro }, props))
+                    )
                 ),
                 _react2.default.createElement(
                     'li',
@@ -77562,13 +77579,8 @@ var postEntry = function postEntry(props) {
                 { className: 'inline-list-grid align-top' },
                 _react2.default.createElement(
                     'li',
-                    { className: 'has-image' },
-                    _react2.default.createElement('img', { src: 'http://via.placeholder.com/200x200', alt: '', className: 'radius-img size100' })
-                ),
-                _react2.default.createElement(
-                    'li',
                     null,
-                    props.textoMuro
+                    _react2.default.createElement('div', { className: 'text-description-entry', dangerouslySetInnerHTML: createMarkup(props.textoMuro) })
                 )
             )
         ),
@@ -78016,6 +78028,12 @@ var _react = require('react');
 
 var _react2 = _interopRequireDefault(_react);
 
+var _reactRedux = require('react-redux');
+
+var _misc = require('../../helpers/misc');
+
+var _misc2 = _interopRequireDefault(_misc);
+
 var _reactRouterDom = require('react-router-dom');
 
 var _choosePublishing = require('./form/choose-publishing');
@@ -78035,7 +78053,8 @@ function _objectWithoutProperties(obj, keys) { var target = {}; for (var i in ob
 
 
 var ButtonPublishing = function ButtonPublishing(_ref) {
-    var match = _ref.match;
+    var match = _ref.match,
+        ownerData = _ref.ownerData;
     return _react2.default.createElement(
         _reactRouterDom.Link,
         { to: { pathname: match.url + '/create', state: { modal: true } }, style: { display: 'block' } },
@@ -78048,7 +78067,7 @@ var ButtonPublishing = function ButtonPublishing(_ref) {
                 _react2.default.createElement(
                     'li',
                     { className: 'has-image' },
-                    _react2.default.createElement('img', { src: 'http://via.placeholder.com/200x200', alt: '@Nickname', className: 'rounded-img size40' })
+                    _react2.default.createElement('img', { src: ownerData.imagenUsuario, alt: _misc2.default.strToNickname(ownerData.nicknameUsuario), className: 'rounded-img size40' })
                 ),
                 _react2.default.createElement(
                     'li',
@@ -78084,7 +78103,8 @@ var SwitchForm = function SwitchForm(_ref2) {
 var Publishing = function Publishing(_ref3) {
     var match = _ref3.match,
         location = _ref3.location,
-        history = _ref3.history;
+        history = _ref3.history,
+        ownerData = _ref3.ownerData;
 
 
     var handleBack = function handleBack(e) {
@@ -78110,9 +78130,11 @@ var Publishing = function Publishing(_ref3) {
             isModal ? _react2.default.createElement(_reactRouterDom.Route, { path: match.url + '/create', render: function render(props) {
                     return _react2.default.createElement(_choosePublishing2.default, _extends({ onClose: handleBack, style: styles.choosingBox }, props));
                 } }) : null,
-            _react2.default.createElement(_reactRouterDom.Route, { path: '' + match.url + (!match.params.channel ? 'general' : ''), render: ButtonPublishing })
+            _react2.default.createElement(_reactRouterDom.Route, { path: '' + match.url + (!match.params.channel ? 'general' : ''), render: function render(props) {
+                    return _react2.default.createElement(ButtonPublishing, _extends({ ownerData: ownerData }, props));
+                } })
         ),
-        isModal ? _react2.default.createElement(_reactRouterDom.Route, { path: match.url + '/create', render: function render() {
+        isModal ? _react2.default.createElement(_reactRouterDom.Route, { path: '' + match.url, render: function render() {
                 return _react2.default.createElement('span', {
                     className: 'overlight',
                     style: styles.overlight,
@@ -78140,9 +78162,15 @@ var styles = {
     }
 };
 
-exports.default = Publishing;
+var mapStateToProps = function mapStateToProps(state) {
+    return {
+        ownerData: state.session.user
+    };
+};
 
-},{"./form/choose-publishing":482,"./form/form-post":483,"react":448,"react-router-dom":409}],485:[function(require,module,exports){
+exports.default = (0, _reactRedux.connect)(mapStateToProps)(Publishing);
+
+},{"../../helpers/misc":487,"./form/choose-publishing":482,"./form/form-post":483,"react":448,"react-redux":389,"react-router-dom":409}],485:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -78305,12 +78333,7 @@ var WallEntries = function (_Component) {
             return _react2.default.createElement(
                 'div',
                 { id: 'wrapper-wall-entries' },
-                _react2.default.createElement(
-                    _reactRouterDom.Switch,
-                    null,
-                    _react2.default.createElement(_reactRouterDom.Route, { path: '' + match.url, component: _publishing2.default }),
-                    _react2.default.createElement(_reactRouterDom.Route, { path: match.url + '/:channel', component: _publishing2.default })
-                ),
+                _react2.default.createElement(_reactRouterDom.Route, { path: match.url + '/:channel', component: _publishing2.default }),
                 _react2.default.createElement(
                     _reactNoSsr2.default,
                     { onSSR: _react2.default.createElement(WrapPreload, null) },
@@ -81961,9 +81984,9 @@ Object.defineProperty(exports, "__esModule", {
 });
 exports.default = reducer;
 // resources/assets/js/stores/session.js
-
 var initialState = {
-    'csrftoken': null,
+    rootUrl: '',
+    csrftoken: null,
     user: []
 
     // reducer

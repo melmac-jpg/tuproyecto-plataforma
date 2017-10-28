@@ -34,8 +34,8 @@ class MuroController extends Controller {
 	{
 		if (App::environment('local')) {
 
-			$channel['channels'] = Canal::getChannels();
-			$channel['categories'] = CategoriaCanal::getCategories();
+			$channel['channels'] = Canal::getChannels()->toArray();
+			$channel['categories'] = CategoriaCanal::getCategories()->toArray();
 			return view('layout.document.layout', compact('channel'));
 		}
 
