@@ -59,9 +59,9 @@ ul.list-circles-entrepreneurship {
 	}
 }
 
-.chosen-container{
-	ul.chosen-results{
-		li{
+.chosen-container {
+	ul.chosen-results {
+		li {
 			&.highlighted {
 				// background: #{$background-body} !important;
 				// color: #{$color-body} !important;
@@ -70,26 +70,30 @@ ul.list-circles-entrepreneurship {
 	}
 }
 
-.button{
+.button, button {
 	border-color: #{$secondary-color};
 	background-color: #{$secondary-color};
 
 	&:hover{
 		background-color: scale-color($secondary-color, $lightness: -15%);
 	}
+
+	&:focus {
+		background-color: #{$secondary-color};
+	}
 }
 
-.content-noauth{
-	.row{
-		.columns{
-			&:first-child{
+.content-noauth {
+	.row {
+		.columns {
+			&:first-child {
 				border-bottom-color: #{$background-body};
 			}
 		}
 	}
 }
 
-.title-section{
+.title-section {
 	@extend %inst-color-body;
 	@extend %inst-bgcolor-body;
 }

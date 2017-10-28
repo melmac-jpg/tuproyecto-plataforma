@@ -15,7 +15,7 @@ const renderItemChannel = (isInside=false) => {
             key={i}
             to={{
                 pathname: `/comunidad/${ch.urlCanal}`,
-                state: { channel: ch.codigoCanal }
+                state: { channel: ch.urlCanal }
             }}
             label={ch.nombreCanal}
             className={isInside ? 'text-xmd lighter-text' : ''}
@@ -33,7 +33,7 @@ const renderItemCategory = (channels) => {
                     {
                         _.chain(channels)
                             .filter(ch => ch.codigoCategoriaCanal === ct.codigoCategoriaCanal)
-                            .map( renderItemChannel(true) )
+                            .map(renderItemChannel(true))
                             .value()
                     }
                 </ul>
@@ -58,6 +58,15 @@ class ChannelsFilter extends Component {
             <div className="panel-content with-title radius" ref={node => { this.el = node; }}>
                 <h6 className="title-panel white-bg lighter-header clean-bottom text-sm gray-base-text">Canales</h6>
                 <ul className="side-navigation" data-collapsible="expandable">
+                    <ItemNavLink
+                        to={{
+                            pathname: `/comunidad`,
+                            state: { channel: '' }
+                        }}
+                        label={`General`}
+                        exact
+                        iconClass={`mdi mdi-pound gray-light mdi-14 gutter-right`}
+                    />
                     {
                         _.chain(categories)
                             .map(renderItemCategory(channels))

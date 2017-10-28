@@ -56,7 +56,8 @@ app || (app = {});
 			'nombre_founder': '',
 			'ciudad_founder': '',
 			'pais_founder': '',
-			'descripcion_adicional_usuario': ''
+			'descripcion_adicional_usuario': '',
+            'modelo_negocio_institucion': false
 		},
 
 		/**

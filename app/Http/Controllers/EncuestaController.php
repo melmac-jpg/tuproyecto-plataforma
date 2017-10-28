@@ -476,7 +476,7 @@ class EncuestaController extends Controller
 	public function register(Request $request)
 	{
 		if ($request->ajax()) {
-			$survey = Encuesta::getSurveyRegister();
+			$survey = Encuesta::getSurveyApplication(Modulo::getModule('register'));
 			if(!$survey instanceof Encuesta) {
 				abort(404);
 			}

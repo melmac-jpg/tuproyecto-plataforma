@@ -15,7 +15,7 @@ const ItemCheckLink = ({
     exact,
     ...props
 }) => (
-    <Route path={(typeof to === 'string') ? to : to.pathname + to.search + to.hash} exact={exact} children={({ match }) => (
+    <Route path={(typeof to === 'string') ? to : to.pathname} exact={exact} children={({ match }) => (
         <li className={match ? activeClassName : ''}>
             <Link to={to} style={match ? activeStyle : {}} className={`choice-publishing-type ${className} ${match ? activeClassName : ''}`}>
                 {iconClass && <i className={iconClass}></i>}

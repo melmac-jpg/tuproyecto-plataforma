@@ -98,7 +98,8 @@ class FormPost extends Component {
 
 FormPost.propTypes = {
     storeEntry: PropTypes.func.isRequired,
-    onClose: PropTypes.func
+    onClose: PropTypes.func,
+    urlChannel: PropTypes.number
 };
 
 const mapDispatchToProps = dispatch => bindActionCreators(actionCreators, dispatch);

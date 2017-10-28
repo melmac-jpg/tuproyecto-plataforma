@@ -3,7 +3,7 @@ import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import { bindActionCreators } from 'redux';
 import { connect } from 'react-redux';
-import { Route, withRouter } from 'react-router-dom';
+import { Route, withRouter, Switch } from 'react-router-dom';
 import { actionCreators } from '../../stores/wall';
 import { decorators } from '@orange-marmalade/paginate-this';
 import { isEqual, range } from 'lodash';
@@ -14,6 +14,7 @@ import Publishing from './publishing';
 import Entry from './entry';
 import LoadMoreBound from '../load-more-bound';
 import Preload from '../preload';
+import NoResults from '../no-results';
 
 const renderEntries = (listId) => {
     return (id, i) => (
@@ -54,7 +55,8 @@ class WallEntries extends Component {
     }
 
     componentWillReceiveProps(nextProps) {
-        const { match, location, pageActions } = this.props;
+        const { location:locationNext, history:historyNext } = nextProps;
+        const { showByChannel } = this.props;
 
         if(this.props.results !== nextProps.results) {
             this.setState({
@@ -62,12 +64,13 @@ class WallEntries extends Component {
             });
         }
 
-        if(this.props.location !== nextProps.location) {
-
-            if( nextProps.history.action !== 'POP' && (location.state && location.state.channel) ) {
-                console.log( location, history, match );
-                pageActions.setFilter('url_canal', match.params.channel);
-            }
+        if(
+            this.props.location !== nextProps.location &&
+            historyNext.action !== 'POP' &&
+            locationNext.state &&
+            ({}).hasOwnProperty.call(locationNext.state, 'channel')
+        ) {
+            showByChannel(locationNext.state && locationNext.state.channel);
         }
     }
 
@@ -90,8 +93,12 @@ class WallEntries extends Component {
                 {/* Render all filtered posts */}
                 <NoSSR onSSR={<WrapPreload />}>
                     <section className="wrap-publishied-entries">
+                        { !isLoading &&
+                            !this.state.ids.length &&
+                                <NoResults hasResults={false} message={`No hay entradas para este canal`} />
+                        }
                         { isAdding && renderPreload(1) }
-                        { this.state.ids.map(renderEntries(listId)) }
+                        { !isLoading && this.state.ids.map(renderEntries(listId)) }
                         { isLoading && renderPreload(15) }
                         <LoadMoreBound listId={listId} isLoading={isLoading} />
                     </section>
@@ -106,7 +113,7 @@ WallEntries.propTypes = {
     isLoading: PropTypes.bool.isRequired,
     isAdding: PropTypes.bool.isRequired,
     initPagination: PropTypes.func.isRequired,
-    loadEntries: PropTypes.func,
+    showByChannel: PropTypes.func.isRequired,
     results: PropTypes.arrayOf(PropTypes.object),
     listId: PropTypes.string.isRequired
 };

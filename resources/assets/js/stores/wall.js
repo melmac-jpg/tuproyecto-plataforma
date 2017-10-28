@@ -2,7 +2,7 @@
 import laroute from '../helpers/laroute.js';
 import { CALL_API } from '../middleware/api';
 import { createPaginator, composables, configurePageParams } from '@orange-marmalade/paginate-this';
-import Immutable from 'immutable';
+import Immutable, { List } from 'immutable';
 
 // Initial configuration for pagination config
 configurePageParams({
@@ -90,26 +90,28 @@ export const actionCreators = {
         return dispatch(_pageActions.initialize());
     },
     loadEntries: (pageInfo) => (dispatch, getState) => {
-        const { wall, recipeEntries, session } = getState();
-        const { query:pageQuery } = pageInfo;
+        const { wall, recipeEntries:recipe, session } = getState();
+        const { page, pageSize, ...restQuery } = pageInfo.query;
 
         const promise = dispatch(fetchEntries(
             { 'csrftoken': session.csrftoken },
             {
-                offset: (pageQuery.page - 1) * pageQuery.pageSize,
-                limit: pageQuery.pageSize
+                offset: (page - 1) * pageSize,
+                limit: pageSize,
+                ...restQuery
             }
         ));
 
         return promise.then(resp => {
-            const attachItems = [...recipeEntries.get('results'), ...resp.data.items];
+
+            const attachedItems = recipe.get('page') > 1 ? recipe.get('prevResults').toJS().concat(resp.data.items) : resp.data.items;
 
             // attach new entries to previous results
             dispatch(actionCreators.attachEntries(resp.data.items));
 
             return {
                 data: {
-                    items: attachItems,
+                    items: attachedItems,
                     totalEntries: resp.data.totalEntries
                 }
             };
@@ -126,8 +128,12 @@ export const actionCreators = {
 
         dispatch({type: `@@paginator/ADDING_ITEM_${LIST_ID}`});
         return promise.then(resp => {
-            dispatch(actionCreators.addItem(resp.data));
+            return dispatch(actionCreators.addItem(resp.data));
         });
+    },
+
+    showByChannel: (channel) => {
+        return pageActions.setFilter('url_canal', channel);
     }
 };
 
@@ -149,13 +155,14 @@ export const recipeEntries = createPaginator({
     cache: true,
     augmentWith: {
         [`@@paginator/ATTACH_ENTRIES_${LIST_ID}`]: (state, action) => {
-            let prevResults = [];
-            if( Array.isArray(state.prevResults) ) {
-                prevResults = state.prevResults;
+            let prevResults = List();
+
+            if( state.get('page') > 1 ) {
+                prevResults = state.get('prevResults');
             }
 
             return state.merge({
-                prevResults: [...prevResults, ...action.attachResults]
+                prevResults: prevResults.concat(Immutable.fromJS(action.attachResults))
             });
         },
         [`@@paginator/ADDING_ITEM_${LIST_ID}`]: (state, action) => {

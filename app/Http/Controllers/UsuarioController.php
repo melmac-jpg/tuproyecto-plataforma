@@ -246,7 +246,7 @@ class UsuarioController extends Controller {
 	public function confirmprofile()
 	{
 		$institution = RegistroSesion::institution();
-		return View::make('core.middleware.profile', compact('institution'));
+		return view('core.middleware.profile', compact('institution'));
 	}
 
 	/**
@@ -256,7 +256,7 @@ class UsuarioController extends Controller {
 	 */
 	public function confirmdeactivation()
 	{
-		return View::make('core.user.confirmdeactivation');
+		return view('core.user.confirmdeactivation');
 	}
 
 	/**
@@ -266,7 +266,7 @@ class UsuarioController extends Controller {
 	 */
 	public function deactivation()
 	{
-		return View::make('core.user.deactivation');
+		return view('core.user.deactivation');
 	}
 
 	/**
@@ -276,7 +276,27 @@ class UsuarioController extends Controller {
 	 */
 	public function confirm()
 	{
-		return View::make('core.middleware.confirm');
+		return view('core.middleware.confirm');
+	}
+
+	/**
+	 * Return view choice channels.
+	 *
+	 * @return Response
+	 */
+	public function channelschoice()
+	{
+		return view('core.middleware.channels');
+	}
+
+	/**
+	 * Return view choice channels.
+	 *
+	 * @return Response
+	 */
+	public function createentity()
+	{
+		return view('core.middleware.entity');
 	}
 
 	/**
@@ -286,20 +306,66 @@ class UsuarioController extends Controller {
 	 */
 	public function verifyaccount()
 	{
-		// Prepare data
-		$data = [];
-
-		// Before actions verify
-		switch (RegistroSesion::getInstitution()) {
-			case Institucion::getInstitution('redcoo'):
-				// $result = RedCoomeva::verifyaccount(Auth::user(), $this->soapWrapper);
-			break;
-			default:
-				abort(404);
-			break;
+		if(Auth::user()->usuario_confirmado) {
+			return redirect( RegistroSesion::getInstitutionHome() );
 		}
 
+		// Institution
+		$institution = RegistroSesion::institution();
+
+		// Prepare data
+		$data = [];
+		$data['institution'] = $institution;
+
+		// Before actions verify
+		switch ($institution->codigo_institucion) {
+			case Institucion::getInstitution('redcoo'):
+				$data['custom'] = true;
+				$data['response'] = RedCoomeva::verifyaccount(Auth::user(), $this->soapWrapper);
+			break;
+		}
 		return view('core.user.verify', $data);
+	}
+
+	/**
+	 * Return view verify account email.
+	 *
+	 * @return Response
+	 */
+	public function verifyaccountmail($codigo_usuario)
+	{
+		// Decrypt src-params
+        list($codigo_usuario) = TuProyecto::decryptSrcParams($codigo_usuario);
+        if(!$codigo_usuario) {
+       		abort(403);
+        }
+
+		$user = Usuario::find($codigo_usuario);
+		if(!$user instanceof Usuario) {
+			abort(403);
+		}
+
+		DB::beginTransaction();
+		try {
+			if(!$user->usuario_confirmado) {
+				// Set active state user
+				$user->usuario_confirmado = true;
+				$user->save();
+
+				// Commit Transaction
+				DB::commit();
+
+				Auth::loginUsingId($user->codigo_usuario);
+				return redirect( RegistroSesion::getInstitutionHome() );
+			}
+
+			DB::rollback();
+			return redirect( RegistroSesion::getInstitutionHome() );
+		}catch(\Exception $e){
+			DB::rollback();
+			Log::error($e->getMessage());
+			abort(500);
+		}
 	}
 
 	/**
@@ -441,6 +507,7 @@ class UsuarioController extends Controller {
 
 				// Login user
 				Auth::loginUsingId($user->codigo_usuario);
+				return redirect()->intended(RegistroSesion::getInstitutionHome());
 			}
 
 			DB::rollback();
@@ -485,7 +552,7 @@ class UsuarioController extends Controller {
 		if (Request::ajax()) {
 			return Response::json( Usuario::buildUser($user) );
 		}
-		return View::make('core/user/main');
+		return view('core/user/main');
 	}
 
 	/**

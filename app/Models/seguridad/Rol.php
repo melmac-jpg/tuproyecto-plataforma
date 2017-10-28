@@ -4,7 +4,7 @@ namespace App;
 
 use Zizaco\Entrust\EntrustRole;
 
-use Config;
+use Config, Cache;
 
 use App\Modulo;
 
@@ -29,27 +29,6 @@ class Rol extends EntrustRole {
     }
 
     /**
-    * Checks if the role has a permission by its name.
-    *
-    * @param string $roleName| string $permissionName - Role name and permission name.
-    *
-    * @return bool
-    */
-    public static function hasPermission($roleName, $permissionName)
-    {
-        $role = self::where('name', $roleName)->first();
-        if($role instanceof Rol) {
-            $role_permissions = $role->perms()->get();
-            foreach ($role_permissions as $permission) {
-                if ($permission->name == $permissionName) {
-                    return true;
-                }
-            }
-        }
-        return false;
-    }
-
-    /**
      * Many-to-Many relations with the permission model.
      * Named "perms" for backwards compatibility. Also because "perms" is short and sweet.
      *
@@ -58,5 +37,22 @@ class Rol extends EntrustRole {
     public function perms()
     {
         return $this->belongsToMany(config('entrust.permission'), config('entrust.permission_role_table'), 'role_id', 'permission_id')->join('seguridad.modulo', 'modulo.codigo_modulo', '=', 'permiso_rol.codigo_modulo')->where('codigo_tipo_modulo', Modulo::getTypeModule('platform'));
+    }
+
+    //Big block of caching functionality.
+    public function cachedPermissions($module = null)
+    {
+        $rolePrimaryKey = $this->primaryKey;
+        $modulePrimaryKey = $module ?: 'general';
+        $cacheKey = "entrust_permissions_for_role_{$this->$rolePrimaryKey}_$modulePrimaryKey";
+
+
+        return Cache::tags(config('entrust.permission_role_table'))->remember($cacheKey, config('cache.ttl'), function () use($module) {
+        	$query = $this->perms();
+        	if( !is_null($module) ) {
+            	$query->where('modulo.url_modulo', $module);
+        	}
+        	return $query->get();
+        });
     }
 }
