@@ -2,7 +2,7 @@
 
 @section('step')
 
-<section id="general-user-info" class="content active">
+<section id="entity-creation" class="content active">
 	<div class="row col-equal-height">
 		<div class="small-12 tablet-4 columns">
 			<div class="registration-process-border">
@@ -24,20 +24,14 @@
 										<input type="text" id="email_confirm">
 										<label for="email_confirm">Nombre</label>
 									</div>
-
-
 									<div class="tablet-12 columns input-field">
 										<select name="genero_persona" data-placeholder="Seleccione" placeholder="Seleccione" class="validate" required>
 											<option value="" disabled selected>Selecciona</option>
-
-												<option value="">Option</option>
+											<option value="">Option</option>
 										</select>
 										<label for="genero_persona">Sexo</label>
 									</div>
-
-
 								</div>
-
 							</form>
 						</div>
 					</div>
