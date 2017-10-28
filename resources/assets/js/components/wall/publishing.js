@@ -51,7 +51,7 @@ const Publishing = ({ match, location, history }) => {
 
     return(
         <section className="content-chosen-publishing">
-            <Switch>
+            <Switch location={location}>
                 { isModal ?
                     <Route path={`${match.url}/create/:formPublish`} render={props => (
                         <SwitchForm onClose={handleBack} channelUrl={match.params.channel} style={styles.choosingBox} {...props} />
@@ -66,7 +66,7 @@ const Publishing = ({ match, location, history }) => {
                     :
                     null
                 }
-                <Route path={`${match.url}`} render={ButtonPublishing} />
+                <Route path={`${match.url}${!match.params.channel ? 'general' : ''}`} render={ButtonPublishing} />
             </Switch>
 
             { isModal ?

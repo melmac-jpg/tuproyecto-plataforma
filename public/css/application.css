@@ -12288,7 +12288,7 @@ p {
   font-family: "San Francisco", "Helvetica Neue", Helvetica, Roboto, Arial, sans-serif;
   font-size: 1rem;
   font-weight: 300;
-  line-height: 1.5;
+  line-height: 1.4;
   margin-bottom: 1.25rem;
   text-rendering: optimizeLegibility; }
   /* line 245, ../../resources/assets/libs/foundation/scss/foundation/components/_type.scss */
@@ -12394,7 +12394,7 @@ ol,
 dl {
   font-family: "San Francisco", "Helvetica Neue", Helvetica, Roboto, Arial, sans-serif;
   font-size: 1rem;
-  line-height: 1.5;
+  line-height: 1.4;
   list-style-position: outside;
   margin-bottom: 0; }
 
@@ -12500,7 +12500,7 @@ blockquote {
 /* line 424, ../../resources/assets/libs/foundation/scss/foundation/components/_type.scss */
 blockquote,
 blockquote p {
-  line-height: 1.5;
+  line-height: 1.4;
   color: #838383; }
 
 /* Microformats */
@@ -60340,7 +60340,7 @@ ul.format-countdown > li {
       padding: 1.5625rem 1.5625rem 1.875rem;
       margin: 0;
       border-bottom: 1px solid #CCCCCC;
-      line-height: 1.5;
+      line-height: 1.4;
       left: 0px;
       top: 0px;
       -moz-box-sizing: border-box;

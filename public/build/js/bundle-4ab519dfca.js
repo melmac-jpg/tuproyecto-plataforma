@@ -75906,7 +75906,7 @@ window.onload = function () {
     });
 };
 
-},{"./init-app":488,"./routers/reactroutes":496,"./stores/store":504,"immutable":213,"lodash":227,"react":448,"react-dom":251,"react-redux":389,"react-router-config":395,"react-router-dom":409}],468:[function(require,module,exports){
+},{"./init-app":489,"./routers/reactroutes":497,"./stores/store":505,"immutable":213,"lodash":227,"react":448,"react-dom":251,"react-redux":389,"react-router-config":395,"react-router-dom":409}],468:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -76079,7 +76079,7 @@ AccountDropdown.defaultProps = {
 exports.default = AccountDropdown;
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../helpers/misc":486,"prop-types":244,"react":448}],469:[function(require,module,exports){
+},{"../helpers/misc":487,"prop-types":244,"react":448}],469:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -76461,7 +76461,7 @@ Form.defaultProps = {
 exports.default = Form;
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../../helpers/misc":486,"../../stores/form":499,"prop-types":244,"react":448}],471:[function(require,module,exports){
+},{"../../helpers/misc":487,"../../stores/form":500,"prop-types":244,"react":448}],471:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -76945,7 +76945,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch) {
 exports.default = (0, _reactRedux.connect)(mapStateToProps, mapDispatchToProps)(PaymentForm);
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../../../helpers/misc.js":486,"../../../stores/payment":502,"../../containers/form":470,"./billing-data":474,"./payment-mode":476,"prop-types":244,"react":448,"react-redux":389,"react-router-dom":409,"redux":456}],476:[function(require,module,exports){
+},{"../../../helpers/misc.js":487,"../../../stores/payment":503,"../../containers/form":470,"./billing-data":474,"./payment-mode":476,"prop-types":244,"react":448,"react-redux":389,"react-router-dom":409,"redux":456}],476:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -77094,7 +77094,7 @@ var PaymentMode = function PaymentMode(_ref) {
 
 exports.default = PaymentMode;
 
-},{"../../../helpers/states":487,"react":448,"react-router-dom":409}],477:[function(require,module,exports){
+},{"../../../helpers/states":488,"react":448,"react-router-dom":409}],477:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -77275,6 +77275,49 @@ Preload.defaultProps = {
 exports.default = Preload;
 
 },{"prop-types":244,"react":448}],479:[function(require,module,exports){
+'use strict';
+
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+
+var _react = require('react');
+
+var _react2 = _interopRequireDefault(_react);
+
+var _laroute = require('../../helpers/laroute');
+
+var _laroute2 = _interopRequireDefault(_laroute);
+
+function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
+
+// resources/assets/js/components/active-account.js
+var ActiveAccount = function ActiveAccount(_ref) {
+    var text = _ref.text;
+
+    return _react2.default.createElement(
+        'div',
+        { className: 'panel-content radius' },
+        _react2.default.createElement(
+            'p',
+            null,
+            text
+        ),
+        _react2.default.createElement(
+            'a',
+            { href: _laroute2.default.route('verify.account'), className: 'button small sky-blye btn-shadow radius btn-lowerc bold-text' },
+            'Activar cuenta'
+        )
+    );
+};
+
+ActiveAccount.defaultProps = {
+    text: ''
+};
+
+exports.default = ActiveAccount;
+
+},{"../../helpers/laroute":486,"react":448}],480:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -77430,7 +77473,7 @@ var mapStateToProps = function mapStateToProps(state) {
 exports.default = (0, _reactRouterDom.withRouter)((0, _reactRedux.connect)(mapStateToProps)(ChannelsFilter));
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../item-nav-link":471,"lodash":227,"prop-types":244,"react":448,"react-redux":389,"react-router-dom":409}],480:[function(require,module,exports){
+},{"../item-nav-link":471,"lodash":227,"prop-types":244,"react":448,"react-redux":389,"react-router-dom":409}],481:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -77525,47 +77568,7 @@ var postEntry = function postEntry(props) {
                 _react2.default.createElement(
                     'li',
                     null,
-                    _react2.default.createElement(
-                        'h4',
-                        null,
-                        'Vestibulum et sem tristique, sollicitudin purus et, faucibus lacus. Duis volutpat ut diam vitae facilisis.'
-                    ),
-                    _react2.default.createElement(
-                        'p',
-                        { className: 'gray-dark-text text-md' },
-                        'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris sed varius odio. Vestibulum vel risus vitae risus posuere aliquam. Nunc dictum pretium urna'
-                    ),
-                    _react2.default.createElement(
-                        'ul',
-                        { className: 'card-tags-entry inline-list-items inst-color-secondary text-md' },
-                        _react2.default.createElement(
-                            'li',
-                            null,
-                            _react2.default.createElement(
-                                'a',
-                                null,
-                                '#Tecnologia'
-                            )
-                        ),
-                        _react2.default.createElement(
-                            'li',
-                            null,
-                            _react2.default.createElement(
-                                'a',
-                                null,
-                                '#Robotica'
-                            )
-                        ),
-                        _react2.default.createElement(
-                            'li',
-                            null,
-                            _react2.default.createElement(
-                                'a',
-                                null,
-                                '#biotecnologia'
-                            )
-                        )
-                    )
+                    props.textoMuro
                 )
             )
         ),
@@ -77685,7 +77688,7 @@ Entry.defaultProps = {
 
 exports.default = _paginateThis.decorators.withRecordProps(Entry);
 
-},{"../../helpers/misc":486,"../account-dropdown":468,"@orange-marmalade/paginate-this":33,"moment":228,"prop-types":244,"react":448}],481:[function(require,module,exports){
+},{"../../helpers/misc":487,"../account-dropdown":468,"@orange-marmalade/paginate-this":33,"moment":228,"prop-types":244,"react":448}],482:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -77783,7 +77786,7 @@ var ChoosePublishing = function ChoosePublishing(_ref3) {
 
 exports.default = ChoosePublishing;
 
-},{"prop-types":244,"react":448,"react-router-dom":409}],482:[function(require,module,exports){
+},{"prop-types":244,"react":448,"react-router-dom":409}],483:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -78000,7 +78003,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch) {
 
 exports.default = (0, _reactRedux.connect)(null, mapDispatchToProps)(FormPost);
 
-},{"../../../stores/wall":505,"../../containers/form":470,"prop-types":244,"react":448,"react-redux":389,"redux":456}],483:[function(require,module,exports){
+},{"../../../stores/wall":506,"../../containers/form":470,"prop-types":244,"react":448,"react-redux":389,"redux":456}],484:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -78100,14 +78103,14 @@ var Publishing = function Publishing(_ref3) {
         { className: 'content-chosen-publishing' },
         _react2.default.createElement(
             _reactRouterDom.Switch,
-            null,
+            { location: location },
             isModal ? _react2.default.createElement(_reactRouterDom.Route, { path: match.url + '/create/:formPublish', render: function render(props) {
                     return _react2.default.createElement(SwitchForm, _extends({ onClose: handleBack, channelUrl: match.params.channel, style: styles.choosingBox }, props));
                 } }) : null,
             isModal ? _react2.default.createElement(_reactRouterDom.Route, { path: match.url + '/create', render: function render(props) {
                     return _react2.default.createElement(_choosePublishing2.default, _extends({ onClose: handleBack, style: styles.choosingBox }, props));
                 } }) : null,
-            _react2.default.createElement(_reactRouterDom.Route, { path: '' + match.url, render: ButtonPublishing })
+            _react2.default.createElement(_reactRouterDom.Route, { path: '' + match.url + (!match.params.channel ? 'general' : ''), render: ButtonPublishing })
         ),
         isModal ? _react2.default.createElement(_reactRouterDom.Route, { path: match.url + '/create', render: function render() {
                 return _react2.default.createElement('span', {
@@ -78139,7 +78142,7 @@ var styles = {
 
 exports.default = Publishing;
 
-},{"./form/choose-publishing":481,"./form/form-post":482,"react":448,"react-router-dom":409}],484:[function(require,module,exports){
+},{"./form/choose-publishing":482,"./form/form-post":483,"react":448,"react-router-dom":409}],485:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -78302,7 +78305,12 @@ var WallEntries = function (_Component) {
             return _react2.default.createElement(
                 'div',
                 { id: 'wrapper-wall-entries' },
-                _react2.default.createElement(_reactRouterDom.Route, { path: match.url + '/:channel', component: _publishing2.default }),
+                _react2.default.createElement(
+                    _reactRouterDom.Switch,
+                    null,
+                    _react2.default.createElement(_reactRouterDom.Route, { path: '' + match.url, component: _publishing2.default }),
+                    _react2.default.createElement(_reactRouterDom.Route, { path: match.url + '/:channel', component: _publishing2.default })
+                ),
                 _react2.default.createElement(
                     _reactNoSsr2.default,
                     { onSSR: _react2.default.createElement(WrapPreload, null) },
@@ -78352,7 +78360,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch) {
 
 exports.default = (0, _reactRouterDom.withRouter)((0, _reactRedux.connect)(mapStateToProps, mapDispatchToProps)(_paginateThis.decorators.tabulate(WallEntries)));
 
-},{"../../stores/wall":505,"../load-more-bound":472,"../no-results":473,"../preload":478,"./entry":480,"./publishing":483,"@orange-marmalade/paginate-this":33,"lodash":227,"prop-types":244,"react":448,"react-no-ssr":379,"react-redux":389,"react-router-dom":409,"redux":456}],485:[function(require,module,exports){
+},{"../../stores/wall":506,"../load-more-bound":472,"../no-results":473,"../preload":478,"./entry":481,"./publishing":484,"@orange-marmalade/paginate-this":33,"lodash":227,"prop-types":244,"react":448,"react-no-ssr":379,"react-redux":389,"react-router-dom":409,"redux":456}],486:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -78548,7 +78556,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     }
 }).call(undefined);
 
-},{}],486:[function(require,module,exports){
+},{}],487:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -80040,7 +80048,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 });
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{}],487:[function(require,module,exports){
+},{}],488:[function(require,module,exports){
 'use strict';
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -80267,7 +80275,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 	}
 }).call(undefined);
 
-},{}],488:[function(require,module,exports){
+},{}],489:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -81009,7 +81017,7 @@ function configGlobalize() {
 }
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../../lang/es/messages.json":515,"../libs/inputmask/dist/inputmask/inputmask.extensions.js":509,"../libs/inputmask/dist/inputmask/inputmask.numeric.extensions.js":511,"../libs/inputmask/dist/inputmask/inputmask.phone.extensions.js":512,"../libs/inputmask/dist/inputmask/jquery.inputmask.js":513,"../libs/wnumb/wNumb.js":514,"./animated":466,"./helpers/misc":486,"cldr-data/supplemental/likelySubtags.json":88,"cldr-data/supplemental/ordinals.json":89,"cldr-data/supplemental/plurals.json":90,"globalize/dist/globalize":189,"globalize/dist/globalize/message":192,"globalize/dist/globalize/plural":194,"path":238,"underscore":462}],489:[function(require,module,exports){
+},{"../../lang/es/messages.json":516,"../libs/inputmask/dist/inputmask/inputmask.extensions.js":510,"../libs/inputmask/dist/inputmask/inputmask.numeric.extensions.js":512,"../libs/inputmask/dist/inputmask/inputmask.phone.extensions.js":513,"../libs/inputmask/dist/inputmask/jquery.inputmask.js":514,"../libs/wnumb/wNumb.js":515,"./animated":466,"./helpers/misc":487,"cldr-data/supplemental/likelySubtags.json":88,"cldr-data/supplemental/ordinals.json":89,"cldr-data/supplemental/plurals.json":90,"globalize/dist/globalize":189,"globalize/dist/globalize/message":192,"globalize/dist/globalize/plural":194,"path":238,"underscore":462}],490:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -81150,7 +81158,7 @@ exports.default = function (store) {
     };
 };
 
-},{"../helpers/misc":486,"axios":52,"humps":212,"normalizr":229}],490:[function(require,module,exports){
+},{"../helpers/misc":487,"axios":52,"humps":212,"normalizr":229}],491:[function(require,module,exports){
 "use strict";
 
 Object.defineProperty(exports, "__esModule", {
@@ -81172,7 +81180,7 @@ var IndexPage = function IndexPage() {
 }; // resources/assets/js/pages/indexpage.js
 exports.default = IndexPage;
 
-},{"react":448}],491:[function(require,module,exports){
+},{"react":448}],492:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -81226,7 +81234,7 @@ var mapStateToProps = function mapStateToProps(state) {
 
 exports.default = (0, _reactRedux.connect)(mapStateToProps)(Layout);
 
-},{"../components/alertbox.js":469,"qs":247,"react":448,"react-redux":389,"react-router-config":395}],492:[function(require,module,exports){
+},{"../components/alertbox.js":469,"qs":247,"react":448,"react-redux":389,"react-router-config":395}],493:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -81273,7 +81281,7 @@ var Messaging = function Messaging() {
 
 exports.default = Messaging;
 
-},{"react":448,"react-no-ssr":379,"react-router-dom":409}],493:[function(require,module,exports){
+},{"react":448,"react-no-ssr":379,"react-router-dom":409}],494:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -81324,7 +81332,7 @@ var NotFound = function NotFound() {
 
 exports.default = NotFound;
 
-},{"react":448,"react-router-dom":409}],494:[function(require,module,exports){
+},{"react":448,"react-router-dom":409}],495:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -81395,7 +81403,7 @@ var Payment = function Payment(props) {
 
 exports.default = Payment;
 
-},{"../components/payment/form/payment-form":475,"../components/payment/payment-detail":477,"react":448}],495:[function(require,module,exports){
+},{"../components/payment/form/payment-form":475,"../components/payment/payment-detail":477,"react":448}],496:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -81416,10 +81424,12 @@ var _channelsFilter = require('../components/static/channels-filter');
 
 var _channelsFilter2 = _interopRequireDefault(_channelsFilter);
 
+var _activeAccount = require('../components/static/active-account');
+
+var _activeAccount2 = _interopRequireDefault(_activeAccount);
+
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
-// app components
-// resources/assets/js/pages/wall.js
 var Wall = function Wall(props) {
     return _react2.default.createElement(
         'section',
@@ -81447,16 +81457,18 @@ var Wall = function Wall(props) {
                 _react2.default.createElement(
                     'aside',
                     { className: 'right-aside-wrapper' },
-                    'Secciones est\xE1ticas'
+                    _react2.default.createElement(_activeAccount2.default, { text: 'Verifica tu cuenta para acceder a contenido premium' })
                 )
             )
         )
     );
 };
 
+// app components
+// resources/assets/js/pages/wall.js
 exports.default = Wall;
 
-},{"../components/static/channels-filter":479,"../components/wall/wall-entries":484,"../stores/wall":505,"react":448}],496:[function(require,module,exports){
+},{"../components/static/active-account":479,"../components/static/channels-filter":480,"../components/wall/wall-entries":485,"../stores/wall":506,"react":448}],497:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -81516,7 +81528,7 @@ var routes = [{ component: _layout2.default,
 
 exports.default = routes;
 
-},{"../pages/indexpage":490,"../pages/layout":491,"../pages/messaging":492,"../pages/notfound":493,"../pages/payment":494,"../pages/wall":495}],497:[function(require,module,exports){
+},{"../pages/indexpage":491,"../pages/layout":492,"../pages/messaging":493,"../pages/notfound":494,"../pages/payment":495,"../pages/wall":496}],498:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -81557,7 +81569,7 @@ function reducer() {
     return state;
 }
 
-},{"normalizr":229}],498:[function(require,module,exports){
+},{"normalizr":229}],499:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -81620,7 +81632,7 @@ function reducer() {
 	}
 }
 
-},{}],499:[function(require,module,exports){
+},{}],500:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -81664,7 +81676,7 @@ function reducer() {
 	}
 }
 
-},{}],500:[function(require,module,exports){
+},{}],501:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -81742,7 +81754,7 @@ Object.defineProperty(exports, 'channel', {
 
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
-},{"./channel":497,"./error-message":498,"./form":499,"./messaging":501,"./payment":502,"./session":503,"./wall":505}],501:[function(require,module,exports){
+},{"./channel":498,"./error-message":499,"./form":500,"./messaging":502,"./payment":503,"./session":504,"./wall":506}],502:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -81767,7 +81779,7 @@ function reducer() {
 	}
 }
 
-},{"isomorphic-fetch":216}],502:[function(require,module,exports){
+},{"isomorphic-fetch":216}],503:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -81941,7 +81953,7 @@ function reducer() {
 }
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../helpers/laroute.js":485,"../helpers/misc":486,"./error-message":498,"globalize":197,"isomorphic-fetch":216,"lodash":227,"qs":247}],503:[function(require,module,exports){
+},{"../helpers/laroute.js":486,"../helpers/misc":487,"./error-message":499,"globalize":197,"isomorphic-fetch":216,"lodash":227,"qs":247}],504:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -81963,7 +81975,7 @@ var initialState = {
     return state;
 }
 
-},{}],504:[function(require,module,exports){
+},{}],505:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -82011,7 +82023,7 @@ function factoryStore(preloadedState) {
     return store;
 }
 
-},{"../middleware/api":489,"./":500,"@orange-marmalade/paginate-this":33,"redux":456,"redux-devtools-extension/developmentOnly":449,"redux-thunk":450}],505:[function(require,module,exports){
+},{"../middleware/api":490,"./":501,"@orange-marmalade/paginate-this":33,"redux":456,"redux-devtools-extension/developmentOnly":449,"redux-thunk":450}],506:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -82262,7 +82274,7 @@ function reducer() {
     return state;
 };
 
-},{"../helpers/laroute.js":485,"../middleware/api":489,"@orange-marmalade/paginate-this":33,"immutable":213}],506:[function(require,module,exports){
+},{"../helpers/laroute.js":486,"../middleware/api":490,"@orange-marmalade/paginate-this":33,"immutable":213}],507:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -82450,7 +82462,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     }, DependencyLib.Event.prototype = window.Event.prototype, DependencyLib;
 });
 
-},{"../global/document":507,"../global/window":508}],507:[function(require,module,exports){
+},{"../global/document":508,"../global/window":509}],508:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -82467,7 +82479,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     return document;
 }) : "object" == (typeof exports === "undefined" ? "undefined" : _typeof(exports)) && (module.exports = document);
 
-},{}],508:[function(require,module,exports){
+},{}],509:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -82484,7 +82496,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     return window;
 }) : "object" == (typeof exports === "undefined" ? "undefined" : _typeof(exports)) && (module.exports = window);
 
-},{}],509:[function(require,module,exports){
+},{}],510:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -82585,7 +82597,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     }), Inputmask;
 });
 
-},{"./dependencyLibs/inputmask.dependencyLib":506,"./inputmask":510}],510:[function(require,module,exports){
+},{"./dependencyLibs/inputmask.dependencyLib":507,"./inputmask":511}],511:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -84239,7 +84251,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     }, Inputmask;
 });
 
-},{"./dependencyLibs/inputmask.dependencyLib":506,"./global/document":507,"./global/window":508}],511:[function(require,module,exports){
+},{"./dependencyLibs/inputmask.dependencyLib":507,"./global/document":508,"./global/window":509}],512:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -84550,7 +84562,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     }), Inputmask;
 });
 
-},{"./dependencyLibs/inputmask.dependencyLib":506,"./inputmask":510}],512:[function(require,module,exports){
+},{"./dependencyLibs/inputmask.dependencyLib":507,"./inputmask":511}],513:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -84618,7 +84630,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     }), Inputmask;
 });
 
-},{"./dependencyLibs/inputmask.dependencyLib":506,"./inputmask":510}],513:[function(require,module,exports){
+},{"./dependencyLibs/inputmask.dependencyLib":507,"./inputmask":511}],514:[function(require,module,exports){
 (function (global){
 "use strict";
 
@@ -84689,7 +84701,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 });
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"./inputmask":510}],514:[function(require,module,exports){
+},{"./inputmask":511}],515:[function(require,module,exports){
 'use strict';
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -85043,7 +85055,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 	return wNumb;
 });
 
-},{}],515:[function(require,module,exports){
+},{}],516:[function(require,module,exports){
 module.exports={
 	"es-CO": {
 		"likedBy": [

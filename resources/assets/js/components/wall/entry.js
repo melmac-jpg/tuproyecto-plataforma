@@ -31,13 +31,14 @@ const postEntry = (props) => (
                     <img src="http://via.placeholder.com/200x200" alt="" className="radius-img size100" />
                 </li>
                 <li>
-                    <h4>Vestibulum et sem tristique, sollicitudin purus et, faucibus lacus. Duis volutpat ut diam vitae facilisis.</h4>
+                    {props.textoMuro}
+                    {/*<h4>Vestibulum et sem tristique, sollicitudin purus et, faucibus lacus. Duis volutpat ut diam vitae facilisis.</h4>
                     <p className="gray-dark-text text-md">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris sed varius odio. Vestibulum vel risus vitae risus posuere aliquam. Nunc dictum pretium urna</p>
                     <ul className="card-tags-entry inline-list-items inst-color-secondary text-md">
                         <li><a>#Tecnologia</a></li>
                         <li><a>#Robotica</a></li>
                         <li><a>#biotecnologia</a></li>
-                    </ul>
+                    </ul>*/}
                 </li>
             </ul>
         </div>
