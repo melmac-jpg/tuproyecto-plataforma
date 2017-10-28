@@ -19,6 +19,7 @@
 // 12. Preloaders
 // 13. File uploaders
 // 14. Tags
+// 15. Sidenavs
 
 //
 // Variables
@@ -826,6 +827,26 @@ ul.tags-icon-list {
 			&:hover, &.active {
 				// background-color: $sky-blue;
 				// color: $white;
+				color: #{$secondary-color};
+			}
+		}
+	}
+}
+
+// 15. Sidenavs
+// ------------
+.side-navigation {
+	> li {
+		&.active {
+			a:first-child:not(.button) {
+				&.active {
+					background-color: #{$secondary-bg-color};
+				}
+			}
+		}
+
+		a:not(.button) {
+			&:hover {
 				color: #{$secondary-color};
 			}
 		}

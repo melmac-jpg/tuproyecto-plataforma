@@ -5,11 +5,16 @@
         "This file is @generated automatically"
     ],
 <<<<<<< HEAD
+    "hash": "e6ec5f395669bbd32baf8f5da36a7a4d",
+    "content-hash": "7754aff597655c9207d6cd0b6d3730dd",
+=======
+<<<<<<< HEAD
     "hash": "8c89e5ff99cef3d4c568fe9fdf48cd57",
     "content-hash": "f62d8014dc24fe5600bd2a58b4be853f",
 =======
     "content-hash": "c27bc135cd9acc3fdd67e91df71443c2",
 >>>>>>> e61d2f424c1d2db34e2030920aba1c69bc93e077
+>>>>>>> 7d7333223a3ed0696761ef561ed664b988741e0f
     "packages": [
         {
             "name": "algolia/algoliasearch-client-php",
@@ -229,8 +234,12 @@
 <<<<<<< HEAD
             "time": "2017-10-24 18:41:59"
 =======
+<<<<<<< HEAD
+            "time": "2017-10-24 18:41:59"
+=======
             "time": "2017-10-24T18:41:59+00:00"
 >>>>>>> e61d2f424c1d2db34e2030920aba1c69bc93e077
+>>>>>>> 7d7333223a3ed0696761ef561ed664b988741e0f
         },
         {
             "name": "aws/aws-sdk-php-laravel",
@@ -907,11 +916,13 @@
                 "thumbnail",
                 "watermark"
             ],
-<<<<<<< HEAD
             "time": "2017-09-21 16:29:17"
+<<<<<<< HEAD
+=======
 =======
             "time": "2017-09-21T16:29:17+00:00"
 >>>>>>> e61d2f424c1d2db34e2030920aba1c69bc93e077
+>>>>>>> 7d7333223a3ed0696761ef561ed664b988741e0f
         },
         {
             "name": "jakub-onderka/php-console-color",
@@ -1002,6 +1013,8 @@
             "time": "2015-04-20 18:58:01"
         },
         {
+<<<<<<< HEAD
+=======
             "name": "jenssegers/mongodb",
             "version": "v3.2.3",
             "source": {
@@ -1073,6 +1086,7 @@
 >>>>>>> e61d2f424c1d2db34e2030920aba1c69bc93e077
         },
         {
+>>>>>>> 7d7333223a3ed0696761ef561ed664b988741e0f
             "name": "jeremeamia/SuperClosure",
             "version": "2.3.0",
             "source": {
@@ -1497,11 +1511,13 @@
                 "sftp",
                 "storage"
             ],
-<<<<<<< HEAD
             "time": "2017-08-06 17:41:04"
+<<<<<<< HEAD
+=======
 =======
             "time": "2017-08-06T17:41:04+00:00"
 >>>>>>> e61d2f424c1d2db34e2030920aba1c69bc93e077
+>>>>>>> 7d7333223a3ed0696761ef561ed664b988741e0f
         },
         {
             "name": "league/oauth1-client",
@@ -1615,8 +1631,9 @@
                 "routes",
                 "routing"
             ],
-<<<<<<< HEAD
             "time": "2017-09-04 02:25:29"
+<<<<<<< HEAD
+=======
         },
         {
             "name": "mongodb/mongodb",
@@ -1678,6 +1695,7 @@
 =======
             "time": "2017-09-04T02:25:29+00:00"
 >>>>>>> e61d2f424c1d2db34e2030920aba1c69bc93e077
+>>>>>>> 7d7333223a3ed0696761ef561ed664b988741e0f
         },
         {
             "name": "monolog/monolog",
@@ -2462,11 +2480,13 @@
             ],
             "description": "Symfony Console Component",
             "homepage": "https://symfony.com",
-<<<<<<< HEAD
             "time": "2017-09-30 14:00:25"
+<<<<<<< HEAD
+=======
 =======
             "time": "2017-09-30T14:00:25+00:00"
 >>>>>>> e61d2f424c1d2db34e2030920aba1c69bc93e077
+>>>>>>> 7d7333223a3ed0696761ef561ed664b988741e0f
         },
         {
             "name": "symfony/css-selector",
@@ -2519,11 +2539,13 @@
             ],
             "description": "Symfony CssSelector Component",
             "homepage": "https://symfony.com",
-<<<<<<< HEAD
             "time": "2017-10-01 21:00:16"
+<<<<<<< HEAD
+=======
 =======
             "time": "2017-10-01T21:00:16+00:00"
 >>>>>>> e61d2f424c1d2db34e2030920aba1c69bc93e077
+>>>>>>> 7d7333223a3ed0696761ef561ed664b988741e0f
         },
         {
             "name": "symfony/debug",
@@ -2580,11 +2602,13 @@
             ],
             "description": "Symfony Debug Component",
             "homepage": "https://symfony.com",
-<<<<<<< HEAD
             "time": "2017-09-30 14:00:25"
+<<<<<<< HEAD
+=======
 =======
             "time": "2017-09-30T14:00:25+00:00"
 >>>>>>> e61d2f424c1d2db34e2030920aba1c69bc93e077
+>>>>>>> 7d7333223a3ed0696761ef561ed664b988741e0f
         },
         {
             "name": "symfony/dom-crawler",
@@ -2639,11 +2663,13 @@
             ],
             "description": "Symfony DomCrawler Component",
             "homepage": "https://symfony.com",
-<<<<<<< HEAD
             "time": "2017-09-30 14:00:25"
+<<<<<<< HEAD
+=======
 =======
             "time": "2017-09-30T14:00:25+00:00"
 >>>>>>> e61d2f424c1d2db34e2030920aba1c69bc93e077
+>>>>>>> 7d7333223a3ed0696761ef561ed664b988741e0f
         },
         {
             "name": "symfony/event-dispatcher",
@@ -2703,11 +2729,13 @@
             ],
             "description": "Symfony EventDispatcher Component",
             "homepage": "https://symfony.com",
-<<<<<<< HEAD
             "time": "2017-10-01 21:00:16"
+<<<<<<< HEAD
+=======
 =======
             "time": "2017-10-01T21:00:16+00:00"
 >>>>>>> e61d2f424c1d2db34e2030920aba1c69bc93e077
+>>>>>>> 7d7333223a3ed0696761ef561ed664b988741e0f
         },
         {
             "name": "symfony/finder",
@@ -2756,11 +2784,13 @@
             ],
             "description": "Symfony Finder Component",
             "homepage": "https://symfony.com",
-<<<<<<< HEAD
             "time": "2017-09-30 14:00:25"
+<<<<<<< HEAD
+=======
 =======
             "time": "2017-09-30T14:00:25+00:00"
 >>>>>>> e61d2f424c1d2db34e2030920aba1c69bc93e077
+>>>>>>> 7d7333223a3ed0696761ef561ed664b988741e0f
         },
         {
             "name": "symfony/http-foundation",
@@ -2816,11 +2846,13 @@
             ],
             "description": "Symfony HttpFoundation Component",
             "homepage": "https://symfony.com",
-<<<<<<< HEAD
             "time": "2017-10-05 19:04:13"
+<<<<<<< HEAD
+=======
 =======
             "time": "2017-10-05T19:04:13+00:00"
 >>>>>>> e61d2f424c1d2db34e2030920aba1c69bc93e077
+>>>>>>> 7d7333223a3ed0696761ef561ed664b988741e0f
         },
         {
             "name": "symfony/http-kernel",
@@ -2903,11 +2935,13 @@
             ],
             "description": "Symfony HttpKernel Component",
             "homepage": "https://symfony.com",
-<<<<<<< HEAD
             "time": "2017-10-05 22:51:51"
+<<<<<<< HEAD
+=======
 =======
             "time": "2017-10-05T22:51:51+00:00"
 >>>>>>> e61d2f424c1d2db34e2030920aba1c69bc93e077
+>>>>>>> 7d7333223a3ed0696761ef561ed664b988741e0f
         },
         {
             "name": "symfony/polyfill-mbstring",
@@ -2966,11 +3000,13 @@
                 "portable",
                 "shim"
             ],
-<<<<<<< HEAD
             "time": "2017-10-11 12:05:26"
+<<<<<<< HEAD
+=======
 =======
             "time": "2017-10-11T12:05:26+00:00"
 >>>>>>> e61d2f424c1d2db34e2030920aba1c69bc93e077
+>>>>>>> 7d7333223a3ed0696761ef561ed664b988741e0f
         },
         {
             "name": "symfony/polyfill-php56",
@@ -3026,11 +3062,13 @@
                 "portable",
                 "shim"
             ],
-<<<<<<< HEAD
             "time": "2017-10-11 12:05:26"
+<<<<<<< HEAD
+=======
 =======
             "time": "2017-10-11T12:05:26+00:00"
 >>>>>>> e61d2f424c1d2db34e2030920aba1c69bc93e077
+>>>>>>> 7d7333223a3ed0696761ef561ed664b988741e0f
         },
         {
             "name": "symfony/polyfill-util",
@@ -3082,11 +3120,13 @@
                 "polyfill",
                 "shim"
             ],
-<<<<<<< HEAD
             "time": "2017-10-11 12:05:26"
+<<<<<<< HEAD
+=======
 =======
             "time": "2017-10-11T12:05:26+00:00"
 >>>>>>> e61d2f424c1d2db34e2030920aba1c69bc93e077
+>>>>>>> 7d7333223a3ed0696761ef561ed664b988741e0f
         },
         {
             "name": "symfony/process",
@@ -3135,11 +3175,13 @@
             ],
             "description": "Symfony Process Component",
             "homepage": "https://symfony.com",
-<<<<<<< HEAD
             "time": "2017-09-30 14:00:25"
+<<<<<<< HEAD
+=======
 =======
             "time": "2017-09-30T14:00:25+00:00"
 >>>>>>> e61d2f424c1d2db34e2030920aba1c69bc93e077
+>>>>>>> 7d7333223a3ed0696761ef561ed664b988741e0f
         },
         {
             "name": "symfony/routing",
@@ -3213,11 +3255,13 @@
                 "uri",
                 "url"
             ],
-<<<<<<< HEAD
             "time": "2017-09-30 14:00:25"
+<<<<<<< HEAD
+=======
 =======
             "time": "2017-09-30T14:00:25+00:00"
 >>>>>>> e61d2f424c1d2db34e2030920aba1c69bc93e077
+>>>>>>> 7d7333223a3ed0696761ef561ed664b988741e0f
         },
         {
             "name": "symfony/translation",
@@ -3280,11 +3324,13 @@
             ],
             "description": "Symfony Translation Component",
             "homepage": "https://symfony.com",
-<<<<<<< HEAD
             "time": "2017-09-30 14:00:25"
+<<<<<<< HEAD
+=======
 =======
             "time": "2017-09-30T14:00:25+00:00"
 >>>>>>> e61d2f424c1d2db34e2030920aba1c69bc93e077
+>>>>>>> 7d7333223a3ed0696761ef561ed664b988741e0f
         },
         {
             "name": "symfony/var-dumper",
@@ -3346,11 +3392,13 @@
                 "debug",
                 "dump"
             ],
-<<<<<<< HEAD
             "time": "2017-09-15 10:36:22"
+<<<<<<< HEAD
+=======
 =======
             "time": "2017-09-15T10:36:22+00:00"
 >>>>>>> e61d2f424c1d2db34e2030920aba1c69bc93e077
+>>>>>>> 7d7333223a3ed0696761ef561ed664b988741e0f
         },
         {
             "name": "vlucas/phpdotenv",
@@ -3570,11 +3618,13 @@
                 "faker",
                 "fixtures"
             ],
-<<<<<<< HEAD
             "time": "2017-08-15 16:48:10"
+<<<<<<< HEAD
+=======
 =======
             "time": "2017-08-15T16:48:10+00:00"
 >>>>>>> e61d2f424c1d2db34e2030920aba1c69bc93e077
+>>>>>>> 7d7333223a3ed0696761ef561ed664b988741e0f
         },
         {
             "name": "hamcrest/hamcrest-php",
@@ -3738,11 +3788,13 @@
                 "reflection",
                 "static analysis"
             ],
-<<<<<<< HEAD
             "time": "2017-09-11 18:02:19"
+<<<<<<< HEAD
+=======
 =======
             "time": "2017-09-11T18:02:19+00:00"
 >>>>>>> e61d2f424c1d2db34e2030920aba1c69bc93e077
+>>>>>>> 7d7333223a3ed0696761ef561ed664b988741e0f
         },
         {
             "name": "phpdocumentor/reflection-docblock",
@@ -3787,11 +3839,13 @@
                 }
             ],
             "description": "With this component, a library can provide support for annotations via DocBlocks or otherwise retrieve information that is embedded in a DocBlock.",
-<<<<<<< HEAD
             "time": "2017-08-08 06:39:58"
+<<<<<<< HEAD
+=======
 =======
             "time": "2017-08-08T06:39:58+00:00"
 >>>>>>> e61d2f424c1d2db34e2030920aba1c69bc93e077
+>>>>>>> 7d7333223a3ed0696761ef561ed664b988741e0f
         },
         {
             "name": "phpdocumentor/type-resolver",
@@ -3838,11 +3892,13 @@
                     "email": "me@mikevanriel.com"
                 }
             ],
-<<<<<<< HEAD
             "time": "2017-06-03 08:32:36"
+<<<<<<< HEAD
+=======
 =======
             "time": "2017-06-03T08:32:36+00:00"
 >>>>>>> e61d2f424c1d2db34e2030920aba1c69bc93e077
+>>>>>>> 7d7333223a3ed0696761ef561ed664b988741e0f
         },
         {
             "name": "phpspec/php-diff",
@@ -4017,11 +4073,13 @@
                 "spy",
                 "stub"
             ],
-<<<<<<< HEAD
             "time": "2017-09-04 11:05:03"
+<<<<<<< HEAD
+=======
 =======
             "time": "2017-09-04T11:05:03+00:00"
 >>>>>>> e61d2f424c1d2db34e2030920aba1c69bc93e077
+>>>>>>> 7d7333223a3ed0696761ef561ed664b988741e0f
         },
         {
             "name": "phpunit/php-code-coverage",
@@ -4824,11 +4882,13 @@
             ],
             "description": "Symfony Yaml Component",
             "homepage": "https://symfony.com",
-<<<<<<< HEAD
             "time": "2017-10-05 14:43:42"
+<<<<<<< HEAD
+=======
 =======
             "time": "2017-10-05T14:43:42+00:00"
 >>>>>>> e61d2f424c1d2db34e2030920aba1c69bc93e077
+>>>>>>> 7d7333223a3ed0696761ef561ed664b988741e0f
         },
         {
             "name": "webmozart/assert",
