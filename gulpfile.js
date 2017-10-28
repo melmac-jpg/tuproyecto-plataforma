@@ -580,6 +580,7 @@ var PATHS = {
 			'views/calendar/event.js',
 			'views/middleware/verifyaccount.js',
 			'views/middleware/stepprofile.js',
+			'views/middleware/stepentity.js',
 			'views/filterdata.js',
 			'views/recommendation.js',
 			'views/group/groupbuttonaction.js',
