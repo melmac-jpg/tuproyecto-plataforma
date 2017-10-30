@@ -20,9 +20,7 @@ class MuroController extends Controller {
      */
     public function __construct()
     {
-    	if (App::environment('local')) {
-    		$this->middleware('react', ['only' => ['index']]);
-    	}
+		$this->middleware('react', ['only' => ['index']]);
     }
 
 	/**
@@ -32,18 +30,9 @@ class MuroController extends Controller {
 	 */
 	public function index(Request $request)
 	{
-		if (App::environment('local')) {
-
-			$channel['channels'] = Canal::getChannels()->toArray();
-			$channel['categories'] = CategoriaCanal::getCategories()->toArray();
-			return view('layout.document.layout', compact('channel'));
-		}
-
-		if ($request->ajax()) {
-	        return response()->json(Muro::search());
-		}
-		$data = Muro::getGlobalData();
-		return view('core/wall/wall', $data);
+		$channel['channels'] = Canal::getChannels()->toArray();
+		$channel['categories'] = CategoriaCanal::getCategories()->toArray();
+		return view('layout.document.layout', compact('channel'));
 	}
 
 	/**

@@ -59,12 +59,12 @@
 		margin-bottom: rem-calc(15);
 	}
 
-	.card-content-entry, .card-content {
+	.card-content-entry {
 		@extend .card-content;
 		padding: rem-calc(15);
 	}
 
-	.card-action-entry, .card-action {
+	.card-action-entry {
 		@extend .card-action;
 		padding: rem-calc(15);
 

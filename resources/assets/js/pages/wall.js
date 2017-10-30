@@ -5,6 +5,7 @@ import { LIST_ID as listIdWall } from '../stores/wall';
 // app components
 import WallEntries from '../components/wall/wall-entries';
 import ChannelsFilter from '../components/static/channels-filter';
+import ActiveAccount from '../components/static/active-account';
 
 const Wall = (props) => {
     return (
@@ -23,7 +24,7 @@ const Wall = (props) => {
                 <div className="tablet-3 columns">
                     {/* Show static sections */}
                     <aside className="right-aside-wrapper">
-                        Secciones estáticas
+                        <ActiveAccount text={`Verifica tu cuenta para acceder a contenido premium`} />
                     </aside>
                 </div>
             </div>

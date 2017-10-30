@@ -1,7 +1,7 @@
 // resources/assets/js/stores/session.js
-
 const initialState = {
-    'csrftoken': null,
+    rootUrl: '',
+    csrftoken: null,
     user: []
 }
 

@@ -13,8 +13,8 @@
 					</div>
 				</div>
 			</div>
-			<div class="small-12 tablet-8 columns">
-				{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-user-channels')) !!}
+			<div id="social-community-channels-form" class="small-12 tablet-8 columns">
+				{!! Form::open(['route' => null, 'data-abide' => '', 'id' => 'form-user-channels']) !!}
 					<div class="reg-content-box">
 						<div class="medium-12 columns">
 							@if(isset($categories))
@@ -22,11 +22,11 @@
 									{{--*/ $catchannels = $channels->where('codigo_categoria_canal', $category->codigo_categoria_canal); /*--}}
 									@if(isset($catchannels) && count($catchannels) > 0)
 										<h6 class="channels-list-heading">{{ $category->nombre_categoria_canal }}</h6>
-										<ul class="mobile-block-grid-1 tablet-block-grid-2 medium-block-grid-2 channels-list-group">
+										<ul class="mobile-block-grid-1 tablet-block-grid-1 medium-block-grid-2 channels-list-group">
 										@foreach($catchannels as $channel)
 											<li>
 												<div class="channel-item-box">
-													<input type="checkbox" id="channel_{{ $channel->codigo_canal }}">
+													<input type="checkbox" name="channel_{{ $channel->codigo_canal }}" id="channel_{{ $channel->codigo_canal }}">
 													<label for="channel_{{ $channel->codigo_canal }}">{{ $channel->nombre_canal }}</label>
 												</div>
 											</li>
@@ -40,11 +40,11 @@
 							{{--*/ $catchannels = $channels->where('codigo_categoria_canal', null); /*--}}
 							@if(isset($catchannels) && count($catchannels) > 0)
 								<h6 class="channels-list-heading">Otros</h6>
-								<ul class="mobile-block-grid-1 tablet-block-grid-2 medium-block-grid-2 channels-list-group">
+								<ul class="mobile-block-grid-1 tablet-block-grid-1 medium-block-grid-2 channels-list-group">
 								@foreach($catchannels as $channel)
 									<li>
 										<div class="channel-item-box">
-											<input type="checkbox" id="channel_{{ $channel->codigo_canal }}">
+											<input type="checkbox" name="channel_{{ $channel->codigo_canal }}" id="channel_{{ $channel->codigo_canal }}">
 											<label for="channel_{{ $channel->codigo_canal }}">{{ $channel->nombre_canal }}</label>
 										</div>
 									</li>

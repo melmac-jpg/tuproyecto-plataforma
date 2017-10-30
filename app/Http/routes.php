@@ -65,6 +65,8 @@ Route::group(['middleware' => 'auth'], function()
 	{
 		Route::get('metadata', array('as' => 'comunidad.metadata', 'uses' => 'MuroController@metadata'));
 		Route::resource('comentario', 'ComentarioMuroController', ['only' => ['index','store']]);
+
+		Route::resource('canalusuario', 'CanalUsuarioController', ['only' => ['index','store']]);
 	});
 	Route::resource('comunidad', 'MuroController', ['only' => ['index','store','destroy']]);
 
