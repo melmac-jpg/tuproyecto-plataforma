@@ -1,5 +1,5 @@
 // resources/assets/js/app-client.js
-import config from '../config';
+import '../config';
 import initApp from './init-app';
 import React from 'react';
 import { render } from 'react-dom';
