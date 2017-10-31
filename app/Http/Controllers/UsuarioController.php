@@ -285,7 +285,6 @@ class UsuarioController extends Controller {
 	 */
 	public function channelschoice()
 	{
-		// return redirect( RegistroSesion::getInstitutionHome() );
 		$data = [];
 		$data['channels'] = Canal::getChannels();
 		$data['categories'] = CategoriaCanal::getCategories();

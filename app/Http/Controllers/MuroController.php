@@ -20,9 +20,7 @@ class MuroController extends Controller {
      */
     public function __construct()
     {
-    	if (App::environment('local')) {
-    		$this->middleware('react', ['only' => ['index']]);
-    	}
+		$this->middleware('react', ['only' => ['index', 'show']]);
     }
 
 	/**
@@ -32,18 +30,9 @@ class MuroController extends Controller {
 	 */
 	public function index(Request $request)
 	{
-		if (App::environment('local')) {
-
-			$channel['channels'] = Canal::getChannels()->toArray();
-			$channel['categories'] = CategoriaCanal::getCategories()->toArray();
-			return view('layout.document.layout', compact('channel'));
-		}
-
-		if ($request->ajax()) {
-	        return response()->json(Muro::search());
-		}
-		$data = Muro::getGlobalData();
-		return view('core/wall/wall', $data);
+		$channel['channels'] = Canal::getChannels()->toArray();
+		$channel['categories'] = CategoriaCanal::getCategories()->toArray();
+		return view('layout.document.layout', compact('channel'));
 	}
 
 	/**
@@ -148,7 +137,9 @@ class MuroController extends Controller {
 	 */
 	public function show($id)
 	{
-		//
+		$channel['channels'] = Canal::getChannels()->toArray();
+		$channel['categories'] = CategoriaCanal::getCategories()->toArray();
+		return view('layout.document.layout', compact('channel'));
 	}
 
 
@@ -208,40 +199,6 @@ class MuroController extends Controller {
 			}catch(\Exception $e){
 				DB::rollback();
 				Log::error($e->getMessage());
-	            return response()->json(['success' => false, 'errors' => trans('app.exception')]);
-			}
-		}
-    	App::abort(404);
-	}
-
-	/**
-	 * Display preview metadata.
-	 *
-	 * @return Response
-	 */
-	public function metadata()
-	{
-		if (Request::ajax()) {
-			try {
-				// Validate URL
-				$data = Input::all();
-				if(Input::has('url')) {
-					// Remove HTML tags from a string
-					$data['url'] = strip_tags(Input::get('url'));
-				}
-
-				$validator = Validator::make($data, array('url' => 'required|url'));
-				if (!$validator->passes()) {
-		            throw new Exception($validator->errors());
-		        }
-
-	     		$meta = new MetaData(trim($data['url']));
-				$meta->parse();
-				$metaData = $meta->finalize();
-				$metaData->success = true;
-				return Response::json($metaData);
-			}catch(\Exception $e){
-				Log::warning($e->getMessage());
 	            return response()->json(['success' => false, 'errors' => trans('app.exception')]);
 			}
 		}

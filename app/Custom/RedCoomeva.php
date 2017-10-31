@@ -82,7 +82,7 @@ class RedCoomeva
 			$response = self::soapConsultarAsociadoVida($user, $soapWrapper);
 			if($response->codRetornoWS) {
 				if(isset($response->estado) && in_array($response->estado, [10, 11])) {
-					if($response->email || empty($response->email)) {
+					if(!$response->email || empty($response->email)) {
 						$response->message = "Para conectar tu cuenta de <b>RED COOMEVA</b> con tu afiliación a la <b>COOPERATIVA COOMEVA</b> es necesario que tengas una dirección de correo electrónico en el registro de la cooperativa. En este momento no encontramos ninguna cuenta de correo electrónico vinculada a tu afiliación. Por favor ingresa al siguiente enlace y actualiza tu correo electrónico y teléfono celular.";
 						$response->link = "http://pasaporte.coomeva.com.co/pasaporte-web/";
 					}else{

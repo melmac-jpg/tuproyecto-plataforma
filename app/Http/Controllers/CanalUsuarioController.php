@@ -7,6 +7,10 @@ use Illuminate\Http\Request;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
+use DB, Log, Auth;
+
+use App\RegistroSesion, App\Estado, App\Canal, App\CanalUsuario, App\UsuarioInstitucion;
+
 class CanalUsuarioController extends Controller
 {
     /**
@@ -16,7 +20,7 @@ class CanalUsuarioController extends Controller
      */
     public function index()
     {
-        //
+    	abort(404);
     }
 
     /**
@@ -37,7 +41,38 @@ class CanalUsuarioController extends Controller
      */
     public function store(Request $request)
     {
-        //
+    	if($request->ajax()) {
+    		DB::beginTransaction();
+			try {
+				// User institution
+				$userInstitution = UsuarioInstitucion::getUserInstitution(Auth::user()->codigo_usuario);
+
+				$channels = Canal::getChannels();
+				foreach ($channels as $channel) {
+					if($request->has("channel_$channel->codigo_canal")) {
+						$channeluser = CanalUsuario::where('codigo_usuario_institucion', $userInstitution->codigo_usuario_institucion)->where('codigo_canal', $channel->codigo_canal)->first();
+						if(!$channeluser instanceof CanalUsuario) {
+							$channeluser = new CanalUsuario();
+							$channeluser->codigo_canal = $channel->codigo_canal;
+							$channeluser->codigo_usuario_institucion = $userInstitution->codigo_usuario_institucion;
+						}
+
+						$channeluser->codigo_estado = Estado::getState('active');
+						$channeluser->save();
+					}
+				}
+
+				// Commit Transaction
+				DB::commit();
+				return response()->json(['success' => true, 'redirect' => url(RegistroSesion::getInstitutionHome())]);
+			}catch(\Exception $e){
+				DB::rollback();
+				Log::error(sprintf('%s:%s', 'CanalUsuarioController store', $e->getMessage()));
+				return response()->json(['success' => false, 'errors' => trans('app.exception')]);
+			}
+
+    	}
+    	abort(404);
     }
 
     /**
