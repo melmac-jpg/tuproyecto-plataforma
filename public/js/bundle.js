@@ -1210,7 +1210,6 @@ function control(Table) {
     }
   }, _temp;
 }
-
 },{"immutable":213,"prop-types":244,"react":448}],17:[function(require,module,exports){
 'use strict';
 
@@ -1700,7 +1699,6 @@ function connect() {
     }(_react.Component);
   };
 }
-
 },{"./flux":30,"./resolveActions":31,"react":448}],30:[function(require,module,exports){
 'use strict';
 
@@ -2120,7 +2118,6 @@ function resolveEach(initialState, handlers) {
     return handlers[action.type] ? handlers[action.type](state, action) : state;
   };
 }
-
 },{}],38:[function(require,module,exports){
 'use strict';
 
@@ -2243,7 +2240,6 @@ function isRemoving(state, listId, itemId) {
 function currentQuery(state, listId) {
   return (0, _pageInfoTranslator.translate)(getPaginator(listId, state));
 }
-
 },{"../pageInfoTranslator":45,"../reducer":46,"./debounce":35,"immutable":213}],39:[function(require,module,exports){
 'use strict';
 
@@ -21975,18 +21971,16 @@ module.exports = function hoistNonReactStatics(targetComponent, sourceComponent,
 
 },{}],213:[function(require,module,exports){
 /**
- *  Copyright (c) 2014-2015, Facebook, Inc.
- *  All rights reserved.
+ * Copyright (c) 2014-present, Facebook, Inc.
  *
- *  This source code is licensed under the BSD-style license found in the
- *  LICENSE file in the root directory of this source tree. An additional grant
- *  of patent rights can be found in the PATENTS file in the same directory.
+ * This source code is licensed under the MIT license found in the
+ * LICENSE file in the root directory of this source tree.
  */
 
 (function (global, factory) {
   typeof exports === 'object' && typeof module !== 'undefined' ? module.exports = factory() :
   typeof define === 'function' && define.amd ? define(factory) :
-  global.Immutable = factory();
+  (global.Immutable = factory());
 }(this, function () { 'use strict';var SLICE$0 = Array.prototype.slice;
 
   function createClass(ctor, superClass) {
@@ -22881,7 +22875,7 @@ module.exports = function hoistNonReactStatics(targetComponent, sourceComponent,
       }
       return 'Range [ ' +
         this._start + '...' + this._end +
-        (this._step > 1 ? ' by ' + this._step : '') +
+        (this._step !== 1 ? ' by ' + this._step : '') +
       ' ]';
     };
 
@@ -23013,6 +23007,9 @@ module.exports = function hoistNonReactStatics(targetComponent, sourceComponent,
     }
     var type = typeof o;
     if (type === 'number') {
+      if (o !== o || o === Infinity) {
+        return 0;
+      }
       var h = o | 0;
       if (h !== o) {
         h ^= o * 0xFFFFFFFF;
@@ -23197,6 +23194,17 @@ module.exports = function hoistNonReactStatics(targetComponent, sourceComponent,
           iter.forEach(function(v, k)  {return map.set(k, v)});
         });
     }
+
+    Map.of = function() {var keyValues = SLICE$0.call(arguments, 0);
+      return emptyMap().withMutations(function(map ) {
+        for (var i = 0; i < keyValues.length; i += 2) {
+          if (i + 1 >= keyValues.length) {
+            throw new Error('Missing value for key: ' + keyValues[i]);
+          }
+          map.set(keyValues[i], keyValues[i + 1]);
+        }
+      });
+    };
 
     Map.prototype.toString = function() {
       return this.__toString('Map {', '}');
@@ -25110,7 +25118,11 @@ module.exports = function hoistNonReactStatics(targetComponent, sourceComponent,
       begin = begin | 0;
     }
     if (end !== undefined) {
-      end = end | 0;
+      if (end === Infinity) {
+        end = originalSize;
+      } else {
+        end = end | 0;
+      }
     }
 
     if (wholeSlice(begin, end, originalSize)) {
@@ -25646,6 +25658,12 @@ module.exports = function hoistNonReactStatics(targetComponent, sourceComponent,
     Record.prototype.set = function(k, v) {
       if (!this.has(k)) {
         throw new Error('Cannot set unknown key "' + k + '" on ' + recordName(this));
+      }
+      if (this._map && !this._map.has(k)) {
+        var defaultVal = this._defaultValues[k];
+        if (v === defaultVal) {
+          return this;
+        }
       }
       var newMap = this._map && this._map.set(k, v);
       if (this.__ownerID || newMap === this._map) {
@@ -26330,21 +26348,6 @@ module.exports = function hoistNonReactStatics(targetComponent, sourceComponent,
       return entry ? entry[1] : notSetValue;
     },
 
-    findEntry: function(predicate, context) {
-      var found;
-      this.__iterate(function(v, k, c)  {
-        if (predicate.call(context, v, k, c)) {
-          found = [k, v];
-          return false;
-        }
-      });
-      return found;
-    },
-
-    findLastEntry: function(predicate, context) {
-      return this.toSeq().reverse().findEntry(predicate, context);
-    },
-
     forEach: function(sideEffect, context) {
       assertNotInfinite(this.size);
       return this.__iterate(context ? sideEffect.bind(context) : sideEffect);
@@ -26455,8 +26458,32 @@ module.exports = function hoistNonReactStatics(targetComponent, sourceComponent,
       return this.filter(not(predicate), context);
     },
 
+    findEntry: function(predicate, context, notSetValue) {
+      var found = notSetValue;
+      this.__iterate(function(v, k, c)  {
+        if (predicate.call(context, v, k, c)) {
+          found = [k, v];
+          return false;
+        }
+      });
+      return found;
+    },
+
+    findKey: function(predicate, context) {
+      var entry = this.findEntry(predicate, context);
+      return entry && entry[0];
+    },
+
     findLast: function(predicate, context, notSetValue) {
       return this.toKeyedSeq().reverse().find(predicate, context, notSetValue);
+    },
+
+    findLastEntry: function(predicate, context, notSetValue) {
+      return this.toKeyedSeq().reverse().findEntry(predicate, context, notSetValue);
+    },
+
+    findLastKey: function(predicate, context) {
+      return this.toKeyedSeq().reverse().findKey(predicate, context);
     },
 
     first: function() {
@@ -26517,12 +26544,20 @@ module.exports = function hoistNonReactStatics(targetComponent, sourceComponent,
       return iter.isSubset(this);
     },
 
+    keyOf: function(searchValue) {
+      return this.findKey(function(value ) {return is(value, searchValue)});
+    },
+
     keySeq: function() {
       return this.toSeq().map(keyMapper).toIndexedSeq();
     },
 
     last: function() {
       return this.toSeq().reverse().first();
+    },
+
+    lastKeyOf: function(searchValue) {
+      return this.toKeyedSeq().reverse().keyOf(searchValue);
     },
 
     max: function(comparator) {
@@ -26615,58 +26650,12 @@ module.exports = function hoistNonReactStatics(targetComponent, sourceComponent,
   IterablePrototype.chain = IterablePrototype.flatMap;
   IterablePrototype.contains = IterablePrototype.includes;
 
-  // Temporary warning about using length
-  (function () {
-    try {
-      Object.defineProperty(IterablePrototype, 'length', {
-        get: function () {
-          if (!Iterable.noLengthWarning) {
-            var stack;
-            try {
-              throw new Error();
-            } catch (error) {
-              stack = error.stack;
-            }
-            if (stack.indexOf('_wrapObject') === -1) {
-              console && console.warn && console.warn(
-                'iterable.length has been deprecated, '+
-                'use iterable.size or iterable.count(). '+
-                'This warning will become a silent error in a future version. ' +
-                stack
-              );
-              return this.size;
-            }
-          }
-        }
-      });
-    } catch (e) {}
-  })();
-
-
-
   mixin(KeyedIterable, {
 
     // ### More sequential methods
 
     flip: function() {
       return reify(this, flipFactory(this));
-    },
-
-    findKey: function(predicate, context) {
-      var entry = this.findEntry(predicate, context);
-      return entry && entry[0];
-    },
-
-    findLastKey: function(predicate, context) {
-      return this.toSeq().reverse().findKey(predicate, context);
-    },
-
-    keyOf: function(searchValue) {
-      return this.findKey(function(value ) {return is(value, searchValue)});
-    },
-
-    lastKeyOf: function(searchValue) {
-      return this.findLastKey(function(value ) {return is(value, searchValue)});
     },
 
     mapEntries: function(mapper, context) {var this$0 = this;
@@ -26717,16 +26706,13 @@ module.exports = function hoistNonReactStatics(targetComponent, sourceComponent,
     },
 
     indexOf: function(searchValue) {
-      var key = this.toKeyedSeq().keyOf(searchValue);
+      var key = this.keyOf(searchValue);
       return key === undefined ? -1 : key;
     },
 
     lastIndexOf: function(searchValue) {
-      var key = this.toKeyedSeq().reverse().keyOf(searchValue);
+      var key = this.lastKeyOf(searchValue);
       return key === undefined ? -1 : key;
-
-      // var index =
-      // return this.toSeq().reverse().indexOf(searchValue);
     },
 
     reverse: function() {
@@ -26760,8 +26746,8 @@ module.exports = function hoistNonReactStatics(targetComponent, sourceComponent,
     // ### More collection methods
 
     findLastIndex: function(predicate, context) {
-      var key = this.toKeyedSeq().findLastKey(predicate, context);
-      return key === undefined ? -1 : key;
+      var entry = this.findLastEntry(predicate, context);
+      return entry ? entry[0] : -1;
     },
 
     first: function() {
@@ -26800,6 +26786,10 @@ module.exports = function hoistNonReactStatics(targetComponent, sourceComponent,
         interleaved.size = zipped.size * iterables.length;
       }
       return reify(this, interleaved);
+    },
+
+    keySeq: function() {
+      return Range(0, this.size);
     },
 
     last: function() {
@@ -26850,6 +26840,7 @@ module.exports = function hoistNonReactStatics(targetComponent, sourceComponent,
   });
 
   SetIterable.prototype.has = IterablePrototype.includes;
+  SetIterable.prototype.contains = SetIterable.prototype.includes;
 
 
   // Mixin subclasses
@@ -26886,7 +26877,7 @@ module.exports = function hoistNonReactStatics(targetComponent, sourceComponent,
   }
 
   function quoteString(value) {
-    return typeof value === 'string' ? JSON.stringify(value) : value;
+    return typeof value === 'string' ? JSON.stringify(value) : String(value);
   }
 
   function defaultZipper() {
@@ -75579,6 +75570,52 @@ module.exports = warning;
 })(typeof self !== 'undefined' ? self : this);
 
 },{}],466:[function(require,module,exports){
+module.exports={
+	"NODE_ENV": "development",
+	"port": 3001,
+	"host": "http://tuproyecto.com",
+	"db": {
+		"name": "tuproyecto",
+		"host": "localhost",
+		"username": "tuproyecto",
+		"password": "mongoTupr0y3ct0"
+	},
+	"session": {
+		"secret": "TuProyecto",
+		"key": "tp"
+	},
+	"cookie": {
+		"secret": "TuProyecto"
+	},
+	"secure": false,
+	"loginsecure": false,
+	"key": "",
+	"cert": "",
+	"sentry": "dsn",
+	"assetsPath": "/resources/assets",
+	"publicPath": "/public",
+	"relativePath": "../",
+	"BASE_PATHNAME": "/plataforma/public"
+}
+
+},{}],467:[function(require,module,exports){
+(function (process){
+'use strict';
+
+var _config = require('../config/config.json');
+
+var _config2 = _interopRequireDefault(_config);
+
+function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
+
+if (process.env.NODE_ENV !== 'production') {
+    for (var k in _config2.default) {
+        process.env[k] = _config2.default[k];
+    }
+} // resources/assets/config/index.js
+
+}).call(this,require('_process'))
+},{"../config/config.json":466,"_process":239}],468:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -75839,8 +75876,13 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 })(undefined && undefined.jQuery || (typeof window !== "undefined" ? window['jQuery'] : typeof global !== "undefined" ? global['jQuery'] : null), undefined || global, undefined && undefined.document || global.document);
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{}],467:[function(require,module,exports){
+},{}],469:[function(require,module,exports){
+(function (process){
 'use strict';
+
+var _config = require('../config');
+
+var _config2 = _interopRequireDefault(_config);
 
 var _initApp = require('./init-app');
 
@@ -75874,9 +75916,9 @@ var _store2 = _interopRequireDefault(_store);
 
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
-// resources/assets/js/app-client.js
 var preloadedState = window.__PRELOADED_STATE__;
 // rewrite pagination recipe reducers to set like immutable values
+// resources/assets/js/app-client.js
 preloadedState = (0, _lodash.mapValues)(preloadedState, function (obj, key) {
     if (key.indexOf('recipe') === 0) {
         return _immutable2.default.fromJS(obj);
@@ -75890,7 +75932,7 @@ var AppClient = function AppClient() {
         { store: (0, _store2.default)(preloadedState) },
         _react2.default.createElement(
             _reactRouterDom.BrowserRouter,
-            { basename: '/plataforma/public' },
+            { basename: process.env.NODE_ENV !== 'production' ? process.env.BASE_PATHNAME : '' },
             (0, _reactRouterConfig.renderRoutes)(_reactroutes2.default)
         )
     );
@@ -75906,7 +75948,8 @@ window.onload = function () {
     });
 };
 
-},{"./init-app":489,"./routers/reactroutes":497,"./stores/store":505,"immutable":213,"lodash":227,"react":448,"react-dom":251,"react-redux":389,"react-router-config":395,"react-router-dom":409}],468:[function(require,module,exports){
+}).call(this,require('_process'))
+},{"../config":467,"./init-app":491,"./routers/reactroutes":499,"./stores/store":507,"_process":239,"immutable":213,"lodash":227,"react":448,"react-dom":251,"react-redux":389,"react-router-config":395,"react-router-dom":409}],470:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -76079,7 +76122,7 @@ AccountDropdown.defaultProps = {
 exports.default = AccountDropdown;
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../helpers/misc":487,"prop-types":244,"react":448}],469:[function(require,module,exports){
+},{"../helpers/misc":489,"prop-types":244,"react":448}],471:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -76283,7 +76326,7 @@ var styles = {
 exports.default = AlertBox;
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"lodash":227,"prop-types":244,"react":448}],470:[function(require,module,exports){
+},{"lodash":227,"prop-types":244,"react":448}],472:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -76461,7 +76504,7 @@ Form.defaultProps = {
 exports.default = Form;
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../../helpers/misc":487,"../../stores/form":500,"prop-types":244,"react":448}],471:[function(require,module,exports){
+},{"../../helpers/misc":489,"../../stores/form":502,"prop-types":244,"react":448}],473:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -76529,7 +76572,7 @@ ItemNavLink.propTypes = {
 
 exports.default = ItemNavLink;
 
-},{"prop-types":244,"react":448,"react-router-dom":409}],472:[function(require,module,exports){
+},{"prop-types":244,"react":448,"react-router-dom":409}],474:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -76642,7 +76685,7 @@ var styles = {
 
 exports.default = _paginateThis.decorators.paginate(LoadMoreBound);
 
-},{"@orange-marmalade/paginate-this":33,"prop-types":244,"react":448}],473:[function(require,module,exports){
+},{"@orange-marmalade/paginate-this":33,"prop-types":244,"react":448}],475:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -76687,7 +76730,7 @@ NoResults.defaultProps = {
 
 exports.default = NoResults;
 
-},{"prop-types":244,"react":448}],474:[function(require,module,exports){
+},{"prop-types":244,"react":448}],476:[function(require,module,exports){
 "use strict";
 
 Object.defineProperty(exports, "__esModule", {
@@ -76770,7 +76813,7 @@ var BillingData = function BillingData(_ref) {
 }; // resources/assets/components/payment/billing-data.js
 exports.default = BillingData;
 
-},{"react":448}],475:[function(require,module,exports){
+},{"react":448}],477:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -76945,7 +76988,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch) {
 exports.default = (0, _reactRedux.connect)(mapStateToProps, mapDispatchToProps)(PaymentForm);
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../../../helpers/misc.js":487,"../../../stores/payment":503,"../../containers/form":470,"./billing-data":474,"./payment-mode":476,"prop-types":244,"react":448,"react-redux":389,"react-router-dom":409,"redux":456}],476:[function(require,module,exports){
+},{"../../../helpers/misc.js":489,"../../../stores/payment":505,"../../containers/form":472,"./billing-data":476,"./payment-mode":478,"prop-types":244,"react":448,"react-redux":389,"react-router-dom":409,"redux":456}],478:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -77094,7 +77137,7 @@ var PaymentMode = function PaymentMode(_ref) {
 
 exports.default = PaymentMode;
 
-},{"../../../helpers/states":488,"react":448,"react-router-dom":409}],477:[function(require,module,exports){
+},{"../../../helpers/states":490,"react":448,"react-router-dom":409}],479:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -77216,7 +77259,7 @@ var mapStateToProps = function mapStateToProps(state) {
 
 exports.default = (0, _reactRedux.connect)(mapStateToProps)(PaymentDetail);
 
-},{"prop-types":244,"react":448,"react-redux":389}],478:[function(require,module,exports){
+},{"prop-types":244,"react":448,"react-redux":389}],480:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -77274,7 +77317,7 @@ Preload.defaultProps = {
 
 exports.default = Preload;
 
-},{"prop-types":244,"react":448}],479:[function(require,module,exports){
+},{"prop-types":244,"react":448}],481:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -77316,7 +77359,7 @@ var ActiveAccount = function ActiveAccount(_ref, _ref2) {
         ),
         _react2.default.createElement(
             'a',
-            { href: '' + session.rootUrl + _laroute2.default.route('verify.account'), className: 'button small sky-blye btn-shadow radius btn-lowerc bold-text' },
+            { href: '' + session.rootUrl + _laroute2.default.route('verify.account'), className: 'button small sky-blye radius btn-lowerc bold-text' },
             'Activar cuenta'
         )
     );
@@ -77333,7 +77376,7 @@ ActiveAccount.defaultProps = {
 
 exports.default = ActiveAccount;
 
-},{"../../helpers/laroute":486,"prop-types":244,"react":448}],480:[function(require,module,exports){
+},{"../../helpers/laroute":488,"prop-types":244,"react":448}],482:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -77489,7 +77532,7 @@ var mapStateToProps = function mapStateToProps(state) {
 exports.default = (0, _reactRouterDom.withRouter)((0, _reactRedux.connect)(mapStateToProps)(ChannelsFilter));
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../item-nav-link":471,"lodash":227,"prop-types":244,"react":448,"react-redux":389,"react-router-dom":409}],481:[function(require,module,exports){
+},{"../item-nav-link":473,"lodash":227,"prop-types":244,"react":448,"react-redux":389,"react-router-dom":409}],483:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -77625,7 +77668,7 @@ Entry.defaultProps = {
 
 exports.default = _paginateThis.decorators.withRecordProps(Entry);
 
-},{"../../helpers/misc":487,"../account-dropdown":468,"@orange-marmalade/paginate-this":33,"moment":228,"prop-types":244,"react":448}],482:[function(require,module,exports){
+},{"../../helpers/misc":489,"../account-dropdown":470,"@orange-marmalade/paginate-this":33,"moment":228,"prop-types":244,"react":448}],484:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -77723,7 +77766,7 @@ var ChoosePublishing = function ChoosePublishing(_ref3) {
 
 exports.default = ChoosePublishing;
 
-},{"prop-types":244,"react":448,"react-router-dom":409}],483:[function(require,module,exports){
+},{"prop-types":244,"react":448,"react-router-dom":409}],485:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -77952,7 +77995,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch) {
 
 exports.default = (0, _reactRedux.connect)(mapStateToProps, mapDispatchToProps)(FormPost);
 
-},{"../../../helpers/misc":487,"../../../stores/wall":506,"../../containers/form":470,"prop-types":244,"react":448,"react-redux":389,"redux":456}],484:[function(require,module,exports){
+},{"../../../helpers/misc":489,"../../../stores/wall":508,"../../containers/form":472,"prop-types":244,"react":448,"react-redux":389,"redux":456}],486:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -78107,7 +78150,7 @@ var mapStateToProps = function mapStateToProps(state) {
 
 exports.default = (0, _reactRedux.connect)(mapStateToProps)(Publishing);
 
-},{"../../helpers/misc":487,"./form/choose-publishing":482,"./form/form-post":483,"react":448,"react-redux":389,"react-router-dom":409}],485:[function(require,module,exports){
+},{"../../helpers/misc":489,"./form/choose-publishing":484,"./form/form-post":485,"react":448,"react-redux":389,"react-router-dom":409}],487:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -78320,7 +78363,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch) {
 
 exports.default = (0, _reactRouterDom.withRouter)((0, _reactRedux.connect)(mapStateToProps, mapDispatchToProps)(_paginateThis.decorators.tabulate(WallEntries)));
 
-},{"../../stores/wall":506,"../load-more-bound":472,"../no-results":473,"../preload":478,"./entry":481,"./publishing":484,"@orange-marmalade/paginate-this":33,"lodash":227,"prop-types":244,"react":448,"react-no-ssr":379,"react-redux":389,"react-router-dom":409,"redux":456}],486:[function(require,module,exports){
+},{"../../stores/wall":508,"../load-more-bound":474,"../no-results":475,"../preload":480,"./entry":483,"./publishing":486,"@orange-marmalade/paginate-this":33,"lodash":227,"prop-types":244,"react":448,"react-no-ssr":379,"react-redux":389,"react-router-dom":409,"redux":456}],488:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -78516,7 +78559,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     }
 }).call(undefined);
 
-},{}],487:[function(require,module,exports){
+},{}],489:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -80008,7 +80051,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 });
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{}],488:[function(require,module,exports){
+},{}],490:[function(require,module,exports){
 'use strict';
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -80235,7 +80278,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 	}
 }).call(undefined);
 
-},{}],489:[function(require,module,exports){
+},{}],491:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -80977,13 +81020,14 @@ function configGlobalize() {
 }
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../../lang/es/messages.json":516,"../libs/inputmask/dist/inputmask/inputmask.extensions.js":510,"../libs/inputmask/dist/inputmask/inputmask.numeric.extensions.js":512,"../libs/inputmask/dist/inputmask/inputmask.phone.extensions.js":513,"../libs/inputmask/dist/inputmask/jquery.inputmask.js":514,"../libs/wnumb/wNumb.js":515,"./animated":466,"./helpers/misc":487,"cldr-data/supplemental/likelySubtags.json":88,"cldr-data/supplemental/ordinals.json":89,"cldr-data/supplemental/plurals.json":90,"globalize/dist/globalize":189,"globalize/dist/globalize/message":192,"globalize/dist/globalize/plural":194,"path":238,"underscore":462}],490:[function(require,module,exports){
+},{"../../lang/es/messages.json":518,"../libs/inputmask/dist/inputmask/inputmask.extensions.js":512,"../libs/inputmask/dist/inputmask/inputmask.numeric.extensions.js":514,"../libs/inputmask/dist/inputmask/inputmask.phone.extensions.js":515,"../libs/inputmask/dist/inputmask/jquery.inputmask.js":516,"../libs/wnumb/wNumb.js":517,"./animated":468,"./helpers/misc":489,"cldr-data/supplemental/likelySubtags.json":88,"cldr-data/supplemental/ordinals.json":89,"cldr-data/supplemental/plurals.json":90,"globalize/dist/globalize":189,"globalize/dist/globalize/message":192,"globalize/dist/globalize/plural":194,"path":238,"underscore":462}],492:[function(require,module,exports){
+(function (process){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.CALL_API = exports.API_ROOT = undefined;
+exports.CALL_API = exports.httpApi = undefined;
 
 var _slicedToArray = function () { function sliceIterator(arr, i) { var _arr = []; var _n = true; var _d = false; var _e = undefined; try { for (var _i = arr[Symbol.iterator](), _s; !(_n = (_s = _i.next()).done); _n = true) { _arr.push(_s.value); if (i && _arr.length === i) break; } } catch (err) { _d = true; _e = err; } finally { try { if (!_n && _i["return"]) _i["return"](); } finally { if (_d) throw _e; } } return _arr; } return function (arr, i) { if (Array.isArray(arr)) { return arr; } else if (Symbol.iterator in Object(arr)) { return sliceIterator(arr, i); } else { throw new TypeError("Invalid attempt to destructure non-iterable instance"); } }; }(); // resources/assets/js/middleware/api.js
 
@@ -81002,10 +81046,10 @@ var _axios2 = _interopRequireDefault(_axios);
 
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
-var API_ROOT = exports.API_ROOT = 'http://localhost/plataforma/public';
+var API_ROOT = 'http://localhost' + (process.env.NODE_ENV !== 'production' ? process.env.BASE_PATHNAME : '');
 
 // create http api with axios to consume resources
-var httpApi = _axios2.default.create({
+var httpApi = exports.httpApi = _axios2.default.create({
     baseURL: API_ROOT,
     xsrfHeaderName: 'X-CSRF-TOKEN',
     headers: {
@@ -81067,6 +81111,12 @@ exports.default = function (store) {
                 schema = callAPI.schema,
                 types = callAPI.types;
 
+            var _store$getState = store.getState(),
+                session = _store$getState.session;
+
+            if (session && session.rootUrl) {
+                httpApi.defaults.baseURL = session.rootUrl;
+            }
 
             if (typeof endpoint === 'function') {
                 endpoint = endpoint(store.getState());
@@ -81118,7 +81168,8 @@ exports.default = function (store) {
     };
 };
 
-},{"../helpers/misc":487,"axios":52,"humps":212,"normalizr":229}],491:[function(require,module,exports){
+}).call(this,require('_process'))
+},{"../helpers/misc":489,"_process":239,"axios":52,"humps":212,"normalizr":229}],493:[function(require,module,exports){
 "use strict";
 
 Object.defineProperty(exports, "__esModule", {
@@ -81140,7 +81191,7 @@ var IndexPage = function IndexPage() {
 }; // resources/assets/js/pages/indexpage.js
 exports.default = IndexPage;
 
-},{"react":448}],492:[function(require,module,exports){
+},{"react":448}],494:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -81194,7 +81245,7 @@ var mapStateToProps = function mapStateToProps(state) {
 
 exports.default = (0, _reactRedux.connect)(mapStateToProps)(Layout);
 
-},{"../components/alertbox.js":469,"qs":247,"react":448,"react-redux":389,"react-router-config":395}],493:[function(require,module,exports){
+},{"../components/alertbox.js":471,"qs":247,"react":448,"react-redux":389,"react-router-config":395}],495:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -81241,7 +81292,7 @@ var Messaging = function Messaging() {
 
 exports.default = Messaging;
 
-},{"react":448,"react-no-ssr":379,"react-router-dom":409}],494:[function(require,module,exports){
+},{"react":448,"react-no-ssr":379,"react-router-dom":409}],496:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -81292,7 +81343,7 @@ var NotFound = function NotFound() {
 
 exports.default = NotFound;
 
-},{"react":448,"react-router-dom":409}],495:[function(require,module,exports){
+},{"react":448,"react-router-dom":409}],497:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -81363,7 +81414,7 @@ var Payment = function Payment(props) {
 
 exports.default = Payment;
 
-},{"../components/payment/form/payment-form":475,"../components/payment/payment-detail":477,"react":448}],496:[function(require,module,exports){
+},{"../components/payment/form/payment-form":477,"../components/payment/payment-detail":479,"react":448}],498:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -81428,7 +81479,7 @@ var Wall = function Wall(props) {
 // resources/assets/js/pages/wall.js
 exports.default = Wall;
 
-},{"../components/static/active-account":479,"../components/static/channels-filter":480,"../components/wall/wall-entries":485,"../stores/wall":506,"react":448}],497:[function(require,module,exports){
+},{"../components/static/active-account":481,"../components/static/channels-filter":482,"../components/wall/wall-entries":487,"../stores/wall":508,"react":448}],499:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -81488,7 +81539,7 @@ var routes = [{ component: _layout2.default,
 
 exports.default = routes;
 
-},{"../pages/indexpage":491,"../pages/layout":492,"../pages/messaging":493,"../pages/notfound":494,"../pages/payment":495,"../pages/wall":496}],498:[function(require,module,exports){
+},{"../pages/indexpage":493,"../pages/layout":494,"../pages/messaging":495,"../pages/notfound":496,"../pages/payment":497,"../pages/wall":498}],500:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -81529,7 +81580,7 @@ function reducer() {
     return state;
 }
 
-},{"normalizr":229}],499:[function(require,module,exports){
+},{"normalizr":229}],501:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -81592,7 +81643,7 @@ function reducer() {
 	}
 }
 
-},{}],500:[function(require,module,exports){
+},{}],502:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -81636,7 +81687,7 @@ function reducer() {
 	}
 }
 
-},{}],501:[function(require,module,exports){
+},{}],503:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -81714,7 +81765,7 @@ Object.defineProperty(exports, 'channel', {
 
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
-},{"./channel":498,"./error-message":499,"./form":500,"./messaging":502,"./payment":503,"./session":504,"./wall":506}],502:[function(require,module,exports){
+},{"./channel":500,"./error-message":501,"./form":502,"./messaging":504,"./payment":505,"./session":506,"./wall":508}],504:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -81739,7 +81790,7 @@ function reducer() {
 	}
 }
 
-},{"isomorphic-fetch":216}],503:[function(require,module,exports){
+},{"isomorphic-fetch":216}],505:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -81913,7 +81964,7 @@ function reducer() {
 }
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../helpers/laroute.js":486,"../helpers/misc":487,"./error-message":499,"globalize":197,"isomorphic-fetch":216,"lodash":227,"qs":247}],504:[function(require,module,exports){
+},{"../helpers/laroute.js":488,"../helpers/misc":489,"./error-message":501,"globalize":197,"isomorphic-fetch":216,"lodash":227,"qs":247}],506:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -81935,7 +81986,8 @@ var initialState = {
     return state;
 }
 
-},{}],505:[function(require,module,exports){
+},{}],507:[function(require,module,exports){
+(function (process){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -81965,25 +82017,36 @@ function _interopRequireWildcard(obj) { if (obj && obj.__esModule) { return obj;
 
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
+// define middlewares to pass when to create the store of redux
+var middlewares = [_reduxThunk2.default, _api2.default]; // resources/assets/js/stores/store.js
+
+
+if (process.env.NODE_ENV !== 'production') {
+    middlewares.push(_paginateThis.middleware.spill);
+}
+var mainMiddleware = function mainMiddleware(midds) {
+    return _redux.applyMiddleware.apply(null, midds);
+};
+
 // compose
 var composeEnhancers = (0, _developmentOnly.composeWithDevTools)({});
 
 // reducers
-// resources/assets/js/stores/store.js
 
 
 var rootReducer = (0, _redux.combineReducers)(reducers);
 
 function factoryStore(preloadedState) {
 
-    var store = (0, _redux.createStore)(rootReducer, preloadedState, composeEnhancers((0, _redux.applyMiddleware)(_reduxThunk2.default, _api2.default, _paginateThis.middleware.spill)));
+    var store = (0, _redux.createStore)(rootReducer, preloadedState, composeEnhancers(mainMiddleware(middlewares)));
 
     (0, _paginateThis.initializeStore)(store);
 
     return store;
 }
 
-},{"../middleware/api":490,"./":501,"@orange-marmalade/paginate-this":33,"redux":456,"redux-devtools-extension/developmentOnly":449,"redux-thunk":450}],506:[function(require,module,exports){
+}).call(this,require('_process'))
+},{"../middleware/api":492,"./":503,"@orange-marmalade/paginate-this":33,"_process":239,"redux":456,"redux-devtools-extension/developmentOnly":449,"redux-thunk":450}],508:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -82234,7 +82297,7 @@ function reducer() {
     return state;
 };
 
-},{"../helpers/laroute.js":486,"../middleware/api":490,"@orange-marmalade/paginate-this":33,"immutable":213}],507:[function(require,module,exports){
+},{"../helpers/laroute.js":488,"../middleware/api":492,"@orange-marmalade/paginate-this":33,"immutable":213}],509:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -82422,7 +82485,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     }, DependencyLib.Event.prototype = window.Event.prototype, DependencyLib;
 });
 
-},{"../global/document":508,"../global/window":509}],508:[function(require,module,exports){
+},{"../global/document":510,"../global/window":511}],510:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -82439,7 +82502,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     return document;
 }) : "object" == (typeof exports === "undefined" ? "undefined" : _typeof(exports)) && (module.exports = document);
 
-},{}],509:[function(require,module,exports){
+},{}],511:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -82456,7 +82519,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     return window;
 }) : "object" == (typeof exports === "undefined" ? "undefined" : _typeof(exports)) && (module.exports = window);
 
-},{}],510:[function(require,module,exports){
+},{}],512:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -82557,7 +82620,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     }), Inputmask;
 });
 
-},{"./dependencyLibs/inputmask.dependencyLib":507,"./inputmask":511}],511:[function(require,module,exports){
+},{"./dependencyLibs/inputmask.dependencyLib":509,"./inputmask":513}],513:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -84211,7 +84274,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     }, Inputmask;
 });
 
-},{"./dependencyLibs/inputmask.dependencyLib":507,"./global/document":508,"./global/window":509}],512:[function(require,module,exports){
+},{"./dependencyLibs/inputmask.dependencyLib":509,"./global/document":510,"./global/window":511}],514:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -84522,7 +84585,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     }), Inputmask;
 });
 
-},{"./dependencyLibs/inputmask.dependencyLib":507,"./inputmask":511}],513:[function(require,module,exports){
+},{"./dependencyLibs/inputmask.dependencyLib":509,"./inputmask":513}],515:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -84590,7 +84653,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     }), Inputmask;
 });
 
-},{"./dependencyLibs/inputmask.dependencyLib":507,"./inputmask":511}],514:[function(require,module,exports){
+},{"./dependencyLibs/inputmask.dependencyLib":509,"./inputmask":513}],516:[function(require,module,exports){
 (function (global){
 "use strict";
 
@@ -84661,7 +84724,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 });
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"./inputmask":511}],515:[function(require,module,exports){
+},{"./inputmask":513}],517:[function(require,module,exports){
 'use strict';
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -85015,7 +85078,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 	return wNumb;
 });
 
-},{}],516:[function(require,module,exports){
+},{}],518:[function(require,module,exports){
 module.exports={
 	"es-CO": {
 		"likedBy": [
@@ -85044,6 +85107,6 @@ module.exports={
 	}
 }
 
-},{}]},{},[467]);
+},{}]},{},[469]);
 
 //# sourceMappingURL=bundle.js.map

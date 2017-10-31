@@ -13,6 +13,7 @@ Homestead.json
 *.sass-cache*
 *.log
 resources/assets/libs
+resources/assets/config
 .esm-cache
 
 # Public

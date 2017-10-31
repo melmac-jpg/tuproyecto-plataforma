@@ -1,6 +1,6 @@
 // Include notiftication dependencies for client side
 require('notification-polyfill/notification');
-var config = require('config/config'),
+var config = require('config/config.json'),
 	// FriendshipNotifyView = require('js/views/notification/friendshipnotify'),
 	GeneralNotifyView = require('js/views/notification/generalnotify'),
 	NotifyViewList = require('js/views/notification/notifylist'),

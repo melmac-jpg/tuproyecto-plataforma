@@ -4,10 +4,10 @@ import { camelizeKeys } from 'humps';
 import Misc from '../helpers/misc';
 import axios from 'axios';
 
-export const API_ROOT = 'http://localhost/plataforma/public';
+const API_ROOT = `http://localhost${process.env.NODE_ENV !== 'production' ? process.env.BASE_PATHNAME : ''}`;
 
 // create http api with axios to consume resources
-const httpApi = axios.create({
+export const httpApi = axios.create({
     baseURL: API_ROOT,
     xsrfHeaderName: 'X-CSRF-TOKEN',
     headers: {
@@ -56,6 +56,11 @@ export default store => next => action => {
 
     let { endpoint } = callAPI;
     const { data, meta, schema, types } = callAPI;
+    const { session } = store.getState();
+
+    if( session && session.rootUrl ) {
+        httpApi.defaults.baseURL = session.rootUrl;
+    }
 
     if( typeof endpoint === 'function' ) {
         endpoint = endpoint(store.getState());
