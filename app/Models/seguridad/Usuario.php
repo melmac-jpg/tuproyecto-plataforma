@@ -599,7 +599,7 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
   		return $allowed;
   	}
 
-  	public static function getEntitysUser()
+  	public static function getEntitysUser($seller = null)
    	{
 		$query = Usuario::query();
 		$query->select('nombre_usuario','usuario.codigo_usuario');
@@ -611,6 +611,11 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 				->where('usuario_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
 				->where('usuario_institucion.codigo_estado', '=', Estado::getState('active'));
       	});
+
+		if(!is_null($seller)){
+			$query->where('entidad.seg_codigo_usuario', '=', $seller);
+			return $query->first();
+		}
 
 		$query->where(function ($query){
 			// $query->where('grupo_usuario.administracion_grupo_usuario',true);
@@ -675,8 +680,7 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 	public function institucion()
     {
         return $this->hasOne('App\UsuarioInstitucion', 'codigo_usuario', 'codigo_usuario')
-        			->where('codigo_institucion', '=', Auth::user()->codigo_institucion)
-        			->first();
+        			->where('codigo_institucion', '=', RegistroSesion::getInstitution());
    	}
 
    	public function persona()

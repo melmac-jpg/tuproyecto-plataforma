@@ -75973,6 +75973,8 @@ var _misc = require('../helpers/misc');
 
 var _misc2 = _interopRequireDefault(_misc);
 
+var _states = require('../helpers/states');
+
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
 function _classCallCheck(instance, Constructor) { if (!(instance instanceof Constructor)) { throw new TypeError("Cannot call a class as a function"); } }
@@ -76038,8 +76040,10 @@ var AccountDropdown = function (_Component) {
                             { className: 'has-image' },
                             _react2.default.createElement(
                                 'a',
-                                { href: _misc2.default.urlFull(this.props.urlProfile), title: this.props.nombreUsuario, className: 'rounded-thumb no-outline' },
-                                _react2.default.createElement('img', { src: this.props.imagenUsuario, alt: this.props.nombreUsuario, className: 'rounded-img size40' })
+                                { href: '{Misc.urlFull(this.props.urlProfile)}', title: this.props.nombreUsuario, className: 'rounded-thumb no-outline' },
+                                _react2.default.createElement('img', { src: this.props.imagenUsuario, alt: this.props.nombreUsuario, className: 'rounded-img size40', onError: function onError(e) {
+                                        _misc2.default.imageDefault(e.target, _states.thumbs.avatar());
+                                    } })
                             )
                         ),
                         _react2.default.createElement(
@@ -76058,7 +76062,8 @@ var AccountDropdown = function (_Component) {
                                 'p',
                                 { className: 'text-sm dark-text linear-span' },
                                 _react2.default.createElement('i', { className: 'mdi mdi-map-marker-radius mdi-16 gray-lighter-alt vcenter gutter-right' }),
-                                'Bogot\xE1, Colombia'
+                                this.props.nombreCiudad && this.props.nombreCiudad + ', ',
+                                this.props.nombrePais && '' + this.props.nombrePais
                             )
                         )
                     )
@@ -76066,34 +76071,34 @@ var AccountDropdown = function (_Component) {
                 _react2.default.createElement(
                     'ul',
                     { className: 'list-info-data no-bullet text-xsm dark-text' },
-                    _react2.default.createElement(
-                        'li',
-                        null,
-                        _react2.default.createElement('i', { className: 'mdi mdi-briefcase mdi-16 gray-lighter-alt vcenter gutter-right' }),
-                        _react2.default.createElement(
-                            'span',
-                            null,
-                            'Ingeniero electr\xF3nico'
-                        )
-                    ),
-                    _react2.default.createElement(
+                    this.props.profesionUsuario && _react2.default.createElement(
                         'li',
                         null,
                         _react2.default.createElement('i', { className: 'mdi mdi-school mdi-16 gray-lighter-alt vcenter gutter-right' }),
                         _react2.default.createElement(
                             'span',
                             null,
-                            'Maestr\xEDa Ingenier\xEDa el\xE9ctrica, San Jose State University'
+                            this.props.profesionUsuario
                         )
                     ),
-                    _react2.default.createElement(
+                    this.props.nombreNivelEducacion && _react2.default.createElement(
+                        'li',
+                        null,
+                        _react2.default.createElement('i', { className: 'mdi mdi-briefcase mdi-16 gray-lighter-alt vcenter gutter-right' }),
+                        _react2.default.createElement(
+                            'span',
+                            null,
+                            this.props.nombreNivelEducacion
+                        )
+                    ),
+                    this.props.nombreEspecialidad && _react2.default.createElement(
                         'li',
                         null,
                         _react2.default.createElement('i', { className: 'mdi mdi-lightbulb mdi-16 gray-lighter-alt vcenter gutter-right' }),
                         _react2.default.createElement(
                             'span',
                             null,
-                            'Emprendedor en Incotec'
+                            this.props.nombreEspecialidad
                         )
                     )
                 )
@@ -76120,7 +76125,7 @@ AccountDropdown.defaultProps = {
 exports.default = AccountDropdown;
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../helpers/misc":490,"prop-types":244,"react":448}],471:[function(require,module,exports){
+},{"../helpers/misc":490,"../helpers/states":491,"prop-types":244,"react":448}],471:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -77622,9 +77627,9 @@ Object.defineProperty(exports, "__esModule", {
     value: true
 });
 
-var _extends = Object.assign || function (target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i]; for (var key in source) { if (Object.prototype.hasOwnProperty.call(source, key)) { target[key] = source[key]; } } } return target; };
-
 var _createClass = function () { function defineProperties(target, props) { for (var i = 0; i < props.length; i++) { var descriptor = props[i]; descriptor.enumerable = descriptor.enumerable || false; descriptor.configurable = true; if ("value" in descriptor) descriptor.writable = true; Object.defineProperty(target, descriptor.key, descriptor); } } return function (Constructor, protoProps, staticProps) { if (protoProps) defineProperties(Constructor.prototype, protoProps); if (staticProps) defineProperties(Constructor, staticProps); return Constructor; }; }();
+
+var _extends = Object.assign || function (target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i]; for (var key in source) { if (Object.prototype.hasOwnProperty.call(source, key)) { target[key] = source[key]; } } } return target; };
 
 var _react = require('react');
 
@@ -77687,11 +77692,12 @@ var PostEntry = function PostEntry(_ref) {
                     { className: 'has-image' },
                     _react2.default.createElement(
                         'a',
-                        { href: _misc2.default.urlFull(props.urlProfile), 'data-dropdown': 'drop-account-info-' + props.codigoMuro, 'aria-expanded': false, 'data-options': 'is_hover:false', className: 'rounded-thumb no-outline', title: props.nombreUsuario },
+                        { href: '', 'data-dropdown': 'drop-account-info-' + props.codigoMuro, 'aria-expanded': false, 'data-options': 'is_hover:true', className: 'rounded-thumb no-outline', title: props.nombreUsuario },
                         _react2.default.createElement('img', { src: props.imagenUsuario, alt: props.nombreUsuario, className: 'rounded-img size30', onError: function onError(e) {
                                 _misc2.default.imageDefault(e.target, _states.thumbs.avatar());
                             } })
-                    )
+                    ),
+                    _react2.default.createElement(_accountDropdown2.default, _extends({ id: 'drop-account-info-' + props.codigoMuro }, props))
                 ),
                 _react2.default.createElement(
                     'li',

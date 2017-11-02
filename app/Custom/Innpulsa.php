@@ -8,7 +8,7 @@ use TuProyecto;
 
 use Auth, Log, DB, URL, SendEmail, Lang;
 
-use App\Usuario, App\Encuesta, App\SectorInteres, App\RespuestaEncuesta, App\Estado, App\RegistroFaseUsuario, App\GrupoItemEval, App\ResultadoEvaluacionEmprendimiento, App\AsignacionJurado, App\UsuarioEncuesta, App\RegistroConvocatoria, App\Fase;
+use App\Usuario, App\Encuesta, App\SectorInteres, App\RespuestaEncuesta, App\Estado, App\RegistroFaseUsuario, App\GrupoItemEval, App\ResultadoEvaluacionEmprendimiento, App\AsignacionJurado, App\UsuarioEncuesta, App\RegistroConvocatoria, App\Fase, App\RegistroSesion;
 
 class Innpulsa
 {
@@ -1588,5 +1588,32 @@ class Innpulsa
 		}
 
 		return round($promedio_total) >= 70 ? $llaves_acceso : 0;
+	}
+
+	public static function sendEmailConfirmAgreement($assignmentMembers, $url_admin_institucion, $agreement)
+	{
+		if( count($assignmentMembers) > 0 ){
+			foreach ($assignmentMembers as $value) {
+				// Send notification
+				$data = [];
+				$data['_template'] = 'emails.marketplace.agreementconfirm';
+				$data['_inst'] = RegistroSesion::getInstitution();
+				$data['_subject'] = 'Acuerdo de negociación por revisar';
+				$data['_to'] = $value->correo_electronico;
+				$data['_to_name'] = ucwords(strtolower($value->nombre_usuario));
+				$data['_url_admin_institution'] = $url_admin_institucion.'/marketplace/transacciones/acuerdo/'.TuProyecto::encryptSrcParams([$value->codigo_acuerdo_compra]);
+				SendEmail::notification($data);
+			}
+		}else{
+			// Send notification
+			$data = [];
+			$data['_template'] = 'emails.marketplace.agreementconfirm';
+			$data['_inst'] = RegistroSesion::getInstitution();
+			$data['_subject'] = 'Acuerdo de negociación por revisar';
+			$data['_to'] = 'darlin.rodriguez@innpulsacolombia.com';
+			$data['_to_name'] = 'Darlin Rodriguez';
+			$data['_url_admin_institution'] = $url_admin_institucion.'/marketplace/transacciones/acuerdo/'.TuProyecto::encryptSrcParams([$agreement]);
+			SendEmail::notification($data);
+		}
 	}
 }

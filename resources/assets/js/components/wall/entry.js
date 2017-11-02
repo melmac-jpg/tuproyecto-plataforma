@@ -19,10 +19,10 @@ const PostEntry = ({ contentRef, ...props }) => (
         <div className="card-content-entry">
             <ul className="card-user-entry inline-list-grid align-center no-spacing">
                 <li className="has-image">
-                    <a href={Misc.urlFull(props.urlProfile)} data-dropdown={`drop-account-info-${props.codigoMuro}`} aria-expanded={false} data-options="is_hover:false" className="rounded-thumb no-outline" title={props.nombreUsuario}>
+                    <a href="" data-dropdown={`drop-account-info-${props.codigoMuro}`} aria-expanded={false} data-options="is_hover:true" className="rounded-thumb no-outline" title={props.nombreUsuario}>
                         <img src={props.imagenUsuario} alt={props.nombreUsuario} className="rounded-img size30" onError={e => { Misc.imageDefault(e.target, thumbs.avatar()) }} />
                     </a>
-                    {/*<AccountDropdown id={`drop-account-info-${props.codigoMuro}`} {...props} />*/}
+                    <AccountDropdown id={`drop-account-info-${props.codigoMuro}`} {...props} />
                 </li>
                 <li>
                     <a href={Misc.urlFull(props.urlProfile)} className="bold-text">{Misc.strToNickname(props.nicknameUsuario)}</a>
