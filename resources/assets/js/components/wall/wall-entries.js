@@ -49,6 +49,11 @@ class WallEntries extends Component {
         };
     }
 
+    componentWillMount() {
+        const { location, showByChannel } = this.props;
+        showByChannel((location.state && location.state.channel) || '');
+    }
+
     componentDidMount() {
         // initialize pagination
         this.props.initPagination();
@@ -88,14 +93,15 @@ class WallEntries extends Component {
         return (
             <div id="wrapper-wall-entries">
                 {/* Render forms for create posts */}
-                <Route path={`${match.url}/:channel`} component={Publishing} />
+                <Route path={`${match.url}/:channel?`} component={Publishing} />
 
                 {/* Render all filtered posts */}
                 <NoSSR onSSR={<WrapPreload />}>
                     <section className="wrap-publishied-entries">
                         { !isLoading &&
-                            !this.state.ids.length &&
-                                <NoResults hasResults={false} message={`No hay entradas para este canal`} />
+                            !isAdding &&
+                                !this.state.ids.length &&
+                                    <NoResults hasResults={false} message={`No hay entradas para este canal`} />
                         }
                         { isAdding && renderPreload(1) }
                         { this.state.ids.map(renderEntries(listId)) }
@@ -126,7 +132,6 @@ WallEntries.defaultProps = {
 };
 
 const mapStateToProps = state => ({
-    wall: state.wall,
     isAdding: state.recipeEntries.get('isAdding')
 });
 const mapDispatchToProps = (dispatch) => bindActionCreators(actionCreators, dispatch);

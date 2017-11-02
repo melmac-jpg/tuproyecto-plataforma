@@ -1,4 +1,4 @@
-// resources/assets/js/components/item-nav-link.js
+// resources/assets/js/components/containers/item-nav-link.js
 import React from 'react';
 import PropTypes from 'prop-types';
 import { Route, Link } from 'react-router-dom';

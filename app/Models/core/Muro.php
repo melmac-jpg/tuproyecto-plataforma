@@ -55,7 +55,7 @@ class Muro extends Model {
    	public static function search()
    	{
         $query = Muro::query();
-		$query->select('muro.*', 'usuario.*', 'muro.codigo_usuario as owner', 'usuariom.nickname_usuario as nickname_reference',
+		$query->select('muro.*', 'usuario.*', DB::raw("COALESCE(usuario.imagen_usuario, '') as imagen_usuario"), 'muro.codigo_usuario as owner', 'usuariom.nickname_usuario as nickname_reference',
 			DB::raw("usuario.nombre_usuario as nombre_usuario"), DB::raw("usuariom.nombre_usuario as nombre_reference")
 		);
 		$query->join('seguridad.usuario as usuario', 'muro.codigo_usuario', '=', 'usuario.codigo_usuario');

@@ -90,7 +90,7 @@ export const actionCreators = {
         return dispatch(_pageActions.initialize());
     },
     loadEntries: (pageInfo) => (dispatch, getState) => {
-        const { wall, recipeEntries:recipe, session } = getState();
+        const { recipeEntries:recipe, session } = getState();
         const { page, pageSize, ...restQuery } = pageInfo.query;
 
         const promise = dispatch(fetchEntries(
@@ -118,7 +118,7 @@ export const actionCreators = {
         });
     },
     storeEntry: (nameForm, data) => (dispatch, getState) => {
-        const { wall, form, session } = getState();
+        const { form, session } = getState();
 
         const promise = dispatch(createEntry({
             'csrftoken': session.csrftoken,

@@ -2,18 +2,22 @@
 import React, { Component } from 'react';
 import { connect } from 'react-redux';
 import Misc from '../../helpers/misc';
+import { thumbs } from '../../helpers/states';
 import { Route, Link, Switch } from 'react-router-dom';
 
 // app componenets
 import ChoosePublishing from './form/choose-publishing';
 import FormPost from './form/form-post';
 
-const ButtonPublishing = ({ match, ownerData }) => (
-    <Link to={{ pathname: `${match.url}/create`, state: { modal: true } }} style={{ display:'block' }} >
+const ButtonPublishing = ({ match, ownerData, hasChannel }) => (
+    <Link to={{
+        pathname: `${match.url}${hasChannel ? '' : '/general'}/create`,
+        state: { modal: true }
+    }} style={{ display:'block' }} >
         <div id="panel-wall-publishing" className="panel-content radius">
             <ul className="inline-list-grid vcenter">
                 <li className="has-image">
-                    <img src={ownerData.imagenUsuario} alt={Misc.strToNickname(ownerData.nicknameUsuario)} className="rounded-img size40" />
+                    <img src={ownerData.imagenUsuario} alt={Misc.strToNickname(ownerData.nicknameUsuario)} onError={e => { Misc.imageDefault(e.target, thumbs.avatar()) }} className="rounded-img size40" />
                 </li>
                 <li>
                     <span className="gray-base-text text-md normal-text">Crea una publicación aquí</span>
@@ -42,18 +46,27 @@ const Publishing = ({ match, location, history, ownerData }) => {
             e.stopPropagation();
         }
 
-        history.replace(`${match.url}`);
+        if(match.params.channel && match.params.channel === 'general') {
+            history.replace('/comunidad');
+        }else {
+            history.replace(`${match.url}`);
+        }
     }
-
 
     const isModal = !!(
         location.state &&
         location.state.modal
     );
 
+    const hasChannel = ({}).hasOwnProperty.call(match.params, 'channel') && !!match.params.channel;
+
+    if(!ownerData.usuarioVerificado) {
+        return null;
+    }
+
     return(
         <section className="content-chosen-publishing">
-            <Switch location={location}>
+            <Switch>
                 { isModal ?
                     <Route path={`${match.url}/create/:formPublish`} render={props => (
                         <SwitchForm onClose={handleBack} channelUrl={match.params.channel} style={styles.choosingBox} {...props} />
@@ -68,8 +81,8 @@ const Publishing = ({ match, location, history, ownerData }) => {
                     :
                     null
                 }
-                <Route path={`${match.url}${!match.params.channel ? 'general' : ''}`} render={(props) => (
-                    <ButtonPublishing ownerData={ownerData} {...props} />
+                <Route path={`${match.url}`} render={(props) => (
+                    <ButtonPublishing ownerData={ownerData} hasChannel={hasChannel} {...props} />
                 )} />
             </Switch>
 

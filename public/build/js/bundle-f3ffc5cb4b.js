@@ -75947,7 +75947,7 @@ window.onload = function () {
 };
 
 }).call(this,require('_process'))
-},{"../config":467,"./init-app":491,"./routers/reactroutes":499,"./stores/store":507,"_process":239,"immutable":213,"lodash":227,"react":448,"react-dom":251,"react-redux":389,"react-router-config":395,"react-router-dom":409}],470:[function(require,module,exports){
+},{"../config":467,"./init-app":492,"./routers/reactroutes":500,"./stores/store":508,"_process":239,"immutable":213,"lodash":227,"react":448,"react-dom":251,"react-redux":389,"react-router-config":395,"react-router-dom":409}],470:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -76120,7 +76120,7 @@ AccountDropdown.defaultProps = {
 exports.default = AccountDropdown;
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../helpers/misc":489,"prop-types":244,"react":448}],471:[function(require,module,exports){
+},{"../helpers/misc":490,"prop-types":244,"react":448}],471:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -76413,6 +76413,8 @@ var Form = function (_Component) {
             if (evt.target.name) {
                 this.updateState(_defineProperty({}, evt.target.name, evt.target.value));
             }
+
+            this.props.onChange && this.props.onChange(evt);
         }
     }, {
         key: '_handleSubmit',
@@ -76465,8 +76467,9 @@ var Form = function (_Component) {
                 id = _props.id,
                 children = _props.children,
                 onSubmit = _props.onSubmit,
+                onChange = _props.onChange,
                 formRef = _props.formRef,
-                rest = _objectWithoutProperties(_props, ['id', 'children', 'onSubmit', 'formRef']);
+                rest = _objectWithoutProperties(_props, ['id', 'children', 'onSubmit', 'onChange', 'formRef']);
 
             return _react2.default.createElement(
                 'form',
@@ -76492,6 +76495,7 @@ Form.childContextTypes = {
 Form.propTypes = {
     id: _propTypes2.default.string.isRequired,
     onSubmit: _propTypes2.default.func,
+    onChange: _propTypes2.default.func,
     formRef: _propTypes2.default.func
 };
 
@@ -76502,7 +76506,7 @@ Form.defaultProps = {
 exports.default = Form;
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../../helpers/misc":489,"../../stores/form":502,"prop-types":244,"react":448}],473:[function(require,module,exports){
+},{"../../helpers/misc":490,"../../stores/form":503,"prop-types":244,"react":448}],473:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -76521,7 +76525,75 @@ var _reactRouterDom = require('react-router-dom');
 
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
-function _objectWithoutProperties(obj, keys) { var target = {}; for (var i in obj) { if (keys.indexOf(i) >= 0) continue; if (!Object.prototype.hasOwnProperty.call(obj, i)) continue; target[i] = obj[i]; } return target; } // resources/assets/js/components/item-nav-link.js
+function _objectWithoutProperties(obj, keys) { var target = {}; for (var i in obj) { if (keys.indexOf(i) >= 0) continue; if (!Object.prototype.hasOwnProperty.call(obj, i)) continue; target[i] = obj[i]; } return target; } // resources/assets/js/components/containers/item-nav-link.js
+
+
+var ItemCheckLink = function ItemCheckLink(_ref) {
+    var to = _ref.to,
+        location = _ref.location,
+        label = _ref.label,
+        _ref$activeClassName = _ref.activeClassName,
+        activeClassName = _ref$activeClassName === undefined ? 'active' : _ref$activeClassName,
+        _ref$className = _ref.className,
+        className = _ref$className === undefined ? '' : _ref$className,
+        _ref$iconClass = _ref.iconClass,
+        iconClass = _ref$iconClass === undefined ? '' : _ref$iconClass,
+        _ref$activeStyle = _ref.activeStyle,
+        activeStyle = _ref$activeStyle === undefined ? {} : _ref$activeStyle,
+        exact = _ref.exact,
+        props = _objectWithoutProperties(_ref, ['to', 'location', 'label', 'activeClassName', 'className', 'iconClass', 'activeStyle', 'exact']);
+
+    return _react2.default.createElement(_reactRouterDom.Route, { path: typeof to === 'string' ? to : to.pathname, exact: exact, children: function children(_ref2) {
+            var match = _ref2.match;
+            return _react2.default.createElement(
+                'li',
+                { className: match ? activeClassName : '' },
+                _react2.default.createElement(
+                    _reactRouterDom.Link,
+                    { to: to, style: match ? activeStyle : {}, className: className + ' ' + (match ? activeClassName : '') },
+                    iconClass && _react2.default.createElement('i', { className: iconClass }),
+                    _react2.default.createElement(
+                        'span',
+                        null,
+                        label
+                    )
+                )
+            );
+        } });
+};
+
+ItemCheckLink.propTypes = {
+    to: _propTypes2.default.oneOfType([_propTypes2.default.string, _propTypes2.default.object]).isRequired,
+    location: _propTypes2.default.object,
+    label: _propTypes2.default.oneOfType([_propTypes2.default.string, _propTypes2.default.object]),
+    activeClassName: _propTypes2.default.string,
+    className: _propTypes2.default.string,
+    iconClass: _propTypes2.default.string,
+    activeStyle: _propTypes2.default.object
+};
+
+exports.default = ItemCheckLink;
+
+},{"prop-types":244,"react":448,"react-router-dom":409}],474:[function(require,module,exports){
+'use strict';
+
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+
+var _react = require('react');
+
+var _react2 = _interopRequireDefault(_react);
+
+var _propTypes = require('prop-types');
+
+var _propTypes2 = _interopRequireDefault(_propTypes);
+
+var _reactRouterDom = require('react-router-dom');
+
+function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
+
+function _objectWithoutProperties(obj, keys) { var target = {}; for (var i in obj) { if (keys.indexOf(i) >= 0) continue; if (!Object.prototype.hasOwnProperty.call(obj, i)) continue; target[i] = obj[i]; } return target; } // resources/assets/js/components/containers/item-nav-link.js
 
 
 var ItemNavLink = function ItemNavLink(_ref) {
@@ -76570,7 +76642,7 @@ ItemNavLink.propTypes = {
 
 exports.default = ItemNavLink;
 
-},{"prop-types":244,"react":448,"react-router-dom":409}],474:[function(require,module,exports){
+},{"prop-types":244,"react":448,"react-router-dom":409}],475:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -76683,7 +76755,7 @@ var styles = {
 
 exports.default = _paginateThis.decorators.paginate(LoadMoreBound);
 
-},{"@orange-marmalade/paginate-this":33,"prop-types":244,"react":448}],475:[function(require,module,exports){
+},{"@orange-marmalade/paginate-this":33,"prop-types":244,"react":448}],476:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -76728,7 +76800,7 @@ NoResults.defaultProps = {
 
 exports.default = NoResults;
 
-},{"prop-types":244,"react":448}],476:[function(require,module,exports){
+},{"prop-types":244,"react":448}],477:[function(require,module,exports){
 "use strict";
 
 Object.defineProperty(exports, "__esModule", {
@@ -76811,7 +76883,7 @@ var BillingData = function BillingData(_ref) {
 }; // resources/assets/components/payment/billing-data.js
 exports.default = BillingData;
 
-},{"react":448}],477:[function(require,module,exports){
+},{"react":448}],478:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -76986,7 +77058,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch) {
 exports.default = (0, _reactRedux.connect)(mapStateToProps, mapDispatchToProps)(PaymentForm);
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../../../helpers/misc.js":489,"../../../stores/payment":505,"../../containers/form":472,"./billing-data":476,"./payment-mode":478,"prop-types":244,"react":448,"react-redux":389,"react-router-dom":409,"redux":456}],478:[function(require,module,exports){
+},{"../../../helpers/misc.js":490,"../../../stores/payment":506,"../../containers/form":472,"./billing-data":477,"./payment-mode":479,"prop-types":244,"react":448,"react-redux":389,"react-router-dom":409,"redux":456}],479:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -77135,7 +77207,7 @@ var PaymentMode = function PaymentMode(_ref) {
 
 exports.default = PaymentMode;
 
-},{"../../../helpers/states":490,"react":448,"react-router-dom":409}],479:[function(require,module,exports){
+},{"../../../helpers/states":491,"react":448,"react-router-dom":409}],480:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -77257,7 +77329,7 @@ var mapStateToProps = function mapStateToProps(state) {
 
 exports.default = (0, _reactRedux.connect)(mapStateToProps)(PaymentDetail);
 
-},{"prop-types":244,"react":448,"react-redux":389}],480:[function(require,module,exports){
+},{"prop-types":244,"react":448,"react-redux":389}],481:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -77315,7 +77387,7 @@ Preload.defaultProps = {
 
 exports.default = Preload;
 
-},{"prop-types":244,"react":448}],481:[function(require,module,exports){
+},{"prop-types":244,"react":448}],482:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -77343,7 +77415,7 @@ var ActiveAccount = function ActiveAccount(_ref, _ref2) {
     var _store$getState = store.getState(),
         session = _store$getState.session;
 
-    if (session.user.usuarioConfirmado) {
+    if (session.user.usuarioVerificado) {
         return null;
     }
 
@@ -77374,7 +77446,7 @@ ActiveAccount.defaultProps = {
 
 exports.default = ActiveAccount;
 
-},{"../../helpers/laroute":488,"prop-types":244,"react":448}],482:[function(require,module,exports){
+},{"../../helpers/laroute":489,"prop-types":244,"react":448}],483:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -77404,7 +77476,7 @@ var _lodash = require('lodash');
 
 var _lodash2 = _interopRequireDefault(_lodash);
 
-var _itemNavLink = require('../item-nav-link');
+var _itemNavLink = require('../containers/item-nav-link');
 
 var _itemNavLink2 = _interopRequireDefault(_itemNavLink);
 
@@ -77437,14 +77509,18 @@ var renderItemChannel = function renderItemChannel() {
     };
 };
 
-var renderItemCategory = function renderItemCategory(channels) {
+var renderItemCategory = function renderItemCategory(channels, location) {
     return function (ct, i) {
+        var activeCategory = channels.findIndex(function (ch) {
+            return ch.codigoCategoriaCanal === ct.codigoCategoriaCanal && location.state && location.state.channel === ch.urlCanal;
+        }) !== -1;
+
         return _react2.default.createElement(
             'li',
-            { key: i },
+            { key: i, className: activeCategory || i === 0 ? 'active' : '' },
             _react2.default.createElement(
                 'a',
-                { className: 'collapsible-header' },
+                { className: 'collapsible-header ' + (activeCategory || i === 0 ? 'active' : '') },
                 ct.nombreCategoriaCanal
             ),
             _react2.default.createElement(
@@ -77483,7 +77559,8 @@ var ChannelsFilter = function (_Component) {
 
             var _props = this.props,
                 channels = _props.channels,
-                categories = _props.categories;
+                categories = _props.categories,
+                location = _props.location;
 
 
             return _react2.default.createElement(
@@ -77508,7 +77585,7 @@ var ChannelsFilter = function (_Component) {
                         exact: true,
                         iconClass: 'mdi mdi-pound gray-light mdi-14 gutter-right'
                     }),
-                    _lodash2.default.chain(categories).map(renderItemCategory(channels)).value(),
+                    _lodash2.default.chain(categories).map(renderItemCategory(channels, location)).value(),
                     _lodash2.default.chain(channels).filter(function (ch) {
                         return !ch.codigoCategoriaCanal;
                     }).map(renderItemChannel()).value()
@@ -77520,6 +77597,14 @@ var ChannelsFilter = function (_Component) {
     return ChannelsFilter;
 }(_react.Component);
 
+ChannelsFilter.propTypes = {
+    channels: _propTypes2.default.arrayOf(_propTypes2.default.object).isRequired,
+    categories: _propTypes2.default.arrayOf(_propTypes2.default.object).isRequired,
+    location: _propTypes2.default.object.isRequired,
+    match: _propTypes2.default.object.isRequired,
+    history: _propTypes2.default.object.isRequired
+};
+
 var mapStateToProps = function mapStateToProps(state) {
     return {
         channels: state.channel.channels,
@@ -77530,12 +77615,14 @@ var mapStateToProps = function mapStateToProps(state) {
 exports.default = (0, _reactRouterDom.withRouter)((0, _reactRedux.connect)(mapStateToProps)(ChannelsFilter));
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../item-nav-link":473,"lodash":227,"prop-types":244,"react":448,"react-redux":389,"react-router-dom":409}],483:[function(require,module,exports){
+},{"../containers/item-nav-link":474,"lodash":227,"prop-types":244,"react":448,"react-redux":389,"react-router-dom":409}],484:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
+
+var _extends = Object.assign || function (target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i]; for (var key in source) { if (Object.prototype.hasOwnProperty.call(source, key)) { target[key] = source[key]; } } } return target; };
 
 var _createClass = function () { function defineProperties(target, props) { for (var i = 0; i < props.length; i++) { var descriptor = props[i]; descriptor.enumerable = descriptor.enumerable || false; descriptor.configurable = true; if ("value" in descriptor) descriptor.writable = true; Object.defineProperty(target, descriptor.key, descriptor); } } return function (Constructor, protoProps, staticProps) { if (protoProps) defineProperties(Constructor.prototype, protoProps); if (staticProps) defineProperties(Constructor, staticProps); return Constructor; }; }();
 
@@ -77550,6 +77637,8 @@ var _propTypes2 = _interopRequireDefault(_propTypes);
 var _misc = require('../../helpers/misc');
 
 var _misc2 = _interopRequireDefault(_misc);
+
+var _states = require('../../helpers/states');
 
 var _moment = require('moment');
 
@@ -77567,7 +77656,9 @@ function _classCallCheck(instance, Constructor) { if (!(instance instanceof Cons
 
 function _possibleConstructorReturn(self, call) { if (!self) { throw new ReferenceError("this hasn't been initialised - super() hasn't been called"); } return call && (typeof call === "object" || typeof call === "function") ? call : self; }
 
-function _inherits(subClass, superClass) { if (typeof superClass !== "function" && superClass !== null) { throw new TypeError("Super expression must either be null or a function, not " + typeof superClass); } subClass.prototype = Object.create(superClass && superClass.prototype, { constructor: { value: subClass, enumerable: false, writable: true, configurable: true } }); if (superClass) Object.setPrototypeOf ? Object.setPrototypeOf(subClass, superClass) : subClass.__proto__ = superClass; } // resources/assets/js/components/wall/entry.js
+function _inherits(subClass, superClass) { if (typeof superClass !== "function" && superClass !== null) { throw new TypeError("Super expression must either be null or a function, not " + typeof superClass); } subClass.prototype = Object.create(superClass && superClass.prototype, { constructor: { value: subClass, enumerable: false, writable: true, configurable: true } }); if (superClass) Object.setPrototypeOf ? Object.setPrototypeOf(subClass, superClass) : subClass.__proto__ = superClass; }
+
+function _objectWithoutProperties(obj, keys) { var target = {}; for (var i in obj) { if (keys.indexOf(i) >= 0) continue; if (!Object.prototype.hasOwnProperty.call(obj, i)) continue; target[i] = obj[i]; } return target; } // resources/assets/js/components/wall/entry.js
 
 
 // app componenets
@@ -77578,7 +77669,10 @@ var createMarkup = function createMarkup(markup) {
 };
 
 // entry type post
-var postEntry = function postEntry(props) {
+var PostEntry = function PostEntry(_ref) {
+    var contentRef = _ref.contentRef,
+        props = _objectWithoutProperties(_ref, ['contentRef']);
+
     return _react2.default.createElement(
         'article',
         { className: 'card-published-entry post-entry' },
@@ -77594,7 +77688,9 @@ var postEntry = function postEntry(props) {
                     _react2.default.createElement(
                         'a',
                         { href: _misc2.default.urlFull(props.urlProfile), 'data-dropdown': 'drop-account-info-' + props.codigoMuro, 'aria-expanded': false, 'data-options': 'is_hover:false', className: 'rounded-thumb no-outline', title: props.nombreUsuario },
-                        _react2.default.createElement('img', { src: props.imagenUsuario, alt: props.nombreUsuario, className: 'rounded-img size30' })
+                        _react2.default.createElement('img', { src: props.imagenUsuario, alt: props.nombreUsuario, className: 'rounded-img size30', onError: function onError(e) {
+                                _misc2.default.imageDefault(e.target, _states.thumbs.avatar());
+                            } })
                     )
                 ),
                 _react2.default.createElement(
@@ -77621,7 +77717,7 @@ var postEntry = function postEntry(props) {
                 _react2.default.createElement(
                     'li',
                     null,
-                    _react2.default.createElement('div', { className: 'text-description-entry', dangerouslySetInnerHTML: createMarkup(props.textoMuro) })
+                    _react2.default.createElement('div', { className: 'text-description-entry container-more', ref: typeof contentRef === 'function' ? contentRef : null, dangerouslySetInnerHTML: createMarkup(props.textoMuro) })
                 )
             )
         )
@@ -77634,16 +77730,34 @@ var Entry = function (_Component) {
     function Entry(props) {
         _classCallCheck(this, Entry);
 
-        return _possibleConstructorReturn(this, (Entry.__proto__ || Object.getPrototypeOf(Entry)).call(this, props));
+        // initial attributes
+        var _this = _possibleConstructorReturn(this, (Entry.__proto__ || Object.getPrototypeOf(Entry)).call(this, props));
+
+        _this.configShowMore = {
+            'container': '.container-more',
+            'maxlen': 300
+        };
+        return _this;
     }
 
     _createClass(Entry, [{
+        key: 'componentDidMount',
+        value: function componentDidMount() {
+            _misc2.default.showMore(_extends({}, this.configShowMore, {
+                container: this.txtNode
+            }));
+        }
+    }, {
         key: 'render',
         value: function render() {
+            var _this2 = this;
+
             var record = this.props.record;
 
 
-            return postEntry(record);
+            return _react2.default.createElement(PostEntry, _extends({}, record, { contentRef: function contentRef(node) {
+                    return _this2.txtNode = node;
+                } }));
         }
     }]);
 
@@ -77666,7 +77780,7 @@ Entry.defaultProps = {
 
 exports.default = _paginateThis.decorators.withRecordProps(Entry);
 
-},{"../../helpers/misc":489,"../account-dropdown":470,"@orange-marmalade/paginate-this":33,"moment":228,"prop-types":244,"react":448}],484:[function(require,module,exports){
+},{"../../helpers/misc":490,"../../helpers/states":491,"../account-dropdown":470,"@orange-marmalade/paginate-this":33,"moment":228,"prop-types":244,"react":448}],485:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -77683,50 +77797,16 @@ var _propTypes2 = _interopRequireDefault(_propTypes);
 
 var _reactRouterDom = require('react-router-dom');
 
+var _itemCheckLink = require('../../containers/item-check-link');
+
+var _itemCheckLink2 = _interopRequireDefault(_itemCheckLink);
+
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
-function _objectWithoutProperties(obj, keys) { var target = {}; for (var i in obj) { if (keys.indexOf(i) >= 0) continue; if (!Object.prototype.hasOwnProperty.call(obj, i)) continue; target[i] = obj[i]; } return target; }
-
-// app components
-
-var ItemCheckLink = function ItemCheckLink(_ref) {
-    var to = _ref.to,
-        location = _ref.location,
-        label = _ref.label,
-        _ref$activeClassName = _ref.activeClassName,
-        activeClassName = _ref$activeClassName === undefined ? 'active' : _ref$activeClassName,
-        _ref$className = _ref.className,
-        className = _ref$className === undefined ? '' : _ref$className,
-        _ref$iconClass = _ref.iconClass,
-        iconClass = _ref$iconClass === undefined ? "" : _ref$iconClass,
-        _ref$activeStyle = _ref.activeStyle,
-        activeStyle = _ref$activeStyle === undefined ? {} : _ref$activeStyle,
-        exact = _ref.exact,
-        props = _objectWithoutProperties(_ref, ['to', 'location', 'label', 'activeClassName', 'className', 'iconClass', 'activeStyle', 'exact']);
-
-    return _react2.default.createElement(_reactRouterDom.Route, { path: typeof to === 'string' ? to : to.pathname, exact: exact, children: function children(_ref2) {
-            var match = _ref2.match;
-            return _react2.default.createElement(
-                'li',
-                { className: match ? activeClassName : '' },
-                _react2.default.createElement(
-                    _reactRouterDom.Link,
-                    { to: to, style: match ? activeStyle : {}, className: 'choice-publishing-type ' + className + ' ' + (match ? activeClassName : '') },
-                    iconClass && _react2.default.createElement('i', { className: iconClass }),
-                    _react2.default.createElement(
-                        'span',
-                        null,
-                        label
-                    )
-                )
-            );
-        } });
-};
-
-var ChoosePublishing = function ChoosePublishing(_ref3) {
-    var match = _ref3.match,
-        onClose = _ref3.onClose,
-        style = _ref3.style;
+var ChoosePublishing = function ChoosePublishing(_ref) {
+    var match = _ref.match,
+        onClose = _ref.onClose,
+        style = _ref.style;
 
     var handleClose = function handleClose(e) {
         e.preventDefault();
@@ -77748,10 +77828,11 @@ var ChoosePublishing = function ChoosePublishing(_ref3) {
         _react2.default.createElement(
             'ul',
             { className: 'publishing-type-actions small-block-grid-4' },
-            _react2.default.createElement(ItemCheckLink, {
+            _react2.default.createElement(_itemCheckLink2.default, {
                 to: { pathname: match.url + '/post', state: { modal: true } },
                 label: 'Post',
-                iconClass: 'mdi mdi-pin sky-blue mdi-36'
+                iconClass: 'mdi mdi-pin sky-blue mdi-36',
+                className: 'choice-publishing-type'
             })
         ),
         _react2.default.createElement(
@@ -77762,9 +77843,10 @@ var ChoosePublishing = function ChoosePublishing(_ref3) {
     );
 };
 
+// app components
 exports.default = ChoosePublishing;
 
-},{"prop-types":244,"react":448,"react-router-dom":409}],485:[function(require,module,exports){
+},{"../../containers/item-check-link":473,"prop-types":244,"react":448,"react-router-dom":409}],486:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -77797,6 +77879,8 @@ var _form2 = _interopRequireDefault(_form);
 
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
+function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+
 function _classCallCheck(instance, Constructor) { if (!(instance instanceof Constructor)) { throw new TypeError("Cannot call a class as a function"); } }
 
 function _possibleConstructorReturn(self, call) { if (!self) { throw new ReferenceError("this hasn't been initialised - super() hasn't been called"); } return call && (typeof call === "object" || typeof call === "function") ? call : self; }
@@ -77812,10 +77896,14 @@ var FormPost = function (_Component) {
     function FormPost(props) {
         _classCallCheck(this, FormPost);
 
-        // bind event handlers
+        // initialize attributes;
         var _this = _possibleConstructorReturn(this, (FormPost.__proto__ || Object.getPrototypeOf(FormPost)).call(this, props));
 
+        _this.parsedContent = '';
+
+        // bind event handlers
         _this.handleClose = _this.handleClose.bind(_this);
+        _this.handleChange = _this.handleChange.bind(_this);
         _this.handleSubmit = _this.handleSubmit.bind(_this);
         return _this;
     }
@@ -77836,15 +77924,31 @@ var FormPost = function (_Component) {
             this.props.onClose();
         }
     }, {
+        key: 'handleChange',
+        value: function handleChange(e) {
+            if (e.target.name === 'texto_muro') {
+                this.parsedContent = this.parseContent(e.target.value);
+            }
+        }
+    }, {
         key: 'handleSubmit',
         value: function handleSubmit(e) {
+            var _props$storeEntry;
+
             e.preventDefault();
 
-            this.props.storeEntry(this.nodeForm.id, {
-                url_canal: this.props.channelUrl
-            });
+            this.props.storeEntry(this.nodeForm.id, (_props$storeEntry = {}, _defineProperty(_props$storeEntry, this.txtNode.name, this.parsedContent), _defineProperty(_props$storeEntry, 'url_canal', this.props.channelUrl === 'general' ? '' : this.props.channelUrl), _props$storeEntry));
 
             this.props.onClose();
+        }
+    }, {
+        key: 'parseContent',
+        value: function parseContent(content) {
+            content = _misc2.default.stripTags(content, 'a');
+            content = content.replace(/(\&nbsp;|<[a-z\?\!\/]([a-z0-9\_\:\.])*(\s[^>]*)?(>|$))/gi, ' $&');
+            content = _misc2.default.urlWrapLink(content);
+
+            return content;
         }
     }, {
         key: 'render',
@@ -77858,7 +77962,7 @@ var FormPost = function (_Component) {
 
             return _react2.default.createElement(
                 _form2.default,
-                { id: 'form_publish_post', onSubmit: this.handleSubmit, formRef: function formRef(node) {
+                { id: 'form_publish_post', onSubmit: this.handleSubmit, onChange: this.handleChange, formRef: function formRef(node) {
                         _this2.nodeForm = node;
                     }, style: style },
                 _react2.default.createElement(
@@ -77879,7 +77983,7 @@ var FormPost = function (_Component) {
                                     _react2.default.createElement(
                                         'li',
                                         { className: 'has-image' },
-                                        _react2.default.createElement('img', { src: ownerData.imagenUsuario, alt: _misc2.default.strToNickname(ownerData.nicknameUsuario), className: 'rounded-img size40' })
+                                        _react2.default.createElement('img', { src: ownerData.imagenUsuario, alt: (0, _misc.strToNickname)(ownerData.nicknameUsuario), className: 'rounded-img size40' })
                                     ),
                                     _react2.default.createElement(
                                         'li',
@@ -77932,7 +78036,9 @@ var FormPost = function (_Component) {
                                 _react2.default.createElement(
                                     'div',
                                     { className: 'textarea-panel' },
-                                    _react2.default.createElement('textarea', { name: 'texto_muro', rows: '3', placeholder: 'Escribe tu publicaci\xF3n' })
+                                    _react2.default.createElement('textarea', { name: 'texto_muro', rows: '3', placeholder: 'Escribe tu publicaci\xF3n', ref: function ref(node) {
+                                            _this2.txtNode = node;
+                                        } })
                                 )
                             )
                         )
@@ -77993,7 +78099,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch) {
 
 exports.default = (0, _reactRedux.connect)(mapStateToProps, mapDispatchToProps)(FormPost);
 
-},{"../../../helpers/misc":489,"../../../stores/wall":508,"../../containers/form":472,"prop-types":244,"react":448,"react-redux":389,"redux":456}],486:[function(require,module,exports){
+},{"../../../helpers/misc":490,"../../../stores/wall":509,"../../containers/form":472,"prop-types":244,"react":448,"react-redux":389,"redux":456}],487:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -78011,6 +78117,8 @@ var _reactRedux = require('react-redux');
 var _misc = require('../../helpers/misc');
 
 var _misc2 = _interopRequireDefault(_misc);
+
+var _states = require('../../helpers/states');
 
 var _reactRouterDom = require('react-router-dom');
 
@@ -78032,10 +78140,14 @@ function _objectWithoutProperties(obj, keys) { var target = {}; for (var i in ob
 
 var ButtonPublishing = function ButtonPublishing(_ref) {
     var match = _ref.match,
-        ownerData = _ref.ownerData;
+        ownerData = _ref.ownerData,
+        hasChannel = _ref.hasChannel;
     return _react2.default.createElement(
         _reactRouterDom.Link,
-        { to: { pathname: match.url + '/create', state: { modal: true } }, style: { display: 'block' } },
+        { to: {
+                pathname: '' + match.url + (hasChannel ? '' : '/general') + '/create',
+                state: { modal: true }
+            }, style: { display: 'block' } },
         _react2.default.createElement(
             'div',
             { id: 'panel-wall-publishing', className: 'panel-content radius' },
@@ -78045,7 +78157,9 @@ var ButtonPublishing = function ButtonPublishing(_ref) {
                 _react2.default.createElement(
                     'li',
                     { className: 'has-image' },
-                    _react2.default.createElement('img', { src: ownerData.imagenUsuario, alt: _misc2.default.strToNickname(ownerData.nicknameUsuario), className: 'rounded-img size40' })
+                    _react2.default.createElement('img', { src: ownerData.imagenUsuario, alt: _misc2.default.strToNickname(ownerData.nicknameUsuario), onError: function onError(e) {
+                            _misc2.default.imageDefault(e.target, _states.thumbs.avatar());
+                        }, className: 'rounded-img size40' })
                 ),
                 _react2.default.createElement(
                     'li',
@@ -78091,25 +78205,35 @@ var Publishing = function Publishing(_ref3) {
             e.stopPropagation();
         }
 
-        history.replace('' + match.url);
+        if (match.params.channel && match.params.channel === 'general') {
+            history.replace('/comunidad');
+        } else {
+            history.replace('' + match.url);
+        }
     };
 
     var isModal = !!(location.state && location.state.modal);
+
+    var hasChannel = {}.hasOwnProperty.call(match.params, 'channel') && !!match.params.channel;
+
+    if (!ownerData.usuarioVerificado) {
+        return null;
+    }
 
     return _react2.default.createElement(
         'section',
         { className: 'content-chosen-publishing' },
         _react2.default.createElement(
             _reactRouterDom.Switch,
-            { location: location },
+            null,
             isModal ? _react2.default.createElement(_reactRouterDom.Route, { path: match.url + '/create/:formPublish', render: function render(props) {
                     return _react2.default.createElement(SwitchForm, _extends({ onClose: handleBack, channelUrl: match.params.channel, style: styles.choosingBox }, props));
                 } }) : null,
             isModal ? _react2.default.createElement(_reactRouterDom.Route, { path: match.url + '/create', render: function render(props) {
                     return _react2.default.createElement(_choosePublishing2.default, _extends({ onClose: handleBack, style: styles.choosingBox }, props));
                 } }) : null,
-            _react2.default.createElement(_reactRouterDom.Route, { path: '' + match.url + (!match.params.channel ? 'general' : ''), render: function render(props) {
-                    return _react2.default.createElement(ButtonPublishing, _extends({ ownerData: ownerData }, props));
+            _react2.default.createElement(_reactRouterDom.Route, { path: '' + match.url, render: function render(props) {
+                    return _react2.default.createElement(ButtonPublishing, _extends({ ownerData: ownerData, hasChannel: hasChannel }, props));
                 } })
         ),
         isModal ? _react2.default.createElement(_reactRouterDom.Route, { path: '' + match.url, render: function render() {
@@ -78148,7 +78272,7 @@ var mapStateToProps = function mapStateToProps(state) {
 
 exports.default = (0, _reactRedux.connect)(mapStateToProps)(Publishing);
 
-},{"../../helpers/misc":489,"./form/choose-publishing":484,"./form/form-post":485,"react":448,"react-redux":389,"react-router-dom":409}],487:[function(require,module,exports){
+},{"../../helpers/misc":490,"../../helpers/states":491,"./form/choose-publishing":485,"./form/form-post":486,"react":448,"react-redux":389,"react-router-dom":409}],488:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -78262,6 +78386,15 @@ var WallEntries = function (_Component) {
     }
 
     _createClass(WallEntries, [{
+        key: 'componentWillMount',
+        value: function componentWillMount() {
+            var _props = this.props,
+                location = _props.location,
+                showByChannel = _props.showByChannel;
+
+            showByChannel(location.state && location.state.channel || '');
+        }
+    }, {
         key: 'componentDidMount',
         value: function componentDidMount() {
             // initialize pagination
@@ -78290,10 +78423,10 @@ var WallEntries = function (_Component) {
     }, {
         key: 'shouldComponentUpdate',
         value: function shouldComponentUpdate(nextProps) {
-            var _props = this.props,
-                results = _props.results,
-                isLoading = _props.isLoading,
-                shouldUpdate = _props.shouldUpdate;
+            var _props2 = this.props,
+                results = _props2.results,
+                isLoading = _props2.isLoading,
+                shouldUpdate = _props2.shouldUpdate;
 
 
             return results !== nextProps.results || isLoading !== nextProps.isLoading || isAdding !== nextProps.isAdding;
@@ -78301,24 +78434,24 @@ var WallEntries = function (_Component) {
     }, {
         key: 'render',
         value: function render() {
-            var _props2 = this.props,
-                match = _props2.match,
-                listId = _props2.listId,
-                isLoading = _props2.isLoading,
-                isAdding = _props2.isAdding,
-                props = _objectWithoutProperties(_props2, ['match', 'listId', 'isLoading', 'isAdding']);
+            var _props3 = this.props,
+                match = _props3.match,
+                listId = _props3.listId,
+                isLoading = _props3.isLoading,
+                isAdding = _props3.isAdding,
+                props = _objectWithoutProperties(_props3, ['match', 'listId', 'isLoading', 'isAdding']);
 
             return _react2.default.createElement(
                 'div',
                 { id: 'wrapper-wall-entries' },
-                _react2.default.createElement(_reactRouterDom.Route, { path: match.url + '/:channel', component: _publishing2.default }),
+                _react2.default.createElement(_reactRouterDom.Route, { path: match.url + '/:channel?', component: _publishing2.default }),
                 _react2.default.createElement(
                     _reactNoSsr2.default,
                     { onSSR: _react2.default.createElement(WrapPreload, null) },
                     _react2.default.createElement(
                         'section',
                         { className: 'wrap-publishied-entries' },
-                        !isLoading && !this.state.ids.length && _react2.default.createElement(_noResults2.default, { hasResults: false, message: 'No hay entradas para este canal' }),
+                        !isLoading && !isAdding && !this.state.ids.length && _react2.default.createElement(_noResults2.default, { hasResults: false, message: 'No hay entradas para este canal' }),
                         isAdding && renderPreload(1),
                         this.state.ids.map(renderEntries(listId)),
                         isLoading && renderPreload(15),
@@ -78351,7 +78484,6 @@ WallEntries.defaultProps = {
 
 var mapStateToProps = function mapStateToProps(state) {
     return {
-        wall: state.wall,
         isAdding: state.recipeEntries.get('isAdding')
     };
 };
@@ -78361,7 +78493,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch) {
 
 exports.default = (0, _reactRouterDom.withRouter)((0, _reactRedux.connect)(mapStateToProps, mapDispatchToProps)(_paginateThis.decorators.tabulate(WallEntries)));
 
-},{"../../stores/wall":508,"../load-more-bound":474,"../no-results":475,"../preload":480,"./entry":483,"./publishing":486,"@orange-marmalade/paginate-this":33,"lodash":227,"prop-types":244,"react":448,"react-no-ssr":379,"react-redux":389,"react-router-dom":409,"redux":456}],488:[function(require,module,exports){
+},{"../../stores/wall":509,"../load-more-bound":475,"../no-results":476,"../preload":481,"./entry":484,"./publishing":487,"@orange-marmalade/paginate-this":33,"lodash":227,"prop-types":244,"react":448,"react-no-ssr":379,"react-redux":389,"react-router-dom":409,"redux":456}],489:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -78557,7 +78689,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     }
 }).call(undefined);
 
-},{}],489:[function(require,module,exports){
+},{}],490:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -78568,1488 +78700,1500 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
  *
  */
 (function (factory) {
-	if (typeof define === 'function' && define.amd) {
-		// AMD. Register as an anonymous module.
-		define(['jquery', window, window.document], factory);
-	} else if ((typeof module === 'undefined' ? 'undefined' : _typeof(module)) === 'object' && module.exports) {
-		// Node/CommonJS
-		if (global) {
-			exports = module.exports = factory((typeof window !== "undefined" ? window['jQuery'] : typeof global !== "undefined" ? global['jQuery'] : null), global, global.document);
-		} else {
-			exports = module.exports = factory(window.jQuery || (typeof window !== "undefined" ? window['jQuery'] : typeof global !== "undefined" ? global['jQuery'] : null), window, window.document);
-		}
-	} else {
-		// Browser globals
-		window.Misc = factory(window.jQuery, window, window.document);
-	}
+    if (typeof define === 'function' && define.amd) {
+        // AMD. Register as an anonymous module.
+        define(['jquery', window, window.document], factory);
+    } else if ((typeof module === 'undefined' ? 'undefined' : _typeof(module)) === 'object' && module.exports) {
+        // Node/CommonJS
+        if (global) {
+            exports = module.exports = factory((typeof window !== "undefined" ? window['jQuery'] : typeof global !== "undefined" ? global['jQuery'] : null), global, global.document);
+        } else {
+            exports = module.exports = factory(window.jQuery || (typeof window !== "undefined" ? window['jQuery'] : typeof global !== "undefined" ? global['jQuery'] : null), window, window.document);
+        }
+    } else {
+        // Browser globals
+        window.Misc = factory(window.jQuery, window, window.document);
+    }
 })(function ($, window, document, undefined) {
 
-	var Misc = {
-		/**
-   *  Serialize form into json format
-   *
-   *  @param { string } name class or id of the html element to embed the loader
-   *  @return { object } form into json
-   *
-   */
-		formToJson: function formToJson(selector) {
-
-			var o = {},
-			    a = [];
-
-			a = $(selector).serializeArray();
-
-			$.each(a, function () {
-				if (o[this.name] !== undefined) {
-					if (!o[this.name].push) {
-						o[this.name] = [o[this.name]];
-					}
-
-					o[this.name].push(this.value || '');
-				} else {
-					o[this.name] = this.value || '';
-				}
-			});
-
-			return o;
-		}
-
-		/**
-  * Helps in the process of making a ajax requests
-  *
-  * @param { object } Options for configuring the ajax request
-  * @param { object } data object to be sent
-  */
-		, ajaxHandler: function ajaxHandler(options, data) {
-
-			var result,
-			    defaults = {
-				type: 'post',
-				url: 'index.php',
-				data: data,
-				async: false,
-				success: function success(data) {
-					result = data;
-				},
-
-				error: function error(XMLHttpRequest, textStatus, errorThrown) {
-					console.log("error :" + XMLHttpRequest.responseText);
-				}
-
-				// Merge defaults and options
-			};options = $.extend({}, defaults, options);
-
-			// Do the ajax request
-			$.ajax(options);
-
-			// Return the response object
-			return result;
-		}
-
-		/**
-  * Given an array of required fields, this function
-  * checks whether the second argument have them
-  */
-		, validateEmptyFields: function validateEmptyFields(required, objectData, errors) {
-
-			$.each(required, function (key, value) {
-
-				if (objectData[value] == null || objectData[value] == "") {
-
-					errors.push(value);
-				}
-			});
-
-			return errors;
-		}
-
-		/**
-  * Given an array of required fields, this function
-  * checks whether the second argument have them
-  */
-		, validateEmptyObjectAttrs: function validateEmptyObjectAttrs(_object, errors) {
-
-			$.each(_object, function (key, value) {
-
-				if (value == null || value == "") {
-
-					errors.push(key);
-				}
-			});
-
-			return errors;
-		}
-
-		/**
-  *
-  * Validate only numbers
-  * @param { string } the string to validate
-  *
-  */
-		, justNumbers: function justNumbers(value) {
+    var Misc = {
+        /**
+         *  Serialize form into json format
+         *
+         *  @param { string } name class or id of the html element to embed the loader
+         *  @return { object } form into json
+         *
+         */
+        formToJson: function formToJson(selector) {
+
+            var o = {},
+                a = [];
+
+            a = $(selector).serializeArray();
+
+            $.each(a, function () {
+                if (o[this.name] !== undefined) {
+                    if (!o[this.name].push) {
+                        o[this.name] = [o[this.name]];
+                    }
+
+                    o[this.name].push(this.value || '');
+                } else {
+                    o[this.name] = this.value || '';
+                }
+            });
+
+            return o;
+        }
+
+        /**
+          * Helps in the process of making a ajax requests
+          *
+          * @param { object } Options for configuring the ajax request
+          * @param { object } data object to be sent
+          */
+        , ajaxHandler: function ajaxHandler(options, data) {
+
+            var result,
+                defaults = {
+                type: 'post',
+                url: 'index.php',
+                data: data,
+                async: false,
+                success: function success(data) {
+                    result = data;
+                },
+
+                error: function error(XMLHttpRequest, textStatus, errorThrown) {
+                    console.log("error :" + XMLHttpRequest.responseText);
+                }
+
+                // Merge defaults and options
+            };options = $.extend({}, defaults, options);
+
+            // Do the ajax request
+            $.ajax(options);
+
+            // Return the response object
+            return result;
+        }
+
+        /**
+        * Given an array of required fields, this function
+        * checks whether the second argument have them
+        */
+        , validateEmptyFields: function validateEmptyFields(required, objectData, errors) {
+
+            $.each(required, function (key, value) {
+
+                if (objectData[value] == null || objectData[value] == "") {
+
+                    errors.push(value);
+                }
+            });
+
+            return errors;
+        }
+
+        /**
+        * Given an array of required fields, this function
+        * checks whether the second argument have them
+        */
+        , validateEmptyObjectAttrs: function validateEmptyObjectAttrs(_object, errors) {
+
+            $.each(_object, function (key, value) {
+
+                if (value == null || value == "") {
+
+                    errors.push(key);
+                }
+            });
+
+            return errors;
+        }
+
+        /**
+        *
+        * Validate only numbers
+        * @param { string } the string to validate
+        *
+        */
+        , justNumbers: function justNumbers(value) {
 
-			var pattern = /^\d+$/,
-			    exp = new RegExp(pattern);
+            var pattern = /^\d+$/,
+                exp = new RegExp(pattern);
 
-			if (typeof value == 'undefined') return false;
+            if (typeof value == 'undefined') return false;
 
-			return exp.test(value);
-		}
+            return exp.test(value);
+        }
 
-		/**
-  *
-  * Validate only letters
-  * @param { string } the string to validate
-  *
-  */
-		, justLetters: function justLetters(value) {
-
-			var pattern = /^[ñA-Za-z _]*[ñA-Za-z][ñA-Za-z _]*$/,
-			    exp = new RegExp(pattern);
-
-			if (typeof value == 'undefined') return false;
-
-			return exp.test(value);
-		}
-
-		/**
-  * Converts latin string to anglo
-  *
-  * @param { string } the string to be sanitized
-  * @param { bool } numbers are allowed or not
-  * @param { bool } special characters are allowed or not
-  * @param { bool } blank spaces are allowed or not
-  * @param { string } blank spaces are allowed or not
-  * @param { string } blank spaces are replaced to
-  * @return { string } the string sanitized
-  *
-  */
-		, latinToAnglo: function latinToAnglo(value, allowNumbers, allowSpecial, allowSpaces, replace) {
+        /**
+        *
+        * Validate only letters
+        * @param { string } the string to validate
+        *
+        */
+        , justLetters: function justLetters(value) {
+
+            var pattern = /^[ñA-Za-z _]*[ñA-Za-z][ñA-Za-z _]*$/,
+                exp = new RegExp(pattern);
+
+            if (typeof value == 'undefined') return false;
+
+            return exp.test(value);
+        }
+
+        /**
+        * Converts latin string to anglo
+        *
+        * @param { string } the string to be sanitized
+        * @param { bool } numbers are allowed or not
+        * @param { bool } special characters are allowed or not
+        * @param { bool } blank spaces are allowed or not
+        * @param { string } blank spaces are allowed or not
+        * @param { string } blank spaces are replaced to
+        * @return { string } the string sanitized
+        *
+        */
+        , latinToAnglo: function latinToAnglo(value, allowNumbers, allowSpecial, allowSpaces, replace) {
 
-			if (typeof replace == 'undefined' || replace == null) replace = '';
+            if (typeof replace == 'undefined' || replace == null) replace = '';
 
-			value = value.replace(/[ÀÁÂÃÄÅ]/, "A");
-			value = value.replace(/[àáâãäå]/, "a");
-			value = value.replace(/[ÈÉÊË]/, "E");
-			value = value.replace(/[èéêë]/, "e");
-			value = value.replace(/[íìîï]/, "i");
-			value = value.replace(/[ÍÌÎÏ]/, "I");
-			value = value.replace(/[óòôö]/, "o");
-			value = value.replace(/[ÒÓÔÖ]/, "O");
-			value = value.replace(/[úùûü]/, "u");
-			value = value.replace(/[ÚÙÛÜ]/, "U");
-			value = value.replace(/[çÇ]/, "c");
-			value = value.replace(/[ñ]/, "n");
-			value = value.replace(/[Ñ]/, "N");
+            value = value.replace(/[ÀÁÂÃÄÅ]/, "A");
+            value = value.replace(/[àáâãäå]/, "a");
+            value = value.replace(/[ÈÉÊË]/, "E");
+            value = value.replace(/[èéêë]/, "e");
+            value = value.replace(/[íìîï]/, "i");
+            value = value.replace(/[ÍÌÎÏ]/, "I");
+            value = value.replace(/[óòôö]/, "o");
+            value = value.replace(/[ÒÓÔÖ]/, "O");
+            value = value.replace(/[úùûü]/, "u");
+            value = value.replace(/[ÚÙÛÜ]/, "U");
+            value = value.replace(/[çÇ]/, "c");
+            value = value.replace(/[ñ]/, "n");
+            value = value.replace(/[Ñ]/, "N");
 
-			if (!allowNumbers) value = value.replace(/[1234567890]/g, '');
+            if (!allowNumbers) value = value.replace(/[1234567890]/g, '');
 
-			if (!allowSpecial) value = value.replace(/[&\/\\#,+()$~%.'":*?<>{}]/g, '');
+            if (!allowSpecial) value = value.replace(/[&\/\\#,+()$~%.'":*?<>{}]/g, '');
 
-			if (!allowSpaces) value = value.replace(/[  ]/g, replace);
+            if (!allowSpaces) value = value.replace(/[  ]/g, replace);
 
-			return value;
-		}
+            return value;
+        }
 
-		/**
-  * Check whether an string is a correct email
-  * @param { str } String to test
-  * @return { bool }
-  */
-		, isEmail: function isEmail(string) {
+        /**
+        * Check whether an string is a correct email
+        * @param { str } String to test
+        * @return { bool }
+        */
+        , isEmail: function isEmail(string) {
 
-			var emailExpression = /^([a-zA-Z0-9_\.\-])+\@(([a-zA-Z0-9\-])+\.)+([a-zA-Z0-9]{2,4})+$/;
+            var emailExpression = /^([a-zA-Z0-9_\.\-])+\@(([a-zA-Z0-9\-])+\.)+([a-zA-Z0-9]{2,4})+$/;
 
-			return emailExpression.test(string);
-		}
+            return emailExpression.test(string);
+        }
 
-		/**
-  * Sets a countdown
-  *
-  * @param { object } arguments to set: count, limit, selector, callback
-  * @return { function } the callback passed, return otherwise
-  *
-  */
-		, setCountdown: function setCountdown(args) {
+        /**
+        * Sets a countdown
+        *
+        * @param { object } arguments to set: count, limit, selector, callback
+        * @return { function } the callback passed, return otherwise
+        *
+        */
+        , setCountdown: function setCountdown(args) {
 
-			var counter = setInterval(reverse, 1000); //1000 will  run it every 1 second
-
-			function reverse() {
+            var counter = setInterval(reverse, 1000); //1000 will  run it every 1 second
+
+            function reverse() {
 
-				args.count = args.count - 1;
-
-				if (args.count <= args.limit) {
+                args.count = args.count - 1;
+
+                if (args.count <= args.limit) {
 
-					clearInterval(counter);
+                    clearInterval(counter);
 
-					if (args.callback !== null) {
+                    if (args.callback !== null) {
 
-						args.callback.call();
-					}
+                        args.callback.call();
+                    }
 
-					return;
-				}
-
-				$(args.selector).text(args.count);
-			}
-		}
-
-		/**
-  * Sets a countdown a display the text in a HTML Object, triggers a function callback when reaches the limit
-  *
-  * @param { object } args with data {
-  				duration: ( int ) duration in milliseconds
-  		,   interval: ( int ) interval of the count down in milliseconds
-  		,   limit: ( int ) limit until callback executes
-  		,   selector: ( string ) jQuery selector string
-  		,   callback: ( function ) function callback
-  	}
-  *
-  * @return { function } Callback function
-  *
-  */
-		, humanCountDown: function humanCountDown(args) {
-
-			var counter = setInterval(humanReverse, 1000),
-			    _this = this;
+                    return;
+                }
+
+                $(args.selector).text(args.count);
+            }
+        }
+
+        /**
+        * Sets a countdown a display the text in a HTML Object, triggers a function callback when reaches the limit
+        *
+        * @param { object } args with data {
+                     duration: ( int ) duration in milliseconds
+                ,   interval: ( int ) interval of the count down in milliseconds
+                ,   limit: ( int ) limit until callback executes
+                ,   selector: ( string ) jQuery selector string
+                ,   callback: ( function ) function callback
+            }
+        *
+        * @return { function } Callback function
+        *
+        */
+        , humanCountDown: function humanCountDown(args) {
+
+            var counter = setInterval(humanReverse, 1000),
+                _this = this;
 
-			function humanReverse() {
+            function humanReverse() {
 
-				args.duration = args.duration - args.interval;
+                args.duration = args.duration - args.interval;
 
-				var mom = moment(args.duration).format('mm:ss');
-
-				if (args.duration < args.limit) {
-
-					clearInterval(counter);
-
-					if (args.callback !== null) {
-
-						args.callback.call();
-					}
-
-					return;
-				}
-
-				$(args.selector).text(mom);
-			}
-		},
-
-		showNotification: function showNotification(type, message, time) {
-
-			var div = $('<div>'),
-			    span = $('<span>'),
-			    elmIcon = $('<i>');
-
-			span.html(message);
-
-			div.addClass('global-notification');
-			div.addClass(type); //error, success, warning, info
-			div.css('display', 'none');
-			div.append(elmIcon);
-			div.append(span);
-
-			$('body').append(div);
-			$('.global-notification').fadeIn();
-
-			// $( '.global-notification' ).removeClass( 'error, success, warning, info' );
-			// $( '.global-notification' ).addClass( type );
-			// $( '.global-notification' ).text( message );
-			// $( '.global-notification' ).fadeIn();
-
-			this.closeOnClickOut(div[0], true);
-
-			if (time != 0) {
-				setTimeout(function () {
-					$('.global-notification').fadeOut('normal', function () {
-						$(this).remove();
-					});
-				}, time);
-				return;
-			}
-		}
-
-		/**
-  * validates if object is empty
-  *
-  */
-		, isEmptyObject: function isEmptyObject(obj) {
-
-			// Speed up calls to hasOwnProperty
-			var hasOwnProperty = Object.prototype.hasOwnProperty;
-
-			// null and undefined are "empty"
-			if (obj == null) return true;
-
-			// Assume if it has a length property with a non-zero value
-			// that that property is correct.
-			if (obj.length && obj.length > 0) return false;
-			if (obj.length === 0) return true;
-
-			// Otherwise, does it have any properties of its own?
-			// Note that this doesn't handle
-			// toString and toValue enumeration bugs in IE < 9
-			for (var key in obj) {
-				if (hasOwnProperty.call(obj, key)) return false;
-			}
-
-			return true;
-		}
-
-		/**
-  * Hides an element when it is clicked outiside
-  * @param { string } string for the jQuery selector like: ".my-class"
-  * @return { null }
-  */
-		, closeOnClickOut: function closeOnClickOut(selector, remove, callback) {
-
-			if (typeof remove == 'undefined') ;
-			remove = false;
-
-			$(document).mouseup(function (e) {
-
-				if (!$(selector).is(":visible")) {
-					return;
-				}
-
-				if ($(selector).has(e.target).length === 0) {
-
-					if (remove) {
-						$(selector).fadeOut('normal', function () {
-							$(this).remove();
-						});
-					} else {
-						$(selector).fadeOut();
-					}
-					if (callback != null) {
-						callback.call();
-					}
-				}
-			});
-		}
-
-		/**
-  * Sets dots in numbers
-  *
-  * @param { numeric } the number to be changed
-  * @return { string } the number with dots
-  *
-  */
-		, numberDots: function numberDots(num) {
-
-			var number = new String(num);
-
-			var result = '';
-
-			while (number.length > 3) {
-
-				result = '.' + number.substr(number.length - 3) + result;
-
-				number = number.substring(0, number.length - 3);
-			}
-
-			result = number + result;
-
-			return result;
-		}
-
-		/**
-  * Clear all window intervals started previously
-  *
-  */
-		, clearAllIntervals: function clearAllIntervals() {
-
-			var interval_id = window.setInterval("", 9999);
-			// Get a reference to the last interval +1
-			for (var i = 1; i < interval_id; i++) {
-				window.clearInterval(i);
-			}
-		}
-
-		/**
-  * Show modal window and render a template, runs a callback function too
-  *
-  * @param { object } configuration object {
-  		  @param { string } modal header title
-  	, @param { string } html content
-  	, @param { numeric } width
-  	, @param { numeric } height
-  	, @param { function } a callback function to be called after show
-  }
-  *
-  */
-		, showModalWindow: function showModalWindow(config) {
-			// console.log( config );
-
-			if (!{}.toString.call(config).slice(8, -1) === 'Object') return;
-
-			var modalHtml = '<div class="modal-over-screen"></div><div class="box-modal-single">';
-			modalHtml += '<a href="../images" class="close-modal-button"></a>';
-			if (_typeof(config.title) != undefined) {
-				modalHtml += '<h4 class="title-modal-single">' + config.title + '</h4>';
-			}
-			modalHtml += '<div class="content-modal-single">' + config.content + '</div>';
-			modalHtml += '</div>';
-
-			$('body ').append(modalHtml);
-
-			//estilos a la ventana modal
-			$('.box-modal-pqr').css({
-				'display': 'none',
-				'position': 'fixed',
-				'z-index': '99999',
-				'left': '50%',
-				'top': '50%',
-				'width': config.width - 28,
-				'height': config.height - 28,
-				'margin-left': '-' + config.width / 2 + 'px',
-				'margin-top': '-' + config.height / 2 + 'px'
-			});
-
-			//estilos a la pantalla negra de fondo
-			$('.modal-over-screen').css({
-				'display': 'none',
-				'position': 'fixed',
-				'top': '0',
-				'left': '0',
-				'width': '100%',
-				'height': '100%',
-				'z-index': '9999',
-				'background-color': 'rgba(0, 0, 0, 0.5)',
-				'color': '#FFF'
-			});
-
-			//estilos a el contenido que se le pasa
-			$('.content-modal-pqr').css({
-				'width': '100%',
-				'height': '100%'
-			});
-
-			$('.titulo-modal-pqr').css({
-				'text-align': 'left',
-				'margin': '0px',
-				'padding': '0px',
-				'font-family': 'Open Sans',
-				'font-style': 'italic',
-				'font-weight': 'bold',
-				'font-size': '16px',
-				'color': '#E02229'
-			});
-
-			$('.modal-over-screen').fadeIn();
-			$('.box-modal-pqr').fadeIn();
-
-			this.closeModalWindow();
-
-			// runs a callback after show
-			if (typeof callback != 'undefined') {
-				callback.call();
-			}
-		}
-
-		/**
-  * Close modal window
-  *
-  */
-		, closeModalWindow: function closeModalWindow() {
-
-			var callback_remove = function callback_remove() {
-				$(this).remove();
-			};
-
-			$(document).ready(function () {
-
-				$('body').delegate('.close-modal-button', 'click', function (e) {
-
-					e.preventDefault();
-
-					$('.content-modal-pqr').html('');
-					$('.modal-over-screen').fadeOut('normal', callback_remove);
-					$('.box-modal-pqr').fadeOut('normal', callback_remove);
-				});
-
-				$('body').delegate('.modal-over-screen', 'click', function (e) {
-
-					$('.content-modal-pqr').html('');
-					$('.modal-over-screen').fadeOut('normal', callback_remove);
-					$('.box-modal-pqr').fadeOut('normal', callback_remove);
-				});
-			});
-
-			// Esc key press
-			$(document).keyup(function (e) {
-
-				var keyCode = e.which || e.keyCode;
-
-				if (keyCode == 27) {
-					$('.content-modal-pqr').html('');
-					$('.modal-over-screen').fadeOut('normal', callback_remove);
-					$('.box-modal-pqr').fadeOut('normal', callback_remove);
-				}
-			});
-		}
-
-		/**
-  * Close modal window
-  *
-  */
-		, _closeModalWindow: function _closeModalWindow() {
-
-			$('.box-modal-pqr .body').html('');
-			$('.modal-over-screen').fadeOut();
-			$('.box-modal-pqr').fadeOut();
-		}
-
-		/**
-  *
-  *
-  */
-		, htmlEntities: function htmlEntities(str) {
-			return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-		}
-
-		/**
-  * Parse a json string to JS format
-  *
-  */
-		, jsonToObject: function jsonToObject(text) {
-
-			text = text.replace(/'/g, '"');
-
-			var object = JSON.parse(text, function (key, value) {
-				var type;
-				if (value && (typeof value === 'undefined' ? 'undefined' : _typeof(value)) === 'object') {
-					type = value.type;
-					if (typeof type === 'string' && typeof window[type] === 'function') {
-						return new window[type](value);
-					}
-				}
-				return value;
-			});
-
-			return object;
-		}
-
-		/**
-  * Gets any elements from array in random and withot repeat
-  *
-  * @param { array } array of elements
-  * @param { numeric } number of items to be get
-  *
-  *
-  */
-		, randomFrom: function randomFrom(array, n) {
-			var at = 0;
-			var tmp,
-			    current,
-			    top = array.length;
-
-			if (top) while (--top && at++ < n) {
-				current = Math.floor(Math.random() * (top - 1));
-				tmp = array[current];
-				array[current] = array[top];
-				array[top] = tmp;
-			}
-
-			return array.slice(-n);
-		}
-
-		/**
-  * Customize some functions from Date
-  *
-  */
-		, customizeDate: function customizeDate() {
-
-			Date.prototype.getHoursTwoDigits = function () {
-				var retval = this.getHours();
-				if (retval < 10) {
-					return "0" + retval.toString();
-				} else {
-					return retval.toString();
-				}
-			};
-
-			Date.prototype.getMinutesTwoDigits = function () {
-				var retval = this.getMinutes();
-				if (retval < 10) {
-					return "0" + retval.toString();
-				} else {
-					return retval.toString();
-				}
-			};
-		}
-
-		/**
-  * Redirect to an specific url or refresh the page
-  * @param { string } the url to be redirect to
-  *
-  */
-		, redirect: function redirect(url) {
-			if (url != undefined && url != '' && this.isUrl(url)) {
-				window.location = url;
-			} else {
-				window.location.reload();
-			}
-		}
-
-		/**
-  	* random array
-  	*
-  	* @param { Array } the number to be changed
-  	* @return { Array } the number with dots
-  	*
-  	*/
-		, shuffle: function shuffle(array) {
-			var j, temp;
-			for (var i = array.length - 1; i > 0; i--) {
-				j = Math.floor(Math.random() * (i + 1));
-				temp = array[i];
-				array[i] = array[j];
-				array[j] = temp;
-			}
-			return array;
-		}
-
-		/**
-  * metodo rtrim como el del lenguaje php
-  */
-		, rtrim: function rtrim(str, filter) {
-
-			if (str === null || str === undefined) return str;
-
-			filter || (filter = '\\s|\\&nbsp;');
-
-			var pattern = new RegExp('(' + filter + ')*$', 'g');
-			return str.toString().replace(pattern, "");
-		}
-
-		/**
-  * metodo ltrim como el del lenguaje php
-  */
-		, ltrim: function ltrim(str, filter) {
-
-			if (str === null || str === undefined) return str;
-
-			filter || (filter = '\\s|\\&nbsp;');
-
-			var pattern = new RegExp('^(' + filter + ')*', 'g');
-			return str.toString().replace(pattern, "");
-		}
-
-		/**
-  * metodo trim como el del lenguaje php
-  */
-		, trim: function trim(str, filter) {
-
-			filter || (filter = '\\s|\\&nbsp;');
-			return this.ltrim(this.rtrim(str, filter), filter);
-		}
-
-		/**
-  * validate the urls
-  */
-		, isUrl: function isUrl(str) {
-
-			// var patt = /^(http[s]?:\/\/(www\.)?|ftp:\/\/(www\.)?|www\.){1}([0-9A-Za-z-\.@:%_\+~#=]+)+\.[a-zA-Z]{2,3}(\/([^\n\r\s])*)?(\?([^\n\r\s])*)?/i;
-			var patt = /^(http[s]?:\/\/(www\.)?|ftp:\/\/(www\.)?|www\.){1}([0-9A-Za-z-\.@:%_\+~#=]+)+(\/(.)*)?(\?(.)*)?/i;
-
-			return patt.test(str);
-		}
-
-		/**
-  * extrac the urls
-  */
-		, pullUrl: function pullUrl(str) {
-
-			var patt = /((http[s]?:\/\/(www\.)?|ftp:\/\/(www\.)?|www\.){1}([0-9A-Za-z-\.@:%_\+~#=]+)+\.[a-zA-Z]{2,3}(\/([^\n\r\s])*)?(\?([^\n\r\s])*)?)/gi;
-
-			var _return = patt.exec(str);
-
-			if ({}.toString.call(_return).slice(8, -1) === 'Array') return _return[0];
-
-			return _return;
-		}
-
-		/**
-  * wrap url to a link element
-  */
-		, urlWrapLink: function urlWrapLink(str) {
-
-			var patt = /((http[s]?:\/\/(www\.)?|ftp:\/\/(www\.)?|www\.){1}([0-9A-Za-z-\.@:%_\+~#=]+)+\.[a-zA-Z]{2,3}(\/([^\n\r\s])*)?(\?([^\n\r\s])*)?)/gi;
-
-			return str.replace(patt, '<a href="$&" target="_blank">$&</a>');
-		}
-
-		/**
-  *  Sets a loading spinner in a box
-  * @param { selector } String|Object Selector jQuery
-  * @param { text } String Message of alert
-  */
-		, setSpinner: function setSpinner(selector, text) {
-			text || (text = '');
-			if (!selector) return;
-
-			var $spinner = $(selector).find('.wrapper-spinner').length ? $(selector).find('.wrapper-spinner') : $('<div class="wrapper-spinner">');
-
-			$spinner.html('<div class="inner-spinner"><div class="loader">Loading...</div></div>');
-			if (text.length) {
-				$spinner.find('> .inner-spinner').prepend('<p>' + text + '</p>');
-			}
-
-			// attach the spinner to the selector
-			$spinner.appendTo(selector);
-
-			$spinner.each(function (index, elm) {
-
-				$parent = $(elm).parent();
-				var parentWidth = $parent.outerWidth(true);
-				var parentHeight = $parent.outerHeight(true);
-
-				$(elm).css({
-					'display': 'block',
-					'position': 'absolute',
-					'opacity': '0.99',
-					'top': '0px',
-					'left': '0px',
-					'width': parentWidth,
-					'min-height': '30px',
-					'height': '100%',
-					'z-index': '99'
-				}).find('.inner-spinner').css({
-					'display': 'block',
-					'position': 'absolute',
-					'top': '50%',
-					'left': '50%',
-					'margin-left': function marginLeft(dim) {
-						return '-' + $(this).outerWidth(true) / 2 + 'px';
-					},
-					'margin-top': function marginTop(dim) {
-						return '-' + $(this).outerHeight(true) / 2 + 'px';
-					}
-				}).end().parent().css({
-					'position': function position(indx, pos) {
-
-						var posUp = pos;
-						if (posUp == 'static') posUp = 'relative';
-						return posUp;
-					},
-					'min-height': function minHeight(dim) {
-						return $(elm).css('min-height');
-					}
-				});
-			});
-		}
-
-		/**
-  * Removes the loading spinner and trigger a callback
-  * @param { time } Integer timeout
-  * @param { callback } Function
-  * @param { wrap } String|Object wrapper jQuery element
-  * @return { type } return description
-  *
-  */
-		, removeSpinner: function removeSpinner(options) {
-
-			options || (options = {});
-
-			var defaults = {
-				'time': 0,
-				'callback': null,
-				'wrap': 'body',
-				'direct': false
-			},
-			    settings = {};
-
-			settings = $.extend({}, defaults, options);
-
-			var selector = settings.direct && settings.wrap ? '> .wrapper-spinner' : '.wrapper-spinner',
-			    $selector = null;
-
-			//Remove spinner of parent element if wrap is passed
-			if ($.prototype.isPrototypeOf(settings.wrap)) {
-				$selector = settings.wrap.find(selector);
-			} else if (settings.wrap) {
-				$selector = $(settings.wrap).find(selector);
-			} else {
-				$selector = $(selector);
-			}
-
-			setTimeout(function () {
-
-				$selector.remove();
-				if ({}.toString.call(settings.callback).slice(8, -1) === 'Function') settings.callback.call();
-			}, settings.time);
-
-			return;
-		}
-
-		/**
-  * convierte por el momento links de youtube a url embed
-  * @param { String } url video
-  * @return { String } url video embed
-  */
-		, convertVideoEmbed: function convertVideoEmbed(urlVideo, type) {
-			urlVideo = this.trim(urlVideo);
-			type || (type = 'default');
-			var isVideo = false;
-
-			if (!this.isUrl(urlVideo)) {
-				return '';
-			}
-
-			var patt = null;
-			var convertVideo = {
-				'youtube': function youtube(type) {
-					patt = /watch\?v\=/gi;
-
-					switch (type.toLowerCase()) {
-						case 'videoid':
-							patt = /^(http[s]?:\/\/(www\.)?|ftp:\/\/(www\.)?|www\.){1}youtube\.com\/(watch\?v=|v\/|embed\/)/i;
-							break;
-
-						case 'watch':
-							patt = /(v\/|u\/\w\/|embed\/|\&v=)/gi;
-							break;
-
-						case 'embed':
-							patt || (patt = patt);
-							break;
-
-						default:
-							patt = '';break;
-					}
-
-					var typeEmbed = {
-						'embed': 'embed/',
-						'swfobject': 'v/',
-						'videoid': '',
-						'default': 'embed/',
-						'watch': 'watch?v='
-					};
-
-					urlVideo = urlVideo.replace(patt, typeEmbed[type]);
-				},
-				'youtu.be': function youtuBe(type) {
-					patt = /^http[s]?:\/\/youtu\.be\/([\w]+)/gi;
-
-					switch (type.toLowerCase()) {
-						case 'videoid':
-							patt = /^(http[s]?:\/\/youtu\.be\/)/gi;
-							break;
-
-						case 'embed':
-							patt || (patt = patt);
-							break;
-
-						default:
-							patt = '';break;
-					}
-
-					var typeEmbed = {
-						'embed': 'https://www.youtube.com/embed/$1',
-						'swfobject': 'https://www.youtube.com/v/$1',
-						'videoid': '',
-						'default': 'https://www.youtube.com/embed/$1',
-						'watch': 'https://www.youtube.com/watch?v=$1'
-					};
-
-					urlVideo = urlVideo.replace(patt, typeEmbed[type]);
-				},
-				'vimeo': function vimeo(type) {},
-				'default': function _default(type) {/*urlVideo = false;*/}
-			};
-
-			$.each(convertVideo, function (index, value) {
-
-				if (urlVideo.search(index) !== -1) {
-					convertVideo[index](type);
-					isVideo = true;
-				}
-			});
-
-			if (!isVideo) {
-				convertVideo['default'](type);
-			}
-
-			return urlVideo;
-		}
-		/**
-  * formatear fecha a lenguaje humano
-  * @param { Object | String } date
-  * @return { String } date formate
-  */
-		, formatDateSpanish: function formatDateSpanish(fecha, mark) {
-
-			// var reg = /^\d{4}\-\d{2}\-\d{2}\s\d{2}\:\d{2}:\d{2}$/;
-			//  reg.test( fecha );
-
-			if (typeof mark == 'undefined') mark = false;
-
-			var dayNames = ["Domingo", "Lunes", "Martes", "Miercoles", "Jueves", "Viernes", "Sabado"],
-			    monthNames = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
-
-			if (!fecha instanceof Date) return false;
-
-			var curr_date = fecha.getDate();
-			var curr_month = fecha.getMonth();
-			var curr_year = fecha.getFullYear();
-
-			var strReturn = monthNames[curr_month] + ' ' + curr_date + ' de ' + curr_year;
-
-			if (mark) {
-
-				var date_day = curr_date,
-				    date_month = curr_month + 1,
-				    date_year = curr_year;
-
-				if (date_day.length == 1) date_day = '0' + date_day;
-
-				if (date_month.length == 1) date_month = '0' + date_month;
-
-				strReturn = date_year + '-' + date_month + '-' + date_day;
-			}
-
-			return strReturn;
-		}
-
-		/**
-  * Build URI with route and base url
-  */
-		, urlFull: function urlFull(route) {
-
-			if (!this.isUrl(document.url) || this.isUrl(route)) return route;
-
-			route || (route = '');
-			var patt = /^\//;
-			patt.test(route) || (route = '/' + route);
-
-			return document.url + route;
-		}
-
-		/**
-  * Show Alert box
-  * @param Object options
-  */
-		, showAlertBox: function showAlertBox(options) {
-
-			options || (options = {});
-
-			var defaults = {
-				'text': '',
-				'wrapper': 'body',
-				'type': '',
-				'close': true,
-				'closeTime': 0,
-				'speedOpen': 'slow',
-				'speedClose': 'slow'
-			},
-			    settings = {};
-
-			settings = $.extend({}, defaults, options);
-
-			var $alertBox = $('<div>'),
-			    contentHtml = '<i class="fa icon-alert"></i><span>' + settings.text + '</span>';
-
-			$alertBox.attr({ 'class': 'alert-box-tp', 'tabindex': 0, 'data-alert': '' }).css({ 'display': 'none' }).addClass(settings.type);
-
-			if (settings.close) contentHtml += '<a href="#" class="close">&times;</a>';
-
-			$alertBox.html(contentHtml);
-
-			//comprobar si ya existe la alerta en el elemento wrapper
-			if ($(settings.wrapper).find('> .alert-box-tp').length) {
-				$alertBox = $(settings.wrapper).find('> .alert-box-tp');
-				$alertBox.find('> span').html(settings.text).end().addClass(settings.type).slideDown(settings.speedOpen);
-			} else {
-				$(settings.wrapper).prepend($alertBox);
-				$alertBox.slideDown(settings.speedOpen);
-			}
-
-			if (settings.closeTime > 0 && $.isNumeric(settings.closeTime)) {
-				$alertBox.delay(settings.closeTime).slideUp(settings.speedClose);
-			}
-
-			$alertBox.foundation('alert', 'reflow');
-		}
-
-		/**
-  * Anchor with animation
-  * @param Object options
-  */
-		, anchorJumpTo: function anchorJumpTo(options) {
-
-			options || (options = {});
-
-			var defaults = {
-				'parentDelegate': 'body',
-				'anchorLink': '',
-				'duration': 500,
-				'easing': 'swing',
-				'complete': null,
-				'gutter': 0,
-				'activation': false
-			},
-			    settings = {};
-
-			settings = $.extend({}, defaults, options);
-			var $parentDeleg = '';
-
-			if ($.prototype.isPrototypeOf(settings.parentDelegate)) {
-				$parentDeleg = settings.parentDelegate;
-			} else {
-				$parentDeleg = $(settings.parentDelegate);
-			}
-
-			$parentDeleg.on('click', settings.anchorLink, function (event) {
-				event.preventDefault();
-				// event.stopPropagation();
-				$target = $($(this).attr("href"));
-
-				if (navigator.userAgent.match(/(iPod|iPhone|iPad|Android)/)) {
-					window.scrollTo(0, $target.offset().top + settings.gutter); // first value for left offset, second value for top offset
-				} else {
-
-					$("html, body").animate({
-						scrollTop: $target.offset().top + settings.gutter + "px"
-					}, {
-						duration: settings.duration,
-						easing: settings.easing,
-						complete: settings.complete
-					});
-				}
-
-				if (settings.activation) {
-					$parentDeleg.find(settings.anchorLink).parent().removeClass('active');
-					$(this).parent().addClass('active');
-				}
-			});
-		}
-
-		/**
-  * Parse String True or false to Boolean value
-  * @param String str
-  */
-		, strToBool: function strToBool(str) {
-
-			return (/^(true|1)$/i.test(str.toString())
-			);
-		}
-
-		/**
-  * Removes html tags
-  * @param String str
-  */
-		, stripTags: function stripTags(str, tags) {
-
-			tags || (tags = 'a-z0-9');
-			if (str === null || str === undefined) return str;
-
-			// var pattern = /(<\?[a-z]*(\s[^>]*)?\?(>|$)|<!\[[a-z]*\[|\]\]>|<!DOCTYPE[^>]*?(>|$)|<\!\-\-[\s\S]*?(\-\->|$)|<[a-z\?\!\/]([a-z0-9\_\:\.])*(\s[^>]*)?(>|$))/gi;
-
-			var pattern = new RegExp('(<\\?[' + tags + ']*(\\s[^>]*)?\\?(>|$)|<!\\[[' + tags + ']*\\[|\\]\\]>|<!DOCTYPE[^>]*?(>|$)|<\\!\\-\\-[\\s\\S]*?(\\-\\->|$)|<[' + tags + '\\?\\!\\/]([' + tags + '\\_\\:\\.])*(\\s[^>]*)?(>|$))', 'gi');
-
-			return str.replace(pattern, "");
-		}
-
-		/**
-  * Removes html tags
-  * @param String str
-  */
-		, strToNickname: function strToNickname(str, prefix) {
-			prefix || (prefix = '@');
-
-			return prefix + str;
-		}
-
-		/**
-  * link show more
-  * @param Object options
-  */
-		, showMore: function showMore(options) {
-
-			options || (options = {});
-
-			var defaults = {
-				'parentDelegate': document,
-				'container': '.container-more',
-				'maxlen': 150,
-				'toggle': false
-
-			},
-			    settings = {};
-
-			settings = $.extend({}, defaults, options);
-			var $container = '',
-			    $parentDeleg = '',
-			    $wrapperMore = '',
-			    fullContent = '',
-			    trunk = '';
-
-			if ($.prototype.isPrototypeOf(settings.container)) {
-				$container = settings.container;
-			} else {
-				$container = $(settings.container);
-			}
-
-			if ($container.find('.wrapper-more').length) return;
-
-			$container.wrapInner('<div class="wrapper-more"></div>');
-			$wrapperMore = $container.find('.wrapper-more');
-
-			var $moreLink = $('<a href="#" class="link-more">').text('Ver más');
-			var $lessLink = $('<a href="#" class="link-less">').text('Ver menos');
-
-			$moreLink.appendTo($container);
-			$lessLink.appendTo($container);
-
-			fullContent = $wrapperMore.html();
-
-			if ($wrapperMore.text().length > settings.maxlen) {
-
-				trunk = $wrapperMore.text().slice(0, settings.maxlen) + "...";
-				$wrapperMore.text(trunk);
-			}
-
-			$moreLink.click(function (event) {
-				event.stopPropagation();
-				event.preventDefault();
-				$wrapperMore.html(fullContent);
-				$moreLink.hide();
-				$lessLink.show();
-			});
-
-			$lessLink.click(function (event) {
-				event.stopPropagation();
-				event.preventDefault();
-				$wrapperMore.text(trunk);
-				$moreLink.show();
-				$lessLink.hide();
-			});
-
-			if ($wrapperMore.text().length < settings.maxlen) {
-
-				$moreLink.hide();
-				$lessLink.hide();
-				return;
-			}
-
-			$moreLink.show();
-			$lessLink.hide();
-		}
-		/**
-  * link show more
-  * @param Object options
-  */
-		, getCsrf: function getCsrf() {
-
-			var csrf = {};
-
-			return csrf = {
-				getCookie: function getCookie(name) {
-					var cookieValue = null;
-					if (document.cookie && document.cookie != '') {
-						var cookies = document.cookie.split(';');
-						for (var i = 0; i < cookies.length; i++) {
-							var cookie = jQuery.trim(cookies[i]);
-							// Does this cookie string begin with the name we want?
-							if (cookie.substring(0, name.length + 1) == name + '=') {
-								cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
-								break;
-							}
-						}
-					}
-					return cookieValue;
-				},
-				sameOrigin: function sameOrigin(url) {
-					// url could be relative or scheme relative or absolute
-					var host = document.location.host; // host + port
-					var protocol = document.location.protocol;
-					var sr_origin = '//' + host;
-					var origin = protocol + sr_origin;
-					// Allow absolute or scheme relative URLs to same origin
-					return url == origin || url.slice(0, origin.length + 1) == origin + '/' || url == sr_origin || url.slice(0, sr_origin.length + 1) == sr_origin + '/' ||
-					// or any other URL that isn't scheme relative or absolute i.e relative.
-					!/^(\/\/|http:|https:).*/.test(url);
-				},
-				safeMethod: function safeMethod(method) {
-					return (/^(GET|HEAD|OPTIONS|TRACE)$/.test(method)
-					);
-				}
-			};
-		}
-
-		/**
-  * Check session app
-  * @param { redirect } the boolean to action redirect
-  */
-		, checkSession: function checkSession(redirect) {
-			redirect = redirect === undefined ? true : redirect;
-			var login_tp = $('meta[name="login-tp"]').attr('content');
-
-			if (parseInt(login_tp) === 1) {
-				return true;
-			}
-
-			if (redirect === true) {
-				this.redirect();
-			}
-			return false;
-		}
-
-		/**
-  * get platform stata
-  * @param String state
-  */
-		, getState: function getState(state) {
-
-			switch (state) {
-				case 'progress':
-					return 1;
-				case 'review':
-					return 2;
-				case 'cancelled':
-					return 3;
-				case 'live':
-					return 4;
-				case 'correction':
-					return 5;
-				case 'confirm':
-					return 6;
-				case 'confirmed':
-					return 7;
-				case 'active':
-					return 8;
-				case 'inactive':
-					return 9;
-				case 'feedback':
-					return 10;
-				case 'complete':
-					return 11;
-				case 'qualified':
-					return 12;
-				case 'removed':
-					return 13;
-				case 'pending':
-					return 14;
-				case 'evaluated':
-					return 15;
-				case 'closed':
-					return 16;
-				default:
-					return 'Not state identified';
-			}
-		}
-
-		/**
-  * get platform stata
-  * @param String orientation
-  */
-		, getOrientation: function getOrientation(orientation) {
-
-			switch (orientation) {
-				case 'internal':
-					return 1;
-				case 'external':
-					return 2;
-				default:
-					return 'Not orientation identified';
-			}
-		}
-
-		/**
-  * get param (Default values)
-  */
-		, dv: function dv() {
-
-			return {
-				'avatar': 'http://static.tuproyecto.com/images/svg/no-user-image.svg'
-			};
-		}
-
-		/**
-  * reload social buttons share
-  */
-		, renderSocialBtns: function renderSocialBtns() {
-			// Render twitter button share
-			if (window.twttr && window.twttr.widgets) {
-				window.twttr.widgets.load();
-			}
-			// Render facebook button share
-			if (window.FB && window.FB.XFBML) {
-				window.FB.XFBML.parse();
-			}
-			// Render linkedin button share
-			if (window.IN && typeof window.IN.parse == 'function') {
-				window.IN.parse();
-			}
-		}
-
-		/**
-  * set max length in a string
-  * @param String str
-  * @param Number maxlength
-  * @return String strTrunk
-  */
-		, maxLen: function maxLen(str, maxlength, strCont) {
-
-			if ({}.toString.call(str).slice(8, -1) !== 'String') return false;
-
-			maxlength || (maxlength = str.length);
-			strCont || (strCont = '...');
-
-			var strTrunk = str.slice(0, maxlength);
-
-			if (str.length != strTrunk.length) {
-				strTrunk += '...';
-			}
-
-			return strTrunk;
-		}
-
-		/**
-  * validate type file of attached
-  * @param Numeric cod_type_attached
-  * @return String inDoc
-  */
-		, codInDoc: function codInDoc(cod_type_attached) {
-
-			var inDoc = _.findIndex(window._tp.inDocs, function (value, index, list) {
-
-				var typeFile = _.findKey(window._tp.getTypeAttached, function (v, k, o) {
-					return v == cod_type_attached;
-				});
-
-				return typeFile == value;
-			});
-
-			return inDoc;
-		}
-
-		/**
-  * Format time
-  * @param Numeric timeInSeconds
-  * @return String
-  */
-		, formatTime: function formatTime(timeInSeconds) {
-
-			var sec_numb = parseInt(timeInSeconds);
-			var hours = Math.floor(sec_numb / 3600);
-			var minutes = Math.floor((sec_numb - hours * 3600) / 60) + hours * 60;
-			var seconds = sec_numb - hours * 3600 - minutes * 60;
-
-			if (seconds < 10) {
-				seconds = "0" + seconds;
-			}
-			return minutes + ':' + seconds;
-		}
-
-		/**
-  * get cookies
-  * @param String name
-  * @return Mix cookieValue
-  */
-		, getCookie: function getCookie(name) {
-			var cookieValue = null;
-
-			if (document.cookie && document.cookie != '') {
-				var cookies = document.cookie.split(';');
-				for (var i = 0; i < cookies.length; i++) {
-					var cookie = jQuery.trim(cookies[i]);
-					// Does this cookie string begin with the name we want?
-					if (cookie.substring(0, name.length + 1) == name + '=') {
-						cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
-						break;
-					}
-				}
-			}
-			return cookieValue;
-		}
-
-		/**
-  * get cookies as object
-  * @param String name
-  * @return Object list
-  */
-		, parseCookies: function parseCookies(cookies) {
-			cookies || (cookies = document.cookie);
-
-			var list = {};
-
-			cookies && cookies.split(';').forEach(function (cookie) {
-				var parts = cookie.split('=');
-				list[parts.shift().trim()] = decodeURI(parts.join('='));
-			});
-
-			return list;
-		}
-
-		/**
-  * validate math expressions
-  * @param String optsFun
-  * @return Array matchesFun
-  */
-		, validateMathExpressions: function validateMathExpressions(optsFun) {
-
-			var patt = /((p\d+)?[xy]?\d+)|(\s*[\+\-\*\/]\s*)|(\((\(?(p\d+)?[xy]?\d+(\s*[\+\-\*\/]\s*(p\d+)?([xy]?\d+)?)+\)?)+\))/g,
-			    pattValid = /\(?(\(?(p\d+)?([xy]?\d+)?((\s*[\+\-\*\/]\s*)(p\d+)?([xy]?\d+)?)+\)?)+\)?/g,
-			    matchesFun = [];
-
-			// If the function expression is valid
-			if (pattValid.test(optsFun)) {
-
-				matchesFun = optsFun.match(patt);
-
-				_.each(matchesFun, function (matchCal, index) {
-
-					if (/^\(.+\)$/.test(matchCal)) {
-						matchesFun[index] = this.validateMathExpressions(matchCal.replace(/^\(|\)$/, ''));
-					}
-				}.bind(this));
-			}
-
-			return matchesFun;
-		}
-
-		/**
-  * calculate average stars
-  * @param average Number|String
-  * @return Number 0 - 5
-  */
-		, inStar: function inStar(average) {
-			average = parseFloat(average);
-
-			if (average >= 4.3 && average <= 5) return 5;
-			if (average >= 3.3 && average <= 4.2) return 4;
-			if (average >= 2.3 && average <= 3.2) return 3;
-			if (average >= 1.3 && average <= 2.2) return 2;
-			if (average >= 0.3 && average <= 1.2) return 1;
-
-			return 0;
-		}
-
-		/**
-  * calculate average stars
-  * @param average Number|String
-  * @return Number 0 - 5
-  */
-		, inStarHalf: function inStarHalf(average) {
-			average = parseFloat(average);
-
-			if (average >= 4.3 && average < 4.8) return 5;
-			if (average >= 3.3 && average < 3.8) return 4;
-			if (average >= 2.3 && average < 2.8) return 3;
-			if (average >= 1.3 && average < 1.8) return 2;
-			if (average >= 0.3 && average < 0.8) return 1;
-
-			return 0;
-		}
-	};
-
-	return Misc;
+                var mom = moment(args.duration).format('mm:ss');
+
+                if (args.duration < args.limit) {
+
+                    clearInterval(counter);
+
+                    if (args.callback !== null) {
+
+                        args.callback.call();
+                    }
+
+                    return;
+                }
+
+                $(args.selector).text(mom);
+            }
+        },
+
+        showNotification: function showNotification(type, message, time) {
+
+            var div = $('<div>'),
+                span = $('<span>'),
+                elmIcon = $('<i>');
+
+            span.html(message);
+
+            div.addClass('global-notification');
+            div.addClass(type); //error, success, warning, info
+            div.css('display', 'none');
+            div.append(elmIcon);
+            div.append(span);
+
+            $('body').append(div);
+            $('.global-notification').fadeIn();
+
+            // $( '.global-notification' ).removeClass( 'error, success, warning, info' );
+            // $( '.global-notification' ).addClass( type );
+            // $( '.global-notification' ).text( message );
+            // $( '.global-notification' ).fadeIn();
+
+            this.closeOnClickOut(div[0], true);
+
+            if (time != 0) {
+                setTimeout(function () {
+                    $('.global-notification').fadeOut('normal', function () {
+                        $(this).remove();
+                    });
+                }, time);
+                return;
+            }
+        }
+
+        /**
+        * validates if object is empty
+        *
+        */
+        , isEmptyObject: function isEmptyObject(obj) {
+
+            // Speed up calls to hasOwnProperty
+            var hasOwnProperty = Object.prototype.hasOwnProperty;
+
+            // null and undefined are "empty"
+            if (obj == null) return true;
+
+            // Assume if it has a length property with a non-zero value
+            // that that property is correct.
+            if (obj.length && obj.length > 0) return false;
+            if (obj.length === 0) return true;
+
+            // Otherwise, does it have any properties of its own?
+            // Note that this doesn't handle
+            // toString and toValue enumeration bugs in IE < 9
+            for (var key in obj) {
+                if (hasOwnProperty.call(obj, key)) return false;
+            }
+
+            return true;
+        }
+
+        /**
+        * Hides an element when it is clicked outiside
+        * @param { string } string for the jQuery selector like: ".my-class"
+        * @return { null }
+        */
+        , closeOnClickOut: function closeOnClickOut(selector, remove, callback) {
+
+            if (typeof remove == 'undefined') ;
+            remove = false;
+
+            $(document).mouseup(function (e) {
+
+                if (!$(selector).is(":visible")) {
+                    return;
+                }
+
+                if ($(selector).has(e.target).length === 0) {
+
+                    if (remove) {
+                        $(selector).fadeOut('normal', function () {
+                            $(this).remove();
+                        });
+                    } else {
+                        $(selector).fadeOut();
+                    }
+                    if (callback != null) {
+                        callback.call();
+                    }
+                }
+            });
+        }
+
+        /**
+        * Sets dots in numbers
+        *
+        * @param { numeric } the number to be changed
+        * @return { string } the number with dots
+        *
+        */
+        , numberDots: function numberDots(num) {
+
+            var number = new String(num);
+
+            var result = '';
+
+            while (number.length > 3) {
+
+                result = '.' + number.substr(number.length - 3) + result;
+
+                number = number.substring(0, number.length - 3);
+            }
+
+            result = number + result;
+
+            return result;
+        }
+
+        /**
+        * Clear all window intervals started previously
+        *
+        */
+        , clearAllIntervals: function clearAllIntervals() {
+
+            var interval_id = window.setInterval("", 9999);
+            // Get a reference to the last interval +1
+            for (var i = 1; i < interval_id; i++) {
+                window.clearInterval(i);
+            }
+        }
+
+        /**
+        * Show modal window and render a template, runs a callback function too
+        *
+        * @param { object } configuration object {
+               @param { string } modal header title
+            , @param { string } html content
+            , @param { numeric } width
+            , @param { numeric } height
+            , @param { function } a callback function to be called after show
+        }
+        *
+        */
+        , showModalWindow: function showModalWindow(config) {
+            // console.log( config );
+
+            if (!{}.toString.call(config).slice(8, -1) === 'Object') return;
+
+            var modalHtml = '<div class="modal-over-screen"></div><div class="box-modal-single">';
+            modalHtml += '<a href="../images" class="close-modal-button"></a>';
+            if (_typeof(config.title) != undefined) {
+                modalHtml += '<h4 class="title-modal-single">' + config.title + '</h4>';
+            }
+            modalHtml += '<div class="content-modal-single">' + config.content + '</div>';
+            modalHtml += '</div>';
+
+            $('body ').append(modalHtml);
+
+            //estilos a la ventana modal
+            $('.box-modal-pqr').css({
+                'display': 'none',
+                'position': 'fixed',
+                'z-index': '99999',
+                'left': '50%',
+                'top': '50%',
+                'width': config.width - 28,
+                'height': config.height - 28,
+                'margin-left': '-' + config.width / 2 + 'px',
+                'margin-top': '-' + config.height / 2 + 'px'
+            });
+
+            //estilos a la pantalla negra de fondo
+            $('.modal-over-screen').css({
+                'display': 'none',
+                'position': 'fixed',
+                'top': '0',
+                'left': '0',
+                'width': '100%',
+                'height': '100%',
+                'z-index': '9999',
+                'background-color': 'rgba(0, 0, 0, 0.5)',
+                'color': '#FFF'
+            });
+
+            //estilos a el contenido que se le pasa
+            $('.content-modal-pqr').css({
+                'width': '100%',
+                'height': '100%'
+            });
+
+            $('.titulo-modal-pqr').css({
+                'text-align': 'left',
+                'margin': '0px',
+                'padding': '0px',
+                'font-family': 'Open Sans',
+                'font-style': 'italic',
+                'font-weight': 'bold',
+                'font-size': '16px',
+                'color': '#E02229'
+            });
+
+            $('.modal-over-screen').fadeIn();
+            $('.box-modal-pqr').fadeIn();
+
+            this.closeModalWindow();
+
+            // runs a callback after show
+            if (typeof callback != 'undefined') {
+                callback.call();
+            }
+        }
+
+        /**
+        * Close modal window
+        *
+        */
+        , closeModalWindow: function closeModalWindow() {
+
+            var callback_remove = function callback_remove() {
+                $(this).remove();
+            };
+
+            $(document).ready(function () {
+
+                $('body').delegate('.close-modal-button', 'click', function (e) {
+
+                    e.preventDefault();
+
+                    $('.content-modal-pqr').html('');
+                    $('.modal-over-screen').fadeOut('normal', callback_remove);
+                    $('.box-modal-pqr').fadeOut('normal', callback_remove);
+                });
+
+                $('body').delegate('.modal-over-screen', 'click', function (e) {
+
+                    $('.content-modal-pqr').html('');
+                    $('.modal-over-screen').fadeOut('normal', callback_remove);
+                    $('.box-modal-pqr').fadeOut('normal', callback_remove);
+                });
+            });
+
+            // Esc key press
+            $(document).keyup(function (e) {
+
+                var keyCode = e.which || e.keyCode;
+
+                if (keyCode == 27) {
+                    $('.content-modal-pqr').html('');
+                    $('.modal-over-screen').fadeOut('normal', callback_remove);
+                    $('.box-modal-pqr').fadeOut('normal', callback_remove);
+                }
+            });
+        }
+
+        /**
+        * Close modal window
+        *
+        */
+        , _closeModalWindow: function _closeModalWindow() {
+
+            $('.box-modal-pqr .body').html('');
+            $('.modal-over-screen').fadeOut();
+            $('.box-modal-pqr').fadeOut();
+        }
+
+        /**
+        *
+        *
+        */
+        , htmlEntities: function htmlEntities(str) {
+            return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        /**
+        * Parse a json string to JS format
+        *
+        */
+        , jsonToObject: function jsonToObject(text) {
+
+            text = text.replace(/'/g, '"');
+
+            var object = JSON.parse(text, function (key, value) {
+                var type;
+                if (value && (typeof value === 'undefined' ? 'undefined' : _typeof(value)) === 'object') {
+                    type = value.type;
+                    if (typeof type === 'string' && typeof window[type] === 'function') {
+                        return new window[type](value);
+                    }
+                }
+                return value;
+            });
+
+            return object;
+        }
+
+        /**
+        * Gets any elements from array in random and withot repeat
+        *
+        * @param { array } array of elements
+        * @param { numeric } number of items to be get
+        *
+        *
+        */
+        , randomFrom: function randomFrom(array, n) {
+            var at = 0;
+            var tmp,
+                current,
+                top = array.length;
+
+            if (top) while (--top && at++ < n) {
+                current = Math.floor(Math.random() * (top - 1));
+                tmp = array[current];
+                array[current] = array[top];
+                array[top] = tmp;
+            }
+
+            return array.slice(-n);
+        }
+
+        /**
+        * Customize some functions from Date
+        *
+        */
+        , customizeDate: function customizeDate() {
+
+            Date.prototype.getHoursTwoDigits = function () {
+                var retval = this.getHours();
+                if (retval < 10) {
+                    return "0" + retval.toString();
+                } else {
+                    return retval.toString();
+                }
+            };
+
+            Date.prototype.getMinutesTwoDigits = function () {
+                var retval = this.getMinutes();
+                if (retval < 10) {
+                    return "0" + retval.toString();
+                } else {
+                    return retval.toString();
+                }
+            };
+        }
+
+        /**
+        * Redirect to an specific url or refresh the page
+        * @param { string } the url to be redirect to
+        *
+        */
+        , redirect: function redirect(url) {
+            if (url != undefined && url != '' && this.isUrl(url)) {
+                window.location = url;
+            } else {
+                window.location.reload();
+            }
+        }
+
+        /**
+            * random array
+            *
+            * @param { Array } the number to be changed
+            * @return { Array } the number with dots
+            *
+            */
+        , shuffle: function shuffle(array) {
+            var j, temp;
+            for (var i = array.length - 1; i > 0; i--) {
+                j = Math.floor(Math.random() * (i + 1));
+                temp = array[i];
+                array[i] = array[j];
+                array[j] = temp;
+            }
+            return array;
+        }
+
+        /**
+        * metodo rtrim como el del lenguaje php
+        */
+        , rtrim: function rtrim(str, filter) {
+
+            if (str === null || str === undefined) return str;
+
+            filter || (filter = '\\s|\\&nbsp;');
+
+            var pattern = new RegExp('(' + filter + ')*$', 'g');
+            return str.toString().replace(pattern, "");
+        }
+
+        /**
+        * metodo ltrim como el del lenguaje php
+        */
+        , ltrim: function ltrim(str, filter) {
+
+            if (str === null || str === undefined) return str;
+
+            filter || (filter = '\\s|\\&nbsp;');
+
+            var pattern = new RegExp('^(' + filter + ')*', 'g');
+            return str.toString().replace(pattern, "");
+        }
+
+        /**
+        * metodo trim como el del lenguaje php
+        */
+        , trim: function trim(str, filter) {
+
+            filter || (filter = '\\s|\\&nbsp;');
+            return this.ltrim(this.rtrim(str, filter), filter);
+        }
+
+        /**
+        * validate the urls
+        */
+        , isUrl: function isUrl(str) {
+
+            // var patt = /^(http[s]?:\/\/(www\.)?|ftp:\/\/(www\.)?|www\.){1}([0-9A-Za-z-\.@:%_\+~#=]+)+\.[a-zA-Z]{2,3}(\/([^\n\r\s])*)?(\?([^\n\r\s])*)?/i;
+            var patt = /^(http[s]?:\/\/(www\.)?|ftp:\/\/(www\.)?|www\.){1}([0-9A-Za-z-\.@:%_\+~#=]+)+(\/(.)*)?(\?(.)*)?/i;
+
+            return patt.test(str);
+        }
+
+        /**
+         * extrac the urls
+         */
+        , pullUrl: function pullUrl(str) {
+
+            var patt = /((http[s]?:\/\/(www\.)?|ftp:\/\/(www\.)?|www\.){1}([0-9A-Za-z-\.@:%_\+~#=]+)+\.[a-zA-Z]{2,3}(\/([^\n\r\s])*)?(\?([^\n\r\s])*)?)/gi;
+
+            var _return = patt.exec(str);
+
+            if ({}.toString.call(_return).slice(8, -1) === 'Array') return _return[0];
+
+            return _return;
+        }
+
+        /**
+         * wrap url to a link element
+         */
+        , urlWrapLink: function urlWrapLink(str) {
+
+            var patt = /((http[s]?:\/\/(www\.)?|ftp:\/\/(www\.)?|www\.){1}([0-9A-Za-z-\.@:%_\+~#=]+)+\.[a-zA-Z]{2,3}(\/([^\n\r\s])*)?(\?([^\n\r\s])*)?)/gi;
+
+            return str.replace(patt, '<a href="$&" target="_blank">$&</a>');
+        }
+
+        /**
+         * Sets a loading spinner in a box
+         * @param { selector } String|Object Selector jQuery
+         * @param { text } String Message of alert
+         */
+        , setSpinner: function setSpinner(selector, text) {
+            text || (text = '');
+            if (!selector) return;
+
+            var $spinner = $(selector).find('.wrapper-spinner').length ? $(selector).find('.wrapper-spinner') : $('<div class="wrapper-spinner">');
+
+            $spinner.html('<div class="inner-spinner"><div class="loader">Loading...</div></div>');
+            if (text.length) {
+                $spinner.find('> .inner-spinner').prepend('<p>' + text + '</p>');
+            }
+
+            // attach the spinner to the selector
+            $spinner.appendTo(selector);
+
+            $spinner.each(function (index, elm) {
+
+                $parent = $(elm).parent();
+                var parentWidth = $parent.outerWidth(true);
+                var parentHeight = $parent.outerHeight(true);
+
+                $(elm).css({
+                    'display': 'block',
+                    'position': 'absolute',
+                    'opacity': '0.99',
+                    'top': '0px',
+                    'left': '0px',
+                    'width': parentWidth,
+                    'min-height': '30px',
+                    'height': '100%',
+                    'z-index': '99'
+                }).find('.inner-spinner').css({
+                    'display': 'block',
+                    'position': 'absolute',
+                    'top': '50%',
+                    'left': '50%',
+                    'margin-left': function marginLeft(dim) {
+                        return '-' + $(this).outerWidth(true) / 2 + 'px';
+                    },
+                    'margin-top': function marginTop(dim) {
+                        return '-' + $(this).outerHeight(true) / 2 + 'px';
+                    }
+                }).end().parent().css({
+                    'position': function position(indx, pos) {
+
+                        var posUp = pos;
+                        if (posUp == 'static') posUp = 'relative';
+                        return posUp;
+                    },
+                    'min-height': function minHeight(dim) {
+                        return $(elm).css('min-height');
+                    }
+                });
+            });
+        }
+
+        /**
+         * Removes the loading spinner and trigger a callback
+         * @param { time } Integer timeout
+         * @param { callback } Function
+         * @param { wrap } String|Object wrapper jQuery element
+         * @return { type } return description
+         */
+        , removeSpinner: function removeSpinner(options) {
+
+            options || (options = {});
+
+            var defaults = {
+                'time': 0,
+                'callback': null,
+                'wrap': 'body',
+                'direct': false
+            },
+                settings = {};
+
+            settings = $.extend({}, defaults, options);
+
+            var selector = settings.direct && settings.wrap ? '> .wrapper-spinner' : '.wrapper-spinner',
+                $selector = null;
+
+            //Remove spinner of parent element if wrap is passed
+            if ($.prototype.isPrototypeOf(settings.wrap)) {
+                $selector = settings.wrap.find(selector);
+            } else if (settings.wrap) {
+                $selector = $(settings.wrap).find(selector);
+            } else {
+                $selector = $(selector);
+            }
+
+            setTimeout(function () {
+
+                $selector.remove();
+                if ({}.toString.call(settings.callback).slice(8, -1) === 'Function') settings.callback.call();
+            }, settings.time);
+
+            return;
+        }
+
+        /**
+        * convierte por el momento links de youtube a url embed
+        * @param { String } url video
+        * @return { String } url video embed
+        */
+        , convertVideoEmbed: function convertVideoEmbed(urlVideo, type) {
+            urlVideo = this.trim(urlVideo);
+            type || (type = 'default');
+            var isVideo = false;
+
+            if (!this.isUrl(urlVideo)) {
+                return '';
+            }
+
+            var patt = null;
+            var convertVideo = {
+                'youtube': function youtube(type) {
+                    patt = /watch\?v\=/gi;
+
+                    switch (type.toLowerCase()) {
+                        case 'videoid':
+                            patt = /^(http[s]?:\/\/(www\.)?|ftp:\/\/(www\.)?|www\.){1}youtube\.com\/(watch\?v=|v\/|embed\/)/i;
+                            break;
+
+                        case 'watch':
+                            patt = /(v\/|u\/\w\/|embed\/|\&v=)/gi;
+                            break;
+
+                        case 'embed':
+                            patt || (patt = patt);
+                            break;
+
+                        default:
+                            patt = '';break;
+                    }
+
+                    var typeEmbed = {
+                        'embed': 'embed/',
+                        'swfobject': 'v/',
+                        'videoid': '',
+                        'default': 'embed/',
+                        'watch': 'watch?v='
+                    };
+
+                    urlVideo = urlVideo.replace(patt, typeEmbed[type]);
+                },
+                'youtu.be': function youtuBe(type) {
+                    patt = /^http[s]?:\/\/youtu\.be\/([\w]+)/gi;
+
+                    switch (type.toLowerCase()) {
+                        case 'videoid':
+                            patt = /^(http[s]?:\/\/youtu\.be\/)/gi;
+                            break;
+
+                        case 'embed':
+                            patt || (patt = patt);
+                            break;
+
+                        default:
+                            patt = '';break;
+                    }
+
+                    var typeEmbed = {
+                        'embed': 'https://www.youtube.com/embed/$1',
+                        'swfobject': 'https://www.youtube.com/v/$1',
+                        'videoid': '',
+                        'default': 'https://www.youtube.com/embed/$1',
+                        'watch': 'https://www.youtube.com/watch?v=$1'
+                    };
+
+                    urlVideo = urlVideo.replace(patt, typeEmbed[type]);
+                },
+                'vimeo': function vimeo(type) {},
+                'default': function _default(type) {/*urlVideo = false;*/}
+            };
+
+            $.each(convertVideo, function (index, value) {
+
+                if (urlVideo.search(index) !== -1) {
+                    convertVideo[index](type);
+                    isVideo = true;
+                }
+            });
+
+            if (!isVideo) {
+                convertVideo['default'](type);
+            }
+
+            return urlVideo;
+        }
+        /**
+        * formatear fecha a lenguaje humano
+        * @param { Object | String } date
+        * @return { String } date formate
+        */
+        , formatDateSpanish: function formatDateSpanish(fecha, mark) {
+
+            // var reg = /^\d{4}\-\d{2}\-\d{2}\s\d{2}\:\d{2}:\d{2}$/;
+            //  reg.test( fecha );
+
+            if (typeof mark == 'undefined') mark = false;
+
+            var dayNames = ["Domingo", "Lunes", "Martes", "Miercoles", "Jueves", "Viernes", "Sabado"],
+                monthNames = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+
+            if (!fecha instanceof Date) return false;
+
+            var curr_date = fecha.getDate();
+            var curr_month = fecha.getMonth();
+            var curr_year = fecha.getFullYear();
+
+            var strReturn = monthNames[curr_month] + ' ' + curr_date + ' de ' + curr_year;
+
+            if (mark) {
+
+                var date_day = curr_date,
+                    date_month = curr_month + 1,
+                    date_year = curr_year;
+
+                if (date_day.length == 1) date_day = '0' + date_day;
+
+                if (date_month.length == 1) date_month = '0' + date_month;
+
+                strReturn = date_year + '-' + date_month + '-' + date_day;
+            }
+
+            return strReturn;
+        }
+
+        /**
+        * Build URI with route and base url
+        */
+        , urlFull: function urlFull(route) {
+
+            if (!this.isUrl(document.url) || this.isUrl(route)) return route;
+
+            route || (route = '');
+            var patt = /^\//;
+            patt.test(route) || (route = '/' + route);
+
+            return document.url + route;
+        }
+
+        /**
+        * Show Alert box
+        * @param Object options
+        */
+        , showAlertBox: function showAlertBox(options) {
+
+            options || (options = {});
+
+            var defaults = {
+                'text': '',
+                'wrapper': 'body',
+                'type': '',
+                'close': true,
+                'closeTime': 0,
+                'speedOpen': 'slow',
+                'speedClose': 'slow'
+            },
+                settings = {};
+
+            settings = $.extend({}, defaults, options);
+
+            var $alertBox = $('<div>'),
+                contentHtml = '<i class="fa icon-alert"></i><span>' + settings.text + '</span>';
+
+            $alertBox.attr({ 'class': 'alert-box-tp', 'tabindex': 0, 'data-alert': '' }).css({ 'display': 'none' }).addClass(settings.type);
+
+            if (settings.close) contentHtml += '<a href="#" class="close">&times;</a>';
+
+            $alertBox.html(contentHtml);
+
+            //comprobar si ya existe la alerta en el elemento wrapper
+            if ($(settings.wrapper).find('> .alert-box-tp').length) {
+                $alertBox = $(settings.wrapper).find('> .alert-box-tp');
+                $alertBox.find('> span').html(settings.text).end().addClass(settings.type).slideDown(settings.speedOpen);
+            } else {
+                $(settings.wrapper).prepend($alertBox);
+                $alertBox.slideDown(settings.speedOpen);
+            }
+
+            if (settings.closeTime > 0 && $.isNumeric(settings.closeTime)) {
+                $alertBox.delay(settings.closeTime).slideUp(settings.speedClose);
+            }
+
+            $alertBox.foundation('alert', 'reflow');
+        }
+
+        /**
+        * Anchor with animation
+        * @param Object options
+        */
+        , anchorJumpTo: function anchorJumpTo(options) {
+
+            options || (options = {});
+
+            var defaults = {
+                'parentDelegate': 'body',
+                'anchorLink': '',
+                'duration': 500,
+                'easing': 'swing',
+                'complete': null,
+                'gutter': 0,
+                'activation': false
+            },
+                settings = {};
+
+            settings = $.extend({}, defaults, options);
+            var $parentDeleg = '';
+
+            if ($.prototype.isPrototypeOf(settings.parentDelegate)) {
+                $parentDeleg = settings.parentDelegate;
+            } else {
+                $parentDeleg = $(settings.parentDelegate);
+            }
+
+            $parentDeleg.on('click', settings.anchorLink, function (event) {
+                event.preventDefault();
+                // event.stopPropagation();
+                $target = $($(this).attr("href"));
+
+                if (navigator.userAgent.match(/(iPod|iPhone|iPad|Android)/)) {
+                    window.scrollTo(0, $target.offset().top + settings.gutter); // first value for left offset, second value for top offset
+                } else {
+
+                    $("html, body").animate({
+                        scrollTop: $target.offset().top + settings.gutter + "px"
+                    }, {
+                        duration: settings.duration,
+                        easing: settings.easing,
+                        complete: settings.complete
+                    });
+                }
+
+                if (settings.activation) {
+                    $parentDeleg.find(settings.anchorLink).parent().removeClass('active');
+                    $(this).parent().addClass('active');
+                }
+            });
+        }
+
+        /**
+        * Parse String True or false to Boolean value
+        * @param String str
+        */
+        , strToBool: function strToBool(str) {
+
+            return (/^(true|1)$/i.test(str.toString())
+            );
+        }
+
+        /**
+        * Removes html tags
+        * @param String str
+        */
+        , stripTags: function stripTags(str, tags) {
+
+            tags || (tags = 'a-z0-9');
+            if (str === null || str === undefined) return str;
+
+            // var pattern = /(<\?[a-z]*(\s[^>]*)?\?(>|$)|<!\[[a-z]*\[|\]\]>|<!DOCTYPE[^>]*?(>|$)|<\!\-\-[\s\S]*?(\-\->|$)|<[a-z\?\!\/]([a-z0-9\_\:\.])*(\s[^>]*)?(>|$))/gi;
+
+            var pattern = new RegExp('(<\\?[' + tags + ']*(\\s[^>]*)?\\?(>|$)|<!\\[[' + tags + ']*\\[|\\]\\]>|<!DOCTYPE[^>]*?(>|$)|<\\!\\-\\-[\\s\\S]*?(\\-\\->|$)|<[' + tags + '\\?\\!\\/]([' + tags + '\\_\\:\\.])*(\\s[^>]*)?(>|$))', 'gi');
+
+            return str.replace(pattern, "");
+        }
+
+        /**
+        * Removes html tags
+        * @param String str
+        */
+        , strToNickname: function strToNickname(str, prefix) {
+            prefix || (prefix = '@');
+
+            return prefix + str;
+        }
+
+        /**
+        * link show more
+        * @param Object options
+        */
+        , showMore: function showMore(options) {
+
+            options || (options = {});
+
+            var defaults = {
+                'parentDelegate': document,
+                'container': '.container-more',
+                'maxlen': 150,
+                'toggle': false
+
+            },
+                settings = {};
+
+            settings = $.extend({}, defaults, options);
+            var $container = '',
+                $parentDeleg = '',
+                $wrapperMore = '',
+                fullContent = '',
+                trunk = '';
+
+            if ($.prototype.isPrototypeOf(settings.container)) {
+                $container = settings.container;
+            } else {
+                $container = $(settings.container);
+            }
+
+            if ($container.find('.wrapper-more').length) return;
+
+            $container.wrapInner('<div class="wrapper-more"></div>');
+            $wrapperMore = $container.find('.wrapper-more');
+
+            var $moreLink = $('<a href="#" class="link-more">').text('Ver más');
+            var $lessLink = $('<a href="#" class="link-less">').text('Ver menos');
+
+            $moreLink.appendTo($container);
+            $lessLink.appendTo($container);
+
+            fullContent = $wrapperMore.html();
+
+            if ($wrapperMore.text().length > settings.maxlen) {
+
+                trunk = $wrapperMore.text().slice(0, settings.maxlen) + "...";
+                $wrapperMore.text(trunk);
+            }
+
+            $moreLink.click(function (event) {
+                event.stopPropagation();
+                event.preventDefault();
+                $wrapperMore.html(fullContent);
+                $moreLink.hide();
+                $lessLink.show();
+            });
+
+            $lessLink.click(function (event) {
+                event.stopPropagation();
+                event.preventDefault();
+                $wrapperMore.text(trunk);
+                $moreLink.show();
+                $lessLink.hide();
+            });
+
+            if ($wrapperMore.text().length < settings.maxlen) {
+
+                $moreLink.hide();
+                $lessLink.hide();
+                return;
+            }
+
+            $moreLink.show();
+            $lessLink.hide();
+        }
+        /**
+        * link show more
+        * @param Object options
+        */
+        , getCsrf: function getCsrf() {
+
+            var csrf = {};
+
+            return csrf = {
+                getCookie: function getCookie(name) {
+                    var cookieValue = null;
+                    if (document.cookie && document.cookie != '') {
+                        var cookies = document.cookie.split(';');
+                        for (var i = 0; i < cookies.length; i++) {
+                            var cookie = jQuery.trim(cookies[i]);
+                            // Does this cookie string begin with the name we want?
+                            if (cookie.substring(0, name.length + 1) == name + '=') {
+                                cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                                break;
+                            }
+                        }
+                    }
+                    return cookieValue;
+                },
+                sameOrigin: function sameOrigin(url) {
+                    // url could be relative or scheme relative or absolute
+                    var host = document.location.host; // host + port
+                    var protocol = document.location.protocol;
+                    var sr_origin = '//' + host;
+                    var origin = protocol + sr_origin;
+                    // Allow absolute or scheme relative URLs to same origin
+                    return url == origin || url.slice(0, origin.length + 1) == origin + '/' || url == sr_origin || url.slice(0, sr_origin.length + 1) == sr_origin + '/' ||
+                    // or any other URL that isn't scheme relative or absolute i.e relative.
+                    !/^(\/\/|http:|https:).*/.test(url);
+                },
+                safeMethod: function safeMethod(method) {
+                    return (/^(GET|HEAD|OPTIONS|TRACE)$/.test(method)
+                    );
+                }
+            };
+        }
+
+        /**
+        * Check session app
+        * @param { redirect } the boolean to action redirect
+        */
+        , checkSession: function checkSession(redirect) {
+            redirect = redirect === undefined ? true : redirect;
+            var login_tp = $('meta[name="login-tp"]').attr('content');
+
+            if (parseInt(login_tp) === 1) {
+                return true;
+            }
+
+            if (redirect === true) {
+                this.redirect();
+            }
+            return false;
+        }
+
+        /**
+        * get platform stata
+        * @param String state
+        */
+        , getState: function getState(state) {
+
+            switch (state) {
+                case 'progress':
+                    return 1;
+                case 'review':
+                    return 2;
+                case 'cancelled':
+                    return 3;
+                case 'live':
+                    return 4;
+                case 'correction':
+                    return 5;
+                case 'confirm':
+                    return 6;
+                case 'confirmed':
+                    return 7;
+                case 'active':
+                    return 8;
+                case 'inactive':
+                    return 9;
+                case 'feedback':
+                    return 10;
+                case 'complete':
+                    return 11;
+                case 'qualified':
+                    return 12;
+                case 'removed':
+                    return 13;
+                case 'pending':
+                    return 14;
+                case 'evaluated':
+                    return 15;
+                case 'closed':
+                    return 16;
+                default:
+                    return 'Not state identified';
+            }
+        }
+
+        /**
+        * get platform stata
+        * @param String orientation
+        */
+        , getOrientation: function getOrientation(orientation) {
+
+            switch (orientation) {
+                case 'internal':
+                    return 1;
+                case 'external':
+                    return 2;
+                default:
+                    return 'Not orientation identified';
+            }
+        }
+
+        /**
+        * get param (Default values)
+        */
+        , dv: function dv() {
+
+            return {
+                'avatar': 'http://static.tuproyecto.com/images/svg/no-user-image.svg'
+            };
+        }
+
+        /**
+        * reload social buttons share
+        */
+        , renderSocialBtns: function renderSocialBtns() {
+            // Render twitter button share
+            if (window.twttr && window.twttr.widgets) {
+                window.twttr.widgets.load();
+            }
+            // Render facebook button share
+            if (window.FB && window.FB.XFBML) {
+                window.FB.XFBML.parse();
+            }
+            // Render linkedin button share
+            if (window.IN && typeof window.IN.parse == 'function') {
+                window.IN.parse();
+            }
+        }
+
+        /**
+        * set max length in a string
+        * @param String str
+        * @param Number maxlength
+        * @return String strTrunk
+        */
+        , maxLen: function maxLen(str, maxlength, strCont) {
+
+            if ({}.toString.call(str).slice(8, -1) !== 'String') return false;
+
+            maxlength || (maxlength = str.length);
+            strCont || (strCont = '...');
+
+            var strTrunk = str.slice(0, maxlength);
+
+            if (str.length != strTrunk.length) {
+                strTrunk += '...';
+            }
+
+            return strTrunk;
+        }
+
+        /**
+        * validate type file of attached
+        * @param Numeric cod_type_attached
+        * @return String inDoc
+        */
+        , codInDoc: function codInDoc(cod_type_attached) {
+
+            var inDoc = _.findIndex(window._tp.inDocs, function (value, index, list) {
+
+                var typeFile = _.findKey(window._tp.getTypeAttached, function (v, k, o) {
+                    return v == cod_type_attached;
+                });
+
+                return typeFile == value;
+            });
+
+            return inDoc;
+        }
+
+        /**
+        * Format time
+        * @param Numeric timeInSeconds
+        * @return String
+        */
+        , formatTime: function formatTime(timeInSeconds) {
+
+            var sec_numb = parseInt(timeInSeconds);
+            var hours = Math.floor(sec_numb / 3600);
+            var minutes = Math.floor((sec_numb - hours * 3600) / 60) + hours * 60;
+            var seconds = sec_numb - hours * 3600 - minutes * 60;
+
+            if (seconds < 10) {
+                seconds = "0" + seconds;
+            }
+            return minutes + ':' + seconds;
+        }
+
+        /**
+        * get cookies
+        * @param String name
+        * @return Mix cookieValue
+        */
+        , getCookie: function getCookie(name) {
+            var cookieValue = null;
+
+            if (document.cookie && document.cookie != '') {
+                var cookies = document.cookie.split(';');
+                for (var i = 0; i < cookies.length; i++) {
+                    var cookie = jQuery.trim(cookies[i]);
+                    // Does this cookie string begin with the name we want?
+                    if (cookie.substring(0, name.length + 1) == name + '=') {
+                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                        break;
+                    }
+                }
+            }
+            return cookieValue;
+        }
+
+        /**
+        * get cookies as object
+        * @param String name
+        * @return Object list
+        */
+        , parseCookies: function parseCookies(cookies) {
+            cookies || (cookies = document.cookie);
+
+            var list = {};
+
+            cookies && cookies.split(';').forEach(function (cookie) {
+                var parts = cookie.split('=');
+                list[parts.shift().trim()] = decodeURI(parts.join('='));
+            });
+
+            return list;
+        }
+
+        /**
+        * validate math expressions
+        * @param String optsFun
+        * @return Array matchesFun
+        */
+        , validateMathExpressions: function validateMathExpressions(optsFun) {
+
+            var patt = /((p\d+)?[xy]?\d+)|(\s*[\+\-\*\/]\s*)|(\((\(?(p\d+)?[xy]?\d+(\s*[\+\-\*\/]\s*(p\d+)?([xy]?\d+)?)+\)?)+\))/g,
+                pattValid = /\(?(\(?(p\d+)?([xy]?\d+)?((\s*[\+\-\*\/]\s*)(p\d+)?([xy]?\d+)?)+\)?)+\)?/g,
+                matchesFun = [];
+
+            // If the function expression is valid
+            if (pattValid.test(optsFun)) {
+
+                matchesFun = optsFun.match(patt);
+
+                _.each(matchesFun, function (matchCal, index) {
+
+                    if (/^\(.+\)$/.test(matchCal)) {
+                        matchesFun[index] = this.validateMathExpressions(matchCal.replace(/^\(|\)$/, ''));
+                    }
+                }.bind(this));
+            }
+
+            return matchesFun;
+        }
+
+        /**
+         * calculate average stars
+         * @param average Number|String
+         * @return Number 0 - 5
+         */
+        , inStar: function inStar(average) {
+            average = parseFloat(average);
+
+            if (average >= 4.3 && average <= 5) return 5;
+            if (average >= 3.3 && average <= 4.2) return 4;
+            if (average >= 2.3 && average <= 3.2) return 3;
+            if (average >= 1.3 && average <= 2.2) return 2;
+            if (average >= 0.3 && average <= 1.2) return 1;
+
+            return 0;
+        }
+
+        /**
+         * calculate average stars
+         * @param average Number|String
+         * @return Number 0 - 5
+         */
+        , inStarHalf: function inStarHalf(average) {
+            average = parseFloat(average);
+
+            if (average >= 4.3 && average < 4.8) return 5;
+            if (average >= 3.3 && average < 3.8) return 4;
+            if (average >= 2.3 && average < 2.8) return 3;
+            if (average >= 1.3 && average < 1.8) return 2;
+            if (average >= 0.3 && average < 0.8) return 1;
+
+            return 0;
+        }
+
+        /**
+         * set image by default
+         * @param imgEl Element
+         * @param imgDefault String, image's url
+         */
+        , imageDefault: function imageDefault(imgEl, imgDefault) {
+            imgDefault || (imgDefault = '');
+
+            if (imgEl.getAttribute('src') != imgDefault) {
+                imgEl.setAttribute('src', imgDefault);
+            }
+        }
+    };
+
+    return Misc;
 });
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{}],490:[function(require,module,exports){
+},{}],491:[function(require,module,exports){
 'use strict';
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -80276,7 +80420,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 	}
 }).call(undefined);
 
-},{}],491:[function(require,module,exports){
+},{}],492:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -81018,7 +81162,7 @@ function configGlobalize() {
 }
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../../lang/es/messages.json":518,"../libs/inputmask/dist/inputmask/inputmask.extensions.js":512,"../libs/inputmask/dist/inputmask/inputmask.numeric.extensions.js":514,"../libs/inputmask/dist/inputmask/inputmask.phone.extensions.js":515,"../libs/inputmask/dist/inputmask/jquery.inputmask.js":516,"../libs/wnumb/wNumb.js":517,"./animated":468,"./helpers/misc":489,"cldr-data/supplemental/likelySubtags.json":88,"cldr-data/supplemental/ordinals.json":89,"cldr-data/supplemental/plurals.json":90,"globalize/dist/globalize":189,"globalize/dist/globalize/message":192,"globalize/dist/globalize/plural":194,"path":238,"underscore":462}],492:[function(require,module,exports){
+},{"../../lang/es/messages.json":519,"../libs/inputmask/dist/inputmask/inputmask.extensions.js":513,"../libs/inputmask/dist/inputmask/inputmask.numeric.extensions.js":515,"../libs/inputmask/dist/inputmask/inputmask.phone.extensions.js":516,"../libs/inputmask/dist/inputmask/jquery.inputmask.js":517,"../libs/wnumb/wNumb.js":518,"./animated":468,"./helpers/misc":490,"cldr-data/supplemental/likelySubtags.json":88,"cldr-data/supplemental/ordinals.json":89,"cldr-data/supplemental/plurals.json":90,"globalize/dist/globalize":189,"globalize/dist/globalize/message":192,"globalize/dist/globalize/plural":194,"path":238,"underscore":462}],493:[function(require,module,exports){
 (function (process){
 'use strict';
 
@@ -81167,7 +81311,7 @@ exports.default = function (store) {
 };
 
 }).call(this,require('_process'))
-},{"../helpers/misc":489,"_process":239,"axios":52,"humps":212,"normalizr":229}],493:[function(require,module,exports){
+},{"../helpers/misc":490,"_process":239,"axios":52,"humps":212,"normalizr":229}],494:[function(require,module,exports){
 "use strict";
 
 Object.defineProperty(exports, "__esModule", {
@@ -81189,7 +81333,7 @@ var IndexPage = function IndexPage() {
 }; // resources/assets/js/pages/indexpage.js
 exports.default = IndexPage;
 
-},{"react":448}],494:[function(require,module,exports){
+},{"react":448}],495:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -81243,7 +81387,7 @@ var mapStateToProps = function mapStateToProps(state) {
 
 exports.default = (0, _reactRedux.connect)(mapStateToProps)(Layout);
 
-},{"../components/alertbox.js":471,"qs":247,"react":448,"react-redux":389,"react-router-config":395}],495:[function(require,module,exports){
+},{"../components/alertbox.js":471,"qs":247,"react":448,"react-redux":389,"react-router-config":395}],496:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -81290,7 +81434,7 @@ var Messaging = function Messaging() {
 
 exports.default = Messaging;
 
-},{"react":448,"react-no-ssr":379,"react-router-dom":409}],496:[function(require,module,exports){
+},{"react":448,"react-no-ssr":379,"react-router-dom":409}],497:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -81341,7 +81485,7 @@ var NotFound = function NotFound() {
 
 exports.default = NotFound;
 
-},{"react":448,"react-router-dom":409}],497:[function(require,module,exports){
+},{"react":448,"react-router-dom":409}],498:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -81412,7 +81556,7 @@ var Payment = function Payment(props) {
 
 exports.default = Payment;
 
-},{"../components/payment/form/payment-form":477,"../components/payment/payment-detail":479,"react":448}],498:[function(require,module,exports){
+},{"../components/payment/form/payment-form":478,"../components/payment/payment-detail":480,"react":448}],499:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -81477,7 +81621,7 @@ var Wall = function Wall(props) {
 // resources/assets/js/pages/wall.js
 exports.default = Wall;
 
-},{"../components/static/active-account":481,"../components/static/channels-filter":482,"../components/wall/wall-entries":487,"../stores/wall":508,"react":448}],499:[function(require,module,exports){
+},{"../components/static/active-account":482,"../components/static/channels-filter":483,"../components/wall/wall-entries":488,"../stores/wall":509,"react":448}],500:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -81537,7 +81681,7 @@ var routes = [{ component: _layout2.default,
 
 exports.default = routes;
 
-},{"../pages/indexpage":493,"../pages/layout":494,"../pages/messaging":495,"../pages/notfound":496,"../pages/payment":497,"../pages/wall":498}],500:[function(require,module,exports){
+},{"../pages/indexpage":494,"../pages/layout":495,"../pages/messaging":496,"../pages/notfound":497,"../pages/payment":498,"../pages/wall":499}],501:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -81578,7 +81722,7 @@ function reducer() {
     return state;
 }
 
-},{"normalizr":229}],501:[function(require,module,exports){
+},{"normalizr":229}],502:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -81641,7 +81785,7 @@ function reducer() {
 	}
 }
 
-},{}],502:[function(require,module,exports){
+},{}],503:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -81685,7 +81829,7 @@ function reducer() {
 	}
 }
 
-},{}],503:[function(require,module,exports){
+},{}],504:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -81763,7 +81907,7 @@ Object.defineProperty(exports, 'channel', {
 
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
-},{"./channel":500,"./error-message":501,"./form":502,"./messaging":504,"./payment":505,"./session":506,"./wall":508}],504:[function(require,module,exports){
+},{"./channel":501,"./error-message":502,"./form":503,"./messaging":505,"./payment":506,"./session":507,"./wall":509}],505:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -81788,7 +81932,7 @@ function reducer() {
 	}
 }
 
-},{"isomorphic-fetch":216}],505:[function(require,module,exports){
+},{"isomorphic-fetch":216}],506:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -81962,7 +82106,7 @@ function reducer() {
 }
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../helpers/laroute.js":488,"../helpers/misc":489,"./error-message":501,"globalize":197,"isomorphic-fetch":216,"lodash":227,"qs":247}],506:[function(require,module,exports){
+},{"../helpers/laroute.js":489,"../helpers/misc":490,"./error-message":502,"globalize":197,"isomorphic-fetch":216,"lodash":227,"qs":247}],507:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -81984,7 +82128,7 @@ var initialState = {
     return state;
 }
 
-},{}],507:[function(require,module,exports){
+},{}],508:[function(require,module,exports){
 (function (process){
 'use strict';
 
@@ -82044,7 +82188,7 @@ function factoryStore(preloadedState) {
 }
 
 }).call(this,require('_process'))
-},{"../middleware/api":492,"./":503,"@orange-marmalade/paginate-this":33,"_process":239,"redux":456,"redux-devtools-extension/developmentOnly":449,"redux-thunk":450}],508:[function(require,module,exports){
+},{"../middleware/api":493,"./":504,"@orange-marmalade/paginate-this":33,"_process":239,"redux":456,"redux-devtools-extension/developmentOnly":449,"redux-thunk":450}],509:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -82186,7 +82330,6 @@ var actionCreators = {
     loadEntries: function loadEntries(pageInfo) {
         return function (dispatch, getState) {
             var _getState2 = getState(),
-                wall = _getState2.wall,
                 recipe = _getState2.recipeEntries,
                 session = _getState2.session;
 
@@ -82219,7 +82362,6 @@ var actionCreators = {
     storeEntry: function storeEntry(nameForm, data) {
         return function (dispatch, getState) {
             var _getState3 = getState(),
-                wall = _getState3.wall,
                 form = _getState3.form,
                 session = _getState3.session;
 
@@ -82295,7 +82437,7 @@ function reducer() {
     return state;
 };
 
-},{"../helpers/laroute.js":488,"../middleware/api":492,"@orange-marmalade/paginate-this":33,"immutable":213}],509:[function(require,module,exports){
+},{"../helpers/laroute.js":489,"../middleware/api":493,"@orange-marmalade/paginate-this":33,"immutable":213}],510:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -82483,7 +82625,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     }, DependencyLib.Event.prototype = window.Event.prototype, DependencyLib;
 });
 
-},{"../global/document":510,"../global/window":511}],510:[function(require,module,exports){
+},{"../global/document":511,"../global/window":512}],511:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -82500,7 +82642,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     return document;
 }) : "object" == (typeof exports === "undefined" ? "undefined" : _typeof(exports)) && (module.exports = document);
 
-},{}],511:[function(require,module,exports){
+},{}],512:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -82517,7 +82659,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     return window;
 }) : "object" == (typeof exports === "undefined" ? "undefined" : _typeof(exports)) && (module.exports = window);
 
-},{}],512:[function(require,module,exports){
+},{}],513:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -82618,7 +82760,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     }), Inputmask;
 });
 
-},{"./dependencyLibs/inputmask.dependencyLib":509,"./inputmask":513}],513:[function(require,module,exports){
+},{"./dependencyLibs/inputmask.dependencyLib":510,"./inputmask":514}],514:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -84272,7 +84414,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     }, Inputmask;
 });
 
-},{"./dependencyLibs/inputmask.dependencyLib":509,"./global/document":510,"./global/window":511}],514:[function(require,module,exports){
+},{"./dependencyLibs/inputmask.dependencyLib":510,"./global/document":511,"./global/window":512}],515:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -84583,7 +84725,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     }), Inputmask;
 });
 
-},{"./dependencyLibs/inputmask.dependencyLib":509,"./inputmask":513}],515:[function(require,module,exports){
+},{"./dependencyLibs/inputmask.dependencyLib":510,"./inputmask":514}],516:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -84651,7 +84793,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     }), Inputmask;
 });
 
-},{"./dependencyLibs/inputmask.dependencyLib":509,"./inputmask":513}],516:[function(require,module,exports){
+},{"./dependencyLibs/inputmask.dependencyLib":510,"./inputmask":514}],517:[function(require,module,exports){
 (function (global){
 "use strict";
 
@@ -84722,7 +84864,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 });
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"./inputmask":513}],517:[function(require,module,exports){
+},{"./inputmask":514}],518:[function(require,module,exports){
 'use strict';
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -85076,7 +85218,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 	return wNumb;
 });
 
-},{}],518:[function(require,module,exports){
+},{}],519:[function(require,module,exports){
 module.exports={
 	"es-CO": {
 		"likedBy": [
