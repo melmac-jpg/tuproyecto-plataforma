@@ -114,6 +114,7 @@ class React
 			if( $this->auth->check() ) {
 				$data['session']['user'] = $this->user();
 			}
+
 			$content = $client->request('POST', $this->getCompilerUrl(), [
 				'query' => $this->query,
 				'json' => $data,
@@ -165,12 +166,13 @@ class React
 	protected function user()
 	{
 		$user = $this->auth->user();
+		$userinstitution = $user->institucion;
 		return [
 			'codigo_usuario' => $user->codigo_usuario,
 			'nombre_usuario' => "$user->nombre_usuario {$user->persona->primer_apellido_persona}",
 			'nickname_usuario' => $user->nickname_usuario,
 			'imagen_usuario' => $user->imagen_usuario,
-			'usuario_confirmado' => $user->usuario_confirmado
+			'usuario_verificado' => ($userinstitution->institucion->verificacion_cuentas_institucion ? $userinstitution->usuario_verificado : true)
 		];
 	}
 }

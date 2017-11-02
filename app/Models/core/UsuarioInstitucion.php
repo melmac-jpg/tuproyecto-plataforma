@@ -76,5 +76,13 @@ class UsuarioInstitucion extends Model implements BillableContract {
 		return $userInstitution;
 	}
 
+	/**
+	 * Defining Relations
+	*/
+	public function institucion()
+    {
+        return $this->hasOne('App\Institucion', 'codigo_institucion', 'codigo_institucion');
+
+   	}
 }
 
