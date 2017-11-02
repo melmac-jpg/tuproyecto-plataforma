@@ -84,5 +84,10 @@ class UsuarioInstitucion extends Model implements BillableContract {
         return $this->hasOne('App\Institucion', 'codigo_institucion', 'codigo_institucion');
 
    	}
+
+    public function canales()
+    {
+        return $this->hasMany('App\CanalUsuario','codigo_usuario_institucion', 'codigo_usuario_institucion');
+    }
 }
 

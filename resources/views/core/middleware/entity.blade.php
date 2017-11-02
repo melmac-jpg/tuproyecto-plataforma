@@ -8,7 +8,7 @@
 					<div class="reg-process-info-box">
 						<small class="reg-process-info-steps">PASO 3 DE 4</small>
 						<h5 class="reg-process-info-title">Crea una entidad</h5>
-						<p class="reg-process-info-text">Si tienes una empresa o un proyecto de emprendimiento, puedes empezar a crearlo ahora. si no, puedes omitir este paso y crearlo después.</p>
+						<p class="reg-process-info-text">Si tienes una empresa o un proyecto de emprendimiento, puedes empezar a crearlo ahora. Si no, puedes omitir este paso y crearlo después.</p>
 					</div>
 				</div>
 			</div>
