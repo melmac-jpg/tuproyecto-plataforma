@@ -64,7 +64,7 @@ class FormPost extends Component {
 
         return(
             <Form id="form_publish_post" onSubmit={this.handleSubmit} onChange={this.handleChange} formRef={node => { this.nodeForm = node; }} style={style}>
-                <div className="card-form" style={{marginTop: 0}}>
+                <div className="card-form" style={{ marginTop: 0 }}>
                     <div className="card-content">
                         <div className="row">
                             <div className="mobile-6 columns">
@@ -97,7 +97,7 @@ class FormPost extends Component {
                         <div className="row">
                             <div className="small-12 columns">
                                 <div className="textarea-panel">
-                                    <textarea name="texto_muro" rows="3" placeholder="Escribe tu publicación" ref={node => { this.txtNode = node; }}></textarea>
+                                    <textarea name="texto_muro" rows="3" placeholder="Escribe tu publicación" ref={node => { this.txtNode = node; }} required={true}></textarea>
                                 </div>
                             </div>
                         </div>

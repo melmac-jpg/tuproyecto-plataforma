@@ -77692,7 +77692,7 @@ var PostEntry = function PostEntry(_ref) {
                     { className: 'has-image' },
                     _react2.default.createElement(
                         'a',
-                        { href: '', 'data-dropdown': 'drop-account-info-' + props.codigoMuro, 'aria-expanded': false, 'data-options': 'is_hover:true', className: 'rounded-thumb no-outline', title: props.nombreUsuario },
+                        { 'data-dropdown': 'drop-account-info-' + props.codigoMuro, 'aria-expanded': false, 'data-options': 'is_hover:true', className: 'rounded-thumb no-outline', title: props.nombreUsuario },
                         _react2.default.createElement('img', { src: props.imagenUsuario, alt: props.nombreUsuario, className: 'rounded-img size30', onError: function onError(e) {
                                 _misc2.default.imageDefault(e.target, _states.thumbs.avatar());
                             } })
@@ -78044,7 +78044,7 @@ var FormPost = function (_Component) {
                                     { className: 'textarea-panel' },
                                     _react2.default.createElement('textarea', { name: 'texto_muro', rows: '3', placeholder: 'Escribe tu publicaci\xF3n', ref: function ref(node) {
                                             _this2.txtNode = node;
-                                        } })
+                                        }, required: true })
                                 )
                             )
                         )
