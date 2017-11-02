@@ -3,6 +3,7 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { bindActionCreators } from 'redux';
 import { actionCreators } from '../../../stores/wall';
+import Misc from '../../../helpers/misc';
 
 // app components
 import Form from '../../containers/form';
@@ -22,31 +23,38 @@ class FormPost extends Component {
 
     handleClose(e) {
         e.preventDefault();
+        e.stopPropagation();
 
         if(typeof this.props.onClose !== 'function') return false;
 
-        this.props.onClose(e);
+        this.props.onClose();
     }
 
     handleSubmit(e) {
         e.preventDefault();
 
-        this.props.storeEntry( this.nodeForm.id );
+        this.props.storeEntry( this.nodeForm.id, {
+            url_canal: this.props.channelUrl
+        });
+
+        this.props.onClose();
     }
 
     render() {
+        const { style, ownerData } = this.props;
+
         return(
-            <Form id="form_publish_post" onSubmit={this.handleSubmit} formRef={node => { this.nodeForm = node; }}>
-                <div className="card-form">
+            <Form id="form_publish_post" onSubmit={this.handleSubmit} formRef={node => { this.nodeForm = node; }} style={style}>
+                <div className="card-form" style={{marginTop: 0}}>
                     <div className="card-content">
                         <div className="row">
                             <div className="mobile-6 columns">
                                 <ul className="inline-list-grid align-center gray-dark-text">
                                     <li className="has-image">
-                                        <img src="http://via.placeholder.com/200x200" alt="@Nickname" className="rounded-img size40" />
+                                        <img src={ownerData.imagenUsuario} alt={Misc.strToNickname(ownerData.nicknameUsuario)} className="rounded-img size40" />
                                     </li>
                                     <li>
-                                        <span className="text-md">Raúl Gómez</span>
+                                        <span className="text-md">{ownerData.nombreUsuario}</span>
                                     </li>
                                 </ul>
                             </div>
@@ -93,9 +101,18 @@ class FormPost extends Component {
 
 FormPost.propTypes = {
     storeEntry: PropTypes.func.isRequired,
-    onClose: PropTypes.func
+    onClose: PropTypes.func,
+    channelUrl: PropTypes.string
 };
+
+FormPost.defaultProps = {
+    channelUrl: ''
+};
+
+const mapStateToProps = state => ({
+    ownerData: state.session.user
+});
 
 const mapDispatchToProps = dispatch => bindActionCreators(actionCreators, dispatch);
 
-export default connect(null, mapDispatchToProps)(FormPost)
+export default connect(mapStateToProps, mapDispatchToProps)(FormPost)

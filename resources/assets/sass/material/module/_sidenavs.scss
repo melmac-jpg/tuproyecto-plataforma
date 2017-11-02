@@ -3,6 +3,16 @@
 // Styles for side navegation
 // --------------------------------
 
+//
+// Table of content
+//
+// a. styles for side-nav filers & content of these
+// b. styles for side navigations
+//
+
+// ------------------------------------------------
+// a. styles for filter side-nav & content of these
+// ------------------------------------------------
 // wrapper side nav
 // ----------------
 .wrapper-side-nav {
@@ -66,6 +76,7 @@
 }
 
 // content main filter for small resolution
+// ----------------------------------------
 #wrapper-filter-bar {
 	position: static;
 	width: auto;
@@ -91,6 +102,7 @@
 }
 
 // content filters
+// ---------------
 .content-filters-sidemenu {
 	width: rem-calc(240);
 	position: relative;
@@ -98,8 +110,8 @@
 	overflow: visible;
 }
 
-// wrapper side of filters silide
-// ------------------------------
+// wrapper side of filters slide
+// -----------------------------
 .filter-slide-sidenav-left {
 	width: rem-calc(240);
 
@@ -333,4 +345,73 @@
 .drag-target {
 	z-index: 78;
 	width: 20px;
+}
+
+// ------------------------------
+// b. styles for side navigations
+// ------------------------------
+
+.side-navigation {
+	@include side-nav(
+		$link-color: $jet,
+		$font-size: $paragraph-font-size,
+		$link-color-active: $white,
+		$link-color-hover: $secondary-color,
+		$link-bg-hover: $gray-light-alt
+	);
+
+	> li {
+		a:not(.button),
+			&.active a:first-child:not(.button) {
+			font: {
+				weight: $font-weight-bold;
+			}
+
+			&:hover, &:focus {
+				text-decoration: none;
+			}
+
+			&.active, &:active {
+				color: $white;
+				background-color: $secondary-bg-color;
+
+				> i {
+					color: $white;
+				}
+			}
+		}
+
+		.collapsible-header,
+			&.active .collapsible-header:first-child:not(.button) {
+			display: block;
+	    min-height: initial;
+	    line-height: initial;
+	    background-color: initial;
+	    border-bottom: none;
+
+	    &:after {
+	    	@extend %font-mdi;
+	    	content: mdi('chevron-right');
+	    	color: $gray-base;
+	    	font-size: 1.3em;
+	    	line-height: 1.2em;
+	    	float: right;
+	    }
+
+	    &:not(.button).active, &:not(.button):active {
+				color: $jet;
+				background-color: initial;
+
+				&:after {
+					@include transform(rotate(90deg));
+	    		@include transition(transform 2.5ms ease-in-out);
+				}
+	    }
+		}
+
+		.collapsible-body {
+			padding: 0;
+			border-bottom: none;
+		}
+	}
 }

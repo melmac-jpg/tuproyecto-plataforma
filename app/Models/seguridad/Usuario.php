@@ -428,9 +428,6 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 			}
 			$user->save();
 
-			// User institution
-			$userInstitution = UsuarioInstitucion::getUserInstitution($user->codigo_usuario);
-
 			// Basic person validate
 			$person = new Persona;
 			if (!$person->isValid($data)) {
@@ -555,12 +552,21 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
    	{
    		// Mail notification
 		$data = [];
-		$data['_template'] = 'emails.user.confirmmail';
+		switch (RegistroSesion::getInstitution()) {
+			case Institucion::getInstitution('redcoo'):
+				$data['_template'] = 'emails.custom.redcoo.confirmmail';
+				break;
+
+			default:
+				$data['_template'] = 'emails.user.confirmmail';
+				$data['body'] = trans('app.confirm.mail.body');
+				break;
+		}
+
 		$data['_subject'] = trans('app.confirm.mail.subject');
 		$data['_to'] = $this->correo_electronico;
 		$data['_url_action'] = URL::route('usuario.confirmacion', ['email' => TuProyecto::encryptSrcParams([$this->correo_electronico])], false);
 
-		$data['body'] = trans('app.confirm.mail.body');
 		SendEmail::notification($data);
    	}
 

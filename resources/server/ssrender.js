@@ -1,10 +1,11 @@
 // resources/server/ssrender.js
 // dependencies require
-const config                        = require( getAssetsPath('config/config', __dirname) );
+const config                        = require( getAssetsPath('config/config.json', __dirname) );
 const React                         = require('react');
 const { renderToString }            = require('react-dom/server');
 const { StaticRouter }              = require('react-router-dom');
 const { matchRoutes, renderRoutes } = require('react-router-config');
+const { camelizeKeys }              = require('humps');
 
 const routes = require( getAssetsPath('js/routers/reactroutes', __dirname) ).default;
 const factoryStore = require( getAssetsPath('js/stores/store', __dirname) ).default;
@@ -29,7 +30,7 @@ const handleRequest = (req, res) => {
 	});
 
 	return promiseData.then((rawData) => {
-		let parsedData = JSON.parse(rawData);
+		let parsedData = camelizeKeys(JSON.parse(rawData));
 		const branch = matchRoutes(routes, req.url);
 
 		// create redux store with preloaded state
@@ -48,7 +49,7 @@ const handleRequest = (req, res) => {
 
 		const markup = renderToString(
 			<Provider store={store}>
-				<StaticRouter basename="/plataforma/public" location={req.url} context={context}>
+				<StaticRouter basename={ process.env.NODE_ENV !== 'production' ? process.env.BASE_PATHNAME : '' } location={req.url} context={context}>
 					{renderRoutes(routes, {queryParams: req.query})}
 				</StaticRouter>
 			</Provider>

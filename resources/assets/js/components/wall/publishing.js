@@ -1,17 +1,19 @@
 // resources/assets/js/components/wall/publishing.js
 import React, { Component } from 'react';
-import { Route, Link, withRouter, Switch } from 'react-router-dom';
+import { connect } from 'react-redux';
+import Misc from '../../helpers/misc';
+import { Route, Link, Switch } from 'react-router-dom';
 
 // app componenets
 import ChoosePublishing from './form/choose-publishing';
 import FormPost from './form/form-post';
 
-const ButtonPublishing = ({ match }) => (
+const ButtonPublishing = ({ match, ownerData }) => (
     <Link to={{ pathname: `${match.url}/create`, state: { modal: true } }} style={{ display:'block' }} >
         <div id="panel-wall-publishing" className="panel-content radius">
             <ul className="inline-list-grid vcenter">
                 <li className="has-image">
-                    <img src="http://via.placeholder.com/200x200" alt="@Nickname" className="rounded-img size40" />
+                    <img src={ownerData.imagenUsuario} alt={Misc.strToNickname(ownerData.nicknameUsuario)} className="rounded-img size40" />
                 </li>
                 <li>
                     <span className="gray-base-text text-md normal-text">Crea una publicación aquí</span>
@@ -32,96 +34,57 @@ const SwitchForm = ({ match, history, location, ...props }) => {
     }
 };
 
-class Publishing extends Component {
-    constructor(props) {
-        super(props);
+const Publishing = ({ match, location, history, ownerData }) => {
 
-        // initial attributes
-        this.unlistenHistory = null;
-
-        // initial state
-        this.state = {
-            location: props.location
+    const handleBack = (e) => {
+        if(e) {
+            e.preventDefault;
+            e.stopPropagation();
         }
-        // bind event handlers
-        this.handleHistory = this.handleHistory.bind(this);
-        this.handleBack = this.handleBack.bind(this);
-    }
-
-    componentDidMount() {
-        const { history } = this.props;
-
-        if(history && typeof history.listen === 'function') {
-            this.unlistenHistory = history.listen(this.handleHistory);
-        }
-    }
-
-    componentWillUnmount() {
-        this.unlistenHistory();
-    }
-
-    handleHistory(location, action) {
-        if(this.props.location !== location) {
-            this.setState({
-                location: location
-            });
-        }
-    }
-
-    handleBack(e) {
-        e.preventDefault();
-        e.stopPropagation();
-
-        const { history, match } = this.props;
 
         history.replace(`${match.url}`);
     }
 
-    render() {
-        const { match, location } = this.props;
-        const { location:stateLocation } = this.state;
 
-        const isModal = !!(
-            stateLocation.state &&
-            stateLocation.state.modal &&
-            stateLocation !== location
-        )
+    const isModal = !!(
+        location.state &&
+        location.state.modal
+    );
 
-        return(
-            <section className="content-chosen-publishing">
-                <div className="" style={styles.choosingBox}>
-                    <Switch location={stateLocation}>
-                        <Route path={`${match.url}`} exact render={ButtonPublishing} />
-                        { isModal ?
-                            <Route path={`${match.url}/create`} exact render={props => (
-                                <ChoosePublishing onClose={this.handleBack} {...props} />
-                            )} />
-                            :
-                            null
-                        }
-                        { isModal ?
-                            <Route path={`${match.url}/create/:formPublish`} render={props => (
-                                <SwitchForm onClose={this.handleBack} {...props} />
-                            )} />
-                            :
-                            null
-                        }
-                    </Switch>
-                </div>
-
+    return(
+        <section className="content-chosen-publishing">
+            <Switch location={location}>
                 { isModal ?
-                    (<Route path={`${match.url}/create`} location={stateLocation} render={() => <span
-                        className="overlight"
-                        style={styles.overlight}
-                        onClick={this.handleBack}
-                    />} />)
+                    <Route path={`${match.url}/create/:formPublish`} render={props => (
+                        <SwitchForm onClose={handleBack} channelUrl={match.params.channel} style={styles.choosingBox} {...props} />
+                    )} />
                     :
                     null
                 }
-            </section>
-        );
-    }
-}
+                { isModal ?
+                    <Route path={`${match.url}/create`} render={props => (
+                        <ChoosePublishing onClose={handleBack} style={styles.choosingBox} {...props} />
+                    )} />
+                    :
+                    null
+                }
+                <Route path={`${match.url}${!match.params.channel ? 'general' : ''}`} render={(props) => (
+                    <ButtonPublishing ownerData={ownerData} {...props} />
+                )} />
+            </Switch>
+
+            { isModal ?
+                (<Route path={`${match.url}`} render={() => <span
+                    className="overlight"
+                    style={styles.overlight}
+                    onClick={handleBack}
+                />} />)
+                :
+                null
+            }
+        </section>
+    );
+};
 
 // styles for component
 const styles = {
@@ -141,4 +104,8 @@ const styles = {
     }
 }
 
-export default withRouter(Publishing)
+const mapStateToProps = state => ({
+    ownerData: state.session.user
+});
+
+export default connect(mapStateToProps)(Publishing)

@@ -17,9 +17,9 @@
 .card {
 	@include box-shadow($panel-shadow);
 	@include radius;
+	position: relative;
 
 	.card-image {
-
 		img {
 			@include side-radius(top);
 		}

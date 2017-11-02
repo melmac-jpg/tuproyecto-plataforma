@@ -68,7 +68,7 @@ $panel-padding: rem-calc(25 20);
 		top: 0;
 		left: -#{nth($panel-padding, 2)};
 		width: 100%;
-		line-height: rem-calc(70);
+		line-height: rem-calc(60);
 		padding: {
 			left: nth($panel-padding, 2);
 			right: nth($panel-padding, 2);
@@ -85,6 +85,29 @@ $panel-padding: rem-calc(25 20);
 
 			&:not(i){
 				background-color: $iron;
+			}
+		}
+	}
+
+	// styles side navs for panels
+	.side-navigation {
+		padding: 0;
+		margin: {
+			left: -#{nth($panel-padding, 2)};
+			right: -#{nth($panel-padding, 2)};
+		}
+
+		> li a:not(.button) {
+			padding: {
+				left: nth($panel-padding, 2);
+				right: nth($panel-padding, 2);
+			}
+		}
+
+		.side-navigation {
+			margin: {
+				left: 0;
+				right: 0;
 			}
 		}
 	}

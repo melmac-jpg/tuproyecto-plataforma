@@ -449,11 +449,11 @@ ul.list-circles-entrepreneurship {
 			.pricing-large-devices {
 				.pricing-plans-boxes {
 					&.premium {
-						border: 1px solid $secondary-color;
+						border: 1px solid #{$secondary-color};
 
 						.pricing-plans-head {
 							.price-number {
-								color: $secondary-color;
+								color: #{$secondary-color};
 							}
 						}
 					}
@@ -462,7 +462,7 @@ ul.list-circles-entrepreneurship {
 						.plans-checkbox-icon {
 							&.mdi-check {
 								&:before {
-									color: $secondary-color;
+									color: #{$secondary-color};
 								}
 							}
 						}
@@ -474,14 +474,14 @@ ul.list-circles-entrepreneurship {
 				.accordion-pricing-plans {
 					.accordion-pricing-plans-item {
 						&.premium {
-							border: 1px solid $secondary-color;
+							border: 1px solid #{$secondary-color};
 
 							.accordion-plan-name {
-								color: $secondary-color;
+								color: #{$secondary-color};
 							}
 
 							.accordion-plan-price-number {
-								color: $secondary-color;
+								color: #{$secondary-color};
 							}
 
 						}
@@ -491,7 +491,7 @@ ul.list-circles-entrepreneurship {
 								&.accordion-icon {
 									&.icon-check {
 										&:after {
-											color: $secondary-color;
+											color: #{$secondary-color};
 										}
 									}
 								}
@@ -543,24 +543,24 @@ ul.list-circles-entrepreneurship {
 				}
 
 				&.active {
-					border-bottom-color: $secondary-color;
+					border-bottom-color: #{$secondary-color};
 				}
 
 				.registration-menu-item {
 
 					&:hover {
-						border-bottom-color: $secondary-color;
+						border-bottom-color: #{$secondary-color};
 					}
 
 					&.active {
-						border-bottom-color: $secondary-color;
+						border-bottom-color: #{$secondary-color};
 					}
 
 					.registration-circle-number {
 						.registration-steps-number {
 							&.registration-check {
 								&:before {
-									color: $secondary-color;
+									color: #{$secondary-color};
 								}
 							}
 						}
@@ -573,11 +573,46 @@ ul.list-circles-entrepreneurship {
 			.reg-process-info-box {
 				.upload-profile-img-main {
 					.upload-img-icon-circle {
-						background-color: $secondary-color;
+						background-color: #{$secondary-color};
+					}
+				}
+			}
+		}
+
+		#social-community-channels {
+			.reg-content-box {
+				.channels-list-group {
+					.channel-item-box {
+						[type="checkbox"] {
+							+ label {
+								&:hover {
+									color: #{$secondary-color};
+
+									&:after, &:before {
+										color: #{$secondary-color};
+									}
+								}
+							}
+						}
+
+						[type="checkbox"]:checked {
+							+ label {
+								border-color: #{$secondary-color};
+								color: #{$secondary-color};
+
+								&:after {
+									color: #{$secondary-color};
+								}
+
+								&:before {
+									border-right-color: #{$secondary-color};
+					    		border-bottom-color: #{$secondary-color};
+								}
+							}
+				  	}
 					}
 				}
 			}
 		}
 	}
-
 }
