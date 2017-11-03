@@ -95,7 +95,7 @@ class Entry extends Component {
     componentDidMount() {
         Misc.showMore({
             ...this.configShowMore,
-            container: this.txtNode
+            container: this.nodeTxt
         });
     }
 
@@ -103,7 +103,7 @@ class Entry extends Component {
         const { record } = this.props;
 
         return(
-            <PostEntry {...record} contentRef={node => this.txtNode = node} />
+            <PostEntry {...record} contentRef={node => this.nodeTxt = node} />
         );
     }
 }

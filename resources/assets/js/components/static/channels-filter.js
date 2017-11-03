@@ -15,7 +15,10 @@ const renderItemChannel = (isInside=false) => {
             key={i}
             to={{
                 pathname: `/comunidad/${ch.urlCanal}`,
-                state: { channel: ch.urlCanal }
+                state: {
+                    channel: ch.urlCanal,
+                    codChannel: ch.codigoCanal
+                }
             }}
             label={ch.nombreCanal}
             className={isInside ? 'text-xmd lighter-text' : ''}

@@ -75947,7 +75947,7 @@ window.onload = function () {
 };
 
 }).call(this,require('_process'))
-},{"../config":467,"./init-app":492,"./routers/reactroutes":500,"./stores/store":508,"_process":239,"immutable":213,"lodash":227,"react":448,"react-dom":251,"react-redux":389,"react-router-config":395,"react-router-dom":409}],470:[function(require,module,exports){
+},{"../config":467,"./init-app":493,"./routers/reactroutes":501,"./stores/store":509,"_process":239,"immutable":213,"lodash":227,"react":448,"react-dom":251,"react-redux":389,"react-router-config":395,"react-router-dom":409}],470:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -76125,7 +76125,7 @@ AccountDropdown.defaultProps = {
 exports.default = AccountDropdown;
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../helpers/misc":490,"../helpers/states":491,"prop-types":244,"react":448}],471:[function(require,module,exports){
+},{"../helpers/misc":491,"../helpers/states":492,"prop-types":244,"react":448}],471:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -76511,7 +76511,7 @@ Form.defaultProps = {
 exports.default = Form;
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../../helpers/misc":490,"../../stores/form":503,"prop-types":244,"react":448}],473:[function(require,module,exports){
+},{"../../helpers/misc":491,"../../stores/form":504,"prop-types":244,"react":448}],473:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -77063,7 +77063,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch) {
 exports.default = (0, _reactRedux.connect)(mapStateToProps, mapDispatchToProps)(PaymentForm);
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../../../helpers/misc.js":490,"../../../stores/payment":506,"../../containers/form":472,"./billing-data":477,"./payment-mode":479,"prop-types":244,"react":448,"react-redux":389,"react-router-dom":409,"redux":456}],479:[function(require,module,exports){
+},{"../../../helpers/misc.js":491,"../../../stores/payment":507,"../../containers/form":472,"./billing-data":477,"./payment-mode":479,"prop-types":244,"react":448,"react-redux":389,"react-router-dom":409,"redux":456}],479:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -77212,7 +77212,7 @@ var PaymentMode = function PaymentMode(_ref) {
 
 exports.default = PaymentMode;
 
-},{"../../../helpers/states":491,"react":448,"react-router-dom":409}],480:[function(require,module,exports){
+},{"../../../helpers/states":492,"react":448,"react-router-dom":409}],480:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -77451,7 +77451,7 @@ ActiveAccount.defaultProps = {
 
 exports.default = ActiveAccount;
 
-},{"../../helpers/laroute":489,"prop-types":244,"react":448}],483:[function(require,module,exports){
+},{"../../helpers/laroute":490,"prop-types":244,"react":448}],483:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -77505,7 +77505,10 @@ var renderItemChannel = function renderItemChannel() {
             key: i,
             to: {
                 pathname: '/comunidad/' + ch.urlCanal,
-                state: { channel: ch.urlCanal }
+                state: {
+                    channel: ch.urlCanal,
+                    codChannel: ch.codigoCanal
+                }
             },
             label: ch.nombreCanal,
             className: isInside ? 'text-xmd lighter-text' : '',
@@ -77750,7 +77753,7 @@ var Entry = function (_Component) {
         key: 'componentDidMount',
         value: function componentDidMount() {
             _misc2.default.showMore(_extends({}, this.configShowMore, {
-                container: this.txtNode
+                container: this.nodeTxt
             }));
         }
     }, {
@@ -77762,7 +77765,7 @@ var Entry = function (_Component) {
 
 
             return _react2.default.createElement(PostEntry, _extends({}, record, { contentRef: function contentRef(node) {
-                    return _this2.txtNode = node;
+                    return _this2.nodeTxt = node;
                 } }));
         }
     }]);
@@ -77786,7 +77789,7 @@ Entry.defaultProps = {
 
 exports.default = _paginateThis.decorators.withRecordProps(Entry);
 
-},{"../../helpers/misc":490,"../../helpers/states":491,"../account-dropdown":470,"@orange-marmalade/paginate-this":33,"moment":228,"prop-types":244,"react":448}],485:[function(require,module,exports){
+},{"../../helpers/misc":491,"../../helpers/states":492,"../account-dropdown":470,"@orange-marmalade/paginate-this":33,"moment":228,"prop-types":244,"react":448}],485:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -77943,7 +77946,7 @@ var FormPost = function (_Component) {
 
             e.preventDefault();
 
-            this.props.storeEntry(this.nodeForm.id, (_props$storeEntry = {}, _defineProperty(_props$storeEntry, this.txtNode.name, this.parsedContent), _defineProperty(_props$storeEntry, 'url_canal', this.props.channelUrl === 'general' ? '' : this.props.channelUrl), _props$storeEntry));
+            this.props.storeEntry(this.nodeForm.id, (_props$storeEntry = {}, _defineProperty(_props$storeEntry, this.nodeTxt.name, this.parsedContent), _defineProperty(_props$storeEntry, 'url_canal', this.props.channelUrl === 'general' ? '' : this.props.channelUrl), _props$storeEntry));
 
             this.props.onClose();
         }
@@ -78043,7 +78046,7 @@ var FormPost = function (_Component) {
                                     'div',
                                     { className: 'textarea-panel' },
                                     _react2.default.createElement('textarea', { name: 'texto_muro', rows: '3', placeholder: 'Escribe tu publicaci\xF3n', ref: function ref(node) {
-                                            _this2.txtNode = node;
+                                            _this2.nodeTxt = node;
                                         }, required: true })
                                 )
                             )
@@ -78069,7 +78072,7 @@ var FormPost = function (_Component) {
                                 { className: 'has-image' },
                                 _react2.default.createElement(
                                     'button',
-                                    { type: 'submit', className: 'btn waves-effect waves-light button small sky-blue radius btn-shadow btn-bold btn-clean-margin' },
+                                    { type: 'submit', className: 'waves-effect waves-light button small sky-blue radius btn-bold btn-clean-margin' },
                                     'Publicar'
                                 )
                             )
@@ -78105,7 +78108,148 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch) {
 
 exports.default = (0, _reactRedux.connect)(mapStateToProps, mapDispatchToProps)(FormPost);
 
-},{"../../../helpers/misc":490,"../../../stores/wall":509,"../../containers/form":472,"prop-types":244,"react":448,"react-redux":389,"redux":456}],487:[function(require,module,exports){
+},{"../../../helpers/misc":491,"../../../stores/wall":510,"../../containers/form":472,"prop-types":244,"react":448,"react-redux":389,"redux":456}],487:[function(require,module,exports){
+'use strict';
+
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+
+var _createClass = function () { function defineProperties(target, props) { for (var i = 0; i < props.length; i++) { var descriptor = props[i]; descriptor.enumerable = descriptor.enumerable || false; descriptor.configurable = true; if ("value" in descriptor) descriptor.writable = true; Object.defineProperty(target, descriptor.key, descriptor); } } return function (Constructor, protoProps, staticProps) { if (protoProps) defineProperties(Constructor.prototype, protoProps); if (staticProps) defineProperties(Constructor, staticProps); return Constructor; }; }();
+
+var _react = require('react');
+
+var _react2 = _interopRequireDefault(_react);
+
+var _propTypes = require('prop-types');
+
+var _propTypes2 = _interopRequireDefault(_propTypes);
+
+var _reactRedux = require('react-redux');
+
+var _redux = require('redux');
+
+var _wall = require('../../../stores/wall');
+
+var _misc = require('../../../helpers/misc');
+
+var _form = require('../../containers/form');
+
+var _form2 = _interopRequireDefault(_form);
+
+function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
+
+function _classCallCheck(instance, Constructor) { if (!(instance instanceof Constructor)) { throw new TypeError("Cannot call a class as a function"); } }
+
+function _possibleConstructorReturn(self, call) { if (!self) { throw new ReferenceError("this hasn't been initialised - super() hasn't been called"); } return call && (typeof call === "object" || typeof call === "function") ? call : self; }
+
+function _inherits(subClass, superClass) { if (typeof superClass !== "function" && superClass !== null) { throw new TypeError("Super expression must either be null or a function, not " + typeof superClass); } subClass.prototype = Object.create(superClass && superClass.prototype, { constructor: { value: subClass, enumerable: false, writable: true, configurable: true } }); if (superClass) Object.setPrototypeOf ? Object.setPrototypeOf(subClass, superClass) : subClass.__proto__ = superClass; } // resources/assets/js/components/wall/form/form-subscribe-channel.js
+
+
+// app components
+
+
+var FormSubscribeChannel = function (_Component) {
+    _inherits(FormSubscribeChannel, _Component);
+
+    function FormSubscribeChannel(props) {
+        _classCallCheck(this, FormSubscribeChannel);
+
+        // bind event handlers
+        var _this = _possibleConstructorReturn(this, (FormSubscribeChannel.__proto__ || Object.getPrototypeOf(FormSubscribeChannel)).call(this, props));
+
+        _this.handleSubmit = _this.handleSubmit.bind(_this);
+        return _this;
+    }
+
+    _createClass(FormSubscribeChannel, [{
+        key: 'handleSubmit',
+        value: function handleSubmit(e) {
+            e.preventDefault();
+
+            var _props = this.props,
+                subscribeChannel = _props.subscribeChannel,
+                location = _props.location;
+
+
+            if (location.state && location.state.codChannel) {
+                subscribeChannel('channel_' + location.state.codChannel);
+            }
+        }
+    }, {
+        key: 'render',
+        value: function render() {
+            var _this2 = this;
+
+            var _props2 = this.props,
+                channels = _props2.channels,
+                location = _props2.location;
+
+            var currentChannel = channels.find(function (ch) {
+                return ch.codigoCanal === (location.state && location.state.codChannel);
+            });
+
+            return _react2.default.createElement(
+                _form2.default,
+                { id: 'form_subscribe_channel', onSubmit: this.handleSubmit, formRef: function formRef(node) {
+                        _this2.nodeForm = node;
+                    } },
+                _react2.default.createElement(
+                    'div',
+                    { className: 'panel-content radius', style: { marginTop: 0 } },
+                    _react2.default.createElement(
+                        'ul',
+                        { className: 'inline-list-grid align-top no-spacing' },
+                        _react2.default.createElement(
+                            'li',
+                            { className: 'has-image' },
+                            _react2.default.createElement('i', { className: 'mdi mdi-lock mdi-30 gray-light left' })
+                        ),
+                        _react2.default.createElement(
+                            'li',
+                            null,
+                            _react2.default.createElement(
+                                'p',
+                                { className: 'text-md gray-dark-text' },
+                                'Suscr\xEDbete al canal ' + (currentChannel && (0, _misc.strToNickname)(currentChannel.nombreCanal, '#')) + '.'
+                            ),
+                            _react2.default.createElement(
+                                'button',
+                                { type: 'submit', className: 'waves-effect waves-light button small sky-blue radius btn-bold btn-clean-margin btn-lowerc' },
+                                'Suscribirme'
+                            )
+                        )
+                    ),
+                    _react2.default.createElement('p', null)
+                )
+            );
+        }
+    }]);
+
+    return FormSubscribeChannel;
+}(_react.Component);
+
+FormSubscribeChannel.propTypes = {
+    location: _propTypes2.default.object.isRequired,
+    match: _propTypes2.default.object.isRequired,
+    history: _propTypes2.default.object.isRequired
+};
+
+var mapStateToProps = function mapStateToProps(state) {
+    return {
+        channels: state.channel.channels
+    };
+};
+
+var mapDispatchToProps = function mapDispatchToProps(dispatch) {
+    return (0, _redux.bindActionCreators)({
+        subscribeChannel: _wall.actionCreators.subscribeChannel
+    }, dispatch);
+};
+
+exports.default = (0, _reactRedux.connect)(mapStateToProps, mapDispatchToProps)(FormSubscribeChannel);
+
+},{"../../../helpers/misc":491,"../../../stores/wall":510,"../../containers/form":472,"prop-types":244,"react":448,"react-redux":389,"redux":456}],488:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -78117,6 +78261,10 @@ var _extends = Object.assign || function (target) { for (var i = 1; i < argument
 var _react = require('react');
 
 var _react2 = _interopRequireDefault(_react);
+
+var _propTypes = require('prop-types');
+
+var _propTypes2 = _interopRequireDefault(_propTypes);
 
 var _reactRedux = require('react-redux');
 
@@ -78135,6 +78283,10 @@ var _choosePublishing2 = _interopRequireDefault(_choosePublishing);
 var _formPost = require('./form/form-post');
 
 var _formPost2 = _interopRequireDefault(_formPost);
+
+var _formSubscribeChannel = require('./form/form-subscribe-channel');
+
+var _formSubscribeChannel2 = _interopRequireDefault(_formSubscribeChannel);
 
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
@@ -78202,7 +78354,8 @@ var Publishing = function Publishing(_ref3) {
     var match = _ref3.match,
         location = _ref3.location,
         history = _ref3.history,
-        ownerData = _ref3.ownerData;
+        ownerData = _ref3.ownerData,
+        passPrivacity = _ref3.passPrivacity;
 
 
     var handleBack = function handleBack(e) {
@@ -78238,6 +78391,7 @@ var Publishing = function Publishing(_ref3) {
             isModal ? _react2.default.createElement(_reactRouterDom.Route, { path: match.url + '/create', render: function render(props) {
                     return _react2.default.createElement(_choosePublishing2.default, _extends({ onClose: handleBack, style: styles.choosingBox }, props));
                 } }) : null,
+            !passPrivacity(location) ? _react2.default.createElement(_reactRouterDom.Route, { path: '' + match.url, component: _formSubscribeChannel2.default }) : null,
             _react2.default.createElement(_reactRouterDom.Route, { path: '' + match.url, render: function render(props) {
                     return _react2.default.createElement(ButtonPublishing, _extends({ ownerData: ownerData, hasChannel: hasChannel }, props));
                 } })
@@ -78250,6 +78404,18 @@ var Publishing = function Publishing(_ref3) {
                 });
             } }) : null
     );
+};
+
+Publishing.propTypes = {
+    match: _propTypes2.default.object.isRequired,
+    location: _propTypes2.default.object.isRequired,
+    history: _propTypes2.default.object.isRequired,
+    onPrivacity: _propTypes2.default.func,
+    ownerData: _propTypes2.default.object.isRequired
+};
+
+Publishing.defaultProps = {
+    onPrivacity: function onPrivacity() {}
 };
 
 // styles for component
@@ -78278,12 +78444,14 @@ var mapStateToProps = function mapStateToProps(state) {
 
 exports.default = (0, _reactRedux.connect)(mapStateToProps)(Publishing);
 
-},{"../../helpers/misc":490,"../../helpers/states":491,"./form/choose-publishing":485,"./form/form-post":486,"react":448,"react-redux":389,"react-router-dom":409}],488:[function(require,module,exports){
+},{"../../helpers/misc":491,"../../helpers/states":492,"./form/choose-publishing":485,"./form/form-post":486,"./form/form-subscribe-channel":487,"prop-types":244,"react":448,"react-redux":389,"react-router-dom":409}],489:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
+
+var _extends = Object.assign || function (target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i]; for (var key in source) { if (Object.prototype.hasOwnProperty.call(source, key)) { target[key] = source[key]; } } } return target; };
 
 var _createClass = function () { function defineProperties(target, props) { for (var i = 0; i < props.length; i++) { var descriptor = props[i]; descriptor.enumerable = descriptor.enumerable || false; descriptor.configurable = true; if ("value" in descriptor) descriptor.writable = true; Object.defineProperty(target, descriptor.key, descriptor); } } return function (Constructor, protoProps, staticProps) { if (protoProps) defineProperties(Constructor.prototype, protoProps); if (staticProps) defineProperties(Constructor, staticProps); return Constructor; }; }();
 
@@ -78332,8 +78500,6 @@ var _noResults = require('../no-results');
 var _noResults2 = _interopRequireDefault(_noResults);
 
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
-
-function _objectWithoutProperties(obj, keys) { var target = {}; for (var i in obj) { if (keys.indexOf(i) >= 0) continue; if (!Object.prototype.hasOwnProperty.call(obj, i)) continue; target[i] = obj[i]; } return target; }
 
 function _classCallCheck(instance, Constructor) { if (!(instance instanceof Constructor)) { throw new TypeError("Cannot call a class as a function"); } }
 
@@ -78388,6 +78554,9 @@ var WallEntries = function (_Component) {
                 return r.codigoMuro;
             })
         };
+
+        // bind event handlers
+        _this.passChannelPrivacity = _this.passChannelPrivacity.bind(_this);
         return _this;
     }
 
@@ -78398,7 +78567,12 @@ var WallEntries = function (_Component) {
                 location = _props.location,
                 showByChannel = _props.showByChannel;
 
-            showByChannel(location.state && location.state.channel || '');
+            var stateChannel = location.state && location.state.channel;
+
+            // evaluate if the user on session is susbcribe in the channel
+            if (this.passChannelPrivacity(location)) {
+                showByChannel(stateChannel);
+            }
         }
     }, {
         key: 'componentDidMount',
@@ -78422,7 +78596,7 @@ var WallEntries = function (_Component) {
                 });
             }
 
-            if (this.props.location !== nextProps.location && historyNext.action !== 'POP' && locationNext.state && {}.hasOwnProperty.call(locationNext.state, 'channel')) {
+            if (this.props.location !== nextProps.location && historyNext.action !== 'POP' && locationNext.state && {}.hasOwnProperty.call(locationNext.state, 'channel') && this.passChannelPrivacity(locationNext)) {
                 showByChannel(locationNext.state && locationNext.state.channel);
             }
         }
@@ -78435,22 +78609,43 @@ var WallEntries = function (_Component) {
                 shouldUpdate = _props2.shouldUpdate;
 
 
-            return results !== nextProps.results || isLoading !== nextProps.isLoading || isAdding !== nextProps.isAdding;
+            return !!(results !== nextProps.results || isLoading !== nextProps.isLoading || isAdding !== nextProps.isAdding);
+        }
+    }, {
+        key: 'passChannelPrivacity',
+        value: function passChannelPrivacity(location) {
+            var _props3 = this.props,
+                ownerData = _props3.ownerData,
+                channels = _props3.channels;
+
+
+            var stateChannel = location.state && location.state.channel;
+            var stateCodChannel = location.state && location.state.codChannel;
+            var evalChannelPrivacity = function evalChannelPrivacity(ch) {
+                return ch.codigoCanal === stateCodChannel && ch.canalAbierto;
+            };
+
+            return !!(channels.findIndex(evalChannelPrivacity) !== -1 || ownerData.channels.indexOf(stateCodChannel) !== -1 || stateChannel === '' || stateChannel === 'general' || stateChannel === undefined);
         }
     }, {
         key: 'render',
         value: function render() {
-            var _props3 = this.props,
-                match = _props3.match,
-                listId = _props3.listId,
-                isLoading = _props3.isLoading,
-                isAdding = _props3.isAdding,
-                props = _objectWithoutProperties(_props3, ['match', 'listId', 'isLoading', 'isAdding']);
+            var _this2 = this;
+
+            var _props4 = this.props,
+                match = _props4.match,
+                listId = _props4.listId,
+                isLoading = _props4.isLoading,
+                isAdding = _props4.isAdding,
+                location = _props4.location;
+
 
             return _react2.default.createElement(
                 'div',
                 { id: 'wrapper-wall-entries' },
-                _react2.default.createElement(_reactRouterDom.Route, { path: match.url + '/:channel?', component: _publishing2.default }),
+                _react2.default.createElement(_reactRouterDom.Route, { path: match.url + '/:channel?', render: function render(props) {
+                        return _react2.default.createElement(_publishing2.default, _extends({ passPrivacity: _this2.passChannelPrivacity }, props));
+                    } }),
                 _react2.default.createElement(
                     _reactNoSsr2.default,
                     { onSSR: _react2.default.createElement(WrapPreload, null) },
@@ -78459,7 +78654,7 @@ var WallEntries = function (_Component) {
                         { className: 'wrap-publishied-entries' },
                         !isLoading && !isAdding && !this.state.ids.length && _react2.default.createElement(_noResults2.default, { hasResults: false, message: 'No hay entradas para este canal' }),
                         isAdding && renderPreload(1),
-                        this.state.ids.map(renderEntries(listId)),
+                        this.passChannelPrivacity(location) ? this.state.ids.map(renderEntries(listId)) : null,
                         isLoading && renderPreload(15),
                         _react2.default.createElement(_loadMoreBound2.default, { listId: listId, isLoading: isLoading })
                     )
@@ -78475,22 +78670,29 @@ WallEntries.propTypes = {
     pageActions: _propTypes2.default.object.isRequired,
     isLoading: _propTypes2.default.bool.isRequired,
     isAdding: _propTypes2.default.bool.isRequired,
+    isFirstPage: _propTypes2.default.bool.isRequired,
     initPagination: _propTypes2.default.func.isRequired,
     showByChannel: _propTypes2.default.func.isRequired,
-    results: _propTypes2.default.arrayOf(_propTypes2.default.object),
-    listId: _propTypes2.default.string.isRequired
+    results: _propTypes2.default.arrayOf(_propTypes2.default.object).isRequired,
+    listId: _propTypes2.default.string.isRequired,
+    ownerData: _propTypes2.default.object.isRequired,
+    channels: _propTypes2.default.arrayOf(_propTypes2.default.object).isRequired
 };
 
 WallEntries.defaultProps = {
     isLoading: false,
     isAdding: false,
+    isFirstPage: false,
     results: [],
     listId: ''
 };
 
 var mapStateToProps = function mapStateToProps(state) {
     return {
-        isAdding: state.recipeEntries.get('isAdding')
+        isAdding: state.recipeEntries.get('isAdding'),
+        isFirstPage: state.recipeEntries.get('page') === 1,
+        ownerData: state.session.user,
+        channels: state.channel.channels
     };
 };
 var mapDispatchToProps = function mapDispatchToProps(dispatch) {
@@ -78499,7 +78701,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch) {
 
 exports.default = (0, _reactRouterDom.withRouter)((0, _reactRedux.connect)(mapStateToProps, mapDispatchToProps)(_paginateThis.decorators.tabulate(WallEntries)));
 
-},{"../../stores/wall":509,"../load-more-bound":475,"../no-results":476,"../preload":481,"./entry":484,"./publishing":487,"@orange-marmalade/paginate-this":33,"lodash":227,"prop-types":244,"react":448,"react-no-ssr":379,"react-redux":389,"react-router-dom":409,"redux":456}],489:[function(require,module,exports){
+},{"../../stores/wall":510,"../load-more-bound":475,"../no-results":476,"../preload":481,"./entry":484,"./publishing":488,"@orange-marmalade/paginate-this":33,"lodash":227,"prop-types":244,"react":448,"react-no-ssr":379,"react-redux":389,"react-router-dom":409,"redux":456}],490:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -78695,7 +78897,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     }
 }).call(undefined);
 
-},{}],490:[function(require,module,exports){
+},{}],491:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -80193,13 +80395,25 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
                 imgEl.setAttribute('src', imgDefault);
             }
         }
+
+        /**
+         * return an Error witn a message for function's required arguments
+         * @param message String
+         * @param type String [string, number]
+         * @return Error
+         */
+        , argIsRequired: function argIsRequired(message, type) {
+            message || (message = 'Missing parameter.');
+
+            throw new Error(message(type && +'. Expected' + type));
+        }
     };
 
     return Misc;
 });
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{}],491:[function(require,module,exports){
+},{}],492:[function(require,module,exports){
 'use strict';
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -80426,7 +80640,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 	}
 }).call(undefined);
 
-},{}],492:[function(require,module,exports){
+},{}],493:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -81168,7 +81382,7 @@ function configGlobalize() {
 }
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../../lang/es/messages.json":519,"../libs/inputmask/dist/inputmask/inputmask.extensions.js":513,"../libs/inputmask/dist/inputmask/inputmask.numeric.extensions.js":515,"../libs/inputmask/dist/inputmask/inputmask.phone.extensions.js":516,"../libs/inputmask/dist/inputmask/jquery.inputmask.js":517,"../libs/wnumb/wNumb.js":518,"./animated":468,"./helpers/misc":490,"cldr-data/supplemental/likelySubtags.json":88,"cldr-data/supplemental/ordinals.json":89,"cldr-data/supplemental/plurals.json":90,"globalize/dist/globalize":189,"globalize/dist/globalize/message":192,"globalize/dist/globalize/plural":194,"path":238,"underscore":462}],493:[function(require,module,exports){
+},{"../../lang/es/messages.json":520,"../libs/inputmask/dist/inputmask/inputmask.extensions.js":514,"../libs/inputmask/dist/inputmask/inputmask.numeric.extensions.js":516,"../libs/inputmask/dist/inputmask/inputmask.phone.extensions.js":517,"../libs/inputmask/dist/inputmask/jquery.inputmask.js":518,"../libs/wnumb/wNumb.js":519,"./animated":468,"./helpers/misc":491,"cldr-data/supplemental/likelySubtags.json":88,"cldr-data/supplemental/ordinals.json":89,"cldr-data/supplemental/plurals.json":90,"globalize/dist/globalize":189,"globalize/dist/globalize/message":192,"globalize/dist/globalize/plural":194,"path":238,"underscore":462}],494:[function(require,module,exports){
 (function (process){
 'use strict';
 
@@ -81178,15 +81392,10 @@ Object.defineProperty(exports, "__esModule", {
 exports.CALL_API = exports.httpApi = undefined;
 
 var _slicedToArray = function () { function sliceIterator(arr, i) { var _arr = []; var _n = true; var _d = false; var _e = undefined; try { for (var _i = arr[Symbol.iterator](), _s; !(_n = (_s = _i.next()).done); _n = true) { _arr.push(_s.value); if (i && _arr.length === i) break; } } catch (err) { _d = true; _e = err; } finally { try { if (!_n && _i["return"]) _i["return"](); } finally { if (_d) throw _e; } } return _arr; } return function (arr, i) { if (Array.isArray(arr)) { return arr; } else if (Symbol.iterator in Object(arr)) { return sliceIterator(arr, i); } else { throw new TypeError("Invalid attempt to destructure non-iterable instance"); } }; }(); // resources/assets/js/middleware/api.js
+// import { normalize, schema } from 'normalizr';
 
-
-var _normalizr = require('normalizr');
 
 var _humps = require('humps');
-
-var _misc = require('../helpers/misc');
-
-var _misc2 = _interopRequireDefault(_misc);
 
 var _axios = require('axios');
 
@@ -81317,7 +81526,7 @@ exports.default = function (store) {
 };
 
 }).call(this,require('_process'))
-},{"../helpers/misc":490,"_process":239,"axios":52,"humps":212,"normalizr":229}],494:[function(require,module,exports){
+},{"_process":239,"axios":52,"humps":212}],495:[function(require,module,exports){
 "use strict";
 
 Object.defineProperty(exports, "__esModule", {
@@ -81339,7 +81548,7 @@ var IndexPage = function IndexPage() {
 }; // resources/assets/js/pages/indexpage.js
 exports.default = IndexPage;
 
-},{"react":448}],495:[function(require,module,exports){
+},{"react":448}],496:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -81393,7 +81602,7 @@ var mapStateToProps = function mapStateToProps(state) {
 
 exports.default = (0, _reactRedux.connect)(mapStateToProps)(Layout);
 
-},{"../components/alertbox.js":471,"qs":247,"react":448,"react-redux":389,"react-router-config":395}],496:[function(require,module,exports){
+},{"../components/alertbox.js":471,"qs":247,"react":448,"react-redux":389,"react-router-config":395}],497:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -81440,7 +81649,7 @@ var Messaging = function Messaging() {
 
 exports.default = Messaging;
 
-},{"react":448,"react-no-ssr":379,"react-router-dom":409}],497:[function(require,module,exports){
+},{"react":448,"react-no-ssr":379,"react-router-dom":409}],498:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -81491,7 +81700,7 @@ var NotFound = function NotFound() {
 
 exports.default = NotFound;
 
-},{"react":448,"react-router-dom":409}],498:[function(require,module,exports){
+},{"react":448,"react-router-dom":409}],499:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -81562,7 +81771,7 @@ var Payment = function Payment(props) {
 
 exports.default = Payment;
 
-},{"../components/payment/form/payment-form":478,"../components/payment/payment-detail":480,"react":448}],499:[function(require,module,exports){
+},{"../components/payment/form/payment-form":478,"../components/payment/payment-detail":480,"react":448}],500:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -81627,7 +81836,7 @@ var Wall = function Wall(props) {
 // resources/assets/js/pages/wall.js
 exports.default = Wall;
 
-},{"../components/static/active-account":482,"../components/static/channels-filter":483,"../components/wall/wall-entries":488,"../stores/wall":509,"react":448}],500:[function(require,module,exports){
+},{"../components/static/active-account":482,"../components/static/channels-filter":483,"../components/wall/wall-entries":489,"../stores/wall":510,"react":448}],501:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -81687,7 +81896,7 @@ var routes = [{ component: _layout2.default,
 
 exports.default = routes;
 
-},{"../pages/indexpage":494,"../pages/layout":495,"../pages/messaging":496,"../pages/notfound":497,"../pages/payment":498,"../pages/wall":499}],501:[function(require,module,exports){
+},{"../pages/indexpage":495,"../pages/layout":496,"../pages/messaging":497,"../pages/notfound":498,"../pages/payment":499,"../pages/wall":500}],502:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -81728,7 +81937,7 @@ function reducer() {
     return state;
 }
 
-},{"normalizr":229}],502:[function(require,module,exports){
+},{"normalizr":229}],503:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -81791,7 +82000,7 @@ function reducer() {
 	}
 }
 
-},{}],503:[function(require,module,exports){
+},{}],504:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -81835,7 +82044,7 @@ function reducer() {
 	}
 }
 
-},{}],504:[function(require,module,exports){
+},{}],505:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -81913,7 +82122,7 @@ Object.defineProperty(exports, 'channel', {
 
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
-},{"./channel":501,"./error-message":502,"./form":503,"./messaging":505,"./payment":506,"./session":507,"./wall":509}],505:[function(require,module,exports){
+},{"./channel":502,"./error-message":503,"./form":504,"./messaging":506,"./payment":507,"./session":508,"./wall":510}],506:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -81938,7 +82147,7 @@ function reducer() {
 	}
 }
 
-},{"isomorphic-fetch":216}],506:[function(require,module,exports){
+},{"isomorphic-fetch":216}],507:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -82112,29 +82321,63 @@ function reducer() {
 }
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../helpers/laroute.js":489,"../helpers/misc":490,"./error-message":502,"globalize":197,"isomorphic-fetch":216,"lodash":227,"qs":247}],507:[function(require,module,exports){
+},{"../helpers/laroute.js":490,"../helpers/misc":491,"./error-message":503,"globalize":197,"isomorphic-fetch":216,"lodash":227,"qs":247}],508:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
+
+var _extends = Object.assign || function (target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i]; for (var key in source) { if (Object.prototype.hasOwnProperty.call(source, key)) { target[key] = source[key]; } } } return target; }; // resources/assets/js/stores/session.js
+
+
 exports.default = reducer;
-// resources/assets/js/stores/session.js
+
+var _wall = require('./wall');
+
+function _toConsumableArray(arr) { if (Array.isArray(arr)) { for (var i = 0, arr2 = Array(arr.length); i < arr.length; i++) { arr2[i] = arr[i]; } return arr2; } else { return Array.from(arr); } }
+
 var initialState = {
     rootUrl: '',
     csrftoken: null,
-    user: []
+    user: {}
+};
 
-    // reducer
-};function reducer() {
-    var state = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : initialState;
+var reduceUser = function reduceUser() {
+    var state = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : initialState.user;
     var action = arguments[1];
+    var type = action.type,
+        data = action.data;
 
+
+    if (type === _wall.actionTypes.SUBSCRIBE_CHANNEL_SUCCESS) {
+        return _extends({}, state, {
+            channels: [].concat(_toConsumableArray(state.channels), [data.codigoCanal])
+        });
+    }
 
     return state;
+};
+
+// reducer
+function reducer() {
+    var state = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : initialState;
+    var action = arguments[1];
+    var type = action.type,
+        payload = action.payload,
+        error = action.error,
+        data = action.data;
+
+
+    switch (type) {
+        case _wall.actionTypes.SUBSCRIBE_CHANNEL_SUCCESS:
+            return _extends({}, state, { user: reduceUser(state.user, action) });
+        default:
+            return state;
+    }
 }
 
-},{}],508:[function(require,module,exports){
+},{"./wall":510}],509:[function(require,module,exports){
 (function (process){
 'use strict';
 
@@ -82194,7 +82437,7 @@ function factoryStore(preloadedState) {
 }
 
 }).call(this,require('_process'))
-},{"../middleware/api":493,"./":504,"@orange-marmalade/paginate-this":33,"_process":239,"redux":456,"redux-devtools-extension/developmentOnly":449,"redux-thunk":450}],509:[function(require,module,exports){
+},{"../middleware/api":494,"./":505,"@orange-marmalade/paginate-this":33,"_process":239,"redux":456,"redux-devtools-extension/developmentOnly":449,"redux-thunk":450}],510:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -82249,7 +82492,10 @@ var actionTypes = exports.actionTypes = {
     ENTRIES_FAILURE: '@@wall/ENTRIES_FAILURE',
     CREATE_ENTRY_REQUEST: '@@wall/CREATE_ENTRY_REQUEST',
     CREATE_ENTRY_SUCCESS: '@@wall/CREATE_ENTRY_SUCCESS',
-    CREATE_ENTRY_FAILURE: '@@wall/CREATE_ENTRY_FAILURE'
+    CREATE_ENTRY_FAILURE: '@@wall/CREATE_ENTRY_FAILURE',
+    SUBSCRIBE_CHANNEL_REQUEST: '@@wall/SUBSCRIBE_CHANNEL_REQUEST',
+    SUBSCRIBE_CHANNEL_SUCCESS: '@@wall/SUBSCRIBE_CHANNEL_SUCCESS',
+    SUBSCRIBE_CHANNEL_FAILURE: '@@wall/SUBSCRIBE_CHANNEL_FAILURE'
 };
 
 var ENTRIES_REQUEST = actionTypes.ENTRIES_REQUEST,
@@ -82306,6 +82552,29 @@ var createEntry = function createEntry() {
         }
     });
 };
+
+var SUBSCRIBE_CHANNEL_REQUEST = actionTypes.SUBSCRIBE_CHANNEL_REQUEST,
+    SUBSCRIBE_CHANNEL_SUCCESS = actionTypes.SUBSCRIBE_CHANNEL_SUCCESS,
+    SUBSCRIBE_CHANNEL_FAILURE = actionTypes.SUBSCRIBE_CHANNEL_FAILURE;
+
+var _subscribeChannel = function _subscribeChannel() {
+    var data = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {};
+    var params = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
+
+    var csrftoken = data.csrftoken,
+        restData = _objectWithoutProperties(data, ['csrftoken']);
+
+    return _defineProperty({}, _api.CALL_API, {
+        types: [SUBSCRIBE_CHANNEL_REQUEST, SUBSCRIBE_CHANNEL_SUCCESS, SUBSCRIBE_CHANNEL_FAILURE],
+        endpoint: _laroute2.default.route('comunidad.canalusuario.store', _extends({}, params)),
+        data: restData,
+        meta: {
+            method: 'post',
+            csrftoken: csrftoken
+        }
+    });
+};
+
 var actionCreators = {
     attachEntries: function attachEntries() {
         var attachItems = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : [];
@@ -82347,7 +82616,7 @@ var actionCreators = {
             var promise = dispatch(fetchEntries({ 'csrftoken': session.csrftoken }, _extends({
                 offset: (page - 1) * pageSize,
                 limit: pageSize
-            }, restQuery)));
+            }, JSON.parse(JSON.stringify(restQuery)))));
 
             return promise.then(function (resp) {
 
@@ -82382,9 +82651,32 @@ var actionCreators = {
             });
         };
     },
-
     showByChannel: function showByChannel(channel) {
-        return pageActions.setFilter('url_canal', channel);
+        return function (dispatch, getState) {
+            dispatch(pageActions.resetResults([]));
+            return dispatch(pageActions.setFilter('url_canal', channel || undefined));
+        };
+    },
+    subscribeChannel: function subscribeChannel(slug) {
+        return function (dispatch, getState) {
+            var _getState4 = getState(),
+                session = _getState4.session,
+                channel = _getState4.channel;
+
+            var promise = dispatch(_subscribeChannel(_defineProperty({
+                'csrftoken': session.csrftoken,
+                '_token': session.csrftoken
+            }, slug, true)));
+
+            return promise.then(function (resp) {
+
+                if (resp.data.success) {
+                    return dispatch(actionCreators.showByChannel(channel.channels.find(function (ch) {
+                        return ch.codigoCanal === resp.data.codigoCanal;
+                    }).urlCanal));
+                }
+            });
+        };
     }
 };
 
@@ -82436,6 +82728,8 @@ function reducer() {
         data = action.data;
 
     // switch(type) {
+    //     actionTypes.SUBSCRIBE_CHANNEL_SUCCESS:
+    //         return {state}
     //     default:
     //         return state;
     // }
@@ -82443,7 +82737,7 @@ function reducer() {
     return state;
 };
 
-},{"../helpers/laroute.js":489,"../middleware/api":493,"@orange-marmalade/paginate-this":33,"immutable":213}],510:[function(require,module,exports){
+},{"../helpers/laroute.js":490,"../middleware/api":494,"@orange-marmalade/paginate-this":33,"immutable":213}],511:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -82631,7 +82925,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     }, DependencyLib.Event.prototype = window.Event.prototype, DependencyLib;
 });
 
-},{"../global/document":511,"../global/window":512}],511:[function(require,module,exports){
+},{"../global/document":512,"../global/window":513}],512:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -82648,7 +82942,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     return document;
 }) : "object" == (typeof exports === "undefined" ? "undefined" : _typeof(exports)) && (module.exports = document);
 
-},{}],512:[function(require,module,exports){
+},{}],513:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -82665,7 +82959,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     return window;
 }) : "object" == (typeof exports === "undefined" ? "undefined" : _typeof(exports)) && (module.exports = window);
 
-},{}],513:[function(require,module,exports){
+},{}],514:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -82766,7 +83060,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     }), Inputmask;
 });
 
-},{"./dependencyLibs/inputmask.dependencyLib":510,"./inputmask":514}],514:[function(require,module,exports){
+},{"./dependencyLibs/inputmask.dependencyLib":511,"./inputmask":515}],515:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -84420,7 +84714,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     }, Inputmask;
 });
 
-},{"./dependencyLibs/inputmask.dependencyLib":510,"./global/document":511,"./global/window":512}],515:[function(require,module,exports){
+},{"./dependencyLibs/inputmask.dependencyLib":511,"./global/document":512,"./global/window":513}],516:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -84731,7 +85025,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     }), Inputmask;
 });
 
-},{"./dependencyLibs/inputmask.dependencyLib":510,"./inputmask":514}],516:[function(require,module,exports){
+},{"./dependencyLibs/inputmask.dependencyLib":511,"./inputmask":515}],517:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -84799,7 +85093,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     }), Inputmask;
 });
 
-},{"./dependencyLibs/inputmask.dependencyLib":510,"./inputmask":514}],517:[function(require,module,exports){
+},{"./dependencyLibs/inputmask.dependencyLib":511,"./inputmask":515}],518:[function(require,module,exports){
 (function (global){
 "use strict";
 
@@ -84870,7 +85164,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 });
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"./inputmask":514}],518:[function(require,module,exports){
+},{"./inputmask":515}],519:[function(require,module,exports){
 'use strict';
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -85224,7 +85518,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 	return wNumb;
 });
 
-},{}],519:[function(require,module,exports){
+},{}],520:[function(require,module,exports){
 module.exports={
 	"es-CO": {
 		"likedBy": [

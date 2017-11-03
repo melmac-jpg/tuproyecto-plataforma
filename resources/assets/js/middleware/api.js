@@ -1,7 +1,6 @@
 // resources/assets/js/middleware/api.js
-import { normalize, schema } from 'normalizr';
+// import { normalize, schema } from 'normalizr';
 import { camelizeKeys } from 'humps';
-import Misc from '../helpers/misc';
 import axios from 'axios';
 
 const API_ROOT = `http://localhost${process.env.NODE_ENV !== 'production' ? process.env.BASE_PATHNAME : ''}`;
