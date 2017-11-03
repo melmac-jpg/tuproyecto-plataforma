@@ -44,7 +44,7 @@ class FormPost extends Component {
         e.preventDefault();
 
         this.props.storeEntry(this.nodeForm.id, {
-            [this.txtNode.name]: this.parsedContent,
+            [this.nodeTxt.name]: this.parsedContent,
             url_canal: this.props.channelUrl === 'general' ? '' : this.props.channelUrl
         });
 
@@ -64,7 +64,7 @@ class FormPost extends Component {
 
         return(
             <Form id="form_publish_post" onSubmit={this.handleSubmit} onChange={this.handleChange} formRef={node => { this.nodeForm = node; }} style={style}>
-                <div className="card-form" style={{marginTop: 0}}>
+                <div className="card-form" style={{ marginTop: 0 }}>
                     <div className="card-content">
                         <div className="row">
                             <div className="mobile-6 columns">
@@ -97,7 +97,7 @@ class FormPost extends Component {
                         <div className="row">
                             <div className="small-12 columns">
                                 <div className="textarea-panel">
-                                    <textarea name="texto_muro" rows="3" placeholder="Escribe tu publicación" ref={node => { this.txtNode = node; }}></textarea>
+                                    <textarea name="texto_muro" rows="3" placeholder="Escribe tu publicación" ref={node => { this.nodeTxt = node; }} required={true}></textarea>
                                 </div>
                             </div>
                         </div>
@@ -108,7 +108,7 @@ class FormPost extends Component {
                                 <a href="#" className="dark-text normal-text" onClick={this.handleClose}>Cancelar</a>
                             </li>
                             <li className="has-image">
-                                <button type="submit" className="btn waves-effect waves-light button small sky-blue radius btn-shadow btn-bold btn-clean-margin">Publicar</button>
+                                <button type="submit" className="waves-effect waves-light button small sky-blue radius btn-bold btn-clean-margin">Publicar</button>
                             </li>
                         </ul>
                     </div>

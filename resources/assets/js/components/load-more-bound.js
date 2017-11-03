@@ -23,7 +23,7 @@ class LoadMoreBound extends Component {
 
     componentWillReceiveProps(nextProps) {
         if(this.props.isLoading !== nextProps.isLoading) {
-            this.setState({ isLoading:nextProps.isLoading });
+            this.setState({ isLoading: nextProps.isLoading });
         }
     }
 

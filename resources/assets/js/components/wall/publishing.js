@@ -1,5 +1,6 @@
 // resources/assets/js/components/wall/publishing.js
 import React, { Component } from 'react';
+import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import Misc from '../../helpers/misc';
 import { thumbs } from '../../helpers/states';
@@ -8,6 +9,7 @@ import { Route, Link, Switch } from 'react-router-dom';
 // app componenets
 import ChoosePublishing from './form/choose-publishing';
 import FormPost from './form/form-post';
+import FormSubscribeChannel from './form/form-subscribe-channel';
 
 const ButtonPublishing = ({ match, ownerData, hasChannel }) => (
     <Link to={{
@@ -38,7 +40,7 @@ const SwitchForm = ({ match, history, location, ...props }) => {
     }
 };
 
-const Publishing = ({ match, location, history, ownerData }) => {
+const Publishing = ({ match, location, history, ownerData, passPrivacity }) => {
 
     const handleBack = (e) => {
         if(e) {
@@ -81,6 +83,11 @@ const Publishing = ({ match, location, history, ownerData }) => {
                     :
                     null
                 }
+                { !passPrivacity(location) ?
+                    <Route path={`${match.url}`} component={FormSubscribeChannel} />
+                    :
+                    null
+                }
                 <Route path={`${match.url}`} render={(props) => (
                     <ButtonPublishing ownerData={ownerData} hasChannel={hasChannel} {...props} />
                 )} />
@@ -99,6 +106,18 @@ const Publishing = ({ match, location, history, ownerData }) => {
     );
 };
 
+Publishing.propTypes = {
+    match: PropTypes.object.isRequired,
+    location: PropTypes.object.isRequired,
+    history: PropTypes.object.isRequired,
+    onPrivacity: PropTypes.func,
+    ownerData: PropTypes.object.isRequired
+};
+
+Publishing.defaultProps = {
+    onPrivacity: () => {}
+};
+
 // styles for component
 const styles = {
     choosingBox: {
@@ -115,7 +134,7 @@ const styles = {
         background: 'rgba(0, 0, 0, .4)',
         zIndex: 100
     }
-}
+};
 
 const mapStateToProps = state => ({
     ownerData: state.session.user
