@@ -1,6 +1,6 @@
 // resources/assets/js/stores/wall.js
 import laroute from '../helpers/laroute.js';
-import { CALL_API } from '../middleware/api';
+import { CALL_API, CancelToken } from '../middleware/api';
 import { createPaginator, composables, configurePageParams } from '@orange-marmalade/paginate-this';
 import Immutable, { List } from 'immutable';
 
@@ -32,10 +32,11 @@ export const actionTypes = {
     SUBSCRIBE_CHANNEL_FAILURE: '@@wall/SUBSCRIBE_CHANNEL_FAILURE'
 };
 
-const { ENTRIES_REQUEST, ENTRIES_SUCCESS, ENTRIES_FAILURE } = actionTypes;
 // ---------------
 // action creators
 // ---------------
+let cancelFecth = null;
+const { ENTRIES_REQUEST, ENTRIES_SUCCESS, ENTRIES_FAILURE } = actionTypes;
 /**
  * fetch to data to consume the api of application
  * @param data Object
@@ -50,7 +51,12 @@ const fetchEntries = (data = {}, params = {}) => {
             types: [ENTRIES_REQUEST, ENTRIES_SUCCESS, ENTRIES_FAILURE],
             endpoint: laroute.route('api.comunidad.index', {...params}),
             data: restData,
-            meta: { csrftoken }
+            meta: {
+                csrftoken,
+                cancelToken: new CancelToken(c => {
+                    cancelFecth = c;
+                })
+            }
         }
     }
 };
@@ -154,6 +160,8 @@ export const actionCreators = {
         });
     },
     showByChannel: (channel) => (dispatch, getState) => {
+        if(typeof cancelFecth === 'function') cancelFecth();
+
         dispatch(pageActions.resetResults([]));
         return dispatch(pageActions.setFilter('url_canal', channel || undefined));
     },

@@ -8,7 +8,7 @@ import { initializeStore, middleware as paginateMiddleware } from '@orange-marma
 // define middlewares to pass when to create the store of redux
 const middlewares = [thunkMiddleware, apiMiddleware];
 
-if( process.env.NODE_ENV !== 'production' ) {
+if( process.env.NODE_ENV !== 'production' && typeof window !== 'undefined' ) {
     middlewares.push(paginateMiddleware.spill);
 }
 const mainMiddleware = midds => applyMiddleware.apply(null, midds);

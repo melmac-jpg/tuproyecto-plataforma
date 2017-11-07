@@ -1,0 +1,31 @@
+// resources/assets/js/components/static/profile-completed-info.js
+import React from 'react';
+import { connect } from 'react-redux';
+import Misc from '../../helpers/misc';
+import laroute from '../../helpers/laroute';
+
+const ProfileCompletedInfo = ({ ownerData }) => (
+    <div className="profile-completed-info panel-content with-title radius">
+        <h6 className="title-panel white-bg lighter-header clean-bottom text-sm gray-base-text">
+            Completa tu perfil
+            <span className=""></span>
+        </h6>
+        <div className="">
+            <label className="label title dark-text text-left text-md">Te faltan algunos pasos para completar tu perfil</label>
+            <ul className="profile-completed-info-list list-info-data disc text-md inst-color-secondary">
+                <li><span className="gray-dark-text">Título profesional</span></li>
+                <li><span className="gray-dark-text">Descripción breve</span></li>
+                <li><span className="gray-dark-text">Teléfono</span></li>
+                <li><span className="gray-dark-text">Experiencia</span></li>
+                <li><span className="gray-dark-text">Educación</span></li>
+            </ul>
+            <a href={laroute.route('usuario.nickname', { nickname: ownerData.nicknameUsuario })} className="text-sm">Editar mi perfil</a>
+        </div>
+    </div>
+);
+
+const mapStateToProps = state => ({
+    ownerData: state.session.user
+});
+
+export default connect(mapStateToProps)(ProfileCompletedInfo)

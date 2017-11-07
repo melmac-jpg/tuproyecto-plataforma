@@ -14,6 +14,11 @@ export const httpApi = axios.create({
     }
 });
 
+// create a source cancel token and export it
+export const CancelToken = axios.CancelToken
+const source = CancelToken.source();
+export const sourceCancel = source.cancel;
+
 /**
  * Fetches an API response and normalizes the result JSON according to schema.
  * This makes every API response have the same shape, regardless of how nested it was.
@@ -26,7 +31,8 @@ export const httpApi = axios.create({
  */
 const callApi = ({ endpoint:fullUrl, schema, data, meta }) => {
     let setConfig = {
-        method: meta && meta.method ? meta.method: 'get',
+        cancelToken: (meta && meta.cancelToken) || source.token,
+        method: (meta && meta.method) || 'get',
         data
     };
     meta && meta.csrftoken && (httpApi.defaults.headers.common['Authorization'] = meta.csrftoken);

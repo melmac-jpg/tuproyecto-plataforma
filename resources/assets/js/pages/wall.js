@@ -6,6 +6,7 @@ import { LIST_ID as listIdWall } from '../stores/wall';
 import WallEntries from '../components/wall/wall-entries';
 import ChannelsFilter from '../components/static/channels-filter';
 import ActiveAccount from '../components/static/active-account';
+import ProfileCompletedInfo from '../components/static/profile-completed-info';
 
 const Wall = (props) => {
     return (
@@ -24,6 +25,7 @@ const Wall = (props) => {
                 <div className="tablet-3 columns">
                     {/* Show static sections */}
                     <aside className="right-aside-wrapper">
+                        <ProfileCompletedInfo />
                         <ActiveAccount text={`Verifica tu cuenta para acceder a contenido premium`} />
                     </aside>
                 </div>
