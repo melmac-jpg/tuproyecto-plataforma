@@ -173,7 +173,12 @@ class React
 			'nickname_usuario' => $user->nickname_usuario,
 			'imagen_usuario' => $user->imagen_usuario,
 			'usuario_verificado' => ($userinstitution->institucion->verificacion_cuentas_institucion ? $userinstitution->usuario_verificado : true),
-			'channels' => $userinstitution->canales->pluck('codigo_canal')->toArray()
+			'channels' => $userinstitution->canales->pluck('codigo_canal')->toArray(),
+			'profesion_usuario' => $user->profesion_usuario,
+			'biografia_usuario' => $user->biografia_usuario,
+			'experiencia_usuario' => $user->experiencia_usuario,
+			'linkedin_usuario' => $user->linkedin_usuario,
+			'educations' => $user->educaciones->pluck('codigo_nivel_educacion')->toArray()
 		];
 	}
 }

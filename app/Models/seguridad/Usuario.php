@@ -703,6 +703,11 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
         return $this->hasMany('App\EspecialidadUsuario','codigo_usuario','codigo_usuario');
     }
 
+   	public function educaciones()
+    {
+        return $this->hasMany('App\NivelEducacionUsuario','codigo_usuario','codigo_usuario');
+    }
+
     public function specialties()
     {
        return $this->belongsToMany('App\Especialidad', 'core.especialidad_usuario', 'codigo_usuario', 'codigo_especialidad');
