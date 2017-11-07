@@ -34,7 +34,7 @@
 
 					<div class="row">
 						<div class="mobile-4 small-3 medium-2 columns input-field">
-							<input type="text" name="sesiones_presencial" value="" class="spinner-quantity" required pattern="greater_than_zero" data-abide-ignore>
+							<input type="text" name="sesiones_presencial" value="" class="spinner-quantity" pattern="greater_than_zero">
 						</div>
 					</div>
 				</div>
@@ -62,7 +62,7 @@
 
 					<div class="row">
 						<div class="mobile-4 small-3 medium-2 columns input-field">
-							<input type="text" name="sesiones_virtual" value="" class="spinner-quantity" required pattern="greater_than_zero" data-abide-ignore>
+							<input type="text" name="sesiones_virtual" value="" class="spinner-quantity" pattern="greater_than_zero">
 						</div>
 					</div>
 				</div>
