@@ -291,6 +291,7 @@
   @import "landing/layout/sections/innpulsa/innpulsa-successful-projects";
   @import "landing/layout/sections/innpulsa/innpulsa-stats";
   @import "landing/layout/sections/innpulsa/innpulsa-achievements";
+  @import "landing/layout/sections/innpulsa/innpulsa-blog";
 
   // amcham
 	@import "landing/layout/sections/amcham/amcham-banner";
@@ -312,7 +313,7 @@
 	@import "landing/layout/sections/startupcitymed/startupcitymed-stages";
 	@import "landing/layout/sections/startupcitymed/startupcitymed-team";
 
-	//demo
+	// demo
 	@import "landing/layout/sections/demo/demo-header";
 	@import "landing/layout/sections/demo/demo-banner";
 	@import "landing/layout/sections/demo/demo-benefits-section";
@@ -322,13 +323,17 @@
 	// @import "landing/layout/sections/demo/demo-achievements-section";
 	// @import "landing/layout/sections/demo/demo-team-section";
 
-	//koideas
+	// koideas
 	@import "landing/layout/sections/koideas/koideas-header";
 	@import "landing/layout/sections/koideas/koideas-banner";
 	@import "landing/layout/sections/koideas/koideas-about";
 	@import "landing/layout/sections/koideas/koideas-infocategories";
 	@import "landing/layout/sections/koideas/koideas-popular-courses";
 	@import "landing/layout/sections/koideas/koideas-achievements";
+
+	// copo
+	@import "landing/layout/sections/copo/copo-header";
+
 
 // states
 // -----------------------------
@@ -384,11 +389,14 @@
 	// selectrain
 	@import "landing/themes/selectrain/selectrain-main";
 
-	//startupcitymed
+	// startupcitymed
 	@import "landing/themes/startupcitymed/_startupcitymed-main";
 
 	// demo
 	@import "landing/themes/demo/demo-main";
 
-	//koideas
+	// koideas
 	@import "landing/themes/koideas/koideas-main";
+
+	// copo
+	@import "landing/themes/copo/copo-main";

@@ -1,0 +1,29 @@
+#{$wrapper-land}.wrapper-tuproyecto {
+
+	/**
+	* =========================
+	* General styles
+	* =========================
+	*/
+
+	/**
+	* =========================
+	* Sections styles
+	* =========================
+	*/
+
+
+	#{$main-land} {
+
+		@extend %copo-header !optional;
+
+		// .section-land {
+		// 	.title-section-land {
+		// 		color: $koideas-bright-red-color;
+		// 		font-weight: 600;
+		// 	}
+		// }
+
+	}
+
+}
