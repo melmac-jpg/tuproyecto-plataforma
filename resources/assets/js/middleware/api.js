@@ -15,7 +15,7 @@ export const httpApi = axios.create({
 });
 
 // create a source cancel token and export it
-export const CancelToken = axios.CancelToken
+export const CancelToken = axios.CancelToken;
 const source = CancelToken.source();
 export const sourceCancel = source.cancel;
 
@@ -102,12 +102,16 @@ export default store => next => action => {
             data: response
         })),
         error => {
-            return next(actionWith({
-                type: failureType,
-                error: (error.message && error) || new Error('Something bad happened')
-            }));
-
-            throw error;
+            if (axios.isCancel(error)) {
+                console.log('Request canceled', error.message);
+            } else {
+                // handle error
+                return next(actionWith({
+                    type: failureType,
+                    error: (error.message && error) || new Error('Something bad happened')
+                }));
+                throw error;
+            }
         }
     );
 }

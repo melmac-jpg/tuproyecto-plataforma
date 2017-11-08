@@ -65,4 +65,14 @@
 			margin-bottom: rem-calc(15);
 		}
 	}
+
+	// static articles summary
+	.articles-summary-section,
+		.events-summary-section,
+			.courses-summary-section {
+
+		.panel-action {
+			margin-top: rem-calc(15);
+		}
+	}
 }

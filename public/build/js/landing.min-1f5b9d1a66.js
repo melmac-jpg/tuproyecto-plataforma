@@ -1914,7 +1914,7 @@
          * @param average Number|String
          * @return Number 0 - 5
          */
-        ,   inStar: function (average) {
+        , inStar: function (average) {
             average = parseFloat(average);
 
             if( average >= 4.3 && average <= 5 ) return 5;
@@ -1931,7 +1931,7 @@
          * @param average Number|String
          * @return Number 0 - 5
          */
-        ,   inStarHalf: function (average) {
+        , inStarHalf: function (average) {
             average = parseFloat(average);
 
             if( average >= 4.3 && average < 4.8 ) return 5;
@@ -1948,12 +1948,24 @@
          * @param imgEl Element
          * @param imgDefault String, image's url
          */
-        ,   imageDefault: function (imgEl, imgDefault) {
+        , imageDefault: function (imgEl, imgDefault) {
             imgDefault || (imgDefault = '');
 
             if (imgEl.getAttribute('src') != imgDefault) {
                 imgEl.setAttribute('src', imgDefault);
             }
+        }
+
+        /**
+         * return an Error witn a message for function's required arguments
+         * @param message String
+         * @param type String [string, number]
+         * @return Error
+         */
+        , argIsRequired: function (message, type) {
+            message || (message = 'Missing parameter.');
+
+            throw new Error(message (type && +'. Expected'+ type) );
         }
     };
 

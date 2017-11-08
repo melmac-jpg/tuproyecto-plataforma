@@ -4,13 +4,13 @@
     <tbody>
         <tr>
         	<th class="center titleespecial">
-        		CARTA DE COMPROMISO SUSCRITA POR {{ $data->nombre_representante_legal }} {{ $data->apellidos_representante_legal }} A FAVOR DE LA FIDUCIARIA COLOMBIANA DE COMERCIO EXTERIOR S.A., FIDUCÓLDEX, QUIEN ACTÚA COMO VOCERA DE LA UNIDAD DE GESTIÓN DE CRECIMIENTO EMPRESARIAL DE CONFORMIDAD CON LO ESTABLECIDO EN EL ARTÍCULO 13 DE LA LEY 1753 DE 2015 Y EL CONTRATO DE CESIÓN DEL CONVENIO INTERADMINISTRATIVO N° 375  DE 2015 (INNPULSA COLOMBIA)
-        	</th>            
+        		CARTA DE COMPROMISO SUSCRITA POR {{ strtoupper($data->nombre_representante_legal) }} {{ strtoupper($data->apellidos_representante_legal) }} A FAVOR DE LA FIDUCIARIA COLOMBIANA DE COMERCIO EXTERIOR S.A., FIDUCÓLDEX, QUIEN ACTÚA COMO VOCERA DE LA UNIDAD DE GESTIÓN DE CRECIMIENTO EMPRESARIAL DE CONFORMIDAD CON LO ESTABLECIDO EN EL ARTÍCULO 13 DE LA LEY 1753 DE 2015 Y EL CONTRATO DE CESIÓN DEL CONVENIO INTERADMINISTRATIVO N° 375  DE 2015 (INNPULSA COLOMBIA)
+        	</th>
         </tr>
     </tbody>
 </table>
 <br>
-<p>El suscrito {{ $data->nombre_representante_legal }} {{ $data->apellidos_representante_legal }}, identificado con la cédula de ciudadanía número {{$data->identificacion_rep_legal }} expedida en {{$data->ciudad_rep_legal }} y quien, en adelante, y para los efectos de esta CARTA DE COMPROMISO se denominará EL EMPRESARIO, mediante el presente instrumento se obliga de forma unilateral, incondicional e irrevocable a favor de la Fiduciaria Colombiana de Comercio Exterior S.A., FIDUCÓLDEX, quien actúa como vocera de la Unidad de Gestión de Crecimiento Empresarial, de conformidad con lo establecido en el artículo 13 de la Ley 1753 de 2015 y el Contrato de Cesión del Convenio Interadministrativo N° 375 de 2015 y que en adelante se denominará INNPULSA COLOMBIA, en los términos que se indican a continuación, previas las siguientes:</p>
+<p>El suscrito {{ strtoupper($data->nombre_representante_legal) }} {{ strtoupper($data->apellidos_representante_legal) }}, identificado con la cédula de ciudadanía número {{$data->identificacion_rep_legal }} expedida en {{$data->ciudad_rep_legal }} y quien, en adelante, y para los efectos de esta CARTA DE COMPROMISO se denominará EL EMPRESARIO, mediante el presente instrumento se obliga de forma unilateral, incondicional e irrevocable a favor de la Fiduciaria Colombiana de Comercio Exterior S.A., FIDUCÓLDEX, quien actúa como vocera de la Unidad de Gestión de Crecimiento Empresarial, de conformidad con lo establecido en el artículo 13 de la Ley 1753 de 2015 y el Contrato de Cesión del Convenio Interadministrativo N° 375 de 2015 y que en adelante se denominará INNPULSA COLOMBIA, en los términos que se indican a continuación, previas las siguientes:</p>
 <h3 class="justify">CONSIDERACIONES: </h3>
 <ol>
 	<li class="justify">Que la Ley 1753 de 2015 (Plan Nacional de Desarrollo 2014-2018) en su artículo 13 ordenó la unificación del Fondo de Modernización e Innovación para las Micro, Pequeñas y Medianas Empresas y de la Unidad de Desarrollo e Innovación en los siguientes términos:
@@ -34,8 +34,8 @@
 	<li class="justify">Que el objetivo principal de INNPULSA COLOMBIA es intervenir sobre los diferentes actores del sector productivo para conseguir que más innovadores y empresarios incursionen en procesos de desarrollo empresarial jalonados por la innovación. INNPULSA COLOMBIA estimula la creación de alianzas entre el sector público, el sector privado y la academia, como eje fundamental del desarrollo empresarial y pilar de la estrategia nacional de innovación y trabaja por generar una cultura del emprendimiento y la innovación en el país.</li>
 	<li class="justify">Que el día 03 de octubre de 2016, INNPULSA COLOMBIA abrió la invitación pública “ALDEA Emprendamos juntos una aventura que nos conecta” la cual tiene por objeto “Apoyar a empresarios y emprendedores innovadores en Colombia a superar sus obstáculos y encontrar financiación, dinamizando sus entornos regionales de innovación y emprendimiento, para que alcancen el máximo potencial de sus empresas, a través de una comunidad en la que pueden encontrar conexiones claves.”</li>
 	<li class="justify">Que en cumplimiento de sus objetivos, INNPULSA COLOMBIA busca por medio de ALDEA construir una comunidad donde empresarios y emprendedores innovadores tienen la oportunidad de superar las barreras más difíciles, a través de un proceso que incluye cuatro retos: Primer Reto: ¡Conozcámonos!, Segundo Reto: ¡Conversa con Expertos!, Tercer Reto: ¡Conéctate con tus asesores!, y Cuarto Reto: ¡Levantemos Capital!.</li>
-	
-	<li class="justify">Que luego de realizados el primer y segundo reto definido en los términos de la invitación ALDEA, identificadas y priorizadas las necesidades empresariales respectivas, EL EMPRESARIO ha sido acreedor de la(s)llave(s) de acceso por valor de {{ $valor_llave_acceso_letras }} (${{ number_format($valor_llave_acceso,0,',','.') }}) para redimir en servicios ofrecidos por asesores de servicios especializados (En adelante ASESOR) habilitados previamente por iNNpulsa Colombia.</li>	
+
+	<li class="justify">Que luego de realizados el primer y segundo reto definido en los términos de la invitación ALDEA, identificadas y priorizadas las necesidades empresariales respectivas, EL EMPRESARIO ha sido acreedor de la(s)llave(s) de acceso por valor de {{ $valor_llave_acceso_letras }} (${{ number_format($valor_llave_acceso,0,',','.') }}) para redimir en servicios ofrecidos por asesores de servicios especializados (En adelante ASESOR) habilitados previamente por iNNpulsa Colombia.</li>
 	<li class="justify">Que la(s) llave(s) de acceso solo podrá(n) utilizarse para redimir servicios en las siguientes temáticas :
 	@foreach($categories as $category)
 	<ul>
@@ -50,7 +50,7 @@
 <p class="justify">Previas las anteriores consideraciones la presente carta de compromiso se regirá por las siguientes:</p>
 <h3 class="justify">CLÁUSULAS: </h3>
 <p class="justify">
-	PRIMERA. - En virtud de la presente CARTA DE COMPROMISO y de conformidad con lo establecido en la Invitación publicada el 3 de octubre de 2016 con sus respectivas adendas, EL EMPRESARIO se obliga de forma unilateral, incondicional e irrevocable a favor de INNPULSA COLOMBIA a: 
+	PRIMERA. - En virtud de la presente CARTA DE COMPROMISO y de conformidad con lo establecido en la Invitación publicada el 3 de octubre de 2016 con sus respectivas adendas, EL EMPRESARIO se obliga de forma unilateral, incondicional e irrevocable a favor de INNPULSA COLOMBIA a:
 </p>
 <ol>
 	<li class="justify">A participar de forma activa y comprometida en todas las actividades propuestas en el marco del programa ALDEA.</li>
@@ -81,7 +81,7 @@
 </p>
 
 <p class="justify">
-	QUINTA. - EL EMPRESARIO certifica a FIDUCOLDEX, COMO VOCERA Y ADMINISTRADORA DE INNPULSA COLOMBIA DE GESTION DE CRECIMIENTO EMPRESARIAL que sus recursos no provienen ni se destinan al ejercicio de ninguna actividad ilícita o de actividades de lavado de dinero proveniente de éstas o de actividades relacionadas con la financiación del terrorismo. 
+	QUINTA. - EL EMPRESARIO certifica a FIDUCOLDEX, COMO VOCERA Y ADMINISTRADORA DE INNPULSA COLOMBIA DE GESTION DE CRECIMIENTO EMPRESARIAL que sus recursos no provienen ni se destinan al ejercicio de ninguna actividad ilícita o de actividades de lavado de dinero proveniente de éstas o de actividades relacionadas con la financiación del terrorismo.
 
 	EL EMPRESARIO se obliga a realizar todas las actividades encaminadas a asegurar que todos sus socios, administradores, clientes, proveedores, empleados, etc., y los recursos de estos, no se encuentren relacionados o provengan, de actividades ilícitas, particularmente de lavado de activos o financiación del terrorismo.
 
@@ -93,12 +93,10 @@
 </p>
 
 <p class="justify">
-	Para constancia se firma por EL EMPRESARIO a los _______ días del mes de _________________________ de _________.
+	Para constancia se firma por EL EMPRESARIO a los {{ $dia }} días del mes de {{ trans("app.".strtolower(jdmonthname(gregoriantojd($mes, 1, 1), CAL_MONTH_GREGORIAN_LONG))) }} de {{ $ano }}.
 </p>
 
-
-
-<p class="justify">{{ $data->nombre_representante_legal }} {{ $data->apellidos_representante_legal }}</p>
+<p class="justify">{{ strtoupper($data->nombre_representante_legal) }} {{ strtoupper($data->apellidos_representante_legal) }}</p>
 <br>
 <p>__________________________</p>
 <p class="justify">	C.C {{$data->identificacion_rep_legal }}</p>

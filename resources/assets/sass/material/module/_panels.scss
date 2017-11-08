@@ -111,6 +111,24 @@ $panel-padding: rem-calc(25 20);
 			}
 		}
 	}
+
+	// styles for list inside of panels
+	.content-data-list {
+		> ul[class*="browse-list"] {
+			margin: {
+				left: -#{nth($panel-padding, 2)};
+				right: -#{nth($panel-padding, 2)};
+			}
+		}
+	}
+
+	// styles for cards info inside of panels
+	.card-data-info, .card-user-info {
+		margin: {
+			left: -#{nth($panel-padding, 2)};
+			right: -#{nth($panel-padding, 2)};
+		}
+	}
 }
 
 // panel for info

@@ -124,7 +124,7 @@
 					</li>
 					<li>
 						<span class="text-xmd vcenter-text linear-span">Acuerdo aprobado.</span>
-					</li>
+						<a href="<%- url_acuerdo_compra %>" target="_blank" class="text-skyblue upper-text text-lg normal-text">VER EN PDF</a> </li>
 				</ul>
 			<% } %>
 		</div>

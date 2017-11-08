@@ -466,10 +466,10 @@ $button-font-weight: 400;
 // $button-font-align: center;
 
 // We use these to control various hover effects.
-$button-function-factor: -15%;
+$button-function-factor: 0%; //-15%;
 
 // We use these to control button border and hover styles.
-$button-border-width: 0px;
+$button-border-width: 1px;
 // $button-border-style: solid;
 $button-bg-color: $primary-color;
 $button-bg-hover: scale-color($button-bg-color, $lightness: $button-function-factor);
