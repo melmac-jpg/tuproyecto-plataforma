@@ -3,27 +3,7 @@ import PropTypes from 'prop-types';
 import { Route, Link } from 'react-router-dom';
 
 // app components
-
-const ItemCheckLink = ({
-    to,
-    location,
-    label,
-    activeClassName='active',
-    className='',
-    iconClass="",
-    activeStyle={},
-    exact,
-    ...props
-}) => (
-    <Route path={(typeof to === 'string') ? to : to.pathname} exact={exact} children={({ match }) => (
-        <li className={match ? activeClassName : ''}>
-            <Link to={to} style={match ? activeStyle : {}} className={`choice-publishing-type ${className} ${match ? activeClassName : ''}`}>
-                {iconClass && <i className={iconClass}></i>}
-                <span>{label}</span>
-            </Link>
-        </li>
-    )} />
-);
+import ItemCheckLink from '../../containers/item-check-link';
 
 const ChoosePublishing = ({ match, onClose, style }) => {
     const handleClose = e => {
@@ -44,6 +24,7 @@ const ChoosePublishing = ({ match, onClose, style }) => {
                     to={{ pathname: `${match.url}/post`, state: { modal: true } }}
                     label="Post"
                     iconClass="mdi mdi-pin sky-blue mdi-36"
+                    className="choice-publishing-type"
                 />
             </ul>
 

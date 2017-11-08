@@ -396,15 +396,18 @@
 	    	font-size: 1.3em;
 	    	line-height: 1.2em;
 	    	float: right;
+	    	@include transition(all 2.5ms ease-in-out);
+	    	@include transform(rotate(0deg));
 	    }
 
 	    &:not(.button).active, &:not(.button):active {
 				color: $jet;
 				background-color: initial;
+	    }
 
-				&:after {
+	    &:not(.button).active {
+	    	&:after {
 					@include transform(rotate(90deg));
-	    		@include transition(transform 2.5ms ease-in-out);
 				}
 	    }
 		}

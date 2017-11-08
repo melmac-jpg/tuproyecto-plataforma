@@ -6,7 +6,7 @@ import laroute from '../../helpers/laroute';
 const ActiveAccount = ({ text }, { store }) => {
     const { session } = store.getState();
 
-    if(session.user.usuarioConfirmado) {
+    if(session.user.usuarioVerificado) {
         return null;
     }
 

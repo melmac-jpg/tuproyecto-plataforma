@@ -125,7 +125,7 @@ class MuroController extends Controller {
 			}
             return response()->json(['success' => false, 'errors' => $muro->errors]);
 		}
-    	App::abort(404);
+    	abort(404);
 	}
 
 

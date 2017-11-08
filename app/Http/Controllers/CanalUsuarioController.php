@@ -13,37 +13,38 @@ use App\RegistroSesion, App\Estado, App\Canal, App\CanalUsuario, App\UsuarioInst
 
 class CanalUsuarioController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
-    public function index()
-    {
-    	abort(404);
-    }
+	/**
+	 * Display a listing of the resource.
+	 *
+	 * @return \Illuminate\Http\Response
+	 */
+	public function index()
+	{
+		abort(404);
+	}
 
-    /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
-    public function create()
-    {
-        //
-    }
+	/**
+	 * Show the form for creating a new resource.
+	 *
+	 * @return \Illuminate\Http\Response
+	 */
+	public function create()
+	{
+		//
+	}
 
-    /**
-     * Store a newly created resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
-     */
-    public function store(Request $request)
-    {
-    	if($request->ajax()) {
-    		DB::beginTransaction();
+	/**
+	 * Store a newly created resource in storage.
+	 *
+	 * @param  \Illuminate\Http\Request  $request
+	 * @return \Illuminate\Http\Response
+	 */
+	public function store(Request $request)
+	{
+		if($request->ajax()) {
+			DB::beginTransaction();
 			try {
+				$returnChannel = null;
 				// User institution
 				$userInstitution = UsuarioInstitucion::getUserInstitution(Auth::user()->codigo_usuario);
 
@@ -59,64 +60,66 @@ class CanalUsuarioController extends Controller
 
 						$channeluser->codigo_estado = Estado::getState('active');
 						$channeluser->save();
+
+						$returnChannel = $channel->codigo_canal;
 					}
 				}
 
 				// Commit Transaction
 				DB::commit();
-				return response()->json(['success' => true, 'redirect' => url(RegistroSesion::getInstitutionHome())]);
+				return response()->json(['success' => true, 'codigo_canal' => $returnChannel, 'redirect' => url(RegistroSesion::getInstitutionHome())]);
 			}catch(\Exception $e){
 				DB::rollback();
 				Log::error(sprintf('%s:%s', 'CanalUsuarioController store', $e->getMessage()));
 				return response()->json(['success' => false, 'errors' => trans('app.exception')]);
 			}
 
-    	}
-    	abort(404);
-    }
+		}
+		abort(404);
+	}
 
-    /**
-     * Display the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function show($id)
-    {
-        //
-    }
+	/**
+	 * Display the specified resource.
+	 *
+	 * @param  int  $id
+	 * @return \Illuminate\Http\Response
+	 */
+	public function show($id)
+	{
+		//
+	}
 
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function edit($id)
-    {
-        //
-    }
+	/**
+	 * Show the form for editing the specified resource.
+	 *
+	 * @param  int  $id
+	 * @return \Illuminate\Http\Response
+	 */
+	public function edit($id)
+	{
+		//
+	}
 
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function update(Request $request, $id)
-    {
-        //
-    }
+	/**
+	 * Update the specified resource in storage.
+	 *
+	 * @param  \Illuminate\Http\Request  $request
+	 * @param  int  $id
+	 * @return \Illuminate\Http\Response
+	 */
+	public function update(Request $request, $id)
+	{
+		//
+	}
 
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function destroy($id)
-    {
-        //
-    }
+	/**
+	 * Remove the specified resource from storage.
+	 *
+	 * @param  int  $id
+	 * @return \Illuminate\Http\Response
+	 */
+	public function destroy($id)
+	{
+		//
+	}
 }

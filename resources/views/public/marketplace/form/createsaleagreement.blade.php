@@ -33,8 +33,8 @@
 					<p class="gray-dark-text text-md">Selecciona el número de sesiones del trabajo presencial requeridos.</p>
 
 					<div class="row">
-						<div class="mobile-4 small-3 medium-2 columns input-field">
-							<input type="text" name="sesiones_presencial" value="" class="spinner-quantity" pattern="greater_than_zero">
+						<div class="mobile-4 small-3 medium-2 columns">
+							<input type="text" name="sesiones_presencial" value="" class="spinner-quantity" pattern="integer" data-abide-ignore required="false">
 						</div>
 					</div>
 				</div>
@@ -62,7 +62,7 @@
 
 					<div class="row">
 						<div class="mobile-4 small-3 medium-2 columns input-field">
-							<input type="text" name="sesiones_virtual" value="" class="spinner-quantity" pattern="greater_than_zero">
+							<input type="text" name="sesiones_virtual" value="" class="spinner-quantity" pattern="integer">
 						</div>
 					</div>
 				</div>

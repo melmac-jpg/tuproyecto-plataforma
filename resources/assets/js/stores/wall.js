@@ -26,7 +26,10 @@ export const actionTypes = {
     ENTRIES_FAILURE: '@@wall/ENTRIES_FAILURE',
     CREATE_ENTRY_REQUEST: '@@wall/CREATE_ENTRY_REQUEST',
     CREATE_ENTRY_SUCCESS: '@@wall/CREATE_ENTRY_SUCCESS',
-    CREATE_ENTRY_FAILURE: '@@wall/CREATE_ENTRY_FAILURE'
+    CREATE_ENTRY_FAILURE: '@@wall/CREATE_ENTRY_FAILURE',
+    SUBSCRIBE_CHANNEL_REQUEST: '@@wall/SUBSCRIBE_CHANNEL_REQUEST',
+    SUBSCRIBE_CHANNEL_SUCCESS: '@@wall/SUBSCRIBE_CHANNEL_SUCCESS',
+    SUBSCRIBE_CHANNEL_FAILURE: '@@wall/SUBSCRIBE_CHANNEL_FAILURE'
 };
 
 const { ENTRIES_REQUEST, ENTRIES_SUCCESS, ENTRIES_FAILURE } = actionTypes;
@@ -73,6 +76,24 @@ const createEntry = (data = {}, params = {}) => {
         }
     }
 };
+
+const { SUBSCRIBE_CHANNEL_REQUEST, SUBSCRIBE_CHANNEL_SUCCESS, SUBSCRIBE_CHANNEL_FAILURE } = actionTypes;
+const subscribeChannel = (data={}, params = {}) => {
+    const { csrftoken, ...restData } = data;
+
+    return {
+        [CALL_API]: {
+            types: [SUBSCRIBE_CHANNEL_REQUEST, SUBSCRIBE_CHANNEL_SUCCESS, SUBSCRIBE_CHANNEL_FAILURE],
+            endpoint: laroute.route('comunidad.canalusuario.store', {...params}),
+            data: restData,
+            meta: {
+                method: 'post',
+                csrftoken
+            }
+        }
+    }
+};
+
 export const actionCreators = {
     attachEntries: (attachItems = [], listId = LIST_ID) => ({
         type: `@@paginator/ATTACH_ENTRIES_${listId}`,
@@ -90,7 +111,7 @@ export const actionCreators = {
         return dispatch(_pageActions.initialize());
     },
     loadEntries: (pageInfo) => (dispatch, getState) => {
-        const { wall, recipeEntries:recipe, session } = getState();
+        const { recipeEntries:recipe, session } = getState();
         const { page, pageSize, ...restQuery } = pageInfo.query;
 
         const promise = dispatch(fetchEntries(
@@ -98,7 +119,7 @@ export const actionCreators = {
             {
                 offset: (page - 1) * pageSize,
                 limit: pageSize,
-                ...restQuery
+                ...( JSON.parse(JSON.stringify(restQuery)) )
             }
         ));
 
@@ -118,7 +139,7 @@ export const actionCreators = {
         });
     },
     storeEntry: (nameForm, data) => (dispatch, getState) => {
-        const { wall, form, session } = getState();
+        const { form, session } = getState();
 
         const promise = dispatch(createEntry({
             'csrftoken': session.csrftoken,
@@ -132,9 +153,27 @@ export const actionCreators = {
             return dispatch(actionCreators.addItem(resp.data));
         });
     },
+    showByChannel: (channel) => (dispatch, getState) => {
+        dispatch(pageActions.resetResults([]));
+        return dispatch(pageActions.setFilter('url_canal', channel || undefined));
+    },
+    subscribeChannel: (slug) => (dispatch, getState) => {
+        const { session, channel } = getState();
 
-    showByChannel: (channel) => {
-        return pageActions.setFilter('url_canal', channel);
+        const promise = dispatch(subscribeChannel({
+            'csrftoken': session.csrftoken,
+            '_token': session.csrftoken,
+            [slug]: true
+        }));
+
+        return promise.then(resp => {
+
+            if(resp.data.success) {
+                return dispatch(actionCreators.showByChannel(channel.channels.find(ch => (
+                    ch.codigoCanal === resp.data.codigoCanal
+                )).urlCanal));
+            }
+        });
     }
 };
 
@@ -184,6 +223,8 @@ export default function reducer(state = initialState, action) {
     const { type, payload, error, data } = action;
 
     // switch(type) {
+    //     actionTypes.SUBSCRIBE_CHANNEL_SUCCESS:
+    //         return {state}
     //     default:
     //         return state;
     // }

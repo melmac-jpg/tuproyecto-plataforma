@@ -47,6 +47,19 @@ class WallEntries extends Component {
         this.state = {
             ids: props.results.map(r => r.codigoMuro)
         };
+
+        // bind event handlers
+        this.passChannelPrivacity = this.passChannelPrivacity.bind(this);
+    }
+
+    componentWillMount() {
+        const { location, showByChannel } = this.props;
+        const stateChannel = location.state && location.state.channel;
+
+        // evaluate if the user on session is susbcribe in the channel
+        if( this.passChannelPrivacity(location) ){
+            showByChannel(stateChannel);
+        }
     }
 
     componentDidMount() {
@@ -68,7 +81,8 @@ class WallEntries extends Component {
             this.props.location !== nextProps.location &&
             historyNext.action !== 'POP' &&
             locationNext.state &&
-            ({}).hasOwnProperty.call(locationNext.state, 'channel')
+            ({}).hasOwnProperty.call(locationNext.state, 'channel') &&
+            this.passChannelPrivacity(locationNext)
         ) {
             showByChannel(locationNext.state && locationNext.state.channel);
         }
@@ -77,28 +91,51 @@ class WallEntries extends Component {
     shouldComponentUpdate(nextProps) {
         const { results, isLoading, shouldUpdate } = this.props;
 
-        return results !== nextProps.results ||
+        return !!(results !== nextProps.results ||
             isLoading !== nextProps.isLoading ||
-            isAdding !== nextProps.isAdding;
+            isAdding !== nextProps.isAdding);
+    }
+
+    passChannelPrivacity(location) {
+        const { ownerData, channels } = this.props;
+
+        const stateChannel = location.state && location.state.channel;
+        const stateCodChannel = location.state && location.state.codChannel;
+        const evalChannelPrivacity = ch => (ch.codigoCanal === stateCodChannel && ch.canalAbierto);
+
+        return !!(
+            channels.findIndex(evalChannelPrivacity) !== -1 ||
+            ownerData.channels.indexOf(stateCodChannel) !== -1 ||
+            stateChannel === '' ||
+            stateChannel === 'general' ||
+            stateChannel === undefined
+        );
     }
 
     render() {
-        const { match, listId, isLoading, isAdding, ...props } = this.props;
+        const { match, listId, isLoading, isAdding, location } = this.props;
 
         return (
             <div id="wrapper-wall-entries">
                 {/* Render forms for create posts */}
-                <Route path={`${match.url}/:channel`} component={Publishing} />
+                <Route path={`${match.url}/:channel?`} render={props => (
+                    <Publishing passPrivacity={this.passChannelPrivacity} {...props} />
+                )} />
 
                 {/* Render all filtered posts */}
                 <NoSSR onSSR={<WrapPreload />}>
                     <section className="wrap-publishied-entries">
                         { !isLoading &&
-                            !this.state.ids.length &&
-                                <NoResults hasResults={false} message={`No hay entradas para este canal`} />
+                            !isAdding &&
+                                !this.state.ids.length &&
+                                    <NoResults hasResults={false} message={`No hay entradas para este canal`} />
                         }
                         { isAdding && renderPreload(1) }
-                        { this.state.ids.map(renderEntries(listId)) }
+                        { this.passChannelPrivacity(location) ?
+                            this.state.ids.map(renderEntries(listId))
+                            :
+                            null
+                        }
                         { isLoading && renderPreload(15) }
                         <LoadMoreBound listId={listId} isLoading={isLoading} />
                     </section>
@@ -112,22 +149,32 @@ WallEntries.propTypes = {
     pageActions: PropTypes.object.isRequired,
     isLoading: PropTypes.bool.isRequired,
     isAdding: PropTypes.bool.isRequired,
+    isFirstPage: PropTypes.bool.isRequired,
     initPagination: PropTypes.func.isRequired,
     showByChannel: PropTypes.func.isRequired,
-    results: PropTypes.arrayOf(PropTypes.object),
-    listId: PropTypes.string.isRequired
+    results: PropTypes.arrayOf(
+        PropTypes.object
+    ).isRequired,
+    listId: PropTypes.string.isRequired,
+    ownerData: PropTypes.object.isRequired,
+    channels: PropTypes.arrayOf(
+        PropTypes.object
+    ).isRequired
 };
 
 WallEntries.defaultProps = {
     isLoading: false,
     isAdding: false,
+    isFirstPage: false,
     results: [],
     listId: ''
 };
 
 const mapStateToProps = state => ({
-    wall: state.wall,
-    isAdding: state.recipeEntries.get('isAdding')
+    isAdding: state.recipeEntries.get('isAdding'),
+    isFirstPage: state.recipeEntries.get('page') === 1,
+    ownerData: state.session.user,
+    channels: state.channel.channels
 });
 const mapDispatchToProps = (dispatch) => bindActionCreators(actionCreators, dispatch);
 

@@ -1,19 +1,25 @@
 // resources/assets/js/components/wall/publishing.js
 import React, { Component } from 'react';
+import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import Misc from '../../helpers/misc';
+import { thumbs } from '../../helpers/states';
 import { Route, Link, Switch } from 'react-router-dom';
 
 // app componenets
 import ChoosePublishing from './form/choose-publishing';
 import FormPost from './form/form-post';
+import FormSubscribeChannel from './form/form-subscribe-channel';
 
-const ButtonPublishing = ({ match, ownerData }) => (
-    <Link to={{ pathname: `${match.url}/create`, state: { modal: true } }} style={{ display:'block' }} >
+const ButtonPublishing = ({ match, ownerData, hasChannel }) => (
+    <Link to={{
+        pathname: `${match.url}${hasChannel ? '' : '/general'}/create`,
+        state: { modal: true }
+    }} style={{ display:'block' }} >
         <div id="panel-wall-publishing" className="panel-content radius">
             <ul className="inline-list-grid vcenter">
                 <li className="has-image">
-                    <img src={ownerData.imagenUsuario} alt={Misc.strToNickname(ownerData.nicknameUsuario)} className="rounded-img size40" />
+                    <img src={ownerData.imagenUsuario} alt={Misc.strToNickname(ownerData.nicknameUsuario)} onError={e => { Misc.imageDefault(e.target, thumbs.avatar()) }} className="rounded-img size40" />
                 </li>
                 <li>
                     <span className="gray-base-text text-md normal-text">Crea una publicación aquí</span>
@@ -34,7 +40,7 @@ const SwitchForm = ({ match, history, location, ...props }) => {
     }
 };
 
-const Publishing = ({ match, location, history, ownerData }) => {
+const Publishing = ({ match, location, history, ownerData, passPrivacity }) => {
 
     const handleBack = (e) => {
         if(e) {
@@ -42,18 +48,27 @@ const Publishing = ({ match, location, history, ownerData }) => {
             e.stopPropagation();
         }
 
-        history.replace(`${match.url}`);
+        if(match.params.channel && match.params.channel === 'general') {
+            history.replace('/comunidad');
+        }else {
+            history.replace(`${match.url}`);
+        }
     }
-
 
     const isModal = !!(
         location.state &&
         location.state.modal
     );
 
+    const hasChannel = ({}).hasOwnProperty.call(match.params, 'channel') && !!match.params.channel;
+
+    if(!ownerData.usuarioVerificado) {
+        return null;
+    }
+
     return(
         <section className="content-chosen-publishing">
-            <Switch location={location}>
+            <Switch>
                 { isModal ?
                     <Route path={`${match.url}/create/:formPublish`} render={props => (
                         <SwitchForm onClose={handleBack} channelUrl={match.params.channel} style={styles.choosingBox} {...props} />
@@ -68,8 +83,13 @@ const Publishing = ({ match, location, history, ownerData }) => {
                     :
                     null
                 }
-                <Route path={`${match.url}${!match.params.channel ? 'general' : ''}`} render={(props) => (
-                    <ButtonPublishing ownerData={ownerData} {...props} />
+                { !passPrivacity(location) ?
+                    <Route path={`${match.url}`} component={FormSubscribeChannel} />
+                    :
+                    null
+                }
+                <Route path={`${match.url}`} render={(props) => (
+                    <ButtonPublishing ownerData={ownerData} hasChannel={hasChannel} {...props} />
                 )} />
             </Switch>
 
@@ -84,6 +104,18 @@ const Publishing = ({ match, location, history, ownerData }) => {
             }
         </section>
     );
+};
+
+Publishing.propTypes = {
+    match: PropTypes.object.isRequired,
+    location: PropTypes.object.isRequired,
+    history: PropTypes.object.isRequired,
+    onPrivacity: PropTypes.func,
+    ownerData: PropTypes.object.isRequired
+};
+
+Publishing.defaultProps = {
+    onPrivacity: () => {}
 };
 
 // styles for component
@@ -102,7 +134,7 @@ const styles = {
         background: 'rgba(0, 0, 0, .4)',
         zIndex: 100
     }
-}
+};
 
 const mapStateToProps = state => ({
     ownerData: state.session.user

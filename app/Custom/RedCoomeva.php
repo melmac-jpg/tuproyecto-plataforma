@@ -56,11 +56,14 @@ class RedCoomeva
 			return "Ya se encuentra registrado un tercero con este tipo y número de identificación.";
 		}
 
+		// Usuario institucion
+		$userinstitution = $user->institucion;
+
 		// Estados suministrador por redcoomeva
 		$response = self::soapConsultarAsociadoVida($user, $soapWrapper);
 		if(isset($response->estado) && in_array($response->estado, [10, 11])) {
-			$user->usuario_asociado = true;
-			$user->save();
+			$userinstitution->usuario_asociado = true;
+			$userinstitution->save();
 		}
 
 		return 'OK';

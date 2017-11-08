@@ -34555,22 +34555,26 @@ ul.pagination {
       color: #8E8E8E;
       font-size: 1.3em;
       line-height: 1.2em;
-      float: right; }
-    /* line 401, ../../resources/assets/sass/material/module/_sidenavs.scss */
+      float: right;
+      -moz-transition: all 2.5ms ease-in-out;
+      -o-transition: all 2.5ms ease-in-out;
+      -webkit-transition: all 2.5ms ease-in-out;
+      transition: all 2.5ms ease-in-out;
+      -moz-transform: rotate(0deg);
+      -ms-transform: rotate(0deg);
+      -webkit-transform: rotate(0deg);
+      transform: rotate(0deg); }
+    /* line 403, ../../resources/assets/sass/material/module/_sidenavs.scss */
     .side-navigation > li .collapsible-header:not(.button).active, .side-navigation > li .collapsible-header:not(.button):active, .side-navigation > li.active .collapsible-header:first-child:not(.button):not(.button).active, .side-navigation > li.active .collapsible-header:first-child:not(.button):not(.button):active {
       color: #222222;
       background-color: initial; }
-      /* line 405, ../../resources/assets/sass/material/module/_sidenavs.scss */
-      .side-navigation > li .collapsible-header:not(.button).active:after, .side-navigation > li .collapsible-header:not(.button):active:after, .side-navigation > li.active .collapsible-header:first-child:not(.button):not(.button).active:after, .side-navigation > li.active .collapsible-header:first-child:not(.button):not(.button):active:after {
-        -moz-transform: rotate(90deg);
-        -ms-transform: rotate(90deg);
-        -webkit-transform: rotate(90deg);
-        transform: rotate(90deg);
-        -moz-transition: -moz-transform 2.5ms ease-in-out;
-        -o-transition: -o-transform 2.5ms ease-in-out;
-        -webkit-transition: -webkit-transform 2.5ms ease-in-out;
-        transition: transform 2.5ms ease-in-out; }
-  /* line 412, ../../resources/assets/sass/material/module/_sidenavs.scss */
+    /* line 409, ../../resources/assets/sass/material/module/_sidenavs.scss */
+    .side-navigation > li .collapsible-header:not(.button).active:after, .side-navigation > li.active .collapsible-header:first-child:not(.button):not(.button).active:after {
+      -moz-transform: rotate(90deg);
+      -ms-transform: rotate(90deg);
+      -webkit-transform: rotate(90deg);
+      transform: rotate(90deg); }
+  /* line 415, ../../resources/assets/sass/material/module/_sidenavs.scss */
   .side-navigation > li .collapsible-body {
     padding: 0;
     border-bottom: none; }
@@ -46373,6 +46377,18 @@ ul.list-info-editing:not(:last-of-type) {
           /* line 577, ../../resources/assets/sass/material/module/_posts.scss */
           .discussion-post-box .post-comments-box .user-comment .comment-icons-list > li a, .discussion-post-box .post-comments-box .user-comment .comment-icons-list > li .comment-content-post .text-description-comment a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .comment-icons-list > li a, .discussion-post-box .post-comments-box .user-comment .comment-icons-list > li a.TPlikelink {
             font-size: 0.875rem; }
+
+/* line 590, ../../resources/assets/sass/material/module/_posts.scss */
+.wrap-publishied-entries .text-description-entry {
+  word-break: break-word;
+  font-size: 15px;
+  color: #5c5c5c; }
+  /* line 598, ../../resources/assets/sass/material/module/_posts.scss */
+  .wrap-publishied-entries .text-description-entry.container-more .wrapper-more {
+    display: inline; }
+  /* line 602, ../../resources/assets/sass/material/module/_posts.scss */
+  .wrap-publishied-entries .text-description-entry.container-more .link-more, .wrap-publishied-entries .text-description-entry.container-more .link-less {
+    padding-left: 0.625rem; }
 
 /* line 109, ../../resources/assets/sass/material/module/_editors.scss */
 .textarea-post {

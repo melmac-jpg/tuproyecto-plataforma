@@ -3,6 +3,7 @@ import React, { Component } from "react";
 import PropTypes from 'prop-types';
 import $ from 'jquery';
 import Misc from '../helpers/misc';
+import { thumbs } from '../helpers/states';
 
 class AccountDropdown extends Component {
     constructor (props) {
@@ -34,8 +35,8 @@ class AccountDropdown extends Component {
                 <div className="card-user-info">
                     <ul className="inline-list-grid no-spacing align-center">
                         <li className="has-image">
-                            <a href={Misc.urlFull(this.props.urlProfile)} title={this.props.nombreUsuario} className="rounded-thumb no-outline">
-                                <img src={this.props.imagenUsuario} alt={this.props.nombreUsuario} className="rounded-img size40" />
+                            <a href="{Misc.urlFull(this.props.urlProfile)}" title={this.props.nombreUsuario} className="rounded-thumb no-outline">
+                                <img src={this.props.imagenUsuario} alt={this.props.nombreUsuario} className="rounded-img size40" onError={e => { Misc.imageDefault(e.target, thumbs.avatar()) }} />
                             </a>
                         </li>
                         <li>
@@ -44,25 +45,32 @@ class AccountDropdown extends Component {
                             </h6>
                             <p className="text-sm dark-text linear-span">
                                 <i className="mdi mdi-map-marker-radius mdi-16 gray-lighter-alt vcenter gutter-right"></i>
-                                Bogotá, Colombia
+                                { this.props.nombreCiudad && `${this.props.nombreCiudad}, `}
+                                { this.props.nombrePais && `${this.props.nombrePais}`}
                             </p>
                         </li>
                     </ul>
                 </div>
 
                 <ul className="list-info-data no-bullet text-xsm dark-text">
-                    <li>
-                        <i className="mdi mdi-briefcase mdi-16 gray-lighter-alt vcenter gutter-right"></i>
-                        <span>Ingeniero electrónico</span>
-                    </li>
-                    <li>
-                        <i className="mdi mdi-school mdi-16 gray-lighter-alt vcenter gutter-right"></i>
-                        <span>Maestría Ingeniería eléctrica, San Jose State University</span>
-                    </li>
-                    <li>
-                        <i className="mdi mdi-lightbulb mdi-16 gray-lighter-alt vcenter gutter-right"></i>
-                        <span>Emprendedor en Incotec</span>
-                    </li>
+                    { this.props.profesionUsuario && (
+                        <li>
+                            <i className="mdi mdi-school mdi-16 gray-lighter-alt vcenter gutter-right"></i>
+                            <span>{ this.props.profesionUsuario }</span>
+                        </li>
+                    )}
+                    { this.props.nombreNivelEducacion && (
+                        <li>
+                            <i className="mdi mdi-briefcase mdi-16 gray-lighter-alt vcenter gutter-right"></i>
+                            <span>{ this.props.nombreNivelEducacion }</span>
+                        </li>
+                    )}
+                    { this.props.nombreEspecialidad && (
+                        <li>
+                            <i className="mdi mdi-lightbulb mdi-16 gray-lighter-alt vcenter gutter-right"></i>
+                            <span>{ this.props.nombreEspecialidad }</span>
+                        </li>
+                    )}
                 </ul>
             </div>
         );

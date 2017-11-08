@@ -308,19 +308,18 @@ class UsuarioController extends Controller {
 	 */
 	public function verifyaccount()
 	{
-		if(Auth::user()->usuario_confirmado) {
+		// Institution
+		$userinstitution = Auth::user()->institucion;
+		if($userinstitution->usuario_verificado) {
 			return redirect( RegistroSesion::getInstitutionHome() );
 		}
 
-		// Institution
-		$institution = RegistroSesion::institution();
-
 		// Prepare data
 		$data = [];
-		$data['institution'] = $institution;
+		$data['institution'] = $userinstitution->institucion;
 
 		// Before actions verify
-		switch ($institution->codigo_institucion) {
+		switch ($userinstitution->codigo_institucion) {
 			case Institucion::getInstitution('redcoo'):
 				$data['custom'] = true;
 				$data['response'] = RedCoomeva::verifyaccount(Auth::user(), $this->soapWrapper);
@@ -349,10 +348,13 @@ class UsuarioController extends Controller {
 
 		DB::beginTransaction();
 		try {
-			if(!$user->usuario_confirmado) {
+			// Usuario institucion
+			$userinstitution = $user->institucion;
+
+			if(!$userinstitution->usuario_verificado) {
 				// Set active state user
-				$user->usuario_confirmado = true;
-				$user->save();
+				$userinstitution->usuario_verificado = true;
+				$userinstitution->save();
 
 				// Commit Transaction
 				DB::commit();

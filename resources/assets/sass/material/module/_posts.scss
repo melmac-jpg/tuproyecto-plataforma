@@ -1,7 +1,7 @@
 // @author TuProyecto.co
 // @frontend @krobing
-// Styles for posts
-// ----------------
+// Styles for posts & entries
+// --------------------------
 
 // ===================
 // Styles post general
@@ -580,6 +580,28 @@
           }
         }
       }
+		}
+	}
+}
+
+// Styles for wall entries
+// -----------------------
+.wrap-publishied-entries {
+	.text-description-entry {
+		word-break: break-word;
+		font: {
+			size: $text-medium;
+		}
+		color: $gray-dark;
+
+		&.container-more {
+			.wrapper-more {
+				display: inline;
+			}
+
+			.link-more, .link-less {
+				padding-left: rem-calc(10);
+			}
 		}
 	}
 }
