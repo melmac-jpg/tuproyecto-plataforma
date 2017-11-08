@@ -54,22 +54,23 @@ class BlogController extends Controller {
 	 */
 	public function store(Request $request)
 	{
-		if($request->ajax()){
-            DB::beginTransaction();
-			try {
-
-
-				// Commit Transaction
-				DB::commit();
-				return response()->json(['success' => true, 'message' => '']);
-
-			}catch(\Exception $e){
-				DB::rollback();
-				Log::error(sprintf('%s:%s', 'BlogController:store', $e->getMessage()));
-				return response()->json(['success' => false, 'errors' => trans('app.exception')]);
-			}
-		}
-		abort(404);
+		// if($request->ajax()){
+		//
+        //     DB::beginTransaction();
+		// 	try {
+		//
+		//
+		// 		// Commit Transaction
+		// 		DB::commit();
+		// 		return response()->json(['success' => true, 'message' => '']);
+		//
+		// 	}catch(\Exception $e){
+		// 		DB::rollback();
+		// 		Log::error(sprintf('%s:%s', 'BlogController:store', $e->getMessage()));
+		// 		return response()->json(['success' => false, 'errors' => trans('app.exception')]);
+		// 	}
+		// }
+		// abort(404);
 	}
 
 
