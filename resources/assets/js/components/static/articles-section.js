@@ -4,7 +4,7 @@ import PropTypes from 'prop-types';
 import { bindActionCreators } from 'redux';
 import { connect } from 'react-redux';
 import { decorators } from '@orange-marmalade/paginate-this';
-import { Route, withRouter } from 'react-router-dom';
+import { withRouter } from 'react-router-dom';
 import laroute from '../../helpers/laroute';
 import { actionCreators } from '../../stores/article';
 import Misc, { imageDefault } from '../../helpers/misc';
