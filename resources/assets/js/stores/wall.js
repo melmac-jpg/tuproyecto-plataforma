@@ -1,13 +1,7 @@
 // resources/assets/js/stores/wall.js
 import laroute from '../helpers/laroute.js';
-import { CALL_API } from '../middleware/api';
-import { createPaginator, composables, configurePageParams } from '@orange-marmalade/paginate-this';
-import Immutable, { List } from 'immutable';
-
-// Initial configuration for pagination config
-configurePageParams({
-    id: 'codigoMuro'
-});
+import { CALL_API, CancelToken } from '../middleware/api';
+import createPaginator, { composables } from './paginator';
 
 const initialState = {};
 
@@ -32,12 +26,13 @@ export const actionTypes = {
     SUBSCRIBE_CHANNEL_FAILURE: '@@wall/SUBSCRIBE_CHANNEL_FAILURE'
 };
 
-const { ENTRIES_REQUEST, ENTRIES_SUCCESS, ENTRIES_FAILURE } = actionTypes;
 // ---------------
 // action creators
 // ---------------
+let cancelFecth = null;
+const { ENTRIES_REQUEST, ENTRIES_SUCCESS, ENTRIES_FAILURE } = actionTypes;
 /**
- * fetch to data to consume the api of application
+ * fetch data to consume the api of application
  * @param data Object
  * @param params Object
  * @return action Object
@@ -50,7 +45,12 @@ const fetchEntries = (data = {}, params = {}) => {
             types: [ENTRIES_REQUEST, ENTRIES_SUCCESS, ENTRIES_FAILURE],
             endpoint: laroute.route('api.comunidad.index', {...params}),
             data: restData,
-            meta: { csrftoken }
+            meta: {
+                csrftoken,
+                cancelToken: new CancelToken(c => {
+                    cancelFecth = c;
+                })
+            }
         }
     }
 };
@@ -95,15 +95,6 @@ const subscribeChannel = (data={}, params = {}) => {
 };
 
 export const actionCreators = {
-    attachEntries: (attachItems = [], listId = LIST_ID) => ({
-        type: `@@paginator/ATTACH_ENTRIES_${listId}`,
-        attachResults: attachItems
-    }),
-    addItem : (itemData, listId = LIST_ID) => ({
-        type: `@@paginator/ADD_ITEM_${listId}`,
-        directionTo: 'start',
-        itemData
-    }),
     initPagination: () => (dispatch, getState) => {
         const { recipeEntries:recipe } = getState();
         const _pageActions = composables({ listId: LIST_ID, preloaded: recipe });
@@ -124,11 +115,10 @@ export const actionCreators = {
         ));
 
         return promise.then(resp => {
-
             const attachedItems = recipe.get('page') > 1 ? recipe.get('prevResults').toJS().concat(resp.data.items) : resp.data.items;
 
             // attach new entries to previous results
-            dispatch(actionCreators.attachEntries(resp.data.items));
+            dispatch(pageActions.attachEntries(resp.data.items));
 
             return {
                 data: {
@@ -148,12 +138,14 @@ export const actionCreators = {
             ...data
         }));
 
-        dispatch({type: `@@paginator/ADDING_ITEM_${LIST_ID}`});
+        dispatch(pageActions.addingItem());
         return promise.then(resp => {
-            return dispatch(actionCreators.addItem(resp.data));
+            return dispatch(pageActions.addItem(resp.data, 'start'));
         });
     },
     showByChannel: (channel) => (dispatch, getState) => {
+        // if(typeof cancelFecth === 'function') cancelFecth();
+
         dispatch(pageActions.resetResults([]));
         return dispatch(pageActions.setFilter('url_canal', channel || undefined));
     },
@@ -184,39 +176,10 @@ export const recipeEntries = createPaginator({
     listId: LIST_ID,
     fetch: actionCreators.loadEntries,
     initialSettings: {
-        pageSize: 15,
-        prevResults: [],
-        isAdding: false
+        pageSize: 15
     },
     pageParams: {
-        resultsProp: 'items',
-        totalCountProp: 'totalEntries'
-    },
-    cache: true,
-    augmentWith: {
-        [`@@paginator/ATTACH_ENTRIES_${LIST_ID}`]: (state, action) => {
-            let prevResults = List();
-
-            if( state.get('page') > 1 ) {
-                prevResults = state.get('prevResults');
-            }
-
-            return state.merge({
-                prevResults: prevResults.concat(Immutable.fromJS(action.attachResults))
-            });
-        },
-        [`@@paginator/ADDING_ITEM_${LIST_ID}`]: (state, action) => {
-            return state.set('isAdding', true);
-        },
-        [`@@paginator/ADD_ITEM_${LIST_ID}`]: (state, action) => {
-            const directionTo = (action.directionTo && action.directionTo === 'start') ? 'unshift' : 'push';
-
-            return state.merge({
-                totalCount: state.get('totalCount') + 1,
-                results: state.get('results').toList()[directionTo](Immutable.fromJS(action.itemData)),
-                isAdding: false
-            });
-        }
+        idProps: 'codigoMuro'
     }
 });
 export default function reducer(state = initialState, action) {

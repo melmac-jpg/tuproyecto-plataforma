@@ -62,10 +62,6 @@ const Publishing = ({ match, location, history, ownerData, passPrivacity }) => {
 
     const hasChannel = ({}).hasOwnProperty.call(match.params, 'channel') && !!match.params.channel;
 
-    if(!ownerData.usuarioVerificado) {
-        return null;
-    }
-
     return(
         <section className="content-chosen-publishing">
             <Switch>
@@ -88,9 +84,13 @@ const Publishing = ({ match, location, history, ownerData, passPrivacity }) => {
                     :
                     null
                 }
-                <Route path={`${match.url}`} render={(props) => (
-                    <ButtonPublishing ownerData={ownerData} hasChannel={hasChannel} {...props} />
-                )} />
+                { ownerData.usuarioVerificado && passPrivacity(location) ?
+                    <Route path={`${match.url}`} render={(props) => (
+                        <ButtonPublishing ownerData={ownerData} hasChannel={hasChannel} {...props} />
+                    )} />
+                    :
+                    null
+                }
             </Switch>
 
             { isModal ?
