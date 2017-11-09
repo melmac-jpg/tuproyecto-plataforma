@@ -88,33 +88,6 @@ class Contenido extends Model {
 		return $query->take($limit)->get();
 	}
 
-	public static function getLastFaq()
-	{
-		$query = Contenido::query();
-		$query->select('nombre_contenido', 'url_contenido', 'url_tipo_contenido');
-
-		$query->join('core.contenido_institucion', function($join) {
-       		$join->on('contenido.codigo_contenido', '=', 'contenido_institucion.codigo_contenido')
-				->where('contenido_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
-				->where('contenido_institucion.codigo_estado', '=', Estado::getState('active'));
-      	});
-
-      	$query->join('param.tipo_contenido_insti', function($join) {
-            $join->on('contenido_institucion.codigo_tipo_cont_institucion', '=', 'tipo_contenido_insti.codigo_tipo_cont_institucion')
-                ->where('tipo_contenido_insti.codigo_institucion', '=', RegistroSesion::getInstitution())
-                ->where('tipo_contenido_insti.codigo_estado', '=', Estado::getState('active'));
-        });
-    	$query->join('core.tipo_contenido', 'tipo_contenido_insti.codigo_tipo_contenido', '=', 'tipo_contenido.codigo_tipo_contenido');
-
-		$query->where('contenido.codigo_estado', Estado::getState('active'));
-		$query->where('tipo_contenido_insti.codigo_tipo_contenido', TipoContenido::getType('platform'));
-
-		$query->orderBy('contenido.fecha_contenido','desc');
-		$query->orderBy('contenido.hora_contenido','desc');
-
-		return $query->take(6)->get();
-	}
-
    	public static function getArticles()
    	{
    		$articles = [];
@@ -170,6 +143,21 @@ class Contenido extends Model {
 		        });
 	        	$query->whereRaw('(contenido.contador_like + ( contenido.contador_comentario/5 )) > 0');
 		    	break;
+		}
+
+		// Filter channel
+		if (Input::has('url_canal')) {
+			$query->join('core.contenido_canal', function($join) {
+	            $join->on('contenido.codigo_contenido', '=', 'contenido_canal.codigo_recurso_modulo')
+	                ->where('contenido_canal.codigo_modulo', '=', Modulo::getModule('blog'))
+	                ->where('contenido_canal.codigo_estado', '=', Estado::getState('active'));
+	        });
+
+	        $query->join('core.canal', function($join) {
+	            $join->on('contenido_canal.codigo_canal', '=', 'canal.codigo_canal')
+	                ->where('canal.url_canal', '=', Input::get('url_canal'))
+					->where('canal.codigo_institucion', '=', RegistroSesion::getInstitution());
+	        });
 		}
 
         // Data

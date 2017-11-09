@@ -161,17 +161,6 @@ class Muro extends Model {
 		return $query->first();
    	}
 
-	/**
-	 * Global data Wall.
-	 */
-	public static function getGlobalData()
-    {
-		$lastArticles = Contenido::getLastArticles();
-    	return [
-			'lastArticles' => $lastArticles
-		];
-    }
-
    	/**
 	 * Build forum.
 	 */

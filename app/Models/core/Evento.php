@@ -60,19 +60,19 @@ class Evento extends Model {
 				->where('evento_institucion.codigo_estado', '=', Estado::getState('active'));
       	});
 		$query->join('core.tipo_evento_calendario', 'evento_institucion.codigo_tipo_evento_calendario', '=', 'tipo_evento_calendario.codigo_tipo_evento_calendario');
-	
+
 		$query->whereRaw("trim(lower(url_evento)) = trim(lower('$event'))");
 		$query->whereRaw("trim(lower(url_evento)) != ''");
 		$query->whereNotNull('url_evento');
-		return $query->first();	
+		return $query->first();
 	}
 
-	
+
    	/**
 	* Get event from from url.
 	*/
     public static function getEvent($event)
-	{	
+	{
 		$query = Evento::query();
 		$query->select('evento.*', 'tipo_evento_calendario.codigo_tipo_evento');
 		$query->join('core.evento_institucion', function($join) {
@@ -81,7 +81,7 @@ class Evento extends Model {
 				->where('evento_institucion.codigo_estado', '=', Estado::getState('active'));
       	});
 		$query->join('core.tipo_evento_calendario', 'evento_institucion.codigo_tipo_evento_calendario', '=', 'tipo_evento_calendario.codigo_tipo_evento_calendario');
-		
+
 		$query->where('evento.codigo_evento', $event);
 		return $query->first();
 	}
@@ -99,9 +99,24 @@ class Evento extends Model {
 				->where('evento_institucion.codigo_estado', '=', Estado::getState('active'));
       	});
 		$query->join('core.tipo_evento_calendario', 'evento_institucion.codigo_tipo_evento_calendario', '=', 'tipo_evento_calendario.codigo_tipo_evento_calendario');
-		
+
 		// Left join mentoring
 		$query->leftJoin('aprende.mentoria', 'evento.codigo_evento', '=', 'mentoria.codigo_evento');
+
+		// Filter channel
+		if (Input::has('url_canal')) {
+			$query->join('core.contenido_canal', function($join) {
+	            $join->on('evento.codigo_evento', '=', 'contenido_canal.codigo_recurso_modulo')
+	                ->where('contenido_canal.codigo_modulo', '=', Modulo::getModule('calendar'))
+	                ->where('contenido_canal.codigo_estado', '=', Estado::getState('active'));
+	        });
+
+	        $query->join('core.canal', function($join) {
+	            $join->on('contenido_canal.codigo_canal', '=', 'canal.codigo_canal')
+	                ->where('canal.url_canal', '=', Input::get('url_canal'))
+					->where('canal.codigo_institucion', '=', RegistroSesion::getInstitution());
+	        });
+		}
 
 		// Filters
 		switch (Input::get('type')) {
@@ -110,7 +125,7 @@ class Evento extends Model {
 		    case 'calendar':
 				// Filter event now without year and month
 				if(!Input::has('year') && !Input::has('month')) {
-		            $query->whereRaw('(CURRENT_DATE between fecha_evento and fecha_fin_evento OR fecha_evento >= CURRENT_DATE)');            
+		            $query->whereRaw('(CURRENT_DATE between fecha_evento and fecha_fin_evento OR fecha_evento >= CURRENT_DATE)');
 				}
 
      			if(Input::has('month')) {
@@ -133,7 +148,7 @@ class Evento extends Model {
 
 		        // Get posts
 		 		$total_entries = $query->count();
-			
+
 				$query->orderBy('evento.fecha_evento','asc');
 				$query->orderBy('evento.hora_inicio_evento','asc');
 		   		$query->skip(Input::get('offset'))->take(Input::get('limit'));
@@ -167,25 +182,25 @@ class Evento extends Model {
 		   		break;
 
 	    	default:
-	    		$query->whereRaw('(CURRENT_DATE between fecha_evento and fecha_fin_evento OR fecha_evento >= CURRENT_DATE)');  
-    
+	    		$query->whereRaw('(CURRENT_DATE between fecha_evento and fecha_fin_evento OR fecha_evento >= CURRENT_DATE)');
+
     			$query->where('evento.privacidad_evento', false);
 				$query->where('evento.codigo_estado', Estado::getState('active'));
 		 		$query->where('tipo_evento_calendario.codigo_clase_tipo_evento', ClaseTipoEvento::getClass('platform'));
 
 		    	$query->orderBy('evento.fecha_evento','asc');
 				$query->orderBy('evento.hora_inicio_evento','asc');
-		        
+
 		        // Get posts
 				$data = $query->take($limit)->get();
-				break;	
+				break;
 		}
 
 		if(count($data) > 0) {
 	   		foreach ($data as $event) {
 	   			$object = new \stdClass();
 		    	$object->codigo_evento = \TuProyecto::encryptSrcParams([$event->codigo_evento]);
-								
+
 				switch (Input::get('type')) {
 					// Case schedule
 				    case 'schedule':
@@ -223,7 +238,7 @@ class Evento extends Model {
 						$object->nombre_ciudad = $event->nombre_ciudad;
 					break;
 				}
-				$events[] = $object;			
+				$events[] = $object;
 	   		}
 	   	}
 
@@ -234,11 +249,11 @@ class Evento extends Model {
 				$response->total_entries = $total_entries;
 				$response->items = $events;
 		   		return $response;
-		   
+
 		    default:
 			  	return $events;
 		}
-		
+
    	}
 
    	/**
@@ -269,7 +284,7 @@ class Evento extends Model {
 				if($mentoring instanceof Mentoria) {
 					$object->descripcion_mentoria = $mentoring->descripcion_mentoria;
 					$object->url_mentoria = sprintf("%s-%s", 'sesion', $mentoring->codigo_mentoria);
-					
+
 					$data = $mentoring->objetivos()->get();
 					$objectives = [];
 					if(count($data) > 0) {
@@ -313,7 +328,7 @@ class Evento extends Model {
 		if ($event->isValid($data)) {
 			$event->fill($data);
 			$event->codigo_calendario = $typeEvenCalendar->codigo_calendario;
-			
+
    			// Date start event
 			if(Input::has('fecha_inicio')) {
 				list($date, $time) = explode(' ', Input::get('fecha_inicio'));
@@ -328,7 +343,7 @@ class Evento extends Model {
 				$event->hora_fin_evento = $time;
 			}
 			$event->save();
-			
+
 			// Update event institution
 			EventoInstitucion::where('codigo_evento', $event->codigo_evento)->where('codigo_institucion', RegistroSesion::getInstitution())
 				->update(['codigo_tipo_evento_calendario' => $typeEvenCalendar->codigo_tipo_evento_calendario]);
@@ -359,7 +374,7 @@ class Evento extends Model {
 			$mentoringInstitution->codigo_institucion = RegistroSesion::getInstitution();
 			$mentoringInstitution->codigo_estado = Estado::getState('active');
 			$mentoringInstitution->save();
-		   			
+
    			if(Input::has('objetivos_mentoria')) {
 	   			if(is_array(Input::get('objetivos_mentoria')) && count(Input::get('objetivos_mentoria')) > 1)
 	   			{

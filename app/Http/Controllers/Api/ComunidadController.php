@@ -21,6 +21,7 @@ class ComunidadController extends Controller
 		if($request->ajax()){
 			return response()->json(Muro::search());
 		}
+		abort(404);
     }
 
     /**

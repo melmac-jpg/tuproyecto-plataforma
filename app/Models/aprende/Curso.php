@@ -138,6 +138,21 @@ class Curso extends Model {
 			}
 		}
 
+		// Filter channel
+		if (Input::has('url_canal')) {
+			$query->join('core.contenido_canal', function($join) {
+	            $join->on('curso.codigo_curso', '=', 'contenido_canal.codigo_recurso_modulo')
+	                ->where('contenido_canal.codigo_modulo', '=', Modulo::getModule('learn'))
+	                ->where('contenido_canal.codigo_estado', '=', Estado::getState('active'));
+	        });
+
+	        $query->join('core.canal', function($join) {
+	            $join->on('contenido_canal.codigo_canal', '=', 'canal.codigo_canal')
+	                ->where('canal.url_canal', '=', Input::get('url_canal'))
+					->where('canal.codigo_institucion', '=', RegistroSesion::getInstitution());
+	        });
+		}
+
 		if(Input::has('category')) {
 			$category = Input::get('category');
  			$query->whereRaw("trim(lower(url_categoria_curso)) = trim(lower('$category'))");
