@@ -41,26 +41,6 @@
 		</table>
 	</div>
 
-	{{-- Foro Templates JS --}}
-	{{-- <script type="text/template" id="forum-title">
-		<% if (_.isUndefined(category) || _.isNull(category)) { %>
-			<div class="row">
-				<div class="small-4 columns">
-					<h2 class="title-header">{{{ Lang::get('forum.forum') }}}</h2>
-				</div>
-				<div class="small-8 columns">
-					<p class="right">{{{ Lang::get('forum.description') }}}</p>
-				</div>
-			</div>
-		<% }else{ %>
-			<div class="row">
-				<div class="small-12 columns">
-					<h2 class="title-category"><span class="subtitle">Foro &frasl;</span><%= category %></h2>
-				</div>
-			</div>
-		<% } %>
-	</script> --}}
-
 	<script type="text/template" id="list-categories">
 		<!-- <div class="title-section clearfix">
 			<ul class="right pagination">
