@@ -51,9 +51,11 @@ export default function createPaginator(config) {
     const resolve = t => actionType(t, config.listId);
 
     // Initial configuration for pagination config
-    configurePageParams({
-        id: config.pageParams.idProps
-    });
+    if(config.pageParams && config.pageParams.idProps) {
+        configurePageParams({
+            id: config.pageParams.idProps
+        });
+    }
 
     return createPaginate({
         listId: config.listId,

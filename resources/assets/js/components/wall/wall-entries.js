@@ -62,11 +62,6 @@ class WallEntries extends Component {
         }
     }
 
-    componentDidMount() {
-        // initialize pagination
-        this.props.initPagination();
-    }
-
     componentWillReceiveProps(nextProps) {
         const { location:locationNext, history:historyNext } = nextProps;
         const { showByChannel } = this.props;

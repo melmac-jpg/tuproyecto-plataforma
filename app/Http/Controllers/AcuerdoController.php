@@ -74,7 +74,7 @@ class AcuerdoController extends Controller
 					// Purchase agreement
 					$purchaseAgreement->codigo_compra = $purchase->codigo_compra;
 					$purchaseAgreement->codigo_estado = Estado::getState('progress');
-					$purchaseAgreement->fecha_acuerdo_compra = date('Y-m-d H:m:s');
+					$purchaseAgreement->fecha_acuerdo_compra = date('Y-m-d');
 					$purchaseAgreement->alcance_acuerdo_compra = $request->input('alcance_acuerdo_compra');
 					$purchaseAgreement->resultados_acuerdo_compra = $request->input('resultados_acuerdo_compra');
 					$purchaseAgreement->save();
@@ -340,6 +340,7 @@ class AcuerdoController extends Controller
 				if($request->has('send_confirm')) {
 			        // Agreement to active
 			        $purchaseAgreement->codigo_estado = Estado::getState('active');
+			        $purchaseAgreement->fecha_aprobacion_asesor_acuerdo_compra = date('Y-m-d');
 			        $purchaseAgreement->save();
 
 					// Send notification
@@ -444,7 +445,7 @@ class AcuerdoController extends Controller
 
 	        	// Agreement confirm
 		        $agreement->codigo_estado = Estado::getState('confirm');
-				$agreement->fecha_acuerdo_aceptacion_compra = date('Y-m-d H:m:s');
+				$agreement->fecha_acuerdo_aceptacion_compra = date('Y-m-d');
 		        $agreement->save();
 
 				// Commit Transaction

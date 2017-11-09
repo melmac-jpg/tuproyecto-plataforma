@@ -115,7 +115,6 @@ export const actionCreators = {
         ));
 
         return promise.then(resp => {
-
             const attachedItems = recipe.get('page') > 1 ? recipe.get('prevResults').toJS().concat(resp.data.items) : resp.data.items;
 
             // attach new entries to previous results
@@ -145,12 +144,10 @@ export const actionCreators = {
         });
     },
     showByChannel: (channel) => (dispatch, getState) => {
-        if(typeof cancelFecth === 'function') cancelFecth();
+        // if(typeof cancelFecth === 'function') cancelFecth();
 
-        setTimeout(() => {
-            dispatch(pageActions.resetResults([]));
-            return dispatch(pageActions.setFilter('url_canal', channel || undefined));
-        }, 100);
+        dispatch(pageActions.resetResults([]));
+        return dispatch(pageActions.setFilter('url_canal', channel || undefined));
     },
     subscribeChannel: (slug) => (dispatch, getState) => {
         const { session, channel } = getState();

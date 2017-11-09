@@ -1,6 +1,7 @@
 // resources/assets/js/pages/wall.js
 import React from 'react';
 import { LIST_ID as listIdWall } from '../stores/wall';
+import { SHALLOW_LIST_ID as listIdShallowArticle } from '../stores/article';
 
 // app components
 import WallEntries from '../components/wall/wall-entries';
@@ -19,7 +20,7 @@ const Wall = (props) => {
                     {/* Show static sections */}
                     <aside className="left-aside-wrapper">
                         <ChannelsFilter />
-                        <ArticlesSection />
+                        <ArticlesSection listId={listIdShallowArticle} />
                         <EventsSection />
                     </aside>
                 </div>
