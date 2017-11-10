@@ -29,6 +29,10 @@ if(typeof window !== 'undefined') {
 // wnumb
 const wNumb = require('../libs/wnumb/wNumb.js');
 
+// moment
+const es = require('moment/locale/es.js');
+const moment = require('moment');
+
 // Globalize
 const Globalize = require('globalize/dist/globalize');
 require('globalize/dist/globalize/message');
@@ -38,7 +42,8 @@ require('globalize/dist/globalize/plural');
 let document = global.document;
 let locale = 'es-CO';
 
-// Function to initialize plugins
+// function to initialize plugins
+// ------------------------------
 const initApp = module.exports = exports = function () {
     // override Materialize forms default validation
     global.validate_field = () => {};
@@ -48,9 +53,11 @@ const initApp = module.exports = exports = function () {
     (new InitAnimated()).initialize();
 };
 // initialize methods immediately
+// ------------------------------
 !(function () {
     // configFormatting();
     configGlobalize();
+    configDateFormatter();
     if(global && global.document) {
         validateForm();
         initFoundation();
@@ -740,6 +747,31 @@ const configInputMask = () => {
         });
     }
 };
+
+/**
+* config moment.js
+*/
+function configDateFormatter () {
+    // redefine moment locale
+    var monthsShortDot = 'Ene._Feb._Mar._Abr._May._Jun._Jul._Ago._Sep._Oct._Nov._Dic.'.split('_'),
+        monthsShort = 'Ene_Feb_Mar_Abr_May_Jun_Jul_Ago_Sep_Oct_Nov_Dic'.split('_');
+
+    if( moment !== undefined && moment !== null ){
+        moment.locale('es', {
+            months : 'Enero_Febrero_Marzo_Abril_Mayo_Junio_Julio_Agosto_Septiembre_Octubre_Noviembre_Diciembre'.split('_'),
+            monthsShort : function (m, format) {
+                if (/-MMM-/.test(format)) {
+                    return monthsShort[m.month()];
+                } else {
+                    return monthsShortDot[m.month()];
+                }
+            },
+            weekdays : 'Domingo_Lunes_Martes_Miércoles_Jueves_Viernes_Sábado'.split('_'),
+            weekdaysShort : 'Dom._Lun._Mar._Mié._Jue._Vie._Sáb.'.split('_'),
+            weekdaysMin : 'Do_Lu_Ma_Mi_Ju_Vi_Sá'.split('_')
+        });
+    }
+}
 
 /*
 * load globalize for internationalization and localization

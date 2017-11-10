@@ -3,23 +3,21 @@ import laroute from '../helpers/laroute.js';
 import { CALL_API, CancelToken } from '../middleware/api';
 import createPaginator, { composables } from './paginator';
 
-const initialState = {
-    'articlesShallow': []
-};
+const initialState = {};
 
 // set constant to define the list id name
 export const SHALLOW_LIST_ID = 'recipeShallowArticles';
 
 // get the pagination's bound action creators
-const pageActionsShallow = composables({ listId: SHALLOW_LIST_ID });
+export const pageActionsShallow = composables({ listId: SHALLOW_LIST_ID });
 
 // ------------
 // action types
 // ------------
 export const actionTypes = {
-    SHALLOW_ARTICLES_REQUEST: '@@articles/SHALLOW_ARTICLES_REQUEST',
-    SHALLOW_ARTICLES_SUCCESS: '@@articles/SHALLOW_ARTICLES_SUCCESS',
-    SHALLOW_ARTICLES_FAILURE: '@@articles/SHALLOW_ARTICLES_FAILURE'
+    SHALLOW_ARTICLES_REQUEST: '@@article/SHALLOW_ARTICLES_REQUEST',
+    SHALLOW_ARTICLES_SUCCESS: '@@article/SHALLOW_ARTICLES_SUCCESS',
+    SHALLOW_ARTICLES_FAILURE: '@@article/SHALLOW_ARTICLES_FAILURE'
 };
 
 // ---------------
@@ -59,11 +57,14 @@ export const actionCreators = {
 
         return promise;
     },
-    loadShallowesByChannel: (channel) => (dispatch, getState) => {
-        // if(typeof cancelFecthShallow === 'function') cancelFecthShallow();
+    loadShallowesByChannel: (channel, time = 0) => (dispatch, getState) => {
+        if(typeof cancelFecthShallow === 'function' && time) cancelFecthShallow();
 
-        dispatch(pageActionsShallow.resetResults([]));
-        return dispatch(pageActionsShallow.setFilter('url_canal', channel || undefined));
+        return dispatch(pageActionsShallow.loadByState(
+            'url_canal',
+            channel,
+            time
+        ));
     }
 };
 

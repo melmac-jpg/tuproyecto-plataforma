@@ -1,7 +1,9 @@
 // resources/assets/js/pages/wall.js
 import React from 'react';
 import { LIST_ID as listIdWall } from '../stores/wall';
-import { SHALLOW_LIST_ID as listIdShallowArticle } from '../stores/article';
+import { SHALLOW_LIST_ID as shallowArticleListId } from '../stores/article';
+import { SHALLOW_LIST_ID as shallowEventListId } from '../stores/event';
+import { SHALLOW_LIST_ID as shallowCourseListId } from '../stores/course';
 
 // app components
 import WallEntries from '../components/wall/wall-entries';
@@ -20,8 +22,8 @@ const Wall = (props) => {
                     {/* Show static sections */}
                     <aside className="left-aside-wrapper">
                         <ChannelsFilter />
-                        <ArticlesSection listId={listIdShallowArticle} />
-                        <EventsSection />
+                        <ArticlesSection listId={shallowArticleListId} field="channel" />
+                        <EventsSection listId={shallowEventListId} field="channel" />
                     </aside>
                 </div>
 
@@ -35,7 +37,7 @@ const Wall = (props) => {
                     <aside className="right-aside-wrapper">
                         <ProfileCompletedInfo />
                         <ActiveAccount text={`Verifica tu cuenta para acceder a contenido premium`} />
-                        <CoursesSection />
+                        <CoursesSection listId={shallowCourseListId} field="channel" />
                     </aside>
                 </div>
             </div>
