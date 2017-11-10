@@ -79,7 +79,7 @@ class WallEntries extends Component {
             ({}).hasOwnProperty.call(locationNext.state, 'channel') &&
             this.passChannelPrivacity(locationNext)
         ) {
-            showByChannel(locationNext.state && locationNext.state.channel);
+            showByChannel(locationNext.state && locationNext.state.channel, 100);
         }
     }
 

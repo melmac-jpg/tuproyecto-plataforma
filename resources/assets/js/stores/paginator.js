@@ -23,6 +23,8 @@ export const actionTypes = {
 // action creators
 // ---------------
 function actionCreators(id) {
+    const pageActions = composablesPaginate({ listId: id });
+
     return {
         attachEntries: (attachItems = []) => ({
             type: actionType(actionTypes.ATTACH_ENTRIES, id),
@@ -35,7 +37,25 @@ function actionCreators(id) {
         }),
         addingItem: () => ({
             type: actionType(actionTypes.ADDING_ITEM, id)
-        })
+        }),
+
+        // bound action creators
+        // ---------------------
+        loadByState: (state, value, time = 0) => (dispatch) => {
+
+            dispatch(pageActions.resetResults([]));
+
+            if(time) {
+                return new Promise(resolve => {
+
+                    setTimeout(() => (
+                        resolve( dispatch(pageActions.setFilter(state, value || undefined)) )
+                    ), time)
+                });
+            }
+
+            return dispatch(pageActions.setFilter(state, value || undefined));
+        }
     };
 }
 export function composables(config) {

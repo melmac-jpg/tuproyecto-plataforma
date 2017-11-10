@@ -1526,7 +1526,9 @@
         , argIsRequired: function (message, type) {
             message || (message = 'Missing parameter.');
 
-            throw new Error(message (type && +'. Expected'+ type) );
+            if(type) message +' Expected'+ type;
+
+            throw new Error(message);
         }
     };
 

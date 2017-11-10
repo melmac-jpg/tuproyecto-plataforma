@@ -143,11 +143,14 @@ export const actionCreators = {
             return dispatch(pageActions.addItem(resp.data, 'start'));
         });
     },
-    showByChannel: (channel) => (dispatch, getState) => {
-        // if(typeof cancelFecth === 'function') cancelFecth();
+    showByChannel: (channel, time = 0) => (dispatch, getState) => {
+        if(typeof cancelFecth === 'function' && time) cancelFecth();
 
-        dispatch(pageActions.resetResults([]));
-        return dispatch(pageActions.setFilter('url_canal', channel || undefined));
+        return dispatch(pageActions.loadByState(
+            'url_canal',
+            channel,
+            time
+        ));
     },
     subscribeChannel: (slug) => (dispatch, getState) => {
         const { session, channel } = getState();
