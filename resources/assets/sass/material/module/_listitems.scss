@@ -281,13 +281,8 @@ ul.inline-list-grid {
 
 // list info data
 ul.list-info-data {
-	list-style: outside none none;
-
 	> li {
 		line-height: 1.1;
-		font: {
-			size: rem-calc(12);
-		}
 
 		&:not(:last-of-type){
 			padding: {
@@ -297,7 +292,7 @@ ul.list-info-data {
 	}
 }
 
-// browse settings items
+// browse items settings
 ul.settings-section-browse {
 	@include base-list-grid;
 	margin: rem-calc(20 0);

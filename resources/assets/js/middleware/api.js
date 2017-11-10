@@ -1,19 +1,23 @@
 // resources/assets/js/middleware/api.js
-import { normalize, schema } from 'normalizr';
+// import { normalize, schema } from 'normalizr';
 import { camelizeKeys } from 'humps';
-import Misc from '../helpers/misc';
 import axios from 'axios';
 
-export const API_ROOT = 'http://localhost/plataforma/public';
+const API_ROOT = `http://localhost${process.env.NODE_ENV !== 'production' ? process.env.BASE_PATHNAME : ''}`;
 
 // create http api with axios to consume resources
-const httpApi = axios.create({
+export const httpApi = axios.create({
     baseURL: API_ROOT,
     xsrfHeaderName: 'X-CSRF-TOKEN',
     headers: {
         "X-Requested-With": "XMLHttpRequest"
     }
 });
+
+// create a source cancel token and export it
+export const CancelToken = axios.CancelToken;
+const source = CancelToken.source();
+export const sourceCancel = source.cancel;
 
 /**
  * Fetches an API response and normalizes the result JSON according to schema.
@@ -27,7 +31,8 @@ const httpApi = axios.create({
  */
 const callApi = ({ endpoint:fullUrl, schema, data, meta }) => {
     let setConfig = {
-        method: meta && meta.method ? meta.method: 'get',
+        cancelToken: (meta && meta.cancelToken) || source.token,
+        method: (meta && meta.method) || 'get',
         data
     };
     meta && meta.csrftoken && (httpApi.defaults.headers.common['Authorization'] = meta.csrftoken);
@@ -56,6 +61,11 @@ export default store => next => action => {
 
     let { endpoint } = callAPI;
     const { data, meta, schema, types } = callAPI;
+    const { session } = store.getState();
+
+    if( session && session.rootUrl ) {
+        httpApi.defaults.baseURL = session.rootUrl;
+    }
 
     if( typeof endpoint === 'function' ) {
         endpoint = endpoint(store.getState());
@@ -92,12 +102,16 @@ export default store => next => action => {
             data: response
         })),
         error => {
-            return next(actionWith({
-                type: failureType,
-                error: (error.message && error) || new Error('Something bad happened')
-            }));
-
-            throw error;
+            if (axios.isCancel(error)) {
+                console.log('Request canceled', error.message);
+            } else {
+                // handle error
+                return next(actionWith({
+                    type: failureType,
+                    error: (error.message && error) || new Error('Something bad happened')
+                }));
+                throw error;
+            }
         }
     );
 }

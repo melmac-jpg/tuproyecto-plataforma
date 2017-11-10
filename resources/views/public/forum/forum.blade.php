@@ -86,7 +86,7 @@
 										<a href="{{ route('foro.categoria', 'faq', false) }}" class="on-content">Preguntas Frecuentes</a>
 									</li>
 									<li>
-										{!! HTML::link('#', 'Normas Del Foro', array('class' => 'show-forum-rules')) !!}
+										{!! HTML::link('#', 'Normas Del Foro', ['class' => 'show-forum-rules']) !!}
 									</li>
 								</ul>
 							</div>
@@ -223,9 +223,6 @@
 			</div>
 			<div class="large-3 columns">
 				<aside class="data-aside">
-					{{-- FAQ forum --}}
-					@include('public.forum.faqlist')
-
 					<div class="key-words">
 						<div class="title-section">
 							<h6 class="inner-title-section text-center">Palabras Clave</h6>

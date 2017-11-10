@@ -7,7 +7,7 @@ import $ from 'jquery';
 import _ from 'lodash';
 
 // app components
-import ItemNavLink from '../item-nav-link';
+import ItemNavLink from '../containers/item-nav-link';
 
 const renderItemChannel = (isInside=false) => {
     return (ch, i) => (
@@ -15,7 +15,10 @@ const renderItemChannel = (isInside=false) => {
             key={i}
             to={{
                 pathname: `/comunidad/${ch.urlCanal}`,
-                state: { channel: ch.urlCanal }
+                state: {
+                    channel: ch.urlCanal,
+                    codChannel: ch.codigoCanal
+                }
             }}
             label={ch.nombreCanal}
             className={isInside ? 'text-xmd lighter-text' : ''}
@@ -24,23 +27,30 @@ const renderItemChannel = (isInside=false) => {
     );
 };
 
-const renderItemCategory = (channels) => {
-    return (ct, i) => (
-        <li key={i}>
-            <a className="collapsible-header">{ct.nombreCategoriaCanal}</a>
-            <div className="collapsible-body">
-                <ul className="side-navigation">
-                    {
-                        _.chain(channels)
-                            .filter(ch => ch.codigoCategoriaCanal === ct.codigoCategoriaCanal)
-                            .map(renderItemChannel(true))
-                            .value()
-                    }
-                </ul>
-            </div>
-        </li>
-    )
-}
+const renderItemCategory = (channels, location) => (
+    (ct, i) => {
+        const activeCategory = channels.findIndex(ch => (
+            ch.codigoCategoriaCanal === ct.codigoCategoriaCanal &&
+            location.state && location.state.channel === ch.urlCanal
+        )) !== -1;
+
+        return(
+            <li key={i} className={activeCategory || i === 0 ? 'active' : ''}>
+                <a className={`collapsible-header ${activeCategory || i === 0 ? 'active' : ''}`}>{ct.nombreCategoriaCanal}</a>
+                <div className="collapsible-body">
+                    <ul className="side-navigation">
+                        {
+                            _.chain(channels)
+                                .filter(ch => ch.codigoCategoriaCanal === ct.codigoCategoriaCanal)
+                                .map(renderItemChannel(true))
+                                .value()
+                        }
+                    </ul>
+                </div>
+            </li>
+        );
+    }
+);
 
 class ChannelsFilter extends Component {
     constructor(props) {
@@ -52,7 +62,7 @@ class ChannelsFilter extends Component {
     }
 
     render() {
-        const { channels, categories } = this.props;
+        const { channels, categories, location } = this.props;
 
         return(
             <div className="panel-content with-title radius" ref={node => { this.el = node; }}>
@@ -69,7 +79,7 @@ class ChannelsFilter extends Component {
                     />
                     {
                         _.chain(categories)
-                            .map(renderItemCategory(channels))
+                            .map(renderItemCategory(channels, location))
                             .value()
                     }
                     {
@@ -83,6 +93,14 @@ class ChannelsFilter extends Component {
         );
     }
 }
+
+ChannelsFilter.propTypes = {
+    channels: PropTypes.arrayOf(PropTypes.object).isRequired,
+    categories: PropTypes.arrayOf(PropTypes.object).isRequired,
+    location: PropTypes.object.isRequired,
+    match: PropTypes.object.isRequired,
+    history: PropTypes.object.isRequired
+};
 
 const mapStateToProps = state => ({
     channels: state.channel.channels,

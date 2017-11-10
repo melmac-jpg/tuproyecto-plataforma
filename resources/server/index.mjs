@@ -1,11 +1,11 @@
 // resources/server/index.js
-// dependencies require
 
 // require = require("@std/esm")(module);
 require('babel-register');
+require('../assets/config');
 var http = require('http'),
 	express = require('express'),
-	config = require('../assets/config/config'),
+	config = require('../assets/config/config.json'),
 	path = require('path'),
 	app = express(),
 	server = http.Server(app);

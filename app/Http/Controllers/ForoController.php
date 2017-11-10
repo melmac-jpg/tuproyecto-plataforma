@@ -25,7 +25,7 @@ class ForoController extends Controller {
 			return Response::json(Foro::search());
 		}
 		$data = Foro::getGlobalData();
-		return View::make('public/forum/main', $data);
+		return view('public/forum/main', $data);
 	}
 
 

@@ -4,8 +4,8 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#composer-lock-the-lock-file",
         "This file is @generated automatically"
     ],
-    "hash": "8583ff17fc1d880fad465299e6d504cf",
-    "content-hash": "fa113bd3805b9c7f7593d84c6a2813c5",
+    "hash": "95fc0149e2118b875f2e2622aca748e0",
+    "content-hash": "c27bc135cd9acc3fdd67e91df71443c2",
     "packages": [
         {
             "name": "algolia/algoliasearch-client-php",
@@ -102,17 +102,60 @@
             "time": "2017-03-14 01:51:35"
         },
         {
-            "name": "aws/aws-sdk-php",
-            "version": "3.36.34",
+            "name": "artisaninweb/laravel-soap",
+            "version": "0.3.0.7",
             "source": {
                 "type": "git",
-                "url": "https://github.com/aws/aws-sdk-php.git",
-                "reference": "adc4e9928730cb65b9b7914084cbf1d8c988419a"
+                "url": "https://github.com/artisaninweb/laravel-soap.git",
+                "reference": "f6e1bfbf635a1dcde51f2d183b45fd7fc6224cab"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/aws/aws-sdk-php/zipball/adc4e9928730cb65b9b7914084cbf1d8c988419a",
-                "reference": "adc4e9928730cb65b9b7914084cbf1d8c988419a",
+                "url": "https://api.github.com/repos/artisaninweb/laravel-soap/zipball/f6e1bfbf635a1dcde51f2d183b45fd7fc6224cab",
+                "reference": "f6e1bfbf635a1dcde51f2d183b45fd7fc6224cab",
+                "shasum": ""
+            },
+            "require": {
+                "ext-soap": "*",
+                "php": ">=5.4.0"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-0": {
+                    "Artisaninweb\\SoapWrapper": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Michael van de Rijt",
+                    "email": "me@mvdrijt.com"
+                }
+            ],
+            "description": "A SoapClient wrapper integration for Laravel",
+            "keywords": [
+                "client",
+                "laravel",
+                "soap",
+                "wrapper"
+            ],
+            "time": "2017-04-03 06:13:01"
+        },
+        {
+            "name": "aws/aws-sdk-php",
+            "version": "3.38.1",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/aws/aws-sdk-php.git",
+                "reference": "9f704274f4748d2039a16d45b3388ed8dde74e89"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/aws/aws-sdk-php/zipball/9f704274f4748d2039a16d45b3388ed8dde74e89",
+                "reference": "9f704274f4748d2039a16d45b3388ed8dde74e89",
                 "shasum": ""
             },
             "require": {
@@ -179,7 +222,7 @@
                 "s3",
                 "sdk"
             ],
-            "time": "2017-10-26 20:45:00"
+            "time": "2017-11-09 19:15:59"
         },
         {
             "name": "aws/aws-sdk-php-laravel",
@@ -1562,7 +1605,7 @@
         },
         {
             "name": "mtdowling/cron-expression",
-            "version": "v1.2.0",
+            "version": "v1.2.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/mtdowling/cron-expression.git",

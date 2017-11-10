@@ -63,12 +63,10 @@ Route::group(['middleware' => 'auth'], function()
 	*/
 	Route::group(['prefix' => 'comunidad'], function()
 	{
-		Route::get('metadata', array('as' => 'comunidad.metadata', 'uses' => 'MuroController@metadata'));
 		Route::resource('comentario', 'ComentarioMuroController', ['only' => ['index','store']]);
-
 		Route::resource('canalusuario', 'CanalUsuarioController', ['only' => ['index','store']]);
 	});
-	Route::resource('comunidad', 'MuroController', ['only' => ['index','store','destroy']]);
+	Route::resource('comunidad', 'MuroController', ['only' => ['index','store','destroy', 'show']]);
 
 	/*
 	| Prefix Mentoring
@@ -305,7 +303,7 @@ Route::group(['prefix' => 'blog'], function()
 	Route::get('{category}', array('as' => 'blog.categoria', 'uses' => 'BlogController@filterCategory'));
 	Route::get('{category}/{article}', array('as' => 'blog.categoria.articulo', 'uses' => 'BlogController@showUrl'));
 });
-Route::resource('blog', 'BlogController', ['only' => ['index']]);
+Route::resource('blog', 'BlogController', ['only' => ['index', 'create']]);
 
 /*
 | Prefix Calendar
@@ -490,6 +488,9 @@ Route::group(['prefix' => 'confirmar', 'middleware' => 'auth'], function()
 */
 Route::group(['prefix' => 'api'], function() {
 	Route::resource('comunidad', 'Api\ComunidadController', ['only' => ['index']]);
+	Route::resource('curso', 'Api\CursoController', ['only' => ['index']]);
+	Route::resource('blog', 'Api\BlogController', ['only' => ['index']]);
+	Route::resource('evento', 'Api\EventoController', ['only' => ['index']]);
 });
 
 /*

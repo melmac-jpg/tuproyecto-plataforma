@@ -42,6 +42,8 @@ class Form extends Component {
         if(evt.target.name) {
             this.updateState({ [evt.target.name]: evt.target.value });
         }
+
+        this.props.onChange && this.props.onChange(evt);
     }
 
     _handleSubmit (evt) {
@@ -80,7 +82,7 @@ class Form extends Component {
     }
 
     render () {
-        const { id, children, onSubmit, formRef, ...rest } = this.props;
+        const { id, children, onSubmit, onChange, formRef, ...rest } = this.props;
 
         return (
             <form id={id} onSubmit={this._handleSubmit} onChange={this._handleChange} ref={node => { this.formRef(node); }} data-abide={true} {...rest}>
@@ -101,6 +103,7 @@ Form.childContextTypes = {
 Form.propTypes = {
     id: PropTypes.string.isRequired,
     onSubmit: PropTypes.func,
+    onChange: PropTypes.func,
     formRef: PropTypes.func
 };
 

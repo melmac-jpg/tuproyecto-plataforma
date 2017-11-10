@@ -1,6 +1,6 @@
 // resources/server/ssrender.js
 // dependencies require
-const config                        = require( getAssetsPath('config/config', __dirname) );
+const config                        = require( getAssetsPath('config/config.json', __dirname) );
 const React                         = require('react');
 const { renderToString }            = require('react-dom/server');
 const { StaticRouter }              = require('react-router-dom');
@@ -49,7 +49,7 @@ const handleRequest = (req, res) => {
 
 		const markup = renderToString(
 			<Provider store={store}>
-				<StaticRouter basename="/plataforma/public" location={req.url} context={context}>
+				<StaticRouter basename={ process.env.NODE_ENV !== 'production' ? process.env.BASE_PATHNAME : '' } location={req.url} context={context}>
 					{renderRoutes(routes, {queryParams: req.query})}
 				</StaticRouter>
 			</Provider>

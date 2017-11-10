@@ -4,13 +4,13 @@
     <tbody>
         <tr>
             <th class="center titleespecial">
-            CARTA DE COMPROMISO SUSCRITA POR {{ $data->nombre_empresa }} A FAVOR DE LA FIDUCIARIA COLOMBIANA DE COMERCIO EXTERIOR S.A., FIDUCÓLDEX, QUIEN ACTÚA COMO VOCERA DE LA UNIDAD DE GESTIÓN DE CRECIMIENTO EMPRESARIAL DE CONFORMIDAD CON LO ESTABLECIDO EN EL ARTÍCULO 13 DE LA LEY 1753 DE 2015 Y EL CONTRATO DE CESIÓN DEL CONVENIO INTERADMINISTRATIVO N° 375  DE 2015 (INNPULSA COLOMBIA)
+            CARTA DE COMPROMISO SUSCRITA POR {{ strtoupper($data->nombre_empresa) }} A FAVOR DE LA FIDUCIARIA COLOMBIANA DE COMERCIO EXTERIOR S.A., FIDUCÓLDEX, QUIEN ACTÚA COMO VOCERA DE LA UNIDAD DE GESTIÓN DE CRECIMIENTO EMPRESARIAL DE CONFORMIDAD CON LO ESTABLECIDO EN EL ARTÍCULO 13 DE LA LEY 1753 DE 2015 Y EL CONTRATO DE CESIÓN DEL CONVENIO INTERADMINISTRATIVO N° 375  DE 2015 (INNPULSA COLOMBIA)
             </th>
         </tr>
     </tbody>
 </table>
 <br>
-<p class="justify">El suscrito {{ $data->nombre_representante_legal }} {{ $data->apellidos_representante_legal }}, identificado con la cédula de ciudadanía número {{ $data->identificacion_rep_legal }} expedida en {{ $data->ciudad_rep_legal }}, quien actúa en nombre y representación legal de {{ $data->nombre_empresa }}, sociedad domiciliada en la ciudad de {{ $data->ciudad_empresa }}, identificada con NIT {{ $data->nit_empresa }}, debidamente facultado para la suscripción del presente documento y quien, en adelante, y para los efectos de esta CARTA DE COMPROMISO se denominará LA EMPRESA, mediante el presente instrumento se obliga de forma unilateral, incondicional e irrevocable a favor de la Fiduciaria Colombiana de Comercio Exterior S.A., FIDUCÓLDEX, quien actúa como vocera de la Unidad de Gestión de Crecimiento Empresarial, de conformidad con lo establecido en el artículo 13 de la Ley 1753 de 2015 y el Contrato de Cesión del Convenio Interadministrativo N° 375 de 2015 y que en adelante se denominará INNPULSA COLOMBIA, en los términos que se indican a continuación, previas las siguientes:</p>
+<p class="justify">El suscrito {{ $data->nombre_representante_legal }} {{ $data->apellidos_representante_legal }}, identificado con la cédula de ciudadanía número {{ $data->identificacion_rep_legal }} expedida en {{ $data->ciudad_rep_legal }}, quien actúa en nombre y representación legal de {{ strtoupper($data->nombre_empresa) }}, sociedad domiciliada en la ciudad de {{ $data->ciudad_empresa }}, identificada con NIT {{ $data->nit_empresa }}, debidamente facultado para la suscripción del presente documento y quien, en adelante, y para los efectos de esta CARTA DE COMPROMISO se denominará LA EMPRESA, mediante el presente instrumento se obliga de forma unilateral, incondicional e irrevocable a favor de la Fiduciaria Colombiana de Comercio Exterior S.A., FIDUCÓLDEX, quien actúa como vocera de la Unidad de Gestión de Crecimiento Empresarial, de conformidad con lo establecido en el artículo 13 de la Ley 1753 de 2015 y el Contrato de Cesión del Convenio Interadministrativo N° 375 de 2015 y que en adelante se denominará INNPULSA COLOMBIA, en los términos que se indican a continuación, previas las siguientes:</p>
 
 <h3 class="justify">CONSIDERACIONES: </h3>
 
@@ -107,13 +107,12 @@
 </p>
 
 <p class="justify">
-	Para constancia se firma por LA EMPRESA a los _______ días del mes de _________________________ de _________.
+	Para constancia se acepta por parte de LA EMPRESA a los {{ $dia }} días del mes de {{ trans("app.".strtolower(jdmonthname(gregoriantojd($mes, 1, 1), CAL_MONTH_GREGORIAN_LONG))) }} de {{ $ano }}.
 </p>
 <br>
-<p>{{ $data->nombre_empresa }}</p>
+<p>{{ strtoupper($data->nombre_empresa) }}</p>
 <br>
 <br>
-<p>__________________________</p>
 <p>	{{ $data->nombre_representante_legal }} {{ $data->apellidos_representante_legal }} </p>
 <p>	C.C {{ $data->identificacion_rep_legal }}</p>
 @stop

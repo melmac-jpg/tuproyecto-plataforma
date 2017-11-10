@@ -54,6 +54,8 @@ class AcuerdoCompra extends Model
    	public static function buildPurchaseAgreement($agreement)
    	{
 		$object = new \stdClass();
+		$object->acuerdo_compra = $agreement->codigo_acuerdo_compra;
+		$object->url_acuerdo_compra = $agreement->url_acuerdo_compra;
 		$object->codigo_acuerdo_compra = TuProyecto::encryptSrcParams([$agreement->codigo_acuerdo_compra]);
 		$object->codigo_compra = TuProyecto::encryptSrcParams([$agreement->codigo_compra]);
 		$object->comprador = (Auth::user()->codigo_usuario == $agreement->comprador) ? true : false;

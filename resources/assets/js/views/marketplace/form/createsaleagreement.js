@@ -302,12 +302,22 @@ app || (app = {});
 			var data = window.Misc.formToJson(this.$formCreate),
 				newData = _.pick(data, 'desc_actividad_acuerdo', 'sesiones_presencial', 'sesiones_virtual', 'resp_actividad_acuerdo', 'fecha_inicial_actividad_acuerdo', 'fecha_final_actividad_acuerdo');
 
-			// add responsible
-			newData[data['resp_actividad_acuerdo']] = true;
+            if(data.sesiones_presencial == 0 && data.sesiones_virtual == 0){
+                var config = {
+                    'text': 'Debes seleccionar al menos una sesión virtual o una sesión presencial',
+                    'type': 'alert'
+                };
+                _.extend( this.configAlert, config );
+                window.Misc.showAlertBox( config );
+            }else {
 
-			// validate fieldset inputs
-			if( this.validateFields('[name="fields_agreement_activities"]') )
-				this.activitiesList.add(newData);
+                // add responsible
+                newData[data['resp_actividad_acuerdo']] = true;
+
+                // validate fieldset inputs
+                if( this.validateFields('[name="fields_agreement_activities"]') )
+                	this.activitiesList.add(newData);
+            }
 		},
 
 		/**

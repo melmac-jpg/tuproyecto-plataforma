@@ -78,6 +78,9 @@ class CartaCompromisoController extends Controller
 
 		DB::beginTransaction();
 		try {
+			$commitment->fecha_aceptacion_carta_compormiso_compra = date('Y-m-d');
+			$commitment->save();
+
 			$registrofase->codigo_estado = Estado::getState('linked');
 			$registrofase->save();
 
@@ -118,6 +121,9 @@ class CartaCompromisoController extends Controller
 				$data['data'] = $dataCommitment;
 				$data['title'] = "Carta de compromiso";
 
+				// Date of aceptation
+				list($data['ano'], $data['mes'], $data['dia']) = explode('-', $dataCommitment->fecha_aceptacion_carta_compormiso_compra ? $dataCommitment->fecha_aceptacion_carta_compormiso_compra : date('Y-m-d'));
+
 				// Get Register phase two for the categories
 				$oldRegister = RegistroFaseUsuario::where('codigo_usuario', $dataCommitment->codigo_usuario)->where('codigo_fase', Fase::getIdPhase('two_challenge'))->first();
 				$data['categories'] = CategoriaProducto::getCategoriesList($oldRegister->codigo_registro_fase_usuario);
@@ -128,6 +134,7 @@ class CartaCompromisoController extends Controller
 				// Export pdf
 				$pdf = App::make('dompdf.wrapper');
 
+				// dd($dataCommitment);
 				switch ($dataCommitment->codigo_clase_emprendimiento) {
 					case ClaseEmprendimiento::getTypeClass('project'):
 						$pdf->loadHTML(view('reports.marketplace.innpulsa.cartacompromiso_project', $data)->render());

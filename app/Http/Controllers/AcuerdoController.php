@@ -11,7 +11,9 @@ use App\Http\Controllers\Controller;
 
 use DB, Lang, Log, Auth, TuProyecto, SendEmail;
 
-use App\Compra, App\AcuerdoCompra, App\ActividadAcuerdo, App\UsuarioAcuerdo, App\EntregableAcuerdo, App\UsuarioEmpresario, App\Estado, App\RegistroSesion, App\Usuario, App\Producto;
+use Custom\Innpulsa;
+
+use App\Compra, App\AcuerdoCompra, App\ActividadAcuerdo, App\UsuarioAcuerdo, App\EntregableAcuerdo, App\UsuarioEmpresario, App\Estado, App\RegistroSesion, App\Usuario, App\Producto, App\AsignacionMarketplace, App\Institucion;
 
 class AcuerdoController extends Controller
 {
@@ -72,7 +74,7 @@ class AcuerdoController extends Controller
 					// Purchase agreement
 					$purchaseAgreement->codigo_compra = $purchase->codigo_compra;
 					$purchaseAgreement->codigo_estado = Estado::getState('progress');
-					$purchaseAgreement->fecha_acuerdo_compra = date('Y-m-d H:m:s');
+					$purchaseAgreement->fecha_acuerdo_compra = date('Y-m-d');
 					$purchaseAgreement->alcance_acuerdo_compra = $request->input('alcance_acuerdo_compra');
 					$purchaseAgreement->resultados_acuerdo_compra = $request->input('resultados_acuerdo_compra');
 					$purchaseAgreement->save();
@@ -221,7 +223,7 @@ class AcuerdoController extends Controller
 			abort(404);
 		}
 
-		$seller = Usuario::find($purchase->seg_codigo_usuario);
+		$seller = Usuario::getEntitysUser($purchase->seg_codigo_usuario);
 		if(!$seller instanceof Usuario){
 			abort(404);
 		}
@@ -338,6 +340,7 @@ class AcuerdoController extends Controller
 				if($request->has('send_confirm')) {
 			        // Agreement to active
 			        $purchaseAgreement->codigo_estado = Estado::getState('active');
+			        $purchaseAgreement->fecha_aprobacion_asesor_acuerdo_compra = date('Y-m-d');
 			        $purchaseAgreement->save();
 
 					// Send notification
@@ -413,9 +416,36 @@ class AcuerdoController extends Controller
 					return response()->json(['success' => false, 'errors' => "El acuerdo de compra solo puede ser confirmado por el COMPRADOR."]);
 		        }
 
-		        // Agreement confirm
+				$institution = Institucion::find(RegistroSesion::getInstitution());
+				if(!$institution instanceof Institucion){
+					throw new \Exception("No es posible recuperar la institution ".RegistroSesion::getInstitution());
+				}
+
+				$assignmentMembers = AsignacionMarketplace::getAssignmentsMember($agreement->codigo_acuerdo_compra);
+
+				// Other actions institution
+				switch (RegistroSesion::getInstitution()) {
+					case Institucion::getInstitution('innpulsa'):
+						Innpulsa::sendEmailConfirmAgreement($assignmentMembers, $institution->url_admin_institucion, $agreement->codigo_acuerdo_compra);
+					break;
+					default:
+						foreach ($assignmentMembers as $value) {
+							// Send notification
+							$data = [];
+							$data['_template'] = 'emails.marketplace.agreementconfirm';
+							$data['_inst'] = RegistroSesion::getInstitution();
+							$data['_subject'] = 'Acuerdo de negociación por revisar';
+							$data['_to'] = $value->correo_electronico;
+							$data['_to_name'] = ucwords(strtolower($value->nombre_usuario));
+							$data['_url_admin_institution'] = $institution->url_admin_institucion.'/marketplace/transacciones/acuerdo/'.TuProyecto::encryptSrcParams([$agreement->codigo_acuerdo_compra]);
+							SendEmail::notification($data);
+						}
+					break;
+				}
+
+	        	// Agreement confirm
 		        $agreement->codigo_estado = Estado::getState('confirm');
-				$agreement->fecha_acuerdo_aceptacion_compra = date('Y-m-d H:m:s');
+				$agreement->fecha_acuerdo_aceptacion_compra = date('Y-m-d');
 		        $agreement->save();
 
 				// Commit Transaction
