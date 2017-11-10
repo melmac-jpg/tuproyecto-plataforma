@@ -151,7 +151,7 @@
 							<li class="tab-title <%- tab == 'myFavorites' ? 'active' : '' %>">
 								<a href="<%- Route.route('marketplace.tab', {tab: 'favoritos'})%>" title="Mis Favoritos" aria-controls="catalogo-marketplace">Mis Favoritos</a>
 							</li>
-							@if( Auth::user()->hasRole(['seller']) && App\RegistroSesion::institution()->registro_marketplace )
+							@if( Auth::user()->hasRole(['seller']) && Auth::user()->ability('super-admin', 'create', ['module'  => '/marketplace']) )
 								<li class="tab-title right <%- tab == 'createProduct' ? 'active' : '' %>">
 									<a href="<%- Route.route('marketplace.create') %>" class="link-option-submenu">
 										<i class="mdi mdi-shopping mdi-21 vcenter icon-tab"></i>

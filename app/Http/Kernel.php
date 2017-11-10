@@ -37,6 +37,7 @@ class Kernel extends HttpKernel
         'guest' => \App\Http\Middleware\RedirectIfAuthenticated::class,
         'subscription' => \App\Http\Middleware\Subscription::class,
         'intended' => \App\Http\Middleware\Intended::class,
-        'react' => \App\Http\Middleware\React::class
+        'ability' => \App\Http\Middleware\EntrustAbility::class,
+        'react' => \App\Http\Middleware\React::class,
     ];
 }
