@@ -4,9 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 
-use Request, View, Response, Auth, App;
+use Request, View, Response, Auth, App, Input, DB, Log;
 
-use App\Contenido, App\TipoContenido, App\Estado;
+use App\Contenido, App\TipoContenido, App\Estado, App\ContenidoInstitucion, App\RegistroSesion;
 
 class BlogController extends Controller {
 
@@ -39,11 +39,7 @@ class BlogController extends Controller {
 	 */
 	public function create()
 	{
-		$domain = 'tuproyecto.com';
-		if (strpos(Request::getHost(), 'redemprendedoresbavaria') !== false) {
-			$domain = 'redemprendedoresbavaria.net';
-  		}
-		return Redirect::away('http://red.'.$domain.'/authintegrate?codigo_usuario='.Auth::user()->codigo_usuario_mysql.'&action_integrate=crearcontenido');
+		return View::make('public/blog/main');
 	}
 
 
@@ -52,25 +48,43 @@ class BlogController extends Controller {
 	 *
 	 * @return Response
 	 */
-	public function store(Request $request)
+	public function store()
 	{
-		// if($request->ajax()){
-		//
-        //     DB::beginTransaction();
-		// 	try {
-		//
-		//
-		// 		// Commit Transaction
-		// 		DB::commit();
-		// 		return response()->json(['success' => true, 'message' => '']);
-		//
-		// 	}catch(\Exception $e){
-		// 		DB::rollback();
-		// 		Log::error(sprintf('%s:%s', 'BlogController:store', $e->getMessage()));
-		// 		return response()->json(['success' => false, 'errors' => trans('app.exception')]);
-		// 	}
-		// }
-		// abort(404);
+		if(Request::ajax()){
+			$data = Input::all();
+			$article = new Contenido;
+			if ($article->isValid($data)) {
+	            DB::beginTransaction();
+				try {
+					$article->fill($data);
+					$article->codigo_institucion = RegistroSesion::getInstitution();
+					$article->codigo_estado = Estado::getState('active');
+					$article->codigo_usuario = Auth::user()->codigo_usuario;
+					$article->fecha_contenido = date('Y-m-d');
+					$article->hora_contenido = date('H:m:s');
+					$article->url_contenido = slugtp(Input::get('nombre_contenido'), $article->getTable(), 'url_contenido');
+					$article->save();
+
+					$institutionArticle = new ContenidoInstitucion;
+					$institutionArticle->codigo_institucion = RegistroSesion::getInstitution();
+					$institutionArticle->codigo_estado = Estado::getState('active');
+					$institutionArticle->codigo_contenido = $article->codigo_contenido;
+					$institutionArticle->codigo_tipo_cont_institucion = Input::get('codigo_tipo_cont_institucion');
+					$institutionArticle->save();
+
+					// Commit Transaction
+					DB::commit();
+					return response()->json(['success' => true, 'message' => 'El artículo ha sido creado correctamente!!', 'codigo_contenido' => $article->codigo_contenido]);
+
+				}catch(\Exception $e){
+					DB::rollback();
+					Log::error(sprintf('%s:%s', 'BlogController:store', $e->getMessage()));
+					return response()->json(['success' => false, 'errors' => trans('app.exception')]);
+				}
+			}
+			return Response::json(array('success' => false, 'errors' => $article->errors));
+		}
+		abort(404);
 	}
 
 

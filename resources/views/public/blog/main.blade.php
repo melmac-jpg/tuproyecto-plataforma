@@ -25,50 +25,57 @@
 	<script type="text/template" id="blog-list-tpl">
 
 		<div id="content-article-main">
-
+			<% if( $.inArray(tab,['createArticle']) != -1 ){ %>
 			<div class="row">
 				<div class="small-12 columns">
-					<div class="last-article-blog">
-						{{-- Render last article --}}
-					</div>
+					<section class="content" id="create-article">
+						{{-- Render create article form--}}
+					</section>
 				</div>
 			</div>
-
-			<div class="row">
-				<div class="small-12 columns">
-					<div class="">
-						<div class="row">
-
-							<div class="tablet-8 columns">
-								<div id="content-articles-list" class="content-data-list content-articles-list">
-									@include('public.noresults')
-									<ul id='article-list' class="small-block-grid-1 medium-block-grid-2 browse-list-card browse-list-articles">
-										<!-- Render blog list -->
-									</ul>
-								</div>
-							</div>
-
-							<div class="tablet-4 columns">
-								<aside class="data-aside data-aside-right">
-									<div id="content-mostviewed-list" class="content-data-list content-mostviewed-list sticky-aside scroll-aside">
-										<div class="title-section-block">
-											<h6 class="inner-title-section">Artículos recomendados</h6>
-										</div>
-										<div class="content">
-											@include('public.noresults')
-											<ul id='most-viewed-articles' class="small-block-grid-1 browse-list-data browse-list-most-viewed-articles">
-												<!-- Render blog list -->
-											</ul>
-										</div>
-									</div>
-								</aside>
-							</div>
-
+			<% }else{ %>
+				<div class="row">
+					<div class="small-12 columns">
+						<div class="last-article-blog">
+							{{-- Render last article --}}
 						</div>
 					</div>
 				</div>
-			</div>
+				<div class="row">
+					<div class="small-12 columns">
+						<div class="">
+							<div class="row">
 
+								<div class="tablet-8 columns">
+									<div id="content-articles-list" class="content-data-list content-articles-list">
+										@include('public.noresults')
+										<ul id='article-list' class="small-block-grid-1 medium-block-grid-2 browse-list-card browse-list-articles">
+											<!-- Render blog list -->
+										</ul>
+									</div>
+								</div>
+
+								<div class="tablet-4 columns">
+									<aside class="data-aside data-aside-right">
+										<div id="content-mostviewed-list" class="content-data-list content-mostviewed-list sticky-aside scroll-aside">
+											<div class="title-section-block">
+												<h6 class="inner-title-section">Artículos recomendados</h6>
+											</div>
+											<div class="content">
+												@include('public.noresults')
+												<ul id='most-viewed-articles' class="small-block-grid-1 browse-list-data browse-list-most-viewed-articles">
+													<!-- Render blog list -->
+												</ul>
+											</div>
+										</div>
+									</aside>
+								</div>
+
+							</div>
+						</div>
+					</div>
+				</div>
+			<% } %>
 		</div>
 	</script>
 
@@ -405,5 +412,32 @@
 			</div>
 		</div>
 	</script>
+
+	{{-- form create article --}}
+	<script type="text/template" id="blog-create-tpl">
+		<div id="new-product-content" class="panel-info with-title radius">
+			<h5 class="title-panel text-left">Nuevo artículo</h5>
+			<div class="container-fields-product">
+				@include('public.blog.form.createarticle')
+			</div>
+		</div>
+	</script>
+
+	{{-- Image main article Create template --}}
+	<script type="text/template" id="main-image-article-create-tpl">
+		<img src="<%- imagen_contenido %>" alt="<%- nombre_contenido %>" title="<%- nombre_contenido %>" class="item-thumb" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';">
+		<button id="change-image-article" class="edit-photo change-photo small">
+			<div class="edit-photo-content">
+				<i class="mdi mdi-camera mdi-24 vcenter"></i>
+				<span>Añadir una Imagen</span>
+				<span class="editing-photo-message">Elegir una Imagen</span>
+			</div>
+		</button>
+		<input type="hidden" id="imagen_contenido" name="imagen_contenido" value="<%- imagen_contenido %>">
+	</script>
+	</script>
+
+	{{-- Section detail article --}}
+	<script>
 
 @stop

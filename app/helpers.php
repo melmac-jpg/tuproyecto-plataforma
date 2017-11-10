@@ -33,3 +33,31 @@ function elixir($file, $buildPath = 'build/')
 
     throw new InvalidArgumentException("File {$file} not defined in asset manifest.");
 }
+
+/**
+ * Get URL friendly "slug" from the given string
+ *
+ * @param  string  $string
+ * @return string
+ *
+ * @throws \InvalidArgumentException
+ */
+function slugtp($string, $table, $field, $institution = false, $contador = 0)
+{
+	$string = str_slug($string, "-");
+	$slug = $contador > 0 ? sprintf("%s-%d", $string, $contador) : $string;
+
+	$query = DB::table($table);
+	$query->whereRaw("trim(lower($field)) = trim(lower('$slug'))");
+	if($institution) {
+		$query->where("codigo_institucion", RegistroSesion::getInstitution());
+	}
+	$object = $query->first();
+
+	if(!is_null($object)) {
+		$contador ++;
+		$slug = slugtp($string, $table, $field, $institution, $contador);
+	}
+
+	return $slug;
+}

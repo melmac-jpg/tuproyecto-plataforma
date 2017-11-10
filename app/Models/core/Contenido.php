@@ -7,7 +7,7 @@ use App\Models;
 
 use TuProyecto;
 
-use DB, Input, Auth, Cookie;
+use DB, Input, Auth, Cookie, Validator;
 
 class Contenido extends Model {
 
@@ -21,6 +21,33 @@ class Contenido extends Model {
 	protected $primaryKey = 'codigo_contenido';
 
 	public $timestamps = false;
+
+	/**
+     * The attributes that are mass assignable.
+     *
+     * @var array
+     */
+	protected $fillable = ['codigo_institucion', 'codigo_usuario', 'nombre_contenido', 'resumen_contenido', 'texto_contenido', 'imagen_contenido', 'fuente_contenido', 'privacidad_contenido', 'landing_contenido'];
+
+	/**
+	* Valid create content.
+	*/
+	public function isValid($data)
+	{
+		$rules = [
+			'nombre_contenido'		=> 'required',
+			'resumen_contenido'		=> 'required|max:200',
+			'imagen_contenido' 		=> 'required',
+            'codigo_tipo_cont_institucion'	=> 'required'
+		];
+
+		$validator = Validator::make($data, $rules);
+		if ($validator->passes()) {
+			return true;
+		}
+		$this->errors = $validator->errors();
+		return false;
+	}
 
 	public static function getPrivacy($privacy)
 	{

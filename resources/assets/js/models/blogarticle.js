@@ -22,7 +22,7 @@ app || (app = {});
             'texto_contenido': '',
             'imagen_contenido': '',
             'fecha_contenido': '',
-            'codigo_contenido': 0,
+            'codigo_contenido': null,
             'codigo_tipo_contenido': 0,
             'contador_comentario': 0,
             'contador_like': 0,
@@ -48,7 +48,7 @@ app || (app = {});
         * @param Object. modified attributes model
         */
         validate: function (attrs) {
-            
+
         }
     });
 

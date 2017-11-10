@@ -553,6 +553,7 @@ var PATHS = {
 			'views/blog/mostviewedinternalarticle.js',
 			'views/blog/articlediscussionitem.js',
 			'views/blog/articlediscussionlist.js',
+			'views/blog/form/createarticle.js',
 			'views/marketplace/marketplacebase.js',
 			'views/marketplace/marketplacebrowse.js',
 			'views/marketplace/marketplacedetail.js',
