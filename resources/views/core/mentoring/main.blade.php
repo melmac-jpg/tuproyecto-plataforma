@@ -133,8 +133,8 @@
 			<div class="top-item-carduser">
 				<ul class="inline-list-grid">
 					<li class="has-image">
-						<a href="<%- Route.route('mentoria.mentores.show', {'mentores': nickname_usuario}) %>">
-							<img src="<%= imagen_usuario %>" alt="<%- nombre_usuario %>" class="img-carduser size50">
+						<a href="<%- Route.route('mentoria.mentores.show', {'mentores': nickname_usuario}) %>"> 
+							<img src="<%= imagen_usuario %>" alt="<%- nombre_usuario %>" class="img-carduser size50" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
 						</a>
 					</li>
 					<li>
@@ -172,8 +172,6 @@
 						<br>
 					</dd>
 					<dd>
-						<label class="label single text-sm">Última actividad hace <span class="bold-text">5 días<span></label>
-						<br>
 						<div class="row">
 							<div class="small-12 tablet-4 medium-7 tablet-centered columns text-center">
 								<a href="<%- Route.route('mentoria.mentores.show', {'mentores': nickname_usuario}) %>" class="button white-skyblue small radius btn-shadow btn-lowerc is-hovered btn-viewmore-item">Ver más</a>
@@ -259,10 +257,9 @@
 					<table role="grid" class="bordered table-content align-center" id="mentoring-questions-data">
 						<thead>
 							<tr>
-								<th width="50%" colspan="2">Necesito ayuda en</th>
+								<th width="60%" colspan="2">Necesito ayuda en</th>
 								<th width="10%" class="text-center">Rol</th>
-								<th width="15%" class="text-left">Tema</th>
-								<th width="15%" class="text-left">Estado</th>
+								<th width="15%" class="text-left">Tema</th>								
 								<th width="25%" class="text-right">Evaluación</th>
 							</tr>
 						</thead>
@@ -288,7 +285,7 @@
 	    	<ul class="inline-list-grid">
 	    		<li class="has-image">
 	    			<a href="<%- window.Misc.urlFull( url_profile ) %>" title="<%- nombre_usuario_emprendedor %>">
-	    				<img src="<%= imagen_usuario_emprendedor %>" alt="<%- nombre_usuario_emprendedor %>" class="rounded-img size45">
+	    				<img src="<%= imagen_usuario_emprendedor %>" alt="<%- nombre_usuario_emprendedor %>" class="rounded-img size45" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
 	    			</a>
 	    		</li>
 	    		<li>
@@ -313,10 +310,7 @@
 	    </td>
 	    <td class="text-left">
 	    	<%- nombre_tipo_asesoria %>
-	    </td>
-	    <td class="text-left">
-	    	<span class="gray-light-text">Por Confirmar</span>
-	    </td>
+	    </td>	    
 	    <td class="text-right">
 	    	<% if(mentor && !evaluation_mentor || emprendedor && !evaluation_entrepreneur ){ %>
 				<a href="#" class="button xsmall sky-blue radius btn-lowerc btn-clean-margin" data-dropdown="drop-opts-mentoring-question" aria-controls="drop-opts-mentoring-question" data-options="is_hover:false;align:bottom">Opciones</a>
@@ -339,7 +333,7 @@
 				<ul class="inline-list-grid">
 					<li class="has-image">
 						<a href="<%- window.Misc.urlFull( url_profile ) %>" title="<%- nombre_usuario_emprendedor %>">
-							<img src="<%= imagen_usuario_emprendedor %>" alt="<%- nombre_usuario_emprendedor %>" class="img-carduser size50">
+							<img src="<%= imagen_usuario_emprendedor %>" alt="<%- nombre_usuario_emprendedor %>" class="img-carduser size50" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
 						</a>
 					</li>
 					<li>
@@ -385,11 +379,7 @@
 					{{-- <dd>
 						<i class="mdi mdi-tag-outline secondary mdi-18 icon-info-card"></i>
 						<span>Mercadeo, Finanzas, Informática, Innvación.</span>
-					</dd> --}}
-					<dd>
-						<label class="label single text-sm"><em>Estado:</em></label>
-						<span class="gray-light-text text-sm">Por Confirmar</span>
-					</dd>
+					</dd> --}}					
 					<dd>
 						<label class="label single text-sm"><em>Evaluación:</em></label>
 						<% if(mentor && !evaluation_mentor || emprendedor && !evaluation_entrepreneur ){ %>
@@ -455,7 +445,7 @@
 								<ul class="images-profile-feedback inline-list-grid align-center">
 									<li class="text-right">
 										<span class="wrap-avatar-circle-mentoring">
-											<img src="<%- imagen_usuario_mentor %>" alt="<%- nickname_usuario_mentor %>" title="<%- nickname_usuario_mentor %>" class="image-user-profile rounded-img size100" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';">
+											<img src="<%- imagen_usuario_mentor %>" alt="<%- nickname_usuario_mentor %>" title="<%- nickname_usuario_mentor %>" class="image-user-profile rounded-img size100" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
 											<span class="circle-entrepreneurship mentor invert xsmall icon-21 circle-shadow">
 												<i class="mdi mdi-tie"></i>
 											</span>
@@ -463,7 +453,7 @@
 									</li>
 									<li class="text-left">
 										<span class="wrap-avatar-circle-mentoring">
-											<img src="<%- imagen_usuario_emprendedor %>" alt="<%- nickname_usuario_emprendedor %>" title="<%- nickname_usuario_emprendedor %>" class="image-user-profile rounded-img size100" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';">
+											<img src="<%- imagen_usuario_emprendedor %>" alt="<%- nickname_usuario_emprendedor %>" title="<%- nickname_usuario_emprendedor %>" class="image-user-profile rounded-img size100" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
 											<span class="circle-entrepreneurship entrepreneur invert xsmall icon-21 circle-shadow">
 												<i class="mdi mdi-lightbulb"></i>
 											</span>

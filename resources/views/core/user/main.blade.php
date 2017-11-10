@@ -104,9 +104,11 @@
 				<div id="user-submenu-filter">
 					<ul id="user-tabs-filter" class="tabs-sub-nav tabs tabs-route" data-tab>
 						@if (Auth::check())
+							{{--
 							<li class="tab-title <%- tab=='comunidad' ? 'active' : '' %>">
 								<a href="#user-wall" title="Comunidad" class="get-wall-user" aria-controls="user-wall">Comunidad</a>
 							</li>
+							--}}
 						@endif
 						<li class="tab-title <%- tab=='basico' ? 'active' : '' %>">
 							<a href="#user-data" title="Datos personales" class="get-databasic-user" aria-controls="user-data">Datos personales</a>
@@ -377,6 +379,7 @@
 
 					@if (Auth::check())
 					{{-- Content user wall --}}
+					{{--
 					<div class="content <%- tab=='comunidad' ? 'active' : '' %>" id="user-wall">
 
 						<div class="row">
@@ -408,13 +411,12 @@
 
 								@include('public.noresults')
 								<section id="wall-posts-wrap">
-									{{-- Render post templates --}}
+									 <!--Render post templates -->
 								</section>
 							</div>
 						</div>
-
 					</div>
-
+					--}}
 					{{-- Content user projects --}}
 					<div class="content content-project-list <%- tab=='proyectos' ? 'active' : '' %> " id="user-projects">
 

@@ -186,8 +186,9 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 				->where('answer.codigo_institucion', '=', RegistroSesion::getInstitution());
         });
 
-		$query->where('usuario.codigo_estado', Estado::getState('active'));
+		$query->where('usuario.codigo_estado', Estado::getState('active'));		
 		$query->where('usuario.codigo_usuario', '!=', Auth::user()->codigo_usuario);
+		$query->where('usuario.tipo_usuario', self::typeUser('person'));
 
 		$query->whereRaw('(usuario.nombre_usuario IS NOT NULL and usuario.nombre_usuario != \'\')');
 		$query->whereRaw('(usuario.nickname_usuario IS NOT NULL and usuario.nickname_usuario != \'\')');
@@ -242,6 +243,7 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 		$query->orderBy('persona.segundo_apellido_persona', 'asc');
 		// Get posts
 		$data = $query->skip(Input::get('offset'))->take(Input::get('limit'))->get();
+
 		if(count($data) > 0) {
 			foreach ($data as $user) {
 				$dataUsers[] = Usuario::buildUser($user);
