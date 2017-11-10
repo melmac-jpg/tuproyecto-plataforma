@@ -620,7 +620,7 @@ app || (app = {});
                 this.userProfileView.undelegateEvents();
             }
 
-            tab || (tab = 'comunidad');
+            tab || (tab = 'basico');
             this.userProfileView = new app.UserProfileView( {model: this.userProfileModel, parameters: { tab: tab, 'dataFilter': queries } } );
 
             this.userProfileModel.fetch();
