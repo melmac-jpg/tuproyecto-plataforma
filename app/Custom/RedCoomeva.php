@@ -120,4 +120,11 @@ class RedCoomeva
 			return $response;
 		}
 	}
+
+   	/**
+	 * Custom actions verify acount.
+	 */
+	public static function verify(Usuario $user) {
+		$user->attachRole(39);
+	}
 }

@@ -11,7 +11,7 @@ use Auth, Input, Validator, DB, App, Queue, Log, Lang, Entrust;
 
 use TuProyecto, MetaData, SendEmail;
 
-use App\Muro, App\Estado, App\Modulo, App\MuroInstitucion, App\RegistroSesion, App\Canal, App\CategoriaCanal;
+use App\Muro, App\Estado, App\Modulo, App\MuroInstitucion, App\RegistroSesion, App\Canal, App\CategoriaCanal, App\TipoEvento;
 
 class MuroController extends Controller {
 
@@ -32,7 +32,9 @@ class MuroController extends Controller {
 	{
 		$channel['channels'] = Canal::getChannels()->toArray();
 		$channel['categories'] = CategoriaCanal::getCategories()->toArray();
-		return view('layout.document.layout', compact('channel'));
+		$event['types'] = TipoEvento::getTypes();
+
+		return view('layout.document.layout', compact('channel', 'event'));
 	}
 
 	/**
