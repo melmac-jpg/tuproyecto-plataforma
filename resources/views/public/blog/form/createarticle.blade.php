@@ -33,7 +33,7 @@
 		<div class="row">
 			<div class="tablet-6 columns">
 				<label>Imagen principal:</label>
-				<small class="description-field-form">Elige una imagen principal para publicar tu producto.</small>
+				<small class="description-field-form">Elige una imagen principal para publicar tú artículo.</small>
 				<div id="article-main-image" class="wrapper-image-edit image-area-drop product-img-main">
 					{{-- Render image template--}}
 				</div>

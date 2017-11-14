@@ -18,9 +18,10 @@ class BlogController extends Controller
      */
     public function index(Request $request)
     {
-        if($request->ajax()){
+        if($request->ajax()) {
 			return response()->json(Contenido::getArticles());
 		}
+		abort(404);
     }
 
     /**

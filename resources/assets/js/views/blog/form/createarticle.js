@@ -48,7 +48,7 @@ app || (app = {});
 			});
 
 			//Events Listener
-			this.listenTo( this.model, 'change:codigo_producto', this.fetchOne );
+			this.listenTo( this.model, 'change:codigo_contenido', this.fetchOne );
 			this.listenTo( this.model, 'change:imagen_contenido', this.renderMainImage );
 			this.listenTo( this.model, 'request', this.loadSpinner );
 			this.listenTo( this.model, 'sync', this.responseServer );
@@ -123,12 +123,13 @@ app || (app = {});
 		* @param Object forumModel model instance
 		* @param Object options object hash
 		*/
-		fetchOne: function (MarketPlaceModel) {
+		fetchOne: function (blogModel) {
 
-			if (this.model.changed.codigo_contenido === undefined)
-				return;
+			if (this.model.changed.codigo_contenido === undefined){
+                return;
+            }
 
-			app.AppRouter.navigate( Route.route( 'blog.categoria.articulo', { category: this.model.get('codigo_tipo_contenido'), article: this.model.get('url_contenido') }), {trigger: true});
+			app.AppRouter.navigate( Route.route( 'blog.categoria.articulo', { category: blogModel.get('url_tipo_contenido'), article: blogModel.get('url_contenido') }), {trigger: true});
 		},
 
         /**
@@ -252,10 +253,10 @@ app || (app = {});
 				uploaderImg: $('#uploader-image-article'),
 				templateImgUploader: 'qq-img-uploader-template',
 				configImg: {
-					maxWidthImg : 646 * 4,
-					maxHeightImg : 374 * 4,
-					minWidthImg : 646,
-					minHeightImg : 374
+					maxWidthImg : 780 * 4,
+					maxHeightImg : 520 * 4,
+					minWidthImg : 780,
+					minHeightImg : 520
 				},
 				uploadding: {
 					inputName: 'file',

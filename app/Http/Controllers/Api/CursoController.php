@@ -21,6 +21,7 @@ class CursoController extends Controller
         if($request->ajax()){
 			return response()->json(Curso::getCourses());
 		}
+		abort(404);
     }
 
     /**

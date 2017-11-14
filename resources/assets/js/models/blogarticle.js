@@ -31,7 +31,10 @@ app || (app = {});
             'nombre_usuario': '',
             'time_ago': null,
             'srcparams': '',
-            'url_profile': ''
+            'url_profile': '',
+            'owner': false,
+            'url_tipo_contenido': '',
+            'state_product': 0,
         },
 
         /**
@@ -48,7 +51,24 @@ app || (app = {});
         * @param Object. modified attributes model
         */
         validate: function (attrs) {
+            //
+        },
 
+        /**
+        * return to url initial
+        */
+        returnToUrlRoot: function () {
+            // redefine the URI
+            this.url = function () {
+                var base =
+                    _.result(this, 'urlRoot') ||
+                    _.result(this.collection, 'url') ||
+                    urlError();
+
+                if (this.isNew()) return base;
+                var id = this.get(this.idAttribute);
+                return base.replace(/[^\/]$/, '$&/') + encodeURIComponent(id);
+            };
         }
     });
 

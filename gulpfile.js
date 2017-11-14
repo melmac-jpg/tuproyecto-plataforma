@@ -128,7 +128,8 @@ var PATHS = {
 		 	libsPath +'/Materialize/js/sideNav.js',
   		libsPath +'/foundation/js/foundation.js',
   		libsPath +'/moment/moment.js',
-		 	libsPath +'/moment/locale/es.js'
+		 	libsPath +'/moment/locale/es.js',
+		 	libsPath +'/jQuery.dotdotdot/src/jquery.dotdotdot.js'
   	],
   	vendorApp: [
   		libsPath +'/jquery/dist/jquery.js',
@@ -553,7 +554,11 @@ var PATHS = {
 			'views/blog/mostviewedinternalarticle.js',
 			'views/blog/articlediscussionitem.js',
 			'views/blog/articlediscussionlist.js',
+			'views/blog/articleactions.js',
 			'views/blog/form/createarticle.js',
+			'views/blog/form/editarticle.js',
+			'views/blog/form/articleeditbasic.js',
+			'views/blog/form/articleeditdescription.js',
 			'views/marketplace/marketplacebase.js',
 			'views/marketplace/marketplacebrowse.js',
 			'views/marketplace/marketplacedetail.js',

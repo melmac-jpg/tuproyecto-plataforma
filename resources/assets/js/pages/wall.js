@@ -1,11 +1,16 @@
 // resources/assets/js/pages/wall.js
 import React from 'react';
 import { LIST_ID as listIdWall } from '../stores/wall';
+import { SHALLOW_LIST_ID as listIdShallowArticle } from '../stores/article';
 
 // app components
 import WallEntries from '../components/wall/wall-entries';
 import ChannelsFilter from '../components/static/channels-filter';
 import ActiveAccount from '../components/static/active-account';
+import ProfileCompletedInfo from '../components/static/profile-completed-info';
+import ArticlesSection from '../components/static/articles-section';
+import EventsSection from '../components/static/events-section';
+import CoursesSection from '../components/static/courses-section';
 
 const Wall = (props) => {
     return (
@@ -15,16 +20,22 @@ const Wall = (props) => {
                     {/* Show static sections */}
                     <aside className="left-aside-wrapper">
                         <ChannelsFilter />
+                        <ArticlesSection listId={listIdShallowArticle} />
+                        <EventsSection />
                     </aside>
                 </div>
+
                 <div className="tablet-6 columns">
                     {/* Render wall posts components */}
                     <WallEntries listId={listIdWall} />
                 </div>
+
                 <div className="tablet-3 columns">
                     {/* Show static sections */}
                     <aside className="right-aside-wrapper">
+                        <ProfileCompletedInfo />
                         <ActiveAccount text={`Verifica tu cuenta para acceder a contenido premium`} />
+                        <CoursesSection />
                     </aside>
                 </div>
             </div>

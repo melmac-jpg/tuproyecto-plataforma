@@ -766,7 +766,7 @@ app || (app = {});
                 action: '',
                 dataFilter: {}
             };
-            console.log('entra');
+
             // Render view
             this.basesArticleView.parameters = parameters;
             this.basesArticleView.render();
@@ -790,7 +790,13 @@ app || (app = {});
                 this.articleView.undelegateEvents();
             }
 
-            this.articleView = new app.ArticleView({ model: this.blogArticleModel, attributes: { category: category, article: article } });
+            this.articleView = new app.ArticleView({
+                model: this.blogArticleModel,
+                attributes: {
+                    category: category,
+                    article: article
+                }
+            });
 
             this.blogArticleModel.fetch();
         },

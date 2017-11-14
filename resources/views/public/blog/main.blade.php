@@ -169,24 +169,27 @@
 
 	{{-- Section Detail Article --}}
 	<script type="text/template" id="article-detail-tpl">
-
+		<% if(owner){ %>
+			{{-- dropdown edit form --}}
+			<div id="drop-edit-form" data-dropdown-content class="md-dropdown drop-editing radius content medium" aria-hidden="true" aria-autoclose="false">
+				{{-- Render profile edit form --}}
+			</div>
+		<% } %>
 		<div id="article-detail-content" class="article-detail-content">
 			<div class="row">
-
 				<div class="tablet-8 columns">
 					<div id="inner-article-detail">
-
 						<div class="article-header">
 							<div class="row">
 								<div class="small-12 columns">
-									<figure class="article-main-image">
-										<img src="<%- imagen_contenido %>" alt="<%- nombre_contenido %>"  title="<%- nombre_contenido %>" />
-									</figure>
+									<div id="article-main-image" class="wrapper-image-edit image-area-drop product-img-main">
+										{{-- Render image template--}}
+									</div>
 
 									<div class="row">
 										<div class="tablet-10 columns">
-											<div class="mask-article-header">
-												<h3 class="article-title bold-header"><%- nombre_contenido %></h3>
+											<div id="article-main-title" class="mask-article-header">
+												{{-- <h3 class="article-title bold-header"><%- nombre_contenido %></h3>--}}
 											</div>
 										</div>
 										<div class="tablet-2 columns">
@@ -204,7 +207,7 @@
 																</li>
 																<li class="text-center">
 																	<a href="http://www.linkedin.com/shareArticle?mini=true&url=<%= window.Misc.urlFull( Route.route('blog.categoria.articulo', {'category': url_tipo_contenido, 'article': url_contenido }) ) %>&title=<%- nombre_contenido %>&source=DOMAIN" title="Compartir en linkedin" class="tp_linkedin_share">
-																		<i class="mdi mdi-linkedin mdi-21 linkedin"></i>
+																		<i class="mdi mdi-l<h3 class="article-title bold-header">inkedin mdi-21 linkedin"></i>
 																	</a>
 																	{{-- <script type="IN/Share" data-url="<%= window.Misc.urlFull( Route.route('blog.categoria.articulo', {'category': url_tipo_contenido, 'article': url_contenido }) ) %>" data-counter="top"><%= "<"+"/script>" %> --}}
 																</li>
@@ -252,7 +255,20 @@
 									<em class="article-published light-text gray-light-text text-sm"><%- window.moment(fecha_contenido).format('dddd, DD [de] MMMM [de] YYYY ') %></em>
 								</div>
 							</div>
-
+							@if (Auth::check())
+							<% if(owner){ %>
+								<br>
+								<div class="row">
+									<div class="small-12 columns">
+										<div class="content-state-article">
+											<ul id="buttons-article-action" class="inline-list-grid align-top">
+												{{-- Render buttons follows --}}
+											</ul>
+										</div>
+									</div>
+								</div>
+								<% } %>
+							@endif
 						</div>
 
 						<div class="row collapse">
@@ -264,7 +280,9 @@
 						<div class="article-content">
 							<div class="row">
 								<div class="small-12 columns">
-									<div class="text-article-content"><%= texto_contenido %></div>
+									<div id="article-infodescription-container" class="editable-item">
+										{{-- Render info description--}}
+									</div>
 								</div>
 							</div>
 						</div>
@@ -299,7 +317,6 @@
 							</div>
 						</div>
 					</div>
-
 				</div>
 
 				<div class="tablet-4 columns">
@@ -435,9 +452,60 @@
 		</button>
 		<input type="hidden" id="imagen_contenido" name="imagen_contenido" value="<%- imagen_contenido %>">
 	</script>
+
+	{{-- Title article template --}}
+	<script type="text/template" id="info-article-tpl">
+		<h3 class="article-title bold-header">
+			<span class="field-text"><%- nombre_contenido %></span>
+			<button class="edit-field-button edit-field" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:left" aria-expanded="false" data-edit-template="infobasic"><i class="mdi mdi-pencil"></i></button>
+		</h3>
 	</script>
 
-	{{-- Section detail article --}}
-	<script>
+	{{-- Info Description Product template --}}
+	<script type="text/template" id="info-description-article-tpl">
+		<button class="edit-field-button edit-field right" data-edit-template="infodescription"><i class="mdi mdi-pencil"></i></button>
+
+		<div class="content-description-article field-for-edit edit-field clearfix" data-edit-template="infodescription">
+			<div class="prepared-to-edit text-md"><%= window.Misc.stripTags(texto_contenido) ? texto_contenido : '' %><%= !window.Misc.stripTags(texto_contenido) && owner ? '<span class="edit-no-result text-dmd">Agrega un contenido</span>' : '' %></div>
+		</div>
+		<div class="field-editing">
+			{{-- Render template edit form--}}
+		</div>
+	</script>
+
+	<script type="text/template" id="edit-article-basic-form-tpl">
+		{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-infobasic-article') ) !!}
+		<div class="row">
+			<div class="small-12 columns input-field">
+				<input type="text" name="nombre_contenido" id="nombre_contenido" value="<%- nombre_contenido %>" placeholder="" required class="validate">
+				<label for="nombre_contenido">Título</label>
+			</div>
+		</div>
+		<div class="row">
+			<div class="columns mobile-4 mobile-offset-8 tablet-3 tablet-offset-9">
+				{!! Form::submit('Guardar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) !!}
+			</div>
+		</div>
+		{!! Form::close() !!}
+	</script>
+
+	<script type="text/template" id="edit-article-description-form-tpl">
+		{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-description-article') ) !!}
+			<div class="row">
+				<div class="mobile-12 columns">
+					<textarea name="texto_contenido" id="texto_contenido" rows="3" class="materialize-textarea edit-field-text wysiwyg-single"><%- texto_contenido %></textarea>
+					<label for="texto_contenido" data-error="El campo esta vació o tiene muy pocos caracteres"></label>
+				</div>
+			</div>
+			<div class="row">
+				<div class="mobile-12 tablet-5 tablet-offset-7 columns">
+				  	<ul class="inline-list-grid">
+				  		<li><button class="button tiny expand white btn-shadow radius close-editing">Cancelar</button></li>
+				  		<li>{!! Form::submit('Guardar', array('class' => 'button tiny expand sky-blue btn-shadow radius')) !!}</li>
+				  	</ul>
+				</div>
+			</div>
+		{!! Form::close() !!}
+	</script>
 
 @stop

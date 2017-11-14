@@ -75578,7 +75578,7 @@ module.exports = warning;
 module.exports={
 	"NODE_ENV": "development",
 	"port": 3001,
-	"host": "http://tuproyecto.com",
+	"host": "http://localhost",
 	"db": {
 		"name": "tuproyecto",
 		"host": "localhost",
@@ -75952,7 +75952,7 @@ window.onload = function () {
 };
 
 }).call(this,require('_process'))
-},{"../config":467,"./init-app":493,"./routers/reactroutes":501,"./stores/store":509,"_process":239,"immutable":213,"lodash":227,"react":448,"react-dom":251,"react-redux":389,"react-router-config":395,"react-router-dom":409}],470:[function(require,module,exports){
+},{"../config":467,"./init-app":497,"./routers/reactroutes":505,"./stores/store":515,"_process":239,"immutable":213,"lodash":227,"react":448,"react-dom":251,"react-redux":389,"react-router-config":395,"react-router-dom":409}],470:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -76130,7 +76130,7 @@ AccountDropdown.defaultProps = {
 exports.default = AccountDropdown;
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../helpers/misc":491,"../helpers/states":492,"prop-types":244,"react":448}],471:[function(require,module,exports){
+},{"../helpers/misc":495,"../helpers/states":496,"prop-types":244,"react":448}],471:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -76516,7 +76516,7 @@ Form.defaultProps = {
 exports.default = Form;
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../../helpers/misc":491,"../../stores/form":504,"prop-types":244,"react":448}],473:[function(require,module,exports){
+},{"../../helpers/misc":495,"../../stores/form":509,"prop-types":244,"react":448}],473:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -77068,7 +77068,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch) {
 exports.default = (0, _reactRedux.connect)(mapStateToProps, mapDispatchToProps)(PaymentForm);
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../../../helpers/misc.js":491,"../../../stores/payment":507,"../../containers/form":472,"./billing-data":477,"./payment-mode":479,"prop-types":244,"react":448,"react-redux":389,"react-router-dom":409,"redux":456}],479:[function(require,module,exports){
+},{"../../../helpers/misc.js":495,"../../../stores/payment":513,"../../containers/form":472,"./billing-data":477,"./payment-mode":479,"prop-types":244,"react":448,"react-redux":389,"react-router-dom":409,"redux":456}],479:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -77217,7 +77217,7 @@ var PaymentMode = function PaymentMode(_ref) {
 
 exports.default = PaymentMode;
 
-},{"../../../helpers/states":492,"react":448,"react-router-dom":409}],480:[function(require,module,exports){
+},{"../../../helpers/states":496,"react":448,"react-router-dom":409}],480:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -77456,7 +77456,244 @@ ActiveAccount.defaultProps = {
 
 exports.default = ActiveAccount;
 
-},{"../../helpers/laroute":490,"prop-types":244,"react":448}],483:[function(require,module,exports){
+},{"../../helpers/laroute":494,"prop-types":244,"react":448}],483:[function(require,module,exports){
+(function (global){
+'use strict';
+
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+
+var _createClass = function () { function defineProperties(target, props) { for (var i = 0; i < props.length; i++) { var descriptor = props[i]; descriptor.enumerable = descriptor.enumerable || false; descriptor.configurable = true; if ("value" in descriptor) descriptor.writable = true; Object.defineProperty(target, descriptor.key, descriptor); } } return function (Constructor, protoProps, staticProps) { if (protoProps) defineProperties(Constructor.prototype, protoProps); if (staticProps) defineProperties(Constructor, staticProps); return Constructor; }; }();
+
+var _react = require('react');
+
+var _react2 = _interopRequireDefault(_react);
+
+var _propTypes = require('prop-types');
+
+var _propTypes2 = _interopRequireDefault(_propTypes);
+
+var _redux = require('redux');
+
+var _reactRedux = require('react-redux');
+
+var _paginateThis = require('@orange-marmalade/paginate-this');
+
+var _reactRouterDom = require('react-router-dom');
+
+var _laroute = require('../../helpers/laroute');
+
+var _laroute2 = _interopRequireDefault(_laroute);
+
+var _article = require('../../stores/article');
+
+var _misc = require('../../helpers/misc');
+
+var _misc2 = _interopRequireDefault(_misc);
+
+var _states = require('../../helpers/states');
+
+var _jquery = (typeof window !== "undefined" ? window['jQuery'] : typeof global !== "undefined" ? global['jQuery'] : null);
+
+var _jquery2 = _interopRequireDefault(_jquery);
+
+function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
+
+function _classCallCheck(instance, Constructor) { if (!(instance instanceof Constructor)) { throw new TypeError("Cannot call a class as a function"); } }
+
+function _possibleConstructorReturn(self, call) { if (!self) { throw new ReferenceError("this hasn't been initialised - super() hasn't been called"); } return call && (typeof call === "object" || typeof call === "function") ? call : self; }
+
+function _inherits(subClass, superClass) { if (typeof superClass !== "function" && superClass !== null) { throw new TypeError("Super expression must either be null or a function, not " + typeof superClass); } subClass.prototype = Object.create(superClass && superClass.prototype, { constructor: { value: subClass, enumerable: false, writable: true, configurable: true } }); if (superClass) Object.setPrototypeOf ? Object.setPrototypeOf(subClass, superClass) : subClass.__proto__ = superClass; } // resources/assets/js/components/static/articles-section.js
+
+
+var renderArticles = function renderArticles(_ref) {
+    var ellipsisToRef = _ref.ellipsisToRef;
+
+    return function (article, i) {
+        return _react2.default.createElement(
+            'li',
+            { key: i },
+            _react2.default.createElement(
+                'a',
+                {
+                    href: _misc2.default.urlFull(_laroute2.default.route('blog.categoria.articulo', {
+                        category: article.urlTipoContenido,
+                        article: article.urlContenido
+                    })),
+                    className: 'card-article-summary card-data-info'
+                },
+                _react2.default.createElement(
+                    'ul',
+                    { className: 'inline-list-grid align-top no-bullet' },
+                    _react2.default.createElement(
+                        'li',
+                        { className: 'has-image' },
+                        _react2.default.createElement('img', { src: article.imagenContenido, className: 'rounded-img size40', onError: function onError(e) {
+                                (0, _misc.imageDefault)(e.target, _states.thumbs.global());
+                            } })
+                    ),
+                    _react2.default.createElement(
+                        'li',
+                        null,
+                        _react2.default.createElement(
+                            'p',
+                            { className: 'text-sm dark-text', style: styles.textArticle, ref: function ref(node) {
+                                    ellipsisToRef(node);
+                                } },
+                            article.resumenContenido
+                        )
+                    )
+                )
+            )
+        );
+    };
+};
+
+var ArticlesSection = function (_Component) {
+    _inherits(ArticlesSection, _Component);
+
+    function ArticlesSection(props) {
+        _classCallCheck(this, ArticlesSection);
+
+        return _possibleConstructorReturn(this, (ArticlesSection.__proto__ || Object.getPrototypeOf(ArticlesSection)).call(this, props));
+    }
+
+    _createClass(ArticlesSection, [{
+        key: 'componentWillMount',
+        value: function componentWillMount() {
+            var _props = this.props,
+                location = _props.location,
+                loadShallowesByChannel = _props.loadShallowesByChannel;
+
+            var stateChannel = location.state && location.state.channel;
+
+            // evaluate if the user on session is susbcribe in the channel
+            loadShallowesByChannel(stateChannel);
+        }
+    }, {
+        key: 'componentWillReceiveProps',
+        value: function componentWillReceiveProps(nextProps) {
+            var locationNext = nextProps.location,
+                historyNext = nextProps.history;
+            var loadShallowesByChannel = this.props.loadShallowesByChannel;
+
+
+            if (this.props.location !== nextProps.location && historyNext.action !== 'POP' && locationNext.state && {}.hasOwnProperty.call(locationNext.state, 'channel')) {
+                loadShallowesByChannel(locationNext.state && locationNext.state.channel);
+            }
+        }
+    }, {
+        key: 'shouldComponentUpdate',
+        value: function shouldComponentUpdate(nextProps) {
+            var _props2 = this.props,
+                results = _props2.results,
+                isLoading = _props2.isLoading,
+                shouldUpdate = _props2.shouldUpdate;
+
+
+            return !!(results !== nextProps.results || isLoading !== nextProps.isLoading);
+        }
+    }, {
+        key: 'ellipsisToRef',
+        value: function ellipsisToRef(el) {
+            var $el = (0, _jquery2.default)(el);
+
+            if ($el.length && {}.hasOwnProperty.call(_jquery2.default.fn, 'dotdotdot')) {
+                $el.dotdotdot();
+            }
+        }
+    }, {
+        key: 'render',
+        value: function render() {
+            var _props3 = this.props,
+                results = _props3.results,
+                isLoading = _props3.isLoading;
+
+
+            return _react2.default.createElement(
+                'div',
+                { className: 'articles-summary-section panel-content with-title radius' },
+                _react2.default.createElement(
+                    'h6',
+                    { className: 'title-panel white-bg lighter-header clean-bottom text-sm gray-base-text' },
+                    'Art\xEDculos'
+                ),
+                _react2.default.createElement(
+                    'div',
+                    { className: 'content-article-summary content-data-list' },
+                    _react2.default.createElement(
+                        'ul',
+                        { className: 'articles-section-list no-bullet' },
+                        results.map(renderArticles({
+                            ellipsisToRef: this.ellipsisToRef
+                        }))
+                    )
+                ),
+                _react2.default.createElement(
+                    'div',
+                    { className: 'panel-action' },
+                    _react2.default.createElement(
+                        'ul',
+                        { className: 'inline-list-grid align-center text-sm' },
+                        _react2.default.createElement(
+                            'li',
+                            { className: 'text-left' },
+                            _react2.default.createElement(
+                                'a',
+                                { href: _misc2.default.urlFull(_laroute2.default.route('blog.index')) },
+                                'Ver m\xE1s'
+                            )
+                        ),
+                        _react2.default.createElement(
+                            'li',
+                            { className: 'text-right' },
+                            _react2.default.createElement(
+                                'a',
+                                { href: _misc2.default.urlFull(_laroute2.default.route('blog.create')), className: 'button xtiny inst-secondary-outline radius btn-lowerc btn-clean-margin' },
+                                _react2.default.createElement('i', { className: 'mdi mdi-plus mdi-14 vcenter icon-btn' }),
+                                'Crear'
+                            )
+                        )
+                    )
+                )
+            );
+        }
+    }]);
+
+    return ArticlesSection;
+}(_react.Component);
+
+ArticlesSection.propTypes = {
+    results: _propTypes2.default.arrayOf(_propTypes2.default.object).isRequired,
+    isLoading: _propTypes2.default.bool.isRequired,
+    listId: _propTypes2.default.string.isRequired,
+    loadShallowesByChannel: _propTypes2.default.func.isRequired
+};
+
+ArticlesSection.defaultProps = {
+    isLoading: false,
+    listId: '',
+    results: []
+};
+
+var styles = {
+    textArticle: {
+        overflow: 'hidden',
+        maxHeight: '50px'
+    }
+};
+
+var mapDispatchToProps = function mapDispatchToProps(dispatch) {
+    return (0, _redux.bindActionCreators)({
+        loadShallowesByChannel: _article.actionCreators.loadShallowesByChannel
+    }, dispatch);
+};
+
+exports.default = (0, _reactRouterDom.withRouter)((0, _reactRedux.connect)(null, mapDispatchToProps)(_paginateThis.decorators.tabulate(ArticlesSection)));
+
+}).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
+},{"../../helpers/laroute":494,"../../helpers/misc":495,"../../helpers/states":496,"../../stores/article":506,"@orange-marmalade/paginate-this":33,"prop-types":244,"react":448,"react-redux":389,"react-router-dom":409,"redux":456}],484:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -77628,7 +77865,357 @@ var mapStateToProps = function mapStateToProps(state) {
 exports.default = (0, _reactRouterDom.withRouter)((0, _reactRedux.connect)(mapStateToProps)(ChannelsFilter));
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../containers/item-nav-link":474,"lodash":227,"prop-types":244,"react":448,"react-redux":389,"react-router-dom":409}],484:[function(require,module,exports){
+},{"../containers/item-nav-link":474,"lodash":227,"prop-types":244,"react":448,"react-redux":389,"react-router-dom":409}],485:[function(require,module,exports){
+"use strict";
+
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+
+var _react = require("react");
+
+var _react2 = _interopRequireDefault(_react);
+
+function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
+
+var CoursesSection = function CoursesSection() {
+    return _react2.default.createElement(
+        "div",
+        { className: "courses-summary-section panel-content with-title radius" },
+        _react2.default.createElement(
+            "h6",
+            { className: "title-panel white-bg lighter-header clean-bottom text-sm gray-base-text" },
+            "Cursos que te pueden interesar"
+        ),
+        _react2.default.createElement(
+            "div",
+            { className: "content-courses-summary content-data-list" },
+            _react2.default.createElement(
+                "ul",
+                { className: "courses-section-list no-bullet" },
+                _react2.default.createElement(
+                    "li",
+                    null,
+                    _react2.default.createElement(
+                        "a",
+                        { className: "card-courses-summary card-data-info" },
+                        _react2.default.createElement(
+                            "ul",
+                            { className: "inline-list-grid align-top no-bullet" },
+                            _react2.default.createElement(
+                                "li",
+                                { className: "has-image" },
+                                _react2.default.createElement("img", { src: "http://via.placeholder.com/250x250", className: "rounded-img size40" })
+                            ),
+                            _react2.default.createElement(
+                                "li",
+                                null,
+                                _react2.default.createElement(
+                                    "p",
+                                    { className: "text-sm dark-text" },
+                                    "Negociaci\xF3n con inversionistas"
+                                )
+                            )
+                        )
+                    )
+                ),
+                _react2.default.createElement(
+                    "li",
+                    null,
+                    _react2.default.createElement(
+                        "a",
+                        { className: "card-courses-summary card-data-info" },
+                        _react2.default.createElement(
+                            "ul",
+                            { className: "inline-list-grid align-top no-bullet" },
+                            _react2.default.createElement(
+                                "li",
+                                { className: "has-image" },
+                                _react2.default.createElement("img", { src: "http://via.placeholder.com/250x250", className: "rounded-img size40" })
+                            ),
+                            _react2.default.createElement(
+                                "li",
+                                null,
+                                _react2.default.createElement(
+                                    "p",
+                                    { className: "text-sm dark-text" },
+                                    "Negociaci\xF3n con inversionistas"
+                                )
+                            )
+                        )
+                    )
+                ),
+                _react2.default.createElement(
+                    "li",
+                    null,
+                    _react2.default.createElement(
+                        "a",
+                        { className: "card-courses-summary card-data-info" },
+                        _react2.default.createElement(
+                            "ul",
+                            { className: "inline-list-grid align-top no-bullet" },
+                            _react2.default.createElement(
+                                "li",
+                                { className: "has-image" },
+                                _react2.default.createElement("img", { src: "http://via.placeholder.com/250x250", className: "rounded-img size40" })
+                            ),
+                            _react2.default.createElement(
+                                "li",
+                                null,
+                                _react2.default.createElement(
+                                    "p",
+                                    { className: "text-sm dark-text" },
+                                    "Negociaci\xF3n con inversionistas"
+                                )
+                            )
+                        )
+                    )
+                )
+            )
+        ),
+        _react2.default.createElement(
+            "div",
+            { className: "panel-action" },
+            _react2.default.createElement(
+                "ul",
+                { className: "inline-list-grid align-center text-sm" },
+                _react2.default.createElement(
+                    "li",
+                    { className: "text-left" },
+                    _react2.default.createElement(
+                        "a",
+                        { href: "" },
+                        "Ver m\xE1s"
+                    )
+                )
+            )
+        )
+    );
+}; // resources/assets/js/components/static/courses-section.js
+exports.default = CoursesSection;
+
+},{"react":448}],486:[function(require,module,exports){
+"use strict";
+
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+
+var _react = require("react");
+
+var _react2 = _interopRequireDefault(_react);
+
+function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
+
+var EventsSection = function EventsSection() {
+    return _react2.default.createElement(
+        "div",
+        { className: "events-summary-section panel-content with-title radius" },
+        _react2.default.createElement(
+            "h6",
+            { className: "title-panel white-bg lighter-header clean-bottom text-sm gray-base-text" },
+            "Eventos pr\xF3ximos"
+        ),
+        _react2.default.createElement(
+            "div",
+            { className: "content-events-summary content-data-list" },
+            _react2.default.createElement(
+                "ul",
+                { className: "events-section-list no-bullet" },
+                _react2.default.createElement(
+                    "li",
+                    null,
+                    _react2.default.createElement(
+                        "a",
+                        { className: "card-article-summary card-data-info" },
+                        _react2.default.createElement(
+                            "p",
+                            { className: "text-xmd dark-text normal-text" },
+                            "\xBFC\xF3mo votar por tu proyecto en Dise\xF1a el Cambio 2017?"
+                        ),
+                        _react2.default.createElement(
+                            "span",
+                            { className: "text-sm gray-base-text" },
+                            "Lun. 01 De May. - Jue. 30 De Nov."
+                        )
+                    )
+                ),
+                _react2.default.createElement(
+                    "li",
+                    null,
+                    _react2.default.createElement(
+                        "a",
+                        { className: "card-article-summary card-data-info" },
+                        _react2.default.createElement(
+                            "p",
+                            { className: "text-xmd dark-text normal-text" },
+                            "\xBFC\xF3mo votar por tu proyecto en Dise\xF1a el Cambio 2017?"
+                        ),
+                        _react2.default.createElement(
+                            "span",
+                            { className: "text-sm gray-base-text" },
+                            "Lun. 01 De May. - Jue. 30 De Nov."
+                        )
+                    )
+                ),
+                _react2.default.createElement(
+                    "li",
+                    null,
+                    _react2.default.createElement(
+                        "a",
+                        { className: "card-article-summary card-data-info" },
+                        _react2.default.createElement(
+                            "p",
+                            { className: "text-xmd dark-text normal-text" },
+                            "\xBFC\xF3mo votar por tu proyecto en Dise\xF1a el Cambio 2017?"
+                        ),
+                        _react2.default.createElement(
+                            "span",
+                            { className: "text-sm gray-base-text" },
+                            "Lun. 01 De May. - Jue. 30 De Nov."
+                        )
+                    )
+                )
+            )
+        ),
+        _react2.default.createElement(
+            "div",
+            { className: "panel-action" },
+            _react2.default.createElement(
+                "ul",
+                { className: "inline-list-grid align-center text-sm" },
+                _react2.default.createElement(
+                    "li",
+                    { className: "text-left" },
+                    _react2.default.createElement(
+                        "a",
+                        { href: "" },
+                        "Ver m\xE1s"
+                    )
+                ),
+                _react2.default.createElement(
+                    "li",
+                    { className: "text-right" },
+                    _react2.default.createElement(
+                        "a",
+                        { className: "button xtiny inst-secondary-outline radius btn-lowerc btn-clean-margin" },
+                        _react2.default.createElement("i", { className: "mdi mdi-plus mdi-14 vcenter icon-btn" }),
+                        "Crear"
+                    )
+                )
+            )
+        )
+    );
+}; // resources/assets/js/components/static/events-section.js
+exports.default = EventsSection;
+
+},{"react":448}],487:[function(require,module,exports){
+'use strict';
+
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+
+var _react = require('react');
+
+var _react2 = _interopRequireDefault(_react);
+
+var _reactRedux = require('react-redux');
+
+var _misc = require('../../helpers/misc');
+
+var _misc2 = _interopRequireDefault(_misc);
+
+var _laroute = require('../../helpers/laroute');
+
+var _laroute2 = _interopRequireDefault(_laroute);
+
+function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
+
+// resources/assets/js/components/static/profile-completed-info.js
+var ProfileCompletedInfo = function ProfileCompletedInfo(_ref) {
+    var ownerData = _ref.ownerData;
+
+
+    if (ownerData.profesionUsuario && ownerData.biografiaUsuario && ownerData.experienciaUsuario && Array.isArray(ownerData.educations) && ownerData.educations.length) {
+        return null;
+    }
+
+    return _react2.default.createElement(
+        'div',
+        { className: 'profile-completed-info panel-content with-title radius' },
+        _react2.default.createElement(
+            'h6',
+            { className: 'title-panel white-bg lighter-header clean-bottom text-sm gray-base-text' },
+            'Completa tu perfil',
+            _react2.default.createElement('span', { className: '' })
+        ),
+        _react2.default.createElement(
+            'div',
+            { className: '' },
+            _react2.default.createElement(
+                'label',
+                { className: 'label title dark-text text-left text-md' },
+                'Te faltan algunos pasos para completar tu perfil'
+            ),
+            _react2.default.createElement(
+                'ul',
+                { className: 'profile-completed-info-list list-info-data disc text-md inst-color-secondary' },
+                !ownerData.profesionUsuario && _react2.default.createElement(
+                    'li',
+                    null,
+                    _react2.default.createElement(
+                        'span',
+                        { className: 'gray-dark-text' },
+                        'T\xEDtulo profesional'
+                    )
+                ),
+                !ownerData.biografiaUsuario && _react2.default.createElement(
+                    'li',
+                    null,
+                    _react2.default.createElement(
+                        'span',
+                        { className: 'gray-dark-text' },
+                        'Descripci\xF3n breve'
+                    )
+                ),
+                !ownerData.experienciaUsuario && _react2.default.createElement(
+                    'li',
+                    null,
+                    _react2.default.createElement(
+                        'span',
+                        { className: 'gray-dark-text' },
+                        'Experiencia'
+                    )
+                ),
+                !Array.isArray(ownerData.educations) || !ownerData.educations.length && _react2.default.createElement(
+                    'li',
+                    null,
+                    _react2.default.createElement(
+                        'span',
+                        { className: 'gray-dark-text' },
+                        'Educaci\xF3n'
+                    )
+                )
+            ),
+            _react2.default.createElement(
+                'a',
+                { href: _misc2.default.urlFull(_laroute2.default.route('usuario.nickname', { nickname: ownerData.nicknameUsuario })), className: 'text-sm' },
+                'Editar mi perfil'
+            )
+        )
+    );
+};
+
+var mapStateToProps = function mapStateToProps(state) {
+    return {
+        ownerData: state.session.user
+    };
+};
+
+exports.default = (0, _reactRedux.connect)(mapStateToProps)(ProfileCompletedInfo);
+
+},{"../../helpers/laroute":494,"../../helpers/misc":495,"react":448,"react-redux":389}],488:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -77794,7 +78381,7 @@ Entry.defaultProps = {
 
 exports.default = _paginateThis.decorators.withRecordProps(Entry);
 
-},{"../../helpers/misc":491,"../../helpers/states":492,"../account-dropdown":470,"@orange-marmalade/paginate-this":33,"moment":228,"prop-types":244,"react":448}],485:[function(require,module,exports){
+},{"../../helpers/misc":495,"../../helpers/states":496,"../account-dropdown":470,"@orange-marmalade/paginate-this":33,"moment":228,"prop-types":244,"react":448}],489:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -77860,7 +78447,7 @@ var ChoosePublishing = function ChoosePublishing(_ref) {
 // app components
 exports.default = ChoosePublishing;
 
-},{"../../containers/item-check-link":473,"prop-types":244,"react":448,"react-router-dom":409}],486:[function(require,module,exports){
+},{"../../containers/item-check-link":473,"prop-types":244,"react":448,"react-router-dom":409}],490:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -78113,7 +78700,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch) {
 
 exports.default = (0, _reactRedux.connect)(mapStateToProps, mapDispatchToProps)(FormPost);
 
-},{"../../../helpers/misc":491,"../../../stores/wall":510,"../../containers/form":472,"prop-types":244,"react":448,"react-redux":389,"redux":456}],487:[function(require,module,exports){
+},{"../../../helpers/misc":495,"../../../stores/wall":516,"../../containers/form":472,"prop-types":244,"react":448,"react-redux":389,"redux":456}],491:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -78254,7 +78841,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch) {
 
 exports.default = (0, _reactRedux.connect)(mapStateToProps, mapDispatchToProps)(FormSubscribeChannel);
 
-},{"../../../helpers/misc":491,"../../../stores/wall":510,"../../containers/form":472,"prop-types":244,"react":448,"react-redux":389,"redux":456}],488:[function(require,module,exports){
+},{"../../../helpers/misc":495,"../../../stores/wall":516,"../../containers/form":472,"prop-types":244,"react":448,"react-redux":389,"redux":456}],492:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -78380,10 +78967,6 @@ var Publishing = function Publishing(_ref3) {
 
     var hasChannel = {}.hasOwnProperty.call(match.params, 'channel') && !!match.params.channel;
 
-    if (!ownerData.usuarioVerificado) {
-        return null;
-    }
-
     return _react2.default.createElement(
         'section',
         { className: 'content-chosen-publishing' },
@@ -78397,9 +78980,9 @@ var Publishing = function Publishing(_ref3) {
                     return _react2.default.createElement(_choosePublishing2.default, _extends({ onClose: handleBack, style: styles.choosingBox }, props));
                 } }) : null,
             !passPrivacity(location) ? _react2.default.createElement(_reactRouterDom.Route, { path: '' + match.url, component: _formSubscribeChannel2.default }) : null,
-            _react2.default.createElement(_reactRouterDom.Route, { path: '' + match.url, render: function render(props) {
+            ownerData.usuarioVerificado && passPrivacity(location) ? _react2.default.createElement(_reactRouterDom.Route, { path: '' + match.url, render: function render(props) {
                     return _react2.default.createElement(ButtonPublishing, _extends({ ownerData: ownerData, hasChannel: hasChannel }, props));
-                } })
+                } }) : null
         ),
         isModal ? _react2.default.createElement(_reactRouterDom.Route, { path: '' + match.url, render: function render() {
                 return _react2.default.createElement('span', {
@@ -78449,7 +79032,7 @@ var mapStateToProps = function mapStateToProps(state) {
 
 exports.default = (0, _reactRedux.connect)(mapStateToProps)(Publishing);
 
-},{"../../helpers/misc":491,"../../helpers/states":492,"./form/choose-publishing":485,"./form/form-post":486,"./form/form-subscribe-channel":487,"prop-types":244,"react":448,"react-redux":389,"react-router-dom":409}],489:[function(require,module,exports){
+},{"../../helpers/misc":495,"../../helpers/states":496,"./form/choose-publishing":489,"./form/form-post":490,"./form/form-subscribe-channel":491,"prop-types":244,"react":448,"react-redux":389,"react-router-dom":409}],493:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -78537,11 +79120,13 @@ var renderPreload = function renderPreload(count) {
     });
 };
 
-var WrapPreload = function WrapPreload() {
+var WrapPreload = function WrapPreload(_ref) {
+    var _ref$count = _ref.count,
+        count = _ref$count === undefined ? 0 : _ref$count;
     return _react2.default.createElement(
         'section',
         { className: 'wrap-publishied-entries' },
-        renderPreload(15)
+        renderPreload(count)
     );
 };
 
@@ -78578,12 +79163,6 @@ var WallEntries = function (_Component) {
             if (this.passChannelPrivacity(location)) {
                 showByChannel(stateChannel);
             }
-        }
-    }, {
-        key: 'componentDidMount',
-        value: function componentDidMount() {
-            // initialize pagination
-            this.props.initPagination();
         }
     }, {
         key: 'componentWillReceiveProps',
@@ -78642,6 +79221,7 @@ var WallEntries = function (_Component) {
                 listId = _props4.listId,
                 isLoading = _props4.isLoading,
                 isAdding = _props4.isAdding,
+                pageQuery = _props4.pageQuery,
                 location = _props4.location;
 
 
@@ -78653,14 +79233,14 @@ var WallEntries = function (_Component) {
                     } }),
                 _react2.default.createElement(
                     _reactNoSsr2.default,
-                    { onSSR: _react2.default.createElement(WrapPreload, null) },
+                    { onSSR: _react2.default.createElement(WrapPreload, { count: pageQuery.pageSize }) },
                     _react2.default.createElement(
                         'section',
                         { className: 'wrap-publishied-entries' },
                         !isLoading && !isAdding && !this.state.ids.length && _react2.default.createElement(_noResults2.default, { hasResults: false, message: 'No hay entradas para este canal' }),
                         isAdding && renderPreload(1),
                         this.passChannelPrivacity(location) ? this.state.ids.map(renderEntries(listId)) : null,
-                        isLoading && renderPreload(15),
+                        isLoading && renderPreload(pageQuery.pageSize),
                         _react2.default.createElement(_loadMoreBound2.default, { listId: listId, isLoading: isLoading })
                     )
                 )
@@ -78675,7 +79255,7 @@ WallEntries.propTypes = {
     pageActions: _propTypes2.default.object.isRequired,
     isLoading: _propTypes2.default.bool.isRequired,
     isAdding: _propTypes2.default.bool.isRequired,
-    isFirstPage: _propTypes2.default.bool.isRequired,
+    pageQuery: _propTypes2.default.object.isRequired,
     initPagination: _propTypes2.default.func.isRequired,
     showByChannel: _propTypes2.default.func.isRequired,
     results: _propTypes2.default.arrayOf(_propTypes2.default.object).isRequired,
@@ -78687,7 +79267,6 @@ WallEntries.propTypes = {
 WallEntries.defaultProps = {
     isLoading: false,
     isAdding: false,
-    isFirstPage: false,
     results: [],
     listId: ''
 };
@@ -78695,7 +79274,7 @@ WallEntries.defaultProps = {
 var mapStateToProps = function mapStateToProps(state) {
     return {
         isAdding: state.recipeEntries.get('isAdding'),
-        isFirstPage: state.recipeEntries.get('page') === 1,
+        pageQuery: (0, _paginateThis.currentQuery)(state.recipeEntries, _wall.LIST_ID).query,
         ownerData: state.session.user,
         channels: state.channel.channels
     };
@@ -78706,7 +79285,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch) {
 
 exports.default = (0, _reactRouterDom.withRouter)((0, _reactRedux.connect)(mapStateToProps, mapDispatchToProps)(_paginateThis.decorators.tabulate(WallEntries)));
 
-},{"../../stores/wall":510,"../load-more-bound":475,"../no-results":476,"../preload":481,"./entry":484,"./publishing":488,"@orange-marmalade/paginate-this":33,"lodash":227,"prop-types":244,"react":448,"react-no-ssr":379,"react-redux":389,"react-router-dom":409,"redux":456}],490:[function(require,module,exports){
+},{"../../stores/wall":516,"../load-more-bound":475,"../no-results":476,"../preload":481,"./entry":488,"./publishing":492,"@orange-marmalade/paginate-this":33,"lodash":227,"prop-types":244,"react":448,"react-no-ssr":379,"react-redux":389,"react-router-dom":409,"redux":456}],494:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -78902,8 +79481,8 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     }
 }).call(undefined);
 
-},{}],491:[function(require,module,exports){
-(function (global){
+},{}],495:[function(require,module,exports){
+(function (process,global){
 'use strict';
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -79857,23 +80436,24 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
         }
 
         /**
-        * Build URI with route and base url
-        */
+         * Build URI with route and base url
+         */
         , urlFull: function urlFull(route) {
+            var baseUrl = typeof process !== 'undefined' && process.env.NODE_ENV !== 'production' ? process.env.host + process.env.BASE_PATHNAME : document.url;
 
-            if (!this.isUrl(document.url) || this.isUrl(route)) return route;
+            if (!this.isUrl(baseUrl) || this.isUrl(route)) return route;
 
             route || (route = '');
             var patt = /^\//;
             patt.test(route) || (route = '/' + route);
 
-            return document.url + route;
+            return baseUrl + route;
         }
 
         /**
-        * Show Alert box
-        * @param Object options
-        */
+         * Show Alert box
+         * @param Object options
+         */
         , showAlertBox: function showAlertBox(options) {
 
             options || (options = {});
@@ -80417,8 +80997,8 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     return Misc;
 });
 
-}).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{}],492:[function(require,module,exports){
+}).call(this,require('_process'),typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
+},{"_process":239}],496:[function(require,module,exports){
 'use strict';
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -80645,7 +81225,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 	}
 }).call(undefined);
 
-},{}],493:[function(require,module,exports){
+},{}],497:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -81387,14 +81967,14 @@ function configGlobalize() {
 }
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../../lang/es/messages.json":520,"../libs/inputmask/dist/inputmask/inputmask.extensions.js":514,"../libs/inputmask/dist/inputmask/inputmask.numeric.extensions.js":516,"../libs/inputmask/dist/inputmask/inputmask.phone.extensions.js":517,"../libs/inputmask/dist/inputmask/jquery.inputmask.js":518,"../libs/wnumb/wNumb.js":519,"./animated":468,"./helpers/misc":491,"cldr-data/supplemental/likelySubtags.json":88,"cldr-data/supplemental/ordinals.json":89,"cldr-data/supplemental/plurals.json":90,"globalize/dist/globalize":189,"globalize/dist/globalize/message":192,"globalize/dist/globalize/plural":194,"path":238,"underscore":462}],494:[function(require,module,exports){
+},{"../../lang/es/messages.json":526,"../libs/inputmask/dist/inputmask/inputmask.extensions.js":520,"../libs/inputmask/dist/inputmask/inputmask.numeric.extensions.js":522,"../libs/inputmask/dist/inputmask/inputmask.phone.extensions.js":523,"../libs/inputmask/dist/inputmask/jquery.inputmask.js":524,"../libs/wnumb/wNumb.js":525,"./animated":468,"./helpers/misc":495,"cldr-data/supplemental/likelySubtags.json":88,"cldr-data/supplemental/ordinals.json":89,"cldr-data/supplemental/plurals.json":90,"globalize/dist/globalize":189,"globalize/dist/globalize/message":192,"globalize/dist/globalize/plural":194,"path":238,"underscore":462}],498:[function(require,module,exports){
 (function (process){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.CALL_API = exports.httpApi = undefined;
+exports.CALL_API = exports.sourceCancel = exports.CancelToken = exports.httpApi = undefined;
 
 var _slicedToArray = function () { function sliceIterator(arr, i) { var _arr = []; var _n = true; var _d = false; var _e = undefined; try { for (var _i = arr[Symbol.iterator](), _s; !(_n = (_s = _i.next()).done); _n = true) { _arr.push(_s.value); if (i && _arr.length === i) break; } } catch (err) { _d = true; _e = err; } finally { try { if (!_n && _i["return"]) _i["return"](); } finally { if (_d) throw _e; } } return _arr; } return function (arr, i) { if (Array.isArray(arr)) { return arr; } else if (Symbol.iterator in Object(arr)) { return sliceIterator(arr, i); } else { throw new TypeError("Invalid attempt to destructure non-iterable instance"); } }; }(); // resources/assets/js/middleware/api.js
 // import { normalize, schema } from 'normalizr';
@@ -81419,6 +81999,11 @@ var httpApi = exports.httpApi = _axios2.default.create({
     }
 });
 
+// create a source cancel token and export it
+var CancelToken = exports.CancelToken = _axios2.default.CancelToken;
+var source = CancelToken.source();
+var sourceCancel = exports.sourceCancel = source.cancel;
+
 /**
  * Fetches an API response and normalizes the result JSON according to schema.
  * This makes every API response have the same shape, regardless of how nested it was.
@@ -81436,7 +82021,8 @@ var callApi = function callApi(_ref) {
         meta = _ref.meta;
 
     var setConfig = {
-        method: meta && meta.method ? meta.method : 'get',
+        cancelToken: meta && meta.cancelToken || source.token,
+        method: meta && meta.method || 'get',
         data: data
     };
     meta && meta.csrftoken && (httpApi.defaults.headers.common['Authorization'] = meta.csrftoken);
@@ -81519,19 +82105,23 @@ exports.default = function (store) {
                     data: response
                 }));
             }, function (error) {
-                return next(actionWith({
-                    type: failureType,
-                    error: error.message && error || new Error('Something bad happened')
-                }));
-
-                throw error;
+                if (_axios2.default.isCancel(error)) {
+                    console.log('Request canceled', error.message);
+                } else {
+                    // handle error
+                    return next(actionWith({
+                        type: failureType,
+                        error: error.message && error || new Error('Something bad happened')
+                    }));
+                    throw error;
+                }
             });
         };
     };
 };
 
 }).call(this,require('_process'))
-},{"_process":239,"axios":52,"humps":212}],495:[function(require,module,exports){
+},{"_process":239,"axios":52,"humps":212}],499:[function(require,module,exports){
 "use strict";
 
 Object.defineProperty(exports, "__esModule", {
@@ -81553,7 +82143,7 @@ var IndexPage = function IndexPage() {
 }; // resources/assets/js/pages/indexpage.js
 exports.default = IndexPage;
 
-},{"react":448}],496:[function(require,module,exports){
+},{"react":448}],500:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -81607,7 +82197,7 @@ var mapStateToProps = function mapStateToProps(state) {
 
 exports.default = (0, _reactRedux.connect)(mapStateToProps)(Layout);
 
-},{"../components/alertbox.js":471,"qs":247,"react":448,"react-redux":389,"react-router-config":395}],497:[function(require,module,exports){
+},{"../components/alertbox.js":471,"qs":247,"react":448,"react-redux":389,"react-router-config":395}],501:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -81654,7 +82244,7 @@ var Messaging = function Messaging() {
 
 exports.default = Messaging;
 
-},{"react":448,"react-no-ssr":379,"react-router-dom":409}],498:[function(require,module,exports){
+},{"react":448,"react-no-ssr":379,"react-router-dom":409}],502:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -81705,7 +82295,7 @@ var NotFound = function NotFound() {
 
 exports.default = NotFound;
 
-},{"react":448,"react-router-dom":409}],499:[function(require,module,exports){
+},{"react":448,"react-router-dom":409}],503:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -81776,7 +82366,7 @@ var Payment = function Payment(props) {
 
 exports.default = Payment;
 
-},{"../components/payment/form/payment-form":478,"../components/payment/payment-detail":480,"react":448}],500:[function(require,module,exports){
+},{"../components/payment/form/payment-form":478,"../components/payment/payment-detail":480,"react":448}],504:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -81788,6 +82378,8 @@ var _react = require('react');
 var _react2 = _interopRequireDefault(_react);
 
 var _wall = require('../stores/wall');
+
+var _article = require('../stores/article');
 
 var _wallEntries = require('../components/wall/wall-entries');
 
@@ -81801,8 +82393,25 @@ var _activeAccount = require('../components/static/active-account');
 
 var _activeAccount2 = _interopRequireDefault(_activeAccount);
 
+var _profileCompletedInfo = require('../components/static/profile-completed-info');
+
+var _profileCompletedInfo2 = _interopRequireDefault(_profileCompletedInfo);
+
+var _articlesSection = require('../components/static/articles-section');
+
+var _articlesSection2 = _interopRequireDefault(_articlesSection);
+
+var _eventsSection = require('../components/static/events-section');
+
+var _eventsSection2 = _interopRequireDefault(_eventsSection);
+
+var _coursesSection = require('../components/static/courses-section');
+
+var _coursesSection2 = _interopRequireDefault(_coursesSection);
+
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
+// resources/assets/js/pages/wall.js
 var Wall = function Wall(props) {
     return _react2.default.createElement(
         'section',
@@ -81816,7 +82425,9 @@ var Wall = function Wall(props) {
                 _react2.default.createElement(
                     'aside',
                     { className: 'left-aside-wrapper' },
-                    _react2.default.createElement(_channelsFilter2.default, null)
+                    _react2.default.createElement(_channelsFilter2.default, null),
+                    _react2.default.createElement(_articlesSection2.default, { listId: _article.SHALLOW_LIST_ID }),
+                    _react2.default.createElement(_eventsSection2.default, null)
                 )
             ),
             _react2.default.createElement(
@@ -81830,7 +82441,9 @@ var Wall = function Wall(props) {
                 _react2.default.createElement(
                     'aside',
                     { className: 'right-aside-wrapper' },
-                    _react2.default.createElement(_activeAccount2.default, { text: 'Verifica tu cuenta para acceder a contenido premium' })
+                    _react2.default.createElement(_profileCompletedInfo2.default, null),
+                    _react2.default.createElement(_activeAccount2.default, { text: 'Verifica tu cuenta para acceder a contenido premium' }),
+                    _react2.default.createElement(_coursesSection2.default, null)
                 )
             )
         )
@@ -81838,10 +82451,9 @@ var Wall = function Wall(props) {
 };
 
 // app components
-// resources/assets/js/pages/wall.js
 exports.default = Wall;
 
-},{"../components/static/active-account":482,"../components/static/channels-filter":483,"../components/wall/wall-entries":489,"../stores/wall":510,"react":448}],501:[function(require,module,exports){
+},{"../components/static/active-account":482,"../components/static/articles-section":483,"../components/static/channels-filter":484,"../components/static/courses-section":485,"../components/static/events-section":486,"../components/static/profile-completed-info":487,"../components/wall/wall-entries":493,"../stores/article":506,"../stores/wall":516,"react":448}],505:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -81901,7 +82513,122 @@ var routes = [{ component: _layout2.default,
 
 exports.default = routes;
 
-},{"../pages/indexpage":495,"../pages/layout":496,"../pages/messaging":497,"../pages/notfound":498,"../pages/payment":499,"../pages/wall":500}],502:[function(require,module,exports){
+},{"../pages/indexpage":499,"../pages/layout":500,"../pages/messaging":501,"../pages/notfound":502,"../pages/payment":503,"../pages/wall":504}],506:[function(require,module,exports){
+'use strict';
+
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports.recipeShallowArticles = exports.actionCreators = exports.actionTypes = exports.SHALLOW_LIST_ID = undefined;
+
+var _extends = Object.assign || function (target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i]; for (var key in source) { if (Object.prototype.hasOwnProperty.call(source, key)) { target[key] = source[key]; } } } return target; };
+
+var _laroute = require('../helpers/laroute.js');
+
+var _laroute2 = _interopRequireDefault(_laroute);
+
+var _api = require('../middleware/api');
+
+var _paginator = require('./paginator');
+
+var _paginator2 = _interopRequireDefault(_paginator);
+
+function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
+
+function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+
+function _objectWithoutProperties(obj, keys) { var target = {}; for (var i in obj) { if (keys.indexOf(i) >= 0) continue; if (!Object.prototype.hasOwnProperty.call(obj, i)) continue; target[i] = obj[i]; } return target; } // resources/assets/js/stores/articles.js
+
+
+var initialState = {
+    'articlesShallow': []
+};
+
+// set constant to define the list id name
+var SHALLOW_LIST_ID = exports.SHALLOW_LIST_ID = 'recipeShallowArticles';
+
+// get the pagination's bound action creators
+var pageActionsShallow = (0, _paginator.composables)({ listId: SHALLOW_LIST_ID });
+
+// ------------
+// action types
+// ------------
+var actionTypes = exports.actionTypes = {
+    SHALLOW_ARTICLES_REQUEST: '@@articles/SHALLOW_ARTICLES_REQUEST',
+    SHALLOW_ARTICLES_SUCCESS: '@@articles/SHALLOW_ARTICLES_SUCCESS',
+    SHALLOW_ARTICLES_FAILURE: '@@articles/SHALLOW_ARTICLES_FAILURE'
+};
+
+// ---------------
+// action creators
+// ---------------
+var cancelFecthShallow = null;
+var SHALLOW_ARTICLES_REQUEST = actionTypes.SHALLOW_ARTICLES_REQUEST,
+    SHALLOW_ARTICLES_SUCCESS = actionTypes.SHALLOW_ARTICLES_SUCCESS,
+    SHALLOW_ARTICLES_FAILURE = actionTypes.SHALLOW_ARTICLES_FAILURE;
+
+var fetchShallowes = function fetchShallowes() {
+    var data = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {};
+    var params = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
+
+    var csrftoken = data.csrftoken,
+        restData = _objectWithoutProperties(data, ['csrftoken']);
+
+    return _defineProperty({}, _api.CALL_API, {
+        types: [SHALLOW_ARTICLES_REQUEST, SHALLOW_ARTICLES_SUCCESS, SHALLOW_ARTICLES_FAILURE],
+        endpoint: _laroute2.default.route('api.blog.index', _extends({}, params)),
+        data: restData,
+        meta: {
+            csrftoken: csrftoken,
+            cancelToken: new _api.CancelToken(function (c) {
+                cancelFecthShallow = c;
+            })
+        }
+    });
+};
+var actionCreators = {
+    loadShallowes: function loadShallowes(pageInfo) {
+        return function (dispatch, getState) {
+            var _getState = getState(),
+                session = _getState.session;
+
+            var _pageInfo$query = pageInfo.query,
+                page = _pageInfo$query.page,
+                pageSize = _pageInfo$query.pageSize,
+                restQuery = _objectWithoutProperties(_pageInfo$query, ['page', 'pageSize']);
+
+            var promise = dispatch(fetchShallowes({ 'csrftoken': session.csrftoken }, _extends({
+                limit: pageSize
+            }, JSON.parse(JSON.stringify(restQuery)))));
+
+            return promise;
+        };
+    },
+    loadShallowesByChannel: function loadShallowesByChannel(channel) {
+        return function (dispatch, getState) {
+            // if(typeof cancelFecthShallow === 'function') cancelFecthShallow();
+
+            dispatch(pageActionsShallow.resetResults([]));
+            return dispatch(pageActionsShallow.setFilter('url_canal', channel || undefined));
+        };
+    }
+};
+
+// --------
+// reducers
+// --------
+exports.actionCreators = actionCreators;
+var recipeShallowArticles = exports.recipeShallowArticles = (0, _paginator2.default)({
+    listId: SHALLOW_LIST_ID,
+    fetch: actionCreators.loadShallowes,
+    initialSettings: {
+        pageSize: 4
+        // pageParams: {
+        //     idProps: 'codigoContenido'
+        // }
+    } });
+
+},{"../helpers/laroute.js":494,"../middleware/api":498,"./paginator":512}],507:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -81942,7 +82669,7 @@ function reducer() {
     return state;
 }
 
-},{"normalizr":229}],503:[function(require,module,exports){
+},{"normalizr":229}],508:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -82005,7 +82732,7 @@ function reducer() {
 	}
 }
 
-},{}],504:[function(require,module,exports){
+},{}],509:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -82049,7 +82776,7 @@ function reducer() {
 	}
 }
 
-},{}],505:[function(require,module,exports){
+},{}],510:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -82116,6 +82843,15 @@ Object.defineProperty(exports, 'recipeEntries', {
   }
 });
 
+var _article = require('./article');
+
+Object.defineProperty(exports, 'recipeShallowArticles', {
+  enumerable: true,
+  get: function get() {
+    return _article.recipeShallowArticles;
+  }
+});
+
 var _channel = require('./channel');
 
 Object.defineProperty(exports, 'channel', {
@@ -82127,7 +82863,7 @@ Object.defineProperty(exports, 'channel', {
 
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
-},{"./channel":502,"./error-message":503,"./form":504,"./messaging":506,"./payment":507,"./session":508,"./wall":510}],506:[function(require,module,exports){
+},{"./article":506,"./channel":507,"./error-message":508,"./form":509,"./messaging":511,"./payment":513,"./session":514,"./wall":516}],511:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -82152,7 +82888,130 @@ function reducer() {
 	}
 }
 
-},{"isomorphic-fetch":216}],507:[function(require,module,exports){
+},{"isomorphic-fetch":216}],512:[function(require,module,exports){
+'use strict';
+
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports.actionTypes = undefined;
+
+var _extends = Object.assign || function (target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i]; for (var key in source) { if (Object.prototype.hasOwnProperty.call(source, key)) { target[key] = source[key]; } } } return target; }; // resources/assets/js/stores/paginator.js
+
+
+exports.composables = composables;
+exports.default = createPaginator;
+
+var _immutable = require('immutable');
+
+var _immutable2 = _interopRequireDefault(_immutable);
+
+var _paginateThis = require('@orange-marmalade/paginate-this');
+
+function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
+
+function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+
+var actionType = function actionType(t, id) {
+    return t + '_' + id;
+};
+
+// ------------
+// action types
+// ------------
+var actionTypes = exports.actionTypes = {
+    ATTACH_ENTRIES: '@@paginator/ATTACH_ENTRIES',
+    ADDING_ITEM: '@@paginator/ADDING_ITEM',
+    ADD_ITEM: '@@paginator/ADD_ITEM'
+};
+
+// ---------------
+// action creators
+// ---------------
+function actionCreators(id) {
+    return {
+        attachEntries: function attachEntries() {
+            var attachItems = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : [];
+            return {
+                type: actionType(actionTypes.ATTACH_ENTRIES, id),
+                attachResults: attachItems
+            };
+        },
+        addItem: function addItem(itemData, directionTo) {
+            return {
+                type: actionType(actionTypes.ADD_ITEM, id),
+                directionTo: directionTo || 'end',
+                itemData: itemData
+            };
+        },
+        addingItem: function addingItem() {
+            return {
+                type: actionType(actionTypes.ADDING_ITEM, id)
+            };
+        }
+    };
+}
+function composables(config) {
+    return _extends({}, actionCreators(config.listId), (0, _paginateThis.composables)(config));
+};
+
+// Hight order for create paginator reducer
+// @param config Object
+function createPaginator(config) {
+    var _extends2;
+
+    var resolve = function resolve(t) {
+        return actionType(t, config.listId);
+    };
+
+    // Initial configuration for pagination config
+    if (config.pageParams && config.pageParams.idProps) {
+        (0, _paginateThis.configurePageParams)({
+            id: config.pageParams.idProps
+        });
+    }
+
+    return (0, _paginateThis.createPaginator)({
+        listId: config.listId,
+        fetch: config.fetch,
+        locator: config.locator || function (state) {
+            return state[config.listId];
+        },
+        initialSettings: _extends({
+            pageSize: 15,
+            prevResults: [],
+            isAdding: false
+        }, config.initialSettings || {}),
+        pageParams: _extends({
+            resultsProp: 'items',
+            totalCountProp: 'totalEntries'
+        }, config.pageParams || {}),
+        cache: true,
+        augmentWith: _extends((_extends2 = {}, _defineProperty(_extends2, resolve(actionTypes.ATTACH_ENTRIES), function (state, action) {
+            var prevResults = (0, _immutable.List)();
+
+            if (state.get('page') > 1) {
+                prevResults = state.get('prevResults');
+            }
+
+            return state.merge({
+                prevResults: prevResults.concat(_immutable2.default.fromJS(action.attachResults))
+            });
+        }), _defineProperty(_extends2, resolve(actionTypes.ADDING_ITEM), function (state, action) {
+            return state.set('isAdding', true);
+        }), _defineProperty(_extends2, resolve(actionTypes.ADD_ITEM), function (state, action) {
+            var directionTo = action.directionTo && action.directionTo === 'start' ? 'unshift' : 'push';
+
+            return state.merge({
+                totalCount: state.get('totalCount') + 1,
+                results: state.get('results').toList()[directionTo](_immutable2.default.fromJS(action.itemData)),
+                isAdding: false
+            });
+        }), _extends2), config.augmentWith || {})
+    });
+}
+
+},{"@orange-marmalade/paginate-this":33,"immutable":213}],513:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -82326,7 +83185,7 @@ function reducer() {
 }
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../helpers/laroute.js":490,"../helpers/misc":491,"./error-message":503,"globalize":197,"isomorphic-fetch":216,"lodash":227,"qs":247}],508:[function(require,module,exports){
+},{"../helpers/laroute.js":494,"../helpers/misc":495,"./error-message":508,"globalize":197,"isomorphic-fetch":216,"lodash":227,"qs":247}],514:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -82382,7 +83241,7 @@ function reducer() {
     }
 }
 
-},{"./wall":510}],509:[function(require,module,exports){
+},{"./wall":516}],515:[function(require,module,exports){
 (function (process){
 'use strict';
 
@@ -82417,7 +83276,7 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
 var middlewares = [_reduxThunk2.default, _api2.default]; // resources/assets/js/stores/store.js
 
 
-if (process.env.NODE_ENV !== 'production') {
+if (process.env.NODE_ENV !== 'production' && typeof window !== 'undefined') {
     middlewares.push(_paginateThis.middleware.spill);
 }
 var mainMiddleware = function mainMiddleware(midds) {
@@ -82442,15 +83301,13 @@ function factoryStore(preloadedState) {
 }
 
 }).call(this,require('_process'))
-},{"../middleware/api":494,"./":505,"@orange-marmalade/paginate-this":33,"_process":239,"redux":456,"redux-devtools-extension/developmentOnly":449,"redux-thunk":450}],510:[function(require,module,exports){
+},{"../middleware/api":498,"./":510,"@orange-marmalade/paginate-this":33,"_process":239,"redux":456,"redux-devtools-extension/developmentOnly":449,"redux-thunk":450}],516:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
 exports.recipeEntries = exports.actionCreators = exports.actionTypes = exports.LIST_ID = undefined;
-
-var _augmentWith;
 
 var _extends = Object.assign || function (target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i]; for (var key in source) { if (Object.prototype.hasOwnProperty.call(source, key)) { target[key] = source[key]; } } } return target; };
 
@@ -82462,11 +83319,9 @@ var _laroute2 = _interopRequireDefault(_laroute);
 
 var _api = require('../middleware/api');
 
-var _paginateThis = require('@orange-marmalade/paginate-this');
+var _paginator = require('./paginator');
 
-var _immutable = require('immutable');
-
-var _immutable2 = _interopRequireDefault(_immutable);
+var _paginator2 = _interopRequireDefault(_paginator);
 
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
@@ -82475,18 +83330,13 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 function _objectWithoutProperties(obj, keys) { var target = {}; for (var i in obj) { if (keys.indexOf(i) >= 0) continue; if (!Object.prototype.hasOwnProperty.call(obj, i)) continue; target[i] = obj[i]; } return target; } // resources/assets/js/stores/wall.js
 
 
-// Initial configuration for pagination config
-(0, _paginateThis.configurePageParams)({
-    id: 'codigoMuro'
-});
-
 var initialState = {};
 
 // set constant to define the list id name
 var LIST_ID = exports.LIST_ID = 'recipeEntries';
 
 // get the pagination's bound action creators
-var pageActions = (0, _paginateThis.composables)({ listId: LIST_ID });
+var pageActions = (0, _paginator.composables)({ listId: LIST_ID });
 
 // ------------
 // action types
@@ -82503,14 +83353,15 @@ var actionTypes = exports.actionTypes = {
     SUBSCRIBE_CHANNEL_FAILURE: '@@wall/SUBSCRIBE_CHANNEL_FAILURE'
 };
 
-var ENTRIES_REQUEST = actionTypes.ENTRIES_REQUEST,
-    ENTRIES_SUCCESS = actionTypes.ENTRIES_SUCCESS,
-    ENTRIES_FAILURE = actionTypes.ENTRIES_FAILURE;
 // ---------------
 // action creators
 // ---------------
+var cancelFecth = null;
+var ENTRIES_REQUEST = actionTypes.ENTRIES_REQUEST,
+    ENTRIES_SUCCESS = actionTypes.ENTRIES_SUCCESS,
+    ENTRIES_FAILURE = actionTypes.ENTRIES_FAILURE;
 /**
- * fetch to data to consume the api of application
+ * fetch data to consume the api of application
  * @param data Object
  * @param params Object
  * @return action Object
@@ -82527,7 +83378,12 @@ var fetchEntries = function fetchEntries() {
         types: [ENTRIES_REQUEST, ENTRIES_SUCCESS, ENTRIES_FAILURE],
         endpoint: _laroute2.default.route('api.comunidad.index', _extends({}, params)),
         data: restData,
-        meta: { csrftoken: csrftoken }
+        meta: {
+            csrftoken: csrftoken,
+            cancelToken: new _api.CancelToken(function (c) {
+                cancelFecth = c;
+            })
+        }
     });
 };
 var CREATE_ENTRY_REQUEST = actionTypes.CREATE_ENTRY_REQUEST,
@@ -82581,28 +83437,12 @@ var _subscribeChannel = function _subscribeChannel() {
 };
 
 var actionCreators = {
-    attachEntries: function attachEntries() {
-        var attachItems = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : [];
-        var listId = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : LIST_ID;
-        return {
-            type: '@@paginator/ATTACH_ENTRIES_' + listId,
-            attachResults: attachItems
-        };
-    },
-    addItem: function addItem(itemData) {
-        var listId = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : LIST_ID;
-        return {
-            type: '@@paginator/ADD_ITEM_' + listId,
-            directionTo: 'start',
-            itemData: itemData
-        };
-    },
     initPagination: function initPagination() {
         return function (dispatch, getState) {
             var _getState = getState(),
                 recipe = _getState.recipeEntries;
 
-            var _pageActions = (0, _paginateThis.composables)({ listId: LIST_ID, preloaded: recipe });
+            var _pageActions = (0, _paginator.composables)({ listId: LIST_ID, preloaded: recipe });
 
             return dispatch(_pageActions.initialize());
         };
@@ -82624,11 +83464,10 @@ var actionCreators = {
             }, JSON.parse(JSON.stringify(restQuery)))));
 
             return promise.then(function (resp) {
-
                 var attachedItems = recipe.get('page') > 1 ? recipe.get('prevResults').toJS().concat(resp.data.items) : resp.data.items;
 
                 // attach new entries to previous results
-                dispatch(actionCreators.attachEntries(resp.data.items));
+                dispatch(pageActions.attachEntries(resp.data.items));
 
                 return {
                     data: {
@@ -82650,14 +83489,16 @@ var actionCreators = {
                 '_token': session.csrftoken
             }, form[nameForm], data)));
 
-            dispatch({ type: '@@paginator/ADDING_ITEM_' + LIST_ID });
+            dispatch(pageActions.addingItem());
             return promise.then(function (resp) {
-                return dispatch(actionCreators.addItem(resp.data));
+                return dispatch(pageActions.addItem(resp.data, 'start'));
             });
         };
     },
     showByChannel: function showByChannel(channel) {
         return function (dispatch, getState) {
+            // if(typeof cancelFecth === 'function') cancelFecth();
+
             dispatch(pageActions.resetResults([]));
             return dispatch(pageActions.setFilter('url_canal', channel || undefined));
         };
@@ -82689,40 +83530,15 @@ var actionCreators = {
 // reducers
 // --------
 exports.actionCreators = actionCreators;
-var recipeEntries = exports.recipeEntries = (0, _paginateThis.createPaginator)({
+var recipeEntries = exports.recipeEntries = (0, _paginator2.default)({
     listId: LIST_ID,
     fetch: actionCreators.loadEntries,
     initialSettings: {
-        pageSize: 15,
-        prevResults: [],
-        isAdding: false
+        pageSize: 15
     },
     pageParams: {
-        resultsProp: 'items',
-        totalCountProp: 'totalEntries'
-    },
-    cache: true,
-    augmentWith: (_augmentWith = {}, _defineProperty(_augmentWith, '@@paginator/ATTACH_ENTRIES_' + LIST_ID, function undefined(state, action) {
-        var prevResults = (0, _immutable.List)();
-
-        if (state.get('page') > 1) {
-            prevResults = state.get('prevResults');
-        }
-
-        return state.merge({
-            prevResults: prevResults.concat(_immutable2.default.fromJS(action.attachResults))
-        });
-    }), _defineProperty(_augmentWith, '@@paginator/ADDING_ITEM_' + LIST_ID, function undefined(state, action) {
-        return state.set('isAdding', true);
-    }), _defineProperty(_augmentWith, '@@paginator/ADD_ITEM_' + LIST_ID, function undefined(state, action) {
-        var directionTo = action.directionTo && action.directionTo === 'start' ? 'unshift' : 'push';
-
-        return state.merge({
-            totalCount: state.get('totalCount') + 1,
-            results: state.get('results').toList()[directionTo](_immutable2.default.fromJS(action.itemData)),
-            isAdding: false
-        });
-    }), _augmentWith)
+        idProps: 'codigoMuro'
+    }
 });
 function reducer() {
     var state = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : initialState;
@@ -82742,7 +83558,7 @@ function reducer() {
     return state;
 };
 
-},{"../helpers/laroute.js":490,"../middleware/api":494,"@orange-marmalade/paginate-this":33,"immutable":213}],511:[function(require,module,exports){
+},{"../helpers/laroute.js":494,"../middleware/api":498,"./paginator":512}],517:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -82919,7 +83735,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     }, DependencyLib.Event.prototype = window.Event.prototype), DependencyLib;
 });
 
-},{"../global/document":512,"../global/window":513}],512:[function(require,module,exports){
+},{"../global/document":518,"../global/window":519}],518:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -82936,7 +83752,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     return document;
 }) : "object" == (typeof exports === "undefined" ? "undefined" : _typeof(exports)) && (module.exports = document);
 
-},{}],513:[function(require,module,exports){
+},{}],519:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -82953,7 +83769,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     return window;
 }) : "object" == (typeof exports === "undefined" ? "undefined" : _typeof(exports)) && (module.exports = window);
 
-},{}],514:[function(require,module,exports){
+},{}],520:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -83054,7 +83870,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     }), Inputmask;
 });
 
-},{"./dependencyLibs/inputmask.dependencyLib":511,"./inputmask":515}],515:[function(require,module,exports){
+},{"./dependencyLibs/inputmask.dependencyLib":517,"./inputmask":521}],521:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -84711,7 +85527,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     }, Inputmask;
 });
 
-},{"./dependencyLibs/inputmask.dependencyLib":511,"./global/document":512,"./global/window":513}],516:[function(require,module,exports){
+},{"./dependencyLibs/inputmask.dependencyLib":517,"./global/document":518,"./global/window":519}],522:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -85024,7 +85840,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     }), Inputmask;
 });
 
-},{"./dependencyLibs/inputmask.dependencyLib":511,"./inputmask":515}],517:[function(require,module,exports){
+},{"./dependencyLibs/inputmask.dependencyLib":517,"./inputmask":521}],523:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -85092,7 +85908,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     }), Inputmask;
 });
 
-},{"./dependencyLibs/inputmask.dependencyLib":511,"./inputmask":515}],518:[function(require,module,exports){
+},{"./dependencyLibs/inputmask.dependencyLib":517,"./inputmask":521}],524:[function(require,module,exports){
 (function (global){
 "use strict";
 
@@ -85163,7 +85979,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 });
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"./inputmask":515}],519:[function(require,module,exports){
+},{"./inputmask":521}],525:[function(require,module,exports){
 'use strict';
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -85517,7 +86333,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 	return wNumb;
 });
 
-},{}],520:[function(require,module,exports){
+},{}],526:[function(require,module,exports){
 module.exports={
 	"es-CO": {
 		"likedBy": [
