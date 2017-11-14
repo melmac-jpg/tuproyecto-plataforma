@@ -356,6 +356,13 @@ class UsuarioController extends Controller {
 				$userinstitution->usuario_verificado = true;
 				$userinstitution->save();
 
+				// Others actions verify
+				switch ($userinstitution->codigo_institucion) {
+					case Institucion::getInstitution('redcoo'):
+						RedCoomeva::verify($user);
+					break;
+				}
+
 				// Commit Transaction
 				DB::commit();
 

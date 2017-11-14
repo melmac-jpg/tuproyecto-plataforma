@@ -49585,7 +49585,7 @@ ul.card-user-detail {
 /* line 355, ../../resources/assets/sass/material/base/_global.scss */
 .card-user-info, .card-data-info {
   display: block;
-  padding: 0.9375rem 1.25rem;
+  padding: 0.625rem 1.25rem;
   -moz-transition: all 250ms ease-out;
   -o-transition: all 250ms ease-out;
   -webkit-transition: all 250ms ease-out;
