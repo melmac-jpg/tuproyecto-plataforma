@@ -39,7 +39,7 @@ class Curso extends Model {
 	{
 		$query = Curso::query();
 		$query->select('curso.codigo_curso', 'nombre_curso', 'imagen_curso', 'descripcion_curso', 'url_curso', 'url_categoria_curso', 'fecha_apertura_curso',
-			'fecha_cierre_curso', 'url_externa_curso', 'codigo_orientacion_curso', 'nombre_categoria_curso', 'contador_inscritos',
+			'fecha_cierre_curso', 'url_externa_curso', 'codigo_orientacion_curso', 'nombre_categoria_curso', 'contador_inscritos', 'curso_gratis',
 			// Validations course registration
 			// Inscripcion
 			(Auth::check() ?
@@ -50,8 +50,12 @@ class Curso extends Model {
 			(Auth::check() ? DB::raw('COALESCE(inscripcion_curso.codigo_usuario, 0) AS codigo_usuario') : DB::raw('0 AS codigo_usuario'))
 		);
 		$query->join('aprende.categoria_curso', 'curso.codigo_categoria_curso', '=', 'categoria_curso.codigo_categoria_curso');
-		$query->join('aprende.curso_institucion','curso_institucion.codigo_curso', '=', 'curso.codigo_curso');
-        $query->where('curso_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
+        $query->join('aprende.curso_institucion', function($join) {
+       		$join->on('curso.codigo_curso', '=', 'curso_institucion.codigo_curso')
+				->where('curso_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
+				->where('curso_institucion.codigo_estado', '=', Estado::getState('active'));
+      	});
+
 		if(Auth::check()) {
 			$query->leftjoin('aprende.inscripcion_curso', function($join) {
 				$join->on('inscripcion_curso.codigo_curso', '=', 'curso.codigo_curso')
@@ -60,16 +64,16 @@ class Curso extends Model {
 	        });
 		}
 
-		if($category){
+		if($category) {
 			$query->where('url_categoria_curso', '=', strtolower(trim($category)));
 		}
 
-		if($theme){
+		if($theme) {
 			$query->join('aprende.tema_curso', 'curso.codigo_curso','=', 'tema_curso.codigo_curso');
 			$query->leftJoin('aprende.adjunto_tema', 'tema_curso.codigo_tema_curso','=', 'adjunto_tema.codigo_tema_curso');
 			$query->whereRaw("lower(trim(tema_curso.url_tema_curso)) = '".strtolower(trim($theme))."'");
 
-			if($class){
+			if($class) {
 				$query->leftJoin('core.adjunto', 'adjunto_tema.codigo_adjunto','=', 'adjunto.codigo_adjunto');
 				$query->whereRaw("lower(trim(adjunto_tema.url_adjunto)) = '".strtolower(trim($class))."'");
 			}
@@ -94,7 +98,7 @@ class Curso extends Model {
    	{
    		$courses = [];
 		$query = Curso::query();
-		$query->select('curso.codigo_curso', 'nombre_curso', 'imagen_curso', 'descripcion_curso', 'url_curso', 'url_categoria_curso', 'url_tipo_curso', 'url_externa_curso', 'fecha_apertura_curso', 'fecha_cierre_curso', 'codigo_orientacion_curso',
+		$query->select('curso.codigo_curso', 'nombre_curso', 'imagen_curso', 'descripcion_curso', 'url_curso', 'url_categoria_curso', 'url_tipo_curso', 'url_externa_curso', 'fecha_apertura_curso', 'fecha_cierre_curso', 'codigo_orientacion_curso', 'curso_gratis',
 			// Validations course registration
 			// Inscripcion
 			(Auth::check() ?
@@ -187,6 +191,7 @@ class Curso extends Model {
 				$curso->nombre_curso = $course->nombre_curso;
 				$curso->descripcion_curso = $course->descripcion_curso;
 				$curso->imagen_curso = $course->imagen_curso;
+				$curso->curso_gratis = $course->curso_gratis;
 				$curso->url_curso = $course->url_curso;
 				$curso->url_categoria_curso = $course->url_categoria_curso;
 				$curso->url_tipo_curso = $course->url_tipo_curso;
@@ -216,6 +221,8 @@ class Curso extends Model {
 		$object->codigo_curso = TuProyecto::encryptSrcParams([$course->codigo_curso]);
 		$object->codigo_usuario = TuProyecto::encryptSrcParams([$course->codigo_usuario]);
 		$object->imagen_curso = $course->imagen_curso;
+		$object->curso_gratis = $course->curso_gratis;
+		// $object->url_compra_curso = $course->tipo_afiliacion == Institucion::getTypeMembership('plans') ? route('precios'): ( $course->tipo_afiliacion == Institucion::getTypeMembership('subscription') ? route('comprar.index') : route('comprar.index', ['course' => $course->url_curso]) );
 
 		$object->nombre_curso = $course->nombre_curso;
 		$object->nombre_corto_curso =  TuProyecto::cutStrictFormatString($course->nombre_curso, 70);

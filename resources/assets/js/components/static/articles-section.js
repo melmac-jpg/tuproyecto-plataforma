@@ -64,12 +64,12 @@ const ArticlesSection = ({ results, isLoading }) => {
                     <li className="text-left">
                         <a href={ Misc.urlFull(laroute.route('blog.index')) }>Ver más</a>
                     </li>
-                    {/*<li className="text-right">
+                    <li className="text-right">
                         <a href={ Misc.urlFull(laroute.route('blog.create')) } className="button xtiny inst-secondary-outline radius btn-lowerc btn-clean-margin">
                             <i className="mdi mdi-plus mdi-14 vcenter icon-btn"></i>
                             Crear
                         </a>
-                    </li>*/}
+                    </li>
                 </ul>
             </div>
         </div>

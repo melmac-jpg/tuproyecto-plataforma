@@ -31,7 +31,7 @@ class AprendeController extends Controller {
 		if(Request::ajax()){
 			return Response::json(Curso::getCourses());
 		}
-		return View::make('core/learn/main');
+		return view('core/learn/main');
 	}
 
 
@@ -124,7 +124,7 @@ class AprendeController extends Controller {
 		if(!$category instanceof CategoriaCurso) {
             App::abort(404);
 		}
-		return View::make('core/learn/main');
+		return view('core/learn/main');
 	}
 
 	/**
@@ -143,7 +143,7 @@ class AprendeController extends Controller {
 			return Response::json(Curso::buildCourse($course));
 		}
 
-		return View::make('core/learn/main');
+		return view('core/learn/main');
 	}
 
 	public function showCategoryCourse($type, $category, $course)
@@ -153,7 +153,7 @@ class AprendeController extends Controller {
             App::abort(404);
 		}
 
-		return View::make('core/learn/main');
+		return view('core/learn/main');
 	}
 
 	public function showContentCourse($type, $category, $course)
@@ -162,11 +162,13 @@ class AprendeController extends Controller {
 		if(!$dataCourse instanceof Curso) {
             App::abort(404);
 		}
+
 		$registrationCourse = InscripcionCurso::registrationCourse($dataCourse->codigo_curso, Auth::user()->codigo_usuario );
 		if(!$registrationCourse instanceof InscripcionCurso) {
-            App::abort(403);
+			return redirect()->route('aprende.categoria.curso', ['type' => $type, 'category' => $category, 'course' => $course]);
 		}
-		return $this->showCategoryCourse($type, $category, $course);
+
+		return view('core/learn/main');
 	}
 
 	public function showCourseThemeClass($type,$category,$course, $theme, $class)
@@ -177,8 +179,8 @@ class AprendeController extends Controller {
 		}
 		$registrationCourse = InscripcionCurso::registrationCourse($dataCourse->codigo_curso, Auth::user()->codigo_usuario );
 		if(!$registrationCourse instanceof InscripcionCurso) {
-            App::abort(403);
+			return redirect()->route('aprende.categoria.curso', ['type' => $type, 'category' => $category, 'course' => $course]);
 		}
-		return View::make('core/learn/main');
+		return view('core/learn/main');
 	}
 }

@@ -184,9 +184,9 @@ class InscripcionCursoController extends Controller {
 
             if(!$registerCourse instanceof InscripcionCurso) {
 				abort(404);
-			}    
+			}
 
-            if(Auth::user()->codigo_usuario == $registerCourse->codigo_usuario) 
+            if(Auth::user()->codigo_usuario == $registerCourse->codigo_usuario)
 			{
 				DB::beginTransaction();
 				try {
