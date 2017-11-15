@@ -124,8 +124,6 @@ app || (app = {});
                     this[this.editForms[nameForm].nameView] = new window.app[this.editForms[nameForm].nameClassView]( config );
                     // set view inside container
                     if( this.editForms[nameForm].renderTo ){
-                        console.log(this.editForms[nameForm].renderTo);
-                        // console.log(this.$(this.editForms[nameForm].renderTo).html());
                         this.$(this.editForms[nameForm].renderTo).html( this[this.editForms[nameForm].nameView].render().el );
                     }else {
                         this[this.editForms[nameForm].nameView].render();

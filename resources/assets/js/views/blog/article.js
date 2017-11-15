@@ -224,7 +224,7 @@ app || (app = {});
 		* render info toggleEditForm
 		*/
 		toggleEditForm: function (model, value, opts) {
-			var validate = (this.model.get('owner') && this.model.get('state_article') == 'pending') ? true : false;
+			var validate = (this.model.get('owner') && ( this.model.get('state_article') == 'pending' || this.model.get('state_article') == 'inactive') ) ? true : false;
 
 			this.$('#article-detail-content').toggleClass('editable', validate);
 			this.$('#change-image-article').toggleClass('hidesoft', !validate);

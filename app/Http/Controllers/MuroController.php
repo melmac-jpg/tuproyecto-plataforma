@@ -32,7 +32,7 @@ class MuroController extends Controller {
 	{
 		$channel['channels'] = Canal::getChannels()->toArray();
 		$channel['categories'] = CategoriaCanal::getCategories()->toArray();
-		$event['types'] = TipoEvento::getTypes();
+		$event['types'] = TipoEvento::getTypes()->toArray();
 
 		return view('layout.document.layout', compact('channel', 'event'));
 	}

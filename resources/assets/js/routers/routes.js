@@ -37,6 +37,7 @@ app || (app = {});
             'blog/create': 'getBlogCreate',
             'blog/:category/:article': 'getArticle',
             'blog(/:category)': 'getBlogMain',
+            'blog(/)(?*queryString)': 'getBlogMain',
             'marketplace/compras/payment/:payment/edit': 'getPayment',
             'marketplace/compras/acuerdo/:purchase': 'getPurchaseAgreement',
             'marketplace/compras/create(?*queryString)': 'getPurchaseOrder',
@@ -746,12 +747,21 @@ app || (app = {});
         /**
         * Init Main Blog
         */
-        getBlogMain: function (category) {
+        getBlogMain: function (category, queryString) {
 
             category || (category = '');
             var data = { category: category };
 
+            var queries = this.parseQueryString(queryString);
+
+            var parameters = {
+                tab: 'browse',
+                action: '',
+                dataFilter: _.extend({v:'list'}, queries)
+            };
+
             this.basesArticleView.dataArticle = data;
+            this.basesArticleView.parameters = parameters;
 
             // Render view
             this.basesArticleView.render();

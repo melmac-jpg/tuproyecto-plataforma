@@ -37,7 +37,6 @@ class Contenido extends Model {
 		$rules = [
 			'nombre_contenido'		=> 'required',
 			'resumen_contenido'		=> 'required|max:200',
-			'imagen_contenido' 		=> 'required',
             'codigo_tipo_cont_institucion'	=> 'required'
 		];
 
@@ -48,6 +47,25 @@ class Contenido extends Model {
 		$this->errors = $validator->errors();
 		return false;
 	}
+
+	/**
+	* Valid publication article.
+	*/
+   	public function isValidPublication($data)
+    {
+        $rules = [
+          	'nombre_contenido' => 'required',
+            'texto_contenido' => 'required|max:200',
+          	'imagen_contenido' => 'required'
+       	];
+
+     	$validator = Validator::make($data, $rules);
+        if ($validator->passes()) {
+     		return true;
+        }
+        $this->errors = $validator->errors();
+        return false;
+    }
 
 	public static function getPrivacy($privacy)
 	{
@@ -64,9 +82,10 @@ class Contenido extends Model {
 	 * @var string
 	 */
 	public static $raw_article = '(CASE
-			WHEN (COALESCE(contenido_institucion.codigo_estado, 0) = 8)  THEN \'published\'
-			WHEN (COALESCE(contenido_institucion.codigo_estado, 0) = 14) THEN \'pending\'
 			WHEN (COALESCE(contenido_institucion.codigo_estado, 0) = 2)  THEN \'review\'
+			WHEN (COALESCE(contenido_institucion.codigo_estado, 0) = 8)  THEN \'published\'
+			WHEN (COALESCE(contenido_institucion.codigo_estado, 0) = 9)  THEN \'inactive\'
+			WHEN (COALESCE(contenido_institucion.codigo_estado, 0) = 14) THEN \'pending\'
 		END)';
 
 	public static function getArticle($article)
@@ -80,7 +99,6 @@ class Contenido extends Model {
 		$query->join('core.contenido_institucion', function($join) {
        		$join->on('contenido.codigo_contenido', '=', 'contenido_institucion.codigo_contenido')
 				->where('contenido_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
-				// ->where('contenido_institucion.codigo_estado', '=', Estado::getState('active'));
       	});
 
 		$query->join('param.tipo_contenido_insti', function($join) {
@@ -92,6 +110,14 @@ class Contenido extends Model {
 
 		$query->join('seguridad.usuario', 'contenido.codigo_usuario', '=', 'usuario.codigo_usuario');
 		$query->leftJoin('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario');
+
+		$query->where(function($query)
+		{
+			$query->where('contenido_institucion.codigo_estado', '=', Estado::getState('active'));
+			if(Auth::check()) {
+				$query->orWhere('contenido.codigo_usuario', Auth::user()->codigo_usuario);
+			}
+		});
 
 		$query->whereRaw("trim(lower(url_contenido)) = trim(lower('$article'))");
 
@@ -116,7 +142,7 @@ class Contenido extends Model {
                 ->where('tipo_contenido_insti.codigo_estado', '=', Estado::getState('active'));
         });
     	$query->join('core.tipo_contenido', 'tipo_contenido_insti.codigo_tipo_contenido', '=', 'tipo_contenido.codigo_tipo_contenido');
-		// $query->where('contenido.codigo_estado', Estado::getState('active'));
+		$query->where('contenido.codigo_estado', Estado::getState('active'));
 
 
 		if($landing) {
@@ -143,8 +169,7 @@ class Contenido extends Model {
 
 		$query->join('core.contenido_institucion', function($join) {
        		$join->on('contenido.codigo_contenido', '=', 'contenido_institucion.codigo_contenido')
-				->where('contenido_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
-				->where('contenido_institucion.codigo_estado', '=', Estado::getState('active'));
+				->where('contenido_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
       	});
 
     	$query->join('param.tipo_contenido_insti', function($join) {
@@ -157,8 +182,14 @@ class Contenido extends Model {
 		$query->join('seguridad.usuario', 'contenido.codigo_usuario', '=', 'usuario.codigo_usuario');
 		$query->leftJoin('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario');
 
-
-		// $query->where('contenido.codigo_estado', '=', Estado::getState('active'));
+		$query->where('contenido.codigo_estado', '=', Estado::getState('active'));
+		$query->where(function($query)
+		{
+			$query->where('contenido_institucion.codigo_estado', '=', Estado::getState('active'));
+			if(Auth::check()) {
+				$query->orWhere('contenido.codigo_usuario', Auth::user()->codigo_usuario);
+			}
+		});
 
 		if(Input::has('category')) {
 			$category = Input::get('category');

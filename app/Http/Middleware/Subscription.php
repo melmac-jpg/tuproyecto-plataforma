@@ -4,7 +4,9 @@ namespace App\Http\Middleware;
 
 use Closure;
 
-use App\RegistroSesion;
+use Custom\RedCoomeva;
+
+use App\RegistroSesion, App\Institucion;
 
 class Subscription
 {
@@ -17,32 +19,33 @@ class Subscription
 	 */
 	public function handle($request, Closure $next)
 	{
-		// if ($request->user() && !$request->user()->subscribed()) {
+    	if ($request->user()) {
+			$institucion = $request->user()->institucion->institucion;
+			switch ($institucion->tipo_afiliacion) {
+				// Plans
+				case Institucion::getTypeMembership('plans'):
+					switch ($institucion->codigo_institucion) {
+		    			case Institucion::getInstitution('redcoo'):
+		    				$response = RedCoomeva::subscription($request, $request->user());
+		    				if(!$response->success) {
+								return redirect()->route('precios');
+		    				}
+	    				break;
 
-		// 	if(RegistroSesion::institution()->suscripcion) {
-		// 		return redirect()->route('precios');
-		// 	}else{
-		// 		$data = [];
-		// 		if(in_array($request->segment(1), ['aprende'])) {
-		// 			$data['course'] = $request->segment(4);
-		// 		}
-		// 		return redirect()->route('comprar.index', $data);
-		// 	}
-		// }
+	    				default:
+							return redirect()->route('precios');
+					}
+				break;
 
-		// return $next($request);
-		// dd($request->user()->institucion->institucion->suscripcion);
-		// dd($request->user()->institucion->onPlan('plan_anual'));
+				// Subscription
+				case Institucion::getTypeMembership('subscription'):
+					return redirect()->route('comprar.index');
+				break;
 
-    	if ($request->user() && !$request->user()->institucion->subscribed()) {
-			if($request->user()->institucion->institucion->suscripcion) {
-				return redirect()->route('precios');
-			}else{
-				$data = [];
-				if(in_array($request->segment(1), ['aprende'])) {
-					$data['course'] = $request->segment(4);
-				}
-				return redirect()->route('comprar.index', $data);
+				// Individual purchase
+				default:
+					return redirect()->route('comprar.index', []);
+				break;
 			}
 		}
 

@@ -26,27 +26,10 @@
 		</div>
 		<div class="row">
 			<div class="tablet-12 columns input-field">
-				<textarea required name="resumen_contenido" id="resumen_contenido" cols="50" rows="4" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"></textarea>
+				<textarea required name="resumen_contenido" id="resumen_contenido" cols="50" rows="4" class="materialize-textarea validate" data-abide-validator="maxLength" data-maxlen="200"></textarea>
 				<label for="resumen_contenido">Resumen</label>
 			</div>
 		</div>
-		<div class="row">
-			<div class="tablet-6 columns">
-				<label>Imagen principal:</label>
-				<small class="description-field-form">Elige una imagen principal para publicar tú artículo.</small>
-				<div id="article-main-image" class="wrapper-image-edit image-area-drop product-img-main">
-					{{-- Render image template--}}
-				</div>
-			</div>
-		</div>
-		{{-- <div class="row">
-			<div class="tablet-6 columns">
-				<label for="texto_contenido">Contenido</label>
-				<div class="textarea-post-discussion">
-				<textarea name="texto_contenido" rows="2" placeholder="Contenido" pattern="max_char_textarea" class="wysiwyg-single-without-link"></textarea>
-			</div>
-		</div> --}}
-
 		<div class="save-section">
 			<div class="row">
 				<div class="tablet-2 tablet-offset-4 columns">
