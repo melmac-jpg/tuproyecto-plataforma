@@ -19,7 +19,7 @@ app || (app = {});
             'click .edit-article': 'onEdit'
         },
         parameters: {
-            'type_action': ''
+            //
         },
 
         /**
@@ -39,13 +39,6 @@ app || (app = {});
                 'speedClose': 500
             };
 
-            this.confirmHide = new app.UserContactConfirmHideView({
-                model:this.model,
-                parameters: {
-                    //
-                }
-            });
-
             this.$modalBase = $('#modal-base-message-tp');
 
             // Events Listener
@@ -62,7 +55,6 @@ app || (app = {});
         render: function() {
 
             var attributes = this.model.toJSON();
-            attributes.type_action = this.parameters['type_action'];
 
             this.$el.html( this.template(attributes) );
 
@@ -183,14 +175,6 @@ app || (app = {});
             e.preventDefault();
 
             app.AppRouter.navigate( Route.route( 'blog.show', { blog: this.model.get('url_contenido') }), {trigger: true});
-        },
-
-        /**
-        * hides products user
-        */
-        onHide: function (e) {
-            e.preventDefault();
-            this.confirmHide.render();
         }
     });
 
