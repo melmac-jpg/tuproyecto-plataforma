@@ -65,21 +65,20 @@ class EventoController extends Controller {
 			if ($event->isValid($data)) {
 				DB::beginTransaction();
 	        	try {
-					
 	        		$event->fill($data);
 					$event->codigo_calendario = $typeEvenCalendar->codigo_calendario;
 					$event->codigo_usuario = Auth::user()->codigo_usuario;
 					$event->codigo_estado = Estado::getState('active');
-					
+
 					// Event type
 					switch (Input::get('codigo_tipo_evento')) {
 					    case TipoEvento::getTypeEvent('mentoring'):
 							$event->privacidad_evento = true;
-							$event->url_evento = sprintf("%s-%s", "evento-sesion-mentoria", TuProyecto::randomUrl());
+							$event->url_evento = sprintf("%s-%s", "evento-sesion-mentoria", $event->codigo_evento);
 					        break;
 					    default:
 							$event->privacidad_evento = false;
-							$event->url_evento = sprintf("%s-%s", "evento", TuProyecto::randomUrl());
+							$event->url_evento = slugtp($event->nombre_evento, 'core.evento', 'url_evento');
 							break;
 					}
 
@@ -109,13 +108,21 @@ class EventoController extends Controller {
 
 					// Prepare response
 					$response = new \stdClass();
-					$response->codigo_evento = TuProyecto::encryptSrcParams([$event->codigo_evento]);
-					$response->id = $event->codigo_evento;
-					$response->start = $event->fecha_evento.'T'.$event->hora_inicio_evento;
-					$response->end = $event->fecha_fin_evento.'T'.$event->hora_fin_evento;
-					$response->className = 'available';
-					$response->owner = true;
-					$response->success = true;
+					switch (Input::has('action')) {
+						case 'wall':
+
+							break;
+
+						default:
+							$response->codigo_evento = TuProyecto::encryptSrcParams([$event->codigo_evento]);
+							$response->id = $event->codigo_evento;
+							$response->start = $event->fecha_evento.'T'.$event->hora_inicio_evento;
+							$response->end = $event->fecha_fin_evento.'T'.$event->hora_fin_evento;
+							$response->className = 'available';
+							$response->owner = true;
+							$response->success = true;
+						break;
+					}
 
 					// Commit Transaction
 					DB::commit();
@@ -151,7 +158,7 @@ class EventoController extends Controller {
 		        break;
 		    default:
 				$event = Evento::getUrlEvent($id);
-				break;	
+				break;
 		}
 
 		if(!$event instanceof Evento) {
