@@ -9,6 +9,8 @@ use App\Http\Controllers\Controller;
 
 use Log;
 
+use App\BeneficioPlan, App\Plan;
+
 class PaymentsController extends Controller
 {
 	/**
@@ -156,6 +158,10 @@ class PaymentsController extends Controller
 	 */
 	public function pricing()
 	{
-		return view('public.payments.pricing');
+		// Prepare data
+		$advantages = BeneficioPlan::getAdvantages();
+		$plans = Plan::getPlans();
+
+		return view('public.payments.pricing', compact('advantages', 'plans'));
 	}
 }
