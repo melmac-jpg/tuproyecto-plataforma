@@ -43556,25 +43556,25 @@ form input, form textarea, form select {
   /* line 457, ../../resources/assets/sass/material/module/_forms.scss */
   form input:focus, form textarea:focus, form select:focus {
     outline: none; }
-  /* line 61, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 61, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:-moz-placeholder, form textarea:-moz-placeholder, form select:-moz-placeholder {
     font-size: 0.875rem;
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 64, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 64, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input::-moz-placeholder, form textarea::-moz-placeholder, form select::-moz-placeholder {
     font-size: 0.875rem;
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 67, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 67, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:-ms-input-placeholder, form textarea:-ms-input-placeholder, form select:-ms-input-placeholder {
     font-size: 0.875rem;
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 56, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 56, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input::-webkit-input-placeholder, form textarea::-webkit-input-placeholder, form select::-webkit-input-placeholder {
     font-size: 0.875rem;
     font-weight: 200;
@@ -46626,10 +46626,10 @@ ul.list-info-editing:not(:last-of-type) {
       text-decoration: none;
       text-decoration: underline;
       cursor: auto; }
-      /* line 18, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+      /* line 18, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
       .wysiwyg-container .wysiwyg-editor a:visited, .wysiwyg-container .wysiwyg-editor .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:visited, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .wysiwyg-container .wysiwyg-editor a:visited {
         color: #3199D3; }
-      /* line 4, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+      /* line 4, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
       .wysiwyg-container .wysiwyg-editor a:hover, .wysiwyg-container .wysiwyg-editor .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:hover, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .wysiwyg-container .wysiwyg-editor a:hover, .wysiwyg-container .wysiwyg-editor a:focus, .wysiwyg-container .wysiwyg-editor .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:focus, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .wysiwyg-container .wysiwyg-editor a:focus {
         text-decoration: underline; }
   /* line 209, ../../resources/assets/sass/material/module/_editors.scss */
@@ -50555,6 +50555,10 @@ ul.format-countdown > li {
 #main-wrap #course-wrapper ul.browse-list-learn .item-wrap-list .title-item-list {
   font-size: 0.875rem; }
 /* line 30, ../../resources/assets/sass/material/layout/sections/learn/_learn-main.scss */
+#main-wrap #course-wrapper ul.browse-list-learn .item-wrap-list .description-item-list {
+  height: 6.25rem;
+  overflow: hidden; }
+/* line 35, ../../resources/assets/sass/material/layout/sections/learn/_learn-main.scss */
 #main-wrap #course-wrapper ul.browse-list-learn .item-wrap-list .bottom-item-list {
   border-top: none; }
 
@@ -63750,18 +63754,19 @@ ul.format-countdown > li {
         color: #777777; }
       /* line 263, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
       #main-wrap #pricing-wrapper .pricing-ms-devices .accordion-pricing-plans .accordion-pricing-plans-item .accordion-plans-content-list .accordion-plans-content-item.accordion-icon.icon-close:after {
-        content: "\F156"; }
-      /* line 269, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
+        content: "\F156";
+        color: #DDDDDD; }
+      /* line 270, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
       #main-wrap #pricing-wrapper .pricing-ms-devices .accordion-pricing-plans .accordion-pricing-plans-item .accordion-plans-content-list .accordion-plans-content-item:nth-child(even) {
         background-color: #F7F7F7; }
-  /* line 276, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
+  /* line 277, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
   #main-wrap #pricing-wrapper .pricing-ms-devices .accordion-pricing-plans .accordion-pricing-plans-item .accordion-pricing-content {
     -webkit-bottom-left-radius: 4px;
     -webkit-bottom-right-radius: 4px;
     border-bottom-left-radius: 4px;
     border-bottom-right-radius: 4px; }
 @media only screen and (min-width: 64.0625em) {
-  /* line 284, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
+  /* line 285, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
   #main-wrap #pricing-wrapper .pricing-ms-devices {
     display: none; } }
 

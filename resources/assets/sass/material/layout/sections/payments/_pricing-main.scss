@@ -262,6 +262,7 @@
 							&.icon-close {
 								&:after {
 									content: mdi('close');
+									color: $gainsboro;
 								}
 							}
 						}
