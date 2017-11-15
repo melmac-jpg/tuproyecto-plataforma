@@ -34,6 +34,7 @@ app || (app = {});
             'aprende/:type/:category/:course': 'getCourse',
             'aprende/:type/:category': 'getLearnCategory',
             'aprende(/:type)(?*queryString)': 'getLearnMain',
+            'blog/create': 'getBlogCreate',
             'blog/:category/:article': 'getArticle',
             'blog(/:category)': 'getBlogMain',
             'marketplace/compras/payment/:payment/edit': 'getPayment',
@@ -174,7 +175,7 @@ app || (app = {});
 
             //Events handlers
             this.on('route', this.checkSection );
-            this.on('route:getForumMain route:getPostsCategory route:getForum route:getMentoringMain route:getMentoringQuestion route:getMentoringSession route:getProjectMain route:getProject route:getCallMain route:getCall route:getUser route:getLearnMain route:getLearnCategory route:getCourse route:getCourseContent route:getBlogMain route:getArticleCategory route:getArticle route:getMentoringCalificationTask route:toMentoringEvalSession route:getMarketPlaceMain  route:getMarketPlaceProduct route:getCalendarMain route:getEvent route:getUserMain route:getMarketPlaceSeller route:getMarketPlaceCreateProduct route:getMarketPlaceBuyer route:getMarketPlaceSale route:getMarketPlaceMyProducts route:getMarketPlaceMyFavorites route:getSearchMain route:getGroupMain route:getGroup route:getNotificationMain route:applyToProgram route:getMentoringCreateMentor route:getMentorsMain route:getMentorProfile route:toEvaluationMentor route:getQuestionsMain route:getDiscussion route:getEvaluationProjectsMain route:getEvaluationProject', this.buildBreadcrumb );
+            this.on('route:getForumMain route:getPostsCategory route:getForum route:getMentoringMain route:getMentoringQuestion route:getMentoringSession route:getProjectMain route:getProject route:getCallMain route:getCall route:getUser route:getLearnMain route:getLearnCategory route:getCourse route:getCourseContent route:getBlogMain route:getBlogCreate route:getArticleCategory route:getArticle route:getMentoringCalificationTask route:toMentoringEvalSession route:getMarketPlaceMain  route:getMarketPlaceProduct route:getCalendarMain route:getEvent route:getUserMain route:getMarketPlaceSeller route:getMarketPlaceCreateProduct route:getMarketPlaceBuyer route:getMarketPlaceSale route:getMarketPlaceMyProducts route:getMarketPlaceMyFavorites route:getSearchMain route:getGroupMain route:getGroup route:getNotificationMain route:applyToProgram route:getMentoringCreateMentor route:getMentorsMain route:getMentorProfile route:toEvaluationMentor route:getQuestionsMain route:getDiscussion route:getEvaluationProjectsMain route:getEvaluationProject', this.buildBreadcrumb );
             /*handlers*/
             this.on('route:getForumMain route:getPostsCategory route:getForum', this.fetchTags );
             this.on('route:getForumMain route:getProject route:getGroup route:getProjectMain route:getCallMain route:getCall', this.triggerTitle );
@@ -742,7 +743,6 @@ app || (app = {});
             }
         },
 
-
         /**
         * Init Main Blog
         */
@@ -754,6 +754,21 @@ app || (app = {});
             this.basesArticleView.dataArticle = data;
 
             // Render view
+            this.basesArticleView.render();
+        },
+
+        /**
+        * Create Blog
+        */
+        getBlogCreate: function () {
+            var parameters = {
+                tab: 'createArticle',
+                action: '',
+                dataFilter: {}
+            };
+
+            // Render view
+            this.basesArticleView.parameters = parameters;
             this.basesArticleView.render();
         },
 
@@ -775,7 +790,13 @@ app || (app = {});
                 this.articleView.undelegateEvents();
             }
 
-            this.articleView = new app.ArticleView({ model: this.blogArticleModel, attributes: { category: category, article: article } });
+            this.articleView = new app.ArticleView({
+                model: this.blogArticleModel,
+                attributes: {
+                    category: category,
+                    article: article
+                }
+            });
 
             this.blogArticleModel.fetch();
         },
