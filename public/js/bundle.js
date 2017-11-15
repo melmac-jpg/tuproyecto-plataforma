@@ -77842,6 +77842,16 @@ var ArticlesSection = function ArticlesSection(_ref2) {
                         { href: _misc2.default.urlFull(_laroute2.default.route('blog.index')) },
                         'Ver m\xE1s'
                     )
+                ),
+                _react2.default.createElement(
+                    'li',
+                    { className: 'text-right' },
+                    _react2.default.createElement(
+                        'a',
+                        { href: _misc2.default.urlFull(_laroute2.default.route('blog.create')), className: 'button xtiny inst-secondary-outline radius btn-lowerc btn-clean-margin' },
+                        _react2.default.createElement('i', { className: 'mdi mdi-plus mdi-14 vcenter icon-btn' }),
+                        'Crear'
+                    )
                 )
             )
         )
