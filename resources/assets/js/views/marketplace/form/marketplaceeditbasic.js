@@ -42,7 +42,6 @@ app || (app = {});
         */
         render: function() {
             var attributes = this.model.toJSON();
-
             this.$el.html( this.template(attributes) );
 
             return this;
@@ -73,7 +72,7 @@ app || (app = {});
                 'direct': true
             });
 
-            if( this.parameters['dropdown'] !== false )           
+            if( this.parameters['dropdown'] !== false )
             	$(document).foundation( 'dropdown', 'close', $(this.parameters['dropdown']) );
         }
     });

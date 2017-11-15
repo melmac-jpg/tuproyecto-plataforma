@@ -47212,6 +47212,11 @@ ul.list-info-editing:not(:last-of-type) {
       background-color: #3199D3;
       color: #FFFFFF; }
 
+/* line 291, ../../resources/assets/sass/material/module/_editors.scss */
+.editor-content .note-editor {
+  padding: 0;
+  border: none; }
+
 /* line 5, ../../resources/assets/sass/material/module/_sidedata.scss */
 .data-aside {
   padding-top: 0.75rem; }

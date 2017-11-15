@@ -4,9 +4,10 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { bindActionCreators } from 'redux';
 import { actionCreators } from '../../../stores/wall';
+import laroute from '../../../helpers/laroute';
 import Misc, { strToNickname } from '../../../helpers/misc';
 import NoSSR from 'react-no-ssr';
-import { select2Trigger } from '../../../init-app';
+import { select2Trigger, datepickerTrigger } from '../../../init-app';
 
 // app components
 import Form from '../../containers/form';
@@ -24,18 +25,11 @@ class FormEvent extends Component {
     }
 
     componentDidMount() {
-        $(this.nodeForm).find('select').each(function(index, el) {
-            select2Trigger(el);
-        });
+        this.assignPlugins();
     }
 
     componentWillUnmount() {
-        $(this.nodeForm).find('select').each(function(index, el) {
-            if( typeof $(el).data('select2') !== 'undefined' ) {
-                $(el).select2('destroy');
-                $(el).off('select2');
-            }
-        });
+        this.unassignPlugins();
     }
 
     handleClose(e) {
@@ -64,8 +58,37 @@ class FormEvent extends Component {
         this.props.onClose();
     }
 
+    assignPlugins() {
+        const $nodeForm = $(this.nodeForm);
+
+        $nodeForm.find('select').each(function(index, el) {
+            select2Trigger(el);
+        });
+
+        $nodeForm.find('.datetimepk').each(function(index, el) {
+            datepickerTrigger(el);
+        });
+    }
+
+    unassignPlugins() {
+        const $nodeForm = $(this.nodeForm);
+
+        $nodeForm.find('select').each(function(index, el) {
+            if( typeof $(el).data('select2') !== 'undefined' ) {
+                $(el).select2('destroy');
+                $(el).off('select2');
+            }
+        });
+
+        $nodeForm.find('.datetimepk').each(function(index, el) {
+            if( typeof $(el).data('xdsoft_datetimepicker') !== 'undefined' ) {
+                $(el).datetimepicker('destroy');
+            }
+        });
+    }
+
     render() {
-        const { style } = this.props;
+        const { eventTypes, style } = this.props;
 
         return(
             <Form id="form_publish_event" onSubmit={this.handleSubmit} onChange={this.handleChange} formRef={node => { this.nodeForm = node; }} style={style}>
@@ -80,13 +103,39 @@ class FormEvent extends Component {
                         </div>
 
                         <div className="row">
-                            <div className="small-12 tablet-6 columns"></div>
-                            <div className="small-12 tablet-6 columns"></div>
+                            <div className="small-12 tablet-6 columns input-field">
+                                <input type="text" name="fecha_inicio" id="fecha_inicio" className="datetimepk" />
+                                <label htmlFor="fecha_inicio">Fecha inicio</label>
+                            </div>
+                            <div className="small-12 tablet-6 columns input-field">
+                                <input type="text" name="fecha_fin" id="fecha_fin" className="datetimepk" />
+                                <label htmlFor="fecha_fin">Fecha fin</label>
+                            </div>
                         </div>
 
                         <div className="row">
                             <div className="small-12 columns input-field">
                                 <select name="tipo_evento" className="browser-default choice-select" placeholder="Tipo de evento" data-placeholder="Tipo de evento" defaultValue="">
+                                    <option></option>
+                                    { Object.keys(eventTypes).forEach((et, indx) => (
+                                        <option value={et.codigoTipoEvento}>
+                                            {et.nombreTipoEvento}
+                                        </option>
+                                    )) }
+                                </select>
+                            </div>
+                        </div>
+
+                        <div className="row">
+                            <div className="small-12 columns input-field">
+                                <select
+                                    name="ciudad"
+                                    className="browser-default choice-select-autocomplete"
+                                    data-ajax--url={ Misc.urlFull(laroute.route('ciudades.index')) }
+                                    placeholder="Ciudad"
+                                    data-placeholder="Ciudad"
+                                    defaultValue=""
+                                >
                                     <option></option>
                                 </select>
                             </div>
@@ -120,13 +169,19 @@ class FormEvent extends Component {
 FormEvent.propTypes = {
     storeEntry: PropTypes.func.isRequired,
     channelUrl: PropTypes.string.isRequired,
-    onClose: PropTypes.func
+    onClose: PropTypes.func,
+    eventTypes: PropTypes.object
 };
 
 FormEvent.defaultProps = {
-    channelUrl: ''
+    channelUrl: '',
+    eventTypes: {}
 };
+
+const mapStateToProps = state => ({
+    eventTypes: state.event.types
+});
 
 const mapDispatchToProps = dispatch => bindActionCreators(actionCreators, dispatch);
 
-export default connect(null, mapDispatchToProps)(FormEvent)
+export default connect(mapStateToProps, mapDispatchToProps)(FormEvent)

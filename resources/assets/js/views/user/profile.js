@@ -29,7 +29,7 @@ app || (app = {});
             'click .request-permission-notify': 'onPermissionNotify'
         },
         parameters: {
-            tab: 'comunidad',
+            tab: 'basico',
             dataFilter: {}
         },
         isDefault: true,

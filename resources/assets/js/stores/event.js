@@ -3,7 +3,9 @@ import laroute from '../helpers/laroute.js';
 import { CALL_API, CancelToken } from '../middleware/api';
 import createPaginator, { composables } from './paginator';
 
-const initialState = {};
+const initialState = {
+    'types': []
+};
 
 // set constant to define the list id name
 export const SHALLOW_LIST_ID = 'recipeShallowEvents';
@@ -82,3 +84,16 @@ export const recipeShallowEvents = createPaginator({
     //     idProps: 'codigoContenido'
     // }
 });
+
+export default function reducer(state = initialState, action) {
+    const { type, payload, error, data } = action;
+
+    // switch(type) {
+    //     actionTypes.SUBSCRIBE_CHANNEL_SUCCESS:
+    //         return {state}
+    //     default:
+    //         return state;
+    // }
+
+    return state;
+};

@@ -66,14 +66,11 @@ class SimpleEditor extends Component {
 
         let options = {
             lang: 'es-ES',
-            minHeight: 150,
+            height: 100,
             dialogsInBody: true,
             placeholder: this.props.placeholder || '',
             toolbar: [
-                ['style', ['bold', 'italic', 'underline', 'clear']],
-                ['font', ['strikethrough', 'superscript', 'subscript']],
-                ['fontsize', ['fontsize']],
-                ['color', ['color']],
+                ['font', ['bold', 'italic', 'underline', 'strikethrough']],
                 ['para', ['ul', 'ol', 'paragraph']],
                 ['height', ['height']]
             ]
@@ -94,7 +91,7 @@ class SimpleEditor extends Component {
 
         if (typeof window !== 'undefined' && ReactSummernote) {
             return (
-                <div className={`simple-editor-content ${this.props.className}`}>
+                <div className={`editor-content ${this.props.className}`}>
                     <ReactSummernote
                         value={this.state.value}
                         options={options}

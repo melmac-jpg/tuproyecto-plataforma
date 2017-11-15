@@ -6,7 +6,7 @@ use Artisaninweb\SoapWrapper\SoapWrapper;
 
 use TuProyecto, SendEmail, Log;
 
-use App\Usuario, App\Institucion;
+use App\Usuario, App\Institucion, App\Curso;
 
 class RedCoomeva
 {
@@ -119,5 +119,34 @@ class RedCoomeva
 		} finally {
 			return $response;
 		}
+	}
+
+   	/**
+	 * Custom actions verify acount.
+	 */
+	public static function verify(Usuario $user) {
+		$user->attachRole(39);
+	}
+
+   	/**
+	 * Custom evaluate subscription.
+	 */
+	public static function subscription($request, Usuario $user) {
+		$response = new \stdClass();
+		$response->success = false;
+
+		if(in_array($request->segment(1), ['aprende'])) {
+			$course = Curso::getCourseUrl($request->segment(4));
+			if($course->curso_gratis) {
+				$response->success = true;
+				return $response;
+			}
+		}
+
+		if( $user->hasRole('asociado') ){
+			$response->success = true;
+		}
+
+		return $response;
 	}
 }

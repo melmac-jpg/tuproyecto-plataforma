@@ -19,11 +19,19 @@ const Foundation = global && global.Foundation ? require('foundation') : null;
 
 // inputmask
 let Inputmask = null;
+
 if(typeof window !== 'undefined') {
     require('../libs/inputmask/dist/inputmask/inputmask.extensions.js');
     require('../libs/inputmask/dist/inputmask/inputmask.numeric.extensions.js');
     Inputmask = require('../libs/inputmask/dist/inputmask/inputmask.phone.extensions.js');
     require('../libs/inputmask/dist/inputmask/jquery.inputmask.js');
+
+    // select2
+    require('../libs/select2/dist/js/select2.js');
+    require('../libs/select2/dist/js/i18n/es.js');
+
+    // datetimepicker
+    require('../libs/datetimepicker/build/jquery.datetimepicker.full.js')(jQuery);
 }
 
 // wnumb
@@ -38,10 +46,6 @@ const Globalize = require('globalize/dist/globalize');
 require('globalize/dist/globalize/message');
 require('globalize/dist/globalize/plural');
 
-// select2
-require('../libs/select2/dist/js/select2.js');
-require('../libs/select2/dist/js/i18n/es.js');
-
 // initialize variables
 let document = global.document;
 let locale = 'es-CO';
@@ -55,6 +59,7 @@ const initApp = module.exports = exports = function () {
     initConfigForm();
     configInputMask();
     select2Trigger();
+    datepickerTrigger();
     (new InitAnimated()).initialize();
 };
 // initialize methods immediately
@@ -890,6 +895,73 @@ const select2Trigger = module.exports.select2Trigger = function(element) {
                         .trigger('change.select2');
                     });
                 }
+            }
+        });
+    }
+}
+
+/**
+* Trigger foundation datepicker plugin
+*/
+const datepickerTrigger = module.exports.datepickerTrigger = function(element) {
+
+    var config = {
+        '.fdatepicker' : {
+            language: 'es',
+            format: 'yyyy-mm-dd'
+        }
+    };
+
+    var configTp = {
+        '.datetimepk': {
+            lang: 'es',
+            timepicker: true,
+            format: 'Y-m-d H:i',
+            step: 30,
+            mask: '9999-19-39 29:59',
+            scrollInput: false
+        },
+        '.datepk': {
+            lang: 'es',
+            timepicker: false,
+            format: 'Y-m-d',
+            step: 30,
+            mask: '9999-19-39',
+            scrollInput: false
+        },
+        '.datebeforepk': {
+            lang: 'es',
+            timepicker: false,
+            format: 'Y-m-d',
+            step: 30,
+            mask: '9999-19-39',
+            scrollInput: false,
+            maxDate: new Date()
+        }
+    }
+
+    // set foundation datapicker
+    for (var selector in config){
+        var $selector = $(element).length ? $(element).filter(selector) : $(selector);
+
+        $selector.each(function(index, el) {
+            var $el = $(el);
+
+            if( $el.data('datepicker') == undefined ){
+                $el.fdatepicker(config[selector]);
+            }
+        });
+    }
+
+    // set jQuery datetimepicker
+    for (var selector in configTp){
+        var $selector = $(element).length ? $(element).filter(selector) : $(selector);
+
+        $selector.each(function(index, el) {
+            var $el = $(el);
+
+            if( $el.data('xdsoft_datetimepicker') == undefined ){
+                $el.datetimepicker(configTp[selector]);
             }
         });
     }
