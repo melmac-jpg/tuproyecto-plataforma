@@ -179,7 +179,7 @@ export const recipeEntries = createPaginator({
     listId: LIST_ID,
     fetch: actionCreators.loadEntries,
     initialSettings: {
-        pageSize: 15
+        pageSize: 20
     },
     pageParams: {
         idProps: 'codigoMuro'

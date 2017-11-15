@@ -3549,7 +3549,7 @@ button:focus {
 /* line 11, ../../resources/assets/libs/Materialize/sass/components/forms/_forms.scss */
 label {
   font-size: 0.8rem;
-  color: #8E8E8E; }
+  color: #8D8D8D; }
 
 /* Text Inputs + Textarea
    ========================================================================== */
@@ -3589,7 +3589,7 @@ input[type=search],
 textarea.materialize-textarea {
   background-color: transparent;
   border: none;
-  border-bottom: 1px solid #8E8E8E;
+  border-bottom: 1px solid #8D8D8D;
   border-radius: 0;
   outline: none;
   height: 2.5rem;
@@ -3843,7 +3843,7 @@ textarea.materialize-textarea {
   margin-top: 1rem; }
   /* line 129, ../../resources/assets/libs/Materialize/sass/components/forms/_input-fields.scss */
   .input-field label {
-    color: #8E8E8E;
+    color: #8D8D8D;
     position: absolute;
     top: 0.8rem;
     left: 0.625rem;
@@ -3990,7 +3990,7 @@ textarea {
 /* line 50, ../../resources/assets/libs/Materialize/sass/components/forms/_radio-buttons.scss */
 [type="radio"]:not(:checked) + label:before,
 [type="radio"]:not(:checked) + label:after {
-  border: 2px solid #8E8E8E; }
+  border: 2px solid #8D8D8D; }
 
 /* line 55, ../../resources/assets/libs/Materialize/sass/components/forms/_radio-buttons.scss */
 [type="radio"]:not(:checked) + label:after {
@@ -4107,7 +4107,7 @@ form p:last-child {
     width: 18px;
     height: 18px;
     z-index: 0;
-    border: 2px solid #8E8E8E;
+    border: 2px solid #8D8D8D;
     border-radius: 1px;
     margin-top: 2px;
     transition: .2s; }
@@ -4192,7 +4192,7 @@ form p:last-child {
   height: 20px;
   width: 20px;
   background-color: transparent;
-  border: 2px solid #8E8E8E;
+  border: 2px solid #8D8D8D;
   top: 0px;
   z-index: 0; }
 /* line 162, ../../resources/assets/libs/Materialize/sass/components/forms/_checkboxes.scss */
@@ -4220,7 +4220,7 @@ form p:last-child {
 /* line 189, ../../resources/assets/libs/Materialize/sass/components/forms/_checkboxes.scss */
 [type="checkbox"].filled-in.tabbed:focus + label:after {
   border-radius: 2px;
-  border-color: #8E8E8E;
+  border-color: #8D8D8D;
   background-color: rgba(0, 0, 0, 0.1); }
 /* line 195, ../../resources/assets/libs/Materialize/sass/components/forms/_checkboxes.scss */
 [type="checkbox"].filled-in.tabbed:checked:focus + label:after {
@@ -4348,7 +4348,7 @@ select {
     cursor: pointer;
     background-color: transparent;
     border: none;
-    border-bottom: 1px solid #8E8E8E;
+    border-bottom: 1px solid #8D8D8D;
     outline: none;
     height: 2.5rem;
     line-height: 2.5rem;
@@ -23971,7 +23971,7 @@ ul.pagination {
     font-size: 0.875rem !important; }
   /* line 1220, ../../resources/assets/sass/site/_base.scss */
   .chosen-container .chosen-choices, .chosen-container .chosen-single {
-    border-color: #8E8E8E;
+    border-color: #8D8D8D;
     border-style: solid;
     border-width: 1px;
     border-radius: 0px;
@@ -27712,7 +27712,7 @@ span.linear-span {
 .mdi.gray-base, .toggle-reveal-info + label.gray-base:before, .alert-box-tp > i.gray-base, .alert-box-tp i.gray-base.icon-alert, .notice-box-tp .gray-base.icon-alert, .notice-outline-tp .gray-base.icon-alert, .slick-browse .gray-base.slick-prev:before, .slick-browse .gray-base.slick-next:before, .slick-gallery .gray-base.slick-prev:before, .slick-gallery .gray-base.slick-next:before, .slick-tabs .gray-base.slick-prev:before, .slick-tabs .gray-base.slick-next:before, form input[type="radio"].filter-check + label.gray-base:before, form input[type="radio"].filter-radio + label.gray-base:before, form input[type="radio"].md-check + label.gray-base:before, form input[type="radio"].md-radio + label.gray-base:before, form input[type="checkbox"].filter-check + label.gray-base:before, form input[type="checkbox"].filter-radio + label.gray-base:before, form input[type="checkbox"].md-check + label.gray-base:before, form input[type="checkbox"].md-radio + label.gray-base:before, .mejs-container .mejs-controls .mejs-button button.gray-base, .friendship-dropdown.items-checked > li.active > a.gray-base:before, .opts-action-dropdown.items-checked > li.active > a.gray-base:before, .stars-rating:not(old) > label i.gray-base[class*=star], ul.social-box-icons > li .TPlikelink i.gray-base, .TPfavoritelink i.gray-base, .slick-slider-banner .gray-base.slick-prev:before, .slick-slider-banner .gray-base.slick-next:before, .slick-slider-text-btn .gray-base.slick-prev:before, .slick-slider-text-btn .gray-base.slick-next:before, #wrapper-land.wrapper-unisabana #main-land #unisabana-intro-section .through-box .gray-base.through-icon,
 .icon.gray-base,
 .gray-base[data-icon]:before {
-  color: #8E8E8E; }
+  color: #8D8D8D; }
 /* line 95, ../../resources/assets/sass/material/base/_icons.scss */
 .mdi.gray-light, .toggle-reveal-info + label.gray-light:before, .alert-box-tp > i.gray-light, .alert-box-tp i.gray-light.icon-alert, .notice-box-tp .gray-light.icon-alert, .notice-outline-tp .gray-light.icon-alert, .slick-browse .gray-light.slick-prev:before, .slick-browse .gray-light.slick-next:before, .slick-gallery .gray-light.slick-prev:before, .slick-gallery .gray-light.slick-next:before, .slick-tabs .gray-light.slick-prev:before, .slick-tabs .gray-light.slick-next:before, form input[type="radio"].filter-check + label.gray-light:before, form input[type="radio"].filter-radio + label.gray-light:before, form input[type="radio"].md-check + label.gray-light:before, form input[type="radio"].md-radio + label.gray-light:before, form input[type="checkbox"].filter-check + label.gray-light:before, form input[type="checkbox"].filter-radio + label.gray-light:before, form input[type="checkbox"].md-check + label.gray-light:before, form input[type="checkbox"].md-radio + label.gray-light:before, .mejs-container .mejs-controls .mejs-button button.gray-light, .friendship-dropdown.items-checked > li.active > a.gray-light:before, .opts-action-dropdown.items-checked > li.active > a.gray-light:before, .stars-rating:not(old) > label i.gray-light[class*=star], ul.social-box-icons > li .TPlikelink i.gray-light, .TPfavoritelink i.gray-light, .slick-slider-banner .gray-light.slick-prev:before, .slick-slider-banner .gray-light.slick-next:before, .slick-slider-text-btn .gray-light.slick-prev:before, .slick-slider-text-btn .gray-light.slick-next:before, #wrapper-land.wrapper-unisabana #main-land #unisabana-intro-section .through-box .gray-light.through-icon,
 .icon.gray-light,
@@ -28080,14 +28080,14 @@ span.linear-span {
 
 /* line 160, ../../resources/assets/sass/material/base/_vselectors.scss */
 .gray-base-text {
-  color: #8E8E8E !important; }
+  color: #8D8D8D !important; }
   /* line 162, ../../resources/assets/sass/material/base/_vselectors.scss */
   .gray-base-text * {
-    color: #8E8E8E; }
+    color: #8D8D8D; }
 
 /* line 166, ../../resources/assets/sass/material/base/_vselectors.scss */
 .gray-base-bg {
-  background-color: #8E8E8E !important; }
+  background-color: #8D8D8D !important; }
 
 /* line 170, ../../resources/assets/sass/material/base/_vselectors.scss */
 .gray-light-text {
@@ -28348,7 +28348,7 @@ hr.sky-blue {
   border-color: #3199D3; }
 /* line 48, ../../resources/assets/sass/material/base/_utilities.scss */
 hr.gray-base {
-  border-color: #8E8E8E; }
+  border-color: #8D8D8D; }
 /* line 51, ../../resources/assets/sass/material/base/_utilities.scss */
 hr.gray-light {
   border-color: #F7F7F7; }
@@ -28633,7 +28633,7 @@ hr.gray-dark {
     /* line 95, ../../resources/assets/sass/material/module/_icons.scss */
     .toggle-reveal-info + label.gray-base {
       color: #FFFFFF;
-      background-color: #8E8E8E; }
+      background-color: #8D8D8D; }
     /* line 99, ../../resources/assets/sass/material/module/_icons.scss */
     .toggle-reveal-info + label.gray-light {
       color: #FFFFFF;
@@ -28948,7 +28948,7 @@ hr.gray-dark {
   /* line 95, ../../resources/assets/sass/material/module/_icons.scss */
   .icon-circle.gray-base {
     color: #FFFFFF;
-    background-color: #8E8E8E; }
+    background-color: #8D8D8D; }
   /* line 99, ../../resources/assets/sass/material/module/_icons.scss */
   .icon-circle.gray-light {
     color: #FFFFFF;
@@ -29120,7 +29120,7 @@ hr.gray-dark {
   /* line 95, ../../resources/assets/sass/material/module/_icons.scss */
   .icon-circle-o.gray-base, .content-data-list ul.browse-list-piece .item-piece-list .list-icons-browse .gray-base.item-icon, .content-data-list ul.browse-list-piece .item-wrap-list .list-icons-browse .gray-base.item-icon {
     color: #FFFFFF;
-    background-color: #8E8E8E; }
+    background-color: #8D8D8D; }
   /* line 99, ../../resources/assets/sass/material/module/_icons.scss */
   .icon-circle-o.gray-light, .content-data-list ul.browse-list-piece .item-piece-list .list-icons-browse .gray-light.item-icon, .content-data-list ul.browse-list-piece .item-wrap-list .list-icons-browse .gray-light.item-icon {
     color: #FFFFFF;
@@ -29277,7 +29277,7 @@ hr.gray-dark {
   /* line 95, ../../resources/assets/sass/material/module/_icons.scss */
   .md-circle.gray-base {
     color: #FFFFFF;
-    background-color: #8E8E8E; }
+    background-color: #8D8D8D; }
   /* line 99, ../../resources/assets/sass/material/module/_icons.scss */
   .md-circle.gray-light {
     color: #FFFFFF;
@@ -29530,8 +29530,8 @@ hr.gray-dark {
     border-color: #888888; }
   /* line 479, ../../resources/assets/sass/material/module/_icons.scss */
   .circle-outline.gray-base, .content-data-list ul.browse-list-piece .item-piece-list:hover .list-icons-browse .gray-base.item-icon, .content-data-list ul.browse-list-piece .item-wrap-list:hover .list-icons-browse .gray-base.item-icon {
-    color: #8E8E8E;
-    border-color: #8E8E8E; }
+    color: #8D8D8D;
+    border-color: #8D8D8D; }
   /* line 483, ../../resources/assets/sass/material/module/_icons.scss */
   .circle-outline.gray-light, .content-data-list ul.browse-list-piece .item-piece-list:hover .list-icons-browse .gray-light.item-icon, .content-data-list ul.browse-list-piece .item-wrap-list:hover .list-icons-browse .gray-light.item-icon {
     color: #F7F7F7;
@@ -29692,7 +29692,7 @@ hr.gray-dark {
   height: auto;
   display: inline-block;
   line-height: 1;
-  color: #8E8E8E;
+  color: #8D8D8D;
   background-color: transparent;
   text-align: center;
   padding: 0.125rem;
@@ -29726,7 +29726,7 @@ hr.gray-dark {
     vertical-align: top; }
   /* line 59, ../../resources/assets/sass/material/module/_icons.scss */
   .action-hover-circle.white, .close-hover-circle.white {
-    color: #8E8E8E;
+    color: #8D8D8D;
     background-color: #FFFFFF; }
   /* line 63, ../../resources/assets/sass/material/module/_icons.scss */
   .action-hover-circle.success, .close-hover-circle.success {
@@ -29763,7 +29763,7 @@ hr.gray-dark {
   /* line 95, ../../resources/assets/sass/material/module/_icons.scss */
   .action-hover-circle.gray-base, .close-hover-circle.gray-base {
     color: #FFFFFF;
-    background-color: #8E8E8E; }
+    background-color: #8D8D8D; }
   /* line 99, ../../resources/assets/sass/material/module/_icons.scss */
   .action-hover-circle.gray-light, .close-hover-circle.gray-light {
     color: #FFFFFF;
@@ -29867,7 +29867,7 @@ hr.gray-dark {
     height: auto;
     display: inline-block;
     line-height: 1;
-    color: #8E8E8E;
+    color: #8D8D8D;
     background-color: #E5E5E5;
     text-align: center;
     -moz-border-radius: 50%;
@@ -34263,7 +34263,7 @@ img.no-image {
       height: 100%; }
     /* line 324, ../../resources/assets/sass/material/module/_modals.scss */
     .reveal-modal-form#modal-login .close-reveal-modal {
-      color: #8E8E8E; }
+      color: #8D8D8D; }
   /* line 330, ../../resources/assets/sass/material/module/_modals.scss */
   .reveal-modal-form#modal-base-create-entity {
     position: fixed;
@@ -44310,11 +44310,11 @@ ul.list-circles-entrepreneurship {
       content: "\F2FD"; }
   /* line 256, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-box-tp.gray-base {
-    background-color: #8E8E8E;
-    border-color: gray;
+    background-color: #8D8D8D;
+    border-color: #7f7f7f;
     color: #876d00;
     background-image: none;
-    background-color: #8E8E8E;
+    background-color: #8D8D8D;
     color: #FFFFFF; }
   /* line 262, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-box-tp.gray-light {
@@ -44327,7 +44327,7 @@ ul.list-circles-entrepreneurship {
   /* line 268, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-box-tp.gray-dark {
     background-color: #5c5c5c;
-    border-color: #535353;
+    border-color: #525252;
     color: #876d00;
     background-image: none;
     background-color: #5c5c5c;
@@ -44432,8 +44432,8 @@ ul.list-circles-entrepreneurship {
       content: "\F2FD"; }
   /* line 377, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-outline-tp.gray-base {
-    border-color: #8E8E8E;
-    color: #8E8E8E; }
+    border-color: #8D8D8D;
+    color: #8D8D8D; }
   /* line 381, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-outline-tp.gray-light {
     border-color: #F7F7F7;
@@ -44757,7 +44757,7 @@ form .terms-content label {
   width: auto; }
 /* line 500, ../../resources/assets/sass/material/module/_forms.scss */
 form input[type="radio"] + label, form input[type="checkbox"] + label {
-  color: #8E8E8E; }
+  color: #8D8D8D; }
 /* line 505, ../../resources/assets/sass/material/module/_forms.scss */
 form input[type="radio"].check-btn, form input[type="checkbox"].check-btn {
   position: absolute;
@@ -45271,7 +45271,7 @@ form input[type="radio"].filter-check, form input[type="radio"].filter-radio, fo
     cursor: pointer;
     margin: 0;
     width: auto;
-    color: #8E8E8E;
+    color: #8D8D8D;
     font-size: 0.9375rem;
     font-weight: 300; }
     /* line 672, ../../resources/assets/sass/material/module/_forms.scss */
@@ -46108,7 +46108,7 @@ ul.list-info-editing:not(:last-of-type) {
   .select2-container.select2 {
     margin: 0 0 15px 0;
     border: none;
-    border-bottom: 1px solid #8E8E8E;
+    border-bottom: 1px solid #8D8D8D;
     outline: none;
     -moz-border-radius: 0px;
     -webkit-border-radius: 0px;
@@ -46179,7 +46179,7 @@ ul.list-info-editing:not(:last-of-type) {
       margin-bottom: 0;
       background-color: transparent;
       border: none;
-      border-bottom: 1px solid #8E8E8E;
+      border-bottom: 1px solid #8D8D8D;
       outline: none;
       height: auto;
       width: 100%;
@@ -48522,7 +48522,7 @@ ul.post-social-shared {
     vertical-align: middle;
     float: none;
     line-height: 1;
-    color: #8E8E8E;
+    color: #8D8D8D;
     font-weight: 300;
     font-size: 0.8125rem; }
     /* line 430, ../../resources/assets/sass/material/base/_global.scss */
@@ -48545,7 +48545,7 @@ ul.social-box-icons {
     /* line 463, ../../resources/assets/sass/material/base/_global.scss */
     ul.social-box-icons > li a {
       display: inline-block;
-      color: #8E8E8E;
+      color: #8D8D8D;
       font-size: 0.75rem;
       margin: 0 !important;
       text-transform: none !important; }
@@ -48598,7 +48598,7 @@ ul.social-box-icons {
       background-color: #FFFFFF;
       border-color: #f2f2f2;
       color: #777777;
-      color: #8E8E8E; }
+      color: #8D8D8D; }
       /* line 163, ../../resources/assets/libs/foundation/scss/foundation/components/_buttons.scss */
       ul.social-box-icons > li .button:hover, ul.social-box-icons > li .button:focus, ul.social-box-icons > li button:hover, ul.social-box-icons > li button:focus {
         background-color: #FFFFFF; }
@@ -48686,7 +48686,7 @@ ul.social-box-icons {
     background-color: #FFFFFF;
     border-color: #f2f2f2;
     color: #777777;
-    color: #8E8E8E; }
+    color: #8D8D8D; }
     /* line 163, ../../resources/assets/libs/foundation/scss/foundation/components/_buttons.scss */
     .TPfavoritelink.button:hover, .TPfavoritelink.button:focus {
       background-color: #FFFFFF; }
@@ -49143,7 +49143,7 @@ ul.format-countdown > li {
     /* line 95, ../../resources/assets/sass/material/module/_icons.scss */
     .notify-quantity .quantity-value.gray-base {
       color: #FFFFFF;
-      background-color: #8E8E8E; }
+      background-color: #8D8D8D; }
     /* line 99, ../../resources/assets/sass/material/module/_icons.scss */
     .notify-quantity .quantity-value.gray-light {
       color: #FFFFFF;
@@ -52355,7 +52355,7 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
     #header-land ul.off-canvas-list > li label {
       display: block;
       padding: 0.5rem 0.9375rem;
-      color: #8E8E8E;
+      color: #8D8D8D;
       text-transform: uppercase;
       font-size: 0.9375rem;
       font-weight: 200;

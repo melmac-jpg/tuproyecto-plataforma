@@ -15,6 +15,7 @@ var runRealtime = !!(argv.realtime),
 
 // libs path
 var libsPath = './'+ elixir.config.assetsPath +'/libs';
+var modulesPath = './node_modules';
 // File paths to several assets are defined here.
 var PATHS = {
   sass: {
@@ -26,6 +27,7 @@ var PATHS = {
 			libsPath +'/'
   	],
   	app: [
+  	modulesPath + '/bootstrap-sass/assets/stylesheets/',
   		libsPath +'/foundation/scss/',
 			libsPath +'/Materialize/sass/',
 			libsPath +'/fontawesome/scss/',
@@ -107,6 +109,7 @@ var PATHS = {
 		 	libsPath +'/jquery-ui/ui/resizable.js',
 	 		libsPath +'/jquery-ui/ui/position.js',
 	 		libsPath +'/jquery-ui/ui/effect.js',
+	 		libsPath +'/jquery-ui/ui/tooltip.js',
 	 		libsPath +'/jquery-ui/ui/autocomplete.js',
 		 	libsPath +'/jquery-ui/ui/dialog.js',
 		 	libsPath +'/jquery-ui/ui/spinner.js',
@@ -697,7 +700,8 @@ var PATHS = {
 			libsPath +'/imagelightbox/src/imagelightbox.css',
 			libsPath +'/select2/dist/css/select2.css',
 			libsPath +'/nouislider/distribute/nouislider.css',
-			libsPath +'/Materialize/extras/noUiSlider/nouislider.css'
+			libsPath +'/Materialize/extras/noUiSlider/nouislider.css',
+			modulesPath + '/summernote/dist/summernote.css'
   	]
   },
 
@@ -713,6 +717,8 @@ PATHS.copy[libsPath +'/fontawesome/fonts/**'] = elixir.config.publicPath +'/buil
 PATHS.copy[libsPath +'/slick.js/slick/fonts/**'] = elixir.config.publicPath +'/build/css/fonts/';
 // move material design icons fonts to public/css/ directory
 PATHS.copy[libsPath +'/mdi/fonts/**'] = elixir.config.publicPath +'/build/css/fonts/';
+// move summernote fonts
+PATHS.copy[modulesPath + '/summernote/dist/font'] = elixir.config.publicPath +'/build/css/fonts/';
 
 // images
 // ------
