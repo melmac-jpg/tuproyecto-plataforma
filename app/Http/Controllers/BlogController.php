@@ -152,20 +152,24 @@ class BlogController extends Controller {
 
 				if(Input::has('state_article')){
 					switch (Input::get('state_article')) {
-						case 'pending':
-						// Valid publication
-						if(Input::has('add_request')){
-							$codigo_estado = Estado::getState('review');
-						}
+						case 'pending' || 'inactive':
+    						if(Input::has('add_request')){
+								if ( $article->isValidPublication($article->toArray()) ) {
+	    							$codigo_estado = Estado::getState('review');
+								}else{
+									DB::rollback();
+									return response()->json(['success' => false, 'errors' => $article->errors]);
+								}
+    						}
 						break;
 						case 'review':
-						if(Input::has('cancel_request')){
-							$codigo_estado = Estado::getState('pending');
-						}
+    						if(Input::has('cancel_request')){
+    							$codigo_estado = Estado::getState('pending');
+    						}
 						case 'published':
-						if(Input::has('finish_request')){
-							$codigo_estado = Estado::getState('pending');
-						}
+    						if(Input::has('finish_request')){
+    							$codigo_estado = Estado::getState('pending');
+    						}
 						break;
 					}
 

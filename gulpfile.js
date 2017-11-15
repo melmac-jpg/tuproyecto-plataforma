@@ -132,7 +132,8 @@ var PATHS = {
   		libsPath +'/foundation/js/foundation.js',
   		libsPath +'/moment/moment.js',
 		 	libsPath +'/moment/locale/es.js',
-		 	libsPath +'/jQuery.dotdotdot/src/jquery.dotdotdot.js'
+		 	libsPath +'/jQuery.dotdotdot/src/jquery.dotdotdot.js',
+		 	libsPath +'/datetimepicker/build/jquery.datetimepicker.full.js'
   	],
   	vendorApp: [
   		libsPath +'/jquery/dist/jquery.js',

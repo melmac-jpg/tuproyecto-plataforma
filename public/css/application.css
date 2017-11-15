@@ -51074,6 +51074,10 @@ ul.format-countdown > li {
 #main-wrap #course-wrapper ul.browse-list-learn .item-wrap-list .title-item-list {
   font-size: 0.875rem; }
 /* line 30, ../../resources/assets/sass/material/layout/sections/learn/_learn-main.scss */
+#main-wrap #course-wrapper ul.browse-list-learn .item-wrap-list .description-item-list {
+  height: 6.25rem;
+  overflow: hidden; }
+/* line 35, ../../resources/assets/sass/material/layout/sections/learn/_learn-main.scss */
 #main-wrap #course-wrapper ul.browse-list-learn .item-wrap-list .bottom-item-list {
   border-top: none; }
 
@@ -64269,18 +64273,19 @@ ul.format-countdown > li {
         color: #777777; }
       /* line 263, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
       #main-wrap #pricing-wrapper .pricing-ms-devices .accordion-pricing-plans .accordion-pricing-plans-item .accordion-plans-content-list .accordion-plans-content-item.accordion-icon.icon-close:after {
-        content: "\F156"; }
-      /* line 269, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
+        content: "\F156";
+        color: #DDDDDD; }
+      /* line 270, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
       #main-wrap #pricing-wrapper .pricing-ms-devices .accordion-pricing-plans .accordion-pricing-plans-item .accordion-plans-content-list .accordion-plans-content-item:nth-child(even) {
         background-color: #F7F7F7; }
-  /* line 276, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
+  /* line 277, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
   #main-wrap #pricing-wrapper .pricing-ms-devices .accordion-pricing-plans .accordion-pricing-plans-item .accordion-pricing-content {
     -webkit-bottom-left-radius: 4px;
     -webkit-bottom-right-radius: 4px;
     border-bottom-left-radius: 4px;
     border-bottom-right-radius: 4px; }
 @media only screen and (min-width: 64.0625em) {
-  /* line 284, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
+  /* line 285, ../../resources/assets/sass/material/layout/sections/payments/_pricing-main.scss */
   #main-wrap #pricing-wrapper .pricing-ms-devices {
     display: none; } }
 

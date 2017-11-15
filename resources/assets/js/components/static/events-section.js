@@ -4,7 +4,7 @@ import PropTypes from 'prop-types';
 import { bindActionCreators } from 'redux';
 import { connect } from 'react-redux';
 import tabulateByState from '../decorators/tabulateByState';
-import { withRouter } from 'react-router-dom';
+import { Link, withRouter } from 'react-router-dom';
 import laroute from '../../helpers/laroute';
 import { actionCreators } from '../../stores/event';
 import Misc from '../../helpers/misc';
@@ -51,10 +51,18 @@ const EventsSection = ({ results, isLoading }) => (
                     <a href={Misc.urlFull(laroute.route('calendario.index'))}>Ver más</a>
                 </li>
                 {/*<li className="text-right">
-                    <a className="button xtiny inst-secondary-outline radius btn-lowerc btn-clean-margin">
+                    <Link
+                        to={{
+                            pathname: `/comunidad/${ch.urlCanal}`,
+                            state: {
+                                channel: ch.urlCanal,
+                                codChannel: ch.codigoCanal
+                            }
+                        }}
+                        className="button xtiny inst-secondary-outline radius btn-lowerc btn-clean-margin">
                         <i className="mdi mdi-plus mdi-14 vcenter icon-btn"></i>
                         Crear
-                    </a>
+                    </Link>
                 </li>*/}
             </ul>
         </div>

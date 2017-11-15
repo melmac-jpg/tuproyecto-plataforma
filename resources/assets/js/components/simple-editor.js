@@ -97,7 +97,7 @@ class SimpleEditor extends Component {
                         options={options}
                         onChange={this.handleChange}
                     />
-                    <input type="hidden" name={this.props.name} value={this.state.value} />
+                    <input type="hidden" name={this.props.name} value={this.state.value} required />
                     {/*<div className="col-md-6">
                         <div className="panel-content radius" dangerouslySetInnerHTML={{ __html: this.state.value }} />
                     </div>*/}

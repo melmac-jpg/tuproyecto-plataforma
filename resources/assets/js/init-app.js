@@ -31,7 +31,7 @@ if(typeof window !== 'undefined') {
     require('../libs/select2/dist/js/i18n/es.js');
 
     // datetimepicker
-    require('../libs/datetimepicker/build/jquery.datetimepicker.full.js')(jQuery);
+    // require('../libs/datetimepicker/build/jquery.datetimepicker.full.js')(jQuery);
 }
 
 // wnumb

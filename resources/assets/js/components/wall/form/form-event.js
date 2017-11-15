@@ -51,8 +51,9 @@ class FormEvent extends Component {
         e.preventDefault();
 
         this.props.storeEntry(this.nodeForm.id, {
-            [this.nodeTxt.name]: this.parsedContent,
-            url_canal: this.props.channelUrl === 'general' ? '' : this.props.channelUrl
+            url_canal: this.props.channelUrl === 'general' ? '' : this.props.channelUrl,
+            type: 'event',
+            action: 'wall'
         });
 
         this.props.onClose();
@@ -61,11 +62,11 @@ class FormEvent extends Component {
     assignPlugins() {
         const $nodeForm = $(this.nodeForm);
 
-        $nodeForm.find('select').each(function(index, el) {
+        $nodeForm.find('select').each((index, el) => {
             select2Trigger(el);
         });
 
-        $nodeForm.find('.datetimepk').each(function(index, el) {
+        $nodeForm.find('.datetimepk').each((index, el) => {
             datepickerTrigger(el);
         });
     }
@@ -73,14 +74,14 @@ class FormEvent extends Component {
     unassignPlugins() {
         const $nodeForm = $(this.nodeForm);
 
-        $nodeForm.find('select').each(function(index, el) {
+        $nodeForm.find('select').each((index, el) => {
             if( typeof $(el).data('select2') !== 'undefined' ) {
                 $(el).select2('destroy');
                 $(el).off('select2');
             }
         });
 
-        $nodeForm.find('.datetimepk').each(function(index, el) {
+        $nodeForm.find('.datetimepk').each((index, el) => {
             if( typeof $(el).data('xdsoft_datetimepicker') !== 'undefined' ) {
                 $(el).datetimepicker('destroy');
             }
@@ -97,39 +98,37 @@ class FormEvent extends Component {
                         <TopFormPublish handleClose={this.handleClose} type="event" />
                         <div className="row">
                             <div className="small-12 columns input-field">
-                                <input type="text" name="titulo_evento" id="titulo_evento" required={true} />
-                                <label htmlFor="titulo_evento">Titulo del evento</label>
+                                <input type="text" name="nombre_evento" id="nombre_evento" required />
+                                <label htmlFor="nombre_evento">Titulo del evento</label>
                             </div>
                         </div>
 
                         <div className="row">
                             <div className="small-12 tablet-6 columns input-field">
-                                <input type="text" name="fecha_inicio" id="fecha_inicio" className="datetimepk" />
-                                <label htmlFor="fecha_inicio">Fecha inicio</label>
+                                <input type="text" name="fecha_inicio" id="fecha_inicio" className="datetimepk" required />
+                                <label htmlFor="fecha_inicio" className="active">Fecha inicio</label>
                             </div>
                             <div className="small-12 tablet-6 columns input-field">
                                 <input type="text" name="fecha_fin" id="fecha_fin" className="datetimepk" />
-                                <label htmlFor="fecha_fin">Fecha fin</label>
+                                <label htmlFor="fecha_fin" className="active">Fecha fin</label>
                             </div>
                         </div>
 
                         <div className="row">
                             <div className="small-12 columns input-field">
-                                <select name="tipo_evento" className="browser-default choice-select" placeholder="Tipo de evento" data-placeholder="Tipo de evento" defaultValue="">
+                                <select name="codigo_tipo_evento" className="browser-default choice-select" placeholder="Tipo de evento" data-placeholder="Tipo de evento" defaultValue="">
                                     <option></option>
-                                    { Object.keys(eventTypes).forEach((et, indx) => (
-                                        <option value={et.codigoTipoEvento}>
-                                            {et.nombreTipoEvento}
-                                        </option>
+                                    { eventTypes.map((et, k) => (
+                                        <option value={et.codigoTipoEvento}>{ et.nombreTipoEvento }</option>
                                     )) }
                                 </select>
                             </div>
                         </div>
 
                         <div className="row">
-                            <div className="small-12 columns input-field">
+                            <div className="small-12 tablet-6 columns input-field">
                                 <select
-                                    name="ciudad"
+                                    name="codigo_ciudad"
                                     className="browser-default choice-select-autocomplete"
                                     data-ajax--url={ Misc.urlFull(laroute.route('ciudades.index')) }
                                     placeholder="Ciudad"
@@ -139,12 +138,16 @@ class FormEvent extends Component {
                                     <option></option>
                                 </select>
                             </div>
+                            <div className="small-12 tablet-6 columns input-field">
+                                <input type="text" name="lugar_evento" id="lugar_evento" required />
+                                <label htmlFor="lugar_evento">Lugar del evento</label>
+                            </div>
                         </div>
 
                         <div className="row">
                             <div className="small-12 columns">
                                 <NoSSR onSSR={<p>Cargando editor...</p>}>
-                                    <SimpleEditor name="contenido_texto" formCreate="#form_publish_event" placeholder="Descripción del evento" />
+                                    <SimpleEditor name="descripcion_evento" formCreate="#form_publish_event" placeholder="Descripción del evento" />
                                 </NoSSR>
                             </div>
                         </div>
@@ -170,12 +173,12 @@ FormEvent.propTypes = {
     storeEntry: PropTypes.func.isRequired,
     channelUrl: PropTypes.string.isRequired,
     onClose: PropTypes.func,
-    eventTypes: PropTypes.object
+    eventTypes: PropTypes.array
 };
 
 FormEvent.defaultProps = {
     channelUrl: '',
-    eventTypes: {}
+    eventTypes: []
 };
 
 const mapStateToProps = state => ({
