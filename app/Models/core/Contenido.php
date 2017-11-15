@@ -7,7 +7,7 @@ use App\Models;
 
 use TuProyecto;
 
-use DB, Input, Auth, Cookie;
+use DB, Input, Auth, Cookie, Validator;
 
 class Contenido extends Model {
 
@@ -22,6 +22,33 @@ class Contenido extends Model {
 
 	public $timestamps = false;
 
+	/**
+     * The attributes that are mass assignable.
+     *
+     * @var array
+     */
+	protected $fillable = ['codigo_institucion', 'codigo_usuario', 'nombre_contenido', 'resumen_contenido', 'texto_contenido', 'imagen_contenido', 'fuente_contenido', 'privacidad_contenido', 'landing_contenido'];
+
+	/**
+	* Valid create content.
+	*/
+	public function isValid($data)
+	{
+		$rules = [
+			'nombre_contenido'		=> 'required',
+			'resumen_contenido'		=> 'required|max:200',
+			'imagen_contenido' 		=> 'required',
+            'codigo_tipo_cont_institucion'	=> 'required'
+		];
+
+		$validator = Validator::make($data, $rules);
+		if ($validator->passes()) {
+			return true;
+		}
+		$this->errors = $validator->errors();
+		return false;
+	}
+
 	public static function getPrivacy($privacy)
 	{
 		switch ($privacy) :
@@ -31,17 +58,29 @@ class Contenido extends Model {
 		endswitch;
 	}
 
+	/**
+	 * SQL used to validate the state of article.
+	 *
+	 * @var string
+	 */
+	public static $raw_article = '(CASE
+			WHEN (COALESCE(contenido_institucion.codigo_estado, 0) = 8)  THEN \'published\'
+			WHEN (COALESCE(contenido_institucion.codigo_estado, 0) = 14) THEN \'pending\'
+			WHEN (COALESCE(contenido_institucion.codigo_estado, 0) = 2)  THEN \'review\'
+		END)';
+
 	public static function getArticle($article)
 	{
 		$query = Contenido::query();
 		$query->select('contenido.*', 'tipo_contenido_insti.codigo_tipo_contenido','tipo_contenido.nombre_tipo_contenido', 'url_tipo_contenido', 'nickname_usuario', 'imagen_usuario',
-			DB::raw("(CASE usuario.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE nombre_usuario END) as nombre_usuario")
+			DB::raw("(CASE usuario.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE nombre_usuario END) as nombre_usuario"),
+			(Auth::check() ? DB::raw(sprintf('%s %s', Contenido::$raw_article, 'as state_article')) : DB::raw('\'\' as state_article'))
 		);
 
 		$query->join('core.contenido_institucion', function($join) {
        		$join->on('contenido.codigo_contenido', '=', 'contenido_institucion.codigo_contenido')
-				->where('contenido_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
-				->where('contenido_institucion.codigo_estado', '=', Estado::getState('active'));
+				->where('contenido_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
+				// ->where('contenido_institucion.codigo_estado', '=', Estado::getState('active'));
       	});
 
 		$query->join('param.tipo_contenido_insti', function($join) {
@@ -62,7 +101,8 @@ class Contenido extends Model {
 	public static function getLastArticles($landing = false, $limit = 6)
 	{
 		$query = Contenido::query();
-		$query->select('contenido.codigo_contenido', 'nombre_contenido', 'imagen_contenido', 'resumen_contenido', 'url_contenido', 'tipo_contenido.nombre_tipo_contenido','url_tipo_contenido','fecha_contenido','texto_contenido','contador_like','contador_comentario','contenido.codigo_usuario');
+		$query->select('contenido.codigo_contenido', 'nombre_contenido', 'imagen_contenido', 'resumen_contenido', 'url_contenido', 'tipo_contenido.nombre_tipo_contenido', 'url_tipo_contenido', 'fecha_contenido', 'texto_contenido', 'contador_like', 'contador_comentario', 'contenido.codigo_usuario',
+		(Auth::check() ? DB::raw(sprintf('%s %s', Contenido::$raw_article, 'as state_article')) : DB::raw('\'\' as state_article')));
 
 		$query->join('core.contenido_institucion', function($join) {
        		$join->on('contenido.codigo_contenido', '=', 'contenido_institucion.codigo_contenido')
@@ -76,7 +116,7 @@ class Contenido extends Model {
                 ->where('tipo_contenido_insti.codigo_estado', '=', Estado::getState('active'));
         });
     	$query->join('core.tipo_contenido', 'tipo_contenido_insti.codigo_tipo_contenido', '=', 'tipo_contenido.codigo_tipo_contenido');
-		$query->where('contenido.codigo_estado', Estado::getState('active'));
+		// $query->where('contenido.codigo_estado', Estado::getState('active'));
 
 
 		if($landing) {
@@ -97,7 +137,8 @@ class Contenido extends Model {
 		$query->select('contenido.codigo_contenido', 'tipo_contenido.codigo_tipo_contenido', 'nombre_contenido','resumen_contenido', 'texto_contenido', 'imagen_contenido','contenido.codigo_usuario',
 			'url_contenido','url_tipo_contenido','fecha_contenido', 'contador_like', 'contador_comentario', 'imagen_usuario', 'nickname_usuario',
 			DB::raw("(CASE usuario.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE nombre_usuario END) as nombre_usuario"),
-			DB::raw('(COALESCE(contenido.contador_like, 0) + ( COALESCE(contenido.contador_comentario,0)/5 )) as important')
+			DB::raw('(COALESCE(contenido.contador_like, 0) + ( COALESCE(contenido.contador_comentario,0)/5 )) as important'),
+			(Auth::check() ? DB::raw(sprintf('%s %s', Contenido::$raw_article, 'as state_article')) : DB::raw('\'\' as state_article'))
 		);
 
 		$query->join('core.contenido_institucion', function($join) {
@@ -117,7 +158,7 @@ class Contenido extends Model {
 		$query->leftJoin('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario');
 
 
-		$query->where('contenido.codigo_estado', '=', Estado::getState('active'));
+		// $query->where('contenido.codigo_estado', '=', Estado::getState('active'));
 
 		if(Input::has('category')) {
 			$category = Input::get('category');
@@ -237,6 +278,8 @@ class Contenido extends Model {
 		$object->url_tipo_contenido = $article->categoria->url_tipo_contenido;
 		$object->nombre_tipo_contenido = $article->categoria->nombre_tipo_contenido;
 		$object->time_ago = TuProyecto::timeAgo($article->fecha_contenido, $article->hora_contenido);
+		$object->owner = (Auth::check() && Auth::user()->codigo_usuario == $article->codigo_usuario) ? true : false;
+		$object->state_article = $article->state_article;
 
 		$object->contador_like = $article->contador_like;
 		$object->contador_comentario = $article->contador_comentario;
@@ -266,4 +309,12 @@ class Contenido extends Model {
     {
         return $this->hasOne('App\TipoContenido','codigo_tipo_contenido','codigo_tipo_contenido');
     }
+
+	/**
+	 * Get the institutions content for the blog post.
+	 */
+	public function institutions()
+	{
+		return $this->hasMany('App\ContenidoInstitucion', 'codigo_contenido', 'codigo_contenido');
+	}
 }
