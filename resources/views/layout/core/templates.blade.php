@@ -1100,56 +1100,32 @@
 			<% if( !_.isUndefined(state_article) && !_.isNull(state_article) ){ %>
 				<% if(state_article == 'review'){ %>
 					<li>
-						<!-- <div class="row"> -->
-						<% if( !_.isUndefined(type_action) && type_action.toLowerCase() == 'state' ) { %>
-							<div class="mobile-4 small-4 tablet-4 columns">
-								<a class="action-state-drop text-mdi lighter-text" data-dropdown="drop-opts-review-<%- url_contenido %>" aria-controls="drop-opts-review-<%- url_contenido %>">
-									<i class="mdi mdi-clock mdi-21 icon-drop icon-left"></i>
-									<span>Por aprobación</span>
-									<i class="mdi mdi-menu-down mdi-21 icon-drop icon-right"></i>
-								</a>
+						<div class="row">
+							<div class="mobile-12 small-4 tablet-4 columns end">
+								<a class="button xmedium expand sky-blue radius btn-shadow btn-lowerc btn-clean-margin dropdown" data-dropdown="drop-opts-review-<%- url_contenido %>" aria-controls="drop-opts-review-<%- url_contenido %>" data-options="is_hover:true;">Por aprobación</a>
 							</div>
-							<!-- </div> -->
-						<% }else { %>
-							<div class="row">
-								<div class="mobile-12 small-4 tablet-4 columns end">
-									<a class="button xmedium expand sky-blue radius btn-shadow btn-lowerc btn-clean-margin dropdown" data-dropdown="drop-opts-review-<%- url_contenido %>" aria-controls="drop-opts-review-<%- url_contenido %>" data-options="is_hover:true;">Por aprobación</a>
-								</div>
-								<div class="mobile-12 small-8 tablet-8 columns">
-									<ul class="inline-list-grid align-top">
-										<li class="has-image">
-											<i class="mdi mdi-clock mdi-42"></i>
-										</li>
-										<li>
-											<span class="dark-text bold-text text-md">Publicación de artículo en proceso de aprobación</span>
-											<br/>
-											<span class="text-md">Esta es una vista previa de la publicación de tu artículo. Tu publicación estará lista después de un proceso de aprobación.
-											</span>
-										</li>
-									</ul>
-								</div>
+							<div class="mobile-12 small-8 tablet-8 columns">
+								<ul class="inline-list-grid align-top">
+									<li class="has-image">
+										<i class="mdi mdi-clock mdi-42"></i>
+									</li>
+									<li>
+										<span class="dark-text bold-text text-md">Publicación de artículo en proceso de aprobación</span>
+										<br/>
+										<span class="text-md">Esta es una vista previa de la publicación de tu artículo. Tu publicación estará lista después de un proceso de aprobación.
+										</span>
+									</li>
+								</ul>
 							</div>
-						<% } %>
+						</div>
 						<ul id="drop-opts-review-<%- url_contenido %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
-							<% if( !_.isUndefined(type_action) && type_action.toLowerCase() == 'state' ) { %>
-								<li>
-									<a href="#" class="edit-article">Editar</a>
-								</li>
-							<% } %>
 							<li>
 								<a href="#" class="cancel-request-article">Cancelar Solicitud</a>
 							</li>
 						</ul>
 					</li>
-				<% }else if(state_article == 'pending'){ %>
+				<% }else if( state_article == 'pending' || state_article == 'inactive' ){ %>
 					<li>
-					<% if( !_.isUndefined(type_action) && type_action.toLowerCase() == 'state' ) { %>
-						<a class="action-state-drop text-mdi lighter-text" data-dropdown="drop-opts-pending-<%- url_contenido %>" aria-controls="drop-opts-pending-<%- url_contenido %>">
-							<i class="mdi mdi-content-save mdi-21 icon-drop icon-left"></i>
-							<span>Guardado</span>
-							<i class="mdi mdi-menu-down mdi-21 icon-drop icon-right"></i>
-						</a>
-					<% }else { %>
 						<div class="row">
 							<div class="mobile-12 small-4 tablet-4 columns">
 								<a class="button xmedium expand sky-blue radius btn-shadow btn-lowerc btn-clean-margin dropdown" data-dropdown="drop-opts-pending-<%- url_contenido %>" aria-controls="drop-opts-pending-<%- url_contenido %>" data-options="is_hover:false;align:bottom">Guardado</a>
@@ -1168,13 +1144,7 @@
 								</ul>
 							</div>
 						</div>
-					<% } %>
 						<ul id="drop-opts-pending-<%- url_contenido %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
-							<% if( !_.isUndefined(type_action) && type_action.toLowerCase() == 'state' ) { %>
-								<li>
-									<a href="#" class="edit-article">Editar</a>
-								</li>
-							<% } %>
 							<li>
 								<a href="#" class="add-request-article">Solicitar Publicación</a>
 							</li>
@@ -1182,43 +1152,29 @@
 					</li>
 				<% }else{ %>
 					<li>
-						<% if( !_.isUndefined(type_action) && type_action.toLowerCase() == 'state' ) { %>
-							<ul class="inline-list-grid align-center no-bullet">
-								<li>
-									<span class="action-state-drop text-mdi lighter-text light-text">
-										<i class="mdi mdi-check mdi-21 icon-drop icon-left"></i>
-										<span>Publicado</span>
-									</span>
-								</li>
-								<li>
-									<a href="#" class="right button tiny inst-secondary-outline btn-lowerc radius edit-article btn-clean-margin is-hovered">Editar</a>
-								</li>
-							</ul>
-						<% }else { %>
-							<div class="row">
-								<div class="mobile-12 small-4 tablet-4 columns">
-									<a class="button xmedium expand sky-blue radius btn-shadow btn-lowerc btn-clean-margin dropdown" data-dropdown="drop-opts-finish-<%- url_contenido %>" aria-controls="drop-opts-finish-<%- url_contenido %>" data-options="is_hover:true;">Artículo publicado</a>
-								</div>
-								<div class="mobile-12 small-8 tablet-8 columns">
-									<ul id="drop-opts-finish-<%- url_contenido %>" data-dropdown-content class="friendship-dropdown radius inline-list-grid align-top" aria-hidden="true">
-										<li>
-											<a href="#" class="finish-article">Terminar Publicación</a>
-										</li>
-									</ul>
-									<ul class="inline-list-grid align-top">
-										<li class="has-image">
-											<i class="mdi mdi-check mdi-42"></i>
-										</li>
-										<li>
-											<span class="dark-text bold-text text-md">Artículo publicado</span>
-											<br/>
-											<span class="text-md">Para editar tu artículo primero debes terminar la publicación, una vez guardes tus cambios debes solicitar de nuevo su publicación.
-											</span>
-										</li>
-									</ul>
-								</div>
+						<div class="row">
+							<div class="mobile-12 small-4 tablet-4 columns">
+								<a class="button xmedium expand sky-blue radius btn-shadow btn-lowerc btn-clean-margin dropdown" data-dropdown="drop-opts-finish-<%- url_contenido %>" aria-controls="drop-opts-finish-<%- url_contenido %>" data-options="is_hover:true;">Artículo publicado</a>
 							</div>
-						<% } %>
+							<div class="mobile-12 small-8 tablet-8 columns">
+								<ul id="drop-opts-finish-<%- url_contenido %>" data-dropdown-content class="friendship-dropdown radius inline-list-grid align-top" aria-hidden="true">
+									<li>
+										<a href="#" class="finish-article">Terminar Publicación</a>
+									</li>
+								</ul>
+								<ul class="inline-list-grid align-top">
+									<li class="has-image">
+										<i class="mdi mdi-check mdi-42"></i>
+									</li>
+									<li>
+										<span class="dark-text bold-text text-md">Artículo publicado</span>
+										<br/>
+										<span class="text-md">Para editar tu artículo primero debes terminar la publicación, una vez guardes tus cambios debes solicitar de nuevo su publicación.
+										</span>
+									</li>
+								</ul>
+							</div>
+						</div>
 					</li>
 				<% }%>
 			<% } %>
