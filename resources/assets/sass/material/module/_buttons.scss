@@ -10,7 +10,7 @@ $box-shadow-button: 0px 3px 6px rgba($black, .3) !default;
 $box-shadow-button-active: 0px 3px 12px rgba($black, .3) !default;
 
 @if $include-html-button-classes {
-	button, .button {
+	button:not(.btn), .button {
 		// Foundation's styles
 		@include button-base;
     @include button-size;
@@ -211,7 +211,7 @@ $box-shadow-button-active: 0px 3px 12px rgba($black, .3) !default;
   button::-moz-focus-inner {border:0; padding:0;}
 
   @media #{$medium-up} {
-    button, .button {
+    button:not(.btn), .button {
       @include button-base($style:false, $display:inline-block);
       @include button-size($padding:false, $full-width:false);
     }

@@ -19,17 +19,25 @@ const Foundation = global && global.Foundation ? require('foundation') : null;
 
 // inputmask
 let Inputmask = null;
+
 if(typeof window !== 'undefined') {
     require('../libs/inputmask/dist/inputmask/inputmask.extensions.js');
     require('../libs/inputmask/dist/inputmask/inputmask.numeric.extensions.js');
     Inputmask = require('../libs/inputmask/dist/inputmask/inputmask.phone.extensions.js');
     require('../libs/inputmask/dist/inputmask/jquery.inputmask.js');
+
+    // select2
+    require('../libs/select2/dist/js/select2.js');
+    require('../libs/select2/dist/js/i18n/es.js');
+
+    // datetimepicker
+    // require('../libs/datetimepicker/build/jquery.datetimepicker.full.js')(jQuery);
 }
 
 // wnumb
 const wNumb = require('../libs/wnumb/wNumb.js');
 
-// moment
+// moment.js
 const es = require('moment/locale/es.js');
 const moment = require('moment');
 
@@ -50,6 +58,8 @@ const initApp = module.exports = exports = function () {
 
     initConfigForm();
     configInputMask();
+    select2Trigger();
+    datepickerTrigger();
     (new InitAnimated()).initialize();
 };
 // initialize methods immediately
@@ -65,14 +75,14 @@ const initApp = module.exports = exports = function () {
 }).call(this);
 
 // config formatting functions
-exports.copCurrencyF = wNumb({
+const copCurrencyF = module.exports.copCurrencyF = wNumb({
     mark: ',',
     thousand: '.',
     decimals: 0,
     prefix: '$',
     negativeBefore: '- '
 });
-exports.dolarCurrencyF = wNumb({
+const dolarCurrencyF = module.exports.dolarCurrencyF = wNumb({
     mark: '.',
     thousand: ',',
     decimals: 0,
@@ -787,4 +797,172 @@ function configGlobalize () {
     Globalize.loadMessages( require('../../lang/es/messages.json') );
 
     Globalize.locale( locale );
+}
+
+/**
+* init select2 plugin
+*/
+const select2Trigger = module.exports.select2Trigger = function(element) {
+    let config = {
+        '.choice-select' : { language:"es", placeholder:'Seleccione una opción' },
+        '.choice-select-deselect'  : { language:"es", placeholder:'Seleccione una opción', allowClear: true },
+        '.choice-select-nosearch' : { language:"es", placeholder:'Seleccione una opción', minimumResultsForSearch: Infinity },
+        '.choice-select-deselect-nosearch' : {
+            language:"es",
+            placeholder:'Seleccione una opción',
+            allowClear: true,
+            minimumResultsForSearch: Infinity
+        },
+        '.choice-select-no-single' : {},
+        '.choice-select-multiple': {},
+        '.choice-select-autocomplete': {
+            language: "es",
+            allowClear: true,
+            placeholder:'Seleccione una opción',
+            ajax: {
+                delay: 250,
+                data: function (params) {
+
+                    return {
+                        q: params.term,
+                        page: params.page,
+                        dep: $(this).data('department') ? $(this).data('department') : false,
+                        department: $('#department').find(":selected").val()
+                    };
+                },
+                processResults: function (data, params) {
+                    params.page = params.page || 1;
+
+                    return {
+                        results: data,
+                        pagination: {
+                            more: (params.page * 30) < data.total_count
+                        }
+                    };
+                },
+                escapeMarkup: function (markup) { return markup; },
+                cache: false,
+                minimumInputLength: 1
+            }
+        }
+    };
+
+    // Instance selects to choice plugin
+    for(var selector in config) {
+        var $selector = $(element).length ? $(element).filter(selector) : $(selector);
+
+        $selector.each(function(index, el) {
+            var $el = $(el);
+
+            if( $el.data('select2') == undefined ) {
+                $el.select2(config[selector]);
+
+                $el.on('select2:open', function (evt) {
+                    var elSelect = $(evt.target);
+                    var w = elSelect.next('.select2-container').css('width');
+
+                    $('.select2-dropdown').css('min-width', w);
+                });
+
+                // set default option
+                if(selector == '.choice-select-autocomplete') {
+
+                    var initialId = $el.data('initial-value');
+                    var $option = null;
+
+                    if(initialId) {
+                        var ajaxOptions = $el.data('select2').dataAdapter.ajaxOptions;
+
+                        $option = $('<option selected>Loading...</option>').val(initialId);
+                        $el.append($option).trigger('change.select2');
+
+                        $.get( ajaxOptions.url, {dataId:initialId}, function(data) {
+                            $option.text(data[0].text).val(data[0].id);
+                            $option.removeData();
+                            $el.trigger('change.select2');
+                        });
+                    }
+
+                    $el.off('select2:unselect')
+                    $el.on('select2:unselect', function (event) {
+                        var $option = $('<option value="" selected></option>');
+                        var $selected = $(event.target);
+
+                        $selected.find('option:selected')
+                        .remove()
+                        .end()
+                        .append($option)
+                        .trigger('change.select2');
+                    });
+                }
+            }
+        });
+    }
+}
+
+/**
+* Trigger foundation datepicker plugin
+*/
+const datepickerTrigger = module.exports.datepickerTrigger = function(element) {
+
+    var config = {
+        '.fdatepicker' : {
+            language: 'es',
+            format: 'yyyy-mm-dd'
+        }
+    };
+
+    var configTp = {
+        '.datetimepk': {
+            lang: 'es',
+            timepicker: true,
+            format: 'Y-m-d H:i',
+            step: 30,
+            mask: '9999-19-39 29:59',
+            scrollInput: false
+        },
+        '.datepk': {
+            lang: 'es',
+            timepicker: false,
+            format: 'Y-m-d',
+            step: 30,
+            mask: '9999-19-39',
+            scrollInput: false
+        },
+        '.datebeforepk': {
+            lang: 'es',
+            timepicker: false,
+            format: 'Y-m-d',
+            step: 30,
+            mask: '9999-19-39',
+            scrollInput: false,
+            maxDate: new Date()
+        }
+    }
+
+    // set foundation datapicker
+    for (var selector in config){
+        var $selector = $(element).length ? $(element).filter(selector) : $(selector);
+
+        $selector.each(function(index, el) {
+            var $el = $(el);
+
+            if( $el.data('datepicker') == undefined ){
+                $el.fdatepicker(config[selector]);
+            }
+        });
+    }
+
+    // set jQuery datetimepicker
+    for (var selector in configTp){
+        var $selector = $(element).length ? $(element).filter(selector) : $(selector);
+
+        $selector.each(function(index, el) {
+            var $el = $(el);
+
+            if( $el.data('xdsoft_datetimepicker') == undefined ){
+                $el.datetimepicker(configTp[selector]);
+            }
+        });
+    }
 }

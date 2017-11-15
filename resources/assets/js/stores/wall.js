@@ -62,12 +62,12 @@ const { CREATE_ENTRY_REQUEST, CREATE_ENTRY_SUCCESS, CREATE_ENTRY_FAILURE } = act
  * @return action Object
  */
 const createEntry = (data = {}, params = {}) => {
-    const { csrftoken, ...restData } = data;
+    const { csrftoken, endpoint, ...restData } = data;
 
     return {
         [CALL_API]: {
             types: [CREATE_ENTRY_REQUEST, CREATE_ENTRY_SUCCESS, CREATE_ENTRY_FAILURE],
-            endpoint: laroute.route('comunidad.index', {...params}),
+            endpoint: laroute.route( endpoint || 'comunidad.index', {...params}),
             data: restData,
             meta: {
                 method:'post',
@@ -128,12 +128,21 @@ export const actionCreators = {
             };
         });
     },
-    storeEntry: (nameForm, data) => (dispatch, getState) => {
+    storeEntry: (nameForm, data = {type:''}) => (dispatch, getState) => {
         const { form, session } = getState();
+        let endpoint = '';
+
+        switch(data.type) {
+            case 'event':
+                endpoint = 'calendario.evento.store';
+                break;
+            default: endpoint = 'comunidad.index';
+        }
 
         const promise = dispatch(createEntry({
             'csrftoken': session.csrftoken,
             '_token': session.csrftoken,
+            endpoint,
             ...form[nameForm],
             ...data
         }));
@@ -179,7 +188,7 @@ export const recipeEntries = createPaginator({
     listId: LIST_ID,
     fetch: actionCreators.loadEntries,
     initialSettings: {
-        pageSize: 15
+        pageSize: 20
     },
     pageParams: {
         idProps: 'codigoMuro'

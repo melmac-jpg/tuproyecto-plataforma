@@ -1,12 +1,14 @@
+// resources/assets/js/components/wall/form/form-post.js
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { bindActionCreators } from 'redux';
 import { actionCreators } from '../../../stores/wall';
-import Misc, { strToNickname } from '../../../helpers/misc';
+import Misc from '../../../helpers/misc';
 
 // app components
 import Form from '../../containers/form';
+import TopFormPublish from './top-form-publish';
 
 class FormPost extends Component {
     constructor(props) {
@@ -19,10 +21,6 @@ class FormPost extends Component {
         this.handleClose = this.handleClose.bind(this);
         this.handleChange = this.handleChange.bind(this);
         this.handleSubmit = this.handleSubmit.bind(this);
-    }
-
-    componentDidMount() {
-        $(document).foundation('tooltip', 'reflow');
     }
 
     handleClose(e) {
@@ -60,40 +58,13 @@ class FormPost extends Component {
     }
 
     render() {
-        const { style, ownerData } = this.props;
+        const { style } = this.props;
 
         return(
             <Form id="form_publish_post" onSubmit={this.handleSubmit} onChange={this.handleChange} formRef={node => { this.nodeForm = node; }} style={style}>
                 <div className="card-form" style={{ marginTop: 0 }}>
                     <div className="card-content">
-                        <div className="row">
-                            <div className="mobile-6 columns">
-                                <ul className="inline-list-grid align-center gray-dark-text">
-                                    <li className="has-image">
-                                        <img src={ownerData.imagenUsuario} alt={strToNickname(ownerData.nicknameUsuario)} className="rounded-img size40" />
-                                    </li>
-                                    <li>
-                                        <span className="text-md">{ownerData.nombreUsuario}</span>
-                                    </li>
-                                </ul>
-                            </div>
-                            <div className="mobile-6 columns">
-                                <ul className="inline-list-grid align-center text-right">
-                                    <li>
-                                        <span data-tooltip aria-haspopup="true" className="action-hover-circle tiny icon-18 tip-top radius" title="Post">
-                                            <i className="mdi mdi-pin"></i>
-                                        </span>
-                                    </li>
-                                    <li className="has-image">
-                                        <a href="#" title="cerrar" onClick={this.handleClose}>
-                                            <span className="action-hover-circle tiny icon-18">
-                                                <i className="mdi mdi-close"></i>
-                                            </span>
-                                        </a>
-                                    </li>
-                                </ul>
-                            </div>
-                        </div>
+                        <TopFormPublish handleClose={this.handleClose} type="post" />
                         <div className="row">
                             <div className="small-12 columns">
                                 <div className="textarea-panel">
@@ -120,18 +91,14 @@ class FormPost extends Component {
 
 FormPost.propTypes = {
     storeEntry: PropTypes.func.isRequired,
-    onClose: PropTypes.func,
-    channelUrl: PropTypes.string
+    channelUrl: PropTypes.string.isRequired,
+    onClose: PropTypes.func
 };
 
 FormPost.defaultProps = {
     channelUrl: ''
 };
 
-const mapStateToProps = state => ({
-    ownerData: state.session.user
-});
-
 const mapDispatchToProps = dispatch => bindActionCreators(actionCreators, dispatch);
 
-export default connect(mapStateToProps, mapDispatchToProps)(FormPost)
+export default connect(null, mapDispatchToProps)(FormPost)
