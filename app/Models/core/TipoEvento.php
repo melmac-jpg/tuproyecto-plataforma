@@ -28,21 +28,21 @@ class TipoEvento extends Model {
     {
         $cache = sprintf('_%s_%s_%s', 'event_types', RegistroSesion::getInstitution(), $class);
         if (Cache::has($cache)) {
-            return Cache::get($cache);    
+            return Cache::get($cache);
         }
         return Cache::rememberForever($cache, function() use($class) {
             $query = TipoEvento::query();
-            $query->select('nombre_tipo_evento', 'tipo_evento.codigo_tipo_evento as codigo_tipo_evento');
+            $query->select('nombre_tipo_evento', 'tipo_evento.codigo_tipo_evento');
             $query->join('core.tipo_evento_calendario', 'tipo_evento.codigo_tipo_evento', '=', 'tipo_evento_calendario.codigo_tipo_evento');
             $query->join('core.calendario', 'tipo_evento_calendario.codigo_calendario', '=', 'calendario.codigo_calendario');
-            
+
             // Filters
             $query->where('calendario.codigo_institucion', RegistroSesion::getInstitution());
             $query->where('tipo_evento_calendario.codigo_clase_tipo_evento', ClaseTipoEvento::getClass($class));
             $query->where('tipo_evento_calendario.codigo_estado', Estado::getState('active'));
-            
+
             $query->orderby('nombre_tipo_evento','asc');
-            return $query->lists('nombre_tipo_evento','codigo_tipo_evento')->toArray();    
+            return $query->get();
         });
     }
 }
