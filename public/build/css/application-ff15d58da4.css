@@ -44062,7 +44062,7 @@ form .count-field-char {
   bottom: 0;
   font-family: "San Francisco", "Helvetica Neue", Helvetica, Roboto, Arial, sans-serif;
   font-size: 0.75rem;
-  font-weight: 200;
+  font-weight: 300;
   color: #2E2E2E; }
 /* line 454, ../../resources/assets/sass/material/module/_forms.scss */
 form input, form textarea, form select {
@@ -45644,8 +45644,14 @@ ul.list-info-editing:not(:last-of-type) {
 .select-wrapper.select-ordering .caret, .select2-container.select-ordering .caret {
   z-index: 10;
   right: 10px; }
+/* line 1752, ../../resources/assets/sass/material/module/_forms.scss */
+.select-wrapper span.caret, .select2-container span.caret {
+  width: initial;
+  height: initial;
+  margin-left: initial;
+  border: none; }
 
-/* line 1758, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1765, ../../resources/assets/sass/material/module/_forms.scss */
 .noUi-target .range-label {
   padding: 0px 10px;
   text-align: center;
@@ -45659,12 +45665,12 @@ ul.list-info-editing:not(:last-of-type) {
   -ms-transform-origin: -50% -50%;
   -webkit-transform-origin: -50% -50%;
   transform-origin: -50% -50%; }
-  /* line 1766, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1773, ../../resources/assets/sass/material/module/_forms.scss */
   .noUi-target .range-label span {
     position: static;
     font-size: 13px;
     font-weight: 500; }
-/* line 1776, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1783, ../../resources/assets/sass/material/module/_forms.scss */
 .noUi-target .noUi-active .range-label {
   -moz-border-radius: 15px;
   -webkit-border-radius: 15px;
@@ -45679,7 +45685,7 @@ ul.list-info-editing:not(:last-of-type) {
   height: auto;
   min-width: 30px;
   min-height: none; }
-  /* line 1786, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1793, ../../resources/assets/sass/material/module/_forms.scss */
   .noUi-target .noUi-active .range-label:after {
     content: '';
     border: 10px solid transparent;

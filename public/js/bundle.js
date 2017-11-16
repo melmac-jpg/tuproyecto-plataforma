@@ -94750,6 +94750,365 @@ module.exports = warning;
 })(typeof self !== 'undefined' ? self : this);
 
 },{}],472:[function(require,module,exports){
+(function (factory) {
+
+    if ( typeof define === 'function' && define.amd ) {
+
+        // AMD. Register as an anonymous module.
+        define([], factory);
+
+    } else if ( typeof exports === 'object' ) {
+
+        // Node/CommonJS
+        module.exports = factory();
+
+    } else {
+
+        // Browser globals
+        window.wNumb = factory();
+    }
+
+}(function(){
+
+	'use strict';
+
+var FormatOptions = [
+	'decimals',
+	'thousand',
+	'mark',
+	'prefix',
+	'suffix',
+	'encoder',
+	'decoder',
+	'negativeBefore',
+	'negative',
+	'edit',
+	'undo'
+];
+
+// General
+
+	// Reverse a string
+	function strReverse ( a ) {
+		return a.split('').reverse().join('');
+	}
+
+	// Check if a string starts with a specified prefix.
+	function strStartsWith ( input, match ) {
+		return input.substring(0, match.length) === match;
+	}
+
+	// Check is a string ends in a specified suffix.
+	function strEndsWith ( input, match ) {
+		return input.slice(-1 * match.length) === match;
+	}
+
+	// Throw an error if formatting options are incompatible.
+	function throwEqualError( F, a, b ) {
+		if ( (F[a] || F[b]) && (F[a] === F[b]) ) {
+			throw new Error(a);
+		}
+	}
+
+	// Check if a number is finite and not NaN
+	function isValidNumber ( input ) {
+		return typeof input === 'number' && isFinite( input );
+	}
+
+	// Provide rounding-accurate toFixed method.
+	// Borrowed: http://stackoverflow.com/a/21323330/775265
+	function toFixed ( value, exp ) {
+		value = value.toString().split('e');
+		value = Math.round(+(value[0] + 'e' + (value[1] ? (+value[1] + exp) : exp)));
+		value = value.toString().split('e');
+		return (+(value[0] + 'e' + (value[1] ? (+value[1] - exp) : -exp))).toFixed(exp);
+	}
+
+
+// Formatting
+
+	// Accept a number as input, output formatted string.
+	function formatTo ( decimals, thousand, mark, prefix, suffix, encoder, decoder, negativeBefore, negative, edit, undo, input ) {
+
+		var originalInput = input, inputIsNegative, inputPieces, inputBase, inputDecimals = '', output = '';
+
+		// Apply user encoder to the input.
+		// Expected outcome: number.
+		if ( encoder ) {
+			input = encoder(input);
+		}
+
+		// Stop if no valid number was provided, the number is infinite or NaN.
+		if ( !isValidNumber(input) ) {
+			return false;
+		}
+
+		// Rounding away decimals might cause a value of -0
+		// when using very small ranges. Remove those cases.
+		if ( decimals !== false && parseFloat(input.toFixed(decimals)) === 0 ) {
+			input = 0;
+		}
+
+		// Formatting is done on absolute numbers,
+		// decorated by an optional negative symbol.
+		if ( input < 0 ) {
+			inputIsNegative = true;
+			input = Math.abs(input);
+		}
+
+		// Reduce the number of decimals to the specified option.
+		if ( decimals !== false ) {
+			input = toFixed( input, decimals );
+		}
+
+		// Transform the number into a string, so it can be split.
+		input = input.toString();
+
+		// Break the number on the decimal separator.
+		if ( input.indexOf('.') !== -1 ) {
+			inputPieces = input.split('.');
+
+			inputBase = inputPieces[0];
+
+			if ( mark ) {
+				inputDecimals = mark + inputPieces[1];
+			}
+
+		} else {
+
+		// If it isn't split, the entire number will do.
+			inputBase = input;
+		}
+
+		// Group numbers in sets of three.
+		if ( thousand ) {
+			inputBase = strReverse(inputBase).match(/.{1,3}/g);
+			inputBase = strReverse(inputBase.join( strReverse( thousand ) ));
+		}
+
+		// If the number is negative, prefix with negation symbol.
+		if ( inputIsNegative && negativeBefore ) {
+			output += negativeBefore;
+		}
+
+		// Prefix the number
+		if ( prefix ) {
+			output += prefix;
+		}
+
+		// Normal negative option comes after the prefix. Defaults to '-'.
+		if ( inputIsNegative && negative ) {
+			output += negative;
+		}
+
+		// Append the actual number.
+		output += inputBase;
+		output += inputDecimals;
+
+		// Apply the suffix.
+		if ( suffix ) {
+			output += suffix;
+		}
+
+		// Run the output through a user-specified post-formatter.
+		if ( edit ) {
+			output = edit ( output, originalInput );
+		}
+
+		// All done.
+		return output;
+	}
+
+	// Accept a sting as input, output decoded number.
+	function formatFrom ( decimals, thousand, mark, prefix, suffix, encoder, decoder, negativeBefore, negative, edit, undo, input ) {
+
+		var originalInput = input, inputIsNegative, output = '';
+
+		// User defined pre-decoder. Result must be a non empty string.
+		if ( undo ) {
+			input = undo(input);
+		}
+
+		// Test the input. Can't be empty.
+		if ( !input || typeof input !== 'string' ) {
+			return false;
+		}
+
+		// If the string starts with the negativeBefore value: remove it.
+		// Remember is was there, the number is negative.
+		if ( negativeBefore && strStartsWith(input, negativeBefore) ) {
+			input = input.replace(negativeBefore, '');
+			inputIsNegative = true;
+		}
+
+		// Repeat the same procedure for the prefix.
+		if ( prefix && strStartsWith(input, prefix) ) {
+			input = input.replace(prefix, '');
+		}
+
+		// And again for negative.
+		if ( negative && strStartsWith(input, negative) ) {
+			input = input.replace(negative, '');
+			inputIsNegative = true;
+		}
+
+		// Remove the suffix.
+		// https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/slice
+		if ( suffix && strEndsWith(input, suffix) ) {
+			input = input.slice(0, -1 * suffix.length);
+		}
+
+		// Remove the thousand grouping.
+		if ( thousand ) {
+			input = input.split(thousand).join('');
+		}
+
+		// Set the decimal separator back to period.
+		if ( mark ) {
+			input = input.replace(mark, '.');
+		}
+
+		// Prepend the negative symbol.
+		if ( inputIsNegative ) {
+			output += '-';
+		}
+
+		// Add the number
+		output += input;
+
+		// Trim all non-numeric characters (allow '.' and '-');
+		output = output.replace(/[^0-9\.\-.]/g, '');
+
+		// The value contains no parse-able number.
+		if ( output === '' ) {
+			return false;
+		}
+
+		// Covert to number.
+		output = Number(output);
+
+		// Run the user-specified post-decoder.
+		if ( decoder ) {
+			output = decoder(output);
+		}
+
+		// Check is the output is valid, otherwise: return false.
+		if ( !isValidNumber(output) ) {
+			return false;
+		}
+
+		return output;
+	}
+
+
+// Framework
+
+	// Validate formatting options
+	function validate ( inputOptions ) {
+
+		var i, optionName, optionValue,
+			filteredOptions = {};
+
+		if ( inputOptions['suffix'] === undefined ) {
+			inputOptions['suffix'] = inputOptions['postfix'];
+		}
+
+		for ( i = 0; i < FormatOptions.length; i+=1 ) {
+
+			optionName = FormatOptions[i];
+			optionValue = inputOptions[optionName];
+
+			if ( optionValue === undefined ) {
+
+				// Only default if negativeBefore isn't set.
+				if ( optionName === 'negative' && !filteredOptions.negativeBefore ) {
+					filteredOptions[optionName] = '-';
+				// Don't set a default for mark when 'thousand' is set.
+				} else if ( optionName === 'mark' && filteredOptions.thousand !== '.' ) {
+					filteredOptions[optionName] = '.';
+				} else {
+					filteredOptions[optionName] = false;
+				}
+
+			// Floating points in JS are stable up to 7 decimals.
+			} else if ( optionName === 'decimals' ) {
+				if ( optionValue >= 0 && optionValue < 8 ) {
+					filteredOptions[optionName] = optionValue;
+				} else {
+					throw new Error(optionName);
+				}
+
+			// These options, when provided, must be functions.
+			} else if ( optionName === 'encoder' || optionName === 'decoder' || optionName === 'edit' || optionName === 'undo' ) {
+				if ( typeof optionValue === 'function' ) {
+					filteredOptions[optionName] = optionValue;
+				} else {
+					throw new Error(optionName);
+				}
+
+			// Other options are strings.
+			} else {
+
+				if ( typeof optionValue === 'string' ) {
+					filteredOptions[optionName] = optionValue;
+				} else {
+					throw new Error(optionName);
+				}
+			}
+		}
+
+		// Some values can't be extracted from a
+		// string if certain combinations are present.
+		throwEqualError(filteredOptions, 'mark', 'thousand');
+		throwEqualError(filteredOptions, 'prefix', 'negative');
+		throwEqualError(filteredOptions, 'prefix', 'negativeBefore');
+
+		return filteredOptions;
+	}
+
+	// Pass all options as function arguments
+	function passAll ( options, method, input ) {
+		var i, args = [];
+
+		// Add all options in order of FormatOptions
+		for ( i = 0; i < FormatOptions.length; i+=1 ) {
+			args.push(options[FormatOptions[i]]);
+		}
+
+		// Append the input, then call the method, presenting all
+		// options as arguments.
+		args.push(input);
+		return method.apply('', args);
+	}
+
+	function wNumb ( options ) {
+
+		if ( !(this instanceof wNumb) ) {
+			return new wNumb ( options );
+		}
+
+		if ( typeof options !== "object" ) {
+			return;
+		}
+
+		options = validate(options);
+
+		// Call 'formatTo' with proper arguments.
+		this.to = function ( input ) {
+			return passAll(options, formatTo, input);
+		};
+
+		// Call 'formatFrom' with proper arguments.
+		this.from = function ( input ) {
+			return passAll(options, formatFrom, input);
+		};
+	}
+
+	return wNumb;
+
+}));
+
+},{}],473:[function(require,module,exports){
 module.exports={
 	"NODE_ENV": "development",
 	"port": 3001,
@@ -94778,7 +95137,7 @@ module.exports={
 	"BASE_PATHNAME": "/plataforma/public"
 }
 
-},{}],473:[function(require,module,exports){
+},{}],474:[function(require,module,exports){
 (function (process){
 'use strict';
 
@@ -94795,7 +95154,7 @@ if (process.env.NODE_ENV !== 'production') {
 } // resources/assets/config/index.js
 
 }).call(this,require('_process'))
-},{"./config.json":472,"_process":243}],474:[function(require,module,exports){
+},{"./config.json":473,"_process":243}],475:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -95056,7 +95415,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 })(undefined && undefined.jQuery || (typeof window !== "undefined" ? window['jQuery'] : typeof global !== "undefined" ? global['jQuery'] : null), undefined || global, undefined && undefined.document || global.document);
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{}],475:[function(require,module,exports){
+},{}],476:[function(require,module,exports){
 (function (process){
 'use strict';
 
@@ -95127,7 +95486,7 @@ window.onload = function () {
 };
 
 }).call(this,require('_process'))
-},{"../config":473,"./init-app":509,"./routers/reactroutes":517,"./stores/store":529,"_process":243,"immutable":216,"lodash":230,"react":454,"react-dom":255,"react-redux":393,"react-router-config":399,"react-router-dom":413}],476:[function(require,module,exports){
+},{"../config":474,"./init-app":510,"./routers/reactroutes":518,"./stores/store":530,"_process":243,"immutable":216,"lodash":230,"react":454,"react-dom":255,"react-redux":393,"react-router-config":399,"react-router-dom":413}],477:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -95305,7 +95664,7 @@ AccountDropdown.defaultProps = {
 exports.default = AccountDropdown;
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../helpers/misc":507,"../helpers/states":508,"prop-types":248,"react":454}],477:[function(require,module,exports){
+},{"../helpers/misc":508,"../helpers/states":509,"prop-types":248,"react":454}],478:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -95509,7 +95868,7 @@ var styles = {
 exports.default = AlertBox;
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"lodash":230,"prop-types":248,"react":454}],478:[function(require,module,exports){
+},{"lodash":230,"prop-types":248,"react":454}],479:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -95695,7 +96054,7 @@ Form.defaultProps = {
 exports.default = Form;
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../../helpers/misc":507,"../../stores/form":523,"prop-types":248,"react":454}],479:[function(require,module,exports){
+},{"../../helpers/misc":508,"../../stores/form":524,"prop-types":248,"react":454}],480:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -95763,7 +96122,7 @@ ItemCheckLink.propTypes = {
 
 exports.default = ItemCheckLink;
 
-},{"prop-types":248,"react":454,"react-router-dom":413}],480:[function(require,module,exports){
+},{"prop-types":248,"react":454,"react-router-dom":413}],481:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -95831,7 +96190,7 @@ ItemNavLink.propTypes = {
 
 exports.default = ItemNavLink;
 
-},{"prop-types":248,"react":454,"react-router-dom":413}],481:[function(require,module,exports){
+},{"prop-types":248,"react":454,"react-router-dom":413}],482:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -95939,7 +96298,7 @@ function controlStateFilter(WrapperList) {
     return WrapList;
 }
 
-},{"prop-types":248,"react":454}],482:[function(require,module,exports){
+},{"prop-types":248,"react":454}],483:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -95962,7 +96321,7 @@ function select(paginator) {
     };
 }
 
-},{}],483:[function(require,module,exports){
+},{}],484:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -95988,7 +96347,7 @@ function tabulateByState(WrapperList) {
     });
 } // resources/assets/js/components/decorators/tabulateByState.js
 
-},{"./controlStateFilter":481,"./selectors":482,"@orange-marmalade/paginate-this":33}],484:[function(require,module,exports){
+},{"./controlStateFilter":482,"./selectors":483,"@orange-marmalade/paginate-this":33}],485:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -96101,7 +96460,7 @@ var styles = {
 
 exports.default = _paginateThis.decorators.paginate(LoadMoreBound);
 
-},{"@orange-marmalade/paginate-this":33,"prop-types":248,"react":454}],485:[function(require,module,exports){
+},{"@orange-marmalade/paginate-this":33,"prop-types":248,"react":454}],486:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -96146,7 +96505,7 @@ NoResults.defaultProps = {
 
 exports.default = NoResults;
 
-},{"prop-types":248,"react":454}],486:[function(require,module,exports){
+},{"prop-types":248,"react":454}],487:[function(require,module,exports){
 "use strict";
 
 Object.defineProperty(exports, "__esModule", {
@@ -96229,7 +96588,7 @@ var BillingData = function BillingData(_ref) {
 }; // resources/assets/components/payment/billing-data.js
 exports.default = BillingData;
 
-},{"react":454}],487:[function(require,module,exports){
+},{"react":454}],488:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -96404,7 +96763,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch) {
 exports.default = (0, _reactRedux.connect)(mapStateToProps, mapDispatchToProps)(PaymentForm);
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../../../helpers/misc.js":507,"../../../stores/payment":527,"../../containers/form":478,"./billing-data":486,"./payment-mode":488,"prop-types":248,"react":454,"react-redux":393,"react-router-dom":413,"redux":462}],488:[function(require,module,exports){
+},{"../../../helpers/misc.js":508,"../../../stores/payment":528,"../../containers/form":479,"./billing-data":487,"./payment-mode":489,"prop-types":248,"react":454,"react-redux":393,"react-router-dom":413,"redux":462}],489:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -96553,7 +96912,7 @@ var PaymentMode = function PaymentMode(_ref) {
 
 exports.default = PaymentMode;
 
-},{"../../../helpers/states":508,"react":454,"react-router-dom":413}],489:[function(require,module,exports){
+},{"../../../helpers/states":509,"react":454,"react-router-dom":413}],490:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -96675,7 +97034,7 @@ var mapStateToProps = function mapStateToProps(state) {
 
 exports.default = (0, _reactRedux.connect)(mapStateToProps)(PaymentDetail);
 
-},{"prop-types":248,"react":454,"react-redux":393}],490:[function(require,module,exports){
+},{"prop-types":248,"react":454,"react-redux":393}],491:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -96733,7 +97092,7 @@ Preload.defaultProps = {
 
 exports.default = Preload;
 
-},{"prop-types":248,"react":454}],491:[function(require,module,exports){
+},{"prop-types":248,"react":454}],492:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -96768,9 +97127,16 @@ function _inherits(subClass, superClass) { if (typeof superClass !== "function" 
 
 // import 'bootstrap/dist/css/bootstrap.css';
 if (typeof window !== 'undefined') {
-    require('bootstrap/js/modal.js');
-    require('bootstrap/js/dropdown.js');
-    require('bootstrap/js/tooltip.js');
+    require('bootstrap-sass/assets/javascripts/bootstrap/modal.js');
+    require('bootstrap-sass/assets/javascripts/bootstrap/dropdown.js');
+    require('bootstrap-sass/assets/javascripts/bootstrap/tooltip.js');
+
+    // const bsModal = $.fn.modal.noConflict();
+    var bsDropdown = _jquery2.default.fn.dropdown.noConflict();
+    var bsTooltip = _jquery2.default.fn.tooltip.noConflict();
+    // $.fn.bsModal = bsModal;
+    _jquery2.default.fn.bsDropdown = bsDropdown;
+    _jquery2.default.fn.bsTooltip = bsTooltip;
 }
 
 var SimpleEditor = function (_Component) {
@@ -96802,8 +97168,8 @@ var SimpleEditor = function (_Component) {
     _createClass(SimpleEditor, [{
         key: 'componentDidMount',
         value: function componentDidMount() {
-            (0, _jquery2.default)('[data-toggle="tooltip"]').tooltip();
-            (0, _jquery2.default)('[data-toggle="dropdown"]').dropdown();
+            (0, _jquery2.default)('[data-toggle="tooltip"]').bsTooltip();
+            (0, _jquery2.default)('[data-toggle="dropdown"]').bsDropdown();
         }
     }, {
         key: 'componentWillReceiveProps',
@@ -96910,7 +97276,7 @@ SimpleEditor.defaultProps = {
 exports.default = SimpleEditor;
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../helpers/misc.js":507,"bootstrap/js/dropdown.js":88,"bootstrap/js/modal.js":89,"bootstrap/js/tooltip.js":90,"prop-types":248,"react":454,"react-summernote":427,"react-summernote/lang/summernote-es-ES.js":428}],492:[function(require,module,exports){
+},{"../helpers/misc.js":508,"bootstrap-sass/assets/javascripts/bootstrap/dropdown.js":88,"bootstrap-sass/assets/javascripts/bootstrap/modal.js":89,"bootstrap-sass/assets/javascripts/bootstrap/tooltip.js":90,"prop-types":248,"react":454,"react-summernote":427,"react-summernote/lang/summernote-es-ES.js":428}],493:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -96969,7 +97335,7 @@ ActiveAccount.defaultProps = {
 
 exports.default = ActiveAccount;
 
-},{"../../helpers/laroute":506,"prop-types":248,"react":454}],493:[function(require,module,exports){
+},{"../../helpers/laroute":507,"prop-types":248,"react":454}],494:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -97153,7 +97519,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch) {
 exports.default = (0, _reactRouterDom.withRouter)((0, _reactRedux.connect)(null, mapDispatchToProps)((0, _tabulateByState2.default)(ArticlesSection)));
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../../helpers/laroute":506,"../../helpers/misc":507,"../../helpers/states":508,"../../stores/article":518,"../decorators/tabulateByState":483,"../no-results":485,"prop-types":248,"react":454,"react-redux":393,"react-router-dom":413,"redux":462}],494:[function(require,module,exports){
+},{"../../helpers/laroute":507,"../../helpers/misc":508,"../../helpers/states":509,"../../stores/article":519,"../decorators/tabulateByState":484,"../no-results":486,"prop-types":248,"react":454,"react-redux":393,"react-router-dom":413,"redux":462}],495:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -97325,7 +97691,7 @@ var mapStateToProps = function mapStateToProps(state) {
 exports.default = (0, _reactRouterDom.withRouter)((0, _reactRedux.connect)(mapStateToProps)(ChannelsFilter));
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../containers/item-nav-link":480,"lodash":230,"prop-types":248,"react":454,"react-redux":393,"react-router-dom":413}],495:[function(require,module,exports){
+},{"../containers/item-nav-link":481,"lodash":230,"prop-types":248,"react":454,"react-redux":393,"react-router-dom":413}],496:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -97496,7 +97862,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch) {
 
 exports.default = (0, _reactRouterDom.withRouter)((0, _reactRedux.connect)(null, mapDispatchToProps)((0, _tabulateByState2.default)(CoursesSection)));
 
-},{"../../helpers/laroute":506,"../../helpers/misc":507,"../../helpers/states":508,"../../stores/course":520,"../decorators/tabulateByState":483,"../no-results":485,"prop-types":248,"react":454,"react-redux":393,"react-router-dom":413,"redux":462}],496:[function(require,module,exports){
+},{"../../helpers/laroute":507,"../../helpers/misc":508,"../../helpers/states":509,"../../stores/course":521,"../decorators/tabulateByState":484,"../no-results":486,"prop-types":248,"react":454,"react-redux":393,"react-router-dom":413,"redux":462}],497:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -97632,7 +97998,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch) {
 exports.default = (0, _reactRouterDom.withRouter)((0, _reactRedux.connect)(null, mapDispatchToProps)((0, _tabulateByState2.default)(EventsSection)));
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../../helpers/laroute":506,"../../helpers/misc":507,"../../stores/event":522,"../decorators/tabulateByState":483,"../no-results":485,"prop-types":248,"react":454,"react-redux":393,"react-router-dom":413,"redux":462}],497:[function(require,module,exports){
+},{"../../helpers/laroute":507,"../../helpers/misc":508,"../../stores/event":523,"../decorators/tabulateByState":484,"../no-results":486,"prop-types":248,"react":454,"react-redux":393,"react-router-dom":413,"redux":462}],498:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -97738,7 +98104,7 @@ var mapStateToProps = function mapStateToProps(state) {
 
 exports.default = (0, _reactRedux.connect)(mapStateToProps)(ProfileCompletedInfo);
 
-},{"../../helpers/laroute":506,"../../helpers/misc":507,"react":454,"react-redux":393}],498:[function(require,module,exports){
+},{"../../helpers/laroute":507,"../../helpers/misc":508,"react":454,"react-redux":393}],499:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -97906,7 +98272,7 @@ Entry.defaultProps = {
 exports.default = _paginateThis.decorators.withRecordProps(Entry);
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../../helpers/misc":507,"../../helpers/states":508,"../account-dropdown":476,"@orange-marmalade/paginate-this":33,"prop-types":248,"react":454}],499:[function(require,module,exports){
+},{"../../helpers/misc":508,"../../helpers/states":509,"../account-dropdown":477,"@orange-marmalade/paginate-this":33,"prop-types":248,"react":454}],500:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -97978,7 +98344,7 @@ var ChoosePublishing = function ChoosePublishing(_ref) {
 // app components
 exports.default = ChoosePublishing;
 
-},{"../../containers/item-check-link":479,"prop-types":248,"react":454,"react-router-dom":413}],500:[function(require,module,exports){
+},{"../../containers/item-check-link":480,"prop-types":248,"react":454,"react-router-dom":413}],501:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -98107,8 +98473,9 @@ var FormEvent = function (_Component) {
         value: function assignPlugins() {
             var $nodeForm = (0, _jquery2.default)(this.nodeForm);
 
+            (0, _initApp.initConfigForm)($nodeForm);
+
             $nodeForm.find('select').each(function (index, el) {
-                (0, _jquery2.default)(el).material_select();
                 (0, _initApp.select2Trigger)(el);
             });
 
@@ -98167,7 +98534,7 @@ var FormEvent = function (_Component) {
                             _react2.default.createElement(
                                 'div',
                                 { className: 'small-12 columns input-field' },
-                                _react2.default.createElement('input', { type: 'text', name: 'nombre_evento', id: 'nombre_evento', required: true }),
+                                _react2.default.createElement('input', { type: 'text', name: 'nombre_evento', id: 'nombre_evento', 'data-abide-validator': 'maxLength', 'data-maxlen': '80', required: true }),
                                 _react2.default.createElement(
                                     'label',
                                     { htmlFor: 'nombre_evento' },
@@ -98181,7 +98548,7 @@ var FormEvent = function (_Component) {
                             _react2.default.createElement(
                                 'div',
                                 { className: 'small-12 tablet-6 columns input-field' },
-                                _react2.default.createElement('input', { type: 'text', name: 'fecha_inicio', id: 'fecha_inicio', className: 'datetimepk', required: true }),
+                                _react2.default.createElement('input', { type: 'text', name: 'fecha_inicio', id: 'fecha_inicio', className: 'datetimepk', value: '', required: true }),
                                 _react2.default.createElement(
                                     'label',
                                     { htmlFor: 'fecha_inicio', className: 'active' },
@@ -98191,7 +98558,7 @@ var FormEvent = function (_Component) {
                             _react2.default.createElement(
                                 'div',
                                 { className: 'small-12 tablet-6 columns input-field' },
-                                _react2.default.createElement('input', { type: 'text', name: 'fecha_fin', id: 'fecha_fin', className: 'datetimepk' }),
+                                _react2.default.createElement('input', { type: 'text', name: 'fecha_fin', id: 'fecha_fin', className: 'datetimepk', value: '' }),
                                 _react2.default.createElement(
                                     'label',
                                     { htmlFor: 'fecha_fin', className: 'active' },
@@ -98208,13 +98575,16 @@ var FormEvent = function (_Component) {
                                 _react2.default.createElement(
                                     'select',
                                     {
-                                        className: 'browser-default choice-select',
+                                        className: '',
                                         name: 'codigo_tipo_evento',
-                                        'data-placeholder': 'Tipo de evento',
-                                        placeholder: 'Tipo de evento',
-                                        defaultValue: ''
+                                        defaultValue: '',
+                                        required: true
                                     },
-                                    _react2.default.createElement('option', { value: '' }),
+                                    _react2.default.createElement(
+                                        'option',
+                                        { value: '', disabled: true },
+                                        'Tipo de evento'
+                                    ),
                                     eventTypes.map(function (et) {
                                         return _react2.default.createElement(
                                             'option',
@@ -98332,7 +98702,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch) {
 exports.default = (0, _reactRedux.connect)(mapStateToProps, mapDispatchToProps)(FormEvent);
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../../../helpers/laroute":506,"../../../helpers/misc":507,"../../../init-app":509,"../../../stores/wall":530,"../../containers/form":478,"../../simple-editor":491,"./top-form-publish":503,"prop-types":248,"react":454,"react-no-ssr":383,"react-redux":393,"redux":462}],501:[function(require,module,exports){
+},{"../../../helpers/laroute":507,"../../../helpers/misc":508,"../../../init-app":510,"../../../stores/wall":531,"../../containers/form":479,"../../simple-editor":492,"./top-form-publish":504,"prop-types":248,"react":454,"react-no-ssr":383,"react-redux":393,"redux":462}],502:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -98522,7 +98892,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch) {
 
 exports.default = (0, _reactRedux.connect)(null, mapDispatchToProps)(FormPost);
 
-},{"../../../helpers/misc":507,"../../../stores/wall":530,"../../containers/form":478,"./top-form-publish":503,"prop-types":248,"react":454,"react-redux":393,"redux":462}],502:[function(require,module,exports){
+},{"../../../helpers/misc":508,"../../../stores/wall":531,"../../containers/form":479,"./top-form-publish":504,"prop-types":248,"react":454,"react-redux":393,"redux":462}],503:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -98663,7 +99033,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch) {
 
 exports.default = (0, _reactRedux.connect)(mapStateToProps, mapDispatchToProps)(FormSubscribeChannel);
 
-},{"../../../helpers/misc":507,"../../../stores/wall":530,"../../containers/form":478,"prop-types":248,"react":454,"react-redux":393,"redux":462}],503:[function(require,module,exports){
+},{"../../../helpers/misc":508,"../../../stores/wall":531,"../../containers/form":479,"prop-types":248,"react":454,"react-redux":393,"redux":462}],504:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -98799,7 +99169,7 @@ var mapStateToProps = function mapStateToProps(state) {
 exports.default = (0, _reactRedux.connect)(mapStateToProps)(TopFormPublish);
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../../../helpers/misc":507,"prop-types":248,"react":454,"react-redux":393}],504:[function(require,module,exports){
+},{"../../../helpers/misc":508,"prop-types":248,"react":454,"react-redux":393}],505:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -98996,7 +99366,7 @@ var mapStateToProps = function mapStateToProps(state) {
 
 exports.default = (0, _reactRedux.connect)(mapStateToProps)(Publishing);
 
-},{"../../helpers/misc":507,"../../helpers/states":508,"./form/choose-publishing":499,"./form/form-event":500,"./form/form-post":501,"./form/form-subscribe-channel":502,"prop-types":248,"react":454,"react-redux":393,"react-router-dom":413}],505:[function(require,module,exports){
+},{"../../helpers/misc":508,"../../helpers/states":509,"./form/choose-publishing":500,"./form/form-event":501,"./form/form-post":502,"./form/form-subscribe-channel":503,"prop-types":248,"react":454,"react-redux":393,"react-router-dom":413}],506:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -99249,7 +99619,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch) {
 
 exports.default = (0, _reactRouterDom.withRouter)((0, _reactRedux.connect)(mapStateToProps, mapDispatchToProps)(_paginateThis.decorators.tabulate(WallEntries)));
 
-},{"../../stores/wall":530,"../load-more-bound":484,"../no-results":485,"../preload":490,"./entry":498,"./publishing":504,"@orange-marmalade/paginate-this":33,"lodash":230,"prop-types":248,"react":454,"react-no-ssr":383,"react-redux":393,"react-router-dom":413,"redux":462}],506:[function(require,module,exports){
+},{"../../stores/wall":531,"../load-more-bound":485,"../no-results":486,"../preload":491,"./entry":499,"./publishing":505,"@orange-marmalade/paginate-this":33,"lodash":230,"prop-types":248,"react":454,"react-no-ssr":383,"react-redux":393,"react-router-dom":413,"redux":462}],507:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -99445,7 +99815,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     }
 }).call(undefined);
 
-},{}],507:[function(require,module,exports){
+},{}],508:[function(require,module,exports){
 (function (process,global){
 'use strict';
 
@@ -100964,7 +101334,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 });
 
 }).call(this,require('_process'),typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"_process":243}],508:[function(require,module,exports){
+},{"_process":243}],509:[function(require,module,exports){
 'use strict';
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -101191,7 +101561,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 	}
 }).call(undefined);
 
-},{}],509:[function(require,module,exports){
+},{}],510:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -101213,6 +101583,7 @@ var Misc = require('./helpers/misc');
 
 // foundation zurb
 var Foundation = global && global.Foundation ? (typeof window !== "undefined" ? window['Foundation'] : typeof global !== "undefined" ? global['Foundation'] : null) : null;
+var Materialize = global && global.Materialize ? (typeof window !== "undefined" ? window['Materialize'] : typeof global !== "undefined" ? global['Materialize'] : null) : null;
 
 // inputmask
 var Inputmask = null;
@@ -101232,7 +101603,7 @@ if (typeof window !== 'undefined') {
 }
 
 // wnumb
-var wNumb = require('../libs/wnumb/wNumb.js');
+var wNumb = require('wnumb');
 
 // moment.js
 require('moment/locale/es.js');
@@ -102096,7 +102467,8 @@ var datepickerTrigger = module.exports.datepickerTrigger = function (element) {
             step: 30,
             mask: '9999-19-39 29:59',
             scrollInput: false,
-            startDate: new Date()
+            startDate: new Date(),
+            allowBlank: true
         },
         '.datepk': {
             timepicker: false,
@@ -102142,7 +102514,7 @@ var datepickerTrigger = module.exports.datepickerTrigger = function (element) {
 };
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../../lang/es/messages.json":542,"../libs/inputmask/dist/inputmask/inputmask.extensions.js":534,"../libs/inputmask/dist/inputmask/inputmask.numeric.extensions.js":536,"../libs/inputmask/dist/inputmask/inputmask.phone.extensions.js":537,"../libs/inputmask/dist/inputmask/jquery.inputmask.js":538,"../libs/select2/dist/js/i18n/es.js":539,"../libs/select2/dist/js/select2.js":540,"../libs/wnumb/wNumb.js":541,"./animated":474,"./helpers/misc":507,"cldr-data/supplemental/likelySubtags.json":91,"cldr-data/supplemental/ordinals.json":92,"cldr-data/supplemental/plurals.json":93,"globalize/dist/globalize":192,"globalize/dist/globalize/message":195,"globalize/dist/globalize/plural":197,"moment/locale/es.js":231,"path":242,"underscore":468}],510:[function(require,module,exports){
+},{"../../lang/es/messages.json":542,"../libs/inputmask/dist/inputmask/inputmask.extensions.js":535,"../libs/inputmask/dist/inputmask/inputmask.numeric.extensions.js":537,"../libs/inputmask/dist/inputmask/inputmask.phone.extensions.js":538,"../libs/inputmask/dist/inputmask/jquery.inputmask.js":539,"../libs/select2/dist/js/i18n/es.js":540,"../libs/select2/dist/js/select2.js":541,"./animated":475,"./helpers/misc":508,"cldr-data/supplemental/likelySubtags.json":91,"cldr-data/supplemental/ordinals.json":92,"cldr-data/supplemental/plurals.json":93,"globalize/dist/globalize":192,"globalize/dist/globalize/message":195,"globalize/dist/globalize/plural":197,"moment/locale/es.js":231,"path":242,"underscore":468,"wnumb":472}],511:[function(require,module,exports){
 (function (process){
 'use strict';
 
@@ -102296,7 +102668,7 @@ exports.default = function (store) {
 };
 
 }).call(this,require('_process'))
-},{"_process":243,"axios":52,"humps":215}],511:[function(require,module,exports){
+},{"_process":243,"axios":52,"humps":215}],512:[function(require,module,exports){
 "use strict";
 
 Object.defineProperty(exports, "__esModule", {
@@ -102318,7 +102690,7 @@ var IndexPage = function IndexPage() {
 }; // resources/assets/js/pages/indexpage.js
 exports.default = IndexPage;
 
-},{"react":454}],512:[function(require,module,exports){
+},{"react":454}],513:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -102372,7 +102744,7 @@ var mapStateToProps = function mapStateToProps(state) {
 
 exports.default = (0, _reactRedux.connect)(mapStateToProps)(Layout);
 
-},{"../components/alertbox.js":477,"qs":251,"react":454,"react-redux":393,"react-router-config":399}],513:[function(require,module,exports){
+},{"../components/alertbox.js":478,"qs":251,"react":454,"react-redux":393,"react-router-config":399}],514:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -102419,7 +102791,7 @@ var Messaging = function Messaging() {
 
 exports.default = Messaging;
 
-},{"react":454,"react-no-ssr":383,"react-router-dom":413}],514:[function(require,module,exports){
+},{"react":454,"react-no-ssr":383,"react-router-dom":413}],515:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -102470,7 +102842,7 @@ var NotFound = function NotFound() {
 
 exports.default = NotFound;
 
-},{"react":454,"react-router-dom":413}],515:[function(require,module,exports){
+},{"react":454,"react-router-dom":413}],516:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -102541,7 +102913,7 @@ var Payment = function Payment(props) {
 
 exports.default = Payment;
 
-},{"../components/payment/form/payment-form":487,"../components/payment/payment-detail":489,"react":454}],516:[function(require,module,exports){
+},{"../components/payment/form/payment-form":488,"../components/payment/payment-detail":490,"react":454}],517:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -102632,7 +103004,7 @@ var Wall = function Wall(props) {
 // app components
 exports.default = Wall;
 
-},{"../components/static/active-account":492,"../components/static/articles-section":493,"../components/static/channels-filter":494,"../components/static/courses-section":495,"../components/static/events-section":496,"../components/static/profile-completed-info":497,"../components/wall/wall-entries":505,"../stores/article":518,"../stores/course":520,"../stores/event":522,"../stores/wall":530,"react":454}],517:[function(require,module,exports){
+},{"../components/static/active-account":493,"../components/static/articles-section":494,"../components/static/channels-filter":495,"../components/static/courses-section":496,"../components/static/events-section":497,"../components/static/profile-completed-info":498,"../components/wall/wall-entries":506,"../stores/article":519,"../stores/course":521,"../stores/event":523,"../stores/wall":531,"react":454}],518:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -102692,7 +103064,7 @@ var routes = [{ component: _layout2.default,
 
 exports.default = routes;
 
-},{"../pages/indexpage":511,"../pages/layout":512,"../pages/messaging":513,"../pages/notfound":514,"../pages/payment":515,"../pages/wall":516}],518:[function(require,module,exports){
+},{"../pages/indexpage":512,"../pages/layout":513,"../pages/messaging":514,"../pages/notfound":515,"../pages/payment":516,"../pages/wall":517}],519:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -102805,7 +103177,7 @@ var recipeShallowArticles = exports.recipeShallowArticles = (0, _paginator2.defa
         // }
     } });
 
-},{"../helpers/laroute.js":506,"../middleware/api":510,"./paginator":526}],519:[function(require,module,exports){
+},{"../helpers/laroute.js":507,"../middleware/api":511,"./paginator":527}],520:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -102846,7 +103218,7 @@ function reducer() {
     return state;
 }
 
-},{"normalizr":233}],520:[function(require,module,exports){
+},{"normalizr":233}],521:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -102959,7 +103331,7 @@ var recipeShallowCourse = exports.recipeShallowCourse = (0, _paginator2.default)
         // }
     } });
 
-},{"../helpers/laroute.js":506,"../middleware/api":510,"./paginator":526}],521:[function(require,module,exports){
+},{"../helpers/laroute.js":507,"../middleware/api":511,"./paginator":527}],522:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -103022,7 +103394,7 @@ function reducer() {
 	}
 }
 
-},{}],522:[function(require,module,exports){
+},{}],523:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -103158,7 +103530,7 @@ function reducer() {
     return state;
 };
 
-},{"../helpers/laroute.js":506,"../middleware/api":510,"./paginator":526}],523:[function(require,module,exports){
+},{"../helpers/laroute.js":507,"../middleware/api":511,"./paginator":527}],524:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -103202,7 +103574,7 @@ function reducer() {
 	}
 }
 
-},{}],524:[function(require,module,exports){
+},{}],525:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -103313,7 +103685,7 @@ Object.defineProperty(exports, 'channel', {
 
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
-},{"./article":518,"./channel":519,"./course":520,"./error-message":521,"./event":522,"./form":523,"./messaging":525,"./payment":527,"./session":528,"./wall":530}],525:[function(require,module,exports){
+},{"./article":519,"./channel":520,"./course":521,"./error-message":522,"./event":523,"./form":524,"./messaging":526,"./payment":528,"./session":529,"./wall":531}],526:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -103338,7 +103710,7 @@ function reducer() {
 	}
 }
 
-},{"isomorphic-fetch":219}],526:[function(require,module,exports){
+},{"isomorphic-fetch":219}],527:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -103484,7 +103856,7 @@ function createPaginator(config) {
     });
 }
 
-},{"@orange-marmalade/paginate-this":33,"immutable":216}],527:[function(require,module,exports){
+},{"@orange-marmalade/paginate-this":33,"immutable":216}],528:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -103658,7 +104030,7 @@ function reducer() {
 }
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../helpers/laroute.js":506,"../helpers/misc":507,"./error-message":521,"globalize":200,"isomorphic-fetch":219,"lodash":230,"qs":251}],528:[function(require,module,exports){
+},{"../helpers/laroute.js":507,"../helpers/misc":508,"./error-message":522,"globalize":200,"isomorphic-fetch":219,"lodash":230,"qs":251}],529:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -103714,7 +104086,7 @@ function reducer() {
     }
 }
 
-},{"./wall":530}],529:[function(require,module,exports){
+},{"./wall":531}],530:[function(require,module,exports){
 (function (process){
 'use strict';
 
@@ -103774,7 +104146,7 @@ function factoryStore(preloadedState) {
 }
 
 }).call(this,require('_process'))
-},{"../middleware/api":510,"./":524,"@orange-marmalade/paginate-this":33,"_process":243,"redux":462,"redux-devtools-extension/developmentOnly":455,"redux-thunk":456}],530:[function(require,module,exports){
+},{"../middleware/api":511,"./":525,"@orange-marmalade/paginate-this":33,"_process":243,"redux":462,"redux-devtools-extension/developmentOnly":455,"redux-thunk":456}],531:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -104044,7 +104416,7 @@ function reducer() {
     return state;
 };
 
-},{"../helpers/laroute.js":506,"../middleware/api":510,"./paginator":526}],531:[function(require,module,exports){
+},{"../helpers/laroute.js":507,"../middleware/api":511,"./paginator":527}],532:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -104232,7 +104604,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     }, DependencyLib.Event.prototype = window.Event.prototype, DependencyLib;
 });
 
-},{"../global/document":532,"../global/window":533}],532:[function(require,module,exports){
+},{"../global/document":533,"../global/window":534}],533:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -104249,7 +104621,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     return document;
 }) : "object" == (typeof exports === "undefined" ? "undefined" : _typeof(exports)) && (module.exports = document);
 
-},{}],533:[function(require,module,exports){
+},{}],534:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -104266,7 +104638,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     return window;
 }) : "object" == (typeof exports === "undefined" ? "undefined" : _typeof(exports)) && (module.exports = window);
 
-},{}],534:[function(require,module,exports){
+},{}],535:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -104367,7 +104739,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     }), Inputmask;
 });
 
-},{"./dependencyLibs/inputmask.dependencyLib":531,"./inputmask":535}],535:[function(require,module,exports){
+},{"./dependencyLibs/inputmask.dependencyLib":532,"./inputmask":536}],536:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -106021,7 +106393,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     }, Inputmask;
 });
 
-},{"./dependencyLibs/inputmask.dependencyLib":531,"./global/document":532,"./global/window":533}],536:[function(require,module,exports){
+},{"./dependencyLibs/inputmask.dependencyLib":532,"./global/document":533,"./global/window":534}],537:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -106332,7 +106704,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     }), Inputmask;
 });
 
-},{"./dependencyLibs/inputmask.dependencyLib":531,"./inputmask":535}],537:[function(require,module,exports){
+},{"./dependencyLibs/inputmask.dependencyLib":532,"./inputmask":536}],538:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -106400,7 +106772,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     }), Inputmask;
 });
 
-},{"./dependencyLibs/inputmask.dependencyLib":531,"./inputmask":535}],538:[function(require,module,exports){
+},{"./dependencyLibs/inputmask.dependencyLib":532,"./inputmask":536}],539:[function(require,module,exports){
 (function (global){
 "use strict";
 
@@ -106471,7 +106843,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 });
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"./inputmask":535}],539:[function(require,module,exports){
+},{"./inputmask":536}],540:[function(require,module,exports){
 "use strict";
 
 /*! Select2 4.0.3 | https://github.com/select2/select2/blob/master/LICENSE.md */
@@ -106498,7 +106870,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
   }), { define: e.define, require: e.require };
 })();
 
-},{}],540:[function(require,module,exports){
+},{}],541:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -111855,360 +112227,6 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 });
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{}],541:[function(require,module,exports){
-'use strict';
-
-var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
-
-(function (factory) {
-
-	if (typeof define === 'function' && define.amd) {
-
-		// AMD. Register as an anonymous module.
-		define([], factory);
-	} else if ((typeof exports === 'undefined' ? 'undefined' : _typeof(exports)) === 'object') {
-
-		// Node/CommonJS
-		module.exports = factory();
-	} else {
-
-		// Browser globals
-		window.wNumb = factory();
-	}
-})(function () {
-
-	'use strict';
-
-	var FormatOptions = ['decimals', 'thousand', 'mark', 'prefix', 'suffix', 'encoder', 'decoder', 'negativeBefore', 'negative', 'edit', 'undo'];
-
-	// General
-
-	// Reverse a string
-	function strReverse(a) {
-		return a.split('').reverse().join('');
-	}
-
-	// Check if a string starts with a specified prefix.
-	function strStartsWith(input, match) {
-		return input.substring(0, match.length) === match;
-	}
-
-	// Check is a string ends in a specified suffix.
-	function strEndsWith(input, match) {
-		return input.slice(-1 * match.length) === match;
-	}
-
-	// Throw an error if formatting options are incompatible.
-	function throwEqualError(F, a, b) {
-		if ((F[a] || F[b]) && F[a] === F[b]) {
-			throw new Error(a);
-		}
-	}
-
-	// Check if a number is finite and not NaN
-	function isValidNumber(input) {
-		return typeof input === 'number' && isFinite(input);
-	}
-
-	// Provide rounding-accurate toFixed method.
-	// Borrowed: http://stackoverflow.com/a/21323330/775265
-	function toFixed(value, exp) {
-		value = value.toString().split('e');
-		value = Math.round(+(value[0] + 'e' + (value[1] ? +value[1] + exp : exp)));
-		value = value.toString().split('e');
-		return (+(value[0] + 'e' + (value[1] ? +value[1] - exp : -exp))).toFixed(exp);
-	}
-
-	// Formatting
-
-	// Accept a number as input, output formatted string.
-	function formatTo(decimals, thousand, mark, prefix, suffix, encoder, decoder, negativeBefore, negative, edit, undo, input) {
-
-		var originalInput = input,
-		    inputIsNegative,
-		    inputPieces,
-		    inputBase,
-		    inputDecimals = '',
-		    output = '';
-
-		// Apply user encoder to the input.
-		// Expected outcome: number.
-		if (encoder) {
-			input = encoder(input);
-		}
-
-		// Stop if no valid number was provided, the number is infinite or NaN.
-		if (!isValidNumber(input)) {
-			return false;
-		}
-
-		// Rounding away decimals might cause a value of -0
-		// when using very small ranges. Remove those cases.
-		if (decimals !== false && parseFloat(input.toFixed(decimals)) === 0) {
-			input = 0;
-		}
-
-		// Formatting is done on absolute numbers,
-		// decorated by an optional negative symbol.
-		if (input < 0) {
-			inputIsNegative = true;
-			input = Math.abs(input);
-		}
-
-		// Reduce the number of decimals to the specified option.
-		if (decimals !== false) {
-			input = toFixed(input, decimals);
-		}
-
-		// Transform the number into a string, so it can be split.
-		input = input.toString();
-
-		// Break the number on the decimal separator.
-		if (input.indexOf('.') !== -1) {
-			inputPieces = input.split('.');
-
-			inputBase = inputPieces[0];
-
-			if (mark) {
-				inputDecimals = mark + inputPieces[1];
-			}
-		} else {
-
-			// If it isn't split, the entire number will do.
-			inputBase = input;
-		}
-
-		// Group numbers in sets of three.
-		if (thousand) {
-			inputBase = strReverse(inputBase).match(/.{1,3}/g);
-			inputBase = strReverse(inputBase.join(strReverse(thousand)));
-		}
-
-		// If the number is negative, prefix with negation symbol.
-		if (inputIsNegative && negativeBefore) {
-			output += negativeBefore;
-		}
-
-		// Prefix the number
-		if (prefix) {
-			output += prefix;
-		}
-
-		// Normal negative option comes after the prefix. Defaults to '-'.
-		if (inputIsNegative && negative) {
-			output += negative;
-		}
-
-		// Append the actual number.
-		output += inputBase;
-		output += inputDecimals;
-
-		// Apply the suffix.
-		if (suffix) {
-			output += suffix;
-		}
-
-		// Run the output through a user-specified post-formatter.
-		if (edit) {
-			output = edit(output, originalInput);
-		}
-
-		// All done.
-		return output;
-	}
-
-	// Accept a sting as input, output decoded number.
-	function formatFrom(decimals, thousand, mark, prefix, suffix, encoder, decoder, negativeBefore, negative, edit, undo, input) {
-
-		var originalInput = input,
-		    inputIsNegative,
-		    output = '';
-
-		// User defined pre-decoder. Result must be a non empty string.
-		if (undo) {
-			input = undo(input);
-		}
-
-		// Test the input. Can't be empty.
-		if (!input || typeof input !== 'string') {
-			return false;
-		}
-
-		// If the string starts with the negativeBefore value: remove it.
-		// Remember is was there, the number is negative.
-		if (negativeBefore && strStartsWith(input, negativeBefore)) {
-			input = input.replace(negativeBefore, '');
-			inputIsNegative = true;
-		}
-
-		// Repeat the same procedure for the prefix.
-		if (prefix && strStartsWith(input, prefix)) {
-			input = input.replace(prefix, '');
-		}
-
-		// And again for negative.
-		if (negative && strStartsWith(input, negative)) {
-			input = input.replace(negative, '');
-			inputIsNegative = true;
-		}
-
-		// Remove the suffix.
-		// https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/slice
-		if (suffix && strEndsWith(input, suffix)) {
-			input = input.slice(0, -1 * suffix.length);
-		}
-
-		// Remove the thousand grouping.
-		if (thousand) {
-			input = input.split(thousand).join('');
-		}
-
-		// Set the decimal separator back to period.
-		if (mark) {
-			input = input.replace(mark, '.');
-		}
-
-		// Prepend the negative symbol.
-		if (inputIsNegative) {
-			output += '-';
-		}
-
-		// Add the number
-		output += input;
-
-		// Trim all non-numeric characters (allow '.' and '-');
-		output = output.replace(/[^0-9\.\-.]/g, '');
-
-		// The value contains no parse-able number.
-		if (output === '') {
-			return false;
-		}
-
-		// Covert to number.
-		output = Number(output);
-
-		// Run the user-specified post-decoder.
-		if (decoder) {
-			output = decoder(output);
-		}
-
-		// Check is the output is valid, otherwise: return false.
-		if (!isValidNumber(output)) {
-			return false;
-		}
-
-		return output;
-	}
-
-	// Framework
-
-	// Validate formatting options
-	function validate(inputOptions) {
-
-		var i,
-		    optionName,
-		    optionValue,
-		    filteredOptions = {};
-
-		if (inputOptions['suffix'] === undefined) {
-			inputOptions['suffix'] = inputOptions['postfix'];
-		}
-
-		for (i = 0; i < FormatOptions.length; i += 1) {
-
-			optionName = FormatOptions[i];
-			optionValue = inputOptions[optionName];
-
-			if (optionValue === undefined) {
-
-				// Only default if negativeBefore isn't set.
-				if (optionName === 'negative' && !filteredOptions.negativeBefore) {
-					filteredOptions[optionName] = '-';
-					// Don't set a default for mark when 'thousand' is set.
-				} else if (optionName === 'mark' && filteredOptions.thousand !== '.') {
-					filteredOptions[optionName] = '.';
-				} else {
-					filteredOptions[optionName] = false;
-				}
-
-				// Floating points in JS are stable up to 7 decimals.
-			} else if (optionName === 'decimals') {
-				if (optionValue >= 0 && optionValue < 8) {
-					filteredOptions[optionName] = optionValue;
-				} else {
-					throw new Error(optionName);
-				}
-
-				// These options, when provided, must be functions.
-			} else if (optionName === 'encoder' || optionName === 'decoder' || optionName === 'edit' || optionName === 'undo') {
-				if (typeof optionValue === 'function') {
-					filteredOptions[optionName] = optionValue;
-				} else {
-					throw new Error(optionName);
-				}
-
-				// Other options are strings.
-			} else {
-
-				if (typeof optionValue === 'string') {
-					filteredOptions[optionName] = optionValue;
-				} else {
-					throw new Error(optionName);
-				}
-			}
-		}
-
-		// Some values can't be extracted from a
-		// string if certain combinations are present.
-		throwEqualError(filteredOptions, 'mark', 'thousand');
-		throwEqualError(filteredOptions, 'prefix', 'negative');
-		throwEqualError(filteredOptions, 'prefix', 'negativeBefore');
-
-		return filteredOptions;
-	}
-
-	// Pass all options as function arguments
-	function passAll(options, method, input) {
-		var i,
-		    args = [];
-
-		// Add all options in order of FormatOptions
-		for (i = 0; i < FormatOptions.length; i += 1) {
-			args.push(options[FormatOptions[i]]);
-		}
-
-		// Append the input, then call the method, presenting all
-		// options as arguments.
-		args.push(input);
-		return method.apply('', args);
-	}
-
-	function wNumb(options) {
-
-		if (!(this instanceof wNumb)) {
-			return new wNumb(options);
-		}
-
-		if ((typeof options === 'undefined' ? 'undefined' : _typeof(options)) !== "object") {
-			return;
-		}
-
-		options = validate(options);
-
-		// Call 'formatTo' with proper arguments.
-		this.to = function (input) {
-			return passAll(options, formatTo, input);
-		};
-
-		// Call 'formatFrom' with proper arguments.
-		this.from = function (input) {
-			return passAll(options, formatFrom, input);
-		};
-	}
-
-	return wNumb;
-});
-
 },{}],542:[function(require,module,exports){
 module.exports={
 	"es-CO": {
@@ -112238,6 +112256,6 @@ module.exports={
 	}
 }
 
-},{}]},{},[475]);
+},{}]},{},[476]);
 
 //# sourceMappingURL=bundle.js.map
