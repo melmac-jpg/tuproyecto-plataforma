@@ -19,12 +19,19 @@ app || (app = {});
 			'change #codigo_clase_empre_insti': 'onChangeClass',
 			'submit #form-create-entity': 'onStore'
 		},
+        parameters: {
+            'redirect': null
+        },
 
 		/**
 		* Constructor Method
 		*/
-		initialize: function () {
+		initialize: function (opts) {
 			_.bindAll(this, 'beforeRender', 'render', 'afterRender', 'openModalCreate');
+
+            if ( opts !== undefined && _.isObject(opts.parameters) ) {
+                this.parameters = $.extend({},this.parameters, opts.parameters);
+            };
 
 			//Init Attributes
 			this.$modalLogin = $('#modal-login');
@@ -37,7 +44,6 @@ app || (app = {});
 				'speedOpen': 500,
 				'speedClose': 500
 			};
-
 
 			var _this = this;
 			this.render = _.wrap(this.render, function(render) {
@@ -264,9 +270,13 @@ app || (app = {});
 									// Trigger saved event
 									$formReset.trigger('saved', _this.model);
 								}else{
-									// Redirect
-									window.location = window.Misc.urlFull( Route.route('proyecto.proyecto.tab', {proyecto: _this.model.get('url_nickname'), tab: 'basico'}) );
-								}
+                                    // Redirect
+                                    if( !_.isUndefined(_this.parameters.redirect) &&  !_.isNull(_this.parameters.redirect)) {
+                                        window.location = _this.parameters.redirect;
+                                    }else{
+                                        window.location = window.Misc.urlFull( Route.route('proyecto.proyecto.tab', {proyecto: _this.model.get('url_nickname'), tab: 'basico'}) );
+                                    }
+                                }
 
 							}else{
 								window.Misc.showAlertBox( conf );

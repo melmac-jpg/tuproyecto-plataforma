@@ -10,6 +10,7 @@
 		<link rel="stylesheet" href="{{ elixir('css/landing.css') }}">
 
 		{!! HTML::style('css/institution/'.$institution->slug_institucion.'_landing.css') !!}
+		{!! HTML::style('css/institution/fonts/'.$institution->slug_institucion.'.css') !!}
 		{{-- Modernizr --}}
 		{!! HTML::script('js/vendor/modernizr.min.js') !!}
 

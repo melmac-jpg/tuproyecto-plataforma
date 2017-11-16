@@ -4,6 +4,8 @@ import { LIST_ID as listIdWall } from '../stores/wall';
 
 // app components
 import WallEntries from '../components/wall/wall-entries';
+import ChannelsFilter from '../components/static/channels-filter';
+import ActiveAccount from '../components/static/active-account';
 
 const Wall = (props) => {
     return (
@@ -11,7 +13,9 @@ const Wall = (props) => {
             <div className="row">
                 <div className="tablet-3 columns">
                     {/* Show static sections */}
-                    Secciones estáticas
+                    <aside className="left-aside-wrapper">
+                        <ChannelsFilter />
+                    </aside>
                 </div>
                 <div className="tablet-6 columns">
                     {/* Render wall posts components */}
@@ -19,7 +23,9 @@ const Wall = (props) => {
                 </div>
                 <div className="tablet-3 columns">
                     {/* Show static sections */}
-                    Secciones estáticas
+                    <aside className="right-aside-wrapper">
+                        <ActiveAccount text={`Verifica tu cuenta para acceder a contenido premium`} />
+                    </aside>
                 </div>
             </div>
         </section>

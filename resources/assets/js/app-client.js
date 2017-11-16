@@ -1,4 +1,5 @@
 // resources/assets/js/app-client.js
+import '../config';
 import initApp from './init-app';
 import React from 'react';
 import { render } from 'react-dom';
@@ -22,7 +23,7 @@ preloadedState = mapValues(preloadedState, (obj, key) => {
 
 const AppClient = () => (
     <Provider store={factoryStore(preloadedState)}>
-        <Router basename="/plataforma/public">
+        <Router basename={ process.env.NODE_ENV !== 'production' ? process.env.BASE_PATHNAME : '' }>
             {renderRoutes(routes)}
         </Router>
     </Provider>

@@ -2,19 +2,26 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import Misc from '../../helpers/misc';
+import { thumbs } from '../../helpers/states';
 import moment from 'moment';
 import { decorators } from '@orange-marmalade/paginate-this';
 
 // app componenets
 import AccountDropdown from '../account-dropdown';
 
+const createMarkup = (markup) => {
+  return {__html: markup};
+}
+
 // entry type post
-const postEntry = (props) => (
+const PostEntry = ({ contentRef, ...props }) => (
     <article className="card-published-entry post-entry">
         <div className="card-content-entry">
             <ul className="card-user-entry inline-list-grid align-center no-spacing">
                 <li className="has-image">
-                    <a href={Misc.urlFull(props.urlProfile)} data-dropdown={`drop-account-info-${props.codigoMuro}`} aria-expanded={false} data-options="is_hover:true" className="rounded-thumb no-outline" title={props.nombreUsuario}><img src={props.imagenUsuario} alt={props.nombreUsuario} className="rounded-img size30" /></a>
+                    <a data-dropdown={`drop-account-info-${props.codigoMuro}`} aria-expanded={false} data-options="is_hover:true" className="rounded-thumb no-outline" title={props.nombreUsuario}>
+                        <img src={props.imagenUsuario} alt={props.nombreUsuario} className="rounded-img size30" onError={e => { Misc.imageDefault(e.target, thumbs.avatar()) }} />
+                    </a>
                     <AccountDropdown id={`drop-account-info-${props.codigoMuro}`} {...props} />
                 </li>
                 <li>
@@ -27,22 +34,24 @@ const postEntry = (props) => (
             </ul>
 
             <ul className="inline-list-grid align-top">
-                <li className="has-image">
+                {/*<li className="has-image">
                     <img src="http://via.placeholder.com/200x200" alt="" className="radius-img size100" />
-                </li>
+                </li>*/}
                 <li>
-                    <h4>Vestibulum et sem tristique, sollicitudin purus et, faucibus lacus. Duis volutpat ut diam vitae facilisis.</h4>
-                    <p className="gray-dark-text text-md">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris sed varius odio. Vestibulum vel risus vitae risus posuere aliquam. Nunc dictum pretium urna</p>
-                    <ul className="card-tags-entry inline-list-items inst-color-secondary text-md">
-                        <li><a>#Tecnologia</a></li>
-                        <li><a>#Robotica</a></li>
-                        <li><a>#biotecnologia</a></li>
-                    </ul>
+                    <div className="text-description-entry container-more" ref={typeof contentRef === 'function' ? contentRef : null} dangerouslySetInnerHTML={createMarkup(props.textoMuro)}>
+                        {/*<h4>Vestibulum et sem tristique, sollicitudin purus et, faucibus lacus. Duis volutpat ut diam vitae facilisis.</h4>
+                        <p className="gray-dark-text text-md">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris sed varius odio. Vestibulum vel risus vitae risus posuere aliquam. Nunc dictum pretium urna</p>
+                        <ul className="card-tags-entry inline-list-items inst-color-secondary text-md">
+                            <li><a>#Tecnologia</a></li>
+                            <li><a>#Robotica</a></li>
+                            <li><a>#biotecnologia</a></li>
+                        </ul>*/}
+                    </div>
                 </li>
             </ul>
         </div>
 
-        <div className="card-action-entry">
+        {/*<div className="card-action-entry">
             <ul className="inline-list-grid align-center">
                 <li>
                     <ul className="inline-list-items no-bullet gray-light-text text-sm">
@@ -68,20 +77,33 @@ const postEntry = (props) => (
                     </ul>
                 </li>
             </ul>
-        </div>
+        </div>*/}
     </article>
 );
 
 class Entry extends Component {
     constructor(props) {
         super(props);
+
+        // initial attributes
+        this.configShowMore = {
+            'container': '.container-more',
+            'maxlen': 300
+        };
+    }
+
+    componentDidMount() {
+        Misc.showMore({
+            ...this.configShowMore,
+            container: this.nodeTxt
+        });
     }
 
     render() {
         const { record } = this.props;
 
         return(
-            postEntry(record)
+            <PostEntry {...record} contentRef={node => this.nodeTxt = node} />
         );
     }
 }

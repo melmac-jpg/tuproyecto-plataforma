@@ -260,9 +260,13 @@
   @import "landing/layout/sections/andifuturo/andifuturo-success-stories";
 
   // coomeva
-  @import "landing/layout/sections/coomeva/coomeva-stats-numbers";
-  @import "landing/layout/sections/coomeva/coomeva-services-section";
-  @import "landing/layout/sections/coomeva/coomeva-galardon-section";
+  @import "landing/layout/sections/coomeva/coomeva-header";
+  @import "landing/layout/sections/coomeva/coomeva-slider";
+  @import "landing/layout/sections/coomeva/coomeva-about";
+
+  // @import "landing/layout/sections/coomeva/coomeva-stats-numbers";
+  // @import "landing/layout/sections/coomeva/coomeva-services-section";
+  // @import "landing/layout/sections/coomeva/coomeva-galardon-section";
 
   // mapacine
   @import "landing/layout/sections/mapacine/mapacine-institution-description";
@@ -333,6 +337,7 @@
 
 	// copo
 	@import "landing/layout/sections/copo/copo-header";
+	@import "landing/layout/sections/copo/copo-slider";
 
 
 // states

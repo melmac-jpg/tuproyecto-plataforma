@@ -213,8 +213,8 @@ class CompraController extends Controller
 				abort(404);
 			}
 
-			$seller = Usuario::find($purchase->seg_codigo_usuario);
-			if(!$seller instanceof Usuario){
+			$seller = Usuario::getEntitysUser($purchase->seg_codigo_usuario);
+			if(count($seller) == 0 ){
 				abort(404);
 			}
 
@@ -262,6 +262,8 @@ class CompraController extends Controller
 							// Send notification
 							$data['_template'] = 'emails.marketplace.offeracceptance';
 							$data['_subject'] = 'Aceptación de oferta';
+							$data['_product'] = $product->nombre_producto;
+							$data['_url_action'] = route('marketplace.compras.index');
 
 						}else if($request->has('confirm_offer') && !$request->confirm_offer) {
 							$purchase->codigo_estado = Estado::getState('rejected');

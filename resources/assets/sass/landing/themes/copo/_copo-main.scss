@@ -1,4 +1,4 @@
-#{$wrapper-land}.wrapper-tuproyecto {
+#{$wrapper-land}.wrapper-copo {
 
 	/**
 	* =========================
@@ -12,18 +12,7 @@
 	* =========================
 	*/
 
-
-	#{$main-land} {
-
-		@extend %copo-header !optional;
-
-		// .section-land {
-		// 	.title-section-land {
-		// 		color: $koideas-bright-red-color;
-		// 		font-weight: 600;
-		// 	}
-		// }
-
-	}
+	@extend %copo-header !optional;
+	@extend %copo-slider !optional;
 
 }

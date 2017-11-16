@@ -1,11 +1,104 @@
 %copo-header {
-	.copo-header {
-		background-color: black;
+	#header-land {
+		background: -moz-linear-gradient(top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.6) 100%); /* FF3.6-15 */
+		background: -webkit-linear-gradient(top, rgba(0,0,0,0.8) 0%,rgba(0,0,0,0.6) 100%); /* Chrome10-25,Safari5.1-6 */
+		background: linear-gradient(to bottom, rgba(0,0,0,0.8) 0%,rgba(0,0,0,0.6) 100%); /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
+		filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#cc000000', endColorstr='#99000000',GradientType=0 ); /* IE6-9 */
 
-		.top-bar {
+		border-top: 0;
+		border-bottom: 1px solid $base;
 
-			.inst-logo {
+		// variables
+		// --------------------
 
+		$top-bar-height: 130px;
+
+		// --------------------
+
+		#nav-header {
+
+			.top-bar {
+				height: $top-bar-height;
+
+				.wrap-inst-logo {
+					height: $top-bar-height;
+
+					.inst-logo {
+						height: 100%;
+    				display: inline-grid;
+
+    				.inst-logo-img {
+							margin-top: 10px;
+    				}
+					}
+				}
+
+				.top-bar-section {
+					text-align: center;
+
+					.menu-list {
+						display: inline-block;
+
+						.menu-item {
+							height: $top-bar-height;
+
+							.menu-anchor {
+								padding: 0;
+								margin: rem-calc(0 26);
+								display: inline-block;
+								color: $white;
+								font-weight: 400;
+								width: auto;
+								height: 100%;
+						    line-height: 130px;
+
+						    &:hover {
+						    	border-bottom: 0;
+						    }
+							}
+
+							&.active {
+								border-bottom-color: $white;
+							}
+
+							.dropdown {
+								background: rgba(0, 0, 0, 0.4);
+						    padding: 18px 0;
+						    border-radius: 4px;
+						    margin-top: -30px;
+
+								.dropdown-item-menu-anchor {
+
+								}
+							}
+						}
+
+						.active {
+
+						}
+
+					}
+
+					.list-social-header {
+						width: auto;
+				    list-style: outside none none;
+				    margin: 0;
+				    display: inline-block;
+
+				    li {
+				    	height: $top-bar-height;
+
+					    .header-social-icons {
+					    	height: 100%;
+						    line-height: 130px;
+
+					    	&:hover {
+									border: 0;
+					    	}
+					    }
+				    }
+					}
+				}
 			}
 		}
 	}

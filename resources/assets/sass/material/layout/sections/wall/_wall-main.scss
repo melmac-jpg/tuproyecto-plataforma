@@ -12,7 +12,7 @@
 
 	.content-chosen-publishing {
 		a {
-			&:hover { text-decoration: none; }
+			&:hover, &:focus { text-decoration: none; }
 		}
 	}
 

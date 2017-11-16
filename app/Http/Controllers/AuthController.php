@@ -40,7 +40,14 @@ class AuthController extends Controller {
 	   		RegistroSesion::dataPrepare($institution);
 
 			$data = Institucion::getLandingData($institution);
-			return View::make('public.landing.landing', $data);
+
+			// Landing page personalization
+			if($institution->personalizacion_landing) {
+				return view("public.landing.institutions.{$institution->slug_institucion}", $data);
+			}
+
+			// Default Landing page
+			return view('public.landing.landing', $data);
 		}
 		App::abort(404);
 	}

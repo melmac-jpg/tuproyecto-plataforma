@@ -40,7 +40,7 @@ class CartaCompromisoCompra extends Model
 	public static function getDataCommitment($codigo_carta_compormiso_compra)
 	{
 		$query = RegistroFaseUsuario::query();
-		$query->select('registro_fase_usuario.codigo_usuario', 'valor_asignacion_rfu', 'codigo_carta_compormiso_compra as id_commitment', 'clase_emprendimiento.codigo_clase_emprendimiento', 'nombre_empresa', 'carta_compormiso_compra.nombre_representante_legal', 'apellidos_representante_legal', 'identificacion_rep_legal', 'nit_empresa', 'registro_fase_usuario.codigo_registro_fase_usuario','ciudad_empresa.nombre_ciudad as ciudad_empresa','ciudad_rep_legal.nombre_ciudad as ciudad_rep_legal', 'entidad.seg_codigo_usuario as owner',
+		$query->select('registro_fase_usuario.codigo_usuario', 'valor_asignacion_rfu', 'codigo_carta_compormiso_compra as id_commitment', 'clase_emprendimiento.codigo_clase_emprendimiento', 'nombre_empresa', 'carta_compormiso_compra.nombre_representante_legal', 'apellidos_representante_legal', 'identificacion_rep_legal', 'nit_empresa', 'registro_fase_usuario.codigo_registro_fase_usuario','ciudad_empresa.nombre_ciudad as ciudad_empresa','ciudad_rep_legal.nombre_ciudad as ciudad_rep_legal', 'entidad.seg_codigo_usuario as owner', 'carta_compormiso_compra.fecha_aceptacion_carta_compormiso_compra',
 			DB::raw("(CASE person.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN person.nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE person.nombre_usuario END) as nombre_usuario")
 		);
 

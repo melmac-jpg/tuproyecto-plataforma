@@ -1,5 +1,5 @@
 {{-- coomeva services  --}}
-<section id="coomeva-services-section" class="block-vpadding-both">
+{{-- <section id="coomeva-services-section" class="block-vpadding-both">
 	<div class="row">
 		<div class="small-12 columns">
 			<div class="content-data-list">
@@ -38,16 +38,15 @@
 			</div>
 		</div>
 	</div>
-</section>
+</section> --}}
 
 {{-- galardon --}}
-<section id="coomeva-galardon-section" class="block-vpadding-both">
+{{-- <section id="coomeva-galardon-section" class="block-vpadding-both">
 	<div class="row">
 		<div class="small-12 columns">
 			<div class="content-data-list">
 
 				<ul class="tabs browse-list-mask mobile-block-grid-1 tablet-block-grid-4 medium-block-grid-4" data-deep-link="true" data-update-history="true" data-deep-link-smudge="true" data-deep-link-smudge="500" data-tabs id="deeplinked-tabs">
-
 					<li class="tabs-title is-active">
 						<a href="#panel1d" aria-selected="true">
 							<div class="item-wrap-list radius text-center coomeva-galardon-boxes">
@@ -88,7 +87,6 @@
 							</div>
 						</a>
 					</li>
-
 					<li class="tabs-title">
 						<a href="#panel4d">
 							<div class="item-wrap-list radius text-center coomeva-galardon-boxes">
@@ -141,11 +139,11 @@
 			</div>
 		</div>
 	</div>
-</section>
+</section> --}}
 
 {{-- coomeva estadisticas --}}
 
-<section id="coomeva-stats-numbers" class="block-vpadding-both">
+{{-- <section id="coomeva-stats-numbers" class="block-vpadding-both">
 	<div class="row">
 		<div class="small-12 columns">
 			<div class="content-data-list">
@@ -210,5 +208,75 @@
 
 		</div>
 	</div>
+</section> --}}
+
+
+{{-- Slider --}}
+<section id="coomeva-slider">
+	<figure class="slick-slider-coomeva">
+		<div class="wrap-img-slider">
+			<div class="content-image-banner1"></div>
+		</div>
+		<div class="wrap-img-slider">
+			<div class="content-image-banner2"></div>
+		</div>
+		<div class="wrap-img-slider">
+			<div class="content-image-banner3"></div>
+		</div>
+		<div class="wrap-img-slider">
+			<div class="content-image-banner4"></div>
+		</div>
+		<div class="wrap-img-slider">
+			<div class="content-image-banner5"></div>
+		</div>
+	</figure>
 </section>
+
+{{-- About --}}
+<section id="coomeva-about" class="block-vpadding-both">
+	<div class="block-vpadding-both">
+		<div class="row">
+			<div class="mobile-12 tablet-12 medium-8 columns">
+				<div class="flex-video widescreen vimeo about-video radius">
+					<iframe width="560" height="315" src="https://www.youtube.com/embed/9eqT3YAA824?rel=0&amp;controls=0" frameborder="0" allowfullscreen></iframe>
+				</div>
+			</div>
+			<div class="mobile-12 tablet-12 medium-4 columns">
+				<h3 class="title-medium about-title">¿Qué encontrarás en esta red?</h3>
+				<p class="text-paragraph-normal about-text">Es un espacio creado para los profesionales colombianos con el propósito de formar comunidades relacionadas a su ocupación y/o profesión, además de ofrecer beneficios tangibles para su vida profesional, laboral y empresarial.</p>
+				<p class="text-paragraph-normal about-text black-text">¡Únete a la comunidad de profesionales que progresan!</p>
+			</div>
+		</div>
+	</div>
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 

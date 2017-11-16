@@ -11,7 +11,7 @@ use Auth, Input, Validator, DB, App, Queue, Log, Lang, Entrust;
 
 use TuProyecto, MetaData, SendEmail;
 
-use App\Muro, App\Estado, App\Modulo, App\MuroInstitucion, App\RegistroSesion;
+use App\Muro, App\Estado, App\Modulo, App\MuroInstitucion, App\RegistroSesion, App\Canal, App\CategoriaCanal;
 
 class MuroController extends Controller {
 
@@ -20,9 +20,7 @@ class MuroController extends Controller {
      */
     public function __construct()
     {
-    	if (App::environment('local')) {
-    		$this->middleware('react', ['only' => ['index']]);
-    	}
+		$this->middleware('react', ['only' => ['index', 'show']]);
     }
 
 	/**
@@ -32,15 +30,9 @@ class MuroController extends Controller {
 	 */
 	public function index(Request $request)
 	{
-		if (App::environment('local')) {
-			return view('layout.document.layout');
-		}
-
-		if ($request->ajax()) {
-	        return response()->json(Muro::search());
-		}
-		$data = Muro::getGlobalData();
-		return view('core/wall/wall', $data);
+		$channel['channels'] = Canal::getChannels()->toArray();
+		$channel['categories'] = CategoriaCanal::getCategories()->toArray();
+		return view('layout.document.layout', compact('channel'));
 	}
 
 	/**
@@ -71,13 +63,22 @@ class MuroController extends Controller {
 
 				DB::beginTransaction();
 	        	try {
-					// Foro
+					// Wall
 					$muro->fill($data);
 					$muro->texto_muro = strip_tags(trim($muro->texto_muro),'<br><a>');
 					$muro->visibilidad_muro = Muro::getVisibility('public');
 					$muro->codigo_modulo = Modulo::getModule('wall');
 					$muro->codigo_estado = Estado::getState('active');
 		   			$muro->codigo_usuario = Auth::user()->codigo_usuario;
+
+		   			// Channel
+		   			if(Input::has('url_canal')) {
+		   				$channel = Canal::where('url_canal', Input::get('url_canal'))->where('canal.codigo_institucion', RegistroSesion::getInstitution())->first();
+		   				if(!$channel instanceof Canal) {
+		   					throw new \Exception("No existe canal ".Input::get('url_canal'));
+		   				}
+		   				$muro->codigo_canal = $channel->codigo_canal;
+		   			}
 
 		   			if(Input::has('srcparams-user')) {
    						// Decrypt src-params
@@ -124,7 +125,7 @@ class MuroController extends Controller {
 			}
             return response()->json(['success' => false, 'errors' => $muro->errors]);
 		}
-    	App::abort(404);
+    	abort(404);
 	}
 
 
@@ -136,7 +137,9 @@ class MuroController extends Controller {
 	 */
 	public function show($id)
 	{
-		//
+		$channel['channels'] = Canal::getChannels()->toArray();
+		$channel['categories'] = CategoriaCanal::getCategories()->toArray();
+		return view('layout.document.layout', compact('channel'));
 	}
 
 
@@ -196,40 +199,6 @@ class MuroController extends Controller {
 			}catch(\Exception $e){
 				DB::rollback();
 				Log::error($e->getMessage());
-	            return response()->json(['success' => false, 'errors' => trans('app.exception')]);
-			}
-		}
-    	App::abort(404);
-	}
-
-	/**
-	 * Display preview metadata.
-	 *
-	 * @return Response
-	 */
-	public function metadata()
-	{
-		if (Request::ajax()) {
-			try {
-				// Validate URL
-				$data = Input::all();
-				if(Input::has('url')) {
-					// Remove HTML tags from a string
-					$data['url'] = strip_tags(Input::get('url'));
-				}
-
-				$validator = Validator::make($data, array('url' => 'required|url'));
-				if (!$validator->passes()) {
-		            throw new Exception($validator->errors());
-		        }
-
-	     		$meta = new MetaData(trim($data['url']));
-				$meta->parse();
-				$metaData = $meta->finalize();
-				$metaData->success = true;
-				return Response::json($metaData);
-			}catch(\Exception $e){
-				Log::warning($e->getMessage());
 	            return response()->json(['success' => false, 'errors' => trans('app.exception')]);
 			}
 		}

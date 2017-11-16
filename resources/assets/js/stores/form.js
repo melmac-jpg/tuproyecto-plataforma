@@ -2,14 +2,14 @@
 const initialState = {};
 
 // action types
-export const types = {
+export const actionTypes = {
 	FILL_DATA: '@@form/FILL_DATA'
 };
 
 // action creators
 export const actionCreators = {
 	fillFormData: (formFields) => ({
-		type: types.FILL_DATA,
+		type: actionTypes.FILL_DATA,
 		payload: formFields
 	})
 };
@@ -19,7 +19,7 @@ export default function reducer (state = initialState, action) {
 	const { type, payload } = action;
 
 	switch (type) {
-		case types.FILL_DATA :
+		case actionTypes.FILL_DATA :
 			return {...state, ...payload};
 		default:
 			return state;

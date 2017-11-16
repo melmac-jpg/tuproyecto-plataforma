@@ -55,10 +55,16 @@ class Muro extends Model {
    	public static function search()
    	{
         $query = Muro::query();
-		$query->select('muro.*', 'usuario.*', 'muro.codigo_usuario as owner', 'usuariom.nickname_usuario as nickname_reference',
+		$query->select('muro.*', 'usuario.*', DB::raw("COALESCE(usuario.imagen_usuario, '') as imagen_usuario"), 'muro.codigo_usuario as owner', 'usuariom.nickname_usuario as nickname_reference', 'nombre_ciudad', 'nombre_pais', 'nombre_especialidad', 'nombre_nivel_educacion',
 			DB::raw("usuario.nombre_usuario as nombre_usuario"), DB::raw("usuariom.nombre_usuario as nombre_reference")
 		);
 		$query->join('seguridad.usuario as usuario', 'muro.codigo_usuario', '=', 'usuario.codigo_usuario');
+		$query->leftjoin('core.ciudad', 'usuario.codigo_ciudad', '=', 'ciudad.codigo_ciudad');
+		$query->leftjoin('core.pais', 'ciudad.codigo_pais', '=', 'pais.codigo_pais');
+
+		$query->leftjoin('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario');
+		$query->leftjoin('core.especialidad', 'persona.codigo_especialidad', '=', 'especialidad.codigo_especialidad');
+		$query->leftjoin('core.nivel_educacion', 'persona.codigo_nivel_educacion', '=', 'nivel_educacion.codigo_nivel_educacion');
 
 		// User wall
 		$query->leftjoin('seguridad.usuario as usuariom', function($join) {
@@ -134,10 +140,16 @@ class Muro extends Model {
    	public static function getPosts($codigo_muro)
    	{
    		$query = Muro::query();
-        $query->select('muro.*','usuario.*', 'muro.codigo_usuario as owner', 'usuariom.nickname_usuario as nickname_reference',
+        $query->select('muro.*','usuario.*', DB::raw("COALESCE(usuario.imagen_usuario, '') as imagen_usuario"), 'muro.codigo_usuario as owner', 'usuariom.nickname_usuario as nickname_reference', 'nombre_ciudad', 'nombre_pais', 'nombre_especialidad', 'nombre_nivel_educacion',
 			DB::raw("usuario.nombre_usuario as nombre_usuario"), DB::raw("usuariom.nombre_usuario as nombre_reference")
         );
 		$query->join('seguridad.usuario', 'muro.codigo_usuario', '=', 'usuario.codigo_usuario');
+		$query->leftjoin('core.ciudad', 'usuario.codigo_ciudad', '=', 'ciudad.codigo_ciudad');
+		$query->leftjoin('core.pais', 'ciudad.codigo_pais', '=', 'pais.codigo_pais');
+
+		$query->leftjoin('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario');
+		$query->leftjoin('core.especialidad', 'persona.codigo_especialidad', '=', 'especialidad.codigo_especialidad');
+		$query->leftjoin('core.nivel_educacion', 'persona.codigo_nivel_educacion', '=', 'nivel_educacion.codigo_nivel_educacion');
 
 		// User wall
 		$query->leftjoin('seguridad.usuario as usuariom', function($join) {
@@ -177,6 +189,11 @@ class Muro extends Model {
 		$object->imagen_usuario = $post->imagen_usuario;
 		$object->nombre_usuario = $post->nombre_usuario;
 		$object->nickname_usuario = $post->nickname_usuario;
+		$object->nombre_ciudad = $post->nombre_ciudad;
+		$object->nombre_pais = $post->nombre_pais;
+		$object->profesion_usuario = $post->profesion_usuario;
+		$object->nombre_especialidad = $post->nombre_especialidad;
+		$object->nombre_nivel_educacion = $post->nombre_nivel_educacion;
 
 		$object->nombre_reference = $post->nombre_reference;
 		$object->nickname_reference = $post->nickname_reference;
