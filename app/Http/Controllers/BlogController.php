@@ -6,7 +6,7 @@ use App\Http\Controllers\Controller;
 
 use TuProyecto, Request, View, Response, Auth, App, Input, DB, Log;
 
-use App\Contenido, App\TipoContenido, App\Estado, App\ContenidoInstitucion, App\RegistroSesion;
+use App\Contenido, App\TipoContenido, App\Estado, App\ContenidoInstitucion, App\RegistroSesion, App\PrivacidadContenido;
 
 class BlogController extends Controller {
 
@@ -62,6 +62,7 @@ class BlogController extends Controller {
 					$article->codigo_usuario = Auth::user()->codigo_usuario;
 					$article->fecha_contenido = date('Y-m-d');
 					$article->hora_contenido = date('H:m:s');
+					$article->privacidad_contenido = PrivacidadContenido::getPrivacy('public');
 					$article->url_contenido = slugtp(Input::get('nombre_contenido'), $article->getTable(), 'url_contenido');
 					$article->save();
 
