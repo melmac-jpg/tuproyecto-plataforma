@@ -9,6 +9,7 @@ import { Route, Link, Switch } from 'react-router-dom';
 // app componenets
 import ChoosePublishing from './form/choose-publishing';
 import FormPost from './form/form-post';
+import FormEvent from './form/form-event';
 import FormSubscribeChannel from './form/form-subscribe-channel';
 
 const ButtonPublishing = ({ match, ownerData, hasChannel }) => (
@@ -35,6 +36,8 @@ const SwitchForm = ({ match, history, location, ...props }) => {
     switch(params.formPublish) {
         case 'post':
             return (<FormPost {...props} />);
+        case 'event':
+            return (<FormEvent {...props} />);
         default:
             return null;
     }

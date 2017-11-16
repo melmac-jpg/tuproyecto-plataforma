@@ -10,13 +10,13 @@ $box-shadow-button: 0px 3px 6px rgba($black, .3) !default;
 $box-shadow-button-active: 0px 3px 12px rgba($black, .3) !default;
 
 @if $include-html-button-classes {
-	button, .button {
+	button:not(.btn), .button {
 		// Foundation's styles
 		@include button-base;
     @include button-size;
     @include button-style;
 
-    @include single-transition(background-color);
+    @include single-transition(background-color, 200ms, ease);
 
     &.secondary { @include button-style($bg:$secondary-button-bg-color, $bg-hover:$secondary-button-bg-hover, $border-color:$secondary-button-border-color); }
     &.success   { @include button-style($bg:$success-button-bg-color, $bg-hover:$success-button-bg-hover, $border-color:$success-button-border-color); }
@@ -211,7 +211,7 @@ $box-shadow-button-active: 0px 3px 12px rgba($black, .3) !default;
   button::-moz-focus-inner {border:0; padding:0;}
 
   @media #{$medium-up} {
-    button, .button {
+    button:not(.btn), .button {
       @include button-base($style:false, $display:inline-block);
       @include button-size($padding:false, $full-width:false);
     }

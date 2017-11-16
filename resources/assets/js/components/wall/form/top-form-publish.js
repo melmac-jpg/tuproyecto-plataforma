@@ -1,0 +1,80 @@
+// resources/assets/js/components/wall/form/top-form-publish.js
+import React from 'react';
+import PropTypes from 'prop-types';
+import { connect } from 'react-redux';
+import { strToNickname } from '../../../helpers/misc';
+import $ from 'jquery';
+
+const TopFormPublish = ({ ownerData, handleClose, type }) => {
+    let iconPublish = '';
+    let labelPublish = '';
+
+    switch(type){
+        case 'post':
+            iconPublish = 'mdi-pin';
+            labelPublish = 'Post';
+            break;
+        case 'event':
+            iconPublish = 'mdi-calendar';
+            labelPublish = 'Evento';
+            break;
+        default:
+            iconPublish = 'mdi-pin';
+            labelPublish = 'Post';
+    }
+
+    const tooltipToRef = el => {
+        let $el = $(el);
+
+        if( $el.length && ({}).hasOwnProperty.call($.fn, 'foundation') ) {
+            $(document).foundation('tooltip', 'reflow');
+        }
+    }
+
+    return(
+        <div className="row">
+            <div className="mobile-6 columns">
+                <ul className="inline-list-grid align-center gray-dark-text">
+                    <li className="has-image">
+                        <img src={ownerData.imagenUsuario} alt={strToNickname(ownerData.nicknameUsuario)} className="rounded-img size40" />
+                    </li>
+                    <li>
+                        <span className="text-md">{ownerData.nombreUsuario}</span>
+                    </li>
+                </ul>
+            </div>
+            <div className="mobile-6 columns">
+                <ul className="inline-list-grid align-center text-right">
+                    <li>
+                        <span data-tooltip aria-haspopup="true" className="action-hover-circle tiny icon-18 tip-top radius" title={labelPublish} ref={node => { tooltipToRef(node); }}>
+                            <i className={`mdi ${iconPublish}`}></i>
+                        </span>
+                    </li>
+                    <li className="has-image">
+                        <a href="#" title="cerrar" onClick={handleClose}>
+                            <span className="action-hover-circle tiny icon-18">
+                                <i className="mdi mdi-close"></i>
+                            </span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    );
+};
+
+TopFormPublish.propTypes = {
+    ownerData: PropTypes.object.isRequired,
+    type: PropTypes.string.isRequired
+};
+
+TopFormPublish.defaultProps = {
+    handleClose: () => {},
+    type: ''
+};
+
+const mapStateToProps = state => ({
+    ownerData: state.session.user
+});
+
+export default connect(mapStateToProps)(TopFormPublish)

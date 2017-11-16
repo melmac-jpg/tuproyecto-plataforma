@@ -66,9 +66,11 @@
 							<li class="tab-title <%- type == 'conferencias' ? 'active' : '' %>">
 								<a href="<%- Route.route('aprende.tipo', { 'type': 'conferencias' })%>" title="Conferencias" aria-controls="conferencias">Conferencias</a>
 							</li>
-							<li class="tab-title <%- type == 'micontenido' ? 'active' : '' %>">
-								<a href="<%- Route.route('aprende.tipo', { 'type': 'micontenido' })%>" title="Mi contenido" aria-controls="micontenido"><i class="mdi mdi-school mdi-21 vcenter icon-tab"></i>Mi contenido</a>
-							</li>
+							@if(Auth::check())
+								<li class="tab-title <%- type == 'micontenido' ? 'active' : '' %>">
+									<a href="<%- Route.route('aprende.tipo', { 'type': 'micontenido' })%>" title="Mi contenido" aria-controls="micontenido"><i class="mdi mdi-school mdi-21 vcenter icon-tab"></i>Mi contenido</a>
+								</li>
+							@endif
 						</ul>
 					</div>
 				</div>
@@ -164,18 +166,20 @@
 										</div>
 									</section>
 
-									<section id="content-section-mycourses" class="content <%- $.inArray(type,['micontenido']) != -1 ? 'active' : '' %>" id="micontenido">
-										<div class="row">
-											<div class="small-12 columns">
-												<div class="content-data-list content-course-list h-hollow-both">
-													@include('public.noresults', ['message' => 'No hay resultados'])
-													<ul id='browse-list-mycourses' class="browse-list-learn mobile-block-grid-1 small-block-grid-2 tablet-block-grid-3 medium-block-grid-4 xxlarge-block-grid-5 browse-list-mask browse-list-mycourses responsive-browse">
-														<!-- Render micontenido list -->
-													</ul>
+									@if(Auth::check())
+										<section id="content-section-mycourses" class="content <%- $.inArray(type,['micontenido']) != -1 ? 'active' : '' %>" id="micontenido">
+											<div class="row">
+												<div class="small-12 columns">
+													<div class="content-data-list content-course-list h-hollow-both">
+														@include('public.noresults', ['message' => 'No hay resultados'])
+														<ul id='browse-list-mycourses' class="browse-list-learn mobile-block-grid-1 small-block-grid-2 tablet-block-grid-3 medium-block-grid-4 xxlarge-block-grid-5 browse-list-mask browse-list-mycourses responsive-browse">
+															<!-- Render micontenido list -->
+														</ul>
+													</div>
 												</div>
 											</div>
-										</div>
-									</section>
+										</section>
+									@endif
 								</div>
 							</div>
 						</div>
@@ -218,7 +222,7 @@
 						<li>Profesor: <span class="gray-dark-text bold-text">Carlos Perez</span></li>
 					</ul> --}}
 
-					<div class="assessment-stars">
+					{{-- <div class="assessment-stars">
 						<div class="stars-rating stars-18 readonly disabled">
 							<input type="radio" name="codigo_evaluacion_course_<%- codigo_curso %>" id="codigo_evaluacion_course_<%- codigo_curso %>_5" value="5" required="required">
 							<label for="codigo_evaluacion_course_<%- codigo_curso %>_5" class="label-terms"><i class="mdi mdi-star"></i></label>
@@ -235,7 +239,9 @@
 							<input type="radio" name="codigo_evaluacion_course_<%- codigo_curso %>" id="codigo_evaluacion_course_<%- codigo_curso %>_1" value="1"  required="required">
 							<label for="codigo_evaluacion_course_<%- codigo_curso %>_1" class="label-terms"><i class="mdi mdi-star"></i></label>
 						</div>
-					</div>
+					</div> --}}
+
+					<p class="description-item-list text-md gray-dark-text clean-bottom ellipsis"><%- descripcion_curso %></p>
 					<div class="foot-info-mask">
 						<% if( curso_gratis ) { %><span class="text-md dark-text">Gratis</span><% } %>
 						<ul class="list-icons-mask list-icons-browse">

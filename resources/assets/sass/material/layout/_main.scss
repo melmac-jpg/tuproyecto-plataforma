@@ -271,7 +271,7 @@ body {
 
 	/**
 	* ==============================
-	* Styles for wall
+	* Styles for comunity/wall
 	* ==============================
 	*/
 	#wall-wrapper {
@@ -290,9 +290,6 @@ body {
 		@extend %registration-general-info !optional;
 		@extend %registration-community-channels !optional;
 	}
-
-
-
 
 	@extend %app-errors !optional;
 

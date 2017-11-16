@@ -4,12 +4,12 @@
 // ------------------
 
 //
-// variables
+// @variables
 //
 $editor-box-shadow: box-shadow( 1px 1px 4px $iron ) !default;
 
 //
-// mixins
+// @mixins
 //
 
 // mixin for editors
@@ -284,4 +284,12 @@ $editor-box-shadow: box-shadow( 1px 1px 4px $iron ) !default;
       color: $white;
     }
   }
+}
+
+// editor wysiwyg
+.editor-content {
+	.note-editor {
+		padding: 0;
+    border: none;
+	}
 }

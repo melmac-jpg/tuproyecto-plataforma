@@ -15,9 +15,23 @@ $roles: () !default;
 $color-roles: () !default;
 $color-function-factor: -15% !default;
 
-// ==================
-// list global styles
-// ==================
+// Table of Content
+//
+// a. list global styles
+// 01. Header - topbar
+// 02. Main Container
+// 03. Styles for programs section
+// 04. Styles for entities
+// 05. Styles for evaluation projects
+// 06. Styles for learns section
+// 07. Styles for features section
+// 08. Styles for payments section
+// 09. Styles for app errors section
+// 10. Styles for user register section
+
+// =====================
+// a. list global styles
+// =====================
 
 // user entrepreneurship
 ul.list-circles-entrepreneurship {
@@ -194,7 +208,7 @@ ul.list-circles-entrepreneurship {
 }
 
 /*
-* Header - topbar
+* 01. Header - topbar
 */
 #{$header-wrap} {
 
@@ -268,7 +282,7 @@ ul.list-circles-entrepreneurship {
 }
 
 /*
-* Main Container
+* 02. Main Container
 */
 #{$main-wrap} {
 
@@ -308,9 +322,9 @@ ul.list-circles-entrepreneurship {
 	}
 
 	/**
-	* ===========================
-	* Styles for programs section
-	* ===========================
+	* ===============================
+	* 03. Styles for programs section
+	* ===============================
 	*/
 	#calls-wrapper {
 
@@ -375,9 +389,9 @@ ul.list-circles-entrepreneurship {
 	}
 
 	/**
-	* ===================
-	* Styles for entities
-	* ===================
+	* =======================
+	* 04. Styles for entities
+	* =======================
 	*/
 	#project-wrapper {
 
@@ -387,9 +401,9 @@ ul.list-circles-entrepreneurship {
 	}
 
 	/**
-	* ==============================
-	* Styles for evaluation projects
-	* ==============================
+	* ==================================
+	* 05. Styles for evaluation projects
+	* ==================================
 	*/
 	#evaluation-project-wrapper {
 
@@ -399,9 +413,9 @@ ul.list-circles-entrepreneurship {
 	}
 
 	/**
-	* =========================
-	* Styles for learns section
-	* =========================
+	* =============================
+	* 06. Styles for learns section
+	* =============================
 	*/
 	#course-wrapper {
 
@@ -411,9 +425,9 @@ ul.list-circles-entrepreneurship {
 	}
 
 	/**
-	* =========================
-	* Styles for features section
-	* =========================
+	* ===============================
+	* 07. Styles for features section
+	* ===============================
 	*/
 	#features-wrapper {
 		.features-vertical-menu {
@@ -440,9 +454,9 @@ ul.list-circles-entrepreneurship {
 	}
 
 	/**
-	* =========================
-	* Styles for payments section
-	* =========================
+	* ===============================
+	* 08. Styles for payments section
+	* ===============================
 	*/
 	#pricing-wrapper {
 		#pricing-main {
@@ -506,9 +520,9 @@ ul.list-circles-entrepreneurship {
 
 
 	/**
-	* =========================
-	* Styles for app errors section
-	* =========================
+	* =================================
+	* 09. Styles for app errors section
+	* =================================
 	*/
 	.app-errors {
 		.app-errors-menu {
@@ -527,11 +541,10 @@ ul.list-circles-entrepreneurship {
 	}
 
 	/**
-	* =========================
-	* Styles for user register section
-	* =========================
+	* ====================================
+	* 10. Styles for user register section
+	* ====================================
 	*/
-
 	#registration-user-wrapper {
 		.registration-process-menu {
 
@@ -610,6 +623,24 @@ ul.list-circles-entrepreneurship {
 								}
 							}
 				  	}
+					}
+				}
+			}
+		}
+	}
+
+	/*
+	* ====================================
+	* 11. Styles for comunity/wall section
+	* ====================================
+	*/
+	#wall-wrapper {
+		.publishing-type-actions {
+
+			.choice-publishing-type {
+				&:hover, &.active {
+					> i {
+						color: #{$secondary-color};
 					}
 				}
 			}

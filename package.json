@@ -13,19 +13,40 @@
   },
   "browserify": {
     "transform": [
-      "browserify-shim"
+      "browserify-shim",
+      "browserify-css"
     ]
+  },
+  "browser": {
+    "react-summernote": "react-summernote/dist/react-summernote.js"
   },
   "browserify-shim": {
     "jquery": "global:jQuery",
     "foundation": {
       "exports": "global:Foundation",
       "depends": [
-        "jquery"
+        "jquery:$"
       ]
     },
     "moment": {
-      "exports": "global.moment"
+      "exports": "global:moment"
+    },
+    "summernote/dist/summernote.js": {
+      "depends": [
+        "jquery:$"
+      ]
+    },
+    "react-summernote": {
+      "exports": "ReactSummernote",
+      "depends": [
+        "jquery:$",
+        "summernote/dist/summernote.js:$.fn.summernote"
+      ]
+    },
+    "react-summernote/lang/summernote-es-ES.js": {
+      "depends": [
+        "jquery:jQuery"
+      ]
     }
   },
   "@std/esm": {
@@ -39,6 +60,7 @@
     "babel-preset-stage-3": "^6.24.1",
     "babelify": "^7.3.0",
     "browserify": "^14.4.0",
+    "browserify-css": "^0.13.1",
     "browserify-shim": "^3.8.14",
     "bundle-collapser": "^1.2.1",
     "envify": "^4.1.0",
@@ -57,9 +79,11 @@
     "@std/esm": "^0.11.0",
     "axios": "^0.17.0",
     "babel-register": "^6.26.0",
+    "bootstrap-sass": "^3.3.7",
     "cldr-data": "^31.0.2",
     "cldr-data-downloader": "^0.3.2",
     "cldrjs": "^0.5.0",
+    "codemirror": "^5.31.0",
     "connect-mongo": "^1.2.0",
     "cookie-parser": "^1.4.1",
     "dotenv": "^4.0.0",
@@ -90,6 +114,7 @@
     "react-redux": "^5.0.5",
     "react-router-config": "^1.0.0-beta.4",
     "react-router-dom": "^4.1.2",
+    "react-summernote": "^2.0.0",
     "redux": "^3.6.0",
     "redux-devtools-extension": "^2.13.2",
     "redux-thunk": "^2.2.0",
