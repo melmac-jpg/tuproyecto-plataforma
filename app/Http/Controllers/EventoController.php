@@ -10,7 +10,7 @@ use TuProyecto;
 
 use DB, Request, View, Response, Auth, Input, Log, Lang, App;
 
-use App\Evento, App\Estado, App\TipoEventoCalendario, App\TipoEvento, App\EventoInstitucion, App\AsesoriaInstitucion, App\RegistroSesion;
+use App\Evento, App\Estado, App\TipoEventoCalendario, App\TipoEvento, App\EventoInstitucion, App\AsesoriaInstitucion, App\RegistroSesion, App\Muro, App\Modulo;
 
 class EventoController extends Controller {
 
@@ -110,8 +110,17 @@ class EventoController extends Controller {
 					$response = new \stdClass();
 					switch (Input::has('action')) {
 						case 'wall':
+							// Prepare data wall
+							$data = [];
+							$data['codigo_modulo'] = Modulo::getModule('calendar');
+							$data['codigo_recurso_modulo'] = $event->codigo_evento;
 
-							break;
+							$muro = Muro::store($data);
+							if( !$muro instanceof Muro ) {
+								throw new \Exception("Error creando post muro");
+							}
+							$response = Muro::buildPosts(Muro::getPosts($muro->codigo_muro));
+						break;
 
 						default:
 							$response->codigo_evento = TuProyecto::encryptSrcParams([$event->codigo_evento]);
@@ -129,8 +138,8 @@ class EventoController extends Controller {
 					return Response::json($response);
 				}catch(\Exception $e){
 				    DB::rollback();
-					Log::error($e->getMessage());
-					return Response::json(array('success' => false, 'errors' => Lang::get('app.exception')));
+					Log::error(sprintf('%s:%s', 'EventoController store', $e->getMessage()));
+					return Response::json(['success' => false, 'errors' => Lang::get('app.exception')]);
 				}
 			}
 			return Response::json(array('success' => false, 'errors' => $event->errors));
