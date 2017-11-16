@@ -38,7 +38,7 @@ if(typeof window !== 'undefined') {
 const wNumb = require('../libs/wnumb/wNumb.js');
 
 // moment.js
-const es = require('moment/locale/es.js');
+require('moment/locale/es.js');
 const moment = require('moment');
 
 // Globalize
@@ -61,7 +61,7 @@ const initApp = module.exports = exports = function () {
     select2Trigger();
     datepickerTrigger();
     (new InitAnimated()).initialize();
-};
+}
 // initialize methods immediately
 // ------------------------------
 !(function () {
@@ -290,14 +290,14 @@ function initFoundation () {
             }
         }
     });
-};
+}
 
 /*
 * initialize form config
 */
-const initConfigForm = () => {
+const initConfigForm = module.exports.initConfigForm = (parentNode) => {
     // Show maxLength
-    $('[data-maxlen]').each(function(index, el) {
+    $('[data-maxlen]', parentNode).each(function(index, el) {
         var $el = $(el),
             textFld = $el.val(),
             maxLength = parseInt( $el.data('maxlen') ),
@@ -328,13 +328,14 @@ const initConfigForm = () => {
 
     // Initialize Materialize form fields
     Materialize.updateTextFields();
-    $('select').material_select();
-    $('textarea.materialize-textarea').trigger('autoresize');
-    $('input[data-abide-validator*=maxLength], textarea[data-abide-validator*=maxLength], input[length], textarea[length]').characterCounter();
-    $('.button-collapse').sideNav();
+    $('select', parentNode).material_select('destroy');
+    $('select', parentNode).material_select();
+    $('textarea.materialize-textarea', parentNode).trigger('autoresize');
+    $('input[data-abide-validator*=maxLength], textarea[data-abide-validator*=maxLength], input[length], textarea[length]', parentNode).characterCounter();
+    $('.button-collapse', parentNode).sideNav();
 
     // reload plugins
-    $('select').trigger('change.select2');
+    $('select', parentNode).trigger('change.select2');
 
     // handler events plugins
     $(document).off('focus blur', '.tagsinput input');
@@ -421,7 +422,7 @@ function validateForm () {
             validateFormEvents(el);
         });
     };
-};
+}
 /**
 * validate fields
 * @param $invalid_fields collection or element
@@ -481,7 +482,7 @@ function invalidFocusField (formInvalid) {
             complete: null
         });
     }
-};
+}
 function validateFieldOne (form, originalSelf, e) {
 
     var settings = form.data(Foundation.libs.abide.attr_name(true) + '-init') || {};
@@ -492,7 +493,7 @@ function validateFieldOne (form, originalSelf, e) {
         // customize validation
         validateFields(originalSelf);
     }.bind(originalSelf), settings.timeout);
-};
+}
 /**
 * validate form events
 */
@@ -571,12 +572,12 @@ function validateFormEvents (formScope) {
           validateFieldOne(form, this, e);
         }
     });
-};
+}
 
 /**
 * Trigger jquery.inputmask plugin config
 */
-const configInputMask = () => {
+const configInputMask = module.exports.configInputMask = (element) => {
     Inputmask.extendDefaults({
         autoUnmask: true,
         removeMaskOnSubmit: true,
@@ -750,18 +751,20 @@ const configInputMask = () => {
     };
 
     for (var selector in config){
-        $(selector).each(function(index, el) {
+        var $selector = $(element).length ? $(element).filter(selector) : $(selector);
+
+        $selector.each(function(index, el) {
             var $el = $(el);
 
             $el.inputmask( config[selector] );
         });
     }
-};
+}
 
 /**
 * config moment.js
 */
-function configDateFormatter () {
+function configDateFormatter() {
     // redefine moment locale
     var monthsShortDot = 'Ene._Feb._Mar._Abr._May._Jun._Jul._Ago._Sep._Oct._Nov._Dic.'.split('_'),
         monthsShort = 'Ene_Feb_Mar_Abr_May_Jun_Jul_Ago_Sep_Oct_Nov_Dic'.split('_');
@@ -802,7 +805,7 @@ function configGlobalize () {
 /**
 * init select2 plugin
 */
-const select2Trigger = module.exports.select2Trigger = function(element) {
+const select2Trigger = module.exports.select2Trigger = (element) => {
     let config = {
         '.choice-select' : { language:"es", placeholder:'Seleccione una opción' },
         '.choice-select-deselect'  : { language:"es", placeholder:'Seleccione una opción', allowClear: true },
@@ -903,7 +906,8 @@ const select2Trigger = module.exports.select2Trigger = function(element) {
 /**
 * Trigger foundation datepicker plugin
 */
-const datepickerTrigger = module.exports.datepickerTrigger = function(element) {
+const datepickerTrigger = module.exports.datepickerTrigger = (element) => {
+    jQuery.datetimepicker.setLocale('es');
 
     var config = {
         '.fdatepicker' : {
@@ -914,15 +918,14 @@ const datepickerTrigger = module.exports.datepickerTrigger = function(element) {
 
     var configTp = {
         '.datetimepk': {
-            lang: 'es',
             timepicker: true,
             format: 'Y-m-d H:i',
             step: 30,
             mask: '9999-19-39 29:59',
-            scrollInput: false
+            scrollInput: false,
+            startDate: new Date()
         },
         '.datepk': {
-            lang: 'es',
             timepicker: false,
             format: 'Y-m-d',
             step: 30,
@@ -930,7 +933,6 @@ const datepickerTrigger = module.exports.datepickerTrigger = function(element) {
             scrollInput: false
         },
         '.datebeforepk': {
-            lang: 'es',
             timepicker: false,
             format: 'Y-m-d',
             step: 30,
@@ -947,7 +949,7 @@ const datepickerTrigger = module.exports.datepickerTrigger = function(element) {
         $selector.each(function(index, el) {
             var $el = $(el);
 
-            if( $el.data('datepicker') == undefined ){
+            if( $el.data('datepicker') === undefined ){
                 $el.fdatepicker(config[selector]);
             }
         });
@@ -960,7 +962,7 @@ const datepickerTrigger = module.exports.datepickerTrigger = function(element) {
         $selector.each(function(index, el) {
             var $el = $(el);
 
-            if( $el.data('xdsoft_datetimepicker') == undefined ){
+            if( $el.data('xdsoft_datetimepicker') === undefined ){
                 $el.datetimepicker(configTp[selector]);
             }
         });

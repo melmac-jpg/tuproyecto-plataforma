@@ -7,7 +7,8 @@ import { actionCreators } from '../../../stores/wall';
 import laroute from '../../../helpers/laroute';
 import Misc, { strToNickname } from '../../../helpers/misc';
 import NoSSR from 'react-no-ssr';
-import { select2Trigger, datepickerTrigger } from '../../../init-app';
+import { select2Trigger, datepickerTrigger, initConfigForm } from '../../../init-app';
+import $ from 'jquery';
 
 // app components
 import Form from '../../containers/form';
@@ -59,10 +60,12 @@ class FormEvent extends Component {
         this.props.onClose();
     }
 
+    // assign plugins to elements
     assignPlugins() {
         const $nodeForm = $(this.nodeForm);
 
         $nodeForm.find('select').each((index, el) => {
+            $(el).material_select();
             select2Trigger(el);
         });
 
@@ -71,6 +74,7 @@ class FormEvent extends Component {
         });
     }
 
+    // unassign plugins
     unassignPlugins() {
         const $nodeForm = $(this.nodeForm);
 
@@ -79,6 +83,8 @@ class FormEvent extends Component {
                 $(el).select2('destroy');
                 $(el).off('select2');
             }
+
+            $(el).material_select('destroy');
         });
 
         $nodeForm.find('.datetimepk').each((index, el) => {
@@ -116,10 +122,16 @@ class FormEvent extends Component {
 
                         <div className="row">
                             <div className="small-12 columns input-field">
-                                <select name="codigo_tipo_evento" className="browser-default choice-select" placeholder="Tipo de evento" data-placeholder="Tipo de evento" defaultValue="">
-                                    <option></option>
-                                    { eventTypes.map((et, k) => (
-                                        <option value={et.codigoTipoEvento}>{ et.nombreTipoEvento }</option>
+                                <select
+                                    className="browser-default choice-select"
+                                    name="codigo_tipo_evento"
+                                    data-placeholder="Tipo de evento"
+                                    placeholder="Tipo de evento"
+                                    defaultValue=""
+                                >
+                                    <option value=""></option>
+                                    { eventTypes.map(et => (
+                                        <option key={et.codigoTipoEvento} value={et.codigoTipoEvento}>{ et.nombreTipoEvento }</option>
                                     )) }
                                 </select>
                             </div>
@@ -139,7 +151,7 @@ class FormEvent extends Component {
                                 </select>
                             </div>
                             <div className="small-12 tablet-6 columns input-field">
-                                <input type="text" name="lugar_evento" id="lugar_evento" required />
+                                <input type="text" name="lugar_evento" id="lugar_evento" />
                                 <label htmlFor="lugar_evento">Lugar del evento</label>
                             </div>
                         </div>

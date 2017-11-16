@@ -10,7 +10,7 @@ use TuProyecto;
 
 use DB, Request, View, Response, Auth, Input, Log, Lang, App;
 
-use App\Evento, App\Estado, App\TipoEventoCalendario, App\TipoEvento, App\EventoInstitucion, App\AsesoriaInstitucion, App\RegistroSesion, App\Muro, App\Modulo;
+use App\Evento, App\Estado, App\TipoEventoCalendario, App\TipoEvento, App\EventoInstitucion, App\AsesoriaInstitucion, App\RegistroSesion, App\Muro, App\Modulo, App\Canal, App\ContenidoCanal;
 
 class EventoController extends Controller {
 
@@ -106,14 +106,32 @@ class EventoController extends Controller {
 					$eventInstitution->codigo_estado = Estado::getState('active');
 		   			$eventInstitution->save();
 
+		   			// Channel
+		   			$channel = null;
+		   			if(Input::has('url_canal')) {
+		   				$channel = Canal::where('url_canal', Input::get('url_canal'))->where('canal.codigo_institucion', RegistroSesion::getInstitution())->first();
+		   				if(!$channel instanceof Canal) {
+		   					throw new \Exception("No existe canal ".Input::get('url_canal'));
+		   				}
+
+		   				$cchannel = new ContenidoCanal;
+		   				$cchannel->codigo_canal = $channel->codigo_canal;
+		   				$cchannel->codigo_estado = Estado::getState('active');
+		   				$cchannel->codigo_modulo = Modulo::getModule('calendar');
+		   				$cchannel->codigo_recurso_modulo = $event->codigo_evento;
+		   				$cchannel->save();
+		   			}
+
 					// Prepare response
 					$response = new \stdClass();
 					switch (Input::has('action')) {
 						case 'wall':
 							// Prepare data wall
 							$data = [];
+							$data['codigo_canal'] = $channel instanceof Canal ?  $channel->codigo_canal : null;
 							$data['codigo_modulo'] = Modulo::getModule('calendar');
 							$data['codigo_recurso_modulo'] = $event->codigo_evento;
+							$data['texto_muro'] = sprintf('%s <a href="%s" target="_blank">Ver más</a>', $event->nombre_evento, route('calendario.evento.show', ['evento' => $event->url_evento]));
 
 							$muro = Muro::store($data);
 							if( !$muro instanceof Muro ) {

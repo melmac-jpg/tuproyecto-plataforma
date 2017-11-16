@@ -32766,10 +32766,10 @@ button:not(.btn), .button {
   background-color: #16275E;
   border-color: transparent;
   color: #FFFFFF;
-  -moz-transition: background-color 1s;
-  -o-transition: background-color 1s;
-  -webkit-transition: background-color 1s;
-  transition: background-color 1s;
+  -moz-transition: background-color 200ms ease;
+  -o-transition: background-color 200ms ease;
+  -webkit-transition: background-color 200ms ease;
+  transition: background-color 200ms ease;
   text-transform: uppercase;
   text-decoration: none; }
   /* line 163, ../../resources/assets/libs/foundation/scss/foundation/components/_buttons.scss */

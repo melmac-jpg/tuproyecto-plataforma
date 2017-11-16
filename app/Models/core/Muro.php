@@ -24,7 +24,7 @@ class Muro extends Model {
 
 	public $timestamps = false;
 
-	protected $fillable = ['metadatos_muro', 'texto_muro', 'codigo_modulo', 'codigo_recurso_modulo'];
+	protected $fillable = ['metadatos_muro', 'texto_muro', 'codigo_modulo', 'codigo_recurso_modulo', 'codigo_canal'];
 
     public static function getVisibility($visibility)
     {
@@ -64,27 +64,6 @@ class Muro extends Model {
 			$muro->visibilidad_muro = self::getVisibility('public');
 			$muro->codigo_estado = Estado::getState('active');
 			$muro->codigo_usuario = Auth::user()->codigo_usuario;
-
-   			// Channel
-			if(isset($data['url_canal']) && !empty($data['url_canal'])) {
-   				$channel = Canal::where('url_canal', $data['url_canal'])->where('canal.codigo_institucion', RegistroSesion::getInstitution())->first();
-   				if(!$channel instanceof Canal) {
-   					throw new \Exception("No existe canal {$data['url_canal']}");
-   				}
-   				$muro->codigo_canal = $channel->codigo_canal;
-   			}
-
-			// if(Input::has('srcparams-user')) {
-			// 	// Decrypt src-params
-			// 	list($codigo_usuario) = TuProyecto::decryptSrcParams(Input::get('srcparams-user'));
-			// 	if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
-			// 		App::abort(403);
-			// 	}
-			// 	if(Auth::user()->codigo_usuario !== $codigo_usuario) {
-			// 		$muro->codigo_recurso_modulo = $codigo_usuario;
-			// 	}
-			// }
-
 			$muro->fecha_muro = date('Y-m-d');
 			$muro->hora_muro = date('H:i:s');
 			$muro->save();
