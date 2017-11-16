@@ -85,7 +85,7 @@
 
 			<div class="mobile-12 tablet-7 columns">
 				<a href="<%= Route.route('blog.categoria.articulo', {'category': url_tipo_contenido, 'article': url_contenido}) %>" title="<%- nombre_contenido %>" title="<%- nombre_contenido %>" class="image-last-article">
-					<img src="<%- imagen_contenido %>" alt="<%- nombre_contenido %>">
+					<img src="<%- imagen_contenido %>" alt="<%- nombre_contenido %>" class="item-thumb" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';">
 				</a>
 			</div>
 
@@ -120,8 +120,8 @@
 	<script type="text/template" id="article-item-list-tpl">
 		<div class="item-wrap-list radius">
 			<div class="top-item-card">
-				<a href="<%= Route.route('blog.categoria.articulo', {'category': url_tipo_contenido, 'article': url_contenido}) %>" title="<%- nombre_contenido %>" class="card-thumb">
-					<img src="<%= imagen_contenido %>" alt=""/>
+				<a href="<%= Route.route('blog.categoria.articulo', {'category': url_tipo_contenido, 'article': url_contenido}) %>" class="card-thumb">
+					<img src="<%= imagen_contenido %>" alt="<%- nombre_contenido %>" />
 				</a>
 			</div>
 			<div class="content-item-card text-left">
@@ -150,7 +150,7 @@
 				<div class="mobile-4 columns">
 					<div class="picture-item-data">
 						<a href="<%= Route.route('blog.categoria.articulo', {'category': url_tipo_contenido, 'article': url_contenido}) %>" title="<%- nombre_contenido %>" class="data-thumbnail">
-							<img src="<%= imagen_contenido %>" alt=""/>
+							<img src="<%= imagen_contenido %>" alt="" class="item-thumb" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';"/>
 						</a>
 					</div>
 				</div>
@@ -413,7 +413,7 @@
 				<div class="mobile-4 columns">
 					<div class="picture-item-data">
 						<a href="<%= Route.route('blog.categoria.articulo', {'category': url_tipo_contenido, 'article': url_contenido}) %>" title="<%- nombre_contenido %>" class="data-thumbnail">
-							<img src="<%= imagen_contenido %>" alt=""/>
+							<img src="<%= imagen_contenido %>" alt="" class="item-thumb" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';"/>
 						</a>
 					</div>
 				</div>

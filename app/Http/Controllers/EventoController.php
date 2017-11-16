@@ -10,7 +10,7 @@ use TuProyecto;
 
 use DB, Request, View, Response, Auth, Input, Log, Lang, App;
 
-use App\Evento, App\Estado, App\TipoEventoCalendario, App\TipoEvento, App\EventoInstitucion, App\AsesoriaInstitucion, App\RegistroSesion;
+use App\Evento, App\Estado, App\TipoEventoCalendario, App\TipoEvento, App\EventoInstitucion, App\AsesoriaInstitucion, App\RegistroSesion, App\Muro, App\Modulo, App\Canal, App\ContenidoCanal;
 
 class EventoController extends Controller {
 
@@ -65,21 +65,20 @@ class EventoController extends Controller {
 			if ($event->isValid($data)) {
 				DB::beginTransaction();
 	        	try {
-					
 	        		$event->fill($data);
 					$event->codigo_calendario = $typeEvenCalendar->codigo_calendario;
 					$event->codigo_usuario = Auth::user()->codigo_usuario;
 					$event->codigo_estado = Estado::getState('active');
-					
+
 					// Event type
 					switch (Input::get('codigo_tipo_evento')) {
 					    case TipoEvento::getTypeEvent('mentoring'):
 							$event->privacidad_evento = true;
-							$event->url_evento = sprintf("%s-%s", "evento-sesion-mentoria", TuProyecto::randomUrl());
+							$event->url_evento = sprintf("%s-%s", "evento-sesion-mentoria", $event->codigo_evento);
 					        break;
 					    default:
 							$event->privacidad_evento = false;
-							$event->url_evento = sprintf("%s-%s", "evento", TuProyecto::randomUrl());
+							$event->url_evento = slugtp($event->nombre_evento, 'core.evento', 'url_evento');
 							break;
 					}
 
@@ -107,23 +106,58 @@ class EventoController extends Controller {
 					$eventInstitution->codigo_estado = Estado::getState('active');
 		   			$eventInstitution->save();
 
+		   			// Channel
+		   			$channel = null;
+		   			if(Input::has('url_canal')) {
+		   				$channel = Canal::where('url_canal', Input::get('url_canal'))->where('canal.codigo_institucion', RegistroSesion::getInstitution())->first();
+		   				if(!$channel instanceof Canal) {
+		   					throw new \Exception("No existe canal ".Input::get('url_canal'));
+		   				}
+
+		   				$cchannel = new ContenidoCanal;
+		   				$cchannel->codigo_canal = $channel->codigo_canal;
+		   				$cchannel->codigo_estado = Estado::getState('active');
+		   				$cchannel->codigo_modulo = Modulo::getModule('calendar');
+		   				$cchannel->codigo_recurso_modulo = $event->codigo_evento;
+		   				$cchannel->save();
+		   			}
+
 					// Prepare response
 					$response = new \stdClass();
-					$response->codigo_evento = TuProyecto::encryptSrcParams([$event->codigo_evento]);
-					$response->id = $event->codigo_evento;
-					$response->start = $event->fecha_evento.'T'.$event->hora_inicio_evento;
-					$response->end = $event->fecha_fin_evento.'T'.$event->hora_fin_evento;
-					$response->className = 'available';
-					$response->owner = true;
-					$response->success = true;
+					switch (Input::has('action')) {
+						case 'wall':
+							// Prepare data wall
+							$data = [];
+							$data['codigo_canal'] = $channel instanceof Canal ?  $channel->codigo_canal : null;
+							$data['codigo_modulo'] = Modulo::getModule('calendar');
+							$data['codigo_recurso_modulo'] = $event->codigo_evento;
+							$data['texto_muro'] = sprintf('%s <a href="%s" target="_blank">Ver más</a>', $event->nombre_evento, route('calendario.evento.show', ['evento' => $event->url_evento]));
+
+							$muro = Muro::store($data);
+							if( !$muro instanceof Muro ) {
+								throw new \Exception("Error creando post muro");
+							}
+							$response = Muro::buildPosts(Muro::getPosts($muro->codigo_muro));
+						break;
+
+						default:
+							$response->codigo_evento = TuProyecto::encryptSrcParams([$event->codigo_evento]);
+							$response->id = $event->codigo_evento;
+							$response->start = $event->fecha_evento.'T'.$event->hora_inicio_evento;
+							$response->end = $event->fecha_fin_evento.'T'.$event->hora_fin_evento;
+							$response->className = 'available';
+							$response->owner = true;
+							$response->success = true;
+						break;
+					}
 
 					// Commit Transaction
 					DB::commit();
 					return Response::json($response);
 				}catch(\Exception $e){
 				    DB::rollback();
-					Log::error($e->getMessage());
-					return Response::json(array('success' => false, 'errors' => Lang::get('app.exception')));
+					Log::error(sprintf('%s:%s', 'EventoController store', $e->getMessage()));
+					return Response::json(['success' => false, 'errors' => Lang::get('app.exception')]);
 				}
 			}
 			return Response::json(array('success' => false, 'errors' => $event->errors));
@@ -151,7 +185,7 @@ class EventoController extends Controller {
 		        break;
 		    default:
 				$event = Evento::getUrlEvent($id);
-				break;	
+				break;
 		}
 
 		if(!$event instanceof Evento) {
