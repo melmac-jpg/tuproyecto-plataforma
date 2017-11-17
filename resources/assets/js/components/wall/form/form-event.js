@@ -64,8 +64,9 @@ class FormEvent extends Component {
     assignPlugins() {
         const $nodeForm = $(this.nodeForm);
 
+        initConfigForm($nodeForm);
+
         $nodeForm.find('select').each((index, el) => {
-            $(el).material_select();
             select2Trigger(el);
         });
 
@@ -104,18 +105,18 @@ class FormEvent extends Component {
                         <TopFormPublish handleClose={this.handleClose} type="event" />
                         <div className="row">
                             <div className="small-12 columns input-field">
-                                <input type="text" name="nombre_evento" id="nombre_evento" required />
+                                <input type="text" name="nombre_evento" id="nombre_evento" data-abide-validator="maxLength" data-maxlen="80" required />
                                 <label htmlFor="nombre_evento">Titulo del evento</label>
                             </div>
                         </div>
 
                         <div className="row">
                             <div className="small-12 tablet-6 columns input-field">
-                                <input type="text" name="fecha_inicio" id="fecha_inicio" className="datetimepk" required />
+                                <input type="text" name="fecha_inicio" id="fecha_inicio" className="datetimepk" value="" required />
                                 <label htmlFor="fecha_inicio" className="active">Fecha inicio</label>
                             </div>
                             <div className="small-12 tablet-6 columns input-field">
-                                <input type="text" name="fecha_fin" id="fecha_fin" className="datetimepk" />
+                                <input type="text" name="fecha_fin" id="fecha_fin" className="datetimepk" value="" />
                                 <label htmlFor="fecha_fin" className="active">Fecha fin</label>
                             </div>
                         </div>
@@ -123,13 +124,12 @@ class FormEvent extends Component {
                         <div className="row">
                             <div className="small-12 columns input-field">
                                 <select
-                                    className="browser-default choice-select"
+                                    className=""
                                     name="codigo_tipo_evento"
-                                    data-placeholder="Tipo de evento"
-                                    placeholder="Tipo de evento"
                                     defaultValue=""
+                                    required
                                 >
-                                    <option value=""></option>
+                                    <option value="" disabled>Tipo de evento</option>
                                     { eventTypes.map(et => (
                                         <option key={et.codigoTipoEvento} value={et.codigoTipoEvento}>{ et.nombreTipoEvento }</option>
                                     )) }

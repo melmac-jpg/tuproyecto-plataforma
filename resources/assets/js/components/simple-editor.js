@@ -5,9 +5,16 @@ import { formToJson } from '../helpers/misc.js';
 import $ from 'jquery';
 // import 'bootstrap/dist/css/bootstrap.css';
 if( typeof window !== 'undefined' ) {
-    require('bootstrap/js/modal.js');
-    require('bootstrap/js/dropdown.js');
-    require('bootstrap/js/tooltip.js');
+    require('bootstrap-sass/assets/javascripts/bootstrap/modal.js');
+    require('bootstrap-sass/assets/javascripts/bootstrap/dropdown.js');
+    require('bootstrap-sass/assets/javascripts/bootstrap/tooltip.js');
+
+    // const bsModal = $.fn.modal.noConflict();
+    const bsDropdown = $.fn.dropdown.noConflict();
+    const bsTooltip = $.fn.tooltip.noConflict();
+    // $.fn.bsModal = bsModal;
+    $.fn.bsDropdown = bsDropdown;
+    $.fn.bsTooltip = bsTooltip;
 }
 
 class SimpleEditor extends Component {
@@ -33,8 +40,8 @@ class SimpleEditor extends Component {
     }
 
     componentDidMount() {
-        $('[data-toggle="tooltip"]').tooltip();
-        $('[data-toggle="dropdown"]').dropdown();
+        $('[data-toggle="tooltip"]').bsTooltip();
+        $('[data-toggle="dropdown"]').bsDropdown();
     }
 
     componentWillReceiveProps(nextProps) {

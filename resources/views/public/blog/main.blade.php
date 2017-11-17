@@ -478,7 +478,7 @@
 		<div class="row">
 			<div class="small-12 columns input-field">
 				<input type="text" name="nombre_contenido" id="nombre_contenido" value="<%- nombre_contenido %>" placeholder="" required class="validate">
-				<label for="nombre_contenido">Título</label>
+				<label for="nombre_contenido" data-error="El campo esta vacío">Título</label>
 			</div>
 		</div>
 		<div class="row">
@@ -493,8 +493,8 @@
 		{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-description-article') ) !!}
 			<div class="row">
 				<div class="mobile-12 columns">
-					<textarea name="texto_contenido" id="texto_contenido" rows="3" class="materialize-textarea edit-field-text wysiwyg-single"><%- texto_contenido %></textarea>
-					<label for="texto_contenido" data-error="El campo esta vació o tiene muy pocos caracteres"></label>
+					<textarea name="texto_contenido" id="texto_contenido" rows="3" class="materialize-textarea edit-field-text wysiwyg-single" required  class="validate"><%- texto_contenido %></textarea>
+					<label for="texto_contenido" data-error="El campo esta vacío"></label>
 				</div>
 			</div>
 			<div class="row">

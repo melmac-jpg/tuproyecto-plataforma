@@ -67,7 +67,7 @@ app || (app = {});
 			}
 
             var data = window.Misc.formToJson( e.target );
-
+console.log(data);
             // if the value was not modified
 			if( window.Misc.trim(data['descripcion_producto']) == window.Misc.trim(this.model.get('descripcion_producto')) ){
 				this.close();

@@ -153,7 +153,7 @@ class BlogController extends Controller {
 
 				if(Input::has('state_article')){
 					switch (Input::get('state_article')) {
-						case 'pending' || 'inactive':
+						case 'pending':
     						if(Input::has('add_request')){
 								if ( $article->isValidPublication($article->toArray()) ) {
 	    							$codigo_estado = Estado::getState('review');
@@ -162,11 +162,22 @@ class BlogController extends Controller {
 									return response()->json(['success' => false, 'errors' => $article->errors]);
 								}
     						}
+						break;
+						case 'inactive':
+    						if(Input::has('add_request')) {
+								if ( $article->isValidPublication($article->toArray()) ) {
+	    							$codigo_estado = Estado::getState('review');
+								}else{
+									DB::rollback();
+									return response()->json(['success' => false, 'errors' => $article->errors]);
+								}
+    						}
+						break;
 						case 'review':
     						if(Input::has('cancel_request')){
     							$codigo_estado = Estado::getState('pending');
     						}
-						break;
+    					break;
 						case 'published':
     						if(Input::has('finish_request')){
     							$codigo_estado = Estado::getState('pending');
@@ -194,7 +205,6 @@ class BlogController extends Controller {
 				Log::error(sprintf('%s:%s', 'BlogController:update', $e->getMessage()));
 				return response()->json(['success' => false, 'errors' => trans('app.exception')]);
 			}
-
 		}
 	}
 

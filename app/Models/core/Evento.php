@@ -33,8 +33,7 @@ class Evento extends Model {
         $rules = array(
             'nombre_evento' => 'required|string|max:80',
             'descripcion_evento' => 'required|string|words:0,80',
-        	'fecha_inicio' => 'required',
-        	'fecha_fin' => 'required'
+        	'fecha_inicio' => 'required'
         );
 
      	$validator = Validator::make($data, $rules);

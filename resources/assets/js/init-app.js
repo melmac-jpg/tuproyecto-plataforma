@@ -16,6 +16,7 @@ const Misc         = require('./helpers/misc');
 
 // foundation zurb
 const Foundation = global && global.Foundation ? require('foundation') : null;
+const Materialize = global && global.Materialize ? require('Materialize') : null;
 
 // inputmask
 let Inputmask = null;
@@ -35,7 +36,7 @@ if(typeof window !== 'undefined') {
 }
 
 // wnumb
-const wNumb = require('../libs/wnumb/wNumb.js');
+const wNumb = require('wnumb');
 
 // moment.js
 require('moment/locale/es.js');
@@ -923,7 +924,8 @@ const datepickerTrigger = module.exports.datepickerTrigger = (element) => {
             step: 30,
             mask: '9999-19-39 29:59',
             scrollInput: false,
-            startDate: new Date()
+            startDate: new Date(),
+            allowBlank: true
         },
         '.datepk': {
             timepicker: false,

@@ -288,6 +288,7 @@ class UsuarioController extends Controller {
 		$data = [];
 		$data['channels'] = Canal::getChannels();
 		$data['categories'] = CategoriaCanal::getCategories();
+
 		return view('core.middleware.channels', $data);
 	}
 
