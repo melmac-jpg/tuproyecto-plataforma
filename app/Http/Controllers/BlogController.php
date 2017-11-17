@@ -162,11 +162,11 @@ class BlogController extends Controller {
 									return response()->json(['success' => false, 'errors' => $article->errors]);
 								}
     						}
-						break;
 						case 'review':
     						if(Input::has('cancel_request')){
     							$codigo_estado = Estado::getState('pending');
     						}
+						break;
 						case 'published':
     						if(Input::has('finish_request')){
     							$codigo_estado = Estado::getState('pending');

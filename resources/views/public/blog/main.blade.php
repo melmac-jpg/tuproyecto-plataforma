@@ -121,7 +121,7 @@
 		<div class="item-wrap-list radius">
 			<div class="top-item-card">
 				<a href="<%= Route.route('blog.categoria.articulo', {'category': url_tipo_contenido, 'article': url_contenido}) %>" class="card-thumb">
-					<img src="<%= imagen_contenido %>" alt="<%- nombre_contenido %>" />
+					<img src="<%= imagen_contenido %>" alt="<%- nombre_contenido %>" class="item-thumb" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';"/>
 				</a>
 			</div>
 			<div class="content-item-card text-left">
