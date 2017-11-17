@@ -57410,7 +57410,6 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
 
 /* line 2, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-slider.scss */
 #wrapper-land.wrapper-redcoo #coomeva-slider {
-  z-index: 9;
   -moz-box-shadow: 1px 20px 50px -4px rgba(0, 0, 0, 0.25);
   -webkit-box-shadow: 1px 20px 50px -4px rgba(0, 0, 0, 0.25);
   box-shadow: 1px 20px 50px -4px rgba(0, 0, 0, 0.25);
@@ -57418,24 +57417,36 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
   * Banner landing
   * ---------------
   */ }
-  /* line 10, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-slider.scss */
+  /* line 9, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-slider.scss */
   #wrapper-land.wrapper-redcoo #coomeva-slider .slick-slider-coomeva {
     margin: 5rem 0 0 0;
     overflow: hidden;
-    height: auto;
-    max-height: auto; }
-    /* line 16, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-slider.scss */
+    height: 720px;
+    position: relative; }
+    @media only screen and (min-width: 75.0625em) and (max-width: 90em) {
+      /* line 9, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-slider.scss */
+      #wrapper-land.wrapper-redcoo #coomeva-slider .slick-slider-coomeva {
+        height: 600px; } }
+    @media only screen and (min-width: 64.0625em) and (max-width: 75em), only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 40.063em) and (max-width: 61.25em) {
+      /* line 9, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-slider.scss */
+      #wrapper-land.wrapper-redcoo #coomeva-slider .slick-slider-coomeva {
+        height: 500px; } }
+    @media only screen and (max-width: 40em), only screen and (min-width: 0) and (max-width: 30em) {
+      /* line 9, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-slider.scss */
+      #wrapper-land.wrapper-redcoo #coomeva-slider .slick-slider-coomeva {
+        height: 400px; } }
+    /* line 27, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-slider.scss */
     #wrapper-land.wrapper-redcoo #coomeva-slider .slick-slider-coomeva .slick-slide, #wrapper-land.wrapper-redcoo #coomeva-slider .slick-slider-coomeva .wrap-img-slider {
       position: relative;
       width: 100%;
       height: auto;
       overflow: hidden; }
-      /* line 22, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-slider.scss */
+      /* line 33, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-slider.scss */
       #wrapper-land.wrapper-redcoo #coomeva-slider .slick-slider-coomeva .slick-slide:before, #wrapper-land.wrapper-redcoo #coomeva-slider .slick-slider-coomeva .wrap-img-slider:before {
         content: '';
         display: block;
         padding-left: 100%; }
-      /* line 28, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-slider.scss */
+      /* line 39, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-slider.scss */
       #wrapper-land.wrapper-redcoo #coomeva-slider .slick-slider-coomeva .slick-slide img, #wrapper-land.wrapper-redcoo #coomeva-slider .slick-slider-coomeva .wrap-img-slider img {
         position: relative;
         max-width: none;
@@ -57450,46 +57461,49 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
         -ms-transform: translate(0, -30%);
         -webkit-transform: translate(0, -30%);
         transform: translate(0, -30%); }
-    /* line 42, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-slider.scss */
+    /* line 53, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-slider.scss */
     #wrapper-land.wrapper-redcoo #coomeva-slider .slick-slider-coomeva .slick-prev, #wrapper-land.wrapper-redcoo #coomeva-slider .slick-slider-coomeva .slick-next {
       cursor: pointer;
       font-size: 2rem;
       overflow: hidden;
       width: 56px;
       height: 56px;
-      background: rgba(255, 255, 255, 0.1); }
-      /* line 50, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-slider.scss */
+      background: rgba(255, 255, 255, 0.1);
+      position: absolute;
+      top: 50%;
+      margin-top: -25px; }
+      /* line 64, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-slider.scss */
       #wrapper-land.wrapper-redcoo #coomeva-slider .slick-slider-coomeva .slick-prev:before, #wrapper-land.wrapper-redcoo #coomeva-slider .slick-slider-coomeva .slick-next:before {
         font-size: 2.5rem;
-        line-height: 1;
+        line-height: 0;
         opacity: .75;
         -webkit-font-smoothing: antialiased; }
-      /* line 58, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-slider.scss */
+      /* line 72, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-slider.scss */
       #wrapper-land.wrapper-redcoo #coomeva-slider .slick-slider-coomeva .slick-prev:hover, #wrapper-land.wrapper-redcoo #coomeva-slider .slick-slider-coomeva .slick-next:hover {
         background: rgba(255, 255, 255, 0.6); }
-    /* line 63, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-slider.scss */
+    /* line 77, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-slider.scss */
     #wrapper-land.wrapper-redcoo #coomeva-slider .slick-slider-coomeva .slick-prev {
       left: 0;
       -webkit-border-bottom-right-radius: 3px;
       -webkit-border-top-right-radius: 3px;
       border-bottom-right-radius: 3px;
       border-top-right-radius: 3px;
-      padding-right: 0.25rem; }
-      /* line 68, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-slider.scss */
+      padding: 0.6875rem 0.6875rem 0.6875rem 0.4375rem; }
+      /* line 82, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-slider.scss */
       #wrapper-land.wrapper-redcoo #coomeva-slider .slick-slider-coomeva .slick-prev:before {
         content: "\F141"; }
-    /* line 73, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-slider.scss */
+    /* line 87, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-slider.scss */
     #wrapper-land.wrapper-redcoo #coomeva-slider .slick-slider-coomeva .slick-next {
       right: 0;
       -webkit-border-bottom-left-radius: 3px;
       -webkit-border-top-left-radius: 3px;
       border-bottom-left-radius: 3px;
       border-top-left-radius: 3px;
-      padding-left: 0.25rem; }
-      /* line 78, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-slider.scss */
+      padding: 0.6875rem 0.4375rem 0.6875rem 0.6875rem; }
+      /* line 92, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-slider.scss */
       #wrapper-land.wrapper-redcoo #coomeva-slider .slick-slider-coomeva .slick-next:before {
         content: "\F142"; }
-    /* line 86, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-slider.scss */
+    /* line 100, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-slider.scss */
     #wrapper-land.wrapper-redcoo #coomeva-slider .slick-slider-coomeva .wrap-img-slider .content-image-banner1, #wrapper-land.wrapper-redcoo #coomeva-slider .slick-slider-coomeva .wrap-img-slider .content-image-banner2, #wrapper-land.wrapper-redcoo #coomeva-slider .slick-slider-coomeva .wrap-img-slider .content-image-banner3, #wrapper-land.wrapper-redcoo #coomeva-slider .slick-slider-coomeva .wrap-img-slider .content-image-banner4, #wrapper-land.wrapper-redcoo #coomeva-slider .slick-slider-coomeva .wrap-img-slider .content-image-banner5 {
       background-repeat: no-repeat;
       background-position: center top;
@@ -57497,153 +57511,149 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
       height: 720px;
       min-height: 100%; }
       @media only screen and (min-width: 75.0625em) and (max-width: 90em) {
-        /* line 86, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-slider.scss */
+        /* line 100, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-slider.scss */
         #wrapper-land.wrapper-redcoo #coomeva-slider .slick-slider-coomeva .wrap-img-slider .content-image-banner1, #wrapper-land.wrapper-redcoo #coomeva-slider .slick-slider-coomeva .wrap-img-slider .content-image-banner2, #wrapper-land.wrapper-redcoo #coomeva-slider .slick-slider-coomeva .wrap-img-slider .content-image-banner3, #wrapper-land.wrapper-redcoo #coomeva-slider .slick-slider-coomeva .wrap-img-slider .content-image-banner4, #wrapper-land.wrapper-redcoo #coomeva-slider .slick-slider-coomeva .wrap-img-slider .content-image-banner5 {
           height: 600px; } }
-    /* line 98, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-slider.scss */
+    /* line 112, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-slider.scss */
     #wrapper-land.wrapper-redcoo #coomeva-slider .slick-slider-coomeva .wrap-img-slider .content-image-banner1 {
       background-image: url("http://static.tuproyecto.com/images/landing/coomeva/coomeva-slider/slide-1/coomeva-banner-img1-1920x720.jpg"); }
       @media only screen and (min-width: 64.0625em) and (max-width: 75em) {
-        /* line 98, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-slider.scss */
+        /* line 112, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-slider.scss */
         #wrapper-land.wrapper-redcoo #coomeva-slider .slick-slider-coomeva .wrap-img-slider .content-image-banner1 {
           background-image: url("http://static.tuproyecto.com/images/landing/coomeva/coomeva-slider/slide-1/coomeva-banner-img1-1200x500.jpg");
           height: 500px; } }
       @media only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 40.063em) and (max-width: 61.25em) {
-        /* line 98, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-slider.scss */
+        /* line 112, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-slider.scss */
         #wrapper-land.wrapper-redcoo #coomeva-slider .slick-slider-coomeva .wrap-img-slider .content-image-banner1 {
           background-image: url("http://static.tuproyecto.com/images/landing/coomeva/coomeva-slider/slide-1/coomeva-banner-img1-1024x500.jpg");
           height: 500px; } }
       @media only screen and (max-width: 40em), only screen and (min-width: 0) and (max-width: 30em) {
-        /* line 98, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-slider.scss */
+        /* line 112, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-slider.scss */
         #wrapper-land.wrapper-redcoo #coomeva-slider .slick-slider-coomeva .wrap-img-slider .content-image-banner1 {
           background-image: url("http://static.tuproyecto.com/images/landing/coomeva/coomeva-slider/slide-1/coomeva-banner-img1-640x400.jpg");
           height: 400px; } }
-    /* line 119, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-slider.scss */
+    /* line 133, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-slider.scss */
     #wrapper-land.wrapper-redcoo #coomeva-slider .slick-slider-coomeva .wrap-img-slider .content-image-banner2 {
       background-image: url("http://static.tuproyecto.com/images/landing/coomeva/coomeva-slider/slide-2/coomeva-banner-img2-1920x720.jpg"); }
       @media only screen and (min-width: 64.0625em) and (max-width: 75em) {
-        /* line 119, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-slider.scss */
+        /* line 133, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-slider.scss */
         #wrapper-land.wrapper-redcoo #coomeva-slider .slick-slider-coomeva .wrap-img-slider .content-image-banner2 {
           background-image: url("http://static.tuproyecto.com/images/landing/coomeva/coomeva-slider/slide-2/coomeva-banner-img2-1200x500.jpg");
           height: 500px; } }
       @media only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 40.063em) and (max-width: 61.25em) {
-        /* line 119, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-slider.scss */
+        /* line 133, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-slider.scss */
         #wrapper-land.wrapper-redcoo #coomeva-slider .slick-slider-coomeva .wrap-img-slider .content-image-banner2 {
           background-image: url("http://static.tuproyecto.com/images/landing/coomeva/coomeva-slider/slide-2/coomeva-banner-img2-1024x500.jpg");
           height: 500px; } }
       @media only screen and (max-width: 40em), only screen and (min-width: 0) and (max-width: 30em) {
-        /* line 119, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-slider.scss */
+        /* line 133, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-slider.scss */
         #wrapper-land.wrapper-redcoo #coomeva-slider .slick-slider-coomeva .wrap-img-slider .content-image-banner2 {
           background-image: url("http://static.tuproyecto.com/images/landing/coomeva/coomeva-slider/slide-2/coomeva-banner-img2-640x400.jpg");
           height: 400px; } }
-    /* line 139, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-slider.scss */
+    /* line 152, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-slider.scss */
     #wrapper-land.wrapper-redcoo #coomeva-slider .slick-slider-coomeva .wrap-img-slider .content-image-banner3 {
       background-image: url("http://static.tuproyecto.com/images/landing/coomeva/coomeva-slider/slide-3/coomeva-banner-img3-1920x720.jpg"); }
       @media only screen and (min-width: 64.0625em) and (max-width: 75em) {
-        /* line 139, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-slider.scss */
+        /* line 152, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-slider.scss */
         #wrapper-land.wrapper-redcoo #coomeva-slider .slick-slider-coomeva .wrap-img-slider .content-image-banner3 {
           background-image: url("http://static.tuproyecto.com/images/landing/coomeva/coomeva-slider/slide-3/coomeva-banner-img3-1200x500.jpg");
           height: 500px; } }
       @media only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 40.063em) and (max-width: 61.25em) {
-        /* line 139, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-slider.scss */
+        /* line 152, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-slider.scss */
         #wrapper-land.wrapper-redcoo #coomeva-slider .slick-slider-coomeva .wrap-img-slider .content-image-banner3 {
           background-image: url("http://static.tuproyecto.com/images/landing/coomeva/coomeva-slider/slide-3/coomeva-banner-img3-1024x500.jpg");
           height: 500px; } }
       @media only screen and (max-width: 40em), only screen and (min-width: 0) and (max-width: 30em) {
-        /* line 139, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-slider.scss */
+        /* line 152, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-slider.scss */
         #wrapper-land.wrapper-redcoo #coomeva-slider .slick-slider-coomeva .wrap-img-slider .content-image-banner3 {
           background-image: url("http://static.tuproyecto.com/images/landing/coomeva/coomeva-slider/slide-3/coomeva-banner-img3-640x400.jpg");
           height: 400px; } }
-    /* line 159, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-slider.scss */
+    /* line 171, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-slider.scss */
     #wrapper-land.wrapper-redcoo #coomeva-slider .slick-slider-coomeva .wrap-img-slider .content-image-banner4 {
       background-image: url("http://static.tuproyecto.com/images/landing/coomeva/coomeva-slider/slide-4/coomeva-banner-img4-1920x720.jpg"); }
       @media only screen and (min-width: 64.0625em) and (max-width: 75em) {
-        /* line 159, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-slider.scss */
+        /* line 171, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-slider.scss */
         #wrapper-land.wrapper-redcoo #coomeva-slider .slick-slider-coomeva .wrap-img-slider .content-image-banner4 {
           background-image: url("http://static.tuproyecto.com/images/landing/coomeva/coomeva-slider/slide-4/coomeva-banner-img4-1200x500.jpg");
           height: 500px; } }
       @media only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 40.063em) and (max-width: 61.25em) {
-        /* line 159, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-slider.scss */
+        /* line 171, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-slider.scss */
         #wrapper-land.wrapper-redcoo #coomeva-slider .slick-slider-coomeva .wrap-img-slider .content-image-banner4 {
           background-image: url("http://static.tuproyecto.com/images/landing/coomeva/coomeva-slider/slide-4/coomeva-banner-img4-1024x500.jpg");
           height: 500px; } }
       @media only screen and (max-width: 40em), only screen and (min-width: 0) and (max-width: 30em) {
-        /* line 159, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-slider.scss */
+        /* line 171, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-slider.scss */
         #wrapper-land.wrapper-redcoo #coomeva-slider .slick-slider-coomeva .wrap-img-slider .content-image-banner4 {
           background-image: url("http://static.tuproyecto.com/images/landing/coomeva/coomeva-slider/slide-4/coomeva-banner-img4-640x400.jpg");
           height: 400px; } }
-    /* line 179, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-slider.scss */
+    /* line 190, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-slider.scss */
     #wrapper-land.wrapper-redcoo #coomeva-slider .slick-slider-coomeva .wrap-img-slider .content-image-banner5 {
       background-image: url("http://static.tuproyecto.com/images/landing/coomeva/coomeva-slider/slide-5/coomeva-banner-img5-1920x720.jpg"); }
       @media only screen and (min-width: 64.0625em) and (max-width: 75em) {
-        /* line 179, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-slider.scss */
+        /* line 190, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-slider.scss */
         #wrapper-land.wrapper-redcoo #coomeva-slider .slick-slider-coomeva .wrap-img-slider .content-image-banner5 {
           background-image: url("http://static.tuproyecto.com/images/landing/coomeva/coomeva-slider/slide-5/coomeva-banner-img5-1200x500.jpg");
           height: 500px; } }
       @media only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 40.063em) and (max-width: 61.25em) {
-        /* line 179, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-slider.scss */
+        /* line 190, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-slider.scss */
         #wrapper-land.wrapper-redcoo #coomeva-slider .slick-slider-coomeva .wrap-img-slider .content-image-banner5 {
           background-image: url("http://static.tuproyecto.com/images/landing/coomeva/coomeva-slider/slide-5/coomeva-banner-img5-1024x500.jpg");
           height: 500px; } }
       @media only screen and (max-width: 40em), only screen and (min-width: 0) and (max-width: 30em) {
-        /* line 179, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-slider.scss */
+        /* line 190, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-slider.scss */
         #wrapper-land.wrapper-redcoo #coomeva-slider .slick-slider-coomeva .wrap-img-slider .content-image-banner5 {
           background-image: url("http://static.tuproyecto.com/images/landing/coomeva/coomeva-slider/slide-5/coomeva-banner-img5-640x400.jpg");
           height: 400px; } }
 
-/* line 2, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-about.scss */
-#wrapper-land.wrapper-redcoo #main-land #coomeva-about {
-  z-index: 8;
-  background-color: #FFFFFF; }
-  /* line 6, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-about.scss */
-  #wrapper-land.wrapper-redcoo #main-land #coomeva-about .flex-video {
-    overflow: visible; }
-    /* line 9, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-about.scss */
-    #wrapper-land.wrapper-redcoo #main-land #coomeva-about .flex-video.about-video {
-      margin-top: 0.625rem; }
-      /* line 12, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-about.scss */
-      #wrapper-land.wrapper-redcoo #main-land #coomeva-about .flex-video.about-video iframe {
-        -moz-border-radius: 18px;
-        -webkit-border-radius: 18px;
-        border-radius: 18px;
-        -moz-box-shadow: 0px 5px 10px 0px rgba(0, 0, 0, 0.22);
-        -webkit-box-shadow: 0px 5px 10px 0px rgba(0, 0, 0, 0.22);
-        box-shadow: 0px 5px 10px 0px rgba(0, 0, 0, 0.22);
-        border: 5px solid #FFFFFF; }
-  @media only screen and (min-width: 0) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.063em) and (max-width: 61.25em) {
-    /* line 22, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-about.scss */
-    #wrapper-land.wrapper-redcoo #main-land #coomeva-about .coomeva-padding-box {
-      padding: 0; }
-    /* line 25, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-about.scss */
-    #wrapper-land.wrapper-redcoo #main-land #coomeva-about .about-video {
-      margin-top: 0; }
-    /* line 29, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-about.scss */
-    #wrapper-land.wrapper-redcoo #main-land #coomeva-about .about-title {
-      margin-top: 0.625rem; } }
-  /* line 34, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-about.scss */
+/* line 4, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-about.scss */
+#wrapper-land.wrapper-redcoo #main-land #coomeva-about .flex-video {
+  overflow: visible; }
+  /* line 7, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-about.scss */
+  #wrapper-land.wrapper-redcoo #main-land #coomeva-about .flex-video.about-video {
+    margin-top: 0.625rem; }
+    /* line 10, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-about.scss */
+    #wrapper-land.wrapper-redcoo #main-land #coomeva-about .flex-video.about-video iframe {
+      -moz-border-radius: 18px;
+      -webkit-border-radius: 18px;
+      border-radius: 18px;
+      -moz-box-shadow: 0px 5px 10px 0px rgba(0, 0, 0, 0.22);
+      -webkit-box-shadow: 0px 5px 10px 0px rgba(0, 0, 0, 0.22);
+      box-shadow: 0px 5px 10px 0px rgba(0, 0, 0, 0.22);
+      border: 5px solid #FFFFFF; }
+@media only screen and (min-width: 0) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.063em) and (max-width: 61.25em) {
+  /* line 20, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-about.scss */
+  #wrapper-land.wrapper-redcoo #main-land #coomeva-about .coomeva-padding-box {
+    padding: 0; }
+  /* line 23, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-about.scss */
+  #wrapper-land.wrapper-redcoo #main-land #coomeva-about .about-video {
+    margin-top: 0; }
+  /* line 27, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-about.scss */
   #wrapper-land.wrapper-redcoo #main-land #coomeva-about .about-title {
-    font-weight: 400;
-    font-family: 'Josefin Sans', sans-serif;
-    font-style: italic;
-    font-size: 2.375rem;
-    margin-bottom: 1.5625rem;
-    padding-bottom: 1.5625rem;
-    color: #42D342;
-    position: relative;
-    margin-top: 0.5625rem; }
-    /* line 45, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-about.scss */
-    #wrapper-land.wrapper-redcoo #main-land #coomeva-about .about-title:after {
-      position: absolute;
-      content: '';
-      height: 4px;
-      background-color: #CCCCCC;
-      width: 50px;
-      bottom: 0;
-      left: 0; }
-  /* line 56, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-about.scss */
-  #wrapper-land.wrapper-redcoo #main-land #coomeva-about .about-text {
-    font-weight: 400;
-    font-family: 'Josefin Sans', sans-serif; }
+    margin-top: 0.625rem; } }
+/* line 32, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-about.scss */
+#wrapper-land.wrapper-redcoo #main-land #coomeva-about .about-title {
+  font-weight: 400;
+  font-family: 'Josefin Sans', sans-serif;
+  font-style: italic;
+  font-size: 2.375rem;
+  margin-bottom: 1.5625rem;
+  padding-bottom: 1.5625rem;
+  color: #42D342;
+  position: relative;
+  margin-top: 0.5625rem; }
+  /* line 43, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-about.scss */
+  #wrapper-land.wrapper-redcoo #main-land #coomeva-about .about-title:after {
+    position: absolute;
+    content: '';
+    height: 4px;
+    background-color: #CCCCCC;
+    width: 50px;
+    bottom: 0;
+    left: 0; }
+/* line 54, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-about.scss */
+#wrapper-land.wrapper-redcoo #main-land #coomeva-about .about-text {
+  font-weight: 400;
+  font-family: 'Josefin Sans', sans-serif; }
 
 /* line 3, ../../resources/assets/sass/landing/layout/sections/mapacine/_mapacine-institution-description.scss */
 .wrapper-mapacine #mapacine-institution-description {
