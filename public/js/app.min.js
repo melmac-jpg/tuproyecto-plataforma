@@ -1473,8 +1473,8 @@
          * Build URI with route and base url
          */
         , urlFull: function ( route ){
-            var baseUrl = typeof process !== 'undefined' && process.env.NODE_ENV !== 'production'
-                            ? process.env.host + process.env.BASE_PATHNAME
+            var baseUrl = typeof process !== 'undefined' && process.env.host
+                            ? (process.env.NODE_ENV !== 'production' ? process.env.host + process.env.BASE_PATHNAME : process.env.host)
                             : document.url;
 
             if( !this.isUrl(baseUrl) || this.isUrl(route)  )

@@ -1,6 +1,5 @@
 // resources/server/ssrender.js
 // dependencies require
-const config                        = require( getAssetsPath('config/config.json', __dirname) );
 const React                         = require('react');
 const { renderToString }            = require('react-dom/server');
 const { StaticRouter }              = require('react-router-dom');
@@ -32,6 +31,11 @@ const handleRequest = (req, res) => {
 	return promiseData.then((rawData) => {
 		let parsedData = camelizeKeys(JSON.parse(rawData));
 		const branch = matchRoutes(routes, req.url);
+
+        // set host envirotment variable returned by capplication server
+        if( parsedData.session && parsedData.session.rootUrl ){
+            process.env.host = parsedData.session.rootUrl;
+        }
 
 		// create redux store with preloaded state
 		store = factoryStore(parsedData);
