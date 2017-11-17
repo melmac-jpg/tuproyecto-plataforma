@@ -56,6 +56,16 @@ class Institucion extends Model {
 		return 'tuproyecto';
 	}
 
+	public static function getTypeMembership($type)
+	{
+    	switch ($type) :
+		    case 'subscription': return 1;
+		    case 'plans': return 2;
+		    case 'purchase': return 3;
+			default: return 'Not type identified';
+		endswitch;
+    }
+
 	public static function getTypeRegister($type)
 	{
     	switch ($type) :

@@ -4,8 +4,8 @@ import PropTypes from 'prop-types';
 import { bindActionCreators } from 'redux';
 import { connect } from 'react-redux';
 import { Route, withRouter, Switch } from 'react-router-dom';
-import { actionCreators } from '../../stores/wall';
-import { decorators } from '@orange-marmalade/paginate-this';
+import { actionCreators, LIST_ID as listIdWall } from '../../stores/wall';
+import { decorators, currentQuery } from '@orange-marmalade/paginate-this';
 import { isEqual, range } from 'lodash';
 import NoSSR from 'react-no-ssr';
 
@@ -37,7 +37,7 @@ const renderPreload = (count) => {
     ))
 }
 
-const WrapPreload = () => (<section className="wrap-publishied-entries">{renderPreload(15)}</section>);
+const WrapPreload = ({ count=0 }) => (<section className="wrap-publishied-entries">{renderPreload(count)}</section>);
 
 class WallEntries extends Component {
     constructor(props) {
@@ -62,11 +62,6 @@ class WallEntries extends Component {
         }
     }
 
-    componentDidMount() {
-        // initialize pagination
-        this.props.initPagination();
-    }
-
     componentWillReceiveProps(nextProps) {
         const { location:locationNext, history:historyNext } = nextProps;
         const { showByChannel } = this.props;
@@ -84,7 +79,7 @@ class WallEntries extends Component {
             ({}).hasOwnProperty.call(locationNext.state, 'channel') &&
             this.passChannelPrivacity(locationNext)
         ) {
-            showByChannel(locationNext.state && locationNext.state.channel);
+            showByChannel(locationNext.state && locationNext.state.channel, 100);
         }
     }
 
@@ -113,7 +108,7 @@ class WallEntries extends Component {
     }
 
     render() {
-        const { match, listId, isLoading, isAdding, location } = this.props;
+        const { match, listId, isLoading, isAdding, pageQuery, location } = this.props;
 
         return (
             <div id="wrapper-wall-entries">
@@ -123,7 +118,7 @@ class WallEntries extends Component {
                 )} />
 
                 {/* Render all filtered posts */}
-                <NoSSR onSSR={<WrapPreload />}>
+                <NoSSR onSSR={<WrapPreload count={pageQuery.pageSize} />}>
                     <section className="wrap-publishied-entries">
                         { !isLoading &&
                             !isAdding &&
@@ -136,7 +131,7 @@ class WallEntries extends Component {
                             :
                             null
                         }
-                        { isLoading && renderPreload(15) }
+                        { isLoading && renderPreload(pageQuery.pageSize) }
                         <LoadMoreBound listId={listId} isLoading={isLoading} />
                     </section>
                 </NoSSR>
@@ -149,7 +144,7 @@ WallEntries.propTypes = {
     pageActions: PropTypes.object.isRequired,
     isLoading: PropTypes.bool.isRequired,
     isAdding: PropTypes.bool.isRequired,
-    isFirstPage: PropTypes.bool.isRequired,
+    pageQuery: PropTypes.object.isRequired,
     initPagination: PropTypes.func.isRequired,
     showByChannel: PropTypes.func.isRequired,
     results: PropTypes.arrayOf(
@@ -165,14 +160,13 @@ WallEntries.propTypes = {
 WallEntries.defaultProps = {
     isLoading: false,
     isAdding: false,
-    isFirstPage: false,
     results: [],
     listId: ''
 };
 
 const mapStateToProps = state => ({
     isAdding: state.recipeEntries.get('isAdding'),
-    isFirstPage: state.recipeEntries.get('page') === 1,
+    pageQuery: currentQuery(state.recipeEntries, listIdWall).query,
     ownerData: state.session.user,
     channels: state.channel.channels
 });

@@ -279,7 +279,15 @@ class Innpulsa
 				$vcomencial = $answers->where('question_id', 1395)->first();
 				if($vcomencial instanceof RespuestaEncuesta && $vcomencial->option_code_y == 1851)
 				{
-					$ventas = $answers->where('question_id', 1258)->first()->answer + $answers->where('question_id', 1259)->first()->answer + $answers->where('question_id', 1260)->first()->answer;
+					$_1258 = $answers->where('question_id', 1258)->first();
+					$_1259 = $answers->where('question_id', 1259)->first();
+					$_1260 = $answers->where('question_id', 1260)->first();
+
+					$ventas = 0;
+					if($_1258 instanceof RespuestaEncuesta) $ventas += $_1258->answer;
+					if($_1259 instanceof RespuestaEncuesta) $ventas += $_1259->answer;
+					if($_1260 instanceof RespuestaEncuesta) $ventas += $_1260->answer;
+
 					if($ventas <= 300000) {
 						$texto_respuesta = $recomendacion_a;
 					}else{

@@ -11,7 +11,7 @@ use Auth, Input, Validator, DB, App, Queue, Log, Lang, Entrust;
 
 use TuProyecto, MetaData, SendEmail;
 
-use App\Muro, App\Estado, App\Modulo, App\MuroInstitucion, App\RegistroSesion, App\Canal, App\CategoriaCanal;
+use App\Muro, App\Estado, App\Modulo, App\MuroInstitucion, App\RegistroSesion, App\Canal, App\CategoriaCanal, App\TipoEvento;
 
 class MuroController extends Controller {
 
@@ -32,7 +32,9 @@ class MuroController extends Controller {
 	{
 		$channel['channels'] = Canal::getChannels()->toArray();
 		$channel['categories'] = CategoriaCanal::getCategories()->toArray();
-		return view('layout.document.layout', compact('channel'));
+		$event['types'] = TipoEvento::getTypes()->toArray();
+
+		return view('layout.document.layout', compact('channel', 'event'));
 	}
 
 	/**
@@ -53,77 +55,56 @@ class MuroController extends Controller {
 	public function store(Request $request)
 	{
 		if ($request->ajax()) {
-	        if(Auth::user()->codigo_estado != Estado::getState('active')){
-				App::abort(403);
-			}
+			DB::beginTransaction();
+        	try {
+        		$data = Input::all();
+	   			// Channel
+	   			if(Input::has('url_canal')) {
+	   				$channel = Canal::where('url_canal', Input::get('url_canal'))->where('canal.codigo_institucion', RegistroSesion::getInstitution())->first();
+	   				if(!$channel instanceof Canal) {
+	   					throw new \Exception("No existe canal ".Input::get('url_canal'));
+	   				}
+					$data['codigo_canal'] = $channel->codigo_canal;
+	   			}
 
-			$data = Input::all();
-			$muro = new Muro;
-			if ($muro->isValid($data)) {
-
-				DB::beginTransaction();
-	        	try {
-					// Wall
-					$muro->fill($data);
-					$muro->texto_muro = strip_tags(trim($muro->texto_muro),'<br><a>');
-					$muro->visibilidad_muro = Muro::getVisibility('public');
-					$muro->codigo_modulo = Modulo::getModule('wall');
-					$muro->codigo_estado = Estado::getState('active');
-		   			$muro->codigo_usuario = Auth::user()->codigo_usuario;
-
-		   			// Channel
-		   			if(Input::has('url_canal')) {
-		   				$channel = Canal::where('url_canal', Input::get('url_canal'))->where('canal.codigo_institucion', RegistroSesion::getInstitution())->first();
-		   				if(!$channel instanceof Canal) {
-		   					throw new \Exception("No existe canal ".Input::get('url_canal'));
-		   				}
-		   				$muro->codigo_canal = $channel->codigo_canal;
-		   			}
-
-		   			if(Input::has('srcparams-user')) {
-   						// Decrypt src-params
-						list($codigo_usuario) = TuProyecto::decryptSrcParams(Input::get('srcparams-user'));
-						if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
-							App::abort(403);
-						}
-						if(Auth::user()->codigo_usuario !== $codigo_usuario) {
-				   			$muro->codigo_modulo = Modulo::getModule('users');
-				   			$muro->codigo_recurso_modulo = $codigo_usuario;
-				   		}
+				$data['codigo_modulo'] = Modulo::getModule('wall');
+	   			if(Input::has('srcparams-user')) {
+						// Decrypt src-params
+					list($codigo_usuario) = TuProyecto::decryptSrcParams(Input::get('srcparams-user'));
+					if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
+						App::abort(403);
 					}
-
-		   			$muro->fecha_muro = date('Y-m-d');
-		   			$muro->hora_muro = date('H:i:s');
-		   			$muro->save();
-
-		   			$wallInstitution = new MuroInstitucion;
-		   			$wallInstitution->codigo_muro = $muro->codigo_muro;
-		   			$wallInstitution->codigo_institucion = RegistroSesion::getInstitution();
-					$wallInstitution->codigo_estado = Estado::getState('active');
-		   			$wallInstitution->save();
-
-		   			// Gamification (Replace for gamification Likes)
-		   			// PuntoUsuario::gamification('muro.gestion.crear', Estado::getState('active'), Auth::user()->codigo_usuario, $muro->codigo_muro);
-
-		   			// Prepare response
-					$response = Muro::buildPosts(Muro::getPosts($muro->codigo_muro));
-					$response->success = true;
-
-		   			// Mail notification
-		   			if($muro->codigo_modulo === Modulo::getModule('users') && Auth::user()->codigo_usuario !== $codigo_usuario) {
-						Queue::push('App\Muro@notification', ['codigo_muro' => $muro->codigo_muro, 'codigo_institucion' => RegistroSesion::getInstitution()]);
-		   			}
-
-					// Commit Transaction
-					DB::commit();
-					return response()->json($response);
-				}catch(\Exception $e){
-				    DB::rollback();
-					Log::error($e->getMessage());
-		            return response()->json(['success' => false, 'errors' => trans('app.exception')]);
+					if(Auth::user()->codigo_usuario !== $codigo_usuario) {
+						$data['codigo_modulo'] = Modulo::getModule('users');
+						$data['codigo_recurso_modulo'] = $codigo_usuario;
+			   		}
 				}
+
+				$muro = Muro::store($data);
+				if( !$muro instanceof Muro ) {
+					throw new \Exception("Error creando post muro");
+				}
+
+	   			// Gamification (Replace for gamification Likes)
+	   			// PuntoUsuario::gamification('muro.gestion.crear', Estado::getState('active'), Auth::user()->codigo_usuario, $muro->codigo_muro);
+
+	   			// Prepare response
+				$response = Muro::buildPosts(Muro::getPosts($muro->codigo_muro));
+				$response->success = true;
+
+	   			// Mail notification
+	   			if($muro->codigo_modulo === Modulo::getModule('users') && Auth::user()->codigo_usuario !== $codigo_usuario) {
+					Queue::push('App\Muro@notification', ['codigo_muro' => $muro->codigo_muro, 'codigo_institucion' => RegistroSesion::getInstitution()]);
+	   			}
+
+				// Commit Transaction
+				DB::commit();
+				return response()->json($response);
+			}catch(\Exception $e){
+			    DB::rollback();
+				Log::error($e->getMessage());
+	            return response()->json(['success' => false, 'errors' => trans('app.exception')]);
 			}
-            return response()->json(['success' => false, 'errors' => $muro->errors]);
 		}
     	abort(404);
 	}
@@ -139,7 +120,9 @@ class MuroController extends Controller {
 	{
 		$channel['channels'] = Canal::getChannels()->toArray();
 		$channel['categories'] = CategoriaCanal::getCategories()->toArray();
-		return view('layout.document.layout', compact('channel'));
+		$event['types'] = TipoEvento::getTypes()->toArray();
+
+		return view('layout.document.layout', compact('channel', 'event'));
 	}
 
 

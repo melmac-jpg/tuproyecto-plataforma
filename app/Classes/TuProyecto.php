@@ -223,15 +223,6 @@ class TuProyecto
 		return $lists;
 	}
 
-	public static function randomUrl($min = 1, $max = 100000)
-  	{
-  		$num_random=0;
-  		if(is_numeric($min) && is_numeric($max)) {
-		    $num_random = rand($min, $max);
-		}
-		return $num_random;
-	}
-
 	public static function getYears($nextyears = 4)
 	{
 	    $anios = [];

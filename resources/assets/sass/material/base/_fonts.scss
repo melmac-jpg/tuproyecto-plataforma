@@ -304,6 +304,18 @@
 	transform: translate(0, 0); // ensures no half-pixel rendering in firefox
 	speak: none;
 }
+// Summernote fonts
+// ----------------
+@include font-face(
+	"summernote",
+	font-files(
+		'summernote.woff',
+		'summernote.ttf'
+	),
+	"summernote.eot",
+	normal,
+	normal
+);
 
 // ======================
 // Styles for text global
@@ -608,6 +620,7 @@ span {
 		white-space: normal;
 		color: $body-font-color;
 		padding-left: 0;
+		line-height: 1.2;
 		padding: {
 			bottom: rem-calc(20);
 		}

@@ -93,11 +93,11 @@
 </p>
 
 <p class="justify">
-	Para constancia se firma por EL EMPRESARIO a los {{ $dia }} días del mes de {{ trans("app.".strtolower(jdmonthname(gregoriantojd($mes, 1, 1), CAL_MONTH_GREGORIAN_LONG))) }} de {{ $ano }}.
+	Para constancia se acepta por EL EMPRESARIO a los {{ $dia }} días del mes de {{ trans("app.".strtolower(jdmonthname(gregoriantojd($mes, 1, 1), CAL_MONTH_GREGORIAN_LONG))) }} de {{ $ano }}.
 </p>
 
 <p class="justify">{{ strtoupper($data->nombre_representante_legal) }} {{ strtoupper($data->apellidos_representante_legal) }}</p>
 <br>
-<p>__________________________</p>
+<br>
 <p class="justify">	C.C {{$data->identificacion_rep_legal }}</p>
 @stop

@@ -24,37 +24,38 @@
 			text-align: center;
 			background-color: transparent;
 			color: $gray-base;
+			padding: rem-calc(20 0);
 			@include border-radius($global-radius);
 			border: 1px solid $gray-light-alt;
 
-			&:before {
-				content: '';
-				display: block;
-				padding-bottom: 100%;
-				width: 100%;
-				height: 0px;
-			}
-
-			> i {
-				position: absolute;
-				left: 50%;
-				top: 35%;
-				transform: translate(-50%, -50%);
-			}
-
 			> span {
 				display: inline-block;
-				position: absolute;
-				left: 0px;
-				top: 50%;
 				width: 100%;
-				margin-top: 10px;
+				margin-top: 15px;
 			}
 
 			&:hover, &.active {
 				background-color: $gray-light-alt;
 				color: $gray-dark;
 			}
+		}
+	}
+
+	// static profile completed info
+	.profile-completed-info {
+
+		ul.profile-completed-info-list {
+			margin-bottom: rem-calc(15);
+		}
+	}
+
+	// static articles summary
+	.articles-summary-section,
+		.events-summary-section,
+			.courses-summary-section {
+
+		.panel-action {
+			margin-top: rem-calc(15);
 		}
 	}
 }

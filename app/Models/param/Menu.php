@@ -47,17 +47,10 @@ class Menu extends Model {
             $query->join('param.item_menu', 'menu_institucion.codigo_item_menu', '=', 'item_menu.codigo_item_menu');
             $query->join('param.menu', 'menu_institucion.codigo_menu', '=', 'menu.codigo_menu');
             $query->leftJoin('param.submenu_institucion', 'menu_institucion.codigo_menu_institucion', '=', 'submenu_institucion.codigo_menu_institucion');
-            //
-            $query->leftJoin('seguridad.rol', 'rol.name', '=', DB::raw('menu_institucion.codigo_institucion::text'));
-			$query->leftJoin('seguridad.permiso_rol', function($join) {
-				$join->on('permiso_rol.permission_id', '=', 'item_menu.id')->on('permiso_rol.role_id', '=', "rol.id");
-	        });
 
     		$query->where('menu_institucion.codigo_estado', Estado::getState('active'));
     		$query->where('menu_institucion.codigo_institucion', RegistroSesion::getInstitution());
     		$query->where('menu.codigo_tipo_menu', $type);
-			//
-    		$query->whereRaw('(CASE WHEN (item_menu.id IS NOT NULL) THEN (CASE WHEN permiso_rol.permission_id IS NOT NULL THEN true ELSE false END )  ELSE true END) = true');
 
             $query->orderby('menu_padre','asc')->orderby('orden_menu_institucion','asc');
             return $query->get();

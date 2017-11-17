@@ -78,7 +78,7 @@ return [
 
 	// Mentorias
 	'mentoring' => [
-		'invitation' => 'Aún no eres mentor. <a href=":route" class="button xtiny sky-blue radius btn-shadow btn-lowerc btn-clean-margin">Conviértete en mentor</a> y obtén beneficios apoyando a emprendedores a lograr sus metas.',			
+		'invitation' => 'Aún no eres mentor. <a href=":route" class="button xtiny sky-blue radius btn-shadow btn-lowerc btn-clean-margin">Conviértete en mentor</a> y obtén beneficios apoyando a emprendedores a lograr sus metas.',
 	],
 
 	// Marketplace
@@ -110,7 +110,8 @@ return [
 			'seller' => 'Datos del vendedor',
 			'success' => '¡Felicitaciones, has finalizado tu compra!',
 			'instructions' => 'Solo debes comunicarte con tu vendedor para acordar el pago y el envío.',
-			'product' => 'Producto'
+			'product' => 'Producto',
+			'notallowed' => 'Para comprar productos y servicios debes contar con los permisos para marketplace.'
 		],
 
 		'offer' => [

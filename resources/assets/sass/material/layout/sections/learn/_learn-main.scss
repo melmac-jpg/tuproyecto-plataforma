@@ -27,6 +27,11 @@
 				}
 			}
 
+			.description-item-list {
+				height: rem-calc(100);
+				overflow: hidden;
+			}
+
 			.bottom-item-list {
 				border-top: none;
 			}

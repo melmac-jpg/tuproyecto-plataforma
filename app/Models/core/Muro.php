@@ -24,7 +24,7 @@ class Muro extends Model {
 
 	public $timestamps = false;
 
-	protected $fillable = ['metadatos_muro', 'texto_muro'];
+	protected $fillable = ['metadatos_muro', 'texto_muro', 'codigo_modulo', 'codigo_recurso_modulo', 'codigo_canal'];
 
     public static function getVisibility($visibility)
     {
@@ -39,6 +39,7 @@ class Muro extends Model {
 	{
 		$rules = array(
 			'texto_muro' => 'required',
+			'codigo_modulo' => 'required'
 		);
 
 		$validator = Validator::make($data, $rules);
@@ -47,6 +48,38 @@ class Muro extends Model {
 		}
 		$this->errors = $validator->errors();
 		return false;
+	}
+
+	public static function store($data)
+	{
+		try
+		{
+			// Wall
+			$muro = new self;
+			if (!$muro->isValid($data)) {
+				throw new \Exception($muro->errors);
+			}
+			$muro->fill($data);
+			$muro->texto_muro = strip_tags(trim($muro->texto_muro),'<br><a>');
+			$muro->visibilidad_muro = self::getVisibility('public');
+			$muro->codigo_estado = Estado::getState('active');
+			$muro->codigo_usuario = Auth::user()->codigo_usuario;
+			$muro->fecha_muro = date('Y-m-d');
+			$muro->hora_muro = date('H:i:s');
+			$muro->save();
+
+ 			// Wall institution
+   			$wallInstitution = new MuroInstitucion;
+   			$wallInstitution->codigo_muro = $muro->codigo_muro;
+   			$wallInstitution->codigo_institucion = RegistroSesion::getInstitution();
+			$wallInstitution->codigo_estado = Estado::getState('active');
+   			$wallInstitution->save();
+
+			// Return
+			return $muro;
+		}catch(\Exception $e){
+			throw new \Exception($e->getMessage());
+		}
 	}
 
 	/**
@@ -160,17 +193,6 @@ class Muro extends Model {
 		$query->where('muro.codigo_muro', $codigo_muro);
 		return $query->first();
    	}
-
-	/**
-	 * Global data Wall.
-	 */
-	public static function getGlobalData()
-    {
-		$lastArticles = Contenido::getLastArticles();
-    	return [
-			'lastArticles' => $lastArticles
-		];
-    }
 
    	/**
 	 * Build forum.

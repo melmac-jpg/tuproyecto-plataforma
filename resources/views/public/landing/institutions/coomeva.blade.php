@@ -234,7 +234,7 @@
 
 {{-- About --}}
 <section id="coomeva-about" class="block-vpadding-both">
-	<div class="block-vpadding-both">
+	<div class="block-vpadding-both coomeva-padding-box">
 		<div class="row">
 			<div class="mobile-12 tablet-12 medium-8 columns">
 				<div class="flex-video widescreen vimeo about-video radius">

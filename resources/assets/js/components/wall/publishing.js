@@ -9,6 +9,7 @@ import { Route, Link, Switch } from 'react-router-dom';
 // app componenets
 import ChoosePublishing from './form/choose-publishing';
 import FormPost from './form/form-post';
+import FormEvent from './form/form-event';
 import FormSubscribeChannel from './form/form-subscribe-channel';
 
 const ButtonPublishing = ({ match, ownerData, hasChannel }) => (
@@ -35,6 +36,8 @@ const SwitchForm = ({ match, history, location, ...props }) => {
     switch(params.formPublish) {
         case 'post':
             return (<FormPost {...props} />);
+        case 'event':
+            return (<FormEvent {...props} />);
         default:
             return null;
     }
@@ -62,10 +65,6 @@ const Publishing = ({ match, location, history, ownerData, passPrivacity }) => {
 
     const hasChannel = ({}).hasOwnProperty.call(match.params, 'channel') && !!match.params.channel;
 
-    if(!ownerData.usuarioVerificado) {
-        return null;
-    }
-
     return(
         <section className="content-chosen-publishing">
             <Switch>
@@ -88,9 +87,13 @@ const Publishing = ({ match, location, history, ownerData, passPrivacity }) => {
                     :
                     null
                 }
-                <Route path={`${match.url}`} render={(props) => (
-                    <ButtonPublishing ownerData={ownerData} hasChannel={hasChannel} {...props} />
-                )} />
+                { ownerData.usuarioVerificado && passPrivacity(location) ?
+                    <Route path={`${match.url}`} render={(props) => (
+                        <ButtonPublishing ownerData={ownerData} hasChannel={hasChannel} {...props} />
+                    )} />
+                    :
+                    null
+                }
             </Switch>
 
             { isModal ?

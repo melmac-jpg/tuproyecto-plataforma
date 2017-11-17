@@ -466,32 +466,32 @@ $button-font-weight: 400;
 // $button-font-align: center;
 
 // We use these to control various hover effects.
-$button-function-factor: -15%;
+$button-function-factor: 0%; //-15%;
 
 // We use these to control button border and hover styles.
-$button-border-width: 0px;
+$button-border-width: 1px;
 // $button-border-style: solid;
 $button-bg-color: $primary-color;
 $button-bg-hover: scale-color($button-bg-color, $lightness: $button-function-factor);
-// $button-border-color: $button-bg-hover;
+$button-border-color: $button-bg-color;
 $secondary-button-bg-hover: scale-color($secondary-color, $lightness: $button-function-factor);
-$secondary-button-border-color: $secondary-button-bg-hover;
+$secondary-button-border-color: $secondary-color;
 $success-button-bg-color: $success-color;
 $success-button-bg-hover: scale-color($success-color, $lightness: $button-function-factor);
-$success-button-border-color: $success-button-bg-hover;
+$success-button-border-color: $success-button-bg-color;
 $alert-button-bg-color: $alert-color;
 $alert-button-bg-hover: scale-color($alert-color, $lightness: $button-function-factor);
-$alert-button-border-color: $alert-button-bg-hover;
+$alert-button-border-color: $alert-button-bg-color;
 $warning-button-bg-color: $warning-color;
 $warning-button-bg-hover: scale-color($warning-color, $lightness: $button-function-factor);
-$warning-button-border-color: $warning-button-bg-hover;
+$warning-button-border-color: $warning-button-bg-color;
 $info-button-bg-color: $info-color;
 $info-button-bg-hover: scale-color($info-color, $lightness: $button-function-factor);
-$info-button-border-color: $info-button-bg-hover;
+$info-button-border-color: $info-button-bg-color;
 $sky-blue-button-bg-hover: scale-color($sky-blue, $lightness: $button-function-factor);
-$sky-blue-button-border-color: $sky-blue-button-bg-hover;
+$sky-blue-button-border-color: $sky-blue;
 $purple-blue-button-bg-hover: scale-color($purple-blue, $lightness: $button-function-factor);
-$purple-blue-button-border-color: $purple-blue-button-bg-hover;
+$purple-blue-button-border-color: $purple-blue;
 
 // We use this to set the default radius used throughout the core.
 $button-radius: 3px; //$global-radius;

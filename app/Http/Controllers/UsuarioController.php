@@ -288,6 +288,7 @@ class UsuarioController extends Controller {
 		$data = [];
 		$data['channels'] = Canal::getChannels();
 		$data['categories'] = CategoriaCanal::getCategories();
+
 		return view('core.middleware.channels', $data);
 	}
 
@@ -355,6 +356,13 @@ class UsuarioController extends Controller {
 				// Set active state user
 				$userinstitution->usuario_verificado = true;
 				$userinstitution->save();
+
+				// Others actions verify
+				switch ($userinstitution->codigo_institucion) {
+					case Institucion::getInstitution('redcoo'):
+						RedCoomeva::verify($user);
+					break;
+				}
 
 				// Commit Transaction
 				DB::commit();

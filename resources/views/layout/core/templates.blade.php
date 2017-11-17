@@ -724,7 +724,7 @@
 				<div class="small-12 columns input-field">
 					<select id="codigo_tipo_evento" name="codigo_tipo_evento" class="choice-filter-events type-event-calendar" required data-placeholder="Tipo evento" placeholder="Elige un tipo evento">
 						<option value="" disabled selected>Elige un tipo evento</option>
-						@foreach( App\TipoEvento::getTypes('user') as $key => $value)
+						@foreach( App\TipoEvento::getTypes('user')->lists('nombre_tipo_evento', 'codigo_tipo_evento')->toArray() as $key => $value)
 							<option value="{{ $key }}" <%- codigo_tipo_evento == '{{ $key }}' ? 'selected': ''%> >{{ $value }}</option>
 						@endforeach
 					</select>
@@ -1088,6 +1088,93 @@
 								</div>
 							</div>
 						<% } %>
+					</li>
+				<% }%>
+			<% } %>
+		<% } %>
+	</script>
+
+	{{-- section Buttons Article --}}
+	<script type="text/template" id="buttons-article-tpl">
+		<% if( owner ){ %>
+			<% if( !_.isUndefined(state_article) && !_.isNull(state_article) ){ %>
+				<% if(state_article == 'review'){ %>
+					<li>
+						<div class="row">
+							<div class="mobile-12 small-4 tablet-4 columns end">
+								<a class="button xmedium expand sky-blue radius btn-shadow btn-lowerc btn-clean-margin dropdown" data-dropdown="drop-opts-review-<%- url_contenido %>" aria-controls="drop-opts-review-<%- url_contenido %>" data-options="is_hover:true;">Por aprobación</a>
+							</div>
+							<div class="mobile-12 small-8 tablet-8 columns">
+								<ul class="inline-list-grid align-top">
+									<li class="has-image">
+										<i class="mdi mdi-clock mdi-42"></i>
+									</li>
+									<li>
+										<span class="dark-text bold-text text-md">Publicación de artículo en proceso de aprobación</span>
+										<br/>
+										<span class="text-md">Esta es una vista previa de la publicación de tu artículo. Tu publicación estará lista después de un proceso de aprobación.
+										</span>
+									</li>
+								</ul>
+							</div>
+						</div>
+						<ul id="drop-opts-review-<%- url_contenido %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
+							<li>
+								<a href="#" class="cancel-request-article">Cancelar Solicitud</a>
+							</li>
+						</ul>
+					</li>
+				<% }else if( state_article == 'pending' || state_article == 'inactive' ){ %>
+					<li>
+						<div class="row">
+							<div class="mobile-12 small-4 tablet-4 columns">
+								<a class="button xmedium expand sky-blue radius btn-shadow btn-lowerc btn-clean-margin dropdown" data-dropdown="drop-opts-pending-<%- url_contenido %>" aria-controls="drop-opts-pending-<%- url_contenido %>" data-options="is_hover:false;align:bottom">Guardado</a>
+							</div>
+							<div class="mobile-12 small-8 tablet-8 columns">
+								<ul class="inline-list-grid align-top">
+									<li class="has-image">
+										<i class="mdi mdi-content-save mdi-42"></i>
+									</li>
+									<li>
+										<span class="dark-text bold-text text-md">Artículo guardado</span>
+										<br/>
+										<span class="text-md">Tu artículo se encuentra guardado. Cuando creas que tu artículo está listo, puedes solicitar la publicación.
+										</span>
+									</li>
+								</ul>
+							</div>
+						</div>
+						<ul id="drop-opts-pending-<%- url_contenido %>" data-dropdown-content class="friendship-dropdown radius" aria-hidden="true">
+							<li>
+								<a href="#" class="add-request-article">Solicitar Publicación</a>
+							</li>
+						</ul>
+					</li>
+				<% }else{ %>
+					<li>
+						<div class="row">
+							<div class="mobile-12 small-4 tablet-4 columns">
+								<a class="button xmedium expand sky-blue radius btn-shadow btn-lowerc btn-clean-margin dropdown" data-dropdown="drop-opts-finish-<%- url_contenido %>" aria-controls="drop-opts-finish-<%- url_contenido %>" data-options="is_hover:true;">Artículo publicado</a>
+							</div>
+							<div class="mobile-12 small-8 tablet-8 columns">
+								<ul id="drop-opts-finish-<%- url_contenido %>" data-dropdown-content class="friendship-dropdown radius inline-list-grid align-top" aria-hidden="true">
+									<li>
+										<a href="#" class="finish-article">Terminar Publicación</a>
+									</li>
+								</ul>
+								<ul class="inline-list-grid align-top">
+									<li class="has-image">
+										<i class="mdi mdi-check mdi-42"></i>
+									</li>
+									<li>
+										<span class="dark-text bold-text text-md">Artículo publicado</span>
+										<br/>
+										<span class="text-md">Para editar tu artículo primero debes terminar la publicación, una vez guardes tus cambios debes solicitar de nuevo su publicación.
+										</span>
+									</li>
+								</ul>
+							</div>
+						</div>
 					</li>
 				<% }%>
 			<% } %>

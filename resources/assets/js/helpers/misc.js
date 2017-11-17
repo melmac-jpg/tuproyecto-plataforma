@@ -987,25 +987,28 @@
             }
 
         /**
-        * Build URI with route and base url
-        */
-        ,   urlFull: function ( route ){
+         * Build URI with route and base url
+         */
+        , urlFull: function ( route ){
+            var baseUrl = typeof process !== 'undefined' && process.env.NODE_ENV !== 'production'
+                            ? process.env.host + process.env.BASE_PATHNAME
+                            : document.url;
 
-            if( !this.isUrl(document.url) || this.isUrl(route)  )
+            if( !this.isUrl(baseUrl) || this.isUrl(route)  )
                 return route;
 
             route || (route = '');
             var patt = /^\//;
             patt.test(route) || (route = '/'+route);
 
-            return document.url + route;
+            return baseUrl + route;
         }
 
         /**
-        * Show Alert box
-        * @param Object options
-        */
-        ,   showAlertBox: function ( options ) {
+         * Show Alert box
+         * @param Object options
+         */
+        , showAlertBox: function ( options ) {
 
                 options || (options = {});
 
@@ -1523,7 +1526,9 @@
         , argIsRequired: function (message, type) {
             message || (message = 'Missing parameter.');
 
-            throw new Error(message (type && +'. Expected'+ type) );
+            if(type) message +' Expected'+ type;
+
+            throw new Error(message);
         }
     };
 

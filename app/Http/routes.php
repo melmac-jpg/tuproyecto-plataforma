@@ -297,13 +297,13 @@ Route::resource('discusion', 'DiscusionController', ['only' => ['index', 'show',
 /*
 | Prefix Blog
 */
+Route::resource('blog', 'BlogController', ['only' => ['index', 'create', 'store', 'update']]);
 Route::group(['prefix' => 'blog'], function()
 {
 	Route::resource('discusion', 'DiscusionContenidoController', ['only' => ['index','store','destroy']]);
 	Route::get('{category}', array('as' => 'blog.categoria', 'uses' => 'BlogController@filterCategory'));
 	Route::get('{category}/{article}', array('as' => 'blog.categoria.articulo', 'uses' => 'BlogController@showUrl'));
 });
-Route::resource('blog', 'BlogController', ['only' => ['index']]);
 
 /*
 | Prefix Calendar
@@ -488,6 +488,9 @@ Route::group(['prefix' => 'confirmar', 'middleware' => 'auth'], function()
 */
 Route::group(['prefix' => 'api'], function() {
 	Route::resource('comunidad', 'Api\ComunidadController', ['only' => ['index']]);
+	Route::resource('curso', 'Api\CursoController', ['only' => ['index']]);
+	Route::resource('blog', 'Api\BlogController', ['only' => ['index']]);
+	Route::resource('evento', 'Api\EventoController', ['only' => ['index']]);
 });
 
 /*

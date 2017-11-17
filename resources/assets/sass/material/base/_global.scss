@@ -352,12 +352,14 @@ ul.card-user-detail {
 	}
 }
 
-.card-user-info {
-	padding: rem-calc(15 20);
+.card-user-info, .card-data-info {
+	display: block;
+	padding: rem-calc(10 20);
 	@include transition(all 250ms ease-out);
 
 	&:hover {
 		background-color: $gray-light-alt;
+		text-decoration: none;
 	}
 
 	&:hover, &:active, &.active {
