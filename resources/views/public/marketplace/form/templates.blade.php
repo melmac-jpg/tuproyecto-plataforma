@@ -233,7 +233,7 @@
 				</li>
 			<% } %>
 
-			@if( Auth::check() && Auth::user()->ability('super-admin', 'purchase', ['module'  => '/marketplace']) )
+			@if( (Auth::check() && Auth::user()->ability('super-admin', 'purchase', ['module'  => '/marketplace'])) )
 				<% if(manejo_unidades) { %>
 					<li>
 						<em class="text-md light-text">Disponibles: </em>
