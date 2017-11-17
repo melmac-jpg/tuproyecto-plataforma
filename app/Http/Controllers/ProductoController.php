@@ -19,7 +19,9 @@ class ProductoController extends Controller {
     {
         $this->middleware('auth', ['except' => ['index', 'show']]);
         $this->middleware('intended', ['only' => ['index', 'show']]);
-        $this->middleware('ability:super-admin,create,marketplace', ['only' => ['create', 'store']]);
+
+        $this->middleware('ability:super-admin,view,marketplace', ['only' => ['index', 'show']]);
+        $this->middleware('ability:super-admin,create,marketplace', ['only' => ['create', 'store', 'update', 'destroy']]);
     }
 	/**
 	 * Display a listing of the resource.
