@@ -130,8 +130,6 @@ var PATHS = {
 		 	libsPath +'/Materialize/js/collapsible.js',
 		 	libsPath +'/Materialize/js/sideNav.js',
   		libsPath +'/foundation/js/foundation.js',
-  		libsPath +'/moment/moment.js',
-		 	libsPath +'/moment/locale/es.js',
 		 	libsPath +'/jQuery.dotdotdot/src/jquery.dotdotdot.js',
 		 	libsPath +'/datetimepicker/build/jquery.datetimepicker.full.js'
   	],
