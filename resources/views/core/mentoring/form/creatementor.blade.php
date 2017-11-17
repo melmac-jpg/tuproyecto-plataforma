@@ -105,7 +105,7 @@
 						<div class="row">
 							<div class="small-6 columns input-field">
 								<h4 class="thin-header sky-blue-text">Linkedin</h4>
-								<input type="text" name="linkedin_usuario" id="linkedin_usuario" value="<%- linkedin_usuario %>" placeholder="https://linkedin.com" pattern="url" class="validate">
+								<input type="text" name="linkedin_usuario" id="linkedin_usuario" value="<%- linkedin_usuario %>" placeholder="https://linkedin.com">
 								<label for="linkedin_usuario" data-error="La url no es valida."></label>
 							</div>
 							<div class="small-6 columns input-field">
