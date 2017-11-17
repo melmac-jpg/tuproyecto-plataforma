@@ -28,7 +28,7 @@ if(typeof window !== 'undefined') {
     require('../libs/inputmask/dist/inputmask/jquery.inputmask.js');
 
     // select2
-    require('../libs/select2/dist/js/select2.js');
+    require('../libs/select2/dist/js/select2.full.js');
     require('../libs/select2/dist/js/i18n/es.js');
 
     // datetimepicker
@@ -39,8 +39,8 @@ if(typeof window !== 'undefined') {
 const wNumb = require('wnumb');
 
 // moment.js
-require('moment/locale/es.js');
 const moment = require('moment');
+require('moment/locale/es.js');
 
 // Globalize
 const Globalize = require('globalize/dist/globalize');

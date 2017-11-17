@@ -121,7 +121,7 @@
 		<div class="item-wrap-list radius">
 			<div class="top-item-card">
 				<a href="<%= Route.route('blog.categoria.articulo', {'category': url_tipo_contenido, 'article': url_contenido}) %>" class="card-thumb">
-					<img src="<%= imagen_contenido %>" alt="<%- nombre_contenido %>" />
+					<img src="<%= imagen_contenido %>" alt="<%- nombre_contenido %>" class="item-thumb" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';"/>
 				</a>
 			</div>
 			<div class="content-item-card text-left">
@@ -478,7 +478,7 @@
 		<div class="row">
 			<div class="small-12 columns input-field">
 				<input type="text" name="nombre_contenido" id="nombre_contenido" value="<%- nombre_contenido %>" placeholder="" required class="validate">
-				<label for="nombre_contenido">Título</label>
+				<label for="nombre_contenido" data-error="El campo esta vacío">Título</label>
 			</div>
 		</div>
 		<div class="row">
@@ -493,8 +493,8 @@
 		{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-description-article') ) !!}
 			<div class="row">
 				<div class="mobile-12 columns">
-					<textarea name="texto_contenido" id="texto_contenido" rows="3" class="materialize-textarea edit-field-text wysiwyg-single"><%- texto_contenido %></textarea>
-					<label for="texto_contenido" data-error="El campo esta vació o tiene muy pocos caracteres"></label>
+					<textarea name="texto_contenido" id="texto_contenido" rows="3" class="materialize-textarea edit-field-text wysiwyg-single" required  class="validate"><%- texto_contenido %></textarea>
+					<label for="texto_contenido" data-error="El campo esta vacío"></label>
 				</div>
 			</div>
 			<div class="row">

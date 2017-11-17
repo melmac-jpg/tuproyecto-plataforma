@@ -1473,8 +1473,8 @@
          * Build URI with route and base url
          */
         , urlFull: function ( route ){
-            var baseUrl = typeof process !== 'undefined' && process.env.NODE_ENV !== 'production'
-                            ? process.env.host + process.env.BASE_PATHNAME
+            var baseUrl = typeof process !== 'undefined' && process.env.host
+                            ? (process.env.NODE_ENV !== 'production' ? process.env.host + process.env.BASE_PATHNAME : process.env.host)
                             : document.url;
 
             if( !this.isUrl(baseUrl) || this.isUrl(route)  )
@@ -2528,6 +2528,11 @@
 			onLoadImg: function ($uploaderImg, id, name) {},
 			onCompleteLoad: function ($uploaderImg, id, name, res) {}
 		},
+        messages: {
+            typeError: '{file} tiene una extensión inválida. Extensiones válidas {extensions}.',
+            maxHeightImageError: 'La imagen es muy alta.'
+            // other messages can go here as well ...
+        },
 		showMessage: function (message) {
 			return alertify.alert(message);
 		},
@@ -2779,6 +2784,12 @@
 					onUpload: methods.onLoadImg.bind(this)
 					// onComplete: methods.onCompleteLoadImg.bind(this)
 				},
+
+                messages: {
+                    typeError: defaults.messages.typeError,
+                    maxHeightImageError: defaults.messages.maxHeightImageError
+                },
+
 				dragAndDrop: {
 					extraDropzones: this.settings.extraDropzones
 				},

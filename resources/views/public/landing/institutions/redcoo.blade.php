@@ -198,10 +198,10 @@
 			</section>
 
 			{{-- Benefits --}}
-			<section id="coomeva-benefits" class="block-vpadding-both">
+			<section id="coomeva-benefits" class="section-land block-vpadding-both">
 				<div class="row">
 			        <div class="medium-12 columns block-vpadding-top">
-			            <h2 class="title-section-land">Súmate a nuestra comunidad y profundiza tus conocimientos, accede a beneficios y amplía tu red de contactos profesionales en áreas como:</h2>
+			            <h2 class="title-section-land text-left">Súmate a nuestra comunidad y profundiza tus conocimientos, accede a beneficios y amplía tu red de contactos profesionales en áreas como:</h2>
 			        </div>
 			    </div>
 				<div class="row">
@@ -270,7 +270,7 @@
 				<section id="coomeva-news" class="section-land news-land block-vpadding-both">
 					<div class="row">
 				        <div class="small-12 columns">
-				            <h2 id="title-section" class="title-section-land">Inspírate</h2>
+				            <h2 class="title-section-land text-left">Inspírate</h2>
 				        </div>
 				    </div>
 					<div class="row">
@@ -309,7 +309,7 @@
 					<div class="row">
 						<div class="small-12 columns">
 							<div class="strip-title-white">
-								<h2 class="title-section-land">Aliados</h2>
+								<h2 class="title-section-land text-left">Empresas aliadas</h2>
 							</div>
 						</div>
 					</div>
