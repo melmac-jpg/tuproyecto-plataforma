@@ -3,7 +3,11 @@
 * https://github.com/RobinHerbots/Inputmask
 * Copyright (c) 2010 - 2017 Robin Herbots
 * Licensed under the MIT license (http://www.opensource.org/licenses/mit-license.php)
+<<<<<<< HEAD
 * Version: 3.3.7
+=======
+* Version: 3.3.10
+>>>>>>> df4003d9fc8cc90e57ff3f90e58edb623af6edd7
 */
 
 !function(factory) {

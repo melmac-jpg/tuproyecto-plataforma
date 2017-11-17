@@ -1,0 +1,19 @@
+%coomeva-header {
+	#header-land {
+		#nav-header {
+			background-color: $white;
+
+			.top-bar-section {
+				#nav-menus-grid {
+					.right-top-menu {
+						.button-inst-secondary {
+							background-color: #6e1fab !important;
+							border-color: #6e1fab !important;
+							color: $white;
+						}
+					}
+				}
+			}
+		}
+	}
+}

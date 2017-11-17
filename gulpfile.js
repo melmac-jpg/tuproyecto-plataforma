@@ -724,6 +724,11 @@ PATHS.copy[libsPath +'/mdi/fonts/**'] = elixir.config.publicPath +'/build/css/fo
 // move summernote fonts
 PATHS.copy[modulesPath + '/summernote/dist/font'] = elixir.config.publicPath +'/build/css/fonts/';
 
+// Institution fonts
+// -----
+PATHS.copy[elixir.config.assetsPath +'/css/fonts/**'] = elixir.config.publicPath +'/css/institution/fonts/';
+
+
 // images
 // ------
 //move chosen's images to public/img

@@ -32,9 +32,16 @@
 	* Sections styles
 	* =========================
 	*/
+	@extend %coomeva-header !optional;
+	@extend %coomeva-slider !optional;
+
+
 	#{$main-land} {
-		@extend %coomeva-stats-numbers !optional;
-		@extend %coomeva-services-section !optional;
-		@extend %coomeva-galardon-section !optional;
+
+		@extend %coomeva-about !optional;
+
+		// @extend %coomeva-stats-numbers !optional;
+		// @extend %coomeva-services-section !optional;
+		// @extend %coomeva-galardon-section !optional;
 	}
 }
