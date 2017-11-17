@@ -4,7 +4,7 @@
   "scripts": {
     "dev": "nodemon resources/server/index.mjs --config nodemon.json",
     "build": "browserify resources/server/index.mjs --extension=.mjs -x http -x bufferutil -x utf-8-validate -t [ babelify --extensions=.js,.mjs --presets [ es2015 react stage-3 ] ] -t [ envify --NODE_ENV production ] -t uglifyify -p bundle-collapser/plugin > resources/server/server.mjs",
-    "start": "node NODE_ENV=production -r @std/esm resources/server/index.mjs"
+    "start": "NODE_ENV=production node resources/server/index.mjs"
   },
   "author": {
     "name": "Robinson Perdomo (@krobing)",
@@ -33,9 +33,6 @@
       "depends": [
         "jquery:$"
       ]
-    },
-    "moment": {
-      "exports": "global:moment"
     },
     "summernote/dist/summernote.js": {
       "depends": [

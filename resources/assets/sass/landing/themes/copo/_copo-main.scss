@@ -1,0 +1,18 @@
+#{$wrapper-land}.wrapper-copo {
+
+	/**
+	* =========================
+	* General styles
+	* =========================
+	*/
+
+	/**
+	* =========================
+	* Sections styles
+	* =========================
+	*/
+
+	@extend %copo-header !optional;
+	@extend %copo-slider !optional;
+
+}

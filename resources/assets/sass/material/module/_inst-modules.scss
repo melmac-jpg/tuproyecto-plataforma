@@ -211,7 +211,7 @@ ul.social-box-icons {
 // 02. Buttons
 // -----------
 $button-function-factor: 15%;
-button:not(.btn), .button {
+button, .button {
 	$bg-hover-lightness: if(lightness($secondary-bg-color) > 65%, -1 * $button-function-factor, $button-function-factor);
 
 	&.sky-blue {

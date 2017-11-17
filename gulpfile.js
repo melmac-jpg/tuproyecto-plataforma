@@ -130,8 +130,6 @@ var PATHS = {
 		 	libsPath +'/Materialize/js/collapsible.js',
 		 	libsPath +'/Materialize/js/sideNav.js',
   		libsPath +'/foundation/js/foundation.js',
-  		libsPath +'/moment/moment.js',
-		 	libsPath +'/moment/locale/es.js',
 		 	libsPath +'/jQuery.dotdotdot/src/jquery.dotdotdot.js',
 		 	libsPath +'/datetimepicker/build/jquery.datetimepicker.full.js'
   	],
@@ -725,6 +723,11 @@ PATHS.copy[libsPath +'/slick.js/slick/fonts/**'] = elixir.config.publicPath +'/b
 PATHS.copy[libsPath +'/mdi/fonts/**'] = elixir.config.publicPath +'/build/css/fonts/';
 // move summernote fonts
 PATHS.copy[modulesPath + '/summernote/dist/font'] = elixir.config.publicPath +'/build/css/fonts/';
+
+// Institution fonts
+// -----
+PATHS.copy[elixir.config.assetsPath +'/css/fonts/**'] = elixir.config.publicPath +'/css/institution/fonts/';
+
 
 // images
 // ------
