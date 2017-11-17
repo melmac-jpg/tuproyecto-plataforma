@@ -1,7 +1,7 @@
 <div class="row">
 	<div class="small-12 columns">
 		<section id="becoming-mentor-section" class="panel-content with-header">
-			{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-mentor-profile') ) !!}
+			{!! Form::open(['action' => null, 'data-abide' => '', 'id' => 'form-mentor-profile']) !!}
 				{{-- header panel --}}
 				<div class="header-becoming-a-mentor content-header-panel">
 					<ul class="inline-list-grid align-center">
@@ -92,7 +92,7 @@
 								<ul class="no-bullet list-separator">
 									@foreach( App\EtapaProyecto::getStages() as $value)
 										<li>
-											<input type="checkbox" data-abide-validator="onChecked"  data-relchecks="checkbox-group" name="codigo_etapa_proyecto_{{ $value->codigo_etapa_proyecto }}" id="codigo_etapa_proyecto_{{ $value->codigo_etapa_proyecto }}" value="{{ $value->codigo_etapa_proyecto }}"  <%- (_.contains(stage_mentoring, {{ $value->codigo_etapa_proyecto }}) ? 'checked' : '')%> >
+											<input type="checkbox" data-abide-validator="onChecked" data-relchecks="checkbox-group" name="codigo_etapa_proyecto_{{ $value->codigo_etapa_proyecto }}" id="codigo_etapa_proyecto_{{ $value->codigo_etapa_proyecto }}" value="{{ $value->codigo_etapa_proyecto }}"  <%- (_.contains(stage_mentoring, {{ $value->codigo_etapa_proyecto }}) ? 'checked' : '')%> >
 											<label for="codigo_etapa_proyecto_{{ $value->codigo_etapa_proyecto }}">
 												{{ $value->nombre_etapa_proyecto }}
 												<span class="text-sm">{{ $value->descripcionetapa_proyecto }}</span>
@@ -105,8 +105,7 @@
 						<div class="row">
 							<div class="small-6 columns input-field">
 								<h4 class="thin-header sky-blue-text">Linkedin</h4>
-								<input type="text" name="linkedin_usuario" id="linkedin_usuario" value="<%- linkedin_usuario %>" placeholder="https://linkedin.com">
-								<label for="linkedin_usuario" data-error="La url no es valida."></label>
+								<input type="text" name="linkedin_usuario" id="linkedin_usuario" value="<%- linkedin_usuario ? linkedin_usuario : '' %>" placeholder="https://linkedin.com">
 							</div>
 							<div class="small-6 columns input-field">
 								<h4 class="thin-header sky-blue-text">Adjunto Hoja de vida</h4>
