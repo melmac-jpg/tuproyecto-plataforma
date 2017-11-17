@@ -328,7 +328,7 @@ const initConfigForm = module.exports.initConfigForm = (parentNode) => {
     });
 
     // Initialize Materialize form fields
-    Materialize.updateTextFields();
+    // Materialize.updateTextFields();
     $('select', parentNode).material_select('destroy');
     $('select', parentNode).material_select();
     $('textarea.materialize-textarea', parentNode).trigger('autoresize');
