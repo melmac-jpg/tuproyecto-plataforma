@@ -205,7 +205,6 @@ class BlogController extends Controller {
 				Log::error(sprintf('%s:%s', 'BlogController:update', $e->getMessage()));
 				return response()->json(['success' => false, 'errors' => trans('app.exception')]);
 			}
-
 		}
 	}
 

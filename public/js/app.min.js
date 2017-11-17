@@ -2528,6 +2528,11 @@
 			onLoadImg: function ($uploaderImg, id, name) {},
 			onCompleteLoad: function ($uploaderImg, id, name, res) {}
 		},
+        messages: {
+            typeError: '{file} tiene una extensión inválida. Extensiones válidas {extensions}.',
+            maxHeightImageError: 'La imagen es muy alta.'
+            // other messages can go here as well ...
+        },
 		showMessage: function (message) {
 			return alertify.alert(message);
 		},
@@ -2779,6 +2784,12 @@
 					onUpload: methods.onLoadImg.bind(this)
 					// onComplete: methods.onCompleteLoadImg.bind(this)
 				},
+
+                messages: {
+                    typeError: defaults.messages.typeError,
+                    maxHeightImageError: defaults.messages.maxHeightImageError
+                },
+
 				dragAndDrop: {
 					extraDropzones: this.settings.extraDropzones
 				},
@@ -42684,7 +42695,7 @@ app || (app = {});
 			}
 
             var data = window.Misc.formToJson( e.target );
-
+console.log(data);
             // if the value was not modified
 			if( window.Misc.trim(data['texto_contenido']) == window.Misc.trim(this.model.get('texto_contenido')) ){
 				this.close();
@@ -47395,7 +47406,7 @@ app || (app = {});
 			}
 
             var data = window.Misc.formToJson( e.target );
-
+console.log(data);
             // if the value was not modified
 			if( window.Misc.trim(data['descripcion_producto']) == window.Misc.trim(this.model.get('descripcion_producto')) ){
 				this.close();
