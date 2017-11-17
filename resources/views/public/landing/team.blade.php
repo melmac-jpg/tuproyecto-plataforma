@@ -1,5 +1,3 @@
-hola mundo esto es team blade
-
 {{-- cecar team --}}
 <section id="cecar-team" class="section-land team-land block-vpadding-both">
 	<div class="row">
