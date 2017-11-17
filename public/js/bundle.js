@@ -98554,7 +98554,7 @@ var FormEvent = function (_Component) {
                             _react2.default.createElement(
                                 'div',
                                 { className: 'small-12 tablet-6 columns input-field' },
-                                _react2.default.createElement('input', { type: 'text', name: 'fecha_fin', id: 'fecha_fin', className: 'datetimepk', defaultValue: '' }),
+                                _react2.default.createElement('input', { type: 'text', name: 'fecha_fin', id: 'fecha_fin', className: 'datetimepk', defaultValue: '', required: true }),
                                 _react2.default.createElement(
                                     'label',
                                     { htmlFor: 'fecha_fin', className: 'active' },
