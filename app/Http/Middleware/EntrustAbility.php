@@ -37,7 +37,7 @@ class EntrustAbility
 		// Rol institucion
 		$rol = Rol::where('name', RegistroSesion::getInstitution())->firstOrFail();
 
-		if ( $rol->hasPermission(explode('|', $permissions)) || (!$this->auth->guest() && $request->user()->ability(explode('|', $roles), explode('|', $permissions), ['validate_all' => $validateAll, 'module' => $module])) ) {
+		if ( $rol->hasPermission(explode('|', $permissions)) || ($this->auth->check() && $request->user()->ability(explode('|', $roles), explode('|', $permissions), ['validate_all' => $validateAll, 'module' => $module])) ) {
 			return $next($request);
 		}
 		abort(403);
