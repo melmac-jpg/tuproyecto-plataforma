@@ -36,16 +36,8 @@ class UsuarioInstitucion extends Model implements BillableContract {
 	public static function getUserInstitution($codigo_usuario) {
 		$userInstitution = UsuarioInstitucion::where('codigo_usuario', '=', $codigo_usuario)->where('codigo_institucion', '=', RegistroSesion::getInstitution())->first();
 		if(!$userInstitution instanceof UsuarioInstitucion) {
-			$user = Usuario::findOrFail($codigo_usuario);
-
-			// Rol institucion
-			$rol = Rol::where('name', RegistroSesion::getInstitution())->first();
-			if(!$rol instanceof Rol) {
-				throw new \Exception("Debe existir rol institucion");
-			}
-
 			$userInstitution = new UsuarioInstitucion();
-			$userInstitution->codigo_usuario = $user->codigo_usuario;
+			$userInstitution->codigo_usuario = $codigo_usuario;
 			$userInstitution->codigo_institucion = RegistroSesion::getInstitution();
 			$userInstitution->codigo_estado = RegistroSesion::getInitState();
 			$userInstitution->codigo_rol = Rol::getRole('user');
@@ -80,17 +72,12 @@ class UsuarioInstitucion extends Model implements BillableContract {
 					$acceptanceTerms->save();
 				}
 			}
-
-			// AttachRole institucion
-			if(!$user->hasRole( $rol->name )) {
-				$user->attachRole( $rol );
-			}
 		}
 		return $userInstitution;
 	}
 
 	/**
-	 * Defining Relations`
+	 * Defining Relations
 	*/
 	public function institucion()
     {
