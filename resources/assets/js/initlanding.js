@@ -236,6 +236,54 @@ var app = app || {};
 					]
 					// pauseOnDotsHover: true
 				},
+                '.slick-news-coomeva': {
+                    dots: true,
+                    slidesToShow: 4,
+                    slidesToScroll: 1,
+                    centerMode: false,
+                    infinite: true,
+                    speed: 350,
+                    cssEase: 'ease',
+                    arrows: false,
+                    centerPadding: '0px',
+                    adaptiveHeight: true,
+                    verticalSwiping: false,
+                    prevArrow: '<button type="button" class="slick-prev">Previous</button>',
+                    nextArrow: '<button type="button" class="slick-next">Next</button>',
+                    responsive: [
+                        {
+                            breakpoint: 1440,
+                            settings: {
+                                slidesToShow: 4
+                            }
+                        },
+                        {
+                            breakpoint: 1200,
+                            settings: {
+                                slidesToShow: 3
+                            }
+                        },
+                        {
+                            breakpoint: 980,
+                            settings: {
+                                slidesToShow: 2,
+                                centerPadding: '0px'
+                            }
+                        },
+                        {
+                            breakpoint: 640,
+                            settings: {
+                                slidesToShow: 1,
+                                centerPadding: '0px',
+                                arrows: false
+                            }
+                        }
+                        // You can unslick at a given breakpoint now by adding:
+                        // settings: "unslick"
+                        // instead of a settings object
+                    ]
+                    // pauseOnDotsHover: true
+                },
 				'.slick-programs': {
 					dots: false,
 					slidesToShow: 3,

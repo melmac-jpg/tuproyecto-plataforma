@@ -443,13 +443,15 @@
 	{{-- Image main article Create template --}}
 	<script type="text/template" id="main-image-article-create-tpl">
 		<img src="<%- imagen_contenido %>" alt="<%- nombre_contenido %>" title="<%- nombre_contenido %>" class="item-thumb" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';">
-		<button id="change-image-article" class="edit-photo change-photo small">
-			<div class="edit-photo-content">
-				<i class="mdi mdi-camera mdi-24 vcenter"></i>
-				<span>Añadir una Imagen</span>
-				<span class="editing-photo-message">Elegir una Imagen</span>
-			</div>
-		</button>
+		<% if(owner){ %>
+			<button id="change-image-article" class="edit-photo change-photo small">
+				<div class="edit-photo-content">
+					<i class="mdi mdi-camera mdi-24 vcenter"></i>
+					<span>Añadir una Imagen</span>
+					<span class="editing-photo-message">Cambiar Imagen</span>
+				</div>
+			</button>
+		<% } %>
 		<input type="hidden" id="imagen_contenido" name="imagen_contenido" value="<%- imagen_contenido %>">
 	</script>
 

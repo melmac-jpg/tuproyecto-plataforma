@@ -17081,36 +17081,8 @@ app || (app = {});
             e.preventDefault();
 
             var data = window.Misc.formToJson( e.target );
-
-            var valid = this.validRequiredFields(data);
-
-            if(!valid.required){
-                 window.Misc.showAlertBox( valid.config );
-            }else{
-                this.mentorModel.save( data, {patch: true, wait: true} );
-            }
-
-        },
-
-        /**
-        * Valid required fields
-        */
-        validRequiredFields: function (data) {
-
-            var valid = { 'required': true };
-
-            if( data.linkedin_usuario.length == 0 &&  data.direccion_adjunto.length == 0 ){
-                
-                var valid = {
-                    'config': { 'text': 'Los campos linkedin u hoja de vida son requeridos por favor ingresar alguno de los dos.', 'type': 'alert' },
-                    'required': false
-                };
-
-               return valid;
-            }  
-            return valid;
+            this.mentorModel.save( data, {patch: true, wait: true} );
         }
-
    });
 
 })(jQuery, this, this.document);
@@ -17478,7 +17450,7 @@ app || (app = {});
 					params: {
 						'_token': $('meta[name="csrf-token"]').attr('content'),
                         'codigo_usuario': _this.model.get('codigo_usuario'),
-                        'codigo_documento': window._tp.getTypeAttached['curriculum'],
+                        'codigo_documento': window._tp.docAttached['curriculum'],
                         'codigo_privacidad_contenido': window._tp.typePrivacy['private']
 					}
 				},
@@ -17602,11 +17574,9 @@ app || (app = {});
         *
         */
         itemWasLoaded: function ($itemFile, fileObj) {
-
             $itemFile.find('.preview-link').attr('href', fileObj.direccion_adjunto);
 
             var $fieldFile = this.$('#direccion_adjunto');
-
             $fieldFile.val( fileObj.direccion_adjunto );
 
             this.onReadyFile();

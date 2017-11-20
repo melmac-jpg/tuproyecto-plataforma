@@ -233,54 +233,45 @@
 				</li>
 			<% } %>
 
-			@if( Auth::check() && Auth::user()->ability('super-admin', 'purchase', ['module'  => '/marketplace']) )
-				<% if(manejo_unidades) { %>
-					<li>
-						<em class="text-md light-text">Disponibles: </em>
-						<span class="dark-text"><%- cantidad_producto > 0 ? cantidad_producto : 'Agotado' %></span>
-					</li>
-					<li>
-						<div class="row valign-middle">
-							<div class="mobile-3 tablet-2 columns"><em class="text-md light-text">Cantidad: </em></div>
-							<div class="mobile-6 tablet-2 columns ends">
-								<input type="text" name="unidades" id="quantity-buy" value="0" class="spinner-quantity no-change validate" required pattern="greater_than_zero" />
-							</div>
-						</div>
-					</li>
-				<% } %>
+			<% if(manejo_unidades) { %>
 				<li>
-					<div class="panel-section-form gray-light-alt-bg">
-						<div class="row valign-middle">
-							<div class="mobile-5 small-4 medium-3 columns">
-								{!! Form::submit('Adquirir', ['class' => 'button small sky-blue btn-shadow radius expand btn-clean-margin']) !!}
-							</div>
-							<div class="mobile-7 small-8 medium-9 columns">
-					 			<span class="gray-dark-text heavy-text text-xbg"><%- precio_producto > 0 ? window.copCurrencyF.to(parseFloat(precio_producto)) : ''%> <em class="gray-light-text text-xbg normal-text">iva incl.</em></span>
-							</div>
+					<em class="text-md light-text">Disponibles: </em>
+					<span class="dark-text"><%- cantidad_producto > 0 ? cantidad_producto : 'Agotado' %></span>
+				</li>
+				<li>
+					<div class="row valign-middle">
+						<div class="mobile-3 tablet-2 columns"><em class="text-md light-text">Cantidad: </em></div>
+						<div class="mobile-6 tablet-2 columns ends">
+							<input type="text" name="unidades" id="quantity-buy" value="0" class="spinner-quantity no-change validate" required pattern="greater_than_zero" />
 						</div>
 					</div>
 				</li>
-				<li>
-					<fieldset class="panel-section-form gray-light-alt-bg" name="fields_product_offer">
-						<div class="row col-equal-height align-bottom">
-							<div class="mobile-5 small-4 medium-3 columns">
-								<input type="button" id='product-offer' value="Ofertar" class="button small sky-blue btn-shadow radius expand btn-clean-margin">
-							</div>
-							<div class="mobile-7 small-8 medium-9 columns input-field">
-					 			<input type="text" name="precio_oferta" id="precio_oferta" value="" required data-abide-ignore class="currency-mask-cop">
-								<label for="precio_oferta">Introduce un valor aquí (ej. $ 40.000)</label>
-							</div>
-						</div>
-					</fieldset>
-				</li>
-			@else
+			<% } %>
 			<li>
-				<div data-alert class="notice-box-tp gray-dark info radius">
-					<i class="icon-alert white-text"></i>
-					<span class="white-text reset-case-text normal-text text-sm">{!! transtp('marketplace.purchase.notallowed') !!} </span></span>
+				<div class="panel-section-form gray-light-alt-bg">
+					<div class="row valign-middle">
+						<div class="mobile-5 small-4 medium-3 columns">
+							{!! Form::submit('Adquirir', ['class' => 'button small sky-blue btn-shadow radius expand btn-clean-margin']) !!}
+						</div>
+						<div class="mobile-7 small-8 medium-9 columns">
+				 			<span class="gray-dark-text heavy-text text-xbg"><%- precio_producto > 0 ? window.copCurrencyF.to(parseFloat(precio_producto)) : ''%> <em class="gray-light-text text-xbg normal-text">iva incl.</em></span>
+						</div>
+					</div>
 				</div>
 			</li>
-			@endif
+			<li>
+				<fieldset class="panel-section-form gray-light-alt-bg" name="fields_product_offer">
+					<div class="row col-equal-height align-bottom">
+						<div class="mobile-5 small-4 medium-3 columns">
+							<input type="button" id='product-offer' value="Ofertar" class="button small sky-blue btn-shadow radius expand btn-clean-margin">
+						</div>
+						<div class="mobile-7 small-8 medium-9 columns input-field">
+				 			<input type="text" name="precio_oferta" id="precio_oferta" value="" required data-abide-ignore class="currency-mask-cop">
+							<label for="precio_oferta">Introduce un valor aquí (ej. $ 40.000)</label>
+						</div>
+					</div>
+				</fieldset>
+			</li>
 		</ul>
 	{!! Form::close() !!}
 </script>
