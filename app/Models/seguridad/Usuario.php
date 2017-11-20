@@ -95,7 +95,7 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 	public function isValidMentor($data)
 	{
 		$rules = [
-			'linkedin_usuario' => 'required_if:direccion_adjunto,==,"" && required_if:linkedin_usuario,==,""'
+			// 'linkedin_usuario' => 'required_if:direccion_adjunto,==,"" && required_if:linkedin_usuario,==,""'
 		];
 
 		$validator = Validator::make($data, $rules);
@@ -186,7 +186,7 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 				->where('answer.codigo_institucion', '=', RegistroSesion::getInstitution());
         });
 
-		$query->where('usuario.codigo_estado', Estado::getState('active'));		
+		$query->where('usuario.codigo_estado', Estado::getState('active'));
 		$query->where('usuario.codigo_usuario', '!=', Auth::user()->codigo_usuario);
 		$query->where('usuario.tipo_usuario', self::typeUser('person'));
 

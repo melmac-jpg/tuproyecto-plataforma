@@ -19,6 +19,9 @@ class ConfirmarCompraController extends Controller
 	public function __construct()
 	{
 		$this->middleware('auth');
+
+    	$this->middleware('ability:super-admin,view,marketplace');
+        $this->middleware('ability:super-admin,purchase,marketplace');
 	}
 
 	/**
