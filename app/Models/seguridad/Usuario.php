@@ -95,7 +95,7 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 	public function isValidMentor($data)
 	{
 		$rules = [
-			'linkedin_usuario' => 'required_if:direccion_adjunto,==,""'
+			// 'linkedin_usuario' => 'required_if:direccion_adjunto,==,"" && required_if:linkedin_usuario,==,""'
 		];
 
 		$validator = Validator::make($data, $rules);
