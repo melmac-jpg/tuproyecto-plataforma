@@ -197,6 +197,117 @@
 				</div>
 			</section>
 
+			{{-- Support --}}
+			<section id="coomeva-support" class="section-land block-vpadding-both">
+				<div class="block-vpadding-both coomeva-padding-box">
+
+
+					<div class="row">
+						<div class="small-12 tablet-12 medium-7 columns">
+							<h2 class="title-section-land text-left">Coomeva te apoya en tu evolución<br> profesional y empresarial</h2>
+							<p class="coomeva-support-text">Por ser miembro de esta red, puedes acceder a los siguientes beneficios:</p>
+						</div>
+						<div class="small-12 tablet-12 medium-5 columns">
+
+								<div class="coomeva-support-box">
+									<img src="http://static.tuproyecto.com/images/institutions/coomeva/coomeva-member-benefits-advice.jpg" alt="">
+									<div class="coomeva-support-inner-box advice">
+										<h5 class="coomeva-support-title white-text title-medium">Desarrollo empresarial</h5>
+										<p class="coomeva-support-text text-paragraph-large white-text">Recibe formación, asesoría y acompañamiento para tu idea de negocio y/o  fortalecimiento de tu empresa.</p>
+									</div>
+
+								</div>
+
+						</div>
+					</div>
+
+
+
+					<div class="row">
+						<div class="small-12 tablet-12 medium-5 medium-5 columns">
+							<div class="coomeva-support-box">
+								<img src="http://static.tuproyecto.com/images/institutions/coomeva/coomeva-member-benefits-networking.jpg" alt="">
+								<div class="coomeva-support-inner-box networking">
+									<h5 class="coomeva-support-title white-text title-medium">Networking</h5>
+									<p class="coomeva-support-text text-paragraph-large white-text">Participa en redes que te permitan acceder a contactos profesionales, laborales y empresariales.</p>
+								</div>
+							</div>
+						</div>
+
+						<div class="small-12 tablet-12 medium-7 medium-7 columns">
+
+							<div class="coomeva-support-box">
+								<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/coomeva/coomeva-member-benefits-offer.jpg" alt="">
+								<div class="coomeva-support-inner-box offer">
+									<h5 class="coomeva-support-title white-text title-medium">Ofertas especializadas</h5>
+									<p class="coomeva-support-text text-paragraph-large white-text">Accede a productos y servicios de acuerdo a tu ocupación y/o profesionales.</p>
+								</div>
+							</div>
+
+						</div>
+					</div>
+
+
+
+					<div class="row">
+						<div class="small-12 tablet-12 medium-4 medium-4 columns">
+							<div class="coomeva-support-box">
+								<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/coomeva/coomeva-member-benefits-study.jpg" alt="">
+								<div class="coomeva-support-inner-box study">
+									<h5 class="coomeva-support-title white-text title-medium">Conocimientos</h5>
+									<p class="coomeva-support-text text-paragraph-large white-text">Adquiere conocimientos y actualízate constantemente con los convenios educativos y contenidos de interés.</p>
+								</div>
+							</div>
+						</div>
+
+						<div class="small-12 tablet-12 medium-4 medium-4 columns">
+							<div class="coomeva-support-box">
+								<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/coomeva/coomeva-member-benefits-ally.jpg" alt="">
+								<div class="coomeva-support-inner-box ally">
+									<h5 class="coomeva-support-title white-text title-medium">Aliados</h5>
+									<p class="coomeva-support-text text-paragraph-large white-text">Encuentra  proveedores de insumos, herramientas y materiales para complementar tu oferta de productos y/o servicios.</p>
+								</div>
+							</div>
+						</div>
+
+						<div class="small-12 tablet-12 medium-4 medium-4 columns">
+							<div class="coomeva-support-box">
+								<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/coomeva/coomeva-member-benefits-status.jpg" alt="">
+								<div class="coomeva-support-inner-box status">
+									<h5 class="coomeva-support-title white-text title-medium">Estatus y conocimiento</h5>
+									<p class="coomeva-support-text text-paragraph-large white-text">Participa en eventos y convocatorias que reconocen tu gestión profesional y/o empresarial.</p>
+								</div>
+							</div>
+						</div>
+					</div>
+
+
+
+					<div class="row">
+						<div class="small-12 tablet-12 medium-6 medium-6 columns">
+							<div class="coomeva-support-box">
+								<img src="http://static.tuproyecto.com/images/institutions/coomeva/coomeva-member-benefits-money.jpg" alt="">
+								<div class="coomeva-support-inner-box money">
+									<h5 class="coomeva-support-title white-text title-medium">Respaldo económico</h5>
+									<p class="coomeva-support-text text-paragraph-large white-text">Tienes la posibilidad de acceder a financiación  para tus proyectos profesionales y/o empresariales.</p>
+								</div>
+							</div>
+						</div>
+
+						<div class="small-12 tablet-12 medium-6 medium-6 columns">
+							<div class="coomeva-support-box">
+								<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/coomeva/coomeva-member-benefits-training.jpg" alt="">
+								<div class="coomeva-support-inner-box training">
+									<h5 class="coomeva-support-title white-text title-medium">Desarrollo de competencias</h5>
+									<p class="coomeva-support-text text-paragraph-large white-text">Accede a capacitación y entrenamiento para tu desarrollo personal, profesional y empresarial.</p>
+								</div>
+							</div>
+						</div>
+					</div>
+
+				</div>
+			</section>
+
 			{{-- Benefits --}}
 			<section id="coomeva-benefits" class="section-land block-vpadding-both">
 				<div class="row">
@@ -214,7 +325,7 @@
 											<i class="coomeva-benefits-icons icon-ing vtop"></i>
 										</div>
 										<div class="coomeva-benefits-title-box paragraph-hpadding-both">
-											<h5 class="coomeva-benefits-title title-ing">Nuevas empresas</h5>
+											<h5 class="coomeva-benefits-title title-ing">Ingeniería y Arquitectura</h5>
 										</div>
 									</div>
 								</li>
@@ -224,7 +335,7 @@
 											<i class="coomeva-benefits-icons icon-doc vtop"></i>
 										</div>
 										<div class="coomeva-benefits-title-box paragraph-hpadding-both">
-											<h5 class="coomeva-benefits-title title-doc">Fortalecimiento empresas</h5>
+											<h5 class="coomeva-benefits-title title-doc">Docencia</h5>
 										</div>
 									</div>
 								</li>
@@ -234,7 +345,7 @@
 											<i class="coomeva-benefits-icons icon-eco vtop"></i>
 										</div>
 										<div class="coomeva-benefits-title-box paragraph-hpadding-both">
-											<h5 class="coomeva-benefits-title title-eco">Generación de empleos</h5>
+											<h5 class="coomeva-benefits-title title-eco">Ciencias económicas</h5>
 										</div>
 									</div>
 								</li>
@@ -244,7 +355,7 @@
 											<i class="coomeva-benefits-icons icon-hea vtop"></i>
 										</div>
 										<div class="coomeva-benefits-title-box paragraph-hpadding-both">
-											<h5 class="coomeva-benefits-title title-hea">Empresas capacitadas</h5>
+											<h5 class="coomeva-benefits-title title-hea">Ciencias de la salud</h5>
 										</div>
 									</div>
 								</li>
@@ -254,7 +365,7 @@
 											<i class="coomeva-benefits-icons icon-art vtop"></i>
 										</div>
 										<div class="coomeva-benefits-title-box paragraph-hpadding-both">
-											<h5 class="coomeva-benefits-title title-art">Apoyo financiero</h5>
+											<h5 class="coomeva-benefits-title title-art">Artes integradas</h5>
 										</div>
 									</div>
 								</li>
@@ -281,7 +392,7 @@
 										<li class="item-news item-carousel">
 											<div class="item-wrap-list radius news-item-land">
 												<div class="top-item-list news-image-land no-border">
-													<a href="{{ URL::route('blog.categoria.articulo', array($article->url_tipo_contenido, $article->url_contenido)) }}" title="{{ $article->nombre_contenido }}" class="item-thumb">
+													<a href="{{ URL::route('blog.categoria.articulo', array($article->url_tipo_contenido, $article->url_contenido)) }}" title="{{ $article->nombre_contenido }}" class=" coomeva-news-img-anchor">
 														{!! HTML::image($article->imagen_contenido, $article->nombre_contenido) !!}
 													</a>
 												</div>
