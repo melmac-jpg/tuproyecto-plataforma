@@ -22,6 +22,8 @@ class EnvioCompraController extends Controller
 
         $this->middleware('ability:super-admin,view,marketplace');
         $this->middleware('ability:super-admin,purchase,marketplace');
+
+        $this->middleware('subscription');
     }
 
     /**
