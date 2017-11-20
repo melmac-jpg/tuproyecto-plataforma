@@ -20,7 +20,7 @@
 
 				.news-item-land {
 					background-color: $gray-lighter;
-					padding-top: rem-calc(48);
+					padding-top: rem-calc(26);
 					border: 1px solid $gainsboro;
 					@include box-shadow(none);
 
@@ -42,17 +42,31 @@
 							font-family: 'Josefin Sans', sans-serif;
 						}
 					}
+
 					.news-image-land {
 						background-color: transparent;
-				    width: 180px;
-				    height: 180px;
+				    width: 100px;
+				    height: 100px;
 				    margin: auto;
+				    position: relative;
+				    overflow: hidden;
+				    border-radius: 50%;
 
-						img {
-							border-radius: 3px ;
-							width: 100%;
-							height: auto;
-						}
+				    .coomeva-news-img-anchor {
+				    	height: 100%;
+				    	width: 162px;
+					    position: absolute;
+					    top: 0;
+					    left: 50%;
+					    margin-left: -81px;
+
+							img {
+								border-radius: 3px;
+								width: auto;
+								height: 100%;
+							}
+				    }
+
 					}
 					.news-description-land {
 						background-color: transparent;

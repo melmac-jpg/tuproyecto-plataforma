@@ -1,6 +1,6 @@
 %coomeva-about {
 	#coomeva-about {
-		background-color: $vapor;
+		background-color: $white;
 
 		.flex-video {
 			overflow: visible;
@@ -31,13 +31,13 @@
 		}
 
 		.about-title {
-			font-weight: 400;
+			font-weight: 700;
 			font-family: 'Josefin Sans', sans-serif;
 			font-style: italic;
-			font-size: rem-calc(38);
+			font-size: rem-calc(32);
 			margin-bottom: rem-calc(25);
 			padding-bottom: rem-calc(25);
-			color: $coomeva-bright-green-color;
+			color: $coomeva-dark-green-color;
 			position: relative;
 			margin-top: rem-calc(9);
 

@@ -5,7 +5,7 @@ import { connect } from 'react-redux';
 import { bindActionCreators } from 'redux';
 import { actionCreators } from '../../../stores/wall';
 import laroute from '../../../helpers/laroute';
-import Misc, { strToNickname } from '../../../helpers/misc';
+import Misc from '../../../helpers/misc';
 import NoSSR from 'react-no-ssr';
 import { select2Trigger, datepickerTrigger, initConfigForm } from '../../../init-app';
 import $ from 'jquery';
@@ -70,7 +70,7 @@ class FormEvent extends Component {
             select2Trigger(el);
         });
 
-        $nodeForm.find('.datetimepk').each((index, el) => {
+        $nodeForm.find('.datetimeafterpk').each((index, el) => {
             datepickerTrigger(el);
         });
     }
@@ -88,7 +88,7 @@ class FormEvent extends Component {
             $(el).material_select('destroy');
         });
 
-        $nodeForm.find('.datetimepk').each((index, el) => {
+        $nodeForm.find('.datetimeafterpk').each((index, el) => {
             if( typeof $(el).data('xdsoft_datetimepicker') !== 'undefined' ) {
                 $(el).datetimepicker('destroy');
             }
@@ -112,11 +112,11 @@ class FormEvent extends Component {
 
                         <div className="row">
                             <div className="small-12 tablet-6 columns input-field">
-                                <input type="text" name="fecha_inicio" id="fecha_inicio" className="datetimepk" defaultValue="" required />
+                                <input type="text" name="fecha_inicio" id="fecha_inicio" className="datetimeafterpk" defaultValue="" required />
                                 <label htmlFor="fecha_inicio" className="active">Fecha inicio</label>
                             </div>
                             <div className="small-12 tablet-6 columns input-field">
-                                <input type="text" name="fecha_fin" id="fecha_fin" className="datetimepk" defaultValue="" required />
+                                <input type="text" name="fecha_fin" id="fecha_fin" className="datetimeafterpk" defaultValue="" required />
                                 <label htmlFor="fecha_fin" className="active">Fecha fin</label>
                             </div>
                         </div>
@@ -124,7 +124,6 @@ class FormEvent extends Component {
                         <div className="row">
                             <div className="small-12 columns input-field">
                                 <select
-                                    className=""
                                     name="codigo_tipo_evento"
                                     defaultValue=""
                                     required
@@ -159,7 +158,7 @@ class FormEvent extends Component {
                         <div className="row">
                             <div className="small-12 columns">
                                 <NoSSR onSSR={<p>Cargando editor...</p>}>
-                                    <SimpleEditor name="descripcion_evento" formCreate="#form_publish_event" placeholder="Descripción del evento" />
+                                    <SimpleEditor name="descripcion_evento" formCreate="#form_publish_event" placeholder="Descripción del evento" required />
                                 </NoSSR>
                             </div>
                         </div>
