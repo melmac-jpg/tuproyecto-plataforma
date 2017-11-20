@@ -119,7 +119,7 @@ class ProductoController extends Controller {
 				}catch(\Exception $e){
 				    DB::rollback();
 					Log::error($e->getMessage());
-					return Response::json(['success' => false, 'errors' => Lang::get('app.exception')]);
+					return Response::json(['success' => false, 'errors' => trans('app.exception')]);
 				}
 			}
 			return Response::json(array('success' => false, 'errors' => $product->errors));
@@ -240,7 +240,7 @@ class ProductoController extends Controller {
 					                if($class->manejo_unidades) {
 					                    if( intval($product->cantidad_producto) === 0) {
 					                        DB::rollback();
-					                        return response()->json([ 'success' => false, 'errors' => Lang::get('validation.required', ['attribute' => 'unidades']) ]);
+					                        return response()->json([ 'success' => false, 'errors' => trans('validation.required', ['attribute' => 'unidades']) ]);
 					                    }
 					                }
 
@@ -309,7 +309,7 @@ class ProductoController extends Controller {
 				}catch(\Exception $e){
 				    DB::rollback();
 					Log::error($e->getMessage());
-					return Response::json(array('success' => false, 'errors' => Lang::get('app.exception')));
+					return Response::json(array('success' => false, 'errors' => trans('app.exception')));
 				}
 			}
 			return Response::json(array('success' => false, 'errors' => $product->errors));
@@ -346,7 +346,7 @@ class ProductoController extends Controller {
 				}catch(\Exception $e){
 					DB::rollback();
 					Log::error($e->getMessage());
-					return Response::json(array('success' => false, 'errors' => Lang::get('app.exception')));
+					return Response::json(array('success' => false, 'errors' => trans('app.exception')));
 				}
 			}
 			App::abort(403);
