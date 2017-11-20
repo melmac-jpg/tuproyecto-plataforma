@@ -31,13 +31,15 @@ class EntrustAbility
 	 */
 	public function handle($request, Closure $next, $roles, $permissions, $module = null, $validateAll = false)
 	{
+		// module
 		$module = !is_null($module) ? "/$module" : $request->route()->getCompiled()->getStaticPrefix();
 
 		// Rol institucion
 		$rol = Rol::where('name', RegistroSesion::getInstitution())->firstOrFail();
-		if ( !$rol->hasPermission(explode('|', $permissions)) || (!$this->auth->guest() && !$request->user()->ability(explode('|', $roles), explode('|', $permissions), ['validate_all' => $validateAll, 'module' => $module])) ) {
-			abort(403);
+		// dd($rol->hasPermission(explode('|', $permissions)), $rol, $module, $permissions);
+		if ( $rol->hasPermission(explode('|', $permissions)) || (!$this->auth->guest() && $request->user()->ability(explode('|', $roles), explode('|', $permissions), ['validate_all' => $validateAll, 'module' => $module])) ) {
+			return $next($request);
 		}
-		return $next($request);
+		abort(403);
 	}
 }
