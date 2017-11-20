@@ -46,7 +46,7 @@ class ProductoController extends Controller {
 	{
 		// only create products when user contains seller role
 		if( Auth::user()->hasRole(['seller']) === false) {
-        	return redirect()->route( 'marketplace.ventas.index' );
+        	return redirect()->route( 'marketplace.ventas.create' );
 		}
 
 		return View::make('public/marketplace/main');
