@@ -43577,7 +43577,7 @@ app || (app = {});
 				queries.quantity = data.unidades;
 			}
 
-			app.AppRouter.navigate( Route.route( 'marketplace.compras.create', queries), {trigger: true} );
+			window.Misc.redirect( window.Misc.urlFull(Route.route( 'marketplace.compras.create', queries), {trigger: true} ) );
 		},
 
 		/**
