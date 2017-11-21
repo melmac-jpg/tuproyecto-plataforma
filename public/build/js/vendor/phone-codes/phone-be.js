@@ -3,11 +3,7 @@
 * https://github.com/RobinHerbots/Inputmask
 * Copyright (c) 2010 - 2017 Robin Herbots
 * Licensed under the MIT license (http://www.opensource.org/licenses/mit-license.php)
-<<<<<<< HEAD
-* Version: 3.3.7
-=======
-* Version: 3.3.10
->>>>>>> df4003d9fc8cc90e57ff3f90e58edb623af6edd7
+* Version: 3.3.8
 */
 
 !function(factory) {
@@ -111,7 +107,7 @@
                 mask: "+32(64)##-##-##",
                 cc: "BE",
                 cd: "Belgium",
-                city: "La Louvière"
+                city: "La Louvi\xe8re"
             }, {
                 mask: "+32(16)##-##-##",
                 cc: "BE",
@@ -126,7 +122,7 @@
                 mask: "+32(4)###-##-##",
                 cc: "BE",
                 cd: "Belgium",
-                city: "Liège (Luik)"
+                city: "Li\xe8ge (Luik)"
             }, {
                 mask: "+32(15)##-##-##",
                 cc: "BE",

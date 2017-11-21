@@ -21784,7 +21784,7 @@ var createLocation = exports.createLocation = function createLocation(path, stat
 var locationsAreEqual = exports.locationsAreEqual = function locationsAreEqual(a, b) {
   return a.pathname === b.pathname && a.search === b.search && a.hash === b.hash && a.key === b.key && (0, _valueEqual2.default)(a.state, b.state);
 };
-},{"./PathUtils":208,"resolve-pathname":464,"value-equal":469}],208:[function(require,module,exports){
+},{"./PathUtils":208,"resolve-pathname":464,"value-equal":472}],208:[function(require,module,exports){
 'use strict';
 
 exports.__esModule = true;
@@ -22154,7 +22154,7 @@ var createBrowserHistory = function createBrowserHistory() {
 };
 
 exports.default = createBrowserHistory;
-},{"./DOMUtils":206,"./LocationUtils":207,"./PathUtils":208,"./createTransitionManager":212,"invariant":217,"warning":470}],210:[function(require,module,exports){
+},{"./DOMUtils":206,"./LocationUtils":207,"./PathUtils":208,"./createTransitionManager":212,"invariant":217,"warning":473}],210:[function(require,module,exports){
 'use strict';
 
 exports.__esModule = true;
@@ -22479,7 +22479,7 @@ var createHashHistory = function createHashHistory() {
 };
 
 exports.default = createHashHistory;
-},{"./DOMUtils":206,"./LocationUtils":207,"./PathUtils":208,"./createTransitionManager":212,"invariant":217,"warning":470}],211:[function(require,module,exports){
+},{"./DOMUtils":206,"./LocationUtils":207,"./PathUtils":208,"./createTransitionManager":212,"invariant":217,"warning":473}],211:[function(require,module,exports){
 'use strict';
 
 exports.__esModule = true;
@@ -22650,7 +22650,7 @@ var createMemoryHistory = function createMemoryHistory() {
 };
 
 exports.default = createMemoryHistory;
-},{"./LocationUtils":207,"./PathUtils":208,"./createTransitionManager":212,"warning":470}],212:[function(require,module,exports){
+},{"./LocationUtils":207,"./PathUtils":208,"./createTransitionManager":212,"warning":473}],212:[function(require,module,exports){
 'use strict';
 
 exports.__esModule = true;
@@ -22736,7 +22736,7 @@ var createTransitionManager = function createTransitionManager() {
 };
 
 exports.default = createTransitionManager;
-},{"warning":470}],213:[function(require,module,exports){
+},{"warning":473}],213:[function(require,module,exports){
 'use strict';
 
 exports.__esModule = true;
@@ -28063,7 +28063,7 @@ function isSlowBuffer (obj) {
 require('whatwg-fetch');
 module.exports = self.fetch.bind(self);
 
-},{"whatwg-fetch":471}],220:[function(require,module,exports){
+},{"whatwg-fetch":474}],220:[function(require,module,exports){
 var root = require('./_root');
 
 /** Built-in value references. */
@@ -69722,7 +69722,7 @@ BrowserRouter.propTypes = {
   children: _propTypes2.default.node
 };
 exports.default = BrowserRouter;
-},{"./Router":410,"history/createBrowserHistory":209,"prop-types":248,"react":454,"warning":470}],403:[function(require,module,exports){
+},{"./Router":410,"history/createBrowserHistory":209,"prop-types":248,"react":454,"warning":473}],403:[function(require,module,exports){
 'use strict';
 
 exports.__esModule = true;
@@ -69791,7 +69791,7 @@ HashRouter.propTypes = {
   children: _propTypes2.default.node
 };
 exports.default = HashRouter;
-},{"./Router":410,"history/createHashHistory":210,"prop-types":248,"react":454,"warning":470}],404:[function(require,module,exports){
+},{"./Router":410,"history/createHashHistory":210,"prop-types":248,"react":454,"warning":473}],404:[function(require,module,exports){
 'use strict';
 
 exports.__esModule = true;
@@ -70240,7 +70240,7 @@ MemoryRouter.propTypes = {
   children: _propTypes2.default.node
 };
 exports.default = MemoryRouter;
-},{"./Router":420,"history/createMemoryHistory":211,"prop-types":248,"react":454,"warning":470}],417:[function(require,module,exports){
+},{"./Router":420,"history/createMemoryHistory":211,"prop-types":248,"react":454,"warning":473}],417:[function(require,module,exports){
 'use strict';
 
 exports.__esModule = true;
@@ -70440,7 +70440,7 @@ Redirect.contextTypes = {
   }).isRequired
 };
 exports.default = Redirect;
-},{"history":213,"invariant":217,"prop-types":248,"react":454,"warning":470}],419:[function(require,module,exports){
+},{"history":213,"invariant":217,"prop-types":248,"react":454,"warning":473}],419:[function(require,module,exports){
 'use strict';
 
 exports.__esModule = true;
@@ -70593,7 +70593,7 @@ Route.childContextTypes = {
   router: _propTypes2.default.object.isRequired
 };
 exports.default = Route;
-},{"./matchPath":423,"invariant":217,"prop-types":248,"react":454,"warning":470}],420:[function(require,module,exports){
+},{"./matchPath":423,"invariant":217,"prop-types":248,"react":454,"warning":473}],420:[function(require,module,exports){
 'use strict';
 
 exports.__esModule = true;
@@ -70713,7 +70713,7 @@ Router.childContextTypes = {
   router: _propTypes2.default.object.isRequired
 };
 exports.default = Router;
-},{"invariant":217,"prop-types":248,"react":454,"warning":470}],421:[function(require,module,exports){
+},{"invariant":217,"prop-types":248,"react":454,"warning":473}],421:[function(require,module,exports){
 'use strict';
 
 exports.__esModule = true;
@@ -70899,7 +70899,7 @@ StaticRouter.childContextTypes = {
   router: _propTypes2.default.object.isRequired
 };
 exports.default = StaticRouter;
-},{"./Router":420,"history/PathUtils":208,"invariant":217,"prop-types":248,"react":454,"warning":470}],422:[function(require,module,exports){
+},{"./Router":420,"history/PathUtils":208,"invariant":217,"prop-types":248,"react":454,"warning":473}],422:[function(require,module,exports){
 'use strict';
 
 exports.__esModule = true;
@@ -70996,7 +70996,7 @@ Switch.propTypes = {
   location: _propTypes2.default.object
 };
 exports.default = Switch;
-},{"./matchPath":423,"invariant":217,"prop-types":248,"react":454,"warning":470}],423:[function(require,module,exports){
+},{"./matchPath":423,"invariant":217,"prop-types":248,"react":454,"warning":473}],423:[function(require,module,exports){
 'use strict';
 
 exports.__esModule = true;
@@ -92419,7 +92419,7 @@ var ActionTypes = exports.ActionTypes = {
     replaceReducer: replaceReducer
   }, _ref2[_symbolObservable2['default']] = observable, _ref2;
 }
-},{"lodash/isPlainObject":229,"symbol-observable":465}],462:[function(require,module,exports){
+},{"lodash/isPlainObject":229,"symbol-observable":468}],462:[function(require,module,exports){
 (function (process){
 'use strict';
 
@@ -92570,9 +92570,13841 @@ function resolvePathname(to) {
 exports.default = resolvePathname;
 module.exports = exports['default'];
 },{}],465:[function(require,module,exports){
+/*! Select2 4.0.6-rc.0 | https://github.com/select2/select2/blob/master/LICENSE.md */
+
+(function(){if(jQuery&&jQuery.fn&&jQuery.fn.select2&&jQuery.fn.select2.amd)var e=jQuery.fn.select2.amd;return e.define("select2/i18n/es",[],function(){return{errorLoading:function(){return"No se pudieron cargar los resultados"},inputTooLong:function(e){var t=e.input.length-e.maximum,n="Por favor, elimine "+t+" car";return t==1?n+="ácter":n+="acteres",n},inputTooShort:function(e){var t=e.minimum-e.input.length,n="Por favor, introduzca "+t+" car";return t==1?n+="ácter":n+="acteres",n},loadingMore:function(){return"Cargando más resultados…"},maximumSelected:function(e){var t="Sólo puede seleccionar "+e.maximum+" elemento";return e.maximum!=1&&(t+="s"),t},noResults:function(){return"No se encontraron resultados"},searching:function(){return"Buscando…"}}}),{define:e.define,require:e.require}})();
+},{}],466:[function(require,module,exports){
+(function (global){
+/*!
+ * Select2 4.0.6-rc.0
+ * https://select2.github.io
+ *
+ * Released under the MIT license
+ * https://github.com/select2/select2/blob/master/LICENSE.md
+ */
+;(function (factory) {
+  if (typeof define === 'function' && define.amd) {
+    // AMD. Register as an anonymous module.
+    define(['jquery'], factory);
+  } else if (typeof module === 'object' && module.exports) {
+    // Node/CommonJS
+    module.exports = function (root, jQuery) {
+      if (jQuery === undefined) {
+        // require('jQuery') returns a factory that requires window to
+        // build a jQuery instance, we normalize how we use modules
+        // that require this pattern but the window provided is a noop
+        // if it's defined (how jquery works)
+        if (typeof window !== 'undefined') {
+          jQuery = (typeof window !== "undefined" ? window['jQuery'] : typeof global !== "undefined" ? global['jQuery'] : null);
+        }
+        else {
+          jQuery = (typeof window !== "undefined" ? window['jQuery'] : typeof global !== "undefined" ? global['jQuery'] : null)(root);
+        }
+      }
+      factory(jQuery);
+      return jQuery;
+    };
+  } else {
+    // Browser globals
+    factory(jQuery);
+  }
+} (function (jQuery) {
+  // This is needed so we can catch the AMD loader configuration and use it
+  // The inner file should be wrapped (by `banner.start.js`) in a function that
+  // returns the AMD loader references.
+  var S2 =(function () {
+  // Restore the Select2 AMD loader so it can be used
+  // Needed mostly in the language files, where the loader is not inserted
+  if (jQuery && jQuery.fn && jQuery.fn.select2 && jQuery.fn.select2.amd) {
+    var S2 = jQuery.fn.select2.amd;
+  }
+var S2;(function () { if (!S2 || !S2.requirejs) {
+if (!S2) { S2 = {}; } else { require = S2; }
+/**
+ * @license almond 0.3.3 Copyright jQuery Foundation and other contributors.
+ * Released under MIT license, http://github.com/requirejs/almond/LICENSE
+ */
+//Going sloppy to avoid 'use strict' string cost, but strict practices should
+//be followed.
+/*global setTimeout: false */
+
+var requirejs, require, define;
+(function (undef) {
+    var main, req, makeMap, handlers,
+        defined = {},
+        waiting = {},
+        config = {},
+        defining = {},
+        hasOwn = Object.prototype.hasOwnProperty,
+        aps = [].slice,
+        jsSuffixRegExp = /\.js$/;
+
+    function hasProp(obj, prop) {
+        return hasOwn.call(obj, prop);
+    }
+
+    /**
+     * Given a relative module name, like ./something, normalize it to
+     * a real name that can be mapped to a path.
+     * @param {String} name the relative name
+     * @param {String} baseName a real name that the name arg is relative
+     * to.
+     * @returns {String} normalized name
+     */
+    function normalize(name, baseName) {
+        var nameParts, nameSegment, mapValue, foundMap, lastIndex,
+            foundI, foundStarMap, starI, i, j, part, normalizedBaseParts,
+            baseParts = baseName && baseName.split("/"),
+            map = config.map,
+            starMap = (map && map['*']) || {};
+
+        //Adjust any relative paths.
+        if (name) {
+            name = name.split('/');
+            lastIndex = name.length - 1;
+
+            // If wanting node ID compatibility, strip .js from end
+            // of IDs. Have to do this here, and not in nameToUrl
+            // because node allows either .js or non .js to map
+            // to same file.
+            if (config.nodeIdCompat && jsSuffixRegExp.test(name[lastIndex])) {
+                name[lastIndex] = name[lastIndex].replace(jsSuffixRegExp, '');
+            }
+
+            // Starts with a '.' so need the baseName
+            if (name[0].charAt(0) === '.' && baseParts) {
+                //Convert baseName to array, and lop off the last part,
+                //so that . matches that 'directory' and not name of the baseName's
+                //module. For instance, baseName of 'one/two/three', maps to
+                //'one/two/three.js', but we want the directory, 'one/two' for
+                //this normalization.
+                normalizedBaseParts = baseParts.slice(0, baseParts.length - 1);
+                name = normalizedBaseParts.concat(name);
+            }
+
+            //start trimDots
+            for (i = 0; i < name.length; i++) {
+                part = name[i];
+                if (part === '.') {
+                    name.splice(i, 1);
+                    i -= 1;
+                } else if (part === '..') {
+                    // If at the start, or previous value is still ..,
+                    // keep them so that when converted to a path it may
+                    // still work when converted to a path, even though
+                    // as an ID it is less than ideal. In larger point
+                    // releases, may be better to just kick out an error.
+                    if (i === 0 || (i === 1 && name[2] === '..') || name[i - 1] === '..') {
+                        continue;
+                    } else if (i > 0) {
+                        name.splice(i - 1, 2);
+                        i -= 2;
+                    }
+                }
+            }
+            //end trimDots
+
+            name = name.join('/');
+        }
+
+        //Apply map config if available.
+        if ((baseParts || starMap) && map) {
+            nameParts = name.split('/');
+
+            for (i = nameParts.length; i > 0; i -= 1) {
+                nameSegment = nameParts.slice(0, i).join("/");
+
+                if (baseParts) {
+                    //Find the longest baseName segment match in the config.
+                    //So, do joins on the biggest to smallest lengths of baseParts.
+                    for (j = baseParts.length; j > 0; j -= 1) {
+                        mapValue = map[baseParts.slice(0, j).join('/')];
+
+                        //baseName segment has  config, find if it has one for
+                        //this name.
+                        if (mapValue) {
+                            mapValue = mapValue[nameSegment];
+                            if (mapValue) {
+                                //Match, update name to the new value.
+                                foundMap = mapValue;
+                                foundI = i;
+                                break;
+                            }
+                        }
+                    }
+                }
+
+                if (foundMap) {
+                    break;
+                }
+
+                //Check for a star map match, but just hold on to it,
+                //if there is a shorter segment match later in a matching
+                //config, then favor over this star map.
+                if (!foundStarMap && starMap && starMap[nameSegment]) {
+                    foundStarMap = starMap[nameSegment];
+                    starI = i;
+                }
+            }
+
+            if (!foundMap && foundStarMap) {
+                foundMap = foundStarMap;
+                foundI = starI;
+            }
+
+            if (foundMap) {
+                nameParts.splice(0, foundI, foundMap);
+                name = nameParts.join('/');
+            }
+        }
+
+        return name;
+    }
+
+    function makeRequire(relName, forceSync) {
+        return function () {
+            //A version of a require function that passes a moduleName
+            //value for items that may need to
+            //look up paths relative to the moduleName
+            var args = aps.call(arguments, 0);
+
+            //If first arg is not require('string'), and there is only
+            //one arg, it is the array form without a callback. Insert
+            //a null so that the following concat is correct.
+            if (typeof args[0] !== 'string' && args.length === 1) {
+                args.push(null);
+            }
+            return req.apply(undef, args.concat([relName, forceSync]));
+        };
+    }
+
+    function makeNormalize(relName) {
+        return function (name) {
+            return normalize(name, relName);
+        };
+    }
+
+    function makeLoad(depName) {
+        return function (value) {
+            defined[depName] = value;
+        };
+    }
+
+    function callDep(name) {
+        if (hasProp(waiting, name)) {
+            var args = waiting[name];
+            delete waiting[name];
+            defining[name] = true;
+            main.apply(undef, args);
+        }
+
+        if (!hasProp(defined, name) && !hasProp(defining, name)) {
+            throw new Error('No ' + name);
+        }
+        return defined[name];
+    }
+
+    //Turns a plugin!resource to [plugin, resource]
+    //with the plugin being undefined if the name
+    //did not have a plugin prefix.
+    function splitPrefix(name) {
+        var prefix,
+            index = name ? name.indexOf('!') : -1;
+        if (index > -1) {
+            prefix = name.substring(0, index);
+            name = name.substring(index + 1, name.length);
+        }
+        return [prefix, name];
+    }
+
+    //Creates a parts array for a relName where first part is plugin ID,
+    //second part is resource ID. Assumes relName has already been normalized.
+    function makeRelParts(relName) {
+        return relName ? splitPrefix(relName) : [];
+    }
+
+    /**
+     * Makes a name map, normalizing the name, and using a plugin
+     * for normalization if necessary. Grabs a ref to plugin
+     * too, as an optimization.
+     */
+    makeMap = function (name, relParts) {
+        var plugin,
+            parts = splitPrefix(name),
+            prefix = parts[0],
+            relResourceName = relParts[1];
+
+        name = parts[1];
+
+        if (prefix) {
+            prefix = normalize(prefix, relResourceName);
+            plugin = callDep(prefix);
+        }
+
+        //Normalize according
+        if (prefix) {
+            if (plugin && plugin.normalize) {
+                name = plugin.normalize(name, makeNormalize(relResourceName));
+            } else {
+                name = normalize(name, relResourceName);
+            }
+        } else {
+            name = normalize(name, relResourceName);
+            parts = splitPrefix(name);
+            prefix = parts[0];
+            name = parts[1];
+            if (prefix) {
+                plugin = callDep(prefix);
+            }
+        }
+
+        //Using ridiculous property names for space reasons
+        return {
+            f: prefix ? prefix + '!' + name : name, //fullName
+            n: name,
+            pr: prefix,
+            p: plugin
+        };
+    };
+
+    function makeConfig(name) {
+        return function () {
+            return (config && config.config && config.config[name]) || {};
+        };
+    }
+
+    handlers = {
+        require: function (name) {
+            return makeRequire(name);
+        },
+        exports: function (name) {
+            var e = defined[name];
+            if (typeof e !== 'undefined') {
+                return e;
+            } else {
+                return (defined[name] = {});
+            }
+        },
+        module: function (name) {
+            return {
+                id: name,
+                uri: '',
+                exports: defined[name],
+                config: makeConfig(name)
+            };
+        }
+    };
+
+    main = function (name, deps, callback, relName) {
+        var cjsModule, depName, ret, map, i, relParts,
+            args = [],
+            callbackType = typeof callback,
+            usingExports;
+
+        //Use name if no relName
+        relName = relName || name;
+        relParts = makeRelParts(relName);
+
+        //Call the callback to define the module, if necessary.
+        if (callbackType === 'undefined' || callbackType === 'function') {
+            //Pull out the defined dependencies and pass the ordered
+            //values to the callback.
+            //Default to [require, exports, module] if no deps
+            deps = !deps.length && callback.length ? ['require', 'exports', 'module'] : deps;
+            for (i = 0; i < deps.length; i += 1) {
+                map = makeMap(deps[i], relParts);
+                depName = map.f;
+
+                //Fast path CommonJS standard dependencies.
+                if (depName === "require") {
+                    args[i] = handlers.require(name);
+                } else if (depName === "exports") {
+                    //CommonJS module spec 1.1
+                    args[i] = handlers.exports(name);
+                    usingExports = true;
+                } else if (depName === "module") {
+                    //CommonJS module spec 1.1
+                    cjsModule = args[i] = handlers.module(name);
+                } else if (hasProp(defined, depName) ||
+                           hasProp(waiting, depName) ||
+                           hasProp(defining, depName)) {
+                    args[i] = callDep(depName);
+                } else if (map.p) {
+                    map.p.load(map.n, makeRequire(relName, true), makeLoad(depName), {});
+                    args[i] = defined[depName];
+                } else {
+                    throw new Error(name + ' missing ' + depName);
+                }
+            }
+
+            ret = callback ? callback.apply(defined[name], args) : undefined;
+
+            if (name) {
+                //If setting exports via "module" is in play,
+                //favor that over return value and exports. After that,
+                //favor a non-undefined return value over exports use.
+                if (cjsModule && cjsModule.exports !== undef &&
+                        cjsModule.exports !== defined[name]) {
+                    defined[name] = cjsModule.exports;
+                } else if (ret !== undef || !usingExports) {
+                    //Use the return value from the function.
+                    defined[name] = ret;
+                }
+            }
+        } else if (name) {
+            //May just be an object definition for the module. Only
+            //worry about defining if have a module name.
+            defined[name] = callback;
+        }
+    };
+
+    requirejs = require = req = function (deps, callback, relName, forceSync, alt) {
+        if (typeof deps === "string") {
+            if (handlers[deps]) {
+                //callback in this case is really relName
+                return handlers[deps](callback);
+            }
+            //Just return the module wanted. In this scenario, the
+            //deps arg is the module name, and second arg (if passed)
+            //is just the relName.
+            //Normalize module name, if it contains . or ..
+            return callDep(makeMap(deps, makeRelParts(callback)).f);
+        } else if (!deps.splice) {
+            //deps is a config object, not an array.
+            config = deps;
+            if (config.deps) {
+                req(config.deps, config.callback);
+            }
+            if (!callback) {
+                return;
+            }
+
+            if (callback.splice) {
+                //callback is an array, which means it is a dependency list.
+                //Adjust args if there are dependencies
+                deps = callback;
+                callback = relName;
+                relName = null;
+            } else {
+                deps = undef;
+            }
+        }
+
+        //Support require(['a'])
+        callback = callback || function () {};
+
+        //If relName is a function, it is an errback handler,
+        //so remove it.
+        if (typeof relName === 'function') {
+            relName = forceSync;
+            forceSync = alt;
+        }
+
+        //Simulate async callback;
+        if (forceSync) {
+            main(undef, deps, callback, relName);
+        } else {
+            //Using a non-zero value because of concern for what old browsers
+            //do, and latest browsers "upgrade" to 4 if lower value is used:
+            //http://www.whatwg.org/specs/web-apps/current-work/multipage/timers.html#dom-windowtimers-settimeout:
+            //If want a value immediately, use require('id') instead -- something
+            //that works in almond on the global level, but not guaranteed and
+            //unlikely to work in other AMD implementations.
+            setTimeout(function () {
+                main(undef, deps, callback, relName);
+            }, 4);
+        }
+
+        return req;
+    };
+
+    /**
+     * Just drops the config on the floor, but returns req in case
+     * the config return value is used.
+     */
+    req.config = function (cfg) {
+        return req(cfg);
+    };
+
+    /**
+     * Expose module registry for debugging and tooling
+     */
+    requirejs._defined = defined;
+
+    define = function (name, deps, callback) {
+        if (typeof name !== 'string') {
+            throw new Error('See almond README: incorrect module build, no module name');
+        }
+
+        //This module may not have dependencies
+        if (!deps.splice) {
+            //deps is not an array, so probably means
+            //an object literal or factory function for
+            //the value. Adjust args.
+            callback = deps;
+            deps = [];
+        }
+
+        if (!hasProp(defined, name) && !hasProp(waiting, name)) {
+            waiting[name] = [name, deps, callback];
+        }
+    };
+
+    define.amd = {
+        jQuery: true
+    };
+}());
+
+S2.requirejs = requirejs;S2.require = require;S2.define = define;
+}
+}());
+S2.define("almond", function(){});
+
+/* global jQuery:false, $:false */
+S2.define('jquery',[],function () {
+  var _$ = jQuery || $;
+
+  if (_$ == null && console && console.error) {
+    console.error(
+      'Select2: An instance of jQuery or a jQuery-compatible library was not ' +
+      'found. Make sure that you are including jQuery before Select2 on your ' +
+      'web page.'
+    );
+  }
+
+  return _$;
+});
+
+S2.define('select2/utils',[
+  'jquery'
+], function ($) {
+  var Utils = {};
+
+  Utils.Extend = function (ChildClass, SuperClass) {
+    var __hasProp = {}.hasOwnProperty;
+
+    function BaseConstructor () {
+      this.constructor = ChildClass;
+    }
+
+    for (var key in SuperClass) {
+      if (__hasProp.call(SuperClass, key)) {
+        ChildClass[key] = SuperClass[key];
+      }
+    }
+
+    BaseConstructor.prototype = SuperClass.prototype;
+    ChildClass.prototype = new BaseConstructor();
+    ChildClass.__super__ = SuperClass.prototype;
+
+    return ChildClass;
+  };
+
+  function getMethods (theClass) {
+    var proto = theClass.prototype;
+
+    var methods = [];
+
+    for (var methodName in proto) {
+      var m = proto[methodName];
+
+      if (typeof m !== 'function') {
+        continue;
+      }
+
+      if (methodName === 'constructor') {
+        continue;
+      }
+
+      methods.push(methodName);
+    }
+
+    return methods;
+  }
+
+  Utils.Decorate = function (SuperClass, DecoratorClass) {
+    var decoratedMethods = getMethods(DecoratorClass);
+    var superMethods = getMethods(SuperClass);
+
+    function DecoratedClass () {
+      var unshift = Array.prototype.unshift;
+
+      var argCount = DecoratorClass.prototype.constructor.length;
+
+      var calledConstructor = SuperClass.prototype.constructor;
+
+      if (argCount > 0) {
+        unshift.call(arguments, SuperClass.prototype.constructor);
+
+        calledConstructor = DecoratorClass.prototype.constructor;
+      }
+
+      calledConstructor.apply(this, arguments);
+    }
+
+    DecoratorClass.displayName = SuperClass.displayName;
+
+    function ctr () {
+      this.constructor = DecoratedClass;
+    }
+
+    DecoratedClass.prototype = new ctr();
+
+    for (var m = 0; m < superMethods.length; m++) {
+      var superMethod = superMethods[m];
+
+      DecoratedClass.prototype[superMethod] =
+        SuperClass.prototype[superMethod];
+    }
+
+    var calledMethod = function (methodName) {
+      // Stub out the original method if it's not decorating an actual method
+      var originalMethod = function () {};
+
+      if (methodName in DecoratedClass.prototype) {
+        originalMethod = DecoratedClass.prototype[methodName];
+      }
+
+      var decoratedMethod = DecoratorClass.prototype[methodName];
+
+      return function () {
+        var unshift = Array.prototype.unshift;
+
+        unshift.call(arguments, originalMethod);
+
+        return decoratedMethod.apply(this, arguments);
+      };
+    };
+
+    for (var d = 0; d < decoratedMethods.length; d++) {
+      var decoratedMethod = decoratedMethods[d];
+
+      DecoratedClass.prototype[decoratedMethod] = calledMethod(decoratedMethod);
+    }
+
+    return DecoratedClass;
+  };
+
+  var Observable = function () {
+    this.listeners = {};
+  };
+
+  Observable.prototype.on = function (event, callback) {
+    this.listeners = this.listeners || {};
+
+    if (event in this.listeners) {
+      this.listeners[event].push(callback);
+    } else {
+      this.listeners[event] = [callback];
+    }
+  };
+
+  Observable.prototype.trigger = function (event) {
+    var slice = Array.prototype.slice;
+    var params = slice.call(arguments, 1);
+
+    this.listeners = this.listeners || {};
+
+    // Params should always come in as an array
+    if (params == null) {
+      params = [];
+    }
+
+    // If there are no arguments to the event, use a temporary object
+    if (params.length === 0) {
+      params.push({});
+    }
+
+    // Set the `_type` of the first object to the event
+    params[0]._type = event;
+
+    if (event in this.listeners) {
+      this.invoke(this.listeners[event], slice.call(arguments, 1));
+    }
+
+    if ('*' in this.listeners) {
+      this.invoke(this.listeners['*'], arguments);
+    }
+  };
+
+  Observable.prototype.invoke = function (listeners, params) {
+    for (var i = 0, len = listeners.length; i < len; i++) {
+      listeners[i].apply(this, params);
+    }
+  };
+
+  Utils.Observable = Observable;
+
+  Utils.generateChars = function (length) {
+    var chars = '';
+
+    for (var i = 0; i < length; i++) {
+      var randomChar = Math.floor(Math.random() * 36);
+      chars += randomChar.toString(36);
+    }
+
+    return chars;
+  };
+
+  Utils.bind = function (func, context) {
+    return function () {
+      func.apply(context, arguments);
+    };
+  };
+
+  Utils._convertData = function (data) {
+    for (var originalKey in data) {
+      var keys = originalKey.split('-');
+
+      var dataLevel = data;
+
+      if (keys.length === 1) {
+        continue;
+      }
+
+      for (var k = 0; k < keys.length; k++) {
+        var key = keys[k];
+
+        // Lowercase the first letter
+        // By default, dash-separated becomes camelCase
+        key = key.substring(0, 1).toLowerCase() + key.substring(1);
+
+        if (!(key in dataLevel)) {
+          dataLevel[key] = {};
+        }
+
+        if (k == keys.length - 1) {
+          dataLevel[key] = data[originalKey];
+        }
+
+        dataLevel = dataLevel[key];
+      }
+
+      delete data[originalKey];
+    }
+
+    return data;
+  };
+
+  Utils.hasScroll = function (index, el) {
+    // Adapted from the function created by @ShadowScripter
+    // and adapted by @BillBarry on the Stack Exchange Code Review website.
+    // The original code can be found at
+    // http://codereview.stackexchange.com/q/13338
+    // and was designed to be used with the Sizzle selector engine.
+
+    var $el = $(el);
+    var overflowX = el.style.overflowX;
+    var overflowY = el.style.overflowY;
+
+    //Check both x and y declarations
+    if (overflowX === overflowY &&
+        (overflowY === 'hidden' || overflowY === 'visible')) {
+      return false;
+    }
+
+    if (overflowX === 'scroll' || overflowY === 'scroll') {
+      return true;
+    }
+
+    return ($el.innerHeight() < el.scrollHeight ||
+      $el.innerWidth() < el.scrollWidth);
+  };
+
+  Utils.escapeMarkup = function (markup) {
+    var replaceMap = {
+      '\\': '&#92;',
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      '\'': '&#39;',
+      '/': '&#47;'
+    };
+
+    // Do not try to escape the markup if it's not a string
+    if (typeof markup !== 'string') {
+      return markup;
+    }
+
+    return String(markup).replace(/[&<>"'\/\\]/g, function (match) {
+      return replaceMap[match];
+    });
+  };
+
+  // Append an array of jQuery nodes to a given element.
+  Utils.appendMany = function ($element, $nodes) {
+    // jQuery 1.7.x does not support $.fn.append() with an array
+    // Fall back to a jQuery object collection using $.fn.add()
+    if ($.fn.jquery.substr(0, 3) === '1.7') {
+      var $jqNodes = $();
+
+      $.map($nodes, function (node) {
+        $jqNodes = $jqNodes.add(node);
+      });
+
+      $nodes = $jqNodes;
+    }
+
+    $element.append($nodes);
+  };
+
+  // Cache objects in Utils.__cache instead of $.data (see #4346)
+  Utils.__cache = {};
+
+  var id = 0;
+  Utils.GetUniqueElementId = function (element) {
+    // Get a unique element Id. If element has no id, 
+    // creates a new unique number, stores it in the id 
+    // attribute and returns the new id. 
+    // If an id already exists, it simply returns it.
+
+    var select2Id = element.getAttribute('data-select2-id');
+    if (select2Id == null) {
+      // If element has id, use it.
+      if (element.id) {
+        select2Id = element.id;
+        element.setAttribute('data-select2-id', select2Id);
+      } else {
+        element.setAttribute('data-select2-id', ++id);
+        select2Id = id.toString();
+      }
+    }
+    return select2Id;
+  };
+
+  Utils.StoreData = function (element, name, value) {
+    // Stores an item in the cache for a specified element.
+    // name is the cache key.    
+    var id = Utils.GetUniqueElementId(element);
+    if (!Utils.__cache[id]) {
+      Utils.__cache[id] = {};
+    }
+
+    Utils.__cache[id][name] = value;
+  };
+
+  Utils.GetData = function (element, name) {
+    // Retrieves a value from the cache by its key (name)
+    // name is optional. If no name specified, return 
+    // all cache items for the specified element.
+    // and for a specified element.
+    var id = Utils.GetUniqueElementId(element);
+    if (name) {
+      if (Utils.__cache[id]) {
+        return Utils.__cache[id][name] != null ? 
+	      Utils.__cache[id][name]:
+	      $(element).data(name); // Fallback to HTML5 data attribs.
+      }
+      return $(element).data(name); // Fallback to HTML5 data attribs.
+    } else {
+      return Utils.__cache[id];			   
+    }
+  };
+
+  Utils.RemoveData = function (element) {
+    // Removes all cached items for a specified element.
+    var id = Utils.GetUniqueElementId(element);
+    if (Utils.__cache[id] != null) {
+      delete Utils.__cache[id];
+    }
+  };
+
+  return Utils;
+});
+
+S2.define('select2/results',[
+  'jquery',
+  './utils'
+], function ($, Utils) {
+  function Results ($element, options, dataAdapter) {
+    this.$element = $element;
+    this.data = dataAdapter;
+    this.options = options;
+
+    Results.__super__.constructor.call(this);
+  }
+
+  Utils.Extend(Results, Utils.Observable);
+
+  Results.prototype.render = function () {
+    var $results = $(
+      '<ul class="select2-results__options" role="tree"></ul>'
+    );
+
+    if (this.options.get('multiple')) {
+      $results.attr('aria-multiselectable', 'true');
+    }
+
+    this.$results = $results;
+
+    return $results;
+  };
+
+  Results.prototype.clear = function () {
+    this.$results.empty();
+  };
+
+  Results.prototype.displayMessage = function (params) {
+    var escapeMarkup = this.options.get('escapeMarkup');
+
+    this.clear();
+    this.hideLoading();
+
+    var $message = $(
+      '<li role="treeitem" aria-live="assertive"' +
+      ' class="select2-results__option"></li>'
+    );
+
+    var message = this.options.get('translations').get(params.message);
+
+    $message.append(
+      escapeMarkup(
+        message(params.args)
+      )
+    );
+
+    $message[0].className += ' select2-results__message';
+
+    this.$results.append($message);
+  };
+
+  Results.prototype.hideMessages = function () {
+    this.$results.find('.select2-results__message').remove();
+  };
+
+  Results.prototype.append = function (data) {
+    this.hideLoading();
+
+    var $options = [];
+
+    if (data.results == null || data.results.length === 0) {
+      if (this.$results.children().length === 0) {
+        this.trigger('results:message', {
+          message: 'noResults'
+        });
+      }
+
+      return;
+    }
+
+    data.results = this.sort(data.results);
+
+    for (var d = 0; d < data.results.length; d++) {
+      var item = data.results[d];
+
+      var $option = this.option(item);
+
+      $options.push($option);
+    }
+
+    this.$results.append($options);
+  };
+
+  Results.prototype.position = function ($results, $dropdown) {
+    var $resultsContainer = $dropdown.find('.select2-results');
+    $resultsContainer.append($results);
+  };
+
+  Results.prototype.sort = function (data) {
+    var sorter = this.options.get('sorter');
+
+    return sorter(data);
+  };
+
+  Results.prototype.highlightFirstItem = function () {
+    var $options = this.$results
+      .find('.select2-results__option[aria-selected]');
+
+    var $selected = $options.filter('[aria-selected=true]');
+
+    // Check if there are any selected options
+    if ($selected.length > 0) {
+      // If there are selected options, highlight the first
+      $selected.first().trigger('mouseenter');
+    } else {
+      // If there are no selected options, highlight the first option
+      // in the dropdown
+      $options.first().trigger('mouseenter');
+    }
+
+    this.ensureHighlightVisible();
+  };
+
+  Results.prototype.setClasses = function () {
+    var self = this;
+
+    this.data.current(function (selected) {
+      var selectedIds = $.map(selected, function (s) {
+        return s.id.toString();
+      });
+
+      var $options = self.$results
+        .find('.select2-results__option[aria-selected]');
+
+      $options.each(function () {
+        var $option = $(this);
+
+        var item = Utils.GetData(this, 'data');
+
+        // id needs to be converted to a string when comparing
+        var id = '' + item.id;
+
+        if ((item.element != null && item.element.selected) ||
+            (item.element == null && $.inArray(id, selectedIds) > -1)) {
+          $option.attr('aria-selected', 'true');
+        } else {
+          $option.attr('aria-selected', 'false');
+        }
+      });
+
+    });
+  };
+
+  Results.prototype.showLoading = function (params) {
+    this.hideLoading();
+
+    var loadingMore = this.options.get('translations').get('searching');
+
+    var loading = {
+      disabled: true,
+      loading: true,
+      text: loadingMore(params)
+    };
+    var $loading = this.option(loading);
+    $loading.className += ' loading-results';
+
+    this.$results.prepend($loading);
+  };
+
+  Results.prototype.hideLoading = function () {
+    this.$results.find('.loading-results').remove();
+  };
+
+  Results.prototype.option = function (data) {
+    var option = document.createElement('li');
+    option.className = 'select2-results__option';
+
+    var attrs = {
+      'role': 'treeitem',
+      'aria-selected': 'false'
+    };
+
+    if (data.disabled) {
+      delete attrs['aria-selected'];
+      attrs['aria-disabled'] = 'true';
+    }
+
+    if (data.id == null) {
+      delete attrs['aria-selected'];
+    }
+
+    if (data._resultId != null) {
+      option.id = data._resultId;
+    }
+
+    if (data.title) {
+      option.title = data.title;
+    }
+
+    if (data.children) {
+      attrs.role = 'group';
+      attrs['aria-label'] = data.text;
+      delete attrs['aria-selected'];
+    }
+
+    for (var attr in attrs) {
+      var val = attrs[attr];
+
+      option.setAttribute(attr, val);
+    }
+
+    if (data.children) {
+      var $option = $(option);
+
+      var label = document.createElement('strong');
+      label.className = 'select2-results__group';
+
+      var $label = $(label);
+      this.template(data, label);
+
+      var $children = [];
+
+      for (var c = 0; c < data.children.length; c++) {
+        var child = data.children[c];
+
+        var $child = this.option(child);
+
+        $children.push($child);
+      }
+
+      var $childrenContainer = $('<ul></ul>', {
+        'class': 'select2-results__options select2-results__options--nested'
+      });
+
+      $childrenContainer.append($children);
+
+      $option.append(label);
+      $option.append($childrenContainer);
+    } else {
+      this.template(data, option);
+    }
+
+    Utils.StoreData(option, 'data', data);
+
+    return option;
+  };
+
+  Results.prototype.bind = function (container, $container) {
+    var self = this;
+
+    var id = container.id + '-results';
+
+    this.$results.attr('id', id);
+
+    container.on('results:all', function (params) {
+      self.clear();
+      self.append(params.data);
+
+      if (container.isOpen()) {
+        self.setClasses();
+        self.highlightFirstItem();
+      }
+    });
+
+    container.on('results:append', function (params) {
+      self.append(params.data);
+
+      if (container.isOpen()) {
+        self.setClasses();
+      }
+    });
+
+    container.on('query', function (params) {
+      self.hideMessages();
+      self.showLoading(params);
+    });
+
+    container.on('select', function () {
+      if (!container.isOpen()) {
+        return;
+      }
+
+      self.setClasses();
+      self.highlightFirstItem();
+    });
+
+    container.on('unselect', function () {
+      if (!container.isOpen()) {
+        return;
+      }
+
+      self.setClasses();
+      self.highlightFirstItem();
+    });
+
+    container.on('open', function () {
+      // When the dropdown is open, aria-expended="true"
+      self.$results.attr('aria-expanded', 'true');
+      self.$results.attr('aria-hidden', 'false');
+
+      self.setClasses();
+      self.ensureHighlightVisible();
+    });
+
+    container.on('close', function () {
+      // When the dropdown is closed, aria-expended="false"
+      self.$results.attr('aria-expanded', 'false');
+      self.$results.attr('aria-hidden', 'true');
+      self.$results.removeAttr('aria-activedescendant');
+    });
+
+    container.on('results:toggle', function () {
+      var $highlighted = self.getHighlightedResults();
+
+      if ($highlighted.length === 0) {
+        return;
+      }
+
+      $highlighted.trigger('mouseup');
+    });
+
+    container.on('results:select', function () {
+      var $highlighted = self.getHighlightedResults();
+
+      if ($highlighted.length === 0) {
+        return;
+      }
+
+      var data = Utils.GetData($highlighted[0], 'data');
+
+      if ($highlighted.attr('aria-selected') == 'true') {
+        self.trigger('close', {});
+      } else {
+        self.trigger('select', {
+          data: data
+        });
+      }
+    });
+
+    container.on('results:previous', function () {
+      var $highlighted = self.getHighlightedResults();
+
+      var $options = self.$results.find('[aria-selected]');
+
+      var currentIndex = $options.index($highlighted);
+
+      // If we are already at te top, don't move further
+      if (currentIndex === 0) {
+        return;
+      }
+
+      var nextIndex = currentIndex - 1;
+
+      // If none are highlighted, highlight the first
+      if ($highlighted.length === 0) {
+        nextIndex = 0;
+      }
+
+      var $next = $options.eq(nextIndex);
+
+      $next.trigger('mouseenter');
+
+      var currentOffset = self.$results.offset().top;
+      var nextTop = $next.offset().top;
+      var nextOffset = self.$results.scrollTop() + (nextTop - currentOffset);
+
+      if (nextIndex === 0) {
+        self.$results.scrollTop(0);
+      } else if (nextTop - currentOffset < 0) {
+        self.$results.scrollTop(nextOffset);
+      }
+    });
+
+    container.on('results:next', function () {
+      var $highlighted = self.getHighlightedResults();
+
+      var $options = self.$results.find('[aria-selected]');
+
+      var currentIndex = $options.index($highlighted);
+
+      var nextIndex = currentIndex + 1;
+
+      // If we are at the last option, stay there
+      if (nextIndex >= $options.length) {
+        return;
+      }
+
+      var $next = $options.eq(nextIndex);
+
+      $next.trigger('mouseenter');
+
+      var currentOffset = self.$results.offset().top +
+        self.$results.outerHeight(false);
+      var nextBottom = $next.offset().top + $next.outerHeight(false);
+      var nextOffset = self.$results.scrollTop() + nextBottom - currentOffset;
+
+      if (nextIndex === 0) {
+        self.$results.scrollTop(0);
+      } else if (nextBottom > currentOffset) {
+        self.$results.scrollTop(nextOffset);
+      }
+    });
+
+    container.on('results:focus', function (params) {
+      params.element.addClass('select2-results__option--highlighted');
+    });
+
+    container.on('results:message', function (params) {
+      self.displayMessage(params);
+    });
+
+    if ($.fn.mousewheel) {
+      this.$results.on('mousewheel', function (e) {
+        var top = self.$results.scrollTop();
+
+        var bottom = self.$results.get(0).scrollHeight - top + e.deltaY;
+
+        var isAtTop = e.deltaY > 0 && top - e.deltaY <= 0;
+        var isAtBottom = e.deltaY < 0 && bottom <= self.$results.height();
+
+        if (isAtTop) {
+          self.$results.scrollTop(0);
+
+          e.preventDefault();
+          e.stopPropagation();
+        } else if (isAtBottom) {
+          self.$results.scrollTop(
+            self.$results.get(0).scrollHeight - self.$results.height()
+          );
+
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      });
+    }
+
+    this.$results.on('mouseup', '.select2-results__option[aria-selected]',
+      function (evt) {
+      var $this = $(this);
+
+      var data = Utils.GetData(this, 'data');
+
+      if ($this.attr('aria-selected') === 'true') {
+        if (self.options.get('multiple')) {
+          self.trigger('unselect', {
+            originalEvent: evt,
+            data: data
+          });
+        } else {
+          self.trigger('close', {});
+        }
+
+        return;
+      }
+
+      self.trigger('select', {
+        originalEvent: evt,
+        data: data
+      });
+    });
+
+    this.$results.on('mouseenter', '.select2-results__option[aria-selected]',
+      function (evt) {
+      var data = Utils.GetData(this, 'data');
+
+      self.getHighlightedResults()
+          .removeClass('select2-results__option--highlighted');
+
+      self.trigger('results:focus', {
+        data: data,
+        element: $(this)
+      });
+    });
+  };
+
+  Results.prototype.getHighlightedResults = function () {
+    var $highlighted = this.$results
+    .find('.select2-results__option--highlighted');
+
+    return $highlighted;
+  };
+
+  Results.prototype.destroy = function () {
+    this.$results.remove();
+  };
+
+  Results.prototype.ensureHighlightVisible = function () {
+    var $highlighted = this.getHighlightedResults();
+
+    if ($highlighted.length === 0) {
+      return;
+    }
+
+    var $options = this.$results.find('[aria-selected]');
+
+    var currentIndex = $options.index($highlighted);
+
+    var currentOffset = this.$results.offset().top;
+    var nextTop = $highlighted.offset().top;
+    var nextOffset = this.$results.scrollTop() + (nextTop - currentOffset);
+
+    var offsetDelta = nextTop - currentOffset;
+    nextOffset -= $highlighted.outerHeight(false) * 2;
+
+    if (currentIndex <= 2) {
+      this.$results.scrollTop(0);
+    } else if (offsetDelta > this.$results.outerHeight() || offsetDelta < 0) {
+      this.$results.scrollTop(nextOffset);
+    }
+  };
+
+  Results.prototype.template = function (result, container) {
+    var template = this.options.get('templateResult');
+    var escapeMarkup = this.options.get('escapeMarkup');
+
+    var content = template(result, container);
+
+    if (content == null) {
+      container.style.display = 'none';
+    } else if (typeof content === 'string') {
+      container.innerHTML = escapeMarkup(content);
+    } else {
+      $(container).append(content);
+    }
+  };
+
+  return Results;
+});
+
+S2.define('select2/keys',[
+
+], function () {
+  var KEYS = {
+    BACKSPACE: 8,
+    TAB: 9,
+    ENTER: 13,
+    SHIFT: 16,
+    CTRL: 17,
+    ALT: 18,
+    ESC: 27,
+    SPACE: 32,
+    PAGE_UP: 33,
+    PAGE_DOWN: 34,
+    END: 35,
+    HOME: 36,
+    LEFT: 37,
+    UP: 38,
+    RIGHT: 39,
+    DOWN: 40,
+    DELETE: 46
+  };
+
+  return KEYS;
+});
+
+S2.define('select2/selection/base',[
+  'jquery',
+  '../utils',
+  '../keys'
+], function ($, Utils, KEYS) {
+  function BaseSelection ($element, options) {
+    this.$element = $element;
+    this.options = options;
+
+    BaseSelection.__super__.constructor.call(this);
+  }
+
+  Utils.Extend(BaseSelection, Utils.Observable);
+
+  BaseSelection.prototype.render = function () {
+    var $selection = $(
+      '<span class="select2-selection" role="combobox" ' +
+      ' aria-haspopup="true" aria-expanded="false">' +
+      '</span>'
+    );
+
+    this._tabindex = 0;
+
+    if (Utils.GetData(this.$element[0], 'old-tabindex') != null) {
+      this._tabindex = Utils.GetData(this.$element[0], 'old-tabindex');
+    } else if (this.$element.attr('tabindex') != null) {
+      this._tabindex = this.$element.attr('tabindex');
+    }
+
+    $selection.attr('title', this.$element.attr('title'));
+    $selection.attr('tabindex', this._tabindex);
+
+    this.$selection = $selection;
+
+    return $selection;
+  };
+
+  BaseSelection.prototype.bind = function (container, $container) {
+    var self = this;
+
+    var id = container.id + '-container';
+    var resultsId = container.id + '-results';
+
+    this.container = container;
+
+    this.$selection.on('focus', function (evt) {
+      self.trigger('focus', evt);
+    });
+
+    this.$selection.on('blur', function (evt) {
+      self._handleBlur(evt);
+    });
+
+    this.$selection.on('keydown', function (evt) {
+      self.trigger('keypress', evt);
+
+      if (evt.which === KEYS.SPACE) {
+        evt.preventDefault();
+      }
+    });
+
+    container.on('results:focus', function (params) {
+      self.$selection.attr('aria-activedescendant', params.data._resultId);
+    });
+
+    container.on('selection:update', function (params) {
+      self.update(params.data);
+    });
+
+    container.on('open', function () {
+      // When the dropdown is open, aria-expanded="true"
+      self.$selection.attr('aria-expanded', 'true');
+      self.$selection.attr('aria-owns', resultsId);
+
+      self._attachCloseHandler(container);
+    });
+
+    container.on('close', function () {
+      // When the dropdown is closed, aria-expanded="false"
+      self.$selection.attr('aria-expanded', 'false');
+      self.$selection.removeAttr('aria-activedescendant');
+      self.$selection.removeAttr('aria-owns');
+
+      self.$selection.focus();
+
+      self._detachCloseHandler(container);
+    });
+
+    container.on('enable', function () {
+      self.$selection.attr('tabindex', self._tabindex);
+    });
+
+    container.on('disable', function () {
+      self.$selection.attr('tabindex', '-1');
+    });
+  };
+
+  BaseSelection.prototype._handleBlur = function (evt) {
+    var self = this;
+
+    // This needs to be delayed as the active element is the body when the tab
+    // key is pressed, possibly along with others.
+    window.setTimeout(function () {
+      // Don't trigger `blur` if the focus is still in the selection
+      if (
+        (document.activeElement == self.$selection[0]) ||
+        ($.contains(self.$selection[0], document.activeElement))
+      ) {
+        return;
+      }
+
+      self.trigger('blur', evt);
+    }, 1);
+  };
+
+  BaseSelection.prototype._attachCloseHandler = function (container) {
+    var self = this;
+
+    $(document.body).on('mousedown.select2.' + container.id, function (e) {
+      var $target = $(e.target);
+
+      var $select = $target.closest('.select2');
+
+      var $all = $('.select2.select2-container--open');
+
+      $all.each(function () {
+        var $this = $(this);
+
+        if (this == $select[0]) {
+          return;
+        }
+
+        var $element = Utils.GetData(this, 'element');
+
+        $element.select2('close');
+      });
+    });
+  };
+
+  BaseSelection.prototype._detachCloseHandler = function (container) {
+    $(document.body).off('mousedown.select2.' + container.id);
+  };
+
+  BaseSelection.prototype.position = function ($selection, $container) {
+    var $selectionContainer = $container.find('.selection');
+    $selectionContainer.append($selection);
+  };
+
+  BaseSelection.prototype.destroy = function () {
+    this._detachCloseHandler(this.container);
+  };
+
+  BaseSelection.prototype.update = function (data) {
+    throw new Error('The `update` method must be defined in child classes.');
+  };
+
+  return BaseSelection;
+});
+
+S2.define('select2/selection/single',[
+  'jquery',
+  './base',
+  '../utils',
+  '../keys'
+], function ($, BaseSelection, Utils, KEYS) {
+  function SingleSelection () {
+    SingleSelection.__super__.constructor.apply(this, arguments);
+  }
+
+  Utils.Extend(SingleSelection, BaseSelection);
+
+  SingleSelection.prototype.render = function () {
+    var $selection = SingleSelection.__super__.render.call(this);
+
+    $selection.addClass('select2-selection--single');
+
+    $selection.html(
+      '<span class="select2-selection__rendered"></span>' +
+      '<span class="select2-selection__arrow" role="presentation">' +
+        '<b role="presentation"></b>' +
+      '</span>'
+    );
+
+    return $selection;
+  };
+
+  SingleSelection.prototype.bind = function (container, $container) {
+    var self = this;
+
+    SingleSelection.__super__.bind.apply(this, arguments);
+
+    var id = container.id + '-container';
+
+    this.$selection.find('.select2-selection__rendered')
+      .attr('id', id)
+      .attr('role', 'textbox')
+      .attr('aria-readonly', 'true');
+    this.$selection.attr('aria-labelledby', id);
+
+    this.$selection.on('mousedown', function (evt) {
+      // Only respond to left clicks
+      if (evt.which !== 1) {
+        return;
+      }
+
+      self.trigger('toggle', {
+        originalEvent: evt
+      });
+    });
+
+    this.$selection.on('focus', function (evt) {
+      // User focuses on the container
+    });
+
+    this.$selection.on('blur', function (evt) {
+      // User exits the container
+    });
+
+    container.on('focus', function (evt) {
+      if (!container.isOpen()) {
+        self.$selection.focus();
+      }
+    });
+  };
+
+  SingleSelection.prototype.clear = function () {
+    var $rendered = this.$selection.find('.select2-selection__rendered');
+    $rendered.empty();
+    $rendered.removeAttr('title'); // clear tooltip on empty
+  };
+
+  SingleSelection.prototype.display = function (data, container) {
+    var template = this.options.get('templateSelection');
+    var escapeMarkup = this.options.get('escapeMarkup');
+
+    return escapeMarkup(template(data, container));
+  };
+
+  SingleSelection.prototype.selectionContainer = function () {
+    return $('<span></span>');
+  };
+
+  SingleSelection.prototype.update = function (data) {
+    if (data.length === 0) {
+      this.clear();
+      return;
+    }
+
+    var selection = data[0];
+
+    var $rendered = this.$selection.find('.select2-selection__rendered');
+    var formatted = this.display(selection, $rendered);
+
+    $rendered.empty().append(formatted);
+    $rendered.attr('title', selection.title || selection.text);
+  };
+
+  return SingleSelection;
+});
+
+S2.define('select2/selection/multiple',[
+  'jquery',
+  './base',
+  '../utils'
+], function ($, BaseSelection, Utils) {
+  function MultipleSelection ($element, options) {
+    MultipleSelection.__super__.constructor.apply(this, arguments);
+  }
+
+  Utils.Extend(MultipleSelection, BaseSelection);
+
+  MultipleSelection.prototype.render = function () {
+    var $selection = MultipleSelection.__super__.render.call(this);
+
+    $selection.addClass('select2-selection--multiple');
+
+    $selection.html(
+      '<ul class="select2-selection__rendered"></ul>'
+    );
+
+    return $selection;
+  };
+
+  MultipleSelection.prototype.bind = function (container, $container) {
+    var self = this;
+
+    MultipleSelection.__super__.bind.apply(this, arguments);
+
+    this.$selection.on('click', function (evt) {
+      self.trigger('toggle', {
+        originalEvent: evt
+      });
+    });
+
+    this.$selection.on(
+      'click',
+      '.select2-selection__choice__remove',
+      function (evt) {
+        // Ignore the event if it is disabled
+        if (self.options.get('disabled')) {
+          return;
+        }
+
+        var $remove = $(this);
+        var $selection = $remove.parent();
+
+        var data = Utils.GetData($selection[0], 'data');
+
+        self.trigger('unselect', {
+          originalEvent: evt,
+          data: data
+        });
+      }
+    );
+  };
+
+  MultipleSelection.prototype.clear = function () {
+    var $rendered = this.$selection.find('.select2-selection__rendered');
+    $rendered.empty();
+    $rendered.removeAttr('title');
+  };
+
+  MultipleSelection.prototype.display = function (data, container) {
+    var template = this.options.get('templateSelection');
+    var escapeMarkup = this.options.get('escapeMarkup');
+
+    return escapeMarkup(template(data, container));
+  };
+
+  MultipleSelection.prototype.selectionContainer = function () {
+    var $container = $(
+      '<li class="select2-selection__choice">' +
+        '<span class="select2-selection__choice__remove" role="presentation">' +
+          '&times;' +
+        '</span>' +
+      '</li>'
+    );
+
+    return $container;
+  };
+
+  MultipleSelection.prototype.update = function (data) {
+    this.clear();
+
+    if (data.length === 0) {
+      return;
+    }
+
+    var $selections = [];
+
+    for (var d = 0; d < data.length; d++) {
+      var selection = data[d];
+
+      var $selection = this.selectionContainer();
+      var formatted = this.display(selection, $selection);
+
+      $selection.append(formatted);
+      $selection.attr('title', selection.title || selection.text);
+
+      Utils.StoreData($selection[0], 'data', selection);
+
+      $selections.push($selection);
+    }
+
+    var $rendered = this.$selection.find('.select2-selection__rendered');
+
+    Utils.appendMany($rendered, $selections);
+  };
+
+  return MultipleSelection;
+});
+
+S2.define('select2/selection/placeholder',[
+  '../utils'
+], function (Utils) {
+  function Placeholder (decorated, $element, options) {
+    this.placeholder = this.normalizePlaceholder(options.get('placeholder'));
+
+    decorated.call(this, $element, options);
+  }
+
+  Placeholder.prototype.normalizePlaceholder = function (_, placeholder) {
+    if (typeof placeholder === 'string') {
+      placeholder = {
+        id: '',
+        text: placeholder
+      };
+    }
+
+    return placeholder;
+  };
+
+  Placeholder.prototype.createPlaceholder = function (decorated, placeholder) {
+    var $placeholder = this.selectionContainer();
+
+    $placeholder.html(this.display(placeholder));
+    $placeholder.addClass('select2-selection__placeholder')
+                .removeClass('select2-selection__choice');
+
+    return $placeholder;
+  };
+
+  Placeholder.prototype.update = function (decorated, data) {
+    var singlePlaceholder = (
+      data.length == 1 && data[0].id != this.placeholder.id
+    );
+    var multipleSelections = data.length > 1;
+
+    if (multipleSelections || singlePlaceholder) {
+      return decorated.call(this, data);
+    }
+
+    this.clear();
+
+    var $placeholder = this.createPlaceholder(this.placeholder);
+
+    this.$selection.find('.select2-selection__rendered').append($placeholder);
+  };
+
+  return Placeholder;
+});
+
+S2.define('select2/selection/allowClear',[
+  'jquery',
+  '../keys',
+  '../utils'
+], function ($, KEYS, Utils) {
+  function AllowClear () { }
+
+  AllowClear.prototype.bind = function (decorated, container, $container) {
+    var self = this;
+
+    decorated.call(this, container, $container);
+
+    if (this.placeholder == null) {
+      if (this.options.get('debug') && window.console && console.error) {
+        console.error(
+          'Select2: The `allowClear` option should be used in combination ' +
+          'with the `placeholder` option.'
+        );
+      }
+    }
+
+    this.$selection.on('mousedown', '.select2-selection__clear',
+      function (evt) {
+        self._handleClear(evt);
+    });
+
+    container.on('keypress', function (evt) {
+      self._handleKeyboardClear(evt, container);
+    });
+  };
+
+  AllowClear.prototype._handleClear = function (_, evt) {
+    // Ignore the event if it is disabled
+    if (this.options.get('disabled')) {
+      return;
+    }
+
+    var $clear = this.$selection.find('.select2-selection__clear');
+
+    // Ignore the event if nothing has been selected
+    if ($clear.length === 0) {
+      return;
+    }
+
+    evt.stopPropagation();
+
+    var data = Utils.GetData($clear[0], 'data');
+
+    var previousVal = this.$element.val();
+    this.$element.val(this.placeholder.id);
+
+    var unselectData = {
+      data: data
+    };
+    this.trigger('clear', unselectData);
+    if (unselectData.prevented) {
+      this.$element.val(previousVal);
+      return;
+    }
+
+    for (var d = 0; d < data.length; d++) {
+      unselectData = {
+        data: data[d]
+      };
+
+      // Trigger the `unselect` event, so people can prevent it from being
+      // cleared.
+      this.trigger('unselect', unselectData);
+
+      // If the event was prevented, don't clear it out.
+      if (unselectData.prevented) {
+        this.$element.val(previousVal);
+        return;
+      }
+    }
+
+    this.$element.trigger('change');
+
+    this.trigger('toggle', {});
+  };
+
+  AllowClear.prototype._handleKeyboardClear = function (_, evt, container) {
+    if (container.isOpen()) {
+      return;
+    }
+
+    if (evt.which == KEYS.DELETE || evt.which == KEYS.BACKSPACE) {
+      this._handleClear(evt);
+    }
+  };
+
+  AllowClear.prototype.update = function (decorated, data) {
+    decorated.call(this, data);
+
+    if (this.$selection.find('.select2-selection__placeholder').length > 0 ||
+        data.length === 0) {
+      return;
+    }
+
+    var $remove = $(
+      '<span class="select2-selection__clear">' +
+        '&times;' +
+      '</span>'
+    );
+    Utils.StoreData($remove[0], 'data', data);
+
+    this.$selection.find('.select2-selection__rendered').prepend($remove);
+  };
+
+  return AllowClear;
+});
+
+S2.define('select2/selection/search',[
+  'jquery',
+  '../utils',
+  '../keys'
+], function ($, Utils, KEYS) {
+  function Search (decorated, $element, options) {
+    decorated.call(this, $element, options);
+  }
+
+  Search.prototype.render = function (decorated) {
+    var $search = $(
+      '<li class="select2-search select2-search--inline">' +
+        '<input class="select2-search__field" type="search" tabindex="-1"' +
+        ' autocomplete="off" autocorrect="off" autocapitalize="none"' +
+        ' spellcheck="false" role="textbox" aria-autocomplete="list" />' +
+      '</li>'
+    );
+
+    this.$searchContainer = $search;
+    this.$search = $search.find('input');
+
+    var $rendered = decorated.call(this);
+
+    this._transferTabIndex();
+
+    return $rendered;
+  };
+
+  Search.prototype.bind = function (decorated, container, $container) {
+    var self = this;
+
+    decorated.call(this, container, $container);
+
+    container.on('open', function () {
+      self.$search.trigger('focus');
+    });
+
+    container.on('close', function () {
+      self.$search.val('');
+      self.$search.removeAttr('aria-activedescendant');
+      self.$search.trigger('focus');
+    });
+
+    container.on('enable', function () {
+      self.$search.prop('disabled', false);
+
+      self._transferTabIndex();
+    });
+
+    container.on('disable', function () {
+      self.$search.prop('disabled', true);
+    });
+
+    container.on('focus', function (evt) {
+      self.$search.trigger('focus');
+    });
+
+    container.on('results:focus', function (params) {
+      self.$search.attr('aria-activedescendant', params.id);
+    });
+
+    this.$selection.on('focusin', '.select2-search--inline', function (evt) {
+      self.trigger('focus', evt);
+    });
+
+    this.$selection.on('focusout', '.select2-search--inline', function (evt) {
+      self._handleBlur(evt);
+    });
+
+    this.$selection.on('keydown', '.select2-search--inline', function (evt) {
+      evt.stopPropagation();
+
+      self.trigger('keypress', evt);
+
+      self._keyUpPrevented = evt.isDefaultPrevented();
+
+      var key = evt.which;
+
+      if (key === KEYS.BACKSPACE && self.$search.val() === '') {
+        var $previousChoice = self.$searchContainer
+          .prev('.select2-selection__choice');
+
+        if ($previousChoice.length > 0) {
+          var item = Utils.GetData($previousChoice[0], 'data');
+
+          self.searchRemoveChoice(item);
+
+          evt.preventDefault();
+        }
+      }
+    });
+
+    // Try to detect the IE version should the `documentMode` property that
+    // is stored on the document. This is only implemented in IE and is
+    // slightly cleaner than doing a user agent check.
+    // This property is not available in Edge, but Edge also doesn't have
+    // this bug.
+    var msie = document.documentMode;
+    var disableInputEvents = msie && msie <= 11;
+
+    // Workaround for browsers which do not support the `input` event
+    // This will prevent double-triggering of events for browsers which support
+    // both the `keyup` and `input` events.
+    this.$selection.on(
+      'input.searchcheck',
+      '.select2-search--inline',
+      function (evt) {
+        // IE will trigger the `input` event when a placeholder is used on a
+        // search box. To get around this issue, we are forced to ignore all
+        // `input` events in IE and keep using `keyup`.
+        if (disableInputEvents) {
+          self.$selection.off('input.search input.searchcheck');
+          return;
+        }
+
+        // Unbind the duplicated `keyup` event
+        self.$selection.off('keyup.search');
+      }
+    );
+
+    this.$selection.on(
+      'keyup.search input.search',
+      '.select2-search--inline',
+      function (evt) {
+        // IE will trigger the `input` event when a placeholder is used on a
+        // search box. To get around this issue, we are forced to ignore all
+        // `input` events in IE and keep using `keyup`.
+        if (disableInputEvents && evt.type === 'input') {
+          self.$selection.off('input.search input.searchcheck');
+          return;
+        }
+
+        var key = evt.which;
+
+        // We can freely ignore events from modifier keys
+        if (key == KEYS.SHIFT || key == KEYS.CTRL || key == KEYS.ALT) {
+          return;
+        }
+
+        // Tabbing will be handled during the `keydown` phase
+        if (key == KEYS.TAB) {
+          return;
+        }
+
+        self.handleSearch(evt);
+      }
+    );
+  };
+
+  /**
+   * This method will transfer the tabindex attribute from the rendered
+   * selection to the search box. This allows for the search box to be used as
+   * the primary focus instead of the selection container.
+   *
+   * @private
+   */
+  Search.prototype._transferTabIndex = function (decorated) {
+    this.$search.attr('tabindex', this.$selection.attr('tabindex'));
+    this.$selection.attr('tabindex', '-1');
+  };
+
+  Search.prototype.createPlaceholder = function (decorated, placeholder) {
+    this.$search.attr('placeholder', placeholder.text);
+  };
+
+  Search.prototype.update = function (decorated, data) {
+    var searchHadFocus = this.$search[0] == document.activeElement;
+
+    this.$search.attr('placeholder', '');
+
+    decorated.call(this, data);
+
+    this.$selection.find('.select2-selection__rendered')
+                   .append(this.$searchContainer);
+
+    this.resizeSearch();
+    if (searchHadFocus) {
+      this.$search.focus();
+    }
+  };
+
+  Search.prototype.handleSearch = function () {
+    this.resizeSearch();
+
+    if (!this._keyUpPrevented) {
+      var input = this.$search.val();
+
+      this.trigger('query', {
+        term: input
+      });
+    }
+
+    this._keyUpPrevented = false;
+  };
+
+  Search.prototype.searchRemoveChoice = function (decorated, item) {
+    this.trigger('unselect', {
+      data: item
+    });
+
+    this.$search.val(item.text);
+    this.handleSearch();
+  };
+
+  Search.prototype.resizeSearch = function () {
+    this.$search.css('width', '25px');
+
+    var width = '';
+
+    if (this.$search.attr('placeholder') !== '') {
+      width = this.$selection.find('.select2-selection__rendered').innerWidth();
+    } else {
+      var minimumWidth = this.$search.val().length + 1;
+
+      width = (minimumWidth * 0.75) + 'em';
+    }
+
+    this.$search.css('width', width);
+  };
+
+  return Search;
+});
+
+S2.define('select2/selection/eventRelay',[
+  'jquery'
+], function ($) {
+  function EventRelay () { }
+
+  EventRelay.prototype.bind = function (decorated, container, $container) {
+    var self = this;
+    var relayEvents = [
+      'open', 'opening',
+      'close', 'closing',
+      'select', 'selecting',
+      'unselect', 'unselecting',
+      'clear', 'clearing'
+    ];
+
+    var preventableEvents = [
+      'opening', 'closing', 'selecting', 'unselecting', 'clearing'
+    ];
+
+    decorated.call(this, container, $container);
+
+    container.on('*', function (name, params) {
+      // Ignore events that should not be relayed
+      if ($.inArray(name, relayEvents) === -1) {
+        return;
+      }
+
+      // The parameters should always be an object
+      params = params || {};
+
+      // Generate the jQuery event for the Select2 event
+      var evt = $.Event('select2:' + name, {
+        params: params
+      });
+
+      self.$element.trigger(evt);
+
+      // Only handle preventable events if it was one
+      if ($.inArray(name, preventableEvents) === -1) {
+        return;
+      }
+
+      params.prevented = evt.isDefaultPrevented();
+    });
+  };
+
+  return EventRelay;
+});
+
+S2.define('select2/translation',[
+  'jquery',
+  'require'
+], function ($, require) {
+  function Translation (dict) {
+    this.dict = dict || {};
+  }
+
+  Translation.prototype.all = function () {
+    return this.dict;
+  };
+
+  Translation.prototype.get = function (key) {
+    return this.dict[key];
+  };
+
+  Translation.prototype.extend = function (translation) {
+    this.dict = $.extend({}, translation.all(), this.dict);
+  };
+
+  // Static functions
+
+  Translation._cache = {};
+
+  Translation.loadPath = function (path) {
+    if (!(path in Translation._cache)) {
+      var translations = require(path);
+
+      Translation._cache[path] = translations;
+    }
+
+    return new Translation(Translation._cache[path]);
+  };
+
+  return Translation;
+});
+
+S2.define('select2/diacritics',[
+
+], function () {
+  var diacritics = {
+    '\u24B6': 'A',
+    '\uFF21': 'A',
+    '\u00C0': 'A',
+    '\u00C1': 'A',
+    '\u00C2': 'A',
+    '\u1EA6': 'A',
+    '\u1EA4': 'A',
+    '\u1EAA': 'A',
+    '\u1EA8': 'A',
+    '\u00C3': 'A',
+    '\u0100': 'A',
+    '\u0102': 'A',
+    '\u1EB0': 'A',
+    '\u1EAE': 'A',
+    '\u1EB4': 'A',
+    '\u1EB2': 'A',
+    '\u0226': 'A',
+    '\u01E0': 'A',
+    '\u00C4': 'A',
+    '\u01DE': 'A',
+    '\u1EA2': 'A',
+    '\u00C5': 'A',
+    '\u01FA': 'A',
+    '\u01CD': 'A',
+    '\u0200': 'A',
+    '\u0202': 'A',
+    '\u1EA0': 'A',
+    '\u1EAC': 'A',
+    '\u1EB6': 'A',
+    '\u1E00': 'A',
+    '\u0104': 'A',
+    '\u023A': 'A',
+    '\u2C6F': 'A',
+    '\uA732': 'AA',
+    '\u00C6': 'AE',
+    '\u01FC': 'AE',
+    '\u01E2': 'AE',
+    '\uA734': 'AO',
+    '\uA736': 'AU',
+    '\uA738': 'AV',
+    '\uA73A': 'AV',
+    '\uA73C': 'AY',
+    '\u24B7': 'B',
+    '\uFF22': 'B',
+    '\u1E02': 'B',
+    '\u1E04': 'B',
+    '\u1E06': 'B',
+    '\u0243': 'B',
+    '\u0182': 'B',
+    '\u0181': 'B',
+    '\u24B8': 'C',
+    '\uFF23': 'C',
+    '\u0106': 'C',
+    '\u0108': 'C',
+    '\u010A': 'C',
+    '\u010C': 'C',
+    '\u00C7': 'C',
+    '\u1E08': 'C',
+    '\u0187': 'C',
+    '\u023B': 'C',
+    '\uA73E': 'C',
+    '\u24B9': 'D',
+    '\uFF24': 'D',
+    '\u1E0A': 'D',
+    '\u010E': 'D',
+    '\u1E0C': 'D',
+    '\u1E10': 'D',
+    '\u1E12': 'D',
+    '\u1E0E': 'D',
+    '\u0110': 'D',
+    '\u018B': 'D',
+    '\u018A': 'D',
+    '\u0189': 'D',
+    '\uA779': 'D',
+    '\u01F1': 'DZ',
+    '\u01C4': 'DZ',
+    '\u01F2': 'Dz',
+    '\u01C5': 'Dz',
+    '\u24BA': 'E',
+    '\uFF25': 'E',
+    '\u00C8': 'E',
+    '\u00C9': 'E',
+    '\u00CA': 'E',
+    '\u1EC0': 'E',
+    '\u1EBE': 'E',
+    '\u1EC4': 'E',
+    '\u1EC2': 'E',
+    '\u1EBC': 'E',
+    '\u0112': 'E',
+    '\u1E14': 'E',
+    '\u1E16': 'E',
+    '\u0114': 'E',
+    '\u0116': 'E',
+    '\u00CB': 'E',
+    '\u1EBA': 'E',
+    '\u011A': 'E',
+    '\u0204': 'E',
+    '\u0206': 'E',
+    '\u1EB8': 'E',
+    '\u1EC6': 'E',
+    '\u0228': 'E',
+    '\u1E1C': 'E',
+    '\u0118': 'E',
+    '\u1E18': 'E',
+    '\u1E1A': 'E',
+    '\u0190': 'E',
+    '\u018E': 'E',
+    '\u24BB': 'F',
+    '\uFF26': 'F',
+    '\u1E1E': 'F',
+    '\u0191': 'F',
+    '\uA77B': 'F',
+    '\u24BC': 'G',
+    '\uFF27': 'G',
+    '\u01F4': 'G',
+    '\u011C': 'G',
+    '\u1E20': 'G',
+    '\u011E': 'G',
+    '\u0120': 'G',
+    '\u01E6': 'G',
+    '\u0122': 'G',
+    '\u01E4': 'G',
+    '\u0193': 'G',
+    '\uA7A0': 'G',
+    '\uA77D': 'G',
+    '\uA77E': 'G',
+    '\u24BD': 'H',
+    '\uFF28': 'H',
+    '\u0124': 'H',
+    '\u1E22': 'H',
+    '\u1E26': 'H',
+    '\u021E': 'H',
+    '\u1E24': 'H',
+    '\u1E28': 'H',
+    '\u1E2A': 'H',
+    '\u0126': 'H',
+    '\u2C67': 'H',
+    '\u2C75': 'H',
+    '\uA78D': 'H',
+    '\u24BE': 'I',
+    '\uFF29': 'I',
+    '\u00CC': 'I',
+    '\u00CD': 'I',
+    '\u00CE': 'I',
+    '\u0128': 'I',
+    '\u012A': 'I',
+    '\u012C': 'I',
+    '\u0130': 'I',
+    '\u00CF': 'I',
+    '\u1E2E': 'I',
+    '\u1EC8': 'I',
+    '\u01CF': 'I',
+    '\u0208': 'I',
+    '\u020A': 'I',
+    '\u1ECA': 'I',
+    '\u012E': 'I',
+    '\u1E2C': 'I',
+    '\u0197': 'I',
+    '\u24BF': 'J',
+    '\uFF2A': 'J',
+    '\u0134': 'J',
+    '\u0248': 'J',
+    '\u24C0': 'K',
+    '\uFF2B': 'K',
+    '\u1E30': 'K',
+    '\u01E8': 'K',
+    '\u1E32': 'K',
+    '\u0136': 'K',
+    '\u1E34': 'K',
+    '\u0198': 'K',
+    '\u2C69': 'K',
+    '\uA740': 'K',
+    '\uA742': 'K',
+    '\uA744': 'K',
+    '\uA7A2': 'K',
+    '\u24C1': 'L',
+    '\uFF2C': 'L',
+    '\u013F': 'L',
+    '\u0139': 'L',
+    '\u013D': 'L',
+    '\u1E36': 'L',
+    '\u1E38': 'L',
+    '\u013B': 'L',
+    '\u1E3C': 'L',
+    '\u1E3A': 'L',
+    '\u0141': 'L',
+    '\u023D': 'L',
+    '\u2C62': 'L',
+    '\u2C60': 'L',
+    '\uA748': 'L',
+    '\uA746': 'L',
+    '\uA780': 'L',
+    '\u01C7': 'LJ',
+    '\u01C8': 'Lj',
+    '\u24C2': 'M',
+    '\uFF2D': 'M',
+    '\u1E3E': 'M',
+    '\u1E40': 'M',
+    '\u1E42': 'M',
+    '\u2C6E': 'M',
+    '\u019C': 'M',
+    '\u24C3': 'N',
+    '\uFF2E': 'N',
+    '\u01F8': 'N',
+    '\u0143': 'N',
+    '\u00D1': 'N',
+    '\u1E44': 'N',
+    '\u0147': 'N',
+    '\u1E46': 'N',
+    '\u0145': 'N',
+    '\u1E4A': 'N',
+    '\u1E48': 'N',
+    '\u0220': 'N',
+    '\u019D': 'N',
+    '\uA790': 'N',
+    '\uA7A4': 'N',
+    '\u01CA': 'NJ',
+    '\u01CB': 'Nj',
+    '\u24C4': 'O',
+    '\uFF2F': 'O',
+    '\u00D2': 'O',
+    '\u00D3': 'O',
+    '\u00D4': 'O',
+    '\u1ED2': 'O',
+    '\u1ED0': 'O',
+    '\u1ED6': 'O',
+    '\u1ED4': 'O',
+    '\u00D5': 'O',
+    '\u1E4C': 'O',
+    '\u022C': 'O',
+    '\u1E4E': 'O',
+    '\u014C': 'O',
+    '\u1E50': 'O',
+    '\u1E52': 'O',
+    '\u014E': 'O',
+    '\u022E': 'O',
+    '\u0230': 'O',
+    '\u00D6': 'O',
+    '\u022A': 'O',
+    '\u1ECE': 'O',
+    '\u0150': 'O',
+    '\u01D1': 'O',
+    '\u020C': 'O',
+    '\u020E': 'O',
+    '\u01A0': 'O',
+    '\u1EDC': 'O',
+    '\u1EDA': 'O',
+    '\u1EE0': 'O',
+    '\u1EDE': 'O',
+    '\u1EE2': 'O',
+    '\u1ECC': 'O',
+    '\u1ED8': 'O',
+    '\u01EA': 'O',
+    '\u01EC': 'O',
+    '\u00D8': 'O',
+    '\u01FE': 'O',
+    '\u0186': 'O',
+    '\u019F': 'O',
+    '\uA74A': 'O',
+    '\uA74C': 'O',
+    '\u01A2': 'OI',
+    '\uA74E': 'OO',
+    '\u0222': 'OU',
+    '\u24C5': 'P',
+    '\uFF30': 'P',
+    '\u1E54': 'P',
+    '\u1E56': 'P',
+    '\u01A4': 'P',
+    '\u2C63': 'P',
+    '\uA750': 'P',
+    '\uA752': 'P',
+    '\uA754': 'P',
+    '\u24C6': 'Q',
+    '\uFF31': 'Q',
+    '\uA756': 'Q',
+    '\uA758': 'Q',
+    '\u024A': 'Q',
+    '\u24C7': 'R',
+    '\uFF32': 'R',
+    '\u0154': 'R',
+    '\u1E58': 'R',
+    '\u0158': 'R',
+    '\u0210': 'R',
+    '\u0212': 'R',
+    '\u1E5A': 'R',
+    '\u1E5C': 'R',
+    '\u0156': 'R',
+    '\u1E5E': 'R',
+    '\u024C': 'R',
+    '\u2C64': 'R',
+    '\uA75A': 'R',
+    '\uA7A6': 'R',
+    '\uA782': 'R',
+    '\u24C8': 'S',
+    '\uFF33': 'S',
+    '\u1E9E': 'S',
+    '\u015A': 'S',
+    '\u1E64': 'S',
+    '\u015C': 'S',
+    '\u1E60': 'S',
+    '\u0160': 'S',
+    '\u1E66': 'S',
+    '\u1E62': 'S',
+    '\u1E68': 'S',
+    '\u0218': 'S',
+    '\u015E': 'S',
+    '\u2C7E': 'S',
+    '\uA7A8': 'S',
+    '\uA784': 'S',
+    '\u24C9': 'T',
+    '\uFF34': 'T',
+    '\u1E6A': 'T',
+    '\u0164': 'T',
+    '\u1E6C': 'T',
+    '\u021A': 'T',
+    '\u0162': 'T',
+    '\u1E70': 'T',
+    '\u1E6E': 'T',
+    '\u0166': 'T',
+    '\u01AC': 'T',
+    '\u01AE': 'T',
+    '\u023E': 'T',
+    '\uA786': 'T',
+    '\uA728': 'TZ',
+    '\u24CA': 'U',
+    '\uFF35': 'U',
+    '\u00D9': 'U',
+    '\u00DA': 'U',
+    '\u00DB': 'U',
+    '\u0168': 'U',
+    '\u1E78': 'U',
+    '\u016A': 'U',
+    '\u1E7A': 'U',
+    '\u016C': 'U',
+    '\u00DC': 'U',
+    '\u01DB': 'U',
+    '\u01D7': 'U',
+    '\u01D5': 'U',
+    '\u01D9': 'U',
+    '\u1EE6': 'U',
+    '\u016E': 'U',
+    '\u0170': 'U',
+    '\u01D3': 'U',
+    '\u0214': 'U',
+    '\u0216': 'U',
+    '\u01AF': 'U',
+    '\u1EEA': 'U',
+    '\u1EE8': 'U',
+    '\u1EEE': 'U',
+    '\u1EEC': 'U',
+    '\u1EF0': 'U',
+    '\u1EE4': 'U',
+    '\u1E72': 'U',
+    '\u0172': 'U',
+    '\u1E76': 'U',
+    '\u1E74': 'U',
+    '\u0244': 'U',
+    '\u24CB': 'V',
+    '\uFF36': 'V',
+    '\u1E7C': 'V',
+    '\u1E7E': 'V',
+    '\u01B2': 'V',
+    '\uA75E': 'V',
+    '\u0245': 'V',
+    '\uA760': 'VY',
+    '\u24CC': 'W',
+    '\uFF37': 'W',
+    '\u1E80': 'W',
+    '\u1E82': 'W',
+    '\u0174': 'W',
+    '\u1E86': 'W',
+    '\u1E84': 'W',
+    '\u1E88': 'W',
+    '\u2C72': 'W',
+    '\u24CD': 'X',
+    '\uFF38': 'X',
+    '\u1E8A': 'X',
+    '\u1E8C': 'X',
+    '\u24CE': 'Y',
+    '\uFF39': 'Y',
+    '\u1EF2': 'Y',
+    '\u00DD': 'Y',
+    '\u0176': 'Y',
+    '\u1EF8': 'Y',
+    '\u0232': 'Y',
+    '\u1E8E': 'Y',
+    '\u0178': 'Y',
+    '\u1EF6': 'Y',
+    '\u1EF4': 'Y',
+    '\u01B3': 'Y',
+    '\u024E': 'Y',
+    '\u1EFE': 'Y',
+    '\u24CF': 'Z',
+    '\uFF3A': 'Z',
+    '\u0179': 'Z',
+    '\u1E90': 'Z',
+    '\u017B': 'Z',
+    '\u017D': 'Z',
+    '\u1E92': 'Z',
+    '\u1E94': 'Z',
+    '\u01B5': 'Z',
+    '\u0224': 'Z',
+    '\u2C7F': 'Z',
+    '\u2C6B': 'Z',
+    '\uA762': 'Z',
+    '\u24D0': 'a',
+    '\uFF41': 'a',
+    '\u1E9A': 'a',
+    '\u00E0': 'a',
+    '\u00E1': 'a',
+    '\u00E2': 'a',
+    '\u1EA7': 'a',
+    '\u1EA5': 'a',
+    '\u1EAB': 'a',
+    '\u1EA9': 'a',
+    '\u00E3': 'a',
+    '\u0101': 'a',
+    '\u0103': 'a',
+    '\u1EB1': 'a',
+    '\u1EAF': 'a',
+    '\u1EB5': 'a',
+    '\u1EB3': 'a',
+    '\u0227': 'a',
+    '\u01E1': 'a',
+    '\u00E4': 'a',
+    '\u01DF': 'a',
+    '\u1EA3': 'a',
+    '\u00E5': 'a',
+    '\u01FB': 'a',
+    '\u01CE': 'a',
+    '\u0201': 'a',
+    '\u0203': 'a',
+    '\u1EA1': 'a',
+    '\u1EAD': 'a',
+    '\u1EB7': 'a',
+    '\u1E01': 'a',
+    '\u0105': 'a',
+    '\u2C65': 'a',
+    '\u0250': 'a',
+    '\uA733': 'aa',
+    '\u00E6': 'ae',
+    '\u01FD': 'ae',
+    '\u01E3': 'ae',
+    '\uA735': 'ao',
+    '\uA737': 'au',
+    '\uA739': 'av',
+    '\uA73B': 'av',
+    '\uA73D': 'ay',
+    '\u24D1': 'b',
+    '\uFF42': 'b',
+    '\u1E03': 'b',
+    '\u1E05': 'b',
+    '\u1E07': 'b',
+    '\u0180': 'b',
+    '\u0183': 'b',
+    '\u0253': 'b',
+    '\u24D2': 'c',
+    '\uFF43': 'c',
+    '\u0107': 'c',
+    '\u0109': 'c',
+    '\u010B': 'c',
+    '\u010D': 'c',
+    '\u00E7': 'c',
+    '\u1E09': 'c',
+    '\u0188': 'c',
+    '\u023C': 'c',
+    '\uA73F': 'c',
+    '\u2184': 'c',
+    '\u24D3': 'd',
+    '\uFF44': 'd',
+    '\u1E0B': 'd',
+    '\u010F': 'd',
+    '\u1E0D': 'd',
+    '\u1E11': 'd',
+    '\u1E13': 'd',
+    '\u1E0F': 'd',
+    '\u0111': 'd',
+    '\u018C': 'd',
+    '\u0256': 'd',
+    '\u0257': 'd',
+    '\uA77A': 'd',
+    '\u01F3': 'dz',
+    '\u01C6': 'dz',
+    '\u24D4': 'e',
+    '\uFF45': 'e',
+    '\u00E8': 'e',
+    '\u00E9': 'e',
+    '\u00EA': 'e',
+    '\u1EC1': 'e',
+    '\u1EBF': 'e',
+    '\u1EC5': 'e',
+    '\u1EC3': 'e',
+    '\u1EBD': 'e',
+    '\u0113': 'e',
+    '\u1E15': 'e',
+    '\u1E17': 'e',
+    '\u0115': 'e',
+    '\u0117': 'e',
+    '\u00EB': 'e',
+    '\u1EBB': 'e',
+    '\u011B': 'e',
+    '\u0205': 'e',
+    '\u0207': 'e',
+    '\u1EB9': 'e',
+    '\u1EC7': 'e',
+    '\u0229': 'e',
+    '\u1E1D': 'e',
+    '\u0119': 'e',
+    '\u1E19': 'e',
+    '\u1E1B': 'e',
+    '\u0247': 'e',
+    '\u025B': 'e',
+    '\u01DD': 'e',
+    '\u24D5': 'f',
+    '\uFF46': 'f',
+    '\u1E1F': 'f',
+    '\u0192': 'f',
+    '\uA77C': 'f',
+    '\u24D6': 'g',
+    '\uFF47': 'g',
+    '\u01F5': 'g',
+    '\u011D': 'g',
+    '\u1E21': 'g',
+    '\u011F': 'g',
+    '\u0121': 'g',
+    '\u01E7': 'g',
+    '\u0123': 'g',
+    '\u01E5': 'g',
+    '\u0260': 'g',
+    '\uA7A1': 'g',
+    '\u1D79': 'g',
+    '\uA77F': 'g',
+    '\u24D7': 'h',
+    '\uFF48': 'h',
+    '\u0125': 'h',
+    '\u1E23': 'h',
+    '\u1E27': 'h',
+    '\u021F': 'h',
+    '\u1E25': 'h',
+    '\u1E29': 'h',
+    '\u1E2B': 'h',
+    '\u1E96': 'h',
+    '\u0127': 'h',
+    '\u2C68': 'h',
+    '\u2C76': 'h',
+    '\u0265': 'h',
+    '\u0195': 'hv',
+    '\u24D8': 'i',
+    '\uFF49': 'i',
+    '\u00EC': 'i',
+    '\u00ED': 'i',
+    '\u00EE': 'i',
+    '\u0129': 'i',
+    '\u012B': 'i',
+    '\u012D': 'i',
+    '\u00EF': 'i',
+    '\u1E2F': 'i',
+    '\u1EC9': 'i',
+    '\u01D0': 'i',
+    '\u0209': 'i',
+    '\u020B': 'i',
+    '\u1ECB': 'i',
+    '\u012F': 'i',
+    '\u1E2D': 'i',
+    '\u0268': 'i',
+    '\u0131': 'i',
+    '\u24D9': 'j',
+    '\uFF4A': 'j',
+    '\u0135': 'j',
+    '\u01F0': 'j',
+    '\u0249': 'j',
+    '\u24DA': 'k',
+    '\uFF4B': 'k',
+    '\u1E31': 'k',
+    '\u01E9': 'k',
+    '\u1E33': 'k',
+    '\u0137': 'k',
+    '\u1E35': 'k',
+    '\u0199': 'k',
+    '\u2C6A': 'k',
+    '\uA741': 'k',
+    '\uA743': 'k',
+    '\uA745': 'k',
+    '\uA7A3': 'k',
+    '\u24DB': 'l',
+    '\uFF4C': 'l',
+    '\u0140': 'l',
+    '\u013A': 'l',
+    '\u013E': 'l',
+    '\u1E37': 'l',
+    '\u1E39': 'l',
+    '\u013C': 'l',
+    '\u1E3D': 'l',
+    '\u1E3B': 'l',
+    '\u017F': 'l',
+    '\u0142': 'l',
+    '\u019A': 'l',
+    '\u026B': 'l',
+    '\u2C61': 'l',
+    '\uA749': 'l',
+    '\uA781': 'l',
+    '\uA747': 'l',
+    '\u01C9': 'lj',
+    '\u24DC': 'm',
+    '\uFF4D': 'm',
+    '\u1E3F': 'm',
+    '\u1E41': 'm',
+    '\u1E43': 'm',
+    '\u0271': 'm',
+    '\u026F': 'm',
+    '\u24DD': 'n',
+    '\uFF4E': 'n',
+    '\u01F9': 'n',
+    '\u0144': 'n',
+    '\u00F1': 'n',
+    '\u1E45': 'n',
+    '\u0148': 'n',
+    '\u1E47': 'n',
+    '\u0146': 'n',
+    '\u1E4B': 'n',
+    '\u1E49': 'n',
+    '\u019E': 'n',
+    '\u0272': 'n',
+    '\u0149': 'n',
+    '\uA791': 'n',
+    '\uA7A5': 'n',
+    '\u01CC': 'nj',
+    '\u24DE': 'o',
+    '\uFF4F': 'o',
+    '\u00F2': 'o',
+    '\u00F3': 'o',
+    '\u00F4': 'o',
+    '\u1ED3': 'o',
+    '\u1ED1': 'o',
+    '\u1ED7': 'o',
+    '\u1ED5': 'o',
+    '\u00F5': 'o',
+    '\u1E4D': 'o',
+    '\u022D': 'o',
+    '\u1E4F': 'o',
+    '\u014D': 'o',
+    '\u1E51': 'o',
+    '\u1E53': 'o',
+    '\u014F': 'o',
+    '\u022F': 'o',
+    '\u0231': 'o',
+    '\u00F6': 'o',
+    '\u022B': 'o',
+    '\u1ECF': 'o',
+    '\u0151': 'o',
+    '\u01D2': 'o',
+    '\u020D': 'o',
+    '\u020F': 'o',
+    '\u01A1': 'o',
+    '\u1EDD': 'o',
+    '\u1EDB': 'o',
+    '\u1EE1': 'o',
+    '\u1EDF': 'o',
+    '\u1EE3': 'o',
+    '\u1ECD': 'o',
+    '\u1ED9': 'o',
+    '\u01EB': 'o',
+    '\u01ED': 'o',
+    '\u00F8': 'o',
+    '\u01FF': 'o',
+    '\u0254': 'o',
+    '\uA74B': 'o',
+    '\uA74D': 'o',
+    '\u0275': 'o',
+    '\u01A3': 'oi',
+    '\u0223': 'ou',
+    '\uA74F': 'oo',
+    '\u24DF': 'p',
+    '\uFF50': 'p',
+    '\u1E55': 'p',
+    '\u1E57': 'p',
+    '\u01A5': 'p',
+    '\u1D7D': 'p',
+    '\uA751': 'p',
+    '\uA753': 'p',
+    '\uA755': 'p',
+    '\u24E0': 'q',
+    '\uFF51': 'q',
+    '\u024B': 'q',
+    '\uA757': 'q',
+    '\uA759': 'q',
+    '\u24E1': 'r',
+    '\uFF52': 'r',
+    '\u0155': 'r',
+    '\u1E59': 'r',
+    '\u0159': 'r',
+    '\u0211': 'r',
+    '\u0213': 'r',
+    '\u1E5B': 'r',
+    '\u1E5D': 'r',
+    '\u0157': 'r',
+    '\u1E5F': 'r',
+    '\u024D': 'r',
+    '\u027D': 'r',
+    '\uA75B': 'r',
+    '\uA7A7': 'r',
+    '\uA783': 'r',
+    '\u24E2': 's',
+    '\uFF53': 's',
+    '\u00DF': 's',
+    '\u015B': 's',
+    '\u1E65': 's',
+    '\u015D': 's',
+    '\u1E61': 's',
+    '\u0161': 's',
+    '\u1E67': 's',
+    '\u1E63': 's',
+    '\u1E69': 's',
+    '\u0219': 's',
+    '\u015F': 's',
+    '\u023F': 's',
+    '\uA7A9': 's',
+    '\uA785': 's',
+    '\u1E9B': 's',
+    '\u24E3': 't',
+    '\uFF54': 't',
+    '\u1E6B': 't',
+    '\u1E97': 't',
+    '\u0165': 't',
+    '\u1E6D': 't',
+    '\u021B': 't',
+    '\u0163': 't',
+    '\u1E71': 't',
+    '\u1E6F': 't',
+    '\u0167': 't',
+    '\u01AD': 't',
+    '\u0288': 't',
+    '\u2C66': 't',
+    '\uA787': 't',
+    '\uA729': 'tz',
+    '\u24E4': 'u',
+    '\uFF55': 'u',
+    '\u00F9': 'u',
+    '\u00FA': 'u',
+    '\u00FB': 'u',
+    '\u0169': 'u',
+    '\u1E79': 'u',
+    '\u016B': 'u',
+    '\u1E7B': 'u',
+    '\u016D': 'u',
+    '\u00FC': 'u',
+    '\u01DC': 'u',
+    '\u01D8': 'u',
+    '\u01D6': 'u',
+    '\u01DA': 'u',
+    '\u1EE7': 'u',
+    '\u016F': 'u',
+    '\u0171': 'u',
+    '\u01D4': 'u',
+    '\u0215': 'u',
+    '\u0217': 'u',
+    '\u01B0': 'u',
+    '\u1EEB': 'u',
+    '\u1EE9': 'u',
+    '\u1EEF': 'u',
+    '\u1EED': 'u',
+    '\u1EF1': 'u',
+    '\u1EE5': 'u',
+    '\u1E73': 'u',
+    '\u0173': 'u',
+    '\u1E77': 'u',
+    '\u1E75': 'u',
+    '\u0289': 'u',
+    '\u24E5': 'v',
+    '\uFF56': 'v',
+    '\u1E7D': 'v',
+    '\u1E7F': 'v',
+    '\u028B': 'v',
+    '\uA75F': 'v',
+    '\u028C': 'v',
+    '\uA761': 'vy',
+    '\u24E6': 'w',
+    '\uFF57': 'w',
+    '\u1E81': 'w',
+    '\u1E83': 'w',
+    '\u0175': 'w',
+    '\u1E87': 'w',
+    '\u1E85': 'w',
+    '\u1E98': 'w',
+    '\u1E89': 'w',
+    '\u2C73': 'w',
+    '\u24E7': 'x',
+    '\uFF58': 'x',
+    '\u1E8B': 'x',
+    '\u1E8D': 'x',
+    '\u24E8': 'y',
+    '\uFF59': 'y',
+    '\u1EF3': 'y',
+    '\u00FD': 'y',
+    '\u0177': 'y',
+    '\u1EF9': 'y',
+    '\u0233': 'y',
+    '\u1E8F': 'y',
+    '\u00FF': 'y',
+    '\u1EF7': 'y',
+    '\u1E99': 'y',
+    '\u1EF5': 'y',
+    '\u01B4': 'y',
+    '\u024F': 'y',
+    '\u1EFF': 'y',
+    '\u24E9': 'z',
+    '\uFF5A': 'z',
+    '\u017A': 'z',
+    '\u1E91': 'z',
+    '\u017C': 'z',
+    '\u017E': 'z',
+    '\u1E93': 'z',
+    '\u1E95': 'z',
+    '\u01B6': 'z',
+    '\u0225': 'z',
+    '\u0240': 'z',
+    '\u2C6C': 'z',
+    '\uA763': 'z',
+    '\u0386': '\u0391',
+    '\u0388': '\u0395',
+    '\u0389': '\u0397',
+    '\u038A': '\u0399',
+    '\u03AA': '\u0399',
+    '\u038C': '\u039F',
+    '\u038E': '\u03A5',
+    '\u03AB': '\u03A5',
+    '\u038F': '\u03A9',
+    '\u03AC': '\u03B1',
+    '\u03AD': '\u03B5',
+    '\u03AE': '\u03B7',
+    '\u03AF': '\u03B9',
+    '\u03CA': '\u03B9',
+    '\u0390': '\u03B9',
+    '\u03CC': '\u03BF',
+    '\u03CD': '\u03C5',
+    '\u03CB': '\u03C5',
+    '\u03B0': '\u03C5',
+    '\u03C9': '\u03C9',
+    '\u03C2': '\u03C3'
+  };
+
+  return diacritics;
+});
+
+S2.define('select2/data/base',[
+  '../utils'
+], function (Utils) {
+  function BaseAdapter ($element, options) {
+    BaseAdapter.__super__.constructor.call(this);
+  }
+
+  Utils.Extend(BaseAdapter, Utils.Observable);
+
+  BaseAdapter.prototype.current = function (callback) {
+    throw new Error('The `current` method must be defined in child classes.');
+  };
+
+  BaseAdapter.prototype.query = function (params, callback) {
+    throw new Error('The `query` method must be defined in child classes.');
+  };
+
+  BaseAdapter.prototype.bind = function (container, $container) {
+    // Can be implemented in subclasses
+  };
+
+  BaseAdapter.prototype.destroy = function () {
+    // Can be implemented in subclasses
+  };
+
+  BaseAdapter.prototype.generateResultId = function (container, data) {
+    var id = container.id + '-result-';
+
+    id += Utils.generateChars(4);
+
+    if (data.id != null) {
+      id += '-' + data.id.toString();
+    } else {
+      id += '-' + Utils.generateChars(4);
+    }
+    return id;
+  };
+
+  return BaseAdapter;
+});
+
+S2.define('select2/data/select',[
+  './base',
+  '../utils',
+  'jquery'
+], function (BaseAdapter, Utils, $) {
+  function SelectAdapter ($element, options) {
+    this.$element = $element;
+    this.options = options;
+
+    SelectAdapter.__super__.constructor.call(this);
+  }
+
+  Utils.Extend(SelectAdapter, BaseAdapter);
+
+  SelectAdapter.prototype.current = function (callback) {
+    var data = [];
+    var self = this;
+
+    this.$element.find(':selected').each(function () {
+      var $option = $(this);
+
+      var option = self.item($option);
+
+      data.push(option);
+    });
+
+    callback(data);
+  };
+
+  SelectAdapter.prototype.select = function (data) {
+    var self = this;
+
+    data.selected = true;
+
+    // If data.element is a DOM node, use it instead
+    if ($(data.element).is('option')) {
+      data.element.selected = true;
+
+      this.$element.trigger('change');
+
+      return;
+    }
+
+    if (this.$element.prop('multiple')) {
+      this.current(function (currentData) {
+        var val = [];
+
+        data = [data];
+        data.push.apply(data, currentData);
+
+        for (var d = 0; d < data.length; d++) {
+          var id = data[d].id;
+
+          if ($.inArray(id, val) === -1) {
+            val.push(id);
+          }
+        }
+
+        self.$element.val(val);
+        self.$element.trigger('change');
+      });
+    } else {
+      var val = data.id;
+
+      this.$element.val(val);
+      this.$element.trigger('change');
+    }
+  };
+
+  SelectAdapter.prototype.unselect = function (data) {
+    var self = this;
+
+    if (!this.$element.prop('multiple')) {
+      return;
+    }
+
+    data.selected = false;
+
+    if ($(data.element).is('option')) {
+      data.element.selected = false;
+
+      this.$element.trigger('change');
+
+      return;
+    }
+
+    this.current(function (currentData) {
+      var val = [];
+
+      for (var d = 0; d < currentData.length; d++) {
+        var id = currentData[d].id;
+
+        if (id !== data.id && $.inArray(id, val) === -1) {
+          val.push(id);
+        }
+      }
+
+      self.$element.val(val);
+
+      self.$element.trigger('change');
+    });
+  };
+
+  SelectAdapter.prototype.bind = function (container, $container) {
+    var self = this;
+
+    this.container = container;
+
+    container.on('select', function (params) {
+      self.select(params.data);
+    });
+
+    container.on('unselect', function (params) {
+      self.unselect(params.data);
+    });
+  };
+
+  SelectAdapter.prototype.destroy = function () {
+    // Remove anything added to child elements
+    this.$element.find('*').each(function () {
+      // Remove any custom data set by Select2
+      Utils.RemoveData(this);
+    });
+  };
+
+  SelectAdapter.prototype.query = function (params, callback) {
+    var data = [];
+    var self = this;
+
+    var $options = this.$element.children();
+
+    $options.each(function () {
+      var $option = $(this);
+
+      if (!$option.is('option') && !$option.is('optgroup')) {
+        return;
+      }
+
+      var option = self.item($option);
+
+      var matches = self.matches(params, option);
+
+      if (matches !== null) {
+        data.push(matches);
+      }
+    });
+
+    callback({
+      results: data
+    });
+  };
+
+  SelectAdapter.prototype.addOptions = function ($options) {
+    Utils.appendMany(this.$element, $options);
+  };
+
+  SelectAdapter.prototype.option = function (data) {
+    var option;
+
+    if (data.children) {
+      option = document.createElement('optgroup');
+      option.label = data.text;
+    } else {
+      option = document.createElement('option');
+
+      if (option.textContent !== undefined) {
+        option.textContent = data.text;
+      } else {
+        option.innerText = data.text;
+      }
+    }
+
+    if (data.id !== undefined) {
+      option.value = data.id;
+    }
+
+    if (data.disabled) {
+      option.disabled = true;
+    }
+
+    if (data.selected) {
+      option.selected = true;
+    }
+
+    if (data.title) {
+      option.title = data.title;
+    }
+
+    var $option = $(option);
+
+    var normalizedData = this._normalizeItem(data);
+    normalizedData.element = option;
+
+    // Override the option's data with the combined data
+    Utils.StoreData(option, 'data', normalizedData);
+
+    return $option;
+  };
+
+  SelectAdapter.prototype.item = function ($option) {
+    var data = {};
+
+    data = Utils.GetData($option[0], 'data');
+
+    if (data != null) {
+      return data;
+    }
+
+    if ($option.is('option')) {
+      data = {
+        id: $option.val(),
+        text: $option.text(),
+        disabled: $option.prop('disabled'),
+        selected: $option.prop('selected'),
+        title: $option.prop('title')
+      };
+    } else if ($option.is('optgroup')) {
+      data = {
+        text: $option.prop('label'),
+        children: [],
+        title: $option.prop('title')
+      };
+
+      var $children = $option.children('option');
+      var children = [];
+
+      for (var c = 0; c < $children.length; c++) {
+        var $child = $($children[c]);
+
+        var child = this.item($child);
+
+        children.push(child);
+      }
+
+      data.children = children;
+    }
+
+    data = this._normalizeItem(data);
+    data.element = $option[0];
+
+    Utils.StoreData($option[0], 'data', data);
+
+    return data;
+  };
+
+  SelectAdapter.prototype._normalizeItem = function (item) {
+    if (item !== Object(item)) {
+      item = {
+        id: item,
+        text: item
+      };
+    }
+
+    item = $.extend({}, {
+      text: ''
+    }, item);
+
+    var defaults = {
+      selected: false,
+      disabled: false
+    };
+
+    if (item.id != null) {
+      item.id = item.id.toString();
+    }
+
+    if (item.text != null) {
+      item.text = item.text.toString();
+    }
+
+    if (item._resultId == null && item.id && this.container != null) {
+      item._resultId = this.generateResultId(this.container, item);
+    }
+
+    return $.extend({}, defaults, item);
+  };
+
+  SelectAdapter.prototype.matches = function (params, data) {
+    var matcher = this.options.get('matcher');
+
+    return matcher(params, data);
+  };
+
+  return SelectAdapter;
+});
+
+S2.define('select2/data/array',[
+  './select',
+  '../utils',
+  'jquery'
+], function (SelectAdapter, Utils, $) {
+  function ArrayAdapter ($element, options) {
+    var data = options.get('data') || [];
+
+    ArrayAdapter.__super__.constructor.call(this, $element, options);
+
+    this.addOptions(this.convertToOptions(data));
+  }
+
+  Utils.Extend(ArrayAdapter, SelectAdapter);
+
+  ArrayAdapter.prototype.select = function (data) {
+    var $option = this.$element.find('option').filter(function (i, elm) {
+      return elm.value == data.id.toString();
+    });
+
+    if ($option.length === 0) {
+      $option = this.option(data);
+
+      this.addOptions($option);
+    }
+
+    ArrayAdapter.__super__.select.call(this, data);
+  };
+
+  ArrayAdapter.prototype.convertToOptions = function (data) {
+    var self = this;
+
+    var $existing = this.$element.find('option');
+    var existingIds = $existing.map(function () {
+      return self.item($(this)).id;
+    }).get();
+
+    var $options = [];
+
+    // Filter out all items except for the one passed in the argument
+    function onlyItem (item) {
+      return function () {
+        return $(this).val() == item.id;
+      };
+    }
+
+    for (var d = 0; d < data.length; d++) {
+      var item = this._normalizeItem(data[d]);
+
+      // Skip items which were pre-loaded, only merge the data
+      if ($.inArray(item.id, existingIds) >= 0) {
+        var $existingOption = $existing.filter(onlyItem(item));
+
+        var existingData = this.item($existingOption);
+        var newData = $.extend(true, {}, item, existingData);
+
+        var $newOption = this.option(newData);
+
+        $existingOption.replaceWith($newOption);
+
+        continue;
+      }
+
+      var $option = this.option(item);
+
+      if (item.children) {
+        var $children = this.convertToOptions(item.children);
+
+        Utils.appendMany($option, $children);
+      }
+
+      $options.push($option);
+    }
+
+    return $options;
+  };
+
+  return ArrayAdapter;
+});
+
+S2.define('select2/data/ajax',[
+  './array',
+  '../utils',
+  'jquery'
+], function (ArrayAdapter, Utils, $) {
+  function AjaxAdapter ($element, options) {
+    this.ajaxOptions = this._applyDefaults(options.get('ajax'));
+
+    if (this.ajaxOptions.processResults != null) {
+      this.processResults = this.ajaxOptions.processResults;
+    }
+
+    AjaxAdapter.__super__.constructor.call(this, $element, options);
+  }
+
+  Utils.Extend(AjaxAdapter, ArrayAdapter);
+
+  AjaxAdapter.prototype._applyDefaults = function (options) {
+    var defaults = {
+      data: function (params) {
+        return $.extend({}, params, {
+          q: params.term
+        });
+      },
+      transport: function (params, success, failure) {
+        var $request = $.ajax(params);
+
+        $request.then(success);
+        $request.fail(failure);
+
+        return $request;
+      }
+    };
+
+    return $.extend({}, defaults, options, true);
+  };
+
+  AjaxAdapter.prototype.processResults = function (results) {
+    return results;
+  };
+
+  AjaxAdapter.prototype.query = function (params, callback) {
+    var matches = [];
+    var self = this;
+
+    if (this._request != null) {
+      // JSONP requests cannot always be aborted
+      if ($.isFunction(this._request.abort)) {
+        this._request.abort();
+      }
+
+      this._request = null;
+    }
+
+    var options = $.extend({
+      type: 'GET'
+    }, this.ajaxOptions);
+
+    if (typeof options.url === 'function') {
+      options.url = options.url.call(this.$element, params);
+    }
+
+    if (typeof options.data === 'function') {
+      options.data = options.data.call(this.$element, params);
+    }
+
+    function request () {
+      var $request = options.transport(options, function (data) {
+        var results = self.processResults(data, params);
+
+        if (self.options.get('debug') && window.console && console.error) {
+          // Check to make sure that the response included a `results` key.
+          if (!results || !results.results || !$.isArray(results.results)) {
+            console.error(
+              'Select2: The AJAX results did not return an array in the ' +
+              '`results` key of the response.'
+            );
+          }
+        }
+
+        callback(results);
+      }, function () {
+        // Attempt to detect if a request was aborted
+        // Only works if the transport exposes a status property
+        if ('status' in $request &&
+            ($request.status === 0 || $request.status === '0')) {
+          return;
+        }
+
+        self.trigger('results:message', {
+          message: 'errorLoading'
+        });
+      });
+
+      self._request = $request;
+    }
+
+    if (this.ajaxOptions.delay && params.term != null) {
+      if (this._queryTimeout) {
+        window.clearTimeout(this._queryTimeout);
+      }
+
+      this._queryTimeout = window.setTimeout(request, this.ajaxOptions.delay);
+    } else {
+      request();
+    }
+  };
+
+  return AjaxAdapter;
+});
+
+S2.define('select2/data/tags',[
+  'jquery'
+], function ($) {
+  function Tags (decorated, $element, options) {
+    var tags = options.get('tags');
+
+    var createTag = options.get('createTag');
+
+    if (createTag !== undefined) {
+      this.createTag = createTag;
+    }
+
+    var insertTag = options.get('insertTag');
+
+    if (insertTag !== undefined) {
+        this.insertTag = insertTag;
+    }
+
+    decorated.call(this, $element, options);
+
+    if ($.isArray(tags)) {
+      for (var t = 0; t < tags.length; t++) {
+        var tag = tags[t];
+        var item = this._normalizeItem(tag);
+
+        var $option = this.option(item);
+
+        this.$element.append($option);
+      }
+    }
+  }
+
+  Tags.prototype.query = function (decorated, params, callback) {
+    var self = this;
+
+    this._removeOldTags();
+
+    if (params.term == null || params.page != null) {
+      decorated.call(this, params, callback);
+      return;
+    }
+
+    function wrapper (obj, child) {
+      var data = obj.results;
+
+      for (var i = 0; i < data.length; i++) {
+        var option = data[i];
+
+        var checkChildren = (
+          option.children != null &&
+          !wrapper({
+            results: option.children
+          }, true)
+        );
+
+        var optionText = (option.text || '').toUpperCase();
+        var paramsTerm = (params.term || '').toUpperCase();
+
+        var checkText = optionText === paramsTerm;
+
+        if (checkText || checkChildren) {
+          if (child) {
+            return false;
+          }
+
+          obj.data = data;
+          callback(obj);
+
+          return;
+        }
+      }
+
+      if (child) {
+        return true;
+      }
+
+      var tag = self.createTag(params);
+
+      if (tag != null) {
+        var $option = self.option(tag);
+        $option.attr('data-select2-tag', true);
+
+        self.addOptions([$option]);
+
+        self.insertTag(data, tag);
+      }
+
+      obj.results = data;
+
+      callback(obj);
+    }
+
+    decorated.call(this, params, wrapper);
+  };
+
+  Tags.prototype.createTag = function (decorated, params) {
+    var term = $.trim(params.term);
+
+    if (term === '') {
+      return null;
+    }
+
+    return {
+      id: term,
+      text: term
+    };
+  };
+
+  Tags.prototype.insertTag = function (_, data, tag) {
+    data.unshift(tag);
+  };
+
+  Tags.prototype._removeOldTags = function (_) {
+    var tag = this._lastTag;
+
+    var $options = this.$element.find('option[data-select2-tag]');
+
+    $options.each(function () {
+      if (this.selected) {
+        return;
+      }
+
+      $(this).remove();
+    });
+  };
+
+  return Tags;
+});
+
+S2.define('select2/data/tokenizer',[
+  'jquery'
+], function ($) {
+  function Tokenizer (decorated, $element, options) {
+    var tokenizer = options.get('tokenizer');
+
+    if (tokenizer !== undefined) {
+      this.tokenizer = tokenizer;
+    }
+
+    decorated.call(this, $element, options);
+  }
+
+  Tokenizer.prototype.bind = function (decorated, container, $container) {
+    decorated.call(this, container, $container);
+
+    this.$search =  container.dropdown.$search || container.selection.$search ||
+      $container.find('.select2-search__field');
+  };
+
+  Tokenizer.prototype.query = function (decorated, params, callback) {
+    var self = this;
+
+    function createAndSelect (data) {
+      // Normalize the data object so we can use it for checks
+      var item = self._normalizeItem(data);
+
+      // Check if the data object already exists as a tag
+      // Select it if it doesn't
+      var $existingOptions = self.$element.find('option').filter(function () {
+        return $(this).val() === item.id;
+      });
+
+      // If an existing option wasn't found for it, create the option
+      if (!$existingOptions.length) {
+        var $option = self.option(item);
+        $option.attr('data-select2-tag', true);
+
+        self._removeOldTags();
+        self.addOptions([$option]);
+      }
+
+      // Select the item, now that we know there is an option for it
+      select(item);
+    }
+
+    function select (data) {
+      self.trigger('select', {
+        data: data
+      });
+    }
+
+    params.term = params.term || '';
+
+    var tokenData = this.tokenizer(params, this.options, createAndSelect);
+
+    if (tokenData.term !== params.term) {
+      // Replace the search term if we have the search box
+      if (this.$search.length) {
+        this.$search.val(tokenData.term);
+        this.$search.focus();
+      }
+
+      params.term = tokenData.term;
+    }
+
+    decorated.call(this, params, callback);
+  };
+
+  Tokenizer.prototype.tokenizer = function (_, params, options, callback) {
+    var separators = options.get('tokenSeparators') || [];
+    var term = params.term;
+    var i = 0;
+
+    var createTag = this.createTag || function (params) {
+      return {
+        id: params.term,
+        text: params.term
+      };
+    };
+
+    while (i < term.length) {
+      var termChar = term[i];
+
+      if ($.inArray(termChar, separators) === -1) {
+        i++;
+
+        continue;
+      }
+
+      var part = term.substr(0, i);
+      var partParams = $.extend({}, params, {
+        term: part
+      });
+
+      var data = createTag(partParams);
+
+      if (data == null) {
+        i++;
+        continue;
+      }
+
+      callback(data);
+
+      // Reset the term to not include the tokenized portion
+      term = term.substr(i + 1) || '';
+      i = 0;
+    }
+
+    return {
+      term: term
+    };
+  };
+
+  return Tokenizer;
+});
+
+S2.define('select2/data/minimumInputLength',[
+
+], function () {
+  function MinimumInputLength (decorated, $e, options) {
+    this.minimumInputLength = options.get('minimumInputLength');
+
+    decorated.call(this, $e, options);
+  }
+
+  MinimumInputLength.prototype.query = function (decorated, params, callback) {
+    params.term = params.term || '';
+
+    if (params.term.length < this.minimumInputLength) {
+      this.trigger('results:message', {
+        message: 'inputTooShort',
+        args: {
+          minimum: this.minimumInputLength,
+          input: params.term,
+          params: params
+        }
+      });
+
+      return;
+    }
+
+    decorated.call(this, params, callback);
+  };
+
+  return MinimumInputLength;
+});
+
+S2.define('select2/data/maximumInputLength',[
+
+], function () {
+  function MaximumInputLength (decorated, $e, options) {
+    this.maximumInputLength = options.get('maximumInputLength');
+
+    decorated.call(this, $e, options);
+  }
+
+  MaximumInputLength.prototype.query = function (decorated, params, callback) {
+    params.term = params.term || '';
+
+    if (this.maximumInputLength > 0 &&
+        params.term.length > this.maximumInputLength) {
+      this.trigger('results:message', {
+        message: 'inputTooLong',
+        args: {
+          maximum: this.maximumInputLength,
+          input: params.term,
+          params: params
+        }
+      });
+
+      return;
+    }
+
+    decorated.call(this, params, callback);
+  };
+
+  return MaximumInputLength;
+});
+
+S2.define('select2/data/maximumSelectionLength',[
+
+], function (){
+  function MaximumSelectionLength (decorated, $e, options) {
+    this.maximumSelectionLength = options.get('maximumSelectionLength');
+
+    decorated.call(this, $e, options);
+  }
+
+  MaximumSelectionLength.prototype.query =
+    function (decorated, params, callback) {
+      var self = this;
+
+      this.current(function (currentData) {
+        var count = currentData != null ? currentData.length : 0;
+        if (self.maximumSelectionLength > 0 &&
+          count >= self.maximumSelectionLength) {
+          self.trigger('results:message', {
+            message: 'maximumSelected',
+            args: {
+              maximum: self.maximumSelectionLength
+            }
+          });
+          return;
+        }
+        decorated.call(self, params, callback);
+      });
+  };
+
+  return MaximumSelectionLength;
+});
+
+S2.define('select2/dropdown',[
+  'jquery',
+  './utils'
+], function ($, Utils) {
+  function Dropdown ($element, options) {
+    this.$element = $element;
+    this.options = options;
+
+    Dropdown.__super__.constructor.call(this);
+  }
+
+  Utils.Extend(Dropdown, Utils.Observable);
+
+  Dropdown.prototype.render = function () {
+    var $dropdown = $(
+      '<span class="select2-dropdown">' +
+        '<span class="select2-results"></span>' +
+      '</span>'
+    );
+
+    $dropdown.attr('dir', this.options.get('dir'));
+
+    this.$dropdown = $dropdown;
+
+    return $dropdown;
+  };
+
+  Dropdown.prototype.bind = function () {
+    // Should be implemented in subclasses
+  };
+
+  Dropdown.prototype.position = function ($dropdown, $container) {
+    // Should be implmented in subclasses
+  };
+
+  Dropdown.prototype.destroy = function () {
+    // Remove the dropdown from the DOM
+    this.$dropdown.remove();
+  };
+
+  return Dropdown;
+});
+
+S2.define('select2/dropdown/search',[
+  'jquery',
+  '../utils'
+], function ($, Utils) {
+  function Search () { }
+
+  Search.prototype.render = function (decorated) {
+    var $rendered = decorated.call(this);
+
+    var $search = $(
+      '<span class="select2-search select2-search--dropdown">' +
+        '<input class="select2-search__field" type="search" tabindex="-1"' +
+        ' autocomplete="off" autocorrect="off" autocapitalize="none"' +
+        ' spellcheck="false" role="textbox" />' +
+      '</span>'
+    );
+
+    this.$searchContainer = $search;
+    this.$search = $search.find('input');
+
+    $rendered.prepend($search);
+
+    return $rendered;
+  };
+
+  Search.prototype.bind = function (decorated, container, $container) {
+    var self = this;
+
+    decorated.call(this, container, $container);
+
+    this.$search.on('keydown', function (evt) {
+      self.trigger('keypress', evt);
+
+      self._keyUpPrevented = evt.isDefaultPrevented();
+    });
+
+    // Workaround for browsers which do not support the `input` event
+    // This will prevent double-triggering of events for browsers which support
+    // both the `keyup` and `input` events.
+    this.$search.on('input', function (evt) {
+      // Unbind the duplicated `keyup` event
+      $(this).off('keyup');
+    });
+
+    this.$search.on('keyup input', function (evt) {
+      self.handleSearch(evt);
+    });
+
+    container.on('open', function () {
+      self.$search.attr('tabindex', 0);
+
+      self.$search.focus();
+
+      window.setTimeout(function () {
+        self.$search.focus();
+      }, 0);
+    });
+
+    container.on('close', function () {
+      self.$search.attr('tabindex', -1);
+
+      self.$search.val('');
+      self.$search.blur();
+    });
+
+    container.on('focus', function () {
+      if (!container.isOpen()) {
+        self.$search.focus();
+      }
+    });
+
+    container.on('results:all', function (params) {
+      if (params.query.term == null || params.query.term === '') {
+        var showSearch = self.showSearch(params);
+
+        if (showSearch) {
+          self.$searchContainer.removeClass('select2-search--hide');
+        } else {
+          self.$searchContainer.addClass('select2-search--hide');
+        }
+      }
+    });
+  };
+
+  Search.prototype.handleSearch = function (evt) {
+    if (!this._keyUpPrevented) {
+      var input = this.$search.val();
+
+      this.trigger('query', {
+        term: input
+      });
+    }
+
+    this._keyUpPrevented = false;
+  };
+
+  Search.prototype.showSearch = function (_, params) {
+    return true;
+  };
+
+  return Search;
+});
+
+S2.define('select2/dropdown/hidePlaceholder',[
+
+], function () {
+  function HidePlaceholder (decorated, $element, options, dataAdapter) {
+    this.placeholder = this.normalizePlaceholder(options.get('placeholder'));
+
+    decorated.call(this, $element, options, dataAdapter);
+  }
+
+  HidePlaceholder.prototype.append = function (decorated, data) {
+    data.results = this.removePlaceholder(data.results);
+
+    decorated.call(this, data);
+  };
+
+  HidePlaceholder.prototype.normalizePlaceholder = function (_, placeholder) {
+    if (typeof placeholder === 'string') {
+      placeholder = {
+        id: '',
+        text: placeholder
+      };
+    }
+
+    return placeholder;
+  };
+
+  HidePlaceholder.prototype.removePlaceholder = function (_, data) {
+    var modifiedData = data.slice(0);
+
+    for (var d = data.length - 1; d >= 0; d--) {
+      var item = data[d];
+
+      if (this.placeholder.id === item.id) {
+        modifiedData.splice(d, 1);
+      }
+    }
+
+    return modifiedData;
+  };
+
+  return HidePlaceholder;
+});
+
+S2.define('select2/dropdown/infiniteScroll',[
+  'jquery'
+], function ($) {
+  function InfiniteScroll (decorated, $element, options, dataAdapter) {
+    this.lastParams = {};
+
+    decorated.call(this, $element, options, dataAdapter);
+
+    this.$loadingMore = this.createLoadingMore();
+    this.loading = false;
+  }
+
+  InfiniteScroll.prototype.append = function (decorated, data) {
+    this.$loadingMore.remove();
+    this.loading = false;
+
+    decorated.call(this, data);
+
+    if (this.showLoadingMore(data)) {
+      this.$results.append(this.$loadingMore);
+    }
+  };
+
+  InfiniteScroll.prototype.bind = function (decorated, container, $container) {
+    var self = this;
+
+    decorated.call(this, container, $container);
+
+    container.on('query', function (params) {
+      self.lastParams = params;
+      self.loading = true;
+    });
+
+    container.on('query:append', function (params) {
+      self.lastParams = params;
+      self.loading = true;
+    });
+
+    this.$results.on('scroll', function () {
+      var isLoadMoreVisible = $.contains(
+        document.documentElement,
+        self.$loadingMore[0]
+      );
+
+      if (self.loading || !isLoadMoreVisible) {
+        return;
+      }
+
+      var currentOffset = self.$results.offset().top +
+        self.$results.outerHeight(false);
+      var loadingMoreOffset = self.$loadingMore.offset().top +
+        self.$loadingMore.outerHeight(false);
+
+      if (currentOffset + 50 >= loadingMoreOffset) {
+        self.loadMore();
+      }
+    });
+  };
+
+  InfiniteScroll.prototype.loadMore = function () {
+    this.loading = true;
+
+    var params = $.extend({}, {page: 1}, this.lastParams);
+
+    params.page++;
+
+    this.trigger('query:append', params);
+  };
+
+  InfiniteScroll.prototype.showLoadingMore = function (_, data) {
+    return data.pagination && data.pagination.more;
+  };
+
+  InfiniteScroll.prototype.createLoadingMore = function () {
+    var $option = $(
+      '<li ' +
+      'class="select2-results__option select2-results__option--load-more"' +
+      'role="treeitem" aria-disabled="true"></li>'
+    );
+
+    var message = this.options.get('translations').get('loadingMore');
+
+    $option.html(message(this.lastParams));
+
+    return $option;
+  };
+
+  return InfiniteScroll;
+});
+
+S2.define('select2/dropdown/attachBody',[
+  'jquery',
+  '../utils'
+], function ($, Utils) {
+  function AttachBody (decorated, $element, options) {
+    this.$dropdownParent = options.get('dropdownParent') || $(document.body);
+
+    decorated.call(this, $element, options);
+  }
+
+  AttachBody.prototype.bind = function (decorated, container, $container) {
+    var self = this;
+
+    var setupResultsEvents = false;
+
+    decorated.call(this, container, $container);
+
+    container.on('open', function () {
+      self._showDropdown();
+      self._attachPositioningHandler(container);
+
+      if (!setupResultsEvents) {
+        setupResultsEvents = true;
+
+        container.on('results:all', function () {
+          self._positionDropdown();
+          self._resizeDropdown();
+        });
+
+        container.on('results:append', function () {
+          self._positionDropdown();
+          self._resizeDropdown();
+        });
+      }
+    });
+
+    container.on('close', function () {
+      self._hideDropdown();
+      self._detachPositioningHandler(container);
+    });
+
+    this.$dropdownContainer.on('mousedown', function (evt) {
+      evt.stopPropagation();
+    });
+  };
+
+  AttachBody.prototype.destroy = function (decorated) {
+    decorated.call(this);
+
+    this.$dropdownContainer.remove();
+  };
+
+  AttachBody.prototype.position = function (decorated, $dropdown, $container) {
+    // Clone all of the container classes
+    $dropdown.attr('class', $container.attr('class'));
+
+    $dropdown.removeClass('select2');
+    $dropdown.addClass('select2-container--open');
+
+    $dropdown.css({
+      position: 'absolute',
+      top: -999999
+    });
+
+    this.$container = $container;
+  };
+
+  AttachBody.prototype.render = function (decorated) {
+    var $container = $('<span></span>');
+
+    var $dropdown = decorated.call(this);
+    $container.append($dropdown);
+
+    this.$dropdownContainer = $container;
+
+    return $container;
+  };
+
+  AttachBody.prototype._hideDropdown = function (decorated) {
+    this.$dropdownContainer.detach();
+  };
+
+  AttachBody.prototype._attachPositioningHandler =
+      function (decorated, container) {
+    var self = this;
+
+    var scrollEvent = 'scroll.select2.' + container.id;
+    var resizeEvent = 'resize.select2.' + container.id;
+    var orientationEvent = 'orientationchange.select2.' + container.id;
+
+    var $watchers = this.$container.parents().filter(Utils.hasScroll);
+    $watchers.each(function () {
+      Utils.StoreData(this, 'select2-scroll-position', {
+        x: $(this).scrollLeft(),
+        y: $(this).scrollTop()
+      });
+    });
+
+    $watchers.on(scrollEvent, function (ev) {
+      var position = Utils.GetData(this, 'select2-scroll-position');
+      $(this).scrollTop(position.y);
+    });
+
+    $(window).on(scrollEvent + ' ' + resizeEvent + ' ' + orientationEvent,
+      function (e) {
+      self._positionDropdown();
+      self._resizeDropdown();
+    });
+  };
+
+  AttachBody.prototype._detachPositioningHandler =
+      function (decorated, container) {
+    var scrollEvent = 'scroll.select2.' + container.id;
+    var resizeEvent = 'resize.select2.' + container.id;
+    var orientationEvent = 'orientationchange.select2.' + container.id;
+
+    var $watchers = this.$container.parents().filter(Utils.hasScroll);
+    $watchers.off(scrollEvent);
+
+    $(window).off(scrollEvent + ' ' + resizeEvent + ' ' + orientationEvent);
+  };
+
+  AttachBody.prototype._positionDropdown = function () {
+    var $window = $(window);
+
+    var isCurrentlyAbove = this.$dropdown.hasClass('select2-dropdown--above');
+    var isCurrentlyBelow = this.$dropdown.hasClass('select2-dropdown--below');
+
+    var newDirection = null;
+
+    var offset = this.$container.offset();
+
+    offset.bottom = offset.top + this.$container.outerHeight(false);
+
+    var container = {
+      height: this.$container.outerHeight(false)
+    };
+
+    container.top = offset.top;
+    container.bottom = offset.top + container.height;
+
+    var dropdown = {
+      height: this.$dropdown.outerHeight(false)
+    };
+
+    var viewport = {
+      top: $window.scrollTop(),
+      bottom: $window.scrollTop() + $window.height()
+    };
+
+    var enoughRoomAbove = viewport.top < (offset.top - dropdown.height);
+    var enoughRoomBelow = viewport.bottom > (offset.bottom + dropdown.height);
+
+    var css = {
+      left: offset.left,
+      top: container.bottom
+    };
+
+    // Determine what the parent element is to use for calciulating the offset
+    var $offsetParent = this.$dropdownParent;
+
+    // For statically positoned elements, we need to get the element
+    // that is determining the offset
+    if ($offsetParent.css('position') === 'static') {
+      $offsetParent = $offsetParent.offsetParent();
+    }
+
+    var parentOffset = $offsetParent.offset();
+
+    css.top -= parentOffset.top;
+    css.left -= parentOffset.left;
+
+    if (!isCurrentlyAbove && !isCurrentlyBelow) {
+      newDirection = 'below';
+    }
+
+    if (!enoughRoomBelow && enoughRoomAbove && !isCurrentlyAbove) {
+      newDirection = 'above';
+    } else if (!enoughRoomAbove && enoughRoomBelow && isCurrentlyAbove) {
+      newDirection = 'below';
+    }
+
+    if (newDirection == 'above' ||
+      (isCurrentlyAbove && newDirection !== 'below')) {
+      css.top = container.top - parentOffset.top - dropdown.height;
+    }
+
+    if (newDirection != null) {
+      this.$dropdown
+        .removeClass('select2-dropdown--below select2-dropdown--above')
+        .addClass('select2-dropdown--' + newDirection);
+      this.$container
+        .removeClass('select2-container--below select2-container--above')
+        .addClass('select2-container--' + newDirection);
+    }
+
+    this.$dropdownContainer.css(css);
+  };
+
+  AttachBody.prototype._resizeDropdown = function () {
+    var css = {
+      width: this.$container.outerWidth(false) + 'px'
+    };
+
+    if (this.options.get('dropdownAutoWidth')) {
+      css.minWidth = css.width;
+      css.position = 'relative';
+      css.width = 'auto';
+    }
+
+    this.$dropdown.css(css);
+  };
+
+  AttachBody.prototype._showDropdown = function (decorated) {
+    this.$dropdownContainer.appendTo(this.$dropdownParent);
+
+    this._positionDropdown();
+    this._resizeDropdown();
+  };
+
+  return AttachBody;
+});
+
+S2.define('select2/dropdown/minimumResultsForSearch',[
+
+], function () {
+  function countResults (data) {
+    var count = 0;
+
+    for (var d = 0; d < data.length; d++) {
+      var item = data[d];
+
+      if (item.children) {
+        count += countResults(item.children);
+      } else {
+        count++;
+      }
+    }
+
+    return count;
+  }
+
+  function MinimumResultsForSearch (decorated, $element, options, dataAdapter) {
+    this.minimumResultsForSearch = options.get('minimumResultsForSearch');
+
+    if (this.minimumResultsForSearch < 0) {
+      this.minimumResultsForSearch = Infinity;
+    }
+
+    decorated.call(this, $element, options, dataAdapter);
+  }
+
+  MinimumResultsForSearch.prototype.showSearch = function (decorated, params) {
+    if (countResults(params.data.results) < this.minimumResultsForSearch) {
+      return false;
+    }
+
+    return decorated.call(this, params);
+  };
+
+  return MinimumResultsForSearch;
+});
+
+S2.define('select2/dropdown/selectOnClose',[
+  '../utils'
+], function (Utils) {
+  function SelectOnClose () { }
+
+  SelectOnClose.prototype.bind = function (decorated, container, $container) {
+    var self = this;
+
+    decorated.call(this, container, $container);
+
+    container.on('close', function (params) {
+      self._handleSelectOnClose(params);
+    });
+  };
+
+  SelectOnClose.prototype._handleSelectOnClose = function (_, params) {
+    if (params && params.originalSelect2Event != null) {
+      var event = params.originalSelect2Event;
+
+      // Don't select an item if the close event was triggered from a select or
+      // unselect event
+      if (event._type === 'select' || event._type === 'unselect') {
+        return;
+      }
+    }
+
+    var $highlightedResults = this.getHighlightedResults();
+
+    // Only select highlighted results
+    if ($highlightedResults.length < 1) {
+      return;
+    }
+
+    var data = Utils.GetData($highlightedResults[0], 'data');
+
+    // Don't re-select already selected resulte
+    if (
+      (data.element != null && data.element.selected) ||
+      (data.element == null && data.selected)
+    ) {
+      return;
+    }
+
+    this.trigger('select', {
+        data: data
+    });
+  };
+
+  return SelectOnClose;
+});
+
+S2.define('select2/dropdown/closeOnSelect',[
+
+], function () {
+  function CloseOnSelect () { }
+
+  CloseOnSelect.prototype.bind = function (decorated, container, $container) {
+    var self = this;
+
+    decorated.call(this, container, $container);
+
+    container.on('select', function (evt) {
+      self._selectTriggered(evt);
+    });
+
+    container.on('unselect', function (evt) {
+      self._selectTriggered(evt);
+    });
+  };
+
+  CloseOnSelect.prototype._selectTriggered = function (_, evt) {
+    var originalEvent = evt.originalEvent;
+
+    // Don't close if the control key is being held
+    if (originalEvent && originalEvent.ctrlKey) {
+      return;
+    }
+
+    this.trigger('close', {
+      originalEvent: originalEvent,
+      originalSelect2Event: evt
+    });
+  };
+
+  return CloseOnSelect;
+});
+
+S2.define('select2/i18n/en',[],function () {
+  // English
+  return {
+    errorLoading: function () {
+      return 'The results could not be loaded.';
+    },
+    inputTooLong: function (args) {
+      var overChars = args.input.length - args.maximum;
+
+      var message = 'Please delete ' + overChars + ' character';
+
+      if (overChars != 1) {
+        message += 's';
+      }
+
+      return message;
+    },
+    inputTooShort: function (args) {
+      var remainingChars = args.minimum - args.input.length;
+
+      var message = 'Please enter ' + remainingChars + ' or more characters';
+
+      return message;
+    },
+    loadingMore: function () {
+      return 'Loading more results…';
+    },
+    maximumSelected: function (args) {
+      var message = 'You can only select ' + args.maximum + ' item';
+
+      if (args.maximum != 1) {
+        message += 's';
+      }
+
+      return message;
+    },
+    noResults: function () {
+      return 'No results found';
+    },
+    searching: function () {
+      return 'Searching…';
+    }
+  };
+});
+
+S2.define('select2/defaults',[
+  'jquery',
+  'require',
+
+  './results',
+
+  './selection/single',
+  './selection/multiple',
+  './selection/placeholder',
+  './selection/allowClear',
+  './selection/search',
+  './selection/eventRelay',
+
+  './utils',
+  './translation',
+  './diacritics',
+
+  './data/select',
+  './data/array',
+  './data/ajax',
+  './data/tags',
+  './data/tokenizer',
+  './data/minimumInputLength',
+  './data/maximumInputLength',
+  './data/maximumSelectionLength',
+
+  './dropdown',
+  './dropdown/search',
+  './dropdown/hidePlaceholder',
+  './dropdown/infiniteScroll',
+  './dropdown/attachBody',
+  './dropdown/minimumResultsForSearch',
+  './dropdown/selectOnClose',
+  './dropdown/closeOnSelect',
+
+  './i18n/en'
+], function ($, require,
+
+             ResultsList,
+
+             SingleSelection, MultipleSelection, Placeholder, AllowClear,
+             SelectionSearch, EventRelay,
+
+             Utils, Translation, DIACRITICS,
+
+             SelectData, ArrayData, AjaxData, Tags, Tokenizer,
+             MinimumInputLength, MaximumInputLength, MaximumSelectionLength,
+
+             Dropdown, DropdownSearch, HidePlaceholder, InfiniteScroll,
+             AttachBody, MinimumResultsForSearch, SelectOnClose, CloseOnSelect,
+
+             EnglishTranslation) {
+  function Defaults () {
+    this.reset();
+  }
+
+  Defaults.prototype.apply = function (options) {
+    options = $.extend(true, {}, this.defaults, options);
+
+    if (options.dataAdapter == null) {
+      if (options.ajax != null) {
+        options.dataAdapter = AjaxData;
+      } else if (options.data != null) {
+        options.dataAdapter = ArrayData;
+      } else {
+        options.dataAdapter = SelectData;
+      }
+
+      if (options.minimumInputLength > 0) {
+        options.dataAdapter = Utils.Decorate(
+          options.dataAdapter,
+          MinimumInputLength
+        );
+      }
+
+      if (options.maximumInputLength > 0) {
+        options.dataAdapter = Utils.Decorate(
+          options.dataAdapter,
+          MaximumInputLength
+        );
+      }
+
+      if (options.maximumSelectionLength > 0) {
+        options.dataAdapter = Utils.Decorate(
+          options.dataAdapter,
+          MaximumSelectionLength
+        );
+      }
+
+      if (options.tags) {
+        options.dataAdapter = Utils.Decorate(options.dataAdapter, Tags);
+      }
+
+      if (options.tokenSeparators != null || options.tokenizer != null) {
+        options.dataAdapter = Utils.Decorate(
+          options.dataAdapter,
+          Tokenizer
+        );
+      }
+
+      if (options.query != null) {
+        var Query = require(options.amdBase + 'compat/query');
+
+        options.dataAdapter = Utils.Decorate(
+          options.dataAdapter,
+          Query
+        );
+      }
+
+      if (options.initSelection != null) {
+        var InitSelection = require(options.amdBase + 'compat/initSelection');
+
+        options.dataAdapter = Utils.Decorate(
+          options.dataAdapter,
+          InitSelection
+        );
+      }
+    }
+
+    if (options.resultsAdapter == null) {
+      options.resultsAdapter = ResultsList;
+
+      if (options.ajax != null) {
+        options.resultsAdapter = Utils.Decorate(
+          options.resultsAdapter,
+          InfiniteScroll
+        );
+      }
+
+      if (options.placeholder != null) {
+        options.resultsAdapter = Utils.Decorate(
+          options.resultsAdapter,
+          HidePlaceholder
+        );
+      }
+
+      if (options.selectOnClose) {
+        options.resultsAdapter = Utils.Decorate(
+          options.resultsAdapter,
+          SelectOnClose
+        );
+      }
+    }
+
+    if (options.dropdownAdapter == null) {
+      if (options.multiple) {
+        options.dropdownAdapter = Dropdown;
+      } else {
+        var SearchableDropdown = Utils.Decorate(Dropdown, DropdownSearch);
+
+        options.dropdownAdapter = SearchableDropdown;
+      }
+
+      if (options.minimumResultsForSearch !== 0) {
+        options.dropdownAdapter = Utils.Decorate(
+          options.dropdownAdapter,
+          MinimumResultsForSearch
+        );
+      }
+
+      if (options.closeOnSelect) {
+        options.dropdownAdapter = Utils.Decorate(
+          options.dropdownAdapter,
+          CloseOnSelect
+        );
+      }
+
+      if (
+        options.dropdownCssClass != null ||
+        options.dropdownCss != null ||
+        options.adaptDropdownCssClass != null
+      ) {
+        var DropdownCSS = require(options.amdBase + 'compat/dropdownCss');
+
+        options.dropdownAdapter = Utils.Decorate(
+          options.dropdownAdapter,
+          DropdownCSS
+        );
+      }
+
+      options.dropdownAdapter = Utils.Decorate(
+        options.dropdownAdapter,
+        AttachBody
+      );
+    }
+
+    if (options.selectionAdapter == null) {
+      if (options.multiple) {
+        options.selectionAdapter = MultipleSelection;
+      } else {
+        options.selectionAdapter = SingleSelection;
+      }
+
+      // Add the placeholder mixin if a placeholder was specified
+      if (options.placeholder != null) {
+        options.selectionAdapter = Utils.Decorate(
+          options.selectionAdapter,
+          Placeholder
+        );
+      }
+
+      if (options.allowClear) {
+        options.selectionAdapter = Utils.Decorate(
+          options.selectionAdapter,
+          AllowClear
+        );
+      }
+
+      if (options.multiple) {
+        options.selectionAdapter = Utils.Decorate(
+          options.selectionAdapter,
+          SelectionSearch
+        );
+      }
+
+      if (
+        options.containerCssClass != null ||
+        options.containerCss != null ||
+        options.adaptContainerCssClass != null
+      ) {
+        var ContainerCSS = require(options.amdBase + 'compat/containerCss');
+
+        options.selectionAdapter = Utils.Decorate(
+          options.selectionAdapter,
+          ContainerCSS
+        );
+      }
+
+      options.selectionAdapter = Utils.Decorate(
+        options.selectionAdapter,
+        EventRelay
+      );
+    }
+
+    if (typeof options.language === 'string') {
+      // Check if the language is specified with a region
+      if (options.language.indexOf('-') > 0) {
+        // Extract the region information if it is included
+        var languageParts = options.language.split('-');
+        var baseLanguage = languageParts[0];
+
+        options.language = [options.language, baseLanguage];
+      } else {
+        options.language = [options.language];
+      }
+    }
+
+    if ($.isArray(options.language)) {
+      var languages = new Translation();
+      options.language.push('en');
+
+      var languageNames = options.language;
+
+      for (var l = 0; l < languageNames.length; l++) {
+        var name = languageNames[l];
+        var language = {};
+
+        try {
+          // Try to load it with the original name
+          language = Translation.loadPath(name);
+        } catch (e) {
+          try {
+            // If we couldn't load it, check if it wasn't the full path
+            name = this.defaults.amdLanguageBase + name;
+            language = Translation.loadPath(name);
+          } catch (ex) {
+            // The translation could not be loaded at all. Sometimes this is
+            // because of a configuration problem, other times this can be
+            // because of how Select2 helps load all possible translation files.
+            if (options.debug && window.console && console.warn) {
+              console.warn(
+                'Select2: The language file for "' + name + '" could not be ' +
+                'automatically loaded. A fallback will be used instead.'
+              );
+            }
+
+            continue;
+          }
+        }
+
+        languages.extend(language);
+      }
+
+      options.translations = languages;
+    } else {
+      var baseTranslation = Translation.loadPath(
+        this.defaults.amdLanguageBase + 'en'
+      );
+      var customTranslation = new Translation(options.language);
+
+      customTranslation.extend(baseTranslation);
+
+      options.translations = customTranslation;
+    }
+
+    return options;
+  };
+
+  Defaults.prototype.reset = function () {
+    function stripDiacritics (text) {
+      // Used 'uni range + named function' from http://jsperf.com/diacritics/18
+      function match(a) {
+        return DIACRITICS[a] || a;
+      }
+
+      return text.replace(/[^\u0000-\u007E]/g, match);
+    }
+
+    function matcher (params, data) {
+      // Always return the object if there is nothing to compare
+      if ($.trim(params.term) === '') {
+        return data;
+      }
+
+      // Do a recursive check for options with children
+      if (data.children && data.children.length > 0) {
+        // Clone the data object if there are children
+        // This is required as we modify the object to remove any non-matches
+        var match = $.extend(true, {}, data);
+
+        // Check each child of the option
+        for (var c = data.children.length - 1; c >= 0; c--) {
+          var child = data.children[c];
+
+          var matches = matcher(params, child);
+
+          // If there wasn't a match, remove the object in the array
+          if (matches == null) {
+            match.children.splice(c, 1);
+          }
+        }
+
+        // If any children matched, return the new object
+        if (match.children.length > 0) {
+          return match;
+        }
+
+        // If there were no matching children, check just the plain object
+        return matcher(params, match);
+      }
+
+      var original = stripDiacritics(data.text).toUpperCase();
+      var term = stripDiacritics(params.term).toUpperCase();
+
+      // Check if the text contains the term
+      if (original.indexOf(term) > -1) {
+        return data;
+      }
+
+      // If it doesn't contain the term, don't return anything
+      return null;
+    }
+
+    this.defaults = {
+      amdBase: './',
+      amdLanguageBase: './i18n/',
+      closeOnSelect: true,
+      debug: false,
+      dropdownAutoWidth: false,
+      escapeMarkup: Utils.escapeMarkup,
+      language: EnglishTranslation,
+      matcher: matcher,
+      minimumInputLength: 0,
+      maximumInputLength: 0,
+      maximumSelectionLength: 0,
+      minimumResultsForSearch: 0,
+      selectOnClose: false,
+      sorter: function (data) {
+        return data;
+      },
+      templateResult: function (result) {
+        return result.text;
+      },
+      templateSelection: function (selection) {
+        return selection.text;
+      },
+      theme: 'default',
+      width: 'resolve'
+    };
+  };
+
+  Defaults.prototype.set = function (key, value) {
+    var camelKey = $.camelCase(key);
+
+    var data = {};
+    data[camelKey] = value;
+
+    var convertedData = Utils._convertData(data);
+
+    $.extend(true, this.defaults, convertedData);
+  };
+
+  var defaults = new Defaults();
+
+  return defaults;
+});
+
+S2.define('select2/options',[
+  'require',
+  'jquery',
+  './defaults',
+  './utils'
+], function (require, $, Defaults, Utils) {
+  function Options (options, $element) {
+    this.options = options;
+
+    if ($element != null) {
+      this.fromElement($element);
+    }
+
+    this.options = Defaults.apply(this.options);
+
+    if ($element && $element.is('input')) {
+      var InputCompat = require(this.get('amdBase') + 'compat/inputData');
+
+      this.options.dataAdapter = Utils.Decorate(
+        this.options.dataAdapter,
+        InputCompat
+      );
+    }
+  }
+
+  Options.prototype.fromElement = function ($e) {
+    var excludedData = ['select2'];
+
+    if (this.options.multiple == null) {
+      this.options.multiple = $e.prop('multiple');
+    }
+
+    if (this.options.disabled == null) {
+      this.options.disabled = $e.prop('disabled');
+    }
+
+    if (this.options.language == null) {
+      if ($e.prop('lang')) {
+        this.options.language = $e.prop('lang').toLowerCase();
+      } else if ($e.closest('[lang]').prop('lang')) {
+        this.options.language = $e.closest('[lang]').prop('lang');
+      }
+    }
+
+    if (this.options.dir == null) {
+      if ($e.prop('dir')) {
+        this.options.dir = $e.prop('dir');
+      } else if ($e.closest('[dir]').prop('dir')) {
+        this.options.dir = $e.closest('[dir]').prop('dir');
+      } else {
+        this.options.dir = 'ltr';
+      }
+    }
+
+    $e.prop('disabled', this.options.disabled);
+    $e.prop('multiple', this.options.multiple);
+
+    if (Utils.GetData($e[0], 'select2Tags')) {
+      if (this.options.debug && window.console && console.warn) {
+        console.warn(
+          'Select2: The `data-select2-tags` attribute has been changed to ' +
+          'use the `data-data` and `data-tags="true"` attributes and will be ' +
+          'removed in future versions of Select2.'
+        );
+      }
+
+      Utils.StoreData($e[0], 'data', Utils.GetData($e[0], 'select2Tags'));
+      Utils.StoreData($e[0], 'tags', true);
+    }
+
+    if (Utils.GetData($e[0], 'ajaxUrl')) {
+      if (this.options.debug && window.console && console.warn) {
+        console.warn(
+          'Select2: The `data-ajax-url` attribute has been changed to ' +
+          '`data-ajax--url` and support for the old attribute will be removed' +
+          ' in future versions of Select2.'
+        );
+      }
+
+      $e.attr('ajax--url', Utils.GetData($e[0], 'ajaxUrl'));
+      Utils.StoreData($e[0], 'ajax-Url', Utils.GetData($e[0], 'ajaxUrl'));
+	  
+    }
+
+    var dataset = {};
+
+    // Prefer the element's `dataset` attribute if it exists
+    // jQuery 1.x does not correctly handle data attributes with multiple dashes
+    if ($.fn.jquery && $.fn.jquery.substr(0, 2) == '1.' && $e[0].dataset) {
+      dataset = $.extend(true, {}, $e[0].dataset, Utils.GetData($e[0]));
+    } else {
+      dataset = Utils.GetData($e[0]);
+    }
+
+    var data = $.extend(true, {}, dataset);
+
+    data = Utils._convertData(data);
+
+    for (var key in data) {
+      if ($.inArray(key, excludedData) > -1) {
+        continue;
+      }
+
+      if ($.isPlainObject(this.options[key])) {
+        $.extend(this.options[key], data[key]);
+      } else {
+        this.options[key] = data[key];
+      }
+    }
+
+    return this;
+  };
+
+  Options.prototype.get = function (key) {
+    return this.options[key];
+  };
+
+  Options.prototype.set = function (key, val) {
+    this.options[key] = val;
+  };
+
+  return Options;
+});
+
+S2.define('select2/core',[
+  'jquery',
+  './options',
+  './utils',
+  './keys'
+], function ($, Options, Utils, KEYS) {
+  var Select2 = function ($element, options) {
+    if (Utils.GetData($element[0], 'select2') != null) {
+      Utils.GetData($element[0], 'select2').destroy();
+    }
+
+    this.$element = $element;
+
+    this.id = this._generateId($element);
+
+    options = options || {};
+
+    this.options = new Options(options, $element);
+
+    Select2.__super__.constructor.call(this);
+
+    // Set up the tabindex
+
+    var tabindex = $element.attr('tabindex') || 0;
+    Utils.StoreData($element[0], 'old-tabindex', tabindex);
+    $element.attr('tabindex', '-1');
+
+    // Set up containers and adapters
+
+    var DataAdapter = this.options.get('dataAdapter');
+    this.dataAdapter = new DataAdapter($element, this.options);
+
+    var $container = this.render();
+
+    this._placeContainer($container);
+
+    var SelectionAdapter = this.options.get('selectionAdapter');
+    this.selection = new SelectionAdapter($element, this.options);
+    this.$selection = this.selection.render();
+
+    this.selection.position(this.$selection, $container);
+
+    var DropdownAdapter = this.options.get('dropdownAdapter');
+    this.dropdown = new DropdownAdapter($element, this.options);
+    this.$dropdown = this.dropdown.render();
+
+    this.dropdown.position(this.$dropdown, $container);
+
+    var ResultsAdapter = this.options.get('resultsAdapter');
+    this.results = new ResultsAdapter($element, this.options, this.dataAdapter);
+    this.$results = this.results.render();
+
+    this.results.position(this.$results, this.$dropdown);
+
+    // Bind events
+
+    var self = this;
+
+    // Bind the container to all of the adapters
+    this._bindAdapters();
+
+    // Register any DOM event handlers
+    this._registerDomEvents();
+
+    // Register any internal event handlers
+    this._registerDataEvents();
+    this._registerSelectionEvents();
+    this._registerDropdownEvents();
+    this._registerResultsEvents();
+    this._registerEvents();
+
+    // Set the initial state
+    this.dataAdapter.current(function (initialData) {
+      self.trigger('selection:update', {
+        data: initialData
+      });
+    });
+
+    // Hide the original select
+    $element.addClass('select2-hidden-accessible');
+    $element.attr('aria-hidden', 'true');
+
+    // Synchronize any monitored attributes
+    this._syncAttributes();
+
+    Utils.StoreData($element[0], 'select2', this);
+  };
+
+  Utils.Extend(Select2, Utils.Observable);
+
+  Select2.prototype._generateId = function ($element) {
+    var id = '';
+
+    if ($element.attr('id') != null) {
+      id = $element.attr('id');
+    } else if ($element.attr('name') != null) {
+      id = $element.attr('name') + '-' + Utils.generateChars(2);
+    } else {
+      id = Utils.generateChars(4);
+    }
+
+    id = id.replace(/(:|\.|\[|\]|,)/g, '');
+    id = 'select2-' + id;
+
+    return id;
+  };
+
+  Select2.prototype._placeContainer = function ($container) {
+    $container.insertAfter(this.$element);
+
+    var width = this._resolveWidth(this.$element, this.options.get('width'));
+
+    if (width != null) {
+      $container.css('width', width);
+    }
+  };
+
+  Select2.prototype._resolveWidth = function ($element, method) {
+    var WIDTH = /^width:(([-+]?([0-9]*\.)?[0-9]+)(px|em|ex|%|in|cm|mm|pt|pc))/i;
+
+    if (method == 'resolve') {
+      var styleWidth = this._resolveWidth($element, 'style');
+
+      if (styleWidth != null) {
+        return styleWidth;
+      }
+
+      return this._resolveWidth($element, 'element');
+    }
+
+    if (method == 'element') {
+      var elementWidth = $element.outerWidth(false);
+
+      if (elementWidth <= 0) {
+        return 'auto';
+      }
+
+      return elementWidth + 'px';
+    }
+
+    if (method == 'style') {
+      var style = $element.attr('style');
+
+      if (typeof(style) !== 'string') {
+        return null;
+      }
+
+      var attrs = style.split(';');
+
+      for (var i = 0, l = attrs.length; i < l; i = i + 1) {
+        var attr = attrs[i].replace(/\s/g, '');
+        var matches = attr.match(WIDTH);
+
+        if (matches !== null && matches.length >= 1) {
+          return matches[1];
+        }
+      }
+
+      return null;
+    }
+
+    return method;
+  };
+
+  Select2.prototype._bindAdapters = function () {
+    this.dataAdapter.bind(this, this.$container);
+    this.selection.bind(this, this.$container);
+
+    this.dropdown.bind(this, this.$container);
+    this.results.bind(this, this.$container);
+  };
+
+  Select2.prototype._registerDomEvents = function () {
+    var self = this;
+
+    this.$element.on('change.select2', function () {
+      self.dataAdapter.current(function (data) {
+        self.trigger('selection:update', {
+          data: data
+        });
+      });
+    });
+
+    this.$element.on('focus.select2', function (evt) {
+      self.trigger('focus', evt);
+    });
+
+    this._syncA = Utils.bind(this._syncAttributes, this);
+    this._syncS = Utils.bind(this._syncSubtree, this);
+
+    if (this.$element[0].attachEvent) {
+      this.$element[0].attachEvent('onpropertychange', this._syncA);
+    }
+
+    var observer = window.MutationObserver ||
+      window.WebKitMutationObserver ||
+      window.MozMutationObserver
+    ;
+
+    if (observer != null) {
+      this._observer = new observer(function (mutations) {
+        $.each(mutations, self._syncA);
+        $.each(mutations, self._syncS);
+      });
+      this._observer.observe(this.$element[0], {
+        attributes: true,
+        childList: true,
+        subtree: false
+      });
+    } else if (this.$element[0].addEventListener) {
+      this.$element[0].addEventListener(
+        'DOMAttrModified',
+        self._syncA,
+        false
+      );
+      this.$element[0].addEventListener(
+        'DOMNodeInserted',
+        self._syncS,
+        false
+      );
+      this.$element[0].addEventListener(
+        'DOMNodeRemoved',
+        self._syncS,
+        false
+      );
+    }
+  };
+
+  Select2.prototype._registerDataEvents = function () {
+    var self = this;
+
+    this.dataAdapter.on('*', function (name, params) {
+      self.trigger(name, params);
+    });
+  };
+
+  Select2.prototype._registerSelectionEvents = function () {
+    var self = this;
+    var nonRelayEvents = ['toggle', 'focus'];
+
+    this.selection.on('toggle', function () {
+      self.toggleDropdown();
+    });
+
+    this.selection.on('focus', function (params) {
+      self.focus(params);
+    });
+
+    this.selection.on('*', function (name, params) {
+      if ($.inArray(name, nonRelayEvents) !== -1) {
+        return;
+      }
+
+      self.trigger(name, params);
+    });
+  };
+
+  Select2.prototype._registerDropdownEvents = function () {
+    var self = this;
+
+    this.dropdown.on('*', function (name, params) {
+      self.trigger(name, params);
+    });
+  };
+
+  Select2.prototype._registerResultsEvents = function () {
+    var self = this;
+
+    this.results.on('*', function (name, params) {
+      self.trigger(name, params);
+    });
+  };
+
+  Select2.prototype._registerEvents = function () {
+    var self = this;
+
+    this.on('open', function () {
+      self.$container.addClass('select2-container--open');
+    });
+
+    this.on('close', function () {
+      self.$container.removeClass('select2-container--open');
+    });
+
+    this.on('enable', function () {
+      self.$container.removeClass('select2-container--disabled');
+    });
+
+    this.on('disable', function () {
+      self.$container.addClass('select2-container--disabled');
+    });
+
+    this.on('blur', function () {
+      self.$container.removeClass('select2-container--focus');
+    });
+
+    this.on('query', function (params) {
+      if (!self.isOpen()) {
+        self.trigger('open', {});
+      }
+
+      this.dataAdapter.query(params, function (data) {
+        self.trigger('results:all', {
+          data: data,
+          query: params
+        });
+      });
+    });
+
+    this.on('query:append', function (params) {
+      this.dataAdapter.query(params, function (data) {
+        self.trigger('results:append', {
+          data: data,
+          query: params
+        });
+      });
+    });
+
+    this.on('keypress', function (evt) {
+      var key = evt.which;
+
+      if (self.isOpen()) {
+        if (key === KEYS.ESC || key === KEYS.TAB ||
+            (key === KEYS.UP && evt.altKey)) {
+          self.close();
+
+          evt.preventDefault();
+        } else if (key === KEYS.ENTER) {
+          self.trigger('results:select', {});
+
+          evt.preventDefault();
+        } else if ((key === KEYS.SPACE && evt.ctrlKey)) {
+          self.trigger('results:toggle', {});
+
+          evt.preventDefault();
+        } else if (key === KEYS.UP) {
+          self.trigger('results:previous', {});
+
+          evt.preventDefault();
+        } else if (key === KEYS.DOWN) {
+          self.trigger('results:next', {});
+
+          evt.preventDefault();
+        }
+      } else {
+        if (key === KEYS.ENTER || key === KEYS.SPACE ||
+            (key === KEYS.DOWN && evt.altKey)) {
+          self.open();
+
+          evt.preventDefault();
+        }
+      }
+    });
+  };
+
+  Select2.prototype._syncAttributes = function () {
+    this.options.set('disabled', this.$element.prop('disabled'));
+
+    if (this.options.get('disabled')) {
+      if (this.isOpen()) {
+        this.close();
+      }
+
+      this.trigger('disable', {});
+    } else {
+      this.trigger('enable', {});
+    }
+  };
+
+  Select2.prototype._syncSubtree = function (evt, mutations) {
+    var changed = false;
+    var self = this;
+
+    // Ignore any mutation events raised for elements that aren't options or
+    // optgroups. This handles the case when the select element is destroyed
+    if (
+      evt && evt.target && (
+        evt.target.nodeName !== 'OPTION' && evt.target.nodeName !== 'OPTGROUP'
+      )
+    ) {
+      return;
+    }
+
+    if (!mutations) {
+      // If mutation events aren't supported, then we can only assume that the
+      // change affected the selections
+      changed = true;
+    } else if (mutations.addedNodes && mutations.addedNodes.length > 0) {
+      for (var n = 0; n < mutations.addedNodes.length; n++) {
+        var node = mutations.addedNodes[n];
+
+        if (node.selected) {
+          changed = true;
+        }
+      }
+    } else if (mutations.removedNodes && mutations.removedNodes.length > 0) {
+      changed = true;
+    }
+
+    // Only re-pull the data if we think there is a change
+    if (changed) {
+      this.dataAdapter.current(function (currentData) {
+        self.trigger('selection:update', {
+          data: currentData
+        });
+      });
+    }
+  };
+
+  /**
+   * Override the trigger method to automatically trigger pre-events when
+   * there are events that can be prevented.
+   */
+  Select2.prototype.trigger = function (name, args) {
+    var actualTrigger = Select2.__super__.trigger;
+    var preTriggerMap = {
+      'open': 'opening',
+      'close': 'closing',
+      'select': 'selecting',
+      'unselect': 'unselecting',
+      'clear': 'clearing'
+    };
+
+    if (args === undefined) {
+      args = {};
+    }
+
+    if (name in preTriggerMap) {
+      var preTriggerName = preTriggerMap[name];
+      var preTriggerArgs = {
+        prevented: false,
+        name: name,
+        args: args
+      };
+
+      actualTrigger.call(this, preTriggerName, preTriggerArgs);
+
+      if (preTriggerArgs.prevented) {
+        args.prevented = true;
+
+        return;
+      }
+    }
+
+    actualTrigger.call(this, name, args);
+  };
+
+  Select2.prototype.toggleDropdown = function () {
+    if (this.options.get('disabled')) {
+      return;
+    }
+
+    if (this.isOpen()) {
+      this.close();
+    } else {
+      this.open();
+    }
+  };
+
+  Select2.prototype.open = function () {
+    if (this.isOpen()) {
+      return;
+    }
+
+    this.trigger('query', {});
+  };
+
+  Select2.prototype.close = function () {
+    if (!this.isOpen()) {
+      return;
+    }
+
+    this.trigger('close', {});
+  };
+
+  Select2.prototype.isOpen = function () {
+    return this.$container.hasClass('select2-container--open');
+  };
+
+  Select2.prototype.hasFocus = function () {
+    return this.$container.hasClass('select2-container--focus');
+  };
+
+  Select2.prototype.focus = function (data) {
+    // No need to re-trigger focus events if we are already focused
+    if (this.hasFocus()) {
+      return;
+    }
+
+    this.$container.addClass('select2-container--focus');
+    this.trigger('focus', {});
+  };
+
+  Select2.prototype.enable = function (args) {
+    if (this.options.get('debug') && window.console && console.warn) {
+      console.warn(
+        'Select2: The `select2("enable")` method has been deprecated and will' +
+        ' be removed in later Select2 versions. Use $element.prop("disabled")' +
+        ' instead.'
+      );
+    }
+
+    if (args == null || args.length === 0) {
+      args = [true];
+    }
+
+    var disabled = !args[0];
+
+    this.$element.prop('disabled', disabled);
+  };
+
+  Select2.prototype.data = function () {
+    if (this.options.get('debug') &&
+        arguments.length > 0 && window.console && console.warn) {
+      console.warn(
+        'Select2: Data can no longer be set using `select2("data")`. You ' +
+        'should consider setting the value instead using `$element.val()`.'
+      );
+    }
+
+    var data = [];
+
+    this.dataAdapter.current(function (currentData) {
+      data = currentData;
+    });
+
+    return data;
+  };
+
+  Select2.prototype.val = function (args) {
+    if (this.options.get('debug') && window.console && console.warn) {
+      console.warn(
+        'Select2: The `select2("val")` method has been deprecated and will be' +
+        ' removed in later Select2 versions. Use $element.val() instead.'
+      );
+    }
+
+    if (args == null || args.length === 0) {
+      return this.$element.val();
+    }
+
+    var newVal = args[0];
+
+    if ($.isArray(newVal)) {
+      newVal = $.map(newVal, function (obj) {
+        return obj.toString();
+      });
+    }
+
+    this.$element.val(newVal).trigger('change');
+  };
+
+  Select2.prototype.destroy = function () {
+    this.$container.remove();
+
+    if (this.$element[0].detachEvent) {
+      this.$element[0].detachEvent('onpropertychange', this._syncA);
+    }
+
+    if (this._observer != null) {
+      this._observer.disconnect();
+      this._observer = null;
+    } else if (this.$element[0].removeEventListener) {
+      this.$element[0]
+        .removeEventListener('DOMAttrModified', this._syncA, false);
+      this.$element[0]
+        .removeEventListener('DOMNodeInserted', this._syncS, false);
+      this.$element[0]
+        .removeEventListener('DOMNodeRemoved', this._syncS, false);
+    }
+
+    this._syncA = null;
+    this._syncS = null;
+
+    this.$element.off('.select2');
+    this.$element.attr('tabindex',
+    Utils.GetData(this.$element[0], 'old-tabindex'));
+
+    this.$element.removeClass('select2-hidden-accessible');
+    this.$element.attr('aria-hidden', 'false');
+    Utils.RemoveData(this.$element[0]);
+
+    this.dataAdapter.destroy();
+    this.selection.destroy();
+    this.dropdown.destroy();
+    this.results.destroy();
+
+    this.dataAdapter = null;
+    this.selection = null;
+    this.dropdown = null;
+    this.results = null;
+  };
+
+  Select2.prototype.render = function () {
+    var $container = $(
+      '<span class="select2 select2-container">' +
+        '<span class="selection"></span>' +
+        '<span class="dropdown-wrapper" aria-hidden="true"></span>' +
+      '</span>'
+    );
+
+    $container.attr('dir', this.options.get('dir'));
+
+    this.$container = $container;
+
+    this.$container.addClass('select2-container--' + this.options.get('theme'));
+
+    Utils.StoreData($container[0], 'element', this.$element);
+
+    return $container;
+  };
+
+  return Select2;
+});
+
+S2.define('jquery-mousewheel',[
+  'jquery'
+], function ($) {
+  // Used to shim jQuery.mousewheel for non-full builds.
+  return $;
+});
+
+S2.define('jquery.select2',[
+  'jquery',
+  'jquery-mousewheel',
+
+  './select2/core',
+  './select2/defaults',
+  './select2/utils'
+], function ($, _, Select2, Defaults, Utils) {
+  if ($.fn.select2 == null) {
+    // All methods that should return the element
+    var thisMethods = ['open', 'close', 'destroy'];
+
+    $.fn.select2 = function (options) {
+      options = options || {};
+
+      if (typeof options === 'object') {
+        this.each(function () {
+          var instanceOptions = $.extend(true, {}, options);
+
+          var instance = new Select2($(this), instanceOptions);
+        });
+
+        return this;
+      } else if (typeof options === 'string') {
+        var ret;
+        var args = Array.prototype.slice.call(arguments, 1);
+
+        this.each(function () {
+          var instance = Utils.GetData(this, 'select2');
+
+          if (instance == null && window.console && console.error) {
+            console.error(
+              'The select2(\'' + options + '\') method was called on an ' +
+              'element that is not using Select2.'
+            );
+          }
+
+          ret = instance[options].apply(instance, args);
+        });
+
+        // Check if we should be returning `this`
+        if ($.inArray(options, thisMethods) > -1) {
+          return this;
+        }
+
+        return ret;
+      } else {
+        throw new Error('Invalid arguments for Select2: ' + options);
+      }
+    };
+  }
+
+  if ($.fn.select2.defaults == null) {
+    $.fn.select2.defaults = Defaults;
+  }
+
+  return Select2;
+});
+
+  // Return the AMD loader configuration so it can be used outside of this file
+  return {
+    define: S2.define,
+    require: S2.require
+  };
+}());
+
+  // Autoload the jQuery bindings
+  // We know that all of the modules exist above this, so we're safe
+  var select2 = S2.require('jquery.select2');
+
+  // Hold the AMD module references on the jQuery function that was just loaded
+  // This allows Select2 to use the internal loader outside of this file, such
+  // as in the language files.
+  jQuery.fn.select2.amd = S2;
+
+  // Return the Select2 instance for anyone who is importing it.
+  return select2;
+}));
+
+}).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
+},{}],467:[function(require,module,exports){
+(function (global){
+/**
+ * Super simple wysiwyg editor v0.8.8
+ * http://summernote.org/
+ *
+ * summernote.js
+ * Copyright 2013- Alan Hong. and other contributors
+ * summernote may be freely distributed under the MIT license./
+ *
+ * Date: 2017-09-09T11:03Z
+ */
+(function (factory) {
+  /* global define */
+  if (typeof define === 'function' && define.amd) {
+    // AMD. Register as an anonymous module.
+    define(['jquery'], factory);
+  } else if (typeof module === 'object' && module.exports) {
+    // Node/CommonJS
+    module.exports = factory((typeof window !== "undefined" ? window['jQuery'] : typeof global !== "undefined" ? global['jQuery'] : null));
+  } else {
+    // Browser globals
+    factory(window.jQuery);
+  }
+}(function ($) {
+  'use strict';
+
+  var isSupportAmd = typeof define === 'function' && define.amd;
+
+  /**
+   * returns whether font is installed or not.
+   *
+   * @param {String} fontName
+   * @return {Boolean}
+   */
+  var isFontInstalled = function (fontName) {
+    var testFontName = fontName === 'Comic Sans MS' ? 'Courier New' : 'Comic Sans MS';
+    var $tester = $('<div>').css({
+      position: 'absolute',
+      left: '-9999px',
+      top: '-9999px',
+      fontSize: '200px'
+    }).text('mmmmmmmmmwwwwwww').appendTo(document.body);
+
+    var originalWidth = $tester.css('fontFamily', testFontName).width();
+    var width = $tester.css('fontFamily', fontName + ',' + testFontName).width();
+
+    $tester.remove();
+
+    return originalWidth !== width;
+  };
+
+  var userAgent = navigator.userAgent;
+  var isMSIE = /MSIE|Trident/i.test(userAgent);
+  var browserVersion;
+  if (isMSIE) {
+    var matches = /MSIE (\d+[.]\d+)/.exec(userAgent);
+    if (matches) {
+      browserVersion = parseFloat(matches[1]);
+    }
+    matches = /Trident\/.*rv:([0-9]{1,}[\.0-9]{0,})/.exec(userAgent);
+    if (matches) {
+      browserVersion = parseFloat(matches[1]);
+    }
+  }
+
+  var isEdge = /Edge\/\d+/.test(userAgent);
+
+  var hasCodeMirror = !!window.CodeMirror;
+  if (!hasCodeMirror && isSupportAmd) {
+    // Webpack
+    if (typeof __webpack_require__ === 'function') { // jshint ignore:line
+      try {
+        // If CodeMirror can't be resolved, `require.resolve` will throw an
+        // exception and `hasCodeMirror` won't be set to `true`.
+        require.resolve('codemirror');
+        hasCodeMirror = true;
+      } catch (e) {
+        // do nothing
+      }
+    } else if (typeof require !== 'undefined') {
+      // Browserify
+      if (typeof require.resolve !== 'undefined') {
+        try {
+          // If CodeMirror can't be resolved, `require.resolve` will throw an
+          // exception and `hasCodeMirror` won't be set to `true`.
+          require.resolve('codemirror');
+          hasCodeMirror = true;
+        } catch (e) {
+          // do nothing
+        }
+      // Almond/Require
+      } else if (typeof require.specified !== 'undefined') {
+        hasCodeMirror = require.specified('codemirror');
+      }
+    }
+  }
+
+  var isSupportTouch =
+    (('ontouchstart' in window) ||
+     (navigator.MaxTouchPoints > 0) ||
+     (navigator.msMaxTouchPoints > 0));
+
+  /**
+   * @class core.agent
+   *
+   * Object which check platform and agent
+   *
+   * @singleton
+   * @alternateClassName agent
+   */
+  var agent = {
+    isMac: navigator.appVersion.indexOf('Mac') > -1,
+    isMSIE: isMSIE,
+    isEdge: isEdge,
+    isFF: !isEdge && /firefox/i.test(userAgent),
+    isPhantom: /PhantomJS/i.test(userAgent),
+    isWebkit: !isEdge && /webkit/i.test(userAgent),
+    isChrome: !isEdge && /chrome/i.test(userAgent),
+    isSafari: !isEdge && /safari/i.test(userAgent),
+    browserVersion: browserVersion,
+    jqueryVersion: parseFloat($.fn.jquery),
+    isSupportAmd: isSupportAmd,
+    isSupportTouch: isSupportTouch,
+    hasCodeMirror: hasCodeMirror,
+    isFontInstalled: isFontInstalled,
+    isW3CRangeSupport: !!document.createRange
+  };
+
+  /**
+   * @class core.func
+   *
+   * func utils (for high-order func's arg)
+   *
+   * @singleton
+   * @alternateClassName func
+   */
+  var func = (function () {
+    var eq = function (itemA) {
+      return function (itemB) {
+        return itemA === itemB;
+      };
+    };
+
+    var eq2 = function (itemA, itemB) {
+      return itemA === itemB;
+    };
+
+    var peq2 = function (propName) {
+      return function (itemA, itemB) {
+        return itemA[propName] === itemB[propName];
+      };
+    };
+
+    var ok = function () {
+      return true;
+    };
+
+    var fail = function () {
+      return false;
+    };
+
+    var not = function (f) {
+      return function () {
+        return !f.apply(f, arguments);
+      };
+    };
+
+    var and = function (fA, fB) {
+      return function (item) {
+        return fA(item) && fB(item);
+      };
+    };
+
+    var self = function (a) {
+      return a;
+    };
+
+    var invoke = function (obj, method) {
+      return function () {
+        return obj[method].apply(obj, arguments);
+      };
+    };
+
+    var idCounter = 0;
+
+    /**
+     * generate a globally-unique id
+     *
+     * @param {String} [prefix]
+     */
+    var uniqueId = function (prefix) {
+      var id = ++idCounter + '';
+      return prefix ? prefix + id : id;
+    };
+
+    /**
+     * returns bnd (bounds) from rect
+     *
+     * - IE Compatibility Issue: http://goo.gl/sRLOAo
+     * - Scroll Issue: http://goo.gl/sNjUc
+     *
+     * @param {Rect} rect
+     * @return {Object} bounds
+     * @return {Number} bounds.top
+     * @return {Number} bounds.left
+     * @return {Number} bounds.width
+     * @return {Number} bounds.height
+     */
+    var rect2bnd = function (rect) {
+      var $document = $(document);
+      return {
+        top: rect.top + $document.scrollTop(),
+        left: rect.left + $document.scrollLeft(),
+        width: rect.right - rect.left,
+        height: rect.bottom - rect.top
+      };
+    };
+
+    /**
+     * returns a copy of the object where the keys have become the values and the values the keys.
+     * @param {Object} obj
+     * @return {Object}
+     */
+    var invertObject = function (obj) {
+      var inverted = {};
+      for (var key in obj) {
+        if (obj.hasOwnProperty(key)) {
+          inverted[obj[key]] = key;
+        }
+      }
+      return inverted;
+    };
+
+    /**
+     * @param {String} namespace
+     * @param {String} [prefix]
+     * @return {String}
+     */
+    var namespaceToCamel = function (namespace, prefix) {
+      prefix = prefix || '';
+      return prefix + namespace.split('.').map(function (name) {
+        return name.substring(0, 1).toUpperCase() + name.substring(1);
+      }).join('');
+    };
+
+    /**
+     * Returns a function, that, as long as it continues to be invoked, will not
+     * be triggered. The function will be called after it stops being called for
+     * N milliseconds. If `immediate` is passed, trigger the function on the
+     * leading edge, instead of the trailing.
+     * @param {Function} func
+     * @param {Number} wait
+     * @param {Boolean} immediate
+     * @return {Function}
+     */
+    var debounce = function (func, wait, immediate) {
+      var timeout;
+      return function () {
+        var context = this, args = arguments;
+        var later = function () {
+          timeout = null;
+          if (!immediate) {
+            func.apply(context, args);
+          }
+        };
+        var callNow = immediate && !timeout;
+        clearTimeout(timeout);
+        timeout = setTimeout(later, wait);
+        if (callNow) {
+          func.apply(context, args);
+        }
+      };
+    };
+
+    return {
+      eq: eq,
+      eq2: eq2,
+      peq2: peq2,
+      ok: ok,
+      fail: fail,
+      self: self,
+      not: not,
+      and: and,
+      invoke: invoke,
+      uniqueId: uniqueId,
+      rect2bnd: rect2bnd,
+      invertObject: invertObject,
+      namespaceToCamel: namespaceToCamel,
+      debounce: debounce
+    };
+  })();
+
+  /**
+   * @class core.list
+   *
+   * list utils
+   *
+   * @singleton
+   * @alternateClassName list
+   */
+  var list = (function () {
+    /**
+     * returns the first item of an array.
+     *
+     * @param {Array} array
+     */
+    var head = function (array) {
+      return array[0];
+    };
+
+    /**
+     * returns the last item of an array.
+     *
+     * @param {Array} array
+     */
+    var last = function (array) {
+      return array[array.length - 1];
+    };
+
+    /**
+     * returns everything but the last entry of the array.
+     *
+     * @param {Array} array
+     */
+    var initial = function (array) {
+      return array.slice(0, array.length - 1);
+    };
+
+    /**
+     * returns the rest of the items in an array.
+     *
+     * @param {Array} array
+     */
+    var tail = function (array) {
+      return array.slice(1);
+    };
+
+    /**
+     * returns item of array
+     */
+    var find = function (array, pred) {
+      for (var idx = 0, len = array.length; idx < len; idx ++) {
+        var item = array[idx];
+        if (pred(item)) {
+          return item;
+        }
+      }
+    };
+
+    /**
+     * returns true if all of the values in the array pass the predicate truth test.
+     */
+    var all = function (array, pred) {
+      for (var idx = 0, len = array.length; idx < len; idx ++) {
+        if (!pred(array[idx])) {
+          return false;
+        }
+      }
+      return true;
+    };
+
+    /**
+     * returns index of item
+     */
+    var indexOf = function (array, item) {
+      return $.inArray(item, array);
+    };
+
+    /**
+     * returns true if the value is present in the list.
+     */
+    var contains = function (array, item) {
+      return indexOf(array, item) !== -1;
+    };
+
+    /**
+     * get sum from a list
+     *
+     * @param {Array} array - array
+     * @param {Function} fn - iterator
+     */
+    var sum = function (array, fn) {
+      fn = fn || func.self;
+      return array.reduce(function (memo, v) {
+        return memo + fn(v);
+      }, 0);
+    };
+  
+    /**
+     * returns a copy of the collection with array type.
+     * @param {Collection} collection - collection eg) node.childNodes, ...
+     */
+    var from = function (collection) {
+      var result = [], idx = -1, length = collection.length;
+      while (++idx < length) {
+        result[idx] = collection[idx];
+      }
+      return result;
+    };
+
+    /**
+     * returns whether list is empty or not
+     */
+    var isEmpty = function (array) {
+      return !array || !array.length;
+    };
+  
+    /**
+     * cluster elements by predicate function.
+     *
+     * @param {Array} array - array
+     * @param {Function} fn - predicate function for cluster rule
+     * @param {Array[]}
+     */
+    var clusterBy = function (array, fn) {
+      if (!array.length) { return []; }
+      var aTail = tail(array);
+      return aTail.reduce(function (memo, v) {
+        var aLast = last(memo);
+        if (fn(last(aLast), v)) {
+          aLast[aLast.length] = v;
+        } else {
+          memo[memo.length] = [v];
+        }
+        return memo;
+      }, [[head(array)]]);
+    };
+  
+    /**
+     * returns a copy of the array with all false values removed
+     *
+     * @param {Array} array - array
+     * @param {Function} fn - predicate function for cluster rule
+     */
+    var compact = function (array) {
+      var aResult = [];
+      for (var idx = 0, len = array.length; idx < len; idx ++) {
+        if (array[idx]) { aResult.push(array[idx]); }
+      }
+      return aResult;
+    };
+
+    /**
+     * produces a duplicate-free version of the array
+     *
+     * @param {Array} array
+     */
+    var unique = function (array) {
+      var results = [];
+
+      for (var idx = 0, len = array.length; idx < len; idx ++) {
+        if (!contains(results, array[idx])) {
+          results.push(array[idx]);
+        }
+      }
+
+      return results;
+    };
+
+    /**
+     * returns next item.
+     * @param {Array} array
+     */
+    var next = function (array, item) {
+      var idx = indexOf(array, item);
+      if (idx === -1) { return null; }
+
+      return array[idx + 1];
+    };
+
+    /**
+     * returns prev item.
+     * @param {Array} array
+     */
+    var prev = function (array, item) {
+      var idx = indexOf(array, item);
+      if (idx === -1) { return null; }
+
+      return array[idx - 1];
+    };
+
+    return { head: head, last: last, initial: initial, tail: tail,
+             prev: prev, next: next, find: find, contains: contains,
+             all: all, sum: sum, from: from, isEmpty: isEmpty,
+             clusterBy: clusterBy, compact: compact, unique: unique };
+  })();
+
+
+  var NBSP_CHAR = String.fromCharCode(160);
+  var ZERO_WIDTH_NBSP_CHAR = '\ufeff';
+
+  /**
+   * @class core.dom
+   *
+   * Dom functions
+   *
+   * @singleton
+   * @alternateClassName dom
+   */
+  var dom = (function () {
+    /**
+     * @method isEditable
+     *
+     * returns whether node is `note-editable` or not.
+     *
+     * @param {Node} node
+     * @return {Boolean}
+     */
+    var isEditable = function (node) {
+      return node && $(node).hasClass('note-editable');
+    };
+
+    /**
+     * @method isControlSizing
+     *
+     * returns whether node is `note-control-sizing` or not.
+     *
+     * @param {Node} node
+     * @return {Boolean}
+     */
+    var isControlSizing = function (node) {
+      return node && $(node).hasClass('note-control-sizing');
+    };
+
+    /**
+     * @method makePredByNodeName
+     *
+     * returns predicate which judge whether nodeName is same
+     *
+     * @param {String} nodeName
+     * @return {Function}
+     */
+    var makePredByNodeName = function (nodeName) {
+      nodeName = nodeName.toUpperCase();
+      return function (node) {
+        return node && node.nodeName.toUpperCase() === nodeName;
+      };
+    };
+
+    /**
+     * @method isText
+     *
+     *
+     *
+     * @param {Node} node
+     * @return {Boolean} true if node's type is text(3)
+     */
+    var isText = function (node) {
+      return node && node.nodeType === 3;
+    };
+
+    /**
+     * @method isElement
+     *
+     *
+     *
+     * @param {Node} node
+     * @return {Boolean} true if node's type is element(1)
+     */
+    var isElement = function (node) {
+      return node && node.nodeType === 1;
+    };
+
+    /**
+     * ex) br, col, embed, hr, img, input, ...
+     * @see http://www.w3.org/html/wg/drafts/html/master/syntax.html#void-elements
+     */
+    var isVoid = function (node) {
+      return node && /^BR|^IMG|^HR|^IFRAME|^BUTTON|^INPUT/.test(node.nodeName.toUpperCase());
+    };
+
+    var isPara = function (node) {
+      if (isEditable(node)) {
+        return false;
+      }
+
+      // Chrome(v31.0), FF(v25.0.1) use DIV for paragraph
+      return node && /^DIV|^P|^LI|^H[1-7]/.test(node.nodeName.toUpperCase());
+    };
+
+    var isHeading = function (node) {
+      return node && /^H[1-7]/.test(node.nodeName.toUpperCase());
+    };
+
+    var isPre = makePredByNodeName('PRE');
+
+    var isLi = makePredByNodeName('LI');
+
+    var isPurePara = function (node) {
+      return isPara(node) && !isLi(node);
+    };
+
+    var isTable = makePredByNodeName('TABLE');
+
+    var isData = makePredByNodeName('DATA');
+
+    var isInline = function (node) {
+      return !isBodyContainer(node) &&
+             !isList(node) &&
+             !isHr(node) &&
+             !isPara(node) &&
+             !isTable(node) &&
+             !isBlockquote(node) &&
+             !isData(node);
+    };
+
+    var isList = function (node) {
+      return node && /^UL|^OL/.test(node.nodeName.toUpperCase());
+    };
+
+    var isHr = makePredByNodeName('HR');
+
+    var isCell = function (node) {
+      return node && /^TD|^TH/.test(node.nodeName.toUpperCase());
+    };
+
+    var isBlockquote = makePredByNodeName('BLOCKQUOTE');
+
+    var isBodyContainer = function (node) {
+      return isCell(node) || isBlockquote(node) || isEditable(node);
+    };
+
+    var isAnchor = makePredByNodeName('A');
+
+    var isParaInline = function (node) {
+      return isInline(node) && !!ancestor(node, isPara);
+    };
+
+    var isBodyInline = function (node) {
+      return isInline(node) && !ancestor(node, isPara);
+    };
+
+    var isBody = makePredByNodeName('BODY');
+
+    /**
+     * returns whether nodeB is closest sibling of nodeA
+     *
+     * @param {Node} nodeA
+     * @param {Node} nodeB
+     * @return {Boolean}
+     */
+    var isClosestSibling = function (nodeA, nodeB) {
+      return nodeA.nextSibling === nodeB ||
+             nodeA.previousSibling === nodeB;
+    };
+
+    /**
+     * returns array of closest siblings with node
+     *
+     * @param {Node} node
+     * @param {function} [pred] - predicate function
+     * @return {Node[]}
+     */
+    var withClosestSiblings = function (node, pred) {
+      pred = pred || func.ok;
+
+      var siblings = [];
+      if (node.previousSibling && pred(node.previousSibling)) {
+        siblings.push(node.previousSibling);
+      }
+      siblings.push(node);
+      if (node.nextSibling && pred(node.nextSibling)) {
+        siblings.push(node.nextSibling);
+      }
+      return siblings;
+    };
+
+    /**
+     * blank HTML for cursor position
+     * - [workaround] old IE only works with &nbsp;
+     * - [workaround] IE11 and other browser works with bogus br
+     */
+    var blankHTML = agent.isMSIE && agent.browserVersion < 11 ? '&nbsp;' : '<br>';
+
+    /**
+     * @method nodeLength
+     *
+     * returns #text's text size or element's childNodes size
+     *
+     * @param {Node} node
+     */
+    var nodeLength = function (node) {
+      if (isText(node)) {
+        return node.nodeValue.length;
+      }
+      
+      if (node) {
+        return node.childNodes.length;
+      }
+      
+      return 0;
+      
+    };
+
+    /**
+     * returns whether node is empty or not.
+     *
+     * @param {Node} node
+     * @return {Boolean}
+     */
+    var isEmpty = function (node) {
+      var len = nodeLength(node);
+
+      if (len === 0) {
+        return true;
+      } else if (!isText(node) && len === 1 && node.innerHTML === blankHTML) {
+        // ex) <p><br></p>, <span><br></span>
+        return true;
+      } else if (list.all(node.childNodes, isText) && node.innerHTML === '') {
+        // ex) <p></p>, <span></span>
+        return true;
+      }
+
+      return false;
+    };
+
+    /**
+     * padding blankHTML if node is empty (for cursor position)
+     */
+    var paddingBlankHTML = function (node) {
+      if (!isVoid(node) && !nodeLength(node)) {
+        node.innerHTML = blankHTML;
+      }
+    };
+
+    /**
+     * find nearest ancestor predicate hit
+     *
+     * @param {Node} node
+     * @param {Function} pred - predicate function
+     */
+    var ancestor = function (node, pred) {
+      while (node) {
+        if (pred(node)) { return node; }
+        if (isEditable(node)) { break; }
+
+        node = node.parentNode;
+      }
+      return null;
+    };
+
+    /**
+     * find nearest ancestor only single child blood line and predicate hit
+     *
+     * @param {Node} node
+     * @param {Function} pred - predicate function
+     */
+    var singleChildAncestor = function (node, pred) {
+      node = node.parentNode;
+
+      while (node) {
+        if (nodeLength(node) !== 1) { break; }
+        if (pred(node)) { return node; }
+        if (isEditable(node)) { break; }
+
+        node = node.parentNode;
+      }
+      return null;
+    };
+
+    /**
+     * returns new array of ancestor nodes (until predicate hit).
+     *
+     * @param {Node} node
+     * @param {Function} [optional] pred - predicate function
+     */
+    var listAncestor = function (node, pred) {
+      pred = pred || func.fail;
+
+      var ancestors = [];
+      ancestor(node, function (el) {
+        if (!isEditable(el)) {
+          ancestors.push(el);
+        }
+
+        return pred(el);
+      });
+      return ancestors;
+    };
+
+    /**
+     * find farthest ancestor predicate hit
+     */
+    var lastAncestor = function (node, pred) {
+      var ancestors = listAncestor(node);
+      return list.last(ancestors.filter(pred));
+    };
+
+    /**
+     * returns common ancestor node between two nodes.
+     *
+     * @param {Node} nodeA
+     * @param {Node} nodeB
+     */
+    var commonAncestor = function (nodeA, nodeB) {
+      var ancestors = listAncestor(nodeA);
+      for (var n = nodeB; n; n = n.parentNode) {
+        if ($.inArray(n, ancestors) > -1) { return n; }
+      }
+      return null; // difference document area
+    };
+
+    /**
+     * listing all previous siblings (until predicate hit).
+     *
+     * @param {Node} node
+     * @param {Function} [optional] pred - predicate function
+     */
+    var listPrev = function (node, pred) {
+      pred = pred || func.fail;
+
+      var nodes = [];
+      while (node) {
+        if (pred(node)) { break; }
+        nodes.push(node);
+        node = node.previousSibling;
+      }
+      return nodes;
+    };
+
+    /**
+     * listing next siblings (until predicate hit).
+     *
+     * @param {Node} node
+     * @param {Function} [pred] - predicate function
+     */
+    var listNext = function (node, pred) {
+      pred = pred || func.fail;
+
+      var nodes = [];
+      while (node) {
+        if (pred(node)) { break; }
+        nodes.push(node);
+        node = node.nextSibling;
+      }
+      return nodes;
+    };
+
+    /**
+     * listing descendant nodes
+     *
+     * @param {Node} node
+     * @param {Function} [pred] - predicate function
+     */
+    var listDescendant = function (node, pred) {
+      var descendants = [];
+      pred = pred || func.ok;
+
+      // start DFS(depth first search) with node
+      (function fnWalk(current) {
+        if (node !== current && pred(current)) {
+          descendants.push(current);
+        }
+        for (var idx = 0, len = current.childNodes.length; idx < len; idx++) {
+          fnWalk(current.childNodes[idx]);
+        }
+      })(node);
+
+      return descendants;
+    };
+
+    /**
+     * wrap node with new tag.
+     *
+     * @param {Node} node
+     * @param {Node} tagName of wrapper
+     * @return {Node} - wrapper
+     */
+    var wrap = function (node, wrapperName) {
+      var parent = node.parentNode;
+      var wrapper = $('<' + wrapperName + '>')[0];
+
+      parent.insertBefore(wrapper, node);
+      wrapper.appendChild(node);
+
+      return wrapper;
+    };
+
+    /**
+     * insert node after preceding
+     *
+     * @param {Node} node
+     * @param {Node} preceding - predicate function
+     */
+    var insertAfter = function (node, preceding) {
+      var next = preceding.nextSibling, parent = preceding.parentNode;
+      if (next) {
+        parent.insertBefore(node, next);
+      } else {
+        parent.appendChild(node);
+      }
+      return node;
+    };
+
+    /**
+     * append elements.
+     *
+     * @param {Node} node
+     * @param {Collection} aChild
+     */
+    var appendChildNodes = function (node, aChild) {
+      $.each(aChild, function (idx, child) {
+        node.appendChild(child);
+      });
+      return node;
+    };
+
+    /**
+     * returns whether boundaryPoint is left edge or not.
+     *
+     * @param {BoundaryPoint} point
+     * @return {Boolean}
+     */
+    var isLeftEdgePoint = function (point) {
+      return point.offset === 0;
+    };
+
+    /**
+     * returns whether boundaryPoint is right edge or not.
+     *
+     * @param {BoundaryPoint} point
+     * @return {Boolean}
+     */
+    var isRightEdgePoint = function (point) {
+      return point.offset === nodeLength(point.node);
+    };
+
+    /**
+     * returns whether boundaryPoint is edge or not.
+     *
+     * @param {BoundaryPoint} point
+     * @return {Boolean}
+     */
+    var isEdgePoint = function (point) {
+      return isLeftEdgePoint(point) || isRightEdgePoint(point);
+    };
+
+    /**
+     * returns whether node is left edge of ancestor or not.
+     *
+     * @param {Node} node
+     * @param {Node} ancestor
+     * @return {Boolean}
+     */
+    var isLeftEdgeOf = function (node, ancestor) {
+      while (node && node !== ancestor) {
+        if (position(node) !== 0) {
+          return false;
+        }
+        node = node.parentNode;
+      }
+
+      return true;
+    };
+
+    /**
+     * returns whether node is right edge of ancestor or not.
+     *
+     * @param {Node} node
+     * @param {Node} ancestor
+     * @return {Boolean}
+     */
+    var isRightEdgeOf = function (node, ancestor) {
+      if (!ancestor) {
+        return false;
+      }
+      while (node && node !== ancestor) {
+        if (position(node) !== nodeLength(node.parentNode) - 1) {
+          return false;
+        }
+        node = node.parentNode;
+      }
+
+      return true;
+    };
+
+    /**
+     * returns whether point is left edge of ancestor or not.
+     * @param {BoundaryPoint} point
+     * @param {Node} ancestor
+     * @return {Boolean}
+     */
+    var isLeftEdgePointOf = function (point, ancestor) {
+      return isLeftEdgePoint(point) && isLeftEdgeOf(point.node, ancestor);
+    };
+
+    /**
+     * returns whether point is right edge of ancestor or not.
+     * @param {BoundaryPoint} point
+     * @param {Node} ancestor
+     * @return {Boolean}
+     */
+    var isRightEdgePointOf = function (point, ancestor) {
+      return isRightEdgePoint(point) && isRightEdgeOf(point.node, ancestor);
+    };
+
+    /**
+     * returns offset from parent.
+     *
+     * @param {Node} node
+     */
+    var position = function (node) {
+      var offset = 0;
+      while ((node = node.previousSibling)) {
+        offset += 1;
+      }
+      return offset;
+    };
+
+    var hasChildren = function (node) {
+      return !!(node && node.childNodes && node.childNodes.length);
+    };
+
+    /**
+     * returns previous boundaryPoint
+     *
+     * @param {BoundaryPoint} point
+     * @param {Boolean} isSkipInnerOffset
+     * @return {BoundaryPoint}
+     */
+    var prevPoint = function (point, isSkipInnerOffset) {
+      var node, offset;
+
+      if (point.offset === 0) {
+        if (isEditable(point.node)) {
+          return null;
+        }
+
+        node = point.node.parentNode;
+        offset = position(point.node);
+      } else if (hasChildren(point.node)) {
+        node = point.node.childNodes[point.offset - 1];
+        offset = nodeLength(node);
+      } else {
+        node = point.node;
+        offset = isSkipInnerOffset ? 0 : point.offset - 1;
+      }
+
+      return {
+        node: node,
+        offset: offset
+      };
+    };
+
+    /**
+     * returns next boundaryPoint
+     *
+     * @param {BoundaryPoint} point
+     * @param {Boolean} isSkipInnerOffset
+     * @return {BoundaryPoint}
+     */
+    var nextPoint = function (point, isSkipInnerOffset) {
+      var node, offset;
+
+      if (nodeLength(point.node) === point.offset) {
+        if (isEditable(point.node)) {
+          return null;
+        }
+
+        node = point.node.parentNode;
+        offset = position(point.node) + 1;
+      } else if (hasChildren(point.node)) {
+        node = point.node.childNodes[point.offset];
+        offset = 0;
+      } else {
+        node = point.node;
+        offset = isSkipInnerOffset ? nodeLength(point.node) : point.offset + 1;
+      }
+
+      return {
+        node: node,
+        offset: offset
+      };
+    };
+
+    /**
+     * returns whether pointA and pointB is same or not.
+     *
+     * @param {BoundaryPoint} pointA
+     * @param {BoundaryPoint} pointB
+     * @return {Boolean}
+     */
+    var isSamePoint = function (pointA, pointB) {
+      return pointA.node === pointB.node && pointA.offset === pointB.offset;
+    };
+
+    /**
+     * returns whether point is visible (can set cursor) or not.
+     *
+     * @param {BoundaryPoint} point
+     * @return {Boolean}
+     */
+    var isVisiblePoint = function (point) {
+      if (isText(point.node) || !hasChildren(point.node) || isEmpty(point.node)) {
+        return true;
+      }
+
+      var leftNode = point.node.childNodes[point.offset - 1];
+      var rightNode = point.node.childNodes[point.offset];
+      if ((!leftNode || isVoid(leftNode)) && (!rightNode || isVoid(rightNode))) {
+        return true;
+      }
+
+      return false;
+    };
+
+    /**
+     * @method prevPointUtil
+     *
+     * @param {BoundaryPoint} point
+     * @param {Function} pred
+     * @return {BoundaryPoint}
+     */
+    var prevPointUntil = function (point, pred) {
+      while (point) {
+        if (pred(point)) {
+          return point;
+        }
+
+        point = prevPoint(point);
+      }
+
+      return null;
+    };
+
+    /**
+     * @method nextPointUntil
+     *
+     * @param {BoundaryPoint} point
+     * @param {Function} pred
+     * @return {BoundaryPoint}
+     */
+    var nextPointUntil = function (point, pred) {
+      while (point) {
+        if (pred(point)) {
+          return point;
+        }
+
+        point = nextPoint(point);
+      }
+
+      return null;
+    };
+
+    /**
+     * returns whether point has character or not.
+     *
+     * @param {Point} point
+     * @return {Boolean}
+     */
+    var isCharPoint = function (point) {
+      if (!isText(point.node)) {
+        return false;
+      }
+
+      var ch = point.node.nodeValue.charAt(point.offset - 1);
+      return ch && (ch !== ' ' && ch !== NBSP_CHAR);
+    };
+
+    /**
+     * @method walkPoint
+     *
+     * @param {BoundaryPoint} startPoint
+     * @param {BoundaryPoint} endPoint
+     * @param {Function} handler
+     * @param {Boolean} isSkipInnerOffset
+     */
+    var walkPoint = function (startPoint, endPoint, handler, isSkipInnerOffset) {
+      var point = startPoint;
+
+      while (point) {
+        handler(point);
+
+        if (isSamePoint(point, endPoint)) {
+          break;
+        }
+
+        var isSkipOffset = isSkipInnerOffset &&
+                           startPoint.node !== point.node &&
+                           endPoint.node !== point.node;
+        point = nextPoint(point, isSkipOffset);
+      }
+    };
+
+    /**
+     * @method makeOffsetPath
+     *
+     * return offsetPath(array of offset) from ancestor
+     *
+     * @param {Node} ancestor - ancestor node
+     * @param {Node} node
+     */
+    var makeOffsetPath = function (ancestor, node) {
+      var ancestors = listAncestor(node, func.eq(ancestor));
+      return ancestors.map(position).reverse();
+    };
+
+    /**
+     * @method fromOffsetPath
+     *
+     * return element from offsetPath(array of offset)
+     *
+     * @param {Node} ancestor - ancestor node
+     * @param {array} offsets - offsetPath
+     */
+    var fromOffsetPath = function (ancestor, offsets) {
+      var current = ancestor;
+      for (var i = 0, len = offsets.length; i < len; i++) {
+        if (current.childNodes.length <= offsets[i]) {
+          current = current.childNodes[current.childNodes.length - 1];
+        } else {
+          current = current.childNodes[offsets[i]];
+        }
+      }
+      return current;
+    };
+
+    /**
+     * @method splitNode
+     *
+     * split element or #text
+     *
+     * @param {BoundaryPoint} point
+     * @param {Object} [options]
+     * @param {Boolean} [options.isSkipPaddingBlankHTML] - default: false
+     * @param {Boolean} [options.isNotSplitEdgePoint] - default: false
+     * @return {Node} right node of boundaryPoint
+     */
+    var splitNode = function (point, options) {
+      var isSkipPaddingBlankHTML = options && options.isSkipPaddingBlankHTML;
+      var isNotSplitEdgePoint = options && options.isNotSplitEdgePoint;
+
+      // edge case
+      if (isEdgePoint(point) && (isText(point.node) || isNotSplitEdgePoint)) {
+        if (isLeftEdgePoint(point)) {
+          return point.node;
+        } else if (isRightEdgePoint(point)) {
+          return point.node.nextSibling;
+        }
+      }
+
+      // split #text
+      if (isText(point.node)) {
+        return point.node.splitText(point.offset);
+      } else {
+        var childNode = point.node.childNodes[point.offset];
+        var clone = insertAfter(point.node.cloneNode(false), point.node);
+        appendChildNodes(clone, listNext(childNode));
+
+        if (!isSkipPaddingBlankHTML) {
+          paddingBlankHTML(point.node);
+          paddingBlankHTML(clone);
+        }
+
+        return clone;
+      }
+    };
+
+    /**
+     * @method splitTree
+     *
+     * split tree by point
+     *
+     * @param {Node} root - split root
+     * @param {BoundaryPoint} point
+     * @param {Object} [options]
+     * @param {Boolean} [options.isSkipPaddingBlankHTML] - default: false
+     * @param {Boolean} [options.isNotSplitEdgePoint] - default: false
+     * @return {Node} right node of boundaryPoint
+     */
+    var splitTree = function (root, point, options) {
+      // ex) [#text, <span>, <p>]
+      var ancestors = listAncestor(point.node, func.eq(root));
+
+      if (!ancestors.length) {
+        return null;
+      } else if (ancestors.length === 1) {
+        return splitNode(point, options);
+      }
+
+      return ancestors.reduce(function (node, parent) {
+        if (node === point.node) {
+          node = splitNode(point, options);
+        }
+
+        return splitNode({
+          node: parent,
+          offset: node ? dom.position(node) : nodeLength(parent)
+        }, options);
+      });
+    };
+
+    /**
+     * split point
+     *
+     * @param {Point} point
+     * @param {Boolean} isInline
+     * @return {Object}
+     */
+    var splitPoint = function (point, isInline) {
+      // find splitRoot, container
+      //  - inline: splitRoot is a child of paragraph
+      //  - block: splitRoot is a child of bodyContainer
+      var pred = isInline ? isPara : isBodyContainer;
+      var ancestors = listAncestor(point.node, pred);
+      var topAncestor = list.last(ancestors) || point.node;
+
+      var splitRoot, container;
+      if (pred(topAncestor)) {
+        splitRoot = ancestors[ancestors.length - 2];
+        container = topAncestor;
+      } else {
+        splitRoot = topAncestor;
+        container = splitRoot.parentNode;
+      }
+
+      // if splitRoot is exists, split with splitTree
+      var pivot = splitRoot && splitTree(splitRoot, point, {
+        isSkipPaddingBlankHTML: isInline,
+        isNotSplitEdgePoint: isInline
+      });
+
+      // if container is point.node, find pivot with point.offset
+      if (!pivot && container === point.node) {
+        pivot = point.node.childNodes[point.offset];
+      }
+
+      return {
+        rightNode: pivot,
+        container: container
+      };
+    };
+
+    var create = function (nodeName) {
+      return document.createElement(nodeName);
+    };
+
+    var createText = function (text) {
+      return document.createTextNode(text);
+    };
+
+    /**
+     * @method remove
+     *
+     * remove node, (isRemoveChild: remove child or not)
+     *
+     * @param {Node} node
+     * @param {Boolean} isRemoveChild
+     */
+    var remove = function (node, isRemoveChild) {
+      if (!node || !node.parentNode) { return; }
+      if (node.removeNode) { return node.removeNode(isRemoveChild); }
+
+      var parent = node.parentNode;
+      if (!isRemoveChild) {
+        var nodes = [];
+        var i, len;
+        for (i = 0, len = node.childNodes.length; i < len; i++) {
+          nodes.push(node.childNodes[i]);
+        }
+
+        for (i = 0, len = nodes.length; i < len; i++) {
+          parent.insertBefore(nodes[i], node);
+        }
+      }
+
+      parent.removeChild(node);
+    };
+
+    /**
+     * @method removeWhile
+     *
+     * @param {Node} node
+     * @param {Function} pred
+     */
+    var removeWhile = function (node, pred) {
+      while (node) {
+        if (isEditable(node) || !pred(node)) {
+          break;
+        }
+
+        var parent = node.parentNode;
+        remove(node);
+        node = parent;
+      }
+    };
+
+    /**
+     * @method replace
+     *
+     * replace node with provided nodeName
+     *
+     * @param {Node} node
+     * @param {String} nodeName
+     * @return {Node} - new node
+     */
+    var replace = function (node, nodeName) {
+      if (node.nodeName.toUpperCase() === nodeName.toUpperCase()) {
+        return node;
+      }
+
+      var newNode = create(nodeName);
+
+      if (node.style.cssText) {
+        newNode.style.cssText = node.style.cssText;
+      }
+
+      appendChildNodes(newNode, list.from(node.childNodes));
+      insertAfter(newNode, node);
+      remove(node);
+
+      return newNode;
+    };
+
+    var isTextarea = makePredByNodeName('TEXTAREA');
+
+    /**
+     * @param {jQuery} $node
+     * @param {Boolean} [stripLinebreaks] - default: false
+     */
+    var value = function ($node, stripLinebreaks) {
+      var val = isTextarea($node[0]) ? $node.val() : $node.html();
+      if (stripLinebreaks) {
+        return val.replace(/[\n\r]/g, '');
+      }
+      return val;
+    };
+
+    /**
+     * @method html
+     *
+     * get the HTML contents of node
+     *
+     * @param {jQuery} $node
+     * @param {Boolean} [isNewlineOnBlock]
+     */
+    var html = function ($node, isNewlineOnBlock) {
+      var markup = value($node);
+
+      if (isNewlineOnBlock) {
+        var regexTag = /<(\/?)(\b(?!!)[^>\s]*)(.*?)(\s*\/?>)/g;
+        markup = markup.replace(regexTag, function (match, endSlash, name) {
+          name = name.toUpperCase();
+          var isEndOfInlineContainer = /^DIV|^TD|^TH|^P|^LI|^H[1-7]/.test(name) &&
+                                       !!endSlash;
+          var isBlockNode = /^BLOCKQUOTE|^TABLE|^TBODY|^TR|^HR|^UL|^OL/.test(name);
+
+          return match + ((isEndOfInlineContainer || isBlockNode) ? '\n' : '');
+        });
+        markup = $.trim(markup);
+      }
+
+      return markup;
+    };
+
+    var posFromPlaceholder = function (placeholder) {
+      var $placeholder = $(placeholder);
+      var pos = $placeholder.offset();
+      var height = $placeholder.outerHeight(true); // include margin
+
+      return {
+        left: pos.left,
+        top: pos.top + height
+      };
+    };
+
+    var attachEvents = function ($node, events) {
+      Object.keys(events).forEach(function (key) {
+        $node.on(key, events[key]);
+      });
+    };
+
+    var detachEvents = function ($node, events) {
+      Object.keys(events).forEach(function (key) {
+        $node.off(key, events[key]);
+      });
+    };
+
+    /**
+     * @method isCustomStyleTag
+     *
+     * assert if a node contains a "note-styletag" class,
+     * which implies that's a custom-made style tag node
+     *
+     * @param {Node} an HTML DOM node
+     */
+    var isCustomStyleTag = function (node) {
+      return node && !dom.isText(node) && list.contains(node.classList, 'note-styletag');
+    };
+
+    return {
+      /** @property {String} NBSP_CHAR */
+      NBSP_CHAR: NBSP_CHAR,
+      /** @property {String} ZERO_WIDTH_NBSP_CHAR */
+      ZERO_WIDTH_NBSP_CHAR: ZERO_WIDTH_NBSP_CHAR,
+      /** @property {String} blank */
+      blank: blankHTML,
+      /** @property {String} emptyPara */
+      emptyPara: '<p>' + blankHTML + '</p>',
+      makePredByNodeName: makePredByNodeName,
+      isEditable: isEditable,
+      isControlSizing: isControlSizing,
+      isText: isText,
+      isElement: isElement,
+      isVoid: isVoid,
+      isPara: isPara,
+      isPurePara: isPurePara,
+      isHeading: isHeading,
+      isInline: isInline,
+      isBlock: func.not(isInline),
+      isBodyInline: isBodyInline,
+      isBody: isBody,
+      isParaInline: isParaInline,
+      isPre: isPre,
+      isList: isList,
+      isTable: isTable,
+      isData: isData,
+      isCell: isCell,
+      isBlockquote: isBlockquote,
+      isBodyContainer: isBodyContainer,
+      isAnchor: isAnchor,
+      isDiv: makePredByNodeName('DIV'),
+      isLi: isLi,
+      isBR: makePredByNodeName('BR'),
+      isSpan: makePredByNodeName('SPAN'),
+      isB: makePredByNodeName('B'),
+      isU: makePredByNodeName('U'),
+      isS: makePredByNodeName('S'),
+      isI: makePredByNodeName('I'),
+      isImg: makePredByNodeName('IMG'),
+      isTextarea: isTextarea,
+      isEmpty: isEmpty,
+      isEmptyAnchor: func.and(isAnchor, isEmpty),
+      isClosestSibling: isClosestSibling,
+      withClosestSiblings: withClosestSiblings,
+      nodeLength: nodeLength,
+      isLeftEdgePoint: isLeftEdgePoint,
+      isRightEdgePoint: isRightEdgePoint,
+      isEdgePoint: isEdgePoint,
+      isLeftEdgeOf: isLeftEdgeOf,
+      isRightEdgeOf: isRightEdgeOf,
+      isLeftEdgePointOf: isLeftEdgePointOf,
+      isRightEdgePointOf: isRightEdgePointOf,
+      prevPoint: prevPoint,
+      nextPoint: nextPoint,
+      isSamePoint: isSamePoint,
+      isVisiblePoint: isVisiblePoint,
+      prevPointUntil: prevPointUntil,
+      nextPointUntil: nextPointUntil,
+      isCharPoint: isCharPoint,
+      walkPoint: walkPoint,
+      ancestor: ancestor,
+      singleChildAncestor: singleChildAncestor,
+      listAncestor: listAncestor,
+      lastAncestor: lastAncestor,
+      listNext: listNext,
+      listPrev: listPrev,
+      listDescendant: listDescendant,
+      commonAncestor: commonAncestor,
+      wrap: wrap,
+      insertAfter: insertAfter,
+      appendChildNodes: appendChildNodes,
+      position: position,
+      hasChildren: hasChildren,
+      makeOffsetPath: makeOffsetPath,
+      fromOffsetPath: fromOffsetPath,
+      splitTree: splitTree,
+      splitPoint: splitPoint,
+      create: create,
+      createText: createText,
+      remove: remove,
+      removeWhile: removeWhile,
+      replace: replace,
+      html: html,
+      value: value,
+      posFromPlaceholder: posFromPlaceholder,
+      attachEvents: attachEvents,
+      detachEvents: detachEvents,
+      isCustomStyleTag: isCustomStyleTag
+    };
+  })();
+
+  /**
+   * @param {jQuery} $note
+   * @param {Object} options
+   * @return {Context}
+   */
+  var Context = function ($note, options) {
+    var self = this;
+
+    var ui = $.summernote.ui;
+    this.memos = {};
+    this.modules = {};
+    this.layoutInfo = {};
+    this.options = options;
+
+    /**
+     * create layout and initialize modules and other resources
+     */
+    this.initialize = function () {
+      this.layoutInfo = ui.createLayout($note, options);
+      this._initialize();
+      $note.hide();
+      return this;
+    };
+
+    /**
+     * destroy modules and other resources and remove layout
+     */
+    this.destroy = function () {
+      this._destroy();
+      $note.removeData('summernote');
+      ui.removeLayout($note, this.layoutInfo);
+    };
+
+    /**
+     * destory modules and other resources and initialize it again
+     */
+    this.reset = function () {
+      var disabled = self.isDisabled();
+      this.code(dom.emptyPara);
+      this._destroy();
+      this._initialize();
+
+      if (disabled) {
+        self.disable();
+      }
+    };
+
+    this._initialize = function () {
+      // add optional buttons
+      var buttons = $.extend({}, this.options.buttons);
+      Object.keys(buttons).forEach(function (key) {
+        self.memo('button.' + key, buttons[key]);
+      });
+
+      var modules = $.extend({}, this.options.modules, $.summernote.plugins || {});
+
+      // add and initialize modules
+      Object.keys(modules).forEach(function (key) {
+        self.module(key, modules[key], true);
+      });
+
+      Object.keys(this.modules).forEach(function (key) {
+        self.initializeModule(key);
+      });
+    };
+
+    this._destroy = function () {
+      // destroy modules with reversed order
+      Object.keys(this.modules).reverse().forEach(function (key) {
+        self.removeModule(key);
+      });
+
+      Object.keys(this.memos).forEach(function (key) {
+        self.removeMemo(key);
+      });
+      // trigger custom onDestroy callback
+      this.triggerEvent('destroy', this);
+    };
+
+    this.code = function (html) {
+      var isActivated = this.invoke('codeview.isActivated');
+
+      if (html === undefined) {
+        this.invoke('codeview.sync');
+        return isActivated ? this.layoutInfo.codable.val() : this.layoutInfo.editable.html();
+      } else {
+        if (isActivated) {
+          this.layoutInfo.codable.val(html);
+        } else {
+          this.layoutInfo.editable.html(html);
+        }
+        $note.val(html);
+        this.triggerEvent('change', html);
+      }
+    };
+
+    this.isDisabled = function () {
+      return this.layoutInfo.editable.attr('contenteditable') === 'false';
+    };
+
+    this.enable = function () {
+      this.layoutInfo.editable.attr('contenteditable', true);
+      this.invoke('toolbar.activate', true);
+      this.triggerEvent('disable', false);
+    };
+
+    this.disable = function () {
+      // close codeview if codeview is opend
+      if (this.invoke('codeview.isActivated')) {
+        this.invoke('codeview.deactivate');
+      }
+      this.layoutInfo.editable.attr('contenteditable', false);
+      this.invoke('toolbar.deactivate', true);
+
+      this.triggerEvent('disable', true);
+    };
+
+    this.triggerEvent = function () {
+      var namespace = list.head(arguments);
+      var args = list.tail(list.from(arguments));
+
+      var callback = this.options.callbacks[func.namespaceToCamel(namespace, 'on')];
+      if (callback) {
+        callback.apply($note[0], args);
+      }
+      $note.trigger('summernote.' + namespace, args);
+    };
+
+    this.initializeModule = function (key) {
+      var module = this.modules[key];
+      module.shouldInitialize = module.shouldInitialize || func.ok;
+      if (!module.shouldInitialize()) {
+        return;
+      }
+
+      // initialize module
+      if (module.initialize) {
+        module.initialize();
+      }
+
+      // attach events
+      if (module.events) {
+        dom.attachEvents($note, module.events);
+      }
+    };
+
+    this.module = function (key, ModuleClass, withoutIntialize) {
+      if (arguments.length === 1) {
+        return this.modules[key];
+      }
+
+      this.modules[key] = new ModuleClass(this);
+
+      if (!withoutIntialize) {
+        this.initializeModule(key);
+      }
+    };
+
+    this.removeModule = function (key) {
+      var module = this.modules[key];
+      if (module.shouldInitialize()) {
+        if (module.events) {
+          dom.detachEvents($note, module.events);
+        }
+
+        if (module.destroy) {
+          module.destroy();
+        }
+      }
+
+      delete this.modules[key];
+    };
+
+    this.memo = function (key, obj) {
+      if (arguments.length === 1) {
+        return this.memos[key];
+      }
+      this.memos[key] = obj;
+    };
+
+    this.removeMemo = function (key) {
+      if (this.memos[key] && this.memos[key].destroy) {
+        this.memos[key].destroy();
+      }
+
+      delete this.memos[key];
+    };
+
+    /**
+     *Some buttons need to change their visual style immediately once they get pressed
+     */
+    this.createInvokeHandlerAndUpdateState = function (namespace, value) {
+      return function (event) {
+        self.createInvokeHandler(namespace, value)(event);
+        self.invoke('buttons.updateCurrentStyle');
+      };
+    };
+
+    this.createInvokeHandler = function (namespace, value) {
+      return function (event) {
+        event.preventDefault();
+        var $target = $(event.target);
+        self.invoke(namespace, value || $target.closest('[data-value]').data('value'), $target);
+      };
+    };
+
+    this.invoke = function () {
+      var namespace = list.head(arguments);
+      var args = list.tail(list.from(arguments));
+
+      var splits = namespace.split('.');
+      var hasSeparator = splits.length > 1;
+      var moduleName = hasSeparator && list.head(splits);
+      var methodName = hasSeparator ? list.last(splits) : list.head(splits);
+
+      var module = this.modules[moduleName || 'editor'];
+      if (!moduleName && this[methodName]) {
+        return this[methodName].apply(this, args);
+      } else if (module && module[methodName] && module.shouldInitialize()) {
+        return module[methodName].apply(module, args);
+      }
+    };
+
+    return this.initialize();
+  };
+
+  $.fn.extend({
+    /**
+     * Summernote API
+     *
+     * @param {Object|String}
+     * @return {this}
+     */
+    summernote: function () {
+      var type = $.type(list.head(arguments));
+      var isExternalAPICalled = type === 'string';
+      var hasInitOptions = type === 'object';
+
+      var options = hasInitOptions ? list.head(arguments) : {};
+
+      options = $.extend({}, $.summernote.options, options);
+
+      // Update options
+      options.langInfo = $.extend(true, {}, $.summernote.lang['en-US'], $.summernote.lang[options.lang]);
+      options.icons = $.extend(true, {}, $.summernote.options.icons, options.icons);
+      options.tooltip = options.tooltip === 'auto' ? !agent.isSupportTouch : options.tooltip;
+
+      this.each(function (idx, note) {
+        var $note = $(note);
+        if (!$note.data('summernote')) {
+          var context = new Context($note, options);
+          $note.data('summernote', context);
+          $note.data('summernote').triggerEvent('init', context.layoutInfo);
+        }
+      });
+
+      var $note = this.first();
+      if ($note.length) {
+        var context = $note.data('summernote');
+        if (isExternalAPICalled) {
+          return context.invoke.apply(context, list.from(arguments));
+        } else if (options.focus) {
+          context.invoke('editor.focus');
+        }
+      }
+
+      return this;
+    }
+  });
+
+
+  var Renderer = function (markup, children, options, callback) {
+    this.render = function ($parent) {
+      var $node = $(markup);
+
+      if (options && options.contents) {
+        $node.html(options.contents);
+      }
+
+      if (options && options.className) {
+        $node.addClass(options.className);
+      }
+
+      if (options && options.data) {
+        $.each(options.data, function (k, v) {
+          $node.attr('data-' + k, v);
+        });
+      }
+
+      if (options && options.click) {
+        $node.on('click', options.click);
+      }
+
+      if (children) {
+        var $container = $node.find('.note-children-container');
+        children.forEach(function (child) {
+          child.render($container.length ? $container : $node);
+        });
+      }
+
+      if (callback) {
+        callback($node, options);
+      }
+
+      if (options && options.callback) {
+        options.callback($node);
+      }
+
+      if ($parent) {
+        $parent.append($node);
+      }
+
+      return $node;
+    };
+  };
+
+  var renderer = {
+    create: function (markup, callback) {
+      return function () {
+        var children = $.isArray(arguments[0]) ? arguments[0] : [];
+        var options = typeof arguments[1] === 'object' ? arguments[1] : arguments[0];
+        if (options && options.children) {
+          children = options.children;
+        }
+        return new Renderer(markup, children, options, callback);
+      };
+    }
+  };
+
+  var editor = renderer.create('<div class="note-editor note-frame panel panel-default"/>');
+  var toolbar = renderer.create('<div class="note-toolbar panel-heading"/>');
+  var editingArea = renderer.create('<div class="note-editing-area"/>');
+  var codable = renderer.create('<textarea class="note-codable"/>');
+  var editable = renderer.create('<div class="note-editable panel-body" contentEditable="true"/>');
+  var statusbar = renderer.create([
+    '<div class="note-statusbar">',
+    '  <div class="note-resizebar">',
+    '    <div class="note-icon-bar"/>',
+    '    <div class="note-icon-bar"/>',
+    '    <div class="note-icon-bar"/>',
+    '  </div>',
+    '</div>'
+  ].join(''));
+
+  var airEditor = renderer.create('<div class="note-editor"/>');
+  var airEditable = renderer.create('<div class="note-editable" contentEditable="true"/>');
+
+  var buttonGroup = renderer.create('<div class="note-btn-group btn-group">');
+
+  var dropdown = renderer.create('<div class="dropdown-menu">', function ($node, options) {
+    var markup = $.isArray(options.items) ? options.items.map(function (item) {
+      var value = (typeof item === 'string') ? item : (item.value || '');
+      var content = options.template ? options.template(item) : item;
+      var option = (typeof item === 'object') ? item.option : undefined;
+
+      var dataValue = 'data-value="' + value + '"';
+      var dataOption = (option !== undefined) ? ' data-option="' + option + '"' : '';
+      return '<li><a href="#" ' + (dataValue + dataOption) + '>' + content + '</a></li>';
+    }).join('') : options.items;
+
+    $node.html(markup);
+  });
+
+  var dropdownButtonContents = function (contents, options) {
+    return contents + ' ' + icon(options.icons.caret, 'span');
+  };
+
+  var dropdownCheck = renderer.create('<div class="dropdown-menu note-check">', function ($node, options) {
+    var markup = $.isArray(options.items) ? options.items.map(function (item) {
+      var value = (typeof item === 'string') ? item : (item.value || '');
+      var content = options.template ? options.template(item) : item;
+      return '<li><a href="#" data-value="' + value + '">' + icon(options.checkClassName) + ' ' + content + '</a></li>';
+    }).join('') : options.items;
+    $node.html(markup);
+  });
+
+  var palette = renderer.create('<div class="note-color-palette"/>', function ($node, options) {
+    var contents = [];
+    for (var row = 0, rowSize = options.colors.length; row < rowSize; row++) {
+      var eventName = options.eventName;
+      var colors = options.colors[row];
+      var buttons = [];
+      for (var col = 0, colSize = colors.length; col < colSize; col++) {
+        var color = colors[col];
+        buttons.push([
+          '<button type="button" class="note-color-btn"',
+          'style="background-color:', color, '" ',
+          'data-event="', eventName, '" ',
+          'data-value="', color, '" ',
+          'title="', color, '" ',
+          'data-toggle="button" tabindex="-1"></button>'
+        ].join(''));
+      }
+      contents.push('<div class="note-color-row">' + buttons.join('') + '</div>');
+    }
+    $node.html(contents.join(''));
+
+    if (options.tooltip) {
+      $node.find('.note-color-btn').tooltip({
+        container: 'body',
+        trigger: 'hover',
+        placement: 'bottom'
+      });
+    }
+  });
+
+  var dialog = renderer.create('<div class="modal" aria-hidden="false" tabindex="-1"/>', function ($node, options) {
+    if (options.fade) {
+      $node.addClass('fade');
+    }
+    $node.html([
+      '<div class="modal-dialog">',
+      '  <div class="modal-content">',
+      (options.title ?
+      '    <div class="modal-header">' +
+      '      <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>' +
+      '      <h4 class="modal-title">' + options.title + '</h4>' +
+      '    </div>' : ''
+      ),
+      '    <div class="modal-body">' + options.body + '</div>',
+      (options.footer ?
+      '    <div class="modal-footer">' + options.footer + '</div>' : ''
+      ),
+      '  </div>',
+      '</div>'
+    ].join(''));
+  });
+
+  var popover = renderer.create([
+    '<div class="note-popover popover in">',
+    '  <div class="arrow"/>',
+    '  <div class="popover-content note-children-container"/>',
+    '</div>'
+  ].join(''), function ($node, options) {
+    var direction = typeof options.direction !== 'undefined' ? options.direction : 'bottom';
+
+    $node.addClass(direction);
+
+    if (options.hideArrow) {
+      $node.find('.arrow').hide();
+    }
+  });
+
+  var checkbox = renderer.create('<div class="checkbox"></div>', function ($node, options) {
+      $node.html([
+          ' <label' + (options.id ? ' for="' + options.id + '"' : '') + '>',
+          ' <input type="checkbox"' + (options.id ? ' id="' + options.id + '"' : ''),
+          (options.checked ? ' checked' : '') + '/>',
+          (options.text ? options.text : ''),
+          '</label>'
+      ].join(''));
+  });
+
+  var icon = function (iconClassName, tagName) {
+    tagName = tagName || 'i';
+    return '<' + tagName + ' class="' + iconClassName + '"/>';
+  };
+
+  var ui = {
+    editor: editor,
+    toolbar: toolbar,
+    editingArea: editingArea,
+    codable: codable,
+    editable: editable,
+    statusbar: statusbar,
+    airEditor: airEditor,
+    airEditable: airEditable,
+    buttonGroup: buttonGroup,
+    dropdown: dropdown,
+    dropdownButtonContents: dropdownButtonContents,
+    dropdownCheck: dropdownCheck,
+    palette: palette,
+    dialog: dialog,
+    popover: popover,
+    checkbox: checkbox,
+    icon: icon,
+    options: {},
+
+    button: function ($node, options) {
+      return renderer.create('<button type="button" class="note-btn btn btn-default btn-sm" tabindex="-1">', function ($node, options) {
+        if (options && options.tooltip && self.options.tooltip) {
+          $node.attr({
+            title: options.tooltip
+          }).tooltip({
+            container: 'body',
+            trigger: 'hover',
+            placement: 'bottom'
+          });
+        }
+      })($node, options);
+    },
+
+    toggleBtn: function ($btn, isEnable) {
+      $btn.toggleClass('disabled', !isEnable);
+      $btn.attr('disabled', !isEnable);
+    },
+
+    toggleBtnActive: function ($btn, isActive) {
+      $btn.toggleClass('active', isActive);
+    },
+
+    onDialogShown: function ($dialog, handler) {
+      $dialog.one('shown.bs.modal', handler);
+    },
+
+    onDialogHidden: function ($dialog, handler) {
+      $dialog.one('hidden.bs.modal', handler);
+    },
+
+    showDialog: function ($dialog) {
+      $dialog.modal('show');
+    },
+
+    hideDialog: function ($dialog) {
+      $dialog.modal('hide');
+    },
+
+    createLayout: function ($note, options) {
+      self.options = options;
+      var $editor = (options.airMode ? ui.airEditor([
+        ui.editingArea([
+          ui.airEditable()
+        ])
+      ]) : ui.editor([
+        ui.toolbar(),
+        ui.editingArea([
+          ui.codable(),
+          ui.editable()
+        ]),
+        ui.statusbar()
+      ])).render();
+
+      $editor.insertAfter($note);
+
+      return {
+        note: $note,
+        editor: $editor,
+        toolbar: $editor.find('.note-toolbar'),
+        editingArea: $editor.find('.note-editing-area'),
+        editable: $editor.find('.note-editable'),
+        codable: $editor.find('.note-codable'),
+        statusbar: $editor.find('.note-statusbar')
+      };
+    },
+
+    removeLayout: function ($note, layoutInfo) {
+      $note.html(layoutInfo.editable.html());
+      layoutInfo.editor.remove();
+      $note.show();
+    }
+  };
+
+  $.summernote = $.summernote || {
+    lang: {}
+  };
+
+  $.extend($.summernote.lang, {
+    'en-US': {
+      font: {
+        bold: 'Bold',
+        italic: 'Italic',
+        underline: 'Underline',
+        clear: 'Remove Font Style',
+        height: 'Line Height',
+        name: 'Font Family',
+        strikethrough: 'Strikethrough',
+        subscript: 'Subscript',
+        superscript: 'Superscript',
+        size: 'Font Size'
+      },
+      image: {
+        image: 'Picture',
+        insert: 'Insert Image',
+        resizeFull: 'Resize Full',
+        resizeHalf: 'Resize Half',
+        resizeQuarter: 'Resize Quarter',
+        floatLeft: 'Float Left',
+        floatRight: 'Float Right',
+        floatNone: 'Float None',
+        shapeRounded: 'Shape: Rounded',
+        shapeCircle: 'Shape: Circle',
+        shapeThumbnail: 'Shape: Thumbnail',
+        shapeNone: 'Shape: None',
+        dragImageHere: 'Drag image or text here',
+        dropImage: 'Drop image or Text',
+        selectFromFiles: 'Select from files',
+        maximumFileSize: 'Maximum file size',
+        maximumFileSizeError: 'Maximum file size exceeded.',
+        url: 'Image URL',
+        remove: 'Remove Image'
+      },
+      video: {
+        video: 'Video',
+        videoLink: 'Video Link',
+        insert: 'Insert Video',
+        url: 'Video URL?',
+        providers: '(YouTube, Vimeo, Vine, Instagram, DailyMotion or Youku)'
+      },
+      link: {
+        link: 'Link',
+        insert: 'Insert Link',
+        unlink: 'Unlink',
+        edit: 'Edit',
+        textToDisplay: 'Text to display',
+        url: 'To what URL should this link go?',
+        openInNewWindow: 'Open in new window'
+      },
+      table: {
+        table: 'Table',
+        addRowAbove: 'Add row above',
+        addRowBelow: 'Add row below',
+        addColLeft: 'Add column left',
+        addColRight: 'Add column right',
+        delRow: 'Delete row',
+        delCol: 'Delete column',
+        delTable: 'Delete table'
+      },
+      hr: {
+        insert: 'Insert Horizontal Rule'
+      },
+      style: {
+        style: 'Style',
+        p: 'Normal',
+        blockquote: 'Quote',
+        pre: 'Code',
+        h1: 'Header 1',
+        h2: 'Header 2',
+        h3: 'Header 3',
+        h4: 'Header 4',
+        h5: 'Header 5',
+        h6: 'Header 6'
+      },
+      lists: {
+        unordered: 'Unordered list',
+        ordered: 'Ordered list'
+      },
+      options: {
+        help: 'Help',
+        fullscreen: 'Full Screen',
+        codeview: 'Code View'
+      },
+      paragraph: {
+        paragraph: 'Paragraph',
+        outdent: 'Outdent',
+        indent: 'Indent',
+        left: 'Align left',
+        center: 'Align center',
+        right: 'Align right',
+        justify: 'Justify full'
+      },
+      color: {
+        recent: 'Recent Color',
+        more: 'More Color',
+        background: 'Background Color',
+        foreground: 'Foreground Color',
+        transparent: 'Transparent',
+        setTransparent: 'Set transparent',
+        reset: 'Reset',
+        resetToDefault: 'Reset to default'
+      },
+      shortcut: {
+        shortcuts: 'Keyboard shortcuts',
+        close: 'Close',
+        textFormatting: 'Text formatting',
+        action: 'Action',
+        paragraphFormatting: 'Paragraph formatting',
+        documentStyle: 'Document Style',
+        extraKeys: 'Extra keys'
+      },
+      help: {
+        'insertParagraph': 'Insert Paragraph',
+        'undo': 'Undoes the last command',
+        'redo': 'Redoes the last command',
+        'tab': 'Tab',
+        'untab': 'Untab',
+        'bold': 'Set a bold style',
+        'italic': 'Set a italic style',
+        'underline': 'Set a underline style',
+        'strikethrough': 'Set a strikethrough style',
+        'removeFormat': 'Clean a style',
+        'justifyLeft': 'Set left align',
+        'justifyCenter': 'Set center align',
+        'justifyRight': 'Set right align',
+        'justifyFull': 'Set full align',
+        'insertUnorderedList': 'Toggle unordered list',
+        'insertOrderedList': 'Toggle ordered list',
+        'outdent': 'Outdent on current paragraph',
+        'indent': 'Indent on current paragraph',
+        'formatPara': 'Change current block\'s format as a paragraph(P tag)',
+        'formatH1': 'Change current block\'s format as H1',
+        'formatH2': 'Change current block\'s format as H2',
+        'formatH3': 'Change current block\'s format as H3',
+        'formatH4': 'Change current block\'s format as H4',
+        'formatH5': 'Change current block\'s format as H5',
+        'formatH6': 'Change current block\'s format as H6',
+        'insertHorizontalRule': 'Insert horizontal rule',
+        'linkDialog.show': 'Show Link Dialog'
+      },
+      history: {
+        undo: 'Undo',
+        redo: 'Redo'
+      },
+      specialChar: {
+        specialChar: 'SPECIAL CHARACTERS',
+        select: 'Select Special characters'
+      }
+    }
+  });
+
+
+  /**
+   * @class core.key
+   *
+   * Object for keycodes.
+   *
+   * @singleton
+   * @alternateClassName key
+   */
+  var key = (function () {
+    var keyMap = {
+      'BACKSPACE': 8,
+      'TAB': 9,
+      'ENTER': 13,
+      'SPACE': 32,
+      'DELETE': 46,
+
+      // Arrow
+      'LEFT': 37,
+      'UP': 38,
+      'RIGHT': 39,
+      'DOWN': 40,
+
+      // Number: 0-9
+      'NUM0': 48,
+      'NUM1': 49,
+      'NUM2': 50,
+      'NUM3': 51,
+      'NUM4': 52,
+      'NUM5': 53,
+      'NUM6': 54,
+      'NUM7': 55,
+      'NUM8': 56,
+
+      // Alphabet: a-z
+      'B': 66,
+      'E': 69,
+      'I': 73,
+      'J': 74,
+      'K': 75,
+      'L': 76,
+      'R': 82,
+      'S': 83,
+      'U': 85,
+      'V': 86,
+      'Y': 89,
+      'Z': 90,
+
+      'SLASH': 191,
+      'LEFTBRACKET': 219,
+      'BACKSLASH': 220,
+      'RIGHTBRACKET': 221
+    };
+
+    return {
+      /**
+       * @method isEdit
+       *
+       * @param {Number} keyCode
+       * @return {Boolean}
+       */
+      isEdit: function (keyCode) {
+        return list.contains([
+          keyMap.BACKSPACE,
+          keyMap.TAB,
+          keyMap.ENTER,
+          keyMap.SPACE,
+          keyMap.DELETE
+        ], keyCode);
+      },
+      /**
+       * @method isMove
+       *
+       * @param {Number} keyCode
+       * @return {Boolean}
+       */
+      isMove: function (keyCode) {
+        return list.contains([
+          keyMap.LEFT,
+          keyMap.UP,
+          keyMap.RIGHT,
+          keyMap.DOWN
+        ], keyCode);
+      },
+      /**
+       * @property {Object} nameFromCode
+       * @property {String} nameFromCode.8 "BACKSPACE"
+       */
+      nameFromCode: func.invertObject(keyMap),
+      code: keyMap
+    };
+  })();
+
+  var range = (function () {
+
+    /**
+     * return boundaryPoint from TextRange, inspired by Andy Na's HuskyRange.js
+     *
+     * @param {TextRange} textRange
+     * @param {Boolean} isStart
+     * @return {BoundaryPoint}
+     *
+     * @see http://msdn.microsoft.com/en-us/library/ie/ms535872(v=vs.85).aspx
+     */
+    var textRangeToPoint = function (textRange, isStart) {
+      var container = textRange.parentElement(), offset;
+  
+      var tester = document.body.createTextRange(), prevContainer;
+      var childNodes = list.from(container.childNodes);
+      for (offset = 0; offset < childNodes.length; offset++) {
+        if (dom.isText(childNodes[offset])) {
+          continue;
+        }
+        tester.moveToElementText(childNodes[offset]);
+        if (tester.compareEndPoints('StartToStart', textRange) >= 0) {
+          break;
+        }
+        prevContainer = childNodes[offset];
+      }
+  
+      if (offset !== 0 && dom.isText(childNodes[offset - 1])) {
+        var textRangeStart = document.body.createTextRange(), curTextNode = null;
+        textRangeStart.moveToElementText(prevContainer || container);
+        textRangeStart.collapse(!prevContainer);
+        curTextNode = prevContainer ? prevContainer.nextSibling : container.firstChild;
+  
+        var pointTester = textRange.duplicate();
+        pointTester.setEndPoint('StartToStart', textRangeStart);
+        var textCount = pointTester.text.replace(/[\r\n]/g, '').length;
+  
+        while (textCount > curTextNode.nodeValue.length && curTextNode.nextSibling) {
+          textCount -= curTextNode.nodeValue.length;
+          curTextNode = curTextNode.nextSibling;
+        }
+  
+        /* jshint ignore:start */
+        var dummy = curTextNode.nodeValue; // enforce IE to re-reference curTextNode, hack
+        /* jshint ignore:end */
+  
+        if (isStart && curTextNode.nextSibling && dom.isText(curTextNode.nextSibling) &&
+            textCount === curTextNode.nodeValue.length) {
+          textCount -= curTextNode.nodeValue.length;
+          curTextNode = curTextNode.nextSibling;
+        }
+  
+        container = curTextNode;
+        offset = textCount;
+      }
+  
+      return {
+        cont: container,
+        offset: offset
+      };
+    };
+    
+    /**
+     * return TextRange from boundary point (inspired by google closure-library)
+     * @param {BoundaryPoint} point
+     * @return {TextRange}
+     */
+    var pointToTextRange = function (point) {
+      var textRangeInfo = function (container, offset) {
+        var node, isCollapseToStart;
+  
+        if (dom.isText(container)) {
+          var prevTextNodes = dom.listPrev(container, func.not(dom.isText));
+          var prevContainer = list.last(prevTextNodes).previousSibling;
+          node =  prevContainer || container.parentNode;
+          offset += list.sum(list.tail(prevTextNodes), dom.nodeLength);
+          isCollapseToStart = !prevContainer;
+        } else {
+          node = container.childNodes[offset] || container;
+          if (dom.isText(node)) {
+            return textRangeInfo(node, 0);
+          }
+  
+          offset = 0;
+          isCollapseToStart = false;
+        }
+  
+        return {
+          node: node,
+          collapseToStart: isCollapseToStart,
+          offset: offset
+        };
+      };
+  
+      var textRange = document.body.createTextRange();
+      var info = textRangeInfo(point.node, point.offset);
+  
+      textRange.moveToElementText(info.node);
+      textRange.collapse(info.collapseToStart);
+      textRange.moveStart('character', info.offset);
+      return textRange;
+    };
+    
+    /**
+     * Wrapped Range
+     *
+     * @constructor
+     * @param {Node} sc - start container
+     * @param {Number} so - start offset
+     * @param {Node} ec - end container
+     * @param {Number} eo - end offset
+     */
+    var WrappedRange = function (sc, so, ec, eo) {
+      this.sc = sc;
+      this.so = so;
+      this.ec = ec;
+      this.eo = eo;
+  
+      // nativeRange: get nativeRange from sc, so, ec, eo
+      var nativeRange = function () {
+        if (agent.isW3CRangeSupport) {
+          var w3cRange = document.createRange();
+          w3cRange.setStart(sc, so);
+          w3cRange.setEnd(ec, eo);
+
+          return w3cRange;
+        } else {
+          var textRange = pointToTextRange({
+            node: sc,
+            offset: so
+          });
+
+          textRange.setEndPoint('EndToEnd', pointToTextRange({
+            node: ec,
+            offset: eo
+          }));
+
+          return textRange;
+        }
+      };
+
+      this.getPoints = function () {
+        return {
+          sc: sc,
+          so: so,
+          ec: ec,
+          eo: eo
+        };
+      };
+
+      this.getStartPoint = function () {
+        return {
+          node: sc,
+          offset: so
+        };
+      };
+
+      this.getEndPoint = function () {
+        return {
+          node: ec,
+          offset: eo
+        };
+      };
+
+      /**
+       * select update visible range
+       */
+      this.select = function () {
+        var nativeRng = nativeRange();
+        if (agent.isW3CRangeSupport) {
+          var selection = document.getSelection();
+          if (selection.rangeCount > 0) {
+            selection.removeAllRanges();
+          }
+          selection.addRange(nativeRng);
+        } else {
+          nativeRng.select();
+        }
+        
+        return this;
+      };
+
+      /**
+       * Moves the scrollbar to start container(sc) of current range
+       *
+       * @return {WrappedRange}
+       */
+      this.scrollIntoView = function (container) {
+        var height = $(container).height();
+        if (container.scrollTop + height < this.sc.offsetTop) {
+          container.scrollTop += Math.abs(container.scrollTop + height - this.sc.offsetTop);
+        }
+
+        return this;
+      };
+
+      /**
+       * @return {WrappedRange}
+       */
+      this.normalize = function () {
+
+        /**
+         * @param {BoundaryPoint} point
+         * @param {Boolean} isLeftToRight
+         * @return {BoundaryPoint}
+         */
+        var getVisiblePoint = function (point, isLeftToRight) {
+          if ((dom.isVisiblePoint(point) && !dom.isEdgePoint(point)) ||
+              (dom.isVisiblePoint(point) && dom.isRightEdgePoint(point) && !isLeftToRight) ||
+              (dom.isVisiblePoint(point) && dom.isLeftEdgePoint(point) && isLeftToRight) ||
+              (dom.isVisiblePoint(point) && dom.isBlock(point.node) && dom.isEmpty(point.node))) {
+            return point;
+          }
+
+          // point on block's edge
+          var block = dom.ancestor(point.node, dom.isBlock);
+          if (((dom.isLeftEdgePointOf(point, block) || dom.isVoid(dom.prevPoint(point).node)) && !isLeftToRight) ||
+              ((dom.isRightEdgePointOf(point, block) || dom.isVoid(dom.nextPoint(point).node)) && isLeftToRight)) {
+
+            // returns point already on visible point
+            if (dom.isVisiblePoint(point)) {
+              return point;
+            }
+            // reverse direction 
+            isLeftToRight = !isLeftToRight;
+          }
+
+          var nextPoint = isLeftToRight ? dom.nextPointUntil(dom.nextPoint(point), dom.isVisiblePoint) :
+                                          dom.prevPointUntil(dom.prevPoint(point), dom.isVisiblePoint);
+          return nextPoint || point;
+        };
+
+        var endPoint = getVisiblePoint(this.getEndPoint(), false);
+        var startPoint = this.isCollapsed() ? endPoint : getVisiblePoint(this.getStartPoint(), true);
+
+        return new WrappedRange(
+          startPoint.node,
+          startPoint.offset,
+          endPoint.node,
+          endPoint.offset
+        );
+      };
+
+      /**
+       * returns matched nodes on range
+       *
+       * @param {Function} [pred] - predicate function
+       * @param {Object} [options]
+       * @param {Boolean} [options.includeAncestor]
+       * @param {Boolean} [options.fullyContains]
+       * @return {Node[]}
+       */
+      this.nodes = function (pred, options) {
+        pred = pred || func.ok;
+
+        var includeAncestor = options && options.includeAncestor;
+        var fullyContains = options && options.fullyContains;
+
+        // TODO compare points and sort
+        var startPoint = this.getStartPoint();
+        var endPoint = this.getEndPoint();
+
+        var nodes = [];
+        var leftEdgeNodes = [];
+
+        dom.walkPoint(startPoint, endPoint, function (point) {
+          if (dom.isEditable(point.node)) {
+            return;
+          }
+
+          var node;
+          if (fullyContains) {
+            if (dom.isLeftEdgePoint(point)) {
+              leftEdgeNodes.push(point.node);
+            }
+            if (dom.isRightEdgePoint(point) && list.contains(leftEdgeNodes, point.node)) {
+              node = point.node;
+            }
+          } else if (includeAncestor) {
+            node = dom.ancestor(point.node, pred);
+          } else {
+            node = point.node;
+          }
+
+          if (node && pred(node)) {
+            nodes.push(node);
+          }
+        }, true);
+
+        return list.unique(nodes);
+      };
+
+      /**
+       * returns commonAncestor of range
+       * @return {Element} - commonAncestor
+       */
+      this.commonAncestor = function () {
+        return dom.commonAncestor(sc, ec);
+      };
+
+      /**
+       * returns expanded range by pred
+       *
+       * @param {Function} pred - predicate function
+       * @return {WrappedRange}
+       */
+      this.expand = function (pred) {
+        var startAncestor = dom.ancestor(sc, pred);
+        var endAncestor = dom.ancestor(ec, pred);
+
+        if (!startAncestor && !endAncestor) {
+          return new WrappedRange(sc, so, ec, eo);
+        }
+
+        var boundaryPoints = this.getPoints();
+
+        if (startAncestor) {
+          boundaryPoints.sc = startAncestor;
+          boundaryPoints.so = 0;
+        }
+
+        if (endAncestor) {
+          boundaryPoints.ec = endAncestor;
+          boundaryPoints.eo = dom.nodeLength(endAncestor);
+        }
+
+        return new WrappedRange(
+          boundaryPoints.sc,
+          boundaryPoints.so,
+          boundaryPoints.ec,
+          boundaryPoints.eo
+        );
+      };
+
+      /**
+       * @param {Boolean} isCollapseToStart
+       * @return {WrappedRange}
+       */
+      this.collapse = function (isCollapseToStart) {
+        if (isCollapseToStart) {
+          return new WrappedRange(sc, so, sc, so);
+        } else {
+          return new WrappedRange(ec, eo, ec, eo);
+        }
+      };
+
+      /**
+       * splitText on range
+       */
+      this.splitText = function () {
+        var isSameContainer = sc === ec;
+        var boundaryPoints = this.getPoints();
+
+        if (dom.isText(ec) && !dom.isEdgePoint(this.getEndPoint())) {
+          ec.splitText(eo);
+        }
+
+        if (dom.isText(sc) && !dom.isEdgePoint(this.getStartPoint())) {
+          boundaryPoints.sc = sc.splitText(so);
+          boundaryPoints.so = 0;
+
+          if (isSameContainer) {
+            boundaryPoints.ec = boundaryPoints.sc;
+            boundaryPoints.eo = eo - so;
+          }
+        }
+
+        return new WrappedRange(
+          boundaryPoints.sc,
+          boundaryPoints.so,
+          boundaryPoints.ec,
+          boundaryPoints.eo
+        );
+      };
+
+      /**
+       * delete contents on range
+       * @return {WrappedRange}
+       */
+      this.deleteContents = function () {
+        if (this.isCollapsed()) {
+          return this;
+        }
+
+        var rng = this.splitText();
+        var nodes = rng.nodes(null, {
+          fullyContains: true
+        });
+
+        // find new cursor point
+        var point = dom.prevPointUntil(rng.getStartPoint(), function (point) {
+          return !list.contains(nodes, point.node);
+        });
+
+        var emptyParents = [];
+        $.each(nodes, function (idx, node) {
+          // find empty parents
+          var parent = node.parentNode;
+          if (point.node !== parent && dom.nodeLength(parent) === 1) {
+            emptyParents.push(parent);
+          }
+          dom.remove(node, false);
+        });
+
+        // remove empty parents
+        $.each(emptyParents, function (idx, node) {
+          dom.remove(node, false);
+        });
+
+        return new WrappedRange(
+          point.node,
+          point.offset,
+          point.node,
+          point.offset
+        ).normalize();
+      };
+      
+      /**
+       * makeIsOn: return isOn(pred) function
+       */
+      var makeIsOn = function (pred) {
+        return function () {
+          var ancestor = dom.ancestor(sc, pred);
+          return !!ancestor && (ancestor === dom.ancestor(ec, pred));
+        };
+      };
+  
+      // isOnEditable: judge whether range is on editable or not
+      this.isOnEditable = makeIsOn(dom.isEditable);
+      // isOnList: judge whether range is on list node or not
+      this.isOnList = makeIsOn(dom.isList);
+      // isOnAnchor: judge whether range is on anchor node or not
+      this.isOnAnchor = makeIsOn(dom.isAnchor);
+      // isOnCell: judge whether range is on cell node or not
+      this.isOnCell = makeIsOn(dom.isCell);
+      // isOnData: judge whether range is on data node or not
+      this.isOnData = makeIsOn(dom.isData);
+
+      /**
+       * @param {Function} pred
+       * @return {Boolean}
+       */
+      this.isLeftEdgeOf = function (pred) {
+        if (!dom.isLeftEdgePoint(this.getStartPoint())) {
+          return false;
+        }
+
+        var node = dom.ancestor(this.sc, pred);
+        return node && dom.isLeftEdgeOf(this.sc, node);
+      };
+
+      /**
+       * returns whether range was collapsed or not
+       */
+      this.isCollapsed = function () {
+        return sc === ec && so === eo;
+      };
+
+      /**
+       * wrap inline nodes which children of body with paragraph
+       *
+       * @return {WrappedRange}
+       */
+      this.wrapBodyInlineWithPara = function () {
+        if (dom.isBodyContainer(sc) && dom.isEmpty(sc)) {
+          sc.innerHTML = dom.emptyPara;
+          return new WrappedRange(sc.firstChild, 0, sc.firstChild, 0);
+        }
+
+        /**
+         * [workaround] firefox often create range on not visible point. so normalize here.
+         *  - firefox: |<p>text</p>|
+         *  - chrome: <p>|text|</p>
+         */
+        var rng = this.normalize();
+        if (dom.isParaInline(sc) || dom.isPara(sc)) {
+          return rng;
+        }
+
+        // find inline top ancestor
+        var topAncestor;
+        if (dom.isInline(rng.sc)) {
+          var ancestors = dom.listAncestor(rng.sc, func.not(dom.isInline));
+          topAncestor = list.last(ancestors);
+          if (!dom.isInline(topAncestor)) {
+            topAncestor = ancestors[ancestors.length - 2] || rng.sc.childNodes[rng.so];
+          }
+        } else {
+          topAncestor = rng.sc.childNodes[rng.so > 0 ? rng.so - 1 : 0];
+        }
+
+        // siblings not in paragraph
+        var inlineSiblings = dom.listPrev(topAncestor, dom.isParaInline).reverse();
+        inlineSiblings = inlineSiblings.concat(dom.listNext(topAncestor.nextSibling, dom.isParaInline));
+
+        // wrap with paragraph
+        if (inlineSiblings.length) {
+          var para = dom.wrap(list.head(inlineSiblings), 'p');
+          dom.appendChildNodes(para, list.tail(inlineSiblings));
+        }
+
+        return this.normalize();
+      };
+
+      /**
+       * insert node at current cursor
+       *
+       * @param {Node} node
+       * @return {Node}
+       */
+      this.insertNode = function (node) {
+        var rng = this.wrapBodyInlineWithPara().deleteContents();
+        var info = dom.splitPoint(rng.getStartPoint(), dom.isInline(node));
+
+        if (info.rightNode) {
+          info.rightNode.parentNode.insertBefore(node, info.rightNode);
+        } else {
+          info.container.appendChild(node);
+        }
+
+        return node;
+      };
+
+      /**
+       * insert html at current cursor
+       */
+      this.pasteHTML = function (markup) {
+        var contentsContainer = $('<div></div>').html(markup)[0];
+        var childNodes = list.from(contentsContainer.childNodes);
+
+        var rng = this.wrapBodyInlineWithPara().deleteContents();
+
+        return childNodes.reverse().map(function (childNode) {
+          return rng.insertNode(childNode);
+        }).reverse();
+      };
+  
+      /**
+       * returns text in range
+       *
+       * @return {String}
+       */
+      this.toString = function () {
+        var nativeRng = nativeRange();
+        return agent.isW3CRangeSupport ? nativeRng.toString() : nativeRng.text;
+      };
+
+      /**
+       * returns range for word before cursor
+       *
+       * @param {Boolean} [findAfter] - find after cursor, default: false
+       * @return {WrappedRange}
+       */
+      this.getWordRange = function (findAfter) {
+        var endPoint = this.getEndPoint();
+
+        if (!dom.isCharPoint(endPoint)) {
+          return this;
+        }
+
+        var startPoint = dom.prevPointUntil(endPoint, function (point) {
+          return !dom.isCharPoint(point);
+        });
+
+        if (findAfter) {
+          endPoint = dom.nextPointUntil(endPoint, function (point) {
+            return !dom.isCharPoint(point);
+          });
+        }
+
+        return new WrappedRange(
+          startPoint.node,
+          startPoint.offset,
+          endPoint.node,
+          endPoint.offset
+        );
+      };
+  
+      /**
+       * create offsetPath bookmark
+       *
+       * @param {Node} editable
+       */
+      this.bookmark = function (editable) {
+        return {
+          s: {
+            path: dom.makeOffsetPath(editable, sc),
+            offset: so
+          },
+          e: {
+            path: dom.makeOffsetPath(editable, ec),
+            offset: eo
+          }
+        };
+      };
+
+      /**
+       * create offsetPath bookmark base on paragraph
+       *
+       * @param {Node[]} paras
+       */
+      this.paraBookmark = function (paras) {
+        return {
+          s: {
+            path: list.tail(dom.makeOffsetPath(list.head(paras), sc)),
+            offset: so
+          },
+          e: {
+            path: list.tail(dom.makeOffsetPath(list.last(paras), ec)),
+            offset: eo
+          }
+        };
+      };
+
+      /**
+       * getClientRects
+       * @return {Rect[]}
+       */
+      this.getClientRects = function () {
+        var nativeRng = nativeRange();
+        return nativeRng.getClientRects();
+      };
+    };
+
+  /**
+   * @class core.range
+   *
+   * Data structure
+   *  * BoundaryPoint: a point of dom tree
+   *  * BoundaryPoints: two boundaryPoints corresponding to the start and the end of the Range
+   *
+   * See to http://www.w3.org/TR/DOM-Level-2-Traversal-Range/ranges.html#Level-2-Range-Position
+   *
+   * @singleton
+   * @alternateClassName range
+   */
+    return {
+      /**
+       * create Range Object From arguments or Browser Selection
+       *
+       * @param {Node} sc - start container
+       * @param {Number} so - start offset
+       * @param {Node} ec - end container
+       * @param {Number} eo - end offset
+       * @return {WrappedRange}
+       */
+      create: function (sc, so, ec, eo) {
+        if (arguments.length === 4) {
+          return new WrappedRange(sc, so, ec, eo);
+        } else if (arguments.length === 2) { //collapsed
+          ec = sc;
+          eo = so;
+          return new WrappedRange(sc, so, ec, eo);
+        } else {
+          var wrappedRange = this.createFromSelection();
+          if (!wrappedRange && arguments.length === 1) {
+            wrappedRange = this.createFromNode(arguments[0]);
+            return wrappedRange.collapse(dom.emptyPara === arguments[0].innerHTML);
+          }
+          return wrappedRange;
+        }
+      },
+
+      createFromSelection: function () {
+        var sc, so, ec, eo;
+        if (agent.isW3CRangeSupport) {
+          var selection = document.getSelection();
+          if (!selection || selection.rangeCount === 0) {
+            return null;
+          } else if (dom.isBody(selection.anchorNode)) {
+            // Firefox: returns entire body as range on initialization.
+            // We won't never need it.
+            return null;
+          }
+
+          var nativeRng = selection.getRangeAt(0);
+          sc = nativeRng.startContainer;
+          so = nativeRng.startOffset;
+          ec = nativeRng.endContainer;
+          eo = nativeRng.endOffset;
+        } else { // IE8: TextRange
+          var textRange = document.selection.createRange();
+          var textRangeEnd = textRange.duplicate();
+          textRangeEnd.collapse(false);
+          var textRangeStart = textRange;
+          textRangeStart.collapse(true);
+
+          var startPoint = textRangeToPoint(textRangeStart, true),
+          endPoint = textRangeToPoint(textRangeEnd, false);
+
+          // same visible point case: range was collapsed.
+          if (dom.isText(startPoint.node) && dom.isLeftEdgePoint(startPoint) &&
+              dom.isTextNode(endPoint.node) && dom.isRightEdgePoint(endPoint) &&
+              endPoint.node.nextSibling === startPoint.node) {
+            startPoint = endPoint;
+          }
+
+          sc = startPoint.cont;
+          so = startPoint.offset;
+          ec = endPoint.cont;
+          eo = endPoint.offset;
+        }
+
+        return new WrappedRange(sc, so, ec, eo);
+      },
+
+      /**
+       * @method 
+       * 
+       * create WrappedRange from node
+       *
+       * @param {Node} node
+       * @return {WrappedRange}
+       */
+      createFromNode: function (node) {
+        var sc = node;
+        var so = 0;
+        var ec = node;
+        var eo = dom.nodeLength(ec);
+
+        // browsers can't target a picture or void node
+        if (dom.isVoid(sc)) {
+          so = dom.listPrev(sc).length - 1;
+          sc = sc.parentNode;
+        }
+        if (dom.isBR(ec)) {
+          eo = dom.listPrev(ec).length - 1;
+          ec = ec.parentNode;
+        } else if (dom.isVoid(ec)) {
+          eo = dom.listPrev(ec).length;
+          ec = ec.parentNode;
+        }
+
+        return this.create(sc, so, ec, eo);
+      },
+
+      /**
+       * create WrappedRange from node after position
+       *
+       * @param {Node} node
+       * @return {WrappedRange}
+       */
+      createFromNodeBefore: function (node) {
+        return this.createFromNode(node).collapse(true);
+      },
+
+      /**
+       * create WrappedRange from node after position
+       *
+       * @param {Node} node
+       * @return {WrappedRange}
+       */
+      createFromNodeAfter: function (node) {
+        return this.createFromNode(node).collapse();
+      },
+
+      /**
+       * @method 
+       * 
+       * create WrappedRange from bookmark
+       *
+       * @param {Node} editable
+       * @param {Object} bookmark
+       * @return {WrappedRange}
+       */
+      createFromBookmark: function (editable, bookmark) {
+        var sc = dom.fromOffsetPath(editable, bookmark.s.path);
+        var so = bookmark.s.offset;
+        var ec = dom.fromOffsetPath(editable, bookmark.e.path);
+        var eo = bookmark.e.offset;
+        return new WrappedRange(sc, so, ec, eo);
+      },
+
+      /**
+       * @method 
+       *
+       * create WrappedRange from paraBookmark
+       *
+       * @param {Object} bookmark
+       * @param {Node[]} paras
+       * @return {WrappedRange}
+       */
+      createFromParaBookmark: function (bookmark, paras) {
+        var so = bookmark.s.offset;
+        var eo = bookmark.e.offset;
+        var sc = dom.fromOffsetPath(list.head(paras), bookmark.s.path);
+        var ec = dom.fromOffsetPath(list.last(paras), bookmark.e.path);
+
+        return new WrappedRange(sc, so, ec, eo);
+      }
+    };
+  })();
+
+  /**
+   * @class core.async
+   *
+   * Async functions which returns `Promise`
+   *
+   * @singleton
+   * @alternateClassName async
+   */
+  var async = (function () {
+    /**
+     * @method readFileAsDataURL
+     *
+     * read contents of file as representing URL
+     *
+     * @param {File} file
+     * @return {Promise} - then: dataUrl
+     */
+    var readFileAsDataURL = function (file) {
+      return $.Deferred(function (deferred) {
+        $.extend(new FileReader(), {
+          onload: function (e) {
+            var dataURL = e.target.result;
+            deferred.resolve(dataURL);
+          },
+          onerror: function () {
+            deferred.reject(this);
+          }
+        }).readAsDataURL(file);
+      }).promise();
+    };
+  
+    /**
+     * @method createImage
+     *
+     * create `<image>` from url string
+     *
+     * @param {String} url
+     * @return {Promise} - then: $image
+     */
+    var createImage = function (url) {
+      return $.Deferred(function (deferred) {
+        var $img = $('<img>');
+
+        $img.one('load', function () {
+          $img.off('error abort');
+          deferred.resolve($img);
+        }).one('error abort', function () {
+          $img.off('load').detach();
+          deferred.reject($img);
+        }).css({
+          display: 'none'
+        }).appendTo(document.body).attr('src', url);
+      }).promise();
+    };
+
+    return {
+      readFileAsDataURL: readFileAsDataURL,
+      createImage: createImage
+    };
+  })();
+
+  /**
+   * @class editing.History
+   *
+   * Editor History
+   *
+   */
+  var History = function ($editable) {
+    var stack = [], stackOffset = -1;
+    var editable = $editable[0];
+
+    var makeSnapshot = function () {
+      var rng = range.create(editable);
+      var emptyBookmark = {s: {path: [], offset: 0}, e: {path: [], offset: 0}};
+
+      return {
+        contents: $editable.html(),
+        bookmark: (rng ? rng.bookmark(editable) : emptyBookmark)
+      };
+    };
+
+    var applySnapshot = function (snapshot) {
+      if (snapshot.contents !== null) {
+        $editable.html(snapshot.contents);
+      }
+      if (snapshot.bookmark !== null) {
+        range.createFromBookmark(editable, snapshot.bookmark).select();
+      }
+    };
+
+    /**
+    * @method rewind
+    * Rewinds the history stack back to the first snapshot taken.
+    * Leaves the stack intact, so that "Redo" can still be used.
+    */
+    this.rewind = function () {
+      // Create snap shot if not yet recorded
+      if ($editable.html() !== stack[stackOffset].contents) {
+        this.recordUndo();
+      }
+
+      // Return to the first available snapshot.
+      stackOffset = 0;
+
+      // Apply that snapshot.
+      applySnapshot(stack[stackOffset]);
+    };
+
+    /**
+    * @method reset
+    * Resets the history stack completely; reverting to an empty editor.
+    */
+    this.reset = function () {
+      // Clear the stack.
+      stack = [];
+
+      // Restore stackOffset to its original value.
+      stackOffset = -1;
+
+      // Clear the editable area.
+      $editable.html('');
+
+      // Record our first snapshot (of nothing).
+      this.recordUndo();
+    };
+
+    /**
+     * undo
+     */
+    this.undo = function () {
+      // Create snap shot if not yet recorded
+      if ($editable.html() !== stack[stackOffset].contents) {
+        this.recordUndo();
+      }
+
+      if (0 < stackOffset) {
+        stackOffset--;
+        applySnapshot(stack[stackOffset]);
+      }
+    };
+
+    /**
+     * redo
+     */
+    this.redo = function () {
+      if (stack.length - 1 > stackOffset) {
+        stackOffset++;
+        applySnapshot(stack[stackOffset]);
+      }
+    };
+
+    /**
+     * recorded undo
+     */
+    this.recordUndo = function () {
+      stackOffset++;
+
+      // Wash out stack after stackOffset
+      if (stack.length > stackOffset) {
+        stack = stack.slice(0, stackOffset);
+      }
+
+      // Create new snapshot and push it to the end
+      stack.push(makeSnapshot());
+    };
+  };
+
+  /**
+   * @class editing.Style
+   *
+   * Style
+   *
+   */
+  var Style = function () {
+    /**
+     * @method jQueryCSS
+     *
+     * [workaround] for old jQuery
+     * passing an array of style properties to .css()
+     * will result in an object of property-value pairs.
+     * (compability with version < 1.9)
+     *
+     * @private
+     * @param  {jQuery} $obj
+     * @param  {Array} propertyNames - An array of one or more CSS properties.
+     * @return {Object}
+     */
+    var jQueryCSS = function ($obj, propertyNames) {
+      if (agent.jqueryVersion < 1.9) {
+        var result = {};
+        $.each(propertyNames, function (idx, propertyName) {
+          result[propertyName] = $obj.css(propertyName);
+        });
+        return result;
+      }
+      return $obj.css.call($obj, propertyNames);
+    };
+
+    /**
+     * returns style object from node
+     *
+     * @param {jQuery} $node
+     * @return {Object}
+     */
+    this.fromNode = function ($node) {
+      var properties = ['font-family', 'font-size', 'text-align', 'list-style-type', 'line-height'];
+      var styleInfo = jQueryCSS($node, properties) || {};
+      styleInfo['font-size'] = parseInt(styleInfo['font-size'], 10);
+      return styleInfo;
+    };
+
+    /**
+     * paragraph level style
+     *
+     * @param {WrappedRange} rng
+     * @param {Object} styleInfo
+     */
+    this.stylePara = function (rng, styleInfo) {
+      $.each(rng.nodes(dom.isPara, {
+        includeAncestor: true
+      }), function (idx, para) {
+        $(para).css(styleInfo);
+      });
+    };
+
+    /**
+     * insert and returns styleNodes on range.
+     *
+     * @param {WrappedRange} rng
+     * @param {Object} [options] - options for styleNodes
+     * @param {String} [options.nodeName] - default: `SPAN`
+     * @param {Boolean} [options.expandClosestSibling] - default: `false`
+     * @param {Boolean} [options.onlyPartialContains] - default: `false`
+     * @return {Node[]}
+     */
+    this.styleNodes = function (rng, options) {
+      rng = rng.splitText();
+
+      var nodeName = options && options.nodeName || 'SPAN';
+      var expandClosestSibling = !!(options && options.expandClosestSibling);
+      var onlyPartialContains = !!(options && options.onlyPartialContains);
+
+      if (rng.isCollapsed()) {
+        return [rng.insertNode(dom.create(nodeName))];
+      }
+
+      var pred = dom.makePredByNodeName(nodeName);
+      var nodes = rng.nodes(dom.isText, {
+        fullyContains: true
+      }).map(function (text) {
+        return dom.singleChildAncestor(text, pred) || dom.wrap(text, nodeName);
+      });
+
+      if (expandClosestSibling) {
+        if (onlyPartialContains) {
+          var nodesInRange = rng.nodes();
+          // compose with partial contains predication
+          pred = func.and(pred, function (node) {
+            return list.contains(nodesInRange, node);
+          });
+        }
+
+        return nodes.map(function (node) {
+          var siblings = dom.withClosestSiblings(node, pred);
+          var head = list.head(siblings);
+          var tails = list.tail(siblings);
+          $.each(tails, function (idx, elem) {
+            dom.appendChildNodes(head, elem.childNodes);
+            dom.remove(elem);
+          });
+          return list.head(siblings);
+        });
+      } else {
+        return nodes;
+      }
+    };
+
+    /**
+     * get current style on cursor
+     *
+     * @param {WrappedRange} rng
+     * @return {Object} - object contains style properties.
+     */
+    this.current = function (rng) {
+      var $cont = $(!dom.isElement(rng.sc) ? rng.sc.parentNode : rng.sc);
+      var styleInfo = this.fromNode($cont);
+
+      // document.queryCommandState for toggle state
+      // [workaround] prevent Firefox nsresult: "0x80004005 (NS_ERROR_FAILURE)"
+      try {
+        styleInfo = $.extend(styleInfo, {
+          'font-bold': document.queryCommandState('bold') ? 'bold' : 'normal',
+          'font-italic': document.queryCommandState('italic') ? 'italic' : 'normal',
+          'font-underline': document.queryCommandState('underline') ? 'underline' : 'normal',
+          'font-subscript': document.queryCommandState('subscript') ? 'subscript' : 'normal',
+          'font-superscript': document.queryCommandState('superscript') ? 'superscript' : 'normal',
+          'font-strikethrough': document.queryCommandState('strikethrough') ? 'strikethrough' : 'normal',
+          'font-family': document.queryCommandValue('fontname') || styleInfo['font-family']
+        });
+      } catch (e) {}
+
+      // list-style-type to list-style(unordered, ordered)
+      if (!rng.isOnList()) {
+        styleInfo['list-style'] = 'none';
+      } else {
+        var orderedTypes = ['circle', 'disc', 'disc-leading-zero', 'square'];
+        var isUnordered = $.inArray(styleInfo['list-style-type'], orderedTypes) > -1;
+        styleInfo['list-style'] = isUnordered ? 'unordered' : 'ordered';
+      }
+
+      var para = dom.ancestor(rng.sc, dom.isPara);
+      if (para && para.style['line-height']) {
+        styleInfo['line-height'] = para.style.lineHeight;
+      } else {
+        var lineHeight = parseInt(styleInfo['line-height'], 10) / parseInt(styleInfo['font-size'], 10);
+        styleInfo['line-height'] = lineHeight.toFixed(1);
+      }
+
+      styleInfo.anchor = rng.isOnAnchor() && dom.ancestor(rng.sc, dom.isAnchor);
+      styleInfo.ancestors = dom.listAncestor(rng.sc, dom.isEditable);
+      styleInfo.range = rng;
+
+      return styleInfo;
+    };
+  };
+
+
+  /**
+   * @class editing.Bullet
+   *
+   * @alternateClassName Bullet
+   */
+  var Bullet = function () {
+    var self = this;
+
+    /**
+     * toggle ordered list
+     */
+    this.insertOrderedList = function (editable) {
+      this.toggleList('OL', editable);
+    };
+
+    /**
+     * toggle unordered list
+     */
+    this.insertUnorderedList = function (editable) {
+      this.toggleList('UL', editable);
+    };
+
+    /**
+     * indent
+     */
+    this.indent = function (editable) {
+      var self = this;
+      var rng = range.create(editable).wrapBodyInlineWithPara();
+
+      var paras = rng.nodes(dom.isPara, { includeAncestor: true });
+      var clustereds = list.clusterBy(paras, func.peq2('parentNode'));
+
+      $.each(clustereds, function (idx, paras) {
+        var head = list.head(paras);
+        if (dom.isLi(head)) {
+          self.wrapList(paras, head.parentNode.nodeName);
+        } else {
+          $.each(paras, function (idx, para) {
+            $(para).css('marginLeft', function (idx, val) {
+              return (parseInt(val, 10) || 0) + 25;
+            });
+          });
+        }
+      });
+
+      rng.select();
+    };
+
+    /**
+     * outdent
+     */
+    this.outdent = function (editable) {
+      var self = this;
+      var rng = range.create(editable).wrapBodyInlineWithPara();
+
+      var paras = rng.nodes(dom.isPara, { includeAncestor: true });
+      var clustereds = list.clusterBy(paras, func.peq2('parentNode'));
+
+      $.each(clustereds, function (idx, paras) {
+        var head = list.head(paras);
+        if (dom.isLi(head)) {
+          self.releaseList([paras]);
+        } else {
+          $.each(paras, function (idx, para) {
+            $(para).css('marginLeft', function (idx, val) {
+              val = (parseInt(val, 10) || 0);
+              return val > 25 ? val - 25 : '';
+            });
+          });
+        }
+      });
+
+      rng.select();
+    };
+
+    /**
+     * toggle list
+     *
+     * @param {String} listName - OL or UL
+     */
+    this.toggleList = function (listName, editable) {
+      var rng = range.create(editable).wrapBodyInlineWithPara();
+
+      var paras = rng.nodes(dom.isPara, { includeAncestor: true });
+      var bookmark = rng.paraBookmark(paras);
+      var clustereds = list.clusterBy(paras, func.peq2('parentNode'));
+
+      // paragraph to list
+      if (list.find(paras, dom.isPurePara)) {
+        var wrappedParas = [];
+        $.each(clustereds, function (idx, paras) {
+          wrappedParas = wrappedParas.concat(self.wrapList(paras, listName));
+        });
+        paras = wrappedParas;
+      // list to paragraph or change list style
+      } else {
+        var diffLists = rng.nodes(dom.isList, {
+          includeAncestor: true
+        }).filter(function (listNode) {
+          return !$.nodeName(listNode, listName);
+        });
+
+        if (diffLists.length) {
+          $.each(diffLists, function (idx, listNode) {
+            dom.replace(listNode, listName);
+          });
+        } else {
+          paras = this.releaseList(clustereds, true);
+        }
+      }
+
+      range.createFromParaBookmark(bookmark, paras).select();
+    };
+
+    /**
+     * @param {Node[]} paras
+     * @param {String} listName
+     * @return {Node[]}
+     */
+    this.wrapList = function (paras, listName) {
+      var head = list.head(paras);
+      var last = list.last(paras);
+
+      var prevList = dom.isList(head.previousSibling) && head.previousSibling;
+      var nextList = dom.isList(last.nextSibling) && last.nextSibling;
+
+      var listNode = prevList || dom.insertAfter(dom.create(listName || 'UL'), last);
+
+      // P to LI
+      paras = paras.map(function (para) {
+        return dom.isPurePara(para) ? dom.replace(para, 'LI') : para;
+      });
+
+      // append to list(<ul>, <ol>)
+      dom.appendChildNodes(listNode, paras);
+
+      if (nextList) {
+        dom.appendChildNodes(listNode, list.from(nextList.childNodes));
+        dom.remove(nextList);
+      }
+
+      return paras;
+    };
+
+    /**
+     * @method releaseList
+     *
+     * @param {Array[]} clustereds
+     * @param {Boolean} isEscapseToBody
+     * @return {Node[]}
+     */
+    this.releaseList = function (clustereds, isEscapseToBody) {
+      var releasedParas = [];
+
+      $.each(clustereds, function (idx, paras) {
+        var head = list.head(paras);
+        var last = list.last(paras);
+
+        var headList = isEscapseToBody ? dom.lastAncestor(head, dom.isList) :
+                                         head.parentNode;
+        var lastList = headList.childNodes.length > 1 ? dom.splitTree(headList, {
+          node: last.parentNode,
+          offset: dom.position(last) + 1
+        }, {
+          isSkipPaddingBlankHTML: true
+        }) : null;
+
+        var middleList = dom.splitTree(headList, {
+          node: head.parentNode,
+          offset: dom.position(head)
+        }, {
+          isSkipPaddingBlankHTML: true
+        });
+
+        paras = isEscapseToBody ? dom.listDescendant(middleList, dom.isLi) :
+                                  list.from(middleList.childNodes).filter(dom.isLi);
+
+        // LI to P
+        if (isEscapseToBody || !dom.isList(headList.parentNode)) {
+          paras = paras.map(function (para) {
+            return dom.replace(para, 'P');
+          });
+        }
+
+        $.each(list.from(paras).reverse(), function (idx, para) {
+          dom.insertAfter(para, headList);
+        });
+
+        // remove empty lists
+        var rootLists = list.compact([headList, middleList, lastList]);
+        $.each(rootLists, function (idx, rootList) {
+          var listNodes = [rootList].concat(dom.listDescendant(rootList, dom.isList));
+          $.each(listNodes.reverse(), function (idx, listNode) {
+            if (!dom.nodeLength(listNode)) {
+              dom.remove(listNode, true);
+            }
+          });
+        });
+
+        releasedParas = releasedParas.concat(paras);
+      });
+
+      return releasedParas;
+    };
+  };
+
+
+  /**
+   * @class editing.Typing
+   *
+   * Typing
+   *
+   */
+  var Typing = function () {
+
+    // a Bullet instance to toggle lists off
+    var bullet = new Bullet();
+
+    /**
+     * insert tab
+     *
+     * @param {WrappedRange} rng
+     * @param {Number} tabsize
+     */
+    this.insertTab = function (rng, tabsize) {
+      var tab = dom.createText(new Array(tabsize + 1).join(dom.NBSP_CHAR));
+      rng = rng.deleteContents();
+      rng.insertNode(tab, true);
+
+      rng = range.create(tab, tabsize);
+      rng.select();
+    };
+
+    /**
+     * insert paragraph
+     */
+    this.insertParagraph = function (editable) {
+      var rng = range.create(editable);
+
+      // deleteContents on range.
+      rng = rng.deleteContents();
+
+      // Wrap range if it needs to be wrapped by paragraph
+      rng = rng.wrapBodyInlineWithPara();
+
+      // finding paragraph
+      var splitRoot = dom.ancestor(rng.sc, dom.isPara);
+
+      var nextPara;
+      // on paragraph: split paragraph
+      if (splitRoot) {
+        // if it is an empty line with li
+        if (dom.isEmpty(splitRoot) && dom.isLi(splitRoot)) {
+          // toogle UL/OL and escape
+          bullet.toggleList(splitRoot.parentNode.nodeName);
+          return;
+        // if it is an empty line with para on blockquote
+        } else if (dom.isEmpty(splitRoot) && dom.isPara(splitRoot) && dom.isBlockquote(splitRoot.parentNode)) {
+          // escape blockquote
+          dom.insertAfter(splitRoot, splitRoot.parentNode);
+          nextPara = splitRoot;
+        // if new line has content (not a line break)
+        } else {
+          nextPara = dom.splitTree(splitRoot, rng.getStartPoint());
+
+          var emptyAnchors = dom.listDescendant(splitRoot, dom.isEmptyAnchor);
+          emptyAnchors = emptyAnchors.concat(dom.listDescendant(nextPara, dom.isEmptyAnchor));
+
+          $.each(emptyAnchors, function (idx, anchor) {
+            dom.remove(anchor);
+          });
+
+          // replace empty heading, pre or custom-made styleTag with P tag
+          if ((dom.isHeading(nextPara) || dom.isPre(nextPara) || dom.isCustomStyleTag(nextPara)) && dom.isEmpty(nextPara)) {
+            nextPara = dom.replace(nextPara, 'p');
+          }
+        }
+      // no paragraph: insert empty paragraph
+      } else {
+        var next = rng.sc.childNodes[rng.so];
+        nextPara = $(dom.emptyPara)[0];
+        if (next) {
+          rng.sc.insertBefore(nextPara, next);
+        } else {
+          rng.sc.appendChild(nextPara);
+        }
+      }
+
+      range.create(nextPara, 0).normalize().select().scrollIntoView(editable);
+    };
+  };
+
+
+  /**
+   * @class Create a virtual table to create what actions to do in change.
+   * @param {object} startPoint Cell selected to apply change.
+   * @param {enum} where  Where change will be applied Row or Col. Use enum: TableResultAction.where
+   * @param {enum} action Action to be applied. Use enum: TableResultAction.requestAction
+   * @param {object} domTable Dom element of table to make changes.
+   */
+  var TableResultAction = function (startPoint, where, action, domTable) {
+    var _startPoint = { 'colPos': 0, 'rowPos': 0 };
+    var _virtualTable = [];
+    var _actionCellList = [];
+
+    //////////////////////////////////////////////
+    // Private functions
+    //////////////////////////////////////////////
+
+    /**
+     * Set the startPoint of action.
+     */
+    function setStartPoint() {
+      if (!startPoint || !startPoint.tagName || (startPoint.tagName.toLowerCase() !== 'td' && startPoint.tagName.toLowerCase() !== 'th')) {
+        console.error('Impossible to identify start Cell point.', startPoint);
+        return;
+      }
+      _startPoint.colPos = startPoint.cellIndex;
+      if (!startPoint.parentElement || !startPoint.parentElement.tagName || startPoint.parentElement.tagName.toLowerCase() !== 'tr') {
+        console.error('Impossible to identify start Row point.', startPoint);
+        return;
+      }
+      _startPoint.rowPos = startPoint.parentElement.rowIndex;
+    }
+
+    /**
+     * Define virtual table position info object.
+     * 
+     * @param {int} rowIndex Index position in line of virtual table.
+     * @param {int} cellIndex Index position in column of virtual table.
+     * @param {object} baseRow Row affected by this position.
+     * @param {object} baseCell Cell affected by this position.
+     * @param {bool} isSpan Inform if it is an span cell/row.
+     */
+    function setVirtualTablePosition(rowIndex, cellIndex, baseRow, baseCell, isRowSpan, isColSpan, isVirtualCell) {
+      var objPosition = {
+        'baseRow': baseRow,
+        'baseCell': baseCell,
+        'isRowSpan': isRowSpan,
+        'isColSpan': isColSpan,
+        'isVirtual': isVirtualCell
+      };
+      if (!_virtualTable[rowIndex]) {
+        _virtualTable[rowIndex] = [];
+      }
+      _virtualTable[rowIndex][cellIndex] = objPosition;
+    }
+
+    /**
+     * Create action cell object.
+     * 
+     * @param {object} virtualTableCellObj Object of specific position on virtual table.
+     * @param {enum} resultAction Action to be applied in that item.
+     */
+    function getActionCell(virtualTableCellObj, resultAction, virtualRowPosition, virtualColPosition) {
+      return {
+        'baseCell': virtualTableCellObj.baseCell,
+        'action': resultAction,
+        'virtualTable': {
+          'rowIndex': virtualRowPosition,
+          'cellIndex': virtualColPosition
+        }
+      };
+    }
+
+    /**
+     * Recover free index of row to append Cell.
+     * 
+     * @param {int} rowIndex Index of row to find free space.
+     * @param {int} cellIndex Index of cell to find free space in table.
+     */
+    function recoverCellIndex(rowIndex, cellIndex) {
+      if (!_virtualTable[rowIndex]) {
+        return cellIndex;
+      }
+      if (!_virtualTable[rowIndex][cellIndex]) {
+        return cellIndex;
+      }
+
+      var newCellIndex = cellIndex;
+      while (_virtualTable[rowIndex][newCellIndex]) {
+        newCellIndex++;
+        if (!_virtualTable[rowIndex][newCellIndex]) {
+          return newCellIndex;
+        }
+      }
+    }
+
+    /**
+     * Recover info about row and cell and add information to virtual table.
+     * 
+     * @param {object} row Row to recover information.
+     * @param {object} cell Cell to recover information.
+     */
+    function addCellInfoToVirtual(row, cell) {
+      var cellIndex = recoverCellIndex(row.rowIndex, cell.cellIndex);
+      var cellHasColspan = (cell.colSpan > 1);
+      var cellHasRowspan = (cell.rowSpan > 1);
+      var isThisSelectedCell = (row.rowIndex === _startPoint.rowPos && cell.cellIndex === _startPoint.colPos);
+      setVirtualTablePosition(row.rowIndex, cellIndex, row, cell, cellHasRowspan, cellHasColspan, false);
+
+      // Add span rows to virtual Table.
+      var rowspanNumber = cell.attributes.rowSpan ? parseInt(cell.attributes.rowSpan.value, 10) : 0;
+      if (rowspanNumber > 1) {
+        for (var rp = 1; rp < rowspanNumber; rp++) {
+          var rowspanIndex = row.rowIndex + rp;
+          adjustStartPoint(rowspanIndex, cellIndex, cell, isThisSelectedCell);
+          setVirtualTablePosition(rowspanIndex, cellIndex, row, cell, true, cellHasColspan, true);
+        }
+      }
+
+      // Add span cols to virtual table.
+      var colspanNumber = cell.attributes.colSpan ? parseInt(cell.attributes.colSpan.value, 10) : 0;
+      if (colspanNumber > 1) {
+        for (var cp = 1; cp < colspanNumber; cp++) {
+          var cellspanIndex = recoverCellIndex(row.rowIndex, (cellIndex + cp));
+          adjustStartPoint(row.rowIndex, cellspanIndex, cell, isThisSelectedCell);
+          setVirtualTablePosition(row.rowIndex, cellspanIndex, row, cell, cellHasRowspan, true, true);
+        }
+      }
+    }
+
+    /**
+     * Process validation and adjust of start point if needed
+     * 
+     * @param {int} rowIndex 
+     * @param {int} cellIndex 
+     * @param {object} cell 
+     * @param {bool} isSelectedCell 
+     */
+    function adjustStartPoint(rowIndex, cellIndex, cell, isSelectedCell) {
+      if (rowIndex === _startPoint.rowPos && _startPoint.colPos >= cell.cellIndex && cell.cellIndex <= cellIndex && !isSelectedCell) {
+        _startPoint.colPos++;
+      }
+    }
+
+    /**
+     * Create virtual table of cells with all cells, including span cells.
+     */
+    function createVirtualTable() {
+      var rows = domTable.rows;
+      for (var rowIndex = 0; rowIndex < rows.length; rowIndex++) {
+        var cells = rows[rowIndex].cells;
+        for (var cellIndex = 0; cellIndex < cells.length; cellIndex++) {
+          addCellInfoToVirtual(rows[rowIndex], cells[cellIndex]);
+        }
+      }
+    }
+
+    /**
+     * Get action to be applied on the cell.
+     * 
+     * @param {object} cell virtual table cell to apply action
+     */
+    function getDeleteResultActionToCell(cell) {
+      switch (where) {
+        case TableResultAction.where.Column:
+          if (cell.isColSpan) {
+            return TableResultAction.resultAction.SubtractSpanCount;
+          }
+          break;
+        case TableResultAction.where.Row:
+          if (!cell.isVirtual && cell.isRowSpan) {
+            return TableResultAction.resultAction.AddCell;
+          }
+          else if (cell.isRowSpan) {
+            return TableResultAction.resultAction.SubtractSpanCount;
+          }
+          break;
+      }
+      return TableResultAction.resultAction.RemoveCell;
+    }
+
+    /**
+     * Get action to be applied on the cell.
+     * 
+     * @param {object} cell virtual table cell to apply action
+     */
+    function getAddResultActionToCell(cell) {
+      switch (where) {
+        case TableResultAction.where.Column:
+          if (cell.isColSpan) {
+            return TableResultAction.resultAction.SumSpanCount;
+          } else if (cell.isRowSpan && cell.isVirtual) {
+            return TableResultAction.resultAction.Ignore;
+          }
+          break;
+        case TableResultAction.where.Row:
+          if (cell.isRowSpan) {
+            return TableResultAction.resultAction.SumSpanCount;
+          } else if (cell.isColSpan && cell.isVirtual) {
+            return TableResultAction.resultAction.Ignore;
+          }
+          break;
+      }
+      return TableResultAction.resultAction.AddCell;
+    }
+
+    function init() {
+      setStartPoint();
+      createVirtualTable();
+    }
+
+    //////////////////////////////////////////////
+    // Public functions
+    //////////////////////////////////////////////
+
+    /**
+     * Recover array os what to do in table.
+     */
+    this.getActionList = function () {
+      var fixedRow = (where === TableResultAction.where.Row) ? _startPoint.rowPos : -1;
+      var fixedCol = (where === TableResultAction.where.Column) ? _startPoint.colPos : -1;
+
+      var actualPosition = 0;
+      var canContinue = true;
+      while (canContinue) {
+        var rowPosition = (fixedRow >= 0) ? fixedRow : actualPosition;
+        var colPosition = (fixedCol >= 0) ? fixedCol : actualPosition;
+        var row = _virtualTable[rowPosition];
+        if (!row) {
+          canContinue = false;
+          return _actionCellList;
+        }
+        var cell = row[colPosition];
+        if (!cell) {
+          canContinue = false;
+          return _actionCellList;
+        }
+
+        // Define action to be applied in this cell
+        var resultAction = TableResultAction.resultAction.Ignore;
+        switch (action) {
+          case TableResultAction.requestAction.Add:
+            resultAction = getAddResultActionToCell(cell);
+            break;
+          case TableResultAction.requestAction.Delete:
+            resultAction = getDeleteResultActionToCell(cell);
+            break;
+        }
+        _actionCellList.push(getActionCell(cell, resultAction, rowPosition, colPosition));
+        actualPosition++;
+      }
+
+      return _actionCellList;
+    };
+
+    init();
+  };
+  /**
+  * 
+  * Where action occours enum.
+  */
+  TableResultAction.where = { 'Row': 0, 'Column': 1 };
+  /**
+  * 
+  * Requested action to apply enum.
+  */
+  TableResultAction.requestAction = { 'Add': 0, 'Delete': 1 };
+  /**
+  * 
+  * Result action to be executed enum.
+  */
+  TableResultAction.resultAction = { 'Ignore': 0, 'SubtractSpanCount': 1, 'RemoveCell': 2, 'AddCell': 3, 'SumSpanCount': 4 };
+
+  /**
+   * 
+   * @class editing.Table
+   *
+   * Table
+   *
+   */
+  var Table = function () {
+    /**
+     * handle tab key
+     *
+     * @param {WrappedRange} rng
+     * @param {Boolean} isShift
+     */
+    this.tab = function (rng, isShift) {
+      var cell = dom.ancestor(rng.commonAncestor(), dom.isCell);
+      var table = dom.ancestor(cell, dom.isTable);
+      var cells = dom.listDescendant(table, dom.isCell);
+
+      var nextCell = list[isShift ? 'prev' : 'next'](cells, cell);
+      if (nextCell) {
+        range.create(nextCell, 0).select();
+      }
+    };
+
+    /**
+     * Add a new row
+     *
+     * @param {WrappedRange} rng
+     * @param {String} position (top/bottom)
+     * @return {Node}
+     */
+    this.addRow = function (rng, position) {
+      var cell = dom.ancestor(rng.commonAncestor(), dom.isCell);
+
+      var currentTr = $(cell).closest('tr');
+      var trAttributes = this.recoverAttributes(currentTr);
+      var html = $('<tr' + trAttributes + '></tr>');
+
+      var vTable = new TableResultAction(cell, TableResultAction.where.Row,
+        TableResultAction.requestAction.Add, $(currentTr).closest('table')[0]);
+      var actions = vTable.getActionList();
+
+      for (var idCell = 0; idCell < actions.length; idCell++) {
+        var currentCell = actions[idCell];
+        var tdAttributes = this.recoverAttributes(currentCell.baseCell);
+        switch (currentCell.action) {
+          case TableResultAction.resultAction.AddCell:
+            html.append('<td' + tdAttributes + '>' + dom.blank + '</td>');
+            break;
+          case TableResultAction.resultAction.SumSpanCount:
+            if (position === 'top') {
+              var baseCellTr = currentCell.baseCell.parent;
+              var isTopFromRowSpan = (!baseCellTr ? 0 : currentCell.baseCell.closest('tr').rowIndex) <= currentTr[0].rowIndex;
+              if (isTopFromRowSpan) {
+                var newTd = $('<div></div>').append($('<td' + tdAttributes + '>' + dom.blank + '</td>').removeAttr('rowspan')).html();
+                html.append(newTd);
+                break;
+              }
+            }
+            var rowspanNumber = parseInt(currentCell.baseCell.rowSpan, 10);
+            rowspanNumber++;
+            currentCell.baseCell.setAttribute('rowSpan', rowspanNumber);
+            break;
+        }
+      }
+
+      if (position === 'top') {
+        currentTr.before(html);
+      }
+      else {
+        var cellHasRowspan = (cell.rowSpan > 1);
+        if (cellHasRowspan) {
+          var lastTrIndex = currentTr[0].rowIndex + (cell.rowSpan - 2);
+          $($(currentTr).parent().find('tr')[lastTrIndex]).after($(html));
+          return;
+        }
+        currentTr.after(html);
+      }
+    };
+
+    /**
+     * Add a new col
+     *
+     * @param {WrappedRange} rng
+     * @param {String} position (left/right)
+     * @return {Node}
+     */
+    this.addCol = function (rng, position) {
+      var cell = dom.ancestor(rng.commonAncestor(), dom.isCell);
+      var row = $(cell).closest('tr');
+      var rowsGroup = $(row).siblings();
+      rowsGroup.push(row);
+
+      var vTable = new TableResultAction(cell, TableResultAction.where.Column,
+        TableResultAction.requestAction.Add, $(row).closest('table')[0]);
+      var actions = vTable.getActionList();
+
+      for (var actionIndex = 0; actionIndex < actions.length; actionIndex++) {
+        var currentCell = actions[actionIndex];
+        var tdAttributes = this.recoverAttributes(currentCell.baseCell);
+        switch (currentCell.action) {
+          case TableResultAction.resultAction.AddCell:
+            if (position === 'right') {
+              $(currentCell.baseCell).after('<td' + tdAttributes + '>' + dom.blank + '</td>');
+            } else {
+              $(currentCell.baseCell).before('<td' + tdAttributes + '>' + dom.blank + '</td>');
+            }
+            break;
+          case TableResultAction.resultAction.SumSpanCount:
+            if (position === 'right') {
+              var colspanNumber = parseInt(currentCell.baseCell.colSpan, 10);
+              colspanNumber++;
+              currentCell.baseCell.setAttribute('colSpan', colspanNumber);
+            } else {
+              $(currentCell.baseCell).before('<td' + tdAttributes + '>' + dom.blank + '</td>');
+            }
+            break;
+        }
+      }
+    };
+
+    /*
+    * Copy attributes from element.
+    *
+    * @param {object} Element to recover attributes.
+    * @return {string} Copied string elements.
+    */
+    this.recoverAttributes = function (el) {
+      var resultStr = '';
+
+      if (!el) {
+        return resultStr;
+      }
+
+      var attrList = el.attributes || [];
+
+      for (var i = 0; i < attrList.length; i++) {
+        if (attrList[i].name.toLowerCase() === 'id') {
+          continue;
+        }
+
+        if (attrList[i].specified) {
+          resultStr += ' ' + attrList[i].name + '=\'' + attrList[i].value + '\'';
+        }
+      }
+
+      return resultStr;
+    };
+
+    /**
+     * Delete current row
+     *
+     * @param {WrappedRange} rng
+     * @return {Node}
+     */
+    this.deleteRow = function (rng) {
+      var cell = dom.ancestor(rng.commonAncestor(), dom.isCell);
+      var row = $(cell).closest('tr');
+      var cellPos = row.children('td, th').index($(cell));
+      var rowPos = row[0].rowIndex;
+
+      var vTable = new TableResultAction(cell, TableResultAction.where.Row,
+        TableResultAction.requestAction.Delete, $(row).closest('table')[0]);
+      var actions = vTable.getActionList();
+
+      for (var actionIndex = 0; actionIndex < actions.length; actionIndex++) {
+        if (!actions[actionIndex]) {
+          continue;
+        }
+
+        var baseCell = actions[actionIndex].baseCell;
+        var virtualPosition = actions[actionIndex].virtualTable;
+        var hasRowspan = (baseCell.rowSpan && baseCell.rowSpan > 1);
+        var rowspanNumber = (hasRowspan) ? parseInt(baseCell.rowSpan, 10) : 0;
+        switch (actions[actionIndex].action) {
+          case TableResultAction.resultAction.Ignore:
+            continue;
+          case TableResultAction.resultAction.AddCell:
+            var nextRow = row.next('tr')[0];
+            if (!nextRow) { continue; }
+            var cloneRow = row[0].cells[cellPos];
+            if (hasRowspan) {
+              if (rowspanNumber > 2) {
+                rowspanNumber--;
+                nextRow.insertBefore(cloneRow, nextRow.cells[cellPos]);
+                nextRow.cells[cellPos].setAttribute('rowSpan', rowspanNumber);
+                nextRow.cells[cellPos].innerHTML = '';
+              } else if (rowspanNumber === 2) {
+                nextRow.insertBefore(cloneRow, nextRow.cells[cellPos]);
+                nextRow.cells[cellPos].removeAttribute('rowSpan');
+                nextRow.cells[cellPos].innerHTML = '';
+              }
+            }
+            continue;
+          case TableResultAction.resultAction.SubtractSpanCount:
+            if (hasRowspan) {
+              if (rowspanNumber > 2) {
+                rowspanNumber--;
+                baseCell.setAttribute('rowSpan', rowspanNumber);
+                if (virtualPosition.rowIndex !== rowPos && baseCell.cellIndex === cellPos) { baseCell.innerHTML = ''; }
+              } else if (rowspanNumber === 2) {
+                baseCell.removeAttribute('rowSpan');
+                if (virtualPosition.rowIndex !== rowPos && baseCell.cellIndex === cellPos) { baseCell.innerHTML = ''; }
+              }
+            }
+            continue;
+          case TableResultAction.resultAction.RemoveCell:
+            // Do not need remove cell because row will be deleted.
+            continue;
+        }
+      }
+      row.remove();
+    };
+
+    /**
+     * Delete current col
+     *
+     * @param {WrappedRange} rng
+     * @return {Node}
+     */
+    this.deleteCol = function (rng) {
+      var cell = dom.ancestor(rng.commonAncestor(), dom.isCell);
+      var row = $(cell).closest('tr');
+      var cellPos = row.children('td, th').index($(cell));
+
+      var vTable = new TableResultAction(cell, TableResultAction.where.Column,
+        TableResultAction.requestAction.Delete, $(row).closest('table')[0]);
+      var actions = vTable.getActionList();
+
+      for (var actionIndex = 0; actionIndex < actions.length; actionIndex++) {
+        if (!actions[actionIndex]) {
+          continue;
+        }
+        switch (actions[actionIndex].action) {
+          case TableResultAction.resultAction.Ignore:
+            continue;
+          case TableResultAction.resultAction.SubtractSpanCount:
+            var baseCell = actions[actionIndex].baseCell;
+            var hasColspan = (baseCell.colSpan && baseCell.colSpan > 1);
+            if (hasColspan) {
+              var colspanNumber = (baseCell.colSpan) ? parseInt(baseCell.colSpan, 10) : 0;
+              if (colspanNumber > 2) {
+                colspanNumber--;
+                baseCell.setAttribute('colSpan', colspanNumber);
+                if (baseCell.cellIndex === cellPos) { baseCell.innerHTML = ''; }
+              } else if (colspanNumber === 2) {
+                baseCell.removeAttribute('colSpan');
+                if (baseCell.cellIndex === cellPos) { baseCell.innerHTML = ''; }
+              }
+            }
+            continue;
+          case TableResultAction.resultAction.RemoveCell:
+            dom.remove(actions[actionIndex].baseCell, true);
+            continue;
+        }
+      }
+    };
+
+    /**
+     * create empty table element
+     *
+     * @param {Number} rowCount
+     * @param {Number} colCount
+     * @return {Node}
+     */
+    this.createTable = function (colCount, rowCount, options) {
+      var tds = [], tdHTML;
+      for (var idxCol = 0; idxCol < colCount; idxCol++) {
+        tds.push('<td>' + dom.blank + '</td>');
+      }
+      tdHTML = tds.join('');
+
+      var trs = [], trHTML;
+      for (var idxRow = 0; idxRow < rowCount; idxRow++) {
+        trs.push('<tr>' + tdHTML + '</tr>');
+      }
+      trHTML = trs.join('');
+      var $table = $('<table>' + trHTML + '</table>');
+      if (options && options.tableClassName) {
+        $table.addClass(options.tableClassName);
+      }
+
+      return $table[0];
+    };
+
+    /**
+     * Delete current table
+     *
+     * @param {WrappedRange} rng
+     * @return {Node}
+     */
+    this.deleteTable = function (rng) {
+      var cell = dom.ancestor(rng.commonAncestor(), dom.isCell);
+      $(cell).closest('table').remove();
+    };
+  };
+
+
+  var KEY_BOGUS = 'bogus';
+
+  /**
+   * @class Editor
+   */
+  var Editor = function (context) {
+    var self = this;
+
+    var $note = context.layoutInfo.note;
+    var $editor = context.layoutInfo.editor;
+    var $editable = context.layoutInfo.editable;
+    var options = context.options;
+    var lang = options.langInfo;
+
+    var editable = $editable[0];
+    var lastRange = null;
+
+    var style = new Style();
+    var table = new Table();
+    var typing = new Typing();
+    var bullet = new Bullet();
+    var history = new History($editable);
+
+    this.initialize = function () {
+      // bind custom events
+      $editable.on('keydown', function (event) {
+        if (event.keyCode === key.code.ENTER) {
+          context.triggerEvent('enter', event);
+        }
+        context.triggerEvent('keydown', event);
+
+        if (!event.isDefaultPrevented()) {
+          if (options.shortcuts) {
+            self.handleKeyMap(event);
+          } else {
+            self.preventDefaultEditableShortCuts(event);
+          }
+        }
+      }).on('keyup', function (event) {
+        context.triggerEvent('keyup', event);
+      }).on('focus', function (event) {
+        context.triggerEvent('focus', event);
+      }).on('blur', function (event) {
+        context.triggerEvent('blur', event);
+      }).on('mousedown', function (event) {
+        context.triggerEvent('mousedown', event);
+      }).on('mouseup', function (event) {
+        context.triggerEvent('mouseup', event);
+      }).on('scroll', function (event) {
+        context.triggerEvent('scroll', event);
+      }).on('paste', function (event) {
+        context.triggerEvent('paste', event);
+      });
+
+      // init content before set event
+      $editable.html(dom.html($note) || dom.emptyPara);
+
+      // [workaround] IE doesn't have input events for contentEditable
+      // - see: https://goo.gl/4bfIvA
+      var changeEventName = agent.isMSIE ? 'DOMCharacterDataModified DOMSubtreeModified DOMNodeInserted' : 'input';
+      $editable.on(changeEventName, func.debounce(function () {
+        context.triggerEvent('change', $editable.html());
+      }, 100));
+
+      $editor.on('focusin', function (event) {
+        context.triggerEvent('focusin', event);
+      }).on('focusout', function (event) {
+        context.triggerEvent('focusout', event);
+      });
+
+      if (!options.airMode) {
+        if (options.width) {
+          $editor.outerWidth(options.width);
+        }
+        if (options.height) {
+          $editable.outerHeight(options.height);
+        }
+        if (options.maxHeight) {
+          $editable.css('max-height', options.maxHeight);
+        }
+        if (options.minHeight) {
+          $editable.css('min-height', options.minHeight);
+        }
+      }
+
+      history.recordUndo();
+    };
+
+    this.destroy = function () {
+      $editable.off();
+    };
+
+    this.handleKeyMap = function (event) {
+      var keyMap = options.keyMap[agent.isMac ? 'mac' : 'pc'];
+      var keys = [];
+
+      if (event.metaKey) { keys.push('CMD'); }
+      if (event.ctrlKey && !event.altKey) { keys.push('CTRL'); }
+      if (event.shiftKey) { keys.push('SHIFT'); }
+
+      var keyName = key.nameFromCode[event.keyCode];
+      if (keyName) {
+        keys.push(keyName);
+      }
+
+      var eventName = keyMap[keys.join('+')];
+      if (eventName) {
+        event.preventDefault();
+        context.invoke(eventName);
+      } else if (key.isEdit(event.keyCode)) {
+        this.afterCommand();
+      }
+    };
+
+    this.preventDefaultEditableShortCuts = function (event) {
+      // B(Bold, 66) / I(Italic, 73) / U(Underline, 85)
+      if ((event.ctrlKey || event.metaKey) &&
+        list.contains([66, 73, 85], event.keyCode)) {
+        event.preventDefault();
+      }
+    };
+
+    /**
+     * create range
+     * @return {WrappedRange}
+     */
+    this.createRange = function () {
+      this.focus();
+      return range.create(editable);
+    };
+
+    /**
+     * saveRange
+     *
+     * save current range
+     *
+     * @param {Boolean} [thenCollapse=false]
+     */
+    this.saveRange = function (thenCollapse) {
+      lastRange = this.createRange();
+      if (thenCollapse) {
+        lastRange.collapse().select();
+      }
+    };
+
+    /**
+     * restoreRange
+     *
+     * restore lately range
+     */
+    this.restoreRange = function () {
+      if (lastRange) {
+        lastRange.select();
+        this.focus();
+      }
+    };
+
+    this.saveTarget = function (node) {
+      $editable.data('target', node);
+    };
+
+    this.clearTarget = function () {
+      $editable.removeData('target');
+    };
+
+    this.restoreTarget = function () {
+      return $editable.data('target');
+    };
+
+    /**
+     * currentStyle
+     *
+     * current style
+     * @return {Object|Boolean} unfocus
+     */
+    this.currentStyle = function () {
+      var rng = range.create();
+      if (rng) {
+        rng = rng.normalize();
+      }
+      return rng ? style.current(rng) : style.fromNode($editable);
+    };
+
+    /**
+     * style from node
+     *
+     * @param {jQuery} $node
+     * @return {Object}
+     */
+    this.styleFromNode = function ($node) {
+      return style.fromNode($node);
+    };
+
+    /**
+     * undo
+     */
+    this.undo = function () {
+      context.triggerEvent('before.command', $editable.html());
+      history.undo();
+      context.triggerEvent('change', $editable.html());
+    };
+    context.memo('help.undo', lang.help.undo);
+
+    /**
+     * redo
+     */
+    this.redo = function () {
+      context.triggerEvent('before.command', $editable.html());
+      history.redo();
+      context.triggerEvent('change', $editable.html());
+    };
+    context.memo('help.redo', lang.help.redo);
+
+    /**
+     * before command
+     */
+    var beforeCommand = this.beforeCommand = function () {
+      context.triggerEvent('before.command', $editable.html());
+      // keep focus on editable before command execution
+      self.focus();
+    };
+
+    /**
+     * after command
+     * @param {Boolean} isPreventTrigger
+     */
+    var afterCommand = this.afterCommand = function (isPreventTrigger) {
+      history.recordUndo();
+      if (!isPreventTrigger) {
+        context.triggerEvent('change', $editable.html());
+      }
+    };
+
+    /* jshint ignore:start */
+    // native commands(with execCommand), generate function for execCommand
+    var commands = ['bold', 'italic', 'underline', 'strikethrough', 'superscript', 'subscript',
+                    'justifyLeft', 'justifyCenter', 'justifyRight', 'justifyFull',
+                    'formatBlock', 'removeFormat',
+                    'backColor', 'fontName'];
+
+    for (var idx = 0, len = commands.length; idx < len; idx ++) {
+      this[commands[idx]] = (function (sCmd) {
+        return function (value) {
+          beforeCommand();
+          document.execCommand(sCmd, false, value);
+          afterCommand(true);
+        };
+      })(commands[idx]);
+      context.memo('help.' + commands[idx], lang.help[commands[idx]]);
+    }
+    /* jshint ignore:end */
+
+    /**
+     * handle tab key
+     */
+    this.tab = function () {
+      var rng = this.createRange();
+      if (rng.isCollapsed() && rng.isOnCell()) {
+        table.tab(rng);
+      } else {
+        beforeCommand();
+        typing.insertTab(rng, options.tabSize);
+        afterCommand();
+      }
+    };
+    context.memo('help.tab', lang.help.tab);
+
+    /**
+     * handle shift+tab key
+     */
+    this.untab = function () {
+      var rng = this.createRange();
+      if (rng.isCollapsed() && rng.isOnCell()) {
+        table.tab(rng, true);
+      }
+    };
+    context.memo('help.untab', lang.help.untab);
+
+    /**
+     * run given function between beforeCommand and afterCommand
+     */
+    this.wrapCommand = function (fn) {
+      return function () {
+        beforeCommand();
+        fn.apply(self, arguments);
+        afterCommand();
+      };
+    };
+
+    /**
+     * insert paragraph
+     */
+    this.insertParagraph = this.wrapCommand(function () {
+      typing.insertParagraph(editable);
+    });
+    context.memo('help.insertParagraph', lang.help.insertParagraph);
+
+    this.insertOrderedList = this.wrapCommand(function () {
+      bullet.insertOrderedList(editable);
+    });
+    context.memo('help.insertOrderedList', lang.help.insertOrderedList);
+
+    this.insertUnorderedList = this.wrapCommand(function () {
+      bullet.insertUnorderedList(editable);
+    });
+    context.memo('help.insertUnorderedList', lang.help.insertUnorderedList);
+
+    this.indent = this.wrapCommand(function () {
+      bullet.indent(editable);
+    });
+    context.memo('help.indent', lang.help.indent);
+
+    this.outdent = this.wrapCommand(function () {
+      bullet.outdent(editable);
+    });
+    context.memo('help.outdent', lang.help.outdent);
+
+    /**
+     * insert image
+     *
+     * @param {String} src
+     * @param {String|Function} param
+     * @return {Promise}
+     */
+    this.insertImage = function (src, param) {
+      return async.createImage(src, param).then(function ($image) {
+        beforeCommand();
+
+        if (typeof param === 'function') {
+          param($image);
+        } else {
+          if (typeof param === 'string') {
+            $image.attr('data-filename', param);
+          }
+          $image.css('width', Math.min($editable.width(), $image.width()));
+        }
+
+        $image.show();
+        range.create(editable).insertNode($image[0]);
+        range.createFromNodeAfter($image[0]).select();
+        afterCommand();
+      }).fail(function (e) {
+        context.triggerEvent('image.upload.error', e);
+      });
+    };
+
+    /**
+     * insertImages
+     * @param {File[]} files
+     */
+    this.insertImages = function (files) {
+      $.each(files, function (idx, file) {
+        var filename = file.name;
+        if (options.maximumImageFileSize && options.maximumImageFileSize < file.size) {
+          context.triggerEvent('image.upload.error', lang.image.maximumFileSizeError);
+        } else {
+          async.readFileAsDataURL(file).then(function (dataURL) {
+            return self.insertImage(dataURL, filename);
+          }).fail(function () {
+            context.triggerEvent('image.upload.error');
+          });
+        }
+      });
+    };
+
+    /**
+     * insertImagesOrCallback
+     * @param {File[]} files
+     */
+    this.insertImagesOrCallback = function (files) {
+      var callbacks = options.callbacks;
+
+      // If onImageUpload options setted
+      if (callbacks.onImageUpload) {
+        context.triggerEvent('image.upload', files);
+      // else insert Image as dataURL
+      } else {
+        this.insertImages(files);
+      }
+    };
+
+    /**
+     * insertNode
+     * insert node
+     * @param {Node} node
+     */
+    this.insertNode = this.wrapCommand(function (node) {
+      var rng = this.createRange();
+      rng.insertNode(node);
+      range.createFromNodeAfter(node).select();
+    });
+
+    /**
+     * insert text
+     * @param {String} text
+     */
+    this.insertText = this.wrapCommand(function (text) {
+      var rng = this.createRange();
+      var textNode = rng.insertNode(dom.createText(text));
+      range.create(textNode, dom.nodeLength(textNode)).select();
+    });
+
+    /**
+     * return selected plain text
+     * @return {String} text
+     */
+    this.getSelectedText = function () {
+      var rng = this.createRange();
+
+      // if range on anchor, expand range with anchor
+      if (rng.isOnAnchor()) {
+        rng = range.createFromNode(dom.ancestor(rng.sc, dom.isAnchor));
+      }
+
+      return rng.toString();
+    };
+
+    /**
+     * paste HTML
+     * @param {String} markup
+     */
+    this.pasteHTML = this.wrapCommand(function (markup) {
+      var contents = this.createRange().pasteHTML(markup);
+      range.createFromNodeAfter(list.last(contents)).select();
+    });
+
+    /**
+     * formatBlock
+     *
+     * @param {String} tagName
+     */
+    this.formatBlock = this.wrapCommand(function (tagName, $target) {
+      var onApplyCustomStyle = context.options.callbacks.onApplyCustomStyle;
+      if (onApplyCustomStyle) {
+        onApplyCustomStyle.call(this, $target, context, this.onFormatBlock);
+      } else {
+        this.onFormatBlock(tagName);
+      }
+    });
+
+    this.onFormatBlock = function (tagName) {
+      // [workaround] for MSIE, IE need `<`
+      tagName = agent.isMSIE ? '<' + tagName + '>' : tagName;
+      document.execCommand('FormatBlock', false, tagName);
+    };
+
+    this.formatPara = function () {
+      this.formatBlock('P');
+    };
+    context.memo('help.formatPara', lang.help.formatPara);
+
+    /* jshint ignore:start */
+    for (var idx = 1; idx <= 6; idx ++) {
+      this['formatH' + idx] = function (idx) {
+        return function () {
+          this.formatBlock('H' + idx);
+        };
+      }(idx);
+      context.memo('help.formatH'+idx, lang.help['formatH' + idx]);
+    };
+    /* jshint ignore:end */
+
+    /**
+     * fontSize
+     *
+     * @param {String} value - px
+     */
+    this.fontSize = function (value) {
+      var rng = this.createRange();
+
+      if (rng && rng.isCollapsed()) {
+        var spans = style.styleNodes(rng);
+        var firstSpan = list.head(spans);
+
+        $(spans).css({
+          'font-size': value + 'px'
+        });
+
+        // [workaround] added styled bogus span for style
+        //  - also bogus character needed for cursor position
+        if (firstSpan && !dom.nodeLength(firstSpan)) {
+          firstSpan.innerHTML = dom.ZERO_WIDTH_NBSP_CHAR;
+          range.createFromNodeAfter(firstSpan.firstChild).select();
+          $editable.data(KEY_BOGUS, firstSpan);
+        }
+      } else {
+        beforeCommand();
+        $(style.styleNodes(rng)).css({
+          'font-size': value + 'px'
+        });
+        afterCommand();
+      }
+    };
+
+    /**
+     * insert horizontal rule
+     */
+    this.insertHorizontalRule = this.wrapCommand(function () {
+      var hrNode = this.createRange().insertNode(dom.create('HR'));
+      if (hrNode.nextSibling) {
+        range.create(hrNode.nextSibling, 0).normalize().select();
+      }
+    });
+    context.memo('help.insertHorizontalRule', lang.help.insertHorizontalRule);
+
+    /**
+     * remove bogus node and character
+     */
+    this.removeBogus = function () {
+      var bogusNode = $editable.data(KEY_BOGUS);
+      if (!bogusNode) {
+        return;
+      }
+
+      var textNode = list.find(list.from(bogusNode.childNodes), dom.isText);
+
+      var bogusCharIdx = textNode.nodeValue.indexOf(dom.ZERO_WIDTH_NBSP_CHAR);
+      if (bogusCharIdx !== -1) {
+        textNode.deleteData(bogusCharIdx, 1);
+      }
+
+      if (dom.isEmpty(bogusNode)) {
+        dom.remove(bogusNode);
+      }
+
+      $editable.removeData(KEY_BOGUS);
+    };
+
+    /**
+     * lineHeight
+     * @param {String} value
+     */
+    this.lineHeight = this.wrapCommand(function (value) {
+      style.stylePara(this.createRange(), {
+        lineHeight: value
+      });
+    });
+
+    /**
+     * unlink
+     *
+     * @type command
+     */
+    this.unlink = function () {
+      var rng = this.createRange();
+      if (rng.isOnAnchor()) {
+        var anchor = dom.ancestor(rng.sc, dom.isAnchor);
+        rng = range.createFromNode(anchor);
+        rng.select();
+
+        beforeCommand();
+        document.execCommand('unlink');
+        afterCommand();
+      }
+    };
+
+    /**
+     * create link (command)
+     *
+     * @param {Object} linkInfo
+     */
+    this.createLink = this.wrapCommand(function (linkInfo) {
+      var linkUrl = linkInfo.url;
+      var linkText = linkInfo.text;
+      var isNewWindow = linkInfo.isNewWindow;
+      var rng = linkInfo.range || this.createRange();
+      var isTextChanged = rng.toString() !== linkText;
+
+      // handle spaced urls from input
+      if (typeof linkUrl === 'string') {
+        linkUrl = linkUrl.trim();
+      }
+
+      if (options.onCreateLink) {
+        linkUrl = options.onCreateLink(linkUrl);
+      } else {
+        // if url doesn't match an URL schema, set http:// as default
+        linkUrl = /^[A-Za-z][A-Za-z0-9+-.]*\:[\/\/]?/.test(linkUrl) ?
+          linkUrl : 'http://' + linkUrl;
+      }
+
+      var anchors = [];
+      if (isTextChanged) {
+        rng = rng.deleteContents();
+        var anchor = rng.insertNode($('<A>' + linkText + '</A>')[0]);
+        anchors.push(anchor);
+      } else {
+        anchors = style.styleNodes(rng, {
+          nodeName: 'A',
+          expandClosestSibling: true,
+          onlyPartialContains: true
+        });
+      }
+
+      $.each(anchors, function (idx, anchor) {
+        $(anchor).attr('href', linkUrl);
+        if (isNewWindow) {
+          $(anchor).attr('target', '_blank');
+        } else {
+          $(anchor).removeAttr('target');
+        }
+      });
+
+      var startRange = range.createFromNodeBefore(list.head(anchors));
+      var startPoint = startRange.getStartPoint();
+      var endRange = range.createFromNodeAfter(list.last(anchors));
+      var endPoint = endRange.getEndPoint();
+
+      range.create(
+        startPoint.node,
+        startPoint.offset,
+        endPoint.node,
+        endPoint.offset
+      ).select();
+    });
+
+    /**
+     * returns link info
+     *
+     * @return {Object}
+     * @return {WrappedRange} return.range
+     * @return {String} return.text
+     * @return {Boolean} [return.isNewWindow=true]
+     * @return {String} [return.url=""]
+     */
+    this.getLinkInfo = function () {
+      var rng = this.createRange().expand(dom.isAnchor);
+
+      // Get the first anchor on range(for edit).
+      var $anchor = $(list.head(rng.nodes(dom.isAnchor)));
+      var linkInfo = {
+        range: rng,
+        text: rng.toString(),
+        url: $anchor.length ? $anchor.attr('href') : ''
+      };
+
+      // Define isNewWindow when anchor exists.
+      if ($anchor.length) {
+        linkInfo.isNewWindow = $anchor.attr('target') === '_blank';
+      }
+
+      return linkInfo;
+    };
+
+    /**
+     * setting color
+     *
+     * @param {Object} sObjColor  color code
+     * @param {String} sObjColor.foreColor foreground color
+     * @param {String} sObjColor.backColor background color
+     */
+    this.color = this.wrapCommand(function (colorInfo) {
+      var foreColor = colorInfo.foreColor;
+      var backColor = colorInfo.backColor;
+
+      if (foreColor) { document.execCommand('foreColor', false, foreColor); }
+      if (backColor) { document.execCommand('backColor', false, backColor); }
+    });
+
+    /**
+     * Set foreground color
+     *
+     * @param {String} colorCode foreground color code
+     */
+    this.foreColor = this.wrapCommand(function (colorInfo) {
+      document.execCommand('styleWithCSS', false, true);
+      document.execCommand('foreColor', false, colorInfo);
+    });
+
+    /**
+     * insert Table
+     *
+     * @param {String} dimension of table (ex : "5x5")
+     */
+    this.insertTable = this.wrapCommand(function (dim) {
+      var dimension = dim.split('x');
+
+      var rng = this.createRange().deleteContents();
+      rng.insertNode(table.createTable(dimension[0], dimension[1], options));
+    });
+
+     /**
+     * @method addRow
+     *
+     *
+     */
+    this.addRow = function (position) {
+      var rng = this.createRange($editable);
+      if (rng.isCollapsed() && rng.isOnCell()) {
+        beforeCommand();
+        table.addRow(rng, position);
+        afterCommand();
+      }
+    };
+
+     /**
+     * @method addCol
+     *
+     *
+     */
+    this.addCol = function (position) {
+      var rng = this.createRange($editable);
+      if (rng.isCollapsed() && rng.isOnCell()) {
+        beforeCommand();
+        table.addCol(rng, position);
+        afterCommand();
+      }
+    };
+
+    /**
+     * @method deleteRow
+     *
+     *
+     */
+    this.deleteRow = function () {
+      var rng = this.createRange($editable);
+      if (rng.isCollapsed() && rng.isOnCell()) {
+        beforeCommand();
+        table.deleteRow(rng);
+        afterCommand();
+      }
+    };
+
+    /**
+     * @method deleteCol
+     *
+     *
+     */
+    this.deleteCol = function () {
+      var rng = this.createRange($editable);
+      if (rng.isCollapsed() && rng.isOnCell()) {
+        beforeCommand();
+        table.deleteCol(rng);
+        afterCommand();
+      }
+    };
+
+    /**
+     * @method deleteTable
+     *
+     *
+     */
+    this.deleteTable = function () {
+      var rng = this.createRange($editable);
+      if (rng.isCollapsed() && rng.isOnCell()) {
+        beforeCommand();
+        table.deleteTable(rng);
+        afterCommand();
+      }
+    };
+
+    /**
+     * float me
+     *
+     * @param {String} value
+     */
+    this.floatMe = this.wrapCommand(function (value) {
+      var $target = $(this.restoreTarget());
+      $target.toggleClass('note-float-left', value === 'left');
+      $target.toggleClass('note-float-right', value === 'right');
+      $target.css('float', value);
+    });
+
+    /**
+     * resize overlay element
+     * @param {String} value
+     */
+    this.resize = this.wrapCommand(function (value) {
+      var $target = $(this.restoreTarget());
+      $target.css({
+        width: value * 100 + '%',
+        height: ''
+      });
+    });
+
+    /**
+     * @param {Position} pos
+     * @param {jQuery} $target - target element
+     * @param {Boolean} [bKeepRatio] - keep ratio
+     */
+    this.resizeTo = function (pos, $target, bKeepRatio) {
+      var imageSize;
+      if (bKeepRatio) {
+        var newRatio = pos.y / pos.x;
+        var ratio = $target.data('ratio');
+        imageSize = {
+          width: ratio > newRatio ? pos.x : pos.y / ratio,
+          height: ratio > newRatio ? pos.x * ratio : pos.y
+        };
+      } else {
+        imageSize = {
+          width: pos.x,
+          height: pos.y
+        };
+      }
+
+      $target.css(imageSize);
+    };
+
+    /**
+     * remove media object
+     */
+    this.removeMedia = this.wrapCommand(function () {
+      var $target = $(this.restoreTarget()).detach();
+      context.triggerEvent('media.delete', $target, $editable);
+    });
+
+    /**
+     * returns whether editable area has focus or not.
+     */
+    this.hasFocus = function () {
+      return $editable.is(':focus');
+    };
+
+    /**
+     * set focus
+     */
+    this.focus = function () {
+      // [workaround] Screen will move when page is scolled in IE.
+      //  - do focus when not focused
+      if (!this.hasFocus()) {
+        $editable.focus();
+      }
+    };
+
+    /**
+     * returns whether contents is empty or not.
+     * @return {Boolean}
+     */
+    this.isEmpty = function () {
+      return dom.isEmpty($editable[0]) || dom.emptyPara === $editable.html();
+    };
+
+    /**
+     * Removes all contents and restores the editable instance to an _emptyPara_.
+     */
+    this.empty = function () {
+      context.invoke('code', dom.emptyPara);
+    };
+  };
+
+  var Clipboard = function (context) {
+    var self = this;
+
+    var $editable = context.layoutInfo.editable;
+
+    this.events = {
+      'summernote.keydown': function (we, e) {
+        if (self.needKeydownHook()) {
+          if ((e.ctrlKey || e.metaKey) && e.keyCode === key.code.V) {
+            context.invoke('editor.saveRange');
+            self.$paste.focus();
+
+            setTimeout(function () {
+              self.pasteByHook();
+            }, 0);
+          }
+        }
+      }
+    };
+
+    this.needKeydownHook = function () {
+      return (agent.isMSIE && agent.browserVersion > 10) || agent.isFF;
+    };
+
+    this.initialize = function () {
+      // [workaround] getting image from clipboard
+      //  - IE11 and Firefox: CTRL+v hook
+      //  - Webkit: event.clipboardData
+      if (this.needKeydownHook()) {
+        this.$paste = $('<div tabindex="-1" />').attr('contenteditable', true).css({
+          position: 'absolute',
+          left: -100000,
+          opacity: 0
+        });
+        $editable.before(this.$paste);
+
+        this.$paste.on('paste', function (event) {
+          context.triggerEvent('paste', event);
+        });
+      } else {
+        $editable.on('paste', this.pasteByEvent);
+      }
+    };
+
+    this.destroy = function () {
+      if (this.needKeydownHook()) {
+        this.$paste.remove();
+        this.$paste = null;
+      }
+    };
+
+    this.pasteByHook = function () {
+      var node = this.$paste[0].firstChild;
+
+      var src = node && node.src;
+      if (dom.isImg(node) && src.indexOf('data:') === 0) {
+        var decodedData = atob(node.src.split(',')[1]);
+        var array = new Uint8Array(decodedData.length);
+        for (var i = 0; i < decodedData.length; i++) {
+          array[i] = decodedData.charCodeAt(i);
+        }
+
+        var blob = new Blob([array], { type: 'image/png' });
+        blob.name = 'clipboard.png';
+
+        context.invoke('editor.restoreRange');
+        context.invoke('editor.focus');
+        context.invoke('editor.insertImagesOrCallback', [blob]);
+      } else {
+        var pasteContent = $('<div />').html(this.$paste.html()).html();
+        context.invoke('editor.restoreRange');
+        context.invoke('editor.focus');
+
+        if (pasteContent) {
+          context.invoke('editor.pasteHTML', pasteContent);
+        }
+      }
+
+      this.$paste.empty();
+    };
+
+    /**
+     * paste by clipboard event
+     *
+     * @param {Event} event
+     */
+    this.pasteByEvent = function (event) {
+      var clipboardData = event.originalEvent.clipboardData;
+      if (clipboardData && clipboardData.items && clipboardData.items.length) {
+        var item = list.head(clipboardData.items);
+        if (item.kind === 'file' && item.type.indexOf('image/') !== -1) {
+          context.invoke('editor.insertImagesOrCallback', [item.getAsFile()]);
+        }
+        context.invoke('editor.afterCommand');
+      }
+    };
+  };
+
+  var Dropzone = function (context) {
+    var $document = $(document);
+    var $editor = context.layoutInfo.editor;
+    var $editable = context.layoutInfo.editable;
+    var options = context.options;
+    var lang = options.langInfo;
+    var documentEventHandlers = {};
+
+    var $dropzone = $([
+      '<div class="note-dropzone">',
+      '  <div class="note-dropzone-message"/>',
+      '</div>'
+    ].join('')).prependTo($editor);
+
+    var detachDocumentEvent = function () {
+      Object.keys(documentEventHandlers).forEach(function (key) {
+        $document.off(key.substr(2).toLowerCase(), documentEventHandlers[key]);
+      });
+      documentEventHandlers = {};
+    };
+
+    /**
+     * attach Drag and Drop Events
+     */
+    this.initialize = function () {
+      if (options.disableDragAndDrop) {
+        // prevent default drop event
+        documentEventHandlers.onDrop = function (e) {
+          e.preventDefault();
+        };
+        $document.on('drop', documentEventHandlers.onDrop);
+      } else {
+        this.attachDragAndDropEvent();
+      }
+    };
+
+    /**
+     * attach Drag and Drop Events
+     */
+    this.attachDragAndDropEvent = function () {
+      var collection = $(),
+          $dropzoneMessage = $dropzone.find('.note-dropzone-message');
+
+      documentEventHandlers.onDragenter = function (e) {
+        var isCodeview = context.invoke('codeview.isActivated');
+        var hasEditorSize = $editor.width() > 0 && $editor.height() > 0;
+        if (!isCodeview && !collection.length && hasEditorSize) {
+          $editor.addClass('dragover');
+          $dropzone.width($editor.width());
+          $dropzone.height($editor.height());
+          $dropzoneMessage.text(lang.image.dragImageHere);
+        }
+        collection = collection.add(e.target);
+      };
+
+      documentEventHandlers.onDragleave = function (e) {
+        collection = collection.not(e.target);
+        if (!collection.length) {
+          $editor.removeClass('dragover');
+        }
+      };
+
+      documentEventHandlers.onDrop = function () {
+        collection = $();
+        $editor.removeClass('dragover');
+      };
+
+      // show dropzone on dragenter when dragging a object to document
+      // -but only if the editor is visible, i.e. has a positive width and height
+      $document.on('dragenter', documentEventHandlers.onDragenter)
+        .on('dragleave', documentEventHandlers.onDragleave)
+        .on('drop', documentEventHandlers.onDrop);
+
+      // change dropzone's message on hover.
+      $dropzone.on('dragenter', function () {
+        $dropzone.addClass('hover');
+        $dropzoneMessage.text(lang.image.dropImage);
+      }).on('dragleave', function () {
+        $dropzone.removeClass('hover');
+        $dropzoneMessage.text(lang.image.dragImageHere);
+      });
+
+      // attach dropImage
+      $dropzone.on('drop', function (event) {
+        var dataTransfer = event.originalEvent.dataTransfer;
+
+        if (dataTransfer && dataTransfer.files && dataTransfer.files.length) {
+          event.preventDefault();
+          $editable.focus();
+          context.invoke('editor.insertImagesOrCallback', dataTransfer.files);
+        } else {
+          $.each(dataTransfer.types, function (idx, type) {
+            var content = dataTransfer.getData(type);
+
+            if (type.toLowerCase().indexOf('text') > -1) {
+              context.invoke('editor.pasteHTML', content);
+            } else {
+              $(content).each(function () {
+                context.invoke('editor.insertNode', this);
+              });
+            }
+          });
+        }
+      }).on('dragover', false); // prevent default dragover event
+    };
+
+    this.destroy = function () {
+      detachDocumentEvent();
+    };
+  };
+
+
+  var CodeMirror;
+  if (agent.hasCodeMirror) {
+    if (agent.isSupportAmd) {
+      require(['codemirror'], function (cm) {
+        CodeMirror = cm;
+      });
+    } else {
+      CodeMirror = window.CodeMirror;
+    }
+  }
+
+  /**
+   * @class Codeview
+   */
+  var Codeview = function (context) {
+    var $editor = context.layoutInfo.editor;
+    var $editable = context.layoutInfo.editable;
+    var $codable = context.layoutInfo.codable;
+    var options = context.options;
+
+    this.sync = function () {
+      var isCodeview = this.isActivated();
+      if (isCodeview && agent.hasCodeMirror) {
+        $codable.data('cmEditor').save();
+      }
+    };
+
+    /**
+     * @return {Boolean}
+     */
+    this.isActivated = function () {
+      return $editor.hasClass('codeview');
+    };
+
+    /**
+     * toggle codeview
+     */
+    this.toggle = function () {
+      if (this.isActivated()) {
+        this.deactivate();
+      } else {
+        this.activate();
+      }
+      context.triggerEvent('codeview.toggled');
+    };
+
+    /**
+     * activate code view
+     */
+    this.activate = function () {
+      $codable.val(dom.html($editable, options.prettifyHtml));
+      $codable.height($editable.height());
+
+      context.invoke('toolbar.updateCodeview', true);
+      $editor.addClass('codeview');
+      $codable.focus();
+
+      // activate CodeMirror as codable
+      if (agent.hasCodeMirror) {
+        var cmEditor = CodeMirror.fromTextArea($codable[0], options.codemirror);
+
+        // CodeMirror TernServer
+        if (options.codemirror.tern) {
+          var server = new CodeMirror.TernServer(options.codemirror.tern);
+          cmEditor.ternServer = server;
+          cmEditor.on('cursorActivity', function (cm) {
+            server.updateArgHints(cm);
+          });
+        }
+
+        // CodeMirror hasn't Padding.
+        cmEditor.setSize(null, $editable.outerHeight());
+        $codable.data('cmEditor', cmEditor);
+      }
+    };
+
+    /**
+     * deactivate code view
+     */
+    this.deactivate = function () {
+      // deactivate CodeMirror as codable
+      if (agent.hasCodeMirror) {
+        var cmEditor = $codable.data('cmEditor');
+        $codable.val(cmEditor.getValue());
+        cmEditor.toTextArea();
+      }
+
+      var value = dom.value($codable, options.prettifyHtml) || dom.emptyPara;
+      var isChange = $editable.html() !== value;
+
+      $editable.html(value);
+      $editable.height(options.height ? $codable.height() : 'auto');
+      $editor.removeClass('codeview');
+
+      if (isChange) {
+        context.triggerEvent('change', $editable.html(), $editable);
+      }
+
+      $editable.focus();
+
+      context.invoke('toolbar.updateCodeview', false);
+    };
+
+    this.destroy = function () {
+      if (this.isActivated()) {
+        this.deactivate();
+      }
+    };
+  };
+
+  var EDITABLE_PADDING = 24;
+
+  var Statusbar = function (context) {
+    var $document = $(document);
+    var $statusbar = context.layoutInfo.statusbar;
+    var $editable = context.layoutInfo.editable;
+    var options = context.options;
+
+    this.initialize = function () {
+      if (options.airMode || options.disableResizeEditor) {
+        this.destroy();
+        return;
+      }
+
+      $statusbar.on('mousedown', function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+
+        var editableTop = $editable.offset().top - $document.scrollTop();
+        var onMouseMove = function (event) {
+          var height = event.clientY - (editableTop + EDITABLE_PADDING);
+
+          height = (options.minheight > 0) ? Math.max(height, options.minheight) : height;
+          height = (options.maxHeight > 0) ? Math.min(height, options.maxHeight) : height;
+
+          $editable.height(height);
+        };
+
+        $document
+          .on('mousemove', onMouseMove)
+          .one('mouseup', function () {
+            $document.off('mousemove', onMouseMove);
+          });
+      });
+    };
+
+    this.destroy = function () {
+      $statusbar.off();
+      $statusbar.remove();
+    };
+  };
+
+  var Fullscreen = function (context) {
+    var self = this;
+    var $editor = context.layoutInfo.editor;
+    var $toolbar = context.layoutInfo.toolbar;
+    var $editable = context.layoutInfo.editable;
+    var $codable = context.layoutInfo.codable;
+
+    var $window = $(window);
+    var $scrollbar = $('html, body');
+
+    this.resizeTo = function (size) {
+      $editable.css('height', size.h);
+      $codable.css('height', size.h);
+      if ($codable.data('cmeditor')) {
+        $codable.data('cmeditor').setsize(null, size.h);
+      }
+    };
+
+    this.onResize = function () {
+      self.resizeTo({
+        h: $window.height() - $toolbar.outerHeight()
+      });
+    };
+
+    /**
+     * toggle fullscreen
+     */
+    this.toggle = function () {
+      $editor.toggleClass('fullscreen');
+      if (this.isFullscreen()) {
+        $editable.data('orgHeight', $editable.css('height'));
+        $window.on('resize', this.onResize).trigger('resize');
+        $scrollbar.css('overflow', 'hidden');
+      } else {
+        $window.off('resize', this.onResize);
+        this.resizeTo({ h: $editable.data('orgHeight') });
+        $scrollbar.css('overflow', 'visible');
+      }
+
+      context.invoke('toolbar.updateFullscreen', this.isFullscreen());
+    };
+
+    this.isFullscreen = function () {
+      return $editor.hasClass('fullscreen');
+    };
+  };
+
+  var Handle = function (context) {
+    var self = this;
+
+    var $document = $(document);
+    var $editingArea = context.layoutInfo.editingArea;
+    var options = context.options;
+
+    this.events = {
+      'summernote.mousedown': function (we, e) {
+        if (self.update(e.target)) {
+          e.preventDefault();
+        }
+      },
+      'summernote.keyup summernote.scroll summernote.change summernote.dialog.shown': function () {
+        self.update();
+      },
+      'summernote.disable': function () {
+        self.hide();
+      },
+      'summernote.codeview.toggled': function () {
+        self.update();
+      }
+    };
+
+    this.initialize = function () {
+      this.$handle = $([
+        '<div class="note-handle">',
+        '<div class="note-control-selection">',
+        '<div class="note-control-selection-bg"></div>',
+        '<div class="note-control-holder note-control-nw"></div>',
+        '<div class="note-control-holder note-control-ne"></div>',
+        '<div class="note-control-holder note-control-sw"></div>',
+        '<div class="',
+        (options.disableResizeImage ? 'note-control-holder' : 'note-control-sizing'),
+        ' note-control-se"></div>',
+        (options.disableResizeImage ? '' : '<div class="note-control-selection-info"></div>'),
+        '</div>',
+        '</div>'
+      ].join('')).prependTo($editingArea);
+
+      this.$handle.on('mousedown', function (event) {
+        if (dom.isControlSizing(event.target)) {
+          event.preventDefault();
+          event.stopPropagation();
+
+          var $target = self.$handle.find('.note-control-selection').data('target'),
+              posStart = $target.offset(),
+              scrollTop = $document.scrollTop();
+
+          var onMouseMove = function (event) {
+            context.invoke('editor.resizeTo', {
+              x: event.clientX - posStart.left,
+              y: event.clientY - (posStart.top - scrollTop)
+            }, $target, !event.shiftKey);
+
+            self.update($target[0]);
+          };
+
+          $document
+            .on('mousemove', onMouseMove)
+            .one('mouseup', function (e) {
+              e.preventDefault();
+              $document.off('mousemove', onMouseMove);
+              context.invoke('editor.afterCommand');
+            });
+
+          if (!$target.data('ratio')) { // original ratio.
+            $target.data('ratio', $target.height() / $target.width());
+          }
+        }
+      });
+
+      // Listen for scrolling on the handle overlay.
+      this.$handle.on('wheel', function (e) {
+        e.preventDefault();
+        self.update();
+      });
+    };
+
+    this.destroy = function () {
+      this.$handle.remove();
+    };
+
+    this.update = function (target) {
+      if (context.isDisabled()) {
+        return false;
+      }
+
+      var isImage = dom.isImg(target);
+      var $selection = this.$handle.find('.note-control-selection');
+
+      context.invoke('imagePopover.update', target);
+
+      if (isImage) {
+        var $image = $(target);
+        var position = $image.position();
+        var pos = {
+          left: position.left + parseInt($image.css('marginLeft'), 10),
+          top: position.top + parseInt($image.css('marginTop'), 10)
+        };
+
+        // exclude margin
+        var imageSize = {
+          w: $image.outerWidth(false),
+          h: $image.outerHeight(false)
+        };
+
+        $selection.css({
+          display: 'block',
+          left: pos.left,
+          top: pos.top,
+          width: imageSize.w,
+          height: imageSize.h
+        }).data('target', $image); // save current image element.
+
+        var sizingText = imageSize.w + 'x' + imageSize.h;
+        $selection.find('.note-control-selection-info').text(sizingText);
+        context.invoke('editor.saveTarget', target);
+      } else {
+        this.hide();
+      }
+
+      return isImage;
+    };
+
+    /**
+     * hide
+     *
+     * @param {jQuery} $handle
+     */
+    this.hide = function () {
+      context.invoke('editor.clearTarget');
+      this.$handle.children().hide();
+    };
+  };
+
+  var AutoLink = function (context) {
+    var self = this;
+    var defaultScheme = 'http://';
+    var linkPattern = /^([A-Za-z][A-Za-z0-9+-.]*\:[\/\/]?|mailto:[A-Z0-9._%+-]+@)?(www\.)?(.+)$/i;
+
+    this.events = {
+      'summernote.keyup': function (we, e) {
+        if (!e.isDefaultPrevented()) {
+          self.handleKeyup(e);
+        }
+      },
+      'summernote.keydown': function (we, e) {
+        self.handleKeydown(e);
+      }
+    };
+
+    this.initialize = function () {
+      this.lastWordRange = null;
+    };
+
+    this.destroy = function () {
+      this.lastWordRange = null;
+    };
+
+    this.replace = function () {
+      if (!this.lastWordRange) {
+        return;
+      }
+
+      var keyword = this.lastWordRange.toString();
+      var match = keyword.match(linkPattern);
+
+      if (match && (match[1] || match[2])) {
+        var link = match[1] ? keyword : defaultScheme + keyword;
+        var node = $('<a />').html(keyword).attr('href', link)[0];
+
+        this.lastWordRange.insertNode(node);
+        this.lastWordRange = null;
+        context.invoke('editor.focus');
+      }
+
+    };
+
+    this.handleKeydown = function (e) {
+      if (list.contains([key.code.ENTER, key.code.SPACE], e.keyCode)) {
+        var wordRange = context.invoke('editor.createRange').getWordRange();
+        this.lastWordRange = wordRange;
+      }
+    };
+
+    this.handleKeyup = function (e) {
+      if (list.contains([key.code.ENTER, key.code.SPACE], e.keyCode)) {
+        this.replace();
+      }
+    };
+  };
+
+  /**
+   * textarea auto sync.
+   */
+  var AutoSync = function (context) {
+    var $note = context.layoutInfo.note;
+
+    this.events = {
+      'summernote.change': function () {
+        $note.val(context.invoke('code'));
+      }
+    };
+
+    this.shouldInitialize = function () {
+      return dom.isTextarea($note[0]);
+    };
+  };
+
+  var Placeholder = function (context) {
+    var self = this;
+    var $editingArea = context.layoutInfo.editingArea;
+    var options = context.options;
+
+    this.events = {
+      'summernote.init summernote.change': function () {
+        self.update();
+      },
+      'summernote.codeview.toggled': function () {
+        self.update();
+      }
+    };
+
+    this.shouldInitialize = function () {
+      return !!options.placeholder;
+    };
+
+    this.initialize = function () {
+      this.$placeholder = $('<div class="note-placeholder">');
+      this.$placeholder.on('click', function () {
+        context.invoke('focus');
+      }).text(options.placeholder).prependTo($editingArea);
+
+      this.update();
+    };
+
+    this.destroy = function () {
+      this.$placeholder.remove();
+    };
+
+    this.update = function () {
+      var isShow = !context.invoke('codeview.isActivated') && context.invoke('editor.isEmpty');
+      this.$placeholder.toggle(isShow);
+    };
+  };
+
+  var Buttons = function (context) {
+    var self = this;
+    var ui = $.summernote.ui;
+
+    var $toolbar = context.layoutInfo.toolbar;
+    var options = context.options;
+    var lang = options.langInfo;
+
+    var invertedKeyMap = func.invertObject(options.keyMap[agent.isMac ? 'mac' : 'pc']);
+
+    var representShortcut = this.representShortcut = function (editorMethod) {
+      var shortcut = invertedKeyMap[editorMethod];
+      if (!options.shortcuts || !shortcut) {
+        return '';
+      }
+
+      if (agent.isMac) {
+        shortcut = shortcut.replace('CMD', '⌘').replace('SHIFT', '⇧');
+      }
+
+      shortcut = shortcut.replace('BACKSLASH', '\\')
+                         .replace('SLASH', '/')
+                         .replace('LEFTBRACKET', '[')
+                         .replace('RIGHTBRACKET', ']');
+
+      return ' (' + shortcut + ')';
+    };
+
+    this.initialize = function () {
+      this.addToolbarButtons();
+      this.addImagePopoverButtons();
+      this.addLinkPopoverButtons();
+      this.addTablePopoverButtons();
+      this.fontInstalledMap = {};
+    };
+
+    this.destroy = function () {
+      delete this.fontInstalledMap;
+    };
+
+    this.isFontInstalled = function (name) {
+      if (!self.fontInstalledMap.hasOwnProperty(name)) {
+        self.fontInstalledMap[name] = agent.isFontInstalled(name) ||
+          list.contains(options.fontNamesIgnoreCheck, name);
+      }
+
+      return self.fontInstalledMap[name];
+    };
+
+    this.addToolbarButtons = function () {
+      context.memo('button.style', function () {
+        return ui.buttonGroup([
+          ui.button({
+            className: 'dropdown-toggle',
+            contents: ui.dropdownButtonContents(ui.icon(options.icons.magic), options),
+            tooltip: lang.style.style,
+            data: {
+              toggle: 'dropdown'
+            }
+          }),
+          ui.dropdown({
+            className: 'dropdown-style',
+            items: context.options.styleTags,
+            template: function (item) {
+
+              if (typeof item === 'string') {
+                item = { tag: item, title: (lang.style.hasOwnProperty(item) ? lang.style[item] : item) };
+              }
+
+              var tag = item.tag;
+              var title = item.title;
+              var style = item.style ? ' style="' + item.style + '" ' : '';
+              var className = item.className ? ' class="' + item.className + '"' : '';
+
+              return '<' + tag + style + className + '>' + title + '</' + tag +  '>';
+            },
+            click: context.createInvokeHandler('editor.formatBlock')
+          })
+        ]).render();
+      });
+
+      context.memo('button.bold', function () {
+        return ui.button({
+          className: 'note-btn-bold',
+          contents: ui.icon(options.icons.bold),
+          tooltip: lang.font.bold + representShortcut('bold'),
+          click: context.createInvokeHandlerAndUpdateState('editor.bold')
+        }).render();
+      });
+
+      context.memo('button.italic', function () {
+        return ui.button({
+          className: 'note-btn-italic',
+          contents: ui.icon(options.icons.italic),
+          tooltip: lang.font.italic + representShortcut('italic'),
+          click: context.createInvokeHandlerAndUpdateState('editor.italic')
+        }).render();
+      });
+
+      context.memo('button.underline', function () {
+        return ui.button({
+          className: 'note-btn-underline',
+          contents: ui.icon(options.icons.underline),
+          tooltip: lang.font.underline + representShortcut('underline'),
+          click: context.createInvokeHandlerAndUpdateState('editor.underline')
+        }).render();
+      });
+
+      context.memo('button.clear', function () {
+        return ui.button({
+          contents: ui.icon(options.icons.eraser),
+          tooltip: lang.font.clear + representShortcut('removeFormat'),
+          click: context.createInvokeHandler('editor.removeFormat')
+        }).render();
+      });
+
+      context.memo('button.strikethrough', function () {
+        return ui.button({
+          className: 'note-btn-strikethrough',
+          contents: ui.icon(options.icons.strikethrough),
+          tooltip: lang.font.strikethrough + representShortcut('strikethrough'),
+          click: context.createInvokeHandlerAndUpdateState('editor.strikethrough')
+        }).render();
+      });
+
+      context.memo('button.superscript', function () {
+        return ui.button({
+          className: 'note-btn-superscript',
+          contents: ui.icon(options.icons.superscript),
+          tooltip: lang.font.superscript,
+          click: context.createInvokeHandlerAndUpdateState('editor.superscript')
+        }).render();
+      });
+
+      context.memo('button.subscript', function () {
+        return ui.button({
+          className: 'note-btn-subscript',
+          contents: ui.icon(options.icons.subscript),
+          tooltip: lang.font.subscript,
+          click: context.createInvokeHandlerAndUpdateState('editor.subscript')
+        }).render();
+      });
+
+      context.memo('button.fontname', function () {
+        return ui.buttonGroup([
+          ui.button({
+            className: 'dropdown-toggle',
+            contents: ui.dropdownButtonContents('<span class="note-current-fontname"/>', options),
+            tooltip: lang.font.name,
+            data: {
+              toggle: 'dropdown'
+            }
+          }),
+          ui.dropdownCheck({
+            className: 'dropdown-fontname',
+            checkClassName: options.icons.menuCheck,
+            items: options.fontNames.filter(self.isFontInstalled),
+            template: function (item) {
+              return '<span style="font-family:' + item + '">' + item + '</span>';
+            },
+            click: context.createInvokeHandlerAndUpdateState('editor.fontName')
+          })
+        ]).render();
+      });
+
+      context.memo('button.fontsize', function () {
+        return ui.buttonGroup([
+          ui.button({
+            className: 'dropdown-toggle',
+            contents: ui.dropdownButtonContents('<span class="note-current-fontsize"/>', options),
+            tooltip: lang.font.size,
+            data: {
+              toggle: 'dropdown'
+            }
+          }),
+          ui.dropdownCheck({
+            className: 'dropdown-fontsize',
+            checkClassName: options.icons.menuCheck,
+            items: options.fontSizes,
+            click: context.createInvokeHandlerAndUpdateState('editor.fontSize')
+          })
+        ]).render();
+      });
+
+      context.memo('button.color', function () {
+        return ui.buttonGroup({
+          className: 'note-color',
+          children: [
+            ui.button({
+              className: 'note-current-color-button',
+              contents: ui.icon(options.icons.font + ' note-recent-color'),
+              tooltip: lang.color.recent,
+              click: function (e) {
+                var $button = $(e.currentTarget);
+                context.invoke('editor.color', {
+                  backColor: $button.attr('data-backColor'),
+                  foreColor: $button.attr('data-foreColor')
+                });
+              },
+              callback: function ($button) {
+                var $recentColor = $button.find('.note-recent-color');
+                $recentColor.css('background-color', '#FFFF00');
+                $button.attr('data-backColor', '#FFFF00');
+              }
+            }),
+            ui.button({
+              className: 'dropdown-toggle',
+              contents: ui.dropdownButtonContents('', options),
+              tooltip: lang.color.more,
+              data: {
+                toggle: 'dropdown'
+              }
+            }),
+            ui.dropdown({
+              items: [
+                '<div class="note-palette">',
+                '  <div class="note-palette-title">' + lang.color.background + '</div>',
+                '  <div>',
+                '    <button type="button" class="note-color-reset btn btn-light" data-event="backColor" data-value="inherit">',
+                lang.color.transparent,
+                '    </button>',
+                '  </div>',
+                '  <div class="note-holder" data-event="backColor"/>',
+                '</div>',
+                '<div class="note-palette">',
+                '  <div class="note-palette-title">' + lang.color.foreground + '</div>',
+                '  <div>',
+                '    <button type="button" class="note-color-reset btn btn-light" data-event="removeFormat" data-value="foreColor">',
+                lang.color.resetToDefault,
+                '    </button>',
+                '  </div>',
+                '  <div class="note-holder" data-event="foreColor"/>',
+                '</div>'
+              ].join(''),
+              callback: function ($dropdown) {
+                $dropdown.find('.note-holder').each(function () {
+                  var $holder = $(this);
+                  $holder.append(ui.palette({
+                    colors: options.colors,
+                    eventName: $holder.data('event'),
+                    tooltip: options.tooltip
+                  }).render());
+                });
+              },
+              click: function (event) {
+                var $button = $(event.target);
+                var eventName = $button.data('event');
+                var value = $button.data('value');
+
+                if (eventName && value) {
+                  var key = eventName === 'backColor' ? 'background-color' : 'color';
+                  var $color = $button.closest('.note-color').find('.note-recent-color');
+                  var $currentButton = $button.closest('.note-color').find('.note-current-color-button');
+
+                  $color.css(key, value);
+                  $currentButton.attr('data-' + eventName, value);
+                  context.invoke('editor.' + eventName, value);
+                }
+              }
+            })
+          ]
+        }).render();
+      });
+
+      context.memo('button.ul',  function () {
+        return ui.button({
+          contents: ui.icon(options.icons.unorderedlist),
+          tooltip: lang.lists.unordered + representShortcut('insertUnorderedList'),
+          click: context.createInvokeHandler('editor.insertUnorderedList')
+        }).render();
+      });
+
+      context.memo('button.ol', function () {
+        return ui.button({
+          contents: ui.icon(options.icons.orderedlist),
+          tooltip: lang.lists.ordered + representShortcut('insertOrderedList'),
+          click:  context.createInvokeHandler('editor.insertOrderedList')
+        }).render();
+      });
+
+      var justifyLeft = ui.button({
+        contents: ui.icon(options.icons.alignLeft),
+        tooltip: lang.paragraph.left + representShortcut('justifyLeft'),
+        click: context.createInvokeHandler('editor.justifyLeft')
+      });
+
+      var justifyCenter = ui.button({
+        contents: ui.icon(options.icons.alignCenter),
+        tooltip: lang.paragraph.center + representShortcut('justifyCenter'),
+        click: context.createInvokeHandler('editor.justifyCenter')
+      });
+
+      var justifyRight = ui.button({
+        contents: ui.icon(options.icons.alignRight),
+        tooltip: lang.paragraph.right + representShortcut('justifyRight'),
+        click: context.createInvokeHandler('editor.justifyRight')
+      });
+
+      var justifyFull = ui.button({
+        contents: ui.icon(options.icons.alignJustify),
+        tooltip: lang.paragraph.justify + representShortcut('justifyFull'),
+        click: context.createInvokeHandler('editor.justifyFull')
+      });
+
+      var outdent = ui.button({
+        contents: ui.icon(options.icons.outdent),
+        tooltip: lang.paragraph.outdent + representShortcut('outdent'),
+        click: context.createInvokeHandler('editor.outdent')
+      });
+
+      var indent = ui.button({
+        contents: ui.icon(options.icons.indent),
+        tooltip: lang.paragraph.indent + representShortcut('indent'),
+        click: context.createInvokeHandler('editor.indent')
+      });
+
+      context.memo('button.justifyLeft', func.invoke(justifyLeft, 'render'));
+      context.memo('button.justifyCenter', func.invoke(justifyCenter, 'render'));
+      context.memo('button.justifyRight', func.invoke(justifyRight, 'render'));
+      context.memo('button.justifyFull', func.invoke(justifyFull, 'render'));
+      context.memo('button.outdent', func.invoke(outdent, 'render'));
+      context.memo('button.indent', func.invoke(indent, 'render'));
+
+      context.memo('button.paragraph', function () {
+        return ui.buttonGroup([
+          ui.button({
+            className: 'dropdown-toggle',
+            contents: ui.dropdownButtonContents(ui.icon(options.icons.alignLeft), options),
+            tooltip: lang.paragraph.paragraph,
+            data: {
+              toggle: 'dropdown'
+            }
+          }),
+          ui.dropdown([
+            ui.buttonGroup({
+              className: 'note-align',
+              children: [justifyLeft, justifyCenter, justifyRight, justifyFull]
+            }),
+            ui.buttonGroup({
+              className: 'note-list',
+              children: [outdent, indent]
+            })
+          ])
+        ]).render();
+      });
+
+      context.memo('button.height', function () {
+        return ui.buttonGroup([
+          ui.button({
+            className: 'dropdown-toggle',
+            contents: ui.dropdownButtonContents(ui.icon(options.icons.textHeight), options),
+            tooltip: lang.font.height,
+            data: {
+              toggle: 'dropdown'
+            }
+          }),
+          ui.dropdownCheck({
+            items: options.lineHeights,
+            checkClassName: options.icons.menuCheck,
+            className: 'dropdown-line-height',
+            click: context.createInvokeHandler('editor.lineHeight')
+          })
+        ]).render();
+      });
+
+      context.memo('button.table', function () {
+        return ui.buttonGroup([
+          ui.button({
+            className: 'dropdown-toggle',
+            contents: ui.dropdownButtonContents(ui.icon(options.icons.table), options),
+            tooltip: lang.table.table,
+            data: {
+              toggle: 'dropdown'
+            }
+          }),
+          ui.dropdown({
+            className: 'note-table',
+            items: [
+              '<div class="note-dimension-picker">',
+              '  <div class="note-dimension-picker-mousecatcher" data-event="insertTable" data-value="1x1"/>',
+              '  <div class="note-dimension-picker-highlighted"/>',
+              '  <div class="note-dimension-picker-unhighlighted"/>',
+              '</div>',
+              '<div class="note-dimension-display">1 x 1</div>'
+            ].join('')
+          })
+        ], {
+          callback: function ($node) {
+            var $catcher = $node.find('.note-dimension-picker-mousecatcher');
+            $catcher.css({
+              width: options.insertTableMaxSize.col + 'em',
+              height: options.insertTableMaxSize.row + 'em'
+            }).mousedown(context.createInvokeHandler('editor.insertTable'))
+              .on('mousemove', self.tableMoveHandler);
+          }
+        }).render();
+      });
+
+      context.memo('button.link', function () {
+        return ui.button({
+          contents: ui.icon(options.icons.link),
+          tooltip: lang.link.link + representShortcut('linkDialog.show'),
+          click: context.createInvokeHandler('linkDialog.show')
+        }).render();
+      });
+
+      context.memo('button.picture', function () {
+        return ui.button({
+          contents: ui.icon(options.icons.picture),
+          tooltip: lang.image.image,
+          click: context.createInvokeHandler('imageDialog.show')
+        }).render();
+      });
+
+      context.memo('button.video', function () {
+        return ui.button({
+          contents: ui.icon(options.icons.video),
+          tooltip: lang.video.video,
+          click: context.createInvokeHandler('videoDialog.show')
+        }).render();
+      });
+
+      context.memo('button.hr', function () {
+        return ui.button({
+          contents: ui.icon(options.icons.minus),
+          tooltip: lang.hr.insert + representShortcut('insertHorizontalRule'),
+          click: context.createInvokeHandler('editor.insertHorizontalRule')
+        }).render();
+      });
+
+      context.memo('button.fullscreen', function () {
+        return ui.button({
+          className: 'btn-fullscreen',
+          contents: ui.icon(options.icons.arrowsAlt),
+          tooltip: lang.options.fullscreen,
+          click: context.createInvokeHandler('fullscreen.toggle')
+        }).render();
+      });
+
+      context.memo('button.codeview', function () {
+        return ui.button({
+          className: 'btn-codeview',
+          contents: ui.icon(options.icons.code),
+          tooltip: lang.options.codeview,
+          click: context.createInvokeHandler('codeview.toggle')
+        }).render();
+      });
+
+      context.memo('button.redo', function () {
+        return ui.button({
+          contents: ui.icon(options.icons.redo),
+          tooltip: lang.history.redo + representShortcut('redo'),
+          click: context.createInvokeHandler('editor.redo')
+        }).render();
+      });
+
+      context.memo('button.undo', function () {
+        return ui.button({
+          contents: ui.icon(options.icons.undo),
+          tooltip: lang.history.undo + representShortcut('undo'),
+          click: context.createInvokeHandler('editor.undo')
+        }).render();
+      });
+
+      context.memo('button.help', function () {
+        return ui.button({
+          contents: ui.icon(options.icons.question),
+          tooltip: lang.options.help,
+          click: context.createInvokeHandler('helpDialog.show')
+        }).render();
+      });
+    };
+
+    /**
+     * image : [
+     *   ['imagesize', ['imageSize100', 'imageSize50', 'imageSize25']],
+     *   ['float', ['floatLeft', 'floatRight', 'floatNone' ]],
+     *   ['remove', ['removeMedia']]
+     * ],
+     */
+    this.addImagePopoverButtons = function () {
+      // Image Size Buttons
+      context.memo('button.imageSize100', function () {
+        return ui.button({
+          contents: '<span class="note-fontsize-10">100%</span>',
+          tooltip: lang.image.resizeFull,
+          click: context.createInvokeHandler('editor.resize', '1')
+        }).render();
+      });
+      context.memo('button.imageSize50', function () {
+        return  ui.button({
+          contents: '<span class="note-fontsize-10">50%</span>',
+          tooltip: lang.image.resizeHalf,
+          click: context.createInvokeHandler('editor.resize', '0.5')
+        }).render();
+      });
+      context.memo('button.imageSize25', function () {
+        return ui.button({
+          contents: '<span class="note-fontsize-10">25%</span>',
+          tooltip: lang.image.resizeQuarter,
+          click: context.createInvokeHandler('editor.resize', '0.25')
+        }).render();
+      });
+
+      // Float Buttons
+      context.memo('button.floatLeft', function () {
+        return ui.button({
+          contents: ui.icon(options.icons.alignLeft),
+          tooltip: lang.image.floatLeft,
+          click: context.createInvokeHandler('editor.floatMe', 'left')
+        }).render();
+      });
+
+      context.memo('button.floatRight', function () {
+        return ui.button({
+          contents: ui.icon(options.icons.alignRight),
+          tooltip: lang.image.floatRight,
+          click: context.createInvokeHandler('editor.floatMe', 'right')
+        }).render();
+      });
+
+      context.memo('button.floatNone', function () {
+        return ui.button({
+          contents: ui.icon(options.icons.alignJustify),
+          tooltip: lang.image.floatNone,
+          click: context.createInvokeHandler('editor.floatMe', 'none')
+        }).render();
+      });
+
+      // Remove Buttons
+      context.memo('button.removeMedia', function () {
+        return ui.button({
+          contents: ui.icon(options.icons.trash),
+          tooltip: lang.image.remove,
+          click: context.createInvokeHandler('editor.removeMedia')
+        }).render();
+      });
+    };
+
+    this.addLinkPopoverButtons = function () {
+      context.memo('button.linkDialogShow', function () {
+        return ui.button({
+          contents: ui.icon(options.icons.link),
+          tooltip: lang.link.edit,
+          click: context.createInvokeHandler('linkDialog.show')
+        }).render();
+      });
+
+      context.memo('button.unlink', function () {
+        return ui.button({
+          contents: ui.icon(options.icons.unlink),
+          tooltip: lang.link.unlink,
+          click: context.createInvokeHandler('editor.unlink')
+        }).render();
+      });
+    };
+
+    /**
+     * table : [
+     *  ['add', ['addRowDown', 'addRowUp', 'addColLeft', 'addColRight']],
+     *  ['delete', ['deleteRow', 'deleteCol', 'deleteTable']]
+     * ],
+     */
+    this.addTablePopoverButtons = function () {
+      context.memo('button.addRowUp', function () {
+        return ui.button({
+          className: 'btn-md',
+          contents: ui.icon(options.icons.rowAbove),
+          tooltip: lang.table.addRowAbove,
+          click: context.createInvokeHandler('editor.addRow', 'top')
+        }).render();
+      });
+      context.memo('button.addRowDown', function () {
+        return ui.button({
+          className: 'btn-md',
+          contents: ui.icon(options.icons.rowBelow),
+          tooltip: lang.table.addRowBelow,
+          click: context.createInvokeHandler('editor.addRow', 'bottom')
+        }).render();
+      });
+      context.memo('button.addColLeft', function () {
+        return ui.button({
+          className: 'btn-md',
+          contents: ui.icon(options.icons.colBefore),
+          tooltip: lang.table.addColLeft,
+          click: context.createInvokeHandler('editor.addCol', 'left')
+        }).render();
+      });
+      context.memo('button.addColRight', function () {
+        return ui.button({
+          className: 'btn-md',
+          contents: ui.icon(options.icons.colAfter),
+          tooltip: lang.table.addColRight,
+          click: context.createInvokeHandler('editor.addCol', 'right')
+        }).render();
+      });
+      context.memo('button.deleteRow', function () {
+        return ui.button({
+          className: 'btn-md',
+          contents: ui.icon(options.icons.rowRemove),
+          tooltip: lang.table.delRow,
+          click: context.createInvokeHandler('editor.deleteRow')
+        }).render();
+      });
+      context.memo('button.deleteCol', function () {
+        return ui.button({
+          className: 'btn-md',
+          contents: ui.icon(options.icons.colRemove),
+          tooltip: lang.table.delCol,
+          click: context.createInvokeHandler('editor.deleteCol')
+        }).render();
+      });
+      context.memo('button.deleteTable', function () {
+        return ui.button({
+          className: 'btn-md',
+          contents: ui.icon(options.icons.trash),
+          tooltip: lang.table.delTable,
+          click: context.createInvokeHandler('editor.deleteTable')
+        }).render();
+      });
+    };
+
+    this.build = function ($container, groups) {
+      for (var groupIdx = 0, groupLen = groups.length; groupIdx < groupLen; groupIdx++) {
+        var group = groups[groupIdx];
+        var groupName = group[0];
+        var buttons = group[1];
+
+        var $group = ui.buttonGroup({
+          className: 'note-' + groupName
+        }).render();
+
+        for (var idx = 0, len = buttons.length; idx < len; idx++) {
+          var button = context.memo('button.' + buttons[idx]);
+          if (button) {
+            $group.append(typeof button === 'function' ? button(context) : button);
+          }
+        }
+        $group.appendTo($container);
+      }
+    };
+
+    /**
+     * @param {jQuery} [$container]
+     */
+    this.updateCurrentStyle = function ($container) {
+      var $cont = $container || $toolbar;
+      
+      var styleInfo = context.invoke('editor.currentStyle');
+      this.updateBtnStates($cont, {
+        '.note-btn-bold': function () {
+          return styleInfo['font-bold'] === 'bold';
+        },
+        '.note-btn-italic': function () {
+          return styleInfo['font-italic'] === 'italic';
+        },
+        '.note-btn-underline': function () {
+          return styleInfo['font-underline'] === 'underline';
+        },
+        '.note-btn-subscript': function () {
+          return styleInfo['font-subscript'] === 'subscript';
+        },
+        '.note-btn-superscript': function () {
+          return styleInfo['font-superscript'] === 'superscript';
+        },
+        '.note-btn-strikethrough': function () {
+          return styleInfo['font-strikethrough'] === 'strikethrough';
+        }
+      });
+
+      if (styleInfo['font-family']) {
+        var fontNames = styleInfo['font-family'].split(',').map(function (name) {
+          return name.replace(/[\'\"]/g, '')
+            .replace(/\s+$/, '')
+            .replace(/^\s+/, '');
+        });
+        var fontName = list.find(fontNames, self.isFontInstalled);
+
+        $cont.find('.dropdown-fontname a').each(function () {
+          var $item = $(this);
+          // always compare string to avoid creating another func.
+          var isChecked = ($item.data('value') + '') === (fontName + '');
+          $item.toggleClass('checked', isChecked);
+        });
+        $cont.find('.note-current-fontname').text(fontName);
+      }
+
+      if (styleInfo['font-size']) {
+        var fontSize = styleInfo['font-size'];
+        $cont.find('.dropdown-fontsize a').each(function () {
+          var $item = $(this);
+          // always compare with string to avoid creating another func.
+          var isChecked = ($item.data('value') + '') === (fontSize + '');
+          $item.toggleClass('checked', isChecked);
+        });
+        $cont.find('.note-current-fontsize').text(fontSize);
+      }
+
+      if (styleInfo['line-height']) {
+        var lineHeight = styleInfo['line-height'];
+        $cont.find('.dropdown-line-height li a').each(function () {
+          // always compare with string to avoid creating another func.
+          var isChecked = ($(this).data('value') + '') === (lineHeight + '');
+          this.className = isChecked ? 'checked' : '';
+        });
+      }
+    };
+
+    this.updateBtnStates = function ($container, infos) {
+      $.each(infos, function (selector, pred) {
+        ui.toggleBtnActive($container.find(selector), pred());
+      });
+    };
+
+    this.tableMoveHandler = function (event) {
+      var PX_PER_EM = 18;
+      var $picker = $(event.target.parentNode); // target is mousecatcher
+      var $dimensionDisplay = $picker.next();
+      var $catcher = $picker.find('.note-dimension-picker-mousecatcher');
+      var $highlighted = $picker.find('.note-dimension-picker-highlighted');
+      var $unhighlighted = $picker.find('.note-dimension-picker-unhighlighted');
+
+      var posOffset;
+      // HTML5 with jQuery - e.offsetX is undefined in Firefox
+      if (event.offsetX === undefined) {
+        var posCatcher = $(event.target).offset();
+        posOffset = {
+          x: event.pageX - posCatcher.left,
+          y: event.pageY - posCatcher.top
+        };
+      } else {
+        posOffset = {
+          x: event.offsetX,
+          y: event.offsetY
+        };
+      }
+
+      var dim = {
+        c: Math.ceil(posOffset.x / PX_PER_EM) || 1,
+        r: Math.ceil(posOffset.y / PX_PER_EM) || 1
+      };
+
+      $highlighted.css({ width: dim.c + 'em', height: dim.r + 'em' });
+      $catcher.data('value', dim.c + 'x' + dim.r);
+
+      if (3 < dim.c && dim.c < options.insertTableMaxSize.col) {
+        $unhighlighted.css({ width: dim.c + 1 + 'em'});
+      }
+
+      if (3 < dim.r && dim.r < options.insertTableMaxSize.row) {
+        $unhighlighted.css({ height: dim.r + 1 + 'em'});
+      }
+
+      $dimensionDisplay.html(dim.c + ' x ' + dim.r);
+    };
+  };
+
+  var Toolbar = function (context) {
+    var ui = $.summernote.ui;
+
+    var $note = context.layoutInfo.note;
+    var $editor = context.layoutInfo.editor;
+    var $toolbar = context.layoutInfo.toolbar;
+    var options = context.options;
+
+    this.shouldInitialize = function () {
+      return !options.airMode;
+    };
+
+    this.initialize = function () {
+      options.toolbar = options.toolbar || [];
+
+      if (!options.toolbar.length) {
+        $toolbar.hide();
+      } else {
+        context.invoke('buttons.build', $toolbar, options.toolbar);
+      }
+
+      if (options.toolbarContainer) {
+        $toolbar.appendTo(options.toolbarContainer);
+      }
+
+      this.changeContainer(false);
+
+      $note.on('summernote.keyup summernote.mouseup summernote.change', function () {
+        context.invoke('buttons.updateCurrentStyle');
+      });
+
+      context.invoke('buttons.updateCurrentStyle');
+    };
+
+    this.destroy = function () {
+      $toolbar.children().remove();
+    };
+
+    this.changeContainer = function (isFullscreen) {
+      if (isFullscreen) {
+        $toolbar.prependTo($editor);
+      } else {
+        if (options.toolbarContainer) {
+          $toolbar.appendTo(options.toolbarContainer);
+        }
+      }
+    };
+
+    this.updateFullscreen = function (isFullscreen) {
+      ui.toggleBtnActive($toolbar.find('.btn-fullscreen'), isFullscreen);
+
+      this.changeContainer(isFullscreen);
+    };
+
+    this.updateCodeview = function (isCodeview) {
+      ui.toggleBtnActive($toolbar.find('.btn-codeview'), isCodeview);
+      if (isCodeview) {
+        this.deactivate();
+      } else {
+        this.activate();
+      }
+    };
+
+    this.activate = function (isIncludeCodeview) {
+      var $btn = $toolbar.find('button');
+      if (!isIncludeCodeview) {
+        $btn = $btn.not('.btn-codeview');
+      }
+      ui.toggleBtn($btn, true);
+    };
+
+    this.deactivate = function (isIncludeCodeview) {
+      var $btn = $toolbar.find('button');
+      if (!isIncludeCodeview) {
+        $btn = $btn.not('.btn-codeview');
+      }
+      ui.toggleBtn($btn, false);
+    };
+  };
+
+  var LinkDialog = function (context) {
+    var self = this;
+    var ui = $.summernote.ui;
+
+    var $editor = context.layoutInfo.editor;
+    var options = context.options;
+    var lang = options.langInfo;
+
+    this.initialize = function () {
+      var $container = options.dialogsInBody ? $(document.body) : $editor;
+
+      var body = '<div class="form-group note-form-group">' +
+                   '<label class="note-form-label">' + lang.link.textToDisplay + '</label>' +
+                   '<input class="note-link-text form-control '+
+                   ' note-form-control  note-input" type="text" />' +
+                 '</div>' +
+                 '<div class="form-group note-form-group">' +
+                   '<label class="note-form-label">' + lang.link.url + '</label>' +
+                   '<input class="note-link-url form-control note-form-control ' +
+                   'note-input" type="text" value="http://" />' +
+                 '</div>' +
+      (!options.disableLinkTarget ?
+          $('<div/>').append(ui.checkbox({ id: 'sn-checkbox-open-in-new-window', text: lang.link.openInNewWindow, checked: true }).render())
+              .html()
+          : '');
+      var footer = '<button href="#" class="btn btn-primary note-btn note-btn-primary ' +
+      'note-link-btn disabled" disabled>' + lang.link.insert + '</button>';
+
+      this.$dialog = ui.dialog({
+        className: 'link-dialog',
+        title: lang.link.insert,
+        fade: options.dialogsFade,
+        body: body,
+        footer: footer
+      }).render().appendTo($container);
+    };
+
+    this.destroy = function () {
+      ui.hideDialog(this.$dialog);
+      this.$dialog.remove();
+    };
+
+    this.bindEnterKey = function ($input, $btn) {
+      $input.on('keypress', function (event) {
+        if (event.keyCode === key.code.ENTER) {
+          $btn.trigger('click');
+        }
+      });
+    };
+
+    /**
+     * toggle update button
+     */
+    this.toggleLinkBtn = function ($linkBtn, $linkText, $linkUrl) {
+      ui.toggleBtn($linkBtn, $linkText.val() && $linkUrl.val());
+    };
+
+    /**
+     * Show link dialog and set event handlers on dialog controls.
+     *
+     * @param {Object} linkInfo
+     * @return {Promise}
+     */
+    this.showLinkDialog = function (linkInfo) {
+      return $.Deferred(function (deferred) {
+        var $linkText = self.$dialog.find('.note-link-text'),
+        $linkUrl = self.$dialog.find('.note-link-url'),
+        $linkBtn = self.$dialog.find('.note-link-btn'),
+        $openInNewWindow = self.$dialog.find('input[type=checkbox]');
+
+        ui.onDialogShown(self.$dialog, function () {
+          context.triggerEvent('dialog.shown');
+
+          // if no url was given, copy text to url
+          if (!linkInfo.url) {
+            linkInfo.url = linkInfo.text;
+          }
+
+          $linkText.val(linkInfo.text);
+
+          var handleLinkTextUpdate = function () {
+            self.toggleLinkBtn($linkBtn, $linkText, $linkUrl);
+            // if linktext was modified by keyup,
+            // stop cloning text from linkUrl
+            linkInfo.text = $linkText.val();
+          };
+
+          $linkText.on('input', handleLinkTextUpdate).on('paste', function () {
+            setTimeout(handleLinkTextUpdate, 0);
+          });
+
+          var handleLinkUrlUpdate = function () {
+            self.toggleLinkBtn($linkBtn, $linkText, $linkUrl);
+            // display same link on `Text to display` input
+            // when create a new link
+            if (!linkInfo.text) {
+              $linkText.val($linkUrl.val());
+            }
+          };
+
+          $linkUrl.on('input', handleLinkUrlUpdate).on('paste', function () {
+            setTimeout(handleLinkUrlUpdate, 0);
+          }).val(linkInfo.url).trigger('focus');
+
+          self.toggleLinkBtn($linkBtn, $linkText, $linkUrl);
+          self.bindEnterKey($linkUrl, $linkBtn);
+          self.bindEnterKey($linkText, $linkBtn);
+
+          var isChecked = linkInfo.isNewWindow !== undefined ?
+            linkInfo.isNewWindow : context.options.linkTargetBlank;
+
+          $openInNewWindow.prop('checked', isChecked);
+
+          $linkBtn.one('click', function (event) {
+            event.preventDefault();
+
+            deferred.resolve({
+              range: linkInfo.range,
+              url: $linkUrl.val(),
+              text: $linkText.val(),
+              isNewWindow: $openInNewWindow.is(':checked')
+            });
+            ui.hideDialog(self.$dialog);
+          });
+        });
+
+        ui.onDialogHidden(self.$dialog, function () {
+          // detach events
+          $linkText.off('input paste keypress');
+          $linkUrl.off('input paste keypress');
+          $linkBtn.off('click');
+
+          if (deferred.state() === 'pending') {
+            deferred.reject();
+          }
+        });
+
+        ui.showDialog(self.$dialog);
+      }).promise();
+    };
+
+    /**
+     * @param {Object} layoutInfo
+     */
+    this.show = function () {
+      var linkInfo = context.invoke('editor.getLinkInfo');
+
+      context.invoke('editor.saveRange');
+      this.showLinkDialog(linkInfo).then(function (linkInfo) {
+        context.invoke('editor.restoreRange');
+        context.invoke('editor.createLink', linkInfo);
+      }).fail(function () {
+        context.invoke('editor.restoreRange');
+      });
+    };
+    context.memo('help.linkDialog.show', options.langInfo.help['linkDialog.show']);
+  };
+
+  var LinkPopover = function (context) {
+    var self = this;
+    var ui = $.summernote.ui;
+
+    var options = context.options;
+
+    this.events = {
+      'summernote.keyup summernote.mouseup summernote.change summernote.scroll': function () {
+        self.update();
+      },
+      'summernote.disable summernote.dialog.shown': function () {
+        self.hide();
+      }
+    };
+
+    this.shouldInitialize = function () {
+      return !list.isEmpty(options.popover.link);
+    };
+
+    this.initialize = function () {
+      this.$popover = ui.popover({
+        className: 'note-link-popover',
+        callback: function ($node) {
+          var $content = $node.find('.popover-content,.note-popover-content');
+          $content.prepend('<span><a target="_blank"></a>&nbsp;</span>');
+        }
+      }).render().appendTo('body');
+      var $content = this.$popover.find('.popover-content,.note-popover-content');
+
+      context.invoke('buttons.build', $content, options.popover.link);
+    };
+
+    this.destroy = function () {
+      this.$popover.remove();
+    };
+
+    this.update = function () {
+      // Prevent focusing on editable when invoke('code') is executed
+      if (!context.invoke('editor.hasFocus')) {
+        this.hide();
+        return;
+      }
+
+      var rng = context.invoke('editor.createRange');
+      if (rng.isCollapsed() && rng.isOnAnchor()) {
+        var anchor = dom.ancestor(rng.sc, dom.isAnchor);
+        var href = $(anchor).attr('href');
+        this.$popover.find('a').attr('href', href).html(href);
+
+        var pos = dom.posFromPlaceholder(anchor);
+        this.$popover.css({
+          display: 'block',
+          left: pos.left,
+          top: pos.top
+        });
+      } else {
+        this.hide();
+      }
+    };
+
+    this.hide = function () {
+      this.$popover.hide();
+    };
+  };
+
+  var ImageDialog = function (context) {
+    var self = this;
+    var ui = $.summernote.ui;
+
+    var $editor = context.layoutInfo.editor;
+    var options = context.options;
+    var lang = options.langInfo;
+
+    this.initialize = function () {
+      var $container = options.dialogsInBody ? $(document.body) : $editor;
+
+      var imageLimitation = '';
+      if (options.maximumImageFileSize) {
+        var unit = Math.floor(Math.log(options.maximumImageFileSize) / Math.log(1024));
+        var readableSize = (options.maximumImageFileSize / Math.pow(1024, unit)).toFixed(2) * 1 +
+                           ' ' + ' KMGTP'[unit] + 'B';
+        imageLimitation = '<small>' + lang.image.maximumFileSize + ' : ' + readableSize + '</small>';
+      }
+
+      var body = '<div class="form-group note-form-group note-group-select-from-files">' +
+                   '<label class="note-form-label">' + lang.image.selectFromFiles + '</label>' +
+                   '<input class="note-image-input form-control note-form-control note-input" '+
+                   ' type="file" name="files" accept="image/*" multiple="multiple" />' +
+                   imageLimitation +
+                 '</div>' + 
+                 '<div class="form-group note-group-image-url" style="overflow:auto;">' +
+                   '<label class="note-form-label">' + lang.image.url + '</label>' +
+                   '<input class="note-image-url form-control note-form-control note-input ' +
+                   ' col-md-12" type="text" />' +
+                 '</div>';
+      var footer = '<button href="#" class="btn btn-primary note-btn note-btn-primary ' +
+      'note-image-btn disabled" disabled>' + lang.image.insert + '</button>';
+
+      this.$dialog = ui.dialog({
+        title: lang.image.insert,
+        fade: options.dialogsFade,
+        body: body,
+        footer: footer
+      }).render().appendTo($container);
+    };
+
+    this.destroy = function () {
+      ui.hideDialog(this.$dialog);
+      this.$dialog.remove();
+    };
+
+    this.bindEnterKey = function ($input, $btn) {
+      $input.on('keypress', function (event) {
+        if (event.keyCode === key.code.ENTER) {
+          $btn.trigger('click');
+        }
+      });
+    };
+
+    this.show = function () {
+      context.invoke('editor.saveRange');
+      this.showImageDialog().then(function (data) {
+        // [workaround] hide dialog before restore range for IE range focus
+        ui.hideDialog(self.$dialog);
+        context.invoke('editor.restoreRange');
+
+        if (typeof data === 'string') { // image url
+          context.invoke('editor.insertImage', data);
+        } else { // array of files
+          context.invoke('editor.insertImagesOrCallback', data);
+        }
+      }).fail(function () {
+        context.invoke('editor.restoreRange');
+      });
+    };
+
+    /**
+     * show image dialog
+     *
+     * @param {jQuery} $dialog
+     * @return {Promise}
+     */
+    this.showImageDialog = function () {
+      return $.Deferred(function (deferred) {
+        var $imageInput = self.$dialog.find('.note-image-input'),
+            $imageUrl = self.$dialog.find('.note-image-url'),
+            $imageBtn = self.$dialog.find('.note-image-btn');
+
+        ui.onDialogShown(self.$dialog, function () {
+          context.triggerEvent('dialog.shown');
+
+          // Cloning imageInput to clear element.
+          $imageInput.replaceWith($imageInput.clone()
+            .on('change', function () {
+              deferred.resolve(this.files || this.value);
+            })
+            .val('')
+          );
+
+          $imageBtn.click(function (event) {
+            event.preventDefault();
+
+            deferred.resolve($imageUrl.val());
+          });
+
+          $imageUrl.on('keyup paste', function () {
+            var url = $imageUrl.val();
+            ui.toggleBtn($imageBtn, url);
+          }).val('').trigger('focus');
+          self.bindEnterKey($imageUrl, $imageBtn);
+        });
+
+        ui.onDialogHidden(self.$dialog, function () {
+          $imageInput.off('change');
+          $imageUrl.off('keyup paste keypress');
+          $imageBtn.off('click');
+
+          if (deferred.state() === 'pending') {
+            deferred.reject();
+          }
+        });
+
+        ui.showDialog(self.$dialog);
+      });
+    };
+  };
+
+
+  /**
+   * Image popover module
+   *  mouse events that show/hide popover will be handled by Handle.js.
+   *  Handle.js will receive the events and invoke 'imagePopover.update'.
+   */
+  var ImagePopover = function (context) {
+    var self = this;
+    var ui = $.summernote.ui;
+
+    var $editable = context.layoutInfo.editable;
+    var editable = $editable[0];
+    var options = context.options;
+
+    this.events = {
+      'summernote.disable': function () {
+        self.hide();
+      }
+    };
+
+    this.shouldInitialize = function () {
+      return !list.isEmpty(options.popover.image);
+    };
+
+    this.initialize = function () {
+      this.$popover = ui.popover({
+        className: 'note-image-popover'
+      }).render().appendTo('body');
+      var $content = this.$popover.find('.popover-content,.note-popover-content');
+
+      context.invoke('buttons.build', $content, options.popover.image);
+    };
+
+    this.destroy = function () {
+      this.$popover.remove();
+    };
+
+    this.update = function (target) {
+      if (dom.isImg(target)) {
+        var pos = dom.posFromPlaceholder(target);
+        var posEditor = dom.posFromPlaceholder(editable);
+
+        this.$popover.css({
+          display: 'block',
+          left: pos.left,
+          top: Math.min(pos.top, posEditor.top)
+        });
+      } else {
+        this.hide();
+      }
+    };
+
+    this.hide = function () {
+      this.$popover.hide();
+    };
+  };
+
+  var TablePopover = function (context) {
+    var self = this;
+    var ui = $.summernote.ui;
+
+    var options = context.options;
+
+    this.events = {
+      'summernote.mousedown': function (we, e) {
+        self.update(e.target);
+      },
+      'summernote.keyup summernote.scroll summernote.change': function () {
+        self.update();
+      },
+      'summernote.disable': function () {
+        self.hide();
+      }
+    };
+
+    this.shouldInitialize = function () {
+      return !list.isEmpty(options.popover.table);
+    };
+
+    this.initialize = function () {
+      this.$popover = ui.popover({
+        className: 'note-table-popover'
+      }).render().appendTo('body');
+      var $content = this.$popover.find('.popover-content,.note-popover-content');
+
+      context.invoke('buttons.build', $content, options.popover.table);
+
+      // [workaround] Disable Firefox's default table editor
+      if (agent.isFF) {
+        document.execCommand('enableInlineTableEditing', false, false);
+      }
+    };
+
+    this.destroy = function () {
+      this.$popover.remove();
+    };
+
+    this.update = function (target) {
+      if (context.isDisabled()) {
+        return false;
+      }
+
+      var isCell = dom.isCell(target);
+
+      if (isCell) {
+        var pos = dom.posFromPlaceholder(target);
+        this.$popover.css({
+          display: 'block',
+          left: pos.left,
+          top: pos.top
+        });
+      } else {
+        this.hide();
+      }
+
+      return isCell;
+    };
+
+    this.hide = function () {
+      this.$popover.hide();
+    };
+  };
+
+  var VideoDialog = function (context) {
+    var self = this;
+    var ui = $.summernote.ui;
+
+    var $editor = context.layoutInfo.editor;
+    var options = context.options;
+    var lang = options.langInfo;
+
+    this.initialize = function () {
+      var $container = options.dialogsInBody ? $(document.body) : $editor;
+
+      var body = '<div class="form-group note-form-group row-fluid">' +
+          '<label class="note-form-label">' + lang.video.url + ' <small class="text-muted">' + lang.video.providers + '</small></label>' +
+          '<input class="note-video-url form-control  note-form-control note-input span12" ' + 
+          ' type="text" />' +
+          '</div>';
+      var footer = '<button href="#" class="btn btn-primary note-btn note-btn-primary ' + 
+      ' note-video-btn disabled" disabled>' + lang.video.insert + '</button>';
+
+      this.$dialog = ui.dialog({
+        title: lang.video.insert,
+        fade: options.dialogsFade,
+        body: body,
+        footer: footer
+      }).render().appendTo($container);
+    };
+
+    this.destroy = function () {
+      ui.hideDialog(this.$dialog);
+      this.$dialog.remove();
+    };
+
+    this.bindEnterKey = function ($input, $btn) {
+      $input.on('keypress', function (event) {
+        if (event.keyCode === key.code.ENTER) {
+          $btn.trigger('click');
+        }
+      });
+    };
+
+    this.createVideoNode = function (url) {
+      // video url patterns(youtube, instagram, vimeo, dailymotion, youku, mp4, ogg, webm)
+      var ytRegExp = /^(?:https?:\/\/)?(?:www\.)?(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|watch\?v=|watch\?.+&v=))((\w|-){11})(?:\S+)?$/;
+      var ytMatch = url.match(ytRegExp);
+
+      var igRegExp = /(?:www\.|\/\/)instagram\.com\/p\/(.[a-zA-Z0-9_-]*)/;
+      var igMatch = url.match(igRegExp);
+
+      var vRegExp = /\/\/vine\.co\/v\/([a-zA-Z0-9]+)/;
+      var vMatch = url.match(vRegExp);
+
+      var vimRegExp = /\/\/(player\.)?vimeo\.com\/([a-z]*\/)*(\d+)[?]?.*/;
+      var vimMatch = url.match(vimRegExp);
+
+      var dmRegExp = /.+dailymotion.com\/(video|hub)\/([^_]+)[^#]*(#video=([^_&]+))?/;
+      var dmMatch = url.match(dmRegExp);
+
+      var youkuRegExp = /\/\/v\.youku\.com\/v_show\/id_(\w+)=*\.html/;
+      var youkuMatch = url.match(youkuRegExp);
+
+      var qqRegExp = /\/\/v\.qq\.com.*?vid=(.+)/;
+      var qqMatch = url.match(qqRegExp);
+
+      var qqRegExp2 = /\/\/v\.qq\.com\/x?\/?(page|cover).*?\/([^\/]+)\.html\??.*/;
+      var qqMatch2 = url.match(qqRegExp2);
+
+      var mp4RegExp = /^.+.(mp4|m4v)$/;
+      var mp4Match = url.match(mp4RegExp);
+
+      var oggRegExp = /^.+.(ogg|ogv)$/;
+      var oggMatch = url.match(oggRegExp);
+
+      var webmRegExp = /^.+.(webm)$/;
+      var webmMatch = url.match(webmRegExp);
+
+      var $video;
+      if (ytMatch && ytMatch[1].length === 11) {
+        var youtubeId = ytMatch[1];
+        $video = $('<iframe>')
+            .attr('frameborder', 0)
+            .attr('src', '//www.youtube.com/embed/' + youtubeId)
+            .attr('width', '640').attr('height', '360');
+      } else if (igMatch && igMatch[0].length) {
+        $video = $('<iframe>')
+            .attr('frameborder', 0)
+            .attr('src', 'https://instagram.com/p/' + igMatch[1] + '/embed/')
+            .attr('width', '612').attr('height', '710')
+            .attr('scrolling', 'no')
+            .attr('allowtransparency', 'true');
+      } else if (vMatch && vMatch[0].length) {
+        $video = $('<iframe>')
+            .attr('frameborder', 0)
+            .attr('src', vMatch[0] + '/embed/simple')
+            .attr('width', '600').attr('height', '600')
+            .attr('class', 'vine-embed');
+      } else if (vimMatch && vimMatch[3].length) {
+        $video = $('<iframe webkitallowfullscreen mozallowfullscreen allowfullscreen>')
+            .attr('frameborder', 0)
+            .attr('src', '//player.vimeo.com/video/' + vimMatch[3])
+            .attr('width', '640').attr('height', '360');
+      } else if (dmMatch && dmMatch[2].length) {
+        $video = $('<iframe>')
+            .attr('frameborder', 0)
+            .attr('src', '//www.dailymotion.com/embed/video/' + dmMatch[2])
+            .attr('width', '640').attr('height', '360');
+      } else if (youkuMatch && youkuMatch[1].length) {
+        $video = $('<iframe webkitallowfullscreen mozallowfullscreen allowfullscreen>')
+            .attr('frameborder', 0)
+            .attr('height', '498')
+            .attr('width', '510')
+            .attr('src', '//player.youku.com/embed/' + youkuMatch[1]);
+      } else if ((qqMatch && qqMatch[1].length) || (qqMatch2 && qqMatch2[2].length)) {
+        var vid = ((qqMatch && qqMatch[1].length) ? qqMatch[1]:qqMatch2[2]);
+        $video = $('<iframe webkitallowfullscreen mozallowfullscreen allowfullscreen>')
+            .attr('frameborder', 0)
+            .attr('height', '310')
+            .attr('width', '500')
+            .attr('src', 'http://v.qq.com/iframe/player.html?vid=' + vid + '&amp;auto=0');
+      } else if (mp4Match || oggMatch || webmMatch) {
+        $video = $('<video controls>')
+            .attr('src', url)
+            .attr('width', '640').attr('height', '360');
+      } else {
+        // this is not a known video link. Now what, Cat? Now what?
+        return false;
+      }
+
+      $video.addClass('note-video-clip');
+
+      return $video[0];
+    };
+
+    this.show = function () {
+      var text = context.invoke('editor.getSelectedText');
+      context.invoke('editor.saveRange');
+      this.showVideoDialog(text).then(function (url) {
+        // [workaround] hide dialog before restore range for IE range focus
+        ui.hideDialog(self.$dialog);
+        context.invoke('editor.restoreRange');
+
+        // build node
+        var $node = self.createVideoNode(url);
+
+        if ($node) {
+          // insert video node
+          context.invoke('editor.insertNode', $node);
+        }
+      }).fail(function () {
+        context.invoke('editor.restoreRange');
+      });
+    };
+
+    /**
+     * show image dialog
+     *
+     * @param {jQuery} $dialog
+     * @return {Promise}
+     */
+    this.showVideoDialog = function (text) {
+      return $.Deferred(function (deferred) {
+        var $videoUrl = self.$dialog.find('.note-video-url'),
+            $videoBtn = self.$dialog.find('.note-video-btn');
+
+        ui.onDialogShown(self.$dialog, function () {
+          context.triggerEvent('dialog.shown');
+
+          $videoUrl.val(text).on('input', function () {
+            ui.toggleBtn($videoBtn, $videoUrl.val());
+          }).trigger('focus');
+
+          $videoBtn.click(function (event) {
+            event.preventDefault();
+
+            deferred.resolve($videoUrl.val());
+          });
+
+          self.bindEnterKey($videoUrl, $videoBtn);
+        });
+
+        ui.onDialogHidden(self.$dialog, function () {
+          $videoUrl.off('input');
+          $videoBtn.off('click');
+
+          if (deferred.state() === 'pending') {
+            deferred.reject();
+          }
+        });
+
+        ui.showDialog(self.$dialog);
+      });
+    };
+  };
+
+  var HelpDialog = function (context) {
+    var self = this;
+    var ui = $.summernote.ui;
+
+    var $editor = context.layoutInfo.editor;
+    var options = context.options;
+    var lang = options.langInfo;
+
+    this.createShortCutList = function () {
+      var keyMap = options.keyMap[agent.isMac ? 'mac' : 'pc'];
+      return Object.keys(keyMap).map(function (key) {
+        var command = keyMap[key];
+        var $row = $('<div><div class="help-list-item"/></div>');
+        $row.append($('<label><kbd>' + key + '</kdb></label>').css({
+          'width': 180,
+          'margin-right': 10
+        })).append($('<span/>').html(context.memo('help.' + command) || command));
+        return $row.html();
+      }).join('');
+    };
+
+    this.initialize = function () {
+      var $container = options.dialogsInBody ? $(document.body) : $editor;
+
+      var body = [
+        '<p class="text-center">',
+        '<a href="http://summernote.org/" target="_blank">Summernote 0.8.8</a> · ',
+        '<a href="https://github.com/summernote/summernote" target="_blank">Project</a> · ',
+        '<a href="https://github.com/summernote/summernote/issues" target="_blank">Issues</a>',
+        '</p>'
+      ].join('');
+
+      this.$dialog = ui.dialog({
+        title: lang.options.help,
+        fade: options.dialogsFade,
+        body: this.createShortCutList(),
+        footer: body,
+        callback: function ($node) {
+          $node.find('.modal-body,.note-modal-body').css({
+            'max-height': 300,
+            'overflow': 'scroll'
+          });
+        }
+      }).render().appendTo($container);
+    };
+
+    this.destroy = function () {
+      ui.hideDialog(this.$dialog);
+      this.$dialog.remove();
+    };
+
+    /**
+     * show help dialog
+     *
+     * @return {Promise}
+     */
+    this.showHelpDialog = function () {
+      return $.Deferred(function (deferred) {
+        ui.onDialogShown(self.$dialog, function () {
+          context.triggerEvent('dialog.shown');
+          deferred.resolve();
+        });
+        ui.showDialog(self.$dialog);
+      }).promise();
+    };
+
+    this.show = function () {
+      context.invoke('editor.saveRange');
+      this.showHelpDialog().then(function () {
+        context.invoke('editor.restoreRange');
+      });
+    };
+  };
+
+  var AirPopover = function (context) {
+    var self = this;
+    var ui = $.summernote.ui;
+
+    var options = context.options;
+
+    var AIR_MODE_POPOVER_X_OFFSET = 20;
+
+    this.events = {
+      'summernote.keyup summernote.mouseup summernote.scroll': function () {
+        self.update();
+      },
+      'summernote.disable summernote.change summernote.dialog.shown': function () {
+        self.hide();
+      },
+      'summernote.focusout': function (we, e) {
+        // [workaround] Firefox doesn't support relatedTarget on focusout
+        //  - Ignore hide action on focus out in FF.
+        if (agent.isFF) {
+          return;
+        }
+
+        if (!e.relatedTarget || !dom.ancestor(e.relatedTarget, func.eq(self.$popover[0]))) {
+          self.hide();
+        }
+      }
+    };
+
+    this.shouldInitialize = function () {
+      return options.airMode && !list.isEmpty(options.popover.air);
+    };
+
+    this.initialize = function () {
+      this.$popover = ui.popover({
+        className: 'note-air-popover'
+      }).render().appendTo('body');
+      var $content = this.$popover.find('.popover-content');
+
+      context.invoke('buttons.build', $content, options.popover.air);
+    };
+
+    this.destroy = function () {
+      this.$popover.remove();
+    };
+
+    this.update = function () {
+      var styleInfo = context.invoke('editor.currentStyle');
+      if (styleInfo.range && !styleInfo.range.isCollapsed()) {
+        var rect = list.last(styleInfo.range.getClientRects());
+        if (rect) {
+          var bnd = func.rect2bnd(rect);
+          this.$popover.css({
+            display: 'block',
+            left: Math.max(bnd.left + bnd.width / 2, 0) - AIR_MODE_POPOVER_X_OFFSET,
+            top: bnd.top + bnd.height
+          });
+          context.invoke('buttons.updateCurrentStyle', this.$popover);
+        }
+      } else {
+        this.hide();
+      }
+    };
+
+    this.hide = function () {
+      this.$popover.hide();
+    };
+  };
+
+  var HintPopover = function (context) {
+    var self = this;
+    var ui = $.summernote.ui;
+
+    var POPOVER_DIST = 5;
+    var hint = context.options.hint || [];
+    var direction = context.options.hintDirection || 'bottom';
+    var hints = $.isArray(hint) ? hint : [hint];
+
+    this.events = {
+      'summernote.keyup': function (we, e) {
+        if (!e.isDefaultPrevented()) {
+          self.handleKeyup(e);
+        }
+      },
+      'summernote.keydown': function (we, e) {
+        self.handleKeydown(e);
+      },
+      'summernote.disable summernote.dialog.shown': function () {
+        self.hide();
+      }
+    };
+
+    this.shouldInitialize = function () {
+      return hints.length > 0;
+    };
+
+    this.initialize = function () {
+      this.lastWordRange = null;
+      this.$popover = ui.popover({
+        className: 'note-hint-popover',
+        hideArrow: true,
+        direction: ''
+      }).render().appendTo('body');
+
+      this.$popover.hide();
+
+      this.$content = this.$popover.find('.popover-content,.note-popover-content');
+
+      this.$content.on('click', '.note-hint-item', function () {
+        self.$content.find('.active').removeClass('active');
+        $(this).addClass('active');
+        self.replace();
+      });
+    };
+
+    this.destroy = function () {
+      this.$popover.remove();
+    };
+
+    this.selectItem = function ($item) {
+      this.$content.find('.active').removeClass('active');
+      $item.addClass('active');
+
+      this.$content[0].scrollTop = $item[0].offsetTop - (this.$content.innerHeight() / 2);
+    };
+
+    this.moveDown = function () {
+      var $current = this.$content.find('.note-hint-item.active');
+      var $next = $current.next();
+
+      if ($next.length) {
+        this.selectItem($next);
+      } else {
+        var $nextGroup = $current.parent().next();
+
+        if (!$nextGroup.length) {
+          $nextGroup = this.$content.find('.note-hint-group').first();
+        }
+
+        this.selectItem($nextGroup.find('.note-hint-item').first());
+      }
+    };
+
+    this.moveUp = function () {
+      var $current = this.$content.find('.note-hint-item.active');
+      var $prev = $current.prev();
+
+      if ($prev.length) {
+        this.selectItem($prev);
+      } else {
+        var $prevGroup = $current.parent().prev();
+
+        if (!$prevGroup.length) {
+          $prevGroup = this.$content.find('.note-hint-group').last();
+        }
+
+        this.selectItem($prevGroup.find('.note-hint-item').last());
+      }
+    };
+
+    this.replace = function () {
+      var $item = this.$content.find('.note-hint-item.active');
+
+      if ($item.length) {
+        var node = this.nodeFromItem($item);
+        // XXX: consider to move codes to editor for recording redo/undo.
+        this.lastWordRange.insertNode(node);
+        range.createFromNode(node).collapse().select();
+
+        this.lastWordRange = null;
+        this.hide();
+        context.triggerEvent('change', context.layoutInfo.editable.html(), context.layoutInfo.editable);
+        context.invoke('editor.focus');
+      }
+
+    };
+
+    this.nodeFromItem = function ($item) {
+      var hint = hints[$item.data('index')];
+      var item = $item.data('item');
+      var node = hint.content ? hint.content(item) : item;
+      if (typeof node === 'string') {
+        node = dom.createText(node);
+      }
+      return node;
+    };
+
+    this.createItemTemplates = function (hintIdx, items) {
+      var hint = hints[hintIdx];
+      return items.map(function (item, idx) {
+        var $item = $('<div class="note-hint-item"/>');
+        $item.append(hint.template ? hint.template(item) : item + '');
+        $item.data({
+          'index': hintIdx,
+          'item': item
+        });
+
+        if (hintIdx === 0 && idx === 0) {
+          $item.addClass('active');
+        }
+        return $item;
+      });
+    };
+
+    this.handleKeydown = function (e) {
+      if (!this.$popover.is(':visible')) {
+        return;
+      }
+
+      if (e.keyCode === key.code.ENTER) {
+        e.preventDefault();
+        this.replace();
+      } else if (e.keyCode === key.code.UP) {
+        e.preventDefault();
+        this.moveUp();
+      } else if (e.keyCode === key.code.DOWN) {
+        e.preventDefault();
+        this.moveDown();
+      }
+    };
+
+    this.searchKeyword = function (index, keyword, callback) {
+      var hint = hints[index];
+      if (hint && hint.match.test(keyword) && hint.search) {
+        var matches = hint.match.exec(keyword);
+        hint.search(matches[1], callback);
+      } else {
+        callback();
+      }
+    };
+
+    this.createGroup = function (idx, keyword) {
+      var $group = $('<div class="note-hint-group note-hint-group-' + idx + '"/>');
+      this.searchKeyword(idx, keyword, function (items) {
+        items = items || [];
+        if (items.length) {
+          $group.html(self.createItemTemplates(idx, items));
+          self.show();
+        }
+      });
+
+      return $group;
+    };
+
+    this.handleKeyup = function (e) {
+      if (list.contains([key.code.ENTER, key.code.UP, key.code.DOWN], e.keyCode)) {
+        if (e.keyCode === key.code.ENTER) {
+          if (this.$popover.is(':visible')) {
+            return;
+          }
+        }
+      } else {
+        var wordRange = context.invoke('editor.createRange').getWordRange();
+        var keyword = wordRange.toString();
+        if (hints.length && keyword) {
+          this.$content.empty();
+
+          var bnd = func.rect2bnd(list.last(wordRange.getClientRects()));
+          if (bnd) {
+
+            this.$popover.hide();
+
+            this.lastWordRange = wordRange;
+
+            hints.forEach(function (hint, idx) {
+              if (hint.match.test(keyword)) {
+                self.createGroup(idx, keyword).appendTo(self.$content);
+              }
+            });
+
+            // set position for popover after group is created
+            if (direction === 'top') {
+              this.$popover.css({
+                left: bnd.left,
+                top: bnd.top - this.$popover.outerHeight() - POPOVER_DIST
+              });
+            } else {
+              this.$popover.css({
+                left: bnd.left,
+                top: bnd.top + bnd.height + POPOVER_DIST
+              });
+            }
+
+          }
+        } else {
+          this.hide();
+        }
+      }
+    };
+
+    this.show = function () {
+      this.$popover.show();
+    };
+
+    this.hide = function () {
+      this.$popover.hide();
+    };
+  };
+
+
+  $.summernote = $.extend($.summernote, {
+    version: '0.8.8',
+    ui: ui,
+    dom: dom,
+
+    plugins: {},
+
+    options: {
+      modules: {
+        'editor': Editor,
+        'clipboard': Clipboard,
+        'dropzone': Dropzone,
+        'codeview': Codeview,
+        'statusbar': Statusbar,
+        'fullscreen': Fullscreen,
+        'handle': Handle,
+        // FIXME: HintPopover must be front of autolink
+        //  - Script error about range when Enter key is pressed on hint popover
+        'hintPopover': HintPopover,
+        'autoLink': AutoLink,
+        'autoSync': AutoSync,
+        'placeholder': Placeholder,
+        'buttons': Buttons,
+        'toolbar': Toolbar,
+        'linkDialog': LinkDialog,
+        'linkPopover': LinkPopover,
+        'imageDialog': ImageDialog,
+        'imagePopover': ImagePopover,
+        'tablePopover': TablePopover,
+        'videoDialog': VideoDialog,
+        'helpDialog': HelpDialog,
+        'airPopover': AirPopover
+      },
+
+      buttons: {},
+
+      lang: 'en-US',
+
+      // toolbar
+      toolbar: [
+        ['style', ['style']],
+        ['font', ['bold', 'underline', 'clear']],
+        ['fontname', ['fontname']],
+        ['color', ['color']],
+        ['para', ['ul', 'ol', 'paragraph']],
+        ['table', ['table']],
+        ['insert', ['link', 'picture', 'video']],
+        ['view', ['fullscreen', 'codeview', 'help']]
+      ],
+
+      // popover
+      popover: {
+        image: [
+          ['imagesize', ['imageSize100', 'imageSize50', 'imageSize25']],
+          ['float', ['floatLeft', 'floatRight', 'floatNone']],
+          ['remove', ['removeMedia']]
+        ],
+        link: [
+          ['link', ['linkDialogShow', 'unlink']]
+        ],
+        table: [
+          ['add', ['addRowDown', 'addRowUp', 'addColLeft', 'addColRight']],
+          ['delete', ['deleteRow', 'deleteCol', 'deleteTable']]
+        ],
+        air: [
+          ['color', ['color']],
+          ['font', ['bold', 'underline', 'clear']],
+          ['para', ['ul', 'paragraph']],
+          ['table', ['table']],
+          ['insert', ['link', 'picture']]
+        ]
+      },
+
+      // air mode: inline editor
+      airMode: false,
+
+      width: null,
+      height: null,
+      linkTargetBlank: true,
+
+      focus: false,
+      tabSize: 4,
+      styleWithSpan: true,
+      shortcuts: true,
+      textareaAutoSync: true,
+      direction: null,
+      tooltip: 'auto',
+
+      styleTags: ['p', 'blockquote', 'pre', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6'],
+
+      fontNames: [
+        'Arial', 'Arial Black', 'Comic Sans MS', 'Courier New',
+        'Helvetica Neue', 'Helvetica', 'Impact', 'Lucida Grande',
+        'Tahoma', 'Times New Roman', 'Verdana'
+      ],
+
+      fontSizes: ['8', '9', '10', '11', '12', '14', '18', '24', '36'],
+
+      // pallete colors(n x n)
+      colors: [
+        ['#000000', '#424242', '#636363', '#9C9C94', '#CEC6CE', '#EFEFEF', '#F7F7F7', '#FFFFFF'],
+        ['#FF0000', '#FF9C00', '#FFFF00', '#00FF00', '#00FFFF', '#0000FF', '#9C00FF', '#FF00FF'],
+        ['#F7C6CE', '#FFE7CE', '#FFEFC6', '#D6EFD6', '#CEDEE7', '#CEE7F7', '#D6D6E7', '#E7D6DE'],
+        ['#E79C9C', '#FFC69C', '#FFE79C', '#B5D6A5', '#A5C6CE', '#9CC6EF', '#B5A5D6', '#D6A5BD'],
+        ['#E76363', '#F7AD6B', '#FFD663', '#94BD7B', '#73A5AD', '#6BADDE', '#8C7BC6', '#C67BA5'],
+        ['#CE0000', '#E79439', '#EFC631', '#6BA54A', '#4A7B8C', '#3984C6', '#634AA5', '#A54A7B'],
+        ['#9C0000', '#B56308', '#BD9400', '#397B21', '#104A5A', '#085294', '#311873', '#731842'],
+        ['#630000', '#7B3900', '#846300', '#295218', '#083139', '#003163', '#21104A', '#4A1031']
+      ],
+
+      lineHeights: ['1.0', '1.2', '1.4', '1.5', '1.6', '1.8', '2.0', '3.0'],
+
+      tableClassName: 'table table-bordered',
+
+      insertTableMaxSize: {
+        col: 10,
+        row: 10
+      },
+
+      dialogsInBody: false,
+      dialogsFade: false,
+
+      maximumImageFileSize: null,
+
+      callbacks: {
+        onInit: null,
+        onFocus: null,
+        onBlur: null,
+        onEnter: null,
+        onKeyup: null,
+        onKeydown: null,
+        onImageUpload: null,
+        onImageUploadError: null
+      },
+
+      codemirror: {
+        mode: 'text/html',
+        htmlMode: true,
+        lineNumbers: true
+      },
+
+      keyMap: {
+        pc: {
+          'ENTER': 'insertParagraph',
+          'CTRL+Z': 'undo',
+          'CTRL+Y': 'redo',
+          'TAB': 'tab',
+          'SHIFT+TAB': 'untab',
+          'CTRL+B': 'bold',
+          'CTRL+I': 'italic',
+          'CTRL+U': 'underline',
+          'CTRL+SHIFT+S': 'strikethrough',
+          'CTRL+BACKSLASH': 'removeFormat',
+          'CTRL+SHIFT+L': 'justifyLeft',
+          'CTRL+SHIFT+E': 'justifyCenter',
+          'CTRL+SHIFT+R': 'justifyRight',
+          'CTRL+SHIFT+J': 'justifyFull',
+          'CTRL+SHIFT+NUM7': 'insertUnorderedList',
+          'CTRL+SHIFT+NUM8': 'insertOrderedList',
+          'CTRL+LEFTBRACKET': 'outdent',
+          'CTRL+RIGHTBRACKET': 'indent',
+          'CTRL+NUM0': 'formatPara',
+          'CTRL+NUM1': 'formatH1',
+          'CTRL+NUM2': 'formatH2',
+          'CTRL+NUM3': 'formatH3',
+          'CTRL+NUM4': 'formatH4',
+          'CTRL+NUM5': 'formatH5',
+          'CTRL+NUM6': 'formatH6',
+          'CTRL+ENTER': 'insertHorizontalRule',
+          'CTRL+K': 'linkDialog.show'
+        },
+
+        mac: {
+          'ENTER': 'insertParagraph',
+          'CMD+Z': 'undo',
+          'CMD+SHIFT+Z': 'redo',
+          'TAB': 'tab',
+          'SHIFT+TAB': 'untab',
+          'CMD+B': 'bold',
+          'CMD+I': 'italic',
+          'CMD+U': 'underline',
+          'CMD+SHIFT+S': 'strikethrough',
+          'CMD+BACKSLASH': 'removeFormat',
+          'CMD+SHIFT+L': 'justifyLeft',
+          'CMD+SHIFT+E': 'justifyCenter',
+          'CMD+SHIFT+R': 'justifyRight',
+          'CMD+SHIFT+J': 'justifyFull',
+          'CMD+SHIFT+NUM7': 'insertUnorderedList',
+          'CMD+SHIFT+NUM8': 'insertOrderedList',
+          'CMD+LEFTBRACKET': 'outdent',
+          'CMD+RIGHTBRACKET': 'indent',
+          'CMD+NUM0': 'formatPara',
+          'CMD+NUM1': 'formatH1',
+          'CMD+NUM2': 'formatH2',
+          'CMD+NUM3': 'formatH3',
+          'CMD+NUM4': 'formatH4',
+          'CMD+NUM5': 'formatH5',
+          'CMD+NUM6': 'formatH6',
+          'CMD+ENTER': 'insertHorizontalRule',
+          'CMD+K': 'linkDialog.show'
+        }
+      },
+      icons: {
+        'align': 'note-icon-align',
+        'alignCenter': 'note-icon-align-center',
+        'alignJustify': 'note-icon-align-justify',
+        'alignLeft': 'note-icon-align-left',
+        'alignRight': 'note-icon-align-right',
+        'rowBelow': 'note-icon-row-below',
+        'colBefore': 'note-icon-col-before',
+        'colAfter': 'note-icon-col-after',
+        'rowAbove': 'note-icon-row-above',
+        'rowRemove': 'note-icon-row-remove',
+        'colRemove': 'note-icon-col-remove',
+        'indent': 'note-icon-align-indent',
+        'outdent': 'note-icon-align-outdent',
+        'arrowsAlt': 'note-icon-arrows-alt',
+        'bold': 'note-icon-bold',
+        'caret': 'note-icon-caret',
+        'circle': 'note-icon-circle',
+        'close': 'note-icon-close',
+        'code': 'note-icon-code',
+        'eraser': 'note-icon-eraser',
+        'font': 'note-icon-font',
+        'frame': 'note-icon-frame',
+        'italic': 'note-icon-italic',
+        'link': 'note-icon-link',
+        'unlink': 'note-icon-chain-broken',
+        'magic': 'note-icon-magic',
+        'menuCheck': 'note-icon-menu-check',
+        'minus': 'note-icon-minus',
+        'orderedlist': 'note-icon-orderedlist',
+        'pencil': 'note-icon-pencil',
+        'picture': 'note-icon-picture',
+        'question': 'note-icon-question',
+        'redo': 'note-icon-redo',
+        'square': 'note-icon-square',
+        'strikethrough': 'note-icon-strikethrough',
+        'subscript': 'note-icon-subscript',
+        'superscript': 'note-icon-superscript',
+        'table': 'note-icon-table',
+        'textHeight': 'note-icon-text-height',
+        'trash': 'note-icon-trash',
+        'underline': 'note-icon-underline',
+        'undo': 'note-icon-undo',
+        'unorderedlist': 'note-icon-unorderedlist',
+        'video': 'note-icon-video'
+      }
+    }
+  });
+
+}));
+
+}).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
+},{}],468:[function(require,module,exports){
 module.exports = require('./lib/index');
 
-},{"./lib/index":466}],466:[function(require,module,exports){
+},{"./lib/index":469}],469:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -92604,7 +106436,7 @@ if (typeof self !== 'undefined') {
 var result = (0, _ponyfill2['default'])(root);
 exports['default'] = result;
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"./ponyfill":467}],467:[function(require,module,exports){
+},{"./ponyfill":470}],470:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -92628,7 +106460,7 @@ function symbolObservablePonyfill(root) {
 
 	return result;
 };
-},{}],468:[function(require,module,exports){
+},{}],471:[function(require,module,exports){
 //     Underscore.js 1.8.3
 //     http://underscorejs.org
 //     (c) 2009-2015 Jeremy Ashkenas, DocumentCloud and Investigative Reporters & Editors
@@ -94178,7 +108010,7 @@ function symbolObservablePonyfill(root) {
   }
 }.call(this));
 
-},{}],469:[function(require,module,exports){
+},{}],472:[function(require,module,exports){
 'use strict';
 
 exports.__esModule = true;
@@ -94222,7 +108054,7 @@ function valueEqual(a, b) {
 
 exports.default = valueEqual;
 module.exports = exports['default'];
-},{}],470:[function(require,module,exports){
+},{}],473:[function(require,module,exports){
 (function (process){
 /**
  * Copyright 2014-2015, Facebook, Inc.
@@ -94286,7 +108118,7 @@ if (process.env.NODE_ENV !== 'production') {
 module.exports = warning;
 
 }).call(this,require('_process'))
-},{"_process":243}],471:[function(require,module,exports){
+},{"_process":243}],474:[function(require,module,exports){
 (function(self) {
   'use strict';
 
@@ -94749,7 +108581,7 @@ module.exports = warning;
   self.fetch.polyfill = true
 })(typeof self !== 'undefined' ? self : this);
 
-},{}],472:[function(require,module,exports){
+},{}],475:[function(require,module,exports){
 (function (factory) {
 
     if ( typeof define === 'function' && define.amd ) {
@@ -95108,9 +108940,10 @@ var FormatOptions = [
 
 }));
 
-},{}],473:[function(require,module,exports){
+},{}],476:[function(require,module,exports){
 module.exports={
 	"NODE_ENV": "development",
+	"TEST": true,
 	"port": 3001,
 	"host": "http://localhost",
 	"db": {
@@ -95137,7 +108970,7 @@ module.exports={
 	"BASE_PATHNAME": "/plataforma/public"
 }
 
-},{}],474:[function(require,module,exports){
+},{}],477:[function(require,module,exports){
 (function (process){
 'use strict';
 
@@ -95147,14 +108980,14 @@ var _config2 = _interopRequireDefault(_config);
 
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
-if (process.env.NODE_ENV !== 'production') {
+if (process.env.NODE_ENV !== 'production' || process.env.TEST) {
     for (var k in _config2.default) {
         process.env[k] = _config2.default[k];
     }
 } // resources/assets/config/index.js
 
 }).call(this,require('_process'))
-},{"./config.json":473,"_process":243}],475:[function(require,module,exports){
+},{"./config.json":476,"_process":243}],478:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -95415,7 +109248,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 })(undefined && undefined.jQuery || (typeof window !== "undefined" ? window['jQuery'] : typeof global !== "undefined" ? global['jQuery'] : null), undefined || global, undefined && undefined.document || global.document);
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{}],476:[function(require,module,exports){
+},{}],479:[function(require,module,exports){
 (function (process){
 'use strict';
 
@@ -95469,7 +109302,7 @@ var AppClient = function AppClient() {
         { store: (0, _store2.default)(preloadedState) },
         _react2.default.createElement(
             _reactRouterDom.BrowserRouter,
-            { basename: process.env.NODE_ENV !== 'production' ? process.env.BASE_PATHNAME : '' },
+            { basename: process.env.NODE_ENV !== 'production' || process.env.TEST ? process.env.BASE_PATHNAME : '' },
             (0, _reactRouterConfig.renderRoutes)(_reactroutes2.default)
         )
     );
@@ -95486,7 +109319,7 @@ window.onload = function () {
 };
 
 }).call(this,require('_process'))
-},{"../config":474,"./init-app":510,"./routers/reactroutes":518,"./stores/store":530,"_process":243,"immutable":216,"lodash":230,"react":454,"react-dom":255,"react-redux":393,"react-router-config":399,"react-router-dom":413}],477:[function(require,module,exports){
+},{"../config":477,"./init-app":513,"./routers/reactroutes":521,"./stores/store":533,"_process":243,"immutable":216,"lodash":230,"react":454,"react-dom":255,"react-redux":393,"react-router-config":399,"react-router-dom":413}],480:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -95664,7 +109497,7 @@ AccountDropdown.defaultProps = {
 exports.default = AccountDropdown;
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../helpers/misc":508,"../helpers/states":509,"prop-types":248,"react":454}],478:[function(require,module,exports){
+},{"../helpers/misc":511,"../helpers/states":512,"prop-types":248,"react":454}],481:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -95868,7 +109701,7 @@ var styles = {
 exports.default = AlertBox;
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"lodash":230,"prop-types":248,"react":454}],479:[function(require,module,exports){
+},{"lodash":230,"prop-types":248,"react":454}],482:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -96054,7 +109887,7 @@ Form.defaultProps = {
 exports.default = Form;
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../../helpers/misc":508,"../../stores/form":524,"prop-types":248,"react":454}],480:[function(require,module,exports){
+},{"../../helpers/misc":511,"../../stores/form":527,"prop-types":248,"react":454}],483:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -96122,7 +109955,7 @@ ItemCheckLink.propTypes = {
 
 exports.default = ItemCheckLink;
 
-},{"prop-types":248,"react":454,"react-router-dom":413}],481:[function(require,module,exports){
+},{"prop-types":248,"react":454,"react-router-dom":413}],484:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -96190,7 +110023,7 @@ ItemNavLink.propTypes = {
 
 exports.default = ItemNavLink;
 
-},{"prop-types":248,"react":454,"react-router-dom":413}],482:[function(require,module,exports){
+},{"prop-types":248,"react":454,"react-router-dom":413}],485:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -96298,7 +110131,7 @@ function controlStateFilter(WrapperList) {
     return WrapList;
 }
 
-},{"prop-types":248,"react":454}],483:[function(require,module,exports){
+},{"prop-types":248,"react":454}],486:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -96321,7 +110154,7 @@ function select(paginator) {
     };
 }
 
-},{}],484:[function(require,module,exports){
+},{}],487:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -96347,7 +110180,7 @@ function tabulateByState(WrapperList) {
     });
 } // resources/assets/js/components/decorators/tabulateByState.js
 
-},{"./controlStateFilter":482,"./selectors":483,"@orange-marmalade/paginate-this":33}],485:[function(require,module,exports){
+},{"./controlStateFilter":485,"./selectors":486,"@orange-marmalade/paginate-this":33}],488:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -96460,7 +110293,7 @@ var styles = {
 
 exports.default = _paginateThis.decorators.paginate(LoadMoreBound);
 
-},{"@orange-marmalade/paginate-this":33,"prop-types":248,"react":454}],486:[function(require,module,exports){
+},{"@orange-marmalade/paginate-this":33,"prop-types":248,"react":454}],489:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -96505,7 +110338,7 @@ NoResults.defaultProps = {
 
 exports.default = NoResults;
 
-},{"prop-types":248,"react":454}],487:[function(require,module,exports){
+},{"prop-types":248,"react":454}],490:[function(require,module,exports){
 "use strict";
 
 Object.defineProperty(exports, "__esModule", {
@@ -96588,7 +110421,7 @@ var BillingData = function BillingData(_ref) {
 }; // resources/assets/components/payment/billing-data.js
 exports.default = BillingData;
 
-},{"react":454}],488:[function(require,module,exports){
+},{"react":454}],491:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -96763,7 +110596,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch) {
 exports.default = (0, _reactRedux.connect)(mapStateToProps, mapDispatchToProps)(PaymentForm);
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../../../helpers/misc.js":508,"../../../stores/payment":528,"../../containers/form":479,"./billing-data":487,"./payment-mode":489,"prop-types":248,"react":454,"react-redux":393,"react-router-dom":413,"redux":462}],489:[function(require,module,exports){
+},{"../../../helpers/misc.js":511,"../../../stores/payment":531,"../../containers/form":482,"./billing-data":490,"./payment-mode":492,"prop-types":248,"react":454,"react-redux":393,"react-router-dom":413,"redux":462}],492:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -96912,7 +110745,7 @@ var PaymentMode = function PaymentMode(_ref) {
 
 exports.default = PaymentMode;
 
-},{"../../../helpers/states":509,"react":454,"react-router-dom":413}],490:[function(require,module,exports){
+},{"../../../helpers/states":512,"react":454,"react-router-dom":413}],493:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -97034,7 +110867,7 @@ var mapStateToProps = function mapStateToProps(state) {
 
 exports.default = (0, _reactRedux.connect)(mapStateToProps)(PaymentDetail);
 
-},{"prop-types":248,"react":454,"react-redux":393}],491:[function(require,module,exports){
+},{"prop-types":248,"react":454,"react-redux":393}],494:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -97092,7 +110925,7 @@ Preload.defaultProps = {
 
 exports.default = Preload;
 
-},{"prop-types":248,"react":454}],492:[function(require,module,exports){
+},{"prop-types":248,"react":454}],495:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -97125,20 +110958,6 @@ function _possibleConstructorReturn(self, call) { if (!self) { throw new Referen
 function _inherits(subClass, superClass) { if (typeof superClass !== "function" && superClass !== null) { throw new TypeError("Super expression must either be null or a function, not " + typeof superClass); } subClass.prototype = Object.create(superClass && superClass.prototype, { constructor: { value: subClass, enumerable: false, writable: true, configurable: true } }); if (superClass) Object.setPrototypeOf ? Object.setPrototypeOf(subClass, superClass) : subClass.__proto__ = superClass; } // resources/assets/js/components/simple-editor.js
 
 
-// import 'bootstrap/dist/css/bootstrap.css';
-if (typeof window !== 'undefined') {
-    require('bootstrap-sass/assets/javascripts/bootstrap/modal.js');
-    require('bootstrap-sass/assets/javascripts/bootstrap/dropdown.js');
-    require('bootstrap-sass/assets/javascripts/bootstrap/tooltip.js');
-
-    // const bsModal = $.fn.modal.noConflict();
-    var bsDropdown = _jquery2.default.fn.dropdown.noConflict();
-    var bsTooltip = _jquery2.default.fn.tooltip.noConflict();
-    // $.fn.bsModal = bsModal;
-    _jquery2.default.fn.bsDropdown = bsDropdown;
-    _jquery2.default.fn.bsTooltip = bsTooltip;
-}
-
 var SimpleEditor = function (_Component) {
     _inherits(SimpleEditor, _Component);
 
@@ -97148,10 +110967,8 @@ var SimpleEditor = function (_Component) {
         // initialize attributes
         var _this = _possibleConstructorReturn(this, (SimpleEditor.__proto__ || Object.getPrototypeOf(SimpleEditor)).call(this, props));
 
-        if (typeof window !== 'undefined') {
-            _this.ReactSummernote = require('react-summernote').default;
-            require('react-summernote/lang/summernote-es-ES.js');
-        }
+        _this.loadDependencies();
+
         var data = (0, _misc.formToJson)(props.formCreate);
         _this.defaultValue = props.defaultValue || data[props.name] || '';
 
@@ -97166,10 +110983,33 @@ var SimpleEditor = function (_Component) {
     }
 
     _createClass(SimpleEditor, [{
+        key: 'loadDependencies',
+        value: function loadDependencies() {
+            if (typeof window !== 'undefined') {
+                require('bootstrap-sass/assets/javascripts/bootstrap/modal.js');
+                require('bootstrap-sass/assets/javascripts/bootstrap/dropdown.js');
+                require('bootstrap-sass/assets/javascripts/bootstrap/tooltip.js');
+
+                if (_jquery2.default.fn.dropdown.noConflict && _jquery2.default.fn.tooltip.noConflict) {
+                    var bsDropdown = _jquery2.default.fn.dropdown.noConflict();
+                    var bsTooltip = _jquery2.default.fn.tooltip.noConflict();
+
+                    _jquery2.default.fn.bsDropdown = bsDropdown;
+                    _jquery2.default.fn.bsTooltip = bsTooltip;
+                }
+
+                this.ReactSummernote = require('react-summernote').default;
+                require("summernote/dist/summernote.js");
+                require('react-summernote/lang/summernote-es-ES.js');
+            }
+        }
+    }, {
         key: 'componentDidMount',
         value: function componentDidMount() {
-            (0, _jquery2.default)('[data-toggle="tooltip"]').bsTooltip();
-            (0, _jquery2.default)('[data-toggle="dropdown"]').bsDropdown();
+            var $nodeEditor = (0, _jquery2.default)(this.nodeEditor);
+
+            $nodeEditor.find('[data-toggle="tooltip"]').bsTooltip();
+            $nodeEditor.find('[data-toggle="dropdown"]').bsDropdown();
         }
     }, {
         key: 'componentWillReceiveProps',
@@ -97215,31 +111055,26 @@ var SimpleEditor = function (_Component) {
                 dialogsInBody: true,
                 placeholder: this.props.placeholder || '',
                 toolbar: [['font', ['bold', 'italic', 'underline', 'strikethrough']], ['para', ['ul', 'ol', 'paragraph']], ['height', ['height']]]
-                // tabsize: 2,
-                // prettifyHtml: true,
-                // codemirror: {
-                //     indentWithTabs: true,
-                //     lineNumbers: true,
-                //     lineWrapping: true,
-                //     mode: 'text/html',
-                //     htmlMode: true,
-                //     theme: 'mdn-like',
-                //     tabMode: 'indent',
-                //     tabSize: 2,
-                //     extraKeys: {"Ctrl-Space": "autocomplete"}
-                // }
             };
 
             if (typeof window !== 'undefined' && ReactSummernote) {
                 return _react2.default.createElement(
                     'div',
-                    { className: 'editor-content ' + this.props.className },
+                    { className: 'editor-content ' + this.props.className, ref: function ref(node) {
+                            _this2.nodeEditor = node;
+                        } },
                     _react2.default.createElement(ReactSummernote, {
                         value: this.state.value,
                         options: options,
                         onChange: this.handleChange
                     }),
-                    _react2.default.createElement('input', { type: 'hidden', name: this.props.name, value: this.state.value, required: true })
+                    _react2.default.createElement('input', {
+                        type: 'hidden',
+                        name: this.props.name,
+                        value: this.state.value,
+                        required: this.props.required,
+                        placeholder: this.props.placeholder
+                    })
                 );
             } else {
                 return _react2.default.createElement('textarea', {
@@ -97276,7 +111111,7 @@ SimpleEditor.defaultProps = {
 exports.default = SimpleEditor;
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../helpers/misc.js":508,"bootstrap-sass/assets/javascripts/bootstrap/dropdown.js":88,"bootstrap-sass/assets/javascripts/bootstrap/modal.js":89,"bootstrap-sass/assets/javascripts/bootstrap/tooltip.js":90,"prop-types":248,"react":454,"react-summernote":427,"react-summernote/lang/summernote-es-ES.js":428}],493:[function(require,module,exports){
+},{"../helpers/misc.js":511,"bootstrap-sass/assets/javascripts/bootstrap/dropdown.js":88,"bootstrap-sass/assets/javascripts/bootstrap/modal.js":89,"bootstrap-sass/assets/javascripts/bootstrap/tooltip.js":90,"prop-types":248,"react":454,"react-summernote":427,"react-summernote/lang/summernote-es-ES.js":428,"summernote/dist/summernote.js":467}],496:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -97335,7 +111170,7 @@ ActiveAccount.defaultProps = {
 
 exports.default = ActiveAccount;
 
-},{"../../helpers/laroute":507,"prop-types":248,"react":454}],494:[function(require,module,exports){
+},{"../../helpers/laroute":510,"prop-types":248,"react":454}],497:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -97519,7 +111354,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch) {
 exports.default = (0, _reactRouterDom.withRouter)((0, _reactRedux.connect)(null, mapDispatchToProps)((0, _tabulateByState2.default)(ArticlesSection)));
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../../helpers/laroute":507,"../../helpers/misc":508,"../../helpers/states":509,"../../stores/article":519,"../decorators/tabulateByState":484,"../no-results":486,"prop-types":248,"react":454,"react-redux":393,"react-router-dom":413,"redux":462}],495:[function(require,module,exports){
+},{"../../helpers/laroute":510,"../../helpers/misc":511,"../../helpers/states":512,"../../stores/article":522,"../decorators/tabulateByState":487,"../no-results":489,"prop-types":248,"react":454,"react-redux":393,"react-router-dom":413,"redux":462}],498:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -97691,7 +111526,7 @@ var mapStateToProps = function mapStateToProps(state) {
 exports.default = (0, _reactRouterDom.withRouter)((0, _reactRedux.connect)(mapStateToProps)(ChannelsFilter));
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../containers/item-nav-link":481,"lodash":230,"prop-types":248,"react":454,"react-redux":393,"react-router-dom":413}],496:[function(require,module,exports){
+},{"../containers/item-nav-link":484,"lodash":230,"prop-types":248,"react":454,"react-redux":393,"react-router-dom":413}],499:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -97862,7 +111697,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch) {
 
 exports.default = (0, _reactRouterDom.withRouter)((0, _reactRedux.connect)(null, mapDispatchToProps)((0, _tabulateByState2.default)(CoursesSection)));
 
-},{"../../helpers/laroute":507,"../../helpers/misc":508,"../../helpers/states":509,"../../stores/course":521,"../decorators/tabulateByState":484,"../no-results":486,"prop-types":248,"react":454,"react-redux":393,"react-router-dom":413,"redux":462}],497:[function(require,module,exports){
+},{"../../helpers/laroute":510,"../../helpers/misc":511,"../../helpers/states":512,"../../stores/course":524,"../decorators/tabulateByState":487,"../no-results":489,"prop-types":248,"react":454,"react-redux":393,"react-router-dom":413,"redux":462}],500:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -97996,7 +111831,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch) {
 
 exports.default = (0, _reactRouterDom.withRouter)((0, _reactRedux.connect)(null, mapDispatchToProps)((0, _tabulateByState2.default)(EventsSection)));
 
-},{"../../helpers/laroute":507,"../../helpers/misc":508,"../../stores/event":523,"../decorators/tabulateByState":484,"../no-results":486,"moment":232,"prop-types":248,"react":454,"react-redux":393,"react-router-dom":413,"redux":462}],498:[function(require,module,exports){
+},{"../../helpers/laroute":510,"../../helpers/misc":511,"../../stores/event":526,"../decorators/tabulateByState":487,"../no-results":489,"moment":232,"prop-types":248,"react":454,"react-redux":393,"react-router-dom":413,"redux":462}],501:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -98102,7 +111937,7 @@ var mapStateToProps = function mapStateToProps(state) {
 
 exports.default = (0, _reactRedux.connect)(mapStateToProps)(ProfileCompletedInfo);
 
-},{"../../helpers/laroute":507,"../../helpers/misc":508,"react":454,"react-redux":393}],499:[function(require,module,exports){
+},{"../../helpers/laroute":510,"../../helpers/misc":511,"react":454,"react-redux":393}],502:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -98268,7 +112103,7 @@ Entry.defaultProps = {
 
 exports.default = _paginateThis.decorators.withRecordProps(Entry);
 
-},{"../../helpers/misc":508,"../../helpers/states":509,"../account-dropdown":477,"@orange-marmalade/paginate-this":33,"moment":232,"prop-types":248,"react":454}],500:[function(require,module,exports){
+},{"../../helpers/misc":511,"../../helpers/states":512,"../account-dropdown":480,"@orange-marmalade/paginate-this":33,"moment":232,"prop-types":248,"react":454}],503:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -98340,7 +112175,7 @@ var ChoosePublishing = function ChoosePublishing(_ref) {
 // app components
 exports.default = ChoosePublishing;
 
-},{"../../containers/item-check-link":480,"prop-types":248,"react":454,"react-router-dom":413}],501:[function(require,module,exports){
+},{"../../containers/item-check-link":483,"prop-types":248,"react":454,"react-router-dom":413}],504:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -98475,7 +112310,7 @@ var FormEvent = function (_Component) {
                 (0, _initApp.select2Trigger)(el);
             });
 
-            $nodeForm.find('.datetimepk').each(function (index, el) {
+            $nodeForm.find('.datetimeafterpk').each(function (index, el) {
                 (0, _initApp.datepickerTrigger)(el);
             });
         }
@@ -98496,7 +112331,7 @@ var FormEvent = function (_Component) {
                 (0, _jquery2.default)(el).material_select('destroy');
             });
 
-            $nodeForm.find('.datetimepk').each(function (index, el) {
+            $nodeForm.find('.datetimeafterpk').each(function (index, el) {
                 if (typeof (0, _jquery2.default)(el).data('xdsoft_datetimepicker') !== 'undefined') {
                     (0, _jquery2.default)(el).datetimepicker('destroy');
                 }
@@ -98544,7 +112379,7 @@ var FormEvent = function (_Component) {
                             _react2.default.createElement(
                                 'div',
                                 { className: 'small-12 tablet-6 columns input-field' },
-                                _react2.default.createElement('input', { type: 'text', name: 'fecha_inicio', id: 'fecha_inicio', className: 'datetimepk', defaultValue: '', required: true }),
+                                _react2.default.createElement('input', { type: 'text', name: 'fecha_inicio', id: 'fecha_inicio', className: 'datetimeafterpk', defaultValue: '', required: true }),
                                 _react2.default.createElement(
                                     'label',
                                     { htmlFor: 'fecha_inicio', className: 'active' },
@@ -98554,7 +112389,7 @@ var FormEvent = function (_Component) {
                             _react2.default.createElement(
                                 'div',
                                 { className: 'small-12 tablet-6 columns input-field' },
-                                _react2.default.createElement('input', { type: 'text', name: 'fecha_fin', id: 'fecha_fin', className: 'datetimepk', defaultValue: '', required: true }),
+                                _react2.default.createElement('input', { type: 'text', name: 'fecha_fin', id: 'fecha_fin', className: 'datetimeafterpk', defaultValue: '', required: true }),
                                 _react2.default.createElement(
                                     'label',
                                     { htmlFor: 'fecha_fin', className: 'active' },
@@ -98571,7 +112406,6 @@ var FormEvent = function (_Component) {
                                 _react2.default.createElement(
                                     'select',
                                     {
-                                        className: '',
                                         name: 'codigo_tipo_evento',
                                         defaultValue: '',
                                         required: true
@@ -98634,7 +112468,7 @@ var FormEvent = function (_Component) {
                                             null,
                                             'Cargando editor...'
                                         ) },
-                                    _react2.default.createElement(_simpleEditor2.default, { name: 'descripcion_evento', formCreate: '#form_publish_event', placeholder: 'Descripci\xF3n del evento' })
+                                    _react2.default.createElement(_simpleEditor2.default, { name: 'descripcion_evento', formCreate: '#form_publish_event', placeholder: 'Descripci\xF3n del evento', required: true })
                                 )
                             )
                         )
@@ -98698,7 +112532,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch) {
 exports.default = (0, _reactRedux.connect)(mapStateToProps, mapDispatchToProps)(FormEvent);
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../../../helpers/laroute":507,"../../../helpers/misc":508,"../../../init-app":510,"../../../stores/wall":531,"../../containers/form":479,"../../simple-editor":492,"./top-form-publish":504,"prop-types":248,"react":454,"react-no-ssr":383,"react-redux":393,"redux":462}],502:[function(require,module,exports){
+},{"../../../helpers/laroute":510,"../../../helpers/misc":511,"../../../init-app":513,"../../../stores/wall":534,"../../containers/form":482,"../../simple-editor":495,"./top-form-publish":507,"prop-types":248,"react":454,"react-no-ssr":383,"react-redux":393,"redux":462}],505:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -98888,7 +112722,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch) {
 
 exports.default = (0, _reactRedux.connect)(null, mapDispatchToProps)(FormPost);
 
-},{"../../../helpers/misc":508,"../../../stores/wall":531,"../../containers/form":479,"./top-form-publish":504,"prop-types":248,"react":454,"react-redux":393,"redux":462}],503:[function(require,module,exports){
+},{"../../../helpers/misc":511,"../../../stores/wall":534,"../../containers/form":482,"./top-form-publish":507,"prop-types":248,"react":454,"react-redux":393,"redux":462}],506:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -99029,7 +112863,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch) {
 
 exports.default = (0, _reactRedux.connect)(mapStateToProps, mapDispatchToProps)(FormSubscribeChannel);
 
-},{"../../../helpers/misc":508,"../../../stores/wall":531,"../../containers/form":479,"prop-types":248,"react":454,"react-redux":393,"redux":462}],504:[function(require,module,exports){
+},{"../../../helpers/misc":511,"../../../stores/wall":534,"../../containers/form":482,"prop-types":248,"react":454,"react-redux":393,"redux":462}],507:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -99165,7 +112999,7 @@ var mapStateToProps = function mapStateToProps(state) {
 exports.default = (0, _reactRedux.connect)(mapStateToProps)(TopFormPublish);
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../../../helpers/misc":508,"prop-types":248,"react":454,"react-redux":393}],505:[function(require,module,exports){
+},{"../../../helpers/misc":511,"prop-types":248,"react":454,"react-redux":393}],508:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -99362,7 +113196,7 @@ var mapStateToProps = function mapStateToProps(state) {
 
 exports.default = (0, _reactRedux.connect)(mapStateToProps)(Publishing);
 
-},{"../../helpers/misc":508,"../../helpers/states":509,"./form/choose-publishing":500,"./form/form-event":501,"./form/form-post":502,"./form/form-subscribe-channel":503,"prop-types":248,"react":454,"react-redux":393,"react-router-dom":413}],506:[function(require,module,exports){
+},{"../../helpers/misc":511,"../../helpers/states":512,"./form/choose-publishing":503,"./form/form-event":504,"./form/form-post":505,"./form/form-subscribe-channel":506,"prop-types":248,"react":454,"react-redux":393,"react-router-dom":413}],509:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -99615,7 +113449,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch) {
 
 exports.default = (0, _reactRouterDom.withRouter)((0, _reactRedux.connect)(mapStateToProps, mapDispatchToProps)(_paginateThis.decorators.tabulate(WallEntries)));
 
-},{"../../stores/wall":531,"../load-more-bound":485,"../no-results":486,"../preload":491,"./entry":499,"./publishing":505,"@orange-marmalade/paginate-this":33,"lodash":230,"prop-types":248,"react":454,"react-no-ssr":383,"react-redux":393,"react-router-dom":413,"redux":462}],507:[function(require,module,exports){
+},{"../../stores/wall":534,"../load-more-bound":488,"../no-results":489,"../preload":494,"./entry":502,"./publishing":508,"@orange-marmalade/paginate-this":33,"lodash":230,"prop-types":248,"react":454,"react-no-ssr":383,"react-redux":393,"react-router-dom":413,"redux":462}],510:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -99811,7 +113645,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     }
 }).call(undefined);
 
-},{}],508:[function(require,module,exports){
+},{}],511:[function(require,module,exports){
 (function (process,global){
 'use strict';
 
@@ -100769,7 +114603,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
          * Build URI with route and base url
          */
         , urlFull: function urlFull(route) {
-            var baseUrl = typeof process !== 'undefined' && process.env.host ? process.env.NODE_ENV !== 'production' ? process.env.host + process.env.BASE_PATHNAME : process.env.host : document.url;
+            var baseUrl = typeof process !== 'undefined' && process.env.host ? process.env.NODE_ENV !== 'production' || process.env.TEST ? process.env.host + process.env.BASE_PATHNAME : process.env.host : document.url;
 
             if (!this.isUrl(baseUrl) || this.isUrl(route)) return route;
 
@@ -101330,7 +115164,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 });
 
 }).call(this,require('_process'),typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"_process":243}],509:[function(require,module,exports){
+},{"_process":243}],512:[function(require,module,exports){
 'use strict';
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -101572,7 +115406,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 	}
 }).call(undefined);
 
-},{}],510:[function(require,module,exports){
+},{}],513:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -101600,14 +115434,17 @@ var Materialize = global && global.Materialize ? (typeof window !== "undefined" 
 var Inputmask = null;
 
 if (typeof window !== 'undefined') {
+    window.$ = window.jQuery = jQuery;
+
     require('../libs/inputmask/dist/inputmask/inputmask.extensions.js');
     require('../libs/inputmask/dist/inputmask/inputmask.numeric.extensions.js');
     Inputmask = require('../libs/inputmask/dist/inputmask/inputmask.phone.extensions.js');
     require('../libs/inputmask/dist/inputmask/jquery.inputmask.js');
 
     // select2
-    require('../libs/select2/dist/js/select2.full.js');
-    require('../libs/select2/dist/js/i18n/es.js');
+    var select2 = require('select2');
+    select2(window, jQuery);
+    require('select2/dist/js/i18n/es.js');
 
     // datetimepicker
     // require('../libs/datetimepicker/build/jquery.datetimepicker.full.js')(jQuery);
@@ -101635,10 +115472,10 @@ var initApp = module.exports = exports = function exports() {
     // override Materialize forms default validation
     global.validate_field = function () {};
 
-    initConfigForm();
     configInputMask();
     select2Trigger();
     datepickerTrigger();
+    initConfigForm();
     new InitAnimated().initialize();
 };
 // initialize methods immediately
@@ -102385,9 +116222,7 @@ var select2Trigger = module.exports.select2Trigger = function (element) {
 
                     return {
                         q: params.term,
-                        page: params.page,
-                        dep: $(this).data('department') ? $(this).data('department') : false,
-                        department: $('#department').find(":selected").val()
+                        page: params.page
                     };
                 },
                 processResults: function processResults(data, params) {
@@ -102417,6 +116252,10 @@ var select2Trigger = module.exports.select2Trigger = function (element) {
             var $el = $(el);
 
             if ($el.data('select2') == undefined) {
+                if ($el.data('ajax--url')) {
+                    config[selector].ajax.url = $el.data('ajax--url');
+                }
+
                 $el.select2(config[selector]);
 
                 $el.on('select2:open', function (evt) {
@@ -102428,7 +116267,6 @@ var select2Trigger = module.exports.select2Trigger = function (element) {
 
                 // set default option
                 if (selector == '.choice-select-autocomplete') {
-
                     var initialId = $el.data('initial-value');
                     var $option = null;
 
@@ -102495,6 +116333,16 @@ var datepickerTrigger = module.exports.datepickerTrigger = function (element) {
             mask: '9999-19-39',
             scrollInput: false,
             maxDate: new Date()
+        },
+        '.datetimeafterpk': {
+            timepicker: true,
+            format: 'Y-m-d H:i',
+            step: 30,
+            mask: '9999-19-39 29:59',
+            scrollInput: false,
+            startDate: new Date(),
+            allowBlank: true,
+            minDate: new Date()
         }
 
         // set foundation datapicker
@@ -102525,7 +116373,7 @@ var datepickerTrigger = module.exports.datepickerTrigger = function (element) {
 };
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../../lang/es/messages.json":542,"../libs/inputmask/dist/inputmask/inputmask.extensions.js":535,"../libs/inputmask/dist/inputmask/inputmask.numeric.extensions.js":537,"../libs/inputmask/dist/inputmask/inputmask.phone.extensions.js":538,"../libs/inputmask/dist/inputmask/jquery.inputmask.js":539,"../libs/select2/dist/js/i18n/es.js":540,"../libs/select2/dist/js/select2.full.js":541,"./animated":475,"./helpers/misc":508,"cldr-data/supplemental/likelySubtags.json":91,"cldr-data/supplemental/ordinals.json":92,"cldr-data/supplemental/plurals.json":93,"globalize/dist/globalize":192,"globalize/dist/globalize/message":195,"globalize/dist/globalize/plural":197,"moment":232,"moment/locale/es.js":231,"path":242,"underscore":468,"wnumb":472}],511:[function(require,module,exports){
+},{"../../lang/es/messages.json":543,"../libs/inputmask/dist/inputmask/inputmask.extensions.js":538,"../libs/inputmask/dist/inputmask/inputmask.numeric.extensions.js":540,"../libs/inputmask/dist/inputmask/inputmask.phone.extensions.js":541,"../libs/inputmask/dist/inputmask/jquery.inputmask.js":542,"./animated":478,"./helpers/misc":511,"cldr-data/supplemental/likelySubtags.json":91,"cldr-data/supplemental/ordinals.json":92,"cldr-data/supplemental/plurals.json":93,"globalize/dist/globalize":192,"globalize/dist/globalize/message":195,"globalize/dist/globalize/plural":197,"moment":232,"moment/locale/es.js":231,"path":242,"select2":466,"select2/dist/js/i18n/es.js":465,"underscore":471,"wnumb":475}],514:[function(require,module,exports){
 (function (process){
 'use strict';
 
@@ -102679,7 +116527,7 @@ exports.default = function (store) {
 };
 
 }).call(this,require('_process'))
-},{"_process":243,"axios":52,"humps":215}],512:[function(require,module,exports){
+},{"_process":243,"axios":52,"humps":215}],515:[function(require,module,exports){
 "use strict";
 
 Object.defineProperty(exports, "__esModule", {
@@ -102701,7 +116549,7 @@ var IndexPage = function IndexPage() {
 }; // resources/assets/js/pages/indexpage.js
 exports.default = IndexPage;
 
-},{"react":454}],513:[function(require,module,exports){
+},{"react":454}],516:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -102755,7 +116603,7 @@ var mapStateToProps = function mapStateToProps(state) {
 
 exports.default = (0, _reactRedux.connect)(mapStateToProps)(Layout);
 
-},{"../components/alertbox.js":478,"qs":251,"react":454,"react-redux":393,"react-router-config":399}],514:[function(require,module,exports){
+},{"../components/alertbox.js":481,"qs":251,"react":454,"react-redux":393,"react-router-config":399}],517:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -102802,7 +116650,7 @@ var Messaging = function Messaging() {
 
 exports.default = Messaging;
 
-},{"react":454,"react-no-ssr":383,"react-router-dom":413}],515:[function(require,module,exports){
+},{"react":454,"react-no-ssr":383,"react-router-dom":413}],518:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -102853,7 +116701,7 @@ var NotFound = function NotFound() {
 
 exports.default = NotFound;
 
-},{"react":454,"react-router-dom":413}],516:[function(require,module,exports){
+},{"react":454,"react-router-dom":413}],519:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -102924,7 +116772,7 @@ var Payment = function Payment(props) {
 
 exports.default = Payment;
 
-},{"../components/payment/form/payment-form":488,"../components/payment/payment-detail":490,"react":454}],517:[function(require,module,exports){
+},{"../components/payment/form/payment-form":491,"../components/payment/payment-detail":493,"react":454}],520:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -103015,7 +116863,7 @@ var Wall = function Wall(props) {
 // app components
 exports.default = Wall;
 
-},{"../components/static/active-account":493,"../components/static/articles-section":494,"../components/static/channels-filter":495,"../components/static/courses-section":496,"../components/static/events-section":497,"../components/static/profile-completed-info":498,"../components/wall/wall-entries":506,"../stores/article":519,"../stores/course":521,"../stores/event":523,"../stores/wall":531,"react":454}],518:[function(require,module,exports){
+},{"../components/static/active-account":496,"../components/static/articles-section":497,"../components/static/channels-filter":498,"../components/static/courses-section":499,"../components/static/events-section":500,"../components/static/profile-completed-info":501,"../components/wall/wall-entries":509,"../stores/article":522,"../stores/course":524,"../stores/event":526,"../stores/wall":534,"react":454}],521:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -103075,7 +116923,7 @@ var routes = [{ component: _layout2.default,
 
 exports.default = routes;
 
-},{"../pages/indexpage":512,"../pages/layout":513,"../pages/messaging":514,"../pages/notfound":515,"../pages/payment":516,"../pages/wall":517}],519:[function(require,module,exports){
+},{"../pages/indexpage":515,"../pages/layout":516,"../pages/messaging":517,"../pages/notfound":518,"../pages/payment":519,"../pages/wall":520}],522:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -103188,7 +117036,7 @@ var recipeShallowArticles = exports.recipeShallowArticles = (0, _paginator2.defa
         // }
     } });
 
-},{"../helpers/laroute.js":507,"../middleware/api":511,"./paginator":527}],520:[function(require,module,exports){
+},{"../helpers/laroute.js":510,"../middleware/api":514,"./paginator":530}],523:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -103229,7 +117077,7 @@ function reducer() {
     return state;
 }
 
-},{"normalizr":233}],521:[function(require,module,exports){
+},{"normalizr":233}],524:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -103342,7 +117190,7 @@ var recipeShallowCourse = exports.recipeShallowCourse = (0, _paginator2.default)
         // }
     } });
 
-},{"../helpers/laroute.js":507,"../middleware/api":511,"./paginator":527}],522:[function(require,module,exports){
+},{"../helpers/laroute.js":510,"../middleware/api":514,"./paginator":530}],525:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -103405,7 +117253,7 @@ function reducer() {
 	}
 }
 
-},{}],523:[function(require,module,exports){
+},{}],526:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -103541,7 +117389,7 @@ function reducer() {
     return state;
 };
 
-},{"../helpers/laroute.js":507,"../middleware/api":511,"./paginator":527}],524:[function(require,module,exports){
+},{"../helpers/laroute.js":510,"../middleware/api":514,"./paginator":530}],527:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -103585,7 +117433,7 @@ function reducer() {
 	}
 }
 
-},{}],525:[function(require,module,exports){
+},{}],528:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -103696,7 +117544,7 @@ Object.defineProperty(exports, 'channel', {
 
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
-},{"./article":519,"./channel":520,"./course":521,"./error-message":522,"./event":523,"./form":524,"./messaging":526,"./payment":528,"./session":529,"./wall":531}],526:[function(require,module,exports){
+},{"./article":522,"./channel":523,"./course":524,"./error-message":525,"./event":526,"./form":527,"./messaging":529,"./payment":531,"./session":532,"./wall":534}],529:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -103721,7 +117569,7 @@ function reducer() {
 	}
 }
 
-},{"isomorphic-fetch":219}],527:[function(require,module,exports){
+},{"isomorphic-fetch":219}],530:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -103867,7 +117715,7 @@ function createPaginator(config) {
     });
 }
 
-},{"@orange-marmalade/paginate-this":33,"immutable":216}],528:[function(require,module,exports){
+},{"@orange-marmalade/paginate-this":33,"immutable":216}],531:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -104041,7 +117889,7 @@ function reducer() {
 }
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../helpers/laroute.js":507,"../helpers/misc":508,"./error-message":522,"globalize":200,"isomorphic-fetch":219,"lodash":230,"qs":251}],529:[function(require,module,exports){
+},{"../helpers/laroute.js":510,"../helpers/misc":511,"./error-message":525,"globalize":200,"isomorphic-fetch":219,"lodash":230,"qs":251}],532:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -104097,7 +117945,7 @@ function reducer() {
     }
 }
 
-},{"./wall":531}],530:[function(require,module,exports){
+},{"./wall":534}],533:[function(require,module,exports){
 (function (process){
 'use strict';
 
@@ -104157,7 +118005,7 @@ function factoryStore(preloadedState) {
 }
 
 }).call(this,require('_process'))
-},{"../middleware/api":511,"./":525,"@orange-marmalade/paginate-this":33,"_process":243,"redux":462,"redux-devtools-extension/developmentOnly":455,"redux-thunk":456}],531:[function(require,module,exports){
+},{"../middleware/api":514,"./":528,"@orange-marmalade/paginate-this":33,"_process":243,"redux":462,"redux-devtools-extension/developmentOnly":455,"redux-thunk":456}],534:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -104427,7 +118275,7 @@ function reducer() {
     return state;
 };
 
-},{"../helpers/laroute.js":507,"../middleware/api":511,"./paginator":527}],532:[function(require,module,exports){
+},{"../helpers/laroute.js":510,"../middleware/api":514,"./paginator":530}],535:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -104604,7 +118452,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     }, DependencyLib.Event.prototype = window.Event.prototype), DependencyLib;
 });
 
-},{"../global/document":533,"../global/window":534}],533:[function(require,module,exports){
+},{"../global/document":536,"../global/window":537}],536:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -104621,7 +118469,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     return document;
 }) : "object" == (typeof exports === "undefined" ? "undefined" : _typeof(exports)) && (module.exports = document);
 
-},{}],534:[function(require,module,exports){
+},{}],537:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -104638,7 +118486,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     return window;
 }) : "object" == (typeof exports === "undefined" ? "undefined" : _typeof(exports)) && (module.exports = window);
 
-},{}],535:[function(require,module,exports){
+},{}],538:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -104739,7 +118587,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     }), Inputmask;
 });
 
-},{"./dependencyLibs/inputmask.dependencyLib":532,"./inputmask":536}],536:[function(require,module,exports){
+},{"./dependencyLibs/inputmask.dependencyLib":535,"./inputmask":539}],539:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -106396,7 +120244,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     }, Inputmask;
 });
 
-},{"./dependencyLibs/inputmask.dependencyLib":532,"./global/document":533,"./global/window":534}],537:[function(require,module,exports){
+},{"./dependencyLibs/inputmask.dependencyLib":535,"./global/document":536,"./global/window":537}],540:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -106709,7 +120557,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     }), Inputmask;
 });
 
-},{"./dependencyLibs/inputmask.dependencyLib":532,"./inputmask":536}],538:[function(require,module,exports){
+},{"./dependencyLibs/inputmask.dependencyLib":535,"./inputmask":539}],541:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -106777,7 +120625,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     }), Inputmask;
 });
 
-},{"./dependencyLibs/inputmask.dependencyLib":532,"./inputmask":536}],539:[function(require,module,exports){
+},{"./dependencyLibs/inputmask.dependencyLib":535,"./inputmask":539}],542:[function(require,module,exports){
 (function (global){
 "use strict";
 
@@ -106848,6030 +120696,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 });
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"./inputmask":536}],540:[function(require,module,exports){
-"use strict";
-
-/*! Select2 4.0.3 | https://github.com/select2/select2/blob/master/LICENSE.md */
-
-(function () {
-  if (jQuery && jQuery.fn && jQuery.fn.select2 && jQuery.fn.select2.amd) var e = jQuery.fn.select2.amd;return e.define("select2/i18n/es", [], function () {
-    return { errorLoading: function errorLoading() {
-        return "La carga falló";
-      }, inputTooLong: function inputTooLong(e) {
-        var t = e.input.length - e.maximum,
-            n = "Por favor, elimine " + t + " car";return t == 1 ? n += "ácter" : n += "acteres", n;
-      }, inputTooShort: function inputTooShort(e) {
-        var t = e.minimum - e.input.length,
-            n = "Por favor, introduzca " + t + " car";return t == 1 ? n += "ácter" : n += "acteres", n;
-      }, loadingMore: function loadingMore() {
-        return "Cargando más resultados…";
-      }, maximumSelected: function maximumSelected(e) {
-        var t = "Sólo puede seleccionar " + e.maximum + " elemento";return e.maximum != 1 && (t += "s"), t;
-      }, noResults: function noResults() {
-        return "No se encontraron resultados";
-      }, searching: function searching() {
-        return "Buscando…";
-      } };
-  }), { define: e.define, require: e.require };
-})();
-
-},{}],541:[function(require,module,exports){
-(function (global){
-'use strict';
-
-var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
-
-/*!
- * Select2 4.0.3
- * https://select2.github.io
- *
- * Released under the MIT license
- * https://github.com/select2/select2/blob/master/LICENSE.md
- */
-(function (factory) {
-  if (typeof define === 'function' && define.amd) {
-    // AMD. Register as an anonymous module.
-    define(['jquery'], factory);
-  } else if ((typeof exports === 'undefined' ? 'undefined' : _typeof(exports)) === 'object') {
-    // Node/CommonJS
-    factory((typeof window !== "undefined" ? window['jQuery'] : typeof global !== "undefined" ? global['jQuery'] : null));
-  } else {
-    // Browser globals
-    factory(jQuery);
-  }
-})(function (jQuery) {
-  // This is needed so we can catch the AMD loader configuration and use it
-  // The inner file should be wrapped (by `banner.start.js`) in a function that
-  // returns the AMD loader references.
-  var S2 = function () {
-    // Restore the Select2 AMD loader so it can be used
-    // Needed mostly in the language files, where the loader is not inserted
-    if (jQuery && jQuery.fn && jQuery.fn.select2 && jQuery.fn.select2.amd) {
-      var S2 = jQuery.fn.select2.amd;
-    }
-    var S2;(function () {
-      if (!S2 || !S2.requirejs) {
-        if (!S2) {
-          S2 = {};
-        } else {
-          require = S2;
-        }
-        /**
-         * @license almond 0.3.1 Copyright (c) 2011-2014, The Dojo Foundation All Rights Reserved.
-         * Available via the MIT or new BSD license.
-         * see: http://github.com/jrburke/almond for details
-         */
-        //Going sloppy to avoid 'use strict' string cost, but strict practices should
-        //be followed.
-        /*jslint sloppy: true */
-        /*global setTimeout: false */
-
-        var requirejs, require, define;
-        (function (undef) {
-          var main,
-              _req,
-              makeMap,
-              handlers,
-              defined = {},
-              waiting = {},
-              config = {},
-              defining = {},
-              hasOwn = Object.prototype.hasOwnProperty,
-              aps = [].slice,
-              jsSuffixRegExp = /\.js$/;
-
-          function hasProp(obj, prop) {
-            return hasOwn.call(obj, prop);
-          }
-
-          /**
-           * Given a relative module name, like ./something, normalize it to
-           * a real name that can be mapped to a path.
-           * @param {String} name the relative name
-           * @param {String} baseName a real name that the name arg is relative
-           * to.
-           * @returns {String} normalized name
-           */
-          function normalize(name, baseName) {
-            var nameParts,
-                nameSegment,
-                mapValue,
-                foundMap,
-                lastIndex,
-                foundI,
-                foundStarMap,
-                starI,
-                i,
-                j,
-                part,
-                baseParts = baseName && baseName.split("/"),
-                map = config.map,
-                starMap = map && map['*'] || {};
-
-            //Adjust any relative paths.
-            if (name && name.charAt(0) === ".") {
-              //If have a base name, try to normalize against it,
-              //otherwise, assume it is a top-level require that will
-              //be relative to baseUrl in the end.
-              if (baseName) {
-                name = name.split('/');
-                lastIndex = name.length - 1;
-
-                // Node .js allowance:
-                if (config.nodeIdCompat && jsSuffixRegExp.test(name[lastIndex])) {
-                  name[lastIndex] = name[lastIndex].replace(jsSuffixRegExp, '');
-                }
-
-                //Lop off the last part of baseParts, so that . matches the
-                //"directory" and not name of the baseName's module. For instance,
-                //baseName of "one/two/three", maps to "one/two/three.js", but we
-                //want the directory, "one/two" for this normalization.
-                name = baseParts.slice(0, baseParts.length - 1).concat(name);
-
-                //start trimDots
-                for (i = 0; i < name.length; i += 1) {
-                  part = name[i];
-                  if (part === ".") {
-                    name.splice(i, 1);
-                    i -= 1;
-                  } else if (part === "..") {
-                    if (i === 1 && (name[2] === '..' || name[0] === '..')) {
-                      //End of the line. Keep at least one non-dot
-                      //path segment at the front so it can be mapped
-                      //correctly to disk. Otherwise, there is likely
-                      //no path mapping for a path starting with '..'.
-                      //This can still fail, but catches the most reasonable
-                      //uses of ..
-                      break;
-                    } else if (i > 0) {
-                      name.splice(i - 1, 2);
-                      i -= 2;
-                    }
-                  }
-                }
-                //end trimDots
-
-                name = name.join("/");
-              } else if (name.indexOf('./') === 0) {
-                // No baseName, so this is ID is resolved relative
-                // to baseUrl, pull off the leading dot.
-                name = name.substring(2);
-              }
-            }
-
-            //Apply map config if available.
-            if ((baseParts || starMap) && map) {
-              nameParts = name.split('/');
-
-              for (i = nameParts.length; i > 0; i -= 1) {
-                nameSegment = nameParts.slice(0, i).join("/");
-
-                if (baseParts) {
-                  //Find the longest baseName segment match in the config.
-                  //So, do joins on the biggest to smallest lengths of baseParts.
-                  for (j = baseParts.length; j > 0; j -= 1) {
-                    mapValue = map[baseParts.slice(0, j).join('/')];
-
-                    //baseName segment has  config, find if it has one for
-                    //this name.
-                    if (mapValue) {
-                      mapValue = mapValue[nameSegment];
-                      if (mapValue) {
-                        //Match, update name to the new value.
-                        foundMap = mapValue;
-                        foundI = i;
-                        break;
-                      }
-                    }
-                  }
-                }
-
-                if (foundMap) {
-                  break;
-                }
-
-                //Check for a star map match, but just hold on to it,
-                //if there is a shorter segment match later in a matching
-                //config, then favor over this star map.
-                if (!foundStarMap && starMap && starMap[nameSegment]) {
-                  foundStarMap = starMap[nameSegment];
-                  starI = i;
-                }
-              }
-
-              if (!foundMap && foundStarMap) {
-                foundMap = foundStarMap;
-                foundI = starI;
-              }
-
-              if (foundMap) {
-                nameParts.splice(0, foundI, foundMap);
-                name = nameParts.join('/');
-              }
-            }
-
-            return name;
-          }
-
-          function makeRequire(relName, forceSync) {
-            return function () {
-              //A version of a require function that passes a moduleName
-              //value for items that may need to
-              //look up paths relative to the moduleName
-              var args = aps.call(arguments, 0);
-
-              //If first arg is not require('string'), and there is only
-              //one arg, it is the array form without a callback. Insert
-              //a null so that the following concat is correct.
-              if (typeof args[0] !== 'string' && args.length === 1) {
-                args.push(null);
-              }
-              return _req.apply(undef, args.concat([relName, forceSync]));
-            };
-          }
-
-          function makeNormalize(relName) {
-            return function (name) {
-              return normalize(name, relName);
-            };
-          }
-
-          function makeLoad(depName) {
-            return function (value) {
-              defined[depName] = value;
-            };
-          }
-
-          function callDep(name) {
-            if (hasProp(waiting, name)) {
-              var args = waiting[name];
-              delete waiting[name];
-              defining[name] = true;
-              main.apply(undef, args);
-            }
-
-            if (!hasProp(defined, name) && !hasProp(defining, name)) {
-              throw new Error('No ' + name);
-            }
-            return defined[name];
-          }
-
-          //Turns a plugin!resource to [plugin, resource]
-          //with the plugin being undefined if the name
-          //did not have a plugin prefix.
-          function splitPrefix(name) {
-            var prefix,
-                index = name ? name.indexOf('!') : -1;
-            if (index > -1) {
-              prefix = name.substring(0, index);
-              name = name.substring(index + 1, name.length);
-            }
-            return [prefix, name];
-          }
-
-          /**
-           * Makes a name map, normalizing the name, and using a plugin
-           * for normalization if necessary. Grabs a ref to plugin
-           * too, as an optimization.
-           */
-          makeMap = function makeMap(name, relName) {
-            var plugin,
-                parts = splitPrefix(name),
-                prefix = parts[0];
-
-            name = parts[1];
-
-            if (prefix) {
-              prefix = normalize(prefix, relName);
-              plugin = callDep(prefix);
-            }
-
-            //Normalize according
-            if (prefix) {
-              if (plugin && plugin.normalize) {
-                name = plugin.normalize(name, makeNormalize(relName));
-              } else {
-                name = normalize(name, relName);
-              }
-            } else {
-              name = normalize(name, relName);
-              parts = splitPrefix(name);
-              prefix = parts[0];
-              name = parts[1];
-              if (prefix) {
-                plugin = callDep(prefix);
-              }
-            }
-
-            //Using ridiculous property names for space reasons
-            return {
-              f: prefix ? prefix + '!' + name : name, //fullName
-              n: name,
-              pr: prefix,
-              p: plugin
-            };
-          };
-
-          function makeConfig(name) {
-            return function () {
-              return config && config.config && config.config[name] || {};
-            };
-          }
-
-          handlers = {
-            require: function require(name) {
-              return makeRequire(name);
-            },
-            exports: function exports(name) {
-              var e = defined[name];
-              if (typeof e !== 'undefined') {
-                return e;
-              } else {
-                return defined[name] = {};
-              }
-            },
-            module: function module(name) {
-              return {
-                id: name,
-                uri: '',
-                exports: defined[name],
-                config: makeConfig(name)
-              };
-            }
-          };
-
-          main = function main(name, deps, callback, relName) {
-            var cjsModule,
-                depName,
-                ret,
-                map,
-                i,
-                args = [],
-                callbackType = typeof callback === 'undefined' ? 'undefined' : _typeof(callback),
-                usingExports;
-
-            //Use name if no relName
-            relName = relName || name;
-
-            //Call the callback to define the module, if necessary.
-            if (callbackType === 'undefined' || callbackType === 'function') {
-              //Pull out the defined dependencies and pass the ordered
-              //values to the callback.
-              //Default to [require, exports, module] if no deps
-              deps = !deps.length && callback.length ? ['require', 'exports', 'module'] : deps;
-              for (i = 0; i < deps.length; i += 1) {
-                map = makeMap(deps[i], relName);
-                depName = map.f;
-
-                //Fast path CommonJS standard dependencies.
-                if (depName === "require") {
-                  args[i] = handlers.require(name);
-                } else if (depName === "exports") {
-                  //CommonJS module spec 1.1
-                  args[i] = handlers.exports(name);
-                  usingExports = true;
-                } else if (depName === "module") {
-                  //CommonJS module spec 1.1
-                  cjsModule = args[i] = handlers.module(name);
-                } else if (hasProp(defined, depName) || hasProp(waiting, depName) || hasProp(defining, depName)) {
-                  args[i] = callDep(depName);
-                } else if (map.p) {
-                  map.p.load(map.n, makeRequire(relName, true), makeLoad(depName), {});
-                  args[i] = defined[depName];
-                } else {
-                  throw new Error(name + ' missing ' + depName);
-                }
-              }
-
-              ret = callback ? callback.apply(defined[name], args) : undefined;
-
-              if (name) {
-                //If setting exports via "module" is in play,
-                //favor that over return value and exports. After that,
-                //favor a non-undefined return value over exports use.
-                if (cjsModule && cjsModule.exports !== undef && cjsModule.exports !== defined[name]) {
-                  defined[name] = cjsModule.exports;
-                } else if (ret !== undef || !usingExports) {
-                  //Use the return value from the function.
-                  defined[name] = ret;
-                }
-              }
-            } else if (name) {
-              //May just be an object definition for the module. Only
-              //worry about defining if have a module name.
-              defined[name] = callback;
-            }
-          };
-
-          requirejs = require = _req = function req(deps, callback, relName, forceSync, alt) {
-            if (typeof deps === "string") {
-              if (handlers[deps]) {
-                //callback in this case is really relName
-                return handlers[deps](callback);
-              }
-              //Just return the module wanted. In this scenario, the
-              //deps arg is the module name, and second arg (if passed)
-              //is just the relName.
-              //Normalize module name, if it contains . or ..
-              return callDep(makeMap(deps, callback).f);
-            } else if (!deps.splice) {
-              //deps is a config object, not an array.
-              config = deps;
-              if (config.deps) {
-                _req(config.deps, config.callback);
-              }
-              if (!callback) {
-                return;
-              }
-
-              if (callback.splice) {
-                //callback is an array, which means it is a dependency list.
-                //Adjust args if there are dependencies
-                deps = callback;
-                callback = relName;
-                relName = null;
-              } else {
-                deps = undef;
-              }
-            }
-
-            //Support require(['a'])
-            callback = callback || function () {};
-
-            //If relName is a function, it is an errback handler,
-            //so remove it.
-            if (typeof relName === 'function') {
-              relName = forceSync;
-              forceSync = alt;
-            }
-
-            //Simulate async callback;
-            if (forceSync) {
-              main(undef, deps, callback, relName);
-            } else {
-              //Using a non-zero value because of concern for what old browsers
-              //do, and latest browsers "upgrade" to 4 if lower value is used:
-              //http://www.whatwg.org/specs/web-apps/current-work/multipage/timers.html#dom-windowtimers-settimeout:
-              //If want a value immediately, use require('id') instead -- something
-              //that works in almond on the global level, but not guaranteed and
-              //unlikely to work in other AMD implementations.
-              setTimeout(function () {
-                main(undef, deps, callback, relName);
-              }, 4);
-            }
-
-            return _req;
-          };
-
-          /**
-           * Just drops the config on the floor, but returns req in case
-           * the config return value is used.
-           */
-          _req.config = function (cfg) {
-            return _req(cfg);
-          };
-
-          /**
-           * Expose module registry for debugging and tooling
-           */
-          requirejs._defined = defined;
-
-          define = function define(name, deps, callback) {
-            if (typeof name !== 'string') {
-              throw new Error('See almond README: incorrect module build, no module name');
-            }
-
-            //This module may not have dependencies
-            if (!deps.splice) {
-              //deps is not an array, so probably means
-              //an object literal or factory function for
-              //the value. Adjust args.
-              callback = deps;
-              deps = [];
-            }
-
-            if (!hasProp(defined, name) && !hasProp(waiting, name)) {
-              waiting[name] = [name, deps, callback];
-            }
-          };
-
-          define.amd = {
-            jQuery: true
-          };
-        })();
-
-        S2.requirejs = requirejs;S2.require = require;S2.define = define;
-      }
-    })();
-    S2.define("almond", function () {});
-
-    /* global jQuery:false, $:false */
-    S2.define('jquery', [], function () {
-      var _$ = jQuery || $;
-
-      if (_$ == null && console && console.error) {
-        console.error('Select2: An instance of jQuery or a jQuery-compatible library was not ' + 'found. Make sure that you are including jQuery before Select2 on your ' + 'web page.');
-      }
-
-      return _$;
-    });
-
-    S2.define('select2/utils', ['jquery'], function ($) {
-      var Utils = {};
-
-      Utils.Extend = function (ChildClass, SuperClass) {
-        var __hasProp = {}.hasOwnProperty;
-
-        function BaseConstructor() {
-          this.constructor = ChildClass;
-        }
-
-        for (var key in SuperClass) {
-          if (__hasProp.call(SuperClass, key)) {
-            ChildClass[key] = SuperClass[key];
-          }
-        }
-
-        BaseConstructor.prototype = SuperClass.prototype;
-        ChildClass.prototype = new BaseConstructor();
-        ChildClass.__super__ = SuperClass.prototype;
-
-        return ChildClass;
-      };
-
-      function getMethods(theClass) {
-        var proto = theClass.prototype;
-
-        var methods = [];
-
-        for (var methodName in proto) {
-          var m = proto[methodName];
-
-          if (typeof m !== 'function') {
-            continue;
-          }
-
-          if (methodName === 'constructor') {
-            continue;
-          }
-
-          methods.push(methodName);
-        }
-
-        return methods;
-      }
-
-      Utils.Decorate = function (SuperClass, DecoratorClass) {
-        var decoratedMethods = getMethods(DecoratorClass);
-        var superMethods = getMethods(SuperClass);
-
-        function DecoratedClass() {
-          var unshift = Array.prototype.unshift;
-
-          var argCount = DecoratorClass.prototype.constructor.length;
-
-          var calledConstructor = SuperClass.prototype.constructor;
-
-          if (argCount > 0) {
-            unshift.call(arguments, SuperClass.prototype.constructor);
-
-            calledConstructor = DecoratorClass.prototype.constructor;
-          }
-
-          calledConstructor.apply(this, arguments);
-        }
-
-        DecoratorClass.displayName = SuperClass.displayName;
-
-        function ctr() {
-          this.constructor = DecoratedClass;
-        }
-
-        DecoratedClass.prototype = new ctr();
-
-        for (var m = 0; m < superMethods.length; m++) {
-          var superMethod = superMethods[m];
-
-          DecoratedClass.prototype[superMethod] = SuperClass.prototype[superMethod];
-        }
-
-        var calledMethod = function calledMethod(methodName) {
-          // Stub out the original method if it's not decorating an actual method
-          var originalMethod = function originalMethod() {};
-
-          if (methodName in DecoratedClass.prototype) {
-            originalMethod = DecoratedClass.prototype[methodName];
-          }
-
-          var decoratedMethod = DecoratorClass.prototype[methodName];
-
-          return function () {
-            var unshift = Array.prototype.unshift;
-
-            unshift.call(arguments, originalMethod);
-
-            return decoratedMethod.apply(this, arguments);
-          };
-        };
-
-        for (var d = 0; d < decoratedMethods.length; d++) {
-          var decoratedMethod = decoratedMethods[d];
-
-          DecoratedClass.prototype[decoratedMethod] = calledMethod(decoratedMethod);
-        }
-
-        return DecoratedClass;
-      };
-
-      var Observable = function Observable() {
-        this.listeners = {};
-      };
-
-      Observable.prototype.on = function (event, callback) {
-        this.listeners = this.listeners || {};
-
-        if (event in this.listeners) {
-          this.listeners[event].push(callback);
-        } else {
-          this.listeners[event] = [callback];
-        }
-      };
-
-      Observable.prototype.trigger = function (event) {
-        var slice = Array.prototype.slice;
-        var params = slice.call(arguments, 1);
-
-        this.listeners = this.listeners || {};
-
-        // Params should always come in as an array
-        if (params == null) {
-          params = [];
-        }
-
-        // If there are no arguments to the event, use a temporary object
-        if (params.length === 0) {
-          params.push({});
-        }
-
-        // Set the `_type` of the first object to the event
-        params[0]._type = event;
-
-        if (event in this.listeners) {
-          this.invoke(this.listeners[event], slice.call(arguments, 1));
-        }
-
-        if ('*' in this.listeners) {
-          this.invoke(this.listeners['*'], arguments);
-        }
-      };
-
-      Observable.prototype.invoke = function (listeners, params) {
-        for (var i = 0, len = listeners.length; i < len; i++) {
-          listeners[i].apply(this, params);
-        }
-      };
-
-      Utils.Observable = Observable;
-
-      Utils.generateChars = function (length) {
-        var chars = '';
-
-        for (var i = 0; i < length; i++) {
-          var randomChar = Math.floor(Math.random() * 36);
-          chars += randomChar.toString(36);
-        }
-
-        return chars;
-      };
-
-      Utils.bind = function (func, context) {
-        return function () {
-          func.apply(context, arguments);
-        };
-      };
-
-      Utils._convertData = function (data) {
-        for (var originalKey in data) {
-          var keys = originalKey.split('-');
-
-          var dataLevel = data;
-
-          if (keys.length === 1) {
-            continue;
-          }
-
-          for (var k = 0; k < keys.length; k++) {
-            var key = keys[k];
-
-            // Lowercase the first letter
-            // By default, dash-separated becomes camelCase
-            key = key.substring(0, 1).toLowerCase() + key.substring(1);
-
-            if (!(key in dataLevel)) {
-              dataLevel[key] = {};
-            }
-
-            if (k == keys.length - 1) {
-              dataLevel[key] = data[originalKey];
-            }
-
-            dataLevel = dataLevel[key];
-          }
-
-          delete data[originalKey];
-        }
-
-        return data;
-      };
-
-      Utils.hasScroll = function (index, el) {
-        // Adapted from the function created by @ShadowScripter
-        // and adapted by @BillBarry on the Stack Exchange Code Review website.
-        // The original code can be found at
-        // http://codereview.stackexchange.com/q/13338
-        // and was designed to be used with the Sizzle selector engine.
-
-        var $el = $(el);
-        var overflowX = el.style.overflowX;
-        var overflowY = el.style.overflowY;
-
-        //Check both x and y declarations
-        if (overflowX === overflowY && (overflowY === 'hidden' || overflowY === 'visible')) {
-          return false;
-        }
-
-        if (overflowX === 'scroll' || overflowY === 'scroll') {
-          return true;
-        }
-
-        return $el.innerHeight() < el.scrollHeight || $el.innerWidth() < el.scrollWidth;
-      };
-
-      Utils.escapeMarkup = function (markup) {
-        var replaceMap = {
-          '\\': '&#92;',
-          '&': '&amp;',
-          '<': '&lt;',
-          '>': '&gt;',
-          '"': '&quot;',
-          '\'': '&#39;',
-          '/': '&#47;'
-        };
-
-        // Do not try to escape the markup if it's not a string
-        if (typeof markup !== 'string') {
-          return markup;
-        }
-
-        return String(markup).replace(/[&<>"'\/\\]/g, function (match) {
-          return replaceMap[match];
-        });
-      };
-
-      // Append an array of jQuery nodes to a given element.
-      Utils.appendMany = function ($element, $nodes) {
-        // jQuery 1.7.x does not support $.fn.append() with an array
-        // Fall back to a jQuery object collection using $.fn.add()
-        if ($.fn.jquery.substr(0, 3) === '1.7') {
-          var $jqNodes = $();
-
-          $.map($nodes, function (node) {
-            $jqNodes = $jqNodes.add(node);
-          });
-
-          $nodes = $jqNodes;
-        }
-
-        $element.append($nodes);
-      };
-
-      return Utils;
-    });
-
-    S2.define('select2/results', ['jquery', './utils'], function ($, Utils) {
-      function Results($element, options, dataAdapter) {
-        this.$element = $element;
-        this.data = dataAdapter;
-        this.options = options;
-
-        Results.__super__.constructor.call(this);
-      }
-
-      Utils.Extend(Results, Utils.Observable);
-
-      Results.prototype.render = function () {
-        var $results = $('<ul class="select2-results__options" role="tree"></ul>');
-
-        if (this.options.get('multiple')) {
-          $results.attr('aria-multiselectable', 'true');
-        }
-
-        this.$results = $results;
-
-        return $results;
-      };
-
-      Results.prototype.clear = function () {
-        this.$results.empty();
-      };
-
-      Results.prototype.displayMessage = function (params) {
-        var escapeMarkup = this.options.get('escapeMarkup');
-
-        this.clear();
-        this.hideLoading();
-
-        var $message = $('<li role="treeitem" aria-live="assertive"' + ' class="select2-results__option"></li>');
-
-        var message = this.options.get('translations').get(params.message);
-
-        $message.append(escapeMarkup(message(params.args)));
-
-        $message[0].className += ' select2-results__message';
-
-        this.$results.append($message);
-      };
-
-      Results.prototype.hideMessages = function () {
-        this.$results.find('.select2-results__message').remove();
-      };
-
-      Results.prototype.append = function (data) {
-        this.hideLoading();
-
-        var $options = [];
-
-        if (data.results == null || data.results.length === 0) {
-          if (this.$results.children().length === 0) {
-            this.trigger('results:message', {
-              message: 'noResults'
-            });
-          }
-
-          return;
-        }
-
-        data.results = this.sort(data.results);
-
-        for (var d = 0; d < data.results.length; d++) {
-          var item = data.results[d];
-
-          var $option = this.option(item);
-
-          $options.push($option);
-        }
-
-        this.$results.append($options);
-      };
-
-      Results.prototype.position = function ($results, $dropdown) {
-        var $resultsContainer = $dropdown.find('.select2-results');
-        $resultsContainer.append($results);
-      };
-
-      Results.prototype.sort = function (data) {
-        var sorter = this.options.get('sorter');
-
-        return sorter(data);
-      };
-
-      Results.prototype.highlightFirstItem = function () {
-        var $options = this.$results.find('.select2-results__option[aria-selected]');
-
-        var $selected = $options.filter('[aria-selected=true]');
-
-        // Check if there are any selected options
-        if ($selected.length > 0) {
-          // If there are selected options, highlight the first
-          $selected.first().trigger('mouseenter');
-        } else {
-          // If there are no selected options, highlight the first option
-          // in the dropdown
-          $options.first().trigger('mouseenter');
-        }
-
-        this.ensureHighlightVisible();
-      };
-
-      Results.prototype.setClasses = function () {
-        var self = this;
-
-        this.data.current(function (selected) {
-          var selectedIds = $.map(selected, function (s) {
-            return s.id.toString();
-          });
-
-          var $options = self.$results.find('.select2-results__option[aria-selected]');
-
-          $options.each(function () {
-            var $option = $(this);
-
-            var item = $.data(this, 'data');
-
-            // id needs to be converted to a string when comparing
-            var id = '' + item.id;
-
-            if (item.element != null && item.element.selected || item.element == null && $.inArray(id, selectedIds) > -1) {
-              $option.attr('aria-selected', 'true');
-            } else {
-              $option.attr('aria-selected', 'false');
-            }
-          });
-        });
-      };
-
-      Results.prototype.showLoading = function (params) {
-        this.hideLoading();
-
-        var loadingMore = this.options.get('translations').get('searching');
-
-        var loading = {
-          disabled: true,
-          loading: true,
-          text: loadingMore(params)
-        };
-        var $loading = this.option(loading);
-        $loading.className += ' loading-results';
-
-        this.$results.prepend($loading);
-      };
-
-      Results.prototype.hideLoading = function () {
-        this.$results.find('.loading-results').remove();
-      };
-
-      Results.prototype.option = function (data) {
-        var option = document.createElement('li');
-        option.className = 'select2-results__option';
-
-        var attrs = {
-          'role': 'treeitem',
-          'aria-selected': 'false'
-        };
-
-        if (data.disabled) {
-          delete attrs['aria-selected'];
-          attrs['aria-disabled'] = 'true';
-        }
-
-        if (data.id == null) {
-          delete attrs['aria-selected'];
-        }
-
-        if (data._resultId != null) {
-          option.id = data._resultId;
-        }
-
-        if (data.title) {
-          option.title = data.title;
-        }
-
-        if (data.children) {
-          attrs.role = 'group';
-          attrs['aria-label'] = data.text;
-          delete attrs['aria-selected'];
-        }
-
-        for (var attr in attrs) {
-          var val = attrs[attr];
-
-          option.setAttribute(attr, val);
-        }
-
-        if (data.children) {
-          var $option = $(option);
-
-          var label = document.createElement('strong');
-          label.className = 'select2-results__group';
-
-          var $label = $(label);
-          this.template(data, label);
-
-          var $children = [];
-
-          for (var c = 0; c < data.children.length; c++) {
-            var child = data.children[c];
-
-            var $child = this.option(child);
-
-            $children.push($child);
-          }
-
-          var $childrenContainer = $('<ul></ul>', {
-            'class': 'select2-results__options select2-results__options--nested'
-          });
-
-          $childrenContainer.append($children);
-
-          $option.append(label);
-          $option.append($childrenContainer);
-        } else {
-          this.template(data, option);
-        }
-
-        $.data(option, 'data', data);
-
-        return option;
-      };
-
-      Results.prototype.bind = function (container, $container) {
-        var self = this;
-
-        var id = container.id + '-results';
-
-        this.$results.attr('id', id);
-
-        container.on('results:all', function (params) {
-          self.clear();
-          self.append(params.data);
-
-          if (container.isOpen()) {
-            self.setClasses();
-            self.highlightFirstItem();
-          }
-        });
-
-        container.on('results:append', function (params) {
-          self.append(params.data);
-
-          if (container.isOpen()) {
-            self.setClasses();
-          }
-        });
-
-        container.on('query', function (params) {
-          self.hideMessages();
-          self.showLoading(params);
-        });
-
-        container.on('select', function () {
-          if (!container.isOpen()) {
-            return;
-          }
-
-          self.setClasses();
-          self.highlightFirstItem();
-        });
-
-        container.on('unselect', function () {
-          if (!container.isOpen()) {
-            return;
-          }
-
-          self.setClasses();
-          self.highlightFirstItem();
-        });
-
-        container.on('open', function () {
-          // When the dropdown is open, aria-expended="true"
-          self.$results.attr('aria-expanded', 'true');
-          self.$results.attr('aria-hidden', 'false');
-
-          self.setClasses();
-          self.ensureHighlightVisible();
-        });
-
-        container.on('close', function () {
-          // When the dropdown is closed, aria-expended="false"
-          self.$results.attr('aria-expanded', 'false');
-          self.$results.attr('aria-hidden', 'true');
-          self.$results.removeAttr('aria-activedescendant');
-        });
-
-        container.on('results:toggle', function () {
-          var $highlighted = self.getHighlightedResults();
-
-          if ($highlighted.length === 0) {
-            return;
-          }
-
-          $highlighted.trigger('mouseup');
-        });
-
-        container.on('results:select', function () {
-          var $highlighted = self.getHighlightedResults();
-
-          if ($highlighted.length === 0) {
-            return;
-          }
-
-          var data = $highlighted.data('data');
-
-          if ($highlighted.attr('aria-selected') == 'true') {
-            self.trigger('close', {});
-          } else {
-            self.trigger('select', {
-              data: data
-            });
-          }
-        });
-
-        container.on('results:previous', function () {
-          var $highlighted = self.getHighlightedResults();
-
-          var $options = self.$results.find('[aria-selected]');
-
-          var currentIndex = $options.index($highlighted);
-
-          // If we are already at te top, don't move further
-          if (currentIndex === 0) {
-            return;
-          }
-
-          var nextIndex = currentIndex - 1;
-
-          // If none are highlighted, highlight the first
-          if ($highlighted.length === 0) {
-            nextIndex = 0;
-          }
-
-          var $next = $options.eq(nextIndex);
-
-          $next.trigger('mouseenter');
-
-          var currentOffset = self.$results.offset().top;
-          var nextTop = $next.offset().top;
-          var nextOffset = self.$results.scrollTop() + (nextTop - currentOffset);
-
-          if (nextIndex === 0) {
-            self.$results.scrollTop(0);
-          } else if (nextTop - currentOffset < 0) {
-            self.$results.scrollTop(nextOffset);
-          }
-        });
-
-        container.on('results:next', function () {
-          var $highlighted = self.getHighlightedResults();
-
-          var $options = self.$results.find('[aria-selected]');
-
-          var currentIndex = $options.index($highlighted);
-
-          var nextIndex = currentIndex + 1;
-
-          // If we are at the last option, stay there
-          if (nextIndex >= $options.length) {
-            return;
-          }
-
-          var $next = $options.eq(nextIndex);
-
-          $next.trigger('mouseenter');
-
-          var currentOffset = self.$results.offset().top + self.$results.outerHeight(false);
-          var nextBottom = $next.offset().top + $next.outerHeight(false);
-          var nextOffset = self.$results.scrollTop() + nextBottom - currentOffset;
-
-          if (nextIndex === 0) {
-            self.$results.scrollTop(0);
-          } else if (nextBottom > currentOffset) {
-            self.$results.scrollTop(nextOffset);
-          }
-        });
-
-        container.on('results:focus', function (params) {
-          params.element.addClass('select2-results__option--highlighted');
-        });
-
-        container.on('results:message', function (params) {
-          self.displayMessage(params);
-        });
-
-        if ($.fn.mousewheel) {
-          this.$results.on('mousewheel', function (e) {
-            var top = self.$results.scrollTop();
-
-            var bottom = self.$results.get(0).scrollHeight - top + e.deltaY;
-
-            var isAtTop = e.deltaY > 0 && top - e.deltaY <= 0;
-            var isAtBottom = e.deltaY < 0 && bottom <= self.$results.height();
-
-            if (isAtTop) {
-              self.$results.scrollTop(0);
-
-              e.preventDefault();
-              e.stopPropagation();
-            } else if (isAtBottom) {
-              self.$results.scrollTop(self.$results.get(0).scrollHeight - self.$results.height());
-
-              e.preventDefault();
-              e.stopPropagation();
-            }
-          });
-        }
-
-        this.$results.on('mouseup', '.select2-results__option[aria-selected]', function (evt) {
-          var $this = $(this);
-
-          var data = $this.data('data');
-
-          if ($this.attr('aria-selected') === 'true') {
-            if (self.options.get('multiple')) {
-              self.trigger('unselect', {
-                originalEvent: evt,
-                data: data
-              });
-            } else {
-              self.trigger('close', {});
-            }
-
-            return;
-          }
-
-          self.trigger('select', {
-            originalEvent: evt,
-            data: data
-          });
-        });
-
-        this.$results.on('mouseenter', '.select2-results__option[aria-selected]', function (evt) {
-          var data = $(this).data('data');
-
-          self.getHighlightedResults().removeClass('select2-results__option--highlighted');
-
-          self.trigger('results:focus', {
-            data: data,
-            element: $(this)
-          });
-        });
-      };
-
-      Results.prototype.getHighlightedResults = function () {
-        var $highlighted = this.$results.find('.select2-results__option--highlighted');
-
-        return $highlighted;
-      };
-
-      Results.prototype.destroy = function () {
-        this.$results.remove();
-      };
-
-      Results.prototype.ensureHighlightVisible = function () {
-        var $highlighted = this.getHighlightedResults();
-
-        if ($highlighted.length === 0) {
-          return;
-        }
-
-        var $options = this.$results.find('[aria-selected]');
-
-        var currentIndex = $options.index($highlighted);
-
-        var currentOffset = this.$results.offset().top;
-        var nextTop = $highlighted.offset().top;
-        var nextOffset = this.$results.scrollTop() + (nextTop - currentOffset);
-
-        var offsetDelta = nextTop - currentOffset;
-        nextOffset -= $highlighted.outerHeight(false) * 2;
-
-        if (currentIndex <= 2) {
-          this.$results.scrollTop(0);
-        } else if (offsetDelta > this.$results.outerHeight() || offsetDelta < 0) {
-          this.$results.scrollTop(nextOffset);
-        }
-      };
-
-      Results.prototype.template = function (result, container) {
-        var template = this.options.get('templateResult');
-        var escapeMarkup = this.options.get('escapeMarkup');
-
-        var content = template(result, container);
-
-        if (content == null) {
-          container.style.display = 'none';
-        } else if (typeof content === 'string') {
-          container.innerHTML = escapeMarkup(content);
-        } else {
-          $(container).append(content);
-        }
-      };
-
-      return Results;
-    });
-
-    S2.define('select2/keys', [], function () {
-      var KEYS = {
-        BACKSPACE: 8,
-        TAB: 9,
-        ENTER: 13,
-        SHIFT: 16,
-        CTRL: 17,
-        ALT: 18,
-        ESC: 27,
-        SPACE: 32,
-        PAGE_UP: 33,
-        PAGE_DOWN: 34,
-        END: 35,
-        HOME: 36,
-        LEFT: 37,
-        UP: 38,
-        RIGHT: 39,
-        DOWN: 40,
-        DELETE: 46
-      };
-
-      return KEYS;
-    });
-
-    S2.define('select2/selection/base', ['jquery', '../utils', '../keys'], function ($, Utils, KEYS) {
-      function BaseSelection($element, options) {
-        this.$element = $element;
-        this.options = options;
-
-        BaseSelection.__super__.constructor.call(this);
-      }
-
-      Utils.Extend(BaseSelection, Utils.Observable);
-
-      BaseSelection.prototype.render = function () {
-        var $selection = $('<span class="select2-selection" role="combobox" ' + ' aria-haspopup="true" aria-expanded="false">' + '</span>');
-
-        this._tabindex = 0;
-
-        if (this.$element.data('old-tabindex') != null) {
-          this._tabindex = this.$element.data('old-tabindex');
-        } else if (this.$element.attr('tabindex') != null) {
-          this._tabindex = this.$element.attr('tabindex');
-        }
-
-        $selection.attr('title', this.$element.attr('title'));
-        $selection.attr('tabindex', this._tabindex);
-
-        this.$selection = $selection;
-
-        return $selection;
-      };
-
-      BaseSelection.prototype.bind = function (container, $container) {
-        var self = this;
-
-        var id = container.id + '-container';
-        var resultsId = container.id + '-results';
-
-        this.container = container;
-
-        this.$selection.on('focus', function (evt) {
-          self.trigger('focus', evt);
-        });
-
-        this.$selection.on('blur', function (evt) {
-          self._handleBlur(evt);
-        });
-
-        this.$selection.on('keydown', function (evt) {
-          self.trigger('keypress', evt);
-
-          if (evt.which === KEYS.SPACE) {
-            evt.preventDefault();
-          }
-        });
-
-        container.on('results:focus', function (params) {
-          self.$selection.attr('aria-activedescendant', params.data._resultId);
-        });
-
-        container.on('selection:update', function (params) {
-          self.update(params.data);
-        });
-
-        container.on('open', function () {
-          // When the dropdown is open, aria-expanded="true"
-          self.$selection.attr('aria-expanded', 'true');
-          self.$selection.attr('aria-owns', resultsId);
-
-          self._attachCloseHandler(container);
-        });
-
-        container.on('close', function () {
-          // When the dropdown is closed, aria-expanded="false"
-          self.$selection.attr('aria-expanded', 'false');
-          self.$selection.removeAttr('aria-activedescendant');
-          self.$selection.removeAttr('aria-owns');
-
-          self.$selection.focus();
-
-          self._detachCloseHandler(container);
-        });
-
-        container.on('enable', function () {
-          self.$selection.attr('tabindex', self._tabindex);
-        });
-
-        container.on('disable', function () {
-          self.$selection.attr('tabindex', '-1');
-        });
-      };
-
-      BaseSelection.prototype._handleBlur = function (evt) {
-        var self = this;
-
-        // This needs to be delayed as the active element is the body when the tab
-        // key is pressed, possibly along with others.
-        window.setTimeout(function () {
-          // Don't trigger `blur` if the focus is still in the selection
-          if (document.activeElement == self.$selection[0] || $.contains(self.$selection[0], document.activeElement)) {
-            return;
-          }
-
-          self.trigger('blur', evt);
-        }, 1);
-      };
-
-      BaseSelection.prototype._attachCloseHandler = function (container) {
-        var self = this;
-
-        $(document.body).on('mousedown.select2.' + container.id, function (e) {
-          var $target = $(e.target);
-
-          var $select = $target.closest('.select2');
-
-          var $all = $('.select2.select2-container--open');
-
-          $all.each(function () {
-            var $this = $(this);
-
-            if (this == $select[0]) {
-              return;
-            }
-
-            var $element = $this.data('element');
-
-            $element.select2('close');
-          });
-        });
-      };
-
-      BaseSelection.prototype._detachCloseHandler = function (container) {
-        $(document.body).off('mousedown.select2.' + container.id);
-      };
-
-      BaseSelection.prototype.position = function ($selection, $container) {
-        var $selectionContainer = $container.find('.selection');
-        $selectionContainer.append($selection);
-      };
-
-      BaseSelection.prototype.destroy = function () {
-        this._detachCloseHandler(this.container);
-      };
-
-      BaseSelection.prototype.update = function (data) {
-        throw new Error('The `update` method must be defined in child classes.');
-      };
-
-      return BaseSelection;
-    });
-
-    S2.define('select2/selection/single', ['jquery', './base', '../utils', '../keys'], function ($, BaseSelection, Utils, KEYS) {
-      function SingleSelection() {
-        SingleSelection.__super__.constructor.apply(this, arguments);
-      }
-
-      Utils.Extend(SingleSelection, BaseSelection);
-
-      SingleSelection.prototype.render = function () {
-        var $selection = SingleSelection.__super__.render.call(this);
-
-        $selection.addClass('select2-selection--single');
-
-        $selection.html('<span class="select2-selection__rendered"></span>' + '<span class="select2-selection__arrow" role="presentation">' + '<b role="presentation"></b>' + '</span>');
-
-        return $selection;
-      };
-
-      SingleSelection.prototype.bind = function (container, $container) {
-        var self = this;
-
-        SingleSelection.__super__.bind.apply(this, arguments);
-
-        var id = container.id + '-container';
-
-        this.$selection.find('.select2-selection__rendered').attr('id', id);
-        this.$selection.attr('aria-labelledby', id);
-
-        this.$selection.on('mousedown', function (evt) {
-          // Only respond to left clicks
-          if (evt.which !== 1) {
-            return;
-          }
-
-          self.trigger('toggle', {
-            originalEvent: evt
-          });
-        });
-
-        this.$selection.on('focus', function (evt) {
-          // User focuses on the container
-        });
-
-        this.$selection.on('blur', function (evt) {
-          // User exits the container
-        });
-
-        container.on('focus', function (evt) {
-          if (!container.isOpen()) {
-            self.$selection.focus();
-          }
-        });
-
-        container.on('selection:update', function (params) {
-          self.update(params.data);
-        });
-      };
-
-      SingleSelection.prototype.clear = function () {
-        this.$selection.find('.select2-selection__rendered').empty();
-      };
-
-      SingleSelection.prototype.display = function (data, container) {
-        var template = this.options.get('templateSelection');
-        var escapeMarkup = this.options.get('escapeMarkup');
-
-        return escapeMarkup(template(data, container));
-      };
-
-      SingleSelection.prototype.selectionContainer = function () {
-        return $('<span></span>');
-      };
-
-      SingleSelection.prototype.update = function (data) {
-        if (data.length === 0) {
-          this.clear();
-          return;
-        }
-
-        var selection = data[0];
-
-        var $rendered = this.$selection.find('.select2-selection__rendered');
-        var formatted = this.display(selection, $rendered);
-
-        $rendered.empty().append(formatted);
-        $rendered.prop('title', selection.title || selection.text);
-      };
-
-      return SingleSelection;
-    });
-
-    S2.define('select2/selection/multiple', ['jquery', './base', '../utils'], function ($, BaseSelection, Utils) {
-      function MultipleSelection($element, options) {
-        MultipleSelection.__super__.constructor.apply(this, arguments);
-      }
-
-      Utils.Extend(MultipleSelection, BaseSelection);
-
-      MultipleSelection.prototype.render = function () {
-        var $selection = MultipleSelection.__super__.render.call(this);
-
-        $selection.addClass('select2-selection--multiple');
-
-        $selection.html('<ul class="select2-selection__rendered"></ul>');
-
-        return $selection;
-      };
-
-      MultipleSelection.prototype.bind = function (container, $container) {
-        var self = this;
-
-        MultipleSelection.__super__.bind.apply(this, arguments);
-
-        this.$selection.on('click', function (evt) {
-          self.trigger('toggle', {
-            originalEvent: evt
-          });
-        });
-
-        this.$selection.on('click', '.select2-selection__choice__remove', function (evt) {
-          // Ignore the event if it is disabled
-          if (self.options.get('disabled')) {
-            return;
-          }
-
-          var $remove = $(this);
-          var $selection = $remove.parent();
-
-          var data = $selection.data('data');
-
-          self.trigger('unselect', {
-            originalEvent: evt,
-            data: data
-          });
-        });
-      };
-
-      MultipleSelection.prototype.clear = function () {
-        this.$selection.find('.select2-selection__rendered').empty();
-      };
-
-      MultipleSelection.prototype.display = function (data, container) {
-        var template = this.options.get('templateSelection');
-        var escapeMarkup = this.options.get('escapeMarkup');
-
-        return escapeMarkup(template(data, container));
-      };
-
-      MultipleSelection.prototype.selectionContainer = function () {
-        var $container = $('<li class="select2-selection__choice">' + '<span class="select2-selection__choice__remove" role="presentation">' + '&times;' + '</span>' + '</li>');
-
-        return $container;
-      };
-
-      MultipleSelection.prototype.update = function (data) {
-        this.clear();
-
-        if (data.length === 0) {
-          return;
-        }
-
-        var $selections = [];
-
-        for (var d = 0; d < data.length; d++) {
-          var selection = data[d];
-
-          var $selection = this.selectionContainer();
-          var formatted = this.display(selection, $selection);
-
-          $selection.append(formatted);
-          $selection.prop('title', selection.title || selection.text);
-
-          $selection.data('data', selection);
-
-          $selections.push($selection);
-        }
-
-        var $rendered = this.$selection.find('.select2-selection__rendered');
-
-        Utils.appendMany($rendered, $selections);
-      };
-
-      return MultipleSelection;
-    });
-
-    S2.define('select2/selection/placeholder', ['../utils'], function (Utils) {
-      function Placeholder(decorated, $element, options) {
-        this.placeholder = this.normalizePlaceholder(options.get('placeholder'));
-
-        decorated.call(this, $element, options);
-      }
-
-      Placeholder.prototype.normalizePlaceholder = function (_, placeholder) {
-        if (typeof placeholder === 'string') {
-          placeholder = {
-            id: '',
-            text: placeholder
-          };
-        }
-
-        return placeholder;
-      };
-
-      Placeholder.prototype.createPlaceholder = function (decorated, placeholder) {
-        var $placeholder = this.selectionContainer();
-
-        $placeholder.html(this.display(placeholder));
-        $placeholder.addClass('select2-selection__placeholder').removeClass('select2-selection__choice');
-
-        return $placeholder;
-      };
-
-      Placeholder.prototype.update = function (decorated, data) {
-        var singlePlaceholder = data.length == 1 && data[0].id != this.placeholder.id;
-        var multipleSelections = data.length > 1;
-
-        if (multipleSelections || singlePlaceholder) {
-          return decorated.call(this, data);
-        }
-
-        this.clear();
-
-        var $placeholder = this.createPlaceholder(this.placeholder);
-
-        this.$selection.find('.select2-selection__rendered').append($placeholder);
-      };
-
-      return Placeholder;
-    });
-
-    S2.define('select2/selection/allowClear', ['jquery', '../keys'], function ($, KEYS) {
-      function AllowClear() {}
-
-      AllowClear.prototype.bind = function (decorated, container, $container) {
-        var self = this;
-
-        decorated.call(this, container, $container);
-
-        if (this.placeholder == null) {
-          if (this.options.get('debug') && window.console && console.error) {
-            console.error('Select2: The `allowClear` option should be used in combination ' + 'with the `placeholder` option.');
-          }
-        }
-
-        this.$selection.on('mousedown', '.select2-selection__clear', function (evt) {
-          self._handleClear(evt);
-        });
-
-        container.on('keypress', function (evt) {
-          self._handleKeyboardClear(evt, container);
-        });
-      };
-
-      AllowClear.prototype._handleClear = function (_, evt) {
-        // Ignore the event if it is disabled
-        if (this.options.get('disabled')) {
-          return;
-        }
-
-        var $clear = this.$selection.find('.select2-selection__clear');
-
-        // Ignore the event if nothing has been selected
-        if ($clear.length === 0) {
-          return;
-        }
-
-        evt.stopPropagation();
-
-        var data = $clear.data('data');
-
-        for (var d = 0; d < data.length; d++) {
-          var unselectData = {
-            data: data[d]
-          };
-
-          // Trigger the `unselect` event, so people can prevent it from being
-          // cleared.
-          this.trigger('unselect', unselectData);
-
-          // If the event was prevented, don't clear it out.
-          if (unselectData.prevented) {
-            return;
-          }
-        }
-
-        this.$element.val(this.placeholder.id).trigger('change');
-
-        this.trigger('toggle', {});
-      };
-
-      AllowClear.prototype._handleKeyboardClear = function (_, evt, container) {
-        if (container.isOpen()) {
-          return;
-        }
-
-        if (evt.which == KEYS.DELETE || evt.which == KEYS.BACKSPACE) {
-          this._handleClear(evt);
-        }
-      };
-
-      AllowClear.prototype.update = function (decorated, data) {
-        decorated.call(this, data);
-
-        if (this.$selection.find('.select2-selection__placeholder').length > 0 || data.length === 0) {
-          return;
-        }
-
-        var $remove = $('<span class="select2-selection__clear">' + '&times;' + '</span>');
-        $remove.data('data', data);
-
-        this.$selection.find('.select2-selection__rendered').prepend($remove);
-      };
-
-      return AllowClear;
-    });
-
-    S2.define('select2/selection/search', ['jquery', '../utils', '../keys'], function ($, Utils, KEYS) {
-      function Search(decorated, $element, options) {
-        decorated.call(this, $element, options);
-      }
-
-      Search.prototype.render = function (decorated) {
-        var $search = $('<li class="select2-search select2-search--inline">' + '<input class="select2-search__field" type="search" tabindex="-1"' + ' autocomplete="off" autocorrect="off" autocapitalize="off"' + ' spellcheck="false" role="textbox" aria-autocomplete="list" />' + '</li>');
-
-        this.$searchContainer = $search;
-        this.$search = $search.find('input');
-
-        var $rendered = decorated.call(this);
-
-        this._transferTabIndex();
-
-        return $rendered;
-      };
-
-      Search.prototype.bind = function (decorated, container, $container) {
-        var self = this;
-
-        decorated.call(this, container, $container);
-
-        container.on('open', function () {
-          self.$search.trigger('focus');
-        });
-
-        container.on('close', function () {
-          self.$search.val('');
-          self.$search.removeAttr('aria-activedescendant');
-          self.$search.trigger('focus');
-        });
-
-        container.on('enable', function () {
-          self.$search.prop('disabled', false);
-
-          self._transferTabIndex();
-        });
-
-        container.on('disable', function () {
-          self.$search.prop('disabled', true);
-        });
-
-        container.on('focus', function (evt) {
-          self.$search.trigger('focus');
-        });
-
-        container.on('results:focus', function (params) {
-          self.$search.attr('aria-activedescendant', params.id);
-        });
-
-        this.$selection.on('focusin', '.select2-search--inline', function (evt) {
-          self.trigger('focus', evt);
-        });
-
-        this.$selection.on('focusout', '.select2-search--inline', function (evt) {
-          self._handleBlur(evt);
-        });
-
-        this.$selection.on('keydown', '.select2-search--inline', function (evt) {
-          evt.stopPropagation();
-
-          self.trigger('keypress', evt);
-
-          self._keyUpPrevented = evt.isDefaultPrevented();
-
-          var key = evt.which;
-
-          if (key === KEYS.BACKSPACE && self.$search.val() === '') {
-            var $previousChoice = self.$searchContainer.prev('.select2-selection__choice');
-
-            if ($previousChoice.length > 0) {
-              var item = $previousChoice.data('data');
-
-              self.searchRemoveChoice(item);
-
-              evt.preventDefault();
-            }
-          }
-        });
-
-        // Try to detect the IE version should the `documentMode` property that
-        // is stored on the document. This is only implemented in IE and is
-        // slightly cleaner than doing a user agent check.
-        // This property is not available in Edge, but Edge also doesn't have
-        // this bug.
-        var msie = document.documentMode;
-        var disableInputEvents = msie && msie <= 11;
-
-        // Workaround for browsers which do not support the `input` event
-        // This will prevent double-triggering of events for browsers which support
-        // both the `keyup` and `input` events.
-        this.$selection.on('input.searchcheck', '.select2-search--inline', function (evt) {
-          // IE will trigger the `input` event when a placeholder is used on a
-          // search box. To get around this issue, we are forced to ignore all
-          // `input` events in IE and keep using `keyup`.
-          if (disableInputEvents) {
-            self.$selection.off('input.search input.searchcheck');
-            return;
-          }
-
-          // Unbind the duplicated `keyup` event
-          self.$selection.off('keyup.search');
-        });
-
-        this.$selection.on('keyup.search input.search', '.select2-search--inline', function (evt) {
-          // IE will trigger the `input` event when a placeholder is used on a
-          // search box. To get around this issue, we are forced to ignore all
-          // `input` events in IE and keep using `keyup`.
-          if (disableInputEvents && evt.type === 'input') {
-            self.$selection.off('input.search input.searchcheck');
-            return;
-          }
-
-          var key = evt.which;
-
-          // We can freely ignore events from modifier keys
-          if (key == KEYS.SHIFT || key == KEYS.CTRL || key == KEYS.ALT) {
-            return;
-          }
-
-          // Tabbing will be handled during the `keydown` phase
-          if (key == KEYS.TAB) {
-            return;
-          }
-
-          self.handleSearch(evt);
-        });
-      };
-
-      /**
-       * This method will transfer the tabindex attribute from the rendered
-       * selection to the search box. This allows for the search box to be used as
-       * the primary focus instead of the selection container.
-       *
-       * @private
-       */
-      Search.prototype._transferTabIndex = function (decorated) {
-        this.$search.attr('tabindex', this.$selection.attr('tabindex'));
-        this.$selection.attr('tabindex', '-1');
-      };
-
-      Search.prototype.createPlaceholder = function (decorated, placeholder) {
-        this.$search.attr('placeholder', placeholder.text);
-      };
-
-      Search.prototype.update = function (decorated, data) {
-        var searchHadFocus = this.$search[0] == document.activeElement;
-
-        this.$search.attr('placeholder', '');
-
-        decorated.call(this, data);
-
-        this.$selection.find('.select2-selection__rendered').append(this.$searchContainer);
-
-        this.resizeSearch();
-        if (searchHadFocus) {
-          this.$search.focus();
-        }
-      };
-
-      Search.prototype.handleSearch = function () {
-        this.resizeSearch();
-
-        if (!this._keyUpPrevented) {
-          var input = this.$search.val();
-
-          this.trigger('query', {
-            term: input
-          });
-        }
-
-        this._keyUpPrevented = false;
-      };
-
-      Search.prototype.searchRemoveChoice = function (decorated, item) {
-        this.trigger('unselect', {
-          data: item
-        });
-
-        this.$search.val(item.text);
-        this.handleSearch();
-      };
-
-      Search.prototype.resizeSearch = function () {
-        this.$search.css('width', '25px');
-
-        var width = '';
-
-        if (this.$search.attr('placeholder') !== '') {
-          width = this.$selection.find('.select2-selection__rendered').innerWidth();
-        } else {
-          var minimumWidth = this.$search.val().length + 1;
-
-          width = minimumWidth * 0.75 + 'em';
-        }
-
-        this.$search.css('width', width);
-      };
-
-      return Search;
-    });
-
-    S2.define('select2/selection/eventRelay', ['jquery'], function ($) {
-      function EventRelay() {}
-
-      EventRelay.prototype.bind = function (decorated, container, $container) {
-        var self = this;
-        var relayEvents = ['open', 'opening', 'close', 'closing', 'select', 'selecting', 'unselect', 'unselecting'];
-
-        var preventableEvents = ['opening', 'closing', 'selecting', 'unselecting'];
-
-        decorated.call(this, container, $container);
-
-        container.on('*', function (name, params) {
-          // Ignore events that should not be relayed
-          if ($.inArray(name, relayEvents) === -1) {
-            return;
-          }
-
-          // The parameters should always be an object
-          params = params || {};
-
-          // Generate the jQuery event for the Select2 event
-          var evt = $.Event('select2:' + name, {
-            params: params
-          });
-
-          self.$element.trigger(evt);
-
-          // Only handle preventable events if it was one
-          if ($.inArray(name, preventableEvents) === -1) {
-            return;
-          }
-
-          params.prevented = evt.isDefaultPrevented();
-        });
-      };
-
-      return EventRelay;
-    });
-
-    S2.define('select2/translation', ['jquery', 'require'], function ($, require) {
-      function Translation(dict) {
-        this.dict = dict || {};
-      }
-
-      Translation.prototype.all = function () {
-        return this.dict;
-      };
-
-      Translation.prototype.get = function (key) {
-        return this.dict[key];
-      };
-
-      Translation.prototype.extend = function (translation) {
-        this.dict = $.extend({}, translation.all(), this.dict);
-      };
-
-      // Static functions
-
-      Translation._cache = {};
-
-      Translation.loadPath = function (path) {
-        if (!(path in Translation._cache)) {
-          var translations = require(path);
-
-          Translation._cache[path] = translations;
-        }
-
-        return new Translation(Translation._cache[path]);
-      };
-
-      return Translation;
-    });
-
-    S2.define('select2/diacritics', [], function () {
-      var diacritics = {
-        '\u24B6': 'A',
-        '\uFF21': 'A',
-        '\xC0': 'A',
-        '\xC1': 'A',
-        '\xC2': 'A',
-        '\u1EA6': 'A',
-        '\u1EA4': 'A',
-        '\u1EAA': 'A',
-        '\u1EA8': 'A',
-        '\xC3': 'A',
-        '\u0100': 'A',
-        '\u0102': 'A',
-        '\u1EB0': 'A',
-        '\u1EAE': 'A',
-        '\u1EB4': 'A',
-        '\u1EB2': 'A',
-        '\u0226': 'A',
-        '\u01E0': 'A',
-        '\xC4': 'A',
-        '\u01DE': 'A',
-        '\u1EA2': 'A',
-        '\xC5': 'A',
-        '\u01FA': 'A',
-        '\u01CD': 'A',
-        '\u0200': 'A',
-        '\u0202': 'A',
-        '\u1EA0': 'A',
-        '\u1EAC': 'A',
-        '\u1EB6': 'A',
-        '\u1E00': 'A',
-        '\u0104': 'A',
-        '\u023A': 'A',
-        '\u2C6F': 'A',
-        '\uA732': 'AA',
-        '\xC6': 'AE',
-        '\u01FC': 'AE',
-        '\u01E2': 'AE',
-        '\uA734': 'AO',
-        '\uA736': 'AU',
-        '\uA738': 'AV',
-        '\uA73A': 'AV',
-        '\uA73C': 'AY',
-        '\u24B7': 'B',
-        '\uFF22': 'B',
-        '\u1E02': 'B',
-        '\u1E04': 'B',
-        '\u1E06': 'B',
-        '\u0243': 'B',
-        '\u0182': 'B',
-        '\u0181': 'B',
-        '\u24B8': 'C',
-        '\uFF23': 'C',
-        '\u0106': 'C',
-        '\u0108': 'C',
-        '\u010A': 'C',
-        '\u010C': 'C',
-        '\xC7': 'C',
-        '\u1E08': 'C',
-        '\u0187': 'C',
-        '\u023B': 'C',
-        '\uA73E': 'C',
-        '\u24B9': 'D',
-        '\uFF24': 'D',
-        '\u1E0A': 'D',
-        '\u010E': 'D',
-        '\u1E0C': 'D',
-        '\u1E10': 'D',
-        '\u1E12': 'D',
-        '\u1E0E': 'D',
-        '\u0110': 'D',
-        '\u018B': 'D',
-        '\u018A': 'D',
-        '\u0189': 'D',
-        '\uA779': 'D',
-        '\u01F1': 'DZ',
-        '\u01C4': 'DZ',
-        '\u01F2': 'Dz',
-        '\u01C5': 'Dz',
-        '\u24BA': 'E',
-        '\uFF25': 'E',
-        '\xC8': 'E',
-        '\xC9': 'E',
-        '\xCA': 'E',
-        '\u1EC0': 'E',
-        '\u1EBE': 'E',
-        '\u1EC4': 'E',
-        '\u1EC2': 'E',
-        '\u1EBC': 'E',
-        '\u0112': 'E',
-        '\u1E14': 'E',
-        '\u1E16': 'E',
-        '\u0114': 'E',
-        '\u0116': 'E',
-        '\xCB': 'E',
-        '\u1EBA': 'E',
-        '\u011A': 'E',
-        '\u0204': 'E',
-        '\u0206': 'E',
-        '\u1EB8': 'E',
-        '\u1EC6': 'E',
-        '\u0228': 'E',
-        '\u1E1C': 'E',
-        '\u0118': 'E',
-        '\u1E18': 'E',
-        '\u1E1A': 'E',
-        '\u0190': 'E',
-        '\u018E': 'E',
-        '\u24BB': 'F',
-        '\uFF26': 'F',
-        '\u1E1E': 'F',
-        '\u0191': 'F',
-        '\uA77B': 'F',
-        '\u24BC': 'G',
-        '\uFF27': 'G',
-        '\u01F4': 'G',
-        '\u011C': 'G',
-        '\u1E20': 'G',
-        '\u011E': 'G',
-        '\u0120': 'G',
-        '\u01E6': 'G',
-        '\u0122': 'G',
-        '\u01E4': 'G',
-        '\u0193': 'G',
-        '\uA7A0': 'G',
-        '\uA77D': 'G',
-        '\uA77E': 'G',
-        '\u24BD': 'H',
-        '\uFF28': 'H',
-        '\u0124': 'H',
-        '\u1E22': 'H',
-        '\u1E26': 'H',
-        '\u021E': 'H',
-        '\u1E24': 'H',
-        '\u1E28': 'H',
-        '\u1E2A': 'H',
-        '\u0126': 'H',
-        '\u2C67': 'H',
-        '\u2C75': 'H',
-        '\uA78D': 'H',
-        '\u24BE': 'I',
-        '\uFF29': 'I',
-        '\xCC': 'I',
-        '\xCD': 'I',
-        '\xCE': 'I',
-        '\u0128': 'I',
-        '\u012A': 'I',
-        '\u012C': 'I',
-        '\u0130': 'I',
-        '\xCF': 'I',
-        '\u1E2E': 'I',
-        '\u1EC8': 'I',
-        '\u01CF': 'I',
-        '\u0208': 'I',
-        '\u020A': 'I',
-        '\u1ECA': 'I',
-        '\u012E': 'I',
-        '\u1E2C': 'I',
-        '\u0197': 'I',
-        '\u24BF': 'J',
-        '\uFF2A': 'J',
-        '\u0134': 'J',
-        '\u0248': 'J',
-        '\u24C0': 'K',
-        '\uFF2B': 'K',
-        '\u1E30': 'K',
-        '\u01E8': 'K',
-        '\u1E32': 'K',
-        '\u0136': 'K',
-        '\u1E34': 'K',
-        '\u0198': 'K',
-        '\u2C69': 'K',
-        '\uA740': 'K',
-        '\uA742': 'K',
-        '\uA744': 'K',
-        '\uA7A2': 'K',
-        '\u24C1': 'L',
-        '\uFF2C': 'L',
-        '\u013F': 'L',
-        '\u0139': 'L',
-        '\u013D': 'L',
-        '\u1E36': 'L',
-        '\u1E38': 'L',
-        '\u013B': 'L',
-        '\u1E3C': 'L',
-        '\u1E3A': 'L',
-        '\u0141': 'L',
-        '\u023D': 'L',
-        '\u2C62': 'L',
-        '\u2C60': 'L',
-        '\uA748': 'L',
-        '\uA746': 'L',
-        '\uA780': 'L',
-        '\u01C7': 'LJ',
-        '\u01C8': 'Lj',
-        '\u24C2': 'M',
-        '\uFF2D': 'M',
-        '\u1E3E': 'M',
-        '\u1E40': 'M',
-        '\u1E42': 'M',
-        '\u2C6E': 'M',
-        '\u019C': 'M',
-        '\u24C3': 'N',
-        '\uFF2E': 'N',
-        '\u01F8': 'N',
-        '\u0143': 'N',
-        '\xD1': 'N',
-        '\u1E44': 'N',
-        '\u0147': 'N',
-        '\u1E46': 'N',
-        '\u0145': 'N',
-        '\u1E4A': 'N',
-        '\u1E48': 'N',
-        '\u0220': 'N',
-        '\u019D': 'N',
-        '\uA790': 'N',
-        '\uA7A4': 'N',
-        '\u01CA': 'NJ',
-        '\u01CB': 'Nj',
-        '\u24C4': 'O',
-        '\uFF2F': 'O',
-        '\xD2': 'O',
-        '\xD3': 'O',
-        '\xD4': 'O',
-        '\u1ED2': 'O',
-        '\u1ED0': 'O',
-        '\u1ED6': 'O',
-        '\u1ED4': 'O',
-        '\xD5': 'O',
-        '\u1E4C': 'O',
-        '\u022C': 'O',
-        '\u1E4E': 'O',
-        '\u014C': 'O',
-        '\u1E50': 'O',
-        '\u1E52': 'O',
-        '\u014E': 'O',
-        '\u022E': 'O',
-        '\u0230': 'O',
-        '\xD6': 'O',
-        '\u022A': 'O',
-        '\u1ECE': 'O',
-        '\u0150': 'O',
-        '\u01D1': 'O',
-        '\u020C': 'O',
-        '\u020E': 'O',
-        '\u01A0': 'O',
-        '\u1EDC': 'O',
-        '\u1EDA': 'O',
-        '\u1EE0': 'O',
-        '\u1EDE': 'O',
-        '\u1EE2': 'O',
-        '\u1ECC': 'O',
-        '\u1ED8': 'O',
-        '\u01EA': 'O',
-        '\u01EC': 'O',
-        '\xD8': 'O',
-        '\u01FE': 'O',
-        '\u0186': 'O',
-        '\u019F': 'O',
-        '\uA74A': 'O',
-        '\uA74C': 'O',
-        '\u01A2': 'OI',
-        '\uA74E': 'OO',
-        '\u0222': 'OU',
-        '\u24C5': 'P',
-        '\uFF30': 'P',
-        '\u1E54': 'P',
-        '\u1E56': 'P',
-        '\u01A4': 'P',
-        '\u2C63': 'P',
-        '\uA750': 'P',
-        '\uA752': 'P',
-        '\uA754': 'P',
-        '\u24C6': 'Q',
-        '\uFF31': 'Q',
-        '\uA756': 'Q',
-        '\uA758': 'Q',
-        '\u024A': 'Q',
-        '\u24C7': 'R',
-        '\uFF32': 'R',
-        '\u0154': 'R',
-        '\u1E58': 'R',
-        '\u0158': 'R',
-        '\u0210': 'R',
-        '\u0212': 'R',
-        '\u1E5A': 'R',
-        '\u1E5C': 'R',
-        '\u0156': 'R',
-        '\u1E5E': 'R',
-        '\u024C': 'R',
-        '\u2C64': 'R',
-        '\uA75A': 'R',
-        '\uA7A6': 'R',
-        '\uA782': 'R',
-        '\u24C8': 'S',
-        '\uFF33': 'S',
-        '\u1E9E': 'S',
-        '\u015A': 'S',
-        '\u1E64': 'S',
-        '\u015C': 'S',
-        '\u1E60': 'S',
-        '\u0160': 'S',
-        '\u1E66': 'S',
-        '\u1E62': 'S',
-        '\u1E68': 'S',
-        '\u0218': 'S',
-        '\u015E': 'S',
-        '\u2C7E': 'S',
-        '\uA7A8': 'S',
-        '\uA784': 'S',
-        '\u24C9': 'T',
-        '\uFF34': 'T',
-        '\u1E6A': 'T',
-        '\u0164': 'T',
-        '\u1E6C': 'T',
-        '\u021A': 'T',
-        '\u0162': 'T',
-        '\u1E70': 'T',
-        '\u1E6E': 'T',
-        '\u0166': 'T',
-        '\u01AC': 'T',
-        '\u01AE': 'T',
-        '\u023E': 'T',
-        '\uA786': 'T',
-        '\uA728': 'TZ',
-        '\u24CA': 'U',
-        '\uFF35': 'U',
-        '\xD9': 'U',
-        '\xDA': 'U',
-        '\xDB': 'U',
-        '\u0168': 'U',
-        '\u1E78': 'U',
-        '\u016A': 'U',
-        '\u1E7A': 'U',
-        '\u016C': 'U',
-        '\xDC': 'U',
-        '\u01DB': 'U',
-        '\u01D7': 'U',
-        '\u01D5': 'U',
-        '\u01D9': 'U',
-        '\u1EE6': 'U',
-        '\u016E': 'U',
-        '\u0170': 'U',
-        '\u01D3': 'U',
-        '\u0214': 'U',
-        '\u0216': 'U',
-        '\u01AF': 'U',
-        '\u1EEA': 'U',
-        '\u1EE8': 'U',
-        '\u1EEE': 'U',
-        '\u1EEC': 'U',
-        '\u1EF0': 'U',
-        '\u1EE4': 'U',
-        '\u1E72': 'U',
-        '\u0172': 'U',
-        '\u1E76': 'U',
-        '\u1E74': 'U',
-        '\u0244': 'U',
-        '\u24CB': 'V',
-        '\uFF36': 'V',
-        '\u1E7C': 'V',
-        '\u1E7E': 'V',
-        '\u01B2': 'V',
-        '\uA75E': 'V',
-        '\u0245': 'V',
-        '\uA760': 'VY',
-        '\u24CC': 'W',
-        '\uFF37': 'W',
-        '\u1E80': 'W',
-        '\u1E82': 'W',
-        '\u0174': 'W',
-        '\u1E86': 'W',
-        '\u1E84': 'W',
-        '\u1E88': 'W',
-        '\u2C72': 'W',
-        '\u24CD': 'X',
-        '\uFF38': 'X',
-        '\u1E8A': 'X',
-        '\u1E8C': 'X',
-        '\u24CE': 'Y',
-        '\uFF39': 'Y',
-        '\u1EF2': 'Y',
-        '\xDD': 'Y',
-        '\u0176': 'Y',
-        '\u1EF8': 'Y',
-        '\u0232': 'Y',
-        '\u1E8E': 'Y',
-        '\u0178': 'Y',
-        '\u1EF6': 'Y',
-        '\u1EF4': 'Y',
-        '\u01B3': 'Y',
-        '\u024E': 'Y',
-        '\u1EFE': 'Y',
-        '\u24CF': 'Z',
-        '\uFF3A': 'Z',
-        '\u0179': 'Z',
-        '\u1E90': 'Z',
-        '\u017B': 'Z',
-        '\u017D': 'Z',
-        '\u1E92': 'Z',
-        '\u1E94': 'Z',
-        '\u01B5': 'Z',
-        '\u0224': 'Z',
-        '\u2C7F': 'Z',
-        '\u2C6B': 'Z',
-        '\uA762': 'Z',
-        '\u24D0': 'a',
-        '\uFF41': 'a',
-        '\u1E9A': 'a',
-        '\xE0': 'a',
-        '\xE1': 'a',
-        '\xE2': 'a',
-        '\u1EA7': 'a',
-        '\u1EA5': 'a',
-        '\u1EAB': 'a',
-        '\u1EA9': 'a',
-        '\xE3': 'a',
-        '\u0101': 'a',
-        '\u0103': 'a',
-        '\u1EB1': 'a',
-        '\u1EAF': 'a',
-        '\u1EB5': 'a',
-        '\u1EB3': 'a',
-        '\u0227': 'a',
-        '\u01E1': 'a',
-        '\xE4': 'a',
-        '\u01DF': 'a',
-        '\u1EA3': 'a',
-        '\xE5': 'a',
-        '\u01FB': 'a',
-        '\u01CE': 'a',
-        '\u0201': 'a',
-        '\u0203': 'a',
-        '\u1EA1': 'a',
-        '\u1EAD': 'a',
-        '\u1EB7': 'a',
-        '\u1E01': 'a',
-        '\u0105': 'a',
-        '\u2C65': 'a',
-        '\u0250': 'a',
-        '\uA733': 'aa',
-        '\xE6': 'ae',
-        '\u01FD': 'ae',
-        '\u01E3': 'ae',
-        '\uA735': 'ao',
-        '\uA737': 'au',
-        '\uA739': 'av',
-        '\uA73B': 'av',
-        '\uA73D': 'ay',
-        '\u24D1': 'b',
-        '\uFF42': 'b',
-        '\u1E03': 'b',
-        '\u1E05': 'b',
-        '\u1E07': 'b',
-        '\u0180': 'b',
-        '\u0183': 'b',
-        '\u0253': 'b',
-        '\u24D2': 'c',
-        '\uFF43': 'c',
-        '\u0107': 'c',
-        '\u0109': 'c',
-        '\u010B': 'c',
-        '\u010D': 'c',
-        '\xE7': 'c',
-        '\u1E09': 'c',
-        '\u0188': 'c',
-        '\u023C': 'c',
-        '\uA73F': 'c',
-        '\u2184': 'c',
-        '\u24D3': 'd',
-        '\uFF44': 'd',
-        '\u1E0B': 'd',
-        '\u010F': 'd',
-        '\u1E0D': 'd',
-        '\u1E11': 'd',
-        '\u1E13': 'd',
-        '\u1E0F': 'd',
-        '\u0111': 'd',
-        '\u018C': 'd',
-        '\u0256': 'd',
-        '\u0257': 'd',
-        '\uA77A': 'd',
-        '\u01F3': 'dz',
-        '\u01C6': 'dz',
-        '\u24D4': 'e',
-        '\uFF45': 'e',
-        '\xE8': 'e',
-        '\xE9': 'e',
-        '\xEA': 'e',
-        '\u1EC1': 'e',
-        '\u1EBF': 'e',
-        '\u1EC5': 'e',
-        '\u1EC3': 'e',
-        '\u1EBD': 'e',
-        '\u0113': 'e',
-        '\u1E15': 'e',
-        '\u1E17': 'e',
-        '\u0115': 'e',
-        '\u0117': 'e',
-        '\xEB': 'e',
-        '\u1EBB': 'e',
-        '\u011B': 'e',
-        '\u0205': 'e',
-        '\u0207': 'e',
-        '\u1EB9': 'e',
-        '\u1EC7': 'e',
-        '\u0229': 'e',
-        '\u1E1D': 'e',
-        '\u0119': 'e',
-        '\u1E19': 'e',
-        '\u1E1B': 'e',
-        '\u0247': 'e',
-        '\u025B': 'e',
-        '\u01DD': 'e',
-        '\u24D5': 'f',
-        '\uFF46': 'f',
-        '\u1E1F': 'f',
-        '\u0192': 'f',
-        '\uA77C': 'f',
-        '\u24D6': 'g',
-        '\uFF47': 'g',
-        '\u01F5': 'g',
-        '\u011D': 'g',
-        '\u1E21': 'g',
-        '\u011F': 'g',
-        '\u0121': 'g',
-        '\u01E7': 'g',
-        '\u0123': 'g',
-        '\u01E5': 'g',
-        '\u0260': 'g',
-        '\uA7A1': 'g',
-        '\u1D79': 'g',
-        '\uA77F': 'g',
-        '\u24D7': 'h',
-        '\uFF48': 'h',
-        '\u0125': 'h',
-        '\u1E23': 'h',
-        '\u1E27': 'h',
-        '\u021F': 'h',
-        '\u1E25': 'h',
-        '\u1E29': 'h',
-        '\u1E2B': 'h',
-        '\u1E96': 'h',
-        '\u0127': 'h',
-        '\u2C68': 'h',
-        '\u2C76': 'h',
-        '\u0265': 'h',
-        '\u0195': 'hv',
-        '\u24D8': 'i',
-        '\uFF49': 'i',
-        '\xEC': 'i',
-        '\xED': 'i',
-        '\xEE': 'i',
-        '\u0129': 'i',
-        '\u012B': 'i',
-        '\u012D': 'i',
-        '\xEF': 'i',
-        '\u1E2F': 'i',
-        '\u1EC9': 'i',
-        '\u01D0': 'i',
-        '\u0209': 'i',
-        '\u020B': 'i',
-        '\u1ECB': 'i',
-        '\u012F': 'i',
-        '\u1E2D': 'i',
-        '\u0268': 'i',
-        '\u0131': 'i',
-        '\u24D9': 'j',
-        '\uFF4A': 'j',
-        '\u0135': 'j',
-        '\u01F0': 'j',
-        '\u0249': 'j',
-        '\u24DA': 'k',
-        '\uFF4B': 'k',
-        '\u1E31': 'k',
-        '\u01E9': 'k',
-        '\u1E33': 'k',
-        '\u0137': 'k',
-        '\u1E35': 'k',
-        '\u0199': 'k',
-        '\u2C6A': 'k',
-        '\uA741': 'k',
-        '\uA743': 'k',
-        '\uA745': 'k',
-        '\uA7A3': 'k',
-        '\u24DB': 'l',
-        '\uFF4C': 'l',
-        '\u0140': 'l',
-        '\u013A': 'l',
-        '\u013E': 'l',
-        '\u1E37': 'l',
-        '\u1E39': 'l',
-        '\u013C': 'l',
-        '\u1E3D': 'l',
-        '\u1E3B': 'l',
-        '\u017F': 'l',
-        '\u0142': 'l',
-        '\u019A': 'l',
-        '\u026B': 'l',
-        '\u2C61': 'l',
-        '\uA749': 'l',
-        '\uA781': 'l',
-        '\uA747': 'l',
-        '\u01C9': 'lj',
-        '\u24DC': 'm',
-        '\uFF4D': 'm',
-        '\u1E3F': 'm',
-        '\u1E41': 'm',
-        '\u1E43': 'm',
-        '\u0271': 'm',
-        '\u026F': 'm',
-        '\u24DD': 'n',
-        '\uFF4E': 'n',
-        '\u01F9': 'n',
-        '\u0144': 'n',
-        '\xF1': 'n',
-        '\u1E45': 'n',
-        '\u0148': 'n',
-        '\u1E47': 'n',
-        '\u0146': 'n',
-        '\u1E4B': 'n',
-        '\u1E49': 'n',
-        '\u019E': 'n',
-        '\u0272': 'n',
-        '\u0149': 'n',
-        '\uA791': 'n',
-        '\uA7A5': 'n',
-        '\u01CC': 'nj',
-        '\u24DE': 'o',
-        '\uFF4F': 'o',
-        '\xF2': 'o',
-        '\xF3': 'o',
-        '\xF4': 'o',
-        '\u1ED3': 'o',
-        '\u1ED1': 'o',
-        '\u1ED7': 'o',
-        '\u1ED5': 'o',
-        '\xF5': 'o',
-        '\u1E4D': 'o',
-        '\u022D': 'o',
-        '\u1E4F': 'o',
-        '\u014D': 'o',
-        '\u1E51': 'o',
-        '\u1E53': 'o',
-        '\u014F': 'o',
-        '\u022F': 'o',
-        '\u0231': 'o',
-        '\xF6': 'o',
-        '\u022B': 'o',
-        '\u1ECF': 'o',
-        '\u0151': 'o',
-        '\u01D2': 'o',
-        '\u020D': 'o',
-        '\u020F': 'o',
-        '\u01A1': 'o',
-        '\u1EDD': 'o',
-        '\u1EDB': 'o',
-        '\u1EE1': 'o',
-        '\u1EDF': 'o',
-        '\u1EE3': 'o',
-        '\u1ECD': 'o',
-        '\u1ED9': 'o',
-        '\u01EB': 'o',
-        '\u01ED': 'o',
-        '\xF8': 'o',
-        '\u01FF': 'o',
-        '\u0254': 'o',
-        '\uA74B': 'o',
-        '\uA74D': 'o',
-        '\u0275': 'o',
-        '\u01A3': 'oi',
-        '\u0223': 'ou',
-        '\uA74F': 'oo',
-        '\u24DF': 'p',
-        '\uFF50': 'p',
-        '\u1E55': 'p',
-        '\u1E57': 'p',
-        '\u01A5': 'p',
-        '\u1D7D': 'p',
-        '\uA751': 'p',
-        '\uA753': 'p',
-        '\uA755': 'p',
-        '\u24E0': 'q',
-        '\uFF51': 'q',
-        '\u024B': 'q',
-        '\uA757': 'q',
-        '\uA759': 'q',
-        '\u24E1': 'r',
-        '\uFF52': 'r',
-        '\u0155': 'r',
-        '\u1E59': 'r',
-        '\u0159': 'r',
-        '\u0211': 'r',
-        '\u0213': 'r',
-        '\u1E5B': 'r',
-        '\u1E5D': 'r',
-        '\u0157': 'r',
-        '\u1E5F': 'r',
-        '\u024D': 'r',
-        '\u027D': 'r',
-        '\uA75B': 'r',
-        '\uA7A7': 'r',
-        '\uA783': 'r',
-        '\u24E2': 's',
-        '\uFF53': 's',
-        '\xDF': 's',
-        '\u015B': 's',
-        '\u1E65': 's',
-        '\u015D': 's',
-        '\u1E61': 's',
-        '\u0161': 's',
-        '\u1E67': 's',
-        '\u1E63': 's',
-        '\u1E69': 's',
-        '\u0219': 's',
-        '\u015F': 's',
-        '\u023F': 's',
-        '\uA7A9': 's',
-        '\uA785': 's',
-        '\u1E9B': 's',
-        '\u24E3': 't',
-        '\uFF54': 't',
-        '\u1E6B': 't',
-        '\u1E97': 't',
-        '\u0165': 't',
-        '\u1E6D': 't',
-        '\u021B': 't',
-        '\u0163': 't',
-        '\u1E71': 't',
-        '\u1E6F': 't',
-        '\u0167': 't',
-        '\u01AD': 't',
-        '\u0288': 't',
-        '\u2C66': 't',
-        '\uA787': 't',
-        '\uA729': 'tz',
-        '\u24E4': 'u',
-        '\uFF55': 'u',
-        '\xF9': 'u',
-        '\xFA': 'u',
-        '\xFB': 'u',
-        '\u0169': 'u',
-        '\u1E79': 'u',
-        '\u016B': 'u',
-        '\u1E7B': 'u',
-        '\u016D': 'u',
-        '\xFC': 'u',
-        '\u01DC': 'u',
-        '\u01D8': 'u',
-        '\u01D6': 'u',
-        '\u01DA': 'u',
-        '\u1EE7': 'u',
-        '\u016F': 'u',
-        '\u0171': 'u',
-        '\u01D4': 'u',
-        '\u0215': 'u',
-        '\u0217': 'u',
-        '\u01B0': 'u',
-        '\u1EEB': 'u',
-        '\u1EE9': 'u',
-        '\u1EEF': 'u',
-        '\u1EED': 'u',
-        '\u1EF1': 'u',
-        '\u1EE5': 'u',
-        '\u1E73': 'u',
-        '\u0173': 'u',
-        '\u1E77': 'u',
-        '\u1E75': 'u',
-        '\u0289': 'u',
-        '\u24E5': 'v',
-        '\uFF56': 'v',
-        '\u1E7D': 'v',
-        '\u1E7F': 'v',
-        '\u028B': 'v',
-        '\uA75F': 'v',
-        '\u028C': 'v',
-        '\uA761': 'vy',
-        '\u24E6': 'w',
-        '\uFF57': 'w',
-        '\u1E81': 'w',
-        '\u1E83': 'w',
-        '\u0175': 'w',
-        '\u1E87': 'w',
-        '\u1E85': 'w',
-        '\u1E98': 'w',
-        '\u1E89': 'w',
-        '\u2C73': 'w',
-        '\u24E7': 'x',
-        '\uFF58': 'x',
-        '\u1E8B': 'x',
-        '\u1E8D': 'x',
-        '\u24E8': 'y',
-        '\uFF59': 'y',
-        '\u1EF3': 'y',
-        '\xFD': 'y',
-        '\u0177': 'y',
-        '\u1EF9': 'y',
-        '\u0233': 'y',
-        '\u1E8F': 'y',
-        '\xFF': 'y',
-        '\u1EF7': 'y',
-        '\u1E99': 'y',
-        '\u1EF5': 'y',
-        '\u01B4': 'y',
-        '\u024F': 'y',
-        '\u1EFF': 'y',
-        '\u24E9': 'z',
-        '\uFF5A': 'z',
-        '\u017A': 'z',
-        '\u1E91': 'z',
-        '\u017C': 'z',
-        '\u017E': 'z',
-        '\u1E93': 'z',
-        '\u1E95': 'z',
-        '\u01B6': 'z',
-        '\u0225': 'z',
-        '\u0240': 'z',
-        '\u2C6C': 'z',
-        '\uA763': 'z',
-        '\u0386': '\u0391',
-        '\u0388': '\u0395',
-        '\u0389': '\u0397',
-        '\u038A': '\u0399',
-        '\u03AA': '\u0399',
-        '\u038C': '\u039F',
-        '\u038E': '\u03A5',
-        '\u03AB': '\u03A5',
-        '\u038F': '\u03A9',
-        '\u03AC': '\u03B1',
-        '\u03AD': '\u03B5',
-        '\u03AE': '\u03B7',
-        '\u03AF': '\u03B9',
-        '\u03CA': '\u03B9',
-        '\u0390': '\u03B9',
-        '\u03CC': '\u03BF',
-        '\u03CD': '\u03C5',
-        '\u03CB': '\u03C5',
-        '\u03B0': '\u03C5',
-        '\u03C9': '\u03C9',
-        '\u03C2': '\u03C3'
-      };
-
-      return diacritics;
-    });
-
-    S2.define('select2/data/base', ['../utils'], function (Utils) {
-      function BaseAdapter($element, options) {
-        BaseAdapter.__super__.constructor.call(this);
-      }
-
-      Utils.Extend(BaseAdapter, Utils.Observable);
-
-      BaseAdapter.prototype.current = function (callback) {
-        throw new Error('The `current` method must be defined in child classes.');
-      };
-
-      BaseAdapter.prototype.query = function (params, callback) {
-        throw new Error('The `query` method must be defined in child classes.');
-      };
-
-      BaseAdapter.prototype.bind = function (container, $container) {
-        // Can be implemented in subclasses
-      };
-
-      BaseAdapter.prototype.destroy = function () {
-        // Can be implemented in subclasses
-      };
-
-      BaseAdapter.prototype.generateResultId = function (container, data) {
-        var id = container.id + '-result-';
-
-        id += Utils.generateChars(4);
-
-        if (data.id != null) {
-          id += '-' + data.id.toString();
-        } else {
-          id += '-' + Utils.generateChars(4);
-        }
-        return id;
-      };
-
-      return BaseAdapter;
-    });
-
-    S2.define('select2/data/select', ['./base', '../utils', 'jquery'], function (BaseAdapter, Utils, $) {
-      function SelectAdapter($element, options) {
-        this.$element = $element;
-        this.options = options;
-
-        SelectAdapter.__super__.constructor.call(this);
-      }
-
-      Utils.Extend(SelectAdapter, BaseAdapter);
-
-      SelectAdapter.prototype.current = function (callback) {
-        var data = [];
-        var self = this;
-
-        this.$element.find(':selected').each(function () {
-          var $option = $(this);
-
-          var option = self.item($option);
-
-          data.push(option);
-        });
-
-        callback(data);
-      };
-
-      SelectAdapter.prototype.select = function (data) {
-        var self = this;
-
-        data.selected = true;
-
-        // If data.element is a DOM node, use it instead
-        if ($(data.element).is('option')) {
-          data.element.selected = true;
-
-          this.$element.trigger('change');
-
-          return;
-        }
-
-        if (this.$element.prop('multiple')) {
-          this.current(function (currentData) {
-            var val = [];
-
-            data = [data];
-            data.push.apply(data, currentData);
-
-            for (var d = 0; d < data.length; d++) {
-              var id = data[d].id;
-
-              if ($.inArray(id, val) === -1) {
-                val.push(id);
-              }
-            }
-
-            self.$element.val(val);
-            self.$element.trigger('change');
-          });
-        } else {
-          var val = data.id;
-
-          this.$element.val(val);
-          this.$element.trigger('change');
-        }
-      };
-
-      SelectAdapter.prototype.unselect = function (data) {
-        var self = this;
-
-        if (!this.$element.prop('multiple')) {
-          return;
-        }
-
-        data.selected = false;
-
-        if ($(data.element).is('option')) {
-          data.element.selected = false;
-
-          this.$element.trigger('change');
-
-          return;
-        }
-
-        this.current(function (currentData) {
-          var val = [];
-
-          for (var d = 0; d < currentData.length; d++) {
-            var id = currentData[d].id;
-
-            if (id !== data.id && $.inArray(id, val) === -1) {
-              val.push(id);
-            }
-          }
-
-          self.$element.val(val);
-
-          self.$element.trigger('change');
-        });
-      };
-
-      SelectAdapter.prototype.bind = function (container, $container) {
-        var self = this;
-
-        this.container = container;
-
-        container.on('select', function (params) {
-          self.select(params.data);
-        });
-
-        container.on('unselect', function (params) {
-          self.unselect(params.data);
-        });
-      };
-
-      SelectAdapter.prototype.destroy = function () {
-        // Remove anything added to child elements
-        this.$element.find('*').each(function () {
-          // Remove any custom data set by Select2
-          $.removeData(this, 'data');
-        });
-      };
-
-      SelectAdapter.prototype.query = function (params, callback) {
-        var data = [];
-        var self = this;
-
-        var $options = this.$element.children();
-
-        $options.each(function () {
-          var $option = $(this);
-
-          if (!$option.is('option') && !$option.is('optgroup')) {
-            return;
-          }
-
-          var option = self.item($option);
-
-          var matches = self.matches(params, option);
-
-          if (matches !== null) {
-            data.push(matches);
-          }
-        });
-
-        callback({
-          results: data
-        });
-      };
-
-      SelectAdapter.prototype.addOptions = function ($options) {
-        Utils.appendMany(this.$element, $options);
-      };
-
-      SelectAdapter.prototype.option = function (data) {
-        var option;
-
-        if (data.children) {
-          option = document.createElement('optgroup');
-          option.label = data.text;
-        } else {
-          option = document.createElement('option');
-
-          if (option.textContent !== undefined) {
-            option.textContent = data.text;
-          } else {
-            option.innerText = data.text;
-          }
-        }
-
-        if (data.id) {
-          option.value = data.id;
-        }
-
-        if (data.disabled) {
-          option.disabled = true;
-        }
-
-        if (data.selected) {
-          option.selected = true;
-        }
-
-        if (data.title) {
-          option.title = data.title;
-        }
-
-        var $option = $(option);
-
-        var normalizedData = this._normalizeItem(data);
-        normalizedData.element = option;
-
-        // Override the option's data with the combined data
-        $.data(option, 'data', normalizedData);
-
-        return $option;
-      };
-
-      SelectAdapter.prototype.item = function ($option) {
-        var data = {};
-
-        data = $.data($option[0], 'data');
-
-        if (data != null) {
-          return data;
-        }
-
-        if ($option.is('option')) {
-          data = {
-            id: $option.val(),
-            text: $option.text(),
-            disabled: $option.prop('disabled'),
-            selected: $option.prop('selected'),
-            title: $option.prop('title')
-          };
-        } else if ($option.is('optgroup')) {
-          data = {
-            text: $option.prop('label'),
-            children: [],
-            title: $option.prop('title')
-          };
-
-          var $children = $option.children('option');
-          var children = [];
-
-          for (var c = 0; c < $children.length; c++) {
-            var $child = $($children[c]);
-
-            var child = this.item($child);
-
-            children.push(child);
-          }
-
-          data.children = children;
-        }
-
-        data = this._normalizeItem(data);
-        data.element = $option[0];
-
-        $.data($option[0], 'data', data);
-
-        return data;
-      };
-
-      SelectAdapter.prototype._normalizeItem = function (item) {
-        if (!$.isPlainObject(item)) {
-          item = {
-            id: item,
-            text: item
-          };
-        }
-
-        item = $.extend({}, {
-          text: ''
-        }, item);
-
-        var defaults = {
-          selected: false,
-          disabled: false
-        };
-
-        if (item.id != null) {
-          item.id = item.id.toString();
-        }
-
-        if (item.text != null) {
-          item.text = item.text.toString();
-        }
-
-        if (item._resultId == null && item.id && this.container != null) {
-          item._resultId = this.generateResultId(this.container, item);
-        }
-
-        return $.extend({}, defaults, item);
-      };
-
-      SelectAdapter.prototype.matches = function (params, data) {
-        var matcher = this.options.get('matcher');
-
-        return matcher(params, data);
-      };
-
-      return SelectAdapter;
-    });
-
-    S2.define('select2/data/array', ['./select', '../utils', 'jquery'], function (SelectAdapter, Utils, $) {
-      function ArrayAdapter($element, options) {
-        var data = options.get('data') || [];
-
-        ArrayAdapter.__super__.constructor.call(this, $element, options);
-
-        this.addOptions(this.convertToOptions(data));
-      }
-
-      Utils.Extend(ArrayAdapter, SelectAdapter);
-
-      ArrayAdapter.prototype.select = function (data) {
-        var $option = this.$element.find('option').filter(function (i, elm) {
-          return elm.value == data.id.toString();
-        });
-
-        if ($option.length === 0) {
-          $option = this.option(data);
-
-          this.addOptions($option);
-        }
-
-        ArrayAdapter.__super__.select.call(this, data);
-      };
-
-      ArrayAdapter.prototype.convertToOptions = function (data) {
-        var self = this;
-
-        var $existing = this.$element.find('option');
-        var existingIds = $existing.map(function () {
-          return self.item($(this)).id;
-        }).get();
-
-        var $options = [];
-
-        // Filter out all items except for the one passed in the argument
-        function onlyItem(item) {
-          return function () {
-            return $(this).val() == item.id;
-          };
-        }
-
-        for (var d = 0; d < data.length; d++) {
-          var item = this._normalizeItem(data[d]);
-
-          // Skip items which were pre-loaded, only merge the data
-          if ($.inArray(item.id, existingIds) >= 0) {
-            var $existingOption = $existing.filter(onlyItem(item));
-
-            var existingData = this.item($existingOption);
-            var newData = $.extend(true, {}, item, existingData);
-
-            var $newOption = this.option(newData);
-
-            $existingOption.replaceWith($newOption);
-
-            continue;
-          }
-
-          var $option = this.option(item);
-
-          if (item.children) {
-            var $children = this.convertToOptions(item.children);
-
-            Utils.appendMany($option, $children);
-          }
-
-          $options.push($option);
-        }
-
-        return $options;
-      };
-
-      return ArrayAdapter;
-    });
-
-    S2.define('select2/data/ajax', ['./array', '../utils', 'jquery'], function (ArrayAdapter, Utils, $) {
-      function AjaxAdapter($element, options) {
-        this.ajaxOptions = this._applyDefaults(options.get('ajax'));
-
-        if (this.ajaxOptions.processResults != null) {
-          this.processResults = this.ajaxOptions.processResults;
-        }
-
-        AjaxAdapter.__super__.constructor.call(this, $element, options);
-      }
-
-      Utils.Extend(AjaxAdapter, ArrayAdapter);
-
-      AjaxAdapter.prototype._applyDefaults = function (options) {
-        var defaults = {
-          data: function data(params) {
-            return $.extend({}, params, {
-              q: params.term
-            });
-          },
-          transport: function transport(params, success, failure) {
-            var $request = $.ajax(params);
-
-            $request.then(success);
-            $request.fail(failure);
-
-            return $request;
-          }
-        };
-
-        return $.extend({}, defaults, options, true);
-      };
-
-      AjaxAdapter.prototype.processResults = function (results) {
-        return results;
-      };
-
-      AjaxAdapter.prototype.query = function (params, callback) {
-        var matches = [];
-        var self = this;
-
-        if (this._request != null) {
-          // JSONP requests cannot always be aborted
-          if ($.isFunction(this._request.abort)) {
-            this._request.abort();
-          }
-
-          this._request = null;
-        }
-
-        var options = $.extend({
-          type: 'GET'
-        }, this.ajaxOptions);
-
-        if (typeof options.url === 'function') {
-          options.url = options.url.call(this.$element, params);
-        }
-
-        if (typeof options.data === 'function') {
-          options.data = options.data.call(this.$element, params);
-        }
-
-        function request() {
-          var $request = options.transport(options, function (data) {
-            var results = self.processResults(data, params);
-
-            if (self.options.get('debug') && window.console && console.error) {
-              // Check to make sure that the response included a `results` key.
-              if (!results || !results.results || !$.isArray(results.results)) {
-                console.error('Select2: The AJAX results did not return an array in the ' + '`results` key of the response.');
-              }
-            }
-
-            callback(results);
-          }, function () {
-            // Attempt to detect if a request was aborted
-            // Only works if the transport exposes a status property
-            if ($request.status && $request.status === '0') {
-              return;
-            }
-
-            self.trigger('results:message', {
-              message: 'errorLoading'
-            });
-          });
-
-          self._request = $request;
-        }
-
-        if (this.ajaxOptions.delay && params.term != null) {
-          if (this._queryTimeout) {
-            window.clearTimeout(this._queryTimeout);
-          }
-
-          this._queryTimeout = window.setTimeout(request, this.ajaxOptions.delay);
-        } else {
-          request();
-        }
-      };
-
-      return AjaxAdapter;
-    });
-
-    S2.define('select2/data/tags', ['jquery'], function ($) {
-      function Tags(decorated, $element, options) {
-        var tags = options.get('tags');
-
-        var createTag = options.get('createTag');
-
-        if (createTag !== undefined) {
-          this.createTag = createTag;
-        }
-
-        var insertTag = options.get('insertTag');
-
-        if (insertTag !== undefined) {
-          this.insertTag = insertTag;
-        }
-
-        decorated.call(this, $element, options);
-
-        if ($.isArray(tags)) {
-          for (var t = 0; t < tags.length; t++) {
-            var tag = tags[t];
-            var item = this._normalizeItem(tag);
-
-            var $option = this.option(item);
-
-            this.$element.append($option);
-          }
-        }
-      }
-
-      Tags.prototype.query = function (decorated, params, callback) {
-        var self = this;
-
-        this._removeOldTags();
-
-        if (params.term == null || params.page != null) {
-          decorated.call(this, params, callback);
-          return;
-        }
-
-        function wrapper(obj, child) {
-          var data = obj.results;
-
-          for (var i = 0; i < data.length; i++) {
-            var option = data[i];
-
-            var checkChildren = option.children != null && !wrapper({
-              results: option.children
-            }, true);
-
-            var checkText = option.text === params.term;
-
-            if (checkText || checkChildren) {
-              if (child) {
-                return false;
-              }
-
-              obj.data = data;
-              callback(obj);
-
-              return;
-            }
-          }
-
-          if (child) {
-            return true;
-          }
-
-          var tag = self.createTag(params);
-
-          if (tag != null) {
-            var $option = self.option(tag);
-            $option.attr('data-select2-tag', true);
-
-            self.addOptions([$option]);
-
-            self.insertTag(data, tag);
-          }
-
-          obj.results = data;
-
-          callback(obj);
-        }
-
-        decorated.call(this, params, wrapper);
-      };
-
-      Tags.prototype.createTag = function (decorated, params) {
-        var term = $.trim(params.term);
-
-        if (term === '') {
-          return null;
-        }
-
-        return {
-          id: term,
-          text: term
-        };
-      };
-
-      Tags.prototype.insertTag = function (_, data, tag) {
-        data.unshift(tag);
-      };
-
-      Tags.prototype._removeOldTags = function (_) {
-        var tag = this._lastTag;
-
-        var $options = this.$element.find('option[data-select2-tag]');
-
-        $options.each(function () {
-          if (this.selected) {
-            return;
-          }
-
-          $(this).remove();
-        });
-      };
-
-      return Tags;
-    });
-
-    S2.define('select2/data/tokenizer', ['jquery'], function ($) {
-      function Tokenizer(decorated, $element, options) {
-        var tokenizer = options.get('tokenizer');
-
-        if (tokenizer !== undefined) {
-          this.tokenizer = tokenizer;
-        }
-
-        decorated.call(this, $element, options);
-      }
-
-      Tokenizer.prototype.bind = function (decorated, container, $container) {
-        decorated.call(this, container, $container);
-
-        this.$search = container.dropdown.$search || container.selection.$search || $container.find('.select2-search__field');
-      };
-
-      Tokenizer.prototype.query = function (decorated, params, callback) {
-        var self = this;
-
-        function createAndSelect(data) {
-          // Normalize the data object so we can use it for checks
-          var item = self._normalizeItem(data);
-
-          // Check if the data object already exists as a tag
-          // Select it if it doesn't
-          var $existingOptions = self.$element.find('option').filter(function () {
-            return $(this).val() === item.id;
-          });
-
-          // If an existing option wasn't found for it, create the option
-          if (!$existingOptions.length) {
-            var $option = self.option(item);
-            $option.attr('data-select2-tag', true);
-
-            self._removeOldTags();
-            self.addOptions([$option]);
-          }
-
-          // Select the item, now that we know there is an option for it
-          select(item);
-        }
-
-        function select(data) {
-          self.trigger('select', {
-            data: data
-          });
-        }
-
-        params.term = params.term || '';
-
-        var tokenData = this.tokenizer(params, this.options, createAndSelect);
-
-        if (tokenData.term !== params.term) {
-          // Replace the search term if we have the search box
-          if (this.$search.length) {
-            this.$search.val(tokenData.term);
-            this.$search.focus();
-          }
-
-          params.term = tokenData.term;
-        }
-
-        decorated.call(this, params, callback);
-      };
-
-      Tokenizer.prototype.tokenizer = function (_, params, options, callback) {
-        var separators = options.get('tokenSeparators') || [];
-        var term = params.term;
-        var i = 0;
-
-        var createTag = this.createTag || function (params) {
-          return {
-            id: params.term,
-            text: params.term
-          };
-        };
-
-        while (i < term.length) {
-          var termChar = term[i];
-
-          if ($.inArray(termChar, separators) === -1) {
-            i++;
-
-            continue;
-          }
-
-          var part = term.substr(0, i);
-          var partParams = $.extend({}, params, {
-            term: part
-          });
-
-          var data = createTag(partParams);
-
-          if (data == null) {
-            i++;
-            continue;
-          }
-
-          callback(data);
-
-          // Reset the term to not include the tokenized portion
-          term = term.substr(i + 1) || '';
-          i = 0;
-        }
-
-        return {
-          term: term
-        };
-      };
-
-      return Tokenizer;
-    });
-
-    S2.define('select2/data/minimumInputLength', [], function () {
-      function MinimumInputLength(decorated, $e, options) {
-        this.minimumInputLength = options.get('minimumInputLength');
-
-        decorated.call(this, $e, options);
-      }
-
-      MinimumInputLength.prototype.query = function (decorated, params, callback) {
-        params.term = params.term || '';
-
-        if (params.term.length < this.minimumInputLength) {
-          this.trigger('results:message', {
-            message: 'inputTooShort',
-            args: {
-              minimum: this.minimumInputLength,
-              input: params.term,
-              params: params
-            }
-          });
-
-          return;
-        }
-
-        decorated.call(this, params, callback);
-      };
-
-      return MinimumInputLength;
-    });
-
-    S2.define('select2/data/maximumInputLength', [], function () {
-      function MaximumInputLength(decorated, $e, options) {
-        this.maximumInputLength = options.get('maximumInputLength');
-
-        decorated.call(this, $e, options);
-      }
-
-      MaximumInputLength.prototype.query = function (decorated, params, callback) {
-        params.term = params.term || '';
-
-        if (this.maximumInputLength > 0 && params.term.length > this.maximumInputLength) {
-          this.trigger('results:message', {
-            message: 'inputTooLong',
-            args: {
-              maximum: this.maximumInputLength,
-              input: params.term,
-              params: params
-            }
-          });
-
-          return;
-        }
-
-        decorated.call(this, params, callback);
-      };
-
-      return MaximumInputLength;
-    });
-
-    S2.define('select2/data/maximumSelectionLength', [], function () {
-      function MaximumSelectionLength(decorated, $e, options) {
-        this.maximumSelectionLength = options.get('maximumSelectionLength');
-
-        decorated.call(this, $e, options);
-      }
-
-      MaximumSelectionLength.prototype.query = function (decorated, params, callback) {
-        var self = this;
-
-        this.current(function (currentData) {
-          var count = currentData != null ? currentData.length : 0;
-          if (self.maximumSelectionLength > 0 && count >= self.maximumSelectionLength) {
-            self.trigger('results:message', {
-              message: 'maximumSelected',
-              args: {
-                maximum: self.maximumSelectionLength
-              }
-            });
-            return;
-          }
-          decorated.call(self, params, callback);
-        });
-      };
-
-      return MaximumSelectionLength;
-    });
-
-    S2.define('select2/dropdown', ['jquery', './utils'], function ($, Utils) {
-      function Dropdown($element, options) {
-        this.$element = $element;
-        this.options = options;
-
-        Dropdown.__super__.constructor.call(this);
-      }
-
-      Utils.Extend(Dropdown, Utils.Observable);
-
-      Dropdown.prototype.render = function () {
-        var $dropdown = $('<span class="select2-dropdown">' + '<span class="select2-results"></span>' + '</span>');
-
-        $dropdown.attr('dir', this.options.get('dir'));
-
-        this.$dropdown = $dropdown;
-
-        return $dropdown;
-      };
-
-      Dropdown.prototype.bind = function () {
-        // Should be implemented in subclasses
-      };
-
-      Dropdown.prototype.position = function ($dropdown, $container) {
-        // Should be implmented in subclasses
-      };
-
-      Dropdown.prototype.destroy = function () {
-        // Remove the dropdown from the DOM
-        this.$dropdown.remove();
-      };
-
-      return Dropdown;
-    });
-
-    S2.define('select2/dropdown/search', ['jquery', '../utils'], function ($, Utils) {
-      function Search() {}
-
-      Search.prototype.render = function (decorated) {
-        var $rendered = decorated.call(this);
-
-        var $search = $('<span class="select2-search select2-search--dropdown">' + '<input class="select2-search__field" type="search" tabindex="-1"' + ' autocomplete="off" autocorrect="off" autocapitalize="off"' + ' spellcheck="false" role="textbox" />' + '</span>');
-
-        this.$searchContainer = $search;
-        this.$search = $search.find('input');
-
-        $rendered.prepend($search);
-
-        return $rendered;
-      };
-
-      Search.prototype.bind = function (decorated, container, $container) {
-        var self = this;
-
-        decorated.call(this, container, $container);
-
-        this.$search.on('keydown', function (evt) {
-          self.trigger('keypress', evt);
-
-          self._keyUpPrevented = evt.isDefaultPrevented();
-        });
-
-        // Workaround for browsers which do not support the `input` event
-        // This will prevent double-triggering of events for browsers which support
-        // both the `keyup` and `input` events.
-        this.$search.on('input', function (evt) {
-          // Unbind the duplicated `keyup` event
-          $(this).off('keyup');
-        });
-
-        this.$search.on('keyup input', function (evt) {
-          self.handleSearch(evt);
-        });
-
-        container.on('open', function () {
-          self.$search.attr('tabindex', 0);
-
-          self.$search.focus();
-
-          window.setTimeout(function () {
-            self.$search.focus();
-          }, 0);
-        });
-
-        container.on('close', function () {
-          self.$search.attr('tabindex', -1);
-
-          self.$search.val('');
-        });
-
-        container.on('focus', function () {
-          if (container.isOpen()) {
-            self.$search.focus();
-          }
-        });
-
-        container.on('results:all', function (params) {
-          if (params.query.term == null || params.query.term === '') {
-            var showSearch = self.showSearch(params);
-
-            if (showSearch) {
-              self.$searchContainer.removeClass('select2-search--hide');
-            } else {
-              self.$searchContainer.addClass('select2-search--hide');
-            }
-          }
-        });
-      };
-
-      Search.prototype.handleSearch = function (evt) {
-        if (!this._keyUpPrevented) {
-          var input = this.$search.val();
-
-          this.trigger('query', {
-            term: input
-          });
-        }
-
-        this._keyUpPrevented = false;
-      };
-
-      Search.prototype.showSearch = function (_, params) {
-        return true;
-      };
-
-      return Search;
-    });
-
-    S2.define('select2/dropdown/hidePlaceholder', [], function () {
-      function HidePlaceholder(decorated, $element, options, dataAdapter) {
-        this.placeholder = this.normalizePlaceholder(options.get('placeholder'));
-
-        decorated.call(this, $element, options, dataAdapter);
-      }
-
-      HidePlaceholder.prototype.append = function (decorated, data) {
-        data.results = this.removePlaceholder(data.results);
-
-        decorated.call(this, data);
-      };
-
-      HidePlaceholder.prototype.normalizePlaceholder = function (_, placeholder) {
-        if (typeof placeholder === 'string') {
-          placeholder = {
-            id: '',
-            text: placeholder
-          };
-        }
-
-        return placeholder;
-      };
-
-      HidePlaceholder.prototype.removePlaceholder = function (_, data) {
-        var modifiedData = data.slice(0);
-
-        for (var d = data.length - 1; d >= 0; d--) {
-          var item = data[d];
-
-          if (this.placeholder.id === item.id) {
-            modifiedData.splice(d, 1);
-          }
-        }
-
-        return modifiedData;
-      };
-
-      return HidePlaceholder;
-    });
-
-    S2.define('select2/dropdown/infiniteScroll', ['jquery'], function ($) {
-      function InfiniteScroll(decorated, $element, options, dataAdapter) {
-        this.lastParams = {};
-
-        decorated.call(this, $element, options, dataAdapter);
-
-        this.$loadingMore = this.createLoadingMore();
-        this.loading = false;
-      }
-
-      InfiniteScroll.prototype.append = function (decorated, data) {
-        this.$loadingMore.remove();
-        this.loading = false;
-
-        decorated.call(this, data);
-
-        if (this.showLoadingMore(data)) {
-          this.$results.append(this.$loadingMore);
-        }
-      };
-
-      InfiniteScroll.prototype.bind = function (decorated, container, $container) {
-        var self = this;
-
-        decorated.call(this, container, $container);
-
-        container.on('query', function (params) {
-          self.lastParams = params;
-          self.loading = true;
-        });
-
-        container.on('query:append', function (params) {
-          self.lastParams = params;
-          self.loading = true;
-        });
-
-        this.$results.on('scroll', function () {
-          var isLoadMoreVisible = $.contains(document.documentElement, self.$loadingMore[0]);
-
-          if (self.loading || !isLoadMoreVisible) {
-            return;
-          }
-
-          var currentOffset = self.$results.offset().top + self.$results.outerHeight(false);
-          var loadingMoreOffset = self.$loadingMore.offset().top + self.$loadingMore.outerHeight(false);
-
-          if (currentOffset + 50 >= loadingMoreOffset) {
-            self.loadMore();
-          }
-        });
-      };
-
-      InfiniteScroll.prototype.loadMore = function () {
-        this.loading = true;
-
-        var params = $.extend({}, { page: 1 }, this.lastParams);
-
-        params.page++;
-
-        this.trigger('query:append', params);
-      };
-
-      InfiniteScroll.prototype.showLoadingMore = function (_, data) {
-        return data.pagination && data.pagination.more;
-      };
-
-      InfiniteScroll.prototype.createLoadingMore = function () {
-        var $option = $('<li ' + 'class="select2-results__option select2-results__option--load-more"' + 'role="treeitem" aria-disabled="true"></li>');
-
-        var message = this.options.get('translations').get('loadingMore');
-
-        $option.html(message(this.lastParams));
-
-        return $option;
-      };
-
-      return InfiniteScroll;
-    });
-
-    S2.define('select2/dropdown/attachBody', ['jquery', '../utils'], function ($, Utils) {
-      function AttachBody(decorated, $element, options) {
-        this.$dropdownParent = options.get('dropdownParent') || $(document.body);
-
-        decorated.call(this, $element, options);
-      }
-
-      AttachBody.prototype.bind = function (decorated, container, $container) {
-        var self = this;
-
-        var setupResultsEvents = false;
-
-        decorated.call(this, container, $container);
-
-        container.on('open', function () {
-          self._showDropdown();
-          self._attachPositioningHandler(container);
-
-          if (!setupResultsEvents) {
-            setupResultsEvents = true;
-
-            container.on('results:all', function () {
-              self._positionDropdown();
-              self._resizeDropdown();
-            });
-
-            container.on('results:append', function () {
-              self._positionDropdown();
-              self._resizeDropdown();
-            });
-          }
-        });
-
-        container.on('close', function () {
-          self._hideDropdown();
-          self._detachPositioningHandler(container);
-        });
-
-        this.$dropdownContainer.on('mousedown', function (evt) {
-          evt.stopPropagation();
-        });
-      };
-
-      AttachBody.prototype.destroy = function (decorated) {
-        decorated.call(this);
-
-        this.$dropdownContainer.remove();
-      };
-
-      AttachBody.prototype.position = function (decorated, $dropdown, $container) {
-        // Clone all of the container classes
-        $dropdown.attr('class', $container.attr('class'));
-
-        $dropdown.removeClass('select2');
-        $dropdown.addClass('select2-container--open');
-
-        $dropdown.css({
-          position: 'absolute',
-          top: -999999
-        });
-
-        this.$container = $container;
-      };
-
-      AttachBody.prototype.render = function (decorated) {
-        var $container = $('<span></span>');
-
-        var $dropdown = decorated.call(this);
-        $container.append($dropdown);
-
-        this.$dropdownContainer = $container;
-
-        return $container;
-      };
-
-      AttachBody.prototype._hideDropdown = function (decorated) {
-        this.$dropdownContainer.detach();
-      };
-
-      AttachBody.prototype._attachPositioningHandler = function (decorated, container) {
-        var self = this;
-
-        var scrollEvent = 'scroll.select2.' + container.id;
-        var resizeEvent = 'resize.select2.' + container.id;
-        var orientationEvent = 'orientationchange.select2.' + container.id;
-
-        var $watchers = this.$container.parents().filter(Utils.hasScroll);
-        $watchers.each(function () {
-          $(this).data('select2-scroll-position', {
-            x: $(this).scrollLeft(),
-            y: $(this).scrollTop()
-          });
-        });
-
-        $watchers.on(scrollEvent, function (ev) {
-          var position = $(this).data('select2-scroll-position');
-          $(this).scrollTop(position.y);
-        });
-
-        $(window).on(scrollEvent + ' ' + resizeEvent + ' ' + orientationEvent, function (e) {
-          self._positionDropdown();
-          self._resizeDropdown();
-        });
-      };
-
-      AttachBody.prototype._detachPositioningHandler = function (decorated, container) {
-        var scrollEvent = 'scroll.select2.' + container.id;
-        var resizeEvent = 'resize.select2.' + container.id;
-        var orientationEvent = 'orientationchange.select2.' + container.id;
-
-        var $watchers = this.$container.parents().filter(Utils.hasScroll);
-        $watchers.off(scrollEvent);
-
-        $(window).off(scrollEvent + ' ' + resizeEvent + ' ' + orientationEvent);
-      };
-
-      AttachBody.prototype._positionDropdown = function () {
-        var $window = $(window);
-
-        var isCurrentlyAbove = this.$dropdown.hasClass('select2-dropdown--above');
-        var isCurrentlyBelow = this.$dropdown.hasClass('select2-dropdown--below');
-
-        var newDirection = null;
-
-        var offset = this.$container.offset();
-
-        offset.bottom = offset.top + this.$container.outerHeight(false);
-
-        var container = {
-          height: this.$container.outerHeight(false)
-        };
-
-        container.top = offset.top;
-        container.bottom = offset.top + container.height;
-
-        var dropdown = {
-          height: this.$dropdown.outerHeight(false)
-        };
-
-        var viewport = {
-          top: $window.scrollTop(),
-          bottom: $window.scrollTop() + $window.height()
-        };
-
-        var enoughRoomAbove = viewport.top < offset.top - dropdown.height;
-        var enoughRoomBelow = viewport.bottom > offset.bottom + dropdown.height;
-
-        var css = {
-          left: offset.left,
-          top: container.bottom
-        };
-
-        // Determine what the parent element is to use for calciulating the offset
-        var $offsetParent = this.$dropdownParent;
-
-        // For statically positoned elements, we need to get the element
-        // that is determining the offset
-        if ($offsetParent.css('position') === 'static') {
-          $offsetParent = $offsetParent.offsetParent();
-        }
-
-        var parentOffset = $offsetParent.offset();
-
-        css.top -= parentOffset.top;
-        css.left -= parentOffset.left;
-
-        if (!isCurrentlyAbove && !isCurrentlyBelow) {
-          newDirection = 'below';
-        }
-
-        if (!enoughRoomBelow && enoughRoomAbove && !isCurrentlyAbove) {
-          newDirection = 'above';
-        } else if (!enoughRoomAbove && enoughRoomBelow && isCurrentlyAbove) {
-          newDirection = 'below';
-        }
-
-        if (newDirection == 'above' || isCurrentlyAbove && newDirection !== 'below') {
-          css.top = container.top - parentOffset.top - dropdown.height;
-        }
-
-        if (newDirection != null) {
-          this.$dropdown.removeClass('select2-dropdown--below select2-dropdown--above').addClass('select2-dropdown--' + newDirection);
-          this.$container.removeClass('select2-container--below select2-container--above').addClass('select2-container--' + newDirection);
-        }
-
-        this.$dropdownContainer.css(css);
-      };
-
-      AttachBody.prototype._resizeDropdown = function () {
-        var css = {
-          width: this.$container.outerWidth(false) + 'px'
-        };
-
-        if (this.options.get('dropdownAutoWidth')) {
-          css.minWidth = css.width;
-          css.position = 'relative';
-          css.width = 'auto';
-        }
-
-        this.$dropdown.css(css);
-      };
-
-      AttachBody.prototype._showDropdown = function (decorated) {
-        this.$dropdownContainer.appendTo(this.$dropdownParent);
-
-        this._positionDropdown();
-        this._resizeDropdown();
-      };
-
-      return AttachBody;
-    });
-
-    S2.define('select2/dropdown/minimumResultsForSearch', [], function () {
-      function countResults(data) {
-        var count = 0;
-
-        for (var d = 0; d < data.length; d++) {
-          var item = data[d];
-
-          if (item.children) {
-            count += countResults(item.children);
-          } else {
-            count++;
-          }
-        }
-
-        return count;
-      }
-
-      function MinimumResultsForSearch(decorated, $element, options, dataAdapter) {
-        this.minimumResultsForSearch = options.get('minimumResultsForSearch');
-
-        if (this.minimumResultsForSearch < 0) {
-          this.minimumResultsForSearch = Infinity;
-        }
-
-        decorated.call(this, $element, options, dataAdapter);
-      }
-
-      MinimumResultsForSearch.prototype.showSearch = function (decorated, params) {
-        if (countResults(params.data.results) < this.minimumResultsForSearch) {
-          return false;
-        }
-
-        return decorated.call(this, params);
-      };
-
-      return MinimumResultsForSearch;
-    });
-
-    S2.define('select2/dropdown/selectOnClose', [], function () {
-      function SelectOnClose() {}
-
-      SelectOnClose.prototype.bind = function (decorated, container, $container) {
-        var self = this;
-
-        decorated.call(this, container, $container);
-
-        container.on('close', function (params) {
-          self._handleSelectOnClose(params);
-        });
-      };
-
-      SelectOnClose.prototype._handleSelectOnClose = function (_, params) {
-        if (params && params.originalSelect2Event != null) {
-          var event = params.originalSelect2Event;
-
-          // Don't select an item if the close event was triggered from a select or
-          // unselect event
-          if (event._type === 'select' || event._type === 'unselect') {
-            return;
-          }
-        }
-
-        var $highlightedResults = this.getHighlightedResults();
-
-        // Only select highlighted results
-        if ($highlightedResults.length < 1) {
-          return;
-        }
-
-        var data = $highlightedResults.data('data');
-
-        // Don't re-select already selected resulte
-        if (data.element != null && data.element.selected || data.element == null && data.selected) {
-          return;
-        }
-
-        this.trigger('select', {
-          data: data
-        });
-      };
-
-      return SelectOnClose;
-    });
-
-    S2.define('select2/dropdown/closeOnSelect', [], function () {
-      function CloseOnSelect() {}
-
-      CloseOnSelect.prototype.bind = function (decorated, container, $container) {
-        var self = this;
-
-        decorated.call(this, container, $container);
-
-        container.on('select', function (evt) {
-          self._selectTriggered(evt);
-        });
-
-        container.on('unselect', function (evt) {
-          self._selectTriggered(evt);
-        });
-      };
-
-      CloseOnSelect.prototype._selectTriggered = function (_, evt) {
-        var originalEvent = evt.originalEvent;
-
-        // Don't close if the control key is being held
-        if (originalEvent && originalEvent.ctrlKey) {
-          return;
-        }
-
-        this.trigger('close', {
-          originalEvent: originalEvent,
-          originalSelect2Event: evt
-        });
-      };
-
-      return CloseOnSelect;
-    });
-
-    S2.define('select2/i18n/en', [], function () {
-      // English
-      return {
-        errorLoading: function errorLoading() {
-          return 'The results could not be loaded.';
-        },
-        inputTooLong: function inputTooLong(args) {
-          var overChars = args.input.length - args.maximum;
-
-          var message = 'Please delete ' + overChars + ' character';
-
-          if (overChars != 1) {
-            message += 's';
-          }
-
-          return message;
-        },
-        inputTooShort: function inputTooShort(args) {
-          var remainingChars = args.minimum - args.input.length;
-
-          var message = 'Please enter ' + remainingChars + ' or more characters';
-
-          return message;
-        },
-        loadingMore: function loadingMore() {
-          return 'Loading more results…';
-        },
-        maximumSelected: function maximumSelected(args) {
-          var message = 'You can only select ' + args.maximum + ' item';
-
-          if (args.maximum != 1) {
-            message += 's';
-          }
-
-          return message;
-        },
-        noResults: function noResults() {
-          return 'No results found';
-        },
-        searching: function searching() {
-          return 'Searching…';
-        }
-      };
-    });
-
-    S2.define('select2/defaults', ['jquery', 'require', './results', './selection/single', './selection/multiple', './selection/placeholder', './selection/allowClear', './selection/search', './selection/eventRelay', './utils', './translation', './diacritics', './data/select', './data/array', './data/ajax', './data/tags', './data/tokenizer', './data/minimumInputLength', './data/maximumInputLength', './data/maximumSelectionLength', './dropdown', './dropdown/search', './dropdown/hidePlaceholder', './dropdown/infiniteScroll', './dropdown/attachBody', './dropdown/minimumResultsForSearch', './dropdown/selectOnClose', './dropdown/closeOnSelect', './i18n/en'], function ($, require, ResultsList, SingleSelection, MultipleSelection, Placeholder, AllowClear, SelectionSearch, EventRelay, Utils, Translation, DIACRITICS, SelectData, ArrayData, AjaxData, Tags, Tokenizer, MinimumInputLength, MaximumInputLength, MaximumSelectionLength, Dropdown, DropdownSearch, HidePlaceholder, InfiniteScroll, AttachBody, MinimumResultsForSearch, SelectOnClose, CloseOnSelect, EnglishTranslation) {
-      function Defaults() {
-        this.reset();
-      }
-
-      Defaults.prototype.apply = function (options) {
-        options = $.extend(true, {}, this.defaults, options);
-
-        if (options.dataAdapter == null) {
-          if (options.ajax != null) {
-            options.dataAdapter = AjaxData;
-          } else if (options.data != null) {
-            options.dataAdapter = ArrayData;
-          } else {
-            options.dataAdapter = SelectData;
-          }
-
-          if (options.minimumInputLength > 0) {
-            options.dataAdapter = Utils.Decorate(options.dataAdapter, MinimumInputLength);
-          }
-
-          if (options.maximumInputLength > 0) {
-            options.dataAdapter = Utils.Decorate(options.dataAdapter, MaximumInputLength);
-          }
-
-          if (options.maximumSelectionLength > 0) {
-            options.dataAdapter = Utils.Decorate(options.dataAdapter, MaximumSelectionLength);
-          }
-
-          if (options.tags) {
-            options.dataAdapter = Utils.Decorate(options.dataAdapter, Tags);
-          }
-
-          if (options.tokenSeparators != null || options.tokenizer != null) {
-            options.dataAdapter = Utils.Decorate(options.dataAdapter, Tokenizer);
-          }
-
-          if (options.query != null) {
-            var Query = require(options.amdBase + 'compat/query');
-
-            options.dataAdapter = Utils.Decorate(options.dataAdapter, Query);
-          }
-
-          if (options.initSelection != null) {
-            var InitSelection = require(options.amdBase + 'compat/initSelection');
-
-            options.dataAdapter = Utils.Decorate(options.dataAdapter, InitSelection);
-          }
-        }
-
-        if (options.resultsAdapter == null) {
-          options.resultsAdapter = ResultsList;
-
-          if (options.ajax != null) {
-            options.resultsAdapter = Utils.Decorate(options.resultsAdapter, InfiniteScroll);
-          }
-
-          if (options.placeholder != null) {
-            options.resultsAdapter = Utils.Decorate(options.resultsAdapter, HidePlaceholder);
-          }
-
-          if (options.selectOnClose) {
-            options.resultsAdapter = Utils.Decorate(options.resultsAdapter, SelectOnClose);
-          }
-        }
-
-        if (options.dropdownAdapter == null) {
-          if (options.multiple) {
-            options.dropdownAdapter = Dropdown;
-          } else {
-            var SearchableDropdown = Utils.Decorate(Dropdown, DropdownSearch);
-
-            options.dropdownAdapter = SearchableDropdown;
-          }
-
-          if (options.minimumResultsForSearch !== 0) {
-            options.dropdownAdapter = Utils.Decorate(options.dropdownAdapter, MinimumResultsForSearch);
-          }
-
-          if (options.closeOnSelect) {
-            options.dropdownAdapter = Utils.Decorate(options.dropdownAdapter, CloseOnSelect);
-          }
-
-          if (options.dropdownCssClass != null || options.dropdownCss != null || options.adaptDropdownCssClass != null) {
-            var DropdownCSS = require(options.amdBase + 'compat/dropdownCss');
-
-            options.dropdownAdapter = Utils.Decorate(options.dropdownAdapter, DropdownCSS);
-          }
-
-          options.dropdownAdapter = Utils.Decorate(options.dropdownAdapter, AttachBody);
-        }
-
-        if (options.selectionAdapter == null) {
-          if (options.multiple) {
-            options.selectionAdapter = MultipleSelection;
-          } else {
-            options.selectionAdapter = SingleSelection;
-          }
-
-          // Add the placeholder mixin if a placeholder was specified
-          if (options.placeholder != null) {
-            options.selectionAdapter = Utils.Decorate(options.selectionAdapter, Placeholder);
-          }
-
-          if (options.allowClear) {
-            options.selectionAdapter = Utils.Decorate(options.selectionAdapter, AllowClear);
-          }
-
-          if (options.multiple) {
-            options.selectionAdapter = Utils.Decorate(options.selectionAdapter, SelectionSearch);
-          }
-
-          if (options.containerCssClass != null || options.containerCss != null || options.adaptContainerCssClass != null) {
-            var ContainerCSS = require(options.amdBase + 'compat/containerCss');
-
-            options.selectionAdapter = Utils.Decorate(options.selectionAdapter, ContainerCSS);
-          }
-
-          options.selectionAdapter = Utils.Decorate(options.selectionAdapter, EventRelay);
-        }
-
-        if (typeof options.language === 'string') {
-          // Check if the language is specified with a region
-          if (options.language.indexOf('-') > 0) {
-            // Extract the region information if it is included
-            var languageParts = options.language.split('-');
-            var baseLanguage = languageParts[0];
-
-            options.language = [options.language, baseLanguage];
-          } else {
-            options.language = [options.language];
-          }
-        }
-
-        if ($.isArray(options.language)) {
-          var languages = new Translation();
-          options.language.push('en');
-
-          var languageNames = options.language;
-
-          for (var l = 0; l < languageNames.length; l++) {
-            var name = languageNames[l];
-            var language = {};
-
-            try {
-              // Try to load it with the original name
-              language = Translation.loadPath(name);
-            } catch (e) {
-              try {
-                // If we couldn't load it, check if it wasn't the full path
-                name = this.defaults.amdLanguageBase + name;
-                language = Translation.loadPath(name);
-              } catch (ex) {
-                // The translation could not be loaded at all. Sometimes this is
-                // because of a configuration problem, other times this can be
-                // because of how Select2 helps load all possible translation files.
-                if (options.debug && window.console && console.warn) {
-                  console.warn('Select2: The language file for "' + name + '" could not be ' + 'automatically loaded. A fallback will be used instead.');
-                }
-
-                continue;
-              }
-            }
-
-            languages.extend(language);
-          }
-
-          options.translations = languages;
-        } else {
-          var baseTranslation = Translation.loadPath(this.defaults.amdLanguageBase + 'en');
-          var customTranslation = new Translation(options.language);
-
-          customTranslation.extend(baseTranslation);
-
-          options.translations = customTranslation;
-        }
-
-        return options;
-      };
-
-      Defaults.prototype.reset = function () {
-        function stripDiacritics(text) {
-          // Used 'uni range + named function' from http://jsperf.com/diacritics/18
-          function match(a) {
-            return DIACRITICS[a] || a;
-          }
-
-          return text.replace(/[^\u0000-\u007E]/g, match);
-        }
-
-        function matcher(params, data) {
-          // Always return the object if there is nothing to compare
-          if ($.trim(params.term) === '') {
-            return data;
-          }
-
-          // Do a recursive check for options with children
-          if (data.children && data.children.length > 0) {
-            // Clone the data object if there are children
-            // This is required as we modify the object to remove any non-matches
-            var match = $.extend(true, {}, data);
-
-            // Check each child of the option
-            for (var c = data.children.length - 1; c >= 0; c--) {
-              var child = data.children[c];
-
-              var matches = matcher(params, child);
-
-              // If there wasn't a match, remove the object in the array
-              if (matches == null) {
-                match.children.splice(c, 1);
-              }
-            }
-
-            // If any children matched, return the new object
-            if (match.children.length > 0) {
-              return match;
-            }
-
-            // If there were no matching children, check just the plain object
-            return matcher(params, match);
-          }
-
-          var original = stripDiacritics(data.text).toUpperCase();
-          var term = stripDiacritics(params.term).toUpperCase();
-
-          // Check if the text contains the term
-          if (original.indexOf(term) > -1) {
-            return data;
-          }
-
-          // If it doesn't contain the term, don't return anything
-          return null;
-        }
-
-        this.defaults = {
-          amdBase: './',
-          amdLanguageBase: './i18n/',
-          closeOnSelect: true,
-          debug: false,
-          dropdownAutoWidth: false,
-          escapeMarkup: Utils.escapeMarkup,
-          language: EnglishTranslation,
-          matcher: matcher,
-          minimumInputLength: 0,
-          maximumInputLength: 0,
-          maximumSelectionLength: 0,
-          minimumResultsForSearch: 0,
-          selectOnClose: false,
-          sorter: function sorter(data) {
-            return data;
-          },
-          templateResult: function templateResult(result) {
-            return result.text;
-          },
-          templateSelection: function templateSelection(selection) {
-            return selection.text;
-          },
-          theme: 'default',
-          width: 'resolve'
-        };
-      };
-
-      Defaults.prototype.set = function (key, value) {
-        var camelKey = $.camelCase(key);
-
-        var data = {};
-        data[camelKey] = value;
-
-        var convertedData = Utils._convertData(data);
-
-        $.extend(this.defaults, convertedData);
-      };
-
-      var defaults = new Defaults();
-
-      return defaults;
-    });
-
-    S2.define('select2/options', ['require', 'jquery', './defaults', './utils'], function (require, $, Defaults, Utils) {
-      function Options(options, $element) {
-        this.options = options;
-
-        if ($element != null) {
-          this.fromElement($element);
-        }
-
-        this.options = Defaults.apply(this.options);
-
-        if ($element && $element.is('input')) {
-          var InputCompat = require(this.get('amdBase') + 'compat/inputData');
-
-          this.options.dataAdapter = Utils.Decorate(this.options.dataAdapter, InputCompat);
-        }
-      }
-
-      Options.prototype.fromElement = function ($e) {
-        var excludedData = ['select2'];
-
-        if (this.options.multiple == null) {
-          this.options.multiple = $e.prop('multiple');
-        }
-
-        if (this.options.disabled == null) {
-          this.options.disabled = $e.prop('disabled');
-        }
-
-        if (this.options.language == null) {
-          if ($e.prop('lang')) {
-            this.options.language = $e.prop('lang').toLowerCase();
-          } else if ($e.closest('[lang]').prop('lang')) {
-            this.options.language = $e.closest('[lang]').prop('lang');
-          }
-        }
-
-        if (this.options.dir == null) {
-          if ($e.prop('dir')) {
-            this.options.dir = $e.prop('dir');
-          } else if ($e.closest('[dir]').prop('dir')) {
-            this.options.dir = $e.closest('[dir]').prop('dir');
-          } else {
-            this.options.dir = 'ltr';
-          }
-        }
-
-        $e.prop('disabled', this.options.disabled);
-        $e.prop('multiple', this.options.multiple);
-
-        if ($e.data('select2Tags')) {
-          if (this.options.debug && window.console && console.warn) {
-            console.warn('Select2: The `data-select2-tags` attribute has been changed to ' + 'use the `data-data` and `data-tags="true"` attributes and will be ' + 'removed in future versions of Select2.');
-          }
-
-          $e.data('data', $e.data('select2Tags'));
-          $e.data('tags', true);
-        }
-
-        if ($e.data('ajaxUrl')) {
-          if (this.options.debug && window.console && console.warn) {
-            console.warn('Select2: The `data-ajax-url` attribute has been changed to ' + '`data-ajax--url` and support for the old attribute will be removed' + ' in future versions of Select2.');
-          }
-
-          $e.attr('ajax--url', $e.data('ajaxUrl'));
-          $e.data('ajax--url', $e.data('ajaxUrl'));
-        }
-
-        var dataset = {};
-
-        // Prefer the element's `dataset` attribute if it exists
-        // jQuery 1.x does not correctly handle data attributes with multiple dashes
-        if ($.fn.jquery && $.fn.jquery.substr(0, 2) == '1.' && $e[0].dataset) {
-          dataset = $.extend(true, {}, $e[0].dataset, $e.data());
-        } else {
-          dataset = $e.data();
-        }
-
-        var data = $.extend(true, {}, dataset);
-
-        data = Utils._convertData(data);
-
-        for (var key in data) {
-          if ($.inArray(key, excludedData) > -1) {
-            continue;
-          }
-
-          if ($.isPlainObject(this.options[key])) {
-            $.extend(this.options[key], data[key]);
-          } else {
-            this.options[key] = data[key];
-          }
-        }
-
-        return this;
-      };
-
-      Options.prototype.get = function (key) {
-        return this.options[key];
-      };
-
-      Options.prototype.set = function (key, val) {
-        this.options[key] = val;
-      };
-
-      return Options;
-    });
-
-    S2.define('select2/core', ['jquery', './options', './utils', './keys'], function ($, Options, Utils, KEYS) {
-      var Select2 = function Select2($element, options) {
-        if ($element.data('select2') != null) {
-          $element.data('select2').destroy();
-        }
-
-        this.$element = $element;
-
-        this.id = this._generateId($element);
-
-        options = options || {};
-
-        this.options = new Options(options, $element);
-
-        Select2.__super__.constructor.call(this);
-
-        // Set up the tabindex
-
-        var tabindex = $element.attr('tabindex') || 0;
-        $element.data('old-tabindex', tabindex);
-        $element.attr('tabindex', '-1');
-
-        // Set up containers and adapters
-
-        var DataAdapter = this.options.get('dataAdapter');
-        this.dataAdapter = new DataAdapter($element, this.options);
-
-        var $container = this.render();
-
-        this._placeContainer($container);
-
-        var SelectionAdapter = this.options.get('selectionAdapter');
-        this.selection = new SelectionAdapter($element, this.options);
-        this.$selection = this.selection.render();
-
-        this.selection.position(this.$selection, $container);
-
-        var DropdownAdapter = this.options.get('dropdownAdapter');
-        this.dropdown = new DropdownAdapter($element, this.options);
-        this.$dropdown = this.dropdown.render();
-
-        this.dropdown.position(this.$dropdown, $container);
-
-        var ResultsAdapter = this.options.get('resultsAdapter');
-        this.results = new ResultsAdapter($element, this.options, this.dataAdapter);
-        this.$results = this.results.render();
-
-        this.results.position(this.$results, this.$dropdown);
-
-        // Bind events
-
-        var self = this;
-
-        // Bind the container to all of the adapters
-        this._bindAdapters();
-
-        // Register any DOM event handlers
-        this._registerDomEvents();
-
-        // Register any internal event handlers
-        this._registerDataEvents();
-        this._registerSelectionEvents();
-        this._registerDropdownEvents();
-        this._registerResultsEvents();
-        this._registerEvents();
-
-        // Set the initial state
-        this.dataAdapter.current(function (initialData) {
-          self.trigger('selection:update', {
-            data: initialData
-          });
-        });
-
-        // Hide the original select
-        $element.addClass('select2-hidden-accessible');
-        $element.attr('aria-hidden', 'true');
-
-        // Synchronize any monitored attributes
-        this._syncAttributes();
-
-        $element.data('select2', this);
-      };
-
-      Utils.Extend(Select2, Utils.Observable);
-
-      Select2.prototype._generateId = function ($element) {
-        var id = '';
-
-        if ($element.attr('id') != null) {
-          id = $element.attr('id');
-        } else if ($element.attr('name') != null) {
-          id = $element.attr('name') + '-' + Utils.generateChars(2);
-        } else {
-          id = Utils.generateChars(4);
-        }
-
-        id = id.replace(/(:|\.|\[|\]|,)/g, '');
-        id = 'select2-' + id;
-
-        return id;
-      };
-
-      Select2.prototype._placeContainer = function ($container) {
-        $container.insertAfter(this.$element);
-
-        var width = this._resolveWidth(this.$element, this.options.get('width'));
-
-        if (width != null) {
-          $container.css('width', width);
-        }
-      };
-
-      Select2.prototype._resolveWidth = function ($element, method) {
-        var WIDTH = /^width:(([-+]?([0-9]*\.)?[0-9]+)(px|em|ex|%|in|cm|mm|pt|pc))/i;
-
-        if (method == 'resolve') {
-          var styleWidth = this._resolveWidth($element, 'style');
-
-          if (styleWidth != null) {
-            return styleWidth;
-          }
-
-          return this._resolveWidth($element, 'element');
-        }
-
-        if (method == 'element') {
-          var elementWidth = $element.outerWidth(false);
-
-          if (elementWidth <= 0) {
-            return 'auto';
-          }
-
-          return elementWidth + 'px';
-        }
-
-        if (method == 'style') {
-          var style = $element.attr('style');
-
-          if (typeof style !== 'string') {
-            return null;
-          }
-
-          var attrs = style.split(';');
-
-          for (var i = 0, l = attrs.length; i < l; i = i + 1) {
-            var attr = attrs[i].replace(/\s/g, '');
-            var matches = attr.match(WIDTH);
-
-            if (matches !== null && matches.length >= 1) {
-              return matches[1];
-            }
-          }
-
-          return null;
-        }
-
-        return method;
-      };
-
-      Select2.prototype._bindAdapters = function () {
-        this.dataAdapter.bind(this, this.$container);
-        this.selection.bind(this, this.$container);
-
-        this.dropdown.bind(this, this.$container);
-        this.results.bind(this, this.$container);
-      };
-
-      Select2.prototype._registerDomEvents = function () {
-        var self = this;
-
-        this.$element.on('change.select2', function () {
-          self.dataAdapter.current(function (data) {
-            self.trigger('selection:update', {
-              data: data
-            });
-          });
-        });
-
-        this.$element.on('focus.select2', function (evt) {
-          self.trigger('focus', evt);
-        });
-
-        this._syncA = Utils.bind(this._syncAttributes, this);
-        this._syncS = Utils.bind(this._syncSubtree, this);
-
-        if (this.$element[0].attachEvent) {
-          this.$element[0].attachEvent('onpropertychange', this._syncA);
-        }
-
-        var observer = window.MutationObserver || window.WebKitMutationObserver || window.MozMutationObserver;
-
-        if (observer != null) {
-          this._observer = new observer(function (mutations) {
-            $.each(mutations, self._syncA);
-            $.each(mutations, self._syncS);
-          });
-          this._observer.observe(this.$element[0], {
-            attributes: true,
-            childList: true,
-            subtree: false
-          });
-        } else if (this.$element[0].addEventListener) {
-          this.$element[0].addEventListener('DOMAttrModified', self._syncA, false);
-          this.$element[0].addEventListener('DOMNodeInserted', self._syncS, false);
-          this.$element[0].addEventListener('DOMNodeRemoved', self._syncS, false);
-        }
-      };
-
-      Select2.prototype._registerDataEvents = function () {
-        var self = this;
-
-        this.dataAdapter.on('*', function (name, params) {
-          self.trigger(name, params);
-        });
-      };
-
-      Select2.prototype._registerSelectionEvents = function () {
-        var self = this;
-        var nonRelayEvents = ['toggle', 'focus'];
-
-        this.selection.on('toggle', function () {
-          self.toggleDropdown();
-        });
-
-        this.selection.on('focus', function (params) {
-          self.focus(params);
-        });
-
-        this.selection.on('*', function (name, params) {
-          if ($.inArray(name, nonRelayEvents) !== -1) {
-            return;
-          }
-
-          self.trigger(name, params);
-        });
-      };
-
-      Select2.prototype._registerDropdownEvents = function () {
-        var self = this;
-
-        this.dropdown.on('*', function (name, params) {
-          self.trigger(name, params);
-        });
-      };
-
-      Select2.prototype._registerResultsEvents = function () {
-        var self = this;
-
-        this.results.on('*', function (name, params) {
-          self.trigger(name, params);
-        });
-      };
-
-      Select2.prototype._registerEvents = function () {
-        var self = this;
-
-        this.on('open', function () {
-          self.$container.addClass('select2-container--open');
-        });
-
-        this.on('close', function () {
-          self.$container.removeClass('select2-container--open');
-        });
-
-        this.on('enable', function () {
-          self.$container.removeClass('select2-container--disabled');
-        });
-
-        this.on('disable', function () {
-          self.$container.addClass('select2-container--disabled');
-        });
-
-        this.on('blur', function () {
-          self.$container.removeClass('select2-container--focus');
-        });
-
-        this.on('query', function (params) {
-          if (!self.isOpen()) {
-            self.trigger('open', {});
-          }
-
-          this.dataAdapter.query(params, function (data) {
-            self.trigger('results:all', {
-              data: data,
-              query: params
-            });
-          });
-        });
-
-        this.on('query:append', function (params) {
-          this.dataAdapter.query(params, function (data) {
-            self.trigger('results:append', {
-              data: data,
-              query: params
-            });
-          });
-        });
-
-        this.on('keypress', function (evt) {
-          var key = evt.which;
-
-          if (self.isOpen()) {
-            if (key === KEYS.ESC || key === KEYS.TAB || key === KEYS.UP && evt.altKey) {
-              self.close();
-
-              evt.preventDefault();
-            } else if (key === KEYS.ENTER) {
-              self.trigger('results:select', {});
-
-              evt.preventDefault();
-            } else if (key === KEYS.SPACE && evt.ctrlKey) {
-              self.trigger('results:toggle', {});
-
-              evt.preventDefault();
-            } else if (key === KEYS.UP) {
-              self.trigger('results:previous', {});
-
-              evt.preventDefault();
-            } else if (key === KEYS.DOWN) {
-              self.trigger('results:next', {});
-
-              evt.preventDefault();
-            }
-          } else {
-            if (key === KEYS.ENTER || key === KEYS.SPACE || key === KEYS.DOWN && evt.altKey) {
-              self.open();
-
-              evt.preventDefault();
-            }
-          }
-        });
-      };
-
-      Select2.prototype._syncAttributes = function () {
-        this.options.set('disabled', this.$element.prop('disabled'));
-
-        if (this.options.get('disabled')) {
-          if (this.isOpen()) {
-            this.close();
-          }
-
-          this.trigger('disable', {});
-        } else {
-          this.trigger('enable', {});
-        }
-      };
-
-      Select2.prototype._syncSubtree = function (evt, mutations) {
-        var changed = false;
-        var self = this;
-
-        // Ignore any mutation events raised for elements that aren't options or
-        // optgroups. This handles the case when the select element is destroyed
-        if (evt && evt.target && evt.target.nodeName !== 'OPTION' && evt.target.nodeName !== 'OPTGROUP') {
-          return;
-        }
-
-        if (!mutations) {
-          // If mutation events aren't supported, then we can only assume that the
-          // change affected the selections
-          changed = true;
-        } else if (mutations.addedNodes && mutations.addedNodes.length > 0) {
-          for (var n = 0; n < mutations.addedNodes.length; n++) {
-            var node = mutations.addedNodes[n];
-
-            if (node.selected) {
-              changed = true;
-            }
-          }
-        } else if (mutations.removedNodes && mutations.removedNodes.length > 0) {
-          changed = true;
-        }
-
-        // Only re-pull the data if we think there is a change
-        if (changed) {
-          this.dataAdapter.current(function (currentData) {
-            self.trigger('selection:update', {
-              data: currentData
-            });
-          });
-        }
-      };
-
-      /**
-       * Override the trigger method to automatically trigger pre-events when
-       * there are events that can be prevented.
-       */
-      Select2.prototype.trigger = function (name, args) {
-        var actualTrigger = Select2.__super__.trigger;
-        var preTriggerMap = {
-          'open': 'opening',
-          'close': 'closing',
-          'select': 'selecting',
-          'unselect': 'unselecting'
-        };
-
-        if (args === undefined) {
-          args = {};
-        }
-
-        if (name in preTriggerMap) {
-          var preTriggerName = preTriggerMap[name];
-          var preTriggerArgs = {
-            prevented: false,
-            name: name,
-            args: args
-          };
-
-          actualTrigger.call(this, preTriggerName, preTriggerArgs);
-
-          if (preTriggerArgs.prevented) {
-            args.prevented = true;
-
-            return;
-          }
-        }
-
-        actualTrigger.call(this, name, args);
-      };
-
-      Select2.prototype.toggleDropdown = function () {
-        if (this.options.get('disabled')) {
-          return;
-        }
-
-        if (this.isOpen()) {
-          this.close();
-        } else {
-          this.open();
-        }
-      };
-
-      Select2.prototype.open = function () {
-        if (this.isOpen()) {
-          return;
-        }
-
-        this.trigger('query', {});
-      };
-
-      Select2.prototype.close = function () {
-        if (!this.isOpen()) {
-          return;
-        }
-
-        this.trigger('close', {});
-      };
-
-      Select2.prototype.isOpen = function () {
-        return this.$container.hasClass('select2-container--open');
-      };
-
-      Select2.prototype.hasFocus = function () {
-        return this.$container.hasClass('select2-container--focus');
-      };
-
-      Select2.prototype.focus = function (data) {
-        // No need to re-trigger focus events if we are already focused
-        if (this.hasFocus()) {
-          return;
-        }
-
-        this.$container.addClass('select2-container--focus');
-        this.trigger('focus', {});
-      };
-
-      Select2.prototype.enable = function (args) {
-        if (this.options.get('debug') && window.console && console.warn) {
-          console.warn('Select2: The `select2("enable")` method has been deprecated and will' + ' be removed in later Select2 versions. Use $element.prop("disabled")' + ' instead.');
-        }
-
-        if (args == null || args.length === 0) {
-          args = [true];
-        }
-
-        var disabled = !args[0];
-
-        this.$element.prop('disabled', disabled);
-      };
-
-      Select2.prototype.data = function () {
-        if (this.options.get('debug') && arguments.length > 0 && window.console && console.warn) {
-          console.warn('Select2: Data can no longer be set using `select2("data")`. You ' + 'should consider setting the value instead using `$element.val()`.');
-        }
-
-        var data = [];
-
-        this.dataAdapter.current(function (currentData) {
-          data = currentData;
-        });
-
-        return data;
-      };
-
-      Select2.prototype.val = function (args) {
-        if (this.options.get('debug') && window.console && console.warn) {
-          console.warn('Select2: The `select2("val")` method has been deprecated and will be' + ' removed in later Select2 versions. Use $element.val() instead.');
-        }
-
-        if (args == null || args.length === 0) {
-          return this.$element.val();
-        }
-
-        var newVal = args[0];
-
-        if ($.isArray(newVal)) {
-          newVal = $.map(newVal, function (obj) {
-            return obj.toString();
-          });
-        }
-
-        this.$element.val(newVal).trigger('change');
-      };
-
-      Select2.prototype.destroy = function () {
-        this.$container.remove();
-
-        if (this.$element[0].detachEvent) {
-          this.$element[0].detachEvent('onpropertychange', this._syncA);
-        }
-
-        if (this._observer != null) {
-          this._observer.disconnect();
-          this._observer = null;
-        } else if (this.$element[0].removeEventListener) {
-          this.$element[0].removeEventListener('DOMAttrModified', this._syncA, false);
-          this.$element[0].removeEventListener('DOMNodeInserted', this._syncS, false);
-          this.$element[0].removeEventListener('DOMNodeRemoved', this._syncS, false);
-        }
-
-        this._syncA = null;
-        this._syncS = null;
-
-        this.$element.off('.select2');
-        this.$element.attr('tabindex', this.$element.data('old-tabindex'));
-
-        this.$element.removeClass('select2-hidden-accessible');
-        this.$element.attr('aria-hidden', 'false');
-        this.$element.removeData('select2');
-
-        this.dataAdapter.destroy();
-        this.selection.destroy();
-        this.dropdown.destroy();
-        this.results.destroy();
-
-        this.dataAdapter = null;
-        this.selection = null;
-        this.dropdown = null;
-        this.results = null;
-      };
-
-      Select2.prototype.render = function () {
-        var $container = $('<span class="select2 select2-container">' + '<span class="selection"></span>' + '<span class="dropdown-wrapper" aria-hidden="true"></span>' + '</span>');
-
-        $container.attr('dir', this.options.get('dir'));
-
-        this.$container = $container;
-
-        this.$container.addClass('select2-container--' + this.options.get('theme'));
-
-        $container.data('element', this.$element);
-
-        return $container;
-      };
-
-      return Select2;
-    });
-
-    S2.define('select2/compat/utils', ['jquery'], function ($) {
-      function syncCssClasses($dest, $src, adapter) {
-        var classes,
-            replacements = [],
-            adapted;
-
-        classes = $.trim($dest.attr('class'));
-
-        if (classes) {
-          classes = '' + classes; // for IE which returns object
-
-          $(classes.split(/\s+/)).each(function () {
-            // Save all Select2 classes
-            if (this.indexOf('select2-') === 0) {
-              replacements.push(this);
-            }
-          });
-        }
-
-        classes = $.trim($src.attr('class'));
-
-        if (classes) {
-          classes = '' + classes; // for IE which returns object
-
-          $(classes.split(/\s+/)).each(function () {
-            // Only adapt non-Select2 classes
-            if (this.indexOf('select2-') !== 0) {
-              adapted = adapter(this);
-
-              if (adapted != null) {
-                replacements.push(adapted);
-              }
-            }
-          });
-        }
-
-        $dest.attr('class', replacements.join(' '));
-      }
-
-      return {
-        syncCssClasses: syncCssClasses
-      };
-    });
-
-    S2.define('select2/compat/containerCss', ['jquery', './utils'], function ($, CompatUtils) {
-      // No-op CSS adapter that discards all classes by default
-      function _containerAdapter(clazz) {
-        return null;
-      }
-
-      function ContainerCSS() {}
-
-      ContainerCSS.prototype.render = function (decorated) {
-        var $container = decorated.call(this);
-
-        var containerCssClass = this.options.get('containerCssClass') || '';
-
-        if ($.isFunction(containerCssClass)) {
-          containerCssClass = containerCssClass(this.$element);
-        }
-
-        var containerCssAdapter = this.options.get('adaptContainerCssClass');
-        containerCssAdapter = containerCssAdapter || _containerAdapter;
-
-        if (containerCssClass.indexOf(':all:') !== -1) {
-          containerCssClass = containerCssClass.replace(':all:', '');
-
-          var _cssAdapter = containerCssAdapter;
-
-          containerCssAdapter = function containerCssAdapter(clazz) {
-            var adapted = _cssAdapter(clazz);
-
-            if (adapted != null) {
-              // Append the old one along with the adapted one
-              return adapted + ' ' + clazz;
-            }
-
-            return clazz;
-          };
-        }
-
-        var containerCss = this.options.get('containerCss') || {};
-
-        if ($.isFunction(containerCss)) {
-          containerCss = containerCss(this.$element);
-        }
-
-        CompatUtils.syncCssClasses($container, this.$element, containerCssAdapter);
-
-        $container.css(containerCss);
-        $container.addClass(containerCssClass);
-
-        return $container;
-      };
-
-      return ContainerCSS;
-    });
-
-    S2.define('select2/compat/dropdownCss', ['jquery', './utils'], function ($, CompatUtils) {
-      // No-op CSS adapter that discards all classes by default
-      function _dropdownAdapter(clazz) {
-        return null;
-      }
-
-      function DropdownCSS() {}
-
-      DropdownCSS.prototype.render = function (decorated) {
-        var $dropdown = decorated.call(this);
-
-        var dropdownCssClass = this.options.get('dropdownCssClass') || '';
-
-        if ($.isFunction(dropdownCssClass)) {
-          dropdownCssClass = dropdownCssClass(this.$element);
-        }
-
-        var dropdownCssAdapter = this.options.get('adaptDropdownCssClass');
-        dropdownCssAdapter = dropdownCssAdapter || _dropdownAdapter;
-
-        if (dropdownCssClass.indexOf(':all:') !== -1) {
-          dropdownCssClass = dropdownCssClass.replace(':all:', '');
-
-          var _cssAdapter = dropdownCssAdapter;
-
-          dropdownCssAdapter = function dropdownCssAdapter(clazz) {
-            var adapted = _cssAdapter(clazz);
-
-            if (adapted != null) {
-              // Append the old one along with the adapted one
-              return adapted + ' ' + clazz;
-            }
-
-            return clazz;
-          };
-        }
-
-        var dropdownCss = this.options.get('dropdownCss') || {};
-
-        if ($.isFunction(dropdownCss)) {
-          dropdownCss = dropdownCss(this.$element);
-        }
-
-        CompatUtils.syncCssClasses($dropdown, this.$element, dropdownCssAdapter);
-
-        $dropdown.css(dropdownCss);
-        $dropdown.addClass(dropdownCssClass);
-
-        return $dropdown;
-      };
-
-      return DropdownCSS;
-    });
-
-    S2.define('select2/compat/initSelection', ['jquery'], function ($) {
-      function InitSelection(decorated, $element, options) {
-        if (options.get('debug') && window.console && console.warn) {
-          console.warn('Select2: The `initSelection` option has been deprecated in favor' + ' of a custom data adapter that overrides the `current` method. ' + 'This method is now called multiple times instead of a single ' + 'time when the instance is initialized. Support will be removed ' + 'for the `initSelection` option in future versions of Select2');
-        }
-
-        this.initSelection = options.get('initSelection');
-        this._isInitialized = false;
-
-        decorated.call(this, $element, options);
-      }
-
-      InitSelection.prototype.current = function (decorated, callback) {
-        var self = this;
-
-        if (this._isInitialized) {
-          decorated.call(this, callback);
-
-          return;
-        }
-
-        this.initSelection.call(null, this.$element, function (data) {
-          self._isInitialized = true;
-
-          if (!$.isArray(data)) {
-            data = [data];
-          }
-
-          callback(data);
-        });
-      };
-
-      return InitSelection;
-    });
-
-    S2.define('select2/compat/inputData', ['jquery'], function ($) {
-      function InputData(decorated, $element, options) {
-        this._currentData = [];
-        this._valueSeparator = options.get('valueSeparator') || ',';
-
-        if ($element.prop('type') === 'hidden') {
-          if (options.get('debug') && console && console.warn) {
-            console.warn('Select2: Using a hidden input with Select2 is no longer ' + 'supported and may stop working in the future. It is recommended ' + 'to use a `<select>` element instead.');
-          }
-        }
-
-        decorated.call(this, $element, options);
-      }
-
-      InputData.prototype.current = function (_, callback) {
-        function getSelected(data, selectedIds) {
-          var selected = [];
-
-          if (data.selected || $.inArray(data.id, selectedIds) !== -1) {
-            data.selected = true;
-            selected.push(data);
-          } else {
-            data.selected = false;
-          }
-
-          if (data.children) {
-            selected.push.apply(selected, getSelected(data.children, selectedIds));
-          }
-
-          return selected;
-        }
-
-        var selected = [];
-
-        for (var d = 0; d < this._currentData.length; d++) {
-          var data = this._currentData[d];
-
-          selected.push.apply(selected, getSelected(data, this.$element.val().split(this._valueSeparator)));
-        }
-
-        callback(selected);
-      };
-
-      InputData.prototype.select = function (_, data) {
-        if (!this.options.get('multiple')) {
-          this.current(function (allData) {
-            $.map(allData, function (data) {
-              data.selected = false;
-            });
-          });
-
-          this.$element.val(data.id);
-          this.$element.trigger('change');
-        } else {
-          var value = this.$element.val();
-          value += this._valueSeparator + data.id;
-
-          this.$element.val(value);
-          this.$element.trigger('change');
-        }
-      };
-
-      InputData.prototype.unselect = function (_, data) {
-        var self = this;
-
-        data.selected = false;
-
-        this.current(function (allData) {
-          var values = [];
-
-          for (var d = 0; d < allData.length; d++) {
-            var item = allData[d];
-
-            if (data.id == item.id) {
-              continue;
-            }
-
-            values.push(item.id);
-          }
-
-          self.$element.val(values.join(self._valueSeparator));
-          self.$element.trigger('change');
-        });
-      };
-
-      InputData.prototype.query = function (_, params, callback) {
-        var results = [];
-
-        for (var d = 0; d < this._currentData.length; d++) {
-          var data = this._currentData[d];
-
-          var matches = this.matches(params, data);
-
-          if (matches !== null) {
-            results.push(matches);
-          }
-        }
-
-        callback({
-          results: results
-        });
-      };
-
-      InputData.prototype.addOptions = function (_, $options) {
-        var options = $.map($options, function ($option) {
-          return $.data($option[0], 'data');
-        });
-
-        this._currentData.push.apply(this._currentData, options);
-      };
-
-      return InputData;
-    });
-
-    S2.define('select2/compat/matcher', ['jquery'], function ($) {
-      function oldMatcher(matcher) {
-        function wrappedMatcher(params, data) {
-          var match = $.extend(true, {}, data);
-
-          if (params.term == null || $.trim(params.term) === '') {
-            return match;
-          }
-
-          if (data.children) {
-            for (var c = data.children.length - 1; c >= 0; c--) {
-              var child = data.children[c];
-
-              // Check if the child object matches
-              // The old matcher returned a boolean true or false
-              var doesMatch = matcher(params.term, child.text, child);
-
-              // If the child didn't match, pop it off
-              if (!doesMatch) {
-                match.children.splice(c, 1);
-              }
-            }
-
-            if (match.children.length > 0) {
-              return match;
-            }
-          }
-
-          if (matcher(params.term, data.text, data)) {
-            return match;
-          }
-
-          return null;
-        }
-
-        return wrappedMatcher;
-      }
-
-      return oldMatcher;
-    });
-
-    S2.define('select2/compat/query', [], function () {
-      function Query(decorated, $element, options) {
-        if (options.get('debug') && window.console && console.warn) {
-          console.warn('Select2: The `query` option has been deprecated in favor of a ' + 'custom data adapter that overrides the `query` method. Support ' + 'will be removed for the `query` option in future versions of ' + 'Select2.');
-        }
-
-        decorated.call(this, $element, options);
-      }
-
-      Query.prototype.query = function (_, params, callback) {
-        params.callback = callback;
-
-        var query = this.options.get('query');
-
-        query.call(null, params);
-      };
-
-      return Query;
-    });
-
-    S2.define('select2/dropdown/attachContainer', [], function () {
-      function AttachContainer(decorated, $element, options) {
-        decorated.call(this, $element, options);
-      }
-
-      AttachContainer.prototype.position = function (decorated, $dropdown, $container) {
-        var $dropdownContainer = $container.find('.dropdown-wrapper');
-        $dropdownContainer.append($dropdown);
-
-        $dropdown.addClass('select2-dropdown--below');
-        $container.addClass('select2-container--below');
-      };
-
-      return AttachContainer;
-    });
-
-    S2.define('select2/dropdown/stopPropagation', [], function () {
-      function StopPropagation() {}
-
-      StopPropagation.prototype.bind = function (decorated, container, $container) {
-        decorated.call(this, container, $container);
-
-        var stoppedEvents = ['blur', 'change', 'click', 'dblclick', 'focus', 'focusin', 'focusout', 'input', 'keydown', 'keyup', 'keypress', 'mousedown', 'mouseenter', 'mouseleave', 'mousemove', 'mouseover', 'mouseup', 'search', 'touchend', 'touchstart'];
-
-        this.$dropdown.on(stoppedEvents.join(' '), function (evt) {
-          evt.stopPropagation();
-        });
-      };
-
-      return StopPropagation;
-    });
-
-    S2.define('select2/selection/stopPropagation', [], function () {
-      function StopPropagation() {}
-
-      StopPropagation.prototype.bind = function (decorated, container, $container) {
-        decorated.call(this, container, $container);
-
-        var stoppedEvents = ['blur', 'change', 'click', 'dblclick', 'focus', 'focusin', 'focusout', 'input', 'keydown', 'keyup', 'keypress', 'mousedown', 'mouseenter', 'mouseleave', 'mousemove', 'mouseover', 'mouseup', 'search', 'touchend', 'touchstart'];
-
-        this.$selection.on(stoppedEvents.join(' '), function (evt) {
-          evt.stopPropagation();
-        });
-      };
-
-      return StopPropagation;
-    });
-
-    /*!
-     * jQuery Mousewheel 3.1.13
-     *
-     * Copyright jQuery Foundation and other contributors
-     * Released under the MIT license
-     * http://jquery.org/license
-     */
-
-    (function (factory) {
-      if (typeof S2.define === 'function' && S2.define.amd) {
-        // AMD. Register as an anonymous module.
-        S2.define('jquery-mousewheel', ['jquery'], factory);
-      } else if ((typeof exports === 'undefined' ? 'undefined' : _typeof(exports)) === 'object') {
-        // Node/CommonJS style for Browserify
-        module.exports = factory;
-      } else {
-        // Browser globals
-        factory(jQuery);
-      }
-    })(function ($) {
-
-      var toFix = ['wheel', 'mousewheel', 'DOMMouseScroll', 'MozMousePixelScroll'],
-          toBind = 'onwheel' in document || document.documentMode >= 9 ? ['wheel'] : ['mousewheel', 'DomMouseScroll', 'MozMousePixelScroll'],
-          slice = Array.prototype.slice,
-          nullLowestDeltaTimeout,
-          lowestDelta;
-
-      if ($.event.fixHooks) {
-        for (var i = toFix.length; i;) {
-          $.event.fixHooks[toFix[--i]] = $.event.mouseHooks;
-        }
-      }
-
-      var special = $.event.special.mousewheel = {
-        version: '3.1.12',
-
-        setup: function setup() {
-          if (this.addEventListener) {
-            for (var i = toBind.length; i;) {
-              this.addEventListener(toBind[--i], handler, false);
-            }
-          } else {
-            this.onmousewheel = handler;
-          }
-          // Store the line height and page height for this particular element
-          $.data(this, 'mousewheel-line-height', special.getLineHeight(this));
-          $.data(this, 'mousewheel-page-height', special.getPageHeight(this));
-        },
-
-        teardown: function teardown() {
-          if (this.removeEventListener) {
-            for (var i = toBind.length; i;) {
-              this.removeEventListener(toBind[--i], handler, false);
-            }
-          } else {
-            this.onmousewheel = null;
-          }
-          // Clean up the data we added to the element
-          $.removeData(this, 'mousewheel-line-height');
-          $.removeData(this, 'mousewheel-page-height');
-        },
-
-        getLineHeight: function getLineHeight(elem) {
-          var $elem = $(elem),
-              $parent = $elem['offsetParent' in $.fn ? 'offsetParent' : 'parent']();
-          if (!$parent.length) {
-            $parent = $('body');
-          }
-          return parseInt($parent.css('fontSize'), 10) || parseInt($elem.css('fontSize'), 10) || 16;
-        },
-
-        getPageHeight: function getPageHeight(elem) {
-          return $(elem).height();
-        },
-
-        settings: {
-          adjustOldDeltas: true, // see shouldAdjustOldDeltas() below
-          normalizeOffset: true // calls getBoundingClientRect for each event
-        }
-      };
-
-      $.fn.extend({
-        mousewheel: function mousewheel(fn) {
-          return fn ? this.bind('mousewheel', fn) : this.trigger('mousewheel');
-        },
-
-        unmousewheel: function unmousewheel(fn) {
-          return this.unbind('mousewheel', fn);
-        }
-      });
-
-      function handler(event) {
-        var orgEvent = event || window.event,
-            args = slice.call(arguments, 1),
-            delta = 0,
-            deltaX = 0,
-            deltaY = 0,
-            absDelta = 0,
-            offsetX = 0,
-            offsetY = 0;
-        event = $.event.fix(orgEvent);
-        event.type = 'mousewheel';
-
-        // Old school scrollwheel delta
-        if ('detail' in orgEvent) {
-          deltaY = orgEvent.detail * -1;
-        }
-        if ('wheelDelta' in orgEvent) {
-          deltaY = orgEvent.wheelDelta;
-        }
-        if ('wheelDeltaY' in orgEvent) {
-          deltaY = orgEvent.wheelDeltaY;
-        }
-        if ('wheelDeltaX' in orgEvent) {
-          deltaX = orgEvent.wheelDeltaX * -1;
-        }
-
-        // Firefox < 17 horizontal scrolling related to DOMMouseScroll event
-        if ('axis' in orgEvent && orgEvent.axis === orgEvent.HORIZONTAL_AXIS) {
-          deltaX = deltaY * -1;
-          deltaY = 0;
-        }
-
-        // Set delta to be deltaY or deltaX if deltaY is 0 for backwards compatabilitiy
-        delta = deltaY === 0 ? deltaX : deltaY;
-
-        // New school wheel delta (wheel event)
-        if ('deltaY' in orgEvent) {
-          deltaY = orgEvent.deltaY * -1;
-          delta = deltaY;
-        }
-        if ('deltaX' in orgEvent) {
-          deltaX = orgEvent.deltaX;
-          if (deltaY === 0) {
-            delta = deltaX * -1;
-          }
-        }
-
-        // No change actually happened, no reason to go any further
-        if (deltaY === 0 && deltaX === 0) {
-          return;
-        }
-
-        // Need to convert lines and pages to pixels if we aren't already in pixels
-        // There are three delta modes:
-        //   * deltaMode 0 is by pixels, nothing to do
-        //   * deltaMode 1 is by lines
-        //   * deltaMode 2 is by pages
-        if (orgEvent.deltaMode === 1) {
-          var lineHeight = $.data(this, 'mousewheel-line-height');
-          delta *= lineHeight;
-          deltaY *= lineHeight;
-          deltaX *= lineHeight;
-        } else if (orgEvent.deltaMode === 2) {
-          var pageHeight = $.data(this, 'mousewheel-page-height');
-          delta *= pageHeight;
-          deltaY *= pageHeight;
-          deltaX *= pageHeight;
-        }
-
-        // Store lowest absolute delta to normalize the delta values
-        absDelta = Math.max(Math.abs(deltaY), Math.abs(deltaX));
-
-        if (!lowestDelta || absDelta < lowestDelta) {
-          lowestDelta = absDelta;
-
-          // Adjust older deltas if necessary
-          if (shouldAdjustOldDeltas(orgEvent, absDelta)) {
-            lowestDelta /= 40;
-          }
-        }
-
-        // Adjust older deltas if necessary
-        if (shouldAdjustOldDeltas(orgEvent, absDelta)) {
-          // Divide all the things by 40!
-          delta /= 40;
-          deltaX /= 40;
-          deltaY /= 40;
-        }
-
-        // Get a whole, normalized value for the deltas
-        delta = Math[delta >= 1 ? 'floor' : 'ceil'](delta / lowestDelta);
-        deltaX = Math[deltaX >= 1 ? 'floor' : 'ceil'](deltaX / lowestDelta);
-        deltaY = Math[deltaY >= 1 ? 'floor' : 'ceil'](deltaY / lowestDelta);
-
-        // Normalise offsetX and offsetY properties
-        if (special.settings.normalizeOffset && this.getBoundingClientRect) {
-          var boundingRect = this.getBoundingClientRect();
-          offsetX = event.clientX - boundingRect.left;
-          offsetY = event.clientY - boundingRect.top;
-        }
-
-        // Add information to the event object
-        event.deltaX = deltaX;
-        event.deltaY = deltaY;
-        event.deltaFactor = lowestDelta;
-        event.offsetX = offsetX;
-        event.offsetY = offsetY;
-        // Go ahead and set deltaMode to 0 since we converted to pixels
-        // Although this is a little odd since we overwrite the deltaX/Y
-        // properties with normalized deltas.
-        event.deltaMode = 0;
-
-        // Add event and delta to the front of the arguments
-        args.unshift(event, delta, deltaX, deltaY);
-
-        // Clearout lowestDelta after sometime to better
-        // handle multiple device types that give different
-        // a different lowestDelta
-        // Ex: trackpad = 3 and mouse wheel = 120
-        if (nullLowestDeltaTimeout) {
-          clearTimeout(nullLowestDeltaTimeout);
-        }
-        nullLowestDeltaTimeout = setTimeout(nullLowestDelta, 200);
-
-        return ($.event.dispatch || $.event.handle).apply(this, args);
-      }
-
-      function nullLowestDelta() {
-        lowestDelta = null;
-      }
-
-      function shouldAdjustOldDeltas(orgEvent, absDelta) {
-        // If this is an older event and the delta is divisable by 120,
-        // then we are assuming that the browser is treating this as an
-        // older mouse wheel event and that we should divide the deltas
-        // by 40 to try and get a more usable deltaFactor.
-        // Side note, this actually impacts the reported scroll distance
-        // in older browsers and can cause scrolling to be slower than native.
-        // Turn this off by setting $.event.special.mousewheel.settings.adjustOldDeltas to false.
-        return special.settings.adjustOldDeltas && orgEvent.type === 'mousewheel' && absDelta % 120 === 0;
-      }
-    });
-
-    S2.define('jquery.select2', ['jquery', 'jquery-mousewheel', './select2/core', './select2/defaults'], function ($, _, Select2, Defaults) {
-      if ($.fn.select2 == null) {
-        // All methods that should return the element
-        var thisMethods = ['open', 'close', 'destroy'];
-
-        $.fn.select2 = function (options) {
-          options = options || {};
-
-          if ((typeof options === 'undefined' ? 'undefined' : _typeof(options)) === 'object') {
-            this.each(function () {
-              var instanceOptions = $.extend(true, {}, options);
-
-              var instance = new Select2($(this), instanceOptions);
-            });
-
-            return this;
-          } else if (typeof options === 'string') {
-            var ret;
-            var args = Array.prototype.slice.call(arguments, 1);
-
-            this.each(function () {
-              var instance = $(this).data('select2');
-
-              if (instance == null && window.console && console.error) {
-                console.error('The select2(\'' + options + '\') method was called on an ' + 'element that is not using Select2.');
-              }
-
-              ret = instance[options].apply(instance, args);
-            });
-
-            // Check if we should be returning `this`
-            if ($.inArray(options, thisMethods) > -1) {
-              return this;
-            }
-
-            return ret;
-          } else {
-            throw new Error('Invalid arguments for Select2: ' + options);
-          }
-        };
-      }
-
-      if ($.fn.select2.defaults == null) {
-        $.fn.select2.defaults = Defaults;
-      }
-
-      return Select2;
-    });
-
-    // Return the AMD loader configuration so it can be used outside of this file
-    return {
-      define: S2.define,
-      require: S2.require
-    };
-  }();
-
-  // Autoload the jQuery bindings
-  // We know that all of the modules exist above this, so we're safe
-  var select2 = S2.require('jquery.select2');
-
-  // Hold the AMD module references on the jQuery function that was just loaded
-  // This allows Select2 to use the internal loader outside of this file, such
-  // as in the language files.
-  jQuery.fn.select2.amd = S2;
-
-  // Return the Select2 instance for anyone who is importing it.
-  return select2;
-});
-
-}).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{}],542:[function(require,module,exports){
+},{"./inputmask":539}],543:[function(require,module,exports){
 module.exports={
 	"es-CO": {
 		"likedBy": [
@@ -112900,6 +120725,6 @@ module.exports={
 	}
 }
 
-},{}]},{},[476]);
+},{}]},{},[479]);
 
 //# sourceMappingURL=bundle.js.map

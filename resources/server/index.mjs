@@ -7,6 +7,7 @@ var http = require('http'),
 	express = require('express'),
 	config = require('../assets/config/config.json'),
 	path = require('path'),
+	bodyParser = require('body-parser'),
 	app = express(),
 	server = http.Server(app);
 
@@ -18,6 +19,8 @@ global.getAssetsPath = function (topath, currentPath) {
 	return path.relative( currentPath, path.resolve(_baseDir, topath) );
 }
 
+app.use(bodyParser.json());
+app.use(bodyParser.urlencoded({ extended: false }));
 // Serve static files
 app.use( express.static('../../public') );
 

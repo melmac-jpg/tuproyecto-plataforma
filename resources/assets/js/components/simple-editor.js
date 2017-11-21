@@ -3,19 +3,6 @@ import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import { formToJson } from '../helpers/misc.js';
 import $ from 'jquery';
-// import 'bootstrap/dist/css/bootstrap.css';
-if( typeof window !== 'undefined' ) {
-    require('bootstrap-sass/assets/javascripts/bootstrap/modal.js');
-    require('bootstrap-sass/assets/javascripts/bootstrap/dropdown.js');
-    require('bootstrap-sass/assets/javascripts/bootstrap/tooltip.js');
-
-    // const bsModal = $.fn.modal.noConflict();
-    const bsDropdown = $.fn.dropdown.noConflict();
-    const bsTooltip = $.fn.tooltip.noConflict();
-    // $.fn.bsModal = bsModal;
-    $.fn.bsDropdown = bsDropdown;
-    $.fn.bsTooltip = bsTooltip;
-}
 
 class SimpleEditor extends Component {
 
@@ -23,10 +10,8 @@ class SimpleEditor extends Component {
         super(props);
 
         // initialize attributes
-        if (typeof window !== 'undefined') {
-            this.ReactSummernote = require('react-summernote').default;
-            require('react-summernote/lang/summernote-es-ES.js');
-        }
+        this.loadDependencies();
+
         let data = formToJson( props.formCreate );
         this.defaultValue = props.defaultValue || data[props.name] || '';
 
@@ -39,9 +24,34 @@ class SimpleEditor extends Component {
         this.handleChange = this.handleChange.bind(this);
     }
 
+    loadDependencies() {
+        if (typeof window !== 'undefined') {
+            require('bootstrap-sass/assets/javascripts/bootstrap/modal.js');
+            require('bootstrap-sass/assets/javascripts/bootstrap/dropdown.js');
+            require('bootstrap-sass/assets/javascripts/bootstrap/tooltip.js');
+
+            if(
+                $.fn.dropdown.noConflict &&
+                $.fn.tooltip.noConflict
+            ) {
+                const bsDropdown = $.fn.dropdown.noConflict();
+                const bsTooltip = $.fn.tooltip.noConflict();
+
+                $.fn.bsDropdown = bsDropdown;
+                $.fn.bsTooltip = bsTooltip;
+            }
+
+            this.ReactSummernote = require('react-summernote').default;
+            require("summernote/dist/summernote.js");
+            require('react-summernote/lang/summernote-es-ES.js');
+        }
+    }
+
     componentDidMount() {
-        $('[data-toggle="tooltip"]').bsTooltip();
-        $('[data-toggle="dropdown"]').bsDropdown();
+        const $nodeEditor = $(this.nodeEditor);
+
+        $nodeEditor.find('[data-toggle="tooltip"]').bsTooltip();
+        $nodeEditor.find('[data-toggle="dropdown"]').bsDropdown();
     }
 
     componentWillReceiveProps(nextProps) {
@@ -81,30 +91,23 @@ class SimpleEditor extends Component {
                 ['para', ['ul', 'ol', 'paragraph']],
                 ['height', ['height']]
             ]
-            // tabsize: 2,
-            // prettifyHtml: true,
-            // codemirror: {
-            //     indentWithTabs: true,
-            //     lineNumbers: true,
-            //     lineWrapping: true,
-            //     mode: 'text/html',
-            //     htmlMode: true,
-            //     theme: 'mdn-like',
-            //     tabMode: 'indent',
-            //     tabSize: 2,
-            //     extraKeys: {"Ctrl-Space": "autocomplete"}
-            // }
         };
 
         if (typeof window !== 'undefined' && ReactSummernote) {
             return (
-                <div className={`editor-content ${this.props.className}`}>
+                <div className={`editor-content ${this.props.className}`} ref={node => { this.nodeEditor = node; }}>
                     <ReactSummernote
                         value={this.state.value}
                         options={options}
                         onChange={this.handleChange}
                     />
-                    <input type="hidden" name={this.props.name} value={this.state.value} required />
+                    <input
+                        type="hidden"
+                        name={this.props.name}
+                        value={this.state.value}
+                        required={this.props.required}
+                        placeholder={this.props.placeholder}
+                    />
                     {/*<div className="col-md-6">
                         <div className="panel-content radius" dangerouslySetInnerHTML={{ __html: this.state.value }} />
                     </div>*/}

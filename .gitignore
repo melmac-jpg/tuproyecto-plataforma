@@ -17,5 +17,5 @@ resources/assets/config/config.json
 .esm-cache
 
 # Public
-public/css/institution
+public/css/institution/*.css
 public/temp

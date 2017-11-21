@@ -21,15 +21,19 @@ const Materialize = global && global.Materialize ? require('Materialize') : null
 // inputmask
 let Inputmask = null;
 
+
 if(typeof window !== 'undefined') {
+    window.$ = window.jQuery = jQuery;
+
     require('../libs/inputmask/dist/inputmask/inputmask.extensions.js');
     require('../libs/inputmask/dist/inputmask/inputmask.numeric.extensions.js');
     Inputmask = require('../libs/inputmask/dist/inputmask/inputmask.phone.extensions.js');
     require('../libs/inputmask/dist/inputmask/jquery.inputmask.js');
 
     // select2
-    require('../libs/select2/dist/js/select2.full.js');
-    require('../libs/select2/dist/js/i18n/es.js');
+    const select2 = require('select2');
+    select2(window, jQuery);
+    require('select2/dist/js/i18n/es.js');
 
     // datetimepicker
     // require('../libs/datetimepicker/build/jquery.datetimepicker.full.js')(jQuery);
@@ -57,10 +61,10 @@ const initApp = module.exports = exports = function () {
     // override Materialize forms default validation
     global.validate_field = () => {};
 
-    initConfigForm();
     configInputMask();
     select2Trigger();
     datepickerTrigger();
+    initConfigForm();
     (new InitAnimated()).initialize();
 }
 // initialize methods immediately
@@ -829,9 +833,7 @@ const select2Trigger = module.exports.select2Trigger = (element) => {
 
                     return {
                         q: params.term,
-                        page: params.page,
-                        dep: $(this).data('department') ? $(this).data('department') : false,
-                        department: $('#department').find(":selected").val()
+                        page: params.page
                     };
                 },
                 processResults: function (data, params) {
@@ -859,6 +861,10 @@ const select2Trigger = module.exports.select2Trigger = (element) => {
             var $el = $(el);
 
             if( $el.data('select2') == undefined ) {
+                if( $el.data('ajax--url') ) {
+                    config[selector].ajax.url = $el.data('ajax--url');
+                }
+
                 $el.select2(config[selector]);
 
                 $el.on('select2:open', function (evt) {
@@ -870,7 +876,6 @@ const select2Trigger = module.exports.select2Trigger = (element) => {
 
                 // set default option
                 if(selector == '.choice-select-autocomplete') {
-
                     var initialId = $el.data('initial-value');
                     var $option = null;
 
@@ -941,6 +946,16 @@ const datepickerTrigger = module.exports.datepickerTrigger = (element) => {
             mask: '9999-19-39',
             scrollInput: false,
             maxDate: new Date()
+        },
+        '.datetimeafterpk': {
+            timepicker: true,
+            format: 'Y-m-d H:i',
+            step: 30,
+            mask: '9999-19-39 29:59',
+            scrollInput: false,
+            startDate: new Date(),
+            allowBlank: true,
+            minDate: new Date()
         }
     }
 

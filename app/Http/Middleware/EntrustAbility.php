@@ -5,6 +5,8 @@ namespace App\Http\Middleware;
 use Closure;
 use Illuminate\Contracts\Auth\Guard;
 
+use App\RegistroSesion, App\Rol;
+
 class EntrustAbility
 {
     /**
@@ -29,10 +31,15 @@ class EntrustAbility
 	 */
 	public function handle($request, Closure $next, $roles, $permissions, $module = null, $validateAll = false)
 	{
+		// module
 		$module = !is_null($module) ? "/$module" : $request->route()->getCompiled()->getStaticPrefix();
-        if ($this->auth->guest() || !$request->user()->ability(explode('|', $roles), explode('|', $permissions), ['validate_all' => $validateAll, 'module' => $module])) {
-			abort(403);
+
+		// Rol institucion
+		$rol = Rol::where('name', RegistroSesion::getInstitution())->firstOrFail();
+
+		if ( $rol->hasPermission(explode('|', $permissions)) || ($this->auth->check() && $request->user()->ability(explode('|', $roles), explode('|', $permissions), ['validate_all' => $validateAll, 'module' => $module])) ) {
+			return $next($request);
 		}
-		return $next($request);
+		abort(403);
 	}
 }

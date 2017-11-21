@@ -23,7 +23,7 @@ preloadedState = mapValues(preloadedState, (obj, key) => {
 
 const AppClient = () => (
     <Provider store={factoryStore(preloadedState)}>
-        <Router basename={ process.env.NODE_ENV !== 'production' ? process.env.BASE_PATHNAME : '' }>
+        <Router basename={ process.env.NODE_ENV !== 'production' || process.env.TEST ? process.env.BASE_PATHNAME : '' }>
             {renderRoutes(routes)}
         </Router>
     </Provider>
