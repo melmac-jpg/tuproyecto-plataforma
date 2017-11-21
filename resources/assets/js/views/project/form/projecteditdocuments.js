@@ -242,6 +242,7 @@ app || (app = {});
                 dragAndDrop: {
                     extraDropzones: []
                 },
+                messages: window._tp.messages,
                 showMessage: function (message) {
                     return alertify.alert(message);
                 },

@@ -87,39 +87,35 @@
 	{!! Form::open( ['action' => null, 'data-abide' => '', 'id' => 'form-edit-user-basic-data'] ) !!}
 		<div class="row">
 			<div class="small-6 columns input-field">
-				<input type="text" name="pagina_web_usuario" id="pagina_web_usuario" value="<%- pagina_web_usuario %>" pattern="url">
+				<input type="text" name="pagina_web_usuario" id="pagina_web_usuario" value="<%- pagina_web_usuario %>" pattern="url" placeholder="http://www.dominio.com">
 				<label for="pagina_web_usuario">Página web</label>
 			</div>
-			<div class="small-6 columns">
-				<div class="row">
-					<div class="small-4 columns input-field">
-						<select name="year" class="" required data-placeholder="{{ Lang::choice('app.year', 1) }}" placeholder="{{ Lang::choice('app.year', 1) }}">
-							<option value="" disabled selected>{{ Lang::choice('app.year', 1) }}</option>
-							@foreach( TuProyecto::getPastYears() as $key => $value)
-								<option value="{{ $key }}" <%- window.moment(fecha_nacimiento_usuario).format('YYYY') == '{{ $key }}' ? 'selected': ''%> >{{ $value }}</option>
-							@endforeach
-						</select>
-						<label>{{ Lang::choice('app.year', 1) }}:</label>
-					</div>
-					<div class="small-5 columns input-field">
-						<select name="month" class="" required data-placeholder="{{ Lang::choice('app.month', 1) }}" placeholder="{{ Lang::choice('app.month', 1) }}">
-							<option value="" disabled selected>{{ Lang::choice('app.month', 1) }}</option>
-							@foreach( TuProyecto::getMonths() as $key => $value)
-								<option value="{{ $key }}" <%- window.moment(fecha_nacimiento_usuario).format('M')  == '{{ $key }}' ? 'selected': ''%> >{{ $value }}</option>
-							@endforeach
-						</select>
-						<label>{{ Lang::choice('app.month', 1) }}:</label>
-					</div>
-					<div class="small-3 columns input-field">
-						<select name="day" class="" required data-placeholder="{{ Lang::choice('app.day', 1) }}" placeholder="{{ Lang::choice('app.day', 1) }}">
-							<option value="" disabled selected>{{ Lang::choice('app.day', 1) }}</option>
-							@for($i = 1; $i <= 31; $i++)
-								<option value="{{ $i  }}" <%- window.moment(fecha_nacimiento_usuario).format('D') == '{{ $i }}' ? 'selected': ''%> >{{ $i }}</option>
-							@endfor
-						</select>
-						<label>{{ Lang::choice('app.day', 1) }}:</label>
-					</div>
+			<div class="tablet-6 columns input-field">
+				<div class="small-4 columns">
+					<select name="year" class="" required data-placeholder="{{ Lang::choice('app.year', 1) }}" placeholder="{{ Lang::choice('app.year', 1) }}">
+						<option value="" disabled selected>{{ Lang::choice('app.year', 1) }}</option>
+						@foreach( TuProyecto::getPastYears() as $key => $value)
+							<option value="{{ $key }}" <%- window.moment(fecha_nacimiento_usuario).format('YYYY') == '{{ $key }}' ? 'selected': ''%> >{{ $value }}</option>
+						@endforeach
+					</select>
 				</div>
+				<div class="small-5 columns">
+					<select name="month" class="" required data-placeholder="{{ Lang::choice('app.month', 1) }}" placeholder="{{ Lang::choice('app.month', 1) }}">
+						<option value="" disabled selected>{{ Lang::choice('app.month', 1) }}</option>
+						@foreach( TuProyecto::getMonths() as $key => $value)
+							<option value="{{ $key }}" <%- window.moment(fecha_nacimiento_usuario).format('M')  == '{{ $key }}' ? 'selected': ''%> >{{ $value }}</option>
+						@endforeach
+					</select>
+				</div>
+				<div class="small-3 columns">
+					<select name="day" class="" required data-placeholder="{{ Lang::choice('app.day', 1) }}" placeholder="{{ Lang::choice('app.day', 1) }}">
+						<option value="" disabled selected>{{ Lang::choice('app.day', 1) }}</option>
+						@for($i = 1; $i <= 31; $i++)
+							<option value="{{ $i  }}" <%- window.moment(fecha_nacimiento_usuario).format('D') == '{{ $i }}' ? 'selected': ''%> >{{ $i }}</option>
+						@endfor
+					</select>
+				</div>
+				<label class="active">Fecha de nacimiento</label>
 			</div>
 		</div>
 
@@ -192,24 +188,24 @@
 		<div class="row">
 			<div class="small-12 columns input-field">
 				<i class="mdi mdi-twitter prefix"></i>
-				<input type="text" name="twitter_usuario" id="twitter_usuario" value="<%- twitter_usuario %>" placeholder="https://twitter.com" pattern="url">
-				<label for="twitter_usuario" data-error="La url no es valida.">Twitter:</label>
+				<input type="text" name="twitter_usuario" id="twitter_usuario" value="<%- twitter_usuario %>" placeholder="https://twitter.com" pattern="url" class="validate">
+				<label for="twitter_usuario" data-error="La url no es válida.">Twitter:</label>
 			</div>
 		</div>
 
 		<div class="row">
 			<div class="small-12 columns input-field">
 				<i class="mdi mdi-facebook prefix"></i>
-				<input type="text" name="facebook_usuario" id="facebook_usuario" value="<%- facebook_usuario %>" placeholder="https://www.facebook.com" pattern="url">
-				<label for="facebook_usuario" data-error="La url no es valida.">Facebook:</label>
+				<input type="text" name="facebook_usuario" id="facebook_usuario" value="<%- facebook_usuario %>" placeholder="https://www.facebook.com" pattern="url" class="validate">
+				<label for="facebook_usuario" data-error="La url no es válida.">Facebook:</label>
 			</div>
 		</div>
 
 		<div class="row">
 			<div class="small-12 columns input-field">
 				<i class="mdi mdi-linkedin prefix"></i>
-				<input type="text" name="linkedin_usuario" id="linkedin_usuario" value="<%- linkedin_usuario %>" placeholder="https://linkedin.com" pattern="url">
-				<label for="linkedin_usuario" data-error="La url no es valida.">Linkedin:</label>
+				<input type="text" name="linkedin_usuario" id="linkedin_usuario" value="<%- linkedin_usuario %>" placeholder="https://linkedin.com" pattern="url" class="validate">
+				<label for="linkedin_usuario" data-error="La url no es válida.">Linkedin:</label>
 			</div>
 		</div>
 
@@ -446,7 +442,7 @@
 	<div class="panel-info with-title <%- owner ? 'editable' : '' %>">
 		<div id="user-basic-container" class="editable-item clearfix">
 			<h5 class="title-panel text-left">
-				<span class="field-text">Actualización Datosd</span>
+				<span class="field-text">Actualización Datos</span>
 				<button class="edit-field-button edit-field right" data-dropdown="drop-edit-form-alt" aria-controls="drop-edit-form-alt" aria-expanded="false" data-options="align:left;" data-edit-template="basic"><i class="mdi mdi-pencil"></i></button>
 			</h5>
 		</div>

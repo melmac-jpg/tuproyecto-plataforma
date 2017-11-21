@@ -256,6 +256,7 @@ app || (app = {});
 	                	paused: 'Pausado',
 	                	waitingForResponse: 'Procesando...'
 	                },
+					messages: window._tp.messages,
 	                showMessage: function (message) {
 	                    return alertify.alert(message);
 	                },

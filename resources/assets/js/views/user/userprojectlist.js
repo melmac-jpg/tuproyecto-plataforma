@@ -13,7 +13,7 @@ app || (app = {});
         el: '#user-projects',
         events: {
             // 'change .choice-filter-events': 'onFilter'
-        }, 
+        },
 
         /**
         * Constructor Method
@@ -24,7 +24,7 @@ app || (app = {});
             // Initialize attributes
             this.dataFilter = {};
             this.configAlert = {
-                'wrapper': this.$el, 
+                'wrapper': this.$el,
                 'closeTime': 7000,
                 'speedOpen': 500,
                 'speedClose': 500
@@ -32,16 +32,16 @@ app || (app = {});
 
             var _this = this;
 
-            this.render = _.wrap(this.render, function(render) { 
+            this.render = _.wrap(this.render, function(render) {
 
                 _this.trigger('beforeRender');
 
-                render(); 
+                render();
 
                 _this.trigger('afterRender');
 
-                return _this; 
-            }); 
+                return _this;
+            });
 
             // Events Listener
             this.listenTo(this.collection, 'add', this.addOne);
@@ -60,12 +60,12 @@ app || (app = {});
         */
         render: function () {
 
-            var attributes = {}, 
+            var attributes = {},
                 _this = this;
 
             if( _.isObject(this.attributes) && this.attributes.viewShow !== undefined ){
                 attributes.viewShow = this.attributes.viewShow;
-            }  
+            }
 
             // Reset filters
             this.dataFilter = {};
@@ -76,7 +76,7 @@ app || (app = {});
             // this.$formFilters = this.$('#form-events-filter');
             this.$spinnerEvents = $('<div>').attr('id','spinner-load-posts');
 
-            // hide no results message 
+            // hide no results message
             // if( this.collection.length )
             //     this.$noResults.css('display', 'none');
         },
@@ -84,13 +84,13 @@ app || (app = {});
         /**
         * Fires before of run render function
         */
-        beforeRender: function() { 
-        }, 
+        beforeRender: function() {
+        },
 
         /**
         * Fires after of run render function
         */
-        afterRender: function() { 
+        afterRender: function() {
             this.ready();
         },
 
@@ -186,11 +186,11 @@ app || (app = {});
         },
 
         /**
-        * load more 
+        * load more
         */
         onLoadMore: function (e) {
 
-            e.preventDefault(); 
+            e.preventDefault();
 
             var _this = this;
             var scrollHeight = $(document).height();
@@ -200,7 +200,7 @@ app || (app = {});
 
                 // when scroll to bottom of the page
                 if( this.collection.state.currentPage < this.collection.state.lastPage && this.pageOld == this.collection.state.currentPage ){
-                
+
                     this.collection.getNextPage({
                         data: this.dataFilter,
                         wait: true,

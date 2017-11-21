@@ -239,8 +239,8 @@ app || (app = {});
 				uploaderImg: $('#uploader-image-avatar'),
 				templateImgUploader: 'qq-img-uploader-template',
 				configImg: {
-					maxWidthImg : 240 * 4,
-					maxHeightImg : 240 * 4,
+					maxWidthImg : 240 * 10,
+					maxHeightImg : 240 * 10,
 					minWidthImg : 240,
 					minHeightImg : 240
 				},
@@ -346,7 +346,8 @@ app || (app = {});
                         });
                         window.Misc.showAlertBox( confCrop );
                     }
-                }
+                },
+                messages: window._tp.messages
             });
         },
 

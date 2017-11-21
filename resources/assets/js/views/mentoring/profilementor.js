@@ -81,7 +81,7 @@ app || (app = {});
 			this.listenTo( this.model, 'change:imagen_usuario', this.renderMainImage );
 			this.listenTo( this.model, 'sync', this.responseServer );
             this.listenTo( this.model, 'request', this.loadSpinner );
-			
+
 			// Events Listener custome
 			this.on( 'beforeRender', this.beforeRender );
 			this.on( 'afterRender', this.afterRender );
@@ -348,7 +348,8 @@ app || (app = {});
 						});
 						window.Misc.showAlertBox( confCrop );
 					}
-				}
+				},
+                messages: window._tp.messages
 			});
 		},
 
@@ -456,7 +457,7 @@ app || (app = {});
 		* render info Level Development
 		*/
 		renderInfoLevelDev: function (model, value, opts) {
-			
+
 			this.$('#mentor-level-development-container').html( this.templateLevelDev(this.model.toJSON()) );
 			this.ready();
 		},

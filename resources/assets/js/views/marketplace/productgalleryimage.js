@@ -222,7 +222,8 @@ app || (app = {});
 						});
 						window.Misc.showAlertBox( confCrop );
 					}
-				}
+				},
+                messages: window._tp.messages
 			});
 		},
 

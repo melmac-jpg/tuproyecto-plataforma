@@ -395,7 +395,8 @@ app || (app = {});
                         });
                         window.Misc.showAlertBox( confCrop );
                     }
-                }
+                },
+                messages: window._tp.messages
             });
         },
 
@@ -468,14 +469,14 @@ app || (app = {});
             var valid = { 'required': true };
 
             if( data.linkedin_usuario.length == 0 &&  data.direccion_adjunto.length == 0 ){
-                
+
                 var valid = {
                     'config': { 'text': 'Los campos linkedin u hoja de vida son requeridos por favor ingresar alguno de los dos.', 'type': 'alert' },
                     'required': false
                 };
 
                return valid;
-            }  
+            }
             return valid;
         }
 

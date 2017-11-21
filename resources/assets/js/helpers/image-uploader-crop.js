@@ -57,11 +57,7 @@
 			onLoadImg: function ($uploaderImg, id, name) {},
 			onCompleteLoad: function ($uploaderImg, id, name, res) {}
 		},
-        messages: {
-            typeError: '{file} tiene una extensión inválida. Extensiones válidas {extensions}.',
-            maxHeightImageError: 'La imagen es muy alta.'
-            // other messages can go here as well ...
-        },
+        messages: {},
 		showMessage: function (message) {
 			return alertify.alert(message);
 		},
@@ -313,12 +309,7 @@
 					onUpload: methods.onLoadImg.bind(this)
 					// onComplete: methods.onCompleteLoadImg.bind(this)
 				},
-
-                messages: {
-                    typeError: defaults.messages.typeError,
-                    maxHeightImageError: defaults.messages.maxHeightImageError
-                },
-
+                messages: $.extend({}, this.settings.messages),
 				dragAndDrop: {
 					extraDropzones: this.settings.extraDropzones
 				},
