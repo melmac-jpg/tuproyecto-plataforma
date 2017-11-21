@@ -41,7 +41,6 @@
 					{{-- Render components pages --}}
 					@if(isset($preloadedState))
 						<script>window.__PRELOADED_STATE__ = JSON.parse(JSON.stringify({!! $preloadedState !!}));</script>
-						}
 					@endif
 					{!! $content or '' !!}
 				</div>
