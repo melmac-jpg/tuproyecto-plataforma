@@ -221,7 +221,12 @@
 				'virtual': 1,
 				'blended': 2,
 				'presential': 3
-			}
+			},
+
+            levelEducation: {
+                'other': 7,
+                'baccalaureate': 8
+            }
 		};
 
 	}).call(this);

@@ -15,10 +15,12 @@ app || (app = {});
         template: _.template( ($('#step-profile-tpl').html() || '') ),
         templateEntity: _.template( ($('#step-profile-entity-tpl').html() || '') ),
         templateMainImg: _.template( ($('#main-image-profile-tpl').html() || '') ),
+        templateProfessions: _.template( ($('#professions-profile-tpl').html() || '') ),
         events: {
         	'submit #form-step-profile': 'onStore',
             'click #change-image-step-profile': 'onChangeImage',
-            'change .change-nickname-profile': 'onChangeNickname'
+            'change .change-nickname-profile': 'onChangeNickname',
+            'change #codigo_nivel_educacion': 'onChangeLevelEducation'
         },
         parameters: {
            //
@@ -210,6 +212,19 @@ app || (app = {});
                 _this.$usernamePath.addClass(resp.success ? 'success-text' : 'alert-text');
                 _this.$usernamePath.html(resp.path);
             });
+        },
+
+        /**
+        * change level education
+        */
+        onChangeLevelEducation: function (e) {
+            e.preventDefault();
+
+            this.$('#step-profile-professions').empty();
+            if( $.inArray( parseInt($(e.currentTarget).val()), [window._tp.levelEducation.other, window._tp.levelEducation.baccalaureate] ) == -1 ) {
+                this.$('#step-profile-professions').html( this.templateProfessions( this.model.toJSON()) );
+                this.ready();
+            }
         },
 
         /**
