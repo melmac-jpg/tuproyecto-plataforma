@@ -21,6 +21,7 @@ class MentorController extends Controller
     public function __construct()
     {
         $this->middleware('auth', ['except' => ['show']]);
+        $this->middleware('subscription', ['only' => ['create', 'store', 'update']]);
     }
 
     /**
@@ -129,7 +130,7 @@ class MentorController extends Controller
                     return response()->json(['success' => false, 'errors' => Lang::get('app.exception')]);
                 }
             }
-            return response()->json(['success' => false, 'errors' => $user->errors]);    
+            return response()->json(['success' => false, 'errors' => $user->errors]);
         }
         abort(404);
     }
