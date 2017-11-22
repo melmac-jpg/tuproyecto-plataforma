@@ -60948,8 +60948,8 @@ var app = app || {};
                             return {
                                 q: params.term,
                                 page: params.page,
-                                dep: $(this).data('department') ? $(this).data('department') : false,
-                                department: $('#department').find(":selected").val()
+                                dep: $(this).data('department'),
+                                department: $($(this).data('val')).find(":selected").val()
                             };
                         },
                         processResults: function (data, params) {

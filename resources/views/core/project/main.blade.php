@@ -30,7 +30,7 @@
 						<li>
 							<div class="row">
 								<div class="small-12 columns input-field">
-									<select name="department" id="department" class="browser-default choice-select-autocomplete  change-choice" data-ajax--url="<%= window.Misc.urlFull( Route.route('ciudades.index') ) %>" data-department="true" data-initial-value="<%- typeof(department) !== 'undefined' ? department : '' %>" data-placeholder="Seleccione un departamento" placeholder="Seleccione un departamento">
+									<select name="department" id="department" class="browser-default choice-select-autocomplete change-choice" data-ajax--url="<%= window.Misc.urlFull( Route.route('ciudades.index') ) %>" data-department="true" data-initial-value="<%- typeof(department) !== 'undefined' ? department : '' %>" data-placeholder="Seleccione un departamento" placeholder="Seleccione un departamento">
 									</select>
 									<label>Departamento:</label>
 								</div>
@@ -39,7 +39,7 @@
 						<li>
 							<div class="row">
 								<div class="small-12 columns input-field">
-									<select name="city" id="city" class="browser-default choice-select-autocomplete change-choice" data-ajax--url="<%= window.Misc.urlFull( Route.route('ciudades.index') ) %>" data-initial-value="<%- typeof(city) !== 'undefined' ? city : '' %>" data-placeholder="Seleccione una ciudad" placeholder="Seleccione una ciudad">
+									<select name="city" id="city" class="browser-default choice-select-autocomplete change-choice" data-ajax--url="<%= window.Misc.urlFull( Route.route('ciudades.index') ) %>" data-val="#department" data-initial-value="<%- typeof(city) !== 'undefined' ? city : '' %>" data-placeholder="Seleccione una ciudad" placeholder="Seleccione una ciudad">
 									</select>
 									<label>Ciudad:</label>
 								</div>
