@@ -92,8 +92,13 @@ app || (app = {});
                 // return to url initial of model
                 this.model.returnToUrlRoot();
 
-                // reference to views
+                // reference to view image
                 this.renderMainImage();
+
+                // reference to view professions
+                if( $.inArray( this.model.get('codigo_nivel_educacion'), [window._tp.levelEducation.other, window._tp.levelEducation.baccalaureate] ) == -1 ) {
+                    this.renderLevelProfessions();
+                }
             }
         },
 
@@ -222,9 +227,17 @@ app || (app = {});
 
             this.$('#step-profile-professions').empty();
             if( $.inArray( parseInt($(e.currentTarget).val()), [window._tp.levelEducation.other, window._tp.levelEducation.baccalaureate] ) == -1 ) {
-                this.$('#step-profile-professions').html( this.templateProfessions( this.model.toJSON()) );
-                this.ready();
+                this.renderLevelProfessions();
             }
+        },
+
+        /**
+        * render level education
+        */
+        renderLevelProfessions: function (model) {
+
+            this.$('#step-profile-professions').html( this.templateProfessions( this.model.toJSON()) );
+            this.ready();
         },
 
         /**
@@ -254,8 +267,8 @@ app || (app = {});
 				uploaderImg: $('#uploader-image-avatar'),
 				templateImgUploader: 'qq-img-uploader-template',
 				configImg: {
-					maxWidthImg : 240 * 4,
-					maxHeightImg : 240 * 4,
+					maxWidthImg : 240 * 10,
+					maxHeightImg : 240 * 10,
 					minWidthImg : 240,
 					minHeightImg : 240
 				},
@@ -361,7 +374,8 @@ app || (app = {});
                         });
                         window.Misc.showAlertBox( confCrop );
                     }
-                }
+                },
+                messages: window._tp.messages
             });
         },
 

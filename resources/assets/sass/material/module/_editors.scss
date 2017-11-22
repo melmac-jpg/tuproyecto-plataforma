@@ -186,6 +186,8 @@ $editor-box-shadow: box-shadow( 1px 1px 4px $iron ) !default;
 	border-bottom: 1px solid $hr-border-color;
 
 	.wysiwyg-editor {
+		word-break: break-word;
+
 		font: {
 			size: rem-calc(15);
 		}

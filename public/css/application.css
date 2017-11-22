@@ -24757,157 +24757,158 @@ html, html a, html .wall-post-box .post-content-box .text-description-post a, .w
 
 /* line 413, ../../resources/assets/sass/material/base/_fonts.scss */
 .text-md, .discussion-post-box .post-content-box .text-description-post {
+  word-break: break-word;
   font-size: 0.9375rem !important; }
-  /* line 415, ../../resources/assets/sass/material/base/_fonts.scss */
+  /* line 416, ../../resources/assets/sass/material/base/_fonts.scss */
   .text-md *, .discussion-post-box .post-content-box .text-description-post * {
     font-size: 0.9375rem; }
 
-/* line 419, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 420, ../../resources/assets/sass/material/base/_fonts.scss */
 .text-dmd {
   font-size: 1rem !important; }
-  /* line 421, ../../resources/assets/sass/material/base/_fonts.scss */
+  /* line 422, ../../resources/assets/sass/material/base/_fonts.scss */
   .text-dmd * {
     font-size: 1rem; }
 
-/* line 425, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 426, ../../resources/assets/sass/material/base/_fonts.scss */
 .text-lg {
   font-size: 1.0625rem !important; }
-  /* line 427, ../../resources/assets/sass/material/base/_fonts.scss */
+  /* line 428, ../../resources/assets/sass/material/base/_fonts.scss */
   .text-lg * {
     font-size: 1.0625rem; }
 
-/* line 431, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 432, ../../resources/assets/sass/material/base/_fonts.scss */
 .text-xlg {
   font-size: 1.125rem !important; }
-  /* line 433, ../../resources/assets/sass/material/base/_fonts.scss */
+  /* line 434, ../../resources/assets/sass/material/base/_fonts.scss */
   .text-xlg * {
     font-size: 1.125rem; }
 
-/* line 437, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 438, ../../resources/assets/sass/material/base/_fonts.scss */
 .text-bg {
   font-size: 1.1875rem !important; }
-  /* line 439, ../../resources/assets/sass/material/base/_fonts.scss */
+  /* line 440, ../../resources/assets/sass/material/base/_fonts.scss */
   .text-bg * {
     font-size: 1.1875rem; }
 
-/* line 444, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 445, ../../resources/assets/sass/material/base/_fonts.scss */
 .text-xbg {
   font-size: 1.25rem !important; }
-  /* line 446, ../../resources/assets/sass/material/base/_fonts.scss */
+  /* line 447, ../../resources/assets/sass/material/base/_fonts.scss */
   .text-xbg * {
     font-size: 1.25rem; }
 
-/* line 454, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 455, ../../resources/assets/sass/material/base/_fonts.scss */
 h1.thin-header, h2.thin-header, h3.thin-header, h4.thin-header, h5.thin-header, h6.thin-header {
   font-weight: 300 !important; }
-/* line 459, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 460, ../../resources/assets/sass/material/base/_fonts.scss */
 h1.lighter-header, h2.lighter-header, h3.lighter-header, h4.lighter-header, h5.lighter-header, h6.lighter-header {
   font-weight: 500 !important; }
-/* line 464, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 465, ../../resources/assets/sass/material/base/_fonts.scss */
 h1.bold-header, h2.bold-header, h3.bold-header, h4.bold-header, h5.bold-header, h6.bold-header {
   font-weight: 600 !important; }
-/* line 470, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 471, ../../resources/assets/sass/material/base/_fonts.scss */
 h1.heavy-header, h2.heavy-header, h3.heavy-header, h4.heavy-header, h5.heavy-header, h6.heavy-header {
   font-weight: 800 !important; }
-/* line 476, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 477, ../../resources/assets/sass/material/base/_fonts.scss */
 h1.purple-blue, h2.purple-blue, h3.purple-blue, h4.purple-blue, h5.purple-blue, h6.purple-blue {
   color: #2A3670; }
-  /* line 478, ../../resources/assets/sass/material/base/_fonts.scss */
+  /* line 479, ../../resources/assets/sass/material/base/_fonts.scss */
   h1.purple-blue > *, h2.purple-blue > *, h3.purple-blue > *, h4.purple-blue > *, h5.purple-blue > *, h6.purple-blue > * {
     color: #2A3670; }
-/* line 483, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 484, ../../resources/assets/sass/material/base/_fonts.scss */
 h1.light-purple-blue, h2.light-purple-blue, h3.light-purple-blue, h4.light-purple-blue, h5.light-purple-blue, h6.light-purple-blue {
   color: #646F93; }
-  /* line 485, ../../resources/assets/sass/material/base/_fonts.scss */
+  /* line 486, ../../resources/assets/sass/material/base/_fonts.scss */
   h1.light-purple-blue > *, h2.light-purple-blue > *, h3.light-purple-blue > *, h4.light-purple-blue > *, h5.light-purple-blue > *, h6.light-purple-blue > * {
     color: #646F93; }
-/* line 490, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 491, ../../resources/assets/sass/material/base/_fonts.scss */
 h1.sky-blue, h2.sky-blue, h3.sky-blue, h4.sky-blue, h5.sky-blue, h6.sky-blue {
   color: #3199D3; }
-  /* line 492, ../../resources/assets/sass/material/base/_fonts.scss */
+  /* line 493, ../../resources/assets/sass/material/base/_fonts.scss */
   h1.sky-blue > *, h2.sky-blue > *, h3.sky-blue > *, h4.sky-blue > *, h5.sky-blue > *, h6.sky-blue > * {
     color: #3199D3; }
-/* line 497, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 498, ../../resources/assets/sass/material/base/_fonts.scss */
 h1.clean-top, h2.clean-top, h3.clean-top, h4.clean-top, h5.clean-top, h6.clean-top {
   margin-top: 0px !important; }
-/* line 501, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 502, ../../resources/assets/sass/material/base/_fonts.scss */
 h1.clean-bottom, h2.clean-bottom, h3.clean-bottom, h4.clean-bottom, h5.clean-bottom, h6.clean-bottom {
   margin-bottom: 0px !important; }
-/* line 505, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 506, ../../resources/assets/sass/material/base/_fonts.scss */
 h1.clean-header, h2.clean-header, h3.clean-header, h4.clean-header, h5.clean-header, h6.clean-header {
   margin-top: 0px !important;
   margin-bottom: 0px !important; }
 
-/* line 516, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 517, ../../resources/assets/sass/material/base/_fonts.scss */
 p.clean-bottom {
   margin-bottom: 0px !important; }
-/* line 520, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 521, ../../resources/assets/sass/material/base/_fonts.scss */
 p.block-text-xsmall {
   font-size: 0.75rem; }
-/* line 525, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 526, ../../resources/assets/sass/material/base/_fonts.scss */
 p.block-text-small, .tabs-sidemenu ~ .tabs-content .no-results-filter p {
   font-size: 0.8125rem; }
-/* line 530, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 531, ../../resources/assets/sass/material/base/_fonts.scss */
 p.block-text-xmedium, .terms-institution p {
   font-size: 0.875rem; }
-/* line 535, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 536, ../../resources/assets/sass/material/base/_fonts.scss */
 p.block-text-medium {
   font-size: 0.9375rem; }
-/* line 540, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 541, ../../resources/assets/sass/material/base/_fonts.scss */
 p.block-text-large {
   font-size: 1.0625rem; }
-/* line 545, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 546, ../../resources/assets/sass/material/base/_fonts.scss */
 p.block-text-xlarge {
   font-size: 1.125rem; }
 
-/* line 555, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 556, ../../resources/assets/sass/material/base/_fonts.scss */
 span a, span .wall-post-box .post-content-box .text-description-post a, .wall-post-box .post-content-box .text-description-post span a, span .comment-post-box .post-content-box .text-description-post a, .comment-post-box .post-content-box .text-description-post span a, span .discussion-post-box .post-content-box .text-description-post a, .discussion-post-box .post-content-box .text-description-post span a, span .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment span a {
   color: #2A3670; }
-  /* line 557, ../../resources/assets/sass/material/base/_fonts.scss */
+  /* line 558, ../../resources/assets/sass/material/base/_fonts.scss */
   span a:hover, span .wall-post-box .post-content-box .text-description-post a:hover, .wall-post-box .post-content-box .text-description-post span a:hover, span .comment-post-box .post-content-box .text-description-post a:hover, .comment-post-box .post-content-box .text-description-post span a:hover, span .discussion-post-box .post-content-box .text-description-post a:hover, .discussion-post-box .post-content-box .text-description-post span a:hover, span .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:hover, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment span a:hover {
     color: #3199D3; }
-/* line 562, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 563, ../../resources/assets/sass/material/base/_fonts.scss */
 span.span-xsmall {
   font-size: 0.75rem !important; }
-  /* line 564, ../../resources/assets/sass/material/base/_fonts.scss */
+  /* line 565, ../../resources/assets/sass/material/base/_fonts.scss */
   span.span-xsmall a, span.span-xsmall .wall-post-box .post-content-box .text-description-post a, .wall-post-box .post-content-box .text-description-post span.span-xsmall a, span.span-xsmall .comment-post-box .post-content-box .text-description-post a, .comment-post-box .post-content-box .text-description-post span.span-xsmall a, span.span-xsmall .discussion-post-box .post-content-box .text-description-post a, .discussion-post-box .post-content-box .text-description-post span.span-xsmall a, span.span-xsmall .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment span.span-xsmall a {
     font-size: 0.75rem; }
-/* line 569, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 570, ../../resources/assets/sass/material/base/_fonts.scss */
 span.span-small {
   font-size: 0.8125rem !important; }
-  /* line 571, ../../resources/assets/sass/material/base/_fonts.scss */
+  /* line 572, ../../resources/assets/sass/material/base/_fonts.scss */
   span.span-small a, span.span-small .wall-post-box .post-content-box .text-description-post a, .wall-post-box .post-content-box .text-description-post span.span-small a, span.span-small .comment-post-box .post-content-box .text-description-post a, .comment-post-box .post-content-box .text-description-post span.span-small a, span.span-small .discussion-post-box .post-content-box .text-description-post a, .discussion-post-box .post-content-box .text-description-post span.span-small a, span.span-small .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment span.span-small a {
     font-size: 0.8125rem; }
-/* line 575, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 576, ../../resources/assets/sass/material/base/_fonts.scss */
 span.span-xmedium {
   font-size: 0.9375rem -0.0625rem !important; }
-  /* line 577, ../../resources/assets/sass/material/base/_fonts.scss */
+  /* line 578, ../../resources/assets/sass/material/base/_fonts.scss */
   span.span-xmedium a, span.span-xmedium .wall-post-box .post-content-box .text-description-post a, .wall-post-box .post-content-box .text-description-post span.span-xmedium a, span.span-xmedium .comment-post-box .post-content-box .text-description-post a, .comment-post-box .post-content-box .text-description-post span.span-xmedium a, span.span-xmedium .discussion-post-box .post-content-box .text-description-post a, .discussion-post-box .post-content-box .text-description-post span.span-xmedium a, span.span-xmedium .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment span.span-xmedium a {
     font-size: 0.875rem; }
-/* line 581, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 582, ../../resources/assets/sass/material/base/_fonts.scss */
 span.span-medium {
   font-size: 0.9375rem !important; }
-  /* line 583, ../../resources/assets/sass/material/base/_fonts.scss */
+  /* line 584, ../../resources/assets/sass/material/base/_fonts.scss */
   span.span-medium a, span.span-medium .wall-post-box .post-content-box .text-description-post a, .wall-post-box .post-content-box .text-description-post span.span-medium a, span.span-medium .comment-post-box .post-content-box .text-description-post a, .comment-post-box .post-content-box .text-description-post span.span-medium a, span.span-medium .discussion-post-box .post-content-box .text-description-post a, .discussion-post-box .post-content-box .text-description-post span.span-medium a, span.span-medium .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment span.span-medium a {
     font-size: 0.9375rem; }
-/* line 587, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 588, ../../resources/assets/sass/material/base/_fonts.scss */
 span.span-large {
   font-size: 1.0625rem !important; }
-  /* line 589, ../../resources/assets/sass/material/base/_fonts.scss */
+  /* line 590, ../../resources/assets/sass/material/base/_fonts.scss */
   span.span-large a, span.span-large .wall-post-box .post-content-box .text-description-post a, .wall-post-box .post-content-box .text-description-post span.span-large a, span.span-large .comment-post-box .post-content-box .text-description-post a, .comment-post-box .post-content-box .text-description-post span.span-large a, span.span-large .discussion-post-box .post-content-box .text-description-post a, .discussion-post-box .post-content-box .text-description-post span.span-large a, span.span-large .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment span.span-large a {
     font-size: 1.0625rem; }
-/* line 593, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 594, ../../resources/assets/sass/material/base/_fonts.scss */
 span.span-xlarge {
   font-size: 1.125rem !important; }
-  /* line 595, ../../resources/assets/sass/material/base/_fonts.scss */
+  /* line 596, ../../resources/assets/sass/material/base/_fonts.scss */
   span.span-xlarge a, span.span-xlarge .wall-post-box .post-content-box .text-description-post a, .wall-post-box .post-content-box .text-description-post span.span-xlarge a, span.span-xlarge .comment-post-box .post-content-box .text-description-post a, .comment-post-box .post-content-box .text-description-post span.span-xlarge a, span.span-xlarge .discussion-post-box .post-content-box .text-description-post a, .discussion-post-box .post-content-box .text-description-post span.span-xlarge a, span.span-xlarge .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment span.span-xlarge a {
     font-size: 1.125rem; }
-/* line 600, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 601, ../../resources/assets/sass/material/base/_fonts.scss */
 span.linear-span {
   display: inline-block;
   line-height: 1.1; }
 
-/* line 609, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 610, ../../resources/assets/sass/material/base/_fonts.scss */
 .label.single {
   display: inline-block;
   font-family: "San Francisco", "Helvetica Neue", Helvetica, Roboto, Arial, sans-serif;
@@ -24926,7 +24927,7 @@ span.linear-span {
   padding-left: 0px;
   margin-top: inherit;
   line-height: 1.3; }
-/* line 618, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 619, ../../resources/assets/sass/material/base/_fonts.scss */
 .label.title {
   display: inline-block;
   font-family: "San Francisco", "Helvetica Neue", Helvetica, Roboto, Arial, sans-serif;
@@ -47539,12 +47540,13 @@ ul.list-info-editing:not(:last-of-type) {
   border-bottom: 1px solid #CCCCCC; }
   /* line 188, ../../resources/assets/sass/material/module/_editors.scss */
   .wysiwyg-container .wysiwyg-editor {
+    word-break: break-word;
     font-size: 0.9375rem;
     min-height: 3.5em; }
-    /* line 194, ../../resources/assets/sass/material/module/_editors.scss */
+    /* line 196, ../../resources/assets/sass/material/module/_editors.scss */
     .wysiwyg-container .wysiwyg-editor h1, .wysiwyg-container .wysiwyg-editor h2, .wysiwyg-container .wysiwyg-editor h3, .wysiwyg-container .wysiwyg-editor h4, .wysiwyg-container .wysiwyg-editor h5, .wysiwyg-container .wysiwyg-editor h6 {
       color: #000000; }
-    /* line 198, ../../resources/assets/sass/material/module/_editors.scss */
+    /* line 200, ../../resources/assets/sass/material/module/_editors.scss */
     .wysiwyg-container .wysiwyg-editor a, .wysiwyg-container .wysiwyg-editor .wall-post-box .post-content-box .text-description-post a, .wall-post-box .post-content-box .text-description-post .wysiwyg-container .wysiwyg-editor a, .wysiwyg-container .wysiwyg-editor .comment-post-box .post-content-box .text-description-post a, .comment-post-box .post-content-box .text-description-post .wysiwyg-container .wysiwyg-editor a, .wysiwyg-container .wysiwyg-editor .discussion-post-box .post-content-box .text-description-post a, .discussion-post-box .post-content-box .text-description-post .wysiwyg-container .wysiwyg-editor a, .wysiwyg-container .wysiwyg-editor .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .wysiwyg-container .wysiwyg-editor a {
       color: #3199D3;
       text-decoration: none;
@@ -47556,7 +47558,7 @@ ul.list-info-editing:not(:last-of-type) {
       /* line 4, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
       .wysiwyg-container .wysiwyg-editor a:hover, .wysiwyg-container .wysiwyg-editor .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:hover, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .wysiwyg-container .wysiwyg-editor a:hover, .wysiwyg-container .wysiwyg-editor a:focus, .wysiwyg-container .wysiwyg-editor .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:focus, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .wysiwyg-container .wysiwyg-editor a:focus {
         text-decoration: underline; }
-  /* line 209, ../../resources/assets/sass/material/module/_editors.scss */
+  /* line 211, ../../resources/assets/sass/material/module/_editors.scss */
   .wysiwyg-container .wysiwyg-placeholder {
     color: #9e9e9e;
     text-transform: none;
@@ -47564,27 +47566,27 @@ ul.list-info-editing:not(:last-of-type) {
     font-size: 0.875rem;
     font-weight: 200; }
 
-/* line 219, ../../resources/assets/sass/material/module/_editors.scss */
+/* line 221, ../../resources/assets/sass/material/module/_editors.scss */
 .wysiwyg-toolbar {
   border: 0px;
   white-space: normal; }
-  /* line 223, ../../resources/assets/sass/material/module/_editors.scss */
+  /* line 225, ../../resources/assets/sass/material/module/_editors.scss */
   .wysiwyg-toolbar .wysiwyg-toolbar-icon {
     color: #AAAAAA !important; }
 
-/* line 230, ../../resources/assets/sass/material/module/_editors.scss */
+/* line 232, ../../resources/assets/sass/material/module/_editors.scss */
 .wrap-field-comment {
   background-color: #FFFFFF;
   min-height: 2.25rem;
   border: 1px solid #FFFFFF; }
-  /* line 235, ../../resources/assets/sass/material/module/_editors.scss */
+  /* line 237, ../../resources/assets/sass/material/module/_editors.scss */
   .wrap-field-comment:hover {
     background-color: #FFFFFF;
     border: solid 1px #3199D3; }
-    /* line 238, ../../resources/assets/sass/material/module/_editors.scss */
+    /* line 240, ../../resources/assets/sass/material/module/_editors.scss */
     .wrap-field-comment:hover textarea {
       background-color: #FFFFFF; }
-  /* line 243, ../../resources/assets/sass/material/module/_editors.scss */
+  /* line 245, ../../resources/assets/sass/material/module/_editors.scss */
   .wrap-field-comment textarea {
     height: 2.625rem;
     min-height: 2.25rem;
@@ -47596,13 +47598,13 @@ ul.list-info-editing:not(:last-of-type) {
     box-shadow: none;
     padding: 0.5625rem;
     resize: none; }
-    /* line 254, ../../resources/assets/sass/material/module/_editors.scss */
+    /* line 256, ../../resources/assets/sass/material/module/_editors.scss */
     .wrap-field-comment textarea:focus {
       background-color: #FFFFFF; }
-    /* line 258, ../../resources/assets/sass/material/module/_editors.scss */
+    /* line 260, ../../resources/assets/sass/material/module/_editors.scss */
     .wrap-field-comment textarea[aria-invalid*="true"] {
       margin-bottom: 0; }
-  /* line 264, ../../resources/assets/sass/material/module/_editors.scss */
+  /* line 266, ../../resources/assets/sass/material/module/_editors.scss */
   .wrap-field-comment .button-user-comment {
     background-color: #2A3670;
     color: #FFFFFF;
@@ -47616,13 +47618,13 @@ ul.list-info-editing:not(:last-of-type) {
     font-family: "San Francisco", "Helvetica Neue", Helvetica, Roboto, Arial, sans-serif;
     font-weight: 100;
     font-size: 0.75rem; }
-    /* line 281, ../../resources/assets/sass/material/module/_editors.scss */
+    /* line 283, ../../resources/assets/sass/material/module/_editors.scss */
     .wrap-field-comment .button-user-comment:hover {
       border-color: #3199D3;
       background-color: #3199D3;
       color: #FFFFFF; }
 
-/* line 291, ../../resources/assets/sass/material/module/_editors.scss */
+/* line 293, ../../resources/assets/sass/material/module/_editors.scss */
 .editor-content .note-editor {
   padding: 0;
   border: none; }
@@ -65055,23 +65057,23 @@ ul.format-countdown > li {
         border-radius: 64px;
         border: 2px dashed #CCCCCC;
         overflow: hidden; }
-      /* line 152, ../../resources/assets/sass/material/layout/sections/registrationuser/_registration-process-main.scss */
+      /* line 148, ../../resources/assets/sass/material/layout/sections/registrationuser/_registration-process-main.scss */
       #main-wrap #registration-user-wrapper .registration-process-border .reg-process-info-box .upload-profile-img-main .upload-img-icon-circle {
         position: absolute;
         bottom: 0;
         right: 0; }
 @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
-  /* line 162, ../../resources/assets/sass/material/layout/sections/registrationuser/_registration-process-main.scss */
+  /* line 158, ../../resources/assets/sass/material/layout/sections/registrationuser/_registration-process-main.scss */
   #main-wrap #registration-user-wrapper .registration-process-border {
     border-right: 0;
     padding: 0 1.25rem; } }
-/* line 168, ../../resources/assets/sass/material/layout/sections/registrationuser/_registration-process-main.scss */
+/* line 164, ../../resources/assets/sass/material/layout/sections/registrationuser/_registration-process-main.scss */
 #main-wrap #registration-user-wrapper .reg-content-box {
   padding: 1.875rem 1.25rem; }
-  /* line 171, ../../resources/assets/sass/material/layout/sections/registrationuser/_registration-process-main.scss */
+  /* line 167, ../../resources/assets/sass/material/layout/sections/registrationuser/_registration-process-main.scss */
   #main-wrap #registration-user-wrapper .reg-content-box .registration-next-email-button {
     margin: 1.25rem 0 1.25rem 1.25rem; }
-  /* line 175, ../../resources/assets/sass/material/layout/sections/registrationuser/_registration-process-main.scss */
+  /* line 171, ../../resources/assets/sass/material/layout/sections/registrationuser/_registration-process-main.scss */
   #main-wrap #registration-user-wrapper .reg-content-box .nickname-field-path, #main-wrap #registration-user-wrapper .reg-content-box .nickname-field-message {
     font-size: 0.75rem;
     white-space: pre-wrap;
@@ -65084,10 +65086,10 @@ ul.format-countdown > li {
     /* Opera 7 */
     word-wrap: break-word;
     /* Internet Explorer 5.5+ */ }
-  /* line 184, ../../resources/assets/sass/material/layout/sections/registrationuser/_registration-process-main.scss */
+  /* line 180, ../../resources/assets/sass/material/layout/sections/registrationuser/_registration-process-main.scss */
   #main-wrap #registration-user-wrapper .reg-content-box .input-field {
     margin-bottom: 2.1875rem; }
-/* line 189, ../../resources/assets/sass/material/layout/sections/registrationuser/_registration-process-main.scss */
+/* line 185, ../../resources/assets/sass/material/layout/sections/registrationuser/_registration-process-main.scss */
 #main-wrap #registration-user-wrapper .registration-process-form {
   margin: 1.25rem 0; }
 

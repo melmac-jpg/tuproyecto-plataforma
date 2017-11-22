@@ -114,6 +114,13 @@
 							</div>
 
 							<div class="tablet-6 columns input-field">
+								<input type="text" name="movil_usuario" id="movil_usuario" value="<%- movil_usuario %>" class="validate">
+								<label for="movil_usuario">Celular</label>
+							</div>
+						</div>
+
+						<div class="row">
+							<div class="small-12 columns input-field">
 								<select name="codigo_nivel_educacion" id="codigo_nivel_educacion" data-placeholder="Seleccione" placeholder="Seleccione" class="validate" required>
 									<option value="" disabled selected>Seleccione</option>
 									@foreach( App\NivelEducacion::getLevels() as $level)
@@ -122,10 +129,10 @@
 								</select>
 								<label for="codigo_nivel_educacion">Nivel educación:</label>
 							</div>
+						</div>
 
-							<div id="step-profile-professions">
-								{{-- Render image template--}}
-							</div>
+						<div id="step-profile-professions">
+							{{-- Render image template--}}
 						</div>
 
 						<input type="submit" class="registration-next-email-button right button small radius btn-resetc" value="SIGUIENTE">
@@ -147,8 +154,8 @@
 	{{-- Professions template --}}
 	<script type="text/template" id="professions-profile-tpl">
 		<div class="row">
-			<div class="small-12 columns input-field">
-				<select name="codigo_profesion_persona" id="codigo_profesion_persona" class="browser-default choice-select-autocomplete change-choice" data-ajax--url="<%= window.Misc.urlFull( Route.route('profesiones.index') ) %>" data-initial-value="<%- typeof(codigo_profesion_persona) !== 'undefined' ? codigo_profesion_persona : '' %>" data-placeholder="Seleccione" placeholder="Seleccione" required>
+			<div class="tablet-12 columns input-field">
+				<select name="codigo_profesion_persona" id="codigo_profesion_persona" style="max-width:100%;" class="browser-default choice-select-autocomplete change-choice" data-ajax--url="<%= window.Misc.urlFull( Route.route('profesiones.index') ) %>" data-initial-value="<%- typeof(codigo_profesion_persona) !== 'undefined' ? codigo_profesion_persona : '' %>" data-placeholder="Seleccione" placeholder="Seleccione" required>
 				</select>
 				<label for="codigo_profesion_persona">Profesión</label>
 			</div>

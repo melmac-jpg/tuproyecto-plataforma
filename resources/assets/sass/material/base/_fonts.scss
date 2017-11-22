@@ -411,6 +411,7 @@ html, html a {
 	}
 }
 .text-md {
+	word-break: break-word;
 	font-size: rem-calc($text-medium) !important;
 	* {
 		font-size: rem-calc($text-medium);
