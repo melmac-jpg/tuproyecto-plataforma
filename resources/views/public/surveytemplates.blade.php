@@ -140,7 +140,7 @@
 	<div id="grouping-survey-<%- codigo_grupo_pregunta_encuesta %>" class="grouping-survey-questions panel-item">
 		<div class="title-panel">
 			<h4 class="dark-text heavy-header"><%- nombre_grupo_pregunta_encuesta %></h4>
-			<p class="gray-dark-text text-md"><%- desc_grupo_pregunta_encuesta %></p>
+			<p class="gray-dark-text text-md"><%= desc_grupo_pregunta_encuesta %></p>
 		</div>
 	</div>
 </script>
