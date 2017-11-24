@@ -60,6 +60,7 @@ class Curso extends Model {
 			$query->leftjoin('aprende.inscripcion_curso', function($join) {
 				$join->on('inscripcion_curso.codigo_curso', '=', 'curso.codigo_curso')
 					->where('inscripcion_curso.codigo_usuario', '=', Auth::user()->codigo_usuario)
+					->where('inscripcion_curso.codigo_institucion', '=', RegistroSesion::getInstitution())
 					->where('inscripcion_curso.codigo_estado', '=', Estado::getState('active'));
 	        });
 		}

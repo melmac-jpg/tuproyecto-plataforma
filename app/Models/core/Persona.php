@@ -21,7 +21,7 @@ class Persona extends Model
 
    	public $timestamps = false;
 
-   	protected $fillable = ['primer_apellido_persona', 'segundo_apellido_persona', 'genero_persona', 'estado_civil_persona', 'codigo_nivel_educacion'];
+   	protected $fillable = ['primer_apellido_persona', 'segundo_apellido_persona', 'genero_persona', 'estado_civil_persona', 'codigo_nivel_educacion', 'codigo_profesion_persona'];
 
 	public function isValid($data)
 	{
@@ -45,7 +45,7 @@ class Persona extends Model
 
 		// User Mentor
 		$query->join('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario');
-		$query->join('core.especialidad', 'persona.codigo_especialidad', '=', 'especialidad.codigo_especialidad');		
+		$query->join('core.especialidad', 'persona.codigo_especialidad', '=', 'especialidad.codigo_especialidad');
 		$query->join('seguridad.rol_usuario', 'persona.codigo_usuario', '=', 'rol_usuario.user_id');
 
 		// City / Country
@@ -54,6 +54,7 @@ class Persona extends Model
 
 		$query->where('rol_usuario.role_id', Rol::getRole('mentor'));
 		$query->where('rol_usuario.codigo_institucion', RegistroSesion::getInstitution());
+		$query->where('rol_usuario.codigo_estado', Estado::getState('active'));
 
  		if(Input::has('specialty')) {
 

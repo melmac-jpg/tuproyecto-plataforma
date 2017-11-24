@@ -14,7 +14,7 @@
 					@if( Auth::check() && Auth::user()->hasRole(['mentor']) === false )
 						<div id="content-create-mentor">
 							<p class="text-md clean-bottom text-center thin-text">
-								{!! transtp('mentoring.invitation', ['route' => route('mentoria.mentores.create', [], false)]) !!}
+								{!! transtp('mentoring.invitation', ['route' => route('mentoria.mentores.create', [])]) !!}
 							</p>
 						</div>
 					@endif
@@ -133,7 +133,7 @@
 			<div class="top-item-carduser">
 				<ul class="inline-list-grid">
 					<li class="has-image">
-						<a href="<%- Route.route('mentoria.mentores.show', {'mentores': nickname_usuario}) %>"> 
+						<a href="<%- Route.route('mentoria.mentores.show', {'mentores': nickname_usuario}) %>">
 							<img src="<%= imagen_usuario %>" alt="<%- nombre_usuario %>" class="img-carduser size50" onerror="imageDefault(this,'{{ config('tuproyecto.avatar_image') }}')">
 						</a>
 					</li>
@@ -259,7 +259,7 @@
 							<tr>
 								<th width="60%" colspan="2">Necesito ayuda en</th>
 								<th width="10%" class="text-center">Rol</th>
-								<th width="15%" class="text-left">Tema</th>								
+								<th width="15%" class="text-left">Tema</th>
 								<th width="25%" class="text-right">Evaluación</th>
 							</tr>
 						</thead>
@@ -310,7 +310,7 @@
 	    </td>
 	    <td class="text-left">
 	    	<%- nombre_tipo_asesoria %>
-	    </td>	    
+	    </td>
 	    <td class="text-right">
 	    	<% if(mentor && !evaluation_mentor || emprendedor && !evaluation_entrepreneur ){ %>
 				<a href="#" class="button xsmall sky-blue radius btn-lowerc btn-clean-margin" data-dropdown="drop-opts-mentoring-question" aria-controls="drop-opts-mentoring-question" data-options="is_hover:false;align:bottom">Opciones</a>
@@ -379,7 +379,7 @@
 					{{-- <dd>
 						<i class="mdi mdi-tag-outline secondary mdi-18 icon-info-card"></i>
 						<span>Mercadeo, Finanzas, Informática, Innvación.</span>
-					</dd> --}}					
+					</dd> --}}
 					<dd>
 						<label class="label single text-sm"><em>Evaluación:</em></label>
 						<% if(mentor && !evaluation_mentor || emprendedor && !evaluation_entrepreneur ){ %>

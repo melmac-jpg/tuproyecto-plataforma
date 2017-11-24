@@ -159,7 +159,7 @@
 				</select>
 			</div>
 			<div class="mobile-3 small-1 columns">
-				 <a class="btn-floating btn-large waves-effect waves-light inst-bgcolor-secondary radius" data-tooltip aria-haspopup="true" title="Crear entidad" data-reveal-id="modal-base-create-entity" data-options="disable_for_touch:true"><i class="mdi mdi-plus"></i></a>
+				 <a class="btn-floating small btn-small waves-effect waves-light inst-bgcolor-secondary icon-circle white-text" data-tooltip aria-haspopup="true" title="Crear entidad" data-reveal-id="modal-base-create-entity" data-options="disable_for_touch:true"><i class="mdi mdi-plus"></i></a>
 			</div>
 		</div>
 	</div>

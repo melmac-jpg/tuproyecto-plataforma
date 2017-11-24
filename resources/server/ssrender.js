@@ -20,7 +20,7 @@ const handleRequest = (req, res) => {
     // retrive data from the server request
     let promiseData = Promise.resolve(req.body);
 
-	return promiseData.then((rawData) => {
+	return promiseData.then(rawData => {
 
 		let parsedData = camelizeKeys(rawData);
 		const branch = matchRoutes(routes, req.url);

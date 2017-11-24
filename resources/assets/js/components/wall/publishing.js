@@ -2,7 +2,7 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import Misc from '../../helpers/misc';
+import { strToNickname, imageDefault } from '../../helpers/misc';
 import { thumbs } from '../../helpers/states';
 import { Route, Link, Switch } from 'react-router-dom';
 
@@ -20,7 +20,7 @@ const ButtonPublishing = ({ match, ownerData, hasChannel }) => (
         <div id="panel-wall-publishing" className="panel-content radius">
             <ul className="inline-list-grid vcenter">
                 <li className="has-image">
-                    <img src={ownerData.imagenUsuario} alt={Misc.strToNickname(ownerData.nicknameUsuario)} onError={e => { Misc.imageDefault(e.target, thumbs.avatar()) }} className="rounded-img size40" />
+                    <img src={ownerData.imagenUsuario} alt={strToNickname(ownerData.nicknameUsuario)} onError={e => { imageDefault(e.target, thumbs.avatar()) }} className="rounded-img size40" />
                 </li>
                 <li>
                     <span className="gray-base-text text-md normal-text">Crea una publicación aquí</span>
@@ -35,9 +35,9 @@ const SwitchForm = ({ match, history, location, ...props }) => {
 
     switch(params.formPublish) {
         case 'post':
-            return (<FormPost {...props} />);
+            return (<FormPost history={history} {...props} />);
         case 'event':
-            return (<FormEvent {...props} />);
+            return (<FormEvent history={history} {...props} />);
         default:
             return null;
     }
@@ -113,12 +113,12 @@ Publishing.propTypes = {
     match: PropTypes.object.isRequired,
     location: PropTypes.object.isRequired,
     history: PropTypes.object.isRequired,
-    onPrivacity: PropTypes.func,
+    passPrivacity: PropTypes.func,
     ownerData: PropTypes.object.isRequired
 };
 
 Publishing.defaultProps = {
-    onPrivacity: () => {}
+    passPrivacity: () => {}
 };
 
 // styles for component

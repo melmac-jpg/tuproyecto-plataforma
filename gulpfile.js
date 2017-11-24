@@ -132,7 +132,8 @@ var PATHS = {
 		 	libsPath +'/Materialize/js/sideNav.js',
   		libsPath +'/foundation/js/foundation.js',
 		 	libsPath +'/jQuery.dotdotdot/src/jquery.dotdotdot.js',
-		 	libsPath +'/datetimepicker/build/jquery.datetimepicker.full.js'
+		 	libsPath +'/datetimepicker/build/jquery.datetimepicker.full.js',
+		 	elixir.config.assetsPath +'/js/helpers/entryShapeAnimator.js'
   	],
   	vendorApp: [
   		libsPath +'/jquery/dist/jquery.js',
