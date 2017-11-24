@@ -47565,12 +47565,13 @@ ul.list-info-editing:not(:last-of-type) {
   border-bottom: 1px solid #CCCCCC; }
   /* line 188, ../../resources/assets/sass/material/module/_editors.scss */
   .wysiwyg-container .wysiwyg-editor {
+    word-break: break-word;
     font-size: 0.9375rem;
     min-height: 3.5em; }
-    /* line 194, ../../resources/assets/sass/material/module/_editors.scss */
+    /* line 196, ../../resources/assets/sass/material/module/_editors.scss */
     .wysiwyg-container .wysiwyg-editor h1, .wysiwyg-container .wysiwyg-editor h2, .wysiwyg-container .wysiwyg-editor h3, .wysiwyg-container .wysiwyg-editor h4, .wysiwyg-container .wysiwyg-editor h5, .wysiwyg-container .wysiwyg-editor h6 {
       color: #000000; }
-    /* line 198, ../../resources/assets/sass/material/module/_editors.scss */
+    /* line 200, ../../resources/assets/sass/material/module/_editors.scss */
     .wysiwyg-container .wysiwyg-editor a, .wysiwyg-container .wysiwyg-editor .wall-post-box .post-content-box .text-description-post a, .wall-post-box .post-content-box .text-description-post .wysiwyg-container .wysiwyg-editor a, .wysiwyg-container .wysiwyg-editor .comment-post-box .post-content-box .text-description-post a, .comment-post-box .post-content-box .text-description-post .wysiwyg-container .wysiwyg-editor a, .wysiwyg-container .wysiwyg-editor .discussion-post-box .post-content-box .text-description-post a, .discussion-post-box .post-content-box .text-description-post .wysiwyg-container .wysiwyg-editor a, .wysiwyg-container .wysiwyg-editor .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .wysiwyg-container .wysiwyg-editor a {
       color: #3199D3;
       text-decoration: none;
@@ -47582,7 +47583,7 @@ ul.list-info-editing:not(:last-of-type) {
       /* line 4, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
       .wysiwyg-container .wysiwyg-editor a:hover, .wysiwyg-container .wysiwyg-editor .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:hover, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .wysiwyg-container .wysiwyg-editor a:hover, .wysiwyg-container .wysiwyg-editor a:focus, .wysiwyg-container .wysiwyg-editor .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:focus, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .wysiwyg-container .wysiwyg-editor a:focus {
         text-decoration: underline; }
-  /* line 209, ../../resources/assets/sass/material/module/_editors.scss */
+  /* line 211, ../../resources/assets/sass/material/module/_editors.scss */
   .wysiwyg-container .wysiwyg-placeholder {
     color: #9e9e9e;
     text-transform: none;
@@ -47590,27 +47591,27 @@ ul.list-info-editing:not(:last-of-type) {
     font-size: 0.875rem;
     font-weight: 200; }
 
-/* line 219, ../../resources/assets/sass/material/module/_editors.scss */
+/* line 221, ../../resources/assets/sass/material/module/_editors.scss */
 .wysiwyg-toolbar {
   border: 0px;
   white-space: normal; }
-  /* line 223, ../../resources/assets/sass/material/module/_editors.scss */
+  /* line 225, ../../resources/assets/sass/material/module/_editors.scss */
   .wysiwyg-toolbar .wysiwyg-toolbar-icon {
     color: #AAAAAA !important; }
 
-/* line 230, ../../resources/assets/sass/material/module/_editors.scss */
+/* line 232, ../../resources/assets/sass/material/module/_editors.scss */
 .wrap-field-comment {
   background-color: #FFFFFF;
   min-height: 2.25rem;
   border: 1px solid #FFFFFF; }
-  /* line 235, ../../resources/assets/sass/material/module/_editors.scss */
+  /* line 237, ../../resources/assets/sass/material/module/_editors.scss */
   .wrap-field-comment:hover {
     background-color: #FFFFFF;
     border: solid 1px #3199D3; }
-    /* line 238, ../../resources/assets/sass/material/module/_editors.scss */
+    /* line 240, ../../resources/assets/sass/material/module/_editors.scss */
     .wrap-field-comment:hover textarea {
       background-color: #FFFFFF; }
-  /* line 243, ../../resources/assets/sass/material/module/_editors.scss */
+  /* line 245, ../../resources/assets/sass/material/module/_editors.scss */
   .wrap-field-comment textarea {
     height: 2.625rem;
     min-height: 2.25rem;
@@ -47622,13 +47623,13 @@ ul.list-info-editing:not(:last-of-type) {
     box-shadow: none;
     padding: 0.5625rem;
     resize: none; }
-    /* line 254, ../../resources/assets/sass/material/module/_editors.scss */
+    /* line 256, ../../resources/assets/sass/material/module/_editors.scss */
     .wrap-field-comment textarea:focus {
       background-color: #FFFFFF; }
-    /* line 258, ../../resources/assets/sass/material/module/_editors.scss */
+    /* line 260, ../../resources/assets/sass/material/module/_editors.scss */
     .wrap-field-comment textarea[aria-invalid*="true"] {
       margin-bottom: 0; }
-  /* line 264, ../../resources/assets/sass/material/module/_editors.scss */
+  /* line 266, ../../resources/assets/sass/material/module/_editors.scss */
   .wrap-field-comment .button-user-comment {
     background-color: #2A3670;
     color: #FFFFFF;
@@ -47642,13 +47643,13 @@ ul.list-info-editing:not(:last-of-type) {
     font-family: "San Francisco", "Helvetica Neue", Helvetica, Roboto, Arial, sans-serif;
     font-weight: 100;
     font-size: 0.75rem; }
-    /* line 281, ../../resources/assets/sass/material/module/_editors.scss */
+    /* line 283, ../../resources/assets/sass/material/module/_editors.scss */
     .wrap-field-comment .button-user-comment:hover {
       border-color: #3199D3;
       background-color: #3199D3;
       color: #FFFFFF; }
 
-/* line 291, ../../resources/assets/sass/material/module/_editors.scss */
+/* line 293, ../../resources/assets/sass/material/module/_editors.scss */
 .editor-content .note-editor {
   padding: 0;
   border: none; }
@@ -65088,23 +65089,23 @@ ul.format-countdown > li {
         border-radius: 64px;
         border: 2px dashed #CCCCCC;
         overflow: hidden; }
-      /* line 152, ../../resources/assets/sass/material/layout/sections/registrationuser/_registration-process-main.scss */
+      /* line 148, ../../resources/assets/sass/material/layout/sections/registrationuser/_registration-process-main.scss */
       #main-wrap #registration-user-wrapper .registration-process-border .reg-process-info-box .upload-profile-img-main .upload-img-icon-circle {
         position: absolute;
         bottom: 0;
         right: 0; }
 @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
-  /* line 162, ../../resources/assets/sass/material/layout/sections/registrationuser/_registration-process-main.scss */
+  /* line 158, ../../resources/assets/sass/material/layout/sections/registrationuser/_registration-process-main.scss */
   #main-wrap #registration-user-wrapper .registration-process-border {
     border-right: 0;
     padding: 0 1.25rem; } }
-/* line 168, ../../resources/assets/sass/material/layout/sections/registrationuser/_registration-process-main.scss */
+/* line 164, ../../resources/assets/sass/material/layout/sections/registrationuser/_registration-process-main.scss */
 #main-wrap #registration-user-wrapper .reg-content-box {
   padding: 1.875rem 1.25rem; }
-  /* line 171, ../../resources/assets/sass/material/layout/sections/registrationuser/_registration-process-main.scss */
+  /* line 167, ../../resources/assets/sass/material/layout/sections/registrationuser/_registration-process-main.scss */
   #main-wrap #registration-user-wrapper .reg-content-box .registration-next-email-button {
     margin: 1.25rem 0 1.25rem 1.25rem; }
-  /* line 175, ../../resources/assets/sass/material/layout/sections/registrationuser/_registration-process-main.scss */
+  /* line 171, ../../resources/assets/sass/material/layout/sections/registrationuser/_registration-process-main.scss */
   #main-wrap #registration-user-wrapper .reg-content-box .nickname-field-path, #main-wrap #registration-user-wrapper .reg-content-box .nickname-field-message {
     font-size: 0.75rem;
     white-space: pre-wrap;
@@ -65117,10 +65118,10 @@ ul.format-countdown > li {
     /* Opera 7 */
     word-wrap: break-word;
     /* Internet Explorer 5.5+ */ }
-  /* line 184, ../../resources/assets/sass/material/layout/sections/registrationuser/_registration-process-main.scss */
+  /* line 180, ../../resources/assets/sass/material/layout/sections/registrationuser/_registration-process-main.scss */
   #main-wrap #registration-user-wrapper .reg-content-box .input-field {
     margin-bottom: 2.1875rem; }
-/* line 189, ../../resources/assets/sass/material/layout/sections/registrationuser/_registration-process-main.scss */
+/* line 185, ../../resources/assets/sass/material/layout/sections/registrationuser/_registration-process-main.scss */
 #main-wrap #registration-user-wrapper .registration-process-form {
   margin: 1.25rem 0; }
 

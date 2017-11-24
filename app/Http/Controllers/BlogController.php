@@ -17,6 +17,8 @@ class BlogController extends Controller {
     {
         $this->middleware('auth', ['except' => ['index', 'show', 'showUrl', 'filterCategory']]);
         $this->middleware('intended', ['only' => ['index', 'show', 'showUrl', 'filterCategory']]);
+
+        $this->middleware('subscription', ['only' => ['create', 'store', 'update']]);
     }
 
 	/**

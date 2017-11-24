@@ -16,7 +16,7 @@ class InscripcionCurso extends Model {
 	 */
 	protected $table = 'aprende.inscripcion_curso';
 
-	public $incrementing = false;
+   	protected $primaryKey = 'codigo_inscripcion_curso';
 
 	public $timestamps = false;
 
@@ -41,26 +41,21 @@ class InscripcionCurso extends Model {
         $registrations = [];
         $query = InscripcionCurso::query();
         $query->select('inscripcion_curso.codigo_usuario','inscripcion_curso.codigo_curso','usuario.nickname_usuario', 'usuario.imagen_usuario', DB::raw("(CASE usuario.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE nombre_usuario END) as nombre_usuario"), 'ciudad.nombre_ciudad', 'pais.nombre_pais');
-        
+
         $query->join('core.estado', 'inscripcion_curso.codigo_estado', '=', 'estado.codigo_estado');
 
         // User Registration
         $query->join('seguridad.usuario', 'inscripcion_curso.codigo_usuario', '=', 'usuario.codigo_usuario');
         $query->leftJoin('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario');
 
-        $query->join('core.usuario_institucion', function($join) {
-            $join->on('inscripcion_curso.codigo_usuario', '=', 'usuario_institucion.codigo_usuario')
-                ->where('usuario_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
-                ->where('usuario_institucion.codigo_estado', '=', Estado::getState('active'));
-        });
-
         // City / Country
         $query->leftjoin('core.ciudad', 'usuario.codigo_ciudad', '=', 'ciudad.codigo_ciudad');
         $query->leftjoin('core.pais', 'ciudad.codigo_pais', '=', 'pais.codigo_pais');
-        
-        $query-> where('inscripcion_curso.codigo_curso', $course);
-        $query-> where('inscripcion_curso.codigo_estado', Estado::getState('active'));
-        
+
+        $query->where('inscripcion_curso.codigo_curso', $course);
+        $query->where('inscripcion_curso.codigo_estado', Estado::getState('active'));
+        $query->where('inscripcion_curso.codigo_institucion', RegistroSesion::getInstitution());
+
         $query->orderBy('inscripcion_curso.fecha_inscripcion_curso','asc');
         $query->orderBy('inscripcion_curso.hora_inscripcion_curso','asc');
 
@@ -97,17 +92,17 @@ class InscripcionCurso extends Model {
 
         $object->nombre_ciudad = $post->nombre_ciudad;
         $object->nombre_pais = $post->nombre_pais;
-        
+
         $object->url_profile = $post->usuario->getProfileUrl();
 
         return $object;
     }
 
-    public static function registrationCourse($course, $user){
-
-        return InscripcionCurso::select('inscripcion_curso.*')
-            ->where('codigo_curso', '=', $course)
+    public static function registrationCourse($course, $user)
+    {
+        return InscripcionCurso::where('codigo_curso', '=', $course)
             ->where('codigo_usuario', '=', $user)
+            ->where('codigo_institucion', '=', RegistroSesion::getInstitution())
             ->where('codigo_estado', '=', Estado::getState('active'))
             ->first();
     }
