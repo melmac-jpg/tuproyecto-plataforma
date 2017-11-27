@@ -6,6 +6,14 @@
 	* =========================
 	*/
 
+	.section-land {
+		.title-section-land {
+			color: $black;
+			font-weight: 300;
+			font-family: 'Ubuntu', sans-serif;
+		}
+	}
+
 	/**
 	* =========================
 	* Sections styles
@@ -14,5 +22,10 @@
 
 	@extend %copo-header !optional;
 	@extend %copo-slider !optional;
+	@extend %copo-practice-areas !optional;
+	@extend %copo-services !optional;
+	@extend %copo-testimonial !optional;
+	@extend %copo-study-cases !optional;
+	@extend %copo-contact !optional;
 
 }

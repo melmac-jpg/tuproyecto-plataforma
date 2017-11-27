@@ -1,145 +1,3 @@
-{{-- coomeva services  --}}
-{{-- <section id="coomeva-services-section" class="block-vpadding-both">
-	<div class="row">
-		<div class="small-12 columns">
-			<div class="content-data-list">
-				<ul class="browse-list-mask mobile-block-grid-1 tablet-block-grid-3 medium-block-grid-3">
-					<li>
-						<a href="#">
-							<div class="item-wrap-list radius text-center coomeva-services-boxes">
-								<img class="coomeva-services-item-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/coomeva/coomeva-services-laptop-chart.png" alt="">
-								<div class="services-title-box paragraph-hpadding-both">
-									<h5 class="services-title">Información empresarial</h5>
-								</div>
-							</div>
-						</a>
-					</li>
-					<li>
-						<a href="#">
-							<div class="item-wrap-list radius text-center coomeva-services-boxes">
-								<img class="coomeva-services-item-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/coomeva/coomeva-services-support.png" alt="">
-								<div class="services-title-box paragraph-hpadding-both">
-									<h5 class="services-title">Asesorías y acompañamiento</h5>
-								</div>
-							</div>
-						</a>
-					</li>
-					<li>
-						<a href="#">
-							<div class="item-wrap-list radius text-center coomeva-services-boxes">
-								<img class="coomeva-services-item-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/coomeva/coomeva-services-financial.png" alt="">
-								<div class="services-title-box paragraph-hpadding-both">
-									<h5 class="services-title">Financiación</h5>
-								</div>
-							</div>
-						</a>
-					</li>
-				</ul>
-			</div>
-		</div>
-	</div>
-</section> --}}
-
-{{-- galardon --}}
-{{-- <section id="coomeva-galardon-section" class="block-vpadding-both">
-	<div class="row">
-		<div class="small-12 columns">
-			<div class="content-data-list">
-
-				<ul class="tabs browse-list-mask mobile-block-grid-1 tablet-block-grid-4 medium-block-grid-4" data-deep-link="true" data-update-history="true" data-deep-link-smudge="true" data-deep-link-smudge="500" data-tabs id="deeplinked-tabs">
-					<li class="tabs-title is-active">
-						<a href="#panel1d" aria-selected="true">
-							<div class="item-wrap-list radius text-center coomeva-galardon-boxes">
-								<img class="coomeva-galardon-item-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/coomeva/coomeva-microempresas.png" alt="">
-								<div class="galardon-title-box paragraph-hpadding-both">
-									<h5 class="galardon-title"><b>Micro</b>empresa</h5>
-								</div>
-							</div>
-						</a>
-					</li>
-					<li class="tabs-title">
-						<a href="#panel2d">
-							<div class="item-wrap-list radius text-center coomeva-galardon-boxes">
-								<img class="coomeva-galardon-item-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/coomeva/coomeva-pequena-empresa.png" alt="">
-								<div class="galardon-title-box paragraph-hpadding-both">
-									<h5 class="galardon-title"><b>Pequeña</b> empresa</h5>
-								</div>
-							</div>
-						</a>
-					</li>
-					<li class="tabs-title">
-						<a href="#panel3d">
-							<div class="item-wrap-list radius text-center coomeva-galardon-boxes">
-								<img class="coomeva-galardon-item-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/coomeva/coomeva-mediana-empresa.png" alt="">
-								<div class="galardon-title-box paragraph-hpadding-both">
-									<h5 class="galardon-title"><b>Mediana</b> empresa</h5>
-								</div>
-							</div>
-						</a>
-					</li>
-					<li class="tabs-title">
-						<a href="#panel4d">
-							<div class="item-wrap-list radius text-center coomeva-galardon-boxes">
-								<img class="coomeva-galardon-item-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/coomeva/coomeva-gran-empresa.png" alt="">
-								<div class="galardon-title-box paragraph-hpadding-both">
-									<h5 class="galardon-title"><b>Gran</b> empresa</h5>
-								</div>
-							</div>
-						</a>
-					</li>
-					<li class="tabs-title">
-						<a href="#panel4d">
-							<div class="item-wrap-list radius text-center coomeva-galardon-boxes">
-								<img class="coomeva-galardon-item-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/coomeva/coomeva-mujer-emprendedora.png" alt="">
-								<div class="galardon-title-box paragraph-hpadding-both">
-									<h5 class="galardon-title"><b>Gran</b> empresa</h5>
-								</div>
-							</div>
-						</a>
-					</li>
-					<li class="tabs-title">
-						<a href="#panel4d">
-							<div class="item-wrap-list radius text-center coomeva-galardon-boxes">
-								<img class="coomeva-galardon-item-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/coomeva/coomeva-empresas-ecoeficientes.png" alt="">
-								<div class="galardon-title-box paragraph-hpadding-both">
-									<h5 class="galardon-title"><b>Gran</b> empresa</h5>
-								</div>
-							</div>
-						</a>
-					</li>
-					<li class="tabs-title">
-						<a href="#panel4d">
-							<div class="item-wrap-list radius text-center coomeva-galardon-boxes">
-								<img class="coomeva-galardon-item-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/coomeva/coomeva-empresas-solidarias.png" alt="">
-								<div class="galardon-title-box paragraph-hpadding-both">
-									<h5 class="galardon-title"><b>Gran</b> empresa</h5>
-								</div>
-							</div>
-						</a>
-					</li>
-				</ul>
-
-
-				<div class="tabs-content" data-tabs-content="deeplinked-tabs">
-				  	<div class="tabs-panel is-active" id="panel1d">
-				    	<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-				 	</div>
-				  	<div class="tabs-panel" id="panel2d">
-				    	<p>Vivamus hendrerit arcu sed erat molestie vehicula. Sed auctor neque eu tellus rhoncus ut eleifend nibh porttitor. Ut in nulla enim. Phasellus molestie magna non est bibendum non venenatis nisl tempor. Suspendisse dictum feugiat nisl ut dapibus.</p>
-				  	</div>
-				  	<div class="tabs-panel" id="panel3d">
-				    	<p>At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint occaecati</p>
-				  	</div>
-				  	<div class="tabs-panel" id="panel4d">
-				    	<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-				  	</div>
-				</div>
-
-
-			</div>
-		</div>
-	</div>
-</section> --}}
 @extends('layout.landing.layout')
 
 @section('content')
@@ -229,7 +87,7 @@
 								<img src="http://static.tuproyecto.com/images/institutions/coomeva/coomeva-member-benefits-networking.jpg" alt="">
 								<div class="coomeva-support-inner-box networking">
 									<h5 class="coomeva-support-title white-text title-medium">Networking</h5>
-									<p class="coomeva-support-text text-paragraph-large white-text">Participa en redes que te permitan acceder a contactos profesionales, laborales y empresariales.</p>
+									<p class="coomeva-support-text text-paragraph-large white-text">Participa en redes que te permiten acceder a contactos profesionales, laborales y empresariales.</p>
 								</div>
 							</div>
 						</div>
@@ -240,7 +98,7 @@
 								<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/coomeva/coomeva-member-benefits-offer.jpg" alt="">
 								<div class="coomeva-support-inner-box offer">
 									<h5 class="coomeva-support-title white-text title-medium">Ofertas especializadas</h5>
-									<p class="coomeva-support-text text-paragraph-large white-text">Accede a productos y servicios de acuerdo a tu ocupación y/o profesionales.</p>
+									<p class="coomeva-support-text text-paragraph-large white-text">Accede a productos y servicios de acuerdo a tu ocupación y/o profesión.</p>
 								</div>
 							</div>
 
@@ -402,7 +260,7 @@
 													</h5>
 												</div>
 												<div class="bottom-item-list text-center">
-													<a class="button tiny radius button-inst-secondary" href="">Ver más</a>
+													<a href="{{ URL::route('blog.categoria.articulo', array($article->url_tipo_contenido, $article->url_contenido)) }}" title="{{ $article->nombre_contenido }}" class="button tiny radius button-inst-secondary">Ver más</a>
 												</div>
 											</div>
 										</li>
