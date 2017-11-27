@@ -196,7 +196,7 @@ app || (app = {});
 					params: {
 						'_token': $('meta[name="csrf-token"]').attr('content'),
                         'codigo_usuario': _this.model.get('codigo_usuario'),
-                        'codigo_documento': window._tp.getTypeAttached['curriculum'],
+                        'codigo_documento': window._tp.docAttached['curriculum'],
                         'codigo_privacidad_contenido': window._tp.typePrivacy['private']
 					}
 				},
@@ -240,6 +240,7 @@ app || (app = {});
 				dragAndDrop: {
 					extraDropzones: []
 				},
+                messages: window._tp.messages,
 				showMessage: function (message) {
 					return alertify.alert(message);
 				},
@@ -320,11 +321,9 @@ app || (app = {});
         *
         */
         itemWasLoaded: function ($itemFile, fileObj) {
-
             $itemFile.find('.preview-link').attr('href', fileObj.direccion_adjunto);
 
             var $fieldFile = this.$('#direccion_adjunto');
-
             $fieldFile.val( fileObj.direccion_adjunto );
 
             this.onReadyFile();

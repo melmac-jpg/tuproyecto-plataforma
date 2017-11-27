@@ -1,3 +1,4 @@
+require('isomorphic-fetch');
 const path = require('path');
 
 // define assets path for application
@@ -16,22 +17,42 @@ const Misc         = require('./helpers/misc');
 
 // foundation zurb
 const Foundation = global && global.Foundation ? require('foundation') : null;
+const Materialize = global && global.Materialize ? require('Materialize') : null;
 
 // inputmask
 let Inputmask = null;
+
+// svg animate
+const jsonEntryPreloader = require('./helpers/entry-shape-preloader.json');
+const jsonItemPreloader = require('./helpers/item-shape-preloader.json');
+let SvgEntryAnim = null;
 if(typeof window !== 'undefined') {
+    window.$ = window.jQuery = jQuery;
+
     require('../libs/inputmask/dist/inputmask/inputmask.extensions.js');
     require('../libs/inputmask/dist/inputmask/inputmask.numeric.extensions.js');
     Inputmask = require('../libs/inputmask/dist/inputmask/inputmask.phone.extensions.js');
     require('../libs/inputmask/dist/inputmask/jquery.inputmask.js');
+
+    // select2
+    const select2 = require('select2');
+    select2(window, jQuery);
+    require('select2/dist/js/i18n/es.js');
+
+    // datetimepicker
+    // require('../libs/datetimepicker/build/jquery.datetimepicker.full.js')(jQuery);
+
+    // svg animation
+    const Snap = require('snapsvg');
+    SvgEntryAnim = require('svg-entry-animator');
 }
 
 // wnumb
-const wNumb = require('../libs/wnumb/wNumb.js');
+const wNumb = require('wnumb');
 
-// moment
-const es = require('moment/locale/es.js');
+// moment.js
 const moment = require('moment');
+require('moment/locale/es.js');
 
 // Globalize
 const Globalize = require('globalize/dist/globalize');
@@ -45,13 +66,18 @@ let locale = 'es-CO';
 // function to initialize plugins
 // ------------------------------
 const initApp = module.exports = exports = function () {
+    // fix error about getAttribute method for comment object dom
+    Object.getPrototypeOf(document.createComment('')).getAttribute = function() {}
+
     // override Materialize forms default validation
     global.validate_field = () => {};
 
-    initConfigForm();
     configInputMask();
+    select2Trigger();
+    datepickerTrigger();
+    initConfigForm();
     (new InitAnimated()).initialize();
-};
+}
 // initialize methods immediately
 // ------------------------------
 !(function () {
@@ -65,14 +91,14 @@ const initApp = module.exports = exports = function () {
 }).call(this);
 
 // config formatting functions
-exports.copCurrencyF = wNumb({
+const copCurrencyF = module.exports.copCurrencyF = wNumb({
     mark: ',',
     thousand: '.',
     decimals: 0,
     prefix: '$',
     negativeBefore: '- '
 });
-exports.dolarCurrencyF = wNumb({
+const dolarCurrencyF = module.exports.dolarCurrencyF = wNumb({
     mark: '.',
     thousand: ',',
     decimals: 0,
@@ -280,14 +306,14 @@ function initFoundation () {
             }
         }
     });
-};
+}
 
 /*
-* initialize form config
-*/
-const initConfigForm = () => {
+ * initialize form config
+ */
+const initConfigForm = module.exports.initConfigForm = (parentNode) => {
     // Show maxLength
-    $('[data-maxlen]').each(function(index, el) {
+    $('[data-maxlen]', parentNode).each(function(index, el) {
         var $el = $(el),
             textFld = $el.val(),
             maxLength = parseInt( $el.data('maxlen') ),
@@ -318,13 +344,14 @@ const initConfigForm = () => {
 
     // Initialize Materialize form fields
     Materialize.updateTextFields();
-    $('select').material_select();
-    $('textarea.materialize-textarea').trigger('autoresize');
-    $('input[data-abide-validator*=maxLength], textarea[data-abide-validator*=maxLength], input[length], textarea[length]').characterCounter();
-    $('.button-collapse').sideNav();
+    $('select', parentNode).material_select('destroy');
+    $('select', parentNode).material_select();
+    $('textarea.materialize-textarea', parentNode).trigger('autoresize');
+    $('input[data-abide-validator*=maxLength], textarea[data-abide-validator*=maxLength], input[length], textarea[length]', parentNode).characterCounter();
+    $('.button-collapse', parentNode).sideNav();
 
     // reload plugins
-    $('select').trigger('change.select2');
+    $('select', parentNode).trigger('change.select2');
 
     // handler events plugins
     $(document).off('focus blur', '.tagsinput input');
@@ -343,8 +370,8 @@ const initConfigForm = () => {
 };
 
 /**
-* to validate forms with Editor
-*/
+ * to validate forms with Editor
+ */
 function validateForm () {
     Foundation.libs.abide['init'] = function (scope, method, options) {
         this.bindings(method, options);
@@ -411,11 +438,11 @@ function validateForm () {
             validateFormEvents(el);
         });
     };
-};
+}
 /**
-* validate fields
-* @param $invalid_fields collection or element
-*/
+ * validate fields
+ * @param $invalid_fields collection or element
+ */
 function validateFields ($invalid_fields) {
     $invalid_fields = $($invalid_fields);
 
@@ -442,9 +469,9 @@ function validateFields ($invalid_fields) {
     return _return;
 };
 /**
-* focus scroll in invalid inputs
-* @parem Element formInvalid
-*/
+ * focus scroll in invalid inputs
+ * @parem Element formInvalid
+ */
 function invalidFocusField (formInvalid) {
     var $target = $(formInvalid).find(':input[data-invalid]:eq(0)').parent();
 
@@ -471,7 +498,7 @@ function invalidFocusField (formInvalid) {
             complete: null
         });
     }
-};
+}
 function validateFieldOne (form, originalSelf, e) {
 
     var settings = form.data(Foundation.libs.abide.attr_name(true) + '-init') || {};
@@ -482,10 +509,10 @@ function validateFieldOne (form, originalSelf, e) {
         // customize validation
         validateFields(originalSelf);
     }.bind(originalSelf), settings.timeout);
-};
+}
 /**
-* validate form events
-*/
+ * validate form events
+ */
 function validateFormEvents (formScope) {
     (({}).toString.call(formScope).slice(8, -1) === 'HTMLFormElement') || (formScope = 'form[data-abide]');
 
@@ -561,12 +588,12 @@ function validateFormEvents (formScope) {
           validateFieldOne(form, this, e);
         }
     });
-};
+}
 
 /**
-* Trigger jquery.inputmask plugin config
-*/
-const configInputMask = () => {
+ * Trigger jquery.inputmask plugin config
+ */
+const configInputMask = module.exports.configInputMask = (element) => {
     Inputmask.extendDefaults({
         autoUnmask: true,
         removeMaskOnSubmit: true,
@@ -740,18 +767,20 @@ const configInputMask = () => {
     };
 
     for (var selector in config){
-        $(selector).each(function(index, el) {
+        var $selector = $(element).length ? $(element).filter(selector) : $(selector);
+
+        $selector.each(function(index, el) {
             var $el = $(el);
 
             $el.inputmask( config[selector] );
         });
     }
-};
+}
 
 /**
-* config moment.js
-*/
-function configDateFormatter () {
+ * config moment.js
+ */
+function configDateFormatter() {
     // redefine moment locale
     var monthsShortDot = 'Ene._Feb._Mar._Abr._May._Jun._Jul._Ago._Sep._Oct._Nov._Dic.'.split('_'),
         monthsShort = 'Ene_Feb_Mar_Abr_May_Jun_Jul_Ago_Sep_Oct_Nov_Dic'.split('_');
@@ -774,8 +803,8 @@ function configDateFormatter () {
 }
 
 /*
-* load globalize for internationalization and localization
-*/
+ * load globalize for internationalization and localization
+ */
 function configGlobalize () {
     // load required CLDR JSON
     Globalize.load(
@@ -787,4 +816,225 @@ function configGlobalize () {
     Globalize.loadMessages( require('../../lang/es/messages.json') );
 
     Globalize.locale( locale );
+}
+
+/**
+ * init select2 plugin
+ */
+const select2Trigger = module.exports.select2Trigger = (element) => {
+    let config = {
+        '.choice-select' : { language:"es", placeholder:'Seleccione una opción' },
+        '.choice-select-deselect'  : { language:"es", placeholder:'Seleccione una opción', allowClear: true },
+        '.choice-select-nosearch' : { language:"es", placeholder:'Seleccione una opción', minimumResultsForSearch: Infinity },
+        '.choice-select-deselect-nosearch' : {
+            language:"es",
+            placeholder:'Seleccione una opción',
+            allowClear: true,
+            minimumResultsForSearch: Infinity
+        },
+        '.choice-select-no-single' : {},
+        '.choice-select-multiple': {},
+        '.choice-select-autocomplete': {
+            language: "es",
+            allowClear: true,
+            placeholder:'Seleccione una opción',
+            ajax: {
+                delay: 250,
+                data: function (params) {
+
+                    return {
+                        q: params.term,
+                        page: params.page
+                    };
+                },
+                processResults: function (data, params) {
+                    params.page = params.page || 1;
+
+                    return {
+                        results: data,
+                        pagination: {
+                            more: (params.page * 30) < data.total_count
+                        }
+                    };
+                },
+                escapeMarkup: function (markup) { return markup; },
+                cache: false,
+                minimumInputLength: 1
+            }
+        }
+    };
+
+    // Instance selects to choice plugin
+    for(var selector in config) {
+        var $selector = $(element).length ? $(element).filter(selector) : $(selector);
+
+        $selector.each(function(index, el) {
+            var $el = $(el);
+
+            if( $el.data('select2') == undefined ) {
+                if( $el.data('ajax--url') ) {
+                    config[selector].ajax.url = $el.data('ajax--url');
+                }
+
+                $el.select2(config[selector]);
+
+                $el.on('select2:open', function (evt) {
+                    var elSelect = $(evt.target);
+                    var w = elSelect.next('.select2-container').css('width');
+
+                    $('.select2-dropdown').css('min-width', w);
+                });
+
+                // set default option
+                if(selector == '.choice-select-autocomplete') {
+                    var initialId = $el.data('initial-value');
+                    var $option = null;
+
+                    if(initialId) {
+                        var ajaxOptions = $el.data('select2').dataAdapter.ajaxOptions;
+
+                        $option = $('<option selected>Loading...</option>').val(initialId);
+                        $el.append($option).trigger('change.select2');
+
+                        $.get( ajaxOptions.url, {dataId:initialId}, function(data) {
+                            $option.text(data[0].text).val(data[0].id);
+                            $option.removeData();
+                            $el.trigger('change.select2');
+                        });
+                    }
+
+                    $el.off('select2:unselect')
+                    $el.on('select2:unselect', function (event) {
+                        var $option = $('<option value="" selected></option>');
+                        var $selected = $(event.target);
+
+                        $selected.find('option:selected')
+                        .remove()
+                        .end()
+                        .append($option)
+                        .trigger('change.select2');
+                    });
+                }
+            }
+        });
+    }
+}
+
+/**
+ * Trigger foundation datepicker plugin
+ */
+const datepickerTrigger = module.exports.datepickerTrigger = (element) => {
+    jQuery.datetimepicker.setLocale('es');
+
+    var config = {
+        '.fdatepicker' : {
+            language: 'es',
+            format: 'yyyy-mm-dd'
+        }
+    };
+
+    var configTp = {
+        '.datetimepk': {
+            timepicker: true,
+            format: 'Y-m-d H:i',
+            step: 30,
+            mask: '9999-19-39 29:59',
+            scrollInput: false,
+            startDate: new Date(),
+            allowBlank: true
+        },
+        '.datepk': {
+            timepicker: false,
+            format: 'Y-m-d',
+            step: 30,
+            mask: '9999-19-39',
+            scrollInput: false
+        },
+        '.datebeforepk': {
+            timepicker: false,
+            format: 'Y-m-d',
+            step: 30,
+            mask: '9999-19-39',
+            scrollInput: false,
+            maxDate: new Date()
+        },
+        '.datetimeafterpk': {
+            timepicker: true,
+            format: 'Y-m-d H:i',
+            step: 30,
+            mask: '9999-19-39 29:59',
+            scrollInput: false,
+            startDate: new Date(),
+            allowBlank: true,
+            minDate: new Date()
+        }
+    }
+
+    // set foundation datapicker
+    for (var selector in config){
+        var $selector = $(element).length ? $(element).filter(selector) : $(selector);
+
+        $selector.each(function(index, el) {
+            var $el = $(el);
+
+            if( $el.data('datepicker') === undefined ){
+                $el.fdatepicker(config[selector]);
+            }
+        });
+    }
+
+    // set jQuery datetimepicker
+    for (var selector in configTp){
+        var $selector = $(element).length ? $(element).filter(selector) : $(selector);
+
+        $selector.each(function(index, el) {
+            var $el = $(el);
+
+            if( $el.data('xdsoft_datetimepicker') === undefined ){
+                $el.datetimepicker(configTp[selector]);
+            }
+        });
+    }
+}
+
+/**
+ *
+ */
+const loadSVGEntryAnimation = module.exports.loadSVGEntryAnimation = () => {
+
+    if(!SvgEntryAnim) {
+        return false;
+    }
+
+    const fpsAnim = 24;
+    const widthAnim = 580;
+    const heightAnim = 200;
+
+    const compAnimate = new SvgEntryAnim(
+       jsonEntryPreloader,
+       widthAnim,
+       heightAnim,
+       fpsAnim
+    );
+
+    return compAnimate;
+}
+const loadSVGItemAnimation = module.exports.loadSVGItemAnimation = () => {
+
+    if(!SvgEntryAnim) {
+        return false;
+    }
+
+    const fpsAnim = 24;
+    const widthAnim = 280;
+    const heightAnim = 50;
+
+    const compAnimate = new SvgEntryAnim(
+       jsonItemPreloader,
+       widthAnim,
+       heightAnim,
+       fpsAnim
+    );
+
+    return compAnimate;
 }

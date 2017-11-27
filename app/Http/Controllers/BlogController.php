@@ -6,7 +6,7 @@ use App\Http\Controllers\Controller;
 
 use TuProyecto, Request, View, Response, Auth, App, Input, DB, Log;
 
-use App\Contenido, App\TipoContenido, App\Estado, App\ContenidoInstitucion, App\RegistroSesion;
+use App\Contenido, App\TipoContenido, App\Estado, App\ContenidoInstitucion, App\RegistroSesion, App\PrivacidadContenido;
 
 class BlogController extends Controller {
 
@@ -17,6 +17,8 @@ class BlogController extends Controller {
     {
         $this->middleware('auth', ['except' => ['index', 'show', 'showUrl', 'filterCategory']]);
         $this->middleware('intended', ['only' => ['index', 'show', 'showUrl', 'filterCategory']]);
+
+        $this->middleware('subscription', ['only' => ['create', 'store', 'update']]);
     }
 
 	/**
@@ -62,6 +64,7 @@ class BlogController extends Controller {
 					$article->codigo_usuario = Auth::user()->codigo_usuario;
 					$article->fecha_contenido = date('Y-m-d');
 					$article->hora_contenido = date('H:m:s');
+					$article->privacidad_contenido = PrivacidadContenido::getPrivacy('public');
 					$article->url_contenido = slugtp(Input::get('nombre_contenido'), $article->getTable(), 'url_contenido');
 					$article->save();
 
@@ -152,8 +155,18 @@ class BlogController extends Controller {
 
 				if(Input::has('state_article')){
 					switch (Input::get('state_article')) {
-						case 'pending' || 'inactive':
+						case 'pending':
     						if(Input::has('add_request')){
+								if ( $article->isValidPublication($article->toArray()) ) {
+	    							$codigo_estado = Estado::getState('review');
+								}else{
+									DB::rollback();
+									return response()->json(['success' => false, 'errors' => $article->errors]);
+								}
+    						}
+						break;
+						case 'inactive':
+    						if(Input::has('add_request')) {
 								if ( $article->isValidPublication($article->toArray()) ) {
 	    							$codigo_estado = Estado::getState('review');
 								}else{
@@ -166,6 +179,7 @@ class BlogController extends Controller {
     						if(Input::has('cancel_request')){
     							$codigo_estado = Estado::getState('pending');
     						}
+    					break;
 						case 'published':
     						if(Input::has('finish_request')){
     							$codigo_estado = Estado::getState('pending');
@@ -193,7 +207,6 @@ class BlogController extends Controller {
 				Log::error(sprintf('%s:%s', 'BlogController:update', $e->getMessage()));
 				return response()->json(['success' => false, 'errors' => trans('app.exception')]);
 			}
-
 		}
 	}
 

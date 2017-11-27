@@ -1,0 +1,163 @@
+// resources/assets/js/components/containers/base-editor.js
+import React, { Component } from 'react';
+import PropTypes from 'prop-types';
+import { formToJson } from '../../helpers/misc.js';
+import $ from 'jquery';
+
+class BaseEditor extends Component {
+
+    constructor(props) {
+        super(props);
+
+        // initialize attributes
+        this.loadDependencies();
+
+        let data = props.formCreate ? formToJson(props.formCreate) : {};
+        this.defaultValue = props.value || props.defaultValue || data[props.name] || '';
+
+        // set default states
+        this.state = {
+            value: this.defaultValue,
+            canRender: false
+        };
+
+        // events handler
+        this.handleChange = this.handleChange.bind(this);
+    }
+
+    loadDependencies() {
+        if (typeof window !== 'undefined') {
+            require('bootstrap-sass/assets/javascripts/bootstrap/modal.js');
+            require('bootstrap-sass/assets/javascripts/bootstrap/dropdown.js');
+            require('bootstrap-sass/assets/javascripts/bootstrap/tooltip.js');
+
+            if(
+                $.fn.dropdown.noConflict &&
+                $.fn.tooltip.noConflict
+            ){
+                const bsDropdown = $.fn.dropdown.noConflict();
+                const bsTooltip = $.fn.tooltip.noConflict();
+
+                $.fn.bsDropdown = bsDropdown;
+                $.fn.bsTooltip = bsTooltip;
+            }
+
+            this.ReactSummernote = require('react-summernote').default;
+            require("summernote/dist/summernote.js");
+            require('react-summernote/lang/summernote-es-ES.js');
+        }
+    }
+
+    componentDidMount() {
+        const $nodeEditor = $(this.nodeEditor);
+
+        this.setState({canRender: true});
+
+        $nodeEditor.find('[data-toggle="tooltip"]').bsTooltip();
+        $nodeEditor.find('[data-toggle="dropdown"]').bsDropdown();
+    }
+
+    componentWillReceiveProps(nextProps) {
+
+        let data = nextProps.formCreate ? formToJson(nextProps.formCreate) : {};
+        this.defaultValue = nextProps.value || nextProps.defaultValue || data[nextProps.name] || '';
+
+        this.writeValue(this.defaultValue);
+    }
+
+    /**
+    * @param model
+    * handler when editor model change
+    */
+    handleChange(content) {
+        this.writeValue(content);
+
+        if(this.props.onChange) this.props.onChange(content);
+    }
+
+    /**
+    * @param content
+    * write value for state
+    */
+    writeValue(content) {
+        this.setState({value: content});
+    }
+
+    render() {
+        const ReactSummernote = this.ReactSummernote;
+
+        let defaults = {
+            lang: 'es-ES',
+            height: 100,
+            dialogsInBody: true,
+            placeholder: this.props.placeholder,
+            focus: true,
+            toolbar: [
+                ['font', ['bold', 'italic', 'underline', 'strikethrough']],
+                ['para', ['ul', 'ol', 'paragraph']]
+            ]
+        };
+        const { name, placeholder, required, value, defaultValue, options, onChange, ...props } = this.props;
+        const settings = {...defaults, ...options};
+
+        if (this.state.canRender && ReactSummernote) {
+            return (
+                <div className={`editor-content ${this.props.className}`} ref={node => { this.nodeEditor = node; }}>
+                    <ReactSummernote
+                        value={this.state.value}
+                        options={settings}
+                        onChange={this.handleChange}
+                        {...props}
+                    />
+                    <input
+                        type="hidden"
+                        name={name}
+                        value={this.state.value}
+                        required={required}
+                    />
+                    {/*<div className="col-md-6">
+                        <div className="panel-content radius" dangerouslySetInnerHTML={{ __html: this.state.value }} />
+                    </div>*/}
+                </div>
+            );
+        }
+        else {
+            return (
+                <div className={`editor-content ${this.props.className}`} ref={node => { this.nodeEditor = node; }}>
+                    <textarea
+                        name={name}
+                        value={this.state.value}
+                        required={required}
+                        placeholder={placeholder}
+                        onChange={e => { this.handleChange(e.target.value); }}
+                    />
+                </div>
+            );
+        }
+    }
+}
+
+BaseEditor.propTypes = {
+    formCreate: PropTypes.oneOfType([
+        PropTypes.string,
+        PropTypes.element
+    ]),
+    name: PropTypes.string.isRequired,
+    defaultValue: PropTypes.string,
+    value: PropTypes.string,
+    className: PropTypes.string,
+    required: PropTypes.bool,
+    placeholder: PropTypes.string,
+    options: PropTypes.object,
+    onChange: PropTypes.func
+};
+
+BaseEditor.defaultProps = {
+    name: '',
+    className: '',
+    required: false,
+    placeholder: '',
+    options: {}
+};
+
+export default BaseEditor;

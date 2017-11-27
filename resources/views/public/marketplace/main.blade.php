@@ -397,7 +397,7 @@
 									<input type="radio" id="average_purchase_<%- id_producto %>_2" value="2" <%- window.Misc.inStar(avg_purchase_user) == 2 ? 'checked' : '' %>>
 									<label for="average_purchase_<%- id_producto %>_2" class="label-terms <%- window.Misc.inStarHalf(avg_purchase_user) == 2 ? 'star-half' : '' %>"><i class="mdi mdi-star"></i></label>
 
-									<input type="radio" id="average_purchase_<%- id_producto %>_1" value="1" <%- window.Misc.inStar(avg_purchase_user) == 1 ? 'checked' : '' %> >
+									<input type="radio" id="average_purchase_<%- id_producto %>_1" value="1" <%- window.Misc.inStar(avg_purchase_user) == 1 ? 'checked' : '' %>>
 									<label for="average_purchase_general_1" class="label-terms <%- window.Misc.inStarHalf(avg_purchase_user) == 1 ? 'star-half' : '' %>"><i class="mdi mdi-star"></i></label>
 								</div>
 							</li>
@@ -418,7 +418,7 @@
 									</ul>
 								</li>
 								<li class="text-right">
-									<a href="<%- Route.route('marketplace.show', {'marketplace': url_producto}) %>" class="inst-color-secondary upper-text text-md normal-text">Adquirir</a>
+									<a href="<%- window.Misc.urlFull(Route.route('marketplace.compras.create', {'product': url_producto})) %>" class="inst-color-secondary upper-text text-md normal-text">Adquirir</a>
 								</li>
 							</ul>
 						</div>
@@ -483,7 +483,7 @@
 										<a href="#" title="Añadir a favoritos" class="post-favorite-icon TPfavoritelink gray-light-text"><i class="mdi mdi-heart-outline mdi-24 vcenter"></i></a>
 									</li>
 									<li class="text-right has-image">
-										<a href="<%- Route.route('marketplace.show', {'marketplace': url_producto}) %>" class="inst-color-secondary upper-text text-md">Adquirir</a>
+										<a href="<%- window.Misc.urlFull(Route.route('marketplace.compras.create', {'product': url_producto})) %>" class="inst-color-secondary upper-text text-md">Adquirir</a>
 									</li>
 								<% } %>
 							</ul>
@@ -532,7 +532,7 @@
 									<a href="#" title="Añadir a favoritos" class="post-favorite-icon TPfavoritelink gray-light-text"><i class="mdi mdi-heart-outline mdi-24 vcenter"></i></a>
 								</li>
 								<li class="text-right has-image">
-									<a href="<%- Route.route('marketplace.show', {'marketplace': url_producto}) %>" class="inst-color-secondary upper-text text-md normal-text">Adquirir</a>
+									<a href="<%- window.Misc.urlFull(Route.route('marketplace.compras.create', {'product': url_producto})) %>" class="inst-color-secondary upper-text text-md normal-text">Adquirir</a>
 								</li>
 							<% } %>
 						</ul>
@@ -604,7 +604,7 @@
 												<a href="#" title="Añadir a favoritos" class="post-favorite-icon TPfavoritelink gray-light-text"><i class="mdi mdi-heart-outline mdi-24 vcenter"></i></a>
 											</li>
 											<li class="text-right has-image">
-												<a href="<%- Route.route('marketplace.show', {'marketplace': url_producto}) %>" class="inst-color-secondary upper-text text-md normal-text">Adquirir</a>
+												<a href="<%- window.Misc.urlFull(Route.route('marketplace.compras.create', {'product': url_producto})) %>" class="inst-color-secondary upper-text text-md normal-text">Adquirir</a>
 											</li>
 										<% } %>
 									</ul>

@@ -33,7 +33,7 @@ class UsuarioInstitucion extends Model implements BillableContract {
  	 */
  	protected $dates = ['trial_ends_at', 'subscription_ends_at'];
 
-	public static function getUserInstitution($codigo_usuario){
+	public static function getUserInstitution($codigo_usuario) {
 		$userInstitution = UsuarioInstitucion::where('codigo_usuario', '=', $codigo_usuario)->where('codigo_institucion', '=', RegistroSesion::getInstitution())->first();
 		if(!$userInstitution instanceof UsuarioInstitucion) {
 			$userInstitution = new UsuarioInstitucion();

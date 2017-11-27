@@ -19,7 +19,10 @@ class Form extends Component {
     }
 
     getChildContext () {
-        return { _fields: this.state }
+        return {
+            _fields: this.state,
+            creatorForm: this.formEl
+        }
     }
 
     componentDidMount () {
@@ -97,7 +100,8 @@ Form.contextTypes = {
 };
 
 Form.childContextTypes = {
-    _fields: PropTypes.object
+    _fields: PropTypes.object,
+    creatorForm: PropTypes.any
 };
 
 Form.propTypes = {

@@ -372,6 +372,7 @@ var app = app || {};
         * Trigger foundation datepicker plugin
         */
         datepickerTrigger: function () {
+            $.datetimepicker.setLocale('es');
 
             var config = {
                 '.fdatepicker' : {
@@ -382,7 +383,6 @@ var app = app || {};
 
             var configTp = {
                 '.datetimepk': {
-                    lang: 'es',
                     timepicker: true,
                     format: 'Y-m-d H:i',
                     step: 30,
@@ -390,7 +390,6 @@ var app = app || {};
                     scrollInput: false
                 },
                 '.datepk': {
-                    lang: 'es',
                     timepicker: false,
                     format: 'Y-m-d',
                     step: 30,
@@ -398,7 +397,6 @@ var app = app || {};
                     scrollInput: false
                 },
                 '.datebeforepk': {
-                    lang: 'es',
                     timepicker: false,
                     format: 'Y-m-d',
                     step: 30,
@@ -1701,8 +1699,8 @@ var app = app || {};
                             return {
                                 q: params.term,
                                 page: params.page,
-                                dep: $(this).data('department') ? $(this).data('department') : false,
-                                department: $('#department').find(":selected").val()
+                                dep: $(this).data('department'),
+                                department: $($(this).data('val')).find(":selected").val()
                             };
                         },
                         processResults: function (data, params) {

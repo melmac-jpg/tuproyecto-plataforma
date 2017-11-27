@@ -212,12 +212,14 @@ ul.social-box-icons {
 // -----------
 $button-function-factor: 15%;
 button, .button {
+	$bg-hover-lightness: if(lightness($secondary-bg-color) > 65%, -1 * $button-function-factor, $button-function-factor);
+
 	&.sky-blue {
 		background-color: #{$secondary-bg-color};
-		border-color: scale-color($secondary-bg-color, $lightness: $color-function-factor);
+		border-color: scale-color($secondary-bg-color, $lightness: 0%);
 
 		&:hover, &:focus {
-			background-color: scale-color($secondary-bg-color, $lightness: $color-function-factor);
+			background-color: scale-color($secondary-bg-color, $lightness: $bg-hover-lightness);
 		}
 	}
 
@@ -226,8 +228,6 @@ button, .button {
 	}
 
 	&.inst-secondary-outline {
-		$bg-hover-lightness: if(lightness($secondary-bg-color) > 65%, -1 * $button-function-factor, $button-function-factor);
-
 		border-color: #{$secondary-color};
 		color: #{$secondary-color};
 

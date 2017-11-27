@@ -1,6 +1,5 @@
 // resources/server/ssrender.js
 // dependencies require
-const config                        = require( getAssetsPath('config/config.json', __dirname) );
 const React                         = require('react');
 const { renderToString }            = require('react-dom/server');
 const { StaticRouter }              = require('react-router-dom');
@@ -17,21 +16,19 @@ const { Provider } = require('react-redux');
 // @param res
 //
 const handleRequest = (req, res) => {
-	let store = null;
-	// retrive data from the server request
-	let promiseData = new Promise((resolve, reject) => {
-		req.on('data', (chunk) => {
-			resolve(chunk);
-		});
+    let store = null;
+    // retrive data from the server request
+    let promiseData = Promise.resolve(req.body);
 
-		req.on('error', (e) => {
-			reject( new Error(`Problem with request: ${e.message}`) );
-		});
-	});
+	return promiseData.then(rawData => {
 
-	return promiseData.then((rawData) => {
-		let parsedData = camelizeKeys(JSON.parse(rawData));
+		let parsedData = camelizeKeys(rawData);
 		const branch = matchRoutes(routes, req.url);
+
+        // set host envirotment variable returned by capplication server
+        if( parsedData.session && parsedData.session.rootUrl ){
+            process.env.host = parsedData.session.rootUrl;
+        }
 
 		// create redux store with preloaded state
 		store = factoryStore(parsedData);
@@ -49,7 +46,11 @@ const handleRequest = (req, res) => {
 
 		const markup = renderToString(
 			<Provider store={store}>
-				<StaticRouter basename={ process.env.NODE_ENV !== 'production' ? process.env.BASE_PATHNAME : '' } location={req.url} context={context}>
+				<StaticRouter
+                    basename={ process.env.NODE_ENV !== 'production' || process.env.TEST ? process.env.BASE_PATHNAME : '' }
+                    location={req.url}
+                    context={context}
+                >
 					{renderRoutes(routes, {queryParams: req.query})}
 				</StaticRouter>
 			</Provider>
@@ -65,7 +66,7 @@ const handleRequest = (req, res) => {
 
 		return res.status(context.statusCode || 200).send({
 			content: markup,
-			preloadedState: store.getState()
+			preloadedState: JSON.stringify(store.getState())
 		});
 	});
 }

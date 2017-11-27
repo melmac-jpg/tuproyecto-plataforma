@@ -5,36 +5,31 @@
 	* General styles
 	* =========================
 	*/
-	// Transitions
-	// %top-line-transition {
-	// 	position: relative;
 
-	// 	&:before {
-	// 		content: '';
-	// 		background-color: $cecar-bright-green-color;
-	// 		width: 0;
-	// 		height: 1px;
-	// 		position: absolute;
-	// 		top: 0;
-	// 		left: 0;
-	// 		@include transition(width 1000ms ease);
-	// 	}
-
-	// 	&:hover {
-	// 		&:before {
-	// 			width: 100%;
-	// 		}
-	// 	}
-	// }
+	#banner-land-top {
+		padding-bottom: 0;
+		background-color: transparent;
+	}
 
 	/**
 	* =========================
 	* Sections styles
 	* =========================
 	*/
+	@extend %coomeva-header !optional;
+	@extend %coomeva-slider !optional;
+
+
 	#{$main-land} {
-		@extend %coomeva-stats-numbers !optional;
-		@extend %coomeva-services-section !optional;
-		@extend %coomeva-galardon-section !optional;
+
+		@extend %coomeva-about !optional;
+		@extend %coomeva-benefits !optional;
+		@extend %coomeva-news !optional;
+		@extend %coomeva-partners !optional;
+		@extend %coomeva-support !optional;
+
+		// @extend %coomeva-stats-numbers !optional;
+		// @extend %coomeva-services-section !optional;
+		// @extend %coomeva-galardon-section !optional;
 	}
 }

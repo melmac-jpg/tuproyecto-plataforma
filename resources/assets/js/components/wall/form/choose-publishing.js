@@ -17,13 +17,19 @@ const ChoosePublishing = ({ match, onClose, style }) => {
 
     return(
         <div className="panel-content radius" style={style}>
-            <p className="gray-base-text text-md normal-text">Escoge el tipo de publicación que quieres hacer</p>
+            <p className="gray-base-text text-md">Escoge el tipo de publicación que quieres hacer</p>
 
-            <ul className="publishing-type-actions small-block-grid-4">
+            <ul className="publishing-type-actions small-block-grid-3">
                 <ItemCheckLink
                     to={{ pathname: `${match.url}/post`, state: { modal: true } }}
                     label="Post"
-                    iconClass="mdi mdi-pin sky-blue mdi-36"
+                    iconClass="mdi mdi-pin gray-base mdi-42"
+                    className="choice-publishing-type"
+                />
+                <ItemCheckLink
+                    to={{ pathname: `${match.url}/event`, state: { modal: true } }}
+                    label="Evento"
+                    iconClass="mdi mdi-calendar gray-base mdi-42"
                     className="choice-publishing-type"
                 />
             </ul>

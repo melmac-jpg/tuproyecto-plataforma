@@ -85,7 +85,7 @@
 
 			<div class="mobile-12 tablet-7 columns">
 				<a href="<%= Route.route('blog.categoria.articulo', {'category': url_tipo_contenido, 'article': url_contenido}) %>" title="<%- nombre_contenido %>" title="<%- nombre_contenido %>" class="image-last-article">
-					<img src="<%- imagen_contenido %>" alt="<%- nombre_contenido %>">
+					<img src="<%- imagen_contenido %>" alt="<%- nombre_contenido %>" class="item-thumb" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';">
 				</a>
 			</div>
 
@@ -120,8 +120,8 @@
 	<script type="text/template" id="article-item-list-tpl">
 		<div class="item-wrap-list radius">
 			<div class="top-item-card">
-				<a href="<%= Route.route('blog.categoria.articulo', {'category': url_tipo_contenido, 'article': url_contenido}) %>" title="<%- nombre_contenido %>" class="card-thumb">
-					<img src="<%= imagen_contenido %>" alt=""/>
+				<a href="<%= Route.route('blog.categoria.articulo', {'category': url_tipo_contenido, 'article': url_contenido}) %>" class="card-thumb">
+					<img src="<%= imagen_contenido %>" alt="<%- nombre_contenido %>" class="item-thumb" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';"/>
 				</a>
 			</div>
 			<div class="content-item-card text-left">
@@ -150,7 +150,7 @@
 				<div class="mobile-4 columns">
 					<div class="picture-item-data">
 						<a href="<%= Route.route('blog.categoria.articulo', {'category': url_tipo_contenido, 'article': url_contenido}) %>" title="<%- nombre_contenido %>" class="data-thumbnail">
-							<img src="<%= imagen_contenido %>" alt=""/>
+							<img src="<%= imagen_contenido %>" alt="" class="item-thumb" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';"/>
 						</a>
 					</div>
 				</div>
@@ -413,7 +413,7 @@
 				<div class="mobile-4 columns">
 					<div class="picture-item-data">
 						<a href="<%= Route.route('blog.categoria.articulo', {'category': url_tipo_contenido, 'article': url_contenido}) %>" title="<%- nombre_contenido %>" class="data-thumbnail">
-							<img src="<%= imagen_contenido %>" alt=""/>
+							<img src="<%= imagen_contenido %>" alt="" class="item-thumb" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';"/>
 						</a>
 					</div>
 				</div>
@@ -443,13 +443,15 @@
 	{{-- Image main article Create template --}}
 	<script type="text/template" id="main-image-article-create-tpl">
 		<img src="<%- imagen_contenido %>" alt="<%- nombre_contenido %>" title="<%- nombre_contenido %>" class="item-thumb" onerror="if (this.src != '{{ config('tuproyecto.no_image') }}') this.src = '{{ config('tuproyecto.no_image') }}';">
-		<button id="change-image-article" class="edit-photo change-photo small">
-			<div class="edit-photo-content">
-				<i class="mdi mdi-camera mdi-24 vcenter"></i>
-				<span>Añadir una Imagen</span>
-				<span class="editing-photo-message">Elegir una Imagen</span>
-			</div>
-		</button>
+		<% if(owner){ %>
+			<button id="change-image-article" class="edit-photo change-photo small">
+				<div class="edit-photo-content">
+					<i class="mdi mdi-camera mdi-24 vcenter"></i>
+					<span>Añadir una Imagen</span>
+					<span class="editing-photo-message">Cambiar Imagen</span>
+				</div>
+			</button>
+		<% } %>
 		<input type="hidden" id="imagen_contenido" name="imagen_contenido" value="<%- imagen_contenido %>">
 	</script>
 
@@ -478,7 +480,7 @@
 		<div class="row">
 			<div class="small-12 columns input-field">
 				<input type="text" name="nombre_contenido" id="nombre_contenido" value="<%- nombre_contenido %>" placeholder="" required class="validate">
-				<label for="nombre_contenido">Título</label>
+				<label for="nombre_contenido" data-error="El campo esta vacío">Título</label>
 			</div>
 		</div>
 		<div class="row">
@@ -493,8 +495,8 @@
 		{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-edit-description-article') ) !!}
 			<div class="row">
 				<div class="mobile-12 columns">
-					<textarea name="texto_contenido" id="texto_contenido" rows="3" class="materialize-textarea edit-field-text wysiwyg-single"><%- texto_contenido %></textarea>
-					<label for="texto_contenido" data-error="El campo esta vació o tiene muy pocos caracteres"></label>
+					<textarea name="texto_contenido" id="texto_contenido" rows="3" class="materialize-textarea edit-field-text wysiwyg-single" required  class="validate"><%- texto_contenido %></textarea>
+					<label for="texto_contenido" data-error="El campo esta vacío"></label>
 				</div>
 			</div>
 			<div class="row">

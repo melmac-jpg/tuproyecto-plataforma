@@ -53,7 +53,7 @@ class Institucion extends Model {
 		}elseif (strpos(Request::getHost(), 'bavariadestapafuturo') !== false) {
 			return 'destapafuturo';
 		}
-		return 'tuproyecto';
+		return 'copo';
 	}
 
 	public static function getTypeMembership($type)
@@ -78,6 +78,7 @@ class Institucion extends Model {
 
     public static function getInstitution($institution) {
     	switch ($institution) :
+		    case 'copo': return 1;
 		    case 'terpel': return 37;
 		    case 'innpulsa': return 51;
 		    case 'ecopetrol': return 53;

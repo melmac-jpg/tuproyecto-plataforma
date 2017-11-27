@@ -445,7 +445,7 @@ form {
 		font: {
 			family: $font-family-sanfrancisco;
 			size: rem-calc(12);
-			weight: 200;
+			weight: 300;
 		}
 		color: $oil;
 	}
@@ -1747,6 +1747,13 @@ ul.list-info-editing {
 			z-index: 10;
 			right: 10px;
 		}
+	}
+
+	span.caret {
+		width: initial;
+	  height: initial;
+	  margin-left: initial;
+	  border: none;
 	}
 }
 

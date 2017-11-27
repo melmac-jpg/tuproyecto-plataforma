@@ -9,7 +9,7 @@ use Artisaninweb\SoapWrapper\SoapWrapper;
 
 use Custom\RedCoomeva;
 
-use App\Usuario, App\RegistroSesion, App\Estado, App\UsuarioInstitucion, App\RolUsuarioInstitucion, App\RolInstitucion, App\Persona, App\Entidad, App\DatoEntidad, App\ClaseEmprendimiento, App\PrivacidadContenido, App\Rol, App\Institucion, App\Canal, App\CategoriaCanal;
+use App\Usuario, App\RegistroSesion, App\Estado, App\UsuarioInstitucion, App\RolUsuarioInstitucion, App\RolInstitucion, App\Persona, App\Entidad, App\DatoEntidad, App\ClaseEmprendimiento, App\PrivacidadContenido, App\Rol, App\Institucion, App\Canal, App\CategoriaCanal, App\VinculoCanal;
 
 use TuProyecto, Request, Redirect, View, Response, Auth, App, Input, DB, Session, Validator, Log, Cache, Config;
 
@@ -288,6 +288,8 @@ class UsuarioController extends Controller {
 		$data = [];
 		$data['channels'] = Canal::getChannels();
 		$data['categories'] = CategoriaCanal::getCategories();
+		$data['suggestions'] = VinculoCanal::getSuggestions(Auth::user()->persona->codigo_profesion_persona);
+
 		return view('core.middleware.channels', $data);
 	}
 

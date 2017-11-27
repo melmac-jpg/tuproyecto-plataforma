@@ -11,6 +11,18 @@
 
 		.content-data-list {
 			position: relative;
+
+			.innpulsa-projects-button {
+				position: absolute;
+				right: 0;
+				bottom: -12px;
+				background-color: $innpulsa-bright-red-color;
+				font-weight: 800;
+
+					&:hover {
+					color: $white;
+				}
+			}
 		}
 
 		.slick-browse {
@@ -36,7 +48,7 @@
 			}
 
 			.slick-prev {
-				right: rem-calc(34);
+				left: rem-calc(18);
 			  border-left: 1px solid $white;
 		    transform: rotate(-45deg);
 
@@ -47,7 +59,7 @@
 			}
 
 			.slick-next {
-				right: rem-calc(18);
+				left: rem-calc(34);
 			  border-right: 1px solid $white;
 		    transform: rotate(45deg);
 
@@ -58,26 +70,26 @@
 			}
 		}
 
-		.list-news-land {
+		.list-projects-land {
 			overflow: hidden;
 			background-color: transparent;
 
-			.item-news {
+			.item-projects {
 
-				.news-item-land {
+				.projects-item-land {
 					background-color: $gray-lighter;
 
 					&:hover {
 						background-color: $white;
 
-						.news-item-title {
-							.news-title-anchor-land {
+						.projects-item-title {
+							.projects-title-anchor-land {
 								color: $innpulsa-dark-blue-color;
 							}
 						}
 					}
 
-					.news-item-title {
+					.projects-item-title {
 						background-color: transparent;
 						overflow: hidden;
 						font-size: rem-calc(16);
@@ -85,14 +97,14 @@
 						padding: rem-calc(6 8 0);
 						margin: 0;
 
-						.news-title-anchor-land {
+						.projects-title-anchor-land {
 							&:hover {
 								color: $innpulsa-dark-blue-color;
 							}
 						}
 					}
 
-					.news-image-land {
+					.projects-image-land {
 						background-color: transparent;
 
 						img {
@@ -102,7 +114,7 @@
 						}
 					}
 
-					.news-description-land {
+					.projects-description-land {
 						background-color: transparent;
 						margin: 0;
 						padding-bottom: 0;
@@ -114,7 +126,7 @@
 						margin: rem-calc(0 0 10 0);
 						padding-top: rem-calc(4);
 
-						.news-bottom-land {
+						.projects-bottom-land {
 							border: 0;
 							padding: rem-calc(0 8);
 							font-size: rem-calc(12);

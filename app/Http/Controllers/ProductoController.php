@@ -19,7 +19,11 @@ class ProductoController extends Controller {
     {
         $this->middleware('auth', ['except' => ['index', 'show']]);
         $this->middleware('intended', ['only' => ['index', 'show']]);
-        $this->middleware('ability:super-admin,create,marketplace', ['only' => ['create', 'store']]);
+
+        $this->middleware('ability:super-admin,view,marketplace', ['only' => ['index', 'show']]);
+        $this->middleware('ability:super-admin,create,marketplace', ['only' => ['create', 'store', 'update', 'destroy']]);
+
+        $this->middleware('subscription', ['only' => ['create', 'store', 'update', 'destroy']]);
     }
 	/**
 	 * Display a listing of the resource.
@@ -44,7 +48,7 @@ class ProductoController extends Controller {
 	{
 		// only create products when user contains seller role
 		if( Auth::user()->hasRole(['seller']) === false) {
-        	return redirect()->route( 'marketplace.ventas.index' );
+        	return redirect()->route( 'marketplace.ventas.create' );
 		}
 
 		return View::make('public/marketplace/main');
@@ -117,7 +121,7 @@ class ProductoController extends Controller {
 				}catch(\Exception $e){
 				    DB::rollback();
 					Log::error($e->getMessage());
-					return Response::json(['success' => false, 'errors' => Lang::get('app.exception')]);
+					return Response::json(['success' => false, 'errors' => trans('app.exception')]);
 				}
 			}
 			return Response::json(array('success' => false, 'errors' => $product->errors));
@@ -238,7 +242,7 @@ class ProductoController extends Controller {
 					                if($class->manejo_unidades) {
 					                    if( intval($product->cantidad_producto) === 0) {
 					                        DB::rollback();
-					                        return response()->json([ 'success' => false, 'errors' => Lang::get('validation.required', ['attribute' => 'unidades']) ]);
+					                        return response()->json([ 'success' => false, 'errors' => trans('validation.required', ['attribute' => 'unidades']) ]);
 					                    }
 					                }
 
@@ -307,7 +311,7 @@ class ProductoController extends Controller {
 				}catch(\Exception $e){
 				    DB::rollback();
 					Log::error($e->getMessage());
-					return Response::json(array('success' => false, 'errors' => Lang::get('app.exception')));
+					return Response::json(array('success' => false, 'errors' => trans('app.exception')));
 				}
 			}
 			return Response::json(array('success' => false, 'errors' => $product->errors));
@@ -344,7 +348,7 @@ class ProductoController extends Controller {
 				}catch(\Exception $e){
 					DB::rollback();
 					Log::error($e->getMessage());
-					return Response::json(array('success' => false, 'errors' => Lang::get('app.exception')));
+					return Response::json(array('success' => false, 'errors' => trans('app.exception')));
 				}
 			}
 			App::abort(403);

@@ -57,6 +57,7 @@
 			onLoadImg: function ($uploaderImg, id, name) {},
 			onCompleteLoad: function ($uploaderImg, id, name, res) {}
 		},
+        messages: {},
 		showMessage: function (message) {
 			return alertify.alert(message);
 		},
@@ -308,6 +309,7 @@
 					onUpload: methods.onLoadImg.bind(this)
 					// onComplete: methods.onCompleteLoadImg.bind(this)
 				},
+                messages: $.extend({}, this.settings.messages),
 				dragAndDrop: {
 					extraDropzones: this.settings.extraDropzones
 				},

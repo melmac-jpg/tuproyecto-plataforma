@@ -240,244 +240,250 @@
 
 (function () {
 
-	var _tp = (function () {
+    var _tp = (function () {
 
-		return {
-		    getState: {
-		        'progress': 1,
-		        'review': 2,
-		        'cancelled': 3,
-		        'live': 4,
-		        'correction': 5,
-		        'confirm': 6,
-		        'confirmed': 7,
-		        'active': 8,
-		        'inactive': 9,
-		        'feedback': 10,
-		        'complete': 11,
-		        'qualified': 12,
-		        'removed': 13,
-		        'pending': 14,
-		        'evaluated': 15,
-		        'closed': 16,
-		        'returned': 26
-		    },
+        return {
+            getState: {
+                'progress': 1,
+                'review': 2,
+                'cancelled': 3,
+                'live': 4,
+                'correction': 5,
+                'confirm': 6,
+                'confirmed': 7,
+                'active': 8,
+                'inactive': 9,
+                'feedback': 10,
+                'complete': 11,
+                'qualified': 12,
+                'removed': 13,
+                'pending': 14,
+                'evaluated': 15,
+                'closed': 16,
+                'returned': 26
+            },
 
-			typeEvent: {
-		        'mentoring': 1,
-		        'call': 2,
-		        'meeting': 3
-			},
+            typeEvent: {
+                'mentoring': 1,
+                'call': 2,
+                'meeting': 3
+            },
 
-		    thumbs: {
-		        'avatar': function () {
-		            return 'http://static.tuproyecto.com/images/svg/no-user-image.svg';
-		        },
-		        'global': function () {
-		            return 'http://static.tuproyecto.com/images/svg/no-image.svg';
-		        },
-		        'creditCards': function () {
-		        	return 'https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/general/aprende-payment-cards.png';
-		        },
-		        'cvv': function () {
-		        	return 'https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/general/aprende-payment-card-2.png';
-		        }
-		    },
+            thumbs: {
+                'avatar': function () {
+                    return 'http://static.tuproyecto.com/images/svg/no-user-image.svg';
+                },
+                'global': function () {
+                    return 'http://static.tuproyecto.com/images/svg/no-image.svg';
+                },
+                'creditCards': function () {
+                    return 'https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/general/aprende-payment-cards.png';
+                },
+                'cvv': function () {
+                    return 'https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/general/aprende-payment-card-2.png';
+                },
+                'preloadEntry': function () {
+                    return 'https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/svg/wall-post-basic-content-loader.svg';
+                },
+                'preloadItem': function () {
+                    return 'https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/svg/wall-general-content-loader.svg';
+                }
+            },
 
-		    product: {
-		        'class' : {
-		            'product': 1,
-		            'reward': 2
-		        }
-		    },
+            product: {
+                'class' : {
+                    'product': 1,
+                    'reward': 2
+                }
+            },
 
-		    getClassEntrepreneurship: {
-		        'idea': 1,
-		        'entrepreneurship': 2,
-		        'group': 3,
-		        'company': 4,
-		        'grouptwo': 5
-		    },
+            getClassEntrepreneurship: {
+                'idea': 1,
+                'entrepreneurship': 2,
+                'group': 3,
+                'company': 4,
+                'grouptwo': 5
+            },
 
-		    getTypeAttached: {
-		        'pdf': 1,
-		        'youtube': 2,
-		        'flash': 3,
-		        'vimeo': 4,
-		        'html': 5,
-		        'imagen': 6,
-		        'gallery': 7
-		    },
+            getTypeAttached: {
+                'pdf': 1,
+                'youtube': 2,
+                'flash': 3,
+                'vimeo': 4,
+                'html': 5,
+                'imagen': 6,
+                'gallery': 7
+            },
 
-		    docAttached: {
-		    	'image': 5,
-		    	'curriculum': 10
-		    },
+            docAttached: {
+                'image': 5,
+                'curriculum': 10
+            },
 
-		    typePart: {
-		        'seller': 1,
-		        'purchaser': 2
-		    },
+            typePart: {
+                'seller': 1,
+                'purchaser': 2
+            },
 
-		    typeUser: {
-		        'person': 1,
-		        'entity': 2
-		    },
+            typeUser: {
+                'person': 1,
+                'entity': 2
+            },
 
-		    typeProgram: {
-		        'internal': 1,
-		        'external': 2
-		    },
+            typeProgram: {
+                'internal': 1,
+                'external': 2
+            },
 
-		    orientationProgram: {
-		        'entity': 1,
-		        'user': 2
-		    },
+            orientationProgram: {
+                'entity': 1,
+                'user': 2
+            },
 
-		    getOrientationSpace: {
-		        'user': 1,
-		        'project': 2
-		    },
+            getOrientationSpace: {
+                'user': 1,
+                'project': 2
+            },
 
-		    inDocs: [
-		        'pdf',
-		        'doc',
-		        'docx',
-		        'xls',
-		        'xlsx',
-		        'ppt',
-		        'pptx'
-		    ],
+            inDocs: [
+                'pdf',
+                'doc',
+                'docx',
+                'xls',
+                'xlsx',
+                'ppt',
+                'pptx'
+            ],
 
-		    inVideos: [
-		        'swf',
-		        'flash',
-		        'youtube',
-		        'vimeo',
-		        'html',
-		        'mp4',
-		        'webm',
-		        'ogg',
-		        '3gp',
-		        'flv'
-		    ],
+            inVideos: [
+                'swf',
+                'flash',
+                'youtube',
+                'vimeo',
+                'html',
+                'mp4',
+                'webm',
+                'ogg',
+                '3gp',
+                'flv'
+            ],
 
-		    typeQuestionSurvey: {
-		        'open': 1,
-		        'single': 2,
-		        'multiple': 3,
-		        'upload': 4,
-		        'matriz': 5
-		    },
+            typeQuestionSurvey: {
+                'open': 1,
+                'single': 2,
+                'multiple': 3,
+                'upload': 4,
+                'matriz': 5
+            },
 
-		    classQuestionSurvey: {
-		        'visible': 1,
-		        'hidden': 2
-		    },
+            classQuestionSurvey: {
+                'visible': 1,
+                'hidden': 2
+            },
 
-		    typeQuestionField: {
-		        'singleText': 1,
-		        'longText': 2,
-		        'number_format': 3,
-		        'full_year': 4,
-		        'cities': 5,
-		        'pass_confirm': 6,
-		        'agree_terms': 7,
-		        'email': 8,
-		        'url': 9,
-		        'url_simple': 10,
-		        'image': 11,
-		        'image_multiple': 12,
-		        'attachment': 13,
-		        'date': 14,
-		        'select': 15,
-		        'ciiu': 16,
-		        'education_level': 17,
-		        'economic_sector': 18,
-		        'currency': 19,
-		        'single_check': 20,
-		        'multiple_check': 21,
-		        'phone': 22,
-		        'percentage': 23,
-		        'integer': 24,
-		        'identification': 25,
-		        'before_date': 26,
-		        'negative_currency': 27
-		    },
+            typeQuestionField: {
+                'singleText': 1,
+                'longText': 2,
+                'number_format': 3,
+                'full_year': 4,
+                'cities': 5,
+                'pass_confirm': 6,
+                'agree_terms': 7,
+                'email': 8,
+                'url': 9,
+                'url_simple': 10,
+                'image': 11,
+                'image_multiple': 12,
+                'attachment': 13,
+                'date': 14,
+                'select': 15,
+                'ciiu': 16,
+                'education_level': 17,
+                'economic_sector': 18,
+                'currency': 19,
+                'single_check': 20,
+                'multiple_check': 21,
+                'phone': 22,
+                'percentage': 23,
+                'integer': 24,
+                'identification': 25,
+                'before_date': 26,
+                'negative_currency': 27
+            },
 
-		    getInstitution: {
-		        'terpel': 37,
-		        'ecopetrol': 53
-		    },
+            getInstitution: {
+                'terpel': 37,
+                'ecopetrol': 53
+            },
 
-		    typeNotify: {
-		    	'general': 1,
-		    	'friendship': 2,
-				'like': 3,
-				'favorite': 4
-		    },
+            typeNotify: {
+                'general': 1,
+                'friendship': 2,
+                'like': 3,
+                'favorite': 4
+            },
 
-		    getTypePayment: {
-		    	'accord' : 1,
-		        'voucher': 2
-		    },
+            getTypePayment: {
+                'accord' : 1,
+                'voucher': 2
+            },
 
-		    currencyMasks : {
-		    	'cop': 'currency-mask-cop',
-		    	'usd': 'currency-mask-usd'
-		    },
+            currencyMasks : {
+                'cop': 'currency-mask-cop',
+                'usd': 'currency-mask-usd'
+            },
 
-		    ncurrencyMasks : {
-		    	'cop': 'ncurrency-mask-cop',
-		    	'usd': 'ncurrency-mask-usd'
-		    },
+            ncurrencyMasks : {
+                'cop': 'ncurrency-mask-cop',
+                'usd': 'ncurrency-mask-usd'
+            },
 
-		    typeItemMentoring: {
-		        'mentor': 1,
-		        'entrepreneurship': 2
-		    },
+            typeItemMentoring: {
+                'mentor': 1,
+                'entrepreneurship': 2
+            },
 
-		    typeItemEvaluation: {
-		        'select': 1,
-		        'boolean': 2,
-		        'stars': 3
-		    },
+            typeItemEvaluation: {
+                'select': 1,
+                'boolean': 2,
+                'stars': 3
+            },
 
-		    typePrivacy: {
-		        'private': 1,
-		        'public': 2
-		    },
+            typePrivacy: {
+                'private': 1,
+                'public': 2
+            },
 
-		    classProduct: {
-		        'product': 1,
-		        'reward': 2,
-		        'service': 3
-		    },
+            classProduct: {
+                'product': 1,
+                'reward': 2,
+                'service': 3
+            },
 
-			modalityProduct: {
-				'virtual': 1,
-				'blended': 2,
-				'presential': 3
-			}
-		};
+            modalityProduct: {
+                'virtual': 1,
+                'blended': 2,
+                'presential': 3
+            }
+        };
 
-	}).call(this);
+    }).call(this);
 
 
-	/**
-	* Expose the class either via AMD, CommonJS or the global object
-	*/
-	if (typeof define === 'function' && define.amd) {
-		define(function () {
-		    return _tp;
-		});
-	}
-	else if (typeof module === 'object' && module.exports){
-		module.exports = _tp;
-	}
-	else {
-		window._tp = _tp;
-	}
+    /**
+    * Expose the class either via AMD, CommonJS or the global object
+    */
+    if (typeof define === 'function' && define.amd) {
+        define(function () {
+            return _tp;
+        });
+    }
+    else if (typeof module === 'object' && module.exports){
+        module.exports = _tp;
+    }
+    else {
+        window._tp = _tp;
+    }
 
 }).call(this);
 
@@ -1473,8 +1479,8 @@
          * Build URI with route and base url
          */
         , urlFull: function ( route ){
-            var baseUrl = typeof process !== 'undefined' && process.env.NODE_ENV !== 'production'
-                            ? process.env.host + process.env.BASE_PATHNAME
+            var baseUrl = typeof process !== 'undefined' && process.env.host
+                            ? (process.env.NODE_ENV !== 'production' || process.env.TEST ? process.env.host + process.env.BASE_PATHNAME : process.env.host)
                             : document.url;
 
             if( !this.isUrl(baseUrl) || this.isUrl(route)  )
@@ -2528,6 +2534,11 @@
 			onLoadImg: function ($uploaderImg, id, name) {},
 			onCompleteLoad: function ($uploaderImg, id, name, res) {}
 		},
+        messages: {
+            typeError: '{file} tiene una extensión inválida. Extensiones válidas {extensions}.',
+            maxHeightImageError: 'La imagen es muy alta.'
+            // other messages can go here as well ...
+        },
 		showMessage: function (message) {
 			return alertify.alert(message);
 		},
@@ -2779,6 +2790,12 @@
 					onUpload: methods.onLoadImg.bind(this)
 					// onComplete: methods.onCompleteLoadImg.bind(this)
 				},
+
+                messages: {
+                    typeError: defaults.messages.typeError,
+                    maxHeightImageError: defaults.messages.maxHeightImageError
+                },
+
 				dragAndDrop: {
 					extraDropzones: this.settings.extraDropzones
 				},
@@ -17070,36 +17087,8 @@ app || (app = {});
             e.preventDefault();
 
             var data = window.Misc.formToJson( e.target );
-
-            var valid = this.validRequiredFields(data);
-
-            if(!valid.required){
-                 window.Misc.showAlertBox( valid.config );
-            }else{
-                this.mentorModel.save( data, {patch: true, wait: true} );
-            }
-
-        },
-
-        /**
-        * Valid required fields
-        */
-        validRequiredFields: function (data) {
-
-            var valid = { 'required': true };
-
-            if( data.linkedin_usuario.length == 0 &&  data.direccion_adjunto.length == 0 ){
-                
-                var valid = {
-                    'config': { 'text': 'Los campos linkedin u hoja de vida son requeridos por favor ingresar alguno de los dos.', 'type': 'alert' },
-                    'required': false
-                };
-
-               return valid;
-            }  
-            return valid;
+            this.mentorModel.save( data, {patch: true, wait: true} );
         }
-
    });
 
 })(jQuery, this, this.document);
@@ -17467,7 +17456,7 @@ app || (app = {});
 					params: {
 						'_token': $('meta[name="csrf-token"]').attr('content'),
                         'codigo_usuario': _this.model.get('codigo_usuario'),
-                        'codigo_documento': window._tp.getTypeAttached['curriculum'],
+                        'codigo_documento': window._tp.docAttached['curriculum'],
                         'codigo_privacidad_contenido': window._tp.typePrivacy['private']
 					}
 				},
@@ -17591,11 +17580,9 @@ app || (app = {});
         *
         */
         itemWasLoaded: function ($itemFile, fileObj) {
-
             $itemFile.find('.preview-link').attr('href', fileObj.direccion_adjunto);
 
             var $fieldFile = this.$('#direccion_adjunto');
-
             $fieldFile.val( fileObj.direccion_adjunto );
 
             this.onReadyFile();
@@ -43596,7 +43583,7 @@ app || (app = {});
 				queries.quantity = data.unidades;
 			}
 
-			app.AppRouter.navigate( Route.route( 'marketplace.compras.create', queries), {trigger: true} );
+			window.Misc.redirect( window.Misc.urlFull(Route.route( 'marketplace.compras.create', queries), {trigger: true} ) );
 		},
 
 		/**
@@ -59860,6 +59847,7 @@ var app = app || {};
         * Trigger foundation datepicker plugin
         */
         datepickerTrigger: function () {
+            $.datetimepicker.setLocale('es');
 
             var config = {
                 '.fdatepicker' : {
@@ -59870,7 +59858,6 @@ var app = app || {};
 
             var configTp = {
                 '.datetimepk': {
-                    lang: 'es',
                     timepicker: true,
                     format: 'Y-m-d H:i',
                     step: 30,
@@ -59878,7 +59865,6 @@ var app = app || {};
                     scrollInput: false
                 },
                 '.datepk': {
-                    lang: 'es',
                     timepicker: false,
                     format: 'Y-m-d',
                     step: 30,
@@ -59886,7 +59872,6 @@ var app = app || {};
                     scrollInput: false
                 },
                 '.datebeforepk': {
-                    lang: 'es',
                     timepicker: false,
                     format: 'Y-m-d',
                     step: 30,

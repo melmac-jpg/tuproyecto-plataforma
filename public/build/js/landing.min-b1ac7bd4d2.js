@@ -417,7 +417,22 @@
 				'virtual': 1,
 				'blended': 2,
 				'presential': 3
-			}
+			},
+            messages: {
+                typeError: '{file} tiene una extensión inválida. Extensiones válidas {extensions}.',
+                sizeError: "{file} es demasiado grande, el tamaño máximo de archivo es {sizeLimit}.",
+                minSizeError: "{file} es demasiado pequeño, el tamaño mínimo de archivo es {minSizeLimit}.",
+                emptyError: "{file} está vacío, por favor seleccione los archivos nuevamente sin él.",
+                noFilesError: "No hay archivos para cargar",
+                tooManyItemsError: "Demasiados articulos ({netItems}) sería cargado. Límite de artículo es {itemLimit}.",
+                maxHeightImageError: 'La imagen es muy alta.',
+                maxWidthImageError: "La imagen es muy amplia.",
+                minHeightImageError: "La imagen no es lo suficientemente alta",
+                minWidthImageError: "La imagen no es lo suficientemente amplia",
+                retryFailTooManyItems: "Error de reintentos - ha alcanzado el límite de su archivo.",
+                onLeave: "Los archivos se cargan, si se va ahora, la carga se cancelará.",
+                unsupportedBrowserIos8Safari: "Error irrecuperable: este navegador no permite la carga de archivos de ningún tipo debido a errores graves en iOS8 Safari. Utilice iOS8 Chrome hasta que Apple resuelva estos problemas."
+            }
 		};
 
 	}).call(this);
@@ -1432,8 +1447,8 @@
          * Build URI with route and base url
          */
         , urlFull: function ( route ){
-            var baseUrl = typeof process !== 'undefined' && process.env.NODE_ENV !== 'production'
-                            ? process.env.host + process.env.BASE_PATHNAME
+            var baseUrl = typeof process !== 'undefined' && process.env.host
+                            ? (process.env.NODE_ENV !== 'production' || process.env.TEST ? process.env.host + process.env.BASE_PATHNAME : process.env.host)
                             : document.url;
 
             if( !this.isUrl(baseUrl) || this.isUrl(route)  )
@@ -3236,6 +3251,54 @@ var app = app || {};
 					]
 					// pauseOnDotsHover: true
 				},
+                '.slick-news-coomeva': {
+                    dots: true,
+                    slidesToShow: 4,
+                    slidesToScroll: 1,
+                    centerMode: false,
+                    infinite: true,
+                    speed: 350,
+                    cssEase: 'ease',
+                    arrows: false,
+                    centerPadding: '0px',
+                    adaptiveHeight: true,
+                    verticalSwiping: false,
+                    prevArrow: '<button type="button" class="slick-prev">Previous</button>',
+                    nextArrow: '<button type="button" class="slick-next">Next</button>',
+                    responsive: [
+                        {
+                            breakpoint: 1440,
+                            settings: {
+                                slidesToShow: 4
+                            }
+                        },
+                        {
+                            breakpoint: 1200,
+                            settings: {
+                                slidesToShow: 3
+                            }
+                        },
+                        {
+                            breakpoint: 980,
+                            settings: {
+                                slidesToShow: 2,
+                                centerPadding: '0px'
+                            }
+                        },
+                        {
+                            breakpoint: 640,
+                            settings: {
+                                slidesToShow: 1,
+                                centerPadding: '0px',
+                                arrows: false
+                            }
+                        }
+                        // You can unslick at a given breakpoint now by adding:
+                        // settings: "unslick"
+                        // instead of a settings object
+                    ]
+                    // pauseOnDotsHover: true
+                },
 				'.slick-programs': {
 					dots: false,
 					slidesToShow: 3,
@@ -3618,6 +3681,62 @@ var app = app || {};
 					]
 				},
 
+                '.slick-slider-coomeva': {
+                    dots: false,
+                    slidesToShow: 1,
+                    slidesToScroll: 1,
+                    autoplay: true,
+                    autoplaySpeed: 6000,
+                    centerMode: false,
+                    infinite: true,
+                    speed: 350,
+                    cssEase: 'linear',
+                    fade:true,
+                    arrows: true,
+                    adaptiveHeight: true,
+                    verticalSwiping: false,
+                    prevArrow: '<button type="button" class="slick-prev">Previous</button>',
+                    nextArrow: '<button type="button" class="slick-next">Next</button>',
+                    responsive: [
+                        // {
+                        //  breakpoint: 1440,
+                        //  settings: {
+                        //      slidesToShow: 8
+                        //  }
+                        // },
+                        // {
+                        //  breakpoint: 1200,
+                        //  settings: {
+                        //      slidesToShow: 6,
+                        //      arrows: false
+                        //  }
+                        // },
+                        // {
+                        //  breakpoint: 980,
+                        //  settings: {
+                        //      slidesToShow: 3,
+                        //      centerPadding: '20px',
+                        //      arrows: false
+                        //  }
+                        // },
+                        {
+                            breakpoint: 640,
+                            settings: {
+                                arrows: false
+                            }
+                        },
+                        {
+                            breakpoint: 480,
+                            settings: {
+                                arrows: false
+                            }
+                        }
+                        // You can unslick at a given breakpoint now by adding:
+                        // settings: "unslick"
+                        // instead of a settings object
+                    ]
+                },
+
 				'.slick-slider-text-btn': {
 					dots: false,
 					slidesToShow: 1,
@@ -3673,6 +3792,61 @@ var app = app || {};
 						// instead of a settings object
 					]
 				},
+                '.slick-slider-copo': {
+                    dots: true,
+                    slidesToShow: 1,
+                    slidesToScroll: 1,
+                    autoplay: true,
+                    autoplaySpeed: 6000,
+                    centerMode: false,
+                    infinite: true,
+                    speed: 350,
+                    cssEase: 'linear',
+                    fade:true,
+                    arrows: true,
+                    adaptiveHeight: true,
+                    verticalSwiping: false,
+                    prevArrow: '<button type="button" class="slick-prev">Previous</button>',
+                    nextArrow: '<button type="button" class="slick-next">Next</button>',
+                    responsive: [
+                        // {
+                        //  breakpoint: 1440,
+                        //  settings: {
+                        //      slidesToShow: 8
+                        //  }
+                        // },
+                        // {
+                        //  breakpoint: 1200,
+                        //  settings: {
+                        //      slidesToShow: 6,
+                        //      arrows: false
+                        //  }
+                        // },
+                        // {
+                        //  breakpoint: 980,
+                        //  settings: {
+                        //      slidesToShow: 3,
+                        //      centerPadding: '20px',
+                        //      arrows: false
+                        //  }
+                        // },
+                        {
+                            breakpoint: 640,
+                            settings: {
+                                arrows: false
+                            }
+                        },
+                        {
+                            breakpoint: 480,
+                            settings: {
+                                arrows: false
+                            }
+                        }
+                        // You can unslick at a given breakpoint now by adding:
+                        // settings: "unslick"
+                        // instead of a settings object
+                    ]
+                },
 
 				'.slick-slider-testimonial': {
 					dots: false,

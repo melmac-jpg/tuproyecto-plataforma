@@ -5,7 +5,7 @@
 
 // Slick slider loader
 // ----------------------------
-.slick-slider, .slick-slider-banner, .slick-slider-text-btn, .slick-tabs-five-activearrow {
+.slick-slider, .slick-slider-banner, .slick-slider-text-btn, .slick-tabs-five-activearrow, .slick-slider-coomeva {
 	position: relative;
 	min-height: 80px;
 
@@ -67,7 +67,7 @@
 	padding-bottom: rem-calc(45) !important;
 
 	.item-carousel {
-		padding: rem-calc(0 13);
+		padding: rem-calc(0 13 22);
 	}
 
 	.slick-prev, .slick-next {
@@ -107,6 +107,8 @@
 			padding: rem-calc(10 0);
 		}
 	}
+
+
 }
 
 .slick-slider {
@@ -244,7 +246,7 @@
 }
 
 // Styles for slick slider text btn Content
-// ----------------------------
+// ----------------------------------------
 
 .slick-slider-text-btn {
 

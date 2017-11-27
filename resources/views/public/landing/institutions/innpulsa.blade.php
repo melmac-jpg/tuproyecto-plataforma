@@ -7,8 +7,6 @@
 				<img class="aldeainnpulsa-logo-banner" src="http://static.tuproyecto.com/images/landing/innpulsa/aldeainnpulsa-logo-banner.png" alt="">
 				<h1 class="banner-intro-text-title">¡Bienvenidos a <b>Aldea!</b></h1>
 				<h4 class="banner-intro-text paragraph-hpadding-both">Emprendamos juntos una aventura que nos conecte. en <b>INNpulsa Colombia</b> nos transformamos y nos enfocamos en ustedes: emprendedores innovadores que quieren crecer sin parar y empresas que piensan y actúan en grande</h4>
-
-
 				<div class="mobile-8 mobile-centered small-5 small-centered tablet-3 medium-centered columns">
 					<ul class="mobile-block-grid-3 aldeainnpulsa-banner-social-list mobile-text-center tablet-text-center">
 						<li>
@@ -28,50 +26,34 @@
 						</li>
 					</ul>
 				</div>
-
 			</div>
 		</div>
 	</figure>
 </section>
-
 {{-- about subscribe --}}
 <section id="innpulsa-about-subscribe" class="block-vpadding-top">
-
 		<div class="row collapse">
 			<div class="small-12 tablet-6 medium-6 columns">
-
 				<div class="innpulsa-about-left">
-
 					<h4 class="innpulsa-about-subscribe-title">¿Qué es <b>Aldea?</b></h4>
-
 					<p class="innpulsa-about-subscribe-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec pretium turpis nunc, et bibendum arcu dignissim sed</p>
-
 					<div class="flex-video widescreen vimeo radius ">
 						<iframe width="516" height="314" src="https://www.youtube.com/embed/B98i7XmprPs" frameborder="0" allowfullscreen></iframe>
 					</div>
-
-					<a target="_blank" href="#" class="button innpulsa-about-subscribe-button small radius btn-resetc">CONOCER MÁS</a>
+					<a target="_blank" href="#" class="innpulsa-about-subscribe-button button small btn-shadow radius btn-resetc">Conocer más</a>
 				</div>
-
 			</div>
 			<div class="small-12 tablet-6 medium-6 columns">
-
 				<div class="innpulsa-about-right">
-
 					<h4 class="innpulsa-about-subscribe-title">Inscríbete en nuestra convocatoria</h4>
-
 					<p class="innpulsa-about-subscribe-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec pretium turpis nunc, et bibendum arcu dignissim sed</p>
-
 					<div class="flex-video widescreen vimeo radius ">
 						<iframe width="516" height="314" src="https://www.youtube.com/embed/B98i7XmprPs" frameborder="0" allowfullscreen></iframe>
 					</div>
 				</div>
-
 			</div>
 		</div>
-
 </section>
-
 {{-- aldea innpulsa beneficios --}}
 <section id="innpulsa-aldea-benefits">
 	<div class="row full-width collapse col-equal-height">
@@ -81,7 +63,6 @@
 				<p class="innpulsa-aldea-benefits-text white-text">El programa de Aldea permite que empresarios y emprendedores crezcan constantemente a partir de:</p>
 			</div>
 		</div>
-
 		<div class="small-12 small-8 columns">
 			<ul class="mobile-block-grid-1 medium-block-grid-2 innpulsa-benefits-list">
 				<li>
@@ -156,15 +137,12 @@
 	</div>
 </section>
 
-
-
-
 {{-- Stages --}}
 <section id="innpulsa-stages" class="block-vpadding-both section-land">
 	<div class="row">
 		<div class="small-12 columns">
 			<div class="text-center">
-				<h2 class="title-section-land paragraph-vpadding-bottom">Etapas de nuestra convocatoria</b></h2>
+				<h2 class="title-section-land paragraph-vpadding-both">Etapas de nuestra convocatoria</b></h2>
 				<p class="text-paragraph-large">Queremos que tus ideas crezcan, por esta razón construimos una convocatoria para que postules tu emprendimiento y puedas ser evaluado por expertos emprendedores, brindándote muchos beneficios</p>
 			</div>
 		</div>
@@ -281,153 +259,104 @@
 		</div>
 	</div>
 </section>
-
 {{-- emprendimientos --}}
-<section id="innpulsa-successful-projects" class="section-land news-land block-vpadding-both">
-
+<section id="innpulsa-successful-projects" class="section-land projects-land block-vpadding-both">
 	<div class="row">
         <div class="small-12 columns">
-            <h2 id="title-section" class="title-section-land text-center white-text block-vpadding-top">Inspírate con los casos de éxito de Aldea</h2>
+        	<div class="text-center paragraph-vpadding-both">
+				<h2 class="title-section-land white-text">Inspírate con los casos de éxito de Aldea</h2>
+			</div>
         </div>
     </div>
-
 	<div class="row">
 		<div class="mobile-12 columns">
-			<div class="content-data-list">
-				<ul class="mobile-block-grid-1 small-block-grid-2 tablet-block-grid-4 large-block-grid-5 slick-news slick-browse browse-list-mask list-news-land">
-
-					<li class="item-news item-carousel">
-						<div class="item-wrap-list radius news-item-land">
-							<div class="top-item-list news-image-land no-border">
-								<a href="" class="item-thumb">
-									<img src="http://static.tuproyecto.com/images/landing/koideas/courses-no-image.png" alt="">
-								</a>
+			<div class="block-vpadding-bottom">
+				<div class="content-data-list">
+					<ul class="mobile-block-grid-1 small-block-grid-2 tablet-block-grid-4 large-block-grid-5 slick-feature-projects slick-browse browse-list-mask list-projects-land">
+						<li class="item-projects item-carousel">
+							<div class="item-wrap-list radius projects-item-land">
+								<div class="top-item-list projects-image-land no-border">
+									<a href="" class="item-thumb">
+										<img src="http://static.tuproyecto.com/images/landing/koideas/courses-no-image.png" alt="">
+									</a>
+								</div>
+								<div class="content-item-list projects-description-land">
+									<h5 class="projects-item-title ellipsis">
+										<a class="projects-title-anchor-land" href="" title="">Entrenamiento para vendedores</a>
+									</h5>
+								</div>
 							</div>
-							<div class="content-item-list news-description-land">
-								<h5 class="news-item-title ellipsis">
-									<a class="news-title-anchor-land" href="" title="">Entrenamiento para vendedores</a>
-								</h5>
+						</li>
+						<li class="item-projects item-carousel">
+							<div class="item-wrap-list radius projects-item-land">
+								<div class="top-item-list projects-image-land no-border">
+									<a href="" class="item-thumb">
+										<img src="http://static.tuproyecto.com/images/landing/koideas/courses-no-image.png" alt="">
+									</a>
+								</div>
+								<div class="content-item-list projects-description-land">
+									<h5 class="projects-item-title ellipsis">
+										<a class="projects-title-anchor-land" href="" title="">Gerencia de ventas</a>
+									</h5>
+								</div>
 							</div>
-						</div>
-					</li>
-
-					<li class="item-news item-carousel">
-						<div class="item-wrap-list radius news-item-land">
-							<div class="top-item-list news-image-land no-border">
-								<a href="" class="item-thumb">
-									<img src="http://static.tuproyecto.com/images/landing/koideas/courses-no-image.png" alt="">
-								</a>
+						</li>
+						<li class="item-projects item-carousel">
+							<div class="item-wrap-list radius projects-item-land">
+								<div class="top-item-list projects-image-land no-border">
+									<a href="" class="item-thumb">
+										<img src="http://static.tuproyecto.com/images/landing/koideas/courses-no-image.png" alt="">
+									</a>
+								</div>
+								<div class="content-item-list projects-description-land">
+									<h5 class="projects-item-title ellipsis">
+										<a class="projects-title-anchor-land" href="" title="">Entrenamiento para Vendedores de Punto de Venta</a>
+									</h5>
+								</div>
 							</div>
-							<div class="content-item-list news-description-land">
-								<h5 class="news-item-title ellipsis">
-									<a class="news-title-anchor-land" href="" title="">Gerencia de ventas</a>
-								</h5>
+						</li>
+						<li class="item-projects item-carousel">
+							<div class="item-wrap-list radius projects-item-land">
+								<div class="top-item-list projects-image-land no-border">
+									<a href="" class="item-thumb">
+										<img src="http://static.tuproyecto.com/images/landing/koideas/courses-no-image.png" alt="">
+									</a>
+								</div>
+								<div class="content-item-list projects-description-land">
+									<h5 class="projects-item-title ellipsis">
+										<a class="projects-title-anchor-land" href="" title="">Presentaciones exitosas</a>
+									</h5>
+								</div>
 							</div>
-						</div>
-					</li>
-
-					<li class="item-news item-carousel">
-						<div class="item-wrap-list radius news-item-land">
-							<div class="top-item-list news-image-land no-border">
-								<a href="" class="item-thumb">
-									<img src="http://static.tuproyecto.com/images/landing/koideas/courses-no-image.png" alt="">
-								</a>
+						</li>
+						<li class="item-projects item-carousel">
+							<div class="item-wrap-list radius projects-item-land">
+								<div class="top-item-list projects-image-land no-border">
+									<a href="" class="item-thumb">
+										<img src="http://static.tuproyecto.com/images/landing/koideas/courses-no-image.png" alt="">
+									</a>
+								</div>
+								<div class="content-item-list projects-description-land">
+									<h5 class="projects-item-title ellipsis">
+										<a class="projects-title-anchor-land" href="" title="">Fusce accumsan pulvinar auctor</a>
+									</h5>
+								</div>
 							</div>
-							<div class="content-item-list news-description-land">
-								<h5 class="news-item-title ellipsis">
-									<a class="news-title-anchor-land" href="" title="">Entrenamiento para Vendedores de Punto de Venta</a>
-								</h5>
-							</div>
-						</div>
-					</li>
-
-					<li class="item-news item-carousel">
-						<div class="item-wrap-list radius news-item-land">
-							<div class="top-item-list news-image-land no-border">
-								<a href="" class="item-thumb">
-									<img src="http://static.tuproyecto.com/images/landing/koideas/courses-no-image.png" alt="">
-								</a>
-							</div>
-							<div class="content-item-list news-description-land">
-								<h5 class="news-item-title ellipsis">
-									<a class="news-title-anchor-land" href="" title="">Presentaciones exitosas</a>
-								</h5>
-							</div>
-						</div>
-					</li>
-
-					<li class="item-news item-carousel">
-						<div class="item-wrap-list radius news-item-land">
-							<div class="top-item-list news-image-land no-border">
-								<a href="" class="item-thumb">
-									<img src="http://static.tuproyecto.com/images/landing/koideas/courses-no-image.png" alt="">
-								</a>
-							</div>
-							<div class="content-item-list news-description-land">
-								<h5 class="news-item-title ellipsis">
-									<a class="news-title-anchor-land" href="" title="">Fusce accumsan pulvinar auctor</a>
-								</h5>
-							</div>
-						</div>
-					</li>
-
-				</ul>
-
+						</li>
+					</ul>
+					<a target="_blank" href="http://innpulsa.tuproyecto.co/blog" class="innpulsa-projects-button button small btn-shadow radius btn-resetc">Ver todos los casos</a>
+				</div>
 			</div>
 		</div>
 	</div>
-
 </section>
-
-
-<!-- stats -->
-<section id="innpulsa-stats" class="section-land block-vpadding-both">
-	<div class="title-section-land text-center paragraph-vpadding-both">
-		<h2 class="title-section-land">Resultados de Aldea</h2>
-	</div>
-	<div class="row">
-		<div class="small-12 columns">
-			<ul class="mobile-block-grid-1 tablet-block-grid-2 medium-block-grid-4">
-				<li>
-					<div class="text-center innpulsa-stats-boxes">
-						<img src="http://static.tuproyecto.com/images/landing/innpulsa/aldea-stats-icon-penfile.png" alt="">
-						<label class="stats-number">589</label>
-						<h5 class="title-small stats-numbers-title">Proyectos<br> beneficiados</h5>
-					</div>
-				</li>
-				<li>
-					<div class="text-center innpulsa-stats-boxes">
-						<img src="http://static.tuproyecto.com/images/landing/innpulsa/aldea-stats-icon-charts.png" alt="">
-						<label class="stats-number">4049</label>
-						<h5 class="title-small stats-numbers-title">Empresas<br> beneficiadas</h5>
-					</div>
-				</li>
-				<li>
-					<div class="text-center innpulsa-stats-boxes">
-						<img src="http://static.tuproyecto.com/images/landing/innpulsa/aldea-stats-icon-handcoin.png" alt="">
-						<label class="stats-number">$5.582</label>
-						<h5 class="title-small stats-numbers-title">Recursos<br> entregados</h5>
-					</div>
-				</li>
-				<li>
-					<div class="text-center innpulsa-stats-boxes">
-						<img src="http://static.tuproyecto.com/images/landing/innpulsa/aldea-stats-icon-profile.png" alt="">
-						<label class="stats-number">1248</label>
-						<h5 class="title-small stats-numbers-title">Empleos<br> generados</h5>
-					</div>
-				</li>
-			</ul>
-		</div>
-	</div>
-</section>
-
 {{--
 	HTML::macro('sumthin', function()
 	{
 	    return '<sumthin>default</sumthin>';
 	}); --}}
 
-<section id="innpulsa-achievements" class="section-land block-vpadding-both">
+{{-- <section id="innpulsa-achievements" class="section-land block-vpadding-both">
 	<div class="title-section-land text-center paragraph-vpadding-both">
 		<h2 class="title-section-land">Logros a nivel nacional</h2>
 	</div>
@@ -440,7 +369,7 @@
 				 viewBox="0 0 828.139 922.273" style="enable-background:new 0 0 828.139 922.273;" xml:space="preserve">
 
 					<g id="colombia-map">
-						<g class="colombian-departments" id="department-cesar" {{-- data-info="{{ HTML::sumthin() }}" --}}>
+						<g class="colombian-departments" id="department-cesar" data-info="{{ HTML::sumthin() }}">
 							<path id="XMLID_30_" class="st0" d="M373.371,260.292l0.052,0.099c0.047,0.089,0.081,0.185,0.099,0.285l0.149,0.808l0.131,0.417
 								c0.044,0.139,0.056,0.286,0.037,0.431l-0.046,0.348l0.272,2.364c0.002,0.017,0.003,0.034,0.005,0.052l0.033,0.525l0.302,0.815
 								l2.018,3.497c0.079,0.137,0.125,0.292,0.133,0.45l0.029,0.577l0.146,0.016c0.064,0.007,0.127,0.02,0.189,0.04l0.21,0.066
@@ -3683,6 +3612,137 @@
 		<div class="small-6 columns">
 			<h4 class="title-small">Título del contenido</h4>
 			<p>Suspendisse in metus imperdiet, condimentum ligula id, dignissim turpis. Aliquam fringilla eget lorem accumsan interdum. Morbi quis neque nibh. Vivamus vitae odio justo. Sed dignissim a nunc eu elementum.xto</p><p>Vestibulum libero mi, tincidunt ut neque ut, mattis pellentesque quam. Aenean lacinia ut sapien a cursus. Nulla a ante non tellus iaculis egestas et id tellus.</p>
+		</div>
+	</div>
+</section> --}}
+
+{{-- Blog --}}
+<section id="innpulsa-blog" class="section-land news-land block-vpadding-both">
+	<div class="row">
+        <div class="small-12 columns">
+            <h2 id="title-section" class="title-section-land text-center">Blog Aldea</h2>
+        </div>
+    </div>
+	<div class="row">
+		<div class="mobile-12 columns">
+
+			<div class="block-vpadding-bottom">
+				<div class="content-data-list">
+					<ul class="mobile-block-grid-1 small-block-grid-2 tablet-block-grid-4 large-block-grid-5 slick-news slick-browse browse-list-mask list-news-land">
+						<li class="item-news item-carousel">
+							<div class="item-wrap-list radius news-item-land">
+								<div class="top-item-list news-image-land no-border">
+									<a href="" class="item-thumb">
+										<img src="http://static.tuproyecto.com/images/landing/koideas/courses-no-image.png" alt="">
+									</a>
+								</div>
+								<div class="content-item-list news-description-land">
+									<h5 class="news-item-title ellipsis">
+										<a class="news-title-anchor-land" href="" title="">Entrenamiento para vendedores</a>
+									</h5>
+								</div>
+							</div>
+						</li>
+						<li class="item-news item-carousel">
+							<div class="item-wrap-list radius news-item-land">
+								<div class="top-item-list news-image-land no-border">
+									<a href="" class="item-thumb">
+										<img src="http://static.tuproyecto.com/images/landing/koideas/courses-no-image.png" alt="">
+									</a>
+								</div>
+								<div class="content-item-list news-description-land">
+									<h5 class="news-item-title ellipsis">
+										<a class="news-title-anchor-land" href="" title="">Gerencia de ventas</a>
+									</h5>
+								</div>
+							</div>
+						</li>
+						<li class="item-news item-carousel">
+							<div class="item-wrap-list radius news-item-land">
+								<div class="top-item-list news-image-land no-border">
+									<a href="" class="item-thumb">
+										<img src="http://static.tuproyecto.com/images/landing/koideas/courses-no-image.png" alt="">
+									</a>
+								</div>
+								<div class="content-item-list news-description-land">
+									<h5 class="news-item-title ellipsis">
+										<a class="news-title-anchor-land" href="" title="">Entrenamiento para Vendedores de Punto de Venta</a>
+									</h5>
+								</div>
+							</div>
+						</li>
+						<li class="item-news item-carousel">
+							<div class="item-wrap-list radius news-item-land">
+								<div class="top-item-list news-image-land no-border">
+									<a href="" class="item-thumb">
+										<img src="http://static.tuproyecto.com/images/landing/koideas/courses-no-image.png" alt="">
+									</a>
+								</div>
+								<div class="content-item-list news-description-land">
+									<h5 class="news-item-title ellipsis">
+										<a class="news-title-anchor-land" href="" title="">Presentaciones exitosas</a>
+									</h5>
+								</div>
+							</div>
+						</li>
+						<li class="item-news item-carousel">
+							<div class="item-wrap-list radius news-item-land">
+								<div class="top-item-list news-image-land no-border">
+									<a href="" class="item-thumb">
+										<img src="http://static.tuproyecto.com/images/landing/koideas/courses-no-image.png" alt="">
+									</a>
+								</div>
+								<div class="content-item-list news-description-land">
+									<h5 class="news-item-title ellipsis">
+										<a class="news-title-anchor-land" href="" title="">Fusce accumsan pulvinar auctor</a>
+									</h5>
+								</div>
+							</div>
+						</li>
+					</ul>
+					<a target="_blank" href="#" class="innpulsa-blog-button button small btn-shadow radius btn-resetc">Ver todos los cursos</a>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+<!-- stats -->
+<section id="innpulsa-stats" class="section-land block-vpadding-both">
+	<div class="text-center paragraph-vpadding-both">
+		<h2 class="title-section-land">Resultados de Aldea</h2>
+	</div>
+	<div class="row">
+		<div class="small-12 columns">
+			<ul class="mobile-block-grid-1 tablet-block-grid-2 medium-block-grid-4">
+				<li>
+					<div class="text-center innpulsa-stats-boxes">
+						<img src="http://static.tuproyecto.com/images/landing/innpulsa/aldea-stats-icon-penfile.png" alt="">
+						<label class="stats-number">589</label>
+						<h5 class="title-small stats-numbers-title">Proyectos<br> beneficiados</h5>
+					</div>
+				</li>
+				<li>
+					<div class="text-center innpulsa-stats-boxes">
+						<img src="http://static.tuproyecto.com/images/landing/innpulsa/aldea-stats-icon-charts.png" alt="">
+						<label class="stats-number">4049</label>
+						<h5 class="title-small stats-numbers-title">Empresas<br> beneficiadas</h5>
+					</div>
+				</li>
+				<li>
+					<div class="text-center innpulsa-stats-boxes">
+						<img src="http://static.tuproyecto.com/images/landing/innpulsa/aldea-stats-icon-handcoin.png" alt="">
+						<label class="stats-number">$5.582</label>
+						<h5 class="title-small stats-numbers-title">Recursos<br> entregados</h5>
+					</div>
+				</li>
+				<li>
+					<div class="text-center innpulsa-stats-boxes">
+						<img src="http://static.tuproyecto.com/images/landing/innpulsa/aldea-stats-icon-profile.png" alt="">
+						<label class="stats-number">1248</label>
+						<h5 class="title-small stats-numbers-title">Empleos<br> generados</h5>
+					</div>
+				</li>
+			</ul>
 		</div>
 	</div>
 </section>

@@ -39,6 +39,11 @@
 		.innpulsa-about-subscribe-button {
 			background-color: $innpulsa-bright-red-color;
 			margin-top: rem-calc(27);
+			font-weight: 800;
+
+			&:hover {
+				color: $white;
+			}
 		}
 	}
 }
