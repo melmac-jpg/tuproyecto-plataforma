@@ -260,11 +260,7 @@
 													</h5>
 												</div>
 												<div class="bottom-item-list text-center">
-<<<<<<< HEAD
 													<a href="{{ URL::route('blog.categoria.articulo', array($article->url_tipo_contenido, $article->url_contenido)) }}" title="{{ $article->nombre_contenido }}" class="button tiny radius button-inst-secondary">Ver más</a>
-=======
-													<a href="{{ URL::route('blog.categoria.articulo', [$article->url_tipo_contenido, $article->url_contenido]) }}" class="button tiny radius button-inst-secondary">Ver más</a>
->>>>>>> 95a261741a0938f6404b750d1646383e6b462f60
 												</div>
 											</div>
 										</li>
