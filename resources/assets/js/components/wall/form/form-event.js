@@ -50,14 +50,28 @@ class FormEvent extends Component {
 
     handleSubmit(e) {
         e.preventDefault();
+        const { channelUrl, history } = this.props;
+
+        const optChannel = $(this.nodeForm).find('[name=url_canal] > option:selected');
+        const nextCodChannel = optChannel.data('codigo-canal');
+        const nextChannelUrl = optChannel.val();
 
         this.props.storeEntry(this.nodeForm.id, {
-            url_canal: this.props.channelUrl === 'general' ? '' : this.props.channelUrl,
             type: 'event',
             action: 'wall'
         });
 
-        this.props.onClose();
+        if( nextChannelUrl !== channelUrl ) {
+            history.push(
+                `/comunidad${nextChannelUrl && '/'+nextChannelUrl}`,
+                {
+                    channel: nextChannelUrl,
+                    codChannel: nextCodChannel || ''
+                }
+            );
+        }else {
+            if(typeof this.props.onClose === 'function') this.props.onClose();
+        }
     }
 
     // assign plugins to elements
@@ -70,7 +84,7 @@ class FormEvent extends Component {
             select2Trigger(el);
         });
 
-        $nodeForm.find('.datetimepk').each((index, el) => {
+        $nodeForm.find('.datetimeafterpk').each((index, el) => {
             datepickerTrigger(el);
         });
     }
@@ -88,15 +102,26 @@ class FormEvent extends Component {
             $(el).material_select('destroy');
         });
 
-        $nodeForm.find('.datetimepk').each((index, el) => {
+        $nodeForm.find('.datetimeafterpk').each((index, el) => {
             if( typeof $(el).data('xdsoft_datetimepicker') !== 'undefined' ) {
                 $(el).datetimepicker('destroy');
             }
         });
     }
 
+    availableChannel(channel) {
+        const { ownerData, channels } = this.props;
+
+        const evalChannel = ch => (ch.codigoCanal === channel.codigoCanal && ch.canalAbierto);
+
+        return !!(
+            channels.findIndex(evalChannel) !== -1 ||
+            ownerData.channels.indexOf(channel.codigoCanal) !== -1
+        );
+    }
+
     render() {
-        const { eventTypes, style } = this.props;
+        const { channels, channelUrl, eventTypes, style } = this.props;
 
         return(
             <Form id="form_publish_event" onSubmit={this.handleSubmit} onChange={this.handleChange} formRef={node => { this.nodeForm = node; }} style={style}>
@@ -112,11 +137,11 @@ class FormEvent extends Component {
 
                         <div className="row">
                             <div className="small-12 tablet-6 columns input-field">
-                                <input type="text" name="fecha_inicio" id="fecha_inicio" className="datetimepk" defaultValue="" required />
+                                <input type="text" name="fecha_inicio" id="fecha_inicio" className="datetimeafterpk" defaultValue="" required />
                                 <label htmlFor="fecha_inicio" className="active">Fecha inicio</label>
                             </div>
                             <div className="small-12 tablet-6 columns input-field">
-                                <input type="text" name="fecha_fin" id="fecha_fin" className="datetimepk" defaultValue="" required />
+                                <input type="text" name="fecha_fin" id="fecha_fin" className="datetimeafterpk" defaultValue="" required />
                                 <label htmlFor="fecha_fin" className="active">Fecha fin</label>
                             </div>
                         </div>
@@ -124,7 +149,6 @@ class FormEvent extends Component {
                         <div className="row">
                             <div className="small-12 columns input-field">
                                 <select
-                                    className=""
                                     name="codigo_tipo_evento"
                                     defaultValue=""
                                     required
@@ -149,6 +173,7 @@ class FormEvent extends Component {
                                 >
                                     <option></option>
                                 </select>
+                                <label>Ciudad:</label>
                             </div>
                             <div className="small-12 tablet-6 columns input-field">
                                 <input type="text" name="lugar_evento" id="lugar_evento" />
@@ -157,9 +182,31 @@ class FormEvent extends Component {
                         </div>
 
                         <div className="row">
+                            <div className="small-12 columns input-field">
+                                <select
+                                    name="url_canal"
+                                    defaultValue={ channelUrl === 'general' ? '' : channelUrl }
+                                >
+                                    <option value=''>General</option>
+                                    {channels.map(ch => (
+                                        <option
+                                            key={ch.codigoCanal}
+                                            value={ch.urlCanal}
+                                            data-codigo-canal={ch.codigoCanal}
+                                            disabled={!this.availableChannel(ch)}
+                                        >
+                                            { strToNickname(ch.nombreCanal, '#') }
+                                        </option>
+                                    ))}
+                                </select>
+                                <label>Compartir con:</label>
+                            </div>
+                        </div>
+
+                        <div className="row">
                             <div className="small-12 columns">
                                 <NoSSR onSSR={<p>Cargando editor...</p>}>
-                                    <SimpleEditor name="descripcion_evento" formCreate="#form_publish_event" placeholder="Descripción del evento" />
+                                    <SimpleEditor name="descripcion_evento" formCreate="#form_publish_event" placeholder="Descripción del evento" required />
                                 </NoSSR>
                             </div>
                         </div>
@@ -185,16 +232,24 @@ FormEvent.propTypes = {
     storeEntry: PropTypes.func.isRequired,
     channelUrl: PropTypes.string.isRequired,
     onClose: PropTypes.func,
-    eventTypes: PropTypes.array
+    eventTypes: PropTypes.array,
+    ownerData: PropTypes.object.isRequired,
+    channels: PropTypes.arrayOf(
+        PropTypes.object
+    ),
+    history: PropTypes.object.isRequired
 };
 
 FormEvent.defaultProps = {
     channelUrl: '',
-    eventTypes: []
+    eventTypes: [],
+    channels: []
 };
 
 const mapStateToProps = state => ({
-    eventTypes: state.event.types
+    ownerData: state.session.user,
+    eventTypes: state.event.types,
+    channels: state.channel.channels
 });
 
 const mapDispatchToProps = dispatch => bindActionCreators(actionCreators, dispatch);

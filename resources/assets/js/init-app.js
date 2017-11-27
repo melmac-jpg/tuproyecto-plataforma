@@ -1,3 +1,4 @@
+require('isomorphic-fetch');
 const path = require('path');
 
 // define assets path for application
@@ -21,18 +22,29 @@ const Materialize = global && global.Materialize ? require('Materialize') : null
 // inputmask
 let Inputmask = null;
 
+// svg animate
+const jsonEntryPreloader = require('./helpers/entry-shape-preloader.json');
+const jsonItemPreloader = require('./helpers/item-shape-preloader.json');
+let SvgEntryAnim = null;
 if(typeof window !== 'undefined') {
+    window.$ = window.jQuery = jQuery;
+
     require('../libs/inputmask/dist/inputmask/inputmask.extensions.js');
     require('../libs/inputmask/dist/inputmask/inputmask.numeric.extensions.js');
     Inputmask = require('../libs/inputmask/dist/inputmask/inputmask.phone.extensions.js');
     require('../libs/inputmask/dist/inputmask/jquery.inputmask.js');
 
     // select2
-    require('../libs/select2/dist/js/select2.full.js');
-    require('../libs/select2/dist/js/i18n/es.js');
+    const select2 = require('select2');
+    select2(window, jQuery);
+    require('select2/dist/js/i18n/es.js');
 
     // datetimepicker
     // require('../libs/datetimepicker/build/jquery.datetimepicker.full.js')(jQuery);
+
+    // svg animation
+    const Snap = require('snapsvg');
+    SvgEntryAnim = require('svg-entry-animator');
 }
 
 // wnumb
@@ -54,13 +66,16 @@ let locale = 'es-CO';
 // function to initialize plugins
 // ------------------------------
 const initApp = module.exports = exports = function () {
+    // fix error about getAttribute method for comment object dom
+    Object.getPrototypeOf(document.createComment('')).getAttribute = function() {}
+
     // override Materialize forms default validation
     global.validate_field = () => {};
 
-    initConfigForm();
     configInputMask();
     select2Trigger();
     datepickerTrigger();
+    initConfigForm();
     (new InitAnimated()).initialize();
 }
 // initialize methods immediately
@@ -294,8 +309,8 @@ function initFoundation () {
 }
 
 /*
-* initialize form config
-*/
+ * initialize form config
+ */
 const initConfigForm = module.exports.initConfigForm = (parentNode) => {
     // Show maxLength
     $('[data-maxlen]', parentNode).each(function(index, el) {
@@ -355,8 +370,8 @@ const initConfigForm = module.exports.initConfigForm = (parentNode) => {
 };
 
 /**
-* to validate forms with Editor
-*/
+ * to validate forms with Editor
+ */
 function validateForm () {
     Foundation.libs.abide['init'] = function (scope, method, options) {
         this.bindings(method, options);
@@ -425,9 +440,9 @@ function validateForm () {
     };
 }
 /**
-* validate fields
-* @param $invalid_fields collection or element
-*/
+ * validate fields
+ * @param $invalid_fields collection or element
+ */
 function validateFields ($invalid_fields) {
     $invalid_fields = $($invalid_fields);
 
@@ -454,9 +469,9 @@ function validateFields ($invalid_fields) {
     return _return;
 };
 /**
-* focus scroll in invalid inputs
-* @parem Element formInvalid
-*/
+ * focus scroll in invalid inputs
+ * @parem Element formInvalid
+ */
 function invalidFocusField (formInvalid) {
     var $target = $(formInvalid).find(':input[data-invalid]:eq(0)').parent();
 
@@ -496,8 +511,8 @@ function validateFieldOne (form, originalSelf, e) {
     }.bind(originalSelf), settings.timeout);
 }
 /**
-* validate form events
-*/
+ * validate form events
+ */
 function validateFormEvents (formScope) {
     (({}).toString.call(formScope).slice(8, -1) === 'HTMLFormElement') || (formScope = 'form[data-abide]');
 
@@ -576,8 +591,8 @@ function validateFormEvents (formScope) {
 }
 
 /**
-* Trigger jquery.inputmask plugin config
-*/
+ * Trigger jquery.inputmask plugin config
+ */
 const configInputMask = module.exports.configInputMask = (element) => {
     Inputmask.extendDefaults({
         autoUnmask: true,
@@ -763,8 +778,8 @@ const configInputMask = module.exports.configInputMask = (element) => {
 }
 
 /**
-* config moment.js
-*/
+ * config moment.js
+ */
 function configDateFormatter() {
     // redefine moment locale
     var monthsShortDot = 'Ene._Feb._Mar._Abr._May._Jun._Jul._Ago._Sep._Oct._Nov._Dic.'.split('_'),
@@ -788,8 +803,8 @@ function configDateFormatter() {
 }
 
 /*
-* load globalize for internationalization and localization
-*/
+ * load globalize for internationalization and localization
+ */
 function configGlobalize () {
     // load required CLDR JSON
     Globalize.load(
@@ -804,8 +819,8 @@ function configGlobalize () {
 }
 
 /**
-* init select2 plugin
-*/
+ * init select2 plugin
+ */
 const select2Trigger = module.exports.select2Trigger = (element) => {
     let config = {
         '.choice-select' : { language:"es", placeholder:'Seleccione una opción' },
@@ -829,9 +844,7 @@ const select2Trigger = module.exports.select2Trigger = (element) => {
 
                     return {
                         q: params.term,
-                        page: params.page,
-                        dep: $(this).data('department') ? $(this).data('department') : false,
-                        department: $('#department').find(":selected").val()
+                        page: params.page
                     };
                 },
                 processResults: function (data, params) {
@@ -859,6 +872,10 @@ const select2Trigger = module.exports.select2Trigger = (element) => {
             var $el = $(el);
 
             if( $el.data('select2') == undefined ) {
+                if( $el.data('ajax--url') ) {
+                    config[selector].ajax.url = $el.data('ajax--url');
+                }
+
                 $el.select2(config[selector]);
 
                 $el.on('select2:open', function (evt) {
@@ -870,7 +887,6 @@ const select2Trigger = module.exports.select2Trigger = (element) => {
 
                 // set default option
                 if(selector == '.choice-select-autocomplete') {
-
                     var initialId = $el.data('initial-value');
                     var $option = null;
 
@@ -905,8 +921,8 @@ const select2Trigger = module.exports.select2Trigger = (element) => {
 }
 
 /**
-* Trigger foundation datepicker plugin
-*/
+ * Trigger foundation datepicker plugin
+ */
 const datepickerTrigger = module.exports.datepickerTrigger = (element) => {
     jQuery.datetimepicker.setLocale('es');
 
@@ -941,6 +957,16 @@ const datepickerTrigger = module.exports.datepickerTrigger = (element) => {
             mask: '9999-19-39',
             scrollInput: false,
             maxDate: new Date()
+        },
+        '.datetimeafterpk': {
+            timepicker: true,
+            format: 'Y-m-d H:i',
+            step: 30,
+            mask: '9999-19-39 29:59',
+            scrollInput: false,
+            startDate: new Date(),
+            allowBlank: true,
+            minDate: new Date()
         }
     }
 
@@ -969,4 +995,46 @@ const datepickerTrigger = module.exports.datepickerTrigger = (element) => {
             }
         });
     }
+}
+
+/**
+ *
+ */
+const loadSVGEntryAnimation = module.exports.loadSVGEntryAnimation = () => {
+
+    if(!SvgEntryAnim) {
+        return false;
+    }
+
+    const fpsAnim = 24;
+    const widthAnim = 580;
+    const heightAnim = 200;
+
+    const compAnimate = new SvgEntryAnim(
+       jsonEntryPreloader,
+       widthAnim,
+       heightAnim,
+       fpsAnim
+    );
+
+    return compAnimate;
+}
+const loadSVGItemAnimation = module.exports.loadSVGItemAnimation = () => {
+
+    if(!SvgEntryAnim) {
+        return false;
+    }
+
+    const fpsAnim = 24;
+    const widthAnim = 280;
+    const heightAnim = 50;
+
+    const compAnimate = new SvgEntryAnim(
+       jsonItemPreloader,
+       widthAnim,
+       heightAnim,
+       fpsAnim
+    );
+
+    return compAnimate;
 }

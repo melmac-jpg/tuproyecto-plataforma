@@ -13,6 +13,7 @@ app || (app = {});
 
         el: '#user-content',
         template: _.template( ($('#user-profile-tpl').html() || '') ),
+        templateMainImg: _.template( ($('#main-image-profile-user-tpl').html() || '') ),
         templateDeskNotify: _.template( ($('#desktop-notify-permission-tpl').html() || '') ),
         events: {
             'click .get-databasic-user': 'onGetDataBasic',
@@ -24,7 +25,7 @@ app || (app = {});
             'click .get-messages-user': 'onGetMessages',
             'click .get-product-user': 'onGetProducts',
             // 'click .get-surveys-user': 'onGetSurveys',
-            'click #change-photo-user': 'onChangeAvatar',
+            'click #change-photo-user': 'onChangeImage',
             'click #request-mentoring': 'onRequestMentoring',
             'click .request-permission-notify': 'onPermissionNotify'
         },
@@ -38,7 +39,7 @@ app || (app = {});
         * Constructor Method
         */
         initialize : function(opts) {
-            _.bindAll(this, 'beforeRender', 'render', 'afterRender', 'setCoords', 'submitCropAvatar', 'onSuccessCrop', 'onErrorCrop', 'onLoadAvatar', 'onCompleteLoadAvatar', 'openModalAvatar');
+            _.bindAll(this, 'beforeRender', 'render', 'afterRender', 'openModalImg', 'closeModalImg');
 
             // extends parameters
             if( opts.parameters !== undefined && _.isObject(opts.parameters) )
@@ -47,12 +48,9 @@ app || (app = {});
             //Init Attributes
             this.$modalBase = $('#modal-base-tp');
             this.$modalBase.find('.content-modal').addClass('reset-content');
-            this.$modalAvatarCrop = $('#modal-chage-avatar');
-            this.$formAvatarCrop = $('#form-avatar-crop');
             this.$imgCropUser = $('#image-user-tocrop');
-            this.$uploaderAvatar = $('#fineuploader-image-avatar');
-            this.$previewAvatar = $('#avatar-preview-tocrop');
-            this.jcrop_avatar = null;
+            this.$modalImageCrop = $('#modal-chage-avatar');
+
             this.wallPostList = new app.WallPostList();
             this.projectList = new app.ProjectUserList();
             this.teamList = new app.TeamList();
@@ -69,14 +67,6 @@ app || (app = {});
             this.pendingFriendshipList = new app.UserNetworkList();
             this.marketPlaceList = new app.MarketPlaceList();
             this.notifyPermissionLevel = Notification.permission;
-
-
-            this.configAvatar = {
-                maxWidthImg : 240 * 2,
-                maxHeightImg : 240 * 2,
-                minWidthImg : 240,
-                minHeightImg : 240
-            };
 
             this.configAlert = {
                 'wrapper': this.$el,
@@ -103,12 +93,6 @@ app || (app = {});
             this.listenTo( this.model, 'sync', this.responseServer );
             this.on( 'beforeRender', this.beforeRender );
             this.on( 'afterRender', this.afterRender );
-
-            // Events customize
-            this.$formAvatarCrop.off('submit');
-            this.$formAvatarCrop.on('submit', this.submitCropAvatar);
-            $(document).off('opened.fndtn.reveal', this.$modalAvatarCrop[0]);
-            $(document).on('opened.fndtn.reveal', this.$modalAvatarCrop[0], this.openModalAvatar);
 
             // Change modal title
             this.$modalBase.find('.inner-title-modal').html('Solicitud Mentoria').attr('area-title');
@@ -141,12 +125,21 @@ app || (app = {});
                 this.model.idAttribute = 'codigo_usuario';
                 this.model.set({'codigo_usuario': this.model.get('codigo_usuario')},{'silent':true});
             }
-
             // Instance views tabs content
             this.referenceToViews();
+            this.renderMainImage();
 
             // render template permission notification
             this.$wrapperPermissionNotify.html( this.templateDeskNotify({permissionLevel : this.notifyPermissionLevel}) );
+        },
+
+        /**
+        * render main image
+        */
+        renderMainImage: function (model, value, opts) {
+
+            this.$imgCropUser.html( this.templateMainImg( this.model.toJSON()) );
+            this.ready();
         },
 
         /**
@@ -162,8 +155,12 @@ app || (app = {});
                     // ---------------------------
                     // Instance user section views
                     // ---------------------------
-
                     // projects list
+                    if ( this.projectListView instanceof Backbone.View ){
+                        this.projectListView.stopListening();
+                        this.projectListView.undelegateEvents();
+                    }
+
                     this.projectListView = new app.UserProjectListView( {
                         collection: this.projectList,
                         attributes:{
@@ -172,20 +169,6 @@ app || (app = {});
                         }
                     });
 
-                    // teams list
-                    // this.teamListView = new app.UserTeamListView({
-                    //     collection:this.teamList,
-                    //     attributes: {
-                    //         'srcparams-user': this.model.get('srcparams')
-                    //     }
-                    // });
-                    // surveys list
-                    // this.surveyListView = new app.UserSurveyListView({
-                    //     collection:this.surveysList,
-                    //     attributes: {
-                    //         'srcparams-user': this.model.get('srcparams')
-                    //     }
-                    // });
                     // user wall
                     this.wallPostCreate = new app.PostCreateView({
                         el: this.el,
@@ -234,6 +217,12 @@ app || (app = {});
                             }
                         });
                     }
+
+                    if ( this.userProductListView instanceof Backbone.View ){
+                        this.userProductListView.stopListening();
+                        this.userProductListView.undelegateEvents();
+                    }
+
                     this.userProductListView = new app.UserProductListView( {
                         el: this.$wrapperProduct,
                         collection: this.marketPlaceList,
@@ -242,8 +231,23 @@ app || (app = {});
                                 type: 'user',
                                 'srcparams-user': this.model.get('codigo_usuario')
                             }
-                       }
+                        }
                     });
+
+                    // teams list
+                    // this.teamListView = new app.UserTeamListView({
+                    //     collection:this.teamList,
+                    //     attributes: {
+                    //         'srcparams-user': this.model.get('srcparams')
+                    //     }
+                    // });
+                    // surveys list
+                    // this.surveyListView = new app.UserSurveyListView({
+                    //     collection:this.surveysList,
+                    //     attributes: {
+                    //         'srcparams-user': this.model.get('srcparams')
+                    //     }
+                    // });
                 }
             }
 
@@ -364,20 +368,15 @@ app || (app = {});
         * Fires before of run render function
         */
         beforeRender: function() {
-
-            // check out if already was assigned the jcrop library
-            if( this.$imgCropUser.data('Jcrop') !== undefined ){
-                this.jcrop_avatar = this.$imgCropUser.data('Jcrop');
-                this.jcrop_avatar.destroy();
-            }
+            //
         },
 
         /**
         * Fires before of run render function
         */
         afterRender: function() {
-
             this.ready();
+            this.setImgUploaderCrop();
         },
 
         /**
@@ -386,7 +385,7 @@ app || (app = {});
         ready: function () {
             // trigger libraries
             if( _.has($.fn, 'foundation') ){
-                this.$el.foundation('abide');
+                $(document).foundation('abide', 'reflow');
                 $(document).foundation('tab', 'reflow');
                 $(document).foundation('equalizer', 'reflow');
                 $(document).foundation('dropdown', 'reflow');
@@ -400,10 +399,6 @@ app || (app = {});
 
             if( typeof window.initComponent.configScrollbar == 'function' )
                 window.initComponent.configScrollbar();
-
-
-            //trigger functions
-            this.renderUploaderAvatar();
         },
 
         /**
@@ -510,8 +505,6 @@ app || (app = {});
             }
 
             this.parameters.tab = 'mensajes';
-
-
         },
 
         /**
@@ -637,149 +630,30 @@ app || (app = {});
         },
         // ---------End of event handler for tabs content------------------
 
-        //-----------------------------------------------------------------
-
-        //---------Functions and event handler for user profile image------
-        /**
-        * open modal for edit or change avatar
-        */
-        onChangeAvatar: function (e) {
-            e.preventDefault();
-
-            var _this = this;
-            this.$modalAvatarCrop.foundation('reveal', 'open');
-
-            if( _.isObject(this.jcrop_avatar) ){
-
-                this.jcrop_avatar.setImage( this.model.get('imagen_usuario'), function () {
-
-                    var dimImg = this.getBounds();
-
-                    _this.changeImageCrop({
-                        imgSet: _this.model.get('imagen_usuario'),
-                        minWidth: _this.configAvatar.minWidthImg,
-                        minHeight: _this.configAvatar.minHeightImg,
-                        imgWidth: dimImg[0],
-                        imgHeight: dimImg[1]
-                    });
-
-                    // Add values to the crop form
-                    _this.$formAvatarCrop.find('input#crop_type').val( 'url' );
-                    _this.$formAvatarCrop.find('input#file_name').val( _this.model.get('imagen_usuario') );
-                    _this.$formAvatarCrop.find('input#file_type').val( (_this.model.get('imagen_usuario').split('.').slice(-1)) );
-                });
-            }
-        },
+        // ===============================================================
+        //              start of image uploader crop
+        // ===============================================================
 
         /**
-        * handler event with avatar modal is opened
+        * set image uploader crop
         */
-        openModalAvatar: function (e) {
+        setImgUploaderCrop: function () {
 
             var _this = this;
 
-            if( e.namespace != 'fndtn.reveal') return;
-
-            if( _.isObject(this.jcrop_avatar) ){
-                // resize crop element
-                this.jcrop_avatar.setOptions({
-                    boxWidth: $('#image-crop-avatar').width(),
-                    boxHeight: 0
-                });
-            }else {
-                // create crop if does not exist
-                this.setAvatarCrop(function () {
-                    // settings image crop
-                    _this.jcrop_avatar.setImage( _this.model.get('imagen_usuario'), function () {
-
-                        var dimImg = this.getBounds();
-
-                        _this.changeImageCrop({
-                            imgSet: _this.model.get('imagen_usuario'),
-                            minWidth: _this.configAvatar.minWidthImg,
-                            minHeight: _this.configAvatar.minHeightImg,
-                            imgWidth: dimImg[0],
-                            imgHeight: dimImg[1]
-                        });
-
-                        // Add values to the crop form
-                        _this.$formAvatarCrop.find('input#crop_type').val( 'url' );
-                        _this.$formAvatarCrop.find('input#file_name').val( _this.model.get('imagen_usuario') );
-                        _this.$formAvatarCrop.find('input#file_type').val( (_this.model.get('imagen_usuario').split('.').slice(-1)) );
-                    });
-                });
-            }
-        },
-
-        /**
-        * Set select on image crop
-        * @param Number imgWidth
-        * @param Number imgHeight
-        */
-        setSquare: function (imgWidth, imgHeight) {
-            var minDim = Math.min(imgWidth, imgHeight);
-
-            if( imgWidth == imgHeight ){
-                return [imgWidth, imgHeight];
-            }
-
-            return [minDim, minDim];
-        },
-
-        /**
-        * Set select on image crop
-        * @param Number imgWidth
-        * @param Number imgHeight
-        */
-        changeImageCrop: function (options, callback) {
-            var settings = {
-                imgSet: '',
-                minWidth: 0,
-                minHeight: 0,
-                imgWidth: 0,
-                imgHeight: 0,
-                dimSelect: [0,0],
-                ix: 0,
-                iy: 0
-            };
-
-            _.extend(settings, options);
-
-            // set properties
-            settings.dimSelect = this.setSquare(settings.imgWidth, settings.imgHeight);
-            settings.ix = (settings.imgWidth - settings.dimSelect[0])/2;
-
-            // refresh options crop
-            this.jcrop_avatar.setOptions({
-                trueSize: [ Math.floor(settings.imgWidth), Math.floor(settings.imgHeight) ]
-            });
-            this.jcrop_avatar.setSelect( [settings.ix, settings.iy, settings.dimSelect[0], settings.dimSelect[1]] );
-
-            this.$previewAvatar.attr('src', settings.imgSet);
-
-            //run callback
-            if (typeof(callback) === 'function') {
-              callback.call();
-            }
-        },
-
-        /**
-        * Render FineUploader plugin for user avatar
-        */
-        renderUploaderAvatar: function () {
-
-            var _this = this;
-
-            this.$uploaderAvatar.fineUploader({
-                debug: false,
-                template: 'qq-avatar-template',
-                // session: {
-                //     endpoint: document.url + Route.route('file.temp'),
-                //     params: {
-                //         'codigo_proyecto': 0
-                //     }
-                // },
-                request: {
+            this.$el.imageUploaderCrop({
+                formCrop: $('#form-avatar-crop'),
+				imgCrop: $('#image-user-tocrop'),
+				previewImg: $('#avatar-preview-tocrop'),
+				uploaderImg: $('#uploader-image-avatar'),
+				templateImgUploader: 'qq-img-uploader-template',
+				configImg: {
+					maxWidthImg : 240 * 10,
+					maxHeightImg : 240 * 10,
+					minWidthImg : 240,
+					minHeightImg : 240
+				},
+                uploadding: {
                     inputName: 'file',
                     endpoint: document.url + Route.route('file.temp'),
                     customHeaders: {
@@ -790,268 +664,148 @@ app || (app = {});
                         '_token': $('meta[name="csrf-token"]').attr('content')
                     }
                 },
-                thumbnails: {
-                    placeholders: {
-                        waitingPath: 'img/waiting-generic.png',
-                        notAvailablePath: 'img/not_available-generic.png'
-                    }
+                cropping: {
+                    endpoint: document.url + Route.route('file.crop'),
+                    params: {}
                 },
-                autoUpload: true,
-                multiple: false,
-                validation: {
-                    // image: {
-                    //     // minWidth: _this.configAvatar.minWidthImg,
-                    //     // minHeight: _this.configAvatar.minHeightImg,
-                    //     maxWidth: _this.configAvatar.maxWidthImg,
-                    //     maxHeight: _this.configAvatar.maxHeightImg
-                    // },
-                    allowedExtensions: ['jpeg', 'jpg', 'png'],
-                    itemLimit: 0
-                    // sizeLimit: 51200 // 50 kB = 50 * 1024 bytes
-                },
-                scaling: {
-                    sendOriginal: true, //send images original in true
-                    defaultQuality: 100 //quality of the image, range( 1 - 100 )
-                },
+                extraDropzones: [$('#image-crop-avatar')],
                 // Events handlers
                 callbacks: {
-                    onUpload: _this.onLoadAvatar,
-                    onComplete: _this.onCompleteLoadAvatar
-                },
-                dragAndDrop: {
-                    extraDropzones: [_this.$('#profile-picture-avatar')[0], $('#image-crop-avatar')]
-                }
-            });
-        },
+                    onLoadImg: function ($uploaderImg, id, name) {
 
-        /**
-        * will upload image
-        * @param Number id
-        * @param String name
-        */
-        onLoadAvatar: function (id, name) {
-            var $areaDrop = this.$uploaderAvatar.fineUploader('getDropTarget', id);
+                        var $areaDrop = $uploaderImg.fineUploader('getDropTarget', id);
 
-            if( $areaDrop !== undefined && $areaDrop.length ){
-                if( $areaDrop.attr('id') == 'profile-picture-avatar' ){
-                    this.$modalAvatarCrop.foundation('reveal', 'open');
-                }
-            }
+                        if( $areaDrop !== undefined && $areaDrop.length ){
+                            if( $areaDrop.hasClass('image-area-drop') ){
 
-            window.Misc.setSpinner( this.$modalAvatarCrop.find('.content-modal') );
-        },
+                                $(document).on('closed.fndtn.reveal', _this.$modalImageCrop, _this.closeModalImg);
+                                _this.$modalImageCrop.foundation('reveal', 'open');
+                            }
+                        }
 
-        /**
-        * complete event for upload image
-        * @param Number id
-        * @param String name
-        * @param Object res
-        * @param Object xhr
-        */
-        onCompleteLoadAvatar: function (id, name, res, xhr) {
+                        window.Misc.setSpinner( _this.$modalImageCrop.find('.content-modal') );
+                    },
+                    onCompleteLoad: function ($uploaderImg, id, name, res) {
+                        $uploaderImg.find('.qq-uploader').css( {'border': 'none'} );
 
-            var _this = this;
-            if( !res.success )
-                return;
-
-            this.$uploaderAvatar.find('.qq-uploader').css( {'border': 'none'} );
-
-            // settings image crop
-            if( _this.jcrop_avatar !== null ){
-                this.jcrop_avatar.setImage(res.file_path, function () {
-
-                    var dimImg = [res.file_width, res.file_height];
-
-                    _this.changeImageCrop({
-                        imgSet: res.file_path,
-                        minWidth: _this.configAvatar.minWidthImg,
-                        minHeight: _this.configAvatar.minHeightImg,
-                        imgWidth: res.file_width,
-                        imgHeight: res.file_height
-                    }, function () {
                         window.Misc.removeSpinner({
-                            'wrap': _this.$modalAvatarCrop,
+                            'wrap': _this.$modalImageCrop,
                             'direct': false
                         });
-                    });
-                });
-            } else {
-                this.$imgCropUser.attr('src', res.file_path);
+                    },
+                    onCropping: function (jcrop_img) {
+                        window.Misc.setSpinner( _this.$modalImageCrop.find('.content-modal') );
+                    },
+                    onCropComplete: function (jcrop_img, resp, jqXHR) {
+                        // response success or error
+                        var confCrop = {},
+                            type = resp.success ? 'success' : 'alert',
+                            text = resp.success ?
+                                (resp.message !== undefined ? resp.message : '')
+                                : resp.errors;
 
-                this.setAvatarCrop(function () {
+                        if( _.isObject( resp.errors ) ){
 
-                    _this.changeImageCrop({
-                        imgSet: res.file_path,
-                        minWidth: _this.configAvatar.minWidthImg,
-                        minHeight: _this.configAvatar.minHeightImg,
-                        imgWidth: res.file_width,
-                        imgHeight: res.file_height
-                    });
+                            var listError = '<ul>';
 
-                    window.Misc.removeSpinner({
-                        'wrap': _this.$modalAvatarCrop,
-                        'direct': false
-                    });
-                });
-            }
+                            $.each(resp.errors, function(field, item) {
+                                 listError += '<li>'+ item[0] +'</li>';
+                            });
+                            listError += '</ul>';
 
-            // Add values to the crop form
-            this.$formAvatarCrop.find('input#crop_type').val( 'name' );
-            this.$formAvatarCrop.find('input#file_name').val( res.file_name );
-            this.$formAvatarCrop.find('input#file_type').val( res.file_type );
-        },
+                            text = listError;
+                        }
 
-        /**
-        * set image crop plugin
-        */
-        setAvatarCrop: function (callback) {
-            //images crop
-            var _this = this;
+                        var conf = {
+                            wrapper: _this.$modalImageCrop.find('.content-modal'),
+                            text: text,
+                            type: type
+                        };
+                        confCrop = $.extend({}, _this.configAlert, conf);
 
-            this.$imgCropUser.Jcrop({
-                onSelect: this.setCoords,
-                onChange: this.setCoords,
-                onRelease: function () {
+                        if( resp.success !== undefined ) {
+                            if( resp.success ){
+                                _this.model.save({'imagen_usuario': resp.file_path}, {patch:true, wait:true});
+                                _this.model.set('imagen_usuario', resp.file_path);
+
+                                _this.$modalImageCrop.foundation('reveal', 'close');
+                            }else{
+                                window.Misc.showAlertBox( confCrop );
+                            }
+                        }
+
+                        window.Misc.removeSpinner({
+                            'wrap': _this.$modalImageCrop,
+                            'direct': false
+                        });
+                    },
+                    onCropError: function (jcrop_img, jqXHR, error) {
+                        var confCrop = {},
+                            conf = {
+                                wrapper: _this.$modalImageCrop.find('.content-modal'),
+                                text: 'La imagen no puede ser ajustada.',
+                                type: 'alert',
+                                close: true
+                            };
+
+                        confCrop = $.extend({}, _this.configAlert, conf);
+
+                        window.Misc.removeSpinner({
+                            'wrap': _this.$modalImageCrop,
+                            'direct': false
+                        });
+                        window.Misc.showAlertBox( confCrop );
+                    }
                 },
-                // minSize: [this.configAvatar.minWidthImg, this.configAvatar.minHeightImg],
-                // maxSize: [this.configAvatar.maxWidthImg, this.configAvatar.maxHeightImg],
-                bgColor: 'black',
-                bgOpacity: .4,
-                setSelect: [ 0, 0, this.configAvatar.minWidthImg, this.configAvatar.minHeightImg ],
-                aspectRatio:  this.configAvatar.minWidthImg / this.configAvatar.minHeightImg,
-                boxWidth: $('#image-crop-avatar').width(),
-                boxHeight: 0,
-                allowSelect: false,
-                allowResize: true
-            },function(){
-                _this.jcrop_avatar = this;
-
-                if (typeof(callback) === 'function')
-                    callback.call();
+                messages: window._tp.messages
             });
         },
 
         /**
-        * handler for set to coords of image crop
-        * @param Object coords
+        * change project image main
         */
-        setCoords: function (coords){
+        onChangeImage: function (e) {
 
-            var ratioLesser = this.configAvatar.minHeightImg / this.configAvatar.minWidthImg;
-            var dimImg = this.jcrop_avatar !== null ? this.jcrop_avatar.getBounds() : false,
-                rx = $('#preview-user-avatar').width() / coords.w,
-                ry = (ratioLesser * $('#preview-user-avatar').width()) / coords.h;
+            if( e !== undefined )
+                e.preventDefault();
 
-            // set content height of content preview
-            $('#preview-user-avatar').height( ratioLesser * $('#preview-user-avatar').width() );
+            this.$modalImageCrop.on('opened', this.openModalImg);
+            $(document).on('closed.fndtn.reveal', this.$modalImageCrop, this.closeModalImg);
 
-            this.$formAvatarCrop.find('input.crop-x').val( coords.x );
-            this.$formAvatarCrop.find('input.crop-y').val( coords.y );
-            this.$formAvatarCrop.find('input.crop-w').val( coords.w );
-            this.$formAvatarCrop.find('input.crop-h').val( coords.h );
-
-            if( dimImg ){
-                this.$previewAvatar.css({
-                    width: Math.round(rx * dimImg[0]) + 'px',
-                    height: Math.round(ry * dimImg[1]) + 'px',
-                    minWidth: Math.round(rx * dimImg[0]) + 'px',
-                    minHeight: Math.round(ry * dimImg[1]) + 'px',
-                    marginLeft: '-' + Math.round(rx * coords.x) + 'px',
-                    marginTop: '-' + Math.round(ry * coords.y) + 'px'
-                });
-            }
+            this.$modalImageCrop.foundation('reveal', 'open');
         },
 
         /**
-        * submit event for image crop
+        * handler event with avatar modal is opened
         */
-        submitCropAvatar: function(e) {
-            e.preventDefault();
+        openModalImg: function (e) {
 
             var _this = this;
 
-            var data = window.Misc.formToJson( e.target );
-            data.targ_w = this.configAvatar.minWidthImg;
-            data.targ_h = this.configAvatar.minHeightImg;
-
-            window.Misc.setSpinner( this.$modalAvatarCrop.find('.content-modal') );
-            this.$formAvatarCrop.find(':submit').addClass('disabled');
-
-            $.post(document.url + Route.route('file.crop'), data, this.onSuccessCrop)
-             .fail(this.onErrorCrop);
+            if( this.$el.data('imageUploaderCrop') !== undefined )
+                this.$el.imageUploaderCrop('changeImage', this.model.get('imagen_usuario'));
         },
 
         /**
-        * success event for crop image
-        * @param Object res
+        * handler event on crop modal is closed
         */
-        onSuccessCrop: function (resp) {
+        closeModalImg: function (e) {
 
-            // response success or error
-            var confCrop = {},
-                type = resp.success ? 'success' : 'alert',
-                text = resp.success ?
-                    (resp.message !== undefined ? resp.message : '')
-                    : resp.errors;
+            if(e.namespace != 'fndtn.reveal') return;
 
+            var $imgCrop = this.$el.imageUploaderCrop('getImgCrop'),
+                jcrop_img = null;
 
-            if( _.isObject( resp.errors ) ){
-
-                var listError = '<ul>';
-
-                $.each(resp.errors, function(field, item) {
-                     listError += '<li>'+ item[0] +'</li>';
-                });
-                listError += '</ul>';
-
-                text = listError;
+            // check out if already was assigned the jcrop library
+            if( $imgCrop.data('Jcrop') !== undefined ){
+                jcrop_img = $imgCrop.data('Jcrop');
+                jcrop_img.destroy();
             }
 
-            var conf = {
-                wrapper: this.$modalAvatarCrop.find('.content-modal'),
-                text: text,
-                type: type
-            };
-            confCrop = $.extend({}, this.configAlert, conf);
-
-            if( resp.success ){
-                this.$modalAvatarCrop.foundation('reveal', 'close');
-                this.model.save({'imagen_usuario': resp.file_path}, {patch:true, wait:true});
-            }else{
-                window.Misc.showAlertBox( confCrop );
-            }
-
-            this.$formAvatarCrop.find(':submit').removeClass('disabled');
-            window.Misc.removeSpinner({
-                'wrap': this.$modalAvatarCrop,
-                'direct': false
-            });
+            // detach events
+            this.$modalImageCrop.off('opened');
+            $(document).off('closed.fndtn.reveal');
         },
-
-        /**
-        * error event for crop image
-        * @param Object jqXHR
-        * @param String status
-        * @param String error
-        */
-        onErrorCrop: function(jqXHR, status, error) {
-            var confCrop = {},
-                conf = {
-                    wrapper: this.$modalAvatarCrop.find('.content-modal'),
-                    text: 'La imagen no puede ser ajustada.',
-                    type: 'alert',
-                    close: true
-                };
-
-            confCrop = $.extend({}, this.configAlert, conf);
-
-            this.$formAvatarCrop.find(':submit').removeClass('disabled');
-            window.Misc.removeSpinner({
-                'wrap': this.$modalAvatarCrop,
-                'direct': false
-            });
-            window.Misc.showAlertBox( confCrop );
-         },
 
         /**
         * Event request mentoring

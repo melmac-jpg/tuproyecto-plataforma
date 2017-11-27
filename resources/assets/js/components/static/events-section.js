@@ -7,11 +7,36 @@ import tabulateByState from '../decorators/tabulateByState';
 import { Link, withRouter } from 'react-router-dom';
 import laroute from '../../helpers/laroute';
 import { actionCreators } from '../../stores/event';
+import NoSSR from 'react-no-ssr';
 import Misc from '../../helpers/misc';
+import { thumbs } from '../../helpers/states';
 import moment from 'moment';
+import { loadSVGItemAnimation } from '../../init-app';
+import { range } from 'lodash';
 
 // app components
 import NoResults from '../no-results';
+import Preload from '../preload';
+
+const renderPreload = (count) => {
+    return range(count).map(val => (
+        <li key={val}>
+            <Preload
+                style={{ marginBottom:'2px' }}
+                preload={ loadSVGItemAnimation }
+                image={ thumbs.preloadItem() }
+            />
+        </li>
+    ))
+}
+
+const WrapPreload = ({ count=0 }) => (
+    <div className="content-courses-summary content-data-list">
+        <ul className="events-section-list no-bullet">
+            {renderPreload(count)}
+        </ul>
+    </div>
+);
 
 const renderEvents = () => {
     return (event, i) => (
@@ -36,15 +61,18 @@ const renderEvents = () => {
 const EventsSection = ({ results, isLoading }) => (
     <div className="events-summary-section panel-content with-title radius">
         <h6 className="title-panel white-bg lighter-header clean-bottom text-sm gray-base-text">Eventos próximos</h6>
-        <div className="content-events-summary content-data-list">
-            { !isLoading &&
-                !results.length &&
-                    <NoResults hasResults={false} message={`No hay eventos para el canal`} />
-            }
-            <ul className="events-section-list no-bullet">
-                 { results.map(renderEvents()) }
-            </ul>
-        </div>
+        <NoSSR onSSR={ <WrapPreload count={4} /> }>
+            <div className="content-events-summary content-data-list">
+                { !isLoading &&
+                    !results.length &&
+                        <NoResults hasResults={false} message={`No hay eventos para el canal`} />
+                }
+                <ul className="events-section-list no-bullet">
+                     { results.map(renderEvents()) }
+                     { isLoading && renderPreload(4) }
+                </ul>
+            </div>
+        </NoSSR>
         <div className="panel-action">
             <ul className="inline-list-grid align-center text-sm">
                 <li className="text-left">

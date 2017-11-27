@@ -250,17 +250,21 @@
 										<li class="item-news item-carousel">
 											<div class="item-wrap-list radius news-item-land">
 												<div class="top-item-list news-image-land no-border">
-													<a href="{{ URL::route('blog.categoria.articulo', array($article->url_tipo_contenido, $article->url_contenido)) }}" title="{{ $article->nombre_contenido }}" class=" coomeva-news-img-anchor">
+													<a href="{{ URL::route('blog.categoria.articulo', [$article->url_tipo_contenido, $article->url_contenido]) }}" title="{{ $article->nombre_contenido }}" class=" coomeva-news-img-anchor">
 														{!! HTML::image($article->imagen_contenido, $article->nombre_contenido) !!}
 													</a>
 												</div>
 												<div class="content-item-list news-description-land">
 													<h5 class="news-item-title text-center ellipsis">
-														<a class="news-title-anchor-land text-center" href="{{ URL::route('blog.categoria.articulo', array($article->url_tipo_contenido, $article->url_contenido)) }}" title="{{ $article->nombre_contenido }}">{{{ $article->nombre_contenido }}}</a>
+														<a class="news-title-anchor-land text-center" href="{{ URL::route('blog.categoria.articulo', [$article->url_tipo_contenido, $article->url_contenido]) }}" title="{{ $article->nombre_contenido }}">{{{ $article->nombre_contenido }}}</a>
 													</h5>
 												</div>
 												<div class="bottom-item-list text-center">
+<<<<<<< HEAD
 													<a href="{{ URL::route('blog.categoria.articulo', array($article->url_tipo_contenido, $article->url_contenido)) }}" title="{{ $article->nombre_contenido }}" class="button tiny radius button-inst-secondary">Ver más</a>
+=======
+													<a href="{{ URL::route('blog.categoria.articulo', [$article->url_tipo_contenido, $article->url_contenido]) }}" class="button tiny radius button-inst-secondary">Ver más</a>
+>>>>>>> 95a261741a0938f6404b750d1646383e6b462f60
 												</div>
 											</div>
 										</li>

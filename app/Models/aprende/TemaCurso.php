@@ -39,11 +39,7 @@ class TemaCurso extends Model {
 			'categoria_curso.url_categoria_curso','curso.url_curso', 'adjunto.nombre_adjunto', 'adjunto_tema.codigo_adjunto',
 			// state_review
 			( Auth::check() ? DB::raw('(CASE COALESCE(estado_adjunto_usuario.codigo_estado, 0) WHEN '.Estado::getState('active').' THEN true ELSE false END) AS state_review') :
-				DB::raw('false AS state_review') ),
-			// advance
-			( (Auth::check() && Input::has('advance') && Input::get('advance')) ? 'datos_tema.avance_tema_usuario' : DB::raw('0 AS avance_tema_usuario')),
-			( (Auth::check() && Input::has('advance') && Input::get('advance')) ? 'datos_tema.evaluacion_tema_usuario' : DB::raw('0 AS evaluacion_tema_usuario')),
-			( (Auth::check() && Input::has('advance') && Input::get('advance')) ? 'datos_tema.tiempo_tema_curso' : DB::raw("'' AS avance_tema_usuario"))
+				DB::raw('false AS state_review') )
 		);
 		$query->join('aprende.curso', 'tema_curso.codigo_curso', '=', 'curso.codigo_curso');
 		$query->join('aprende.categoria_curso', 'curso.codigo_categoria_curso', '=', 'categoria_curso.codigo_categoria_curso');
@@ -56,15 +52,6 @@ class TemaCurso extends Model {
 	                ->on('adjunto_tema.codigo_tema_curso', '=', 'estado_adjunto_usuario.codigo_tema_curso')
 					->where('estado_adjunto_usuario.codigo_usuario', '=', Auth::user()->codigo_usuario);
 	        });
-
-    		if(Input::has('advance') && Input::get('advance')) {
-    			// Advance theme user
-    			$query->leftjoin('aprende.datos_tema', function($join) {
-		            $join->on('tema_curso.codigo_tema_curso', '=', 'datos_tema.codigo_tema_curso')
-	                	->on('tema_curso.codigo_curso', '=', 'datos_tema.codigo_curso')
-						->where('datos_tema.codigo_usuario', '=', Auth::user()->codigo_usuario);
-		        });
-			}
 	  	}
 
 		$query-> where('aprende.tema_curso.codigo_curso', $course);

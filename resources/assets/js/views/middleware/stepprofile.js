@@ -15,10 +15,12 @@ app || (app = {});
         template: _.template( ($('#step-profile-tpl').html() || '') ),
         templateEntity: _.template( ($('#step-profile-entity-tpl').html() || '') ),
         templateMainImg: _.template( ($('#main-image-profile-tpl').html() || '') ),
+        templateProfessions: _.template( ($('#professions-profile-tpl').html() || '') ),
         events: {
         	'submit #form-step-profile': 'onStore',
             'click #change-image-step-profile': 'onChangeImage',
-            'change .change-nickname-profile': 'onChangeNickname'
+            'change .change-nickname-profile': 'onChangeNickname',
+            'change #codigo_nivel_educacion': 'onChangeLevelEducation'
         },
         parameters: {
            //
@@ -90,8 +92,13 @@ app || (app = {});
                 // return to url initial of model
                 this.model.returnToUrlRoot();
 
-                // reference to views
+                // reference to view image
                 this.renderMainImage();
+
+                // reference to view professions
+                if( $.inArray( this.model.get('codigo_nivel_educacion'), [window._tp.levelEducation.other, window._tp.levelEducation.baccalaureate] ) == -1 ) {
+                    this.renderLevelProfessions();
+                }
             }
         },
 
@@ -213,6 +220,27 @@ app || (app = {});
         },
 
         /**
+        * change level education
+        */
+        onChangeLevelEducation: function (e) {
+            e.preventDefault();
+
+            this.$('#step-profile-professions').empty();
+            if( $.inArray( parseInt($(e.currentTarget).val()), [window._tp.levelEducation.other, window._tp.levelEducation.baccalaureate] ) == -1 ) {
+                this.renderLevelProfessions();
+            }
+        },
+
+        /**
+        * render level education
+        */
+        renderLevelProfessions: function (model) {
+
+            this.$('#step-profile-professions').html( this.templateProfessions( this.model.toJSON()) );
+            this.ready();
+        },
+
+        /**
         * render main image
         */
         renderMainImage: function (model, value, opts) {
@@ -239,8 +267,8 @@ app || (app = {});
 				uploaderImg: $('#uploader-image-avatar'),
 				templateImgUploader: 'qq-img-uploader-template',
 				configImg: {
-					maxWidthImg : 240 * 4,
-					maxHeightImg : 240 * 4,
+					maxWidthImg : 240 * 10,
+					maxHeightImg : 240 * 10,
 					minWidthImg : 240,
 					minHeightImg : 240
 				},
@@ -346,7 +374,8 @@ app || (app = {});
                         });
                         window.Misc.showAlertBox( confCrop );
                     }
-                }
+                },
+                messages: window._tp.messages
             });
         },
 

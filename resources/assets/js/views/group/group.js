@@ -195,7 +195,7 @@ app || (app = {});
         //             });
         //             break;
         //         case window._tp.getOrientationSpace['project']:
-                   
+
         //             this.groupClusterModel = new app.GroupClusterModel();
         //             this.groupClusterModel.set({'codigo_proyecto': this.model.get('codigo_proyecto'), 'statejoin' : this.model.get('statejoin') });
 
@@ -216,7 +216,7 @@ app || (app = {});
         //             });
         //             break;
         //         default:
-        //             // default 
+        //             // default
         //     }
 
 
@@ -261,7 +261,7 @@ app || (app = {});
                     'model': ''
                 }
             });
-            
+
             this.userDiscussionListView = new app.UserDiscussionListView( {
                 collection: this.userDiscussionList,
                     parameters: {
@@ -286,7 +286,7 @@ app || (app = {});
                    }
             } );
 
-        
+
             // to check project tabs
             if( this.parameters.tab.length ){
                 this.stuffTab( this.parameters.tab );
@@ -347,7 +347,7 @@ app || (app = {});
 
             this.groupTeamListView.render();
             this.projectTeamList.trigger('getdata');
-       
+
             // set route
             if(!this.isDefault){
                 app.AppRouter.navigate( Route.route('grupo.grupo.tab', {grupo: this.model.get('url_nickname'), tab: 'integrantes'}), {trigger: false} );
@@ -609,7 +609,8 @@ app || (app = {});
                         });
                         window.Misc.showAlertBox( confCrop );
                     }
-                }
+                },
+                messages: window._tp.messages
             });
         },
 

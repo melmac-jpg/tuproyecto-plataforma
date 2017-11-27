@@ -11,7 +11,8 @@ var runRealtime = !!(argv.realtime),
 		onlyLanding = !!(argv.landing),
 		onlyApplication = !!(argv.application),
 		copiying = !!(argv.copy),
-		onlyServer = !!(argv.server);
+		onlyServer = !!(argv.server),
+		testProduction = !!(argv.test);
 
 // libs path
 var libsPath = './'+ elixir.config.assetsPath +'/libs';
@@ -131,7 +132,8 @@ var PATHS = {
 		 	libsPath +'/Materialize/js/sideNav.js',
   		libsPath +'/foundation/js/foundation.js',
 		 	libsPath +'/jQuery.dotdotdot/src/jquery.dotdotdot.js',
-		 	libsPath +'/datetimepicker/build/jquery.datetimepicker.full.js'
+		 	libsPath +'/datetimepicker/build/jquery.datetimepicker.full.js',
+		 	elixir.config.assetsPath +'/js/helpers/entryShapeAnimator.js'
   	],
   	vendorApp: [
   		libsPath +'/jquery/dist/jquery.js',
@@ -705,7 +707,7 @@ var PATHS = {
 			libsPath +'/select2/dist/css/select2.css',
 			libsPath +'/nouislider/distribute/nouislider.css',
 			libsPath +'/Materialize/extras/noUiSlider/nouislider.css',
-			modulesPath + '/summernote/dist/summernote.css'
+			modulesPath + '/react-summernote/dist/react-summernote.css'
   	]
   },
 
@@ -722,7 +724,7 @@ PATHS.copy[libsPath +'/slick.js/slick/fonts/**'] = elixir.config.publicPath +'/b
 // move material design icons fonts to public/css/ directory
 PATHS.copy[libsPath +'/mdi/fonts/**'] = elixir.config.publicPath +'/build/css/fonts/';
 // move summernote fonts
-PATHS.copy[modulesPath + '/summernote/dist/font'] = elixir.config.publicPath +'/build/css/fonts/';
+PATHS.copy[modulesPath + '/react-summernote/dist/**.{eot,ttf,woff}'] = elixir.config.publicPath +'/build/css/fonts/';
 
 // Institution fonts
 // -----
@@ -853,7 +855,8 @@ elixir(function (mix) {
 		elixir.config.js.browserify.transformers.push({
 			name: 'envify',
 			options: {
-				NODE_ENV: 'production'
+				NODE_ENV: 'production',
+				TEST: testProduction
 			}
 		});
 		elixir.config.js.browserify.transformers.push({ name: 'uglifyify' });

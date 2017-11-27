@@ -44,7 +44,9 @@ class Subscription
 
 				// Individual purchase
 				default:
-					return redirect()->route('comprar.index', []);
+					// Evaluate purchase resource
+					// return redirect()->route('comprar.index', []);
+					return $next($request);
 				break;
 			}
 		}

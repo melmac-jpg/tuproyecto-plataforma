@@ -94,7 +94,7 @@
 					@endif
 				@endforeach
 			@endif
-			@include('public.landing.institutions.redcoo')
+			{{-- @include('public.landing.institutions.redcoo') --}}
 		</div>
 
 		{{-- Footer --}}

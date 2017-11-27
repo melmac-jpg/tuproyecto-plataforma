@@ -4,7 +4,9 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { bindActionCreators } from 'redux';
 import { actionCreators } from '../../../stores/wall';
-import Misc from '../../../helpers/misc';
+import Misc, { strToNickname } from '../../../helpers/misc';
+import { initConfigForm } from '../../../init-app';
+import $ from 'jquery';
 
 // app components
 import Form from '../../containers/form';
@@ -21,6 +23,14 @@ class FormPost extends Component {
         this.handleClose = this.handleClose.bind(this);
         this.handleChange = this.handleChange.bind(this);
         this.handleSubmit = this.handleSubmit.bind(this);
+    }
+
+    componentDidMount() {
+        this.assignPlugins();
+    }
+
+    componentWillUnmount() {
+        this.unassignPlugins();
     }
 
     handleClose(e) {
@@ -40,13 +50,27 @@ class FormPost extends Component {
 
     handleSubmit(e) {
         e.preventDefault();
+        const { channelUrl, history } = this.props;
+
+        const optChannel = $(this.nodeForm).find('[name=url_canal] > option:selected');
+        const nextCodChannel = optChannel.data('codigo-canal');
+        const nextChannelUrl = optChannel.val();
 
         this.props.storeEntry(this.nodeForm.id, {
-            [this.nodeTxt.name]: this.parsedContent,
-            url_canal: this.props.channelUrl === 'general' ? '' : this.props.channelUrl
+            [this.nodeTxt.name]: this.parsedContent
         });
 
-        this.props.onClose();
+        if( nextChannelUrl !== channelUrl ) {
+            history.push(
+                `/comunidad${nextChannelUrl && '/'+nextChannelUrl}`,
+                {
+                    channel: nextChannelUrl,
+                    codChannel: nextCodChannel || ''
+                }
+            );
+        }else {
+            if(typeof this.props.onClose === 'function') this.props.onClose();
+        }
     }
 
     parseContent(content) {
@@ -57,8 +81,36 @@ class FormPost extends Component {
         return content;
     }
 
+    // assign plugins to elements
+    assignPlugins() {
+        const $nodeForm = $(this.nodeForm);
+
+        initConfigForm($nodeForm);
+    }
+
+    // unassign plugins
+    unassignPlugins() {
+        const $nodeForm = $(this.nodeForm);
+
+        $nodeForm.find('select').each((index, el) => {
+
+            $(el).material_select('destroy');
+        });
+    }
+
+    availableChannel(channel) {
+        const { ownerData, channels } = this.props;
+
+        const evalChannel = ch => (ch.codigoCanal === channel.codigoCanal && ch.canalAbierto);
+
+        return !!(
+            channels.findIndex(evalChannel) !== -1 ||
+            ownerData.channels.indexOf(channel.codigoCanal) !== -1
+        );
+    }
+
     render() {
-        const { style } = this.props;
+        const { channels, channelUrl, style } = this.props;
 
         return(
             <Form id="form_publish_post" onSubmit={this.handleSubmit} onChange={this.handleChange} formRef={node => { this.nodeForm = node; }} style={style}>
@@ -66,9 +118,37 @@ class FormPost extends Component {
                     <div className="card-content">
                         <TopFormPublish handleClose={this.handleClose} type="post" />
                         <div className="row">
+                            <div className="small-12 columns input-field">
+                                <select
+                                    name="url_canal"
+                                    defaultValue={ channelUrl === 'general' ? '' : channelUrl }
+                                >
+                                    <option value=''>General</option>
+                                    {channels.map(ch => (
+                                        <option
+                                            key={ch.codigoCanal}
+                                            value={ch.urlCanal}
+                                            data-codigo-canal={ch.codigoCanal}
+                                            disabled={!this.availableChannel(ch)}
+                                        >
+                                            { strToNickname(ch.nombreCanal, '#') }
+                                        </option>
+                                    ))}
+                                </select>
+                                <label>Compartir con:</label>
+                            </div>
+                        </div>
+                        <div className="row">
                             <div className="small-12 columns">
                                 <div className="textarea-panel">
-                                    <textarea name="texto_muro" rows="3" placeholder="Escribe tu publicación" ref={node => { this.nodeTxt = node; }} required={true}></textarea>
+                                    <textarea
+                                        name="texto_muro"
+                                        rows="3"
+                                        placeholder="Escribe tu publicación"
+                                        ref={node => { this.nodeTxt = node; }}
+                                        required={true}
+                                        autoFocus
+                                    />
                                 </div>
                             </div>
                         </div>
@@ -92,13 +172,24 @@ class FormPost extends Component {
 FormPost.propTypes = {
     storeEntry: PropTypes.func.isRequired,
     channelUrl: PropTypes.string.isRequired,
-    onClose: PropTypes.func
+    onClose: PropTypes.func,
+    ownerData: PropTypes.object.isRequired,
+    channels: PropTypes.arrayOf(
+        PropTypes.object
+    ),
+    history: PropTypes.object.isRequired
 };
 
 FormPost.defaultProps = {
-    channelUrl: ''
+    channelUrl: '',
+    channels: []
 };
+
+const mapStateToProps = state => ({
+    ownerData: state.session.user,
+    channels: state.channel.channels
+});
 
 const mapDispatchToProps = dispatch => bindActionCreators(actionCreators, dispatch);
 
-export default connect(null, mapDispatchToProps)(FormPost)
+export default connect(mapStateToProps, mapDispatchToProps)(FormPost)

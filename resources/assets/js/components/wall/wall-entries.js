@@ -8,6 +8,8 @@ import { actionCreators, LIST_ID as listIdWall } from '../../stores/wall';
 import { decorators, currentQuery } from '@orange-marmalade/paginate-this';
 import { isEqual, range } from 'lodash';
 import NoSSR from 'react-no-ssr';
+import { thumbs } from '../../helpers/states';
+import { loadSVGEntryAnimation } from '../../init-app';
 
 // app components
 import Publishing from './publishing';
@@ -19,7 +21,7 @@ import NoResults from '../no-results';
 const renderEntries = (listId) => {
     return (id, i) => (
         <Entry
-            key={i}
+            key={id}
             index={i}
             itemId={id}
             listId={listId}
@@ -31,8 +33,9 @@ const renderPreload = (count) => {
     return range(count).map(val => (
         <Preload
             key={val}
-            image={"https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/svg/wall-post-basic-content-loader.svg"}
             style={{ marginBottom:'20px' }}
+            preload={ loadSVGEntryAnimation }
+            image={ thumbs.preloadEntry() }
         />
     ))
 }
@@ -108,7 +111,7 @@ class WallEntries extends Component {
     }
 
     render() {
-        const { match, listId, isLoading, isAdding, pageQuery, location } = this.props;
+        const { match, location, listId, isLoading, isAdding, pageQuery } = this.props;
 
         return (
             <div id="wrapper-wall-entries">
@@ -116,14 +119,14 @@ class WallEntries extends Component {
                 <Route path={`${match.url}/:channel?`} render={props => (
                     <Publishing passPrivacity={this.passChannelPrivacity} {...props} />
                 )} />
-
                 {/* Render all filtered posts */}
-                <NoSSR onSSR={<WrapPreload count={pageQuery.pageSize} />}>
+                <NoSSR onSSR={ <WrapPreload count={4} /> }>
                     <section className="wrap-publishied-entries">
                         { !isLoading &&
                             !isAdding &&
                                 !this.state.ids.length &&
-                                    <NoResults hasResults={false} message={`No hay entradas para este canal`} />
+                                    this.passChannelPrivacity(location) &&
+                                        <NoResults hasResults={false} message={`No hay entradas para este canal`} />
                         }
                         { isAdding && renderPreload(1) }
                         { this.passChannelPrivacity(location) ?
@@ -131,7 +134,7 @@ class WallEntries extends Component {
                             :
                             null
                         }
-                        { isLoading && renderPreload(pageQuery.pageSize) }
+                        { isLoading && renderPreload(4) }
                         <LoadMoreBound listId={listId} isLoading={isLoading} />
                     </section>
                 </NoSSR>

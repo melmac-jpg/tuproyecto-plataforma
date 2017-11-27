@@ -26,7 +26,7 @@
 										@foreach($catchannels as $channel)
 											<li>
 												<div class="channel-item-box">
-													<input type="checkbox" name="channel_{{ $channel->codigo_canal }}" id="channel_{{ $channel->codigo_canal }}">
+													<input type="checkbox" name="channel_{{ $channel->codigo_canal }}" id="channel_{{ $channel->codigo_canal }}" {{ in_array($channel->codigo_canal, $suggestions) ? 'checked': '' }}>
 													<label for="channel_{{ $channel->codigo_canal }}">{{ $channel->nombre_canal }}</label>
 												</div>
 											</li>
@@ -44,7 +44,7 @@
 								@foreach($catchannels as $channel)
 									<li>
 										<div class="channel-item-box">
-											<input type="checkbox" name="channel_{{ $channel->codigo_canal }}" id="channel_{{ $channel->codigo_canal }}">
+											<input type="checkbox" name="channel_{{ $channel->codigo_canal }}" id="channel_{{ $channel->codigo_canal }}" {{ in_array($channel->codigo_canal, $suggestions) ? 'checked': '' }}>
 											<label for="channel_{{ $channel->codigo_canal }}">{{ $channel->nombre_canal }}</label>
 										</div>
 									</li>

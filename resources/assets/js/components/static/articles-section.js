@@ -7,16 +7,40 @@ import tabulateByState from '../decorators/tabulateByState';
 import { withRouter } from 'react-router-dom';
 import laroute from '../../helpers/laroute';
 import { actionCreators } from '../../stores/article';
+import NoSSR from 'react-no-ssr';
 import Misc, { imageDefault } from '../../helpers/misc';
 import { thumbs } from '../../helpers/states';
+import { loadSVGItemAnimation } from '../../init-app';
+import { range } from 'lodash';
 import $ from 'jquery';
 
 // app components
 import NoResults from '../no-results';
+import Preload from '../preload';
+
+const renderPreload = (count) => {
+    return range(count).map(val => (
+        <li key={val}>
+            <Preload
+                style={{ marginBottom:'2px' }}
+                preload={ loadSVGItemAnimation }
+                image={ thumbs.preloadItem() }
+            />
+        </li>
+    ))
+}
+
+const WrapPreload = ({ count=0 }) => (
+    <div className="content-article-summary content-data-list">
+        <ul className="articles-section-list no-bullet">
+            {renderPreload(count)}
+        </ul>
+    </div>
+);
 
 const renderArticles = ({ ellipsisToRef }) => {
-    return (article, i) => (
-        <li key={i}>
+    return (article) => (
+        <li key={article.codigoContenido}>
             <a
                 href={Misc.urlFull(laroute.route('blog.categoria.articulo', {
                     category: article.urlTipoContenido,
@@ -50,15 +74,18 @@ const ArticlesSection = ({ results, isLoading }) => {
     return(
         <div className="articles-summary-section panel-content with-title radius">
             <h6 className="title-panel white-bg lighter-header clean-bottom text-sm gray-base-text">Artículos</h6>
-            <div className="content-article-summary content-data-list">
-                { !isLoading &&
-                    !results.length &&
-                        <NoResults hasResults={false} message={`No hay articulos para el canal`} />
-                }
-                <ul className="articles-section-list no-bullet">
-                    { results.map(renderArticles({ ellipsisToRef })) }
-                </ul>
-            </div>
+            <NoSSR onSSR={ <WrapPreload count={4} /> }>
+                <div className="content-article-summary content-data-list">
+                    { !isLoading &&
+                        !results.length &&
+                            <NoResults hasResults={false} message={`No hay articulos para el canal`} />
+                    }
+                    <ul className="articles-section-list no-bullet">
+                        { results.map(renderArticles({ ellipsisToRef })) }
+                        { isLoading && renderPreload(4) }
+                    </ul>
+                </div>
+            </NoSSR>
             <div className="panel-action">
                 <ul className="inline-list-grid align-center text-sm">
                     <li className="text-left">

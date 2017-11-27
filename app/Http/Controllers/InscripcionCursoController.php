@@ -11,7 +11,7 @@ use DB, View, Input, Response, Auth, App, Log, Lang;
 
 use TuProyecto;
 
-use App\InscripcionCurso, App\Estado, App\Curso, App\Usuario;
+use App\InscripcionCurso, App\Estado, App\Curso, App\Usuario, App\RegistroSesion;
 
 class InscripcionCursoController extends Controller {
 
@@ -70,14 +70,15 @@ class InscripcionCursoController extends Controller {
 			DB::beginTransaction();
         	try {
 				// Inscripcion Curso
-        		$registrationCourse = InscripcionCurso::where('codigo_curso', '=', $codigo_curso)->where('codigo_usuario', '=', Auth::user()->codigo_usuario)->first();
-        		if($registrationCourse instanceof InscripcionCurso){
-        			InscripcionCurso::where('codigo_curso', '=', $codigo_curso)->where('codigo_usuario', '=', Auth::user()->codigo_usuario)
-        				->update(array('codigo_estado' => Estado::getState('active')));
+        		$registrationCourse = InscripcionCurso::where('codigo_curso', '=', $codigo_curso)->where('codigo_institucion', '=', RegistroSesion::getInstitution())->where('codigo_usuario', '=', Auth::user()->codigo_usuario)->first();
+        		if($registrationCourse instanceof InscripcionCurso) {
+        			$registrationCourse->codigo_estado = Estado::getState('active');
+        			$registrationCourse->save();
         		}else{
 	    			$inscripcioncurso = new InscripcionCurso;
 					$inscripcioncurso->codigo_curso = $codigo_curso;
 		   			$inscripcioncurso->codigo_usuario = Auth::user()->codigo_usuario;
+					$inscripcioncurso->codigo_institucion = RegistroSesion::getInstitution();
 					$inscripcioncurso->codigo_estado = Estado::getState('active');
 		   			$inscripcioncurso->fecha_inscripcion_curso = date('Y-m-d');
 		   			$inscripcioncurso->hora_inscripcion_curso = date('H:i:s');
@@ -138,10 +139,10 @@ class InscripcionCursoController extends Controller {
 			DB::beginTransaction();
         	try {
 				// Inscripcion Curso
-				$registrationCourse = InscripcionCurso::where('codigo_curso', '=', $codigo_curso)->where('codigo_usuario', '=', Auth::user()->codigo_usuario)->first();
-        		if($registrationCourse instanceof InscripcionCurso){
-        			InscripcionCurso::where('codigo_curso', '=', $codigo_curso)->where('codigo_usuario', '=', Auth::user()->codigo_usuario)
-        				->update(array('codigo_estado' => Estado::getState('active')));
+        		$registrationCourse = InscripcionCurso::where('codigo_curso', '=', $codigo_curso)->where('codigo_institucion', '=', RegistroSesion::getInstitution())->where('codigo_usuario', '=', Auth::user()->codigo_usuario)->first();
+        		if($registrationCourse instanceof InscripcionCurso) {
+        			$registrationCourse->codigo_estado = Estado::getState('active');
+        			$registrationCourse->save();
         		}
 
 				// Commit Transaction
@@ -180,8 +181,7 @@ class InscripcionCursoController extends Controller {
                 abort(404);
             }
 
-            $registerCourse = InscripcionCurso::registrationCourse($course->codigo_curso,$user->codigo_usuario);
-
+            $registerCourse = InscripcionCurso::registrationCourse($course->codigo_curso, $user->codigo_usuario);
             if(!$registerCourse instanceof InscripcionCurso) {
 				abort(404);
 			}
@@ -190,10 +190,9 @@ class InscripcionCursoController extends Controller {
 			{
 				DB::beginTransaction();
 				try {
-					if($request->has('inscripcion') && $request->inscripcion == true){
-						// Set removed state
-						InscripcionCurso::where('codigo_usuario', '=', $registerCourse->codigo_usuario)->where('codigo_curso', '=', $course->codigo_curso)
-							->update(array('codigo_estado' => Estado::getState('inactive')));
+					if($request->has('inscripcion') && $request->inscripcion == true) {
+						$registerCourse->codigo_estado = Estado::getState('inactive');
+						$registerCourse->save();
 					}
 					DB::commit();
 					return response()->json(['success' => true, 'inscripcion' => false, 'contador_inscritos' => $course->contador_inscritos - 1]);
