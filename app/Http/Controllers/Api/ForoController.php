@@ -16,7 +16,8 @@ class ForoController extends Controller
      */
     public function index()
     {
-        dd('Hola mundooooo');
+        // dd('Hola mundooooo');
+        abort(404);
     }
 
     /**

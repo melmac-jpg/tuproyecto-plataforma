@@ -1,0 +1,52 @@
+%copo-practice-areas {
+	#copo-practice-areas {
+		.practice-areas-rows {
+			&:nth-child(odd) {
+				background-color: $gray-lighter;
+			}
+
+			.practice-areas-text-box {
+				margin: rem-calc(70 0 0 0);
+
+				@media #{$medium-only}, #{$tablet-only} {
+					margin: rem-calc(30 0 0 0);
+				}
+
+				@media #{$small-only}, #{$mobile-only} {
+					margin: rem-calc(0);
+				}
+
+				.practice-areas-title {
+					font-weight: 400;
+					font-family: 'Ubuntu', sans-serif;
+					margin-bottom: rem-calc(35);
+
+				}
+
+				.practice-areas-text {
+					font-weight: 300;
+					font-family: 'Ubuntu', sans-serif;
+
+					@media #{$tablet-only}, #{$small-only}, #{$mobile-only} {
+						font-size: rem-calc(14);
+					}
+				}
+			}
+
+			.copo-practice-areas-button {
+				font-weight: 400;
+				font-family: 'Ubuntu', sans-serif;
+				background-color: $copo-bright-blue-color;
+				margin-top: rem-calc(10);
+
+				@media #{$tablet-only}, #{$small-only}, #{$mobile-only} {
+					text-align: center;
+				}
+
+				&:hover {
+					color: $white;
+				}
+			}
+		}
+	}
+}

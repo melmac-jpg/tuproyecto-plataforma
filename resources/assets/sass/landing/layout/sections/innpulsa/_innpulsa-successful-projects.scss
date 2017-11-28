@@ -18,6 +18,10 @@
 				bottom: -12px;
 				background-color: $innpulsa-bright-red-color;
 				font-weight: 800;
+
+					&:hover {
+					color: $white;
+				}
 			}
 		}
 

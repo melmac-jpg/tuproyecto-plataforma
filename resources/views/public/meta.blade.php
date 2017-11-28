@@ -1,4 +1,3 @@
-
 {{--*/ $institution = App\Institucion::getInstitutionSlug(App\Institucion::getInstitutionHost()); /*--}}
 {{--*/ $meta_tags = App\Institucion::getMetaTags($institution->codigo_institucion); /*--}}
 
