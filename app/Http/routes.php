@@ -496,6 +496,7 @@ Route::group(['prefix' => 'api'], function() {
 	Route::resource('curso', 'Api\CursoController', ['only' => ['index']]);
 	Route::resource('blog', 'Api\BlogController', ['only' => ['index']]);
 	Route::resource('evento', 'Api\EventoController', ['only' => ['index']]);
+	Route::resource('foro', 'Api\ForoController', ['only' => ['index']]);
 });
 
 /*

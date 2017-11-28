@@ -11,6 +11,7 @@
 // 09. Styles for share buttons
 // 10. Styles for calendars
 // 11. Styles for content notification
+// 12. Styles for content svg animation
 
 // ==============
 // a. Styles Base
@@ -1013,5 +1014,16 @@ ul.format-countdown {
 				line-height: rem-calc(29) !important;
 			}
 		}
+	}
+}
+
+// ====================================
+// 12. Styles for content svg animation
+// ====================================
+.preloader-shape {
+	width: 100%;
+
+	> svg {
+		width: 100%;
 	}
 }
