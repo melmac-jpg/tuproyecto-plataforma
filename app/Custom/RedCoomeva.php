@@ -4,7 +4,7 @@ namespace Custom;
 
 use Artisaninweb\SoapWrapper\SoapWrapper;
 
-use TuProyecto, SendEmail, Log;
+use TuProyecto, SendEmail, Log, AWS;
 
 use App\Usuario, App\Institucion, App\Curso;
 
@@ -80,16 +80,30 @@ class RedCoomeva
 		$response->button = null;
 		$response->link = null;
 
+		$sns = AWS::createClient('sns');
+        $msg = [
+            'to'      => '+55 3176826198',
+            'from'    => 'Tester',
+            'content' => 'Just testing',
+        ];
+        $args = [
+            "SenderID" => 'RedCoomeva',
+            "SMSType" => "Transactional",
+            "Message" => 'Hola mundo '.route('verify.account.mail', ['email' => TuProyecto::encryptSrcParams([$user->codigo_usuario])]),
+            "PhoneNumber" => '+57 3176826198'
+        ];
+        $sns->publish($args);
+
 		try {
 			// Evaluate status
-			$response = self::soapConsultarAsociadoVida($user, $soapWrapper);
-			if($response->codRetornoWS) {
-				if(isset($response->estado) && in_array($response->estado, [10, 11])) {
-					if(!$response->email || empty($response->email)) {
-						$response->message = "Para conectar tu cuenta de <b>RED COOMEVA</b> con tu afiliación a la <b>COOPERATIVA COOMEVA</b> es necesario que tengas una dirección de correo electrónico en el registro de la cooperativa. En este momento no encontramos ninguna cuenta de correo electrónico vinculada a tu afiliación. Por favor ingresa al siguiente enlace y actualiza tu correo electrónico y teléfono celular.";
+			$soapResponse = self::soapConsultarAsociadoVida($user, $soapWrapper);
+			if($soapResponse->codRetornoWS) {
+				if(isset($soapResponse->estado) && in_array($soapResponse->estado, [10, 11])) {
+					if(!$soapResponse->email || empty($soapResponse->email)) {
+						$soapResponse->message = "Para conectar tu cuenta de <b>RED COOMEVA</b> con tu afiliación a la <b>COOPERATIVA COOMEVA</b> es necesario que tengas una dirección de correo electrónico en el registro de la cooperativa. En este momento no encontramos ninguna cuenta de correo electrónico vinculada a tu afiliación. Por favor ingresa al siguiente enlace y actualiza tu correo electrónico y teléfono celular.";
 						$response->link = "http://pasaporte.coomeva.com.co/pasaporte-web/";
 					}else{
-						$response->message = "Para conectar tu cuenta de <b>RED COOMEVA</b> con tu afiliación a la <b>COOPERATIVA COOMEVA</b> hemos enviado un correo electrónico a la dirección <b>".strtolower($response->email)."</b>. Si ya no tienes acceso a la cuenta de correo electrónico a la que fue enviado el correo de activación, debes actualizar tu correo electrónico y teléfono celular en el siguiente enlace y realizar de nuevo esta acción.";
+						$response->message = "Para conectar tu cuenta de <b>RED COOMEVA</b> con tu afiliación a la <b>COOPERATIVA COOMEVA</b> hemos enviado un correo electrónico a la dirección <b>".strtolower($soapResponse->email)."</b>. Si ya no tienes acceso a la cuenta de correo electrónico a la que fue enviado el correo de activación, debes actualizar tu correo electrónico y teléfono celular en el siguiente enlace y realizar de nuevo esta acción.";
 						$response->link = "http://pasaporte.coomeva.com.co/pasaporte-web/";
 						$response->button = "REENVIAR MENSAJE DE CONFIRMACIÓN";
 
@@ -97,7 +111,7 @@ class RedCoomeva
 						$data = [];
 						$data['_subject'] = 'Verificación cuenta';
 						$data['_template'] = 'emails.custom.redcoo.verification';
-						$data['_to'] = strtolower($response->email);
+						$data['_to'] = strtolower($soapResponse->email);
 						$data['_to_name'] = $user->nombre_usuario;
 
 						$data['_url_action'] = route('verify.account.mail', ['email' => TuProyecto::encryptSrcParams([$user->codigo_usuario])]);
@@ -108,7 +122,7 @@ class RedCoomeva
 				}
 			}else{
 				$response->message = "Esta acción esta habilitada únicamente para usuarios asociados a la <b>COOPERATIVA COOMEVA</b>. Si quieres tener acceso a esta acción y a los beneficios que te ofrece ser asociado haz click en el siguiente enlace.";
-				$response->link = "http://www.coomeva.com.co/ss/coomeva/digital/que_es_coomeva.html";
+				$response->link = "https://secure.coomeva.com.co/digautogestion/vinculacion/";
 			}
 		}catch(\Exception $e) {
 			Log::error(sprintf('%s:%s', 'RedCoomeva verifyaccount', $e->getMessage()));
