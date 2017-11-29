@@ -10,9 +10,9 @@ import _ from 'lodash';
 import ItemNavLink from '../containers/item-nav-link';
 
 const renderItemChannel = (isInside=false) => {
-    return (ch, i) => (
+    return (ch) => (
         <ItemNavLink
-            key={i}
+            key={ch.codigoCanal}
             to={{
                 pathname: `/comunidad/${ch.urlCanal}`,
                 state: {

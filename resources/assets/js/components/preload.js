@@ -58,7 +58,6 @@ Preload.propTypes = {
     preload: PropTypes.oneOfType([
         PropTypes.element,
         PropTypes.bool,
-        PropTypes.node,
         PropTypes.func
     ]),
     image: PropTypes.string,

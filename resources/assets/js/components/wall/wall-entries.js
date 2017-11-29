@@ -111,7 +111,7 @@ class WallEntries extends Component {
     }
 
     render() {
-        const { match, location, listId, isLoading, isAdding, pageQuery } = this.props;
+        const { match, location, listId, isLoading, isAdding, isStale, pageQuery } = this.props;
 
         return (
             <div id="wrapper-wall-entries">
@@ -124,9 +124,8 @@ class WallEntries extends Component {
                     <section className="wrap-publishied-entries">
                         { !isLoading &&
                             !isAdding &&
-                                !this.state.ids.length &&
-                                    this.passChannelPrivacity(location) &&
-                                        <NoResults hasResults={false} message={`No hay entradas para este canal`} />
+                                this.passChannelPrivacity(location) &&
+                                    <NoResults hasResults={!!this.state.ids.length} message={`No hay entradas para este canal`} />
                         }
                         { isAdding && renderPreload(1) }
                         { this.passChannelPrivacity(location) ?
@@ -134,7 +133,7 @@ class WallEntries extends Component {
                             :
                             null
                         }
-                        { isLoading && renderPreload(4) }
+                        { (isLoading || isStale) && renderPreload(4) }
                         <LoadMoreBound listId={listId} isLoading={isLoading} />
                     </section>
                 </NoSSR>
@@ -147,6 +146,7 @@ WallEntries.propTypes = {
     pageActions: PropTypes.object.isRequired,
     isLoading: PropTypes.bool.isRequired,
     isAdding: PropTypes.bool.isRequired,
+    isStale: PropTypes.bool.isRequired,
     pageQuery: PropTypes.object.isRequired,
     initPagination: PropTypes.func.isRequired,
     showByChannel: PropTypes.func.isRequired,
@@ -163,12 +163,14 @@ WallEntries.propTypes = {
 WallEntries.defaultProps = {
     isLoading: false,
     isAdding: false,
+    isStale: false,
     results: [],
     listId: ''
 };
 
 const mapStateToProps = state => ({
     isAdding: state.recipeEntries.get('isAdding'),
+    isStale: state.recipeEntries.get('stale'),
     pageQuery: currentQuery(state.recipeEntries, listIdWall).query,
     ownerData: state.session.user,
     channels: state.channel.channels

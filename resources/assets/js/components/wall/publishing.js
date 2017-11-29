@@ -1,34 +1,16 @@
 // resources/assets/js/components/wall/publishing.js
-import React, { Component } from 'react';
+import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { strToNickname, imageDefault } from '../../helpers/misc';
-import { thumbs } from '../../helpers/states';
-import { Route, Link, Switch } from 'react-router-dom';
+import { Route, Switch } from 'react-router-dom';
 
 // app componenets
 import ChoosePublishing from './form/choose-publishing';
+import ButtonPublishing from './button-publishing';
 import FormPost from './form/form-post';
 import FormEvent from './form/form-event';
+import FormForum from './form/form-forum';
 import FormSubscribeChannel from './form/form-subscribe-channel';
-
-const ButtonPublishing = ({ match, ownerData, hasChannel }) => (
-    <Link to={{
-        pathname: `${match.url}${hasChannel ? '' : '/general'}/create`,
-        state: { modal: true }
-    }} style={{ display:'block' }} >
-        <div id="panel-wall-publishing" className="panel-content radius">
-            <ul className="inline-list-grid vcenter">
-                <li className="has-image">
-                    <img src={ownerData.imagenUsuario} alt={strToNickname(ownerData.nicknameUsuario)} onError={e => { imageDefault(e.target, thumbs.avatar()) }} className="rounded-img size40" />
-                </li>
-                <li>
-                    <span className="gray-base-text text-md normal-text">Crea una publicación aquí</span>
-                </li>
-            </ul>
-        </div>
-    </Link>
-);
 
 const SwitchForm = ({ match, history, location, ...props }) => {
     const { params } = match;
@@ -38,6 +20,8 @@ const SwitchForm = ({ match, history, location, ...props }) => {
             return (<FormPost history={history} {...props} />);
         case 'event':
             return (<FormEvent history={history} {...props} />);
+        case 'forum':
+            return (<FormForum history={history} {...props} />);
         default:
             return null;
     }
@@ -89,7 +73,7 @@ const Publishing = ({ match, location, history, ownerData, passPrivacity }) => {
                 }
                 { ownerData.usuarioVerificado && passPrivacity(location) ?
                     <Route path={`${match.url}`} render={(props) => (
-                        <ButtonPublishing ownerData={ownerData} hasChannel={hasChannel} {...props} />
+                        <ButtonPublishing hasChannel={hasChannel} channelUrl={match.params.channel} {...props} />
                     )} />
                     :
                     null
@@ -113,8 +97,8 @@ Publishing.propTypes = {
     match: PropTypes.object.isRequired,
     location: PropTypes.object.isRequired,
     history: PropTypes.object.isRequired,
-    passPrivacity: PropTypes.func,
-    ownerData: PropTypes.object.isRequired
+    ownerData: PropTypes.object.isRequired,
+    passPrivacity: PropTypes.func
 };
 
 Publishing.defaultProps = {

@@ -57,6 +57,15 @@ span {
 	}
 }
 
+.is-hovered {
+	&:hover, &:active, &.active {
+		color: #{$secondary-color} !important;
+		* {
+			color: #{$secondary-color};
+		}
+	}
+}
+
 // styles pagination
 ul.pagination {
 
@@ -346,7 +355,8 @@ button, .button {
 }
 
 // list highlighted
-.list-highlighted {
+.list-highlighted,
+	.list-icons-browse {
 
 	> li {
 
