@@ -80,20 +80,6 @@ class RedCoomeva
 		$response->button = null;
 		$response->link = null;
 
-		$sns = AWS::createClient('sns');
-        $msg = [
-            'to'      => '+55 3176826198',
-            'from'    => 'Tester',
-            'content' => 'Just testing',
-        ];
-        $args = [
-            "SenderID" => 'RedCoomeva',
-            "SMSType" => "Transactional",
-            "Message" => 'Hola mundo '.route('verify.account.mail', ['email' => TuProyecto::encryptSrcParams([$user->codigo_usuario])]),
-            "PhoneNumber" => '+57 3176826198'
-        ];
-        $sns->publish($args);
-
 		try {
 			// Evaluate status
 			$soapResponse = self::soapConsultarAsociadoVida($user, $soapWrapper);
@@ -116,6 +102,18 @@ class RedCoomeva
 
 						$data['_url_action'] = route('verify.account.mail', ['email' => TuProyecto::encryptSrcParams([$user->codigo_usuario])]);
 						SendEmail::notification($data);
+
+						// SMS verification
+						if( $user->movil_usuario ) {
+							$sns = AWS::createClient('sns');
+					        $args = [
+					            "SenderID" => 'RedCoomeva',
+					            "SMSType" => "Transactional",
+					            "Message" => 'Verificar tu cuenta es fácil - simplemente inicia sesión y haz clic en el siguiente enlace '.route('verify.account.mail', ['email' => TuProyecto::encryptSrcParams([$user->codigo_usuario])]),
+					            "PhoneNumber" => "+57 $user->movil_usuario"
+					        ];
+					        $sns->publish($args);
+				       }
 					}
 				}else{
 					$response->message = "Estas registrado en la <b>COOPERATIVA COOMEVA</b> y puedes tener acceso a todas las funciones de la plataforma, pero necesitamos que te contactes con la cooperativa para validar el estado de tu cuenta, una vez confirmes que todo esta en orden por favor intenta realizar esta acción de nuevo.";
