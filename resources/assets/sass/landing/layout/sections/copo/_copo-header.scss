@@ -48,9 +48,11 @@
 								display: inline-block;
 								color: $white;
 								font-weight: 400;
+								font-family: 'Ubuntu', sans-serif;
 								width: auto;
 								height: 100%;
 						    line-height: 130px;
+						    letter-spacing: 3px;
 
 						    &:hover {
 						    	border-bottom: 0;
@@ -62,13 +64,22 @@
 							}
 
 							.dropdown {
-								background: rgba(0, 0, 0, 0.4);
+								background: rgba(0, 0, 0, 0.6);
+								border: 1px solid $base;
 						    padding: 18px 0;
 						    border-radius: 4px;
 						    margin-top: -30px;
+						    @include box-shadow(none);
 
 								.dropdown-item-menu-anchor {
+									font-weight: 400;
+									font-family: 'Ubuntu', sans-serif;
+									color: $white;
+									padding: rem-calc(0 30);
 
+									&:hover {
+										background-color: $black;
+									}
 								}
 							}
 						}

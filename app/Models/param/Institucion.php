@@ -52,6 +52,8 @@ class Institucion extends Model {
 			return 'startupcitymed';
 		}elseif (strpos(Request::getHost(), 'bavariadestapafuturo') !== false) {
 			return 'destapafuturo';
+		}elseif (strpos(Request::getHost(), 'copo') !== false) {
+			return 'copo';
 		}
 		return 'tuproyecto';
 	}
@@ -78,6 +80,7 @@ class Institucion extends Model {
 
     public static function getInstitution($institution) {
     	switch ($institution) :
+		    case 'copo': return 1;
 		    case 'terpel': return 37;
 		    case 'innpulsa': return 51;
 		    case 'ecopetrol': return 53;
