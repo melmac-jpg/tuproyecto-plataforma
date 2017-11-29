@@ -23036,10 +23036,10 @@ ul.pagination {
   /* line 974, ../../resources/assets/sass/site/_base.scss */
   .next-events-top-section table.data-info-events a {
     color: #000000; }
-    /* line 21, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+    /* line 21, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
     .next-events-top-section table.data-info-events a:focus {
       color: #555555; }
-    /* line 24, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+    /* line 24, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
     .next-events-top-section table.data-info-events a:hover {
       color: #555555; }
   /* line 978, ../../resources/assets/sass/site/_base.scss */
@@ -24279,13 +24279,13 @@ ul.pagination {
   .description-wysiwyg a {
     color: #001FF4;
     text-decoration: none; }
-    /* line 18, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+    /* line 18, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
     .description-wysiwyg a:visited {
       color: #750149; }
-    /* line 24, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+    /* line 24, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
     .description-wysiwyg a:hover {
       color: #001FF4; }
-    /* line 4, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+    /* line 4, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
     .description-wysiwyg a:hover, .description-wysiwyg a:focus {
       text-decoration: underline; }
 
@@ -24323,10 +24323,10 @@ ul.pagination {
     text-decoration: none;
     text-decoration: underline;
     cursor: auto; }
-    /* line 18, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+    /* line 18, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
     .wysiwyg-container .wysiwyg-editor a:visited {
       color: #3199D3; }
-    /* line 4, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+    /* line 4, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
     .wysiwyg-container .wysiwyg-editor a:hover, .wysiwyg-container .wysiwyg-editor a:focus {
       text-decoration: underline; }
 
@@ -24931,7 +24931,7 @@ input.wysiwyg-input {
       color: #999999 !important;
       font-weight: 200;
       text-decoration: none; }
-      /* line 4, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+      /* line 4, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
       .tp-dropdown .drop-footer a:hover, .tp-dropdown .drop-footer a:focus {
         text-decoration: underline; }
   /* line 2248, ../../resources/assets/sass/site/_base.scss */
@@ -27357,158 +27357,161 @@ html, html a {
 
 /* line 413, ../../resources/assets/sass/material/base/_fonts.scss */
 .text-md {
-  word-break: break-word;
   font-size: 0.9375rem !important; }
-  /* line 416, ../../resources/assets/sass/material/base/_fonts.scss */
+  /* line 415, ../../resources/assets/sass/material/base/_fonts.scss */
   .text-md * {
     font-size: 0.9375rem; }
 
-/* line 420, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 419, ../../resources/assets/sass/material/base/_fonts.scss */
 .text-dmd {
   font-size: 1rem !important; }
-  /* line 422, ../../resources/assets/sass/material/base/_fonts.scss */
+  /* line 421, ../../resources/assets/sass/material/base/_fonts.scss */
   .text-dmd * {
     font-size: 1rem; }
 
-/* line 426, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 425, ../../resources/assets/sass/material/base/_fonts.scss */
 .text-lg {
   font-size: 1.0625rem !important; }
-  /* line 428, ../../resources/assets/sass/material/base/_fonts.scss */
+  /* line 427, ../../resources/assets/sass/material/base/_fonts.scss */
   .text-lg * {
     font-size: 1.0625rem; }
 
-/* line 432, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 431, ../../resources/assets/sass/material/base/_fonts.scss */
 .text-xlg {
   font-size: 1.125rem !important; }
-  /* line 434, ../../resources/assets/sass/material/base/_fonts.scss */
+  /* line 433, ../../resources/assets/sass/material/base/_fonts.scss */
   .text-xlg * {
     font-size: 1.125rem; }
 
-/* line 438, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 437, ../../resources/assets/sass/material/base/_fonts.scss */
 .text-bg {
   font-size: 1.1875rem !important; }
-  /* line 440, ../../resources/assets/sass/material/base/_fonts.scss */
+  /* line 439, ../../resources/assets/sass/material/base/_fonts.scss */
   .text-bg * {
     font-size: 1.1875rem; }
 
-/* line 445, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 444, ../../resources/assets/sass/material/base/_fonts.scss */
 .text-xbg {
   font-size: 1.25rem !important; }
-  /* line 447, ../../resources/assets/sass/material/base/_fonts.scss */
+  /* line 446, ../../resources/assets/sass/material/base/_fonts.scss */
   .text-xbg * {
     font-size: 1.25rem; }
 
-/* line 455, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 451, ../../resources/assets/sass/material/base/_fonts.scss */
+.wrap-text {
+  word-break: break-word; }
+
+/* line 458, ../../resources/assets/sass/material/base/_fonts.scss */
 h1.thin-header, h2.thin-header, h3.thin-header, h4.thin-header, h5.thin-header, h6.thin-header {
   font-weight: 300 !important; }
-/* line 460, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 463, ../../resources/assets/sass/material/base/_fonts.scss */
 h1.lighter-header, h2.lighter-header, h3.lighter-header, h4.lighter-header, h5.lighter-header, h6.lighter-header {
   font-weight: 500 !important; }
-/* line 465, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 468, ../../resources/assets/sass/material/base/_fonts.scss */
 h1.bold-header, h2.bold-header, h3.bold-header, h4.bold-header, h5.bold-header, h6.bold-header {
   font-weight: 700 !important; }
-/* line 471, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 474, ../../resources/assets/sass/material/base/_fonts.scss */
 h1.heavy-header, h2.heavy-header, h3.heavy-header, h4.heavy-header, h5.heavy-header, h6.heavy-header {
   font-weight: 800 !important; }
-/* line 477, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 480, ../../resources/assets/sass/material/base/_fonts.scss */
 h1.purple-blue, h2.purple-blue, h3.purple-blue, h4.purple-blue, h5.purple-blue, h6.purple-blue {
   color: #2A3670; }
-  /* line 479, ../../resources/assets/sass/material/base/_fonts.scss */
+  /* line 482, ../../resources/assets/sass/material/base/_fonts.scss */
   h1.purple-blue > *, h2.purple-blue > *, h3.purple-blue > *, h4.purple-blue > *, h5.purple-blue > *, h6.purple-blue > * {
     color: #2A3670; }
-/* line 484, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 487, ../../resources/assets/sass/material/base/_fonts.scss */
 h1.light-purple-blue, h2.light-purple-blue, h3.light-purple-blue, h4.light-purple-blue, h5.light-purple-blue, h6.light-purple-blue {
   color: #646F93; }
-  /* line 486, ../../resources/assets/sass/material/base/_fonts.scss */
+  /* line 489, ../../resources/assets/sass/material/base/_fonts.scss */
   h1.light-purple-blue > *, h2.light-purple-blue > *, h3.light-purple-blue > *, h4.light-purple-blue > *, h5.light-purple-blue > *, h6.light-purple-blue > * {
     color: #646F93; }
-/* line 491, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 494, ../../resources/assets/sass/material/base/_fonts.scss */
 h1.sky-blue, h2.sky-blue, h3.sky-blue, h4.sky-blue, h5.sky-blue, h6.sky-blue {
   color: #3199D3; }
-  /* line 493, ../../resources/assets/sass/material/base/_fonts.scss */
+  /* line 496, ../../resources/assets/sass/material/base/_fonts.scss */
   h1.sky-blue > *, h2.sky-blue > *, h3.sky-blue > *, h4.sky-blue > *, h5.sky-blue > *, h6.sky-blue > * {
     color: #3199D3; }
-/* line 498, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 501, ../../resources/assets/sass/material/base/_fonts.scss */
 h1.clean-top, h2.clean-top, h3.clean-top, h4.clean-top, h5.clean-top, h6.clean-top {
   margin-top: 0px !important; }
-/* line 502, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 505, ../../resources/assets/sass/material/base/_fonts.scss */
 h1.clean-bottom, h2.clean-bottom, h3.clean-bottom, h4.clean-bottom, h5.clean-bottom, h6.clean-bottom {
   margin-bottom: 0px !important; }
-/* line 506, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 509, ../../resources/assets/sass/material/base/_fonts.scss */
 h1.clean-header, h2.clean-header, h3.clean-header, h4.clean-header, h5.clean-header, h6.clean-header {
   margin-top: 0px !important;
   margin-bottom: 0px !important; }
 
-/* line 517, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 520, ../../resources/assets/sass/material/base/_fonts.scss */
 p.clean-bottom {
   margin-bottom: 0px !important; }
-/* line 521, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 524, ../../resources/assets/sass/material/base/_fonts.scss */
 p.block-text-xsmall {
   font-size: 0.75rem; }
-/* line 526, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 529, ../../resources/assets/sass/material/base/_fonts.scss */
 p.block-text-small {
   font-size: 0.8125rem; }
-/* line 531, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 534, ../../resources/assets/sass/material/base/_fonts.scss */
 p.block-text-xmedium, .terms-institution p {
   font-size: 0.875rem; }
-/* line 536, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 539, ../../resources/assets/sass/material/base/_fonts.scss */
 p.block-text-medium {
   font-size: 0.9375rem; }
-/* line 541, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 544, ../../resources/assets/sass/material/base/_fonts.scss */
 p.block-text-large {
   font-size: 1.0625rem; }
-/* line 546, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 549, ../../resources/assets/sass/material/base/_fonts.scss */
 p.block-text-xlarge {
   font-size: 1.125rem; }
 
-/* line 556, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 559, ../../resources/assets/sass/material/base/_fonts.scss */
 span a {
   color: #2A3670; }
-  /* line 558, ../../resources/assets/sass/material/base/_fonts.scss */
+  /* line 561, ../../resources/assets/sass/material/base/_fonts.scss */
   span a:hover {
     color: #3199D3; }
-/* line 563, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 566, ../../resources/assets/sass/material/base/_fonts.scss */
 span.span-xsmall {
   font-size: 0.75rem !important; }
-  /* line 565, ../../resources/assets/sass/material/base/_fonts.scss */
+  /* line 568, ../../resources/assets/sass/material/base/_fonts.scss */
   span.span-xsmall a {
     font-size: 0.75rem; }
-/* line 570, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 573, ../../resources/assets/sass/material/base/_fonts.scss */
 span.span-small {
   font-size: 0.8125rem !important; }
-  /* line 572, ../../resources/assets/sass/material/base/_fonts.scss */
+  /* line 575, ../../resources/assets/sass/material/base/_fonts.scss */
   span.span-small a {
     font-size: 0.8125rem; }
-/* line 576, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 579, ../../resources/assets/sass/material/base/_fonts.scss */
 span.span-xmedium {
   font-size: 0.9375rem -0.0625rem !important; }
-  /* line 578, ../../resources/assets/sass/material/base/_fonts.scss */
+  /* line 581, ../../resources/assets/sass/material/base/_fonts.scss */
   span.span-xmedium a {
     font-size: 0.875rem; }
-/* line 582, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 585, ../../resources/assets/sass/material/base/_fonts.scss */
 span.span-medium {
   font-size: 0.9375rem !important; }
-  /* line 584, ../../resources/assets/sass/material/base/_fonts.scss */
+  /* line 587, ../../resources/assets/sass/material/base/_fonts.scss */
   span.span-medium a {
     font-size: 0.9375rem; }
-/* line 588, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 591, ../../resources/assets/sass/material/base/_fonts.scss */
 span.span-large {
   font-size: 1.0625rem !important; }
-  /* line 590, ../../resources/assets/sass/material/base/_fonts.scss */
+  /* line 593, ../../resources/assets/sass/material/base/_fonts.scss */
   span.span-large a {
     font-size: 1.0625rem; }
-/* line 594, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 597, ../../resources/assets/sass/material/base/_fonts.scss */
 span.span-xlarge {
   font-size: 1.125rem !important; }
-  /* line 596, ../../resources/assets/sass/material/base/_fonts.scss */
+  /* line 599, ../../resources/assets/sass/material/base/_fonts.scss */
   span.span-xlarge a {
     font-size: 1.125rem; }
-/* line 601, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 604, ../../resources/assets/sass/material/base/_fonts.scss */
 span.linear-span {
   display: inline-block;
   line-height: 1.1; }
 
-/* line 610, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 613, ../../resources/assets/sass/material/base/_fonts.scss */
 .label.single {
   display: inline-block;
   font-family: "San Francisco", "Helvetica Neue", Helvetica, Roboto, Arial, sans-serif;
@@ -27527,7 +27530,7 @@ span.linear-span {
   padding-left: 0px;
   margin-top: inherit;
   line-height: 1.3; }
-/* line 619, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 622, ../../resources/assets/sass/material/base/_fonts.scss */
 .label.title {
   display: inline-block;
   font-family: "San Francisco", "Helvetica Neue", Helvetica, Roboto, Arial, sans-serif;
@@ -44722,25 +44725,25 @@ form input, form textarea, form select {
   /* line 457, ../../resources/assets/sass/material/module/_forms.scss */
   form input:focus, form textarea:focus, form select:focus {
     outline: none; }
-  /* line 61, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 61, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:-moz-placeholder, form textarea:-moz-placeholder, form select:-moz-placeholder {
     font-size: 0.875rem;
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 64, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 64, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input::-moz-placeholder, form textarea::-moz-placeholder, form select::-moz-placeholder {
     font-size: 0.875rem;
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 67, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 67, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:-ms-input-placeholder, form textarea:-ms-input-placeholder, form select:-ms-input-placeholder {
     font-size: 0.875rem;
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 56, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 56, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input::-webkit-input-placeholder, form textarea::-webkit-input-placeholder, form select::-webkit-input-placeholder {
     font-size: 0.875rem;
     font-weight: 200;
@@ -49511,7 +49514,7 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
   /* line 51, ../../resources/assets/sass/landing/module/_modals.scss */
   #modal-login-email ul.links-recoverpass > li a {
     text-decoration: none; }
-    /* line 4, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+    /* line 4, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
     #modal-login-email ul.links-recoverpass > li a:hover, #modal-login-email ul.links-recoverpass > li a:focus {
       text-decoration: underline; }
 

@@ -97,6 +97,7 @@ app || (app = {});
 		* view render
         */
         render: function (model, value) {
+
         	var attributes = this.model.toJSON();
         	attributes['sale'] = this.modelSale.toJSON();
         	attributes['tab'] = this.parameters.tab;

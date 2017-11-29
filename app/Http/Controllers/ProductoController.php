@@ -8,7 +8,7 @@ use Request, Response, Redirect, View, Auth, Input, App, DB, Log, Lang, URL, std
 
 use Custom\Innpulsa, TuProyecto;
 
-use App\Producto, App\Estado, App\ClaseProducto, App\ProductoInstitucion, App\RegistroSesion, App\Compra, App\Usuario, App\Adjunto, App\AdjuntoProducto, App\TipoAdjunto, App\PrivacidadContenido, App\Institucion;
+use App\Producto, App\Estado, App\ClaseProducto, App\RegistroSesion, App\Compra, App\Usuario, App\Adjunto, App\AdjuntoProducto, App\TipoAdjunto, App\PrivacidadContenido, App\Institucion;
 
 class ProductoController extends Controller {
 
@@ -78,16 +78,8 @@ class ProductoController extends Controller {
 					$product->codigo_estado = Estado::getState('pending');
 					$product->codigo_usuario = Auth::user()->codigo_usuario;
 					$product->url_producto = Producto::validateUrl($seo_url);
+		            $product->codigo_institucion = RegistroSesion::getInstitution();
 		   			$product->save();
-
-		   			// Product Institution
-		   			$productInstitution = new ProductoInstitucion;
-		            $productInstitution->codigo_producto = $product->codigo_producto;
-		            $productInstitution->codigo_institucion = RegistroSesion::getInstitution();
-					$productInstitution->codigo_estado = Estado::getState('active');
-                    $productInstitution->fecha_producto_institucion = date('Y-m-d');
-                    $productInstitution->hora_producto_institucion = date('H:i:s');
-					$productInstitution->save();
 
 					// Images gallery
 					$images_gallery = Input::get('images_gallery');
