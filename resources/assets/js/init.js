@@ -1677,7 +1677,11 @@ var app = app || {};
         select2Trigger: function () {
             var _this = this,
                 config = {
-                  '.choice-select' : {language:"es", placeholder:'Seleccione una opción'},
+                  '.choice-select' : {
+                      language:"es",
+                      placeholder:'Seleccione una opción',
+                      allowClear: true
+                  },
                   '.choice-select-deselect'  : {language:"es", placeholder:'Seleccione una opción', allowClear: true},
                   '.choice-select-nosearch' : {language:"es", placeholder:'Seleccione una opción', minimumResultsForSearch: Infinity},
                   '.choice-select-deselect-nosearch' : {
