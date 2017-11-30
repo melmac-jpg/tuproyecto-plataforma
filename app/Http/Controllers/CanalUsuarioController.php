@@ -119,7 +119,7 @@ class CanalUsuarioController extends Controller
 
 				// Commit Transaction
 				DB::commit();
-				return response()->json(['success' => true]);
+				return response()->json(['success' => true, 'codigo_canal' => $channeluser->codigo_canal]);
 			}catch(\Exception $e){
 				DB::rollback();
 				Log::error(sprintf('%s:%s', 'CanalUsuarioController update', $e->getMessage()));
