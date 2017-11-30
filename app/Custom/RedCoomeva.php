@@ -103,12 +103,15 @@ class RedCoomeva
 						$data['_url_action'] = route('verify.account.mail', ['email' => TuProyecto::encryptSrcParams([$user->codigo_usuario])]);
 						SendEmail::notification($data);
 
+						Log::info(sprintf('%s:%s', 'Movil usuario', $user->movil_usuario));
 						// SMS verification
 						if( $user->movil_usuario ) {
+							Log::info(sprintf('%s:%s', 'Enviando a', "+57 $user->movil_usuario"));
+
 							$sns = AWS::createClient('sns');
 					        $args = [
 					            "SenderID" => 'RedCoomeva',
-					            "SMSType" => "Transactional",
+					            "SMSType" => 'Transactional',
 					            "Message" => 'Verificar tu cuenta es fácil - simplemente inicia sesión y haz clic en el siguiente enlace '.route('verify.account.mail', ['email' => TuProyecto::encryptSrcParams([$user->codigo_usuario])]),
 					            "PhoneNumber" => "+57 $user->movil_usuario"
 					        ];
