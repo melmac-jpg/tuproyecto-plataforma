@@ -12,7 +12,7 @@ app || (app = {});
     app.ArticleDiscussionView = Backbone.View.extend({
 
         tagName: 'article',
-        className: 'discussion-post-box',
+        className: 'discussion-post-box wrap-text',
         template: _.template( ($('#discussion-item-tpl').html() || '') ),
         events: {
             'submit .form-comment-discussion': 'onStoreComment',
@@ -252,7 +252,7 @@ app || (app = {});
         * Event for store a comment
         */
         onStoreComment: function (e) {
-            
+
             e.preventDefault();
 
             var data = window.Misc.formToJson( e.target );

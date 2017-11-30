@@ -74,6 +74,10 @@ app || (app = {});
         * @param Object discussionModel Model instance
         */
         addOne: function (discussionModel) {
+            if ( view instanceof Backbone.View ){
+                view.stopListening();
+                view.undelegateEvents();
+            }
 
             var view = new app.ArticleDiscussionView({
                 model: discussionModel,
@@ -103,7 +107,6 @@ app || (app = {});
         * @param form element
         */
         storeOne: function ( data ) {
-
             this.collection.create( data, {patch:true, wait:false} );
             window.Misc.setSpinner( '#form-discussion-article' );
         },

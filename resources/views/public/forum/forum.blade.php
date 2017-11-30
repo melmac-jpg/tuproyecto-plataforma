@@ -175,7 +175,6 @@
 										</label>
 										{!! Form::select('codigo_categoria_foro', array('' => Lang::get('app.default.select')) + $categories, '',
 											array(
-												'class' => 'chosen-select',
 												'required' => 'required',
 												'data-placeholder' => 'Elige una categoria.'
 											))
