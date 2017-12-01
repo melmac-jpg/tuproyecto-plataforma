@@ -122897,7 +122897,7 @@ var FormSubscribeChannel = function (_Component) {
                             _react2.default.createElement(
                                 'p',
                                 { className: 'text-md gray-dark-text' },
-                                'Suscr\xEDbete al canal ' + (currentChannel ? (0, _misc.strToNickname)(currentChannel.nombreCanal, '#') : '') + '.'
+                                'Suscr\xEDbete al contenido del canal ' + (currentChannel ? (0, _misc.strToNickname)(currentChannel.nombreCanal, '#') : '') + '.'
                             ),
                             _react2.default.createElement(
                                 'button',
