@@ -2,6 +2,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import laroute from '../../helpers/laroute';
+import { formatMessage } from '../../init-app';
 
 const ActiveAccount = ({ text }, { store }) => {
     const { session } = store.getState();
@@ -13,7 +14,7 @@ const ActiveAccount = ({ text }, { store }) => {
     return(
         <div className="panel-content radius">
             <p>{text}</p>
-            <a href={`${session.rootUrl}${laroute.route('verify.account')}`} className="button small sky-blye radius btn-lowerc bold-text">Activar cuenta</a>
+            <a href={`${session.rootUrl}${laroute.route('verify.account')}`} className="button small sky-blye radius btn-lowerc bold-text">{ formatMessage('comunity/verify_account/label_action') }</a>
         </div>
     );
 }
@@ -23,7 +24,7 @@ ActiveAccount.contextTypes = {
 }
 
 ActiveAccount.defaultProps = {
-    text: ''
+    text: formatMessage('comunity/verify_account/description')
 }
 
 export default ActiveAccount

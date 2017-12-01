@@ -1,4 +1,3 @@
-require('isomorphic-fetch');
 const path = require('path');
 
 // define assets path for application
@@ -817,11 +816,25 @@ function configGlobalize () {
 
     Globalize.locale( locale );
 }
+
+/**
+ * format message for institution
+ * @param message String
+ * @param data Object
+ * @param _locale String
+ * @return formated message String
+ */
 const formatMessage = module.exports.formatMessage = (message, data, _locale) => {
 
     const _Globalize = _locale ? Globalize(_locale) : Globalize;
+    const slugInstitution = process.env.SLUG_INSTITUTION;
 
-    _Globalize.formatMessage(message, data);
+    try {
+        return _Globalize.formatMessage(`${slugInstitution ? slugInstitution +'/' : ''}${message}`, data);
+
+    }catch(e) {
+        return _Globalize.formatMessage(message, data);
+    }
 }
 
 /**

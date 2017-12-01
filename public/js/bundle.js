@@ -118364,6 +118364,11 @@ preloadedState = (0, _lodash.mapValues)(preloadedState, function (obj, key) {
     return obj;
 });
 
+// set environment variables of preloaded state
+if (preloadedState.session) {
+    if (preloadedState.session.slugInstitution) process.env.SLUG_INSTITUTION = preloadedState.session.slugInstitution;
+}
+
 var AppClient = function AppClient() {
     return _react2.default.createElement(
         _reactRedux.Provider,
@@ -120362,8 +120367,11 @@ var _laroute = require('../../helpers/laroute');
 
 var _laroute2 = _interopRequireDefault(_laroute);
 
+var _initApp = require('../../init-app');
+
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
+// resources/assets/js/components/active-account.js
 var ActiveAccount = function ActiveAccount(_ref, _ref2) {
     var text = _ref.text;
     var store = _ref2.store;
@@ -120386,23 +120394,22 @@ var ActiveAccount = function ActiveAccount(_ref, _ref2) {
         _react2.default.createElement(
             'a',
             { href: '' + session.rootUrl + _laroute2.default.route('verify.account'), className: 'button small sky-blye radius btn-lowerc bold-text' },
-            'Activar cuenta'
+            (0, _initApp.formatMessage)('comunity/verify_account/label_action')
         )
     );
-}; // resources/assets/js/components/active-account.js
-
+};
 
 ActiveAccount.contextTypes = {
     store: _propTypes2.default.object.isRequired
 };
 
 ActiveAccount.defaultProps = {
-    text: ''
+    text: (0, _initApp.formatMessage)('comunity/verify_account/description')
 };
 
 exports.default = ActiveAccount;
 
-},{"../../helpers/laroute":518,"prop-types":249,"react":455}],500:[function(require,module,exports){
+},{"../../helpers/laroute":518,"../../init-app":521,"prop-types":249,"react":455}],500:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -121955,7 +121962,11 @@ var FormEvent = function (_Component) {
                             _react2.default.createElement(
                                 'div',
                                 { className: 'small-12 tablet-6 columns input-field' },
-                                _react2.default.createElement('input', { type: 'text', name: 'fecha_inicio', id: 'fecha_inicio', className: 'datetimeafterpk', defaultValue: '', required: true }),
+                                _react2.default.createElement(
+                                    'div',
+                                    null,
+                                    _react2.default.createElement('input', { type: 'text', name: 'fecha_inicio', id: 'fecha_inicio', className: 'datetimeafterpk', defaultValue: '', required: true })
+                                ),
                                 _react2.default.createElement(
                                     'label',
                                     { htmlFor: 'fecha_inicio', className: 'active' },
@@ -121965,7 +121976,11 @@ var FormEvent = function (_Component) {
                             _react2.default.createElement(
                                 'div',
                                 { className: 'small-12 tablet-6 columns input-field' },
-                                _react2.default.createElement('input', { type: 'text', name: 'fecha_fin', id: 'fecha_fin', className: 'datetimeafterpk', defaultValue: '', required: true }),
+                                _react2.default.createElement(
+                                    'div',
+                                    null,
+                                    _react2.default.createElement('input', { type: 'text', name: 'fecha_fin', id: 'fecha_fin', className: 'datetimeafterpk', defaultValue: '', required: true })
+                                ),
                                 _react2.default.createElement(
                                     'label',
                                     { htmlFor: 'fecha_fin', className: 'active' },
@@ -125527,10 +125542,9 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 }).call(undefined);
 
 },{}],521:[function(require,module,exports){
-(function (global){
+(function (process,global){
 'use strict';
 
-require('isomorphic-fetch');
 var path = require('path');
 
 // define assets path for application
@@ -126327,11 +126341,24 @@ function configGlobalize() {
 
     Globalize.locale(locale);
 }
+
+/**
+ * format message for institution
+ * @param message String
+ * @param data Object
+ * @param _locale String
+ * @return formated message String
+ */
 var formatMessage = module.exports.formatMessage = function (message, data, _locale) {
 
     var _Globalize = _locale ? Globalize(_locale) : Globalize;
+    var slugInstitution = process.env.SLUG_INSTITUTION;
 
-    _Globalize.formatMessage(message, data);
+    try {
+        return _Globalize.formatMessage('' + (slugInstitution ? slugInstitution + '/' : '') + message, data);
+    } catch (e) {
+        return _Globalize.formatMessage(message, data);
+    }
 };
 
 /**
@@ -126542,8 +126569,8 @@ var loadSVGItemAnimation = module.exports.loadSVGItemAnimation = function () {
     return compAnimate;
 };
 
-}).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../../lang/es/messages.json":552,"../libs/inputmask/dist/inputmask/inputmask.extensions.js":547,"../libs/inputmask/dist/inputmask/inputmask.numeric.extensions.js":549,"../libs/inputmask/dist/inputmask/inputmask.phone.extensions.js":550,"../libs/inputmask/dist/inputmask/jquery.inputmask.js":551,"./animated":480,"./helpers/entry-shape-preloader.json":516,"./helpers/item-shape-preloader.json":517,"./helpers/misc":519,"cldr-data/supplemental/likelySubtags.json":91,"cldr-data/supplemental/ordinals.json":92,"cldr-data/supplemental/plurals.json":93,"globalize/dist/globalize":193,"globalize/dist/globalize/message":196,"globalize/dist/globalize/plural":198,"isomorphic-fetch":220,"moment":233,"moment/locale/es.js":232,"path":243,"select2":467,"select2/dist/js/i18n/es.js":466,"snapsvg":468,"underscore":473,"wnumb":477}],522:[function(require,module,exports){
+}).call(this,require('_process'),typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
+},{"../../lang/es/messages.json":552,"../libs/inputmask/dist/inputmask/inputmask.extensions.js":547,"../libs/inputmask/dist/inputmask/inputmask.numeric.extensions.js":549,"../libs/inputmask/dist/inputmask/inputmask.phone.extensions.js":550,"../libs/inputmask/dist/inputmask/jquery.inputmask.js":551,"./animated":480,"./helpers/entry-shape-preloader.json":516,"./helpers/item-shape-preloader.json":517,"./helpers/misc":519,"_process":244,"cldr-data/supplemental/likelySubtags.json":91,"cldr-data/supplemental/ordinals.json":92,"cldr-data/supplemental/plurals.json":93,"globalize/dist/globalize":193,"globalize/dist/globalize/message":196,"globalize/dist/globalize/plural":198,"moment":233,"moment/locale/es.js":232,"path":243,"select2":467,"select2/dist/js/i18n/es.js":466,"snapsvg":468,"underscore":473,"wnumb":477}],522:[function(require,module,exports){
 (function (process){
 'use strict';
 
@@ -127022,7 +127049,7 @@ var Wall = function Wall(props) {
                     'aside',
                     { className: 'right-aside-wrapper' },
                     _react2.default.createElement(_profileCompletedInfo2.default, null),
-                    _react2.default.createElement(_activeAccount2.default, { text: 'Verifica tu cuenta para acceder a contenido premium' }),
+                    _react2.default.createElement(_activeAccount2.default, null),
                     _react2.default.createElement(_coursesSection2.default, { listId: _course.SHALLOW_LIST_ID, field: 'channel' })
                 )
             )
@@ -128218,6 +128245,7 @@ var _wall = require('./wall');
 function _toConsumableArray(arr) { if (Array.isArray(arr)) { for (var i = 0, arr2 = Array(arr.length); i < arr.length; i++) { arr2[i] = arr[i]; } return arr2; } else { return Array.from(arr); } }
 
 var initialState = {
+    slugInstitution: '',
     rootUrl: '',
     csrftoken: null,
     user: {}
@@ -131064,6 +131092,14 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
 },{"./inputmask":548}],552:[function(require,module,exports){
 module.exports={
+	"root": {
+		"comunity": {
+			"verify_account": {
+				"description": "Verifica tu cuenta para acceder a contenido premium",
+				"label_action": "Activar cuenta"
+			}
+		}
+	},
 	"es-CO": {
 		"likedBy": [
 			"A {count, plural, offset:2",
@@ -131086,6 +131122,13 @@ module.exports={
 			},
 			"authorized": {
 				"approved_by_network": "Pago completo."
+			}
+		},
+		"redcoo": {
+			"comunity": {
+				"verify_account": {
+					"label_action": "Activa tu membresía de asociado"
+				}
 			}
 		}
 	}

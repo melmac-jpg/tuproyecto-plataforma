@@ -2,6 +2,7 @@
 import { actionTypes as wallTypes } from './wall';
 
 const initialState = {
+    slugInstitution: '',
     rootUrl: '',
     csrftoken: null,
     user: {}
