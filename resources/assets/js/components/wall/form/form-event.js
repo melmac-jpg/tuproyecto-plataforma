@@ -42,11 +42,15 @@ class FormEvent extends Component {
 
                     <div className="row">
                         <div className="small-12 tablet-6 columns input-field">
-                            <input type="text" name="fecha_inicio" id="fecha_inicio" className="datetimeafterpk" defaultValue="" required />
+                            <div>
+                                <input type="text" name="fecha_inicio" id="fecha_inicio" className="datetimeafterpk" defaultValue="" required />
+                            </div>
                             <label htmlFor="fecha_inicio" className="active">Fecha inicio</label>
                         </div>
                         <div className="small-12 tablet-6 columns input-field">
-                            <input type="text" name="fecha_fin" id="fecha_fin" className="datetimeafterpk" defaultValue="" required />
+                            <div>
+                                <input type="text" name="fecha_fin" id="fecha_fin" className="datetimeafterpk" defaultValue="" required />
+                            </div>
                             <label htmlFor="fecha_fin" className="active">Fecha fin</label>
                         </div>
                     </div>
