@@ -167,6 +167,7 @@ class React
 	{
 		$user = $this->auth->user();
 		$userinstitution = $user->institucion;
+
 		return [
 			'codigo_usuario' => $user->codigo_usuario,
 			'nombre_usuario' => "$user->nombre_usuario {$user->persona->primer_apellido_persona}",

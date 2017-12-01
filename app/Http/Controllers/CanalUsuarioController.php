@@ -125,7 +125,6 @@ class CanalUsuarioController extends Controller
 				Log::error(sprintf('%s:%s', 'CanalUsuarioController update', $e->getMessage()));
 				return response()->json(['success' => false, 'errors' => trans('app.exception')]);
 			}
-
 		}
 		abort(404);
 	}
