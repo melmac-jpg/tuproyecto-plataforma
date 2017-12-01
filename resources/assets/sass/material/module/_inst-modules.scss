@@ -27,7 +27,7 @@
 // custome variables
 $roles: () !default;
 $color-roles: () !default;
-$color-function-factor: -15% !default;
+$color-function-factor: -10% !default;
 
 // a. Utilities
 // ------------
@@ -52,6 +52,15 @@ span {
 	a {
 		color: #{$secondary-color};
 		&:hover {
+			color: #{$secondary-color};
+		}
+	}
+}
+
+.is-hovered {
+	&:hover, &:active, &.active {
+		color: #{$secondary-color} !important;
+		* {
 			color: #{$secondary-color};
 		}
 	}
@@ -210,7 +219,7 @@ ul.social-box-icons {
 
 // 02. Buttons
 // -----------
-$button-function-factor: 15%;
+$button-function-factor: 10%;
 button, .button {
 	$bg-hover-lightness: if(lightness($secondary-bg-color) > 65%, -1 * $button-function-factor, $button-function-factor);
 
@@ -346,7 +355,8 @@ button, .button {
 }
 
 // list highlighted
-.list-highlighted {
+.list-highlighted,
+	.list-icons-browse {
 
 	> li {
 

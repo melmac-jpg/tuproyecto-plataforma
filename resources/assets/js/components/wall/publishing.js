@@ -1,34 +1,16 @@
 // resources/assets/js/components/wall/publishing.js
-import React, { Component } from 'react';
+import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { strToNickname, imageDefault } from '../../helpers/misc';
-import { thumbs } from '../../helpers/states';
-import { Route, Link, Switch } from 'react-router-dom';
+import { Route, Redirect, Switch } from 'react-router-dom';
 
 // app componenets
 import ChoosePublishing from './form/choose-publishing';
+import ButtonPublishing from './button-publishing';
 import FormPost from './form/form-post';
 import FormEvent from './form/form-event';
+import FormForum from './form/form-forum';
 import FormSubscribeChannel from './form/form-subscribe-channel';
-
-const ButtonPublishing = ({ match, ownerData, hasChannel }) => (
-    <Link to={{
-        pathname: `${match.url}${hasChannel ? '' : '/general'}/create`,
-        state: { modal: true }
-    }} style={{ display:'block' }} >
-        <div id="panel-wall-publishing" className="panel-content radius">
-            <ul className="inline-list-grid vcenter">
-                <li className="has-image">
-                    <img src={ownerData.imagenUsuario} alt={strToNickname(ownerData.nicknameUsuario)} onError={e => { imageDefault(e.target, thumbs.avatar()) }} className="rounded-img size40" />
-                </li>
-                <li>
-                    <span className="gray-base-text text-md normal-text">Crea una publicación aquí</span>
-                </li>
-            </ul>
-        </div>
-    </Link>
-);
 
 const SwitchForm = ({ match, history, location, ...props }) => {
     const { params } = match;
@@ -38,12 +20,14 @@ const SwitchForm = ({ match, history, location, ...props }) => {
             return (<FormPost history={history} {...props} />);
         case 'event':
             return (<FormEvent history={history} {...props} />);
+        case 'forum':
+            return (<FormForum history={history} {...props} />);
         default:
             return null;
     }
 };
 
-const Publishing = ({ match, location, history, ownerData, passPrivacity }) => {
+const Publishing = ({ match, location, history, ownerData, channels, passPrivacity }) => {
 
     const handleBack = (e) => {
         if(e) {
@@ -58,16 +42,34 @@ const Publishing = ({ match, location, history, ownerData, passPrivacity }) => {
         }
     }
 
+    // validated attributes
     const isModal = !!(
         location.state &&
         location.state.modal
     );
 
     const hasChannel = ({}).hasOwnProperty.call(match.params, 'channel') && !!match.params.channel;
+    const currentChannel = channels.find( ch => hasChannel && (ch.urlCanal === match.params.channel) );
+    const availablePublish = ownerData.usuarioVerificado && passPrivacity;
 
     return(
         <section className="content-chosen-publishing">
             <Switch>
+                {/*<Route path={`/comunidad/general`} exact render={() => (
+                    <Redirect to={`/comunidad`} />
+                )} />*/}
+
+                { !availablePublish ?
+                    <Redirect from={`${match.url}/create`} to={{
+                        pathname: `${match.url}`,
+                        state: {
+                            channel: currentChannel ? currentChannel.urlCanal : '',
+                            codChannel: currentChannel ? currentChannel.codigoCanal : ''
+                        }
+                    }} />
+                    :
+                    null
+                }
                 { isModal ?
                     <Route path={`${match.url}/create/:formPublish`} render={props => (
                         <SwitchForm onClose={handleBack} channelUrl={match.params.channel} style={styles.choosingBox} {...props} />
@@ -82,21 +84,21 @@ const Publishing = ({ match, location, history, ownerData, passPrivacity }) => {
                     :
                     null
                 }
-                { !passPrivacity(location) ?
+                { !passPrivacity ?
                     <Route path={`${match.url}`} component={FormSubscribeChannel} />
                     :
                     null
                 }
-                { ownerData.usuarioVerificado && passPrivacity(location) ?
+                { availablePublish ?
                     <Route path={`${match.url}`} render={(props) => (
-                        <ButtonPublishing ownerData={ownerData} hasChannel={hasChannel} {...props} />
+                        <ButtonPublishing hasChannel={hasChannel} channelUrl={match.params.channel} {...props} />
                     )} />
                     :
                     null
                 }
             </Switch>
 
-            { isModal ?
+            { isModal && availablePublish ?
                 (<Route path={`${match.url}`} render={() => <span
                     className="overlight"
                     style={styles.overlight}
@@ -113,12 +115,13 @@ Publishing.propTypes = {
     match: PropTypes.object.isRequired,
     location: PropTypes.object.isRequired,
     history: PropTypes.object.isRequired,
-    passPrivacity: PropTypes.func,
-    ownerData: PropTypes.object.isRequired
+    ownerData: PropTypes.object.isRequired,
+    passPrivacity: PropTypes.bool
 };
 
 Publishing.defaultProps = {
-    passPrivacity: () => {}
+    channels: [],
+    passPrivacity: false
 };
 
 // styles for component
@@ -140,7 +143,8 @@ const styles = {
 };
 
 const mapStateToProps = state => ({
-    ownerData: state.session.user
+    ownerData: state.session.user,
+    channels: state.channel.channels
 });
 
 export default connect(mapStateToProps)(Publishing)
