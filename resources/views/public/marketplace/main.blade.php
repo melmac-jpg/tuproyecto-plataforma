@@ -725,7 +725,7 @@
 											{{-- Render info summary --}}
 										</div>
 									</li>
-									<% if(!_.isUndefined(entidad_usuario) && !_.isNull(entidad_usuario)) { %>
+									<% if(!_.isUndefined(seg_codigo_usuario) && !_.isNull(seg_codigo_usuario)) { %>
 										<li>
 											<h6 class="dark-text bold-header">{{ transtp('entities.entity') }}</h6>
 											<div id="product-infoentity-container" class="editable-item">

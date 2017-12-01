@@ -27397,117 +27397,121 @@ html, html a {
   .text-xbg * {
     font-size: 1.25rem; }
 
-/* line 454, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 451, ../../resources/assets/sass/material/base/_fonts.scss */
+.wrap-text {
+  word-break: break-word; }
+
+/* line 458, ../../resources/assets/sass/material/base/_fonts.scss */
 h1.thin-header, h2.thin-header, h3.thin-header, h4.thin-header, h5.thin-header, h6.thin-header {
   font-weight: 300 !important; }
-/* line 459, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 463, ../../resources/assets/sass/material/base/_fonts.scss */
 h1.lighter-header, h2.lighter-header, h3.lighter-header, h4.lighter-header, h5.lighter-header, h6.lighter-header {
   font-weight: 500 !important; }
-/* line 464, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 468, ../../resources/assets/sass/material/base/_fonts.scss */
 h1.bold-header, h2.bold-header, h3.bold-header, h4.bold-header, h5.bold-header, h6.bold-header {
   font-weight: 700 !important; }
-/* line 470, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 474, ../../resources/assets/sass/material/base/_fonts.scss */
 h1.heavy-header, h2.heavy-header, h3.heavy-header, h4.heavy-header, h5.heavy-header, h6.heavy-header {
   font-weight: 800 !important; }
-/* line 476, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 480, ../../resources/assets/sass/material/base/_fonts.scss */
 h1.purple-blue, h2.purple-blue, h3.purple-blue, h4.purple-blue, h5.purple-blue, h6.purple-blue {
   color: #2A3670; }
-  /* line 478, ../../resources/assets/sass/material/base/_fonts.scss */
+  /* line 482, ../../resources/assets/sass/material/base/_fonts.scss */
   h1.purple-blue > *, h2.purple-blue > *, h3.purple-blue > *, h4.purple-blue > *, h5.purple-blue > *, h6.purple-blue > * {
     color: #2A3670; }
-/* line 483, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 487, ../../resources/assets/sass/material/base/_fonts.scss */
 h1.light-purple-blue, h2.light-purple-blue, h3.light-purple-blue, h4.light-purple-blue, h5.light-purple-blue, h6.light-purple-blue {
   color: #646F93; }
-  /* line 485, ../../resources/assets/sass/material/base/_fonts.scss */
+  /* line 489, ../../resources/assets/sass/material/base/_fonts.scss */
   h1.light-purple-blue > *, h2.light-purple-blue > *, h3.light-purple-blue > *, h4.light-purple-blue > *, h5.light-purple-blue > *, h6.light-purple-blue > * {
     color: #646F93; }
-/* line 490, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 494, ../../resources/assets/sass/material/base/_fonts.scss */
 h1.sky-blue, h2.sky-blue, h3.sky-blue, h4.sky-blue, h5.sky-blue, h6.sky-blue {
   color: #3199D3; }
-  /* line 492, ../../resources/assets/sass/material/base/_fonts.scss */
+  /* line 496, ../../resources/assets/sass/material/base/_fonts.scss */
   h1.sky-blue > *, h2.sky-blue > *, h3.sky-blue > *, h4.sky-blue > *, h5.sky-blue > *, h6.sky-blue > * {
     color: #3199D3; }
-/* line 497, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 501, ../../resources/assets/sass/material/base/_fonts.scss */
 h1.clean-top, h2.clean-top, h3.clean-top, h4.clean-top, h5.clean-top, h6.clean-top {
   margin-top: 0px !important; }
-/* line 501, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 505, ../../resources/assets/sass/material/base/_fonts.scss */
 h1.clean-bottom, h2.clean-bottom, h3.clean-bottom, h4.clean-bottom, h5.clean-bottom, h6.clean-bottom {
   margin-bottom: 0px !important; }
-/* line 505, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 509, ../../resources/assets/sass/material/base/_fonts.scss */
 h1.clean-header, h2.clean-header, h3.clean-header, h4.clean-header, h5.clean-header, h6.clean-header {
   margin-top: 0px !important;
   margin-bottom: 0px !important; }
 
-/* line 516, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 520, ../../resources/assets/sass/material/base/_fonts.scss */
 p.clean-bottom {
   margin-bottom: 0px !important; }
-/* line 520, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 524, ../../resources/assets/sass/material/base/_fonts.scss */
 p.block-text-xsmall {
   font-size: 0.75rem; }
-/* line 525, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 529, ../../resources/assets/sass/material/base/_fonts.scss */
 p.block-text-small {
   font-size: 0.8125rem; }
-/* line 530, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 534, ../../resources/assets/sass/material/base/_fonts.scss */
 p.block-text-xmedium, .terms-institution p {
   font-size: 0.875rem; }
-/* line 535, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 539, ../../resources/assets/sass/material/base/_fonts.scss */
 p.block-text-medium {
   font-size: 0.9375rem; }
-/* line 540, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 544, ../../resources/assets/sass/material/base/_fonts.scss */
 p.block-text-large {
   font-size: 1.0625rem; }
-/* line 545, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 549, ../../resources/assets/sass/material/base/_fonts.scss */
 p.block-text-xlarge {
   font-size: 1.125rem; }
 
-/* line 555, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 559, ../../resources/assets/sass/material/base/_fonts.scss */
 span a {
   color: #2A3670; }
-  /* line 557, ../../resources/assets/sass/material/base/_fonts.scss */
+  /* line 561, ../../resources/assets/sass/material/base/_fonts.scss */
   span a:hover {
     color: #3199D3; }
-/* line 562, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 566, ../../resources/assets/sass/material/base/_fonts.scss */
 span.span-xsmall {
   font-size: 0.75rem !important; }
-  /* line 564, ../../resources/assets/sass/material/base/_fonts.scss */
+  /* line 568, ../../resources/assets/sass/material/base/_fonts.scss */
   span.span-xsmall a {
     font-size: 0.75rem; }
-/* line 569, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 573, ../../resources/assets/sass/material/base/_fonts.scss */
 span.span-small {
   font-size: 0.8125rem !important; }
-  /* line 571, ../../resources/assets/sass/material/base/_fonts.scss */
+  /* line 575, ../../resources/assets/sass/material/base/_fonts.scss */
   span.span-small a {
     font-size: 0.8125rem; }
-/* line 575, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 579, ../../resources/assets/sass/material/base/_fonts.scss */
 span.span-xmedium {
   font-size: 0.9375rem -0.0625rem !important; }
-  /* line 577, ../../resources/assets/sass/material/base/_fonts.scss */
+  /* line 581, ../../resources/assets/sass/material/base/_fonts.scss */
   span.span-xmedium a {
     font-size: 0.875rem; }
-/* line 581, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 585, ../../resources/assets/sass/material/base/_fonts.scss */
 span.span-medium {
   font-size: 0.9375rem !important; }
-  /* line 583, ../../resources/assets/sass/material/base/_fonts.scss */
+  /* line 587, ../../resources/assets/sass/material/base/_fonts.scss */
   span.span-medium a {
     font-size: 0.9375rem; }
-/* line 587, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 591, ../../resources/assets/sass/material/base/_fonts.scss */
 span.span-large {
   font-size: 1.0625rem !important; }
-  /* line 589, ../../resources/assets/sass/material/base/_fonts.scss */
+  /* line 593, ../../resources/assets/sass/material/base/_fonts.scss */
   span.span-large a {
     font-size: 1.0625rem; }
-/* line 593, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 597, ../../resources/assets/sass/material/base/_fonts.scss */
 span.span-xlarge {
   font-size: 1.125rem !important; }
-  /* line 595, ../../resources/assets/sass/material/base/_fonts.scss */
+  /* line 599, ../../resources/assets/sass/material/base/_fonts.scss */
   span.span-xlarge a {
     font-size: 1.125rem; }
-/* line 600, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 604, ../../resources/assets/sass/material/base/_fonts.scss */
 span.linear-span {
   display: inline-block;
   line-height: 1.1; }
 
-/* line 609, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 613, ../../resources/assets/sass/material/base/_fonts.scss */
 .label.single {
   display: inline-block;
   font-family: "San Francisco", "Helvetica Neue", Helvetica, Roboto, Arial, sans-serif;
@@ -27526,7 +27530,7 @@ span.linear-span {
   padding-left: 0px;
   margin-top: inherit;
   line-height: 1.3; }
-/* line 618, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 622, ../../resources/assets/sass/material/base/_fonts.scss */
 .label.title {
   display: inline-block;
   font-family: "San Francisco", "Helvetica Neue", Helvetica, Roboto, Arial, sans-serif;

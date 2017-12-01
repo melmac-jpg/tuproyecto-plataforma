@@ -10,13 +10,13 @@
 					<label for="nombre_producto">Nombre de producto</label>
 				</div>
 			</div>
-			<% if(!_.isUndefined(entidad_usuario) && !_.isNull(entidad_usuario)){ %>
+			<% if(!_.isUndefined(seg_codigo_usuario) && !_.isNull(seg_codigo_usuario)){ %>
 				<div class="row">
 					<div class="small-12 columns input-field">
 						<select name="seg_codigo_usuario" class="" data-placeholder="Seleccione una empresa" placeholder="Seleccione una empresa">
 							<option value="" disabled selected>Seleccione una empresa</option>
 							@foreach( App\Entidad::getEntitysList() as $entity)
-								<option value="{{ $entity->key }}" <%- entidad_usuario == '{{ $entity->key }}' ? 'selected': ''%> >{{ $entity->value }}</option>
+								<option value="{{ $entity->key }}" <%- seg_codigo_usuario == '{{ $entity->key }}' ? 'selected': ''%> >{{ $entity->value }}</option>
 							@endforeach
 						</select>
 						<label>Emprendimiento asociado:</label>
@@ -194,7 +194,7 @@
 	<div class="content-summary-product field-for-edit edit-field clearfix" data-edit-template="summary">
 		<ul class="field-and-button-edit align-top no-bullet">
 			<li>
-				<p class="text-summary-product text-md dark-text prepared-to-edit ellipsis"><%- resumen_producto %><%= !resumen_producto.length && owner ? '<span class="edit-no-result text-dmd">Ingresa resumen del producto</span>' : '' %></p>
+				<p class="text-summary-product text-md dark-text prepared-to-edit ellipsis wrap-text"><%- resumen_producto %><%= !resumen_producto.length && owner ? '<span class="edit-no-result text-dmd">Ingresa resumen del producto</span>' : '' %></p>
 			</li>
 			<li class="has-image">
 				<button class="edit-field-button btn-clean-margin"><i class="mdi mdi-pencil"></i></button>
@@ -281,7 +281,7 @@
 	<button class="edit-field-button edit-field right" data-edit-template="infodescription"><i class="mdi mdi-pencil"></i></button>
 
 	<div class="content-description-product field-for-edit edit-field clearfix" data-edit-template="infodescription">
-		<div class="prepared-to-edit text-md"><%= window.Misc.stripTags(descripcion_producto) ? descripcion_producto : '' %><%= !window.Misc.stripTags(descripcion_producto) && owner ? '<span class="edit-no-result text-dmd">Agrega una descripción...</span>' : '' %></div>
+		<div class="prepared-to-edit text-md wrap-text"><%= window.Misc.stripTags(descripcion_producto) ? descripcion_producto : '' %><%= !window.Misc.stripTags(descripcion_producto) && owner ? '<span class="edit-no-result text-dmd">Agrega una descripción...</span>' : '' %></div>
 	</div>
 	<div class="field-editing">
 		{{-- Render template edit form--}}

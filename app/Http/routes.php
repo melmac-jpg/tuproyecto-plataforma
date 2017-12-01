@@ -362,7 +362,7 @@ Route::group(['prefix' => 'marketplace'], function()
 
 	Route::get('{tab}', ['as' => 'marketplace.tab', 'uses' => 'ProductoController@index'])->where('tab', 'favoritos|misproductos');
 });
-Route::resource('marketplace', 'ProductoController', ['only' => ['index','create','store','show','update','destroy']]);
+Route::resource('marketplace', 'ProductoController', ['except' => ['edit']]);
 
 /*
 | Prefix Evaluador

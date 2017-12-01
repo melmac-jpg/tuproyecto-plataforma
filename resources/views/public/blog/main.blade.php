@@ -207,7 +207,7 @@
 																</li>
 																<li class="text-center">
 																	<a href="http://www.linkedin.com/shareArticle?mini=true&url=<%= window.Misc.urlFull( Route.route('blog.categoria.articulo', {'category': url_tipo_contenido, 'article': url_contenido }) ) %>&title=<%- nombre_contenido %>&source=DOMAIN" title="Compartir en linkedin" class="tp_linkedin_share">
-																		<i class="mdi mdi-l<h3 class="article-title bold-header">inkedin mdi-21 linkedin"></i>
+																		<i class="mdi mdi-linkedin mdi-21 linkedin"></i>
 																	</a>
 																	{{-- <script type="IN/Share" data-url="<%= window.Misc.urlFull( Route.route('blog.categoria.articulo', {'category': url_tipo_contenido, 'article': url_contenido }) ) %>" data-counter="top"><%= "<"+"/script>" %> --}}
 																</li>
@@ -301,7 +301,7 @@
 										@if (Auth::check())
 											{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-discussion-article') ) !!}
 												<div class="textarea-post-discussion clearfix">
-													<textarea placeholder="Comenta aquí" required="required" name="texto_discucion" id="texto_discucion" pattern="max_char_textarea" class="materialize-textarea validate"></textarea>
+													<textarea placeholder="Comenta aquí" required="required" name="texto_discucion" id="texto_discucion" class="materialize-textarea validate"></textarea>
 													<label for="texto_discucion" data-error="El campo esta vació o tiene muy pocos caracteres"></label>
 													<button class="right button tiny sky-blue radius btn-shadow btn-lowerc" type="submit">Comentar</button>
 												</div>
@@ -467,7 +467,7 @@
 	<script type="text/template" id="info-description-article-tpl">
 		<button class="edit-field-button edit-field right" data-edit-template="infodescription"><i class="mdi mdi-pencil"></i></button>
 
-		<div class="content-description-article field-for-edit edit-field clearfix" data-edit-template="infodescription">
+		<div class="content-description-article field-for-edit edit-field clearfix wrap-text" data-edit-template="infodescription">
 			<div class="prepared-to-edit text-md"><%= window.Misc.stripTags(texto_contenido) ? texto_contenido : '' %><%= !window.Misc.stripTags(texto_contenido) && owner ? '<span class="edit-no-result text-dmd">Agrega un contenido</span>' : '' %></div>
 		</div>
 		<div class="field-editing">

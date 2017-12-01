@@ -223,13 +223,13 @@ class AcuerdoController extends Controller
 			abort(404);
 		}
 
-		$seller = Usuario::getEntitysUser($purchase->seg_codigo_usuario);
-		if(!$seller instanceof Usuario){
+		$product = Producto::find($purchase->codigo_producto);
+		if(!$product instanceof Producto) {
 			abort(404);
 		}
 
-		$product = Producto::find($purchase->codigo_producto);
-		if(!$product instanceof Producto) {
+		$seller = Usuario::find($product->seg_codigo_usuario);
+		if(!$seller instanceof Usuario){
 			abort(404);
 		}
 

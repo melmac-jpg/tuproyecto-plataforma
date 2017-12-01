@@ -46,8 +46,7 @@ class CanalUsuarioController extends Controller
 			try {
 				$returnChannel = null;
 				// User institution
-				$userInstitution = UsuarioInstitucion::getUserInstitution(Auth::user()->codigo_usuario);
-
+				$userInstitution = Auth::user()->institucion;
 				$channels = Canal::getChannels();
 				foreach ($channels as $channel) {
 					if($request->has("channel_$channel->codigo_canal")) {
@@ -97,7 +96,7 @@ class CanalUsuarioController extends Controller
 	 */
 	public function edit($id)
 	{
-		//
+		// 
 	}
 
 	/**
@@ -109,7 +108,26 @@ class CanalUsuarioController extends Controller
 	 */
 	public function update(Request $request, $id)
 	{
-		//
+		if($request->ajax()) {
+			DB::beginTransaction();
+			try {
+				$channeluser = CanalUsuario::where('codigo_usuario_institucion', Auth::user()->institucion->codigo_usuario_institucion)->where('codigo_canal', $id)->first();
+				if($channeluser instanceof CanalUsuario) {
+					$channeluser->codigo_estado = Estado::getState('inactive');
+					$channeluser->save();
+				}
+
+				// Commit Transaction
+				DB::commit();
+				return response()->json(['success' => true, 'codigo_canal' => $channeluser->codigo_canal]);
+			}catch(\Exception $e){
+				DB::rollback();
+				Log::error(sprintf('%s:%s', 'CanalUsuarioController update', $e->getMessage()));
+				return response()->json(['success' => false, 'errors' => trans('app.exception')]);
+			}
+
+		}
+		abort(404);
 	}
 
 	/**

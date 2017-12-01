@@ -128583,14 +128583,6 @@ var actionCreators = {
             }, { canalusuario: canalusuario }));
 
             return promise;
-            // return promise.then(resp => {
-
-            //     if(resp.data.success) {
-            //         return dispatch(actionCreators.showByChannel(channel.channels.find(ch => (
-            //             ch.codigoCanal === canalusuario
-            //         )).urlCanal));
-            //     }
-            // });
         };
     }
 };
