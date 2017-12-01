@@ -87,7 +87,7 @@
 								<img src="http://static.tuproyecto.com/images/institutions/coomeva/coomeva-member-benefits-networking.jpg" alt="">
 								<div class="coomeva-support-inner-box networking">
 									<h5 class="coomeva-support-title white-text title-medium">Networking</h5>
-									<p class="coomeva-support-text text-paragraph-large white-text">Participa en redes que te permitan acceder a contactos profesionales, laborales y empresariales.</p>
+									<p class="coomeva-support-text text-paragraph-large white-text">Participa en redes que te permiten acceder a contactos profesionales, laborales y empresariales.</p>
 								</div>
 							</div>
 						</div>
@@ -98,7 +98,7 @@
 								<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/coomeva/coomeva-member-benefits-offer.jpg" alt="">
 								<div class="coomeva-support-inner-box offer">
 									<h5 class="coomeva-support-title white-text title-medium">Ofertas especializadas</h5>
-									<p class="coomeva-support-text text-paragraph-large white-text">Accede a productos y servicios de acuerdo a tu ocupación y/o profesionales.</p>
+									<p class="coomeva-support-text text-paragraph-large white-text">Accede a productos y servicios de acuerdo a tu ocupación y/o profesión.</p>
 								</div>
 							</div>
 
@@ -260,7 +260,7 @@
 													</h5>
 												</div>
 												<div class="bottom-item-list text-center">
-													<a href="{{ URL::route('blog.categoria.articulo', [$article->url_tipo_contenido, $article->url_contenido]) }}" class="button tiny radius button-inst-secondary">Ver más</a>
+													<a href="{{ URL::route('blog.categoria.articulo', array($article->url_tipo_contenido, $article->url_contenido)) }}" title="{{ $article->nombre_contenido }}" class="button tiny radius button-inst-secondary">Ver más</a>
 												</div>
 											</div>
 										</li>

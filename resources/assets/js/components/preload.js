@@ -1,6 +1,5 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
-import { findDOMNode } from 'react-dom';
 import $ from 'jquery';
 // import ProcessImage from 'react-imgpro';
 
@@ -13,6 +12,14 @@ class Preload extends Component {
         this.PreloadComp = typeof preload === 'function' ? preload() : preload;
     }
 
+    // componentWillReceiveProps(nextProps) {
+    //     this.PreloadComp = typeof nextProps.preload === 'function' ? nextProps.preload() : nextProps.preload;
+
+    //     if(this.PreloadComp) {
+    //         this.forceUpdate();
+    //     }
+    // }
+
     componentDidMount() {
         const PreloadComp = this.PreloadComp;
 
@@ -20,11 +27,12 @@ class Preload extends Component {
             $(this.preloadRef).html(PreloadComp.s.node);
         }
     }
+
     componentWillUnmount() {
         const PreloadComp = this.PreloadComp;
 
         if( PreloadComp.s && $(PreloadComp.s.node).length ) {
-            $(PreloadComp).remove();
+            $(PreloadComp.s.node).remove();
             PreloadComp.stop();
         }
     }
@@ -34,19 +42,15 @@ class Preload extends Component {
     }
 
     render() {
-        const { className, image, width, height, ...props } = this.props;
+        const { className, image, width, height, preload, ...props } = this.props;
         const PreloadComp = this.PreloadComp;
 
         return (
             <div className={`preloader-shape ${className}`} ref={node => { this.preloadRef = node; }} {...props}>
-                { !PreloadComp &&
-                  image &&
-                  (<img src={image} />
-                    // <ProcessImage
-                    //     image={image}
-                    //     resize={{ width: width, height: height }}
-                    // />
-                  )
+                { image ?
+                  <img src={image} />
+                  :
+                  null
                 }
             </div>
         );

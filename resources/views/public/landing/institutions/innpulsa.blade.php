@@ -7,8 +7,6 @@
 				<img class="aldeainnpulsa-logo-banner" src="http://static.tuproyecto.com/images/landing/innpulsa/aldeainnpulsa-logo-banner.png" alt="">
 				<h1 class="banner-intro-text-title">¡Bienvenidos a <b>Aldea!</b></h1>
 				<h4 class="banner-intro-text paragraph-hpadding-both">Emprendamos juntos una aventura que nos conecte. en <b>INNpulsa Colombia</b> nos transformamos y nos enfocamos en ustedes: emprendedores innovadores que quieren crecer sin parar y empresas que piensan y actúan en grande</h4>
-
-
 				<div class="mobile-8 mobile-centered small-5 small-centered tablet-3 medium-centered columns">
 					<ul class="mobile-block-grid-3 aldeainnpulsa-banner-social-list mobile-text-center tablet-text-center">
 						<li>
@@ -28,50 +26,34 @@
 						</li>
 					</ul>
 				</div>
-
 			</div>
 		</div>
 	</figure>
 </section>
-
 {{-- about subscribe --}}
 <section id="innpulsa-about-subscribe" class="block-vpadding-top">
-
 		<div class="row collapse">
 			<div class="small-12 tablet-6 medium-6 columns">
-
 				<div class="innpulsa-about-left">
-
 					<h4 class="innpulsa-about-subscribe-title">¿Qué es <b>Aldea?</b></h4>
-
 					<p class="innpulsa-about-subscribe-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec pretium turpis nunc, et bibendum arcu dignissim sed</p>
-
 					<div class="flex-video widescreen vimeo radius ">
 						<iframe width="516" height="314" src="https://www.youtube.com/embed/B98i7XmprPs" frameborder="0" allowfullscreen></iframe>
 					</div>
-
-					<a target="_blank" href="#" class="button innpulsa-about-subscribe-button small radius">CONOCER MÁS</a>
+					<a target="_blank" href="#" class="innpulsa-about-subscribe-button button small btn-shadow radius btn-resetc">Conocer más</a>
 				</div>
-
 			</div>
 			<div class="small-12 tablet-6 medium-6 columns">
-
 				<div class="innpulsa-about-right">
-
 					<h4 class="innpulsa-about-subscribe-title">Inscríbete en nuestra convocatoria</h4>
-
 					<p class="innpulsa-about-subscribe-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec pretium turpis nunc, et bibendum arcu dignissim sed</p>
-
 					<div class="flex-video widescreen vimeo radius ">
 						<iframe width="516" height="314" src="https://www.youtube.com/embed/B98i7XmprPs" frameborder="0" allowfullscreen></iframe>
 					</div>
 				</div>
-
 			</div>
 		</div>
-
 </section>
-
 {{-- aldea innpulsa beneficios --}}
 <section id="innpulsa-aldea-benefits">
 	<div class="row full-width collapse col-equal-height">
@@ -81,7 +63,6 @@
 				<p class="innpulsa-aldea-benefits-text white-text">El programa de Aldea permite que empresarios y emprendedores crezcan constantemente a partir de:</p>
 			</div>
 		</div>
-
 		<div class="small-12 small-8 columns">
 			<ul class="mobile-block-grid-1 medium-block-grid-2 innpulsa-benefits-list">
 				<li>
@@ -155,9 +136,6 @@
 		</div>
 	</div>
 </section>
-
-
-
 
 {{-- Stages --}}
 <section id="innpulsa-stages" class="block-vpadding-both section-land">
@@ -281,10 +259,8 @@
 		</div>
 	</div>
 </section>
-
 {{-- emprendimientos --}}
 <section id="innpulsa-successful-projects" class="section-land projects-land block-vpadding-both">
-
 	<div class="row">
         <div class="small-12 columns">
         	<div class="text-center paragraph-vpadding-both">
@@ -292,15 +268,11 @@
 			</div>
         </div>
     </div>
-
 	<div class="row">
 		<div class="mobile-12 columns">
-
 			<div class="block-vpadding-bottom">
-
 				<div class="content-data-list">
 					<ul class="mobile-block-grid-1 small-block-grid-2 tablet-block-grid-4 large-block-grid-5 slick-feature-projects slick-browse browse-list-mask list-projects-land">
-
 						<li class="item-projects item-carousel">
 							<div class="item-wrap-list radius projects-item-land">
 								<div class="top-item-list projects-image-land no-border">
@@ -315,7 +287,6 @@
 								</div>
 							</div>
 						</li>
-
 						<li class="item-projects item-carousel">
 							<div class="item-wrap-list radius projects-item-land">
 								<div class="top-item-list projects-image-land no-border">
@@ -330,7 +301,6 @@
 								</div>
 							</div>
 						</li>
-
 						<li class="item-projects item-carousel">
 							<div class="item-wrap-list radius projects-item-land">
 								<div class="top-item-list projects-image-land no-border">
@@ -345,7 +315,6 @@
 								</div>
 							</div>
 						</li>
-
 						<li class="item-projects item-carousel">
 							<div class="item-wrap-list radius projects-item-land">
 								<div class="top-item-list projects-image-land no-border">
@@ -360,7 +329,6 @@
 								</div>
 							</div>
 						</li>
-
 						<li class="item-projects item-carousel">
 							<div class="item-wrap-list radius projects-item-land">
 								<div class="top-item-list projects-image-land no-border">
@@ -375,61 +343,13 @@
 								</div>
 							</div>
 						</li>
-
 					</ul>
-
-					<a target="_blank" href="#" class="innpulsa-projects-button button small btn-shadow radius btn-resetc">Ver todos los cursos</a>
-
+					<a target="_blank" href="http://innpulsa.tuproyecto.co/blog" class="innpulsa-projects-button button small btn-shadow radius btn-resetc">Ver todos los casos</a>
 				</div>
-
 			</div>
 		</div>
 	</div>
-
 </section>
-
-
-<!-- stats -->
-<section id="innpulsa-stats" class="section-land block-vpadding-both">
-	<div class="text-center paragraph-vpadding-both">
-		<h2 class="title-section-land">Resultados de Aldea</h2>
-	</div>
-	<div class="row">
-		<div class="small-12 columns">
-			<ul class="mobile-block-grid-1 tablet-block-grid-2 medium-block-grid-4">
-				<li>
-					<div class="text-center innpulsa-stats-boxes">
-						<img src="http://static.tuproyecto.com/images/landing/innpulsa/aldea-stats-icon-penfile.png" alt="">
-						<label class="stats-number">589</label>
-						<h5 class="title-small stats-numbers-title">Proyectos<br> beneficiados</h5>
-					</div>
-				</li>
-				<li>
-					<div class="text-center innpulsa-stats-boxes">
-						<img src="http://static.tuproyecto.com/images/landing/innpulsa/aldea-stats-icon-charts.png" alt="">
-						<label class="stats-number">4049</label>
-						<h5 class="title-small stats-numbers-title">Empresas<br> beneficiadas</h5>
-					</div>
-				</li>
-				<li>
-					<div class="text-center innpulsa-stats-boxes">
-						<img src="http://static.tuproyecto.com/images/landing/innpulsa/aldea-stats-icon-handcoin.png" alt="">
-						<label class="stats-number">$5.582</label>
-						<h5 class="title-small stats-numbers-title">Recursos<br> entregados</h5>
-					</div>
-				</li>
-				<li>
-					<div class="text-center innpulsa-stats-boxes">
-						<img src="http://static.tuproyecto.com/images/landing/innpulsa/aldea-stats-icon-profile.png" alt="">
-						<label class="stats-number">1248</label>
-						<h5 class="title-small stats-numbers-title">Empleos<br> generados</h5>
-					</div>
-				</li>
-			</ul>
-		</div>
-	</div>
-</section>
-
 {{--
 	HTML::macro('sumthin', function()
 	{
@@ -3698,20 +3618,17 @@
 
 {{-- Blog --}}
 <section id="innpulsa-blog" class="section-land news-land block-vpadding-both">
-
 	<div class="row">
         <div class="small-12 columns">
             <h2 id="title-section" class="title-section-land text-center">Blog Aldea</h2>
         </div>
     </div>
-
 	<div class="row">
 		<div class="mobile-12 columns">
 
 			<div class="block-vpadding-bottom">
 				<div class="content-data-list">
 					<ul class="mobile-block-grid-1 small-block-grid-2 tablet-block-grid-4 large-block-grid-5 slick-news slick-browse browse-list-mask list-news-land">
-
 						<li class="item-news item-carousel">
 							<div class="item-wrap-list radius news-item-land">
 								<div class="top-item-list news-image-land no-border">
@@ -3726,7 +3643,6 @@
 								</div>
 							</div>
 						</li>
-
 						<li class="item-news item-carousel">
 							<div class="item-wrap-list radius news-item-land">
 								<div class="top-item-list news-image-land no-border">
@@ -3741,7 +3657,6 @@
 								</div>
 							</div>
 						</li>
-
 						<li class="item-news item-carousel">
 							<div class="item-wrap-list radius news-item-land">
 								<div class="top-item-list news-image-land no-border">
@@ -3756,7 +3671,6 @@
 								</div>
 							</div>
 						</li>
-
 						<li class="item-news item-carousel">
 							<div class="item-wrap-list radius news-item-land">
 								<div class="top-item-list news-image-land no-border">
@@ -3771,7 +3685,6 @@
 								</div>
 							</div>
 						</li>
-
 						<li class="item-news item-carousel">
 							<div class="item-wrap-list radius news-item-land">
 								<div class="top-item-list news-image-land no-border">
@@ -3786,16 +3699,52 @@
 								</div>
 							</div>
 						</li>
-
 					</ul>
-
 					<a target="_blank" href="#" class="innpulsa-blog-button button small btn-shadow radius btn-resetc">Ver todos los cursos</a>
-
 				</div>
 			</div>
 		</div>
 	</div>
-
+</section>
+<!-- stats -->
+<section id="innpulsa-stats" class="section-land block-vpadding-both">
+	<div class="text-center paragraph-vpadding-both">
+		<h2 class="title-section-land">Resultados de Aldea</h2>
+	</div>
+	<div class="row">
+		<div class="small-12 columns">
+			<ul class="mobile-block-grid-1 tablet-block-grid-2 medium-block-grid-4">
+				<li>
+					<div class="text-center innpulsa-stats-boxes">
+						<img src="http://static.tuproyecto.com/images/landing/innpulsa/aldea-stats-icon-penfile.png" alt="">
+						<label class="stats-number">589</label>
+						<h5 class="title-small stats-numbers-title">Proyectos<br> beneficiados</h5>
+					</div>
+				</li>
+				<li>
+					<div class="text-center innpulsa-stats-boxes">
+						<img src="http://static.tuproyecto.com/images/landing/innpulsa/aldea-stats-icon-charts.png" alt="">
+						<label class="stats-number">4049</label>
+						<h5 class="title-small stats-numbers-title">Empresas<br> beneficiadas</h5>
+					</div>
+				</li>
+				<li>
+					<div class="text-center innpulsa-stats-boxes">
+						<img src="http://static.tuproyecto.com/images/landing/innpulsa/aldea-stats-icon-handcoin.png" alt="">
+						<label class="stats-number">$5.582</label>
+						<h5 class="title-small stats-numbers-title">Recursos<br> entregados</h5>
+					</div>
+				</li>
+				<li>
+					<div class="text-center innpulsa-stats-boxes">
+						<img src="http://static.tuproyecto.com/images/landing/innpulsa/aldea-stats-icon-profile.png" alt="">
+						<label class="stats-number">1248</label>
+						<h5 class="title-small stats-numbers-title">Empleos<br> generados</h5>
+					</div>
+				</li>
+			</ul>
+		</div>
+	</div>
 </section>
 
 

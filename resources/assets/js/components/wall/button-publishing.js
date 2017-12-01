@@ -1,10 +1,13 @@
 // resources/assets/js/components/wall/button-publishing.js
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
+import { bindActionCreators } from 'redux';
 import { connect } from 'react-redux';
+import { actionCreators } from '../../stores/wall';
 import { strToNickname, imageDefault } from '../../helpers/misc';
 import { thumbs } from '../../helpers/states';
 import { Link } from 'react-router-dom';
+import axios from 'axios';
 
 class ButtonPublishing extends Component {
     constructor(props) {
@@ -21,38 +24,58 @@ class ButtonPublishing extends Component {
         }
     }
 
+    componentWillUnmount() {
+        if( ({}).hasOwnProperty.call($.fn, 'foundation') ) {
+            $(document).foundation('dropdown', 'off');
+            $(document).foundation('tooltip', 'off');
+        }
+    }
+
     handleUnsubscribe(e) {
         e.preventDefault();
+        const { channels, channelUrl, unsubscribeChannel } = this.props;
+        const currentChannel = channels.find(ch => ch.urlCanal === channelUrl);
+
+        unsubscribeChannel(currentChannel && currentChannel.codigoCanal);
     }
 
     render() {
-        const {match, hasChannel, ownerData, channels, channelUrl } = this.props;
-        const currentChannel = channels.find(ch => ch.urlCanal === channelUrl );
+        const { match, hasChannel, ownerData, channels, channelUrl } = this.props;
+        const currentChannel = channels.find(ch => ch.urlCanal === channelUrl);
 
         return(
             <div id="panel-wall-publishing" className="panel-content radius">
                 <h5 className="dark-text bold-header">{ strToNickname( currentChannel ? currentChannel.nombreCanal : 'General', '#') }</h5>
-                <ul className="list-icons-browse text-sm gray-light-text">
-                    <li>
-                        <a data-dropdown={`drop-opts-comunity-user`} aria-controls={`drop-opts-comunity-user`} data-options="is_hover:true" className="is-hovered">
-                            <i className="mdi mdi-settings mdi-18"></i>
-                        </a>
-                        <ul id="drop-opts-comunity-user" data-dropdown-content className="opts-action-dropdown radius no-arrow text-md" aria-hidden="true">
+
+                { currentChannel && !currentChannel.canalAbierto &&
+                    (<div>
+                        <ul className="list-icons-browse text-sm gray-light-text">
                             <li>
-                                <a href="#" onClick={this.handleUnsubscribe}>Abandonar canal <i className="mdi mdi-account-off mdi-24 vcenter"></i></a>
+                                <a data-dropdown={`drop-opts-comunity-user`} aria-controls={`drop-opts-comunity-user`} data-options="is_hover:true" className="is-hovered">
+                                    <i className="mdi mdi-settings mdi-18"></i>
+                                </a>
+                                <ul id="drop-opts-comunity-user" data-dropdown-content className="opts-action-dropdown radius no-arrow text-md" aria-hidden="true">
+                                    <li>
+                                        <a href="#" onClick={this.handleUnsubscribe}>Abandonar canal <i className="mdi mdi-account-off mdi-24 vcenter"></i></a>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li className="vdivider"><span className="vertical-separator"></span></li>
+                            <li>
+                                <span data-tooltip aria-haspopup="true" className="linear-span radius tip-top vtop-text" title="Usuarios inscritos al canal">
+                                    <i className="mdi mdi-account mdi-18 vcenter"></i>
+                                    <span className="text-sm normal-text gray-dark-text vcenter-text">{ (currentChannel && currentChannel.contadorInscritos) || 0 }</span>
+                                </span>
                             </li>
                         </ul>
-                    </li>
-                    <li className="vdivider"><span className="vertical-separator"></span></li>
-                    <li>
-                        <span data-tooltip aria-haspopup="true" className="linear-span radius tip-top" title="Usuarios inscritos al canal">
-                            <i className="mdi mdi-account mdi-18"></i>
-                        </span>
-                    </li>
-                </ul>
-                <p className="text-md gray-dark-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent volutpat est blandit, rhoncus odio et, vehicula elit. In ipsum nisi, vulputate non bibendum at, malesuada vel arcu. Quisque condimentum massa quis molestie pellentesque.</p>
+                        { currentChannel &&
+                            currentChannel.descripcionCanal &&
+                            <p className="text-md gray-dark-text">{ currentChannel.descripcionCanal }</p>
+                        }
 
-                <hr style={{ margin: '15px 0' }} />
+                        <hr style={{ margin: '10px 0' }} />
+                    </div>)
+                }
 
                 <Link to={{
                     pathname: `${match.url}${hasChannel ? '' : '/general'}/create`,
@@ -92,5 +115,8 @@ const mapStateToProps = state => ({
     ownerData: state.session.user,
     channels: state.channel.channels
 });
+const mapDispatchToProps = dispatch => bindActionCreators({
+    unsubscribeChannel: actionCreators.unsubscribeChannel
+}, dispatch);
 
-export default connect(mapStateToProps)(ButtonPublishing)
+export default connect(mapStateToProps, mapDispatchToProps)(ButtonPublishing)

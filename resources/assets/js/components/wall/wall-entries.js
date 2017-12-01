@@ -6,7 +6,7 @@ import { connect } from 'react-redux';
 import { Route, withRouter, Switch } from 'react-router-dom';
 import { actionCreators, LIST_ID as listIdWall } from '../../stores/wall';
 import { decorators, currentQuery } from '@orange-marmalade/paginate-this';
-import { isEqual, range } from 'lodash';
+import { range } from 'lodash';
 import NoSSR from 'react-no-ssr';
 import { thumbs } from '../../helpers/states';
 import { loadSVGEntryAnimation } from '../../init-app';
@@ -48,6 +48,7 @@ class WallEntries extends Component {
 
         // initial state
         this.state = {
+            channelLocation: props.location,
             ids: props.results.map(r => r.codigoMuro)
         };
 
@@ -67,7 +68,7 @@ class WallEntries extends Component {
 
     componentWillReceiveProps(nextProps) {
         const { location:locationNext, history:historyNext } = nextProps;
-        const { showByChannel } = this.props;
+        const { location, showByChannel } = this.props;
 
         if(this.props.results !== nextProps.results) {
             this.setState({
@@ -76,13 +77,16 @@ class WallEntries extends Component {
         }
 
         if(
-            this.props.location !== nextProps.location &&
+            location !== locationNext &&
             historyNext.action !== 'POP' &&
             locationNext.state &&
-            ({}).hasOwnProperty.call(locationNext.state, 'channel') &&
-            this.passChannelPrivacity(locationNext)
+            ({}).hasOwnProperty.call(locationNext.state, 'channel')
         ) {
-            showByChannel(locationNext.state && locationNext.state.channel, 100);
+            this.setState({ channelLocation: locationNext }, () => {
+                if( this.passChannelPrivacity() ) {
+                    showByChannel(locationNext.state && locationNext.state.channel, 100);
+                }
+            });
         }
     }
 
@@ -94,47 +98,52 @@ class WallEntries extends Component {
             isAdding !== nextProps.isAdding);
     }
 
-    passChannelPrivacity(location) {
+    passChannelPrivacity() {
+        const channelLocation = this.state.channelLocation;
         const { ownerData, channels } = this.props;
 
-        const stateChannel = location.state && location.state.channel;
-        const stateCodChannel = location.state && location.state.codChannel;
-        const evalChannelPrivacity = ch => (ch.codigoCanal === stateCodChannel && ch.canalAbierto);
+        const stateChannel = channelLocation.state && channelLocation.state.channel;
+        const stateCodChannel = channelLocation.state && channelLocation.state.codChannel;
+        const evalChannelPrivacity = ch => ((ch.urlCanal === stateChannel) && ch.canalAbierto);
 
         return !!(
             channels.findIndex(evalChannelPrivacity) !== -1 ||
             ownerData.channels.indexOf(stateCodChannel) !== -1 ||
             stateChannel === '' ||
             stateChannel === 'general' ||
-            stateChannel === undefined
+            typeof channelLocation.state === 'undefined'
         );
     }
 
     render() {
-        const { match, location, listId, isLoading, isAdding, isStale, pageQuery } = this.props;
+        const { match, location, listId, isLoading, isAdding, pageQuery } = this.props;
 
         return (
             <div id="wrapper-wall-entries">
                 {/* Render forms for create posts */}
                 <Route path={`${match.url}/:channel?`} render={props => (
-                    <Publishing passPrivacity={this.passChannelPrivacity} {...props} />
+                    <Publishing passPrivacity={this.passChannelPrivacity()} {...props} />
                 )} />
                 {/* Render all filtered posts */}
                 <NoSSR onSSR={ <WrapPreload count={4} /> }>
                     <section className="wrap-publishied-entries">
                         { !isLoading &&
                             !isAdding &&
-                                this.passChannelPrivacity(location) &&
+                                this.passChannelPrivacity() &&
                                     <NoResults hasResults={!!this.state.ids.length} message={`No hay entradas para este canal`} />
                         }
                         { isAdding && renderPreload(1) }
-                        { this.passChannelPrivacity(location) ?
+                        { this.passChannelPrivacity() ?
                             this.state.ids.map(renderEntries(listId))
                             :
                             null
                         }
-                        { (isLoading || isStale) && renderPreload(4) }
-                        <LoadMoreBound listId={listId} isLoading={isLoading} />
+                        { isLoading && renderPreload(4) }
+                        { this.passChannelPrivacity() ?
+                            <LoadMoreBound listId={listId} isLoading={isLoading} />
+                            :
+                            null
+                        }
                     </section>
                 </NoSSR>
             </div>
@@ -146,7 +155,6 @@ WallEntries.propTypes = {
     pageActions: PropTypes.object.isRequired,
     isLoading: PropTypes.bool.isRequired,
     isAdding: PropTypes.bool.isRequired,
-    isStale: PropTypes.bool.isRequired,
     pageQuery: PropTypes.object.isRequired,
     initPagination: PropTypes.func.isRequired,
     showByChannel: PropTypes.func.isRequired,
@@ -163,14 +171,12 @@ WallEntries.propTypes = {
 WallEntries.defaultProps = {
     isLoading: false,
     isAdding: false,
-    isStale: false,
     results: [],
     listId: ''
 };
 
 const mapStateToProps = state => ({
     isAdding: state.recipeEntries.get('isAdding'),
-    isStale: state.recipeEntries.get('stale'),
     pageQuery: currentQuery(state.recipeEntries, listIdWall).query,
     ownerData: state.session.user,
     channels: state.channel.channels

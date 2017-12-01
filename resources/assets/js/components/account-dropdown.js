@@ -17,7 +17,15 @@ class AccountDropdown extends Component {
     }
 
     componentDidMount() {
-        $(document).foundation('dropdown', 'reflow');
+        if( ({}).hasOwnProperty.call($.fn, 'foundation') ) {
+            $(document).foundation('dropdown', 'reflow');
+        }
+    }
+
+    componentWillUnmount() {
+        if( ({}).hasOwnProperty.call($.fn, 'foundation') ) {
+            // $(document).foundation('dropdown', 'off');
+        }
     }
 
     render () {

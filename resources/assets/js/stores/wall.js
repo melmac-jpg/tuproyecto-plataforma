@@ -23,7 +23,10 @@ export const actionTypes = {
     CREATE_ENTRY_FAILURE: '@@wall/CREATE_ENTRY_FAILURE',
     SUBSCRIBE_CHANNEL_REQUEST: '@@wall/SUBSCRIBE_CHANNEL_REQUEST',
     SUBSCRIBE_CHANNEL_SUCCESS: '@@wall/SUBSCRIBE_CHANNEL_SUCCESS',
-    SUBSCRIBE_CHANNEL_FAILURE: '@@wall/SUBSCRIBE_CHANNEL_FAILURE'
+    SUBSCRIBE_CHANNEL_FAILURE: '@@wall/SUBSCRIBE_CHANNEL_FAILURE',
+    UNSUBSCRIBE_CHANNEL_REQUEST: '@@wall/UNSUBSCRIBE_CHANNEL_REQUEST',
+    UNSUBSCRIBE_CHANNEL_SUCCESS: '@@wall/UNSUBSCRIBE_CHANNEL_SUCCESS',
+    UNSUBSCRIBE_CHANNEL_FAILURE: '@@wall/UNSUBSCRIBE_CHANNEL_FAILURE'
 };
 
 // ---------------
@@ -84,10 +87,26 @@ const subscribeChannel = (data={}, params = {}) => {
     return {
         [CALL_API]: {
             types: [SUBSCRIBE_CHANNEL_REQUEST, SUBSCRIBE_CHANNEL_SUCCESS, SUBSCRIBE_CHANNEL_FAILURE],
-            endpoint: laroute.route('comunidad.canalusuario.store', {...params}),
+            endpoint: laroute.route(`comunidad.canalusuario.store`, {...params}),
             data: restData,
             meta: {
                 method: 'post',
+                csrftoken
+            }
+        }
+    }
+};
+const { UNSUBSCRIBE_CHANNEL_REQUEST, UNSUBSCRIBE_CHANNEL_SUCCESS, UNSUBSCRIBE_CHANNEL_FAILURE } = actionTypes;
+const unsubscribeChannel = (data={}, params = {}) => {
+    const { csrftoken, ...restData } = data;
+
+    return {
+        [CALL_API]: {
+            types: [UNSUBSCRIBE_CHANNEL_REQUEST, UNSUBSCRIBE_CHANNEL_SUCCESS, UNSUBSCRIBE_CHANNEL_FAILURE],
+            endpoint: laroute.route(`comunidad.canalusuario.update`, {...params}),
+            data: restData,
+            meta: {
+                method: 'patch',
                 csrftoken
             }
         }
@@ -178,6 +197,27 @@ export const actionCreators = {
                 )).urlCanal));
             }
         });
+    },
+    unsubscribeChannel: (canalusuario) => (dispatch, getState) => {
+        const { session, channel } = getState();
+
+        const promise = dispatch(unsubscribeChannel(
+            {
+                'csrftoken': session.csrftoken,
+                '_token': session.csrftoken
+            },
+            { canalusuario }
+        ));
+
+        return promise;
+        // return promise.then(resp => {
+
+        //     if(resp.data.success) {
+        //         return dispatch(actionCreators.showByChannel(channel.channels.find(ch => (
+        //             ch.codigoCanal === canalusuario
+        //         )).urlCanal));
+        //     }
+        // });
     }
 };
 

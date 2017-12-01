@@ -69,12 +69,16 @@ class ChannelsFilter extends Component {
                 <h6 className="title-panel white-bg lighter-header clean-bottom text-sm gray-base-text">Canales</h6>
                 <ul className="side-navigation" data-collapsible="expandable">
                     <ItemNavLink
+                        key={0}
                         to={{
                             pathname: `/comunidad`,
-                            state: { channel: '' }
+                            state: {
+                                channel: '',
+                                codChannel: ''
+                            }
                         }}
-                        label={`General`}
                         exact
+                        label={`General`}
                         iconClass={`mdi mdi-pound gray-light mdi-14 gutter-right`}
                     />
                     {

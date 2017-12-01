@@ -14,7 +14,7 @@
 // =========================
 // 01. Forms general styles
 // =========================
-// Overwrite styles for foundation
+// Overwrite styles of foundation
 @if $include-html-form-classes {
 	form {
 		$form-small-text: #7f8080 !default;
@@ -451,7 +451,12 @@ form {
 	}
 
 	// style for fields
-	input, textarea, select {
+	input:not([type]),
+	input[type],
+	textarea,
+	textarea.materialize-textarea,
+	select
+	{
 		vertical-align: bottom;
 
 		&:focus {

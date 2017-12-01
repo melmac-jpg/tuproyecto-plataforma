@@ -64,7 +64,7 @@ Route::group(['middleware' => 'auth'], function()
 	Route::group(['prefix' => 'comunidad'], function()
 	{
 		Route::resource('comentario', 'ComentarioMuroController', ['only' => ['index','store']]);
-		Route::resource('canalusuario', 'CanalUsuarioController', ['only' => ['index','store']]);
+		Route::resource('canalusuario', 'CanalUsuarioController', ['only' => ['index','store','update']]);
 	});
 	Route::resource('comunidad', 'MuroController', ['only' => ['index','store','destroy', 'show']]);
 
@@ -496,6 +496,7 @@ Route::group(['prefix' => 'api'], function() {
 	Route::resource('curso', 'Api\CursoController', ['only' => ['index']]);
 	Route::resource('blog', 'Api\BlogController', ['only' => ['index']]);
 	Route::resource('evento', 'Api\EventoController', ['only' => ['index']]);
+	Route::resource('foro', 'Api\ForoController', ['only' => ['index']]);
 });
 
 /*
