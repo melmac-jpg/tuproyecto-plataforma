@@ -133,8 +133,21 @@
 							</div>
 						</div>
 
+						
 						<div id="step-profile-professions">
 							{{-- Render image template--}}
+						</div>
+
+						<div class="row">
+							<div class="small-12 columns input-field">
+								<select name="codigo_ocupacion_persona" id="codigo_ocupacion_persona" data-placeholder="Seleccione" placeholder="Seleccione" class="validate" required>
+									<option value="" disabled selected>Seleccione</option>
+									@foreach( App\OcupacionPersona::getActivities() as $activity)
+										<option value="{{ $activity->codigo_ocupacion_persona }}" <%- codigo_ocupacion_persona == '{{ $activity->codigo_ocupacion_persona }}' ? 'selected': ''%>>{{ $activity->nombre_ocupacion_persona }}</option>
+									@endforeach
+								</select>
+								<label for="codigo_ocupacion_persona">Ocupación:</label>
+							</div>
 						</div>
 
 						<input type="submit" class="registration-next-email-button right button small radius btn-resetc" value="SIGUIENTE">
