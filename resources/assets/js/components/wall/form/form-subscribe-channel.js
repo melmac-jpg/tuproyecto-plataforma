@@ -39,7 +39,7 @@ class FormSubscribeChannel extends Component {
                             <i className="mdi mdi-lock mdi-30 gray-light left"></i>
                         </li>
                         <li>
-                            <p className="text-md gray-dark-text">{`Suscríbete al canal ${currentChannel ? strToNickname(currentChannel.nombreCanal, '#') : ''}.`}</p>
+                            <p className="text-md gray-dark-text">{`Suscríbete al contenido del canal ${currentChannel ? strToNickname(currentChannel.nombreCanal, '#') : ''}.`}</p>
                             <button type="submit" className="waves-effect waves-light button small sky-blue radius btn-bold btn-clean-margin btn-lowerc">Suscribirme</button>
                         </li>
                     </ul>
