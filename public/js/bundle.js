@@ -123401,7 +123401,8 @@ var WallEntries = function (_Component) {
         value: function componentWillMount() {
             var _props = this.props,
                 location = _props.location,
-                showByChannel = _props.showByChannel;
+                showByChannel = _props.showByChannel,
+                initPagination = _props.initPagination;
 
             var stateChannel = location.state && location.state.channel;
 
@@ -128102,7 +128103,7 @@ var actionCreators = exports.actionCreators = {
 
                     // set error message
 
-                    dispatch(_errorMessage.actionCreators.errorMessage(new _errorMessage.TypedError(_globalize2.default.messageFormatter('payment/' + error.type + '/' + error.code)(), { type: 'alert' })));
+                    dispatch(_errorMessage.actionCreators.errorMessage(new _errorMessage.TypedError(_globalize2.default.formatMessage('payment/' + error.type + '/' + error.code), { type: 'alert' })));
 
                     // set token error
                     dispatch(actionCreators.setTokenError(error));
@@ -128153,7 +128154,7 @@ var actionCreators = exports.actionCreators = {
                 } else if (data.success) {
                     var charge = data.charge;
 
-                    dispatch(_errorMessage.actionCreators.errorMessage(new _errorMessage.TypedError(_globalize2.default.messageFormatter('payment/' + charge.type + '/' + charge.network_status)(), { type: 'success' })));
+                    dispatch(_errorMessage.actionCreators.errorMessage(new _errorMessage.TypedError(_globalize2.default.formatMessage('payment/' + charge.type + '/' + charge.network_status), { type: 'success' })));
                 }
             }).catch(function (error) {
                 // set error message

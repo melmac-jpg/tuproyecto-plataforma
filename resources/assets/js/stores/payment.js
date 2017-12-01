@@ -51,7 +51,7 @@ export const actionCreators = {
 
                 // set error message
                 dispatch(errorActions.errorMessage(new TypedError(
-                    Globalize.messageFormatter(`payment/${error.type}/${error.code}`)(),
+                    Globalize.formatMessage(`payment/${error.type}/${error.code}`),
                     { type: 'alert' }
                 )));
 
@@ -109,7 +109,7 @@ export const actionCreators = {
             }else if(data.success) {
                 const { charge } = data;
                 dispatch(errorActions.errorMessage(new TypedError(
-                    Globalize.messageFormatter(`payment/${charge.type}/${charge.network_status}`)(),
+                    Globalize.formatMessage(`payment/${charge.type}/${charge.network_status}`),
                     { type: 'success' }
                 )));
             }
