@@ -118872,6 +118872,15 @@ var BaseEditor = function (_Component) {
             $nodeEditor.find('[data-toggle="dropdown"]').bsDropdown();
         }
     }, {
+        key: 'componentWillUnmount',
+        value: function componentWillUnmount() {
+            var $nodeEditor = (0, _jquery2.default)(this.nodeEditor);
+
+            $nodeEditor.find('[data-toggle="tooltip"]').bsTooltip('destroy');
+            $nodeEditor.find('[data-toggle="dropdown"]').off('bs.dropdown');
+            // $nodeEditor.find('[data-toggle="dropdown"]').bsDropdown('destroy');
+        }
+    }, {
         key: 'componentWillReceiveProps',
         value: function componentWillReceiveProps(nextProps) {
 
@@ -126318,6 +126327,12 @@ function configGlobalize() {
 
     Globalize.locale(locale);
 }
+var formatMessage = module.exports.formatMessage = function (message, data, _locale) {
+
+    var _Globalize = _locale ? Globalize(_locale) : Globalize;
+
+    _Globalize.formatMessage(message, data);
+};
 
 /**
  * init select2 plugin

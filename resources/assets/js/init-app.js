@@ -817,6 +817,12 @@ function configGlobalize () {
 
     Globalize.locale( locale );
 }
+const formatMessage = module.exports.formatMessage = (message, data, _locale) => {
+
+    const _Globalize = _locale ? Globalize(_locale) : Globalize;
+
+    _Globalize.formatMessage(message, data);
+}
 
 /**
  * init select2 plugin
