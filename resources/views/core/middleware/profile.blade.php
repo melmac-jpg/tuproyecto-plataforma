@@ -129,7 +129,7 @@
 										<option value="{{ $level->codigo_nivel_educacion }}" <%- codigo_nivel_educacion == '{{ $level->codigo_nivel_educacion }}' ? 'selected': ''%>>{{ $level->nombre_nivel_educacion }}</option>
 									@endforeach
 								</select>
-								<label for="codigo_nivel_educacion">Nivel educación:</label>
+								<label for="codigo_nivel_educacion">Nivel educación</label>
 							</div>
 						</div>
 
@@ -139,14 +139,10 @@
 						</div>
 
 						<div class="row">
-							<div class="small-12 columns input-field">
-								<select name="codigo_ocupacion_persona" id="codigo_ocupacion_persona" data-placeholder="Seleccione" placeholder="Seleccione" class="validate" required>
-									<option value="" disabled selected>Seleccione</option>
-									@foreach( App\OcupacionPersona::getActivities() as $activity)
-										<option value="{{ $activity->codigo_ocupacion_persona }}" <%- codigo_ocupacion_persona == '{{ $activity->codigo_ocupacion_persona }}' ? 'selected': ''%>>{{ $activity->nombre_ocupacion_persona }}</option>
-									@endforeach
+							<div class="tablet-12 columns input-field">
+								<select name="codigo_profesion_persona" id="codigo_profesion_persona" style="max-width:100%;" class="browser-default choice-select-autocomplete change-choice" data-ajax--url="<%= window.Misc.urlFull( Route.route('ocupaciones.index') ) %>" data-initial-value="<%- typeof(codigo_profesion_persona) !== 'undefined' ? codigo_profesion_persona : '' %>" data-placeholder="Seleccione" placeholder="Seleccione" required>
 								</select>
-								<label for="codigo_ocupacion_persona">Ocupación:</label>
+								<label for="codigo_profesion_persona">Ocupación</label>
 							</div>
 						</div>
 
