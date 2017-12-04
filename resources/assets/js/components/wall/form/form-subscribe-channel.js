@@ -22,14 +22,14 @@ class FormSubscribeChannel extends Component {
 
         const { subscribeChannel, location } = this.props;
 
-        if(location.state && location.state.codChannel){
+        if(location.state && location.state.codChannel) {
             subscribeChannel(`channel_${location.state.codChannel}`);
         }
     }
 
     render() {
         const { channels, location } = this.props;
-        const currentChannel = channels.find(ch => ch.codigoCanal === (location.state && location.state.codChannel));
+        const currentChannel = channels.find(ch => ch.urlCanal === (location.state && location.state.channel));
 
         return(
             <Form id="form_subscribe_channel" onSubmit={this.handleSubmit} formRef={node => { this.nodeForm = node; }}>
@@ -39,7 +39,7 @@ class FormSubscribeChannel extends Component {
                             <i className="mdi mdi-lock mdi-30 gray-light left"></i>
                         </li>
                         <li>
-                            <p className="text-md gray-dark-text">{`Suscríbete al canal ${currentChannel && strToNickname(currentChannel.nombreCanal, '#')}.`}</p>
+                            <p className="text-md gray-dark-text">{`Suscríbete al contenido del canal ${currentChannel ? strToNickname(currentChannel.nombreCanal, '#') : ''}.`}</p>
                             <button type="submit" className="waves-effect waves-light button small sky-blue radius btn-bold btn-clean-margin btn-lowerc">Suscribirme</button>
                         </li>
                     </ul>
@@ -54,6 +54,10 @@ FormSubscribeChannel.propTypes = {
     location: PropTypes.object.isRequired,
     match: PropTypes.object.isRequired,
     history: PropTypes.object.isRequired
+};
+
+FormSubscribeChannel.defaultProps = {
+    'channels': []
 };
 
 const mapStateToProps = state => ({

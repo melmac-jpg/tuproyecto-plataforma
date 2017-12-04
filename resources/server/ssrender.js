@@ -26,8 +26,9 @@ const handleRequest = (req, res) => {
 		const branch = matchRoutes(routes, req.url);
 
         // set host envirotment variable returned by capplication server
-        if( parsedData.session && parsedData.session.rootUrl ){
-            process.env.host = parsedData.session.rootUrl;
+        if( parsedData.session ){
+            if(parsedData.session.rootUrl) process.env.host = parsedData.session.rootUrl;
+            if(parsedData.session.slugInstitution) process.env.SLUG_INSTITUTION = parsedData.session.slugInstitution;
         }
 
 		// create redux store with preloaded state

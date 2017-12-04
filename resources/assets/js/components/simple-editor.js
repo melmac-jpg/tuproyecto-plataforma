@@ -4,15 +4,15 @@ import React from 'react';
 // app componenets
 import BaseEditor from './containers/base-editor';
 
-let options = {
+let defaults = {
     toolbar: [
         ['font', ['bold', 'italic', 'underline', 'strikethrough', 'clear']],
         ['para', ['ul', 'ol', 'paragraph', 'height']],
         ['insert', ['link']]
     ]
 };
-const SimpleEditor = (props) => (
-    <BaseEditor options={options} {...props} />
+const SimpleEditor = ({ options = {}, ...props }) => (
+    <BaseEditor options={{ ...defaults, ...options }} {...props} />
 );
 
 export default SimpleEditor;

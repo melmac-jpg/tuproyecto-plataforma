@@ -4,7 +4,8 @@ export default function select(paginator) {
 
     const tabulateByState = () => ({
         results: paginator.get('results').toJS(),
-        isLoading: paginator.get('isLoading')
+        isLoading: paginator.get('isLoading'),
+        stale: paginator.get('stale')
     });
 
     return {

@@ -8,6 +8,8 @@ use Illuminate\Contracts\Auth\Guard;
 use GuzzleHttp\Client;
 use Closure;
 
+use App\RegistroSesion;
+
 class React
 {
     /**
@@ -109,8 +111,10 @@ class React
 		$client = $client ?: new Client;
 		try {
 			$data = $this->view->getData();
+
 			$data['session']['csrftoken'] = csrf_token();
 			$data['session']['rootUrl'] = url('/');
+			$data['session']['slugInstitution'] = RegistroSesion::institution()->slug_institucion;
 			if( $this->auth->check() ) {
 				$data['session']['user'] = $this->user();
 			}
@@ -167,6 +171,7 @@ class React
 	{
 		$user = $this->auth->user();
 		$userinstitution = $user->institucion;
+
 		return [
 			'codigo_usuario' => $user->codigo_usuario,
 			'nombre_usuario' => "$user->nombre_usuario {$user->persona->primer_apellido_persona}",

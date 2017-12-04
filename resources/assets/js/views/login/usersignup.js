@@ -50,6 +50,10 @@ app || (app = {});
 			$(this.$modalLogin).on('opened.fndtn.reveal', this.onValidateEmailLogin );
 			$(window).one('load', function () {
 				_this.onValidateEmailLogin();
+
+                if( _.has($.fn, 'foundation') ) {
+                    $(document).foundation('abide', 'reflow');
+                }
 			})
 		},
 

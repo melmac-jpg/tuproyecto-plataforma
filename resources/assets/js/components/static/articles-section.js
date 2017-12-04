@@ -1,5 +1,5 @@
 // resources/assets/js/components/static/articles-section.js
-import React, { Component } from 'react';
+import React from 'react';
 import PropTypes from 'prop-types';
 import { bindActionCreators } from 'redux';
 import { connect } from 'react-redux';
@@ -77,8 +77,7 @@ const ArticlesSection = ({ results, isLoading }) => {
             <NoSSR onSSR={ <WrapPreload count={4} /> }>
                 <div className="content-article-summary content-data-list">
                     { !isLoading &&
-                        !results.length &&
-                            <NoResults hasResults={false} message={`No hay articulos para el canal`} />
+                        <NoResults hasResults={!!results.length} message={`No hay articulos para el canal`} />
                     }
                     <ul className="articles-section-list no-bullet">
                         { results.map(renderArticles({ ellipsisToRef })) }
