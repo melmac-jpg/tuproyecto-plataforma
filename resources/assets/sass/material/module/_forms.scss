@@ -452,7 +452,7 @@ form {
 
 	// style for fields
 	input:not([type]),
-	input[type],
+	input[type]:not([type="radio"]):not([type="checkbox"]),
 	textarea,
 	textarea.materialize-textarea,
 	select
@@ -474,12 +474,12 @@ form {
 
 		&.invalid + label:not(.active):after,
 	  &:focus.invalid + label:not(.active):after {
-	  	top: 40px;
+	  	top: 35px;
 	    font-size: $label-font-size;
 	  }
 
 	  + label:after {
-	  	top: 55px;
+	  	top: 56px;
 	  }
 	}
 

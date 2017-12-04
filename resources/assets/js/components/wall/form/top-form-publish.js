@@ -32,6 +32,8 @@ const TopFormPublish = ({ className, ownerData, handleClose, type }) => {
 
         if( $el.length && ({}).hasOwnProperty.call($.fn, 'foundation') ) {
             $(document).foundation('tooltip', 'reflow');
+        }else {
+            $(document).foundation('tooltip', 'off');
         }
     }
 

@@ -955,14 +955,11 @@ var app = app || {};
                 var self = this,
                 form = self.S(scope).attr('novalidate', 'novalidate');
                 self.S(form).each(function (idx, el) {
-                    self.events(el);
+                    // self.events(el);
                     // delegate customize events
                     _this.validateFormEvents(el);
                 });
             };
-
-            // delegate customize events
-            // this.validateFormEvents();
         },
 
         /**
@@ -973,8 +970,9 @@ var app = app || {};
 
             $invalid_fields = $($invalid_fields);
 
-            if( !$invalid_fields || !$invalid_fields.length )
+            if( !$invalid_fields || !$invalid_fields.length ){
                 return;
+            }
 
             var _return = true;
 
@@ -995,12 +993,11 @@ var app = app || {};
             return _return;
         },
         validateFieldOne: function(form, originalSelf, e) {
-
             var _this = this,
                 settings = form.data(Foundation.libs.abide.attr_name(true) + '-init') || {};
 
-            clearTimeout(Foundation.libs.abide.timer);
-            Foundation.libs.abide.timer = setTimeout(function () {
+            // clearTimeout(Foundation.libs.abide.timer);
+            setTimeout(function () {
                 Foundation.libs.abide.validate([originalSelf], e);
                 // customize validation
                 _this.validateFields(originalSelf);
@@ -1024,8 +1021,8 @@ var app = app || {};
                 return Foundation.libs.abide.validate( Foundation.libs.abide.S(e.target).find('input, textarea, select').not("[data-abide-ignore]").get(), e, is_ajax );
             });
 
-            $(formScope).off('invalid.fndtn.abide valid.fndtn.abide', 'form[data-abide]');
-            $(formScope).on('invalid.fndtn.abide valid.fndtn.abide', 'form[data-abide]', function (e) {
+            $(formScope).off('validate.fndtn.abide', 'form[data-abide]');
+            $(formScope).on('validate.fndtn.abide', 'form[data-abide]', function (e) {
 
                 var settings = $(this).data(Foundation.libs.abide.attr_name(true) + '-init') || {};
                 var $invalid_fields = $(this).find('[data-invalid]:not([type="submit"]), .invalid:not([type="submit"])');
@@ -1069,6 +1066,7 @@ var app = app || {};
 
                 var id = this.getAttribute('id'),
                     eqTo = form.find('[data-equalto="'+ id +'"]');
+
                 // old settings fallback
                 // will be deprecated with F6 release
                 if (settings.live_validate && settings.live_validate === true && e.which != 9) {

@@ -118456,7 +118456,7 @@ var AccountDropdown = function (_Component) {
         key: 'componentWillUnmount',
         value: function componentWillUnmount() {
             if ({}.hasOwnProperty.call(_jquery2.default.fn, 'foundation')) {
-                // $(document).foundation('dropdown', 'off');
+                (0, _jquery2.default)(this.nodeDrop).find('[data-dropdown]').foundation('dropdown', 'off');
             }
         }
     }, {
@@ -121442,8 +121442,8 @@ var ButtonPublishing = function (_Component) {
         key: 'componentWillUnmount',
         value: function componentWillUnmount() {
             if ({}.hasOwnProperty.call($.fn, 'foundation')) {
-                $(document).foundation('dropdown', 'off');
-                $(document).foundation('tooltip', 'off');
+                $(this.element).find('[data-dropdown]').foundation('dropdown', 'off');
+                $(this.element).find('[data-tooltip]').foundation('tooltip', 'off');
             }
         }
     }, {
@@ -121464,6 +121464,8 @@ var ButtonPublishing = function (_Component) {
     }, {
         key: 'render',
         value: function render() {
+            var _this2 = this;
+
             var _props2 = this.props,
                 match = _props2.match,
                 hasChannel = _props2.hasChannel,
@@ -121477,16 +121479,18 @@ var ButtonPublishing = function (_Component) {
 
             return _react2.default.createElement(
                 'div',
-                { id: 'panel-wall-publishing', className: 'panel-content radius' },
+                { id: 'panel-wall-publishing', className: 'panel-content radius', ref: function ref(node) {
+                        _this2.element = node;
+                    } },
                 _react2.default.createElement(
                     'h5',
                     { className: 'dark-text bold-header' },
                     (0, _misc.strToNickname)(currentChannel ? currentChannel.nombreCanal : 'General', '#')
                 ),
-                currentChannel && !currentChannel.canalAbierto && _react2.default.createElement(
+                _react2.default.createElement(
                     'div',
                     null,
-                    _react2.default.createElement(
+                    currentChannel && !currentChannel.canalAbierto && _react2.default.createElement(
                         'ul',
                         { className: 'list-icons-browse text-sm gray-light-text' },
                         _react2.default.createElement(
@@ -121539,7 +121543,7 @@ var ButtonPublishing = function (_Component) {
                     ),
                     _react2.default.createElement('hr', { style: { margin: '10px 0' } })
                 ),
-                _react2.default.createElement(
+                ownerData.usuarioVerificado && _react2.default.createElement(
                     _reactRouterDom.Link,
                     { to: {
                             pathname: '' + match.url + (hasChannel ? '' : '/general') + '/create',
@@ -123015,6 +123019,8 @@ var TopFormPublish = function TopFormPublish(_ref) {
 
         if ($el.length && {}.hasOwnProperty.call(_jquery2.default.fn, 'foundation')) {
             (0, _jquery2.default)(document).foundation('tooltip', 'reflow');
+        } else {
+            (0, _jquery2.default)(document).foundation('tooltip', 'off');
         }
     };
 
@@ -123236,11 +123242,11 @@ var Publishing = function Publishing(_ref2) {
                     return _react2.default.createElement(_choosePublishing2.default, _extends({ onClose: handleBack, style: styles.choosingBox }, props));
                 } }) : null,
             !passPrivacity ? _react2.default.createElement(_reactRouterDom.Route, { path: '' + match.url, component: _formSubscribeChannel2.default }) : null,
-            availablePublish ? _react2.default.createElement(_reactRouterDom.Route, { path: '' + match.url, render: function render(props) {
+            passPrivacity ? _react2.default.createElement(_reactRouterDom.Route, { path: '' + match.url, render: function render(props) {
                     return _react2.default.createElement(_buttonPublishing2.default, _extends({ hasChannel: hasChannel, channelUrl: match.params.channel }, props));
                 } }) : null
         ),
-        isModal && availablePublish ? _react2.default.createElement(_reactRouterDom.Route, { path: '' + match.url, render: function render() {
+        isModal && passPrivacity ? _react2.default.createElement(_reactRouterDom.Route, { path: '' + match.url, render: function render() {
                 return _react2.default.createElement('span', {
                     className: 'overlight',
                     style: styles.overlight,
@@ -125965,7 +125971,7 @@ function validateForm() {
         var self = this,
             form = self.S(scope).attr('novalidate', 'novalidate');
         self.S(form).each(function (idx, el) {
-            self.events(el);
+            // self.events(el);
             // delegate custome events
             validateFormEvents(el);
         });
@@ -126055,8 +126061,8 @@ function validateFormEvents(formScope) {
         return Foundation.libs.abide.validate(Foundation.libs.abide.S(e.target).find('input, textarea, select').not("[data-abide-ignore]").get(), e, is_ajax);;
     });
 
-    $(formScope).off('invalid.fndtn.abide valid.fndtn.abide');
-    $(formScope).on('invalid.fndtn.abide valid.fndtn.abide', function (e) {
+    $(formScope).off('validate.fndtn.abide');
+    $(formScope).on('validate.fndtn.abide', function (e) {
 
         var settings = $(this).data(Foundation.libs.abide.attr_name(true) + '-init') || {};
         var $invalid_fields = $(this).find('[data-invalid]:not([type="submit"]), .invalid:not([type="submit"])');

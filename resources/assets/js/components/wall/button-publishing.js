@@ -26,8 +26,8 @@ class ButtonPublishing extends Component {
 
     componentWillUnmount() {
         if( ({}).hasOwnProperty.call($.fn, 'foundation') ) {
-            $(document).foundation('dropdown', 'off');
-            $(document).foundation('tooltip', 'off');
+            $(this.element).find('[data-dropdown]').foundation('dropdown', 'off');
+            $(this.element).find('[data-tooltip]').foundation('tooltip', 'off');
         }
     }
 
@@ -44,12 +44,12 @@ class ButtonPublishing extends Component {
         const currentChannel = channels.find(ch => ch.urlCanal === channelUrl);
 
         return(
-            <div id="panel-wall-publishing" className="panel-content radius">
+            <div id="panel-wall-publishing" className="panel-content radius" ref={node => { this.element = node; }}>
                 <h5 className="dark-text bold-header">{ strToNickname( currentChannel ? currentChannel.nombreCanal : 'General', '#') }</h5>
 
-                { currentChannel && !currentChannel.canalAbierto &&
-                    (<div>
-                        <ul className="list-icons-browse text-sm gray-light-text">
+                <div>
+                    { currentChannel && !currentChannel.canalAbierto &&
+                        (<ul className="list-icons-browse text-sm gray-light-text">
                             <li>
                                 <a data-dropdown={`drop-opts-comunity-user`} aria-controls={`drop-opts-comunity-user`} data-options="is_hover:true" className="is-hovered">
                                     <i className="mdi mdi-settings mdi-18"></i>
@@ -67,29 +67,31 @@ class ButtonPublishing extends Component {
                                     <span className="text-sm normal-text gray-dark-text vcenter-text">{ (currentChannel && currentChannel.contadorInscritos) || 0 }</span>
                                 </span>
                             </li>
+                        </ul>)
+                    }
+                    { currentChannel &&
+                        currentChannel.descripcionCanal &&
+                        <p className="text-md gray-dark-text">{ currentChannel.descripcionCanal }</p>
+                    }
+
+                    <hr style={{ margin: '10px 0' }} />
+                </div>
+
+                { ownerData.usuarioVerificado &&
+                    (<Link to={{
+                        pathname: `${match.url}${hasChannel ? '' : '/general'}/create`,
+                        state: { modal: true }
+                    }} style={{ display:'block' }} >
+                        <ul className="inline-list-grid vcenter">
+                            <li className="has-image">
+                                <img src={ownerData.imagenUsuario} alt={strToNickname(ownerData.nicknameUsuario)} onError={e => { imageDefault(e.target, thumbs.avatar()) }} className="rounded-img size35" />
+                            </li>
+                            <li>
+                                <span className="gray-base-text text-md normal-text">Crea una publicación aquí</span>
+                            </li>
                         </ul>
-                        { currentChannel &&
-                            currentChannel.descripcionCanal &&
-                            <p className="text-md gray-dark-text">{ currentChannel.descripcionCanal }</p>
-                        }
-
-                        <hr style={{ margin: '10px 0' }} />
-                    </div>)
+                    </Link>)
                 }
-
-                <Link to={{
-                    pathname: `${match.url}${hasChannel ? '' : '/general'}/create`,
-                    state: { modal: true }
-                }} style={{ display:'block' }} >
-                    <ul className="inline-list-grid vcenter">
-                        <li className="has-image">
-                            <img src={ownerData.imagenUsuario} alt={strToNickname(ownerData.nicknameUsuario)} onError={e => { imageDefault(e.target, thumbs.avatar()) }} className="rounded-img size35" />
-                        </li>
-                        <li>
-                            <span className="gray-base-text text-md normal-text">Crea una publicación aquí</span>
-                        </li>
-                    </ul>
-                </Link>
             </div>
         )
     }

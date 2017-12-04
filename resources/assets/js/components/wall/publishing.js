@@ -89,7 +89,7 @@ const Publishing = ({ match, location, history, ownerData, channels, passPrivaci
                     :
                     null
                 }
-                { availablePublish ?
+                { passPrivacity ?
                     <Route path={`${match.url}`} render={(props) => (
                         <ButtonPublishing hasChannel={hasChannel} channelUrl={match.params.channel} {...props} />
                     )} />
@@ -98,7 +98,7 @@ const Publishing = ({ match, location, history, ownerData, channels, passPrivaci
                 }
             </Switch>
 
-            { isModal && availablePublish ?
+            { isModal && passPrivacity ?
                 (<Route path={`${match.url}`} render={() => <span
                     className="overlight"
                     style={styles.overlight}
