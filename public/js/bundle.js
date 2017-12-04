@@ -120972,6 +120972,9 @@ var CoursesSection = function CoursesSection(_ref3) {
                 _react2.default.createElement(
                     'ul',
                     { className: 'courses-section-list no-bullet' },
+                    results.map(renderCourses({
+                        ellipsisToRef: ellipsisToRef
+                    })),
                     isLoading && renderPreload(4)
                 )
             )
@@ -122028,7 +122031,8 @@ var FormEvent = function (_Component) {
                                         'data-ajax--url': _misc2.default.urlFull(_laroute2.default.route('ciudades.index')),
                                         placeholder: 'Ciudad',
                                         'data-placeholder': 'Ciudad',
-                                        defaultValue: ''
+                                        defaultValue: '',
+                                        required: true
                                     },
                                     _react2.default.createElement('option', null)
                                 ),
@@ -122631,9 +122635,10 @@ var FormPublish = function (_Component) {
             e.preventDefault();
 
             var _props = this.props,
-                channelUrl = _props.channelUrl,
+                channel = _props.channelUrl,
                 history = _props.history;
 
+            var channelUrl = channel === 'general' ? '' : channel;
 
             var optChannel = (0, _jquery2.default)(this.nodeForm).find('[name=url_canal] > option:selected');
             var nextCodChannel = optChannel.data('codigo-canal');

@@ -80,9 +80,9 @@ const CoursesSection = ({ results, isLoading}) => {
                         <NoResults hasResults={!!results.length} message={`No hay cursos para el canal`} />
                     }
                     <ul className="courses-section-list no-bullet">
-                        {/* results.map(renderCourses({
+                        { results.map(renderCourses({
                             ellipsisToRef
-                        })) */}
+                        })) }
                         { isLoading && renderPreload(4) }
                     </ul>
                 </div>
