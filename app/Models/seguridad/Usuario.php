@@ -358,7 +358,7 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
    	public static function getUserId($id)
    	{
    		$query = Usuario::query();
-		$query->select('usuario.*', 'codigo_persona', 'primer_apellido_persona', 'segundo_apellido_persona', 'genero_persona', 'codigo_nivel_educacion', 'codigo_profesion_persona', DB::raw('trim(lower(nickname_usuario)) as nickname_usuario')
+		$query->select('usuario.*', 'codigo_persona', 'primer_apellido_persona', 'segundo_apellido_persona', 'genero_persona', 'codigo_nivel_educacion', 'codigo_profesion_persona', 'codigo_ocupacion_persona', DB::raw('trim(lower(nickname_usuario)) as nickname_usuario')
 		);
 		$query->join('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario');
 		$query->whereRaw("usuario.codigo_usuario = $id");
@@ -479,6 +479,7 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 		$object->cargo_entidad = $user->cargo_entidad;
 		$object->codigo_nivel_educacion = $user->codigo_nivel_educacion;
 		$object->codigo_profesion_persona = $user->codigo_profesion_persona;
+		$object->codigo_ocupacion_persona = $user->codigo_ocupacion_persona;
 
 		$object->twitter_usuario = $user->twitter_usuario;
 		$object->facebook_usuario = $user->facebook_usuario;
