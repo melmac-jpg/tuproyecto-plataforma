@@ -44,7 +44,8 @@ class FormPublish extends Component {
     handleSubmit(e) {
         e.preventDefault();
 
-        const { channelUrl, history } = this.props;
+        const { channelUrl:channel, history } = this.props;
+        const channelUrl = channel === 'general' ? '' : channel;
 
         const optChannel = $(this.nodeForm).find('[name=url_canal] > option:selected');
         const nextCodChannel = optChannel.data('codigo-canal');

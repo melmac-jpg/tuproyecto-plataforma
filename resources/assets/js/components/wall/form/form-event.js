@@ -79,6 +79,7 @@ class FormEvent extends Component {
                                 placeholder="Ciudad"
                                 data-placeholder="Ciudad"
                                 defaultValue=""
+                                required
                             >
                                 <option></option>
                             </select>
@@ -96,7 +97,7 @@ class FormEvent extends Component {
                                 name="url_canal"
                                 defaultValue={ props.channelUrl === 'general' ? '' : props.channelUrl }
                             >
-                                <option value=''>#General</option>
+                                <option value="">#General</option>
                                 {props.channels.map(ch => (
                                     <option
                                         key={ch.codigoCanal}

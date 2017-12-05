@@ -24,7 +24,7 @@ class AccountDropdown extends Component {
 
     componentWillUnmount() {
         if( ({}).hasOwnProperty.call($.fn, 'foundation') ) {
-            // $(document).foundation('dropdown', 'off');
+            $(this.nodeDrop).find('[data-dropdown]').foundation('dropdown', 'off');
         }
     }
 

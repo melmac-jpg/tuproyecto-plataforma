@@ -432,7 +432,7 @@ function validateForm () {
         var self = this,
         form = self.S(scope).attr('novalidate', 'novalidate');
         self.S(form).each(function (idx, el) {
-            self.events(el);
+            // self.events(el);
             // delegate custome events
             validateFormEvents(el);
         });
@@ -525,8 +525,8 @@ function validateFormEvents (formScope) {
         return Foundation.libs.abide.validate( Foundation.libs.abide.S(e.target).find('input, textarea, select').not("[data-abide-ignore]").get(), e, is_ajax );;
     });
 
-    $(formScope).off('invalid.fndtn.abide valid.fndtn.abide');
-    $(formScope).on('invalid.fndtn.abide valid.fndtn.abide', function (e) {
+    $(formScope).off('validate.fndtn.abide');
+    $(formScope).on('validate.fndtn.abide', function (e) {
 
         var settings = $(this).data(Foundation.libs.abide.attr_name(true) + '-init') || {};
         var $invalid_fields = $(this).find('[data-invalid]:not([type="submit"]), .invalid:not([type="submit"])');
