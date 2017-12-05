@@ -875,7 +875,7 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 	 *
 	 * @param mixed $role
 	 */
-	public function attachRole($role)
+	public function attachRole($role, $state = null)
 	{
 		if(is_object($role)) {
 			$role = $role->getKey();
@@ -885,7 +885,7 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 			$role = $role['id'];
 		}
 
-		$this->roles()->attach($role, ['codigo_institucion' => RegistroSesion::getInstitution()]);
+		$this->roles()->attach($role, ['codigo_institucion' => RegistroSesion::getInstitution(), 'codigo_estado' => is_null($state) ? Estado::getState('active') : $state ]);
 	}
 
 	/**
