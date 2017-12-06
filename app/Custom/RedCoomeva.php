@@ -85,13 +85,15 @@ class RedCoomeva
 			$soapResponse = self::soapConsultarAsociadoVida($user, $soapWrapper);
 			if($soapResponse->codRetornoWS) {
 				if(isset($soapResponse->estado) && in_array($soapResponse->estado, [10, 11])) {
-					if(!$soapResponse->email || empty($soapResponse->email)) {
-						$soapResponse->message = "Para conectar tu cuenta de <b>RED COOMEVA</b> con tu afiliación a la <b>COOPERATIVA COOMEVA</b> es necesario que tengas una dirección de correo electrónico en el registro de la cooperativa. En este momento no encontramos ninguna cuenta de correo electrónico vinculada a tu afiliación. Por favor ingresa al siguiente enlace y actualiza tu correo electrónico y teléfono celular.";
-						$response->link = "http://pasaporte.coomeva.com.co/pasaporte-web/";
-					}else{
-						$response->message = "Para conectar tu cuenta de <b>RED COOMEVA</b> con tu afiliación a la <b>COOPERATIVA COOMEVA</b> hemos enviado un correo electrónico a la dirección <b>".strtolower($soapResponse->email)."</b>. Si ya no tienes acceso a la cuenta de correo electrónico a la que fue enviado el correo de activación, debes actualizar tu correo electrónico y teléfono celular en el siguiente enlace y realizar de nuevo esta acción.";
-						$response->link = "http://pasaporte.coomeva.com.co/pasaporte-web/";
-						$response->button = "REENVIAR MENSAJE DE CONFIRMACIÓN";
+					if( (!isset($soapResponse->email) || empty($soapResponse->email)) && (!isset($soapResponse->celular) ||empty($soapResponse->celular))  ) {
+						$response->message = "No hemos podido consultar tu información, por favor comunicarse a cualquiera de los siguientes números de Coomeva para su actualización: 018000950123, 3330000 o al #464 digitando la tecla #1.";
+						return $response; 
+					}
+
+					$response->button = "REENVIAR MENSAJE DE CONFIRMACIÓN";
+					$message = "Se ha enviado un mensaje";
+					if(isset($soapResponse->email) && !empty($soapResponse->email)) {
+						$message .= " a la siguiente dirección de correo electrónico <b>".strtolower($soapResponse->email)."</b>";
 
 						// Mail verification
 						$data = [];
@@ -102,24 +104,32 @@ class RedCoomeva
 
 						$data['_url_action'] = route('verify.account.mail', ['email' => TuProyecto::encryptSrcParams([$user->codigo_usuario])]);
 						SendEmail::notification($data);
-
-						// SMS verification
-						if( $user->movil_usuario ) {
-							$sns = AWS::createClient('sns');
-					        $args = [
-					            "SenderID" => 'RedCoomeva',
-					            "SMSType" => 'Transactional',
-					            "Message" => 'Verificar tu cuenta es fácil - simplemente inicia sesión y haz clic en el siguiente enlace '.route('verify.account.mail', ['email' => TuProyecto::encryptSrcParams([$user->codigo_usuario])]),
-					            "PhoneNumber" => "+57 $user->movil_usuario"
-					        ];
-					        $sns->publish($args);
-				       }
 					}
+
+					// SMS verification
+					if(isset($soapResponse->celular) && !empty($soapResponse->celular)) {
+						$sns = AWS::createClient('sns');
+				        $args = [
+				            "SenderID" => 'RedCoomeva',
+				            "SMSType" => 'Transactional',
+				            "Message" => 'Verificar tu cuenta es fácil - simplemente inicia sesión y haz clic en el siguiente enlace '.route('verify.account.mail', ['email' => TuProyecto::encryptSrcParams([$user->codigo_usuario])]),
+				            "PhoneNumber" => "+57 {$soapResponse->celular}"
+				        ];
+				        $sns->publish($args);
+				        if(isset($soapResponse->email) && !empty($soapResponse->email)) {
+				        	$message .= " y";
+				        }
+				        $message .= " al número celular <b>{$soapResponse->celular}</b>";
+					}
+					$message .= ", si estos datos no son correctos por favor comunicarse a cualquiera de los siguientes números de Coomeva para su actualización: 018000950123, 3330000 o al #464 digitando la tecla #1.";
+					$response->message = $message;
+					
 				}else{
-					$response->message = "Estas registrado en la <b>COOPERATIVA COOMEVA</b> y puedes tener acceso a todas las funciones de la plataforma, pero necesitamos que te contactes con la cooperativa para validar el estado de tu cuenta, una vez confirmes que todo esta en orden por favor intenta realizar esta acción de nuevo.";
+					$response->message = "¡Te damos nuevamente una cordial bienvenida!<br>Actívate como asociado para acceder a este y otros beneficios de nuestra red. Déjanos tus datos y te contactaremos para ayudarte.";
+					$response->link = "https://secure.coomeva.com.co/digautogestion/vinculacion/";
 				}
 			}else{
-				$response->message = "Esta acción esta habilitada únicamente para usuarios asociados a la <b>COOPERATIVA COOMEVA</b>. Si quieres tener acceso a esta acción y a los beneficios que te ofrece ser asociado haz click en el siguiente enlace.";
+				$response->message = "Para verificar tu cuenta te invitamos a compartirnos tus datos para que un asesor te contacte y puedas aprovechar este y otros beneficios.";
 				$response->link = "https://secure.coomeva.com.co/digautogestion/vinculacion/";
 			}
 		}catch(\Exception $e) {
@@ -127,7 +137,7 @@ class RedCoomeva
 
 			$response->success = false;
 			$response->button = "INTERTARLO DE NUEVO";
-			$response->message = "No hemos podido consultar la información de tu registro en la base de datos de la <b>COOPERATIVA COOMEVA</b>, puedes intentarlo de nuevo.";
+			$response->message = "No hemos podido consultar la información de tu registro en la base de datos de la Coomeva, puedes intentarlo de nuevo.";
 		} finally {
 			return $response;
 		}
