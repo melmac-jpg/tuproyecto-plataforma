@@ -40,7 +40,7 @@
 								<div class="small-12 columns input-field">
 									<select name="category" placeholder="Categorías" class="change-choice">
 										<option value="" <%- category == '' ? 'selected' : '' %>>Todos</option>
-										@foreach(App\CategoriaProducto::getCategories() as $key => $value)
+										@foreach(App\CategoriaProducto::getCategories(true) as $key => $value)
 											<option value="{{ $key }}" <%- typeof(category) !== 'undefined' && category == '{{ $key }}' ? 'selected' : '' %>>{{ $value }}</option>
 										@endforeach
 									</select>

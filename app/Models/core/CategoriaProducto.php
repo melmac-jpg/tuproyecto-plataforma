@@ -4,7 +4,7 @@ namespace App;
 
 use Illuminate\Database\Eloquent\Model;
 
-use Cache, DB;
+use Cache, DB, Auth;
 
 use App\Models;
 
@@ -18,24 +18,32 @@ class CategoriaProducto extends Model {
 
 	public $timestamps = false;
 
-	public static function getCategories()
+	public static function getCategories($validacion_categorias_marketplace = false)
 	{
 		$cache = sprintf('_%s_%s', 'categories_product_list', RegistroSesion::getInstitution());
 		if (Cache::has($cache)) {
 			return Cache::get($cache);
 		}
 
-		return Cache::rememberForever($cache, function() {
+		$categories = Cache::rememberForever($cache, function() {
 			$query = CategoriaProducto::query();
-			$query->select('categoria_producto_insti.codigo_categoria_prod_insti', 'nombre_categoria_producto');
 			$query->join('core.categoria_producto_insti', function($join) {
 				$join->on('categoria_producto.codigo_categoria_producto', '=', 'categoria_producto_insti.codigo_categoria_producto')
 					->where('categoria_producto_insti.codigo_institucion', '=', RegistroSesion::getInstitution())
 					->where('categoria_producto_insti.codigo_estado', '=', Estado::getState('active'));
 			});
 			$query->orderby('nombre_categoria_producto','asc');
-			return $query->lists('nombre_categoria_producto', 'codigo_categoria_prod_insti')->toArray();
+			return $query->get();
 		});
+
+		if(Auth::check() && RegistroSesion::institution()->validacion_categorias_marketplace && $validacion_categorias_marketplace) {
+			$categories_marketplace = TipoPago::getCategoriasMarketplace();
+			$categories = $categories->filter(function ($value) use ($categories_marketplace) {
+				return in_array($value->codigo_cat_padre_producto, $categories_marketplace);
+			});
+		}		
+		
+		return $categories->lists('nombre_categoria_producto', 'codigo_categoria_prod_insti')->toArray();
 	}
 
 	public static function getCategoryProduct($category)
