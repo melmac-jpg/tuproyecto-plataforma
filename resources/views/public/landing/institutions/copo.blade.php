@@ -4,7 +4,6 @@
 		<header id="header-land" class="fixed header">
 			<div class="contain-top-bar sticky-top-menu">
 				<nav class="top-bar" data-topbar role="navigation">
-
 				  	<ul class="title-area">
 				    	<li class="name">
 				    		<h1 class="hide-for-medium-up">
@@ -15,9 +14,7 @@
 				    	</li>
 				    	<li class="toggle-topbar menu-icon"><a href="#"><span></span></a></li>
 				  	</ul>
-
 				 	<section class="left top-bar-section">
-
 				    	<ul class="inline-list-grid no-spacing clearfix">
 				    		<li class="show-for-medium-up">
 					    		<div>
@@ -26,7 +23,6 @@
 					      			</a>
 					    		</div>
 				    		</li>
-
 				    		<li class="copo-menu">
 				    			<ul class="copo-menu-list inline-list-grid no-spacing clearfix">
 							      	<li class="item-list active">
@@ -63,8 +59,6 @@
 							      	</li>
 						    	</ul>
 				    		</li>
-
-
 							<li class="header-social">
 								<ul class="header-social-list right">
 				    				<li class="item-social">
@@ -97,10 +91,8 @@
 						          	</li>
 								</ul>
 							</li>
-
-
 				      		<li class="header-social-dropdown has-dropdown right">
-				      			<a class="header-social-share-icon" href="#"><i class="mdi mdi-share-variant"></i></a>
+				      			<a class="header-social-share-icon"><i class="mdi mdi-share-variant"></i></a>
 				      			<ul class="dropdown header-social-dropdown-list">
 						          	<li class="item-social">
 						          		<a class="item-social-anchor" href="#">
@@ -132,24 +124,17 @@
 						          	</li>
 					        	</ul>
 				      		</li>
-
 				    	</ul>
 				  	</section>
 				</nav>
 			</div>
 		</header>
-
-	{{-- header ends here --}}
-
-
+		{{-- header ends here --}}
 		{{-- Slider --}}
 		<section id="copo-slider">
 			<figure class="slick-slider-copo">
-
 				<div class="wrap-img-slider">
-
 					<img class="slider-img" src="http://static.tuproyecto.com/images/copo/copo-landing-banner-bg.jpg" alt="">
-
 					<div class="slick-slider-content">
 						<div class="row align-middle">
 							<div class="small-8 columns small-centered">
@@ -191,9 +176,7 @@
 				</div>
 			</figure>
 		</section>
-
 		<div id="main-land" class="main-section" data-stellar-offset-parent="true">
-
 			<section id="copo-practice-areas" class="section-land block-vpadding-both">
 				<div class="row">
 			        <div class="medium-12 columns block-vpadding-both">
@@ -201,7 +184,6 @@
 			            <a name="copo-practice-areas"></a>
 			        </div>
 			    </div>
-
 				<div class="practice-areas-rows block-vpadding-both">
 				    <div class="row">
 					    <div class="mobile-12 tablet-6 tablet-push-6 columns">
@@ -210,13 +192,12 @@
 						<div class="mobile-12 tablet-6 tablet-pull-6 columns small-only-text-center mobile-only-text-center">
 							<div class="practice-areas-text-box">
 								<h3 class="title-small practice-areas-title black-text">Empleabilidad</h3>
-								<p class="text-paragraph-normal practice-areas-text">Conectamos el trabajo y el talento a través de SelecTrain una plataforma de gestión y selección de recursos humanos ideal para profesionales y empresas. <span class="">SelecTrain</span> permite que los procesos de contratación se simplifiquen, para que las empresas puedan centrarse en lo que realmente importa: su equipo de trabajo.</p>
+								<p class="text-paragraph-normal practice-areas-text">Conectamos el trabajo y el talento a través de <span class="selectrain">SelecTrain</span> una plataforma de gestión y selección de recursos humanos ideal para profesionales y empresas. <span class="selectrain">SelecTrain</span> permite que los procesos de contratación se simplifiquen, para que las empresas puedan centrarse en lo que realmente importa: su equipo de trabajo.</p>
 							</div>
 							<a target="_blank" href="#" class="copo-practice-areas-button button small radius btn-resetc">Ver más</a>
 						</div>
 					</div>
 				</div>
-
 				<div class="practice-areas-rows block-vpadding-both">
 					<div class="row">
 						<div class="mobile-12 tablet-6 columns">
@@ -231,7 +212,6 @@
 						</div>
 					</div>
 				</div>
-
 				<div class="practice-areas-rows block-vpadding-both">
 					<div class="row">
 						<div class="mobile-12 tablet-6 tablet-push-6 columns">
@@ -261,7 +241,6 @@
 					</div>
 				</div>
 			</section>
-
 			<section id="copo-services" class="section-land block-vpadding-both">
 				<div class="row">
 			        <div class="medium-12 columns">
@@ -269,7 +248,6 @@
 						<a name="copo-services"></a>
 			        </div>
 			    </div>
-
 				<div class="block-vpadding-bottom">
 				    <div class="row">
 				    	<div class="medium-12 columns">
@@ -281,7 +259,6 @@
 						    			<p class="services-text">Estamos en constante evolución, desarrollamos nuevas funcionalidades y actualizaciones, con las últimas tendencias y estándares de experiencia de usuario.</p>
 						    		</div>
 					    		</li>
-
 					    		<li class="services-box text-center">
 					    			<img class="services-img" src="http://static.tuproyecto.com/images/copo/services/copo-services-tools.png" alt="">
 					    			<div class="services-inner-box">
@@ -326,19 +303,16 @@
 				    </div>
 				</div>
 			</section>
-
-
+			{{-- copo testimonial  --}}
 			<section id="copo-testimonial" class="section-land block-vpadding-both" data-stellar-background-ratio="0.5">
 				<div class="row">
 			        <div class="medium-12 columns">
 			            <h2 class="title-section-land text-center block-vpadding-bottom white-text block-vpadding-top">Qué dicen nuestros clientes</h2>
 			        </div>
 			    </div>
-
 			    <div class="row collapse">
 					<div class="small-12 columns">
 						<div class="content-data-list">
-
 							<div class="tabs-content slick-carousel-content-testimonial-copo copo-testimonial-content">
 							  	<div id="person-1" class="content active text-center">
 							  		<div class="small-8 small-centered columns">
@@ -360,7 +334,6 @@
 								    	<p class="copo-testimonial-text white-text">"Praesent mi diam, lacinia sit amet risus ut, ultricies dapibus diam"</p>
 								    </div>
 							  	</div>
-
 							  	<div id="person-5" class="content text-center">
 							  		<div class="small-8 small-centered columns">
 								    	<p class="copo-testimonial-text white-text">"Sed fermentum tempor cursus. Praesent ornare fermentum eros. Maecenas viverra lacus ac quam eleifend euismod. Maecenas ac viverra lacus. Etiam mi eros, rutrum ac dui vitae, tincidunt mollis nisi."</p>
@@ -368,7 +341,6 @@
 							  	</div>
 							</div>
 							<ul class="tabs slick-carousel-testimonial-copo slick-browse" data-tab>
-
 								<li class="tab-title copo-testimonial-person-item active">
 									<a class="testimonial-person-anchor" href="#person-1" aria-controls="person-1">
 										<div class="text-center copo-testimonial-boxes">
@@ -387,45 +359,36 @@
 								<li class="tab-title copo-testimonial-person-item">
 									<a class="testimonial-person-anchor" href="#person-2" aria-controls="person-2">
 										<div class="text-center copo-testimonial-boxes">
-
 											<img class="testimonial-person-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/testimonial/testimonial-person-img.png" alt="">
-
 											<div class="copo-testimonial-person-text-box">
 												<h5 class="testimonial-person-name white-text">Persona 2</h5>
 												<span class="testimonial-person-position">Cargo</span>
 												<span class="testimonial-person-company">Empresa</span>
 											</div>
-
 										</div>
 									</a>
 								</li>
 								<li class="tab-title copo-testimonial-person-item">
 									<a class="testimonial-person-anchor" href="#person-3" aria-controls="person-3">
 										<div class="text-center copo-testimonial-boxes">
-
 											<img class="testimonial-person-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/testimonial/testimonial-person-img.png" alt="">
-
 											<div class="copo-testimonial-person-text-box">
 												<h5 class="testimonial-person-name white-text">Persona 3</h5>
 												<span class="testimonial-person-position">Cargo</span>
 												<span class="testimonial-person-company">Empresa</span>
 											</div>
-
 										</div>
 									</a>
 								</li>
 								<li class="tab-title copo-testimonial-person-item">
 									<a class="testimonial-person-anchor" href="#person-4" aria-controls="person-4">
 										<div class="text-center copo-testimonial-boxes">
-
 											<img class="testimonial-person-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/testimonial/testimonial-person-img.png" alt="">
-
 											<div class="copo-testimonial-person-text-box">
 												<h5 class="testimonial-person-name white-text">Persona 4</h5>
 												<span class="testimonial-person-position">Cargo</span>
 												<span class="testimonial-person-company">Empresa</span>
 											</div>
-
 										</div>
 									</a>
 								</li>
@@ -447,23 +410,17 @@
 					</div>
 				</div>
 			</section>
-
-
+			{{-- casos de estudio  --}}
 			<section id="copo-study-cases" class="section-land block-vpadding-both">
-
 				<div class="row">
 			        <div class="medium-12 columns">
 			            <h2 class="title-section-land text-center block-vpadding-bottom block-vpadding-top">Nuestros casos de estudio</h2>
 			            <p class="copo-study-cases-subtitle text-center text-paragraph-large">Donec tempus purus quis lectus sollicitudin, quis tincidunt augue pharetra. Suspendisse rhoncus nulla et lorem egestas pellentesque.</p>
 			        </div>
 			    </div>
-
 			    <div class="block-vpadding-bottom">
-
 				    <div class="row">
-
 				    	<div class="small-12 medium-4 columns">
-
 				    		<a class="study-cases-anchor" href="">
 				    			<div class="study-cases-box">
 				    				<img class="study-cases-mediumup-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/study-cases/study-cases-reb.jpg" alt="">
@@ -476,12 +433,8 @@
 				    				</div>
 				    			</div>
 				    		</a>
-
 				    	</div>
-
-
 				    	<div class="small-12 medium-4 columns">
-
 							<a class="study-cases-anchor" href="">
 				    			<div class="study-cases-box">
 				    				<img class="study-cases-mediumup-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/study-cases/study-cases-terpel.jpg" alt="">
@@ -494,7 +447,6 @@
 				    				</div>
 				    			</div>
 				    		</a>
-
 				    		<a class="study-cases-anchor" href="">
 				    			<div class="study-cases-box">
 				    				<img class="study-cases-mediumup-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/study-cases/study-cases-innpulsa.jpg" alt="">
@@ -507,11 +459,8 @@
 				    				</div>
 				    			</div>
 				    		</a>
-
 				    	</div>
-
 				    	<div class="small-12 medium-4 columns">
-
 				    		<a class="study-cases-anchor" href="">
 				    			<div class="study-cases-box">
 				    				<img class="study-cases-mediumup-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/study-cases/study-cases-lafayette.jpg" alt="">
@@ -536,13 +485,11 @@
 				    				</div>
 				    			</div>
 				    		</a>
-
 				    	</div>
 				    </div>
 				</div>
 			</section>
-
-
+			{{-- copo partners --}}
 			@if(isset($partners) && count($partners) > 0)
 				<section id="partners-land" class="section-land partners-logos copo-partners block-vpadding-both">
 					<div class="block-vpadding-bottom">
@@ -573,8 +520,7 @@
 					</div>
 				</section>
 			@endif
-
-
+			{{-- contacto --}}
 			<section id="copo-contact">
 				<div class="row collapse full-width col-equal-height">
 					<div class="small-12 tablet-4 columns">
@@ -594,7 +540,6 @@
 				</div>
 			</section>
 		</div>
-
 		{{-- Footer --}}
 		<footer class="footer" id="copo-footer-land">
 			<div class="copyright-social-footer">
@@ -634,9 +579,5 @@
 				</div>
 			</div>
 		</footer>
-
 	</div>
 @stop
-
-
-

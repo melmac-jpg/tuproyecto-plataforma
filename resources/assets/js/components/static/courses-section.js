@@ -1,5 +1,5 @@
 // resources/assets/js/components/static/courses-section.js
-import React, { Component } from 'react';
+import React from 'react';
 import PropTypes from 'prop-types';
 import { bindActionCreators } from 'redux';
 import { connect } from 'react-redux';
@@ -38,7 +38,7 @@ const WrapPreload = ({ count=0 }) => (
 );
 
 const renderCourses = ({ ellipsisToRef }) => {
-    return (course, i) => (
+    return (course) => (
         <li key={course.codigoCurso}>
             <a
                 href={ Misc.urlFull(laroute.route('aprende.categoria.curso', {
@@ -77,8 +77,7 @@ const CoursesSection = ({ results, isLoading}) => {
             <NoSSR onSSR={ <WrapPreload count={4} /> }>
                 <div className="content-courses-summary content-data-list">
                     { !isLoading &&
-                        !results.length &&
-                            <NoResults hasResults={false} message={`No hay cursos para el canal`} />
+                        <NoResults hasResults={!!results.length} message={`No hay cursos para el canal`} />
                     }
                     <ul className="courses-section-list no-bullet">
                         { results.map(renderCourses({

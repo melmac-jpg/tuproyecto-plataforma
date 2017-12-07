@@ -39,8 +39,8 @@ const WrapPreload = ({ count=0 }) => (
 );
 
 const renderEvents = () => {
-    return (event, i) => (
-        <li key={i}>
+    return (event) => (
+        <li key={event.urlEvento}>
             <a href={ Misc.urlFull(laroute.route('calendario.evento.show', { evento: event.urlEvento })) } className="card-event-summary card-data-info">
                 <p className="text-xmd dark-text normal-text">{event.nombreEvento}</p>
                 <span className="text-sm gray-base-text">
@@ -58,46 +58,77 @@ const renderEvents = () => {
     );
 };
 
-const EventsSection = ({ results, isLoading }) => (
-    <div className="events-summary-section panel-content with-title radius">
-        <h6 className="title-panel white-bg lighter-header clean-bottom text-sm gray-base-text">Eventos próximos</h6>
-        <NoSSR onSSR={ <WrapPreload count={4} /> }>
-            <div className="content-events-summary content-data-list">
-                { !isLoading &&
-                    !results.length &&
-                        <NoResults hasResults={false} message={`No hay eventos para el canal`} />
-                }
-                <ul className="events-section-list no-bullet">
-                     { results.map(renderEvents()) }
-                     { isLoading && renderPreload(4) }
-                </ul>
+class EventsSection extends Component {
+    constructor(props) {
+        super(props);
+
+        // initial attributes
+        this.previousLocation = props.location;
+    }
+
+    componentWillUpdate(nextProps) {
+        const { location } = this.props;
+
+        // set previousLocation if props.location is not modal
+        if (
+            nextProps.history.action !== 'POP' &&
+            (!location.state || !location.state.modal)
+        ) {
+            this.previousLocation = this.props.location
+        }
+    }
+
+    render() {
+        const { results, isLoading, match, location } = this.props;
+
+        const isModal = !!(
+          location.state &&
+          location.state.modal &&
+          this.previousLocation !== location // not initial render
+        );
+
+        return(
+            <div className="events-summary-section panel-content with-title radius">
+                <h6 className="title-panel white-bg lighter-header clean-bottom text-sm gray-base-text">Eventos próximos</h6>
+                <NoSSR onSSR={ <WrapPreload count={4} /> }>
+                    <div className="content-events-summary content-data-list">
+                        { !isLoading &&
+                            <NoResults hasResults={!!results.length} message={`No hay eventos para el canal`} />
+                        }
+                        <ul className="events-section-list no-bullet">
+                             { results.map(renderEvents()) }
+                             { isLoading && renderPreload(4) }
+                        </ul>
+                    </div>
+                </NoSSR>
+                <div className="panel-action">
+                    <ul className="inline-list-grid align-center text-sm">
+                        <li className="text-left">
+                            <a href={Misc.urlFull(laroute.route('calendario.index'))}>Ver más</a>
+                        </li>
+                        <li className="text-right">
+                            <Link
+                                to={{
+                                    pathname: `${this.previousLocation.pathname}${match.isExact ? '/general' : ''}/create/event`,
+                                    state: {
+                                        modal: true
+                                    }
+                                }}
+                                className="button xtiny inst-secondary-outline radius btn-lowerc btn-clean-margin">
+                                <i className="mdi mdi-plus mdi-14 vcenter icon-btn"></i>
+                                Crear
+                            </Link>
+                        </li>
+                    </ul>
+                </div>
             </div>
-        </NoSSR>
-        <div className="panel-action">
-            <ul className="inline-list-grid align-center text-sm">
-                <li className="text-left">
-                    <a href={Misc.urlFull(laroute.route('calendario.index'))}>Ver más</a>
-                </li>
-                {/*<li className="text-right">
-                    <Link
-                        to={{
-                            pathname: `/comunidad/${ch.urlCanal}`,
-                            state: {
-                                channel: ch.urlCanal,
-                                codChannel: ch.codigoCanal
-                            }
-                        }}
-                        className="button xtiny inst-secondary-outline radius btn-lowerc btn-clean-margin">
-                        <i className="mdi mdi-plus mdi-14 vcenter icon-btn"></i>
-                        Crear
-                    </Link>
-                </li>*/}
-            </ul>
-        </div>
-    </div>
-);
+        );
+    }
+}
 
 EventsSection.propTypes = {
+    match: PropTypes.object.isRequired,
+    location: PropTypes.object.isRequired,
     results: PropTypes.arrayOf(
         PropTypes.object
     ).isRequired,

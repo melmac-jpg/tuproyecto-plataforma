@@ -80,16 +80,13 @@ class Asesoria extends Model {
 		// Users mentoring
 		$query->join('seguridad.usuario as mentor', 'asesoria.seg_codigo_usuario', '=', 'mentor.codigo_usuario');
 		$query->leftJoin('core.persona as pmentor', 'mentor.codigo_usuario', '=', 'pmentor.codigo_usuario');
-		
+
 		$query->join('seguridad.usuario as emprendedor', 'asesoria.codigo_usuario', '=', 'emprendedor.codigo_usuario');
 		$query->leftJoin('core.persona as pemprendedor', 'emprendedor.codigo_usuario', '=', 'pemprendedor.codigo_usuario');
 
 		// Entrepreneurship
 		$query->join('core.entidad', 'asesoria.codigo_entidad', '=', 'entidad.codigo_entidad');
 		$query->join('seguridad.usuario as emprendimiento', 'entidad.codigo_usuario', '=', 'emprendimiento.codigo_usuario');
-		
-		
-
 		$query->join('core.tipo_asesoria', 'asesoria.codigo_tipo_asesoria', '=', 'tipo_asesoria.codigo_tipo_asesoria');
 
 		// City / Country
@@ -151,7 +148,7 @@ class Asesoria extends Model {
 		// Users mentoring
 		$query->join('seguridad.usuario as mentor', 'asesoria.seg_codigo_usuario', '=', 'mentor.codigo_usuario');
 		$query->leftJoin('core.persona as pmentor', 'mentor.codigo_usuario', '=', 'pmentor.codigo_usuario');
-		
+
 		$query->join('seguridad.usuario as emprendedor', 'asesoria.codigo_usuario', '=', 'emprendedor.codigo_usuario');
 		$query->leftJoin('core.persona as pemprendedor', 'emprendedor.codigo_usuario', '=', 'pemprendedor.codigo_usuario');
 
@@ -194,7 +191,7 @@ class Asesoria extends Model {
 				});
     		break;
 		}
-			
+
       	if(Input::has('theme')) {
 			$query->where('tipo_asesoria.url_tipo_asesoria', Input::get('theme'));
 		}
@@ -241,7 +238,7 @@ class Asesoria extends Model {
 		// data entrepreneurship
 		$object->nombre_emprendimiento = $advice->nombre_emprendimiento;
 		$object->descripcion_emprendimiento = $advice->descripcion_emprendimiento;
-		$object->url_emprendimiento = $advice->url_emprendimiento;		
+		$object->url_emprendimiento = $advice->url_emprendimiento;
 
 		// data mentor
 		$object->nombre_usuario_mentor = $advice->nombre_usuario_mentor;
@@ -284,7 +281,7 @@ class Asesoria extends Model {
 
     public function tags()
     {
-        return $this->belongsToMany('App\Tag', 'core.tag_asesoria', 'codigo_asesoria', 'codigo_tag');   
+        return $this->belongsToMany('App\Tag', 'core.tag_asesoria', 'codigo_asesoria', 'codigo_tag');
     }
 
 }

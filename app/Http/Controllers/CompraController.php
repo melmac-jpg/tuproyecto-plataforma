@@ -199,7 +199,6 @@ class CompraController extends Controller
 	 */
 	public function update(Request $request, $id)
 	{
-		// return $request->all();
 		if ($request->ajax()) {
 
 			// Decrypt src-params
@@ -218,13 +217,13 @@ class CompraController extends Controller
 				abort(404);
 			}
 
-			$seller = Usuario::getEntitysUser($purchase->seg_codigo_usuario);
-			if(count($seller) == 0 ){
+			$product = Producto::find($purchase->codigo_producto);
+			if(!$product instanceof Producto) {
 				abort(404);
 			}
 
-			$product = Producto::find($purchase->codigo_producto);
-			if(!$product instanceof Producto) {
+			$seller = Usuario::find($product->seg_codigo_usuario);
+			if(!$seller instanceof Usuario){
 				abort(404);
 			}
 

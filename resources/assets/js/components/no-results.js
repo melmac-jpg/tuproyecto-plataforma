@@ -1,4 +1,4 @@
-// resources/assets/js/componets/no-results.js
+// resources/assets/js/components/no-results.js
 import React from 'react';
 import PropTypes from 'prop-types';
 
@@ -13,11 +13,12 @@ const NoResults = ({ children, message, hasResults }) => (
 
 NoResults.propTypes = {
     children: PropTypes.element,
-    message: PropTypes.string
+    message: PropTypes.string,
+    hasResults: PropTypes.bool
 }
 
 NoResults.defaultProps = {
-    hasResults: false,
+    hasResults: true,
     message: 'No hay resultados.'
 };
 

@@ -10,15 +10,18 @@
 				margin-bottom: 30px;
     		padding-bottom: 30px;
 
-				&:after {
-					content: url('https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/copo-landing-arrow-down.png');
-					position: absolute;
-					width: 36px;
-					height: 21px;
-					bottom: -10px;
-					left: 50%;
-					margin-left: -18px;
-				}
+    		@media #{$tablet-up} {
+
+					&:after {
+						content: url('https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/copo-landing-arrow-down.png');
+						position: absolute;
+						width: 36px;
+						height: 21px;
+						bottom: -10px;
+						left: 50%;
+						margin-left: -18px;
+					}
+    		}
 			}
 		}
 
@@ -82,10 +85,16 @@
 				overflow: hidden;
 				width: 33px;
 				height: 48px;
+				position: absolute;
+    		top: 0;
+
+    		@media #{$mobile-only} {
+    			top: 57px;
+    		}
 			}
 
 			.slick-prev {
-				@media #{$medium-only}, #{$large-only}, #{$xlarge-only} {
+				@media #{$mobile-only}, #{$medium-up} {
 					left: 20px;
 				}
 
@@ -95,7 +104,7 @@
 			}
 
 			.slick-next {
-				@media #{$medium-only}, #{$large-only}, #{$xlarge-only} {
+				@media #{$mobile-only}, #{$medium-up} {
 					right: 20px;
 				}
 
@@ -104,7 +113,5 @@
 				}
 			}
 		}
-
-
 	}
 }

@@ -26,6 +26,12 @@ const ChoosePublishing = ({ match, onClose, style }) => {
                     iconClass="mdi mdi-pin gray-base mdi-42"
                     className="choice-publishing-type"
                 />
+                {/*<ItemCheckLink
+                    to={{ pathname: `${match.url}/forum`, state: { modal: true } }}
+                    label="Foro"
+                    iconClass="mdi mdi-forum gray-base mdi-42"
+                    className="choice-publishing-type"
+                />*/}
                 <ItemCheckLink
                     to={{ pathname: `${match.url}/event`, state: { modal: true } }}
                     label="Evento"

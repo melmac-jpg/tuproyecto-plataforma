@@ -21,6 +21,11 @@ preloadedState = mapValues(preloadedState, (obj, key) => {
     return obj;
 });
 
+// set environment variables of preloaded state
+if(preloadedState.session) {
+    if(preloadedState.session.slugInstitution) process.env.SLUG_INSTITUTION = preloadedState.session.slugInstitution;
+}
+
 const AppClient = () => (
     <Provider store={factoryStore(preloadedState)}>
         <Router basename={ process.env.NODE_ENV !== 'production' || process.env.TEST ? process.env.BASE_PATHNAME : '' }>

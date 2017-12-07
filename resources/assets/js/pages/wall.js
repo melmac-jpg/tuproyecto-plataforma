@@ -36,7 +36,7 @@ const Wall = (props) => {
                     {/* Show static sections */}
                     <aside className="right-aside-wrapper">
                         <ProfileCompletedInfo />
-                        <ActiveAccount text={`Verifica tu cuenta para acceder a contenido premium`} />
+                        <ActiveAccount />
                         <CoursesSection listId={shallowCourseListId} field="channel" />
                     </aside>
                 </div>

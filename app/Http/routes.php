@@ -64,7 +64,7 @@ Route::group(['middleware' => 'auth'], function()
 	Route::group(['prefix' => 'comunidad'], function()
 	{
 		Route::resource('comentario', 'ComentarioMuroController', ['only' => ['index','store']]);
-		Route::resource('canalusuario', 'CanalUsuarioController', ['only' => ['index','store']]);
+		Route::resource('canalusuario', 'CanalUsuarioController', ['only' => ['index','store','update']]);
 	});
 	Route::resource('comunidad', 'MuroController', ['only' => ['index','store','destroy', 'show']]);
 
@@ -170,9 +170,14 @@ Route::get('verifyaccount', ['as' => 'verify.account', 'uses' => 'UsuarioControl
 Route::resource('ciudades', 'CiudadController', ['only' => ['index']]);
 
 /*
-| Ciudades
+| Profesiones
 */
 Route::resource('profesiones', 'ProfesionController', ['only' => ['index']]);
+
+/*
+| Ocupaciones
+*/
+Route::resource('ocupaciones', 'OcupacionController', ['only' => ['index']]);
 
 /*
 | Prefix Like
@@ -362,7 +367,7 @@ Route::group(['prefix' => 'marketplace'], function()
 
 	Route::get('{tab}', ['as' => 'marketplace.tab', 'uses' => 'ProductoController@index'])->where('tab', 'favoritos|misproductos');
 });
-Route::resource('marketplace', 'ProductoController', ['only' => ['index','create','store','show','update','destroy']]);
+Route::resource('marketplace', 'ProductoController', ['except' => ['edit']]);
 
 /*
 | Prefix Evaluador
@@ -496,6 +501,7 @@ Route::group(['prefix' => 'api'], function() {
 	Route::resource('curso', 'Api\CursoController', ['only' => ['index']]);
 	Route::resource('blog', 'Api\BlogController', ['only' => ['index']]);
 	Route::resource('evento', 'Api\EventoController', ['only' => ['index']]);
+	Route::resource('foro', 'Api\ForoController', ['only' => ['index']]);
 });
 
 /*

@@ -131,7 +131,7 @@ class EventoController extends Controller {
 							$data['codigo_canal'] = $channel instanceof Canal ?  $channel->codigo_canal : null;
 							$data['codigo_modulo'] = Modulo::getModule('calendar');
 							$data['codigo_recurso_modulo'] = $event->codigo_evento;
-							$data['texto_muro'] = sprintf('%s <a href="%s" target="_blank">Ver más</a>', $event->nombre_evento, route('calendario.evento.show', ['evento' => $event->url_evento]));
+							$data['texto_muro'] = sprintf('%s <a href="%s">Ver más</a>', $event->nombre_evento, route('calendario.evento.show', ['evento' => $event->url_evento]));
 
 							$muro = Muro::store($data);
 							if( !$muro instanceof Muro ) {

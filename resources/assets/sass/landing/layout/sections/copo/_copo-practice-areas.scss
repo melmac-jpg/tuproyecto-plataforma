@@ -30,6 +30,12 @@
 					@media #{$tablet-only}, #{$small-only}, #{$mobile-only} {
 						font-size: rem-calc(14);
 					}
+
+					.selectrain {
+						color: $selectrain-dark-green-color;
+
+
+					}
 				}
 			}
 

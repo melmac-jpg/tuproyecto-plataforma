@@ -40,7 +40,7 @@
 								<div class="small-12 columns input-field">
 									<select name="category" placeholder="Categorías" class="change-choice">
 										<option value="" <%- category == '' ? 'selected' : '' %>>Todos</option>
-										@foreach(App\CategoriaProducto::getCategories() as $key => $value)
+										@foreach(App\CategoriaProducto::getCategories(true) as $key => $value)
 											<option value="{{ $key }}" <%- typeof(category) !== 'undefined' && category == '{{ $key }}' ? 'selected' : '' %>>{{ $value }}</option>
 										@endforeach
 									</select>
@@ -725,7 +725,7 @@
 											{{-- Render info summary --}}
 										</div>
 									</li>
-									<% if(!_.isUndefined(entidad_usuario) && !_.isNull(entidad_usuario)) { %>
+									<% if(!_.isUndefined(seg_codigo_usuario) && !_.isNull(seg_codigo_usuario)) { %>
 										<li>
 											<h6 class="dark-text bold-header">{{ transtp('entities.entity') }}</h6>
 											<div id="product-infoentity-container" class="editable-item">

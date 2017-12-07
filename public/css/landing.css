@@ -27397,117 +27397,121 @@ html, html a {
   .text-xbg * {
     font-size: 1.25rem; }
 
-/* line 454, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 451, ../../resources/assets/sass/material/base/_fonts.scss */
+.wrap-text {
+  word-break: break-word; }
+
+/* line 458, ../../resources/assets/sass/material/base/_fonts.scss */
 h1.thin-header, h2.thin-header, h3.thin-header, h4.thin-header, h5.thin-header, h6.thin-header {
   font-weight: 300 !important; }
-/* line 459, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 463, ../../resources/assets/sass/material/base/_fonts.scss */
 h1.lighter-header, h2.lighter-header, h3.lighter-header, h4.lighter-header, h5.lighter-header, h6.lighter-header {
   font-weight: 500 !important; }
-/* line 464, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 468, ../../resources/assets/sass/material/base/_fonts.scss */
 h1.bold-header, h2.bold-header, h3.bold-header, h4.bold-header, h5.bold-header, h6.bold-header {
   font-weight: 700 !important; }
-/* line 470, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 474, ../../resources/assets/sass/material/base/_fonts.scss */
 h1.heavy-header, h2.heavy-header, h3.heavy-header, h4.heavy-header, h5.heavy-header, h6.heavy-header {
   font-weight: 800 !important; }
-/* line 476, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 480, ../../resources/assets/sass/material/base/_fonts.scss */
 h1.purple-blue, h2.purple-blue, h3.purple-blue, h4.purple-blue, h5.purple-blue, h6.purple-blue {
   color: #2A3670; }
-  /* line 478, ../../resources/assets/sass/material/base/_fonts.scss */
+  /* line 482, ../../resources/assets/sass/material/base/_fonts.scss */
   h1.purple-blue > *, h2.purple-blue > *, h3.purple-blue > *, h4.purple-blue > *, h5.purple-blue > *, h6.purple-blue > * {
     color: #2A3670; }
-/* line 483, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 487, ../../resources/assets/sass/material/base/_fonts.scss */
 h1.light-purple-blue, h2.light-purple-blue, h3.light-purple-blue, h4.light-purple-blue, h5.light-purple-blue, h6.light-purple-blue {
   color: #646F93; }
-  /* line 485, ../../resources/assets/sass/material/base/_fonts.scss */
+  /* line 489, ../../resources/assets/sass/material/base/_fonts.scss */
   h1.light-purple-blue > *, h2.light-purple-blue > *, h3.light-purple-blue > *, h4.light-purple-blue > *, h5.light-purple-blue > *, h6.light-purple-blue > * {
     color: #646F93; }
-/* line 490, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 494, ../../resources/assets/sass/material/base/_fonts.scss */
 h1.sky-blue, h2.sky-blue, h3.sky-blue, h4.sky-blue, h5.sky-blue, h6.sky-blue {
   color: #3199D3; }
-  /* line 492, ../../resources/assets/sass/material/base/_fonts.scss */
+  /* line 496, ../../resources/assets/sass/material/base/_fonts.scss */
   h1.sky-blue > *, h2.sky-blue > *, h3.sky-blue > *, h4.sky-blue > *, h5.sky-blue > *, h6.sky-blue > * {
     color: #3199D3; }
-/* line 497, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 501, ../../resources/assets/sass/material/base/_fonts.scss */
 h1.clean-top, h2.clean-top, h3.clean-top, h4.clean-top, h5.clean-top, h6.clean-top {
   margin-top: 0px !important; }
-/* line 501, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 505, ../../resources/assets/sass/material/base/_fonts.scss */
 h1.clean-bottom, h2.clean-bottom, h3.clean-bottom, h4.clean-bottom, h5.clean-bottom, h6.clean-bottom {
   margin-bottom: 0px !important; }
-/* line 505, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 509, ../../resources/assets/sass/material/base/_fonts.scss */
 h1.clean-header, h2.clean-header, h3.clean-header, h4.clean-header, h5.clean-header, h6.clean-header {
   margin-top: 0px !important;
   margin-bottom: 0px !important; }
 
-/* line 516, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 520, ../../resources/assets/sass/material/base/_fonts.scss */
 p.clean-bottom {
   margin-bottom: 0px !important; }
-/* line 520, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 524, ../../resources/assets/sass/material/base/_fonts.scss */
 p.block-text-xsmall {
   font-size: 0.75rem; }
-/* line 525, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 529, ../../resources/assets/sass/material/base/_fonts.scss */
 p.block-text-small {
   font-size: 0.8125rem; }
-/* line 530, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 534, ../../resources/assets/sass/material/base/_fonts.scss */
 p.block-text-xmedium, .terms-institution p {
   font-size: 0.875rem; }
-/* line 535, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 539, ../../resources/assets/sass/material/base/_fonts.scss */
 p.block-text-medium {
   font-size: 0.9375rem; }
-/* line 540, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 544, ../../resources/assets/sass/material/base/_fonts.scss */
 p.block-text-large {
   font-size: 1.0625rem; }
-/* line 545, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 549, ../../resources/assets/sass/material/base/_fonts.scss */
 p.block-text-xlarge {
   font-size: 1.125rem; }
 
-/* line 555, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 559, ../../resources/assets/sass/material/base/_fonts.scss */
 span a {
   color: #2A3670; }
-  /* line 557, ../../resources/assets/sass/material/base/_fonts.scss */
+  /* line 561, ../../resources/assets/sass/material/base/_fonts.scss */
   span a:hover {
     color: #3199D3; }
-/* line 562, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 566, ../../resources/assets/sass/material/base/_fonts.scss */
 span.span-xsmall {
   font-size: 0.75rem !important; }
-  /* line 564, ../../resources/assets/sass/material/base/_fonts.scss */
+  /* line 568, ../../resources/assets/sass/material/base/_fonts.scss */
   span.span-xsmall a {
     font-size: 0.75rem; }
-/* line 569, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 573, ../../resources/assets/sass/material/base/_fonts.scss */
 span.span-small {
   font-size: 0.8125rem !important; }
-  /* line 571, ../../resources/assets/sass/material/base/_fonts.scss */
+  /* line 575, ../../resources/assets/sass/material/base/_fonts.scss */
   span.span-small a {
     font-size: 0.8125rem; }
-/* line 575, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 579, ../../resources/assets/sass/material/base/_fonts.scss */
 span.span-xmedium {
   font-size: 0.9375rem -0.0625rem !important; }
-  /* line 577, ../../resources/assets/sass/material/base/_fonts.scss */
+  /* line 581, ../../resources/assets/sass/material/base/_fonts.scss */
   span.span-xmedium a {
     font-size: 0.875rem; }
-/* line 581, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 585, ../../resources/assets/sass/material/base/_fonts.scss */
 span.span-medium {
   font-size: 0.9375rem !important; }
-  /* line 583, ../../resources/assets/sass/material/base/_fonts.scss */
+  /* line 587, ../../resources/assets/sass/material/base/_fonts.scss */
   span.span-medium a {
     font-size: 0.9375rem; }
-/* line 587, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 591, ../../resources/assets/sass/material/base/_fonts.scss */
 span.span-large {
   font-size: 1.0625rem !important; }
-  /* line 589, ../../resources/assets/sass/material/base/_fonts.scss */
+  /* line 593, ../../resources/assets/sass/material/base/_fonts.scss */
   span.span-large a {
     font-size: 1.0625rem; }
-/* line 593, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 597, ../../resources/assets/sass/material/base/_fonts.scss */
 span.span-xlarge {
   font-size: 1.125rem !important; }
-  /* line 595, ../../resources/assets/sass/material/base/_fonts.scss */
+  /* line 599, ../../resources/assets/sass/material/base/_fonts.scss */
   span.span-xlarge a {
     font-size: 1.125rem; }
-/* line 600, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 604, ../../resources/assets/sass/material/base/_fonts.scss */
 span.linear-span {
   display: inline-block;
   line-height: 1.1; }
 
-/* line 609, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 613, ../../resources/assets/sass/material/base/_fonts.scss */
 .label.single {
   display: inline-block;
   font-family: "San Francisco", "Helvetica Neue", Helvetica, Roboto, Arial, sans-serif;
@@ -27526,7 +27530,7 @@ span.linear-span {
   padding-left: 0px;
   margin-top: inherit;
   line-height: 1.3; }
-/* line 618, ../../resources/assets/sass/material/base/_fonts.scss */
+/* line 622, ../../resources/assets/sass/material/base/_fonts.scss */
 .label.title {
   display: inline-block;
   font-family: "San Francisco", "Helvetica Neue", Helvetica, Roboto, Arial, sans-serif;
@@ -44716,87 +44720,123 @@ form .count-field-char {
   font-weight: 300;
   color: #2E2E2E; }
 /* line 454, ../../resources/assets/sass/material/module/_forms.scss */
-form input, form textarea, form select {
+form input:not([type]),
+form input[type]:not([type="radio"]):not([type="checkbox"]),
+form textarea,
+form textarea.materialize-textarea,
+form select {
   vertical-align: bottom; }
-  /* line 457, ../../resources/assets/sass/material/module/_forms.scss */
-  form input:focus, form textarea:focus, form select:focus {
+  /* line 462, ../../resources/assets/sass/material/module/_forms.scss */
+  form input:not([type]):focus,
+  form input[type]:not([type="radio"]):not([type="checkbox"]):focus,
+  form textarea:focus,
+  form textarea.materialize-textarea:focus,
+  form select:focus {
     outline: none; }
   /* line 61, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
-  form input:-moz-placeholder, form textarea:-moz-placeholder, form select:-moz-placeholder {
+  form input:not([type]):-moz-placeholder,
+  form input[type]:not([type="radio"]):not([type="checkbox"]):-moz-placeholder,
+  form textarea:-moz-placeholder,
+  form textarea.materialize-textarea:-moz-placeholder,
+  form select:-moz-placeholder {
     font-size: 0.875rem;
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
   /* line 64, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
-  form input::-moz-placeholder, form textarea::-moz-placeholder, form select::-moz-placeholder {
+  form input:not([type])::-moz-placeholder,
+  form input[type]:not([type="radio"]):not([type="checkbox"])::-moz-placeholder,
+  form textarea::-moz-placeholder,
+  form textarea.materialize-textarea::-moz-placeholder,
+  form select::-moz-placeholder {
     font-size: 0.875rem;
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
   /* line 67, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
-  form input:-ms-input-placeholder, form textarea:-ms-input-placeholder, form select:-ms-input-placeholder {
+  form input:not([type]):-ms-input-placeholder,
+  form input[type]:not([type="radio"]):not([type="checkbox"]):-ms-input-placeholder,
+  form textarea:-ms-input-placeholder,
+  form textarea.materialize-textarea:-ms-input-placeholder,
+  form select:-ms-input-placeholder {
     font-size: 0.875rem;
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
   /* line 56, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
-  form input::-webkit-input-placeholder, form textarea::-webkit-input-placeholder, form select::-webkit-input-placeholder {
+  form input:not([type])::-webkit-input-placeholder,
+  form input[type]:not([type="radio"]):not([type="checkbox"])::-webkit-input-placeholder,
+  form textarea::-webkit-input-placeholder,
+  form textarea.materialize-textarea::-webkit-input-placeholder,
+  form select::-webkit-input-placeholder {
     font-size: 0.875rem;
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 470, ../../resources/assets/sass/material/module/_forms.scss */
-  form input.invalid + label:not(.active):after, form input:focus.invalid + label:not(.active):after, form textarea.invalid + label:not(.active):after, form textarea:focus.invalid + label:not(.active):after, form select.invalid + label:not(.active):after, form select:focus.invalid + label:not(.active):after {
-    top: 40px;
+  /* line 475, ../../resources/assets/sass/material/module/_forms.scss */
+  form input:not([type]).invalid + label:not(.active):after, form input:not([type]):focus.invalid + label:not(.active):after,
+  form input[type]:not([type="radio"]):not([type="checkbox"]).invalid + label:not(.active):after,
+  form input[type]:not([type="radio"]):not([type="checkbox"]):focus.invalid + label:not(.active):after,
+  form textarea.invalid + label:not(.active):after,
+  form textarea:focus.invalid + label:not(.active):after,
+  form textarea.materialize-textarea.invalid + label:not(.active):after,
+  form textarea.materialize-textarea:focus.invalid + label:not(.active):after,
+  form select.invalid + label:not(.active):after,
+  form select:focus.invalid + label:not(.active):after {
+    top: 35px;
     font-size: 0.8rem; }
-  /* line 476, ../../resources/assets/sass/material/module/_forms.scss */
-  form input + label:after, form textarea + label:after, form select + label:after {
-    top: 55px; }
-/* line 482, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 481, ../../resources/assets/sass/material/module/_forms.scss */
+  form input:not([type]) + label:after,
+  form input[type]:not([type="radio"]):not([type="checkbox"]) + label:after,
+  form textarea + label:after,
+  form textarea.materialize-textarea + label:after,
+  form select + label:after {
+    top: 56px; }
+/* line 487, ../../resources/assets/sass/material/module/_forms.scss */
 form .terms-content [type="checkbox"] {
   vertical-align: middle;
   width: auto; }
-/* line 489, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 494, ../../resources/assets/sass/material/module/_forms.scss */
 form .terms-content label {
   display: inline-block;
   vertical-align: top;
   width: auto; }
-/* line 500, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 505, ../../resources/assets/sass/material/module/_forms.scss */
 form input[type="radio"] + label, form input[type="checkbox"] + label {
   color: #8D8D8D; }
-/* line 505, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 510, ../../resources/assets/sass/material/module/_forms.scss */
 form input[type="radio"].check-btn, form input[type="checkbox"].check-btn {
   position: absolute;
   left: -9999px;
   filter: progid:DXImageTransform.Microsoft.Alpha(Opacity=0);
   opacity: 0; }
-  /* line 510, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 515, ../../resources/assets/sass/material/module/_forms.scss */
   form input[type="radio"].check-btn + label, form input[type="checkbox"].check-btn + label {
     display: inline-block;
     margin: 0.625rem 0.3125rem; }
-  /* line 519, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 524, ../../resources/assets/sass/material/module/_forms.scss */
   form input[type="radio"].check-btn:checked + label.button, form input[type="checkbox"].check-btn:checked + label.button {
     cursor: default;
     -moz-box-shadow: 0px 3px 12px rgba(0, 0, 0, 0.3) !important;
     -webkit-box-shadow: 0px 3px 12px rgba(0, 0, 0, 0.3) !important;
     box-shadow: 0px 3px 12px rgba(0, 0, 0, 0.3) !important; }
-    /* line 524, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 529, ../../resources/assets/sass/material/module/_forms.scss */
     form input[type="radio"].check-btn:checked + label.button:hover, form input[type="radio"].check-btn:checked + label.button:focus, form input[type="checkbox"].check-btn:checked + label.button:hover, form input[type="checkbox"].check-btn:checked + label.button:focus {
       background-color: #FFFFFF; }
-/* line 531, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 536, ../../resources/assets/sass/material/module/_forms.scss */
 form input[type="radio"].role-check, form input[type="checkbox"].role-check {
   position: absolute;
   left: -9999px;
   filter: progid:DXImageTransform.Microsoft.Alpha(Opacity=0);
   opacity: 0; }
-  /* line 536, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 541, ../../resources/assets/sass/material/module/_forms.scss */
   form input[type="radio"].role-check + label, form input[type="checkbox"].role-check + label {
     display: inline-block;
     padding: 1.25rem 1.25rem 0.9375rem;
     text-align: center;
     cursor: pointer;
     margin: 0; }
-    /* line 543, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 548, ../../resources/assets/sass/material/module/_forms.scss */
     form input[type="radio"].role-check + label .circle-role, form input[type="checkbox"].role-check + label .circle-role {
       margin-bottom: 0.625rem;
       min-width: 1em;
@@ -44921,23 +44961,23 @@ form input[type="radio"].role-check, form input[type="checkbox"].role-check {
           -moz-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
           -webkit-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
           box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0; }
-    /* line 562, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 567, ../../resources/assets/sass/material/module/_forms.scss */
     form input[type="radio"].role-check + label .rol-name, form input[type="checkbox"].role-check + label .rol-name {
       display: inline-block;
       width: 100%; }
-    /* line 567, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 572, ../../resources/assets/sass/material/module/_forms.scss */
     form input[type="radio"].role-check + label .circle-check, form input[type="checkbox"].role-check + label .circle-check {
       visibility: hidden; }
-    /* line 572, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 577, ../../resources/assets/sass/material/module/_forms.scss */
     form input[type="radio"].role-check + label .icon-rol-check:before, form input[type="checkbox"].role-check + label .icon-rol-check:before {
       content: "\F131"; }
-    /* line 578, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 583, ../../resources/assets/sass/material/module/_forms.scss */
     form input[type="radio"].role-check + label:hover .circle-check, form input[type="checkbox"].role-check + label:hover .circle-check {
       visibility: visible; }
-  /* line 590, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 595, ../../resources/assets/sass/material/module/_forms.scss */
   form input[type="radio"].role-check.investor + label, form input[type="checkbox"].role-check.investor + label {
     color: #727272; }
-    /* line 593, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 598, ../../resources/assets/sass/material/module/_forms.scss */
     form input[type="radio"].role-check.investor + label .circle-role, form input[type="checkbox"].role-check.investor + label .circle-role {
       min-width: 1em;
       min-height: 1em;
@@ -44990,7 +45030,7 @@ form input[type="radio"].role-check, form input[type="checkbox"].role-check {
           -moz-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
           -webkit-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
           box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0; }
-  /* line 600, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 605, ../../resources/assets/sass/material/module/_forms.scss */
   form input[type="radio"].role-check.investor:checked + label .circle-role, form input[type="radio"].role-check.investor + label:hover .circle-role, form input[type="checkbox"].role-check.investor:checked + label .circle-role, form input[type="checkbox"].role-check.investor + label:hover .circle-role {
     min-width: 1em;
     min-height: 1em;
@@ -45042,10 +45082,10 @@ form input[type="radio"].role-check, form input[type="checkbox"].role-check {
         -moz-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
         -webkit-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
         box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0; }
-  /* line 607, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 612, ../../resources/assets/sass/material/module/_forms.scss */
   form input[type="radio"].role-check.entrepreneur + label, form input[type="checkbox"].role-check.entrepreneur + label {
     color: #FF9100; }
-    /* line 610, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 615, ../../resources/assets/sass/material/module/_forms.scss */
     form input[type="radio"].role-check.entrepreneur + label .circle-role, form input[type="checkbox"].role-check.entrepreneur + label .circle-role {
       min-width: 1em;
       min-height: 1em;
@@ -45098,7 +45138,7 @@ form input[type="radio"].role-check, form input[type="checkbox"].role-check {
           -moz-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
           -webkit-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
           box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0; }
-  /* line 617, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 622, ../../resources/assets/sass/material/module/_forms.scss */
   form input[type="radio"].role-check.entrepreneur:checked + label .circle-role, form input[type="radio"].role-check.entrepreneur + label:hover .circle-role, form input[type="checkbox"].role-check.entrepreneur:checked + label .circle-role, form input[type="checkbox"].role-check.entrepreneur + label:hover .circle-role {
     min-width: 1em;
     min-height: 1em;
@@ -45150,10 +45190,10 @@ form input[type="radio"].role-check, form input[type="checkbox"].role-check {
         -moz-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
         -webkit-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
         box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0; }
-  /* line 624, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 629, ../../resources/assets/sass/material/module/_forms.scss */
   form input[type="radio"].role-check.mentor + label, form input[type="checkbox"].role-check.mentor + label {
     color: #40BFFF; }
-    /* line 627, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 632, ../../resources/assets/sass/material/module/_forms.scss */
     form input[type="radio"].role-check.mentor + label .circle-role, form input[type="checkbox"].role-check.mentor + label .circle-role {
       min-width: 1em;
       min-height: 1em;
@@ -45206,7 +45246,7 @@ form input[type="radio"].role-check, form input[type="checkbox"].role-check {
           -moz-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
           -webkit-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
           box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0; }
-  /* line 634, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 639, ../../resources/assets/sass/material/module/_forms.scss */
   form input[type="radio"].role-check.mentor:checked + label .circle-role, form input[type="radio"].role-check.mentor + label:hover .circle-role, form input[type="checkbox"].role-check.mentor:checked + label .circle-role, form input[type="checkbox"].role-check.mentor + label:hover .circle-role {
     min-width: 1em;
     min-height: 1em;
@@ -45258,19 +45298,19 @@ form input[type="radio"].role-check, form input[type="checkbox"].role-check {
         -moz-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
         -webkit-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
         box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0; }
-  /* line 642, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 647, ../../resources/assets/sass/material/module/_forms.scss */
   form input[type="radio"].role-check:checked + label .circle-check, form input[type="checkbox"].role-check:checked + label .circle-check {
     visibility: visible; }
-  /* line 647, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 652, ../../resources/assets/sass/material/module/_forms.scss */
   form input[type="radio"].role-check:checked + label .icon-rol-check:before, form input[type="checkbox"].role-check:checked + label .icon-rol-check:before {
     content: "\F135"; }
-/* line 655, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 660, ../../resources/assets/sass/material/module/_forms.scss */
 form input[type="radio"].filter-check, form input[type="radio"].filter-radio, form input[type="radio"].md-check, form input[type="radio"].md-radio, form input[type="checkbox"].filter-check, form input[type="checkbox"].filter-radio, form input[type="checkbox"].md-check, form input[type="checkbox"].md-radio {
   position: absolute;
   left: -9999px;
   filter: progid:DXImageTransform.Microsoft.Alpha(Opacity=0);
   opacity: 0; }
-  /* line 660, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 665, ../../resources/assets/sass/material/module/_forms.scss */
   form input[type="radio"].filter-check + label, form input[type="radio"].filter-radio + label, form input[type="radio"].md-check + label, form input[type="radio"].md-radio + label, form input[type="checkbox"].filter-check + label, form input[type="checkbox"].filter-radio + label, form input[type="checkbox"].md-check + label, form input[type="checkbox"].md-radio + label {
     display: table;
     padding: 0.3125rem 1.25rem;
@@ -45280,7 +45320,7 @@ form input[type="radio"].filter-check, form input[type="radio"].filter-radio, fo
     color: #8D8D8D;
     font-size: 0.9375rem;
     font-weight: 300; }
-    /* line 672, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 677, ../../resources/assets/sass/material/module/_forms.scss */
     form input[type="radio"].filter-check + label:before, form input[type="radio"].filter-radio + label:before, form input[type="radio"].md-check + label:before, form input[type="radio"].md-radio + label:before, form input[type="checkbox"].filter-check + label:before, form input[type="checkbox"].filter-radio + label:before, form input[type="checkbox"].md-check + label:before, form input[type="checkbox"].md-radio + label:before {
       content: '';
       display: table-cell;
@@ -45290,31 +45330,31 @@ form input[type="radio"].filter-check, form input[type="radio"].filter-radio, fo
       padding-right: 0.3125rem;
       font-size: 1.125rem;
       line-height: 1.3; }
-  /* line 685, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 690, ../../resources/assets/sass/material/module/_forms.scss */
   form input[type="radio"].filter-check:checked + label, form input[type="radio"].filter-check + label:hover, form input[type="radio"].filter-radio:checked + label, form input[type="radio"].filter-radio + label:hover, form input[type="radio"].md-check:checked + label, form input[type="radio"].md-check + label:hover, form input[type="radio"].md-radio:checked + label, form input[type="radio"].md-radio + label:hover, form input[type="checkbox"].filter-check:checked + label, form input[type="checkbox"].filter-check + label:hover, form input[type="checkbox"].filter-radio:checked + label, form input[type="checkbox"].filter-radio + label:hover, form input[type="checkbox"].md-check:checked + label, form input[type="checkbox"].md-check + label:hover, form input[type="checkbox"].md-radio:checked + label, form input[type="checkbox"].md-radio + label:hover {
     color: #3199D3 !important; }
-/* line 690, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 695, ../../resources/assets/sass/material/module/_forms.scss */
 form input[type="radio"].filter-check + label, form input[type="radio"].filter-radio + label, form input[type="checkbox"].filter-check + label, form input[type="checkbox"].filter-radio + label {
   width: 100%; }
-  /* line 693, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 698, ../../resources/assets/sass/material/module/_forms.scss */
   form input[type="radio"].filter-check + label:before, form input[type="radio"].filter-radio + label:before, form input[type="checkbox"].filter-check + label:before, form input[type="checkbox"].filter-radio + label:before {
     width: 1%; }
-/* line 701, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 706, ../../resources/assets/sass/material/module/_forms.scss */
 form input[type="radio"].filter-check + label:before, form input[type="radio"].md-check + label:before, form input[type="checkbox"].filter-check + label:before, form input[type="checkbox"].md-check + label:before {
   content: "\F131"; }
-/* line 707, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 712, ../../resources/assets/sass/material/module/_forms.scss */
 form input[type="radio"].filter-check:checked + label:before, form input[type="radio"].md-check:checked + label:before, form input[type="checkbox"].filter-check:checked + label:before, form input[type="checkbox"].md-check:checked + label:before {
   content: "\F132"; }
-/* line 716, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 721, ../../resources/assets/sass/material/module/_forms.scss */
 form input[type="radio"].filter-radio + label:before, form input[type="radio"].md-radio + label:before, form input[type="checkbox"].filter-radio + label:before, form input[type="checkbox"].md-radio + label:before {
   content: "\F43D"; }
-/* line 722, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 727, ../../resources/assets/sass/material/module/_forms.scss */
 form input[type="radio"].filter-radio:checked + label:before, form input[type="radio"].md-radio:checked + label:before, form input[type="checkbox"].filter-radio:checked + label:before, form input[type="checkbox"].md-radio:checked + label:before {
   content: "\F43E"; }
-/* line 735, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 740, ../../resources/assets/sass/material/module/_forms.scss */
 form .error > input[type="radio"][data-invalid] + label, form .error input[type="checkbox"][data-invalid] + label {
   color: #F44336 !important; }
-/* line 740, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 745, ../../resources/assets/sass/material/module/_forms.scss */
 form .error > input[type="radio"][data-invalid]:not(.filled-in) + label[data-error]:after, form .error > input[type="radio"]:focus[data-invalid]:not(.filled-in) + label[data-error]:after, form .error input[type="checkbox"][data-invalid]:not(.filled-in) + label[data-error]:after, form .error input[type="checkbox"]:focus[data-invalid]:not(.filled-in) + label[data-error]:after {
   content: attr(data-error);
   width: 100%;
@@ -45332,70 +45372,70 @@ form .error > input[type="radio"][data-invalid]:not(.filled-in) + label[data-err
   -ms-transform: scale(1, 1);
   -webkit-transform: scale(1, 1);
   transform: scale(1, 1); }
-/* line 759, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 764, ../../resources/assets/sass/material/module/_forms.scss */
 form .error > input[type="radio"].filter-check, form .error > input[type="radio"].filter-radio, form .error > input[type="radio"].md-check, form .error > input[type="radio"].md-radio, form .error input[type="checkbox"].filter-check, form .error input[type="checkbox"].filter-radio, form .error input[type="checkbox"].md-check, form .error input[type="checkbox"].md-radio {
   border-color: #F44336; }
-  /* line 763, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 768, ../../resources/assets/sass/material/module/_forms.scss */
   form .error > input[type="radio"].filter-check + label:before, form .error > input[type="radio"].filter-radio + label:before, form .error > input[type="radio"].md-check + label:before, form .error > input[type="radio"].md-radio + label:before, form .error input[type="checkbox"].filter-check + label:before, form .error input[type="checkbox"].filter-radio + label:before, form .error input[type="checkbox"].md-check + label:before, form .error input[type="checkbox"].md-radio + label:before {
     color: #F44336; }
-/* line 770, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 775, ../../resources/assets/sass/material/module/_forms.scss */
 form .error > input[type="radio"].role-check, form .error input[type="checkbox"].role-check {
   border-color: #F44336; }
-  /* line 774, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 779, ../../resources/assets/sass/material/module/_forms.scss */
   form .error > input[type="radio"].role-check + label .circle-check, form .error input[type="checkbox"].role-check + label .circle-check {
     visibility: visible;
     border-color: #F44336;
     color: #F44336; }
-  /* line 780, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 785, ../../resources/assets/sass/material/module/_forms.scss */
   form .error > input[type="radio"].role-check + label .icon-rol-check, form .error input[type="checkbox"].role-check + label .icon-rol-check {
     color: #F44336; }
-/* line 787, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 792, ../../resources/assets/sass/material/module/_forms.scss */
 form .error textarea + .count-field-char, form .error input[type=text] + .count-field-char {
   color: #F44336; }
-/* line 793, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 798, ../../resources/assets/sass/material/module/_forms.scss */
 form .error input.select-dropdown {
   border-bottom: 1px solid #F44336;
   box-shadow: 0 1px 0 0 #F44336; }
-/* line 800, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 805, ../../resources/assets/sass/material/module/_forms.scss */
 form ul.list-filter-checks {
   margin: 0;
   list-style: outside none none; }
-  /* line 804, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 809, ../../resources/assets/sass/material/module/_forms.scss */
   form ul.list-filter-checks li {
     display: inline-block;
     vertical-align: top; }
-    /* line 811, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 816, ../../resources/assets/sass/material/module/_forms.scss */
     form ul.list-filter-checks li:first-of-type input[type="radio"] + label, form ul.list-filter-checks li:first-of-type input[type="checkbox"] + label {
       margin-left: 0px; }
-/* line 823, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 828, ../../resources/assets/sass/material/module/_forms.scss */
 form .input-field label {
   top: 0.5rem;
   font-size: 0.875rem; }
-/* line 830, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 835, ../../resources/assets/sass/material/module/_forms.scss */
 form .select-wrapper + label, form .select2-container + label {
   top: -1rem; }
-/* line 834, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 839, ../../resources/assets/sass/material/module/_forms.scss */
 form .select-wrapper .select-dropdown, form .select2-container .select-dropdown {
   min-width: 100%; }
 @media only screen and (min-width: 40.063em) {
-  /* line 840, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 845, ../../resources/assets/sass/material/module/_forms.scss */
   form .select-wrapper .select-dropdown.dropdown-content, form .select2-container .select-dropdown.dropdown-content {
     width: auto !important;
     opacity: 1 !important;
     margin-right: -100%;
     max-width: 40rem; } }
 @media only screen and (min-width: 61.3125em) {
-  /* line 851, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 856, ../../resources/assets/sass/material/module/_forms.scss */
   form .select-wrapper .select-dropdown.dropdown-content, form .select2-container .select-dropdown.dropdown-content {
     width: auto !important;
     opacity: 1 !important;
     margin-right: -100%;
     max-width: 50rem; } }
-/* line 863, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 868, ../../resources/assets/sass/material/module/_forms.scss */
 form .save-section {
   margin-top: 2.1875rem !important;
   margin-bottom: 1.25rem !important; }
-/* line 871, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 876, ../../resources/assets/sass/material/module/_forms.scss */
 form .field-search {
   position: relative;
   top: 0px;
@@ -45405,7 +45445,7 @@ form .field-search {
   display: block;
   height: 5rem;
   width: 100%; }
-  /* line 881, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 886, ../../resources/assets/sass/material/module/_forms.scss */
   form .field-search .btn-search {
     position: absolute;
     display: block;
@@ -45435,12 +45475,12 @@ form .field-search {
     -webkit-transition: all 200ms linear;
     transition: all 200ms linear;
     line-height: 2; }
-    /* line 916, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 921, ../../resources/assets/sass/material/module/_forms.scss */
     form .field-search .btn-search:focus ~ input[type="text"], form .field-search .btn-search:focus input[type="text"] {
       width: 100%;
       padding-left: 0.9375rem;
       padding-right: 3.125rem; }
-  /* line 926, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 931, ../../resources/assets/sass/material/module/_forms.scss */
   form .field-search input[type="text"] {
     position: absolute;
     top: 0.625rem;
@@ -45463,43 +45503,43 @@ form .field-search {
     -o-transition: all 200ms linear;
     -webkit-transition: all 200ms linear;
     transition: all 200ms linear; }
-    /* line 947, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 952, ../../resources/assets/sass/material/module/_forms.scss */
     form .field-search input[type="text"][aria-invalid*="true"] {
       margin-bottom: 0; }
-    /* line 953, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 958, ../../resources/assets/sass/material/module/_forms.scss */
     form .field-search input[type="text"]:focus, form .field-search input[type="text"]:hover {
       border: none; }
-    /* line 958, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 963, ../../resources/assets/sass/material/module/_forms.scss */
     form .field-search input[type="text"]:focus {
       width: 100%;
       clip: rect(0px, auto, auto, 0px);
       padding-right: 0.9375rem;
       padding-left: 2.5rem; }
-      /* line 966, ../../resources/assets/sass/material/module/_forms.scss */
+      /* line 971, ../../resources/assets/sass/material/module/_forms.scss */
       form .field-search input[type="text"]:focus ~ .btn-search {
         left: 0;
         right: auto; }
-/* line 974, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 979, ../../resources/assets/sass/material/module/_forms.scss */
 form .noUi-origin {
   width: auto; }
-/* line 977, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 982, ../../resources/assets/sass/material/module/_forms.scss */
 form .noUi-pips {
   padding-top: 0;
   height: 0; }
 
-/* line 988, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 993, ../../resources/assets/sass/material/module/_forms.scss */
 .editable-item {
   display: block; }
-  /* line 991, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 996, ../../resources/assets/sass/material/module/_forms.scss */
   .editable-item .close {
     visibility: hidden;
     display: none; }
 
-/* line 997, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1002, ../../resources/assets/sass/material/module/_forms.scss */
 .edit-field {
   display: inline-block; }
 
-/* line 1001, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1006, ../../resources/assets/sass/material/module/_forms.scss */
 .edit-no-result {
   display: inline-block;
   vertical-align: middle;
@@ -45508,30 +45548,30 @@ form .noUi-pips {
   font-weight: 200;
   color: #999999 !important; }
 
-/* line 1014, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1019, ../../resources/assets/sass/material/module/_forms.scss */
 .edit-field-button {
   display: none;
   visibility: hidden;
   height: 0;
   margin: 0 0.3125rem 0 0.3125rem; }
-  /* line 1020, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1025, ../../resources/assets/sass/material/module/_forms.scss */
   .edit-field-button:focus {
     outline: none; }
 
-/* line 1025, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1030, ../../resources/assets/sass/material/module/_forms.scss */
 .field-for-edit {
   width: 100%; }
-  /* line 1028, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1033, ../../resources/assets/sass/material/module/_forms.scss */
   .field-for-edit > p, .field-for-edit .prepared-to-edit {
     float: left;
     width: 100%; }
 
-/* line 1035, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1040, ../../resources/assets/sass/material/module/_forms.scss */
 .field-text {
   display: inline;
   vertical-align: middle; }
 
-/* line 1040, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1045, ../../resources/assets/sass/material/module/_forms.scss */
 ul.field-and-button-edit {
   width: 100%;
   display: table;
@@ -45577,14 +45617,14 @@ ul.field-and-button-edit {
   /* line 183, ../../resources/assets/sass/material/module/_listitems.scss */
   ul.field-and-button-edit.no-spacing > li, ul.field-and-button-edit.no-spacing .base-item-grid {
     padding: 0 !important; }
-  /* line 1043, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1048, ../../resources/assets/sass/material/module/_forms.scss */
   ul.field-and-button-edit > li:not(:last-of-type) {
     padding-right: 0; }
 
-/* line 1051, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1056, ../../resources/assets/sass/material/module/_forms.scss */
 .field-editing {
   display: none; }
-  /* line 1054, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1059, ../../resources/assets/sass/material/module/_forms.scss */
   .field-editing.content-form-editing {
     background-color: #F7F7F7;
     padding: 1.25rem;
@@ -45592,21 +45632,21 @@ ul.field-and-button-edit {
     -moz-border-radius: 4px;
     -webkit-border-radius: 4px;
     border-radius: 4px; }
-  /* line 1063, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1068, ../../resources/assets/sass/material/module/_forms.scss */
   .field-editing .edit-field-text {
     border: 1px solid #EFEFEF;
     padding: 0.625rem 0 0.9375rem;
     -moz-box-shadow: 1px 1px 4px #CCCCCC inset;
     -webkit-box-shadow: 1px 1px 4px #CCCCCC inset;
     box-shadow: 1px 1px 4px #CCCCCC inset; }
-  /* line 1074, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1079, ../../resources/assets/sass/material/module/_forms.scss */
   .field-editing:not(.content-form-editing) .col-equal-height.valign-bottom [type="submit"] {
     margin-bottom: 1.625rem; }
 
-/* line 1085, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1090, ../../resources/assets/sass/material/module/_forms.scss */
 ul.list-data-editing > li, ul.list-info-editing > li {
   position: relative; }
-  /* line 1088, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1093, ../../resources/assets/sass/material/module/_forms.scss */
   ul.list-data-editing > li .close, ul.list-info-editing > li .close {
     position: absolute;
     right: 10px;
@@ -45617,16 +45657,16 @@ ul.list-data-editing > li, ul.list-info-editing > li {
     font-weight: 200;
     color: #AAAAAA;
     cursor: pointer; }
-    /* line 1101, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 1106, ../../resources/assets/sass/material/module/_forms.scss */
     ul.list-data-editing > li .close:hover, ul.list-data-editing > li .close:focus, ul.list-info-editing > li .close:hover, ul.list-info-editing > li .close:focus {
       color: inherit;
       text-decoration: none; }
 
-/* line 1110, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1115, ../../resources/assets/sass/material/module/_forms.scss */
 ul.list-info-editing:not(:last-of-type) {
   padding: 0 0 0.625rem; }
 
-/* line 1118, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1123, ../../resources/assets/sass/material/module/_forms.scss */
 .editable .edit-field-button {
   min-width: 1em;
   min-height: 1em;
@@ -45684,19 +45724,19 @@ ul.list-info-editing:not(:last-of-type) {
       -moz-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
       -webkit-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
       box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0; }
-  /* line 1131, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1136, ../../resources/assets/sass/material/module/_forms.scss */
   .editable .edit-field-button.vtop {
     vertical-align: top !important; }
-  /* line 1132, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1137, ../../resources/assets/sass/material/module/_forms.scss */
   .editable .edit-field-button.vcenter {
     vertical-align: middle !important; }
-  /* line 1133, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1138, ../../resources/assets/sass/material/module/_forms.scss */
   .editable .edit-field-button.vbottom {
     vertical-align: bottom !important; }
-  /* line 1135, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1140, ../../resources/assets/sass/material/module/_forms.scss */
   .editable .edit-field-button > i {
     color: inherit; }
-/* line 1141, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1146, ../../resources/assets/sass/material/module/_forms.scss */
 .editable:hover .edit-field-button, .editable:focus .edit-field-button {
   min-width: 1em;
   min-height: 1em;
@@ -45749,7 +45789,7 @@ ul.list-info-editing:not(:last-of-type) {
       -moz-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
       -webkit-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
       box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0; }
-  /* line 1149, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1154, ../../resources/assets/sass/material/module/_forms.scss */
   .editable:hover .edit-field-button:hover, .editable:hover .edit-field-button:focus, .editable:focus .edit-field-button:hover, .editable:focus .edit-field-button:focus {
     min-width: 1em;
     min-height: 1em;
@@ -45801,39 +45841,39 @@ ul.list-info-editing:not(:last-of-type) {
         -moz-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
         -webkit-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
         box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0; }
-  /* line 1158, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1163, ../../resources/assets/sass/material/module/_forms.scss */
   .editable:hover .edit-field-button.invert-edit-button, .editable:hover .edit-field-button.invert-edit-button:hover, .editable:hover .edit-field-button.invert-edit-button:focus, .editable:focus .edit-field-button.invert-edit-button, .editable:focus .edit-field-button.invert-edit-button:hover, .editable:focus .edit-field-button.invert-edit-button:focus {
     color: white;
     border-color: white; }
-/* line 1165, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1170, ../../resources/assets/sass/material/module/_forms.scss */
 .editable .editing {
   width: 100%; }
-  /* line 1168, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1173, ../../resources/assets/sass/material/module/_forms.scss */
   .editable .editing .field-for-edit {
     display: none; }
-  /* line 1172, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1177, ../../resources/assets/sass/material/module/_forms.scss */
   .editable .editing .field-editing {
     display: block; }
-  /* line 1176, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1181, ../../resources/assets/sass/material/module/_forms.scss */
   .editable .editing .close {
     display: inline-block;
     visibility: visible; }
 
-/* line 1185, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1190, ../../resources/assets/sass/material/module/_forms.scss */
 .wrapper-image-edit, .wrapper-video-edit {
   overflow: hidden;
   position: relative; }
-  /* line 1190, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1195, ../../resources/assets/sass/material/module/_forms.scss */
   .wrapper-image-edit:hover .edit-photo, .wrapper-image-edit:hover .change-photo, .wrapper-image-edit:hover .edit-video, .wrapper-image-edit:hover .change-video, .wrapper-image-edit:focus .edit-photo, .wrapper-image-edit:focus .change-photo, .wrapper-image-edit:focus .edit-video, .wrapper-image-edit:focus .change-video, .wrapper-image-edit.qq-upload-drop-area-active .edit-photo, .wrapper-image-edit.qq-upload-drop-area-active .change-photo, .wrapper-image-edit.qq-upload-drop-area-active .edit-video, .wrapper-image-edit.qq-upload-drop-area-active .change-video, .wrapper-video-edit:hover .edit-photo, .wrapper-video-edit:hover .change-photo, .wrapper-video-edit:hover .edit-video, .wrapper-video-edit:hover .change-video, .wrapper-video-edit:focus .edit-photo, .wrapper-video-edit:focus .change-photo, .wrapper-video-edit:focus .edit-video, .wrapper-video-edit:focus .change-video, .wrapper-video-edit.qq-upload-drop-area-active .edit-photo, .wrapper-video-edit.qq-upload-drop-area-active .change-photo, .wrapper-video-edit.qq-upload-drop-area-active .edit-video, .wrapper-video-edit.qq-upload-drop-area-active .change-video {
     clip: auto;
     filter: progid:DXImageTransform.Microsoft.Alpha(enabled=false);
     opacity: 1; }
-  /* line 1196, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1201, ../../resources/assets/sass/material/module/_forms.scss */
   .wrapper-image-edit > img, .wrapper-video-edit > img {
     width: 100%;
     height: auto; }
 
-/* line 1202, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1207, ../../resources/assets/sass/material/module/_forms.scss */
 .edit-photo, .change-photo, .edit-video, .change-video {
   text-transform: none;
   position: absolute;
@@ -45849,33 +45889,33 @@ ul.list-info-editing:not(:last-of-type) {
   -o-transition: all 0.3s ease;
   -webkit-transition: all 0.3s ease;
   transition: all 0.3s ease; }
-  /* line 1216, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1221, ../../resources/assets/sass/material/module/_forms.scss */
   .edit-photo.icon-circle, .change-photo.icon-circle, .edit-video.icon-circle, .change-video.icon-circle {
     width: auto;
     height: auto;
     left: 50%;
     bottom: 6px;
     margin-left: -0.5em; }
-  /* line 1224, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1229, ../../resources/assets/sass/material/module/_forms.scss */
   .edit-photo:hover, .change-photo:hover, .edit-video:hover, .change-video:hover {
     background-color: rgba(0, 0, 0, 0.7); }
-  /* line 1228, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1233, ../../resources/assets/sass/material/module/_forms.scss */
   .edit-photo .editing-photo-message, .edit-photo .editing-video-message, .change-photo .editing-photo-message, .change-photo .editing-video-message, .edit-video .editing-photo-message, .edit-video .editing-video-message, .change-video .editing-photo-message, .change-video .editing-video-message {
     display: none; }
-  /* line 1233, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1238, ../../resources/assets/sass/material/module/_forms.scss */
   .edit-photo.change-photo span, .edit-photo.change-video span, .change-photo.change-photo span, .change-photo.change-video span, .edit-video.change-photo span, .edit-video.change-video span, .change-video.change-photo span, .change-video.change-video span {
     display: none; }
-  /* line 1236, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1241, ../../resources/assets/sass/material/module/_forms.scss */
   .edit-photo.change-photo .editing-photo-message, .edit-photo.change-photo .editing-video-message, .edit-photo.change-video .editing-photo-message, .edit-photo.change-video .editing-video-message, .change-photo.change-photo .editing-photo-message, .change-photo.change-photo .editing-video-message, .change-photo.change-video .editing-photo-message, .change-photo.change-video .editing-video-message, .edit-video.change-photo .editing-photo-message, .edit-video.change-photo .editing-video-message, .edit-video.change-video .editing-photo-message, .edit-video.change-video .editing-video-message, .change-video.change-photo .editing-photo-message, .change-video.change-photo .editing-video-message, .change-video.change-video .editing-photo-message, .change-video.change-video .editing-video-message {
     display: inline-block; }
 
-/* line 1246, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1251, ../../resources/assets/sass/material/module/_forms.scss */
 .ui-spinner {
   width: 100%;
   display: block;
   background-color: #FFFFFF;
   margin: 0 0 15px 0; }
-  /* line 1252, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1257, ../../resources/assets/sass/material/module/_forms.scss */
   .ui-spinner .ui-spinner-input {
     margin-bottom: 0px;
     border: none;
@@ -45885,31 +45925,31 @@ ul.list-info-editing:not(:last-of-type) {
     -moz-box-sizing: border-box;
     -webkit-box-sizing: border-box;
     box-sizing: border-box; }
-  /* line 1261, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1266, ../../resources/assets/sass/material/module/_forms.scss */
   .ui-spinner.error {
     border: 1px solid #F44336; }
-    /* line 1264, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 1269, ../../resources/assets/sass/material/module/_forms.scss */
     .ui-spinner.error input {
       margin-bottom: 0 !important;
       -moz-box-shadow: none;
       -webkit-box-shadow: none;
       box-shadow: none; }
-  /* line 1270, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1275, ../../resources/assets/sass/material/module/_forms.scss */
   .ui-spinner .spinner-currency {
     text-align: right;
     padding-right: 1.625rem; }
-  /* line 1275, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1280, ../../resources/assets/sass/material/module/_forms.scss */
   .ui-spinner .ui-icon-triangle-1-n {
     background-position: 0px 0px; }
-  /* line 1278, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1283, ../../resources/assets/sass/material/module/_forms.scss */
   .ui-spinner .ui-icon-triangle-1-s {
     background-position: -65px 0px; }
 
-/* line 1287, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1292, ../../resources/assets/sass/material/module/_forms.scss */
 .crop-load-img {
   margin-top: 0.9375rem; }
 
-/* line 1290, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1295, ../../resources/assets/sass/material/module/_forms.scss */
 .crop-preview-img-product, .crop-preview-img {
   position: relative;
   width: 100%;
@@ -45920,7 +45960,7 @@ ul.list-info-editing:not(:last-of-type) {
   margin-left: auto;
   margin-right: auto; }
 
-/* line 1302, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1307, ../../resources/assets/sass/material/module/_forms.scss */
 .crop-preview-avatar {
   margin-top: 0.9375rem;
   width: 240px;
@@ -45929,23 +45969,23 @@ ul.list-info-editing:not(:last-of-type) {
   margin-left: auto;
   margin-right: auto; }
 
-/* line 1312, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1317, ../../resources/assets/sass/material/module/_forms.scss */
 .crop-avatar-img {
   margin-top: 0.75rem; }
-  /* line 1315, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1320, ../../resources/assets/sass/material/module/_forms.scss */
   .crop-avatar-img > * {
     margin-left: auto;
     margin-right: auto; }
 
-/* line 1322, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1327, ../../resources/assets/sass/material/module/_forms.scss */
 .crop-project-img {
   margin-top: 0.9375rem; }
 
-/* line 1327, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1332, ../../resources/assets/sass/material/module/_forms.scss */
 .video-content-preview {
   position: relative;
   background-color: #F7F7F7; }
-  /* line 1331, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1336, ../../resources/assets/sass/material/module/_forms.scss */
   .video-content-preview .icon-placeholder {
     position: absolute;
     top: 50%;
@@ -45955,17 +45995,17 @@ ul.list-info-editing:not(:last-of-type) {
     font-size: 11.25rem;
     color: #E5E5E5; }
 
-/* line 1346, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1351, ../../resources/assets/sass/material/module/_forms.scss */
 .image-thumbnail-preview {
   background-color: #F7F7F7;
   min-height: 18.3125rem; }
-  /* line 1350, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1355, ../../resources/assets/sass/material/module/_forms.scss */
   .image-thumbnail-preview img {
     position: relative;
     width: 100%;
     height: auto;
     z-index: 2; }
-  /* line 1357, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1362, ../../resources/assets/sass/material/module/_forms.scss */
   .image-thumbnail-preview .icon-placeholder {
     position: absolute;
     top: 50%;
@@ -45975,43 +46015,43 @@ ul.list-info-editing:not(:last-of-type) {
     font-size: 11.25rem;
     color: #E5E5E5; }
 
-/* line 1376, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1381, ../../resources/assets/sass/material/module/_forms.scss */
 .chosen-container {
   margin-bottom: 1rem; }
-  /* line 1391, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1396, ../../resources/assets/sass/material/module/_forms.scss */
   .chosen-container.chosen-container-active.chosen-with-drop .chosen-default span {
     color: #3199D3;
     font-family: "San Francisco", "Helvetica Neue", Helvetica, Roboto, Arial, sans-serif;
     font-weight: 500;
     font-size: 0.875rem; }
-  /* line 1401, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1406, ../../resources/assets/sass/material/module/_forms.scss */
   .chosen-container.chosen-container-active.chosen-with-drop .chosen-choices, .chosen-container.chosen-container-active.chosen-with-drop .chosen-single {
     border: none;
     -moz-box-shadow: 0px 3px 8px rgba(0, 0, 0, 0.4);
     -webkit-box-shadow: 0px 3px 8px rgba(0, 0, 0, 0.4);
     box-shadow: 0px 3px 8px rgba(0, 0, 0, 0.4);
     background-image: none; }
-    /* line 1406, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 1411, ../../resources/assets/sass/material/module/_forms.scss */
     .chosen-container.chosen-container-active.chosen-with-drop .chosen-choices:hover, .chosen-container.chosen-container-active.chosen-with-drop .chosen-choices:focus, .chosen-container.chosen-container-active.chosen-with-drop .chosen-single:hover, .chosen-container.chosen-container-active.chosen-with-drop .chosen-single:focus {
       background: #FFFFFF; }
-  /* line 1412, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1417, ../../resources/assets/sass/material/module/_forms.scss */
   .chosen-container.chosen-container-active.chosen-with-drop .chosen-single .search-choice-close {
     display: none; }
-  /* line 1416, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1421, ../../resources/assets/sass/material/module/_forms.scss */
   .chosen-container.chosen-container-active.chosen-with-drop .chosen-single div {
     display: none; }
-  /* line 1421, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1426, ../../resources/assets/sass/material/module/_forms.scss */
   .chosen-container.chosen-container-active.chosen-with-drop .chosen-drop {
     filter: progid:DXImageTransform.Microsoft.Alpha(enabled=false);
     opacity: 1; }
-  /* line 1428, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1433, ../../resources/assets/sass/material/module/_forms.scss */
   .chosen-container .chosen-default span {
     text-transform: none;
     color: #9e9e9e;
     font-family: "San Francisco", "Helvetica Neue", Helvetica, Roboto, Arial, sans-serif;
     font-weight: 200;
     font-size: 0.875rem !important; }
-  /* line 1439, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1444, ../../resources/assets/sass/material/module/_forms.scss */
   .chosen-container .chosen-choices, .chosen-container .chosen-single {
     border: none;
     -moz-border-radius: 0px;
@@ -46029,41 +46069,41 @@ ul.list-info-editing:not(:last-of-type) {
     -webkit-transition: all 0.3s ease-in-out;
     -webkit-transition-delay: 0s;
     transition: all 0.3s ease-in-out 0s; }
-    /* line 1454, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 1459, ../../resources/assets/sass/material/module/_forms.scss */
     .chosen-container .chosen-choices:hover, .chosen-container .chosen-choices:focus, .chosen-container .chosen-single:hover, .chosen-container .chosen-single:focus {
       background: #FFFFFF !important; }
-    /* line 1460, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 1465, ../../resources/assets/sass/material/module/_forms.scss */
     .chosen-container .chosen-choices li.search-field input[type="text"], .chosen-container .chosen-single li.search-field input[type="text"] {
       font-family: "San Francisco", "Helvetica Neue", Helvetica, Roboto, Arial, sans-serif;
       font-weight: 200;
       font-size: 0.875rem !important;
       text-transform: none;
       color: #9e9e9e !important; }
-    /* line 1472, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 1477, ../../resources/assets/sass/material/module/_forms.scss */
     .error .chosen-container .chosen-choices, .error .chosen-container .chosen-single {
       border: 1px solid #F44336; }
-  /* line 1477, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1482, ../../resources/assets/sass/material/module/_forms.scss */
   .chosen-container .chosen-choices {
     padding-top: 0.5rem;
     padding-bottom: 0.5rem; }
-  /* line 1483, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1488, ../../resources/assets/sass/material/module/_forms.scss */
   .chosen-container .chosen-single {
     line-height: 1.5;
     padding: 0.5rem;
     height: auto; }
-    /* line 1488, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 1493, ../../resources/assets/sass/material/module/_forms.scss */
     .chosen-container .chosen-single b {
       background-position: 0 0.625rem !important; }
-    /* line 1492, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 1497, ../../resources/assets/sass/material/module/_forms.scss */
     .chosen-container .chosen-single .search-choice-close {
       background-image: url("../img/chosen-sprite.png");
       top: 0.875rem;
       right: 1.6875rem;
       cursor: pointer; }
-    /* line 1500, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 1505, ../../resources/assets/sass/material/module/_forms.scss */
     .chosen-container .chosen-single div b {
       background-image: url("../img/chosen-sprite.png"); }
-  /* line 1506, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1511, ../../resources/assets/sass/material/module/_forms.scss */
   .chosen-container .chosen-drop {
     border: none;
     filter: progid:DXImageTransform.Microsoft.Alpha(Opacity=0);
@@ -46084,33 +46124,33 @@ ul.list-info-editing:not(:last-of-type) {
     -webkit-transition: opacity 0.2s ease-out;
     -webkit-transition-delay: 0s;
     transition: opacity 0.2s ease-out 0s; }
-    /* line 1514, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 1519, ../../resources/assets/sass/material/module/_forms.scss */
     .chosen-container .chosen-drop ul.chosen-results {
       padding: 0;
       margin: 0; }
-      /* line 1518, ../../resources/assets/sass/material/module/_forms.scss */
+      /* line 1523, ../../resources/assets/sass/material/module/_forms.scss */
       .chosen-container .chosen-drop ul.chosen-results li {
         padding: 0.5rem;
         color: #3199D3;
         font-weight: 500;
         font-size: 0.875rem; }
-        /* line 1526, ../../resources/assets/sass/material/module/_forms.scss */
+        /* line 1531, ../../resources/assets/sass/material/module/_forms.scss */
         .chosen-container .chosen-drop ul.chosen-results li.highlighted {
           background: #EEEEEE;
           color: #3199D3; }
-  /* line 1534, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1539, ../../resources/assets/sass/material/module/_forms.scss */
   .chosen-container .chosen-search input[type=text] {
     background-image: url("../img/chosen-sprite-png"); }
 
-/* line 1540, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1545, ../../resources/assets/sass/material/module/_forms.scss */
 .select2-container {
   width: 100% !important; }
-  /* line 1543, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1548, ../../resources/assets/sass/material/module/_forms.scss */
   .select2-container + label {
     position: absolute;
     top: -14px;
     font-size: 0.8rem; }
-  /* line 1549, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1554, ../../resources/assets/sass/material/module/_forms.scss */
   .select2-container.select2 {
     margin: 0 0 15px 0;
     border: none;
@@ -46122,15 +46162,15 @@ ul.list-info-editing:not(:last-of-type) {
     -moz-box-shadow: none;
     -webkit-box-shadow: none;
     box-shadow: none; }
-    /* line 1558, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 1563, ../../resources/assets/sass/material/module/_forms.scss */
     .select2-container.select2:hover, .select2-container.select2:focus {
       background-color: transparent;
       outline: none; }
-    /* line 1563, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 1568, ../../resources/assets/sass/material/module/_forms.scss */
     .error .select2-container.select2 {
       border-bottom: 1px solid #F44336;
       box-shadow: 0 1px 0 0 #F44336; }
-  /* line 1569, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1574, ../../resources/assets/sass/material/module/_forms.scss */
   .select2-container .select2-selection {
     border: none;
     padding: 0;
@@ -46141,7 +46181,7 @@ ul.list-info-editing:not(:last-of-type) {
     cursor: pointer;
     outline: none;
     font-size: 0.875rem; }
-    /* line 1582, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 1587, ../../resources/assets/sass/material/module/_forms.scss */
     .select2-container .select2-selection .select2-selection__rendered {
       line-height: inherit;
       height: inherit;
@@ -46149,19 +46189,19 @@ ul.list-info-editing:not(:last-of-type) {
       color: #2E2E2E !important;
       padding-left: 0;
       font: inherit; }
-      /* line 1590, ../../resources/assets/sass/material/module/_forms.scss */
+      /* line 1595, ../../resources/assets/sass/material/module/_forms.scss */
       .select2-container .select2-selection .select2-selection__rendered .select2-selection__placeholder {
         text-transform: inherit;
         color: inherit;
         font: inherit; }
-    /* line 1597, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 1602, ../../resources/assets/sass/material/module/_forms.scss */
     .select2-container .select2-selection .select2-selection__arrow {
       color: #000000;
       height: 2.5rem; }
-      /* line 1601, ../../resources/assets/sass/material/module/_forms.scss */
+      /* line 1606, ../../resources/assets/sass/material/module/_forms.scss */
       .select2-container .select2-selection .select2-selection__arrow > b {
         border-color: #000000 transparent transparent; }
-  /* line 1605, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1610, ../../resources/assets/sass/material/module/_forms.scss */
   .select2-container .select2-dropdown {
     border: none;
     filter: progid:DXImageTransform.Microsoft.Alpha(Opacity=0);
@@ -46179,7 +46219,7 @@ ul.list-info-editing:not(:last-of-type) {
     -webkit-transition: opacity 0.2s ease-out;
     -webkit-transition-delay: 0s;
     transition: opacity 0.2s ease-out 0s; }
-    /* line 1613, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 1618, ../../resources/assets/sass/material/module/_forms.scss */
     .select2-container .select2-dropdown .select2-search .select2-search__field {
       display: block;
       margin-bottom: 0;
@@ -46192,7 +46232,7 @@ ul.list-info-editing:not(:last-of-type) {
       padding: 0.5rem 0;
       font-family: "San Francisco", "Helvetica Neue", Helvetica, Roboto, Arial, sans-serif;
       font-size: 0.875rem; }
-    /* line 1633, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 1638, ../../resources/assets/sass/material/module/_forms.scss */
     .select2-container .select2-dropdown .select2-results ul.select2-results__options li.select2-results__option {
       display: block;
       color: #56D1E6;
@@ -46202,52 +46242,52 @@ ul.list-info-editing:not(:last-of-type) {
       color: #3199D3;
       font-weight: 300;
       font-size: 1rem; }
-      /* line 1645, ../../resources/assets/sass/material/module/_forms.scss */
+      /* line 1650, ../../resources/assets/sass/material/module/_forms.scss */
       .select2-container .select2-dropdown .select2-results ul.select2-results__options li.select2-results__option.select2-results__option--highlighted {
         background: #F7F7F7;
         color: #3199D3; }
-      /* line 1650, ../../resources/assets/sass/material/module/_forms.scss */
+      /* line 1655, ../../resources/assets/sass/material/module/_forms.scss */
       .select2-container .select2-dropdown .select2-results ul.select2-results__options li.select2-results__option[aria-selected="true"] {
         background: #eaeaea; }
-      /* line 1654, ../../resources/assets/sass/material/module/_forms.scss */
+      /* line 1659, ../../resources/assets/sass/material/module/_forms.scss */
       .select2-container .select2-dropdown .select2-results ul.select2-results__options li.select2-results__option.select2-results__message {
         color: #F7F7F7;
         font-style: italic; }
-  /* line 1663, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1668, ../../resources/assets/sass/material/module/_forms.scss */
   .select2-container.select2-container--open {
     background-color: #fff;
     min-width: 100%;
     width: auto !important; }
-    /* line 1668, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 1673, ../../resources/assets/sass/material/module/_forms.scss */
     .select2-container.select2-container--open:hover, .select2-container.select2-container--open:focus {
       background-color: #FFFFFF; }
-    /* line 1672, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 1677, ../../resources/assets/sass/material/module/_forms.scss */
     .select2-container.select2-container--open.select2-container--below {
       border: none;
       -moz-box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.2);
       -webkit-box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.2);
       box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.2); }
-    /* line 1676, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 1681, ../../resources/assets/sass/material/module/_forms.scss */
     .select2-container.select2-container--open.select2-container--above {
       -moz-box-shadow: 0px -2px 5px rgba(0, 0, 0, 0.2);
       -webkit-box-shadow: 0px -2px 5px rgba(0, 0, 0, 0.2);
       box-shadow: 0px -2px 5px rgba(0, 0, 0, 0.2); }
-    /* line 1680, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 1685, ../../resources/assets/sass/material/module/_forms.scss */
     .select2-container.select2-container--open .select2-dropdown {
       min-width: auto;
       filter: progid:DXImageTransform.Microsoft.Alpha(enabled=false);
       opacity: 1; }
-      /* line 1684, ../../resources/assets/sass/material/module/_forms.scss */
+      /* line 1689, ../../resources/assets/sass/material/module/_forms.scss */
       .select2-container.select2-container--open .select2-dropdown.select2-dropdown--below {
         -moz-box-shadow: 0px 3px 3px rgba(0, 0, 0, 0.2);
         -webkit-box-shadow: 0px 3px 3px rgba(0, 0, 0, 0.2);
         box-shadow: 0px 3px 3px rgba(0, 0, 0, 0.2); }
-      /* line 1687, ../../resources/assets/sass/material/module/_forms.scss */
+      /* line 1692, ../../resources/assets/sass/material/module/_forms.scss */
       .select2-container.select2-container--open .select2-dropdown.select2-dropdown--above {
         -moz-box-shadow: 0px -3px 3px rgba(0, 0, 0, 0.2);
         -webkit-box-shadow: 0px -3px 3px rgba(0, 0, 0, 0.2);
         box-shadow: 0px -3px 3px rgba(0, 0, 0, 0.2); }
-    /* line 1692, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 1697, ../../resources/assets/sass/material/module/_forms.scss */
     .select2-container.select2-container--open .select2-selection__rendered {
       color: #56D1E6;
       line-height: 22px;
@@ -46256,27 +46296,27 @@ ul.list-info-editing:not(:last-of-type) {
       font-weight: 300;
       font-size: 1rem;
       color: rgba(0, 0, 0, 0.3) !important; }
-    /* line 1704, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 1709, ../../resources/assets/sass/material/module/_forms.scss */
     .select2-container.select2-container--open .select2-selection__arrow {
       display: none; }
   @media only screen and (min-width: 40.063em) {
-    /* line 1710, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 1715, ../../resources/assets/sass/material/module/_forms.scss */
     .select2-container.select2-container--open {
       max-width: 40rem; }
-      /* line 1713, ../../resources/assets/sass/material/module/_forms.scss */
+      /* line 1718, ../../resources/assets/sass/material/module/_forms.scss */
       .select2-container.select2-container--open .select2-dropdown {
         width: auto !important;
         max-width: 40rem; } }
   @media only screen and (min-width: 61.3125em) {
-    /* line 1721, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 1726, ../../resources/assets/sass/material/module/_forms.scss */
     .select2-container.select2-container--open {
       max-width: 50rem; }
-      /* line 1724, ../../resources/assets/sass/material/module/_forms.scss */
+      /* line 1729, ../../resources/assets/sass/material/module/_forms.scss */
       .select2-container.select2-container--open .select2-dropdown {
         width: auto !important;
         max-width: 50rem; } }
 
-/* line 1736, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1741, ../../resources/assets/sass/material/module/_forms.scss */
 .select-wrapper.select-ordering input.select-dropdown, .select2-container.select-ordering input.select-dropdown {
   margin-bottom: 0px;
   background-color: #FFFFFF;
@@ -46291,18 +46331,18 @@ ul.list-info-editing:not(:last-of-type) {
   -moz-box-shadow: 0px 2px 2px rgba(0, 0, 0, 0.2);
   -webkit-box-shadow: 0px 2px 2px rgba(0, 0, 0, 0.2);
   box-shadow: 0px 2px 2px rgba(0, 0, 0, 0.2); }
-/* line 1746, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1751, ../../resources/assets/sass/material/module/_forms.scss */
 .select-wrapper.select-ordering .caret, .select2-container.select-ordering .caret {
   z-index: 10;
   right: 10px; }
-/* line 1752, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1757, ../../resources/assets/sass/material/module/_forms.scss */
 .select-wrapper span.caret, .select2-container span.caret {
   width: initial;
   height: initial;
   margin-left: initial;
   border: none; }
 
-/* line 1765, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1770, ../../resources/assets/sass/material/module/_forms.scss */
 .noUi-target .range-label {
   padding: 0px 10px;
   text-align: center;
@@ -46316,12 +46356,12 @@ ul.list-info-editing:not(:last-of-type) {
   -ms-transform-origin: -50% -50%;
   -webkit-transform-origin: -50% -50%;
   transform-origin: -50% -50%; }
-  /* line 1773, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1778, ../../resources/assets/sass/material/module/_forms.scss */
   .noUi-target .range-label span {
     position: static;
     font-size: 13px;
     font-weight: 500; }
-/* line 1783, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1788, ../../resources/assets/sass/material/module/_forms.scss */
 .noUi-target .noUi-active .range-label {
   -moz-border-radius: 15px;
   -webkit-border-radius: 15px;
@@ -46336,7 +46376,7 @@ ul.list-info-editing:not(:last-of-type) {
   height: auto;
   min-width: 30px;
   min-height: none; }
-  /* line 1793, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1798, ../../resources/assets/sass/material/module/_forms.scss */
   .noUi-target .noUi-active .range-label:after {
     content: '';
     border: 10px solid transparent;
@@ -48439,7 +48479,7 @@ ul.card-user-detail {
 /* line 356, ../../resources/assets/sass/material/base/_global.scss */
 .card-user-info, .card-data-info {
   display: block;
-  padding: 0.625rem 1.25rem;
+  padding: 0.5rem 1.25rem;
   -moz-transition: all 250ms ease-out;
   -o-transition: all 250ms ease-out;
   -webkit-transition: all 250ms ease-out;
@@ -60497,17 +60537,20 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
       /* line 26, ../../resources/assets/sass/landing/layout/sections/copo/_copo-practice-areas.scss */
       #wrapper-land.wrapper-copo #main-land #copo-practice-areas .practice-areas-rows .practice-areas-text-box .practice-areas-text {
         font-size: 0.875rem; } }
-/* line 36, ../../resources/assets/sass/landing/layout/sections/copo/_copo-practice-areas.scss */
+    /* line 34, ../../resources/assets/sass/landing/layout/sections/copo/_copo-practice-areas.scss */
+    #wrapper-land.wrapper-copo #main-land #copo-practice-areas .practice-areas-rows .practice-areas-text-box .practice-areas-text .selectrain {
+      color: #37d146; }
+/* line 42, ../../resources/assets/sass/landing/layout/sections/copo/_copo-practice-areas.scss */
 #wrapper-land.wrapper-copo #main-land #copo-practice-areas .practice-areas-rows .copo-practice-areas-button {
   font-weight: 400;
   font-family: 'Ubuntu', sans-serif;
   background-color: #39CCFF;
   margin-top: 0.625rem; }
   @media only screen and (min-width: 40.063em) and (max-width: 61.25em), only screen and (max-width: 40em), only screen and (min-width: 0) and (max-width: 30em) {
-    /* line 36, ../../resources/assets/sass/landing/layout/sections/copo/_copo-practice-areas.scss */
+    /* line 42, ../../resources/assets/sass/landing/layout/sections/copo/_copo-practice-areas.scss */
     #wrapper-land.wrapper-copo #main-land #copo-practice-areas .practice-areas-rows .copo-practice-areas-button {
       text-align: center; } }
-  /* line 46, ../../resources/assets/sass/landing/layout/sections/copo/_copo-practice-areas.scss */
+  /* line 52, ../../resources/assets/sass/landing/layout/sections/copo/_copo-practice-areas.scss */
   #wrapper-land.wrapper-copo #main-land #copo-practice-areas .practice-areas-rows .copo-practice-areas-button:hover {
     color: #FFFFFF; }
 
@@ -60613,24 +60656,25 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
     position: relative;
     margin-bottom: 30px;
     padding-bottom: 30px; }
-    /* line 13, ../../resources/assets/sass/landing/layout/sections/copo/_copo-testimonial.scss */
-    #wrapper-land.wrapper-copo #main-land #copo-testimonial .copo-testimonial-content .copo-testimonial-text:after {
-      content: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/copo-landing-arrow-down.png");
-      position: absolute;
-      width: 36px;
-      height: 21px;
-      bottom: -10px;
-      left: 50%;
-      margin-left: -18px; }
-  /* line 26, ../../resources/assets/sass/landing/layout/sections/copo/_copo-testimonial.scss */
+    @media only screen and (min-width: 40.063em) {
+      /* line 15, ../../resources/assets/sass/landing/layout/sections/copo/_copo-testimonial.scss */
+      #wrapper-land.wrapper-copo #main-land #copo-testimonial .copo-testimonial-content .copo-testimonial-text:after {
+        content: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/copo-landing-arrow-down.png");
+        position: absolute;
+        width: 36px;
+        height: 21px;
+        bottom: -10px;
+        left: 50%;
+        margin-left: -18px; } }
+  /* line 29, ../../resources/assets/sass/landing/layout/sections/copo/_copo-testimonial.scss */
   #wrapper-land.wrapper-copo #main-land #copo-testimonial .slick-carousel-testimonial-copo .slick-list {
     padding-left: 0 !important;
     padding-right: 0 !important; }
-  /* line 33, ../../resources/assets/sass/landing/layout/sections/copo/_copo-testimonial.scss */
+  /* line 36, ../../resources/assets/sass/landing/layout/sections/copo/_copo-testimonial.scss */
   #wrapper-land.wrapper-copo #main-land #copo-testimonial .slick-carousel-testimonial-copo .copo-testimonial-person-item .testimonial-person-anchor {
     background-color: transparent;
     padding: 0; }
-    /* line 38, ../../resources/assets/sass/landing/layout/sections/copo/_copo-testimonial.scss */
+    /* line 41, ../../resources/assets/sass/landing/layout/sections/copo/_copo-testimonial.scss */
     #wrapper-land.wrapper-copo #main-land #copo-testimonial .slick-carousel-testimonial-copo .copo-testimonial-person-item .testimonial-person-anchor .copo-testimonial-boxes .testimonial-person-img {
       margin: auto;
       width: 106px;
@@ -60639,24 +60683,24 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
       -o-transition: all 500ms ease-in-out;
       -webkit-transition: all 500ms ease-in-out;
       transition: all 500ms ease-in-out; }
-    /* line 45, ../../resources/assets/sass/landing/layout/sections/copo/_copo-testimonial.scss */
+    /* line 48, ../../resources/assets/sass/landing/layout/sections/copo/_copo-testimonial.scss */
     #wrapper-land.wrapper-copo #main-land #copo-testimonial .slick-carousel-testimonial-copo .copo-testimonial-person-item .testimonial-person-anchor .copo-testimonial-boxes .copo-testimonial-person-text-box {
       margin: 1.25rem 0; }
-      /* line 48, ../../resources/assets/sass/landing/layout/sections/copo/_copo-testimonial.scss */
+      /* line 51, ../../resources/assets/sass/landing/layout/sections/copo/_copo-testimonial.scss */
       #wrapper-land.wrapper-copo #main-land #copo-testimonial .slick-carousel-testimonial-copo .copo-testimonial-person-item .testimonial-person-anchor .copo-testimonial-boxes .copo-testimonial-person-text-box .testimonial-person-name {
         font-weight: 400;
         font-family: 'Ubuntu', sans-serif; }
-      /* line 53, ../../resources/assets/sass/landing/layout/sections/copo/_copo-testimonial.scss */
+      /* line 56, ../../resources/assets/sass/landing/layout/sections/copo/_copo-testimonial.scss */
       #wrapper-land.wrapper-copo #main-land #copo-testimonial .slick-carousel-testimonial-copo .copo-testimonial-person-item .testimonial-person-anchor .copo-testimonial-boxes .copo-testimonial-person-text-box .testimonial-person-position, #wrapper-land.wrapper-copo #main-land #copo-testimonial .slick-carousel-testimonial-copo .copo-testimonial-person-item .testimonial-person-anchor .copo-testimonial-boxes .copo-testimonial-person-text-box .testimonial-person-company {
         font-weight: 400;
         font-family: 'Ubuntu', sans-serif;
         font-size: 0.75rem;
         display: block;
         color: #999999; }
-  /* line 65, ../../resources/assets/sass/landing/layout/sections/copo/_copo-testimonial.scss */
+  /* line 68, ../../resources/assets/sass/landing/layout/sections/copo/_copo-testimonial.scss */
   #wrapper-land.wrapper-copo #main-land #copo-testimonial .slick-carousel-testimonial-copo .copo-testimonial-person-item.active .testimonial-person-anchor {
     padding-top: 0; }
-    /* line 69, ../../resources/assets/sass/landing/layout/sections/copo/_copo-testimonial.scss */
+    /* line 72, ../../resources/assets/sass/landing/layout/sections/copo/_copo-testimonial.scss */
     #wrapper-land.wrapper-copo #main-land #copo-testimonial .slick-carousel-testimonial-copo .copo-testimonial-person-item.active .testimonial-person-anchor .copo-testimonial-boxes .testimonial-person-img {
       width: 137px;
       height: 137px;
@@ -60666,23 +60710,29 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
       -o-transition: all 500ms ease-in-out;
       -webkit-transition: all 500ms ease-in-out;
       transition: all 500ms ease-in-out; }
-  /* line 81, ../../resources/assets/sass/landing/layout/sections/copo/_copo-testimonial.scss */
+  /* line 84, ../../resources/assets/sass/landing/layout/sections/copo/_copo-testimonial.scss */
   #wrapper-land.wrapper-copo #main-land #copo-testimonial .slick-carousel-testimonial-copo .slick-prev, #wrapper-land.wrapper-copo #main-land #copo-testimonial .slick-carousel-testimonial-copo .slick-next {
     overflow: hidden;
     width: 33px;
-    height: 48px; }
-  @media only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em), only screen and (min-width: 75.0625em) and (max-width: 90em) {
-    /* line 87, ../../resources/assets/sass/landing/layout/sections/copo/_copo-testimonial.scss */
+    height: 48px;
+    position: absolute;
+    top: 0; }
+    @media only screen and (min-width: 0) and (max-width: 30em) {
+      /* line 84, ../../resources/assets/sass/landing/layout/sections/copo/_copo-testimonial.scss */
+      #wrapper-land.wrapper-copo #main-land #copo-testimonial .slick-carousel-testimonial-copo .slick-prev, #wrapper-land.wrapper-copo #main-land #copo-testimonial .slick-carousel-testimonial-copo .slick-next {
+        top: 57px; } }
+  @media only screen and (min-width: 0) and (max-width: 30em), only screen and (min-width: 61.3125em) {
+    /* line 96, ../../resources/assets/sass/landing/layout/sections/copo/_copo-testimonial.scss */
     #wrapper-land.wrapper-copo #main-land #copo-testimonial .slick-carousel-testimonial-copo .slick-prev {
       left: 20px; } }
-  /* line 92, ../../resources/assets/sass/landing/layout/sections/copo/_copo-testimonial.scss */
+  /* line 101, ../../resources/assets/sass/landing/layout/sections/copo/_copo-testimonial.scss */
   #wrapper-land.wrapper-copo #main-land #copo-testimonial .slick-carousel-testimonial-copo .slick-prev:before {
     content: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/copo-landing-arrow-prev.png"); }
-  @media only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em), only screen and (min-width: 75.0625em) and (max-width: 90em) {
-    /* line 97, ../../resources/assets/sass/landing/layout/sections/copo/_copo-testimonial.scss */
+  @media only screen and (min-width: 0) and (max-width: 30em), only screen and (min-width: 61.3125em) {
+    /* line 106, ../../resources/assets/sass/landing/layout/sections/copo/_copo-testimonial.scss */
     #wrapper-land.wrapper-copo #main-land #copo-testimonial .slick-carousel-testimonial-copo .slick-next {
       right: 20px; } }
-  /* line 102, ../../resources/assets/sass/landing/layout/sections/copo/_copo-testimonial.scss */
+  /* line 111, ../../resources/assets/sass/landing/layout/sections/copo/_copo-testimonial.scss */
   #wrapper-land.wrapper-copo #main-land #copo-testimonial .slick-carousel-testimonial-copo .slick-next:before {
     content: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/copo-landing-arrow-next.png"); }
 

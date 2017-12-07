@@ -25,6 +25,9 @@ var app = app || {};
         * Constructor or Initialize Method
         */
         initialize: function () {
+            // fix error about getAttribute method for comment object dom
+            Object.getPrototypeOf(document.createComment('')).getAttribute = function() {}
+
             //Initialize
             this.initLanding();
             this.initConfigForm();
@@ -37,11 +40,14 @@ var app = app || {};
             this.configSticky();
             this.initModalVideo();
             this.initTabs();
-            this.validateFormWithEditor();
+            // this.validateFormForEdit();
             this.chosenTrigger();
             this.select2Trigger();
             // this.initVideoPlayer();
             this.startParallaxScroll();
+
+            // override Materialize forms default validation
+            window.validate_field = function () {};
         },
 
         /**
@@ -777,19 +783,345 @@ var app = app || {};
                         // instead of a settings object
                     ]
                 },
-                '.slick-slider-copo': {
+                '.slick-programs': {
+                    dots: false,
+                    slidesToShow: 3,
+                    slidesToScroll: 1,
+                    centerMode: false,
+                    infinite: true,
+                    speed: 350,
+                    cssEase: 'ease',
+                    arrows: true,
+                    centerPadding: '0px',
+                    adaptiveHeight: true,
+                    verticalSwiping: false,
+                    prevArrow: '<button type="button" class="slick-prev">Previous</button>',
+                    nextArrow: '<button type="button" class="slick-next">Next</button>',
+                    responsive: [
+                        {
+                            breakpoint: 1440,
+                            settings: {
+                                slidesToShow: 3
+                            }
+                        },
+                        {
+                            breakpoint: 1200,
+                            settings: {
+                                slidesToShow: 2
+                            }
+                        },
+                        {
+                            breakpoint: 980,
+                            settings: {
+                                slidesToShow: 2,
+                                centerPadding: '0px'
+                            }
+                        },
+                        {
+                            breakpoint: 640,
+                            settings: {
+                                slidesToShow: 1,
+                                centerPadding: '0px',
+                                arrows: false
+                            }
+                        }
+                        // You can unslick at a given breakpoint now by adding:
+                        // settings: "unslick"
+                        // instead of a settings object
+                    ]
+                    // pauseOnDotsHover: true
+                },
+                '.slick-events': {
+                    dots: false,
+                    slidesToShow: 3,
+                    slidesToScroll: 3,
+                    centerMode: false,
+                    infinite: true,
+                    speed: 350,
+                    cssEase: 'ease',
+                    arrows: true,
+                    centerPadding: '40px',
+                    adaptiveHeight: true,
+                    verticalSwiping: false,
+                    prevArrow: '<button type="button" class="slick-prev">Previous</button>',
+                    nextArrow: '<button type="button" class="slick-next">Next</button>',
+                    responsive: [
+                        {
+                            breakpoint: 2440,
+                            settings: {
+                                slidesToShow: 3
+                            }
+                        },
+                        {
+                            breakpoint: 641,
+                            settings: {
+                                slidesToShow: 2,
+                                centerPadding: '0px',
+                                arrows: false
+                            }
+                        },
+                        {
+                            breakpoint: 481,
+                            settings: {
+                                slidesToShow: 1,
+                                centerPadding: '0px',
+                                arrows: false
+                            }
+                        }
+                        // You can unslick at a given breakpoint now by adding:
+                        // settings: "unslick"
+                        // instead of a settings object
+                    ]
+                    // pauseOnDotsHover: true
+                },
+                '.slick-carousel-pair': {
+                    dots: false,
+                    slidesToShow: 2,
+                    slidesToScroll: 2,
+                    centerMode: false,
+                    infinite: true,
+                    speed: 350,
+                    cssEase: 'ease',
+                    arrows: true,
+                    centerPadding: '40px',
+                    adaptiveHeight: false,
+                    verticalSwiping: false,
+                    prevArrow: '<button type="button" class="slick-prev">Previous</button>',
+                    nextArrow: '<button type="button" class="slick-next">Next</button>',
+                    responsive: [
+                        {
+                            breakpoint: 2440,
+                            settings: {
+                                slidesToShow: 2
+                            }
+                        },
+                        {
+                            breakpoint: 641,
+                            settings: {
+                                slidesToShow: 2,
+                                centerPadding: '0px',
+                                arrows: false
+                            }
+                        },
+                        {
+                            breakpoint: 481,
+                            settings: {
+                                slidesToShow: 1,
+                                slidesToScroll: 1,
+                                centerPadding: '0px',
+                                arrows: false
+                            }
+                        }
+                        // You can unslick at a given breakpoint now by adding:
+                        // settings: "unslick"
+                        // instead of a settings object
+                    ]
+                    // pauseOnDotsHover: true
+                },
+                '.slick-feature-projects': {
+                    dots: false,
+                    slidesToShow: 3,
+                    slidesToScroll: 1,
+                    centerMode: false,
+                    infinite: true,
+                    speed: 350,
+                    cssEase: 'ease',
+                    arrows: true,
+                    centerPadding: '40px',
+                    adaptiveHeight: true,
+                    verticalSwiping: false,
+                    prevArrow: '<button type="button" class="slick-prev">Previous</button>',
+                    nextArrow: '<button type="button" class="slick-next">Next</button>',
+                    responsive: [
+                        {
+                            breakpoint: 1025,
+                            settings: {
+                                slidesToShow: 3
+                            }
+                        },
+                        {
+                            breakpoint: 641,
+                            settings: {
+                                slidesToShow: 2,
+                                centerPadding: '0px',
+                                arrows: false
+                            }
+                        },
+                        {
+                            breakpoint: 481,
+                            settings: {
+                                slidesToShow: 1,
+                                centerPadding: '0px',
+                                arrows: false
+                            }
+                        }
+                        // You can unslick at a given breakpoint now by adding:
+                        // settings: "unslick"
+                        // instead of a settings object
+                    ]
+                    // pauseOnDotsHover: true
+                },
+
+                '.slick-content': {
+                    slidesToShow: 1,
+                    slidesToScroll: 1,
+                    arrows: false,
+                    fade: true,
+                    adaptiveHeight: false,
+                    asNavFor: '.slick-tabs'
+                },
+
+                '.slick-tabs': {
+                    dots: false,
+                    slidesToShow: 7,
+                    slidesToScroll: 1,
+                    centerMode: true,
+                    autoplay: false,
+                    autoplaySpeed: 6000,
+                    infinite: true,
+                    speed: 350,
+                    cssEase: 'ease',
+                    arrows: true,
+                    centerPadding: '30px',
+                    adaptiveHeight: false,
+                    variableWidth: false,
+                    verticalSwiping: true,
+                    asNavFor: '.slick-content',
+                    focusOnSelect: true,
+                    swipeToSlide: true,
+                    responsive: [
+                        // {
+                        //  breakpoint: 1440,
+                        //  settings: {
+                        //      slidesToShow: 8
+                        //  }
+                        // },
+                        {
+                            breakpoint: 1200,
+                            settings: {
+                                slidesToShow: 6,
+                                arrows: false
+                            }
+                        },
+                        {
+                            breakpoint: 980,
+                            settings: {
+                                slidesToShow: 3,
+                                centerPadding: '20px',
+                                arrows: false
+                            }
+                        },
+                        {
+                            breakpoint: 640,
+                            settings: {
+                                slidesToShow: 2,
+                                centerPadding: '20px',
+                                arrows: false
+                            }
+                        },
+                        {
+                            breakpoint: 480,
+                            settings: {
+                                slidesToShow: 1,
+                                centerPadding: '20px',
+                                arrows: false
+                            }
+                        }
+                        // You can unslick at a given breakpoint now by adding:
+                        // settings: "unslick"
+                        // instead of a settings object
+                    ]
+                    // prevArrow: '<a href="#" style="background: red"><i class="fa fa-angle-left"></i></a>',
+                    // nextArrow: '<a href="#" style="background: red"><i class="fa fa-angle-right"></i></a>'
+                    // pauseOnDotsHover: true
+                },
+
+                '.slick-content-five-activearrow': {
+                    slidesToShow: 1,
+                    slidesToScroll: 1,
+                    arrows: false,
+                    fade: true,
+                    adaptiveHeight: false,
+                    asNavFor: '.slick-tabs-five-activearrow'
+                },
+
+                '.slick-tabs-five-activearrow': {
+                    dots: false,
+                    slidesToShow: 4,
+                    slidesToScroll: 1,
+                    centerMode: false,
+                    autoplay: false,
+                    autoplaySpeed: 6000,
+                    infinite: false,
+                    speed: 350,
+                    cssEase: 'ease',
+                    arrows: false,
+                    centerPadding: '0',
+                    adaptiveHeight: false,
+                    variableWidth: false,
+                    verticalSwiping: true,
+                    asNavFor: '.slick-content-five-activearrow',
+                    focusOnSelect: true,
+                    swipeToSlide: true,
+                    responsive: [
+                        {
+                            breakpoint: 1200,
+                            settings: {
+                                slidesToShow: 4
+                                // centerMode: true,
+                                // infinite: true,
+                                // centerPadding: '35px',
+                            }
+                        },
+                        {
+                            breakpoint: 980,
+                            settings: {
+                                slidesToShow: 3,
+                                centerMode: true,
+                                infinite: true,
+                                centerPadding: '30px'
+                            }
+                        },
+                        {
+                            breakpoint: 640,
+                            settings: {
+                                slidesToShow: 2,
+                                centerMode: true,
+                                infinite: true,
+                                centerPadding: '30px'
+                            }
+                        },
+                        {
+                            breakpoint: 480,
+                            settings: {
+                                slidesToShow: 1,
+                                centerMode: true,
+                                infinite: true,
+                                centerPadding: '20px'
+                            }
+                        }
+                        // You can unslick at a given breakpoint now by adding:
+                        // settings: "unslick"
+                        // instead of a settings object
+                    ]
+                    // prevArrow: '<a href="#" style="background: red"><i class="fa fa-angle-left"></i></a>',
+                    // nextArrow: '<a href="#" style="background: red"><i class="fa fa-angle-right"></i></a>'
+                    // pauseOnDotsHover: true
+                },
+
+                '.slick-slider-banner': {
                     dots: true,
                     slidesToShow: 1,
                     slidesToScroll: 1,
                     autoplay: true,
-                    autoplaySpeed: 4000,
+                    autoplaySpeed: 6000,
                     centerMode: false,
                     infinite: true,
                     speed: 350,
                     cssEase: 'linear',
                     fade:true,
-                    arrows: false,
-                    adaptiveHeight: false,
+                    arrows: true,
+                    adaptiveHeight: true,
                     verticalSwiping: false,
                     prevArrow: '<button type="button" class="slick-prev">Previous</button>',
                     nextArrow: '<button type="button" class="slick-next">Next</button>',
@@ -833,6 +1165,170 @@ var app = app || {};
                     ]
                 },
 
+                '.slick-slider-coomeva': {
+                    dots: false,
+                    slidesToShow: 1,
+                    slidesToScroll: 1,
+                    autoplay: true,
+                    autoplaySpeed: 6000,
+                    centerMode: false,
+                    infinite: true,
+                    speed: 350,
+                    cssEase: 'linear',
+                    fade:true,
+                    arrows: true,
+                    adaptiveHeight: true,
+                    verticalSwiping: false,
+                    prevArrow: '<button type="button" class="slick-prev">Previous</button>',
+                    nextArrow: '<button type="button" class="slick-next">Next</button>',
+                    responsive: [
+                        // {
+                        //  breakpoint: 1440,
+                        //  settings: {
+                        //      slidesToShow: 8
+                        //  }
+                        // },
+                        // {
+                        //  breakpoint: 1200,
+                        //  settings: {
+                        //      slidesToShow: 6,
+                        //      arrows: false
+                        //  }
+                        // },
+                        // {
+                        //  breakpoint: 980,
+                        //  settings: {
+                        //      slidesToShow: 3,
+                        //      centerPadding: '20px',
+                        //      arrows: false
+                        //  }
+                        // },
+                        {
+                            breakpoint: 640,
+                            settings: {
+                                arrows: false
+                            }
+                        },
+                        {
+                            breakpoint: 480,
+                            settings: {
+                                arrows: false
+                            }
+                        }
+                        // You can unslick at a given breakpoint now by adding:
+                        // settings: "unslick"
+                        // instead of a settings object
+                    ]
+                },
+
+                '.slick-slider-text-btn': {
+                    dots: false,
+                    slidesToShow: 1,
+                    slidesToScroll: 1,
+                    autoplay: true,
+                    autoplaySpeed: 6000,
+                    centerMode: false,
+                    infinite: true,
+                    speed: 350,
+                    cssEase: 'linear',
+                    fade:true,
+                    arrows: true,
+                    adaptiveHeight: true,
+
+                    verticalSwiping: false,
+                    prevArrow: '<button type="button" class="slick-prev">Previous</button>',
+                    nextArrow: '<button type="button" class="slick-next">Next</button>',
+                    responsive: [
+                        // {
+                        //  breakpoint: 1440,
+                        //  settings: {
+                        //      slidesToShow: 8
+                        //  }
+                        // },
+                        // {
+                        //  breakpoint: 1200,
+                        //  settings: {
+                        //      slidesToShow: 6,
+                        //      arrows: false
+                        //  }
+                        // },
+                        // {
+                        //  breakpoint: 980,
+                        //  settings: {
+                        //      slidesToShow: 3,
+                        //      centerPadding: '20px',
+                        //      arrows: false
+                        //  }
+                        // },
+                        {
+                            breakpoint: 640,
+                            settings: {
+                                arrows: false
+                            }
+                        },
+                        {
+                            breakpoint: 480,
+                            settings: {
+                                arrows: false
+                            }
+                        }
+                        // You can unslick at a given breakpoint now by adding:
+                        // settings: "unslick"
+                        // instead of a settings object
+                    ]
+                },
+                '.slick-slider-copo': {
+                    dots: true,
+                    slidesToShow: 1,
+                    slidesToScroll: 1,
+                    autoplay: true,
+                    autoplaySpeed: 4000,
+                    centerMode: false,
+                    infinite: true,
+                    speed: 350,
+                    cssEase: 'ease',
+                    adaptiveHeight: false,
+                    fade:true,
+                    arrows: false,
+                    centerPadding: '0px',
+                    verticalSwiping: false,
+                    prevArrow: '<button type="button" class="slick-prev">Previous</button>',
+                    nextArrow: '<button type="button" class="slick-next">Next</button>',
+                    responsive: [
+                        // {
+                        //     breakpoint: 1440,
+                        //     settings: {
+                        //         slidesToShow: 4
+                        //     }
+                        // },
+                        // {
+                        //     breakpoint: 1200,
+                        //     settings: {
+                        //         slidesToShow: 3
+                        //     }
+                        // },
+                        // {
+                        //     breakpoint: 980,
+                        //     settings: {
+                        //         slidesToShow: 2,
+                        //         centerPadding: '0px'
+                        //     }
+                        // },
+                        // {
+                        //     breakpoint: 640,
+                        //     settings: {
+                        //         slidesToShow: 1,
+                        //         centerPadding: '0px',
+                        //         arrows: false
+                        //     }
+                        // }
+                        // You can unslick at a given breakpoint now by adding:
+                        // settings: "unslick"
+                        // instead of a settings object
+                    ]
+                    // pauseOnDotsHover: true
+                },
+
                 '.slick-carousel-content-testimonial-copo': {
                     slidesToShow: 1,
                     slidesToScroll: 1,
@@ -863,42 +1359,27 @@ var app = app || {};
                     swipeToSlide: true,
                     responsive: [
                         {
-                            breakpoint: 1200,
-                            settings: {
-                                // slidesToShow: 3,
-                                // arrows: false
-                            }
-                        },
-                        {
                             breakpoint: 980,
                             settings: {
-                                centerPadding: '30px',
-                                arrows: false
+                               arrows: false
                             }
                         },
                         {
                             breakpoint: 640,
                             settings: {
-                                centerPadding: '30px',
-                                arrows: false,
-                                slidesToShow: 1
+                               slidesToShow: 1,
                             }
                         },
                         {
                             breakpoint: 480,
                             settings: {
-                                centerPadding: '20px',
-                                arrows: false,
-                                slidesToShow: 1
+                               slidesToShow: 1,
                             }
-                        }
+                        },
                         // You can unslick at a given breakpoint now by adding:
                         // settings: "unslick"
                         // instead of a settings object
                     ]
-                    // prevArrow: '<a href="#" style="background: red"><i class="fa fa-angle-left"></i></a>',
-                    // nextArrow: '<a href="#" style="background: red"><i class="fa fa-angle-right"></i></a>'
-                    // pauseOnDotsHover: true
                 },
 
                 '.slick-slider-testimonial': {
@@ -1347,18 +1828,18 @@ var app = app || {};
         /**
         * to validate forms with Editor
         */
-        validateFormWithEditor: function () {
+        validateFormForEdit: function () {
 
             var _this = this;
 
             Foundation.libs.abide['init'] = function (scope, method, options) {
                 this.bindings(method, options);
 
-                // delegate customize events
-                _this.validateFormEvents();
+                // delegate custome events
+                _this.validateFormEvents(scope);
             };
 
-            // overwrite validate meythod for abide foundation library
+            // overwrite validate method for abide foundation library
             Foundation.libs.abide['validate'] = function (els, e, is_ajax) {
                 var validations = this.parse_patterns(els),
                     validation_count = validations.length,
@@ -1406,53 +1887,91 @@ var app = app || {};
             };
 
             Foundation.libs.abide['reflow'] = function(scope, options) {
+                (({}).toString.call(scope).slice(8, -1) === 'HTMLFormElement') || (scope = '[' + this.attr_name() + ']');
+
                 var self = this,
-                form = self.S('[' + this.attr_name() + ']').attr('novalidate', 'novalidate');
+                form = self.S(scope).attr('novalidate', 'novalidate');
                 self.S(form).each(function (idx, el) {
-                    self.events(el);
+                    // self.events(el);
+                    // delegate customize events
+                    _this.validateFormEvents(el);
                 });
-
-                // delegate customize events
-                _this.validateFormEvents();
             };
-
-            // delegate customize events
-            this.validateFormEvents();
         },
 
+        /**
+        * validate fields
+        * @param $invalid_fields collection or element
+        */
+        validateFields: function ($invalid_fields) {
+
+            $invalid_fields = $($invalid_fields);
+
+            if( !$invalid_fields || !$invalid_fields.length ){
+                return;
+            }
+
+            var _return = true;
+
+            $invalid_fields.each(function(index, el) {
+
+                var $fieldValid = $(el);
+                var invalidClass = typeof $fieldValid.attr('data-invalid') !== 'undefined' ? true : false;
+                $fieldValid.parents('.textarea-post').toggleClass('error', invalidClass);
+
+                if( !$fieldValid.is(':checkbox,:radio') ) {
+                    $fieldValid.toggleClass('valid', !invalidClass);
+                    $fieldValid.toggleClass('invalid', invalidClass);
+                }
+
+                invalidClass || (_return = invalidClass);
+            });
+
+            return _return;
+        },
         validateFieldOne: function(form, originalSelf, e) {
 
-            var settings = form.data(Foundation.libs.abide.attr_name(true) + '-init') || {};
+            var _this = this,
+                settings = form.data(Foundation.libs.abide.attr_name(true) + '-init') || {};
 
-            clearTimeout(Foundation.libs.abide.timer);
-            Foundation.libs.abide.timer = setTimeout(function () {
+            // clearTimeout(Foundation.libs.abide.timer);
+            setTimeout(function () {
                 Foundation.libs.abide.validate([originalSelf], e);
+                // customize validation
+                _this.validateFields(originalSelf);
             }.bind(originalSelf), settings.timeout);
         },
 
         /**
         * validate form events
         */
-        validateFormEvents: function () {
+        validateFormEvents: function (formScope) {
+            (({}).toString.call(formScope).slice(8, -1) === 'HTMLFormElement') || (formScope = 'form[data-abide]');
 
             var _this = this;
 
             // customize validations
-            $('form[data-abide]')
-                .off('submit.fndtn.abide')
-                .on('submit.fndtn.abide', function(e) {
+            $(formScope)
+            .off('submit.fndtn.abide')
+            .on('submit.fndtn.abide', function(e) {
 
-                    var is_ajax = /ajax/i.test( Foundation.libs.abide.S(e.target).attr(Foundation.libs.abide.attr_name()) );
-                    return Foundation.libs.abide.validate( Foundation.libs.abide.S(e.target).find('input, textarea, select').not("[data-abide-ignore]").get(), e, is_ajax );
-                });
+                var is_ajax = /ajax/i.test( Foundation.libs.abide.S(e.target).attr(Foundation.libs.abide.attr_name()) );
+                return Foundation.libs.abide.validate( Foundation.libs.abide.S(e.target).find('input, textarea, select').not("[data-abide-ignore]").get(), e, is_ajax );
+            });
 
-            $(document).off('invalid.fndtn.abide valid.fndtn.abide', 'form[data-abide]');
-            $(document).on('invalid.fndtn.abide valid.fndtn.abide', 'form[data-abide]', function (e) {
+            $(formScope).off('validate.fndtn.abide', 'form[data-abide]');
+            $(formScope).on('validate.fndtn.abide', 'form[data-abide]', function (e) {
 
+                var settings = $(this).data(Foundation.libs.abide.attr_name(true) + '-init') || {};
                 var $invalid_fields = $(this).find('[data-invalid]:not([type="submit"]), .invalid:not([type="submit"])');
 
+                // validate fields
                 _this.validateFields($invalid_fields);
+
+                // focus and scroll to fields that they are invalid
+                if(e.type == 'invalid' && settings.focus_on_invalid) _this.invalidFocusField(this);
             })
+            .off('blur.fndtn.abide change.fndtn.abide', 'input:not([data-abide-ignore],[type="submit"]), textarea:not([data-abide-ignore]), select:not([data-abide-ignore])')
             .on('blur.fndtn.abide change.fndtn.abide', 'input:not([data-abide-ignore],[type="submit"]), textarea:not([data-abide-ignore]), select:not([data-abide-ignore])', function (e) {
 
                 // overwrite foundation validation
@@ -1475,10 +1994,8 @@ var app = app || {};
                 if (settings.validate_on === 'change') {
                   _this.validateFieldOne(form, this, e);
                 }
-
-                // customize validation
-                _this.validateFields(this);
             })
+            .off('keydown.fndtn.abide', 'input:not(:radio,:checkbox,[data-abide-ignore],[type="submit"]), textarea:not([data-abide-ignore]), select:not([data-abide-ignore])')
             .on('keydown.fndtn.abide', 'input:not(:radio,:checkbox,[data-abide-ignore],[type="submit"]), textarea:not([data-abide-ignore]), select:not([data-abide-ignore])', function (e) {
 
                 // overwrite foundation validation
@@ -1503,40 +2020,39 @@ var app = app || {};
                 else if (settings.validate_on === 'change') {
                   _this.validateFieldOne(form, this, e);
                 }
-
-                // customize validation
-                _this.validateFields(this);
             });
         },
 
         /**
-        * validate fields
-        * @param $invalid_fields collection or element
+        * focus scroll in invalid inputs
+        * @parem Element formInvalid
         */
-        validateFields: function ($invalid_fields) {
+        invalidFocusField: function (formInvalid) {
+            var $target = $(formInvalid).find(':input[data-invalid]:eq(0)').parent();
 
-            $invalid_fields = $($invalid_fields);
+            var $parentScroll = $target.parents().filter(function () {
+                    return ( _.contains(['fixed','relative'], $(this).css('position')) && _.contains(['auto','scroll'], $(this).css('overflow')) ) || $(this).is('body');
+                }).eq(0);
 
-            if( !$invalid_fields || !$invalid_fields.length )
-                return;
+            if( $parentScroll.is('body') ) {
 
-            var _return = true;
+                $parentScroll.animate({
+                    scrollTop: ( $target.offset().top - 85 ) + 'px'
+                }, {
+                    duration: 1000,
+                    easing: 'swing',
+                    complete: null
+                });
 
-            $invalid_fields.each(function(index, el) {
-
-                var $fieldValid = $(el);
-                var invalidClass = $fieldValid.attr('data-invalid') !== undefined ? true : false;
-                $fieldValid.parents('.textarea-post').toggleClass('error', invalidClass);
-
-                if( !$fieldValid.is(':checkbox,:radio') ) {
-                    $fieldValid.toggleClass('valid', !invalidClass);
-                    $fieldValid.toggleClass('invalid', invalidClass);
-                }
-
-                invalidClass || (_return = invalidClass);
-            });
-
-            return _return;
+            }else {
+                $parentScroll.animate({
+                    scrollTop: '+=' + ( $target.offset().top - 85 ) + 'px'
+                }, {
+                    duration: 1000,
+                    easing: 'swing',
+                    complete: null
+                });
+            }
         },
 
         /**
@@ -1675,6 +2191,7 @@ var app = app || {};
         }
     };
 
+    InitComponent.prototype.validateFormForEdit.call(new InitComponent);
     //Init Foundation Plugins
     //-----------------------
     $(document).foundation({

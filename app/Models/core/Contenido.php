@@ -119,8 +119,14 @@ class Contenido extends Model {
 			}
 		});
 
-		$query->whereRaw("trim(lower(url_contenido)) = trim(lower('$article'))");
+		$query->where(function ($query) {
+			$query->whereIn('contenido.privacidad_contenido', [PrivacidadContenido::getPrivacy('public'), PrivacidadContenido::getPrivacy('hidden')]);
+			if(Auth::check()) {
+				$query->orWhere('contenido.codigo_usuario', '=', Auth::user()->codigo_usuario);
+			}
+		});
 
+		$query->whereRaw("trim(lower(url_contenido)) = trim(lower('$article'))");
 		return $query->first();
 	}
 
@@ -143,7 +149,7 @@ class Contenido extends Model {
         });
     	$query->join('core.tipo_contenido', 'tipo_contenido_insti.codigo_tipo_contenido', '=', 'tipo_contenido.codigo_tipo_contenido');
 		$query->where('contenido.codigo_estado', Estado::getState('active'));
-
+    	$query->where('privacidad_contenido', '=', PrivacidadContenido::getPrivacy('public'));
 
 		if($landing) {
 			$query->where('contenido_institucion.landing_contenido', true);
@@ -188,6 +194,13 @@ class Contenido extends Model {
 			$query->where('contenido_institucion.codigo_estado', '=', Estado::getState('active'));
 			if(Auth::check()) {
 				$query->orWhere('contenido.codigo_usuario', Auth::user()->codigo_usuario);
+			}
+		});
+
+		$query->where(function ($query) {
+    		$query->where('privacidad_contenido', '=', PrivacidadContenido::getPrivacy('public'));
+			if(Auth::check()) {
+				$query->orWhere('contenido.codigo_usuario', '=', Auth::user()->codigo_usuario);
 			}
 		});
 

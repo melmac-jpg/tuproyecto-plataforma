@@ -768,8 +768,8 @@
 					<textarea name="descripcion_evento" area-default="{{ Lang::get('event.mentoring.description.event') }}" rows="2" required <%- window._tp.typeEvent['mentoring'] == codigo_tipo_evento ? 'readonly':''%> data-abide-validator="maxWords" data-maxlen="80" class="materialize-textarea validate"><%- descripcion_evento %></textarea>
 				</div>
 			</div>
-			<div class="row">
-				<div class="small-12 medium-3 medium-offset-6 columns">
+			<div class="row save-section">
+				<div class="small-12 medium-3 medium-offset-5 columns">
 					<% if(!_.isUndefined(typeof(codigo_evento)) && !_.isNull(codigo_evento)) { %>
 						<input class="button medium sky-blue expand btn-shadow radius on-remove-event" value="Eliminar">
 					<% }%>
