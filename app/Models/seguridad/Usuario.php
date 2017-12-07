@@ -365,6 +365,15 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 		return $query->first();
    	}
 
+	public static function getUserById($id)
+   	{
+   		$query = Usuario::query();
+		$query->select('usuario.codigo_usuario', 'seg_codigo_usuario');
+		$query->join('core.entidad', 'usuario.codigo_usuario', '=', 'entidad.codigo_usuario');
+		$query->where("usuario.codigo_usuario", "=", $id);
+		return $query->first();
+   	}
+
    	public static function getUserMail($email)
    	{
 		return Usuario::whereRaw("trim(lower(correo_electronico)) = trim(lower('$email'))")
