@@ -123,7 +123,7 @@ class MentorController extends Controller
 
                     // Commit Transaction
                     DB::commit();
-                    return response()->json(['success' => true, 'message' => 'Su solicitud ha sido enviada correctamente.']);
+                    return response()->json(['success' => true, 'message' => 'Hemos recibido tu solicitud para registrarte como Mentor, te estaremos notificando la respuesta posterior a nuestro proceso de valoración. Gracias']);
                 }catch(\Exception $e){
                     DB::rollback();
                     Log::error($e->getMessage());

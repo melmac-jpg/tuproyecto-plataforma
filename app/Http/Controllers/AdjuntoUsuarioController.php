@@ -6,9 +6,9 @@ use App\Http\Controllers\Controller;
 
 use Request, Response, Auth, Input, App, DB, Log, Lang;
 
-use TuProyecto;
+use TuProyecto, SendEmail;
 
-use App\Adjunto, App\AdjuntoUsuario, App\TipoAdjunto, App\Usuario, App\Estado, App\RegistroSesion, App\Documento;
+use App\Adjunto, App\AdjuntoUsuario, App\TipoAdjunto, App\Usuario, App\Estado, App\RegistroSesion, App\Documento, App\Institucion, App\RegistroFaseUsuario, Custom\Innpulsa;
 
 class AdjuntoUsuarioController extends Controller {
 
@@ -59,7 +59,8 @@ class AdjuntoUsuarioController extends Controller {
 			if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
 				abort(403);
 			}
-			$user = Usuario::find($codigo_usuario);
+
+			$user = Usuario::getUserById($codigo_usuario);
 			if(!$user instanceof Usuario) {
 	            abort(404);
 			}
@@ -123,7 +124,13 @@ class AdjuntoUsuarioController extends Controller {
 						$required = $query->get();
 
 						if( $required->count() > 0 && ($required->count() == $required->where('file', true)->count()) ) {
-							$response->msg = 'Has cargado con éxitos los documentos requeridos, pronto te informaremos los pasos a seguir.';
+							// Other actions institution
+							switch (RegistroSesion::getInstitution()) {
+								case Institucion::getInstitution('innpulsa'):
+									$response->msg = 'Has cargado con éxitos los documentos requeridos, pronto te informaremos los pasos a seguir.';
+									Innpulsa::sendEmailLinkingDocuments($user);
+								break;
+							}
 						}
 
 						// Commit Transaction
@@ -135,7 +142,7 @@ class AdjuntoUsuarioController extends Controller {
 					return Response::json(['success' => false, 'errors' => trans('app.exception')]);
 				}catch(\Exception $e){
 				    DB::rollback();
-					Log::error($e->getMessage());
+					Log::error(sprintf('%s:%s', 'AdjuntoUsuarioController:store', $e->getMessage()));
 					return Response::json(['success' => false, 'errors' => trans('app.exception')]);
 				}
 			}

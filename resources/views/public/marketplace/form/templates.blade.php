@@ -175,7 +175,7 @@
 
 {{-- Info Entity Product template --}}
 <script type="text/template" id="info-entity-product-tpl">
-	<a href="<%= window.Misc.urlFull(Route.route('proyecto.proyecto', {'proyecto': nickname_entidad})) %>" title="<%- nombre_entidad %>" class= "name-user text-md" target="_blank">
+	<a href="<%= tipo_usuario == window._tp.typeUser['person'] ? window.Misc.urlFull( url_profile  ) : window.Misc.urlFull(Route.route('proyecto.proyecto', {'proyecto': nickname_entidad}) ) %>" title="<%- nombre_entidad %>" class= "name-user text-md" target="_blank">
 		<span class="dark-text"><%- nombre_entidad %></span>
 	</a>
 	<button class="edit-field-button edit-field" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:left" aria-expanded="false" data-edit-template="infobasic"><i class="mdi mdi-pencil"></i></button>
