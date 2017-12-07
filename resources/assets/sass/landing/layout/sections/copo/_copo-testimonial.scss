@@ -1,5 +1,117 @@
 %copo-testimonial {
 	#copo-testimonial {
+		background: transparent url('	http://static.tuproyecto.com/images/copo/testimonial/copo-landing-testimonial.jpg') no-repeat center;
 
+		.copo-testimonial-content {
+			.copo-testimonial-text {
+				font-weight: 400;
+				font-family: 'Ubuntu', sans-serif;
+				position: relative;
+				margin-bottom: 30px;
+    		padding-bottom: 30px;
+
+    		@media #{$tablet-up} {
+
+					&:after {
+						content: url('https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/copo-landing-arrow-down.png');
+						position: absolute;
+						width: 36px;
+						height: 21px;
+						bottom: -10px;
+						left: 50%;
+						margin-left: -18px;
+					}
+    		}
+			}
+		}
+
+		.slick-carousel-testimonial-copo {
+			.slick-list {
+				padding-left: 0 !important;
+				padding-right: 0 !important;
+			}
+
+			.copo-testimonial-person-item {
+
+				.testimonial-person-anchor {
+					background-color: transparent;
+					padding: 0;
+
+					.copo-testimonial-boxes {
+						.testimonial-person-img {
+							margin: auto;
+							width: 106px;
+							height: 106px;
+							@include transition(all 500ms ease-in-out);
+						}
+
+						.copo-testimonial-person-text-box {
+							margin: rem-calc(20 0);
+
+							.testimonial-person-name {
+								font-weight: 400;
+								font-family: 'Ubuntu', sans-serif;
+							}
+
+							.testimonial-person-position, .testimonial-person-company {
+								font-weight: 400;
+								font-family: 'Ubuntu', sans-serif;
+								font-size: rem-calc(12);
+								display: block;
+								color: $aluminum;
+							}
+						}
+					}
+				}
+
+				&.active {
+					.testimonial-person-anchor {
+						padding-top: 0;
+
+						.copo-testimonial-boxes {
+							.testimonial-person-img {
+								width: 137px;
+								height: 137px;
+								min-width: 137px;
+								min-height: 137px;
+								@include transition(all 500ms ease-in-out);
+							}
+						}
+					}
+				}
+			}
+
+			.slick-prev, .slick-next {
+				overflow: hidden;
+				width: 33px;
+				height: 48px;
+				position: absolute;
+    		top: 0;
+
+    		@media #{$mobile-only} {
+    			top: 57px;
+    		}
+			}
+
+			.slick-prev {
+				@media #{$mobile-only}, #{$medium-up} {
+					left: 20px;
+				}
+
+				&:before {
+					content: url('https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/copo-landing-arrow-prev.png');
+				}
+			}
+
+			.slick-next {
+				@media #{$mobile-only}, #{$medium-up} {
+					right: 20px;
+				}
+
+				&:before {
+					content: url('https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/copo-landing-arrow-next.png');
+				}
+			}
+		}
 	}
 }
