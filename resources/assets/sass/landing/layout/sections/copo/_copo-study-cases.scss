@@ -1,5 +1,90 @@
 %copo-study-cases {
 	#copo-study-cases {
 
+		.copo-study-cases-subtitle {
+			font-weight: 400;
+			font-family: 'Ubuntu', sans-serif;
+		}
+
+		.study-cases-anchor {
+			.study-cases-box {
+				@include border-radius($global-radius);
+				margin-bottom: 30px;
+				overflow: hidden;
+				position: relative;
+
+				@media #{$mobile-only}, #{$small-only} {
+					margin-bottom: 15px;
+				}
+
+				> img {
+					width: 100%;
+					height: auto;
+					min-height: auto;
+					display: none;
+
+					@media #{$mobile-only}, #{$small-only} {
+						height: 100%;
+						min-width: 980px;
+						margin-left: -50%;
+					}
+				}
+
+				.study-cases-mediumup-img {
+
+					@media #{$medium-up} {
+						display: block;
+					}
+				}
+
+				.study-cases-mobileup-img {
+					@media #{$mobile-only}, #{$small-only}, #{$tablet-only} {
+						display: block;
+					}
+				}
+
+				.inner-content-box {
+					width: 100%;
+					height: 100%;
+					position: absolute;
+					top: 0;
+
+					background: -moz-linear-gradient(top, rgba(0,0,0,0) 0%, rgba(0,0,0,0.8) 100%); /* FF3.6-15 */
+					background: -webkit-linear-gradient(top, rgba(0,0,0,0) 0%,rgba(0,0,0,0.8) 100%); /* Chrome10-25,Safari5.1-6 */
+					background: linear-gradient(to bottom, rgba(0,0,0,0) 0%,rgba(0,0,0,0.8) 100%); /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
+					filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#cc000000', endColorstr='#99000000',GradientType=0 ); /* IE6-9 */
+
+					.inner-text-box {
+						padding: rem-calc(32);
+						position: absolute;
+						bottom: 0;
+
+						@media #{$mobile-only}, #{$small-only} {
+							padding: rem-calc(0 0 15 15);
+						}
+
+						.study-cases-company {
+							font-weight: 500;
+							font-family: 'Ubuntu', sans-serif;
+
+							@media #{$mobile-only}, #{$small-only} {
+								font-size: rem-calc(18);
+							}
+						}
+
+						.study-cases-company-program {
+							font-weight: 300;
+							font-family: 'Ubuntu', sans-serif;
+
+							@media #{$mobile-only}, #{$small-only} {
+								font-size: rem-calc(16);
+							}
+						}
+					}
+
+				}
+			}
+		}
+
 	}
 }
