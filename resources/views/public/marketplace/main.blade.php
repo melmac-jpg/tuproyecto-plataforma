@@ -1212,7 +1212,7 @@
 								<% if( !_.isUndefined(nickname_entidad) &&  !_.isNull(nickname_entidad)) { %>
 									<li>
 										<label class="label single lighter-text dark-text text-xmd"><%- nombre_clase_emprendimiento %></label>
-										<a href="<%= window.Misc.urlFull(Route.route( 'proyecto.proyecto',{'proyecto': nickname_entidad }))%>" title="<%- nombre_entidad %>" class="gray-dark-text text-sm"><%- nombre_entidad %></a>
+										<a href="<%= window.Misc.urlFull(Route.route( 'proyecto.proyecto', {'proyecto': nickname_entidad }))%>" title="<%- nombre_entidad %>" class="gray-dark-text text-sm"><%- nombre_entidad %></a>
 									</li>
 								<% } %>
 								<li>

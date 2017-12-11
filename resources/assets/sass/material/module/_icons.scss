@@ -41,7 +41,7 @@ $material-transition-icon-delay: 0s !default;
 	width: auto;
 	height: auto;
 	display: inline-block;
-	line-height: 1;
+	line-height: 1 !important;
 	color: $color;
 	background-color: $bgcolor;
 	text-align: center;

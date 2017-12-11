@@ -52,6 +52,7 @@ app || (app = {});
 			'nombre_categoria_proyecto': '',
 			'institution': 0,
 			'nickname_founder': '',
+			'codigo_founder': 0,
 			'imagen_founder': '',
 			'nombre_founder': '',
 			'ciudad_founder': '',

@@ -186,7 +186,8 @@ app || (app = {});
                 session: {
                     endpoint: window.Misc.urlFull(Route.route('adjunto.usuario.index')),
                     params: {
-                        'codigo_usuario': _this.model.get('codigo_usuario')
+                        'codigo_usuario': _this.model.get('codigo_usuario'),
+                        'codigo_founder': _this.model.get('codigo_founder')
                     },
                     refreshOnRequest: false
                 },

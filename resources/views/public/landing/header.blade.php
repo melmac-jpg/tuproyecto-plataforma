@@ -56,7 +56,7 @@
 				</li>
 			</ul>
 
-			{{-- navegation top menu --}}
+			{{-- navigation top menu --}}
 			<section class="top-bar-section">
 				<ul id="nav-menus-grid" class="inline-list-grid">
 					<li class="left-nav-top-bar">
