@@ -1354,7 +1354,8 @@ class Innpulsa
                         THEN ( CASE
                             WHEN (
                                 (
-                                    SELECT SUM(COALESCE(resp.texto_respuesta_encuesta::double precision, 0)) FROM core.respuesta_encuesta as resp
+                                    SELECT COALESCE( SUM(COALESCE(resp.texto_respuesta_encuesta::double precision, 0)) ,0) 
+                                    FROM core.respuesta_encuesta as resp
                                     WHERE resp.codigo_usuario = respuesta_encuesta.codigo_usuario
                                     AND resp.codigo_usuario_encuesta = respuesta_encuesta.codigo_usuario_encuesta
                                     AND resp.codigo_pregunta_encuesta in (1258, 1259, 1260)
@@ -1364,31 +1365,16 @@ class Innpulsa
                         END)
                         ELSE 0 END) +
                     (CASE WHEN (pregunta_encuesta.codigo_pregunta_encuesta = 1395 and respuesta_encuesta.codigo_opcion_encuesta = 1851)
-                            THEN (
-                                CASE WHEN (
-                                    (
-                                        (SELECT SUM(COALESCE(resp.texto_respuesta_encuesta::double precision, 0))
-                                        FROM core.respuesta_encuesta as resp
-                                        WHERE resp.codigo_usuario = respuesta_encuesta.codigo_usuario
-                                        AND resp.codigo_usuario_encuesta = respuesta_encuesta.codigo_usuario_encuesta
-                                        AND ( resp.codigo_pregunta_encuesta = 1236 or
-                                            (resp.codigo_pregunta_encuesta = 1393 and resp.codigo_opcion_encuesta = 1842
-                                                and resp.cor_codigo_opcion_encuesta in (1856, 1857, 1858) )
-                                        )
-                                        ) < 300000
-                                    )
-                                    AND
-                                    (
-                                        (SELECT SUM(COALESCE(resp.texto_respuesta_encuesta::double precision, 0))
-                                        FROM core.respuesta_encuesta as resp
-                                        WHERE resp.codigo_usuario = respuesta_encuesta.codigo_usuario
-                                        AND resp.codigo_usuario_encuesta = respuesta_encuesta.codigo_usuario_encuesta
-                                        AND resp.codigo_pregunta_encuesta in (1258, 1259, 1260)
-                                        ) < 300000
-                                    )
-                                ) THEN -100 ELSE 0 END)
-                            ELSE 0 END
-                        )
+            		    THEN (
+							CASE WHEN (
+								SELECT COALESCE( SUM(COALESCE(resp.texto_respuesta_encuesta::double precision, 0)) ,0)
+								FROM core.respuesta_encuesta as resp
+								WHERE resp.codigo_usuario = respuesta_encuesta.codigo_usuario
+								AND resp.codigo_usuario_encuesta = respuesta_encuesta.codigo_usuario_encuesta
+								AND resp.codigo_pregunta_encuesta in (1258, 1259, 1260)
+							) < 300000 THEN -100 ELSE 0 END)
+					    ELSE 0 END
+                    )
                 ) AS total_evaluation
             ')
         );
@@ -1396,8 +1382,6 @@ class Innpulsa
         $query->whereIn('pregunta_encuesta.codigo_pregunta_encuesta', [1245, 1246, 1247, 1248, 1249, 1250, 1251, 1252, 1253, 1254, 1256, 1395]);
         $query->where('respuesta_encuesta.codigo_estado', Estado::getState('active'));
         $query->where('respuesta_encuesta.codigo_usuario_encuesta', $userSurvey->codigo_usuario_encuesta);
-
-        // throw new \Exception("-> ".$query->pluck('total_evaluation'));
         return $query->pluck('total_evaluation');
 	}
 
