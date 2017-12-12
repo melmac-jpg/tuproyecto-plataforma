@@ -32,7 +32,7 @@ function actionCreators(id) {
         }),
         addItem: (itemData, directionTo) => ({
             type: actionType(actionTypes.ADD_ITEM, id),
-            directionTo: directionTo || 'end',
+            directionTo: directionTo || 'end', // start or end(default)
             itemData
         }),
         addingItem: () => ({

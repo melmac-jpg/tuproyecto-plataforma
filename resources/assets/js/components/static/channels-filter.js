@@ -35,7 +35,7 @@ const renderItemCategory = (channels, location) => (
         )) !== -1;
 
         return(
-            <li key={i} className={activeCategory || i === 0 ? 'active' : ''}>
+            <li key={ct.codigoCategoriaCanal} className={activeCategory || i === 0 ? 'active' : ''}>
                 <a className={`collapsible-header ${activeCategory || i === 0 ? 'active' : ''}`}>{ct.nombreCategoriaCanal}</a>
                 <div className="collapsible-body">
                     <ul className="side-navigation">

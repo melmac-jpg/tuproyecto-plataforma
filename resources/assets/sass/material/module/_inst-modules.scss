@@ -57,7 +57,7 @@ span {
 	}
 }
 
-.is-hovered {
+.is-hovered:not(.button):not(button) {
 	&:hover, &:active, &.active {
 		color: #{$secondary-color} !important;
 		* {
@@ -824,6 +824,13 @@ div.tagsinput {
 	&:focus, &.is-focused {
 		border-bottom: 1px solid #{$secondary-color};
     box-shadow: 0 1px 0 0 #{$secondary-color};
+	}
+}
+
+.react-tagsinput {
+	&.react-tagsinput--focused {
+		border-bottom: 1px solid #{$secondary-color};
+		box-shadow: 0 1px 0 0 #{$secondary-color};
 	}
 }
 

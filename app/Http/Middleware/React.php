@@ -118,7 +118,7 @@ class React
 			if( $this->auth->check() ) {
 				$data['session']['user'] = $this->user();
 			}
-			
+
 			$content = $client->request('POST', $this->getCompilerUrl(), [
 				'query' => $this->query,
 				'json' => $data,
