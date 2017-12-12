@@ -170,9 +170,14 @@ Route::get('verifyaccount', ['as' => 'verify.account', 'uses' => 'UsuarioControl
 Route::resource('ciudades', 'CiudadController', ['only' => ['index']]);
 
 /*
-| Ciudades
+| Profesiones
 */
 Route::resource('profesiones', 'ProfesionController', ['only' => ['index']]);
+
+/*
+| Ocupaciones
+*/
+Route::resource('ocupaciones', 'OcupacionController', ['only' => ['index']]);
 
 /*
 | Prefix Like

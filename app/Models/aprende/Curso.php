@@ -59,8 +59,8 @@ class Curso extends Model {
 		if(Auth::check()) {
 			$query->leftjoin('aprende.inscripcion_curso', function($join) {
 				$join->on('inscripcion_curso.codigo_curso', '=', 'curso.codigo_curso')
+					->on('inscripcion_curso.codigo_institucion', '=', 'curso_institucion.codigo_institucion')
 					->where('inscripcion_curso.codigo_usuario', '=', Auth::user()->codigo_usuario)
-					->where('inscripcion_curso.codigo_institucion', '=', RegistroSesion::getInstitution())
 					->where('inscripcion_curso.codigo_estado', '=', Estado::getState('active'));
 	        });
 		}
@@ -79,8 +79,15 @@ class Curso extends Model {
 				$query->whereRaw("lower(trim(adjunto_tema.url_adjunto)) = '".strtolower(trim($class))."'");
 			}
 		}
-		$query->where('url_curso', '=', strtolower(trim($course)));
 
+		$query->where(function ($query) {
+			$query->whereIn('curso.codigo_privacidad_contenido', [PrivacidadContenido::getPrivacy('public'), PrivacidadContenido::getPrivacy('hidden')]);
+			if(Auth::check()) {
+				$query->orWhere('curso.codigo_usuario', '=', Auth::user()->codigo_usuario);
+			}
+		});
+
+		$query->where('url_curso', '=', strtolower(trim($course)));
 		return $query->first();
 	}
 
@@ -118,6 +125,7 @@ class Curso extends Model {
         if(Auth::check()) {
 	        $query->leftjoin('aprende.inscripcion_curso', function($join) {
 				$join->on('inscripcion_curso.codigo_curso', '=', 'curso.codigo_curso')
+					->on('inscripcion_curso.codigo_institucion', '=', 'curso_institucion.codigo_institucion')
 					->where('inscripcion_curso.codigo_usuario', '=', Auth::user()->codigo_usuario)
 					->where('inscripcion_curso.codigo_estado', '=', Estado::getState('active'));
 	        });
@@ -164,16 +172,12 @@ class Curso extends Model {
  		}
 
  		// Privacy
- 		$query->where(function ($query) {
-    		$query->where('curso.codigo_privacidad_contenido', PrivacidadContenido::getPrivacy('public'));
-
-    		if(Auth::check()) {
-	    		$query->orWhere(function ($query) {
-		    		$query->where('curso.codigo_privacidad_contenido', PrivacidadContenido::getPrivacy('hidden'));
-	            	$query->where('inscripcion_curso.codigo_estado', Estado::getState('active'));
-	        	});
-	        }
-        });
+		$query->where(function ($query) {
+    		$query->where('curso.codigo_privacidad_contenido', '=', PrivacidadContenido::getPrivacy('public'));
+			if(Auth::check()) {
+				$query->orWhere('curso.codigo_usuario', '=', Auth::user()->codigo_usuario);
+			}
+		});
 
  		// Order
    		$query->orderBy('curso.codigo_curso','desc');

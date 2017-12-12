@@ -119,11 +119,11 @@ class MentorController extends Controller
                     }
 
                     // Role User
-                    $user->attachRole(Rol::find( Rol::getRole('mentor') ));
+                    $user->attachRole(Rol::find( Rol::getRole('mentor') ), Estado::getState('review'));
 
                     // Commit Transaction
                     DB::commit();
-                    return response()->json(['success' => true]);
+                    return response()->json(['success' => true, 'message' => 'Hemos recibido tu solicitud para registrarte como Mentor, te estaremos notificando la respuesta posterior a nuestro proceso de valoración. Gracias']);
                 }catch(\Exception $e){
                     DB::rollback();
                     Log::error($e->getMessage());

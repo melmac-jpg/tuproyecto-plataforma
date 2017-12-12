@@ -308,7 +308,7 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
    	public static function getDataUser($nickname)
    	{
    		$query = Usuario::query();
-		$query->select('usuario.*', 'codigo_persona', 'primer_apellido_persona', 'segundo_apellido_persona', 'genero_persona', 'estado_civil_persona', 'codigo_nivel_educacion', DB::raw('trim(lower(nickname_usuario)) as nickname_usuario'), 'nombre_ciudad', 'nombre_pais', 'usuario_institucion.codigo_usuario_institucion', 'forma_ayuda_mentoria','nombre_especialidad', 'persona.codigo_especialidad', 'persona.codigo_profesion_persona', 'rol_usuario_institucion', DB::raw('(CASE WHEN mentor.role_id IS NOT NULL THEN true ELSE false END) AS mentor'),
+		$query->select('usuario.*', 'codigo_persona', 'primer_apellido_persona', 'segundo_apellido_persona', 'genero_persona', 'estado_civil_persona', 'codigo_nivel_educacion', DB::raw('trim(lower(nickname_usuario)) as nickname_usuario'), 'nombre_ciudad', 'nombre_pais', 'usuario_institucion.codigo_usuario_institucion', 'forma_ayuda_mentoria','nombre_especialidad', 'persona.codigo_especialidad', 'persona.codigo_profesion_persona', 'persona.codigo_ocupacion_persona', 'rol_usuario_institucion', DB::raw('(CASE WHEN mentor.role_id IS NOT NULL THEN true ELSE false END) AS mentor'),
 			(Auth::check() ? DB::raw(sprintf('%s %s', RedUsuario::$raw_friendship, 'as state_friendship')) : DB::raw('\'\' as state_friendship')),
 			(Auth::check() ? DB::raw(sprintf('%s %s', Auth::user()->codigo_usuario, 'as friendship_codigo_usuario')) : DB::raw('\'\' as friendship_codigo_usuario'))
 		);
@@ -362,6 +362,15 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 		);
 		$query->join('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario');
 		$query->whereRaw("usuario.codigo_usuario = $id");
+		return $query->first();
+   	}
+
+	public static function getUserById($id)
+   	{
+   		$query = Usuario::query();
+		$query->select('usuario.codigo_usuario', 'seg_codigo_usuario');
+		$query->join('core.entidad', 'usuario.codigo_usuario', '=', 'entidad.codigo_usuario');
+		$query->where("usuario.codigo_usuario", "=", $id);
 		return $query->first();
    	}
 
@@ -875,7 +884,7 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 	 *
 	 * @param mixed $role
 	 */
-	public function attachRole($role)
+	public function attachRole($role, $state = null)
 	{
 		if(is_object($role)) {
 			$role = $role->getKey();
@@ -885,7 +894,7 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 			$role = $role['id'];
 		}
 
-		$this->roles()->attach($role, ['codigo_institucion' => RegistroSesion::getInstitution()]);
+		$this->roles()->attach($role, ['codigo_institucion' => RegistroSesion::getInstitution(), 'codigo_estado' => is_null($state) ? Estado::getState('active') : $state ]);
 	}
 
 	/**

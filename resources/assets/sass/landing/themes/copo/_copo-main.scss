@@ -14,6 +14,24 @@
 		}
 	}
 
+	#partners-land {
+		&.copo-partners {
+			background-color: $gray-light;
+		}
+	}
+
+	#footer-land {
+
+		.copyright-social-footer {
+			background-color: $jet;
+
+			.list-social-footer {
+				.footer-social-icons {
+				}
+			}
+		}
+	}
+
 	/**
 	* =========================
 	* Sections styles
@@ -22,10 +40,14 @@
 
 	@extend %copo-header !optional;
 	@extend %copo-slider !optional;
-	@extend %copo-practice-areas !optional;
-	@extend %copo-services !optional;
-	@extend %copo-testimonial !optional;
-	@extend %copo-study-cases !optional;
-	@extend %copo-contact !optional;
 
+	#{$main-land} {
+		@extend %copo-practice-areas !optional;
+		@extend %copo-services !optional;
+		@extend %copo-testimonial !optional;
+		@extend %copo-study-cases !optional;
+		@extend %copo-contact !optional;
+	}
+
+	@extend %copo-footer-land !optional;
 }
