@@ -123420,8 +123420,13 @@ var ArticlesSection = function ArticlesSection(_ref3) {
         { className: 'articles-summary-section panel-content with-title radius' },
         _react2.default.createElement(
             'h6',
-            { className: 'title-panel white-bg lighter-header clean-bottom text-sm gray-base-text' },
-            'Art\xEDculos'
+            { className: 'title-panel white-bg lighter-header clean-bottom text-sm gray-base-text text-right' },
+            _react2.default.createElement(
+                'span',
+                { className: 'left' },
+                'Art\xEDculos'
+            ),
+            _react2.default.createElement('i', { className: 'mdi mdi-pen mdi-18 gray-light vcenter' })
         ),
         _react2.default.createElement(
             _reactNoSsr2.default,
@@ -123819,8 +123824,13 @@ var CoursesSection = function CoursesSection(_ref3) {
         { className: 'courses-summary-section panel-content with-title radius' },
         _react2.default.createElement(
             'h6',
-            { className: 'title-panel white-bg lighter-header clean-bottom text-sm gray-base-text' },
-            'Cursos que te pueden interesar'
+            { className: 'title-panel white-bg lighter-header clean-bottom text-sm gray-base-text text-right' },
+            _react2.default.createElement(
+                'span',
+                { className: 'left' },
+                'Cursos que te pueden interesar'
+            ),
+            _react2.default.createElement('i', { className: 'mdi mdi-school mdi-18 gray-light vcenter' })
         ),
         _react2.default.createElement(
             _reactNoSsr2.default,
@@ -124051,8 +124061,13 @@ var EventsSection = function (_Component) {
                 { className: 'events-summary-section panel-content with-title radius' },
                 _react2.default.createElement(
                     'h6',
-                    { className: 'title-panel white-bg lighter-header clean-bottom text-sm gray-base-text' },
-                    'Eventos pr\xF3ximos'
+                    { className: 'title-panel white-bg lighter-header clean-bottom text-sm gray-base-text text-right' },
+                    _react2.default.createElement(
+                        'span',
+                        { className: 'left' },
+                        'Eventos pr\xF3ximos'
+                    ),
+                    _react2.default.createElement('i', { className: 'mdi mdi-calendar mdi-18 gray-light vcenter' })
                 ),
                 _react2.default.createElement(
                     _reactNoSsr2.default,
@@ -124321,8 +124336,13 @@ var ForumsSection = function (_Component) {
                 { className: 'forums-summary-section panel-content with-title radius' },
                 _react2.default.createElement(
                     'h6',
-                    { className: 'title-panel white-bg lighter-header clean-bottom text-sm gray-base-text' },
-                    'Foros'
+                    { className: 'title-panel white-bg lighter-header clean-bottom text-sm gray-base-text text-right' },
+                    _react2.default.createElement(
+                        'span',
+                        { className: 'left' },
+                        'Foros'
+                    ),
+                    _react2.default.createElement('i', { className: 'mdi mdi-forum mdi-18 gray-light vcenter' })
                 ),
                 _react2.default.createElement(
                     _reactNoSsr2.default,
