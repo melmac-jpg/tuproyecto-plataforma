@@ -178,14 +178,12 @@
 	<a href="<%= tipo_usuario == window._tp.typeUser['person'] ? window.Misc.urlFull( url_profile  ) : window.Misc.urlFull(Route.route('proyecto.proyecto', {'proyecto': nickname_entidad}) ) %>" title="<%- nombre_entidad %>" class= "name-user text-md" target="_blank">
 		<span class="dark-text"><%- nombre_entidad %></span>
 	</a>
-	<button class="edit-field-button edit-field" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:left" aria-expanded="false" data-edit-template="infobasic"><i class="mdi mdi-pencil"></i></button>
 </script>
 
 {{-- Info Basic Product template --}}
 <script type="text/template" id="info-basic-product-tpl">
 	<h3 class="title-detail-product-main lighter-header clean-header dark-text">
 		<span class="field-text"><%- nombre_producto %></span>
-		<button class="edit-field-button edit-field" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:left" aria-expanded="false" data-edit-template="infobasic"><i class="mdi mdi-pencil"></i></button>
 	</h3>
 </script>
 
@@ -196,9 +194,6 @@
 			<li>
 				<p class="text-summary-product text-md dark-text prepared-to-edit ellipsis wrap-text"><%- resumen_producto %><%= !resumen_producto.length && owner ? '<span class="edit-no-result text-dmd">Ingresa resumen del producto</span>' : '' %></p>
 			</li>
-			<li class="has-image">
-				<button class="edit-field-button btn-clean-margin"><i class="mdi mdi-pencil"></i></button>
-			</li>
 		</ul>
 	</div>
 	<div class="field-editing">
@@ -208,8 +203,6 @@
 
 {{-- Info Classification Product template --}}
 <script type="text/template" id="info-classification-product-tpl">
-	<button class="edit-field-button edit-field right" data-dropdown="drop-edit-form" aria-controls="drop-edit-form" data-options="align:left" aria-expanded="false" data-edit-template="infoclassification"><i class="mdi mdi-pencil"></i></button>
-
 	{!! Form::open( ['action' => null, 'data-abide' => '', 'id' => 'form-buy-product'] ) !!}
 		<ul class="product-detail-features text-md">
 			<li>
@@ -298,5 +291,4 @@
 			<span class="edit-no-result text-dmd">Ciudad, País</span>
 		<% } %>
 	</span>
-	<button class="edit-field-button edit-field" data-dropdown="drop-edit-form-alt" aria-controls="drop-edit-form-alt" data-options="align:right" aria-expanded="false" data-edit-template="infolocation"><i class="mdi mdi-pencil"></i></button>
 </script>
