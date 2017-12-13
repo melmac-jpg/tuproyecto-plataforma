@@ -22,6 +22,7 @@ app || (app = {});
             'mentoria/mentores/:mentor': 'getMentorProfile',
             'mentoria/mentores(?*queryString)': 'getMentorsMain',
             'mentoria(?*queryString)': 'getMentorsMain',
+            'proyecto/create': 'getCreateProject',
             'proyecto/:proyecto(/:tab)': 'getProject',
             'proyecto(/:type)(?*queryString)': 'getProjectMain',
             'convocatoria(/)(?*queryString)': 'getCallMain',
@@ -143,7 +144,7 @@ app || (app = {});
             /*Project Resources*/
             this.projectList = new app.ProjectList();
             this.groupList = new app.GroupList();
-            this.projectCreateView = new app.ProjectCreateView( {model:new app.ProjectModel()} );
+            this.projectCreateView = new app.ProjectCreateView({ model: new app.ProjectModel() });
 
             /*Call Resources*/
             this.callList = new app.CallList();
@@ -176,7 +177,7 @@ app || (app = {});
 
             //Events handlers
             this.on('route', this.checkSection );
-            this.on('route:getForumMain route:getPostsCategory route:getForum route:getMentoringMain route:getMentoringQuestion route:getMentoringSession route:getProjectMain route:getProject route:getCallMain route:getCall route:getUser route:getLearnMain route:getLearnCategory route:getCourse route:getCourseContent route:getBlogMain route:getBlogCreate route:getArticleCategory route:getArticle route:getMentoringCalificationTask route:toMentoringEvalSession route:getMarketPlaceMain  route:getMarketPlaceProduct route:getCalendarMain route:getEvent route:getUserMain route:getMarketPlaceSeller route:getMarketPlaceCreateProduct route:getMarketPlaceBuyer route:getMarketPlaceSale route:getMarketPlaceMyProducts route:getMarketPlaceMyFavorites route:getSearchMain route:getGroupMain route:getGroup route:getNotificationMain route:applyToProgram route:getMentoringCreateMentor route:getMentorsMain route:getMentorProfile route:toEvaluationMentor route:getQuestionsMain route:getDiscussion route:getEvaluationProjectsMain route:getEvaluationProject', this.buildBreadcrumb );
+            this.on('route:getForumMain route:getPostsCategory route:getForum route:getMentoringMain route:getMentoringQuestion route:getMentoringSession route:getProjectMain route:getProject route:getCreateProject route:getCallMain route:getCall route:getUser route:getLearnMain route:getLearnCategory route:getCourse route:getCourseContent route:getBlogMain route:getBlogCreate route:getArticleCategory route:getArticle route:getMentoringCalificationTask route:toMentoringEvalSession route:getMarketPlaceMain  route:getMarketPlaceProduct route:getCalendarMain route:getEvent route:getUserMain route:getMarketPlaceSeller route:getMarketPlaceCreateProduct route:getMarketPlaceBuyer route:getMarketPlaceSale route:getMarketPlaceMyProducts route:getMarketPlaceMyFavorites route:getSearchMain route:getGroupMain route:getGroup route:getNotificationMain route:applyToProgram route:getMentoringCreateMentor route:getMentorsMain route:getMentorProfile route:toEvaluationMentor route:getQuestionsMain route:getDiscussion route:getEvaluationProjectsMain route:getEvaluationProject', this.buildBreadcrumb );
             /*handlers*/
             this.on('route:getForumMain route:getPostsCategory route:getForum', this.fetchTags );
             this.on('route:getForumMain route:getProject route:getGroup route:getProjectMain route:getCallMain route:getCall', this.triggerTitle );
@@ -507,6 +508,19 @@ app || (app = {});
 
             this.mentoringCalificationTaskView = new app.MentoringCalificationTaskView( { model: this.mentoringModel} );
             this.mentoringModel.fetch();
+        },
+
+        /**
+        * render create project form
+        */
+        getCreateProject: function() {
+
+            var projectCreateView = new app.ProjectCreateView({
+                el: '#project-content',
+                template: _.template( ($('#form-create-project-tpl').html() || '') ),
+                model: new app.ProjectModel()
+            });
+            projectCreateView.render();
         },
 
         /**
