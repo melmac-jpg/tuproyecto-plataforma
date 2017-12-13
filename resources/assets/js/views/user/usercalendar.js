@@ -13,7 +13,7 @@ app || (app = {});
 
         el: '#user-calendar',
         events: {
-            'change #chosen-calendar': 'onChangeCalendar'
+            //
         },
 
         /**
@@ -45,7 +45,6 @@ app || (app = {});
             // Events Listener
             this.listenTo( this.scheduleMentoring, 'schedule', this.setConfirmSchedule );
             this.listenTo( this.createEventView, 'addevent', this.createEvent );
-            this.listenTo( this.createEventView, 'editevent', this.editEvent );
             this.listenTo( this.createEventView, 'editevent', this.editEvent );
             this.listenTo( this.createEventView, 'removeevent', this.removeEvent );
             this.on( 'beforeRender', this.beforeRender );
@@ -87,14 +86,6 @@ app || (app = {});
 
             // set calendar
             this.setCalendar();
-        },
-
-        /**
-        * change user calendar
-        */
-        onChangeCalendar: function  (e) {
-
-            // this.$calendarUser.fullCalendar('');
         },
 
         /**
@@ -144,7 +135,6 @@ app || (app = {});
         * handler zone selected on calendar
         */
         onEventSelect: function  ( start, end, jsEvent, view ) {
-            // console.log( 'event select:', start, end, jsEvent, view );
             var calendar = this.$calendarUser.fullCalendar('getCalendar'),
                 attrsEvent = {
                     start: calendar.moment(start).format('YYYY-MM-DD HH:mm'),
@@ -161,7 +151,6 @@ app || (app = {});
         * @param Object view
         */
         onEventClick: function  (calEvent, jsEvent, view) {
-            // console.log('click to event:', calEvent, jsEvent, view);
             var calendar = this.$calendarUser.fullCalendar('getCalendar'),
                 attrsSchedule = {
                     start: calendar.moment( calEvent.start ).format('MMMM Do YYYY, h:mm:ss a'),

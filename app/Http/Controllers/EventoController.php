@@ -69,18 +69,8 @@ class EventoController extends Controller {
 					$event->codigo_calendario = $typeEvenCalendar->codigo_calendario;
 					$event->codigo_usuario = Auth::user()->codigo_usuario;
 					$event->codigo_estado = Estado::getState('active');
-
-					// Event type
-					switch (Input::get('codigo_tipo_evento')) {
-					    case TipoEvento::getTypeEvent('mentoring'):
-							$event->privacidad_evento = true;
-							$event->url_evento = sprintf("%s-%s", "evento-sesion-mentoria", $event->codigo_evento);
-					        break;
-					    default:
-							$event->privacidad_evento = false;
-							$event->url_evento = slugtp($event->nombre_evento, 'core.evento', 'url_evento');
-							break;
-					}
+					$event->privacidad_evento = false;
+					$event->url_evento = slugtp($event->nombre_evento, 'core.evento', 'url_evento');
 
 		   			// Date start event
    					if(Input::has('fecha_inicio')) {

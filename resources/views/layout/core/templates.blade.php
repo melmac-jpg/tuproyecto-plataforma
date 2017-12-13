@@ -758,14 +758,14 @@
 
 			<div class="row can-readonly-field">
 				<div class="tablet-12 columns input-field">
-					<input type="text" name="nombre_evento" id="nombre_evento" area-default="{{ trans('event.mentoring.name.event') }}" value="<%- nombre_evento %>" required class="validate" <%- window._tp.typeEvent['mentoring'] == codigo_tipo_evento ? 'readonly':''%>>
-					<label for="nombre_evento">Titulo del evento</label>
+					<input type="text" name="nombre_evento" id="nombre_evento" area-default="{{ trans('event.mentoring.name.event') }}" value="<%- nombre_evento %>" required class="validate">
+					<label for="nombre_evento">Título del evento</label>
 				</div>
 			</div>
 			<div class="row can-readonly-field">
 				<div class="small-12 columns input-field">
 					<label>Descripción</label>
-					<textarea name="descripcion_evento" area-default="{{ Lang::get('event.mentoring.description.event') }}" rows="2" required <%- window._tp.typeEvent['mentoring'] == codigo_tipo_evento ? 'readonly':''%> data-abide-validator="maxWords" data-maxlen="80" class="materialize-textarea validate"><%- descripcion_evento %></textarea>
+					<textarea name="descripcion_evento" area-default="{{ Lang::get('event.mentoring.description.event') }}" rows="2" required data-abide-validator="maxWords" data-maxlen="80" class="materialize-textarea validate"><%- descripcion_evento %></textarea>
 				</div>
 			</div>
 			<div class="row save-section">

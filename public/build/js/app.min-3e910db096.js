@@ -30394,7 +30394,6 @@ app || (app = {});
                     this.calendar = new app.UserCalendarView();
                     this.calendar.codigo_usuario = this.model.get('codigo_usuario');
 
-
                     // instance of user Network view
                     this.userNetworkListView = new app.UserNetworkListView({
                         el: this.$wrapperUserNetwork,
@@ -30644,10 +30643,8 @@ app || (app = {});
         * Event to show user calendar
         */
         onGetCalendar: function (e) {
-            // if( e !== undefined )
-            //     e.preventDefault();
-
             this.calendar.render();
+            this.ready();
 
             // set route
             if(!this.isDefault){
@@ -32273,7 +32270,7 @@ app || (app = {});
 
         el: '#user-calendar',
         events: {
-            'change #chosen-calendar': 'onChangeCalendar'
+            //
         },
 
         /**
@@ -32305,7 +32302,6 @@ app || (app = {});
             // Events Listener
             this.listenTo( this.scheduleMentoring, 'schedule', this.setConfirmSchedule );
             this.listenTo( this.createEventView, 'addevent', this.createEvent );
-            this.listenTo( this.createEventView, 'editevent', this.editEvent );
             this.listenTo( this.createEventView, 'editevent', this.editEvent );
             this.listenTo( this.createEventView, 'removeevent', this.removeEvent );
             this.on( 'beforeRender', this.beforeRender );
@@ -32347,14 +32343,6 @@ app || (app = {});
 
             // set calendar
             this.setCalendar();
-        },
-
-        /**
-        * change user calendar
-        */
-        onChangeCalendar: function  (e) {
-
-            // this.$calendarUser.fullCalendar('');
         },
 
         /**
@@ -32404,7 +32392,6 @@ app || (app = {});
         * handler zone selected on calendar
         */
         onEventSelect: function  ( start, end, jsEvent, view ) {
-            // console.log( 'event select:', start, end, jsEvent, view );
             var calendar = this.$calendarUser.fullCalendar('getCalendar'),
                 attrsEvent = {
                     start: calendar.moment(start).format('YYYY-MM-DD HH:mm'),
@@ -32421,7 +32408,6 @@ app || (app = {});
         * @param Object view
         */
         onEventClick: function  (calEvent, jsEvent, view) {
-            // console.log('click to event:', calEvent, jsEvent, view);
             var calendar = this.$calendarUser.fullCalendar('getCalendar'),
                 attrsSchedule = {
                     start: calendar.moment( calEvent.start ).format('MMMM Do YYYY, h:mm:ss a'),
@@ -32690,10 +32676,11 @@ app || (app = {});
     app.UserCreateEventView = Backbone.View.extend({
         el: '#modal-create-calendar-event',
         template: _.template( ($('#create-calendar-event-tpl').html() || '') ),
+        templateTitleDescription: _.template( ($('#title-description-event-tpl').html() || '') ),
         events: {
-            'change .type-event-calendar': 'onChangeType',
             'submit #form-create-calendar-event': 'onCreate',
-            'click .on-remove-event': 'onRemove'
+            'click .on-remove-event': 'onRemove',
+            'change #start-event': 'onDate'
         },
 
         /**
@@ -32877,25 +32864,6 @@ app || (app = {});
         },
 
         /**
-        * change event type
-        */
-        onChangeType: function (e) {
-
-            var typeEvent = $(e.currentTarget).find('option:selected').val();
-
-            if( window._tp.typeEvent['mentoring'] == typeEvent ) {
-                this.$('.can-readonly-field').addClass('hidesoft');
-                this.$('.can-readonly-field :input').prop('required', false);
-                                                    // .val('');
-            }else {
-                this.$('.can-readonly-field').removeClass('hidesoft');
-                this.$('.can-readonly-field :input').prop('required', true);
-                // this.$('.can-readonly-field :input').prop('readonly', false)
-                                                    // .val('');
-            }
-        },
-
-        /**
         * destroy event
         */
         onRemove: function (e) {
@@ -32908,6 +32876,18 @@ app || (app = {});
 
             this.trigger('removeevent', this.calEvent.id );
             this.$('.on-remove-event').removeClass('disabled');
+        },
+
+        onDate: function (e) {
+            e.preventDefault();
+
+            var initDate = $(e.target).val();
+
+            $('#end-event').datetimepicker({
+                startDate: initDate,
+                minDate: initDate,
+                singleDatePicker: true
+            });
         }
     });
 
@@ -59690,11 +59670,15 @@ var app = app || {};
 
             var configTp = {
                 '.datetimepk': {
+                    startDate: new Date(),
+                    minDate: new Date(),
                     timepicker: true,
                     format: 'Y-m-d H:i',
                     step: 30,
                     mask: '9999-19-39 29:59',
-                    scrollInput: false
+                    scrollInput: false,
+                    singleDatePicker: true,
+                    autoUpdateInput: false
                 },
                 '.datepk': {
                     timepicker: false,
@@ -61033,7 +61017,12 @@ var app = app || {};
             for (var selector in config){
 
                 $(selector).each(function(index, el) {
-                    var $el = $(el);
+                    var $el = $(el),
+                        parent = $el.closest('.ui-dialog');
+
+                    if (parent.length) {
+                        config[selector].dropdownParent = parent;
+                    }
 
                     if( $el.data('select2') == undefined ){
                         $el.select2(config[selector]);

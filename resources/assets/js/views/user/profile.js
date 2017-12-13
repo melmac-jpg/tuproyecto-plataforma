@@ -195,7 +195,6 @@ app || (app = {});
                     this.calendar = new app.UserCalendarView();
                     this.calendar.codigo_usuario = this.model.get('codigo_usuario');
 
-
                     // instance of user Network view
                     this.userNetworkListView = new app.UserNetworkListView({
                         el: this.$wrapperUserNetwork,
@@ -445,10 +444,8 @@ app || (app = {});
         * Event to show user calendar
         */
         onGetCalendar: function (e) {
-            // if( e !== undefined )
-            //     e.preventDefault();
-
             this.calendar.render();
+            this.ready();
 
             // set route
             if(!this.isDefault){
