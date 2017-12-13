@@ -155,6 +155,9 @@ export const actionCreators = {
             case 'event':
                 endpoint = 'calendario.evento.store';
                 break;
+            case 'forum':
+                endpoint = 'foro.store';
+                break;
             default: endpoint = 'comunidad.index';
         }
 

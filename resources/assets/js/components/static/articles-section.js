@@ -73,7 +73,10 @@ const ArticlesSection = ({ results, isLoading }) => {
 
     return(
         <div className="articles-summary-section panel-content with-title radius">
-            <h6 className="title-panel white-bg lighter-header clean-bottom text-sm gray-base-text">Artículos</h6>
+            <h6 className="title-panel white-bg lighter-header clean-bottom text-sm gray-base-text text-right">
+                <span className="left">Artículos</span>
+                <i className="mdi mdi-pen mdi-18 gray-light vcenter"></i>
+            </h6>
             <NoSSR onSSR={ <WrapPreload count={4} /> }>
                 <div className="content-article-summary content-data-list">
                     { !isLoading &&

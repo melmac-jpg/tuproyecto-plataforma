@@ -101,7 +101,7 @@ class EventoController extends Controller {
 		   			if(Input::has('url_canal')) {
 		   				$channel = Canal::where('url_canal', Input::get('url_canal'))->where('canal.codigo_institucion', RegistroSesion::getInstitution())->first();
 		   				if(!$channel instanceof Canal) {
-		   					throw new \Exception("No existe canal ".Input::get('url_canal'));
+		   					throw new \Exception("No existe el canal ".Input::get('url_canal'));
 		   				}
 
 		   				$cchannel = new ContenidoCanal;
