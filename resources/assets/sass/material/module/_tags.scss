@@ -3,17 +3,22 @@
 // Styles for tags
 // --------------------------------
 
+// style Widget JQuery
+.ui-widget{
+	font-size: rem-calc(14);
+}
+// end style Widget jQuery
+
+// Style for Tags input
+// --------------------
 [data-tagsinput-init="true"] {
 	&:focus {
 		+ .tagsinput {
 			border-bottom: 1px solid $input-focus-color;
-	    box-shadow: 0 1px 0 0 $input-focus-color;
+			@include box-shadow(0 1px 0 0 $input-focus-color);
 		}
 	}
 }
-
-// Style for Tags input
-// --------------------
 div.tagsinput {
 	border: none;
   border-bottom: $input-border;
@@ -28,7 +33,7 @@ div.tagsinput {
 
 	&:focus, &.is-focused {
 		border-bottom: 1px solid $input-focus-color;
-    box-shadow: 0 1px 0 0 $input-focus-color;
+		@include box-shadow(0 1px 0 0 $input-focus-color);
 	}
 
 	span.tag {
@@ -104,15 +109,91 @@ div.tagsinput {
 	background: scale-color( $alert-color, $lightness: 50%) !important;
 	color: $alert-color !important;
 }
-//end Tags input Style
 
-//style Widget JQuery
-.ui-widget{
-	font-size: rem-calc(14);
+// Styles for react tags input
+// ---------------------------
+.react-tagsinput {
+	border: none;
+  border-bottom: $input-border;
+  @include box-shadow(none);
+  margin: $input-margin;
+  min-height: $input-height;
+  line-height: $input-height;
+  outline: none;
+  @include transition($input-transition);
+  position: relative;
+
+  &:hover {
+		cursor: text;
+	}
+
+	&.react-tagsinput--focused {
+		border-bottom: 1px solid $input-focus-color;
+		@include box-shadow(0 1px 0 0 $input-focus-color);
+	}
+
+	> span {
+		display: block;
+	}
+
+	.react-tagsinput-input {
+		background: none;
+		border: 0;
+		display: inline-block;
+		height: $input-height;
+		line-height: $input-height;
+		outline: 0;
+		margin: 0;
+		padding: 0 !important;
+		width: 120px !important;
+
+		&:hover, &:focus {
+			border: none !important;
+			@include box-shadow(none !important);
+			@include transition(none !important);
+		}
+	}
+
+	.react-autosuggest__container {
+		display: inline-block;
+		width: auto;
+	}
+
+	.chip {
+		margin-bottom: 5px;
+    margin-right: 5px;
+	}
+
+	.react-tagsinput-tag {
+		a::before {
+		  content: " ×";
+		}
+	}
+
+	.autocomplete-content {
+		display: block;
+		position: absolute;
+		opacity: 1;
+		width: 100%;
+		height: auto;
+		left: 0px;
+
+		ul {
+			list-style: outside none none;
+			margin: 0;
+		}
+	}
 }
-//end style Widget jQuery
 
-// tags list styles
+.chip .close {
+	cursor: pointer;
+  float: right;
+  font-size: rem-calc($rem-base);
+  line-height: 32px;
+  padding-left: 8px;
+}
+
+// Tags list styles
 // ----------------
 ul.tags-icon-list {
 	margin: rem-calc(0 -2);

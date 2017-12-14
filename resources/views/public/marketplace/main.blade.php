@@ -619,7 +619,18 @@
 
 	{{-- Section Detail Product --}}
 	<script type="text/template" id="product-detail-tpl">
-
+		<% if(owner){ %>
+			{{-- dropdown edit form --}}
+			<div id="drop-edit-form" data-dropdown-content class="md-dropdown drop-editing radius content medium" aria-hidden="true" aria-autoclose="false">
+				{{-- Render profile edit form --}}
+			</div>
+			<div id="drop-edit-form-alt" data-dropdown-content class="md-dropdown drop-editing radius content medium" aria-hidden="true" aria-autoclose="false">
+				{{-- Render profile edit form --}}
+			</div>
+			<div id="drop-edit-form-lg" data-dropdown-content class="md-dropdown drop-editing radius content large" aria-hidden="true" aria-autoclose="false">
+				{{-- Render profile edit form --}}
+			</div>
+		<% } %>
 
 		<div id="wrapper-detail-product" class="wrapper-detail-product">
 
@@ -650,7 +661,7 @@
 								<ul class="inline-list-grid align-center">
 									<li>
 										<div id="product-location-container" class="editable-item">
-											{{-- Render info location --}}
+											Render info location
 										</div>
 									</li>
 									<li>

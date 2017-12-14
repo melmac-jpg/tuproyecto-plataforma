@@ -69,18 +69,8 @@ class EventoController extends Controller {
 					$event->codigo_calendario = $typeEvenCalendar->codigo_calendario;
 					$event->codigo_usuario = Auth::user()->codigo_usuario;
 					$event->codigo_estado = Estado::getState('active');
-
-					// Event type
-					switch (Input::get('codigo_tipo_evento')) {
-					    case TipoEvento::getTypeEvent('mentoring'):
-							$event->privacidad_evento = true;
-							$event->url_evento = sprintf("%s-%s", "evento-sesion-mentoria", $event->codigo_evento);
-					        break;
-					    default:
-							$event->privacidad_evento = false;
-							$event->url_evento = slugtp($event->nombre_evento, 'core.evento', 'url_evento');
-							break;
-					}
+					$event->privacidad_evento = false;
+					$event->url_evento = slugtp($event->nombre_evento, 'core.evento', 'url_evento');
 
 		   			// Date start event
    					if(Input::has('fecha_inicio')) {
@@ -111,7 +101,7 @@ class EventoController extends Controller {
 		   			if(Input::has('url_canal')) {
 		   				$channel = Canal::where('url_canal', Input::get('url_canal'))->where('canal.codigo_institucion', RegistroSesion::getInstitution())->first();
 		   				if(!$channel instanceof Canal) {
-		   					throw new \Exception("No existe canal ".Input::get('url_canal'));
+		   					throw new \Exception("No existe el canal ".Input::get('url_canal'));
 		   				}
 
 		   				$cchannel = new ContenidoCanal;

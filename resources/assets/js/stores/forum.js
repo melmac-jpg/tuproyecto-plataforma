@@ -3,7 +3,9 @@ import laroute from '../helpers/laroute.js';
 import { CALL_API, CancelToken } from '../middleware/api';
 import createPaginator, { composables } from './paginator';
 
-const initialState = {};
+const initialState = {
+    categories: []
+};
 
 // set constant to define the list id name
 export const SHALLOW_LIST_ID = 'recipeShallowForums';

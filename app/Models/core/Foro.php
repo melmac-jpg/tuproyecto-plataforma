@@ -64,12 +64,12 @@ class Foro extends Model {
     	$categories = CategoriaForo::getCategories();
     	// $topCollaborators = RespuestaForo::getTopCollaborators();
     	$mostCommented = Foro::getMostCommentedPost();
-		$recentComments = RespuestaForo::getRecentComments();		
+		$recentComments = RespuestaForo::getRecentComments();
     	return array(
     			'categories' => $categories,
     			// 'topCollaborators' => $topCollaborators,
 				'mostCommented' => $mostCommented,
-				'recentComments' => $recentComments				
+				'recentComments' => $recentComments
     		);
     }
 
@@ -77,7 +77,7 @@ class Foro extends Model {
 	 * Forum Posts grouped by category.
 	 */
     public static function getLastFaq()
-    {    	
+    {
 		$query = Foro::query();
 		$query->select('titulo_foro', 'url_foro', 'url_categoria_foro');
 		$query->join('core.usuario_institucion', function($join) {
@@ -118,11 +118,11 @@ class Foro extends Model {
 	 */
 	public static function getPost($category, $limit = null)
 	{
-		$object = null;		
+		$object = null;
 		$posts = $category->foros()->select('foro.codigo_foro', 'foro.titulo_foro', 'foro.url_foro', 'foro.codigo_usuario', 'fecha_apertura_foro', 'hora_apertura_foro', 'contador_comentario')
 		->where('core.foro.codigo_estado', Estado::getState('active'))
-		
-   		// Forum institution 
+
+   		// Forum institution
 		->join('core.foro_institucion', function($join) {
    			$join->on('foro.codigo_foro', '=', 'foro_institucion.codigo_foro')
 				->where('foro_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
@@ -131,7 +131,7 @@ class Foro extends Model {
 
 		// Private forum group
 		->whereRaw('
-			(CASE  
+			(CASE
 				WHEN foro_grupo = true THEN '.(Auth::check() ? Auth::user()->codigo_usuario : 0).' IN (SELECT DISTINCT(usuario_grupo.codigo_usuario) FROM core.usuario_grupo
 					INNER JOIN core.grupo_foro ON usuario_grupo.codigo_grupo = grupo_foro.codigo_grupo AND grupo_foro.codigo_foro = foro.codigo_foro
 					WHERE usuario_grupo.codigo_estado = '.Estado::getState('active').')
@@ -142,7 +142,7 @@ class Foro extends Model {
 		->orderBy('core.foro.fecha_apertura_foro','desc')
 		->orderBy('core.foro.hora_apertura_foro','desc')
 		->take($limit)->get();
-		
+
 		/*$query*/
 		if(count($posts) > 0) {
 			$forums = array();
@@ -168,17 +168,17 @@ class Foro extends Model {
 			$data = DB::table('core.foro')
 				->where('foro.codigo_estado', Estado::getState('active'))
 				->where('foro.codigo_categoria_foro', $category->codigo_categoria_foro)
-				
-		   		// Forum institution 
+
+		   		// Forum institution
 				->join('core.foro_institucion', function($join) {
 		   			$join->on('foro.codigo_foro', '=', 'foro_institucion.codigo_foro')
 						->where('foro_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
 						->where('foro_institucion.codigo_estado', '=', Estado::getState('active'));
 		  		})
-						
+
 				// Private forum group
 				->whereRaw('
-					(CASE  
+					(CASE
 						WHEN foro_grupo = true THEN '.(Auth::check() ? Auth::user()->codigo_usuario : 0).' IN (SELECT DISTINCT(usuario_grupo.codigo_usuario) FROM core.usuario_grupo
 							INNER JOIN core.grupo_foro ON usuario_grupo.codigo_grupo = grupo_foro.codigo_grupo AND grupo_foro.codigo_foro = foro.codigo_foro
 							WHERE usuario_grupo.codigo_estado = '.Estado::getState('active').')
@@ -191,10 +191,76 @@ class Foro extends Model {
 			$object->codigo_categoria_foro = $category->codigo_categoria_foro;
 			$object->nombre_categoria_foro = $category->nombre_categoria_foro;
 			$object->url_categoria_foro = $category->url_categoria_foro;
-			$object->posts_num = $data;			
+			$object->posts_num = $data;
 			$object->posts = $forums;
 		}
 		return $object;
+	}
+
+	/**
+	 * forum posts
+	 */
+	public static function getPosts($limit = null)
+	{
+		$forums = [];
+		$query = Foro::query();
+
+		$query->select('foro.codigo_foro', 'foro.titulo_foro', 'foro.url_foro', 'fecha_apertura_foro', 'hora_apertura_foro', 'contador_comentario', 'nombre_categoria_foro', 'url_categoria_foro', 'nickname_usuario', 'nombre_usuario');
+		$query->where('core.foro.codigo_estado', Estado::getState('active'));
+
+   		// Forum institution
+		$query->join('core.foro_institucion', function($join) {
+   			$join->on('foro.codigo_foro', '=', 'foro_institucion.codigo_foro')
+				->where('foro_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
+				->where('foro_institucion.codigo_estado', '=', Estado::getState('active'));
+  		});
+
+  		// Forum category
+  		$query->join('core.categoria_foro', function($join) {
+  			$join->on('foro.codigo_categoria_foro', '=', 'categoria_foro.codigo_categoria_foro')
+  				->where('categoria_foro.codigo_estado', '=', Estado::getState('active'));
+  		});
+
+  		// Forum user
+  		$query->join('seguridad.usuario', 'foro.codigo_usuario', '=', 'usuario.codigo_usuario');
+
+		// Private forum group
+		$query->whereRaw('
+			(CASE
+				WHEN foro_grupo = true THEN '.(Auth::check() ? Auth::user()->codigo_usuario : 0).' IN (SELECT DISTINCT(usuario_grupo.codigo_usuario) FROM core.usuario_grupo
+					INNER JOIN core.grupo_foro ON usuario_grupo.codigo_grupo = grupo_foro.codigo_grupo AND grupo_foro.codigo_foro = foro.codigo_foro
+					WHERE usuario_grupo.codigo_estado = '.Estado::getState('active').')
+				ELSE TRUE
+			END)'
+		);
+
+		// Filter channel
+		if (Input::has('url_canal')) {
+			$query->join('core.contenido_canal', function($join) {
+	            $join->on('foro.codigo_foro', '=', 'contenido_canal.codigo_recurso_modulo')
+	                ->where('contenido_canal.codigo_modulo', '=', Modulo::getModule('forum'))
+	                ->where('contenido_canal.codigo_estado', '=', Estado::getState('active'));
+	        });
+
+	        $query->join('core.canal', function($join) {
+	            $join->on('contenido_canal.codigo_canal', '=', 'canal.codigo_canal')
+	                ->where('canal.url_canal', '=', Input::get('url_canal'))
+					->where('canal.codigo_institucion', '=', RegistroSesion::getInstitution());
+	        });
+		}
+
+		// Get total posts count
+		$total_entries = $query->count();
+
+		$query->orderBy('core.foro.fecha_apertura_foro','desc');
+		$query->orderBy('core.foro.hora_apertura_foro','desc');
+		$query->skip(Input::get('offset'))->take(Input::get('limit'));
+		$forums = $query->get();
+
+		$response = new \stdClass();
+		$response->total_entries = $total_entries;
+		$response->items = $forums;
+		return $response;
 	}
 
 	/**
@@ -203,8 +269,8 @@ class Foro extends Model {
    	public static function getMostCommentedPost()
    	{
         return Foro::join('core.categoria_foro', 'core.foro.codigo_categoria_foro', '=', 'core.categoria_foro.codigo_categoria_foro')
-           	->select('core.foro.codigo_foro', 'core.foro.titulo_foro', 'core.foro.url_foro', 'core.categoria_foro.url_categoria_foro', 'core.foro.contador_comentario')	           
-       		// Forum institution 
+           	->select('core.foro.codigo_foro', 'core.foro.titulo_foro', 'core.foro.url_foro', 'core.categoria_foro.url_categoria_foro', 'core.foro.contador_comentario')
+       		// Forum institution
 			->join('core.foro_institucion', function($join) {
        			$join->on('foro.codigo_foro', '=', 'foro_institucion.codigo_foro')
 					->where('foro_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
@@ -213,7 +279,7 @@ class Foro extends Model {
 
 			// Private forum group
 			->whereRaw('
-				(CASE  
+				(CASE
 					WHEN foro_grupo = true THEN '.(Auth::check() ? Auth::user()->codigo_usuario : 0).' IN (SELECT DISTINCT(usuario_grupo.codigo_usuario) FROM core.usuario_grupo
 						INNER JOIN core.grupo_foro ON usuario_grupo.codigo_grupo = grupo_foro.codigo_grupo AND grupo_foro.codigo_foro = foro.codigo_foro
 						WHERE usuario_grupo.codigo_estado = '.Estado::getState('active').')
@@ -232,8 +298,8 @@ class Foro extends Model {
    	{
    		$posts = [];
         $query = Foro::query();
-       
-		// Forum institution 
+
+		// Forum institution
 		$query->join('core.foro_institucion', function($join) {
 			$join->on('foro.codigo_foro', '=', 'foro_institucion.codigo_foro')
 			->where('foro_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
@@ -242,7 +308,7 @@ class Foro extends Model {
 
 		// Private forum group
 		$query->whereRaw('
-			(CASE  
+			(CASE
 				WHEN foro_grupo = true THEN '.(Auth::check() ? Auth::user()->codigo_usuario : 0).' IN (SELECT DISTINCT(usuario_grupo.codigo_usuario) FROM core.usuario_grupo
 					INNER JOIN core.grupo_foro ON usuario_grupo.codigo_grupo = grupo_foro.codigo_grupo AND grupo_foro.codigo_foro = foro.codigo_foro
 					WHERE usuario_grupo.codigo_estado = '.Estado::getState('active').')
@@ -251,13 +317,13 @@ class Foro extends Model {
 		);
 
         if (Input::has('filter')) {
-        	$filter = Input::get('filter');        	
+        	$filter = Input::get('filter');
          	// Get forums with tag filter
          	$forumTags = TagForo::join('core.tag', 'tag_foro.codigo_tag', '=', 'tag.codigo_tag')
      			->where('tag.texto_tag', 'ilike', '%'.$filter.'%')
      			->select('tag_foro.codigo_foro')
      			->get()->lists('codigo_foro');
-         
+
          	// Get filter forums
             $query->where(function($query) use ($filter, $forumTags) {
 	         	$query->where('foro.titulo_foro', 'ilike', '%'.$filter.'%');
@@ -270,7 +336,7 @@ class Foro extends Model {
 
         	$posts = $query->get();
         }
-        
+
 		$forums = array();
    		if(isset($posts)) {
    			if(count($posts) > 0) {
@@ -363,6 +429,6 @@ class Foro extends Model {
 
     public function tags()
     {
-        return $this->belongsToMany('App\Tag', 'core.tag_foro', 'codigo_foro', 'codigo_tag');   
+        return $this->belongsToMany('App\Tag', 'core.tag_foro', 'codigo_foro', 'codigo_tag');
     }
 }

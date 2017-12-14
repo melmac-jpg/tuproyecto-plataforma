@@ -73,7 +73,10 @@ const CoursesSection = ({ results, isLoading}) => {
 
     return(
         <div className="courses-summary-section panel-content with-title radius">
-            <h6 className="title-panel white-bg lighter-header clean-bottom text-sm gray-base-text">Cursos que te pueden interesar</h6>
+            <h6 className="title-panel white-bg lighter-header clean-bottom text-sm gray-base-text text-right">
+                <span className="left">Cursos que te pueden interesar</span>
+                <i className="mdi mdi-school mdi-18 gray-light vcenter"></i>
+            </h6>
             <NoSSR onSSR={ <WrapPreload count={4} /> }>
                 <div className="content-courses-summary content-data-list">
                     { !isLoading &&

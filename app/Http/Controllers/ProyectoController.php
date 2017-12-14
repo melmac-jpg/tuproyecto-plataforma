@@ -43,7 +43,7 @@ class ProyectoController extends Controller {
 	 */
 	public function create()
 	{
-		//
+		return view('core.project.main');
 	}
 
 

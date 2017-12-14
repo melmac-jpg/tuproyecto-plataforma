@@ -11,7 +11,7 @@ const ItemNavLink = ({
     className='',
     iconClass='',
     activeStyle={},
-    exact,
+    exact=false,
     ...props
 }) => (
     <Route path={(typeof to === 'string') ? to : to.pathname} exact={exact} children={({ match }) => (
@@ -27,7 +27,9 @@ const ItemNavLink = ({
 ItemNavLink.propTypes = {
     to: PropTypes.oneOfType([
         PropTypes.string,
-        PropTypes.object
+        PropTypes.shape({
+            pathname:  PropTypes.string
+        })
     ]).isRequired,
     location: PropTypes.object,
     label: PropTypes.oneOfType([
@@ -37,7 +39,8 @@ ItemNavLink.propTypes = {
     activeClassName: PropTypes.string,
     className: PropTypes.string,
     iconClass: PropTypes.string,
-    activeStyle: PropTypes.object
+    activeStyle: PropTypes.object,
+    exact: PropTypes.bool
 };
 
 export default ItemNavLink

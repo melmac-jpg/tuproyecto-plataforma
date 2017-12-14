@@ -10,7 +10,7 @@ use TuProyecto;
 
 use DB, Request, View, Response, Input, Lang, Log, Auth, App, URL;
 
-use App\Foro, App\Estado, App\TagForo, App\Tag, App\ForoInstitucion, App\RegistroSesion, App\PuntoUsuario, App\CategoriaForo;
+use App\Foro, App\Estado, App\TagForo, App\Tag, App\ForoInstitucion, App\RegistroSesion, App\PuntoUsuario, App\CategoriaForo, App\Muro, App\Modulo, App\Canal, App\ContenidoCanal;
 
 class ForoController extends Controller {
 
@@ -61,6 +61,11 @@ class ForoController extends Controller {
 
 				DB::beginTransaction();
 	        	try {
+	        		$category = CategoriaForo::find(Input::get('codigo_categoria_foro'));
+					if(!$category instanceof CategoriaForo) {
+			           	throw new \Exception("No existe la categoría");
+					}
+
 					// Foro
 					$foro->fill($data);
 					$foro->url_foro = $seo_url;
@@ -97,11 +102,52 @@ class ForoController extends Controller {
 					$forumInstitution->codigo_estado = Estado::getState('active');
 		   			$forumInstitution->save();
 
+		   			// Channel
+		   			$channel = null;
+		   			if(Input::has('url_canal')) {
+		   				$channel = Canal::where('url_canal', Input::get('url_canal'))->where('canal.codigo_institucion', RegistroSesion::getInstitution())->first();
+		   				if(!$channel instanceof Canal) {
+		   					throw new \Exception("No existe el canal ".Input::get('url_canal'));
+		   				}
+
+		   				$cchannel = new ContenidoCanal;
+		   				$cchannel->codigo_canal = $channel->codigo_canal;
+		   				$cchannel->codigo_estado = Estado::getState('active');
+		   				$cchannel->codigo_modulo = Modulo::getModule('forum');
+		   				$cchannel->codigo_recurso_modulo = $foro->codigo_foro;
+		   				$cchannel->save();
+		   			}
+
+		   			$response = new \stdClass();
+		   			switch (Input::has('action')) {
+		   				case 'wall':
+		   					// Prepare data wall
+							$data = [];
+							$data['codigo_canal'] = $channel instanceof Canal ?  $channel->codigo_canal : null;
+							$data['codigo_modulo'] = Modulo::getModule('forum');
+							$data['codigo_recurso_modulo'] = $foro->codigo_foro;
+							$data['texto_muro'] = sprintf('%s <a href="%s">Ver más</a>', $foro->titulo_foro, route('foro.categoria.tema', [
+								'category' => $category->url_categoria_foro,
+								'theme' => $foro->url_foro
+							]));
+
+							$muro = Muro::store($data);
+							if( !$muro instanceof Muro ) {
+								throw new \Exception("Error creando post muro");
+							}
+							$response = Muro::buildPosts(Muro::getPosts($muro->codigo_muro));
+		   					break;
+		   				default:
+		   					$response->codigo_foro = TuProyecto::encryptSrcParams([$foro->codigo_foro]);
+							$response->success = true;
+		   					break;
+		   			}
+
 		   			// Gamification
-		   			PuntoUsuario::gamification('foro.gestion.crear', Estado::getState('active'), Auth::user()->codigo_usuario, $foro->codigo_foro);
+		   			// PuntoUsuario::gamification('foro.gestion.crear', Estado::getState('active'), Auth::user()->codigo_usuario, $foro->codigo_foro);
 					// Commit Transaction
 					DB::commit();
-					return Response::json(array('success' => true, 'codigo_foro' => $foro->codigo_foro));
+					return Response::json($response);
 				}catch(\Exception $e){
 				    DB::rollback();
 					Log::error($e->getMessage());

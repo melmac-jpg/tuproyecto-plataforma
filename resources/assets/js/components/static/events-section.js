@@ -89,7 +89,10 @@ class EventsSection extends Component {
 
         return(
             <div className="events-summary-section panel-content with-title radius">
-                <h6 className="title-panel white-bg lighter-header clean-bottom text-sm gray-base-text">Eventos próximos</h6>
+                <h6 className="title-panel white-bg lighter-header clean-bottom text-sm gray-base-text text-right">
+                    <span className="left">Eventos próximos</span>
+                    <i className="mdi mdi-calendar mdi-18 gray-light vcenter"></i>
+                </h6>
                 <NoSSR onSSR={ <WrapPreload count={4} /> }>
                     <div className="content-events-summary content-data-list">
                         { !isLoading &&
