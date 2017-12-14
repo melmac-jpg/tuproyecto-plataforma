@@ -21,7 +21,9 @@ class ProductoController extends Controller {
         $this->middleware('intended', ['only' => ['index', 'show']]);
 
         $this->middleware('ability:super-admin,view,marketplace', ['only' => ['index', 'show']]);
-        $this->middleware('ability:super-admin,create,marketplace', ['only' => ['create', 'store', 'update', 'destroy']]);
+        $this->middleware('ability:super-admin,create,marketplace', ['only' => ['create', 'store']]);
+        $this->middleware('ability:super-admin,edit,marketplace', ['only' => ['edit', 'update']]);
+        $this->middleware('ability:super-admin,remove,marketplace', ['only' => ['destroy']]);
 
         $this->middleware('subscription', ['only' => ['create', 'store', 'update', 'destroy']]);
     }
@@ -204,26 +206,6 @@ class ProductoController extends Controller {
 						$product->domicilio_producto = true;
 					}
 
-					// Valid state edit fields institution
-					$institution = RegistroSesion::institution();
-					if(!$institution->revision_productos_marketplace) {
-						$fieldsValidation = [];
-						switch ($institution->codigo_institucion) {
-							case Institucion::getInstitution('innpulsa'):
-								$fieldsValidation = Innpulsa::$fields_validation;
-								break;
-						}
-
-						if(count($fieldsValidation) > 0) {
-							foreach ($fieldsValidation as $value) {
-								if(array_key_exists($value, $data)) {
-									$product->solicitud_revision_producto = true;
-									break;
-								}
-							}
-						}
-					}
-
 					switch (Input::get('state_product')) {
 					    case 'pending':
 					    	// Valid publication
@@ -239,9 +221,14 @@ class ProductoController extends Controller {
 					                }
 
 									// Valid state edit fields institution
-									$product->codigo_estado = Estado::getState('review');
-									if(!$institution->revision_productos_marketplace && $product->solicitud_revision_producto == false) {
-										$product->codigo_estado = Estado::getState('active');
+									$institution = RegistroSesion::institution();
+									switch ($institution->codigo_institucion) {
+										case Institucion::getInstitution('innpulsa'):
+											$product->codigo_estado = Estado::getState('active');
+										break;
+										default:
+											$product->codigo_estado = Estado::getState('review');
+										break;
 									}
 					    		}else{
 					    			DB::rollback();

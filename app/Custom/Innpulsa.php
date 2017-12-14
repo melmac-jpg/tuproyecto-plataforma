@@ -30,8 +30,6 @@ class Innpulsa
 
 	public static $email_user_institution_linking = 'maria.soler@innpulsacolombia.com';
 
-	public static $fields_validation = ['precio_producto', 'resumen_producto', 'modalidad_prestacion_servicio', 'codigo_categoria_prod_insti'];
-
 
 	/**
 	 * Custom actions send mail challenge.
