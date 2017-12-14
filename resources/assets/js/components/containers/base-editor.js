@@ -62,7 +62,6 @@ class BaseEditor extends Component {
 
         $nodeEditor.find('[data-toggle="tooltip"]').bsTooltip('destroy');
         $nodeEditor.find('[data-toggle="dropdown"]').off('bs.dropdown');
-        // $nodeEditor.find('[data-toggle="dropdown"]').bsDropdown('destroy');
     }
 
     componentWillReceiveProps(nextProps) {

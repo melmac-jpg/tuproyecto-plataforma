@@ -212,6 +212,7 @@ Route::resource('foro', 'ForoController', ['only' => ['index', 'store']]);
 /*
 | Prefix Project
 */
+Route::resource('proyecto', 'ProyectoController', ['only' => ['index','create','store','update', 'destroy']]);
 Route::group(['prefix' => 'proyecto'], function()
 {
 	Route::resource('intereses', 'SectorInteresProyectoController', ['only' => ['index', 'update', 'destroy']]);
@@ -234,7 +235,6 @@ Route::group(['prefix' => 'proyecto'], function()
 	Route::get('{proyecto}/{tab?}', ['as' => 'proyecto.proyecto.tab', 'uses' => 'ProyectoController@showUrl'])->where('tab', 'basico|integrantes|productos|discusiones|encuestas');
 	Route::get('{proyecto}/{privadetab?}', ['as' => 'proyecto.proyecto.privadetab', 'uses' => 'ProyectoController@showPrivadeUrl'])->where('tab', 'documentos|convocatorias');
 });
-Route::resource('proyecto', 'ProyectoController', ['only' => ['index','store','update', 'destroy']]);
 
 /*
 | Prefix Group

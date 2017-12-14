@@ -7,6 +7,8 @@ use Illuminate\Http\Request;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
+use App\Foro;
+
 class ForoController extends Controller
 {
     /**
@@ -14,9 +16,11 @@ class ForoController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function index(Request $request)
     {
-        // dd('Hola mundooooo');
+        if($request->ajax()) {
+			return response()->json(Foro::getPosts());
+		}
         abort(404);
     }
 

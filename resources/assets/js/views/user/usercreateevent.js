@@ -12,10 +12,11 @@ app || (app = {});
     app.UserCreateEventView = Backbone.View.extend({
         el: '#modal-create-calendar-event',
         template: _.template( ($('#create-calendar-event-tpl').html() || '') ),
+        templateTitleDescription: _.template( ($('#title-description-event-tpl').html() || '') ),
         events: {
-            'change .type-event-calendar': 'onChangeType',
             'submit #form-create-calendar-event': 'onCreate',
-            'click .on-remove-event': 'onRemove'
+            'click .on-remove-event': 'onRemove',
+            'change #start-event': 'onDate'
         },
 
         /**
@@ -199,25 +200,6 @@ app || (app = {});
         },
 
         /**
-        * change event type
-        */
-        onChangeType: function (e) {
-
-            var typeEvent = $(e.currentTarget).find('option:selected').val();
-
-            if( window._tp.typeEvent['mentoring'] == typeEvent ) {
-                this.$('.can-readonly-field').addClass('hidesoft');
-                this.$('.can-readonly-field :input').prop('required', false);
-                                                    // .val('');
-            }else {
-                this.$('.can-readonly-field').removeClass('hidesoft');
-                this.$('.can-readonly-field :input').prop('required', true);
-                // this.$('.can-readonly-field :input').prop('readonly', false)
-                                                    // .val('');
-            }
-        },
-
-        /**
         * destroy event
         */
         onRemove: function (e) {
@@ -230,6 +212,18 @@ app || (app = {});
 
             this.trigger('removeevent', this.calEvent.id );
             this.$('.on-remove-event').removeClass('disabled');
+        },
+
+        onDate: function (e) {
+            e.preventDefault();
+
+            var initDate = $(e.target).val();
+
+            $('#end-event').datetimepicker({
+                startDate: initDate,
+                minDate: initDate,
+                singleDatePicker: true
+            });
         }
     });
 

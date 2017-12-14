@@ -60441,7 +60441,7 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
   /* line 4, ../../resources/assets/sass/landing/layout/sections/copo/_copo-practice-areas.scss */
   #wrapper-land.wrapper-copo #main-land #copo-practice-areas .practice-areas-rows:nth-child(odd) {
     background-color: #FBFBFB; }
-  @media only screen and (min-width: 64.0625em) {
+  @media only screen and (min-width: 75.0625em) {
     /* line 3, ../../resources/assets/sass/landing/layout/sections/copo/_copo-practice-areas.scss */
     #wrapper-land.wrapper-copo #main-land #copo-practice-areas .practice-areas-rows {
       padding-left: 0;

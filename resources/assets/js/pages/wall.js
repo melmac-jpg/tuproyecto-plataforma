@@ -4,6 +4,7 @@ import { LIST_ID as listIdWall } from '../stores/wall';
 import { SHALLOW_LIST_ID as shallowArticleListId } from '../stores/article';
 import { SHALLOW_LIST_ID as shallowEventListId } from '../stores/event';
 import { SHALLOW_LIST_ID as shallowCourseListId } from '../stores/course';
+import { SHALLOW_LIST_ID as shallowForumListId } from '../stores/forum';
 
 // app components
 import WallEntries from '../components/wall/wall-entries';
@@ -13,6 +14,7 @@ import ProfileCompletedInfo from '../components/static/profile-completed-info';
 import ArticlesSection from '../components/static/articles-section';
 import EventsSection from '../components/static/events-section';
 import CoursesSection from '../components/static/courses-section';
+import ForumsSection from '../components/static/forum-section';
 
 const Wall = (props) => {
     return (
@@ -38,6 +40,7 @@ const Wall = (props) => {
                         <ProfileCompletedInfo />
                         <ActiveAccount />
                         <CoursesSection listId={shallowCourseListId} field="channel" />
+                        <ForumsSection listId={shallowForumListId} field="channel" />
                     </aside>
                 </div>
             </div>
