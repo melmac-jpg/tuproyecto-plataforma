@@ -120579,11 +120579,12 @@ var _config2 = _interopRequireDefault(_config);
 
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
-if (process.env.NODE_ENV !== 'production' || process.env.TEST) {
-    for (var k in _config2.default) {
-        process.env[k] = _config2.default[k];
-    }
-} // resources/assets/config/index.js
+// if( process.env.NODE_ENV !== 'production' || process.env.TEST ) {
+for (var k in _config2.default) {
+    process.env[k] = _config2.default[k];
+}
+// }
+// resources/assets/config/index.js
 
 }).call(this,require('_process'))
 },{"./config.json":492,"_process":244}],494:[function(require,module,exports){
@@ -128380,6 +128381,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
          * Build URI with route and base url
          */
         , urlFull: function urlFull(route) {
+            console.log('host production::', process.env.host);
             var baseUrl = typeof process !== 'undefined' && process.env.host ? process.env.NODE_ENV !== 'production' || process.env.TEST ? process.env.host + process.env.BASE_PATHNAME : process.env.host : document.url;
 
             if (!this.isUrl(baseUrl) || this.isUrl(route)) return route;

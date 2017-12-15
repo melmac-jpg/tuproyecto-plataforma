@@ -1483,6 +1483,7 @@
          * Build URI with route and base url
          */
         , urlFull: function ( route ){
+            console.log( 'host production::', process.env.host );
             var baseUrl = typeof process !== 'undefined' && process.env.host
                             ? (process.env.NODE_ENV !== 'production' || process.env.TEST ? process.env.host + process.env.BASE_PATHNAME : process.env.host)
                             : document.url;

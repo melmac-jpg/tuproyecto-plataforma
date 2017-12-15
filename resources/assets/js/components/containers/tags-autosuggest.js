@@ -207,7 +207,7 @@ TagsAutosuggest.propTypes = {
     onlyUnique: PropTypes.bool,
     disabled: PropTypes.bool,
     maxTags: PropTypes.number,
-    reqEndpoint: PropTypes.string,
+    reqEndpoint: PropTypes.string
 }
 
 TagsAutosuggest.defaultProps = {
