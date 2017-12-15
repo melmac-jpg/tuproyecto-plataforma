@@ -321,6 +321,21 @@
 				float: none !important;
 				vertical-align: middle;
 			}
+
+			&.check-right {
+				&:before, &:after {
+					right: 0px;
+	    		left: auto;
+				}
+			}
+		}
+
+		[type="checkbox"]:checked + label {
+			&.check-right {
+				&:before {
+					right: 9px;
+				}
+			}
 		}
 
 		.title-side-nav {

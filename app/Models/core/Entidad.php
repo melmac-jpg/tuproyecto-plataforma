@@ -389,7 +389,7 @@ class Entidad extends BaseModel {
 
 		// Permissions
 		$object->permissions = self::getPermissions();
-        $object->modelo_negocio_institucion = $entity->modelo_negocio_institucion;
+		$object->modelo_negocio_institucion = $entity->modelo_negocio_institucion;
 
 		// Secure srcparams
 		$object->srcparams = TuProyecto::encryptSrcParams([$entity->codigo_entidad, Recurso::getResource('proyectos.gestion')]);
@@ -400,6 +400,7 @@ class Entidad extends BaseModel {
   	{
 		$permissions = new \stdClass();
 		$permissions->see_programs_apply = Auth::check() && Auth::user()->ability('admin,super-admin', 'view-programs-results', ['module'  => '/proyecto']) ? true : false;
+		$permissions->see_bussines_model = Auth::check() && Auth::user()->ability('admin,super-admin', 'view-business-model', ['module'  => '/proyecto']) ? true : false;
   		return $permissions;
   	}
 

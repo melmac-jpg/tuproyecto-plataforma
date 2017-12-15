@@ -124,6 +124,11 @@ class Muro extends Model {
 			}
         }
 
+        // filter by content
+        if (Input::has('filter_content')) {
+        	$query->whereIn('muro.codigo_modulo', explode(',', Input::get('filter_content')));
+        }
+
         // Get filter posts wall
 		if (Input::has('filter')) {
          	$query->where('muro.texto_muro', 'ilike', '%'.Input::get('filter').'%');

@@ -1,7 +1,7 @@
 <!-- descripción de institución -->
 <section id="institution-description" class="section-land block-vpadding-both">
 	<div class="strip-title-white title-section-land text-center paragraph-vpadding-both">
-		<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/design-for-change-colombia-logo.png" alt="">
+		<a href="http://www.dfcworld.com/SITE" target="_blank"><img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/design-for-change-colombia-logo.png" alt=""></a>
 		<h2 class="title-section-land paragraph-vpadding-top">Diseña el cambio</h2>
 	</div>
 	<div class="row">

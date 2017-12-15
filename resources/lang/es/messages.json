@@ -1,6 +1,6 @@
 {
 	"root": {
-		"comunity": {
+		"community": {
 			"verify_account": {
 				"description": "Verifica tu cuenta para acceder a contenido premium",
 				"label_action": "Activar cuenta"
@@ -32,7 +32,7 @@
 			}
 		},
 		"redcoo": {
-			"comunity": {
+			"community": {
 				"verify_account": {
 					"label_action": "Activa tu membresía de asociado"
 				}

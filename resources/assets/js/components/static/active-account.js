@@ -14,7 +14,7 @@ const ActiveAccount = ({ text }, { store }) => {
     return(
         <div className="panel-content radius">
             <p>{text}</p>
-            <a href={`${session.rootUrl}${laroute.route('verify.account')}`} className="button small sky-blye radius btn-lowerc bold-text">{ formatMessage('comunity/verify_account/label_action') }</a>
+            <a href={`${session.rootUrl}${laroute.route('verify.account')}`} className="button small sky-blye radius btn-lowerc bold-text">{ formatMessage('community/verify_account/label_action') }</a>
         </div>
     );
 }
@@ -24,7 +24,7 @@ ActiveAccount.contextTypes = {
 }
 
 ActiveAccount.defaultProps = {
-    text: formatMessage('comunity/verify_account/description')
+    text: formatMessage('community/verify_account/description')
 }
 
 export default ActiveAccount
