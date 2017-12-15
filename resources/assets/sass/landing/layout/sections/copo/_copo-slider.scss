@@ -1,74 +1,41 @@
 %copo-slider {
+	#copo-slider {
+		height: 100%;
 
-	.slick-slider-copo {
-		margin: 0;
-		overflow: hidden;
-		height: rem-calc(950);
-		max-height: rem-calc(950);
-
-		@media #{$large-only}, #{$medium-only} {
-			height: rem-calc(775);
-			max-height: rem-calc(775);
+		.slider-img {
+			height: 100%;
+	    width: auto;
+	    min-height: 1080px;
+	    min-width: 1920px;
+	    left: 50%;
+	    top: 50%;
+	    position: absolute;
+	    // margin-left: -960px;
+	    // margin-top: -540px;
+			@include translate(-50%, -50%);
 		}
 
-		@media #{$mobile-only}, #{$small-only}, #{$tablet-only} {
-			height: rem-calc(600);
-			max-height: rem-calc(600);
-		}
+		.slick-slider-copo {
+			height: 100%;
+			margin: 0;
 
-		.slick-slide, .wrap-img-slider {
-			position: relative;
-			width: 100%;
-			height: rem-calc(950);
-			overflow: hidden;
+			.slick-list {
+				height: 100%;
 
-			@media #{$large-only}, #{$medium-only} {
-				max-height: rem-calc(775);
+				.slick-track {
+					height: 100%;
+				}
 			}
 
-			@media #{$mobile-only}, #{$small-only}, #{$tablet-only} {
-				height: rem-calc(600);
-			}
-
-			&:before {
-				content: '';
-		    display: block;
-		    padding-left: 100%;
-			}
-
-			.slider-img {
-				width: auto;
-				min-width: 100%;
-			}
-
-			img {
-				position: relative;
-		    max-width: none;
-		    min-height: auto;
-		    width: 100%;
-		    height: auto;
-		    bottom: -30%;
-		    left: auto;
-		    top: auto;
-		    margin: 0 auto;
-		    @include transform(translate(0, -30%));
+			.wrap-img-slider {
+				height: 100%;
 			}
 
 			.slick-slider-content {
 				position: absolute;
-		    top: 130px;
+		    top: 0x;
 		    width: 100%;
-		    height: 820px;
-
-		    @media #{$large-only}, #{$medium-only} {
-					max-height: rem-calc(654);
-					top: 121px;
-				}
-
-		    @media #{$mobile-only}, #{$small-only}, #{$tablet-only} {
-					height: rem-calc(470);
-					top: 81px;
-				}
+		    height: 100%;
 
 		    > .row {
 		    	height: 100%
@@ -117,7 +84,6 @@
 						}
 					}
 
-
 					.slick-title-2 {
 						color: $white;
 						font-size: rem-calc(28);
@@ -143,83 +109,37 @@
 					}
 				}
 			}
-		}
 
-		.slick-prev, .slick-next {
-			cursor: pointer;
-			font-size: rem-calc(32);
-			overflow: hidden;
-			width: 33px;
-			height: 48px;
-			margin-top: 24px;
-		}
+			.slick-dots {
+				bottom: 100px;
 
-		.slick-prev {
-			left: 16%;
-			padding-right: rem-calc(4);
+				li {
+					width: 8px;
+					height: 8px;
+					margin-right: rem-calc(15);
 
-			&:before {
-				content: url('https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/copo-landing-arrow-prev.png');
-			}
-		}
-
-		.slick-next {
-			right: 16%;
-			padding-left: rem-calc(4);
-
-			&:before {
-				content: url('https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/copo-landing-arrow-next.png');
-			}
-		}
-
-		.slick-dots {
-			bottom: 100px;
-
-			li {
-				width: 8px;
-				height: 8px;
-				margin-right: rem-calc(15);
-
-				button {
-	  			border-radius: 5px;
-	  			background-color: rgba(255, 255, 255, 0.3);
-
-	  			width: 6px;
-	  			height: 6px;
-
-	  			&:before {
-	  				content: none;
-	  			}
-				}
-
-				&.slick-active {
 					button {
-						background-color: $white;
-						border: 0;
-						-webkit-box-shadow: 0px 0px 14px 0px rgba(255, 255, 255, 1);
-						-moz-box-shadow:    0px 0px 14px 0px rgba(255, 255, 255, 1);
-						box-shadow:         0px 0px 14px 0px rgba(255, 255, 255, 1);
+		  			border-radius: 5px;
+		  			background-color: rgba($white, 0.3);
+
+		  			width: 6px;
+		  			height: 6px;
+
+		  			&:before {
+		  				content: none;
+		  			}
 					}
-				}
-			}
-		}
 
-		@media #{$mobile-only}, #{$small-only} {
-
-			.slick-slide {
-				img {
-					position: relative;
-			    width: auto;
-			    max-width: none;
-			    min-width: 100%;
-			    height: 100%;
-			    top: 0;
-			    left: auto;
-			    right: -50%;
-			    margin: 0 auto;
-			    @include transform(translate(-50%, 0));
+					&.slick-active {
+						button {
+							background-color: $white;
+							border: 0;
+							@include box-shadow( 0px 0px 14px $white);
+						}
+					}
 				}
 			}
 		}
 	}
 }
+

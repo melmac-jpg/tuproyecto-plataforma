@@ -23036,10 +23036,10 @@ ul.pagination {
   /* line 974, ../../resources/assets/sass/site/_base.scss */
   .next-events-top-section table.data-info-events a {
     color: #000000; }
-    /* line 21, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+    /* line 21, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
     .next-events-top-section table.data-info-events a:focus {
       color: #555555; }
-    /* line 24, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+    /* line 24, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
     .next-events-top-section table.data-info-events a:hover {
       color: #555555; }
   /* line 978, ../../resources/assets/sass/site/_base.scss */
@@ -24279,13 +24279,13 @@ ul.pagination {
   .description-wysiwyg a {
     color: #001FF4;
     text-decoration: none; }
-    /* line 18, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+    /* line 18, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
     .description-wysiwyg a:visited {
       color: #750149; }
-    /* line 24, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+    /* line 24, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
     .description-wysiwyg a:hover {
       color: #001FF4; }
-    /* line 4, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+    /* line 4, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
     .description-wysiwyg a:hover, .description-wysiwyg a:focus {
       text-decoration: underline; }
 
@@ -24323,10 +24323,10 @@ ul.pagination {
     text-decoration: none;
     text-decoration: underline;
     cursor: auto; }
-    /* line 18, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+    /* line 18, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
     .wysiwyg-container .wysiwyg-editor a:visited {
       color: #3199D3; }
-    /* line 4, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+    /* line 4, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
     .wysiwyg-container .wysiwyg-editor a:hover, .wysiwyg-container .wysiwyg-editor a:focus {
       text-decoration: underline; }
 
@@ -24931,7 +24931,7 @@ input.wysiwyg-input {
       color: #999999 !important;
       font-weight: 200;
       text-decoration: none; }
-      /* line 4, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+      /* line 4, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
       .tp-dropdown .drop-footer a:hover, .tp-dropdown .drop-footer a:focus {
         text-decoration: underline; }
   /* line 2248, ../../resources/assets/sass/site/_base.scss */
@@ -34432,7 +34432,7 @@ img.no-image {
       border-radius: 0px;
       text-shadow: none; }
 
-/* line 136, ../../resources/assets/sass/material/module/_panels.scss */
+/* line 150, ../../resources/assets/sass/material/module/_panels.scss */
 .panel-info {
   border-style: none;
   border-width: 0;
@@ -34536,24 +34536,33 @@ img.no-image {
     .panel-info .side-navigation .side-navigation {
       margin-left: 0;
       margin-right: 0; }
-  /* line 117, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 114, ../../resources/assets/sass/material/module/_panels.scss */
+  .panel-info .side-nav-slide {
+    padding: 0;
+    margin-left: -1.25rem;
+    margin-right: -1.25rem; }
+    /* line 121, ../../resources/assets/sass/material/module/_panels.scss */
+    .panel-info .side-nav-slide > li {
+      padding-left: 1.25rem;
+      padding-right: 1.25rem; }
+  /* line 131, ../../resources/assets/sass/material/module/_panels.scss */
   .panel-info .content-data-list > ul[class*="browse-list"] {
     margin-left: -1.25rem;
     margin-right: -1.25rem; }
-  /* line 126, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 140, ../../resources/assets/sass/material/module/_panels.scss */
   .panel-info .card-data-info, .panel-info .card-user-info {
     margin-left: -1.25rem;
     margin-right: -1.25rem; }
-  /* line 143, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 157, ../../resources/assets/sass/material/module/_panels.scss */
   .panel-info .title-panel .edit-field-button {
     margin-top: .5em;
     margin-right: 0; }
-  /* line 151, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 165, ../../resources/assets/sass/material/module/_panels.scss */
   .panel-info .title-panel-single {
     margin-bottom: 1.5625rem;
     font-weight: 700; }
 
-/* line 161, ../../resources/assets/sass/material/module/_panels.scss */
+/* line 175, ../../resources/assets/sass/material/module/_panels.scss */
 .panel-content {
   border-style: none;
   border-width: 0;
@@ -34657,22 +34666,31 @@ img.no-image {
     .panel-content .side-navigation .side-navigation {
       margin-left: 0;
       margin-right: 0; }
-  /* line 117, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 114, ../../resources/assets/sass/material/module/_panels.scss */
+  .panel-content .side-nav-slide {
+    padding: 0;
+    margin-left: -1.25rem;
+    margin-right: -1.25rem; }
+    /* line 121, ../../resources/assets/sass/material/module/_panels.scss */
+    .panel-content .side-nav-slide > li {
+      padding-left: 1.25rem;
+      padding-right: 1.25rem; }
+  /* line 131, ../../resources/assets/sass/material/module/_panels.scss */
   .panel-content .content-data-list > ul[class*="browse-list"] {
     margin-left: -1.25rem;
     margin-right: -1.25rem; }
-  /* line 126, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 140, ../../resources/assets/sass/material/module/_panels.scss */
   .panel-content .card-data-info, .panel-content .card-user-info {
     margin-left: -1.25rem;
     margin-right: -1.25rem; }
-  /* line 167, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 181, ../../resources/assets/sass/material/module/_panels.scss */
   .panel-content .title-panel {
     color: #444444; }
-    /* line 170, ../../resources/assets/sass/material/module/_panels.scss */
+    /* line 184, ../../resources/assets/sass/material/module/_panels.scss */
     .panel-content .title-panel .icon-title {
       color: #FFFFFF; }
 
-/* line 178, ../../resources/assets/sass/material/module/_panels.scss */
+/* line 192, ../../resources/assets/sass/material/module/_panels.scss */
 .panel-detail {
   border-style: none;
   border-width: 0;
@@ -34776,32 +34794,41 @@ img.no-image {
     .panel-detail .side-navigation .side-navigation {
       margin-left: 0;
       margin-right: 0; }
-  /* line 117, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 114, ../../resources/assets/sass/material/module/_panels.scss */
+  .panel-detail .side-nav-slide {
+    padding: 0;
+    margin-left: -1.25rem;
+    margin-right: -1.25rem; }
+    /* line 121, ../../resources/assets/sass/material/module/_panels.scss */
+    .panel-detail .side-nav-slide > li {
+      padding-left: 1.25rem;
+      padding-right: 1.25rem; }
+  /* line 131, ../../resources/assets/sass/material/module/_panels.scss */
   .panel-detail .content-data-list > ul[class*="browse-list"] {
     margin-left: -1.25rem;
     margin-right: -1.25rem; }
-  /* line 126, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 140, ../../resources/assets/sass/material/module/_panels.scss */
   .panel-detail .card-data-info, .panel-detail .card-user-info {
     margin-left: -1.25rem;
     margin-right: -1.25rem; }
-  /* line 185, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 199, ../../resources/assets/sass/material/module/_panels.scss */
   .panel-detail .title-panel {
     color: #444444; }
 
-/* line 193, ../../resources/assets/sass/material/module/_panels.scss */
+/* line 207, ../../resources/assets/sass/material/module/_panels.scss */
 .content-panels {
   margin-bottom: 0.625rem; }
-  /* line 198, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 212, ../../resources/assets/sass/material/module/_panels.scss */
   .content-panels.radius {
     -moz-border-radius: 4px;
     -webkit-border-radius: 4px;
     border-radius: 4px; }
-  /* line 199, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 213, ../../resources/assets/sass/material/module/_panels.scss */
   .content-panels.round {
     -moz-border-radius: 1000px;
     -webkit-border-radius: 1000px;
     border-radius: 1000px; }
-  /* line 201, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 215, ../../resources/assets/sass/material/module/_panels.scss */
   .content-panels .panel-item {
     border-style: solid;
     border-width: 1px;
@@ -34833,11 +34860,11 @@ img.no-image {
       /* line 76, ../../resources/assets/libs/foundation/scss/foundation/components/_panels.scss */
       .content-panels .panel-item h1.subheader, .content-panels .panel-item h2.subheader, .content-panels .panel-item h3.subheader, .content-panels .panel-item h4.subheader, .content-panels .panel-item h5.subheader, .content-panels .panel-item h6.subheader {
         line-height: 1.4; }
-    /* line 209, ../../resources/assets/sass/material/module/_panels.scss */
+    /* line 223, ../../resources/assets/sass/material/module/_panels.scss */
     .content-panels .panel-item:not(:nth-last-of-type(1)) {
       margin-bottom: 1.25rem; }
 
-/* line 218, ../../resources/assets/sass/material/module/_panels.scss */
+/* line 232, ../../resources/assets/sass/material/module/_panels.scss */
 .content-header-panel, .title-modal-top, .reveal-modal-form .title-modal-top, .reveal-modal-ground .title-modal-top {
   display: block;
   position: relative;
@@ -34846,45 +34873,45 @@ img.no-image {
   width: 100%;
   border-bottom: 10px solid #FBFBFB;
   z-index: 80; }
-  /* line 227, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 241, ../../resources/assets/sass/material/module/_panels.scss */
   .content-header-panel:not(.no-shadow), .title-modal-top:not(.no-shadow) {
     -moz-box-shadow: 0px 1px 6px rgba(0, 0, 0, 0.2);
     -webkit-box-shadow: 0px 1px 6px rgba(0, 0, 0, 0.2);
     box-shadow: 0px 1px 6px rgba(0, 0, 0, 0.2); }
-  /* line 230, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 244, ../../resources/assets/sass/material/module/_panels.scss */
   .content-header-panel.no-border, .no-border.title-modal-top {
     border: none; }
-  /* line 234, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 248, ../../resources/assets/sass/material/module/_panels.scss */
   .content-header-panel .hpanel-title, .title-modal-top .hpanel-title {
     padding: 0;
     font-size: 1.625rem;
     color: #FFFFFF; }
-    /* line 241, ../../resources/assets/sass/material/module/_panels.scss */
+    /* line 255, ../../resources/assets/sass/material/module/_panels.scss */
     .content-header-panel .hpanel-title .icon-hpanel, .title-modal-top .hpanel-title .icon-hpanel {
       margin-left: 0.9375rem;
       background-color: rgba(255, 255, 255, 0.1); }
-      /* line 245, ../../resources/assets/sass/material/module/_panels.scss */
+      /* line 259, ../../resources/assets/sass/material/module/_panels.scss */
       .content-header-panel .hpanel-title .icon-hpanel.is-right, .title-modal-top .hpanel-title .icon-hpanel.is-right {
         float: right;
         margin-top: -0.50313em; }
-  /* line 252, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 266, ../../resources/assets/sass/material/module/_panels.scss */
   .content-header-panel.radius-top, .radius-top.title-modal-top {
     -webkit-top-left-radius: 4px;
     -webkit-top-right-radius: 4px;
     border-top-left-radius: 4px;
     border-top-right-radius: 4px; }
-  /* line 256, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 270, ../../resources/assets/sass/material/module/_panels.scss */
   .content-header-panel.radius-bottom, .radius-bottom.title-modal-top {
     -webkit-bottom-left-radius: 4px;
     -webkit-bottom-right-radius: 4px;
     border-bottom-left-radius: 4px;
     border-bottom-right-radius: 4px; }
-  /* line 260, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 274, ../../resources/assets/sass/material/module/_panels.scss */
   .content-header-panel.header-section, .header-section.title-modal-top {
     padding-top: 1.5625rem;
     padding-bottom: 1.5625rem;
     border-bottom: none; }
-  /* line 268, ../../resources/assets/sass/material/module/_panels.scss */
+  /* line 282, ../../resources/assets/sass/material/module/_panels.scss */
   .content-header-panel .circle-icon-hpanel, .title-modal-top .circle-icon-hpanel {
     min-width: 1em;
     min-height: 1em;
@@ -34948,10 +34975,10 @@ img.no-image {
         -moz-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
         -webkit-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
         box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0; }
-    /* line 284, ../../resources/assets/sass/material/module/_panels.scss */
+    /* line 298, ../../resources/assets/sass/material/module/_panels.scss */
     .content-header-panel .circle-icon-hpanel:not(.no-border), .title-modal-top .circle-icon-hpanel:not(.no-border) {
       border: 7px solid transparent; }
-      /* line 287, ../../resources/assets/sass/material/module/_panels.scss */
+      /* line 301, ../../resources/assets/sass/material/module/_panels.scss */
       .content-header-panel .circle-icon-hpanel:not(.no-border):after, .title-modal-top .circle-icon-hpanel:not(.no-border):after {
         content: '';
         position: absolute;
@@ -34966,19 +34993,19 @@ img.no-image {
         -webkit-box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.3);
         box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.3); }
   @media only screen and (min-width: 0) and (max-width: 30em), only screen and (max-width: 40em) {
-    /* line 218, ../../resources/assets/sass/material/module/_panels.scss */
+    /* line 232, ../../resources/assets/sass/material/module/_panels.scss */
     .content-header-panel, .title-modal-top, .reveal-modal-form .title-modal-top, .reveal-modal-ground .title-modal-top {
       padding: 1.25rem 1.25rem; }
-      /* line 306, ../../resources/assets/sass/material/module/_panels.scss */
+      /* line 320, ../../resources/assets/sass/material/module/_panels.scss */
       .content-header-panel .hpanel-title, .title-modal-top .hpanel-title {
         font-size: 1.625rem; }
-      /* line 310, ../../resources/assets/sass/material/module/_panels.scss */
+      /* line 324, ../../resources/assets/sass/material/module/_panels.scss */
       .content-header-panel .icon-hpanel, .title-modal-top .icon-hpanel {
         display: none; }
-      /* line 314, ../../resources/assets/sass/material/module/_panels.scss */
+      /* line 328, ../../resources/assets/sass/material/module/_panels.scss */
       .content-header-panel.header-section, .header-section.title-modal-top {
         padding: 0.9375rem 0.9375rem; }
-      /* line 318, ../../resources/assets/sass/material/module/_panels.scss */
+      /* line 332, ../../resources/assets/sass/material/module/_panels.scss */
       .content-header-panel .circle-icon-hpanel, .title-modal-top .circle-icon-hpanel {
         min-width: 1em;
         min-height: 1em;
@@ -44733,7 +44760,7 @@ form select {
   form textarea.materialize-textarea:focus,
   form select:focus {
     outline: none; }
-  /* line 61, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 61, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:not([type]):-moz-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"]):-moz-placeholder,
   form textarea:-moz-placeholder,
@@ -44743,7 +44770,7 @@ form select {
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 64, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 64, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:not([type])::-moz-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"])::-moz-placeholder,
   form textarea::-moz-placeholder,
@@ -44753,7 +44780,7 @@ form select {
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 67, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 67, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:not([type]):-ms-input-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"]):-ms-input-placeholder,
   form textarea:-ms-input-placeholder,
@@ -44763,7 +44790,7 @@ form select {
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 56, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 56, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:not([type])::-webkit-input-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"])::-webkit-input-placeholder,
   form textarea::-webkit-input-placeholder,
@@ -49550,7 +49577,7 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
   /* line 51, ../../resources/assets/sass/landing/module/_modals.scss */
   #modal-login-email ul.links-recoverpass > li a {
     text-decoration: none; }
-    /* line 4, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+    /* line 4, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
     #modal-login-email ul.links-recoverpass > li a:hover, #modal-login-email ul.links-recoverpass > li a:focus {
       text-decoration: underline; }
 
@@ -57971,7 +57998,7 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
         /* line 50, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-support.scss */
         #wrapper-land.wrapper-redcoo #main-land #coomeva-support .coomeva-support-box .coomeva-support-inner-box {
           bottom: 0; }
-          /* line 112, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-support.scss */
+          /* line 108, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-support.scss */
           #wrapper-land.wrapper-redcoo #main-land #coomeva-support .coomeva-support-box .coomeva-support-inner-box .coomeva-support-title:after {
             position: absolute;
             content: '';
@@ -57985,10 +58012,10 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
         #wrapper-land.wrapper-redcoo #main-land #coomeva-support .coomeva-support-box .coomeva-support-inner-box {
           bottom: auto;
           top: 0; } }
-    /* line 131, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-support.scss */
+    /* line 127, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-support.scss */
     #wrapper-land.wrapper-redcoo #main-land #coomeva-support .coomeva-support-box:hover .coomeva-support-inner-box {
       bottom: 0; }
-      /* line 136, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-support.scss */
+      /* line 132, ../../resources/assets/sass/landing/layout/sections/coomeva/_coomeva-support.scss */
       #wrapper-land.wrapper-redcoo #main-land #coomeva-support .coomeva-support-box:hover .coomeva-support-inner-box .coomeva-support-title:after {
         position: absolute;
         content: '';
@@ -60131,79 +60158,77 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
 
 /* line 2, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
 #wrapper-land.wrapper-copo #header-land {
-  background: -moz-linear-gradient(top, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.6) 100%);
-  /* FF3.6-15 */
-  background: -webkit-linear-gradient(top, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.6) 100%);
-  /* Chrome10-25,Safari5.1-6 */
-  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.6) 100%);
-  /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
-  filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#cc000000', endColorstr='#99000000',GradientType=0 );
-  /* IE6-9 */
+  background-image: -webkit-linear-gradient(top, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.4) 99%);
+  background-image: -moz-linear-gradient(top, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.4) 99%);
+  background-image: -ms-linear-gradient(top, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.4) 99%);
+  background-image: -o-linear-gradient(top, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.4) 99%);
+  background-image: linear-gradient(to bottom top, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.4) 99%);
+  filter: progid:DXImageTransform.Microsoft.gradient(startColorStr='rgba(0, 0, 0, 0.7)', endColorStr='rgba(0, 0, 0, 0.4)', GradientType=0);
   border-top: 0;
   border-bottom: 1px solid #AAAAAA; }
-  @media only screen and (min-width: 61.3125em) {
+  @media only screen and (min-width: 75.0625em) {
     /* line 2, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
     #wrapper-land.wrapper-copo #header-land {
       padding: 1.25rem; } }
-  /* line 15, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
+  /* line 11, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
   #wrapper-land.wrapper-copo #header-land .top-bar {
     -moz-transition: all 300ms ease-in-out;
     -o-transition: all 300ms ease-in-out;
     -webkit-transition: all 300ms ease-in-out;
     transition: all 300ms ease-in-out; }
-    /* line 18, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
+    /* line 14, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
     #wrapper-land.wrapper-copo #header-land .top-bar.expanded {
       -moz-transition: all 300ms ease-in-out;
       -o-transition: all 300ms ease-in-out;
       -webkit-transition: all 300ms ease-in-out;
       transition: all 300ms ease-in-out; }
       @media only screen and (min-width: 0) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.063em) and (max-width: 61.25em) {
-        /* line 18, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
+        /* line 14, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
         #wrapper-land.wrapper-copo #header-land .top-bar.expanded {
           height: 360px; } }
-      /* line 26, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
+      /* line 22, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
       #wrapper-land.wrapper-copo #header-land .top-bar.expanded .toggle-topbar > a {
         color: #39CCFF; }
-    /* line 32, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
+    /* line 28, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
     #wrapper-land.wrapper-copo #header-land .top-bar .top-bar-section {
       width: 100%; }
-      /* line 35, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
+      /* line 31, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
       #wrapper-land.wrapper-copo #header-land .top-bar .top-bar-section .copo-inst-logo {
         display: inline-block; }
-      /* line 39, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
+      /* line 35, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
       #wrapper-land.wrapper-copo #header-land .top-bar .top-bar-section .copo-menu {
         background: rgba(0, 0, 0, 0.5); }
         @media only screen and (min-width: 0) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.063em) and (max-width: 61.25em) {
-          /* line 39, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
+          /* line 35, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
           #wrapper-land.wrapper-copo #header-land .top-bar .top-bar-section .copo-menu {
             padding-right: 0;
             background: rgba(0, 0, 0, 0.8); } }
-        /* line 47, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
+        /* line 43, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
         #wrapper-land.wrapper-copo #header-land .top-bar .top-bar-section .copo-menu .copo-menu-list {
           width: auto;
           margin: 0 auto; }
           @media only screen and (min-width: 0) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.063em) and (max-width: 61.25em) {
-            /* line 47, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
+            /* line 43, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
             #wrapper-land.wrapper-copo #header-land .top-bar .top-bar-section .copo-menu .copo-menu-list {
               padding: 1.25rem 0; }
-              /* line 54, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
+              /* line 50, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
               #wrapper-land.wrapper-copo #header-land .top-bar .top-bar-section .copo-menu .copo-menu-list > li {
                 display: block; } }
         @media only screen and (min-width: 61.3125em) {
-          /* line 39, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
+          /* line 35, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
           #wrapper-land.wrapper-copo #header-land .top-bar .top-bar-section .copo-menu {
             background: transparent; } }
-        /* line 66, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
+        /* line 62, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
         #wrapper-land.wrapper-copo #header-land .top-bar .top-bar-section .copo-menu .item-list.active > a {
           color: #39ccff; }
-        /* line 72, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
+        /* line 68, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
         #wrapper-land.wrapper-copo #header-land .top-bar .top-bar-section .copo-menu .item-list:hover > a {
           color: #39ccff; }
         @media only screen and (min-width: 0) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.063em) and (max-width: 61.25em) {
-          /* line 77, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
+          /* line 73, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
           #wrapper-land.wrapper-copo #header-land .top-bar .top-bar-section .copo-menu .item-list > a {
             padding-left: 0; } }
-        /* line 82, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
+        /* line 78, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
         #wrapper-land.wrapper-copo #header-land .top-bar .top-bar-section .copo-menu .item-list > a, #wrapper-land.wrapper-copo #header-land .top-bar .top-bar-section .copo-menu .item-list li > a {
           font-weight: 400;
           font-family: 'Ubuntu', sans-serif;
@@ -60211,41 +60236,41 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
           text-align: center;
           color: white; }
           @media only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em) {
-            /* line 82, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
+            /* line 78, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
             #wrapper-land.wrapper-copo #header-land .top-bar .top-bar-section .copo-menu .item-list > a, #wrapper-land.wrapper-copo #header-land .top-bar .top-bar-section .copo-menu .item-list li > a {
               letter-spacing: 1px;
               font-size: 0.8125rem; } }
         @media only screen and (min-width: 0) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.063em) and (max-width: 61.25em) {
-          /* line 95, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
+          /* line 91, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
           #wrapper-land.wrapper-copo #header-land .top-bar .top-bar-section .copo-menu .item-list .copo-menu-dropdown {
             background-color: rgba(0, 0, 0, 0.8);
             padding-top: 20px;
             height: 400px; } }
-        /* line 105, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
+        /* line 101, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
         #wrapper-land.wrapper-copo #header-land .top-bar .top-bar-section .copo-menu .item-list .copo-menu-dropdown .title.back > h5 > a {
           color: transparent;
           position: relative;
           width: 100%; }
-          /* line 111, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
+          /* line 107, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
           #wrapper-land.wrapper-copo #header-land .top-bar .top-bar-section .copo-menu .item-list .copo-menu-dropdown .title.back > h5 > a:before {
             content: "\F13D";
             color: #FFFFFF;
             position: absolute;
             left: 50%;
             margin-left: -9px; }
-        /* line 125, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
+        /* line 121, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
         #wrapper-land.wrapper-copo #header-land .top-bar .top-bar-section .copo-menu .item-list .copo-menu-dropdown > li:hover > a {
           background-color: rgba(0, 0, 0, 0.6); }
           @media only screen and (min-width: 0) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.063em) and (max-width: 61.25em) {
-            /* line 125, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
+            /* line 121, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
             #wrapper-land.wrapper-copo #header-land .top-bar .top-bar-section .copo-menu .item-list .copo-menu-dropdown > li:hover > a {
               color: #39CCFF; } }
-        /* line 134, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
+        /* line 130, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
         #wrapper-land.wrapper-copo #header-land .top-bar .top-bar-section .copo-menu .item-list .copo-menu-dropdown > li > a {
           text-transform: capitalize;
           line-height: 2.5; }
         @media only screen and (min-width: 61.3125em) {
-          /* line 95, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
+          /* line 91, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
           #wrapper-land.wrapper-copo #header-land .top-bar .top-bar-section .copo-menu .item-list .copo-menu-dropdown {
             background: rgba(0, 0, 0, 0.6);
             border: 1px solid #AAAAAA;
@@ -60255,138 +60280,103 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
             width: 200px;
             left: 50%;
             margin-left: -100px; } }
-      /* line 154, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
+      /* line 150, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
       #wrapper-land.wrapper-copo #header-land .top-bar .top-bar-section .dropdown {
         background: rgba(0, 0, 0, 0.5); }
-      /* line 158, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
+      /* line 154, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
       #wrapper-land.wrapper-copo #header-land .top-bar .top-bar-section .header-social {
         display: none; }
         @media only screen and (min-width: 75.0625em) {
-          /* line 158, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
+          /* line 154, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
           #wrapper-land.wrapper-copo #header-land .top-bar .top-bar-section .header-social {
             display: table-cell; } }
-        /* line 165, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
+        /* line 161, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
         #wrapper-land.wrapper-copo #header-land .top-bar .top-bar-section .header-social .header-social-share-icon {
           font-size: 1.125rem; }
-        /* line 169, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
+        /* line 165, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
         #wrapper-land.wrapper-copo #header-land .top-bar .top-bar-section .header-social .header-social-list {
           background: transparent; }
-          /* line 174, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
+          /* line 170, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
           #wrapper-land.wrapper-copo #header-land .top-bar .top-bar-section .header-social .header-social-list .item-social:hover .item-social-anchor {
             background: transparent; }
-            /* line 178, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
+            /* line 174, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
             #wrapper-land.wrapper-copo #header-land .top-bar .top-bar-section .header-social .header-social-list .item-social:hover .item-social-anchor .item-social-circle > i {
               color: #39CCFF; }
-          /* line 185, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
+          /* line 181, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
           #wrapper-land.wrapper-copo #header-land .top-bar .top-bar-section .header-social .header-social-list .item-social .item-social-anchor {
             padding: 0 0; }
-            /* line 188, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
+            /* line 184, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
             #wrapper-land.wrapper-copo #header-land .top-bar .top-bar-section .header-social .header-social-list .item-social .item-social-anchor .item-social-circle {
               background: transparent; }
-              /* line 191, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
+              /* line 187, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
               #wrapper-land.wrapper-copo #header-land .top-bar .top-bar-section .header-social .header-social-list .item-social .item-social-anchor .item-social-circle > i {
                 color: #CCCCCC; }
       @media only screen and (min-width: 75.0625em), only screen and (min-width: 40.063em) and (max-width: 61.25em), only screen and (max-width: 40em), only screen and (min-width: 0) and (max-width: 30em) {
-        /* line 200, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
+        /* line 196, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
         #wrapper-land.wrapper-copo #header-land .top-bar .top-bar-section .header-social-dropdown {
           display: none; } }
-      /* line 205, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
+      /* line 201, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
       #wrapper-land.wrapper-copo #header-land .top-bar .top-bar-section .header-social-dropdown .header-social-dropdown-list {
         margin-top: -15px;
         background: transparent; }
-        /* line 211, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
+        /* line 207, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
         #wrapper-land.wrapper-copo #header-land .top-bar .top-bar-section .header-social-dropdown .header-social-dropdown-list .item-social:hover .item-social-anchor {
           background: transparent; }
-          /* line 215, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
+          /* line 211, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
           #wrapper-land.wrapper-copo #header-land .top-bar .top-bar-section .header-social-dropdown .header-social-dropdown-list .item-social:hover .item-social-anchor .item-social-circle > i {
             color: #39CCFF; }
-        /* line 222, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
+        /* line 218, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
         #wrapper-land.wrapper-copo #header-land .top-bar .top-bar-section .header-social-dropdown .header-social-dropdown-list .item-social .item-social-anchor {
           padding: 0.25rem 0;
           line-height: 2px; }
-          /* line 226, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
+          /* line 222, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
           #wrapper-land.wrapper-copo #header-land .top-bar .top-bar-section .header-social-dropdown .header-social-dropdown-list .item-social .item-social-anchor .item-social-circle {
             background: transparent;
             display: block; }
-            /* line 230, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
+            /* line 226, ../../resources/assets/sass/landing/layout/sections/copo/_copo-header.scss */
             #wrapper-land.wrapper-copo #header-land .top-bar .top-bar-section .header-social-dropdown .header-social-dropdown-list .item-social .item-social-anchor .item-social-circle > i {
               color: #FFFFFF; }
 
-/* line 3, ../../resources/assets/sass/landing/layout/sections/copo/_copo-slider.scss */
-#wrapper-land.wrapper-copo .slick-slider-copo {
-  margin: 0;
-  overflow: hidden;
-  height: 59.375rem;
-  max-height: 59.375rem; }
-  @media only screen and (min-width: 64.0625em) and (max-width: 75em), only screen and (min-width: 61.3125em) and (max-width: 64em) {
-    /* line 3, ../../resources/assets/sass/landing/layout/sections/copo/_copo-slider.scss */
-    #wrapper-land.wrapper-copo .slick-slider-copo {
-      height: 48.4375rem;
-      max-height: 48.4375rem; } }
-  @media only screen and (min-width: 0) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.063em) and (max-width: 61.25em) {
-    /* line 3, ../../resources/assets/sass/landing/layout/sections/copo/_copo-slider.scss */
-    #wrapper-land.wrapper-copo .slick-slider-copo {
-      height: 37.5rem;
-      max-height: 37.5rem; } }
-  /* line 19, ../../resources/assets/sass/landing/layout/sections/copo/_copo-slider.scss */
-  #wrapper-land.wrapper-copo .slick-slider-copo .slick-slide, #wrapper-land.wrapper-copo .slick-slider-copo .wrap-img-slider {
-    position: relative;
-    width: 100%;
-    height: 59.375rem;
-    overflow: hidden; }
-    @media only screen and (min-width: 64.0625em) and (max-width: 75em), only screen and (min-width: 61.3125em) and (max-width: 64em) {
-      /* line 19, ../../resources/assets/sass/landing/layout/sections/copo/_copo-slider.scss */
-      #wrapper-land.wrapper-copo .slick-slider-copo .slick-slide, #wrapper-land.wrapper-copo .slick-slider-copo .wrap-img-slider {
-        max-height: 48.4375rem; } }
-    @media only screen and (min-width: 0) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.063em) and (max-width: 61.25em) {
-      /* line 19, ../../resources/assets/sass/landing/layout/sections/copo/_copo-slider.scss */
-      #wrapper-land.wrapper-copo .slick-slider-copo .slick-slide, #wrapper-land.wrapper-copo .slick-slider-copo .wrap-img-slider {
-        height: 37.5rem; } }
-    /* line 33, ../../resources/assets/sass/landing/layout/sections/copo/_copo-slider.scss */
-    #wrapper-land.wrapper-copo .slick-slider-copo .slick-slide:before, #wrapper-land.wrapper-copo .slick-slider-copo .wrap-img-slider:before {
-      content: '';
-      display: block;
-      padding-left: 100%; }
-    /* line 39, ../../resources/assets/sass/landing/layout/sections/copo/_copo-slider.scss */
-    #wrapper-land.wrapper-copo .slick-slider-copo .slick-slide .slider-img, #wrapper-land.wrapper-copo .slick-slider-copo .wrap-img-slider .slider-img {
-      width: auto;
-      min-width: 100%; }
-    /* line 44, ../../resources/assets/sass/landing/layout/sections/copo/_copo-slider.scss */
-    #wrapper-land.wrapper-copo .slick-slider-copo .slick-slide img, #wrapper-land.wrapper-copo .slick-slider-copo .wrap-img-slider img {
-      position: relative;
-      max-width: none;
-      min-height: auto;
-      width: 100%;
-      height: auto;
-      bottom: -30%;
-      left: auto;
-      top: auto;
-      margin: 0 auto;
-      -moz-transform: translate(0, -30%);
-      -ms-transform: translate(0, -30%);
-      -webkit-transform: translate(0, -30%);
-      transform: translate(0, -30%); }
-    /* line 57, ../../resources/assets/sass/landing/layout/sections/copo/_copo-slider.scss */
-    #wrapper-land.wrapper-copo .slick-slider-copo .slick-slide .slick-slider-content, #wrapper-land.wrapper-copo .slick-slider-copo .wrap-img-slider .slick-slider-content {
-      position: absolute;
-      top: 130px;
-      width: 100%;
-      height: 820px; }
-      @media only screen and (min-width: 64.0625em) and (max-width: 75em), only screen and (min-width: 61.3125em) and (max-width: 64em) {
-        /* line 57, ../../resources/assets/sass/landing/layout/sections/copo/_copo-slider.scss */
-        #wrapper-land.wrapper-copo .slick-slider-copo .slick-slide .slick-slider-content, #wrapper-land.wrapper-copo .slick-slider-copo .wrap-img-slider .slick-slider-content {
-          max-height: 40.875rem;
-          top: 121px; } }
-      @media only screen and (min-width: 0) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.063em) and (max-width: 61.25em) {
-        /* line 57, ../../resources/assets/sass/landing/layout/sections/copo/_copo-slider.scss */
-        #wrapper-land.wrapper-copo .slick-slider-copo .slick-slide .slick-slider-content, #wrapper-land.wrapper-copo .slick-slider-copo .wrap-img-slider .slick-slider-content {
-          height: 29.375rem;
-          top: 81px; } }
-      /* line 73, ../../resources/assets/sass/landing/layout/sections/copo/_copo-slider.scss */
-      #wrapper-land.wrapper-copo .slick-slider-copo .slick-slide .slick-slider-content > .row, #wrapper-land.wrapper-copo .slick-slider-copo .wrap-img-slider .slick-slider-content > .row {
+/* line 2, ../../resources/assets/sass/landing/layout/sections/copo/_copo-slider.scss */
+#wrapper-land.wrapper-copo #copo-slider {
+  height: 100%; }
+  /* line 5, ../../resources/assets/sass/landing/layout/sections/copo/_copo-slider.scss */
+  #wrapper-land.wrapper-copo #copo-slider .slider-img {
+    height: 100%;
+    width: auto;
+    min-height: 1080px;
+    min-width: 1920px;
+    left: 50%;
+    top: 50%;
+    position: absolute;
+    -moz-transform: translate(-50%, -50%);
+    -ms-transform: translate(-50%, -50%);
+    -webkit-transform: translate(-50%, -50%);
+    transform: translate(-50%, -50%); }
+  /* line 18, ../../resources/assets/sass/landing/layout/sections/copo/_copo-slider.scss */
+  #wrapper-land.wrapper-copo #copo-slider .slick-slider-copo {
+    height: 100%;
+    margin: 0; }
+    /* line 22, ../../resources/assets/sass/landing/layout/sections/copo/_copo-slider.scss */
+    #wrapper-land.wrapper-copo #copo-slider .slick-slider-copo .slick-list {
+      height: 100%; }
+      /* line 25, ../../resources/assets/sass/landing/layout/sections/copo/_copo-slider.scss */
+      #wrapper-land.wrapper-copo #copo-slider .slick-slider-copo .slick-list .slick-track {
         height: 100%; }
-      /* line 79, ../../resources/assets/sass/landing/layout/sections/copo/_copo-slider.scss */
-      #wrapper-land.wrapper-copo .slick-slider-copo .slick-slide .slick-slider-content .slider-content .slick-title-1, #wrapper-land.wrapper-copo .slick-slider-copo .wrap-img-slider .slick-slider-content .slider-content .slick-title-1 {
+    /* line 30, ../../resources/assets/sass/landing/layout/sections/copo/_copo-slider.scss */
+    #wrapper-land.wrapper-copo #copo-slider .slick-slider-copo .wrap-img-slider {
+      height: 100%; }
+    /* line 34, ../../resources/assets/sass/landing/layout/sections/copo/_copo-slider.scss */
+    #wrapper-land.wrapper-copo #copo-slider .slick-slider-copo .slick-slider-content {
+      position: absolute;
+      top: 0x;
+      width: 100%;
+      height: 100%; }
+      /* line 40, ../../resources/assets/sass/landing/layout/sections/copo/_copo-slider.scss */
+      #wrapper-land.wrapper-copo #copo-slider .slick-slider-copo .slick-slider-content > .row {
+        height: 100%; }
+      /* line 46, ../../resources/assets/sass/landing/layout/sections/copo/_copo-slider.scss */
+      #wrapper-land.wrapper-copo #copo-slider .slick-slider-copo .slick-slider-content .slider-content .slick-title-1 {
         color: #FFFFFF;
         font-size: 7.1875rem;
         text-align: center;
@@ -60396,8 +60386,8 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
         letter-spacing: 22px;
         font-weight: 500;
         font-family: 'Ubuntu', sans-serif; }
-        /* line 90, ../../resources/assets/sass/landing/layout/sections/copo/_copo-slider.scss */
-        #wrapper-land.wrapper-copo .slick-slider-copo .slick-slide .slick-slider-content .slider-content .slick-title-1:after, #wrapper-land.wrapper-copo .slick-slider-copo .wrap-img-slider .slick-slider-content .slider-content .slick-title-1:after {
+        /* line 57, ../../resources/assets/sass/landing/layout/sections/copo/_copo-slider.scss */
+        #wrapper-land.wrapper-copo #copo-slider .slick-slider-copo .slick-slider-content .slider-content .slick-title-1:after {
           background-color: #FFFFFF;
           content: "";
           display: block;
@@ -60408,24 +60398,24 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
           width: 50px;
           bottom: 0; }
         @media only screen and (max-width: 40em), only screen and (min-width: 40.063em) and (max-width: 61.25em) {
-          /* line 79, ../../resources/assets/sass/landing/layout/sections/copo/_copo-slider.scss */
-          #wrapper-land.wrapper-copo .slick-slider-copo .slick-slide .slick-slider-content .slider-content .slick-title-1, #wrapper-land.wrapper-copo .slick-slider-copo .wrap-img-slider .slick-slider-content .slider-content .slick-title-1 {
+          /* line 46, ../../resources/assets/sass/landing/layout/sections/copo/_copo-slider.scss */
+          #wrapper-land.wrapper-copo #copo-slider .slick-slider-copo .slick-slider-content .slider-content .slick-title-1 {
             font-size: 3rem;
             line-height: 1.1;
             margin-bottom: 27px; } }
         @media only screen and (min-width: 0) and (max-width: 30em) {
-          /* line 79, ../../resources/assets/sass/landing/layout/sections/copo/_copo-slider.scss */
-          #wrapper-land.wrapper-copo .slick-slider-copo .slick-slide .slick-slider-content .slider-content .slick-title-1, #wrapper-land.wrapper-copo .slick-slider-copo .wrap-img-slider .slick-slider-content .slider-content .slick-title-1 {
+          /* line 46, ../../resources/assets/sass/landing/layout/sections/copo/_copo-slider.scss */
+          #wrapper-land.wrapper-copo #copo-slider .slick-slider-copo .slick-slider-content .slider-content .slick-title-1 {
             font-size: 2rem;
             letter-spacing: 10px; } }
         @media only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em) {
-          /* line 79, ../../resources/assets/sass/landing/layout/sections/copo/_copo-slider.scss */
-          #wrapper-land.wrapper-copo .slick-slider-copo .slick-slide .slick-slider-content .slider-content .slick-title-1, #wrapper-land.wrapper-copo .slick-slider-copo .wrap-img-slider .slick-slider-content .slider-content .slick-title-1 {
+          /* line 46, ../../resources/assets/sass/landing/layout/sections/copo/_copo-slider.scss */
+          #wrapper-land.wrapper-copo #copo-slider .slick-slider-copo .slick-slider-content .slider-content .slick-title-1 {
             font-size: 4.375rem;
             line-height: 1.2;
             padding-bottom: 2.8125rem; } }
-      /* line 121, ../../resources/assets/sass/landing/layout/sections/copo/_copo-slider.scss */
-      #wrapper-land.wrapper-copo .slick-slider-copo .slick-slide .slick-slider-content .slider-content .slick-title-2, #wrapper-land.wrapper-copo .slick-slider-copo .wrap-img-slider .slick-slider-content .slider-content .slick-title-2 {
+      /* line 87, ../../resources/assets/sass/landing/layout/sections/copo/_copo-slider.scss */
+      #wrapper-land.wrapper-copo #copo-slider .slick-slider-copo .slick-slider-content .slider-content .slick-title-2 {
         color: #FFFFFF;
         font-size: 1.75rem;
         line-height: 1.3;
@@ -60433,126 +60423,96 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
         font-weight: 400;
         font-family: 'Ubuntu', sans-serif; }
         @media only screen and (min-width: 0) and (max-width: 30em) {
-          /* line 121, ../../resources/assets/sass/landing/layout/sections/copo/_copo-slider.scss */
-          #wrapper-land.wrapper-copo .slick-slider-copo .slick-slide .slick-slider-content .slider-content .slick-title-2, #wrapper-land.wrapper-copo .slick-slider-copo .wrap-img-slider .slick-slider-content .slider-content .slick-title-2 {
+          /* line 87, ../../resources/assets/sass/landing/layout/sections/copo/_copo-slider.scss */
+          #wrapper-land.wrapper-copo #copo-slider .slick-slider-copo .slick-slider-content .slider-content .slick-title-2 {
             font-size: 1rem; } }
         @media only screen and (max-width: 40em), only screen and (min-width: 40.063em) and (max-width: 61.25em) {
-          /* line 121, ../../resources/assets/sass/landing/layout/sections/copo/_copo-slider.scss */
-          #wrapper-land.wrapper-copo .slick-slider-copo .slick-slide .slick-slider-content .slider-content .slick-title-2, #wrapper-land.wrapper-copo .slick-slider-copo .wrap-img-slider .slick-slider-content .slider-content .slick-title-2 {
+          /* line 87, ../../resources/assets/sass/landing/layout/sections/copo/_copo-slider.scss */
+          #wrapper-land.wrapper-copo #copo-slider .slick-slider-copo .slick-slider-content .slider-content .slick-title-2 {
             font-size: 1.125rem;
             line-height: 1.2;
             margin-bottom: 20px; } }
         @media only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em) {
-          /* line 121, ../../resources/assets/sass/landing/layout/sections/copo/_copo-slider.scss */
-          #wrapper-land.wrapper-copo .slick-slider-copo .slick-slide .slick-slider-content .slider-content .slick-title-2, #wrapper-land.wrapper-copo .slick-slider-copo .wrap-img-slider .slick-slider-content .slider-content .slick-title-2 {
+          /* line 87, ../../resources/assets/sass/landing/layout/sections/copo/_copo-slider.scss */
+          #wrapper-land.wrapper-copo #copo-slider .slick-slider-copo .slick-slider-content .slider-content .slick-title-2 {
             font-size: 1.375rem;
             line-height: 1.2; } }
-  /* line 148, ../../resources/assets/sass/landing/layout/sections/copo/_copo-slider.scss */
-  #wrapper-land.wrapper-copo .slick-slider-copo .slick-prev, #wrapper-land.wrapper-copo .slick-slider-copo .slick-next {
-    cursor: pointer;
-    font-size: 2rem;
-    overflow: hidden;
-    width: 33px;
-    height: 48px;
-    margin-top: 24px; }
-  /* line 157, ../../resources/assets/sass/landing/layout/sections/copo/_copo-slider.scss */
-  #wrapper-land.wrapper-copo .slick-slider-copo .slick-prev {
-    left: 16%;
-    padding-right: 0.25rem; }
-    /* line 161, ../../resources/assets/sass/landing/layout/sections/copo/_copo-slider.scss */
-    #wrapper-land.wrapper-copo .slick-slider-copo .slick-prev:before {
-      content: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/copo-landing-arrow-prev.png"); }
-  /* line 166, ../../resources/assets/sass/landing/layout/sections/copo/_copo-slider.scss */
-  #wrapper-land.wrapper-copo .slick-slider-copo .slick-next {
-    right: 16%;
-    padding-left: 0.25rem; }
-    /* line 170, ../../resources/assets/sass/landing/layout/sections/copo/_copo-slider.scss */
-    #wrapper-land.wrapper-copo .slick-slider-copo .slick-next:before {
-      content: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/copo-landing-arrow-next.png"); }
-  /* line 175, ../../resources/assets/sass/landing/layout/sections/copo/_copo-slider.scss */
-  #wrapper-land.wrapper-copo .slick-slider-copo .slick-dots {
-    bottom: 100px; }
-    /* line 178, ../../resources/assets/sass/landing/layout/sections/copo/_copo-slider.scss */
-    #wrapper-land.wrapper-copo .slick-slider-copo .slick-dots li {
-      width: 8px;
-      height: 8px;
-      margin-right: 0.9375rem; }
-      /* line 183, ../../resources/assets/sass/landing/layout/sections/copo/_copo-slider.scss */
-      #wrapper-land.wrapper-copo .slick-slider-copo .slick-dots li button {
-        border-radius: 5px;
-        background-color: rgba(255, 255, 255, 0.3);
-        width: 6px;
-        height: 6px; }
-        /* line 190, ../../resources/assets/sass/landing/layout/sections/copo/_copo-slider.scss */
-        #wrapper-land.wrapper-copo .slick-slider-copo .slick-dots li button:before {
-          content: none; }
-      /* line 196, ../../resources/assets/sass/landing/layout/sections/copo/_copo-slider.scss */
-      #wrapper-land.wrapper-copo .slick-slider-copo .slick-dots li.slick-active button {
-        background-color: #FFFFFF;
-        border: 0;
-        -webkit-box-shadow: 0px 0px 14px 0px white;
-        -moz-box-shadow: 0px 0px 14px 0px white;
-        box-shadow: 0px 0px 14px 0px white; }
-  @media only screen and (min-width: 0) and (max-width: 30em), only screen and (max-width: 40em) {
-    /* line 210, ../../resources/assets/sass/landing/layout/sections/copo/_copo-slider.scss */
-    #wrapper-land.wrapper-copo .slick-slider-copo .slick-slide img {
-      position: relative;
-      width: auto;
-      max-width: none;
-      min-width: 100%;
-      height: 100%;
-      top: 0;
-      left: auto;
-      right: -50%;
-      margin: 0 auto;
-      -moz-transform: translate(-50%, 0);
-      -ms-transform: translate(-50%, 0);
-      -webkit-transform: translate(-50%, 0);
-      transform: translate(-50%, 0); } }
+    /* line 113, ../../resources/assets/sass/landing/layout/sections/copo/_copo-slider.scss */
+    #wrapper-land.wrapper-copo #copo-slider .slick-slider-copo .slick-dots {
+      bottom: 100px; }
+      /* line 116, ../../resources/assets/sass/landing/layout/sections/copo/_copo-slider.scss */
+      #wrapper-land.wrapper-copo #copo-slider .slick-slider-copo .slick-dots li {
+        width: 8px;
+        height: 8px;
+        margin-right: 0.9375rem; }
+        /* line 121, ../../resources/assets/sass/landing/layout/sections/copo/_copo-slider.scss */
+        #wrapper-land.wrapper-copo #copo-slider .slick-slider-copo .slick-dots li button {
+          border-radius: 5px;
+          background-color: rgba(255, 255, 255, 0.3);
+          width: 6px;
+          height: 6px; }
+          /* line 128, ../../resources/assets/sass/landing/layout/sections/copo/_copo-slider.scss */
+          #wrapper-land.wrapper-copo #copo-slider .slick-slider-copo .slick-dots li button:before {
+            content: none; }
+        /* line 134, ../../resources/assets/sass/landing/layout/sections/copo/_copo-slider.scss */
+        #wrapper-land.wrapper-copo #copo-slider .slick-slider-copo .slick-dots li.slick-active button {
+          background-color: #FFFFFF;
+          border: 0;
+          -moz-box-shadow: 0px 0px 14px #FFFFFF;
+          -webkit-box-shadow: 0px 0px 14px #FFFFFF;
+          box-shadow: 0px 0px 14px #FFFFFF; }
 
-/* line 4, ../../resources/assets/sass/landing/layout/sections/copo/_copo-practice-areas.scss */
-#wrapper-land.wrapper-copo #main-land #copo-practice-areas .practice-areas-rows:nth-child(odd) {
-  background-color: #FBFBFB; }
-/* line 8, ../../resources/assets/sass/landing/layout/sections/copo/_copo-practice-areas.scss */
-#wrapper-land.wrapper-copo #main-land #copo-practice-areas .practice-areas-rows .practice-areas-text-box {
-  margin: 4.375rem 0 0 0; }
-  @media only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 40.063em) and (max-width: 61.25em) {
-    /* line 8, ../../resources/assets/sass/landing/layout/sections/copo/_copo-practice-areas.scss */
-    #wrapper-land.wrapper-copo #main-land #copo-practice-areas .practice-areas-rows .practice-areas-text-box {
-      margin: 1.875rem 0 0 0; } }
-  @media only screen and (max-width: 40em), only screen and (min-width: 0) and (max-width: 30em) {
-    /* line 8, ../../resources/assets/sass/landing/layout/sections/copo/_copo-practice-areas.scss */
-    #wrapper-land.wrapper-copo #main-land #copo-practice-areas .practice-areas-rows .practice-areas-text-box {
-      margin: 0; } }
-  /* line 19, ../../resources/assets/sass/landing/layout/sections/copo/_copo-practice-areas.scss */
-  #wrapper-land.wrapper-copo #main-land #copo-practice-areas .practice-areas-rows .practice-areas-text-box .practice-areas-title {
+/* line 3, ../../resources/assets/sass/landing/layout/sections/copo/_copo-practice-areas.scss */
+#wrapper-land.wrapper-copo #main-land #copo-practice-areas .practice-areas-rows {
+  padding: 2.5rem; }
+  /* line 4, ../../resources/assets/sass/landing/layout/sections/copo/_copo-practice-areas.scss */
+  #wrapper-land.wrapper-copo #main-land #copo-practice-areas .practice-areas-rows:nth-child(odd) {
+    background-color: #FBFBFB; }
+  @media only screen and (min-width: 75.0625em) {
+    /* line 3, ../../resources/assets/sass/landing/layout/sections/copo/_copo-practice-areas.scss */
+    #wrapper-land.wrapper-copo #main-land #copo-practice-areas .practice-areas-rows {
+      padding-left: 0;
+      padding-right: 0; } }
+  /* line 15, ../../resources/assets/sass/landing/layout/sections/copo/_copo-practice-areas.scss */
+  #wrapper-land.wrapper-copo #main-land #copo-practice-areas .practice-areas-rows .practice-areas-text-box {
+    margin: 4.375rem 0 0 0; }
+    @media only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 40.063em) and (max-width: 61.25em) {
+      /* line 15, ../../resources/assets/sass/landing/layout/sections/copo/_copo-practice-areas.scss */
+      #wrapper-land.wrapper-copo #main-land #copo-practice-areas .practice-areas-rows .practice-areas-text-box {
+        margin: 1.875rem 0 0 0; } }
+    @media only screen and (max-width: 40em), only screen and (min-width: 0) and (max-width: 30em) {
+      /* line 15, ../../resources/assets/sass/landing/layout/sections/copo/_copo-practice-areas.scss */
+      #wrapper-land.wrapper-copo #main-land #copo-practice-areas .practice-areas-rows .practice-areas-text-box {
+        margin: 0; } }
+    /* line 26, ../../resources/assets/sass/landing/layout/sections/copo/_copo-practice-areas.scss */
+    #wrapper-land.wrapper-copo #main-land #copo-practice-areas .practice-areas-rows .practice-areas-text-box .practice-areas-title {
+      font-weight: 400;
+      font-family: 'Ubuntu', sans-serif;
+      margin-bottom: 2.1875rem; }
+    /* line 33, ../../resources/assets/sass/landing/layout/sections/copo/_copo-practice-areas.scss */
+    #wrapper-land.wrapper-copo #main-land #copo-practice-areas .practice-areas-rows .practice-areas-text-box .practice-areas-text {
+      font-weight: 300;
+      font-family: 'Ubuntu', sans-serif; }
+      @media only screen and (min-width: 40.063em) and (max-width: 61.25em), only screen and (max-width: 40em), only screen and (min-width: 0) and (max-width: 30em) {
+        /* line 33, ../../resources/assets/sass/landing/layout/sections/copo/_copo-practice-areas.scss */
+        #wrapper-land.wrapper-copo #main-land #copo-practice-areas .practice-areas-rows .practice-areas-text-box .practice-areas-text {
+          font-size: 0.875rem; } }
+      /* line 41, ../../resources/assets/sass/landing/layout/sections/copo/_copo-practice-areas.scss */
+      #wrapper-land.wrapper-copo #main-land #copo-practice-areas .practice-areas-rows .practice-areas-text-box .practice-areas-text .selectrain {
+        color: #37d146; }
+  /* line 49, ../../resources/assets/sass/landing/layout/sections/copo/_copo-practice-areas.scss */
+  #wrapper-land.wrapper-copo #main-land #copo-practice-areas .practice-areas-rows .copo-practice-areas-button {
     font-weight: 400;
     font-family: 'Ubuntu', sans-serif;
-    margin-bottom: 2.1875rem; }
-  /* line 26, ../../resources/assets/sass/landing/layout/sections/copo/_copo-practice-areas.scss */
-  #wrapper-land.wrapper-copo #main-land #copo-practice-areas .practice-areas-rows .practice-areas-text-box .practice-areas-text {
-    font-weight: 300;
-    font-family: 'Ubuntu', sans-serif; }
+    background-color: #39CCFF;
+    margin-top: 0.625rem; }
     @media only screen and (min-width: 40.063em) and (max-width: 61.25em), only screen and (max-width: 40em), only screen and (min-width: 0) and (max-width: 30em) {
-      /* line 26, ../../resources/assets/sass/landing/layout/sections/copo/_copo-practice-areas.scss */
-      #wrapper-land.wrapper-copo #main-land #copo-practice-areas .practice-areas-rows .practice-areas-text-box .practice-areas-text {
-        font-size: 0.875rem; } }
-    /* line 34, ../../resources/assets/sass/landing/layout/sections/copo/_copo-practice-areas.scss */
-    #wrapper-land.wrapper-copo #main-land #copo-practice-areas .practice-areas-rows .practice-areas-text-box .practice-areas-text .selectrain {
-      color: #37d146; }
-/* line 42, ../../resources/assets/sass/landing/layout/sections/copo/_copo-practice-areas.scss */
-#wrapper-land.wrapper-copo #main-land #copo-practice-areas .practice-areas-rows .copo-practice-areas-button {
-  font-weight: 400;
-  font-family: 'Ubuntu', sans-serif;
-  background-color: #39CCFF;
-  margin-top: 0.625rem; }
-  @media only screen and (min-width: 40.063em) and (max-width: 61.25em), only screen and (max-width: 40em), only screen and (min-width: 0) and (max-width: 30em) {
-    /* line 42, ../../resources/assets/sass/landing/layout/sections/copo/_copo-practice-areas.scss */
-    #wrapper-land.wrapper-copo #main-land #copo-practice-areas .practice-areas-rows .copo-practice-areas-button {
-      text-align: center; } }
-  /* line 52, ../../resources/assets/sass/landing/layout/sections/copo/_copo-practice-areas.scss */
-  #wrapper-land.wrapper-copo #main-land #copo-practice-areas .practice-areas-rows .copo-practice-areas-button:hover {
-    color: #FFFFFF; }
+      /* line 49, ../../resources/assets/sass/landing/layout/sections/copo/_copo-practice-areas.scss */
+      #wrapper-land.wrapper-copo #main-land #copo-practice-areas .practice-areas-rows .copo-practice-areas-button {
+        text-align: center; } }
+    /* line 59, ../../resources/assets/sass/landing/layout/sections/copo/_copo-practice-areas.scss */
+    #wrapper-land.wrapper-copo #main-land #copo-practice-areas .practice-areas-rows .copo-practice-areas-button:hover {
+      color: #FFFFFF; }
 
 /* line 4, ../../resources/assets/sass/landing/layout/sections/copo/_copo-services.scss */
 #wrapper-land.wrapper-copo #main-land #copo-services .services-box {
@@ -60740,76 +60700,85 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
 #wrapper-land.wrapper-copo #main-land #copo-study-cases .copo-study-cases-subtitle {
   font-weight: 400;
   font-family: 'Ubuntu', sans-serif; }
-/* line 10, ../../resources/assets/sass/landing/layout/sections/copo/_copo-study-cases.scss */
-#wrapper-land.wrapper-copo #main-land #copo-study-cases .study-cases-anchor .study-cases-box {
-  -moz-border-radius: 4px;
-  -webkit-border-radius: 4px;
-  border-radius: 4px;
+/* line 14, ../../resources/assets/sass/landing/layout/sections/copo/_copo-study-cases.scss */
+#wrapper-land.wrapper-copo #main-land #copo-study-cases .study-cases-box:hover .study-cases-anchor > img {
+  transform: scale(1.1); }
+/* line 20, ../../resources/assets/sass/landing/layout/sections/copo/_copo-study-cases.scss */
+#wrapper-land.wrapper-copo #main-land #copo-study-cases .study-cases-box .study-cases-anchor {
+  display: block;
+  -moz-border-radius: 5px;
+  -webkit-border-radius: 5px;
+  border-radius: 5px;
   margin-bottom: 30px;
   overflow: hidden;
   position: relative; }
   @media only screen and (min-width: 0) and (max-width: 30em), only screen and (max-width: 40em) {
-    /* line 10, ../../resources/assets/sass/landing/layout/sections/copo/_copo-study-cases.scss */
-    #wrapper-land.wrapper-copo #main-land #copo-study-cases .study-cases-anchor .study-cases-box {
+    /* line 20, ../../resources/assets/sass/landing/layout/sections/copo/_copo-study-cases.scss */
+    #wrapper-land.wrapper-copo #main-land #copo-study-cases .study-cases-box .study-cases-anchor {
       margin-bottom: 15px; } }
-  /* line 20, ../../resources/assets/sass/landing/layout/sections/copo/_copo-study-cases.scss */
-  #wrapper-land.wrapper-copo #main-land #copo-study-cases .study-cases-anchor .study-cases-box > img {
+  /* line 31, ../../resources/assets/sass/landing/layout/sections/copo/_copo-study-cases.scss */
+  #wrapper-land.wrapper-copo #main-land #copo-study-cases .study-cases-box .study-cases-anchor > img {
     width: 100%;
     height: auto;
     min-height: auto;
-    display: none; }
+    display: none;
+    -moz-transition: all 300ms ease-in-out;
+    -o-transition: all 300ms ease-in-out;
+    -webkit-transition: all 300ms ease-in-out;
+    transition: all 300ms ease-in-out; }
     @media only screen and (min-width: 0) and (max-width: 30em), only screen and (max-width: 40em) {
-      /* line 20, ../../resources/assets/sass/landing/layout/sections/copo/_copo-study-cases.scss */
-      #wrapper-land.wrapper-copo #main-land #copo-study-cases .study-cases-anchor .study-cases-box > img {
+      /* line 31, ../../resources/assets/sass/landing/layout/sections/copo/_copo-study-cases.scss */
+      #wrapper-land.wrapper-copo #main-land #copo-study-cases .study-cases-box .study-cases-anchor > img {
         height: 100%;
         min-width: 980px;
         margin-left: -50%; } }
   @media only screen and (min-width: 61.3125em) {
-    /* line 33, ../../resources/assets/sass/landing/layout/sections/copo/_copo-study-cases.scss */
-    #wrapper-land.wrapper-copo #main-land #copo-study-cases .study-cases-anchor .study-cases-box .study-cases-mediumup-img {
+    /* line 45, ../../resources/assets/sass/landing/layout/sections/copo/_copo-study-cases.scss */
+    #wrapper-land.wrapper-copo #main-land #copo-study-cases .study-cases-box .study-cases-anchor .study-cases-mediumup-img {
       display: block; } }
   @media only screen and (min-width: 0) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.063em) and (max-width: 61.25em) {
-    /* line 40, ../../resources/assets/sass/landing/layout/sections/copo/_copo-study-cases.scss */
-    #wrapper-land.wrapper-copo #main-land #copo-study-cases .study-cases-anchor .study-cases-box .study-cases-mobileup-img {
+    /* line 52, ../../resources/assets/sass/landing/layout/sections/copo/_copo-study-cases.scss */
+    #wrapper-land.wrapper-copo #main-land #copo-study-cases .study-cases-box .study-cases-anchor .study-cases-mobileup-img {
       display: block; } }
-  /* line 46, ../../resources/assets/sass/landing/layout/sections/copo/_copo-study-cases.scss */
-  #wrapper-land.wrapper-copo #main-land #copo-study-cases .study-cases-anchor .study-cases-box .inner-content-box {
+  /* line 58, ../../resources/assets/sass/landing/layout/sections/copo/_copo-study-cases.scss */
+  #wrapper-land.wrapper-copo #main-land #copo-study-cases .study-cases-box .study-cases-anchor .inner-content-box {
     width: 100%;
     height: 100%;
     position: absolute;
     top: 0;
-    background: -moz-linear-gradient(top, transparent 0%, rgba(0, 0, 0, 0.8) 100%);
-    /* FF3.6-15 */
-    background: -webkit-linear-gradient(top, transparent 0%, rgba(0, 0, 0, 0.8) 100%);
-    /* Chrome10-25,Safari5.1-6 */
-    background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.8) 100%);
-    /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
-    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#cc000000', endColorstr='#99000000',GradientType=0 );
-    /* IE6-9 */ }
-    /* line 57, ../../resources/assets/sass/landing/layout/sections/copo/_copo-study-cases.scss */
-    #wrapper-land.wrapper-copo #main-land #copo-study-cases .study-cases-anchor .study-cases-box .inner-content-box .inner-text-box {
+    background-image: -webkit-linear-gradient(top, transparent 0%, rgba(0, 0, 0, 0.6) 99%);
+    background-image: -moz-linear-gradient(top, transparent 0%, rgba(0, 0, 0, 0.6) 99%);
+    background-image: -ms-linear-gradient(top, transparent 0%, rgba(0, 0, 0, 0.6) 99%);
+    background-image: -o-linear-gradient(top, transparent 0%, rgba(0, 0, 0, 0.6) 99%);
+    background-image: linear-gradient(to bottom top, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.6) 99%);
+    filter: progid:DXImageTransform.Microsoft.gradient(startColorStr='transparent', endColorStr='rgba(0, 0, 0, 0.6)', GradientType=0);
+    -moz-border-radius: 4px;
+    -webkit-border-radius: 4px;
+    border-radius: 4px; }
+    /* line 66, ../../resources/assets/sass/landing/layout/sections/copo/_copo-study-cases.scss */
+    #wrapper-land.wrapper-copo #main-land #copo-study-cases .study-cases-box .study-cases-anchor .inner-content-box .inner-text-box {
       padding: 2rem;
       position: absolute;
       bottom: 0; }
       @media only screen and (min-width: 0) and (max-width: 30em), only screen and (max-width: 40em) {
-        /* line 57, ../../resources/assets/sass/landing/layout/sections/copo/_copo-study-cases.scss */
-        #wrapper-land.wrapper-copo #main-land #copo-study-cases .study-cases-anchor .study-cases-box .inner-content-box .inner-text-box {
+        /* line 66, ../../resources/assets/sass/landing/layout/sections/copo/_copo-study-cases.scss */
+        #wrapper-land.wrapper-copo #main-land #copo-study-cases .study-cases-box .study-cases-anchor .inner-content-box .inner-text-box {
           padding: 0 0 0.9375rem 0.9375rem; } }
-      /* line 66, ../../resources/assets/sass/landing/layout/sections/copo/_copo-study-cases.scss */
-      #wrapper-land.wrapper-copo #main-land #copo-study-cases .study-cases-anchor .study-cases-box .inner-content-box .inner-text-box .study-cases-company {
+      /* line 75, ../../resources/assets/sass/landing/layout/sections/copo/_copo-study-cases.scss */
+      #wrapper-land.wrapper-copo #main-land #copo-study-cases .study-cases-box .study-cases-anchor .inner-content-box .inner-text-box .study-cases-company {
         font-weight: 500;
         font-family: 'Ubuntu', sans-serif; }
         @media only screen and (min-width: 0) and (max-width: 30em), only screen and (max-width: 40em) {
-          /* line 66, ../../resources/assets/sass/landing/layout/sections/copo/_copo-study-cases.scss */
-          #wrapper-land.wrapper-copo #main-land #copo-study-cases .study-cases-anchor .study-cases-box .inner-content-box .inner-text-box .study-cases-company {
+          /* line 75, ../../resources/assets/sass/landing/layout/sections/copo/_copo-study-cases.scss */
+          #wrapper-land.wrapper-copo #main-land #copo-study-cases .study-cases-box .study-cases-anchor .inner-content-box .inner-text-box .study-cases-company {
             font-size: 1.125rem; } }
-      /* line 75, ../../resources/assets/sass/landing/layout/sections/copo/_copo-study-cases.scss */
-      #wrapper-land.wrapper-copo #main-land #copo-study-cases .study-cases-anchor .study-cases-box .inner-content-box .inner-text-box .study-cases-company-program {
+      /* line 84, ../../resources/assets/sass/landing/layout/sections/copo/_copo-study-cases.scss */
+      #wrapper-land.wrapper-copo #main-land #copo-study-cases .study-cases-box .study-cases-anchor .inner-content-box .inner-text-box .study-cases-company-program {
         font-weight: 300;
         font-family: 'Ubuntu', sans-serif; }
         @media only screen and (min-width: 0) and (max-width: 30em), only screen and (max-width: 40em) {
-          /* line 75, ../../resources/assets/sass/landing/layout/sections/copo/_copo-study-cases.scss */
-          #wrapper-land.wrapper-copo #main-land #copo-study-cases .study-cases-anchor .study-cases-box .inner-content-box .inner-text-box .study-cases-company-program {
+          /* line 84, ../../resources/assets/sass/landing/layout/sections/copo/_copo-study-cases.scss */
+          #wrapper-land.wrapper-copo #main-land #copo-study-cases .study-cases-box .study-cases-anchor .inner-content-box .inner-text-box .study-cases-company-program {
             font-size: 1rem; } }
 
 /* line 3, ../../resources/assets/sass/landing/layout/sections/copo/_copo-contact.scss */
@@ -71064,14 +71033,17 @@ ul.drop-opt-create, ul.drop-opt-md {
   */ }
   /* line 10, ../../resources/assets/sass/landing/themes/copo/_copo-main.scss */
   #wrapper-land.wrapper-copo .section-land .title-section-land {
-    color: #000000;
     font-weight: 300;
     font-family: 'Ubuntu', sans-serif; }
-  /* line 18, ../../resources/assets/sass/landing/themes/copo/_copo-main.scss */
+  /* line 17, ../../resources/assets/sass/landing/themes/copo/_copo-main.scss */
   #wrapper-land.wrapper-copo #partners-land.copo-partners {
     background-color: #F7F7F7; }
-  /* line 25, ../../resources/assets/sass/landing/themes/copo/_copo-main.scss */
+  /* line 24, ../../resources/assets/sass/landing/themes/copo/_copo-main.scss */
   #wrapper-land.wrapper-copo #footer-land .copyright-social-footer {
     background-color: #222222; }
+  @media only screen and (min-width: 75.0625em) {
+    /* line 50, ../../resources/assets/sass/landing/themes/copo/_copo-main.scss */
+    #wrapper-land.wrapper-copo #main-land #copo-practice-areas, #wrapper-land.wrapper-copo #main-land #copo-services, #wrapper-land.wrapper-copo #main-land #copo-testimonial, #wrapper-land.wrapper-copo #main-land #copo-study-cases {
+      padding: 2.5rem 0; } }
 
 /*# sourceMappingURL=landing.css.map */

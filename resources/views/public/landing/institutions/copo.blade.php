@@ -134,13 +134,13 @@
 		<section id="copo-slider">
 			<figure class="slick-slider-copo">
 				<div class="wrap-img-slider">
-					<img class="slider-img" src="http://static.tuproyecto.com/images/copo/copo-landing-banner-bg.jpg" alt="">
+					<img class="slider-img" src="http://static.tuproyecto.com/images/copo/copo-landing-banner.jpg" alt="">
 					<div class="slick-slider-content">
 						<div class="row align-middle">
 							<div class="small-8 columns small-centered">
 								<div class="slider-content">
 									<H1 class="slick-title-1">CREA</H1>
-									<H5 class="slick-title-2">Logra tus objetivos en un espacio flexible, con las herramientas necesarias</H5>
+									<H5 class="slick-title-2 paragraph-hpadding-both">Logra tus objetivos en un espacio flexible, con las herramientas necesarias</H5>
 								</div>
 
 							</div>
@@ -148,13 +148,13 @@
 					</div>
 				</div>
 				<div class="wrap-img-slider">
-					<img class="slider-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/copo-landing-banner-bg.jpg" alt="">
+					<img class="slider-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/copo-landing-banner.jpg" alt="">
 					<div class="slick-slider-content">
 						<div class="row align-middle">
 							<div class="small-8 columns small-centered">
 								<div class="slider-content">
 									<H1 class="slick-title-1">COMPARTE</H1>
-									<H5 class="slick-title-2">Logra tus objetivos en un espacio flexible, con las herramientas necesarias</H5>
+									<H5 class="slick-title-2 paragraph-hpadding-both">Logra tus objetivos en un espacio flexible, con las herramientas necesarias</H5>
 								</div>
 
 							</div>
@@ -162,13 +162,13 @@
 					</div>
 				</div>
 				<div class="wrap-img-slider">
-					<img class="slider-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/copo-landing-banner-bg.jpg" alt="">
+					<img class="slider-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/copo-landing-banner.jpg" alt="">
 					<div class="slick-slider-content">
 						<div class="row align-middle">
 							<div class="small-8 columns small-centered">
 								<div class="slider-content">
 									<H1 class="slick-title-1">CREE</H1>
-									<H5 class="slick-title-2">Logra tus objetivos en un espacio flexible, con las herramientas necesarias</H5>
+									<H5 class="slick-title-2 paragraph-hpadding-both">Logra tus objetivos en un espacio flexible, con las herramientas necesarias</H5>
 								</div>
 							</div>
 						</div>
@@ -177,14 +177,15 @@
 			</figure>
 		</section>
 		<div id="main-land" class="main-section" data-stellar-offset-parent="true">
-			<section id="copo-practice-areas" class="section-land block-vpadding-both">
+			{{-- practice areas --}}
+			<section id="copo-practice-areas" class="section-land">
 				<div class="row">
 			        <div class="medium-12 columns block-vpadding-both">
-			            <h2 class="title-section-land text-center" data-magellan-destination="copo-practice-areas">Nuestras áreas de práctica</h2>
+			            <h2 class="title-section-land text-center black-text" data-magellan-destination="copo-practice-areas">Nuestras áreas de práctica</h2>
 			            <a name="copo-practice-areas"></a>
 			        </div>
 			    </div>
-				<div class="practice-areas-rows block-vpadding-both">
+				<div class="practice-areas-rows">
 				    <div class="row">
 					    <div class="mobile-12 tablet-6 tablet-push-6 columns">
 							<img src="http://static.tuproyecto.com/images/copo/practice-areas/copo-practice-areas-empleabilidad.png" alt="">
@@ -198,7 +199,7 @@
 						</div>
 					</div>
 				</div>
-				<div class="practice-areas-rows block-vpadding-both">
+				<div class="practice-areas-rows">
 					<div class="row">
 						<div class="mobile-12 tablet-6 columns">
 							<img src="http://static.tuproyecto.com/images/copo/practice-areas/copo-practice-areas-emprendimiento.png" alt="">
@@ -212,7 +213,7 @@
 						</div>
 					</div>
 				</div>
-				<div class="practice-areas-rows block-vpadding-both">
+				<div class="practice-areas-rows">
 					<div class="row">
 						<div class="mobile-12 tablet-6 tablet-push-6 columns">
 							<img src="http://static.tuproyecto.com/images/copo/practice-areas/copo-practice-areas-formacion.png" alt="">
@@ -226,7 +227,7 @@
 						</div>
 					</div>
 				</div>
-				<div class="practice-areas-rows block-vpadding-both">
+				<div class="practice-areas-rows">
 					<div class="row">
 						<div class="mobile-12 tablet-6 columns">
 							<img src="http://static.tuproyecto.com/images/copo/practice-areas/copo-practice-areas-innovacion.png" alt="">
@@ -241,10 +242,11 @@
 					</div>
 				</div>
 			</section>
-			<section id="copo-services" class="section-land block-vpadding-both">
+			{{-- copo services --}}
+			<section id="copo-services" class="section-land">
 				<div class="row">
 			        <div class="medium-12 columns">
-			            <h2 class="title-section-land text-center block-vpadding-bottom" data-magellan-destination="copo-services">Por qué adquirir nuestros servicios</h2>
+			            <h2 class="title-section-land text-center black-text block-vpadding-both" data-magellan-destination="copo-services">Por qué adquirir nuestros servicios</h2>
 						<a name="copo-services"></a>
 			        </div>
 			    </div>
@@ -266,7 +268,6 @@
 						    			<p class="services-text">Nuestros desarrollos cuentan con un botón de ayuda donde los usuarios de tu comunidad recibiran respuesta ágil y oportuna a cada inquietud que se presente.</p>
 						    		</div>
 					    		</li>
-
 					    		<li class="services-box text-center">
 					    			<img class="services-img" src="http://static.tuproyecto.com/images/copo/services/copo-services-money.png" alt="">
 					    			<div class="services-inner-box">
@@ -274,7 +275,6 @@
 						    			<p class="services-text">Obtener un software como servicio te permite reducir  costos de licencia de hardware y software, mantenimiento y soporte.</p>
 						    		</div>
 					    		</li>
-
 					    		<li class="services-box text-center">
 					    			<img class="services-img" src="http://static.tuproyecto.com/images/copo/services/copo-services-people.png" alt="">
 					    			<div class="services-inner-box">
@@ -282,7 +282,6 @@
 						    			<p class="services-text">Operamos en un contexto Cloud que se puede escalar e integrar con otras soluciones de Software as a Service.</p>
 						    		</div>
 					    		</li>
-
 					    		<li class="services-box text-center">
 					    			<img class="services-img" src="http://static.tuproyecto.com/images/copo/services/copo-services-eye.png" alt="">
 					    			<div class="services-inner-box">
@@ -303,8 +302,8 @@
 				    </div>
 				</div>
 			</section>
-			{{-- copo testimonial  --}}
-			<section id="copo-testimonial" class="section-land block-vpadding-both" data-stellar-background-ratio="0.5">
+			{{-- copo testimonial --}}
+			<section id="copo-testimonial" class="section-land" data-stellar-background-ratio="0.5">
 				<div class="row">
 			        <div class="medium-12 columns">
 			            <h2 class="title-section-land text-center block-vpadding-bottom white-text block-vpadding-top">Qué dicen nuestros clientes</h2>
@@ -410,20 +409,23 @@
 					</div>
 				</div>
 			</section>
-			{{-- casos de estudio  --}}
-			<section id="copo-study-cases" class="section-land block-vpadding-both">
+			{{-- study cases --}}
+			<section id="copo-study-cases" class="section-land">
 				<div class="row">
 			        <div class="medium-12 columns">
-			            <h2 class="title-section-land text-center block-vpadding-bottom block-vpadding-top">Nuestros casos de estudio</h2>
+			            <h2 class="title-section-land text-center black-text block-vpadding-both">Nuestros casos de estudio</h2>
 			            <p class="copo-study-cases-subtitle text-center text-paragraph-large">Donec tempus purus quis lectus sollicitudin, quis tincidunt augue pharetra. Suspendisse rhoncus nulla et lorem egestas pellentesque.</p>
 			        </div>
 			    </div>
 			    <div class="block-vpadding-bottom">
 				    <div class="row">
 				    	<div class="small-12 medium-4 columns">
-				    		<a class="study-cases-anchor" href="">
-				    			<div class="study-cases-box">
+
+			    			<div class="study-cases-box">
+			    				<a class="study-cases-anchor" href="">
+
 				    				<img class="study-cases-mediumup-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/study-cases/study-cases-reb.jpg" alt="">
+
 				    				<img class="study-cases-mobileup-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/study-cases/980x194/study-cases-redbavaria-980x194.jpg" alt="">
 				    				<div class="inner-content-box">
 				    					<div class="inner-text-box">
@@ -431,12 +433,15 @@
 											<span class="study-cases-company-program white-text">Destapa Futuro</span>
 										</div>
 				    				</div>
-				    			</div>
-				    		</a>
+				    			</a>
+				    		</div>
 				    	</div>
 				    	<div class="small-12 medium-4 columns">
-							<a class="study-cases-anchor" href="">
-				    			<div class="study-cases-box">
+
+			    			<div class="study-cases-box">
+
+			    				<a class="study-cases-anchor" href="">
+
 				    				<img class="study-cases-mediumup-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/study-cases/study-cases-terpel.jpg" alt="">
 				    				<img class="study-cases-mobileup-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/study-cases/980x194/study-cases-terpel-980x194.jpg" alt="">
 				    				<div class="inner-content-box">
@@ -445,10 +450,13 @@
 											<span class="study-cases-company-program white-text">Diseña el cambio</span>
 										</div>
 				    				</div>
-				    			</div>
-				    		</a>
-				    		<a class="study-cases-anchor" href="">
-				    			<div class="study-cases-box">
+				    			</a>
+				    		</div>
+
+			    			<div class="study-cases-box">
+
+			    				<a class="study-cases-anchor" href="">
+
 				    				<img class="study-cases-mediumup-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/study-cases/study-cases-innpulsa.jpg" alt="">
 				    				<img class="study-cases-mobileup-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/study-cases/980x194/study-cases-innpulsa-980x194.jpg" alt="">
 				    				<div class="inner-content-box">
@@ -457,12 +465,15 @@
 											<span class="study-cases-company-program white-text">Programa Aldea</span>
 										</div>
 				    				</div>
-				    			</div>
-				    		</a>
+				    			</a>
+				    		</div>
 				    	</div>
 				    	<div class="small-12 medium-4 columns">
-				    		<a class="study-cases-anchor" href="">
-				    			<div class="study-cases-box">
+
+			    			<div class="study-cases-box">
+
+			    				<a class="study-cases-anchor" href="">
+
 				    				<img class="study-cases-mediumup-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/study-cases/study-cases-lafayette.jpg" alt="">
 				    				<img class="study-cases-mobileup-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/study-cases/980x194/study-cases-lafayette-980x194.jpg" alt="">
 				    				<div class="inner-content-box">
@@ -471,10 +482,13 @@
 											<span class="study-cases-company-program white-text">Hilando Empresa</span>
 										</div>
 				    				</div>
-				    			</div>
-				    		</a>
-				    		<a class="study-cases-anchor" href="">
-				    			<div class="study-cases-box">
+				    			</a>
+				    		</div>
+
+			    			<div class="study-cases-box">
+
+			    				<a class="study-cases-anchor" href="">
+
 				    				<img class="study-cases-mediumup-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/study-cases/study-cases-ecopetrol.jpg" alt="">
 				    				<img class="study-cases-mobileup-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/study-cases/980x194/study-cases-ecopetrol-980x194.jpg" alt="">
 				    				<div class="inner-content-box">
@@ -483,15 +497,15 @@
 											<span class="study-cases-company-program white-text">Premio a la Innovación</span>
 										</div>
 				    				</div>
-				    			</div>
-				    		</a>
+				    			</a>
+				    		</div>
 				    	</div>
 				    </div>
 				</div>
 			</section>
 			{{-- copo partners --}}
 			@if(isset($partners) && count($partners) > 0)
-				<section id="partners-land" class="section-land partners-logos copo-partners block-vpadding-both">
+				<section id="partners-land" class="section-land partners-logos copo-partners">
 					<div class="block-vpadding-bottom">
 						<div class="row">
 							<div class="small-12 columns">

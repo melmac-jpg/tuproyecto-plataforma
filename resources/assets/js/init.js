@@ -383,11 +383,15 @@ var app = app || {};
 
             var configTp = {
                 '.datetimepk': {
+                    startDate: new Date(),
+                    minDate: new Date(),
                     timepicker: true,
                     format: 'Y-m-d H:i',
                     step: 30,
                     mask: '9999-19-39 29:59',
-                    scrollInput: false
+                    scrollInput: false,
+                    singleDatePicker: true,
+                    autoUpdateInput: false
                 },
                 '.datepk': {
                     timepicker: false,
@@ -1726,7 +1730,12 @@ var app = app || {};
             for (var selector in config){
 
                 $(selector).each(function(index, el) {
-                    var $el = $(el);
+                    var $el = $(el),
+                        parent = $el.closest('.ui-dialog');
+
+                    if (parent.length) {
+                        config[selector].dropdownParent = parent;
+                    }
 
                     if( $el.data('select2') == undefined ){
                         $el.select2(config[selector]);
