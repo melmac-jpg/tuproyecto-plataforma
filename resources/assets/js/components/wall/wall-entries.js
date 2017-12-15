@@ -57,7 +57,7 @@ class WallEntries extends Component {
     }
 
     componentWillMount() {
-        const { location, showByChannel, initPagination } = this.props;
+        const { location, showByChannel } = this.props;
         const stateChannel = location.state && location.state.channel;
 
         // evaluate if the user on session is susbcribe in the channel
@@ -156,7 +156,6 @@ WallEntries.propTypes = {
     isLoading: PropTypes.bool.isRequired,
     isAdding: PropTypes.bool.isRequired,
     pageQuery: PropTypes.object.isRequired,
-    initPagination: PropTypes.func.isRequired,
     showByChannel: PropTypes.func.isRequired,
     results: PropTypes.arrayOf(
         PropTypes.object

@@ -55,7 +55,6 @@ class FormForum extends Component {
                                 <select
                                     name="url_canal"
                                     defaultValue={ props.channelUrl === 'general' ? '' : props.channelUrl }
-                                    required
                                 >
                                     <option value=''>#General</option>
                                     {props.channels.map(ch => (

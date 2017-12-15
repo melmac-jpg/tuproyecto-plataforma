@@ -263,6 +263,29 @@
                 'returned': 26
             },
 
+            getModule: function (module) {
+                var moduleTypes = {
+                    'forum': 1,
+                    'wall': 2,
+                    'header': 3,
+                    'banner': 4,
+                    'sitemap': 7,
+                    'projects': 9,
+                    'calendar': 13,
+                    'blog': 14,
+                    'mentoring': 20,
+                    'surveys': 21,
+                    'users': 22,
+                    'teams': 23,
+                    'learn': 24,
+                    'marketplace': 25,
+                    'calls': 26,
+                    'register': 29
+                };
+
+                return moduleTypes[module];
+            },
+
             typeEvent: {
                 'mentoring': 1,
                 'call': 2,

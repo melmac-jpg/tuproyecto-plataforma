@@ -114,12 +114,6 @@ const unsubscribeChannel = (data={}, params = {}) => {
 };
 
 export const actionCreators = {
-    initPagination: () => (dispatch, getState) => {
-        const { recipeEntries:recipe } = getState();
-        const _pageActions = composables({ listId: LIST_ID, preloaded: recipe });
-
-        return dispatch(_pageActions.initialize());
-    },
     loadEntries: (pageInfo) => (dispatch, getState) => {
         const { recipeEntries:recipe, session } = getState();
         const { page, pageSize, ...restQuery } = pageInfo.query;
