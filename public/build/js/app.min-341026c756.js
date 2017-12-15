@@ -21389,7 +21389,7 @@ app || (app = {});
 				});
 			}
 
-            if( this.model.get('modelo_negocio_institucion') ){
+            if( (this.model.get('owner') || this.model.get('creator') || this.model.get('permissions').see_bussines_model) && this.model.get('modelo_negocio_institucion')) {
                 // Business Model
                 this.businessModel.fetch({
                     data: {codigo_usuario: this.model.get('codigo_usuario')},
