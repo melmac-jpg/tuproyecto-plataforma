@@ -133,7 +133,7 @@ class TagsAutosuggest extends Component {
 
         this.lastRequestId = setTimeout(() => {
 
-            axios.get(reqEndpoint, {
+            axios.get(Misc.urlFull(laroute.route('tag.index')), {
                 headers: {
                     "X-Requested-With": "XMLHttpRequest"
                 },
@@ -218,7 +218,7 @@ TagsAutosuggest.defaultProps = {
     onlyUnique: true,
     disabled: false,
     maxTags: -1,
-    reqEndpoint: Misc.urlFull(laroute.route('tag.index'))
+    reqEndpoint: ''
 }
 
 export default TagsAutosuggest
