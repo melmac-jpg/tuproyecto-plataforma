@@ -114,8 +114,10 @@
 							</div>
 
 							<div class="tablet-6 columns input-field">
-								<input type="text" name="movil_usuario" id="movil_usuario" value="<%- movil_usuario %>" class="validate">
-								<label for="movil_usuario">Celular</label>
+								<div>
+									<input type="text" name="movil_usuario" id="movil_usuario" value="<%- movil_usuario %>" class="phone-mask-co validate">
+								</div>
+								<label class="active">Celular</label>
 							</div>
 						</div>
 
@@ -127,12 +129,21 @@
 										<option value="{{ $level->codigo_nivel_educacion }}" <%- codigo_nivel_educacion == '{{ $level->codigo_nivel_educacion }}' ? 'selected': ''%>>{{ $level->nombre_nivel_educacion }}</option>
 									@endforeach
 								</select>
-								<label for="codigo_nivel_educacion">Nivel educación:</label>
+								<label for="codigo_nivel_educacion">Nivel educación</label>
 							</div>
 						</div>
 
+						
 						<div id="step-profile-professions">
 							{{-- Render image template--}}
+						</div>
+
+						<div class="row">
+							<div class="tablet-12 columns input-field">
+								<select name="codigo_ocupacion_persona" id="codigo_ocupacion_persona" style="max-width:100%;" class="browser-default choice-select-autocomplete change-choice" data-ajax--url="<%= window.Misc.urlFull( Route.route('ocupaciones.index') ) %>" data-initial-value="<%- typeof(codigo_ocupacion_persona) !== 'undefined' ? codigo_ocupacion_persona : '' %>" data-placeholder="Seleccione" placeholder="Seleccione" required>
+								</select>
+								<label for="codigo_ocupacion_persona">Ocupación</label>
+							</div>
 						</div>
 
 						<input type="submit" class="registration-next-email-button right button small radius btn-resetc" value="SIGUIENTE">

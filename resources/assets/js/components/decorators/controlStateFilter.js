@@ -49,7 +49,7 @@ export default function controlStateFilter(WrapperList) {
         field: PropTypes.string.isRequired,
         listId: PropTypes.string.isRequired,
         loadByState: PropTypes.func.isRequired,
-        results: PropTypes.arrayOf(PropTypes.object).isRequired,
+        results: PropTypes.arrayOf(PropTypes.object),
         isLoading: PropTypes.bool
     };
 

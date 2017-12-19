@@ -219,7 +219,7 @@ app || (app = {});
         responseServer: function ( model, resp, opts ) {
 
             // response success or error
-            var text = resp.success ? '' : resp.errors,
+            var text = resp.success ? resp.message : resp.errors,
                 type = resp.success ? 'success' : 'alert';
 
             if( _.isObject( resp.errors ) ){
@@ -250,7 +250,11 @@ app || (app = {});
                             if( re.success ){
                                 // Redirect to Content Questions Mentoring
                                 url = document.url + Route.route('mentoria.mentores.show', {'mentores': _this.model.get('nickname_usuario')});
+                                window.Misc.showAlertBox( conf );
+
+                                setTimeout(function(){
                                     return window.Misc.redirect(url);
+                                }, 10000);
                             }else{
                                 window.Misc.showAlertBox( conf );
                             }

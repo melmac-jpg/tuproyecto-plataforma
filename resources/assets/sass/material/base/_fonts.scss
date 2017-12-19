@@ -448,6 +448,10 @@ html, html a {
 	}
 }
 
+.wrap-text {
+	word-break: break-word;
+}
+
 // Style for headers
 // -----------------
 #{headers(all)} {

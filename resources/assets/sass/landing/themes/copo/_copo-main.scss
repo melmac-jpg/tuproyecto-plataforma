@@ -8,9 +8,26 @@
 
 	.section-land {
 		.title-section-land {
-			color: $black;
 			font-weight: 300;
 			font-family: 'Ubuntu', sans-serif;
+		}
+	}
+
+	#partners-land {
+		&.copo-partners {
+			background-color: $gray-light;
+		}
+	}
+
+	#footer-land {
+
+		.copyright-social-footer {
+			background-color: $jet;
+
+			.list-social-footer {
+				.footer-social-icons {
+				}
+			}
 		}
 	}
 
@@ -22,10 +39,20 @@
 
 	@extend %copo-header !optional;
 	@extend %copo-slider !optional;
-	@extend %copo-practice-areas !optional;
-	@extend %copo-services !optional;
-	@extend %copo-testimonial !optional;
-	@extend %copo-study-cases !optional;
-	@extend %copo-contact !optional;
 
+	#{$main-land} {
+		@extend %copo-practice-areas !optional;
+		@extend %copo-services !optional;
+		@extend %copo-testimonial !optional;
+		@extend %copo-study-cases !optional;
+		@extend %copo-contact !optional;
+
+		#copo-practice-areas, #copo-services, #copo-testimonial, #copo-study-cases {
+			@media #{$xlarge-up} {
+				padding: rem-calc(40 0);
+			}
+		}
+	}
+
+	@extend %copo-footer-land !optional;
 }

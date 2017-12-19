@@ -145,7 +145,9 @@ $breakpoint-queries:
 
 // Gradient diagonal
 @mixin gradient-diagonal($startColor: #3C3C3C, $endColor: #999999, $image: false) {
-	background-color: $startColor;
+	@if opacity($startColor) == 1 {
+		background-color: $startColor;
+	}
 
 	@if $image {
 		background-image: url($image);
@@ -162,7 +164,9 @@ $breakpoint-queries:
 
 // Gradient vertical
 @mixin gradient-vertical( $startColor: #3C3C3C, $endColor: #999999, $image: false ) {
-	background-color: $startColor;
+	@if opacity($startColor) == 1 {
+		background-color: $startColor;
+	}
 
 	@if $image {
 		background-image: url($image);

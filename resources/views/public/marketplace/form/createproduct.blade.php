@@ -2,7 +2,7 @@
 	{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-create-product')) !!}
 		<div class="row">
 			<div class="tablet-3 columns input-field">
-				<select id="entidad_usuario" name="entidad_usuario" class="" required data-placeholder="Elige una empresa" placeholder="Elige una empresa">
+				<select id="seg_codigo_usuario" name="seg_codigo_usuario" class="" required data-placeholder="Elige una empresa" placeholder="Elige una empresa">
 					<option value="" disabled selected>Elige una empresa</option>
 					@foreach(App\Entidad::getEntitysList() as $entity)
 						<option value="{{ $entity->key }}">{{ $entity->value }}</option>

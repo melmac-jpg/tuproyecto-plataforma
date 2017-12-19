@@ -795,7 +795,7 @@ elixir(function (mix) {
 		}
 		mix.scripts( libsPath + '/foundation/js/vendor/modernizr.js', elixir.config.publicPath +'/js/vendor/modernizr.min.js');
 
-		// Sass compile with compass
+		// Sass compiles with compass
 		// -------------------------
 		if(!onlyLanding && !copiying) {
 			mix.compass("application.scss", elixir.config.publicPath +'/css', {

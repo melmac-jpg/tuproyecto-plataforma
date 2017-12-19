@@ -160,7 +160,7 @@
 							</div>
 						</dd>
 						<dd>
-							<p><%- descripcion_foro %></p>
+							<div class="text-md"><%= descripcion_foro %></div>
 							<div class="row collapse share-icons">
 								<div class="large-5 columns">
 									<span class="date-post-published inst-color-invert"><%= time_ago %></span>

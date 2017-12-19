@@ -10,6 +10,7 @@ use TuProyecto;
 
 use DB, Input, Auth, Cookie;
 
+
 class TemaCurso extends Model {
 
 	/**
@@ -41,7 +42,10 @@ class TemaCurso extends Model {
 			( Auth::check() ? DB::raw('(CASE COALESCE(estado_adjunto_usuario.codigo_estado, 0) WHEN '.Estado::getState('active').' THEN true ELSE false END) AS state_review') :
 				DB::raw('false AS state_review') )
 		);
-		$query->join('aprende.curso', 'tema_curso.codigo_curso', '=', 'curso.codigo_curso');
+		$query->join('aprende.curso', function($join){
+			$join->on('tema_curso.codigo_curso', '=', 'curso.codigo_curso')
+				->where('tema_curso.codigo_estado', '=', Estado::getState('active'));
+		});
 		$query->join('aprende.categoria_curso', 'curso.codigo_categoria_curso', '=', 'categoria_curso.codigo_categoria_curso');
 		$query->leftJoin('aprende.adjunto_tema', 'aprende.adjunto_tema.codigo_tema_curso','=', 'aprende.tema_curso.codigo_tema_curso');
 		$query->leftJoin('core.adjunto', 'core.adjunto.codigo_adjunto', '=', 'aprende.adjunto_tema.codigo_adjunto');
@@ -54,7 +58,7 @@ class TemaCurso extends Model {
 	        });
 	  	}
 
-		$query-> where('aprende.tema_curso.codigo_curso', $course);
+		$query->where('aprende.tema_curso.codigo_curso', $course);
 		$query->orderBy('tema_curso.codigo_tema_curso', 'asc');
 		$query->orderBy('adjunto_tema.codigo_adjunto', 'asc');
 		$data = $query->get();

@@ -57,6 +57,13 @@ class BaseEditor extends Component {
         $nodeEditor.find('[data-toggle="dropdown"]').bsDropdown();
     }
 
+    componentWillUnmount() {
+        const $nodeEditor = $(this.nodeEditor);
+
+        $nodeEditor.find('[data-toggle="tooltip"]').bsTooltip('destroy');
+        $nodeEditor.find('[data-toggle="dropdown"]').off('bs.dropdown');
+    }
+
     componentWillReceiveProps(nextProps) {
 
         let data = nextProps.formCreate ? formToJson(nextProps.formCreate) : {};

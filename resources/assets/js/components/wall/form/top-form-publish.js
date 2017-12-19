@@ -5,7 +5,7 @@ import { connect } from 'react-redux';
 import { strToNickname } from '../../../helpers/misc';
 import $ from 'jquery';
 
-const TopFormPublish = ({ ownerData, handleClose, type }) => {
+const TopFormPublish = ({ className, ownerData, handleClose, type }) => {
     let iconPublish = '';
     let labelPublish = '';
 
@@ -18,6 +18,10 @@ const TopFormPublish = ({ ownerData, handleClose, type }) => {
             iconPublish = 'mdi-calendar';
             labelPublish = 'Evento';
             break;
+        case 'forum':
+            iconPublish = 'mdi-forum';
+            labelPublish = 'Foro';
+            break;
         default:
             iconPublish = 'mdi-pin';
             labelPublish = 'Post';
@@ -28,47 +32,54 @@ const TopFormPublish = ({ ownerData, handleClose, type }) => {
 
         if( $el.length && ({}).hasOwnProperty.call($.fn, 'foundation') ) {
             $(document).foundation('tooltip', 'reflow');
+        }else {
+            $(document).foundation('tooltip', 'off');
         }
     }
 
     return(
-        <div className="row">
-            <div className="mobile-6 columns">
-                <ul className="inline-list-grid align-center gray-dark-text">
-                    <li className="has-image">
-                        <img src={ownerData.imagenUsuario} alt={strToNickname(ownerData.nicknameUsuario)} className="rounded-img size40" />
-                    </li>
-                    <li>
-                        <span className="text-md">{ownerData.nombreUsuario}</span>
-                    </li>
-                </ul>
-            </div>
-            <div className="mobile-6 columns">
-                <ul className="inline-list-grid align-center text-right">
-                    <li>
-                        <span data-tooltip aria-haspopup="true" className="action-hover-circle tiny icon-18 tip-top radius" title={labelPublish} ref={node => { tooltipToRef(node); }}>
-                            <i className={`mdi ${iconPublish}`}></i>
-                        </span>
-                    </li>
-                    <li className="has-image">
-                        <a href="#" title="cerrar" onClick={handleClose}>
-                            <span className="action-hover-circle tiny icon-18">
-                                <i className="mdi mdi-close"></i>
+        <div className={`wrap-top-form-publish ${className}`} style={styles.topPanelMain}>
+            <div className="row">
+                <div className="mobile-6 columns">
+                    <ul className="inline-list-grid align-center gray-dark-text">
+                        <li className="has-image">
+                            <img src={ownerData.imagenUsuario} alt={strToNickname(ownerData.nicknameUsuario)} className="rounded-img size40" />
+                        </li>
+                        <li>
+                            <span className="text-md">{ownerData.nombreUsuario}</span>
+                        </li>
+                    </ul>
+                </div>
+                <div className="mobile-6 columns">
+                    <ul className="inline-list-grid align-center text-right">
+                        <li>
+                            <span data-tooltip aria-haspopup="true" className="action-hover-circle tiny icon-18 tip-top radius" title={labelPublish} ref={node => { tooltipToRef(node); }}>
+                                <i className={`mdi ${iconPublish}`}></i>
                             </span>
-                        </a>
-                    </li>
-                </ul>
+                        </li>
+                        <li className="has-image">
+                            <a href="#" title="cerrar" onClick={handleClose}>
+                                <span className="action-hover-circle tiny icon-18">
+                                    <i className="mdi mdi-close"></i>
+                                </span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
             </div>
         </div>
     );
 };
 
 TopFormPublish.propTypes = {
+    className: PropTypes.string,
     ownerData: PropTypes.object.isRequired,
-    type: PropTypes.string.isRequired
+    type: PropTypes.string.isRequired,
+    handleClose: PropTypes.func
 };
 
 TopFormPublish.defaultProps = {
+    className: '',
     handleClose: () => {},
     type: ''
 };
@@ -76,5 +87,11 @@ TopFormPublish.defaultProps = {
 const mapStateToProps = state => ({
     ownerData: state.session.user
 });
+
+const styles = {
+    topPanelMain: {
+        marginBottom: '15px'
+    }
+};
 
 export default connect(mapStateToProps)(TopFormPublish)

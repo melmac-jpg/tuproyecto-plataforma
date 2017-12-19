@@ -1,4 +1,12 @@
 {
+	"root": {
+		"community": {
+			"verify_account": {
+				"description": "Verifica tu cuenta para acceder a contenido premium",
+				"label_action": "Activar cuenta"
+			}
+		}
+	},
 	"es-CO": {
 		"likedBy": [
 			"A {count, plural, offset:2",
@@ -21,6 +29,13 @@
 			},
 			"authorized": {
 				"approved_by_network": "Pago completo."
+			}
+		},
+		"redcoo": {
+			"community": {
+				"verify_account": {
+					"label_action": "Activa tu membresía de asociado"
+				}
 			}
 		}
 	}

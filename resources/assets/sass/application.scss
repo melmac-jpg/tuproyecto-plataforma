@@ -12,6 +12,11 @@
 @import "material/base/variables";
 @import "material/base/settings"; //Settings for Foundation Framework
 
+// Materialize Mixins
+// @import "components/prefixer";
+@import "components/mixins";
+@import "components/color";
+
 // Materialize Variables;
 @import "components/variables";
 
@@ -34,16 +39,12 @@
 
 // Components w/ JavaScript
 @import "bootstrap/modals";
-@import "bootstrap/tooltip";
+// @import "bootstrap/tooltip";
 @import "bootstrap/popovers";
 
 /* Materialize 0.97.6 */
 //
 // Include Materialize components require
-	// Mixins
-	// @import "components/prefixer";
-	@import "components/mixins";
-	@import "components/color";
 
 	// components
 	@import "components/global";
@@ -61,7 +62,7 @@
 	@import "components/waves";
 	// @import "components/modal";
 	@import "components/collapsible";
-	// @import "components/chips";
+	@import "components/chips";
 	// @import "components/materialbox";
 	@import "components/forms/forms";
 	@import "components/table_of_contents";

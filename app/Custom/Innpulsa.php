@@ -20,11 +20,16 @@ class Innpulsa
 
 	public static $stage_challenge_1_2 = 150;
 
+	public static $stage_challenge_3 = 138;
+
 	public static $evaluation_challenge_2 = 10;
 
 	public static $evaluation_challenge_1_2 = 9;
 
-	public static $fields_validation = ['precio_producto', 'resumen_producto', 'modalidad_prestacion_servicio', 'codigo_categoria_prod_insti'];
+	public static $email_user_institution = 'darlin.rodriguez@innpulsacolombia.com';
+
+	public static $email_user_institution_linking = 'maria.soler@innpulsacolombia.com';
+
 
 	/**
 	 * Custom actions send mail challenge.
@@ -1354,7 +1359,8 @@ class Innpulsa
                         THEN ( CASE
                             WHEN (
                                 (
-                                    SELECT SUM(COALESCE(resp.texto_respuesta_encuesta::double precision, 0)) FROM core.respuesta_encuesta as resp
+                                    SELECT COALESCE( SUM(COALESCE(resp.texto_respuesta_encuesta::double precision, 0)) ,0) 
+                                    FROM core.respuesta_encuesta as resp
                                     WHERE resp.codigo_usuario = respuesta_encuesta.codigo_usuario
                                     AND resp.codigo_usuario_encuesta = respuesta_encuesta.codigo_usuario_encuesta
                                     AND resp.codigo_pregunta_encuesta in (1258, 1259, 1260)
@@ -1364,31 +1370,16 @@ class Innpulsa
                         END)
                         ELSE 0 END) +
                     (CASE WHEN (pregunta_encuesta.codigo_pregunta_encuesta = 1395 and respuesta_encuesta.codigo_opcion_encuesta = 1851)
-                            THEN (
-                                CASE WHEN (
-                                    (
-                                        (SELECT SUM(COALESCE(resp.texto_respuesta_encuesta::double precision, 0))
-                                        FROM core.respuesta_encuesta as resp
-                                        WHERE resp.codigo_usuario = respuesta_encuesta.codigo_usuario
-                                        AND resp.codigo_usuario_encuesta = respuesta_encuesta.codigo_usuario_encuesta
-                                        AND ( resp.codigo_pregunta_encuesta = 1236 or
-                                            (resp.codigo_pregunta_encuesta = 1393 and resp.codigo_opcion_encuesta = 1842
-                                                and resp.cor_codigo_opcion_encuesta in (1856, 1857, 1858) )
-                                        )
-                                        ) < 300000
-                                    )
-                                    AND
-                                    (
-                                        (SELECT SUM(COALESCE(resp.texto_respuesta_encuesta::double precision, 0))
-                                        FROM core.respuesta_encuesta as resp
-                                        WHERE resp.codigo_usuario = respuesta_encuesta.codigo_usuario
-                                        AND resp.codigo_usuario_encuesta = respuesta_encuesta.codigo_usuario_encuesta
-                                        AND resp.codigo_pregunta_encuesta in (1258, 1259, 1260)
-                                        ) < 300000
-                                    )
-                                ) THEN -100 ELSE 0 END)
-                            ELSE 0 END
-                        )
+            		    THEN (
+							CASE WHEN (
+								SELECT COALESCE( SUM(COALESCE(resp.texto_respuesta_encuesta::double precision, 0)) ,0)
+								FROM core.respuesta_encuesta as resp
+								WHERE resp.codigo_usuario = respuesta_encuesta.codigo_usuario
+								AND resp.codigo_usuario_encuesta = respuesta_encuesta.codigo_usuario_encuesta
+								AND resp.codigo_pregunta_encuesta in (1258, 1259, 1260)
+							) < 300000 THEN -100 ELSE 0 END)
+					    ELSE 0 END
+                    )
                 ) AS total_evaluation
             ')
         );
@@ -1618,10 +1609,43 @@ class Innpulsa
 			$data['_template'] = 'emails.marketplace.agreementconfirm';
 			$data['_inst'] = RegistroSesion::getInstitution();
 			$data['_subject'] = 'Acuerdo de negociación por revisar';
-			$data['_to'] = 'darlin.rodriguez@innpulsacolombia.com';
+			$data['_to'] = self::$email_user_institution;
 			$data['_to_name'] = 'Darlin Rodriguez';
 			$data['_url_admin_institution'] = $url_admin_institucion.'/marketplace/transacciones/acuerdo/'.TuProyecto::encryptSrcParams([$agreement]);
 			SendEmail::notification($data);
 		}
+	}
+
+	public static function sendEmailLinkingDocuments($user)
+	{
+		// Institution
+		$institution = RegistroSesion::institution();
+		if( $institution instanceof Institucion ){
+			throw new \Exception("Ha ocurrido un error inesperado por favor recarga tú navegador.");
+		}
+
+		// Tree phase
+		$query = RegistroFaseUsuario::query();
+		$query->select('codigo_registro_fase_usuario', DB::raw("(CASE person.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN person.nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE entity.nombre_usuario END) as nombre_usuario"));
+		$query->join('core.entidad', 'registro_fase_usuario.codigo_usuario', '=', 'entidad.codigo_usuario');
+		$query->join('seguridad.usuario as entity', 'entidad.seg_codigo_usuario', '=', 'entity.codigo_usuario');
+		$query->join('seguridad.usuario as person', 'entity.codigo_usuario', '=', 'person.codigo_usuario');
+		$query->join('core.persona', 'person.codigo_usuario', '=', 'persona.codigo_usuario');
+		$query->join('core.registro_convocatoria', 'registro_fase_usuario.codigo_registro_convocatoria', '=', 'registro_convocatoria.codigo_registro_convocatoria');
+		$query->where('registro_convocatoria.codigo_convocatoria', self::$program_challenge);
+		$query->where('registro_fase_usuario.codigo_fase', self::$stage_challenge_3);
+		$query->where('registro_convocatoria.codigo_usuario', '=', $user->codigo_usuario);
+		$treePhase = $query->first();
+
+		// Send notification
+		$data = [];
+		$data['_template'] = 'emails.project.notificationlinkingdocuments';
+		$data['_inst'] = $institution->codigo_institucion;
+		$data['_subject'] = 'Documentos de vinculación';
+		$data['_to'] = self::$email_user_institution_linking;
+		$data['_to_name'] = 'Maria Angelica Soler';
+		$data['_businessman'] = ucwords( strtolower( $treePhase->nombre_usuario ) );
+		$data['_url_admin_institution'] = $institution->url_admin_institucion.'/convocatoria/fase/compromiso/'.TuProyecto::encryptSrcParams([$treePhase->codigo_registro_fase_usuario]);
+		SendEmail::notification($data);
 	}
 }

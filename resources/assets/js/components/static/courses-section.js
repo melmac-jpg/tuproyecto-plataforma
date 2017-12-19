@@ -1,5 +1,5 @@
 // resources/assets/js/components/static/courses-section.js
-import React, { Component } from 'react';
+import React from 'react';
 import PropTypes from 'prop-types';
 import { bindActionCreators } from 'redux';
 import { connect } from 'react-redux';
@@ -38,7 +38,7 @@ const WrapPreload = ({ count=0 }) => (
 );
 
 const renderCourses = ({ ellipsisToRef }) => {
-    return (course, i) => (
+    return (course) => (
         <li key={course.codigoCurso}>
             <a
                 href={ Misc.urlFull(laroute.route('aprende.categoria.curso', {
@@ -73,12 +73,14 @@ const CoursesSection = ({ results, isLoading}) => {
 
     return(
         <div className="courses-summary-section panel-content with-title radius">
-            <h6 className="title-panel white-bg lighter-header clean-bottom text-sm gray-base-text">Cursos que te pueden interesar</h6>
+            <h6 className="title-panel white-bg lighter-header clean-bottom text-sm gray-base-text text-right">
+                <span className="left">Cursos que te pueden interesar</span>
+                <i className="mdi mdi-school mdi-18 gray-light vcenter"></i>
+            </h6>
             <NoSSR onSSR={ <WrapPreload count={4} /> }>
                 <div className="content-courses-summary content-data-list">
                     { !isLoading &&
-                        !results.length &&
-                            <NoResults hasResults={false} message={`No hay cursos para el canal`} />
+                        <NoResults hasResults={!!results.length} message={`No hay cursos para el canal`} />
                     }
                     <ul className="courses-section-list no-bullet">
                         { results.map(renderCourses({

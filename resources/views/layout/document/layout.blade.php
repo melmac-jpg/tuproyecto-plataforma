@@ -19,6 +19,15 @@
 
 	{{-- Modernizr --}}
 	{!! HTML::script('js/vendor/modernizr.min.js') !!}
+
+	<script>
+		/**
+		* default image
+		* @parem imgEl Element
+		* @param imgDefault String default image url
+		*/
+		function imageDefault (imgEl, imgDefault) { imgDefault || (imgDefault = ''); if (imgEl.getAttribute('src') != imgDefault) imgEl.setAttribute('src', imgDefault); }
+	</script>
 </head>
 <body>
 	<!--[if lt IE 9]>
@@ -38,10 +47,10 @@
 			<section id="main-wrap" class="main-section login-alert-display" style="position:relative;">
 
 				<div id="wrap-components">
-					{{-- Render components pages --}}
 					@if(isset($preloadedState))
 						<script>window.__PRELOADED_STATE__ = JSON.parse(JSON.stringify({!! $preloadedState !!}));</script>
 					@endif
+					{{-- Render components pages --}}
 					{!! $content or '' !!}
 				</div>
 
@@ -53,16 +62,9 @@
 
 			<a class="exit-off-canvas"></a>
 		</div>
-
-		@if (Auth::check())
-			{{-- Modal create project --}}
-			{{-- Templates Js --}}
-			@include('core.project.form.templates')
-		@endif
-
 	</div>
 
-	{{-- js libraries --}}
+	{{-- Js libraries --}}
 	<script>window.document.url = "{{ URL::to('/') }}";</script>
 	{{-- Libraries like: jQuery, foundation --}}
 	<script src="{{ elixir('js/vendor/third-party.js') }}"></script>

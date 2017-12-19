@@ -283,7 +283,7 @@
 														<span class="field-text">Experiencia</span>
 														<button class="edit-field-button right edit-field" data-edit-template="experience"><i class="mdi mdi-pencil"></i></button>
 													</h5>
-													<div class="content-experience-profile field-for-edit edit-field clearfix" data-edit-template="experience">
+													<div class="content-experience-profile field-for-edit edit-field clearfix wrap-text" data-edit-template="experience">
 														<div class="text-md"><%= experiencia_usuario %></div>
 													</div>
 													<div class="field-editing">

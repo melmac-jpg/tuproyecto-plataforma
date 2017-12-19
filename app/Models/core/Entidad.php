@@ -205,8 +205,10 @@ class Entidad extends BaseModel {
 		            App::abort(403);
 		        }
 
-		        $query->where('entidad.seg_codigo_usuario', '=', $codigo_usuario);
-		    	$query->where('dato_entidad.codigo_privacidad_contenido', '=', PrivacidadContenido::getPrivacy('public'));
+				$query->where('entidad.seg_codigo_usuario', '=', $codigo_usuario);
+				if(Auth::user()->codigo_usuario != $codigo_usuario){
+					$query->where('dato_entidad.codigo_privacidad_contenido', '=', PrivacidadContenido::getPrivacy('public'));
+				}
     		break;
 
     		default:
@@ -274,7 +276,7 @@ class Entidad extends BaseModel {
 	public static function getEntityUrl($nickname)
 	{
         $query = Entidad::query();
-		$query->select('entidad.*', 'ciudad.nombre_ciudad', 'usuario.descripcion_adicional_usuario', 'pais.nombre_pais', 'nombre_privacidad_contenido', 'icono_privacidad_contenido', 'usuario.nombre_usuario', 'usuario.imagen_usuario', 'usuario.biografia_usuario', 'usuario.facebook_usuario', 'usuario.twitter_usuario', 'usuario.linkedin_usuario', 'usuario.pagina_web_usuario', 'usuario.nickname_usuario', 'usuario.identificacion_usuario','dato_entidad.codigo_etapa_proyecto', 'dato_entidad.codigo_privacidad_contenido','descripcion_entidad','usuario.codigo_ciudad', 'nombre_clase_emprendimiento','clase_emprendimiento_insti.codigo_clase_emprendimiento', 'usuario.cargo_entidad', 'founder.nickname_usuario as nickname_founder', 'founder.imagen_usuario as imagen_founder', 'ciudadf.nombre_ciudad as ciudad_founder', 'paisf.nombre_pais as pais_founder', DB::raw("(CASE WHEN founder.tipo_usuario = ".Usuario::typeUser('person')." THEN (trim(founder.nombre_usuario) || ' ' || trim(personaf.primer_apellido_persona) || ' ' || trim(personaf.segundo_apellido_persona)) ELSE founder.nombre_usuario END) as nombre_founder"), 'dato_entidad.codigo_categoria_proyecto', 'categoria_proyecto.nombre_categoria_proyecto', 'dato_entidad.cor_codigo_categoria_proyecto', 'scategoria.nombre_categoria_proyecto as cor_nombre_categoria_proyecto', 'modelo_negocio_institucion');
+		$query->select('entidad.*', 'ciudad.nombre_ciudad', 'usuario.descripcion_adicional_usuario', 'pais.nombre_pais', 'nombre_privacidad_contenido', 'icono_privacidad_contenido', 'usuario.nombre_usuario', 'usuario.imagen_usuario', 'usuario.biografia_usuario', 'usuario.facebook_usuario', 'usuario.twitter_usuario', 'usuario.linkedin_usuario', 'usuario.pagina_web_usuario', 'usuario.nickname_usuario', 'usuario.identificacion_usuario','dato_entidad.codigo_etapa_proyecto', 'dato_entidad.codigo_privacidad_contenido','descripcion_entidad','usuario.codigo_ciudad', 'nombre_clase_emprendimiento','clase_emprendimiento_insti.codigo_clase_emprendimiento', 'usuario.cargo_entidad', 'founder.codigo_usuario as codigo_founder', 'founder.nickname_usuario as nickname_founder', 'founder.imagen_usuario as imagen_founder', 'ciudadf.nombre_ciudad as ciudad_founder', 'paisf.nombre_pais as pais_founder', DB::raw("(CASE WHEN founder.tipo_usuario = ".Usuario::typeUser('person')." THEN (trim(founder.nombre_usuario) || ' ' || trim(personaf.primer_apellido_persona) || ' ' || trim(personaf.segundo_apellido_persona)) ELSE founder.nombre_usuario END) as nombre_founder"), 'dato_entidad.codigo_categoria_proyecto', 'categoria_proyecto.nombre_categoria_proyecto', 'dato_entidad.cor_codigo_categoria_proyecto', 'scategoria.nombre_categoria_proyecto as cor_nombre_categoria_proyecto', 'modelo_negocio_institucion');
 
 		// User City / Country
 		$query->join('seguridad.usuario', 'entidad.codigo_usuario', '=', 'usuario.codigo_usuario');
@@ -304,6 +306,14 @@ class Entidad extends BaseModel {
 		$query->leftjoin('core.categoria_proyecto', 'dato_entidad.codigo_categoria_proyecto', '=', 'categoria_proyecto.codigo_categoria_proyecto');
 		$query->leftjoin('core.categoria_proyecto as scategoria', 'dato_entidad.cor_codigo_categoria_proyecto', '=', 'scategoria.codigo_categoria_proyecto');
 		$query->leftjoin('core.privacidad_contenido', 'dato_entidad.codigo_privacidad_contenido', '=', 'privacidad_contenido.codigo_privacidad_contenido');
+
+		$query->where(function ($query) {
+			$query->whereIn('dato_entidad.codigo_privacidad_contenido', [PrivacidadContenido::getPrivacy('public'), PrivacidadContenido::getPrivacy('hidden')]);
+			if(Auth::check()) {
+				$query->orWhere('entidad.seg_codigo_usuario', '=', Auth::user()->codigo_usuario);
+			}
+		});
+
 		$query->whereRaw("trim(lower(usuario.nickname_usuario)) = trim(lower('$nickname'))");
 		return $query->first();
 	}
@@ -370,6 +380,7 @@ class Entidad extends BaseModel {
 		$object->owner = Auth::check() && in_array(Auth::user()->codigo_usuario, $entity->getAllowedUsers() ) ? true : false;
 
 		// Founder
+		$object->codigo_founder = $entity->codigo_founder;
 		$object->nickname_founder = $entity->nickname_founder;
 		$object->imagen_founder = $entity->imagen_founder;
 		$object->nombre_founder = $entity->nombre_founder;
@@ -378,7 +389,7 @@ class Entidad extends BaseModel {
 
 		// Permissions
 		$object->permissions = self::getPermissions();
-        $object->modelo_negocio_institucion = $entity->modelo_negocio_institucion;
+		$object->modelo_negocio_institucion = $entity->modelo_negocio_institucion;
 
 		// Secure srcparams
 		$object->srcparams = TuProyecto::encryptSrcParams([$entity->codigo_entidad, Recurso::getResource('proyectos.gestion')]);
@@ -389,6 +400,7 @@ class Entidad extends BaseModel {
   	{
 		$permissions = new \stdClass();
 		$permissions->see_programs_apply = Auth::check() && Auth::user()->ability('admin,super-admin', 'view-programs-results', ['module'  => '/proyecto']) ? true : false;
+		$permissions->see_bussines_model = Auth::check() && Auth::user()->ability('admin,super-admin', 'view-business-model', ['module'  => '/proyecto']) ? true : false;
   		return $permissions;
   	}
 

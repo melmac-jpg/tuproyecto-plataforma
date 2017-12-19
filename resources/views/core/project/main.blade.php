@@ -2,6 +2,16 @@
 
 @section('project.content')
 	{{-- ------------------ Project Templates JS -------------------- --}}
+	<script type="text/template" id="form-create-project-tpl">
+		<div class="row">
+			<div class="small-12 columns">
+				<div id="content-create-entity-form" class="panel-info with-title radius">
+					<h5 class="title-panel text-left">{{ transtp('entities.create') }}</h5>
+					@include('core.project.form.create')
+				</div>
+			</div>
+		</div>
+	</script>
 
 	{{-- projects filterS menu  --}}
 	<script type="text/template" id="project-sidemenu-filter-tpl">
@@ -521,7 +531,7 @@
 								<li class="tab-title <%- tab=='documentos' ? 'active' : '' %>">
 									<a href="#project-document" title="Documentos" class="get-documents-project">Documentos</a>
 								</li>
-								<% if(modelo_negocio_institucion){ %>
+								<% if( (owner || creator || permissions.see_bussines_model) && modelo_negocio_institucion) { %>
 									<li class="tab-title  <%- tab=='modelodenegocio' ? 'active' : '' %>">
 										<a href="#project-business-model" title="Modelo de negocio" class="get-business-model-project">Modelo de negocio</a>
 									</li>

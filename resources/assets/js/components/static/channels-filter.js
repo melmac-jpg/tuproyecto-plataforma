@@ -10,9 +10,9 @@ import _ from 'lodash';
 import ItemNavLink from '../containers/item-nav-link';
 
 const renderItemChannel = (isInside=false) => {
-    return (ch, i) => (
+    return (ch) => (
         <ItemNavLink
-            key={i}
+            key={ch.codigoCanal}
             to={{
                 pathname: `/comunidad/${ch.urlCanal}`,
                 state: {
@@ -35,7 +35,7 @@ const renderItemCategory = (channels, location) => (
         )) !== -1;
 
         return(
-            <li key={i} className={activeCategory || i === 0 ? 'active' : ''}>
+            <li key={ct.codigoCategoriaCanal} className={activeCategory || i === 0 ? 'active' : ''}>
                 <a className={`collapsible-header ${activeCategory || i === 0 ? 'active' : ''}`}>{ct.nombreCategoriaCanal}</a>
                 <div className="collapsible-body">
                     <ul className="side-navigation">
@@ -69,12 +69,16 @@ class ChannelsFilter extends Component {
                 <h6 className="title-panel white-bg lighter-header clean-bottom text-sm gray-base-text">Canales</h6>
                 <ul className="side-navigation" data-collapsible="expandable">
                     <ItemNavLink
+                        key={0}
                         to={{
                             pathname: `/comunidad`,
-                            state: { channel: '' }
+                            state: {
+                                channel: '',
+                                codChannel: ''
+                            }
                         }}
-                        label={`General`}
                         exact
+                        label={`General`}
                         iconClass={`mdi mdi-pound gray-light mdi-14 gutter-right`}
                     />
                     {

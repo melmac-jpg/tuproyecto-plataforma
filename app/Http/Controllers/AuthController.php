@@ -64,7 +64,9 @@ class AuthController extends Controller {
 			}
 			// Login data
 			$userdata = ['correo_electronico' => $user->correo_electronico, 'password' => Input::get('password')];
-			$data = ['login_open' => 'data-openauto', 'login_error' => Lang::get('app.valid.login')];
+			// $data = ['login_open' => 'data-openauto', 'login_error' => Lang::get('app.valid.login')];
+			$data = ['login_open' => 'data-openauto', 'login_error' => transtp('login.valid')];
+			
 
 			// User institution validate
 			$userInstitution = null;

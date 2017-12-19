@@ -13,4 +13,9 @@ return [
 			'notallowed' => 'Para comprar productos y servicios es necesario que seas afiliado a la cooperativa COOMEVA.'
 		],
 	],
+
+	// Login
+	'login' => [
+		'valid' => 'Usuario o contraseña no coinciden'
+	],	
 ];

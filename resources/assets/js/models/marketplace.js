@@ -48,7 +48,7 @@ app || (app = {});
             'contador_like': 0,
             'nombre_pais': '',
             'url_profile': '',
-            'entidad_usuario': 0,
+            'seg_codigo_usuario': 0,
             'nombre_entidad': '',
             'nickname_entidad': '',
             'avg_purchase_user': 0,

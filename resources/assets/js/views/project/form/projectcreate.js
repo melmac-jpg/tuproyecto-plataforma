@@ -10,7 +10,6 @@ app || (app = {});
 (function  ($, window, document, undefined) {
 
 	app.ProjectCreateView = Backbone.View.extend({
-
 		el: '#content-modal-create-entity',
 		templateFormCompany: _.template( ($('#form-create-company-tpl').html() || '') ),
 		templateFormEntrepreneurship: _.template( ($('#form-create-entrepreneurship-tpl').html() || '') ),
@@ -28,6 +27,8 @@ app || (app = {});
 		*/
 		initialize: function (opts) {
 			_.bindAll(this, 'beforeRender', 'render', 'afterRender', 'openModalCreate');
+
+            if(opts !== undefined && opts.template) { this.template = opts.template; }
 
             if ( opts !== undefined && _.isObject(opts.parameters) ) {
                 this.parameters = $.extend({},this.parameters, opts.parameters);
@@ -75,7 +76,13 @@ app || (app = {});
 		* Render View Element
 		*/
 		render: function(){
-			//Init Attributes
+
+            if(typeof this.template === 'function') {
+                this.$el.html( this.template({}) );
+
+                //Init Attributes
+                this.$formCreate = this.$('#form-create-entity');
+            }
 
 			return this;
 		},
@@ -133,6 +140,7 @@ app || (app = {});
 		},
 
 		onChangeClass: function (e) {
+            console.log( 'entra::', e );
 			e.preventDefault();
 			var _this = this;
 			var projectEmpty = new app.ProjectModel();
@@ -270,8 +278,9 @@ app || (app = {});
 									// Trigger saved event
 									$formReset.trigger('saved', _this.model);
 								}else{
+                                    console.log( 'respuesta::', this.parameters );
                                     // Redirect
-                                    if( !_.isUndefined(_this.parameters.redirect) &&  !_.isNull(_this.parameters.redirect)) {
+                                    if( !_.isUndefined(_this.parameters.redirect) && !_.isNull(_this.parameters.redirect) ) {
                                         window.location = _this.parameters.redirect;
                                     }else{
                                         window.location = window.Misc.urlFull( Route.route('proyecto.proyecto.tab', {proyecto: _this.model.get('url_nickname'), tab: 'basico'}) );
