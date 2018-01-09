@@ -95,7 +95,7 @@
 						</div>
 						<div class="row">
 							<div class="small-12 columns input-field">
-								<select name="sectors" id="sectors" class="browser-default choice-select-deselect change-choice" required data-placeholder="Seleccione sector interes" placeholder="Seleccione sector interes">
+								<select name="sectors" id="sectors" class="browser-default choice-select-deselect change-choice" required data-placeholder="Seleccione sector interés" placeholder="Seleccione sector interés">
 									<option></option>
 									@foreach( App\SectorEconomico::getEconomicSectorsList() as $key => $value)
 										<option value="{{ $key }}" <%- dataFilter.sectors == '{{ $key }}' ? 'selected': ''%>>{{ $value }}</option>
@@ -1185,7 +1185,7 @@
 
 								<div id="mentor-experience-container" class="description-knowledge-mentor editable-item">
 									<h4 class="thin-header inst-color-secondary">
-										<span class="field-text">Mi experiencia</span>
+										<span class="field-text">{!! transtp('mentoring.create.experience') !!}</span>
 										<button class="edit-field-button right edit-field" data-edit-template="experience"><i class="mdi mdi-pencil"></i></button>
 									</h4>
 									<div class="content-experience-mentor field-for-edit edit-field clearfix" data-edit-template="experience">
@@ -1218,7 +1218,7 @@
 
 							<div class="panel-content radius <%- owner ? 'editable' : '' %>">
 								<div id="mentor-specialities-container" class="input-field">
-									<h4 class="thin-header inst-color-secondary">Especialidades (áreas de experiencia)</h4>
+									<h4 class="thin-header inst-color-secondary">{!! transtp('mentoring.create.specialties') !!}</h4>
 									<% if(owner){ %>
 										<select name="codigo_especialidad" id="codigo_especialidad" class="choice-filter-specialities" placeholder="Seleccione una especialidad" data-placeholder="Seleccione una especialidad">
 											<option value="" selected disabled>Seleccione una especialidad</option>
@@ -1235,7 +1235,7 @@
 								</div>
 								<br>
 								<div id="mentor-economic-sector-container" class="input-field">
-									<h4 class="thin-header inst-color-secondary">Sectores Económicos (industrias)</h4>
+									<h4 class="thin-header inst-color-secondary">{!! transtp('mentoring.create.sectors') !!}</h4>
 									<% if(owner){ %>
 										<select name="codigo_sector_economico" id="codigo_sector_economico" class="choice-filter-economic-sector" data-placeholder="Selecciona sector económico" placeholder="Selecciona sector económico">
 											<option value="" selected disabled>Seleccione sector económico</option>
