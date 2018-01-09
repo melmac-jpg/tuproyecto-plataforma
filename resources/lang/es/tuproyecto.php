@@ -52,6 +52,13 @@ return [
 			]
 		],
 
+		'company' => [
+			'industry' => 'Industria',
+			'placeholder' => [
+				'industry' => 'Selecciona industria'
+			]
+		],
+
 		'filters' => [
 			'project' => 'Nombre del proyecto'
 		]
