@@ -3358,9 +3358,9 @@ app || (app = {});
 					_this.$termsPolicy.html( _this.templateTermsCheck({}) );
 					if(_.has($.fn, 'foundation') ) _this.$loginForm.foundation('abide');
 
-					_.extend(respAlert, {
+					/*_.extend(respAlert, {
 						'closeTime': 15000
-					});
+					});*/
 					window.Misc.showAlertBox( respAlert );
 				}
 
