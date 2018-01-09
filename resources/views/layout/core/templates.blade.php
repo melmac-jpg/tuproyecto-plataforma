@@ -664,8 +664,8 @@
 			<br>
 			<div class="row">
 				<div class="tablet-6 columns input-field">
-					<select id="codigo_entidad" name="codigo_entidad" class="" required data-placeholder="Elige un proyecto" placeholder="Elige un proyecto">
-						<option value="" selected disabled>Elige un proyecto</option>
+					<select id="codigo_entidad" name="codigo_entidad" class="" required data-placeholder="Elige un proyecto" placeholder="Proyecto empresarial o empresa">
+						<option value="" selected disabled>Proyecto empresarial o empresa</option>
 						@foreach( App\Entidad::getEntitysList() as $value)
 							<option value="{{ TuProyecto::encryptSrcParams([$value->key]) }}">{{ $value->value }}</option>
 						@endforeach

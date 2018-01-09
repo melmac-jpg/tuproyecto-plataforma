@@ -40,7 +40,7 @@
 						<div class="row">
 							<div class="small-6 columns">
 								<div id="mentor-specialities-container" class="input-field">
-									<h4 class="thin-header sky-blue-text">Especialidades (áreas de experiencia)</h4>
+									<h4 class="thin-header sky-blue-text">{!! transtp('mentoring.create.specialties') !!}</h4>
 									<select name="codigo_especialidad" id="codigo_especialidad" class="choice-filter-specialities" placeholder="Seleccione una especialidad" data-placeholder="Seleccione una especialidad">
 										<option value="" selected disabled>Seleccione una especialidad</option>
 										@foreach( App\Especialidad::getSpecialties() as $key => $value)
@@ -56,7 +56,7 @@
 							</div>
 							<div class="small-6 columns">
 								<div id="mentor-economic-sector-container" class="input-field">
-									<h4 class="thin-header sky-blue-text">Sectores Económicos (industrias)</h4>
+									<h4 class="thin-header sky-blue-text">{!! transtp('mentoring.create.sectors') !!}</h4>
 									<select name="codigo_sector_economico" id="codigo_sector_economico" class="choice-filter-economic-sector" data-placeholder="Selecciona sector económico" placeholder="Selecciona sector económico">
 										<option value="" selected disabled>Seleccione sector económico</option>
 										@foreach( App\SectorEconomico::getSectors() as $sector)
