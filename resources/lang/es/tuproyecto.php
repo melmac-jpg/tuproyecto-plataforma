@@ -92,6 +92,7 @@ return [
 			'specialties' => 'Especialidades (áreas de experiencia)',
 			'sectors' => 'Sectores Económicos (industrias)'
 		],
+        'notification' => 'Tu solicitud ha sido enviada al mentor :mentor para su valoración y aprobación, pronto recibirás su respuesta, gracias.'
 	],
 
 	// Marketplace

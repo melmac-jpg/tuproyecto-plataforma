@@ -10,7 +10,7 @@ app || (app = {});
 (function ($, window, document, undefined) {
 
     app.RequestMentoringView = Backbone.View.extend({
-        
+
         template: _.template( ($('#request-mentoring-tpl').html() || '') ),
         events: {
             'submit #form-request-mentoring': 'onStore'
@@ -58,20 +58,19 @@ app || (app = {});
             // Events Listener
             this.listenTo( this.model, "request", this.loadSpinner );
             this.listenTo( this.model, "sync", this.responseServer );
-            this.listenTo( this.adviceModel, "sync", this.responseServer ); 
+            this.listenTo( this.adviceModel, "sync", this.responseServer );
 
             // Events Listener custome
             this.on( 'beforeRender', this.beforeRender );
             this.on( 'afterRender', this.afterRender );
 
-            this.$modalBase.find('.inner-title-modal').html('Solicitud Mentoria').attr('area-title');
+            this.$modalBase.find('.inner-title-modal').html('Solicitud Mentoría').attr('area-title');
         },
 
         /*
         * Render View Element
         */
         render: function(){
-
             var attributes = this.model.toJSON();
 
             this.$el.html( this.template(attributes) );
@@ -83,7 +82,7 @@ app || (app = {});
             if( _.has($.fn, 'foundation') )
                 this.$el.foundation('abide');
 
-            
+
             return this;
         },
 
@@ -123,7 +122,7 @@ app || (app = {});
                 window.initComponent.chosenTrigger();
 
             if( typeof window.initComponent.initConfigForm == 'function' )
-                window.initComponent.initConfigForm(); 
+                window.initComponent.initConfigForm();
 
             if( _.has($.fn, 'select2') && typeof window.initComponent.select2Trigger == 'function' )
                 window.initComponent.select2Trigger();
@@ -157,7 +156,7 @@ app || (app = {});
 
             // response success or error
             var type = resp.success ? 'success' : 'alert',
-                text = resp.success ? 
+                text = resp.success ?
                     (resp.message !== undefined ? resp.message : '')
                     : resp.errors;
 
@@ -173,7 +172,7 @@ app || (app = {});
 
                 text = listError;
             }
-             
+
             var config = {
                 'text': text,
                 'type': type
@@ -204,16 +203,23 @@ app || (app = {});
 
             if( resp.success ){
                 this.$modalBase.foundation('reveal', 'close');
+
+                window.Misc.showAlertBox( {
+                    'type': 'info',
+                    'text': resp.message,
+                    'closeTime': 7000
+                });
+
                 // Redirect to Content Questions Mentoring
                 url = Route.route('mentoria.preguntas.show', { 'preguntas' : resp.url_asesoria }) ;
-                Backbone.history.navigate(url, { trigger:true })
+                Backbone.history.navigate(url, { trigger:true });
             }
         },
 
         /**
         * Init Tags Input
         */
-        renderTagsPost: function () { 
+        renderTagsPost: function () {
 
             this.$tags_asesoria.tagsInput({
                 'autocomplete_url': document.url + Route.route('tag.index'),

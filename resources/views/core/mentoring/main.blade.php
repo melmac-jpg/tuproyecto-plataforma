@@ -428,7 +428,6 @@
 			{{-- header panel --}}
 			<div class="row">
 				<div class="small-12 columns">
-
 					<div id="header-mentoring-feedback" class="content-header-panel">
 						<div class="row col-equal-height">
 							<div class="small-4 columns">

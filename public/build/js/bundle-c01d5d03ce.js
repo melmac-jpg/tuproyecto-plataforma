@@ -129193,7 +129193,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
                 minSizeError: "{file} es demasiado pequeño, el tamaño mínimo de archivo es {minSizeLimit}.",
                 emptyError: "{file} está vacío, por favor seleccione los archivos nuevamente sin él.",
                 noFilesError: "No hay archivos para cargar",
-                tooManyItemsError: "Demasiados articulos ({netItems}) sería cargado. Límite de artículo es {itemLimit}.",
+                tooManyItemsError: "Demasiados artículos ({netItems}) sería cargado. Límite de artículo es {itemLimit}.",
                 maxHeightImageError: 'La imagen es muy alta.',
                 maxWidthImageError: "La imagen es muy amplia.",
                 minHeightImageError: "La imagen no es lo suficientemente alta",
@@ -129201,7 +129201,16 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
                 retryFailTooManyItems: "Error de reintentos - ha alcanzado el límite de su archivo.",
                 onLeave: "Los archivos se cargan, si se va ahora, la carga se cancelará.",
                 unsupportedBrowserIos8Safari: "Error irrecuperable: este navegador no permite la carga de archivos de ningún tipo debido a errores graves en iOS8 Safari. Utilice iOS8 Chrome hasta que Apple resuelva estos problemas."
-            }
+            },
+
+            text: {
+                fileInputTitle: 'Carga un archivo',
+                failUpload: 'La carga falló',
+                paused: 'Pausado',
+                waitingForResponse: 'Procesando...'
+            },
+
+            confirmMessage: "Estás seguro que quieres eliminar {filename}?"
         };
     }.call(this);
 

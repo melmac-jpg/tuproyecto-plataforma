@@ -211,7 +211,8 @@ app || (app = {});
 						'_token': $('meta[name="csrf-token"]').attr('content'),
 						'codigo_usuario': _this.model.get('codigo_usuario')
 					},
-					forceConfirm: true
+					forceConfirm: true,
+                    confirmMessage: window._tp.confirmMessage
 				},
 				// form: {
 				//     element: 'form-survey-base',
@@ -240,6 +241,7 @@ app || (app = {});
 				dragAndDrop: {
 					extraDropzones: []
 				},
+                text: window._tp.text,
                 messages: window._tp.messages,
 				showMessage: function (message) {
 					return alertify.alert(message);
