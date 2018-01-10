@@ -52,6 +52,13 @@ return [
 			]
 		],
 
+		'company' => [
+			'industry' => 'Industria',
+			'placeholder' => [
+				'industry' => 'Selecciona industria'
+			]
+		],
+
 		'filters' => [
 			'project' => 'Nombre del proyecto'
 		]
@@ -79,6 +86,12 @@ return [
 	// Mentorias
 	'mentoring' => [
 		'invitation' => 'Aún no eres mentor. <a href=":route" class="button xtiny sky-blue radius btn-shadow btn-lowerc btn-clean-margin">Conviértete en mentor</a> y obtén beneficios apoyando a emprendedores a lograr sus metas.',
+		'create' => [
+			'experience' => 'Mi experiencia',
+			'select' => 'Elige un proyecto',
+			'specialties' => 'Especialidades (áreas de experiencia)',
+			'sectors' => 'Sectores Económicos (industrias)'
+		],
 	],
 
 	// Marketplace
@@ -141,5 +154,10 @@ return [
 				'product' => 'gusta tu producto.'
 			]
 		]
-	]
+	],
+
+	// Login
+	'login' => [
+		'valid' => 'Vuelve a ingresar tu contraseña.<br/>Por favor, asegúrate de que el bloqueo de mayúsculas no está activado e inténtalo de nuevo.<br/>¿Olvidaste tu contraseña? <a href="password/email">Solicita una nueva</a>.'
+	],
 ];
