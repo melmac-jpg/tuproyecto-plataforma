@@ -15,8 +15,7 @@ app || (app = {});
 		events:{
 			'submit #form-new-account': 'onValidateRegister',
 			'blur #fld-email-register': 'onValidateEmailRegister',
-			'blur #correo_electronico': 'onValidateEmailLogin',
-			'focus #fld-email-register, #correo_electronico': 'onResetValidate'
+			'blur #correo_electronico': 'onValidateEmailLogin'
 		},
 		templateTermsLogin: _.template( ($('#terms-policy-login-tpl').html() || '') ),
 		templateTermsCheck: _.template( ($('#terms-policy-login-check-tpl').html() || '') ),
@@ -159,21 +158,14 @@ app || (app = {});
 					_this.$termsPolicy.html( _this.templateTermsCheck({}) );
 					if(_.has($.fn, 'foundation') ) _this.$loginForm.foundation('abide');
 
-					/*_.extend(respAlert, {
+					_.extend(respAlert, {
 						'closeTime': 15000
-					});*/
+					});
 					window.Misc.showAlertBox( respAlert );
 				}
 
 			});
 
-		},
-
-		/**
-		* reset alerts
-		*/
-		onResetValidate: function () {
-			this.$el.find('[data-alert]').remove();
 		},
 
 		/**

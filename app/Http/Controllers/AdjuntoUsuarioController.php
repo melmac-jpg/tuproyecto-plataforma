@@ -60,7 +60,7 @@ class AdjuntoUsuarioController extends Controller {
 				abort(403);
 			}
 
-			$user = Usuario::getUserById($codigo_usuario);
+			$user = Usuario::find($codigo_usuario);
 			if(!$user instanceof Usuario) {
 	            abort(404);
 			}

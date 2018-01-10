@@ -120544,12 +120544,12 @@ module.exports={
 	"NODE_ENV": "development",
 	"TEST": true,
 	"port": 3001,
-	"host": "http://localhost",
+	"host": "http://tuproyecto.com",
 	"db": {
 		"name": "tuproyecto",
 		"host": "localhost",
-		"username": "",
-		"password": ""
+		"username": "tuproyecto",
+		"password": "mongoTupr0y3ct0"
 	},
 	"session": {
 		"secret": "TuProyecto",
@@ -120923,7 +120923,7 @@ window.onload = function () {
 };
 
 }).call(this,require('_process'))
-},{"../config":493,"./init-app":537,"./routers/reactroutes":545,"./stores/store":558,"_process":244,"immutable":217,"lodash":231,"react":467,"react-dom":265,"react-redux":403,"react-router-config":409,"react-router-dom":423}],496:[function(require,module,exports){
+},{"../config":493,"./init-app":540,"./routers/reactroutes":548,"./stores/store":561,"_process":244,"immutable":217,"lodash":231,"react":467,"react-dom":265,"react-redux":403,"react-router-config":409,"react-router-dom":423}],496:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -121110,7 +121110,7 @@ AccountDropdown.defaultProps = {
 exports.default = AccountDropdown;
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../helpers/misc":535,"../helpers/states":536,"prop-types":249,"react":467}],497:[function(require,module,exports){
+},{"../helpers/misc":538,"../helpers/states":539,"prop-types":249,"react":467}],497:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -121540,7 +121540,275 @@ BaseEditor.defaultProps = {
 exports.default = BaseEditor;
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../../helpers/misc.js":535,"bootstrap-sass/assets/javascripts/bootstrap/dropdown.js":88,"bootstrap-sass/assets/javascripts/bootstrap/modal.js":89,"bootstrap-sass/assets/javascripts/bootstrap/tooltip.js":90,"prop-types":249,"react":467,"react-summernote":437,"react-summernote/lang/summernote-es-ES.js":438,"summernote/dist/summernote.js":483}],499:[function(require,module,exports){
+},{"../../helpers/misc.js":538,"bootstrap-sass/assets/javascripts/bootstrap/dropdown.js":88,"bootstrap-sass/assets/javascripts/bootstrap/modal.js":89,"bootstrap-sass/assets/javascripts/bootstrap/tooltip.js":90,"prop-types":249,"react":467,"react-summernote":437,"react-summernote/lang/summernote-es-ES.js":438,"summernote/dist/summernote.js":483}],499:[function(require,module,exports){
+'use strict';
+
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+
+var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
+
+var _extends = Object.assign || function (target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i]; for (var key in source) { if (Object.prototype.hasOwnProperty.call(source, key)) { target[key] = source[key]; } } } return target; };
+
+var _createClass = function () { function defineProperties(target, props) { for (var i = 0; i < props.length; i++) { var descriptor = props[i]; descriptor.enumerable = descriptor.enumerable || false; descriptor.configurable = true; if ("value" in descriptor) descriptor.writable = true; Object.defineProperty(target, descriptor.key, descriptor); } } return function (Constructor, protoProps, staticProps) { if (protoProps) defineProperties(Constructor.prototype, protoProps); if (staticProps) defineProperties(Constructor, staticProps); return Constructor; }; }();
+
+var _react = require('react');
+
+var _react2 = _interopRequireDefault(_react);
+
+var _propTypes = require('prop-types');
+
+var _propTypes2 = _interopRequireDefault(_propTypes);
+
+var _misc = require('../../helpers/misc');
+
+var _filterData = require('../decorators/filterData');
+
+var _filterData2 = _interopRequireDefault(_filterData);
+
+var _form = require('./form');
+
+var _form2 = _interopRequireDefault(_form);
+
+function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
+
+function _objectWithoutProperties(obj, keys) { var target = {}; for (var i in obj) { if (keys.indexOf(i) >= 0) continue; if (!Object.prototype.hasOwnProperty.call(obj, i)) continue; target[i] = obj[i]; } return target; }
+
+function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+
+function _classCallCheck(instance, Constructor) { if (!(instance instanceof Constructor)) { throw new TypeError("Cannot call a class as a function"); } }
+
+function _possibleConstructorReturn(self, call) { if (!self) { throw new ReferenceError("this hasn't been initialised - super() hasn't been called"); } return call && (typeof call === "object" || typeof call === "function") ? call : self; }
+
+function _inherits(subClass, superClass) { if (typeof superClass !== "function" && superClass !== null) { throw new TypeError("Super expression must either be null or a function, not " + typeof superClass); } subClass.prototype = Object.create(superClass && superClass.prototype, { constructor: { value: subClass, enumerable: false, writable: true, configurable: true } }); if (superClass) Object.setPrototypeOf ? Object.setPrototypeOf(subClass, superClass) : subClass.__proto__ = superClass; } // resources/assets/js/components/containers/filter-data.js
+
+
+// app components
+
+
+var FilterData = function (_Component) {
+    _inherits(FilterData, _Component);
+
+    function FilterData(props) {
+        _classCallCheck(this, FilterData);
+
+        // initial attributes
+        var _this = _possibleConstructorReturn(this, (FilterData.__proto__ || Object.getPrototypeOf(FilterData)).call(this, props));
+
+        _this.lastSearch = null;
+
+        // initial state
+        _this.state = {
+            isSearching: false,
+            filters: props.dataFilters
+
+            // binding event handlers
+        };_this.handleChange = _this.handleChange.bind(_this);
+        _this.handleClean = _this.handleClean.bind(_this);
+        return _this;
+    }
+
+    _createClass(FilterData, [{
+        key: 'componentDidMount',
+        value: function componentDidMount() {
+            var _this2 = this;
+
+            var cleaners = this.formEl.querySelectorAll('.clean-filters');
+
+            cleaners.forEach(function (cleanEl) {
+                cleanEl.addEventListener('click', _this2.handleClean, false);
+            });
+        }
+    }, {
+        key: 'componentWillUnmount',
+        value: function componentWillUnmount() {
+            var _this3 = this;
+
+            var cleaners = this.formEl.querySelectorAll('.clean-filters');
+
+            cleaners.forEach(function (cleanEl) {
+                cleanEl.removeEventListener('click', _this3.handleClean, false);
+            });
+        }
+    }, {
+        key: 'componentWillReceiveProps',
+        value: function componentWillReceiveProps(nextProps) {
+
+            if (nextProps.dataFilters !== this.props.dataFilters) {
+                this.updateFilters(nextProps.dataFilters);
+            }
+        }
+    }, {
+        key: 'handleClean',
+        value: function handleClean(e) {
+            e.preventDefault();
+            var _props = this.props,
+                dataFilters = _props.dataFilters,
+                filters = _props.filters;
+
+            // reset fields
+
+            this.formObj.resetFields();
+
+            var cleanFilters = _extends({}, this.state.filters);
+            for (var n in cleanFilters) {
+                cleanFilters[n] = undefined;
+            }
+
+            this.updateFilters(_extends({}, dataFilters, cleanFilters));
+        }
+    }, {
+        key: 'handleChange',
+        value: function handleChange(e) {
+            var _this4 = this;
+
+            var field = e.target;
+            e.persist();
+
+            this.verifyFieldValue(field, e.nativeEvent.type).then(function (value) {
+                if (field.name) {
+                    if (!value) {
+                        _this4.updateFilters(field.name, undefined);
+                    } else if (field.type === 'checkbox' && typeof value !== 'boolean') {
+                        _this4.updateFilters(field.name, value, true);
+                    } else {
+                        _this4.updateFilters(field.name, value);
+                    }
+                }
+            });
+
+            if (typeof this.props.onChange === 'function') {
+                this.props.onChange(e);
+            }
+        }
+    }, {
+        key: 'updateFilters',
+        value: function updateFilters(nameOrFilters, value) {
+            var _this5 = this;
+
+            var toggle = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : false;
+            var _props2 = this.props,
+                pageActions = _props2.pageActions,
+                onFilter = _props2.onFilter;
+
+            var nextFilters = (typeof nameOrFilters === 'undefined' ? 'undefined' : _typeof(nameOrFilters)) === 'object' ? nameOrFilters : _defineProperty({}, nameOrFilters, value);
+
+            this.setState(function (prevState) {
+                return {
+                    filters: _extends({}, prevState.filters, nextFilters)
+                };
+            }, function () {
+                pageActions.resetResults([]);
+
+                if (toggle && typeof nameOrFilters === 'string') {
+                    pageActions.toggleFilterItem(nameOrFilters, value);
+                } else {
+                    pageActions.setFilters(_this5.state.filters);
+                }
+
+                // run filter callback
+                if (onFilter) {
+                    onFilter(_this5.state.filters);
+                }
+            });
+        }
+    }, {
+        key: 'verifyFieldValue',
+        value: function verifyFieldValue(field, eventType) {
+            var _this6 = this;
+
+            return new Promise(function (resolve) {
+                var value = field.value;
+
+                // verify the checkbox when they are unchecked
+                if (field.type === 'checkbox' && value === 'on') {
+                    value = field.checked;
+                    resolve(value);
+                } else if (eventType === 'input') {
+                    // delay the change value when the value was typed
+                    if (_this6.lastSearch !== null) {
+                        clearTimeout(_this6.lastSearch);
+                    }
+
+                    _this6.lastSearch = setTimeout(function () {
+                        resolve(value);
+                    }, 500);
+                } else {
+                    resolve(value);
+                }
+            });
+        }
+    }, {
+        key: 'render',
+        value: function render() {
+            var _this7 = this;
+
+            var _props3 = this.props,
+                id = _props3.id,
+                className = _props3.className,
+                children = _props3.children,
+                listId = _props3.listId,
+                pageActions = _props3.pageActions,
+                onChange = _props3.onChange,
+                isLoading = _props3.isLoading,
+                filters = _props3.filters,
+                stale = _props3.stale,
+                sort = _props3.sort,
+                sortReverse = _props3.sortReverse,
+                dataFilters = _props3.dataFilters,
+                onFilter = _props3.onFilter,
+                props = _objectWithoutProperties(_props3, ['id', 'className', 'children', 'listId', 'pageActions', 'onChange', 'isLoading', 'filters', 'stale', 'sort', 'sortReverse', 'dataFilters', 'onFilter']);
+
+            return _react2.default.createElement(
+                _form2.default,
+                _extends({
+                    id: id,
+                    className: className,
+                    onChange: this.handleChange,
+                    formRef: function formRef(node) {
+                        _this7.formEl = node;
+                    },
+                    ref: function ref(form) {
+                        _this7.formObj = form;
+                    }
+                }, props),
+                children
+            );
+        }
+    }]);
+
+    return FilterData;
+}(_react.Component);
+
+FilterData.propTypes = {
+    listId: _propTypes2.default.string.isRequired,
+    pageActions: _propTypes2.default.shape({
+        setFilter: _propTypes2.default.func.isRequired,
+        setFilters: _propTypes2.default.func.isRequired,
+        toggleFilterItem: _propTypes2.default.func.isRequired,
+        resetFilters: _propTypes2.default.func.isRequired
+    }).isRequired,
+    id: _propTypes2.default.string.isRequired,
+    className: _propTypes2.default.string,
+    onChange: _propTypes2.default.func,
+    isLoading: _propTypes2.default.bool.isRequired,
+    filters: _propTypes2.default.object.isRequired,
+    dataFilters: _propTypes2.default.object,
+    onFilter: _propTypes2.default.func
+};
+
+FilterData.defaultProps = {
+    isLoading: false,
+    filters: {},
+    listId: '',
+    className: 'box-filters-choice',
+    dataFilters: {}
+};
+
+exports.default = (0, _filterData2.default)(FilterData);
+
+},{"../../helpers/misc":538,"../decorators/filterData":505,"./form":500,"prop-types":249,"react":467}],500:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -121582,6 +121850,8 @@ function _possibleConstructorReturn(self, call) { if (!self) { throw new Referen
 
 function _inherits(subClass, superClass) { if (typeof superClass !== "function" && superClass !== null) { throw new TypeError("Super expression must either be null or a function, not " + typeof superClass); } subClass.prototype = Object.create(superClass && superClass.prototype, { constructor: { value: subClass, enumerable: false, writable: true, configurable: true } }); if (superClass) Object.setPrototypeOf ? Object.setPrototypeOf(subClass, superClass) : subClass.__proto__ = superClass; }
 
+var Foundation = global && global.Foundation ? (typeof window !== "undefined" ? window['Foundation'] : typeof global !== "undefined" ? global['Foundation'] : null) : null;
+
 var Form = function (_Component) {
     _inherits(Form, _Component);
 
@@ -121597,6 +121867,7 @@ var Form = function (_Component) {
         _this._handleSubmit = _this._handleSubmit.bind(_this);
         _this._handleChange = _this._handleChange.bind(_this);
         _this.handleSubmit = _this.handleSubmit.bind(_this);
+        Form.resetFields = _this.resetFields.bind(_this);
         return _this;
     }
 
@@ -121678,6 +121949,25 @@ var Form = function (_Component) {
             this.props.onSubmit && this.props.onSubmit(evt, formData);
         }
     }, {
+        key: 'resetFields',
+        value: function resetFields() {
+            var $formEl = (0, _jquery2.default)(this.formEl);
+
+            if (this.formEl) {
+                (0, _jquery2.default)(document).foundation('abide', 'reset', $formEl);
+
+                var $resetedInputs = (0, _jquery2.default)(':input', this.formEl).not(':button, :submit, :reset, :hidden, :checkbox, :radio, .select-dropdown').val('');
+
+                if (Foundation && $resetedInputs.length) {
+                    $resetedInputs.removeAttr(Foundation.libs.abide.invalid_attr);
+                }
+
+                // reset selects
+                this.formEl.reset();
+                $formEl.find('select').val('').trigger('change.select2');
+            }
+        }
+    }, {
         key: 'render',
         value: function render() {
             var _this3 = this;
@@ -121726,7 +122016,7 @@ Form.defaultProps = {
 exports.default = Form;
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../../helpers/misc":535,"../../stores/form":551,"prop-types":249,"react":467}],500:[function(require,module,exports){
+},{"../../helpers/misc":538,"../../stores/form":554,"prop-types":249,"react":467}],501:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -121794,7 +122084,7 @@ ItemCheckLink.propTypes = {
 
 exports.default = ItemCheckLink;
 
-},{"prop-types":249,"react":467,"react-router-dom":423}],501:[function(require,module,exports){
+},{"prop-types":249,"react":467,"react-router-dom":423}],502:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -121866,7 +122156,7 @@ ItemNavLink.propTypes = {
 
 exports.default = ItemNavLink;
 
-},{"prop-types":249,"react":467,"react-router-dom":423}],502:[function(require,module,exports){
+},{"prop-types":249,"react":467,"react-router-dom":423}],503:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -122093,7 +122383,7 @@ var TagsAutosuggest = function (_Component) {
 
             this.lastRequestId = setTimeout(function () {
 
-                _axios2.default.get(reqEndpoint, {
+                _axios2.default.get(_misc2.default.urlFull(_laroute2.default.route('tag.index')), {
                     headers: {
                         "X-Requested-With": "XMLHttpRequest"
                     },
@@ -122187,12 +122477,12 @@ TagsAutosuggest.defaultProps = {
     onlyUnique: true,
     disabled: false,
     maxTags: -1,
-    reqEndpoint: _misc2.default.urlFull(_laroute2.default.route('tag.index'))
+    reqEndpoint: ''
 };
 
 exports.default = TagsAutosuggest;
 
-},{"../../helpers/laroute":534,"../../helpers/misc":535,"axios":52,"prop-types":249,"react":467,"react-autosuggest":257,"react-tagsinput":439}],503:[function(require,module,exports){
+},{"../../helpers/laroute":537,"../../helpers/misc":538,"axios":52,"prop-types":249,"react":467,"react-autosuggest":257,"react-tagsinput":439}],504:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -122300,7 +122590,30 @@ function controlStateFilter(WrapperList) {
     return WrapList;
 }
 
-},{"prop-types":249,"react":467}],504:[function(require,module,exports){
+},{"prop-types":249,"react":467}],505:[function(require,module,exports){
+'use strict';
+
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports.default = filterData;
+
+var _paginateThis = require('@orange-marmalade/paginate-this');
+
+var _selectors = require('./selectors');
+
+var _selectors2 = _interopRequireDefault(_selectors);
+
+function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
+
+// resources/assets/js/components/decorators/filterData.js
+function filterData(Component) {
+    return _paginateThis.decorators.decorate(Component, function (props) {
+        return (0, _selectors2.default)(props.paginator).filterData();
+    });
+}
+
+},{"./selectors":506,"@orange-marmalade/paginate-this":33}],506:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -122319,12 +122632,23 @@ function select(paginator) {
         };
     };
 
+    var filterData = function filterData() {
+        return {
+            isLoading: paginator.get('isLoading'),
+            stale: paginator.get('stale'),
+            filters: paginator.get('filters').toJS(),
+            sort: paginator.get('sort'),
+            sortReverse: paginator.get('sortReverse')
+        };
+    };
+
     return {
-        tabulateByState: tabulateByState
+        tabulateByState: tabulateByState,
+        filterData: filterData
     };
 }
 
-},{}],505:[function(require,module,exports){
+},{}],507:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -122350,7 +122674,7 @@ function tabulateByState(WrapperList) {
     });
 } // resources/assets/js/components/decorators/tabulateByState.js
 
-},{"./controlStateFilter":503,"./selectors":504,"@orange-marmalade/paginate-this":33}],506:[function(require,module,exports){
+},{"./controlStateFilter":504,"./selectors":506,"@orange-marmalade/paginate-this":33}],508:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -122463,7 +122787,7 @@ var styles = {
 
 exports.default = _paginateThis.decorators.paginate(LoadMoreBound);
 
-},{"@orange-marmalade/paginate-this":33,"prop-types":249,"react":467}],507:[function(require,module,exports){
+},{"@orange-marmalade/paginate-this":33,"prop-types":249,"react":467}],509:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -122509,7 +122833,7 @@ NoResults.defaultProps = {
 
 exports.default = NoResults;
 
-},{"prop-types":249,"react":467}],508:[function(require,module,exports){
+},{"prop-types":249,"react":467}],510:[function(require,module,exports){
 "use strict";
 
 Object.defineProperty(exports, "__esModule", {
@@ -122592,7 +122916,7 @@ var BillingData = function BillingData(_ref) {
 }; // resources/assets/components/payment/billing-data.js
 exports.default = BillingData;
 
-},{"react":467}],509:[function(require,module,exports){
+},{"react":467}],511:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -122767,7 +123091,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch) {
 exports.default = (0, _reactRedux.connect)(mapStateToProps, mapDispatchToProps)(PaymentForm);
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../../../helpers/misc.js":535,"../../../stores/payment":556,"../../containers/form":499,"./billing-data":508,"./payment-mode":510,"prop-types":249,"react":467,"react-redux":403,"react-router-dom":423,"redux":475}],510:[function(require,module,exports){
+},{"../../../helpers/misc.js":538,"../../../stores/payment":559,"../../containers/form":500,"./billing-data":510,"./payment-mode":512,"prop-types":249,"react":467,"react-redux":403,"react-router-dom":423,"redux":475}],512:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -122916,7 +123240,7 @@ var PaymentMode = function PaymentMode(_ref) {
 
 exports.default = PaymentMode;
 
-},{"../../../helpers/states":536,"react":467,"react-router-dom":423}],511:[function(require,module,exports){
+},{"../../../helpers/states":539,"react":467,"react-router-dom":423}],513:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -123038,7 +123362,7 @@ var mapStateToProps = function mapStateToProps(state) {
 
 exports.default = (0, _reactRedux.connect)(mapStateToProps)(PaymentDetail);
 
-},{"prop-types":249,"react":467,"react-redux":403}],512:[function(require,module,exports){
+},{"prop-types":249,"react":467,"react-redux":403}],514:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -123170,7 +123494,7 @@ Preload.defaultProps = {
 exports.default = Preload;
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"prop-types":249,"react":467}],513:[function(require,module,exports){
+},{"prop-types":249,"react":467}],515:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -123208,7 +123532,7 @@ var SimpleEditor = function SimpleEditor(_ref) {
 
 exports.default = SimpleEditor;
 
-},{"./containers/base-editor":498,"react":467}],514:[function(require,module,exports){
+},{"./containers/base-editor":498,"react":467}],516:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -123254,7 +123578,7 @@ var ActiveAccount = function ActiveAccount(_ref, _ref2) {
         _react2.default.createElement(
             'a',
             { href: '' + session.rootUrl + _laroute2.default.route('verify.account'), className: 'button small sky-blye radius btn-lowerc bold-text' },
-            (0, _initApp.formatMessage)('comunity/verify_account/label_action')
+            (0, _initApp.formatMessage)('community/verify_account/label_action')
         )
     );
 };
@@ -123264,12 +123588,12 @@ ActiveAccount.contextTypes = {
 };
 
 ActiveAccount.defaultProps = {
-    text: (0, _initApp.formatMessage)('comunity/verify_account/description')
+    text: (0, _initApp.formatMessage)('community/verify_account/description')
 };
 
 exports.default = ActiveAccount;
 
-},{"../../helpers/laroute":534,"../../init-app":537,"prop-types":249,"react":467}],515:[function(require,module,exports){
+},{"../../helpers/laroute":537,"../../init-app":540,"prop-types":249,"react":467}],517:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -123501,7 +123825,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch) {
 exports.default = (0, _reactRouterDom.withRouter)((0, _reactRedux.connect)(null, mapDispatchToProps)((0, _tabulateByState2.default)(ArticlesSection)));
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../../helpers/laroute":534,"../../helpers/misc":535,"../../helpers/states":536,"../../init-app":537,"../../stores/article":546,"../decorators/tabulateByState":505,"../no-results":507,"../preload":512,"lodash":231,"prop-types":249,"react":467,"react-no-ssr":393,"react-redux":403,"react-router-dom":423,"redux":475}],516:[function(require,module,exports){
+},{"../../helpers/laroute":537,"../../helpers/misc":538,"../../helpers/states":539,"../../init-app":540,"../../stores/article":549,"../decorators/tabulateByState":507,"../no-results":509,"../preload":514,"lodash":231,"prop-types":249,"react":467,"react-no-ssr":393,"react-redux":403,"react-router-dom":423,"redux":475}],518:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -123677,7 +124001,7 @@ var mapStateToProps = function mapStateToProps(state) {
 exports.default = (0, _reactRouterDom.withRouter)((0, _reactRedux.connect)(mapStateToProps)(ChannelsFilter));
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../containers/item-nav-link":501,"lodash":231,"prop-types":249,"react":467,"react-redux":403,"react-router-dom":423}],517:[function(require,module,exports){
+},{"../containers/item-nav-link":502,"lodash":231,"prop-types":249,"react":467,"react-redux":403,"react-router-dom":423}],519:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -123896,7 +124220,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch) {
 
 exports.default = (0, _reactRouterDom.withRouter)((0, _reactRedux.connect)(null, mapDispatchToProps)((0, _tabulateByState2.default)(CoursesSection)));
 
-},{"../../helpers/laroute":534,"../../helpers/misc":535,"../../helpers/states":536,"../../init-app":537,"../../stores/course":548,"../decorators/tabulateByState":505,"../no-results":507,"../preload":512,"lodash":231,"prop-types":249,"react":467,"react-no-ssr":393,"react-redux":403,"react-router-dom":423,"redux":475}],518:[function(require,module,exports){
+},{"../../helpers/laroute":537,"../../helpers/misc":538,"../../helpers/states":539,"../../init-app":540,"../../stores/course":551,"../decorators/tabulateByState":507,"../no-results":509,"../preload":514,"lodash":231,"prop-types":249,"react":467,"react-no-ssr":393,"react-redux":403,"react-router-dom":423,"redux":475}],520:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -124147,7 +124471,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch) {
 
 exports.default = (0, _reactRouterDom.withRouter)((0, _reactRedux.connect)(null, mapDispatchToProps)((0, _tabulateByState2.default)(EventsSection)));
 
-},{"../../helpers/laroute":534,"../../helpers/misc":535,"../../helpers/states":536,"../../init-app":537,"../../stores/event":550,"../decorators/tabulateByState":505,"../no-results":507,"../preload":512,"lodash":231,"moment":233,"prop-types":249,"react":467,"react-no-ssr":393,"react-redux":403,"react-router-dom":423,"redux":475}],519:[function(require,module,exports){
+},{"../../helpers/laroute":537,"../../helpers/misc":538,"../../helpers/states":539,"../../init-app":540,"../../stores/event":553,"../decorators/tabulateByState":507,"../no-results":509,"../preload":514,"lodash":231,"moment":233,"prop-types":249,"react":467,"react-no-ssr":393,"react-redux":403,"react-router-dom":423,"redux":475}],521:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -124431,7 +124755,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch) {
 exports.default = (0, _reactRouterDom.withRouter)((0, _reactRedux.connect)(null, mapDispatchToProps)((0, _tabulateByState2.default)(ForumsSection)));
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../../helpers/laroute":534,"../../helpers/misc":535,"../../helpers/states":536,"../../init-app":537,"../../stores/forum":552,"../decorators/tabulateByState":505,"../no-results":507,"../preload":512,"lodash":231,"moment":233,"prop-types":249,"react":467,"react-no-ssr":393,"react-redux":403,"react-router-dom":423,"redux":475}],520:[function(require,module,exports){
+},{"../../helpers/laroute":537,"../../helpers/misc":538,"../../helpers/states":539,"../../init-app":540,"../../stores/forum":555,"../decorators/tabulateByState":507,"../no-results":509,"../preload":514,"lodash":231,"moment":233,"prop-types":249,"react":467,"react-no-ssr":393,"react-redux":403,"react-router-dom":423,"redux":475}],522:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -124537,7 +124861,7 @@ var mapStateToProps = function mapStateToProps(state) {
 
 exports.default = (0, _reactRedux.connect)(mapStateToProps)(ProfileCompletedInfo);
 
-},{"../../helpers/laroute":534,"../../helpers/misc":535,"react":467,"react-redux":403}],521:[function(require,module,exports){
+},{"../../helpers/laroute":537,"../../helpers/misc":538,"react":467,"react-redux":403}],523:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -124771,7 +125095,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch) {
 
 exports.default = (0, _reactRedux.connect)(mapStateToProps, mapDispatchToProps)(ButtonPublishing);
 
-},{"../../helpers/misc":535,"../../helpers/states":536,"../../stores/wall":559,"axios":52,"prop-types":249,"react":467,"react-redux":403,"react-router-dom":423,"redux":475}],522:[function(require,module,exports){
+},{"../../helpers/misc":538,"../../helpers/states":539,"../../stores/wall":562,"axios":52,"prop-types":249,"react":467,"react-redux":403,"react-router-dom":423,"redux":475}],524:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -124937,7 +125261,7 @@ Entry.defaultProps = {
 
 exports.default = _paginateThis.decorators.withRecordProps(Entry);
 
-},{"../../helpers/misc":535,"../../helpers/states":536,"../account-dropdown":496,"@orange-marmalade/paginate-this":33,"moment":233,"prop-types":249,"react":467}],523:[function(require,module,exports){
+},{"../../helpers/misc":538,"../../helpers/states":539,"../account-dropdown":496,"@orange-marmalade/paginate-this":33,"moment":233,"prop-types":249,"react":467}],525:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -125015,7 +125339,117 @@ var ChoosePublishing = function ChoosePublishing(_ref) {
 // app components
 exports.default = ChoosePublishing;
 
-},{"../../containers/item-check-link":500,"prop-types":249,"react":467,"react-router-dom":423}],524:[function(require,module,exports){
+},{"../../containers/item-check-link":501,"prop-types":249,"react":467,"react-router-dom":423}],526:[function(require,module,exports){
+'use strict';
+
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+
+var _react = require('react');
+
+var _react2 = _interopRequireDefault(_react);
+
+var _states = require('../../../helpers/states');
+
+var _filterData = require('../../containers/filter-data');
+
+var _filterData2 = _interopRequireDefault(_filterData);
+
+function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
+
+function _objectWithoutProperties(obj, keys) { var target = {}; for (var i in obj) { if (keys.indexOf(i) >= 0) continue; if (!Object.prototype.hasOwnProperty.call(obj, i)) continue; target[i] = obj[i]; } return target; } // resources/assets/js/components/wall/form/filter-content.js
+
+
+// apps component
+
+
+var FilterContent = function FilterContent(_ref) {
+    var listId = _ref.listId,
+        props = _objectWithoutProperties(_ref, ['listId']);
+
+    return _react2.default.createElement(
+        'div',
+        { className: 'panel-content with-title radius' },
+        _react2.default.createElement(
+            'h6',
+            { className: 'title-panel white-bg lighter-header clean-bottom text-sm gray-base-text' },
+            'Filtra por tipo de contenido'
+        ),
+        _react2.default.createElement(
+            _filterData2.default,
+            { id: 'form_filter_content', listId: listId },
+            _react2.default.createElement(
+                'ul',
+                { className: 'side-nav-slide' },
+                _react2.default.createElement(
+                    'li',
+                    null,
+                    _react2.default.createElement('input', { type: 'checkbox', name: 'filter_content', id: 'filter_post_content', value: (0, _states.getModule)('wall') }),
+                    _react2.default.createElement(
+                        'label',
+                        { htmlFor: 'filter_post_content', className: 'check-right' },
+                        _react2.default.createElement(
+                            'span',
+                            { className: 'text-md' },
+                            _react2.default.createElement('i', { className: 'mdi mdi-pin mdi-16 vcenter gray-light gutter-right' }),
+                            'Post'
+                        )
+                    )
+                ),
+                _react2.default.createElement(
+                    'li',
+                    null,
+                    _react2.default.createElement('input', { type: 'checkbox', name: 'filter_content', id: 'filter_event_content', value: (0, _states.getModule)('calendar') }),
+                    _react2.default.createElement(
+                        'label',
+                        { htmlFor: 'filter_event_content', className: 'check-right' },
+                        _react2.default.createElement(
+                            'span',
+                            { className: 'text-md' },
+                            _react2.default.createElement('i', { className: 'mdi mdi-calendar mdi-16 vcenter gray-light gutter-right' }),
+                            'Evento'
+                        )
+                    )
+                ),
+                _react2.default.createElement(
+                    'li',
+                    null,
+                    _react2.default.createElement('input', { type: 'checkbox', name: 'filter_content', id: 'filter_forum_content', value: (0, _states.getModule)('forum') }),
+                    _react2.default.createElement(
+                        'label',
+                        { htmlFor: 'filter_forum_content', className: 'check-right' },
+                        _react2.default.createElement(
+                            'span',
+                            { className: 'text-md' },
+                            _react2.default.createElement('i', { className: 'mdi mdi-forum mdi-16 vcenter gray-light gutter-right' }),
+                            'Foro'
+                        )
+                    )
+                ),
+                _react2.default.createElement(
+                    'li',
+                    null,
+                    _react2.default.createElement('input', { type: 'checkbox', name: 'filter_content', id: 'filter_article_content', value: (0, _states.getModule)('blog') }),
+                    _react2.default.createElement(
+                        'label',
+                        { htmlFor: 'filter_article_content', className: 'check-right' },
+                        _react2.default.createElement(
+                            'span',
+                            { className: 'text-md' },
+                            _react2.default.createElement('i', { className: 'mdi mdi-pen mdi-16 vcenter gray-light gutter-right' }),
+                            'Art\xEDculo'
+                        )
+                    )
+                )
+            )
+        )
+    );
+};
+
+exports.default = FilterContent;
+
+},{"../../../helpers/states":539,"../../containers/filter-data":499,"react":467}],527:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -125316,7 +125750,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch) {
 
 exports.default = (0, _reactRedux.connect)(mapStateToProps, mapDispatchToProps)(FormEvent);
 
-},{"../../../helpers/laroute":534,"../../../helpers/misc":535,"../../../stores/wall":559,"../../simple-editor":513,"./form-publish":527,"prop-types":249,"react":467,"react-no-ssr":393,"react-redux":403,"redux":475}],525:[function(require,module,exports){
+},{"../../../helpers/laroute":537,"../../../helpers/misc":538,"../../../stores/wall":562,"../../simple-editor":515,"./form-publish":530,"prop-types":249,"react":467,"react-no-ssr":393,"react-redux":403,"redux":475}],528:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -125457,8 +125891,7 @@ var FormForum = function (_Component) {
                                         'select',
                                         {
                                             name: 'url_canal',
-                                            defaultValue: props.channelUrl === 'general' ? '' : props.channelUrl,
-                                            required: true
+                                            defaultValue: props.channelUrl === 'general' ? '' : props.channelUrl
                                         },
                                         _react2.default.createElement(
                                             'option',
@@ -125566,7 +125999,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch) {
 
 exports.default = (0, _reactRedux.connect)(mapStateToProps, mapDispatchToProps)(FormForum);
 
-},{"../../../helpers/laroute":534,"../../../helpers/misc":535,"../../../stores/wall":559,"../../containers/tags-autosuggest":502,"../../simple-editor":513,"./form-publish":527,"prop-types":249,"react":467,"react-no-ssr":393,"react-redux":403,"redux":475}],526:[function(require,module,exports){
+},{"../../../helpers/laroute":537,"../../../helpers/misc":538,"../../../stores/wall":562,"../../containers/tags-autosuggest":503,"../../simple-editor":515,"./form-publish":530,"prop-types":249,"react":467,"react-no-ssr":393,"react-redux":403,"redux":475}],529:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -125758,7 +126191,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch) {
 
 exports.default = (0, _reactRedux.connect)(mapStateToProps, mapDispatchToProps)(FormPost);
 
-},{"../../../helpers/misc":535,"../../../stores/wall":559,"./form-publish":527,"prop-types":249,"react":467,"react-redux":403,"redux":475}],527:[function(require,module,exports){
+},{"../../../helpers/misc":538,"../../../stores/wall":562,"./form-publish":530,"prop-types":249,"react":467,"react-redux":403,"redux":475}],530:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -126040,7 +126473,7 @@ FormPublish.contextTypes = {
 exports.default = FormPublish;
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../../../init-app":537,"../../containers/form":499,"./top-form-publish":529,"prop-types":249,"react":467}],528:[function(require,module,exports){
+},{"../../../init-app":540,"../../containers/form":500,"./top-form-publish":532,"prop-types":249,"react":467}],531:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -126185,7 +126618,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch) {
 
 exports.default = (0, _reactRedux.connect)(mapStateToProps, mapDispatchToProps)(FormSubscribeChannel);
 
-},{"../../../helpers/misc":535,"../../../stores/wall":559,"../../containers/form":499,"prop-types":249,"react":467,"react-redux":403,"redux":475}],529:[function(require,module,exports){
+},{"../../../helpers/misc":538,"../../../stores/wall":562,"../../containers/form":500,"prop-types":249,"react":467,"react-redux":403,"redux":475}],532:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -126341,7 +126774,7 @@ var styles = {
 exports.default = (0, _reactRedux.connect)(mapStateToProps)(TopFormPublish);
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../../../helpers/misc":535,"prop-types":249,"react":467,"react-redux":403}],530:[function(require,module,exports){
+},{"../../../helpers/misc":538,"prop-types":249,"react":467,"react-redux":403}],533:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -126520,7 +126953,7 @@ var mapStateToProps = function mapStateToProps(state) {
 
 exports.default = (0, _reactRedux.connect)(mapStateToProps)(Publishing);
 
-},{"./button-publishing":521,"./form/choose-publishing":523,"./form/form-event":524,"./form/form-forum":525,"./form/form-post":526,"./form/form-subscribe-channel":528,"prop-types":249,"react":467,"react-redux":403,"react-router-dom":423}],531:[function(require,module,exports){
+},{"./button-publishing":523,"./form/choose-publishing":525,"./form/form-event":527,"./form/form-forum":528,"./form/form-post":529,"./form/form-subscribe-channel":531,"prop-types":249,"react":467,"react-redux":403,"react-router-dom":423}],534:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -126649,8 +127082,7 @@ var WallEntries = function (_Component) {
         value: function componentWillMount() {
             var _props = this.props,
                 location = _props.location,
-                showByChannel = _props.showByChannel,
-                initPagination = _props.initPagination;
+                showByChannel = _props.showByChannel;
 
             var stateChannel = location.state && location.state.channel;
 
@@ -126760,7 +127192,6 @@ WallEntries.propTypes = {
     isLoading: _propTypes2.default.bool.isRequired,
     isAdding: _propTypes2.default.bool.isRequired,
     pageQuery: _propTypes2.default.object.isRequired,
-    initPagination: _propTypes2.default.func.isRequired,
     showByChannel: _propTypes2.default.func.isRequired,
     results: _propTypes2.default.arrayOf(_propTypes2.default.object).isRequired,
     listId: _propTypes2.default.string.isRequired,
@@ -126789,13 +127220,13 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch) {
 
 exports.default = (0, _reactRouterDom.withRouter)((0, _reactRedux.connect)(mapStateToProps, mapDispatchToProps)(_paginateThis.decorators.tabulate(WallEntries)));
 
-},{"../../helpers/states":536,"../../init-app":537,"../../stores/wall":559,"../load-more-bound":506,"../no-results":507,"../preload":512,"./entry":522,"./publishing":530,"@orange-marmalade/paginate-this":33,"lodash":231,"prop-types":249,"react":467,"react-no-ssr":393,"react-redux":403,"react-router-dom":423,"redux":475}],532:[function(require,module,exports){
+},{"../../helpers/states":539,"../../init-app":540,"../../stores/wall":562,"../load-more-bound":508,"../no-results":509,"../preload":514,"./entry":524,"./publishing":533,"@orange-marmalade/paginate-this":33,"lodash":231,"prop-types":249,"react":467,"react-no-ssr":393,"react-redux":403,"react-router-dom":423,"redux":475}],535:[function(require,module,exports){
 module.exports={"DOMDocument":{"Shape":[{"charid":"1","path":[{"color":"#e6e6e6","colorOpacity":"1","d":"M 17.75 129.3l0 21l113.45 0l0 -21l-113.45 0","pathType":"Fill","stroke":"none"},{"color":"#e6e6e6","colorOpacity":"1","d":"M 18.25 165.8l0 9l128.45 0l0 -9l-128.45 0","pathType":"Fill","stroke":"none"},{"color":"#e6e6e6","colorOpacity":"1","d":"M 90.2 90.55q12.55 -12.55 12.55 -30.2q0 -17.6 -12.55 -30.15q-12.55 -12.55 -30.15 -12.55q-17.6 0 -30.15 12.55q-12.55 12.55 -12.55 30.15q0 17.6 12.55 30.2q12.55 12.55 30.15 12.55q17.6 0 30.15 -12.55","pathType":"Fill","stroke":"none"},{"color":"#e6e6e6","colorOpacity":"1","d":"M 315.65 101.8l0 -8.5l-195.95 0l0 8.5l195.95 0","pathType":"Fill","stroke":"none"},{"color":"#e6e6e6","colorOpacity":"1","d":"M 462.85 170.85q0 -3.25 -2.3 -5.55q-2.25 -2.3 -5.5 -2.3q-3.25 0 -5.55 2.3q-2.3 2.3 -2.3 5.55q0 3.25 2.3 5.5q2.3 2.3 5.55 2.3q3.25 0 5.5 -2.3q2.3 -2.25 2.3 -5.5","pathType":"Fill","stroke":"none"},{"color":"#e6e6e6","colorOpacity":"1","d":"M 482.3 165.8l-15.1 0l0 9l15.1 0l0 -9","pathType":"Fill","stroke":"none"},{"color":"#e6e6e6","colorOpacity":"1","d":"M 474.2 32.8l0 -14l-355 0l0 14l355 0","pathType":"Fill","stroke":"none"},{"color":"#e6e6e6","colorOpacity":"1","d":"M 563.55 170.85q0 -4.75 -3.35 -8.15q-3.4 -3.35 -8.15 -3.35q-4.75 0 -8.15 3.35q-3.35 3.4 -3.35 8.15q0 4.75 3.35 8.15q3.4 3.35 8.15 3.35q4.75 0 8.15 -3.35q3.35 -3.4 3.35 -8.15","pathType":"Fill","stroke":"none"},{"color":"#e6e6e6","colorOpacity":"1","d":"M 516.85 165.8l0 9l15.15 0l0 -9l-15.15 0","pathType":"Fill","stroke":"none"},{"color":"#e6e6e6","colorOpacity":"1","d":"M 512.85 170.85q0 -3.25 -2.3 -5.55q-2.25 -2.3 -5.5 -2.3q-3.25 0 -5.55 2.3q-2.3 2.3 -2.3 5.55q0 3.25 2.3 5.5q2.3 2.3 5.55 2.3q3.25 0 5.5 -2.3q2.3 -2.25 2.3 -5.5","pathType":"Fill","stroke":"none"},{"color":"#e6e6e6","colorOpacity":"1","d":"M 546.2 62.8l0 -8.5l-426.5 0l0 8.5l426.5 0","pathType":"Fill","stroke":"none"},{"color":"#e6e6e6","colorOpacity":"1","d":"M 546.2 82.3l0 -8.5l-426.5 0l0 8.5l426.5 0","pathType":"Fill","stroke":"none"}]},{"charid":"3","path":[{"linearGradient":{"x1":"-727.037","y1":"1045.8","x2":"1306.938","y2":"1045.8","spreadMethod":"pad","stop":[{"offset":"0","stopColor":"#e6e6e6","stopOpacity":"1"},{"offset":"25.882","stopColor":"#e6e6e6","stopOpacity":"1"},{"offset":"38.039","stopColor":"#f2f2f2","stopOpacity":"1"},{"offset":"49.804","stopColor":"#ffffff","stopOpacity":"1"},{"offset":"61.961","stopColor":"#f2f2f2","stopOpacity":"1"},{"offset":"74.118","stopColor":"#e6e6e6","stopOpacity":"1"},{"offset":"100","stopColor":"#e6e6e6","stopOpacity":"1"}]},"d":"M 1306.95 1146.15l0 -200.7l-2033.95 0l0 200.7l2033.95 0","pathType":"Fill","stroke":"none"}]},{"charid":"7","path":[{"color":"#f7f7f7","colorOpacity":"1","d":"M 1.2 764.35q-1.2 1.15 -1.2 2.8l0 195.2q0 1.65 1.2 2.85q1.15 1.15 2.8 1.15l571.95 0q1.65 0 2.85 -1.15q1.15 -1.2 1.15 -2.85l0 -195.2q0 -1.65 -1.15 -2.8q-1.2 -1.2 -2.85 -1.2l-571.95 0q-1.65 0 -2.8 1.2","pathType":"Fill","stroke":"none"}]}],"Bitmaps":[],"Sounds":[],"Text":[],"Timeline":[{"charid":"9","frameCount":"19","Frame":[{"num":"0","Command":[{"cmdType":"Place","charid":"3","objectId":"1","placeAfter":"0","transformMatrix":"1,0,0,1,-290,-1045.8"}]}]},{"charid":"10","frameCount":"1","Frame":[{"num":"0","Command":[{"cmdType":"Place","charid":"3","objectId":"1","placeAfter":"0","transformMatrix":"1,0,0,1,-289.95,-1045.8"}]}]},{"frameCount":"20","Frame":[{"num":"0","Command":[{"cmdType":"Place","charid":"1","objectId":"1","placeAfter":"0","transformMatrix":"1,0,0,1,-0.45,-0.05"},{"cmdType":"Place","charid":"9","objectId":"2","placeAfter":"1","transformMatrix":"1,0,0,1,-436.95,100"},{"cmdType":"UpdateColorTransform","objectId":"2","colorMatrix":"1,0,1,0,1,0,1,0,"},{"cmdType":"Place","charid":"7","objectId":"3","placeAfter":"2","transformMatrix":"1,0,0,0.984,0.05,-751.15"},{"cmdType":"UpdateMask","objectId":"1","maskTill":"2"}]},{"num":"1","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,-360.45,100"}]},{"num":"2","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,-283.9,100"}]},{"num":"3","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,-207.4,100"}]},{"num":"4","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,-130.85,100"}]},{"num":"5","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,-54.35,100"}]},{"num":"6","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,22.2,100"}]},{"num":"7","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,98.7,100"}]},{"num":"8","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,175.2,100"}]},{"num":"9","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,251.75,100"}]},{"num":"10","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,328.25,100"}]},{"num":"11","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,404.8,100"}]},{"num":"12","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,481.3,100"}]},{"num":"13","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,557.8,100"}]},{"num":"14","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,634.35,100"}]},{"num":"15","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,710.85,100"}]},{"num":"16","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,787.4,100"}]},{"num":"17","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,863.9,100"}]},{"num":"18","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,940.45,100"}]},{"num":"19","Command":[{"cmdType":"Remove","objectId":"2"},{"cmdType":"Place","charid":"10","objectId":"4","placeAfter":"1","transformMatrix":"1,0,0,1,1016.95,100"},{"cmdType":"UpdateColorTransform","objectId":"4","colorMatrix":"1,0,1,0,1,0,1,0,"},{"cmdType":"UpdateZOrder","objectId":"3","placeAfter":"4"},{"cmdType":"UpdateMask","objectId":"1","maskTill":"4"}]}]}]}}
 
-},{}],533:[function(require,module,exports){
+},{}],536:[function(require,module,exports){
 module.exports={"DOMDocument":{"Shape":[{"charid":"1","path":[{"color":"#f2f2f2","colorOpacity":"1","d":"M 184.4 89.4l0 -8.1l-166.1 0l0 8.1l166.1 0","pathType":"Fill","stroke":"none"},{"color":"#f2f2f2","colorOpacity":"1","d":"M 261.7 73.85l0 -11.7l-243.4 0l0 11.7l243.4 0","pathType":"Fill","stroke":"none"}]},{"charid":"3","path":[{"linearGradient":{"x1":"579.913","y1":"99.65","x2":"1794.188","y2":"99.65","spreadMethod":"pad","stop":[{"offset":"0","stopColor":"#e6e6e6","stopOpacity":"1"},{"offset":"25.882","stopColor":"#e6e6e6","stopOpacity":"1"},{"offset":"38.039","stopColor":"#f2f2f2","stopOpacity":"1"},{"offset":"49.804","stopColor":"#fbfbfb","stopOpacity":"1"},{"offset":"61.961","stopColor":"#f2f2f2","stopOpacity":"1"},{"offset":"74.118","stopColor":"#e6e6e6","stopOpacity":"1"},{"offset":"100","stopColor":"#e6e6e6","stopOpacity":"1"}]},"d":"M 1794.2 -0.7l-1214.25 0l0 200.7l1214.25 0l0 -200.7","pathType":"Fill","stroke":"none"}]}],"Bitmaps":[],"Sounds":[],"Text":[],"Timeline":[{"charid":"7","frameCount":"19","Frame":[{"num":"0","Command":[{"cmdType":"Place","charid":"3","objectId":"1","placeAfter":"0","transformMatrix":"1.467,0,0,1,-1741.15,-99.65"}]}]},{"charid":"8","frameCount":"1","Frame":[{"num":"0","Command":[{"cmdType":"Place","charid":"3","objectId":"1","placeAfter":"0","transformMatrix":"1.467,0,0,1,-1741.15,-99.65"}]}]},{"frameCount":"20","Frame":[{"num":"0","Command":[{"cmdType":"Place","charid":"1","objectId":"1","placeAfter":"0","transformMatrix":"1,0,0,1,0,-50.75"},{"cmdType":"Place","charid":"7","objectId":"2","placeAfter":"1","transformMatrix":"1,0,0,1,-610.5,25"},{"cmdType":"UpdateColorTransform","objectId":"2","colorMatrix":"1,0,1,0,1,0,1,0,"},{"cmdType":"UpdateMask","objectId":"1","maskTill":"2"}]},{"num":"1","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,-531.5,25"}]},{"num":"2","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,-452.5,25"}]},{"num":"3","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,-373.5,25"}]},{"num":"4","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,-294.5,25"}]},{"num":"5","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,-215.5,25"}]},{"num":"6","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,-136.5,25"}]},{"num":"7","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,-57.5,25"}]},{"num":"8","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,21.5,25"}]},{"num":"9","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,100.5,25"}]},{"num":"10","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,179.5,25"}]},{"num":"11","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,258.5,25"}]},{"num":"12","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,337.5,25"}]},{"num":"13","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,416.5,25"}]},{"num":"14","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,495.5,25"}]},{"num":"15","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,574.5,25"}]},{"num":"16","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,653.5,25"}]},{"num":"17","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,732.5,25"}]},{"num":"18","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,811.5,25"}]},{"num":"19","Command":[{"cmdType":"Remove","objectId":"2"},{"cmdType":"Place","charid":"8","objectId":"3","placeAfter":"1","transformMatrix":"1,0,0,1,890.5,25"},{"cmdType":"UpdateColorTransform","objectId":"3","colorMatrix":"1,0,1,0,1,0,1,0,"},{"cmdType":"UpdateMask","objectId":"1","maskTill":"3"}]}]}]}}
 
-},{}],534:[function(require,module,exports){
+},{}],537:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -126991,7 +127422,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     }
 }).call(undefined);
 
-},{}],535:[function(require,module,exports){
+},{}],538:[function(require,module,exports){
 (function (process,global){
 'use strict';
 
@@ -128510,7 +128941,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 });
 
 }).call(this,require('_process'),typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"_process":244}],536:[function(require,module,exports){
+},{"_process":244}],539:[function(require,module,exports){
 'use strict';
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -128541,6 +128972,29 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
                 'evaluated': 15,
                 'closed': 16,
                 'returned': 26
+            },
+
+            getModule: function getModule(module) {
+                var moduleTypes = {
+                    'forum': 1,
+                    'wall': 2,
+                    'header': 3,
+                    'banner': 4,
+                    'sitemap': 7,
+                    'projects': 9,
+                    'calendar': 13,
+                    'blog': 14,
+                    'mentoring': 20,
+                    'surveys': 21,
+                    'users': 22,
+                    'teams': 23,
+                    'learn': 24,
+                    'marketplace': 25,
+                    'calls': 26,
+                    'register': 29
+                };
+
+                return moduleTypes[module];
             },
 
             typeEvent: {
@@ -128765,7 +129219,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     }
 }).call(undefined);
 
-},{}],537:[function(require,module,exports){
+},{}],540:[function(require,module,exports){
 (function (process,global){
 'use strict';
 
@@ -129794,7 +130248,7 @@ var loadSVGItemAnimation = module.exports.loadSVGItemAnimation = function () {
 };
 
 }).call(this,require('_process'),typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../../lang/es/messages.json":568,"../libs/inputmask/dist/inputmask/inputmask.extensions.js":563,"../libs/inputmask/dist/inputmask/inputmask.numeric.extensions.js":565,"../libs/inputmask/dist/inputmask/inputmask.phone.extensions.js":566,"../libs/inputmask/dist/inputmask/jquery.inputmask.js":567,"./animated":494,"./helpers/entry-shape-preloader.json":532,"./helpers/item-shape-preloader.json":533,"./helpers/misc":535,"_process":244,"cldr-data/supplemental/likelySubtags.json":91,"cldr-data/supplemental/ordinals.json":92,"cldr-data/supplemental/plurals.json":93,"globalize/dist/globalize":193,"globalize/dist/globalize/message":196,"globalize/dist/globalize/plural":198,"moment":233,"moment/locale/es.js":232,"path":243,"select2":480,"select2/dist/js/i18n/es.js":479,"snapsvg":482,"underscore":487,"wnumb":491}],538:[function(require,module,exports){
+},{"../../lang/es/messages.json":571,"../libs/inputmask/dist/inputmask/inputmask.extensions.js":566,"../libs/inputmask/dist/inputmask/inputmask.numeric.extensions.js":568,"../libs/inputmask/dist/inputmask/inputmask.phone.extensions.js":569,"../libs/inputmask/dist/inputmask/jquery.inputmask.js":570,"./animated":494,"./helpers/entry-shape-preloader.json":535,"./helpers/item-shape-preloader.json":536,"./helpers/misc":538,"_process":244,"cldr-data/supplemental/likelySubtags.json":91,"cldr-data/supplemental/ordinals.json":92,"cldr-data/supplemental/plurals.json":93,"globalize/dist/globalize":193,"globalize/dist/globalize/message":196,"globalize/dist/globalize/plural":198,"moment":233,"moment/locale/es.js":232,"path":243,"select2":480,"select2/dist/js/i18n/es.js":479,"snapsvg":482,"underscore":487,"wnumb":491}],541:[function(require,module,exports){
 (function (process){
 'use strict';
 
@@ -129948,7 +130402,7 @@ exports.default = function (store) {
 };
 
 }).call(this,require('_process'))
-},{"_process":244,"axios":52,"humps":216}],539:[function(require,module,exports){
+},{"_process":244,"axios":52,"humps":216}],542:[function(require,module,exports){
 "use strict";
 
 Object.defineProperty(exports, "__esModule", {
@@ -129970,7 +130424,7 @@ var IndexPage = function IndexPage() {
 }; // resources/assets/js/pages/indexpage.js
 exports.default = IndexPage;
 
-},{"react":467}],540:[function(require,module,exports){
+},{"react":467}],543:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -130024,7 +130478,7 @@ var mapStateToProps = function mapStateToProps(state) {
 
 exports.default = (0, _reactRedux.connect)(mapStateToProps)(Layout);
 
-},{"../components/alertbox.js":497,"qs":252,"react":467,"react-redux":403,"react-router-config":409}],541:[function(require,module,exports){
+},{"../components/alertbox.js":497,"qs":252,"react":467,"react-redux":403,"react-router-config":409}],544:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -130071,7 +130525,7 @@ var Messaging = function Messaging() {
 
 exports.default = Messaging;
 
-},{"react":467,"react-no-ssr":393,"react-router-dom":423}],542:[function(require,module,exports){
+},{"react":467,"react-no-ssr":393,"react-router-dom":423}],545:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -130122,7 +130576,7 @@ var NotFound = function NotFound() {
 
 exports.default = NotFound;
 
-},{"react":467,"react-router-dom":423}],543:[function(require,module,exports){
+},{"react":467,"react-router-dom":423}],546:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -130193,7 +130647,7 @@ var Payment = function Payment(props) {
 
 exports.default = Payment;
 
-},{"../components/payment/form/payment-form":509,"../components/payment/payment-detail":511,"react":467}],544:[function(require,module,exports){
+},{"../components/payment/form/payment-form":511,"../components/payment/payment-detail":513,"react":467}],547:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -130246,10 +130700,12 @@ var _forumSection = require('../components/static/forum-section');
 
 var _forumSection2 = _interopRequireDefault(_forumSection);
 
+var _filterContent = require('../components/wall/form/filter-content');
+
+var _filterContent2 = _interopRequireDefault(_filterContent);
+
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
-// app components
-// resources/assets/js/pages/wall.js
 var Wall = function Wall(props) {
     return _react2.default.createElement(
         'section',
@@ -130264,6 +130720,7 @@ var Wall = function Wall(props) {
                     'aside',
                     { className: 'left-aside-wrapper' },
                     _react2.default.createElement(_channelsFilter2.default, null),
+                    _react2.default.createElement(_filterContent2.default, { listId: _wall.LIST_ID }),
                     _react2.default.createElement(_articlesSection2.default, { listId: _article.SHALLOW_LIST_ID, field: 'channel' }),
                     _react2.default.createElement(_eventsSection2.default, { listId: _event.SHALLOW_LIST_ID, field: 'channel' })
                 )
@@ -130289,9 +130746,11 @@ var Wall = function Wall(props) {
     );
 };
 
+// app components
+// resources/assets/js/pages/wall.js
 exports.default = Wall;
 
-},{"../components/static/active-account":514,"../components/static/articles-section":515,"../components/static/channels-filter":516,"../components/static/courses-section":517,"../components/static/events-section":518,"../components/static/forum-section":519,"../components/static/profile-completed-info":520,"../components/wall/wall-entries":531,"../stores/article":546,"../stores/course":548,"../stores/event":550,"../stores/forum":552,"../stores/wall":559,"react":467}],545:[function(require,module,exports){
+},{"../components/static/active-account":516,"../components/static/articles-section":517,"../components/static/channels-filter":518,"../components/static/courses-section":519,"../components/static/events-section":520,"../components/static/forum-section":521,"../components/static/profile-completed-info":522,"../components/wall/form/filter-content":526,"../components/wall/wall-entries":534,"../stores/article":549,"../stores/course":551,"../stores/event":553,"../stores/forum":555,"../stores/wall":562,"react":467}],548:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -130351,7 +130810,7 @@ var routes = [{ component: _layout2.default,
 
 exports.default = routes;
 
-},{"../pages/indexpage":539,"../pages/layout":540,"../pages/messaging":541,"../pages/notfound":542,"../pages/payment":543,"../pages/wall":544}],546:[function(require,module,exports){
+},{"../pages/indexpage":542,"../pages/layout":543,"../pages/messaging":544,"../pages/notfound":545,"../pages/payment":546,"../pages/wall":547}],549:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -130464,7 +130923,7 @@ var recipeShallowArticles = exports.recipeShallowArticles = (0, _paginator2.defa
         // }
     } });
 
-},{"../helpers/laroute.js":534,"../middleware/api":538,"./paginator":555}],547:[function(require,module,exports){
+},{"../helpers/laroute.js":537,"../middleware/api":541,"./paginator":558}],550:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -130505,7 +130964,7 @@ function reducer() {
     return state;
 }
 
-},{"normalizr":234}],548:[function(require,module,exports){
+},{"normalizr":234}],551:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -130618,7 +131077,7 @@ var recipeShallowCourse = exports.recipeShallowCourse = (0, _paginator2.default)
         // }
     } });
 
-},{"../helpers/laroute.js":534,"../middleware/api":538,"./paginator":555}],549:[function(require,module,exports){
+},{"../helpers/laroute.js":537,"../middleware/api":541,"./paginator":558}],552:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -130681,7 +131140,7 @@ function reducer() {
 	}
 }
 
-},{}],550:[function(require,module,exports){
+},{}],553:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -130817,7 +131276,7 @@ function reducer() {
     return state;
 };
 
-},{"../helpers/laroute.js":534,"../middleware/api":538,"./paginator":555}],551:[function(require,module,exports){
+},{"../helpers/laroute.js":537,"../middleware/api":541,"./paginator":558}],554:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -130861,7 +131320,7 @@ function reducer() {
 	}
 }
 
-},{}],552:[function(require,module,exports){
+},{}],555:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -130996,7 +131455,7 @@ function reducer() {
     return state;
 };
 
-},{"../helpers/laroute.js":534,"../middleware/api":538,"./paginator":555}],553:[function(require,module,exports){
+},{"../helpers/laroute.js":537,"../middleware/api":541,"./paginator":558}],556:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -131122,7 +131581,7 @@ Object.defineProperty(exports, 'channel', {
 
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
-},{"./article":546,"./channel":547,"./course":548,"./error-message":549,"./event":550,"./form":551,"./forum":552,"./messaging":554,"./payment":556,"./session":557,"./wall":559}],554:[function(require,module,exports){
+},{"./article":549,"./channel":550,"./course":551,"./error-message":552,"./event":553,"./form":554,"./forum":555,"./messaging":557,"./payment":559,"./session":560,"./wall":562}],557:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -131147,7 +131606,7 @@ function reducer() {
 	}
 }
 
-},{"isomorphic-fetch":220}],555:[function(require,module,exports){
+},{"isomorphic-fetch":220}],558:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -131293,7 +131752,7 @@ function createPaginator(config) {
     });
 }
 
-},{"@orange-marmalade/paginate-this":33,"immutable":217}],556:[function(require,module,exports){
+},{"@orange-marmalade/paginate-this":33,"immutable":217}],559:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -131467,7 +131926,7 @@ function reducer() {
 }
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../helpers/laroute.js":534,"../helpers/misc":535,"./error-message":549,"globalize":201,"isomorphic-fetch":220,"lodash":231,"qs":252}],557:[function(require,module,exports){
+},{"../helpers/laroute.js":537,"../helpers/misc":538,"./error-message":552,"globalize":201,"isomorphic-fetch":220,"lodash":231,"qs":252}],560:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -131534,7 +131993,7 @@ function reducer() {
     }
 }
 
-},{"./wall":559}],558:[function(require,module,exports){
+},{"./wall":562}],561:[function(require,module,exports){
 (function (process){
 'use strict';
 
@@ -131594,7 +132053,7 @@ function factoryStore(preloadedState) {
 }
 
 }).call(this,require('_process'))
-},{"../middleware/api":538,"./":553,"@orange-marmalade/paginate-this":33,"_process":244,"redux":475,"redux-devtools-extension/developmentOnly":468,"redux-thunk":469}],559:[function(require,module,exports){
+},{"../middleware/api":541,"./":556,"@orange-marmalade/paginate-this":33,"_process":244,"redux":475,"redux-devtools-extension/developmentOnly":468,"redux-thunk":469}],562:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -131755,21 +132214,11 @@ var _unsubscribeChannel = function _unsubscribeChannel() {
 };
 
 var actionCreators = {
-    initPagination: function initPagination() {
-        return function (dispatch, getState) {
-            var _getState = getState(),
-                recipe = _getState.recipeEntries;
-
-            var _pageActions = (0, _paginator.composables)({ listId: LIST_ID, preloaded: recipe });
-
-            return dispatch(_pageActions.initialize());
-        };
-    },
     loadEntries: function loadEntries(pageInfo) {
         return function (dispatch, getState) {
-            var _getState2 = getState(),
-                recipe = _getState2.recipeEntries,
-                session = _getState2.session;
+            var _getState = getState(),
+                recipe = _getState.recipeEntries,
+                session = _getState.session;
 
             var _pageInfo$query = pageInfo.query,
                 page = _pageInfo$query.page,
@@ -131799,9 +132248,9 @@ var actionCreators = {
     storeEntry: function storeEntry(nameForm) {
         var data = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : { type: '' };
         return function (dispatch, getState) {
-            var _getState3 = getState(),
-                form = _getState3.form,
-                session = _getState3.session;
+            var _getState2 = getState(),
+                form = _getState2.form,
+                session = _getState2.session;
 
             var endpoint = '';
 
@@ -131838,9 +132287,9 @@ var actionCreators = {
     },
     subscribeChannel: function subscribeChannel(slug) {
         return function (dispatch, getState) {
-            var _getState4 = getState(),
-                session = _getState4.session,
-                channel = _getState4.channel;
+            var _getState3 = getState(),
+                session = _getState3.session,
+                channel = _getState3.channel;
 
             var promise = dispatch(_subscribeChannel(_defineProperty({
                 'csrftoken': session.csrftoken,
@@ -131859,9 +132308,9 @@ var actionCreators = {
     },
     unsubscribeChannel: function unsubscribeChannel(canalusuario) {
         return function (dispatch, getState) {
-            var _getState5 = getState(),
-                session = _getState5.session,
-                channel = _getState5.channel;
+            var _getState4 = getState(),
+                session = _getState4.session,
+                channel = _getState4.channel;
 
             var promise = dispatch(_unsubscribeChannel({
                 'csrftoken': session.csrftoken,
@@ -131905,7 +132354,7 @@ function reducer() {
     return state;
 };
 
-},{"../helpers/laroute.js":534,"../middleware/api":538,"./paginator":555}],560:[function(require,module,exports){
+},{"../helpers/laroute.js":537,"../middleware/api":541,"./paginator":558}],563:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -132082,7 +132531,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     }, DependencyLib.Event.prototype = window.Event.prototype), DependencyLib;
 });
 
-},{"../global/document":561,"../global/window":562}],561:[function(require,module,exports){
+},{"../global/document":564,"../global/window":565}],564:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -132099,7 +132548,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     return document;
 }) : "object" == (typeof exports === "undefined" ? "undefined" : _typeof(exports)) && (module.exports = document);
 
-},{}],562:[function(require,module,exports){
+},{}],565:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -132116,7 +132565,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     return window;
 }) : "object" == (typeof exports === "undefined" ? "undefined" : _typeof(exports)) && (module.exports = window);
 
-},{}],563:[function(require,module,exports){
+},{}],566:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -132217,7 +132666,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     }), Inputmask;
 });
 
-},{"./dependencyLibs/inputmask.dependencyLib":560,"./inputmask":564}],564:[function(require,module,exports){
+},{"./dependencyLibs/inputmask.dependencyLib":563,"./inputmask":567}],567:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -133874,7 +134323,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     }, Inputmask;
 });
 
-},{"./dependencyLibs/inputmask.dependencyLib":560,"./global/document":561,"./global/window":562}],565:[function(require,module,exports){
+},{"./dependencyLibs/inputmask.dependencyLib":563,"./global/document":564,"./global/window":565}],568:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -134187,7 +134636,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     }), Inputmask;
 });
 
-},{"./dependencyLibs/inputmask.dependencyLib":560,"./inputmask":564}],566:[function(require,module,exports){
+},{"./dependencyLibs/inputmask.dependencyLib":563,"./inputmask":567}],569:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -134255,7 +134704,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     }), Inputmask;
 });
 
-},{"./dependencyLibs/inputmask.dependencyLib":560,"./inputmask":564}],567:[function(require,module,exports){
+},{"./dependencyLibs/inputmask.dependencyLib":563,"./inputmask":567}],570:[function(require,module,exports){
 (function (global){
 "use strict";
 
@@ -134326,10 +134775,10 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 });
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"./inputmask":564}],568:[function(require,module,exports){
+},{"./inputmask":567}],571:[function(require,module,exports){
 module.exports={
 	"root": {
-		"comunity": {
+		"community": {
 			"verify_account": {
 				"description": "Verifica tu cuenta para acceder a contenido premium",
 				"label_action": "Activar cuenta"
@@ -134361,7 +134810,7 @@ module.exports={
 			}
 		},
 		"redcoo": {
-			"comunity": {
+			"community": {
 				"verify_account": {
 					"label_action": "Activa tu membresía de asociado"
 				}
