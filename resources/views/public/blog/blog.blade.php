@@ -17,10 +17,8 @@
 		<div class="fx-main-content">
 
 			<div class="fx-col-left is-hide">
-				<div id="wrapper-filter-bar" class="sticky-filter-top">
-					<div id="side-menu-filter" class="filter-slide-sidenav-left">
-						{{-- Render side menu filter --}}
-					</div>
+				<div id="side-menu-filter" class="filter-slide-sidenav-left">
+					{{-- Render side menu filter --}}
 				</div>
 			</div>
 			<div class="fx-col-content">

@@ -434,7 +434,7 @@ function validateForm () {
         (({}).toString.call(scope).slice(8, -1) === 'HTMLFormElement') || (scope = '[' + this.attr_name() + ']');
 
         var self = this,
-        form = self.S(scope).attr('novalidate', 'novalidate');
+        form = self.S(scope).attr('novalidate', '');
         self.S(form).each(function (idx, el) {
             // self.events(el);
             // delegate custome events
@@ -545,7 +545,7 @@ function validateFormEvents (formScope) {
     .on('blur.fndtn.abide change.fndtn.abide', 'input:not([data-abide-ignore],[type="submit"]), textarea:not([data-abide-ignore]), select:not([data-abide-ignore])', function (e) {
 
         // overwrite foundation validation
-        var form = Foundation.libs.abide.S($(e.target).closest('form[data-abide]')[0]).attr('novalidate', 'novalidate'),
+        var form = Foundation.libs.abide.S($(e.target).closest('form[data-abide]')[0]).attr('novalidate', ''),
             settings = form.data(Foundation.libs.abide.attr_name(true) + '-init') || {};
 
         var id = this.getAttribute('id'),
@@ -569,7 +569,7 @@ function validateFormEvents (formScope) {
     .on('keydown.fndtn.abide', 'input:not(:radio,:checkbox,[data-abide-ignore],[type="submit"]), textarea:not([data-abide-ignore]), select:not([data-abide-ignore])', function (e) {
 
         // overwrite foundation validation
-        var form = Foundation.libs.abide.S($(e.target).closest('form[data-abide]')[0]).attr('novalidate', 'novalidate'),
+        var form = Foundation.libs.abide.S($(e.target).closest('form[data-abide]')[0]).attr('novalidate', ''),
             settings = form.data(Foundation.libs.abide.attr_name(true) + '-init') || {};
 
         var id = this.getAttribute('id'),

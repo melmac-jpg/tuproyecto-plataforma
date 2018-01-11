@@ -42,7 +42,7 @@ class AsesoriaController extends Controller {
 	 */
 	public function create()
 	{
-		// 
+		//
 	}
 
 
@@ -102,7 +102,7 @@ class AsesoriaController extends Controller {
 					$tags = $asesoria->tags()->get();
 
 					if(Input::has('tags_asesoria') && is_array($inputTags) && count($inputTags) > 0) {
-				   		foreach($inputTags as $item) {							
+				   		foreach($inputTags as $item) {
 							if(!$tags->contains('texto_tag', $item)){
 		   			  			$tag = Tag::firstOrCreate(['texto_tag' => $item]);
 								if(!$tag instanceof Tag) {
@@ -136,7 +136,7 @@ class AsesoriaController extends Controller {
 					// Commit Transaction
 					DB::commit();
 
-					return Response::json(['success' => true, 'codigo_asesoria' => TuProyecto::encryptSrcParams([$asesoria->codigo_asesoria]), 'url_asesoria' => sprintf("%s-%s", 'pregunta', $asesoria->codigo_asesoria)]);
+					return Response::json(['success' => true, 'codigo_asesoria' => TuProyecto::encryptSrcParams([$asesoria->codigo_asesoria]), 'url_asesoria' => sprintf("%s-%s", 'pregunta', $asesoria->codigo_asesoria), 'message' => Lang::get('tuproyecto.mentoring.notification', ['mentor' => ucwords(strtolower($user->nombre_usuario))] )]);
 				}catch(\Exception $e){
 				    DB::rollback();
 					Log::error($e->getMessage());
@@ -180,11 +180,11 @@ class AsesoriaController extends Controller {
 		}
 
         if(!in_array(Auth::user()->codigo_usuario, $advice->getAllowedUsers())) {
-			App::abort(403);	
+			App::abort(403);
 		}
 		if(Request::ajax()){
 			return Response::json(Asesoria::buildAdvice($advice));
-		}	
+		}
        return View::make('core/mentoring/main');
 	}
 
@@ -207,7 +207,7 @@ class AsesoriaController extends Controller {
 	 */
 	public function update($id)
 	{
-		// 
+		//
 	}
 
 
