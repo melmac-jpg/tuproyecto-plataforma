@@ -4,7 +4,7 @@
 
 	{{-- ------------------ Blog Templates JS -------------------- --}}
 	<script type="text/template" id="blog-sidemenu-filter-tpl">
-		<div class="wrapper-side-nav sticky-side-nav">
+		<div class="wrapper-side-nav radius-bottom sticky-side-nav">
 			<a href="#" class="hide-fx-left-btn on">
 				<span class="title-side-nav text-sm">Categorías</span>
 				<i class="side-nav-arrow"></i>

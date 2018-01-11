@@ -347,7 +347,11 @@ const initConfigForm = module.exports.initConfigForm = (parentNode) => {
     $('select', parentNode).material_select();
     $('textarea.materialize-textarea', parentNode).trigger('autoresize');
     $('input[data-abide-validator*=maxLength], textarea[data-abide-validator*=maxLength], input[length], textarea[length]', parentNode).characterCounter();
-    $('.button-collapse', parentNode).sideNav();
+    $('.button-collapse').each(function(index, el) {
+        if( typeof $(el).data('activates') === 'undefined' ) {
+            $(el).sideNav();
+        }
+    });
 
     // reload plugins
     $('select', parentNode).trigger('change.select2');

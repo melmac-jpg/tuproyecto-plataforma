@@ -730,7 +730,6 @@ PATHS.copy[modulesPath + '/react-summernote/dist/**.{eot,ttf,woff}'] = elixir.co
 // -----
 PATHS.copy[elixir.config.assetsPath +'/css/fonts/**'] = elixir.config.publicPath +'/css/institution/fonts/';
 
-
 // images
 // ------
 //move chosen's images to public/img

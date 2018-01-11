@@ -19,7 +19,7 @@ const ChoosePublishing = ({ match, onClose, style }) => {
         <div className="panel-content radius" style={style}>
             <p className="gray-base-text text-md">Escoge el tipo de publicación que quieres hacer</p>
 
-            <ul className="publishing-type-actions small-block-grid-3">
+            <ul className="publishing-type-actions mobile-block-grid-2 tablet-block-grid-3">
                 <ItemCheckLink
                     to={{ pathname: `${match.url}/post`, state: { modal: true } }}
                     label="Post"

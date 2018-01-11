@@ -13,7 +13,7 @@
 		</div>
 	</script>
 
-	{{-- projects filterS menu  --}}
+	{{-- projects filters menu  --}}
 	<script type="text/template" id="project-sidemenu-filter-tpl">
 		<div class="wrapper-side-nav radius-bottom">
 
