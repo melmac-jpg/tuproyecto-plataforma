@@ -81,6 +81,7 @@ var PATHS = {
   		'helpers/laroute.js',
 			'helpers/states.js',
 			'helpers/misc.js',
+			'helpers/innpulsa-colombia-map.js',
 
 			// Models landing
 			'models/sociallogin.js',

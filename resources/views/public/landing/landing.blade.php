@@ -94,17 +94,15 @@
 					@endif
 				@endforeach
 			@endif
-			{{-- @include('public.landing.institutions.redcoo') --}}
+			@include('public.landing.institutions.innpulsa')
 		</div>
 
 		{{-- Footer --}}
 		<footer class="footer" id="footer-land">
-
 			@if($modules->where('codigo_modulo', App\Modulo::getModule('sitemap'))->first() instanceof App\VisibilidadInstitucion)
 				{{-- Sitemap footer --}}
 				@include('public.landing.sitemap')
 			@endif
-
 			{{-- Social and copyright footer --}}
 			@include('public.landing.footer')
 		</footer>

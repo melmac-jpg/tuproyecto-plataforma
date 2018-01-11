@@ -111,6 +111,7 @@
     "passport-local-mongoose": "^4.0.0",
     "prop-types": "^15.5.10",
     "qs": "^6.5.0",
+    "raphael": "^2.2.7",
     "react": "^15.6.2",
     "react-autosuggest": "^9.3.2",
     "react-dom": "^15.6.2",
