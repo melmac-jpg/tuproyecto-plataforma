@@ -1,0 +1,60 @@
+// resources/assets/js/components/wall/user-entry-top.js
+import React from 'react';
+import PropTypes from 'prop-types';
+import moment from 'moment';
+import Misc from '../../helpers/misc';
+import { thumbs, getModule } from '../../helpers/states';
+
+// app componenets
+import AccountDropdown from '../account-dropdown';
+
+const UserEntryTop = (props) => {
+    let iconType = '';
+
+    switch(props.codigoModulo) {
+        case getModule('calendar'): iconType = 'mdi-calendar';
+            break;
+        default:
+            iconType = 'mdi-pin';
+    }
+
+    return(
+        <ul className="card-user-entry inline-list-grid align-center no-spacing">
+            <li className="has-image">
+                <a data-dropdown={`drop-account-info-${props.codigoMuro}`} aria-expanded={false} data-options="is_hover:true" className="rounded-thumb no-outline" title={props.nombreUsuario}>
+                    <img src={props.imagenUsuario} alt={props.nombreUsuario} className="rounded-img size30" onError={e => { Misc.imageDefault(e.target, thumbs.avatar()) }} />
+                </a>
+                <AccountDropdown id={`drop-account-info-${props.codigoMuro}`} {...props} />
+            </li>
+            <li>
+                <a href={Misc.urlFull(props.urlProfile)} className="bold-text">{Misc.strToNickname(props.nicknameUsuario)}</a>
+                &nbsp;&middot;&nbsp;
+                <span className="gray-base-text text-md normal-text">{props.timeAgo}</span>
+                &nbsp;&middot;&nbsp;
+                <i className={`mdi ${iconType} mdi-12 gray-base-text`}></i>
+            </li>
+        </ul>
+    );
+};
+
+UserEntryTop.propTypes = {
+    codigoMuro: PropTypes.oneOfType([
+        PropTypes.number,
+        PropTypes.string
+    ]).isRequired,
+    nombreUsuario: PropTypes.string.isRequired,
+    imagenUsuario: PropTypes.string.isRequired,
+    urlProfile: PropTypes.string.isRequired,
+    nicknameUsuario: PropTypes.string.isRequired,
+    timeAgo: PropTypes.string
+};
+
+UserEntryTop.defaultProps = {
+    nombreUsuario: '',
+    imagenUsuario: '',
+    urlProfile: '',
+    nicknameUsuario: '',
+    timeAgo: ''
+};
+
+export default UserEntryTop

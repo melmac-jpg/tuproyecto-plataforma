@@ -8,7 +8,16 @@ export default function select(paginator) {
         stale: paginator.get('stale')
     });
 
+    const filterData = () => ({
+        isLoading: paginator.get('isLoading'),
+        stale: paginator.get('stale'),
+        filters: paginator.get('filters').toJS(),
+        sort: paginator.get('sort'),
+        sortReverse: paginator.get('sortReverse')
+    });
+
     return {
-        tabulateByState
+        tabulateByState,
+        filterData
     }
 }

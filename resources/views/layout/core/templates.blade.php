@@ -664,8 +664,8 @@
 			<br>
 			<div class="row">
 				<div class="tablet-6 columns input-field">
-					<select id="codigo_entidad" name="codigo_entidad" class="" required data-placeholder="Elige un proyecto" placeholder="Elige un proyecto">
-						<option value="" selected disabled>Elige un proyecto</option>
+					<select id="codigo_entidad" name="codigo_entidad" class="" required data-placeholder="Elige un proyecto" placeholder="Proyecto empresarial o empresa">
+						<option value="" selected disabled>Proyecto empresarial o empresa</option>
 						@foreach( App\Entidad::getEntitysList() as $value)
 							<option value="{{ TuProyecto::encryptSrcParams([$value->key]) }}">{{ $value->value }}</option>
 						@endforeach
@@ -1361,13 +1361,13 @@
 
 		<div class="row">
 			<div class="tablet-6 columns input-field">
-				<select id="codigo_categoria_proyecto" name="codigo_categoria_proyecto" class="" data-placeholder="Selecciona industria" placeholder="Selecciona industria" required>
-					<option value="" disabled selected>Selecciona industria</option>
+				<select id="codigo_categoria_proyecto" name="codigo_categoria_proyecto" class="" data-placeholder="{{ transtp('entities.company.placeholder.industry') }}" placeholder="{{ transtp('entities.company.placeholder.industry') }}" required>
+					<option value="" disabled selected>{{ transtp('entities.company.placeholder.industry') }}</option>
 					@foreach( App\CategoriaProyecto::getCategoriesList() as $value )
 						<option value="{{ $value->key }}" <%- codigo_categoria_proyecto == '{{ $value->key }}' ? 'selected' : ''%> >{{ $value->value }}</option>
 					@endforeach
 				</select>
-				<label>Industria:</label>
+				<label>{{ transtp('entities.company.industry') }}</label>
 			</div>
 			<div class="tablet-6 columns input-field">
 				<select id="codigo_etapa_proyecto" name="codigo_etapa_proyecto" class="" required data-placeholder="Elige etapa" placeholder="Selecciona etapa">
@@ -1376,7 +1376,7 @@
 						<option value="{{ $value->codigo_etapa_proyecto }}" <%- codigo_etapa_proyecto == '{{ $value->codigo_etapa_proyecto }}' ? 'selected' : '' %> >{{ $value->nombre_etapa_proyecto }}</option>
 					@endforeach
 				</select>
-				<label>Etapa:</label>
+				<label>Etapa</label>
 			</div>
 		</div>
 

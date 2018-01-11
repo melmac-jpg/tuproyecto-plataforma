@@ -856,7 +856,7 @@ ul.tags-icon-list {
 	> li {
 		&.active {
 			a:first-child:not(.button) {
-				&.active, &:active {
+				&.active {
 					background-color: #{$secondary-bg-color};
 				}
 			}

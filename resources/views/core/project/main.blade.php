@@ -13,7 +13,7 @@
 		</div>
 	</script>
 
-	{{-- projects filterS menu  --}}
+	{{-- projects filters menu  --}}
 	<script type="text/template" id="project-sidemenu-filter-tpl">
 		<div class="wrapper-side-nav radius-bottom">
 
@@ -531,7 +531,7 @@
 								<li class="tab-title <%- tab=='documentos' ? 'active' : '' %>">
 									<a href="#project-document" title="Documentos" class="get-documents-project">Documentos</a>
 								</li>
-								<% if(modelo_negocio_institucion){ %>
+								<% if( (owner || creator || permissions.see_bussines_model) && modelo_negocio_institucion) { %>
 									<li class="tab-title  <%- tab=='modelodenegocio' ? 'active' : '' %>">
 										<a href="#project-business-model" title="Modelo de negocio" class="get-business-model-project">Modelo de negocio</a>
 									</li>

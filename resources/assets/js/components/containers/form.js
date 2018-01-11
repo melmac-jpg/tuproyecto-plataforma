@@ -4,6 +4,8 @@ import $ from 'jquery';
 import Misc from '../../helpers/misc';
 import { actionCreators } from '../../stores/form';
 
+const Foundation = global && global.Foundation ? require('foundation') : null;
+
 class Form extends Component {
 
     constructor (props, context) {
@@ -16,6 +18,7 @@ class Form extends Component {
         this._handleSubmit = this._handleSubmit.bind(this);
         this._handleChange = this._handleChange.bind(this);
         this.handleSubmit = this.handleSubmit.bind(this);
+        Form.resetFields = this.resetFields.bind(this);
     }
 
     getChildContext () {
@@ -84,11 +87,36 @@ class Form extends Component {
         this.props.onSubmit && this.props.onSubmit(evt, formData);
     }
 
+    resetFields() {
+        const $formEl = $(this.formEl);
+
+        if(this.formEl) {
+            $(document).foundation('abide', 'reset', $formEl);
+
+            let $resetedInputs = $(':input', this.formEl).not(':button, :submit, :reset, :hidden, :checkbox, :radio, .select-dropdown').val('');
+
+            if(Foundation && $resetedInputs.length) {
+                $resetedInputs.removeAttr(Foundation.libs.abide.invalid_attr);
+            }
+
+            // reset selects
+            this.formEl.reset();
+            $formEl.find('select').val('').trigger('change.select2');
+        }
+    }
+
     render () {
         const { id, children, onSubmit, onChange, formRef, ...rest } = this.props;
 
         return (
-            <form id={id} onSubmit={this._handleSubmit} onChange={this._handleChange} ref={node => { this.formRef(node); }} data-abide={true} {...rest}>
+            <form
+                id={id}
+                onSubmit={this._handleSubmit}
+                onChange={this._handleChange}
+                data-abide={true}
+                ref={node => { this.formRef(node); }}
+                {...rest}
+            >
                 {children}
             </form>
         );
@@ -112,7 +140,8 @@ Form.propTypes = {
 };
 
 Form.defaultProps = {
-    id: ''
+    id: '',
+    noValidate: 'novalidate'
 };
 
 export default Form

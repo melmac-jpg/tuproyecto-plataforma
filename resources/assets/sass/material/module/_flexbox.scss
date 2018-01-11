@@ -30,6 +30,7 @@
 
 	.fx-col-left {
 		@include transition(margin-left 250ms ease);
+		will-change: margin-left;
 
 		&.is-hide {
 			margin: {

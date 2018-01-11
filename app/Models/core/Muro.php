@@ -124,6 +124,11 @@ class Muro extends Model {
 			}
         }
 
+        // filter by content
+        if (Input::has('filter_content')) {
+        	$query->whereIn('muro.codigo_modulo', explode(',', Input::get('filter_content')));
+        }
+
         // Get filter posts wall
 		if (Input::has('filter')) {
          	$query->where('muro.texto_muro', 'ilike', '%'.Input::get('filter').'%');
@@ -201,6 +206,7 @@ class Muro extends Model {
    	{
 		$object = new \stdClass();
 		$object->codigo_muro = $post->codigo_muro;
+		$object->codigo_modulo = $post->codigo_modulo;
 		$object->texto_muro = $post->texto_muro;
 		$object->metadatos_muro = $post->metadatos_muro;
 		$object->time_ago = TuProyecto::timeAgo($post->fecha_muro, $post->hora_muro);

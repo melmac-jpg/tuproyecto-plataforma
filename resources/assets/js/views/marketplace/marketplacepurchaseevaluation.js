@@ -250,12 +250,7 @@ app || (app = {});
 	                dragAndDrop: {
 	                    extraDropzones: []
 	                },
-	                text: {
-	                	fileInputTitle: 'Carga un archivo',
-	                	failUpload: 'La carga falló',
-	                	paused: 'Pausado',
-	                	waitingForResponse: 'Procesando...'
-	                },
+	                text: window._tp.text,
 					messages: window._tp.messages,
 	                showMessage: function (message) {
 	                    return alertify.alert(message);

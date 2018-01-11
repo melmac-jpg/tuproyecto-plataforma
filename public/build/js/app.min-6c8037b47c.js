@@ -263,6 +263,29 @@
                 'returned': 26
             },
 
+            getModule: function (module) {
+                var moduleTypes = {
+                    'forum': 1,
+                    'wall': 2,
+                    'header': 3,
+                    'banner': 4,
+                    'sitemap': 7,
+                    'projects': 9,
+                    'calendar': 13,
+                    'blog': 14,
+                    'mentoring': 20,
+                    'surveys': 21,
+                    'users': 22,
+                    'teams': 23,
+                    'learn': 24,
+                    'marketplace': 25,
+                    'calls': 26,
+                    'register': 29
+                };
+
+                return moduleTypes[module];
+            },
+
             typeEvent: {
                 'mentoring': 1,
                 'call': 2,
@@ -478,7 +501,7 @@
                 minSizeError: "{file} es demasiado pequeño, el tamaño mínimo de archivo es {minSizeLimit}.",
                 emptyError: "{file} está vacío, por favor seleccione los archivos nuevamente sin él.",
                 noFilesError: "No hay archivos para cargar",
-                tooManyItemsError: "Demasiados articulos ({netItems}) sería cargado. Límite de artículo es {itemLimit}.",
+                tooManyItemsError: "Demasiados artículos ({netItems}) sería cargado. Límite de artículo es {itemLimit}.",
                 maxHeightImageError: 'La imagen es muy alta.',
                 maxWidthImageError: "La imagen es muy amplia.",
                 minHeightImageError: "La imagen no es lo suficientemente alta",
@@ -486,7 +509,16 @@
                 retryFailTooManyItems: "Error de reintentos - ha alcanzado el límite de su archivo.",
                 onLeave: "Los archivos se cargan, si se va ahora, la carga se cancelará.",
                 unsupportedBrowserIos8Safari: "Error irrecuperable: este navegador no permite la carga de archivos de ningún tipo debido a errores graves en iOS8 Safari. Utilice iOS8 Chrome hasta que Apple resuelva estos problemas."
-            }
+            },
+
+            text: {
+                fileInputTitle: 'Carga un archivo',
+                failUpload: 'La carga falló',
+                paused: 'Pausado',
+                waitingForResponse: 'Procesando...'
+            },
+
+            confirmMessage: "Estás seguro que quieres eliminar {filename}?"
         };
 
     }).call(this);
@@ -3214,8 +3246,7 @@ app || (app = {});
 		events:{
 			'submit #form-new-account': 'onValidateRegister',
 			'blur #fld-email-register': 'onValidateEmailRegister',
-			'blur #correo_electronico': 'onValidateEmailLogin',
-			'focus #fld-email-register, #correo_electronico': 'onResetValidate'
+			'blur #correo_electronico': 'onValidateEmailLogin'
 		},
 		templateTermsLogin: _.template( ($('#terms-policy-login-tpl').html() || '') ),
 		templateTermsCheck: _.template( ($('#terms-policy-login-check-tpl').html() || '') ),
@@ -3366,13 +3397,6 @@ app || (app = {});
 
 			});
 
-		},
-
-		/**
-		* reset alerts
-		*/
-		onResetValidate: function () {
-			this.$el.find('[data-alert]').remove();
 		},
 
 		/**
@@ -14147,7 +14171,7 @@ app || (app = {});
         el: '#mentoring-content',
         template: _.template( ($('#mentoring-feedback-tpl').html() || '') ),
         events: {
-            // 
+            //
         },
         parameters: {
             rol: ''
@@ -14165,17 +14189,17 @@ app || (app = {});
             //Init Attribute
             this.discussionAdviceList = new app.DiscussionAdviceList();
 
-            var _this = this; 
-            this.render = _.wrap(this.render, function(render) { 
+            var _this = this;
+            this.render = _.wrap(this.render, function(render) {
 
                 _this.trigger('beforeRender');
 
-                render(); 
+                render();
 
                 _this.trigger('afterRender');
 
-                return _this; 
-            }); 
+                return _this;
+            });
 
             // Events Listener
             this.listenTo( this.model, 'change', this.render );
@@ -14193,7 +14217,7 @@ app || (app = {});
 
             var attributes = this.model.toJSON();
             attributes.rol = this.parameters.rol;
-            
+
             this.$el.html( this.template(attributes) );
 
             this.$wrapperDocuments = this.$('#wrap-documents');
@@ -17494,7 +17518,8 @@ app || (app = {});
 						'_token': $('meta[name="csrf-token"]').attr('content'),
 						'codigo_usuario': _this.model.get('codigo_usuario')
 					},
-					forceConfirm: true
+					forceConfirm: true,
+                    confirmMessage: window._tp.confirmMessage
 				},
 				// form: {
 				//     element: 'form-survey-base',
@@ -17523,6 +17548,7 @@ app || (app = {});
 				dragAndDrop: {
 					extraDropzones: []
 				},
+                text: window._tp.text,
                 messages: window._tp.messages,
 				showMessage: function (message) {
 					return alertify.alert(message);
@@ -18564,7 +18590,6 @@ app || (app = {});
 
 			this.$modalBase = $('#modal-base-tp');
 			this.$modalBaseMaterial = $('#modal-base-material');
-
 
 			var _this = this;
 			this.render = _.wrap(this.render, function(render) {
@@ -19799,7 +19824,8 @@ app || (app = {});
                         '_token': $('meta[name="csrf-token"]').attr('content'),
                         'codigo_asesoria': _this.model.get('codigo_asesoria')
                     },
-                    forceConfirm: true
+                    forceConfirm: true,
+                    confirmMessage: window._tp.confirmMessage
                 },
                 form: {
                     element: 'form-question-documents',
@@ -19807,8 +19833,8 @@ app || (app = {});
                 },
                 thumbnails: {
                     placeholders: {
-                        waitingPath: 'img/waiting-generic.png',
-                        notAvailablePath: 'img/not_available-generic.png'
+                        waitingPath: window.Misc.urlFull('img/waiting-generic.png'),
+                        notAvailablePath: window.Misc.urlFull('img/not_available-generic.png')
                     }
                 },
                 autoUpload: false,
@@ -19827,6 +19853,7 @@ app || (app = {});
                 dragAndDrop: {
                     extraDropzones: []
                 },
+                text: window._tp.text,
                 messages: window._tp.messages,
                 showMessage: function (message) {
                     return alertify.alert(message);
@@ -21389,7 +21416,7 @@ app || (app = {});
 				});
 			}
 
-            if( this.model.get('modelo_negocio_institucion') ){
+            if( (this.model.get('owner') || this.model.get('creator') || this.model.get('permissions').see_bussines_model) && this.model.get('modelo_negocio_institucion')) {
                 // Business Model
                 this.businessModel.fetch({
                     data: {codigo_usuario: this.model.get('codigo_usuario')},
@@ -26433,7 +26460,8 @@ app || (app = {});
                         '_token': $('meta[name="csrf-token"]').attr('content'),
                         'codigo_usuario': _this.model.get('codigo_usuario')
                     },
-                    forceConfirm: true
+                    forceConfirm: true,
+                    confirmMessage: window._tp.confirmMessage
                 },
                 // form: {
                 //     element: 'form-edit-project-documents',
@@ -26462,6 +26490,7 @@ app || (app = {});
                 dragAndDrop: {
                     extraDropzones: []
                 },
+                text: window._tp.text,
                 messages: window._tp.messages,
                 showMessage: function (message) {
                     return alertify.alert(message);
@@ -32983,7 +33012,7 @@ app || (app = {});
 (function ($, window, document, undefined) {
 
     app.RequestMentoringView = Backbone.View.extend({
-        
+
         template: _.template( ($('#request-mentoring-tpl').html() || '') ),
         events: {
             'submit #form-request-mentoring': 'onStore'
@@ -33031,20 +33060,19 @@ app || (app = {});
             // Events Listener
             this.listenTo( this.model, "request", this.loadSpinner );
             this.listenTo( this.model, "sync", this.responseServer );
-            this.listenTo( this.adviceModel, "sync", this.responseServer ); 
+            this.listenTo( this.adviceModel, "sync", this.responseServer );
 
             // Events Listener custome
             this.on( 'beforeRender', this.beforeRender );
             this.on( 'afterRender', this.afterRender );
 
-            this.$modalBase.find('.inner-title-modal').html('Solicitud Mentoria').attr('area-title');
+            this.$modalBase.find('.inner-title-modal').html('Solicitud Mentoría').attr('area-title');
         },
 
         /*
         * Render View Element
         */
         render: function(){
-
             var attributes = this.model.toJSON();
 
             this.$el.html( this.template(attributes) );
@@ -33056,7 +33084,7 @@ app || (app = {});
             if( _.has($.fn, 'foundation') )
                 this.$el.foundation('abide');
 
-            
+
             return this;
         },
 
@@ -33096,7 +33124,7 @@ app || (app = {});
                 window.initComponent.chosenTrigger();
 
             if( typeof window.initComponent.initConfigForm == 'function' )
-                window.initComponent.initConfigForm(); 
+                window.initComponent.initConfigForm();
 
             if( _.has($.fn, 'select2') && typeof window.initComponent.select2Trigger == 'function' )
                 window.initComponent.select2Trigger();
@@ -33130,7 +33158,7 @@ app || (app = {});
 
             // response success or error
             var type = resp.success ? 'success' : 'alert',
-                text = resp.success ? 
+                text = resp.success ?
                     (resp.message !== undefined ? resp.message : '')
                     : resp.errors;
 
@@ -33146,7 +33174,7 @@ app || (app = {});
 
                 text = listError;
             }
-             
+
             var config = {
                 'text': text,
                 'type': type
@@ -33177,16 +33205,23 @@ app || (app = {});
 
             if( resp.success ){
                 this.$modalBase.foundation('reveal', 'close');
+
+                window.Misc.showAlertBox( {
+                    'type': 'info',
+                    'text': resp.message,
+                    'closeTime': 7000
+                });
+
                 // Redirect to Content Questions Mentoring
                 url = Route.route('mentoria.preguntas.show', { 'preguntas' : resp.url_asesoria }) ;
-                Backbone.history.navigate(url, { trigger:true })
+                Backbone.history.navigate(url, { trigger:true });
             }
         },
 
         /**
         * Init Tags Input
         */
-        renderTagsPost: function () { 
+        renderTagsPost: function () {
 
             this.$tags_asesoria.tagsInput({
                 'autocomplete_url': document.url + Route.route('tag.index'),
@@ -33203,6 +33238,7 @@ app || (app = {});
     });
 
 })(jQuery, this, this.document);
+
 /**
 * Class UserReasonItemView extends of Backbone View
 * @author TuProyecto || Desarrollador : @krobing
@@ -45914,12 +45950,7 @@ app || (app = {});
 	                dragAndDrop: {
 	                    extraDropzones: []
 	                },
-	                text: {
-	                	fileInputTitle: 'Carga un archivo',
-	                	failUpload: 'La carga falló',
-	                	paused: 'Pausado',
-	                	waitingForResponse: 'Procesando...'
-	                },
+	                text: window._tp.text,
 					messages: window._tp.messages,
 	                showMessage: function (message) {
 	                    return alertify.alert(message);
@@ -46645,26 +46676,26 @@ app || (app = {});
             var _this = this;
 
             var toRenderView = {
-                // 'infobasic' : function() {
-                //     _this.renderViewToEdit('infobasic', {
-                //         parameters: {
-                //             'dropdown': _this.editForms['infobasic'].renderTo
-                //         }
-                //     });
-                // },
-                // 'summary' : function() {
-                //     _this.renderViewToEdit('summary');
-                // },
-                // infolocation: function () {
-                // 	_this.renderViewToEdit('infolocation');
-                // },
-                // 'infoclassification' : function() {
-                //     _this.renderViewToEdit('infoclassification', {
-                //         parameters: {
-                //             'dropdown': _this.editForms['infoclassification'].renderTo
-                //         }
-                //     });
-                // },
+                'infobasic' : function() {
+                    _this.renderViewToEdit('infobasic', {
+                        parameters: {
+                            'dropdown': _this.editForms['infobasic'].renderTo
+                        }
+                    });
+                },
+                'summary' : function() {
+                    _this.renderViewToEdit('summary');
+                },
+                infolocation: function () {
+                	_this.renderViewToEdit('infolocation');
+                },
+                'infoclassification' : function() {
+                    _this.renderViewToEdit('infoclassification', {
+                        parameters: {
+                            'dropdown': _this.editForms['infoclassification'].renderTo
+                        }
+                    });
+                },
                 'infodescription' : function() {
                     _this.renderViewToEdit('infodescription', {
                         parameters: {
@@ -59459,7 +59490,11 @@ var app = app || {};
             $('select').material_select();
             $('textarea.materialize-textarea').trigger('autoresize');
             $('input[data-abide-validator*=maxLength], textarea[data-abide-validator*=maxLength], input[length], textarea[length]').characterCounter();
-            $('.button-collapse').sideNav();
+            $('.button-collapse').each(function(index, el) {
+                if( typeof $(el).data('activates') === 'undefined' ) {
+                    $(el).sideNav();
+                }
+            });
 
             // reload plugins
             $('select').trigger('change.select2');

@@ -71,7 +71,10 @@
 .is-sticky {
 	> .wrapper-side-nav {
 		top: $tabbar-height + rem-calc(4);
-		max-height: 80vh;
+
+		.content-filters-sidemenu {
+			max-height: 80vh;
+		}
 	}
 }
 
@@ -133,16 +136,11 @@
 	max-height: 80vh;
 
 	.toggle-slide-drop, .toggle-slide-collapse {
-
 		&.on {
 			color: $oil;
 
-			i {
-				color: $oil;
-			}
-			.title-side-nav {
-				color: $oil;
-			}
+			i { color: $oil; }
+			.title-side-nav { color: $oil; }
 		}
 	}
 
@@ -282,6 +280,7 @@
 
 .side-nav-slide {
 	@include side-nav;
+	padding-top: 0;
 	height: 100%;
 
 	> li {
@@ -304,7 +303,10 @@
 			}
 		}
 
-		a {
+		a:not(.button) {
+			margin: rem-calc(-5 -20);
+			padding: rem-calc(5 20);
+
 			&:hover, &:focus {
 				background-color: $sky-blue;
 				text-decoration: none;
@@ -320,6 +322,21 @@
 				display: table-cell;
 				float: none !important;
 				vertical-align: middle;
+			}
+
+			&.check-right {
+				&:before, &:after {
+					right: 0px;
+	    		left: auto;
+				}
+			}
+		}
+
+		[type="checkbox"]:checked + label {
+			&.check-right {
+				&:before {
+					right: 9px;
+				}
 			}
 		}
 
@@ -350,7 +367,6 @@
 // ------------------------------
 // b. styles for side navigations
 // ------------------------------
-
 .side-navigation {
 	@include side-nav(
 		$link-color: $jet,
@@ -371,7 +387,7 @@
 				text-decoration: none;
 			}
 
-			&.active, &:active {
+			&.active {
 				color: $white;
 				background-color: $secondary-bg-color;
 
@@ -396,8 +412,8 @@
 	    	font-size: 1.3em;
 	    	line-height: 1.2em;
 	    	float: right;
-	    	@include transition(all 2.5ms ease-in-out);
 	    	@include transform(rotate(0deg));
+	    	@include transition(all 2.5ms ease-in-out);
 	    }
 
 	    &:not(.button).active, &:not(.button):active {

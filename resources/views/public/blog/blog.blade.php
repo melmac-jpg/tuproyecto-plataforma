@@ -14,7 +14,6 @@
 @section('content')
 
 	<section id="blog-wrapper">
-
 		<div class="fx-main-content">
 
 			<div class="fx-col-left is-hide">

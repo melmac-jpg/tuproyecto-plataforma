@@ -15,6 +15,7 @@ import ArticlesSection from '../components/static/articles-section';
 import EventsSection from '../components/static/events-section';
 import CoursesSection from '../components/static/courses-section';
 import ForumsSection from '../components/static/forum-section';
+import FilterContent from '../components/wall/form/filter-content';
 
 const Wall = (props) => {
     return (
@@ -24,6 +25,7 @@ const Wall = (props) => {
                     {/* Show static sections */}
                     <aside className="left-aside-wrapper">
                         <ChannelsFilter />
+                        <FilterContent listId={listIdWall} />
                         <ArticlesSection listId={shallowArticleListId} field="channel" />
                         <EventsSection listId={shallowEventListId} field="channel" />
                     </aside>

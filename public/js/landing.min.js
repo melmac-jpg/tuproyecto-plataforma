@@ -222,6 +222,29 @@
                 'returned': 26
             },
 
+            getModule: function (module) {
+                var moduleTypes = {
+                    'forum': 1,
+                    'wall': 2,
+                    'header': 3,
+                    'banner': 4,
+                    'sitemap': 7,
+                    'projects': 9,
+                    'calendar': 13,
+                    'blog': 14,
+                    'mentoring': 20,
+                    'surveys': 21,
+                    'users': 22,
+                    'teams': 23,
+                    'learn': 24,
+                    'marketplace': 25,
+                    'calls': 26,
+                    'register': 29
+                };
+
+                return moduleTypes[module];
+            },
+
             typeEvent: {
                 'mentoring': 1,
                 'call': 2,
@@ -437,7 +460,7 @@
                 minSizeError: "{file} es demasiado pequeño, el tamaño mínimo de archivo es {minSizeLimit}.",
                 emptyError: "{file} está vacío, por favor seleccione los archivos nuevamente sin él.",
                 noFilesError: "No hay archivos para cargar",
-                tooManyItemsError: "Demasiados articulos ({netItems}) sería cargado. Límite de artículo es {itemLimit}.",
+                tooManyItemsError: "Demasiados artículos ({netItems}) sería cargado. Límite de artículo es {itemLimit}.",
                 maxHeightImageError: 'La imagen es muy alta.',
                 maxWidthImageError: "La imagen es muy amplia.",
                 minHeightImageError: "La imagen no es lo suficientemente alta",
@@ -445,7 +468,16 @@
                 retryFailTooManyItems: "Error de reintentos - ha alcanzado el límite de su archivo.",
                 onLeave: "Los archivos se cargan, si se va ahora, la carga se cancelará.",
                 unsupportedBrowserIos8Safari: "Error irrecuperable: este navegador no permite la carga de archivos de ningún tipo debido a errores graves en iOS8 Safari. Utilice iOS8 Chrome hasta que Apple resuelva estos problemas."
-            }
+            },
+
+            text: {
+                fileInputTitle: 'Carga un archivo',
+                failUpload: 'La carga falló',
+                paused: 'Pausado',
+                waitingForResponse: 'Procesando...'
+            },
+
+            confirmMessage: "Estás seguro que quieres eliminar {filename}?"
         };
 
     }).call(this);
@@ -2206,8 +2238,7 @@ app || (app = {});
 		events:{
 			'submit #form-new-account': 'onValidateRegister',
 			'blur #fld-email-register': 'onValidateEmailRegister',
-			'blur #correo_electronico': 'onValidateEmailLogin',
-			'focus #fld-email-register, #correo_electronico': 'onResetValidate'
+			'blur #correo_electronico': 'onValidateEmailLogin'
 		},
 		templateTermsLogin: _.template( ($('#terms-policy-login-tpl').html() || '') ),
 		templateTermsCheck: _.template( ($('#terms-policy-login-check-tpl').html() || '') ),
@@ -2358,13 +2389,6 @@ app || (app = {});
 
 			});
 
-		},
-
-		/**
-		* reset alerts
-		*/
-		onResetValidate: function () {
-			this.$el.find('[data-alert]').remove();
 		},
 
 		/**
