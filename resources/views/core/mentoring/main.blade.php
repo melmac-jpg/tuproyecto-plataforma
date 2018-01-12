@@ -1174,7 +1174,7 @@
 										<span class="field-text">En qué puedo ayudar</span>
 										<button class="edit-field-button right edit-field" data-edit-template="assistance"><i class="mdi mdi-pencil"></i></button>
 									</h4>
-									<div class="content-assistance-mentoring field-for-edit edit-field clearfix" data-edit-template="assistance">
+									<div class="content-assistance-mentoring field-for-edit edit-field clearfix  wrap-text" data-edit-template="assistance">
 										{{-- Render info assistance--}}
 									</div>
 									<div class="field-editing">
@@ -1187,7 +1187,7 @@
 										<span class="field-text">{!! transtp('mentoring.create.experience') !!}</span>
 										<button class="edit-field-button right edit-field" data-edit-template="experience"><i class="mdi mdi-pencil"></i></button>
 									</h4>
-									<div class="content-experience-mentor field-for-edit edit-field clearfix" data-edit-template="experience">
+									<div class="content-experience-mentor field-for-edit edit-field clearfix wrap-text" data-edit-template="experience">
 										{{-- Render info experience--}}
 									</div>
 									<div class="field-editing">

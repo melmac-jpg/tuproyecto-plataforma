@@ -92,7 +92,17 @@ return [
 			'specialties' => 'Especialidades (áreas de experiencia)',
 			'sectors' => 'Sectores Económicos (industrias)'
 		],
-        'notification' => 'Tu solicitud ha sido enviada al mentor :mentor para su valoración y aprobación, pronto recibirás su respuesta, gracias.'
+        'notification' => 'Tu solicitud ha sido enviada al mentor :mentor para su valoración y aprobación, pronto recibirás su respuesta, gracias.',
+		'emails' => [
+			'evaluation' => [
+				'entrepreneur' => [
+					'text' => 'Te invitamos a realizar la evaluación del mentor asignado a tu proceso de acompañamiento.'
+				],
+				'mentor' => [
+					'text' => ':entrepreneur  ha finalizado el proceso de acompañamiento, te invitamos a realizar la evaluación.'
+				]
+			]
+		]
 	],
 
 	// Marketplace
