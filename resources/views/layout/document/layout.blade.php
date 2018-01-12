@@ -46,18 +46,16 @@
 			{{-- Main Content Site --}}
 			<section id="main-wrap" class="main-section login-alert-display" style="position:relative;">
 
-				<div id="wrap-components">
-					@if(isset($preloadedState))
-						<script>window.__PRELOADED_STATE__ = JSON.parse(JSON.stringify({!! $preloadedState !!}));</script>
-					@endif
-					{{-- Render components pages --}}
-					{!! $content or '' !!}
-				</div>
+				@if(isset($preloadedState))
+					<script>window.__PRELOADED_STATE__ = JSON.parse(JSON.stringify({!! $preloadedState !!}));</script>
+				@endif
+				{{-- Render components pages --}}
+				<div id="wrap-components">{!! $content or '' !!}</div>
 
 				{{-- Templates Js --}}
 				@include ('core.notification.templates')
 				{{-- Modal base --}}
-				@include('public.modalbase')
+				{{-- @include('public.modalbase') --}}
 			</section>
 
 			<a class="exit-off-canvas"></a>

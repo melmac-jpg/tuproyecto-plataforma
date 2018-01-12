@@ -213,7 +213,8 @@ app || (app = {});
                         '_token': $('meta[name="csrf-token"]').attr('content'),
                         'codigo_asesoria': _this.model.get('codigo_asesoria')
                     },
-                    forceConfirm: true
+                    forceConfirm: true,
+                    confirmMessage: window._tp.confirmMessage
                 },
                 form: {
                     element: 'form-question-documents',
@@ -221,8 +222,8 @@ app || (app = {});
                 },
                 thumbnails: {
                     placeholders: {
-                        waitingPath: 'img/waiting-generic.png',
-                        notAvailablePath: 'img/not_available-generic.png'
+                        waitingPath: window.Misc.urlFull('img/waiting-generic.png'),
+                        notAvailablePath: window.Misc.urlFull('img/not_available-generic.png')
                     }
                 },
                 autoUpload: false,
@@ -241,6 +242,7 @@ app || (app = {});
                 dragAndDrop: {
                     extraDropzones: []
                 },
+                text: window._tp.text,
                 messages: window._tp.messages,
                 showMessage: function (message) {
                     return alertify.alert(message);

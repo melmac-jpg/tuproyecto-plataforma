@@ -47,7 +47,7 @@ const renderForums = ({ ellipsisToRef }) => {
                 <span className="text-sm gray-base-text">
                     Creado por
                     &nbsp;
-                    <a href={ Misc.urlFull(laroute.route('usuario.nickname', {nickname: forum.nicknameUsuario})) } className="gray-dark-text" title={forum.nombreUsuario}>{ strToNickname(forum.nicknameUsuario) }</a>
+                    <span className="gray-dark-text" title={forum.nombreUsuario}>{ strToNickname(forum.nicknameUsuario) }</span>
                     &nbsp;
                     {moment(`${forum.fechaAperturaForo} ${forum.horaAperturaForo}`).fromNow()}
                 </span>

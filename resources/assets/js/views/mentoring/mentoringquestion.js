@@ -14,7 +14,7 @@ app || (app = {});
         el: '#mentoring-content',
         template: _.template( ($('#mentoring-feedback-tpl').html() || '') ),
         events: {
-            // 
+            //
         },
         parameters: {
             rol: ''
@@ -32,17 +32,17 @@ app || (app = {});
             //Init Attribute
             this.discussionAdviceList = new app.DiscussionAdviceList();
 
-            var _this = this; 
-            this.render = _.wrap(this.render, function(render) { 
+            var _this = this;
+            this.render = _.wrap(this.render, function(render) {
 
                 _this.trigger('beforeRender');
 
-                render(); 
+                render();
 
                 _this.trigger('afterRender');
 
-                return _this; 
-            }); 
+                return _this;
+            });
 
             // Events Listener
             this.listenTo( this.model, 'change', this.render );
@@ -60,7 +60,7 @@ app || (app = {});
 
             var attributes = this.model.toJSON();
             attributes.rol = this.parameters.rol;
-            
+
             this.$el.html( this.template(attributes) );
 
             this.$wrapperDocuments = this.$('#wrap-documents');

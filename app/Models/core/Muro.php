@@ -206,6 +206,7 @@ class Muro extends Model {
    	{
 		$object = new \stdClass();
 		$object->codigo_muro = $post->codigo_muro;
+		$object->codigo_modulo = $post->codigo_modulo;
 		$object->texto_muro = $post->texto_muro;
 		$object->metadatos_muro = $post->metadatos_muro;
 		$object->time_ago = TuProyecto::timeAgo($post->fecha_muro, $post->hora_muro);

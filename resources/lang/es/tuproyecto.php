@@ -92,6 +92,17 @@ return [
 			'specialties' => 'Especialidades (áreas de experiencia)',
 			'sectors' => 'Sectores Económicos (industrias)'
 		],
+        'notification' => 'Tu solicitud ha sido enviada al mentor :mentor para su valoración y aprobación, pronto recibirás su respuesta, gracias.',
+		'emails' => [
+			'evaluation' => [
+				'entrepreneur' => [
+					'text' => 'Te invitamos a realizar la evaluación del mentor asignado a tu proceso de acompañamiento.'
+				],
+				'mentor' => [
+					'text' => ':entrepreneur  ha finalizado el proceso de acompañamiento, te invitamos a realizar la evaluación.'
+				]
+			]
+		]
 	],
 
 	// Marketplace
@@ -158,6 +169,6 @@ return [
 
 	// Login
 	'login' => [
-		'valid' => 'Vuelve a ingresar tu contraseña.<br/>Por favor, asegúrate de que el bloqueo de mayúsculas no está activado e inténtalo de nuevo.<br/>¿Olvidaste tu contraseña? <a href="password/email">Solicita una nueva</a>.'
+		'valid' => 'Usuario o contraseña no coinciden.<br/>Por favor, asegúrate de que el bloqueo de mayúsculas no está activado e inténtalo de nuevo.<br/>¿Olvidaste tu contraseña? <a href="password/email">Solicita una nueva</a>.'
 	],
 ];

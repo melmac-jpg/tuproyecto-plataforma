@@ -109,7 +109,14 @@ class Form extends Component {
         const { id, children, onSubmit, onChange, formRef, ...rest } = this.props;
 
         return (
-            <form id={id} onSubmit={this._handleSubmit} onChange={this._handleChange} ref={node => { this.formRef(node); }} data-abide={true} {...rest}>
+            <form
+                id={id}
+                onSubmit={this._handleSubmit}
+                onChange={this._handleChange}
+                data-abide={true}
+                ref={node => { this.formRef(node); }}
+                {...rest}
+            >
                 {children}
             </form>
         );
@@ -133,7 +140,8 @@ Form.propTypes = {
 };
 
 Form.defaultProps = {
-    id: ''
+    id: '',
+    noValidate: 'novalidate'
 };
 
 export default Form

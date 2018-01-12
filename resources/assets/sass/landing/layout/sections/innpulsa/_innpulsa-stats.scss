@@ -1,6 +1,6 @@
 %innpulsa-stats {
 	#innpulsa-stats {
-		background: $gray-light url('http://static.tuproyecto.com/images/landing/innpulsa/aldeainnpulsa-stats-bg.png') no-repeat center;
+		background-color: $white;
 
 		&.section-land {
 			.title-section-land {
@@ -15,13 +15,13 @@
 		}
 
 		.innpulsa-stats-boxes {
-			background-color: $white;
+			// background-color: $white;
 	    padding: rem-calc(50 0 36 0);
-	  	@include radius($global-radius);
-	  	@include box-shadow($box-shadow-item);
+	  	// @include radius($global-radius);
+	  	// @include box-shadow($box-shadow-item);
 
 			.stats-number {
-				font-size: rem-calc(60);
+				font-size: rem-calc(32);
 				font-weight: bold;
 				color: $innpulsa-dark-blue-color;
 				display: block;
@@ -29,6 +29,7 @@
 
 			.stats-numbers-title {
 				color: $innpulsa-dark-blue-color;
+				font-size: rem-calc(22);
 				font-weight: 400;
 				padding-top: rem-calc(10);
 				padding-bottom: rem-calc(10);
