@@ -169,6 +169,6 @@ return [
 
 	// Login
 	'login' => [
-		'valid' => 'Vuelve a ingresar tu contraseña.<br/>Por favor, asegúrate de que el bloqueo de mayúsculas no está activado e inténtalo de nuevo.<br/>¿Olvidaste tu contraseña? <a href="password/email">Solicita una nueva</a>.'
+		'valid' => 'Usuario o contraseña no coinciden.<br/>Por favor, asegúrate de que el bloqueo de mayúsculas no está activado e inténtalo de nuevo.<br/>¿Olvidaste tu contraseña? <a href="password/email">Solicita una nueva</a>.'
 	],
 ];

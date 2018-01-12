@@ -46,7 +46,18 @@
 
 			.aldeainnpulsa-banner-social-list {
 				.aldeainnpulsa-banner-social-icons {
-					background-color: #47547a;
+
+					&.social-icon-fb {
+						background-color: #3b5998;
+					}
+
+					&.social-icon-yt {
+						background-color: #ff0000;
+					}
+
+					&.social-icon-tw {
+						background-color: #1da1f2;
+					}
 
 					.mdi-aldeainnpulsa-banner-icon {
 						color: $white;

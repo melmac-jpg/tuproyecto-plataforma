@@ -81,6 +81,7 @@ var PATHS = {
   		'helpers/laroute.js',
 			'helpers/states.js',
 			'helpers/misc.js',
+			// 'helpers/innpulsa-colombia-map.js',
 
 			// Models landing
 			'models/sociallogin.js',
@@ -729,7 +730,6 @@ PATHS.copy[modulesPath + '/react-summernote/dist/**.{eot,ttf,woff}'] = elixir.co
 // Institution fonts
 // -----
 PATHS.copy[elixir.config.assetsPath +'/css/fonts/**'] = elixir.config.publicPath +'/css/institution/fonts/';
-
 
 // images
 // ------
