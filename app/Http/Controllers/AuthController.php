@@ -60,13 +60,13 @@ class AuthController extends Controller {
 		if (Request::isMethod('post')) {
 		    $user = Usuario::getUserMail(Input::get('correo_electronico'));
 			if(!$user instanceof Usuario) {
-	        	return Redirect::to('login')->with('login_open', 'data-openauto')->with('login_error', 'No existe una cuenta con el correo electronico asociado')->withInput();
+	        	return Redirect::to('login')->with('login_open', 'data-openauto')->with('login_error', 'No existe una cuenta con el correo electrónico asociado')->withInput();
 			}
 			// Login data
 			$userdata = ['correo_electronico' => $user->correo_electronico, 'password' => Input::get('password')];
 			// $data = ['login_open' => 'data-openauto', 'login_error' => Lang::get('app.valid.login')];
 			$data = ['login_open' => 'data-openauto', 'login_error' => transtp('login.valid')];
-			
+
 
 			// User institution validate
 			$userInstitution = null;

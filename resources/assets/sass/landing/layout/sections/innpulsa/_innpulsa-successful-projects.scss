@@ -1,7 +1,10 @@
 %innpulsa-successful-projects {
 	#innpulsa-successful-projects {
 
-		background: $innpulsa-dark-blue-color url('http://static.tuproyecto.com/images/landing/innpulsa/aldeainnpulsa-emprendimientos-bg.png') no-repeat center;
+		background-image: url('http://static.tuproyecto.com/images/landing/innpulsa/aldeainnpulsa-emprendimientos-bg.png');
+		background-color: $innpulsa-dark-blue-color;
+		background-position: center bottom;
+		background-repeat: no-repeat;
 
 		&.section-land {
 			.title-section-land {
@@ -48,7 +51,7 @@
 			}
 
 			.slick-prev {
-				left: rem-calc(18);
+				right: rem-calc(34);
 			  border-left: 1px solid $white;
 		    transform: rotate(-45deg);
 
@@ -59,7 +62,7 @@
 			}
 
 			.slick-next {
-				left: rem-calc(34);
+				right: rem-calc(18);
 			  border-right: 1px solid $white;
 		    transform: rotate(45deg);
 
@@ -79,30 +82,40 @@
 				.projects-item-land {
 					background-color: $gray-lighter;
 
-					&:hover {
-						background-color: $white;
+					// &:hover {
+					// 	background-color: $white;
 
-						.projects-item-title {
-							.projects-title-anchor-land {
-								color: $innpulsa-dark-blue-color;
-							}
-						}
-					}
+					// 	.projects-item-title {
+					// 		.projects-title-anchor-land {
+					// 			color: $innpulsa-bright-red-color;
+					// 			font-size: rem-calc(24);
+					// 			font-weight: 300;
+					// 		}
+					// 	}
+					// }
 
 					.projects-item-title {
 						background-color: transparent;
 						overflow: hidden;
-						font-size: rem-calc(16);
-						height: rem-calc(75);
+						font-size: rem-calc(24);
+						height: rem-calc(50);
 						padding: rem-calc(6 8 0);
 						margin: 0;
 
 						.projects-title-anchor-land {
-							&:hover {
-								color: $innpulsa-dark-blue-color;
-							}
+							color: $oil;
+							font-weight: 300;
+
+							// &:hover {
+							// 	color: $innpulsa-bright-red-color;
+							// }
 						}
 					}
+
+					.projects-text-box {
+						padding: rem-calc(6 8 0);
+					}
+
 
 					.projects-image-land {
 						background-color: transparent;

@@ -43,7 +43,7 @@
 					<div class="row">
 						<div class="mobile-12 tablet-12 medium-8 columns">
 							<div class="flex-video widescreen vimeo about-video radius">
-								<iframe width="560" height="315" src="https://www.youtube.com/embed/9eqT3YAA824?rel=0&amp;controls=0" frameborder="0" allowfullscreen></iframe>
+								<iframe width="560" height="315" src="https://www.youtube.com/embed/E78kdCk5oDI?rel=0&amp;controls=0" frameborder="0" allowfullscreen></iframe>
 							</div>
 						</div>
 						<div class="mobile-12 tablet-12 medium-4 columns">

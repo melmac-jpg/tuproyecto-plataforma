@@ -118,6 +118,60 @@ class Asesoria extends Model {
 		return $query->first();
    	}
 
+	/**
+	* Mentoring data detail from url.
+	*/
+   	public static function getMentoringEvaluation($codigo_asesoria)
+   	{
+		$query = Asesoria::query();
+		$query->select('asesoria.codigo_asesoria', 'asesoria.codigo_usuario', 'asesoria.seg_codigo_usuario',
+		// Entrepreneur data
+		DB::raw("emprendedor.codigo_usuario as emprendedor"),
+		DB::raw("(CASE emprendedor.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN emprendedor.nombre_usuario || ' ' || COALESCE(pemprendedor.primer_apellido_persona, '') || ' ' || COALESCE(pemprendedor.segundo_apellido_persona, '') ELSE emprendedor.nombre_usuario END) as nombre_usuario_emprendedor"),
+		DB::raw("emprendedor.correo_electronico as correo_usuario_emprendedor"),
+
+		// Mentor data
+		DB::raw("mentor.codigo_usuario as mentor"),
+		DB::raw("(CASE mentor.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN mentor.nombre_usuario || ' ' || COALESCE(pmentor.primer_apellido_persona, '') || ' ' || COALESCE(pmentor.segundo_apellido_persona, '') ELSE mentor.nombre_usuario END) as nombre_usuario_mentor"),
+		DB::raw("mentor.correo_electronico as correo_usuario_mentor"),
+
+		DB::raw('(CASE WHEN evaluacion_mentor.codigo_evaluacion_asesoria IS NULL THEN false ELSE true END) as evaluation_mentor'),
+		DB::raw('(CASE WHEN evaluacion_emprendedor.codigo_evaluacion_asesoria IS NULL THEN false ELSE true END) as evaluation_entrepreneur'));
+
+		// Users mentoring
+		$query->join('seguridad.usuario as mentor', 'asesoria.seg_codigo_usuario', '=', 'mentor.codigo_usuario');
+		$query->leftJoin('core.persona as pmentor', 'mentor.codigo_usuario', '=', 'pmentor.codigo_usuario');
+
+		$query->join('seguridad.usuario as emprendedor', 'asesoria.codigo_usuario', '=', 'emprendedor.codigo_usuario');
+		$query->leftJoin('core.persona as pemprendedor', 'emprendedor.codigo_usuario', '=', 'pemprendedor.codigo_usuario');
+
+		// Entrepreneurship
+		$query->join('core.entidad', 'asesoria.codigo_entidad', '=', 'entidad.codigo_entidad');
+		$query->join('seguridad.usuario as emprendimiento', 'entidad.codigo_usuario', '=', 'emprendimiento.codigo_usuario');
+		$query->join('core.tipo_asesoria', 'asesoria.codigo_tipo_asesoria', '=', 'tipo_asesoria.codigo_tipo_asesoria');
+
+      	// Filter institution
+		$query->join('aprende.asesoria_institucion', function($join) {
+       		$join->on('asesoria.codigo_asesoria', '=', 'asesoria_institucion.codigo_asesoria')
+				->where('asesoria_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
+				->where('asesoria_institucion.codigo_estado', '=', Estado::getState('active'));
+      	});
+
+      	$query->leftJoin('aprende.evaluacion_asesoria as evaluacion_mentor', function($join) {
+       		$join->on('asesoria.codigo_asesoria', '=', 'evaluacion_mentor.codigo_asesoria')
+				->where('evaluacion_mentor.tipo_evaluacion_asesoria', '=', Asesoria::getTypeUser('mentor'));
+      	});
+
+		$query->leftJoin('aprende.evaluacion_asesoria as evaluacion_emprendedor', function($join) {
+       		$join->on('asesoria.codigo_asesoria', '=', 'evaluacion_emprendedor.codigo_asesoria')
+				->where('evaluacion_emprendedor.tipo_evaluacion_asesoria', '=', Asesoria::getTypeUser('entrepreneur'));
+      	});
+
+      	$query->where('asesoria.codigo_asesoria', '=', $codigo_asesoria);
+
+		return $query->first();
+   	}
+
 
     /**
 	* Mentoring data posts.

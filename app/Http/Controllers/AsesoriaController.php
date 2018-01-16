@@ -8,7 +8,7 @@ use App\Http\Controllers\Controller;
 
 use TuProyecto;
 
-use Request, View, Response, Auth, Input, DB, Log, Lang, App, SendEmail;
+use Request, View, Response, Auth, Input, DB, Log, Lang, App, SendEmail, Redirect;
 
 use App\Asesoria, App\Estado, App\Tag, App\TagAsesoria, App\AsesoriaInstitucion, App\RegistroSesion, App\Usuario, App\Entidad;
 
@@ -182,10 +182,11 @@ class AsesoriaController extends Controller {
         if(!in_array(Auth::user()->codigo_usuario, $advice->getAllowedUsers())) {
 			App::abort(403);
 		}
+
 		if(Request::ajax()){
 			return Response::json(Asesoria::buildAdvice($advice));
 		}
-       return View::make('core/mentoring/main');
+       	return View::make('core/mentoring/main');
 	}
 
 	/**

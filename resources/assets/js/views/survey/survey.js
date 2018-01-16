@@ -212,7 +212,8 @@ app || (app = {});
 				return
 
 			var renderQuestion = '',
-				wrapperQuestion = {},
+				wrapperQuestion = {}
+                data = {},
 				htmlWrap = '';
 
 			switch( questionModel.get('tipo_pregunta_encuesta') ) {
@@ -229,10 +230,11 @@ app || (app = {});
 				id: 'wrapper-question-'+ questionModel.get('codigo_pregunta_encuesta'),
 				className: 'panel-item item-question-survey',
 				parameters: {
-					codigo_encuesta: this.model.get('codigo_encuesta'),
-					renderTemplate: renderQuestion,
-					review: this.parameters.review
-				}
+                    codigo_encuesta: this.model.get('codigo_encuesta'),
+                    renderTemplate: renderQuestion,
+                    review: this.parameters.review,
+                    params: this.parameters.params
+                }
 			});
 
 			// add a question to position

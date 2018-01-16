@@ -1,4 +1,4 @@
-.wrapper-innpulsa {
+#{$wrapper-land}.wrapper-innpulsa {
 
 	/**
 	* =========================
@@ -13,6 +13,22 @@
 	* Structure styles
 	* =========================
 	*/
+
+	#main-land {
+		#partners-land {
+			padding-bottom: 0;
+		}
+	}
+
+	#footer-land {
+		.copyright-social-footer {
+			.list-social-footer {
+				> li {
+					padding-right: 0 !important;
+				}
+			}
+		}
+	}
 
 
 	@extend %innpulsa-header !optional;
