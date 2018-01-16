@@ -9,9 +9,9 @@ use App\Http\Controllers\Controller;
 
 use TuProyecto;
 
-use DB, Lang, Log, Auth;
+use DB, Lang, Log, Auth, SendEmail;
 
-use App\Asesoria, App\Estado, App\EvaluacionAsesoria, App\ItemGeneralMentoria, App\CumpliItemsAsesoria, App\Persona, App\Usuario;
+use App\Asesoria, App\Estado, App\EvaluacionAsesoria, App\ItemGeneralMentoria, App\CumpliItemsAsesoria, App\Persona, App\Usuario, App\RegistroSesion;
 
 class EvaluacionAsesoriaController extends Controller
 {
@@ -21,7 +21,7 @@ class EvaluacionAsesoriaController extends Controller
     public function __construct()
     {
         $this->middleware('auth');
-    } 
+    }
 
     /**
      * Display a listing of the resource.
@@ -45,14 +45,18 @@ class EvaluacionAsesoriaController extends Controller
         if(!$codigo_asesoria || !is_numeric($codigo_asesoria)) {
             abort(403);
         }
-        $avice = Asesoria::getMentoring($codigo_asesoria);
-            
-        if(!$avice instanceof Asesoria) {
+        $advisory = Asesoria::getMentoring($codigo_asesoria);
+        if(!$advisory instanceof Asesoria) {
             abort(404);
         }
 
+		// validation if exist evaluation
+		if( $advisory->evaluation_mentor || $advisory->evaluation_entrepreneur ){
+			return redirect()->route('mentoria.index');
+		}
+
         if($request->ajax()){
-            return response()->json(Asesoria::buildAdvice($avice));
+            return response()->json(Asesoria::buildAdvice($advisory));
         }
 
         return view('core/mentoring/main');
@@ -77,14 +81,28 @@ class EvaluacionAsesoriaController extends Controller
                 }
 
                 // Validation user
-                $advice = Asesoria::find($codigo_asesoria);
+                $advice = Asesoria::getMentoringEvaluation($codigo_asesoria);
                 if(!$advice instanceof Asesoria) {
                     abort(403);
                 }
-                
+
                 // Validate users advice
-                if(in_array(Auth::user()->codigo_usuario, $advice->getAllowedUsers())) 
+                if(in_array(Auth::user()->codigo_usuario, $advice->getAllowedUsers()))
                 {
+					// Default values for email
+					$subject = 'Evalua a tu emprendedor';
+					$template = 'emails.mentoring.evaluation.sendmentor';
+					$nombre_usuario = $advice->nombre_usuario_mentor;
+					$correo_electronico = $advice->correo_usuario_mentor;
+
+					// values for email is mentor
+					if(Auth::user()->codigo_usuario == $advice->seg_codigo_usuario){
+						$subject = 'Evalua a tu mentor';
+						$template = 'emails.mentoring.evaluation.sendentrepreneur';
+						$nombre_usuario = $advice->nombre_usuario_emprendedor;
+						$correo_electronico = $advice->correo_usuario_emprendedor;
+					}
+
                     $items = ItemGeneralMentoria::where('codigo_estado' , Estado::getState('active'))->orderBy('codigo_item_general_mentoria','desc')->get();
                     DB::beginTransaction();
                     try {
@@ -104,8 +122,21 @@ class EvaluacionAsesoriaController extends Controller
                                 $checkList->codigo_item_general_mentoria = $item->codigo_item_general_mentoria;
                                 $checkList->evaluacion_item_asesoria = $request->input('evaluacion_item_asesoria_'.$item->codigo_item_general_mentoria);
                                 $checkList->save();
-                            }    
+                            }
                         }
+
+						if( (Auth::user()->codigo_usuario == $advice->mentor && $advice->evaluation_entrepreneur == false) || (Auth::user()->codigo_usuario == $advice->emprendedor && $advice->evaluation_mentor == false) ){
+							// Send notification
+							$data = [];
+							$data['_subject'] = $subject;
+							$data['_template'] = $template;
+							$data['_inst'] = RegistroSesion::getInstitution();
+							$data['_to'] = $correo_electronico;
+							$data['_to_name'] = ucwords(strtolower($nombre_usuario));
+							$data['_from_name'] = ucwords(strtolower(Auth::user()->nombre_usuario));
+							$data['_url_action'] = route('mentoria.preguntas.evaluacion.mentor.create', ['mentoria' => $request->input('codigo_asesoria')]);
+							SendEmail::notification($data);
+						}
 
                         // Commit Transaction
                         DB::commit();
@@ -118,7 +149,7 @@ class EvaluacionAsesoriaController extends Controller
                 }
                 abort(403);
             }
-            return response()->json(['success' => false, 'errors' => $evaluationAdvice->errors]); 
+            return response()->json(['success' => false, 'errors' => $evaluationAdvice->errors]);
         }
         abort(404);
     }

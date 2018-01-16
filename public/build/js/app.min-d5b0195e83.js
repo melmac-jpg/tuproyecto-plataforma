@@ -19439,7 +19439,7 @@ app || (app = {});
         */
         render: function() {
 
-            var attributes = this.model.toJSON(); 
+            var attributes = this.model.toJSON();
 
             this.$el.html( this.template(attributes) );
             // Initialize attributes
@@ -19498,7 +19498,7 @@ app || (app = {});
         /**
         * reference to views
         */
-        referenceViews: function () { 
+        referenceViews: function () {
 
             this.ready();
 
@@ -19562,7 +19562,7 @@ app || (app = {});
         responseServerRegistration: function ( model, resp, opts ) {
             // response success or error
             var type = resp.success ? 'success' : 'alert',
-                text = resp.success ? 
+                text = resp.success ?
                     (resp.message !== undefined ? resp.message : '...')
                     : resp.errors;
 
@@ -19576,8 +19576,8 @@ app || (app = {});
                 listError += '</ul>';
 
                 text = listError;
-            } 
-             
+            }
+
             var config = {
                 'text': text,
                 'type': type
