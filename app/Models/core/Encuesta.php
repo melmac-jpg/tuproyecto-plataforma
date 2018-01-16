@@ -438,6 +438,7 @@ class Encuesta extends Model {
 		$response->resource = null;
 
 		$surveyInstitution = null;
+		// Programs
 		if($request->has('codigo_convocatoria')) {
 			// Decrypt src-params
 			list($codigo_convocatoria) = TuProyecto::decryptSrcParams($request->codigo_convocatoria);
@@ -446,6 +447,7 @@ class Encuesta extends Model {
 			}
 
 			$surveyInstitution = $this->encuesta_institucion()->join('core.lugar_aplicacion', 'lugar_aplicacion.codigo_lugar_aplicacion', '=', 'encuesta_institucion.codigo_lugar_aplicacion')->where('codigo_institucion', RegistroSesion::getInstitution())->where('codigo_recurso', $codigo_convocatoria)->where('codigo_modulo', Modulo::getModule('calls'))->first();
+
 		}else{
 			// Default register
 			$surveyInstitution = $this->encuesta_institucion()->join('core.lugar_aplicacion', 'lugar_aplicacion.codigo_lugar_aplicacion', '=', 'encuesta_institucion.codigo_lugar_aplicacion')->where('codigo_institucion', RegistroSesion::getInstitution())->where('codigo_recurso', RegistroSesion::getInstitution())->where('codigo_modulo', Modulo::getModule( $request->module ))->first();

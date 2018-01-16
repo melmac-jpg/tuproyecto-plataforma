@@ -73,7 +73,8 @@ app || (app = {});
 		*/
 		renderForm: function () {
 			var sendParams = {
-                    'codigo_usuario_encuesta': this.model.get('codigo_usuario_encuesta'),
+                    'codigo_usuario_encuesta': !_.isUndefined( this.model.get('codigo_usuario_encuesta') ) ? this.model.get('codigo_usuario_encuesta') : '',
+                    'codigo_entidad': this.parameters.entityModel.get('codigo_entidad'),
                     'codigo_usuario': this.parameters.entityModel ? this.parameters.entityModel.get('codigo_usuario') : 0,
                     'module': 'projects'
                 },

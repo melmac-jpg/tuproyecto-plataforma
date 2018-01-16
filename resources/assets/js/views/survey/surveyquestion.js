@@ -22,7 +22,8 @@ app || (app = {});
 		parameters: {
 			codigo_encuesta: '',
 			renderTemplate: 'templateOpenQuestion',
-			review: false
+			review: false,
+            'params': {}
 		},
 
 		/**
@@ -340,16 +341,21 @@ app || (app = {});
 		*/
 		renderUploaderFile: function () {
 
-			var _this = this;
-			this.$uploaderFile.fineUploader({
+			var _this = this
+                data = {
+                    'codigo_encuesta': this.parameters['codigo_encuesta'],
+                    'codigo_pregunta_encuesta': this.model.get('codigo_pregunta_encuesta')
+                };
+
+            // send extra parameters
+            _.extend(data, this.parameters.params);
+
+            this.$uploaderFile.fineUploader({
 				debug: false,
 				template: 'qq-attachments-survey-template',
 				session: {
 					endpoint: window.Misc.urlFull(Route.route('adjunto.encuesta.index')),
-					params: {
-						'codigo_encuesta': this.parameters['codigo_encuesta'],
-						'codigo_pregunta_encuesta': _this.model.get('codigo_pregunta_encuesta')
-					},
+					params: data,
 					refreshOnRequest: false
 				},
 				request: {
@@ -404,6 +410,7 @@ app || (app = {});
 				dragAndDrop: {
 					extraDropzones: []
 				},
+                text: window._tp.text,
                 messages: window._tp.messages,
 				showMessage: function (message) {
 					return alertify.alert(message);
