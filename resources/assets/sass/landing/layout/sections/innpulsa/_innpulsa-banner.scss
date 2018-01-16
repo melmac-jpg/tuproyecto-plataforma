@@ -8,7 +8,7 @@
 			position: relative;
 			height: rem-calc(795);
 			background: transparent url('http://static.tuproyecto.com/images/landing/innpulsa/aldeainnpulsa-banner-img-1.png') 50% 30%/cover no-repeat;
-			padding-top: rem-calc(50);
+			padding-top: rem-calc(126);
 
 	    .aldeainnpulsa-logo-banner {
 	    	margin-bottom: rem-calc(30);
@@ -51,12 +51,12 @@
 						background-color: #3b5998;
 					}
 
-					&.social-icon-yt {
-						background-color: #ff0000;
-					}
-
 					&.social-icon-tw {
 						background-color: #1da1f2;
+					}
+
+					&.social-icon-yt {
+						background-color: #ff0000;
 					}
 
 					.mdi-aldeainnpulsa-banner-icon {
@@ -69,7 +69,7 @@
 
 		@media #{$mobile-only} {
 			.content-image-banner {
-				padding-top: rem-calc(28);
+				padding-top: rem-calc(120);
 			}
 		}
 

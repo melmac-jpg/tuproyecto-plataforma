@@ -135,5 +135,11 @@
 				}
 			}
 		}
+
+		.innpulsa-blog-button {
+			&:visited {
+				color: $white;
+			}
+		}
 	}
 }
