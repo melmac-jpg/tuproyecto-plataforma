@@ -82,34 +82,33 @@
 				.projects-item-land {
 					background-color: $gray-lighter;
 
+					// &:hover {
+					// 	background-color: $white;
 
-					&:hover {
-						background-color: $white;
-
-						.projects-item-title {
-							.projects-title-anchor-land {
-								color: $innpulsa-bright-red-color;
-								font-size: rem-calc(24);
-								font-weight: 300;
-							}
-						}
-					}
+					// 	.projects-item-title {
+					// 		.projects-title-anchor-land {
+					// 			color: $innpulsa-bright-red-color;
+					// 			font-size: rem-calc(24);
+					// 			font-weight: 300;
+					// 		}
+					// 	}
+					// }
 
 					.projects-item-title {
 						background-color: transparent;
 						overflow: hidden;
 						font-size: rem-calc(24);
-						height: rem-calc(75);
+						height: rem-calc(50);
 						padding: rem-calc(6 8 0);
 						margin: 0;
 
 						.projects-title-anchor-land {
-							color: $innpulsa-bright-red-color;
+							color: $oil;
 							font-weight: 300;
 
-							&:hover {
-								color: $innpulsa-bright-red-color;
-							}
+							// &:hover {
+							// 	color: $innpulsa-bright-red-color;
+							// }
 						}
 					}
 

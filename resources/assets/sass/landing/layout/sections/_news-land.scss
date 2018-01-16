@@ -27,6 +27,7 @@
 						padding: rem-calc(6 8 0);
 						margin: 0;
 					}
+
 					.news-image-land {
 						background-color: transparent;
 
@@ -36,6 +37,7 @@
 							height: auto;
 						}
 					}
+
 					.news-description-land {
 						background-color: transparent;
 						margin: 0;
@@ -47,11 +49,13 @@
 						// 	margin-bottom: 0;
 						// }
 					}
+
 					.bottom-item-list {
 						border: none;
 						background-color: transparent;
 						margin: rem-calc(0 0 10 0);
 						padding-top: rem-calc(4);
+
 						.news-bottom-land {
 							border: 0;
 							padding: rem-calc(0 8);
