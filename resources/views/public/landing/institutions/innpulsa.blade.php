@@ -73,14 +73,14 @@
 			{{-- about subscribe --}}
 			<section id="innpulsa-about-subscribe" class="block-vpadding-both">
 				<div class="row">
-					<div class="mobile-12 tablet-12 medium-5 columns">
+					{{-- <div class="mobile-12 tablet-12 medium-5 columns">
 						<div class="flex-video widescreen vimeo about-video radius ">
 							<iframe width="380" height="230" src="https://www.youtube.com/embed/B98i7XmprPs?rel=0" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
 						</div>
-					</div>
-					<div class="mobile-12 tablet-12 medium-7 columns">
-						<div class="about-text-box">
-							<h3 class="title-medium about-title">¿Qué es Aldea?</h3>
+					</div> --}}
+					<div class="mobile-12 tablet-12 columns">
+						<div class="about-text-box text-center">
+							<h3 class="title-medium about-title block-vpadding-bottom">¿Qué es Aldea?</h3>
 							<p class="text-paragraph-normal about-text">ALDEA es el programa de iNNpulsa Colombia que busca construir una comunidad donde empresarios y emprendedores innovadores tienen la oportunidad de superar las barreras más difíciles. A través de un proceso de convocatoria que incluye cuatro retos los empresarios que hagan parte de ALDEA podrán conectarse con mentores, asesores, inversionistas y entidades de crédito, entre otros actores clave, teniendo como punto de encuentro una plataforma virtual.</p>
 							<p class="text-paragraph-normal about-text">Consulta todas las <a href="https://www.innpulsacolombia.com/sites/default/files/adenda_1_-_aldea_emprendamos_juntos_una_aventura_que_nos_conecta.pdf" target="_blank">condiciones y requisitos del programa aquí.</a></p>
 						</div>
@@ -224,7 +224,7 @@
 							<div class="tabs-content slick-content-five-activearrow innpulsa-stages-content" data-slick='{"adaptiveHeight":true, "arrows":false}'>
 							  	<div id="stage-1" class="content active text-left">
 							  		<div class="innpulsa-stages-content-item block-vpadding-both">
-								    	<p class="innpulsa-content-text text-paragraph-normal">El primer paso para ingresar a ALDEA es registrarse en la comunidad, para lo cual el emprendedor o empresario deberá responder con información veraz y precisa a cada una de las preguntas establecidas en el formulario de postulación, que encontrará en el siguiente enlace: http://aldeainnpulsa.com</p>
+								    	<p class="innpulsa-content-text text-paragraph-normal">El primer paso para ingresar a ALDEA es registrarse en la comunidad, para lo cual el emprendedor o empresario deberá responder con información veraz y precisa a cada una de las preguntas establecidas en el formulario de postulación, que encontrará <a href="http://aldeainnpulsa.com">haciendo clic aquí.</a></p>
 								    	<p class="innpulsa-content-text text-paragraph-normal">Una vez el empresario o emprendedor realiza este proceso recibirá un reporte del estado de su empresa con algunas recomendaciones claves, sugerencias de cursos online para fortalecer sus capacidades y los pasos a seguir.</p>
 								    	<p class="innpulsa-content-text text-paragraph-normal">En este primer Reto, queremos saber quién es  como empresario, validar que cumple con el perfil de empresario Aldea, conocer en qué etapa de desarrollo está la  empresa y qué dificultades tiene para crecer. </p>
 								    </div>
