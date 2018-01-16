@@ -6,15 +6,22 @@ import Misc from '../../helpers/misc';
 import { getModule } from '../../helpers/states';
 
 // app componenets
+import UserEntryTop from './user-entry-top';
 import PostEntry from './post-entry';
 import EventEntry from './event-entry';
+import ArticleEntry from './article-entry';
+import ForumEntry from './forum-entry';
 
 // render entry type
-const RenderEntry = (props) => {
+const renderEntry = (props) => {
 
     switch(props.codigoModulo) {
         case getModule('calendar'):
-            return <PostEntry {...props} />;
+            return <EventEntry {...props} />;
+        case getModule('blog'):
+            return <ArticleEntry {...props} />;
+        case getModule('forum'):
+            return <ForumEntry {...props} />;
         default:
             return <PostEntry {...props} />;
     }
@@ -42,7 +49,43 @@ class Entry extends Component {
         const { record } = this.props;
 
         return(
-            <RenderEntry {...record} contentRef={node => { this.nodeTxt = node }} />
+            <article className="card-published-entry post-entry">
+                <div className="card-content-entry">
+                    <UserEntryTop {...record}/>
+                    {renderEntry({
+                        ...record,
+                        contentRef: node => { this.nodeTxt = node }
+                    })}
+                </div>
+
+                {/*<div className="card-action-entry">
+                    <ul className="inline-list-grid align-center">
+                        <li>
+                            <ul className="inline-list-items no-bullet gray-light-text text-sm">
+                                <li>
+                                    <a><i className="mdi mdi-thumb-up-outline mdi-18 gutter-right vcenter"></i></a>
+                                    <span>546</span>
+                                </li>
+                                <li>
+                                    <a><i className="mdi mdi-thumb-down-outline mdi-18 gutter-right vcenter"></i></a>
+                                    <span>21</span>
+                                </li>
+                                <li>
+                                    <a><i className="mdi mdi-comment-outline mdi-18 gutter-right vcenter"></i></a>
+                                    <span>23</span>
+                                </li>
+                            </ul>
+                        </li>
+                        <li>
+                            <ul className="inline-list-items no-bullet gray-light-text text-right">
+                                <li>
+                                    <a><i className="mdi mdi-share mdi-24 vcenter"></i></a>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>*/}
+            </article>
         );
     }
 }
