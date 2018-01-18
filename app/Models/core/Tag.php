@@ -23,7 +23,7 @@ class Tag extends Model {
     	$query = Tag::query();
         $query->select('codigo_tag as id', 'texto_tag as value');
         if (Input::has("term")) {
-            $query->where('texto_tag', 'like', '%'.Input::get("term").'%');
+            $query->where('texto_tag', 'ilike', '%'.Input::get("term").'%');
         }
         $query->orderby('texto_tag','asc');
     	return $query->get();

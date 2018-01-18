@@ -82,6 +82,7 @@ class WallEntries extends Component {
             locationNext.state &&
             ({}).hasOwnProperty.call(locationNext.state, 'channel')
         ) {
+            console.log( 'received::' );
             this.setState({ channelLocation: locationNext }, () => {
                 if( this.passChannelPrivacity() ) {
                     showByChannel(locationNext.state && locationNext.state.channel, 100);
