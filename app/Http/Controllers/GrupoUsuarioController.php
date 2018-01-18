@@ -178,7 +178,7 @@ class GrupoUsuarioController extends Controller {
 			if(!$user instanceof Usuario) {
 				App::abort(404);
 			}
-			if(in_array(Auth::user()->codigo_usuario, $user->getAllowedUsers())) 
+			if(in_array(Auth::user()->codigo_usuario, $user->getAllowedUsers()))
 			{
 				DB::beginTransaction();
 				try {
@@ -206,28 +206,29 @@ class GrupoUsuarioController extends Controller {
 	 */
 	public function confirmar()
 	{
+		// Decrypt src-params
+		list($correo_electronico) = TuProyecto::decryptSrcParams(Input::get('m'));
+		if(!$correo_electronico || !is_string($correo_electronico)) {
+			App::abort(403);
+		}
+
+		list($codigo_usuario) = TuProyecto::decryptSrcParams(Input::get('u'));
+		if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
+			App::abort(403);
+		}
+
+		$user = Usuario::find($codigo_usuario);
+		if(!$user instanceof Usuario) {
+			App::abort(403);
+		}
+
+		$entity = Entidad::where('codigo_usuario', '=', $user->codigo_usuario)->first();
+		if(!$entity instanceof Entidad) {
+			App::abort(403);
+		}
+
+		DB::beginTransaction();
 		try{
-  			// Decrypt src-params
-			list($correo_electronico) = TuProyecto::decryptSrcParams(Input::get('m'));
-			if(!$correo_electronico || !is_string($correo_electronico)) {
-				App::abort(403);
-			}
-
-			list($codigo_usuario) = TuProyecto::decryptSrcParams(Input::get('u'));
-			if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
-				App::abort(403);
-			}
-
-			$user = Usuario::find($codigo_usuario);
-	        if(!$user instanceof Usuario) {
-				App::abort(403);
-			}
-
-			$entity = Entidad::where('codigo_usuario', '=', $user->codigo_usuario)->first();
-			if(!$entity instanceof Entidad) {
-				App::abort(403);
-			}
-
 			$userJoin = Usuario::where('correo_electronico', '=', $correo_electronico)->first();
 	        if(!$userJoin instanceof Usuario) {
             	// Add guest user
@@ -257,12 +258,14 @@ class GrupoUsuarioController extends Controller {
 				$member->save();
 			}
 
+			DB::commit();
         	Auth::loginUsingId($member->seg_codigo_usuario);
 			return Redirect::route('proyecto.proyecto', $user->nickname_usuario);
 
 		}catch(\Exception $e){
-    		Log::error($e->getMessage());
-    		return Redirect::route('home');
+			DB::rollback();
+    		Log::error(sprintf('%s:%s', 'GrupoUsuarioController:confirmar', $e->getMessage()));
+    		App::abort(500);
 		}
 	}
 }
