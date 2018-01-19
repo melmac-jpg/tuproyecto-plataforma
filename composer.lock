@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#composer-lock-the-lock-file",
         "This file is @generated automatically"
     ],
-    "hash": "d7bdd4f7d472ed39ff299c71e3aadae7",
+    "hash": "c1fbc0e5a3ba94ab268f0b94238b360f",
     "content-hash": "c27bc135cd9acc3fdd67e91df71443c2",
     "packages": [
         {
@@ -146,16 +146,16 @@
         },
         {
             "name": "aws/aws-sdk-php",
-            "version": "3.48.10",
+            "version": "3.51.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/aws/aws-sdk-php.git",
-                "reference": "6363e4b55fed380a3154fce4111ca1975fc43d05"
+                "reference": "a932a76e110dc2c65c216de21a1aa65e151d21ef"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/aws/aws-sdk-php/zipball/6363e4b55fed380a3154fce4111ca1975fc43d05",
-                "reference": "6363e4b55fed380a3154fce4111ca1975fc43d05",
+                "url": "https://api.github.com/repos/aws/aws-sdk-php/zipball/a932a76e110dc2c65c216de21a1aa65e151d21ef",
+                "reference": "a932a76e110dc2c65c216de21a1aa65e151d21ef",
                 "shasum": ""
             },
             "require": {
@@ -222,7 +222,7 @@
                 "s3",
                 "sdk"
             ],
-            "time": "2018-01-09 16:48:59"
+            "time": "2018-01-19 20:32:42"
         },
         {
             "name": "aws/aws-sdk-php-laravel",

@@ -1,6 +1,7 @@
 <?php
 
 return [
+	'register' => 'Crea una cuenta',
 	'myprojects' => 'Mis proyectos',
 	'surveys' => 'Metodología',
 	'conversations' => 'Comentarios',
