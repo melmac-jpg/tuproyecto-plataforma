@@ -2,6 +2,10 @@
 	#innpulsa-stats {
 		background-color: $white;
 
+		@media #{$tablet-only} {
+			padding-bottom: 0;
+		}
+
 		&.section-land {
 			.title-section-land {
 				color: $innpulsa-dark-blue-color;

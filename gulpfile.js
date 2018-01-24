@@ -74,14 +74,15 @@ var PATHS = {
 		 	libsPath +'/chosen/chosen.jquery.js',
 			libsPath +'/select2/dist/js/select2.js',
 		 	libsPath +'/select2/dist/js/i18n/es.js',
-		 	libsPath +'/stellar/src/jquery.stellar.js'
+		 	libsPath +'/stellar/src/jquery.stellar.js',
+		 	modulesPath +'/raphael/raphael.js'
   	],
   	landing: [
   		// Helpers landing
   		'helpers/laroute.js',
 			'helpers/states.js',
 			'helpers/misc.js',
-			// 'helpers/innpulsa-colombia-map.js',
+			'helpers/innpulsa-colombia-map.js',
 
 			// Models landing
 			'models/sociallogin.js',

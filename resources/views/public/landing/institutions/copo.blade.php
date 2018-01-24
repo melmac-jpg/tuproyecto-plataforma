@@ -180,9 +180,11 @@
 			{{-- practice areas --}}
 			<section id="copo-practice-areas" class="section-land">
 				<div class="row">
-			        <div class="medium-12 columns block-vpadding-both">
-			            <h2 class="title-section-land text-center black-text" data-magellan-destination="copo-practice-areas">Nuestras áreas de práctica</h2>
-			            <a name="copo-practice-areas"></a>
+			        <div class="medium-12 columns">
+						<div class="block-vpadding-top">
+				            <h2 class="title-section-land text-center black-text" data-magellan-destination="copo-practice-areas">Nuestras áreas de práctica</h2>
+				            <a name="copo-practice-areas"></a>
+						</div>
 			        </div>
 			    </div>
 				<div class="practice-areas-rows">
@@ -246,7 +248,7 @@
 			<section id="copo-services" class="section-land">
 				<div class="row">
 			        <div class="medium-12 columns">
-			            <h2 class="title-section-land text-center black-text block-vpadding-both" data-magellan-destination="copo-services">Por qué adquirir nuestros servicios</h2>
+			            <h2 class="title-section-land text-center black-text block-vpadding-top" data-magellan-destination="copo-services">Por qué adquirir nuestros servicios</h2>
 						<a name="copo-services"></a>
 			        </div>
 			    </div>
