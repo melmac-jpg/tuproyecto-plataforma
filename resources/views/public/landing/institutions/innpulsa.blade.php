@@ -81,8 +81,9 @@
 					<div class="mobile-12 tablet-12 columns">
 						<div class="about-text-box text-center">
 							<h3 class="title-medium about-title block-vpadding-bottom">¿Qué es Aldea?</h3>
-							<p class="text-paragraph-normal about-text">ALDEA es el programa de iNNpulsa Colombia que busca construir una comunidad donde empresarios y emprendedores innovadores tienen la oportunidad de superar las barreras más difíciles. A través de un proceso de convocatoria que incluye cuatro retos los empresarios que hagan parte de ALDEA podrán conectarse con mentores, asesores, inversionistas y entidades de crédito, entre otros actores clave, teniendo como punto de encuentro una plataforma virtual.</p>
-							<p class="text-paragraph-normal about-text">Consulta todas las <a href="https://www.innpulsacolombia.com/sites/default/files/adenda_1_-_aldea_emprendamos_juntos_una_aventura_que_nos_conecta.pdf" target="_blank">condiciones y requisitos del programa aquí.</a></p>
+							<p class="text-paragraph-normal">ALDEA es el programa de iNNpulsa Colombia que busca construir una comunidad donde empresarios y emprendedores innovadores tienen la oportunidad de superar las barreras más difíciles. A través de un proceso de convocatoria que incluye cuatro retos los empresarios que hagan parte de ALDEA podrán conectarse con mentores, asesores, inversionistas y entidades de crédito, entre otros actores clave, teniendo como punto de encuentro una plataforma virtual.</p>
+							<p class="text-paragraph-normal subscribe-text">Para inscribirte en nuestra convocatoria <a href="http://aldeainnpulsa.com/register" target="_blank">haz clic aquí</a></p>
+							<p class="legal-text">Consulta todas las condiciones y requisitos del programa <a class="about-link" href="https://www.innpulsacolombia.com/sites/default/files/adenda_1_-_aldea_emprendamos_juntos_una_aventura_que_nos_conecta.pdf" target="_blank">aquí.</a></p>
 						</div>
 					</div>
 				</div>
@@ -160,7 +161,7 @@
 										<img class="innpulsa-benefits-icons" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/innpulsa/aldea-icon-events.png">
 									</li>
 									<li>
-										<h6 class="innpulsa-benefits-item-title">Cursos</h6>
+										<h6 class="innpulsa-benefits-item-title">Eventos</h6>
 										<p class="innpulsa-benefits-item-text text-paragraph-normal">Participación en actividades relevantes del ecosistema emprendedor </p>
 									</li>
 								</ul>
@@ -224,7 +225,7 @@
 							<div class="tabs-content slick-content-five-activearrow innpulsa-stages-content" data-slick='{"adaptiveHeight":true, "arrows":false}'>
 							  	<div id="stage-1" class="content active text-left">
 							  		<div class="innpulsa-stages-content-item block-vpadding-both">
-								    	<p class="innpulsa-content-text text-paragraph-normal">El primer paso para ingresar a ALDEA es registrarse en la comunidad, para lo cual el emprendedor o empresario deberá responder con información veraz y precisa a cada una de las preguntas establecidas en el formulario de postulación, que encontrará <a href="http://aldeainnpulsa.com">haciendo clic aquí.</a></p>
+								    	<p class="innpulsa-content-text text-paragraph-normal">El primer paso para ingresar a ALDEA es registrarse en la comunidad, para lo cual el emprendedor o empresario deberá responder con información veraz y precisa a cada una de las preguntas establecidas en el formulario de postulación, que encontrará  <a target="_blank" href="http://aldeainnpulsa.com/convocatoria/reto1-aldea-innpulsa/aplicar/terminos">haciendo clic aquí.</a></p>
 								    	<p class="innpulsa-content-text text-paragraph-normal">Una vez el empresario o emprendedor realiza este proceso recibirá un reporte del estado de su empresa con algunas recomendaciones claves, sugerencias de cursos online para fortalecer sus capacidades y los pasos a seguir.</p>
 								    	<p class="innpulsa-content-text text-paragraph-normal">En este primer Reto, queremos saber quién es  como empresario, validar que cumple con el perfil de empresario Aldea, conocer en qué etapa de desarrollo está la  empresa y qué dificultades tiene para crecer. </p>
 								    </div>
@@ -293,7 +294,7 @@
 				</div>
 			</section>
 			{{-- emprendimientos --}}
-			{{-- <section id="innpulsa-successful-projects" class="section-land projects-land block-vpadding-both">
+			<section id="innpulsa-successful-projects" class="section-land projects-land block-vpadding-both">
 				<div class="row">
 			        <div class="small-12 columns">
 			        	<div class="text-center paragraph-vpadding-both">
@@ -371,7 +372,7 @@
 						</div>
 					</div>
 				</div>
-			</section> --}}
+			</section>
 			<!-- stats -->
 			<section id="innpulsa-stats" class="section-land block-vpadding-both">
 				<div class="text-center paragraph-vpadding-both">
@@ -379,7 +380,7 @@
 				</div>
 				<div class="row">
 					<div class="small-12 columns">
-						<ul class="mobile-block-grid-1 tablet-block-grid-2 medium-block-grid-5">
+						<ul class="mobile-block-grid-1 tablet-block-grid-3 medium-block-grid-5">
 							<li>
 								<div class="text-center innpulsa-stats-boxes">
 									<img src="http://static.tuproyecto.com/images/landing/innpulsa/aldea-stats-icon-penfile.png" alt="">
@@ -419,6 +420,59 @@
 					</div>
 				</div>
 			</section>
+
+			{{-- map --}}
+			<section id="innpulsa-achievements" class="section-land block-vpadding-both">
+				<div class="row ">
+					<div class="small-7 columns">
+						<div id="innpulsa-colombia-map" class="innpulsa-colombia-map-box">
+						</div>
+					</div>
+					<div class="small-5 columns">
+						<div id="map-content-box" class="map-content-box">
+							{{-- Render department info template --}}
+						</div>
+					</div>
+				</div>
+			</section>
+
+			{{-- javascript template --}}
+			<script type="text/template" id="department-map-tpl">
+
+				<ul class="inline-list-grid align-top">
+					<li class="has-image vtop">
+						<i class="mdi mdi-map-marker region-map-marker"></i>
+					</li>
+					<li>
+						<h4 class="achievements-region-name"><%- region %></h4>
+					</li>
+				</ul>
+
+
+				<ul class="inline-list-grid align-top map-content-first-list">
+					<li class="has-image vtop">
+						<i class="mdi mdi-city region-icon"></i>
+					</li>
+					<li>
+						<h5 class="benefited-companies-number"><%- benefitedCompanies %></h5>
+					</li>
+					<li>
+						<p class="benefited-companies-text">Empresas beneficiadas con llave</p>
+					</li>
+				</ul>
+
+				<ul class="inline-list-grid align-top map-content-second-list">
+					<li class="has-image vtop">
+						<i class="mdi mdi-coin region-icon"></i>
+					</li>
+					<li>
+						<h5 class="benefited-projects-number"><%- benefitedProjects %></h5>
+						<p class="benefited-projects-text">Recursos entregados con llave</p>
+					</li>
+				</ul>
+			</script>
+
+
 			{{-- News --}}
 			@if(isset($articles) && count($articles) > 0)
 				<section id="innpulsa-blog" class="section-land news-land block-vpadding-both">
@@ -457,7 +511,32 @@
 					</div>
 				</section>
 			@endif
+
+			@if(isset($partners) && count($partners) > 0)
+				<section id="partners-land" class="section-land partners-logos">
+					<div class="row">
+						<div class="small-12 columns">
+							<ul class="list-partners">
+								@if(isset($partners))
+									@foreach ($partners as $partner)
+										<li>
+											@if($partner->url_aliado)
+												<a href="{{{ $partner->url_aliado }}}" title="{{{ $partner->nombre_aliado }}}" target="_blank">
+													{!! HTML::image(($partner->logo_aliado ? $partner->logo_aliado : Config::get('tuproyecto.logo')), $partner->nombre_aliado) !!}
+												</a>
+											@else
+												{!! HTML::image(($partner->logo_aliado ? $partner->logo_aliado : Config::get('tuproyecto.logo')), $partner->nombre_aliado) !!}
+											@endif
+										</li>
+									@endforeach
+								@endif
+							</ul>
+						</div>
+					</div>
+				</section>
+			@endif
 		</div>
+
 		{{-- Footer --}}
 		<footer class="footer" id="footer-land">
 			{{-- Sitemap footer --}}
