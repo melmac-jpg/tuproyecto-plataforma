@@ -10,7 +10,7 @@ use App\Http\Controllers\Controller;
 use TuProyecto;
 use DB, Log, Auth, Lang, App;
 
-use App\Discusion, App\DiscusionUsuario, App\Estado, App\DiscusionInstitucion, App\RegistroSesion, App\Comentario, App\ComentarioDiscusion, App\Usuario;
+use App\Discusion, App\DiscusionUsuario, App\Estado, App\DiscusionInstitucion, App\RegistroSesion, App\Comentario, App\ComentarioDiscusion, App\Usuario, App\Modulo;
 
 class DiscusionUsuarioController extends Controller
 {   
@@ -84,6 +84,8 @@ class DiscusionUsuarioController extends Controller
                     $discussion->fill($data);
                     $discussion->codigo_estado = Estado::getState('active');
                     $discussion->codigo_usuario = Auth::user()->codigo_usuario;
+                    $discussion->codigo_modulo = Modulo::getModule('users');
+                    $discussion->fecha_discucion = date('Y-m-d H:m:s');
                     $discussion->save();
 
                     // Discussion Product

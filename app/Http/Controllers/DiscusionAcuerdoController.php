@@ -11,7 +11,7 @@ use TuProyecto;
 
 use DB, Log, Auth;
 
-use App\Discusion, App\DiscusionAcuerdoCompra, App\Estado, App\DiscusionInstitucion, App\RegistroSesion, App\Comentario, App\ComentarioDiscusion, App\AcuerdoCompra;
+use App\Discusion, App\DiscusionAcuerdoCompra, App\Estado, App\DiscusionInstitucion, App\RegistroSesion, App\Comentario, App\ComentarioDiscusion, App\AcuerdoCompra, App\Modulo;
 
 class DiscusionAcuerdoController extends Controller
 {
@@ -82,6 +82,8 @@ class DiscusionAcuerdoController extends Controller
                     $discussion->fill($data);
                     $discussion->codigo_estado = Estado::getState('active');
                     $discussion->codigo_usuario = Auth::user()->codigo_usuario;
+                    $discussion->codigo_modulo = Modulo::getModule('agreements');
+                    $discussion->fecha_discucion = date('Y-m-d H:m:s');
                     $discussion->save();
 
                     // Discussion Agreement
