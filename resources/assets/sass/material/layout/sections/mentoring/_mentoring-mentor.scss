@@ -18,6 +18,11 @@
 		    top: -5px;
 		    border: 2px solid $white;
 		    overflow: visible;
+
+		    &.wrap-avatar-circle-mentoring {
+		    	width: 163px;
+    			height: 163px;
+		    }
 			}
 		}
 
