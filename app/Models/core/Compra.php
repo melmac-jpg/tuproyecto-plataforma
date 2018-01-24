@@ -170,7 +170,7 @@ class Compra extends Model
 	public static function getPurchase($purchase)
 	{
 		$query = Compra::query();
-		$query->select('compra.codigo_usuario', 'compra.seg_codigo_usuario', 'compra.codigo_compra', 'compra.valor_total_compra', 'compra.valor_total_iva', 'compra.fecha_compra', 'compra.hora_compra','compra.codigo_estado','imagen_producto','nombre_producto','unidad_producto','resumen_producto', 'acuerdo_servicios_marketplace',
+		$query->select('compra.codigo_usuario', 'compra.seg_codigo_usuario', 'compra.codigo_compra', 'compra.valor_total_compra', 'compra.valor_total_iva', 'compra.fecha_compra', 'compra.hora_compra', 'compra.codigo_estado', 'imagen_producto', 'nombre_producto', 'unidad_producto', 'resumen_producto', 'acuerdo_servicios_marketplace', 'entidad.codigo_usuario as codigo_usuario_entidad', 'producto.codigo_producto',
 			(Auth::check() ? DB::raw(sprintf('%s %s', Compra::$raw_purchase, 'as state_purchase')) : DB::raw('\'\' as state_purchase')), 'codigo_acuerdo_compra', DB::raw('(CASE WHEN acuerdo_compra.codigo_acuerdo_compra IS NOT NULL THEN true ELSE false END) as acuerdo_compra'), 'acuerdo_compra.codigo_estado as codigo_estado_acuerdo');
 
 		$query->join('core.producto', 'compra.codigo_producto', '=', 'producto.codigo_producto');
@@ -181,6 +181,8 @@ class Compra extends Model
 				->where('usuario_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
         });
 		$query->join('param.institucion', 'usuario_institucion.codigo_institucion', '=', 'institucion.codigo_institucion');
+		$query->leftJoin('seguridad.usuario as entity', 'producto.seg_codigo_usuario', '=', 'entity.codigo_usuario');
+		$query->leftJoin('core.entidad', 'entity.codigo_usuario', '=', 'entidad.codigo_usuario');
 
 		$query->where('compra.codigo_compra', '=', $purchase);
    		$query->orderBy('compra.fecha_compra','asc');
@@ -265,6 +267,7 @@ class Compra extends Model
 		$object->correo_electronico = $purchase->correo_electronico;
 		$object->nombre_ciudad = $purchase->nombre_ciudad;
 		$object->nombre_pais = $purchase->nombre_pais;
+		$object->codigo_usuario_entidad = TuProyecto::encryptSrcParams([$purchase->codigo_usuario_entidad]);
 
 		$object->imagen_producto = $purchase->imagen_producto;
 		$object->evaluation_purchase = $purchase->evaluation_purchase;

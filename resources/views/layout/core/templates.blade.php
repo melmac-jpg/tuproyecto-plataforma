@@ -663,7 +663,7 @@
 			</div>
 			<br>
 			<div class="row">
-				<div class="tablet-6 columns input-field">
+				<div class="tablet-12 columns input-field">
 					<select id="codigo_entidad" name="codigo_entidad" class="" required data-placeholder="Elige un proyecto" placeholder="Proyecto empresarial o empresa">
 						<option value="" selected disabled>Proyecto empresarial o empresa</option>
 						@foreach( App\Entidad::getEntitysList() as $value)
@@ -672,7 +672,7 @@
 					</select>
 					<label for="codigo_entidad" class="sky-blue-text">Emprendimiento:</label>
 				</div>
-				<div class="tablet-6 columns input-field">
+				<div class="tablet-12 columns input-field">
 					<select id="codigo_tipo_asesoria" name="codigo_tipo_asesoria" class="" required data-placeholder="Elige un tema" placeholder="Elige un tema">
 						<option value="" selected disabled>Elige un tema</option>
 						@foreach( App\TemaMentoria::getThemesList() as $value)

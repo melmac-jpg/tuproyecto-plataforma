@@ -152,6 +152,7 @@ class UsuarioController extends Controller {
 			if(!$person instanceof Persona) {
     			abort(404);
 			}
+
 			$data = Input::all();
 			if ($user->isValidUpdate($data)) {
 				// Validate user update

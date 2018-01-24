@@ -62,6 +62,10 @@
 	.card-content-entry {
 		@extend .card-content;
 		padding: rem-calc(15);
+
+		p {
+			margin-bottom: 5px;
+		}
 	}
 
 	.card-action-entry {

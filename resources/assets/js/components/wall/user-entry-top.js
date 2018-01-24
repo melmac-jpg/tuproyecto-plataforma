@@ -1,7 +1,6 @@
 // resources/assets/js/components/wall/user-entry-top.js
 import React from 'react';
 import PropTypes from 'prop-types';
-import moment from 'moment';
 import Misc from '../../helpers/misc';
 import { thumbs, getModule } from '../../helpers/states';
 
@@ -13,6 +12,10 @@ const UserEntryTop = (props) => {
 
     switch(props.codigoModulo) {
         case getModule('calendar'): iconType = 'mdi-calendar';
+            break;
+        case getModule('forum'): iconType = 'mdi-forum';
+            break;
+        case getModule('blog'): iconType = 'mdi-pen';
             break;
         default:
             iconType = 'mdi-pin';

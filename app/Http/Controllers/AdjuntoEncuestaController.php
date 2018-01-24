@@ -29,7 +29,7 @@ class AdjuntoEncuestaController extends Controller
     public function index(Request $request)
     {
         if($request->ajax()) {
-            return response()->json(AdjuntoRespuestaEncuesta::getAttachedAnswer());
+            return response()->json(AdjuntoRespuestaEncuesta::getAttachedAnswer($request));
         }
         abort(404);
     }
@@ -41,7 +41,7 @@ class AdjuntoEncuestaController extends Controller
      */
     public function create()
     {
-        
+
     }
 
     /**

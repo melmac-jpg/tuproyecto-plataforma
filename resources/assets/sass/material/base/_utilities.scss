@@ -1,6 +1,6 @@
 /**
 * Styles utilities for application
-* ---------------------------
+* --------------------------------
 */
 
 .full-width {
@@ -14,6 +14,8 @@
 	pointer-events: none;
 	cursor: default !important;
 }
+
+.as-block { display: block; }
 
 hr {
 	&.no-margin {

@@ -234,8 +234,10 @@
 </script>
 <script type="text/template" id="invalid-message-apply-program-tpl">
 	<div class="">
-		<i class="mdi mdi-clipboard-check mdi-36 vcenter sky-blue"></i>
-		<span class="lighter-text gray-base-text">El proyecto <strong class="dark-text"><%- nombre_usuario %></strong> ya se encuentra inscrito en esta convocatoria.</span>
+		<ul class="inline-list-grid">
+			<li class="has-image"><i class="mdi mdi-clipboard-check mdi-36 vcenter sky-blue"></i></li>
+			<li><span class="lighter-text gray-base-text"><%= message %></span></li>
+		</ul>
 	</div>
 	<div class="row">
 		<div class="small-12 columns save-section text-right">

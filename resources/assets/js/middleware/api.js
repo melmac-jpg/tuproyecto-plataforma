@@ -103,7 +103,8 @@ export default store => next => action => {
         })),
         error => {
             if (axios.isCancel(error)) {
-                console.log('Request canceled', error.message);
+                console.log('Request canceled: ', error.message);
+                return error;
             } else {
                 // handle error
                 return next(actionWith({

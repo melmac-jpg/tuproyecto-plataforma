@@ -207,7 +207,8 @@ ul.tags-icon-list {
 		.tag-item {
 			position: relative;
 			display: inline-block;
-			background-color: $color-main-wrap-alt;
+			background-color: $white;
+			border: 1px solid $gray-rain;
 			color: $oil;
 			padding: rem-calc(5 10);
 			line-height: 1;
@@ -216,7 +217,7 @@ ul.tags-icon-list {
 				size: rem-calc(12);
 			}
 			@include border-radius(1500px);
-			@include box-shadow(2px 2px 4px $iron);
+			// @include box-shadow(2px 2px 4px $iron);
 
 			&:before {
 				content: "";
@@ -240,12 +241,12 @@ ul.tags-icon-list {
 				// background-color: $sky-blue;
 				// color: $white;
 				color: $secondary-color;
-				@include box-shadow(2px 2px 1px $iron);
+				// @include box-shadow(2px 2px 1px $iron);
 
-				// &:before {
-				// 	color: $white;
-				// 	background-color: $white;
-				// }
+				&:before {
+					color: $gray-base;
+					background-color: $gray-base;
+				}
 			}
 		}
 	}

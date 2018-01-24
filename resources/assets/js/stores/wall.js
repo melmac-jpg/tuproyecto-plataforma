@@ -115,6 +115,8 @@ const unsubscribeChannel = (data={}, params = {}) => {
 
 export const actionCreators = {
     loadEntries: (pageInfo) => (dispatch, getState) => {
+        // if(typeof cancelFecth === 'function') cancelFecth('Operation canceled by the user.');
+
         const { recipeEntries:recipe, session } = getState();
         const { page, pageSize, ...restQuery } = pageInfo.query;
 
@@ -169,7 +171,7 @@ export const actionCreators = {
         });
     },
     showByChannel: (channel, time = 0) => (dispatch, getState) => {
-        if(typeof cancelFecth === 'function' && time) cancelFecth();
+        if(typeof cancelFecth === 'function' && time) cancelFecth('Operation canceled by the user in filtering channel.');
 
         return dispatch(pageActions.loadByState(
             'url_canal',

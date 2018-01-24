@@ -89,9 +89,35 @@ class Muro extends Model {
    	{
         $query = Muro::query();
 		$query->select('muro.*', 'usuario.*', DB::raw("COALESCE(usuario.imagen_usuario, '') as imagen_usuario"), 'muro.codigo_usuario as owner', 'usuariom.nickname_usuario as nickname_reference', 'nombre_ciudad', 'nombre_pais', 'nombre_especialidad', 'nombre_nivel_educacion',
-			DB::raw("usuario.nombre_usuario as nombre_usuario"), DB::raw("usuariom.nombre_usuario as nombre_reference")
+			DB::raw("usuario.nombre_usuario as nombre_usuario"), DB::raw("usuariom.nombre_usuario as nombre_reference"),
+			DB::raw("COALESCE(evento.nombre_evento, foro.titulo_foro, blog.nombre_contenido, '') as titulo_muro"),
+			DB::raw("COALESCE(evento.descripcion_evento, foro.descripcion_foro, blog.resumen_contenido, '') as texto_contenido_muro"),
+			DB::raw("COALESCE(evento.fecha_evento, foro.fecha_apertura_foro, blog.fecha_contenido) as fecha_contenido_muro"),
+			DB::raw("COALESCE(evento.hora_inicio_evento, foro.hora_apertura_foro, blog.hora_contenido) as hora_contenido_muro"),
+			DB::raw("COALESCE(evento.url_evento, foro.url_foro, blog.url_contenido, '') as url_contenido_muro"),
+			DB::raw("COALESCE(blog.imagen_contenido, '') as imagen_contenido"),
+			DB::raw("COALESCE(tipo_contenido.url_tipo_contenido, categoria_foro.url_categoria_foro) as url_tipo_contenido"),
+			DB::raw("COALESCE(tipo_contenido.nombre_tipo_contenido, categoria_foro.nombre_categoria_foro) as nombre_tipo_contenido"),
+			DB::raw("
+				(CASE WHEN foro.codigo_foro IS NOT NULL
+					THEN
+					(
+						SELECT STRING_AGG(texto_tag::text, ',') FROM core.tag JOIN core.tag_foro ON tag.codigo_tag = tag_foro.codigo_tag
+						WHERE foro.codigo_foro = tag_foro.codigo_foro
+					)
+				ELSE null
+			END )
+			AS tags_contenido")
 		);
 		$query->join('seguridad.usuario as usuario', 'muro.codigo_usuario', '=', 'usuario.codigo_usuario');
+
+		// Validate privacy wall institucion
+		$query->join('core.muro_institucion', function($join) {
+        	$join->on('muro.codigo_muro', '=', 'muro_institucion.codigo_muro')
+    			->where('muro_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
+				->where('muro_institucion.codigo_estado', '=', Estado::getState('active'));
+      	});
+
 		$query->leftjoin('core.ciudad', 'usuario.codigo_ciudad', '=', 'ciudad.codigo_ciudad');
 		$query->leftjoin('core.pais', 'ciudad.codigo_pais', '=', 'pais.codigo_pais');
 
@@ -101,9 +127,34 @@ class Muro extends Model {
 
 		// User wall
 		$query->leftjoin('seguridad.usuario as usuariom', function($join) {
-    		$join->on('muro.codigo_recurso_modulo', '=', 'usuariom.codigo_usuario');
-    		$join->where('muro.codigo_modulo', '=', Modulo::getModule('users'));
+    		$join->on('muro.codigo_recurso_modulo', '=', 'usuariom.codigo_usuario')
+    			->where('muro.codigo_modulo', '=', Modulo::getModule('users'));
 		});
+		// Event wall
+		$query->leftjoin('core.evento as evento', function($join) {
+			$join->on('muro.codigo_recurso_modulo', '=', 'evento.codigo_evento')
+				->where('muro.codigo_modulo', '=', Modulo::getModule('calendar'));
+		});
+		// Forum wall
+		$query->leftjoin('core.foro as foro', function($join) {
+			$join->on('muro.codigo_recurso_modulo', '=', 'foro.codigo_foro')
+				->where('muro.codigo_modulo', '=', Modulo::getModule('forum'));
+		});
+		$query->leftjoin('core.categoria_foro as categoria_foro', 'foro.codigo_categoria_foro', '=', 'categoria_foro.codigo_categoria_foro');
+		// Blog wall
+		$query->leftjoin('core.contenido as blog', function($join) {
+			$join->on('muro.codigo_recurso_modulo', '=', 'blog.codigo_contenido')
+				->where('muro.codigo_modulo', '=', Modulo::getModule('blog'));
+		});
+		$query->leftjoin('core.contenido_institucion', function($join) {
+			$join->on('blog.codigo_contenido', '=', 'contenido_institucion.codigo_contenido')
+				->on('contenido_institucion.codigo_institucion', '=', 'muro_institucion.codigo_institucion');
+		});
+		$query->leftjoin('param.tipo_contenido_insti', function($join) {
+           $join->on('contenido_institucion.codigo_tipo_cont_institucion', '=', 'tipo_contenido_insti.codigo_tipo_cont_institucion')
+               ->on('tipo_contenido_insti.codigo_institucion', '=', 'contenido_institucion.codigo_institucion');
+		});
+		$query->leftjoin('core.tipo_contenido', 'tipo_contenido_insti.codigo_tipo_contenido', '=', 'tipo_contenido.codigo_tipo_contenido');
 
 		// Dynamic Filters
      	// Get posts wall (all, institution, friends, important, user). Default option 'all'
@@ -146,13 +197,6 @@ class Muro extends Model {
 		$query->where('muro.visibilidad_muro', Muro::getVisibility('public'));
 		$query->where('muro.codigo_estado', Estado::getState('active'));
 
-		// Validate privacy wall institucion
-		$query->join('core.muro_institucion', function($join) {
-        	$join->on('muro.codigo_muro', '=', 'muro_institucion.codigo_muro')
-    			->where('muro_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
-				->where('muro_institucion.codigo_estado', '=', Estado::getState('active'));
-      	});
-
 		// Get total posts
    		$total_entries = $query->count();
 
@@ -178,10 +222,36 @@ class Muro extends Model {
    	public static function getPosts($codigo_muro)
    	{
    		$query = Muro::query();
-        $query->select('muro.*','usuario.*', DB::raw("COALESCE(usuario.imagen_usuario, '') as imagen_usuario"), 'muro.codigo_usuario as owner', 'usuariom.nickname_usuario as nickname_reference', 'nombre_ciudad', 'nombre_pais', 'nombre_especialidad', 'nombre_nivel_educacion',
-			DB::raw("usuario.nombre_usuario as nombre_usuario"), DB::raw("usuariom.nombre_usuario as nombre_reference")
-        );
+        $query->select('muro.*', 'usuario.*', DB::raw("COALESCE(usuario.imagen_usuario, '') as imagen_usuario"), 'muro.codigo_usuario as owner', 'usuariom.nickname_usuario as nickname_reference', 'nombre_ciudad', 'nombre_pais', 'nombre_especialidad', 'nombre_nivel_educacion',
+			DB::raw("usuario.nombre_usuario as nombre_usuario"), DB::raw("usuariom.nombre_usuario as nombre_reference"),
+			DB::raw("COALESCE(evento.nombre_evento, foro.titulo_foro, blog.nombre_contenido, '') as titulo_muro"),
+			DB::raw("COALESCE(evento.descripcion_evento, foro.descripcion_foro, blog.resumen_contenido, '') as texto_contenido_muro"),
+			DB::raw("COALESCE(evento.fecha_evento, foro.fecha_apertura_foro, blog.fecha_contenido) as fecha_contenido_muro"),
+			DB::raw("COALESCE(evento.hora_inicio_evento, foro.hora_apertura_foro, blog.hora_contenido) as hora_contenido_muro"),
+			DB::raw("COALESCE(evento.url_evento, foro.url_foro, blog.url_contenido, '') as url_contenido_muro"),
+			DB::raw("COALESCE(blog.imagen_contenido, '') as imagen_contenido"),
+			DB::raw("COALESCE(tipo_contenido.url_tipo_contenido, categoria_foro.url_categoria_foro) as url_tipo_contenido"),
+			DB::raw("COALESCE(tipo_contenido.nombre_tipo_contenido, categoria_foro.nombre_categoria_foro) as nombre_tipo_contenido"),
+			DB::raw("
+				(CASE WHEN foro.codigo_foro IS NOT NULL
+					THEN
+					(
+						SELECT STRING_AGG(texto_tag::text, ',') FROM core.tag JOIN core.tag_foro ON tag.codigo_tag = tag_foro.codigo_tag
+						WHERE foro.codigo_foro = tag_foro.codigo_foro
+					)
+				ELSE null
+			END )
+			AS tags_contenido")
+		);
 		$query->join('seguridad.usuario', 'muro.codigo_usuario', '=', 'usuario.codigo_usuario');
+
+		// Validate privacy wall institucion
+		$query->join('core.muro_institucion', function($join) {
+        	$join->on('muro.codigo_muro', '=', 'muro_institucion.codigo_muro')
+    			->where('muro_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
+				->where('muro_institucion.codigo_estado', '=', Estado::getState('active'));
+      	});
+
 		$query->leftjoin('core.ciudad', 'usuario.codigo_ciudad', '=', 'ciudad.codigo_ciudad');
 		$query->leftjoin('core.pais', 'ciudad.codigo_pais', '=', 'pais.codigo_pais');
 
@@ -194,6 +264,31 @@ class Muro extends Model {
     		$join->on('muro.codigo_recurso_modulo', '=', 'usuariom.codigo_usuario');
     		$join->where('muro.codigo_modulo', '=', Modulo::getModule('users'));
 		});
+		// Event wall
+		$query->leftjoin('core.evento as evento', function($join) {
+			$join->on('muro.codigo_recurso_modulo', '=', 'evento.codigo_evento')
+				->where('muro.codigo_modulo', '=', Modulo::getModule('calendar'));
+		});
+		// Forum wall
+		$query->leftjoin('core.foro as foro', function($join) {
+			$join->on('muro.codigo_recurso_modulo', '=', 'foro.codigo_foro')
+				->where('muro.codigo_modulo', '=', Modulo::getModule('forum'));
+		});
+		$query->leftjoin('core.categoria_foro as categoria_foro', 'foro.codigo_categoria_foro', '=', 'categoria_foro.codigo_categoria_foro');
+		// Blog wall
+		$query->leftjoin('core.contenido as blog', function($join) {
+			$join->on('muro.codigo_recurso_modulo', '=', 'blog.codigo_contenido')
+				->where('muro.codigo_modulo', '=', Modulo::getModule('blog'));
+		});
+		$query->leftjoin('core.contenido_institucion', function($join) {
+			$join->on('blog.codigo_contenido', '=', 'contenido_institucion.codigo_contenido')
+				->on('contenido_institucion.codigo_institucion', '=', 'muro_institucion.codigo_institucion');
+		});
+		$query->leftjoin('param.tipo_contenido_insti', function($join) {
+           $join->on('contenido_institucion.codigo_tipo_cont_institucion', '=', 'tipo_contenido_insti.codigo_tipo_cont_institucion')
+               ->on('tipo_contenido_insti.codigo_institucion', '=', 'contenido_institucion.codigo_institucion');
+		});
+		$query->leftjoin('core.tipo_contenido', 'tipo_contenido_insti.codigo_tipo_contenido', '=', 'tipo_contenido.codigo_tipo_contenido');
 
 		$query->where('muro.codigo_muro', $codigo_muro);
 		return $query->first();
@@ -210,6 +305,16 @@ class Muro extends Model {
 		$object->texto_muro = $post->texto_muro;
 		$object->metadatos_muro = $post->metadatos_muro;
 		$object->time_ago = TuProyecto::timeAgo($post->fecha_muro, $post->hora_muro);
+
+		$object->titulo_muro = $post->titulo_muro;
+		$object->texto_contenido_muro = $post->texto_contenido_muro;
+		$object->fecha_contenido_muro = $post->fecha_contenido_muro;
+		$object->hora_contenido_muro = $post->hora_contenido_muro;
+		$object->url_contenido_muro = $post->url_contenido_muro;
+		$object->imagen_contenido = $post->imagen_contenido;
+		$object->url_tipo_contenido = $post->url_tipo_contenido;
+		$object->nombre_tipo_contenido = $post->nombre_tipo_contenido;
+		$object->tags_contenido = $post->tags_contenido;
 
 		$object->puntos_usuario = $post->contador_gamification;
 		$object->medallas_usuario = 0;

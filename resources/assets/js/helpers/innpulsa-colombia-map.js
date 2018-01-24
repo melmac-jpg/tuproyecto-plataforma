@@ -1,4 +1,3 @@
-
 var rsr = Raphael('innpulsa-colombia-map', '100%', '625');
 
 rsr.setViewBox(100, 0, '720', '100');

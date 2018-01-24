@@ -712,6 +712,40 @@ ul.list-user-likes {
 	}
 }
 
+// card show day and month of date
+.card-date {
+	display: block;
+	@include border-radius(8px);
+	border: 1px solid $hr-border-color;
+	line-height: 1;
+	overflow: hidden;
+
+	> span {
+		display: inline-block;
+		vertical-align: top;
+		width: 100%;
+		text-align: center;
+		text-transform: uppercase;
+		padding: rem-calc(3 10);
+		color: $gray-light;
+		background-color: $white;
+		line-height: 1;
+		font: {
+			size: rem-calc(18);
+			weight: 700;
+		}
+
+		&.major {
+			color: $gray-base;
+			background-color: $gray-light-alt;
+			font: {
+				size: rem-calc(35);
+				weight: 800;
+			}
+		}
+	}
+}
+
 // stages of connect users
 ul.stages-friendship-user {
 	list-style: outside none none;

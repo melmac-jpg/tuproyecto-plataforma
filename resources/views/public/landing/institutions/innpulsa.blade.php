@@ -294,7 +294,7 @@
 				</div>
 			</section>
 			{{-- emprendimientos --}}
-			<section id="innpulsa-successful-projects" class="section-land projects-land block-vpadding-both">
+			{{-- <section id="innpulsa-successful-projects" class="section-land projects-land block-vpadding-both">
 				<div class="row">
 			        <div class="small-12 columns">
 			        	<div class="text-center paragraph-vpadding-both">
@@ -372,7 +372,7 @@
 						</div>
 					</div>
 				</div>
-			</section>
+			</section> --}}
 			<!-- stats -->
 			<section id="innpulsa-stats" class="section-land block-vpadding-both">
 				<div class="text-center paragraph-vpadding-both">

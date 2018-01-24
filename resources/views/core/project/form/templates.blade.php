@@ -408,14 +408,15 @@
 	<div class="item-wrap-list radius">
 		<ul class="inline-list-grid align-center">
 			<li class="has-image">
-				<a href="<%= window.Misc.urlFull( Route.route('proyecto.proyecto', {'proyecto': nickname_usuario}) ) %>" class="item-thumb" title="<%- window.Misc.strToNickname(nickname_usuario) %>">
+				<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="item-thumb" title="<%- window.Misc.strToNickname(nickname_usuario) %>">
+				<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="item-thumb" title="<%- window.Misc.strToNickname(nickname_usuario) %>">
 					<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>" class="rounded-img size70">
 				</a>
 			</li>
 			<li>
 				<ul class="no-bullet">
 					<li>
-						<h6 class="carduser-namename-user bold-header gray-dark-text clean-header is-hovered"><a href="<%= window.Misc.urlFull( Route.route('proyecto.proyecto', {'proyecto': nickname_usuario }) ) %>" title="<%- nombre_usuario %>" class="is-hovered"><%- nombre_usuario %></a></h6>
+						<h6 class="carduser-namename-user bold-header gray-dark-text clean-header is-hovered"><a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" title="<%- nombre_usuario %>" class="is-hovered"><%- nombre_usuario %></a></h6>
 					</li>
 					<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
 						<li><span class="light-text text-md linear-span"><%- nombre_ciudad %>, <%- nombre_pais %></span></li>

@@ -2,6 +2,8 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import { formToJson } from '../../helpers/misc';
+import { withRouter } from 'react-router-dom';
+import qs from 'qs';
 
 // app components
 import filterData from '../decorators/filterData';
@@ -42,10 +44,19 @@ class FilterData extends Component {
     }
 
     componentWillReceiveProps(nextProps) {
+        const { history, location } = this.props;
 
         if(nextProps.dataFilters !== this.props.dataFilters) {
             this.updateFilters(nextProps.dataFilters);
         }
+
+        // if(nextProps.filters !== this.props.filters) {
+
+        //     history.push({
+        //         ...location,
+        //         search: qs.stringify(nextProps.filters, { addQueryPrefix:true })
+        //     });
+        // }
     }
 
     handleClean(e) {
@@ -195,4 +206,4 @@ FilterData.defaultProps = {
     dataFilters: {}
 };
 
-export default filterData(FilterData)
+export default withRouter(filterData(FilterData))
