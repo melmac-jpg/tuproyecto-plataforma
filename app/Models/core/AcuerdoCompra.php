@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 use TuProyecto;
 
-use Auth, Validator;
+use Auth, Validator, DB;
 
 class AcuerdoCompra extends Model
 {
@@ -44,7 +44,7 @@ class AcuerdoCompra extends Model
    		$query = AcuerdoCompra::query();
    		$query->select('acuerdo_compra.*', 'compra.codigo_usuario as comprador', 'compra.seg_codigo_usuario as vendedor');
    		$query->join('core.compra', 'compra.codigo_compra', '=', 'acuerdo_compra.codigo_compra');
-   		$query->where('codigo_acuerdo_compra', $agreement);
+   		$query->where('acuerdo_compra.codigo_acuerdo_compra', $agreement);
 		return $query->first();
     }
 
@@ -66,13 +66,30 @@ class AcuerdoCompra extends Model
 		// Get activitys agreement
 		$object->actividad_acuerdo = $agreement->activityAgreement()->where('codigo_estado', '=', Estado::getState('active'))->get();
 		// Get users agreement
-		$object->asesor_acuerdo = $agreement->userAgreement()->where('codigo_estado', '=', Estado::getState('active'))->get();
+		$object->asesor_acuerdo = $agreement->userTeamAgreement();
+
 		// Get deliverables agreement
 		$object->entregable_acuerdo = $agreement->deliverableAgreement()->where('codigo_estado', '=', Estado::getState('active'))->get();
 		// Get work team agreement
 		$object->equipo_trabajo_acuerdo = $agreement->workteamAgreement()->where('codigo_estado', '=', Estado::getState('active'))->get();
 		return $object;
    	}
+
+	public function userTeamAgreement()
+	{
+		$query = UsuarioAcuerdo::query();
+		$query->select('usuario_acuerdo.codigo_usuario_acuerdo', 'grupo_usuario.codigo_grupo_usuario', 'correo_electronico as correo_usuario_acuerdo', 'nombre_rol_usuario_grupo as cargo_usuario_acuerdo',
+			DB::raw("(nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '')) as nombre_usuario_acuerdo"));
+		$query->join('core.grupo_usuario', 'usuario_acuerdo.codigo_grupo_usuario', '=', 'grupo_usuario.codigo_grupo_usuario');
+		$query->join('seguridad.usuario', 'grupo_usuario.seg_codigo_usuario', '=', 'usuario.codigo_usuario');
+		$query->leftjoin('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario');
+		$query->leftjoin('core.rol_usuario_grupo_insti', 'grupo_usuario.codigo_rol_usuario_grupo_insti', '=', 'rol_usuario_grupo_insti.codigo_rol_usuario_grupo_insti');
+		$query->leftjoin('core.rol_usuario_grupo', 'rol_usuario_grupo_insti.codigo_rol_usuario_grupo', '=', 'rol_usuario_grupo.codigo_rol_usuario_grupo');
+
+		$query->where('usuario_acuerdo.codigo_acuerdo_compra', $this->codigo_acuerdo_compra);
+		$query->where('usuario_acuerdo.codigo_estado', '=', Estado::getState('active'));
+		return $query->get();
+	}
 
    	public function activityAgreement()
     {
@@ -93,5 +110,4 @@ class AcuerdoCompra extends Model
 	{
 		return $this->hasMany('App\UsuarioEmpresario','codigo_acuerdo_compra','codigo_acuerdo_compra');
 	}
-
 }

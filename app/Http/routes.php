@@ -147,7 +147,7 @@ Route::group(['prefix' => 'usuario'], function()
 	{
 		Route::get('confirmar', ['as' => 'usuario.equipo.confirmar', 'uses' => 'GrupoUsuarioController@confirmar']);
 	});
-	Route::resource('equipo', 'GrupoUsuarioController', ['only' => ['index','store','destroy']]);
+	Route::resource('equipo', 'GrupoUsuarioController', ['only' => ['index', 'store', 'show', 'destroy']]);
 
 	Route::get('{nickname}', ['as' => 'usuario.nickname', 'uses' => 'UsuarioController@showUrl']);
 	Route::get('{nickname}/{tab?}', ['as' => 'usuario.nickname.tab', 'uses' => 'UsuarioController@showUrl'])->where('tab', 'basico|comunidad|calendario|proyectos|preferencias|contactos|mensajes|productos');

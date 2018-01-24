@@ -1359,7 +1359,7 @@ class Innpulsa
                         THEN ( CASE
                             WHEN (
                                 (
-                                    SELECT COALESCE( SUM(COALESCE(resp.texto_respuesta_encuesta::double precision, 0)) ,0) 
+                                    SELECT COALESCE( SUM(COALESCE(resp.texto_respuesta_encuesta::double precision, 0)) ,0)
                                     FROM core.respuesta_encuesta as resp
                                     WHERE resp.codigo_usuario = respuesta_encuesta.codigo_usuario
                                     AND resp.codigo_usuario_encuesta = respuesta_encuesta.codigo_usuario_encuesta

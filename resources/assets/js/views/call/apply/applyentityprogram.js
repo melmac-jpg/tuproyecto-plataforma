@@ -176,7 +176,7 @@ app || (app = {});
 
 					// if entity was applied
 					if( resp.applied ) {
-						this.$('#content-data-entity-program').html( this.templateInvalid(_.extend({nombre_usuario: (resp.nombre_usuario || '')}, this.parameters.programModel.toJSON())) );
+						this.$('#content-data-entity-program').html( this.templateInvalid(_.extend({message: (resp.message || '')}, this.parameters.programModel.toJSON())) );
 
 					}else {
 

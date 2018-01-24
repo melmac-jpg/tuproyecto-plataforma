@@ -46,7 +46,7 @@ app || (app = {});
             	model: Backbone.Model.extend({ idAttribute: 'codigo_actividad_acuerdo' })
             }) );
             this.advisorsList = new ( Backbone.Collection.extend({
-            	model: Backbone.Model.extend({ idAttribute: 'codigo_usuario_acuerdo' })
+            	model: Backbone.Model.extend({ idAttribute: 'codigo_grupo_usuario' })
             }) );
             this.deliverablesList = new ( Backbone.Collection.extend({
             	model: Backbone.Model.extend({ idAttribute: 'codigo_entregable_acuerdo' })
@@ -206,6 +206,9 @@ app || (app = {});
 
 			if( typeof window.initComponent.datepickerTrigger == 'function' && _.has($.fn, 'datetimepicker') )
 				window.initComponent.datepickerTrigger();
+
+            if( typeof window.initComponent.select2Trigger == 'function' && _.has($.fn, 'select2') )
+                window.initComponent.select2Trigger();
 		},
 
 		/**
@@ -346,12 +349,23 @@ app || (app = {});
 		onAddAdviser: function (e) {
 			e.preventDefault();
 
-			var data = window.Misc.formToJson(this.$formCreate),
-				newData = _.pick(data, 'nombre_usuario_acuerdo', 'cargo_usuario_acuerdo', 'correo_usuario_acuerdo');
+            var _this = this,
+                data = window.Misc.formToJson(this.$formCreate),
+                url = window.Misc.urlFull(Route.route('usuario.equipo.show', { equipo: data.codigo_grupo_usuario }));
 
-			// validate fieldset inputs
-			if( this.validateFields('[name="fields_agreement_advisors"]') )
-				this.advisorsList.add(newData);
+            // validate fieldset inputs
+            if( this.validateFields('[name="fields_agreement_advisors"]') ){
+                window.Misc.setSpinner( e.currentTarget );
+                $.get(url, function(resp, textStatus, xhr) {
+                    _this.advisorsList.find( function (o) { return o.codigo_grupo_usuario == resp.codigo_grupo_usuario; })
+                    _this.advisorsList.add(resp);
+                }).always(function () {
+                    window.Misc.removeSpinner({
+                        'wrap': e.currentTarget,
+                        'direct': true
+                    });
+                });
+            }
 		},
 
 		/**
