@@ -416,7 +416,7 @@
 														<ul class="inline-list-grid align-center">
 															<li class="has-image">
 																<a href="<%- window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_founder}) ) %>" class="item-thumb" title="<%- window.Misc.strToNickname(nickname_founder) %>">
-																	<img src="<%- imagen_founder ? imagen_founder : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_founder) %>" class="rounded-img size45">
+																	<img src="<%- imagen_founder ? imagen_founder : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_founder) %>" class="rounded-img size45" onerror="imageDefault(this, '{{ config('tuproyecto.avatar_image') }}')">
 																</a>
 															</li>
 															<li>

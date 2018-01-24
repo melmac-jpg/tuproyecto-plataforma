@@ -133,7 +133,7 @@ class Contenido extends Model {
 	public static function getLastArticles($landing = false, $limit = 6)
 	{
 		$query = Contenido::query();
-		$query->select('contenido.codigo_contenido', 'nombre_contenido', 'imagen_contenido', 'resumen_contenido', 'url_contenido', 'tipo_contenido.nombre_tipo_contenido', 'url_tipo_contenido', 'fecha_contenido', 'texto_contenido', 'contador_like', 'contador_comentario', 'contenido.codigo_usuario',
+		$query->select('contenido.codigo_contenido', 'nombre_contenido', 'imagen_contenido', 'resumen_contenido', 'url_contenido', 'tipo_contenido.nombre_tipo_contenido', 'url_tipo_contenido', 'fecha_contenido', 'texto_contenido', 'contenido_institucion.contador_like', 'contenido_institucion.contador_comentario', 'contenido.codigo_usuario',
 		(Auth::check() ? DB::raw(sprintf('%s %s', Contenido::$raw_article, 'as state_article')) : DB::raw('\'\' as state_article')));
 
 		$query->join('core.contenido_institucion', function($join) {

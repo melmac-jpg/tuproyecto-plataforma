@@ -161,19 +161,11 @@
 		{{-- agreement advisors --}}
 		<fieldset class="panel-section-form" name="fields_agreement_advisors">
 			<h4 class="thin-header sky-blue-text">Equipo de trabajo del asesor</h4>
-
 			<div class="row">
-				<div class="tablet-4 columns input-field">
-					<input type="text" name="nombre_usuario_acuerdo" id="nombre_usuario_acuerdo" value="" required data-abide-ignore>
-					<label for="nombre_usuario_acuerdo">Nombre</label>
-				</div>
-				<div class="tablet-4 columns input-field">
-					<input type="text" name="cargo_usuario_acuerdo" id="cargo_usuario_acuerdo" value="" required data-abide-ignore>
-					<label for="cargo_usuario_acuerdo">Cargo</label>
-				</div>
-				<div class="tablet-4 columns input-field">
-					<input type="text" name="correo_usuario_acuerdo" id="correo_usuario_acuerdo" value="" pattern="email" required data-abide-ignore>
-					<label for="correo_usuario_acuerdo">Correo electronico</label>
+				<div class="tablet-8 tablet-offset-2 columns input-field">
+					<select name="codigo_grupo_usuario" id="codigo_grupo_usuario" class="browser-default choice-select-autocomplete change-choice" data-ajax--url="<%= window.Misc.urlFull( Route.route('usuario.equipo.index', {codigo_usuario: sale.codigo_usuario_entidad}) ) %>" data-initial-value="" data-list="true" data-placeholder="Seleccione un integrante" placeholder="Seleccione un integrante">
+					</select>
+					<label>Integrantes:</label>
 				</div>
 			</div>
 

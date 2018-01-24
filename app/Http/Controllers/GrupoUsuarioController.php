@@ -28,6 +28,9 @@ class GrupoUsuarioController extends Controller {
 	public function index()
 	{
 		if(Request::ajax()){
+			if(Input::get('list')){
+				return Response::json(GrupoUsuario::getWorkTeam());
+			}
 			return Response::json(GrupoUsuario::getUsersTeamGroup());
 		}
 		App::abort(404);
@@ -126,7 +129,10 @@ class GrupoUsuarioController extends Controller {
 	 */
 	public function show($id)
 	{
-		//
+		if(Request::ajax()){
+			return Response::json( GrupoUsuario::buildUserWorkTeam(GrupoUsuario::getUserWorkTeam($id)) );
+		}
+		App::abort(404);
 	}
 
 

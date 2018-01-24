@@ -41,7 +41,8 @@ app || (app = {});
             'evaluation_purchase': false,
             'url_profile': '',
             'nombre_entidad': '',
-            'imagen_entidad': ''
+            'imagen_entidad': '',
+            'codigo_usuario_entidad': ''
         }
     });
 
