@@ -114,6 +114,10 @@
 					padding: rem-calc(35);
 					background-color: $white;
 					@include side-radius(bottom, $global-radius);
+
+					a {
+						color: $innpulsa-bright-blue-color;
+					}
 				}
 			}
 		}
