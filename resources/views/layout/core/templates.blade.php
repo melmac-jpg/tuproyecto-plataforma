@@ -1380,8 +1380,13 @@
 			</div>
 		</div>
 
-		<div class="row">
-			<div class="small-12 columns input-field">
+		<div class="row col-equal-height align-bottom">
+			<div class="small-6 columns input-field">
+				<select name="codigo_ciudad" id="codigo_ciudad" class="browser-default choice-select-autocomplete change-choice" data-ajax--url="<%= window.Misc.urlFull( Route.route('ciudades.index') ) %>" data-initial-value="<%- typeof(codigo_ciudad) !== 'undefined' ? codigo_ciudad : '' %>" data-placeholder="Seleccione una ciudad" placeholder="Seleccione una ciudad" required>
+				</select>
+				<label>Ciudad:</label>
+			</div>
+			<div class="small-6 columns input-field">
 				<textarea required name="biografia_usuario" id="biografia_usuario" cols="50" rows="2" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"><%- biografia_usuario %></textarea>
 				<label for="biografia_usuario">Describe tu empresa</label>
 			</div>
@@ -1427,13 +1432,17 @@
 			</div>
 		</div>
 
-		<div class="row">
-			<div class="tablet-12 columns input-field">
-				<textarea required name="biografia_usuario" id="biografia_usuario" cols="50" rows="4" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"><%- biografia_usuario %></textarea>
+		<div class="row col-equal-height align-bottom">
+			<div class="small-6 columns input-field">
+				<select name="codigo_ciudad" id="codigo_ciudad" class="browser-default choice-select-autocomplete change-choice" data-ajax--url="<%= window.Misc.urlFull( Route.route('ciudades.index') ) %>" data-initial-value="<%- typeof(codigo_ciudad) !== 'undefined' ? codigo_ciudad : '' %>" data-placeholder="Seleccione una ciudad" placeholder="Seleccione una ciudad" required>
+				</select>
+				<label>Ciudad:</label>
+			</div>
+			<div class="tablet-6 columns input-field">
+				<textarea required name="biografia_usuario" id="biografia_usuario" cols="50" rows="2" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"><%- biografia_usuario %></textarea>
 				<label for="biografia_usuario">{{ transtp('entities.project.placeholder.description') }}</label>
 			</div>
 		</div>
-
 	</script>
 
 	{{-- Templates for create group --}}

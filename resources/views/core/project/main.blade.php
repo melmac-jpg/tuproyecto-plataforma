@@ -408,7 +408,7 @@
 										</div>
 									</li>
 									<li>
-										<h6 class="dark-text bold-header">Creador</h6>
+										<h6 class="dark-text bold-header">{{ transtp('entities.project.creator') }}</h6>
 										<div class="content-creator-info content-data-list">
 											<ul class="project-creator-list small-block-grid-1 browse-list-users">
 												<li>
@@ -425,7 +425,7 @@
 																		<h6 class="carduser-namename-user bold-header dark-text clean-header is-hovered"><a href="<%- window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_founder}) ) %>" title="<%-nombre_founder %>" class="is-hovered"><%- nombre_founder %></a></h6>
 																	</li>
 																	<% if( !_.isUndefined(ciudad_founder) &&  !_.isNull(ciudad_founder)) { %>
-																		<li><span class="gray-dark-text text-sm linear-span"><%- ciudad_founder %>, <%- pais_founder %></span></li>
+																		<li><span class="gray-dark-text text-sm linear-span"><%- ciudad_founder %>, <%- distrito_ciudad_founder %></span></li>
 																	<% } %>
 																</ul>
 															</li>
@@ -526,7 +526,7 @@
 									<a href="#project-product" title="Productos" class="get-product-project" aria-controls="project-product">Productos</a>
 								</li>-->
 								<li class="tab-title <%- tab=='discusiones' ? 'active' : '' %> ">
-									<a href="#project-discussion" title="Conversaciones" class="get-discussion-project">Conversaciones</a>
+									<a href="#project-discussion" title="{{ transtp('entities.project.conversations') }}" class="get-discussion-project">{{ transtp('entities.project.conversations') }}</a>
 								</li>
 								<li class="tab-title <%- tab=='documentos' ? 'active' : '' %>">
 									<a href="#project-document" title="Documentos" class="get-documents-project">Documentos</a>
