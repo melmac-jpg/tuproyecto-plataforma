@@ -30,6 +30,10 @@ class DiscusionController extends Controller
      */
     public function index(Request $request)
     {
+    	if($request->ajax()) {
+    		return response()->json(Discusion::getDiscussions($request));
+    	}
+
         abort(404);
     }
 

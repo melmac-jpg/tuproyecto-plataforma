@@ -1,9 +1,13 @@
 // resources/assets/js/stores/store.js
-import { createStore, combineReducers, applyMiddleware } from 'redux';
+import { combineReducers, applyMiddleware } from 'redux';
+import { createStore } from 'redux-dynamic-reducer';
 import { composeWithDevTools } from 'redux-devtools-extension/developmentOnly';
 import thunkMiddleware from 'redux-thunk';
 import apiMiddleware from '../middleware/api';
 import { initializeStore, middleware as paginateMiddleware } from '@orange-marmalade/paginate-this';
+
+// compose
+const composeEnhancers = composeWithDevTools({});
 
 // define middlewares to pass when to create the store of redux
 const middlewares = [thunkMiddleware, apiMiddleware];
@@ -13,17 +17,18 @@ if( process.env.NODE_ENV !== 'production' && typeof window !== 'undefined' ) {
 }
 const mainMiddleware = midds => applyMiddleware.apply(null, midds);
 
-// compose
-const composeEnhancers = composeWithDevTools({});
+let useStore = null;
+export function attachReducers(newReducers = {}) {
+    console.log( 'COMPROBAR STORE::', useStore );
+    useStore.attachReducers(newReducers);
+}
 
 // reducers
-import * as reducers from './';
-
-const rootReducer = combineReducers(reducers);
-
 export default function factoryStore(preloadedState) {
+    const reducers = require('./');
+    const rootReducer = combineReducers(reducers);
 
-    const store = createStore( rootReducer, preloadedState, composeEnhancers(
+    const store = useStore = createStore( rootReducer, preloadedState, composeEnhancers(
         mainMiddleware(middlewares)
     ));
 

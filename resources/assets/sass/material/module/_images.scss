@@ -6,7 +6,7 @@
 //
 // variables
 //
-$count-size: 30 !default;
+$count-size: 25 !default;
 
 // sizes and rounded of images
 img {
@@ -113,7 +113,7 @@ img.no-image {
 .rounded-thumb {
 	display: inline-block;
 	@include border-radius(50%);
-	margin-right: rem-calc(10);
+	margin-right: rem-calc(8);
 
 	&:not(.no-outline) {
 		border: 2px solid $white;

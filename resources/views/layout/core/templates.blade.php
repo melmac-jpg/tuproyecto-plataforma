@@ -198,7 +198,7 @@
 									@endif
 
 									<section class="comments-discussion-list hidesoft">
-										{{-- Render user commnet--}}
+										{{-- Render user comment--}}
 									</section>
 								</div>
 							</li>
@@ -209,7 +209,6 @@
 		</div>
 	</div>
 </script>
-
 {{-- comment discussion template --}}
 <script type="text/template" id="comment-discussion-tpl">
 	<div class="row">
@@ -257,6 +256,7 @@
 	</div>
 </script>
 
+{{-- Template for vote a project --}}
 <script type="text/template" id="vote-form-tpl">
 	{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-vote-user')) !!}
 		<div class="row">

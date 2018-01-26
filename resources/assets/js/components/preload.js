@@ -48,7 +48,7 @@ class Preload extends Component {
         return (
             <div className={`preloader-shape ${className}`} ref={node => { this.preloadRef = node; }} {...props}>
                 { image ?
-                  <img src={image} />
+                  <img src={image} width={width} height={height} />
                   :
                   null
                 }

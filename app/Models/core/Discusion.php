@@ -186,6 +186,96 @@ class Discusion extends Model
 		return $object;
    	}
 
+   	/**
+   	 * Get discussions by content
+   	 */
+   	public static function getDiscussions(Request $request)
+   	{
+   		$discussions = [];
+   		$total_entries = 0;
+   		$selects = ['discucion.codigo_discucion', 'discucion.texto_discucion', 'discucion.codigo_usuario', 'usuario.nickname_usuario', DB::raw("COALESCE(usuario.imagen_usuario, '') as imagen_usuario"), DB::raw("(nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '')) as nombre_usuario"), 'discucion.contador_comentarios_discucion', 'discucion.contador_like'];
+
+		$query = Discusion::query();
+		// User Discussion
+		$query->join('seguridad.usuario', 'discucion.codigo_usuario', '=', 'usuario.codigo_usuario');
+		$query->leftJoin('core.persona', 'usuario.codigo_usuario', '=', 'persona.codigo_usuario');
+
+		$query->join('param.discucion_institucion', function($join) {
+       		$join->on('discucion.codigo_discucion', '=', 'discucion_institucion.codigo_discucion')
+				->where('discucion_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
+				->where('discucion_institucion.codigo_estado', '=', Estado::getState('active'));
+      	});
+
+		$query->where('discucion.codigo_estado', Estado::getState('active'));
+
+		// filters by content type
+		if($request->has('content_type') && $request->has('content_cod')) {
+
+			switch($request->content_type) {
+				case Modulo::getModule('blog'):
+					$selects[] = DB::raw("COALESCE(discucion.fecha_discucion, discusion_contenido.fecha_discusion) as fecha_discucion");
+					$query->join('core.discusion_contenido', function($join) use($request) {
+				   		$join->on('discucion.codigo_discucion', '=', 'discusion_contenido.codigo_discucion')
+							->where('discusion_contenido.codigo_contenido', '=', $request->content_cod);
+				  	});
+				  	break;
+				case Modulo::getModule('wall'):
+					$selects[] = DB::raw("discucion.fecha_discucion as fecha_discucion");
+					$query->join('core.discucion_muro', function($join) use($request) {
+				   		$join->on('discucion.codigo_discucion', '=', 'discucion_muro.codigo_discucion')
+							->where('discucion_muro.codigo_contenido', '=', $request->content_cod);
+				  	});
+					break;
+				default:
+					$selects[] = DB::raw("discucion.fecha_discucion as fecha_discucion");
+					break;
+			}
+
+			// Get total posts
+			$query->select($selects);
+			$total_entries = $query->count();
+
+			// Get posts
+	   		$query->orderBy('discucion.codigo_discucion','desc');
+			$data = $query->skip(Input::get('offset'))->take(Input::get('limit'))->get();
+
+			if(count($data) > 0) {
+				foreach ($data as $discussion) {
+					$discussions[] = self::buildResults($discussion);
+				}
+			}
+		}
+
+
+		$response = new \stdClass();
+		$response->total_entries = $total_entries;
+		$response->items = $discussions;
+   		return $response;
+   	}
+
+   	/**
+	 *
+   	 */
+   	public static function buildResults($discussion)
+   	{
+   		$object = new \stdClass();
+   		$object->cod = $discussion->codigo_discucion;
+		$object->codigo_discucion = TuProyecto::encryptSrcParams([$discussion->codigo_discucion]);
+		$object->codigo_usuario = $discussion->codigo_usuario;
+		$object->texto_discucion = $discussion->texto_discucion;
+		$object->fecha_discucion = $discussion->fecha_discucion;
+		$object->contador_like = $discussion->contador_like;
+		$object->contador_comentarios_discucion = $discussion->contador_comentarios_discucion;
+		$object->owner = Auth::user()->codigo_usuario == $discussion->codigo_usuario ? true : false;
+
+		$object->nombre_usuario = $discussion->nombre_usuario;
+		$object->imagen_usuario = $discussion->imagen_usuario;
+		$object->nickname_usuario = $discussion->nickname_usuario;
+
+		$object->nombre_usuario = $discussion->nombre_usuario;
+		return $object;
+   	}
+
 	/**
 	* Get comments Discussion.
 	*/
