@@ -119,7 +119,7 @@ class Foro extends Model {
 	public static function getPost($category, $limit = null)
 	{
 		$object = null;
-		$posts = $category->foros()->select('foro.codigo_foro', 'foro.titulo_foro', 'foro.url_foro', 'foro.codigo_usuario', 'fecha_apertura_foro', 'hora_apertura_foro', 'contador_comentario')
+		$posts = $category->foros()->select('foro.codigo_foro', 'foro.titulo_foro', 'foro.url_foro', 'foro.codigo_usuario', 'fecha_apertura_foro', 'hora_apertura_foro', 'foro_institucion.contador_comentario', 'foro_institucion.contador_like')
 		->where('core.foro.codigo_estado', Estado::getState('active'))
 
    		// Forum institution
@@ -205,7 +205,7 @@ class Foro extends Model {
 		$forums = [];
 		$query = Foro::query();
 
-		$query->select('foro.codigo_foro', 'foro.titulo_foro', 'foro.url_foro', 'fecha_apertura_foro', 'hora_apertura_foro', 'contador_comentario', 'nombre_categoria_foro', 'url_categoria_foro', 'nickname_usuario', 'nombre_usuario');
+		$query->select('foro.codigo_foro', 'foro.titulo_foro', 'foro.url_foro', 'fecha_apertura_foro', 'hora_apertura_foro', 'foro_institucion.contador_comentario', 'foro_institucion.contador_like', 'nombre_categoria_foro', 'url_categoria_foro', 'nickname_usuario', 'nombre_usuario');
 		$query->where('core.foro.codigo_estado', Estado::getState('active'));
 
    		// Forum institution
@@ -269,7 +269,7 @@ class Foro extends Model {
    	public static function getMostCommentedPost()
    	{
         return Foro::join('core.categoria_foro', 'core.foro.codigo_categoria_foro', '=', 'core.categoria_foro.codigo_categoria_foro')
-           	->select('core.foro.codigo_foro', 'core.foro.titulo_foro', 'core.foro.url_foro', 'core.categoria_foro.url_categoria_foro', 'core.foro.contador_comentario')
+           	->select('core.foro.codigo_foro', 'core.foro.titulo_foro', 'core.foro.url_foro', 'core.categoria_foro.url_categoria_foro', 'foro_institucion.contador_comentario', 'foro_institucion.contador_like')
        		// Forum institution
 			->join('core.foro_institucion', function($join) {
        			$join->on('foro.codigo_foro', '=', 'foro_institucion.codigo_foro')
@@ -287,7 +287,7 @@ class Foro extends Model {
 				END)'
 			)
 
-   			->orderBy('contador_comentario','desc')
+   			->orderBy('foro_institucion.contador_comentario','desc')
 			->take(4)->get();
    	}
 
