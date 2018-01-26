@@ -6,8 +6,8 @@
 	<div class="row">
 		<div class="small-12 {{ App\RegistroSesion::getLoginSocial() ? 'tablet-10 medium-9' : 'tablet-6 medium-5' }} tablet-centered columns">
 			<div class="advise-login text-center">
-				<span class="">Si ya te has registrado antes, </span>
-				<a href="{{ URL::route('login') }}" class="button tiny sky-blue btn-lowerc btn-shadow radius bold-btn">Inicia sesión</a>
+				<span class="">{{ transtp('register.adviselogin.text') }} </span>
+				<a href="{{ URL::route('login') }}" class="button tiny sky-blue btn-lowerc btn-shadow radius bold-btn">{{ transtp('register.adviselogin.button') }}</a>
 			</div>
 
 			<div id="register-content">

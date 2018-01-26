@@ -1,7 +1,13 @@
 <?php
 
 return [
-    'register' => 'Regístrate',
+    'register' => [
+		'principalbutton' => 'Regístrate',
+		'adviselogin' => [
+			'text' => 'Si ya te has registrado antes,',
+			'button' => 'Inicia sesión'
+		]
+	],
 
 	'myprojects' => 'Mis emprendimientos',
 	'surveys' => 'Encuestas',
@@ -51,7 +57,9 @@ return [
 				'description' => 'Describe tu proyecto',
 				'stage' => 'Selecciona etapa',
 				'industry' => 'Selecciona industria'
-			]
+			],
+			'conversations' => 'Conversaciones',
+			'creator' => 'Creador'
 		],
 
 		'company' => [
