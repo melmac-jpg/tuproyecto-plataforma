@@ -409,7 +409,6 @@
 		<ul class="inline-list-grid align-center">
 			<li class="has-image">
 				<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="item-thumb" title="<%- window.Misc.strToNickname(nickname_usuario) %>">
-				<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="item-thumb" title="<%- window.Misc.strToNickname(nickname_usuario) %>">
 					<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>" class="rounded-img size70">
 				</a>
 			</li>

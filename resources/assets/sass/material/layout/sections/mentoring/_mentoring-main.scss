@@ -109,6 +109,17 @@
 			width: rem-calc(90);
 			height: rem-calc(90);
 			border: none;
+
+			&.main-image-profile-mentor {
+				width: auto;
+				height: auto;
+				position: static;
+				display: inline-table;
+
+				.circle-entrepreneurship {
+					bottom: -34px;
+				}
+			}
 		}
 	}
 
