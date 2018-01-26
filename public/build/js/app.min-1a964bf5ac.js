@@ -24136,7 +24136,6 @@ app || (app = {});
 		},
 
 		onChangeClass: function (e) {
-            console.log( 'entra::', e );
 			e.preventDefault();
 			var _this = this;
 			var projectEmpty = new app.ProjectModel();

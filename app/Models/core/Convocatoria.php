@@ -79,7 +79,7 @@ class Convocatoria extends Model {
 	public static function getOpenCalls()
 	{
 		$query = Convocatoria::query();
-		$query->select('convocatoria.*', DB::raw('(CASE WHEN convocatoria.codigo_institucion != convocatoria_institucion.codigo_institucion THEN '.Convocatoria::getCallType('external').' ELSE convocatoria.tipo_convocatoria END) as tipo_convocatoria'), 'agrupacion_registro_multiple');
+		$query->select('convocatoria.*', 'convocatoria_institucion.contador_like', 'convocatoria_institucion.contador_comentario', DB::raw('(CASE WHEN convocatoria.codigo_institucion != convocatoria_institucion.codigo_institucion THEN '.Convocatoria::getCallType('external').' ELSE convocatoria.tipo_convocatoria END) as tipo_convocatoria'), 'agrupacion_registro_multiple');
 		$query->join('core.convocatoria_institucion','convocatoria.codigo_convocatoria', '=', 'convocatoria_institucion.codigo_convocatoria');
 		$query->leftJoin('core.agrupacion_convocatoria','convocatoria.codigo_agrupacion_convocatoria', '=', 'agrupacion_convocatoria.codigo_agrupacion_convocatoria');
 		$query->leftJoin('core.encuesta','convocatoria.codigo_encuesta', '=', 'encuesta.codigo_encuesta');
@@ -96,7 +96,7 @@ class Convocatoria extends Model {
 	public static function getCall($call)
 	{
 		$query = Convocatoria::query();
-		$query->select('convocatoria.*', 'url_encuesta', 'agrupacion_registro_multiple');
+		$query->select('convocatoria.*', 'url_encuesta', 'agrupacion_registro_multiple', 'convocatoria_institucion.contador_like', 'convocatoria_institucion.contador_comentario');
 		$query->join('core.convocatoria_institucion','convocatoria.codigo_convocatoria', '=', 'convocatoria_institucion.codigo_convocatoria');
 		$query->leftJoin('core.agrupacion_convocatoria','convocatoria.codigo_agrupacion_convocatoria', '=', 'agrupacion_convocatoria.codigo_agrupacion_convocatoria');
 		$query->leftJoin('core.encuesta','convocatoria.codigo_encuesta', '=', 'encuesta.codigo_encuesta');
@@ -113,7 +113,7 @@ class Convocatoria extends Model {
 	{
 		$calls = array();
 		$query = Convocatoria::query();
-		$query->select('convocatoria.*', DB::raw('(CASE WHEN convocatoria.codigo_institucion != convocatoria_institucion.codigo_institucion THEN '.Convocatoria::getCallType('external').' ELSE convocatoria.tipo_convocatoria END) as tipo_convocatoria'), 'agrupacion_registro_multiple');
+		$query->select('convocatoria.*', 'convocatoria_institucion.contador_like', 'convocatoria_institucion.contador_comentario', DB::raw('(CASE WHEN convocatoria.codigo_institucion != convocatoria_institucion.codigo_institucion THEN '.Convocatoria::getCallType('external').' ELSE convocatoria.tipo_convocatoria END) as tipo_convocatoria'), 'agrupacion_registro_multiple');
 		$query->join('core.convocatoria_institucion','convocatoria.codigo_convocatoria', '=', 'convocatoria_institucion.codigo_convocatoria');
 		$query->leftJoin('core.agrupacion_convocatoria','convocatoria.codigo_agrupacion_convocatoria', '=', 'agrupacion_convocatoria.codigo_agrupacion_convocatoria');
 		$query->leftJoin('core.encuesta','convocatoria.codigo_encuesta', '=', 'encuesta.codigo_encuesta');
