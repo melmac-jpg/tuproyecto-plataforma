@@ -419,9 +419,11 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 	}
 
 	public static function store($data)
-	{
+	{	
 		try
 		{
+			throw new \Exception( 'Manejando desde store OK' );
+
 			$user = new Usuario;
 			// Basic data validate
 			if (!$user->isValid($data)) {
