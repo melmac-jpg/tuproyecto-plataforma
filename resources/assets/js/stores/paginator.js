@@ -1,5 +1,5 @@
 // resources/assets/js/stores/paginator.js
-import Immutable, { List } from 'immutable';
+import Immutable, { Map, List } from 'immutable';
 import {
     createPaginator as createPaginate,
     composables as composablesPaginate,
@@ -47,7 +47,6 @@ function actionCreators(id) {
 
             if(time) {
                 return new Promise(resolve => {
-
                     setTimeout(() => (
                         resolve( dispatch(pageActions.setFilter(state, value || undefined)) )
                     ), time)
@@ -55,6 +54,20 @@ function actionCreators(id) {
             }
 
             return dispatch(pageActions.setFilter(state, value || undefined));
+        },
+        loadByStates: (states, time = 0) => (dispatch) => {
+
+            dispatch(pageActions.resetResults([]));
+
+            if(time) {
+                return new Promise(resolve => {
+                    setTimeout(() => {
+                        resolve( dispatch(pageActions.setFilters(states)) )
+                    }, time);
+                });
+            }
+
+            return dispatch(pageActions.setFilters(states));
         }
     };
 }
@@ -65,22 +78,20 @@ export function composables(config) {
     }
 };
 
-// Hight order for create paginator reducer
+// Higher order for create paginator reducer
 // @param config Object
 export default function createPaginator(config) {
     const resolve = t => actionType(t, config.listId);
 
     // Initial configuration for pagination config
-    if(config.pageParams && config.pageParams.idProps) {
-        configurePageParams({
-            id: config.pageParams.idProps
-        });
-    }
+    configurePageParams({
+        id: (config.pageParams && config.pageParams.idProps) || 'cod'
+    });
 
     return createPaginate({
         listId: config.listId,
         fetch: config.fetch,
-        locator: config.locator || (state => state[config.listId]),
+        locator: config.locator || ( state => state[config.listId] ),
         initialSettings: {
             pageSize: 15,
             prevResults: [],

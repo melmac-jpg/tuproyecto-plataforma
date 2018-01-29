@@ -163,6 +163,9 @@ class FilterData extends Component {
             sortReverse,
             dataFilters,
             onFilter,
+            history,
+            location,
+            match,
             ...props
         } = this.props;
 
@@ -195,7 +198,9 @@ FilterData.propTypes = {
     isLoading: PropTypes.bool.isRequired,
     filters: PropTypes.object.isRequired,
     dataFilters: PropTypes.object,
-    onFilter: PropTypes.func
+    onFilter: PropTypes.func,
+    history: PropTypes.object.isRequired,
+    location: PropTypes.object.isRequired
 }
 
 FilterData.defaultProps = {

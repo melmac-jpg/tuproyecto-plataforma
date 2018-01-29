@@ -24,15 +24,15 @@ const UserEntryTop = (props) => {
     return(
         <ul className="card-user-entry inline-list-grid align-center no-spacing">
             <li className="has-image">
-                <a data-dropdown={`drop-account-info-${props.codigoMuro}`} aria-expanded={false} data-options="is_hover:true" className="rounded-thumb no-outline" title={props.nombreUsuario}>
+                <a data-dropdown={`drop-account-info-${props.cod}`} aria-expanded={false} data-options="is_hover:true" className="rounded-thumb no-outline" title={props.nombreUsuario}>
                     <img src={props.imagenUsuario} alt={props.nombreUsuario} className="rounded-img size30" onError={e => { Misc.imageDefault(e.target, thumbs.avatar()) }} />
                 </a>
-                <AccountDropdown id={`drop-account-info-${props.codigoMuro}`} {...props} />
+                <AccountDropdown id={`drop-account-info-${props.cod}`} {...props} />
             </li>
             <li>
                 <a href={Misc.urlFull(props.urlProfile)} className="bold-text">{Misc.strToNickname(props.nicknameUsuario)}</a>
                 &nbsp;&middot;&nbsp;
-                <span className="gray-base-text text-md normal-text">{props.timeAgo}</span>
+                <span className="light-text text-md">{props.timeAgo}</span>
                 &nbsp;&middot;&nbsp;
                 <i className={`mdi ${iconType} mdi-12 gray-base-text`}></i>
             </li>
@@ -41,7 +41,7 @@ const UserEntryTop = (props) => {
 };
 
 UserEntryTop.propTypes = {
-    codigoMuro: PropTypes.oneOfType([
+    cod: PropTypes.oneOfType([
         PropTypes.number,
         PropTypes.string
     ]).isRequired,

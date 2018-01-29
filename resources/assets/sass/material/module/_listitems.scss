@@ -129,7 +129,7 @@ $box-shadow-browse-item: $box-shadow-item !default;
 		width: auto;
 		float: none;
 
-		&.has-image {
+		&.has-image, &.short-col {
 			width: 1%;
 
 			> img {
