@@ -568,6 +568,7 @@ var PATHS = {
 			'views/marketplace/marketplacebase.js',
 			'views/marketplace/marketplacebrowse.js',
 			'views/marketplace/marketplacedetail.js',
+			'views/marketplace/deliverablesagreement.js',
 			'views/marketplace/marketplaceproductitem.js',
 			'views/marketplace/marketplacetrendingitem.js',
 			'views/marketplace/marketplacetrendinglist.js',

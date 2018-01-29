@@ -15,6 +15,7 @@ app || (app = {});
 		events: {
 			'click .cancel-purchase': 'onCancel',
 			'click .confirm-purchase': 'onConfirmed',
+			'click .deriverables-purchase': 'onDeliverables',
 			'click .evaluation-purchase': 'onEvaluation'
 		},
 		parameters: {
@@ -187,6 +188,15 @@ app || (app = {});
 					{ trigger: true }
 				);
 			}
+		},
+
+		onDeliverables: function(e){
+			e.preventDefault();
+
+			app.AppRouter.navigate( Route.route( 'marketplace.entregables.purchase', {
+				tab: this.parameters.tab, purchase: this.model.get('codigo_compra') }),
+				{ trigger: true }
+			);
 		},
 
 		/**

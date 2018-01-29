@@ -1197,7 +1197,7 @@
 					<a class="button xsmall sky-blue radius btn-shadow btn-lowerc" data-dropdown="drop-opts-purchase-<%- id %>-<%- index %>" aria-controls="drop-opts-purchase-<%- id %>-<%- index %>" data-options="is_hover:true;">Confirmar compra</a>
 					<ul id="drop-opts-purchase-<%- id %>-<%- index %>" data-dropdown-content class="opts-action-dropdown radius" aria-hidden="true">
 						<li class="<%- acuerdo_servicios_marketplace === true && state_agreement !== window._tp.getState['confirmed'] ? 'disabled': '' %>">
-							<a href="#" class="confirm-purchase <%- acuerdo_servicios_marketplace === true && state_agreement !== window._tp.getState['confirmed'] ? 'disabled': '' %>">Compra realizada</a>
+							<a href="#" class="deriverables-purchase <%- acuerdo_servicios_marketplace === true && state_agreement !== window._tp.getState['confirmed'] ? 'disabled': '' %>">Compra realizada</a>
 						</li>
 						<% if(codigo_tipo_pago == window._tp.getTypePayment.accord) { %>
 							<li>

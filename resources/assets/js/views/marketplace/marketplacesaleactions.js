@@ -192,7 +192,7 @@ app || (app = {});
 			e.preventDefault();
 
 			if( !this.model.get('evaluation_purchase') ){
-				app.AppRouter.navigate( Route.route( 'marketplace.evaluacion.purchase', {
+				app.AppRouter.navigate( Route.route( 'marketplace.entregables.purchase', {
 					tab: this.parameters.tab, purchase: this.model.get('codigo_compra') }),
 					{ trigger: true }
 				);

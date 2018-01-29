@@ -335,6 +335,9 @@ Route::group(['prefix' => 'marketplace'], function()
 	Route::resource('evaluacion', 'EvaluacionCompraController', ['only' => ['index', 'store']]);
 	Route::get('{tab}/evaluacion/{purchase}', ['as' => 'marketplace.evaluacion.purchase', 'uses' => 'EvaluacionCompraController@evaluate'])->where('tab', 'compras|ventas');
 
+	// Marketplace deliberables agreement purchase
+	Route::get('{tab}/entregables/{purchase}', ['as' => 'marketplace.entregables.purchase', 'uses' => 'AdjuntoEntregableAcuerdoController@deliberable'])->where('tab', 'compras|ventas');
+
 	//Prefix Seller
 	Route::group(['prefix' => 'ventas'], function()
 	{
