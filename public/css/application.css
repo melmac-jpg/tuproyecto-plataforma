@@ -57610,7 +57610,16 @@ ul.format-countdown > li {
     width: 5.625rem;
     height: 5.625rem;
     border: none; }
-/* line 116, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-main.scss */
+    /* line 113, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-main.scss */
+    #main-wrap #mentoring-wrapper .content-header-panel .editable-profile-circle.main-image-profile-mentor, #main-wrap #mentoring-wrapper .title-modal-top .editable-profile-circle.main-image-profile-mentor {
+      width: auto;
+      height: auto;
+      position: static;
+      display: inline-table; }
+      /* line 119, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-main.scss */
+      #main-wrap #mentoring-wrapper .content-header-panel .editable-profile-circle.main-image-profile-mentor .circle-entrepreneurship, #main-wrap #mentoring-wrapper .title-modal-top .editable-profile-circle.main-image-profile-mentor .circle-entrepreneurship {
+        bottom: -34px; }
+/* line 127, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-main.scss */
 #main-wrap #mentoring-wrapper #container-form-expertise {
   width: 21.875rem; }
 
@@ -58459,21 +58468,14 @@ ul.format-countdown > li {
   padding-bottom: 1.875rem; }
   /* line 13, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-mentor.scss */
   #main-wrap #mentoring-wrapper #mentoring-content #profile-mentor-section #header-profile-mentor .main-image-profile-mentor {
-    position: relative;
-    width: 9.375rem;
-    height: 9.375rem;
     margin-bottom: -9.375rem;
     top: -5px;
     border: 2px solid #FFFFFF;
     overflow: visible; }
-    /* line 22, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-mentor.scss */
-    #main-wrap #mentoring-wrapper #mentoring-content #profile-mentor-section #header-profile-mentor .main-image-profile-mentor.wrap-avatar-circle-mentoring {
-      width: 163px;
-      height: 163px; }
-/* line 30, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-mentor.scss */
+/* line 23, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-mentor.scss */
 #main-wrap #mentoring-wrapper #mentoring-content #profile-mentor-section #content-profile-mentor .panel-content {
   margin-top: 1.25rem; }
-/* line 34, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-mentor.scss */
+/* line 27, ../../resources/assets/sass/material/layout/sections/mentoring/_mentoring-mentor.scss */
 #main-wrap #mentoring-wrapper #mentoring-content #profile-mentor-section #content-profile-mentor .description-knowledge-mentor {
   margin-bottom: 2.5rem; }
 
@@ -62075,9 +62077,9 @@ ul.format-countdown > li {
   #main-wrap #project-wrapper ul.project-creator-list .item-wrap-list {
     padding: 0.9375rem 1.25rem;
     background-color: transparent;
-    -moz-border-radius: 0px;
-    -webkit-border-radius: 0px;
-    border-radius: 0px;
+    -moz-border-radius: 4px;
+    -webkit-border-radius: 4px;
+    border-radius: 4px;
     -moz-box-shadow: none;
     -webkit-box-shadow: none;
     box-shadow: none; }
@@ -62089,7 +62091,8 @@ ul.format-countdown > li {
       box-shadow: none !important; }
 /* line 35, ../../resources/assets/sass/material/layout/sections/entities/_entities-main.scss */
 #main-wrap #project-wrapper ul.list-members-project {
-  padding-top: 0; }
+  padding-top: 0;
+  margin: 0 !important; }
   @media only screen and (min-width: 0em) {
     /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */
     #main-wrap #project-wrapper ul.list-members-project.mobile-block-grid-1 {
@@ -62875,20 +62878,24 @@ ul.format-countdown > li {
       /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
       #main-wrap #project-wrapper ul.list-members-project.large-block-grid-12 > li:nth-of-type(12n+1) {
         padding-left: 1.5625rem; } }
-  /* line 39, ../../resources/assets/sass/material/layout/sections/entities/_entities-main.scss */
+  /* line 40, ../../resources/assets/sass/material/layout/sections/entities/_entities-main.scss */
   #main-wrap #project-wrapper ul.list-members-project > li {
     padding-left: 0 !important;
     padding-right: 0 !important; }
-  /* line 46, ../../resources/assets/sass/material/layout/sections/entities/_entities-main.scss */
+  /* line 48, ../../resources/assets/sass/material/layout/sections/entities/_entities-main.scss */
   #main-wrap #project-wrapper ul.list-members-project .item-wrap-list {
     padding: 0.9375rem 1.5625rem;
-    -moz-border-radius: 0px;
-    -webkit-border-radius: 0px;
-    border-radius: 0px; }
-    /* line 50, ../../resources/assets/sass/material/layout/sections/entities/_entities-main.scss */
+    -moz-border-radius: 4px;
+    -webkit-border-radius: 4px;
+    border-radius: 4px;
+    -moz-box-shadow: none;
+    -webkit-box-shadow: none;
+    box-shadow: none; }
+    /* line 53, ../../resources/assets/sass/material/layout/sections/entities/_entities-main.scss */
     #main-wrap #project-wrapper ul.list-members-project .item-wrap-list .item-thumb {
-      margin-right: 0.75rem; }
-    /* line 54, ../../resources/assets/sass/material/layout/sections/entities/_entities-main.scss */
+      margin-right: 0.75rem;
+      display: block; }
+    /* line 58, ../../resources/assets/sass/material/layout/sections/entities/_entities-main.scss */
     #main-wrap #project-wrapper ul.list-members-project .item-wrap-list:hover {
       background-color: #F7F7F7 !important;
       -moz-box-shadow: none !important;
@@ -63985,45 +63992,49 @@ ul.format-countdown > li {
     /* line 392, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
     #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .collapsible-table .collapsible-body .inner-section-program-review table tr td:last-of-type, #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .collapsible-table .collapsible-body .inner-section-program-review table tr th:last-of-type, #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .collapsible-table .collapsible-body .inner-panel-program-review table tr td:last-of-type, #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .collapsible-table .collapsible-body .inner-panel-program-review table tr th:last-of-type {
       padding-right: 0; }
-/* line 408, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
-#main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .content-data-program-review-list ul.browse-list-program-review .wrapper-pointer-item {
-  display: block;
-  cursor: pointer; }
-  /* line 412, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
-  #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .content-data-program-review-list ul.browse-list-program-review .wrapper-pointer-item:hover, #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .content-data-program-review-list ul.browse-list-program-review .wrapper-pointer-item:focus {
-    text-decoration: none; }
-/* line 417, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
-#main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .content-data-program-review-list ul.browse-list-program-review .item-wrap-list {
-  -moz-box-shadow: none;
-  -webkit-box-shadow: none;
-  box-shadow: none; }
-  /* line 420, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
-  #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .content-data-program-review-list ul.browse-list-program-review .item-wrap-list:hover {
-    background-color: #F7F7F7;
+/* line 406, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+#main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .content-data-program-review-list ul.browse-list-program-review {
+  margin-left: 0;
+  margin-right: 0; }
+  /* line 410, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+  #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .content-data-program-review-list ul.browse-list-program-review .wrapper-pointer-item {
+    display: block;
+    cursor: pointer; }
+    /* line 414, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+    #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .content-data-program-review-list ul.browse-list-program-review .wrapper-pointer-item:hover, #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .content-data-program-review-list ul.browse-list-program-review .wrapper-pointer-item:focus {
+      text-decoration: none; }
+  /* line 419, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+  #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .content-data-program-review-list ul.browse-list-program-review .item-wrap-list {
     -moz-box-shadow: none;
     -webkit-box-shadow: none;
     box-shadow: none; }
-  /* line 425, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
-  #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .content-data-program-review-list ul.browse-list-program-review .item-wrap-list .top-item-list {
-    padding: 1.25rem 0 1.25rem 1.5625rem; }
-  /* line 429, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
-  #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .content-data-program-review-list ul.browse-list-program-review .item-wrap-list .content-item-list {
-    padding: 1.25rem 1.5625rem 1.25rem 1.25rem; }
-    /* line 432, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
-    #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .content-data-program-review-list ul.browse-list-program-review .item-wrap-list .content-item-list .description-piece-content {
-      max-height: 4.125rem;
-      overflow: hidden; }
-    /* line 437, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
-    #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .content-data-program-review-list ul.browse-list-program-review .item-wrap-list .content-item-list .footer-piece-content {
-      padding: inherit;
-      padding-top: 0; }
-/* line 448, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+    /* line 422, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+    #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .content-data-program-review-list ul.browse-list-program-review .item-wrap-list:hover {
+      background-color: #F7F7F7;
+      -moz-box-shadow: none;
+      -webkit-box-shadow: none;
+      box-shadow: none; }
+    /* line 427, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+    #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .content-data-program-review-list ul.browse-list-program-review .item-wrap-list .top-item-list {
+      padding: 1.25rem 0 1.25rem 1.5625rem; }
+    /* line 431, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+    #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .content-data-program-review-list ul.browse-list-program-review .item-wrap-list .content-item-list {
+      padding: 1.25rem 1.5625rem 1.25rem 1.25rem; }
+      /* line 434, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+      #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .content-data-program-review-list ul.browse-list-program-review .item-wrap-list .content-item-list .description-piece-content {
+        max-height: 4.125rem;
+        overflow: hidden; }
+      /* line 439, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+      #main-wrap #project-wrapper #project-content #wrapper-detail-project #content-review-program-project .content-data-program-review-list ul.browse-list-program-review .item-wrap-list .content-item-list .footer-piece-content {
+        padding: inherit;
+        padding-top: 0; }
+/* line 450, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
 #main-wrap #project-wrapper #project-content #wrapper-detail-project ul#project-gallery {
   margin: 0 0 0.625rem; }
-/* line 454, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+/* line 456, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
 #main-wrap #project-wrapper #project-content #container-form-videodata {
   width: 43.75rem; }
-/* line 457, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
+/* line 459, ../../resources/assets/sass/material/layout/sections/entities/_entities-detail.scss */
 #main-wrap #project-wrapper #project-content #container-form-name, #main-wrap #project-wrapper #project-content #container-form-location, #main-wrap #project-wrapper #project-content #container-form-industry {
   width: 22.5rem; }
 
@@ -64268,98 +64279,98 @@ ul.format-countdown > li {
       right: -10px;
       top: 14px;
       z-index: 1; }
-/* line 49, ../../resources/assets/sass/material/layout/sections/features/_features-main.scss */
+/* line 47, ../../resources/assets/sass/material/layout/sections/features/_features-main.scss */
 #main-wrap #features-wrapper .features-section-header {
   padding: 5rem 6.25rem;
   background-color: #F5F5F5; }
-  /* line 53, ../../resources/assets/sass/material/layout/sections/features/_features-main.scss */
+  /* line 51, ../../resources/assets/sass/material/layout/sections/features/_features-main.scss */
   #main-wrap #features-wrapper .features-section-header .features-section-header-title {
     margin-bottom: 2.375rem;
     font-weight: 100; }
-  /* line 58, ../../resources/assets/sass/material/layout/sections/features/_features-main.scss */
+  /* line 56, ../../resources/assets/sass/material/layout/sections/features/_features-main.scss */
   #main-wrap #features-wrapper .features-section-header .features-section-header-text {
     color: #777777;
     font-size: 1.5rem; }
 @media only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em) {
-  /* line 65, ../../resources/assets/sass/material/layout/sections/features/_features-main.scss */
+  /* line 63, ../../resources/assets/sass/material/layout/sections/features/_features-main.scss */
   #main-wrap #features-wrapper .features-section-header {
     padding: 1.875rem 3.125rem; } }
 @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
-  /* line 71, ../../resources/assets/sass/material/layout/sections/features/_features-main.scss */
+  /* line 69, ../../resources/assets/sass/material/layout/sections/features/_features-main.scss */
   #main-wrap #features-wrapper .features-section-header {
     padding: 1.5625rem 2.5rem; } }
 @media only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em) {
-  /* line 78, ../../resources/assets/sass/material/layout/sections/features/_features-main.scss */
+  /* line 76, ../../resources/assets/sass/material/layout/sections/features/_features-main.scss */
   #main-wrap #features-wrapper .features-section-header .features-section-header-title {
     font-size: 2rem;
     margin-bottom: 22px; }
-  /* line 83, ../../resources/assets/sass/material/layout/sections/features/_features-main.scss */
+  /* line 81, ../../resources/assets/sass/material/layout/sections/features/_features-main.scss */
   #main-wrap #features-wrapper .features-section-header .features-section-header-text {
     font-size: 1.125rem; } }
 @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
-  /* line 91, ../../resources/assets/sass/material/layout/sections/features/_features-main.scss */
+  /* line 89, ../../resources/assets/sass/material/layout/sections/features/_features-main.scss */
   #main-wrap #features-wrapper .features-section-header .features-section-header-title {
     font-size: 1.75rem;
     margin-bottom: 18px; }
-  /* line 96, ../../resources/assets/sass/material/layout/sections/features/_features-main.scss */
+  /* line 94, ../../resources/assets/sass/material/layout/sections/features/_features-main.scss */
   #main-wrap #features-wrapper .features-section-header .features-section-header-text {
     font-size: 1.125rem; } }
-/* line 104, ../../resources/assets/sass/material/layout/sections/features/_features-main.scss */
+/* line 102, ../../resources/assets/sass/material/layout/sections/features/_features-main.scss */
 #main-wrap #features-wrapper .features-section {
   padding: 2.5rem 6.25rem 3.75rem;
   background-color: #FFFFFF; }
-  /* line 108, ../../resources/assets/sass/material/layout/sections/features/_features-main.scss */
+  /* line 106, ../../resources/assets/sass/material/layout/sections/features/_features-main.scss */
   #main-wrap #features-wrapper .features-section .features-section-item {
     padding: 3.125rem 0;
     text-align: left;
     border-bottom: 1px solid #DDDDDD; }
-    /* line 113, ../../resources/assets/sass/material/layout/sections/features/_features-main.scss */
+    /* line 111, ../../resources/assets/sass/material/layout/sections/features/_features-main.scss */
     #main-wrap #features-wrapper .features-section .features-section-item .features-section-img {
       width: 100%;
       height: auto;
       margin-right: 1.875rem; }
-    /* line 119, ../../resources/assets/sass/material/layout/sections/features/_features-main.scss */
+    /* line 117, ../../resources/assets/sass/material/layout/sections/features/_features-main.scss */
     #main-wrap #features-wrapper .features-section .features-section-item .features-section-text {
       font-size: 1.125rem;
       color: #444444;
       margin-left: 28px;
       margin-top: -5px; }
     @media only screen and (min-width: 61.3125em) and (max-width: 64em) {
-      /* line 127, ../../resources/assets/sass/material/layout/sections/features/_features-main.scss */
+      /* line 125, ../../resources/assets/sass/material/layout/sections/features/_features-main.scss */
       #main-wrap #features-wrapper .features-section .features-section-item .features-section-text {
         font-size: 16px; } }
     @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
-      /* line 133, ../../resources/assets/sass/material/layout/sections/features/_features-main.scss */
+      /* line 131, ../../resources/assets/sass/material/layout/sections/features/_features-main.scss */
       #main-wrap #features-wrapper .features-section .features-section-item .features-section-text {
         font-size: 15px;
         margin-left: 0;
         margin-top: 20px; } }
   @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
-    /* line 142, ../../resources/assets/sass/material/layout/sections/features/_features-main.scss */
+    /* line 140, ../../resources/assets/sass/material/layout/sections/features/_features-main.scss */
     #main-wrap #features-wrapper .features-section .features-section-item {
       padding: 2rem 0 0.375rem; } }
-  /* line 147, ../../resources/assets/sass/material/layout/sections/features/_features-main.scss */
+  /* line 145, ../../resources/assets/sass/material/layout/sections/features/_features-main.scss */
   #main-wrap #features-wrapper .features-section .features-next-footer {
     margin: 40px 0; }
-    /* line 150, ../../resources/assets/sass/material/layout/sections/features/_features-main.scss */
+    /* line 148, ../../resources/assets/sass/material/layout/sections/features/_features-main.scss */
     #main-wrap #features-wrapper .features-section .features-next-footer .features-next {
       display: block;
       margin: 0.75rem 0;
       color: #AAAAAA;
       font-size: 0.8125rem; }
-    /* line 158, ../../resources/assets/sass/material/layout/sections/features/_features-main.scss */
+    /* line 156, ../../resources/assets/sass/material/layout/sections/features/_features-main.scss */
     #main-wrap #features-wrapper .features-section .features-next-footer .features-next-feature-link {
       text-decoration: none; }
   @media only screen and (min-width: 64.0625em) {
-    /* line 166, ../../resources/assets/sass/material/layout/sections/features/_features-main.scss */
+    /* line 164, ../../resources/assets/sass/material/layout/sections/features/_features-main.scss */
     #main-wrap #features-wrapper .features-section .features-next-feature-link {
       font-size: 1.625rem; } }
 @media only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em) {
-  /* line 174, ../../resources/assets/sass/material/layout/sections/features/_features-main.scss */
+  /* line 172, ../../resources/assets/sass/material/layout/sections/features/_features-main.scss */
   #main-wrap #features-wrapper .features-section {
     padding: 0.625rem 3.125rem; } }
 @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
-  /* line 180, ../../resources/assets/sass/material/layout/sections/features/_features-main.scss */
+  /* line 178, ../../resources/assets/sass/material/layout/sections/features/_features-main.scss */
   #main-wrap #features-wrapper .features-section {
     padding: 0.625rem 2.5rem; } }
 

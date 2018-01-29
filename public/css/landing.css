@@ -58528,15 +58528,16 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
     margin-bottom: 5px; }
   /* line 29, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-about-subscribe.scss */
   #wrapper-land.wrapper-innpulsa #main-land #innpulsa-about-subscribe .about-text-box .legal-text {
-    font-size: 0.875rem; }
-    /* line 32, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-about-subscribe.scss */
+    font-size: 0.875rem;
+    color: #777777; }
+    /* line 33, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-about-subscribe.scss */
     #wrapper-land.wrapper-innpulsa #main-land #innpulsa-about-subscribe .about-text-box .legal-text > a {
       color: #2c9bff; }
-  /* line 38, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-about-subscribe.scss */
+  /* line 39, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-about-subscribe.scss */
   #wrapper-land.wrapper-innpulsa #main-land #innpulsa-about-subscribe .about-text-box .subscribe-text > a, #wrapper-land.wrapper-innpulsa #main-land #innpulsa-about-subscribe .about-text-box .legal-text > a {
     color: #2c9bff; }
   @media only screen and (min-width: 61.3125em) {
-    /* line 44, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-about-subscribe.scss */
+    /* line 45, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-about-subscribe.scss */
     #wrapper-land.wrapper-innpulsa #main-land #innpulsa-about-subscribe .about-text-box .about-title {
       margin-top: 3.125rem; } }
 
