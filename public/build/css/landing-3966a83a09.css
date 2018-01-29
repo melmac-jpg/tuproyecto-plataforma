@@ -23036,10 +23036,10 @@ ul.pagination {
   /* line 974, ../../resources/assets/sass/site/_base.scss */
   .next-events-top-section table.data-info-events a {
     color: #000000; }
-    /* line 21, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+    /* line 21, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
     .next-events-top-section table.data-info-events a:focus {
       color: #555555; }
-    /* line 24, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+    /* line 24, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
     .next-events-top-section table.data-info-events a:hover {
       color: #555555; }
   /* line 978, ../../resources/assets/sass/site/_base.scss */
@@ -24279,13 +24279,13 @@ ul.pagination {
   .description-wysiwyg a {
     color: #001FF4;
     text-decoration: none; }
-    /* line 18, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+    /* line 18, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
     .description-wysiwyg a:visited {
       color: #750149; }
-    /* line 24, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+    /* line 24, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
     .description-wysiwyg a:hover {
       color: #001FF4; }
-    /* line 4, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+    /* line 4, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
     .description-wysiwyg a:hover, .description-wysiwyg a:focus {
       text-decoration: underline; }
 
@@ -24323,10 +24323,10 @@ ul.pagination {
     text-decoration: none;
     text-decoration: underline;
     cursor: auto; }
-    /* line 18, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+    /* line 18, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
     .wysiwyg-container .wysiwyg-editor a:visited {
       color: #3199D3; }
-    /* line 4, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+    /* line 4, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
     .wysiwyg-container .wysiwyg-editor a:hover, .wysiwyg-container .wysiwyg-editor a:focus {
       text-decoration: underline; }
 
@@ -24931,7 +24931,7 @@ input.wysiwyg-input {
       color: #999999 !important;
       font-weight: 200;
       text-decoration: none; }
-      /* line 4, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+      /* line 4, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
       .tp-dropdown .drop-footer a:hover, .tp-dropdown .drop-footer a:focus {
         text-decoration: underline; }
   /* line 2248, ../../resources/assets/sass/site/_base.scss */
@@ -28316,7 +28316,7 @@ span.linear-span {
 
 /**
 * Styles utilities for application
-* --------------------------------
+* ---------------------------
 */
 /* line 6, ../../resources/assets/sass/material/base/_utilities.scss */
 .full-width {
@@ -28329,79 +28329,75 @@ span.linear-span {
   pointer-events: none;
   cursor: default !important; }
 
-/* line 18, ../../resources/assets/sass/material/base/_utilities.scss */
-.as-block {
-  display: block; }
-
-/* line 21, ../../resources/assets/sass/material/base/_utilities.scss */
+/* line 19, ../../resources/assets/sass/material/base/_utilities.scss */
 hr.no-margin {
   margin: 0; }
-/* line 26, ../../resources/assets/sass/material/base/_utilities.scss */
+/* line 24, ../../resources/assets/sass/material/base/_utilities.scss */
 hr.success {
   border-color: #5EB741; }
-/* line 29, ../../resources/assets/sass/material/base/_utilities.scss */
+/* line 27, ../../resources/assets/sass/material/base/_utilities.scss */
 hr.alert {
   border-color: #F44336; }
-/* line 32, ../../resources/assets/sass/material/base/_utilities.scss */
+/* line 30, ../../resources/assets/sass/material/base/_utilities.scss */
 hr.warning {
   border-color: #E2AC00; }
-/* line 35, ../../resources/assets/sass/material/base/_utilities.scss */
+/* line 33, ../../resources/assets/sass/material/base/_utilities.scss */
 hr.info {
   border-color: #a0d3e8; }
-/* line 38, ../../resources/assets/sass/material/base/_utilities.scss */
+/* line 36, ../../resources/assets/sass/material/base/_utilities.scss */
 hr.secondary {
   border-color: #21c1dc; }
-/* line 41, ../../resources/assets/sass/material/base/_utilities.scss */
+/* line 39, ../../resources/assets/sass/material/base/_utilities.scss */
 hr.light-purple-blue {
   border-color: #646F93; }
-/* line 44, ../../resources/assets/sass/material/base/_utilities.scss */
+/* line 42, ../../resources/assets/sass/material/base/_utilities.scss */
 hr.purple-blue {
   border-color: #2A3670; }
-/* line 47, ../../resources/assets/sass/material/base/_utilities.scss */
+/* line 45, ../../resources/assets/sass/material/base/_utilities.scss */
 hr.sky-blue {
   border-color: #3199D3; }
-/* line 50, ../../resources/assets/sass/material/base/_utilities.scss */
+/* line 48, ../../resources/assets/sass/material/base/_utilities.scss */
 hr.gray-base {
   border-color: #8D8D8D; }
-/* line 53, ../../resources/assets/sass/material/base/_utilities.scss */
+/* line 51, ../../resources/assets/sass/material/base/_utilities.scss */
 hr.gray-light {
   border-color: #F7F7F7; }
-/* line 56, ../../resources/assets/sass/material/base/_utilities.scss */
+/* line 54, ../../resources/assets/sass/material/base/_utilities.scss */
 hr.gray-dark {
   border-color: #5c5c5c; }
 
-/* line 61, ../../resources/assets/sass/material/base/_utilities.scss */
+/* line 59, ../../resources/assets/sass/material/base/_utilities.scss */
 .vertical-separator {
   display: inline-block;
   vertical-align: middle;
   font-size: 0.8em; }
 
-/* line 68, ../../resources/assets/sass/material/base/_utilities.scss */
+/* line 66, ../../resources/assets/sass/material/base/_utilities.scss */
 .slah-separator {
   display: inline-block;
   vertical-align: middle;
   margin: 0 0.3125rem;
   font-size: inherit; }
 
-/* line 76, ../../resources/assets/sass/material/base/_utilities.scss */
+/* line 74, ../../resources/assets/sass/material/base/_utilities.scss */
 .divider {
   border: 1px;
   overflow: hidden;
   background-color: #DDDDDD;
   padding: 0px !important; }
 
-/* line 82, ../../resources/assets/sass/material/base/_utilities.scss */
+/* line 80, ../../resources/assets/sass/material/base/_utilities.scss */
 .vdivider {
   width: 1px;
   height: 100%;
   overflow: hidden;
   background-color: #DDDDDD; }
 
-/* line 91, ../../resources/assets/sass/material/base/_utilities.scss */
+/* line 89, ../../resources/assets/sass/material/base/_utilities.scss */
 .h-hollow-top, .h-hollow-both {
   position: relative;
   border-top: 1px solid #d1d1d1; }
-  /* line 95, ../../resources/assets/sass/material/base/_utilities.scss */
+  /* line 93, ../../resources/assets/sass/material/base/_utilities.scss */
   .h-hollow-top:before, .h-hollow-both:before {
     content: "";
     position: absolute;
@@ -28411,11 +28407,11 @@ hr.gray-dark {
     width: 100%;
     border-top: 1px solid #FFFFFF; }
 
-/* line 105, ../../resources/assets/sass/material/base/_utilities.scss */
+/* line 103, ../../resources/assets/sass/material/base/_utilities.scss */
 .h-hollow-bottom, .h-hollow-both {
   position: relative;
   border-bottom: 1px solid #FFFFFF; }
-  /* line 109, ../../resources/assets/sass/material/base/_utilities.scss */
+  /* line 107, ../../resources/assets/sass/material/base/_utilities.scss */
   .h-hollow-bottom:after, .h-hollow-both:after {
     content: "";
     position: absolute;
@@ -28425,7 +28421,7 @@ hr.gray-dark {
     width: 100%;
     border-bottom: 1px solid #d1d1d1; }
 
-/* line 124, ../../resources/assets/sass/material/base/_utilities.scss */
+/* line 122, ../../resources/assets/sass/material/base/_utilities.scss */
 .no-change {
   cursor: default; }
 
@@ -44764,7 +44760,7 @@ form select {
   form textarea.materialize-textarea:focus,
   form select:focus {
     outline: none; }
-  /* line 61, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 61, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:not([type]):-moz-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"]):-moz-placeholder,
   form textarea:-moz-placeholder,
@@ -44774,7 +44770,7 @@ form select {
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 64, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 64, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:not([type])::-moz-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"])::-moz-placeholder,
   form textarea::-moz-placeholder,
@@ -44784,7 +44780,7 @@ form select {
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 67, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 67, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:not([type]):-ms-input-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"]):-ms-input-placeholder,
   form textarea:-ms-input-placeholder,
@@ -44794,7 +44790,7 @@ form select {
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 56, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 56, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:not([type])::-webkit-input-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"])::-webkit-input-placeholder,
   form textarea::-webkit-input-placeholder,
@@ -48844,71 +48840,42 @@ ul.list-user-likes {
   opacity: 0.6; }
 
 /* line 716, ../../resources/assets/sass/material/base/_global.scss */
-.card-date {
-  display: block;
-  -moz-border-radius: 8px;
-  -webkit-border-radius: 8px;
-  border-radius: 8px;
-  border: 1px solid #DDDDDD;
-  line-height: 1;
-  overflow: hidden; }
-  /* line 723, ../../resources/assets/sass/material/base/_global.scss */
-  .card-date > span {
-    display: inline-block;
-    vertical-align: top;
-    width: 100%;
-    text-align: center;
-    text-transform: uppercase;
-    padding: 0.1875rem 0.625rem;
-    color: #F7F7F7;
-    background-color: #FFFFFF;
-    line-height: 1;
-    font-size: 1.125rem;
-    font-weight: 700; }
-    /* line 738, ../../resources/assets/sass/material/base/_global.scss */
-    .card-date > span.major {
-      color: #8D8D8D;
-      background-color: #F7F7F7;
-      font-size: 2.1875rem;
-      font-weight: 800; }
-
-/* line 750, ../../resources/assets/sass/material/base/_global.scss */
 ul.stages-friendship-user {
   list-style: outside none none;
   width: 100%;
   margin: 0; }
-  /* line 755, ../../resources/assets/sass/material/base/_global.scss */
+  /* line 721, ../../resources/assets/sass/material/base/_global.scss */
   ul.stages-friendship-user > li {
     float: left;
     width: 100%; }
-    /* line 759, ../../resources/assets/sass/material/base/_global.scss */
+    /* line 725, ../../resources/assets/sass/material/base/_global.scss */
     ul.stages-friendship-user > li .btn-friendship {
       margin-top: 0;
       margin-bottom: 0;
       padding-top: 0.3125rem;
       padding-bottom: 0.3125rem; }
-    /* line 770, ../../resources/assets/sass/material/base/_global.scss */
+    /* line 736, ../../resources/assets/sass/material/base/_global.scss */
     ul.stages-friendship-user > li .action-friendship {
       -moz-transition: all 0.3s ease;
       -o-transition: all 0.3s ease;
       -webkit-transition: all 0.3s ease;
       transition: all 0.3s ease; }
 
-/* line 777, ../../resources/assets/sass/material/base/_global.scss */
+/* line 743, ../../resources/assets/sass/material/base/_global.scss */
 .social-accounts-container {
   padding: 0 0 0.75rem; }
-  /* line 780, ../../resources/assets/sass/material/base/_global.scss */
+  /* line 746, ../../resources/assets/sass/material/base/_global.scss */
   .social-accounts-container ul.list-social-accounts {
     list-style: outside none none;
     margin: 0px; }
-    /* line 784, ../../resources/assets/sass/material/base/_global.scss */
+    /* line 750, ../../resources/assets/sass/material/base/_global.scss */
     .social-accounts-container ul.list-social-accounts > li {
       display: inline-block;
       vertical-align: middle; }
-      /* line 788, ../../resources/assets/sass/material/base/_global.scss */
+      /* line 754, ../../resources/assets/sass/material/base/_global.scss */
       .social-accounts-container ul.list-social-accounts > li:not(:last-child) {
         margin-right: 0.625rem; }
-      /* line 794, ../../resources/assets/sass/material/base/_global.scss */
+      /* line 760, ../../resources/assets/sass/material/base/_global.scss */
       .social-accounts-container ul.list-social-accounts > li .circle-social {
         min-width: 1em;
         min-height: 1em;
@@ -49013,7 +48980,7 @@ ul.stages-friendship-user {
             -moz-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
             -webkit-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
             box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0; }
-        /* line 803, ../../resources/assets/sass/material/base/_global.scss */
+        /* line 769, ../../resources/assets/sass/material/base/_global.scss */
         .social-accounts-container ul.list-social-accounts > li .circle-social.youtube {
           min-width: 1em;
           min-height: 1em;
@@ -49065,7 +49032,7 @@ ul.stages-friendship-user {
               -moz-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
               -webkit-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
               box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0; }
-        /* line 806, ../../resources/assets/sass/material/base/_global.scss */
+        /* line 772, ../../resources/assets/sass/material/base/_global.scss */
         .social-accounts-container ul.list-social-accounts > li .circle-social.twitter {
           min-width: 1em;
           min-height: 1em;
@@ -49117,7 +49084,7 @@ ul.stages-friendship-user {
               -moz-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
               -webkit-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
               box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0; }
-        /* line 809, ../../resources/assets/sass/material/base/_global.scss */
+        /* line 775, ../../resources/assets/sass/material/base/_global.scss */
         .social-accounts-container ul.list-social-accounts > li .circle-social.facebook {
           min-width: 1em;
           min-height: 1em;
@@ -49170,27 +49137,27 @@ ul.stages-friendship-user {
               -webkit-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
               box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0; }
 
-/* line 819, ../../resources/assets/sass/material/base/_global.scss */
+/* line 785, ../../resources/assets/sass/material/base/_global.scss */
 ul.format-countdown > li {
   margin: 0 !important;
   vertical-align: top; }
-  /* line 823, ../../resources/assets/sass/material/base/_global.scss */
+  /* line 789, ../../resources/assets/sass/material/base/_global.scss */
   ul.format-countdown > li > span {
     display: block;
     width: auto;
     line-height: 1;
     text-align: center; }
-    /* line 829, ../../resources/assets/sass/material/base/_global.scss */
+    /* line 795, ../../resources/assets/sass/material/base/_global.scss */
     ul.format-countdown > li > span.digit-date, ul.format-countdown > li > span:only-child {
       font-size: 1.375rem; }
 
-/* line 842, ../../resources/assets/sass/material/base/_global.scss */
+/* line 808, ../../resources/assets/sass/material/base/_global.scss */
 .notify-quantity {
   position: relative;
   line-height: 0;
   display: inline-block;
   height: auto; }
-  /* line 848, ../../resources/assets/sass/material/base/_global.scss */
+  /* line 814, ../../resources/assets/sass/material/base/_global.scss */
   .notify-quantity .quantity-value {
     min-width: 1em;
     min-height: 1em;
@@ -49352,7 +49319,7 @@ ul.format-countdown > li {
         -webkit-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
         box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0; }
 
-/* line 865, ../../resources/assets/sass/material/base/_global.scss */
+/* line 831, ../../resources/assets/sass/material/base/_global.scss */
 .content-notifications {
   width: 28.125rem !important;
   padding: 1.875rem 0 1.875rem !important;
@@ -49360,146 +49327,146 @@ ul.format-countdown > li {
   -webkit-box-sizing: content-box;
   box-sizing: content-box; }
   @media only screen and (min-width: 0) and (max-width: 30em), only screen and (max-width: 40em) {
-    /* line 865, ../../resources/assets/sass/material/base/_global.scss */
+    /* line 831, ../../resources/assets/sass/material/base/_global.scss */
     .content-notifications {
       position: fixed !important;
       width: 100% !important;
       min-width: 100% !important;
       height: 70% !important;
       max-height: 100% !important; }
-      /* line 877, ../../resources/assets/sass/material/base/_global.scss */
+      /* line 843, ../../resources/assets/sass/material/base/_global.scss */
       .content-notifications.open {
         right: 0px !important;
         left: auto !important; }
-      /* line 882, ../../resources/assets/sass/material/base/_global.scss */
+      /* line 848, ../../resources/assets/sass/material/base/_global.scss */
       .content-notifications:before, .content-notifications:after {
         border: none !important; } }
-  /* line 887, ../../resources/assets/sass/material/base/_global.scss */
+  /* line 853, ../../resources/assets/sass/material/base/_global.scss */
   .content-notifications .no-results-filter {
     width: 100%; }
-  /* line 893, ../../resources/assets/sass/material/base/_global.scss */
+  /* line 859, ../../resources/assets/sass/material/base/_global.scss */
   .content-notifications ul.notifications-list {
     display: block;
     position: relative;
     height: 100% !important;
     max-height: inherit;
     overflow-y: auto; }
-    /* line 900, ../../resources/assets/sass/material/base/_global.scss */
+    /* line 866, ../../resources/assets/sass/material/base/_global.scss */
     .content-notifications ul.notifications-list > li {
       width: 100%;
       list-style: outside none none;
       padding: 0px; }
-      /* line 905, ../../resources/assets/sass/material/base/_global.scss */
+      /* line 871, ../../resources/assets/sass/material/base/_global.scss */
       .content-notifications ul.notifications-list > li .content-close {
         top: 50%;
         margin-top: -0.6875rem;
         font-weight: 300;
         filter: progid:DXImageTransform.Microsoft.Alpha(Opacity=0);
         opacity: 0; }
-      /* line 914, ../../resources/assets/sass/material/base/_global.scss */
+      /* line 880, ../../resources/assets/sass/material/base/_global.scss */
       .content-notifications ul.notifications-list > li:hover, .content-notifications ul.notifications-list > li.without-read {
         background-color: #F7F7F7; }
-        /* line 917, ../../resources/assets/sass/material/base/_global.scss */
+        /* line 883, ../../resources/assets/sass/material/base/_global.scss */
         .content-notifications ul.notifications-list > li:hover .item-friendship-notify, .content-notifications ul.notifications-list > li:hover .item-notify, .content-notifications ul.notifications-list > li.without-read .item-friendship-notify, .content-notifications ul.notifications-list > li.without-read .item-notify {
           background-color: #F7F7F7; }
-          /* line 920, ../../resources/assets/sass/material/base/_global.scss */
+          /* line 886, ../../resources/assets/sass/material/base/_global.scss */
           .content-notifications ul.notifications-list > li:hover .item-friendship-notify a, .content-notifications ul.notifications-list > li:hover .item-notify a, .content-notifications ul.notifications-list > li.without-read .item-friendship-notify a, .content-notifications ul.notifications-list > li.without-read .item-notify a {
             background: inherit; }
-          /* line 925, ../../resources/assets/sass/material/base/_global.scss */
+          /* line 891, ../../resources/assets/sass/material/base/_global.scss */
           .content-notifications ul.notifications-list > li:hover .item-friendship-notify ul li, .content-notifications ul.notifications-list > li:hover .item-notify ul li, .content-notifications ul.notifications-list > li.without-read .item-friendship-notify ul li, .content-notifications ul.notifications-list > li.without-read .item-notify ul li {
             font: inherit;
             color: inherit;
             background: inherit; }
-      /* line 934, ../../resources/assets/sass/material/base/_global.scss */
+      /* line 900, ../../resources/assets/sass/material/base/_global.scss */
       .content-notifications ul.notifications-list > li:hover .content-close {
         filter: progid:DXImageTransform.Microsoft.Alpha(enabled=false);
         opacity: 1; }
-      /* line 939, ../../resources/assets/sass/material/base/_global.scss */
+      /* line 905, ../../resources/assets/sass/material/base/_global.scss */
       .content-notifications ul.notifications-list > li .item-friendship-notify {
         position: relative;
         padding: 0.9375rem; }
-        /* line 944, ../../resources/assets/sass/material/base/_global.scss */
+        /* line 910, ../../resources/assets/sass/material/base/_global.scss */
         .content-notifications ul.notifications-list > li .item-friendship-notify li:first-child {
           padding-right: 0.625rem !important; }
-      /* line 950, ../../resources/assets/sass/material/base/_global.scss */
+      /* line 916, ../../resources/assets/sass/material/base/_global.scss */
       .content-notifications ul.notifications-list > li .item-notify {
         position: relative;
         background-color: #FFFFFF;
         padding: 0.9375rem; }
-        /* line 955, ../../resources/assets/sass/material/base/_global.scss */
+        /* line 921, ../../resources/assets/sass/material/base/_global.scss */
         .content-notifications ul.notifications-list > li .item-notify .description-item-notify {
           line-height: normal;
           margin-bottom: 0.1875rem;
           word-break: break-word; }
-          /* line 960, ../../resources/assets/sass/material/base/_global.scss */
+          /* line 926, ../../resources/assets/sass/material/base/_global.scss */
           .content-notifications ul.notifications-list > li .item-notify .description-item-notify p {
             margin-bottom: 0; }
-        /* line 968, ../../resources/assets/sass/material/base/_global.scss */
+        /* line 934, ../../resources/assets/sass/material/base/_global.scss */
         .content-notifications ul.notifications-list > li .item-notify ul.card-info-notify > li:not(:last-child) {
           padding-right: 0.625rem !important; }
-        /* line 973, ../../resources/assets/sass/material/base/_global.scss */
+        /* line 939, ../../resources/assets/sass/material/base/_global.scss */
         .content-notifications ul.notifications-list > li .item-notify ul.card-info-notify .image-item-notify {
           width: 100%;
           height: auto;
           min-width: 3.125rem; }
-        /* line 982, ../../resources/assets/sass/material/base/_global.scss */
+        /* line 948, ../../resources/assets/sass/material/base/_global.scss */
         .content-notifications ul.notifications-list > li .item-notify ul.sub-items-notification > li:not(:first-of-type) {
           margin-left: 0.3125rem; }
-        /* line 990, ../../resources/assets/sass/material/base/_global.scss */
+        /* line 956, ../../resources/assets/sass/material/base/_global.scss */
         .content-notifications ul.notifications-list > li .item-notify .wrapper-link-notify {
           display: block;
           padding: 0 0.9375rem 0 0 !important;
           margin: 0 !important; }
-          /* line 995, ../../resources/assets/sass/material/base/_global.scss */
+          /* line 961, ../../resources/assets/sass/material/base/_global.scss */
           .content-notifications ul.notifications-list > li .item-notify .wrapper-link-notify:hover, .content-notifications ul.notifications-list > li .item-notify .wrapper-link-notify:focus {
             text-decoration: none; }
-  /* line 1003, ../../resources/assets/sass/material/base/_global.scss */
+  /* line 969, ../../resources/assets/sass/material/base/_global.scss */
   .content-notifications .settings-top-notificication, .content-notifications .settings-bottom-notificication {
     position: absolute;
     width: 100%;
     margin: 0;
     padding: 0 0.625rem; }
-    /* line 1009, ../../resources/assets/sass/material/base/_global.scss */
+    /* line 975, ../../resources/assets/sass/material/base/_global.scss */
     .content-notifications .settings-top-notificication li, .content-notifications .settings-bottom-notificication li {
       list-style: outside none none;
       width: 100%;
       line-height: 1; }
-      /* line 1014, ../../resources/assets/sass/material/base/_global.scss */
+      /* line 980, ../../resources/assets/sass/material/base/_global.scss */
       .content-notifications .settings-top-notificication li a, .content-notifications .settings-bottom-notificication li a {
         display: inline-block;
         padding: 0 !important;
         height: auto !important;
         text-transform: none; }
-        /* line 1020, ../../resources/assets/sass/material/base/_global.scss */
+        /* line 986, ../../resources/assets/sass/material/base/_global.scss */
         .content-notifications .settings-top-notificication li a:hover, .content-notifications .settings-bottom-notificication li a:hover {
           text-decoration: underline !important;
           border-bottom: none !important; }
-  /* line 1028, ../../resources/assets/sass/material/base/_global.scss */
+  /* line 994, ../../resources/assets/sass/material/base/_global.scss */
   .content-notifications .settings-top-notificication {
     top: 0px;
     height: 1.875rem !important;
     border-bottom: 1px solid #DDDDDD; }
-    /* line 1033, ../../resources/assets/sass/material/base/_global.scss */
+    /* line 999, ../../resources/assets/sass/material/base/_global.scss */
     .content-notifications .settings-top-notificication li {
       height: 100%; }
-      /* line 1035, ../../resources/assets/sass/material/base/_global.scss */
+      /* line 1001, ../../resources/assets/sass/material/base/_global.scss */
       .content-notifications .settings-top-notificication li a {
         line-height: 1.8125rem !important; }
-  /* line 1040, ../../resources/assets/sass/material/base/_global.scss */
+  /* line 1006, ../../resources/assets/sass/material/base/_global.scss */
   .content-notifications .settings-bottom-notificication {
     bottom: 0px;
     height: 1.875rem !important; }
-    /* line 1045, ../../resources/assets/sass/material/base/_global.scss */
+    /* line 1011, ../../resources/assets/sass/material/base/_global.scss */
     .content-notifications .settings-bottom-notificication li {
       height: 100%; }
-      /* line 1047, ../../resources/assets/sass/material/base/_global.scss */
+      /* line 1013, ../../resources/assets/sass/material/base/_global.scss */
       .content-notifications .settings-bottom-notificication li a {
         line-height: 1.8125rem !important; }
 
-/* line 1057, ../../resources/assets/sass/material/base/_global.scss */
+/* line 1023, ../../resources/assets/sass/material/base/_global.scss */
 .preloader-shape {
   width: 100%; }
-  /* line 1060, ../../resources/assets/sass/material/base/_global.scss */
+  /* line 1026, ../../resources/assets/sass/material/base/_global.scss */
   .preloader-shape > svg {
     width: 100%; }
 
@@ -49610,7 +49577,7 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
   /* line 51, ../../resources/assets/sass/landing/module/_modals.scss */
   #modal-login-email ul.links-recoverpass > li a {
     text-decoration: none; }
-    /* line 4, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+    /* line 4, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
     #modal-login-email ul.links-recoverpass > li a:hover, #modal-login-email ul.links-recoverpass > li a:focus {
       text-decoration: underline; }
 
@@ -58495,6 +58462,10 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
   #wrapper-land.wrapper-innpulsa #innpulsa-banner .content-banner {
     margin-top: -6.375rem; }
 
+/* line 2, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-partners-land.scss */
+#wrapper-land.wrapper-innpulsa #main-land #partners-land {
+  background-color: #FFFFFF; }
+
 /* line 2, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-about-subscribe.scss */
 #wrapper-land.wrapper-innpulsa #main-land #innpulsa-about-subscribe {
   background-color: #F7F7F7; }
@@ -58513,13 +58484,22 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
   #wrapper-land.wrapper-innpulsa #main-land #innpulsa-about-subscribe .about-text-box .about-title {
     font-size: 2rem;
     font-weight: 600;
-    color: #ea241f;
+    color: #ef334e;
     margin-top: 0.625rem; }
-  /* line 26, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-about-subscribe.scss */
-  #wrapper-land.wrapper-innpulsa #main-land #innpulsa-about-subscribe .about-text-box .about-title > a {
+  /* line 25, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-about-subscribe.scss */
+  #wrapper-land.wrapper-innpulsa #main-land #innpulsa-about-subscribe .about-text-box .subscribe-text {
+    margin-bottom: 5px; }
+  /* line 29, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-about-subscribe.scss */
+  #wrapper-land.wrapper-innpulsa #main-land #innpulsa-about-subscribe .about-text-box .legal-text {
+    font-size: 0.875rem; }
+    /* line 32, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-about-subscribe.scss */
+    #wrapper-land.wrapper-innpulsa #main-land #innpulsa-about-subscribe .about-text-box .legal-text > a {
+      color: #2c9bff; }
+  /* line 38, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-about-subscribe.scss */
+  #wrapper-land.wrapper-innpulsa #main-land #innpulsa-about-subscribe .about-text-box .subscribe-text > a, #wrapper-land.wrapper-innpulsa #main-land #innpulsa-about-subscribe .about-text-box .legal-text > a {
     color: #2c9bff; }
   @media only screen and (min-width: 61.3125em) {
-    /* line 32, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-about-subscribe.scss */
+    /* line 44, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-about-subscribe.scss */
     #wrapper-land.wrapper-innpulsa #main-land #innpulsa-about-subscribe .about-text-box .about-title {
       margin-top: 3.125rem; } }
 
@@ -58744,6 +58724,9 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
         -webkit-bottom-right-radius: 4px;
         border-bottom-left-radius: 4px;
         border-bottom-right-radius: 4px; }
+        /* line 118, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-stages.scss */
+        #wrapper-land.wrapper-innpulsa #main-land #innpulsa-stages .innpulsa-stages-content .content .innpulsa-stages-content-item a {
+          color: #2c9bff; }
 
 /* line 2, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-successful-projects.scss */
 #wrapper-land.wrapper-innpulsa #main-land #innpulsa-successful-projects {
@@ -58852,24 +58835,28 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
 /* line 2, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-stats.scss */
 #wrapper-land.wrapper-innpulsa #main-land #innpulsa-stats {
   background-color: #FFFFFF; }
-  /* line 6, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-stats.scss */
+  @media only screen and (min-width: 40.063em) and (max-width: 61.25em) {
+    /* line 2, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-stats.scss */
+    #wrapper-land.wrapper-innpulsa #main-land #innpulsa-stats {
+      padding-bottom: 0; } }
+  /* line 10, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-stats.scss */
   #wrapper-land.wrapper-innpulsa #main-land #innpulsa-stats.section-land .title-section-land {
     color: #47547a;
     font-weight: normal; }
-  /* line 12, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-stats.scss */
+  /* line 16, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-stats.scss */
   #wrapper-land.wrapper-innpulsa #main-land #innpulsa-stats .title-section-land {
     color: #000000;
     font-weight: 400; }
-  /* line 17, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-stats.scss */
+  /* line 21, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-stats.scss */
   #wrapper-land.wrapper-innpulsa #main-land #innpulsa-stats .innpulsa-stats-boxes {
     padding: 3.125rem 0 2.25rem 0; }
-    /* line 23, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-stats.scss */
+    /* line 27, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-stats.scss */
     #wrapper-land.wrapper-innpulsa #main-land #innpulsa-stats .innpulsa-stats-boxes .stats-number {
       font-size: 2rem;
       font-weight: bold;
       color: #47547a;
       display: block; }
-    /* line 30, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-stats.scss */
+    /* line 34, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-stats.scss */
     #wrapper-land.wrapper-innpulsa #main-land #innpulsa-stats .innpulsa-stats-boxes .stats-numbers-title {
       color: #47547a;
       font-size: 1.375rem;
@@ -58877,40 +58864,94 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
       padding-top: 0.625rem;
       padding-bottom: 0.625rem; }
 
-/* line 5, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-achievements.scss */
-#wrapper-land.wrapper-innpulsa #main-land #innpulsa-achievements.section-land .title-section-land {
-  color: #47547a;
-  font-weight: normal; }
-/* line 11, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-achievements.scss */
-#wrapper-land.wrapper-innpulsa #main-land #innpulsa-achievements #info-box {
-  display: none;
-  position: absolute;
-  top: 0px;
-  left: 0px;
-  z-index: 1;
-  background-color: #ffffff;
-  border: 2px solid #BF0A30;
-  border-radius: 5px;
-  padding: 5px;
-  font-family: arial; }
-/* line 24, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-achievements.scss */
-#wrapper-land.wrapper-innpulsa #main-land #innpulsa-achievements .colombia-map-box {
-  position: relative; }
-  /* line 27, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-achievements.scss */
-  #wrapper-land.wrapper-innpulsa #main-land #innpulsa-achievements .colombia-map-box #colombia-map {
-    display: block;
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%; }
-    /* line 35, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-achievements.scss */
-    #wrapper-land.wrapper-innpulsa #main-land #innpulsa-achievements .colombia-map-box #colombia-map .colombian-departments {
-      cursor: pointer;
-      fill: #DDDDDD; }
-      /* line 39, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-achievements.scss */
-      #wrapper-land.wrapper-innpulsa #main-land #innpulsa-achievements .colombia-map-box #colombia-map .colombian-departments:hover {
-        fill: #dbc24f; }
+/* line 2, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-achievements.scss */
+#wrapper-land.wrapper-innpulsa #main-land #innpulsa-achievements {
+  padding-top: 0; }
+  @media only screen and (min-width: 0) and (max-width: 30em), only screen and (max-width: 40em) {
+    /* line 2, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-achievements.scss */
+    #wrapper-land.wrapper-innpulsa #main-land #innpulsa-achievements {
+      display: none; } }
+  /* line 11, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-achievements.scss */
+  #wrapper-land.wrapper-innpulsa #main-land #innpulsa-achievements.section-land .title-section-land {
+    color: #47547a;
+    font-weight: normal; }
+  @media only screen and (min-width: 64.0625em) {
+    /* line 18, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-achievements.scss */
+    #wrapper-land.wrapper-innpulsa #main-land #innpulsa-achievements #innpulsa-colombia-map > svg {
+      height: 750px; } }
+  /* line 25, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-achievements.scss */
+  #wrapper-land.wrapper-innpulsa #main-land #innpulsa-achievements #map-content-box, #wrapper-land.wrapper-innpulsa #main-land #innpulsa-achievements .map-content-box {
+    padding: 1.5625rem;
+    border: 1px solid #E5E5E5;
+    margin-top: 100px;
+    width: 90%;
+    border-radius: 30px; }
+    @media only screen and (min-width: 40.063em) and (max-width: 61.25em) {
+      /* line 25, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-achievements.scss */
+      #wrapper-land.wrapper-innpulsa #main-land #innpulsa-achievements #map-content-box, #wrapper-land.wrapper-innpulsa #main-land #innpulsa-achievements .map-content-box {
+        width: 85%;
+        padding: 20px 10px;
+        border-radius: 20px; } }
+    /* line 38, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-achievements.scss */
+    #wrapper-land.wrapper-innpulsa #main-land #innpulsa-achievements #map-content-box .achievements-region-name, #wrapper-land.wrapper-innpulsa #main-land #innpulsa-achievements .map-content-box .achievements-region-name {
+      color: #f2385c;
+      font-weight: 900;
+      font-size: 2.1875rem;
+      margin-bottom: 24px;
+      line-height: 30px; }
+      @media only screen and (min-width: 40.063em) and (max-width: 61.25em) {
+        /* line 38, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-achievements.scss */
+        #wrapper-land.wrapper-innpulsa #main-land #innpulsa-achievements #map-content-box .achievements-region-name, #wrapper-land.wrapper-innpulsa #main-land #innpulsa-achievements .map-content-box .achievements-region-name {
+          font-size: 1.5rem;
+          line-height: 26px; } }
+    /* line 52, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-achievements.scss */
+    #wrapper-land.wrapper-innpulsa #main-land #innpulsa-achievements #map-content-box .region-map-marker, #wrapper-land.wrapper-innpulsa #main-land #innpulsa-achievements .map-content-box .region-map-marker {
+      color: #AAAAAA;
+      font-size: 1.9375rem; }
+    /* line 57, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-achievements.scss */
+    #wrapper-land.wrapper-innpulsa #main-land #innpulsa-achievements #map-content-box .map-content-first-list, #wrapper-land.wrapper-innpulsa #main-land #innpulsa-achievements .map-content-box .map-content-first-list {
+      border-bottom: 1px solid #E5E5E5;
+      margin-bottom: 20px; }
+    /* line 63, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-achievements.scss */
+    #wrapper-land.wrapper-innpulsa #main-land #innpulsa-achievements #map-content-box .map-content-first-list .region-icon, #wrapper-land.wrapper-innpulsa #main-land #innpulsa-achievements #map-content-box .map-content-second-list .region-icon, #wrapper-land.wrapper-innpulsa #main-land #innpulsa-achievements .map-content-box .map-content-first-list .region-icon, #wrapper-land.wrapper-innpulsa #main-land #innpulsa-achievements .map-content-box .map-content-second-list .region-icon {
+      color: #dbc24f;
+      font-size: 1.6875rem;
+      line-height: 38px; }
+      @media only screen and (min-width: 40.063em) and (max-width: 61.25em) {
+        /* line 63, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-achievements.scss */
+        #wrapper-land.wrapper-innpulsa #main-land #innpulsa-achievements #map-content-box .map-content-first-list .region-icon, #wrapper-land.wrapper-innpulsa #main-land #innpulsa-achievements #map-content-box .map-content-second-list .region-icon, #wrapper-land.wrapper-innpulsa #main-land #innpulsa-achievements .map-content-box .map-content-first-list .region-icon, #wrapper-land.wrapper-innpulsa #main-land #innpulsa-achievements .map-content-box .map-content-second-list .region-icon {
+          line-height: 25px; } }
+    /* line 73, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-achievements.scss */
+    #wrapper-land.wrapper-innpulsa #main-land #innpulsa-achievements #map-content-box .map-content-first-list .benefited-companies-number, #wrapper-land.wrapper-innpulsa #main-land #innpulsa-achievements #map-content-box .map-content-first-list .benefited-projects-number, #wrapper-land.wrapper-innpulsa #main-land #innpulsa-achievements #map-content-box .map-content-second-list .benefited-companies-number, #wrapper-land.wrapper-innpulsa #main-land #innpulsa-achievements #map-content-box .map-content-second-list .benefited-projects-number, #wrapper-land.wrapper-innpulsa #main-land #innpulsa-achievements .map-content-box .map-content-first-list .benefited-companies-number, #wrapper-land.wrapper-innpulsa #main-land #innpulsa-achievements .map-content-box .map-content-first-list .benefited-projects-number, #wrapper-land.wrapper-innpulsa #main-land #innpulsa-achievements .map-content-box .map-content-second-list .benefited-companies-number, #wrapper-land.wrapper-innpulsa #main-land #innpulsa-achievements .map-content-box .map-content-second-list .benefited-projects-number {
+      margin-bottom: 0;
+      color: #f2385c;
+      font-size: 1.75rem;
+      font-weight: 900; }
+      @media only screen and (min-width: 40.063em) and (max-width: 61.25em) {
+        /* line 73, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-achievements.scss */
+        #wrapper-land.wrapper-innpulsa #main-land #innpulsa-achievements #map-content-box .map-content-first-list .benefited-companies-number, #wrapper-land.wrapper-innpulsa #main-land #innpulsa-achievements #map-content-box .map-content-first-list .benefited-projects-number, #wrapper-land.wrapper-innpulsa #main-land #innpulsa-achievements #map-content-box .map-content-second-list .benefited-companies-number, #wrapper-land.wrapper-innpulsa #main-land #innpulsa-achievements #map-content-box .map-content-second-list .benefited-projects-number, #wrapper-land.wrapper-innpulsa #main-land #innpulsa-achievements .map-content-box .map-content-first-list .benefited-companies-number, #wrapper-land.wrapper-innpulsa #main-land #innpulsa-achievements .map-content-box .map-content-first-list .benefited-projects-number, #wrapper-land.wrapper-innpulsa #main-land #innpulsa-achievements .map-content-box .map-content-second-list .benefited-companies-number, #wrapper-land.wrapper-innpulsa #main-land #innpulsa-achievements .map-content-box .map-content-second-list .benefited-projects-number {
+          font-size: 22px;
+          line-height: 25px; } }
+    /* line 85, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-achievements.scss */
+    #wrapper-land.wrapper-innpulsa #main-land #innpulsa-achievements #map-content-box .map-content-first-list .benefited-companies-text, #wrapper-land.wrapper-innpulsa #main-land #innpulsa-achievements #map-content-box .map-content-first-list .benefited-projects-text, #wrapper-land.wrapper-innpulsa #main-land #innpulsa-achievements #map-content-box .map-content-second-list .benefited-companies-text, #wrapper-land.wrapper-innpulsa #main-land #innpulsa-achievements #map-content-box .map-content-second-list .benefited-projects-text, #wrapper-land.wrapper-innpulsa #main-land #innpulsa-achievements .map-content-box .map-content-first-list .benefited-companies-text, #wrapper-land.wrapper-innpulsa #main-land #innpulsa-achievements .map-content-box .map-content-first-list .benefited-projects-text, #wrapper-land.wrapper-innpulsa #main-land #innpulsa-achievements .map-content-box .map-content-second-list .benefited-companies-text, #wrapper-land.wrapper-innpulsa #main-land #innpulsa-achievements .map-content-box .map-content-second-list .benefited-projects-text {
+      color: #47547a;
+      font-size: 1.75rem;
+      line-height: 30px;
+      margin-left: 2px;
+      padding-top: 0.25rem; }
+      @media only screen and (min-width: 40.063em) and (max-width: 61.25em) {
+        /* line 85, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-achievements.scss */
+        #wrapper-land.wrapper-innpulsa #main-land #innpulsa-achievements #map-content-box .map-content-first-list .benefited-companies-text, #wrapper-land.wrapper-innpulsa #main-land #innpulsa-achievements #map-content-box .map-content-first-list .benefited-projects-text, #wrapper-land.wrapper-innpulsa #main-land #innpulsa-achievements #map-content-box .map-content-second-list .benefited-companies-text, #wrapper-land.wrapper-innpulsa #main-land #innpulsa-achievements #map-content-box .map-content-second-list .benefited-projects-text, #wrapper-land.wrapper-innpulsa #main-land #innpulsa-achievements .map-content-box .map-content-first-list .benefited-companies-text, #wrapper-land.wrapper-innpulsa #main-land #innpulsa-achievements .map-content-box .map-content-first-list .benefited-projects-text, #wrapper-land.wrapper-innpulsa #main-land #innpulsa-achievements .map-content-box .map-content-second-list .benefited-companies-text, #wrapper-land.wrapper-innpulsa #main-land #innpulsa-achievements .map-content-box .map-content-second-list .benefited-projects-text {
+          padding-top: 0;
+          font-size: 22px;
+          line-height: 25px; } }
+    /* line 101, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-achievements.scss */
+    #wrapper-land.wrapper-innpulsa #main-land #innpulsa-achievements #map-content-box .map-content-box-stats-list, #wrapper-land.wrapper-innpulsa #main-land #innpulsa-achievements .map-content-box .map-content-box-stats-list {
+      list-style: none;
+      margin-left: 0; }
+      /* line 106, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-achievements.scss */
+      #wrapper-land.wrapper-innpulsa #main-land #innpulsa-achievements #map-content-box .map-content-box-stats-list .achievements-item-list .achievements-item-icon, #wrapper-land.wrapper-innpulsa #main-land #innpulsa-achievements .map-content-box .map-content-box-stats-list .achievements-item-list .achievements-item-icon {
+        color: #dbc24f; }
 
 /* line 2, ../../resources/assets/sass/landing/layout/sections/innpulsa/_innpulsa-blog.scss */
 #wrapper-land.wrapper-innpulsa #main-land #innpulsa-blog {
@@ -60491,57 +60532,68 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
           -webkit-box-shadow: 0px 0px 14px #FFFFFF;
           box-shadow: 0px 0px 14px #FFFFFF; }
 
-/* line 3, ../../resources/assets/sass/landing/layout/sections/copo/_copo-practice-areas.scss */
-#wrapper-land.wrapper-copo #main-land #copo-practice-areas .practice-areas-rows {
-  padding: 2.5rem; }
-  /* line 4, ../../resources/assets/sass/landing/layout/sections/copo/_copo-practice-areas.scss */
-  #wrapper-land.wrapper-copo #main-land #copo-practice-areas .practice-areas-rows:nth-child(odd) {
-    background-color: #FBFBFB; }
-  @media only screen and (min-width: 75.0625em) {
-    /* line 3, ../../resources/assets/sass/landing/layout/sections/copo/_copo-practice-areas.scss */
-    #wrapper-land.wrapper-copo #main-land #copo-practice-areas .practice-areas-rows {
-      padding-left: 0;
-      padding-right: 0; } }
-  /* line 15, ../../resources/assets/sass/landing/layout/sections/copo/_copo-practice-areas.scss */
-  #wrapper-land.wrapper-copo #main-land #copo-practice-areas .practice-areas-rows .practice-areas-text-box {
-    margin: 4.375rem 0 0 0; }
-    @media only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 40.063em) and (max-width: 61.25em) {
-      /* line 15, ../../resources/assets/sass/landing/layout/sections/copo/_copo-practice-areas.scss */
-      #wrapper-land.wrapper-copo #main-land #copo-practice-areas .practice-areas-rows .practice-areas-text-box {
-        margin: 1.875rem 0 0 0; } }
-    @media only screen and (max-width: 40em), only screen and (min-width: 0) and (max-width: 30em) {
-      /* line 15, ../../resources/assets/sass/landing/layout/sections/copo/_copo-practice-areas.scss */
-      #wrapper-land.wrapper-copo #main-land #copo-practice-areas .practice-areas-rows .practice-areas-text-box {
-        margin: 0; } }
+/* line 2, ../../resources/assets/sass/landing/layout/sections/copo/_copo-practice-areas.scss */
+#wrapper-land.wrapper-copo #main-land #copo-practice-areas {
+  background-color: #FFFFFF;
+  padding-top: 2.5rem; }
+  @media only screen and (min-width: 0) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.063em) and (max-width: 61.25em), only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em), only screen and (min-width: 75.0625em) and (max-width: 90em) {
+    /* line 2, ../../resources/assets/sass/landing/layout/sections/copo/_copo-practice-areas.scss */
+    #wrapper-land.wrapper-copo #main-land #copo-practice-areas {
+      padding-top: 0; } }
+  /* line 10, ../../resources/assets/sass/landing/layout/sections/copo/_copo-practice-areas.scss */
+  #wrapper-land.wrapper-copo #main-land #copo-practice-areas .practice-areas-rows {
+    padding: 2.5rem; }
+    /* line 11, ../../resources/assets/sass/landing/layout/sections/copo/_copo-practice-areas.scss */
+    #wrapper-land.wrapper-copo #main-land #copo-practice-areas .practice-areas-rows:nth-child(odd) {
+      background-color: #FBFBFB; }
+    /* line 15, ../../resources/assets/sass/landing/layout/sections/copo/_copo-practice-areas.scss */
+    #wrapper-land.wrapper-copo #main-land #copo-practice-areas .practice-areas-rows:nth-child(even) {
+      background-color: #FFFFFF; }
+    @media only screen and (min-width: 75.0625em) {
+      /* line 10, ../../resources/assets/sass/landing/layout/sections/copo/_copo-practice-areas.scss */
+      #wrapper-land.wrapper-copo #main-land #copo-practice-areas .practice-areas-rows {
+        padding-left: 0;
+        padding-right: 0; } }
     /* line 26, ../../resources/assets/sass/landing/layout/sections/copo/_copo-practice-areas.scss */
-    #wrapper-land.wrapper-copo #main-land #copo-practice-areas .practice-areas-rows .practice-areas-text-box .practice-areas-title {
+    #wrapper-land.wrapper-copo #main-land #copo-practice-areas .practice-areas-rows .practice-areas-text-box {
+      margin: 4.375rem 0 0 0; }
+      @media only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 40.063em) and (max-width: 61.25em) {
+        /* line 26, ../../resources/assets/sass/landing/layout/sections/copo/_copo-practice-areas.scss */
+        #wrapper-land.wrapper-copo #main-land #copo-practice-areas .practice-areas-rows .practice-areas-text-box {
+          margin: 1.875rem 0 0 0; } }
+      @media only screen and (max-width: 40em), only screen and (min-width: 0) and (max-width: 30em) {
+        /* line 26, ../../resources/assets/sass/landing/layout/sections/copo/_copo-practice-areas.scss */
+        #wrapper-land.wrapper-copo #main-land #copo-practice-areas .practice-areas-rows .practice-areas-text-box {
+          margin: 0; } }
+      /* line 37, ../../resources/assets/sass/landing/layout/sections/copo/_copo-practice-areas.scss */
+      #wrapper-land.wrapper-copo #main-land #copo-practice-areas .practice-areas-rows .practice-areas-text-box .practice-areas-title {
+        font-weight: 400;
+        font-family: 'Ubuntu', sans-serif;
+        margin-bottom: 2.1875rem; }
+      /* line 44, ../../resources/assets/sass/landing/layout/sections/copo/_copo-practice-areas.scss */
+      #wrapper-land.wrapper-copo #main-land #copo-practice-areas .practice-areas-rows .practice-areas-text-box .practice-areas-text {
+        font-weight: 300;
+        font-family: 'Ubuntu', sans-serif; }
+        @media only screen and (min-width: 40.063em) and (max-width: 61.25em), only screen and (max-width: 40em), only screen and (min-width: 0) and (max-width: 30em) {
+          /* line 44, ../../resources/assets/sass/landing/layout/sections/copo/_copo-practice-areas.scss */
+          #wrapper-land.wrapper-copo #main-land #copo-practice-areas .practice-areas-rows .practice-areas-text-box .practice-areas-text {
+            font-size: 0.875rem; } }
+        /* line 52, ../../resources/assets/sass/landing/layout/sections/copo/_copo-practice-areas.scss */
+        #wrapper-land.wrapper-copo #main-land #copo-practice-areas .practice-areas-rows .practice-areas-text-box .practice-areas-text .selectrain {
+          color: #37d146; }
+    /* line 60, ../../resources/assets/sass/landing/layout/sections/copo/_copo-practice-areas.scss */
+    #wrapper-land.wrapper-copo #main-land #copo-practice-areas .practice-areas-rows .copo-practice-areas-button {
       font-weight: 400;
       font-family: 'Ubuntu', sans-serif;
-      margin-bottom: 2.1875rem; }
-    /* line 33, ../../resources/assets/sass/landing/layout/sections/copo/_copo-practice-areas.scss */
-    #wrapper-land.wrapper-copo #main-land #copo-practice-areas .practice-areas-rows .practice-areas-text-box .practice-areas-text {
-      font-weight: 300;
-      font-family: 'Ubuntu', sans-serif; }
+      background-color: #39CCFF;
+      margin-top: 0.625rem; }
       @media only screen and (min-width: 40.063em) and (max-width: 61.25em), only screen and (max-width: 40em), only screen and (min-width: 0) and (max-width: 30em) {
-        /* line 33, ../../resources/assets/sass/landing/layout/sections/copo/_copo-practice-areas.scss */
-        #wrapper-land.wrapper-copo #main-land #copo-practice-areas .practice-areas-rows .practice-areas-text-box .practice-areas-text {
-          font-size: 0.875rem; } }
-      /* line 41, ../../resources/assets/sass/landing/layout/sections/copo/_copo-practice-areas.scss */
-      #wrapper-land.wrapper-copo #main-land #copo-practice-areas .practice-areas-rows .practice-areas-text-box .practice-areas-text .selectrain {
-        color: #37d146; }
-  /* line 49, ../../resources/assets/sass/landing/layout/sections/copo/_copo-practice-areas.scss */
-  #wrapper-land.wrapper-copo #main-land #copo-practice-areas .practice-areas-rows .copo-practice-areas-button {
-    font-weight: 400;
-    font-family: 'Ubuntu', sans-serif;
-    background-color: #39CCFF;
-    margin-top: 0.625rem; }
-    @media only screen and (min-width: 40.063em) and (max-width: 61.25em), only screen and (max-width: 40em), only screen and (min-width: 0) and (max-width: 30em) {
-      /* line 49, ../../resources/assets/sass/landing/layout/sections/copo/_copo-practice-areas.scss */
-      #wrapper-land.wrapper-copo #main-land #copo-practice-areas .practice-areas-rows .copo-practice-areas-button {
-        text-align: center; } }
-    /* line 59, ../../resources/assets/sass/landing/layout/sections/copo/_copo-practice-areas.scss */
-    #wrapper-land.wrapper-copo #main-land #copo-practice-areas .practice-areas-rows .copo-practice-areas-button:hover {
-      color: #FFFFFF; }
+        /* line 60, ../../resources/assets/sass/landing/layout/sections/copo/_copo-practice-areas.scss */
+        #wrapper-land.wrapper-copo #main-land #copo-practice-areas .practice-areas-rows .copo-practice-areas-button {
+          text-align: center; } }
+      /* line 70, ../../resources/assets/sass/landing/layout/sections/copo/_copo-practice-areas.scss */
+      #wrapper-land.wrapper-copo #main-land #copo-practice-areas .practice-areas-rows .copo-practice-areas-button:hover {
+        color: #FFFFFF; }
 
 /* line 4, ../../resources/assets/sass/landing/layout/sections/copo/_copo-services.scss */
 #wrapper-land.wrapper-copo #main-land #copo-services .services-box {
@@ -70909,10 +70961,19 @@ ul.drop-opt-create, ul.drop-opt-md {
   /* line 18, ../../resources/assets/sass/landing/themes/innpulsa/_innpulsa-main.scss */
   #wrapper-land.wrapper-innpulsa #main-land #partners-land {
     padding-bottom: 0; }
-  /* line 26, ../../resources/assets/sass/landing/themes/innpulsa/_innpulsa-main.scss */
+  /* line 25, ../../resources/assets/sass/landing/themes/innpulsa/_innpulsa-main.scss */
+  #wrapper-land.wrapper-innpulsa #footer-land .footer-legal {
+    border-top-color: #596a96; }
+  /* line 29, ../../resources/assets/sass/landing/themes/innpulsa/_innpulsa-main.scss */
+  #wrapper-land.wrapper-innpulsa #footer-land .footer-sitemap-legal {
+    background-color: #47547a; }
+    /* line 34, ../../resources/assets/sass/landing/themes/innpulsa/_innpulsa-main.scss */
+    #wrapper-land.wrapper-innpulsa #footer-land .footer-sitemap-legal .footer-site-map .footer-site-map-nav > li:first-child {
+      border-bottom-color: #596a96; }
+  /* line 43, ../../resources/assets/sass/landing/themes/innpulsa/_innpulsa-main.scss */
   #wrapper-land.wrapper-innpulsa #footer-land .copyright-social-footer .list-social-footer > li {
     padding-right: 0 !important; }
-  /* line 37, ../../resources/assets/sass/landing/themes/innpulsa/_innpulsa-main.scss */
+  /* line 54, ../../resources/assets/sass/landing/themes/innpulsa/_innpulsa-main.scss */
   #wrapper-land.wrapper-innpulsa #main-land {
     /**
     * =========================
@@ -71076,9 +71137,12 @@ ul.drop-opt-create, ul.drop-opt-md {
   /* line 24, ../../resources/assets/sass/landing/themes/copo/_copo-main.scss */
   #wrapper-land.wrapper-copo #footer-land .copyright-social-footer {
     background-color: #222222; }
-  @media only screen and (min-width: 75.0625em) {
-    /* line 50, ../../resources/assets/sass/landing/themes/copo/_copo-main.scss */
-    #wrapper-land.wrapper-copo #main-land #copo-practice-areas, #wrapper-land.wrapper-copo #main-land #copo-services, #wrapper-land.wrapper-copo #main-land #copo-testimonial, #wrapper-land.wrapper-copo #main-land #copo-study-cases {
-      padding: 2.5rem 0; } }
+  /* line 50, ../../resources/assets/sass/landing/themes/copo/_copo-main.scss */
+  #wrapper-land.wrapper-copo #main-land #copo-services, #wrapper-land.wrapper-copo #main-land #copo-testimonial, #wrapper-land.wrapper-copo #main-land #copo-study-cases {
+    padding: 2.5rem 0; }
+    @media only screen and (min-width: 0) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.063em) and (max-width: 61.25em), only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em), only screen and (min-width: 75.0625em) and (max-width: 90em) {
+      /* line 50, ../../resources/assets/sass/landing/themes/copo/_copo-main.scss */
+      #wrapper-land.wrapper-copo #main-land #copo-services, #wrapper-land.wrapper-copo #main-land #copo-testimonial, #wrapper-land.wrapper-copo #main-land #copo-study-cases {
+        padding: 0; } }
 
 /*# sourceMappingURL=landing.css.map */

@@ -1,5 +1,5 @@
 // resources/assets/js/stores/paginator.js
-import Immutable, { List } from 'immutable';
+import Immutable, { Map, List } from 'immutable';
 import {
     createPaginator as createPaginate,
     composables as composablesPaginate,
@@ -56,6 +56,7 @@ function actionCreators(id) {
             return dispatch(pageActions.setFilter(state, value || undefined));
         },
         loadByStates: (states, time = 0) => (dispatch) => {
+
             dispatch(pageActions.resetResults([]));
 
             if(time) {

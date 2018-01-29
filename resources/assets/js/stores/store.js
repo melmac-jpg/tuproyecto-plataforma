@@ -5,6 +5,8 @@ import { composeWithDevTools } from 'redux-devtools-extension/developmentOnly';
 import thunkMiddleware from 'redux-thunk';
 import apiMiddleware from '../middleware/api';
 import { initializeStore, middleware as paginateMiddleware } from '@orange-marmalade/paginate-this';
+import { mapValues } from 'lodash';
+import Immutable from 'immutable';
 
 // compose
 const composeEnhancers = composeWithDevTools({});
@@ -18,9 +20,25 @@ if( process.env.NODE_ENV !== 'production' && typeof window !== 'undefined' ) {
 const mainMiddleware = midds => applyMiddleware.apply(null, midds);
 
 let useStore = null;
+// export function recipeToImmutable() {
+//     mapValues(preloadedState, (obj, key) => {
+//         if( key.indexOf('recipe') === 0 ) {
+//             return Immutable.fromJS(obj);
+//         }
+//         return obj;
+//     });
+// }
+
 export function attachReducers(newReducers = {}) {
-    console.log( 'COMPROBAR STORE::', useStore );
+    const unsubscribe = useStore.subscribe(() => {
+        initializeStore(useStore);
+        // console.log( 'LISTENER STATE::', useStore.getState() );
+        // immutableRecipe(useStore.getState());
+    });
+
     useStore.attachReducers(newReducers);
+
+    unsubscribe();
 }
 
 // reducers

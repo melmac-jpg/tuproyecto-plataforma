@@ -192,7 +192,12 @@ class ConvocatoriaController extends Controller {
 
 			// Validate apply
 			$query = RegistroConvocatoria::query();
-			$query->where('codigo_usuario', $user->codigo_usuario);
+			if(!is_null($user->identificacion_usuario)){
+				$query->join('seguridad.usuario', 'registro_convocatoria.codigo_usuario', '=', 'usuario.codigo_usuario');
+				$query->where('identificacion_usuario', $user->identificacion_usuario);
+			}else{
+				$query->where('codigo_usuario', $user->codigo_usuario);
+			}
 			$query->where('codigo_convocatoria', $program->codigo_convocatoria);
 			$query->orderBy('codigo_registro_convocatoria', 'desc');
 			$register = $query->first();
@@ -200,17 +205,17 @@ class ConvocatoriaController extends Controller {
 			if($register instanceof RegistroConvocatoria)
 			{
 				if(!$program->permanente_convocatoria) {
-					return response()->json(['success' => true, 'applied' => true, 'nombre_usuario' => $user->nombre_usuario]);
+					return response()->json(['success' => true, 'message' => trans('tuproyecto.programs.postregister', ['project' => $user->nombre_usuario]), 'applied' => true, 'nombre_usuario' => $user->nombre_usuario]);
 				}
 
 				if(is_null($program->tiempo_espera_nueva_aplicacion) || $program->tiempo_espera_nueva_aplicacion <= 0) {
-					return response()->json(['success' => true, 'applied' => true, 'nombre_usuario' => $user->nombre_usuario]);
+					return response()->json(['success' => true, 'message' => trans('tuproyecto.programs.postregister', ['project' => $user->nombre_usuario]), 'applied' => true, 'nombre_usuario' => $user->nombre_usuario]);
 				}
 
 				// Valid days next apply
 		        $next = date('Y-m-d', strtotime("+$program->tiempo_espera_nueva_aplicacion day", strtotime($register->fecha_registro_convocatoria)));
 		        if( $next > date('Y-m-d') ) {
-					return response()->json(['success' => true, 'applied' => true, 'nombre_usuario' => $user->nombre_usuario]);
+                    return response()->json(['success' => true, 'message' => trans('tuproyecto.programs.postregisterapply', ['project' => $user->nombre_usuario, 'next' => $next]), 'applied' => true]);
 		        }
 			}
 			return response()->json(['success' => true, 'applied' => false, 'url_nickname' => $user->nickname_usuario]);

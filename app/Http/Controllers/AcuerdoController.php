@@ -105,9 +105,7 @@ class AcuerdoController extends Controller
 						$userAgreement = new UsuarioAcuerdo();
 						$userAgreement->codigo_acuerdo_compra = $purchaseAgreement->codigo_acuerdo_compra;
 						$userAgreement->codigo_estado = Estado::getState('active');
-						$userAgreement->nombre_usuario_acuerdo = $user_agreement['nombre_usuario_acuerdo'];
-						$userAgreement->cargo_usuario_acuerdo = $user_agreement['cargo_usuario_acuerdo'];
-						$userAgreement->correo_usuario_acuerdo = $user_agreement['correo_usuario_acuerdo'];
+						$userAgreement->codigo_grupo_usuario = $user_agreement['codigo_grupo_usuario'];
 						$userAgreement->save();
 					}
 
@@ -273,13 +271,16 @@ class AcuerdoController extends Controller
 				foreach ($users as $user_agreement) {
 
 					if(!isset($user_agreement['codigo_usuario_acuerdo'])){
+
+						$userAgreement = UsuarioAcuerdo::where('codigo_grupo_usuario', $user_agreement['codigo_grupo_usuario'])->where('codigo_acuerdo_compra', $purchaseAgreement->codigo_acuerdo_compra)->first();
+						if(!$userAgreement instanceof UsuarioAcuerdo){
+							$userAgreement = new UsuarioAcuerdo();
+						}
+
 						// Insert User Agreement
-						$userAgreement = new UsuarioAcuerdo();
 						$userAgreement->codigo_acuerdo_compra = $purchaseAgreement->codigo_acuerdo_compra;
 						$userAgreement->codigo_estado = Estado::getState('active');
-						$userAgreement->nombre_usuario_acuerdo = $user_agreement['nombre_usuario_acuerdo'];
-						$userAgreement->cargo_usuario_acuerdo = $user_agreement['cargo_usuario_acuerdo'];
-						$userAgreement->correo_usuario_acuerdo = $user_agreement['correo_usuario_acuerdo'];
+						$userAgreement->codigo_grupo_usuario = $user_agreement['codigo_grupo_usuario'];
 						$userAgreement->save();
 
 						$arUsers[] = $userAgreement->codigo_usuario_acuerdo;

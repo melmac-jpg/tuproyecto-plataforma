@@ -10,6 +10,3 @@ export { default as event, recipeShallowEvents } from './event';
 export { recipeShallowCourse } from './course';
 export { default as forum, recipeShallowForums } from './forum';
 export { default as channel } from './channel';
-// export { default as discussion } from './discussion';
-// export { recipeDiscussionsArticle } from './discussion-article';
-// export { recipeDiscussionsWall } from './discussion-wall';

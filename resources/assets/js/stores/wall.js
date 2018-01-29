@@ -32,17 +32,44 @@ export const actionTypes = {
     UNSUBSCRIBE_CHANNEL_FAILURE: '@@wall/UNSUBSCRIBE_CHANNEL_FAILURE'
 };
 
+// ----------------
+// function helpers
+// ----------------
+// build discussion recipes for evevry entry wall
+const buildRecipes = (entries) => {
+    let injectDiscussions = {};
+    entries.forEach(entry => {
+        if(
+            entry.codigoModulo &&
+            entry.codigoRecursoModulo &&
+            namedDiscussion(entry.codigoModulo)
+        ) {
+            const nameDiscussion = `${listIdDiscussion}_${namedDiscussion(entry.codigoModulo)}_${entry.codigoRecursoModulo}`;
+
+            injectDiscussions[nameDiscussion] = discussionFactory({
+                listId: nameDiscussion,
+                locator: state => { console.log( state ); return state[nameDiscussion] || Map() }
+            });
+        }
+    });
+
+    // attach recipes to store root reducer
+    if( Object.keys(injectDiscussions).length ) {
+       attachReducers(injectDiscussions);
+    }
+}
+
 // -----------------------------------
 // functions for consume resources api
 // -----------------------------------
 let cancelFecth = null;
-const { ENTRIES_REQUEST, ENTRIES_SUCCESS, ENTRIES_FAILURE } = actionTypes;
 /**
  * fetch data to consume the api of wall entries
  * @param data Object
  * @param params Object
  * @return action Object
  */
+const { ENTRIES_REQUEST, ENTRIES_SUCCESS, ENTRIES_FAILURE } = actionTypes;
 const fetchEntries = (data = {}, params = {}) => {
     const { csrftoken, ...restData } = data;
 
@@ -59,14 +86,14 @@ const fetchEntries = (data = {}, params = {}) => {
             }
         }
     }
-};
-const { CREATE_ENTRY_REQUEST, CREATE_ENTRY_SUCCESS, CREATE_ENTRY_FAILURE } = actionTypes;
+}
 /**
  * store new entry to the server
  * @param data Object
  * @param params Object
  * @return action Object
  */
+const { CREATE_ENTRY_REQUEST, CREATE_ENTRY_SUCCESS, CREATE_ENTRY_FAILURE } = actionTypes;
 const createEntry = (data = {}, params = {}) => {
     const { csrftoken, endpoint, ...restData } = data;
 
@@ -81,7 +108,7 @@ const createEntry = (data = {}, params = {}) => {
             }
         }
     }
-};
+}
 
 const { SUBSCRIBE_CHANNEL_REQUEST, SUBSCRIBE_CHANNEL_SUCCESS, SUBSCRIBE_CHANNEL_FAILURE } = actionTypes;
 const subscribeChannel = (data={}, params = {}) => {
@@ -98,7 +125,7 @@ const subscribeChannel = (data={}, params = {}) => {
             }
         }
     }
-};
+}
 const { UNSUBSCRIBE_CHANNEL_REQUEST, UNSUBSCRIBE_CHANNEL_SUCCESS, UNSUBSCRIBE_CHANNEL_FAILURE } = actionTypes;
 const unsubscribeChannel = (data={}, params = {}) => {
     const { csrftoken, ...restData } = data;
@@ -140,6 +167,9 @@ export const actionCreators = {
 
             // attach new entries to previous results
             dispatch(pageActions.attachEntries(resp.data.items));
+
+            // create the discussion recipes reducer
+            buildRecipes(resp.data.items);
 
             return {
                 data: {
@@ -226,53 +256,8 @@ export const recipeEntries = createPaginator({
         pageSize: 20
     }
 });
-
-// reducer entry wall
-const buildRecipes = (action) => {
-    const { type, data } = action;
-    let injectReducers = {};
-
-    if(type === actionTypes.ENTRIES_SUCCESS) {
-        data.items.forEach(entry => {
-            if(
-                entry.codigoModulo &&
-                entry.codigoRecursoModulo &&
-                namedDiscussion(entry.codigoModulo)
-            ) {
-                const nameDiscussion = `${listIdDiscussion}_${namedDiscussion(entry.codigoModulo)}_${entry.codigoRecursoModulo}`;
-
-                injectReducers[nameDiscussion] = discussionFactory({
-                    listId: nameDiscussion,
-                    locator: state => state[nameDiscussion] || Map()
-                });
-            }
-        });
-    }
-
-    if(type === actionTypes.CREATE_ENTRY_SUCCESS) {
-        if(
-            data.codigoModulo &&
-            data.codigoRecursoModulo &&
-            namedDiscussion(data.codigoModulo)
-        ) {
-            const nameDiscussion = `${listIdDiscussion}_${namedDiscussion(data.codigoModulo)}_${data.codigoRecursoModulo}`;
-
-            injectReducers[nameDiscussion] = discussionFactory({
-                listId: nameDiscussion,
-                locator: state => state[nameDiscussion] || Map()
-            });
-        }
-    }
-
-    // attach recipes to store root reducer
-    if( Object.keys(injectReducers).length ) {
-       attachReducers(injectReducers);
-    }
-}
 export default function reducer(state = initialState, action) {
     const { type, payload, error, data } = action;
-
-    buildRecipes(action);
 
     // switch(type) {
     //     case actionTypes.ENTRIES_SUCCESS:

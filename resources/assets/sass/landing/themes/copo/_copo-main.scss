@@ -47,9 +47,11 @@
 		@extend %copo-study-cases !optional;
 		@extend %copo-contact !optional;
 
-		#copo-practice-areas, #copo-services, #copo-testimonial, #copo-study-cases {
-			@media #{$xlarge-up} {
-				padding: rem-calc(40 0);
+		#copo-services, #copo-testimonial, #copo-study-cases {
+			padding: rem-calc(40 0);
+
+			@media #{$mobile-only}, #{$small-only}, #{$tablet-only}, #{$medium-only}, #{$large-only}, #{$xlarge-only} {
+				padding: rem-calc(0);
 			}
 		}
 	}

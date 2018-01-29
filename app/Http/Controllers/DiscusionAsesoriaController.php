@@ -10,7 +10,7 @@ use App\Http\Controllers\Controller;
 use TuProyecto;
 use DB, Log, Auth, Lang, App;
 
-use App\Discusion, App\DiscusionAsesoria, App\Estado, App\DiscusionInstitucion, App\RegistroSesion, App\Comentario, App\ComentarioDiscusion, App\Asesoria;
+use App\Discusion, App\DiscusionAsesoria, App\Estado, App\DiscusionInstitucion, App\RegistroSesion, App\Comentario, App\ComentarioDiscusion, App\Asesoria, App\Modulo;
 
 class DiscusionAsesoriaController extends Controller
 {
@@ -84,6 +84,8 @@ class DiscusionAsesoriaController extends Controller
                     $discussion->fill($data);
                     $discussion->codigo_estado = Estado::getState('active');
                     $discussion->codigo_usuario = Auth::user()->codigo_usuario;
+                    $discussion->codigo_modulo = Modulo::getModule('mentoring');
+                    $discussion->fecha_discucion = date('Y-m-d H:m:s');
                     $discussion->save();
 
                     // Discussion Advice

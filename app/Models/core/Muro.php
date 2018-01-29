@@ -88,6 +88,7 @@ class Muro extends Model {
         $query = Muro::query();
 		$query->select('muro.*', 'usuario.*', DB::raw("COALESCE(usuario.imagen_usuario, '') as imagen_usuario"), 'muro.codigo_usuario as owner', 'usuariom.nickname_usuario as nickname_reference', 'nombre_ciudad', 'nombre_pais', 'nombre_especialidad', 'nombre_nivel_educacion',
 			DB::raw("usuario.nombre_usuario as nombre_usuario"), DB::raw("usuariom.nombre_usuario as nombre_reference"),
+			DB::raw("COALESCE(muro.codigo_recurso_modulo, muro.codigo_muro) as codigo_recurso_modulo"),
 			DB::raw("COALESCE(evento.nombre_evento, foro.titulo_foro, blog.nombre_contenido, '') as titulo_muro"),
 			DB::raw("COALESCE(evento.descripcion_evento, foro.descripcion_foro, blog.resumen_contenido, '') as texto_contenido_muro"),
 			DB::raw("COALESCE(evento.fecha_evento, foro.fecha_apertura_foro, blog.fecha_contenido) as fecha_contenido_muro"),
@@ -107,7 +108,7 @@ class Muro extends Model {
 				END ) AS tags_contenido"),
 			DB::raw("
 				(CASE
-					WHEN blog.codigo_contenido IS NOT NULL THEN blog.contador_comentario
+					WHEN blog.codigo_contenido IS NOT NULL THEN contenido_institucion.contador_comentario
 					WHEN foro.codigo_foro IS NOT NULL THEN foro.contador_comentario
 					ELSE muro.contador_comentario
 				END ) AS contador_comentario")
@@ -227,6 +228,7 @@ class Muro extends Model {
    		$query = Muro::query();
         $query->select('muro.*', 'usuario.*', DB::raw("COALESCE(usuario.imagen_usuario, '') as imagen_usuario"), 'muro.codigo_usuario as owner', 'usuariom.nickname_usuario as nickname_reference', 'nombre_ciudad', 'nombre_pais', 'nombre_especialidad', 'nombre_nivel_educacion',
 			DB::raw("usuario.nombre_usuario as nombre_usuario"), DB::raw("usuariom.nombre_usuario as nombre_reference"),
+			DB::raw("COALESCE(muro.codigo_recurso_modulo, muro.codigo_muro) as codigo_recurso_modulo"),
 			DB::raw("COALESCE(evento.nombre_evento, foro.titulo_foro, blog.nombre_contenido, '') as titulo_muro"),
 			DB::raw("COALESCE(evento.descripcion_evento, foro.descripcion_foro, blog.resumen_contenido, '') as texto_contenido_muro"),
 			DB::raw("COALESCE(evento.fecha_evento, foro.fecha_apertura_foro, blog.fecha_contenido) as fecha_contenido_muro"),
@@ -242,9 +244,14 @@ class Muro extends Model {
 						SELECT STRING_AGG(texto_tag::text, ',') FROM core.tag JOIN core.tag_foro ON tag.codigo_tag = tag_foro.codigo_tag
 						WHERE foro.codigo_foro = tag_foro.codigo_foro
 					)
-				ELSE null
-			END )
-			AS tags_contenido")
+					ELSE null
+				END ) AS tags_contenido"),
+			DB::raw("
+				(CASE
+					WHEN blog.codigo_contenido IS NOT NULL THEN contenido_institucion.contador_comentario
+					WHEN foro.codigo_foro IS NOT NULL THEN foro.contador_comentario
+					ELSE muro.contador_comentario
+				END ) AS contador_comentario")
 		);
 		$query->join('seguridad.usuario', 'muro.codigo_usuario', '=', 'usuario.codigo_usuario');
 

@@ -60,6 +60,29 @@ const fetchDiscussions = (types, endpoint) => (data = {}, params = {}) => {
     }
 };
 
+// const { CREATE_ENTRY_REQUEST, CREATE_ENTRY_SUCCESS, CREATE_ENTRY_FAILURE } = actionTypes;
+// /**
+//  * store new entry to the server
+//  * @param data Object
+//  * @param params Object
+//  * @return action Object
+//  */
+// const createDiscussion = (types, endpoint) => (data = {}, params = {}) => {
+//     const { csrftoken, ...restData } = data;
+
+//     return {
+//         [CALL_API]: {
+//             types: [CREATE_ENTRY_REQUEST, CREATE_ENTRY_SUCCESS, CREATE_ENTRY_FAILURE],
+//             endpoint: typeof endpoint === 'function' ? endpoint({ ...params }) : endpoint,
+//             data: restData,
+//             meta: {
+//                 method:'post',
+//                 csrftoken
+//             }
+//         }
+//     }
+// };
+
 // ---------------
 // action creators
 // ---------------

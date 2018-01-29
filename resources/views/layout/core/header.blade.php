@@ -39,7 +39,7 @@
 										<a href="{{ URL::route('login') }}" class="button small radius inst-secondary-outline" data-reveal-id="modal-login">Iniciar Sesión</a>
 									</li>
 									<li class="no-warp">
-										<a href="{{ URL::route('register') }}" class="button small radius sky-blue">{{ transtp('register') }}</a>
+										<a href="{{ URL::route('register') }}" class="button small radius sky-blue">{{ transtp('register.principalbutton') }}</a>
 									</li>
 								</ul>
 							</li>

@@ -56,7 +56,7 @@ app || (app = {});
 			};
 
 			this.$modalBase = $('#modal-base-tp');
-			this.$modalBaseMaterial = $('#modal-base-material');
+			this.$modalBaseMaterial = $('#modal-base-message-tp');
 
 			var _this = this;
 			this.render = _.wrap(this.render, function(render) {

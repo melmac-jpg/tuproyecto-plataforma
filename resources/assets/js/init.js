@@ -1709,6 +1709,7 @@ var app = app || {};
                             return {
                                 q: params.term,
                                 page: params.page,
+                                list: $(this).data('list'),
                                 dep: $(this).data('department'),
                                 department: $($(this).data('val')).find(":selected").val()
                             };
