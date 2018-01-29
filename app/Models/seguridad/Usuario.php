@@ -431,9 +431,6 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 				throw new \Exception($user->errors);
 			}
 
-			throw new \Exception( 'Manejando desde store OK PASO ISVALID' );
-
-
 			// User
 			$user->fill($data);
 			$user->codigo_estado = Estado::getState('confirm');
