@@ -80,12 +80,15 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 
 		$validator = Validator::make($data, $rules);
 		if ($validator->passes()) {
-            // Valid lower mails
-            $user = $this->getUserMail($data['correo_electronico']);
-            if($user instanceof Usuario) {
-                $this->errors = trans('validation.unique', ['attribute' => $data['correo_electronico']]);
-                return false;
-            }
+			if(isset($data['correo_electronico']) && !empty($data['correo_electronico'])) 
+			{
+	            // Valid lower mails
+	            $user = $this->getUserMail($data['correo_electronico']);
+	            if($user instanceof Usuario) {
+	                $this->errors = trans('validation.unique', ['attribute' => $data['correo_electronico']]);
+	                return false;
+	            }
+           	}
             return true;
 		}
 		$this->errors = $validator->errors();
