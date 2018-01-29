@@ -422,13 +422,14 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 	{	
 		try
 		{
-			throw new \Exception( 'Manejando desde store OK' );
-
 			$user = new Usuario;
 			// Basic data validate
 			if (!$user->isValid($data)) {
 				throw new \Exception($user->errors);
 			}
+
+			throw new \Exception( 'Manejando desde store OK PASO ISVALID' );
+
 
 			// User
 			$user->fill($data);
