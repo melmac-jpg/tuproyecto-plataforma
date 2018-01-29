@@ -55,7 +55,7 @@ class DiscusionController extends Controller
      */
     public function store(Request $request)
     {
-        // if ($request->ajax()) {
+        if ($request->ajax()) {
             $data = $request->all();
             $discussion = new Discusion;
             if ($discussion->isValid($data)) {
@@ -201,13 +201,11 @@ class DiscusionController extends Controller
 
                     $resourceDiscussion->codigo_discucion = $discussion->codigo_discucion;
                     $resourceDiscussion->codigo_estado = Estado::getState('active');
-                    $resourceDiscussion->save();
-
-                    dd('TODO OK');
+                    $resourceDiscussion->save();                   
 
                     // Prepare response
-                    // $response = Discusion::buildDiscussion(Discusion::getDataDiscussion($discussion->codigo_discucion));
-                    // $response->success = true;
+                    $response = Discusion::buildResults(Discusion::getDataDiscussion($discussion->codigo_discucion));
+                    $response->success = true;
 
                     // Commit Transaction
                     DB::commit();
@@ -219,7 +217,7 @@ class DiscusionController extends Controller
                 }
             }
             return response()->json(['success' => false, 'errors' => $discussion->errors]);
-        // }
+        }
         abort(404);
     }
 
