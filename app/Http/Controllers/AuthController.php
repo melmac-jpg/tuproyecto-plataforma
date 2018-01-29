@@ -170,8 +170,9 @@ class AuthController extends Controller {
 		if(!$credential instanceof Credencial) {
           	// Get user
 			$user = Usuario::getUserMail(isset($data['correo_electronico']) ? $data['correo_electronico']: '');
-			return 'TODO OK';
 			if(!$user instanceof Usuario) {
+				return 'TODO OK -> Por no existe';
+
         		$user = Usuario::store($data);
 				// Different state depending on whether the mail is empty && valid requiere validation confirm email
 				if(empty($user->correo_electronico) && RegistroSesion::getConfirmEmail()) {
