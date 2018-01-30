@@ -8,6 +8,12 @@ export default function select(paginator) {
         stale: paginator.get('stale')
     });
 
+    const tabulateList = () => ({
+        results: paginator.get('results').toJS(),
+        isLoading: paginator.get('isLoading'),
+        isAdding: paginator.get('isAdding')
+    })
+
     const filterData = () => ({
         isLoading: paginator.get('isLoading'),
         stale: paginator.get('stale'),
@@ -18,6 +24,7 @@ export default function select(paginator) {
 
     return {
         tabulateByState,
+        tabulateList,
         filterData
     }
 }

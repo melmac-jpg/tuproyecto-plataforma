@@ -2,6 +2,8 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
+import { bindActionCreators } from 'redux';
+import { actionCreators } from '../../../stores/discussion';
 import Misc, { strToNickname } from '../../../helpers/misc';
 import { thumbs } from '../../../helpers/states';
 import laroute from '../../../helpers/laroute';
@@ -17,8 +19,22 @@ class EditorPublishComment extends Component {
         this.handleSubmit = this.handleSubmit.bind(this);
     }
 
-    handleSubmit(e) {
+    handleSubmit(e, formData = {}) {
         e.preventDefault();
+
+        const { storeDiscussion, contentType, contentCod } = this.props;
+        const textNode = this.nodeForm.querySelector('#texto_discucion');
+
+        if(contentType && contentCod) {
+            formData['codigo_modulo'] = contentType;
+            formData['codigo_recurso_modulo'] = contentCod;
+        }
+
+        storeDiscussion(null, formData).then(resp => {
+            if(resp.success) {
+                textNode.value = '';
+            }
+        });
     }
 
     render() {
@@ -33,7 +49,7 @@ class EditorPublishComment extends Component {
                         </a>
                     </li>
                     <li>
-                        <Form onSubmit={this.handleSubmit} id={id} className="form-discussion-comment">
+                        <Form onSubmit={this.handleSubmit} id={id} className="form-discussion-comment" formRef={node => { this.nodeForm = node; }}>
                             <ul className="inline-list-grid align-bottom">
                                 <li>
                                     <textarea name="texto_discucion" id="texto_discucion" cols={cols} rows={rows} className="materialize-textarea validate" placeholder={placeholder} required autoFocus={autoFocus} />
@@ -57,7 +73,11 @@ EditorPublishComment.propTypes = {
     autoFocus: PropTypes.bool,
     placeholder: PropTypes.string,
     nameButton: PropTypes.string,
-    ownerData: PropTypes.object.isRequired
+    storeDiscussion: PropTypes.func.isRequired,
+    ownerData: PropTypes.object.isRequired,
+    listId: PropTypes.string.isRequired,
+    contentType: PropTypes.number,
+    contentCod: PropTypes.number
 };
 
 EditorPublishComment.defaultProps = {
@@ -65,11 +85,16 @@ EditorPublishComment.defaultProps = {
     cols: 50,
     autoFocus: true,
     placeholder: 'Escribe tu comentario',
-    nameButton: 'Comentar'
+    nameButton: 'Comentar',
+    listId: ''
 };
 
 const mapStateToProps = state => ({
     ownerData: state.session.user
 });
 
-export default connect(mapStateToProps)(EditorPublishComment)
+const mapDispatchToProps = (dispatch, ownProps) => bindActionCreators({
+    storeDiscussion: actionCreators(ownProps).storeDiscussion
+}, dispatch);
+
+export default connect(mapStateToProps, mapDispatchToProps)(EditorPublishComment)

@@ -4,7 +4,6 @@ import { CALL_API, CancelToken } from '../middleware/api';
 import createPaginator, { composables } from './paginator';
 import { getModule } from '../helpers/states';
 import { getPaginator } from '@orange-marmalade/paginate-this';
-import Immutable, { Map } from 'immutable';
 
 const initialState = {};
 
@@ -31,11 +30,14 @@ export function namedDiscussion(modType) {
 export const actionTypes = {
     DISCUSSIONS_REQUEST: '@@discussion/DISCUSSIONS_REQUEST',
     DISCUSSIONS_SUCCESS: '@@discussion/DISCUSSIONS_SUCCESS',
-    DISCUSSIONS_FAILURE: '@@discussion/DISCUSSIONS_FAILURE'
+    DISCUSSIONS_FAILURE: '@@discussion/DISCUSSIONS_FAILURE',
+    CREATE_DISCUSSION_REQUEST: '@@discussion/CREATE_DISCUSSION_REQUEST',
+    CREATE_DISCUSSION_SUCCESS: '@@discussion/CREATE_DISCUSSION_SUCCESS',
+    CREATE_DISCUSSION_FAILURE: '@@discussion/CREATE_DISCUSSION_FAILURE'
 };
 
 // -----------------------------------
-// functions for consume api resources
+// functions to consume api resources
 // -----------------------------------
 let cancelFecth = null;
 /**
@@ -60,30 +62,28 @@ const fetchDiscussions = (types, endpoint) => (data = {}, params = {}) => {
             }
         }
     }
-};
+}
+/**
+ * store new entry to the server
+ * @param data Object
+ * @param params Object
+ * @return action Object
+ */
+const createDiscussion = (types, endpoint) => (data = {}, params = {}) => {
+    const { csrftoken, ...restData } = data;
 
-// const { CREATE_ENTRY_REQUEST, CREATE_ENTRY_SUCCESS, CREATE_ENTRY_FAILURE } = actionTypes;
-// /**
-//  * store new entry to the server
-//  * @param data Object
-//  * @param params Object
-//  * @return action Object
-//  */
-// const createDiscussion = (types, endpoint) => (data = {}, params = {}) => {
-//     const { csrftoken, ...restData } = data;
-
-//     return {
-//         [CALL_API]: {
-//             types: [CREATE_ENTRY_REQUEST, CREATE_ENTRY_SUCCESS, CREATE_ENTRY_FAILURE],
-//             endpoint: typeof endpoint === 'function' ? endpoint({ ...params }) : endpoint,
-//             data: restData,
-//             meta: {
-//                 method:'post',
-//                 csrftoken
-//             }
-//         }
-//     }
-// };
+    return {
+        [CALL_API]: {
+            types,
+            endpoint: typeof endpoint === 'function' ? endpoint({ ...params }) : endpoint,
+            data: restData,
+            meta: {
+                method: 'post',
+                csrftoken
+            }
+        }
+    }
+}
 
 // ---------------
 // action creators
@@ -116,7 +116,7 @@ export function actionCreators(config) {
             if(typeof locator === 'function') {
                 recipe = locator.call(null, getState());
             }else {
-                recipe = getState().discussion[listId];
+                recipe = getState()[listId] || getState().discussion[listId];
             }
 
             const fetchData = fetchDiscussions([
@@ -153,6 +153,29 @@ export function actionCreators(config) {
             if(typeof cancelFecth === 'function' && time) cancelFecth('Operation canceled by the user in filtering discussions.');
 
             return dispatch(pageActions.loadByStates(states, time));
+        },
+        storeDiscussion: (nameForm, data = {}) => (dispatch, getState) => {
+            const { form, session } = getState();
+            let endpoint = '';
+
+            const storeData = createDiscussion([
+                resolve(actionTypes.CREATE_DISCUSSION_REQUEST),
+                resolve(actionTypes.CREATE_DISCUSSION_SUCCESS),
+                resolve(actionTypes.CREATE_DISCUSSION_FAILURE)
+            ], params => laroute.route('discusion.store', params));
+
+            const promise = dispatch(storeData({
+                'csrftoken': session.csrftoken,
+                '_token': session.csrftoken,
+                ...(form[nameForm] || {}),
+                ...data
+            }));
+
+            dispatch(pageActions.addingItem());
+            return promise.then(resp => {
+                // buildRecipes(resp.data);
+                return dispatch(pageActions.addItem(resp.data, 'start'))
+            });
         }
     };
 }

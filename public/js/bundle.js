@@ -124185,12 +124185,12 @@ module.exports={
 	"NODE_ENV": "development",
 	"TEST": true,
 	"port": 3001,
-	"host": "http://localhost",
+	"host": "http://tuproyecto.com",
 	"db": {
 		"name": "tuproyecto",
 		"host": "localhost",
-		"username": "",
-		"password": ""
+		"username": "tuproyecto",
+		"password": "mongoTupr0y3ct0"
 	},
 	"session": {
 		"secret": "TuProyecto",
@@ -124564,7 +124564,7 @@ window.onload = function () {
 };
 
 }).call(this,require('_process'))
-},{"../config":502,"./init-app":558,"./routers/reactroutes":566,"./stores/store":580,"_process":247,"immutable":217,"lodash":234,"react":470,"react-dom":268,"react-redux":406,"react-router-config":412,"react-router-dom":426}],505:[function(require,module,exports){
+},{"../config":502,"./init-app":559,"./routers/reactroutes":567,"./stores/store":581,"_process":247,"immutable":217,"lodash":234,"react":470,"react-dom":268,"react-redux":406,"react-router-config":412,"react-router-dom":426}],505:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -124751,7 +124751,7 @@ AccountDropdown.defaultProps = {
 exports.default = AccountDropdown;
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../helpers/misc":556,"../helpers/states":557,"prop-types":252,"react":470}],506:[function(require,module,exports){
+},{"../helpers/misc":557,"../helpers/states":558,"prop-types":252,"react":470}],506:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -125181,7 +125181,7 @@ BaseEditor.defaultProps = {
 exports.default = BaseEditor;
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../../helpers/misc.js":556,"bootstrap-sass/assets/javascripts/bootstrap/dropdown.js":88,"bootstrap-sass/assets/javascripts/bootstrap/modal.js":89,"bootstrap-sass/assets/javascripts/bootstrap/tooltip.js":90,"prop-types":252,"react":470,"react-summernote":440,"react-summernote/lang/summernote-es-ES.js":441,"summernote/dist/summernote.js":492}],508:[function(require,module,exports){
+},{"../../helpers/misc.js":557,"bootstrap-sass/assets/javascripts/bootstrap/dropdown.js":88,"bootstrap-sass/assets/javascripts/bootstrap/modal.js":89,"bootstrap-sass/assets/javascripts/bootstrap/tooltip.js":90,"prop-types":252,"react":470,"react-summernote":440,"react-summernote/lang/summernote-es-ES.js":441,"summernote/dist/summernote.js":492}],508:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -125472,7 +125472,7 @@ FilterData.defaultProps = {
 
 exports.default = (0, _reactRouterDom.withRouter)((0, _filterData2.default)(FilterData));
 
-},{"../../helpers/misc":556,"../decorators/filterData":514,"./form":509,"prop-types":252,"qs":255,"react":470,"react-router-dom":426}],509:[function(require,module,exports){
+},{"../../helpers/misc":557,"../decorators/filterData":514,"./form":509,"prop-types":252,"qs":255,"react":470,"react-router-dom":426}],509:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -125586,7 +125586,9 @@ var Form = function (_Component) {
 
 
             this.setState(_extends({}, fields), function () {
-                store.dispatch(_form.actionCreators.fillFormData(_defineProperty({}, _this2.formEl.id, _this2.state)));
+                if (_this2.formEl.id) {
+                    store.dispatch(_form.actionCreators.fillFormData(_defineProperty({}, _this2.formEl.id, _this2.state)));
+                }
             });
         }
     }, {
@@ -125687,7 +125689,7 @@ Form.defaultProps = {
 exports.default = Form;
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../../helpers/misc":556,"../../stores/form":573,"prop-types":252,"react":470}],510:[function(require,module,exports){
+},{"../../helpers/misc":557,"../../stores/form":574,"prop-types":252,"react":470}],510:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -126153,7 +126155,7 @@ TagsAutosuggest.defaultProps = {
 
 exports.default = TagsAutosuggest;
 
-},{"../../helpers/laroute":555,"../../helpers/misc":556,"axios":52,"prop-types":252,"react":470,"react-autosuggest":260,"react-tagsinput":442}],513:[function(require,module,exports){
+},{"../../helpers/laroute":556,"../../helpers/misc":557,"axios":52,"prop-types":252,"react":470,"react-autosuggest":260,"react-tagsinput":442}],513:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -126303,6 +126305,14 @@ function select(paginator) {
         };
     };
 
+    var tabulateList = function tabulateList() {
+        return {
+            results: paginator.get('results').toJS(),
+            isLoading: paginator.get('isLoading'),
+            isAdding: paginator.get('isAdding')
+        };
+    };
+
     var filterData = function filterData() {
         return {
             isLoading: paginator.get('isLoading'),
@@ -126315,6 +126325,7 @@ function select(paginator) {
 
     return {
         tabulateByState: tabulateByState,
+        tabulateList: tabulateList,
         filterData: filterData
     };
 }
@@ -126346,6 +126357,29 @@ function tabulateByState(WrapperList) {
 } // resources/assets/js/components/decorators/tabulateByState.js
 
 },{"./controlStateFilter":513,"./selectors":515,"@orange-marmalade/paginate-this":33}],517:[function(require,module,exports){
+'use strict';
+
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+exports.default = tabulateList;
+
+var _paginateThis = require('@orange-marmalade/paginate-this');
+
+var _selectors = require('./selectors');
+
+var _selectors2 = _interopRequireDefault(_selectors);
+
+function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
+
+// resources/assets/js/components/decorators/tabulateList.js
+function tabulateList(Component) {
+    return _paginateThis.decorators.decorate(Component, function (props) {
+        return (0, _selectors2.default)(props.paginator).tabulateList();
+    });
+}
+
+},{"./selectors":515,"@orange-marmalade/paginate-this":33}],518:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -126457,7 +126491,7 @@ var DiscussionCommentItem = function DiscussionCommentItem() {
 
 exports.default = DiscussionCommentItem;
 
-},{"../../helpers/misc":556,"../../helpers/states":557,"moment":236,"react":470}],518:[function(require,module,exports){
+},{"../../helpers/misc":557,"../../helpers/states":558,"moment":236,"react":470}],519:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -126660,7 +126694,7 @@ var mapStateToProps = function mapStateToProps(state) {
 
 exports.default = (0, _reactRedux.connect)(mapStateToProps)(_paginateThis.decorators.withRecordProps(DiscussionItem));
 
-},{"../../helpers/laroute":555,"../../helpers/misc":556,"../../helpers/states":557,"./discussion-comment-item":517,"./form/editor-publish-comment":520,"@orange-marmalade/paginate-this":33,"moment":236,"prop-types":252,"react":470,"react-redux":406}],519:[function(require,module,exports){
+},{"../../helpers/laroute":556,"../../helpers/misc":557,"../../helpers/states":558,"./discussion-comment-item":518,"./form/editor-publish-comment":521,"@orange-marmalade/paginate-this":33,"moment":236,"prop-types":252,"react":470,"react-redux":406}],520:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -126683,7 +126717,9 @@ var _redux = require('redux');
 
 var _discussion = require('../../stores/discussion');
 
-var _paginateThis = require('@orange-marmalade/paginate-this');
+var _tabulateList = require('../decorators/tabulateList');
+
+var _tabulateList2 = _interopRequireDefault(_tabulateList);
 
 var _initApp = require('../../init-app');
 
@@ -126833,19 +126869,21 @@ var DiscussionList = function (_Component) {
                 isAdding = _props4.isAdding,
                 pageActions = _props4.pageActions,
                 results = _props4.results,
-                props = _objectWithoutProperties(_props4, ['formId', 'className', 'listId', 'isLoading', 'isAdding', 'pageActions', 'results']);
+                contentType = _props4.contentType,
+                contentCod = _props4.contentCod,
+                props = _objectWithoutProperties(_props4, ['formId', 'className', 'listId', 'isLoading', 'isAdding', 'pageActions', 'results', 'contentType', 'contentCod']);
 
             return _react2.default.createElement(
                 'div',
                 { className: 'discussion-wrapper ' + className },
-                _react2.default.createElement(_editorPublishComment2.default, { id: formId }),
+                _react2.default.createElement(_editorPublishComment2.default, { listId: listId, id: formId, contentType: contentType, contentCod: contentCod }),
                 _react2.default.createElement(
                     'section',
                     { className: 'discussion-posts-list' },
                     !isLoading && !isAdding && _react2.default.createElement(_noResults2.default, { hasResults: !!this.state.ids.length, message: 'No hay comentarios' }),
                     isAdding && renderPreload(1),
                     this.state.ids.map(renderDiscussions(listId)),
-                    isLoading && renderPreload(3)
+                    isLoading && renderPreload(1)
                 )
             );
         }
@@ -126881,7 +126919,6 @@ DiscussionList.defaultProps = {
 
 var mapStateToProps = function mapStateToProps(state, ownProps) {
     return {
-        isAdding: state.discussion[ownProps.listId] ? state.discussion[ownProps.listId].get('isAdding') : ownProps.isAdding,
         ownerData: state.session.user
     };
 };
@@ -126890,9 +126927,9 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch, ownProps) {
     return (0, _redux.bindActionCreators)((0, _discussion.actionCreators)(ownProps), dispatch);
 };
 
-exports.default = (0, _reactRedux.connect)(mapStateToProps, mapDispatchToProps)(_paginateThis.decorators.tabulate(DiscussionList));
+exports.default = (0, _reactRedux.connect)(mapStateToProps, mapDispatchToProps)((0, _tabulateList2.default)(DiscussionList));
 
-},{"../../helpers/states":557,"../../init-app":558,"../../stores/discussion":570,"../containers/form":509,"../load-more-bound":521,"../no-results":522,"../preload":527,"./discussion-item":518,"./form/editor-publish-comment":520,"@orange-marmalade/paginate-this":33,"humps":216,"lodash":234,"prop-types":252,"react":470,"react-redux":406,"redux":484}],520:[function(require,module,exports){
+},{"../../helpers/states":558,"../../init-app":559,"../../stores/discussion":571,"../containers/form":509,"../decorators/tabulateList":517,"../load-more-bound":522,"../no-results":523,"../preload":528,"./discussion-item":519,"./form/editor-publish-comment":521,"humps":216,"lodash":234,"prop-types":252,"react":470,"react-redux":406,"redux":484}],521:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -126910,6 +126947,10 @@ var _propTypes = require('prop-types');
 var _propTypes2 = _interopRequireDefault(_propTypes);
 
 var _reactRedux = require('react-redux');
+
+var _redux = require('redux');
+
+var _discussion = require('../../../stores/discussion');
 
 var _misc = require('../../../helpers/misc');
 
@@ -126953,19 +126994,41 @@ var EditorPublishComment = function (_Component) {
     _createClass(EditorPublishComment, [{
         key: 'handleSubmit',
         value: function handleSubmit(e) {
+            var formData = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
+
             e.preventDefault();
+
+            var _props = this.props,
+                storeDiscussion = _props.storeDiscussion,
+                contentType = _props.contentType,
+                contentCod = _props.contentCod;
+
+            var textNode = this.nodeForm.querySelector('#texto_discucion');
+
+            if (contentType && contentCod) {
+                formData['codigo_modulo'] = contentType;
+                formData['codigo_recurso_modulo'] = contentCod;
+            }
+
+            storeDiscussion(null, formData).then(function (resp) {
+                if (resp.success) {
+                    textNode.value = '';
+                }
+            });
         }
     }, {
         key: 'render',
         value: function render() {
-            var _props = this.props,
-                id = _props.id,
-                rows = _props.rows,
-                cols = _props.cols,
-                autoFocus = _props.autoFocus,
-                placeholder = _props.placeholder,
-                nameButton = _props.nameButton,
-                ownerData = _props.ownerData;
+            var _this2 = this;
+
+            var _props2 = this.props,
+                id = _props2.id,
+                rows = _props2.rows,
+                cols = _props2.cols,
+                autoFocus = _props2.autoFocus,
+                placeholder = _props2.placeholder,
+                nameButton = _props2.nameButton,
+                ownerData = _props2.ownerData;
 
 
             return _react2.default.createElement(
@@ -126990,7 +127053,9 @@ var EditorPublishComment = function (_Component) {
                         null,
                         _react2.default.createElement(
                             _form2.default,
-                            { onSubmit: this.handleSubmit, id: id, className: 'form-discussion-comment' },
+                            { onSubmit: this.handleSubmit, id: id, className: 'form-discussion-comment', formRef: function formRef(node) {
+                                    _this2.nodeForm = node;
+                                } },
                             _react2.default.createElement(
                                 'ul',
                                 { className: 'inline-list-grid align-bottom' },
@@ -127026,7 +127091,11 @@ EditorPublishComment.propTypes = {
     autoFocus: _propTypes2.default.bool,
     placeholder: _propTypes2.default.string,
     nameButton: _propTypes2.default.string,
-    ownerData: _propTypes2.default.object.isRequired
+    storeDiscussion: _propTypes2.default.func.isRequired,
+    ownerData: _propTypes2.default.object.isRequired,
+    listId: _propTypes2.default.string.isRequired,
+    contentType: _propTypes2.default.number,
+    contentCod: _propTypes2.default.number
 };
 
 EditorPublishComment.defaultProps = {
@@ -127034,7 +127103,8 @@ EditorPublishComment.defaultProps = {
     cols: 50,
     autoFocus: true,
     placeholder: 'Escribe tu comentario',
-    nameButton: 'Comentar'
+    nameButton: 'Comentar',
+    listId: ''
 };
 
 var mapStateToProps = function mapStateToProps(state) {
@@ -127043,9 +127113,15 @@ var mapStateToProps = function mapStateToProps(state) {
     };
 };
 
-exports.default = (0, _reactRedux.connect)(mapStateToProps)(EditorPublishComment);
+var mapDispatchToProps = function mapDispatchToProps(dispatch, ownProps) {
+    return (0, _redux.bindActionCreators)({
+        storeDiscussion: (0, _discussion.actionCreators)(ownProps).storeDiscussion
+    }, dispatch);
+};
 
-},{"../../../helpers/laroute":555,"../../../helpers/misc":556,"../../../helpers/states":557,"../../containers/form":509,"prop-types":252,"react":470,"react-redux":406}],521:[function(require,module,exports){
+exports.default = (0, _reactRedux.connect)(mapStateToProps, mapDispatchToProps)(EditorPublishComment);
+
+},{"../../../helpers/laroute":556,"../../../helpers/misc":557,"../../../helpers/states":558,"../../../stores/discussion":571,"../../containers/form":509,"prop-types":252,"react":470,"react-redux":406,"redux":484}],522:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -127158,7 +127234,7 @@ var styles = {
 
 exports.default = _paginateThis.decorators.paginate(LoadMoreBound);
 
-},{"@orange-marmalade/paginate-this":33,"prop-types":252,"react":470}],522:[function(require,module,exports){
+},{"@orange-marmalade/paginate-this":33,"prop-types":252,"react":470}],523:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -127204,7 +127280,7 @@ NoResults.defaultProps = {
 
 exports.default = NoResults;
 
-},{"prop-types":252,"react":470}],523:[function(require,module,exports){
+},{"prop-types":252,"react":470}],524:[function(require,module,exports){
 "use strict";
 
 Object.defineProperty(exports, "__esModule", {
@@ -127287,7 +127363,7 @@ var BillingData = function BillingData(_ref) {
 }; // resources/assets/components/payment/billing-data.js
 exports.default = BillingData;
 
-},{"react":470}],524:[function(require,module,exports){
+},{"react":470}],525:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -127462,7 +127538,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch) {
 exports.default = (0, _reactRedux.connect)(mapStateToProps, mapDispatchToProps)(PaymentForm);
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../../../helpers/misc.js":556,"../../../stores/payment":578,"../../containers/form":509,"./billing-data":523,"./payment-mode":525,"prop-types":252,"react":470,"react-redux":406,"react-router-dom":426,"redux":484}],525:[function(require,module,exports){
+},{"../../../helpers/misc.js":557,"../../../stores/payment":579,"../../containers/form":509,"./billing-data":524,"./payment-mode":526,"prop-types":252,"react":470,"react-redux":406,"react-router-dom":426,"redux":484}],526:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -127611,7 +127687,7 @@ var PaymentMode = function PaymentMode(_ref) {
 
 exports.default = PaymentMode;
 
-},{"../../../helpers/states":557,"react":470,"react-router-dom":426}],526:[function(require,module,exports){
+},{"../../../helpers/states":558,"react":470,"react-router-dom":426}],527:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -127733,7 +127809,7 @@ var mapStateToProps = function mapStateToProps(state) {
 
 exports.default = (0, _reactRedux.connect)(mapStateToProps)(PaymentDetail);
 
-},{"prop-types":252,"react":470,"react-redux":406}],527:[function(require,module,exports){
+},{"prop-types":252,"react":470,"react-redux":406}],528:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -127865,7 +127941,7 @@ Preload.defaultProps = {
 exports.default = Preload;
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"prop-types":252,"react":470}],528:[function(require,module,exports){
+},{"prop-types":252,"react":470}],529:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -127903,7 +127979,7 @@ var SimpleEditor = function SimpleEditor(_ref) {
 
 exports.default = SimpleEditor;
 
-},{"./containers/base-editor":507,"react":470}],529:[function(require,module,exports){
+},{"./containers/base-editor":507,"react":470}],530:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -127964,7 +128040,7 @@ ActiveAccount.defaultProps = {
 
 exports.default = ActiveAccount;
 
-},{"../../helpers/laroute":555,"../../init-app":558,"prop-types":252,"react":470}],530:[function(require,module,exports){
+},{"../../helpers/laroute":556,"../../init-app":559,"prop-types":252,"react":470}],531:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -128196,7 +128272,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch) {
 exports.default = (0, _reactRouterDom.withRouter)((0, _reactRedux.connect)(null, mapDispatchToProps)((0, _tabulateByState2.default)(ArticlesSection)));
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../../helpers/laroute":555,"../../helpers/misc":556,"../../helpers/states":557,"../../init-app":558,"../../stores/article":567,"../decorators/tabulateByState":516,"../no-results":522,"../preload":527,"lodash":234,"prop-types":252,"react":470,"react-no-ssr":396,"react-redux":406,"react-router-dom":426,"redux":484}],531:[function(require,module,exports){
+},{"../../helpers/laroute":556,"../../helpers/misc":557,"../../helpers/states":558,"../../init-app":559,"../../stores/article":568,"../decorators/tabulateByState":516,"../no-results":523,"../preload":528,"lodash":234,"prop-types":252,"react":470,"react-no-ssr":396,"react-redux":406,"react-router-dom":426,"redux":484}],532:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -128372,7 +128448,7 @@ var mapStateToProps = function mapStateToProps(state) {
 exports.default = (0, _reactRouterDom.withRouter)((0, _reactRedux.connect)(mapStateToProps)(ChannelsFilter));
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../containers/item-nav-link":511,"lodash":234,"prop-types":252,"react":470,"react-redux":406,"react-router-dom":426}],532:[function(require,module,exports){
+},{"../containers/item-nav-link":511,"lodash":234,"prop-types":252,"react":470,"react-redux":406,"react-router-dom":426}],533:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -128591,7 +128667,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch) {
 
 exports.default = (0, _reactRouterDom.withRouter)((0, _reactRedux.connect)(null, mapDispatchToProps)((0, _tabulateByState2.default)(CoursesSection)));
 
-},{"../../helpers/laroute":555,"../../helpers/misc":556,"../../helpers/states":557,"../../init-app":558,"../../stores/course":569,"../decorators/tabulateByState":516,"../no-results":522,"../preload":527,"lodash":234,"prop-types":252,"react":470,"react-no-ssr":396,"react-redux":406,"react-router-dom":426,"redux":484}],533:[function(require,module,exports){
+},{"../../helpers/laroute":556,"../../helpers/misc":557,"../../helpers/states":558,"../../init-app":559,"../../stores/course":570,"../decorators/tabulateByState":516,"../no-results":523,"../preload":528,"lodash":234,"prop-types":252,"react":470,"react-no-ssr":396,"react-redux":406,"react-router-dom":426,"redux":484}],534:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -128842,7 +128918,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch) {
 
 exports.default = (0, _reactRouterDom.withRouter)((0, _reactRedux.connect)(null, mapDispatchToProps)((0, _tabulateByState2.default)(EventsSection)));
 
-},{"../../helpers/laroute":555,"../../helpers/misc":556,"../../helpers/states":557,"../../init-app":558,"../../stores/event":572,"../decorators/tabulateByState":516,"../no-results":522,"../preload":527,"lodash":234,"moment":236,"prop-types":252,"react":470,"react-no-ssr":396,"react-redux":406,"react-router-dom":426,"redux":484}],534:[function(require,module,exports){
+},{"../../helpers/laroute":556,"../../helpers/misc":557,"../../helpers/states":558,"../../init-app":559,"../../stores/event":573,"../decorators/tabulateByState":516,"../no-results":523,"../preload":528,"lodash":234,"moment":236,"prop-types":252,"react":470,"react-no-ssr":396,"react-redux":406,"react-router-dom":426,"redux":484}],535:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -129126,7 +129202,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch) {
 exports.default = (0, _reactRouterDom.withRouter)((0, _reactRedux.connect)(null, mapDispatchToProps)((0, _tabulateByState2.default)(ForumsSection)));
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../../helpers/laroute":555,"../../helpers/misc":556,"../../helpers/states":557,"../../init-app":558,"../../stores/forum":574,"../decorators/tabulateByState":516,"../no-results":522,"../preload":527,"lodash":234,"moment":236,"prop-types":252,"react":470,"react-no-ssr":396,"react-redux":406,"react-router-dom":426,"redux":484}],535:[function(require,module,exports){
+},{"../../helpers/laroute":556,"../../helpers/misc":557,"../../helpers/states":558,"../../init-app":559,"../../stores/forum":575,"../decorators/tabulateByState":516,"../no-results":523,"../preload":528,"lodash":234,"moment":236,"prop-types":252,"react":470,"react-no-ssr":396,"react-redux":406,"react-router-dom":426,"redux":484}],536:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -129232,7 +129308,7 @@ var mapStateToProps = function mapStateToProps(state) {
 
 exports.default = (0, _reactRedux.connect)(mapStateToProps)(ProfileCompletedInfo);
 
-},{"../../helpers/laroute":555,"../../helpers/misc":556,"react":470,"react-redux":406}],536:[function(require,module,exports){
+},{"../../helpers/laroute":556,"../../helpers/misc":557,"react":470,"react-redux":406}],537:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -129311,7 +129387,7 @@ var ArticleEntry = function ArticleEntry(_ref) {
 
 exports.default = ArticleEntry;
 
-},{"../../helpers/laroute":555,"../../helpers/misc":556,"react":470}],537:[function(require,module,exports){
+},{"../../helpers/laroute":556,"../../helpers/misc":557,"react":470}],538:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -129545,7 +129621,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch) {
 
 exports.default = (0, _reactRedux.connect)(mapStateToProps, mapDispatchToProps)(ButtonPublishing);
 
-},{"../../helpers/misc":556,"../../helpers/states":557,"../../stores/wall":581,"axios":52,"prop-types":252,"react":470,"react-redux":406,"react-router-dom":426,"redux":484}],538:[function(require,module,exports){
+},{"../../helpers/misc":557,"../../helpers/states":558,"../../stores/wall":582,"axios":52,"prop-types":252,"react":470,"react-redux":406,"react-router-dom":426,"redux":484}],539:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -129764,7 +129840,7 @@ Entry.defaultProps = {
 
 exports.default = _paginateThis.decorators.withRecordProps(Entry);
 
-},{"../../helpers/misc":556,"../../helpers/states":557,"../../stores/discussion":570,"../discussion/discussion-list":519,"./article-entry":536,"./event-entry":539,"./forum-entry":548,"./post-entry":549,"./user-entry-top":551,"@orange-marmalade/paginate-this":33,"prop-types":252,"react":470}],539:[function(require,module,exports){
+},{"../../helpers/misc":557,"../../helpers/states":558,"../../stores/discussion":571,"../discussion/discussion-list":520,"./article-entry":537,"./event-entry":540,"./forum-entry":549,"./post-entry":550,"./user-entry-top":552,"@orange-marmalade/paginate-this":33,"prop-types":252,"react":470}],540:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -129856,7 +129932,7 @@ var EventEntry = function EventEntry(_ref) {
 
 exports.default = EventEntry;
 
-},{"../../helpers/laroute":555,"../../helpers/misc":556,"moment":236,"react":470}],540:[function(require,module,exports){
+},{"../../helpers/laroute":556,"../../helpers/misc":557,"moment":236,"react":470}],541:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -129934,7 +130010,7 @@ var ChoosePublishing = function ChoosePublishing(_ref) {
 // app components
 exports.default = ChoosePublishing;
 
-},{"../../containers/item-check-link":510,"prop-types":252,"react":470,"react-router-dom":426}],541:[function(require,module,exports){
+},{"../../containers/item-check-link":510,"prop-types":252,"react":470,"react-router-dom":426}],542:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -130044,7 +130120,7 @@ var FilterContent = function FilterContent(_ref) {
 
 exports.default = FilterContent;
 
-},{"../../../helpers/states":557,"../../containers/filter-data":508,"react":470}],542:[function(require,module,exports){
+},{"../../../helpers/states":558,"../../containers/filter-data":508,"react":470}],543:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -130345,7 +130421,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch) {
 
 exports.default = (0, _reactRedux.connect)(mapStateToProps, mapDispatchToProps)(FormEvent);
 
-},{"../../../helpers/laroute":555,"../../../helpers/misc":556,"../../../stores/wall":581,"../../simple-editor":528,"./form-publish":545,"prop-types":252,"react":470,"react-no-ssr":396,"react-redux":406,"redux":484}],543:[function(require,module,exports){
+},{"../../../helpers/laroute":556,"../../../helpers/misc":557,"../../../stores/wall":582,"../../simple-editor":529,"./form-publish":546,"prop-types":252,"react":470,"react-no-ssr":396,"react-redux":406,"redux":484}],544:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -130594,7 +130670,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch) {
 
 exports.default = (0, _reactRedux.connect)(mapStateToProps, mapDispatchToProps)(FormForum);
 
-},{"../../../helpers/laroute":555,"../../../helpers/misc":556,"../../../stores/wall":581,"../../containers/tags-autosuggest":512,"../../simple-editor":528,"./form-publish":545,"prop-types":252,"react":470,"react-no-ssr":396,"react-redux":406,"redux":484}],544:[function(require,module,exports){
+},{"../../../helpers/laroute":556,"../../../helpers/misc":557,"../../../stores/wall":582,"../../containers/tags-autosuggest":512,"../../simple-editor":529,"./form-publish":546,"prop-types":252,"react":470,"react-no-ssr":396,"react-redux":406,"redux":484}],545:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -130786,7 +130862,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch) {
 
 exports.default = (0, _reactRedux.connect)(mapStateToProps, mapDispatchToProps)(FormPost);
 
-},{"../../../helpers/misc":556,"../../../stores/wall":581,"./form-publish":545,"prop-types":252,"react":470,"react-redux":406,"redux":484}],545:[function(require,module,exports){
+},{"../../../helpers/misc":557,"../../../stores/wall":582,"./form-publish":546,"prop-types":252,"react":470,"react-redux":406,"redux":484}],546:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -131068,7 +131144,7 @@ FormPublish.contextTypes = {
 exports.default = FormPublish;
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../../../init-app":558,"../../containers/form":509,"./top-form-publish":547,"prop-types":252,"react":470}],546:[function(require,module,exports){
+},{"../../../init-app":559,"../../containers/form":509,"./top-form-publish":548,"prop-types":252,"react":470}],547:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -131213,7 +131289,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch) {
 
 exports.default = (0, _reactRedux.connect)(mapStateToProps, mapDispatchToProps)(FormSubscribeChannel);
 
-},{"../../../helpers/misc":556,"../../../stores/wall":581,"../../containers/form":509,"prop-types":252,"react":470,"react-redux":406,"redux":484}],547:[function(require,module,exports){
+},{"../../../helpers/misc":557,"../../../stores/wall":582,"../../containers/form":509,"prop-types":252,"react":470,"react-redux":406,"redux":484}],548:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -131369,7 +131445,7 @@ var styles = {
 exports.default = (0, _reactRedux.connect)(mapStateToProps)(TopFormPublish);
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../../../helpers/misc":556,"prop-types":252,"react":470,"react-redux":406}],548:[function(require,module,exports){
+},{"../../../helpers/misc":557,"prop-types":252,"react":470,"react-redux":406}],549:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -131453,7 +131529,7 @@ var ForumEntry = function ForumEntry(_ref) {
 
 exports.default = ForumEntry;
 
-},{"../../helpers/laroute":555,"../../helpers/misc":556,"react":470}],549:[function(require,module,exports){
+},{"../../helpers/laroute":556,"../../helpers/misc":557,"react":470}],550:[function(require,module,exports){
 "use strict";
 
 Object.defineProperty(exports, "__esModule", {
@@ -131492,7 +131568,7 @@ var PostEntry = function PostEntry(_ref) {
 
 exports.default = PostEntry;
 
-},{"react":470}],550:[function(require,module,exports){
+},{"react":470}],551:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -131671,7 +131747,7 @@ var mapStateToProps = function mapStateToProps(state) {
 
 exports.default = (0, _reactRedux.connect)(mapStateToProps)(Publishing);
 
-},{"./button-publishing":537,"./form/choose-publishing":540,"./form/form-event":542,"./form/form-forum":543,"./form/form-post":544,"./form/form-subscribe-channel":546,"prop-types":252,"react":470,"react-redux":406,"react-router-dom":426}],551:[function(require,module,exports){
+},{"./button-publishing":538,"./form/choose-publishing":541,"./form/form-event":543,"./form/form-forum":544,"./form/form-post":545,"./form/form-subscribe-channel":547,"prop-types":252,"react":470,"react-redux":406,"react-router-dom":426}],552:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -131775,7 +131851,7 @@ UserEntryTop.defaultProps = {
 
 exports.default = UserEntryTop;
 
-},{"../../helpers/misc":556,"../../helpers/states":557,"../account-dropdown":505,"prop-types":252,"react":470}],552:[function(require,module,exports){
+},{"../../helpers/misc":557,"../../helpers/states":558,"../account-dropdown":505,"prop-types":252,"react":470}],553:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -132043,13 +132119,13 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch) {
 
 exports.default = (0, _reactRouterDom.withRouter)((0, _reactRedux.connect)(mapStateToProps, mapDispatchToProps)(_paginateThis.decorators.tabulate(WallEntries)));
 
-},{"../../helpers/states":557,"../../init-app":558,"../../stores/wall":581,"../load-more-bound":521,"../no-results":522,"../preload":527,"./entry":538,"./publishing":550,"@orange-marmalade/paginate-this":33,"lodash":234,"prop-types":252,"react":470,"react-no-ssr":396,"react-redux":406,"react-router-dom":426,"redux":484}],553:[function(require,module,exports){
+},{"../../helpers/states":558,"../../init-app":559,"../../stores/wall":582,"../load-more-bound":522,"../no-results":523,"../preload":528,"./entry":539,"./publishing":551,"@orange-marmalade/paginate-this":33,"lodash":234,"prop-types":252,"react":470,"react-no-ssr":396,"react-redux":406,"react-router-dom":426,"redux":484}],554:[function(require,module,exports){
 module.exports={"DOMDocument":{"Shape":[{"charid":"1","path":[{"color":"#e6e6e6","colorOpacity":"1","d":"M 17.75 129.3l0 21l113.45 0l0 -21l-113.45 0","pathType":"Fill","stroke":"none"},{"color":"#e6e6e6","colorOpacity":"1","d":"M 18.25 165.8l0 9l128.45 0l0 -9l-128.45 0","pathType":"Fill","stroke":"none"},{"color":"#e6e6e6","colorOpacity":"1","d":"M 90.2 90.55q12.55 -12.55 12.55 -30.2q0 -17.6 -12.55 -30.15q-12.55 -12.55 -30.15 -12.55q-17.6 0 -30.15 12.55q-12.55 12.55 -12.55 30.15q0 17.6 12.55 30.2q12.55 12.55 30.15 12.55q17.6 0 30.15 -12.55","pathType":"Fill","stroke":"none"},{"color":"#e6e6e6","colorOpacity":"1","d":"M 315.65 101.8l0 -8.5l-195.95 0l0 8.5l195.95 0","pathType":"Fill","stroke":"none"},{"color":"#e6e6e6","colorOpacity":"1","d":"M 462.85 170.85q0 -3.25 -2.3 -5.55q-2.25 -2.3 -5.5 -2.3q-3.25 0 -5.55 2.3q-2.3 2.3 -2.3 5.55q0 3.25 2.3 5.5q2.3 2.3 5.55 2.3q3.25 0 5.5 -2.3q2.3 -2.25 2.3 -5.5","pathType":"Fill","stroke":"none"},{"color":"#e6e6e6","colorOpacity":"1","d":"M 482.3 165.8l-15.1 0l0 9l15.1 0l0 -9","pathType":"Fill","stroke":"none"},{"color":"#e6e6e6","colorOpacity":"1","d":"M 474.2 32.8l0 -14l-355 0l0 14l355 0","pathType":"Fill","stroke":"none"},{"color":"#e6e6e6","colorOpacity":"1","d":"M 563.55 170.85q0 -4.75 -3.35 -8.15q-3.4 -3.35 -8.15 -3.35q-4.75 0 -8.15 3.35q-3.35 3.4 -3.35 8.15q0 4.75 3.35 8.15q3.4 3.35 8.15 3.35q4.75 0 8.15 -3.35q3.35 -3.4 3.35 -8.15","pathType":"Fill","stroke":"none"},{"color":"#e6e6e6","colorOpacity":"1","d":"M 516.85 165.8l0 9l15.15 0l0 -9l-15.15 0","pathType":"Fill","stroke":"none"},{"color":"#e6e6e6","colorOpacity":"1","d":"M 512.85 170.85q0 -3.25 -2.3 -5.55q-2.25 -2.3 -5.5 -2.3q-3.25 0 -5.55 2.3q-2.3 2.3 -2.3 5.55q0 3.25 2.3 5.5q2.3 2.3 5.55 2.3q3.25 0 5.5 -2.3q2.3 -2.25 2.3 -5.5","pathType":"Fill","stroke":"none"},{"color":"#e6e6e6","colorOpacity":"1","d":"M 546.2 62.8l0 -8.5l-426.5 0l0 8.5l426.5 0","pathType":"Fill","stroke":"none"},{"color":"#e6e6e6","colorOpacity":"1","d":"M 546.2 82.3l0 -8.5l-426.5 0l0 8.5l426.5 0","pathType":"Fill","stroke":"none"}]},{"charid":"3","path":[{"linearGradient":{"x1":"-727.037","y1":"1045.8","x2":"1306.938","y2":"1045.8","spreadMethod":"pad","stop":[{"offset":"0","stopColor":"#e6e6e6","stopOpacity":"1"},{"offset":"25.882","stopColor":"#e6e6e6","stopOpacity":"1"},{"offset":"38.039","stopColor":"#f2f2f2","stopOpacity":"1"},{"offset":"49.804","stopColor":"#ffffff","stopOpacity":"1"},{"offset":"61.961","stopColor":"#f2f2f2","stopOpacity":"1"},{"offset":"74.118","stopColor":"#e6e6e6","stopOpacity":"1"},{"offset":"100","stopColor":"#e6e6e6","stopOpacity":"1"}]},"d":"M 1306.95 1146.15l0 -200.7l-2033.95 0l0 200.7l2033.95 0","pathType":"Fill","stroke":"none"}]},{"charid":"7","path":[{"color":"#f7f7f7","colorOpacity":"1","d":"M 1.2 764.35q-1.2 1.15 -1.2 2.8l0 195.2q0 1.65 1.2 2.85q1.15 1.15 2.8 1.15l571.95 0q1.65 0 2.85 -1.15q1.15 -1.2 1.15 -2.85l0 -195.2q0 -1.65 -1.15 -2.8q-1.2 -1.2 -2.85 -1.2l-571.95 0q-1.65 0 -2.8 1.2","pathType":"Fill","stroke":"none"}]}],"Bitmaps":[],"Sounds":[],"Text":[],"Timeline":[{"charid":"9","frameCount":"19","Frame":[{"num":"0","Command":[{"cmdType":"Place","charid":"3","objectId":"1","placeAfter":"0","transformMatrix":"1,0,0,1,-290,-1045.8"}]}]},{"charid":"10","frameCount":"1","Frame":[{"num":"0","Command":[{"cmdType":"Place","charid":"3","objectId":"1","placeAfter":"0","transformMatrix":"1,0,0,1,-289.95,-1045.8"}]}]},{"frameCount":"20","Frame":[{"num":"0","Command":[{"cmdType":"Place","charid":"1","objectId":"1","placeAfter":"0","transformMatrix":"1,0,0,1,-0.45,-0.05"},{"cmdType":"Place","charid":"9","objectId":"2","placeAfter":"1","transformMatrix":"1,0,0,1,-436.95,100"},{"cmdType":"UpdateColorTransform","objectId":"2","colorMatrix":"1,0,1,0,1,0,1,0,"},{"cmdType":"Place","charid":"7","objectId":"3","placeAfter":"2","transformMatrix":"1,0,0,0.984,0.05,-751.15"},{"cmdType":"UpdateMask","objectId":"1","maskTill":"2"}]},{"num":"1","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,-360.45,100"}]},{"num":"2","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,-283.9,100"}]},{"num":"3","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,-207.4,100"}]},{"num":"4","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,-130.85,100"}]},{"num":"5","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,-54.35,100"}]},{"num":"6","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,22.2,100"}]},{"num":"7","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,98.7,100"}]},{"num":"8","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,175.2,100"}]},{"num":"9","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,251.75,100"}]},{"num":"10","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,328.25,100"}]},{"num":"11","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,404.8,100"}]},{"num":"12","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,481.3,100"}]},{"num":"13","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,557.8,100"}]},{"num":"14","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,634.35,100"}]},{"num":"15","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,710.85,100"}]},{"num":"16","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,787.4,100"}]},{"num":"17","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,863.9,100"}]},{"num":"18","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,940.45,100"}]},{"num":"19","Command":[{"cmdType":"Remove","objectId":"2"},{"cmdType":"Place","charid":"10","objectId":"4","placeAfter":"1","transformMatrix":"1,0,0,1,1016.95,100"},{"cmdType":"UpdateColorTransform","objectId":"4","colorMatrix":"1,0,1,0,1,0,1,0,"},{"cmdType":"UpdateZOrder","objectId":"3","placeAfter":"4"},{"cmdType":"UpdateMask","objectId":"1","maskTill":"4"}]}]}]}}
 
-},{}],554:[function(require,module,exports){
+},{}],555:[function(require,module,exports){
 module.exports={"DOMDocument":{"Shape":[{"charid":"1","path":[{"color":"#f2f2f2","colorOpacity":"1","d":"M 184.4 89.4l0 -8.1l-166.1 0l0 8.1l166.1 0","pathType":"Fill","stroke":"none"},{"color":"#f2f2f2","colorOpacity":"1","d":"M 261.7 73.85l0 -11.7l-243.4 0l0 11.7l243.4 0","pathType":"Fill","stroke":"none"}]},{"charid":"3","path":[{"linearGradient":{"x1":"579.913","y1":"99.65","x2":"1794.188","y2":"99.65","spreadMethod":"pad","stop":[{"offset":"0","stopColor":"#e6e6e6","stopOpacity":"1"},{"offset":"25.882","stopColor":"#e6e6e6","stopOpacity":"1"},{"offset":"38.039","stopColor":"#f2f2f2","stopOpacity":"1"},{"offset":"49.804","stopColor":"#fbfbfb","stopOpacity":"1"},{"offset":"61.961","stopColor":"#f2f2f2","stopOpacity":"1"},{"offset":"74.118","stopColor":"#e6e6e6","stopOpacity":"1"},{"offset":"100","stopColor":"#e6e6e6","stopOpacity":"1"}]},"d":"M 1794.2 -0.7l-1214.25 0l0 200.7l1214.25 0l0 -200.7","pathType":"Fill","stroke":"none"}]}],"Bitmaps":[],"Sounds":[],"Text":[],"Timeline":[{"charid":"7","frameCount":"19","Frame":[{"num":"0","Command":[{"cmdType":"Place","charid":"3","objectId":"1","placeAfter":"0","transformMatrix":"1.467,0,0,1,-1741.15,-99.65"}]}]},{"charid":"8","frameCount":"1","Frame":[{"num":"0","Command":[{"cmdType":"Place","charid":"3","objectId":"1","placeAfter":"0","transformMatrix":"1.467,0,0,1,-1741.15,-99.65"}]}]},{"frameCount":"20","Frame":[{"num":"0","Command":[{"cmdType":"Place","charid":"1","objectId":"1","placeAfter":"0","transformMatrix":"1,0,0,1,0,-50.75"},{"cmdType":"Place","charid":"7","objectId":"2","placeAfter":"1","transformMatrix":"1,0,0,1,-610.5,25"},{"cmdType":"UpdateColorTransform","objectId":"2","colorMatrix":"1,0,1,0,1,0,1,0,"},{"cmdType":"UpdateMask","objectId":"1","maskTill":"2"}]},{"num":"1","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,-531.5,25"}]},{"num":"2","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,-452.5,25"}]},{"num":"3","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,-373.5,25"}]},{"num":"4","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,-294.5,25"}]},{"num":"5","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,-215.5,25"}]},{"num":"6","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,-136.5,25"}]},{"num":"7","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,-57.5,25"}]},{"num":"8","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,21.5,25"}]},{"num":"9","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,100.5,25"}]},{"num":"10","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,179.5,25"}]},{"num":"11","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,258.5,25"}]},{"num":"12","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,337.5,25"}]},{"num":"13","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,416.5,25"}]},{"num":"14","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,495.5,25"}]},{"num":"15","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,574.5,25"}]},{"num":"16","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,653.5,25"}]},{"num":"17","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,732.5,25"}]},{"num":"18","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,811.5,25"}]},{"num":"19","Command":[{"cmdType":"Remove","objectId":"2"},{"cmdType":"Place","charid":"8","objectId":"3","placeAfter":"1","transformMatrix":"1,0,0,1,890.5,25"},{"cmdType":"UpdateColorTransform","objectId":"3","colorMatrix":"1,0,1,0,1,0,1,0,"},{"cmdType":"UpdateMask","objectId":"1","maskTill":"3"}]}]}]}}
 
-},{}],555:[function(require,module,exports){
+},{}],556:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -132245,7 +132321,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     }
 }).call(undefined);
 
-},{}],556:[function(require,module,exports){
+},{}],557:[function(require,module,exports){
 (function (process,global){
 'use strict';
 
@@ -133764,7 +133840,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 });
 
 }).call(this,require('_process'),typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"_process":247}],557:[function(require,module,exports){
+},{"_process":247}],558:[function(require,module,exports){
 'use strict';
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -134051,7 +134127,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     }
 }).call(undefined);
 
-},{}],558:[function(require,module,exports){
+},{}],559:[function(require,module,exports){
 (function (process,global){
 'use strict';
 
@@ -135084,7 +135160,7 @@ var loadSVGItemAnimation = module.exports.loadSVGItemAnimation = function () {
 };
 
 }).call(this,require('_process'),typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../../lang/es/messages.json":590,"../libs/inputmask/dist/inputmask/inputmask.extensions.js":585,"../libs/inputmask/dist/inputmask/inputmask.numeric.extensions.js":587,"../libs/inputmask/dist/inputmask/inputmask.phone.extensions.js":588,"../libs/inputmask/dist/inputmask/jquery.inputmask.js":589,"./animated":503,"./helpers/entry-shape-preloader.json":553,"./helpers/item-shape-preloader.json":554,"./helpers/misc":556,"_process":247,"cldr-data/supplemental/likelySubtags.json":91,"cldr-data/supplemental/ordinals.json":92,"cldr-data/supplemental/plurals.json":93,"globalize/dist/globalize":193,"globalize/dist/globalize/message":196,"globalize/dist/globalize/plural":198,"moment":236,"moment/locale/es.js":235,"path":246,"select2":489,"select2/dist/js/i18n/es.js":488,"snapsvg":491,"underscore":496,"wnumb":500}],559:[function(require,module,exports){
+},{"../../lang/es/messages.json":591,"../libs/inputmask/dist/inputmask/inputmask.extensions.js":586,"../libs/inputmask/dist/inputmask/inputmask.numeric.extensions.js":588,"../libs/inputmask/dist/inputmask/inputmask.phone.extensions.js":589,"../libs/inputmask/dist/inputmask/jquery.inputmask.js":590,"./animated":503,"./helpers/entry-shape-preloader.json":554,"./helpers/item-shape-preloader.json":555,"./helpers/misc":557,"_process":247,"cldr-data/supplemental/likelySubtags.json":91,"cldr-data/supplemental/ordinals.json":92,"cldr-data/supplemental/plurals.json":93,"globalize/dist/globalize":193,"globalize/dist/globalize/message":196,"globalize/dist/globalize/plural":198,"moment":236,"moment/locale/es.js":235,"path":246,"select2":489,"select2/dist/js/i18n/es.js":488,"snapsvg":491,"underscore":496,"wnumb":500}],560:[function(require,module,exports){
 (function (process){
 'use strict';
 
@@ -135247,7 +135323,7 @@ exports.default = function (store) {
 };
 
 }).call(this,require('_process'))
-},{"_process":247,"axios":52,"humps":216}],560:[function(require,module,exports){
+},{"_process":247,"axios":52,"humps":216}],561:[function(require,module,exports){
 "use strict";
 
 Object.defineProperty(exports, "__esModule", {
@@ -135269,7 +135345,7 @@ var IndexPage = function IndexPage() {
 }; // resources/assets/js/pages/indexpage.js
 exports.default = IndexPage;
 
-},{"react":470}],561:[function(require,module,exports){
+},{"react":470}],562:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -135323,7 +135399,7 @@ var mapStateToProps = function mapStateToProps(state) {
 
 exports.default = (0, _reactRedux.connect)(mapStateToProps)(Layout);
 
-},{"../components/alertbox.js":506,"qs":255,"react":470,"react-redux":406,"react-router-config":412}],562:[function(require,module,exports){
+},{"../components/alertbox.js":506,"qs":255,"react":470,"react-redux":406,"react-router-config":412}],563:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -135370,7 +135446,7 @@ var Messaging = function Messaging() {
 
 exports.default = Messaging;
 
-},{"react":470,"react-no-ssr":396,"react-router-dom":426}],563:[function(require,module,exports){
+},{"react":470,"react-no-ssr":396,"react-router-dom":426}],564:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -135421,7 +135497,7 @@ var NotFound = function NotFound() {
 
 exports.default = NotFound;
 
-},{"react":470,"react-router-dom":426}],564:[function(require,module,exports){
+},{"react":470,"react-router-dom":426}],565:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -135492,7 +135568,7 @@ var Payment = function Payment(props) {
 
 exports.default = Payment;
 
-},{"../components/payment/form/payment-form":524,"../components/payment/payment-detail":526,"react":470}],565:[function(require,module,exports){
+},{"../components/payment/form/payment-form":525,"../components/payment/payment-detail":527,"react":470}],566:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -135595,7 +135671,7 @@ var Wall = function Wall(props) {
 // resources/assets/js/pages/wall.js
 exports.default = Wall;
 
-},{"../components/static/active-account":529,"../components/static/articles-section":530,"../components/static/channels-filter":531,"../components/static/courses-section":532,"../components/static/events-section":533,"../components/static/forum-section":534,"../components/static/profile-completed-info":535,"../components/wall/form/filter-content":541,"../components/wall/wall-entries":552,"../stores/article":567,"../stores/course":569,"../stores/event":572,"../stores/forum":574,"../stores/wall":581,"react":470}],566:[function(require,module,exports){
+},{"../components/static/active-account":530,"../components/static/articles-section":531,"../components/static/channels-filter":532,"../components/static/courses-section":533,"../components/static/events-section":534,"../components/static/forum-section":535,"../components/static/profile-completed-info":536,"../components/wall/form/filter-content":542,"../components/wall/wall-entries":553,"../stores/article":568,"../stores/course":570,"../stores/event":573,"../stores/forum":575,"../stores/wall":582,"react":470}],567:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -135655,7 +135731,7 @@ var routes = [{ component: _layout2.default,
 
 exports.default = routes;
 
-},{"../pages/indexpage":560,"../pages/layout":561,"../pages/messaging":562,"../pages/notfound":563,"../pages/payment":564,"../pages/wall":565}],567:[function(require,module,exports){
+},{"../pages/indexpage":561,"../pages/layout":562,"../pages/messaging":563,"../pages/notfound":564,"../pages/payment":565,"../pages/wall":566}],568:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -135768,7 +135844,7 @@ var recipeShallowArticles = exports.recipeShallowArticles = (0, _paginator2.defa
         // }
     } });
 
-},{"../helpers/laroute.js":555,"../middleware/api":559,"./paginator":577}],568:[function(require,module,exports){
+},{"../helpers/laroute.js":556,"../middleware/api":560,"./paginator":578}],569:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -135809,7 +135885,7 @@ function reducer() {
     return state;
 }
 
-},{"normalizr":237}],569:[function(require,module,exports){
+},{"normalizr":237}],570:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -135922,7 +135998,7 @@ var recipeShallowCourse = exports.recipeShallowCourse = (0, _paginator2.default)
         // }
     } });
 
-},{"../helpers/laroute.js":555,"../middleware/api":559,"./paginator":577}],570:[function(require,module,exports){
+},{"../helpers/laroute.js":556,"../middleware/api":560,"./paginator":578}],571:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -135950,10 +136026,6 @@ var _paginator2 = _interopRequireDefault(_paginator);
 var _states = require('../helpers/states');
 
 var _paginateThis = require('@orange-marmalade/paginate-this');
-
-var _immutable = require('immutable');
-
-var _immutable2 = _interopRequireDefault(_immutable);
 
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
@@ -135984,11 +136056,14 @@ function namedDiscussion(modType) {
 var actionTypes = exports.actionTypes = {
     DISCUSSIONS_REQUEST: '@@discussion/DISCUSSIONS_REQUEST',
     DISCUSSIONS_SUCCESS: '@@discussion/DISCUSSIONS_SUCCESS',
-    DISCUSSIONS_FAILURE: '@@discussion/DISCUSSIONS_FAILURE'
+    DISCUSSIONS_FAILURE: '@@discussion/DISCUSSIONS_FAILURE',
+    CREATE_DISCUSSION_REQUEST: '@@discussion/CREATE_DISCUSSION_REQUEST',
+    CREATE_DISCUSSION_SUCCESS: '@@discussion/CREATE_DISCUSSION_SUCCESS',
+    CREATE_DISCUSSION_FAILURE: '@@discussion/CREATE_DISCUSSION_FAILURE'
 };
 
 // -----------------------------------
-// functions for consume api resources
+// functions to consume api resources
 // -----------------------------------
 var cancelFecth = null;
 /**
@@ -136018,29 +136093,31 @@ var fetchDiscussions = function fetchDiscussions(types, endpoint) {
         });
     };
 };
+/**
+ * store new entry to the server
+ * @param data Object
+ * @param params Object
+ * @return action Object
+ */
+var createDiscussion = function createDiscussion(types, endpoint) {
+    return function () {
+        var data = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {};
+        var params = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
 
-// const { CREATE_ENTRY_REQUEST, CREATE_ENTRY_SUCCESS, CREATE_ENTRY_FAILURE } = actionTypes;
-// /**
-//  * store new entry to the server
-//  * @param data Object
-//  * @param params Object
-//  * @return action Object
-//  */
-// const createDiscussion = (types, endpoint) => (data = {}, params = {}) => {
-//     const { csrftoken, ...restData } = data;
+        var csrftoken = data.csrftoken,
+            restData = _objectWithoutProperties(data, ['csrftoken']);
 
-//     return {
-//         [CALL_API]: {
-//             types: [CREATE_ENTRY_REQUEST, CREATE_ENTRY_SUCCESS, CREATE_ENTRY_FAILURE],
-//             endpoint: typeof endpoint === 'function' ? endpoint({ ...params }) : endpoint,
-//             data: restData,
-//             meta: {
-//                 method:'post',
-//                 csrftoken
-//             }
-//         }
-//     }
-// };
+        return _defineProperty({}, _api.CALL_API, {
+            types: types,
+            endpoint: typeof endpoint === 'function' ? endpoint(_extends({}, params)) : endpoint,
+            data: restData,
+            meta: {
+                method: 'post',
+                csrftoken: csrftoken
+            }
+        });
+    };
+};
 
 // ---------------
 // action creators
@@ -136086,7 +136163,7 @@ function actionCreators(config) {
                 if (typeof locator === 'function') {
                     recipe = locator.call(null, getState());
                 } else {
-                    recipe = getState().discussion[listId];
+                    recipe = getState()[listId] || getState().discussion[listId];
                 }
 
                 var fetchData = fetchDiscussions([resolve(actionTypes.DISCUSSIONS_REQUEST), resolve(actionTypes.DISCUSSIONS_SUCCESS), resolve(actionTypes.DISCUSSIONS_FAILURE)], endpoint);
@@ -136117,6 +136194,31 @@ function actionCreators(config) {
                 if (typeof cancelFecth === 'function' && time) cancelFecth('Operation canceled by the user in filtering discussions.');
 
                 return dispatch(pageActions.loadByStates(states, time));
+            };
+        },
+        storeDiscussion: function storeDiscussion(nameForm) {
+            var data = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
+            return function (dispatch, getState) {
+                var _getState2 = getState(),
+                    form = _getState2.form,
+                    session = _getState2.session;
+
+                var endpoint = '';
+
+                var storeData = createDiscussion([resolve(actionTypes.CREATE_DISCUSSION_REQUEST), resolve(actionTypes.CREATE_DISCUSSION_SUCCESS), resolve(actionTypes.CREATE_DISCUSSION_FAILURE)], function (params) {
+                    return _laroute2.default.route('discusion.store', params);
+                });
+
+                var promise = dispatch(storeData(_extends({
+                    'csrftoken': session.csrftoken,
+                    '_token': session.csrftoken
+                }, form[nameForm] || {}, data)));
+
+                dispatch(pageActions.addingItem());
+                return promise.then(function (resp) {
+                    // buildRecipes(resp.data);
+                    return dispatch(pageActions.addItem(resp.data, 'start'));
+                });
             };
         }
     };
@@ -136156,7 +136258,7 @@ function discussionFactory() {
     }, config));
 }
 
-},{"../helpers/laroute.js":555,"../helpers/states":557,"../middleware/api":559,"./paginator":577,"@orange-marmalade/paginate-this":33,"immutable":217}],571:[function(require,module,exports){
+},{"../helpers/laroute.js":556,"../helpers/states":558,"../middleware/api":560,"./paginator":578,"@orange-marmalade/paginate-this":33}],572:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -136219,7 +136321,7 @@ function reducer() {
 	}
 }
 
-},{}],572:[function(require,module,exports){
+},{}],573:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -136355,7 +136457,7 @@ function reducer() {
     return state;
 };
 
-},{"../helpers/laroute.js":555,"../middleware/api":559,"./paginator":577}],573:[function(require,module,exports){
+},{"../helpers/laroute.js":556,"../middleware/api":560,"./paginator":578}],574:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -136399,7 +136501,7 @@ function reducer() {
 	}
 }
 
-},{}],574:[function(require,module,exports){
+},{}],575:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -136534,7 +136636,7 @@ function reducer() {
     return state;
 };
 
-},{"../helpers/laroute.js":555,"../middleware/api":559,"./paginator":577}],575:[function(require,module,exports){
+},{"../helpers/laroute.js":556,"../middleware/api":560,"./paginator":578}],576:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -136669,7 +136771,7 @@ Object.defineProperty(exports, 'discussion', {
 
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
-},{"./article":567,"./channel":568,"./course":569,"./discussion":570,"./error-message":571,"./event":572,"./form":573,"./forum":574,"./messaging":576,"./payment":578,"./session":579,"./wall":581}],576:[function(require,module,exports){
+},{"./article":568,"./channel":569,"./course":570,"./discussion":571,"./error-message":572,"./event":573,"./form":574,"./forum":575,"./messaging":577,"./payment":579,"./session":580,"./wall":582}],577:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -136694,7 +136796,7 @@ function reducer() {
 	}
 }
 
-},{"isomorphic-fetch":220}],577:[function(require,module,exports){
+},{"isomorphic-fetch":220}],578:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -136854,7 +136956,7 @@ function createPaginator(config) {
     });
 }
 
-},{"@orange-marmalade/paginate-this":33,"immutable":217}],578:[function(require,module,exports){
+},{"@orange-marmalade/paginate-this":33,"immutable":217}],579:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -137028,7 +137130,7 @@ function reducer() {
 }
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../helpers/laroute.js":555,"../helpers/misc":556,"./error-message":571,"globalize":201,"isomorphic-fetch":220,"lodash":234,"qs":255}],579:[function(require,module,exports){
+},{"../helpers/laroute.js":556,"../helpers/misc":557,"./error-message":572,"globalize":201,"isomorphic-fetch":220,"lodash":234,"qs":255}],580:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -137095,7 +137197,7 @@ function reducer() {
     }
 }
 
-},{"./wall":581}],580:[function(require,module,exports){
+},{"./wall":582}],581:[function(require,module,exports){
 (function (process){
 'use strict';
 
@@ -137173,7 +137275,7 @@ function factoryStore(preloadedState) {
 }
 
 }).call(this,require('_process'))
-},{"../middleware/api":559,"./":575,"@orange-marmalade/paginate-this":33,"_process":247,"immutable":217,"lodash":234,"redux":484,"redux-devtools-extension/developmentOnly":472,"redux-dynamic-reducer":477,"redux-thunk":478}],581:[function(require,module,exports){
+},{"../middleware/api":560,"./":576,"@orange-marmalade/paginate-this":33,"_process":247,"immutable":217,"lodash":234,"redux":484,"redux-devtools-extension/developmentOnly":472,"redux-dynamic-reducer":477,"redux-thunk":478}],582:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -137202,8 +137304,6 @@ var _discussion = require('./discussion');
 var _discussion2 = _interopRequireDefault(_discussion);
 
 var _store = require('./store');
-
-var _immutable = require('immutable');
 
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
@@ -137251,8 +137351,8 @@ var buildRecipes = function buildRecipes(entries) {
 
             injectDiscussions[nameDiscussion] = (0, _discussion2.default)({
                 listId: nameDiscussion,
-                locator: function locator(state) {
-                    return state.discussion[nameDiscussion] || (0, _immutable.Map)();
+                locator: function locator(preState) {
+                    return preState.discussion[nameDiscussion];
                 }
             });
         }
@@ -137265,7 +137365,7 @@ var buildRecipes = function buildRecipes(entries) {
 };
 
 // -----------------------------------
-// functions for consume resources api
+// functions to consume resources api
 // -----------------------------------
 var cancelFecth = null;
 /**
@@ -137516,7 +137616,7 @@ function reducer() {
     return state;
 };
 
-},{"../helpers/laroute.js":555,"../middleware/api":559,"./discussion":570,"./paginator":577,"./store":580,"immutable":217,"redux":484}],582:[function(require,module,exports){
+},{"../helpers/laroute.js":556,"../middleware/api":560,"./discussion":571,"./paginator":578,"./store":581,"redux":484}],583:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -137704,7 +137804,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     }, DependencyLib.Event.prototype = window.Event.prototype, DependencyLib;
 });
 
-},{"../global/document":583,"../global/window":584}],583:[function(require,module,exports){
+},{"../global/document":584,"../global/window":585}],584:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -137721,7 +137821,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     return document;
 }) : "object" == (typeof exports === "undefined" ? "undefined" : _typeof(exports)) && (module.exports = document);
 
-},{}],584:[function(require,module,exports){
+},{}],585:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -137738,7 +137838,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     return window;
 }) : "object" == (typeof exports === "undefined" ? "undefined" : _typeof(exports)) && (module.exports = window);
 
-},{}],585:[function(require,module,exports){
+},{}],586:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -137839,7 +137939,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     }), Inputmask;
 });
 
-},{"./dependencyLibs/inputmask.dependencyLib":582,"./inputmask":586}],586:[function(require,module,exports){
+},{"./dependencyLibs/inputmask.dependencyLib":583,"./inputmask":587}],587:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -139493,7 +139593,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     }, Inputmask;
 });
 
-},{"./dependencyLibs/inputmask.dependencyLib":582,"./global/document":583,"./global/window":584}],587:[function(require,module,exports){
+},{"./dependencyLibs/inputmask.dependencyLib":583,"./global/document":584,"./global/window":585}],588:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -139804,7 +139904,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     }), Inputmask;
 });
 
-},{"./dependencyLibs/inputmask.dependencyLib":582,"./inputmask":586}],588:[function(require,module,exports){
+},{"./dependencyLibs/inputmask.dependencyLib":583,"./inputmask":587}],589:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -139872,7 +139972,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     }), Inputmask;
 });
 
-},{"./dependencyLibs/inputmask.dependencyLib":582,"./inputmask":586}],589:[function(require,module,exports){
+},{"./dependencyLibs/inputmask.dependencyLib":583,"./inputmask":587}],590:[function(require,module,exports){
 (function (global){
 "use strict";
 
@@ -139943,7 +140043,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 });
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"./inputmask":586}],590:[function(require,module,exports){
+},{"./inputmask":587}],591:[function(require,module,exports){
 module.exports={
 	"root": {
 		"community": {

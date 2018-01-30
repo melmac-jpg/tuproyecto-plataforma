@@ -5,7 +5,6 @@ import { CALL_API, CancelToken } from '../middleware/api';
 import createPaginator, { composables } from './paginator';
 import discussionFactory, { namedDiscussion, LIST_ID as listIdDiscussion } from './discussion';
 import { attachReducers } from './store';
-import { Map } from 'immutable';
 
 const initialState = {};
 
@@ -50,7 +49,7 @@ const buildRecipes = (entries) => {
 
             injectDiscussions[nameDiscussion] = discussionFactory({
                 listId: nameDiscussion,
-                locator: state => state.discussion[nameDiscussion] || Map()
+                locator: preState => preState.discussion[nameDiscussion]
             });
         }
     });
@@ -62,7 +61,7 @@ const buildRecipes = (entries) => {
 }
 
 // -----------------------------------
-// functions for consume resources api
+// functions to consume resources api
 // -----------------------------------
 let cancelFecth = null;
 /**

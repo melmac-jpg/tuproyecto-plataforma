@@ -4,7 +4,7 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { bindActionCreators } from 'redux';
 import { actionCreators } from '../../stores/discussion';
-import { decorators, currentQuery } from '@orange-marmalade/paginate-this';
+import tabulateList from '../decorators/tabulateList';
 import { loadSVGItemAnimation } from '../../init-app';
 import { thumbs } from '../../helpers/states';
 import { range } from 'lodash';
@@ -95,11 +95,11 @@ class DiscussionList extends Component {
     }
 
     render() {
-        const { formId, className, listId, isLoading, isAdding, pageActions, results, ...props } = this.props;
+        const { formId, className, listId, isLoading, isAdding, pageActions, results, contentType, contentCod, ...props } = this.props;
 
         return(
             <div className={`discussion-wrapper ${className}`}>
-                <EditorPublishComment id={formId} />
+                <EditorPublishComment listId={listId} id={formId} contentType={contentType} contentCod={contentCod} />
                 <section className="discussion-posts-list">
                     { !isLoading &&
                         !isAdding &&
@@ -108,7 +108,7 @@ class DiscussionList extends Component {
                     {/* render discussions */}
                     { isAdding && renderPreload(1) }
                     { this.state.ids.map(renderDiscussions(listId)) }
-                    { isLoading && renderPreload(3) }
+                    { isLoading && renderPreload(1) }
                     {/*<LoadMoreBound listId={listId} isLoading={isLoading} />*/}
                 </section>
             </div>
@@ -143,10 +143,9 @@ DiscussionList.defaultProps = {
 };
 
 const mapStateToProps = (state, ownProps) => ({
-    isAdding: state.discussion[ownProps.listId] ? state.discussion[ownProps.listId].get('isAdding') : ownProps.isAdding,
     ownerData: state.session.user
 });
 
 const mapDispatchToProps = (dispatch, ownProps) => bindActionCreators(actionCreators(ownProps), dispatch);
 
-export default connect(mapStateToProps, mapDispatchToProps)(decorators.tabulate(DiscussionList))
+export default connect(mapStateToProps, mapDispatchToProps)(tabulateList(DiscussionList))
