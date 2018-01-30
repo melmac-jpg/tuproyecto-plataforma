@@ -1,10 +1,10 @@
 // resources/assets/js/stores/wall.js
 import laroute from '../helpers/laroute.js';
+import { combineReducers } from 'redux';
 import { CALL_API, CancelToken } from '../middleware/api';
 import createPaginator, { composables } from './paginator';
 import discussionFactory, { namedDiscussion, LIST_ID as listIdDiscussion } from './discussion';
 import { attachReducers } from './store';
-import { Map } from 'immutable';
 
 const initialState = {};
 
@@ -38,6 +38,7 @@ export const actionTypes = {
 // build discussion recipes for evevry entry wall
 const buildRecipes = (entries) => {
     let injectDiscussions = {};
+
     entries.forEach(entry => {
         if(
             entry.codigoModulo &&
@@ -48,19 +49,19 @@ const buildRecipes = (entries) => {
 
             injectDiscussions[nameDiscussion] = discussionFactory({
                 listId: nameDiscussion,
-                locator: state => { console.log( state ); return state[nameDiscussion] || Map() }
+                locator: preState => preState.discussion[nameDiscussion]
             });
         }
     });
 
     // attach recipes to store root reducer
     if( Object.keys(injectDiscussions).length ) {
-       attachReducers(injectDiscussions);
+       attachReducers({ 'discussion': combineReducers(injectDiscussions) });
     }
 }
 
 // -----------------------------------
-// functions for consume resources api
+// functions to consume resources api
 // -----------------------------------
 let cancelFecth = null;
 /**
@@ -202,7 +203,10 @@ export const actionCreators = {
         }));
 
         dispatch(pageActions.addingItem());
-        return promise.then( resp => dispatch(pageActions.addItem(resp.data, 'start')) );
+        return promise.then(resp => {
+            buildRecipes(resp.data);
+            return dispatch(pageActions.addItem(resp.data, 'start'))
+        });
     },
     showByChannel: (channel, time = 0) => (dispatch) => {
         if(typeof cancelFecth === 'function' && time) cancelFecth('Operation canceled by the user in filtering channel.');
