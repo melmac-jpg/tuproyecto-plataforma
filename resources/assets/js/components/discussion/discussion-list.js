@@ -53,16 +53,16 @@ class DiscussionList extends Component {
     componentWillMount() {
         const { showByContent, contentType, contentCod } = this.props;
 
-        // if(
-        //     typeof showByContent === 'function' &&
-        //     contentType &&
-        //     contentCod
-        // ) {
-        //     showByContent(decamelizeKeys({
-        //         contentType,
-        //         contentCod
-        //     }));
-        // }
+        if(
+            typeof showByContent === 'function' &&
+            contentType &&
+            contentCod
+        ) {
+            showByContent(decamelizeKeys({
+                contentType,
+                contentCod
+            }));
+        }
     }
 
     componentWillReceiveProps(nextProps) {
@@ -74,16 +74,16 @@ class DiscussionList extends Component {
             });
         }
 
-        // if(
-        //     typeof showByContent === 'function' &&
-        //     (contentType !== nextProps.contentType ||
-        //     contentCod !== nextProps.contentCod)
-        // ) {
-        //     showByContent({
-        //         content_type: nextProps.contentType,
-        //         content_cod: nextProps.contentCod
-        //     }, 100);
-        // }
+        if(
+            typeof showByContent === 'function' &&
+            (contentType !== nextProps.contentType ||
+            contentCod !== nextProps.contentCod)
+        ) {
+            showByContent({
+                content_type: nextProps.contentType,
+                content_cod: nextProps.contentCod
+            }, 100);
+        }
     }
 
     shouldComponentUpdate(nextProps) {
@@ -143,7 +143,7 @@ DiscussionList.defaultProps = {
 };
 
 const mapStateToProps = (state, ownProps) => ({
-    isAdding: state[ownProps.listId] ? state[ownProps.listId].get('isAdding') : false,
+    isAdding: state.discussion[ownProps.listId] ? state.discussion[ownProps.listId].get('isAdding') : ownProps.isAdding,
     ownerData: state.session.user
 });
 

@@ -3,6 +3,8 @@ import laroute from '../helpers/laroute.js';
 import { CALL_API, CancelToken } from '../middleware/api';
 import createPaginator, { composables } from './paginator';
 import { getModule } from '../helpers/states';
+import { getPaginator } from '@orange-marmalade/paginate-this';
+import Immutable, { Map } from 'immutable';
 
 const initialState = {};
 
@@ -114,7 +116,7 @@ export function actionCreators(config) {
             if(typeof locator === 'function') {
                 recipe = locator.call(null, getState());
             }else {
-                recipe = getState()[listId];
+                recipe = getState().discussion[listId];
             }
 
             const fetchData = fetchDiscussions([
@@ -158,6 +160,11 @@ export function actionCreators(config) {
 // --------
 // reducers
 // --------
+export function reducer(state = initialState, action) {
+    const { type, payload, error, data } = action;
+
+    return state;
+}
 export default function discussionFactory(pageConfig = {}) {
     const defaultConfig = {
         listId: LIST_ID,
@@ -173,4 +180,4 @@ export default function discussionFactory(pageConfig = {}) {
         fetch: pageActions.loadDiscussions,
         ...config
     });
-};
+}

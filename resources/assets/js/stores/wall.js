@@ -1,5 +1,6 @@
 // resources/assets/js/stores/wall.js
 import laroute from '../helpers/laroute.js';
+import { combineReducers } from 'redux';
 import { CALL_API, CancelToken } from '../middleware/api';
 import createPaginator, { composables } from './paginator';
 import discussionFactory, { namedDiscussion, LIST_ID as listIdDiscussion } from './discussion';
@@ -38,6 +39,7 @@ export const actionTypes = {
 // build discussion recipes for evevry entry wall
 const buildRecipes = (entries) => {
     let injectDiscussions = {};
+
     entries.forEach(entry => {
         if(
             entry.codigoModulo &&
@@ -48,14 +50,14 @@ const buildRecipes = (entries) => {
 
             injectDiscussions[nameDiscussion] = discussionFactory({
                 listId: nameDiscussion,
-                locator: state => { console.log( state ); return state[nameDiscussion] || Map() }
+                locator: state => state.discussion[nameDiscussion] || Map()
             });
         }
     });
 
     // attach recipes to store root reducer
     if( Object.keys(injectDiscussions).length ) {
-       attachReducers(injectDiscussions);
+       attachReducers({ 'discussion': combineReducers(injectDiscussions) });
     }
 }
 
@@ -202,7 +204,10 @@ export const actionCreators = {
         }));
 
         dispatch(pageActions.addingItem());
-        return promise.then( resp => dispatch(pageActions.addItem(resp.data, 'start')) );
+        return promise.then(resp => {
+            buildRecipes(resp.data);
+            return dispatch(pageActions.addItem(resp.data, 'start'))
+        });
     },
     showByChannel: (channel, time = 0) => (dispatch) => {
         if(typeof cancelFecth === 'function' && time) cancelFecth('Operation canceled by the user in filtering channel.');

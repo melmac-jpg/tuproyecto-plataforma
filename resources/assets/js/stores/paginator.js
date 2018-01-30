@@ -1,5 +1,5 @@
 // resources/assets/js/stores/paginator.js
-import Immutable, { Map, List } from 'immutable';
+import Immutable, { List } from 'immutable';
 import {
     createPaginator as createPaginate,
     composables as composablesPaginate,

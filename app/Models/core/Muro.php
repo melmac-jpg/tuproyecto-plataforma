@@ -110,7 +110,7 @@ class Muro extends Model {
 				(CASE
 					WHEN blog.codigo_contenido IS NOT NULL THEN contenido_institucion.contador_comentario
 					WHEN foro.codigo_foro IS NOT NULL THEN foro.contador_comentario
-					ELSE muro.contador_comentario
+					ELSE muro_institucion.contador_comentario
 				END ) AS contador_comentario")
 		);
 		$query->join('seguridad.usuario as usuario', 'muro.codigo_usuario', '=', 'usuario.codigo_usuario');

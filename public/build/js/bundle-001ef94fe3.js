@@ -2766,6 +2766,7 @@ function createPaginator(config) {
 
   return (0, _reduxResolver.resolveEach)(defaultPaginator.merge(initialSettings), _extends({}, augmentWith, (_extends2 = {}, _defineProperty(_extends2, actionTypes.EXPIRE_ALL, expire), _defineProperty(_extends2, resolve(actionTypes.INITIALIZE_PAGINATOR), initialize), _defineProperty(_extends2, resolve(actionTypes.RESET_PAGINATOR), reset(initialSettings)), _defineProperty(_extends2, resolve(actionTypes.EXPIRE_PAGINATOR), expire), _defineProperty(_extends2, resolve(actionTypes.PREVIOUS_PAGE), prev), _defineProperty(_extends2, resolve(actionTypes.NEXT_PAGE), next), _defineProperty(_extends2, resolve(actionTypes.GO_TO_PAGE), goToPage), _defineProperty(_extends2, resolve(actionTypes.SET_PAGE_SIZE), setPageSize), _defineProperty(_extends2, resolve(actionTypes.FETCH_RECORDS), fetching), _defineProperty(_extends2, resolve(actionTypes.RESULTS_UPDATED), updateResults), _defineProperty(_extends2, resolve(actionTypes.RESULTS_UPDATED_ERROR), error), _defineProperty(_extends2, resolve(actionTypes.TOGGLE_FILTER_ITEM), toggleFilterItem), _defineProperty(_extends2, resolve(actionTypes.SET_FILTER), setFilter), _defineProperty(_extends2, resolve(actionTypes.SET_FILTERS), setFilters), _defineProperty(_extends2, resolve(actionTypes.RESET_FILTERS), resetFilters), _defineProperty(_extends2, resolve(actionTypes.SORT_CHANGED), sortChanged), _defineProperty(_extends2, resolve(actionTypes.UPDATING_ITEM), updatingItem), _defineProperty(_extends2, resolve(actionTypes.UPDATE_ITEM), updateItem), _defineProperty(_extends2, resolve(actionTypes.UPDATING_ITEMS), updatingItems), _defineProperty(_extends2, resolve(actionTypes.UPDATE_ITEMS), updateItems), _defineProperty(_extends2, resolve(actionTypes.UPDATE_COMPLETE), updateComplete), _defineProperty(_extends2, resolve(actionTypes.UPDATE_FAILED), updateComplete), _defineProperty(_extends2, resolve(actionTypes.MASS_UPDATE_COMPLETE), massUpdateComplete), _defineProperty(_extends2, resolve(actionTypes.MASS_UPDATE_FAILED), massUpdateComplete), _defineProperty(_extends2, resolve(actionTypes.RESET_ITEM), resetItem), _defineProperty(_extends2, resolve(actionTypes.RESET_RESULTS), resetResults), _defineProperty(_extends2, resolve(actionTypes.REMOVING_ITEM), removingItem), _defineProperty(_extends2, resolve(actionTypes.REMOVE_ITEM), removeItem), _extends2)));
 }
+
 },{"./actions/actionTypes":10,"./lib/reduxResolver":37,"./lib/stateManagement":38,"./pageInfoTranslator":45,"immutable":217}],47:[function(require,module,exports){
 var v1 = require('./v1');
 var v4 = require('./v4');
@@ -126777,16 +126778,13 @@ var DiscussionList = function (_Component) {
                 contentType = _props.contentType,
                 contentCod = _props.contentCod;
 
-            // if(
-            //     typeof showByContent === 'function' &&
-            //     contentType &&
-            //     contentCod
-            // ) {
-            //     showByContent(decamelizeKeys({
-            //         contentType,
-            //         contentCod
-            //     }));
-            // }
+
+            if (typeof showByContent === 'function' && contentType && contentCod) {
+                showByContent((0, _humps.decamelizeKeys)({
+                    contentType: contentType,
+                    contentCod: contentCod
+                }));
+            }
         }
     }, {
         key: 'componentWillReceiveProps',
@@ -126805,16 +126803,12 @@ var DiscussionList = function (_Component) {
                 });
             }
 
-            // if(
-            //     typeof showByContent === 'function' &&
-            //     (contentType !== nextProps.contentType ||
-            //     contentCod !== nextProps.contentCod)
-            // ) {
-            //     showByContent({
-            //         content_type: nextProps.contentType,
-            //         content_cod: nextProps.contentCod
-            //     }, 100);
-            // }
+            if (typeof showByContent === 'function' && (contentType !== nextProps.contentType || contentCod !== nextProps.contentCod)) {
+                showByContent({
+                    content_type: nextProps.contentType,
+                    content_cod: nextProps.contentCod
+                }, 100);
+            }
         }
     }, {
         key: 'shouldComponentUpdate',
@@ -126887,7 +126881,7 @@ DiscussionList.defaultProps = {
 
 var mapStateToProps = function mapStateToProps(state, ownProps) {
     return {
-        isAdding: state[ownProps.listId] ? state[ownProps.listId].get('isAdding') : false,
+        isAdding: state.discussion[ownProps.listId] ? state.discussion[ownProps.listId].get('isAdding') : ownProps.isAdding,
         ownerData: state.session.user
     };
 };
@@ -135940,6 +135934,7 @@ var _extends = Object.assign || function (target) { for (var i = 1; i < argument
 
 exports.namedDiscussion = namedDiscussion;
 exports.actionCreators = actionCreators;
+exports.reducer = reducer;
 exports.default = discussionFactory;
 
 var _laroute = require('../helpers/laroute.js');
@@ -135953,6 +135948,12 @@ var _paginator = require('./paginator');
 var _paginator2 = _interopRequireDefault(_paginator);
 
 var _states = require('../helpers/states');
+
+var _paginateThis = require('@orange-marmalade/paginate-this');
+
+var _immutable = require('immutable');
+
+var _immutable2 = _interopRequireDefault(_immutable);
 
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
@@ -136085,7 +136086,7 @@ function actionCreators(config) {
                 if (typeof locator === 'function') {
                     recipe = locator.call(null, getState());
                 } else {
-                    recipe = getState()[listId];
+                    recipe = getState().discussion[listId];
                 }
 
                 var fetchData = fetchDiscussions([resolve(actionTypes.DISCUSSIONS_REQUEST), resolve(actionTypes.DISCUSSIONS_SUCCESS), resolve(actionTypes.DISCUSSIONS_FAILURE)], endpoint);
@@ -136124,6 +136125,17 @@ function actionCreators(config) {
 // --------
 // reducers
 // --------
+function reducer() {
+    var state = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : initialState;
+    var action = arguments[1];
+    var type = action.type,
+        payload = action.payload,
+        error = action.error,
+        data = action.data;
+
+
+    return state;
+}
 function discussionFactory() {
     var pageConfig = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {};
 
@@ -136142,9 +136154,9 @@ function discussionFactory() {
     return (0, _paginator2.default)(_extends({
         fetch: pageActions.loadDiscussions
     }, config));
-};
+}
 
-},{"../helpers/laroute.js":555,"../helpers/states":557,"../middleware/api":559,"./paginator":577}],571:[function(require,module,exports){
+},{"../helpers/laroute.js":555,"../helpers/states":557,"../middleware/api":559,"./paginator":577,"@orange-marmalade/paginate-this":33,"immutable":217}],571:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -136646,9 +136658,18 @@ Object.defineProperty(exports, 'channel', {
   }
 });
 
+var _discussion = require('./discussion');
+
+Object.defineProperty(exports, 'discussion', {
+  enumerable: true,
+  get: function get() {
+    return _discussion.reducer;
+  }
+});
+
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
-},{"./article":567,"./channel":568,"./course":569,"./error-message":571,"./event":572,"./form":573,"./forum":574,"./messaging":576,"./payment":578,"./session":579,"./wall":581}],576:[function(require,module,exports){
+},{"./article":567,"./channel":568,"./course":569,"./discussion":570,"./error-message":571,"./event":572,"./form":573,"./forum":574,"./messaging":576,"./payment":578,"./session":579,"./wall":581}],576:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -137081,6 +137102,7 @@ function reducer() {
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
+exports.recipesToImmutable = recipesToImmutable;
 exports.attachReducers = attachReducers;
 exports.default = factoryStore;
 
@@ -137123,27 +137145,19 @@ var mainMiddleware = function mainMiddleware(midds) {
 };
 
 var useStore = null;
-// export function recipeToImmutable() {
-//     mapValues(preloadedState, (obj, key) => {
-//         if( key.indexOf('recipe') === 0 ) {
-//             return Immutable.fromJS(obj);
-//         }
-//         return obj;
-//     });
-// }
+function recipesToImmutable(preState) {
+    return (0, _lodash.mapValues)(preState, function (obj, key) {
+        if (key.indexOf('recipe') === 0) {
+            return _immutable2.default.fromJS(obj);
+        }
+        return obj;
+    });
+}
 
 function attachReducers() {
     var newReducers = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {};
 
-    var unsubscribe = useStore.subscribe(function () {
-        (0, _paginateThis.initializeStore)(useStore);
-        // console.log( 'LISTENER STATE::', useStore.getState() );
-        // immutableRecipe(useStore.getState());
-    });
-
     useStore.attachReducers(newReducers);
-
-    unsubscribe();
 }
 
 // reducers
@@ -137174,6 +137188,8 @@ exports.default = reducer;
 var _laroute = require('../helpers/laroute.js');
 
 var _laroute2 = _interopRequireDefault(_laroute);
+
+var _redux = require('redux');
 
 var _api = require('../middleware/api');
 
@@ -137228,6 +137244,7 @@ var actionTypes = exports.actionTypes = {
 // build discussion recipes for evevry entry wall
 var buildRecipes = function buildRecipes(entries) {
     var injectDiscussions = {};
+
     entries.forEach(function (entry) {
         if (entry.codigoModulo && entry.codigoRecursoModulo && (0, _discussion.namedDiscussion)(entry.codigoModulo)) {
             var nameDiscussion = _discussion.LIST_ID + '_' + (0, _discussion.namedDiscussion)(entry.codigoModulo) + '_' + entry.codigoRecursoModulo;
@@ -137235,7 +137252,7 @@ var buildRecipes = function buildRecipes(entries) {
             injectDiscussions[nameDiscussion] = (0, _discussion2.default)({
                 listId: nameDiscussion,
                 locator: function locator(state) {
-                    console.log(state);return state[nameDiscussion] || (0, _immutable.Map)();
+                    return state.discussion[nameDiscussion] || (0, _immutable.Map)();
                 }
             });
         }
@@ -137243,7 +137260,7 @@ var buildRecipes = function buildRecipes(entries) {
 
     // attach recipes to store root reducer
     if (Object.keys(injectDiscussions).length) {
-        (0, _store.attachReducers)(injectDiscussions);
+        (0, _store.attachReducers)({ 'discussion': (0, _redux.combineReducers)(injectDiscussions) });
     }
 };
 
@@ -137420,6 +137437,7 @@ var actionCreators = {
 
             dispatch(pageActions.addingItem());
             return promise.then(function (resp) {
+                buildRecipes(resp.data);
                 return dispatch(pageActions.addItem(resp.data, 'start'));
             });
         };
@@ -137498,7 +137516,7 @@ function reducer() {
     return state;
 };
 
-},{"../helpers/laroute.js":555,"../middleware/api":559,"./discussion":570,"./paginator":577,"./store":580,"immutable":217}],582:[function(require,module,exports){
+},{"../helpers/laroute.js":555,"../middleware/api":559,"./discussion":570,"./paginator":577,"./store":580,"immutable":217,"redux":484}],582:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
