@@ -77,18 +77,18 @@ class Entry extends Component {
                     })}
                 </div>
 
-                <div className="card-action-entry">
+                {/*<div className="card-action-entry">
                     <ul className="inline-list-grid align-center">
                         <li>
                             <ul className="inline-list-items no-bullet gray-light-text text-xsm normal-text">
-                                {/*<li>
+                                <li>
                                     <a><i className="mdi mdi-thumb-up-outline mdi-18 gutter-right vcenter"></i></a>
                                     <span>546</span>
                                 </li>
                                 <li>
                                     <a><i className="mdi mdi-thumb-down-outline mdi-18 gutter-right vcenter"></i></a>
                                     <span>21</span>
-                                </li>*/}
+                                </li>
                                 <li>
                                     <a href="#" onClick={this.handleDiscussions}><i className="mdi mdi-comment-outline mdi-18 gutter-right vcenter"></i></a>
                                     <span>{typeof record.contadorComentario !== 'undefined' ? record.contadorComentario : 0}</span>
@@ -103,7 +103,7 @@ class Entry extends Component {
                             </ul>
                         </li>
                     </ul>
-                </div>
+                </div>*/}
                 { this.state.toggleDiscussion &&
                     <DiscussionList
                         listId={listIdDiscussionNamed}
