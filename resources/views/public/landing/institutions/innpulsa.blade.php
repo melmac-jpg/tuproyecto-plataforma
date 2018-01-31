@@ -13,7 +13,7 @@
 		{{-- Header --}}
 		@include('public.landing.header')
 
-<!-- banner -->
+		<!-- banner -->
 		<section id="innpulsa-banner">
 			<figure class="content-image-banner">
 				<div class="row">
