@@ -46,14 +46,14 @@ app || (app = {});
 				this.$termsPolicy.html( this.templateTermsLogin({}) );
 
 			// events handlers
-			$(this.$modalLogin).on('opened.fndtn.reveal', this.onValidateEmailLogin );
-			$(window).one('load', function () {
-				_this.onValidateEmailLogin();
+			// $(this.$modalLogin).on('opened.fndtn.reveal', this.onValidateEmailLogin );
+			// $(window).one('load', function () {
+			// 	_this.onValidateEmailLogin();
 
-                if( _.has($.fn, 'foundation') ) {
-                    $(document).foundation('abide', 'reflow');
-                }
-			})
+   //              if( _.has($.fn, 'foundation') ) {
+   //                  $(document).foundation('abide', 'reflow');
+   //              }
+			// })
 		},
 
 		/*
