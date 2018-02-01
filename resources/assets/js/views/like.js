@@ -169,17 +169,17 @@ app || (app = {});
 			}else if(this.$el.hasClass('vote-system')) {
 
 				// to render view vote system
-				this.voteView = new app.VoteView({
-					parameters: {
-						'data-srcparams': this.$el.data('srcparams')
-					}
-				});
+				// this.voteView = new app.VoteView({
+				// 	parameters: {
+				// 		'data-srcparams': this.$el.data('srcparams')
+				// 	}
+				// });
 
-				// Change modal title
-				this.$modalBase.find('.inner-title-modal').html('Votación para elegir un proyecto destacado').attr('area-title');
-				this.$modalBase.find('.content-modal').html( this.voteView.render().el );
+				// // Change modal title
+				// this.$modalBase.find('.inner-title-modal').html('Votación para elegir un proyecto destacado').attr('area-title');
+				// this.$modalBase.find('.content-modal').html( this.voteView.render().el );
 
-				this.$modalBase.foundation('reveal','open');
+				// this.$modalBase.foundation('reveal','open');
 
 			}else{
 				this.$modalLogin.foundation('reveal','open');
