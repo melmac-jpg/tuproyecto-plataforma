@@ -90,7 +90,7 @@ class NotificacionesController extends Controller
             try
             {
                 $notification = Notificacion::find($id);
-                if(!$notification instanceof Notificacion)
+                if($notification instanceof Notificacion)
                 {
 	                $user = Usuario::where('cod', Auth::user()->codigo_usuario)->first();
 	                if(!$user instanceof Usuario) {

@@ -49,7 +49,7 @@ class WallEntries extends Component {
         // initial state
         this.state = {
             channelLocation: props.location,
-            ids: props.results.map(r => r.codigoMuro)
+            ids: props.results.map(r => r.cod)
         };
 
         // bind event handlers
@@ -72,7 +72,7 @@ class WallEntries extends Component {
 
         if(this.props.results !== nextProps.results) {
             this.setState({
-                ids: nextProps.results.map(r => r.codigoMuro)
+                ids: nextProps.results.map(r => r.cod)
             });
         }
 
@@ -82,7 +82,6 @@ class WallEntries extends Component {
             locationNext.state &&
             ({}).hasOwnProperty.call(locationNext.state, 'channel')
         ) {
-            console.log( 'received::' );
             this.setState({ channelLocation: locationNext }, () => {
                 if( this.passChannelPrivacity() ) {
                     showByChannel(locationNext.state && locationNext.state.channel, 100);
@@ -92,7 +91,7 @@ class WallEntries extends Component {
     }
 
     shouldComponentUpdate(nextProps) {
-        const { results, isLoading, shouldUpdate } = this.props;
+        const { results, isLoading, isAdding, shouldUpdate } = this.props;
 
         return !!(results !== nextProps.results ||
             isLoading !== nextProps.isLoading ||

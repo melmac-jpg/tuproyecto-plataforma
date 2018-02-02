@@ -25,7 +25,7 @@ const handleRequest = (req, res) => {
 		let parsedData = camelizeKeys(rawData);
 		const branch = matchRoutes(routes, req.url);
 
-        // set host envirotment variable returned by capplication server
+        // set host envirotment variable returned by application server
         if( parsedData.session ){
             if(parsedData.session.rootUrl) process.env.host = parsedData.session.rootUrl;
             if(parsedData.session.slugInstitution) process.env.SLUG_INSTITUTION = parsedData.session.slugInstitution;
@@ -34,7 +34,7 @@ const handleRequest = (req, res) => {
 		// create redux store with preloaded state
 		store = factoryStore(parsedData);
 
-		const promises = branch.map(({route}) => {
+		const promises = branch.map(({ route }) => {
 			let fetchData = route.component.fetchData;
 
 			return fetchData instanceof Function ? fetchData(store) : Promise.resolve(null);

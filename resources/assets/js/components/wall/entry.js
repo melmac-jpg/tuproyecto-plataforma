@@ -4,6 +4,7 @@ import PropTypes from 'prop-types';
 import { decorators } from '@orange-marmalade/paginate-this';
 import Misc from '../../helpers/misc';
 import { getModule } from '../../helpers/states';
+import { namedDiscussion, LIST_ID as listIdDiscussion } from '../../stores/discussion';
 
 // app componenets
 import UserEntryTop from './user-entry-top';
@@ -11,6 +12,7 @@ import PostEntry from './post-entry';
 import EventEntry from './event-entry';
 import ArticleEntry from './article-entry';
 import ForumEntry from './forum-entry';
+import DiscussionList from '../discussion/discussion-list';
 
 // render entry type
 const renderEntry = (props) => {
@@ -31,11 +33,19 @@ class Entry extends Component {
     constructor(props) {
         super(props);
 
+        // initial state
+        this.state = {
+            toggleDiscussion: false
+        };
+
         // initial attributes
         this.configShowMore = {
             'container': '.container-more',
             'maxlen': 300
         };
+
+        // bind event handlers
+        this.handleDiscussions = this.handleDiscussions.bind(this);
     }
 
     componentDidMount() {
@@ -45,8 +55,17 @@ class Entry extends Component {
         });
     }
 
+    handleDiscussions(e) {
+        e.preventDefault();
+
+        this.setState((prevState) => ({
+            toggleDiscussion: !prevState.toggleDiscussion
+        }))
+    }
+
     render() {
         const { record } = this.props;
+        const listIdDiscussionNamed = `${listIdDiscussion}_${namedDiscussion(record.codigoModulo)}_${record.codigoRecursoModulo}`;
 
         return(
             <article className="card-published-entry post-entry">
@@ -61,7 +80,7 @@ class Entry extends Component {
                 {/*<div className="card-action-entry">
                     <ul className="inline-list-grid align-center">
                         <li>
-                            <ul className="inline-list-items no-bullet gray-light-text text-sm">
+                            <ul className="inline-list-items no-bullet gray-light-text text-xsm normal-text">
                                 <li>
                                     <a><i className="mdi mdi-thumb-up-outline mdi-18 gutter-right vcenter"></i></a>
                                     <span>546</span>
@@ -71,8 +90,8 @@ class Entry extends Component {
                                     <span>21</span>
                                 </li>
                                 <li>
-                                    <a><i className="mdi mdi-comment-outline mdi-18 gutter-right vcenter"></i></a>
-                                    <span>23</span>
+                                    <a href="#" onClick={this.handleDiscussions}><i className="mdi mdi-comment-outline mdi-18 gutter-right vcenter"></i></a>
+                                    <span>{typeof record.contadorComentario !== 'undefined' ? record.contadorComentario : 0}</span>
                                 </li>
                             </ul>
                         </li>
@@ -85,6 +104,13 @@ class Entry extends Component {
                         </li>
                     </ul>
                 </div>*/}
+                { this.state.toggleDiscussion &&
+                    <DiscussionList
+                        listId={listIdDiscussionNamed}
+                        contentType={record.codigoModulo}
+                        contentCod={record.codigoRecursoModulo}
+                    />
+                }
             </article>
         );
     }

@@ -1307,7 +1307,7 @@
 
             $spinner.each(function(index, elm) {
 
-                $parent = $(elm).parent();
+                var $parent = $(elm).parent();
                 var parentWidth = $parent.outerWidth(true);
                 var parentHeight = $parent.outerHeight(true);
 
@@ -3245,8 +3245,8 @@ app || (app = {});
 		el: 'body',
 		events:{
 			'submit #form-new-account': 'onValidateRegister',
-			'blur #fld-email-register': 'onValidateEmailRegister',
-			'blur #correo_electronico': 'onValidateEmailLogin'
+			// 'blur #fld-email-register': 'onValidateEmailRegister',
+			// 'blur #correo_electronico': 'onValidateEmailLogin'
 		},
 		templateTermsLogin: _.template( ($('#terms-policy-login-tpl').html() || '') ),
 		templateTermsCheck: _.template( ($('#terms-policy-login-check-tpl').html() || '') ),
@@ -3277,14 +3277,14 @@ app || (app = {});
 				this.$termsPolicy.html( this.templateTermsLogin({}) );
 
 			// events handlers
-			$(this.$modalLogin).on('opened.fndtn.reveal', this.onValidateEmailLogin );
-			$(window).one('load', function () {
-				_this.onValidateEmailLogin();
+			// $(this.$modalLogin).on('opened.fndtn.reveal', this.onValidateEmailLogin );
+			// $(window).one('load', function () {
+			// 	_this.onValidateEmailLogin();
 
-                if( _.has($.fn, 'foundation') ) {
-                    $(document).foundation('abide', 'reflow');
-                }
-			})
+   //              if( _.has($.fn, 'foundation') ) {
+   //                  $(document).foundation('abide', 'reflow');
+   //              }
+			// })
 		},
 
 		/*
@@ -3299,32 +3299,33 @@ app || (app = {});
 		*/
 		onValidateRegister: function (event) {
 			event.preventDefault();
+			event.target.submit();
 
-			var _this = this,
-				validations = [],
-				sendData = {
-					'correo_electronico': ''
-				},
-				data = window.Misc.formToJson(event.target);
+			// var _this = this,
+			// 	validations = [],
+			// 	sendData = {
+			// 		'correo_electronico': ''
+			// 	},
+			// 	data = window.Misc.formToJson(event.target);
 
-			if( _.isObject(data) )
-				_.extend(sendData, data);
+			// if( _.isObject(data) )
+			// 	_.extend(sendData, data);
 
-			this.validateEmail(sendData, function (respState, respMessage, resp) {
+			// this.validateEmail(sendData, function (respState, respMessage, resp) {
 
-				_this.$loginForm.find(':submit').val(resp.labelbtn);
+			// 	_this.$loginForm.find(':submit').val(resp.labelbtn);
 
-				if( !respState ){
-					_this.$modalLogin.find('input#correo_electronico').val( data['correo_electronico'] );
-					_this.$modalLogin.foundation('reveal', 'open');
+			// 	if( !respState ){
+			// 		_this.$modalLogin.find('input#correo_electronico').val( data['correo_electronico'] );
+			// 		_this.$modalLogin.foundation('reveal', 'open');
 
-					window.Misc.showAlertBox( respMessage );
+			// 		window.Misc.showAlertBox( respMessage );
 
-				}else {
-					_this.$el.find('input#fecha_nacimiento_usuario').val([data.year, data.month, data.day].join('-'));
-					event.target.submit();
-				}
-			});
+			// 	}else {
+			// 		_this.$el.find('input#fecha_nacimiento_usuario').val([data.year, data.month, data.day].join('-'));
+			// 		event.target.submit();
+			// 	}
+			// });
 		},
 
 		/**
@@ -6579,7 +6580,7 @@ window.app || (window.app = {});
 		define(['jquery', 'underscore', 'backbone'], factory);
 	} else if (typeof module === 'object' && module.exports) {
 		// Node/CommonJS
-		exports = module.exports = factory(jQuery, window._, window.Backbone);
+		exports = module.exports = factory(require('jquery'), require('underscore'), require('backbone'));
 	} else {
 		// Browser globals
 		factory(jQuery, window._, window.Backbone);
@@ -8680,7 +8681,7 @@ app || (app = {});
 
         state: {
             firstPage: 0,
-            pageSize: 15//number of records to show by page
+            pageSize: 15 //number of records to show by page
         },
 
         queryParams: {
@@ -9816,7 +9817,7 @@ window.app || (window.app = {});
 		define(['jquery', 'underscore', 'backbone'], factory);
 	} else if (typeof module === 'object' && module.exports) {
 		// Node/CommonJS
-		exports = module.exports = factory(jQuery, window._, window.Backbone);
+		exports = module.exports = factory(require('jquery'), require('underscore'), require('backbone'));
 	} else {
 		// Browser globals
 		factory(jQuery, window._, window.Backbone);
@@ -20589,18 +20590,18 @@ app || (app = {});
 
 			}else if(this.$el.hasClass('vote-system')) {
 
-				// to render view vote system
-				this.voteView = new app.VoteView({
-					parameters: {
-						'data-srcparams': this.$el.data('srcparams')
-					}
-				});
+				// // to render view vote system
+				// this.voteView = new app.VoteView({
+				// 	parameters: {
+				// 		'data-srcparams': this.$el.data('srcparams')
+				// 	}
+				// });
 
-				// Change modal title
-				this.$modalBase.find('.inner-title-modal').html('Votación para elegir un proyecto destacado').attr('area-title');
-				this.$modalBase.find('.content-modal').html( this.voteView.render().el );
+				// // Change modal title
+				// this.$modalBase.find('.inner-title-modal').html('Votación para elegir un proyecto destacado').attr('area-title');
+				// this.$modalBase.find('.content-modal').html( this.voteView.render().el );
 
-				this.$modalBase.foundation('reveal','open');
+				// this.$modalBase.foundation('reveal','open');
 
 			}else{
 				this.$modalLogin.foundation('reveal','open');
@@ -54495,7 +54496,7 @@ window.app || (window.app = {});
 		define(['jquery', 'underscore', 'backbone'], factory);
 	} else if (typeof module === 'object' && module.exports) {
 		// Node/CommonJS
-		exports = module.exports = factory(jQuery, window._, window.Backbone);
+		exports = module.exports = factory(require('jquery'), require('underscore'), require('backbone'));
 	} else {
 		// Browser globals
 		factory(jQuery, window._, window.Backbone);

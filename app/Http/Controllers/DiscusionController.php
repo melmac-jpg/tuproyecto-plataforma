@@ -10,7 +10,7 @@ use App\Http\Controllers\Controller;
 use TuProyecto;
 use DB, Log, Auth, Lang;
 
-use App\Discusion, App\DiscusionCurso, App\Estado, App\Curso, App\DiscusionInstitucion, App\RegistroSesion, App\Asesoria;
+use App\Discusion, App\DiscusionMuro, App\DiscusionAcuerdoCompra, App\DiscusionProducto, App\DiscusionUsuario, App\DiscusionAsesoria, App\DiscusionEvento, App\DiscusionContenido, App\DiscusionCurso, App\DiscusionForo, App\DiscusionConvocatoria, App\Estado, App\DiscusionInstitucion, App\RegistroSesion, App\Convocatoria, App\Modulo, App\Foro, App\Muro, App\Evento, App\Contenido, App\Asesoria, App\Usuario, App\Curso, App\Producto, App\AcuerdoCompra;
 
 class DiscusionController extends Controller
 {
@@ -30,6 +30,10 @@ class DiscusionController extends Controller
      */
     public function index(Request $request)
     {
+    	if($request->ajax()) {
+    		return response()->json(Discusion::getDiscussions($request));
+    	}
+
         abort(404);
     }
 
@@ -51,7 +55,170 @@ class DiscusionController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        if ($request->ajax()) {
+            $data = $request->all();
+            $discussion = new Discusion;
+            if ($discussion->isValid($data)) {
+                
+                // Module
+                $module = Modulo::find($request->codigo_modulo);
+                if(!$module instanceof Modulo) {
+                    abort(403); 
+                }
+                            
+                DB::beginTransaction();
+                try {
+                    // Discussion
+                    $discussion->fill($data);
+                    $discussion->codigo_estado = Estado::getState('active');
+                    $discussion->codigo_usuario = Auth::user()->codigo_usuario;
+                    $discussion->codigo_modulo = $module->codigo_modulo;
+                    $discussion->fecha_discucion = date('Y-m-d H:m:s');
+                    $discussion->save();
+
+                    $discussionInstitution = new DiscusionInstitucion();
+                    $discussionInstitution->codigo_discucion = $discussion->codigo_discucion;
+                    $discussionInstitution->codigo_institucion = RegistroSesion::getInstitution();
+                    $discussionInstitution->codigo_estado = Estado::getState('active');
+                    $discussionInstitution->save();
+
+                    switch ($discussion->codigo_modulo) {
+                        // Wall
+                        case Modulo::getModule('wall'):
+                            $wall = Muro::find($request->codigo_recurso_modulo);
+                            if(!$wall instanceof Muro) {
+                               throw new \Exception('Recurso muro no identificado para discusión.');
+                            }
+
+                            $resourceDiscussion = new DiscusionMuro();
+                            $resourceDiscussion->codigo_muro = $wall->codigo_muro;
+                            break;
+
+                        // Forum
+                        case Modulo::getModule('forum'):
+                            $forum = Foro::find($request->codigo_recurso_modulo);
+                            if(!$forum instanceof Foro) {
+                               throw new \Exception('Recurso foro no identificado para discusión.');
+                            }
+
+                            $resourceDiscussion = new DiscusionForo();
+                            $resourceDiscussion->codigo_foro = $forum->codigo_foro;
+                            break;
+
+                        // Calendar
+                        case Modulo::getModule('calendar'):
+                            $event = Evento::find($request->codigo_recurso_modulo);
+                            if(!$event instanceof Evento) {
+                               throw new \Exception('Recurso evento no identificado para discusión.');
+                            }
+
+                            $resourceDiscussion = new DiscusionEvento();
+                            $resourceDiscussion->codigo_evento = $event->codigo_evento;
+                            break;
+
+                        // Blog
+                        case Modulo::getModule('blog'):
+                            $blog = Contenido::find($request->codigo_recurso_modulo);
+                            if(!$blog instanceof Contenido) {
+                               throw new \Exception('Recurso blog no identificado para discusión.');
+                            }
+
+                            $resourceDiscussion = new DiscusionContenido();
+                            $resourceDiscussion->codigo_contenido = $blog->codigo_contenido;
+                            break;
+
+
+                        // Mentoring
+                        case Modulo::getModule('mentoring'):
+                            $mentoring = Asesoria::find($request->codigo_recurso_modulo);
+                            if(!$mentoring instanceof Asesoria) {
+                               throw new \Exception('Recurso asesoria no identificado para discusión.');
+                            }
+
+                            $resourceDiscussion = new DiscusionAsesoria();
+                            $resourceDiscussion->codigo_asesoria = $mentoring->codigo_asesoria;
+                            break;
+
+                        // User
+                        case Modulo::getModule('users'):
+                            $user = Usuario::find($request->codigo_recurso_modulo);
+                            if(!$user instanceof Usuario) {
+                               throw new \Exception('Recurso usuario no identificado para discusión.');
+                            }
+
+                            $resourceDiscussion = new DiscusionUsuario();
+                            $resourceDiscussion->codigo_usuario = $user->codigo_usuario;
+                            break;
+
+                        // Learn
+                        case Modulo::getModule('learn'):
+                            $curso = Curso::find($request->codigo_recurso_modulo);
+                            if(!$curso instanceof Curso) {
+                               throw new \Exception('Recurso curso no identificado para discusión.');
+                            }
+
+                            $resourceDiscussion = new DiscusionCurso();
+                            $resourceDiscussion->codigo_curso = $curso->codigo_curso;
+                            break;
+
+                        // Marketplace
+                        case Modulo::getModule('marketplace'):
+                            $product = Producto::find($request->codigo_recurso_modulo);
+                            if(!$product instanceof Producto) {
+                               throw new \Exception('Recurso producto no identificado para discusión.');
+                            }
+
+                            $resourceDiscussion = new DiscusionProducto();
+                            $resourceDiscussion->codigo_producto = $product->codigo_producto;
+                            break;
+
+                        // Programs
+                        case Modulo::getModule('calls'):
+                            $program = Convocatoria::find($request->codigo_recurso_modulo);
+                            if(!$program instanceof Convocatoria) {
+                               throw new \Exception('Recurso convocatoria no identificado para discusión.');
+                            }
+
+                            $resourceDiscussion = new DiscusionConvocatoria();
+                            $resourceDiscussion->codigo_convocatoria = $program->codigo_convocatoria;
+                            break;
+
+                        // Marketplace
+                        case Modulo::getModule('agreements'):
+                            $agreement = AcuerdoCompra::find($request->codigo_recurso_modulo);
+                            if(!$agreement instanceof AcuerdoCompra) {
+                               throw new \Exception('Recurso acuerdo no identificado para discusión.');
+                            }
+
+                            $resourceDiscussion = new DiscusionAcuerdoCompra();
+                            $resourceDiscussion->codigo_acuerdo_compra = $agreement->codigo_acuerdo_compra;
+                            break;
+                        
+                        default:
+                           throw new \Exception('Modulo no identificado para discusión.');
+                           break;
+                    }
+
+                    $resourceDiscussion->codigo_discucion = $discussion->codigo_discucion;
+                    $resourceDiscussion->codigo_estado = Estado::getState('active');
+                    $resourceDiscussion->save();                   
+
+                    // Prepare response
+                    $response = Discusion::buildResults(Discusion::getDataDiscussion($discussion->codigo_discucion));
+                    $response->success = true;
+
+                    // Commit Transaction
+                    DB::commit();
+                    return response()->json($response);
+                }catch(\Exception $e){
+                    DB::rollback();
+                    Log::error(sprintf('%s:%s', 'DiscusionController store', $e->getMessage()));
+                    return response()->json(['success' => false, 'errors' => trans('app.exception')]);
+                }
+            }
+            return response()->json(['success' => false, 'errors' => $discussion->errors]);
+        }
+        abort(404);
     }
 
     /**
@@ -145,7 +312,7 @@ class DiscusionController extends Controller
                 }catch(\Exception $e){
                     DB::rollback();
                     Log::error($e->getMessage());
-                    return response()->json(['success' => false, 'errors' => Lang::get('app.exception')]);
+                    return response()->json(['success' => false, 'errors' => trans('app.exception')]);
                 }
             }
             abort(403);

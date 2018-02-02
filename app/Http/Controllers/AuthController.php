@@ -172,8 +172,8 @@ class AuthController extends Controller {
 			$user = Usuario::getUserMail(isset($data['correo_electronico']) ? $data['correo_electronico']: '');
 			if(!$user instanceof Usuario) {
         		$user = Usuario::store($data);
-				// Different state depending on whether the mail is empty && valid requiere validation confirm email
-				if(empty($user->correo_electronico) && RegistroSesion::getConfirmEmail()) {
+				// Different state depending on whether the mail is empty
+				if( empty($user->correo_electronico) ) {
 					$user->codigo_estado = Estado::getState('confirm');
 				}
 				// Nickname twitter default
