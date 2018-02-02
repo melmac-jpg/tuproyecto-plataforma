@@ -68,7 +68,7 @@
 						<div class="small-12 tablet-12 medium-5 columns">
 
 								<div class="coomeva-support-box">
-									<img src="http://static.tuproyecto.com/images/institutions/coomeva/coomeva-member-benefits-advice.jpg" alt="">
+									<img src="https://s3-us-west-2.amazonaws.com/images/institutions/coomeva/coomeva-member-benefits-advice.jpg" alt="">
 									<div class="coomeva-support-inner-box advice">
 										<h5 class="coomeva-support-title white-text title-medium">Desarrollo empresarial</h5>
 										<p class="coomeva-support-text text-paragraph-large white-text">Recibe formación, asesoría y acompañamiento para tu idea de negocio y/o  fortalecimiento de tu empresa.</p>
@@ -84,7 +84,7 @@
 					<div class="row">
 						<div class="small-12 tablet-12 medium-5 medium-5 columns">
 							<div class="coomeva-support-box">
-								<img src="http://static.tuproyecto.com/images/institutions/coomeva/coomeva-member-benefits-networking.jpg" alt="">
+								<img src="https://s3-us-west-2.amazonaws.com/images/institutions/coomeva/coomeva-member-benefits-networking.jpg" alt="">
 								<div class="coomeva-support-inner-box networking">
 									<h5 class="coomeva-support-title white-text title-medium">Networking</h5>
 									<p class="coomeva-support-text text-paragraph-large white-text">Participa en redes que te permiten acceder a contactos profesionales, laborales y empresariales.</p>
@@ -144,7 +144,7 @@
 					<div class="row">
 						<div class="small-12 tablet-12 medium-6 medium-6 columns">
 							<div class="coomeva-support-box">
-								<img src="http://static.tuproyecto.com/images/institutions/coomeva/coomeva-member-benefits-money.jpg" alt="">
+								<img src="https://s3-us-west-2.amazonaws.com/images/institutions/coomeva/coomeva-member-benefits-money.jpg" alt="">
 								<div class="coomeva-support-inner-box money">
 									<h5 class="coomeva-support-title white-text title-medium">Respaldo económico</h5>
 									<p class="coomeva-support-text text-paragraph-large white-text">Tienes la posibilidad de acceder a financiación  para tus proyectos profesionales y/o empresariales.</p>
