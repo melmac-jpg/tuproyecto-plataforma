@@ -82,17 +82,9 @@
 				.projects-item-land {
 					background-color: $gray-lighter;
 
-					// &:hover {
-					// 	background-color: $white;
-
-					// 	.projects-item-title {
-					// 		.projects-title-anchor-land {
-					// 			color: $innpulsa-bright-red-color;
-					// 			font-size: rem-calc(24);
-					// 			font-weight: 300;
-					// 		}
-					// 	}
-					// }
+					.item-projects-video {
+						@include side-radius(top, $global-radius);
+					}
 
 					.projects-item-title {
 						background-color: transparent;

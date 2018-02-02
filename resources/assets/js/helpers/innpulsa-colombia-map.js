@@ -147,4 +147,3 @@
         }
     }
 })(jQuery, this, this.document);
-
