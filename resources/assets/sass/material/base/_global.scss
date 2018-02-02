@@ -456,6 +456,7 @@ ul.social-box-icons {
 
 	> li {
 		display: inline-block;
+		vertical-align: top;
 
 		&:not(:first-child) {
 			margin-left: rem-calc(10);
@@ -533,7 +534,6 @@ ul.social-box-icons {
 
 		// styles for button like
 		.TPlikelink {
-			font-size: rem-calc(18);
 
 			.data-count-likes {
 				font-size: rem-calc(12);

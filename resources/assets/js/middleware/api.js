@@ -45,7 +45,7 @@ const callApi = ({ endpoint:fullUrl, schema, data, meta }) => {
 
         return camelizedJson; //normalize(camelizedJson, schema);
     });
-}
+};
 
 // Action key that carries API call info interpreted by this Redux middleware.
 export const CALL_API = 'CALL_API';
@@ -63,6 +63,7 @@ export default store => next => action => {
     const { data, meta, schema, types } = callAPI;
     const { session } = store.getState();
 
+    // set default base url that come from preload state session
     if( session && session.rootUrl ) {
         httpApi.defaults.baseURL = session.rootUrl;
     }
@@ -87,6 +88,11 @@ export default store => next => action => {
     //     throw new Error('Expected action types to be strings.');
     // }
 
+    /**
+     * function that build a new action, based on action called
+     * @param { Object } action
+     * @return { Object } new action
+     */
     const actionWith = newAction => {
         const finalAction = Object.assign({}, action, newAction);
         delete finalAction[CALL_API];

@@ -33485,7 +33485,10 @@ function closure ( target, options ){
 
 (function() {
   var $, AbstractChosen, Chosen, SelectParser, _ref,
+<<<<<<< HEAD
+=======
     __bind = function(fn, me){ return function(){ return fn.apply(me, arguments); }; },
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
     __hasProp = {}.hasOwnProperty,
     __extends = function(child, parent) { for (var key in parent) { if (__hasProp.call(parent, key)) child[key] = parent[key]; } function ctor() { this.constructor = child; } ctor.prototype = parent.prototype; child.prototype = new ctor(); child.__super__ = parent.prototype; return child; };
 
@@ -33595,7 +33598,10 @@ function closure ( target, options ){
     function AbstractChosen(form_field, options) {
       this.form_field = form_field;
       this.options = options != null ? options : {};
+<<<<<<< HEAD
+=======
       this.label_click_handler = __bind(this.label_click_handler, this);
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
       if (!AbstractChosen.browser_is_supported()) {
         return;
       }
@@ -33620,7 +33626,10 @@ function closure ( target, options ){
       this.mouse_on_container = false;
       this.results_showing = false;
       this.result_highlighted = null;
+<<<<<<< HEAD
+=======
       this.is_rtl = this.options.rtl || /\bchosen-rtl\b/.test(this.form_field.className);
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
       this.allow_single_deselect = (this.options.allow_single_deselect != null) && (this.form_field.options[0] != null) && this.form_field.options[0].text === "" ? this.options.allow_single_deselect : false;
       this.disable_search_threshold = this.options.disable_search_threshold || 0;
       this.disable_search = this.options.disable_search || false;
@@ -33634,8 +33643,12 @@ function closure ( target, options ){
       this.display_disabled_options = this.options.display_disabled_options != null ? this.options.display_disabled_options : true;
       this.include_group_label_in_selected = this.options.include_group_label_in_selected || false;
       this.max_shown_results = this.options.max_shown_results || Number.POSITIVE_INFINITY;
+<<<<<<< HEAD
+      return this.case_sensitive_search = this.options.case_sensitive_search || false;
+=======
       this.case_sensitive_search = this.options.case_sensitive_search || false;
       return this.hide_results_on_select = this.options.hide_results_on_select != null ? this.options.hide_results_on_select : true;
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
     };
 
     AbstractChosen.prototype.set_default_text = function() {
@@ -33646,7 +33659,10 @@ function closure ( target, options ){
       } else {
         this.default_text = this.options.placeholder_text_single || this.options.placeholder_text || AbstractChosen.default_single_text;
       }
+<<<<<<< HEAD
+=======
       this.default_text = this.escape_html(this.default_text);
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
       return this.results_none_found = this.form_field.getAttribute("data-no_results_text") || this.options.no_results_text || AbstractChosen.default_no_result_text;
     };
 
@@ -33691,6 +33707,8 @@ function closure ( target, options ){
       }
     };
 
+<<<<<<< HEAD
+=======
     AbstractChosen.prototype.label_click_handler = function(evt) {
       if (this.is_multiple) {
         return this.container_mousedown(evt);
@@ -33699,6 +33717,7 @@ function closure ( target, options ){
       }
     };
 
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
     AbstractChosen.prototype.results_option_build = function(options) {
       var content, data, data_content, shown_results, _i, _len, _ref;
       content = '';
@@ -33831,13 +33850,22 @@ function closure ( target, options ){
     };
 
     AbstractChosen.prototype.winnow_results = function() {
+<<<<<<< HEAD
+      var escapedSearchText, option, regex, results, results_group, searchText, startpos, text, zregex, _i, _len, _ref;
+=======
       var escapedSearchText, highlightRegex, option, regex, results, results_group, searchText, startpos, text, _i, _len, _ref;
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
       this.no_results_clear();
       results = 0;
       searchText = this.get_search_text();
       escapedSearchText = searchText.replace(/[-[\]{}()*+?.,\\^$|#\s]/g, "\\$&");
+<<<<<<< HEAD
+      zregex = new RegExp(escapedSearchText, 'i');
+      regex = this.get_search_regex(escapedSearchText);
+=======
       regex = this.get_search_regex(escapedSearchText);
       highlightRegex = this.get_highlight_regex(escapedSearchText);
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
       _ref = this.results_data;
       for (_i = 0, _len = _ref.length; _i < _len; _i++) {
         option = _ref[_i];
@@ -33863,7 +33891,11 @@ function closure ( target, options ){
             }
             if (option.search_match) {
               if (searchText.length) {
+<<<<<<< HEAD
+                startpos = option.search_text.search(zregex);
+=======
                 startpos = option.search_text.search(highlightRegex);
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
                 text = option.search_text.substr(0, startpos + searchText.length) + '</em>' + option.search_text.substr(startpos + searchText.length);
                 option.search_text = text.substr(0, startpos) + '<em>' + text.substr(startpos);
               }
@@ -33893,6 +33925,8 @@ function closure ( target, options ){
       return new RegExp(regex_anchor + escaped_search_string, regex_flag);
     };
 
+<<<<<<< HEAD
+=======
     AbstractChosen.prototype.get_highlight_regex = function(escaped_search_string) {
       var regex_anchor, regex_flag;
       regex_anchor = this.search_contains ? "" : "\\b";
@@ -33900,6 +33934,7 @@ function closure ( target, options ){
       return new RegExp(regex_anchor + escaped_search_string, regex_flag);
     };
 
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
     AbstractChosen.prototype.search_string_match = function(search_string, regex) {
       var part, parts, _i, _len;
       if (regex.test(search_string)) {
@@ -33935,12 +33970,17 @@ function closure ( target, options ){
 
     AbstractChosen.prototype.choices_click = function(evt) {
       evt.preventDefault();
+<<<<<<< HEAD
+=======
       this.activate_field();
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
       if (!(this.results_showing || this.is_disabled)) {
         return this.results_show();
       }
     };
 
+<<<<<<< HEAD
+=======
     AbstractChosen.prototype.keydown_checker = function(evt) {
       var stroke, _ref;
       stroke = (_ref = evt.which) != null ? _ref : evt.keyCode;
@@ -33984,6 +34024,7 @@ function closure ( target, options ){
       }
     };
 
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
     AbstractChosen.prototype.keyup_checker = function(evt) {
       var stroke, _ref;
       stroke = (_ref = evt.which) != null ? _ref : evt.keyCode;
@@ -33991,22 +34032,46 @@ function closure ( target, options ){
       switch (stroke) {
         case 8:
           if (this.is_multiple && this.backstroke_length < 1 && this.choices_count() > 0) {
+<<<<<<< HEAD
+            return this.keydown_backstroke();
+          } else if (!this.pending_backstroke) {
+            this.result_clear_highlight();
+            return this.results_search();
+=======
             this.keydown_backstroke();
           } else if (!this.pending_backstroke) {
             this.result_clear_highlight();
             this.results_search();
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
           }
           break;
         case 13:
           evt.preventDefault();
           if (this.results_showing) {
+<<<<<<< HEAD
+            return this.result_select(evt);
+=======
             this.result_select(evt);
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
           }
           break;
         case 27:
           if (this.results_showing) {
             this.results_hide();
           }
+<<<<<<< HEAD
+          return true;
+        case 9:
+        case 38:
+        case 40:
+        case 16:
+        case 91:
+        case 17:
+        case 18:
+          break;
+        default:
+          return this.results_search();
+=======
           break;
         case 9:
         case 16:
@@ -34019,14 +34084,18 @@ function closure ( target, options ){
         default:
           this.results_search();
           break;
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
       }
     };
 
     AbstractChosen.prototype.clipboard_event_checker = function(evt) {
       var _this = this;
+<<<<<<< HEAD
+=======
       if (this.is_disabled) {
         return;
       }
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
       return setTimeout((function() {
         return _this.results_search();
       }), 50);
@@ -34079,6 +34148,8 @@ function closure ( target, options ){
       return tmp.innerHTML;
     };
 
+<<<<<<< HEAD
+=======
     AbstractChosen.prototype.get_single_html = function() {
       return "<a class=\"chosen-single chosen-default\">\n  <span>" + this.default_text + "</span>\n  <div><b></b></div>\n</a>\n<div class=\"chosen-drop\">\n  <div class=\"chosen-search\">\n    <input class=\"chosen-search-input\" type=\"text\" autocomplete=\"off\" />\n  </div>\n  <ul class=\"chosen-results\"></ul>\n</div>";
     };
@@ -34091,6 +34162,7 @@ function closure ( target, options ){
       return "<li class=\"no-results\">\n  " + this.results_none_found + " <span>" + terms + "</span>\n</li>";
     };
 
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
     AbstractChosen.browser_is_supported = function() {
       if ("Microsoft Internet Explorer" === window.navigator.appName) {
         return document.documentMode >= 8;
@@ -34145,7 +34217,12 @@ function closure ( target, options ){
 
     Chosen.prototype.setup = function() {
       this.form_field_jq = $(this.form_field);
+<<<<<<< HEAD
+      this.current_selectedIndex = this.form_field.selectedIndex;
+      return this.is_rtl = this.form_field_jq.hasClass("chosen-rtl");
+=======
       return this.current_selectedIndex = this.form_field.selectedIndex;
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
     };
 
     Chosen.prototype.set_up_html = function() {
@@ -34160,17 +34237,28 @@ function closure ( target, options ){
       }
       container_props = {
         'class': container_classes.join(' '),
+<<<<<<< HEAD
+        'style': "width: " + (this.container_width()) + ";",
+=======
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
         'title': this.form_field.title
       };
       if (this.form_field.id.length) {
         container_props.id = this.form_field.id.replace(/[^\w]/g, '_') + "_chosen";
       }
       this.container = $("<div />", container_props);
+<<<<<<< HEAD
+      if (this.is_multiple) {
+        this.container.html('<ul class="chosen-choices"><li class="search-field"><input type="text" value="' + this.default_text + '" class="default" autocomplete="off" style="width:25px;" /></li></ul><div class="chosen-drop"><ul class="chosen-results"></ul></div>');
+      } else {
+        this.container.html('<a class="chosen-single chosen-default"><span>' + this.default_text + '</span><div><b></b></div></a><div class="chosen-drop"><div class="chosen-search"><input type="text" autocomplete="off" /></div><ul class="chosen-results"></ul></div>');
+=======
       this.container.width(this.container_width());
       if (this.is_multiple) {
         this.container.html(this.get_multi_html());
       } else {
         this.container.html(this.get_single_html());
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
       }
       this.form_field_jq.hide().after(this.container);
       this.dropdown = this.container.find('div.chosen-drop').first();
@@ -34200,9 +34288,17 @@ function closure ( target, options ){
       var _this = this;
       this.container.bind('touchstart.chosen', function(evt) {
         _this.container_mousedown(evt);
+<<<<<<< HEAD
+        return evt.preventDefault();
       });
       this.container.bind('touchend.chosen', function(evt) {
         _this.container_mouseup(evt);
+        return evt.preventDefault();
+=======
+      });
+      this.container.bind('touchend.chosen', function(evt) {
+        _this.container_mouseup(evt);
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
       });
       this.container.bind('mousedown.chosen', function(evt) {
         _this.container_mousedown(evt);
@@ -34247,7 +34343,11 @@ function closure ( target, options ){
         _this.container_mousedown(evt);
       });
       this.form_field_jq.bind("chosen:close.chosen", function(evt) {
+<<<<<<< HEAD
+        _this.input_blur(evt);
+=======
         _this.close_field(evt);
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
       });
       this.search_field.bind('blur.chosen', function(evt) {
         _this.input_blur(evt);
@@ -34279,10 +34379,14 @@ function closure ( target, options ){
     };
 
     Chosen.prototype.destroy = function() {
+<<<<<<< HEAD
+      $(this.container[0].ownerDocument).unbind("click.chosen", this.click_test_action);
+=======
       $(this.container[0].ownerDocument).unbind('click.chosen', this.click_test_action);
       if (this.form_field_label.length > 0) {
         this.form_field_label.unbind('click.chosen');
       }
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
       if (this.search_field[0].tabIndex) {
         this.form_field_jq[0].tabIndex = this.search_field[0].tabIndex;
       }
@@ -34292,6 +34396,22 @@ function closure ( target, options ){
     };
 
     Chosen.prototype.search_field_disabled = function() {
+<<<<<<< HEAD
+      this.is_disabled = this.form_field_jq[0].disabled;
+      if (this.is_disabled) {
+        this.container.addClass('chosen-disabled');
+        this.search_field[0].disabled = true;
+        if (!this.is_multiple) {
+          this.selected_item.unbind("focus.chosen", this.activate_action);
+        }
+        return this.close_field();
+      } else {
+        this.container.removeClass('chosen-disabled');
+        this.search_field[0].disabled = false;
+        if (!this.is_multiple) {
+          return this.selected_item.bind("focus.chosen", this.activate_action);
+        }
+=======
       this.is_disabled = this.form_field.disabled || this.form_field_jq.parents('fieldset').is(':disabled');
       this.container.toggleClass('chosen-disabled', this.is_disabled);
       this.search_field[0].disabled = this.is_disabled;
@@ -34302,10 +34422,30 @@ function closure ( target, options ){
         return this.close_field();
       } else if (!this.is_multiple) {
         return this.selected_item.bind('focus.chosen', this.activate_field);
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
       }
     };
 
     Chosen.prototype.container_mousedown = function(evt) {
+<<<<<<< HEAD
+      if (!this.is_disabled) {
+        if (evt && evt.type === "mousedown" && !this.results_showing) {
+          evt.preventDefault();
+        }
+        if (!((evt != null) && ($(evt.target)).hasClass("search-choice-close"))) {
+          if (!this.active_field) {
+            if (this.is_multiple) {
+              this.search_field.val("");
+            }
+            $(this.container[0].ownerDocument).bind('click.chosen', this.click_test_action);
+            this.results_show();
+          } else if (!this.is_multiple && evt && (($(evt.target)[0] === this.selected_item[0]) || $(evt.target).parents("a.chosen-single").length)) {
+            evt.preventDefault();
+            this.results_toggle();
+          }
+          return this.activate_field();
+        }
+=======
       var _ref1;
       if (this.is_disabled) {
         return;
@@ -34325,6 +34465,7 @@ function closure ( target, options ){
           this.results_toggle();
         }
         return this.activate_field();
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
       }
     };
 
@@ -34361,6 +34502,12 @@ function closure ( target, options ){
       this.container.removeClass("chosen-container-active");
       this.clear_backstroke();
       this.show_search_field_default();
+<<<<<<< HEAD
+      return this.search_field_scale();
+    };
+
+    Chosen.prototype.activate_field = function() {
+=======
       this.search_field_scale();
       return this.search_field.blur();
     };
@@ -34369,6 +34516,7 @@ function closure ( target, options ){
       if (this.is_disabled) {
         return;
       }
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
       this.container.addClass("chosen-container-active");
       this.active_field = true;
       this.search_field.val(this.search_field.val());
@@ -34446,7 +34594,11 @@ function closure ( target, options ){
       this.container.addClass("chosen-with-drop");
       this.results_showing = true;
       this.search_field.focus();
+<<<<<<< HEAD
+      this.search_field.val(this.search_field.val());
+=======
       this.search_field.val(this.get_search_field_value());
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
       this.winnow_results();
       return this.form_field_jq.trigger("chosen:showing_dropdown", {
         chosen: this
@@ -34478,12 +34630,26 @@ function closure ( target, options ){
     };
 
     Chosen.prototype.set_label_behavior = function() {
+<<<<<<< HEAD
+      var _this = this;
+=======
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
       this.form_field_label = this.form_field_jq.parents("label");
       if (!this.form_field_label.length && this.form_field.id.length) {
         this.form_field_label = $("label[for='" + this.form_field.id + "']");
       }
       if (this.form_field_label.length > 0) {
+<<<<<<< HEAD
+        return this.form_field_label.bind('click.chosen', function(evt) {
+          if (_this.is_multiple) {
+            return _this.container_mousedown(evt);
+          } else {
+            return _this.activate_field();
+          }
+        });
+=======
         return this.form_field_label.bind('click.chosen', this.label_click_handler);
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
       }
     };
 
@@ -34552,12 +34718,17 @@ function closure ( target, options ){
 
     Chosen.prototype.choice_destroy = function(link) {
       if (this.result_deselect(link[0].getAttribute("data-option-array-index"))) {
+<<<<<<< HEAD
+        this.show_search_field_default();
+        if (this.is_multiple && this.choices_count() > 0 && this.search_field.val().length < 1) {
+=======
         if (this.active_field) {
           this.search_field.focus();
         } else {
           this.show_search_field_default();
         }
         if (this.is_multiple && this.choices_count() > 0 && this.get_search_field_value().length < 1) {
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
           this.results_hide();
         }
         link.parents('li').first().remove();
@@ -34571,7 +34742,11 @@ function closure ( target, options ){
       this.single_set_selected_text();
       this.show_search_field_default();
       this.results_reset_cleanup();
+<<<<<<< HEAD
+      this.form_field_jq.trigger("change");
+=======
       this.trigger_form_field_change();
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
       if (this.active_field) {
         return this.results_hide();
       }
@@ -34608,6 +34783,15 @@ function closure ( target, options ){
         } else {
           this.single_set_selected_text(this.choice_label(item));
         }
+<<<<<<< HEAD
+        if (!((evt.metaKey || evt.ctrlKey) && this.is_multiple)) {
+          this.results_hide();
+        }
+        this.show_search_field_default();
+        if (this.is_multiple || this.form_field.selectedIndex !== this.current_selectedIndex) {
+          this.form_field_jq.trigger("change", {
+            'selected': this.form_field.options[item.options_index].value
+=======
         if (!(this.is_multiple && (!this.hide_results_on_select || (evt.metaKey || evt.ctrlKey)))) {
           this.results_hide();
           this.show_search_field_default();
@@ -34615,6 +34799,7 @@ function closure ( target, options ){
         if (this.is_multiple || this.form_field.selectedIndex !== this.current_selectedIndex) {
           this.trigger_form_field_change({
             selected: this.form_field.options[item.options_index].value
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
           });
         }
         this.current_selectedIndex = this.form_field.selectedIndex;
@@ -34647,7 +34832,11 @@ function closure ( target, options ){
         if (this.results_showing) {
           this.winnow_results();
         }
+<<<<<<< HEAD
+        this.form_field_jq.trigger("change", {
+=======
         this.trigger_form_field_change({
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
           deselected: this.form_field.options[result_data.options_index].value
         });
         this.search_field_scale();
@@ -34667,6 +34856,10 @@ function closure ( target, options ){
       return this.selected_item.addClass("chosen-single-with-deselect");
     };
 
+<<<<<<< HEAD
+    Chosen.prototype.get_search_text = function() {
+      return $('<div/>').text($.trim(this.search_field.val())).html();
+=======
     Chosen.prototype.get_search_field_value = function() {
       return this.search_field.val();
     };
@@ -34677,6 +34870,7 @@ function closure ( target, options ){
 
     Chosen.prototype.escape_html = function(text) {
       return $('<div/>').text(text).html();
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
     };
 
     Chosen.prototype.winnow_results_set_highlight = function() {
@@ -34690,7 +34884,12 @@ function closure ( target, options ){
 
     Chosen.prototype.no_results = function(terms) {
       var no_results_html;
+<<<<<<< HEAD
+      no_results_html = $('<li class="no-results">' + this.results_none_found + ' "<span></span>"</li>');
+      no_results_html.find("span").first().html(terms);
+=======
       no_results_html = this.get_no_results_html(terms);
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
       this.search_results.append(no_results_html);
       return this.form_field_jq.trigger("chosen:no_results", {
         chosen: this
@@ -34755,6 +34954,72 @@ function closure ( target, options ){
       return this.pending_backstroke = null;
     };
 
+<<<<<<< HEAD
+    Chosen.prototype.keydown_checker = function(evt) {
+      var stroke, _ref1;
+      stroke = (_ref1 = evt.which) != null ? _ref1 : evt.keyCode;
+      this.search_field_scale();
+      if (stroke !== 8 && this.pending_backstroke) {
+        this.clear_backstroke();
+      }
+      switch (stroke) {
+        case 8:
+          this.backstroke_length = this.search_field.val().length;
+          break;
+        case 9:
+          if (this.results_showing && !this.is_multiple) {
+            this.result_select(evt);
+          }
+          this.mouse_on_container = false;
+          break;
+        case 13:
+          if (this.results_showing) {
+            evt.preventDefault();
+          }
+          break;
+        case 32:
+          if (this.disable_search) {
+            evt.preventDefault();
+          }
+          break;
+        case 38:
+          evt.preventDefault();
+          this.keyup_arrow();
+          break;
+        case 40:
+          evt.preventDefault();
+          this.keydown_arrow();
+          break;
+      }
+    };
+
+    Chosen.prototype.search_field_scale = function() {
+      var div, f_width, h, style, style_block, styles, w, _i, _len;
+      if (this.is_multiple) {
+        h = 0;
+        w = 0;
+        style_block = "position:absolute; left: -1000px; top: -1000px; display:none;";
+        styles = ['font-size', 'font-style', 'font-weight', 'font-family', 'line-height', 'text-transform', 'letter-spacing'];
+        for (_i = 0, _len = styles.length; _i < _len; _i++) {
+          style = styles[_i];
+          style_block += style + ":" + this.search_field.css(style) + ";";
+        }
+        div = $('<div />', {
+          'style': style_block
+        });
+        div.text(this.search_field.val());
+        $('body').append(div);
+        w = div.width() + 25;
+        div.remove();
+        f_width = this.container.outerWidth();
+        if (w > f_width - 10) {
+          w = f_width - 10;
+        }
+        return this.search_field.css({
+          'width': w + 'px'
+        });
+      }
+=======
     Chosen.prototype.search_field_scale = function() {
       var container_width, div, style, style_block, styles, width, _i, _len;
       if (!this.is_multiple) {
@@ -34785,6 +35050,7 @@ function closure ( target, options ){
     Chosen.prototype.trigger_form_field_change = function(extra) {
       this.form_field_jq.trigger("input", extra);
       return this.form_field_jq.trigger("change", extra);
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
     };
 
     return Chosen;
@@ -110300,7 +110566,11 @@ jQuery(window).on('load', function(){
 * https://github.com/RobinHerbots/Inputmask
 * Copyright (c) 2010 - 2017 Robin Herbots
 * Licensed under the MIT license (http://www.opensource.org/licenses/mit-license.php)
-* Version: 3.3.8
+<<<<<<< HEAD
+* Version: 3.3.7
+=======
+* Version: 3.3.10
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
 */
 
 !function(factory) {
@@ -110309,8 +110579,13 @@ jQuery(window).on('load', function(){
     function Inputmask(alias, options, internal) {
         if (!(this instanceof Inputmask)) return new Inputmask(alias, options, internal);
         this.el = undefined, this.events = {}, this.maskset = undefined, this.refreshValue = !1, 
+<<<<<<< HEAD
         !0 !== internal && ($.isPlainObject(alias) ? options = alias : (options = options || {}, 
         options.alias = alias), this.opts = $.extend(!0, {}, this.defaults, options), this.noMasksCache = options && options.definitions !== undefined, 
+=======
+        !0 !== internal && ($.isPlainObject(alias) ? options = alias : (options = options || {}).alias = alias, 
+        this.opts = $.extend(!0, {}, this.defaults, options), this.noMasksCache = options && options.definitions !== undefined, 
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
         this.userOptions = options || {}, this.isRTL = this.opts.numericInput, resolveAlias(this.opts.alias, options, this.opts));
     }
     function resolveAlias(aliasStr, options, opts) {
@@ -110322,8 +110597,13 @@ jQuery(window).on('load', function(){
     function generateMaskSet(opts, nocache) {
         function generateMask(mask, metadata, opts) {
             var regexMask = !1;
+<<<<<<< HEAD
             if (null !== mask && "" !== mask || (regexMask = null !== opts.regex, regexMask ? (mask = opts.regex, 
             mask = mask.replace(/^(\^)(.*)(\$)$/, "$2")) : (regexMask = !0, mask = ".*")), 1 === mask.length && !1 === opts.greedy && 0 !== opts.repeat && (opts.placeholder = ""), 
+=======
+            if (null !== mask && "" !== mask || ((regexMask = null !== opts.regex) ? mask = (mask = opts.regex).replace(/^(\^)(.*)(\$)$/, "$2") : (regexMask = !0, 
+            mask = ".*")), 1 === mask.length && !1 === opts.greedy && 0 !== opts.repeat && (opts.placeholder = ""), 
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
             opts.repeat > 0 || "*" === opts.repeat || "+" === opts.repeat) {
                 var repeatStart = "*" === opts.repeat ? 0 : "+" === opts.repeat ? 1 : opts.repeat;
                 mask = opts.groupmarker.start + mask + opts.groupmarker.end + opts.quantifiermarker.start + repeatStart + "," + opts.repeat + opts.quantifiermarker.end;
@@ -110359,10 +110639,18 @@ jQuery(window).on('load', function(){
         function getMaskTemplate(baseOnInput, minimalPos, includeMode) {
             minimalPos = minimalPos || 0;
             var ndxIntlzr, test, testPos, maskTemplate = [], pos = 0, lvp = getLastValidPosition();
+<<<<<<< HEAD
+            -1 === (maxLength = el !== undefined ? el.maxLength : undefined) && (maxLength = undefined);
             do {
                 !0 === baseOnInput && getMaskSet().validPositions[pos] ? (testPos = getMaskSet().validPositions[pos], 
                 test = testPos.match, ndxIntlzr = testPos.locator.slice(), maskTemplate.push(!0 === includeMode ? testPos.input : !1 === includeMode ? test.nativeDef : getPlaceholder(pos, test))) : (testPos = getTestTemplate(pos, ndxIntlzr, pos - 1), 
                 test = testPos.match, ndxIntlzr = testPos.locator.slice(), (!1 === opts.jitMasking || pos < lvp || "number" == typeof opts.jitMasking && isFinite(opts.jitMasking) && opts.jitMasking > pos) && maskTemplate.push(!1 === includeMode ? test.nativeDef : getPlaceholder(pos, test))), 
+=======
+            do {
+                !0 === baseOnInput && getMaskSet().validPositions[pos] ? (test = (testPos = getMaskSet().validPositions[pos]).match, 
+                ndxIntlzr = testPos.locator.slice(), maskTemplate.push(!0 === includeMode ? testPos.input : !1 === includeMode ? test.nativeDef : getPlaceholder(pos, test))) : (test = (testPos = getTestTemplate(pos, ndxIntlzr, pos - 1)).match, 
+                ndxIntlzr = testPos.locator.slice(), (!1 === opts.jitMasking || pos < lvp || "number" == typeof opts.jitMasking && isFinite(opts.jitMasking) && opts.jitMasking > pos) && maskTemplate.push(!1 === includeMode ? test.nativeDef : getPlaceholder(pos, test))), 
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
                 pos++;
             } while ((maxLength === undefined || pos < maxLength) && (null !== test.fn || "" !== test.def) || minimalPos > pos);
             return "" === maskTemplate[maskTemplate.length - 1] && maskTemplate.pop(), getMaskSet().maskLength = pos + 1, 
@@ -110408,8 +110696,12 @@ jQuery(window).on('load', function(){
             resetMaskSet(!0);
         }
         function determineTestTemplate(tests, guessNextBest) {
+<<<<<<< HEAD
             for (var testPos, testPositions = tests, lvp = getLastValidPosition(), lvTest = getMaskSet().validPositions[lvp] || getTests(0)[0], lvTestAltArr = lvTest.alternation !== undefined ? lvTest.locator[lvTest.alternation].toString().split(",") : [], ndx = 0; ndx < testPositions.length && (testPos = testPositions[ndx], 
             !(testPos.match && (opts.greedy && !0 !== testPos.match.optionalQuantifier || (!1 === testPos.match.optionality || !1 === testPos.match.newBlockMarker) && !0 !== testPos.match.optionalQuantifier) && (lvTest.alternation === undefined || lvTest.alternation !== testPos.alternation || testPos.locator[lvTest.alternation] !== undefined && checkAlternationMatch(testPos.locator[lvTest.alternation].toString().split(","), lvTestAltArr))) || !0 === guessNextBest && (null !== testPos.match.fn || /[0-9a-bA-Z]/.test(testPos.match.def))); ndx++) ;
+=======
+            for (var testPos, testPositions = tests, lvp = getLastValidPosition(), lvTest = getMaskSet().validPositions[lvp] || getTests(0)[0], lvTestAltArr = lvTest.alternation !== undefined ? lvTest.locator[lvTest.alternation].toString().split(",") : [], ndx = 0; ndx < testPositions.length && (!((testPos = testPositions[ndx]).match && (opts.greedy && !0 !== testPos.match.optionalQuantifier || (!1 === testPos.match.optionality || !1 === testPos.match.newBlockMarker) && !0 !== testPos.match.optionalQuantifier) && (lvTest.alternation === undefined || lvTest.alternation !== testPos.alternation || testPos.locator[lvTest.alternation] !== undefined && checkAlternationMatch(testPos.locator[lvTest.alternation].toString().split(","), lvTestAltArr))) || !0 === guessNextBest && (null !== testPos.match.fn || /[0-9a-bA-Z]/.test(testPos.match.def))); ndx++) ;
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
             return testPos;
         }
         function getTestTemplate(pos, ndxIntlzr, tstPs) {
@@ -110496,7 +110788,11 @@ jQuery(window).on('load', function(){
                                                 }(altMatch, altMatch2) || function(source, target) {
                                                     return null !== source.match.fn && null !== target.match.fn && target.match.fn.test(source.match.def.replace(/[\[\]]/g, ""), getMaskSet(), pos, !1, opts, !1);
                                                 }(altMatch, altMatch2)) {
+<<<<<<< HEAD
+                                                    altMatch.alternation == altMatch2.alternation && -1 === altMatch.locator[altMatch.alternation].toString().indexOf(altMatch2.locator[altMatch2.alternation].toString().split("")[0]) && (altMatch.na = altMatch.na || altMatch.locator[altMatch.alternation].toString(), 
+=======
                                                     altMatch.alternation === altMatch2.alternation && -1 === altMatch.locator[altMatch.alternation].toString().indexOf(altMatch2.locator[altMatch2.alternation].toString().split("")[0]) && (altMatch.na = altMatch.na || altMatch.locator[altMatch.alternation].toString(), 
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
                                                     -1 === altMatch.na.indexOf(altMatch.locator[altMatch.alternation].toString().split("")[0]) && (altMatch.na = altMatch.na + "," + altMatch.locator[altMatch2.alternation].toString().split("")[0]), 
                                                     dropMatch = !0, altMatch.locator[altMatch.alternation] = altMatch2.locator[altMatch2.alternation].toString().split("")[0] + "," + altMatch.locator[altMatch.alternation], 
                                                     malternateMatches.splice(malternateMatches.indexOf(altMatch2), 0, altMatch));
@@ -110556,16 +110852,24 @@ jQuery(window).on('load', function(){
                     for (var test, previousPos = pos - 1; (test = getMaskSet().validPositions[previousPos] || getMaskSet().tests[previousPos]) === undefined && previousPos > -1; ) previousPos--;
                     test !== undefined && previousPos > -1 && (ndxInitializer = function(tests) {
                         var locator = [];
+<<<<<<< HEAD
                         return $.isArray(tests) || (tests = [ tests ]), tests.length > 0 && (tests[0].alternation === undefined ? (locator = determineTestTemplate(tests.slice()).locator.slice(), 
                         0 === locator.length && (locator = tests[0].locator.slice())) : $.each(tests, function(ndx, tst) {
+=======
+                        return $.isArray(tests) || (tests = [ tests ]), tests.length > 0 && (tests[0].alternation === undefined ? 0 === (locator = determineTestTemplate(tests.slice()).locator.slice()).length && (locator = tests[0].locator.slice()) : $.each(tests, function(ndx, tst) {
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
                             if ("" !== tst.def) if (0 === locator.length) locator = tst.locator.slice(); else for (var i = 0; i < locator.length; i++) tst.locator[i] && -1 === locator[i].toString().indexOf(tst.locator[i]) && (locator[i] += "," + tst.locator[i]);
                         })), locator;
                     }(test), cacheDependency = ndxInitializer.join(""), testPos = previousPos);
                 }
                 if (getMaskSet().tests[pos] && getMaskSet().tests[pos][0].cd === cacheDependency) return filterTests(getMaskSet().tests[pos]);
+<<<<<<< HEAD
                 for (var mtndx = ndxInitializer.shift(); mtndx < maskTokens.length; mtndx++) {
                     if (resolveTestFromToken(maskTokens[mtndx], ndxInitializer, [ mtndx ]) && testPos === pos || testPos > pos) break;
                 }
+=======
+                for (var mtndx = ndxInitializer.shift(); mtndx < maskTokens.length && !(resolveTestFromToken(maskTokens[mtndx], ndxInitializer, [ mtndx ]) && testPos === pos || testPos > pos); mtndx++) ;
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
             }
             return (0 === matches.length || insertStop) && matches.push({
                 match: {
@@ -110629,7 +110933,11 @@ jQuery(window).on('load', function(){
             }
             return isMatch;
         }
+<<<<<<< HEAD
+        function isValid(pos, c, strict, fromSetValid, fromAlternate) {
+=======
         function isValid(pos, c, strict, fromSetValid, fromAlternate, validateOnly) {
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
             function isSelection(posObj) {
                 var selection = isRTL ? posObj.begin - posObj.end > 1 || posObj.begin - posObj.end == 1 : posObj.end - posObj.begin > 1 || posObj.end - posObj.begin == 1;
                 return selection && 0 === posObj.begin && posObj.end === getMaskSet().maskLength ? "full" : selection;
@@ -110701,18 +111009,31 @@ jQuery(window).on('load', function(){
             function fillMissingNonMask(maskPos) {
                 for (var pndx = maskPos - 1; pndx > -1 && !getMaskSet().validPositions[pndx]; pndx--) ;
                 var testTemplate, testsFromPos;
+<<<<<<< HEAD
                 for (pndx++; pndx < maskPos; pndx++) getMaskSet().validPositions[pndx] === undefined && (!1 === opts.jitMasking || opts.jitMasking > pndx) && (testsFromPos = getTests(pndx, getTestTemplate(pndx - 1).locator, pndx - 1).slice(), 
                 "" === testsFromPos[testsFromPos.length - 1].match.def && testsFromPos.pop(), (testTemplate = determineTestTemplate(testsFromPos)) && (testTemplate.match.def === opts.radixPointDefinitionSymbol || !isMask(pndx, !0) || $.inArray(opts.radixPoint, getBuffer()) < pndx && testTemplate.match.fn && testTemplate.match.fn.test(getPlaceholder(pndx), getMaskSet(), pndx, !1, opts)) && !1 !== (result = _isValid(pndx, getPlaceholder(pndx, testTemplate.match, !0) || (null == testTemplate.match.fn ? testTemplate.match.def : "" !== getPlaceholder(pndx) ? getPlaceholder(pndx) : getBuffer()[pndx]), !0)) && (getMaskSet().validPositions[result.pos || pndx].generatedInput = !0));
+=======
+                for (pndx++; pndx < maskPos; pndx++) getMaskSet().validPositions[pndx] === undefined && (!1 === opts.jitMasking || opts.jitMasking > pndx) && ("" === (testsFromPos = getTests(pndx, getTestTemplate(pndx - 1).locator, pndx - 1).slice())[testsFromPos.length - 1].match.def && testsFromPos.pop(), 
+                (testTemplate = determineTestTemplate(testsFromPos)) && (testTemplate.match.def === opts.radixPointDefinitionSymbol || !isMask(pndx, !0) || $.inArray(opts.radixPoint, getBuffer()) < pndx && testTemplate.match.fn && testTemplate.match.fn.test(getPlaceholder(pndx), getMaskSet(), pndx, !1, opts)) && !1 !== (result = _isValid(pndx, getPlaceholder(pndx, testTemplate.match, !0) || (null == testTemplate.match.fn ? testTemplate.match.def : "" !== getPlaceholder(pndx) ? getPlaceholder(pndx) : getBuffer()[pndx]), !0)) && (getMaskSet().validPositions[result.pos || pndx].generatedInput = !0));
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
             }
             strict = !0 === strict;
             var maskPos = pos;
             pos.begin !== undefined && (maskPos = isRTL && !isSelection(pos) ? pos.end : pos.begin);
             var result = !0, positionsClone = $.extend(!0, {}, getMaskSet().validPositions);
+<<<<<<< HEAD
+            if ($.isFunction(opts.preValidation) && !strict && !0 !== fromSetValid && (result = opts.preValidation(getBuffer(), maskPos, c, isSelection(pos), opts)), 
+            !0 === result) {
+                if (fillMissingNonMask(maskPos), isSelection(pos) && (handleRemove(undefined, Inputmask.keyCode.DELETE, pos, !0), 
+                maskPos = getMaskSet().p), maskPos < getMaskSet().maskLength && (maxLength === undefined || maskPos < maxLength) && (result = _isValid(maskPos, c, strict), 
+                (!strict || !0 === fromSetValid) && !1 === result)) {
+=======
             if ($.isFunction(opts.preValidation) && !strict && !0 !== fromSetValid && !0 !== validateOnly && (result = opts.preValidation(getBuffer(), maskPos, c, isSelection(pos), opts)), 
             !0 === result) {
                 if (fillMissingNonMask(maskPos), isSelection(pos) && (handleRemove(undefined, Inputmask.keyCode.DELETE, pos, !0, !0), 
                 maskPos = getMaskSet().p), maskPos < getMaskSet().maskLength && (maxLength === undefined || maskPos < maxLength) && (result = _isValid(maskPos, c, strict), 
                 (!strict || !0 === fromSetValid) && !1 === result && !0 !== validateOnly)) {
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
                     var currentPosValid = getMaskSet().validPositions[maskPos];
                     if (!currentPosValid || null !== currentPosValid.match.fn || currentPosValid.match.def !== c && c !== opts.skipOptionalPartCharacter) {
                         if ((opts.insertMode || getMaskSet().validPositions[seekNext(maskPos)] === undefined) && !isMask(maskPos, !0)) for (var nPos = maskPos + 1, snPos = seekNext(maskPos); nPos <= snPos; nPos++) if (!1 !== (result = _isValid(nPos, c, strict))) {
@@ -110729,9 +111050,15 @@ jQuery(window).on('load', function(){
                                             }
                                             equality < i && (equality = i, bestMatch = tst);
                                         }
+<<<<<<< HEAD
                                     }), bestMatch = $.extend({}, bestMatch, {
                                         input: getPlaceholder(ps, bestMatch.match, !0) || bestMatch.match.def
                                     }), bestMatch.generatedInput = !0, setValidPosition(ps, bestMatch, !0), getMaskSet().validPositions[newPos] = undefined, 
+=======
+                                    }), (bestMatch = $.extend({}, bestMatch, {
+                                        input: getPlaceholder(ps, bestMatch.match, !0) || bestMatch.match.def
+                                    })).generatedInput = !0, setValidPosition(ps, bestMatch, !0), getMaskSet().validPositions[newPos] = undefined, 
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
                                     _isValid(newPos, vp.input, !0);
                                 }
                             }(maskPos, result.pos !== undefined ? result.pos : nPos), maskPos = nPos;
@@ -110765,8 +111092,12 @@ jQuery(window).on('load', function(){
                                     !0 !== possibilityPos.generatedInput && validInputs.push(possibilityPos.input)), 
                                     staticInputsBeforePosAlternate++, getMaskSet().validPositions[decisionPos].generatedInput = !/[0-9a-bA-Z]/.test(test.match.def), 
                                     getMaskSet().validPositions[decisionPos].input = test.match.def) : getMaskSet().validPositions[decisionPos].input = possibilityPos.input, 
+<<<<<<< HEAD
                                     i = decisionPos + 1; i < getLastValidPosition(undefined, !0) + 1; i++) validPos = getMaskSet().validPositions[i], 
                                     validPos && !0 !== validPos.generatedInput && /[0-9a-bA-Z]/.test(validPos.input) ? validInputs.push(validPos.input) : i < pos && staticInputsBeforePos++, 
+=======
+                                    i = decisionPos + 1; i < getLastValidPosition(undefined, !0) + 1; i++) (validPos = getMaskSet().validPositions[i]) && !0 !== validPos.generatedInput && /[0-9a-bA-Z]/.test(validPos.input) ? validInputs.push(validPos.input) : i < pos && staticInputsBeforePos++, 
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
                                     delete getMaskSet().validPositions[i];
                                     for (verifyValidInput && validInputs[0] === test.match.def && validInputs.shift(), 
                                     resetMaskSet(!0), isValidRslt = !0; validInputs.length > 0; ) {
@@ -110777,7 +111108,11 @@ jQuery(window).on('load', function(){
                                         getMaskSet().validPositions[decisionPos].locator = possibilities;
                                         var targetLvp = getLastValidPosition(pos) + 1;
                                         for (i = decisionPos + 1; i < getLastValidPosition() + 1; i++) ((validPos = getMaskSet().validPositions[i]) === undefined || null == validPos.match.fn) && i < pos + (staticInputsBeforePosAlternate - staticInputsBeforePos) && staticInputsBeforePosAlternate++;
+<<<<<<< HEAD
                                         pos += staticInputsBeforePosAlternate - staticInputsBeforePos, isValidRslt = isValid(pos > targetLvp ? targetLvp : pos, c, strict, fromSetValid, !0);
+=======
+                                        isValidRslt = isValid((pos += staticInputsBeforePosAlternate - staticInputsBeforePos) > targetLvp ? targetLvp : pos, c, strict, fromSetValid, !0);
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
                                     }
                                     if (isValidRslt) return !1;
                                     resetMaskSet(), getMaskSet().validPositions = $.extend(!0, {}, validPsClone);
@@ -110790,7 +111125,11 @@ jQuery(window).on('load', function(){
                     pos: maskPos
                 });
             }
+<<<<<<< HEAD
+            if ($.isFunction(opts.postValidation) && !1 !== result && !strict && !0 !== fromSetValid) {
+=======
             if ($.isFunction(opts.postValidation) && !1 !== result && !strict && !0 !== fromSetValid && !0 !== validateOnly) {
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
                 var postResult = opts.postValidation(getBuffer(!0), result, opts);
                 if (postResult.refreshFromBuffer && postResult.buffer) {
                     var refresh = postResult.refreshFromBuffer;
@@ -110798,7 +111137,11 @@ jQuery(window).on('load', function(){
                 }
                 result = !0 === postResult ? result : postResult;
             }
+<<<<<<< HEAD
+            return result && result.pos === undefined && (result.pos = maskPos), !1 === result && (resetMaskSet(!0), 
+=======
             return result && result.pos === undefined && (result.pos = maskPos), !1 !== result && !0 !== validateOnly || (resetMaskSet(!0), 
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
             getMaskSet().validPositions = $.extend(!0, {}, positionsClone)), result;
         }
         function isMask(pos, strict) {
@@ -110820,8 +111163,12 @@ jQuery(window).on('load', function(){
         function seekPrevious(pos, newBlock) {
             var tests, position = pos;
             if (position <= 0) return 0;
+<<<<<<< HEAD
             for (;--position > 0 && (!0 === newBlock && !0 !== getTest(position).match.newBlockMarker || !0 !== newBlock && !isMask(position) && (tests = getTests(position), 
             tests.length < 2 || 2 === tests.length && "" === tests[1].match.def)); ) ;
+=======
+            for (;--position > 0 && (!0 === newBlock && !0 !== getTest(position).match.newBlockMarker || !0 !== newBlock && !isMask(position) && ((tests = getTests(position)).length < 2 || 2 === tests.length && "" === tests[1].match.def)); ) ;
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
             return position;
         }
         function getBufferElement(position) {
@@ -110829,7 +111176,11 @@ jQuery(window).on('load', function(){
         }
         function writeBuffer(input, buffer, caretPos, event, triggerInputEvent) {
             if (event && $.isFunction(opts.onBeforeWrite)) {
+<<<<<<< HEAD
+                var result = opts.onBeforeWrite(event, buffer, caretPos, opts);
+=======
                 var result = opts.onBeforeWrite.call(inputmask, event, buffer, caretPos, opts);
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
                 if (result) {
                     if (result.refreshFromBuffer) {
                         var refresh = result.refreshFromBuffer;
@@ -110839,13 +111190,21 @@ jQuery(window).on('load', function(){
                     caretPos !== undefined && (caretPos = result.caret !== undefined ? result.caret : caretPos);
                 }
             }
+<<<<<<< HEAD
+            input !== undefined && (input.inputmask._valueSet(buffer.join("")), caretPos === undefined || event !== undefined && "blur" === event.type ? renderColorMask(input, buffer, caretPos) : android && "input" === event.type ? setTimeout(function() {
+=======
             input !== undefined && (input.inputmask._valueSet(buffer.join("")), caretPos === undefined || event !== undefined && "blur" === event.type ? renderColorMask(input, caretPos, 0 === buffer.length) : android && event && "input" === event.type ? setTimeout(function() {
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
                 caret(input, caretPos);
             }, 0) : caret(input, caretPos), !0 === triggerInputEvent && (skipInputEvent = !0, 
             $(input).trigger("input")));
         }
         function getPlaceholder(pos, test, returnPL) {
+<<<<<<< HEAD
             if (test = test || getTest(pos).match, test.placeholder !== undefined || !0 === returnPL) return $.isFunction(test.placeholder) ? test.placeholder(opts) : test.placeholder;
+=======
+            if ((test = test || getTest(pos).match).placeholder !== undefined || !0 === returnPL) return $.isFunction(test.placeholder) ? test.placeholder(opts) : test.placeholder;
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
             if (null === test.fn) {
                 if (pos > -1 && getMaskSet().validPositions[pos] === undefined) {
                     var prevTest, tests = getTests(pos), staticAlternations = [];
@@ -110860,6 +111219,16 @@ jQuery(window).on('load', function(){
             function isTemplateMatch(ndx, charCodes) {
                 return -1 !== getBufferTemplate().slice(ndx, seekNext(ndx)).join("").indexOf(charCodes) && !isMask(ndx) && getTest(ndx).match.nativeDef === charCodes.charAt(charCodes.length - 1);
             }
+<<<<<<< HEAD
+            var inputValue = nptvl.slice(), charCodes = "", initialNdx = 0, result = undefined;
+            if (resetMaskSet(), getMaskSet().p = seekNext(-1), !strict) if (!0 !== opts.autoUnmask) {
+                var staticInput = getBufferTemplate().slice(0, seekNext(-1)).join(""), matches = inputValue.join("").match(new RegExp("^" + Inputmask.escapeRegex(staticInput), "g"));
+                matches && matches.length > 0 && (inputValue.splice(0, matches.length * staticInput.length), 
+                initialNdx = seekNext(initialNdx));
+            } else initialNdx = seekNext(initialNdx);
+            if ($.each(inputValue, function(ndx, charCode) {
+                if (charCode !== undefined) {
+=======
             var inputValue = nptvl.slice(), charCodes = "", initialNdx = -1, result = undefined;
             if (resetMaskSet(), strict || !0 === opts.autoUnmask) initialNdx = seekNext(initialNdx); else {
                 var staticInput = getBufferTemplate().slice(0, seekNext(-1)).join(""), matches = inputValue.join("").match(new RegExp("^" + Inputmask.escapeRegex(staticInput), "g"));
@@ -110869,6 +111238,7 @@ jQuery(window).on('load', function(){
             if (-1 === initialNdx ? (getMaskSet().p = seekNext(initialNdx), initialNdx = 0) : getMaskSet().p = initialNdx, 
             $.each(inputValue, function(ndx, charCode) {
                 if (charCode !== undefined) if (getMaskSet().validPositions[ndx] === undefined && inputValue[ndx] === getPlaceholder(ndx) && isMask(ndx, !0) && !1 === isValid(ndx, inputValue[ndx], !0, undefined, undefined, !0)) getMaskSet().p++; else {
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
                     var keypress = new $.Event("_checkval");
                     keypress.which = charCode.charCodeAt(0), charCodes += charCode;
                     var lvp = getLastValidPosition(undefined, !0), lvTest = getMaskSet().validPositions[lvp], nextTest = getTestTemplate(lvp + 1, lvTest ? lvTest.locator.slice() : undefined, lvp);
@@ -110878,9 +111248,15 @@ jQuery(window).on('load', function(){
                         initialNdx = pos + 1, charCodes = "";
                     } else result = EventHandlers.keypressEvent.call(input, keypress, !0, !1, !0, lvp + 1);
                     if (!1 !== result && !strict && $.isFunction(opts.onBeforeWrite)) {
+<<<<<<< HEAD
+                        var fp = result.forwardPosition;
+                        if (result = opts.onBeforeWrite(keypress, getBuffer(), result.forwardPosition, opts), 
+                        result.forwardPosition = fp, result && result.refreshFromBuffer) {
+=======
                         var origResult = result;
                         if (result = opts.onBeforeWrite.call(inputmask, keypress, getBuffer(), result.forwardPosition, opts), 
                         (result = $.extend(origResult, result)) && result.refreshFromBuffer) {
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
                             var refresh = result.refreshFromBuffer;
                             refreshFromBuffer(!0 === refresh ? refresh : refresh.start, refresh.end, result.buffer), 
                             resetMaskSet(!0), result.caret && (getMaskSet().p = result.caret, result.forwardPosition = result.caret);
@@ -110903,12 +111279,17 @@ jQuery(window).on('load', function(){
             var unmaskedValue = 0 === umValue.length ? "" : (isRTL ? umValue.reverse() : umValue).join("");
             if ($.isFunction(opts.onUnMask)) {
                 var bufferValue = (isRTL ? getBuffer().slice().reverse() : getBuffer()).join("");
+<<<<<<< HEAD
+                unmaskedValue = opts.onUnMask(bufferValue, unmaskedValue, opts);
+=======
                 unmaskedValue = opts.onUnMask.call(inputmask, bufferValue, unmaskedValue, opts);
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
             }
             return unmaskedValue;
         }
         function caret(input, begin, end, notranslate) {
             function translatePosition(pos) {
+<<<<<<< HEAD
                 if (!0 !== notranslate && isRTL && "number" == typeof pos && (!opts.greedy || "" !== opts.placeholder)) {
                     pos = getBuffer().join("").length - pos;
                 }
@@ -110921,11 +111302,25 @@ jQuery(window).on('load', function(){
             end = range.endOffset)) : document.selection && document.selection.createRange && (range = document.selection.createRange(), 
             begin = 0 - range.duplicate().moveStart("character", -input.inputmask._valueGet().length), 
             end = begin + range.text.length), {
+=======
+                return !0 === notranslate || !isRTL || "number" != typeof pos || opts.greedy && "" === opts.placeholder || (pos = getBuffer().join("").length - pos), 
+                pos;
+            }
+            var range;
+            if (begin === undefined) return input.setSelectionRange ? (begin = input.selectionStart, 
+            end = input.selectionEnd) : window.getSelection ? (range = window.getSelection().getRangeAt(0)).commonAncestorContainer.parentNode !== input && range.commonAncestorContainer !== input || (begin = range.startOffset, 
+            end = range.endOffset) : document.selection && document.selection.createRange && (end = (begin = 0 - (range = document.selection.createRange()).duplicate().moveStart("character", -input.inputmask._valueGet().length)) + range.text.length), 
+            {
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
                 begin: translatePosition(begin),
                 end: translatePosition(end)
             };
             if (begin.begin !== undefined && (end = begin.end, begin = begin.begin), "number" == typeof begin) {
+<<<<<<< HEAD
                 begin = translatePosition(begin), end = translatePosition(end), end = "number" == typeof end ? end : begin;
+=======
+                begin = translatePosition(begin), end = "number" == typeof (end = translatePosition(end)) ? end : begin;
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
                 var scrollCalc = parseInt(((input.ownerDocument.defaultView || window).getComputedStyle ? (input.ownerDocument.defaultView || window).getComputedStyle(input, null) : input.currentStyle).fontSize) * end;
                 if (input.scrollLeft = scrollCalc > input.scrollWidth ? scrollCalc : 0, mobile || !1 !== opts.insertMode || begin !== end || end++, 
                 input.setSelectionRange) input.selectionStart = begin, input.selectionEnd = end; else if (window.getSelection) {
@@ -110938,9 +111333,15 @@ jQuery(window).on('load', function(){
                     range.collapse(!0);
                     var sel = window.getSelection();
                     sel.removeAllRanges(), sel.addRange(range);
+<<<<<<< HEAD
                 } else input.createTextRange && (range = input.createTextRange(), range.collapse(!0), 
                 range.moveEnd("character", end), range.moveStart("character", begin), range.select());
+                renderColorMask(input, undefined, {
+=======
+                } else input.createTextRange && ((range = input.createTextRange()).collapse(!0), 
+                range.moveEnd("character", end), range.moveStart("character", begin), range.select());
                 renderColorMask(input, {
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
                     begin: begin,
                     end: end
                 });
@@ -110948,10 +111349,17 @@ jQuery(window).on('load', function(){
         }
         function determineLastRequiredPosition(returnDefinition) {
             var pos, testPos, buffer = getBuffer(), bl = buffer.length, lvp = getLastValidPosition(), positions = {}, lvTest = getMaskSet().validPositions[lvp], ndxIntlzr = lvTest !== undefined ? lvTest.locator.slice() : undefined;
+<<<<<<< HEAD
             for (pos = lvp + 1; pos < buffer.length; pos++) testPos = getTestTemplate(pos, ndxIntlzr, pos - 1), 
             ndxIntlzr = testPos.locator.slice(), positions[pos] = $.extend(!0, {}, testPos);
             var lvTestAlt = lvTest && lvTest.alternation !== undefined ? lvTest.locator[lvTest.alternation] : undefined;
             for (pos = bl - 1; pos > lvp && (testPos = positions[pos], (testPos.match.optionality || testPos.match.optionalQuantifier && testPos.match.newBlockMarker || lvTestAlt && (lvTestAlt !== positions[pos].locator[lvTest.alternation] && null != testPos.match.fn || null === testPos.match.fn && testPos.locator[lvTest.alternation] && checkAlternationMatch(testPos.locator[lvTest.alternation].toString().split(","), lvTestAlt.toString().split(",")) && "" !== getTests(pos)[0].def)) && buffer[pos] === getPlaceholder(pos, testPos.match)); pos--) bl--;
+=======
+            for (pos = lvp + 1; pos < buffer.length; pos++) ndxIntlzr = (testPos = getTestTemplate(pos, ndxIntlzr, pos - 1)).locator.slice(), 
+            positions[pos] = $.extend(!0, {}, testPos);
+            var lvTestAlt = lvTest && lvTest.alternation !== undefined ? lvTest.locator[lvTest.alternation] : undefined;
+            for (pos = bl - 1; pos > lvp && (((testPos = positions[pos]).match.optionality || testPos.match.optionalQuantifier && testPos.match.newBlockMarker || lvTestAlt && (lvTestAlt !== positions[pos].locator[lvTest.alternation] && null != testPos.match.fn || null === testPos.match.fn && testPos.locator[lvTest.alternation] && checkAlternationMatch(testPos.locator[lvTest.alternation].toString().split(","), lvTestAlt.toString().split(",")) && "" !== getTests(pos)[0].def)) && buffer[pos] === getPlaceholder(pos, testPos.match)); pos--) bl--;
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
             return returnDefinition ? {
                 l: bl,
                 def: positions[bl] ? positions[bl].match : undefined
@@ -111018,26 +111426,78 @@ jQuery(window).on('load', function(){
                 for (caretPos = 0, itl = inputText.length; caretPos <= itl; caretPos++) {
                     if (e.innerHTML += inputText.charAt(caretPos) || "_", e.offsetWidth >= clientx) {
                         var offset1 = clientx - previousWidth, offset2 = e.offsetWidth - clientx;
+<<<<<<< HEAD
                         e.innerHTML = inputText.charAt(caretPos), offset1 -= e.offsetWidth / 3, caretPos = offset1 < offset2 ? caretPos - 1 : caretPos;
+=======
+                        e.innerHTML = inputText.charAt(caretPos), caretPos = (offset1 -= e.offsetWidth / 3) < offset2 ? caretPos - 1 : caretPos;
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
                         break;
                     }
                     previousWidth = e.offsetWidth;
                 }
                 return document.body.removeChild(e), caretPos;
             }
+<<<<<<< HEAD
+            function position() {
+                colorMask.style.position = "absolute", colorMask.style.top = offset.top + "px", 
+                colorMask.style.left = offset.left + "px", colorMask.style.width = parseInt(input.offsetWidth) - parseInt(computedStyle.paddingLeft) - parseInt(computedStyle.paddingRight) - parseInt(computedStyle.borderLeftWidth) - parseInt(computedStyle.borderRightWidth) + "px", 
+                colorMask.style.height = parseInt(input.offsetHeight) - parseInt(computedStyle.paddingTop) - parseInt(computedStyle.paddingBottom) - parseInt(computedStyle.borderTopWidth) - parseInt(computedStyle.borderBottomWidth) + "px", 
+                colorMask.style.lineHeight = colorMask.style.height, colorMask.style.zIndex = isNaN(computedStyle.zIndex) ? -1 : computedStyle.zIndex - 1, 
+                colorMask.style.webkitAppearance = "textfield", colorMask.style.mozAppearance = "textfield", 
+                colorMask.style.Appearance = "textfield";
+            }
+            var offset = $(input).position(), computedStyle = (input.ownerDocument.defaultView || window).getComputedStyle(input, null);
+            colorMask = document.createElement("div"), document.body.appendChild(colorMask);
+            for (var style in computedStyle) computedStyle.hasOwnProperty(style) && isNaN(style) && "cssText" !== style && -1 == style.indexOf("webkit") && (colorMask.style[style] = computedStyle[style]);
+            input.style.backgroundColor = "transparent", input.style.color = "transparent", 
+            input.style.webkitAppearance = "caret", input.style.mozAppearance = "caret", input.style.Appearance = "caret", 
+            position(), $(window).on("resize", function(e) {
+                offset = $(input).position(), computedStyle = (input.ownerDocument.defaultView || window).getComputedStyle(input, null), 
+                position();
+            }), $(input).on("click", function(e) {
+                return caret(input, findCaretPos(e.clientX)), EventHandlers.clickEvent.call(this, [ e ]);
+=======
             var computedStyle = (input.ownerDocument.defaultView || window).getComputedStyle(input, null), template = document.createElement("div");
             template.style.width = computedStyle.width, template.style.textAlign = computedStyle.textAlign, 
-            colorMask = document.createElement("div"), colorMask.className = "im-colormask", 
-            input.parentNode.insertBefore(colorMask, input), input.parentNode.removeChild(input), 
-            colorMask.appendChild(template), colorMask.appendChild(input), input.style.left = template.offsetLeft + "px", 
-            $(input).on("click", function(e) {
+            (colorMask = document.createElement("div")).className = "im-colormask", input.parentNode.insertBefore(colorMask, input), 
+            input.parentNode.removeChild(input), colorMask.appendChild(template), colorMask.appendChild(input), 
+            input.style.left = template.offsetLeft + "px", $(input).on("click", function(e) {
                 return caret(input, findCaretPos(e.clientX)), EventHandlers.clickEvent.call(input, [ e ]);
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
             }), $(input).on("keydown", function(e) {
                 e.shiftKey || !1 === opts.insertMode || setTimeout(function() {
                     renderColorMask(input);
                 }, 0);
             });
         }
+<<<<<<< HEAD
+        function renderColorMask(input, buffer, caretPos) {
+            function handleStatic() {
+                isStatic || null !== test.fn && testPos.input !== undefined ? isStatic && null !== test.fn && testPos.input !== undefined && (isStatic = !1, 
+                maskTemplate += "</span>") : (isStatic = !0, maskTemplate += "<span class='im-static''>");
+            }
+            if (colorMask !== undefined) {
+                buffer = buffer || getBuffer(), caretPos === undefined ? caretPos = caret(input) : caretPos.begin === undefined && (caretPos = {
+                    begin: caretPos,
+                    end: caretPos
+                });
+                var maskTemplate = "", isStatic = !1;
+                if ("" != buffer) {
+                    var ndxIntlzr, test, testPos, pos = 0, lvp = getLastValidPosition();
+                    do {
+                        pos === caretPos.begin && document.activeElement === input && (maskTemplate += "<span class='im-caret' style='border-right-width: 1px;border-right-style: solid;'></span>"), 
+                        getMaskSet().validPositions[pos] ? (testPos = getMaskSet().validPositions[pos], 
+                        test = testPos.match, ndxIntlzr = testPos.locator.slice(), handleStatic(), maskTemplate += testPos.input) : (testPos = getTestTemplate(pos, ndxIntlzr, pos - 1), 
+                        test = testPos.match, ndxIntlzr = testPos.locator.slice(), (!1 === opts.jitMasking || pos < lvp || "number" == typeof opts.jitMasking && isFinite(opts.jitMasking) && opts.jitMasking > pos) && (handleStatic(), 
+                        maskTemplate += getPlaceholder(pos, test))), pos++;
+                    } while ((maxLength === undefined || pos < maxLength) && (null !== test.fn || "" !== test.def) || lvp > pos);
+                }
+                colorMask.innerHTML = maskTemplate;
+            }
+        }
+        maskset = maskset || this.maskset, opts = opts || this.opts;
+        var undoValue, $el, maxLength, colorMask, valueBuffer, el = this.el, isRTL = this.isRTL, skipKeyPressEvent = !1, skipInputEvent = !1, ignorable = !1, mouseEnter = !1, EventRuler = {
+=======
         function renderColorMask(input, caretPos, clear) {
             function handleStatic() {
                 isStatic || null !== test.fn && testPos.input !== undefined ? isStatic && (null !== test.fn && testPos.input !== undefined || "" === test.def) && (isStatic = !1, 
@@ -111068,6 +111528,7 @@ jQuery(window).on('load', function(){
         }
         maskset = maskset || this.maskset, opts = opts || this.opts;
         var undoValue, $el, maxLength, colorMask, inputmask = this, el = this.el, isRTL = this.isRTL, skipKeyPressEvent = !1, skipInputEvent = !1, ignorable = !1, mouseEnter = !1, EventRuler = {
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
             on: function(input, eventName, eventHandler) {
                 var ev = function(e) {
                     if (this.inputmask === undefined && "FORM" !== this.nodeName) {
@@ -111104,16 +111565,28 @@ jQuery(window).on('load', function(){
                     }
                 };
                 input.inputmask.events[eventName] = input.inputmask.events[eventName] || [], input.inputmask.events[eventName].push(ev), 
+<<<<<<< HEAD
+                -1 !== $.inArray(eventName, [ "submit", "reset" ]) ? null != input.form && $(input.form).on(eventName, ev) : $(input).on(eventName, ev);
+=======
                 -1 !== $.inArray(eventName, [ "submit", "reset" ]) ? null !== input.form && $(input.form).on(eventName, ev) : $(input).on(eventName, ev);
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
             },
             off: function(input, event) {
                 if (input.inputmask && input.inputmask.events) {
                     var events;
+<<<<<<< HEAD
                     event ? (events = [], events[event] = input.inputmask.events[event]) : events = input.inputmask.events, 
                     $.each(events, function(eventName, evArr) {
                         for (;evArr.length > 0; ) {
                             var ev = evArr.pop();
+                            -1 !== $.inArray(eventName, [ "submit", "reset" ]) ? null != input.form && $(input.form).off(eventName, ev) : $(input).off(eventName, ev);
+=======
+                    event ? (events = [])[event] = input.inputmask.events[event] : events = input.inputmask.events, 
+                    $.each(events, function(eventName, evArr) {
+                        for (;evArr.length > 0; ) {
+                            var ev = evArr.pop();
                             -1 !== $.inArray(eventName, [ "submit", "reset" ]) ? null !== input.form && $(input.form).off(eventName, ev) : $(input).off(eventName, ev);
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
                         }
                         delete input.inputmask.events[eventName];
                     });
@@ -111187,7 +111660,11 @@ jQuery(window).on('load', function(){
                 }
                 var pasteValue = inputValue;
                 if ($.isFunction(opts.onBeforePaste)) {
+<<<<<<< HEAD
+                    if (!1 === (pasteValue = opts.onBeforePaste(inputValue, opts))) return e.preventDefault();
+=======
                     if (!1 === (pasteValue = opts.onBeforePaste.call(inputmask, inputValue, opts))) return e.preventDefault();
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
                     pasteValue || (pasteValue = inputValue);
                 }
                 return checkVal(input, !1, !1, isRTL ? pasteValue.split("").reverse() : pasteValue.toString().split("")), 
@@ -111198,10 +111675,45 @@ jQuery(window).on('load', function(){
                 var input = this, inputValue = input.inputmask._valueGet();
                 if (getBuffer().join("") !== inputValue) {
                     var caretPos = caret(input);
+<<<<<<< HEAD
+                    if ("." === inputValue.charAt(caretPos.begin - 1) && "" !== opts.radixPoint && (inputValue = inputValue.split(""), 
+                    inputValue[caretPos.begin - 1] = opts.radixPoint.charAt(0), inputValue = inputValue.join("")), 
+                    inputValue.charAt(caretPos.begin - 1) === opts.radixPoint && inputValue.length > getBuffer().length) {
+                        var keypress = new $.Event("keypress");
+                        return keypress.which = opts.radixPoint.charCodeAt(0), EventHandlers.keypressEvent.call(input, keypress, !0, !0, !1, caretPos.begin), 
+                        !1;
+                    }
+                    if (inputValue = inputValue.replace(new RegExp("(" + Inputmask.escapeRegex(getBufferTemplate().join("")) + ")*"), ""), 
+                    iemobile) {
+                        var inputChar = inputValue.replace(getBuffer().join(""), "");
+                        if (1 === inputChar.length) {
+                            var keypress = new $.Event("keypress");
+                            return keypress.which = inputChar.charCodeAt(0), EventHandlers.keypressEvent.call(input, keypress, !0, !0, !1, getMaskSet().validPositions[caretPos.begin - 1] ? caretPos.begin : caretPos.begin - 1), 
+                            !1;
+                        }
+                    }
+                    if (caretPos.begin > inputValue.length && (caret(input, inputValue.length), caretPos = caret(input)), 
+                    getBuffer().length - inputValue.length != 1 || inputValue.charAt(caretPos.begin) === getBuffer()[caretPos.begin] || inputValue.charAt(caretPos.begin + 1) === getBuffer()[caretPos.begin] || isMask(caretPos.begin)) {
+                        var stickyParts = [], bufferTemplate = getBufferTemplate().join("");
+                        for (stickyParts.push(inputValue.substr(0, caretPos.begin)), stickyParts.push(inputValue.substr(caretPos.begin)); null === inputValue.match(Inputmask.escapeRegex(bufferTemplate) + "$"); ) bufferTemplate = bufferTemplate.slice(1);
+                        inputValue = inputValue.replace(bufferTemplate, ""), $.isFunction(opts.onBeforeMask) && (inputValue = opts.onBeforeMask(inputValue, opts) || inputValue), 
+                        checkVal(input, !0, !1, inputValue.split(""), e), function(input, frontPart, backPart) {
+                            var targetPos = caret(input).begin, currentValue = input.inputmask._valueGet(), pos = currentValue.indexOf(frontPart), currentPos = targetPos;
+                            if (0 === pos && targetPos !== frontPart.length) targetPos = frontPart.length; else {
+                                for (;null === currentValue.match(Inputmask.escapeRegex(backPart) + "$"); ) backPart = backPart.substr(1);
+                                var pos2 = currentValue.indexOf(backPart);
+                                -1 !== pos2 && "" !== backPart && targetPos > pos2 && pos2 > pos && (targetPos = pos2);
+                            }
+                            isMask(targetPos) || (targetPos = seekNext(targetPos)), currentPos !== targetPos && (caret(input, targetPos), 
+                            android && setTimeout(function() {
+                                caret(input, targetPos);
+                            }, 0));
+                        }(input, stickyParts[0], stickyParts[1]), !0 === isComplete(getBuffer()) && $(input).trigger("complete");
+                    } else e.keyCode = Inputmask.keyCode.BACKSPACE, EventHandlers.keydownEvent.call(input, e);
+=======
                     if (!1 === function(input, inputValue, caretPos) {
-                        if ("." === inputValue.charAt(caretPos.begin - 1) && "" !== opts.radixPoint && (inputValue = inputValue.split(""), 
-                        inputValue[caretPos.begin - 1] = opts.radixPoint.charAt(0), inputValue = inputValue.join("")), 
-                        inputValue.charAt(caretPos.begin - 1) === opts.radixPoint && inputValue.length > getBuffer().length) {
+                        if ("." === inputValue.charAt(caretPos.begin - 1) && "" !== opts.radixPoint && ((inputValue = inputValue.split(""))[caretPos.begin - 1] = opts.radixPoint.charAt(0), 
+                        inputValue = inputValue.join("")), inputValue.charAt(caretPos.begin - 1) === opts.radixPoint && inputValue.length > getBuffer().length) {
                             var keypress = new $.Event("keypress");
                             return keypress.which = opts.radixPoint.charCodeAt(0), EventHandlers.keypressEvent.call(input, keypress, !0, !0, !1, caretPos.begin - 1), 
                             !1;
@@ -111231,20 +111743,29 @@ jQuery(window).on('load', function(){
                         keypress.which = entry.charCodeAt(0), ignorable = !1, EventHandlers.keypressEvent.call(input, keypress);
                     }) : (selection.begin === selection.end - 1 && caret(input, seekPrevious(selection.begin + 1), selection.end), 
                     e.keyCode = Inputmask.keyCode.DELETE, EventHandlers.keydownEvent.call(input, e)), 
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
                     e.preventDefault();
                 }
             },
             setValueEvent: function(e) {
                 this.inputmask.refreshValue = !1;
                 var input = this, value = input.inputmask._valueGet(!0);
+<<<<<<< HEAD
+                $.isFunction(opts.onBeforeMask) && (value = opts.onBeforeMask(value, opts) || value), 
+=======
                 $.isFunction(opts.onBeforeMask) && (value = opts.onBeforeMask.call(inputmask, value, opts) || value), 
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
                 value = value.split(""), checkVal(input, !0, !1, isRTL ? value.reverse() : value), 
                 undoValue = getBuffer().join(""), (opts.clearMaskOnLostFocus || opts.clearIncomplete) && input.inputmask._valueGet() === getBufferTemplate().join("") && input.inputmask._valueSet("");
             },
             focusEvent: function(e) {
                 var input = this, nptValue = input.inputmask._valueGet();
                 opts.showMaskOnFocus && (!opts.showMaskOnHover || opts.showMaskOnHover && "" === nptValue) && (input.inputmask._valueGet() !== getBuffer().join("") ? writeBuffer(input, getBuffer(), seekNext(getLastValidPosition())) : !1 === mouseEnter && caret(input, seekNext(getLastValidPosition()))), 
+<<<<<<< HEAD
+                !0 === opts.positionCaretOnTab && !1 === mouseEnter && (writeBuffer(input, getBuffer(), caret(input)), 
+=======
                 !0 === opts.positionCaretOnTab && !1 === mouseEnter && "" !== nptValue && (writeBuffer(input, getBuffer(), caret(input)), 
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
                 EventHandlers.clickEvent.apply(input, [ e, !0 ])), undoValue = getBuffer().join("");
             },
             mouseleaveEvent: function(e) {
@@ -111288,11 +111809,19 @@ jQuery(window).on('load', function(){
 
                           default:
                             var clickPosition = selectedCaret.begin, lvclickPosition = getLastValidPosition(clickPosition, !0), lastPosition = seekNext(lvclickPosition);
+<<<<<<< HEAD
+                            if (clickPosition < lastPosition) caret(input, isMask(clickPosition) || isMask(clickPosition - 1) ? clickPosition : seekNext(clickPosition)); else {
+                                var placeholder = getPlaceholder(lastPosition), lvp = getMaskSet().validPositions[lvclickPosition], tt = getTestTemplate(lastPosition, lvp ? lvp.match.locator : undefined, lvp);
+                                if ("" !== placeholder && getBuffer()[lastPosition] !== placeholder && !0 !== tt.match.optionalQuantifier || !isMask(lastPosition) && tt.match.def === placeholder) {
+                                    var newPos = seekNext(lastPosition);
+                                    clickPosition >= newPos && (lastPosition = newPos);
+=======
                             if (clickPosition < lastPosition) caret(input, isMask(clickPosition, !0) || isMask(clickPosition - 1, !0) ? clickPosition : seekNext(clickPosition)); else {
                                 var lvp = getMaskSet().validPositions[lvclickPosition], tt = getTestTemplate(lastPosition, lvp ? lvp.match.locator : undefined, lvp), placeholder = getPlaceholder(lastPosition, tt.match);
                                 if ("" !== placeholder && getBuffer()[lastPosition] !== placeholder && !0 !== tt.match.optionalQuantifier && !0 !== tt.match.newBlockMarker || !isMask(lastPosition, !0) && tt.match.def === placeholder) {
                                     var newPos = seekNext(lastPosition);
                                     (clickPosition >= newPos || clickPosition === lastPosition) && (lastPosition = newPos);
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
                                 }
                                 caret(input, lastPosition);
                             }
@@ -111342,18 +111871,26 @@ jQuery(window).on('load', function(){
                 }, 0);
             }
         };
+<<<<<<< HEAD
+=======
         Inputmask.prototype.positionColorMask = function(input, template) {
             input.style.left = template.offsetLeft + "px";
         };
         var valueBuffer;
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
         if (actionObj !== undefined) switch (actionObj.action) {
           case "isComplete":
             return el = actionObj.el, isComplete(getBuffer());
 
           case "unmaskedvalue":
             return el !== undefined && actionObj.value === undefined || (valueBuffer = actionObj.value, 
+<<<<<<< HEAD
+            valueBuffer = ($.isFunction(opts.onBeforeMask) ? opts.onBeforeMask(valueBuffer, opts) || valueBuffer : valueBuffer).split(""), 
+            checkVal(undefined, !1, !1, isRTL ? valueBuffer.reverse() : valueBuffer), $.isFunction(opts.onBeforeWrite) && opts.onBeforeWrite(undefined, getBuffer(), 0, opts)), 
+=======
             valueBuffer = ($.isFunction(opts.onBeforeMask) ? opts.onBeforeMask.call(inputmask, valueBuffer, opts) || valueBuffer : valueBuffer).split(""), 
             checkVal(undefined, !1, !1, isRTL ? valueBuffer.reverse() : valueBuffer), $.isFunction(opts.onBeforeWrite) && opts.onBeforeWrite.call(inputmask, undefined, getBuffer(), 0, opts)), 
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
             unmaskedvalue(el);
 
           case "mask":
@@ -111365,7 +111902,11 @@ jQuery(window).on('load', function(){
                         var el = document.createElement("input");
                         el.setAttribute("type", elementType), isSupported = "text" === el.type, el = null;
                     } else isSupported = "partial";
+<<<<<<< HEAD
+                    return !1 !== isSupported && function(npt) {
+=======
                     return !1 !== isSupported ? function(npt) {
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
                         function getter() {
                             return this.inputmask ? this.inputmask.opts.autoUnmask ? this.inputmask.unmaskedvalue() : -1 !== getLastValidPosition() || !0 !== opts.nullable ? document.activeElement === this && opts.clearMaskOnLostFocus ? (isRTL ? clearOptionalTail(getBuffer().slice()).reverse() : clearOptionalTail(getBuffer().slice())).join("") : valueGet.call(this) : "" : valueGet.call(this);
                         }
@@ -111440,12 +111981,19 @@ jQuery(window).on('load', function(){
                                 });
                             }(npt));
                         }
-                    }(input) : input.inputmask = undefined, isSupported;
+<<<<<<< HEAD
+                    }(input), isSupported;
                 }(elem, opts);
-                if (!1 !== isSupported && (el = elem, $el = $(el), maxLength = el !== undefined ? el.maxLength : undefined, 
-                -1 === maxLength && (maxLength = undefined), !0 === opts.colorMask && initializeColorMask(el), 
+                if (!1 !== isSupported && (el = elem, $el = $(el), !0 === opts.colorMask && initializeColorMask(el), 
                 android && (el.hasOwnProperty("inputmode") && (el.inputmode = opts.inputmode, el.setAttribute("inputmode", opts.inputmode)), 
                 "rtfm" === opts.androidHack && (!0 !== opts.colorMask && initializeColorMask(el), 
+=======
+                    }(input) : input.inputmask = undefined, isSupported;
+                }(elem, opts);
+                if (!1 !== isSupported && (el = elem, $el = $(el), -1 === (maxLength = el !== undefined ? el.maxLength : undefined) && (maxLength = undefined), 
+                !0 === opts.colorMask && initializeColorMask(el), android && (el.hasOwnProperty("inputmode") && (el.inputmode = opts.inputmode, 
+                el.setAttribute("inputmode", opts.inputmode)), "rtfm" === opts.androidHack && (!0 !== opts.colorMask && initializeColorMask(el), 
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
                 el.type = "password")), !0 === isSupported && (EventRuler.on(el, "submit", EventHandlers.submitEvent), 
                 EventRuler.on(el, "reset", EventHandlers.resetEvent), EventRuler.on(el, "mouseenter", EventHandlers.mouseenterEvent), 
                 EventRuler.on(el, "blur", EventHandlers.blurEvent), EventRuler.on(el, "focus", EventHandlers.focusEvent), 
@@ -111454,13 +112002,21 @@ jQuery(window).on('load', function(){
                 EventRuler.on(el, "dragdrop", EventHandlers.pasteEvent), EventRuler.on(el, "drop", EventHandlers.pasteEvent), 
                 EventRuler.on(el, "cut", EventHandlers.cutEvent), EventRuler.on(el, "complete", opts.oncomplete), 
                 EventRuler.on(el, "incomplete", opts.onincomplete), EventRuler.on(el, "cleared", opts.oncleared), 
+<<<<<<< HEAD
+                android || !0 === opts.inputEventOnly || (EventRuler.on(el, "keydown", EventHandlers.keydownEvent), 
+=======
                 android || !0 === opts.inputEventOnly ? el.removeAttribute("maxLength") : (EventRuler.on(el, "keydown", EventHandlers.keydownEvent), 
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
                 EventRuler.on(el, "keypress", EventHandlers.keypressEvent)), EventRuler.on(el, "compositionstart", $.noop), 
                 EventRuler.on(el, "compositionupdate", $.noop), EventRuler.on(el, "compositionend", $.noop), 
                 EventRuler.on(el, "keyup", $.noop), EventRuler.on(el, "input", EventHandlers.inputFallBackEvent), 
                 EventRuler.on(el, "beforeinput", $.noop)), EventRuler.on(el, "setvalue", EventHandlers.setValueEvent), 
                 undoValue = getBufferTemplate().join(""), "" !== el.inputmask._valueGet(!0) || !1 === opts.clearMaskOnLostFocus || document.activeElement === el)) {
+<<<<<<< HEAD
+                    var initialValue = $.isFunction(opts.onBeforeMask) ? opts.onBeforeMask(el.inputmask._valueGet(!0), opts) || el.inputmask._valueGet(!0) : el.inputmask._valueGet(!0);
+=======
                     var initialValue = $.isFunction(opts.onBeforeMask) ? opts.onBeforeMask.call(inputmask, el.inputmask._valueGet(!0), opts) || el.inputmask._valueGet(!0) : el.inputmask._valueGet(!0);
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
                     "" !== initialValue && checkVal(el, !0, !1, isRTL ? initialValue.split("").reverse() : initialValue.split(""));
                     var buffer = getBuffer().slice();
                     undoValue = buffer.join(""), !1 === isComplete(buffer) && opts.clearIncomplete && resetMaskSet(), 
@@ -111471,7 +112027,11 @@ jQuery(window).on('load', function(){
             break;
 
           case "format":
+<<<<<<< HEAD
+            return valueBuffer = ($.isFunction(opts.onBeforeMask) ? opts.onBeforeMask(actionObj.value, opts) || actionObj.value : actionObj.value).split(""), 
+=======
             return valueBuffer = ($.isFunction(opts.onBeforeMask) ? opts.onBeforeMask.call(inputmask, actionObj.value, opts) || actionObj.value : actionObj.value).split(""), 
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
             checkVal(undefined, !0, !1, isRTL ? valueBuffer.reverse() : valueBuffer), actionObj.metadata ? {
                 value: isRTL ? getBuffer().slice().reverse().join("") : getBuffer().join(""),
                 metadata: maskScope.call(this, {
@@ -111545,7 +112105,11 @@ jQuery(window).on('load', function(){
             onKeyDown: $.noop,
             onBeforeMask: null,
             onBeforePaste: function(pastedValue, opts) {
+<<<<<<< HEAD
+                return $.isFunction(opts.onBeforeMask) ? opts.onBeforeMask(pastedValue, opts) : pastedValue;
+=======
                 return $.isFunction(opts.onBeforeMask) ? opts.onBeforeMask.call(this, pastedValue, opts) : pastedValue;
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
             },
             onBeforeWrite: null,
             onUnMask: null,
@@ -111577,22 +112141,38 @@ jQuery(window).on('load', function(){
             casing: null,
             inputmode: "verbatim",
             colorMask: !1,
+<<<<<<< HEAD
+            androidHack: !1
+        },
+        definitions: {
+            "9": {
+                validator: "[0-9]",
+=======
             androidHack: !1,
             importDataAttributes: !0
         },
         definitions: {
             "9": {
-                validator: "[0-9\uff11-\uff19]",
+                validator: "[0-9１-９]",
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
                 cardinality: 1,
                 definitionSymbol: "*"
             },
             a: {
+<<<<<<< HEAD
                 validator: "[A-Za-z\u0410-\u044f\u0401\u0451\xc0-\xff\xb5]",
+=======
+                validator: "[A-Za-zА-яЁёÀ-ÿµ]",
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
                 cardinality: 1,
                 definitionSymbol: "*"
             },
             "*": {
-                validator: "[0-9\uff11-\uff19A-Za-z\u0410-\u044f\u0401\u0451\xc0-\xff\xb5]",
+<<<<<<< HEAD
+                validator: "[0-9A-Za-z\u0410-\u044f\u0401\u0451\xc0-\xff\xb5]",
+=======
+                validator: "[0-9１-９A-Za-zА-яЁёÀ-ÿµ]",
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
                 cardinality: 1
             }
         },
@@ -111604,16 +112184,40 @@ jQuery(window).on('load', function(){
                     null !== (optionData = optionData !== undefined ? optionData : npt.getAttribute(dataAttribute + "-" + option)) && ("string" == typeof optionData && (0 === option.indexOf("on") ? optionData = window[optionData] : "false" === optionData ? optionData = !1 : "true" === optionData && (optionData = !0)), 
                     userOptions[option] = optionData);
                 }
+<<<<<<< HEAD
+                ("rtl" === npt.dir || opts.rightAlign) && (npt.style.textAlign = "right"), ("rtl" === npt.dir || opts.numericInput) && (npt.dir = "ltr", 
+                npt.removeAttribute("dir"), opts.isRTL = !0);
+                var option, dataoptions, optionData, p, attrOptions = npt.getAttribute(dataAttribute);
+                if (attrOptions && "" !== attrOptions && (attrOptions = attrOptions.replace(new RegExp("'", "g"), '"'), 
+                dataoptions = JSON.parse("{" + attrOptions + "}")), dataoptions) {
+                    optionData = undefined;
+                    for (p in dataoptions) if ("alias" === p.toLowerCase()) {
+                        optionData = dataoptions[p];
+                        break;
+                    }
+                }
+                importOption("alias", optionData), userOptions.alias && resolveAlias(userOptions.alias, userOptions, opts);
+                for (option in opts) {
+                    if (dataoptions) {
+                        optionData = undefined;
+                        for (p in dataoptions) if (p.toLowerCase() === option.toLowerCase()) {
+=======
                 if (!0 === opts.importDataAttributes) {
                     var option, dataoptions, optionData, p, attrOptions = npt.getAttribute(dataAttribute);
                     if (attrOptions && "" !== attrOptions && (attrOptions = attrOptions.replace(new RegExp("'", "g"), '"'), 
                     dataoptions = JSON.parse("{" + attrOptions + "}")), dataoptions) {
                         optionData = undefined;
                         for (p in dataoptions) if ("alias" === p.toLowerCase()) {
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
                             optionData = dataoptions[p];
                             break;
                         }
                     }
+<<<<<<< HEAD
+                    importOption(option, optionData);
+                }
+                return $.extend(!0, opts, userOptions), opts;
+=======
                     importOption("alias", optionData), userOptions.alias && resolveAlias(userOptions.alias, userOptions, opts);
                     for (option in opts) {
                         if (dataoptions) {
@@ -111629,6 +112233,7 @@ jQuery(window).on('load', function(){
                 return $.extend(!0, opts, userOptions), ("rtl" === npt.dir || opts.rightAlign) && (npt.style.textAlign = "right"), 
                 ("rtl" === npt.dir || opts.numericInput) && (npt.dir = "ltr", npt.removeAttribute("dir"), 
                 opts.isRTL = !0), opts;
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
             }
             var that = this;
             return "string" == typeof elems && (elems = document.getElementById(elems) || document.querySelectorAll(elems)), 
@@ -111636,11 +112241,18 @@ jQuery(window).on('load', function(){
                 var scopedOpts = $.extend(!0, {}, that.opts);
                 importAttributeOptions(el, scopedOpts, $.extend(!0, {}, that.userOptions), that.dataAttribute);
                 var maskset = generateMaskSet(scopedOpts, that.noMasksCache);
+<<<<<<< HEAD
+                maskset !== undefined && (el.inputmask !== undefined && el.inputmask.remove(), el.inputmask = new Inputmask(undefined, undefined, !0), 
+                el.inputmask.opts = scopedOpts, el.inputmask.noMasksCache = that.noMasksCache, el.inputmask.userOptions = $.extend(!0, {}, that.userOptions), 
+                el.inputmask.isRTL = scopedOpts.isRTL, el.inputmask.el = el, el.inputmask.maskset = maskset, 
+                $.data(el, "_inputmask_opts", scopedOpts), maskScope.call(el.inputmask, {
+=======
                 maskset !== undefined && (el.inputmask !== undefined && (el.inputmask.opts.autoUnmask = !0, 
                 el.inputmask.remove()), el.inputmask = new Inputmask(undefined, undefined, !0), 
                 el.inputmask.opts = scopedOpts, el.inputmask.noMasksCache = that.noMasksCache, el.inputmask.userOptions = $.extend(!0, {}, that.userOptions), 
                 el.inputmask.isRTL = scopedOpts.isRTL || scopedOpts.numericInput, el.inputmask.el = el, 
                 el.inputmask.maskset = maskset, $.data(el, "_inputmask_opts", scopedOpts), maskScope.call(el.inputmask, {
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
                     action: "mask"
                 }));
             }), elems && elems[0] ? elems[0].inputmask || this : this;
@@ -111709,7 +112321,11 @@ jQuery(window).on('load', function(){
             function insertTestDefinition(mtoken, element, position) {
                 position = position !== undefined ? position : mtoken.matches.length;
                 var prevMatch = mtoken.matches[position - 1];
+<<<<<<< HEAD
+                if (regexMask) 0 === element.indexOf("[") || escaped ? mtoken.matches.splice(position++, 0, {
+=======
                 if (regexMask) 0 === element.indexOf("[") || escaped && /\\d|\\s|\\w]/i.test(element) || "." === element ? mtoken.matches.splice(position++, 0, {
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
                     fn: new RegExp(element, opts.casing ? "i" : ""),
                     cardinality: 1,
                     optionality: mtoken.isOptional,
@@ -111718,7 +112334,11 @@ jQuery(window).on('load', function(){
                     def: element,
                     placeholder: undefined,
                     nativeDef: element
+<<<<<<< HEAD
+                }) : $.each(element.split(""), function(ndx, lmnt) {
+=======
                 }) : (escaped && (element = element[element.length - 1]), $.each(element.split(""), function(ndx, lmnt) {
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
                     prevMatch = mtoken.matches[position - 1], mtoken.matches.splice(position++, 0, {
                         fn: null,
                         cardinality: 0,
@@ -111729,7 +112349,11 @@ jQuery(window).on('load', function(){
                         placeholder: opts.staticDefinitionSymbol !== undefined ? lmnt : undefined,
                         nativeDef: lmnt
                     });
+<<<<<<< HEAD
+                }), escaped = !1; else {
+=======
                 })), escaped = !1; else {
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
                     var maskdef = (opts.definitions ? opts.definitions[element] : undefined) || Inputmask.prototype.definitions[element];
                     if (maskdef && !escaped) {
                         for (var prevalidators = maskdef.prevalidator, prevalidatorsL = prevalidators ? prevalidators.length : 0, i = 1; i < maskdef.cardinality; i++) {
@@ -111785,8 +112409,12 @@ jQuery(window).on('load', function(){
                     currentOpeningToken.isAlternator) {
                         alternator = openenings.pop();
                         for (var mndx = 0; mndx < alternator.matches.length; mndx++) alternator.matches[mndx].isGroup = !1;
+<<<<<<< HEAD
                         openenings.length > 0 ? (currentOpeningToken = openenings[openenings.length - 1], 
                         currentOpeningToken.matches.push(alternator)) : currentToken.matches.push(alternator);
+=======
+                        openenings.length > 0 ? (currentOpeningToken = openenings[openenings.length - 1]).matches.push(alternator) : currentToken.matches.push(alternator);
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
                     }
                 } else insertTestDefinition(currentToken, m);
             }
@@ -111807,7 +112435,11 @@ jQuery(window).on('load', function(){
             }
             var match, m, openingToken, currentOpeningToken, alternator, lastMatch, groupToken, tokenizer = /(?:[?*+]|\{[0-9\+\*]+(?:,[0-9\+\*]*)?\})|[^.?*+^${[]()|\\]+|./g, regexTokenizer = /\[\^?]?(?:[^\\\]]+|\\[\S\s]?)*]?|\\(?:0(?:[0-3][0-7]{0,2}|[4-7][0-7]?)?|[1-9][0-9]*|x[0-9A-Fa-f]{2}|u[0-9A-Fa-f]{4}|c[A-Za-z]|[\S\s]?)|\((?:\?[:=!]?)?|(?:[?*+]|\{[0-9]+(?:,[0-9]*)?\})\??|[^.?*+^${[()|\\]+|./g, escaped = !1, currentToken = new MaskToken(), openenings = [], maskTokens = [];
             for (regexMask && (opts.optionalmarker.start = undefined, opts.optionalmarker.end = undefined); match = regexMask ? regexTokenizer.exec(mask) : tokenizer.exec(mask); ) {
+<<<<<<< HEAD
+                if (m = match[0], regexMask && !0 !== escaped) switch (m.charAt(0)) {
+=======
                 if (m = match[0], regexMask) switch (m.charAt(0)) {
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
                   case "?":
                     m = "{0,1}";
                     break;
@@ -111824,13 +112456,21 @@ jQuery(window).on('load', function(){
                   case opts.optionalmarker.end:
                   case opts.groupmarker.end:
                     if (openingToken = openenings.pop(), openingToken.openGroup = !1, openingToken !== undefined) if (openenings.length > 0) {
+<<<<<<< HEAD
                         if (currentOpeningToken = openenings[openenings.length - 1], currentOpeningToken.matches.push(openingToken), 
+=======
+                        if ((currentOpeningToken = openenings[openenings.length - 1]).matches.push(openingToken), 
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
                         currentOpeningToken.isAlternator) {
                             alternator = openenings.pop();
                             for (var mndx = 0; mndx < alternator.matches.length; mndx++) alternator.matches[mndx].isGroup = !1, 
                             alternator.matches[mndx].alternatorGroup = !1;
+<<<<<<< HEAD
                             openenings.length > 0 ? (currentOpeningToken = openenings[openenings.length - 1], 
                             currentOpeningToken.matches.push(alternator)) : currentToken.matches.push(alternator);
+=======
+                            openenings.length > 0 ? (currentOpeningToken = openenings[openenings.length - 1]).matches.push(alternator) : currentToken.matches.push(alternator);
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
                         }
                     } else currentToken.matches.push(openingToken); else defaultCase();
                     break;
@@ -111844,25 +112484,41 @@ jQuery(window).on('load', function(){
                     break;
 
                   case opts.quantifiermarker.start:
+<<<<<<< HEAD
                     var quantifier = new MaskToken(!1, !1, !0);
                     m = m.replace(/[{}]/g, "");
                     var mq = m.split(","), mq0 = isNaN(mq[0]) ? mq[0] : parseInt(mq[0]), mq1 = 1 === mq.length ? mq0 : isNaN(mq[1]) ? mq[1] : parseInt(mq[1]);
+=======
+                    var quantifier = new MaskToken(!1, !1, !0), mq = (m = m.replace(/[{}]/g, "")).split(","), mq0 = isNaN(mq[0]) ? mq[0] : parseInt(mq[0]), mq1 = 1 === mq.length ? mq0 : isNaN(mq[1]) ? mq[1] : parseInt(mq[1]);
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
                     if ("*" !== mq1 && "+" !== mq1 || (mq0 = "*" === mq1 ? 0 : 1), quantifier.quantifier = {
                         min: mq0,
                         max: mq1
                     }, openenings.length > 0) {
                         var matches = openenings[openenings.length - 1].matches;
+<<<<<<< HEAD
                         match = matches.pop(), match.isGroup || (groupToken = new MaskToken(!0), groupToken.matches.push(match), 
                         match = groupToken), matches.push(match), matches.push(quantifier);
                     } else match = currentToken.matches.pop(), match.isGroup || (regexMask && null === match.fn && "." === match.def && (match.fn = new RegExp(match.def, opts.casing ? "i" : "")), 
                     groupToken = new MaskToken(!0), groupToken.matches.push(match), match = groupToken), 
                     currentToken.matches.push(match), currentToken.matches.push(quantifier);
+=======
+                        (match = matches.pop()).isGroup || ((groupToken = new MaskToken(!0)).matches.push(match), 
+                        match = groupToken), matches.push(match), matches.push(quantifier);
+                    } else (match = currentToken.matches.pop()).isGroup || (regexMask && null === match.fn && "." === match.def && (match.fn = new RegExp(match.def, opts.casing ? "i" : "")), 
+                    (groupToken = new MaskToken(!0)).matches.push(match), match = groupToken), currentToken.matches.push(match), 
+                    currentToken.matches.push(quantifier);
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
                     break;
 
                   case opts.alternatormarker:
                     if (openenings.length > 0) {
+<<<<<<< HEAD
                         currentOpeningToken = openenings[openenings.length - 1];
                         var subToken = currentOpeningToken.matches[currentOpeningToken.matches.length - 1];
+=======
+                        var subToken = (currentOpeningToken = openenings[openenings.length - 1]).matches[currentOpeningToken.matches.length - 1];
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
                         lastMatch = currentOpeningToken.openGroup && (subToken.matches === undefined || !1 === subToken.isGroup && !1 === subToken.isAlternator) ? openenings.pop() : currentOpeningToken.matches.pop();
                     } else lastMatch = currentToken.matches.pop();
                     if (lastMatch.isAlternator) openenings.push(lastMatch); else if (lastMatch.alternatorGroup ? (alternator = openenings.pop(), 
@@ -111943,7 +112599,11 @@ jQuery(window).on('load', function(){
 * https://github.com/RobinHerbots/Inputmask
 * Copyright (c) 2010 - 2017 Robin Herbots
 * Licensed under the MIT license (http://www.opensource.org/licenses/mit-license.php)
-* Version: 3.3.8
+<<<<<<< HEAD
+* Version: 3.3.7
+=======
+* Version: 3.3.10
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
 */
 
 !function(factory) {
@@ -111951,12 +112611,20 @@ jQuery(window).on('load', function(){
 }(function($, Inputmask) {
     return Inputmask.extendDefinitions({
         A: {
+<<<<<<< HEAD
             validator: "[A-Za-z\u0410-\u044f\u0401\u0451\xc0-\xff\xb5]",
+=======
+            validator: "[A-Za-zА-яЁёÀ-ÿµ]",
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
             cardinality: 1,
             casing: "upper"
         },
         "&": {
+<<<<<<< HEAD
             validator: "[0-9A-Za-z\u0410-\u044f\u0401\u0451\xc0-\xff\xb5]",
+=======
+            validator: "[0-9A-Za-zА-яЁёÀ-ÿµ]",
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
             cardinality: 1,
             casing: "upper"
         },
@@ -111999,7 +112667,11 @@ jQuery(window).on('load', function(){
             mask: "*{1,64}[.*{1,64}][.*{1,64}][.*{1,63}]@-{1,63}.-{1,63}[.-{1,63}][.-{1,63}]",
             greedy: !1,
             onBeforePaste: function(pastedValue, opts) {
+<<<<<<< HEAD
                 return pastedValue = pastedValue.toLowerCase(), pastedValue.replace("mailto:", "");
+=======
+                return (pastedValue = pastedValue.toLowerCase()).replace("mailto:", "");
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
             },
             definitions: {
                 "*": {
@@ -112040,7 +112712,11 @@ jQuery(window).on('load', function(){
 * https://github.com/RobinHerbots/Inputmask
 * Copyright (c) 2010 - 2017 Robin Herbots
 * Licensed under the MIT license (http://www.opensource.org/licenses/mit-license.php)
-* Version: 3.3.8
+<<<<<<< HEAD
+* Version: 3.3.7
+=======
+* Version: 3.3.10
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
 */
 
 !function(factory) {
@@ -112105,7 +112781,11 @@ jQuery(window).on('load', function(){
             unmaskAsNumber: !1,
             inputmode: "numeric",
             preValidation: function(buffer, pos, c, isSelection, opts) {
+<<<<<<< HEAD
+                if ("-" === c || c == opts.negationSymbol.front) return !0 === opts.allowMinus && (opts.isNegative = opts.isNegative === undefined || !opts.isNegative, 
+=======
                 if ("-" === c || c === opts.negationSymbol.front) return !0 === opts.allowMinus && (opts.isNegative = opts.isNegative === undefined || !opts.isNegative, 
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
                 "" === buffer.join("") || {
                     caret: pos,
                     dopost: !0
@@ -112120,12 +112800,21 @@ jQuery(window).on('load', function(){
             },
             postValidation: function(buffer, currentResult, opts) {
                 var suffix = opts.suffix.split(""), prefix = opts.prefix.split("");
+<<<<<<< HEAD
+                if (currentResult.pos == undefined && currentResult.caret !== undefined && !0 !== currentResult.dopost) return currentResult;
+                var caretPos = currentResult.caret != undefined ? currentResult.caret : currentResult.pos, maskedValue = buffer.slice();
+                opts.numericInput && (caretPos = maskedValue.length - caretPos - 1, maskedValue = maskedValue.reverse());
+                var charAtPos = maskedValue[caretPos];
+                if (charAtPos === opts.groupSeparator && (caretPos += 1, charAtPos = maskedValue[caretPos]), 
+                caretPos == maskedValue.length - opts.suffix.length - 1 && charAtPos === opts.radixPoint) return currentResult;
+=======
                 if (currentResult.pos === undefined && currentResult.caret !== undefined && !0 !== currentResult.dopost) return currentResult;
                 var caretPos = currentResult.caret !== undefined ? currentResult.caret : currentResult.pos, maskedValue = buffer.slice();
                 opts.numericInput && (caretPos = maskedValue.length - caretPos - 1, maskedValue = maskedValue.reverse());
                 var charAtPos = maskedValue[caretPos];
-                if (charAtPos === opts.groupSeparator && (caretPos += 1, charAtPos = maskedValue[caretPos]), 
+                if (charAtPos === opts.groupSeparator && (charAtPos = maskedValue[caretPos += 1]), 
                 caretPos === maskedValue.length - opts.suffix.length - 1 && charAtPos === opts.radixPoint) return currentResult;
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
                 charAtPos !== undefined && charAtPos !== opts.radixPoint && charAtPos !== opts.negationSymbol.front && charAtPos !== opts.negationSymbol.back && (maskedValue[caretPos] = "?", 
                 opts.prefix.length > 0 && caretPos >= (!1 === opts.isNegative ? 1 : 0) && caretPos < opts.prefix.length - 1 + (!1 === opts.isNegative ? 1 : 0) ? prefix[caretPos - (!1 === opts.isNegative ? 1 : 0)] = "?" : opts.suffix.length > 0 && caretPos >= maskedValue.length - opts.suffix.length - (!1 === opts.isNegative ? 1 : 0) && (suffix[caretPos - (maskedValue.length - opts.suffix.length - (!1 === opts.isNegative ? 1 : 0))] = "?")), 
                 prefix = prefix.join(""), suffix = suffix.join("");
@@ -112134,7 +112823,11 @@ jQuery(window).on('load', function(){
                 processValue = processValue.replace(new RegExp("[-" + Inputmask.escapeRegex(opts.negationSymbol.front) + "]", "g"), ""), 
                 processValue = processValue.replace(new RegExp(Inputmask.escapeRegex(opts.negationSymbol.back) + "$"), ""), 
                 isNaN(opts.placeholder) && (processValue = processValue.replace(new RegExp(Inputmask.escapeRegex(opts.placeholder), "g"), "")), 
+<<<<<<< HEAD
+                processValue.length > 1 && 1 !== processValue.indexOf(opts.radixPoint) && ("0" == charAtPos && (processValue = processValue.replace(/^\?/g, "")), 
+=======
                 processValue.length > 1 && 1 !== processValue.indexOf(opts.radixPoint) && ("0" === charAtPos && (processValue = processValue.replace(/^\?/g, "")), 
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
                 processValue = processValue.replace(/^0/g, "")), processValue.charAt(0) === opts.radixPoint && "" !== opts.radixPoint && !0 !== opts.numericInput && (processValue = "0" + processValue), 
                 "" !== processValue) {
                     if (processValue = processValue.split(""), (!opts.digitsOptional || opts.enforceDigitsOnBlur && "blur" === currentResult.event) && isFinite(opts.digits)) {
@@ -112142,6 +112835,25 @@ jQuery(window).on('load', function(){
                         -1 === radixPosition && (processValue.push(opts.radixPoint), radixPosition = processValue.length - 1);
                         for (var i = 1; i <= opts.digits; i++) opts.digitsOptional && (!opts.enforceDigitsOnBlur || "blur" !== currentResult.event) || processValue[radixPosition + i] !== undefined && processValue[radixPosition + i] !== opts.placeholder.charAt(0) ? -1 !== rpb && maskedValue[rpb + i] !== undefined && (processValue[radixPosition + i] = processValue[radixPosition + i] || maskedValue[rpb + i]) : processValue[radixPosition + i] = currentResult.placeholder || opts.placeholder.charAt(0);
                     }
+<<<<<<< HEAD
+                    !0 !== opts.autoGroup || "" === opts.groupSeparator || charAtPos === opts.radixPoint && currentResult.pos === undefined && !currentResult.dopost ? processValue = processValue.join("") : (processValue = Inputmask(function(buffer, opts) {
+                        var postMask = "";
+                        if (postMask += "(" + opts.groupSeparator + "*{" + opts.groupSize + "}){*}", "" !== opts.radixPoint) {
+                            var radixSplit = buffer.join("").split(opts.radixPoint);
+                            radixSplit[1] && (postMask += opts.radixPoint + "*{" + radixSplit[1].match(/^\d*\??\d*/)[0].length + "}");
+                        }
+                        return postMask;
+                    }(processValue, opts), {
+                        numericInput: !0,
+                        jitMasking: !0,
+                        definitions: {
+                            "*": {
+                                validator: "[0-9?]",
+                                cardinality: 1
+                            }
+                        }
+                    }).format(processValue.join("")), processValue.charAt(0) === opts.groupSeparator && processValue.substr(1));
+=======
                     if (!0 !== opts.autoGroup || "" === opts.groupSeparator || charAtPos === opts.radixPoint && currentResult.pos === undefined && !currentResult.dopost) processValue = processValue.join(""); else {
                         var addRadix = processValue[processValue.length - 1] === opts.radixPoint && currentResult.c === opts.radixPoint;
                         processValue = Inputmask(function(buffer, opts) {
@@ -112163,12 +112875,17 @@ jQuery(window).on('load', function(){
                         }).format(processValue.join("")), addRadix && (processValue += opts.radixPoint), 
                         processValue.charAt(0) === opts.groupSeparator && processValue.substr(1);
                     }
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
                 }
                 if (opts.isNegative && "blur" === currentResult.event && (opts.isNegative = "0" !== processValue), 
                 processValue = prefix + processValue, processValue += suffix, opts.isNegative && (processValue = opts.negationSymbol.front + processValue, 
                 processValue += opts.negationSymbol.back), processValue = processValue.split(""), 
+<<<<<<< HEAD
                 charAtPos !== undefined) if (charAtPos !== opts.radixPoint && charAtPos !== opts.negationSymbol.front && charAtPos !== opts.negationSymbol.back) caretPos = $.inArray("?", processValue), 
                 caretPos > -1 ? processValue[caretPos] = charAtPos : caretPos = currentResult.caret || 0; else if (charAtPos === opts.radixPoint || charAtPos === opts.negationSymbol.front || charAtPos === opts.negationSymbol.back) {
+=======
+                charAtPos !== undefined) if (charAtPos !== opts.radixPoint && charAtPos !== opts.negationSymbol.front && charAtPos !== opts.negationSymbol.back) (caretPos = $.inArray("?", processValue)) > -1 ? processValue[caretPos] = charAtPos : caretPos = currentResult.caret || 0; else if (charAtPos === opts.radixPoint || charAtPos === opts.negationSymbol.front || charAtPos === opts.negationSymbol.back) {
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
                     var newCaretPos = $.inArray(charAtPos, processValue);
                     -1 !== newCaretPos && (caretPos = newCaretPos);
                 }
@@ -112217,6 +112934,10 @@ jQuery(window).on('load', function(){
                     }
                     return opts.postValidation(buffer, {
                         caret: caretPos,
+<<<<<<< HEAD
+                        dopost: !0,
+=======
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
                         placeholder: "0",
                         event: "blur"
                     }, opts);
@@ -112241,17 +112962,25 @@ jQuery(window).on('load', function(){
                         var isValid = strict ? new RegExp("[0-9" + Inputmask.escapeRegex(opts.groupSeparator) + "]").test(chrs) : new RegExp("[0-9]").test(chrs);
                         if (!0 === isValid) {
                             if (!0 !== opts.numericInput && maskset.validPositions[pos] !== undefined && "~" === maskset.validPositions[pos].match.def && !isSelection) {
+<<<<<<< HEAD
                                 var processValue = maskset.buffer.join("");
                                 processValue = processValue.replace(new RegExp("[-" + Inputmask.escapeRegex(opts.negationSymbol.front) + "]", "g"), ""), 
                                 processValue = processValue.replace(new RegExp(Inputmask.escapeRegex(opts.negationSymbol.back) + "$"), "");
                                 var pvRadixSplit = processValue.split(opts.radixPoint);
+=======
+                                var processValue = maskset.buffer.join(""), pvRadixSplit = (processValue = (processValue = processValue.replace(new RegExp("[-" + Inputmask.escapeRegex(opts.negationSymbol.front) + "]", "g"), "")).replace(new RegExp(Inputmask.escapeRegex(opts.negationSymbol.back) + "$"), "")).split(opts.radixPoint);
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
                                 pvRadixSplit.length > 1 && (pvRadixSplit[1] = pvRadixSplit[1].replace(/0/g, opts.placeholder.charAt(0))), 
                                 "0" === pvRadixSplit[0] && (pvRadixSplit[0] = pvRadixSplit[0].replace(/0/g, opts.placeholder.charAt(0))), 
                                 processValue = pvRadixSplit[0] + opts.radixPoint + pvRadixSplit[1] || "";
                                 var bufferTemplate = maskset._buffer.join("");
                                 for (processValue === opts.radixPoint && (processValue = bufferTemplate); null === processValue.match(Inputmask.escapeRegex(bufferTemplate) + "$"); ) bufferTemplate = bufferTemplate.slice(1);
+<<<<<<< HEAD
                                 processValue = processValue.replace(bufferTemplate, ""), processValue = processValue.split(""), 
                                 isValid = processValue[pos] === undefined ? {
+=======
+                                isValid = (processValue = (processValue = processValue.replace(bufferTemplate, "")).split(""))[pos] === undefined ? {
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
                                     pos: pos,
                                     remove: pos
                                 } : {
@@ -112318,9 +113047,10 @@ jQuery(window).on('load', function(){
                     2 === vs.length && (vs[0].length > groupSize || vs[1].length > groupSize || vs[0].length <= groupSize && vs[1].length < groupSize) && (initialValue = initialValue.replace(".", opts.radixPoint));
                 }
                 var kommaMatches = initialValue.match(/,/g), dotMatches = initialValue.match(/\./g);
+<<<<<<< HEAD
                 if (dotMatches && kommaMatches ? dotMatches.length > kommaMatches.length ? (initialValue = initialValue.replace(/\./g, ""), 
                 initialValue = initialValue.replace(",", opts.radixPoint)) : kommaMatches.length > dotMatches.length ? (initialValue = initialValue.replace(/,/g, ""), 
-                initialValue = initialValue.replace(".", opts.radixPoint)) : initialValue = initialValue.indexOf(".") < initialValue.indexOf(",") ? initialValue.replace(/\./g, "") : initialValue.replace(/,/g, "") : initialValue = initialValue.replace(new RegExp(Inputmask.escapeRegex(opts.groupSeparator), "g"), ""), 
+                initialValue = initialValue.replace(".", opts.radixPoint)) : initialValue = initialValue.indexOf(".") < initialValue.indexOf(",") ? initialValue.replace(/\./g, "") : initialValue = initialValue.replace(/,/g, "") : initialValue = initialValue.replace(new RegExp(Inputmask.escapeRegex(opts.groupSeparator), "g"), ""), 
                 0 === opts.digits && (-1 !== initialValue.indexOf(".") ? initialValue = initialValue.substring(0, initialValue.indexOf(".")) : -1 !== initialValue.indexOf(",") && (initialValue = initialValue.substring(0, initialValue.indexOf(",")))), 
                 "" !== opts.radixPoint && isFinite(opts.digits) && -1 !== initialValue.indexOf(opts.radixPoint)) {
                     var valueParts = initialValue.split(opts.radixPoint), decPart = valueParts[1].match(new RegExp("\\d*"))[0];
@@ -112329,13 +113059,27 @@ jQuery(window).on('load', function(){
                         initialValue = initialValue.replace(Inputmask.escapeRegex(opts.radixPoint), "."), 
                         initialValue = Math.round(parseFloat(initialValue) * digitsFactor) / digitsFactor, 
                         initialValue = initialValue.toString().replace(".", opts.radixPoint);
+=======
+                if (initialValue = dotMatches && kommaMatches ? dotMatches.length > kommaMatches.length ? (initialValue = initialValue.replace(/\./g, "")).replace(",", opts.radixPoint) : kommaMatches.length > dotMatches.length ? (initialValue = initialValue.replace(/,/g, "")).replace(".", opts.radixPoint) : initialValue.indexOf(".") < initialValue.indexOf(",") ? initialValue.replace(/\./g, "") : initialValue.replace(/,/g, "") : initialValue.replace(new RegExp(Inputmask.escapeRegex(opts.groupSeparator), "g"), ""), 
+                0 === opts.digits && (-1 !== initialValue.indexOf(".") ? initialValue = initialValue.substring(0, initialValue.indexOf(".")) : -1 !== initialValue.indexOf(",") && (initialValue = initialValue.substring(0, initialValue.indexOf(",")))), 
+                "" !== opts.radixPoint && isFinite(opts.digits) && -1 !== initialValue.indexOf(opts.radixPoint)) {
+                    var decPart = initialValue.split(opts.radixPoint)[1].match(new RegExp("\\d*"))[0];
+                    if (parseInt(opts.digits) < decPart.toString().length) {
+                        var digitsFactor = Math.pow(10, parseInt(opts.digits));
+                        initialValue = initialValue.replace(Inputmask.escapeRegex(opts.radixPoint), "."), 
+                        initialValue = (initialValue = Math.round(parseFloat(initialValue) * digitsFactor) / digitsFactor).toString().replace(".", opts.radixPoint);
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
                     }
                 }
                 return initialValue;
             },
             canClearPosition: function(maskset, position, lvp, strict, opts) {
                 var vp = maskset.validPositions[position], canClear = vp.input !== opts.radixPoint || null !== maskset.validPositions[position].match.fn && !1 === opts.decimalProtect || vp.input === opts.radixPoint && maskset.validPositions[position + 1] && null === maskset.validPositions[position + 1].match.fn || isFinite(vp.input) || position === lvp || vp.input === opts.groupSeparator || vp.input === opts.negationSymbol.front || vp.input === opts.negationSymbol.back;
+<<<<<<< HEAD
+                return !canClear || "+" != vp.match.nativeDef && "-" != vp.match.nativeDef || (opts.isNegative = !1), 
+=======
                 return !canClear || "+" !== vp.match.nativeDef && "-" !== vp.match.nativeDef || (opts.isNegative = !1), 
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
                 canClear;
             },
             onKeyDown: function(e, buffer, caretPos, opts) {
@@ -112387,7 +113131,11 @@ jQuery(window).on('load', function(){
 * https://github.com/RobinHerbots/Inputmask
 * Copyright (c) 2010 - 2017 Robin Herbots
 * Licensed under the MIT license (http://www.opensource.org/licenses/mit-license.php)
-* Version: 3.3.8
+<<<<<<< HEAD
+* Version: 3.3.7
+=======
+* Version: 3.3.10
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
 */
 
 !function(factory) {
@@ -112402,8 +113150,12 @@ jQuery(window).on('load', function(){
         function reduceVariations(masks, previousVariation, previousmaskGroup) {
             previousVariation = previousVariation || "", previousmaskGroup = previousmaskGroup || maskGroups, 
             "" !== previousVariation && (previousmaskGroup[previousVariation] = {});
+<<<<<<< HEAD
             for (var variation = "", maskGroup = previousmaskGroup[previousVariation] || previousmaskGroup, i = masks.length - 1; i >= 0; i--) mask = masks[i].mask || masks[i], 
             variation = mask.substr(0, 1), maskGroup[variation] = maskGroup[variation] || [], 
+=======
+            for (var variation = "", maskGroup = previousmaskGroup[previousVariation] || previousmaskGroup, i = masks.length - 1; i >= 0; i--) maskGroup[variation = (mask = masks[i].mask || masks[i]).substr(0, 1)] = maskGroup[variation] || [], 
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
             maskGroup[variation].unshift(mask.substr(1)), masks.splice(i, 1);
             for (var ndx in maskGroup) maskGroup[ndx].length > 500 && reduceVariations(maskGroup[ndx].slice(), ndx, maskGroup);
         }
@@ -112414,8 +113166,12 @@ jQuery(window).on('load', function(){
             mask;
         }
         var maskGroups = {};
+<<<<<<< HEAD
         return opts.phoneCodes && (opts.phoneCodes && opts.phoneCodes.length > 1e3 && (mask = mask.substr(1, mask.length - 2), 
         reduceVariations(mask.split(opts.groupmarker.end + opts.alternatormarker + opts.groupmarker.start)), 
+=======
+        return opts.phoneCodes && (opts.phoneCodes && opts.phoneCodes.length > 1e3 && (reduceVariations((mask = mask.substr(1, mask.length - 2)).split(opts.groupmarker.end + opts.alternatormarker + opts.groupmarker.start)), 
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
         mask = rebuild(maskGroups)), mask = mask.replace(/9/g, "\\9")), analyseMaskBase.call(this, mask, regexMask, opts);
     }, Inputmask.extendAliases({
         abstractphone: {
@@ -112448,7 +113204,11 @@ jQuery(window).on('load', function(){
 * https://github.com/RobinHerbots/Inputmask
 * Copyright (c) 2010 - 2017 Robin Herbots
 * Licensed under the MIT license (http://www.opensource.org/licenses/mit-license.php)
-* Version: 3.3.8
+<<<<<<< HEAD
+* Version: 3.3.7
+=======
+* Version: 3.3.10
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
 */
 
 !function(factory) {
@@ -112500,7 +113260,11 @@ jQuery(window).on('load', function(){
                 nptmask.mask(this);
             });
             if (void 0 === fn) return this.each(function() {
+<<<<<<< HEAD
                 nptmask = new Inputmask(options), nptmask.mask(this);
+=======
+                (nptmask = new Inputmask(options)).mask(this);
+>>>>>>> 823b8939e2136056e38663043c85d77578f8fcce
             });
         }
     }), $.fn.inputmask;

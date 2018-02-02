@@ -20,9 +20,9 @@ class Grupo extends Model {
 
    	protected $fillable = array('codigo_clase_emprendimiento', 'video_entidad', 'descripcion_entidad');
 
-	public static $raw_joingroup = '(CASE 
+	public static $raw_joingroup = '(CASE
 		WHEN (COALESCE(grupo_usuario.codigo_estado, 0) = 8 and COALESCE(grupo_usuario.codigo_estado, 0) = 8) THEN \'join\'
-		WHEN ( (grupo_usuario.codigo_estado is null or COALESCE(grupo_usuario.codigo_estado, 0) = 13) ) THEN \'desert\' 
+		WHEN ( (grupo_usuario.codigo_estado is null or COALESCE(grupo_usuario.codigo_estado, 0) = 13) ) THEN \'desert\'
 		END)';
 
    	public static function getGroups()
@@ -33,7 +33,7 @@ class Grupo extends Model {
 			DB::raw('(COALESCE(entidad.contador_like, 0) + ( COALESCE(entidad.contador_comentario,0)/5 )) as important'), 'entidad.seg_codigo_usuario as owner', 'identificacion_usuario', 'descripcion_entidad');
 
 		$query->join('seguridad.usuario', 'entidad.codigo_usuario', '=', 'usuario.codigo_usuario');
-		
+
 		$query->join('core.usuario_institucion', function($join) {
        		$join->on('entidad.codigo_usuario', '=', 'usuario_institucion.codigo_usuario')
 				->where('usuario_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
@@ -45,7 +45,7 @@ class Grupo extends Model {
 		$query->join('core.clase_emprendimiento', 'entidad.codigo_clase_emprendimiento', '=', 'clase_emprendimiento.codigo_clase_emprendimiento');
 
 		$query->where('entidad.codigo_clase_emprendimiento', '=', ClaseEmprendimiento::getClass('group'));
- 
+
 		switch (Input::get('type')) {
 		    case 'trending':
 				$query->whereNotIn('usuario.imagen_usuario', [
@@ -71,11 +71,11 @@ class Grupo extends Model {
 		        if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
 		            App::abort(403);
 		        }
-		  
+
 		        $query->where('usuario.codigo_usuario', '=', $codigo_usuario);
 		    	$query->where('dato_entidad.codigo_privacidad_contenido', '=', PrivacidadContenido::getPrivacy('public'));
     		break;
-    		
+
     		default:
 				$query->whereNotIn('usuario.imagen_usuario', [
 					'https://lh5.googleusercontent.com/-NzhKr_iafRU/VG5tNVnWJbI/AAAAAAAAKPk/I4uuQCQPJT4/w770-h343-no/proyecto_desarrollo.png',
@@ -92,7 +92,7 @@ class Grupo extends Model {
 		if(Input::has('category')){
 			$query->where('dato_entidad.codigo_categoria_proyecto', Input::get('category'));
 		}
-		
+
 		if(Input::has('grade')) {
 			$query->where('entidad.codigo_categoria_clase_espacio', '=', Input::get('grade'));
 		}
@@ -156,7 +156,7 @@ class Grupo extends Model {
 	       		$join->on('entidad.codigo_usuario', '=', 'grupo_usuario.codigo_usuario')
 					->where('grupo_usuario.codigo_usuario', '=', Auth::user()->codigo_usuario);
 	      	});
-	    } 
+	    }
 
 		$query->join('core.usuario_institucion', function($join) {
        		$join->on('entidad.codigo_usuario', '=', 'usuario_institucion.codigo_usuario')
@@ -264,7 +264,7 @@ class Grupo extends Model {
 		// $object->codigo_ciudad = $project->codigo_ciudad;
 		// $object->nombre_ciudad = $project->nombre_ciudad;
 		// $object->nombre_pais = $project->nombre_pais;
-		
+
 		// $object->nombre_proyecto = ucfirst(strtolower($project->nombre_proyecto));
 		// $object->resumen_proyecto = ucfirst(strtolower($project->resumen_proyecto));
 		// $object->descripcion_proyecto =  $project->descripcion_proyecto;

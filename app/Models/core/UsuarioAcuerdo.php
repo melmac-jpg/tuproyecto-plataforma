@@ -16,4 +16,9 @@ class UsuarioAcuerdo extends Model
 	protected $primaryKey = 'codigo_usuario_acuerdo';
 
 	public $timestamps = false;
+
+	public function userGroup()
+	{
+		return $this->belongsTo('App\GrupoUsuario', 'codigo_grupo_usuario', 'codigo_grupo_usuario');
+	}
 }

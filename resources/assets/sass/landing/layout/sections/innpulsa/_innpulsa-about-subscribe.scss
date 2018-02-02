@@ -18,11 +18,24 @@
 			.about-title {
 				font-size: rem-calc(32);
 				font-weight: 600;
-				color: $koideas-bright-red-color;
+				color: $innpulsa-bright-red-color;
 				margin-top: rem-calc(10);
 			}
 
-			.about-title {
+			.subscribe-text {
+				margin-bottom: 5px;
+			}
+
+			.legal-text {
+				font-size: rem-calc(14);
+				color: $monsoon;
+
+				> a {
+					color: $innpulsa-bright-blue-color;
+				}
+			}
+
+			.subscribe-text, .legal-text {
 				> a {
 					color: $innpulsa-bright-blue-color;
 				}

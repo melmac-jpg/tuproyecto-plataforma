@@ -409,7 +409,6 @@
 		<ul class="inline-list-grid align-center">
 			<li class="has-image">
 				<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="item-thumb" title="<%- window.Misc.strToNickname(nickname_usuario) %>">
-				<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="item-thumb" title="<%- window.Misc.strToNickname(nickname_usuario) %>">
 					<img src="<%- imagen_usuario ? imagen_usuario : window._tp.thumbs.avatar() %>" alt="<%= window.Misc.strToNickname(nickname_usuario) %>" class="rounded-img size70">
 				</a>
 			</li>
@@ -419,7 +418,7 @@
 						<h6 class="carduser-namename-user bold-header gray-dark-text clean-header is-hovered"><a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario }) ) %>" title="<%- nombre_usuario %>" class="is-hovered"><%- nombre_usuario %></a></h6>
 					</li>
 					<% if( !_.isUndefined(nombre_ciudad) &&  !_.isNull(nombre_ciudad)) { %>
-						<li><span class="light-text text-md linear-span"><%- nombre_ciudad %>, <%- nombre_pais %></span></li>
+						<li><span class="light-text text-md linear-span"><%- nombre_ciudad %>, <%- distrito_ciudad %></span></li>
 					<% } %>
 					<li>
 						<span class="text-md linear-span gray-dark-text"><%- nombre_rol_usuario_grupo %></span>
@@ -508,9 +507,9 @@
 		<span class="gray-light-text text-lg field-text">
 			<% if(!_.isUndefined(nombre_ciudad) && !_.isNull(nombre_ciudad)) { %>
 				<i class="mdi mdi-map-marker-radius mdi-21 vcenter"></i>
-				<span class="bold-text dark-text"><%- nombre_ciudad %></span>, <%- nombre_pais %>
+				<span class="bold-text dark-text"><%- nombre_ciudad %></span>, <%- distrito_ciudad %>
 			<% }else { %>
-				<span class="edit-no-result text-dmd">Ciudad, País</span>
+				<span class="edit-no-result text-dmd">Ciudad, Departamento</span>
 			<% } %>
 		</span>
 		<button class="edit-field-button"><i class="mdi mdi-pencil"></i></button>

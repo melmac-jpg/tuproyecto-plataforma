@@ -14,8 +14,8 @@ app || (app = {});
 		el: 'body',
 		events:{
 			'submit #form-new-account': 'onValidateRegister',
-			'blur #fld-email-register': 'onValidateEmailRegister',
-			'blur #correo_electronico': 'onValidateEmailLogin'
+			// 'blur #fld-email-register': 'onValidateEmailRegister',
+			// 'blur #correo_electronico': 'onValidateEmailLogin'
 		},
 		templateTermsLogin: _.template( ($('#terms-policy-login-tpl').html() || '') ),
 		templateTermsCheck: _.template( ($('#terms-policy-login-check-tpl').html() || '') ),

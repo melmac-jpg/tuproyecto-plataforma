@@ -1156,7 +1156,7 @@
 
 				<div class="row col-equal-height">
 					<div class="mobile-5 columns text-right">
-						<label class="label single gray-base-text">Última actividad hace <span class="bold-text gray-dark-text">5 días</span></label>
+						{{-- <label class="label single gray-base-text">Última actividad hace <span class="bold-text gray-dark-text">5 días</span></label> --}}
 					</div>
 					<div class="mobile-2 columns">&nbsp;</div>
 					<div class="mobile-5 columns text-left">

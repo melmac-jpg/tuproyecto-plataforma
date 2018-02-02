@@ -8,7 +8,7 @@
 				    	<li class="name">
 				    		<h1 class="hide-for-medium-up">
 				    			<a class="copo-inst-logo" href="#">
-				      				<img class="inst-logo-img" src="http://static.tuproyecto.com/images/copo/copo-logo-header.png" alt="">
+				      				<img class="inst-logo-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/copo-logo-header.png" alt="">
 				      			</a>
 				    		</h1>
 				    	</li>
@@ -19,7 +19,7 @@
 				    		<li class="show-for-medium-up">
 					    		<div>
 					      			<a class="copo-inst-logo" href="#">
-					      				<img class="inst-logo-img" src="http://static.tuproyecto.com/images/copo/copo-logo-header.png" alt="">
+					      				<img class="inst-logo-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/copo-logo-header.png" alt="">
 					      			</a>
 					    		</div>
 				    		</li>
@@ -134,7 +134,7 @@
 		<section id="copo-slider">
 			<figure class="slick-slider-copo">
 				<div class="wrap-img-slider">
-					<img class="slider-img" src="http://static.tuproyecto.com/images/copo/copo-landing-banner.jpg" alt="">
+					<img class="slider-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/copo-landing-banner.jpg" alt="">
 					<div class="slick-slider-content">
 						<div class="row align-middle">
 							<div class="small-8 columns small-centered">
@@ -180,15 +180,17 @@
 			{{-- practice areas --}}
 			<section id="copo-practice-areas" class="section-land">
 				<div class="row">
-			        <div class="medium-12 columns block-vpadding-both">
-			            <h2 class="title-section-land text-center black-text" data-magellan-destination="copo-practice-areas">Nuestras áreas de práctica</h2>
-			            <a name="copo-practice-areas"></a>
+			        <div class="medium-12 columns">
+						<div class="block-vpadding-top">
+				            <h2 class="title-section-land text-center black-text" data-magellan-destination="copo-practice-areas">Nuestras áreas de práctica</h2>
+				            <a name="copo-practice-areas"></a>
+						</div>
 			        </div>
 			    </div>
 				<div class="practice-areas-rows">
 				    <div class="row">
 					    <div class="mobile-12 tablet-6 tablet-push-6 columns">
-							<img src="http://static.tuproyecto.com/images/copo/practice-areas/copo-practice-areas-empleabilidad.png" alt="">
+							<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/practice-areas/copo-practice-areas-empleabilidad.png" alt="">
 						</div>
 						<div class="mobile-12 tablet-6 tablet-pull-6 columns small-only-text-center mobile-only-text-center">
 							<div class="practice-areas-text-box">
@@ -202,7 +204,7 @@
 				<div class="practice-areas-rows">
 					<div class="row">
 						<div class="mobile-12 tablet-6 columns">
-							<img src="http://static.tuproyecto.com/images/copo/practice-areas/copo-practice-areas-emprendimiento.png" alt="">
+							<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/practice-areas/copo-practice-areas-emprendimiento.png" alt="">
 						</div>
 						<div class="mobile-12 tablet-6 columns small-only-text-center mobile-only-text-center">
 							<div class="practice-areas-text-box">
@@ -216,7 +218,7 @@
 				<div class="practice-areas-rows">
 					<div class="row">
 						<div class="mobile-12 tablet-6 tablet-push-6 columns">
-							<img src="http://static.tuproyecto.com/images/copo/practice-areas/copo-practice-areas-formacion.png" alt="">
+							<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/practice-areas/copo-practice-areas-formacion.png" alt="">
 						</div>
 						<div class="mobile-12 tablet-6 tablet-pull-6 columns small-only-text-center mobile-only-text-center">
 							<div class="practice-areas-text-box">
@@ -230,7 +232,7 @@
 				<div class="practice-areas-rows">
 					<div class="row">
 						<div class="mobile-12 tablet-6 columns">
-							<img src="http://static.tuproyecto.com/images/copo/practice-areas/copo-practice-areas-innovacion.png" alt="">
+							<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/practice-areas/copo-practice-areas-innovacion.png" alt="">
 						</div>
 						<div class="mobile-12 tablet-6 columns small-only-text-center mobile-only-text-center">
 							<div class="practice-areas-text-box">
@@ -246,7 +248,7 @@
 			<section id="copo-services" class="section-land">
 				<div class="row">
 			        <div class="medium-12 columns">
-			            <h2 class="title-section-land text-center black-text block-vpadding-both" data-magellan-destination="copo-services">Por qué adquirir nuestros servicios</h2>
+			            <h2 class="title-section-land text-center black-text block-vpadding-top" data-magellan-destination="copo-services">Por qué adquirir nuestros servicios</h2>
 						<a name="copo-services"></a>
 			        </div>
 			    </div>
@@ -255,35 +257,35 @@
 				    	<div class="medium-12 columns">
 					    	<ul class="mobile-block-grid-1 tablet-block-grid-2 medium-block-grid-3">
 					    		<li class="services-box text-center">
-					    			<img class="services-img" src="http://static.tuproyecto.com/images/copo/services/copo-services-wheel.png" alt="">
+					    			<img class="services-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/services/copo-services-wheel.png" alt="">
 					    			<div class="services-inner-box">
 						    			<h6 class="services-title">Actualizaciones y mejoras constantes</h6>
 						    			<p class="services-text">Estamos en constante evolución, desarrollamos nuevas funcionalidades y actualizaciones, con las últimas tendencias y estándares de experiencia de usuario.</p>
 						    		</div>
 					    		</li>
 					    		<li class="services-box text-center">
-					    			<img class="services-img" src="http://static.tuproyecto.com/images/copo/services/copo-services-tools.png" alt="">
+					    			<img class="services-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/services/copo-services-tools.png" alt="">
 					    			<div class="services-inner-box">
 						    			<h6 class="services-title">Soporte técnico</h6>
 						    			<p class="services-text">Nuestros desarrollos cuentan con un botón de ayuda donde los usuarios de tu comunidad recibiran respuesta ágil y oportuna a cada inquietud que se presente.</p>
 						    		</div>
 					    		</li>
 					    		<li class="services-box text-center">
-					    			<img class="services-img" src="http://static.tuproyecto.com/images/copo/services/copo-services-money.png" alt="">
+					    			<img class="services-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/services/copo-services-money.png" alt="">
 					    			<div class="services-inner-box">
 						    			<h6 class="services-title">Menor inversión</h6>
 						    			<p class="services-text">Obtener un software como servicio te permite reducir  costos de licencia de hardware y software, mantenimiento y soporte.</p>
 						    		</div>
 					    		</li>
 					    		<li class="services-box text-center">
-					    			<img class="services-img" src="http://static.tuproyecto.com/images/copo/services/copo-services-people.png" alt="">
+					    			<img class="services-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/services/copo-services-people.png" alt="">
 					    			<div class="services-inner-box">
 						    			<h6 class="services-title">Desarrollos adaptables</h6>
 						    			<p class="services-text">Operamos en un contexto Cloud que se puede escalar e integrar con otras soluciones de Software as a Service.</p>
 						    		</div>
 					    		</li>
 					    		<li class="services-box text-center">
-					    			<img class="services-img" src="http://static.tuproyecto.com/images/copo/services/copo-services-eye.png" alt="">
+					    			<img class="services-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/services/copo-services-eye.png" alt="">
 					    			<div class="services-inner-box">
 						    			<h6 class="services-title">Uso intuitivo</h6>
 						    			<p class="services-text">Diseñamos y desarrollamos espacios digitales basados en la funcionalidad que facilita el uso y manejo de todo tipo de usuario.</p>
@@ -291,7 +293,7 @@
 					    		</li>
 
 					    		<li class="services-box text-center">
-					    			<img class="services-img" src="http://static.tuproyecto.com/images/copo/services/copo-services-time.png" alt="">
+					    			<img class="services-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/services/copo-services-time.png" alt="">
 					    			<div class="services-inner-box">
 						    			<h6 class="services-title">Reducción de tiempos</h6>
 						    			<p class="services-text">Nuestras plataformas se encuentra configuradas y almacenadas en servidores externos por lo cual te ahorrará tiempo en la fase de instalación y configuración del software.</p>
@@ -563,7 +565,7 @@
 					</div>
 					<div class="mobile-12 tablet-4 columns text-center">
 						<a href="#">
-		      				<img id="logo-bottom-inst" class="inst-logo-img" src="http://static.tuproyecto.com/images/copo/copo-logo-header.png" alt="">
+		      				<img id="logo-bottom-inst" class="inst-logo-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/copo/copo-logo-header.png" alt="">
 		      			</a>
 					</div>
 					<div class="mobile-12 tablet-4 columns mobile-text-center tablet-text-right">

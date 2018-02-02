@@ -1,7 +1,13 @@
 <?php
 
 return [
-    'register' => 'Regístrate',
+    'register' => [
+		'principalbutton' => 'Regístrate',
+		'adviselogin' => [
+			'text' => 'Si ya te has registrado antes,',
+			'button' => 'Inicia sesión'
+		]
+	],
 
 	'myprojects' => 'Mis emprendimientos',
 	'surveys' => 'Encuestas',
@@ -15,6 +21,8 @@ return [
 	// Convocatorias
 	'programs' => [
 		'apply' => 'Participa',
+		'postregister' => 'El proyecto <strong class="dark-text">:project</strong> ya se encuentra inscrito en esta convocatoria.',
+		'postregisterapply' => 'El proyecto <strong class="dark-text">:project</strong> ya se encuentra inscrito en esta convocatoria. <br>Solo podrás volver a aplicar a esta convocatoria desde el <strong class="dark-text">:next</strong>.',
 		'registered' => 'Ya estas inscrito en esta convocatoria',
 		'wmessage' => '<p>Selecciona la categoría que mejor se adapte a tu emprendimiento.</p>',
 		'cancelregistration' => 'Cancelar inscripción',
@@ -49,7 +57,9 @@ return [
 				'description' => 'Describe tu proyecto',
 				'stage' => 'Selecciona etapa',
 				'industry' => 'Selecciona industria'
-			]
+			],
+			'conversations' => 'Conversaciones',
+			'creator' => 'Creador'
 		],
 
 		'company' => [
@@ -90,7 +100,10 @@ return [
 			'experience' => 'Mi experiencia',
 			'select' => 'Elige un proyecto',
 			'specialties' => 'Especialidades (áreas de experiencia)',
-			'sectors' => 'Sectores Económicos (industrias)'
+			'sectors' => 'Sectores Económicos (industrias)',
+			'attached' => 'Adjunto Hoja de vida',
+			'terms1' => 'Acepto los',
+			'terms2' => 'de <span>mentoría de la plataforma.</span>'
 		],
         'notification' => 'Tu solicitud ha sido enviada al mentor :mentor para su valoración y aprobación, pronto recibirás su respuesta, gracias.',
 		'emails' => [

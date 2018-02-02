@@ -67,6 +67,7 @@ class ProyectoController extends Controller {
 	        		$user->codigo_estado = Estado::getState('active');
 	        		$user->nombre_usuario = Input::get('nombre_usuario');
 	        		$user->biografia_usuario = Input::get('biografia_usuario');
+	        		$user->codigo_ciudad = Input::get('codigo_ciudad');
 	        		$user->tipo_usuario = Usuario::typeUser('entity');
 	        		$user->imagen_usuario = Config::get('tuproyecto.no_image');
 	        		$username = TuProyecto::unwantedCharacters(Input::get('nombre_usuario'));
