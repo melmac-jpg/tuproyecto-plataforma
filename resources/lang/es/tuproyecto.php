@@ -100,7 +100,10 @@ return [
 			'experience' => 'Mi experiencia',
 			'select' => 'Elige un proyecto',
 			'specialties' => 'Especialidades (áreas de experiencia)',
-			'sectors' => 'Sectores Económicos (industrias)'
+			'sectors' => 'Sectores Económicos (industrias)',
+			'attached' => 'Adjunto Hoja de vida',
+			'terms1' => 'Acepto los',
+			'terms2' => 'de <span>mentoría de la plataforma.</span>'
 		],
         'notification' => 'Tu solicitud ha sido enviada al mentor :mentor para su valoración y aprobación, pronto recibirás su respuesta, gracias.',
 		'emails' => [

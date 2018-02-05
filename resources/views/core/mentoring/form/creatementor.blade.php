@@ -108,7 +108,7 @@
 								<input type="text" name="linkedin_usuario" id="linkedin_usuario" value="<%- linkedin_usuario %>" placeholder="https://linkedin.com" pattern="url" class="validate">
 							</div>
 							<div class="small-6 columns input-field">
-								<h4 class="thin-header sky-blue-text">Adjunto Hoja de vida</h4>
+								<h4 class="thin-header sky-blue-text">{!! transtp('mentoring.create.attached') !!}</h4>
 								<section id="wrap-documents" class="">
 									{{-- Render Documents --}}
 								</section>
@@ -120,9 +120,8 @@
 								<div id="terms-content" class="terms-content text-center">
 									<input type="checkbox" name="aceptacion_terminos" id="aceptacion_terminos" value="" class="filled-in">
 									<label for="aceptacion_terminos" class="label-terms dark-text" data-error="Para poder utilizar nuestros servicios, debes aceptar las condiciones del servicio de {{{ ucwords( App\RegistroSesion::getInstitutionName() ) }}}.">
-										Acepto los
-										{!! link_to_route('terminos-mentoria', ' Términos y Políticas', [], ['target' => '_blank', 'class' => 'sky-blue-text bold-text']) !!} de
-										<span>mentoría de la plataforma.</span>
+										{!! transtp('mentoring.create.terms1') !!}
+										{!! link_to_route('terminos-mentoria', ' Términos y Políticas', [], ['target' => '_blank', 'class' => 'sky-blue-text bold-text']) !!} {!! transtp('mentoring.create.terms2') !!}
 									</label>
 								</div>
 							</div>

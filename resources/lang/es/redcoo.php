@@ -9,7 +9,11 @@ return [
 			'experience' => 'Mi experiencia laboral',
 			'select' => 'Proyecto empresarial o empresa',
 			'specialties' => '¿En qué áreas de conocimiento ha centrado sus estudios? sugerimos seleccionar máximo 2',
-			'sectors' => 'Seleccione los sectores en los cuales ud. tiene experiencia. sugerimos seleccionar máximo 3'
+			'sectors' => 'Seleccione los sectores en los cuales ud. tiene experiencia. sugerimos seleccionar máximo 3',
+			'attached' => 'Descarga <a href="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/documents/coomeva/Formato+HV-+Programa+Mentorias+Voluntarias.xlsx
+" target="_blank"><span class="light-text">aquí</span></a> el formato de hoja de vida y cárgalo a continuación',
+			'terms1' => 'He leído y acepto los',
+			'terms2' => 'del programa de mentorías y entendiendo que este es un programa de donación de tiempo.'
 		],
 	],
 
