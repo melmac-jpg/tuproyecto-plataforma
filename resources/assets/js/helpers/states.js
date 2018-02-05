@@ -57,10 +57,10 @@
 
             thumbs: {
                 'avatar': function () {
-                    return 'http://static.tuproyecto.com/images/svg/no-user-image.svg';
+                    return 'https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/svg/no-user-image.svg';
                 },
                 'global': function () {
-                    return 'http://static.tuproyecto.com/images/svg/no-image.svg';
+                    return 'https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/svg/no-image.svg';
                 },
                 'creditCards': function () {
                     return 'https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/general/aprende-payment-cards.png';
