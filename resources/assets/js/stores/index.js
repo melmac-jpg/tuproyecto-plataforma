@@ -11,3 +11,4 @@ export { recipeShallowCourse } from './course';
 export { default as forum, recipeShallowForums } from './forum';
 export { default as channel } from './channel';
 export { reducer as discussion } from './discussion';
+export { reducer as discussionComment } from './discussion-comment';

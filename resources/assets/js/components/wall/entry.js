@@ -60,12 +60,16 @@ class Entry extends Component {
 
         this.setState((prevState) => ({
             toggleDiscussion: !prevState.toggleDiscussion
-        }))
+        }));
     }
 
     render() {
         const { record } = this.props;
         const listIdDiscussionNamed = `${listIdDiscussion}_${namedDiscussion(record.codigoModulo)}_${record.codigoRecursoModulo}`;
+        const passData = {
+            content_type: record.codigoModulo,
+            content_cod: record.codigoRecursoModulo
+        };
 
         return(
             <article className="card-published-entry post-entry">
@@ -95,20 +99,19 @@ class Entry extends Component {
                                 </li>
                             </ul>
                         </li>
-                        <li>
+                        {/*<li>
                             <ul className="inline-list-items no-bullet gray-light-text text-right">
                                 <li>
                                     <a><i className="mdi mdi-share mdi-24 vcenter"></i></a>
                                 </li>
                             </ul>
-                        </li>
+                        </li>*/}
                     </ul>
                 </div>
                 { this.state.toggleDiscussion &&
                     <DiscussionList
                         listId={listIdDiscussionNamed}
-                        contentType={record.codigoModulo}
-                        contentCod={record.codigoRecursoModulo}
+                        filterData={passData}
                     />
                 }
             </article>

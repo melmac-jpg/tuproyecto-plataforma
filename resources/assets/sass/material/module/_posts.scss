@@ -352,46 +352,46 @@
 	}
 
 	// wall's post
-	// ul.post-user-data {
-	// 	list-style: outside none none;
-	// 	margin: 0;
+	ul.post-user-data {
+		list-style: outside none none;
+		margin: 0;
 
-	// 	> li {
-	// 		ul.list-medals-user {
-	// 			margin: 0;
-	// 			list-style: none none outside;
+		// > li {
+		// 	ul.list-medals-user {
+		// 		margin: 0;
+		// 		list-style: none none outside;
 
-	// 			> li {
-	// 				margin-right: rem-calc(10);
-	// 				display: inline-block;
+		// 		> li {
+		// 			margin-right: rem-calc(10);
+		// 			display: inline-block;
 
-	// 				.tp-icon {
-	// 					width: rem-calc(15);
-	// 					height: rem-calc(15);
-	// 				}
+		// 			.tp-icon {
+		// 				width: rem-calc(15);
+		// 				height: rem-calc(15);
+		// 			}
 
-	// 				> span {
-	// 					font-size: rem-calc(11);
-	// 				}
-	// 			}
-	// 		}
+		// 			> span {
+		// 				font-size: rem-calc(11);
+		// 			}
+		// 		}
+		// 	}
 
-	// 		> span {
-	// 			font-size: rem-calc(12);
-	// 		}
+		// 	> span {
+		// 		font-size: rem-calc(12);
+		// 	}
 
-	// 		.post-content-box {
-	// 			padding: rem-calc(5 0);
-	// 		}
+		// 	.post-content-box {
+		// 		padding: rem-calc(5 0);
+		// 	}
 
-	// 		.post-footer-box {
-	// 			padding: {
-	// 				left: 0;
-	// 				right: 0;
-	// 			}
-	// 		}
-	// 	}
-	// }
+		// 	.post-footer-box {
+		// 		padding: {
+		// 			left: 0;
+		// 			right: 0;
+		// 		}
+		// 	}
+		// }
+	}
 
 	// User card post
 	.post-user-card {
@@ -510,8 +510,8 @@
 
 		.user-comment {
 			padding: {
-				top: rem-calc(10);
-				bottom: rem-calc(10);
+				top: rem-calc(5);
+				bottom: rem-calc(5);
 			}
 
 			&:last-child {

@@ -10,11 +10,10 @@ app || (app = {});
 (function ($, window, document, undefined) {
 
     app.FaqProgramItemView = Backbone.View.extend({
-
         // tagName: 'li',
         template: _.template( ($('#program-faq-list-tpl').html() || '') ),
         events: {
-            
+            //
         },
 
         /**
@@ -38,7 +37,7 @@ app || (app = {});
 
             return this;
         }
-  
+
     });
 
 })(jQuery, this, this.document);

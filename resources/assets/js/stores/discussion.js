@@ -1,19 +1,25 @@
 // resources/assets/js/stores/discussion.js
 import laroute from '../helpers/laroute.js';
-import { CALL_API, CancelToken } from '../middleware/api';
 import createPaginator, { composables } from './paginator';
 import { getModule } from '../helpers/states';
-import { getPaginator } from '@orange-marmalade/paginate-this';
+import { combineReducers } from 'redux';
+import { attachReducers } from './store';
+import { dynamicRecipes as dynamicComments } from './discussion-comment';
+import { getItem } from '@orange-marmalade/paginate-this';
 
 const initialState = {};
+const stateMap = {};
+
+// set constant to define the list id name
+export const LIST_ID = 'recipeDiscussions';
 
 const actionType = (t, id) => {
   return `${t}_${id}`;
 }
 
-// set constant to define the list id name
-export const LIST_ID = 'recipeDiscussions';
-
+// ----------------
+// function helpers
+// ----------------
 export function namedDiscussion(modType) {
     const mod = {
         [getModule('blog')]: 'Article',
@@ -23,6 +29,36 @@ export function namedDiscussion(modType) {
     };
     return mod[modType];
 };
+/**
+ * build discussion recipes for every entry
+ * @param { Array|Object } entries
+ * @param { Object } options
+ */
+export function dynamicRecipes(entries, { location = 'discussion', updateCommentCounter }) {
+    Array.isArray(entries) || (entries = [entries]);
+    let injectDiscussions = {};
+
+    entries.forEach(entry => {
+        if(
+            entry.codigoModulo &&
+            entry.codigoRecursoModulo &&
+            namedDiscussion(entry.codigoModulo)
+        ) {
+            const nameDiscussion = `${LIST_ID}_${namedDiscussion(entry.codigoModulo)}_${entry.codigoRecursoModulo}`;
+
+            injectDiscussions[nameDiscussion] = discussionFactory({
+                listId: nameDiscussion,
+                locator: state => state[location][nameDiscussion],
+                updaterCommentCounter: updateCommentCounter(entry)
+            });
+        }
+    });
+
+    // attach recipes to store root reducer
+    if( Object.keys(injectDiscussions).length ) {
+       attachReducers({ [location]: combineReducers(injectDiscussions) });
+    }
+}
 
 // ------------
 // action types
@@ -33,151 +69,58 @@ export const actionTypes = {
     DISCUSSIONS_FAILURE: '@@discussion/DISCUSSIONS_FAILURE',
     CREATE_DISCUSSION_REQUEST: '@@discussion/CREATE_DISCUSSION_REQUEST',
     CREATE_DISCUSSION_SUCCESS: '@@discussion/CREATE_DISCUSSION_SUCCESS',
-    CREATE_DISCUSSION_FAILURE: '@@discussion/CREATE_DISCUSSION_FAILURE'
+    CREATE_DISCUSSION_FAILURE: '@@discussion/CREATE_DISCUSSION_FAILURE',
+    INCREMENT_DISCUSSION_COMMENT: '@@discussion/INCREMENT_DISCUSSION_COMMENT'
 };
 
 // -----------------------------------
 // functions to consume api resources
 // -----------------------------------
 let cancelFecth = null;
-/**
- * fetch data to consume the api of discussions
- * @param data Object
- * @param params Object
- * @return action Object
- */
-const fetchDiscussions = (types, endpoint) => (data = {}, params = {}) => {
-    const { csrftoken, ...restData } = data;
-
-    return {
-        [CALL_API]: {
-            types,
-            endpoint: typeof endpoint === 'function' ? endpoint({ ...params }) : endpoint,
-            data: restData,
-            meta: {
-                csrftoken,
-                cancelToken: new CancelToken(c => {
-                    cancelFecth = c;
-                })
-            }
-        }
-    }
-}
-/**
- * store new entry to the server
- * @param data Object
- * @param params Object
- * @return action Object
- */
-const createDiscussion = (types, endpoint) => (data = {}, params = {}) => {
-    const { csrftoken, ...restData } = data;
-
-    return {
-        [CALL_API]: {
-            types,
-            endpoint: typeof endpoint === 'function' ? endpoint({ ...params }) : endpoint,
-            data: restData,
-            meta: {
-                method: 'post',
-                csrftoken
-            }
-        }
-    }
-}
 
 // ---------------
 // action creators
 // ---------------
 export function actionCreators(config) {
-    const { locator, listId, endpoint } = config;
-    let dataStates = {};
-    const resolve = t => actionType(t, listId);
-
-    // initial states to filter
-    if(config.contentType && config.contentCod) {
-        dataStates = {
-            content_type: config.contentType,
-            content_cod: config.contentCod
-        };
-    }
-
+    const { listId, ...restConfig } = config;
+    stateMap[listId] = {
+        ...(stateMap[listId] || {}),
+        ...restConfig
+    };
     // get the pagination's bound action creators
     const pageActions = composables({ listId });
 
-    return {
-        loadDiscussions: (pageInfo) => (dispatch, getState) => {
-            // if(typeof cancelFecth === 'function') cancelFecth('Operation canceled by the user.');
-            const { page, pageSize, ...restQuery } = pageInfo.query;
-            let recipe = null;
+    const _actionCreators = {
+        loadDiscussions: (pageInfo) => (dispatch) => {
+            const promise = dispatch(pageActions.loadEntries(pageInfo));
 
-            const { session } = getState();
+            return promise.then(resp => {
+                // create the discussion comments recipes reducer
+                dynamicComments(resp.data.items, { updateCommentCounter: _actionCreators.updateCommentCounter });
 
-            // check out if, locator changes to get up the recipe state
-            if(typeof locator === 'function') {
-                recipe = locator.call(null, getState());
-            }else {
-                recipe = getState()[listId] || getState().discussion[listId];
-            }
+                return resp;
+            });
+        },
+        afterStore: (data) => (dispatch) => {
+            // update comment counter if, bound action creator exists
+            stateMap[listId].updaterCommentCounter && dispatch(stateMap[listId].updaterCommentCounter);
 
-            const fetchData = fetchDiscussions([
-                resolve(actionTypes.DISCUSSIONS_REQUEST),
-                resolve(actionTypes.DISCUSSIONS_SUCCESS),
-                resolve(actionTypes.DISCUSSIONS_FAILURE)
-            ], endpoint);
+            // create the discussion comments recipes reducer
+            dynamicComments(data, { updateCommentCounter: _actionCreators.updateCommentCounter });
 
-            const promise = dispatch(fetchData(
-                { 'csrftoken': session.csrftoken },
-                {
-                    offset: (page - 1) * pageSize,
-                    limit: pageSize,
-                    ...dataStates,
-                    ...( JSON.parse(JSON.stringify(restQuery)) )
-                }
+            return data;
+        },
+        updateCommentCounter: (entryItem) => (dispatch, getState) => {
+            const entry = getItem(getState(), listId, entryItem.cod);
+
+            dispatch(pageActions.updateItem(
+                entry.get('cod'),
+                { contadorComentariosDiscucion: entry.get('contadorComentariosDiscucion') + 1 }
             ));
-
-            return promise.then(resp => {
-                const attachedItems = recipe.get('page') > 1 ? recipe.get('prevResults').toJS().concat(resp.data.items) : resp.data.items;
-
-                // attach new entries to previous results
-                dispatch(pageActions.attachEntries(resp.data.items));
-
-                return {
-                    data: {
-                        items: attachedItems,
-                        totalEntries: resp.data.totalEntries
-                    }
-                };
-            });
-        },
-        showByContent: (states, time = 0) => (dispatch) => {
-            if(typeof cancelFecth === 'function' && time) cancelFecth('Operation canceled by the user in filtering discussions.');
-
-            return dispatch(pageActions.loadByStates(states, time));
-        },
-        storeDiscussion: (nameForm, data = {}) => (dispatch, getState) => {
-            const { form, session } = getState();
-            let endpoint = '';
-
-            const storeData = createDiscussion([
-                resolve(actionTypes.CREATE_DISCUSSION_REQUEST),
-                resolve(actionTypes.CREATE_DISCUSSION_SUCCESS),
-                resolve(actionTypes.CREATE_DISCUSSION_FAILURE)
-            ], params => laroute.route('discusion.store', params));
-
-            const promise = dispatch(storeData({
-                'csrftoken': session.csrftoken,
-                '_token': session.csrftoken,
-                ...(form[nameForm] || {}),
-                ...data
-            }));
-
-            dispatch(pageActions.addingItem());
-            return promise.then(resp => {
-                // buildRecipes(resp.data);
-                return dispatch(pageActions.addItem(resp.data, 'start'))
-            });
         }
     };
+
+    return _actionCreators;
 }
 
 // --------
@@ -188,19 +131,39 @@ export function reducer(state = initialState, action) {
 
     return state;
 }
+// higher order reducer to build a discussion reducer
 export default function discussionFactory(pageConfig = {}) {
+    const listId = pageConfig.listId || LIST_ID;
+    const resolve = t => actionType(t, listId);
+
     const defaultConfig = {
         listId: LIST_ID,
-        endpoint: params => laroute.route('discusion.index', params),
         initialSettings: {
             pageSize: 8
+        },
+        pageParams: {
+            endpoint: params => laroute.route('discusion.index', params),
+            endpointPost: params => laroute.route('discusion.store', params),
+            loadTypes: [
+                resolve(actionTypes.DISCUSSIONS_REQUEST),
+                resolve(actionTypes.DISCUSSIONS_SUCCESS),
+                resolve(actionTypes.DISCUSSIONS_FAILURE)
+            ],
+            storeTypes: [
+                resolve(actionTypes.CREATE_DISCUSSION_REQUEST),
+                resolve(actionTypes.CREATE_DISCUSSION_SUCCESS),
+                resolve(actionTypes.CREATE_DISCUSSION_FAILURE)
+            ],
+            cancelFecth
         }
     };
+
     const config = {...defaultConfig, ...pageConfig};
     const pageActions = actionCreators(config);
 
     return createPaginator({
+        ...config,
         fetch: pageActions.loadDiscussions,
-        ...config
+        afterStore: pageActions.afterStore
     });
 }
