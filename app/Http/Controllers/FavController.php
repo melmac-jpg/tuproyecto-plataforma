@@ -75,7 +75,7 @@ class FavController extends Controller
 				return response()->json(['success' => true, 'codigo_favorito' => $fav->codigo_wishlist_producto, 'favorito_auth' => true]);
 			}catch(\Exception $e){
 				DB::rollback();
-				// Log::error($e->getMessage());
+				Log::error($e->getMessage());
 				return response()->json(['success' => false, 'errors' => $e->getMessage()]);
 			}
 		}

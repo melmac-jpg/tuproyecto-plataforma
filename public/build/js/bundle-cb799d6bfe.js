@@ -133447,7 +133447,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 
             $spinner.each(function (index, elm) {
 
-                $parent = $(elm).parent();
+                var $parent = $(elm).parent();
                 var parentWidth = $parent.outerWidth(true);
                 var parentHeight = $parent.outerHeight(true);
 
@@ -134286,10 +134286,10 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 
             thumbs: {
                 'avatar': function avatar() {
-                    return 'http://static.tuproyecto.com/images/svg/no-user-image.svg';
+                    return 'https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/svg/no-user-image.svg';
                 },
                 'global': function global() {
-                    return 'http://static.tuproyecto.com/images/svg/no-image.svg';
+                    return 'https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/svg/no-image.svg';
                 },
                 'creditCards': function creditCards() {
                     return 'https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/general/aprende-payment-cards.png';

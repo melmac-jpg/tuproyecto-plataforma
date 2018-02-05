@@ -13,7 +13,7 @@
 		{{-- Header --}}
 		@include('public.landing.header')
 
-<!-- banner -->
+		<!-- banner -->
 		<section id="innpulsa-banner">
 			<figure class="content-image-banner">
 				<div class="row">
@@ -83,7 +83,7 @@
 							<h3 class="title-medium about-title block-vpadding-bottom">¿Qué es Aldea?</h3>
 							<p class="text-paragraph-normal">ALDEA es el programa de iNNpulsa Colombia que busca construir una comunidad donde empresarios y emprendedores innovadores tienen la oportunidad de superar las barreras más difíciles. A través de un proceso de convocatoria que incluye cuatro retos los empresarios que hagan parte de ALDEA podrán conectarse con mentores, asesores, inversionistas y entidades de crédito, entre otros actores clave, teniendo como punto de encuentro una plataforma virtual.</p>
 							<p class="text-paragraph-normal subscribe-text">Para inscribirte en nuestra convocatoria <a href="http://aldeainnpulsa.com/register" target="_blank">haz clic aquí</a></p>
-							<p class="legal-text">Consulta todas las condiciones y requisitos del programa <a class="about-link" href="https://www.innpulsacolombia.com/sites/default/files/adenda_1_-_aldea_emprendamos_juntos_una_aventura_que_nos_conecta.pdf" target="_blank">aquí.</a></p>
+							<p class="text-paragraph-normal subscribe-text">Consulta todas las condiciones y requisitos del programa <a class="about-link" href="https://www.innpulsacolombia.com/sites/default/files/adenda_1_-_aldea_emprendamos_juntos_una_aventura_que_nos_conecta.pdf" target="_blank">aquí.</a></p>
 						</div>
 					</div>
 				</div>
@@ -294,7 +294,7 @@
 				</div>
 			</section>
 			{{-- emprendimientos --}}
-			{{-- <section id="innpulsa-successful-projects" class="section-land projects-land block-vpadding-both">
+			<section id="innpulsa-successful-projects" class="section-land projects-land block-vpadding-both">
 				<div class="row">
 			        <div class="small-12 columns">
 			        	<div class="text-center paragraph-vpadding-both">
@@ -309,8 +309,8 @@
 								<ul class="mobile-block-grid-1 small-block-grid-2 tablet-block-grid-4 large-block-grid-5 slick-feature-projects slick-browse browse-list-mask list-projects-land">
 									<li class="item-projects item-carousel">
 										<div class="item-wrap-list radius projects-item-land">
-											<div class="top-item-list projects-image-land no-border">
-												<img src="http://static.tuproyecto.com/images/landing/koideas/courses-no-image.png" alt="">
+											<div class="flex-video widescreen vimeo item-projects-video radius">
+												<iframe width="560" height="315" src="https://www.youtube.com/embed/5IclZr5L-8w?rel=0&amp;showinfo=0" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
 											</div>
 											<div class="content-item-list projects-description-land">
 												<div class="projects-item-title ellipsis">
@@ -324,8 +324,8 @@
 									</li>
 									<li class="item-projects item-carousel">
 										<div class="item-wrap-list radius projects-item-land">
-											<div class="top-item-list projects-image-land no-border">
-												<img src="http://static.tuproyecto.com/images/landing/koideas/courses-no-image.png" alt="">
+											<div class="flex-video widescreen vimeo item-projects-video radius ">
+												<iframe width="560" height="315" src="https://www.youtube.com/embed/CNU_YyB3_GM?rel=0&amp;showinfo=0" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
 											</div>
 											<div class="content-item-list projects-description-land">
 												<div class="projects-item-title ellipsis">
@@ -339,8 +339,8 @@
 									</li>
 									<li class="item-projects item-carousel">
 										<div class="item-wrap-list radius projects-item-land">
-											<div class="top-item-list projects-image-land no-border">
-												<img src="http://static.tuproyecto.com/images/landing/koideas/courses-no-image.png" alt="">
+											<div class="flex-video widescreen vimeo item-projects-video radius ">
+												<iframe width="560" height="315" src="https://www.youtube.com/embed/7DCL9qRS2rk?rel=0&amp;showinfo=0" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
 											</div>
 											<div class="content-item-list projects-description-land">
 												<div class="projects-item-title ellipsis">
@@ -354,8 +354,8 @@
 									</li>
 									<li class="item-projects item-carousel">
 										<div class="item-wrap-list radius projects-item-land">
-											<div class="top-item-list projects-image-land no-border">
-												<img src="http://static.tuproyecto.com/images/landing/koideas/courses-no-image.png" alt="">
+											<div class="flex-video widescreen vimeo item-projects-video radius ">
+												<iframe width="560" height="315" src="https://www.youtube.com/embed/H31qa5lHfkM?rel=0&amp;showinfo=0" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
 											</div>
 											<div class="content-item-list projects-description-land">
 												<div class="projects-item-title ellipsis">
@@ -372,7 +372,7 @@
 						</div>
 					</div>
 				</div>
-			</section> --}}
+			</section>
 			<!-- stats -->
 			<section id="innpulsa-stats" class="section-land block-vpadding-both">
 				<div class="text-center paragraph-vpadding-both">
