@@ -2,7 +2,8 @@
 	"NODE_ENV": "development",
 	"TEST": true,
 	"port": 3001,
-	"host": "http://tuproyecto.com",
+	"portssl": 8443,
+	"host": "https://coposoftware.com",
 	"db": {
 		"name": "tuproyecto",
 		"host": "localhost",
