@@ -14,9 +14,7 @@ app || (app = {});
 		el: '#marketplace-content',
 		template: _.template( ($('#marketplace-deliverables-agreement-tpl').html() || '') ),
 		events: {
-			// 'submit #form-create-eval-purchase': 'onStore'
-			'click #reject-deliverables': '',
-			'click #approve-deliverables': ''
+			'submit #form-create-deliverables-purchase': 'onStore'
 		},
 		parameters: {
 		   tab: ''
@@ -41,7 +39,7 @@ app || (app = {});
 			};
 
 			// Events Listener
-			this.listenTo( this.model, 'change', this.render );
+			this.listenTo( this.model, 'change:codigo_compra', this.render );
 			this.listenTo( this.model, 'request', this.loadSpinner );
 			this.listenTo( this.model, 'sync', this.responseServer );
 		},
@@ -56,14 +54,11 @@ app || (app = {});
 
 			this.$el.html( this.template(attributes) );
 
-			// Initialize reference to elements
-
 			// fires plugins and functions
 			this.ready();
 
 			// render uploadaers
 			this.renderUploaderFile();
-
 			return this;
 		},
 
@@ -103,55 +98,31 @@ app || (app = {});
 		* Event Items Evaluation Purchase
 		*/
 		onStore: function (e) {
-            //
+            e.preventDefault();
+			var _this = this,
+                data  = {
+    				'codigo_compra': this.model.get('codigo_compra'),
+    				'state_purchase': this.model.get('state_purchase'),
+    				'confirmed_purchase': true,
+    				'_token': $('meta[name="csrf-token"]').attr('content')
+		        };
+
+			this.model.save( data, {patch: true, wait:true,
+				success: function (model, resp, opts) {
+                    if( ( model.get('purchaser') && !model.get('evaluation_purchase_seller') ) || ( model.get('seller') && !model.get('evaluation_purchase_purchaser') ) ){
+                        _this.onEvaluation(e);
+                    }else{
+                        Backbone.history.navigate(model.get('seller') ? Route.route('marketplace.ventas.index') : Route.route('marketplace.compras.index'), { trigger:true })
+                    }
+				}
+			} );
 		},
 
-		/**
-		* response of the server model evaluation purchase
-		*/
-		responseServerRegistration: function ( model, resp, opts ) {
-			// response success or error
-			var type = resp.success ? 'success' : 'alert',
-				text = resp.success ?
-					(resp.message !== undefined ? resp.message : '...')
-					: resp.errors;
-
-			if( _.isObject( resp.errors ) ){
-
-				var listError = '<ul>';
-
-				$.each(resp.errors, function(field, item) {
-					 listError += '<li>'+ item[0] +'</li>';
-				});
-				listError += '</ul>';
-
-				text = listError;
-			}
-
-			var config = {
-				'text': text,
-				'type': type
-			};
-			_.extend( this.configAlert, config );
-
-			//complete proccess
-			window.Misc.removeSpinner({
-				'wrap': this.$el,
-				'direct': false,
-				'callback': (function (conf, re, _this) {
-					return function () {
-						_this.$buttonRegistration.removeClass('disabled');
-						if(!_.isUndefined(re.success)) {
-							if( re.success ){
-								// Redirect to Content
-								Backbone.history.navigate(_this.model.get('part') == 'seller' ? Route.route('marketplace.ventas.index') : Route.route('marketplace.compras.index'), { trigger:true })
-							}
-							window.Misc.showAlertBox( conf );
-						}
-					}
-				})(this.configAlert, resp, this)
-			});
-		},
+        onEvaluation: function (e) {
+            Backbone.history.navigate(this.model.get('part') == 'seller' ? Route.route('marketplace.evaluacion.purchase', {
+                tab: this.parameters.tab, purchase: this.model.get('codigo_compra') } ) : Route.route('marketplace.evaluacion.purchase', {
+                    tab: this.parameters.tab, purchase: this.model.get('codigo_compra') } ), { trigger:true })
+        },
 
 		/**
         * render files uploader
@@ -180,10 +151,6 @@ app || (app = {});
 	                        'codigo_entregable_acuerdo': dataDeliverable['codigo_entregable_acuerdo']
 	                    }
 	                },
-	                // form: {
-	                //     element: 'form-create-eval-purchase',
-	                //     interceptSubmit: true
-	                // },
 	                thumbnails: {
 	                    placeholders: {
 	                        waitingPath: window.Misc.urlFull('img/waiting-generic.png'),

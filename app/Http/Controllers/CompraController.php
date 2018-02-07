@@ -9,7 +9,7 @@ use App\Http\Controllers\Controller;
 
 use Auth, Log, DB, TuProyecto, Input, SendEmail;
 
-use App\RegistroSesion, App\Producto, App\ClaseProducto, App\Compra, App\DetalleCompra, App\Estado, App\DetalleVoucher, App\EntregableAcuerdo, App\TipoPagoInstitucion, App\Usuario;
+use App\RegistroSesion, App\Producto, App\ClaseProducto, App\Compra, App\DetalleCompra, App\Estado, App\DetalleVoucher, App\EntregableAcuerdo, App\TipoPagoInstitucion, App\Usuario, App\Institucion, Custom\Innpulsa, App\AcuerdoCompra, App\AsignacionMarketplace;
 
 class CompraController extends Controller
 {
@@ -227,6 +227,11 @@ class CompraController extends Controller
 				abort(404);
 			}
 
+			$sellerUser = Usuario::find($purchase->seg_codigo_usuario);
+			if(!$sellerUser instanceof Usuario){
+				abort(404);
+			}
+
 			DB::beginTransaction();
 			try {
 				$state_purchase = $message = null;
@@ -246,6 +251,23 @@ class CompraController extends Controller
 						if($request->has('confirmed_purchase') || $request->has('confirmed_sale') ) {
 							$purchase->codigo_estado = Estado::getState('confirmed');
 							$state_purchase = 'confirmed';
+						}
+					break;
+
+					case 'confirmed':
+						if($purchase->seg_codigo_usuario == Auth::user()->codigo_usuario){
+							// Institution
+							$institution = Institucion::find(RegistroSesion::getInstitution());
+							$agreement = AcuerdoCompra::where('codigo_compra', $purchase->codigo_compra)->first();
+							$assignmentMembers = AsignacionMarketplace::getAssignmentsMember($agreement->codigo_acuerdo_compra);
+							// Other actions institution
+							switch (RegistroSesion::getInstitution()) {
+								case Institucion::getInstitution('innpulsa'):
+								$message = transtp('marketplace.agreement.deriverable');
+								Innpulsa::sendEmailConfirmDeliverables($assignmentMembers, $purchase, $purchaser, $sellerUser, $product, $institution);
+
+								break;
+							}
 						}
 					break;
 
@@ -286,6 +308,7 @@ class CompraController extends Controller
 						SendEmail::notification($data);
 					break;
 				}
+
 				$purchase->save();
 
 				// Commit Transaction
@@ -294,7 +317,7 @@ class CompraController extends Controller
 
 			}catch(\Exception $e){
 				DB::rollback();
-				Log::error($e->getMessage());
+				Log::error(sprintf('%s:%s', 'CompraController:update', $e->getMessage()));
 				return response()->json(['success' => false, 'errors' => trans('app.exception')]);
 			}
 		}

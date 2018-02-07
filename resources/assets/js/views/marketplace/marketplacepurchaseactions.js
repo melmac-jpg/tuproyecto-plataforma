@@ -174,7 +174,11 @@ app || (app = {});
 
 			this.model.save( data, {patch: true, wait:true,
 				success: function (model, resp, opts) {
-					_this.onEvaluation(e);
+                    if( model.get('entregables_marketplace') ) {
+                        _this.onDeliverables(e);
+                    }else{
+                        _this.onEvaluation(e);
+                    }
 				}
 			} );
 		},
@@ -190,6 +194,9 @@ app || (app = {});
 			}
 		},
 
+        /**
+		* get deriverables only innpulsa
+		*/
 		onDeliverables: function(e){
 			e.preventDefault();
 

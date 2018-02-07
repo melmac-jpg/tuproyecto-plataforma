@@ -216,6 +216,8 @@ class EventoController extends Controller {
 				App::abort(403);
 			}
 
+			$data = Input::all();
+
 			$event = Evento::find($codigo_evento);
 			if(!$event instanceof Evento) {
 				App::abort(404);
@@ -230,6 +232,31 @@ class EventoController extends Controller {
 						break;
 					case 'confirm-mentoring':
 						$message = Evento::confirmMentoring($event);
+						break;
+					case 'edit-event':
+						$event->fill($data);
+						// Date start event
+						if(Input::has('fecha_evento')) {
+							list($date, $time) = explode(' ', Input::get('fecha_evento'));
+				   			$event->fecha_evento = $date;
+							$event->hora_inicio_evento = $time;
+						}
+
+			   			// Date end event
+						if(Input::has('fecha_fin_evento')) {
+							list($date, $time) = explode(' ', Input::get('fecha_fin_evento'));
+				   			$event->fecha_fin_evento = $date;
+							$event->hora_fin_evento = $time;
+						}
+						$event->save();
+
+						$response = Evento::buildEvent($event);
+						$response->success = true;
+						$response->message = 'Datos editados correctamente';
+
+						// Commit Transaction
+						DB::commit();
+						return Response::json($response);
 						break;
 					default:
 						$message = Evento::updateEvent($event);
@@ -252,7 +279,7 @@ class EventoController extends Controller {
 				return Response::json(['success' => true, 'message' => $message]);
 			}catch(\Exception $e){
 			    DB::rollback();
-				Log::error($e->getMessage());
+				Log::error(sprintf('%s:%s', 'EventoController:update', $e->getMessage()));
 				return Response::json(['success' => false, 'errors' => Lang::get('app.exception')]);
 			}
 		}

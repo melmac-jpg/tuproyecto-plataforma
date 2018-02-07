@@ -148,6 +148,7 @@ var PATHS = {
 		 	libsPath +'/jquery-ui/ui/resizable.js',
 	 		libsPath +'/jquery-ui/ui/position.js',
 	 		libsPath +'/jquery-ui/ui/effect.js',
+			libsPath +'/jquery-ui/ui/tooltip.js',
 	 		libsPath +'/jquery-ui/ui/autocomplete.js',
 		 	libsPath +'/jquery-ui/ui/dialog.js',
 		 	libsPath +'/jquery-ui/ui/spinner.js',
@@ -563,6 +564,7 @@ var PATHS = {
 			'views/blog/articleactions.js',
 			'views/blog/form/createarticle.js',
 			'views/blog/form/editarticle.js',
+			'views/blog/form/editarticle.js',
 			'views/blog/form/articleeditbasic.js',
 			'views/blog/form/articleeditdescription.js',
 			'views/marketplace/marketplacebase.js',
@@ -603,6 +605,10 @@ var PATHS = {
 			'views/calendar/eventitem.js',
 			'views/calendar/eventlist.js',
 			'views/calendar/event.js',
+			'views/calendar/form/editevent.js',
+			'views/calendar/form/eventeditcity.js',
+			'views/calendar/form/eventeditbasic.js',
+			'views/calendar/form/eventeditdescription.js',
 			'views/middleware/verifyaccount.js',
 			'views/middleware/stepprofile.js',
 			'views/middleware/stepchannels.js',
@@ -872,6 +878,7 @@ elixir(function (mix) {
 	// bundle application with browserify
 	if(!onlyLanding && !copiying && !runRealtime) {
 		mix.browserify('/js/app-client.js', elixir.config.publicPath +'/js/bundle.js', elixir.config.assetsPath );
+		mix.browserify('/js/components/main.js', elixir.config.publicPath +'/js/component.js', elixir.config.assetsPath);
 	}
 
 	// Cache busting
@@ -888,7 +895,8 @@ elixir(function (mix) {
   	'js/vendor/vendor.min.js',
   	'js/vendor/third-party.js',
   	'js/bundle.js',
-  	'js/realtime.app.js'
+  	'js/realtime.app.js',
+  	'js/component.js'
   ]);
 
   // refresh automatically the browser

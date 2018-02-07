@@ -13,6 +13,10 @@ app || (app = {});
 
         el: '#calendar-content',
         template: _.template( ($('#calendar-event-detail-tpl').html() || '') ),
+		templateTitle: _.template( ($('#event-title-tpl').html() || '') ),
+		templateCity: _.template( ($('#event-city-tpl').html() || '') ),
+		templateDate: _.template( ($('#event-date-tpl').html() || '') ),
+		templateDescription: _.template( ($('#info-description-event-tpl').html() || '') ),
         events: {
         },
 
@@ -20,12 +24,34 @@ app || (app = {});
         * Constructor Method
         */
         initialize: function(){
+            _.bindAll(this, 'beforeRender', 'render', 'afterRender');
+
+            var _this = this;
+
+			this.render = _.wrap(this.render, function(render) {
+
+				_this.trigger('beforeRender');
+
+				render();
+
+				_this.trigger('afterRender');
+
+				return _this;
+			});
 
            //Init Attribute
             // Events Listener
             this.listenTo( this.model, 'change', this.render );
             this.listenTo( this.model, 'request', this.loadSpinner );
             this.listenTo( this.model, 'sync', this.responseServer );
+            this.listenTo( this.model, 'change:nombre_evento', this.renderEventTitle );
+            this.listenTo( this.model, 'change:codigo_ciudad', this.renderEventCity );
+            this.listenTo( this.model, 'change:fecha_evento', this.renderEventDate );
+			this.listenTo( this.model, 'change:descripcion_evento', this.renderInfoDescription );
+
+            // Events Listener custome
+			this.on( 'beforeRender', this.beforeRender );
+			this.on( 'afterRender', this.afterRender );
         },
 
         /*
@@ -35,17 +61,97 @@ app || (app = {});
 
             var attributes = this.model.toJSON();
             this.$el.html( this.template(attributes) );
-            return this;
 
-            if( typeof window.initComponent.initConfigForm == 'function' )
-                window.initComponent.initConfigForm();
+            // edit fields
+            this.referenceViews();
+            this.renderEventTitle();
+            this.renderEventCity();
+            this.renderEventDate();
+            this.renderInfoDescription();
+            return this;
         },
+
+        /**
+		* Fires before of run render function
+		*/
+		beforeRender: function () {
+			//
+		},
+
+		/**
+		* Fires before of run render function
+		*/
+		afterRender: function () {
+
+			// call image uploader crop
+            this.toggleEditForm();
+			this.ready();
+		},
+
+        /**
+		* fires libraries js
+		*/
+		ready: function () {
+			var _this = this;
+
+			// trigger libraries
+			if( _.has($.fn, 'foundation') ){
+				$(document).foundation('dropdown', 'reflow');
+				$(document).foundation('abide', 'reflow');
+			}
+
+			if( typeof(window.initComponent.select2Trigger) == 'function' && _.has($.fn, 'select2') ) {
+				window.initComponent.select2Trigger();
+            }
+
+			if( typeof(window.initComponent.configSlick) == 'function' && _.has($.fn, 'slick') ) {
+				window.initComponent.configSlick();
+            }
+
+			if( typeof(window.initComponent.initLightBox) == 'function' && _.has($.fn, 'imageLightbox') ) {
+				window.initComponent.initLightBox();
+            }
+
+            if( typeof(window.initComponent.datepickerTrigger) == 'function' ) {
+                window.initComponent.datepickerTrigger();
+            }
+
+            if( typeof(window.initComponent.configInputMask) == 'function' && _.has($.fn, 'inputmask') ) {
+                window.initComponent.configInputMask();
+            }
+
+			if( typeof window.initComponent.initConfigForm == 'function' ) {
+				window.initComponent.initConfigForm();
+            }
+		},
+
+        /**
+		* reference to views
+		*/
+		referenceViews: function () {
+			// instance of edit view
+			this.eventEdit = new app.EventEdit({
+				model: this.model,
+				parameters: {
+				   //
+				}
+			});
+		},
+
+        /**
+		* render info toggleEditForm
+		*/
+		toggleEditForm: function (model, value, opts) {
+			var validate = this.model.get('owner') ? true : false;
+
+			this.$('#content-detail-event').toggleClass('editable', validate);
+		},
 
         /**
         * Load spinner on the request
         */
         loadSpinner: function () {
-             window.Misc.setSpinner( this.$el );
+            window.Misc.setSpinner( this.$el );
         },
 
         /**
@@ -56,7 +162,35 @@ app || (app = {});
                 'wrap': this.$el,
                 'direct': false
             });
-        }
+        },
+
+        /*
+        * Render title
+        */
+        renderEventTitle: function (model, value, opts) {
+            this.$('#event-title-main').html( this.templateTitle( this.model.toJSON() ) );
+        },
+
+        /*
+        * Render city
+        */
+        renderEventCity: function (model, value, opts) {
+            this.$('#event-city-main').html( this.templateCity( this.model.toJSON() ) );
+        },
+
+        /*
+        * Render date
+        */
+        renderEventDate: function (model, value, opts) {
+            this.$('#event-date-main').html( this.templateDate( this.model.toJSON() ) );
+        },
+
+        /**
+		* render info description
+		*/
+		renderInfoDescription: function (model, value, opts) {
+			this.$('#event-infodescription-container').removeClass('editing').html( this.templateDescription(this.model.toJSON()) );
+		},
     });
 
 })(jQuery, this, this.document);

@@ -112,7 +112,7 @@ class FileController extends Controller {
 				$output_file_path = sprintf('%s/temp/%s', public_path(), rand().'.jpg');
 				$file_name = rand().'.jpg';
 
-				if(Input::has('file_name')) 
+				if(Input::has('file_name'))
 				{
 					switch (Input::get('crop_type')) {
 						case 'name':
@@ -124,7 +124,7 @@ class FileController extends Controller {
 							// open file a image resource
 							$img = Image::make($input_file_path);
 							break;
-						
+
 						case 'url':
 							// Remote Input
 							$input_file_path = sprintf('%s/temp/%s', public_path(), rand().'.'.Input::get('file_type'));
@@ -200,5 +200,26 @@ class FileController extends Controller {
 			return Response::json(['success' => false, 'errors' => Lang::get('app.exception')]);
 		}
     	App::abort(404);
+	}
+
+	/**
+	 * Temporary resource.
+	 *
+	 * @return Response
+	 */
+	public function upload(Request $request)
+	{
+		if (Request::ajax()) {
+			if (Request::hasFile('file')) {
+				try {
+					$file = Request::file('file');
+					$result = Adjunto::upload($file->getRealPath(), $file->getClientOriginalName(), 'document');
+					return Response::json(['success' => true, 'file_path' => $result->file_path]);
+				} catch (\Exception $e) {
+					Log::error($e->getMessage());
+                    return Response::json(['success' => false, 'errors' => Lang::get('app.exception')]);
+				}
+		    }
+	    }
 	}
 }

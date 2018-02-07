@@ -108,6 +108,8 @@
 	<script>window.document.url = "{{ URL::to('/') }}";</script>
 	{{-- Libraries like: jQuery, foundation, underscore, backbone --}}
 	<script src="{{ elixir('js/vendor/vendor.min.js') }}"></script>
+	{{-- Components --}}
+	<script src="{{ elixir('js/component.js') }}"></script>
 	<script src="{{ elixir('js/app.min.js') }}"></script>
 
 	@if (Auth::check() && $app->environment('production'))

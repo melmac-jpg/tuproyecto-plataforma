@@ -1480,14 +1480,13 @@
 									<% } %>
 
 									<div class="row">
-										<% if( purchaser ) { %>
-											<div class="small-8 tablet-4 medium-3 small-offset-4 columns">
-												<button class="button expand xmedium sky-blue radius btn-shadow approve-deliverables btn-submit" type="submit">Aprobar</button>
-												<button class="button expand xmedium sky-blue radius btn-shadow reject-deliverables btn-submit" type="submit">Rechazar</button>
+										<% if( (acuerdo_servicios_marketplace === true && !_.isEmpty(acuerdos_adjuntos)) || state_purchase == 'cancelled' || state_purchase == 'removed' ) { %>
+											<div class="small-11 tablet-4 medium-3 small-centered columns">
+												<button class="button expand xmedium sky-blue radius btn-shadow send-deliverables btn-submit" type="submit">Enviar</button>
 											</div>
 										<% } else { %>
-											<div class="small-11 tablet-4 medium-3 small-centered columns">
-												<button class="button expand xmedium sky-blue radius btn-shadow register-calification btn-submit" type="submit">Enviar</button>
+											<div class="small-12 columns save-section">
+												<p class="text-md alert-text text-center">Debes esperar a que el vendedor cargue los entregables para seguir el proceso de calificación de la compra.</p>
 											</div>
 										<% } %>
 									</div>
@@ -1624,40 +1623,6 @@
 											<label>Elige si tu comentario es positivo, negativo o neutral</label>
 										</div>
 									</div>
-
-									<% if( !_.isEmpty(acuerdos_adjuntos) && state_purchase != 'cancelled' && state_purchase != 'removed' ) { %>
-										</br>
-										<div class="row">
-											<div class="small-12 columns">
-												<% if(tab == 'compras') { %>
-													<p class="text-md">En el siguiente checklist, marca las casillas únicamente de las condiciones que se cumplieron en el proceso de tu compra.</p>
-												<% } else { %>
-													<p class="text-md">Carga aquí los entregables necesarios para completar el proceso de calificación de la compra.</p>
-												<% } %>
-												</br>
-
-												<table id="attachements-deliverables-purchase" class="strip-separate radius align-center">
-													<tbody>
-														<% _.each(acuerdos_adjuntos, function (deliverable) { %>
-															<tr>
-																<td class="text-md dark-text">
-																	<% if(tab == 'compras') { %>
-																		<input type="checkbox" name="entregable_adjunto_<%- deliverable.codigo_entregable_acuerdo %>" id="check_deliverable-<%- deliverable.codigo_entregable_acuerdo %>" class="filled-in" required>
-																	<% } %>
-																	<label for="check_deliverable-<%- deliverable.codigo_entregable_acuerdo %>" class="dark-text"><%- deliverable.descripcion_entregable %></label>
-																</td>
-																<td>
-																	<div class="uploader-attachments-deliverables">
-																		{{-- Render attachements deliverables --}}
-																	</div>
-																</td>
-															</tr>
-														<% }) %>
-													</tbody>
-												</table>
-											</div>
-										</div>
-									<% } %>
 
 									<div class="row">
 										<% if( (acuerdo_servicios_marketplace === true && !_.isEmpty(acuerdos_adjuntos)) || state_purchase == 'cancelled' || state_purchase == 'removed' ) { %>

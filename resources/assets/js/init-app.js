@@ -1021,7 +1021,7 @@ const datepickerTrigger = module.exports.datepickerTrigger = (element) => {
 }
 
 /**
- *
+ * functions that animate a svg graphic
  */
 const loadSVGEntryAnimation = module.exports.loadSVGEntryAnimation = () => {
 

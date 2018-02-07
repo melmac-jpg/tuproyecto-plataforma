@@ -8,7 +8,7 @@ use TuProyecto;
 
 use Auth, Log, DB, URL, SendEmail, Lang;
 
-use App\Usuario, App\Encuesta, App\SectorInteres, App\RespuestaEncuesta, App\Estado, App\RegistroFaseUsuario, App\GrupoItemEval, App\ResultadoEvaluacionEmprendimiento, App\AsignacionJurado, App\UsuarioEncuesta, App\RegistroConvocatoria, App\Fase, App\RegistroSesion;
+use App\Usuario, App\Encuesta, App\SectorInteres, App\RespuestaEncuesta, App\Estado, App\RegistroFaseUsuario, App\GrupoItemEval, App\ResultadoEvaluacionEmprendimiento, App\AsignacionJurado, App\UsuarioEncuesta, App\RegistroConvocatoria, App\Fase, App\RegistroSesion, App\Compra, App\Producto;
 
 class Innpulsa
 {
@@ -1647,5 +1647,38 @@ class Innpulsa
 		$data['_businessman'] = ucwords( strtolower( $treePhase->nombre_usuario ) );
 		$data['_url_admin_institution'] = $institution->url_admin_institucion.'/convocatoria/fase/compromiso/'.TuProyecto::encryptSrcParams([$treePhase->codigo_registro_fase_usuario]);
 		SendEmail::notification($data);
+	}
+
+	public static function sendEmailConfirmDeliverables($assignmentMembers, Compra $purchase, Usuario $purchaser, Usuario $seller, Producto $product, $institution)
+	{
+		if( count($assignmentMembers) > 0 ){
+			foreach ($assignmentMembers as $value) {
+				// Send notification
+				$data = [];
+				$data['_template'] = 'emails.marketplace.deliverable';
+				$data['_inst'] = $institution->codigo_institucion;
+				$data['_subject'] = 'Entregables acuerdo';
+				$data['_to'] = $value->correo_electronico;
+				$data['_to_name'] = ucwords(strtolower($value->nombre_usuario));
+				$data['_seller'] = ucwords(strtolower($seller->nombre_usuario));
+				$data['_project'] = ucwords(strtolower($product->nombre_producto));
+				$data['_purchaser'] = ucwords(strtolower($purchaser->nombre_usuario));
+				$data['_url_action'] = $institution->url_admin_institucion.'/marketplace/transacciones/evaluacion/'.$purchase->codigo_compra;
+				SendEmail::notification($data);
+			}
+		}else{
+			// Send notification
+			$data = [];
+			$data['_template'] = 'emails.marketplace.deliverable';
+			$data['_inst'] = RegistroSesion::getInstitution();
+			$data['_subject'] = 'Entregables acuerdo';
+			$data['_to'] = self::$email_user_institution;
+			$data['_to_name'] = 'Darlin Rodriguez';
+			$data['_seller'] = ucwords(strtolower($seller->nombre_usuario));
+			$data['_project'] = ucwords(strtolower($product->nombre_producto));
+			$data['_purchaser'] = ucwords(strtolower($purchaser->nombre_usuario));
+			$data['_url_action'] = $institution->url_admin_institucion.'/marketplace/transacciones/evaluacion/'.$purchase->codigo_compra;
+			SendEmail::notification($data);
+		}
 	}
 }

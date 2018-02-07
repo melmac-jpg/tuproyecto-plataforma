@@ -16,6 +16,7 @@ app || (app = {});
 			'click .cancel-sale': 'onCancel',
 			'click .confirm-sale': 'onConfirmed',
 			'click .evaluation-sales': 'onEvaluation',
+			'click .deriverables-sale': 'onDeliverables',
 			'click .confirm-offer': 'onConfirmOffer',
 			'click .cancel-offer': 'onCancelOffer'
 		},
@@ -177,10 +178,13 @@ app || (app = {});
 				'confirmed_sale': true,
 				'_token': $('meta[name="csrf-token"]').attr('content')
 			};
-
 			this.model.save( data, {patch: true, wait:true,
 				success: function (model, resp, opts) {
-					 _this.onEvaluation(e);
+                    if( model.get('entregables_marketplace') ) {
+                        _this.onDeliverables(e);
+                    }else {
+                        _this.onEvaluation(e);
+                    }
 				}
 			});
 		},
@@ -192,11 +196,23 @@ app || (app = {});
 			e.preventDefault();
 
 			if( !this.model.get('evaluation_purchase') ){
-				app.AppRouter.navigate( Route.route( 'marketplace.entregables.purchase', {
+				app.AppRouter.navigate( Route.route( 'marketplace.evaluacion.purchase', {
 					tab: this.parameters.tab, purchase: this.model.get('codigo_compra') }),
 					{ trigger: true }
 				);
 			}
+		},
+
+		/**
+		* get deriverables only innpulsa
+		*/
+		onDeliverables: function(e){
+			e.preventDefault();
+
+			app.AppRouter.navigate( Route.route( 'marketplace.entregables.purchase', {
+				tab: this.parameters.tab, purchase: this.model.get('codigo_compra') }),
+				{ trigger: true }
+			);
 		},
 
 		/**

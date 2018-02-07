@@ -2,6 +2,9 @@
 import laroute from '../helpers/laroute.js';
 import { CALL_API, CancelToken } from '../middleware/api';
 import createPaginator, { composables } from './paginator';
+import discussionFactory, { namedDiscussion, LIST_ID as listIdDiscussion } from './discussion';
+import { attachReducers } from './store';
+import { Map } from 'immutable';
 
 const initialState = {};
 
@@ -29,17 +32,44 @@ export const actionTypes = {
     UNSUBSCRIBE_CHANNEL_FAILURE: '@@wall/UNSUBSCRIBE_CHANNEL_FAILURE'
 };
 
-// ---------------
-// action creators
-// ---------------
+// ----------------
+// function helpers
+// ----------------
+// build discussion recipes for evevry entry wall
+const buildRecipes = (entries) => {
+    let injectDiscussions = {};
+    entries.forEach(entry => {
+        if(
+            entry.codigoModulo &&
+            entry.codigoRecursoModulo &&
+            namedDiscussion(entry.codigoModulo)
+        ) {
+            const nameDiscussion = `${listIdDiscussion}_${namedDiscussion(entry.codigoModulo)}_${entry.codigoRecursoModulo}`;
+
+            injectDiscussions[nameDiscussion] = discussionFactory({
+                listId: nameDiscussion,
+                locator: state => { console.log( state ); return state[nameDiscussion] || Map() }
+            });
+        }
+    });
+
+    // attach recipes to store root reducer
+    if( Object.keys(injectDiscussions).length ) {
+       attachReducers(injectDiscussions);
+    }
+}
+
+// -----------------------------------
+// functions for consume resources api
+// -----------------------------------
 let cancelFecth = null;
-const { ENTRIES_REQUEST, ENTRIES_SUCCESS, ENTRIES_FAILURE } = actionTypes;
 /**
- * fetch data to consume the api of application
+ * fetch data to consume the api of wall entries
  * @param data Object
  * @param params Object
  * @return action Object
  */
+const { ENTRIES_REQUEST, ENTRIES_SUCCESS, ENTRIES_FAILURE } = actionTypes;
 const fetchEntries = (data = {}, params = {}) => {
     const { csrftoken, ...restData } = data;
 
@@ -56,14 +86,14 @@ const fetchEntries = (data = {}, params = {}) => {
             }
         }
     }
-};
-const { CREATE_ENTRY_REQUEST, CREATE_ENTRY_SUCCESS, CREATE_ENTRY_FAILURE } = actionTypes;
+}
 /**
  * store new entry to the server
  * @param data Object
  * @param params Object
  * @return action Object
  */
+const { CREATE_ENTRY_REQUEST, CREATE_ENTRY_SUCCESS, CREATE_ENTRY_FAILURE } = actionTypes;
 const createEntry = (data = {}, params = {}) => {
     const { csrftoken, endpoint, ...restData } = data;
 
@@ -78,7 +108,7 @@ const createEntry = (data = {}, params = {}) => {
             }
         }
     }
-};
+}
 
 const { SUBSCRIBE_CHANNEL_REQUEST, SUBSCRIBE_CHANNEL_SUCCESS, SUBSCRIBE_CHANNEL_FAILURE } = actionTypes;
 const subscribeChannel = (data={}, params = {}) => {
@@ -95,7 +125,7 @@ const subscribeChannel = (data={}, params = {}) => {
             }
         }
     }
-};
+}
 const { UNSUBSCRIBE_CHANNEL_REQUEST, UNSUBSCRIBE_CHANNEL_SUCCESS, UNSUBSCRIBE_CHANNEL_FAILURE } = actionTypes;
 const unsubscribeChannel = (data={}, params = {}) => {
     const { csrftoken, ...restData } = data;
@@ -113,6 +143,9 @@ const unsubscribeChannel = (data={}, params = {}) => {
     }
 };
 
+// ---------------
+// action creators
+// ---------------
 export const actionCreators = {
     loadEntries: (pageInfo) => (dispatch, getState) => {
         // if(typeof cancelFecth === 'function') cancelFecth('Operation canceled by the user.');
@@ -134,6 +167,9 @@ export const actionCreators = {
 
             // attach new entries to previous results
             dispatch(pageActions.attachEntries(resp.data.items));
+
+            // create the discussion recipes reducer
+            buildRecipes(resp.data.items);
 
             return {
                 data: {
@@ -166,11 +202,9 @@ export const actionCreators = {
         }));
 
         dispatch(pageActions.addingItem());
-        return promise.then(resp => {
-            return dispatch(pageActions.addItem(resp.data, 'start'));
-        });
+        return promise.then( resp => dispatch(pageActions.addItem(resp.data, 'start')) );
     },
-    showByChannel: (channel, time = 0) => (dispatch, getState) => {
+    showByChannel: (channel, time = 0) => (dispatch) => {
         if(typeof cancelFecth === 'function' && time) cancelFecth('Operation canceled by the user in filtering channel.');
 
         return dispatch(pageActions.loadByState(
@@ -220,17 +254,14 @@ export const recipeEntries = createPaginator({
     fetch: actionCreators.loadEntries,
     initialSettings: {
         pageSize: 20
-    },
-    pageParams: {
-        idProps: 'codigoMuro'
     }
 });
 export default function reducer(state = initialState, action) {
     const { type, payload, error, data } = action;
 
     // switch(type) {
-    //     actionTypes.SUBSCRIBE_CHANNEL_SUCCESS:
-    //         return {state}
+    //     case actionTypes.ENTRIES_SUCCESS:
+    //         return state;
     //     default:
     //         return state;
     // }

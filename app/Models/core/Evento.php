@@ -8,7 +8,7 @@ use App\Models;
 
 use TuProyecto;
 
-use Input, Auth, Validator, Queue, Lang;
+use Input, Auth, Validator, Queue, Lang, App;
 
 class Evento extends Model {
 
@@ -32,7 +32,7 @@ class Evento extends Model {
     {
         $rules = array(
             'nombre_evento' => 'required|string|max:80',
-            'descripcion_evento' => 'required|string|words:0,80',
+            'descripcion_evento' => 'required|string',
         	'fecha_inicio' => 'required',
 			'fecha_fin' => 'after:fecha_inicio'
 
@@ -278,6 +278,8 @@ class Evento extends Model {
 		$object->hora_fin_evento = $event->hora_fin_evento;
 		$object->fecha_label_evento = TuProyecto::dateFormat($event->fecha_evento, 'short');
 		$object->owner = (Auth::check() && Auth::user()->codigo_usuario == $event->codigo_usuario) ? true : false;
+		$object->start = $event->fecha_evento.'T'.$event->hora_inicio_evento;
+		$object->end = $event->fecha_fin_evento.'T'.$event->hora_fin_evento;
 
 		switch ($event->codigo_tipo_evento) {
 			case TipoEvento::getTypeEvent('mentoring'):
@@ -323,7 +325,6 @@ class Evento extends Model {
 		if(!$typeEvenCalendar instanceof TipoEventoCalendario) {
 			App::abort(403);
 		}
-
 
 		$data = Input::all();
 		if ($event->isValid($data)) {

@@ -102,6 +102,11 @@ $editor-box-shadow: box-shadow( 1px 1px 4px $iron ) !default;
 			left: $left-spacing;
 		}
 	}
+	&.no-inside-btn {
+	 	.button, button {
+			position: static;
+	 	}
+	}
 }
 
 // Wysiwyg Editor General Styles
@@ -135,6 +140,8 @@ $editor-box-shadow: box-shadow( 1px 1px 4px $iron ) !default;
 	@include box-shadow(none);
 }
 
+// field text like app to send message
+// -----------------------------------
 .textarea-post-message {
 	@include editor-post(
 		$padding: rem-calc(10 12),
