@@ -3,6 +3,7 @@ var Misc = require('js/helpers/misc');
 var _tp = require('js/helpers/states');
 var laroute = require('js/helpers/laroute');
 var _ = require('underscore');
+var moment = require('moment');
 
 var jQuery = require('jquery');
 
@@ -17,6 +18,7 @@ jQuery.ajaxSetup({
 global._tp = _tp;
 global.Misc = Misc;
 global.Route = laroute;
+global.moment = moment;
 
 var Backbone = require('backbone');
 

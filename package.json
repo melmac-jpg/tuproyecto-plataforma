@@ -35,14 +35,15 @@
         "jquery:$"
       ]
     },
-    "summernote-cleaner/summernote-cleaner.js": {
+    "summernote/dist/summernote.js": {
       "depends": [
         "jquery:$"
       ]
     },
-    "summernote/dist/summernote.js": {
+    "summernote-cleaner/summernote-cleaner.js": {
       "depends": [
-        "jquery:$"
+        "jquery:$",
+        "summernote/dist/summernote.js:$.fn.summernote"
       ]
     },
     "react-summernote": {

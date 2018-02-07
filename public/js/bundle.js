@@ -124366,13 +124366,12 @@ module.exports={
 	"NODE_ENV": "development",
 	"TEST": true,
 	"port": 3001,
-	"portssl": 8443,
 	"host": "http://localhost",
 	"db": {
 		"name": "tuproyecto",
-		"host": "localhost",
-		"username": "",
-		"password": ""
+		"host": "172.31.44.90",
+		"username": "tuproyecto",
+		"password": "mongoTupr0y3ct0"
 	},
 	"session": {
 		"secret": "TuProyecto",
