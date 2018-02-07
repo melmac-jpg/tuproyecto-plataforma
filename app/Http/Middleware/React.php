@@ -119,6 +119,8 @@ class React
 				$data['session']['user'] = $this->user();
 			}
 
+			// dd($this->getCompilerUrl());
+
 			$content = $client->request('POST', $this->getCompilerUrl(), [
 				'query' => $this->query,
 				'json' => $data,
@@ -144,11 +146,12 @@ class React
 	protected function getCompilerUrl()
 	{
 		$host = $this->config->get('react.host', 'localhost');
-		$port = $this->config->get('react.port', 3000);
+		$port = $this->config->get('react.port', 3001);
 		$path = $this->path;
 		if ($path and substr($path, 0, 1) !== '/') {
 			$path = '/' . $path;
 		}
+		// return 'https://localhost:8443' . $path;
 		return $host . ':' . $port . $path;
 	}
 
