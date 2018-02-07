@@ -31,7 +31,7 @@ const EventEntry = ({ contentRef, ...props }) => (
                 { moment(props.horaContenidoMuro, 'HH:mm:ss').isValid() &&
                     <p className="clean-bottom gray-base-text text-sm normal-text">
                         <i className="mdi mdi-clock mdi-14 gutter-right"></i>
-                        { moment(props.horaContenidoMuro, 'HH:mm:ss').format('HH:mm a') }
+                        { moment(props.horaContenidoMuro, 'HH:mm:ss').format('hh:mm a') }
                     </p>
                 }
                 {/*<ul className="card-tags-entry inline-list-items inst-color-secondary text-md">

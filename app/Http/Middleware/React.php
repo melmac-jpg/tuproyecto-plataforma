@@ -53,7 +53,7 @@ class React
 	 * New React Compiler Middleware.
 	 *
 	 * @param  \Illuminate\Config\Repository  $config
-     * @param  Illuminate\Contracts\Auth\Guard  $auth
+     	 * @param  Illuminate\Contracts\Auth\Guard  $auth
 	 * @return void
 	 */
 	public function __construct(Config $config, Guard $auth)

@@ -24,6 +24,9 @@ class Preload extends Component {
         const PreloadComp = this.PreloadComp;
 
         if( PreloadComp.s && $(PreloadComp.s.node).length ) {
+
+            this.props.width && PreloadComp.s.node.setAttribute('width', this.props.width);
+            this.props.height && PreloadComp.s.node.setAttribute('height',this.props.height);
             $(this.preloadRef).html(PreloadComp.s.node);
         }
     }
@@ -79,8 +82,8 @@ Preload.defaultProps = {
     className: '',
     preload: false,
     image: '',
-    width: 'AUTO',
-    height: 'AUTO'
+    width: null,
+    height: null
 };
 
 export default Preload

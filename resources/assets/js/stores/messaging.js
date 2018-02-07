@@ -1,5 +1,4 @@
 // resources/assets/js/stores/messaging.js
-import 'isomorphic-fetch';
 
 const initialState = {
 	items: []
