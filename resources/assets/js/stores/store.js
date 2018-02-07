@@ -20,25 +20,17 @@ if( process.env.NODE_ENV !== 'production' && typeof window !== 'undefined' ) {
 const mainMiddleware = midds => applyMiddleware.apply(null, midds);
 
 let useStore = null;
-// export function recipeToImmutable() {
-//     mapValues(preloadedState, (obj, key) => {
-//         if( key.indexOf('recipe') === 0 ) {
-//             return Immutable.fromJS(obj);
-//         }
-//         return obj;
-//     });
-// }
+export function recipesToImmutable(preState) {
+    return mapValues(preState, (obj, key) => {
+        if( key.indexOf('recipe') === 0 ) {
+            return Immutable.fromJS(obj);
+        }
+        return obj;
+    });
+}
 
 export function attachReducers(newReducers = {}) {
-    const unsubscribe = useStore.subscribe(() => {
-        initializeStore(useStore);
-        // console.log( 'LISTENER STATE::', useStore.getState() );
-        // immutableRecipe(useStore.getState());
-    });
-
     useStore.attachReducers(newReducers);
-
-    unsubscribe();
 }
 
 // reducers

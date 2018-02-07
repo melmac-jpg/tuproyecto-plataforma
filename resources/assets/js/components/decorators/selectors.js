@@ -1,4 +1,5 @@
 // resources/assets/js/components/decorators/selectors.js
+import { recordProps } from '@orange-marmalade/paginate-this/dist/pageInfoTranslator';
 
 export default function select(paginator) {
 
@@ -8,6 +9,13 @@ export default function select(paginator) {
         stale: paginator.get('stale')
     });
 
+    const tabulateList = () => ({
+        results: paginator.get('results').toJS(),
+        ids: paginator.get('results').map(r => r.get(recordProps().identifier)),
+        isLoading: paginator.get('isLoading'),
+        isAdding: paginator.get('isAdding')
+    })
+
     const filterData = () => ({
         isLoading: paginator.get('isLoading'),
         stale: paginator.get('stale'),
@@ -16,8 +24,15 @@ export default function select(paginator) {
         sortReverse: paginator.get('sortReverse')
     });
 
+    const lazyDrive = () => ({
+        isLoading: paginator.get('isLoading'),
+        isAdding: paginator.get('isAdding')
+    });
+
     return {
         tabulateByState,
-        filterData
+        tabulateList,
+        filterData,
+        lazyDrive
     }
 }

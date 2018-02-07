@@ -1,10 +1,9 @@
 // resources/assets/js/stores/wall.js
 import laroute from '../helpers/laroute.js';
-import { CALL_API, CancelToken } from '../middleware/api';
+import { CALL_API, fetchCreator, storeCreator } from '../middleware/api';
 import createPaginator, { composables } from './paginator';
-import discussionFactory, { namedDiscussion, LIST_ID as listIdDiscussion } from './discussion';
-import { attachReducers } from './store';
-import { Map } from 'immutable';
+import { dynamicRecipes as dynamicDiscussions } from './discussion';
+import { getItem } from '@orange-marmalade/paginate-this';
 
 const initialState = {};
 
@@ -32,100 +31,11 @@ export const actionTypes = {
     UNSUBSCRIBE_CHANNEL_FAILURE: '@@wall/UNSUBSCRIBE_CHANNEL_FAILURE'
 };
 
-// ----------------
-// function helpers
-// ----------------
-// build discussion recipes for evevry entry wall
-const buildRecipes = (entries) => {
-    let injectDiscussions = {};
-    entries.forEach(entry => {
-        if(
-            entry.codigoModulo &&
-            entry.codigoRecursoModulo &&
-            namedDiscussion(entry.codigoModulo)
-        ) {
-            const nameDiscussion = `${listIdDiscussion}_${namedDiscussion(entry.codigoModulo)}_${entry.codigoRecursoModulo}`;
-
-            injectDiscussions[nameDiscussion] = discussionFactory({
-                listId: nameDiscussion,
-                locator: state => { console.log( state ); return state[nameDiscussion] || Map() }
-            });
-        }
-    });
-
-    // attach recipes to store root reducer
-    if( Object.keys(injectDiscussions).length ) {
-       attachReducers(injectDiscussions);
-    }
-}
-
 // -----------------------------------
-// functions for consume resources api
+// functions to consume resources api
 // -----------------------------------
 let cancelFecth = null;
-/**
- * fetch data to consume the api of wall entries
- * @param data Object
- * @param params Object
- * @return action Object
- */
-const { ENTRIES_REQUEST, ENTRIES_SUCCESS, ENTRIES_FAILURE } = actionTypes;
-const fetchEntries = (data = {}, params = {}) => {
-    const { csrftoken, ...restData } = data;
 
-    return {
-        [CALL_API]: {
-            types: [ENTRIES_REQUEST, ENTRIES_SUCCESS, ENTRIES_FAILURE],
-            endpoint: laroute.route('api.comunidad.index', {...params}),
-            data: restData,
-            meta: {
-                csrftoken,
-                cancelToken: new CancelToken(c => {
-                    cancelFecth = c;
-                })
-            }
-        }
-    }
-}
-/**
- * store new entry to the server
- * @param data Object
- * @param params Object
- * @return action Object
- */
-const { CREATE_ENTRY_REQUEST, CREATE_ENTRY_SUCCESS, CREATE_ENTRY_FAILURE } = actionTypes;
-const createEntry = (data = {}, params = {}) => {
-    const { csrftoken, endpoint, ...restData } = data;
-
-    return {
-        [CALL_API]: {
-            types: [CREATE_ENTRY_REQUEST, CREATE_ENTRY_SUCCESS, CREATE_ENTRY_FAILURE],
-            endpoint: laroute.route( endpoint || 'comunidad.index', {...params}),
-            data: restData,
-            meta: {
-                method:'post',
-                csrftoken
-            }
-        }
-    }
-}
-
-const { SUBSCRIBE_CHANNEL_REQUEST, SUBSCRIBE_CHANNEL_SUCCESS, SUBSCRIBE_CHANNEL_FAILURE } = actionTypes;
-const subscribeChannel = (data={}, params = {}) => {
-    const { csrftoken, ...restData } = data;
-
-    return {
-        [CALL_API]: {
-            types: [SUBSCRIBE_CHANNEL_REQUEST, SUBSCRIBE_CHANNEL_SUCCESS, SUBSCRIBE_CHANNEL_FAILURE],
-            endpoint: laroute.route(`comunidad.canalusuario.store`, {...params}),
-            data: restData,
-            meta: {
-                method: 'post',
-                csrftoken
-            }
-        }
-    }
-}
 const { UNSUBSCRIBE_CHANNEL_REQUEST, UNSUBSCRIBE_CHANNEL_SUCCESS, UNSUBSCRIBE_CHANNEL_FAILURE } = actionTypes;
 const unsubscribeChannel = (data={}, params = {}) => {
     const { csrftoken, ...restData } = data;
@@ -141,42 +51,22 @@ const unsubscribeChannel = (data={}, params = {}) => {
             }
         }
     }
-};
+}
 
 // ---------------
 // action creators
 // ---------------
 export const actionCreators = {
     loadEntries: (pageInfo) => (dispatch, getState) => {
-        // if(typeof cancelFecth === 'function') cancelFecth('Operation canceled by the user.');
-
-        const { recipeEntries:recipe, session } = getState();
-        const { page, pageSize, ...restQuery } = pageInfo.query;
-
-        const promise = dispatch(fetchEntries(
-            { 'csrftoken': session.csrftoken },
-            {
-                offset: (page - 1) * pageSize,
-                limit: pageSize,
-                ...( JSON.parse(JSON.stringify(restQuery)) )
-            }
-        ));
+        const promise = dispatch(pageActions.loadEntries(pageInfo));
 
         return promise.then(resp => {
-            const attachedItems = recipe.get('page') > 1 ? recipe.get('prevResults').toJS().concat(resp.data.items) : resp.data.items;
-
-            // attach new entries to previous results
-            dispatch(pageActions.attachEntries(resp.data.items));
-
             // create the discussion recipes reducer
-            buildRecipes(resp.data.items);
+            dynamicDiscussions(resp.data.items, {
+                updateCommentCounter: actionCreators.updateCommentCounter
+            });
 
-            return {
-                data: {
-                    items: attachedItems,
-                    totalEntries: resp.data.totalEntries
-                }
-            };
+            return resp;
         });
     },
     storeEntry: (nameForm, data = {type:''}) => (dispatch, getState) => {
@@ -193,40 +83,48 @@ export const actionCreators = {
             default: endpoint = 'comunidad.index';
         }
 
-        const promise = dispatch(createEntry({
+        const storeData = storeCreator([
+            actionTypes.CREATE_ENTRY_REQUEST,
+            actionTypes.CREATE_ENTRY_SUCCESS,
+            actionTypes.CREATE_ENTRY_FAILURE
+        ], params => laroute.route(endpoint, params));
+
+        const promise = dispatch(pageActions.addAsync(storeData({
             'csrftoken': session.csrftoken,
             '_token': session.csrftoken,
             endpoint,
             ...form[nameForm],
             ...data
-        }));
+        }), 'start'));
 
-        dispatch(pageActions.addingItem());
-        return promise.then( resp => dispatch(pageActions.addItem(resp.data, 'start')) );
-    },
-    showByChannel: (channel, time = 0) => (dispatch) => {
-        if(typeof cancelFecth === 'function' && time) cancelFecth('Operation canceled by the user in filtering channel.');
+        return promise.then(data => {
+            // create the discussion recipes reducer
+            dynamicDiscussions(data, {
+                updateCommentCounter: actionCreators.updateCommentCounter
+            });
 
-        return dispatch(pageActions.loadByState(
-            'url_canal',
-            channel,
-            time
-        ));
+            return data;
+        });
     },
     subscribeChannel: (slug) => (dispatch, getState) => {
         const { session, channel } = getState();
 
-        const promise = dispatch(subscribeChannel({
+        const storeData = storeCreator([
+            actionTypes.SUBSCRIBE_CHANNEL_REQUEST,
+            actionTypes.SUBSCRIBE_CHANNEL_SUCCESS,
+            actionTypes.SUBSCRIBE_CHANNEL_FAILURE
+        ], params => laroute.route('comunidad.canalusuario.store', params));
+
+        const promise = dispatch(storeData({
             'csrftoken': session.csrftoken,
             '_token': session.csrftoken,
             [slug]: true
         }));
 
-        return promise.then(resp => {
-
-            if(resp.data.success) {
-                return dispatch(actionCreators.showByChannel(channel.channels.find(ch => (
-                    ch.codigoCanal === resp.data.codigoCanal
+        return promise.then(({ data }) => {
+            if(data.success) {
+                return dispatch(pageActions.showByState('url_canal', channel.channels.find(ch => (
+                    ch.codigoCanal === data.codigoCanal
                 )).urlCanal));
             }
         });
@@ -243,6 +141,14 @@ export const actionCreators = {
         ));
 
         return promise;
+    },
+    updateCommentCounter: (entryItem) => (dispatch, getState) => {
+        const entry = getItem(getState(), LIST_ID, entryItem.cod);
+
+        dispatch(pageActions.updateItem(
+            entry.get('cod'),
+            { contadorComentario: entry.get('contadorComentario') + 1 }
+        ));
     }
 };
 
@@ -254,17 +160,19 @@ export const recipeEntries = createPaginator({
     fetch: actionCreators.loadEntries,
     initialSettings: {
         pageSize: 20
+    },
+    pageParams: {
+        endpoint: params => laroute.route('api.comunidad.index', params),
+        loadTypes: [
+            actionTypes.ENTRIES_REQUEST,
+            actionTypes.ENTRIES_SUCCESS,
+            actionTypes.ENTRIES_FAILURE
+        ],
+        cancelFecth
     }
 });
 export default function reducer(state = initialState, action) {
     const { type, payload, error, data } = action;
-
-    // switch(type) {
-    //     case actionTypes.ENTRIES_SUCCESS:
-    //         return state;
-    //     default:
-    //         return state;
-    // }
 
     return state;
 };

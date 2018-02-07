@@ -47,6 +47,56 @@ const callApi = ({ endpoint:fullUrl, schema, data, meta }) => {
     });
 };
 
+/**
+ * creator to fetch data to consume the api
+ * @param types { Array }
+ * @param endpoint { Function|String }
+ * @param cancelfecth { Any } variable to assign a request cancel function
+ * @return bound action creator
+ */
+export function fetchCreator(types, endpoint, cancelFecth) {
+    return (data = {}, params = {}) => {
+        const { csrftoken, ...restData } = data;
+
+        return {
+            [CALL_API]: {
+                types,
+                endpoint: typeof endpoint === 'function' ? endpoint({ ...params }) : endpoint,
+                data: restData,
+                meta: {
+                    csrftoken,
+                    cancelToken: new CancelToken(c => {
+                        cancelFecth = c;
+                    })
+                }
+            }
+        }
+    }
+}
+/**
+ * creator to store new entry to the server
+ * @param types { Array }
+ * @param endpoint { Function|String }
+ * @return bound action creator
+ */
+export function storeCreator(types, endpoint) {
+    return (data = {}, params = {}) => {
+        const { csrftoken, ...restData } = data;
+
+        return {
+            [CALL_API]: {
+                types,
+                endpoint: typeof endpoint === 'function' ? endpoint({ ...params }) : endpoint,
+                data: restData,
+                meta: {
+                    method: 'post',
+                    csrftoken
+                }
+            }
+        }
+    }
+}
+
 // Action key that carries API call info interpreted by this Redux middleware.
 export const CALL_API = 'CALL_API';
 

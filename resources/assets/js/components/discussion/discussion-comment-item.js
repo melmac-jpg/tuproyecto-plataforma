@@ -1,48 +1,83 @@
 // resources/assets/js/components/discussion/discussion-comment-item.js
 import React from 'react';
+import PropTypes from 'prop-types';
 import Misc from '../../helpers/misc';
 import { thumbs } from '../../helpers/states';
 import moment from 'moment';
+import { decorators } from '@orange-marmalade/paginate-this';
 
 // app components
 
-const DiscussionCommentItem = () => {
+const createMarkup = (markup) => {
+  return {__html: markup};
+}
+
+const DiscussionCommentItem = ({ record, ...props }) => {
+    // initial attributes
+    const configShowMore = {
+        'container': '.container-more',
+        'maxlen': 250
+    };
+
+    const showMore = (nodeTxt) => {
+        Misc.showMore({
+            ...configShowMore,
+            container: nodeTxt
+        });
+    }
+
     return(
         <article className="user-comment">
             <ul className="inline-list-grid align-top">
                 <li className="has-image">
-                    <a href={Misc.urlFull('url_profile')} className="rounded-thumb no-outline" title={'nombre_usuario'}>
-                        <img src={ 'imagen_usuario' } alt={Misc.strToNickname('nickname_usuario')} className="rounded-img size25" onError={e => { Misc.imageDefault(e.target, thumbs.avatar()) }} />
+                    <a href={Misc.urlFull(record.urlProfile)} className="rounded-thumb no-outline" title={record.nombreUsuario}>
+                        <img src={record.imagenUsuario} alt={Misc.strToNickname(record.nicknameUsuario)} className="rounded-img size25" onError={e => { Misc.imageDefault(e.target, thumbs.avatar()) }} />
                     </a>
                 </li>
                 <li>
-                    <ul className="discussion-user-top inline-list-grid align-center no-spacing">
+                    <ul className="inline-list-grid align-top no-spacing">
                         <li>
-                            <a href={Misc.urlFull('url_profile')} title={'nombre_usuario'} className="nickname-comment-post">{ Misc.strToNickname('nickname_usuario') }</a>
-                        </li>
-                        <li><span className="text-xsm light-text">&bull;</span></li>
-                        <li>
-                            <span className="light-text">{moment([fecha_comentario, hora_comentario].join(' ')).format("MMMM DD YYYY, h:mm:ss a")}</span>
+                            <a href={Misc.urlFull(record.urlProfile)} title={record.nombreUsuario} className="nickname-comment-post text-md inst-color-secondary">{ Misc.strToNickname(record.nicknameUsuario) }</a>
+                            <span className="text-xsm light-text">&nbsp;&bull;&nbsp;</span>
+                            <span className="text-sm light-text">{moment([record.fechaComentario, record.horaComentario].join(' ')).format("MMMM DD [de] YYYY, h:mm a")}</span>
                         </li>
                     </ul>
 
                     {/* comment content box */}
                     <div className="comment-content-post">
-                        <div className="text-description-comment container-more">{ 'texto_comentario' }</div>
+                        <div
+                            className="text-description-comment container-more"
+                            dangerouslySetInnerHTML={createMarkup(record.textoComentario)}
+                            ref={node => { showMore(node); }}
+                        />
                     </div>
 
-                    <ul className="comment-icons-list">
+                    {/*<ul className="comment-icons-list">
                         <li>
-                            <a href="#" className="TPlikelink no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta">
-                                <i className="icon icon-like"></i>
-                                <span className="data-count-likes">{ 'contador_like' }</span>
+                            <a href="#" className="data-post-share TPlikelink no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta">
+                                <i className="icon icon-like icon-14 gutter-right" />
+                                <span className="data-count-likes">{record.contadorLike}</span>
                             </a>
                         </li>
-                    </ul>
+                    </ul>*/}
                 </li>
             </ul>
         </article>
     );
 }
 
-export default DiscussionCommentItem
+DiscussionCommentItem.propTypes = {
+    listId: PropTypes.string.isRequired,
+    record: PropTypes.object.isRequired,
+    updating: PropTypes.bool,
+    removing: PropTypes.bool
+};
+
+DiscussionCommentItem.defaultProps = {
+    listId: '',
+    record: {},
+    updating: false,
+    removing: false
+};
+
+export default decorators.withRecordProps(DiscussionCommentItem)

@@ -4,7 +4,16 @@
 			"verify_account": {
 				"description": "Verifica tu cuenta para acceder a contenido premium",
 				"label_action": "Activar cuenta"
-			}
+			},
+			"no_results": "No hay entradas para el canal"
+		},
+		"discussion": {
+			"placeholder_field": "Escribe tu comentario",
+			"button_submit": "Comentar",
+			"no_results": "Inicia una discusión"
+		},
+		"comment": {
+			"no_results": "Inicia un comentario de discusión"
 		}
 	},
 	"es-CO": {

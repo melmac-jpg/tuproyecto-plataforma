@@ -1,5 +1,28 @@
 // Include notiftication dependencies for client side
+var Misc = require('js/helpers/misc');
+var _tp = require('js/helpers/states');
+var laroute = require('js/helpers/laroute');
+var _ = require('underscore');
+
+var jQuery = require('jquery');
+
+//Init Attributes
+jQuery.ajaxSetup({
+    cache: false,
+    headers: {
+        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+    }
+});
+
+global._tp = _tp;
+global.Misc = Misc;
+global.Route = laroute;
+
+var Backbone = require('backbone');
+
 require('notification-polyfill/notification');
+require('backbone.paginator');
+
 var config = require('config/config.json'),
 	// FriendshipNotifyView = require('js/views/notification/friendshipnotify'),
 	GeneralNotifyView = require('js/views/notification/generalnotify'),
@@ -16,7 +39,7 @@ var PERMISSION_GRANTED = 'granted',
 	PERMISSION_UNKNOWN = 'unknown',
 	permissionLevel = Notification.permission;
 
-var userid = window.Misc.getCookie('_user_id');
+var userid = Misc.getCookie('_user_id');
 
 // Listen connect client
 ioNotify.on('connect', function () {
@@ -39,9 +62,9 @@ ioNotify.on("notification-channel:App\\Events\\Notification", function(message){
 ioNotify.on("sendNotifications", function (nots, countNot, typeNot) {
 
 	switch(typeNot) {
-		case window._tp.typeNotify['general']: renderGeneralNotify({notifications: nots, count: countNot});
+		case _tp.typeNotify['general']: renderGeneralNotify({notifications: nots, count: countNot});
 			break;
-		case window._tp.typeNotify['friendship']: renderFriendshipNotify({notifications: nots, count: countNot});
+		case _tp.typeNotify['friendship']: renderFriendshipNotify({notifications: nots, count: countNot});
 			break;
 		default : renderGeneralNotify({notifications: nots, count: countNot});
 			break;

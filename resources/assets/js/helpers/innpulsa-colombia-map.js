@@ -1,5 +1,11 @@
 !(function ($, window, document, undefined) {
     window.onload = function () {
+
+    	// Validate wrapper exist
+    	if( !$("#innpulsa-achievements").length ) {
+    		return;
+    	}
+
         var rsr = Raphael('innpulsa-colombia-map', '100%', '625');
 
         rsr.setViewBox(100, 0, '720', '100');
@@ -145,6 +151,6 @@
                 this.node.style.opacity = 1;
             });
         }
+       	
     }
 })(jQuery, this, this.document);
-

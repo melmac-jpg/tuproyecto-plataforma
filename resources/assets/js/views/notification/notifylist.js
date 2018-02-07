@@ -13,7 +13,7 @@ window.app || (window.app = {});
 		define(['jquery', 'underscore', 'backbone'], factory);
 	} else if (typeof module === 'object' && module.exports) {
 		// Node/CommonJS
-		exports = module.exports = factory(jQuery, window._, window.Backbone);
+		exports = module.exports = factory(require('jquery'), require('underscore'), require('backbone'));
 	} else {
 		// Browser globals
 		factory(jQuery, window._, window.Backbone);

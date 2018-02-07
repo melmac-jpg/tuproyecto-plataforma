@@ -154,7 +154,7 @@ app || (app = {});
 						window.initComponent.configInputMask();
 					}
 
-        			if( typeof(window.initComponent.datepickerTrigger) == 'function' && _.has($.fn, 'datetimepk') ) {
+        			if( typeof(window.initComponent.datepickerTrigger) == 'function' ) {
         				window.initComponent.datepickerTrigger();
                     }
 

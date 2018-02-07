@@ -12,9 +12,7 @@ let defaults = {
         ['color', ['color']],
         ['para', ['ul', 'ol', 'paragraph', 'hr', 'height']],
         ['table', ['table']],
-        ['insert', ['link', 'picture', 'video']],
-        ['view', ['fullscreen', 'codeview']],
-        ['help', ['undo', 'redo', 'help']]
+        ['insert', ['link', 'picture', 'video']]
     ]
 };
 const ContentEditor = ({ options = {}, ...props }) => (

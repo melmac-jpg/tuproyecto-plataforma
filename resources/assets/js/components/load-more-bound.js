@@ -10,6 +10,7 @@ class LoadMoreBound extends Component {
             'isLoading': props.isLoading
         };
         // binding event handlers
+        this.handleClick = this.handleClick.bind(this);
         this.handleScrollBound = this.handleScrollBound.bind(this);
     }
 
@@ -27,23 +28,49 @@ class LoadMoreBound extends Component {
         }
     }
 
+    handleClick(e) {
+        e.preventDefault();
+        const { pageActions, hasNextPage } = this.props;
+
+        if(hasNextPage && !this.state.isLoading) {
+            pageActions.next();
+        }
+    }
+
     handleScrollBound() {
         const { pageActions, hasNextPage } = this.props;
         const scrollPosition = window.scrollY + window.innerHeight;
+        const nodeBoundOffset = this.nodeBound && this.nodeBound.offsetTop;
 
-        if( (scrollPosition - 50) >= this.nodeBound.offsetTop && hasNextPage && !this.state.isLoading ) {
+        if(
+            nodeBoundOffset &&
+            (scrollPosition - 50) >= nodeBoundOffset &&
+            hasNextPage &&
+            !this.state.isLoading
+        ) {
             pageActions.next();
         }
     }
 
     render() {
-        return(
-            <span className="load-more-bound" style={styles.baseBound} ref={node => { this.nodeBound = node }}></span>
-        );
+        const { isButton, nameButton, isLoading, hasNextPage } = this.props;
+
+        if(isButton) {
+            return( (hasNextPage && !isLoading) ?
+                <a href="#" onClick={this.handleClick} className="button expand xsmall btn-view-more white btn-resetc btn-clean-margin">{ nameButton }</a>
+                :
+                null
+            );
+        }
+
+        return <span className="load-more-bound" style={styles.baseBound} ref={node => { this.nodeBound = node }}></span>
     }
 }
 
 LoadMoreBound.propTypes = {
+    isButton: PropTypes.bool,
+    nameButton: PropTypes.string,
+    isLoading: PropTypes.bool.isRequired,
     pageActions: PropTypes.shape({
         next: PropTypes.func.isRequired
     }).isRequired,
@@ -55,6 +82,9 @@ LoadMoreBound.propTypes = {
 };
 
 LoadMoreBound.defaultProps = {
+    isButton: false,
+    nameButton: 'Mostrar más',
+    isLoading: false,
     listId: ''
 };
 

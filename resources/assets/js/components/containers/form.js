@@ -62,9 +62,11 @@ class Form extends Component {
         const { store } = this.context;
 
         this.setState({...fields}, () => {
-            store.dispatch(actionCreators.fillFormData({
-                [this.formEl.id]: this.state
-            }));
+            if(this.formEl.id) {
+                store.dispatch(actionCreators.fillFormData({
+                    [this.formEl.id]: this.state
+                }));
+            }
         });
     }
 

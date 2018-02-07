@@ -22,7 +22,7 @@ class BaseEditor extends Component {
             canRender: false
         };
 
-        // events handler
+        // binding event handlers
         this.handleChange = this.handleChange.bind(this);
         this.imageUpload = this.imageUpload.bind(this);
     }
@@ -33,6 +33,7 @@ class BaseEditor extends Component {
             require('bootstrap-sass/assets/javascripts/bootstrap/dropdown.js');
             require('bootstrap-sass/assets/javascripts/bootstrap/tooltip.js');
 
+            // set aliases for bootstrap js libraries
             if(
                 $.fn.dropdown.noConflict &&
                 $.fn.tooltip.noConflict
@@ -46,6 +47,7 @@ class BaseEditor extends Component {
 
             this.ReactSummernote = require('react-summernote').default;
             require("summernote/dist/summernote.js");
+            require("summernote-cleaner/summernote-cleaner.js");
             require('react-summernote/lang/summernote-es-ES.js');
         }
     }
@@ -53,10 +55,10 @@ class BaseEditor extends Component {
     componentDidMount() {
         const $nodeEditor = $(this.nodeEditor);
 
-        this.setState({canRender: true});
-
-        $nodeEditor.find('[data-toggle="tooltip"]').bsTooltip();
-        $nodeEditor.find('[data-toggle="dropdown"]').bsDropdown();
+        this.setState({canRender: true}, () => {
+            $nodeEditor.find('[data-toggle="tooltip"]').bsTooltip();
+            $nodeEditor.find('[data-toggle="dropdown"]').bsDropdown();
+        });
     }
 
     componentWillUnmount() {
@@ -145,7 +147,8 @@ class BaseEditor extends Component {
 
         let defaults = {
             lang: 'es-ES',
-            height: 100,
+            minHeight: 50,
+            maxHeight: 350,
             dialogsInBody: true,
             placeholder: this.props.placeholder,
             focus: true,
@@ -154,7 +157,7 @@ class BaseEditor extends Component {
                 ['para', ['ul', 'ol', 'paragraph']]
             ]
         };
-        const { name, placeholder, required, value, defaultValue, options, onChange, ...props } = this.props;
+        const { name, placeholder, required, value, defaultValue, options, onChange, editorRef, ...props } = this.props;
         const settings = {...defaults, ...options};
 
         if (this.state.canRender && ReactSummernote) {
@@ -165,7 +168,7 @@ class BaseEditor extends Component {
                         options={settings}
                         onChange={this.handleChange}
                         onImageUpload={this.imageUpload}
-                        ref={(el) => { this.refEditor(el); }}
+                        ref={node => { this.refEditor(node); editorRef(node); }}
                         {...props}
                     />
                     <input
@@ -189,6 +192,7 @@ class BaseEditor extends Component {
                         required={required}
                         placeholder={placeholder}
                         onChange={e => { this.handleChange(e.target.value); }}
+                        ref={node => { editorRef(node); }}
                     />
                 </div>
             );
@@ -198,8 +202,7 @@ class BaseEditor extends Component {
 
 BaseEditor.propTypes = {
     formCreate: PropTypes.oneOfType([
-        PropTypes.string,
-        PropTypes.element
+        PropTypes.node
     ]),
     name: PropTypes.string.isRequired,
     defaultValue: PropTypes.string,
@@ -208,7 +211,8 @@ BaseEditor.propTypes = {
     required: PropTypes.bool,
     placeholder: PropTypes.string,
     options: PropTypes.object,
-    onChange: PropTypes.func
+    onChange: PropTypes.func,
+    editorRef: PropTypes.func
 };
 
 BaseEditor.defaultProps = {
@@ -216,7 +220,8 @@ BaseEditor.defaultProps = {
     className: '',
     required: false,
     placeholder: '',
-    options: {}
+    options: {},
+    editorRef: () => {}
 };
 
 export default BaseEditor;

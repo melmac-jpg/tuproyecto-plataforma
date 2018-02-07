@@ -5,8 +5,8 @@
  * 2. Prevent iOS and IE text size adjust after device orientation change,
  *    without disabling user zoom.
  */
-@import url(http://fonts.googleapis.com/css?family=Crimson+Text:700italic);
-@import url(http://fonts.googleapis.com/css?family=Roboto);
+@import url(https://fonts.googleapis.com/css?family=Crimson+Text:700italic);
+@import url(https://fonts.googleapis.com/css?family=Roboto);
 /* line 9, ../../resources/assets/libs/foundation/scss/normalize.scss */
 html {
   font-family: sans-serif;
@@ -11806,7 +11806,7 @@ table {
     text-align: left; }
   /* line 115, ../../resources/assets/libs/foundation/scss/foundation/components/_tables.scss */
   table tr.even, table tr.alt, table tr:nth-of-type(even) {
-    background: color("light-blue", "lighten-5"); }
+    background: #F7F7F7; }
   /* line 120, ../../resources/assets/libs/foundation/scss/foundation/components/_tables.scss */
   table thead tr th,
   table tfoot tr th,
@@ -46877,6 +46877,10 @@ ul.list-info-editing:not(:last-of-type) {
     font-size: 1rem;
     font-weight: 600;
     color: #555555; }
+  /* line 355, ../../resources/assets/sass/material/module/_posts.scss */
+  .discussion-post-box ul.post-user-data {
+    list-style: outside none none;
+    margin: 0; }
   /* line 397, ../../resources/assets/sass/material/module/_posts.scss */
   .discussion-post-box .post-user-card {
     list-style: outside none none;
@@ -46949,8 +46953,8 @@ ul.list-info-editing:not(:last-of-type) {
         margin: 0.3125rem 0 0; }
     /* line 511, ../../resources/assets/sass/material/module/_posts.scss */
     .discussion-post-box .post-comments-box .user-comment {
-      padding-top: 0.625rem;
-      padding-bottom: 0.625rem; }
+      padding-top: 0.3125rem;
+      padding-bottom: 0.3125rem; }
       /* line 517, ../../resources/assets/sass/material/module/_posts.scss */
       .discussion-post-box .post-comments-box .user-comment:last-child {
         border-bottom: none; }
@@ -51309,16 +51313,6 @@ ul.format-countdown > li {
   /* line 1060, ../../resources/assets/sass/material/base/_global.scss */
   .preloader-shape > svg {
     width: 100%; }
-
-/* line 1065, ../../resources/assets/sass/material/base/_global.scss */
-.table-bordered,
-.table-bordered > tbody > tr > td,
-.table-bordered > tbody > tr > th,
-.table-bordered > tfoot > tr > td,
-.table-bordered > tfoot > tr > th,
-.table-bordered > thead > tr > td,
-.table-bordered > thead > tr > th {
-  border: 1px solid #000; }
 
 /* line 5, ../../resources/assets/sass/material/layout/sections/learn/_learn-main.scss */
 #main-wrap #course-wrapper .header-section {

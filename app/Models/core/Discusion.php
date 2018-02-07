@@ -223,8 +223,22 @@ class Discusion extends Model
 					$selects[] = DB::raw("discucion.fecha_discucion as fecha_discucion");
 					$query->join('core.discucion_muro', function($join) use($request) {
 				   		$join->on('discucion.codigo_discucion', '=', 'discucion_muro.codigo_discucion')
-							->where('discucion_muro.codigo_contenido', '=', $request->content_cod);
+							->where('discucion_muro.codigo_muro', '=', $request->content_cod);
 				  	});
+					break;
+				case Modulo::getModule('forum'):
+					$selects[] = DB::raw("discucion.fecha_discucion as fecha_discucion");
+					$query->join('core.discusion_foro', function($join) use($request) {
+						$join->on('discucion.codigo_discucion', '=', 'discusion_foro.codigo_discucion')
+							->where('discusion_foro.codigo_foro', '=', $request->content_cod);
+					});
+					break;
+				case Modulo::getModule('calendar'):
+					$selects[] = DB::raw("discucion.fecha_discucion as fecha_discucion");
+					$query->join('core.discusion_evento', function($join) use($request) {
+						$join->on('discucion.codigo_discucion', '=', 'discusion_evento.codigo_discucion')
+							->where('discusion_evento.codigo_evento', '=', $request->content_cod);
+					});
 					break;
 				default:
 					$selects[] = DB::raw("discucion.fecha_discucion as fecha_discucion");

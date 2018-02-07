@@ -40037,6 +40037,188 @@ module.exports = require('./lib/React');
 
 },{"./lib/React":167}],191:[function(require,module,exports){
 (function (global){
+/* https://github.com/DiemenDesign/summernote-cleaner */
+(function (factory) {
+  if (typeof define === 'function' && define.amd) {
+    define(['jquery'], factory);
+  } else if (typeof module === 'object' && module.exports) {
+    module.exports = factory((typeof window !== "undefined" ? window['jQuery'] : typeof global !== "undefined" ? global['jQuery'] : null));
+  } else {
+    factory(window.jQuery);
+  }
+}
+(function ($) {
+  $.extend(true, $.summernote.lang, {
+    'en-US': {
+      cleaner: {
+        tooltip: 'Cleaner',
+        not: 'Text has been Cleaned!!!',
+        limitText: 'Text',
+        limitHTML: 'HTML'
+      }
+    }
+  });
+  $.extend($.summernote.options, {
+    cleaner: {
+      action: 'both', // both|button|paste 'button' only cleans via toolbar button, 'paste' only clean when pasting content, both does both options.
+      newline: '<br>', // Summernote's default is to use '<p><br></p>'
+      notStyle: 'position:absolute;top:0;left:0;right:0',
+      icon: '<i class="note-icon"><svg xmlns="http://www.w3.org/2000/svg" id="libre-paintbrush" viewBox="0 0 14 14" width="14" height="14"><path d="m 11.821425,1 q 0.46875,0 0.82031,0.311384 0.35157,0.311384 0.35157,0.780134 0,0.421875 -0.30134,1.01116 -2.22322,4.212054 -3.11384,5.035715 -0.64956,0.609375 -1.45982,0.609375 -0.84375,0 -1.44978,-0.61942 -0.60603,-0.61942 -0.60603,-1.469866 0,-0.857143 0.61608,-1.419643 l 4.27232,-3.877232 Q 11.345985,1 11.821425,1 z m -6.08705,6.924107 q 0.26116,0.508928 0.71317,0.870536 0.45201,0.361607 1.00781,0.508928 l 0.007,0.475447 q 0.0268,1.426339 -0.86719,2.32366 Q 5.700895,13 4.261155,13 q -0.82366,0 -1.45982,-0.311384 -0.63616,-0.311384 -1.0212,-0.853795 -0.38505,-0.54241 -0.57924,-1.225446 -0.1942,-0.683036 -0.1942,-1.473214 0.0469,0.03348 0.27455,0.200893 0.22768,0.16741 0.41518,0.29799 0.1875,0.130581 0.39509,0.24442 0.20759,0.113839 0.30804,0.113839 0.27455,0 0.3683,-0.247767 0.16741,-0.441965 0.38505,-0.753349 0.21763,-0.311383 0.4654,-0.508928 0.24776,-0.197545 0.58928,-0.31808 0.34152,-0.120536 0.68974,-0.170759 0.34821,-0.05022 0.83705,-0.07031 z"/></svg></i>',
+      keepHtml: true, //Remove all Html formats
+      keepOnlyTags: [], // If keepHtml is true, remove all tags except these
+      keepClasses: false, //Remove Classes
+      badTags: ['style', 'script', 'applet', 'embed', 'noframes', 'noscript', 'html'], //Remove full tags with contents
+      badAttributes: ['style', 'start'], //Remove attributes from remaining tags
+      limitChars: 520, // 0|# 0 disables option
+      limitDisplay: 'both', // none|text|html|both
+      limitStop: false // true/false
+    }
+  });
+  $.extend($.summernote.plugins, {
+    'cleaner':function (context) {
+      var self = this,
+            ui = $.summernote.ui,
+         $note = context.layoutInfo.note,
+       $editor = context.layoutInfo.editor,
+       options = context.options,
+          lang = options.langInfo;
+      var cleanText = function (txt, nlO) {
+        var out = txt;
+        if (!options.cleaner.keepClasses) {
+          var sS = /(\n|\r| class=(")?Mso[a-zA-Z]+(")?)/g;
+             out = txt.replace(sS, ' ');
+        }
+        var nL = /(\n)+/g;
+           out = out.replace(nL, nlO);
+        if (options.cleaner.keepHtml) {
+          var cS = new RegExp('<!--(.*?)-->', 'gi');
+             out = out.replace(cS, '');
+          var tS = new RegExp('<(/)*(meta|link|\\?xml:|st1:|o:|font)(.*?)>', 'gi');
+             out = out.replace(tS, '');
+          var bT = options.cleaner.badTags;
+          for (var i = 0; i < bT.length; i++) {
+            tS = new RegExp('<' + bT[i] + '\\b.*>.*</' + bT[i] + '>', 'gi');
+            out = out.replace(tS, '');
+          }
+          var allowedTags = options.cleaner.keepOnlyTags;
+          if (typeof(allowedTags) == "undefined") allowedTags = [];
+          if (allowedTags.length > 0) {
+            allowedTags = (((allowedTags||'') + '').toLowerCase().match(/<[a-z][a-z0-9]*>/g) || []).join('');
+               var tags = /<\/?([a-z][a-z0-9]*)\b[^>]*>/gi;
+                    out = out.replace(tags, function($0, $1) {
+              return allowedTags.indexOf('<' + $1.toLowerCase() + '>') > -1 ? $0 : ''
+            });
+          }
+          var bA = options.cleaner.badAttributes;
+          for (var ii = 0; ii < bA.length; ii++ ) {
+            //var aS=new RegExp(' ('+bA[ii]+'="(.*?)")|('+bA[ii]+'=\'(.*?)\')', 'gi');
+            var aS = new RegExp(' ' + bA[ii] + '=[\'|"](.*?)[\'|"]', 'gi');
+               out = out.replace(aS, '');
+          }
+        }
+        return out;
+      };
+      if (options.cleaner.action == 'both' || options.cleaner.action == 'button') {
+        context.memo('button.cleaner', function () {
+          var button = ui.button({
+            contents: options.cleaner.icon,
+            tooltip: lang.cleaner.tooltip,
+            click:function () {
+              if ($note.summernote('createRange').toString())
+                $note.summernote('pasteHTML', $note.summernote('createRange').toString());
+              else
+                $note.summernote('code', cleanText($note.summernote('code')));
+              if ($('.note-status-output').length > 0)
+                $('.note-status-output').html('<div class="alert alert-success">' + lang.cleaner.not + '</div>');
+              else
+                $editor.find('.note-editing-area').append('<div class="alert alert-success" style="' + options.cleaner.notStyle + '">' + lang.cleaner.not + '</div>');
+            }
+          });
+          return button.render();
+        });
+      }
+      this.events = {
+        'summernote.init':function () { 
+          if ($('.note-status-output').length < 1) {
+            $('.note-statusbar').prepend('<output class="note-status-output"></output>');
+            $("head").append('<style>.note-statusbar .note-status-output{display:block;padding-top:7px;width:100%;font-size:14px;line-height:1.42857143;height:25px;color:#000}.note-statusbar .pull-right{float:right!important}.note-statusbar .note-status-output .text-muted{color:#777}.note-statusbar .note-status-output .text-primary{color:#286090}.note-statusbar .note-status-output .text-success{color:#3c763d}.note-statusbar .note-status-output .text-info{color:#31708f}.note-statusbar .note-status-output .text-warning{color:#8a6d3b}.note-statusbar .note-status-output .text-danger{color:#a94442}.note-statusbar .alert{margin:-7px 0 0 0;padding:2px 10px;border:1px solid transparent;border-radius:0}.note-statusbar .alert .note-icon{margin-right:5px}.note-statusbar .alert-success{color:#3c763d!important;background-color: #dff0d8 !important;border-color:#d6e9c6}.note-statusbar .alert-info{color:#31708f;background-color:#d9edf7;border-color:#bce8f1}.note-statusbar .alert-warning{color:#8a6d3b;background-color:#fcf8e3;border-color:#faebcc}.note-statusbar .alert-danger{color:#a94442;background-color:#f2dede;border-color:#ebccd1}</style>');
+          }
+          if (options.cleaner.limitChars != 0 || options.cleaner.limitDisplay != 'none') {
+              var textLength = $(".note-editable").text().replace(/(<([^>]+)>)/ig, "").replace(/( )/, " ");
+              var codeLength = $('.note-editable').html();
+            var lengthStatus = '';
+            if (textLength.length > options.cleaner.limitChars && options.cleaner.limitChars > 0)
+              lengthStatus += 'text-danger">';
+            else
+              lengthStatus += '">';
+            if (options.cleaner.limitDisplay == 'text' || options.cleaner.limitDisplay == 'both') lengthStatus += lang.cleaner.limitText + ': ' + textLength.length;
+            if (options.cleaner.limitDisplay == 'both') lengthStatus += ' / ';
+            if (options.cleaner.limitDisplay == 'html' || options.cleaner.limitDisplay == 'both') lengthStatus += lang.cleaner.limitHTML + ': ' + codeLength.length;
+            $('.note-status-output').html('<small class="pull-right ' + lengthStatus + '&nbsp;</small>');
+          }
+        },
+        'summernote.keydown':function (we, e) {
+          if (options.cleaner.limitChars != 0 || options.cleaner.limitDisplay != 'none') {
+              var textLength = $(".note-editable").text().replace(/(<([^>]+)>)/ig, "").replace(/( )/, " ");
+              var codeLength = $('.note-editable').html();
+            var lengthStatus = '';
+            if (options.cleaner.limitStop == true && textLength.length >= options.cleaner.limitChars) {
+                   var key = e.keyCode;
+              allowed_keys = [8, 37, 38, 39, 40, 46]
+              if ($.inArray(key, allowed_keys) != -1) {
+                $('.cleanerLimit').removeClass('text-danger');
+                return true;
+              } else {
+                $('.cleanerLimit').addClass('text-danger');
+                e.preventDefault();
+                e.stopPropagation();
+              }
+            } else {
+              if (textLength.length > options.cleaner.limitChars && options.cleaner.limitChars > 0)
+                lengthStatus += 'text-danger">';
+              else
+                lengthStatus += '">';
+              if (options.cleaner.limitDisplay == 'text' || options.cleaner.limitDisplay == 'both')
+                lengthStatus += lang.cleaner.limitText + ': ' + textLength.length;
+              if (options.cleaner.limitDisplay == 'both')
+                lengthStatus += ' / ';
+              if (options.cleaner.limitDisplay == 'html' || options.cleaner.limitDisplay == 'both')
+                lengthStatus += lang.cleaner.limitHTML + ': ' + codeLength.length;
+              $('.note-status-output').html('<small class="cleanerLimit pull-right ' + lengthStatus + '&nbsp;</small>');
+            }
+          }
+        },
+        'summernote.paste':function (we, e) {
+          if (options.cleaner.action == 'both' || options.cleaner.action == 'paste') {
+            e.preventDefault();
+              var ua = window.navigator.userAgent;
+            var msie = ua.indexOf("MSIE ");
+                msie = msie > 0 || !!navigator.userAgent.match(/Trident.*rv\:11\./);
+            var ffox = navigator.userAgent.toLowerCase().indexOf('firefox') > -1;
+            if (msie)
+              var text = window.clipboardData.getData("Text");
+            else
+              var text = e.originalEvent.clipboardData.getData(options.cleaner.keepHtml ? 'Text' : 'text/plain');
+            if (text) {
+              if (msie || ffox)
+                setTimeout($note.summernote('pasteHTML', cleanText(text, options.cleaner.newline)), 1);
+              else
+                $note.summernote('pasteHTML', cleanText(text, options.cleaner.newline));
+              if ($('.note-status-output').length > 0)
+                $('.note-status-output').html('<div class="summernote-cleanerAlert alert alert-success">' + lang.cleaner.not + '</div>');
+              else
+                $editor.find('.note-resizebar').append('<div class="summernote-cleanerAlert alert alert-success" style="' + options.cleaner.notStyle + '">' + lang.cleaner.not + '</div>');
+            }
+          }
+        }
+      }
+    }
+  });
+}));
+
+}).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
+},{}],192:[function(require,module,exports){
+(function (global){
 /**
  * Super simple wysiwyg editor v0.8.8
  * http://summernote.org/
@@ -48026,7 +48208,7 @@ module.exports = require('./lib/React');
 }));
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{}],192:[function(require,module,exports){
+},{}],193:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -48087,7 +48269,7 @@ var BaseEditor = function (_Component) {
             canRender: false
         };
 
-        // events handler
+        // binding event handlers
         _this2.handleChange = _this2.handleChange.bind(_this2);
         _this2.imageUpload = _this2.imageUpload.bind(_this2);
         return _this2;
@@ -48101,6 +48283,7 @@ var BaseEditor = function (_Component) {
                 require('bootstrap-sass/assets/javascripts/bootstrap/dropdown.js');
                 require('bootstrap-sass/assets/javascripts/bootstrap/tooltip.js');
 
+                // set aliases for bootstrap js libraries
                 if (_jquery2.default.fn.dropdown.noConflict && _jquery2.default.fn.tooltip.noConflict) {
                     var bsDropdown = _jquery2.default.fn.dropdown.noConflict();
                     var bsTooltip = _jquery2.default.fn.tooltip.noConflict();
@@ -48111,6 +48294,7 @@ var BaseEditor = function (_Component) {
 
                 this.ReactSummernote = require('react-summernote').default;
                 require("summernote/dist/summernote.js");
+                require("summernote-cleaner/summernote-cleaner.js");
                 require('react-summernote/lang/summernote-es-ES.js');
             }
         }
@@ -48119,10 +48303,10 @@ var BaseEditor = function (_Component) {
         value: function componentDidMount() {
             var $nodeEditor = (0, _jquery2.default)(this.nodeEditor);
 
-            this.setState({ canRender: true });
-
-            $nodeEditor.find('[data-toggle="tooltip"]').bsTooltip();
-            $nodeEditor.find('[data-toggle="dropdown"]').bsDropdown();
+            this.setState({ canRender: true }, function () {
+                $nodeEditor.find('[data-toggle="tooltip"]').bsTooltip();
+                $nodeEditor.find('[data-toggle="dropdown"]').bsDropdown();
+            });
         }
     }, {
         key: 'componentWillUnmount',
@@ -48228,7 +48412,8 @@ var BaseEditor = function (_Component) {
 
             var defaults = {
                 lang: 'es-ES',
-                height: 100,
+                minHeight: 50,
+                maxHeight: 350,
                 dialogsInBody: true,
                 placeholder: this.props.placeholder,
                 focus: true,
@@ -48243,7 +48428,8 @@ var BaseEditor = function (_Component) {
                 defaultValue = _props.defaultValue,
                 options = _props.options,
                 onChange = _props.onChange,
-                props = _objectWithoutProperties(_props, ['name', 'placeholder', 'required', 'value', 'defaultValue', 'options', 'onChange']);
+                editorRef = _props.editorRef,
+                props = _objectWithoutProperties(_props, ['name', 'placeholder', 'required', 'value', 'defaultValue', 'options', 'onChange', 'editorRef']);
 
             var settings = _extends({}, defaults, options);
 
@@ -48258,8 +48444,8 @@ var BaseEditor = function (_Component) {
                         options: settings,
                         onChange: this.handleChange,
                         onImageUpload: this.imageUpload,
-                        ref: function ref(el) {
-                            _this3.refEditor(el);
+                        ref: function ref(node) {
+                            _this3.refEditor(node);editorRef(node);
                         }
                     }, props)),
                     _react2.default.createElement('input', {
@@ -48282,6 +48468,9 @@ var BaseEditor = function (_Component) {
                         placeholder: placeholder,
                         onChange: function onChange(e) {
                             _this3.handleChange(e.target.value);
+                        },
+                        ref: function ref(node) {
+                            editorRef(node);
                         }
                     })
                 );
@@ -48293,7 +48482,7 @@ var BaseEditor = function (_Component) {
 }(_react.Component);
 
 BaseEditor.propTypes = {
-    formCreate: _propTypes2.default.oneOfType([_propTypes2.default.string, _propTypes2.default.element]),
+    formCreate: _propTypes2.default.oneOfType([_propTypes2.default.node]),
     name: _propTypes2.default.string.isRequired,
     defaultValue: _propTypes2.default.string,
     value: _propTypes2.default.string,
@@ -48301,7 +48490,8 @@ BaseEditor.propTypes = {
     required: _propTypes2.default.bool,
     placeholder: _propTypes2.default.string,
     options: _propTypes2.default.object,
-    onChange: _propTypes2.default.func
+    onChange: _propTypes2.default.func,
+    editorRef: _propTypes2.default.func
 };
 
 BaseEditor.defaultProps = {
@@ -48309,13 +48499,14 @@ BaseEditor.defaultProps = {
     className: '',
     required: false,
     placeholder: '',
-    options: {}
+    options: {},
+    editorRef: function editorRef() {}
 };
 
 exports.default = BaseEditor;
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../../helpers/laroute.js":195,"../../helpers/misc.js":196,"bootstrap-sass/assets/javascripts/bootstrap/dropdown.js":1,"bootstrap-sass/assets/javascripts/bootstrap/modal.js":2,"bootstrap-sass/assets/javascripts/bootstrap/tooltip.js":3,"prop-types":34,"react":190,"react-summernote":163,"react-summernote/lang/summernote-es-ES.js":164,"summernote/dist/summernote.js":191}],193:[function(require,module,exports){
+},{"../../helpers/laroute.js":196,"../../helpers/misc.js":197,"bootstrap-sass/assets/javascripts/bootstrap/dropdown.js":1,"bootstrap-sass/assets/javascripts/bootstrap/modal.js":2,"bootstrap-sass/assets/javascripts/bootstrap/tooltip.js":3,"prop-types":34,"react":190,"react-summernote":163,"react-summernote/lang/summernote-es-ES.js":164,"summernote-cleaner/summernote-cleaner.js":191,"summernote/dist/summernote.js":192}],194:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -48341,7 +48532,7 @@ function _objectWithoutProperties(obj, keys) { var target = {}; for (var i in ob
 
 
 var defaults = {
-    toolbar: [['style', ['style']], ['font', ['bold', 'italic', 'underline', 'clear']], ['fontstyle', ['strikethrough', 'superscript', 'subscript']], ['color', ['color']], ['para', ['ul', 'ol', 'paragraph', 'hr', 'height']], ['table', ['table']], ['insert', ['link', 'picture', 'video']], ['view', ['fullscreen', 'codeview']], ['help', ['undo', 'redo', 'help']]]
+    toolbar: [['style', ['style']], ['font', ['bold', 'italic', 'underline', 'clear']], ['fontstyle', ['strikethrough', 'superscript', 'subscript']], ['color', ['color']], ['para', ['ul', 'ol', 'paragraph', 'hr', 'height']], ['table', ['table']], ['insert', ['link', 'picture', 'video']]]
 };
 var ContentEditor = function ContentEditor(_ref) {
     var _ref$options = _ref.options,
@@ -48353,7 +48544,7 @@ var ContentEditor = function ContentEditor(_ref) {
 
 exports.default = ContentEditor;
 
-},{"./containers/base-editor":192,"react":190}],194:[function(require,module,exports){
+},{"./containers/base-editor":193,"react":190}],195:[function(require,module,exports){
 'use strict';
 
 var _react = require('react');
@@ -48374,7 +48565,7 @@ window.React = _react2.default;
 window.ReactDOM = _reactDom2.default;
 window.ContentEditor = _contentEditor2.default;
 
-},{"./content-editor":193,"react":190,"react-dom":36}],195:[function(require,module,exports){
+},{"./content-editor":194,"react":190,"react-dom":36}],196:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -48570,7 +48761,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     }
 }).call(undefined);
 
-},{}],196:[function(require,module,exports){
+},{}],197:[function(require,module,exports){
 (function (process,global){
 'use strict';
 
@@ -49314,7 +49505,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 
             $spinner.each(function (index, elm) {
 
-                $parent = $(elm).parent();
+                var $parent = $(elm).parent();
                 var parentWidth = $parent.outerWidth(true);
                 var parentHeight = $parent.outerHeight(true);
 
@@ -50089,6 +50280,6 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 });
 
 }).call(this,require('_process'),typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"_process":29}]},{},[194]);
+},{"_process":29}]},{},[195]);
 
 //# sourceMappingURL=component.js.map

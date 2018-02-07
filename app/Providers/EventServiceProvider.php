@@ -39,8 +39,8 @@ class EventServiceProvider extends ServiceProvider
 		parent::boot($events);
 
 		Like::observe(new LikeObserver);
-		DiscusionContenido::observe(new DiscusionContenidoObserver);
-		DiscusionAsesoria::observe(new DiscusionAsesoriaObserver);
+		// DiscusionContenido::observe(new DiscusionContenidoObserver);
+		// DiscusionAsesoria::observe(new DiscusionAsesoriaObserver);
 		ComentarioDiscusion::observe(new ComentarioDiscusionObserver);
 	}
 }

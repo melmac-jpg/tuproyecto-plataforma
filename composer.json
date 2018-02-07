@@ -20,7 +20,7 @@
 		"predis/predis": "^1.0",
 		"barryvdh/laravel-dompdf": "^0.7.0",
 		"arielcr/numero-a-letras": "dev-master",
-	    "jenssegers/mongodb": "^3.0",
+		"jenssegers/mongodb": "^3.0",
         "artisaninweb/laravel-soap": "0.3.*"
 	},
 	"require-dev": {

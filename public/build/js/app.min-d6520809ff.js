@@ -294,10 +294,10 @@
 
             thumbs: {
                 'avatar': function () {
-                    return 'http://static.tuproyecto.com/images/svg/no-user-image.svg';
+                    return 'https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/svg/no-user-image.svg';
                 },
                 'global': function () {
-                    return 'http://static.tuproyecto.com/images/svg/no-image.svg';
+                    return 'https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/svg/no-image.svg';
                 },
                 'creditCards': function () {
                     return 'https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/general/aprende-payment-cards.png';
@@ -1307,7 +1307,7 @@
 
             $spinner.each(function(index, elm) {
 
-                $parent = $(elm).parent();
+                var $parent = $(elm).parent();
                 var parentWidth = $parent.outerWidth(true);
                 var parentHeight = $parent.outerHeight(true);
 
@@ -3245,8 +3245,8 @@ app || (app = {});
 		el: 'body',
 		events:{
 			'submit #form-new-account': 'onValidateRegister',
-			'blur #fld-email-register': 'onValidateEmailRegister',
-			'blur #correo_electronico': 'onValidateEmailLogin'
+			// 'blur #fld-email-register': 'onValidateEmailRegister',
+			// 'blur #correo_electronico': 'onValidateEmailLogin'
 		},
 		templateTermsLogin: _.template( ($('#terms-policy-login-tpl').html() || '') ),
 		templateTermsCheck: _.template( ($('#terms-policy-login-check-tpl').html() || '') ),
@@ -3277,14 +3277,14 @@ app || (app = {});
 				this.$termsPolicy.html( this.templateTermsLogin({}) );
 
 			// events handlers
-			$(this.$modalLogin).on('opened.fndtn.reveal', this.onValidateEmailLogin );
-			$(window).one('load', function () {
-				_this.onValidateEmailLogin();
+			// $(this.$modalLogin).on('opened.fndtn.reveal', this.onValidateEmailLogin );
+			// $(window).one('load', function () {
+			// 	_this.onValidateEmailLogin();
 
-                if( _.has($.fn, 'foundation') ) {
-                    $(document).foundation('abide', 'reflow');
-                }
-			})
+   //              if( _.has($.fn, 'foundation') ) {
+   //                  $(document).foundation('abide', 'reflow');
+   //              }
+			// })
 		},
 
 		/*
@@ -3299,32 +3299,33 @@ app || (app = {});
 		*/
 		onValidateRegister: function (event) {
 			event.preventDefault();
+			event.target.submit();
 
-			var _this = this,
-				validations = [],
-				sendData = {
-					'correo_electronico': ''
-				},
-				data = window.Misc.formToJson(event.target);
+			// var _this = this,
+			// 	validations = [],
+			// 	sendData = {
+			// 		'correo_electronico': ''
+			// 	},
+			// 	data = window.Misc.formToJson(event.target);
 
-			if( _.isObject(data) )
-				_.extend(sendData, data);
+			// if( _.isObject(data) )
+			// 	_.extend(sendData, data);
 
-			this.validateEmail(sendData, function (respState, respMessage, resp) {
+			// this.validateEmail(sendData, function (respState, respMessage, resp) {
 
-				_this.$loginForm.find(':submit').val(resp.labelbtn);
+			// 	_this.$loginForm.find(':submit').val(resp.labelbtn);
 
-				if( !respState ){
-					_this.$modalLogin.find('input#correo_electronico').val( data['correo_electronico'] );
-					_this.$modalLogin.foundation('reveal', 'open');
+			// 	if( !respState ){
+			// 		_this.$modalLogin.find('input#correo_electronico').val( data['correo_electronico'] );
+			// 		_this.$modalLogin.foundation('reveal', 'open');
 
-					window.Misc.showAlertBox( respMessage );
+			// 		window.Misc.showAlertBox( respMessage );
 
-				}else {
-					_this.$el.find('input#fecha_nacimiento_usuario').val([data.year, data.month, data.day].join('-'));
-					event.target.submit();
-				}
-			});
+			// 	}else {
+			// 		_this.$el.find('input#fecha_nacimiento_usuario').val([data.year, data.month, data.day].join('-'));
+			// 		event.target.submit();
+			// 	}
+			// });
 		},
 
 		/**
@@ -6579,7 +6580,7 @@ window.app || (window.app = {});
 		define(['jquery', 'underscore', 'backbone'], factory);
 	} else if (typeof module === 'object' && module.exports) {
 		// Node/CommonJS
-		exports = module.exports = factory(jQuery, window._, window.Backbone);
+		exports = module.exports = factory(require('jquery'), require('underscore'), require('backbone'));
 	} else {
 		// Browser globals
 		factory(jQuery, window._, window.Backbone);
@@ -9816,7 +9817,7 @@ window.app || (window.app = {});
 		define(['jquery', 'underscore', 'backbone'], factory);
 	} else if (typeof module === 'object' && module.exports) {
 		// Node/CommonJS
-		exports = module.exports = factory(jQuery, window._, window.Backbone);
+		exports = module.exports = factory(require('jquery'), require('underscore'), require('backbone'));
 	} else {
 		// Browser globals
 		factory(jQuery, window._, window.Backbone);
@@ -28172,11 +28173,10 @@ app || (app = {});
 (function ($, window, document, undefined) {
 
     app.FaqProgramItemView = Backbone.View.extend({
-
         // tagName: 'li',
         template: _.template( ($('#program-faq-list-tpl').html() || '') ),
         events: {
-            
+            //
         },
 
         /**
@@ -28200,10 +28200,11 @@ app || (app = {});
 
             return this;
         }
-  
+
     });
 
 })(jQuery, this, this.document);
+
 /**
 * Class ParticipantsProgramUserListView extend of Backbone View
 * @author TuProyecto || Desarrollador : @xindykatalina
@@ -49840,7 +49841,7 @@ app || (app = {});
 						window.initComponent.configInputMask();
 					}
 
-        			if( typeof(window.initComponent.datepickerTrigger) == 'function' && _.has($.fn, 'datetimepk') ) {
+        			if( typeof(window.initComponent.datepickerTrigger) == 'function' ) {
         				window.initComponent.datepickerTrigger();
                     }
 
@@ -55263,7 +55264,7 @@ window.app || (window.app = {});
 		define(['jquery', 'underscore', 'backbone'], factory);
 	} else if (typeof module === 'object' && module.exports) {
 		// Node/CommonJS
-		exports = module.exports = factory(jQuery, window._, window.Backbone);
+		exports = module.exports = factory(require('jquery'), require('underscore'), require('backbone'));
 	} else {
 		// Browser globals
 		factory(jQuery, window._, window.Backbone);
