@@ -109,7 +109,8 @@ class Muro extends Model {
 			DB::raw("
 				(CASE
 					WHEN blog.codigo_contenido IS NOT NULL THEN contenido_institucion.contador_comentario
-					WHEN foro.codigo_foro IS NOT NULL THEN foro.contador_comentario
+					WHEN evento.codigo_evento IS NOT NULL THEN evento_institucion.contador_comentario
+					WHEN foro.codigo_foro IS NOT NULL THEN foro_institucion.contador_comentario
 					ELSE muro_institucion.contador_comentario
 				END ) AS contador_comentario")
 		);
@@ -139,10 +140,18 @@ class Muro extends Model {
 			$join->on('muro.codigo_recurso_modulo', '=', 'evento.codigo_evento')
 				->where('muro.codigo_modulo', '=', Modulo::getModule('calendar'));
 		});
+		$query->leftjoin('core.evento_institucion', function ($join) {
+			$join->on('evento.codigo_evento', '=', 'evento_institucion.codigo_evento')
+				->on('evento_institucion.codigo_institucion', '=', 'muro_institucion.codigo_institucion');
+		});
 		// Forum wall
 		$query->leftjoin('core.foro as foro', function($join) {
 			$join->on('muro.codigo_recurso_modulo', '=', 'foro.codigo_foro')
 				->where('muro.codigo_modulo', '=', Modulo::getModule('forum'));
+		});
+		$query->leftjoin('core.foro_institucion', function ($join) {
+			$join->on('foro.codigo_foro', '=', 'foro_institucion.codigo_foro')
+				->on('foro_institucion.codigo_institucion', '=', 'muro_institucion.codigo_institucion');
 		});
 		$query->leftjoin('core.categoria_foro as categoria_foro', 'foro.codigo_categoria_foro', '=', 'categoria_foro.codigo_categoria_foro');
 		// Blog wall
@@ -249,8 +258,9 @@ class Muro extends Model {
 			DB::raw("
 				(CASE
 					WHEN blog.codigo_contenido IS NOT NULL THEN contenido_institucion.contador_comentario
-					WHEN foro.codigo_foro IS NOT NULL THEN foro.contador_comentario
-					ELSE muro.contador_comentario
+					WHEN evento.codigo_evento IS NOT NULL THEN evento_institucion.contador_comentario
+					WHEN foro.codigo_foro IS NOT NULL THEN foro_institucion.contador_comentario
+					ELSE muro_institucion.contador_comentario
 				END ) AS contador_comentario")
 		);
 		$query->join('seguridad.usuario', 'muro.codigo_usuario', '=', 'usuario.codigo_usuario');
@@ -279,10 +289,18 @@ class Muro extends Model {
 			$join->on('muro.codigo_recurso_modulo', '=', 'evento.codigo_evento')
 				->where('muro.codigo_modulo', '=', Modulo::getModule('calendar'));
 		});
+		$query->leftjoin('core.evento_institucion', function ($join) {
+			$join->on('evento.codigo_evento', '=', 'evento_institucion.codigo_evento')
+				->on('evento_institucion.codigo_institucion', '=', 'muro_institucion.codigo_institucion');
+		});
 		// Forum wall
 		$query->leftjoin('core.foro as foro', function($join) {
 			$join->on('muro.codigo_recurso_modulo', '=', 'foro.codigo_foro')
 				->where('muro.codigo_modulo', '=', Modulo::getModule('forum'));
+		});
+		$query->leftjoin('core.foro_institucion', function ($join) {
+			$join->on('foro.codigo_foro', '=', 'foro_institucion.codigo_foro')
+				->on('foro_institucion.codigo_institucion', '=', 'muro_institucion.codigo_institucion');
 		});
 		$query->leftjoin('core.categoria_foro as categoria_foro', 'foro.codigo_categoria_foro', '=', 'categoria_foro.codigo_categoria_foro');
 		// Blog wall
