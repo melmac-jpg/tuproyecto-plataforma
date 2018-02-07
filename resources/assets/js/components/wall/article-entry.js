@@ -33,7 +33,7 @@ const ArticleEntry = ({ contentRef, ...props }) => (
                         }))}
                     >{ props.tituloMuro }</a>
                 </h5>
-                <p className="gray-dark-text text-md container-more" ref={typeof contentRef === 'function' ? contentRef : null} dangerouslySetInnerHTML={createMarkup(props.textoContenidoMuro)} />
+                <div className="gray-dark-text container-more" ref={typeof contentRef === 'function' ? contentRef : null} dangerouslySetInnerHTML={createMarkup(props.textoContenidoMuro)} />
                 {/*<ul className="card-tags-entry inline-list-items inst-color-secondary text-md">
                     <li><a>#Tecnologia</a></li>
                     <li><a>#Robotica</a></li>

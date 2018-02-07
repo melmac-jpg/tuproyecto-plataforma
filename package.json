@@ -35,6 +35,11 @@
         "jquery:$"
       ]
     },
+    "summernote-cleaner/summernote-cleaner.js": {
+      "depends": [
+        "jquery:$"
+      ]
+    },
     "summernote/dist/summernote.js": {
       "depends": [
         "jquery:$"
@@ -134,6 +139,7 @@
     "socket.io": "^1.4.5",
     "socket.io-client": "^1.4.6",
     "stripe": "^4.24.0",
+    "summernote-cleaner": "git+https://github.com/DiemenDesign/summernote-cleaner.git",
     "underscore": "^1.8.3",
     "wnumb": "^1.1.0"
   }

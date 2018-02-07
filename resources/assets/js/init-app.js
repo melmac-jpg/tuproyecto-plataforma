@@ -8,23 +8,25 @@ const path = require('path');
 //          .replace((new RegExp(`^[^\\.\\${path.sep}]`)), `.${path.sep}$&`);
 // };
 
-// include dependencies
+// Include dependencies
 const jQuery       = require('jquery');
 const _            = require('underscore');
 const InitAnimated = require('./animated');
 const Misc         = require('./helpers/misc');
 
-// foundation zurb
+// Foundation zurb & Materialize
 const Foundation = global && global.Foundation ? require('foundation') : null;
 const Materialize = global && global.Materialize ? require('Materialize') : null;
 
-// inputmask
+// Inputmask
 let Inputmask = null;
 
 // svg animate
 const jsonEntryPreloader = require('./helpers/entry-shape-preloader.json');
 const jsonItemPreloader = require('./helpers/item-shape-preloader.json');
 let SvgEntryAnim = null;
+
+// load pependecies when window global scope is already
 if(typeof window !== 'undefined') {
     window.$ = window.jQuery = jQuery;
 
@@ -58,11 +60,11 @@ const Globalize = require('globalize/dist/globalize');
 require('globalize/dist/globalize/message');
 require('globalize/dist/globalize/plural');
 
-// initialize variables
+// Initialize variables
 let document = global.document;
 let locale = 'es-CO';
 
-// function to initialize plugins
+// Function to initialize plugins
 // ------------------------------
 const initApp = module.exports = exports = function () {
     // fix error about getAttribute method for comment object dom
@@ -77,7 +79,7 @@ const initApp = module.exports = exports = function () {
     initConfigForm();
     (new InitAnimated()).initialize();
 }
-// initialize methods immediately
+// Initialize methods immediately
 // ------------------------------
 !(function () {
     // configFormatting();
@@ -308,7 +310,7 @@ function initFoundation () {
 }
 
 /*
- * initialize form config
+ * Initialize form config
  */
 const initConfigForm = module.exports.initConfigForm = (parentNode) => {
     // Show maxLength
