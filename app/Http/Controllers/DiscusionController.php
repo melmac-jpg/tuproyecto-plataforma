@@ -76,12 +76,6 @@ class DiscusionController extends Controller
                     $discussion->fecha_discucion = date('Y-m-d H:m:s');
                     $discussion->save();
 
-                    $discussionInstitution = new DiscusionInstitucion();
-                    $discussionInstitution->codigo_discucion = $discussion->codigo_discucion;
-                    $discussionInstitution->codigo_institucion = RegistroSesion::getInstitution();
-                    $discussionInstitution->codigo_estado = Estado::getState('active');
-                    $discussionInstitution->save();
-
                     switch ($discussion->codigo_modulo) {
                         // Wall
                         case Modulo::getModule('wall'):
@@ -203,6 +197,12 @@ class DiscusionController extends Controller
                     $resourceDiscussion->codigo_estado = Estado::getState('active');
                     $resourceDiscussion->save();                   
 
+                    $discussionInstitution = new DiscusionInstitucion();
+                    $discussionInstitution->codigo_discucion = $discussion->codigo_discucion;
+                    $discussionInstitution->codigo_institucion = RegistroSesion::getInstitution();
+                    $discussionInstitution->codigo_estado = Estado::getState('active');
+                    $discussionInstitution->save();
+                    
                     // Prepare response
                     $response = Discusion::buildResults(Discusion::getDataDiscussion($discussion->codigo_discucion));
                     $response->success = true;
