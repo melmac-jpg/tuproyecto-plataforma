@@ -21,9 +21,9 @@ module.exports = function (app) {
 	require('./io')(serverssl, config, notification.sessionStore);
 
 	// Server ssl listening on port 8443
-	serverssl.listen(config.portssl, function (err) {
+	serverssl.listen(config.port, function (err) {
 		if (err) throw err;
 
-		console.log( 'Servidor SSL corriendo en '+ config.host +':'+ config.portssl );
+		console.log( 'Servidor SSL corriendo en '+ config.host +':'+ config.port );
 	});
 }
