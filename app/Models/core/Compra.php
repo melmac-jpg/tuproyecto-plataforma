@@ -70,7 +70,7 @@ class Compra extends Model
    		$buys = [];
 		$query = Compra::query();
 		$query->select('usuario.codigo_usuario','compra.codigo_compra', 'compra.valor_total_compra', 'compra.valor_total_iva', 'compra.fecha_compra', 'compra.hora_compra','compra.codigo_estado','usuario.imagen_usuario', 'usuario.nickname_usuario', DB::raw("(CASE usuario.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN usuario.nombre_usuario || ' ' || COALESCE(persona.primer_apellido_persona, '') || ' ' || COALESCE(persona.segundo_apellido_persona, '') ELSE usuario.nombre_usuario END) as nombre_usuario"),'usuario.telefono_usuario','usuario.movil_usuario','usuario.correo_electronico','nombre_ciudad','nombre_pais','url_producto', 'imagen_producto','nombre_producto', 'precio_producto', 'compra.codigo_tipo_pago', 'nombre_tipo_pago','nombre_tipo_envio','compra.unidad_producto','resumen_producto', DB::raw('(CASE WHEN codigo_evaluacion_compra IS NULL THEN false ELSE true END) as evaluation_purchase'),  'entity.nombre_usuario as nombre_entidad', 'entity.nickname_usuario as nickname_entidad', 'entity.imagen_usuario as imagen_entidad','clase_emprendimiento.nombre_clase_emprendimiento', 'acuerdo_servicios_marketplace',
-			(Auth::check() ? DB::raw(sprintf('%s %s', Compra::$raw_purchase, 'as state_purchase')) : DB::raw('\'\' as state_purchase')), 'codigo_acuerdo_compra', DB::raw('(CASE WHEN acuerdo_compra.codigo_acuerdo_compra IS NOT NULL THEN true ELSE false END) as acuerdo_compra'), 'acuerdo_compra.codigo_estado as codigo_estado_acuerdo');
+			(Auth::check() ? DB::raw(sprintf('%s %s', Compra::$raw_purchase, 'as state_purchase')) : DB::raw('\'\' as state_purchase')), 'codigo_acuerdo_compra', DB::raw('(CASE WHEN acuerdo_compra.codigo_acuerdo_compra IS NOT NULL THEN true ELSE false END) as acuerdo_compra'), 'acuerdo_compra.codigo_estado as codigo_estado_acuerdo', 'entregables_marketplace');
 
 		$query->join('core.estado', 'compra.codigo_estado', '=', 'estado.codigo_estado');
 		$query->join('core.producto', 'compra.codigo_producto', '=', 'producto.codigo_producto');
@@ -171,7 +171,9 @@ class Compra extends Model
 	{
 		$query = Compra::query();
 		$query->select('compra.codigo_usuario', 'compra.seg_codigo_usuario', 'compra.codigo_compra', 'compra.valor_total_compra', 'compra.valor_total_iva', 'compra.fecha_compra', 'compra.hora_compra', 'compra.codigo_estado', 'imagen_producto', 'nombre_producto', 'unidad_producto', 'resumen_producto', 'acuerdo_servicios_marketplace', 'entidad.codigo_usuario as codigo_usuario_entidad', 'producto.codigo_producto',
-			(Auth::check() ? DB::raw(sprintf('%s %s', Compra::$raw_purchase, 'as state_purchase')) : DB::raw('\'\' as state_purchase')), 'codigo_acuerdo_compra', DB::raw('(CASE WHEN acuerdo_compra.codigo_acuerdo_compra IS NOT NULL THEN true ELSE false END) as acuerdo_compra'), 'acuerdo_compra.codigo_estado as codigo_estado_acuerdo');
+			(Auth::check() ? DB::raw(sprintf('%s %s', Compra::$raw_purchase, 'as state_purchase')) : DB::raw('\'\' as state_purchase')), 'codigo_acuerdo_compra', DB::raw('(CASE WHEN acuerdo_compra.codigo_acuerdo_compra IS NOT NULL THEN true ELSE false END) as acuerdo_compra'), 'acuerdo_compra.codigo_estado as codigo_estado_acuerdo', 'entregables_marketplace',
+			DB::raw('(CASE WHEN pepurchaser.codigo_evaluacion_compra IS NULL THEN false ELSE true END) as evaluation_purchase_purchaser'),
+			DB::raw('(CASE WHEN peseller.codigo_evaluacion_compra IS NULL THEN false ELSE true END) as evaluation_purchase_seller'));
 
 		$query->join('core.producto', 'compra.codigo_producto', '=', 'producto.codigo_producto');
 		$query->leftJoin('core.acuerdo_compra', 'compra.codigo_compra', '=', 'acuerdo_compra.codigo_compra');
@@ -180,9 +182,20 @@ class Compra extends Model
 			$join->on('usuario_institucion.codigo_usuario', '=', 'compra.codigo_usuario')
 				->where('usuario_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
         });
+
 		$query->join('param.institucion', 'usuario_institucion.codigo_institucion', '=', 'institucion.codigo_institucion');
 		$query->leftJoin('seguridad.usuario as entity', 'producto.seg_codigo_usuario', '=', 'entity.codigo_usuario');
 		$query->leftJoin('core.entidad', 'entity.codigo_usuario', '=', 'entidad.codigo_usuario');
+
+		$query->leftJoin('core.evaluacion_compra as peseller', function($join) {
+			$join->on('compra.codigo_compra', '=', 'peseller.codigo_compra')
+			->where('peseller.tipo_evaluacion_compra', '=', Compra::getTypeUser('seller'));
+		});
+
+		$query->leftJoin('core.evaluacion_compra as pepurchaser', function($join) {
+			$join->on('compra.codigo_compra', '=', 'pepurchaser.codigo_compra')
+			->where('pepurchaser.tipo_evaluacion_compra', '=', Compra::getTypeUser('purchaser'));
+		});
 
 		$query->where('compra.codigo_compra', '=', $purchase);
    		$query->orderBy('compra.fecha_compra','asc');
@@ -268,6 +281,10 @@ class Compra extends Model
 		$object->nombre_ciudad = $purchase->nombre_ciudad;
 		$object->nombre_pais = $purchase->nombre_pais;
 		$object->codigo_usuario_entidad = TuProyecto::encryptSrcParams([$purchase->codigo_usuario_entidad]);
+		$object->purchaser = $purchase->codigo_usuario == Auth::user()->codigo_usuario ? true : false ;
+		$object->seller = $purchase->seg_codigo_usuario == Auth::user()->codigo_usuario ? true : false ;
+		$object->evaluation_purchase_seller = $purchase->evaluation_purchase_seller;
+		$object->evaluation_purchase_purchaser = $purchase->evaluation_purchase_purchaser;
 
 		$object->imagen_producto = $purchase->imagen_producto;
 		$object->evaluation_purchase = $purchase->evaluation_purchase;
@@ -276,6 +293,7 @@ class Compra extends Model
 		$object->nickname_entidad = $purchase->nickname_entidad;
 		$object->imagen_entidad = $purchase->imagen_entidad;
 		$object->nombre_clase_emprendimiento = $purchase->nombre_clase_emprendimiento;
+		$object->entregables_marketplace = $purchase->entregables_marketplace;
 
 		return $object;
    	}

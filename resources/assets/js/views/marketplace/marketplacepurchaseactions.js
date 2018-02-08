@@ -15,6 +15,7 @@ app || (app = {});
 		events: {
 			'click .cancel-purchase': 'onCancel',
 			'click .confirm-purchase': 'onConfirmed',
+			'click .deriverables-purchase': 'onDeliverables',
 			'click .evaluation-purchase': 'onEvaluation'
 		},
 		parameters: {
@@ -173,7 +174,11 @@ app || (app = {});
 
 			this.model.save( data, {patch: true, wait:true,
 				success: function (model, resp, opts) {
-					_this.onEvaluation(e);
+                    if( model.get('entregables_marketplace') ) {
+                        _this.onDeliverables(e);
+                    }else{
+                        _this.onEvaluation(e);
+                    }
 				}
 			} );
 		},
@@ -187,6 +192,18 @@ app || (app = {});
 					{ trigger: true }
 				);
 			}
+		},
+
+        /**
+		* get deriverables only innpulsa
+		*/
+		onDeliverables: function(e){
+			e.preventDefault();
+
+			app.AppRouter.navigate( Route.route( 'marketplace.entregables.purchase', {
+				tab: this.parameters.tab, purchase: this.model.get('codigo_compra') }),
+				{ trigger: true }
+			);
 		},
 
 		/**

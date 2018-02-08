@@ -49,7 +49,8 @@ return [
 			'confirmationsend' => 'El acuerdo de negociación será enviado al empresario para su revisión y aprobación, ¿estás seguro?',
 			'waitconfirmationpurchaser' => 'Esperando confirmación del empresario.',
 			'send' => 'El acuerdo de compra de servicio se ha enviado, ahora debes esperar a que el empresario realice algún comentario (si lo tiene) o acepte el acuerdo para comenzar a trabajar en tu servicio. Recibirás una notificación en tu correo cuando esto ocurra.',
-			'confirmed' => 'Has aceptado el acuerdo de negociación enviado por el asesor, ahora debes esperar a que iNNpulsa Colombia revise y apruebe el acuerdo. Recibirás una notificación a tu correo electrónico cuando esto ocurra'
+			'confirmed' => 'Has aceptado el acuerdo de negociación enviado por el asesor, ahora debes esperar a que iNNpulsa Colombia revise y apruebe el acuerdo. Recibirás una notificación a tu correo electrónico cuando esto ocurra',
+			'deriverable' => 'Has enviado los entregables correctamente.'
 		],
 
 		'purchase' => [

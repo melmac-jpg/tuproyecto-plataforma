@@ -119,9 +119,8 @@ class React
 				$data['session']['user'] = $this->user();
 			}
 
-			// dd($this->getCompilerUrl());
-
 			$content = $client->request('POST', $this->getCompilerUrl(), [
+				'verify' => false,
 				'query' => $this->query,
 				'json' => $data,
 				'connect_timeout' => $this->config->get('react.connect_timeout', 0),
@@ -151,7 +150,7 @@ class React
 		if ($path and substr($path, 0, 1) !== '/') {
 			$path = '/' . $path;
 		}
-		// return 'https://localhost:8443' . $path;
+		// return 'https://redcoomeva.com:8443' . $path;
 		return $host . ':' . $port . $path;
 	}
 

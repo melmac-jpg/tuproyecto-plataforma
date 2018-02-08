@@ -98,6 +98,7 @@ Route::group(['middleware' => 'auth'], function()
 	{
 		Route::post('temp', ['as' => 'file.temp', 'uses' => 'FileController@temp']);
 		Route::post('crop', ['as' => 'file.crop', 'uses' => 'FileController@crop']);
+		Route::post('upload', ['as' => 'file.upload', 'uses' => 'FileController@upload']);
 	});
 
 });
@@ -334,6 +335,9 @@ Route::group(['prefix' => 'marketplace'], function()
 	//Prefix Eval Purchase
 	Route::resource('evaluacion', 'EvaluacionCompraController', ['only' => ['index', 'store']]);
 	Route::get('{tab}/evaluacion/{purchase}', ['as' => 'marketplace.evaluacion.purchase', 'uses' => 'EvaluacionCompraController@evaluate'])->where('tab', 'compras|ventas');
+
+	// Marketplace deliberables agreement purchase
+	Route::get('{tab}/entregables/{purchase}', ['as' => 'marketplace.entregables.purchase', 'uses' => 'AdjuntoEntregableAcuerdoController@deliberable'])->where('tab', 'compras|ventas');
 
 	//Prefix Seller
 	Route::group(['prefix' => 'ventas'], function()

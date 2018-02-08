@@ -50,6 +50,7 @@ app || (app = {});
             'marketplace/misproductos(/)(?*queryString)': 'getMarketPlaceMyProducts',
             'marketplace/favoritos(/)(?*queryString)': 'getMarketPlaceMyFavorites',
             'marketplace/:tab/evaluacion/:evaluacion': 'getPurchaseEvaluation',
+            'marketplace/:tab/entregables/:purchase': 'getDeliverablesAgreement',
             'marketplace/create': 'getMarketPlaceCreateProduct',
             'marketplace/:product': 'getMarketPlaceProduct',
             'marketplace(/)(?*queryString)': 'getMarketPlaceMain',
@@ -1004,6 +1005,28 @@ app || (app = {});
             }
 
             this.purchaseEvaluationView = new app.MarketPlacePurchaseEvaluationView({
+                model: this.purchaseModel,
+                parameters: {
+                    'tab': tab
+                }
+            });
+            this.purchaseModel.fetch({data: {type:'attachment'}});
+        },
+
+        /**
+        * render marketplace deliverables agreement
+        * show deliverables agreement form marketplace
+        */
+        getDeliverablesAgreement: function (tab, purchase) {
+            this.purchaseModel = new app.PurchaseModel();
+            this.purchaseModel.set( {'codigo_compra': purchase}, {'silent':true} );
+
+            if ( this.deliverablesAgreementView instanceof Backbone.View ){
+                this.deliverablesAgreementView.stopListening();
+                this.deliverablesAgreementView.undelegateEvents();
+            }
+
+            this.deliverablesAgreementView = new app.DelirablesAgreementView({
                 model: this.purchaseModel,
                 parameters: {
                     'tab': tab

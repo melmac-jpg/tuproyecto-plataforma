@@ -1367,6 +1367,135 @@
 						</div>
 					</div>
 				</div>
+
+			</div>
+		</script>
+
+		<script type="text/template" id="marketplace-deliverables-agreement-tpl">
+			<div class="row">
+				<div class="small-12 columns">
+					<div class="panel-marketplace-purchase-evaluation panel-content radius">
+
+						<div class="row">
+							<div class="mobile-10 small-9 mobile-centered columns">
+								<div class="wrap-icon-marketplace text-center">
+									<span class="marketplace-circle circle-reflex-bottom">
+										<i class="mdi mdi-upload"></i>
+									</span>
+								</div>
+								<div class="description-content text-center">
+									<h5 class="lighter-header sky-blue-text title-info">Adjuntos de la <%- tab == 'compras' ? 'compra' : 'venta' %></h5>
+									<!-- <p class="text-md thin-text">Nos gustaría saber si salió todo bien. Tu comentario es muy importante para el resto de los usuarios.</p> -->
+								</div>
+							</div>
+						</div>
+
+						<div class="content-data-list content-data-products-evaluation">
+							<div class="row">
+								<div class="mobile-10 small-9 mobile-centered columns">
+									<ul class="mobile-block-grid-1 browse-list-mask list-products-evaluation adaptive-images">
+										<li>
+											<div class="item-wrap-list radius">
+												<div class="row collapse col-equal-height">
+													<div class="mobile-5 medium-4 columns">
+														<div class="top-item-list no-border">
+															<div class="item-thumb">
+																<img src="<%- imagen_producto %>" title="<%- nombre_producto %>" alt="<%- nombre_producto %>">
+															</div>
+														</div>
+													</div>
+													<div class="mobile-7 medium-8 columns">
+														<div class="content-item-list text-left">
+															<h5 class="title-product-evaluation sky-blue-text"><%- nombre_producto %></h5>
+															<p class="desc-product-purchase-evaluation text-md lighter-text dark-text ellipsis"><%- resumen_producto %></p>
+
+															<div class="bottom-item-list no-border">
+																<ul class="no-bullet options-bottom-item">
+																	<li>
+																		<span class="text-xlg dark-text heavy-text"><%- window.copCurrencyF.to(parseFloat(valor_total_compra)) %></span>
+																	</li>
+																</ul>
+															</div>
+														</div>
+													</div>
+												</div>
+											</div>
+										</li>
+									</ul>
+								</div>
+							</div>
+						</div>
+
+						<div class="row">
+							<div class="mobile-11 small-10 tablet-9 mobile-centered columns">
+								{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-create-deliverables-purchase') ) !!}
+
+									<% if(state_purchase == 'cancelled' || state_purchase == 'removed'){ %>
+										<div class="row">
+											<div class="small-12 columns input-field">
+												<select name="codigo_motivo_cancel_compra" class="" required data-placeholder="Motivo de cancelación" placeholder="Motivo de cancelación">
+													<option value="" selected disabled>Motivo de cancelación</option>
+													@foreach( App\MotivoCancelacionCompra::getCancellReasonList() as $reason)
+														<% if( {{ $reason->clase_motivo_cancelacion_compra }} == window._tp.typePart[ (tab == 'compras' ? 'purchaser' : 'seller') ]) {  %>
+														<option value="{{ $reason->codigo_motivo_cancel_compra }}">{{ $reason->nombre_motivo_cancel_compra }}</option>
+														<% } %>
+													@endforeach
+												</select>
+											</div>
+										</div>
+									<% } %>
+
+									<% if( !_.isEmpty(acuerdos_adjuntos) && state_purchase != 'cancelled' && state_purchase != 'removed' ) { %>
+										</br>
+										<div class="row">
+											<div class="small-12 columns">
+												<% if(tab == 'compras') { %>
+													<p class="text-md">En el siguiente checklist, marca las casillas únicamente de las condiciones que se cumplieron en el proceso de tu compra.</p>
+												<% } else { %>
+													<p class="text-md">Carga aquí los entregables necesarios para completar el proceso de calificación de la compra.</p>
+												<% } %>
+												</br>
+
+												<table id="attachements-deliverables-purchase" class="strip-separate radius align-center">
+													<tbody>
+														<% _.each(acuerdos_adjuntos, function (deliverable) { %>
+															<tr>
+																<td class="text-md dark-text">
+																	<% if(tab == 'compras') { %>
+																		<input type="checkbox" name="entregable_adjunto_<%- deliverable.codigo_entregable_acuerdo %>" id="check_deliverable-<%- deliverable.codigo_entregable_acuerdo %>" class="filled-in" required>
+																	<% } %>
+																	<label for="check_deliverable-<%- deliverable.codigo_entregable_acuerdo %>" class="dark-text"><%- deliverable.descripcion_entregable %></label>
+																</td>
+																<td>
+																	<div class="uploader-attachments-deliverables">
+																		{{-- Render attachements deliverables --}}
+																	</div>
+																</td>
+															</tr>
+														<% }) %>
+													</tbody>
+												</table>
+											</div>
+										</div>
+									<% } %>
+
+									<div class="row">
+										<% if( (acuerdo_servicios_marketplace === true && !_.isEmpty(acuerdos_adjuntos)) || state_purchase == 'cancelled' || state_purchase == 'removed' ) { %>
+											<div class="small-11 tablet-4 medium-3 small-centered columns">
+												<button class="button expand xmedium sky-blue radius btn-shadow send-deliverables btn-submit" type="submit">Enviar</button>
+											</div>
+										<% } else { %>
+											<div class="small-12 columns save-section">
+												<p class="text-md alert-text text-center">Debes esperar a que el vendedor cargue los entregables para seguir el proceso de calificación de la compra.</p>
+											</div>
+										<% } %>
+									</div>
+
+								{!! Form::close() !!}
+							</div>
+						</div>
+					</div>
+				</div>
 			</div>
 		</script>
 
@@ -1494,40 +1623,6 @@
 											<label>Elige si tu comentario es positivo, negativo o neutral</label>
 										</div>
 									</div>
-
-									<% if( !_.isEmpty(acuerdos_adjuntos) && state_purchase != 'cancelled' && state_purchase != 'removed' ) { %>
-										</br>
-										<div class="row">
-											<div class="small-12 columns">
-												<% if(tab == 'compras') { %>
-													<p class="text-md">En el siguiente checklist, marca las casillas únicamente de las condiciones que se cumplieron en el proceso de tu compra.</p>
-												<% } else { %>
-													<p class="text-md">Carga aquí los entregables necesarios para completar el proceso de calificación de la compra.</p>
-												<% } %>
-												</br>
-
-												<table id="attachements-deliverables-purchase" class="strip-separate radius align-center">
-													<tbody>
-														<% _.each(acuerdos_adjuntos, function (deliverable) { %>
-															<tr>
-																<td class="text-md dark-text">
-																	<% if(tab == 'compras') { %>
-																		<input type="checkbox" name="entregable_adjunto_<%- deliverable.codigo_entregable_acuerdo %>" id="check_deliverable-<%- deliverable.codigo_entregable_acuerdo %>" class="filled-in" required>
-																	<% } %>
-																	<label for="check_deliverable-<%- deliverable.codigo_entregable_acuerdo %>" class="dark-text"><%- deliverable.descripcion_entregable %></label>
-																</td>
-																<td>
-																	<div class="uploader-attachments-deliverables">
-																		{{-- Render attachements deliverables --}}
-																	</div>
-																</td>
-															</tr>
-														<% }) %>
-													</tbody>
-												</table>
-											</div>
-										</div>
-									<% } %>
 
 									<div class="row">
 										<% if( (acuerdo_servicios_marketplace === true && !_.isEmpty(acuerdos_adjuntos)) || state_purchase == 'cancelled' || state_purchase == 'removed' ) { %>

@@ -1,7 +1,8 @@
 // resources/assets/js/components/containers/base-editor.js
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
-import { formToJson } from '../../helpers/misc.js';
+import Misc, { formToJson, setSpinner, getCsrf, removeSpinner } from '../../helpers/misc.js';
+import { route } from '../../helpers/laroute.js';
 import $ from 'jquery';
 
 class BaseEditor extends Component {
@@ -23,6 +24,7 @@ class BaseEditor extends Component {
 
         // binding event handlers
         this.handleChange = this.handleChange.bind(this);
+        this.imageUpload = this.imageUpload.bind(this);
     }
 
     loadDependencies() {
@@ -92,6 +94,54 @@ class BaseEditor extends Component {
         this.setState({value: content});
     }
 
+    /*
+    * reference editor
+    */
+    refEditor(editor) {
+        this.editor = editor;
+    }
+
+    /**
+    * @param files
+    * images upload change
+    */
+    imageUpload(files, editor, welEditable) {
+        var _this = this,
+            dataFile = files[0],
+            noteEditor = $('.note-editor');
+
+        // load spinner
+        setSpinner( noteEditor );
+
+        let data = new FormData();
+        data.append('file', dataFile);
+
+        var customHeaders = new Headers({
+            "X-Requested-With": "XMLHttpRequest",
+            "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr('content'),
+            "X-XSRF-TOKEN": getCsrf().getCookie('XSRF-TOKEN'),
+        });
+
+        fetch( Misc.urlFull(route('file.upload')), {
+            method: "POST",
+            credentials: "same-origin",
+            headers: customHeaders,
+            body: data
+        }).then( function(response) {
+            return response.json();
+        }).then( function(data) {
+            _this.editor.insertImage(data.file_path, welEditable);
+
+            // remove spinner
+            removeSpinner({
+                wrap: noteEditor,
+                direct: false
+            });
+        }).catch( function() {
+            infoStatus: 'error'
+        });
+    }
+
     render() {
         const ReactSummernote = this.ReactSummernote;
 
@@ -117,7 +167,8 @@ class BaseEditor extends Component {
                         value={this.state.value}
                         options={settings}
                         onChange={this.handleChange}
-                        ref={node => { editorRef(node); }}
+                        onImageUpload={this.imageUpload}
+                        ref={node => { this.refEditor(node); editorRef(node); }}
                         {...props}
                     />
                     <input

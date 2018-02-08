@@ -33,7 +33,7 @@ app || (app = {});
             //Init Attributes
             this.editForms = {
                 'infobasic': {'nameView': 'articleEditBasic', 'nameClassView': 'ArticleEditBasic', 'renderTo': '#drop-edit-form'},
-                'infodescription': {'nameView': 'articleEditDescription', 'nameClassView': 'ArticleEditDescription', 'renderTo': '#article-infodescription-container .field-editing'}
+                'infodescription': {'nameView': 'articleEditDescription', 'nameClassView': 'ArticleEditDescription', 'renderTo': '#article-infodescription-container'}
             };
         },
 
