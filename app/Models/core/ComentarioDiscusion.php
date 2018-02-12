@@ -69,8 +69,9 @@ class ComentarioDiscusion extends Model
    	public static function buildComment($comment)
    	{
 		$object = new \stdClass();
-		$object->codigo_discucion = TuProyecto::encryptSrcParams([$comment->codigo_discucion]);
+		$object->cod = $comment->codigo_comentario;
 		$object->codigo_comentario = TuProyecto::encryptSrcParams([$comment->codigo_comentario]);
+		$object->codigo_discucion = TuProyecto::encryptSrcParams([$comment->codigo_discucion]);
 		$object->id_comentario = $comment->codigo_comentario;
 		$object->texto_comentario = $comment->texto_comentario;
 
@@ -87,7 +88,7 @@ class ComentarioDiscusion extends Model
 		// Secure srcparams
 		$object->srcparams = TuProyecto::encryptSrcParams([$comment->codigo_comentario, Recurso::getResource('discusion.comentario')]);
 
-		return $object; 
+		return $object;
    	}
 
 	/**
@@ -145,7 +146,7 @@ class ComentarioDiscusion extends Model
 						->where('discucion_institucion.codigo_estado', '=', Estado::getState('active'));
 		      	})
 		      	->where('discucion.codigo_discucion', $data['codigo_discucion'])
-		      	->first();	
+		      	->first();
 
 			if(!$discussion instanceof Discusion) {
 				throw new \Exception("Error recuperando discusion, notification comentario discusion. {$data['codigo_discucion']}");
@@ -195,7 +196,7 @@ class ComentarioDiscusion extends Model
 				$data['_to_name'] = $discussion->usuario->nombre_usuario;
 				SendEmail::notification($data);
 			}
-			
+
 		}catch(\Exception $e){
 			Log::error(sprintf('%s:%s', 'ComentarioDiscusion notification', $e->getMessage()));
         }finally {

@@ -198,7 +198,7 @@
 									@endif
 
 									<section class="comments-discussion-list hidesoft">
-										{{-- Render user comment--}}
+										{{-- Render user commnet--}}
 									</section>
 								</div>
 							</li>
@@ -209,6 +209,7 @@
 		</div>
 	</div>
 </script>
+
 {{-- comment discussion template --}}
 <script type="text/template" id="comment-discussion-tpl">
 	<div class="row">
@@ -256,7 +257,6 @@
 	</div>
 </script>
 
-{{-- Template for vote a project --}}
 <script type="text/template" id="vote-form-tpl">
 	{!! Form::open(array('route' => null, 'data-abide' => '', 'id' => 'form-vote-user')) !!}
 		<div class="row">
@@ -1214,8 +1214,22 @@
 
 				<li><a class="button xsmall gray-dark-text radius btn-shadow btn-lowerc disabled">Compra cancelada</a></li>
 
-			<% }else if(!evaluation_purchase) { %>
-				<li><a href="#" class="button xsmall sky-blue radius btn-shadow btn-lowerc evaluation-purchase">Calificar</a></li>
+			<% }else if( entregables_marketplace ) { %>
+				<li>
+					<a class="button xsmall sky-blue radius btn-shadow btn-lowerc" data-dropdown="drop-opts-purchase-<%- id %>-<%- index %>" aria-controls="drop-opts-purchase-<%- id %>-<%- index %>" data-options="is_hover:true;">Completar requisitos</a>
+					<ul id="drop-opts-purchase-<%- id %>-<%- index %>" data-dropdown-content class="opts-action-dropdown radius" aria-hidden="true">
+						<li>
+							<a class="deriverables-purchase">Revisar entregables</a>
+						</li>
+						<% if(!evaluation_purchase) { %>
+							<li>
+								<a class="evaluation-purchase">Calificar</a>
+							</li>
+						<% } %>
+					</ul>
+				</li>
+			{{--<% }else if(!evaluation_purchase) { %>
+				<li><a href="#" class="button xsmall sky-blue radius btn-shadow btn-lowerc evaluation-purchase">Calificar</a></li>--}}
 			<% } %>
 		<% } %>
 	</script>
@@ -1250,13 +1264,27 @@
 					</ul>
 				</li>
 			<% }else if(evaluation_purchase === true && state_purchase == 'cancelled'){ %>
-
-				<li><a class="button xsmall gray-dark-text radius btn-shadow btn-lowerc disabled">Compra cancelada</a></li>
-
-			<% }else if(!evaluation_purchase) { %>
+				<li>
+					<a class="button xsmall gray-dark-text radius btn-shadow btn-lowerc disabled">Compra cancelada</a>
+				</li>
+			<% }else if( entregables_marketplace ) { %>
+				<li>
+					<a class="button xsmall sky-blue radius btn-shadow btn-lowerc" data-dropdown="drop-opts-purchase-<%- id %>-<%- index %>" aria-controls="drop-opts-purchase-<%- id %>-<%- index %>" data-options="is_hover:true;">Completar requisitos</a>
+					<ul id="drop-opts-purchase-<%- id %>-<%- index %>" data-dropdown-content class="opts-action-dropdown radius" aria-hidden="true">
+						<li>
+							<a class="deriverables-sale">Cargar entregables</a>
+						</li>
+						<% if(!evaluation_purchase) { %>
+							<li>
+								<a class="evaluation-sales">Calificar</a>
+							</li>
+						<% }%>
+					</ul>
+				</li>
+			{{--<% }else if(!evaluation_purchase) { %>
 				<li>
 					<a href="#" class="button small sky-blue radius btn-shadow btn-lowerc evaluation-sales">Calificar</a>
-				</li>
+				</li>--}}
 			<% }%>
 		<% } %>
 	</script>

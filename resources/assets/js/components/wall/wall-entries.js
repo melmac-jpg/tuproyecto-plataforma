@@ -4,12 +4,14 @@ import PropTypes from 'prop-types';
 import { bindActionCreators } from 'redux';
 import { connect } from 'react-redux';
 import { Route, withRouter, Switch } from 'react-router-dom';
-import { actionCreators, LIST_ID as listIdWall } from '../../stores/wall';
+import { LIST_ID as listIdWall } from '../../stores/wall';
+import { composables as actionCreators } from '../../stores/paginator';
 import { decorators, currentQuery } from '@orange-marmalade/paginate-this';
 import { range } from 'lodash';
 import NoSSR from 'react-no-ssr';
 import { thumbs } from '../../helpers/states';
 import { loadSVGEntryAnimation } from '../../init-app';
+import { formatMessage } from '../../init-app';
 
 // app components
 import Publishing from './publishing';
@@ -57,18 +59,18 @@ class WallEntries extends Component {
     }
 
     componentWillMount() {
-        const { location, showByChannel } = this.props;
+        const { location, listActions } = this.props;
         const stateChannel = location.state && location.state.channel;
 
         // evaluate if the user on session is susbcribe in the channel
         if( this.passChannelPrivacity(location) ){
-            showByChannel(stateChannel);
+            listActions.showByState('url_canal', stateChannel);
         }
     }
 
     componentWillReceiveProps(nextProps) {
         const { location:locationNext, history:historyNext } = nextProps;
-        const { location, showByChannel } = this.props;
+        const { location, listActions } = this.props;
 
         if(this.props.results !== nextProps.results) {
             this.setState({
@@ -84,7 +86,7 @@ class WallEntries extends Component {
         ) {
             this.setState({ channelLocation: locationNext }, () => {
                 if( this.passChannelPrivacity() ) {
-                    showByChannel(locationNext.state && locationNext.state.channel, 100);
+                    listActions.showByState('url_canal', locationNext.state && locationNext.state.channel, 100);
                 }
             });
         }
@@ -130,7 +132,7 @@ class WallEntries extends Component {
                         { !isLoading &&
                             !isAdding &&
                                 this.passChannelPrivacity() &&
-                                    <NoResults hasResults={!!this.state.ids.length} message={`No hay entradas para este canal`} />
+                                    <NoResults hasResults={!!this.state.ids.length} message={formatMessage('community/no_results')} />
                         }
                         { isAdding && renderPreload(1) }
                         { this.passChannelPrivacity() ?
@@ -152,11 +154,12 @@ class WallEntries extends Component {
 }
 
 WallEntries.propTypes = {
-    pageActions: PropTypes.object.isRequired,
+    listActions: PropTypes.shape({
+        showByState: PropTypes.func.isRequired
+    }),
     isLoading: PropTypes.bool.isRequired,
     isAdding: PropTypes.bool.isRequired,
     pageQuery: PropTypes.object.isRequired,
-    showByChannel: PropTypes.func.isRequired,
     results: PropTypes.arrayOf(
         PropTypes.object
     ).isRequired,
@@ -180,6 +183,8 @@ const mapStateToProps = state => ({
     ownerData: state.session.user,
     channels: state.channel.channels
 });
-const mapDispatchToProps = (dispatch) => bindActionCreators(actionCreators, dispatch);
+const mapDispatchToProps = (dispatch, ownProps) => ({
+    listActions: bindActionCreators(actionCreators(ownProps), dispatch)
+});
 
 export default withRouter(connect(mapStateToProps, mapDispatchToProps)(decorators.tabulate(WallEntries)))

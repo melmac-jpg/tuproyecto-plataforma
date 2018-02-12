@@ -33,7 +33,7 @@ class ComentarioDiscusionController extends Controller
 
                 list($codigo_discucion) = TuProyecto::decryptSrcParams($request->input('codigo_discucion'));
                 if(!$codigo_discucion || !is_numeric($codigo_discucion)) {
-                    App::abort(403);
+                    abort(403);
                 }
                 $discussion = Discusion::find($codigo_discucion);
                 if(!$discussion instanceof Discusion) {
@@ -68,9 +68,9 @@ class ComentarioDiscusionController extends Controller
             $commentDiscussion = new ComentarioDiscusion;
             if ($commentDiscussion->isValid($data)) {
 
-                list($codigo_discucion) = TuProyecto::decryptSrcParams($request->input('codigo_discucion'));
+                list($codigo_discucion) = TuProyecto::decryptSrcParams($request->codigo_discucion);
                 if(!$codigo_discucion || !is_numeric($codigo_discucion)) {
-                    App::abort(403);
+                    abort(403);
                 }
                 $discussion = Discusion::find($codigo_discucion);
                 if(!$discussion instanceof Discusion) {

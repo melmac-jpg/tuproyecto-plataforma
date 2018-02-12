@@ -53,7 +53,7 @@ class React
 	 * New React Compiler Middleware.
 	 *
 	 * @param  \Illuminate\Config\Repository  $config
-     * @param  Illuminate\Contracts\Auth\Guard  $auth
+     	 * @param  Illuminate\Contracts\Auth\Guard  $auth
 	 * @return void
 	 */
 	public function __construct(Config $config, Guard $auth)
@@ -120,6 +120,7 @@ class React
 			}
 
 			$content = $client->request('POST', $this->getCompilerUrl(), [
+				'verify' => false,
 				'query' => $this->query,
 				'json' => $data,
 				'connect_timeout' => $this->config->get('react.connect_timeout', 0),
@@ -144,11 +145,12 @@ class React
 	protected function getCompilerUrl()
 	{
 		$host = $this->config->get('react.host', 'localhost');
-		$port = $this->config->get('react.port', 3000);
+		$port = $this->config->get('react.port', 3001);
 		$path = $this->path;
 		if ($path and substr($path, 0, 1) !== '/') {
 			$path = '/' . $path;
 		}
+		// return 'https://redcoomeva.com:8443' . $path;
 		return $host . ':' . $port . $path;
 	}
 

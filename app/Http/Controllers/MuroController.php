@@ -165,7 +165,7 @@ class MuroController extends Controller {
 			try {
 				$muro = Muro::find($id);
 				if(!$muro instanceof Muro) {
-					throw new Exception("Error Processing Request");
+					throw new \Exception("Error Processing Request");
 				}
 				if(Auth::user()->codigo_usuario == $muro->codigo_usuario){
 					// Set removed state
