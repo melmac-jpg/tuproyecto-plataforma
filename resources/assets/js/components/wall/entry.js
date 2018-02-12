@@ -14,7 +14,7 @@ import EventEntry from './event-entry';
 import ArticleEntry from './article-entry';
 import ForumEntry from './forum-entry';
 import DiscussionList from '../discussion/discussion-list';
-import EntryActions from './entry-actions';
+// import EntryActions from './entry-actions';
 
 // render entry type
 const renderEntry = (props) => {

@@ -95,7 +95,7 @@ class WallEntries extends Component {
     shouldComponentUpdate(nextProps) {
         const { results, isLoading, isAdding, shouldUpdate } = this.props;
 
-        return !!(!isEqual(results, nextProps.results) ||
+        return !!(results !== nextProps.results ||
             isLoading !== nextProps.isLoading ||
             isAdding !== nextProps.isAdding);
     }

@@ -108,15 +108,15 @@ export const actionCreators = {
             return data;
         });
     },
-    deleteEntry: (itemId) => (dispatch) => {
-        const deleteData = deleteCreator([
-            actionTypes.REMOVE_ENTRY_REQUEST,
-            actionTypes.REMOVE_ENTRY_SUCCESS,
-            actionTypes.REMOVE_ENTRY_FAILURE
-        ], laroute.route('comunidad.destroy', {comunidad: itemId}));
+    // deleteEntry: (itemId) => (dispatch) => {
+    //     const deleteData = deleteCreator([
+    //         actionTypes.REMOVE_ENTRY_REQUEST,
+    //         actionTypes.REMOVE_ENTRY_SUCCESS,
+    //         actionTypes.REMOVE_ENTRY_FAILURE
+    //     ], laroute.route('comunidad.destroy', {comunidad: itemId}));
 
-        return dispatch(pageActions.removeAsync(itemId, deleteData));
-    },
+    //     return dispatch(pageActions.removeAsync(itemId, deleteData));
+    // },
     subscribeChannel: (slug) => (dispatch, getState) => {
         const { session, channel } = getState();
 

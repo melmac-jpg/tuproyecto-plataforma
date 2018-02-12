@@ -1,6 +1,5 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
-import { Route, Link } from 'react-router-dom';
 
 // app components
 import ItemCheckLink from '../../containers/item-check-link';

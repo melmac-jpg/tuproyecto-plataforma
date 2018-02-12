@@ -8,7 +8,6 @@ import { actionCreators } from '../../stores/wall';
 import { strToNickname, imageDefault } from '../../helpers/misc';
 import { thumbs } from '../../helpers/states';
 import { Link } from 'react-router-dom';
-import axios from 'axios';
 
 class ButtonPublishing extends Component {
     constructor(props) {
