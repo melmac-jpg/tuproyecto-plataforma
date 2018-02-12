@@ -51058,13 +51058,13 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
   /* line 179, ../../resources/assets/sass/landing/layout/sections/_general.scss */
   #main-land .work-info-land ul.list-work-info > li .title-work-info {
     padding-bottom: 2.1875rem; }
-    /* line 183, ../../resources/assets/sass/landing/layout/sections/_general.scss */
+    /* line 184, ../../resources/assets/sass/landing/layout/sections/_general.scss */
     #main-land .work-info-land ul.list-work-info > li .title-work-info > img {
       display: inline-block;
       vertical-align: top;
       width: auto;
       height: auto; }
-    /* line 189, ../../resources/assets/sass/landing/layout/sections/_general.scss */
+    /* line 191, ../../resources/assets/sass/landing/layout/sections/_general.scss */
     #main-land .work-info-land ul.list-work-info > li .title-work-info > label {
       display: inline-block;
       vertical-align: bottom;
@@ -51072,41 +51072,17 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
       font-size: 4.0625rem;
       font-weight: 500;
       line-height: 1; }
-  /* line 202, ../../resources/assets/sass/landing/layout/sections/_general.scss */
+  /* line 205, ../../resources/assets/sass/landing/layout/sections/_general.scss */
   #main-land .work-info-land ul.list-work-info > li .desc-work-info {
     font-size: 1rem;
     font-weight: 300;
     color: #888888;
     line-height: 1.8; }
-/* line 214, ../../resources/assets/sass/landing/layout/sections/_general.scss */
-#main-land .partners-logos {
-  padding-bottom: 2.5rem; }
-  /* line 224, ../../resources/assets/sass/landing/layout/sections/_general.scss */
-  #main-land .partners-logos ul.list-partners {
-    text-align: center;
-    padding: 0; }
-    /* line 227, ../../resources/assets/sass/landing/layout/sections/_general.scss */
-    #main-land .partners-logos ul.list-partners > li {
-      display: inline-block;
-      vertical-align: middle;
-      margin: 0.9375rem 1.5625rem; }
-      /* line 232, ../../resources/assets/sass/landing/layout/sections/_general.scss */
-      #main-land .partners-logos ul.list-partners > li:hover img {
-        -webkit-filter: grayscale(0%);
-        filter: grayscale(0%);
-        filter: progid:DXImageTransform.Microsoft.Alpha(enabled=false);
-        opacity: 1; }
-      /* line 238, ../../resources/assets/sass/landing/layout/sections/_general.scss */
-      #main-land .partners-logos ul.list-partners > li img {
-        -webkit-filter: grayscale(100%);
-        filter: grayscale(100%);
-        filter: progid:DXImageTransform.Microsoft.Alpha(Opacity=50);
-        opacity: 0.5; }
-/* line 246, ../../resources/assets/sass/landing/layout/sections/_general.scss */
+/* line 217, ../../resources/assets/sass/landing/layout/sections/_general.scss */
 #main-land .register-wrap-land {
   padding-top: 2.5rem;
   padding-bottom: 2.5rem; }
-  /* line 252, ../../resources/assets/sass/landing/layout/sections/_general.scss */
+  /* line 223, ../../resources/assets/sass/landing/layout/sections/_general.scss */
   #main-land .register-wrap-land img.logo-inst-social {
     width: auto;
     height: auto;
@@ -51897,7 +51873,7 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
       /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
       #main-land .register-wrap-land ul.list-register-social.large-block-grid-12 > li:nth-of-type(12n+1) {
         padding-left: 0.9375rem; } }
-  /* line 263, ../../resources/assets/sass/landing/layout/sections/_general.scss */
+  /* line 234, ../../resources/assets/sass/landing/layout/sections/_general.scss */
   #main-land .register-wrap-land ul.list-register-social .social-btn-register {
     color: #FFFFFF;
     position: relative;
@@ -51905,37 +51881,37 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
     margin-bottom: 0px;
     padding-left: 1.5625rem;
     padding-right: 0.3125rem; }
-    /* line 275, ../../resources/assets/sass/landing/layout/sections/_general.scss */
+    /* line 246, ../../resources/assets/sass/landing/layout/sections/_general.scss */
     #main-land .register-wrap-land ul.list-register-social .social-btn-register > i.fa {
       color: #FFFFFF; }
-    /* line 279, ../../resources/assets/sass/landing/layout/sections/_general.scss */
+    /* line 250, ../../resources/assets/sass/landing/layout/sections/_general.scss */
     #main-land .register-wrap-land ul.list-register-social .social-btn-register.social-btn-facebook {
       background-color: #3B5998; }
-    /* line 282, ../../resources/assets/sass/landing/layout/sections/_general.scss */
+    /* line 253, ../../resources/assets/sass/landing/layout/sections/_general.scss */
     #main-land .register-wrap-land ul.list-register-social .social-btn-register.social-btn-linkedin {
       background-color: #0077B5; }
-    /* line 285, ../../resources/assets/sass/landing/layout/sections/_general.scss */
+    /* line 256, ../../resources/assets/sass/landing/layout/sections/_general.scss */
     #main-land .register-wrap-land ul.list-register-social .social-btn-register.social-btn-twitter {
       background-color: #00ACEE; }
-    /* line 288, ../../resources/assets/sass/landing/layout/sections/_general.scss */
+    /* line 259, ../../resources/assets/sass/landing/layout/sections/_general.scss */
     #main-land .register-wrap-land ul.list-register-social .social-btn-register:hover {
       -moz-box-shadow: 0px 0px 25px 2px rgba(68, 68, 68, 0.3) inset;
       -webkit-box-shadow: 0px 0px 25px 2px rgba(68, 68, 68, 0.3) inset;
       box-shadow: 0px 0px 25px 2px rgba(68, 68, 68, 0.3) inset; }
-    /* line 292, ../../resources/assets/sass/landing/layout/sections/_general.scss */
+    /* line 263, ../../resources/assets/sass/landing/layout/sections/_general.scss */
     #main-land .register-wrap-land ul.list-register-social .social-btn-register > i.fa {
       position: absolute;
       top: 10px;
       left: 7px;
       font-size: 1.75rem; }
-  /* line 304, ../../resources/assets/sass/landing/layout/sections/_general.scss */
+  /* line 275, ../../resources/assets/sass/landing/layout/sections/_general.scss */
   #main-land .register-wrap-land .note-register-land > * {
     display: inline-block; }
-  /* line 307, ../../resources/assets/sass/landing/layout/sections/_general.scss */
+  /* line 278, ../../resources/assets/sass/landing/layout/sections/_general.scss */
   #main-land .register-wrap-land .note-register-land .separator-middle {
     color: #56D1E6;
     font-size: 1.125rem; }
-  /* line 314, ../../resources/assets/sass/landing/layout/sections/_general.scss */
+  /* line 285, ../../resources/assets/sass/landing/layout/sections/_general.scss */
   #main-land .register-wrap-land .note-register-land .note-register {
     font-weight: 200; }
 
@@ -52134,6 +52110,30 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
 #main-land #partners-land .partners-section-title {
   font-weight: 100;
   font-size: 2.125rem; }
+/* line 14, ../../resources/assets/sass/landing/layout/sections/_partners-land.scss */
+#main-land #partners-land.partners-logos {
+  padding-bottom: 2.5rem; }
+  /* line 24, ../../resources/assets/sass/landing/layout/sections/_partners-land.scss */
+  #main-land #partners-land.partners-logos ul.list-partners {
+    text-align: center;
+    padding: 0; }
+    /* line 28, ../../resources/assets/sass/landing/layout/sections/_partners-land.scss */
+    #main-land #partners-land.partners-logos ul.list-partners > li {
+      display: inline-block;
+      vertical-align: middle;
+      margin: 1.875rem 3rem; }
+      /* line 35, ../../resources/assets/sass/landing/layout/sections/_partners-land.scss */
+      #main-land #partners-land.partners-logos ul.list-partners > li:hover img {
+        -webkit-filter: grayscale(0%);
+        filter: grayscale(0%);
+        filter: progid:DXImageTransform.Microsoft.Alpha(enabled=false);
+        opacity: 1; }
+      /* line 41, ../../resources/assets/sass/landing/layout/sections/_partners-land.scss */
+      #main-land #partners-land.partners-logos ul.list-partners > li img {
+        -webkit-filter: grayscale(100%);
+        filter: grayscale(100%);
+        filter: progid:DXImageTransform.Microsoft.Alpha(Opacity=50);
+        opacity: 0.5; }
 
 /* line 3, ../../resources/assets/sass/landing/layout/sections/_projects-land.scss */
 #main-land #projects-land {
@@ -59461,7 +59461,7 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
 
 /* line 2, ../../resources/assets/sass/landing/layout/sections/startupcitymed/_startupcitymed-header.scss */
 #wrapper-land.wrapper-startupcitymed #header-land {
-  background-color: rgba(0, 0, 0, 0.6); }
+  background-color: transparent; }
 
 /* line 1, ../../resources/assets/sass/landing/layout/sections/startupcitymed/_startupcitymed-banner.scss */
 #wrapper-land.wrapper-startupcitymed #main-land {

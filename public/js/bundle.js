@@ -124366,8 +124366,8 @@ var FormatOptions = [
 module.exports={
 	"NODE_ENV": "development",
 	"TEST": true,
-	"port": 3001,
-	"host": "http://localhost",
+	"port": 8443,
+	"host": "https://coposoftware.com",
 	"db": {
 		"name": "tuproyecto",
 		"host": "172.31.44.90",
@@ -124391,7 +124391,6 @@ module.exports={
 	"relativePath": "../",
 	"BASE_PATHNAME": "/plataforma/public"
 }
-
 },{}],503:[function(require,module,exports){
 (function (process){
 'use strict';
@@ -130843,17 +130842,7 @@ var Entry = function (_Component) {
                         contentRef: function contentRef(node) {
                             _this2.nodeTxt = node;
                         }
-                    })),
-                    ownerData.codigoUsuario === record.codigoUsuario ? _react2.default.createElement(
-                        'div',
-                        null,
-                        _react2.default.createElement(
-                            'a',
-                            { className: 'action-hover-circle icon-21', 'data-dropdown': 'drop-entry-actions-' + record.cod, 'aria-controls': 'drop-entry-actions-' + record.cod, 'aria-expanded': false, 'data-options': 'is_hover:false', style: styles.actionActions },
-                            _react2.default.createElement('i', { className: 'mdi mdi-dots-vertical' })
-                        ),
-                        _react2.default.createElement(_entryActions2.default, { id: 'drop-entry-actions-' + record.cod, itemId: itemId })
-                    ) : null
+                    }))
                 ),
                 _react2.default.createElement(
                     'div',

@@ -168,9 +168,9 @@
 		}
 	}
 
-	.work-info-land{
+	.work-info-land {
 
-		ul.list-work-info{
+		ul.list-work-info {
 			padding: rem-calc(56 0 20);
 			@include redefine-padding-gb( rem-calc(0 50 20), rem-calc(5), rem-calc(5));
 
@@ -180,12 +180,14 @@
 					padding: {
 						bottom: rem-calc(35);
 					}
+
 					> img{
 						display: inline-block;
 						vertical-align: top;
 						width: auto;
 						height: auto;
 					}
+
 					> label{
 						display: inline-block;
 						vertical-align: bottom;
@@ -199,6 +201,7 @@
 						line-height: 1;
 					}
 				}
+
 				.desc-work-info{
 					font: {
 						size: rem-calc(16);
@@ -206,38 +209,6 @@
 					}
 					color: $jumbo;
 					line-height: 1.8;
-				}
-			}
-		}
-	}
-
-	.partners-logos{
-		padding: {
-			bottom: rem-calc(40);
-		}
-		.partner-title{
-			// padding: {
-			// 	top: rem-calc(10);
-			// }
-		}
-
-		ul.list-partners{
-			text-align: center;
-			padding: 0;
-			> li{
-				display: inline-block;
-				vertical-align: middle;
-				margin: rem-calc(15 25);
-				&:hover{
-					img{
-						@include filter( grayscale(0%) );
-						@include opacity(1);
-					}
-				}
-
-				img {
-					@include filter( grayscale(100%) );
-					@include opacity(.5);
 				}
 			}
 		}

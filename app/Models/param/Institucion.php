@@ -52,6 +52,8 @@ class Institucion extends Model {
 			return 'startupcitymed';
 		}elseif (strpos(Request::getHost(), 'bavariadestapafuturo') !== false) {
 			return 'destapafuturo';
+		}elseif (strpos(Request::getHost(), 'demo') !== false) {
+			return 'demo';
 		}elseif (strpos(Request::getHost(), 'copo') !== false) {
 			return 'copo';
 		}
