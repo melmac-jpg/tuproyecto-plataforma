@@ -1,7 +1,7 @@
 // resources/assets/js/components/content-editor.js
 import React from 'react';
 
-// app componenets
+// app components
 import BaseEditor from './containers/base-editor';
 
 let defaults = {

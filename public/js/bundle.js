@@ -2766,6 +2766,7 @@ function createPaginator(config) {
 
   return (0, _reduxResolver.resolveEach)(defaultPaginator.merge(initialSettings), _extends({}, augmentWith, (_extends2 = {}, _defineProperty(_extends2, actionTypes.EXPIRE_ALL, expire), _defineProperty(_extends2, resolve(actionTypes.INITIALIZE_PAGINATOR), initialize), _defineProperty(_extends2, resolve(actionTypes.RESET_PAGINATOR), reset(initialSettings)), _defineProperty(_extends2, resolve(actionTypes.EXPIRE_PAGINATOR), expire), _defineProperty(_extends2, resolve(actionTypes.PREVIOUS_PAGE), prev), _defineProperty(_extends2, resolve(actionTypes.NEXT_PAGE), next), _defineProperty(_extends2, resolve(actionTypes.GO_TO_PAGE), goToPage), _defineProperty(_extends2, resolve(actionTypes.SET_PAGE_SIZE), setPageSize), _defineProperty(_extends2, resolve(actionTypes.FETCH_RECORDS), fetching), _defineProperty(_extends2, resolve(actionTypes.RESULTS_UPDATED), updateResults), _defineProperty(_extends2, resolve(actionTypes.RESULTS_UPDATED_ERROR), error), _defineProperty(_extends2, resolve(actionTypes.TOGGLE_FILTER_ITEM), toggleFilterItem), _defineProperty(_extends2, resolve(actionTypes.SET_FILTER), setFilter), _defineProperty(_extends2, resolve(actionTypes.SET_FILTERS), setFilters), _defineProperty(_extends2, resolve(actionTypes.RESET_FILTERS), resetFilters), _defineProperty(_extends2, resolve(actionTypes.SORT_CHANGED), sortChanged), _defineProperty(_extends2, resolve(actionTypes.UPDATING_ITEM), updatingItem), _defineProperty(_extends2, resolve(actionTypes.UPDATE_ITEM), updateItem), _defineProperty(_extends2, resolve(actionTypes.UPDATING_ITEMS), updatingItems), _defineProperty(_extends2, resolve(actionTypes.UPDATE_ITEMS), updateItems), _defineProperty(_extends2, resolve(actionTypes.UPDATE_COMPLETE), updateComplete), _defineProperty(_extends2, resolve(actionTypes.UPDATE_FAILED), updateComplete), _defineProperty(_extends2, resolve(actionTypes.MASS_UPDATE_COMPLETE), massUpdateComplete), _defineProperty(_extends2, resolve(actionTypes.MASS_UPDATE_FAILED), massUpdateComplete), _defineProperty(_extends2, resolve(actionTypes.RESET_ITEM), resetItem), _defineProperty(_extends2, resolve(actionTypes.RESET_RESULTS), resetResults), _defineProperty(_extends2, resolve(actionTypes.REMOVING_ITEM), removingItem), _defineProperty(_extends2, resolve(actionTypes.REMOVE_ITEM), removeItem), _extends2)));
 }
+
 },{"./actions/actionTypes":10,"./lib/reduxResolver":37,"./lib/stateManagement":38,"./pageInfoTranslator":45,"immutable":217}],47:[function(require,module,exports){
 var v1 = require('./v1');
 var v4 = require('./v4');
@@ -124370,8 +124371,8 @@ module.exports={
 	"db": {
 		"name": "tuproyecto",
 		"host": "172.31.44.90",
-		"username": "tuproyecto",
-		"password": "mongoTupr0y3ct0"
+		"username": "",
+		"password": ""
 	},
 	"session": {
 		"secret": "TuProyecto",
@@ -124745,7 +124746,7 @@ window.onload = function () {
 };
 
 }).call(this,require('_process'))
-},{"../config":503,"./init-app":563,"./routers/reactroutes":571,"./stores/store":586,"_process":247,"immutable":217,"lodash":234,"react":470,"react-dom":268,"react-redux":406,"react-router-config":412,"react-router-dom":426}],506:[function(require,module,exports){
+},{"../config":503,"./init-app":565,"./routers/reactroutes":573,"./stores/store":588,"_process":247,"immutable":217,"lodash":234,"react":470,"react-dom":268,"react-redux":406,"react-router-config":412,"react-router-dom":426}],506:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -124932,7 +124933,7 @@ AccountDropdown.defaultProps = {
 exports.default = AccountDropdown;
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../helpers/misc":561,"../helpers/states":562,"prop-types":252,"react":470}],507:[function(require,module,exports){
+},{"../helpers/misc":563,"../helpers/states":564,"prop-types":252,"react":470}],507:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -124972,11 +124973,11 @@ var errorItems = function errorItems(errors) {
 	return _react2.default.createElement(
 		'ul',
 		null,
-		(0, _lodash.map)(errors, function (err) {
+		Object.keys(errors).map(function (key) {
 			return _react2.default.createElement(
 				'li',
-				null,
-				err[0]
+				{ key: key },
+				errors[key][0]
 			);
 		})
 	);
@@ -125137,6 +125138,192 @@ exports.default = AlertBox;
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
 },{"lodash":234,"prop-types":252,"react":470}],508:[function(require,module,exports){
+(function (global){
+'use strict';
+
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+
+var _createClass = function () { function defineProperties(target, props) { for (var i = 0; i < props.length; i++) { var descriptor = props[i]; descriptor.enumerable = descriptor.enumerable || false; descriptor.configurable = true; if ("value" in descriptor) descriptor.writable = true; Object.defineProperty(target, descriptor.key, descriptor); } } return function (Constructor, protoProps, staticProps) { if (protoProps) defineProperties(Constructor.prototype, protoProps); if (staticProps) defineProperties(Constructor, staticProps); return Constructor; }; }();
+
+var _react = require('react');
+
+var _react2 = _interopRequireDefault(_react);
+
+var _propTypes = require('prop-types');
+
+var _propTypes2 = _interopRequireDefault(_propTypes);
+
+var _jquery = (typeof window !== "undefined" ? window['jQuery'] : typeof global !== "undefined" ? global['jQuery'] : null);
+
+var _jquery2 = _interopRequireDefault(_jquery);
+
+var _initApp = require('../init-app');
+
+function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
+
+function _objectWithoutProperties(obj, keys) { var target = {}; for (var i in obj) { if (keys.indexOf(i) >= 0) continue; if (!Object.prototype.hasOwnProperty.call(obj, i)) continue; target[i] = obj[i]; } return target; }
+
+function _classCallCheck(instance, Constructor) { if (!(instance instanceof Constructor)) { throw new TypeError("Cannot call a class as a function"); } }
+
+function _possibleConstructorReturn(self, call) { if (!self) { throw new ReferenceError("this hasn't been initialised - super() hasn't been called"); } return call && (typeof call === "object" || typeof call === "function") ? call : self; }
+
+function _inherits(subClass, superClass) { if (typeof superClass !== "function" && superClass !== null) { throw new TypeError("Super expression must either be null or a function, not " + typeof superClass); } subClass.prototype = Object.create(superClass && superClass.prototype, { constructor: { value: subClass, enumerable: false, writable: true, configurable: true } }); if (superClass) Object.setPrototypeOf ? Object.setPrototypeOf(subClass, superClass) : subClass.__proto__ = superClass; } // resources/assets/js/components/confirm-window.js
+
+
+var ConfirmWindow = function (_Component) {
+    _inherits(ConfirmWindow, _Component);
+
+    function ConfirmWindow(props) {
+        _classCallCheck(this, ConfirmWindow);
+
+        // bind event handlers
+        var _this = _possibleConstructorReturn(this, (ConfirmWindow.__proto__ || Object.getPrototypeOf(ConfirmWindow)).call(this, props));
+
+        _this.handleConfirm = _this.handleConfirm.bind(_this);
+        _this.handleClosed = _this.handleClosed.bind(_this);
+        return _this;
+    }
+
+    _createClass(ConfirmWindow, [{
+        key: 'componentDidMount',
+        value: function componentDidMount() {
+            var $nodeModal = (0, _jquery2.default)(this.nodeModal);
+
+            if ({}.hasOwnProperty.call(_jquery2.default.fn, 'foundation')) {
+                (0, _jquery2.default)(document).foundation('reveal', 'reflow');
+                $nodeModal.foundation('reveal', 'open');
+                $nodeModal.on('closed.fndtn.reveal', this.handleClosed);
+            }
+        }
+    }, {
+        key: 'componentWillUnmount',
+        value: function componentWillUnmount() {
+            var $nodeModal = (0, _jquery2.default)(this.nodeModal);
+
+            $nodeModal.foundation('reveal', 'close');
+            $nodeModal.foundation('reveal', 'off');
+            $nodeModal.off('closed.fndtn.reveal', this.handleClosed);
+        }
+    }, {
+        key: 'shouldComponentUpdate',
+        value: function shouldComponentUpdate() {
+            return false;
+        }
+    }, {
+        key: 'handleConfirm',
+        value: function handleConfirm(e) {
+            e.preventDefault();
+
+            this.props.onConfirm && this.props.onConfirm();
+
+            (0, _jquery2.default)(this.nodeModal).foundation('reveal', 'close');
+        }
+    }, {
+        key: 'handleClosed',
+        value: function handleClosed() {
+            this.props.onClosed && this.props.onClosed();
+        }
+    }, {
+        key: 'render',
+        value: function render() {
+            var _this2 = this;
+
+            var _props = this.props,
+                id = _props.id,
+                className = _props.className,
+                title = _props.title,
+                children = _props.children,
+                render = _props.render,
+                props = _objectWithoutProperties(_props, ['id', 'className', 'title', 'children', 'render']);
+
+            return _react2.default.createElement(
+                'div',
+                { id: id, className: 'reveal-modal-main dialog-confirm clearfix ' + className, 'data-reveal': true, 'data-noclose': true, ref: function ref(node) {
+                        _this2.nodeModal = node;
+                    } },
+                _react2.default.createElement(
+                    'div',
+                    { className: 'title-modal-top' },
+                    _react2.default.createElement(
+                        'ul',
+                        { className: 'inline-list-grid' },
+                        _react2.default.createElement(
+                            'li',
+                            null,
+                            _react2.default.createElement(
+                                'h4',
+                                { className: 'inner-title-modal text-left' },
+                                title
+                            )
+                        ),
+                        _react2.default.createElement(
+                            'li',
+                            { className: 'has-image' },
+                            _react2.default.createElement('i', { className: 'right mdi mdi-alert white mdi-30' })
+                        )
+                    )
+                ),
+                _react2.default.createElement(
+                    'div',
+                    { className: 'content-modal' },
+                    children ? children : typeof render === 'function' ? render(props) : null
+                ),
+                _react2.default.createElement(
+                    'div',
+                    { className: 'footer-modal' },
+                    _react2.default.createElement(
+                        'ul',
+                        { className: 'inline-list-grid align-center text-right' },
+                        _react2.default.createElement(
+                            'li',
+                            null,
+                            _react2.default.createElement(
+                                'a',
+                                { href: '#', className: 'close-reveal-modal button secondary white tiny radius' },
+                                (0, _initApp.formatMessage)('confirm_window/cancel_button')
+                            )
+                        ),
+                        _react2.default.createElement(
+                            'li',
+                            { className: 'short-col' },
+                            _react2.default.createElement(
+                                'a',
+                                { href: '#', className: 'button white-skyblue tiny radius', onClick: this.handleConfirm },
+                                (0, _initApp.formatMessage)('confirm_window/confirm_button')
+                            )
+                        )
+                    )
+                )
+            );
+        }
+    }]);
+
+    return ConfirmWindow;
+}(_react.Component);
+
+ConfirmWindow.propTypes = {
+    id: _propTypes2.default.string,
+    className: _propTypes2.default.string,
+    title: _propTypes2.default.string,
+    children: _propTypes2.default.element,
+    render: _propTypes2.default.func,
+    onConfirm: _propTypes2.default.func.isRequired,
+    onClosed: _propTypes2.default.func
+};
+
+ConfirmWindow.defaultProps = {
+    id: 'modal-base-confirm-tp',
+    className: 'tiny',
+    title: '',
+    onConfirm: function onConfirm() {}
+};
+
+exports.default = ConfirmWindow;
+
+}).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
+},{"../init-app":565,"prop-types":252,"react":470}],509:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -125434,7 +125621,7 @@ BaseEditor.defaultProps = {
 exports.default = BaseEditor;
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../../helpers/laroute.js":560,"../../helpers/misc.js":561,"bootstrap-sass/assets/javascripts/bootstrap/dropdown.js":88,"bootstrap-sass/assets/javascripts/bootstrap/modal.js":89,"bootstrap-sass/assets/javascripts/bootstrap/tooltip.js":90,"prop-types":252,"react":470,"react-summernote":440,"react-summernote/lang/summernote-es-ES.js":441,"summernote-cleaner/summernote-cleaner.js":492,"summernote/dist/summernote.js":493}],509:[function(require,module,exports){
+},{"../../helpers/laroute.js":562,"../../helpers/misc.js":563,"bootstrap-sass/assets/javascripts/bootstrap/dropdown.js":88,"bootstrap-sass/assets/javascripts/bootstrap/modal.js":89,"bootstrap-sass/assets/javascripts/bootstrap/tooltip.js":90,"prop-types":252,"react":470,"react-summernote":440,"react-summernote/lang/summernote-es-ES.js":441,"summernote-cleaner/summernote-cleaner.js":492,"summernote/dist/summernote.js":493}],510:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -125725,7 +125912,7 @@ FilterData.defaultProps = {
 
 exports.default = (0, _reactRouterDom.withRouter)((0, _filterData2.default)(FilterData));
 
-},{"../../helpers/misc":561,"../decorators/filterData":516,"./form":510,"prop-types":252,"qs":255,"react":470,"react-router-dom":426}],510:[function(require,module,exports){
+},{"../../helpers/misc":563,"../decorators/filterData":517,"./form":511,"prop-types":252,"qs":255,"react":470,"react-router-dom":426}],511:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -125942,7 +126129,7 @@ Form.defaultProps = {
 exports.default = Form;
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../../helpers/misc":561,"../../stores/form":579,"prop-types":252,"react":470}],511:[function(require,module,exports){
+},{"../../helpers/misc":563,"../../stores/form":581,"prop-types":252,"react":470}],512:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -126010,7 +126197,7 @@ ItemCheckLink.propTypes = {
 
 exports.default = ItemCheckLink;
 
-},{"prop-types":252,"react":470,"react-router-dom":426}],512:[function(require,module,exports){
+},{"prop-types":252,"react":470,"react-router-dom":426}],513:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -126082,7 +126269,7 @@ ItemNavLink.propTypes = {
 
 exports.default = ItemNavLink;
 
-},{"prop-types":252,"react":470,"react-router-dom":426}],513:[function(require,module,exports){
+},{"prop-types":252,"react":470,"react-router-dom":426}],514:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -126408,7 +126595,7 @@ TagsAutosuggest.defaultProps = {
 
 exports.default = TagsAutosuggest;
 
-},{"../../helpers/laroute":560,"../../helpers/misc":561,"axios":52,"prop-types":252,"react":470,"react-autosuggest":260,"react-tagsinput":442}],514:[function(require,module,exports){
+},{"../../helpers/laroute":562,"../../helpers/misc":563,"axios":52,"prop-types":252,"react":470,"react-autosuggest":260,"react-tagsinput":442}],515:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -126498,7 +126685,7 @@ function controlListState(WrapperList) {
                     shouldUpdate = _props3.shouldUpdate;
 
 
-                return !ids.equals(nextProps.ids) || isLoading !== nextProps.isLoading || isAdding !== nextProps.isAdding;
+                return !ids.equals(nextProps.ids) || isLoading !== nextProps.isLoading || isAdding !== nextProps.isAdding || shouldUpdate(this.props, nextProps);
             }
         }, {
             key: 'render',
@@ -126545,7 +126732,7 @@ function controlListState(WrapperList) {
     return WrapList;
 }
 
-},{"immutable":217,"lodash":234,"prop-types":252,"react":470}],515:[function(require,module,exports){
+},{"immutable":217,"lodash":234,"prop-types":252,"react":470}],516:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -126653,7 +126840,7 @@ function controlStateFilter(WrapperList) {
     return WrapList;
 }
 
-},{"prop-types":252,"react":470}],516:[function(require,module,exports){
+},{"prop-types":252,"react":470}],517:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -126676,7 +126863,7 @@ function filterData(Component) {
     });
 }
 
-},{"./selectors":518,"@orange-marmalade/paginate-this":33}],517:[function(require,module,exports){
+},{"./selectors":519,"@orange-marmalade/paginate-this":33}],518:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -126699,7 +126886,7 @@ function lazyDrive(Component) {
     });
 }
 
-},{"./selectors":518,"@orange-marmalade/paginate-this":33}],518:[function(require,module,exports){
+},{"./selectors":519,"@orange-marmalade/paginate-this":33}],519:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -126755,7 +126942,7 @@ function select(paginator) {
     };
 } // resources/assets/js/components/decorators/selectors.js
 
-},{"@orange-marmalade/paginate-this/dist/pageInfoTranslator":45}],519:[function(require,module,exports){
+},{"@orange-marmalade/paginate-this/dist/pageInfoTranslator":45}],520:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -126781,7 +126968,7 @@ function tabulateByState(WrapperList) {
     });
 } // resources/assets/js/components/decorators/tabulateByState.js
 
-},{"./controlStateFilter":515,"./selectors":518,"@orange-marmalade/paginate-this":33}],520:[function(require,module,exports){
+},{"./controlStateFilter":516,"./selectors":519,"@orange-marmalade/paginate-this":33}],521:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -126807,7 +126994,7 @@ function tabulateList(WrapperList) {
     });
 } // resources/assets/js/components/decorators/tabulateList.js
 
-},{"./controlListState":514,"./selectors":518,"@orange-marmalade/paginate-this":33}],521:[function(require,module,exports){
+},{"./controlListState":515,"./selectors":519,"@orange-marmalade/paginate-this":33}],522:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -126938,7 +127125,7 @@ DiscussionCommentItem.defaultProps = {
 
 exports.default = _paginateThis.decorators.withRecordProps(DiscussionCommentItem);
 
-},{"../../helpers/misc":561,"../../helpers/states":562,"@orange-marmalade/paginate-this":33,"moment":236,"prop-types":252,"react":470}],522:[function(require,module,exports){
+},{"../../helpers/misc":563,"../../helpers/states":564,"@orange-marmalade/paginate-this":33,"moment":236,"prop-types":252,"react":470}],523:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -127104,7 +127291,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch, ownProps) {
 
 exports.default = (0, _reactRedux.connect)(mapStateToProps, mapDispatchToProps)((0, _tabulateList2.default)(DiscussionCommentList));
 
-},{"../../helpers/states":562,"../../init-app":563,"../../stores/paginator":583,"../decorators/tabulateList":520,"../load-more-bound":526,"../no-results":527,"../preload":532,"./discussion-comment-item":521,"./form/editor-publish-comment":525,"lodash":234,"prop-types":252,"react":470,"react-redux":406,"redux":484}],523:[function(require,module,exports){
+},{"../../helpers/states":564,"../../init-app":565,"../../stores/paginator":585,"../decorators/tabulateList":521,"../load-more-bound":527,"../no-results":528,"../preload":533,"./discussion-comment-item":522,"./form/editor-publish-comment":526,"lodash":234,"prop-types":252,"react":470,"react-redux":406,"redux":484}],524:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -127328,7 +127515,7 @@ DiscussionItem.defaultProps = {
 
 exports.default = _paginateThis.decorators.withRecordProps(DiscussionItem);
 
-},{"../../helpers/laroute":560,"../../helpers/misc":561,"../../helpers/states":562,"../../stores/discussion-comment":575,"./discussion-comment-list":522,"@orange-marmalade/paginate-this":33,"moment":236,"prop-types":252,"react":470}],524:[function(require,module,exports){
+},{"../../helpers/laroute":562,"../../helpers/misc":563,"../../helpers/states":564,"../../stores/discussion-comment":577,"./discussion-comment-list":523,"@orange-marmalade/paginate-this":33,"moment":236,"prop-types":252,"react":470}],525:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -127485,7 +127672,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch, ownProps) {
 
 exports.default = (0, _reactRedux.connect)(mapStateToProps, mapDispatchToProps)((0, _tabulateList2.default)(DiscussionList));
 
-},{"../../helpers/states":562,"../../init-app":563,"../../stores/paginator":583,"../decorators/tabulateList":520,"../load-more-bound":526,"../no-results":527,"../preload":532,"./discussion-item":523,"./form/editor-publish-comment":525,"lodash":234,"prop-types":252,"react":470,"react-redux":406,"redux":484}],525:[function(require,module,exports){
+},{"../../helpers/states":564,"../../init-app":565,"../../stores/paginator":585,"../decorators/tabulateList":521,"../load-more-bound":527,"../no-results":528,"../preload":533,"./discussion-item":524,"./form/editor-publish-comment":526,"lodash":234,"prop-types":252,"react":470,"react-redux":406,"redux":484}],526:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -127726,7 +127913,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch, ownProps) {
 
 exports.default = (0, _reactRedux.connect)(mapStateToProps, mapDispatchToProps)((0, _lazyDrive2.default)(EditorPublishComment));
 
-},{"../../../helpers/laroute":560,"../../../helpers/misc":561,"../../../helpers/states":562,"../../../init-app":563,"../../../stores/paginator":583,"../../containers/form":510,"../../decorators/lazyDrive":517,"prop-types":252,"react":470,"react-redux":406,"redux":484}],526:[function(require,module,exports){
+},{"../../../helpers/laroute":562,"../../../helpers/misc":563,"../../../helpers/states":564,"../../../init-app":565,"../../../stores/paginator":585,"../../containers/form":511,"../../decorators/lazyDrive":518,"prop-types":252,"react":470,"react-redux":406,"redux":484}],527:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -127875,7 +128062,7 @@ var styles = {
 
 exports.default = _paginateThis.decorators.paginate(LoadMoreBound);
 
-},{"@orange-marmalade/paginate-this":33,"prop-types":252,"react":470}],527:[function(require,module,exports){
+},{"@orange-marmalade/paginate-this":33,"prop-types":252,"react":470}],528:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -127921,7 +128108,7 @@ NoResults.defaultProps = {
 
 exports.default = NoResults;
 
-},{"prop-types":252,"react":470}],528:[function(require,module,exports){
+},{"prop-types":252,"react":470}],529:[function(require,module,exports){
 "use strict";
 
 Object.defineProperty(exports, "__esModule", {
@@ -128004,7 +128191,7 @@ var BillingData = function BillingData(_ref) {
 }; // resources/assets/components/payment/billing-data.js
 exports.default = BillingData;
 
-},{"react":470}],529:[function(require,module,exports){
+},{"react":470}],530:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -128179,7 +128366,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch) {
 exports.default = (0, _reactRedux.connect)(mapStateToProps, mapDispatchToProps)(PaymentForm);
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../../../helpers/misc.js":561,"../../../stores/payment":584,"../../containers/form":510,"./billing-data":528,"./payment-mode":530,"prop-types":252,"react":470,"react-redux":406,"react-router-dom":426,"redux":484}],530:[function(require,module,exports){
+},{"../../../helpers/misc.js":563,"../../../stores/payment":586,"../../containers/form":511,"./billing-data":529,"./payment-mode":531,"prop-types":252,"react":470,"react-redux":406,"react-router-dom":426,"redux":484}],531:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -128328,7 +128515,7 @@ var PaymentMode = function PaymentMode(_ref) {
 
 exports.default = PaymentMode;
 
-},{"../../../helpers/states":562,"react":470,"react-router-dom":426}],531:[function(require,module,exports){
+},{"../../../helpers/states":564,"react":470,"react-router-dom":426}],532:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -128450,7 +128637,7 @@ var mapStateToProps = function mapStateToProps(state) {
 
 exports.default = (0, _reactRedux.connect)(mapStateToProps)(PaymentDetail);
 
-},{"prop-types":252,"react":470,"react-redux":406}],532:[function(require,module,exports){
+},{"prop-types":252,"react":470,"react-redux":406}],533:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -128585,7 +128772,7 @@ Preload.defaultProps = {
 exports.default = Preload;
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"prop-types":252,"react":470}],533:[function(require,module,exports){
+},{"prop-types":252,"react":470}],534:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -128641,7 +128828,7 @@ var SimpleEditor = function SimpleEditor(_ref) {
 
 exports.default = SimpleEditor;
 
-},{"./containers/base-editor":508,"react":470}],534:[function(require,module,exports){
+},{"./containers/base-editor":509,"react":470}],535:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -128702,7 +128889,7 @@ ActiveAccount.defaultProps = {
 
 exports.default = ActiveAccount;
 
-},{"../../helpers/laroute":560,"../../init-app":563,"prop-types":252,"react":470}],535:[function(require,module,exports){
+},{"../../helpers/laroute":562,"../../init-app":565,"prop-types":252,"react":470}],536:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -128934,7 +129121,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch) {
 exports.default = (0, _reactRouterDom.withRouter)((0, _reactRedux.connect)(null, mapDispatchToProps)((0, _tabulateByState2.default)(ArticlesSection)));
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../../helpers/laroute":560,"../../helpers/misc":561,"../../helpers/states":562,"../../init-app":563,"../../stores/article":572,"../decorators/tabulateByState":519,"../no-results":527,"../preload":532,"lodash":234,"prop-types":252,"react":470,"react-no-ssr":396,"react-redux":406,"react-router-dom":426,"redux":484}],536:[function(require,module,exports){
+},{"../../helpers/laroute":562,"../../helpers/misc":563,"../../helpers/states":564,"../../init-app":565,"../../stores/article":574,"../decorators/tabulateByState":520,"../no-results":528,"../preload":533,"lodash":234,"prop-types":252,"react":470,"react-no-ssr":396,"react-redux":406,"react-router-dom":426,"redux":484}],537:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -129110,7 +129297,7 @@ var mapStateToProps = function mapStateToProps(state) {
 exports.default = (0, _reactRouterDom.withRouter)((0, _reactRedux.connect)(mapStateToProps)(ChannelsFilter));
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../containers/item-nav-link":512,"lodash":234,"prop-types":252,"react":470,"react-redux":406,"react-router-dom":426}],537:[function(require,module,exports){
+},{"../containers/item-nav-link":513,"lodash":234,"prop-types":252,"react":470,"react-redux":406,"react-router-dom":426}],538:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -129329,7 +129516,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch) {
 
 exports.default = (0, _reactRouterDom.withRouter)((0, _reactRedux.connect)(null, mapDispatchToProps)((0, _tabulateByState2.default)(CoursesSection)));
 
-},{"../../helpers/laroute":560,"../../helpers/misc":561,"../../helpers/states":562,"../../init-app":563,"../../stores/course":574,"../decorators/tabulateByState":519,"../no-results":527,"../preload":532,"lodash":234,"prop-types":252,"react":470,"react-no-ssr":396,"react-redux":406,"react-router-dom":426,"redux":484}],538:[function(require,module,exports){
+},{"../../helpers/laroute":562,"../../helpers/misc":563,"../../helpers/states":564,"../../init-app":565,"../../stores/course":576,"../decorators/tabulateByState":520,"../no-results":528,"../preload":533,"lodash":234,"prop-types":252,"react":470,"react-no-ssr":396,"react-redux":406,"react-router-dom":426,"redux":484}],539:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -129580,7 +129767,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch) {
 
 exports.default = (0, _reactRouterDom.withRouter)((0, _reactRedux.connect)(null, mapDispatchToProps)((0, _tabulateByState2.default)(EventsSection)));
 
-},{"../../helpers/laroute":560,"../../helpers/misc":561,"../../helpers/states":562,"../../init-app":563,"../../stores/event":578,"../decorators/tabulateByState":519,"../no-results":527,"../preload":532,"lodash":234,"moment":236,"prop-types":252,"react":470,"react-no-ssr":396,"react-redux":406,"react-router-dom":426,"redux":484}],539:[function(require,module,exports){
+},{"../../helpers/laroute":562,"../../helpers/misc":563,"../../helpers/states":564,"../../init-app":565,"../../stores/event":580,"../decorators/tabulateByState":520,"../no-results":528,"../preload":533,"lodash":234,"moment":236,"prop-types":252,"react":470,"react-no-ssr":396,"react-redux":406,"react-router-dom":426,"redux":484}],540:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -129864,7 +130051,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch) {
 exports.default = (0, _reactRouterDom.withRouter)((0, _reactRedux.connect)(null, mapDispatchToProps)((0, _tabulateByState2.default)(ForumsSection)));
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../../helpers/laroute":560,"../../helpers/misc":561,"../../helpers/states":562,"../../init-app":563,"../../stores/forum":580,"../decorators/tabulateByState":519,"../no-results":527,"../preload":532,"lodash":234,"moment":236,"prop-types":252,"react":470,"react-no-ssr":396,"react-redux":406,"react-router-dom":426,"redux":484}],540:[function(require,module,exports){
+},{"../../helpers/laroute":562,"../../helpers/misc":563,"../../helpers/states":564,"../../init-app":565,"../../stores/forum":582,"../decorators/tabulateByState":520,"../no-results":528,"../preload":533,"lodash":234,"moment":236,"prop-types":252,"react":470,"react-no-ssr":396,"react-redux":406,"react-router-dom":426,"redux":484}],541:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -129970,7 +130157,7 @@ var mapStateToProps = function mapStateToProps(state) {
 
 exports.default = (0, _reactRedux.connect)(mapStateToProps)(ProfileCompletedInfo);
 
-},{"../../helpers/laroute":560,"../../helpers/misc":561,"react":470,"react-redux":406}],541:[function(require,module,exports){
+},{"../../helpers/laroute":562,"../../helpers/misc":563,"react":470,"react-redux":406}],542:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -130049,7 +130236,7 @@ var ArticleEntry = function ArticleEntry(_ref) {
 
 exports.default = ArticleEntry;
 
-},{"../../helpers/laroute":560,"../../helpers/misc":561,"react":470}],542:[function(require,module,exports){
+},{"../../helpers/laroute":562,"../../helpers/misc":563,"react":470}],543:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -130065,6 +130252,8 @@ var _react2 = _interopRequireDefault(_react);
 var _propTypes = require('prop-types');
 
 var _propTypes2 = _interopRequireDefault(_propTypes);
+
+var _initApp = require('../../init-app');
 
 var _redux = require('redux');
 
@@ -130172,19 +130361,20 @@ var ButtonPublishing = function (_Component) {
                             null,
                             _react2.default.createElement(
                                 'a',
-                                { 'data-dropdown': 'drop-opts-comunity-user', 'aria-controls': 'drop-opts-comunity-user', 'data-options': 'is_hover:true', className: 'is-hovered' },
+                                { 'data-dropdown': 'drop-opts-community-user', 'aria-controls': 'drop-opts-community-user', 'data-options': 'is_hover:true', className: 'is-hovered' },
                                 _react2.default.createElement('i', { className: 'mdi mdi-settings mdi-18' })
                             ),
                             _react2.default.createElement(
                                 'ul',
-                                { id: 'drop-opts-comunity-user', 'data-dropdown-content': true, className: 'opts-action-dropdown radius no-arrow text-md', 'aria-hidden': 'true' },
+                                { id: 'drop-opts-community-user', 'data-dropdown-content': true, className: 'opts-action-dropdown radius no-arrow text-md', 'aria-hidden': 'true' },
                                 _react2.default.createElement(
                                     'li',
                                     null,
                                     _react2.default.createElement(
                                         'a',
                                         { href: '#', onClick: this.handleUnsubscribe },
-                                        'Abandonar canal ',
+                                        (0, _initApp.formatMessage)('community/leave_channel'),
+                                        ' ',
                                         _react2.default.createElement('i', { className: 'mdi mdi-account-off mdi-24 vcenter' })
                                     )
                                 )
@@ -130239,7 +130429,7 @@ var ButtonPublishing = function (_Component) {
                             _react2.default.createElement(
                                 'span',
                                 { className: 'gray-base-text text-md normal-text' },
-                                'Crea una publicaci\xF3n aqu\xED'
+                                (0, _initApp.formatMessage)('community/publish_button_msg')
                             )
                         )
                     )
@@ -130260,7 +130450,8 @@ ButtonPublishing.propTypes = {
     ownerData: _propTypes2.default.object.isRequired,
     hasChannel: _propTypes2.default.bool,
     channelUrl: _propTypes2.default.string,
-    channels: _propTypes2.default.array
+    channels: _propTypes2.default.array,
+    unsubscribeChannel: _propTypes2.default.func.isRequired
 };
 
 ButtonPublishing.defaultProps = {
@@ -130283,7 +130474,8 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch) {
 
 exports.default = (0, _reactRedux.connect)(mapStateToProps, mapDispatchToProps)(ButtonPublishing);
 
-},{"../../helpers/misc":561,"../../helpers/states":562,"../../stores/wall":587,"axios":52,"prop-types":252,"react":470,"react-redux":406,"react-router-dom":426,"redux":484}],543:[function(require,module,exports){
+},{"../../helpers/misc":563,"../../helpers/states":564,"../../init-app":565,"../../stores/wall":589,"axios":52,"prop-types":252,"react":470,"react-redux":406,"react-router-dom":426,"redux":484}],544:[function(require,module,exports){
+(function (global){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -130301,6 +130493,221 @@ var _react2 = _interopRequireDefault(_react);
 var _propTypes = require('prop-types');
 
 var _propTypes2 = _interopRequireDefault(_propTypes);
+
+var _reactRedux = require('react-redux');
+
+var _redux = require('redux');
+
+var _paginateThis = require('@orange-marmalade/paginate-this');
+
+var _wall = require('../../stores/wall');
+
+var _initApp = require('../../init-app');
+
+var _jquery = (typeof window !== "undefined" ? window['jQuery'] : typeof global !== "undefined" ? global['jQuery'] : null);
+
+var _jquery2 = _interopRequireDefault(_jquery);
+
+var _confirmWindow = require('../confirm-window');
+
+var _confirmWindow2 = _interopRequireDefault(_confirmWindow);
+
+function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
+
+function _objectWithoutProperties(obj, keys) { var target = {}; for (var i in obj) { if (keys.indexOf(i) >= 0) continue; if (!Object.prototype.hasOwnProperty.call(obj, i)) continue; target[i] = obj[i]; } return target; }
+
+function _classCallCheck(instance, Constructor) { if (!(instance instanceof Constructor)) { throw new TypeError("Cannot call a class as a function"); } }
+
+function _possibleConstructorReturn(self, call) { if (!self) { throw new ReferenceError("this hasn't been initialised - super() hasn't been called"); } return call && (typeof call === "object" || typeof call === "function") ? call : self; }
+
+function _inherits(subClass, superClass) { if (typeof superClass !== "function" && superClass !== null) { throw new TypeError("Super expression must either be null or a function, not " + typeof superClass); } subClass.prototype = Object.create(superClass && superClass.prototype, { constructor: { value: subClass, enumerable: false, writable: true, configurable: true } }); if (superClass) Object.setPrototypeOf ? Object.setPrototypeOf(subClass, superClass) : subClass.__proto__ = superClass; } // resources/assets/js/wall/entry-actions.js
+
+
+// app components
+
+
+var EntryActions = function (_Component) {
+    _inherits(EntryActions, _Component);
+
+    function EntryActions(props) {
+        _classCallCheck(this, EntryActions);
+
+        // initial state
+        var _this = _possibleConstructorReturn(this, (EntryActions.__proto__ || Object.getPrototypeOf(EntryActions)).call(this, props));
+
+        _this.state = {
+            confirmingDelete: false
+        };
+
+        // bind event handlers
+        _this.handleDelete = _this.handleDelete.bind(_this);
+        _this.confirmDelete = _this.confirmDelete.bind(_this);
+        _this.confirmClosed = _this.confirmClosed.bind(_this);
+        return _this;
+    }
+
+    _createClass(EntryActions, [{
+        key: 'componentDidMount',
+        value: function componentDidMount() {
+            if ({}.hasOwnProperty.call(_jquery2.default.fn, 'foundation')) {
+                (0, _jquery2.default)(document).foundation('dropdown', 'reflow');
+            }
+        }
+    }, {
+        key: 'componentWillUnmount',
+        value: function componentWillUnmount() {
+            if ({}.hasOwnProperty.call(_jquery2.default.fn, 'foundation')) {
+                (0, _jquery2.default)(this.nodeDrop).find('[data-dropdown]').foundation('dropdown', 'off');
+            }
+        }
+    }, {
+        key: 'handleDelete',
+        value: function handleDelete(e) {
+            e.preventDefault();
+
+            this.setState({ confirmingDelete: true });
+        }
+    }, {
+        key: 'confirmDelete',
+        value: function confirmDelete() {
+            var _props = this.props,
+                deleteEntry = _props.deleteEntry,
+                itemId = _props.itemId;
+
+
+            this.setState({ confirmingDelete: false });
+            deleteEntry(itemId);
+        }
+    }, {
+        key: 'confirmClosed',
+        value: function confirmClosed() {
+            this.setState({ confirmingDelete: false });
+        }
+    }, {
+        key: 'render',
+        value: function render() {
+            var _this2 = this;
+
+            var _props2 = this.props,
+                isRemoving = _props2.isRemoving,
+                itemId = _props2.itemId,
+                deleteEntry = _props2.deleteEntry,
+                props = _objectWithoutProperties(_props2, ['isRemoving', 'itemId', 'deleteEntry']);
+
+            return _react2.default.createElement(
+                'ul',
+                _extends({
+                    'data-dropdown-content': true,
+                    className: 'opts-action-dropdown radius no-arrow text-md',
+                    'aria-hidden': 'true',
+                    ref: function ref(node) {
+                        _this2.nodeDrop = node;
+                    }
+                }, props),
+                _react2.default.createElement(
+                    'li',
+                    null,
+                    _react2.default.createElement(
+                        'a',
+                        { href: '#', className: 'text-left' },
+                        _react2.default.createElement(
+                            'ul',
+                            { className: 'inline-list-grid align-center' },
+                            _react2.default.createElement(
+                                'li',
+                                null,
+                                (0, _initApp.formatMessage)('community/entry_actions/edit_entry')
+                            ),
+                            _react2.default.createElement(
+                                'li',
+                                { className: 'short-col' },
+                                _react2.default.createElement('i', { className: 'mdi mdi-pencil mdi-24 vcenter' })
+                            )
+                        )
+                    )
+                ),
+                _react2.default.createElement(
+                    'li',
+                    null,
+                    _react2.default.createElement(
+                        'a',
+                        { href: '#', className: 'text-left', onClick: this.handleDelete },
+                        _react2.default.createElement(
+                            'ul',
+                            { className: 'inline-list-grid align-center' },
+                            _react2.default.createElement(
+                                'li',
+                                null,
+                                (0, _initApp.formatMessage)('community/entry_actions/delete_entry')
+                            ),
+                            _react2.default.createElement(
+                                'li',
+                                { className: 'short-col' },
+                                _react2.default.createElement('i', { className: 'mdi mdi-delete-forever mdi-24 vcenter' })
+                            )
+                        )
+                    ),
+                    this.state.confirmingDelete && _react2.default.createElement(_confirmWindow2.default, {
+                        onConfirm: this.confirmDelete,
+                        onClosed: this.confirmClosed,
+                        className: 'xtiny',
+                        title: 'Eliminar publicaci\xF3n',
+                        render: function render() {
+                            return _react2.default.createElement(
+                                'span',
+                                null,
+                                '\xBFEliminar entrada?'
+                            );
+                        }
+                    })
+                )
+            );
+        }
+    }]);
+
+    return EntryActions;
+}(_react.Component);
+
+EntryActions.propTypes = {
+    id: _propTypes2.default.string.isRequired,
+    itemId: _propTypes2.default.oneOfType([_propTypes2.default.number, _propTypes2.default.string]).isRequired,
+    isRemoving: _propTypes2.default.bool,
+    deleteEntry: _propTypes2.default.func.isRequired
+};
+
+var mapStateToProps = function mapStateToProps(state, ownProps) {
+    return {
+        isRemoving: (0, _paginateThis.isRemoving)(state, _wall.LIST_ID, ownProps.itemId)
+    };
+};
+
+var mapDispatchToProps = function mapDispatchToProps(dispatch) {
+    return (0, _redux.bindActionCreators)({ deleteEntry: _wall.actionCreators.deleteEntry }, dispatch);
+};
+
+exports.default = (0, _reactRedux.connect)(mapStateToProps, mapDispatchToProps)(EntryActions);
+
+}).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
+},{"../../init-app":565,"../../stores/wall":589,"../confirm-window":508,"@orange-marmalade/paginate-this":33,"prop-types":252,"react":470,"react-redux":406,"redux":484}],545:[function(require,module,exports){
+'use strict';
+
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+
+var _extends = Object.assign || function (target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i]; for (var key in source) { if (Object.prototype.hasOwnProperty.call(source, key)) { target[key] = source[key]; } } } return target; };
+
+var _createClass = function () { function defineProperties(target, props) { for (var i = 0; i < props.length; i++) { var descriptor = props[i]; descriptor.enumerable = descriptor.enumerable || false; descriptor.configurable = true; if ("value" in descriptor) descriptor.writable = true; Object.defineProperty(target, descriptor.key, descriptor); } } return function (Constructor, protoProps, staticProps) { if (protoProps) defineProperties(Constructor.prototype, protoProps); if (staticProps) defineProperties(Constructor, staticProps); return Constructor; }; }();
+
+var _react = require('react');
+
+var _react2 = _interopRequireDefault(_react);
+
+var _propTypes = require('prop-types');
+
+var _propTypes2 = _interopRequireDefault(_propTypes);
+
+var _reactRedux = require('react-redux');
 
 var _paginateThis = require('@orange-marmalade/paginate-this');
 
@@ -130335,6 +130742,10 @@ var _forumEntry2 = _interopRequireDefault(_forumEntry);
 var _discussionList = require('../discussion/discussion-list');
 
 var _discussionList2 = _interopRequireDefault(_discussionList);
+
+var _entryActions = require('./entry-actions');
+
+var _entryActions2 = _interopRequireDefault(_entryActions);
 
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
@@ -130410,7 +130821,10 @@ var Entry = function (_Component) {
         value: function render() {
             var _this2 = this;
 
-            var record = this.props.record;
+            var _props = this.props,
+                record = _props.record,
+                itemId = _props.itemId,
+                ownerData = _props.ownerData;
 
             var listIdDiscussionNamed = _discussion.LIST_ID + '_' + (0, _discussion.namedDiscussion)(record.codigoModulo) + '_' + record.codigoRecursoModulo;
             var passData = {
@@ -130429,7 +130843,17 @@ var Entry = function (_Component) {
                         contentRef: function contentRef(node) {
                             _this2.nodeTxt = node;
                         }
-                    }))
+                    })),
+                    ownerData.codigoUsuario === record.codigoUsuario ? _react2.default.createElement(
+                        'div',
+                        null,
+                        _react2.default.createElement(
+                            'a',
+                            { className: 'action-hover-circle icon-21', 'data-dropdown': 'drop-entry-actions-' + record.cod, 'aria-controls': 'drop-entry-actions-' + record.cod, 'aria-expanded': false, 'data-options': 'is_hover:false', style: styles.actionActions },
+                            _react2.default.createElement('i', { className: 'mdi mdi-dots-vertical' })
+                        ),
+                        _react2.default.createElement(_entryActions2.default, { id: 'drop-entry-actions-' + record.cod, itemId: itemId })
+                    ) : null
                 ),
                 _react2.default.createElement(
                     'div',
@@ -130472,6 +130896,14 @@ var Entry = function (_Component) {
     return Entry;
 }(_react.Component);
 
+var styles = {
+    'actionActions': {
+        position: 'absolute',
+        top: '20px',
+        right: '20px'
+    }
+};
+
 Entry.propTypes = {
     listId: _propTypes2.default.string.isRequired,
     record: _propTypes2.default.object.isRequired,
@@ -130486,9 +130918,15 @@ Entry.defaultProps = {
     removing: false
 };
 
-exports.default = _paginateThis.decorators.withRecordProps(Entry);
+var mapStateToProps = function mapStateToProps(state) {
+    return {
+        ownerData: state.session.user
+    };
+};
 
-},{"../../helpers/misc":561,"../../helpers/states":562,"../../stores/discussion":576,"../discussion/discussion-list":524,"./article-entry":541,"./event-entry":544,"./forum-entry":553,"./post-entry":554,"./user-entry-top":556,"@orange-marmalade/paginate-this":33,"prop-types":252,"react":470}],544:[function(require,module,exports){
+exports.default = (0, _reactRedux.connect)(mapStateToProps)(_paginateThis.decorators.withRecordProps(Entry));
+
+},{"../../helpers/misc":563,"../../helpers/states":564,"../../stores/discussion":578,"../discussion/discussion-list":525,"./article-entry":542,"./entry-actions":544,"./event-entry":546,"./forum-entry":555,"./post-entry":556,"./user-entry-top":558,"@orange-marmalade/paginate-this":33,"prop-types":252,"react":470,"react-redux":406}],546:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -130580,7 +131018,7 @@ var EventEntry = function EventEntry(_ref) {
 
 exports.default = EventEntry;
 
-},{"../../helpers/laroute":560,"../../helpers/misc":561,"moment":236,"react":470}],545:[function(require,module,exports){
+},{"../../helpers/laroute":562,"../../helpers/misc":563,"moment":236,"react":470}],547:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -130658,7 +131096,7 @@ var ChoosePublishing = function ChoosePublishing(_ref) {
 // app components
 exports.default = ChoosePublishing;
 
-},{"../../containers/item-check-link":511,"prop-types":252,"react":470,"react-router-dom":426}],546:[function(require,module,exports){
+},{"../../containers/item-check-link":512,"prop-types":252,"react":470,"react-router-dom":426}],548:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -130768,7 +131206,7 @@ var FilterContent = function FilterContent(_ref) {
 
 exports.default = FilterContent;
 
-},{"../../../helpers/states":562,"../../containers/filter-data":509,"react":470}],547:[function(require,module,exports){
+},{"../../../helpers/states":564,"../../containers/filter-data":510,"react":470}],549:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -131069,7 +131507,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch) {
 
 exports.default = (0, _reactRedux.connect)(mapStateToProps, mapDispatchToProps)(FormEvent);
 
-},{"../../../helpers/laroute":560,"../../../helpers/misc":561,"../../../stores/wall":587,"../../simple-editor":533,"./form-publish":550,"prop-types":252,"react":470,"react-no-ssr":396,"react-redux":406,"redux":484}],548:[function(require,module,exports){
+},{"../../../helpers/laroute":562,"../../../helpers/misc":563,"../../../stores/wall":589,"../../simple-editor":534,"./form-publish":552,"prop-types":252,"react":470,"react-no-ssr":396,"react-redux":406,"redux":484}],550:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -131318,7 +131756,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch) {
 
 exports.default = (0, _reactRedux.connect)(mapStateToProps, mapDispatchToProps)(FormForum);
 
-},{"../../../helpers/laroute":560,"../../../helpers/misc":561,"../../../stores/wall":587,"../../containers/tags-autosuggest":513,"../../simple-editor":533,"./form-publish":550,"prop-types":252,"react":470,"react-no-ssr":396,"react-redux":406,"redux":484}],549:[function(require,module,exports){
+},{"../../../helpers/laroute":562,"../../../helpers/misc":563,"../../../stores/wall":589,"../../containers/tags-autosuggest":514,"../../simple-editor":534,"./form-publish":552,"prop-types":252,"react":470,"react-no-ssr":396,"react-redux":406,"redux":484}],551:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -131510,7 +131948,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch) {
 
 exports.default = (0, _reactRedux.connect)(mapStateToProps, mapDispatchToProps)(FormPost);
 
-},{"../../../helpers/misc":561,"../../../stores/wall":587,"./form-publish":550,"prop-types":252,"react":470,"react-redux":406,"redux":484}],550:[function(require,module,exports){
+},{"../../../helpers/misc":563,"../../../stores/wall":589,"./form-publish":552,"prop-types":252,"react":470,"react-redux":406,"redux":484}],552:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -131792,7 +132230,7 @@ FormPublish.contextTypes = {
 exports.default = FormPublish;
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../../../init-app":563,"../../containers/form":510,"./top-form-publish":552,"prop-types":252,"react":470}],551:[function(require,module,exports){
+},{"../../../init-app":565,"../../containers/form":511,"./top-form-publish":554,"prop-types":252,"react":470}],553:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -131937,7 +132375,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch) {
 
 exports.default = (0, _reactRedux.connect)(mapStateToProps, mapDispatchToProps)(FormSubscribeChannel);
 
-},{"../../../helpers/misc":561,"../../../stores/wall":587,"../../containers/form":510,"prop-types":252,"react":470,"react-redux":406,"redux":484}],552:[function(require,module,exports){
+},{"../../../helpers/misc":563,"../../../stores/wall":589,"../../containers/form":511,"prop-types":252,"react":470,"react-redux":406,"redux":484}],554:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -132093,7 +132531,7 @@ var styles = {
 exports.default = (0, _reactRedux.connect)(mapStateToProps)(TopFormPublish);
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../../../helpers/misc":561,"prop-types":252,"react":470,"react-redux":406}],553:[function(require,module,exports){
+},{"../../../helpers/misc":563,"prop-types":252,"react":470,"react-redux":406}],555:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -132177,7 +132615,7 @@ var ForumEntry = function ForumEntry(_ref) {
 
 exports.default = ForumEntry;
 
-},{"../../helpers/laroute":560,"../../helpers/misc":561,"react":470}],554:[function(require,module,exports){
+},{"../../helpers/laroute":562,"../../helpers/misc":563,"react":470}],556:[function(require,module,exports){
 "use strict";
 
 Object.defineProperty(exports, "__esModule", {
@@ -132216,7 +132654,7 @@ var PostEntry = function PostEntry(_ref) {
 
 exports.default = PostEntry;
 
-},{"react":470}],555:[function(require,module,exports){
+},{"react":470}],557:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -132395,7 +132833,7 @@ var mapStateToProps = function mapStateToProps(state) {
 
 exports.default = (0, _reactRedux.connect)(mapStateToProps)(Publishing);
 
-},{"./button-publishing":542,"./form/choose-publishing":545,"./form/form-event":547,"./form/form-forum":548,"./form/form-post":549,"./form/form-subscribe-channel":551,"prop-types":252,"react":470,"react-redux":406,"react-router-dom":426}],556:[function(require,module,exports){
+},{"./button-publishing":543,"./form/choose-publishing":547,"./form/form-event":549,"./form/form-forum":550,"./form/form-post":551,"./form/form-subscribe-channel":553,"prop-types":252,"react":470,"react-redux":406,"react-router-dom":426}],558:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -132499,7 +132937,7 @@ UserEntryTop.defaultProps = {
 
 exports.default = UserEntryTop;
 
-},{"../../helpers/misc":561,"../../helpers/states":562,"../account-dropdown":506,"prop-types":252,"react":470}],557:[function(require,module,exports){
+},{"../../helpers/misc":563,"../../helpers/states":564,"../account-dropdown":506,"prop-types":252,"react":470}],559:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -132677,7 +133115,7 @@ var WallEntries = function (_Component) {
                 shouldUpdate = _props3.shouldUpdate;
 
 
-            return !!(results !== nextProps.results || isLoading !== nextProps.isLoading || isAdding !== nextProps.isAdding);
+            return !!(!(0, _lodash.isEqual)(results, nextProps.results) || isLoading !== nextProps.isLoading || isAdding !== nextProps.isAdding);
         }
     }, {
         key: 'passChannelPrivacity',
@@ -132772,13 +133210,13 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch, ownProps) {
 
 exports.default = (0, _reactRouterDom.withRouter)((0, _reactRedux.connect)(mapStateToProps, mapDispatchToProps)(_paginateThis.decorators.tabulate(WallEntries)));
 
-},{"../../helpers/states":562,"../../init-app":563,"../../stores/paginator":583,"../../stores/wall":587,"../load-more-bound":526,"../no-results":527,"../preload":532,"./entry":543,"./publishing":555,"@orange-marmalade/paginate-this":33,"lodash":234,"prop-types":252,"react":470,"react-no-ssr":396,"react-redux":406,"react-router-dom":426,"redux":484}],558:[function(require,module,exports){
+},{"../../helpers/states":564,"../../init-app":565,"../../stores/paginator":585,"../../stores/wall":589,"../load-more-bound":527,"../no-results":528,"../preload":533,"./entry":545,"./publishing":557,"@orange-marmalade/paginate-this":33,"lodash":234,"prop-types":252,"react":470,"react-no-ssr":396,"react-redux":406,"react-router-dom":426,"redux":484}],560:[function(require,module,exports){
 module.exports={"DOMDocument":{"Shape":[{"charid":"1","path":[{"color":"#e6e6e6","colorOpacity":"1","d":"M 17.75 129.3l0 21l113.45 0l0 -21l-113.45 0","pathType":"Fill","stroke":"none"},{"color":"#e6e6e6","colorOpacity":"1","d":"M 18.25 165.8l0 9l128.45 0l0 -9l-128.45 0","pathType":"Fill","stroke":"none"},{"color":"#e6e6e6","colorOpacity":"1","d":"M 90.2 90.55q12.55 -12.55 12.55 -30.2q0 -17.6 -12.55 -30.15q-12.55 -12.55 -30.15 -12.55q-17.6 0 -30.15 12.55q-12.55 12.55 -12.55 30.15q0 17.6 12.55 30.2q12.55 12.55 30.15 12.55q17.6 0 30.15 -12.55","pathType":"Fill","stroke":"none"},{"color":"#e6e6e6","colorOpacity":"1","d":"M 315.65 101.8l0 -8.5l-195.95 0l0 8.5l195.95 0","pathType":"Fill","stroke":"none"},{"color":"#e6e6e6","colorOpacity":"1","d":"M 462.85 170.85q0 -3.25 -2.3 -5.55q-2.25 -2.3 -5.5 -2.3q-3.25 0 -5.55 2.3q-2.3 2.3 -2.3 5.55q0 3.25 2.3 5.5q2.3 2.3 5.55 2.3q3.25 0 5.5 -2.3q2.3 -2.25 2.3 -5.5","pathType":"Fill","stroke":"none"},{"color":"#e6e6e6","colorOpacity":"1","d":"M 482.3 165.8l-15.1 0l0 9l15.1 0l0 -9","pathType":"Fill","stroke":"none"},{"color":"#e6e6e6","colorOpacity":"1","d":"M 474.2 32.8l0 -14l-355 0l0 14l355 0","pathType":"Fill","stroke":"none"},{"color":"#e6e6e6","colorOpacity":"1","d":"M 563.55 170.85q0 -4.75 -3.35 -8.15q-3.4 -3.35 -8.15 -3.35q-4.75 0 -8.15 3.35q-3.35 3.4 -3.35 8.15q0 4.75 3.35 8.15q3.4 3.35 8.15 3.35q4.75 0 8.15 -3.35q3.35 -3.4 3.35 -8.15","pathType":"Fill","stroke":"none"},{"color":"#e6e6e6","colorOpacity":"1","d":"M 516.85 165.8l0 9l15.15 0l0 -9l-15.15 0","pathType":"Fill","stroke":"none"},{"color":"#e6e6e6","colorOpacity":"1","d":"M 512.85 170.85q0 -3.25 -2.3 -5.55q-2.25 -2.3 -5.5 -2.3q-3.25 0 -5.55 2.3q-2.3 2.3 -2.3 5.55q0 3.25 2.3 5.5q2.3 2.3 5.55 2.3q3.25 0 5.5 -2.3q2.3 -2.25 2.3 -5.5","pathType":"Fill","stroke":"none"},{"color":"#e6e6e6","colorOpacity":"1","d":"M 546.2 62.8l0 -8.5l-426.5 0l0 8.5l426.5 0","pathType":"Fill","stroke":"none"},{"color":"#e6e6e6","colorOpacity":"1","d":"M 546.2 82.3l0 -8.5l-426.5 0l0 8.5l426.5 0","pathType":"Fill","stroke":"none"}]},{"charid":"3","path":[{"linearGradient":{"x1":"-727.037","y1":"1045.8","x2":"1306.938","y2":"1045.8","spreadMethod":"pad","stop":[{"offset":"0","stopColor":"#e6e6e6","stopOpacity":"1"},{"offset":"25.882","stopColor":"#e6e6e6","stopOpacity":"1"},{"offset":"38.039","stopColor":"#f2f2f2","stopOpacity":"1"},{"offset":"49.804","stopColor":"#ffffff","stopOpacity":"1"},{"offset":"61.961","stopColor":"#f2f2f2","stopOpacity":"1"},{"offset":"74.118","stopColor":"#e6e6e6","stopOpacity":"1"},{"offset":"100","stopColor":"#e6e6e6","stopOpacity":"1"}]},"d":"M 1306.95 1146.15l0 -200.7l-2033.95 0l0 200.7l2033.95 0","pathType":"Fill","stroke":"none"}]},{"charid":"7","path":[{"color":"#f7f7f7","colorOpacity":"1","d":"M 1.2 764.35q-1.2 1.15 -1.2 2.8l0 195.2q0 1.65 1.2 2.85q1.15 1.15 2.8 1.15l571.95 0q1.65 0 2.85 -1.15q1.15 -1.2 1.15 -2.85l0 -195.2q0 -1.65 -1.15 -2.8q-1.2 -1.2 -2.85 -1.2l-571.95 0q-1.65 0 -2.8 1.2","pathType":"Fill","stroke":"none"}]}],"Bitmaps":[],"Sounds":[],"Text":[],"Timeline":[{"charid":"9","frameCount":"19","Frame":[{"num":"0","Command":[{"cmdType":"Place","charid":"3","objectId":"1","placeAfter":"0","transformMatrix":"1,0,0,1,-290,-1045.8"}]}]},{"charid":"10","frameCount":"1","Frame":[{"num":"0","Command":[{"cmdType":"Place","charid":"3","objectId":"1","placeAfter":"0","transformMatrix":"1,0,0,1,-289.95,-1045.8"}]}]},{"frameCount":"20","Frame":[{"num":"0","Command":[{"cmdType":"Place","charid":"1","objectId":"1","placeAfter":"0","transformMatrix":"1,0,0,1,-0.45,-0.05"},{"cmdType":"Place","charid":"9","objectId":"2","placeAfter":"1","transformMatrix":"1,0,0,1,-436.95,100"},{"cmdType":"UpdateColorTransform","objectId":"2","colorMatrix":"1,0,1,0,1,0,1,0,"},{"cmdType":"Place","charid":"7","objectId":"3","placeAfter":"2","transformMatrix":"1,0,0,0.984,0.05,-751.15"},{"cmdType":"UpdateMask","objectId":"1","maskTill":"2"}]},{"num":"1","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,-360.45,100"}]},{"num":"2","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,-283.9,100"}]},{"num":"3","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,-207.4,100"}]},{"num":"4","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,-130.85,100"}]},{"num":"5","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,-54.35,100"}]},{"num":"6","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,22.2,100"}]},{"num":"7","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,98.7,100"}]},{"num":"8","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,175.2,100"}]},{"num":"9","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,251.75,100"}]},{"num":"10","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,328.25,100"}]},{"num":"11","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,404.8,100"}]},{"num":"12","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,481.3,100"}]},{"num":"13","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,557.8,100"}]},{"num":"14","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,634.35,100"}]},{"num":"15","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,710.85,100"}]},{"num":"16","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,787.4,100"}]},{"num":"17","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,863.9,100"}]},{"num":"18","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,940.45,100"}]},{"num":"19","Command":[{"cmdType":"Remove","objectId":"2"},{"cmdType":"Place","charid":"10","objectId":"4","placeAfter":"1","transformMatrix":"1,0,0,1,1016.95,100"},{"cmdType":"UpdateColorTransform","objectId":"4","colorMatrix":"1,0,1,0,1,0,1,0,"},{"cmdType":"UpdateZOrder","objectId":"3","placeAfter":"4"},{"cmdType":"UpdateMask","objectId":"1","maskTill":"4"}]}]}]}}
 
-},{}],559:[function(require,module,exports){
+},{}],561:[function(require,module,exports){
 module.exports={"DOMDocument":{"Shape":[{"charid":"1","path":[{"color":"#f2f2f2","colorOpacity":"1","d":"M 184.4 89.4l0 -8.1l-166.1 0l0 8.1l166.1 0","pathType":"Fill","stroke":"none"},{"color":"#f2f2f2","colorOpacity":"1","d":"M 261.7 73.85l0 -11.7l-243.4 0l0 11.7l243.4 0","pathType":"Fill","stroke":"none"}]},{"charid":"3","path":[{"linearGradient":{"x1":"579.913","y1":"99.65","x2":"1794.188","y2":"99.65","spreadMethod":"pad","stop":[{"offset":"0","stopColor":"#e6e6e6","stopOpacity":"1"},{"offset":"25.882","stopColor":"#e6e6e6","stopOpacity":"1"},{"offset":"38.039","stopColor":"#f2f2f2","stopOpacity":"1"},{"offset":"49.804","stopColor":"#fbfbfb","stopOpacity":"1"},{"offset":"61.961","stopColor":"#f2f2f2","stopOpacity":"1"},{"offset":"74.118","stopColor":"#e6e6e6","stopOpacity":"1"},{"offset":"100","stopColor":"#e6e6e6","stopOpacity":"1"}]},"d":"M 1794.2 -0.7l-1214.25 0l0 200.7l1214.25 0l0 -200.7","pathType":"Fill","stroke":"none"}]}],"Bitmaps":[],"Sounds":[],"Text":[],"Timeline":[{"charid":"7","frameCount":"19","Frame":[{"num":"0","Command":[{"cmdType":"Place","charid":"3","objectId":"1","placeAfter":"0","transformMatrix":"1.467,0,0,1,-1741.15,-99.65"}]}]},{"charid":"8","frameCount":"1","Frame":[{"num":"0","Command":[{"cmdType":"Place","charid":"3","objectId":"1","placeAfter":"0","transformMatrix":"1.467,0,0,1,-1741.15,-99.65"}]}]},{"frameCount":"20","Frame":[{"num":"0","Command":[{"cmdType":"Place","charid":"1","objectId":"1","placeAfter":"0","transformMatrix":"1,0,0,1,0,-50.75"},{"cmdType":"Place","charid":"7","objectId":"2","placeAfter":"1","transformMatrix":"1,0,0,1,-610.5,25"},{"cmdType":"UpdateColorTransform","objectId":"2","colorMatrix":"1,0,1,0,1,0,1,0,"},{"cmdType":"UpdateMask","objectId":"1","maskTill":"2"}]},{"num":"1","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,-531.5,25"}]},{"num":"2","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,-452.5,25"}]},{"num":"3","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,-373.5,25"}]},{"num":"4","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,-294.5,25"}]},{"num":"5","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,-215.5,25"}]},{"num":"6","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,-136.5,25"}]},{"num":"7","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,-57.5,25"}]},{"num":"8","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,21.5,25"}]},{"num":"9","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,100.5,25"}]},{"num":"10","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,179.5,25"}]},{"num":"11","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,258.5,25"}]},{"num":"12","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,337.5,25"}]},{"num":"13","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,416.5,25"}]},{"num":"14","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,495.5,25"}]},{"num":"15","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,574.5,25"}]},{"num":"16","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,653.5,25"}]},{"num":"17","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,732.5,25"}]},{"num":"18","Command":[{"cmdType":"Move","objectId":"2","transformMatrix":"1,0,0,1,811.5,25"}]},{"num":"19","Command":[{"cmdType":"Remove","objectId":"2"},{"cmdType":"Place","charid":"8","objectId":"3","placeAfter":"1","transformMatrix":"1,0,0,1,890.5,25"},{"cmdType":"UpdateColorTransform","objectId":"3","colorMatrix":"1,0,1,0,1,0,1,0,"},{"cmdType":"UpdateMask","objectId":"1","maskTill":"3"}]}]}]}}
 
-},{}],560:[function(require,module,exports){
+},{}],562:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -132974,7 +133412,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     }
 }).call(undefined);
 
-},{}],561:[function(require,module,exports){
+},{}],563:[function(require,module,exports){
 (function (process,global){
 'use strict';
 
@@ -134493,7 +134931,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 });
 
 }).call(this,require('_process'),typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"_process":247}],562:[function(require,module,exports){
+},{"_process":247}],564:[function(require,module,exports){
 'use strict';
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -134780,7 +135218,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     }
 }).call(undefined);
 
-},{}],563:[function(require,module,exports){
+},{}],565:[function(require,module,exports){
 (function (process,global){
 'use strict';
 
@@ -135815,7 +136253,7 @@ var loadSVGItemAnimation = module.exports.loadSVGItemAnimation = function () {
 };
 
 }).call(this,require('_process'),typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../../lang/es/messages.json":596,"../libs/inputmask/dist/inputmask/inputmask.extensions.js":591,"../libs/inputmask/dist/inputmask/inputmask.numeric.extensions.js":593,"../libs/inputmask/dist/inputmask/inputmask.phone.extensions.js":594,"../libs/inputmask/dist/inputmask/jquery.inputmask.js":595,"./animated":504,"./helpers/entry-shape-preloader.json":558,"./helpers/item-shape-preloader.json":559,"./helpers/misc":561,"_process":247,"cldr-data/supplemental/likelySubtags.json":91,"cldr-data/supplemental/ordinals.json":92,"cldr-data/supplemental/plurals.json":93,"globalize/dist/globalize":193,"globalize/dist/globalize/message":196,"globalize/dist/globalize/plural":198,"moment":236,"moment/locale/es.js":235,"path":246,"select2":489,"select2/dist/js/i18n/es.js":488,"snapsvg":491,"underscore":497,"wnumb":501}],564:[function(require,module,exports){
+},{"../../lang/es/messages.json":598,"../libs/inputmask/dist/inputmask/inputmask.extensions.js":593,"../libs/inputmask/dist/inputmask/inputmask.numeric.extensions.js":595,"../libs/inputmask/dist/inputmask/inputmask.phone.extensions.js":596,"../libs/inputmask/dist/inputmask/jquery.inputmask.js":597,"./animated":504,"./helpers/entry-shape-preloader.json":560,"./helpers/item-shape-preloader.json":561,"./helpers/misc":563,"_process":247,"cldr-data/supplemental/likelySubtags.json":91,"cldr-data/supplemental/ordinals.json":92,"cldr-data/supplemental/plurals.json":93,"globalize/dist/globalize":193,"globalize/dist/globalize/message":196,"globalize/dist/globalize/plural":198,"moment":236,"moment/locale/es.js":235,"path":246,"select2":489,"select2/dist/js/i18n/es.js":488,"snapsvg":491,"underscore":497,"wnumb":501}],566:[function(require,module,exports){
 (function (process){
 'use strict';
 
@@ -135830,6 +136268,7 @@ var _extends = Object.assign || function (target) { for (var i = 1; i < argument
 
 exports.fetchCreator = fetchCreator;
 exports.storeCreator = storeCreator;
+exports.deleteCreator = deleteCreator;
 
 var _humps = require('humps');
 
@@ -135888,7 +136327,6 @@ var callApi = function callApi(_ref) {
     return httpApi(fullUrl, setConfig).then(function (_ref2) {
         var json = _ref2.data;
 
-
         var camelizedJson = (0, _humps.camelizeKeys)(json);
 
         return camelizedJson; //normalize(camelizedJson, schema);
@@ -135943,6 +136381,31 @@ function storeCreator(types, endpoint) {
             data: restData,
             meta: {
                 method: 'post',
+                csrftoken: csrftoken
+            }
+        });
+    };
+}
+/**
+ * creator to delete item to the server
+ * @param types { Array }
+ * @param endpoint { Function|String }
+ * @return bound action creator
+ */
+function deleteCreator(types, endpoint) {
+    return function () {
+        var params = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {};
+        var data = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
+
+        var csrftoken = data.csrftoken,
+            restData = _objectWithoutProperties(data, ['csrftoken']);
+
+        return _defineProperty({}, CALL_API, {
+            types: types,
+            endpoint: typeof endpoint === 'function' ? endpoint(params) : endpoint,
+            data: restData,
+            meta: {
+                method: 'delete',
                 csrftoken: csrftoken
             }
         });
@@ -136041,7 +136504,7 @@ exports.default = function (store) {
 };
 
 }).call(this,require('_process'))
-},{"_process":247,"axios":52,"humps":216}],565:[function(require,module,exports){
+},{"_process":247,"axios":52,"humps":216}],567:[function(require,module,exports){
 "use strict";
 
 Object.defineProperty(exports, "__esModule", {
@@ -136063,7 +136526,7 @@ var IndexPage = function IndexPage() {
 }; // resources/assets/js/pages/indexpage.js
 exports.default = IndexPage;
 
-},{"react":470}],566:[function(require,module,exports){
+},{"react":470}],568:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -136117,7 +136580,7 @@ var mapStateToProps = function mapStateToProps(state) {
 
 exports.default = (0, _reactRedux.connect)(mapStateToProps)(Layout);
 
-},{"../components/alertbox.js":507,"qs":255,"react":470,"react-redux":406,"react-router-config":412}],567:[function(require,module,exports){
+},{"../components/alertbox.js":507,"qs":255,"react":470,"react-redux":406,"react-router-config":412}],569:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -136164,7 +136627,7 @@ var Messaging = function Messaging() {
 
 exports.default = Messaging;
 
-},{"react":470,"react-no-ssr":396,"react-router-dom":426}],568:[function(require,module,exports){
+},{"react":470,"react-no-ssr":396,"react-router-dom":426}],570:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -136215,7 +136678,7 @@ var NotFound = function NotFound() {
 
 exports.default = NotFound;
 
-},{"react":470,"react-router-dom":426}],569:[function(require,module,exports){
+},{"react":470,"react-router-dom":426}],571:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -136286,7 +136749,7 @@ var Payment = function Payment(props) {
 
 exports.default = Payment;
 
-},{"../components/payment/form/payment-form":529,"../components/payment/payment-detail":531,"react":470}],570:[function(require,module,exports){
+},{"../components/payment/form/payment-form":530,"../components/payment/payment-detail":532,"react":470}],572:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -136389,7 +136852,7 @@ var Wall = function Wall(props) {
 // resources/assets/js/pages/wall.js
 exports.default = Wall;
 
-},{"../components/static/active-account":534,"../components/static/articles-section":535,"../components/static/channels-filter":536,"../components/static/courses-section":537,"../components/static/events-section":538,"../components/static/forum-section":539,"../components/static/profile-completed-info":540,"../components/wall/form/filter-content":546,"../components/wall/wall-entries":557,"../stores/article":572,"../stores/course":574,"../stores/event":578,"../stores/forum":580,"../stores/wall":587,"react":470}],571:[function(require,module,exports){
+},{"../components/static/active-account":535,"../components/static/articles-section":536,"../components/static/channels-filter":537,"../components/static/courses-section":538,"../components/static/events-section":539,"../components/static/forum-section":540,"../components/static/profile-completed-info":541,"../components/wall/form/filter-content":548,"../components/wall/wall-entries":559,"../stores/article":574,"../stores/course":576,"../stores/event":580,"../stores/forum":582,"../stores/wall":589,"react":470}],573:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -136449,7 +136912,7 @@ var routes = [{ component: _layout2.default,
 
 exports.default = routes;
 
-},{"../pages/indexpage":565,"../pages/layout":566,"../pages/messaging":567,"../pages/notfound":568,"../pages/payment":569,"../pages/wall":570}],572:[function(require,module,exports){
+},{"../pages/indexpage":567,"../pages/layout":568,"../pages/messaging":569,"../pages/notfound":570,"../pages/payment":571,"../pages/wall":572}],574:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -136562,7 +137025,7 @@ var recipeShallowArticles = exports.recipeShallowArticles = (0, _paginator2.defa
         // }
     } });
 
-},{"../helpers/laroute.js":560,"../middleware/api":564,"./paginator":583}],573:[function(require,module,exports){
+},{"../helpers/laroute.js":562,"../middleware/api":566,"./paginator":585}],575:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -136603,7 +137066,7 @@ function reducer() {
     return state;
 }
 
-},{"normalizr":237}],574:[function(require,module,exports){
+},{"normalizr":237}],576:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -136716,7 +137179,7 @@ var recipeShallowCourse = exports.recipeShallowCourse = (0, _paginator2.default)
         // }
     } });
 
-},{"../helpers/laroute.js":560,"../middleware/api":564,"./paginator":583}],575:[function(require,module,exports){
+},{"../helpers/laroute.js":562,"../middleware/api":566,"./paginator":585}],577:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -136888,7 +137351,7 @@ function discussionCommentFactory() {
     }));
 }
 
-},{"../helpers/laroute.js":560,"../helpers/states":562,"./discussion":576,"./paginator":583,"./store":586,"redux":484}],576:[function(require,module,exports){
+},{"../helpers/laroute.js":562,"../helpers/states":564,"./discussion":578,"./paginator":585,"./store":588,"redux":484}],578:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -137096,7 +137559,7 @@ function discussionFactory() {
     }));
 }
 
-},{"../helpers/laroute.js":560,"../helpers/states":562,"./discussion-comment":575,"./paginator":583,"./store":586,"@orange-marmalade/paginate-this":33,"redux":484}],577:[function(require,module,exports){
+},{"../helpers/laroute.js":562,"../helpers/states":564,"./discussion-comment":577,"./paginator":585,"./store":588,"@orange-marmalade/paginate-this":33,"redux":484}],579:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -137115,7 +137578,7 @@ var initialState = {
 };
 
 // action types
-var types = exports.types = {
+var actionTypes = exports.actionTypes = {
 	'SET_ERROR_MESSAGE': '@@error/SET_ERROR_MESSAGE'
 };
 
@@ -137123,7 +137586,7 @@ var types = exports.types = {
 var actionCreators = exports.actionCreators = {
 	errorMessage: function errorMessage(error) {
 		return {
-			type: types.SET_ERROR_MESSAGE,
+			type: actionTypes.SET_ERROR_MESSAGE,
 			payload: error,
 			error: true
 		};
@@ -137152,14 +137615,14 @@ function reducer() {
 
 
 	switch (type) {
-		case types.SET_ERROR_MESSAGE:
+		case actionTypes.SET_ERROR_MESSAGE:
 			return _extends({}, state, payload, { showAlert: true });
 		default:
 			return state;
 	}
 }
 
-},{}],578:[function(require,module,exports){
+},{}],580:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -137295,7 +137758,7 @@ function reducer() {
     return state;
 };
 
-},{"../helpers/laroute.js":560,"../middleware/api":564,"./paginator":583}],579:[function(require,module,exports){
+},{"../helpers/laroute.js":562,"../middleware/api":566,"./paginator":585}],581:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -137339,7 +137802,7 @@ function reducer() {
 	}
 }
 
-},{}],580:[function(require,module,exports){
+},{}],582:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -137474,7 +137937,7 @@ function reducer() {
     return state;
 };
 
-},{"../helpers/laroute.js":560,"../middleware/api":564,"./paginator":583}],581:[function(require,module,exports){
+},{"../helpers/laroute.js":562,"../middleware/api":566,"./paginator":585}],583:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -137618,7 +138081,7 @@ Object.defineProperty(exports, 'discussionComment', {
 
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
-},{"./article":572,"./channel":573,"./course":574,"./discussion":576,"./discussion-comment":575,"./error-message":577,"./event":578,"./form":579,"./forum":580,"./messaging":582,"./payment":584,"./session":585,"./wall":587}],582:[function(require,module,exports){
+},{"./article":574,"./channel":575,"./course":576,"./discussion":578,"./discussion-comment":577,"./error-message":579,"./event":580,"./form":581,"./forum":582,"./messaging":584,"./payment":586,"./session":587,"./wall":589}],584:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -137643,7 +138106,7 @@ function reducer() {
 	}
 }
 
-},{}],583:[function(require,module,exports){
+},{}],585:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -137798,9 +138261,9 @@ function actionCreators(config) {
                 return dispatch(pageActions.setFilters(states));
             };
         },
-        // ---------------------------------------
+        // ----------------------------------------
         // dispatcher actions customize for the app
-        // ---------------------------------------
+        // ----------------------------------------
         loadEntries: function loadEntries(pageInfo) {
             return function (dispatch, getState) {
                 var _listConfig2 = (0, _stateManagement.listConfig)(listId),
@@ -137942,7 +138405,7 @@ function createPaginator(config) {
     });
 }
 
-},{"../middleware/api":564,"@orange-marmalade/paginate-this":33,"@orange-marmalade/paginate-this/dist/lib/stateManagement":38,"immutable":217}],584:[function(require,module,exports){
+},{"../middleware/api":566,"@orange-marmalade/paginate-this":33,"@orange-marmalade/paginate-this/dist/lib/stateManagement":38,"immutable":217}],586:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -138116,7 +138579,7 @@ function reducer() {
 }
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../helpers/laroute.js":560,"../helpers/misc":561,"./error-message":577,"globalize":201,"isomorphic-fetch":220,"lodash":234,"qs":255}],585:[function(require,module,exports){
+},{"../helpers/laroute.js":562,"../helpers/misc":563,"./error-message":579,"globalize":201,"isomorphic-fetch":220,"lodash":234,"qs":255}],587:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -138183,7 +138646,7 @@ function reducer() {
     }
 }
 
-},{"./wall":587}],586:[function(require,module,exports){
+},{"./wall":589}],588:[function(require,module,exports){
 (function (process){
 'use strict';
 
@@ -138261,7 +138724,7 @@ function factoryStore(preloadedState) {
 }
 
 }).call(this,require('_process'))
-},{"../middleware/api":564,"./":581,"@orange-marmalade/paginate-this":33,"_process":247,"immutable":217,"lodash":234,"redux":484,"redux-devtools-extension/developmentOnly":472,"redux-dynamic-reducer":477,"redux-thunk":478}],587:[function(require,module,exports){
+},{"../middleware/api":566,"./":583,"@orange-marmalade/paginate-this":33,"_process":247,"immutable":217,"lodash":234,"redux":484,"redux-devtools-extension/developmentOnly":472,"redux-dynamic-reducer":477,"redux-thunk":478}],589:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -138312,6 +138775,9 @@ var actionTypes = exports.actionTypes = {
     CREATE_ENTRY_REQUEST: '@@wall/CREATE_ENTRY_REQUEST',
     CREATE_ENTRY_SUCCESS: '@@wall/CREATE_ENTRY_SUCCESS',
     CREATE_ENTRY_FAILURE: '@@wall/CREATE_ENTRY_FAILURE',
+    REMOVE_ENTRY_REQUEST: '@@wall/REMOVE_ENTRY_REQUEST',
+    REMOVE_ENTRY_SUCCESS: '@@wall/REMOVE_ENTRY_SUCCESS',
+    REMOVE_ENTRY_FAILURE: '@@wall/REMOVE_ENTRY_FAILURE',
     SUBSCRIBE_CHANNEL_REQUEST: '@@wall/SUBSCRIBE_CHANNEL_REQUEST',
     SUBSCRIBE_CHANNEL_SUCCESS: '@@wall/SUBSCRIBE_CHANNEL_SUCCESS',
     SUBSCRIBE_CHANNEL_FAILURE: '@@wall/SUBSCRIBE_CHANNEL_FAILURE',
@@ -138391,8 +138857,7 @@ var actionCreators = exports.actionCreators = {
 
             var promise = dispatch(pageActions.addAsync(storeData(_extends({
                 'csrftoken': session.csrftoken,
-                '_token': session.csrftoken,
-                endpoint: endpoint
+                '_token': session.csrftoken
             }, form[nameForm], data)), 'start'));
 
             return promise.then(function (data) {
@@ -138403,6 +138868,13 @@ var actionCreators = exports.actionCreators = {
 
                 return data;
             });
+        };
+    },
+    deleteEntry: function deleteEntry(itemId) {
+        return function (dispatch) {
+            var deleteData = (0, _api.deleteCreator)([actionTypes.REMOVE_ENTRY_REQUEST, actionTypes.REMOVE_ENTRY_SUCCESS, actionTypes.REMOVE_ENTRY_FAILURE], _laroute2.default.route('comunidad.destroy', { comunidad: itemId }));
+
+            return dispatch(pageActions.removeAsync(itemId, deleteData));
         };
     },
     subscribeChannel: function subscribeChannel(slug) {
@@ -138483,7 +138955,7 @@ function reducer() {
     return state;
 };
 
-},{"../helpers/laroute.js":560,"../middleware/api":564,"./discussion":576,"./paginator":583,"@orange-marmalade/paginate-this":33}],588:[function(require,module,exports){
+},{"../helpers/laroute.js":562,"../middleware/api":566,"./discussion":578,"./paginator":585,"@orange-marmalade/paginate-this":33}],590:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -138493,7 +138965,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 * https://github.com/RobinHerbots/Inputmask
 * Copyright (c) 2010 - 2017 Robin Herbots
 * Licensed under the MIT license (http://www.opensource.org/licenses/mit-license.php)
-* Version: 3.3.8
+* Version: 3.3.7
 */
 
 !function (factory) {
@@ -138607,6 +139079,12 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
                 }
             }
             return this;
+        },
+        position: function position() {
+            if (isValidElement(this[0])) return {
+                top: this[0].offsetTop,
+                left: this[0].offsetLeft
+            };
         }
     }, DependencyLib.isFunction = function (obj) {
         return "function" === type(obj);
@@ -138649,18 +139127,23 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     }, DependencyLib.data = function (owner, key, value) {
         if (void 0 === value) return owner.__data ? owner.__data[key] : null;
         owner.__data = owner.__data || {}, owner.__data[key] = value;
-    }, "function" == typeof window.CustomEvent ? DependencyLib.Event = window.CustomEvent : (DependencyLib.Event = function (event, params) {
+    }, DependencyLib.Event = function CustomEvent(event, params) {
         params = params || {
             bubbles: !1,
             cancelable: !1,
             detail: void 0
         };
-        var evt = document.createEvent("CustomEvent");
-        return evt.initCustomEvent(event, params.bubbles, params.cancelable, params.detail), evt;
-    }, DependencyLib.Event.prototype = window.Event.prototype), DependencyLib;
+        var evnt;
+        if (document.createEvent) try {
+            evnt = new CustomEvent(event, params);
+        } catch (e) {
+            evnt = document.createEvent("CustomEvent"), evnt.initCustomEvent(event, params.bubbles, params.cancelable, params.detail);
+        } else evnt = document.createEventObject(), evnt.eventType = event;
+        return evnt;
+    }, DependencyLib.Event.prototype = window.Event.prototype, DependencyLib;
 });
 
-},{"../global/document":589,"../global/window":590}],589:[function(require,module,exports){
+},{"../global/document":591,"../global/window":592}],591:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -138670,14 +139153,14 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 * https://github.com/RobinHerbots/Inputmask
 * Copyright (c) 2010 - 2017 Robin Herbots
 * Licensed under the MIT license (http://www.opensource.org/licenses/mit-license.php)
-* Version: 3.3.8
+* Version: 3.3.7
 */
 
 "function" == typeof define && define.amd ? define(function () {
     return document;
 }) : "object" == (typeof exports === "undefined" ? "undefined" : _typeof(exports)) && (module.exports = document);
 
-},{}],590:[function(require,module,exports){
+},{}],592:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -138687,14 +139170,14 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 * https://github.com/RobinHerbots/Inputmask
 * Copyright (c) 2010 - 2017 Robin Herbots
 * Licensed under the MIT license (http://www.opensource.org/licenses/mit-license.php)
-* Version: 3.3.8
+* Version: 3.3.7
 */
 
 "function" == typeof define && define.amd ? define(function () {
     return window;
 }) : "object" == (typeof exports === "undefined" ? "undefined" : _typeof(exports)) && (module.exports = window);
 
-},{}],591:[function(require,module,exports){
+},{}],593:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -138704,7 +139187,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 * https://github.com/RobinHerbots/Inputmask
 * Copyright (c) 2010 - 2017 Robin Herbots
 * Licensed under the MIT license (http://www.opensource.org/licenses/mit-license.php)
-* Version: 3.3.8
+* Version: 3.3.7
 */
 
 !function (factory) {
@@ -138795,7 +139278,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     }), Inputmask;
 });
 
-},{"./dependencyLibs/inputmask.dependencyLib":588,"./inputmask":592}],592:[function(require,module,exports){
+},{"./dependencyLibs/inputmask.dependencyLib":590,"./inputmask":594}],594:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -138805,7 +139288,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 * https://github.com/RobinHerbots/Inputmask
 * Copyright (c) 2010 - 2017 Robin Herbots
 * Licensed under the MIT license (http://www.opensource.org/licenses/mit-license.php)
-* Version: 3.3.8
+* Version: 3.3.7
 */
 
 !function (factory) {
@@ -138860,6 +139343,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
                 maskTemplate = [],
                 pos = 0,
                 lvp = getLastValidPosition();
+            -1 === (maxLength = el !== undefined ? el.maxLength : undefined) && (maxLength = undefined);
             do {
                 !0 === baseOnInput && getMaskSet().validPositions[pos] ? (testPos = getMaskSet().validPositions[pos], test = testPos.match, ndxIntlzr = testPos.locator.slice(), maskTemplate.push(!0 === includeMode ? testPos.input : !1 === includeMode ? test.nativeDef : getPlaceholder(pos, test))) : (testPos = getTestTemplate(pos, ndxIntlzr, pos - 1), test = testPos.match, ndxIntlzr = testPos.locator.slice(), (!1 === opts.jitMasking || pos < lvp || "number" == typeof opts.jitMasking && isFinite(opts.jitMasking) && opts.jitMasking > pos) && maskTemplate.push(!1 === includeMode ? test.nativeDef : getPlaceholder(pos, test))), pos++;
             } while ((maxLength === undefined || pos < maxLength) && (null !== test.fn || "" !== test.def) || minimalPos > pos);
@@ -139004,7 +139488,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
                                                 }(altMatch, altMatch2) || function (source, target) {
                                                     return null !== source.match.fn && null !== target.match.fn && target.match.fn.test(source.match.def.replace(/[\[\]]/g, ""), getMaskSet(), pos, !1, opts, !1);
                                                 }(altMatch, altMatch2)) {
-                                                    altMatch.alternation === altMatch2.alternation && -1 === altMatch.locator[altMatch.alternation].toString().indexOf(altMatch2.locator[altMatch2.alternation].toString().split("")[0]) && (altMatch.na = altMatch.na || altMatch.locator[altMatch.alternation].toString(), -1 === altMatch.na.indexOf(altMatch.locator[altMatch.alternation].toString().split("")[0]) && (altMatch.na = altMatch.na + "," + altMatch.locator[altMatch2.alternation].toString().split("")[0]), dropMatch = !0, altMatch.locator[altMatch.alternation] = altMatch2.locator[altMatch2.alternation].toString().split("")[0] + "," + altMatch.locator[altMatch.alternation], malternateMatches.splice(malternateMatches.indexOf(altMatch2), 0, altMatch));
+                                                    altMatch.alternation == altMatch2.alternation && -1 === altMatch.locator[altMatch.alternation].toString().indexOf(altMatch2.locator[altMatch2.alternation].toString().split("")[0]) && (altMatch.na = altMatch.na || altMatch.locator[altMatch.alternation].toString(), -1 === altMatch.na.indexOf(altMatch.locator[altMatch.alternation].toString().split("")[0]) && (altMatch.na = altMatch.na + "," + altMatch.locator[altMatch2.alternation].toString().split("")[0]), dropMatch = !0, altMatch.locator[altMatch.alternation] = altMatch2.locator[altMatch2.alternation].toString().split("")[0] + "," + altMatch.locator[altMatch.alternation], malternateMatches.splice(malternateMatches.indexOf(altMatch2), 0, altMatch));
                                                     break;
                                                 }
                                             }
@@ -139143,7 +139627,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
                 }
             }return isMatch;
         }
-        function isValid(pos, c, strict, fromSetValid, fromAlternate, validateOnly) {
+        function isValid(pos, c, strict, fromSetValid, fromAlternate) {
             function isSelection(posObj) {
                 var selection = isRTL ? posObj.begin - posObj.end > 1 || posObj.begin - posObj.end == 1 : posObj.end - posObj.begin > 1 || posObj.end - posObj.begin == 1;
                 return selection && 0 === posObj.begin && posObj.end === getMaskSet().maskLength ? "full" : selection;
@@ -139220,8 +139704,8 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
             pos.begin !== undefined && (maskPos = isRTL && !isSelection(pos) ? pos.end : pos.begin);
             var result = !0,
                 positionsClone = $.extend(!0, {}, getMaskSet().validPositions);
-            if ($.isFunction(opts.preValidation) && !strict && !0 !== fromSetValid && !0 !== validateOnly && (result = opts.preValidation(getBuffer(), maskPos, c, isSelection(pos), opts)), !0 === result) {
-                if (fillMissingNonMask(maskPos), isSelection(pos) && (handleRemove(undefined, Inputmask.keyCode.DELETE, pos, !0, !0), maskPos = getMaskSet().p), maskPos < getMaskSet().maskLength && (maxLength === undefined || maskPos < maxLength) && (result = _isValid(maskPos, c, strict), (!strict || !0 === fromSetValid) && !1 === result && !0 !== validateOnly)) {
+            if ($.isFunction(opts.preValidation) && !strict && !0 !== fromSetValid && (result = opts.preValidation(getBuffer(), maskPos, c, isSelection(pos), opts)), !0 === result) {
+                if (fillMissingNonMask(maskPos), isSelection(pos) && (handleRemove(undefined, Inputmask.keyCode.DELETE, pos, !0), maskPos = getMaskSet().p), maskPos < getMaskSet().maskLength && (maxLength === undefined || maskPos < maxLength) && (result = _isValid(maskPos, c, strict), (!strict || !0 === fromSetValid) && !1 === result)) {
                     var currentPosValid = getMaskSet().validPositions[maskPos];
                     if (!currentPosValid || null !== currentPosValid.match.fn || currentPosValid.match.def !== c && c !== opts.skipOptionalPartCharacter) {
                         if ((opts.insertMode || getMaskSet().validPositions[seekNext(maskPos)] === undefined) && !isMask(maskPos, !0)) for (var nPos = maskPos + 1, snPos = seekNext(maskPos); nPos <= snPos; nPos++) {
@@ -139314,7 +139798,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
                     pos: maskPos
                 });
             }
-            if ($.isFunction(opts.postValidation) && !1 !== result && !strict && !0 !== fromSetValid && !0 !== validateOnly) {
+            if ($.isFunction(opts.postValidation) && !1 !== result && !strict && !0 !== fromSetValid) {
                 var postResult = opts.postValidation(getBuffer(!0), result, opts);
                 if (postResult.refreshFromBuffer && postResult.buffer) {
                     var refresh = postResult.refreshFromBuffer;
@@ -139322,7 +139806,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
                 }
                 result = !0 === postResult ? result : postResult;
             }
-            return result && result.pos === undefined && (result.pos = maskPos), !1 !== result && !0 !== validateOnly || (resetMaskSet(!0), getMaskSet().validPositions = $.extend(!0, {}, positionsClone)), result;
+            return result && result.pos === undefined && (result.pos = maskPos), !1 === result && (resetMaskSet(!0), getMaskSet().validPositions = $.extend(!0, {}, positionsClone)), result;
         }
         function isMask(pos, strict) {
             var test = getTestTemplate(pos).match;
@@ -139352,7 +139836,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
         }
         function writeBuffer(input, buffer, caretPos, event, triggerInputEvent) {
             if (event && $.isFunction(opts.onBeforeWrite)) {
-                var result = opts.onBeforeWrite.call(inputmask, event, buffer, caretPos, opts);
+                var result = opts.onBeforeWrite(event, buffer, caretPos, opts);
                 if (result) {
                     if (result.refreshFromBuffer) {
                         var refresh = result.refreshFromBuffer;
@@ -139361,7 +139845,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
                     caretPos !== undefined && (caretPos = result.caret !== undefined ? result.caret : caretPos);
                 }
             }
-            input !== undefined && (input.inputmask._valueSet(buffer.join("")), caretPos === undefined || event !== undefined && "blur" === event.type ? renderColorMask(input, caretPos, 0 === buffer.length) : android && event && "input" === event.type ? setTimeout(function () {
+            input !== undefined && (input.inputmask._valueSet(buffer.join("")), caretPos === undefined || event !== undefined && "blur" === event.type ? renderColorMask(input, buffer, caretPos) : android && "input" === event.type ? setTimeout(function () {
                 caret(input, caretPos);
             }, 0) : caret(input, caretPos), !0 === triggerInputEvent && (skipInputEvent = !0, $(input).trigger("input")));
         }
@@ -139386,15 +139870,15 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
             }
             var inputValue = nptvl.slice(),
                 charCodes = "",
-                initialNdx = -1,
+                initialNdx = 0,
                 result = undefined;
-            if (resetMaskSet(), strict || !0 === opts.autoUnmask) initialNdx = seekNext(initialNdx);else {
+            if (resetMaskSet(), getMaskSet().p = seekNext(-1), !strict) if (!0 !== opts.autoUnmask) {
                 var staticInput = getBufferTemplate().slice(0, seekNext(-1)).join(""),
                     matches = inputValue.join("").match(new RegExp("^" + Inputmask.escapeRegex(staticInput), "g"));
                 matches && matches.length > 0 && (inputValue.splice(0, matches.length * staticInput.length), initialNdx = seekNext(initialNdx));
-            }
-            if (-1 === initialNdx ? (getMaskSet().p = seekNext(initialNdx), initialNdx = 0) : getMaskSet().p = initialNdx, $.each(inputValue, function (ndx, charCode) {
-                if (charCode !== undefined) if (getMaskSet().validPositions[ndx] === undefined && inputValue[ndx] === getPlaceholder(ndx) && isMask(ndx, !0) && !1 === isValid(ndx, inputValue[ndx], !0, undefined, undefined, !0)) getMaskSet().p++;else {
+            } else initialNdx = seekNext(initialNdx);
+            if ($.each(inputValue, function (ndx, charCode) {
+                if (charCode !== undefined) {
                     var keypress = new $.Event("_checkval");
                     keypress.which = charCode.charCodeAt(0), charCodes += charCode;
                     var lvp = getLastValidPosition(undefined, !0),
@@ -139405,8 +139889,8 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
                         result = EventHandlers.keypressEvent.call(input, keypress, !0, !1, strict, pos), initialNdx = pos + 1, charCodes = "";
                     } else result = EventHandlers.keypressEvent.call(input, keypress, !0, !1, !0, lvp + 1);
                     if (!1 !== result && !strict && $.isFunction(opts.onBeforeWrite)) {
-                        var origResult = result;
-                        if (result = opts.onBeforeWrite.call(inputmask, keypress, getBuffer(), result.forwardPosition, opts), (result = $.extend(origResult, result)) && result.refreshFromBuffer) {
+                        var fp = result.forwardPosition;
+                        if (result = opts.onBeforeWrite(keypress, getBuffer(), result.forwardPosition, opts), result.forwardPosition = fp, result && result.refreshFromBuffer) {
                             var refresh = result.refreshFromBuffer;
                             refreshFromBuffer(!0 === refresh ? refresh : refresh.start, refresh.end, result.buffer), resetMaskSet(!0), result.caret && (getMaskSet().p = result.caret, result.forwardPosition = result.caret);
                         }
@@ -139429,7 +139913,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
             }var unmaskedValue = 0 === umValue.length ? "" : (isRTL ? umValue.reverse() : umValue).join("");
             if ($.isFunction(opts.onUnMask)) {
                 var bufferValue = (isRTL ? getBuffer().slice().reverse() : getBuffer()).join("");
-                unmaskedValue = opts.onUnMask.call(inputmask, bufferValue, unmaskedValue, opts);
+                unmaskedValue = opts.onUnMask(bufferValue, unmaskedValue, opts);
             }
             return unmaskedValue;
         }
@@ -139457,7 +139941,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
                     var sel = window.getSelection();
                     sel.removeAllRanges(), sel.addRange(range);
                 } else input.createTextRange && (range = input.createTextRange(), range.collapse(!0), range.moveEnd("character", end), range.moveStart("character", begin), range.select());
-                renderColorMask(input, {
+                renderColorMask(input, undefined, {
                     begin: begin,
                     end: end
                 });
@@ -139553,43 +140037,46 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
                 }
                 return document.body.removeChild(e), caretPos;
             }
-            var computedStyle = (input.ownerDocument.defaultView || window).getComputedStyle(input, null),
-                template = document.createElement("div");
-            template.style.width = computedStyle.width, template.style.textAlign = computedStyle.textAlign, colorMask = document.createElement("div"), colorMask.className = "im-colormask", input.parentNode.insertBefore(colorMask, input), input.parentNode.removeChild(input), colorMask.appendChild(template), colorMask.appendChild(input), input.style.left = template.offsetLeft + "px", $(input).on("click", function (e) {
-                return caret(input, findCaretPos(e.clientX)), EventHandlers.clickEvent.call(input, [e]);
+            function position() {
+                colorMask.style.position = "absolute", colorMask.style.top = offset.top + "px", colorMask.style.left = offset.left + "px", colorMask.style.width = parseInt(input.offsetWidth) - parseInt(computedStyle.paddingLeft) - parseInt(computedStyle.paddingRight) - parseInt(computedStyle.borderLeftWidth) - parseInt(computedStyle.borderRightWidth) + "px", colorMask.style.height = parseInt(input.offsetHeight) - parseInt(computedStyle.paddingTop) - parseInt(computedStyle.paddingBottom) - parseInt(computedStyle.borderTopWidth) - parseInt(computedStyle.borderBottomWidth) + "px", colorMask.style.lineHeight = colorMask.style.height, colorMask.style.zIndex = isNaN(computedStyle.zIndex) ? -1 : computedStyle.zIndex - 1, colorMask.style.webkitAppearance = "textfield", colorMask.style.mozAppearance = "textfield", colorMask.style.Appearance = "textfield";
+            }
+            var offset = $(input).position(),
+                computedStyle = (input.ownerDocument.defaultView || window).getComputedStyle(input, null);
+            colorMask = document.createElement("div"), document.body.appendChild(colorMask);
+            for (var style in computedStyle) {
+                computedStyle.hasOwnProperty(style) && isNaN(style) && "cssText" !== style && -1 == style.indexOf("webkit") && (colorMask.style[style] = computedStyle[style]);
+            }input.style.backgroundColor = "transparent", input.style.color = "transparent", input.style.webkitAppearance = "caret", input.style.mozAppearance = "caret", input.style.Appearance = "caret", position(), $(window).on("resize", function (e) {
+                offset = $(input).position(), computedStyle = (input.ownerDocument.defaultView || window).getComputedStyle(input, null), position();
+            }), $(input).on("click", function (e) {
+                return caret(input, findCaretPos(e.clientX)), EventHandlers.clickEvent.call(this, [e]);
             }), $(input).on("keydown", function (e) {
                 e.shiftKey || !1 === opts.insertMode || setTimeout(function () {
                     renderColorMask(input);
                 }, 0);
             });
         }
-        function renderColorMask(input, caretPos, clear) {
+        function renderColorMask(input, buffer, caretPos) {
             function handleStatic() {
-                isStatic || null !== test.fn && testPos.input !== undefined ? isStatic && (null !== test.fn && testPos.input !== undefined || "" === test.def) && (isStatic = !1, maskTemplate += "</span>") : (isStatic = !0, maskTemplate += "<span class='im-static'>");
+                isStatic || null !== test.fn && testPos.input !== undefined ? isStatic && null !== test.fn && testPos.input !== undefined && (isStatic = !1, maskTemplate += "</span>") : (isStatic = !0, maskTemplate += "<span class='im-static''>");
             }
-            function handleCaret(force) {
-                !0 !== force && pos !== caretPos.begin || document.activeElement !== input || (maskTemplate += "<span class='im-caret' style='border-right-width: 1px;border-right-style: solid;'></span>");
-            }
-            var test,
-                testPos,
-                ndxIntlzr,
-                maskTemplate = "",
-                isStatic = !1,
-                pos = 0;
             if (colorMask !== undefined) {
-                var buffer = getBuffer();
-                if (caretPos === undefined ? caretPos = caret(input) : caretPos.begin === undefined && (caretPos = {
+                buffer = buffer || getBuffer(), caretPos === undefined ? caretPos = caret(input) : caretPos.begin === undefined && (caretPos = {
                     begin: caretPos,
                     end: caretPos
-                }), !0 !== clear) {
-                    var lvp = getLastValidPosition();
+                });
+                var maskTemplate = "",
+                    isStatic = !1;
+                if ("" != buffer) {
+                    var ndxIntlzr,
+                        test,
+                        testPos,
+                        pos = 0,
+                        lvp = getLastValidPosition();
                     do {
-                        handleCaret(), getMaskSet().validPositions[pos] ? (testPos = getMaskSet().validPositions[pos], test = testPos.match, ndxIntlzr = testPos.locator.slice(), handleStatic(), maskTemplate += buffer[pos]) : (testPos = getTestTemplate(pos, ndxIntlzr, pos - 1), test = testPos.match, ndxIntlzr = testPos.locator.slice(), (!1 === opts.jitMasking || pos < lvp || "number" == typeof opts.jitMasking && isFinite(opts.jitMasking) && opts.jitMasking > pos) && (handleStatic(), maskTemplate += getPlaceholder(pos, test))), pos++;
-                    } while ((maxLength === undefined || pos < maxLength) && (null !== test.fn || "" !== test.def) || lvp > pos || isStatic);
-                    -1 === maskTemplate.indexOf("im-caret") && handleCaret(!0), isStatic && handleStatic();
+                        pos === caretPos.begin && document.activeElement === input && (maskTemplate += "<span class='im-caret' style='border-right-width: 1px;border-right-style: solid;'></span>"), getMaskSet().validPositions[pos] ? (testPos = getMaskSet().validPositions[pos], test = testPos.match, ndxIntlzr = testPos.locator.slice(), handleStatic(), maskTemplate += testPos.input) : (testPos = getTestTemplate(pos, ndxIntlzr, pos - 1), test = testPos.match, ndxIntlzr = testPos.locator.slice(), (!1 === opts.jitMasking || pos < lvp || "number" == typeof opts.jitMasking && isFinite(opts.jitMasking) && opts.jitMasking > pos) && (handleStatic(), maskTemplate += getPlaceholder(pos, test))), pos++;
+                    } while ((maxLength === undefined || pos < maxLength) && (null !== test.fn || "" !== test.def) || lvp > pos);
                 }
-                var template = colorMask.getElementsByTagName("div")[0];
-                template.innerHTML = maskTemplate, input.inputmask.positionColorMask(input, template);
+                colorMask.innerHTML = maskTemplate;
             }
         }
         maskset = maskset || this.maskset, opts = opts || this.opts;
@@ -139597,7 +140084,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
             $el,
             maxLength,
             colorMask,
-            inputmask = this,
+            valueBuffer,
             el = this.el,
             isRTL = this.isRTL,
             skipKeyPressEvent = !1,
@@ -139641,7 +140128,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
                         e.preventDefault();
                     }
                 };
-                input.inputmask.events[eventName] = input.inputmask.events[eventName] || [], input.inputmask.events[eventName].push(ev), -1 !== $.inArray(eventName, ["submit", "reset"]) ? null !== input.form && $(input.form).on(eventName, ev) : $(input).on(eventName, ev);
+                input.inputmask.events[eventName] = input.inputmask.events[eventName] || [], input.inputmask.events[eventName].push(ev), -1 !== $.inArray(eventName, ["submit", "reset"]) ? null != input.form && $(input.form).on(eventName, ev) : $(input).on(eventName, ev);
             },
             off: function off(input, event) {
                 if (input.inputmask && input.inputmask.events) {
@@ -139649,7 +140136,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
                     event ? (events = [], events[event] = input.inputmask.events[event]) : events = input.inputmask.events, $.each(events, function (eventName, evArr) {
                         for (; evArr.length > 0;) {
                             var ev = evArr.pop();
-                            -1 !== $.inArray(eventName, ["submit", "reset"]) ? null !== input.form && $(input.form).off(eventName, ev) : $(input).off(eventName, ev);
+                            -1 !== $.inArray(eventName, ["submit", "reset"]) ? null != input.form && $(input.form).off(eventName, ev) : $(input).off(eventName, ev);
                         }
                         delete input.inputmask.events[eventName];
                     });
@@ -139724,7 +140211,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
                 }
                 var pasteValue = inputValue;
                 if ($.isFunction(opts.onBeforePaste)) {
-                    if (!1 === (pasteValue = opts.onBeforePaste.call(inputmask, inputValue, opts))) return e.preventDefault();
+                    if (!1 === (pasteValue = opts.onBeforePaste(inputValue, opts))) return e.preventDefault();
                     pasteValue || (pasteValue = inputValue);
                 }
                 return checkVal(input, !1, !1, isRTL ? pasteValue.split("").reverse() : pasteValue.toString().split("")), writeBuffer(input, getBuffer(), seekNext(getLastValidPosition()), e, undoValue !== getBuffer().join("")), !0 === isComplete(getBuffer()) && $input.trigger("complete"), e.preventDefault();
@@ -139734,52 +140221,51 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
                     inputValue = input.inputmask._valueGet();
                 if (getBuffer().join("") !== inputValue) {
                     var caretPos = caret(input);
-                    if (!1 === function (input, inputValue, caretPos) {
-                        if ("." === inputValue.charAt(caretPos.begin - 1) && "" !== opts.radixPoint && (inputValue = inputValue.split(""), inputValue[caretPos.begin - 1] = opts.radixPoint.charAt(0), inputValue = inputValue.join("")), inputValue.charAt(caretPos.begin - 1) === opts.radixPoint && inputValue.length > getBuffer().length) {
-                            var keypress = new $.Event("keypress");
-                            return keypress.which = opts.radixPoint.charCodeAt(0), EventHandlers.keypressEvent.call(input, keypress, !0, !0, !1, caretPos.begin - 1), !1;
-                        }
-                    }(input, inputValue, caretPos)) return !1;
-                    if (inputValue = inputValue.replace(new RegExp("(" + Inputmask.escapeRegex(getBufferTemplate().join("")) + ")*"), ""), !1 === function (input, inputValue, caretPos) {
-                        if (iemobile) {
-                            var inputChar = inputValue.replace(getBuffer().join(""), "");
-                            if (1 === inputChar.length) {
-                                var keypress = new $.Event("keypress");
-                                return keypress.which = inputChar.charCodeAt(0), EventHandlers.keypressEvent.call(input, keypress, !0, !0, !1, getMaskSet().validPositions[caretPos.begin - 1] ? caretPos.begin : caretPos.begin - 1), !1;
-                            }
-                        }
-                    }(input, inputValue, caretPos)) return !1;
-                    caretPos.begin > inputValue.length && (caret(input, inputValue.length), caretPos = caret(input));
-                    var buffer = getBuffer().join(""),
-                        frontPart = inputValue.substr(0, caretPos.begin),
-                        backPart = inputValue.substr(caretPos.begin),
-                        frontBufferPart = buffer.substr(0, caretPos.begin),
-                        backBufferPart = buffer.substr(caretPos.begin),
-                        selection = caretPos,
-                        entries = "",
-                        isEntry = !1;
-                    if (frontPart !== frontBufferPart) {
-                        selection.begin = 0;
-                        for (var fpl = (isEntry = frontPart.length >= frontBufferPart.length) ? frontPart.length : frontBufferPart.length, i = 0; frontPart.charAt(i) === frontBufferPart.charAt(i) && i < fpl; i++) {
-                            selection.begin++;
-                        }isEntry && (entries += frontPart.slice(selection.begin, selection.end));
-                    }
-                    backPart !== backBufferPart && (backPart.length > backBufferPart.length ? isEntry && (selection.end = selection.begin) : backPart.length < backBufferPart.length ? selection.end += backBufferPart.length - backPart.length : backPart.charAt(0) !== backBufferPart.charAt(0) && selection.end++), writeBuffer(input, getBuffer(), selection), entries.length > 0 ? $.each(entries.split(""), function (ndx, entry) {
+                    if ("." === inputValue.charAt(caretPos.begin - 1) && "" !== opts.radixPoint && (inputValue = inputValue.split(""), inputValue[caretPos.begin - 1] = opts.radixPoint.charAt(0), inputValue = inputValue.join("")), inputValue.charAt(caretPos.begin - 1) === opts.radixPoint && inputValue.length > getBuffer().length) {
                         var keypress = new $.Event("keypress");
-                        keypress.which = entry.charCodeAt(0), ignorable = !1, EventHandlers.keypressEvent.call(input, keypress);
-                    }) : (selection.begin === selection.end - 1 && caret(input, seekPrevious(selection.begin + 1), selection.end), e.keyCode = Inputmask.keyCode.DELETE, EventHandlers.keydownEvent.call(input, e)), e.preventDefault();
+                        return keypress.which = opts.radixPoint.charCodeAt(0), EventHandlers.keypressEvent.call(input, keypress, !0, !0, !1, caretPos.begin), !1;
+                    }
+                    if (inputValue = inputValue.replace(new RegExp("(" + Inputmask.escapeRegex(getBufferTemplate().join("")) + ")*"), ""), iemobile) {
+                        var inputChar = inputValue.replace(getBuffer().join(""), "");
+                        if (1 === inputChar.length) {
+                            var keypress = new $.Event("keypress");
+                            return keypress.which = inputChar.charCodeAt(0), EventHandlers.keypressEvent.call(input, keypress, !0, !0, !1, getMaskSet().validPositions[caretPos.begin - 1] ? caretPos.begin : caretPos.begin - 1), !1;
+                        }
+                    }
+                    if (caretPos.begin > inputValue.length && (caret(input, inputValue.length), caretPos = caret(input)), getBuffer().length - inputValue.length != 1 || inputValue.charAt(caretPos.begin) === getBuffer()[caretPos.begin] || inputValue.charAt(caretPos.begin + 1) === getBuffer()[caretPos.begin] || isMask(caretPos.begin)) {
+                        var stickyParts = [],
+                            bufferTemplate = getBufferTemplate().join("");
+                        for (stickyParts.push(inputValue.substr(0, caretPos.begin)), stickyParts.push(inputValue.substr(caretPos.begin)); null === inputValue.match(Inputmask.escapeRegex(bufferTemplate) + "$");) {
+                            bufferTemplate = bufferTemplate.slice(1);
+                        }inputValue = inputValue.replace(bufferTemplate, ""), $.isFunction(opts.onBeforeMask) && (inputValue = opts.onBeforeMask(inputValue, opts) || inputValue), checkVal(input, !0, !1, inputValue.split(""), e), function (input, frontPart, backPart) {
+                            var targetPos = caret(input).begin,
+                                currentValue = input.inputmask._valueGet(),
+                                pos = currentValue.indexOf(frontPart),
+                                currentPos = targetPos;
+                            if (0 === pos && targetPos !== frontPart.length) targetPos = frontPart.length;else {
+                                for (; null === currentValue.match(Inputmask.escapeRegex(backPart) + "$");) {
+                                    backPart = backPart.substr(1);
+                                }var pos2 = currentValue.indexOf(backPart);
+                                -1 !== pos2 && "" !== backPart && targetPos > pos2 && pos2 > pos && (targetPos = pos2);
+                            }
+                            isMask(targetPos) || (targetPos = seekNext(targetPos)), currentPos !== targetPos && (caret(input, targetPos), android && setTimeout(function () {
+                                caret(input, targetPos);
+                            }, 0));
+                        }(input, stickyParts[0], stickyParts[1]), !0 === isComplete(getBuffer()) && $(input).trigger("complete");
+                    } else e.keyCode = Inputmask.keyCode.BACKSPACE, EventHandlers.keydownEvent.call(input, e);
+                    e.preventDefault();
                 }
             },
             setValueEvent: function setValueEvent(e) {
                 this.inputmask.refreshValue = !1;
                 var input = this,
                     value = input.inputmask._valueGet(!0);
-                $.isFunction(opts.onBeforeMask) && (value = opts.onBeforeMask.call(inputmask, value, opts) || value), value = value.split(""), checkVal(input, !0, !1, isRTL ? value.reverse() : value), undoValue = getBuffer().join(""), (opts.clearMaskOnLostFocus || opts.clearIncomplete) && input.inputmask._valueGet() === getBufferTemplate().join("") && input.inputmask._valueSet("");
+                $.isFunction(opts.onBeforeMask) && (value = opts.onBeforeMask(value, opts) || value), value = value.split(""), checkVal(input, !0, !1, isRTL ? value.reverse() : value), undoValue = getBuffer().join(""), (opts.clearMaskOnLostFocus || opts.clearIncomplete) && input.inputmask._valueGet() === getBufferTemplate().join("") && input.inputmask._valueSet("");
             },
             focusEvent: function focusEvent(e) {
                 var input = this,
                     nptValue = input.inputmask._valueGet();
-                opts.showMaskOnFocus && (!opts.showMaskOnHover || opts.showMaskOnHover && "" === nptValue) && (input.inputmask._valueGet() !== getBuffer().join("") ? writeBuffer(input, getBuffer(), seekNext(getLastValidPosition())) : !1 === mouseEnter && caret(input, seekNext(getLastValidPosition()))), !0 === opts.positionCaretOnTab && !1 === mouseEnter && "" !== nptValue && (writeBuffer(input, getBuffer(), caret(input)), EventHandlers.clickEvent.apply(input, [e, !0])), undoValue = getBuffer().join("");
+                opts.showMaskOnFocus && (!opts.showMaskOnHover || opts.showMaskOnHover && "" === nptValue) && (input.inputmask._valueGet() !== getBuffer().join("") ? writeBuffer(input, getBuffer(), seekNext(getLastValidPosition())) : !1 === mouseEnter && caret(input, seekNext(getLastValidPosition()))), !0 === opts.positionCaretOnTab && !1 === mouseEnter && (writeBuffer(input, getBuffer(), caret(input)), EventHandlers.clickEvent.apply(input, [e, !0])), undoValue = getBuffer().join("");
             },
             mouseleaveEvent: function mouseleaveEvent(e) {
                 var input = this;
@@ -139824,13 +140310,13 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
                                 var clickPosition = selectedCaret.begin,
                                     lvclickPosition = getLastValidPosition(clickPosition, !0),
                                     lastPosition = seekNext(lvclickPosition);
-                                if (clickPosition < lastPosition) caret(input, isMask(clickPosition, !0) || isMask(clickPosition - 1, !0) ? clickPosition : seekNext(clickPosition));else {
-                                    var lvp = getMaskSet().validPositions[lvclickPosition],
-                                        tt = getTestTemplate(lastPosition, lvp ? lvp.match.locator : undefined, lvp),
-                                        placeholder = getPlaceholder(lastPosition, tt.match);
-                                    if ("" !== placeholder && getBuffer()[lastPosition] !== placeholder && !0 !== tt.match.optionalQuantifier && !0 !== tt.match.newBlockMarker || !isMask(lastPosition, !0) && tt.match.def === placeholder) {
+                                if (clickPosition < lastPosition) caret(input, isMask(clickPosition) || isMask(clickPosition - 1) ? clickPosition : seekNext(clickPosition));else {
+                                    var placeholder = getPlaceholder(lastPosition),
+                                        lvp = getMaskSet().validPositions[lvclickPosition],
+                                        tt = getTestTemplate(lastPosition, lvp ? lvp.match.locator : undefined, lvp);
+                                    if ("" !== placeholder && getBuffer()[lastPosition] !== placeholder && !0 !== tt.match.optionalQuantifier || !isMask(lastPosition) && tt.match.def === placeholder) {
                                         var newPos = seekNext(lastPosition);
-                                        (clickPosition >= newPos || clickPosition === lastPosition) && (lastPosition = newPos);
+                                        clickPosition >= newPos && (lastPosition = newPos);
                                     }
                                     caret(input, lastPosition);
                                 }
@@ -139879,16 +140365,12 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
                 }, 0);
             }
         };
-        Inputmask.prototype.positionColorMask = function (input, template) {
-            input.style.left = template.offsetLeft + "px";
-        };
-        var valueBuffer;
         if (actionObj !== undefined) switch (actionObj.action) {
             case "isComplete":
                 return el = actionObj.el, isComplete(getBuffer());
 
             case "unmaskedvalue":
-                return el !== undefined && actionObj.value === undefined || (valueBuffer = actionObj.value, valueBuffer = ($.isFunction(opts.onBeforeMask) ? opts.onBeforeMask.call(inputmask, valueBuffer, opts) || valueBuffer : valueBuffer).split(""), checkVal(undefined, !1, !1, isRTL ? valueBuffer.reverse() : valueBuffer), $.isFunction(opts.onBeforeWrite) && opts.onBeforeWrite.call(inputmask, undefined, getBuffer(), 0, opts)), unmaskedvalue(el);
+                return el !== undefined && actionObj.value === undefined || (valueBuffer = actionObj.value, valueBuffer = ($.isFunction(opts.onBeforeMask) ? opts.onBeforeMask(valueBuffer, opts) || valueBuffer : valueBuffer).split(""), checkVal(undefined, !1, !1, isRTL ? valueBuffer.reverse() : valueBuffer), $.isFunction(opts.onBeforeWrite) && opts.onBeforeWrite(undefined, getBuffer(), 0, opts)), unmaskedvalue(el);
 
             case "mask":
                 !function (elem) {
@@ -139900,7 +140382,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
                             var el = document.createElement("input");
                             el.setAttribute("type", elementType), isSupported = "text" === el.type, el = null;
                         } else isSupported = "partial";
-                        return !1 !== isSupported ? function (npt) {
+                        return !1 !== isSupported && function (npt) {
                             function getter() {
                                 return this.inputmask ? this.inputmask.opts.autoUnmask ? this.inputmask.unmaskedvalue() : -1 !== getLastValidPosition() || !0 !== opts.nullable ? document.activeElement === this && opts.clearMaskOnLostFocus ? (isRTL ? clearOptionalTail(getBuffer().slice()).reverse() : clearOptionalTail(getBuffer().slice())).join("") : valueGet.call(this) : "" : valueGet.call(this);
                             }
@@ -139973,10 +140455,10 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
                                     });
                                 }(npt));
                             }
-                        }(input) : input.inputmask = undefined, isSupported;
+                        }(input), isSupported;
                     }(elem, opts);
-                    if (!1 !== isSupported && (el = elem, $el = $(el), maxLength = el !== undefined ? el.maxLength : undefined, -1 === maxLength && (maxLength = undefined), !0 === opts.colorMask && initializeColorMask(el), android && (el.hasOwnProperty("inputmode") && (el.inputmode = opts.inputmode, el.setAttribute("inputmode", opts.inputmode)), "rtfm" === opts.androidHack && (!0 !== opts.colorMask && initializeColorMask(el), el.type = "password")), !0 === isSupported && (EventRuler.on(el, "submit", EventHandlers.submitEvent), EventRuler.on(el, "reset", EventHandlers.resetEvent), EventRuler.on(el, "mouseenter", EventHandlers.mouseenterEvent), EventRuler.on(el, "blur", EventHandlers.blurEvent), EventRuler.on(el, "focus", EventHandlers.focusEvent), EventRuler.on(el, "mouseleave", EventHandlers.mouseleaveEvent), !0 !== opts.colorMask && EventRuler.on(el, "click", EventHandlers.clickEvent), EventRuler.on(el, "dblclick", EventHandlers.dblclickEvent), EventRuler.on(el, "paste", EventHandlers.pasteEvent), EventRuler.on(el, "dragdrop", EventHandlers.pasteEvent), EventRuler.on(el, "drop", EventHandlers.pasteEvent), EventRuler.on(el, "cut", EventHandlers.cutEvent), EventRuler.on(el, "complete", opts.oncomplete), EventRuler.on(el, "incomplete", opts.onincomplete), EventRuler.on(el, "cleared", opts.oncleared), android || !0 === opts.inputEventOnly ? el.removeAttribute("maxLength") : (EventRuler.on(el, "keydown", EventHandlers.keydownEvent), EventRuler.on(el, "keypress", EventHandlers.keypressEvent)), EventRuler.on(el, "compositionstart", $.noop), EventRuler.on(el, "compositionupdate", $.noop), EventRuler.on(el, "compositionend", $.noop), EventRuler.on(el, "keyup", $.noop), EventRuler.on(el, "input", EventHandlers.inputFallBackEvent), EventRuler.on(el, "beforeinput", $.noop)), EventRuler.on(el, "setvalue", EventHandlers.setValueEvent), undoValue = getBufferTemplate().join(""), "" !== el.inputmask._valueGet(!0) || !1 === opts.clearMaskOnLostFocus || document.activeElement === el)) {
-                        var initialValue = $.isFunction(opts.onBeforeMask) ? opts.onBeforeMask.call(inputmask, el.inputmask._valueGet(!0), opts) || el.inputmask._valueGet(!0) : el.inputmask._valueGet(!0);
+                    if (!1 !== isSupported && (el = elem, $el = $(el), !0 === opts.colorMask && initializeColorMask(el), android && (el.hasOwnProperty("inputmode") && (el.inputmode = opts.inputmode, el.setAttribute("inputmode", opts.inputmode)), "rtfm" === opts.androidHack && (!0 !== opts.colorMask && initializeColorMask(el), el.type = "password")), !0 === isSupported && (EventRuler.on(el, "submit", EventHandlers.submitEvent), EventRuler.on(el, "reset", EventHandlers.resetEvent), EventRuler.on(el, "mouseenter", EventHandlers.mouseenterEvent), EventRuler.on(el, "blur", EventHandlers.blurEvent), EventRuler.on(el, "focus", EventHandlers.focusEvent), EventRuler.on(el, "mouseleave", EventHandlers.mouseleaveEvent), !0 !== opts.colorMask && EventRuler.on(el, "click", EventHandlers.clickEvent), EventRuler.on(el, "dblclick", EventHandlers.dblclickEvent), EventRuler.on(el, "paste", EventHandlers.pasteEvent), EventRuler.on(el, "dragdrop", EventHandlers.pasteEvent), EventRuler.on(el, "drop", EventHandlers.pasteEvent), EventRuler.on(el, "cut", EventHandlers.cutEvent), EventRuler.on(el, "complete", opts.oncomplete), EventRuler.on(el, "incomplete", opts.onincomplete), EventRuler.on(el, "cleared", opts.oncleared), android || !0 === opts.inputEventOnly || (EventRuler.on(el, "keydown", EventHandlers.keydownEvent), EventRuler.on(el, "keypress", EventHandlers.keypressEvent)), EventRuler.on(el, "compositionstart", $.noop), EventRuler.on(el, "compositionupdate", $.noop), EventRuler.on(el, "compositionend", $.noop), EventRuler.on(el, "keyup", $.noop), EventRuler.on(el, "input", EventHandlers.inputFallBackEvent), EventRuler.on(el, "beforeinput", $.noop)), EventRuler.on(el, "setvalue", EventHandlers.setValueEvent), undoValue = getBufferTemplate().join(""), "" !== el.inputmask._valueGet(!0) || !1 === opts.clearMaskOnLostFocus || document.activeElement === el)) {
+                        var initialValue = $.isFunction(opts.onBeforeMask) ? opts.onBeforeMask(el.inputmask._valueGet(!0), opts) || el.inputmask._valueGet(!0) : el.inputmask._valueGet(!0);
                         "" !== initialValue && checkVal(el, !0, !1, isRTL ? initialValue.split("").reverse() : initialValue.split(""));
                         var buffer = getBuffer().slice();
                         undoValue = buffer.join(""), !1 === isComplete(buffer) && opts.clearIncomplete && resetMaskSet(), opts.clearMaskOnLostFocus && document.activeElement !== el && (-1 === getLastValidPosition() ? buffer = [] : clearOptionalTail(buffer)), writeBuffer(el, buffer), document.activeElement === el && caret(el, seekNext(getLastValidPosition()));
@@ -139985,7 +140467,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
                 break;
 
             case "format":
-                return valueBuffer = ($.isFunction(opts.onBeforeMask) ? opts.onBeforeMask.call(inputmask, actionObj.value, opts) || actionObj.value : actionObj.value).split(""), checkVal(undefined, !0, !1, isRTL ? valueBuffer.reverse() : valueBuffer), actionObj.metadata ? {
+                return valueBuffer = ($.isFunction(opts.onBeforeMask) ? opts.onBeforeMask(actionObj.value, opts) || actionObj.value : actionObj.value).split(""), checkVal(undefined, !0, !1, isRTL ? valueBuffer.reverse() : valueBuffer), actionObj.metadata ? {
                     value: isRTL ? getBuffer().slice().reverse().join("") : getBuffer().join(""),
                     metadata: maskScope.call(this, {
                         action: "getmetadata"
@@ -140060,7 +140542,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
             onKeyDown: $.noop,
             onBeforeMask: null,
             onBeforePaste: function onBeforePaste(pastedValue, opts) {
-                return $.isFunction(opts.onBeforeMask) ? opts.onBeforeMask.call(this, pastedValue, opts) : pastedValue;
+                return $.isFunction(opts.onBeforeMask) ? opts.onBeforeMask(pastedValue, opts) : pastedValue;
             },
             onBeforeWrite: null,
             onUnMask: null,
@@ -140092,12 +140574,11 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
             casing: null,
             inputmode: "verbatim",
             colorMask: !1,
-            androidHack: !1,
-            importDataAttributes: !0
+            androidHack: !1
         },
         definitions: {
             "9": {
-                validator: "[0-9\uFF11-\uFF19]",
+                validator: "[0-9]",
                 cardinality: 1,
                 definitionSymbol: "*"
             },
@@ -140107,7 +140588,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
                 definitionSymbol: "*"
             },
             "*": {
-                validator: "[0-9\uFF11-\uFF19A-Za-z\u0410-\u044F\u0401\u0451\xC0-\xFF\xB5]",
+                validator: "[0-9A-Za-z\u0410-\u044F\u0401\u0451\xC0-\xFF\xB5]",
                 cardinality: 1
             }
         },
@@ -140118,43 +140599,42 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
                 function importOption(option, optionData) {
                     null !== (optionData = optionData !== undefined ? optionData : npt.getAttribute(dataAttribute + "-" + option)) && ("string" == typeof optionData && (0 === option.indexOf("on") ? optionData = window[optionData] : "false" === optionData ? optionData = !1 : "true" === optionData && (optionData = !0)), userOptions[option] = optionData);
                 }
-                if (!0 === opts.importDataAttributes) {
-                    var option,
-                        dataoptions,
-                        optionData,
-                        p,
-                        attrOptions = npt.getAttribute(dataAttribute);
-                    if (attrOptions && "" !== attrOptions && (attrOptions = attrOptions.replace(new RegExp("'", "g"), '"'), dataoptions = JSON.parse("{" + attrOptions + "}")), dataoptions) {
+                ("rtl" === npt.dir || opts.rightAlign) && (npt.style.textAlign = "right"), ("rtl" === npt.dir || opts.numericInput) && (npt.dir = "ltr", npt.removeAttribute("dir"), opts.isRTL = !0);
+                var option,
+                    dataoptions,
+                    optionData,
+                    p,
+                    attrOptions = npt.getAttribute(dataAttribute);
+                if (attrOptions && "" !== attrOptions && (attrOptions = attrOptions.replace(new RegExp("'", "g"), '"'), dataoptions = JSON.parse("{" + attrOptions + "}")), dataoptions) {
+                    optionData = undefined;
+                    for (p in dataoptions) {
+                        if ("alias" === p.toLowerCase()) {
+                            optionData = dataoptions[p];
+                            break;
+                        }
+                    }
+                }
+                importOption("alias", optionData), userOptions.alias && resolveAlias(userOptions.alias, userOptions, opts);
+                for (option in opts) {
+                    if (dataoptions) {
                         optionData = undefined;
                         for (p in dataoptions) {
-                            if ("alias" === p.toLowerCase()) {
+                            if (p.toLowerCase() === option.toLowerCase()) {
                                 optionData = dataoptions[p];
                                 break;
                             }
                         }
                     }
-                    importOption("alias", optionData), userOptions.alias && resolveAlias(userOptions.alias, userOptions, opts);
-                    for (option in opts) {
-                        if (dataoptions) {
-                            optionData = undefined;
-                            for (p in dataoptions) {
-                                if (p.toLowerCase() === option.toLowerCase()) {
-                                    optionData = dataoptions[p];
-                                    break;
-                                }
-                            }
-                        }
-                        importOption(option, optionData);
-                    }
+                    importOption(option, optionData);
                 }
-                return $.extend(!0, opts, userOptions), ("rtl" === npt.dir || opts.rightAlign) && (npt.style.textAlign = "right"), ("rtl" === npt.dir || opts.numericInput) && (npt.dir = "ltr", npt.removeAttribute("dir"), opts.isRTL = !0), opts;
+                return $.extend(!0, opts, userOptions), opts;
             }
             var that = this;
             return "string" == typeof elems && (elems = document.getElementById(elems) || document.querySelectorAll(elems)), elems = elems.nodeName ? [elems] : elems, $.each(elems, function (ndx, el) {
                 var scopedOpts = $.extend(!0, {}, that.opts);
                 importAttributeOptions(el, scopedOpts, $.extend(!0, {}, that.userOptions), that.dataAttribute);
                 var maskset = generateMaskSet(scopedOpts, that.noMasksCache);
-                maskset !== undefined && (el.inputmask !== undefined && (el.inputmask.opts.autoUnmask = !0, el.inputmask.remove()), el.inputmask = new Inputmask(undefined, undefined, !0), el.inputmask.opts = scopedOpts, el.inputmask.noMasksCache = that.noMasksCache, el.inputmask.userOptions = $.extend(!0, {}, that.userOptions), el.inputmask.isRTL = scopedOpts.isRTL || scopedOpts.numericInput, el.inputmask.el = el, el.inputmask.maskset = maskset, $.data(el, "_inputmask_opts", scopedOpts), maskScope.call(el.inputmask, {
+                maskset !== undefined && (el.inputmask !== undefined && el.inputmask.remove(), el.inputmask = new Inputmask(undefined, undefined, !0), el.inputmask.opts = scopedOpts, el.inputmask.noMasksCache = that.noMasksCache, el.inputmask.userOptions = $.extend(!0, {}, that.userOptions), el.inputmask.isRTL = scopedOpts.isRTL, el.inputmask.el = el, el.inputmask.maskset = maskset, $.data(el, "_inputmask_opts", scopedOpts), maskScope.call(el.inputmask, {
                     action: "mask"
                 }));
             }), elems && elems[0] ? elems[0].inputmask || this : this;
@@ -140214,7 +140694,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
             function insertTestDefinition(mtoken, element, position) {
                 position = position !== undefined ? position : mtoken.matches.length;
                 var prevMatch = mtoken.matches[position - 1];
-                if (regexMask) 0 === element.indexOf("[") || escaped && /\\d|\\s|\\w]/i.test(element) || "." === element ? mtoken.matches.splice(position++, 0, {
+                if (regexMask) 0 === element.indexOf("[") || escaped ? mtoken.matches.splice(position++, 0, {
                     fn: new RegExp(element, opts.casing ? "i" : ""),
                     cardinality: 1,
                     optionality: mtoken.isOptional,
@@ -140223,7 +140703,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
                     def: element,
                     placeholder: undefined,
                     nativeDef: element
-                }) : (escaped && (element = element[element.length - 1]), $.each(element.split(""), function (ndx, lmnt) {
+                }) : $.each(element.split(""), function (ndx, lmnt) {
                     prevMatch = mtoken.matches[position - 1], mtoken.matches.splice(position++, 0, {
                         fn: null,
                         cardinality: 0,
@@ -140234,7 +140714,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
                         placeholder: opts.staticDefinitionSymbol !== undefined ? lmnt : undefined,
                         nativeDef: lmnt
                     });
-                })), escaped = !1;else {
+                }), escaped = !1;else {
                     var maskdef = (opts.definitions ? opts.definitions[element] : undefined) || Inputmask.prototype.definitions[element];
                     if (maskdef && !escaped) {
                         for (var prevalidators = maskdef.prevalidator, prevalidatorsL = prevalidators ? prevalidators.length : 0, i = 1; i < maskdef.cardinality; i++) {
@@ -140323,7 +140803,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
                 openenings = [],
                 maskTokens = [];
             for (regexMask && (opts.optionalmarker.start = undefined, opts.optionalmarker.end = undefined); match = regexMask ? regexTokenizer.exec(mask) : tokenizer.exec(mask);) {
-                if (m = match[0], regexMask) switch (m.charAt(0)) {
+                if (m = match[0], regexMask && !0 !== escaped) switch (m.charAt(0)) {
                     case "?":
                         m = "{0,1}";
                         break;
@@ -140452,7 +140932,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     }, Inputmask;
 });
 
-},{"./dependencyLibs/inputmask.dependencyLib":588,"./global/document":589,"./global/window":590}],593:[function(require,module,exports){
+},{"./dependencyLibs/inputmask.dependencyLib":590,"./global/document":591,"./global/window":592}],595:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -140462,7 +140942,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 * https://github.com/RobinHerbots/Inputmask
 * Copyright (c) 2010 - 2017 Robin Herbots
 * Licensed under the MIT license (http://www.opensource.org/licenses/mit-license.php)
-* Version: 3.3.8
+* Version: 3.3.7
 */
 
 !function (factory) {
@@ -140519,7 +140999,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
             unmaskAsNumber: !1,
             inputmode: "numeric",
             preValidation: function preValidation(buffer, pos, c, isSelection, opts) {
-                if ("-" === c || c === opts.negationSymbol.front) return !0 === opts.allowMinus && (opts.isNegative = opts.isNegative === undefined || !opts.isNegative, "" === buffer.join("") || {
+                if ("-" === c || c == opts.negationSymbol.front) return !0 === opts.allowMinus && (opts.isNegative = opts.isNegative === undefined || !opts.isNegative, "" === buffer.join("") || {
                     caret: pos,
                     dopost: !0
                 });
@@ -140534,15 +141014,15 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
             postValidation: function postValidation(buffer, currentResult, opts) {
                 var suffix = opts.suffix.split(""),
                     prefix = opts.prefix.split("");
-                if (currentResult.pos === undefined && currentResult.caret !== undefined && !0 !== currentResult.dopost) return currentResult;
-                var caretPos = currentResult.caret !== undefined ? currentResult.caret : currentResult.pos,
+                if (currentResult.pos == undefined && currentResult.caret !== undefined && !0 !== currentResult.dopost) return currentResult;
+                var caretPos = currentResult.caret != undefined ? currentResult.caret : currentResult.pos,
                     maskedValue = buffer.slice();
                 opts.numericInput && (caretPos = maskedValue.length - caretPos - 1, maskedValue = maskedValue.reverse());
                 var charAtPos = maskedValue[caretPos];
-                if (charAtPos === opts.groupSeparator && (caretPos += 1, charAtPos = maskedValue[caretPos]), caretPos === maskedValue.length - opts.suffix.length - 1 && charAtPos === opts.radixPoint) return currentResult;
+                if (charAtPos === opts.groupSeparator && (caretPos += 1, charAtPos = maskedValue[caretPos]), caretPos == maskedValue.length - opts.suffix.length - 1 && charAtPos === opts.radixPoint) return currentResult;
                 charAtPos !== undefined && charAtPos !== opts.radixPoint && charAtPos !== opts.negationSymbol.front && charAtPos !== opts.negationSymbol.back && (maskedValue[caretPos] = "?", opts.prefix.length > 0 && caretPos >= (!1 === opts.isNegative ? 1 : 0) && caretPos < opts.prefix.length - 1 + (!1 === opts.isNegative ? 1 : 0) ? prefix[caretPos - (!1 === opts.isNegative ? 1 : 0)] = "?" : opts.suffix.length > 0 && caretPos >= maskedValue.length - opts.suffix.length - (!1 === opts.isNegative ? 1 : 0) && (suffix[caretPos - (maskedValue.length - opts.suffix.length - (!1 === opts.isNegative ? 1 : 0))] = "?")), prefix = prefix.join(""), suffix = suffix.join("");
                 var processValue = maskedValue.join("").replace(prefix, "");
-                if (processValue = processValue.replace(suffix, ""), processValue = processValue.replace(new RegExp(Inputmask.escapeRegex(opts.groupSeparator), "g"), ""), processValue = processValue.replace(new RegExp("[-" + Inputmask.escapeRegex(opts.negationSymbol.front) + "]", "g"), ""), processValue = processValue.replace(new RegExp(Inputmask.escapeRegex(opts.negationSymbol.back) + "$"), ""), isNaN(opts.placeholder) && (processValue = processValue.replace(new RegExp(Inputmask.escapeRegex(opts.placeholder), "g"), "")), processValue.length > 1 && 1 !== processValue.indexOf(opts.radixPoint) && ("0" === charAtPos && (processValue = processValue.replace(/^\?/g, "")), processValue = processValue.replace(/^0/g, "")), processValue.charAt(0) === opts.radixPoint && "" !== opts.radixPoint && !0 !== opts.numericInput && (processValue = "0" + processValue), "" !== processValue) {
+                if (processValue = processValue.replace(suffix, ""), processValue = processValue.replace(new RegExp(Inputmask.escapeRegex(opts.groupSeparator), "g"), ""), processValue = processValue.replace(new RegExp("[-" + Inputmask.escapeRegex(opts.negationSymbol.front) + "]", "g"), ""), processValue = processValue.replace(new RegExp(Inputmask.escapeRegex(opts.negationSymbol.back) + "$"), ""), isNaN(opts.placeholder) && (processValue = processValue.replace(new RegExp(Inputmask.escapeRegex(opts.placeholder), "g"), "")), processValue.length > 1 && 1 !== processValue.indexOf(opts.radixPoint) && ("0" == charAtPos && (processValue = processValue.replace(/^\?/g, "")), processValue = processValue.replace(/^0/g, "")), processValue.charAt(0) === opts.radixPoint && "" !== opts.radixPoint && !0 !== opts.numericInput && (processValue = "0" + processValue), "" !== processValue) {
                     if (processValue = processValue.split(""), (!opts.digitsOptional || opts.enforceDigitsOnBlur && "blur" === currentResult.event) && isFinite(opts.digits)) {
                         var radixPosition = $.inArray(opts.radixPoint, processValue),
                             rpb = $.inArray(opts.radixPoint, maskedValue);
@@ -140551,26 +141031,23 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
                             opts.digitsOptional && (!opts.enforceDigitsOnBlur || "blur" !== currentResult.event) || processValue[radixPosition + i] !== undefined && processValue[radixPosition + i] !== opts.placeholder.charAt(0) ? -1 !== rpb && maskedValue[rpb + i] !== undefined && (processValue[radixPosition + i] = processValue[radixPosition + i] || maskedValue[rpb + i]) : processValue[radixPosition + i] = currentResult.placeholder || opts.placeholder.charAt(0);
                         }
                     }
-                    if (!0 !== opts.autoGroup || "" === opts.groupSeparator || charAtPos === opts.radixPoint && currentResult.pos === undefined && !currentResult.dopost) processValue = processValue.join("");else {
-                        var addRadix = processValue[processValue.length - 1] === opts.radixPoint && currentResult.c === opts.radixPoint;
-                        processValue = Inputmask(function (buffer, opts) {
-                            var postMask = "";
-                            if (postMask += "(" + opts.groupSeparator + "*{" + opts.groupSize + "}){*}", "" !== opts.radixPoint) {
-                                var radixSplit = buffer.join("").split(opts.radixPoint);
-                                radixSplit[1] && (postMask += opts.radixPoint + "*{" + radixSplit[1].match(/^\d*\??\d*/)[0].length + "}");
+                    !0 !== opts.autoGroup || "" === opts.groupSeparator || charAtPos === opts.radixPoint && currentResult.pos === undefined && !currentResult.dopost ? processValue = processValue.join("") : (processValue = Inputmask(function (buffer, opts) {
+                        var postMask = "";
+                        if (postMask += "(" + opts.groupSeparator + "*{" + opts.groupSize + "}){*}", "" !== opts.radixPoint) {
+                            var radixSplit = buffer.join("").split(opts.radixPoint);
+                            radixSplit[1] && (postMask += opts.radixPoint + "*{" + radixSplit[1].match(/^\d*\??\d*/)[0].length + "}");
+                        }
+                        return postMask;
+                    }(processValue, opts), {
+                        numericInput: !0,
+                        jitMasking: !0,
+                        definitions: {
+                            "*": {
+                                validator: "[0-9?]",
+                                cardinality: 1
                             }
-                            return postMask;
-                        }(processValue, opts), {
-                            numericInput: !0,
-                            jitMasking: !0,
-                            definitions: {
-                                "*": {
-                                    validator: "[0-9?]",
-                                    cardinality: 1
-                                }
-                            }
-                        }).format(processValue.join("")), addRadix && (processValue += opts.radixPoint), processValue.charAt(0) === opts.groupSeparator && processValue.substr(1);
-                    }
+                        }
+                    }).format(processValue.join("")), processValue.charAt(0) === opts.groupSeparator && processValue.substr(1));
                 }
                 if (opts.isNegative && "blur" === currentResult.event && (opts.isNegative = "0" !== processValue), processValue = prefix + processValue, processValue += suffix, opts.isNegative && (processValue = opts.negationSymbol.front + processValue, processValue += opts.negationSymbol.back), processValue = processValue.split(""), charAtPos !== undefined) if (charAtPos !== opts.radixPoint && charAtPos !== opts.negationSymbol.front && charAtPos !== opts.negationSymbol.back) caretPos = $.inArray("?", processValue), caretPos > -1 ? processValue[caretPos] = charAtPos : caretPos = currentResult.caret || 0;else if (charAtPos === opts.radixPoint || charAtPos === opts.negationSymbol.front || charAtPos === opts.negationSymbol.back) {
                     var newCaretPos = $.inArray(charAtPos, processValue);
@@ -140613,6 +141090,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
                         }
                         return opts.postValidation(buffer, {
                             caret: caretPos,
+                            dopost: !0,
                             placeholder: "0",
                             event: "blur"
                         }, opts);
@@ -140705,7 +141183,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
                 }
                 var kommaMatches = initialValue.match(/,/g),
                     dotMatches = initialValue.match(/\./g);
-                if (dotMatches && kommaMatches ? dotMatches.length > kommaMatches.length ? (initialValue = initialValue.replace(/\./g, ""), initialValue = initialValue.replace(",", opts.radixPoint)) : kommaMatches.length > dotMatches.length ? (initialValue = initialValue.replace(/,/g, ""), initialValue = initialValue.replace(".", opts.radixPoint)) : initialValue = initialValue.indexOf(".") < initialValue.indexOf(",") ? initialValue.replace(/\./g, "") : initialValue.replace(/,/g, "") : initialValue = initialValue.replace(new RegExp(Inputmask.escapeRegex(opts.groupSeparator), "g"), ""), 0 === opts.digits && (-1 !== initialValue.indexOf(".") ? initialValue = initialValue.substring(0, initialValue.indexOf(".")) : -1 !== initialValue.indexOf(",") && (initialValue = initialValue.substring(0, initialValue.indexOf(",")))), "" !== opts.radixPoint && isFinite(opts.digits) && -1 !== initialValue.indexOf(opts.radixPoint)) {
+                if (dotMatches && kommaMatches ? dotMatches.length > kommaMatches.length ? (initialValue = initialValue.replace(/\./g, ""), initialValue = initialValue.replace(",", opts.radixPoint)) : kommaMatches.length > dotMatches.length ? (initialValue = initialValue.replace(/,/g, ""), initialValue = initialValue.replace(".", opts.radixPoint)) : initialValue = initialValue.indexOf(".") < initialValue.indexOf(",") ? initialValue.replace(/\./g, "") : initialValue = initialValue.replace(/,/g, "") : initialValue = initialValue.replace(new RegExp(Inputmask.escapeRegex(opts.groupSeparator), "g"), ""), 0 === opts.digits && (-1 !== initialValue.indexOf(".") ? initialValue = initialValue.substring(0, initialValue.indexOf(".")) : -1 !== initialValue.indexOf(",") && (initialValue = initialValue.substring(0, initialValue.indexOf(",")))), "" !== opts.radixPoint && isFinite(opts.digits) && -1 !== initialValue.indexOf(opts.radixPoint)) {
                     var valueParts = initialValue.split(opts.radixPoint),
                         decPart = valueParts[1].match(new RegExp("\\d*"))[0];
                     if (parseInt(opts.digits) < decPart.toString().length) {
@@ -140718,7 +141196,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
             canClearPosition: function canClearPosition(maskset, position, lvp, strict, opts) {
                 var vp = maskset.validPositions[position],
                     canClear = vp.input !== opts.radixPoint || null !== maskset.validPositions[position].match.fn && !1 === opts.decimalProtect || vp.input === opts.radixPoint && maskset.validPositions[position + 1] && null === maskset.validPositions[position + 1].match.fn || isFinite(vp.input) || position === lvp || vp.input === opts.groupSeparator || vp.input === opts.negationSymbol.front || vp.input === opts.negationSymbol.back;
-                return !canClear || "+" !== vp.match.nativeDef && "-" !== vp.match.nativeDef || (opts.isNegative = !1), canClear;
+                return !canClear || "+" != vp.match.nativeDef && "-" != vp.match.nativeDef || (opts.isNegative = !1), canClear;
             },
             onKeyDown: function onKeyDown(e, buffer, caretPos, opts) {
                 var $input = $(this);
@@ -140765,7 +141243,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     }), Inputmask;
 });
 
-},{"./dependencyLibs/inputmask.dependencyLib":588,"./inputmask":592}],594:[function(require,module,exports){
+},{"./dependencyLibs/inputmask.dependencyLib":590,"./inputmask":594}],596:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -140775,7 +141253,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 * https://github.com/RobinHerbots/Inputmask
 * Copyright (c) 2010 - 2017 Robin Herbots
 * Licensed under the MIT license (http://www.opensource.org/licenses/mit-license.php)
-* Version: 3.3.8
+* Version: 3.3.7
 */
 
 !function (factory) {
@@ -140833,7 +141311,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     }), Inputmask;
 });
 
-},{"./dependencyLibs/inputmask.dependencyLib":588,"./inputmask":592}],595:[function(require,module,exports){
+},{"./dependencyLibs/inputmask.dependencyLib":590,"./inputmask":594}],597:[function(require,module,exports){
 (function (global){
 "use strict";
 
@@ -140844,7 +141322,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 * https://github.com/RobinHerbots/Inputmask
 * Copyright (c) 2010 - 2017 Robin Herbots
 * Licensed under the MIT license (http://www.opensource.org/licenses/mit-license.php)
-* Version: 3.3.8
+* Version: 3.3.7
 */
 
 !function (factory) {
@@ -140904,15 +141382,21 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 });
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"./inputmask":592}],596:[function(require,module,exports){
+},{"./inputmask":594}],598:[function(require,module,exports){
 module.exports={
 	"root": {
 		"community": {
+			"publish_button_msg": "Crea una publicación aquí",
+			"leave_channel": "Abandonar canal",
+			"no_results": "No hay entradas para el canal",
+			"entry_actions": {
+				"edit_entry": "Editar publicación",
+				"delete_entry": "Eliminar"
+			},
 			"verify_account": {
 				"description": "Verifica tu cuenta para acceder a contenido premium",
 				"label_action": "Activar cuenta"
-			},
-			"no_results": "No hay entradas para el canal"
+			}
 		},
 		"discussion": {
 			"placeholder_field": "Escribe tu comentario",
@@ -140921,6 +141405,10 @@ module.exports={
 		},
 		"comment": {
 			"no_results": "Inicia un comentario de discusión"
+		},
+		"confirm_window": {
+			"cancel_button": "Cancelar",
+			"confirm_button": "Confirmar"
 		}
 	},
 	"es-CO": {

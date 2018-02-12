@@ -7,7 +7,7 @@ import { Route, withRouter, Switch } from 'react-router-dom';
 import { LIST_ID as listIdWall } from '../../stores/wall';
 import { composables as actionCreators } from '../../stores/paginator';
 import { decorators, currentQuery } from '@orange-marmalade/paginate-this';
-import { range } from 'lodash';
+import { range, isEqual } from 'lodash';
 import NoSSR from 'react-no-ssr';
 import { thumbs } from '../../helpers/states';
 import { loadSVGEntryAnimation } from '../../init-app';
@@ -95,7 +95,7 @@ class WallEntries extends Component {
     shouldComponentUpdate(nextProps) {
         const { results, isLoading, isAdding, shouldUpdate } = this.props;
 
-        return !!(results !== nextProps.results ||
+        return !!(!isEqual(results, nextProps.results) ||
             isLoading !== nextProps.isLoading ||
             isAdding !== nextProps.isAdding);
     }

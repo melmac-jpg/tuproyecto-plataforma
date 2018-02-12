@@ -6,7 +6,7 @@
 // a. Styles Base
 // 01. Styles link close inside content
 // 02. Styles for jQuery-ui
-// 05. Styles for starts rating
+// 05. Styles for stars rating
 // 08. Styles for user card
 // 09. Styles for share buttons
 // 10. Styles for calendars
@@ -166,9 +166,9 @@ a.content-close {
 	background-image: tp-image-url('jquery.ui/ui-bg_flat_75_ffffff_40x100.png');
 }
 
-// ============================
-// 05. Styles for starts rating
-// ============================
+// ===========================
+// 05. Styles for stars rating
+// ===========================
 .assessment-stars {
 	padding: rem-calc(5 0);
 	line-height: 1;

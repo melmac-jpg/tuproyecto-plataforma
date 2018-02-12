@@ -6,8 +6,8 @@
 	"db": {
 		"name": "tuproyecto",
 		"host": "172.31.44.90",
-		"username": "tuproyecto",
-		"password": "mongoTupr0y3ct0"
+		"username": "",
+		"password": ""
 	},
 	"session": {
 		"secret": "TuProyecto",

@@ -1,11 +1,11 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import $ from 'jquery';
-import { map, isObject } from 'lodash';
+import { isObject } from 'lodash';
 
 const errorItems = (errors) => (
 	<ul>
-		{map(errors, (err) => <li>{err[0]}</li>)}
+		{Object.keys(errors).map(key => <li key={key}>{errors[key][0]}</li>)}
 	</ul>
 );
 
@@ -88,7 +88,7 @@ class AlertBox extends Component {
 				{ isObject(this.state.text) ?
 					errorItems(this.state.text)
 					:
-					(<span>{ this.state.text }</span>)
+					<span>{ this.state.text }</span>
 				}
 				{ close && <a href="#" className="close" onClick={this._handleClose}>&times;</a> }
 			</div>
