@@ -6,14 +6,14 @@ const initialState = {
 };
 
 // action types
-export const types = {
+export const actionTypes = {
 	'SET_ERROR_MESSAGE': '@@error/SET_ERROR_MESSAGE'
 };
 
 // action creators
 export const actionCreators = {
 	errorMessage : (error) => ({
-		type: types.SET_ERROR_MESSAGE,
+		type: actionTypes.SET_ERROR_MESSAGE,
 		payload: error,
 		error: true
 	})
@@ -34,7 +34,7 @@ export default function reducer (state = initialState, action) {
 	const { type, payload, error } = action;
 
 	switch(type) {
-		case types.SET_ERROR_MESSAGE:
+		case actionTypes.SET_ERROR_MESSAGE:
 			return {...state, ...payload, showAlert: true};
 		default:
 			return state;

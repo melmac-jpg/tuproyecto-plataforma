@@ -1,11 +1,17 @@
 {
 	"root": {
 		"community": {
+			"publish_button_msg": "Crea una publicación aquí",
+			"leave_channel": "Abandonar canal",
+			"no_results": "No hay entradas para el canal",
+			"entry_actions": {
+				"edit_entry": "Editar publicación",
+				"delete_entry": "Eliminar"
+			},
 			"verify_account": {
 				"description": "Verifica tu cuenta para acceder a contenido premium",
 				"label_action": "Activar cuenta"
-			},
-			"no_results": "No hay entradas para el canal"
+			}
 		},
 		"discussion": {
 			"placeholder_field": "Escribe tu comentario",
@@ -14,6 +20,10 @@
 		},
 		"comment": {
 			"no_results": "Inicia un comentario de discusión"
+		},
+		"confirm_window": {
+			"cancel_button": "Cancelar",
+			"confirm_button": "Confirmar"
 		}
 	},
 	"es-CO": {

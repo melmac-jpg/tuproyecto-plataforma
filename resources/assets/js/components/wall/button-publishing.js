@@ -1,13 +1,13 @@
 // resources/assets/js/components/wall/button-publishing.js
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
+import { formatMessage } from '../../init-app';
 import { bindActionCreators } from 'redux';
 import { connect } from 'react-redux';
 import { actionCreators } from '../../stores/wall';
 import { strToNickname, imageDefault } from '../../helpers/misc';
 import { thumbs } from '../../helpers/states';
 import { Link } from 'react-router-dom';
-import axios from 'axios';
 
 class ButtonPublishing extends Component {
     constructor(props) {
@@ -51,12 +51,12 @@ class ButtonPublishing extends Component {
                     { currentChannel && !currentChannel.canalAbierto &&
                         (<ul className="list-icons-browse text-sm gray-light-text">
                             <li>
-                                <a data-dropdown={`drop-opts-comunity-user`} aria-controls={`drop-opts-comunity-user`} data-options="is_hover:true" className="is-hovered">
+                                <a data-dropdown={`drop-opts-community-user`} aria-controls={`drop-opts-community-user`} data-options="is_hover:true" className="is-hovered">
                                     <i className="mdi mdi-settings mdi-18"></i>
                                 </a>
-                                <ul id="drop-opts-comunity-user" data-dropdown-content className="opts-action-dropdown radius no-arrow text-md" aria-hidden="true">
+                                <ul id="drop-opts-community-user" data-dropdown-content className="opts-action-dropdown radius no-arrow text-md" aria-hidden="true">
                                     <li>
-                                        <a href="#" onClick={this.handleUnsubscribe}>Abandonar canal <i className="mdi mdi-account-off mdi-24 vcenter"></i></a>
+                                        <a href="#" onClick={this.handleUnsubscribe}>{formatMessage('community/leave_channel')} <i className="mdi mdi-account-off mdi-24 vcenter"></i></a>
                                     </li>
                                 </ul>
                             </li>
@@ -87,7 +87,7 @@ class ButtonPublishing extends Component {
                                 <img src={ownerData.imagenUsuario} alt={strToNickname(ownerData.nicknameUsuario)} onError={e => { imageDefault(e.target, thumbs.avatar()) }} className="rounded-img size35" />
                             </li>
                             <li>
-                                <span className="gray-base-text text-md normal-text">Crea una publicación aquí</span>
+                                <span className="gray-base-text text-md normal-text">{formatMessage('community/publish_button_msg')}</span>
                             </li>
                         </ul>
                     </Link>)
@@ -104,7 +104,8 @@ ButtonPublishing.propTypes = {
     ownerData: PropTypes.object.isRequired,
     hasChannel: PropTypes.bool,
     channelUrl: PropTypes.string,
-    channels: PropTypes.array
+    channels: PropTypes.array,
+    unsubscribeChannel: PropTypes.func.isRequired
 };
 
 ButtonPublishing.defaultProps = {

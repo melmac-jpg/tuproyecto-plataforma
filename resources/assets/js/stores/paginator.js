@@ -111,9 +111,9 @@ function actionCreators(config) {
 
             return dispatch(pageActions.setFilters(states));
         },
-        // ---------------------------------------
+        // ----------------------------------------
         // dispatcher actions customize for the app
-        // ---------------------------------------
+        // ----------------------------------------
         loadEntries: (pageInfo) => (dispatch, getState) => {
             const { params:{ endpoint, loadTypes, cancelFecth } } = listConfig(listId);
             // if(typeof cancelFecth === 'function') cancelFecth('Operation canceled by the user.');
@@ -136,7 +136,6 @@ function actionCreators(config) {
             const { form, session } = getState();
 
             const storeData = storeCreator(storeTypes, endpointPost);
-
 
             const promise = dispatch(_actionCreators.addAsync(storeData({
                 'csrftoken': session.csrftoken,

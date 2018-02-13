@@ -49,14 +49,20 @@ const Publishing = ({ match, location, history, ownerData, channels, passPrivaci
     );
 
     const hasChannel = ({}).hasOwnProperty.call(match.params, 'channel') && !!match.params.channel;
-    const currentChannel = channels.find( ch => hasChannel && (ch.urlCanal === match.params.channel) );
+    const currentChannel = channels.find(ch => hasChannel && (ch.urlCanal === match.params.channel));
     const availablePublish = ownerData.usuarioVerificado && passPrivacity;
 
     return(
         <section className="content-chosen-publishing">
             <Switch>
                 {/*<Route path={`/comunidad/general`} exact render={() => (
-                    <Redirect to={`/comunidad`} />
+                    <Redirect to={{
+                        pathname: `/comunidad`,
+                        state: {
+                            channel: '',
+                            codChannel: ''
+                        }
+                    }} />
                 )} />*/}
 
                 { !availablePublish ?
