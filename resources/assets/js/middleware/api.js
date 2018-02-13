@@ -40,11 +40,10 @@ const callApi = ({ endpoint:fullUrl, schema, data, meta }) => {
 
     return httpApi(fullUrl, setConfig)
         .then(({ data:json }) => {
+            const camelizedJson = camelizeKeys(json);
 
-        const camelizedJson = camelizeKeys(json);
-
-        return camelizedJson; //normalize(camelizedJson, schema);
-    });
+            return camelizedJson; //normalize(camelizedJson, schema);
+        });
 };
 
 /**
@@ -90,6 +89,29 @@ export function storeCreator(types, endpoint) {
                 data: restData,
                 meta: {
                     method: 'post',
+                    csrftoken
+                }
+            }
+        }
+    }
+}
+/**
+ * creator to delete item to the server
+ * @param types { Array }
+ * @param endpoint { Function|String }
+ * @return bound action creator
+ */
+export function deleteCreator(types, endpoint) {
+    return (params = {}, data = {}) => {
+        const { csrftoken, ...restData } = data;
+
+        return {
+            [CALL_API]: {
+                types,
+                endpoint: typeof endpoint === 'function' ? endpoint(params) : endpoint,
+                data: restData,
+                meta: {
+                    method: 'delete',
                     csrftoken
                 }
             }

@@ -390,6 +390,10 @@ html, html a {
 	}
 }
 
+.wrap-text {
+	word-break: break-word;
+}
+
 // styles font sizes
 // ------------------
 .text-xsm {
@@ -446,10 +450,6 @@ html, html a {
 	* {
 		font-size: rem-calc($text-large + 3);
 	}
-}
-
-.wrap-text {
-	word-break: break-word;
 }
 
 // Style for headers

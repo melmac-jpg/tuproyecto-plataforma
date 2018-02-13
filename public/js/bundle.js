@@ -124366,10 +124366,10 @@ module.exports={
 	"NODE_ENV": "development",
 	"TEST": true,
 	"port": 3001,
-	"host": "http://localhost",
+	"host": "http://tuproyecto.com",
 	"db": {
 		"name": "tuproyecto",
-		"host": "172.31.44.90",
+		"host": "localhost",
 		"username": "tuproyecto",
 		"password": "mongoTupr0y3ct0"
 	},
@@ -124972,11 +124972,11 @@ var errorItems = function errorItems(errors) {
 	return _react2.default.createElement(
 		'ul',
 		null,
-		(0, _lodash.map)(errors, function (err) {
+		Object.keys(errors).map(function (key) {
 			return _react2.default.createElement(
 				'li',
-				null,
-				err[0]
+				{ key: key },
+				errors[key][0]
 			);
 		})
 	);
@@ -126498,7 +126498,7 @@ function controlListState(WrapperList) {
                     shouldUpdate = _props3.shouldUpdate;
 
 
-                return !ids.equals(nextProps.ids) || isLoading !== nextProps.isLoading || isAdding !== nextProps.isAdding;
+                return !ids.equals(nextProps.ids) || isLoading !== nextProps.isLoading || isAdding !== nextProps.isAdding || shouldUpdate(this.props, nextProps);
             }
         }, {
             key: 'render',
@@ -130066,6 +130066,8 @@ var _propTypes = require('prop-types');
 
 var _propTypes2 = _interopRequireDefault(_propTypes);
 
+var _initApp = require('../../init-app');
+
 var _redux = require('redux');
 
 var _reactRedux = require('react-redux');
@@ -130077,10 +130079,6 @@ var _misc = require('../../helpers/misc');
 var _states = require('../../helpers/states');
 
 var _reactRouterDom = require('react-router-dom');
-
-var _axios = require('axios');
-
-var _axios2 = _interopRequireDefault(_axios);
 
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
@@ -130172,19 +130170,20 @@ var ButtonPublishing = function (_Component) {
                             null,
                             _react2.default.createElement(
                                 'a',
-                                { 'data-dropdown': 'drop-opts-comunity-user', 'aria-controls': 'drop-opts-comunity-user', 'data-options': 'is_hover:true', className: 'is-hovered' },
+                                { 'data-dropdown': 'drop-opts-community-user', 'aria-controls': 'drop-opts-community-user', 'data-options': 'is_hover:true', className: 'is-hovered' },
                                 _react2.default.createElement('i', { className: 'mdi mdi-settings mdi-18' })
                             ),
                             _react2.default.createElement(
                                 'ul',
-                                { id: 'drop-opts-comunity-user', 'data-dropdown-content': true, className: 'opts-action-dropdown radius no-arrow text-md', 'aria-hidden': 'true' },
+                                { id: 'drop-opts-community-user', 'data-dropdown-content': true, className: 'opts-action-dropdown radius no-arrow text-md', 'aria-hidden': 'true' },
                                 _react2.default.createElement(
                                     'li',
                                     null,
                                     _react2.default.createElement(
                                         'a',
                                         { href: '#', onClick: this.handleUnsubscribe },
-                                        'Abandonar canal ',
+                                        (0, _initApp.formatMessage)('community/leave_channel'),
+                                        ' ',
                                         _react2.default.createElement('i', { className: 'mdi mdi-account-off mdi-24 vcenter' })
                                     )
                                 )
@@ -130239,7 +130238,7 @@ var ButtonPublishing = function (_Component) {
                             _react2.default.createElement(
                                 'span',
                                 { className: 'gray-base-text text-md normal-text' },
-                                'Crea una publicaci\xF3n aqu\xED'
+                                (0, _initApp.formatMessage)('community/publish_button_msg')
                             )
                         )
                     )
@@ -130260,7 +130259,8 @@ ButtonPublishing.propTypes = {
     ownerData: _propTypes2.default.object.isRequired,
     hasChannel: _propTypes2.default.bool,
     channelUrl: _propTypes2.default.string,
-    channels: _propTypes2.default.array
+    channels: _propTypes2.default.array,
+    unsubscribeChannel: _propTypes2.default.func.isRequired
 };
 
 ButtonPublishing.defaultProps = {
@@ -130283,7 +130283,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch) {
 
 exports.default = (0, _reactRedux.connect)(mapStateToProps, mapDispatchToProps)(ButtonPublishing);
 
-},{"../../helpers/misc":561,"../../helpers/states":562,"../../stores/wall":587,"axios":52,"prop-types":252,"react":470,"react-redux":406,"react-router-dom":426,"redux":484}],543:[function(require,module,exports){
+},{"../../helpers/misc":561,"../../helpers/states":562,"../../init-app":563,"../../stores/wall":587,"prop-types":252,"react":470,"react-redux":406,"react-router-dom":426,"redux":484}],543:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -130301,6 +130301,8 @@ var _react2 = _interopRequireDefault(_react);
 var _propTypes = require('prop-types');
 
 var _propTypes2 = _interopRequireDefault(_propTypes);
+
+var _reactRedux = require('react-redux');
 
 var _paginateThis = require('@orange-marmalade/paginate-this');
 
@@ -130347,6 +130349,8 @@ function _inherits(subClass, superClass) { if (typeof superClass !== "function" 
 
 // app componenets
 
+
+// import EntryActions from './entry-actions';
 
 // render entry type
 var renderEntry = function renderEntry(props) {
@@ -130410,7 +130414,10 @@ var Entry = function (_Component) {
         value: function render() {
             var _this2 = this;
 
-            var record = this.props.record;
+            var _props = this.props,
+                record = _props.record,
+                itemId = _props.itemId,
+                ownerData = _props.ownerData;
 
             var listIdDiscussionNamed = _discussion.LIST_ID + '_' + (0, _discussion.namedDiscussion)(record.codigoModulo) + '_' + record.codigoRecursoModulo;
             var passData = {
@@ -130472,6 +130479,14 @@ var Entry = function (_Component) {
     return Entry;
 }(_react.Component);
 
+var styles = {
+    'actionActions': {
+        position: 'absolute',
+        top: '20px',
+        right: '20px'
+    }
+};
+
 Entry.propTypes = {
     listId: _propTypes2.default.string.isRequired,
     record: _propTypes2.default.object.isRequired,
@@ -130486,9 +130501,15 @@ Entry.defaultProps = {
     removing: false
 };
 
-exports.default = _paginateThis.decorators.withRecordProps(Entry);
+var mapStateToProps = function mapStateToProps(state) {
+    return {
+        ownerData: state.session.user
+    };
+};
 
-},{"../../helpers/misc":561,"../../helpers/states":562,"../../stores/discussion":576,"../discussion/discussion-list":524,"./article-entry":541,"./event-entry":544,"./forum-entry":553,"./post-entry":554,"./user-entry-top":556,"@orange-marmalade/paginate-this":33,"prop-types":252,"react":470}],544:[function(require,module,exports){
+exports.default = (0, _reactRedux.connect)(mapStateToProps)(_paginateThis.decorators.withRecordProps(Entry));
+
+},{"../../helpers/misc":561,"../../helpers/states":562,"../../stores/discussion":576,"../discussion/discussion-list":524,"./article-entry":541,"./event-entry":544,"./forum-entry":553,"./post-entry":554,"./user-entry-top":556,"@orange-marmalade/paginate-this":33,"prop-types":252,"react":470,"react-redux":406}],544:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -130595,8 +130616,6 @@ var _propTypes = require('prop-types');
 
 var _propTypes2 = _interopRequireDefault(_propTypes);
 
-var _reactRouterDom = require('react-router-dom');
-
 var _itemCheckLink = require('../../containers/item-check-link');
 
 var _itemCheckLink2 = _interopRequireDefault(_itemCheckLink);
@@ -130658,7 +130677,7 @@ var ChoosePublishing = function ChoosePublishing(_ref) {
 // app components
 exports.default = ChoosePublishing;
 
-},{"../../containers/item-check-link":511,"prop-types":252,"react":470,"react-router-dom":426}],546:[function(require,module,exports){
+},{"../../containers/item-check-link":511,"prop-types":252,"react":470}],546:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -135831,6 +135850,7 @@ var _extends = Object.assign || function (target) { for (var i = 1; i < argument
 
 exports.fetchCreator = fetchCreator;
 exports.storeCreator = storeCreator;
+exports.deleteCreator = deleteCreator;
 
 var _humps = require('humps');
 
@@ -135889,7 +135909,6 @@ var callApi = function callApi(_ref) {
     return httpApi(fullUrl, setConfig).then(function (_ref2) {
         var json = _ref2.data;
 
-
         var camelizedJson = (0, _humps.camelizeKeys)(json);
 
         return camelizedJson; //normalize(camelizedJson, schema);
@@ -135944,6 +135963,31 @@ function storeCreator(types, endpoint) {
             data: restData,
             meta: {
                 method: 'post',
+                csrftoken: csrftoken
+            }
+        });
+    };
+}
+/**
+ * creator to delete item to the server
+ * @param types { Array }
+ * @param endpoint { Function|String }
+ * @return bound action creator
+ */
+function deleteCreator(types, endpoint) {
+    return function () {
+        var params = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {};
+        var data = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
+
+        var csrftoken = data.csrftoken,
+            restData = _objectWithoutProperties(data, ['csrftoken']);
+
+        return _defineProperty({}, CALL_API, {
+            types: types,
+            endpoint: typeof endpoint === 'function' ? endpoint(params) : endpoint,
+            data: restData,
+            meta: {
+                method: 'delete',
                 csrftoken: csrftoken
             }
         });
@@ -137116,7 +137160,7 @@ var initialState = {
 };
 
 // action types
-var types = exports.types = {
+var actionTypes = exports.actionTypes = {
 	'SET_ERROR_MESSAGE': '@@error/SET_ERROR_MESSAGE'
 };
 
@@ -137124,7 +137168,7 @@ var types = exports.types = {
 var actionCreators = exports.actionCreators = {
 	errorMessage: function errorMessage(error) {
 		return {
-			type: types.SET_ERROR_MESSAGE,
+			type: actionTypes.SET_ERROR_MESSAGE,
 			payload: error,
 			error: true
 		};
@@ -137153,7 +137197,7 @@ function reducer() {
 
 
 	switch (type) {
-		case types.SET_ERROR_MESSAGE:
+		case actionTypes.SET_ERROR_MESSAGE:
 			return _extends({}, state, payload, { showAlert: true });
 		default:
 			return state;
@@ -137799,9 +137843,9 @@ function actionCreators(config) {
                 return dispatch(pageActions.setFilters(states));
             };
         },
-        // ---------------------------------------
+        // ----------------------------------------
         // dispatcher actions customize for the app
-        // ---------------------------------------
+        // ----------------------------------------
         loadEntries: function loadEntries(pageInfo) {
             return function (dispatch, getState) {
                 var _listConfig2 = (0, _stateManagement.listConfig)(listId),
@@ -138313,6 +138357,9 @@ var actionTypes = exports.actionTypes = {
     CREATE_ENTRY_REQUEST: '@@wall/CREATE_ENTRY_REQUEST',
     CREATE_ENTRY_SUCCESS: '@@wall/CREATE_ENTRY_SUCCESS',
     CREATE_ENTRY_FAILURE: '@@wall/CREATE_ENTRY_FAILURE',
+    REMOVE_ENTRY_REQUEST: '@@wall/REMOVE_ENTRY_REQUEST',
+    REMOVE_ENTRY_SUCCESS: '@@wall/REMOVE_ENTRY_SUCCESS',
+    REMOVE_ENTRY_FAILURE: '@@wall/REMOVE_ENTRY_FAILURE',
     SUBSCRIBE_CHANNEL_REQUEST: '@@wall/SUBSCRIBE_CHANNEL_REQUEST',
     SUBSCRIBE_CHANNEL_SUCCESS: '@@wall/SUBSCRIBE_CHANNEL_SUCCESS',
     SUBSCRIBE_CHANNEL_FAILURE: '@@wall/SUBSCRIBE_CHANNEL_FAILURE',
@@ -138392,8 +138439,7 @@ var actionCreators = exports.actionCreators = {
 
             var promise = dispatch(pageActions.addAsync(storeData(_extends({
                 'csrftoken': session.csrftoken,
-                '_token': session.csrftoken,
-                endpoint: endpoint
+                '_token': session.csrftoken
             }, form[nameForm], data)), 'start'));
 
             return promise.then(function (data) {
@@ -138406,6 +138452,15 @@ var actionCreators = exports.actionCreators = {
             });
         };
     },
+    // deleteEntry: (itemId) => (dispatch) => {
+    //     const deleteData = deleteCreator([
+    //         actionTypes.REMOVE_ENTRY_REQUEST,
+    //         actionTypes.REMOVE_ENTRY_SUCCESS,
+    //         actionTypes.REMOVE_ENTRY_FAILURE
+    //     ], laroute.route('comunidad.destroy', {comunidad: itemId}));
+
+    //     return dispatch(pageActions.removeAsync(itemId, deleteData));
+    // },
     subscribeChannel: function subscribeChannel(slug) {
         return function (dispatch, getState) {
             var _getState2 = getState(),
@@ -140909,11 +140964,17 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 module.exports={
 	"root": {
 		"community": {
+			"publish_button_msg": "Crea una publicación aquí",
+			"leave_channel": "Abandonar canal",
+			"no_results": "No hay entradas para el canal",
+			"entry_actions": {
+				"edit_entry": "Editar publicación",
+				"delete_entry": "Eliminar"
+			},
 			"verify_account": {
 				"description": "Verifica tu cuenta para acceder a contenido premium",
 				"label_action": "Activar cuenta"
-			},
-			"no_results": "No hay entradas para el canal"
+			}
 		},
 		"discussion": {
 			"placeholder_field": "Escribe tu comentario",
@@ -140922,6 +140983,10 @@ module.exports={
 		},
 		"comment": {
 			"no_results": "Inicia un comentario de discusión"
+		},
+		"confirm_window": {
+			"cancel_button": "Cancelar",
+			"confirm_button": "Confirmar"
 		}
 	},
 	"es-CO": {

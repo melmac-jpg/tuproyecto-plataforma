@@ -26,7 +26,7 @@ app || (app = {});
 		initialize : function(opts) {
 			// extends attributtes
 			if( opts !== undefined && _.isObject(opts.parameters) )
-				this.parameters = _.extend({}, this.parameters, opts.parameters );
+				this.parameters = _.extend({}, this.parameters, opts.parameters);
 
 			// Init attributes
 			this.configAlert = {
@@ -70,8 +70,8 @@ app || (app = {});
 		* Project Close Confirm
 		*/
 		onConfirm: function (e) {
-
 			e.preventDefault();
+
 			var _this = this;
 
 			this.$el.foundation('reveal', 'close');
