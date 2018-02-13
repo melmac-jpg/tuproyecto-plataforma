@@ -223,11 +223,13 @@ class GrupoUsuarioController extends Controller {
 			App::abort(403);
 		}
 
+        // User entity
 		$user = Usuario::find($codigo_usuario);
 		if(!$user instanceof Usuario) {
 			App::abort(403);
 		}
 
+        // Entity user
 		$entity = Entidad::where('codigo_usuario', '=', $user->codigo_usuario)->first();
 		if(!$entity instanceof Entidad) {
 			App::abort(403);
@@ -246,23 +248,24 @@ class GrupoUsuarioController extends Controller {
 
 	        	// Notification
             	Usuario::newGuestUser($userJoin);
+
             }
 
-			$member = GrupoUsuario::where('seg_codigo_usuario', $userJoin->codigo_usuario)->where('codigo_usuario', $user->codigo_usuario)->first();
-			if($member instanceof GrupoUsuario) {
-				if($member->codigo_estado != Estado::getState('active')) {
-					GrupoUsuario::where('seg_codigo_usuario', $userJoin->codigo_usuario)->where('codigo_usuario', $user->codigo_usuario)
-						->update(['codigo_estado' => Estado::getState('active')]);
-				}
-			}else{
-				$member = new GrupoUsuario;
-				$member->seg_codigo_usuario = $userJoin->codigo_usuario;
-				$member->codigo_usuario = $user->codigo_usuario;
-				$member->codigo_estado = Estado::getState('active');
-				$member->codigo_rol_usuario_grupo_insti = Input::get('r');
-				$member->fecha_hora_grupo_usuario = date('Y-m-d H:m:s');
-				$member->save();
-			}
+            $member = GrupoUsuario::where('seg_codigo_usuario', $userJoin->codigo_usuario)->where('codigo_usuario', $user->codigo_usuario)->first();
+            if($member instanceof GrupoUsuario) {
+                if($member->codigo_estado != Estado::getState('active')) {
+                    GrupoUsuario::where('seg_codigo_usuario', $userJoin->codigo_usuario)->where('codigo_usuario', $user->codigo_usuario)
+                    ->update(['codigo_estado' => Estado::getState('active')]);
+                }
+            }else{
+                $member = new GrupoUsuario;
+                $member->seg_codigo_usuario = $userJoin->codigo_usuario;
+                $member->codigo_usuario = $user->codigo_usuario;
+                $member->codigo_estado = Estado::getState('active');
+                $member->codigo_rol_usuario_grupo_insti = Input::get('r');
+                $member->fecha_hora_grupo_usuario = date('Y-m-d H:m:s');
+                $member->save();
+            }
 
 			DB::commit();
         	Auth::loginUsingId($member->seg_codigo_usuario);

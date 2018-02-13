@@ -48370,7 +48370,7 @@ var BaseEditor = function (_Component) {
         value: function imageUpload(files, editor, welEditable) {
             var _this = this,
                 dataFile = files[0],
-                noteEditor = (0, _jquery2.default)('.note-editor');
+                noteEditor = this.editor.find('.note-editor');
 
             // load spinner
             (0, _misc.setSpinner)(noteEditor);
@@ -48532,7 +48532,7 @@ function _objectWithoutProperties(obj, keys) { var target = {}; for (var i in ob
 
 
 var defaults = {
-    toolbar: [['style', ['style']], ['font', ['bold', 'italic', 'underline', 'clear']], ['fontstyle', ['strikethrough', 'superscript', 'subscript']], ['color', ['color']], ['para', ['ul', 'ol', 'paragraph', 'hr', 'height']], ['table', ['table']], ['insert', ['link', 'picture', 'video']]]
+    toolbar: [['style', ['style']], ['font', ['bold', 'italic', 'underline', 'strikethrough', 'clear']], ['para', ['ul', 'ol', 'paragraph', 'hr', 'height']], ['table', ['table']], ['insert', ['link', 'picture', 'video']]]
 };
 var ContentEditor = function ContentEditor(_ref) {
     var _ref$options = _ref.options,

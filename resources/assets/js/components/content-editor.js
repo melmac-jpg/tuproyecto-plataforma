@@ -7,9 +7,7 @@ import BaseEditor from './containers/base-editor';
 let defaults = {
     toolbar: [
         ['style', ['style']],
-        ['font', ['bold', 'italic', 'underline', 'clear']],
-        ['fontstyle', ['strikethrough', 'superscript', 'subscript']],
-        ['color', ['color']],
+        ['font', ['bold', 'italic', 'underline', 'strikethrough', 'clear']],
         ['para', ['ul', 'ol', 'paragraph', 'hr', 'height']],
         ['table', ['table']],
         ['insert', ['link', 'picture', 'video']]

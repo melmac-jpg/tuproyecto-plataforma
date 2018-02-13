@@ -260,7 +260,8 @@
                 'pending': 14,
                 'evaluated': 15,
                 'closed': 16,
-                'returned': 26
+                'returned': 26,
+                'finalized': 29
             },
 
             getModule: function (module) {
@@ -46144,7 +46145,7 @@ app || (app = {});
 						if(!_.isUndefined(re.success)) {
 							if( re.success ){
 								// Redirect to Content
-								Backbone.history.navigate(_this.model.get('part') == 'seller' ? Route.route('marketplace.ventas.index') : Route.route('marketplace.compras.index'), { trigger:true })
+								Backbone.history.navigate(_this.model.get('seller') ? Route.route('marketplace.ventas.index') : Route.route('marketplace.compras.index'), { trigger:true })
 							}
 							window.Misc.showAlertBox( conf );
 						}

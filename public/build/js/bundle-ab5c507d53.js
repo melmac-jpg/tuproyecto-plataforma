@@ -125298,7 +125298,7 @@ var BaseEditor = function (_Component) {
         value: function imageUpload(files, editor, welEditable) {
             var _this = this,
                 dataFile = files[0],
-                noteEditor = (0, _jquery2.default)('.note-editor');
+                noteEditor = this.editor.find('.note-editor');
 
             // load spinner
             (0, _misc.setSpinner)(noteEditor);
@@ -134523,7 +134523,8 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
                 'pending': 14,
                 'evaluated': 15,
                 'closed': 16,
-                'returned': 26
+                'returned': 26,
+                'finalized': 29
             },
 
             getModule: function getModule(module) {

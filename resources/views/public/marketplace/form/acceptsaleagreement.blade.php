@@ -117,7 +117,7 @@
 						<span class="text-xmd vcenter-text linear-span">Este acuerdo debe ser aprobado por la entidad. Recibiras una notificacion en tu correo de dicha confirmación.</span>
 					</li>
 				</ul>
-			<% } else if(codigo_estado === window._tp.getState['confirmed']) { %>
+			<% } else if(codigo_estado === window._tp.getState['confirmed'] || codigo_estado === window._tp.getState['finalized']) { %>
 				<ul class="inline-list-grid align-top no-bullet dark-text lighter-text">
 					<li class="has-image">
 						<i class="mdi mdi-check-circle-outline success mdi-24 vcenter"></i>
