@@ -22,7 +22,7 @@ class FormForum extends Component {
     }
 
     handleSubmit(e) {
-        this.props.storeEntry(this.nodeForm.id, {
+        return this.props.storeEntry(this.nodeForm.id, {
             type: 'forum',
             action: 'wall'
         });
@@ -103,7 +103,6 @@ class FormForum extends Component {
 FormForum.propTypes = {
     storeEntry: PropTypes.func.isRequired,
     channelUrl: PropTypes.string.isRequired,
-    ownerData: PropTypes.object.isRequired,
     history: PropTypes.object.isRequired,
     channels: PropTypes.arrayOf(
         PropTypes.object
@@ -121,8 +120,6 @@ FormForum.defaultProps = {
 };
 
 const mapStateToProps = state => ({
-    ownerData: state.session.user,
-    channels: state.channel.channels,
     forumCategories: state.forum.categories
 });
 

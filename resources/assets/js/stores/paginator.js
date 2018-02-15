@@ -1,5 +1,5 @@
 // resources/assets/js/stores/paginator.js
-import Immutable, { List } from 'immutable';
+import Immutable, { List, Map } from 'immutable';
 import {
     createPaginator as createPaginate,
     composables as composablesPaginate,
@@ -8,6 +8,7 @@ import {
 } from '@orange-marmalade/paginate-this';
 import { listConfig } from '@orange-marmalade/paginate-this/dist/lib/stateManagement';
 import { fetchCreator, storeCreator } from '../middleware/api';
+import { TypedError, actionCreators as errorActions } from './error-message';
 
 const stateMap = {};
 const actionType = (t, id) => {
@@ -20,7 +21,10 @@ const actionType = (t, id) => {
 export const actionTypes = {
     ATTACH_ENTRIES: '@@paginator/ATTACH_ENTRIES',
     ADDING_ITEM: '@@paginator/ADDING_ITEM',
-    ADD_ITEM: '@@paginator/ADD_ITEM'
+    ADD_ITEM: '@@paginator/ADD_ITEM',
+    ADD_FAILED: '@@paginator/ADD_FAILED',
+    REMOVING_ITEM_ALT: '@@paginator/REMOVING_ITEM_ALT',
+    REMOVE_ITEM_ALT: '@@paginator/REMOVE_ITEM_ALT'
 };
 
 // ---------------
@@ -47,42 +51,21 @@ function actionCreators(config) {
         addingItem: () => ({
             type: actionType(actionTypes.ADDING_ITEM, listId)
         }),
+        addFailed: (itemData) => ({
+            type: actionType(actionTypes.ADD_FAILED, listId),
+            itemData
+        }),
+        removingItemAlt: (itemId) => ({
+            type: actionType(actionTypes.REMOVING_ITEM_ALT, listId),
+            itemId
+        }),
+        removeItemAlt: (itemId) => ({
+            type: actionType(actionTypes.REMOVE_ITEM_ALT, listId),
+            itemId
+        }),
 
         // bound action creators
         // ---------------------
-        infinityAsync: (fetchAction) => (dispatch, getState) => {
-            const { params:{ totalCountProp, resultsProp } } = listConfig(listId);
-            if(!fetchAction) { return Promise.resolve(null); }
-
-            const promise = dispatch(fetchAction);
-            const recipe = getPaginator(listId, getState());
-
-            return promise.then(resp => {
-                const attachedItems = recipe.get('page') > 1 ? recipe.get('prevResults').toJS().concat(resp.data[resultsProp]) : resp.data[resultsProp];
-
-                // attach new entries to previous results
-                dispatch(_actionCreators.attachEntries(resp.data[resultsProp]));
-
-                return {
-                    data: {
-                        [resultsProp]: attachedItems,
-                        [totalCountProp]: resp.data[totalCountProp]
-                    }
-                };
-            });
-        },
-        addAsync: (storeAction, directionTo) => (dispatch) => {
-            if(!storeAction) { return Promise.resolve(null); }
-
-            const promise = dispatch(storeAction);
-
-            dispatch(_actionCreators.addingItem());
-            return promise.then(resp => {
-                dispatch(_actionCreators.addItem(resp.data, directionTo));
-
-                return resp.data;
-            });
-        },
         loadByState: (state, value, time = 0) => (dispatch) => {
 
             dispatch(pageActions.resetResults([]));
@@ -110,6 +93,65 @@ function actionCreators(config) {
             }
 
             return dispatch(pageActions.setFilters(states));
+        },
+        infinityAsync: (fetchAction) => (dispatch, getState) => {
+            const { params:{ totalCountProp, resultsProp } } = listConfig(listId);
+            if(!fetchAction) { return Promise.resolve(null); }
+
+            const recipe = getPaginator(listId, getState());
+            const promise = dispatch(fetchAction);
+
+            return promise.then(resp => {
+                const attachedItems = recipe.get('page') > 1 ? recipe.get('prevResults').toJS().concat(resp.data[resultsProp]) : resp.data[resultsProp];
+
+                // attach new entries to previous results
+                dispatch(_actionCreators.attachEntries(resp.data[resultsProp]));
+
+                return {
+                    data: {
+                        [resultsProp]: attachedItems,
+                        [totalCountProp]: resp.data[totalCountProp]
+                    }
+                };
+            });
+        },
+        addAsync: (storeAction, directionTo) => (dispatch) => {
+            if(!storeAction) { return Promise.resolve(null); }
+
+            const promise = dispatch(storeAction);
+
+            dispatch(_actionCreators.addingItem());
+            return promise.then(resp => {
+                dispatch(_actionCreators.addItem(resp.data, directionTo));
+
+                return resp.data;
+
+            }).catch(err => {
+                dispatch(_actionCreators.addFailed())
+
+                throw err;
+            });
+        },
+        removeAsync: (itemId, remove, expire = true) => (dispatch, getState) => {
+            const { params:{ idProps } } = listConfig(listId);
+            const item = getPaginator(listId, getState()).get('results')
+                .find(r => r.get(idProps) === itemId) || Map();
+
+            dispatch(_actionCreators.removingItemAlt(itemId));
+
+            return remove.then(resp => {
+                if (expire) {
+                    dispatch(pageActions.expire());
+                } else {
+                    dispatch(pageActions.removeItem(itemId));
+                    dispatch(_actionCreators.removeItemAlt(itemId));
+                }
+
+                return resp
+            }).catch(err => {
+                dispatch(pageActions.resetItem(itemId, item.toJS()))
+                throw err
+            });
         },
         // ----------------------------------------
         // dispatcher actions customize for the app
@@ -145,6 +187,17 @@ function actionCreators(config) {
             }), directionTo));
 
             return promise.then(record => {
+
+                if(typeof record.success !== 'undefined' && !record.success) {
+
+                    dispatch(_actionCreators.addFailed(record));
+                    // set error message
+                    const error = new TypedError(record.errors, { type: 'alert' });
+                    dispatch(errorActions.errorMessage(error));
+
+                    return error;
+                }
+
                 // dispatch afterStore if, it comming
                 stateMap[listId].afterStore && dispatch(stateMap[listId].afterStore(record));
 
@@ -173,8 +226,8 @@ function actionCreators(config) {
 }
 export function composables(config) {
     return {
-        ...actionCreators(config),
-        ...composablesPaginate(config)
+        ...composablesPaginate(config),
+        ...actionCreators(config)
     }
 };
 
@@ -183,9 +236,10 @@ export function composables(config) {
 export default function createPaginator(config) {
     const resolve = t => actionType(t, config.listId);
 
+    const identifier = (config.pageParams && config.pageParams.idProps) || 'cod';
     // Initial configuration for pagination config
     configurePageParams({
-        id: (config.pageParams && config.pageParams.idProps) || 'cod'
+        id: identifier
     });
 
     // reference to actions customize for the app
@@ -212,7 +266,7 @@ export default function createPaginator(config) {
                 let prevResults = List();
 
                 if( state.get('page') > 1 ) {
-                    prevResults = state.get('prevResults');
+                    prevResults = state.get('prevResults').toList();
                 }
 
                 return state.merge({
@@ -228,7 +282,40 @@ export default function createPaginator(config) {
                 return state.merge({
                     totalCount: state.get('totalCount') + 1,
                     results: state.get('results').toList()[directionTo](Immutable.fromJS(action.itemData)),
+                    prevResults: state.get('prevResults').toList()[directionTo](Immutable.fromJS(action.itemData)),
                     isAdding: false
+                });
+            },
+            [resolve(actionTypes.ADD_FAILED)]: (state, action) => {
+                const results = state.get('results').toList();
+                const prevResults = state.get('prevResults').toList();
+                const mapItem = Immutable.fromJS(action.itemData);
+                let modified = {};
+
+                if(
+                    typeof action.itemData === 'object' &&
+                    Object.keys(action.itemData).length
+                ) {
+                    Object.assign(modified, {
+                        totalCount: state.get('totalCount') - 1,
+                        results: results.filter( item => !Immutable.is(item, mapItem) ),
+                        prevResults: prevResults.filter( item => !Immutable.is(item, mapItem) )
+                    });
+                }
+
+                return state.merge({
+                    isAdding: false,
+                    ...modified
+                });
+            },
+            [resolve(actionTypes.REMOVING_ITEM_ALT)]: (state, action) => {
+                return state.set('removing', state.get('removing').toSet().add(action.itemId))
+            },
+            [resolve(actionTypes.REMOVE_ITEM_ALT)]: (state, action) => {
+                return state.merge({
+                    prevResults: state.get('prevResults').filter(
+                        item => item.get(identifier) !== action.itemId
+                    )
                 });
             },
             ...(config.augmentWith || {})

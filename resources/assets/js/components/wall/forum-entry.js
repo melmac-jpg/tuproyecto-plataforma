@@ -33,7 +33,7 @@ const ForumEntry = ({ contentRef, ...props }) => (
                         }))}
                     >{ props.tituloMuro }</a>
                 </h5>
-                <p className="gray-dark-text text-md container-more" ref={typeof contentRef === 'function' ? contentRef : null} dangerouslySetInnerHTML={createMarkup(props.textoContenidoMuro)} />
+                <div className="gray-dark-text container-more" ref={typeof contentRef === 'function' ? contentRef : null} dangerouslySetInnerHTML={createMarkup(props.textoContenidoMuro)} />
                 { props.nombreTipoContenido &&
                     <p className="clean-bottom gray-base-text text-sm normal-text">{ props.nombreTipoContenido }</p>
                 }

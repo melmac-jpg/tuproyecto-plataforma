@@ -20,7 +20,7 @@ import LoadMoreBound from '../load-more-bound';
 const renderDiscussions = (listId) => {
     return (id, i) => (
         <DiscussionItem
-            key={id}
+            key={id || i}
             index={i}
             itemId={id}
             listId={listId}

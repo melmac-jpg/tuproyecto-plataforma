@@ -21,7 +21,7 @@ class FormEvent extends Component {
     }
 
     handleSubmit(e) {
-        this.props.storeEntry(this.nodeForm.id, {
+        return this.props.storeEntry(this.nodeForm.id, {
             type: 'event',
             action: 'wall'
         });
@@ -151,9 +151,7 @@ FormEvent.defaultProps = {
 };
 
 const mapStateToProps = state => ({
-    ownerData: state.session.user,
-    eventTypes: state.event.types,
-    channels: state.channel.channels
+    eventTypes: state.event.types
 });
 
 const mapDispatchToProps = dispatch => bindActionCreators(actionCreators, dispatch);

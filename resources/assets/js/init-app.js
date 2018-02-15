@@ -77,6 +77,7 @@ const initApp = module.exports = exports = function () {
     select2Trigger();
     datepickerTrigger();
     initConfigForm();
+    noCloseModal();
     (new InitAnimated()).initialize();
 }
 // Initialize methods immediately
@@ -822,7 +823,6 @@ function configGlobalize () {
 
     Globalize.locale( locale );
 }
-
 /**
  * format message for institution
  * @param message String
@@ -1062,4 +1062,16 @@ const loadSVGItemAnimation = module.exports.loadSVGItemAnimation = () => {
     );
 
     return compAnimate;
+}
+
+/**
+ * doesn't allow to close modal
+ */
+const noCloseModal = module.exports.noCloseModal = (element) => {
+    const $selector = $(element).length ? $(element) : $('[data-reveal]');
+
+    $selector.filter('[data-noclose]').each(function(index, el) {
+        var $el = $(el);
+        $el.foundation('reveal', {close_on_background_click:false, close_on_esc:false});
+    });
 }
