@@ -2,7 +2,7 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import $ from 'jquery';
-import { formatMessage } from '../init-app';
+import { formatMessage, noCloseModal } from '../init-app';
 
 class ConfirmWindow extends Component {
     constructor(props) {
@@ -18,6 +18,9 @@ class ConfirmWindow extends Component {
 
         if( ({}).hasOwnProperty.call($.fn, 'foundation') ) {
             $(document).foundation('reveal', 'reflow');
+
+            noCloseModal(this.nodeModal);
+
             $nodeModal.foundation('reveal', 'open');
             $nodeModal.on('closed.fndtn.reveal', this.handleClosed);
         }
@@ -26,7 +29,6 @@ class ConfirmWindow extends Component {
     componentWillUnmount() {
         const $nodeModal = $(this.nodeModal);
 
-        $nodeModal.foundation('reveal', 'close');
         $nodeModal.foundation('reveal', 'off');
         $nodeModal.off('closed.fndtn.reveal', this.handleClosed);
     }
@@ -73,10 +75,10 @@ class ConfirmWindow extends Component {
                 <div className="footer-modal">
                     <ul className="inline-list-grid align-center text-right">
                         <li>
-                            <a href="#" className="close-reveal-modal button secondary white tiny radius">{formatMessage('confirm_window/cancel_button')}</a>
+                            <a href="#" className="close-reveal-modal button white tiny radius btn-clean-margin">{formatMessage('confirm_window/cancel_button')}</a>
                         </li>
                         <li className="short-col">
-                            <a href="#" className="button white-skyblue tiny radius" onClick={this.handleConfirm}>{formatMessage('confirm_window/confirm_button')}</a>
+                            <a href="#" className="button white-skyblue tiny radius btn-clean-margin" onClick={this.handleConfirm}>{formatMessage('confirm_window/confirm_button')}</a>
                         </li>
                     </ul>
                 </div>
@@ -96,7 +98,7 @@ ConfirmWindow.propTypes = {
 };
 
 ConfirmWindow.defaultProps = {
-    id: 'modal-base-confirm-tp',
+    id: '', /*'modal-base-confirm-tp'*/
     className: 'tiny',
     title: '',
     onConfirm: () => {}

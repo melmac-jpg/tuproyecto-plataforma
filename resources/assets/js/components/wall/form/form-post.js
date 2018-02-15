@@ -28,7 +28,7 @@ class FormPost extends Component {
     }
 
     handleSubmit(e) {
-        this.props.storeEntry(this.nodeForm.id, {
+        return this.props.storeEntry(this.nodeForm.id, {
             [this.nodeTxt.name]: this.parsedContent
         });
     }
@@ -104,11 +104,6 @@ FormPost.defaultProps = {
     channels: []
 };
 
-const mapStateToProps = state => ({
-    ownerData: state.session.user,
-    channels: state.channel.channels
-});
-
 const mapDispatchToProps = dispatch => bindActionCreators(actionCreators, dispatch);
 
-export default connect(mapStateToProps, mapDispatchToProps)(FormPost)
+export default connect(null, mapDispatchToProps)(FormPost)

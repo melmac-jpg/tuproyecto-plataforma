@@ -35,7 +35,8 @@ const callApi = ({ endpoint:fullUrl, schema, data, meta }) => {
         method: (meta && meta.method) || 'get',
         data
     };
-    meta && meta.csrftoken && (httpApi.defaults.headers.common['Authorization'] = meta.csrftoken);
+    // meta && meta.csrftoken && (httpApi.defaults.headers.common['Authorization'] = meta.csrftoken);
+    meta && meta.csrftoken && (httpApi.defaults.headers['X-CSRF-TOKEN'] = meta.csrftoken);
     httpApi.defaults.headers.post['Content-Type'] = "application/x-www-form-urlencoded; charset=UTF-8";
 
     return httpApi(fullUrl, setConfig)
@@ -180,15 +181,16 @@ export default store => next => action => {
             data: response
         })),
         error => {
-            if (axios.isCancel(error)) {
+            if(axios.isCancel(error)) {
                 console.log('Request canceled: ', error.message);
                 return error;
-            } else {
+            }else {
                 // handle error
-                return next(actionWith({
+                next(actionWith({
                     type: failureType,
                     error: (error.message && error) || new Error('Something bad happened')
                 }));
+
                 throw error;
             }
         }

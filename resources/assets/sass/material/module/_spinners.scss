@@ -3,35 +3,37 @@
 // Styles for spinners
 // ----------------------------
 
-
 //
 // variables
 //
-$bg-color-spinner: transparentize($white, 0.6) !default;
+$bg-color-spinner: transparentize($white, 0.1) !default;
 $color-load-spinner: transparent !default;
 $color-load: $sky-blue !default;
 
 // loader spinner styles
 .wrapper-spinner {
+	position: relative;
 	background-color: $bg-color-spinner;
 	border: none;
-	min-height: rem-calc(35);
+	min-height: rem-calc(55);
 
 	.inner-spinner {
+		display: inline-block;
+		position: absolute;
+		top: 50%;
+		left: 50%;
 		width: auto;
 		height: auto;
-		// border: 1px solid scale-color($oil, $lightness: 60%);
-		// background-color: $white;
 		border: none;
 		background-color: transparent;
 		padding: rem-calc(8);
-		// @include box-shadow(0px 0px 11px 2px scale-color($black, $lightness: 80%));
+		@include translate(-50%, -50%);
 
 		.loader {
+			// position: absolute;
 			background-color: $color-load-spinner;
 			margin: 0px auto;
 			font-size: 1.2em;
-			// position: absolute;
 			text-indent: -9999em;
 			border-width: rem-calc(2);
 			border-style: solid;
@@ -42,8 +44,8 @@ $color-load: $sky-blue !default;
 			@include transform-style(preserve-3d);
 
 			&, &:after {
-				width: 1.5em;
-				height: 1.5em;
+				width: 2em;
+				height: 2em;
 				@include border-radius(50%);
 			}
 

@@ -29789,19 +29789,28 @@ hr.gray-dark {
   [class*="block-grid-"]:not(.slick-slider):before, [class*="block-grid-"]:not(.slick-slider):after {
     display: none; }
 
-/* line 15, ../../resources/assets/sass/material/module/_spinners.scss */
+/* line 14, ../../resources/assets/sass/material/module/_spinners.scss */
 .wrapper-spinner {
-  background-color: rgba(255, 255, 255, 0.4);
+  position: relative;
+  background-color: rgba(255, 255, 255, 0.9);
   border: none;
-  min-height: 2.1875rem; }
+  min-height: 3.4375rem; }
   /* line 20, ../../resources/assets/sass/material/module/_spinners.scss */
   .wrapper-spinner .inner-spinner {
+    display: inline-block;
+    position: absolute;
+    top: 50%;
+    left: 50%;
     width: auto;
     height: auto;
     border: none;
     background-color: transparent;
-    padding: 0.5rem; }
-    /* line 30, ../../resources/assets/sass/material/module/_spinners.scss */
+    padding: 0.5rem;
+    -moz-transform: translate(-50%, -50%);
+    -ms-transform: translate(-50%, -50%);
+    -webkit-transform: translate(-50%, -50%);
+    transform: translate(-50%, -50%); }
+    /* line 32, ../../resources/assets/sass/material/module/_spinners.scss */
     .wrapper-spinner .inner-spinner .loader {
       background-color: transparent;
       margin: 0px auto;
@@ -29810,7 +29819,7 @@ hr.gray-dark {
       border-width: 0.125rem;
       border-style: solid;
       border-color: #3199D3;
-      border-left: 0.125rem solid rgba(255, 255, 255, 0.4);
+      border-left: 0.125rem solid rgba(255, 255, 255, 0.9);
       -moz-animation: load8 0.8s infinite linear;
       -webkit-animation: load8 0.8s infinite linear;
       animation: load8 0.8s infinite linear;
@@ -29820,10 +29829,10 @@ hr.gray-dark {
       -moz-transform-style: preserve-3d;
       -webkit-transform-style: preserve-3d;
       transform-style: preserve-3d; }
-      /* line 44, ../../resources/assets/sass/material/module/_spinners.scss */
+      /* line 46, ../../resources/assets/sass/material/module/_spinners.scss */
       .wrapper-spinner .inner-spinner .loader, .wrapper-spinner .inner-spinner .loader:after {
-        width: 1.5em;
-        height: 1.5em;
+        width: 2em;
+        height: 2em;
         -moz-border-radius: 50%;
         -webkit-border-radius: 50%;
         border-radius: 50%; }
@@ -29852,13 +29861,13 @@ hr.gray-dark {
     -ms-transform: rotate(360deg);
     -webkit-transform: rotate(360deg);
     transform: rotate(360deg); } }
-/* line 63, ../../resources/assets/sass/material/module/_spinners.scss */
+/* line 65, ../../resources/assets/sass/material/module/_spinners.scss */
 .spinner-preloader {
   position: relative;
   width: 9.375rem;
   height: 9.375rem; }
 
-/* line 69, ../../resources/assets/sass/material/module/_spinners.scss */
+/* line 71, ../../resources/assets/sass/material/module/_spinners.scss */
 .double-bounce1, .double-bounce2 {
   position: absolute;
   top: 0;
@@ -29873,7 +29882,7 @@ hr.gray-dark {
   -webkit-animation: sk-bounce 2s infinite ease-in-out;
   animation: sk-bounce 2s infinite ease-in-out; }
 
-/* line 82, ../../resources/assets/sass/material/module/_spinners.scss */
+/* line 84, ../../resources/assets/sass/material/module/_spinners.scss */
 .double-bounce2 {
   -moz-animation-delay: -1s;
   -webkit-animation-delay: -1s;
@@ -44294,11 +44303,7 @@ form select {
   form textarea.materialize-textarea:focus,
   form select:focus {
     outline: none; }
-<<<<<<< HEAD
   /* line 61, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
-=======
-  /* line 61, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
->>>>>>> 7c98189ffd9790217ffa0878eda7c2bffc067455
   form input:not([type]):-moz-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"]):-moz-placeholder,
   form textarea:-moz-placeholder,
@@ -44308,11 +44313,7 @@ form select {
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-<<<<<<< HEAD
   /* line 64, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
-=======
-  /* line 64, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
->>>>>>> 7c98189ffd9790217ffa0878eda7c2bffc067455
   form input:not([type])::-moz-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"])::-moz-placeholder,
   form textarea::-moz-placeholder,
@@ -44322,11 +44323,7 @@ form select {
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-<<<<<<< HEAD
   /* line 67, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
-=======
-  /* line 67, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
->>>>>>> 7c98189ffd9790217ffa0878eda7c2bffc067455
   form input:not([type]):-ms-input-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"]):-ms-input-placeholder,
   form textarea:-ms-input-placeholder,
@@ -44336,11 +44333,7 @@ form select {
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-<<<<<<< HEAD
   /* line 56, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
-=======
-  /* line 56, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
->>>>>>> 7c98189ffd9790217ffa0878eda7c2bffc067455
   form input:not([type])::-webkit-input-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"])::-webkit-input-placeholder,
   form textarea::-webkit-input-placeholder,
@@ -47291,17 +47284,10 @@ ul.list-info-editing:not(:last-of-type) {
       text-decoration: none;
       text-decoration: underline;
       cursor: auto; }
-<<<<<<< HEAD
       /* line 18, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
       .wysiwyg-container .wysiwyg-editor a:visited, .wysiwyg-container .wysiwyg-editor .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:visited, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .wysiwyg-container .wysiwyg-editor a:visited {
         color: #3199D3; }
       /* line 4, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
-=======
-      /* line 18, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
-      .wysiwyg-container .wysiwyg-editor a:visited, .wysiwyg-container .wysiwyg-editor .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:visited, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .wysiwyg-container .wysiwyg-editor a:visited {
-        color: #3199D3; }
-      /* line 4, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
->>>>>>> 7c98189ffd9790217ffa0878eda7c2bffc067455
       .wysiwyg-container .wysiwyg-editor a:hover, .wysiwyg-container .wysiwyg-editor .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:hover, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .wysiwyg-container .wysiwyg-editor a:hover, .wysiwyg-container .wysiwyg-editor a:focus, .wysiwyg-container .wysiwyg-editor .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:focus, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .wysiwyg-container .wysiwyg-editor a:focus {
         text-decoration: underline; }
   /* line 218, ../../resources/assets/sass/material/module/_editors.scss */

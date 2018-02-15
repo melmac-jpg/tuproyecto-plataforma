@@ -49568,7 +49568,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
             var selector = settings.direct && settings.wrap ? '> .wrapper-spinner' : '.wrapper-spinner',
                 $selector = null;
 
-            //Remove spinner of parent element if wrap is passed
+            // Remove spinner of parent element if wrap is passed
             if ($.prototype.isPrototypeOf(settings.wrap)) {
                 $selector = settings.wrap.find(selector);
             } else if (settings.wrap) {
