@@ -162,8 +162,16 @@ class CompraController extends Controller
 			if(!$purchase instanceof Compra) {
 				abort(404);
 			}
+
 			$response = Compra::buildProductUser($purchase);
 			if($request->has('type')) {
+
+				if($purchase->codigo_estado == Estado::getState('confirm')){
+					$purchase->codigo_estado = Estado::getState('confirmed');
+					$purchase->save();
+					$purchase->state_purchase = 'confirmed';
+				}
+
 				$response->acuerdos_adjuntos = [];
 				if($response->acuerdo_compra){
 					// Decrypt src-params
@@ -255,10 +263,10 @@ class CompraController extends Controller
 					break;
 
 					case 'confirmed':
+						$agreement = AcuerdoCompra::where('codigo_compra', $purchase->codigo_compra)->first();
 						if($purchase->seg_codigo_usuario == Auth::user()->codigo_usuario){
 							// Institution
 							$institution = Institucion::find(RegistroSesion::getInstitution());
-							$agreement = AcuerdoCompra::where('codigo_compra', $purchase->codigo_compra)->first();
 							$assignmentMembers = AsignacionMarketplace::getAssignmentsMember($agreement->codigo_acuerdo_compra);
 							// Other actions institution
 							switch (RegistroSesion::getInstitution()) {
@@ -268,6 +276,13 @@ class CompraController extends Controller
 
 								break;
 							}
+							$state_purchase = 'confirmed';
+						}
+
+						if($purchase->codigo_usuario == Auth::user()->codigo_usuario){
+							$agreement->codigo_estado = Estado::getState('finalized');
+							$agreement->save();
+							$state_purchase = 'finalized';
 						}
 					break;
 

@@ -108,7 +108,7 @@ class BaseEditor extends Component {
     imageUpload(files, editor, welEditable) {
         var _this = this,
             dataFile = files[0],
-            noteEditor = $('.note-editor');
+            noteEditor = this.editor.find( '.note-editor' );
 
         // load spinner
         setSpinner( noteEditor );
