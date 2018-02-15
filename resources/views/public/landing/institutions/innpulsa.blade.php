@@ -344,7 +344,7 @@
 											</div>
 											<div class="content-item-list projects-description-land">
 												<div class="projects-item-title ellipsis">
-													<h5 class="projects-title-anchor-land title-small">Gerencia de ventas</h5>
+													<h5 class="projects-title-anchor-land title-small">Valencia Producciones</h5>
 												</div>
 												<div class="projects-text-box">
 													<p class="text-paragraph-medium">Valencia Producciones es un emprendimiento que innova en el proceso de efectos visuales para Cine y televisión, así como en la producción y contenidos digitales. Valencia Producciones cuenta con Smart Films que es el primer festival de cine hecho con celulares en Colombia.</p>

@@ -945,7 +945,7 @@
 										</li>
 									</ul>
 								<li>
-							<% }else if(acuerdo_servicios_marketplace && _.contains(['confirm','confirmed'], state_purchase) ) { %>
+							<% }else if(acuerdo_servicios_marketplace && _.contains(['confirm','confirmed','finalized'], state_purchase) ) { %>
 								<li>
 									<label class="label single lighter-text dark-text text-xmd">Acuerdo de compra</label>
 									<ul class="inline-list-grid no-bullet align-center">
@@ -964,7 +964,7 @@
 												<li>
 													<span class="gray-dark-text text-sm linear-span vcenter-text">{{ transtp('marketplace.agreement.waitconfirmation', ['institution' => App\RegistroSesion::getInstitutionName()]) }}</span>
 												</li>
-											<% } else if(state_agreement === window._tp.getState['confirmed']) { %>
+											<% } else if(state_agreement === window._tp.getState['confirmed'] || state_agreement === window._tp.getState['finalized']) { %>
 												<li class="has-image">
 													<i class="mdi mdi-check-all mdi-24 success vcenter"></i>
 												</li>
@@ -1119,7 +1119,7 @@
 										</li>
 									</ul>
 								<li>
-							<% }else if(acuerdo_servicios_marketplace && _.contains(['confirm','confirmed'], state_purchase)) { %>
+							<% }else if(acuerdo_servicios_marketplace && _.contains(['confirm','confirmed','finalized'], state_purchase)) { %>
 								<li>
 									<label class="label single lighter-text dark-text text-xmd">Acuerdo de compra</label>
 									<ul class="inline-list-grid no-bullet align-center">
@@ -1138,7 +1138,7 @@
 												<li>
 													<span class="gray-dark-text text-sm linear-span vcenter-text">{{ transtp('marketplace.agreement.confirm', ['institution' => App\RegistroSesion::getInstitutionName()]) }}</span>
 												</li>
-											<% } else if(state_agreement === window._tp.getState['confirmed']) { %>
+											<% } else if(state_agreement === window._tp.getState['confirmed'] || state_agreement === window._tp.getState['finalized']) { %>
 												<li class="has-image">
 													<i class="mdi mdi-check-all mdi-24 success vcenter"></i>
 												</li>
@@ -1558,7 +1558,7 @@
 							<div class="mobile-11 small-10 tablet-9 mobile-centered columns">
 								{!! Form::open( array('action' => null, 'data-abide' => '', 'id' => 'form-create-eval-purchase') ) !!}
 
-									<% if(state_purchase == 'confirmed'){ %>
+									<% if(state_purchase == 'confirmed' || state_purchase == 'finalized'){ %>
 										<div class="row">
 											<div class="small-12 columns">
 												<ul id="items-purchase-evaluation" class="list-highlighted no-bullet">

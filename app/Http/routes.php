@@ -501,6 +501,10 @@ Route::group(['prefix' => 'confirmar', 'middleware' => 'auth'], function()
 | Prefix Api
 */
 Route::group(['prefix' => 'api'], function() {
+	Route::group(['prefix' => 'convocatoria'], function() {
+		Route::resource('informe', 'Api\Convocatoria\InformeController', ['only' => ['show']]);
+	});
+
 	Route::resource('comunidad', 'Api\ComunidadController', ['only' => ['index']]);
 	Route::resource('curso', 'Api\CursoController', ['only' => ['index']]);
 	Route::resource('blog', 'Api\BlogController', ['only' => ['index']]);

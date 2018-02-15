@@ -80,7 +80,7 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 
 		$validator = Validator::make($data, $rules);
 		if ($validator->passes()) {
-			if(isset($data['correo_electronico']) && !empty($data['correo_electronico'])) 
+			if(isset($data['correo_electronico']) && !empty($data['correo_electronico']))
 			{
 	            // Valid lower mails
 	            $user = $this->getUserMail($data['correo_electronico']);
@@ -422,7 +422,7 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 	}
 
 	public static function store($data)
-	{	
+	{
 		try
 		{
 			$user = new Usuario;

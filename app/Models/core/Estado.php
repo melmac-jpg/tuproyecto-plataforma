@@ -39,6 +39,7 @@ class Estado extends Model {
             case 'linked': return 24;
             case 'rejected': return 25;
             case 'returned': return 26;
+            case 'finalized': return 29;
 			default: return 'Not state identified';
 		endswitch;
     }
