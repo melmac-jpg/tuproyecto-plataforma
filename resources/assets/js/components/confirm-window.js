@@ -40,9 +40,9 @@ class ConfirmWindow extends Component {
     handleConfirm(e) {
         e.preventDefault();
 
-        this.props.onConfirm && this.props.onConfirm();
-
         $(this.nodeModal).foundation('reveal', 'close');
+
+        this.props.onConfirm && this.props.onConfirm();
     }
 
     handleClosed() {

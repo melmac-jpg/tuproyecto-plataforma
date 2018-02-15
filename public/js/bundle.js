@@ -125231,9 +125231,9 @@ var ConfirmWindow = function (_Component) {
         value: function handleConfirm(e) {
             e.preventDefault();
 
-            this.props.onConfirm && this.props.onConfirm();
-
             (0, _jquery2.default)(this.nodeModal).foundation('reveal', 'close');
+
+            this.props.onConfirm && this.props.onConfirm();
         }
     }, {
         key: 'handleClosed',
