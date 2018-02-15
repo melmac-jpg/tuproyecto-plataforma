@@ -314,8 +314,6 @@ class ProyectoController extends Controller {
 		abort(404);
 	}
 
-
-
 	/**
 	 * Remove the specified resource from storage.
 	 *
