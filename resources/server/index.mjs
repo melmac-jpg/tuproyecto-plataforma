@@ -26,8 +26,8 @@ app.use( express.static('../../public') );
 // include components server side render
 require('./ssrender')(app);
 
-// if (process.env.NODE_ENV === 'production') {
-//     require('./server.prod')(app);
-// } else {
+if (process.env.NODE_ENV === 'production') {
+    require('./server.prod')(app);
+} else {
     require('./server.dev')(app);
-// }
+}

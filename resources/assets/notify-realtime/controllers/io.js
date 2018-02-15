@@ -2,7 +2,7 @@
 // Require dependencies for realtime notifications
 var sharedsession = require("express-socket.io-session"),
 	Redis = require('ioredis'),
-	redis = new Redis(),
+	redis = new Redis(6379, '172.31.44.90')
 	_ = require('underscore'),
 	config = require( getAssetsPath('config/config.json', __dirname) ),
 	Misc = require( getAssetsPath('js/helpers/misc.js', __dirname) ),
