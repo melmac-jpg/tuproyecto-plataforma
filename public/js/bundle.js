@@ -128896,7 +128896,7 @@ var styles = {
         'top': '0px',
         'left': '0px',
         'width': '100%',
-        'minHeight': '55px',
+        'minHeight': '50px',
         'height': '100%',
         'zIndex': '50'
     }
@@ -132031,6 +132031,10 @@ var _topFormPublish = require('./top-form-publish');
 
 var _topFormPublish2 = _interopRequireDefault(_topFormPublish);
 
+var _spinnerLoader = require('../../spinner-loader');
+
+var _spinnerLoader2 = _interopRequireDefault(_spinnerLoader);
+
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
 function _objectWithoutProperties(obj, keys) { var target = {}; for (var i in obj) { if (keys.indexOf(i) >= 0) continue; if (!Object.prototype.hasOwnProperty.call(obj, i)) continue; target[i] = obj[i]; } return target; }
@@ -132190,7 +132194,8 @@ var FormPublish = function (_Component) {
                 onChange = _props3.onChange,
                 onSubmit = _props3.onSubmit,
                 type = _props3.type,
-                props = _objectWithoutProperties(_props3, ['children', 'component', 'render', 'id', 'className', 'style', 'formRef', 'onChange', 'onSubmit', 'type']);
+                isAdding = _props3.isAdding,
+                props = _objectWithoutProperties(_props3, ['children', 'component', 'render', 'id', 'className', 'style', 'formRef', 'onChange', 'onSubmit', 'type', 'isAdding']);
 
             var passProps = _extends({}, props, {
                 availableChannel: this.availableChannel
@@ -132238,13 +132243,14 @@ var FormPublish = function (_Component) {
                                 { className: 'short-col' },
                                 _react2.default.createElement(
                                     'button',
-                                    { type: 'submit', className: 'waves-effect waves-light button small sky-blue radius btn-bold btn-clean-margin ' + (this.props.isAdding ? 'disabled' : '') },
+                                    { type: 'submit', className: 'waves-effect waves-light button small sky-blue radius btn-bold btn-clean-margin ' + (isAdding ? 'disabled' : '') },
                                     (0, _initApp.formatMessage)('community/publish_create_button')
                                 )
                             )
                         )
                     )
-                )
+                ),
+                isAdding && _react2.default.createElement(_spinnerLoader2.default, null)
             );
         }
     }]);
@@ -132295,7 +132301,7 @@ var mapStateToProps = function mapStateToProps(state) {
 exports.default = (0, _reactRedux.connect)(mapStateToProps)(FormPublish);
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../../../init-app":566,"../../../stores/wall":590,"../../containers/form":511,"./top-form-publish":555,"prop-types":252,"react":470,"react-redux":406,"redux":484}],554:[function(require,module,exports){
+},{"../../../init-app":566,"../../../stores/wall":590,"../../containers/form":511,"../../spinner-loader":535,"./top-form-publish":555,"prop-types":252,"react":470,"react-redux":406,"redux":484}],554:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -134229,24 +134235,24 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
                 $(elm).css({
                     'display': 'block',
                     'position': 'absolute',
-                    'opacity': '0.99',
+                    'opacity': '0.9',
                     'top': '0px',
                     'left': '0px',
                     'width': parentWidth,
-                    'min-height': '30px',
+                    'min-height': '50px',
                     'height': '100%',
-                    'z-index': '99'
+                    'z-index': '50'
                 }).find('.inner-spinner').css({
                     'display': 'block',
                     'position': 'absolute',
                     'top': '50%',
-                    'left': '50%',
-                    'margin-left': function marginLeft(dim) {
-                        return '-' + $(this).outerWidth(true) / 2 + 'px';
-                    },
-                    'margin-top': function marginTop(dim) {
-                        return '-' + $(this).outerHeight(true) / 2 + 'px';
-                    }
+                    'left': '50%'
+                    // 'margin-left': function (dim) {
+                    //     return '-'+ ( $(this).outerWidth(true) / 2 ) +'px';
+                    // },
+                    // 'margin-top': function (dim) {
+                    //     return '-'+ ( $(this).outerHeight(true) / 2 ) +'px';
+                    // }
                 }).end().parent().css({
                     'position': function position(indx, pos) {
 

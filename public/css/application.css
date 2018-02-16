@@ -29794,10 +29794,10 @@ hr.gray-dark {
   position: relative;
   background-color: rgba(255, 255, 255, 0.9);
   border: none;
-  min-height: 3.4375rem; }
+  min-height: 3.125rem; }
   /* line 20, ../../resources/assets/sass/material/module/_spinners.scss */
   .wrapper-spinner .inner-spinner {
-    display: inline-block;
+    display: block;
     position: absolute;
     top: 50%;
     left: 50%;
@@ -29814,7 +29814,7 @@ hr.gray-dark {
     .wrapper-spinner .inner-spinner .loader {
       background-color: transparent;
       margin: 0px auto;
-      font-size: 1.2em;
+      font-size: 1.3em;
       text-indent: -9999em;
       border-width: 0.125rem;
       border-style: solid;
@@ -29861,13 +29861,29 @@ hr.gray-dark {
     -ms-transform: rotate(360deg);
     -webkit-transform: rotate(360deg);
     transform: rotate(360deg); } }
-/* line 65, ../../resources/assets/sass/material/module/_spinners.scss */
+    /* line 63, ../../resources/assets/sass/material/module/_spinners.scss */
+    .wrapper-spinner .inner-spinner.tiny .loader, .wrapper-spinner .buttons-sub-nav > li.active .inner-spinner.button.tiny .loader, .buttons-sub-nav > li.active .wrapper-spinner .inner-spinner.button.tiny .loader, .wrapper-spinner .buttons-sub-nav > dd.active .inner-spinner.button.tiny .loader, .buttons-sub-nav > dd.active .wrapper-spinner .inner-spinner.button.tiny .loader, .wrapper-spinner .views-sub-nav > li.active .inner-spinner.button.tiny .loader, .views-sub-nav > li.active .wrapper-spinner .inner-spinner.button.tiny .loader, .wrapper-spinner .views-sub-nav > dd.active .inner-spinner.button.tiny .loader, .views-sub-nav > dd.active .wrapper-spinner .inner-spinner.button.tiny .loader, .wrapper-spinner .views-filter-nav > li.active .inner-spinner.button.tiny .loader, .views-filter-nav > li.active .wrapper-spinner .inner-spinner.button.tiny .loader, .wrapper-spinner .views-filter-nav > dd.active .inner-spinner.button.tiny .loader, .views-filter-nav > dd.active .wrapper-spinner .inner-spinner.button.tiny .loader, .wrapper-spinner .anchors-sub-nav > li.active .inner-spinner.button.tiny .loader, .anchors-sub-nav > li.active .wrapper-spinner .inner-spinner.button.tiny .loader, .wrapper-spinner .anchors-sub-nav > dd.active .inner-spinner.button.tiny .loader, .anchors-sub-nav > dd.active .wrapper-spinner .inner-spinner.button.tiny .loader {
+      font-size: .9em; }
+    /* line 66, ../../resources/assets/sass/material/module/_spinners.scss */
+    .wrapper-spinner .inner-spinner.small .loader, .wrapper-spinner .buttons-sub-nav > li.active .inner-spinner.button.small .loader, .buttons-sub-nav > li.active .wrapper-spinner .inner-spinner.button.small .loader, .wrapper-spinner .buttons-sub-nav > dd.active .inner-spinner.button.small .loader, .buttons-sub-nav > dd.active .wrapper-spinner .inner-spinner.button.small .loader, .wrapper-spinner .views-sub-nav > li.active .inner-spinner.button.small .loader, .views-sub-nav > li.active .wrapper-spinner .inner-spinner.button.small .loader, .wrapper-spinner .views-sub-nav > dd.active .inner-spinner.button.small .loader, .views-sub-nav > dd.active .wrapper-spinner .inner-spinner.button.small .loader, .wrapper-spinner .views-filter-nav > li.active .inner-spinner.button.small .loader, .views-filter-nav > li.active .wrapper-spinner .inner-spinner.button.small .loader, .wrapper-spinner .views-filter-nav > dd.active .inner-spinner.button.small .loader, .views-filter-nav > dd.active .wrapper-spinner .inner-spinner.button.small .loader, .wrapper-spinner .anchors-sub-nav > li.active .inner-spinner.button.small .loader, .anchors-sub-nav > li.active .wrapper-spinner .inner-spinner.button.small .loader, .wrapper-spinner .anchors-sub-nav > dd.active .inner-spinner.button.small .loader, .anchors-sub-nav > dd.active .wrapper-spinner .inner-spinner.button.small .loader {
+      font-size: 1.1em; }
+    /* line 69, ../../resources/assets/sass/material/module/_spinners.scss */
+    .wrapper-spinner .inner-spinner.medium .loader, .wrapper-spinner .buttons-sub-nav > li.active .inner-spinner.button.medium .loader, .buttons-sub-nav > li.active .wrapper-spinner .inner-spinner.button.medium .loader, .wrapper-spinner .buttons-sub-nav > dd.active .inner-spinner.button.medium .loader, .buttons-sub-nav > dd.active .wrapper-spinner .inner-spinner.button.medium .loader, .wrapper-spinner .views-sub-nav > li.active .inner-spinner.button.medium .loader, .views-sub-nav > li.active .wrapper-spinner .inner-spinner.button.medium .loader, .wrapper-spinner .views-sub-nav > dd.active .inner-spinner.button.medium .loader, .views-sub-nav > dd.active .wrapper-spinner .inner-spinner.button.medium .loader, .wrapper-spinner .views-filter-nav > li.active .inner-spinner.button.medium .loader, .views-filter-nav > li.active .wrapper-spinner .inner-spinner.button.medium .loader, .wrapper-spinner .views-filter-nav > dd.active .inner-spinner.button.medium .loader, .views-filter-nav > dd.active .wrapper-spinner .inner-spinner.button.medium .loader, .wrapper-spinner .anchors-sub-nav > li.active .inner-spinner.button.medium .loader, .anchors-sub-nav > li.active .wrapper-spinner .inner-spinner.button.medium .loader, .wrapper-spinner .anchors-sub-nav > dd.active .inner-spinner.button.medium .loader, .anchors-sub-nav > dd.active .wrapper-spinner .inner-spinner.button.medium .loader {
+      font-size: 1.3em; }
+    /* line 72, ../../resources/assets/sass/material/module/_spinners.scss */
+    .wrapper-spinner .inner-spinner.large .loader, .wrapper-spinner .buttons-sub-nav > li.active .inner-spinner.button.large .loader, .buttons-sub-nav > li.active .wrapper-spinner .inner-spinner.button.large .loader, .wrapper-spinner .buttons-sub-nav > dd.active .inner-spinner.button.large .loader, .buttons-sub-nav > dd.active .wrapper-spinner .inner-spinner.button.large .loader, .wrapper-spinner .views-sub-nav > li.active .inner-spinner.button.large .loader, .views-sub-nav > li.active .wrapper-spinner .inner-spinner.button.large .loader, .wrapper-spinner .views-sub-nav > dd.active .inner-spinner.button.large .loader, .views-sub-nav > dd.active .wrapper-spinner .inner-spinner.button.large .loader, .wrapper-spinner .views-filter-nav > li.active .inner-spinner.button.large .loader, .views-filter-nav > li.active .wrapper-spinner .inner-spinner.button.large .loader, .wrapper-spinner .views-filter-nav > dd.active .inner-spinner.button.large .loader, .views-filter-nav > dd.active .wrapper-spinner .inner-spinner.button.large .loader, .wrapper-spinner .anchors-sub-nav > li.active .inner-spinner.button.large .loader, .anchors-sub-nav > li.active .wrapper-spinner .inner-spinner.button.large .loader, .wrapper-spinner .anchors-sub-nav > dd.active .inner-spinner.button.large .loader, .anchors-sub-nav > dd.active .wrapper-spinner .inner-spinner.button.large .loader {
+      font-size: 1.6em; }
+    /* line 75, ../../resources/assets/sass/material/module/_spinners.scss */
+    .wrapper-spinner .inner-spinner.xlarge .loader {
+      font-size: 1.9em; }
+
+/* line 81, ../../resources/assets/sass/material/module/_spinners.scss */
 .spinner-preloader {
   position: relative;
   width: 9.375rem;
   height: 9.375rem; }
 
-/* line 71, ../../resources/assets/sass/material/module/_spinners.scss */
+/* line 87, ../../resources/assets/sass/material/module/_spinners.scss */
 .double-bounce1, .double-bounce2 {
   position: absolute;
   top: 0;
@@ -29882,7 +29898,7 @@ hr.gray-dark {
   -webkit-animation: sk-bounce 2s infinite ease-in-out;
   animation: sk-bounce 2s infinite ease-in-out; }
 
-/* line 84, ../../resources/assets/sass/material/module/_spinners.scss */
+/* line 100, ../../resources/assets/sass/material/module/_spinners.scss */
 .double-bounce2 {
   -moz-animation-delay: -1s;
   -webkit-animation-delay: -1s;
@@ -44303,11 +44319,7 @@ form select {
   form textarea.materialize-textarea:focus,
   form select:focus {
     outline: none; }
-<<<<<<< HEAD
   /* line 61, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
-=======
-  /* line 61, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
->>>>>>> 857f6e076304658636d9f3771f84da3e0a5fe06e
   form input:not([type]):-moz-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"]):-moz-placeholder,
   form textarea:-moz-placeholder,
@@ -44317,11 +44329,7 @@ form select {
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-<<<<<<< HEAD
   /* line 64, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
-=======
-  /* line 64, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
->>>>>>> 857f6e076304658636d9f3771f84da3e0a5fe06e
   form input:not([type])::-moz-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"])::-moz-placeholder,
   form textarea::-moz-placeholder,
@@ -44331,11 +44339,7 @@ form select {
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-<<<<<<< HEAD
   /* line 67, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
-=======
-  /* line 67, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
->>>>>>> 857f6e076304658636d9f3771f84da3e0a5fe06e
   form input:not([type]):-ms-input-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"]):-ms-input-placeholder,
   form textarea:-ms-input-placeholder,
@@ -44345,11 +44349,7 @@ form select {
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-<<<<<<< HEAD
   /* line 56, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
-=======
-  /* line 56, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
->>>>>>> 857f6e076304658636d9f3771f84da3e0a5fe06e
   form input:not([type])::-webkit-input-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"])::-webkit-input-placeholder,
   form textarea::-webkit-input-placeholder,
@@ -47300,17 +47300,10 @@ ul.list-info-editing:not(:last-of-type) {
       text-decoration: none;
       text-decoration: underline;
       cursor: auto; }
-<<<<<<< HEAD
       /* line 18, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
       .wysiwyg-container .wysiwyg-editor a:visited, .wysiwyg-container .wysiwyg-editor .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:visited, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .wysiwyg-container .wysiwyg-editor a:visited {
         color: #3199D3; }
       /* line 4, ../../../../../../../Library/Ruby/Gems/2.0.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
-=======
-      /* line 18, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
-      .wysiwyg-container .wysiwyg-editor a:visited, .wysiwyg-container .wysiwyg-editor .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:visited, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .wysiwyg-container .wysiwyg-editor a:visited {
-        color: #3199D3; }
-      /* line 4, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
->>>>>>> 857f6e076304658636d9f3771f84da3e0a5fe06e
       .wysiwyg-container .wysiwyg-editor a:hover, .wysiwyg-container .wysiwyg-editor .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:hover, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .wysiwyg-container .wysiwyg-editor a:hover, .wysiwyg-container .wysiwyg-editor a:focus, .wysiwyg-container .wysiwyg-editor .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment a:focus, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .wysiwyg-container .wysiwyg-editor a:focus {
         text-decoration: underline; }
   /* line 218, ../../resources/assets/sass/material/module/_editors.scss */

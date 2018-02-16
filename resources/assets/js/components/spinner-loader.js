@@ -25,7 +25,7 @@ const styles = {
         'top': '0px',
         'left': '0px',
         'width': '100%',
-        'minHeight': '55px',
+        'minHeight': '50px',
         'height': '100%',
         'zIndex': '50'
     }

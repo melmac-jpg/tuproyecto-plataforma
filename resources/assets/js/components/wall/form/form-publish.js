@@ -15,6 +15,7 @@ import {
 // app components
 import Form from '../../containers/form';
 import TopFormPublish from './top-form-publish';
+import SpinnerLoader from '../../spinner-loader';
 
 class FormPublish extends Component {
     constructor(props, context) {
@@ -125,7 +126,7 @@ class FormPublish extends Component {
     }
 
     render() {
-        const { children, component:Component, render, id, className, style, formRef, onChange, onSubmit, type, ...props } = this.props;
+        const { children, component:Component, render, id, className, style, formRef, onChange, onSubmit, type, isAdding, ...props } = this.props;
 
         const passProps = {
             ...props,
@@ -166,11 +167,12 @@ class FormPublish extends Component {
                                 <a href="#" className="dark-text normal-text" onClick={this.handleClose}>{formatMessage('community/publish_cancel_button')}</a>
                             </li>
                             <li className="short-col">
-                                <button type="submit" className={`waves-effect waves-light button small sky-blue radius btn-bold btn-clean-margin ${this.props.isAdding ? 'disabled' : ''}`}>{formatMessage('community/publish_create_button')}</button>
+                                <button type="submit" className={`waves-effect waves-light button small sky-blue radius btn-bold btn-clean-margin ${isAdding ? 'disabled' : ''}`}>{formatMessage('community/publish_create_button')}</button>
                             </li>
                         </ul>
                     </div>
                 </div>
+                { isAdding && <SpinnerLoader /> }
             </Form>
         );
     }

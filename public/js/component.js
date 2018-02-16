@@ -49512,24 +49512,24 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
                 $(elm).css({
                     'display': 'block',
                     'position': 'absolute',
-                    'opacity': '0.99',
+                    'opacity': '0.9',
                     'top': '0px',
                     'left': '0px',
                     'width': parentWidth,
-                    'min-height': '30px',
+                    'min-height': '50px',
                     'height': '100%',
-                    'z-index': '99'
+                    'z-index': '50'
                 }).find('.inner-spinner').css({
                     'display': 'block',
                     'position': 'absolute',
                     'top': '50%',
-                    'left': '50%',
-                    'margin-left': function marginLeft(dim) {
-                        return '-' + $(this).outerWidth(true) / 2 + 'px';
-                    },
-                    'margin-top': function marginTop(dim) {
-                        return '-' + $(this).outerHeight(true) / 2 + 'px';
-                    }
+                    'left': '50%'
+                    // 'margin-left': function (dim) {
+                    //     return '-'+ ( $(this).outerWidth(true) / 2 ) +'px';
+                    // },
+                    // 'margin-top': function (dim) {
+                    //     return '-'+ ( $(this).outerHeight(true) / 2 ) +'px';
+                    // }
                 }).end().parent().css({
                     'position': function position(indx, pos) {
 

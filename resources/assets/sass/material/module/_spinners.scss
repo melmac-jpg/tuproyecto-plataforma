@@ -15,10 +15,10 @@ $color-load: $sky-blue !default;
 	position: relative;
 	background-color: $bg-color-spinner;
 	border: none;
-	min-height: rem-calc(55);
+	min-height: rem-calc(50);
 
 	.inner-spinner {
-		display: inline-block;
+		display: block;
 		position: absolute;
 		top: 50%;
 		left: 50%;
@@ -33,7 +33,7 @@ $color-load: $sky-blue !default;
 			// position: absolute;
 			background-color: $color-load-spinner;
 			margin: 0px auto;
-			font-size: 1.2em;
+			font-size: 1.3em;
 			text-indent: -9999em;
 			border-width: rem-calc(2);
 			border-style: solid;
@@ -57,6 +57,22 @@ $color-load: $sky-blue !default;
 					@include transform( rotate(360deg) );
 				}
 			}
+		}
+
+		&.tiny {
+			.loader { font-size: .9em; }
+		}
+		&.small {
+			.loader { font-size: 1.1em; }
+		}
+		&.medium {
+			.loader { font-size: 1.3em; }
+		}
+		&.large {
+			.loader { font-size: 1.6em; }
+		}
+		&.xlarge {
+			.loader { font-size: 1.9em; }
 		}
 	}
 }
