@@ -20616,7 +20616,7 @@ app || (app = {});
 			// console.log('Unlike::', model, collection, opts);
 
 			// decrement likes counter
-			--this.counterLikes;
+			this.counterLikes;
 			this.refreshCountLikes();
 			this.model.set( 'auth_like', false );
 		},
@@ -53776,7 +53776,7 @@ app || (app = {});
 			});
 
 			// add a question to position
-			if( opts.addTo == 'question' && opts.afterOf instanceof Backbone.Model ) {
+			if( opts.afterOf instanceof Backbone.Model ) {
 
 				opts.afterOf.trigger('addAfter', view.render().el);
 				this.ready();

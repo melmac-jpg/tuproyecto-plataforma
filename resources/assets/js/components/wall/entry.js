@@ -98,11 +98,11 @@ class Entry extends Component {
                     <ul className="inline-list-grid align-center">
                         <li>
                             <ul className="inline-list-items no-bullet gray-light-text text-xsm normal-text">
-                                {/*<li>
-                                    <a><i className="mdi mdi-thumb-up-outline mdi-18 gutter-right vcenter"></i></a>
-                                    <span>546</span>
-                                </li>
                                 <li>
+                                    {/*<a><i className="mdi mdi-thumb-up-outline mdi-18 gutter-right vcenter"></i></a>
+                                    <span>546</span>*/}
+                                </li>
+                                {/*<li>
                                     <a><i className="mdi mdi-thumb-down-outline mdi-18 gutter-right vcenter"></i></a>
                                     <span>21</span>
                                 </li>*/}

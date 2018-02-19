@@ -130922,6 +130922,7 @@ var Entry = function (_Component) {
                             _react2.default.createElement(
                                 'ul',
                                 { className: 'inline-list-items no-bullet gray-light-text text-xsm normal-text' },
+                                _react2.default.createElement('li', null),
                                 _react2.default.createElement(
                                     'li',
                                     null,
@@ -137279,7 +137280,7 @@ var _extends = Object.assign || function (target) { for (var i = 1; i < argument
 exports.dynamicRecipes = dynamicRecipes;
 exports.actionCreators = actionCreators;
 exports.reducer = reducer;
-exports.default = discussionCommentFactory;
+exports.default = createDiscussionComment;
 
 var _laroute = require('../helpers/laroute.js');
 
@@ -137334,7 +137335,7 @@ function dynamicRecipes(entries, _ref) {
         if (entry.cod) {
             var nameDiscussion = LIST_ID + '_' + entry.cod;
 
-            injectDiscussions[nameDiscussion] = discussionCommentFactory({
+            injectDiscussions[nameDiscussion] = createDiscussionComment({
                 listId: nameDiscussion,
                 locator: function locator(state) {
                     return state[location][nameDiscussion];
@@ -137405,7 +137406,7 @@ function reducer() {
     return state;
 }
 // higher order reducer to build a discussion comment reducer
-function discussionCommentFactory() {
+function createDiscussionComment() {
     var pageConfig = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {};
 
     var listId = pageConfig.listId || LIST_ID;
@@ -137452,7 +137453,7 @@ exports.namedDiscussion = namedDiscussion;
 exports.dynamicRecipes = dynamicRecipes;
 exports.actionCreators = actionCreators;
 exports.reducer = reducer;
-exports.default = discussionFactory;
+exports.default = createDiscussion;
 
 var _laroute = require('../helpers/laroute.js');
 
@@ -137515,7 +137516,7 @@ function dynamicRecipes(entries, _ref) {
         if (entry.codigoModulo && entry.codigoRecursoModulo && namedDiscussion(entry.codigoModulo)) {
             var nameDiscussion = LIST_ID + '_' + namedDiscussion(entry.codigoModulo) + '_' + entry.codigoRecursoModulo;
 
-            injectDiscussions[nameDiscussion] = discussionFactory({
+            injectDiscussions[nameDiscussion] = createDiscussion({
                 listId: nameDiscussion,
                 locator: function locator(state) {
                     return state[location][nameDiscussion];
@@ -137611,7 +137612,7 @@ function reducer() {
     return state;
 }
 // higher order reducer to build a discussion reducer
-function discussionFactory() {
+function createDiscussion() {
     var pageConfig = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {};
 
     var listId = pageConfig.listId || LIST_ID;
@@ -138846,6 +138847,7 @@ function reducer() {
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
+exports.buildActionType = buildActionType;
 exports.recipesToImmutable = recipesToImmutable;
 exports.attachReducers = attachReducers;
 exports.default = factoryStore;
@@ -138888,7 +138890,18 @@ var mainMiddleware = function mainMiddleware(midds) {
     return _redux.applyMiddleware.apply(null, midds);
 };
 
+//
+// Variables
+//
 var useStore = null;
+
+//
+// Functions
+//
+function buildActionType(t, id) {
+    return t + '_' + id;
+}
+
 function recipesToImmutable(preState) {
     return (0, _lodash.mapValues)(preState, function (obj, key) {
         if (key.indexOf('recipe') === 0) {
@@ -138904,7 +138917,9 @@ function attachReducers() {
     useStore.attachReducers(newReducers);
 }
 
-// reducers
+//
+// Reducers
+//
 function factoryStore(preloadedState) {
     var reducers = require('./');
     var rootReducer = (0, _redux.combineReducers)(reducers);
