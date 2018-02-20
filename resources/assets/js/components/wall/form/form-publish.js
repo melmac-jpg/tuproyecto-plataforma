@@ -1,12 +1,21 @@
 // resources/assets/js/components/wall/form/form-publish.js
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
-import { select2Trigger, datepickerTrigger, initConfigForm } from '../../../init-app';
+import { connect } from 'react-redux';
+import { bindActionCreators } from 'redux';
+import { actionCreators } from '../../../stores/wall';
 import $ from 'jquery';
+import {
+    select2Trigger,
+    datepickerTrigger,
+    initConfigForm,
+    formatMessage
+} from '../../../init-app';
 
 // app components
 import Form from '../../containers/form';
 import TopFormPublish from './top-form-publish';
+import SpinnerLoader from '../../spinner-loader';
 
 class FormPublish extends Component {
     constructor(props, context) {
@@ -51,19 +60,23 @@ class FormPublish extends Component {
         const nextCodChannel = optChannel.data('codigo-canal');
         const nextChannelUrl = optChannel.val();
 
-        this.props.onSubmit && this.props.onSubmit(e);
+        const response = Promise.resolve(this.props.onSubmit && this.props.onSubmit(e));
 
-        if( nextChannelUrl !== channelUrl ) {
-            history.push(
-                `/comunidad${nextChannelUrl && '/'+nextChannelUrl}`,
-                {
-                    channel: nextChannelUrl,
-                    codChannel: nextCodChannel || ''
+        response.then(resp => {
+            if( !(resp instanceof Error) ) {
+                if( nextChannelUrl !== channelUrl ) {
+                    history.push(
+                        `/comunidad${nextChannelUrl && '/'+nextChannelUrl}`,
+                        {
+                            channel: nextChannelUrl,
+                            codChannel: nextCodChannel || ''
+                        }
+                    );
+                }else {
+                    this.props.onClose && this.props.onClose();
                 }
-            );
-        }else {
-            this.props.onClose && this.props.onClose();
-        }
+            }
+        });
     }
 
     // assign plugins to elements
@@ -113,7 +126,7 @@ class FormPublish extends Component {
     }
 
     render() {
-        const { children, component:Component, render, id, className, style, formRef, onChange, onSubmit, type, ...props } = this.props;
+        const { children, component:Component, render, id, className, style, formRef, onChange, onSubmit, type, isAdding, ...props } = this.props;
 
         const passProps = {
             ...props,
@@ -151,14 +164,15 @@ class FormPublish extends Component {
                     <div className="card-action">
                         <ul className="inline-list-grid align-center text-right text-md no-spacing">
                             <li>
-                                <a href="#" className="dark-text normal-text" onClick={this.handleClose}>Cancelar</a>
+                                <a href="#" className="dark-text normal-text" onClick={this.handleClose}>{formatMessage('community/publish_cancel_button')}</a>
                             </li>
-                            <li className="has-image">
-                                <button type="submit" className="waves-effect waves-light button small sky-blue radius btn-bold btn-clean-margin">Publicar</button>
+                            <li className="short-col">
+                                <button type="submit" className={`waves-effect waves-light button small sky-blue radius btn-bold btn-clean-margin ${isAdding ? 'disabled' : ''}`}>{formatMessage('community/publish_create_button')}</button>
                             </li>
                         </ul>
                     </div>
                 </div>
+                { isAdding && <SpinnerLoader /> }
             </Form>
         );
     }
@@ -182,6 +196,7 @@ FormPublish.propTypes = {
     ),
     onClose: PropTypes.func,
     type: PropTypes.string,
+    isAdding: PropTypes.bool
 };
 
 FormPublish.defaultProps = {
@@ -189,11 +204,18 @@ FormPublish.defaultProps = {
     style: {},
     channelUrl: '',
     channels: [],
-    type: ''
+    type: '',
+    isAdding: false
 };
 
 FormPublish.contextTypes = {
     store: PropTypes.object.isRequired
 }
 
-export default FormPublish
+const mapStateToProps = state => ({
+    ownerData: state.session.user,
+    channels: state.channel.channels,
+    isAdding: state.recipeEntries.get('isAdding')
+});
+
+export default connect(mapStateToProps)(FormPublish)

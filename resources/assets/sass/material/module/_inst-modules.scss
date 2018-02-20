@@ -230,6 +230,11 @@ button, .button {
 		&:hover, &:focus {
 			background-color: scale-color($secondary-bg-color, $lightness: $bg-hover-lightness);
 		}
+
+		&.disabled {
+			background-color: #{$secondary-bg-color};
+			border-color: scale-color($secondary-bg-color, $lightness: 0%);
+		}
 	}
 
 	&.white-skyblue, &.secondary-skyblue {

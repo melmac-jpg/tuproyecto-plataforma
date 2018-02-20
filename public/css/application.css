@@ -29789,28 +29789,37 @@ hr.gray-dark {
   [class*="block-grid-"]:not(.slick-slider):before, [class*="block-grid-"]:not(.slick-slider):after {
     display: none; }
 
-/* line 15, ../../resources/assets/sass/material/module/_spinners.scss */
+/* line 14, ../../resources/assets/sass/material/module/_spinners.scss */
 .wrapper-spinner {
-  background-color: rgba(255, 255, 255, 0.4);
+  position: relative;
+  background-color: rgba(255, 255, 255, 0.9);
   border: none;
-  min-height: 2.1875rem; }
+  min-height: 3.125rem; }
   /* line 20, ../../resources/assets/sass/material/module/_spinners.scss */
   .wrapper-spinner .inner-spinner {
+    display: block;
+    position: absolute;
+    top: 50%;
+    left: 50%;
     width: auto;
     height: auto;
     border: none;
     background-color: transparent;
-    padding: 0.5rem; }
-    /* line 30, ../../resources/assets/sass/material/module/_spinners.scss */
+    padding: 0.5rem;
+    -moz-transform: translate(-50%, -50%);
+    -ms-transform: translate(-50%, -50%);
+    -webkit-transform: translate(-50%, -50%);
+    transform: translate(-50%, -50%); }
+    /* line 32, ../../resources/assets/sass/material/module/_spinners.scss */
     .wrapper-spinner .inner-spinner .loader {
       background-color: transparent;
       margin: 0px auto;
-      font-size: 1.2em;
+      font-size: 1.3em;
       text-indent: -9999em;
       border-width: 0.125rem;
       border-style: solid;
       border-color: #3199D3;
-      border-left: 0.125rem solid rgba(255, 255, 255, 0.4);
+      border-left: 0.125rem solid rgba(255, 255, 255, 0.9);
       -moz-animation: load8 0.8s infinite linear;
       -webkit-animation: load8 0.8s infinite linear;
       animation: load8 0.8s infinite linear;
@@ -29820,10 +29829,10 @@ hr.gray-dark {
       -moz-transform-style: preserve-3d;
       -webkit-transform-style: preserve-3d;
       transform-style: preserve-3d; }
-      /* line 44, ../../resources/assets/sass/material/module/_spinners.scss */
+      /* line 46, ../../resources/assets/sass/material/module/_spinners.scss */
       .wrapper-spinner .inner-spinner .loader, .wrapper-spinner .inner-spinner .loader:after {
-        width: 1.5em;
-        height: 1.5em;
+        width: 2em;
+        height: 2em;
         -moz-border-radius: 50%;
         -webkit-border-radius: 50%;
         border-radius: 50%; }
@@ -29852,13 +29861,29 @@ hr.gray-dark {
     -ms-transform: rotate(360deg);
     -webkit-transform: rotate(360deg);
     transform: rotate(360deg); } }
-/* line 63, ../../resources/assets/sass/material/module/_spinners.scss */
+    /* line 63, ../../resources/assets/sass/material/module/_spinners.scss */
+    .wrapper-spinner .inner-spinner.tiny .loader, .wrapper-spinner .buttons-sub-nav > li.active .inner-spinner.button.tiny .loader, .buttons-sub-nav > li.active .wrapper-spinner .inner-spinner.button.tiny .loader, .wrapper-spinner .buttons-sub-nav > dd.active .inner-spinner.button.tiny .loader, .buttons-sub-nav > dd.active .wrapper-spinner .inner-spinner.button.tiny .loader, .wrapper-spinner .views-sub-nav > li.active .inner-spinner.button.tiny .loader, .views-sub-nav > li.active .wrapper-spinner .inner-spinner.button.tiny .loader, .wrapper-spinner .views-sub-nav > dd.active .inner-spinner.button.tiny .loader, .views-sub-nav > dd.active .wrapper-spinner .inner-spinner.button.tiny .loader, .wrapper-spinner .views-filter-nav > li.active .inner-spinner.button.tiny .loader, .views-filter-nav > li.active .wrapper-spinner .inner-spinner.button.tiny .loader, .wrapper-spinner .views-filter-nav > dd.active .inner-spinner.button.tiny .loader, .views-filter-nav > dd.active .wrapper-spinner .inner-spinner.button.tiny .loader, .wrapper-spinner .anchors-sub-nav > li.active .inner-spinner.button.tiny .loader, .anchors-sub-nav > li.active .wrapper-spinner .inner-spinner.button.tiny .loader, .wrapper-spinner .anchors-sub-nav > dd.active .inner-spinner.button.tiny .loader, .anchors-sub-nav > dd.active .wrapper-spinner .inner-spinner.button.tiny .loader {
+      font-size: .9em; }
+    /* line 66, ../../resources/assets/sass/material/module/_spinners.scss */
+    .wrapper-spinner .inner-spinner.small .loader, .wrapper-spinner .buttons-sub-nav > li.active .inner-spinner.button.small .loader, .buttons-sub-nav > li.active .wrapper-spinner .inner-spinner.button.small .loader, .wrapper-spinner .buttons-sub-nav > dd.active .inner-spinner.button.small .loader, .buttons-sub-nav > dd.active .wrapper-spinner .inner-spinner.button.small .loader, .wrapper-spinner .views-sub-nav > li.active .inner-spinner.button.small .loader, .views-sub-nav > li.active .wrapper-spinner .inner-spinner.button.small .loader, .wrapper-spinner .views-sub-nav > dd.active .inner-spinner.button.small .loader, .views-sub-nav > dd.active .wrapper-spinner .inner-spinner.button.small .loader, .wrapper-spinner .views-filter-nav > li.active .inner-spinner.button.small .loader, .views-filter-nav > li.active .wrapper-spinner .inner-spinner.button.small .loader, .wrapper-spinner .views-filter-nav > dd.active .inner-spinner.button.small .loader, .views-filter-nav > dd.active .wrapper-spinner .inner-spinner.button.small .loader, .wrapper-spinner .anchors-sub-nav > li.active .inner-spinner.button.small .loader, .anchors-sub-nav > li.active .wrapper-spinner .inner-spinner.button.small .loader, .wrapper-spinner .anchors-sub-nav > dd.active .inner-spinner.button.small .loader, .anchors-sub-nav > dd.active .wrapper-spinner .inner-spinner.button.small .loader {
+      font-size: 1.1em; }
+    /* line 69, ../../resources/assets/sass/material/module/_spinners.scss */
+    .wrapper-spinner .inner-spinner.medium .loader, .wrapper-spinner .buttons-sub-nav > li.active .inner-spinner.button.medium .loader, .buttons-sub-nav > li.active .wrapper-spinner .inner-spinner.button.medium .loader, .wrapper-spinner .buttons-sub-nav > dd.active .inner-spinner.button.medium .loader, .buttons-sub-nav > dd.active .wrapper-spinner .inner-spinner.button.medium .loader, .wrapper-spinner .views-sub-nav > li.active .inner-spinner.button.medium .loader, .views-sub-nav > li.active .wrapper-spinner .inner-spinner.button.medium .loader, .wrapper-spinner .views-sub-nav > dd.active .inner-spinner.button.medium .loader, .views-sub-nav > dd.active .wrapper-spinner .inner-spinner.button.medium .loader, .wrapper-spinner .views-filter-nav > li.active .inner-spinner.button.medium .loader, .views-filter-nav > li.active .wrapper-spinner .inner-spinner.button.medium .loader, .wrapper-spinner .views-filter-nav > dd.active .inner-spinner.button.medium .loader, .views-filter-nav > dd.active .wrapper-spinner .inner-spinner.button.medium .loader, .wrapper-spinner .anchors-sub-nav > li.active .inner-spinner.button.medium .loader, .anchors-sub-nav > li.active .wrapper-spinner .inner-spinner.button.medium .loader, .wrapper-spinner .anchors-sub-nav > dd.active .inner-spinner.button.medium .loader, .anchors-sub-nav > dd.active .wrapper-spinner .inner-spinner.button.medium .loader {
+      font-size: 1.3em; }
+    /* line 72, ../../resources/assets/sass/material/module/_spinners.scss */
+    .wrapper-spinner .inner-spinner.large .loader, .wrapper-spinner .buttons-sub-nav > li.active .inner-spinner.button.large .loader, .buttons-sub-nav > li.active .wrapper-spinner .inner-spinner.button.large .loader, .wrapper-spinner .buttons-sub-nav > dd.active .inner-spinner.button.large .loader, .buttons-sub-nav > dd.active .wrapper-spinner .inner-spinner.button.large .loader, .wrapper-spinner .views-sub-nav > li.active .inner-spinner.button.large .loader, .views-sub-nav > li.active .wrapper-spinner .inner-spinner.button.large .loader, .wrapper-spinner .views-sub-nav > dd.active .inner-spinner.button.large .loader, .views-sub-nav > dd.active .wrapper-spinner .inner-spinner.button.large .loader, .wrapper-spinner .views-filter-nav > li.active .inner-spinner.button.large .loader, .views-filter-nav > li.active .wrapper-spinner .inner-spinner.button.large .loader, .wrapper-spinner .views-filter-nav > dd.active .inner-spinner.button.large .loader, .views-filter-nav > dd.active .wrapper-spinner .inner-spinner.button.large .loader, .wrapper-spinner .anchors-sub-nav > li.active .inner-spinner.button.large .loader, .anchors-sub-nav > li.active .wrapper-spinner .inner-spinner.button.large .loader, .wrapper-spinner .anchors-sub-nav > dd.active .inner-spinner.button.large .loader, .anchors-sub-nav > dd.active .wrapper-spinner .inner-spinner.button.large .loader {
+      font-size: 1.6em; }
+    /* line 75, ../../resources/assets/sass/material/module/_spinners.scss */
+    .wrapper-spinner .inner-spinner.xlarge .loader {
+      font-size: 1.9em; }
+
+/* line 81, ../../resources/assets/sass/material/module/_spinners.scss */
 .spinner-preloader {
   position: relative;
   width: 9.375rem;
   height: 9.375rem; }
 
-/* line 69, ../../resources/assets/sass/material/module/_spinners.scss */
+/* line 87, ../../resources/assets/sass/material/module/_spinners.scss */
 .double-bounce1, .double-bounce2 {
   position: absolute;
   top: 0;
@@ -29873,7 +29898,7 @@ hr.gray-dark {
   -webkit-animation: sk-bounce 2s infinite ease-in-out;
   animation: sk-bounce 2s infinite ease-in-out; }
 
-/* line 82, ../../resources/assets/sass/material/module/_spinners.scss */
+/* line 100, ../../resources/assets/sass/material/module/_spinners.scss */
 .double-bounce2 {
   -moz-animation-delay: -1s;
   -webkit-animation-delay: -1s;

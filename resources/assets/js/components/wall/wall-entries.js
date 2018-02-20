@@ -23,7 +23,7 @@ import NoResults from '../no-results';
 const renderEntries = (listId) => {
     return (id, i) => (
         <Entry
-            key={id}
+            key={id || i}
             index={i}
             itemId={id}
             listId={listId}
@@ -95,7 +95,7 @@ class WallEntries extends Component {
     shouldComponentUpdate(nextProps) {
         const { results, isLoading, isAdding, shouldUpdate } = this.props;
 
-        return !!(results !== nextProps.results ||
+        return (results !== nextProps.results ||
             isLoading !== nextProps.isLoading ||
             isAdding !== nextProps.isAdding);
     }

@@ -53,6 +53,7 @@ UserEntryTop.propTypes = {
 };
 
 UserEntryTop.defaultProps = {
+    cod: '',
     nombreUsuario: '',
     imagenUsuario: '',
     urlProfile: '',

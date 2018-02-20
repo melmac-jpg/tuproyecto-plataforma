@@ -6,7 +6,7 @@
 				<li class="left-nav-top-bar">
 					{{-- Left Nav Section --}}
 					<div class="left {{-- show-for-large-up --}} wrap-inst-logo">
-						<a href="{{ URL::route('home') }}" class="left inst-logo" title="{{ Lang::get('app.home') }}">
+						<a href="{{ URL::route('comunidad.index') }}" class="left inst-logo" title="{{ Lang::get('app.home') }}">
 							{!! HTML::image(App\RegistroSesion::getInstitutionImg(), App\RegistroSesion::getInstitutionName()) !!}
 						</a>
 					</div>
@@ -126,7 +126,7 @@
 	<div class="left tab-bar-section">
 		<ul class="settings-nav-menu inline-list-grid">
 			<li class="has-image">
-				<a href="{{ URL::route('home') }}" class="inst-logo">
+				<a href="{{ URL::route('comunidad.index') }}" class="inst-logo">
 					{!! HTML::image(App\RegistroSesion::getInstitutionImg(), App\RegistroSesion::getInstitutionName()) !!}
 				</a>
 			</li>
@@ -198,7 +198,7 @@
 <aside id="bottom-offcanvas-menu" class="bottom-off-canvas-menu scroll-general-v">
 	<ul class="off-canvas-list">
 		{{--*/ $parents = App\Menu::getParents(App\TipoMenu::getType('platform')); /*--}}
-		<li><a href="{{ route('home') }}">{{ trans('app.home') }}</a></li>
+		<li><a href="{{ route('comunidad.index') }}">{{ trans('app.home') }}</a></li>
 		@foreach ($parents as $parent)
 			<li>
 				<label>

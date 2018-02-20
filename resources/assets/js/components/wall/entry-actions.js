@@ -41,18 +41,17 @@ class EntryActions extends Component {
     handleDelete(e) {
         e.preventDefault();
 
-        this.setState({confirmingDelete: true});
+        this.setState({ confirmingDelete: true });
     }
 
     confirmDelete() {
         const { deleteEntry, itemId } = this.props;
 
-        this.setState({confirmingDelete: false});
         deleteEntry(itemId);
     }
 
     confirmClosed() {
-        this.setState({confirmingDelete: false});
+        this.setState({ confirmingDelete: false });
     }
 
     render() {
@@ -66,7 +65,7 @@ class EntryActions extends Component {
                 ref={node => { this.nodeDrop = node; }}
                 {...props}
             >
-                <li>
+                {/*<li>
                     <a href="#" className="text-left">
                         <ul className="inline-list-grid align-center">
                             <li>{formatMessage('community/entry_actions/edit_entry')}</li>
@@ -75,7 +74,7 @@ class EntryActions extends Component {
                             </li>
                         </ul>
                     </a>
-                </li>
+                </li>*/}
                 <li>
                     <a href="#" className="text-left" onClick={this.handleDelete}>
                         <ul className="inline-list-grid align-center">
@@ -90,8 +89,8 @@ class EntryActions extends Component {
                             onConfirm={this.confirmDelete}
                             onClosed={this.confirmClosed}
                             className="xtiny"
-                            title={`Eliminar publicación`}
-                            render={() => <span>¿Eliminar entrada?</span>}
+                            title={formatMessage('community/confirm_delete_title')}
+                            render={() => <span>{formatMessage('community/confirm_delete_message')}</span>}
                         />
                     }
                 </li>

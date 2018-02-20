@@ -46,7 +46,7 @@ export function dynamicRecipes(entries, { location = 'discussion', updateComment
         ) {
             const nameDiscussion = `${LIST_ID}_${namedDiscussion(entry.codigoModulo)}_${entry.codigoRecursoModulo}`;
 
-            injectDiscussions[nameDiscussion] = discussionFactory({
+            injectDiscussions[nameDiscussion] = createDiscussion({
                 listId: nameDiscussion,
                 locator: state => state[location][nameDiscussion],
                 updaterCommentCounter: updateCommentCounter(entry)
@@ -132,7 +132,7 @@ export function reducer(state = initialState, action) {
     return state;
 }
 // higher order reducer to build a discussion reducer
-export default function discussionFactory(pageConfig = {}) {
+export default function createDiscussion(pageConfig = {}) {
     const listId = pageConfig.listId || LIST_ID;
     const resolve = t => actionType(t, listId);
 

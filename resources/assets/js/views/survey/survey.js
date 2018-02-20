@@ -238,7 +238,7 @@ app || (app = {});
 			});
 
 			// add a question to position
-			if( opts.addTo == 'question' && opts.afterOf instanceof Backbone.Model ) {
+			if( opts.afterOf instanceof Backbone.Model ) {
 
 				opts.afterOf.trigger('addAfter', view.render().el);
 				this.ready();
