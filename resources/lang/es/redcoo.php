@@ -15,6 +15,9 @@ return [
 			'terms1' => 'He leído y acepto los',
 			'terms2' => 'del programa de mentorías y entendiendo que este es un programa de donación de tiempo.'
 		],
+		'emails' => [
+			'notification' => ' :mentored quiere iniciar un proceso de acompañamiento contigo.'
+		]
 	],
 
 	'entities' => [
@@ -42,5 +45,5 @@ return [
 	// Login
 	'login' => [
 		'valid' => 'Usuario o contraseña no coinciden'
-	],	
+	],
 ];

@@ -65,6 +65,7 @@ class Asesoria extends Model {
 		DB::raw("COALESCE(emprendedor.imagen_usuario, '".Config::get('tuproyecto.avatar_image')."') as imagen_usuario_emprendedor"),
 		DB::raw("emprendedor.nickname_usuario as nickname_usuario_emprendedor"),
 		DB::raw("emprendedor.nombre_usuario as short_name_emprendedor"),
+		DB::raw("emprendedor.correo_electronico as correo_emprendedor"),
 
 		// Mentor data
 		DB::raw("mentor.codigo_usuario as mentor"),

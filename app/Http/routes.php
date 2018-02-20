@@ -79,6 +79,7 @@ Route::group(['middleware' => 'auth'], function()
 		Route::group(['prefix' => 'preguntas'], function()
 		{
 			Route::resource('discusion', 'DiscusionAsesoriaController', ['only' => ['index','store','destroy']]);
+			Route::get('rechazar/{asesoria}', ['as' => 'mentoria.preguntas.rechazar', 'uses' => 'AsesoriaController@destroy']);
 			// Evaluation
 			Route::group(['prefix' => 'evaluacion'], function()
 			{

@@ -127,6 +127,7 @@ class AsesoriaController extends Controller {
 					$data['_to'] = $user->correo_electronico;
 					// $data['_to'] = "diego.gomez@me.com";
 					$data['_to_name'] = ucwords(strtolower($user->nombre_usuario));
+                    $data['_url_action_refuse'] = route('mentoria.preguntas.rechazar', ['asesoria' => TuProyecto::encryptSrcParams([$asesoria->codigo_asesoria])]);
 					$data['_url_action'] = route('mentoria.preguntas.show', ['pregunta' => sprintf("%s-%s", 'pregunta', $asesoria->codigo_asesoria)]);
 					$data['_requesting'] = ucwords(strtolower($user_mentoring->nombre_usuario));
 					$data['_entity'] = ucwords(strtolower($entity->nombre_usuario));
@@ -220,6 +221,46 @@ class AsesoriaController extends Controller {
 	 */
 	public function destroy($id)
 	{
-		//
+		// Decrypt src-params
+		list($codigo_asesoria) = TuProyecto::decryptSrcParams($id);
+		if(!$codigo_asesoria || !is_numeric($codigo_asesoria)) {
+			App::abort(403);
+		}
+
+		$advice = Asesoria::getMentoring($codigo_asesoria);
+		if(!$advice instanceof Asesoria) {
+            abort(404);
+		}
+
+		if($advice->mentor == Auth::user()->codigo_usuario){
+			DB::beginTransaction();
+			try {
+
+				AsesoriaInstitucion::where('codigo_asesoria', '=', $advice->codigo_asesoria)
+				->where('codigo_institucion', '=', RegistroSesion::getInstitution())
+				->update(['codigo_estado' => Estado::getState('rejected')]);
+
+				// Send notification
+				$data = [];
+				$data['_template'] = 'emails.mentoring.confirmadvice';
+				$data['_inst'] = RegistroSesion::getInstitution();
+				$data['_subject'] = 'Solicitud de mentoría rechazada';
+				$data['_to'] = $advice->correo_emprendedor;
+				$data['_to_name'] = ucwords(strtolower($advice->short_name_emprendedor));
+				$data['_url_action'] = route('mentoria.index');
+				$data['_requesting'] = ucwords(strtolower($advice->short_name_mentor));
+				SendEmail::notification($data);
+
+				// Commit Transaction
+				DB::commit();
+				return redirect('/mentoria');
+
+			}catch(\Exception $e){
+				DB::rollback();
+				Log::error(sprintf('%s:%s', 'AsesoriaController destroy', $e->getMessage()));
+				abort(500);
+			}
+		}
+		abort(403);
 	}
 }
