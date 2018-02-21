@@ -116,7 +116,7 @@ class AsesoriaController extends Controller {
 		   			$questionInstitution = new AsesoriaInstitucion;
 		   			$questionInstitution->codigo_asesoria = $asesoria->codigo_asesoria;
 		   			$questionInstitution->codigo_institucion = RegistroSesion::getInstitution();
-					$questionInstitution->codigo_estado = Estado::getState('active');
+					$questionInstitution->codigo_estado = Estado::getState('pending');
 		   			$questionInstitution->save();
 
 		   			// Send notification
