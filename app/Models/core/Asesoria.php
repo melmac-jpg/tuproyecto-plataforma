@@ -58,7 +58,7 @@ class Asesoria extends Model {
    	public static function getMentoring($codigo_asesoria)
    	{
 		$query = Asesoria::query();
-		$query->select('asesoria.codigo_asesoria','fecha_asesoria','hora_asesoria','descripcion_asesoria', 'nombre_tipo_asesoria', 'url_tipo_asesoria','asesoria.codigo_usuario', 'asesoria.seg_codigo_usuario','emprendimiento.nombre_usuario as nombre_emprendimiento','emprendimiento.biografia_usuario as descripcion_emprendimiento','emprendimiento.nickname_usuario as url_emprendimiento',
+		$query->select('asesoria.codigo_asesoria','fecha_asesoria','hora_asesoria','descripcion_asesoria', 'nombre_tipo_asesoria', 'url_tipo_asesoria','asesoria.codigo_usuario', 'asesoria.seg_codigo_usuario','emprendimiento.nombre_usuario as nombre_emprendimiento','emprendimiento.biografia_usuario as descripcion_emprendimiento','emprendimiento.nickname_usuario as url_emprendimiento', 'asesoria_institucion.codigo_estado',
 		// Entrepreneur data
 		DB::raw("emprendedor.codigo_usuario as emprendedor"),
 		DB::raw("(CASE emprendedor.tipo_usuario WHEN ".Usuario::typeUser('person')." THEN emprendedor.nombre_usuario || ' ' || COALESCE(pemprendedor.primer_apellido_persona, '') || ' ' || COALESCE(pemprendedor.segundo_apellido_persona, '') ELSE emprendedor.nombre_usuario END) as nombre_usuario_emprendedor"),
@@ -97,8 +97,9 @@ class Asesoria extends Model {
       	// Filter institution
 		$query->join('aprende.asesoria_institucion', function($join) {
        		$join->on('asesoria.codigo_asesoria', '=', 'asesoria_institucion.codigo_asesoria')
-				->where('asesoria_institucion.codigo_institucion', '=', RegistroSesion::getInstitution())
-				->where('asesoria_institucion.codigo_estado', '=', Estado::getState('active'));
+				->where('asesoria_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
+				// ->where('asesoria_institucion.codigo_estado', '=', Estado::getState('active'))
+				// ->orWhere('asesoria_institucion.codigo_estado', '=', Estado::getState('pending'));
       	});
 
       	$query->leftJoin('aprende.evaluacion_asesoria as evaluacion_mentor', function($join) {

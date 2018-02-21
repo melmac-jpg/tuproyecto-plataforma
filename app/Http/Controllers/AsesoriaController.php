@@ -116,7 +116,7 @@ class AsesoriaController extends Controller {
 		   			$questionInstitution = new AsesoriaInstitucion;
 		   			$questionInstitution->codigo_asesoria = $asesoria->codigo_asesoria;
 		   			$questionInstitution->codigo_institucion = RegistroSesion::getInstitution();
-					$questionInstitution->codigo_estado = Estado::getState('active');
+					$questionInstitution->codigo_estado = Estado::getState('pending');
 		   			$questionInstitution->save();
 
 		   			// Send notification
@@ -125,10 +125,9 @@ class AsesoriaController extends Controller {
 					$data['_inst'] = RegistroSesion::getInstitution();
 					$data['_subject'] = 'Solicitud de proceso de acompañamiento';
 					$data['_to'] = $user->correo_electronico;
-					// $data['_to'] = "diego.gomez@me.com";
 					$data['_to_name'] = ucwords(strtolower($user->nombre_usuario));
                     $data['_url_action_refuse'] = route('mentoria.preguntas.rechazar', ['asesoria' => TuProyecto::encryptSrcParams([$asesoria->codigo_asesoria])]);
-					$data['_url_action'] = route('mentoria.preguntas.show', ['pregunta' => sprintf("%s-%s", 'pregunta', $asesoria->codigo_asesoria)]);
+					$data['_url_action'] = route('mentoria.preguntas.aceptar', ['asesoria' => TuProyecto::encryptSrcParams([$asesoria->codigo_asesoria])]);
 					$data['_requesting'] = ucwords(strtolower($user_mentoring->nombre_usuario));
 					$data['_entity'] = ucwords(strtolower($entity->nombre_usuario));
 					$data['_desc'] = $asesoria->descripcion_asesoria;
@@ -137,7 +136,8 @@ class AsesoriaController extends Controller {
 					// Commit Transaction
 					DB::commit();
 
-					return Response::json(['success' => true, 'codigo_asesoria' => TuProyecto::encryptSrcParams([$asesoria->codigo_asesoria]), 'url_asesoria' => sprintf("%s-%s", 'pregunta', $asesoria->codigo_asesoria), 'message' => Lang::get('tuproyecto.mentoring.notification', ['mentor' => ucwords(strtolower($user->nombre_usuario))] )]);
+					// return Response::json(['success' => true, 'codigo_asesoria' => TuProyecto::encryptSrcParams([$asesoria->codigo_asesoria]), 'url_asesoria' => sprintf("%s-%s", 'pregunta', $asesoria->codigo_asesoria), 'message' => Lang::get('tuproyecto.mentoring.notification', ['mentor' => ucwords(strtolower($user->nombre_usuario))] )]);
+					return Response::json(['success' => true, 'codigo_asesoria' => TuProyecto::encryptSrcParams([$asesoria->codigo_asesoria]), 'message' => Lang::get('tuproyecto.mentoring.notification', ['mentor' => ucwords(strtolower($user->nombre_usuario))] )]);
 				}catch(\Exception $e){
 				    DB::rollback();
 					Log::error($e->getMessage());
@@ -233,33 +233,90 @@ class AsesoriaController extends Controller {
 		}
 
 		if($advice->mentor == Auth::user()->codigo_usuario){
-			DB::beginTransaction();
-			try {
+			if($advice->codigo_estado == Estado::getState('pending')){
+				DB::beginTransaction();
+				try {
 
-				AsesoriaInstitucion::where('codigo_asesoria', '=', $advice->codigo_asesoria)
-				->where('codigo_institucion', '=', RegistroSesion::getInstitution())
-				->update(['codigo_estado' => Estado::getState('rejected')]);
+					AsesoriaInstitucion::where('codigo_asesoria', '=', $advice->codigo_asesoria)
+					->where('codigo_institucion', '=', RegistroSesion::getInstitution())
+					->update(['codigo_estado' => Estado::getState('rejected')]);
 
-				// Send notification
-				$data = [];
-				$data['_template'] = 'emails.mentoring.confirmadvice';
-				$data['_inst'] = RegistroSesion::getInstitution();
-				$data['_subject'] = 'Solicitud de mentoría rechazada';
-				$data['_to'] = $advice->correo_emprendedor;
-				$data['_to_name'] = ucwords(strtolower($advice->short_name_emprendedor));
-				$data['_url_action'] = route('mentoria.index');
-				$data['_requesting'] = ucwords(strtolower($advice->short_name_mentor));
-				SendEmail::notification($data);
+					// Send notification
+					$data = [];
+					$data['_template'] = 'emails.mentoring.rejectadvice';
+					$data['_inst'] = RegistroSesion::getInstitution();
+					$data['_subject'] = 'Solicitud de mentoría rechazada';
+					$data['_to'] = $advice->correo_emprendedor;
+					$data['_to_name'] = ucwords(strtolower($advice->short_name_emprendedor));
+					$data['_url_action'] = route('mentoria.index');
+					$data['_requesting'] = ucwords(strtolower($advice->short_name_mentor));
+					SendEmail::notification($data);
 
-				// Commit Transaction
-				DB::commit();
-				return redirect('/mentoria');
+					// Commit Transaction
+					DB::commit();
+					return redirect('/mentoria');
 
-			}catch(\Exception $e){
-				DB::rollback();
-				Log::error(sprintf('%s:%s', 'AsesoriaController destroy', $e->getMessage()));
-				abort(500);
+				}catch(\Exception $e){
+					DB::rollback();
+					Log::error(sprintf('%s:%s', 'AsesoriaController destroy', $e->getMessage()));
+					abort(500);
+				}
 			}
+			return redirect('/mentoria/preguntas');
+		}
+		abort(403);
+	}
+
+	/**
+	 * Remove the specified resource from storage.
+	 *
+	 * @param  int  $id
+	 * @return Response
+	 */
+	public function aceptar($id)
+	{
+		// Decrypt src-params
+		list($codigo_asesoria) = TuProyecto::decryptSrcParams($id);
+		if(!$codigo_asesoria || !is_numeric($codigo_asesoria)) {
+			App::abort(403);
+		}
+
+		$advice = Asesoria::getMentoring($codigo_asesoria);
+		if(!$advice instanceof Asesoria) {
+            abort(404);
+		}
+
+		if($advice->mentor == Auth::user()->codigo_usuario){
+			if($advice->codigo_estado == Estado::getState('pending')){
+				DB::beginTransaction();
+				try {
+
+					AsesoriaInstitucion::where('codigo_asesoria', '=', $advice->codigo_asesoria)
+					->where('codigo_institucion', '=', RegistroSesion::getInstitution())
+					->update(['codigo_estado' => Estado::getState('active')]);
+
+					// Send notification
+					$data = [];
+					$data['_template'] = 'emails.mentoring.acceptadvice';
+					$data['_inst'] = RegistroSesion::getInstitution();
+					$data['_subject'] = 'Solicitud de mentoría aceptada';
+					$data['_to'] = $advice->correo_emprendedor;
+					$data['_to_name'] = ucwords(strtolower($advice->short_name_emprendedor));
+					$data['_url_action'] = route('mentoria.preguntas.show', ['pregunta' => sprintf("%s-%s", 'pregunta', $advice->codigo_asesoria)]);
+					$data['_requesting'] = ucwords(strtolower($advice->short_name_mentor));
+					SendEmail::notification($data);
+
+					// Commit Transaction
+					DB::commit();
+					return redirect()->route('mentoria.preguntas.show', ['pregunta' => sprintf("%s-%s", 'pregunta', $advice->codigo_asesoria)]);
+
+				}catch(\Exception $e){
+					DB::rollback();
+					Log::error(sprintf('%s:%s', 'AsesoriaController aceptar', $e->getMessage()));
+					abort(500);
+				}
+			}
+			return redirect('/mentoria/preguntas');
 		}
 		abort(403);
 	}
