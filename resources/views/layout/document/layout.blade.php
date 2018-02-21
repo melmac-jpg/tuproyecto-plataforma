@@ -52,8 +52,6 @@
 
 				{{-- Templates Js --}}
 				@include ('core.notification.templates')
-				{{-- Modal base --}}
-				{{-- @include('public.modalbase') --}}
 			</section>
 
 			<a class="exit-off-canvas"></a>

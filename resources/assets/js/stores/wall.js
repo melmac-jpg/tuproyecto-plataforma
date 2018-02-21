@@ -1,7 +1,8 @@
 // resources/assets/js/stores/wall.js
 import laroute from '../helpers/laroute.js';
-import { CALL_API, fetchCreator, storeCreator } from '../middleware/api';
+import { CALL_API, fetchCreator, storeCreator, deleteCreator } from '../middleware/api';
 import createPaginator, { composables } from './paginator';
+import { TypedError, actionCreators as errorActions } from './error-message';
 import { dynamicRecipes as dynamicDiscussions } from './discussion';
 import { getItem } from '@orange-marmalade/paginate-this';
 
@@ -23,6 +24,9 @@ export const actionTypes = {
     CREATE_ENTRY_REQUEST: '@@wall/CREATE_ENTRY_REQUEST',
     CREATE_ENTRY_SUCCESS: '@@wall/CREATE_ENTRY_SUCCESS',
     CREATE_ENTRY_FAILURE: '@@wall/CREATE_ENTRY_FAILURE',
+    REMOVE_ENTRY_REQUEST: '@@wall/REMOVE_ENTRY_REQUEST',
+    REMOVE_ENTRY_SUCCESS: '@@wall/REMOVE_ENTRY_SUCCESS',
+    REMOVE_ENTRY_FAILURE: '@@wall/REMOVE_ENTRY_FAILURE',
     SUBSCRIBE_CHANNEL_REQUEST: '@@wall/SUBSCRIBE_CHANNEL_REQUEST',
     SUBSCRIBE_CHANNEL_SUCCESS: '@@wall/SUBSCRIBE_CHANNEL_SUCCESS',
     SUBSCRIBE_CHANNEL_FAILURE: '@@wall/SUBSCRIBE_CHANNEL_FAILURE',
@@ -92,12 +96,21 @@ export const actionCreators = {
         const promise = dispatch(pageActions.addAsync(storeData({
             'csrftoken': session.csrftoken,
             '_token': session.csrftoken,
-            endpoint,
             ...form[nameForm],
             ...data
         }), 'start'));
 
         return promise.then(data => {
+            if(typeof data.success !== 'undefined' && !data.success) {
+
+                dispatch(pageActions.addFailed(data));
+                // set error message
+                const error = new TypedError(data.errors, { type: 'alert' });
+                dispatch(errorActions.errorMessage(error));
+
+                return error;
+            }
+
             // create the discussion recipes reducer
             dynamicDiscussions(data, {
                 updateCommentCounter: actionCreators.updateCommentCounter
@@ -105,6 +118,21 @@ export const actionCreators = {
 
             return data;
         });
+    },
+    deleteEntry: (itemId) => (dispatch, getState) => {
+        const { session } = getState();
+
+        const deleteData = deleteCreator([
+            actionTypes.REMOVE_ENTRY_REQUEST,
+            actionTypes.REMOVE_ENTRY_SUCCESS,
+            actionTypes.REMOVE_ENTRY_FAILURE
+        ], params => laroute.route('comunidad.destroy', params));
+
+        dispatch(pageActions.removeAsync(
+            itemId,
+            dispatch(deleteData({comunidad: itemId}, {_token: session.csrftoken})),
+            false
+        ));
     },
     subscribeChannel: (slug) => (dispatch, getState) => {
         const { session, channel } = getState();

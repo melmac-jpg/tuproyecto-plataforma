@@ -1,6 +1,7 @@
 // resources/assets/js/components/wall/entry.js
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
+import { connect } from 'react-redux';
 import { decorators } from '@orange-marmalade/paginate-this';
 import Misc from '../../helpers/misc';
 import { getModule } from '../../helpers/states';
@@ -13,6 +14,8 @@ import EventEntry from './event-entry';
 import ArticleEntry from './article-entry';
 import ForumEntry from './forum-entry';
 import DiscussionList from '../discussion/discussion-list';
+import EntryActions from './entry-actions';
+import SpinnerLoader from '../spinner-loader';
 
 // render entry type
 const renderEntry = (props) => {
@@ -64,7 +67,7 @@ class Entry extends Component {
     }
 
     render() {
-        const { record } = this.props;
+        const { record, itemId, ownerData, updating, removing } = this.props;
         const listIdDiscussionNamed = `${listIdDiscussion}_${namedDiscussion(record.codigoModulo)}_${record.codigoRecursoModulo}`;
         const passData = {
             content_type: record.codigoModulo,
@@ -79,22 +82,34 @@ class Entry extends Component {
                         ...record,
                         contentRef: node => { this.nodeTxt = node }
                     })}
+                    { ownerData.codigoUsuario === record.codigoUsuario ?
+                        (<div>
+                            <a className="action-hover-circle icon-21" data-dropdown={`drop-entry-actions-${record.cod}`} aria-controls={`drop-entry-actions-${record.cod}`} aria-expanded={false} data-options="is_hover:false" style={styles.actionActions}>
+                                <i className="mdi mdi-dots-vertical"></i>
+                            </a>
+                            <EntryActions id={`drop-entry-actions-${record.cod}`} itemId={itemId} />
+                        </div>)
+                        :
+                        null
+                    }
                 </div>
 
                 <div className="card-action-entry">
                     <ul className="inline-list-grid align-center">
                         <li>
                             <ul className="inline-list-items no-bullet gray-light-text text-xsm normal-text">
-                                {/*<li>
-                                    <a><i className="mdi mdi-thumb-up-outline mdi-18 gutter-right vcenter"></i></a>
-                                    <span>546</span>
-                                </li>
                                 <li>
+                                    {/*<a><i className="mdi mdi-thumb-up-outline mdi-18 gutter-right vcenter"></i></a>
+                                    <span>546</span>*/}
+                                </li>
+                                {/*<li>
                                     <a><i className="mdi mdi-thumb-down-outline mdi-18 gutter-right vcenter"></i></a>
                                     <span>21</span>
                                 </li>*/}
                                 <li>
-                                    <a href="#" onClick={this.handleDiscussions}><i className="mdi mdi-comment-outline mdi-18 gutter-right vcenter"></i></a>
+                                    <a href="#" onClick={this.handleDiscussions}>
+                                        <i className="mdi mdi-comment-outline mdi-18 gutter-right vcenter"></i>
+                                    </a>
                                     <span>{typeof record.contadorComentario !== 'undefined' ? record.contadorComentario : 0}</span>
                                 </li>
                             </ul>
@@ -114,10 +129,20 @@ class Entry extends Component {
                         filterData={passData}
                     />
                 }
+                { removing && <SpinnerLoader text={`Eliminando...`} /> }
+                { updating && <SpinnerLoader text={`Actualizando...`} /> }
             </article>
         );
     }
 }
+
+const styles = {
+    'actionActions': {
+        position: 'absolute',
+        top: '20px',
+        right: '20px'
+    }
+};
 
 Entry.propTypes = {
     listId: PropTypes.string.isRequired,
@@ -133,4 +158,8 @@ Entry.defaultProps = {
     removing: false
 }
 
-export default decorators.withRecordProps(Entry)
+const mapStateToProps = state => ({
+    ownerData: state.session.user
+});
+
+export default connect(mapStateToProps)(decorators.withRecordProps(Entry))

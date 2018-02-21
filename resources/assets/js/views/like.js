@@ -193,7 +193,7 @@ app || (app = {});
 			// console.log('Unlike::', model, collection, opts);
 
 			// decrement likes counter
-			--this.counterLikes;
+			this.counterLikes;
 			this.refreshCountLikes();
 			this.model.set( 'auth_like', false );
 		},

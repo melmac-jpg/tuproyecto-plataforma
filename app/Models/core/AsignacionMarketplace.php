@@ -20,7 +20,7 @@ class AsignacionMarketplace extends Model
 	public static function getAssignmentsMember($agreement)
 	{
 		$query = AsignacionMarketplace::query();
-		$query->select('asignacion_marketplace.codigo_usuario', 'correo_electronico', 'nombre_usuario', 'codigo_acuerdo_compra');
+		$query->select('usuario.codigo_usuario', 'correo_electronico', 'nombre_usuario', 'codigo_acuerdo_compra');
 		$query->join('core.carta_compormiso_compra', function($join) {
 			$join->on('asignacion_marketplace.codigo_registro_fase_usuario', '=','carta_compormiso_compra.codigo_registro_fase_usuario')
 				->where('asignacion_marketplace.codigo_estado', '=', Estado::getState('active'));

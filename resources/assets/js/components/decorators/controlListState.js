@@ -7,7 +7,6 @@ import { isEqual } from 'lodash';
 export default function controlListState(WrapperList) {
     class WrapList extends Component {
 
-
         componentWillMount() {
             const { listActions, filterData, filterValue } = this.props;
 
@@ -38,7 +37,8 @@ export default function controlListState(WrapperList) {
 
             return (!ids.equals(nextProps.ids) ||
                 isLoading !== nextProps.isLoading ||
-                isAdding !== nextProps.isAdding);
+                isAdding !== nextProps.isAdding ||
+                shouldUpdate(this.props, nextProps));
         }
 
         render() {

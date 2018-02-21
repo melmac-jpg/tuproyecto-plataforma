@@ -24,7 +24,7 @@ const createMarkup = (markup) => {
 const renderComments = (listId) => {
     return (id, i) => (
         <DiscussionCommentItem
-            key={id}
+            key={id || i}
             index={i}
             itemId={id}
             listId={listId}

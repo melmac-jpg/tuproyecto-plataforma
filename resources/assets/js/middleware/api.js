@@ -35,16 +35,16 @@ const callApi = ({ endpoint:fullUrl, schema, data, meta }) => {
         method: (meta && meta.method) || 'get',
         data
     };
-    meta && meta.csrftoken && (httpApi.defaults.headers.common['Authorization'] = meta.csrftoken);
+    // meta && meta.csrftoken && (httpApi.defaults.headers.common['Authorization'] = meta.csrftoken);
+    meta && meta.csrftoken && (httpApi.defaults.headers['X-CSRF-TOKEN'] = meta.csrftoken);
     httpApi.defaults.headers.post['Content-Type'] = "application/x-www-form-urlencoded; charset=UTF-8";
 
     return httpApi(fullUrl, setConfig)
         .then(({ data:json }) => {
+            const camelizedJson = camelizeKeys(json);
 
-        const camelizedJson = camelizeKeys(json);
-
-        return camelizedJson; //normalize(camelizedJson, schema);
-    });
+            return camelizedJson; //normalize(camelizedJson, schema);
+        });
 };
 
 /**
@@ -90,6 +90,29 @@ export function storeCreator(types, endpoint) {
                 data: restData,
                 meta: {
                     method: 'post',
+                    csrftoken
+                }
+            }
+        }
+    }
+}
+/**
+ * creator to delete item to the server
+ * @param types { Array }
+ * @param endpoint { Function|String }
+ * @return bound action creator
+ */
+export function deleteCreator(types, endpoint) {
+    return (params = {}, data = {}) => {
+        const { csrftoken, ...restData } = data;
+
+        return {
+            [CALL_API]: {
+                types,
+                endpoint: typeof endpoint === 'function' ? endpoint(params) : endpoint,
+                data: restData,
+                meta: {
+                    method: 'delete',
                     csrftoken
                 }
             }
@@ -158,15 +181,16 @@ export default store => next => action => {
             data: response
         })),
         error => {
-            if (axios.isCancel(error)) {
+            if(axios.isCancel(error)) {
                 console.log('Request canceled: ', error.message);
                 return error;
-            } else {
+            }else {
                 // handle error
-                return next(actionWith({
+                next(actionWith({
                     type: failureType,
                     error: (error.message && error) || new Error('Something bad happened')
                 }));
+
                 throw error;
             }
         }

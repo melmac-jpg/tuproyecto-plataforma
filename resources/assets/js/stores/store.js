@@ -19,7 +19,18 @@ if( process.env.NODE_ENV !== 'production' && typeof window !== 'undefined' ) {
 }
 const mainMiddleware = midds => applyMiddleware.apply(null, midds);
 
+//
+// Variables
+//
 let useStore = null;
+
+//
+// Functions
+//
+export function buildActionType(t, id) {
+    return `${t}_${id}`;
+}
+
 export function recipesToImmutable(preState) {
     return mapValues(preState, (obj, key) => {
         if( key.indexOf('recipe') === 0 ) {
@@ -33,7 +44,9 @@ export function attachReducers(newReducers = {}) {
     useStore.attachReducers(newReducers);
 }
 
-// reducers
+//
+// Reducers
+//
 export default function factoryStore(preloadedState) {
     const reducers = require('./');
     const rootReducer = combineReducers(reducers);

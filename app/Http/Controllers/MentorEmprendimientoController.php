@@ -13,7 +13,7 @@ use DB, Request, View, Response, Input, Lang, Log, Auth, URL, SendEmail, App;
 use App\MentorEmprendimiento, App\Estado, App\Usuario, App\Proyecto;
 
 class MentorEmprendimientoController extends Controller {
-   
+
     /**
      * Instantiate a new MentorEmprendimientoController instance.
      */
@@ -29,12 +29,12 @@ class MentorEmprendimientoController extends Controller {
 	 */
 	public function index()
 	{
-		if (Request::ajax()) {		
+		if (Request::ajax()) {
 	    	// Decrypt src-params
 			list($codigo_proyecto) = TuProyecto::decryptSrcParams(Input::get('codigo_proyecto'));
 			if(!$codigo_proyecto || !is_numeric($codigo_proyecto)) {
 				App::abort(403);
-			}	
+			}
 			return Response::json(MentorEmprendimiento::getMentoringStartup($codigo_proyecto));
 		}
 		App::abort(404);
@@ -87,7 +87,7 @@ class MentorEmprendimientoController extends Controller {
 			if ($mentorEntrepreneur->isValid($data)) {
 				DB::beginTransaction();
 	        	try {
-	        		
+
 					$mentorEntrepreneur->codigo_usuario = $user->codigo_usuario;
 					$mentorEntrepreneur->codigo_proyecto = $project->codigo_proyecto;
 					$mentorEntrepreneur->codigo_estado = Estado::getState('confirm');
@@ -220,7 +220,7 @@ class MentorEmprendimientoController extends Controller {
 	        $dataEntrepreneur['_url_user_action_owner'] = URL::route('mentoria.{rol?}.sesiones.index',['rol' => 'emprendedor'], false);
 
 			SendEmail::notification($dataEntrepreneur);
-	
+
 			// Commit Transaction
 			DB::commit();
 

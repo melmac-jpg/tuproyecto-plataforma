@@ -103,7 +103,6 @@ app || (app = {});
                 data  = {
     				'codigo_compra': this.model.get('codigo_compra'),
     				'state_purchase': this.model.get('state_purchase'),
-    				'confirmed_purchase': true,
     				'_token': $('meta[name="csrf-token"]').attr('content')
 		        };
 

@@ -360,6 +360,7 @@ class Muro extends Model {
 
 		$object->nombre_reference = $post->nombre_reference;
 		$object->nickname_reference = $post->nickname_reference;
+		$object->codigo_usuario = $post->codigo_usuario;
 
 		$object->contador_comentario = $post->contador_comentario;
 		$object->contador_like = $post->contador_like;

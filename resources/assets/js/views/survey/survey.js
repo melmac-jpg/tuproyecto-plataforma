@@ -238,14 +238,9 @@ app || (app = {});
 			});
 
 			// add a question to position
-			if( opts.addTo == 'question' && _.isNumber(opts.at) && (this.surveyQuestions.at(opts.at - 1) instanceof Backbone.Model) ) {
+			if( opts.afterOf instanceof Backbone.Model ) {
 
-				this.surveyQuestions.at(opts.at - 1).trigger('addAfter', view.render().el);
-				this.ready();
-
-			}else if( _.isNumber(opts.at) && (this.surveyQuestions.fullCollection.at(opts.at - 1) instanceof Backbone.Model) ) {
-
-				this.surveyQuestions.fullCollection.at(opts.at - 1).trigger('addAfter', view.render().el);
+				opts.afterOf.trigger('addAfter', view.render().el);
 				this.ready();
 
 			}else {
@@ -275,8 +270,9 @@ app || (app = {});
 			this.evaluateQuestionOptions(questionModel);
 
 			// call libraries and dependencies
-			if( this.surveyQuestions.indexOf(questionModel) >= this.surveyQuestions.length-1 )
+			if( this.surveyQuestions.indexOf(questionModel) >= this.surveyQuestions.length-1 ) {
 				this.ready();
+            }
 
 			// if( (this.surveyQuestions.indexOf(questionModel) + 1) >= this.surveyQuestions.length ) {
 			//     if ( this.$('[area-has-subquestion]').length ) {
@@ -720,12 +716,15 @@ app || (app = {});
 			var toAddQuestions = [],
 				toRemoveQuestions = [],
 				addAt = -1,
-				addTo = 'question';
+                addTo = 'question';
 
-			if( this.surveyQuestions.indexOf( this.surveyQuestions.findWhere({'codigo_pregunta_encuesta':parseInt(dataQuestion['pregunta'])}) ) !== -1 ) {
-				addAt = this.surveyQuestions.indexOf( this.surveyQuestions.findWhere({'codigo_pregunta_encuesta':parseInt(dataQuestion['pregunta'])}) ) + 1;
+            var afterOf = this.surveyQuestions.findWhere({ 'codigo_pregunta_encuesta':parseInt(dataQuestion['pregunta']) });
+
+			if( afterOf instanceof Backbone.Model ) {
+				addAt = this.surveyQuestions.indexOf( afterOf ) + 1;
 			}else {
-				addAt = this.surveyQuestions.fullCollection.indexOf( this.surveyQuestions.fullCollection.findWhere({'codigo_pregunta_encuesta':parseInt(dataQuestion['pregunta'])}) ) + 1;
+                afterOf = this.surveyQuestions.fullCollection.findWhere({ 'codigo_pregunta_encuesta':parseInt(dataQuestion['pregunta']) });
+                addAt = this.surveyQuestions.fullCollection.indexOf( afterOf ) + 1;
 				addTo = 'subquestion';
 			}
 
@@ -735,7 +734,8 @@ app || (app = {});
 
 				if( typeCheck.toLowerCase() == 'single' ){
 					toRemoveQuestions = _.chain(this.showHideQuestions[window._tp.classQuestionSurvey['hidden']]).filter(function (question) {
-						return question['pregunta_padre'] == parseInt(dataQuestion['pregunta']) && question['codigo_opcion_encuesta'] != parseInt(dataQuestion['opcion']);
+						return ( question['pregunta_padre'] == parseInt(dataQuestion['pregunta']) &&
+                                question['codigo_opcion_encuesta'] != parseInt(dataQuestion['opcion']) );
 					}).pluck('codigo_pregunta_encuesta').value();
 				}
 
@@ -752,7 +752,7 @@ app || (app = {});
 			}
 
 			// add questions
-			this.surveyQuestions.fullCollection.add(toAddQuestions, {at: addAt, addTo: addTo});
+			this.surveyQuestions.fullCollection.add(toAddQuestions, {addTo: addTo, afterOf: afterOf});
 
 			// console.log(this.surveyQuestions, this.surveyQuestions.state );
 		},

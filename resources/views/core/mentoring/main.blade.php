@@ -311,19 +311,37 @@
 	    <td class="text-left">
 	    	<%- nombre_tipo_asesoria %>
 	    </td>
+		<% if( codigo_estado == window._tp.getState['active'] ){ %>
 	    <td class="text-right">
-	    	<% if(mentor && !evaluation_mentor || emprendedor && !evaluation_entrepreneur ){ %>
+	    	<% if( mentor && !evaluation_mentor || emprendedor && !evaluation_entrepreneur ){ %>
 				<a href="#" class="button xsmall sky-blue radius btn-lowerc btn-clean-margin" data-dropdown="drop-opts-mentoring-question" aria-controls="drop-opts-mentoring-question" data-options="is_hover:false;align:bottom">Opciones</a>
 				<ul id="drop-opts-mentoring-question" data-dropdown-content class="opts-action-dropdown radius arrow text-left" aria-hidden="true">
 					<li>
 						<a href="<%- Route.route('mentoria.preguntas.evaluacion.mentor.create', {'user': codigo_asesoria}) %>">Finalizar pregunta</a>
 					</li>
-					<li>
+					<!-- <li>
 						<a href="#">Solicitar sesión</a>
-					</li>
+					</li> -->
 				</ul>
 			<% } %>
 	    </td>
+		<% }else{ %>
+			<td class="text-center">
+				<% if( codigo_estado == window._tp.getState['pending'] ){ %>
+					<% if( mentor && !evaluation_mentor ){ %>
+						<%- nombre_estado %> por aprobar
+					<% } %>
+
+					<% if( emprendedor && !evaluation_entrepreneur ){ %>
+						<%- nombre_estado %> por aprobación
+					<% } %>
+				<% } %>
+
+				<% if( codigo_estado == window._tp.getState['rejected'] ){ %>
+					<%- nombre_estado %>
+				<% } %>
+			</td>
+		<% } %>
 	</script>
 
 	{{-- view mentoring questions on list --}}

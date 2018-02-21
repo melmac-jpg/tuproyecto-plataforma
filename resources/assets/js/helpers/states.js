@@ -23,7 +23,9 @@
                 'pending': 14,
                 'evaluated': 15,
                 'closed': 16,
-                'returned': 26
+                'rejected': 25,
+                'returned': 26,
+                'finalized': 29
             },
 
             getModule: function (module) {
