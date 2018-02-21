@@ -35,7 +35,6 @@
 				</figure>
 			</section>
 		</div>
-
 		<div id="main-land" class="main-section" data-stellar-offset-parent="true">
 			{{-- About --}}
 			<section id="coomeva-about" class="block-vpadding-both">
@@ -58,29 +57,21 @@
 			{{-- Support --}}
 			<section id="coomeva-support" class="section-land block-vpadding-both">
 				<div class="block-vpadding-both coomeva-padding-box">
-
-
 					<div class="row">
 						<div class="small-12 tablet-12 medium-7 columns">
 							<h2 class="title-section-land text-left">Coomeva te apoya en tu evolución<br> profesional y empresarial</h2>
 							<p class="coomeva-support-text">Por ser miembro de esta red, puedes acceder a los siguientes beneficios:</p>
 						</div>
 						<div class="small-12 tablet-12 medium-5 columns">
-
-								<div class="coomeva-support-box">
-									<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/coomeva/coomeva-member-benefits-advice.jpg" alt="">
-									<div class="coomeva-support-inner-box advice">
-										<h5 class="coomeva-support-title white-text title-medium">Desarrollo empresarial</h5>
-										<p class="coomeva-support-text text-paragraph-large white-text">Recibe formación, asesoría y acompañamiento para tu idea de negocio y/o  fortalecimiento de tu empresa.</p>
-									</div>
-
+							<div class="coomeva-support-box">
+								<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/coomeva/coomeva-member-benefits-advice.jpg" alt="">
+								<div class="coomeva-support-inner-box advice">
+									<h5 class="coomeva-support-title white-text title-medium">Desarrollo empresarial</h5>
+									<p class="coomeva-support-text text-paragraph-large white-text">Recibe formación, asesoría y acompañamiento para tu idea de negocio y/o  fortalecimiento de tu empresa.</p>
 								</div>
-
+							</div>
 						</div>
 					</div>
-
-
-
 					<div class="row">
 						<div class="small-12 tablet-12 medium-5 medium-5 columns">
 							<div class="coomeva-support-box">
@@ -91,9 +82,7 @@
 								</div>
 							</div>
 						</div>
-
 						<div class="small-12 tablet-12 medium-7 medium-7 columns">
-
 							<div class="coomeva-support-box">
 								<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/coomeva/coomeva-member-benefits-offer.jpg" alt="">
 								<div class="coomeva-support-inner-box offer">
@@ -101,7 +90,6 @@
 									<p class="coomeva-support-text text-paragraph-large white-text">Accede a productos y servicios de acuerdo a tu ocupación y/o profesión.</p>
 								</div>
 							</div>
-
 						</div>
 					</div>
 
@@ -117,7 +105,6 @@
 								</div>
 							</div>
 						</div>
-
 						<div class="small-12 tablet-12 medium-4 medium-4 columns">
 							<div class="coomeva-support-box">
 								<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/coomeva/coomeva-member-benefits-ally.jpg" alt="">
@@ -127,7 +114,6 @@
 								</div>
 							</div>
 						</div>
-
 						<div class="small-12 tablet-12 medium-4 medium-4 columns">
 							<div class="coomeva-support-box">
 								<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/coomeva/coomeva-member-benefits-status.jpg" alt="">
@@ -138,9 +124,6 @@
 							</div>
 						</div>
 					</div>
-
-
-
 					<div class="row">
 						<div class="small-12 tablet-12 medium-6 medium-6 columns">
 							<div class="coomeva-support-box">
@@ -151,7 +134,6 @@
 								</div>
 							</div>
 						</div>
-
 						<div class="small-12 tablet-12 medium-6 medium-6 columns">
 							<div class="coomeva-support-box">
 								<img src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/institutions/coomeva/coomeva-member-benefits-training.jpg" alt="">
@@ -162,7 +144,6 @@
 							</div>
 						</div>
 					</div>
-
 				</div>
 			</section>
 
@@ -229,7 +210,6 @@
 								</li>
 							</ul>
 						</div>
-
 					</div>
 				</div>
 			</section>

@@ -23036,10 +23036,10 @@ ul.pagination {
   /* line 974, ../../resources/assets/sass/site/_base.scss */
   .next-events-top-section table.data-info-events a {
     color: #000000; }
-    /* line 21, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+    /* line 21, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
     .next-events-top-section table.data-info-events a:focus {
       color: #555555; }
-    /* line 24, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+    /* line 24, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
     .next-events-top-section table.data-info-events a:hover {
       color: #555555; }
   /* line 978, ../../resources/assets/sass/site/_base.scss */
@@ -24279,13 +24279,13 @@ ul.pagination {
   .description-wysiwyg a {
     color: #001FF4;
     text-decoration: none; }
-    /* line 18, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+    /* line 18, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
     .description-wysiwyg a:visited {
       color: #750149; }
-    /* line 24, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+    /* line 24, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
     .description-wysiwyg a:hover {
       color: #001FF4; }
-    /* line 4, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+    /* line 4, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
     .description-wysiwyg a:hover, .description-wysiwyg a:focus {
       text-decoration: underline; }
 
@@ -24323,10 +24323,10 @@ ul.pagination {
     text-decoration: none;
     text-decoration: underline;
     cursor: auto; }
-    /* line 18, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
+    /* line 18, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_link-colors.scss */
     .wysiwyg-container .wysiwyg-editor a:visited {
       color: #3199D3; }
-    /* line 4, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+    /* line 4, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
     .wysiwyg-container .wysiwyg-editor a:hover, .wysiwyg-container .wysiwyg-editor a:focus {
       text-decoration: underline; }
 
@@ -24931,7 +24931,7 @@ input.wysiwyg-input {
       color: #999999 !important;
       font-weight: 200;
       text-decoration: none; }
-      /* line 4, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+      /* line 4, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
       .tp-dropdown .drop-footer a:hover, .tp-dropdown .drop-footer a:focus {
         text-decoration: underline; }
   /* line 2248, ../../resources/assets/sass/site/_base.scss */
@@ -44770,7 +44770,7 @@ form select {
   form textarea.materialize-textarea:focus,
   form select:focus {
     outline: none; }
-  /* line 61, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 61, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:not([type]):-moz-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"]):-moz-placeholder,
   form textarea:-moz-placeholder,
@@ -44780,7 +44780,7 @@ form select {
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 64, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 64, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:not([type])::-moz-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"])::-moz-placeholder,
   form textarea::-moz-placeholder,
@@ -44790,7 +44790,7 @@ form select {
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 67, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 67, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:not([type]):-ms-input-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"]):-ms-input-placeholder,
   form textarea:-ms-input-placeholder,
@@ -44800,7 +44800,7 @@ form select {
     font-weight: 200;
     color: #9e9e9e;
     text-transform: none; }
-  /* line 56, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
+  /* line 56, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/css3/_user-interface.scss */
   form input:not([type])::-webkit-input-placeholder,
   form input[type]:not([type="radio"]):not([type="checkbox"])::-webkit-input-placeholder,
   form textarea::-webkit-input-placeholder,
@@ -49516,8 +49516,8 @@ ul.format-countdown > li {
 
 /* line 41, ../../resources/assets/sass/landing/module/_buttons.scss */
 button.terpel-magenta, .button.terpel-magenta {
-  background-color: #DD0065;
-  border-color: #bc0056;
+  background-color: #ef2975;
+  border-color: #dd115f;
   color: #FFFFFF;
   border-width: 3px;
   border-top: none;
@@ -49525,7 +49525,7 @@ button.terpel-magenta, .button.terpel-magenta {
   border-right: none; }
   /* line 163, ../../resources/assets/libs/foundation/scss/foundation/components/_buttons.scss */
   button.terpel-magenta:hover, button.terpel-magenta:focus, .button.terpel-magenta:hover, .button.terpel-magenta:focus {
-    background-color: #ff097a; }
+    background-color: #f1498a; }
   /* line 169, ../../resources/assets/libs/foundation/scss/foundation/components/_buttons.scss */
   button.terpel-magenta:hover, button.terpel-magenta:focus, .button.terpel-magenta:hover, .button.terpel-magenta:focus {
     color: #FFFFFF; }
@@ -49614,7 +49614,7 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
   /* line 51, ../../resources/assets/sass/landing/module/_modals.scss */
   #modal-login-email ul.links-recoverpass > li a {
     text-decoration: none; }
-    /* line 4, ../../../../../../var/lib/gems/2.3.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
+    /* line 4, ../../../../../../../usr/local/lib/ruby/gems/2.4.0/gems/compass-core-1.0.3/stylesheets/compass/typography/links/_hover-link.scss */
     #modal-login-email ul.links-recoverpass > li a:hover, #modal-login-email ul.links-recoverpass > li a:focus {
       text-decoration: underline; }
 
@@ -49782,11 +49782,11 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
         position: absolute; }
 
 /* line 8, ../../resources/assets/sass/landing/module/_slicks.scss */
-.slick-slider, .slick-slider-banner, .slick-slider-text-btn, .slick-tabs-five-activearrow, .slick-slider-coomeva, .slick-carousel-content-testimonial-copo, .slick-slider-copo {
+.slick-slider, .slick-slider-banner, .slick-slider-text-btn, .slick-tabs-five-activearrow, .slick-slider-coomeva, .slick-carousel-content-testimonial-copo, .slick-slider-copo, .slick-slider-terpel {
   position: relative;
   min-height: 80px; }
   /* line 12, ../../resources/assets/sass/landing/module/_slicks.scss */
-  .slick-slider:before, .slick-slider-banner:before, .slick-slider-text-btn:before, .slick-tabs-five-activearrow:before, .slick-slider-coomeva:before, .slick-carousel-content-testimonial-copo:before, .slick-slider-copo:before {
+  .slick-slider:before, .slick-slider-banner:before, .slick-slider-text-btn:before, .slick-tabs-five-activearrow:before, .slick-slider-coomeva:before, .slick-carousel-content-testimonial-copo:before, .slick-slider-copo:before, .slick-slider-terpel:before {
     content: '';
     position: absolute;
     left: 50%;
@@ -49818,14 +49818,14 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
   100% {
     transform: rotate(360deg); } }
   /* line 33, ../../resources/assets/sass/landing/module/_slicks.scss */
-  .slick-slider .wrap-img-slider, .slick-slider .slick-slide, .slick-slider-banner .wrap-img-slider, .slick-slider-banner .slick-slide, .slick-slider-text-btn .wrap-img-slider, .slick-slider-text-btn .slick-slide, .slick-tabs-five-activearrow .wrap-img-slider, .slick-tabs-five-activearrow .slick-slide, .slick-slider-coomeva .wrap-img-slider, .slick-slider-coomeva .slick-slide, .slick-carousel-content-testimonial-copo .wrap-img-slider, .slick-carousel-content-testimonial-copo .slick-slide, .slick-slider-copo .wrap-img-slider, .slick-slider-copo .slick-slide {
+  .slick-slider .wrap-img-slider, .slick-slider .slick-slide, .slick-slider-banner .wrap-img-slider, .slick-slider-banner .slick-slide, .slick-slider-text-btn .wrap-img-slider, .slick-slider-text-btn .slick-slide, .slick-tabs-five-activearrow .wrap-img-slider, .slick-tabs-five-activearrow .slick-slide, .slick-slider-coomeva .wrap-img-slider, .slick-slider-coomeva .slick-slide, .slick-carousel-content-testimonial-copo .wrap-img-slider, .slick-carousel-content-testimonial-copo .slick-slide, .slick-slider-copo .wrap-img-slider, .slick-slider-copo .slick-slide, .slick-slider-terpel .wrap-img-slider, .slick-slider-terpel .slick-slide {
     opacity: 0;
     -moz-transition: opacity 0.5s ease-in;
     -o-transition: opacity 0.5s ease-in;
     -webkit-transition: opacity 0.5s ease-in;
     transition: opacity 0.5s ease-in; }
   /* line 38, ../../resources/assets/sass/landing/module/_slicks.scss */
-  .slick-slider .slick-list, .slick-slider-banner .slick-list, .slick-slider-text-btn .slick-list, .slick-tabs-five-activearrow .slick-list, .slick-slider-coomeva .slick-list, .slick-carousel-content-testimonial-copo .slick-list, .slick-slider-copo .slick-list {
+  .slick-slider .slick-list, .slick-slider-banner .slick-list, .slick-slider-text-btn .slick-list, .slick-tabs-five-activearrow .slick-list, .slick-slider-coomeva .slick-list, .slick-carousel-content-testimonial-copo .slick-list, .slick-slider-copo .slick-list, .slick-slider-terpel .slick-list {
     position: absolute;
     opacity: 0;
     -moz-transition: opacity 0.2s ease-in;
@@ -49833,79 +49833,79 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
     -webkit-transition: opacity 0.2s ease-in;
     transition: opacity 0.2s ease-in; }
   /* line 45, ../../resources/assets/sass/landing/module/_slicks.scss */
-  .slick-slider.slick-initialized:before, .slick-slider-banner.slick-initialized:before, .slick-slider-text-btn.slick-initialized:before, .slick-tabs-five-activearrow.slick-initialized:before, .slick-slider-coomeva.slick-initialized:before, .slick-carousel-content-testimonial-copo.slick-initialized:before, .slick-slider-copo.slick-initialized:before {
+  .slick-slider.slick-initialized:before, .slick-slider-banner.slick-initialized:before, .slick-slider-text-btn.slick-initialized:before, .slick-tabs-five-activearrow.slick-initialized:before, .slick-slider-coomeva.slick-initialized:before, .slick-carousel-content-testimonial-copo.slick-initialized:before, .slick-slider-copo.slick-initialized:before, .slick-slider-terpel.slick-initialized:before {
     content: none; }
   /* line 49, ../../resources/assets/sass/landing/module/_slicks.scss */
-  .slick-slider.slick-initialized .wrap-img-slider, .slick-slider.slick-initialized .slick-slide, .slick-slider-banner.slick-initialized .wrap-img-slider, .slick-slider-banner.slick-initialized .slick-slide, .slick-slider-text-btn.slick-initialized .wrap-img-slider, .slick-slider-text-btn.slick-initialized .slick-slide, .slick-tabs-five-activearrow.slick-initialized .wrap-img-slider, .slick-tabs-five-activearrow.slick-initialized .slick-slide, .slick-slider-coomeva.slick-initialized .wrap-img-slider, .slick-slider-coomeva.slick-initialized .slick-slide, .slick-carousel-content-testimonial-copo.slick-initialized .wrap-img-slider, .slick-carousel-content-testimonial-copo.slick-initialized .slick-slide, .slick-slider-copo.slick-initialized .wrap-img-slider, .slick-slider-copo.slick-initialized .slick-slide {
+  .slick-slider.slick-initialized .wrap-img-slider, .slick-slider.slick-initialized .slick-slide, .slick-slider-banner.slick-initialized .wrap-img-slider, .slick-slider-banner.slick-initialized .slick-slide, .slick-slider-text-btn.slick-initialized .wrap-img-slider, .slick-slider-text-btn.slick-initialized .slick-slide, .slick-tabs-five-activearrow.slick-initialized .wrap-img-slider, .slick-tabs-five-activearrow.slick-initialized .slick-slide, .slick-slider-coomeva.slick-initialized .wrap-img-slider, .slick-slider-coomeva.slick-initialized .slick-slide, .slick-carousel-content-testimonial-copo.slick-initialized .wrap-img-slider, .slick-carousel-content-testimonial-copo.slick-initialized .slick-slide, .slick-slider-copo.slick-initialized .wrap-img-slider, .slick-slider-copo.slick-initialized .slick-slide, .slick-slider-terpel.slick-initialized .wrap-img-slider, .slick-slider-terpel.slick-initialized .slick-slide {
     opacity: 1; }
   /* line 53, ../../resources/assets/sass/landing/module/_slicks.scss */
-  .slick-slider.slick-initialized .slick-list, .slick-slider-banner.slick-initialized .slick-list, .slick-slider-text-btn.slick-initialized .slick-list, .slick-tabs-five-activearrow.slick-initialized .slick-list, .slick-slider-coomeva.slick-initialized .slick-list, .slick-carousel-content-testimonial-copo.slick-initialized .slick-list, .slick-slider-copo.slick-initialized .slick-list {
+  .slick-slider.slick-initialized .slick-list, .slick-slider-banner.slick-initialized .slick-list, .slick-slider-text-btn.slick-initialized .slick-list, .slick-tabs-five-activearrow.slick-initialized .slick-list, .slick-slider-coomeva.slick-initialized .slick-list, .slick-carousel-content-testimonial-copo.slick-initialized .slick-list, .slick-slider-copo.slick-initialized .slick-list, .slick-slider-terpel.slick-initialized .slick-list {
     opacity: 1;
     position: relative; }
 
-/* line 60, ../../resources/assets/sass/landing/module/_slicks.scss */
+/* line 61, ../../resources/assets/sass/landing/module/_slicks.scss */
 .slick-slider-banner:before {
   top: 40%; }
 
-/* line 66, ../../resources/assets/sass/landing/module/_slicks.scss */
+/* line 67, ../../resources/assets/sass/landing/module/_slicks.scss */
 .slick-browse {
   padding-bottom: 2.8125rem !important; }
-  /* line 69, ../../resources/assets/sass/landing/module/_slicks.scss */
+  /* line 70, ../../resources/assets/sass/landing/module/_slicks.scss */
   .slick-browse .item-carousel {
     padding: 0 0.8125rem 1.375rem; }
-  /* line 73, ../../resources/assets/sass/landing/module/_slicks.scss */
+  /* line 74, ../../resources/assets/sass/landing/module/_slicks.scss */
   .slick-browse .slick-prev, .slick-browse .slick-next {
     font-size: 2rem;
     overflow: hidden; }
-    /* line 77, ../../resources/assets/sass/landing/module/_slicks.scss */
+    /* line 78, ../../resources/assets/sass/landing/module/_slicks.scss */
     .slick-browse .slick-prev:before, .slick-browse .slick-next:before {
       color: #CCCCCC; }
-  /* line 82, ../../resources/assets/sass/landing/module/_slicks.scss */
+  /* line 83, ../../resources/assets/sass/landing/module/_slicks.scss */
   .slick-browse .slick-prev {
     right: 2.25rem; }
-  /* line 86, ../../resources/assets/sass/landing/module/_slicks.scss */
+  /* line 87, ../../resources/assets/sass/landing/module/_slicks.scss */
   .slick-browse .slick-next {
     right: 0.25rem; }
-  /* line 90, ../../resources/assets/sass/landing/module/_slicks.scss */
+  /* line 91, ../../resources/assets/sass/landing/module/_slicks.scss */
   .slick-browse .slick-dots {
     margin: 0 3.125rem 0.625rem; }
-    /* line 95, ../../resources/assets/sass/landing/module/_slicks.scss */
+    /* line 96, ../../resources/assets/sass/landing/module/_slicks.scss */
     .slick-browse .slick-dots > li button:before {
       font-size: 10px; }
-  /* line 102, ../../resources/assets/sass/landing/module/_slicks.scss */
+  /* line 103, ../../resources/assets/sass/landing/module/_slicks.scss */
   .slick-browse .slick-list {
     padding-left: 0 !important; }
-    /* line 106, ../../resources/assets/sass/landing/module/_slicks.scss */
+    /* line 107, ../../resources/assets/sass/landing/module/_slicks.scss */
     .slick-browse .slick-list .slick-track {
       padding: 0.625rem 0; }
 
-/* line 112, ../../resources/assets/sass/landing/module/_slicks.scss */
+/* line 113, ../../resources/assets/sass/landing/module/_slicks.scss */
 .slick-slider {
   margin-bottom: 0; }
 
-/* line 117, ../../resources/assets/sass/landing/module/_slicks.scss */
+/* line 118, ../../resources/assets/sass/landing/module/_slicks.scss */
 .slick-tabs .slick-list {
   padding-bottom: 6.25rem !important;
   margin-bottom: -6.25rem; }
 
-/* line 125, ../../resources/assets/sass/landing/module/_slicks.scss */
+/* line 126, ../../resources/assets/sass/landing/module/_slicks.scss */
 .slick-slider-banner, .slick-slider-text-btn {
   margin: 0;
   overflow: hidden;
   height: 31.25rem;
   max-height: 31.25rem; }
-  /* line 131, ../../resources/assets/sass/landing/module/_slicks.scss */
+  /* line 132, ../../resources/assets/sass/landing/module/_slicks.scss */
   .slick-slider-banner .slick-slide, .slick-slider-banner .wrap-img-slider, .slick-slider-text-btn .slick-slide, .slick-slider-text-btn .wrap-img-slider {
     position: relative;
     width: 100%;
     height: 31.25rem;
     overflow: hidden; }
-    /* line 137, ../../resources/assets/sass/landing/module/_slicks.scss */
+    /* line 138, ../../resources/assets/sass/landing/module/_slicks.scss */
     .slick-slider-banner .slick-slide:before, .slick-slider-banner .wrap-img-slider:before, .slick-slider-text-btn .slick-slide:before, .slick-slider-text-btn .wrap-img-slider:before {
       content: '';
       display: block;
       padding-left: 100%; }
-    /* line 143, ../../resources/assets/sass/landing/module/_slicks.scss */
+    /* line 144, ../../resources/assets/sass/landing/module/_slicks.scss */
     .slick-slider-banner .slick-slide img, .slick-slider-banner .wrap-img-slider img, .slick-slider-text-btn .slick-slide img, .slick-slider-text-btn .wrap-img-slider img {
       position: relative;
       max-width: none;
@@ -49920,7 +49920,7 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
       -ms-transform: translate(0, -30%);
       -webkit-transform: translate(0, -30%);
       transform: translate(0, -30%); }
-  /* line 157, ../../resources/assets/sass/landing/module/_slicks.scss */
+  /* line 158, ../../resources/assets/sass/landing/module/_slicks.scss */
   .slick-slider-banner .slick-prev, .slick-slider-banner .slick-next, .slick-slider-text-btn .slick-prev, .slick-slider-text-btn .slick-next {
     cursor: pointer;
     font-size: 2rem;
@@ -49928,16 +49928,16 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
     width: 56px;
     height: 56px;
     background: rgba(255, 255, 255, 0.1); }
-    /* line 165, ../../resources/assets/sass/landing/module/_slicks.scss */
+    /* line 166, ../../resources/assets/sass/landing/module/_slicks.scss */
     .slick-slider-banner .slick-prev:before, .slick-slider-banner .slick-next:before, .slick-slider-text-btn .slick-prev:before, .slick-slider-text-btn .slick-next:before {
       font-size: 2.5rem;
       line-height: 1;
       opacity: .75;
       -webkit-font-smoothing: antialiased; }
-    /* line 173, ../../resources/assets/sass/landing/module/_slicks.scss */
+    /* line 174, ../../resources/assets/sass/landing/module/_slicks.scss */
     .slick-slider-banner .slick-prev:hover, .slick-slider-banner .slick-next:hover, .slick-slider-text-btn .slick-prev:hover, .slick-slider-text-btn .slick-next:hover {
       background: rgba(255, 255, 255, 0.6); }
-  /* line 178, ../../resources/assets/sass/landing/module/_slicks.scss */
+  /* line 179, ../../resources/assets/sass/landing/module/_slicks.scss */
   .slick-slider-banner .slick-prev, .slick-slider-text-btn .slick-prev {
     left: 0;
     -webkit-border-bottom-right-radius: 3px;
@@ -49945,10 +49945,10 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
     border-bottom-right-radius: 3px;
     border-top-right-radius: 3px;
     padding-right: 0.25rem; }
-    /* line 183, ../../resources/assets/sass/landing/module/_slicks.scss */
+    /* line 184, ../../resources/assets/sass/landing/module/_slicks.scss */
     .slick-slider-banner .slick-prev:before, .slick-slider-text-btn .slick-prev:before {
       content: "\F141"; }
-  /* line 188, ../../resources/assets/sass/landing/module/_slicks.scss */
+  /* line 189, ../../resources/assets/sass/landing/module/_slicks.scss */
   .slick-slider-banner .slick-next, .slick-slider-text-btn .slick-next {
     right: 0;
     -webkit-border-bottom-left-radius: 3px;
@@ -49956,33 +49956,33 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
     border-bottom-left-radius: 3px;
     border-top-left-radius: 3px;
     padding-left: 0.25rem; }
-    /* line 193, ../../resources/assets/sass/landing/module/_slicks.scss */
+    /* line 194, ../../resources/assets/sass/landing/module/_slicks.scss */
     .slick-slider-banner .slick-next:before, .slick-slider-text-btn .slick-next:before {
       content: "\F142"; }
-  /* line 198, ../../resources/assets/sass/landing/module/_slicks.scss */
+  /* line 199, ../../resources/assets/sass/landing/module/_slicks.scss */
   .slick-slider-banner .slick-dots, .slick-slider-text-btn .slick-dots {
     bottom: 100px; }
-    /* line 201, ../../resources/assets/sass/landing/module/_slicks.scss */
+    /* line 202, ../../resources/assets/sass/landing/module/_slicks.scss */
     .slick-slider-banner .slick-dots li, .slick-slider-text-btn .slick-dots li {
       width: 8px;
       height: 8px;
       margin-right: 0.4375rem; }
-      /* line 206, ../../resources/assets/sass/landing/module/_slicks.scss */
+      /* line 207, ../../resources/assets/sass/landing/module/_slicks.scss */
       .slick-slider-banner .slick-dots li button, .slick-slider-text-btn .slick-dots li button {
         border: 2px solid #FFFFFF;
         border-radius: 7px;
         background-color: transparent;
         width: 8px;
         height: 8px; }
-        /* line 213, ../../resources/assets/sass/landing/module/_slicks.scss */
+        /* line 214, ../../resources/assets/sass/landing/module/_slicks.scss */
         .slick-slider-banner .slick-dots li button:before, .slick-slider-text-btn .slick-dots li button:before {
           content: none; }
-      /* line 219, ../../resources/assets/sass/landing/module/_slicks.scss */
+      /* line 220, ../../resources/assets/sass/landing/module/_slicks.scss */
       .slick-slider-banner .slick-dots li.slick-active button, .slick-slider-text-btn .slick-dots li.slick-active button {
         background-color: #56D1E6;
         border: 2px solid #56D1E6; }
   @media only screen and (min-width: 0) and (max-width: 30em), only screen and (max-width: 40em) {
-    /* line 230, ../../resources/assets/sass/landing/module/_slicks.scss */
+    /* line 231, ../../resources/assets/sass/landing/module/_slicks.scss */
     .slick-slider-banner .slick-slide img, .slick-slider-text-btn .slick-slide img {
       position: relative;
       width: auto;
@@ -49998,65 +49998,65 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
       -webkit-transform: translate(-50%, 0);
       transform: translate(-50%, 0); } }
 
-/* line 254, ../../resources/assets/sass/landing/module/_slicks.scss */
+/* line 255, ../../resources/assets/sass/landing/module/_slicks.scss */
 .slick-slider-text-btn .slick-slide .slider-img, .slick-slider-text-btn .wrap-img-slider .slider-img {
   width: auto;
   height: auto;
   min-width: 100%; }
-/* line 261, ../../resources/assets/sass/landing/module/_slicks.scss */
+/* line 262, ../../resources/assets/sass/landing/module/_slicks.scss */
 .slick-slider-text-btn .slick-slide .slick-slider-content, .slick-slider-text-btn .wrap-img-slider .slick-slider-content {
   position: absolute;
   top: 0;
   width: 100%;
   height: 100%; }
-  /* line 267, ../../resources/assets/sass/landing/module/_slicks.scss */
+  /* line 268, ../../resources/assets/sass/landing/module/_slicks.scss */
   .slick-slider-text-btn .slick-slide .slick-slider-content > .row, .slick-slider-text-btn .wrap-img-slider .slick-slider-content > .row {
     height: 100%; }
-  /* line 273, ../../resources/assets/sass/landing/module/_slicks.scss */
+  /* line 274, ../../resources/assets/sass/landing/module/_slicks.scss */
   .slick-slider-text-btn .slick-slide .slick-slider-content .slider-content .slick-title-1, .slick-slider-text-btn .wrap-img-slider .slick-slider-content .slider-content .slick-title-1 {
     color: #FFFFFF; }
   @media only screen and (min-width: 0) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.063em) and (max-width: 61.25em) {
-    /* line 278, ../../resources/assets/sass/landing/module/_slicks.scss */
+    /* line 279, ../../resources/assets/sass/landing/module/_slicks.scss */
     .slick-slider-text-btn .slick-slide .slick-slider-content .slider-content .slick-title-1, .slick-slider-text-btn .wrap-img-slider .slick-slider-content .slider-content .slick-title-1 {
       font-size: 1.375rem;
       line-height: 1.1;
       margin-bottom: 20px; } }
   @media only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em) {
-    /* line 286, ../../resources/assets/sass/landing/module/_slicks.scss */
+    /* line 287, ../../resources/assets/sass/landing/module/_slicks.scss */
     .slick-slider-text-btn .slick-slide .slick-slider-content .slider-content .slick-title-1, .slick-slider-text-btn .wrap-img-slider .slick-slider-content .slider-content .slick-title-1 {
       font-size: 1.6875rem;
       line-height: 1.2; } }
-  /* line 292, ../../resources/assets/sass/landing/module/_slicks.scss */
+  /* line 293, ../../resources/assets/sass/landing/module/_slicks.scss */
   .slick-slider-text-btn .slick-slide .slick-slider-content .slider-content .slick-title-2, .slick-slider-text-btn .wrap-img-slider .slick-slider-content .slider-content .slick-title-2 {
     color: #FFFFFF;
     font-size: 1.25rem;
     line-height: 1.3; }
   @media only screen and (min-width: 0) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.063em) and (max-width: 61.25em) {
-    /* line 299, ../../resources/assets/sass/landing/module/_slicks.scss */
+    /* line 300, ../../resources/assets/sass/landing/module/_slicks.scss */
     .slick-slider-text-btn .slick-slide .slick-slider-content .slider-content .slick-title-2, .slick-slider-text-btn .wrap-img-slider .slick-slider-content .slider-content .slick-title-2 {
       font-size: 1rem;
       line-height: 1.2;
       margin-bottom: 20px; } }
   @media only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em) {
-    /* line 307, ../../resources/assets/sass/landing/module/_slicks.scss */
+    /* line 308, ../../resources/assets/sass/landing/module/_slicks.scss */
     .slick-slider-text-btn .slick-slide .slick-slider-content .slider-content .slick-title-2, .slick-slider-text-btn .wrap-img-slider .slick-slider-content .slider-content .slick-title-2 {
       font-size: 1.0625rem;
       line-height: 1.2; } }
   @media only screen and (max-width: 1440px) {
-    /* line 261, ../../resources/assets/sass/landing/module/_slicks.scss */
+    /* line 262, ../../resources/assets/sass/landing/module/_slicks.scss */
     .slick-slider-text-btn .slick-slide .slick-slider-content, .slick-slider-text-btn .wrap-img-slider .slick-slider-content {
       padding-left: 100px; } }
   @media only screen and (max-width: 600px) {
-    /* line 261, ../../resources/assets/sass/landing/module/_slicks.scss */
+    /* line 262, ../../resources/assets/sass/landing/module/_slicks.scss */
     .slick-slider-text-btn .slick-slide .slick-slider-content, .slick-slider-text-btn .wrap-img-slider .slick-slider-content {
       padding-left: 0px; } }
 
-/* line 328, ../../resources/assets/sass/landing/module/_slicks.scss */
+/* line 329, ../../resources/assets/sass/landing/module/_slicks.scss */
 .slick-slider-testimonial, .slick-carousel-team {
   position: relative;
   padding-left: 3.75rem;
   padding-right: 3.75rem; }
-  /* line 335, ../../resources/assets/sass/landing/module/_slicks.scss */
+  /* line 336, ../../resources/assets/sass/landing/module/_slicks.scss */
   .slick-slider-testimonial .slick-prev, .slick-slider-testimonial .slick-next, .slick-carousel-team .slick-prev, .slick-carousel-team .slick-next {
     border-top: 1px solid #FFFFFF;
     position: absolute;
@@ -50067,35 +50067,35 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
     width: 4em;
     height: 4em;
     cursor: pointer; }
-    /* line 345, ../../resources/assets/sass/landing/module/_slicks.scss */
+    /* line 346, ../../resources/assets/sass/landing/module/_slicks.scss */
     .slick-slider-testimonial .slick-prev:before, .slick-slider-testimonial .slick-next:before, .slick-carousel-team .slick-prev:before, .slick-carousel-team .slick-next:before {
       content: ''; }
-    /* line 349, ../../resources/assets/sass/landing/module/_slicks.scss */
+    /* line 350, ../../resources/assets/sass/landing/module/_slicks.scss */
     .slick-slider-testimonial .slick-prev:hover, .slick-slider-testimonial .slick-next:hover, .slick-carousel-team .slick-prev:hover, .slick-carousel-team .slick-next:hover {
       border-top-color: #FFFFFF; }
-  /* line 355, ../../resources/assets/sass/landing/module/_slicks.scss */
+  /* line 356, ../../resources/assets/sass/landing/module/_slicks.scss */
   .slick-slider-testimonial .slick-prev, .slick-carousel-team .slick-prev {
     left: 0;
     border-left: 1px solid #FFFFFF;
     transform: rotate(-45deg); }
-    /* line 360, ../../resources/assets/sass/landing/module/_slicks.scss */
+    /* line 361, ../../resources/assets/sass/landing/module/_slicks.scss */
     .slick-slider-testimonial .slick-prev:hover, .slick-carousel-team .slick-prev:hover {
       border-left-color: #FFFFFF; }
-  /* line 365, ../../resources/assets/sass/landing/module/_slicks.scss */
+  /* line 366, ../../resources/assets/sass/landing/module/_slicks.scss */
   .slick-slider-testimonial .slick-next, .slick-carousel-team .slick-next {
     right: 0;
     border-right: 1px solid #FFFFFF;
     transform: rotate(45deg); }
-    /* line 370, ../../resources/assets/sass/landing/module/_slicks.scss */
+    /* line 371, ../../resources/assets/sass/landing/module/_slicks.scss */
     .slick-slider-testimonial .slick-next:hover, .slick-carousel-team .slick-next:hover {
       border-right-color: #FFFFFF; }
 
-/* line 379, ../../resources/assets/sass/landing/module/_slicks.scss */
+/* line 380, ../../resources/assets/sass/landing/module/_slicks.scss */
 .slick-carousel-pair {
   position: relative;
   padding-left: 3.75rem;
   padding-right: 3.75rem; }
-  /* line 386, ../../resources/assets/sass/landing/module/_slicks.scss */
+  /* line 387, ../../resources/assets/sass/landing/module/_slicks.scss */
   .slick-carousel-pair .slick-prev, .slick-carousel-pair .slick-next {
     border-top: 1px solid #FFFFFF;
     position: absolute;
@@ -50107,31 +50107,31 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
     height: 4em;
     cursor: pointer;
     bottom: 0; }
-    /* line 397, ../../resources/assets/sass/landing/module/_slicks.scss */
+    /* line 398, ../../resources/assets/sass/landing/module/_slicks.scss */
     .slick-carousel-pair .slick-prev:before, .slick-carousel-pair .slick-next:before {
       content: ''; }
-    /* line 401, ../../resources/assets/sass/landing/module/_slicks.scss */
+    /* line 402, ../../resources/assets/sass/landing/module/_slicks.scss */
     .slick-carousel-pair .slick-prev:hover, .slick-carousel-pair .slick-next:hover {
       border-top-color: #FFFFFF; }
-  /* line 407, ../../resources/assets/sass/landing/module/_slicks.scss */
+  /* line 408, ../../resources/assets/sass/landing/module/_slicks.scss */
   .slick-carousel-pair .slick-prev {
     left: 0;
     border-left: 1px solid #FFFFFF;
     transform: rotate(-45deg); }
-    /* line 412, ../../resources/assets/sass/landing/module/_slicks.scss */
+    /* line 413, ../../resources/assets/sass/landing/module/_slicks.scss */
     .slick-carousel-pair .slick-prev:hover {
       border-left-color: #FFFFFF; }
-  /* line 417, ../../resources/assets/sass/landing/module/_slicks.scss */
+  /* line 418, ../../resources/assets/sass/landing/module/_slicks.scss */
   .slick-carousel-pair .slick-next {
     right: 0;
     border-right: 1px solid #FFFFFF;
     transform: rotate(45deg); }
-    /* line 422, ../../resources/assets/sass/landing/module/_slicks.scss */
+    /* line 423, ../../resources/assets/sass/landing/module/_slicks.scss */
     .slick-carousel-pair .slick-next:hover {
       border-right-color: #FFFFFF; }
 
 @media only screen and (min-width: 0) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.063em) and (max-width: 61.25em) {
-  /* line 429, ../../resources/assets/sass/landing/module/_slicks.scss */
+  /* line 430, ../../resources/assets/sass/landing/module/_slicks.scss */
   .slick-carousel-pair {
     position: relative;
     padding-left: 1.875rem;
@@ -50166,25 +50166,25 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
   /* line 44, ../../resources/assets/sass/landing/layout/sections/_general.scss */
   #main-land .statistic-count ul.list-statistic-count > li {
     text-align: center; }
-    /* line 46, ../../resources/assets/sass/landing/layout/sections/_general.scss */
+    /* line 47, ../../resources/assets/sass/landing/layout/sections/_general.scss */
     #main-land .statistic-count ul.list-statistic-count > li > label {
       font-size: 5.9375rem;
       font-weight: bold;
       line-height: 1.1; }
-      /* line 52, ../../resources/assets/sass/landing/layout/sections/_general.scss */
+      /* line 54, ../../resources/assets/sass/landing/layout/sections/_general.scss */
       #main-land .statistic-count ul.list-statistic-count > li > label .light-text {
         color: inherit !important;
         filter: progid:DXImageTransform.Microsoft.Alpha(Opacity=30);
         opacity: 0.3; }
       @media only screen and (min-width: 0) and (max-width: 30em), only screen and (max-width: 40em) {
-        /* line 46, ../../resources/assets/sass/landing/layout/sections/_general.scss */
+        /* line 47, ../../resources/assets/sass/landing/layout/sections/_general.scss */
         #main-land .statistic-count ul.list-statistic-count > li > label {
           font-size: 4.6875rem; } }
-    /* line 64, ../../resources/assets/sass/landing/layout/sections/_general.scss */
+    /* line 66, ../../resources/assets/sass/landing/layout/sections/_general.scss */
     #main-land .statistic-count ul.list-statistic-count > li .desct-statistic-count {
       font-weight: 300;
       text-transform: uppercase; }
-/* line 76, ../../resources/assets/sass/landing/layout/sections/_general.scss */
+/* line 78, ../../resources/assets/sass/landing/layout/sections/_general.scss */
 #main-land .business-images .overlay-image {
   display: block;
   position: absolute;
@@ -50203,7 +50203,7 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
   -webkit-transition: all 0.3s ease;
   -webkit-transition-delay: 0s;
   transition: all 0.3s ease 0s; }
-  /* line 93, ../../resources/assets/sass/landing/layout/sections/_general.scss */
+  /* line 95, ../../resources/assets/sass/landing/layout/sections/_general.scss */
   #main-land .business-images .overlay-image .desc-overlay-image {
     position: relative;
     top: -7.5rem;
@@ -50212,16 +50212,16 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
     -webkit-transition: all 0.5s ease;
     -webkit-transition-delay: 0s;
     transition: all 0.5s ease 0s; }
-    /* line 96, ../../resources/assets/sass/landing/layout/sections/_general.scss */
+    /* line 98, ../../resources/assets/sass/landing/layout/sections/_general.scss */
     #main-land .business-images .overlay-image .desc-overlay-image * {
       color: #FFE24C;
       font-weight: 300;
       line-height: 1.2; }
-    /* line 103, ../../resources/assets/sass/landing/layout/sections/_general.scss */
+    /* line 105, ../../resources/assets/sass/landing/layout/sections/_general.scss */
     #main-land .business-images .overlay-image .desc-overlay-image .title-overlay-image {
       margin-bottom: 0.0625rem;
       text-transform: uppercase; }
-  /* line 111, ../../resources/assets/sass/landing/layout/sections/_general.scss */
+  /* line 113, ../../resources/assets/sass/landing/layout/sections/_general.scss */
   #main-land .business-images .overlay-image ul.list-icon-overlay {
     position: absolute;
     right: 0px;
@@ -50233,41 +50233,41 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
     -webkit-transition: all 0.5s ease;
     -webkit-transition-delay: 0s;
     transition: all 0.5s ease 0s; }
-    /* line 117, ../../resources/assets/sass/landing/layout/sections/_general.scss */
+    /* line 119, ../../resources/assets/sass/landing/layout/sections/_general.scss */
     #main-land .business-images .overlay-image ul.list-icon-overlay > li {
       display: inline-block;
       vertical-align: middle;
       margin-left: 0.9375rem;
       color: #FFFFFF;
       font-weight: 600; }
-      /* line 128, ../../resources/assets/sass/landing/layout/sections/_general.scss */
+      /* line 130, ../../resources/assets/sass/landing/layout/sections/_general.scss */
       #main-land .business-images .overlay-image ul.list-icon-overlay > li .icon-image-overlay [class*=trophy] {
         color: #5BA03F; }
-/* line 137, ../../resources/assets/sass/landing/layout/sections/_general.scss */
+/* line 139, ../../resources/assets/sass/landing/layout/sections/_general.scss */
 #main-land .business-images ul.list-images-business {
   margin: 0; }
-  /* line 142, ../../resources/assets/sass/landing/layout/sections/_general.scss */
+  /* line 144, ../../resources/assets/sass/landing/layout/sections/_general.scss */
   #main-land .business-images ul.list-images-business li.item-image-business .wrap-image-business > a {
     position: relative;
     display: block;
     width: 100%;
     height: 100%;
     overflow: hidden; }
-    /* line 150, ../../resources/assets/sass/landing/layout/sections/_general.scss */
+    /* line 152, ../../resources/assets/sass/landing/layout/sections/_general.scss */
     #main-land .business-images ul.list-images-business li.item-image-business .wrap-image-business > a:hover .overlay-image {
       background: rgba(0, 0, 0, 0.7); }
-      /* line 152, ../../resources/assets/sass/landing/layout/sections/_general.scss */
+      /* line 154, ../../resources/assets/sass/landing/layout/sections/_general.scss */
       #main-land .business-images ul.list-images-business li.item-image-business .wrap-image-business > a:hover .overlay-image .desc-overlay-image {
         top: 0px; }
-      /* line 155, ../../resources/assets/sass/landing/layout/sections/_general.scss */
+      /* line 157, ../../resources/assets/sass/landing/layout/sections/_general.scss */
       #main-land .business-images ul.list-images-business li.item-image-business .wrap-image-business > a:hover .overlay-image ul.list-icon-overlay {
         bottom: 0.8125rem; }
-    /* line 160, ../../resources/assets/sass/landing/layout/sections/_general.scss */
+    /* line 162, ../../resources/assets/sass/landing/layout/sections/_general.scss */
     #main-land .business-images ul.list-images-business li.item-image-business .wrap-image-business > a > img {
       display: block;
       width: 23.75rem;
       height: 15.9375rem; }
-/* line 173, ../../resources/assets/sass/landing/layout/sections/_general.scss */
+/* line 175, ../../resources/assets/sass/landing/layout/sections/_general.scss */
 #main-land .work-info-land ul.list-work-info {
   padding: 3.5rem 0 1.25rem; }
   @media only screen and (min-width: 0) {
@@ -51055,16 +51055,16 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
       /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
       #main-land .work-info-land ul.list-work-info.large-block-grid-12 > li:nth-of-type(12n+1) {
         padding-left: 0.3125rem; } }
-  /* line 179, ../../resources/assets/sass/landing/layout/sections/_general.scss */
+  /* line 181, ../../resources/assets/sass/landing/layout/sections/_general.scss */
   #main-land .work-info-land ul.list-work-info > li .title-work-info {
     padding-bottom: 2.1875rem; }
-    /* line 184, ../../resources/assets/sass/landing/layout/sections/_general.scss */
+    /* line 186, ../../resources/assets/sass/landing/layout/sections/_general.scss */
     #main-land .work-info-land ul.list-work-info > li .title-work-info > img {
       display: inline-block;
       vertical-align: top;
       width: auto;
       height: auto; }
-    /* line 191, ../../resources/assets/sass/landing/layout/sections/_general.scss */
+    /* line 193, ../../resources/assets/sass/landing/layout/sections/_general.scss */
     #main-land .work-info-land ul.list-work-info > li .title-work-info > label {
       display: inline-block;
       vertical-align: bottom;
@@ -51072,17 +51072,17 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
       font-size: 4.0625rem;
       font-weight: 500;
       line-height: 1; }
-  /* line 205, ../../resources/assets/sass/landing/layout/sections/_general.scss */
+  /* line 207, ../../resources/assets/sass/landing/layout/sections/_general.scss */
   #main-land .work-info-land ul.list-work-info > li .desc-work-info {
     font-size: 1rem;
     font-weight: 300;
     color: #888888;
     line-height: 1.8; }
-/* line 217, ../../resources/assets/sass/landing/layout/sections/_general.scss */
+/* line 219, ../../resources/assets/sass/landing/layout/sections/_general.scss */
 #main-land .register-wrap-land {
   padding-top: 2.5rem;
   padding-bottom: 2.5rem; }
-  /* line 223, ../../resources/assets/sass/landing/layout/sections/_general.scss */
+  /* line 225, ../../resources/assets/sass/landing/layout/sections/_general.scss */
   #main-land .register-wrap-land img.logo-inst-social {
     width: auto;
     height: auto;
@@ -51873,7 +51873,7 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
       /* line 70, ../../resources/assets/sass/material/base/_mixins.scss */
       #main-land .register-wrap-land ul.list-register-social.large-block-grid-12 > li:nth-of-type(12n+1) {
         padding-left: 0.9375rem; } }
-  /* line 234, ../../resources/assets/sass/landing/layout/sections/_general.scss */
+  /* line 236, ../../resources/assets/sass/landing/layout/sections/_general.scss */
   #main-land .register-wrap-land ul.list-register-social .social-btn-register {
     color: #FFFFFF;
     position: relative;
@@ -51881,37 +51881,37 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
     margin-bottom: 0px;
     padding-left: 1.5625rem;
     padding-right: 0.3125rem; }
-    /* line 246, ../../resources/assets/sass/landing/layout/sections/_general.scss */
+    /* line 248, ../../resources/assets/sass/landing/layout/sections/_general.scss */
     #main-land .register-wrap-land ul.list-register-social .social-btn-register > i.fa {
       color: #FFFFFF; }
-    /* line 250, ../../resources/assets/sass/landing/layout/sections/_general.scss */
+    /* line 252, ../../resources/assets/sass/landing/layout/sections/_general.scss */
     #main-land .register-wrap-land ul.list-register-social .social-btn-register.social-btn-facebook {
       background-color: #3B5998; }
-    /* line 253, ../../resources/assets/sass/landing/layout/sections/_general.scss */
+    /* line 255, ../../resources/assets/sass/landing/layout/sections/_general.scss */
     #main-land .register-wrap-land ul.list-register-social .social-btn-register.social-btn-linkedin {
       background-color: #0077B5; }
-    /* line 256, ../../resources/assets/sass/landing/layout/sections/_general.scss */
+    /* line 258, ../../resources/assets/sass/landing/layout/sections/_general.scss */
     #main-land .register-wrap-land ul.list-register-social .social-btn-register.social-btn-twitter {
       background-color: #00ACEE; }
-    /* line 259, ../../resources/assets/sass/landing/layout/sections/_general.scss */
+    /* line 261, ../../resources/assets/sass/landing/layout/sections/_general.scss */
     #main-land .register-wrap-land ul.list-register-social .social-btn-register:hover {
       -moz-box-shadow: 0px 0px 25px 2px rgba(68, 68, 68, 0.3) inset;
       -webkit-box-shadow: 0px 0px 25px 2px rgba(68, 68, 68, 0.3) inset;
       box-shadow: 0px 0px 25px 2px rgba(68, 68, 68, 0.3) inset; }
-    /* line 263, ../../resources/assets/sass/landing/layout/sections/_general.scss */
+    /* line 265, ../../resources/assets/sass/landing/layout/sections/_general.scss */
     #main-land .register-wrap-land ul.list-register-social .social-btn-register > i.fa {
       position: absolute;
       top: 10px;
       left: 7px;
       font-size: 1.75rem; }
-  /* line 275, ../../resources/assets/sass/landing/layout/sections/_general.scss */
+  /* line 277, ../../resources/assets/sass/landing/layout/sections/_general.scss */
   #main-land .register-wrap-land .note-register-land > * {
     display: inline-block; }
-  /* line 278, ../../resources/assets/sass/landing/layout/sections/_general.scss */
+  /* line 280, ../../resources/assets/sass/landing/layout/sections/_general.scss */
   #main-land .register-wrap-land .note-register-land .separator-middle {
     color: #56D1E6;
     font-size: 1.125rem; }
-  /* line 285, ../../resources/assets/sass/landing/layout/sections/_general.scss */
+  /* line 287, ../../resources/assets/sass/landing/layout/sections/_general.scss */
   #main-land .register-wrap-land .note-register-land .note-register {
     font-weight: 200; }
 
@@ -54472,7 +54472,195 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
 
 /* line 2, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-header.scss */
 #wrapper-land.wrapper-fundacionterpel #header-land {
-  background-color: rgba(255, 255, 255, 0.8); }
+  background-color: #FFFFFF;
+  -moz-box-shadow: 0px 14px 50px -17px rgba(0, 0, 0, 0.6);
+  -webkit-box-shadow: 0px 14px 50px -17px rgba(0, 0, 0, 0.6);
+  box-shadow: 0px 14px 50px -17px rgba(0, 0, 0, 0.6); }
+
+/* line 2, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-slider.scss */
+#wrapper-land.wrapper-fundacionterpel #terpel-slider {
+  height: 650px; }
+  /* line 5, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-slider.scss */
+  #wrapper-land.wrapper-fundacionterpel #terpel-slider .slider-img {
+    height: 100%;
+    width: auto;
+    min-height: 650px;
+    min-width: 1920px;
+    left: 50%;
+    top: 50%;
+    position: absolute;
+    -moz-transform: translate(-50%, -50%);
+    -ms-transform: translate(-50%, -50%);
+    -webkit-transform: translate(-50%, -50%);
+    transform: translate(-50%, -50%); }
+    /* line 17, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-slider.scss */
+    #wrapper-land.wrapper-fundacionterpel #terpel-slider .slider-img.img-1920x650-smallup {
+      display: none; }
+      @media only screen and (min-width: 30.0625em) {
+        /* line 17, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-slider.scss */
+        #wrapper-land.wrapper-fundacionterpel #terpel-slider .slider-img.img-1920x650-smallup {
+          display: inline-block; } }
+    /* line 25, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-slider.scss */
+    #wrapper-land.wrapper-fundacionterpel #terpel-slider .slider-img.img-480x650-mobileonly {
+      display: none;
+      min-width: 480px; }
+      @media only screen and (min-width: 0) and (max-width: 30em) {
+        /* line 25, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-slider.scss */
+        #wrapper-land.wrapper-fundacionterpel #terpel-slider .slider-img.img-480x650-mobileonly {
+          display: inline-block; } }
+    /* line 34, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-slider.scss */
+    #wrapper-land.wrapper-fundacionterpel #terpel-slider .slider-img.img-1920x650-1 {
+      display: none; }
+      @media only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) {
+        /* line 34, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-slider.scss */
+        #wrapper-land.wrapper-fundacionterpel #terpel-slider .slider-img.img-1920x650-1 {
+          display: inline-block; } }
+    /* line 42, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-slider.scss */
+    #wrapper-land.wrapper-fundacionterpel #terpel-slider .slider-img.img-980x650-1 {
+      display: none;
+      min-width: 980px; }
+      @media only screen and (min-width: 40.063em) and (max-width: 61.25em), only screen and (max-width: 40em) {
+        /* line 42, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-slider.scss */
+        #wrapper-land.wrapper-fundacionterpel #terpel-slider .slider-img.img-980x650-1 {
+          display: inline-block; } }
+    /* line 51, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-slider.scss */
+    #wrapper-land.wrapper-fundacionterpel #terpel-slider .slider-img.img-480x650-1 {
+      display: none;
+      min-width: 480px; }
+      @media only screen and (min-width: 0) and (max-width: 30em) {
+        /* line 51, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-slider.scss */
+        #wrapper-land.wrapper-fundacionterpel #terpel-slider .slider-img.img-480x650-1 {
+          display: inline-block; } }
+  /* line 61, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-slider.scss */
+  #wrapper-land.wrapper-fundacionterpel #terpel-slider .slick-slider-terpel {
+    height: 100%;
+    margin: 0; }
+    /* line 65, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-slider.scss */
+    #wrapper-land.wrapper-fundacionterpel #terpel-slider .slick-slider-terpel .slick-list {
+      height: 100%; }
+      /* line 68, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-slider.scss */
+      #wrapper-land.wrapper-fundacionterpel #terpel-slider .slick-slider-terpel .slick-list .slick-track {
+        height: 100%; }
+    /* line 73, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-slider.scss */
+    #wrapper-land.wrapper-fundacionterpel #terpel-slider .slick-slider-terpel .wrap-img-slider {
+      height: 100%; }
+    /* line 77, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-slider.scss */
+    #wrapper-land.wrapper-fundacionterpel #terpel-slider .slick-slider-terpel .slick-slider-content {
+      position: absolute;
+      top: 0;
+      width: 100%;
+      height: 100%; }
+      /* line 83, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-slider.scss */
+      #wrapper-land.wrapper-fundacionterpel #terpel-slider .slick-slider-terpel .slick-slider-content > .row {
+        height: 100%; }
+      /* line 87, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-slider.scss */
+      #wrapper-land.wrapper-fundacionterpel #terpel-slider .slick-slider-terpel .slick-slider-content .slider-content {
+        padding-top: 11.875rem; }
+        /* line 90, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-slider.scss */
+        #wrapper-land.wrapper-fundacionterpel #terpel-slider .slick-slider-terpel .slick-slider-content .slider-content .slick-title-1 {
+          font-size: 2.375rem;
+          line-height: 1.3;
+          text-align: center;
+          font-family: 'ACMESecretAgentBB';
+          color: #3bbeff;
+          font-style: italic; }
+          @media only screen and (min-width: 0) and (max-width: 30em) {
+            /* line 90, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-slider.scss */
+            #wrapper-land.wrapper-fundacionterpel #terpel-slider .slick-slider-terpel .slick-slider-content .slider-content .slick-title-1 {
+              font-size: 1.375rem;
+              margin-bottom: 6px; } }
+          @media only screen and (max-width: 40em), only screen and (min-width: 40.063em) and (max-width: 61.25em) {
+            /* line 90, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-slider.scss */
+            #wrapper-land.wrapper-fundacionterpel #terpel-slider .slick-slider-terpel .slick-slider-content .slider-content .slick-title-1 {
+              font-size: 1.75rem;
+              line-height: 1.2;
+              margin-bottom: 20px; } }
+          @media only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em) {
+            /* line 90, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-slider.scss */
+            #wrapper-land.wrapper-fundacionterpel #terpel-slider .slick-slider-terpel .slick-slider-content .slider-content .slick-title-1 {
+              font-size: 2.375rem;
+              line-height: 1.2; } }
+          /* line 114, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-slider.scss */
+          #wrapper-land.wrapper-fundacionterpel #terpel-slider .slick-slider-terpel .slick-slider-content .slider-content .slick-title-1 > span {
+            color: #ef2975; }
+        /* line 119, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-slider.scss */
+        #wrapper-land.wrapper-fundacionterpel #terpel-slider .slick-slider-terpel .slick-slider-content .slider-content .slick-title-2 {
+          color: #733490;
+          font-size: 4.5625rem;
+          text-align: center;
+          padding-bottom: 1.875rem;
+          position: relative;
+          font-family: 'BadaBoomBB';
+          letter-spacing: 4px; }
+          /* line 129, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-slider.scss */
+          #wrapper-land.wrapper-fundacionterpel #terpel-slider .slick-slider-terpel .slick-slider-content .slider-content .slick-title-2:after {
+            background-color: #FFFFFF;
+            content: "";
+            display: block;
+            height: 3px;
+            position: absolute;
+            left: 50%;
+            margin-left: -25px;
+            width: 50px;
+            bottom: 0; }
+          @media only screen and (min-width: 0) and (max-width: 30em) {
+            /* line 119, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-slider.scss */
+            #wrapper-land.wrapper-fundacionterpel #terpel-slider .slick-slider-terpel .slick-slider-content .slider-content .slick-title-2 {
+              font-size: 2.75rem; } }
+          @media only screen and (max-width: 40em), only screen and (min-width: 40.063em) and (max-width: 61.25em) {
+            /* line 119, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-slider.scss */
+            #wrapper-land.wrapper-fundacionterpel #terpel-slider .slick-slider-terpel .slick-slider-content .slider-content .slick-title-2 {
+              font-size: 3rem;
+              line-height: 1.1;
+              margin-bottom: 27px; } }
+          @media only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em) {
+            /* line 119, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-slider.scss */
+            #wrapper-land.wrapper-fundacionterpel #terpel-slider .slick-slider-terpel .slick-slider-content .slider-content .slick-title-2 {
+              font-size: 4.375rem;
+              line-height: 1.2;
+              padding-bottom: 2.8125rem; } }
+    /* line 160, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-slider.scss */
+    #wrapper-land.wrapper-fundacionterpel #terpel-slider .slick-slider-terpel .slick-prev, #wrapper-land.wrapper-fundacionterpel #terpel-slider .slick-slider-terpel .slick-next {
+      width: 80px;
+      height: 80px; }
+      /* line 164, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-slider.scss */
+      #wrapper-land.wrapper-fundacionterpel #terpel-slider .slick-slider-terpel .slick-prev:before, #wrapper-land.wrapper-fundacionterpel #terpel-slider .slick-slider-terpel .slick-next:before {
+        width: 30px;
+        height: 46px; }
+    /* line 171, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-slider.scss */
+    #wrapper-land.wrapper-fundacionterpel #terpel-slider .slick-slider-terpel .slick-prev {
+      left: 25px; }
+      /* line 174, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-slider.scss */
+      #wrapper-land.wrapper-fundacionterpel #terpel-slider .slick-slider-terpel .slick-prev:before {
+        content: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/terpel-slider-arrow-left.png"); }
+    /* line 179, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-slider.scss */
+    #wrapper-land.wrapper-fundacionterpel #terpel-slider .slick-slider-terpel .slick-next {
+      right: 25px; }
+      /* line 182, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-slider.scss */
+      #wrapper-land.wrapper-fundacionterpel #terpel-slider .slick-slider-terpel .slick-next:before {
+        content: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/terpel-slider-arrow-right.png"); }
+    /* line 187, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-slider.scss */
+    #wrapper-land.wrapper-fundacionterpel #terpel-slider .slick-slider-terpel .slick-dots {
+      bottom: 70px; }
+      /* line 190, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-slider.scss */
+      #wrapper-land.wrapper-fundacionterpel #terpel-slider .slick-slider-terpel .slick-dots li {
+        width: 8px;
+        height: 8px;
+        margin-right: 0.5rem; }
+        /* line 195, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-slider.scss */
+        #wrapper-land.wrapper-fundacionterpel #terpel-slider .slick-slider-terpel .slick-dots li button {
+          border-radius: 7px;
+          background-color: rgba(114, 114, 114, 0.3);
+          border: 2px solid rgba(255, 255, 255, 0.4);
+          width: 6px;
+          height: 6px; }
+          /* line 203, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-slider.scss */
+          #wrapper-land.wrapper-fundacionterpel #terpel-slider .slick-slider-terpel .slick-dots li button:before {
+            content: none; }
+        /* line 209, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-slider.scss */
+        #wrapper-land.wrapper-fundacionterpel #terpel-slider .slick-slider-terpel .slick-dots li.slick-active button {
+          background-color: #727272;
+          border: 2px solid #FFFFFF; }
 
 /* line 1, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-banner.scss */
 #wrapper-land.wrapper-fundacionterpel {
@@ -54484,182 +54672,700 @@ button.innpulsa-bright-blue-color, .button.innpulsa-bright-blue-color {
   #wrapper-land.wrapper-fundacionterpel #banner-land-top .content-banner {
     margin-top: -5.125rem; }
 
-/* line 3, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-institution-register.scss */
-#wrapper-land.wrapper-fundacionterpel #institution-register {
-  background-color: #F5F5F5; }
-  /* line 6, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-institution-register.scss */
-  #wrapper-land.wrapper-fundacionterpel #institution-register .reg-video {
-    margin-top: 0.625rem; }
-  @media only screen and (min-width: 0) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.063em) and (max-width: 61.25em) {
-    /* line 13, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-institution-register.scss */
-    #wrapper-land.wrapper-fundacionterpel #institution-register .reg-video {
-      margin-top: 0; }
-    /* line 17, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-institution-register.scss */
-    #wrapper-land.wrapper-fundacionterpel #institution-register .reg-title {
-      margin-top: 0.625rem; } }
-  /* line 22, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-institution-register.scss */
-  #wrapper-land.wrapper-fundacionterpel #institution-register .reg-title {
-    color: #DD0065;
-    margin-bottom: 1.25rem;
-    font-weight: 100; }
-  /* line 29, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-institution-register.scss */
-  #wrapper-land.wrapper-fundacionterpel #institution-register .inst-reg-paragraph em {
-    font-style: normal;
-    font-weight: 400; }
-  /* line 34, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-institution-register.scss */
-  #wrapper-land.wrapper-fundacionterpel #institution-register .inst-reg-paragraph .feel {
-    color: #db320a; }
-  /* line 35, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-institution-register.scss */
-  #wrapper-land.wrapper-fundacionterpel #institution-register .inst-reg-paragraph .imagine {
-    color: #ef941d; }
-  /* line 36, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-institution-register.scss */
-  #wrapper-land.wrapper-fundacionterpel #institution-register .inst-reg-paragraph .do {
-    color: #b2cd52; }
-  /* line 37, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-institution-register.scss */
-  #wrapper-land.wrapper-fundacionterpel #institution-register .inst-reg-paragraph .share {
-    color: #1f97d6; }
-  /* line 40, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-institution-register.scss */
-  #wrapper-land.wrapper-fundacionterpel #institution-register .challenge-register-date {
-    color: #1f97d6;
-    font-style: normal; }
-  /* line 45, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-institution-register.scss */
-  #wrapper-land.wrapper-fundacionterpel #institution-register .challenge-register-note {
-    font-size: 0.875rem;
-    color: #444444;
-    font-style: normal;
-    font-weight: 400; }
-  /* line 52, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-institution-register.scss */
-  #wrapper-land.wrapper-fundacionterpel #institution-register .reg-form-download {
-    color: #1f97d6;
-    font-weight: 400; }
+/* line 2, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-about-designforchange.scss */
+#wrapper-land.wrapper-fundacionterpel #terpel-about-designforchange {
+  background: #FFFFFF url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/terpel-about-designforchange-bg.png") 50% 30%/cover no-repeat; }
+  /* line 5, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-about-designforchange.scss */
+  #wrapper-land.wrapper-fundacionterpel #terpel-about-designforchange .terpel-dfc-about-head-box {
+    padding: 3.125rem 0; }
+    /* line 8, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-about-designforchange.scss */
+    #wrapper-land.wrapper-fundacionterpel #terpel-about-designforchange .terpel-dfc-about-head-box .terpel-dfc-logo-img {
+      margin-bottom: 30px; }
+      @media only screen and (min-width: 40.063em) and (max-width: 61.25em) {
+        /* line 8, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-about-designforchange.scss */
+        #wrapper-land.wrapper-fundacionterpel #terpel-about-designforchange .terpel-dfc-about-head-box .terpel-dfc-logo-img {
+          width: 200px; } }
+      @media only screen and (max-width: 40em), only screen and (min-width: 0) and (max-width: 30em) {
+        /* line 8, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-about-designforchange.scss */
+        #wrapper-land.wrapper-fundacionterpel #terpel-about-designforchange .terpel-dfc-about-head-box .terpel-dfc-logo-img {
+          width: 150px; } }
+      @media only screen and (min-width: 64.0625em) {
+        /* line 8, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-about-designforchange.scss */
+        #wrapper-land.wrapper-fundacionterpel #terpel-about-designforchange .terpel-dfc-about-head-box .terpel-dfc-logo-img {
+          margin-bottom: 50px; } }
+    @media only screen and (min-width: 0) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.063em) and (max-width: 61.25em), only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em), only screen and (min-width: 75.0625em) and (max-width: 90em) {
+      /* line 5, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-about-designforchange.scss */
+      #wrapper-land.wrapper-fundacionterpel #terpel-about-designforchange .terpel-dfc-about-head-box {
+        padding: 0; } }
+  /* line 29, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-about-designforchange.scss */
+  #wrapper-land.wrapper-fundacionterpel #terpel-about-designforchange .terpel-dfc-about-content-box {
+    padding-bottom: 3.125rem; }
+    @media only screen and (min-width: 0) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.063em) and (max-width: 61.25em), only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em), only screen and (min-width: 75.0625em) and (max-width: 90em) {
+      /* line 29, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-about-designforchange.scss */
+      #wrapper-land.wrapper-fundacionterpel #terpel-about-designforchange .terpel-dfc-about-content-box {
+        padding: 0; } }
+    /* line 36, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-about-designforchange.scss */
+    #wrapper-land.wrapper-fundacionterpel #terpel-about-designforchange .terpel-dfc-about-content-box .flex-video {
+      overflow: visible; }
+      /* line 39, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-about-designforchange.scss */
+      #wrapper-land.wrapper-fundacionterpel #terpel-about-designforchange .terpel-dfc-about-content-box .flex-video.about-video {
+        margin: 0.375rem 0 0; }
+        /* line 42, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-about-designforchange.scss */
+        #wrapper-land.wrapper-fundacionterpel #terpel-about-designforchange .terpel-dfc-about-content-box .flex-video.about-video iframe {
+          -moz-box-shadow: 0px 5px 10px 0px rgba(0, 0, 0, 0.22);
+          -webkit-box-shadow: 0px 5px 10px 0px rgba(0, 0, 0, 0.22);
+          box-shadow: 0px 5px 10px 0px rgba(0, 0, 0, 0.22);
+          -moz-border-radius: 10px;
+          -webkit-border-radius: 10px;
+          border-radius: 10px; }
+  /* line 51, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-about-designforchange.scss */
+  #wrapper-land.wrapper-fundacionterpel #terpel-about-designforchange.section-land .title-section-land {
+    color: #555555; }
+    /* line 54, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-about-designforchange.scss */
+    #wrapper-land.wrapper-fundacionterpel #terpel-about-designforchange.section-land .title-section-land > span {
+      color: #ef2975; }
+  /* line 60, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-about-designforchange.scss */
+  #wrapper-land.wrapper-fundacionterpel #terpel-about-designforchange .about-text {
+    font-family: 'MuseoSans-300';
+    font-size: 1rem; }
+    @media only screen and (min-width: 61.3125em) {
+      /* line 60, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-about-designforchange.scss */
+      #wrapper-land.wrapper-fundacionterpel #terpel-about-designforchange .about-text {
+        font-size: 1.375rem; } }
+    /* line 68, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-about-designforchange.scss */
+    #wrapper-land.wrapper-fundacionterpel #terpel-about-designforchange .about-text > span {
+      color: #ef2975; }
+
+/* line 2, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-designforchange-program.scss */
+#wrapper-land.wrapper-fundacionterpel #terpel-designforchange-program {
+  background-color: #ffb53e;
+  position: relative; }
+  /* line 6, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-designforchange-program.scss */
+  #wrapper-land.wrapper-fundacionterpel #terpel-designforchange-program:after {
+    content: '';
+    background: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/program-designforchange/designforchange-program-arrowdown.png") repeat-x;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    height: 22px; }
+  /* line 17, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-designforchange-program.scss */
+  #wrapper-land.wrapper-fundacionterpel #terpel-designforchange-program.section-land .title-section-land {
+    color: #FFFFFF;
+    margin-bottom: 12px; }
+  /* line 23, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-designforchange-program.scss */
+  #wrapper-land.wrapper-fundacionterpel #terpel-designforchange-program .terpel-dfc-program-head-box {
+    padding: 3.125rem 0 1.25rem 0; }
+    @media only screen and (min-width: 0) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.063em) and (max-width: 61.25em), only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em), only screen and (min-width: 75.0625em) and (max-width: 90em) {
+      /* line 23, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-designforchange-program.scss */
+      #wrapper-land.wrapper-fundacionterpel #terpel-designforchange-program .terpel-dfc-program-head-box {
+        padding: 0; } }
+    /* line 30, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-designforchange-program.scss */
+    #wrapper-land.wrapper-fundacionterpel #terpel-designforchange-program .terpel-dfc-program-head-box .designforchange-program-dates {
+      font-family: 'MuseoSans-300';
+      color: #ce4500;
+      font-weight: 700;
+      font-size: 1.625rem; }
+      @media only screen and (min-width: 0) and (max-width: 30em), only screen and (max-width: 40em) {
+        /* line 30, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-designforchange-program.scss */
+        #wrapper-land.wrapper-fundacionterpel #terpel-designforchange-program .terpel-dfc-program-head-box .designforchange-program-dates {
+          margin-bottom: 10px; } }
+      @media only screen and (min-width: 64.0625em) and (max-width: 75em), only screen and (min-width: 75.0625em) and (max-width: 90em) {
+        /* line 30, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-designforchange-program.scss */
+        #wrapper-land.wrapper-fundacionterpel #terpel-designforchange-program .terpel-dfc-program-head-box .designforchange-program-dates {
+          font-size: 1.5rem; } }
+      @media only screen and (min-width: 61.3125em) and (max-width: 64em) {
+        /* line 30, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-designforchange-program.scss */
+        #wrapper-land.wrapper-fundacionterpel #terpel-designforchange-program .terpel-dfc-program-head-box .designforchange-program-dates {
+          font-size: 1.375rem; } }
+      @media only screen and (max-width: 40em), only screen and (min-width: 40.063em) and (max-width: 61.25em) {
+        /* line 30, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-designforchange-program.scss */
+        #wrapper-land.wrapper-fundacionterpel #terpel-designforchange-program .terpel-dfc-program-head-box .designforchange-program-dates {
+          font-size: 1.25rem; } }
+      @media only screen and (min-width: 0) and (max-width: 30em) {
+        /* line 30, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-designforchange-program.scss */
+        #wrapper-land.wrapper-fundacionterpel #terpel-designforchange-program .terpel-dfc-program-head-box .designforchange-program-dates {
+          font-size: 1rem; } }
+      /* line 56, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-designforchange-program.scss */
+      #wrapper-land.wrapper-fundacionterpel #terpel-designforchange-program .terpel-dfc-program-head-box .designforchange-program-dates > span {
+        color: #911800; }
+    /* line 61, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-designforchange-program.scss */
+    #wrapper-land.wrapper-fundacionterpel #terpel-designforchange-program .terpel-dfc-program-head-box .designforchange-program-text {
+      font-family: 'MuseoSans-300';
+      font-size: 1.5rem;
+      margin-bottom: 40px; }
+      @media only screen and (min-width: 0) and (max-width: 30em), only screen and (max-width: 40em) {
+        /* line 61, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-designforchange-program.scss */
+        #wrapper-land.wrapper-fundacionterpel #terpel-designforchange-program .terpel-dfc-program-head-box .designforchange-program-text {
+          margin-bottom: 15px; } }
+      @media only screen and (min-width: 40.063em) and (max-width: 61.25em) {
+        /* line 61, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-designforchange-program.scss */
+        #wrapper-land.wrapper-fundacionterpel #terpel-designforchange-program .terpel-dfc-program-head-box .designforchange-program-text {
+          margin-bottom: 20px; } }
+      @media only screen and (min-width: 64.0625em) and (max-width: 75em), only screen and (min-width: 75.0625em) and (max-width: 90em) {
+        /* line 61, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-designforchange-program.scss */
+        #wrapper-land.wrapper-fundacionterpel #terpel-designforchange-program .terpel-dfc-program-head-box .designforchange-program-text {
+          font-size: 1.375rem; } }
+      @media only screen and (min-width: 61.3125em) and (max-width: 64em) {
+        /* line 61, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-designforchange-program.scss */
+        #wrapper-land.wrapper-fundacionterpel #terpel-designforchange-program .terpel-dfc-program-head-box .designforchange-program-text {
+          font-size: 1.25rem; } }
+      @media only screen and (max-width: 40em), only screen and (min-width: 40.063em) and (max-width: 61.25em) {
+        /* line 61, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-designforchange-program.scss */
+        #wrapper-land.wrapper-fundacionterpel #terpel-designforchange-program .terpel-dfc-program-head-box .designforchange-program-text {
+          font-size: 1.125rem; } }
+      @media only screen and (min-width: 0) and (max-width: 30em) {
+        /* line 61, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-designforchange-program.scss */
+        #wrapper-land.wrapper-fundacionterpel #terpel-designforchange-program .terpel-dfc-program-head-box .designforchange-program-text {
+          font-size: 0.875rem; } }
+      /* line 90, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-designforchange-program.scss */
+      #wrapper-land.wrapper-fundacionterpel #terpel-designforchange-program .terpel-dfc-program-head-box .designforchange-program-text > span {
+        color: #ce4500;
+        font-weight: 700; }
+  @media only screen and (min-width: 40.063em) and (max-width: 61.25em) {
+    /* line 97, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-designforchange-program.scss */
+    #wrapper-land.wrapper-fundacionterpel #terpel-designforchange-program .designforchange-steps-list {
+      margin-bottom: 20px; } }
+  @media only screen and (max-width: 40em), only screen and (min-width: 0) and (max-width: 30em) {
+    /* line 97, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-designforchange-program.scss */
+    #wrapper-land.wrapper-fundacionterpel #terpel-designforchange-program .designforchange-steps-list {
+      margin-bottom: 10px; } }
+  /* line 107, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-designforchange-program.scss */
+  #wrapper-land.wrapper-fundacionterpel #terpel-designforchange-program .designforchange-steps-list .designforchange-steps-img {
+    width: 182px;
+    height: auto; }
+    @media only screen and (min-width: 64.0625em) and (max-width: 75em), only screen and (min-width: 61.3125em) and (max-width: 64em) {
+      /* line 107, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-designforchange-program.scss */
+      #wrapper-land.wrapper-fundacionterpel #terpel-designforchange-program .designforchange-steps-list .designforchange-steps-img {
+        width: 155px; } }
+    @media only screen and (min-width: 40.063em) and (max-width: 61.25em) {
+      /* line 107, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-designforchange-program.scss */
+      #wrapper-land.wrapper-fundacionterpel #terpel-designforchange-program .designforchange-steps-list .designforchange-steps-img {
+        width: 115px; } }
+    @media only screen and (max-width: 40em), only screen and (min-width: 0) and (max-width: 30em) {
+      /* line 107, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-designforchange-program.scss */
+      #wrapper-land.wrapper-fundacionterpel #terpel-designforchange-program .designforchange-steps-list .designforchange-steps-img {
+        width: 120px; } }
+  /* line 124, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-designforchange-program.scss */
+  #wrapper-land.wrapper-fundacionterpel #terpel-designforchange-program .designforchange-steps-list .designforchange-steps-text-box {
+    margin-top: 10px;
+    margin-left: -50px;
+    background-color: #FFFFFF;
+    -webkit-border-bottom-right-radius: 17px;
+    -webkit-border-top-right-radius: 17px;
+    border-bottom-right-radius: 17px;
+    border-top-right-radius: 17px;
+    padding: 0.9375rem 0.9375rem 0.9375rem 3.4375rem; }
+    /* line 131, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-designforchange-program.scss */
+    #wrapper-land.wrapper-fundacionterpel #terpel-designforchange-program .designforchange-steps-list .designforchange-steps-text-box .dfc-steps-text {
+      font-family: 'ACMESecretAgentBB';
+      font-weight: 700;
+      font-style: italic;
+      font-size: 1.4375rem;
+      line-height: 26px; }
+      @media only screen and (min-width: 64.0625em) and (max-width: 75em), only screen and (min-width: 61.3125em) and (max-width: 64em) {
+        /* line 131, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-designforchange-program.scss */
+        #wrapper-land.wrapper-fundacionterpel #terpel-designforchange-program .designforchange-steps-list .designforchange-steps-text-box .dfc-steps-text {
+          font-size: 1.125rem;
+          line-height: 17px; } }
+      @media only screen and (min-width: 40.063em) and (max-width: 61.25em), only screen and (max-width: 40em), only screen and (min-width: 0) and (max-width: 30em) {
+        /* line 131, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-designforchange-program.scss */
+        #wrapper-land.wrapper-fundacionterpel #terpel-designforchange-program .designforchange-steps-list .designforchange-steps-text-box .dfc-steps-text {
+          font-size: 1.25rem;
+          line-height: 17px; } }
+      /* line 148, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-designforchange-program.scss */
+      #wrapper-land.wrapper-fundacionterpel #terpel-designforchange-program .designforchange-steps-list .designforchange-steps-text-box .dfc-steps-text.step-1 {
+        color: #1fa5ff; }
+      /* line 152, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-designforchange-program.scss */
+      #wrapper-land.wrapper-fundacionterpel #terpel-designforchange-program .designforchange-steps-list .designforchange-steps-text-box .dfc-steps-text.step-2 {
+        color: #ff3d33; }
+      /* line 156, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-designforchange-program.scss */
+      #wrapper-land.wrapper-fundacionterpel #terpel-designforchange-program .designforchange-steps-list .designforchange-steps-text-box .dfc-steps-text.step-3 {
+        color: #b2cd52; }
+      /* line 160, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-designforchange-program.scss */
+      #wrapper-land.wrapper-fundacionterpel #terpel-designforchange-program .designforchange-steps-list .designforchange-steps-text-box .dfc-steps-text > span {
+        color: #555555; }
+  /* line 168, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-designforchange-program.scss */
+  #wrapper-land.wrapper-fundacionterpel #terpel-designforchange-program .terpel-dfc-button-box {
+    padding-bottom: 3.125rem; }
+    @media only screen and (min-width: 0) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.063em) and (max-width: 61.25em), only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em), only screen and (min-width: 75.0625em) and (max-width: 90em) {
+      /* line 168, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-designforchange-program.scss */
+      #wrapper-land.wrapper-fundacionterpel #terpel-designforchange-program .terpel-dfc-button-box {
+        padding: 0; } }
+    /* line 175, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-designforchange-program.scss */
+    #wrapper-land.wrapper-fundacionterpel #terpel-designforchange-program .terpel-dfc-button-box .designforchange-program-button {
+      background-color: #ef2920;
+      color: #FFFFFF;
+      font-family: 'ACMESecretAgentBB';
+      font-size: 1.5rem; }
+      @media only screen and (min-width: 0) and (max-width: 30em), only screen and (max-width: 40em) {
+        /* line 175, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-designforchange-program.scss */
+        #wrapper-land.wrapper-fundacionterpel #terpel-designforchange-program .terpel-dfc-button-box .designforchange-program-button {
+          font-size: 1.125rem; } }
 
 /* line 2, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-stages-design-for-change.scss */
 #wrapper-land.wrapper-fundacionterpel #stages-design-for-change {
-  background-color: #ffffff; }
-  /* line 5, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-stages-design-for-change.scss */
-  #wrapper-land.wrapper-fundacionterpel #stages-design-for-change .feel-color {
-    color: #db320a;
-    margin-top: 2.5rem; }
-  /* line 10, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-stages-design-for-change.scss */
-  #wrapper-land.wrapper-fundacionterpel #stages-design-for-change .imagine-color {
-    color: #ef941d;
-    margin-top: 2.5rem; }
-  /* line 15, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-stages-design-for-change.scss */
-  #wrapper-land.wrapper-fundacionterpel #stages-design-for-change .do-color {
-    color: #b2cd52;
-    margin-top: 2.5rem; }
-  /* line 20, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-stages-design-for-change.scss */
-  #wrapper-land.wrapper-fundacionterpel #stages-design-for-change .share-color {
-    color: #1f97d6;
-    margin-top: 2.5rem; }
-  /* line 25, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-stages-design-for-change.scss */
-  #wrapper-land.wrapper-fundacionterpel #stages-design-for-change .title-large {
-    margin-bottom: 1.0625rem; }
-  /* line 31, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-stages-design-for-change.scss */
-  #wrapper-land.wrapper-fundacionterpel #stages-design-for-change .stages-boxes .stages-dfc-text .stages-dfc-slogans {
-    color: #999999;
-    font-weight: 200;
-    font-size: 0.875rem; }
-
-/* line 2, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-entrepreneurship.scss */
-#wrapper-land.wrapper-fundacionterpel #entrepreneurship {
-  background-color: #F5F5F5;
-  position: relative; }
-  /* line 6, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-entrepreneurship.scss */
-  #wrapper-land.wrapper-fundacionterpel #entrepreneurship .entrepreneurship-box {
-    position: relative; }
-    /* line 9, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-entrepreneurship.scss */
-    #wrapper-land.wrapper-fundacionterpel #entrepreneurship .entrepreneurship-box .entrepreneurship-title {
-      height: 3.5rem;
-      overflow: hidden;
-      margin-top: 1.25rem;
-      margin-bottom: 1.25rem; }
-    /* line 16, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-entrepreneurship.scss */
-    #wrapper-land.wrapper-fundacionterpel #entrepreneurship .entrepreneurship-box .color-magenta {
-      color: #DD0065; }
-    /* line 20, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-entrepreneurship.scss */
-    #wrapper-land.wrapper-fundacionterpel #entrepreneurship .entrepreneurship-box .color-do {
-      color: #b2cd52; }
-    /* line 24, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-entrepreneurship.scss */
-    #wrapper-land.wrapper-fundacionterpel #entrepreneurship .entrepreneurship-box .color-imagine {
-      color: #ef941d; }
-    /* line 28, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-entrepreneurship.scss */
-    #wrapper-land.wrapper-fundacionterpel #entrepreneurship .entrepreneurship-box .color-terpel-purple {
+  background: #FFFFFF url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/stages-designforchange/terpel-stages-dfc-bg-img.png") repeat; }
+  /* line 6, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-stages-design-for-change.scss */
+  #wrapper-land.wrapper-fundacionterpel #stages-design-for-change.section-land .title-section-land {
+    color: #555555; }
+  /* line 11, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-stages-design-for-change.scss */
+  #wrapper-land.wrapper-fundacionterpel #stages-design-for-change .stages-dfc-head-box {
+    padding: 3.125rem 0 1.25rem 0; }
+    @media only screen and (min-width: 0) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.063em) and (max-width: 61.25em), only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em), only screen and (min-width: 75.0625em) and (max-width: 90em) {
+      /* line 11, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-stages-design-for-change.scss */
+      #wrapper-land.wrapper-fundacionterpel #stages-design-for-change .stages-dfc-head-box {
+        padding: 1.5625rem 0 0.625rem 0; } }
+    /* line 18, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-stages-design-for-change.scss */
+    #wrapper-land.wrapper-fundacionterpel #stages-design-for-change .stages-dfc-head-box .stages-designforchange-header-text {
+      font-size: 1.5rem;
+      font-family: 'ACMESecretAgentBB';
+      font-weight: 700;
+      font-style: italic;
       color: #733490; }
-    /* line 32, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-entrepreneurship.scss */
-    #wrapper-land.wrapper-fundacionterpel #entrepreneurship .entrepreneurship-box .entrepreneurship-place-institution-name {
-      color: #999999;
-      font-size: 0.875rem;
-      font-weight: 200;
-      position: relative;
-      display: inline-block;
-      margin-bottom: 1.1875rem;
-      padding-bottom: 1.1875rem; }
-      /* line 41, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-entrepreneurship.scss */
-      #wrapper-land.wrapper-fundacionterpel #entrepreneurship .entrepreneurship-box .entrepreneurship-place-institution-name span {
-        color: #555555; }
-      /* line 45, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-entrepreneurship.scss */
-      #wrapper-land.wrapper-fundacionterpel #entrepreneurship .entrepreneurship-box .entrepreneurship-place-institution-name:after {
-        content: "";
+      @media only screen and (min-width: 0) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.063em) and (max-width: 61.25em) {
+        /* line 18, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-stages-design-for-change.scss */
+        #wrapper-land.wrapper-fundacionterpel #stages-design-for-change .stages-dfc-head-box .stages-designforchange-header-text {
+          font-size: 1.375rem;
+          margin-bottom: 20px;
+          line-height: 25px; } }
+  @media only screen and (min-width: 0) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.063em) and (max-width: 61.25em) {
+    /* line 33, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-stages-design-for-change.scss */
+    #wrapper-land.wrapper-fundacionterpel #stages-design-for-change .designforchange-stages-list {
+      margin-bottom: 30px; } }
+  @media only screen and (min-width: 0) and (max-width: 30em) {
+    /* line 39, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-stages-design-for-change.scss */
+    #wrapper-land.wrapper-fundacionterpel #stages-design-for-change .designforchange-stages-list > li:first-child {
+      vertical-align: top; } }
+  /* line 45, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-stages-design-for-change.scss */
+  #wrapper-land.wrapper-fundacionterpel #stages-design-for-change .designforchange-stages-list .dfc-stages-img-1 {
+    display: none;
+    width: 300px;
+    height: auto; }
+    @media only screen and (min-width: 61.3125em) {
+      /* line 45, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-stages-design-for-change.scss */
+      #wrapper-land.wrapper-fundacionterpel #stages-design-for-change .designforchange-stages-list .dfc-stages-img-1 {
+        display: inline-block; } }
+  /* line 55, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-stages-design-for-change.scss */
+  #wrapper-land.wrapper-fundacionterpel #stages-design-for-change .designforchange-stages-list .dfc-stages-img-2 {
+    display: none;
+    width: 157px;
+    height: auto; }
+    @media only screen and (min-width: 0) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.063em) and (max-width: 61.25em) {
+      /* line 55, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-stages-design-for-change.scss */
+      #wrapper-land.wrapper-fundacionterpel #stages-design-for-change .designforchange-stages-list .dfc-stages-img-2 {
+        display: inline-block; } }
+  @media only screen and (min-width: 61.3125em) {
+    /* line 65, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-stages-design-for-change.scss */
+    #wrapper-land.wrapper-fundacionterpel #stages-design-for-change .designforchange-stages-list .designforchange-stages-text-box {
+      padding-left: 20px; } }
+  /* line 70, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-stages-design-for-change.scss */
+  #wrapper-land.wrapper-fundacionterpel #stages-design-for-change .designforchange-stages-list .designforchange-stages-text-box .designforchange-stages-head-title {
+    font-family: 'ACMESecretAgentBB';
+    font-weight: 700;
+    font-style: italic; }
+    @media only screen and (min-width: 61.3125em) {
+      /* line 70, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-stages-design-for-change.scss */
+      #wrapper-land.wrapper-fundacionterpel #stages-design-for-change .designforchange-stages-list .designforchange-stages-text-box .designforchange-stages-head-title {
+        font-size: 2.375rem; } }
+    @media only screen and (max-width: 40em), only screen and (min-width: 40.063em) and (max-width: 61.25em) {
+      /* line 70, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-stages-design-for-change.scss */
+      #wrapper-land.wrapper-fundacionterpel #stages-design-for-change .designforchange-stages-list .designforchange-stages-text-box .designforchange-stages-head-title {
+        font-size: 1.875rem;
+        margin-bottom: 0; } }
+    @media only screen and (min-width: 0) and (max-width: 30em) {
+      /* line 70, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-stages-design-for-change.scss */
+      #wrapper-land.wrapper-fundacionterpel #stages-design-for-change .designforchange-stages-list .designforchange-stages-text-box .designforchange-stages-head-title {
+        font-size: 1.5rem;
+        margin-bottom: 8; } }
+    /* line 89, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-stages-design-for-change.scss */
+    #wrapper-land.wrapper-fundacionterpel #stages-design-for-change .designforchange-stages-list .designforchange-stages-text-box .designforchange-stages-head-title.stage-1 {
+      color: #ff3d33; }
+    /* line 93, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-stages-design-for-change.scss */
+    #wrapper-land.wrapper-fundacionterpel #stages-design-for-change .designforchange-stages-list .designforchange-stages-text-box .designforchange-stages-head-title.stage-2 {
+      color: #ef941d; }
+    /* line 97, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-stages-design-for-change.scss */
+    #wrapper-land.wrapper-fundacionterpel #stages-design-for-change .designforchange-stages-list .designforchange-stages-text-box .designforchange-stages-head-title.stage-3 {
+      color: #b2cd52; }
+    /* line 101, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-stages-design-for-change.scss */
+    #wrapper-land.wrapper-fundacionterpel #stages-design-for-change .designforchange-stages-list .designforchange-stages-text-box .designforchange-stages-head-title.stage-4 {
+      color: #1fa5ff; }
+  /* line 106, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-stages-design-for-change.scss */
+  #wrapper-land.wrapper-fundacionterpel #stages-design-for-change .designforchange-stages-list .designforchange-stages-text-box .designforchange-stages-subtitle {
+    font-family: 'MuseoSans-700Italic';
+    font-size: 1.625rem;
+    font-weight: 700;
+    font-style: italic;
+    color: #555555;
+    margin-bottom: 0; }
+    @media only screen and (max-width: 40em), only screen and (min-width: 40.063em) and (max-width: 61.25em) {
+      /* line 106, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-stages-design-for-change.scss */
+      #wrapper-land.wrapper-fundacionterpel #stages-design-for-change .designforchange-stages-list .designforchange-stages-text-box .designforchange-stages-subtitle {
+        font-size: 1.375rem;
+        margin-bottom: 0; } }
+    @media only screen and (min-width: 0) and (max-width: 30em) {
+      /* line 106, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-stages-design-for-change.scss */
+      #wrapper-land.wrapper-fundacionterpel #stages-design-for-change .designforchange-stages-list .designforchange-stages-text-box .designforchange-stages-subtitle {
+        font-size: 1.125rem;
+        line-height: 20px; } }
+  /* line 125, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-stages-design-for-change.scss */
+  #wrapper-land.wrapper-fundacionterpel #stages-design-for-change .designforchange-stages-list .designforchange-stages-text-box .designforchange-stages-text {
+    font-family: 'MuseoSans-300';
+    font-size: 1.25rem;
+    color: #727272; }
+    @media only screen and (max-width: 40em), only screen and (min-width: 40.063em) and (max-width: 61.25em) {
+      /* line 125, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-stages-design-for-change.scss */
+      #wrapper-land.wrapper-fundacionterpel #stages-design-for-change .designforchange-stages-list .designforchange-stages-text-box .designforchange-stages-text {
+        font-size: 1rem;
+        margin-bottom: 0; } }
+    @media only screen and (min-width: 0) and (max-width: 30em) {
+      /* line 125, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-stages-design-for-change.scss */
+      #wrapper-land.wrapper-fundacionterpel #stages-design-for-change .designforchange-stages-list .designforchange-stages-text-box .designforchange-stages-text {
+        font-size: 0.875rem;
+        line-height: 20px;
+        line-height: 16px; } }
+  /* line 142, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-stages-design-for-change.scss */
+  #wrapper-land.wrapper-fundacionterpel #stages-design-for-change .designforchange-stages-list .designforchange-stages-text-box .designforchange-stages-link {
+    font-family: 'ACMESecretAgentBB';
+    font-weight: 700;
+    font-style: italic;
+    display: inline-block;
+    font-size: 1.4375rem;
+    display: inline-block;
+    position: relative;
+    padding-right: 8px; }
+    @media only screen and (min-width: 0) and (max-width: 30em) {
+      /* line 142, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-stages-design-for-change.scss */
+      #wrapper-land.wrapper-fundacionterpel #stages-design-for-change .designforchange-stages-list .designforchange-stages-text-box .designforchange-stages-link {
+        font-size: 1.125rem; } }
+    /* line 157, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-stages-design-for-change.scss */
+    #wrapper-land.wrapper-fundacionterpel #stages-design-for-change .designforchange-stages-list .designforchange-stages-text-box .designforchange-stages-link.stage1-link:after, #wrapper-land.wrapper-fundacionterpel #stages-design-for-change .designforchange-stages-list .designforchange-stages-text-box .designforchange-stages-link.stage2-link:after, #wrapper-land.wrapper-fundacionterpel #stages-design-for-change .designforchange-stages-list .designforchange-stages-text-box .designforchange-stages-link.stage3-link:after, #wrapper-land.wrapper-fundacionterpel #stages-design-for-change .designforchange-stages-list .designforchange-stages-text-box .designforchange-stages-link.stage4-link:after {
+      position: absolute;
+      top: auto;
+      left: 100%;
+      width: 44px;
+      height: auto; }
+    /* line 166, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-stages-design-for-change.scss */
+    #wrapper-land.wrapper-fundacionterpel #stages-design-for-change .designforchange-stages-list .designforchange-stages-text-box .designforchange-stages-link.stage1-link {
+      color: #ff3d33; }
+      /* line 169, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-stages-design-for-change.scss */
+      #wrapper-land.wrapper-fundacionterpel #stages-design-for-change .designforchange-stages-list .designforchange-stages-text-box .designforchange-stages-link.stage1-link:after {
+        content: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/stages-designforchange/stages-arrow-step1.png"); }
+    /* line 174, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-stages-design-for-change.scss */
+    #wrapper-land.wrapper-fundacionterpel #stages-design-for-change .designforchange-stages-list .designforchange-stages-text-box .designforchange-stages-link.stage2-link {
+      color: #ef941d; }
+      /* line 176, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-stages-design-for-change.scss */
+      #wrapper-land.wrapper-fundacionterpel #stages-design-for-change .designforchange-stages-list .designforchange-stages-text-box .designforchange-stages-link.stage2-link:after {
+        content: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/stages-designforchange/stages-arrow-step2.png"); }
+    /* line 181, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-stages-design-for-change.scss */
+    #wrapper-land.wrapper-fundacionterpel #stages-design-for-change .designforchange-stages-list .designforchange-stages-text-box .designforchange-stages-link.stage3-link {
+      color: #b2cd52; }
+      /* line 183, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-stages-design-for-change.scss */
+      #wrapper-land.wrapper-fundacionterpel #stages-design-for-change .designforchange-stages-list .designforchange-stages-text-box .designforchange-stages-link.stage3-link:after {
+        content: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/stages-designforchange/stages-arrow-step3.png"); }
+    /* line 188, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-stages-design-for-change.scss */
+    #wrapper-land.wrapper-fundacionterpel #stages-design-for-change .designforchange-stages-list .designforchange-stages-text-box .designforchange-stages-link.stage4-link {
+      color: #1fa5ff; }
+      /* line 190, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-stages-design-for-change.scss */
+      #wrapper-land.wrapper-fundacionterpel #stages-design-for-change .designforchange-stages-list .designforchange-stages-text-box .designforchange-stages-link.stage4-link:after {
+        content: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/stages-designforchange/stages-arrow-step4.png"); }
+
+/* line 2, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-successful-projects.scss */
+#wrapper-land.wrapper-fundacionterpel #terpel-successful-projects {
+  background: #bed656 url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/terpel-successful-projects/terpel-designforchange-dots-bg.png") 50% 30%/cover no-repeat;
+  position: relative; }
+  /* line 6, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-successful-projects.scss */
+  #wrapper-land.wrapper-fundacionterpel #terpel-successful-projects:before {
+    content: '';
+    background: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/terpel-successful-projects/designforchange-successfulprojects-arrowup.png") repeat-x;
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    width: 100%;
+    height: 22px; }
+  /* line 17, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-successful-projects.scss */
+  #wrapper-land.wrapper-fundacionterpel #terpel-successful-projects.section-land .title-section-land {
+    color: #436d00; }
+    @media only screen and (min-width: 61.3125em) {
+      /* line 17, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-successful-projects.scss */
+      #wrapper-land.wrapper-fundacionterpel #terpel-successful-projects.section-land .title-section-land {
+        background: transparent url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/terpel-successful-projects/terpel-designforchange-inspiration-cloudtitle.png") center no-repeat;
         display: inline-block;
-        height: 1px;
-        width: 48px;
-        position: absolute;
-        left: 0;
-        bottom: 0;
-        background-color: #CCCCCC; }
+        width: 342px;
+        height: 148px;
+        line-height: 143px; } }
+    @media only screen and (min-width: 40.063em) and (max-width: 61.25em) {
+      /* line 17, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-successful-projects.scss */
+      #wrapper-land.wrapper-fundacionterpel #terpel-successful-projects.section-land .title-section-land {
+        font-size: 3.25rem; } }
+    @media only screen and (max-width: 40em) {
+      /* line 17, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-successful-projects.scss */
+      #wrapper-land.wrapper-fundacionterpel #terpel-successful-projects.section-land .title-section-land {
+        font-size: 2.5rem; } }
+  /* line 42, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-successful-projects.scss */
+  #wrapper-land.wrapper-fundacionterpel #terpel-successful-projects .successful-dfc-head-box {
+    padding-top: 3.125rem; }
+    @media only screen and (min-width: 0) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.063em) and (max-width: 61.25em), only screen and (min-width: 61.3125em) and (max-width: 64em), only screen and (min-width: 64.0625em) and (max-width: 75em), only screen and (min-width: 75.0625em) and (max-width: 90em) {
+      /* line 42, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-successful-projects.scss */
+      #wrapper-land.wrapper-fundacionterpel #terpel-successful-projects .successful-dfc-head-box {
+        padding: 1.5625rem 0 0.625rem 0; } }
+  /* line 50, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-successful-projects.scss */
+  #wrapper-land.wrapper-fundacionterpel #terpel-successful-projects .flex-video {
+    overflow: visible; }
+    @media only screen and (min-width: 61.3125em) {
+      /* line 53, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-successful-projects.scss */
+      #wrapper-land.wrapper-fundacionterpel #terpel-successful-projects .flex-video.dfc-successful-projects-video {
+        margin: 0.625rem 0 1.875rem; } }
+    @media only screen and (min-width: 0) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.063em) and (max-width: 61.25em) {
+      /* line 53, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-successful-projects.scss */
+      #wrapper-land.wrapper-fundacionterpel #terpel-successful-projects .flex-video.dfc-successful-projects-video {
+        margin: 0 0 1.25rem; } }
+    @media only screen and (min-width: 61.3125em) {
+      /* line 62, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-successful-projects.scss */
+      #wrapper-land.wrapper-fundacionterpel #terpel-successful-projects .flex-video.dfc-successful-projects-video iframe {
+        -moz-border-radius: 20px;
+        -webkit-border-radius: 20px;
+        border-radius: 20px;
+        border: 15px solid #FFFFFF; } }
+    @media only screen and (min-width: 0) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.063em) and (max-width: 61.25em) {
+      /* line 62, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-successful-projects.scss */
+      #wrapper-land.wrapper-fundacionterpel #terpel-successful-projects .flex-video.dfc-successful-projects-video iframe {
+        -moz-border-radius: 10px;
+        -webkit-border-radius: 10px;
+        border-radius: 10px;
+        border: 8px solid #FFFFFF; } }
+  /* line 76, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-successful-projects.scss */
+  #wrapper-land.wrapper-fundacionterpel #terpel-successful-projects .dfc-successful-projects-text-title {
+    font-family: 'ACMESecretAgentBB';
+    font-weight: 300; }
+    @media only screen and (min-width: 61.3125em) {
+      /* line 76, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-successful-projects.scss */
+      #wrapper-land.wrapper-fundacionterpel #terpel-successful-projects .dfc-successful-projects-text-title {
+        font-size: 3.25rem; } }
+    @media only screen and (min-width: 0) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.063em) and (max-width: 61.25em) {
+      /* line 76, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-successful-projects.scss */
+      #wrapper-land.wrapper-fundacionterpel #terpel-successful-projects .dfc-successful-projects-text-title {
+        font-size: 1.875rem;
+        line-height: 27px; } }
+    /* line 89, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-successful-projects.scss */
+    #wrapper-land.wrapper-fundacionterpel #terpel-successful-projects .dfc-successful-projects-text-title > span {
+      color: #555555; }
+  /* line 94, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-successful-projects.scss */
+  #wrapper-land.wrapper-fundacionterpel #terpel-successful-projects .dfc-successful-projects-text-subtitle {
+    font-family: 'ACMESecretAgentBB';
+    font-weight: 300; }
+    @media only screen and (min-width: 61.3125em) {
+      /* line 94, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-successful-projects.scss */
+      #wrapper-land.wrapper-fundacionterpel #terpel-successful-projects .dfc-successful-projects-text-subtitle {
+        line-height: 40px;
+        font-size: 2.8125rem; } }
+    @media only screen and (min-width: 0) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.063em) and (max-width: 61.25em) {
+      /* line 94, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-successful-projects.scss */
+      #wrapper-land.wrapper-fundacionterpel #terpel-successful-projects .dfc-successful-projects-text-subtitle {
+        font-size: 1.875rem;
+        color: #436d00;
+        line-height: 24px; } }
+  /* line 110, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-successful-projects.scss */
+  #wrapper-land.wrapper-fundacionterpel #terpel-successful-projects .dfc-successful-projects-img-box {
+    display: block;
+    overflow: visible;
+    background-color: #FFFFFF;
+    -moz-transition: box-shadow 300ms ease-out;
+    -o-transition: box-shadow 300ms ease-out;
+    -webkit-transition: box-shadow 300ms ease-out;
+    transition: box-shadow 300ms ease-out; }
+    @media only screen and (min-width: 61.3125em) {
+      /* line 110, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-successful-projects.scss */
+      #wrapper-land.wrapper-fundacionterpel #terpel-successful-projects .dfc-successful-projects-img-box {
+        -moz-border-radius: 20px;
+        -webkit-border-radius: 20px;
+        border-radius: 20px;
+        padding: 1.25rem 1.25rem 0; }
+        /* line 121, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-successful-projects.scss */
+        #wrapper-land.wrapper-fundacionterpel #terpel-successful-projects .dfc-successful-projects-img-box:hover {
+          -moz-box-shadow: 0px 5px 10px 0px rgba(0, 0, 0, 0.22);
+          -webkit-box-shadow: 0px 5px 10px 0px rgba(0, 0, 0, 0.22);
+          box-shadow: 0px 5px 10px 0px rgba(0, 0, 0, 0.22); } }
+    @media only screen and (min-width: 0) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.063em) and (max-width: 61.25em) {
+      /* line 110, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-successful-projects.scss */
+      #wrapper-land.wrapper-fundacionterpel #terpel-successful-projects .dfc-successful-projects-img-box {
+        -moz-border-radius: 10px;
+        -webkit-border-radius: 10px;
+        border-radius: 10px;
+        padding: 0.625rem 0.625rem 0;
+        margin-bottom: 20px; } }
+    /* line 132, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-successful-projects.scss */
+    #wrapper-land.wrapper-fundacionterpel #terpel-successful-projects .dfc-successful-projects-img-box .dfc-successful-projects-img {
+      -moz-border-radius: 4px;
+      -webkit-border-radius: 4px;
+      border-radius: 4px; }
+    /* line 136, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-successful-projects.scss */
+    #wrapper-land.wrapper-fundacionterpel #terpel-successful-projects .dfc-successful-projects-img-box .dcf-successful-projects-item-title {
+      font-family: 'ACMESecretAgentBB';
+      font-weight: 300;
+      font-style: italic;
+      color: #555555;
+      margin-bottom: 0; }
+      @media only screen and (min-width: 61.3125em) {
+        /* line 136, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-successful-projects.scss */
+        #wrapper-land.wrapper-fundacionterpel #terpel-successful-projects .dfc-successful-projects-img-box .dcf-successful-projects-item-title {
+          line-height: 25px;
+          padding-top: 1rem;
+          padding-bottom: 1.125rem;
+          font-size: 1.625rem; } }
+      @media only screen and (min-width: 0) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.063em) and (max-width: 61.25em) {
+        /* line 136, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-successful-projects.scss */
+        #wrapper-land.wrapper-fundacionterpel #terpel-successful-projects .dfc-successful-projects-img-box .dcf-successful-projects-item-title {
+          font-size: 1.25rem;
+          padding: 0.375rem 0 0.5rem 0;
+          line-height: 20px; } }
 
-/* line 3, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-stats-numbers.scss */
-#wrapper-land.wrapper-fundacionterpel #stats-numbers {
-  background-color: #FFFFFF; }
+/* line 5, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-designforchange-faq.scss */
+#wrapper-land.wrapper-fundacionterpel #terpel-designforchange-faq.section-land .title-section-land {
+  color: #ef2975;
+  font-size: 4.125rem;
+  line-height: 60px; }
+/* line 12, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-designforchange-faq.scss */
+#wrapper-land.wrapper-fundacionterpel #terpel-designforchange-faq .dfc-faq-text {
+  font-family: 'MuseoSans-300'; }
+  /* line 15, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-designforchange-faq.scss */
+  #wrapper-land.wrapper-fundacionterpel #terpel-designforchange-faq .dfc-faq-text > span {
+    color: #ef2975; }
+/* line 20, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-designforchange-faq.scss */
+#wrapper-land.wrapper-fundacionterpel #terpel-designforchange-faq .dfc-faq-boxes {
+  display: block;
+  border: 2px solid;
+  padding: 1.375rem 6rem 1.375rem 1.375rem;
+  margin-bottom: 20px;
+  -moz-border-radius: 12px;
+  -webkit-border-radius: 12px;
+  border-radius: 12px;
+  -moz-transition: box-shadow 300ms ease-out;
+  -o-transition: box-shadow 300ms ease-out;
+  -webkit-transition: box-shadow 300ms ease-out;
+  transition: box-shadow 300ms ease-out; }
+  /* line 28, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-designforchange-faq.scss */
+  #wrapper-land.wrapper-fundacionterpel #terpel-designforchange-faq .dfc-faq-boxes:hover {
+    -moz-box-shadow: 0px 5px 10px 0px rgba(0, 0, 0, 0.22);
+    -webkit-box-shadow: 0px 5px 10px 0px rgba(0, 0, 0, 0.22);
+    box-shadow: 0px 5px 10px 0px rgba(0, 0, 0, 0.22); }
+  /* line 32, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-designforchange-faq.scss */
+  #wrapper-land.wrapper-fundacionterpel #terpel-designforchange-faq .dfc-faq-boxes.box-arrow {
+    position: relative; }
+    /* line 35, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-designforchange-faq.scss */
+    #wrapper-land.wrapper-fundacionterpel #terpel-designforchange-faq .dfc-faq-boxes.box-arrow:after {
+      position: absolute;
+      bottom: 22px;
+      right: 22px;
+      width: 70px;
+      height: 24px;
+      content: ''; }
+  /* line 45, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-designforchange-faq.scss */
+  #wrapper-land.wrapper-fundacionterpel #terpel-designforchange-faq .dfc-faq-boxes.program-terms {
+    border-color: #ff3d33; }
+    /* line 48, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-designforchange-faq.scss */
+    #wrapper-land.wrapper-fundacionterpel #terpel-designforchange-faq .dfc-faq-boxes.program-terms:after {
+      background: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/dfc-faq/faq-arrow-step1.png") repeat-x; }
+  /* line 53, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-designforchange-faq.scss */
+  #wrapper-land.wrapper-fundacionterpel #terpel-designforchange-faq .dfc-faq-boxes.project-evidence {
+    border-color: #ef941d; }
+    /* line 56, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-designforchange-faq.scss */
+    #wrapper-land.wrapper-fundacionterpel #terpel-designforchange-faq .dfc-faq-boxes.project-evidence:after {
+      background: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/dfc-faq/faq-arrow-step2.png") repeat-x; }
+  /* line 61, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-designforchange-faq.scss */
+  #wrapper-land.wrapper-fundacionterpel #terpel-designforchange-faq .dfc-faq-boxes.program-prizes {
+    border-color: #b2cd52; }
+    /* line 64, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-designforchange-faq.scss */
+    #wrapper-land.wrapper-fundacionterpel #terpel-designforchange-faq .dfc-faq-boxes.program-prizes:after {
+      background: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/dfc-faq/faq-arrow-step3.png") repeat-x; }
+  /* line 69, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-designforchange-faq.scss */
+  #wrapper-land.wrapper-fundacionterpel #terpel-designforchange-faq .dfc-faq-boxes.project-upload-video {
+    border-color: #1fa5ff; }
+    /* line 72, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-designforchange-faq.scss */
+    #wrapper-land.wrapper-fundacionterpel #terpel-designforchange-faq .dfc-faq-boxes.project-upload-video:after {
+      background: url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/dfc-faq/faq-arrow-step4.png") repeat-x; }
+  /* line 77, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-designforchange-faq.scss */
+  #wrapper-land.wrapper-fundacionterpel #terpel-designforchange-faq .dfc-faq-boxes > p {
+    font-size: 1.625rem;
+    font-family: 'ACMESecretAgentBB';
+    font-weight: 700;
+    font-style: italic;
+    margin-bottom: 0;
+    line-height: 32px; }
+
+/* line 2, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-stats-numbers.scss */
+#wrapper-land.wrapper-fundacionterpel #terpel-stats-numbers {
+  background-color: #ffb53e;
+  position: relative; }
   /* line 6, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-stats-numbers.scss */
-  #wrapper-land.wrapper-fundacionterpel #stats-numbers .numbers-departamentos, #wrapper-land.wrapper-fundacionterpel #stats-numbers .terpel-stats-icons-do {
-    color: #b2cd52; }
-  /* line 10, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-stats-numbers.scss */
-  #wrapper-land.wrapper-fundacionterpel #stats-numbers .numbers-instituciones-educativas, #wrapper-land.wrapper-fundacionterpel #stats-numbers .terpel-stats-icons-feel {
-    color: #db320a; }
-  /* line 14, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-stats-numbers.scss */
-  #wrapper-land.wrapper-fundacionterpel #stats-numbers .numbers-profesores, #wrapper-land.wrapper-fundacionterpel #stats-numbers .terpel-stats-icons-imagine {
-    color: #ef941d; }
-  /* line 18, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-stats-numbers.scss */
-  #wrapper-land.wrapper-fundacionterpel #stats-numbers .numbers-kids, #wrapper-land.wrapper-fundacionterpel #stats-numbers .terpel-stats-icons-share {
-    color: #1f97d6; }
-  /* line 22, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-stats-numbers.scss */
-  #wrapper-land.wrapper-fundacionterpel #stats-numbers .terpel-stats-icons-do,
-  #wrapper-land.wrapper-fundacionterpel #stats-numbers .terpel-stats-icons-feel,
-  #wrapper-land.wrapper-fundacionterpel #stats-numbers .terpel-stats-icons-imagine,
-  #wrapper-land.wrapper-fundacionterpel #stats-numbers .terpel-stats-icons-share {
-    font-size: 4rem; }
-  /* line 32, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-stats-numbers.scss */
-  #wrapper-land.wrapper-fundacionterpel #stats-numbers label {
-    font-size: 3.75rem;
-    font-weight: bold; }
-  /* line 37, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-stats-numbers.scss */
-  #wrapper-land.wrapper-fundacionterpel #stats-numbers .stats-numbers-title {
-    color: #AAAAAA;
-    font-weight: 300;
-    padding-top: 1.25rem;
-    padding-bottom: 1.25rem; }
+  #wrapper-land.wrapper-fundacionterpel #terpel-stats-numbers:before {
+    content: '';
+    background: transparent url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/dfc-stats/dfc-stats-bg-top.png") bottom no-repeat;
+    position: absolute;
+    bottom: 100%;
+    width: 100%;
+    height: 50px; }
+  /* line 15, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-stats-numbers.scss */
+  #wrapper-land.wrapper-fundacionterpel #terpel-stats-numbers:after {
+    content: '';
+    background: transparent url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/dfc-stats/dfc-stats-bg-bottom.png") top no-repeat;
+    position: absolute;
+    top: 100%;
+    width: 100%;
+    height: 50px; }
+  /* line 24, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-stats-numbers.scss */
+  #wrapper-land.wrapper-fundacionterpel #terpel-stats-numbers .head-text {
+    color: #911800;
+    font-family: 'MuseoSans-300'; }
+  /* line 29, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-stats-numbers.scss */
+  #wrapper-land.wrapper-fundacionterpel #terpel-stats-numbers .dfc-colombia-stats-boxes {
+    text-align: center;
+    padding-top: 78px; }
+    /* line 33, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-stats-numbers.scss */
+    #wrapper-land.wrapper-fundacionterpel #terpel-stats-numbers .dfc-colombia-stats-boxes .dfc-colombia-stats-number {
+      font-family: 'Titillium Web', sans-serif;
+      font-size: 4.125rem;
+      margin-bottom: 8px;
+      text-shadow: -3px 3px 0px rgba(0, 0, 0, 0.2); }
+    /* line 40, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-stats-numbers.scss */
+    #wrapper-land.wrapper-fundacionterpel #terpel-stats-numbers .dfc-colombia-stats-boxes.icon-mapmarker {
+      background: transparent url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/dfc-stats/dfc-stats-icon-mapmarker.png") center top no-repeat; }
+    /* line 44, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-stats-numbers.scss */
+    #wrapper-land.wrapper-fundacionterpel #terpel-stats-numbers .dfc-colombia-stats-boxes.icon-projectsboard {
+      background: transparent url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/dfc-stats/dfc-stats-icon-projectsboard.png") center top no-repeat; }
+    /* line 48, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-stats-numbers.scss */
+    #wrapper-land.wrapper-fundacionterpel #terpel-stats-numbers .dfc-colombia-stats-boxes.icon-teaching {
+      background: transparent url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/dfc-stats/dfc-stats-icon-teaching.png") center top no-repeat; }
+    /* line 52, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-stats-numbers.scss */
+    #wrapper-land.wrapper-fundacionterpel #terpel-stats-numbers .dfc-colombia-stats-boxes.icon-study {
+      background: transparent url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/dfc-stats/dfc-stats-icon-study.png") center top no-repeat; }
+  /* line 58, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-stats-numbers.scss */
+  #wrapper-land.wrapper-fundacionterpel #terpel-stats-numbers .dfc-colombia-stats-item {
+    background-color: #910000;
+    display: inline-block;
+    padding: 1.25rem;
+    font-family: 'BadaBoomBB';
+    letter-spacing: 4px;
+    font-size: 1.875rem;
+    -moz-border-radius: 12px;
+    -webkit-border-radius: 12px;
+    border-radius: 12px;
+    line-height: 30px; }
 
-/* line 2, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-institution-description.scss */
-#wrapper-land.wrapper-fundacionterpel #institution-description {
-  background-color: #FBFBFB; }
-  /* line 5, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-institution-description.scss */
-  #wrapper-land.wrapper-fundacionterpel #institution-description em {
-    font-style: normal;
-    font-weight: 400; }
-  /* line 10, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-institution-description.scss */
-  #wrapper-land.wrapper-fundacionterpel #institution-description .feel {
-    color: #db320a; }
-  /* line 11, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-institution-description.scss */
-  #wrapper-land.wrapper-fundacionterpel #institution-description .imagine {
-    color: #ef941d; }
-  /* line 12, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-institution-description.scss */
-  #wrapper-land.wrapper-fundacionterpel #institution-description .do {
-    color: #b2cd52; }
-  /* line 13, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-institution-description.scss */
-  #wrapper-land.wrapper-fundacionterpel #institution-description .share {
-    color: #1f97d6; }
+/* line 2, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-dfc-objective.scss */
+#wrapper-land.wrapper-fundacionterpel #terpel-dfc-objective {
+  background: #FFFFFF url("https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/terpel-dfc-objective-bg.png") 50% 30%/cover no-repeat; }
+  /* line 6, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-dfc-objective.scss */
+  #wrapper-land.wrapper-fundacionterpel #terpel-dfc-objective.section-land .title-section-land {
+    color: #ef2975; }
+  /* line 11, ../../resources/assets/sass/landing/layout/sections/terpel/_terpel-dfc-objective.scss */
+  #wrapper-land.wrapper-fundacionterpel #terpel-dfc-objective .dfc-objective-subtitle {
+    font-size: 3.25rem;
+    font-family: 'ACMESecretAgentBB';
+    font-weight: 300;
+    margin-bottom: 45px;
+    line-height: 52px;
+    color: #555555; }
 
 /* line 2, ../../resources/assets/sass/landing/layout/sections/reb/_reb-header.scss */
 #wrapper-land.wrapper-redemprendedoresbavaria #header-land {
@@ -70844,9 +71550,23 @@ ul.drop-opt-create, ul.drop-opt-md {
   * Sections styles
   * =========================
   */ }
-  /* line 9, ../../resources/assets/sass/landing/themes/terpel/_terpel-main.scss */
-  #wrapper-land.wrapper-fundacionterpel #news-land #title-section {
-    text-align: center; }
+  /* line 33, ../../resources/assets/sass/landing/themes/terpel/_terpel-main.scss */
+  #wrapper-land.wrapper-fundacionterpel .section-land .title-section-land {
+    font-size: 2.375rem;
+    font-family: 'ACMESecretAgentBB';
+    text-align: center;
+    font-weight: 300;
+    line-height: 34px;
+    margin-bottom: 12px; }
+    @media only screen and (min-width: 61.3125em) {
+      /* line 33, ../../resources/assets/sass/landing/themes/terpel/_terpel-main.scss */
+      #wrapper-land.wrapper-fundacionterpel .section-land .title-section-land {
+        font-size: 3.25rem;
+        margin-bottom: 38px; } }
+    @media only screen and (min-width: 40.063em) and (max-width: 61.25em) {
+      /* line 33, ../../resources/assets/sass/landing/themes/terpel/_terpel-main.scss */
+      #wrapper-land.wrapper-fundacionterpel .section-land .title-section-land {
+        margin-bottom: 20px; } }
 
 /* line 1, ../../resources/assets/sass/landing/themes/reb/_reb-main.scss */
 #wrapper-land.wrapper-redemprendedoresbavaria {

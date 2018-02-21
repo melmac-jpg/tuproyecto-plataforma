@@ -43,12 +43,14 @@
 		ul.list-statistic-count{
 			>li{
 				text-align: center;
+
 				> label{
 					font: {
 						size: rem-calc(95);
 						weight: bold;
 					}
 					line-height: 1.1;
+
 					.light-text{
 						color: inherit !important;
 						@include opacity(.3);
@@ -214,13 +216,13 @@
 		}
 	}
 
-	.register-wrap-land{
+	.register-wrap-land {
 		padding: {
 			top: rem-calc(40);
 			bottom: rem-calc(40);
 		}
 
-		img.logo-inst-social{
+		img.logo-inst-social {
 			width: auto;
 			height: auto;
 			max-height: rem-calc(120);
@@ -231,7 +233,7 @@
 
 			@include redefine-padding-gb( rem-calc(0 15 15) );
 
-			.social-btn-register{
+			.social-btn-register {
 				color: $white;
 				position: relative;
 				letter-spacing: 1px;
@@ -247,16 +249,16 @@
 					color: $white;
 				}
 
-				&.social-btn-facebook{
+				&.social-btn-facebook {
 					background-color: #3B5998;
 				}
-				&.social-btn-linkedin{
+				&.social-btn-linkedin {
 					background-color: #0077B5;
 				}
-				&.social-btn-twitter{
+				&.social-btn-twitter {
 					background-color: #00ACEE;
 				}
-				&:hover{
+				&:hover {
 					@include box-shadow(0px 0px 25px 2px rgba($tuatara,.3) inset );
 				}
 
@@ -271,18 +273,18 @@
 			}
 		}
 
-		.note-register-land{
+		.note-register-land {
 			> *{
 				display: inline-block;
 			}
-			.separator-middle{
+			.separator-middle {
 				color: $secondary-color;
 				font:{
 					size: rem-calc(18);
 				}
 			}
 
-			.note-register{
+			.note-register {
 				font: {
 					weight: 200;
 				}
