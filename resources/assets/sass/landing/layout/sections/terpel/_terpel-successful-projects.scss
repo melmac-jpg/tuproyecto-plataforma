@@ -2,6 +2,11 @@
 	#terpel-successful-projects {
 		background: $terpel-bright-green-color url('https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/terpel-successful-projects/terpel-designforchange-dots-bg.png') 50% 30%/cover no-repeat;
 		position: relative;
+		padding: rem-calc(30 0 100);
+
+		@media #{$mobile-only}, #{$small-only}, #{$tablet-only} {
+			padding: rem-calc(50 0);
+		}
 
 		&:before {
 			content: '';
@@ -25,25 +30,21 @@
 					line-height: 143px;
 				}
 
-				@media #{$tablet-only} {
-					font-size: rem-calc(52);
-				}
-
-				@media #{$small-only} {
-					font-size: rem-calc(40);
-				}
-
 				@media #{$mobile-only}, #{$small-only}, #{$tablet-only} {
-
+					font-size: rem-calc(38);
 				}
 			}
 		}
 
 		.successful-dfc-head-box {
-			padding-top: rem-calc(50);
+			padding: rem-calc(50 0 20);
 
-			@media #{$mobile-only}, #{$small-only}, #{$tablet-only}, #{$medium-only}, #{$large-only}, #{$xlarge-only} {
-					padding: rem-calc(25 0 10 0);
+			@media #{$medium-only}, #{$large-only}, #{$xlarge-only} {
+					padding: rem-calc(10 0);
+			}
+
+			@media #{$mobile-only}, #{$small-only}, #{$tablet-only} {
+					padding: rem-calc(0 0 10 0);
 			}
 		}
 
@@ -81,7 +82,13 @@
 				font-size: rem-calc(52);
 			}
 
-			@media #{$mobile-only}, #{$small-only}, #{$tablet-only} {
+			@media #{$tablet-only} {
+				font-size: rem-calc(40);
+				margin-bottom: 20px;
+				line-height: 32px;
+			}
+
+			@media #{$mobile-only}, #{$small-only} {
 				font-size: rem-calc(30);
 				line-height: 27px;
 			}
@@ -98,12 +105,19 @@
 			@media #{$medium-up} {
 				line-height: 40px;
 				font-size: rem-calc(45);
+				margin-bottom: 20px;
 			}
 
-			@media #{$mobile-only}, #{$small-only}, #{$tablet-only} {
+			@media #{$tablet-only} {
+				line-height: 28px;
 				font-size: rem-calc(30);
+				margin-bottom: 0;
+			}
+
+			@media #{$mobile-only}, #{$small-only} {
+				font-size: rem-calc(24);
 				color: $terpel-dark-green-color;
-				line-height: 24px;
+				line-height: 22px;
 			}
 		}
 

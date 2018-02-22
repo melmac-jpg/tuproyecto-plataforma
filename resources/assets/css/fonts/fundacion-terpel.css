@@ -61,7 +61,13 @@
 	url('MuseoSans-700Italic.svg#svgFontName') format('svg');
 }
 
-
-@import url('https://fonts.googleapis.com/css?family=Titillium+Web:900');
+@font-face {
+  	font-family: 'AkzidenzGroteskBQ-XBold';
+  	src: url('AkzidenzGroteskBQ-XBold.eot') format('embedded-opentype'),
+  	url('AkzidenzGroteskBQ-XBold.woff2') format('woff2'),
+	url('AkzidenzGroteskBQ-XBold.woff') format('woff'),
+	url('AkzidenzGroteskBQ-XBold.ttf')  format('truetype'),
+	url('AkzidenzGroteskBQ-XBold.svg#svgFontName') format('svg');
+}
 
 /* ../../../../public/build/css/fonts/ */

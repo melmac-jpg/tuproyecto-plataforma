@@ -5,16 +5,22 @@
 		&.section-land {
 			.title-section-land {
 				color: $terpel-magenta-color;
+				margin-bottom: 10px;
 			}
 		}
 
 		.dfc-objective-subtitle {
-			font-size: rem-calc(52);
 			font-family: 'ACMESecretAgentBB';
 			font-weight: 300;
 			margin-bottom: 45px;
-			line-height: 52px;
+			font-size: rem-calc(45);
+			line-height: 45px;
 			color: $charcoal;
+
+			@media #{$medium-up} {
+				font-size: rem-calc(48);
+				line-height: 48px;
+			}
 		}
 	}
 }
