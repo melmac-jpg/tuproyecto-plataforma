@@ -48,10 +48,6 @@
 					<img class="slider-img img-1920x650-smallup" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/1920x650/terpel-disenaelcambio-slider-6-1920x650.png" alt="">
 					<img class="slider-img img-480x650-mobileonly" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/480x650/terpel-disenaelcambio-slider-6-480x650.png" alt="">
 				</div>
-				<div class="wrap-img-slider">
-					<img class="slider-img img-1920x650-smallup" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/1920x650/terpel-disenaelcambio-slider-7-1920x650.png" alt="">
-					<img class="slider-img img-480x650-mobileonly" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/480x650/terpel-disenaelcambio-slider-7-480x650.png" alt="">
-				</div>
 			</figure>
 		</section>
 		{{-- terpel-about-designforchange --}}
@@ -59,7 +55,9 @@
 			<div class="row">
 				<div class="medium-12 columns">
 					<div class="terpel-dfc-about-head-box text-center">
-						<img class="terpel-dfc-logo-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/terpel-designforchange-logo.png" alt="Terpel Design for Change">
+						<a target="_blank" href="http://www.dfcworld.com">
+							<img class="terpel-dfc-logo-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/terpel-designforchange-logo.png" alt="Terpel Design for Change">
+						</a>
 						<h1 class="title-section-land">HABLEMOS DE <span>DISEÑA EL CAMBIO</span></h1>
 					</div>
 				</div>
@@ -244,7 +242,7 @@
 					<div>
 						<a class="dfc-successful-projects-img-box radius" href="http://disenaelcambio.fundacionterpel.org/blog/general/disena-el-cambio-en-otros-paises">
 							<img class="dfc-successful-projects-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/terpel-successful-projects/dfc-otros-paises.jpg" alt="">
-							<h5 class="dcf-successful-projects-item-title text-center paragraph-hpadding-both">Diseña el cambio en otros paÍses</h5>
+							<h5 class="dcf-successful-projects-item-title text-center paragraph-hpadding-both">Diseña el cambio en otros países</h5>
 						</a>
 					</div>
 				</div>
@@ -252,7 +250,7 @@
 					<div>
 						<a class="dfc-successful-projects-img-box radius" href="http://disenaelcambio.fundacionterpel.org/blog/general/premiacion-2017">
 							<img class="dfc-successful-projects-img" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/terpel-successful-projects/dfc-premiacion-2017.jpg" alt="">
-							<h5 class="dcf-successful-projects-item-title text-center paragraph-hpadding-both">Premiación 2017</h5>
+							<h5 class="dcf-successful-projects-item-title text-center paragraph-hpadding-both">Premiación Diseña el Cambio 2017</h5>
 						</a>
 					</div>
 				</div>
