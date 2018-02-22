@@ -11,7 +11,7 @@
 
 		{!! HTML::style('css/institution/'.$institution->slug_institucion.'_landing.css') !!}
 		@if( $institution->fuentes_personalizadas )
-			{!! HTML::style('css/institution/fonts/'.$institution->slug_institucion.'.css') !!}
+			{!! HTML::style('css/institution/fonts/'.$institution->slug_institucion.'.css') !!} 
 		@endif
 		{{-- Modernizr --}}
 		{!! HTML::script('js/vendor/modernizr.min.js') !!}
