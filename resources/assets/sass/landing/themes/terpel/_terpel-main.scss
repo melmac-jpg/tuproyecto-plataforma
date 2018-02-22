@@ -38,7 +38,7 @@
 			line-height: 34px;
 			margin-bottom: 12px;
 
-			@media #{$medium-up} {
+			@media #{$large-up} {
 				font-size: rem-calc(52);
 				margin-bottom: 38px;
 			}

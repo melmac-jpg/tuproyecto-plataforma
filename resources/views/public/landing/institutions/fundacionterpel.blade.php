@@ -282,13 +282,13 @@
 						</a>
 					</div>
 					<div>
-						<a href="http://disenaelcambio.fundacionterpel.org/aprende/cursos/arte-y-diseno/como-subir-las-evidencias-a-mi-proyecto" class="dfc-faq-boxes box-arrow project-evidence">
-							<p class="black-text">¿Cómo subir las evidencias a mi proyecto?</p>
+						<a href="http://disenaelcambio.fundacionterpel.org/blog/conoce-reto/reconocimientos-y-premios" class="dfc-faq-boxes box-arrow project-evidence">
+							<p class="black-text">¿Cuáles son los premios y reconocimientos de la convocatoria?</p>
 						</a>
 					</div>
 					<div>
-						<a href="http://disenaelcambio.fundacionterpel.org/blog/conoce-reto/reconocimientos-y-premios" class="dfc-faq-boxes box-arrow program-prizes">
-							<p class="black-text">¿Cuáles son los premios y reconocimientos de la convocatoria?</p>
+						<a href="http://disenaelcambio.fundacionterpel.org/aprende/cursos/arte-y-diseno/como-subir-las-evidencias-a-mi-proyecto" class="dfc-faq-boxes box-arrow program-prizes">
+							<p class="black-text">¿Cómo subir las evidencias a mi proyecto?</p>
 						</a>
 					</div>
 					<div>
