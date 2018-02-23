@@ -45,6 +45,8 @@ class RegistroFaseUsuarioController extends Controller
 				});
 				$query->join('core.registro_convocatoria', 'registro_convocatoria.codigo_registro_convocatoria', '=', 'registro_fase_usuario.codigo_registro_convocatoria');
 				$query->where('fase.fase_registro', true);
+				$query->orderby('convocatoria.codigo_convocatoria', 'desc');
+				$query->orderby('fecha_registro_convocatoria', 'desc');
 				$programs = $query->get();
 			}
 
@@ -60,6 +62,7 @@ class RegistroFaseUsuarioController extends Controller
 				$object->fecha_edicion_formulario_registro = $program->fecha_edicion_formulario_registro;
 				$object->nombre_convocatoria = $program->nombre_convocatoria;
 				$object->nombre_fase = $program->nombre_fase;
+				$object->fecha_registro_convocatoria = $program->fecha_registro_convocatoria;
 				$object->url_encuesta = $program->url_encuesta;
 
 				$calls[] = $object;

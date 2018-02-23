@@ -759,7 +759,13 @@
 		</div>
 	</script>
 	<script type="text/template" id="item-program-preview-list-tpl">
-		<a href="#content-review-program-project" class="to-open-review"><%- nombre_convocatoria %>-(<%- nombre_fase %>)</a>
+		<a href="#content-review-program-project" class="to-open-review">
+			<span class="gray-dark-text text-md"><%- nombre_convocatoria %></span>
+		</a>
+		<ul>
+			<li class="gray-dark-text text-sm"><%- nombre_fase %></li>
+			<li class="gray-dark-text text-sm"><%- fecha_registro_convocatoria %></li>
+		</ul>
 	</script>
 
 @stop
