@@ -33,7 +33,7 @@ class RedCoomeva
 			'identificacion' => $user->identificacion_usuario,
 			'tipDocumento' => $user->tipo_identificacion_usuario
 		]);
-		dd($response);
+	
 		return $response;
 	}
 

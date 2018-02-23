@@ -135,9 +135,8 @@ class AsesoriaController extends Controller {
 
 					// Commit Transaction
 					DB::commit();
-
-					// return Response::json(['success' => true, 'codigo_asesoria' => TuProyecto::encryptSrcParams([$asesoria->codigo_asesoria]), 'url_asesoria' => sprintf("%s-%s", 'pregunta', $asesoria->codigo_asesoria), 'message' => Lang::get('tuproyecto.mentoring.notification', ['mentor' => ucwords(strtolower($user->nombre_usuario))] )]);
 					return Response::json(['success' => true, 'codigo_asesoria' => TuProyecto::encryptSrcParams([$asesoria->codigo_asesoria]), 'message' => Lang::get('tuproyecto.mentoring.notification', ['mentor' => ucwords(strtolower($user->nombre_usuario))] )]);
+
 				}catch(\Exception $e){
 				    DB::rollback();
 					Log::error($e->getMessage());
@@ -236,7 +235,11 @@ class AsesoriaController extends Controller {
 			if($advice->codigo_estado == Estado::getState('pending')){
 				DB::beginTransaction();
 				try {
+					// rejected advice
+					$advice->codigo_estado = Estado::getState('rejected');
+					$advice->save();
 
+					// rejected institution advice
 					AsesoriaInstitucion::where('codigo_asesoria', '=', $advice->codigo_asesoria)
 					->where('codigo_institucion', '=', RegistroSesion::getInstitution())
 					->update(['codigo_estado' => Estado::getState('rejected')]);

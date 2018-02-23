@@ -14,26 +14,27 @@
 // ----------------
 // Structure styles
 // ----------------
-a{
+a {
 	color: #{$primary-color};
-	&.read-more{
+	&.read-more {
 		color: #{$primary-color} !important;
 	}
 }
 
 .button{
-	&:hover, &:focus{
+	&:hover, &:focus {
 		color: #{$secondary-color};
 		background: scale-color($primary-color, $lightness: -20%);
 	}
 }
 
-@mixin gradient-inst-land($start-color: #ffffff 10%, $end-color: scale-color($secondary-bg-color, $lightness: 60%) 90%){
+@mixin gradient-inst-land($start-color: #ffffff 10%, $end-color: scale-color($secondary-bg-color, $lightness: 60%) 90%) {
 	background-size:100%;
 	@include background-gradient($start-color, $end-color);
 
 }
-%gradient-banner-land{
+
+%gradient-banner-land {
 	background-size:100%;
 	background-image: -webkit-gradient(linear, 0% 0%, 100% 100%, color-stop(40%, scale-color($color-gradient-banner-land, $lightness: 60%)),color-stop(60%, $color-gradient-banner-land));
 	background-image: -moz-linear-gradient(left, scale-color($color-gradient-banner-land, $lightness: 60%) 40%,$color-gradient-banner-land 60%);
@@ -51,6 +52,7 @@ a{
 	* Header - topbar
 	* ----------------
 	*/
+
 	#{$header-land} {
 		border-top: 4px solid #{$secondary-color};
 
@@ -650,15 +652,19 @@ a{
 	#{$footer-land}{
 		.footer-sitemap-legal {
 			background-color: $background-sitemap-land;
+
 			.footer-site-map {
 				.footer-site-map-nav {
 					li {
 						color: $color-sitemap-land;
+
 						&:first-child{
 							border-bottom-color: $color-icon-sitemap-land;
 						}
+
 						a {
 							color: $color-sitemap-land;
+
 							&:hover {
 								color: $color-hover-sitemap-land;
 							}
@@ -667,13 +673,17 @@ a{
 				}
 			}
 		}
+
 		.footer-legal {
 			border-top-color: $color-icon-sitemap-land;
+
 			.footer-legal-nav {
 				li {
 					color: $color-sitemap-land;
+
 					a {
 						color: $color-sitemap-land;
+
 						&:hover {
 							color: $color-hover-sitemap-land;
 						}
@@ -691,6 +701,7 @@ a{
 			.list-social-footer {
 				.footer-social-icons {
 					background-color: $background-icon-footer-land;
+
 					i {
 						color: $color-icon-footer-land;
 					}
