@@ -829,6 +829,16 @@ form {
 			top: 0.5rem;
 			font-size: rem-calc(14);
 		}
+
+		.prefix {
+			& ~ span.error {
+				margin: {
+					top: -#{$form-spacing} !important;
+					bottom: 0 !important;
+					left: 3rem;
+				}
+			}
+		}
 	}
 
 	.select-wrapper, .select2-container {

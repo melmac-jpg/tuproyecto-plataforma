@@ -120,30 +120,7 @@
 													<li class="has-image text-right"><i class="mdi mdi-account mdi-21 vcenter"></i></li>
 												</ul>
 											</a>
-										</li>
-
-										@if (App::environment('local'))
-											@if(Auth::user()->tipo_usuario ==  App\Usuario::typeUser('entity') && !empty(session('_user_owner')))
-												<li>
-													<a href="{{ URL::route('auth.identityswitch', ['srcparams' => TuProyecto::encryptSrcParams([session('_user_owner')])]) }}" title="{{ Lang::get('app.profile') }}">
-														<ul class="inline-list-grid valign-center">
-															<li>Volver a mi cuenta</li>
-															<li class="has-image text-right"><i class="mdi mdi-account mdi-24 vcenter"></i></li>
-														</ul>
-													</a>
-												</li>
-											@endif
-											@foreach( App\Usuario::getEntitysUser() as $entity)
-												<li>
-													<a href="{{ URL::route('auth.identityswitch', ['srcparams' => TuProyecto::encryptSrcParams([$entity->codigo_usuario])]) }}" title="{{ Lang::get('app.profile') }}">
-														<ul class="inline-list-grid valign-center">
-															<li>{{$entity->nombre_usuario}}</li>
-															<li class="has-image text-right"><i class="mdi mdi-account mdi-24 vcenter"></i></li>
-														</ul>
-													</a>
-												</li>
-											@endforeach
-										@endif
+										</li>										
 										<li>
 											<a href="{{ URL::route('usuario.index') }}" title="{{ Lang::get('user.search') }}">
 												<ul class="inline-list-grid valign-center">

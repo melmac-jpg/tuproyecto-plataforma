@@ -54,8 +54,10 @@
 						{!! Form::password('password', [
 							'id' => 'password',
 							'class' => 'validate',
-							'required' => 'required'
+							'required' => 'required',
+							'pattern' => 'password_valid'
 						]) !!}
+						<span class="error">La contraseña debe contener al menos una mayúscula (A - Z), una minúscula (a - z), un dígito (0 - 9) y un carácter como: exclamación, (¡!), peso ($) o de almohadilla (#).</span>
 						<label for="password">Contraseña</label>
 					</div>
 				</div>

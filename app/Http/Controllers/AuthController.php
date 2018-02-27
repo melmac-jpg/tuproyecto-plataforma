@@ -18,7 +18,7 @@ class AuthController extends Controller {
      */
     public function __construct()
     {
-        $this->middleware('guest', ['except' => ['logOut', 'profileEntity', 'identitySwitch', 'profilePerson']]);
+        $this->middleware('guest', ['except' => ['logOut', 'profileEntity', 'profilePerson']]);
     }
 
 	/*
@@ -74,7 +74,6 @@ class AuthController extends Controller {
 				$userInstitution = UsuarioInstitucion::getUserInstitution($user->codigo_usuario);
 				if($userInstitution instanceof UsuarioInstitucion) {
 					if( !in_array($userInstitution->codigo_estado, [Estado::getState('locked'), Estado::getState('inactive')]) ) {
-
 						if(Auth::attempt($userdata)) {
 				   		    return Redirect::intended(RegistroSesion::getInstitutionHome());
 				       	}

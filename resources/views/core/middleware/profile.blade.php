@@ -115,9 +115,9 @@
 
 							<div class="tablet-6 columns input-field">
 								<div>
-									<input type="text" name="movil_usuario" id="movil_usuario" value="<%- movil_usuario %>" class="phone-mask-co validate">
-								</div>
-								<label class="active">Celular</label>
+									<input type="text" name="movil_usuario" id="movil_usuario" value="<%- movil_usuario %>" class="phone-mask-co validate" required>
+								</div>	
+								<label class="active" for="movil_usuario">Celular</label>
 							</div>
 						</div>
 
