@@ -59,7 +59,11 @@ return [
 				'industry' => 'Selecciona industria'
 			],
 			'conversations' => 'Conversaciones',
-			'creator' => 'Creador'
+			'creator' => 'Creador',
+			'city' => 'Ciudad',
+			'placeholder' => [
+				'city' => 'Selecciona ciudad'
+			]
 		],
 
 		'company' => [

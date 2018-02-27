@@ -80,6 +80,20 @@
 						{!! Form::submit('Registrarse', ['class' => 'button xmedium sky-blue expand btn-lowerc btn-shadow radius']) !!}
 					</div>
 				</div>
+
+				@if (count($errors) > 0)
+					<br>
+					<div class="row">
+						<div class="small-12 columns">
+							<div data-alert class="notice-box-tp alert">
+								<i class="icon-alert"></i>
+								@foreach ($errors->all() as $error)
+									<span>{!! $error !!}</span>
+								@endforeach
+							</div>
+						</div>
+					</div>
+				@endif
 			</div>
 		</div>
 	</div>

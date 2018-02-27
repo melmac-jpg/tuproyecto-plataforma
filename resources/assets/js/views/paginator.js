@@ -24,7 +24,8 @@ app || (app = {});
 		},
 		parameters: {
 			nameForm: '',
-			data: {}
+			data: {},
+            queryParams:{}
 		},
 
 		/**
@@ -34,19 +35,20 @@ app || (app = {});
 			_.bindAll(this, 'onReasignLen');
 
 			// extend view parameters
-            if( opts !== undefined && _.isObject(opts.parameters) )
-				this.parameters = $.extend({}, this.parameters, opts.parameters);
+            if( opts !== undefined && _.isObject(opts.parameters) ) {
+                this.parameters = $.extend({}, this.parameters, opts.parameters);
+            }
 
-			if( ! this.collection instanceof Backbone.PageableCollection )
-				return;
+			if( ! this.collection instanceof Backbone.PageableCollection ) {
+                return;
+            }
 
 			//Init Attributes
 			this.$formFilter = this.parameters['nameForm'];
 
 			// Events Listener
-			// this.listenTo( this.collection, 'add', this.addOne );
 			this.listenTo( this.collection, 'reset', this.render );
-			this.listenTo( this.collection, 'sync', this.responseServer );
+            this.listenTo( this.collection, 'change', this.updatedState );
 
 			// handler with resize window event
 			this.onReasignLen();
@@ -145,11 +147,6 @@ app || (app = {});
 			return items;
 		},
 
-		// response server
-		responseServer: function (collection, resp, opts) {
-			// body...
-		},
-
 		/**
 		* re asign length for mobile resolution
 		*/
@@ -175,15 +172,12 @@ app || (app = {});
 			e.preventDefault();
 			e.stopPropagation();
 
-			this.dataFilter = window.Misc.formToJson( this.$formFilter );
+            var parametersDataFilter = this.filterData();
 
-			if(this.dataFilter !== undefined ) {
-				this.parameters.dataFilter = this.dataFilter;
-			}else{
-				this.parameters.dataFilter = this.parameters.data;
-			}
-
-			this.collection.getFirstPage({reset:true, data: this.parameters.dataFilter});
+			this.collection.getFirstPage({reset:true, data: _.omit(parametersDataFilter, function(value, key, object) {
+                return _.isEmpty(value);
+            })});
+            this.updatedState();
 		},
 
 		/**
@@ -193,15 +187,12 @@ app || (app = {});
 			e.preventDefault();
 			e.stopPropagation();
 
-			this.dataFilter = window.Misc.formToJson( this.$formFilter );
+            var parametersDataFilter = this.filterData();
 
-			if(this.dataFilter !== undefined ) {
-				this.parameters.dataFilter = this.dataFilter;
-			}else{
-				this.parameters.dataFilter = this.parameters.data;
-			}
-
-			this.collection.getLastPage({reset:true, data: this.parameters.dataFilter});
+			this.collection.getLastPage({reset:true, data: _.omit(parametersDataFilter, function(value, key, object) {
+                return _.isEmpty(value);
+            })});
+            this.updatedState();
 		},
 
 		/**
@@ -212,18 +203,13 @@ app || (app = {});
 			e.stopPropagation();
 
 			var _this = this,
-				$link = $(e.currentTarget);
-
-			this.dataFilter = window.Misc.formToJson( this.$formFilter );
-
-			if(this.dataFilter !== undefined ) {
-				this.parameters.dataFilter = this.dataFilter;
-			}else{
-				this.parameters.dataFilter = this.parameters.data;
-			}
+                parametersDataFilter = this.filterData();
 
 			if(this.collection.state.currentPage > this.collection.state.firstPage){
-				this.collection.getPreviousPage({reset:true, data: this.parameters.dataFilter});
+				this.collection.getPreviousPage({reset:true, data:  _.omit(parametersDataFilter, function(value, key, object) {
+                    return _.isEmpty(value);
+                })});
+                this.updatedState();
 			}
 		},
 
@@ -235,18 +221,13 @@ app || (app = {});
 			e.stopPropagation();
 
 			var _this = this,
-				$link = $(e.currentTarget);
-
-			this.dataFilter = window.Misc.formToJson( this.$formFilter );
-
-			if(this.dataFilter !== undefined ) {
-				this.parameters.dataFilter = this.dataFilter;
-			}else{
-				this.parameters.dataFilter = this.parameters.data;
-			}
+                parametersDataFilter = this.filterData();
 
 			if(this.collection.state.currentPage < this.collection.state.lastPage){
-				this.collection.getNextPage({reset:true, data: this.parameters.dataFilter});
+				this.collection.getNextPage({reset:true, data: _.omit(parametersDataFilter, function(value, key, object) {
+                    return _.isEmpty(value);
+                })});
+                this.updatedState();
 			}
 		},
 
@@ -257,18 +238,47 @@ app || (app = {});
 			e.preventDefault();
 			e.stopPropagation();
 
-			var indx = $(e.currentTarget).attr('href').replace(/^#/, '');
+			var indx = $(e.currentTarget).attr('href').replace(/^#/, ''),
+                parametersDataFilter = this.filterData();
 
-			this.dataFilter = window.Misc.formToJson( this.$formFilter );
+			this.collection.getPage(parseInt(indx), {reset: true, data:  _.omit(parametersDataFilter, function(value, key, object) {
+                return _.isEmpty(value);
+            })});
+            this.updatedState();
+		},
 
-			if(this.dataFilter !== undefined ) {
-				this.parameters.dataFilter = this.dataFilter;
+        /**
+        * State change event
+        */
+        updatedState: function (newStates) {
+
+            var currentPage = this.collection.state.currentPage,
+                firstPage = this.collection.state.firstPage,
+				params = $.param(_.extend(
+				    this.parameters.queryParams,
+				    currentPage > firstPage ? {page: (firstPage && currentPage) || currentPage + 1} : delete this.parameters.data.page
+				));
+
+            app.AppRouter.navigate(
+				params == '' ? Backbone.history.fragment.split('?')[0] : Backbone.history.fragment.split('?')[0] + '?' + params
+                , { trigger: false, replace: true }
+            )
+        },
+
+        /**
+        * Filter data
+        */
+        filterData: function ( ) {
+            this.dataFilter = window.Misc.formToJson( this.$formFilter );
+
+            if( this.dataFilter !== undefined ) {
+				this.parameters.dataFilter = _.extend({}, this.parameters.data, this.dataFilter);
 			}else{
 				this.parameters.dataFilter = this.parameters.data;
 			}
 
-			this.collection.getPage(parseInt(indx), {reset: true, data: this.parameters.dataFilter});
-		}
+            return this.parameters.dataFilter;
+        }
 	});
 
 })(jQuery, this, this.document);

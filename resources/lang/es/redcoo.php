@@ -24,6 +24,10 @@ return [
 			'industry' => 'Sector',
 			'placeholder' => [
 				'industry' => 'Selecciona sector'
+			],
+			'city' => 'Zona',
+			'placeholder' => [
+				'city' => 'Selecciona zona'
 			]
 		],
 		'company' => [
@@ -31,7 +35,7 @@ return [
 			'placeholder' => [
 				'industry' => 'Selecciona sector'
 			]
-		],
+		]
 	],
 
 	// Marketplace

@@ -19,9 +19,16 @@ class Entidad extends BaseModel {
 
    	protected $primaryKey = 'codigo_entidad';
 
-   	protected $fillable = ['video_entidad', 'descripcion_entidad'];
+   	protected $fillable = ['video_entidad', 'descripcion_entidad', 'cubrimiento_entidad', 'codigo_tipo_sociedad', 'codigo_sector_interes'];
 
 	public $timestamps = false;
+
+	/**
+	 * Cover
+	 *
+	 * @var array
+	 */
+	public static $cover = [1 => 'Local', 2 => 'Regional', 3 => 'Nacional', 4 => 'Internacional'];
 
    	/**
 	* Valid create Entity.

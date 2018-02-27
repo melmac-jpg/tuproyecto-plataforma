@@ -4,7 +4,7 @@ return [
 	'register' => [
 		'principalbutton' => 'Crea una cuenta',
 		'adviselogin' => [
-			'text' => 'Si ya tienes creada una cuenta inicia sesión',
+			'text' => 'Si ya tienes creada una cuenta, inicia sesión',
 			'button' => 'Aquí'
 		]
 	],

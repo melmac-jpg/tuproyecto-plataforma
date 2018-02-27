@@ -46,7 +46,7 @@ app || (app = {});
             'marketplace/ventas/acuerdo/:agreement/edit': 'getMarketPlaceSaleAgrement',
             'marketplace/ventas/acuerdo/create/:sale': 'getMarketPlaceAgreement',
             'marketplace/ventas/create': 'getMarketPlaceSeller',
-            'marketplace/ventas': 'getMarketPlaceSale',
+            'marketplace/ventas(?*queryString)': 'getMarketPlaceSale',
             'marketplace/misproductos(/)(?*queryString)': 'getMarketPlaceMyProducts',
             'marketplace/favoritos(/)(?*queryString)': 'getMarketPlaceMyFavorites',
             'marketplace/:tab/evaluacion/:evaluacion': 'getPurchaseEvaluation',
@@ -914,13 +914,13 @@ app || (app = {});
         /**
         * show Sales form product marketplace
         */
-        getMarketPlaceSale: function () {
-
-            var parameters = {
-                tab: 'mySales',
-                action: '',
-                dataFilter: {}
-            };
+        getMarketPlaceSale: function (queryString) {
+            var queries = this.parseQueryString(queryString),
+                parameters = {
+                    tab: 'mySales',
+                    action: '',
+                    dataFilter: _.extend({}, queries)
+                };
 
             // Render view marketplace base
             this.baseMarketPlaceView.parameters = parameters;
@@ -931,13 +931,12 @@ app || (app = {});
         * get my marketplace products
         */
         getMarketPlaceMyProducts: function (queryString) {
-            var queries = this.parseQueryString(queryString);
-
-            var parameters = {
-                tab: 'myProducts',
-                action: '',
-                dataFilter: _.extend({type:'owner',v:'list'}, queries)
-            };
+            var queries = this.parseQueryString(queryString),
+                parameters = {
+                    tab: 'myProducts',
+                    action: '',
+                    dataFilter: _.extend({type:'owner',v:'list'}, queries)
+                };
 
             // Render view marketplace base
             this.baseMarketPlaceView.parameters = parameters;
