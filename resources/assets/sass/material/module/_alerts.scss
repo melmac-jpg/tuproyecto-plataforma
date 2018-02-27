@@ -19,8 +19,8 @@ $size-icon: rem-calc(18) !default;
 
 .alert-box-tp {
 
-	@include alert( transparentize($bgcolor-alert-primary, $opacity-alert) );
-	@include box-shadow(0px 2px 8px rgba($black, .3));
+	@include alert( rgba($gray-lighter, 1), $global-radius);
+	// @include box-shadow(0px 2px 8px rgba($black, .3));
 
 	.close {
 		@include alert-close;
@@ -104,6 +104,7 @@ $size-icon: rem-calc(18) !default;
 			color: $color-icon-alert;
 		}
 	}
+
 	&.success {
 		i.fa, i.icon-alert{
 			&:before{
@@ -113,17 +114,32 @@ $size-icon: rem-calc(18) !default;
 			}
 		}
 	}
+
 	&.alert {
+		border: 1px solid $border-color-alert;
+		padding: rem-calc(18);
+
 		i.fa, i.icon-alert{
 			&:before{
-				content: mdi('account-alert');
+				content: mdi('alert-circle-outline');
+				background-color: transparent;
+				color: $aluminum;
+				padding: 0;
 				// content: $fa-var-times;
 				// color: $alert-color;
 			}
 		}
+
+		> span {
+			text-align: left;
+			color: $charcoal;
+			padding-left: rem-calc(12);
+		}
 	}
+
 	&.secondary {
 	}
+
 	&.warning {
 		i.fa, i.icon-alert{
 			&:before{
@@ -133,6 +149,7 @@ $size-icon: rem-calc(18) !default;
 			}
 		}
 	}
+
 	&.info {
 		i.fa, i.icon-alert{
 			&:before{
@@ -142,6 +159,7 @@ $size-icon: rem-calc(18) !default;
 			}
 		}
 	}
+
 	&.alert-close { opacity: 0}
 
 }
