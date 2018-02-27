@@ -23,11 +23,11 @@
 						<i class="mdi mdi-youtube-play"></i>
 					</a>
 				</li>
-				<li>
+				{{-- <li>
 					<a href="" target="_blank" class="icon-circle medium icon-24 footer-social-icons">
 						<i class="mdi mdi-instagram"></i>
 					</a>
-				</li>
+				</li> --}}
 			</ul>
 		</div>
 	</div>

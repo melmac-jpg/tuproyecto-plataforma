@@ -27,6 +27,7 @@ class UsuarioController extends Controller {
     {
         $this->middleware('auth', ['except' => ['deactivation', 'store', 'showUrl', 'confirmAccount', 'verifyEmail']]);
         $this->middleware('intended', ['only' => ['showUrl']]);
+        $this->middleware('subscription', ['only' => ['index']]);
 
         $this->soapWrapper = $soapWrapper;
     }

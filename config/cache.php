@@ -74,6 +74,6 @@ return [
     |
     */
 
-    'prefix' => '_cache_tp',
+    'prefix' => 'cache_tp',
 
 ];

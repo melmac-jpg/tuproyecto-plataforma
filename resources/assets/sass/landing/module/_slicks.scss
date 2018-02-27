@@ -5,7 +5,7 @@
 
 // Slick slider loader
 // ----------------------------
-.slick-slider, .slick-slider-banner, .slick-slider-text-btn, .slick-tabs-five-activearrow, .slick-slider-coomeva, .slick-carousel-content-testimonial-copo, .slick-slider-copo {
+.slick-slider, .slick-slider-banner, .slick-slider-text-btn, .slick-tabs-five-activearrow, .slick-slider-coomeva, .slick-carousel-content-testimonial-copo, .slick-slider-copo, .slick-slider-terpel {
 	position: relative;
 	min-height: 80px;
 
@@ -56,6 +56,7 @@
 		}
 	}
 }
+
 .slick-slider-banner {
 	&:before {
 		top: 40%;

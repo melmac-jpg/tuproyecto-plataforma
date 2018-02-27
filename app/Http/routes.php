@@ -31,7 +31,7 @@ Route::group(['prefix' => 'auth'], function()
 	/*
 	| Used to start session with email and password
 	*/
-	Route::post('login', ['as' => 'auth.login', 'uses' => 'AuthController@login']);
+	Route::post('login', ['as' => 'auth.login', 'uses' => 'Auth\AuthController@postLogin']);
 	/*
 	| Used to start session with Twitter
 	*/
@@ -40,12 +40,8 @@ Route::group(['prefix' => 'auth'], function()
 	| Used to start session with Linkedin and Facebook
 	*/
 	Route::post('social', ['as' => 'auth.social', 'uses' => 'AuthController@LoginSocial']);
-	/*
-	| Used to start session with identy user switch
-	*/
-	Route::get('identityswitch', ['as' => 'auth.identityswitch', 'uses' => 'AuthController@identitySwitch']);
 });
-Route::get('login', ['as' => 'login', 'uses' => 'AuthController@login']);
+Route::get('login', ['as' => 'login', 'uses' => 'Auth\AuthController@getLogin']);
 Route::get('register', ['as' => 'register', 'uses' => 'AuthController@register']);
 
 /*
@@ -57,7 +53,7 @@ Route::get('/', ['as' => 'home', 'uses' => 'HomeController@index']);
 
 Route::group(['middleware' => 'auth'], function()
 {
-	Route::get('logout', ['as' => 'logout', 'uses' => 'AuthController@logOut']);
+	Route::get('logout', ['as' => 'logout', 'uses' => 'Auth\AuthController@getLogout']);
 	/*
 	| Prefix Comunidad
 	*/

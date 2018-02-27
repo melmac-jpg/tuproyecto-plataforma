@@ -1,0 +1,218 @@
+%terpel-slider {
+	#terpel-slider {
+		height: 650px;
+
+		.slider-img {
+			height: 100%;
+	    width: auto;
+	    min-height: 650px;
+	    min-width: 1920px;
+	    left: 50%;
+	    top: 50%;
+	    position: absolute;
+	    // margin-left: -960px;
+	    // margin-top: -540px;
+			@include translate(-50%, -50%);
+
+			&.img-1920x650-smallup {
+				display: none;
+
+				@media #{$small-up} {
+					display: inline-block;
+				}
+			}
+
+			&.img-480x650-mobileonly {
+				display: none;
+				min-width: 480px;
+
+				@media #{$mobile-only} {
+					display: inline-block;
+				}
+			}
+
+			&.img-1920x650-1 {
+				display: none;
+
+				@media #{$medium-only}, #{$large-up} {
+					display: inline-block;
+				}
+			}
+
+			&.img-980x650-1 {
+				display: none;
+				min-width: 980px;
+
+				@media #{$tablet-only}, #{$small-only} {
+					display: inline-block;
+				}
+			}
+
+			&.img-480x650-1 {
+				display: none;
+				min-width: 480px;
+
+				@media #{$mobile-only} {
+					display: inline-block;
+				}
+			}
+		}
+
+		.slick-slider-terpel {
+			height: 100%;
+			margin: 0;
+
+			.slick-list {
+				height: 100%;
+
+				.slick-track {
+					height: 100%;
+				}
+			}
+
+			.wrap-img-slider {
+				height: 100%;
+			}
+
+			.slick-slider-content {
+				position: absolute;
+		    top: 0;
+		    width: 100%;
+		    height: 100%;
+
+		    > .row {
+		    	height: 100%
+		    }
+
+				.slider-content {
+					padding-top: rem-calc(190);
+
+					.slick-title-1 {
+						font-size: rem-calc(38);
+						line-height: 1.3;
+						text-align: center;
+						font-family: 'ACMESecretAgentBB';
+						color: $terpel-bright-blue-color;
+						font-style: italic;
+
+						@media #{$mobile-only} {
+							font-size: rem-calc(22);
+							margin-bottom: 6px;
+						}
+
+						@media #{$small-only}, #{$tablet-only} {
+							font-size: rem-calc(28);
+							line-height: 1.2;
+							margin-bottom: 20px;
+						}
+
+						@media #{$medium-only}, #{$large-only} {
+							font-size: rem-calc(38);
+							line-height: 1.2;
+						}
+
+						> span {
+							color: $terpel-magenta-color;
+						}
+					}
+
+					.slick-title-2 {
+						color: $terpel-purple-color;
+						font-size: rem-calc(73);
+						text-align: center;
+						padding-bottom: rem-calc(30);
+						// margin-bottom: rem-calc(45);
+						position: relative;
+						font-family: 'BadaBoomBB';
+						letter-spacing: 4px;
+
+						&:after {
+			        background-color: $white;
+			        content: "";
+			        display: block;
+			        height: 3px;
+			        position: absolute;
+			        left: 50%;
+			        margin-left: -25px;
+			        width: 50px;
+			        bottom: 0;
+			      }
+
+			      @media #{$mobile-only} {
+								font-size: rem-calc(44);
+			      }
+
+						@media #{$small-only}, #{$tablet-only} {
+							font-size: rem-calc(48);
+							line-height: 1.1;
+							margin-bottom: 27px;
+						}
+
+						@media #{$medium-only}, #{$large-only} {
+							font-size: rem-calc(70);
+							line-height: 1.2;
+							padding-bottom: rem-calc(45);
+						}
+					}
+				}
+			}
+
+			.slick-prev, .slick-next {
+				width: 80px;
+    		height: 80px;
+
+				&:before {
+					width: 30px;
+    			height: 46px;
+				}
+
+			}
+
+			.slick-prev {
+				left: 25px;
+
+				&:before {
+					content: url('https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/terpel-slider-arrow-left.png');
+				}
+			}
+
+			.slick-next {
+				right: 25px;
+
+				&:before {
+					content: url('https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/terpel-slider-arrow-right.png');
+				}
+			}
+
+			.slick-dots {
+				bottom: 70px;
+
+				li {
+					width: 8px;
+					height: 8px;
+					margin-right: rem-calc(8);
+
+					button {
+		  			border-radius: 7px;
+		  			background-color: rgba($gray-deep, 0.3);
+		  			border: 2px solid rgba($white, 0.4);
+
+		  			width: 6px;
+		  			height: 6px;
+
+		  			&:before {
+		  				content: none;
+		  			}
+					}
+
+					&.slick-active {
+						button {
+							background-color: $gray-deep;
+							border: 2px solid $white;
+						}
+					}
+				}
+			}
+		}
+	}
+}

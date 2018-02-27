@@ -24,6 +24,7 @@ $smoke       : #EEEEEE;
 $gainsboro   : #DDDDDD;
 $iron        : #CCCCCC;
 $base        : #AAAAAA;
+$dark-silver : #BBBBBB;
 $aluminum    : #999999;
 $jumbo       : #888888;
 $monsoon     : #777777;
@@ -81,7 +82,9 @@ $light-purple-blue: #646F93 !default;
 $sky-blue: $secondary-color !default;
 $purple-blue: #2A3670 !default;
 $deep-blue: #0E1332 !default;
+$aluminum: #999999;
 $gray-base: #8D8D8D !default;
+$charcoal: #555555;
 $gray-light: scale_color($gray-base, $lightness: 35%) !default;
 $gray-dark: scale_color($gray-base, $lightness: -35%) !default;
 $gray-lighter-alt: scale_color($gray-light, $lightness: 35%) !default;
@@ -162,6 +165,7 @@ $bgcolor-alert-primary: #eac300 !default;
 $fontsize-icon-alert: 28px !default;
 $color-icon-alert: #876d00 !default; //#685400
 $bgcolor-icon-alert: $white !default;
+$border-color-alert: $alert-color;
 
 // ===========
 // 4. Images
