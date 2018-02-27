@@ -44228,17 +44228,17 @@ ul.list-circles-entrepreneurship {
       text-align: left;
       color: #555555;
       padding-left: 0.75rem; }
-  /* line 145, ../../resources/assets/sass/material/module/_alerts.scss */
+  /* line 142, ../../resources/assets/sass/material/module/_alerts.scss */
   .alert-box-tp.warning i.fa:before, .alert-box-tp.warning i.icon-alert:before {
     content: "\F005"; }
-  /* line 155, ../../resources/assets/sass/material/module/_alerts.scss */
+  /* line 152, ../../resources/assets/sass/material/module/_alerts.scss */
   .alert-box-tp.info i.fa:before, .alert-box-tp.info i.icon-alert:before {
     content: "\F005"; }
-  /* line 163, ../../resources/assets/sass/material/module/_alerts.scss */
+  /* line 160, ../../resources/assets/sass/material/module/_alerts.scss */
   .alert-box-tp.alert-close {
     opacity: 0; }
 
-/* line 168, ../../resources/assets/sass/material/module/_alerts.scss */
+/* line 165, ../../resources/assets/sass/material/module/_alerts.scss */
 .notice-box-tp {
   border-style: solid;
   border-width: 0px;
@@ -44260,7 +44260,7 @@ ul.list-circles-entrepreneurship {
   font-weight: normal;
   padding: 0.625rem;
   text-transform: uppercase; }
-  /* line 178, ../../resources/assets/sass/material/module/_alerts.scss */
+  /* line 175, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-box-tp .close {
     right: 0.25rem;
     background: inherit;
@@ -44275,27 +44275,27 @@ ul.list-circles-entrepreneurship {
     /* line 96, ../../resources/assets/libs/foundation/scss/foundation/components/_alert-boxes.scss */
     .notice-box-tp .close:hover, .notice-box-tp .close:focus {
       opacity: 0.7; }
-  /* line 180, ../../resources/assets/sass/material/module/_alerts.scss */
+  /* line 177, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-box-tp.radius {
     border-radius: 4px; }
-  /* line 181, ../../resources/assets/sass/material/module/_alerts.scss */
+  /* line 178, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-box-tp.round {
     border-radius: 1000px; }
-  /* line 183, ../../resources/assets/sass/material/module/_alerts.scss */
+  /* line 180, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-box-tp > span {
     display: table-cell;
     vertical-align: top;
     width: 100%;
     line-height: 1.3;
     padding-left: 0.3125rem; }
-  /* line 193, ../../resources/assets/sass/material/module/_alerts.scss */
+  /* line 190, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-box-tp .icon-alert {
     display: table-cell;
     vertical-align: top;
     width: auto;
     margin: 0;
     font-size: 1.125rem; }
-  /* line 204, ../../resources/assets/sass/material/module/_alerts.scss */
+  /* line 201, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-box-tp.success {
     background-color: #5EB741;
     border-color: #55a53b;
@@ -44306,10 +44306,10 @@ ul.list-circles-entrepreneurship {
     background-image: -moz-linear-gradient(#7dc864, #5eb741);
     background-image: -webkit-linear-gradient(#7dc864, #5eb741);
     background-image: linear-gradient(#7dc864, #5eb741); }
-    /* line 211, ../../resources/assets/sass/material/module/_alerts.scss */
+    /* line 208, ../../resources/assets/sass/material/module/_alerts.scss */
     .notice-box-tp.success .icon-alert:before {
       content: "\F5E1"; }
-  /* line 218, ../../resources/assets/sass/material/module/_alerts.scss */
+  /* line 215, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-box-tp.alert {
     background-color: #F44336;
     border-color: #f2291a;
@@ -44320,10 +44320,10 @@ ul.list-circles-entrepreneurship {
     background-image: -moz-linear-gradient(#f6695e, #f44336);
     background-image: -webkit-linear-gradient(#f6695e, #f44336);
     background-image: linear-gradient(#f6695e, #f44336); }
-    /* line 225, ../../resources/assets/sass/material/module/_alerts.scss */
+    /* line 222, ../../resources/assets/sass/material/module/_alerts.scss */
     .notice-box-tp.alert .icon-alert:before {
       content: "\F5D6"; }
-  /* line 232, ../../resources/assets/sass/material/module/_alerts.scss */
+  /* line 229, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-box-tp.secondary {
     background-color: #56D1E6;
     border-color: #3acae2;
@@ -44334,10 +44334,10 @@ ul.list-circles-entrepreneurship {
     background-image: -moz-linear-gradient(#78daeb, #56d1e6);
     background-image: -webkit-linear-gradient(#78daeb, #56d1e6);
     background-image: linear-gradient(#78daeb, #56d1e6); }
-    /* line 239, ../../resources/assets/sass/material/module/_alerts.scss */
+    /* line 236, ../../resources/assets/sass/material/module/_alerts.scss */
     .notice-box-tp.secondary .icon-alert:before {
       content: "\F5D6"; }
-  /* line 246, ../../resources/assets/sass/material/module/_alerts.scss */
+  /* line 243, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-box-tp.warning {
     background-color: #E2AC00;
     border-color: #cb9b00;
@@ -44348,10 +44348,10 @@ ul.list-circles-entrepreneurship {
     background-image: -moz-linear-gradient(#ffc91c, #e2ac00);
     background-image: -webkit-linear-gradient(#ffc91c, #e2ac00);
     background-image: linear-gradient(#ffc91c, #e2ac00); }
-    /* line 253, ../../resources/assets/sass/material/module/_alerts.scss */
+    /* line 250, ../../resources/assets/sass/material/module/_alerts.scss */
     .notice-box-tp.warning .icon-alert:before {
       content: "\F02A"; }
-  /* line 260, ../../resources/assets/sass/material/module/_alerts.scss */
+  /* line 257, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-box-tp.info {
     background-color: #a0d3e8;
     border-color: #80c4e0;
@@ -44362,10 +44362,10 @@ ul.list-circles-entrepreneurship {
     background-image: -moz-linear-gradient(#b3dced, #a0d3e8);
     background-image: -webkit-linear-gradient(#b3dced, #a0d3e8);
     background-image: linear-gradient(#b3dced, #a0d3e8); }
-    /* line 267, ../../resources/assets/sass/material/module/_alerts.scss */
+    /* line 264, ../../resources/assets/sass/material/module/_alerts.scss */
     .notice-box-tp.info .icon-alert:before {
       content: "\F2FD"; }
-  /* line 274, ../../resources/assets/sass/material/module/_alerts.scss */
+  /* line 271, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-box-tp.gray-base {
     background-color: #8D8D8D;
     border-color: #7f7f7f;
@@ -44373,7 +44373,7 @@ ul.list-circles-entrepreneurship {
     background-image: none;
     background-color: #8D8D8D;
     color: #FFFFFF; }
-  /* line 280, ../../resources/assets/sass/material/module/_alerts.scss */
+  /* line 277, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-box-tp.gray-light {
     background-color: #F7F7F7;
     border-color: #dedede;
@@ -44381,7 +44381,7 @@ ul.list-circles-entrepreneurship {
     background-image: none;
     background-color: #F7F7F7;
     color: #FFFFFF; }
-  /* line 286, ../../resources/assets/sass/material/module/_alerts.scss */
+  /* line 283, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-box-tp.gray-dark {
     background-color: #5c5c5c;
     border-color: #525252;
@@ -44389,11 +44389,11 @@ ul.list-circles-entrepreneurship {
     background-image: none;
     background-color: #5c5c5c;
     color: #FFFFFF; }
-  /* line 292, ../../resources/assets/sass/material/module/_alerts.scss */
+  /* line 289, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-box-tp.alert-close {
     opacity: 0; }
 
-/* line 296, ../../resources/assets/sass/material/module/_alerts.scss */
+/* line 293, ../../resources/assets/sass/material/module/_alerts.scss */
 .notice-outline-tp {
   border-style: solid;
   border-width: 0px;
@@ -44414,7 +44414,7 @@ ul.list-circles-entrepreneurship {
   border-color: #eac300;
   color: #eac300;
   padding: 0.1875rem 0.625rem; }
-  /* line 300, ../../resources/assets/sass/material/module/_alerts.scss */
+  /* line 297, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-outline-tp .close {
     right: 0.25rem;
     background: inherit;
@@ -44429,77 +44429,77 @@ ul.list-circles-entrepreneurship {
     /* line 96, ../../resources/assets/libs/foundation/scss/foundation/components/_alert-boxes.scss */
     .notice-outline-tp .close:hover, .notice-outline-tp .close:focus {
       opacity: 0.7; }
-  /* line 302, ../../resources/assets/sass/material/module/_alerts.scss */
+  /* line 299, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-outline-tp.radius {
     border-radius: 4px; }
-  /* line 303, ../../resources/assets/sass/material/module/_alerts.scss */
+  /* line 300, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-outline-tp.round {
     border-radius: 1000px; }
-  /* line 310, ../../resources/assets/sass/material/module/_alerts.scss */
+  /* line 307, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-outline-tp > * {
     line-height: 1; }
-  /* line 314, ../../resources/assets/sass/material/module/_alerts.scss */
+  /* line 311, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-outline-tp > span {
     display: table-cell;
     vertical-align: top;
     width: 100%;
     line-height: 1.3;
     padding-left: 0.3125rem; }
-  /* line 324, ../../resources/assets/sass/material/module/_alerts.scss */
+  /* line 321, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-outline-tp .icon-alert {
     display: table-cell;
     vertical-align: top;
     width: auto;
     margin: 0;
     font-size: 1.125rem; }
-  /* line 335, ../../resources/assets/sass/material/module/_alerts.scss */
+  /* line 332, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-outline-tp.success {
     border-color: #5EB741;
     color: #5EB741; }
-    /* line 340, ../../resources/assets/sass/material/module/_alerts.scss */
+    /* line 337, ../../resources/assets/sass/material/module/_alerts.scss */
     .notice-outline-tp.success .icon-alert:before {
       content: "\F5E1"; }
-  /* line 347, ../../resources/assets/sass/material/module/_alerts.scss */
+  /* line 344, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-outline-tp.alert {
     border-color: #F44336;
     color: #F44336; }
-    /* line 352, ../../resources/assets/sass/material/module/_alerts.scss */
+    /* line 349, ../../resources/assets/sass/material/module/_alerts.scss */
     .notice-outline-tp.alert .icon-alert:before {
       content: "\F5D6"; }
-  /* line 359, ../../resources/assets/sass/material/module/_alerts.scss */
+  /* line 356, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-outline-tp.secondary {
     border-color: #56D1E6;
     color: #56D1E6; }
-    /* line 364, ../../resources/assets/sass/material/module/_alerts.scss */
+    /* line 361, ../../resources/assets/sass/material/module/_alerts.scss */
     .notice-outline-tp.secondary .icon-alert:before {
       content: "\F5D6"; }
-  /* line 371, ../../resources/assets/sass/material/module/_alerts.scss */
+  /* line 368, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-outline-tp.warning {
     border-color: #E2AC00;
     color: #E2AC00; }
-    /* line 376, ../../resources/assets/sass/material/module/_alerts.scss */
+    /* line 373, ../../resources/assets/sass/material/module/_alerts.scss */
     .notice-outline-tp.warning .icon-alert:before {
       content: "\F02A"; }
-  /* line 383, ../../resources/assets/sass/material/module/_alerts.scss */
+  /* line 380, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-outline-tp.info {
     border-color: #61b6d9;
     color: #61b6d9; }
-    /* line 388, ../../resources/assets/sass/material/module/_alerts.scss */
+    /* line 385, ../../resources/assets/sass/material/module/_alerts.scss */
     .notice-outline-tp.info .icon-alert:before {
       content: "\F2FD"; }
-  /* line 395, ../../resources/assets/sass/material/module/_alerts.scss */
+  /* line 392, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-outline-tp.gray-base {
     border-color: #8D8D8D;
     color: #8D8D8D; }
-  /* line 399, ../../resources/assets/sass/material/module/_alerts.scss */
+  /* line 396, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-outline-tp.gray-light {
     border-color: #F7F7F7;
     color: #F7F7F7; }
-  /* line 403, ../../resources/assets/sass/material/module/_alerts.scss */
+  /* line 400, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-outline-tp.gray-dark {
     border-color: #5c5c5c;
     color: #5c5c5c; }
-  /* line 408, ../../resources/assets/sass/material/module/_alerts.scss */
+  /* line 405, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-outline-tp.alert-close {
     opacity: 0; }
 

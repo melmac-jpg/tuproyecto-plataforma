@@ -244,35 +244,4 @@ class AuthController extends Controller {
 		}
     	App::abort(404);
 	}
-
-	public function logOut()
-	{
-		Auth::logout();
-		return Redirect::route('home');
-	}
-
-	public function language($lang)
-    {
-   		$_lang = Cookie::forever('_lang', $lang);
-		return Redirect::route('home')->withCookie($_lang);
-    }
-
-	/**
-	 * Validation Identity User
-	 *
-	 * @return Response
-	 */
-	public function identitySwitch()
-	{
-		// Decrypt src-params
-        list($codigo_usuario) = TuProyecto::decryptSrcParams(Input::get('srcparams'));
-        if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
-            App::abort(403);
-        }
-
-        session(['_user_owner' => Auth::user()->codigo_usuario]);
-		Auth::loginUsingId($codigo_usuario);
-		return redirect(RegistroSesion::getInstitutionHome());
-	}
-
 }
