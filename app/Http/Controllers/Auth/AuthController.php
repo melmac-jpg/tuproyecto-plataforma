@@ -80,48 +80,5 @@ class AuthController extends Controller
             ->withErrors([
                 $this->loginUsername() => $this->getFailedLoginMessage(),
             ]);
-
-        // $this->validate($request, [
-        //     $this->loginUsername() => 'required', 'password' => 'required',
-        // ]);
-
-        // // If the class is using the ThrottlesLogins trait, we can automatically throttle
-        // // the login attempts for this application. We'll key this by the username and
-        // // the IP address of the client making these requests into this application.
-        // $throttles = $this->isUsingThrottlesLoginsTrait();
-        // if ($throttles && $this->hasTooManyLoginAttempts($request)) {
-        //     return $this->sendLockoutResponse($request);
-        // }
-
-        // $credentials = $this->getCredentials($request);
-
-        // // Validate admin rol
-        // if($request->has('correo_electronico')) {
-        //     $user = Usuario::whereRaw("trim(lower(correo_electronico)) = trim(lower('{$request->correo_electronico}'))")
-        //         ->whereRaw("trim(lower(correo_electronico)) != ''")->whereNotNull('correo_electronico')->first();
-        //     if($user instanceof Usuario) {
-        //         // Ability login admin
-        //         if( $user->ability('admin,super-admin', 'login-admin') ) {
-        //             if (Auth::attempt($credentials, $request->has('remember'))) {
-        //                 return $this->handleUserWasAuthenticated($request, $throttles);
-        //             }
-
-        //             // If the login attempt was unsuccessful we will increment the number of attempts
-        //             // to login and redirect the user back to the login form. Of course, when this
-        //             // user surpasses their maximum number of attempts they will get locked out.
-                    // if ($throttles) {
-                        // $this->incrementLoginAttempts($request);
-                    // }
-        //         }
-        //     }
-        // }
-
-        // dd($throttles,  $this->hasTooManyLoginAttempts($request));
-        // dd('TODO OK', $this->loginUsername(), $credentials);
-        // return redirect($this->loginPath())
-        //     ->withInput($request->only($this->loginUsername(), 'remember'))
-        //     ->withErrors([
-        //         $this->loginUsername() => $this->getFailedLoginMessage(),
-        //     ]);
     }
 }

@@ -1,11 +1,3 @@
-@if (count($errors) > 0)
-	<div class="row">
-		@foreach ($errors->all() as $error)
-			{{ $error }}
-		@endforeach
-	</div>
-@endif
-
 <div class="row">
 	@if(App\RegistroSesion::getLoginSocial())
 		<div class="tablet-6 columns">
@@ -39,15 +31,6 @@
 		</div>
 	@endif
 	<div class="{{ App\RegistroSesion::getLoginSocial() ? 'tablet-6' : 'small-12' }} columns">
-		{{-- Alerts --}}
-		@if(Session::has('login_error'))
-			<div data-alert class="alert-box-tp alert" style="display:block">
-				<i class="icon-alert"></i>
-				<span>{!! Session::get('login_error') !!}</span>
-				<a href="#" class="close">&times;</a>
-			</div>
-		@endif
-
 		<div class="content-login-inner">
 			<div class="text-center">
 				<label class="label title text-center text-md gray-base-text gray-dark-text">Ingresa con tu e-mail y contraseña</label>
@@ -82,6 +65,8 @@
 						{!! Form::submit(Lang::get('app.login'), ['class' => 'button xmedium sky-blue expand btn-lowerc btn-shadow radius']) !!}
 					</div>
 				</div>
+
+
 				<div class="row">
 					<div class="small-12 columns text-center">
 						{!! link_to('password/email', Lang::get('user.forgot.password'), array(
@@ -89,6 +74,20 @@
 						)) !!}
 					</div>
 				</div>
+
+				@if (count($errors) > 0)
+				<div class="row">
+					<div class="small-12 columns">
+						<div data-alert class="alert-box-tp alert" style="display:block">
+							<i class="icon-alert"></i>
+							@foreach ($errors->all() as $error)
+								<span>{!! $error !!}</span>
+							@endforeach
+							<a href="#" class="close">&times;</a>
+						</div>
+					</div>
+				</div>
+				@endif
 			{!! Form::close() !!}
 		</div>
 	</div>
