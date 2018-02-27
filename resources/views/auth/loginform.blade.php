@@ -1,3 +1,11 @@
+@if (count($errors) > 0)
+	<div class="row">
+		@foreach ($errors->all() as $error)
+			{{ $error }}
+		@endforeach
+	</div>
+@endif
+
 <div class="row">
 	@if(App\RegistroSesion::getLoginSocial())
 		<div class="tablet-6 columns">

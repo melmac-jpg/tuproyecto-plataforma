@@ -128,8 +128,8 @@ return [
 		'cluster' => false,
 
 		'default' => [
-			'host'     => '172.31.44.90',
-			'port'     => 6379,
+			'host'     => env('REDIS_HOST', 'localhost'),
+			'port'     => env('REDIS_PORT', 6379),
 			'database' => 0,
 		],
 

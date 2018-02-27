@@ -136,7 +136,7 @@
 	{{-- Content modal --}}
 	<div class="content-modal {{-- scroll-general-v --}}">
 		<div id="login-section" class="wrapper-signin">
-			@include ('public.login.loginform')
+			@include ('auth.loginform')
 		</div>
 	</div>
 	<a class="close content-close close-reveal-modal">&#215;</a>
