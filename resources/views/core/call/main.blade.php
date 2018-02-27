@@ -190,18 +190,18 @@
 												diffStagePrev = window.moment( (fases[index-1] ? fases[index-1].fecha_fin_fase : new Date()) ).diff(window.moment(), 'days'),
 												diffStageNext = window.moment( (fases[index+1] ? fases[index+1].fecha_fin_fase : new Date()) ).diff(window.moment(), 'days');
 											%>
-			                                <div class="item-program-stage <%- permanente_convocatoria ? 'finalized' : ( ( diffStagePrev <= 0 && diffStageNext >= 0 && diffStage > 0) ? 'current' : (diffStage <= 0 ? 'finalized' : '') ) %>">
+			                                <div class="item-program-stage <%- permanente_convocatoria ? 'finalized' : ( ( diffStagePrev <= 0 && diffStageNext >= 0 && diffStage > 0) ? 'current' : (diffStage <= 0 ? 'finalized' : '') ) %> ">
 			                                    <div class="progress progress-stage">
 			                                    	<span class="meter meter-progress-stage"></span>
 			                                    </div>
 			                                    <label class="label single text-lg"><%- fase.nombre_fase %></label>
-			                                    <span class="date-program">
+			                                    <div class="date-program wrap-text">
 				                                    <% if(!permanente_convocatoria) { %>
 				                                    	Cierra el <%- window.moment(fase.fecha_fin_fase, "YYYY-MM-DD").format('D [de] MMMM') %><br><span><%- window.moment(fase.fecha_fin_fase, "YYYY-MM-DD").format('YYYY') %></span>
 				                                	<% }else{ %>
 			                                    		<%- fase.resumen_fase %>
 				                                	<% } %>
-			                                	</span>
+			                                	</div>
 			                                </div>
 		                            	</a>
 		                            </li>

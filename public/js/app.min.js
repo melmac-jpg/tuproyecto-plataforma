@@ -10621,7 +10621,8 @@ app || (app = {});
 		},
 		parameters: {
 			nameForm: '',
-			data: {}
+			data: {},
+            queryParams:{}
 		},
 
 		/**
@@ -10631,19 +10632,20 @@ app || (app = {});
 			_.bindAll(this, 'onReasignLen');
 
 			// extend view parameters
-            if( opts !== undefined && _.isObject(opts.parameters) )
-				this.parameters = $.extend({}, this.parameters, opts.parameters);
+            if( opts !== undefined && _.isObject(opts.parameters) ) {
+                this.parameters = $.extend({}, this.parameters, opts.parameters);
+            }
 
-			if( ! this.collection instanceof Backbone.PageableCollection )
-				return;
+			if( ! this.collection instanceof Backbone.PageableCollection ) {
+                return;
+            }
 
 			//Init Attributes
 			this.$formFilter = this.parameters['nameForm'];
 
 			// Events Listener
-			// this.listenTo( this.collection, 'add', this.addOne );
 			this.listenTo( this.collection, 'reset', this.render );
-			this.listenTo( this.collection, 'sync', this.responseServer );
+            this.listenTo( this.collection, 'change', this.updatedState );
 
 			// handler with resize window event
 			this.onReasignLen();
@@ -10742,11 +10744,6 @@ app || (app = {});
 			return items;
 		},
 
-		// response server
-		responseServer: function (collection, resp, opts) {
-			// body...
-		},
-
 		/**
 		* re asign length for mobile resolution
 		*/
@@ -10772,15 +10769,12 @@ app || (app = {});
 			e.preventDefault();
 			e.stopPropagation();
 
-			this.dataFilter = window.Misc.formToJson( this.$formFilter );
+            var parametersDataFilter = this.filterData();
 
-			if(this.dataFilter !== undefined ) {
-				this.parameters.dataFilter = this.dataFilter;
-			}else{
-				this.parameters.dataFilter = this.parameters.data;
-			}
-
-			this.collection.getFirstPage({reset:true, data: this.parameters.dataFilter});
+			this.collection.getFirstPage({reset:true, data: _.omit(parametersDataFilter, function(value, key, object) {
+                return _.isEmpty(value);
+            })});
+            this.updatedState();
 		},
 
 		/**
@@ -10790,15 +10784,12 @@ app || (app = {});
 			e.preventDefault();
 			e.stopPropagation();
 
-			this.dataFilter = window.Misc.formToJson( this.$formFilter );
+            var parametersDataFilter = this.filterData();
 
-			if(this.dataFilter !== undefined ) {
-				this.parameters.dataFilter = this.dataFilter;
-			}else{
-				this.parameters.dataFilter = this.parameters.data;
-			}
-
-			this.collection.getLastPage({reset:true, data: this.parameters.dataFilter});
+			this.collection.getLastPage({reset:true, data: _.omit(parametersDataFilter, function(value, key, object) {
+                return _.isEmpty(value);
+            })});
+            this.updatedState();
 		},
 
 		/**
@@ -10809,18 +10800,13 @@ app || (app = {});
 			e.stopPropagation();
 
 			var _this = this,
-				$link = $(e.currentTarget);
-
-			this.dataFilter = window.Misc.formToJson( this.$formFilter );
-
-			if(this.dataFilter !== undefined ) {
-				this.parameters.dataFilter = this.dataFilter;
-			}else{
-				this.parameters.dataFilter = this.parameters.data;
-			}
+                parametersDataFilter = this.filterData();
 
 			if(this.collection.state.currentPage > this.collection.state.firstPage){
-				this.collection.getPreviousPage({reset:true, data: this.parameters.dataFilter});
+				this.collection.getPreviousPage({reset:true, data:  _.omit(parametersDataFilter, function(value, key, object) {
+                    return _.isEmpty(value);
+                })});
+                this.updatedState();
 			}
 		},
 
@@ -10832,18 +10818,13 @@ app || (app = {});
 			e.stopPropagation();
 
 			var _this = this,
-				$link = $(e.currentTarget);
-
-			this.dataFilter = window.Misc.formToJson( this.$formFilter );
-
-			if(this.dataFilter !== undefined ) {
-				this.parameters.dataFilter = this.dataFilter;
-			}else{
-				this.parameters.dataFilter = this.parameters.data;
-			}
+                parametersDataFilter = this.filterData();
 
 			if(this.collection.state.currentPage < this.collection.state.lastPage){
-				this.collection.getNextPage({reset:true, data: this.parameters.dataFilter});
+				this.collection.getNextPage({reset:true, data: _.omit(parametersDataFilter, function(value, key, object) {
+                    return _.isEmpty(value);
+                })});
+                this.updatedState();
 			}
 		},
 
@@ -10854,18 +10835,47 @@ app || (app = {});
 			e.preventDefault();
 			e.stopPropagation();
 
-			var indx = $(e.currentTarget).attr('href').replace(/^#/, '');
+			var indx = $(e.currentTarget).attr('href').replace(/^#/, ''),
+                parametersDataFilter = this.filterData();
 
-			this.dataFilter = window.Misc.formToJson( this.$formFilter );
+			this.collection.getPage(parseInt(indx), {reset: true, data:  _.omit(parametersDataFilter, function(value, key, object) {
+                return _.isEmpty(value);
+            })});
+            this.updatedState();
+		},
 
-			if(this.dataFilter !== undefined ) {
-				this.parameters.dataFilter = this.dataFilter;
+        /**
+        * State change event
+        */
+        updatedState: function (newStates) {
+
+            var currentPage = this.collection.state.currentPage,
+                firstPage = this.collection.state.firstPage,
+				params = $.param(_.extend(
+				    this.parameters.queryParams,
+				    currentPage > firstPage ? {page: (firstPage && currentPage) || currentPage + 1} : delete this.parameters.data.page
+				));
+
+            app.AppRouter.navigate(
+				params == '' ? Backbone.history.fragment.split('?')[0] : Backbone.history.fragment.split('?')[0] + '?' + params
+                , { trigger: false, replace: true }
+            )
+        },
+
+        /**
+        * Filter data
+        */
+        filterData: function ( ) {
+            this.dataFilter = window.Misc.formToJson( this.$formFilter );
+
+            if( this.dataFilter !== undefined ) {
+				this.parameters.dataFilter = _.extend({}, this.parameters.data, this.dataFilter);
 			}else{
 				this.parameters.dataFilter = this.parameters.data;
 			}
 
-			this.collection.getPage(parseInt(indx), {reset: true, data: this.parameters.dataFilter});
-		}
+            return this.parameters.dataFilter;
+        }
 	});
 
 })(jQuery, this, this.document);
@@ -24120,6 +24130,12 @@ app || (app = {});
 
 			if( typeof window.initComponent.configScrollbar == 'function' && _.has($.fn, 'perfectScrollbar') )
 				window.initComponent.configScrollbar();
+
+			if( typeof window.initComponent.configInputMask == 'function' && _.has($.fn, 'inputmask') )
+				window.initComponent.configInputMask();
+
+			if( typeof window.initComponent.datepickerTrigger == 'function' && _.has($.fn, 'datetimepicker') )
+				window.initComponent.datepickerTrigger();
 
 			if( typeof window.initComponent.initConfigForm == 'function' )
 				window.initComponent.initConfigForm();
@@ -42634,8 +42650,6 @@ app || (app = {});
 			attributes.tab = this.parameters.tab;
 			attributes.action = this.parameters.action;
 
-			// console.log( 'render base view::', attributes, this.marketPlaceList );
-
 			this.$el.html( this.template(attributes) );
 
 			$( window ).off("scroll");
@@ -42802,7 +42816,7 @@ app || (app = {});
 					dataFilter: this.parameters.dataFilter
 			   }
 			});
-			// this.marketplaceBrowseListView.render();
+			this.marketplaceBrowseListView.render();
 			this.marketplaceBrowseListView.trigger('getdata');
 		},
 
@@ -42914,8 +42928,9 @@ app || (app = {});
 		*/
 		initialize : function(opts) {
 			// extends parameters
-			if( opts !== undefined && _.isObject(opts.parameters) )
-				this.parameters = $.extend({}, this.parameters, opts.parameters);
+			if( opts !== undefined && _.isObject(opts.parameters) ){
+                this.parameters = $.extend({}, this.parameters, opts.parameters);
+            }
 
 			//Init Attributes
 			this.$blockFiltersMenu = $('#side-menu-filter');
@@ -42940,17 +42955,22 @@ app || (app = {});
 								'myFavorites': 'favoritos'
 							};
 
+                            _this.parameters.dataFilter['orderBy'] && (newDataFilter['orderBy'] = _this.parameters.dataFilter['orderBy']);
+
 							var parameters = newDataFilter;
-							if(routeTab[_this.parameters.tab]) _.extend( parameters, {tab:routeTab[_this.parameters.tab]} );
+							if(routeTab[_this.parameters.tab]){
+                                _.extend( parameters, {tab:routeTab[_this.parameters.tab]} );
+                            }
 
 							// navigate to route
-							app.AppRouter.navigate( Route.route(routePath[_this.parameters.tab], parameters), {trigger: false, replace: true} );
+							app.AppRouter.navigate( Route.route(routePath[_this.parameters.tab], _.omit(parameters, function(value, key, object) {
+                                return _.isEmpty(value);
+                            })), {trigger: false, replace: true} );
 
 							// filter new data
 							_this.trigger('getdata', _.extend({
 								type: _this.parameters.dataFilter['type'],
-								v: _this.parameters.dataFilter['v'],
-								orderBy: _this.parameters.dataFilter['orderBy'] || ''
+								v: _this.parameters.dataFilter['v']
 							}, newDataFilter), true);
 						},
 						'dataFilter': _.extend({}, delete _.clone(_this.parameters.dataFilter).type )
@@ -42964,8 +42984,7 @@ app || (app = {});
 			this.listenTo( this.collection, 'reset', this.addAll );
 			this.listenTo( this.collection, 'request', this.loadSpinner);
 			this.listenTo( this.collection, 'sync', this.responseServer);
-			// this.listenTo( this.collection, 'pageable:state:change', this.resultCount );
-			this.on('getdata', this.getFirstData);
+			this.on('getdata', this.getData);
 		},
 
 		/*
@@ -42986,15 +43005,19 @@ app || (app = {});
 			this.$noResults = this.$('.no-results-filter');
 			this.$wrapPagination = this.$('.wrap-pagination');
 
+            var queryParams =  _.omit(this.parameters.dataFilter, function(value, key, object) {
+                return _.isEmpty(value) || _.contains(['type', 'v', 'tab'], key);
+            });
+
 			// set paginations
 			this.$wrapPagination.each(function(index, el) {
-
 				var pagination = new app.Paginator({
 					className: 'right pagination tablet-text-right',
-					collection: _this.collection,
+					collection: this.collection,
 					parameters: {
 						'nameForm': '#form-filters-marketplace',
-						'data': _this.parameters.dataFilter
+						'data': this.parameters.dataFilter,
+                        'queryParams': queryParams
 					}
 				});
 				$(el).html( pagination.render().el );
@@ -43005,25 +43028,39 @@ app || (app = {});
 			$('select').material_select();
 		},
 
-		/**
-		* get reset data
-		* @param dataFilter Object
-		* @param replace Boolean
-		*/
-		getFirstData: function  (dataFilter, replace) {
+        /**
+        * get reset data
+        * @param dataFilter Object
+        * @param replace Boolean
+        */
+        getData: function  (dataFilter, replace) {
+            dataFilter || (dataFilter = {});
+            replace || (replace = false);
 
-			dataFilter || (dataFilter = {});
-			replace || (replace = false);
+            // if data replaced to override dataFilter
+            if(replace) {
+                _.extend(this.parameters.dataFilter, _.omit(this.parameters.dataFilter, function (value, key, object) {
+                    if( !_.findKey(dataFilter, key) ) {
+                        delete object[key];
+                    }
+                    return !_.findKey(dataFilter, key);
+                }), dataFilter);
+            }else{
+                _.extend(this.parameters.dataFilter, dataFilter);
+            }
 
-			if(replace) {
-				this.parameters.dataFilter = dataFilter;
-			}else{
-				_.extend( this.parameters.dataFilter, dataFilter );
-			}
+            var passedPage = parseInt(this.parameters.dataFilter.page),
+                firstPage = this.collection.state.firstPage,
+                pageSize = this.collection.state.pageSize;
 
-			this.collection.getFirstPage( {reset:true, data:_.clone(this.parameters.dataFilter)} );
-			this.pageOld = this.collection.state.currentPage;
-		},
+            // Calculate passed page from query params
+            passedPage = !_.isNaN(passedPage) ? (firstPage && passedPage) || passedPage - 1 : firstPage;
+
+            this.collection.getPage(passedPage, {
+                reset: true,
+                data: _.clone(this.parameters.dataFilter)
+            });
+        },
 
 		/**
 		* Render view comment by model
@@ -47527,7 +47564,8 @@ app || (app = {});
 			'click #add-agreement-workteam': 'onAddWorkteam',
             'submit #form-create-sale-agreement': 'onStore',
 			'click #send-agreement-confirm': 'onSendToConfirm',
-			'click #confirm-sale-agreement': 'onConfirm'
+			'click #confirm-sale-agreement': 'onConfirm',
+            'change #fecha_inicial_actividad_acuerdo': 'onDate'
         },
         parameters: {
            sale: null,
@@ -47693,7 +47731,6 @@ app || (app = {});
 		* fires libraries js
 		*/
 		ready: function () {
-
 			var _this = this;
 
 			// trigger libraries
@@ -48070,7 +48107,19 @@ app || (app = {});
             });
 
             this.acceptConfirm.render();
-		}
+		},
+
+        onDate: function (e) {
+            e.preventDefault();
+            var initDate = $(e.target).val();
+
+            $('#fecha_final_actividad_acuerdo').datetimepicker({
+                startDate: initDate,
+                minDate: initDate,
+                format: 'Y-m-d',
+                value: initDate
+            });
+        }
 	});
 
 })(jQuery, this, this.document)
@@ -50961,7 +51010,6 @@ app || (app = {});
 
 			// detele empty params
 			_.each(_this.parameters.dataFilter, function (value, key) {
-
 				if( value == '' || value === null || value === undefined ) {
 					delete _this.parameters.dataFilter[key];
 				}
@@ -51006,11 +51054,11 @@ app || (app = {});
 		*/
 		resetFields: function (parentForm) {
 			// reset inputs
-			$(document).foundation('abide', 'reset', parentForm);
-			var $resetedInputs = $(':input', parentForm).not(':button, :submit, :reset, :hidden, :checkbox, :radio, .select-dropdown').val('').removeAttr(Foundation.libs.abide.invalid_attr);
+			var $resetedInputs = $(':input', parentForm)
+                .not(':button, :submit, :reset, :hidden, :checkbox, :radio, .select-dropdown')
+                .val('').removeAttr(Foundation.libs.abide.invalid_attr);
 
-			// reset selects
-			parentForm[0].reset();
+            $(document).foundation('abide', 'reset', parentForm);
 			$(parentForm).find('select').val('').trigger('change.select2')
 										// .prop('selectedIndex', 0)
 										// .material_select();
@@ -58693,7 +58741,7 @@ app || (app = {});
             'marketplace/ventas/acuerdo/:agreement/edit': 'getMarketPlaceSaleAgrement',
             'marketplace/ventas/acuerdo/create/:sale': 'getMarketPlaceAgreement',
             'marketplace/ventas/create': 'getMarketPlaceSeller',
-            'marketplace/ventas': 'getMarketPlaceSale',
+            'marketplace/ventas(?*queryString)': 'getMarketPlaceSale',
             'marketplace/misproductos(/)(?*queryString)': 'getMarketPlaceMyProducts',
             'marketplace/favoritos(/)(?*queryString)': 'getMarketPlaceMyFavorites',
             'marketplace/:tab/evaluacion/:evaluacion': 'getPurchaseEvaluation',
@@ -59561,13 +59609,13 @@ app || (app = {});
         /**
         * show Sales form product marketplace
         */
-        getMarketPlaceSale: function () {
-
-            var parameters = {
-                tab: 'mySales',
-                action: '',
-                dataFilter: {}
-            };
+        getMarketPlaceSale: function (queryString) {
+            var queries = this.parseQueryString(queryString),
+                parameters = {
+                    tab: 'mySales',
+                    action: '',
+                    dataFilter: _.extend({}, queries)
+                };
 
             // Render view marketplace base
             this.baseMarketPlaceView.parameters = parameters;
@@ -59578,13 +59626,12 @@ app || (app = {});
         * get my marketplace products
         */
         getMarketPlaceMyProducts: function (queryString) {
-            var queries = this.parseQueryString(queryString);
-
-            var parameters = {
-                tab: 'myProducts',
-                action: '',
-                dataFilter: _.extend({type:'owner',v:'list'}, queries)
-            };
+            var queries = this.parseQueryString(queryString),
+                parameters = {
+                    tab: 'myProducts',
+                    action: '',
+                    dataFilter: _.extend({type:'owner',v:'list'}, queries)
+                };
 
             // Render view marketplace base
             this.baseMarketPlaceView.parameters = parameters;
@@ -62013,15 +62060,16 @@ var app = app || {};
                         }
                     },
                     onUnMask: function (maskedValue, unmaskedValue, opts) {
-                        if (unmaskedValue === "" && opts.nullable === true) {
+                        if (unmaskedValue === '' && opts.nullable === true) {
                             return unmaskedValue;
                         }
 
                         var processValue = maskedValue.replace(opts.prefix, "");
                         processValue = processValue.replace(opts.suffix, "");
                         processValue = processValue.replace(new RegExp(Inputmask.escapeRegex(opts.groupSeparator), "g"), "");
-                        if (opts.radixPoint !== "" && processValue.indexOf(opts.radixPoint) !== -1)
+                        if (opts.radixPoint !== "" && processValue.indexOf(opts.radixPoint) !== -1) {
                             processValue = processValue.replace(Inputmask.escapeRegex.call(this, opts.radixPoint), ".");
+                        }
 
                         return processValue;
                     }

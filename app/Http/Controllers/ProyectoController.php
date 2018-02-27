@@ -77,6 +77,19 @@ class ProyectoController extends Controller {
 	        		if(Input::has('identificacion_usuario') && Input::get('identificacion_usuario')!=0){
 	        			$user->identificacion_usuario = Input::get('identificacion_usuario');
 	        		}
+
+					if( Input::has('pagina_web_usuario') && Input::get('pagina_web_usuario') != 0 ){
+						$user->pagina_web_usuario = Input::get('pagina_web_usuario');
+					}
+
+					if(Input::has('telefono_usuario') && Input::get('telefono_usuario') != 0 ){
+						$user->telefono_usuario = Input::get('telefono_usuario');
+					}
+
+		   			if(Input::has('fecha_nacimiento_usuario') && Input::get('fecha_nacimiento_usuario')!=0){
+	        			$user->fecha_nacimiento_usuario = Input::get('fecha_nacimiento_usuario');
+	        		}
+
 		   			$user->save();
 
 		   			//user Institution
@@ -87,7 +100,6 @@ class ProyectoController extends Controller {
 					$userInstitution->fecha_registro_usuario = date('Y-m-d');
 		   			$userInstitution->hora_registro_usuario = date('H:i:s');
 					$userInstitution->codigo_rol = Rol::getRole('user');
-
 		   			$userInstitution->save();
 
 					// Entity

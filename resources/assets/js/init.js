@@ -1855,15 +1855,16 @@ var app = app || {};
                         }
                     },
                     onUnMask: function (maskedValue, unmaskedValue, opts) {
-                        if (unmaskedValue === "" && opts.nullable === true) {
+                        if (unmaskedValue === '' && opts.nullable === true) {
                             return unmaskedValue;
                         }
 
                         var processValue = maskedValue.replace(opts.prefix, "");
                         processValue = processValue.replace(opts.suffix, "");
                         processValue = processValue.replace(new RegExp(Inputmask.escapeRegex(opts.groupSeparator), "g"), "");
-                        if (opts.radixPoint !== "" && processValue.indexOf(opts.radixPoint) !== -1)
+                        if (opts.radixPoint !== "" && processValue.indexOf(opts.radixPoint) !== -1) {
                             processValue = processValue.replace(Inputmask.escapeRegex.call(this, opts.radixPoint), ".");
+                        }
 
                         return processValue;
                     }

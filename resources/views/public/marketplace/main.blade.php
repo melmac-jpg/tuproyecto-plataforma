@@ -321,9 +321,10 @@
 					</li>
 				</ul>
 			</li>
-			<li class="has-image no-wrap">
+			<!-- <li class="has-image no-wrap">
 				<div class="wrap-result-count">{{-- Render browse result count template --}}</div>
-			</li>
+			</li> -->
+
 			<li class="text-right">
 				<ul class="inline-list-items">
 					<li>
@@ -341,6 +342,17 @@
 				</ul>
 			</li>
 		</ul>
+		<ul class="inline-list-grid no-bullet align-center">
+			<li>
+				<div class="wrap-result-count">{{-- Render browse result count template --}}</div>
+			</li>
+			<li>
+				<div class="wrap-pagination">
+					{{-- Render Pagination--}}
+				</div>
+			</li>
+		</ul>
+		<hr class="h-hollow-bottom">
 		<div id="content-marketplace-list" class="content-browse-list content-data-list h-hollow-bottom">
 			@include('public.noresults')
 			<ul id='marketplace-product-list' class="mobile-block-grid-1 small-block-grid-<%- dataFilter.v =='grid' ? '2' : 1 %> medium-block-grid-<%- dataFilter.v =='grid' ? '3' : 1 %> xxlarge-block-grid-<%- dataFilter.v =='grid' ? '4' : 1 %> browse-list-mask browse-list-marketplaces responsive-browse adaptive-images">

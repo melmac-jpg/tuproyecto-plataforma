@@ -164,7 +164,6 @@ app || (app = {});
 
 			// detele empty params
 			_.each(_this.parameters.dataFilter, function (value, key) {
-
 				if( value == '' || value === null || value === undefined ) {
 					delete _this.parameters.dataFilter[key];
 				}
@@ -209,11 +208,11 @@ app || (app = {});
 		*/
 		resetFields: function (parentForm) {
 			// reset inputs
-			$(document).foundation('abide', 'reset', parentForm);
-			var $resetedInputs = $(':input', parentForm).not(':button, :submit, :reset, :hidden, :checkbox, :radio, .select-dropdown').val('').removeAttr(Foundation.libs.abide.invalid_attr);
+			var $resetedInputs = $(':input', parentForm)
+                .not(':button, :submit, :reset, :hidden, :checkbox, :radio, .select-dropdown')
+                .val('').removeAttr(Foundation.libs.abide.invalid_attr);
 
-			// reset selects
-			parentForm[0].reset();
+            $(document).foundation('abide', 'reset', parentForm);
 			$(parentForm).find('select').val('').trigger('change.select2')
 										// .prop('selectedIndex', 0)
 										// .material_select();
