@@ -83,7 +83,7 @@
 				<div class="medium-12 columns">
 					<div class="terpel-dfc-program-head-box text-center">
 						<h1 class="title-section-land">CONVOCATORIA DISEÑA EL CAMBIO 2018</h1>
-						<p class="designforchange-program-dates">Fecha de inicio: <span>02 de marzo</span> - Fecha de cierre: <span>05 de octubre</span></p>
+						<p class="designforchange-program-dates">Fecha de inicio: <span>05 de marzo</span> - Fecha de cierre: <span>05 de octubre</span></p>
 						<p class="designforchange-program-text">Invitamos a estudiantes y profesores a compartir su experiencia de diseñar el cambio en su institución, barrio, vereda o ciudad. <span>Participa siguiendo estos 3 pasos:</span></p>
 					</div>
 				</div>
@@ -109,7 +109,7 @@
 							</li>
 							<li>
 								<div class="designforchange-steps-text-box">
-									<span class="dfc-steps-text step-2">Haz clic en el botón <span>"Participa"</span></span>
+									<span class="dfc-steps-text step-2">Haz clic en el botón <span>"Postula tu proyecto"</span></span>
 								</div>
 							</li>
 						</ul>
@@ -174,7 +174,7 @@
 								<h4 class="designforchange-stages-head-title stage-2">Imagina</h4>
 								<p class="designforchange-stages-subtitle">Sueña con un futuro mejor para ti y tu comunidad</p>
 								<p class="designforchange-stages-text">Usa el poder más grande que tienes, deja volar tu imaginación.</p>
-								<a href="http://disenaelcambio.fundacionterpel.org/blog/general/imagina " class="designforchange-stages-link text-left stage2-link">Ver más</a>
+								<a href="http://disenaelcambio.fundacionterpel.org/blog/general/imagina " class="designforchange-stages-link text-left stage2-link">Ver video</a>
 							</div>
 						</li>
 					</ul>

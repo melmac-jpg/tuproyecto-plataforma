@@ -41,7 +41,7 @@
 
 		.dfc-colombia-stats-boxes {
 			text-align: center;
-			padding-top: 78px;
+			padding-top: rem-calc(90);
 
 			@media #{$mobile-only}, #{$small-only}, #{$tablet-only} {
 				margin-bottom: 30px;
