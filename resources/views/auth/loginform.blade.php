@@ -62,31 +62,31 @@
 				</div>
 				<div class="row">
 					<div class="small-12 columns">
-						{!! Form::submit(Lang::get('app.login'), ['class' => 'button xmedium sky-blue expand btn-lowerc btn-shadow radius']) !!}
+						{!! Form::submit(trans('app.login'), ['class' => 'button xmedium sky-blue expand btn-lowerc btn-shadow radius']) !!}
 					</div>
 				</div>
 
 
 				<div class="row">
 					<div class="small-12 columns text-center">
-						{!! link_to('password/email', Lang::get('user.forgot.password'), array(
+						{!! link_to('password/email', trans('user.forgot.password'), array(
 							'class' => 'text-sm sky-blue-text lighter-text'
 						)) !!}
 					</div>
 				</div>
 
 				@if (count($errors) > 0)
-				<br>
-				<div class="row">
-					<div class="small-12 columns">
-						<div data-alert class="notice-box-tp alert">
-							<i class="icon-alert"></i>
-							@foreach ($errors->all() as $error)
-								<span>{!! $error !!}</span>
-							@endforeach
+					<br>
+					<div class="row">
+						<div class="small-12 columns">
+							<div data-alert class="notice-box-tp alert">
+								<i class="icon-alert"></i>
+								@foreach ($errors->all() as $error)
+									<span>{!! $error !!}</span>
+								@endforeach
+							</div>
 						</div>
 					</div>
-				</div>
 				@endif
 			{!! Form::close() !!}
 		</div>

@@ -18,7 +18,7 @@ return [
     'mail.network.user.body' => ', quiere conectarse contigo.',
     'contact.remove.confirm' => '¿Estas seguro de eliminarlo de tu red?',
     
-    'forgot.password' => 'Olvidaste tu contraseña?',
+    'forgot.password' => '¿Olvidaste tu contraseña?',
 
     'cancel.account.confirm' => 'Recuerda: Una vez cancelada la cuenta no la puedes recuperar.',
 

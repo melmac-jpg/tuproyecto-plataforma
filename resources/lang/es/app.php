@@ -28,8 +28,6 @@ return [
     'valid.terms' => 'Para poder utilizar nuestros servicios, debes aceptar las condiciones del servicio de :institution',
     'valid.login' => 'Usuario o contraseña no coinciden.<br/>Por favor, asegúrate de que el bloqueo de mayúsculas no está activado e inténtalo de nuevo.<br/>¿Olvidaste tu contraseña? <a href="password/email">Solicita una nueva</a>.',
     'valid.institution' => 'Tu cuenta ya ha sido creada pero requiere autorización por parte de la institución. Te informaremos por correo electrónico a la mayor brevedad posible.',
-    'error.userinstitution' => 'Hay un problema con tu usuario, por favor comunícate con <a href="mailto:soporte@tuproyecto.co">soporte@tuproyecto.co</a> para validarlo.',
-    'error.user.locked' => 'Tu usuario se encuentra <b>inactivo</b> o <b>bloqueado</b>, para gestionar la activación comunícate con <a href="mailto:soporte@tuproyecto.co">soporte@tuproyecto.co</a>.',
 
    	'noresults' => 'No hay ningún resultado que coincida con tu búsqueda.',
    	'flashplayer.requiere' => 'Necesitas Flash Player 8+ y JavaScript para ver este video.',

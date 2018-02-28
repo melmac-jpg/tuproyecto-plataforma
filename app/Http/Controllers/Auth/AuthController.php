@@ -9,6 +9,8 @@ use Illuminate\Foundation\Auth\ThrottlesLogins;
 use Illuminate\Foundation\Auth\AuthenticatesAndRegistersUsers;
 use Illuminate\Http\Request;
 
+use App\UsuarioInstitucion, App\Usuario, App\Estado, App\RegistroSesion;
+
 use Auth;
 
 class AuthController extends Controller
@@ -28,9 +30,10 @@ class AuthController extends Controller
 
     protected $username = 'correo_electronico';
 
-    protected $redirectPath = '/';
-
     protected $loginPath = 'login';
+   
+    protected $maxLoginAttempts = 3;
+   
     /**
      * Create a new authentication controller instance.
      *
@@ -53,6 +56,16 @@ class AuthController extends Controller
             $this->loginUsername() => 'required', 'password' => 'required',
         ]);
 
+        // Validate user
+        $user = Usuario::getUserMail($request->get( $this->loginUsername() ));
+        if(!$user instanceof Usuario) {
+            return redirect($this->loginPath())
+                ->withInput($request->only($this->loginUsername(), 'remember'))
+                ->withErrors([
+                    $this->loginUsername() => transtp('auth.user')
+                ]);
+        }
+
         // If the class is using the ThrottlesLogins trait, we can automatically throttle
         // the login attempts for this application. We'll key this by the username and
         // the IP address of the client making these requests into this application.
@@ -64,21 +77,44 @@ class AuthController extends Controller
 
         $credentials = $this->getCredentials($request);
 
-        if (Auth::attempt($credentials, $request->has('remember'))) {
-            return $this->handleUserWasAuthenticated($request, $throttles);
-        }
+        $userInstitution = UsuarioInstitucion::getUserInstitution($user->codigo_usuario);
+        if($userInstitution instanceof UsuarioInstitucion) {
 
-        // If the login attempt was unsuccessful we will increment the number of attempts
-        // to login and redirect the user back to the login form. Of course, when this
-        // user surpasses their maximum number of attempts they will get locked out.
-        if ($throttles) {
-            $this->incrementLoginAttempts($request);
-        }
+            // Validate state user
+            if( in_array($userInstitution->codigo_estado, [Estado::getState('locked'), Estado::getState('inactive')]) ) {
+                return redirect($this->loginPath())
+                    ->withInput($request->only($this->loginUsername(), 'remember'))
+                    ->withErrors([
+                        $this->loginUsername() => trans('auth.locked')
+                    ]);
+            }
 
+            if (Auth::attempt($credentials, $request->has('remember'))) {
+                return $this->handleUserWasAuthenticated($request, $throttles);
+            }
+
+            // If the login attempt was unsuccessful we will increment the number of attempts
+            // to login and redirect the user back to the login form. Of course, when this
+            // user surpasses their maximum number of attempts they will get locked out.
+            if ($throttles) {
+                $this->incrementLoginAttempts($request);
+            }
+        }
+                    
         return redirect($this->loginPath())
             ->withInput($request->only($this->loginUsername(), 'remember'))
             ->withErrors([
                 $this->loginUsername() => $this->getFailedLoginMessage(),
             ]);
+    }
+
+    /**
+     * Get the post register / login redirect path.
+     *
+     * @return string
+     */
+    public function redirectPath()
+    {
+        return sprintf('/%s', RegistroSesion::getInstitutionHome());
     }
 }
