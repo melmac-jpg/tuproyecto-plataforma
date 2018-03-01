@@ -59,7 +59,11 @@ return [
 				'industry' => 'Selecciona industria'
 			],
 			'conversations' => 'Conversaciones',
-			'creator' => 'Creador'
+			'creator' => 'Creador',
+			'city' => 'Ciudad',
+			'placeholder' => [
+				'city' => 'Selecciona ciudad'
+			]
 		],
 
 		'company' => [
@@ -182,8 +186,9 @@ return [
 		]
 	],
 
-	// Login
-	'login' => [
-		'valid' => 'Usuario o contraseña no coinciden.<br/>Por favor, asegúrate de que el bloqueo de mayúsculas no está activado e inténtalo de nuevo.<br/>¿Olvidaste tu contraseña? <a href="password/email">Solicita una nueva</a>.'
+	// Auth
+	'auth' => [
+		'user' => 'No existe una cuenta con el correo electrónico asociado.',
+		'password' => 'Usuario o contraseña no coinciden. Por favor, asegúrate de que el bloqueo de mayúsculas no está activado e inténtalo de nuevo.<br/>¿Olvidaste tu contraseña? <a href="password/email">Solicita una nueva</a>.'
 	],
 ];

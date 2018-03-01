@@ -411,6 +411,26 @@ var app = app || {};
                     mask: '9999-19-39',
                     scrollInput: false,
                     maxDate: new Date()
+                },
+                '.dateafterpk': {
+                    timepicker: false,
+                    format: 'Y-m-d',
+                    step: 30,
+                    mask: '9999-19-39',
+                    scrollInput: false,
+                    startDate: new Date(),
+                    allowBlank: true,
+                    maxDate: new Date()
+                },
+                '.datetimeafterpk': {
+                    timepicker: true,
+                    format: 'Y-m-d H:i',
+                    step: 30,
+                    mask: '9999-19-39 29:59',
+                    scrollInput: false,
+                    startDate: new Date(),
+                    allowBlank: true,
+                    minDate: new Date()
                 }
             }
 
@@ -1855,15 +1875,16 @@ var app = app || {};
                         }
                     },
                     onUnMask: function (maskedValue, unmaskedValue, opts) {
-                        if (unmaskedValue === "" && opts.nullable === true) {
+                        if (unmaskedValue === '' && opts.nullable === true) {
                             return unmaskedValue;
                         }
 
                         var processValue = maskedValue.replace(opts.prefix, "");
                         processValue = processValue.replace(opts.suffix, "");
                         processValue = processValue.replace(new RegExp(Inputmask.escapeRegex(opts.groupSeparator), "g"), "");
-                        if (opts.radixPoint !== "" && processValue.indexOf(opts.radixPoint) !== -1)
+                        if (opts.radixPoint !== "" && processValue.indexOf(opts.radixPoint) !== -1) {
                             processValue = processValue.replace(Inputmask.escapeRegex.call(this, opts.radixPoint), ".");
+                        }
 
                         return processValue;
                     }
@@ -2322,7 +2343,8 @@ var app = app || {};
                 'nickname': /^[a-zA-Z0-9_-]{0,15}$/,
                 'singleText': /[^\s](.|[\n\r])*/i,
                 'longText': /[^\s](.[\n\r]*?)*/i,
-                'number_format': /^[-+]?\d+((([,.]{1})\d{3})(\3\d{3})*)*([.,]{1}\d+)?$/
+                'number_format': /^[-+]?\d+((([,.]{1})\d{3})(\3\d{3})*)*([.,]{1}\d+)?$/,
+                'password_valid': /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[$¡!#])([A-Za-z\d$¡!#]){0,128}$/
             },
             validators: {
                 maxLength: function(el, required, parent) {

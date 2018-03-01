@@ -42,22 +42,6 @@
 					@include('public.surveytemplates')
 				@else
 					<div class="inner-signin panel-info">
-
-						{{-- Alerts --}}
-						@if($errors->any())
-							<div data-alert class="alert-box-tp alert" style="display:block">
-								<i class="icon-alert"></i>
-								<span>
-									<ul>
-									@foreach ($errors->all() as $error)
-										<li>{{ $error }}</li>
-									@endforeach
-									</ul>
-								</span>
-								<a href="#" class="close">&times;</a>
-							</div>
-						@endif
-
 						<div class="content-register-inner">
 							<div class="row">
 								<div class="small-12 tablet-11 tablet-centered columns">
@@ -68,9 +52,7 @@
 									</div>
 								</div>
 							</div>
-
 						</div>
-
 					</div>
 				@endif
 			</div>

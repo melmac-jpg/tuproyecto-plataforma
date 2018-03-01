@@ -54,8 +54,10 @@
 						{!! Form::password('password', [
 							'id' => 'password',
 							'class' => 'validate',
-							'required' => 'required'
+							'required' => 'required',
+							'pattern' => 'password_valid'
 						]) !!}
+						<span class="error">La contraseña debe contener al menos una mayúscula (A - Z), una minúscula (a - z), un dígito (0 - 9) y un carácter como: exclamación, (¡!), peso ($) o de almohadilla (#).</span>
 						<label for="password">Contraseña</label>
 					</div>
 				</div>
@@ -78,6 +80,20 @@
 						{!! Form::submit('Registrarse', ['class' => 'button xmedium sky-blue expand btn-lowerc btn-shadow radius']) !!}
 					</div>
 				</div>
+
+				@if (count($errors) > 0)
+					<br>
+					<div class="row">
+						<div class="small-12 columns">
+							<div data-alert class="notice-box-tp alert">
+								<i class="icon-alert"></i>
+								@foreach ($errors->all() as $error)
+									<span>{!! $error !!}</span>
+								@endforeach
+							</div>
+						</div>
+					</div>
+				@endif
 			</div>
 		</div>
 	</div>

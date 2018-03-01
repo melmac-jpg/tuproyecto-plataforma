@@ -63,8 +63,6 @@ app || (app = {});
 			attributes.tab = this.parameters.tab;
 			attributes.action = this.parameters.action;
 
-			// console.log( 'render base view::', attributes, this.marketPlaceList );
-
 			this.$el.html( this.template(attributes) );
 
 			$( window ).off("scroll");
@@ -231,7 +229,7 @@ app || (app = {});
 					dataFilter: this.parameters.dataFilter
 			   }
 			});
-			// this.marketplaceBrowseListView.render();
+			this.marketplaceBrowseListView.render();
 			this.marketplaceBrowseListView.trigger('getdata');
 		},
 

@@ -269,6 +269,10 @@ app || (app = {});
                         window.initComponent.select2Trigger();
                     }
 
+                    if( typeof(window.initComponent.configInputMask) == 'function' && _.has($.fn, 'inputmask') ) {
+                         window.initComponent.configInputMask();
+                    }
+                    
                     if( typeof window.initComponent.initConfigForm == 'function' ) {
                         window.initComponent.initConfigForm();
                     }

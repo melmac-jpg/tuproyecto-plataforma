@@ -136,12 +136,13 @@
 
 		<div class="row">
 			<div class="small-6 columns input-field">
-				<input type="text" name="movil_usuario" id="movil_usuario" value="<%- movil_usuario %>">
-				<label for="movil_usuario">Celular</label>
+				<div><input type="text" name="movil_usuario" id="movil_usuario" value="<%- movil_usuario %>" class="phone-mask-co validate" required></div>
+				<label class="active" for="movil_usuario">Celular</label>
 			</div>
+
 			<div class="small-6 columns input-field">
-				<input type="text" name="telefono_usuario" id="telefono_usuario" value="<%- telefono_usuario %>">
-				<label for="telefono_usuario">Teléfono Fijo</label>
+				<div><input type="text" name="telefono_usuario" id="telefono_usuario" value="<%- telefono_usuario %>" class="phone-mask-co validate"></div>
+				<label class="active" for="telefono_usuario">Teléfono Fijo</label>
 			</div>
 		</div>
 

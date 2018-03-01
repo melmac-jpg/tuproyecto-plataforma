@@ -27,8 +27,9 @@ app || (app = {});
 		*/
 		initialize : function(opts) {
 			// extends parameters
-			if( opts !== undefined && _.isObject(opts.parameters) )
-				this.parameters = $.extend({}, this.parameters, opts.parameters);
+			if( opts !== undefined && _.isObject(opts.parameters) ){
+                this.parameters = $.extend({}, this.parameters, opts.parameters);
+            }
 
 			//Init Attributes
 			this.$blockFiltersMenu = $('#side-menu-filter');
@@ -53,17 +54,22 @@ app || (app = {});
 								'myFavorites': 'favoritos'
 							};
 
+                            _this.parameters.dataFilter['orderBy'] && (newDataFilter['orderBy'] = _this.parameters.dataFilter['orderBy']);
+
 							var parameters = newDataFilter;
-							if(routeTab[_this.parameters.tab]) _.extend( parameters, {tab:routeTab[_this.parameters.tab]} );
+							if(routeTab[_this.parameters.tab]){
+                                _.extend( parameters, {tab:routeTab[_this.parameters.tab]} );
+                            }
 
 							// navigate to route
-							app.AppRouter.navigate( Route.route(routePath[_this.parameters.tab], parameters), {trigger: false, replace: true} );
+							app.AppRouter.navigate( Route.route(routePath[_this.parameters.tab], _.omit(parameters, function(value, key, object) {
+                                return _.isEmpty(value);
+                            })), {trigger: false, replace: true} );
 
 							// filter new data
 							_this.trigger('getdata', _.extend({
 								type: _this.parameters.dataFilter['type'],
-								v: _this.parameters.dataFilter['v'],
-								orderBy: _this.parameters.dataFilter['orderBy'] || ''
+								v: _this.parameters.dataFilter['v']
 							}, newDataFilter), true);
 						},
 						'dataFilter': _.extend({}, delete _.clone(_this.parameters.dataFilter).type )
@@ -77,8 +83,7 @@ app || (app = {});
 			this.listenTo( this.collection, 'reset', this.addAll );
 			this.listenTo( this.collection, 'request', this.loadSpinner);
 			this.listenTo( this.collection, 'sync', this.responseServer);
-			// this.listenTo( this.collection, 'pageable:state:change', this.resultCount );
-			this.on('getdata', this.getFirstData);
+			this.on('getdata', this.getData);
 		},
 
 		/*
@@ -99,15 +104,19 @@ app || (app = {});
 			this.$noResults = this.$('.no-results-filter');
 			this.$wrapPagination = this.$('.wrap-pagination');
 
+            var queryParams =  _.omit(this.parameters.dataFilter, function(value, key, object) {
+                return _.isEmpty(value) || _.contains(['type', 'v', 'tab'], key);
+            });
+
 			// set paginations
 			this.$wrapPagination.each(function(index, el) {
-
 				var pagination = new app.Paginator({
 					className: 'right pagination tablet-text-right',
-					collection: _this.collection,
+					collection: this.collection,
 					parameters: {
 						'nameForm': '#form-filters-marketplace',
-						'data': _this.parameters.dataFilter
+						'data': this.parameters.dataFilter,
+                        'queryParams': queryParams
 					}
 				});
 				$(el).html( pagination.render().el );
@@ -118,25 +127,39 @@ app || (app = {});
 			$('select').material_select();
 		},
 
-		/**
-		* get reset data
-		* @param dataFilter Object
-		* @param replace Boolean
-		*/
-		getFirstData: function  (dataFilter, replace) {
+        /**
+        * get reset data
+        * @param dataFilter Object
+        * @param replace Boolean
+        */
+        getData: function  (dataFilter, replace) {
+            dataFilter || (dataFilter = {});
+            replace || (replace = false);
 
-			dataFilter || (dataFilter = {});
-			replace || (replace = false);
+            // if data replaced to override dataFilter
+            if(replace) {
+                _.extend(this.parameters.dataFilter, _.omit(this.parameters.dataFilter, function (value, key, object) {
+                    if( !_.findKey(dataFilter, key) ) {
+                        delete object[key];
+                    }
+                    return !_.findKey(dataFilter, key);
+                }), dataFilter);
+            }else{
+                _.extend(this.parameters.dataFilter, dataFilter);
+            }
 
-			if(replace) {
-				this.parameters.dataFilter = dataFilter;
-			}else{
-				_.extend( this.parameters.dataFilter, dataFilter );
-			}
+            var passedPage = parseInt(this.parameters.dataFilter.page),
+                firstPage = this.collection.state.firstPage,
+                pageSize = this.collection.state.pageSize;
 
-			this.collection.getFirstPage( {reset:true, data:_.clone(this.parameters.dataFilter)} );
-			this.pageOld = this.collection.state.currentPage;
-		},
+            // Calculate passed page from query params
+            passedPage = !_.isNaN(passedPage) ? (firstPage && passedPage) || passedPage - 1 : firstPage;
+
+            this.collection.getPage(passedPage, {
+                reset: true,
+                data: _.clone(this.parameters.dataFilter)
+            });
+        },
 
 		/**
 		* Render view comment by model
