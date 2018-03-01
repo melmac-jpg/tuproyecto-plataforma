@@ -74,19 +74,21 @@
 						)) !!}
 					</div>
 				</div>
-
 				@if (count($errors) > 0)
-					<br>
-					<div class="row">
-						<div class="small-12 columns">
-							<div data-alert class="notice-box-tp alert">
-								<i class="icon-alert"></i>
+				<br>
+				<div class="row">
+					<div class="small-12 columns">
+						<div data-alert class="notice-box-tp info" style="display:block;">
+							<i class="icon-alert"></i>
+							<ul>
 								@foreach ($errors->all() as $error)
-									<span>{!! $error !!}</span>
+									<li>{!! $error !!}</li>
 								@endforeach
-							</div>
+							</ul>
+							<a href="#" class="close">&times;</a>
 						</div>
 					</div>
+				</div>
 				@endif
 			{!! Form::close() !!}
 		</div>

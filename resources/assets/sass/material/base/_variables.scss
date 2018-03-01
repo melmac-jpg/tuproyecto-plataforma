@@ -40,9 +40,9 @@ $black       : #000000;
 $primary-color: $black !default;
 $secondary-color: #3199D3 !default;//#E1E1E1;
 $alert-color: #F44336; //#EB3F3F;
-$success-color: #5EB741;
-$warning-color: #E2AC00;
-$info-color: #a0d3e8;
+$success-color: #14ce00;
+$warning-color: #EABD00;
+$info-color: #15B7FF;
 
 // these to define default font weights
 // ------------------------------------
@@ -166,6 +166,9 @@ $fontsize-icon-alert: 28px !default;
 $color-icon-alert: #876d00 !default; //#685400
 $bgcolor-icon-alert: $white !default;
 $border-color-alert: $alert-color;
+$border-color-success: $success-color;
+$border-color-warning: $warning-color;
+$border-color-info: $info-color;
 
 // ===========
 // 4. Images

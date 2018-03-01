@@ -1,4 +1,4 @@
-/**
+    /**
 * Init Class
 */
 
@@ -411,6 +411,26 @@ var app = app || {};
                     mask: '9999-19-39',
                     scrollInput: false,
                     maxDate: new Date()
+                },
+                '.dateafterpk': {
+                    timepicker: false,
+                    format: 'Y-m-d',
+                    step: 30,
+                    mask: '9999-19-39',
+                    scrollInput: false,
+                    startDate: new Date(),
+                    allowBlank: true,
+                    maxDate: new Date()
+                },
+                '.datetimeafterpk': {
+                    timepicker: true,
+                    format: 'Y-m-d H:i',
+                    step: 30,
+                    mask: '9999-19-39 29:59',
+                    scrollInput: false,
+                    startDate: new Date(),
+                    allowBlank: true,
+                    minDate: new Date()
                 }
             }
 
@@ -1710,6 +1730,7 @@ var app = app || {};
                                 q: params.term,
                                 page: params.page,
                                 list: $(this).data('list'),
+                                data: $(this).data('param'),
                                 dep: $(this).data('department'),
                                 department: $($(this).data('val')).find(":selected").val()
                             };

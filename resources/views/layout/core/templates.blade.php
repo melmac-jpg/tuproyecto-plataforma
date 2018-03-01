@@ -1422,7 +1422,7 @@
 		<div class="row">
 			<div class="tablet-6 columns input-field">
 				<label for="fecha_nacimiento_usuario">Fecha constitución</label>
-				<input type="text" name="fecha_nacimiento_usuario" id="fecha_nacimiento_usuario" class="datepk validate" required>
+				<input type="text" name="fecha_nacimiento_usuario" id="fecha_nacimiento_usuario" class="dateafterpk validate" required>
 			</div>
 			<div class="tablet-6 columns input-field">
 				<select name="codigo_sector_interes" id="codigo_sector_interes" class="choice-select browser-default" data-placeholder="Seleccione actividad económica" placeholder="Seleccione actividad económica" required>

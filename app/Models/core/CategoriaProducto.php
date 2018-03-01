@@ -29,7 +29,6 @@ class CategoriaProducto extends Model {
 		$query->orderby('nombre_categoria_producto','asc');
 		$categories = $query->get();
 
-
 		if(Auth::check() && RegistroSesion::institution()->validacion_categorias_marketplace && $validacion_categorias_marketplace) {
 			$categories_marketplace = TipoPago::getCategoriasMarketplace();
 			$categories = $categories->filter(function ($value) use ($categories_marketplace) {
