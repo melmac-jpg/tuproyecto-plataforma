@@ -123,6 +123,12 @@
                 'external': 2
             },
 
+            getRole: {
+				'admin': 2,
+                'mentor': 7,
+                'seller': 14
+            },
+
             orientationProgram: {
                 'entity': 1,
                 'user': 2
