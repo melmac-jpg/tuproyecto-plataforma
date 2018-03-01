@@ -12,7 +12,7 @@ class Terpel
 {
 	public static $register = 31;
 
-	public static $challenge = 63;
+	public static $challenge = 75;
 
     public static function getClassEntrepreneurship($class) {
         switch ($class) :
@@ -41,9 +41,9 @@ class Terpel
 		}
 
 		// Valid survey
-		if(isset($request['pregunta_1888'])) {
-			$answer = RespuestaEncuesta::where('codigo_pregunta_encuesta', 1888)
-				->where('texto_respuesta_encuesta', $request['pregunta_1888'])
+		if(isset($request['pregunta_2152'])) {
+			$answer = RespuestaEncuesta::where('codigo_pregunta_encuesta', 2152)
+				->where('texto_respuesta_encuesta', $request['pregunta_2152'])
 				->where('codigo_usuario_encuesta', '!=', $userSurvey->codigo_usuario_encuesta)
 				->first();
 			if($answer instanceof RespuestaEncuesta) {
@@ -60,7 +60,7 @@ class Terpel
 			$query->join('core.pregunta_encuesta', 'opcion_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
 			$query->where('pregunta_encuesta.codigo_estado', Estado::getState('active'));
 			$query->where('pregunta_encuesta.codigo_encuesta', $userSurvey->codigo_encuesta);
-			$query->where('pregunta_encuesta.codigo_grupo_pregunta_encuesta', 127);
+			$query->where('pregunta_encuesta.codigo_grupo_pregunta_encuesta', 177);
 			$thematics = $query->get();
 
 			$ctrThematics = 0;
@@ -68,20 +68,50 @@ class Terpel
 				if(isset($request["pregunta_{$thematic->codigo_pregunta_encuesta}_opcion_{$thematic->codigo_opcion_encuesta}"])) {
 					$ctrThematics ++;
 				}
-			}
+			}			
 
 			if($ctrThematics == 0) {
 				$response->success = false;
 				$response->data = "Seleccione una temática y/o subtemática abordar por el proyecto.";
 				return $response;
 			}
+
 			if($ctrThematics > 1) {
 				$response->success = false;
 				$response->data = "No puede seleccionar más de una temática y/o subtemática abordar por el proyecto, por favor seleccione únicamente la principal.";
 				return $response;
+			}			
+
+			RespuestaEncuesta::where('codigo_usuario_encuesta', $userSurvey->codigo_usuario_encuesta)->whereIn('codigo_pregunta_encuesta', [2174,2176,2178,2180,2182,2184,2186,2190,2192])->delete();
+		}
+
+
+		if(isset($request['current_page']) && $request['current_page'] == 5) {
+			// Validar maximo 9 y minimo 1 ambito de cambio
+
+			$query_spheres = OpcionPreguntaEncuesta::query();
+			$query_spheres->select('opcion_encuesta.codigo_pregunta_encuesta', 'codigo_opcion_encuesta', 'texto_opcion_encuesta');
+			$query_spheres->join('core.pregunta_encuesta', 'opcion_encuesta.codigo_pregunta_encuesta', '=', 'pregunta_encuesta.codigo_pregunta_encuesta');
+			$query_spheres->where('pregunta_encuesta.codigo_estado', Estado::getState('active'));
+			$query_spheres->where('pregunta_encuesta.codigo_encuesta', $userSurvey->codigo_encuesta);
+			$query_spheres->where('pregunta_encuesta.codigo_grupo_pregunta_encuesta', 175);
+			$spheres = $query_spheres->get();
+
+			$ctrSpheres = 0;
+
+			foreach ($spheres as $sphere) {
+				if(isset($request["pregunta_{$sphere->codigo_pregunta_encuesta}_opcion_{$sphere->codigo_opcion_encuesta}"])) {
+					$ctrSpheres ++;
+				}
+			}			
+
+			if($ctrSpheres != 9) {
+				$response->success = false;
+				$response->data = "Debe seleccionar 3 opciones en cada ámbito.";
+				return $response;
 			}
 
-			RespuestaEncuesta::where('codigo_usuario_encuesta', $userSurvey->codigo_usuario_encuesta)->whereIn('codigo_pregunta_encuesta', [1800,1801,1802,1803,1804,1805,1806,1807,1808])->delete();
+			RespuestaEncuesta::where('codigo_usuario_encuesta', $userSurvey->codigo_usuario_encuesta)->whereIn('codigo_pregunta_encuesta', [2213,2224,2235])->delete();
 		}
 		return $response;
 	}
@@ -91,12 +121,12 @@ class Terpel
 		$query = RespuestaEncuesta::query();
 		$query->join('core.pregunta_encuesta', 'pregunta_encuesta.codigo_pregunta_encuesta', '=', 'respuesta_encuesta.codigo_pregunta_encuesta');
 		$query->where('respuesta_encuesta.codigo_usuario_encuesta', $userSurvey->codigo_usuario_encuesta);
-		$query->whereIn('respuesta_encuesta.codigo_pregunta_encuesta', [1887,1816,1817,1818,1819,1822,1874,1860]);
+		$query->whereIn('respuesta_encuesta.codigo_pregunta_encuesta', [2151, 2197,2198,2199,2205,2248, 2201, 2205]);
 		$query->orderBy('respuesta_encuesta.codigo_respuesta_encuesta', 'asc');
 		$answers = $query->get();
 
 		// Institucion
-		$institution = $answers->where('codigo_pregunta_encuesta', 1887)->first();
+		$institution = $answers->where('codigo_pregunta_encuesta', 2151)->first();
 		if(!is_null($institution) && $institution instanceof RespuestaEncuesta) {
 			$user->cargo_entidad = $institution->texto_respuesta_encuesta;
 		}
@@ -105,7 +135,7 @@ class Terpel
 		$html = '<dl>';
 		foreach ($answers as $answer)
 		{
-			if(!in_array($answer->codigo_pregunta_encuesta, [1887])) {
+			if(!in_array($answer->codigo_pregunta_encuesta, [2151])) {
 				$html.= "<dt>{$answer->texto_pregunta_encuesta}</dt>";
 				$html.= "<dd>{$answer->texto_respuesta_encuesta}</dd>";
 			}

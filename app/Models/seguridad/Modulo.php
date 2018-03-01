@@ -35,6 +35,7 @@ class Modulo extends Model {
 		    case 'calls': return 26;
 		    case 'register': return 29;
 		    case 'agreements': return 52;
+		    case 'phases': return 53;
 			default: return 'Not module identified';
 		endswitch;
     }
