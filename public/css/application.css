@@ -8634,8 +8634,8 @@ select {
     border-radius: 1000px; }
   /* line 120, ../../resources/assets/libs/foundation/scss/foundation/components/_alert-boxes.scss */
   .alert-box.success, .accordion-theme-alt .alert-box.state-attached-theme.secondary:hover, .accordion-theme-alt .alert-box.state-attached-theme.gray-light:hover {
-    background-color: #5EB741;
-    border-color: #55a53b;
+    background-color: #14ce00;
+    border-color: #12b900;
     color: #876d00; }
   /* line 121, ../../resources/assets/libs/foundation/scss/foundation/components/_alert-boxes.scss */
   .alert-box.alert {
@@ -8649,14 +8649,14 @@ select {
     color: #876d00; }
   /* line 123, ../../resources/assets/libs/foundation/scss/foundation/components/_alert-boxes.scss */
   .alert-box.warning {
-    background-color: #E2AC00;
-    border-color: #cb9b00;
+    background-color: #EABD00;
+    border-color: #d3aa00;
     color: #876d00; }
   /* line 124, ../../resources/assets/libs/foundation/scss/foundation/components/_alert-boxes.scss */
   .alert-box.info {
-    background-color: #a0d3e8;
-    border-color: #80c4e0;
-    color: #174d6b; }
+    background-color: #15B7FF;
+    border-color: #00acf8;
+    color: #876d00; }
   /* line 125, ../../resources/assets/libs/foundation/scss/foundation/components/_alert-boxes.scss */
   .alert-box.alert-close {
     opacity: 0; }
@@ -10781,11 +10781,11 @@ kbd {
     color: #FFFFFF; }
   /* line 100, ../../resources/assets/libs/foundation/scss/foundation/components/_labels.scss */
   .label.warning {
-    background-color: #E2AC00;
+    background-color: #EABD00;
     color: #FFFFFF; }
   /* line 101, ../../resources/assets/libs/foundation/scss/foundation/components/_labels.scss */
   .label.success, .accordion-theme-alt .label.state-attached-theme.secondary:hover, .accordion-theme-alt .label.state-attached-theme.gray-light:hover {
-    background-color: #5EB741;
+    background-color: #14ce00;
     color: #FFFFFF; }
   /* line 102, ../../resources/assets/libs/foundation/scss/foundation/components/_labels.scss */
   .label.secondary {
@@ -10793,8 +10793,8 @@ kbd {
     color: #FFFFFF; }
   /* line 103, ../../resources/assets/libs/foundation/scss/foundation/components/_labels.scss */
   .label.info {
-    background-color: #a0d3e8;
-    color: #444444; }
+    background-color: #15B7FF;
+    color: #FFFFFF; }
 
 /* line 18, ../../resources/assets/libs/foundation/scss/foundation/components/_magellan.scss */
 [data-magellan-expedition], [data-magellan-expedition-clone] {
@@ -11231,7 +11231,7 @@ kbd {
       width: 0%; }
     /* line 67, ../../resources/assets/libs/foundation/scss/foundation/components/_progress-bars.scss */
     .progress .meter.success, .progress .accordion-theme-alt .meter.state-attached-theme.secondary:hover, .accordion-theme-alt .progress .meter.state-attached-theme.secondary:hover, .progress .accordion-theme-alt .meter.state-attached-theme.gray-light:hover, .accordion-theme-alt .progress .meter.state-attached-theme.gray-light:hover {
-      background: #5EB741;
+      background: #14ce00;
       display: block;
       height: 100%;
       float: left;
@@ -11252,7 +11252,7 @@ kbd {
     width: 0%; }
   /* line 71, ../../resources/assets/libs/foundation/scss/foundation/components/_progress-bars.scss */
   .progress.success .meter, .accordion-theme-alt .progress.state-attached-theme.secondary:hover .meter, .accordion-theme-alt .progress.state-attached-theme.gray-light:hover .meter {
-    background: #5EB741;
+    background: #14ce00;
     display: block;
     height: 100%;
     float: left;
@@ -12375,12 +12375,12 @@ meta.foundation-mq-topbar {
           color: #FFFFFF; }
       /* line 353, ../../resources/assets/libs/foundation/scss/foundation/components/_top-bar.scss */
       .top-bar-section ul li > a.button.success, .top-bar-section ul .accordion-theme-alt li > a.button.state-attached-theme.secondary:hover, .accordion-theme-alt .top-bar-section ul li > a.button.state-attached-theme.secondary:hover, .top-bar-section ul .accordion-theme-alt li > a.button.state-attached-theme.gray-light:hover, .accordion-theme-alt .top-bar-section ul li > a.button.state-attached-theme.gray-light:hover, .top-bar-section ul .discussion-post-box .post-content-box .text-description-post li > a.button.success, .top-bar-section ul .accordion-theme-alt .discussion-post-box .post-content-box .text-description-post li > a.button.state-attached-theme.secondary:hover, .top-bar-section ul .accordion-theme-alt .discussion-post-box .post-content-box .text-description-post li > a.button.state-attached-theme.gray-light:hover, .top-bar-section ul .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment li > a.button.success, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .top-bar-section ul li > a.button.success, .top-bar-section ul .accordion-theme-alt .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment li > a.button.state-attached-theme.secondary:hover, .top-bar-section ul .accordion-theme-alt .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment li > a.button.state-attached-theme.gray-light:hover {
-        background-color: #5EB741;
-        border-color: #5eb741;
+        background-color: #14ce00;
+        border-color: #14ce00;
         color: #FFFFFF; }
         /* line 163, ../../resources/assets/libs/foundation/scss/foundation/components/_buttons.scss */
         .top-bar-section ul li > a.button.success:hover, .top-bar-section ul .accordion-theme-alt li > a.button.state-attached-theme.secondary:hover, .accordion-theme-alt .top-bar-section ul li > a.button.state-attached-theme.secondary:hover, .top-bar-section ul .accordion-theme-alt li > a.button.state-attached-theme.gray-light:hover, .accordion-theme-alt .top-bar-section ul li > a.button.state-attached-theme.gray-light:hover, .top-bar-section ul .discussion-post-box .post-content-box .text-description-post li > a.button.success:hover, .top-bar-section ul .accordion-theme-alt .discussion-post-box .post-content-box .text-description-post li > a.button.state-attached-theme.secondary:hover, .top-bar-section ul .accordion-theme-alt .discussion-post-box .post-content-box .text-description-post li > a.button.state-attached-theme.gray-light:hover, .top-bar-section ul .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment li > a.button.success:hover, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .top-bar-section ul li > a.button.success:hover, .top-bar-section ul .accordion-theme-alt .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment li > a.button.state-attached-theme.secondary:hover, .top-bar-section ul .accordion-theme-alt .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment li > a.button.state-attached-theme.gray-light:hover, .top-bar-section ul li > a.button.success:focus, .top-bar-section ul .accordion-theme-alt li > a.button.state-attached-theme.secondary:focus:hover, .accordion-theme-alt .top-bar-section ul li > a.button.state-attached-theme.secondary:focus:hover, .top-bar-section ul .accordion-theme-alt li > a.button.state-attached-theme.gray-light:focus:hover, .accordion-theme-alt .top-bar-section ul li > a.button.state-attached-theme.gray-light:focus:hover, .top-bar-section ul .discussion-post-box .post-content-box .text-description-post li > a.button.success:focus, .top-bar-section ul .accordion-theme-alt .discussion-post-box .post-content-box .text-description-post li > a.button.state-attached-theme.secondary:focus:hover, .top-bar-section ul .accordion-theme-alt .discussion-post-box .post-content-box .text-description-post li > a.button.state-attached-theme.gray-light:focus:hover, .top-bar-section ul .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment li > a.button.success:focus, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .top-bar-section ul li > a.button.success:focus, .top-bar-section ul .accordion-theme-alt .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment li > a.button.state-attached-theme.secondary:focus:hover, .top-bar-section ul .accordion-theme-alt .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment li > a.button.state-attached-theme.gray-light:focus:hover {
-          background-color: #5eb741; }
+          background-color: #14ce00; }
         /* line 169, ../../resources/assets/libs/foundation/scss/foundation/components/_buttons.scss */
         .top-bar-section ul li > a.button.success:hover, .top-bar-section ul .accordion-theme-alt li > a.button.state-attached-theme.secondary:hover, .accordion-theme-alt .top-bar-section ul li > a.button.state-attached-theme.secondary:hover, .top-bar-section ul .accordion-theme-alt li > a.button.state-attached-theme.gray-light:hover, .accordion-theme-alt .top-bar-section ul li > a.button.state-attached-theme.gray-light:hover, .top-bar-section ul .discussion-post-box .post-content-box .text-description-post li > a.button.success:hover, .top-bar-section ul .accordion-theme-alt .discussion-post-box .post-content-box .text-description-post li > a.button.state-attached-theme.secondary:hover, .top-bar-section ul .accordion-theme-alt .discussion-post-box .post-content-box .text-description-post li > a.button.state-attached-theme.gray-light:hover, .top-bar-section ul .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment li > a.button.success:hover, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .top-bar-section ul li > a.button.success:hover, .top-bar-section ul .accordion-theme-alt .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment li > a.button.state-attached-theme.secondary:hover, .top-bar-section ul .accordion-theme-alt .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment li > a.button.state-attached-theme.gray-light:hover, .top-bar-section ul li > a.button.success:focus, .top-bar-section ul .accordion-theme-alt li > a.button.state-attached-theme.secondary:focus:hover, .accordion-theme-alt .top-bar-section ul li > a.button.state-attached-theme.secondary:focus:hover, .top-bar-section ul .accordion-theme-alt li > a.button.state-attached-theme.gray-light:focus:hover, .accordion-theme-alt .top-bar-section ul li > a.button.state-attached-theme.gray-light:focus:hover, .top-bar-section ul .discussion-post-box .post-content-box .text-description-post li > a.button.success:focus, .top-bar-section ul .accordion-theme-alt .discussion-post-box .post-content-box .text-description-post li > a.button.state-attached-theme.secondary:focus:hover, .top-bar-section ul .accordion-theme-alt .discussion-post-box .post-content-box .text-description-post li > a.button.state-attached-theme.gray-light:focus:hover, .top-bar-section ul .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment li > a.button.success:focus, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .top-bar-section ul li > a.button.success:focus, .top-bar-section ul .accordion-theme-alt .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment li > a.button.state-attached-theme.secondary:focus:hover, .top-bar-section ul .accordion-theme-alt .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment li > a.button.state-attached-theme.gray-light:focus:hover {
           color: #FFFFFF; }
@@ -12397,26 +12397,26 @@ meta.foundation-mq-topbar {
           color: #FFFFFF; }
       /* line 355, ../../resources/assets/libs/foundation/scss/foundation/components/_top-bar.scss */
       .top-bar-section ul li > a.button.warning, .top-bar-section ul .discussion-post-box .post-content-box .text-description-post li > a.button.warning, .top-bar-section ul .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment li > a.button.warning, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .top-bar-section ul li > a.button.warning {
-        background-color: #E2AC00;
-        border-color: #e2ac00;
+        background-color: #EABD00;
+        border-color: #eabd00;
         color: #FFFFFF; }
         /* line 163, ../../resources/assets/libs/foundation/scss/foundation/components/_buttons.scss */
         .top-bar-section ul li > a.button.warning:hover, .top-bar-section ul .discussion-post-box .post-content-box .text-description-post li > a.button.warning:hover, .top-bar-section ul .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment li > a.button.warning:hover, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .top-bar-section ul li > a.button.warning:hover, .top-bar-section ul li > a.button.warning:focus, .top-bar-section ul .discussion-post-box .post-content-box .text-description-post li > a.button.warning:focus, .top-bar-section ul .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment li > a.button.warning:focus, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .top-bar-section ul li > a.button.warning:focus {
-          background-color: #e2ac00; }
+          background-color: #eabd00; }
         /* line 169, ../../resources/assets/libs/foundation/scss/foundation/components/_buttons.scss */
         .top-bar-section ul li > a.button.warning:hover, .top-bar-section ul .discussion-post-box .post-content-box .text-description-post li > a.button.warning:hover, .top-bar-section ul .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment li > a.button.warning:hover, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .top-bar-section ul li > a.button.warning:hover, .top-bar-section ul li > a.button.warning:focus, .top-bar-section ul .discussion-post-box .post-content-box .text-description-post li > a.button.warning:focus, .top-bar-section ul .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment li > a.button.warning:focus, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .top-bar-section ul li > a.button.warning:focus {
           color: #FFFFFF; }
       /* line 356, ../../resources/assets/libs/foundation/scss/foundation/components/_top-bar.scss */
       .top-bar-section ul li > a.button.info, .top-bar-section ul .discussion-post-box .post-content-box .text-description-post li > a.button.info, .top-bar-section ul .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment li > a.button.info, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .top-bar-section ul li > a.button.info {
-        background-color: #a0d3e8;
-        border-color: #a0d3e8;
-        color: #777777; }
+        background-color: #15B7FF;
+        border-color: #15b7ff;
+        color: #FFFFFF; }
         /* line 163, ../../resources/assets/libs/foundation/scss/foundation/components/_buttons.scss */
         .top-bar-section ul li > a.button.info:hover, .top-bar-section ul .discussion-post-box .post-content-box .text-description-post li > a.button.info:hover, .top-bar-section ul .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment li > a.button.info:hover, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .top-bar-section ul li > a.button.info:hover, .top-bar-section ul li > a.button.info:focus, .top-bar-section ul .discussion-post-box .post-content-box .text-description-post li > a.button.info:focus, .top-bar-section ul .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment li > a.button.info:focus, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .top-bar-section ul li > a.button.info:focus {
-          background-color: #a0d3e8; }
+          background-color: #15b7ff; }
         /* line 169, ../../resources/assets/libs/foundation/scss/foundation/components/_buttons.scss */
         .top-bar-section ul li > a.button.info:hover, .top-bar-section ul .discussion-post-box .post-content-box .text-description-post li > a.button.info:hover, .top-bar-section ul .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment li > a.button.info:hover, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .top-bar-section ul li > a.button.info:hover, .top-bar-section ul li > a.button.info:focus, .top-bar-section ul .discussion-post-box .post-content-box .text-description-post li > a.button.info:focus, .top-bar-section ul .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment li > a.button.info:focus, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .top-bar-section ul li > a.button.info:focus {
-          color: #777777; }
+          color: #FFFFFF; }
     /* line 359, ../../resources/assets/libs/foundation/scss/foundation/components/_top-bar.scss */
     .top-bar-section ul li > button {
       font-size: 0.9375rem;
@@ -12444,12 +12444,12 @@ meta.foundation-mq-topbar {
           color: #FFFFFF; }
       /* line 366, ../../resources/assets/libs/foundation/scss/foundation/components/_top-bar.scss */
       .top-bar-section ul li > button.success, .top-bar-section ul .accordion-theme-alt li > button.state-attached-theme.secondary:hover, .accordion-theme-alt .top-bar-section ul li > button.state-attached-theme.secondary:hover, .top-bar-section ul .accordion-theme-alt li > button.state-attached-theme.gray-light:hover, .accordion-theme-alt .top-bar-section ul li > button.state-attached-theme.gray-light:hover {
-        background-color: #5EB741;
-        border-color: #5eb741;
+        background-color: #14ce00;
+        border-color: #14ce00;
         color: #FFFFFF; }
         /* line 163, ../../resources/assets/libs/foundation/scss/foundation/components/_buttons.scss */
         .top-bar-section ul li > button.success:hover, .top-bar-section ul .accordion-theme-alt li > button.state-attached-theme.secondary:hover, .accordion-theme-alt .top-bar-section ul li > button.state-attached-theme.secondary:hover, .top-bar-section ul .accordion-theme-alt li > button.state-attached-theme.gray-light:hover, .accordion-theme-alt .top-bar-section ul li > button.state-attached-theme.gray-light:hover, .top-bar-section ul li > button.success:focus, .top-bar-section ul .accordion-theme-alt li > button.state-attached-theme.secondary:focus:hover, .accordion-theme-alt .top-bar-section ul li > button.state-attached-theme.secondary:focus:hover, .top-bar-section ul .accordion-theme-alt li > button.state-attached-theme.gray-light:focus:hover, .accordion-theme-alt .top-bar-section ul li > button.state-attached-theme.gray-light:focus:hover {
-          background-color: #5eb741; }
+          background-color: #14ce00; }
         /* line 169, ../../resources/assets/libs/foundation/scss/foundation/components/_buttons.scss */
         .top-bar-section ul li > button.success:hover, .top-bar-section ul .accordion-theme-alt li > button.state-attached-theme.secondary:hover, .accordion-theme-alt .top-bar-section ul li > button.state-attached-theme.secondary:hover, .top-bar-section ul .accordion-theme-alt li > button.state-attached-theme.gray-light:hover, .accordion-theme-alt .top-bar-section ul li > button.state-attached-theme.gray-light:hover, .top-bar-section ul li > button.success:focus, .top-bar-section ul .accordion-theme-alt li > button.state-attached-theme.secondary:focus:hover, .accordion-theme-alt .top-bar-section ul li > button.state-attached-theme.secondary:focus:hover, .top-bar-section ul .accordion-theme-alt li > button.state-attached-theme.gray-light:focus:hover, .accordion-theme-alt .top-bar-section ul li > button.state-attached-theme.gray-light:focus:hover {
           color: #FFFFFF; }
@@ -12466,26 +12466,26 @@ meta.foundation-mq-topbar {
           color: #FFFFFF; }
       /* line 368, ../../resources/assets/libs/foundation/scss/foundation/components/_top-bar.scss */
       .top-bar-section ul li > button.warning {
-        background-color: #E2AC00;
-        border-color: #e2ac00;
+        background-color: #EABD00;
+        border-color: #eabd00;
         color: #FFFFFF; }
         /* line 163, ../../resources/assets/libs/foundation/scss/foundation/components/_buttons.scss */
         .top-bar-section ul li > button.warning:hover, .top-bar-section ul li > button.warning:focus {
-          background-color: #e2ac00; }
+          background-color: #eabd00; }
         /* line 169, ../../resources/assets/libs/foundation/scss/foundation/components/_buttons.scss */
         .top-bar-section ul li > button.warning:hover, .top-bar-section ul li > button.warning:focus {
           color: #FFFFFF; }
       /* line 369, ../../resources/assets/libs/foundation/scss/foundation/components/_top-bar.scss */
       .top-bar-section ul li > button.info {
-        background-color: #a0d3e8;
-        border-color: #a0d3e8;
-        color: #777777; }
+        background-color: #15B7FF;
+        border-color: #15b7ff;
+        color: #FFFFFF; }
         /* line 163, ../../resources/assets/libs/foundation/scss/foundation/components/_buttons.scss */
         .top-bar-section ul li > button.info:hover, .top-bar-section ul li > button.info:focus {
-          background-color: #a0d3e8; }
+          background-color: #15b7ff; }
         /* line 169, ../../resources/assets/libs/foundation/scss/foundation/components/_buttons.scss */
         .top-bar-section ul li > button.info:hover, .top-bar-section ul li > button.info:focus {
-          color: #777777; }
+          color: #FFFFFF; }
     /* line 373, ../../resources/assets/libs/foundation/scss/foundation/components/_top-bar.scss */
     .top-bar-section ul li:hover:not(.has-form) > a, .top-bar-section ul .discussion-post-box .post-content-box .text-description-post li:hover:not(.has-form) > a, .top-bar-section ul .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment li:hover:not(.has-form) > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .top-bar-section ul li:hover:not(.has-form) > a {
       background-color: #FFFFFF;
@@ -24040,7 +24040,7 @@ th.hide-for-touch {
 .accordion-theme-alt [data-icon].state-attached-theme.gray-light:hover:before,
 .accordion-theme-alt .icon.state-attached-theme.secondary:hover,
 .accordion-theme-alt .icon.state-attached-theme.gray-light:hover {
-  color: #5EB741; }
+  color: #14ce00; }
 /* line 71, ../../resources/assets/sass/material/base/_icons.scss */
 .mdi.alert, .fx-main-content .alert.side-nav-arrow, .toggle-reveal-info + label.alert:before, .alert-box-tp > i.alert, .alert-box-tp i.alert.icon-alert, .notice-box-tp .alert.icon-alert, .notice-outline-tp .alert.icon-alert, .side-navigation > li .alert.collapsible-header:after, .side-navigation > li.active .alert.collapsible-header:first-child:not(.button):after, form input[type="radio"].filter-check + label.alert:before, form input[type="radio"].filter-radio + label.alert:before, form input[type="radio"].md-check + label.alert:before, form input[type="radio"].md-radio + label.alert:before, form input[type="checkbox"].filter-check + label.alert:before, form input[type="checkbox"].filter-radio + label.alert:before, form input[type="checkbox"].md-check + label.alert:before, form input[type="checkbox"].md-radio + label.alert:before, .slick-browse .alert.slick-prev:before, .slick-browse .alert.slick-next:before, .slick-gallery .alert.slick-prev:before, .slick-gallery .alert.slick-next:before, .slick-tabs .alert.slick-prev:before, .slick-tabs .alert.slick-next:before, .friendship-dropdown.items-checked > li.active > a.alert:before, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .friendship-dropdown.items-checked > li.active > a.alert:before, .opts-action-dropdown.items-checked > li.active > a.alert:before, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .opts-action-dropdown.items-checked > li.active > a.alert:before, .mejs-container .mejs-controls .mejs-button button.alert, .stars-rating:not(old) > label i.alert[class*=star], ul.social-box-icons > li .TPlikelink i.alert, .discussion-post-box .post-footer-box ul.footer-box-icons > li .TPlikelink i.alert, .discussion-post-box .post-comments-box .user-comment .comment-icons-list > li .TPlikelink i.alert, .TPfavoritelink i.alert, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage .item-program-stage.finalized .alert.progress-stage:before, #main-wrap #pricing-wrapper .pricing-ms-devices .accordion-pricing-plans .accordion-pricing-plans-item .accordion-plan-anchor .accordion-plans-head-list .accordion-plans-head-item .alert.accordion-plan-more:after, #main-wrap #pricing-wrapper .pricing-ms-devices .accordion-pricing-plans .accordion-pricing-plans-item .accordion-plans-content-list .alert.accordion-plans-content-item.accordion-icon:after, #main-wrap #registration-user-wrapper .registration-process-menu .tab-title .registration-menu-item .registration-circle-number .alert.registration-steps-number.registration-check, #main-wrap #registration-user-wrapper #social-community-channels .reg-content-box .channels-list-group .channel-item-box [type="checkbox"] + label.alert:after,
 .icon.alert,
@@ -24050,12 +24050,12 @@ th.hide-for-touch {
 .mdi.warning, .fx-main-content .warning.side-nav-arrow, .toggle-reveal-info + label.warning:before, .alert-box-tp > i.warning, .alert-box-tp i.warning.icon-alert, .notice-box-tp .warning.icon-alert, .notice-outline-tp .warning.icon-alert, .side-navigation > li .warning.collapsible-header:after, .side-navigation > li.active .warning.collapsible-header:first-child:not(.button):after, form input[type="radio"].filter-check + label.warning:before, form input[type="radio"].filter-radio + label.warning:before, form input[type="radio"].md-check + label.warning:before, form input[type="radio"].md-radio + label.warning:before, form input[type="checkbox"].filter-check + label.warning:before, form input[type="checkbox"].filter-radio + label.warning:before, form input[type="checkbox"].md-check + label.warning:before, form input[type="checkbox"].md-radio + label.warning:before, .slick-browse .warning.slick-prev:before, .slick-browse .warning.slick-next:before, .slick-gallery .warning.slick-prev:before, .slick-gallery .warning.slick-next:before, .slick-tabs .warning.slick-prev:before, .slick-tabs .warning.slick-next:before, .friendship-dropdown.items-checked > li.active > a.warning:before, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .friendship-dropdown.items-checked > li.active > a.warning:before, .opts-action-dropdown.items-checked > li.active > a.warning:before, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .opts-action-dropdown.items-checked > li.active > a.warning:before, .mejs-container .mejs-controls .mejs-button button.warning, .stars-rating:not(old) > label i.warning[class*=star], ul.social-box-icons > li .TPlikelink i.warning, .discussion-post-box .post-footer-box ul.footer-box-icons > li .TPlikelink i.warning, .discussion-post-box .post-comments-box .user-comment .comment-icons-list > li .TPlikelink i.warning, .TPfavoritelink i.warning, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage .item-program-stage.finalized .warning.progress-stage:before, #main-wrap #pricing-wrapper .pricing-ms-devices .accordion-pricing-plans .accordion-pricing-plans-item .accordion-plan-anchor .accordion-plans-head-list .accordion-plans-head-item .warning.accordion-plan-more:after, #main-wrap #pricing-wrapper .pricing-ms-devices .accordion-pricing-plans .accordion-pricing-plans-item .accordion-plans-content-list .warning.accordion-plans-content-item.accordion-icon:after, #main-wrap #registration-user-wrapper .registration-process-menu .tab-title .registration-menu-item .registration-circle-number .warning.registration-steps-number.registration-check, #main-wrap #registration-user-wrapper #social-community-channels .reg-content-box .channels-list-group .channel-item-box [type="checkbox"] + label.warning:after,
 .icon.warning,
 .warning[data-icon]:before {
-  color: #E2AC00; }
+  color: #EABD00; }
 /* line 77, ../../resources/assets/sass/material/base/_icons.scss */
 .mdi.info, .fx-main-content .info.side-nav-arrow, .toggle-reveal-info + label.info:before, .alert-box-tp > i.info, .alert-box-tp i.info.icon-alert, .notice-box-tp .info.icon-alert, .notice-outline-tp .info.icon-alert, .side-navigation > li .info.collapsible-header:after, .side-navigation > li.active .info.collapsible-header:first-child:not(.button):after, form input[type="radio"].filter-check + label.info:before, form input[type="radio"].filter-radio + label.info:before, form input[type="radio"].md-check + label.info:before, form input[type="radio"].md-radio + label.info:before, form input[type="checkbox"].filter-check + label.info:before, form input[type="checkbox"].filter-radio + label.info:before, form input[type="checkbox"].md-check + label.info:before, form input[type="checkbox"].md-radio + label.info:before, .slick-browse .info.slick-prev:before, .slick-browse .info.slick-next:before, .slick-gallery .info.slick-prev:before, .slick-gallery .info.slick-next:before, .slick-tabs .info.slick-prev:before, .slick-tabs .info.slick-next:before, .friendship-dropdown.items-checked > li.active > a.info:before, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .friendship-dropdown.items-checked > li.active > a.info:before, .opts-action-dropdown.items-checked > li.active > a.info:before, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .opts-action-dropdown.items-checked > li.active > a.info:before, .mejs-container .mejs-controls .mejs-button button.info, .stars-rating:not(old) > label i.info[class*=star], ul.social-box-icons > li .TPlikelink i.info, .discussion-post-box .post-footer-box ul.footer-box-icons > li .TPlikelink i.info, .discussion-post-box .post-comments-box .user-comment .comment-icons-list > li .TPlikelink i.info, .TPfavoritelink i.info, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage .item-program-stage.finalized .info.progress-stage:before, #main-wrap #pricing-wrapper .pricing-ms-devices .accordion-pricing-plans .accordion-pricing-plans-item .accordion-plan-anchor .accordion-plans-head-list .accordion-plans-head-item .info.accordion-plan-more:after, #main-wrap #pricing-wrapper .pricing-ms-devices .accordion-pricing-plans .accordion-pricing-plans-item .accordion-plans-content-list .info.accordion-plans-content-item.accordion-icon:after, #main-wrap #registration-user-wrapper .registration-process-menu .tab-title .registration-menu-item .registration-circle-number .info.registration-steps-number.registration-check, #main-wrap #registration-user-wrapper #social-community-channels .reg-content-box .channels-list-group .channel-item-box [type="checkbox"] + label.info:after,
 .icon.info,
 .info[data-icon]:before {
-  color: #a0d3e8; }
+  color: #15B7FF; }
 /* line 80, ../../resources/assets/sass/material/base/_icons.scss */
 .mdi.secondary, .fx-main-content .secondary.side-nav-arrow, .toggle-reveal-info + label.secondary:before, .alert-box-tp > i.secondary, .alert-box-tp i.secondary.icon-alert, .notice-box-tp .secondary.icon-alert, .notice-outline-tp .secondary.icon-alert, .side-navigation > li .secondary.collapsible-header:after, .side-navigation > li.active .secondary.collapsible-header:first-child:not(.button):after, form input[type="radio"].filter-check + label.secondary:before, form input[type="radio"].filter-radio + label.secondary:before, form input[type="radio"].md-check + label.secondary:before, form input[type="radio"].md-radio + label.secondary:before, form input[type="checkbox"].filter-check + label.secondary:before, form input[type="checkbox"].filter-radio + label.secondary:before, form input[type="checkbox"].md-check + label.secondary:before, form input[type="checkbox"].md-radio + label.secondary:before, .slick-browse .secondary.slick-prev:before, .slick-browse .secondary.slick-next:before, .slick-gallery .secondary.slick-prev:before, .slick-gallery .secondary.slick-next:before, .slick-tabs .secondary.slick-prev:before, .slick-tabs .secondary.slick-next:before, .friendship-dropdown.items-checked > li.active > a.secondary:before, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .friendship-dropdown.items-checked > li.active > a.secondary:before, .opts-action-dropdown.items-checked > li.active > a.secondary:before, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .opts-action-dropdown.items-checked > li.active > a.secondary:before, .mejs-container .mejs-controls .mejs-button button.secondary, .stars-rating:not(old) > label i.secondary[class*=star], ul.social-box-icons > li .TPlikelink i.secondary, .discussion-post-box .post-footer-box ul.footer-box-icons > li .TPlikelink i.secondary, .discussion-post-box .post-comments-box .user-comment .comment-icons-list > li .TPlikelink i.secondary, .TPfavoritelink i.secondary, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage .item-program-stage.finalized .secondary.progress-stage:before, #main-wrap #pricing-wrapper .pricing-ms-devices .accordion-pricing-plans .accordion-pricing-plans-item .accordion-plan-anchor .accordion-plans-head-list .accordion-plans-head-item .secondary.accordion-plan-more:after, #main-wrap #pricing-wrapper .pricing-ms-devices .accordion-pricing-plans .accordion-pricing-plans-item .accordion-plans-content-list .secondary.accordion-plans-content-item.accordion-icon:after, #main-wrap #registration-user-wrapper .registration-process-menu .tab-title .registration-menu-item .registration-circle-number .secondary.registration-steps-number.registration-check, #main-wrap #registration-user-wrapper #social-community-channels .reg-content-box .channels-list-group .channel-item-box [type="checkbox"] + label.secondary:after,
 .icon.secondary,
@@ -24886,24 +24886,24 @@ span.linear-span {
 
 /* line 110, ../../resources/assets/sass/material/base/_vselectors.scss */
 .success-text {
-  color: #5EB741 !important; }
+  color: #14ce00 !important; }
   /* line 112, ../../resources/assets/sass/material/base/_vselectors.scss */
   .success-text * {
-    color: #5EB741; }
+    color: #14ce00; }
 
 /* line 120, ../../resources/assets/sass/material/base/_vselectors.scss */
 .warning-text {
-  color: #E2AC00 !important; }
+  color: #EABD00 !important; }
   /* line 122, ../../resources/assets/sass/material/base/_vselectors.scss */
   .warning-text * {
-    color: #E2AC00; }
+    color: #EABD00; }
 
 /* line 130, ../../resources/assets/sass/material/base/_vselectors.scss */
 .info-text {
-  color: #a0d3e8 !important; }
+  color: #15B7FF !important; }
   /* line 132, ../../resources/assets/sass/material/base/_vselectors.scss */
   .info-text * {
-    color: #a0d3e8; }
+    color: #15B7FF; }
 
 /* line 140, ../../resources/assets/sass/material/base/_vselectors.scss */
 .sky-blue-text, .friendship-dropdown > li:hover > a, .discussion-post-box .post-content-box .text-description-post .friendship-dropdown > li:hover > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .friendship-dropdown > li:hover > a, .friendship-dropdown > li.active > a, .discussion-post-box .post-content-box .text-description-post .friendship-dropdown > li.active > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .friendship-dropdown > li.active > a, .opts-action-dropdown > li:hover > a, .discussion-post-box .post-content-box .text-description-post .opts-action-dropdown > li:hover > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .opts-action-dropdown > li:hover > a, .opts-action-dropdown > li.active > a, .discussion-post-box .post-content-box .text-description-post .opts-action-dropdown > li.active > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .opts-action-dropdown > li.active > a, .friendship-dropdown > li > a:hover, .discussion-post-box .post-content-box .text-description-post .friendship-dropdown > li > a:hover, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .friendship-dropdown > li > a:hover, .friendship-dropdown > li > a:focus, .discussion-post-box .post-content-box .text-description-post .friendship-dropdown > li > a:focus, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .friendship-dropdown > li > a:focus, .opts-action-dropdown > li > a:hover, .discussion-post-box .post-content-box .text-description-post .opts-action-dropdown > li > a:hover, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .opts-action-dropdown > li > a:hover, .opts-action-dropdown > li > a:focus, .discussion-post-box .post-content-box .text-description-post .opts-action-dropdown > li > a:focus, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .opts-action-dropdown > li > a:focus {
@@ -25002,16 +25002,16 @@ hr.no-margin {
   margin: 0; }
 /* line 26, ../../resources/assets/sass/material/base/_utilities.scss */
 hr.success, .accordion-theme-alt hr.state-attached-theme.secondary:hover, .accordion-theme-alt hr.state-attached-theme.gray-light:hover {
-  border-color: #5EB741; }
+  border-color: #14ce00; }
 /* line 29, ../../resources/assets/sass/material/base/_utilities.scss */
 hr.alert {
   border-color: #F44336; }
 /* line 32, ../../resources/assets/sass/material/base/_utilities.scss */
 hr.warning {
-  border-color: #E2AC00; }
+  border-color: #EABD00; }
 /* line 35, ../../resources/assets/sass/material/base/_utilities.scss */
 hr.info {
-  border-color: #a0d3e8; }
+  border-color: #15B7FF; }
 /* line 38, ../../resources/assets/sass/material/base/_utilities.scss */
 hr.secondary {
   border-color: #257bab; }
@@ -29975,12 +29975,12 @@ button, .button {
       color: #FFFFFF; }
   /* line 22, ../../resources/assets/sass/material/module/_buttons.scss */
   button.success, .accordion-theme-alt button.state-attached-theme.secondary:hover, .accordion-theme-alt button.state-attached-theme.gray-light:hover, .button.success, .accordion-theme-alt .button.state-attached-theme.secondary:hover, .accordion-theme-alt .button.state-attached-theme.gray-light:hover {
-    background-color: #5EB741;
-    border-color: #5EB741;
+    background-color: #14ce00;
+    border-color: #14ce00;
     color: #FFFFFF; }
     /* line 163, ../../resources/assets/libs/foundation/scss/foundation/components/_buttons.scss */
     button.success:hover, .accordion-theme-alt button.state-attached-theme.secondary:hover, .accordion-theme-alt button.state-attached-theme.gray-light:hover, button.success:focus, .accordion-theme-alt button.state-attached-theme.secondary:focus:hover, .accordion-theme-alt button.state-attached-theme.gray-light:focus:hover, .button.success:hover, .accordion-theme-alt .button.state-attached-theme.secondary:hover, .accordion-theme-alt .button.state-attached-theme.gray-light:hover, .button.success:focus, .accordion-theme-alt .button.state-attached-theme.secondary:focus:hover, .accordion-theme-alt .button.state-attached-theme.gray-light:focus:hover {
-      background-color: #5eb741; }
+      background-color: #14ce00; }
     /* line 169, ../../resources/assets/libs/foundation/scss/foundation/components/_buttons.scss */
     button.success:hover, .accordion-theme-alt button.state-attached-theme.secondary:hover, .accordion-theme-alt button.state-attached-theme.gray-light:hover, button.success:focus, .accordion-theme-alt button.state-attached-theme.secondary:focus:hover, .accordion-theme-alt button.state-attached-theme.gray-light:focus:hover, .button.success:hover, .accordion-theme-alt .button.state-attached-theme.secondary:hover, .accordion-theme-alt .button.state-attached-theme.gray-light:hover, .button.success:focus, .accordion-theme-alt .button.state-attached-theme.secondary:focus:hover, .accordion-theme-alt .button.state-attached-theme.gray-light:focus:hover {
       color: #FFFFFF; }
@@ -29997,26 +29997,26 @@ button, .button {
       color: #FFFFFF; }
   /* line 24, ../../resources/assets/sass/material/module/_buttons.scss */
   button.warning, .button.warning {
-    background-color: #E2AC00;
-    border-color: #E2AC00;
+    background-color: #EABD00;
+    border-color: #EABD00;
     color: #FFFFFF; }
     /* line 163, ../../resources/assets/libs/foundation/scss/foundation/components/_buttons.scss */
     button.warning:hover, button.warning:focus, .button.warning:hover, .button.warning:focus {
-      background-color: #e2ac00; }
+      background-color: #eabd00; }
     /* line 169, ../../resources/assets/libs/foundation/scss/foundation/components/_buttons.scss */
     button.warning:hover, button.warning:focus, .button.warning:hover, .button.warning:focus {
       color: #FFFFFF; }
   /* line 25, ../../resources/assets/sass/material/module/_buttons.scss */
   button.info, .button.info {
-    background-color: #a0d3e8;
-    border-color: #a0d3e8;
-    color: #777777; }
+    background-color: #15B7FF;
+    border-color: #15B7FF;
+    color: #FFFFFF; }
     /* line 163, ../../resources/assets/libs/foundation/scss/foundation/components/_buttons.scss */
     button.info:hover, button.info:focus, .button.info:hover, .button.info:focus {
-      background-color: #a0d3e8; }
+      background-color: #15b7ff; }
     /* line 169, ../../resources/assets/libs/foundation/scss/foundation/components/_buttons.scss */
     button.info:hover, button.info:focus, .button.info:hover, .button.info:focus {
-      color: #777777; }
+      color: #FFFFFF; }
   /* line 27, ../../resources/assets/sass/material/module/_buttons.scss */
   button.large, .buttons-sub-nav > li button.large, .buttons-sub-nav > li button.button.large, .buttons-sub-nav > dd button.large, .buttons-sub-nav > dd button.button.large, .buttons-sub-nav > li.active button.large, .buttons-sub-nav > li.active button.button.large, .buttons-sub-nav > dd.active button.large, .buttons-sub-nav > dd.active button.button.large, .views-sub-nav > li button.large, .views-sub-nav > li button.button.large, .views-sub-nav > dd button.large, .views-sub-nav > dd button.button.large, .views-sub-nav > li.active button.large, .views-sub-nav > li.active button.button.large, .views-sub-nav > dd.active button.large, .views-sub-nav > dd.active button.button.large, .views-filter-nav > li button.large, .views-filter-nav > li button.button.large, .views-filter-nav > dd button.large, .views-filter-nav > dd button.button.large, .views-filter-nav > li.active button.large, .views-filter-nav > li.active button.button.large, .views-filter-nav > dd.active button.large, .views-filter-nav > dd.active button.button.large, .anchors-sub-nav > li button.large, .anchors-sub-nav > li button.button.large, .anchors-sub-nav > dd button.large, .anchors-sub-nav > dd button.button.large, .anchors-sub-nav > li.active button.large, .anchors-sub-nav > li.active button.button.large, .anchors-sub-nav > dd.active button.large, .anchors-sub-nav > dd.active button.button.large, .button.large, .buttons-sub-nav > li .button.large, .buttons-sub-nav > dd .button.large, .buttons-sub-nav > li.active .button.large, .buttons-sub-nav > dd.active .button.large, .views-sub-nav > li .button.large, .views-sub-nav > dd .button.large, .views-sub-nav > li.active .button.large, .views-sub-nav > dd.active .button.large, .views-filter-nav > li .button.large, .views-filter-nav > dd .button.large, .views-filter-nav > li.active .button.large, .views-filter-nav > dd.active .button.large, .anchors-sub-nav > li .button.large, .anchors-sub-nav > dd .button.large, .anchors-sub-nav > li.active .button.large, .anchors-sub-nav > dd.active .button.large {
     padding: 0.8125rem 1.625rem 0.875rem 1.625rem;
@@ -30084,21 +30084,21 @@ button, .button {
         background-color: #3199D3; }
     /* line 40, ../../resources/assets/sass/material/module/_buttons.scss */
     button.disabled.success, .accordion-theme-alt button.disabled.state-attached-theme.secondary:hover, .accordion-theme-alt button.disabled.state-attached-theme.gray-light:hover, button[disabled].success, .accordion-theme-alt button[disabled].state-attached-theme.secondary:hover, .accordion-theme-alt button[disabled].state-attached-theme.gray-light:hover, .button.disabled.success, .accordion-theme-alt .button.disabled.state-attached-theme.secondary:hover, .accordion-theme-alt .button.disabled.state-attached-theme.gray-light:hover, .button[disabled].success, .accordion-theme-alt .button[disabled].state-attached-theme.secondary:hover, .accordion-theme-alt .button[disabled].state-attached-theme.gray-light:hover {
-      background-color: #5EB741;
-      border-color: #5EB741;
+      background-color: #14ce00;
+      border-color: #14ce00;
       color: #FFFFFF;
       box-shadow: none;
       cursor: default;
       opacity: 0.6; }
       /* line 163, ../../resources/assets/libs/foundation/scss/foundation/components/_buttons.scss */
       button.disabled.success:hover, .accordion-theme-alt button.disabled.state-attached-theme.secondary:hover, .accordion-theme-alt button.disabled.state-attached-theme.gray-light:hover, button.disabled.success:focus, .accordion-theme-alt button.disabled.state-attached-theme.secondary:focus:hover, .accordion-theme-alt button.disabled.state-attached-theme.gray-light:focus:hover, button[disabled].success:hover, .accordion-theme-alt button[disabled].state-attached-theme.secondary:hover, .accordion-theme-alt button[disabled].state-attached-theme.gray-light:hover, button[disabled].success:focus, .accordion-theme-alt button[disabled].state-attached-theme.secondary:focus:hover, .accordion-theme-alt button[disabled].state-attached-theme.gray-light:focus:hover, .button.disabled.success:hover, .accordion-theme-alt .button.disabled.state-attached-theme.secondary:hover, .accordion-theme-alt .button.disabled.state-attached-theme.gray-light:hover, .button.disabled.success:focus, .accordion-theme-alt .button.disabled.state-attached-theme.secondary:focus:hover, .accordion-theme-alt .button.disabled.state-attached-theme.gray-light:focus:hover, .button[disabled].success:hover, .accordion-theme-alt .button[disabled].state-attached-theme.secondary:hover, .accordion-theme-alt .button[disabled].state-attached-theme.gray-light:hover, .button[disabled].success:focus, .accordion-theme-alt .button[disabled].state-attached-theme.secondary:focus:hover, .accordion-theme-alt .button[disabled].state-attached-theme.gray-light:focus:hover {
-        background-color: #5eb741; }
+        background-color: #14ce00; }
       /* line 169, ../../resources/assets/libs/foundation/scss/foundation/components/_buttons.scss */
       button.disabled.success:hover, .accordion-theme-alt button.disabled.state-attached-theme.secondary:hover, .accordion-theme-alt button.disabled.state-attached-theme.gray-light:hover, button.disabled.success:focus, .accordion-theme-alt button.disabled.state-attached-theme.secondary:focus:hover, .accordion-theme-alt button.disabled.state-attached-theme.gray-light:focus:hover, button[disabled].success:hover, .accordion-theme-alt button[disabled].state-attached-theme.secondary:hover, .accordion-theme-alt button[disabled].state-attached-theme.gray-light:hover, button[disabled].success:focus, .accordion-theme-alt button[disabled].state-attached-theme.secondary:focus:hover, .accordion-theme-alt button[disabled].state-attached-theme.gray-light:focus:hover, .button.disabled.success:hover, .accordion-theme-alt .button.disabled.state-attached-theme.secondary:hover, .accordion-theme-alt .button.disabled.state-attached-theme.gray-light:hover, .button.disabled.success:focus, .accordion-theme-alt .button.disabled.state-attached-theme.secondary:focus:hover, .accordion-theme-alt .button.disabled.state-attached-theme.gray-light:focus:hover, .button[disabled].success:hover, .accordion-theme-alt .button[disabled].state-attached-theme.secondary:hover, .accordion-theme-alt .button[disabled].state-attached-theme.gray-light:hover, .button[disabled].success:focus, .accordion-theme-alt .button[disabled].state-attached-theme.secondary:focus:hover, .accordion-theme-alt .button[disabled].state-attached-theme.gray-light:focus:hover {
         color: #FFFFFF; }
       /* line 180, ../../resources/assets/libs/foundation/scss/foundation/components/_buttons.scss */
       button.disabled.success:hover, .accordion-theme-alt button.disabled.state-attached-theme.secondary:hover, .accordion-theme-alt button.disabled.state-attached-theme.gray-light:hover, button.disabled.success:focus, .accordion-theme-alt button.disabled.state-attached-theme.secondary:focus:hover, .accordion-theme-alt button.disabled.state-attached-theme.gray-light:focus:hover, button[disabled].success:hover, .accordion-theme-alt button[disabled].state-attached-theme.secondary:hover, .accordion-theme-alt button[disabled].state-attached-theme.gray-light:hover, button[disabled].success:focus, .accordion-theme-alt button[disabled].state-attached-theme.secondary:focus:hover, .accordion-theme-alt button[disabled].state-attached-theme.gray-light:focus:hover, .button.disabled.success:hover, .accordion-theme-alt .button.disabled.state-attached-theme.secondary:hover, .accordion-theme-alt .button.disabled.state-attached-theme.gray-light:hover, .button.disabled.success:focus, .accordion-theme-alt .button.disabled.state-attached-theme.secondary:focus:hover, .accordion-theme-alt .button.disabled.state-attached-theme.gray-light:focus:hover, .button[disabled].success:hover, .accordion-theme-alt .button[disabled].state-attached-theme.secondary:hover, .accordion-theme-alt .button[disabled].state-attached-theme.gray-light:hover, .button[disabled].success:focus, .accordion-theme-alt .button[disabled].state-attached-theme.secondary:focus:hover, .accordion-theme-alt .button[disabled].state-attached-theme.gray-light:focus:hover {
-        background-color: #5EB741; }
+        background-color: #14ce00; }
     /* line 41, ../../resources/assets/sass/material/module/_buttons.scss */
     button.disabled.alert, button[disabled].alert, .button.disabled.alert, .button[disabled].alert {
       background-color: #F44336;
@@ -30118,38 +30118,38 @@ button, .button {
         background-color: #F44336; }
     /* line 42, ../../resources/assets/sass/material/module/_buttons.scss */
     button.disabled.warning, button[disabled].warning, .button.disabled.warning, .button[disabled].warning {
-      background-color: #E2AC00;
-      border-color: #E2AC00;
+      background-color: #EABD00;
+      border-color: #EABD00;
       color: #FFFFFF;
       box-shadow: none;
       cursor: default;
       opacity: 0.6; }
       /* line 163, ../../resources/assets/libs/foundation/scss/foundation/components/_buttons.scss */
       button.disabled.warning:hover, button.disabled.warning:focus, button[disabled].warning:hover, button[disabled].warning:focus, .button.disabled.warning:hover, .button.disabled.warning:focus, .button[disabled].warning:hover, .button[disabled].warning:focus {
-        background-color: #e2ac00; }
+        background-color: #eabd00; }
       /* line 169, ../../resources/assets/libs/foundation/scss/foundation/components/_buttons.scss */
       button.disabled.warning:hover, button.disabled.warning:focus, button[disabled].warning:hover, button[disabled].warning:focus, .button.disabled.warning:hover, .button.disabled.warning:focus, .button[disabled].warning:hover, .button[disabled].warning:focus {
         color: #FFFFFF; }
       /* line 180, ../../resources/assets/libs/foundation/scss/foundation/components/_buttons.scss */
       button.disabled.warning:hover, button.disabled.warning:focus, button[disabled].warning:hover, button[disabled].warning:focus, .button.disabled.warning:hover, .button.disabled.warning:focus, .button[disabled].warning:hover, .button[disabled].warning:focus {
-        background-color: #E2AC00; }
+        background-color: #EABD00; }
     /* line 43, ../../resources/assets/sass/material/module/_buttons.scss */
     button.disabled.info, button[disabled].info, .button.disabled.info, .button[disabled].info {
-      background-color: #a0d3e8;
-      border-color: #a0d3e8;
-      color: #777777;
+      background-color: #15B7FF;
+      border-color: #15B7FF;
+      color: #FFFFFF;
       box-shadow: none;
       cursor: default;
       opacity: 0.6; }
       /* line 163, ../../resources/assets/libs/foundation/scss/foundation/components/_buttons.scss */
       button.disabled.info:hover, button.disabled.info:focus, button[disabled].info:hover, button[disabled].info:focus, .button.disabled.info:hover, .button.disabled.info:focus, .button[disabled].info:hover, .button[disabled].info:focus {
-        background-color: #a0d3e8; }
+        background-color: #15b7ff; }
       /* line 169, ../../resources/assets/libs/foundation/scss/foundation/components/_buttons.scss */
       button.disabled.info:hover, button.disabled.info:focus, button[disabled].info:hover, button[disabled].info:focus, .button.disabled.info:hover, .button.disabled.info:focus, .button[disabled].info:hover, .button[disabled].info:focus {
-        color: #777777; }
+        color: #FFFFFF; }
       /* line 180, ../../resources/assets/libs/foundation/scss/foundation/components/_buttons.scss */
       button.disabled.info:hover, button.disabled.info:focus, button[disabled].info:hover, button[disabled].info:focus, .button.disabled.info:hover, .button.disabled.info:focus, .button[disabled].info:hover, .button[disabled].info:focus {
-        background-color: #a0d3e8; }
+        background-color: #15B7FF; }
   /* line 50, ../../resources/assets/sass/material/module/_buttons.scss */
   button:hover, button:focus, .button:hover, .button:focus {
     text-decoration: none; }
@@ -30699,7 +30699,7 @@ button::-moz-focus-inner {
     /* line 63, ../../resources/assets/sass/material/module/_icons.scss */
     .toggle-reveal-info + label.success, .accordion-theme-alt .toggle-reveal-info + label.state-attached-theme.secondary:hover, .accordion-theme-alt .toggle-reveal-info + label.state-attached-theme.gray-light:hover {
       color: #FFFFFF;
-      background-color: #5EB741; }
+      background-color: #14ce00; }
     /* line 67, ../../resources/assets/sass/material/module/_icons.scss */
     .toggle-reveal-info + label.alert {
       color: #FFFFFF;
@@ -30707,11 +30707,11 @@ button::-moz-focus-inner {
     /* line 71, ../../resources/assets/sass/material/module/_icons.scss */
     .toggle-reveal-info + label.warning {
       color: #FFFFFF;
-      background-color: #E2AC00; }
+      background-color: #EABD00; }
     /* line 75, ../../resources/assets/sass/material/module/_icons.scss */
     .toggle-reveal-info + label.info {
       color: #FFFFFF;
-      background-color: #a0d3e8; }
+      background-color: #15B7FF; }
     /* line 79, ../../resources/assets/sass/material/module/_icons.scss */
     .toggle-reveal-info + label.secondary {
       color: #FFFFFF;
@@ -31014,7 +31014,7 @@ button::-moz-focus-inner {
   /* line 63, ../../resources/assets/sass/material/module/_icons.scss */
   .icon-circle.success, .accordion-theme-alt .icon-circle.state-attached-theme.secondary:hover, .accordion-theme-alt .icon-circle.state-attached-theme.gray-light:hover {
     color: #FFFFFF;
-    background-color: #5EB741; }
+    background-color: #14ce00; }
   /* line 67, ../../resources/assets/sass/material/module/_icons.scss */
   .icon-circle.alert {
     color: #FFFFFF;
@@ -31022,11 +31022,11 @@ button::-moz-focus-inner {
   /* line 71, ../../resources/assets/sass/material/module/_icons.scss */
   .icon-circle.warning {
     color: #FFFFFF;
-    background-color: #E2AC00; }
+    background-color: #EABD00; }
   /* line 75, ../../resources/assets/sass/material/module/_icons.scss */
   .icon-circle.info {
     color: #FFFFFF;
-    background-color: #a0d3e8; }
+    background-color: #15B7FF; }
   /* line 79, ../../resources/assets/sass/material/module/_icons.scss */
   .icon-circle.secondary {
     color: #FFFFFF;
@@ -31186,7 +31186,7 @@ button::-moz-focus-inner {
   /* line 63, ../../resources/assets/sass/material/module/_icons.scss */
   .icon-circle-o.success, .content-data-list ul.browse-list-piece .item-piece-list .list-icons-browse .success.item-icon, .content-data-list ul.browse-list-piece .item-piece-list .list-icons-browse .accordion-theme-alt .item-icon.state-attached-theme.secondary:hover, .accordion-theme-alt .content-data-list ul.browse-list-piece .item-piece-list .list-icons-browse .item-icon.state-attached-theme.secondary:hover, .content-data-list ul.browse-list-piece .item-piece-list .list-icons-browse .accordion-theme-alt .item-icon.state-attached-theme.gray-light:hover, .accordion-theme-alt .content-data-list ul.browse-list-piece .item-piece-list .list-icons-browse .item-icon.state-attached-theme.gray-light:hover, .content-data-list ul.browse-list-piece .item-wrap-list .list-icons-browse .success.item-icon, .content-data-list ul.browse-list-piece .item-wrap-list .list-icons-browse .accordion-theme-alt .item-icon.state-attached-theme.secondary:hover, .accordion-theme-alt .content-data-list ul.browse-list-piece .item-wrap-list .list-icons-browse .item-icon.state-attached-theme.secondary:hover, .content-data-list ul.browse-list-piece .item-wrap-list .list-icons-browse .accordion-theme-alt .item-icon.state-attached-theme.gray-light:hover, .accordion-theme-alt .content-data-list ul.browse-list-piece .item-wrap-list .list-icons-browse .item-icon.state-attached-theme.gray-light:hover, .accordion-theme-alt .icon-circle-o.state-attached-theme.secondary:hover, .accordion-theme-alt .icon-circle-o.state-attached-theme.gray-light:hover {
     color: #FFFFFF;
-    background-color: #5EB741; }
+    background-color: #14ce00; }
   /* line 67, ../../resources/assets/sass/material/module/_icons.scss */
   .icon-circle-o.alert, .content-data-list ul.browse-list-piece .item-piece-list .list-icons-browse .alert.item-icon, .content-data-list ul.browse-list-piece .item-wrap-list .list-icons-browse .alert.item-icon {
     color: #FFFFFF;
@@ -31194,11 +31194,11 @@ button::-moz-focus-inner {
   /* line 71, ../../resources/assets/sass/material/module/_icons.scss */
   .icon-circle-o.warning, .content-data-list ul.browse-list-piece .item-piece-list .list-icons-browse .warning.item-icon, .content-data-list ul.browse-list-piece .item-wrap-list .list-icons-browse .warning.item-icon {
     color: #FFFFFF;
-    background-color: #E2AC00; }
+    background-color: #EABD00; }
   /* line 75, ../../resources/assets/sass/material/module/_icons.scss */
   .icon-circle-o.info, .content-data-list ul.browse-list-piece .item-piece-list .list-icons-browse .info.item-icon, .content-data-list ul.browse-list-piece .item-wrap-list .list-icons-browse .info.item-icon {
     color: #FFFFFF;
-    background-color: #a0d3e8; }
+    background-color: #15B7FF; }
   /* line 79, ../../resources/assets/sass/material/module/_icons.scss */
   .icon-circle-o.secondary, .content-data-list ul.browse-list-piece .item-piece-list .list-icons-browse .secondary.item-icon, .content-data-list ul.browse-list-piece .item-wrap-list .list-icons-browse .secondary.item-icon {
     color: #FFFFFF;
@@ -31343,7 +31343,7 @@ button::-moz-focus-inner {
   /* line 63, ../../resources/assets/sass/material/module/_icons.scss */
   .md-circle.success, .accordion-theme-alt .md-circle.state-attached-theme.secondary:hover, .accordion-theme-alt .md-circle.state-attached-theme.gray-light:hover {
     color: #FFFFFF;
-    background-color: #5EB741; }
+    background-color: #14ce00; }
   /* line 67, ../../resources/assets/sass/material/module/_icons.scss */
   .md-circle.alert {
     color: #FFFFFF;
@@ -31351,11 +31351,11 @@ button::-moz-focus-inner {
   /* line 71, ../../resources/assets/sass/material/module/_icons.scss */
   .md-circle.warning {
     color: #FFFFFF;
-    background-color: #E2AC00; }
+    background-color: #EABD00; }
   /* line 75, ../../resources/assets/sass/material/module/_icons.scss */
   .md-circle.info {
     color: #FFFFFF;
-    background-color: #a0d3e8; }
+    background-color: #15B7FF; }
   /* line 79, ../../resources/assets/sass/material/module/_icons.scss */
   .md-circle.secondary {
     color: #FFFFFF;
@@ -31596,20 +31596,20 @@ button::-moz-focus-inner {
       box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0; }
   /* line 447, ../../resources/assets/sass/material/module/_icons.scss */
   .circle-outline.success, .content-data-list ul.browse-list-piece .item-piece-list:hover .list-icons-browse .success.item-icon, .content-data-list ul.browse-list-piece .item-piece-list:hover .list-icons-browse .accordion-theme-alt .item-icon.state-attached-theme.secondary:hover, .accordion-theme-alt .content-data-list ul.browse-list-piece .item-piece-list:hover .list-icons-browse .item-icon.state-attached-theme.secondary:hover, .content-data-list ul.browse-list-piece .item-piece-list:hover .list-icons-browse .accordion-theme-alt .item-icon.state-attached-theme.gray-light:hover, .accordion-theme-alt .content-data-list ul.browse-list-piece .item-piece-list:hover .list-icons-browse .item-icon.state-attached-theme.gray-light:hover, .content-data-list ul.browse-list-piece .item-wrap-list:hover .list-icons-browse .success.item-icon, .content-data-list ul.browse-list-piece .item-wrap-list:hover .list-icons-browse .accordion-theme-alt .item-icon.state-attached-theme.secondary:hover, .accordion-theme-alt .content-data-list ul.browse-list-piece .item-wrap-list:hover .list-icons-browse .item-icon.state-attached-theme.secondary:hover, .content-data-list ul.browse-list-piece .item-wrap-list:hover .list-icons-browse .accordion-theme-alt .item-icon.state-attached-theme.gray-light:hover, .accordion-theme-alt .content-data-list ul.browse-list-piece .item-wrap-list:hover .list-icons-browse .item-icon.state-attached-theme.gray-light:hover, .accordion-theme-alt .circle-outline.state-attached-theme.secondary:hover, .accordion-theme-alt .circle-outline.state-attached-theme.gray-light:hover {
-    color: #5EB741;
-    border-color: #5EB741; }
+    color: #14ce00;
+    border-color: #14ce00; }
   /* line 451, ../../resources/assets/sass/material/module/_icons.scss */
   .circle-outline.alert, .content-data-list ul.browse-list-piece .item-piece-list:hover .list-icons-browse .alert.item-icon, .content-data-list ul.browse-list-piece .item-wrap-list:hover .list-icons-browse .alert.item-icon {
     color: #F44336;
     border-color: #F44336; }
   /* line 455, ../../resources/assets/sass/material/module/_icons.scss */
   .circle-outline.warning, .content-data-list ul.browse-list-piece .item-piece-list:hover .list-icons-browse .warning.item-icon, .content-data-list ul.browse-list-piece .item-wrap-list:hover .list-icons-browse .warning.item-icon {
-    color: #E2AC00;
-    border-color: #E2AC00; }
+    color: #EABD00;
+    border-color: #EABD00; }
   /* line 459, ../../resources/assets/sass/material/module/_icons.scss */
   .circle-outline.info, .content-data-list ul.browse-list-piece .item-piece-list:hover .list-icons-browse .info.item-icon, .content-data-list ul.browse-list-piece .item-wrap-list:hover .list-icons-browse .info.item-icon {
-    color: #a0d3e8;
-    border-color: #a0d3e8; }
+    color: #15B7FF;
+    border-color: #15B7FF; }
   /* line 463, ../../resources/assets/sass/material/module/_icons.scss */
   .circle-outline.secondary, .content-data-list ul.browse-list-piece .item-piece-list:hover .list-icons-browse .secondary.item-icon, .content-data-list ul.browse-list-piece .item-wrap-list:hover .list-icons-browse .secondary.item-icon {
     color: #3199D3;
@@ -31829,7 +31829,7 @@ button::-moz-focus-inner {
   /* line 63, ../../resources/assets/sass/material/module/_icons.scss */
   .action-hover-circle.success, .accordion-theme-alt .action-hover-circle.state-attached-theme.secondary:hover, .accordion-theme-alt .action-hover-circle.state-attached-theme.gray-light:hover, .close-hover-circle.success, .accordion-theme-alt .close-hover-circle.state-attached-theme.secondary:hover, .accordion-theme-alt .close-hover-circle.state-attached-theme.gray-light:hover {
     color: #FFFFFF;
-    background-color: #5EB741; }
+    background-color: #14ce00; }
   /* line 67, ../../resources/assets/sass/material/module/_icons.scss */
   .action-hover-circle.alert, .close-hover-circle.alert {
     color: #FFFFFF;
@@ -31837,11 +31837,11 @@ button::-moz-focus-inner {
   /* line 71, ../../resources/assets/sass/material/module/_icons.scss */
   .action-hover-circle.warning, .close-hover-circle.warning {
     color: #FFFFFF;
-    background-color: #E2AC00; }
+    background-color: #EABD00; }
   /* line 75, ../../resources/assets/sass/material/module/_icons.scss */
   .action-hover-circle.info, .close-hover-circle.info {
     color: #FFFFFF;
-    background-color: #a0d3e8; }
+    background-color: #15B7FF; }
   /* line 79, ../../resources/assets/sass/material/module/_icons.scss */
   .action-hover-circle.secondary, .close-hover-circle.secondary {
     color: #FFFFFF;
@@ -33447,32 +33447,28 @@ ul.pagination {
 
 /* line 20, ../../resources/assets/sass/material/module/_alerts.scss */
 .alert-box-tp {
-  border-style: solid;
-  border-width: 1px;
-  display: block;
-  font-size: 0.875rem;
-  font-weight: 600;
-  margin-bottom: 0.3125rem;
-  padding: 0.9375rem 0.9375rem 0.9375rem 2.5rem;
-  position: relative;
-  -moz-transition: opacity 300ms ease-out;
-  -o-transition: opacity 300ms ease-out;
-  -webkit-transition: opacity 300ms ease-out;
-  transition: opacity 300ms ease-out;
-  background-color: #fbfbfb;
-  border-color: #e2e2e2;
-  color: #174d6b;
+  background-color: #444444;
   border-radius: 4px;
-  padding: 1.0625rem;
+  border: none;
   display: none;
+  padding: 1.0625rem;
   position: fixed;
-  top: 4.9375rem;
+  top: 6.25rem;
   font-family: "San Francisco", "Helvetica Neue", Helvetica, Roboto, Arial, sans-serif;
   z-index: 1010;
-  margin-left: 0px;
-  left: 0px;
-  width: 100%; }
-  /* line 25, ../../resources/assets/sass/material/module/_alerts.scss */
+  left: 50%;
+  -moz-transform: translate(-50%, 0);
+  -ms-transform: translate(-50%, 0);
+  -webkit-transform: translate(-50%, 0);
+  transform: translate(-50%, 0);
+  -moz-box-shadow: 2px 17px 80px rgba(0, 0, 0, 0.44);
+  -webkit-box-shadow: 2px 17px 80px rgba(0, 0, 0, 0.44);
+  box-shadow: 2px 17px 80px rgba(0, 0, 0, 0.44); }
+  @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
+    /* line 20, ../../resources/assets/sass/material/module/_alerts.scss */
+    .alert-box-tp {
+      top: 5rem; } }
+  /* line 41, ../../resources/assets/sass/material/module/_alerts.scss */
   .alert-box-tp .close {
     right: 0.25rem;
     background: inherit;
@@ -33484,26 +33480,30 @@ ul.pagination {
     padding: 0 6px 4px;
     position: absolute;
     top: 30%;
-    font-weight: 100; }
+    color: #444444;
+    display: table-cell;
+    float: none;
+    font-weight: 200;
+    font-size: 1.1875rem;
+    line-height: 12px;
+    margin-top: 0;
+    padding: 0.125rem 0 0 1.0625rem;
+    position: relative;
+    right: auto;
+    top: auto; }
     /* line 96, ../../resources/assets/libs/foundation/scss/foundation/components/_alert-boxes.scss */
     .alert-box-tp .close:hover, .alert-box-tp .close:focus {
       opacity: 0.7; }
-    /* line 31, ../../resources/assets/sass/material/module/_alerts.scss */
+    /* line 57, ../../resources/assets/sass/material/module/_alerts.scss */
     .alert-box-tp .close:hover, .alert-box-tp .close:focus {
       text-decoration: none; }
-  /* line 34, ../../resources/assets/sass/material/module/_alerts.scss */
+  /* line 62, ../../resources/assets/sass/material/module/_alerts.scss */
   .alert-box-tp.radius {
     border-radius: 4px; }
-  /* line 35, ../../resources/assets/sass/material/module/_alerts.scss */
+  /* line 63, ../../resources/assets/sass/material/module/_alerts.scss */
   .alert-box-tp.round {
     border-radius: 1000px; }
-  @media only screen and (min-width: 75.0625em) {
-    /* line 20, ../../resources/assets/sass/material/module/_alerts.scss */
-    .alert-box-tp {
-      width: 73.75rem;
-      left: 50%;
-      margin-left: -36.875rem; } }
-  /* line 54, ../../resources/assets/sass/material/module/_alerts.scss */
+  /* line 65, ../../resources/assets/sass/material/module/_alerts.scss */
   .alert-box-tp.inner-alert {
     display: block;
     position: relative;
@@ -33512,108 +33512,36 @@ ul.pagination {
     left: 0px;
     float: none;
     margin: 0px; }
-  /* line 64, ../../resources/assets/sass/material/module/_alerts.scss */
-  .alert-box-tp > span {
+  /* line 75, ../../resources/assets/sass/material/module/_alerts.scss */
+  .alert-box-tp > ul {
     display: table-cell;
     vertical-align: top;
-    width: 100%;
-    padding-left: 10%;
-    padding-right: 10%;
-    font-family: "San Francisco", "Helvetica Neue", Helvetica, Roboto, Arial, sans-serif;
-    font-size: 0.875rem;
-    font-weight: 600;
-    text-align: center; }
-  /* line 80, ../../resources/assets/sass/material/module/_alerts.scss */
-  .alert-box-tp ul {
-    margin-bottom: 0; }
-    /* line 84, ../../resources/assets/sass/material/module/_alerts.scss */
-    .alert-box-tp ul li {
+    padding-left: 0.625rem;
+    list-style: none; }
+    /* line 83, ../../resources/assets/sass/material/module/_alerts.scss */
+    .alert-box-tp > ul > li {
+      line-height: 1.3;
+      color: #FFFFFF;
+      margin-bottom: 10px;
       font-family: "San Francisco", "Helvetica Neue", Helvetica, Roboto, Arial, sans-serif;
       font-size: 0.875rem;
-      font-weight: 600;
-      margin-top: 0.5rem;
-      font-size: -0.125rem; }
-  /* line 95, ../../resources/assets/sass/material/module/_alerts.scss */
+      font-weight: 300; }
+      /* line 91, ../../resources/assets/sass/material/module/_alerts.scss */
+      .alert-box-tp > ul > li:last-child {
+        margin-bottom: 0; }
+  /* line 97, ../../resources/assets/sass/material/module/_alerts.scss */
   .alert-box-tp > i, .alert-box-tp i.icon-alert {
     display: table-cell;
     vertical-align: top;
     width: auto;
-    font-size: 1.75rem;
-    text-align: left;
-    color: #876d00; }
+    margin: 0; }
     /* line 104, ../../resources/assets/sass/material/module/_alerts.scss */
     .alert-box-tp > i:before, .alert-box-tp i.icon-alert:before {
-      min-width: 1em;
-      min-height: 1em;
-      width: auto;
-      height: auto;
-      display: inline-block;
-      line-height: 1 !important;
-      color: #2A3670;
-      background-color: #FFFFFF;
-      text-align: center;
-      padding: 0.375rem;
-      -moz-border-radius: 50%;
-      -webkit-border-radius: 50%;
-      border-radius: 50%;
-      -moz-box-sizing: content-box;
-      -webkit-box-sizing: content-box;
-      box-sizing: content-box;
-      -moz-transition-property: all;
-      -o-transition-property: all;
-      -webkit-transition-property: all;
-      transition-property: all;
-      -moz-transition-duration: 200ms;
-      -o-transition-duration: 200ms;
-      -webkit-transition-duration: 200ms;
-      transition-duration: 200ms;
-      -moz-transition-timing-function: ease;
-      -o-transition-timing-function: ease;
-      -webkit-transition-timing-function: ease;
-      transition-timing-function: ease;
-      -moz-transition-delay: 0s;
-      -o-transition-delay: 0s;
-      -webkit-transition-delay: 0s;
-      transition-delay: 0s;
-      color: #876d00; }
-      /* line 53, ../../resources/assets/sass/material/module/_icons.scss */
-      .alert-box-tp > i:before > i, .alert-box-tp i.icon-alert:before > i {
-        vertical-align: top; }
-      /* line 150, ../../resources/assets/sass/material/module/_icons.scss */
-      .alert-box-tp > i:before.vtop, .alert-box-tp i.icon-alert:before.vtop {
-        vertical-align: top; }
-      /* line 153, ../../resources/assets/sass/material/module/_icons.scss */
-      .alert-box-tp > i:before.vcenter, .alert-box-tp i.icon-alert:before.vcenter {
-        vertical-align: middle; }
-      /* line 156, ../../resources/assets/sass/material/module/_icons.scss */
-      .alert-box-tp > i:before.vbottom, .alert-box-tp i.icon-alert:before.vbottom {
-        vertical-align: bottom; }
-      /* line 161, ../../resources/assets/sass/material/module/_icons.scss */
-      .alert-box-tp > i:before.circle-shadow, .content-data-list ul.browse-list-piece .item-piece-list:hover .list-icons-browse .alert-box-tp > i.item-icon:hover:before, .content-data-list ul.browse-list-piece .item-wrap-list:hover .list-icons-browse .alert-box-tp > i.item-icon:hover:before, .editable:hover .alert-box-tp > i.edit-field-button:hover:before, .editable:hover .alert-box-tp > i.edit-field-button:focus:before, .editable:focus .alert-box-tp > i.edit-field-button:hover:before, .editable:focus .alert-box-tp > i.edit-field-button:focus:before, .alert-box-tp i.icon-alert:before.circle-shadow, .alert-box-tp .content-data-list ul.browse-list-piece .item-piece-list:hover .list-icons-browse i.icon-alert.item-icon:hover:before, .content-data-list ul.browse-list-piece .item-piece-list:hover .list-icons-browse .alert-box-tp i.icon-alert.item-icon:hover:before, .alert-box-tp .content-data-list ul.browse-list-piece .item-wrap-list:hover .list-icons-browse i.icon-alert.item-icon:hover:before, .content-data-list ul.browse-list-piece .item-wrap-list:hover .list-icons-browse .alert-box-tp i.icon-alert.item-icon:hover:before, .alert-box-tp .editable:hover i.icon-alert.edit-field-button:hover:before, .editable:hover .alert-box-tp i.icon-alert.edit-field-button:hover:before, .alert-box-tp .editable:hover i.icon-alert.edit-field-button:focus:before, .editable:hover .alert-box-tp i.icon-alert.edit-field-button:focus:before, .alert-box-tp .editable:focus i.icon-alert.edit-field-button:hover:before, .editable:focus .alert-box-tp i.icon-alert.edit-field-button:hover:before, .alert-box-tp .editable:focus i.icon-alert.edit-field-button:focus:before, .editable:focus .alert-box-tp i.icon-alert.edit-field-button:focus:before {
-        -moz-box-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7);
-        -webkit-box-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7);
-        box-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7); }
-      /* line 165, ../../resources/assets/sass/material/module/_icons.scss */
-      .alert-box-tp > i:before.circle-reflex-bottom, .alert-box-tp i.icon-alert:before.circle-reflex-bottom {
-        position: relative; }
-        /* line 167, ../../resources/assets/sass/material/module/_icons.scss */
-        .alert-box-tp > i:before.circle-reflex-bottom:after, .alert-box-tp i.icon-alert:before.circle-reflex-bottom:after {
-          content: "";
-          position: absolute;
-          top: 100%;
-          background-color: #CACACA;
-          width: 35%;
-          height: 2px;
-          left: 32%;
-          -moz-border-radius: 50%;
-          -webkit-border-radius: 50%;
-          border-radius: 50%;
-          -moz-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
-          -webkit-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
-          box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0; }
-  /* line 112, ../../resources/assets/sass/material/module/_alerts.scss */
+      font-size: 1.25rem; }
+  /* line 113, ../../resources/assets/sass/material/module/_alerts.scss */
   .alert-box-tp.success i.fa:before, .accordion-theme-alt .alert-box-tp.state-attached-theme.secondary:hover i.fa:before, .accordion-theme-alt .alert-box-tp.state-attached-theme.gray-light:hover i.fa:before, .alert-box-tp.success i.icon-alert:before, .accordion-theme-alt .alert-box-tp.state-attached-theme.secondary:hover i.icon-alert:before, .accordion-theme-alt .alert-box-tp.state-attached-theme.gray-light:hover i.icon-alert:before {
-    content: "\F5E1"; }
+    content: "\F5E1";
+    color: #14ce00; }
   /* line 120, ../../resources/assets/sass/material/module/_alerts.scss */
   .alert-box-tp.alert {
     border: 1px solid #F44336; }
@@ -33621,24 +33549,26 @@ ul.pagination {
     .alert-box-tp.alert i.fa:before, .alert-box-tp.alert i.icon-alert:before {
       content: "\F15A";
       background-color: transparent;
-      color: #999999;
+      color: #F44336;
       padding: 0; }
-    /* line 134, ../../resources/assets/sass/material/module/_alerts.scss */
+    /* line 132, ../../resources/assets/sass/material/module/_alerts.scss */
     .alert-box-tp.alert > span {
       text-align: left;
       color: #555555;
       padding-left: 0.75rem; }
-  /* line 143, ../../resources/assets/sass/material/module/_alerts.scss */
+  /* line 141, ../../resources/assets/sass/material/module/_alerts.scss */
   .alert-box-tp.warning i.fa:before, .alert-box-tp.warning i.icon-alert:before {
-    content: "\F026"; }
-  /* line 153, ../../resources/assets/sass/material/module/_alerts.scss */
+    content: "\F02A";
+    color: #EABD00; }
+  /* line 150, ../../resources/assets/sass/material/module/_alerts.scss */
   .alert-box-tp.info i.fa:before, .alert-box-tp.info i.icon-alert:before {
-    content: "\F2FD"; }
-  /* line 161, ../../resources/assets/sass/material/module/_alerts.scss */
+    content: "\F2FD";
+    color: #15B7FF; }
+  /* line 158, ../../resources/assets/sass/material/module/_alerts.scss */
   .alert-box-tp.alert-close {
     opacity: 0; }
 
-/* line 166, ../../resources/assets/sass/material/module/_alerts.scss */
+/* line 162, ../../resources/assets/sass/material/module/_alerts.scss */
 .notice-box-tp {
   font-family: "San Francisco", "Helvetica Neue", Helvetica, Roboto, Arial, sans-serif;
   font-size: 1rem;
@@ -33660,7 +33590,7 @@ ul.pagination {
   border-color: #e2e2e2;
   color: #174d6b;
   border-radius: 4px; }
-  /* line 176, ../../resources/assets/sass/material/module/_alerts.scss */
+  /* line 171, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-box-tp .close {
     right: 0.25rem;
     background: inherit;
@@ -33673,81 +33603,73 @@ ul.pagination {
     position: absolute;
     top: 30%;
     color: #BBBBBB;
+    display: table-cell;
+    float: none;
     font-weight: 300;
     font-size: 1.375rem;
-    font-font-weight: 300;
-    padding: 0.125rem 0 0 0;
-    right: 17px;
-    top: 17px;
+    line-height: 12px;
     margin-top: 0;
-    line-height: 12px; }
+    padding: 0.125rem 0 0 1.0625rem;
+    position: relative;
+    right: auto;
+    top: auto; }
     /* line 96, ../../resources/assets/libs/foundation/scss/foundation/components/_alert-boxes.scss */
     .notice-box-tp .close:hover, .notice-box-tp .close:focus {
       opacity: 0.7; }
-    /* line 190, ../../resources/assets/sass/material/module/_alerts.scss */
+    /* line 187, ../../resources/assets/sass/material/module/_alerts.scss */
     .notice-box-tp .close:hover, .notice-box-tp .close:focus {
       text-decoration: none; }
-  /* line 195, ../../resources/assets/sass/material/module/_alerts.scss */
+  /* line 192, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-box-tp.radius {
     border-radius: 4px; }
-  /* line 196, ../../resources/assets/sass/material/module/_alerts.scss */
+  /* line 193, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-box-tp.round {
     border-radius: 1000px; }
-  /* line 198, ../../resources/assets/sass/material/module/_alerts.scss */
-  .notice-box-tp > span {
+  /* line 195, ../../resources/assets/sass/material/module/_alerts.scss */
+  .notice-box-tp > ul {
     display: table-cell;
     vertical-align: top;
     width: 100%;
-    line-height: 1.3;
     padding-left: 0.625rem;
-    color: #555555;
-    font-weight: 300; }
-  /* line 210, ../../resources/assets/sass/material/module/_alerts.scss */
+    list-style: none; }
+    /* line 204, ../../resources/assets/sass/material/module/_alerts.scss */
+    .notice-box-tp > ul > li {
+      font-weight: 300;
+      line-height: 1.3;
+      color: #555555;
+      margin-bottom: 10px;
+      font-size: 0.875rem;
+      font-weight: 300; }
+      /* line 212, ../../resources/assets/sass/material/module/_alerts.scss */
+      .notice-box-tp > ul > li:last-child {
+        margin-bottom: 0; }
+  /* line 218, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-box-tp .icon-alert {
     display: table-cell;
     vertical-align: top;
     width: auto;
     margin: 0;
     font-size: 1.125rem; }
-  /* line 222, ../../resources/assets/sass/material/module/_alerts.scss */
+  /* line 230, ../../resources/assets/sass/material/module/_alerts.scss */
+  .notice-box-tp.succes, .notice-box-tp.alert, .notice-box-tp.warning, .notice-box-tp.info {
+    padding: 1.0625rem; }
+  /* line 234, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-box-tp.success, .accordion-theme-alt .notice-box-tp.state-attached-theme.secondary:hover, .accordion-theme-alt .notice-box-tp.state-attached-theme.gray-light:hover {
-    background-color: #5EB741;
-    border-color: #55a53b;
-    color: #876d00;
-    background-image: url('data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4gPHN2ZyB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJncmFkIiBncmFkaWVudFVuaXRzPSJvYmplY3RCb3VuZGluZ0JveCIgeDE9IjAuNSIgeTE9IjAuMCIgeDI9IjAuNSIgeTI9IjEuMCI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzdkYzg2NCIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzVlYjc0MSIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjZ3JhZCkiIC8+PC9zdmc+IA==');
-    background-size: 100%;
-    background-image: -webkit-gradient(linear, 50% 0%, 50% 100%, color-stop(0%, #7dc864), color-stop(100%, #5eb741));
-    background-image: -moz-linear-gradient(#7dc864, #5eb741);
-    background-image: -webkit-linear-gradient(#7dc864, #5eb741);
-    background-image: linear-gradient(#7dc864, #5eb741); }
-    /* line 230, ../../resources/assets/sass/material/module/_alerts.scss */
+    border: 1px solid #14ce00;
+    padding: 1.0625rem; }
+    /* line 239, ../../resources/assets/sass/material/module/_alerts.scss */
     .notice-box-tp.success .icon-alert:before, .accordion-theme-alt .notice-box-tp.state-attached-theme.secondary:hover .icon-alert:before, .accordion-theme-alt .notice-box-tp.state-attached-theme.gray-light:hover .icon-alert:before {
-      content: "\F5E1"; }
-  /* line 238, ../../resources/assets/sass/material/module/_alerts.scss */
+      content: "\F5E1";
+      color: #14ce00; }
+  /* line 246, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-box-tp.alert {
-    border-style: solid;
-    border-width: 1px;
-    display: block;
-    font-size: 0.875rem;
-    font-weight: 600;
-    margin-bottom: 0.3125rem;
-    padding: 0.9375rem 0.9375rem 0.9375rem 2.5rem;
-    position: relative;
-    -moz-transition: opacity 300ms ease-out;
-    -o-transition: opacity 300ms ease-out;
-    -webkit-transition: opacity 300ms ease-out;
-    transition: opacity 300ms ease-out;
-    background-color: #fbfbfb;
-    border-color: #e2e2e2;
-    color: #174d6b;
-    border-radius: 4px;
     border: 1px solid #F44336;
-    padding: 1.0625rem 2.875rem 1.0625rem 1.0625rem; }
-    /* line 244, ../../resources/assets/sass/material/module/_alerts.scss */
+    padding: 1.0625rem; }
+    /* line 251, ../../resources/assets/sass/material/module/_alerts.scss */
     .notice-box-tp.alert .icon-alert:before {
       content: "\F15A";
       color: #F44336; }
-  /* line 252, ../../resources/assets/sass/material/module/_alerts.scss */
+  /* line 258, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-box-tp.secondary {
     background-color: #3199D3;
     border-color: #298bc1;
@@ -33758,38 +33680,26 @@ ul.pagination {
     background-image: -moz-linear-gradient(#5aaddc, #3199d3);
     background-image: -webkit-linear-gradient(#5aaddc, #3199d3);
     background-image: linear-gradient(#5aaddc, #3199d3); }
-    /* line 260, ../../resources/assets/sass/material/module/_alerts.scss */
+    /* line 266, ../../resources/assets/sass/material/module/_alerts.scss */
     .notice-box-tp.secondary .icon-alert:before {
       content: "\F5D6"; }
-  /* line 268, ../../resources/assets/sass/material/module/_alerts.scss */
+  /* line 272, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-box-tp.warning {
-    background-color: #E2AC00;
-    border-color: #cb9b00;
-    color: #876d00;
-    background-image: url('data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4gPHN2ZyB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJncmFkIiBncmFkaWVudFVuaXRzPSJvYmplY3RCb3VuZGluZ0JveCIgeDE9IjAuNSIgeTE9IjAuMCIgeDI9IjAuNSIgeTI9IjEuMCI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmYzkxYyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyYWMwMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjZ3JhZCkiIC8+PC9zdmc+IA==');
-    background-size: 100%;
-    background-image: -webkit-gradient(linear, 50% 0%, 50% 100%, color-stop(0%, #ffc91c), color-stop(100%, #e2ac00));
-    background-image: -moz-linear-gradient(#ffc91c, #e2ac00);
-    background-image: -webkit-linear-gradient(#ffc91c, #e2ac00);
-    background-image: linear-gradient(#ffc91c, #e2ac00); }
-    /* line 276, ../../resources/assets/sass/material/module/_alerts.scss */
+    border: 1px solid #EABD00;
+    padding: 1.0625rem; }
+    /* line 282, ../../resources/assets/sass/material/module/_alerts.scss */
     .notice-box-tp.warning .icon-alert:before {
-      content: "\F02A"; }
-  /* line 284, ../../resources/assets/sass/material/module/_alerts.scss */
+      content: "\F02A";
+      color: #EABD00; }
+  /* line 289, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-box-tp.info {
-    background-color: #a0d3e8;
-    border-color: #80c4e0;
-    color: #174d6b;
-    background-image: url('data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4gPHN2ZyB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJncmFkIiBncmFkaWVudFVuaXRzPSJvYmplY3RCb3VuZGluZ0JveCIgeDE9IjAuNSIgeTE9IjAuMCIgeDI9IjAuNSIgeTI9IjEuMCI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2IzZGNlZCIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2EwZDNlOCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjZ3JhZCkiIC8+PC9zdmc+IA==');
-    background-size: 100%;
-    background-image: -webkit-gradient(linear, 50% 0%, 50% 100%, color-stop(0%, #b3dced), color-stop(100%, #a0d3e8));
-    background-image: -moz-linear-gradient(#b3dced, #a0d3e8);
-    background-image: -webkit-linear-gradient(#b3dced, #a0d3e8);
-    background-image: linear-gradient(#b3dced, #a0d3e8); }
-    /* line 291, ../../resources/assets/sass/material/module/_alerts.scss */
+    border: 1px solid #15B7FF;
+    padding: 1.0625rem; }
+    /* line 294, ../../resources/assets/sass/material/module/_alerts.scss */
     .notice-box-tp.info .icon-alert:before {
-      content: "\F2FD"; }
-  /* line 299, ../../resources/assets/sass/material/module/_alerts.scss */
+      content: "\F2FD";
+      color: #15B7FF; }
+  /* line 301, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-box-tp.gray-base {
     background-color: #8D8D8D;
     border-color: #7f7f7f;
@@ -33797,7 +33707,7 @@ ul.pagination {
     background-image: none;
     background-color: #8D8D8D;
     color: #FFFFFF; }
-  /* line 306, ../../resources/assets/sass/material/module/_alerts.scss */
+  /* line 308, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-box-tp.gray-light {
     background-color: #b5b5b5;
     border-color: #a3a3a3;
@@ -33805,7 +33715,7 @@ ul.pagination {
     background-image: none;
     background-color: #b5b5b5;
     color: #FFFFFF; }
-  /* line 313, ../../resources/assets/sass/material/module/_alerts.scss */
+  /* line 315, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-box-tp.gray-dark {
     background-color: #5c5c5c;
     border-color: #525252;
@@ -33813,11 +33723,11 @@ ul.pagination {
     background-image: none;
     background-color: #5c5c5c;
     color: #FFFFFF; }
-  /* line 320, ../../resources/assets/sass/material/module/_alerts.scss */
+  /* line 322, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-box-tp.alert-close {
     opacity: 0; }
 
-/* line 324, ../../resources/assets/sass/material/module/_alerts.scss */
+/* line 326, ../../resources/assets/sass/material/module/_alerts.scss */
 .notice-outline-tp {
   border-style: solid;
   border-width: 1px;
@@ -33838,7 +33748,7 @@ ul.pagination {
   border-color: #eac300;
   color: #eac300;
   padding: 0.1875rem 0.625rem; }
-  /* line 328, ../../resources/assets/sass/material/module/_alerts.scss */
+  /* line 330, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-outline-tp .close {
     right: 0.25rem;
     background: inherit;
@@ -33853,77 +33763,77 @@ ul.pagination {
     /* line 96, ../../resources/assets/libs/foundation/scss/foundation/components/_alert-boxes.scss */
     .notice-outline-tp .close:hover, .notice-outline-tp .close:focus {
       opacity: 0.7; }
-  /* line 330, ../../resources/assets/sass/material/module/_alerts.scss */
+  /* line 332, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-outline-tp.radius {
     border-radius: 4px; }
-  /* line 331, ../../resources/assets/sass/material/module/_alerts.scss */
+  /* line 333, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-outline-tp.round {
     border-radius: 1000px; }
-  /* line 338, ../../resources/assets/sass/material/module/_alerts.scss */
+  /* line 340, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-outline-tp > * {
     line-height: 1; }
-  /* line 342, ../../resources/assets/sass/material/module/_alerts.scss */
+  /* line 344, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-outline-tp > span {
     display: table-cell;
     vertical-align: top;
     width: 100%;
     line-height: 1.3;
     padding-left: 0.3125rem; }
-  /* line 352, ../../resources/assets/sass/material/module/_alerts.scss */
+  /* line 354, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-outline-tp .icon-alert {
     display: table-cell;
     vertical-align: top;
     width: auto;
     margin: 0;
     font-size: 1.125rem; }
-  /* line 363, ../../resources/assets/sass/material/module/_alerts.scss */
+  /* line 365, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-outline-tp.success, .accordion-theme-alt .notice-outline-tp.state-attached-theme.secondary:hover, .accordion-theme-alt .notice-outline-tp.state-attached-theme.gray-light:hover {
-    border-color: #5EB741;
-    color: #5EB741; }
-    /* line 368, ../../resources/assets/sass/material/module/_alerts.scss */
+    border-color: #14ce00;
+    color: #14ce00; }
+    /* line 370, ../../resources/assets/sass/material/module/_alerts.scss */
     .notice-outline-tp.success .icon-alert:before, .accordion-theme-alt .notice-outline-tp.state-attached-theme.secondary:hover .icon-alert:before, .accordion-theme-alt .notice-outline-tp.state-attached-theme.gray-light:hover .icon-alert:before {
       content: "\F5E1"; }
-  /* line 376, ../../resources/assets/sass/material/module/_alerts.scss */
+  /* line 378, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-outline-tp.alert {
     border-color: #F44336;
     color: #F44336; }
-    /* line 381, ../../resources/assets/sass/material/module/_alerts.scss */
+    /* line 383, ../../resources/assets/sass/material/module/_alerts.scss */
     .notice-outline-tp.alert .icon-alert:before {
       content: "\F5D6"; }
-  /* line 389, ../../resources/assets/sass/material/module/_alerts.scss */
+  /* line 391, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-outline-tp.secondary {
     border-color: #3199D3;
     color: #3199D3; }
-    /* line 394, ../../resources/assets/sass/material/module/_alerts.scss */
+    /* line 396, ../../resources/assets/sass/material/module/_alerts.scss */
     .notice-outline-tp.secondary .icon-alert:before {
       content: "\F5D6"; }
-  /* line 402, ../../resources/assets/sass/material/module/_alerts.scss */
+  /* line 404, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-outline-tp.warning {
-    border-color: #E2AC00;
-    color: #E2AC00; }
-    /* line 407, ../../resources/assets/sass/material/module/_alerts.scss */
+    border-color: #EABD00;
+    color: #EABD00; }
+    /* line 409, ../../resources/assets/sass/material/module/_alerts.scss */
     .notice-outline-tp.warning .icon-alert:before {
       content: "\F02A"; }
-  /* line 415, ../../resources/assets/sass/material/module/_alerts.scss */
+  /* line 417, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-outline-tp.info {
-    border-color: #61b6d9;
-    color: #61b6d9; }
-    /* line 420, ../../resources/assets/sass/material/module/_alerts.scss */
+    border-color: #0099dd;
+    color: #0099dd; }
+    /* line 422, ../../resources/assets/sass/material/module/_alerts.scss */
     .notice-outline-tp.info .icon-alert:before {
       content: "\F2FD"; }
-  /* line 428, ../../resources/assets/sass/material/module/_alerts.scss */
+  /* line 430, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-outline-tp.gray-base {
     border-color: #8D8D8D;
     color: #8D8D8D; }
-  /* line 433, ../../resources/assets/sass/material/module/_alerts.scss */
+  /* line 435, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-outline-tp.gray-light {
     border-color: #b5b5b5;
     color: #b5b5b5; }
-  /* line 438, ../../resources/assets/sass/material/module/_alerts.scss */
+  /* line 440, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-outline-tp.gray-dark {
     border-color: #5c5c5c;
     color: #5c5c5c; }
-  /* line 443, ../../resources/assets/sass/material/module/_alerts.scss */
+  /* line 445, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-outline-tp.alert-close {
     opacity: 0; }
 
@@ -44246,7 +44156,7 @@ ul.list-circles-entrepreneurship {
 .check-succes {
   margin-left: 0.3125rem;
   font-size: 1.25rem;
-  color: #5EB741; }
+  color: #14ce00; }
 
 /* line 334, ../../resources/assets/sass/material/module/_forms.scss */
 .check-error {
@@ -50013,13 +49923,13 @@ ul.tags-icon-list {
     width: 0%; }
   /* line 91, ../../resources/assets/sass/material/module/_progress-bars.scss */
   .progress-tooltip.success:before, .accordion-theme-alt .progress-tooltip.state-attached-theme.secondary:hover:before, .accordion-theme-alt .progress-tooltip.state-attached-theme.gray-light:hover:before {
-    background-color: #5EB741; }
+    background-color: #14ce00; }
   /* line 92, ../../resources/assets/sass/material/module/_progress-bars.scss */
   .progress-tooltip.success[data-value-progress="100"]:after, .accordion-theme-alt .progress-tooltip[data-value-progress="100"].state-attached-theme.secondary:hover:after, .accordion-theme-alt .progress-tooltip[data-value-progress="100"].state-attached-theme.gray-light:hover:after {
-    background-color: #5EB741; }
+    background-color: #14ce00; }
   /* line 93, ../../resources/assets/sass/material/module/_progress-bars.scss */
   .progress-tooltip.success .meter, .accordion-theme-alt .progress-tooltip.state-attached-theme.secondary:hover .meter, .accordion-theme-alt .progress-tooltip.state-attached-theme.gray-light:hover .meter {
-    background: #5EB741;
+    background: #14ce00;
     display: block;
     height: 100%;
     float: left;
@@ -50706,10 +50616,10 @@ ul.list-user-likes {
   font-size: 1.5625rem; }
 /* line 699, ../../resources/assets/sass/material/base/_global.scss */
 .fc-unthemed .fc-event.confirm {
-  background-color: #E2AC00; }
+  background-color: #EABD00; }
 /* line 704, ../../resources/assets/sass/material/base/_global.scss */
 .fc-unthemed .fc-event.confirmed {
-  background-color: #5EB741; }
+  background-color: #14ce00; }
 /* line 709, ../../resources/assets/sass/material/base/_global.scss */
 .fc-unthemed .fc-event.disabled {
   filter: progid:DXImageTransform.Microsoft.Alpha(Opacity=60);
@@ -51095,7 +51005,7 @@ ul.format-countdown > li {
     /* line 63, ../../resources/assets/sass/material/module/_icons.scss */
     .notify-quantity .quantity-value.success, .notify-quantity .accordion-theme-alt .quantity-value.state-attached-theme.secondary:hover, .accordion-theme-alt .notify-quantity .quantity-value.state-attached-theme.secondary:hover, .notify-quantity .accordion-theme-alt .quantity-value.state-attached-theme.gray-light:hover, .accordion-theme-alt .notify-quantity .quantity-value.state-attached-theme.gray-light:hover {
       color: #FFFFFF;
-      background-color: #5EB741; }
+      background-color: #14ce00; }
     /* line 67, ../../resources/assets/sass/material/module/_icons.scss */
     .notify-quantity .quantity-value.alert {
       color: #FFFFFF;
@@ -51103,11 +51013,11 @@ ul.format-countdown > li {
     /* line 71, ../../resources/assets/sass/material/module/_icons.scss */
     .notify-quantity .quantity-value.warning {
       color: #FFFFFF;
-      background-color: #E2AC00; }
+      background-color: #EABD00; }
     /* line 75, ../../resources/assets/sass/material/module/_icons.scss */
     .notify-quantity .quantity-value.info {
       color: #FFFFFF;
-      background-color: #a0d3e8; }
+      background-color: #15B7FF; }
     /* line 79, ../../resources/assets/sass/material/module/_icons.scss */
     .notify-quantity .quantity-value.secondary {
       color: #FFFFFF;
@@ -64790,7 +64700,7 @@ ul.format-countdown > li {
         /* line 63, ../../resources/assets/sass/material/module/_icons.scss */
         #main-wrap #registration-user-wrapper .registration-process-menu .tab-title .registration-menu-item .registration-circle-number.success, #main-wrap #registration-user-wrapper .registration-process-menu .tab-title .registration-menu-item .accordion-theme-alt .registration-circle-number.state-attached-theme.secondary:hover, .accordion-theme-alt #main-wrap #registration-user-wrapper .registration-process-menu .tab-title .registration-menu-item .registration-circle-number.state-attached-theme.secondary:hover, #main-wrap #registration-user-wrapper .registration-process-menu .tab-title .registration-menu-item .accordion-theme-alt .registration-circle-number.state-attached-theme.gray-light:hover, .accordion-theme-alt #main-wrap #registration-user-wrapper .registration-process-menu .tab-title .registration-menu-item .registration-circle-number.state-attached-theme.gray-light:hover {
           color: #FFFFFF;
-          background-color: #5EB741; }
+          background-color: #14ce00; }
         /* line 67, ../../resources/assets/sass/material/module/_icons.scss */
         #main-wrap #registration-user-wrapper .registration-process-menu .tab-title .registration-menu-item .registration-circle-number.alert {
           color: #FFFFFF;
@@ -64798,11 +64708,11 @@ ul.format-countdown > li {
         /* line 71, ../../resources/assets/sass/material/module/_icons.scss */
         #main-wrap #registration-user-wrapper .registration-process-menu .tab-title .registration-menu-item .registration-circle-number.warning {
           color: #FFFFFF;
-          background-color: #E2AC00; }
+          background-color: #EABD00; }
         /* line 75, ../../resources/assets/sass/material/module/_icons.scss */
         #main-wrap #registration-user-wrapper .registration-process-menu .tab-title .registration-menu-item .registration-circle-number.info {
           color: #FFFFFF;
-          background-color: #a0d3e8; }
+          background-color: #15B7FF; }
         /* line 79, ../../resources/assets/sass/material/module/_icons.scss */
         #main-wrap #registration-user-wrapper .registration-process-menu .tab-title .registration-menu-item .registration-circle-number.secondary {
           color: #FFFFFF;
