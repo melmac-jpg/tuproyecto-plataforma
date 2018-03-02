@@ -635,6 +635,8 @@ app || (app = {});
 
 			this.model.save(data, {patch:true, wait:true, success: function (model, resp, opts) {
 
+				console.log(model, resp);
+
 				if( !resp.success )
 					return;
 
