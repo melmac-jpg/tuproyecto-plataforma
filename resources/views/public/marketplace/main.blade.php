@@ -22,7 +22,8 @@
 						<li>
 							<div class="row">
 								<div class="small-12 columns input-field">
-									<input type="text" name="name_provider" id="nombre_proveedor" value="<%- typeof(name_provider) !== 'undefined' ? name_provider : '' %>" class="keyup-search">
+									<select name="provider" id="nombre_proveedor" class="browser-default choice-select-autocomplete change-choice" data-ajax--url="<%= window.Misc.urlFull( Route.route('usuario.index') ) %>" data-param="<%- window._tp.getRole['seller'] %>" data-initial-value="<%- typeof(provider) !== 'undefined' ? provider : '' %>" data-placeholder="Seleccione {{ transtp('marketplace.filters.provider') }}" placeholder="Seleccione {{ transtp('marketplace.filters.provider') }}">
+									</select>
 									<label for="nombre_proveedor">{{ transtp('marketplace.filters.provider') }}</label>
 								</div>
 							</div>

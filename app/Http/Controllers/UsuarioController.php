@@ -40,6 +40,9 @@ class UsuarioController extends Controller {
 	public function index()
 	{
 		if(Request::ajax()) {
+			if(Input::has('data') || Input::has('dataId')){
+				return response()->json(Usuario::getConsultants());
+			}
 			return response()->json(Usuario::getDataUsers());
         }
         return view('core.user.main');

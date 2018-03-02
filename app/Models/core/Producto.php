@@ -200,8 +200,8 @@ class Producto extends BaseModel {
 		}
 
 		// Filters
-		if(Input::has('name_provider')) {
-            $query->whereRaw("entity.nombre_usuario ILIKE '%".Input::get('name_provider')."%'");
+		if(Input::has('provider')) {
+            $query->where("usuario.codigo_usuario", '=', Input::get('provider'));
         }
 
 		if(Input::has('name')) {

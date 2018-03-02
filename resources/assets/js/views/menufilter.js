@@ -149,7 +149,7 @@ app || (app = {});
 						category: '',
 						class_product: '',
 						name: '',
-						name_provider: '',
+						provider: '',
 						modality: ''
 					};
 
