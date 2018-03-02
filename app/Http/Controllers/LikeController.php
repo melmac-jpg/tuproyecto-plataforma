@@ -201,10 +201,10 @@ class LikeController extends Controller {
 					$like->save();
 
 					// Gamification (remove points) (Depending of resource)
-		   			$object = Like::getResourceLike($like->id_recurso, $like->codigo_recurso_modulo);
-		   			if(!is_null($object) && !is_null($object->gamification_class) && !is_null($object->resource)){
-			   			PuntoUsuario::gamification($object->gamification_class, Estado::getState('removed'), $object->resource->codigo_usuario, $like->codigo_like);
-		   			}
+		   			// $object = Like::getResourceLike($like->id_recurso, $like->codigo_recurso_modulo);
+		   			// if(!is_null($object) && !is_null($object->gamification_class) && !is_null($object->resource)){
+			   		// 	PuntoUsuario::gamification($object->gamification_class, Estado::getState('removed'), $object->resource->codigo_usuario, $like->codigo_like);
+		   			// }
 					// Commit Transaction
 					DB::commit();
 				}else{

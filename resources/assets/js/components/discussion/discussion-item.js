@@ -1,16 +1,18 @@
 // resources/assets/js/components/discussion/discussion-item.js
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
-// import { connect } from 'react-redux';
 import Misc from '../../helpers/misc';
-import { thumbs } from '../../helpers/states';
 import laroute from '../../helpers/laroute';
 import moment from 'moment';
 import { decorators } from '@orange-marmalade/paginate-this';
 import { LIST_ID as listIdDiscussionComment } from '../../stores/discussion-comment';
+import { RECIPE_ID as recipeIdLike, LIST_ID as listIdLike } from '../../stores/like';
+import { thumbs, getModule } from '../../helpers/states';
+import { namedContent } from '../../helpers/redux-utils';
 
 // app components
 import DiscussionCommentList from './discussion-comment-list';
+import Like from '../like/like';
 
 const createMarkup = (markup) => {
   return {__html: markup};
@@ -53,12 +55,14 @@ class DiscussionItem extends Component {
     render() {
         const { record, ...props } = this.props;
         const listIdDiscussionCommentNamed = `${listIdDiscussionComment}_${record.cod}`;
+        const recipeIdLikeNamed = `${recipeIdLike}_${record.cod}_${namedContent(getModule('discussion'))}`;
+        const listIdLikeNamed = `${listIdLike}_${record.cod}_${namedContent(getModule('discussion'))}`;
 
         return(
             <article className="discussion-post-box">
-                { record.owner &&
+                {/* record.owner &&
                     <a href="#" className="close content-close discussion-post-hide" title="Remover discusión">×</a>
-                }
+                */}
                 <ul className="inline-list-grid align-top no-spacing">
                     <li className="has-image">
                         <a href={Misc.urlFull(laroute.route('usuario.nickname', {nickname: record.nicknameUsuario}))} className="rounded-thumb no-outline" title={record.nombreUsuario}>
@@ -86,12 +90,15 @@ class DiscussionItem extends Component {
                         {/* discussion footer box */}
                         <div className="post-footer-box">
                             <ul className="footer-box-icons post-icons-list">
-                                {/*<li>
-                                    <a href="#" className="data-post-share TPlikelink no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta">
-                                        <i className="icon icon-like icon-14 gutter-right" />
-                                        <span className="data-count-likes">{record.contadorLike}</span>
-                                    </a>
-                                </li>*/}
+                                <li>
+                                    <Like
+                                        recipeId={recipeIdLikeNamed}
+                                        listId={listIdLikeNamed}
+                                        parentSrcparams={record.srcparams}
+                                        idDrop={`drop-ilike-entry-${record.cod}`}
+                                        iconSize={14}
+                                    />
+                                </li>
                                 <li>
                                     <a href="#" onClick={this.handleComments} className="show-comment-field" title="Haz un comentario">
                                         <i className="icon icon-comment icon-14 gutter-right" />

@@ -1,5 +1,6 @@
 // resources/assets/js/middleware/api.js
 // import { normalize, schema } from 'normalizr';
+import '../../config';
 import { camelizeKeys } from 'humps';
 import axios from 'axios';
 

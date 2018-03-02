@@ -23,6 +23,9 @@ a:focus {
 *:focus {
 	outline: 0;
 }
+.close {
+	opacity: 1;
+}
 
 .highlight-search {
 	color: $sky-blue !important;
@@ -464,7 +467,7 @@ ul.social-box-icons {
 
 		a {
 			display: inline-block;
-			color: $gray-base;
+			color: $gray-light;
 			font: {
 				size: rem-calc(12);
 			}
@@ -537,6 +540,7 @@ ul.social-box-icons {
 
 			.data-count-likes {
 				font-size: rem-calc(12);
+				vertical-align: middle;
 			}
 
 			i {

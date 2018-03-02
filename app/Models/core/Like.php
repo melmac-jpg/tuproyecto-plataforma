@@ -96,6 +96,7 @@ class Like extends Model {
    	public static function buildLike($like)
    	{
 		$object = new \stdClass();
+		$object->cod = $like->codigo_like;
 		$object->codigo_like = $like->codigo_like;
 		$object->codigo_usuario = $like->codigo_usuario;
 		$object->fecha_like = $like->fecha_like;

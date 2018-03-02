@@ -56,7 +56,7 @@
 							'class' => 'validate',
 							'required' => 'required'
 						]) !!}
-						<label for="password">Contraseña</label>
+						<label for="password" data-error="">Contraseña</label>
 					</div>
 				</div>
 

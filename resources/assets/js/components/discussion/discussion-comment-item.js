@@ -2,11 +2,14 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import Misc from '../../helpers/misc';
-import { thumbs } from '../../helpers/states';
+import { thumbs, getModule } from '../../helpers/states';
 import moment from 'moment';
 import { decorators } from '@orange-marmalade/paginate-this';
+import { namedContent } from '../../helpers/redux-utils';
+import { RECIPE_ID as recipeIdLike, LIST_ID as listIdLike } from '../../stores/like';
 
 // app components
+import Like from '../like/like';
 
 const createMarkup = (markup) => {
   return {__html: markup};
@@ -25,6 +28,9 @@ const DiscussionCommentItem = ({ record, ...props }) => {
             container: nodeTxt
         });
     }
+
+    const recipeIdLikeNamed = `${recipeIdLike}_${record.cod}_${namedContent(getModule('comment'))}`;
+    const listIdLikeNamed = `${listIdLike}_${record.cod}_${namedContent(getModule('comment'))}`;
 
     return(
         <article className="user-comment">
@@ -52,14 +58,17 @@ const DiscussionCommentItem = ({ record, ...props }) => {
                         />
                     </div>
 
-                    {/*<ul className="comment-icons-list">
+                    <ul className="comment-icons-list">
                         <li>
-                            <a href="#" className="data-post-share TPlikelink no-text-like" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta">
-                                <i className="icon icon-like icon-14 gutter-right" />
-                                <span className="data-count-likes">{record.contadorLike}</span>
-                            </a>
+                            <Like
+                                recipeId={recipeIdLikeNamed}
+                                listId={listIdLikeNamed}
+                                parentSrcparams={record.srcparams}
+                                idDrop={`drop-ilike-entry-${record.cod}`}
+                                iconSize={14}
+                            />
                         </li>
-                    </ul>*/}
+                    </ul>
                 </li>
             </ul>
         </article>

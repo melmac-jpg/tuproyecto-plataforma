@@ -10,8 +10,7 @@ import { decorators, currentQuery } from '@orange-marmalade/paginate-this';
 import { range, isEqual } from 'lodash';
 import NoSSR from 'react-no-ssr';
 import { thumbs } from '../../helpers/states';
-import { loadSVGEntryAnimation } from '../../init-app';
-import { formatMessage } from '../../init-app';
+import { loadSVGEntryAnimation, formatMessage } from '../../init-app';
 
 // app components
 import Publishing from './publishing';

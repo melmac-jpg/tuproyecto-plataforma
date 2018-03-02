@@ -108,7 +108,7 @@ class Form extends Component {
     }
 
     render () {
-        const { id, children, onSubmit, onChange, formRef, ...rest } = this.props;
+        const { id, children, onSubmit, onChange, formRef, staticContext, ...rest } = this.props;
 
         return (
             <form

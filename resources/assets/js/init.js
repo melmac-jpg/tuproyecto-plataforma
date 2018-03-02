@@ -2323,6 +2323,7 @@ var app = app || {};
                 'singleText': /[^\s](.|[\n\r])*/i,
                 'longText': /[^\s](.[\n\r]*?)*/i,
                 'number_format': /^[-+]?\d+((([,.]{1})\d{3})(\3\d{3})*)*([.,]{1}\d+)?$/
+                // 'password': /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[$¡!#])([A-Za-z\d$¡!#]){0,128}$/
             },
             validators: {
                 maxLength: function(el, required, parent) {

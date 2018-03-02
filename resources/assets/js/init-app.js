@@ -78,6 +78,7 @@ const initApp = module.exports = exports = function () {
     datepickerTrigger();
     initConfigForm();
     noCloseModal();
+    noScrollModal();
     (new InitAnimated()).initialize();
 }
 // Initialize methods immediately
@@ -1074,4 +1075,24 @@ const noCloseModal = module.exports.noCloseModal = (element) => {
         var $el = $(el);
         $el.foundation('reveal', {close_on_background_click:false, close_on_esc:false});
     });
+}
+const noScrollModal = module.exports.noScrollModal = (element) => {
+    const $selector = $(element).length ? $(element) : $('[data-reveal][data-noscroll]');
+
+    const noScrolling = (event) => {
+        if(event.namespace != 'fndtn.reveal') return;
+
+        document.body.style.overflow = 'hidden';
+    }
+    const scrolling = (event) => {
+        if(event.namespace != 'fndtn.reveal') return;
+
+        document.body.style.overflow = 'auto';
+    }
+
+    $(document).off('open.fndtn.reveal', $selector, noScrolling);
+    $(document).on('open.fndtn.reveal', $selector, noScrolling);
+
+    $(document).off('closed.fndtn.reveal', $selector, scrolling);
+    $(document).on('closed.fndtn.reveal', $selector, scrolling);
 }

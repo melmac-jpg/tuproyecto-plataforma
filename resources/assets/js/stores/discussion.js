@@ -1,64 +1,52 @@
 // resources/assets/js/stores/discussion.js
 import laroute from '../helpers/laroute.js';
 import createPaginator, { composables } from './paginator';
-import { getModule } from '../helpers/states';
-import { combineReducers } from 'redux';
-import { attachReducers } from './store';
 import { dynamicRecipes as dynamicComments } from './discussion-comment';
+import { dynamicRecipes as dynamicLikes, dynamicRecipeLikes } from './like';
 import { getItem } from '@orange-marmalade/paginate-this';
+import { get as getProp } from 'lodash';
+import { getModule } from '../helpers/states';
+import {
+    buildActionType as actionType,
+    composeDynamicReducers,
+    namedContent
+} from '../helpers/redux-utils';
 
-const initialState = {};
+const initialState = {
+    like: {
+        recipes: {}
+    }
+};
 const stateMap = {};
 
 // set constant to define the list id name
 export const LIST_ID = 'recipeDiscussions';
 
-const actionType = (t, id) => {
-  return `${t}_${id}`;
-}
-
 // ----------------
 // function helpers
 // ----------------
-export function namedDiscussion(modType) {
-    const mod = {
-        [getModule('blog')]: 'Article',
-        [getModule('wall')]: 'Wall',
-        [getModule('forum')]: 'Forum',
-        [getModule('calendar')]: 'Event'
-    };
-    return mod[modType];
-};
+
+const dynamicName = `_${namedContent(getModule('discussion'))}`
+
 /**
  * build discussion recipes for every entry
  * @param { Array|Object } entries
  * @param { Object } options
  */
-export function dynamicRecipes(entries, { location = 'discussion', updateCommentCounter }) {
-    Array.isArray(entries) || (entries = [entries]);
-    let injectDiscussions = {};
-
-    entries.forEach(entry => {
-        if(
-            entry.codigoModulo &&
-            entry.codigoRecursoModulo &&
-            namedDiscussion(entry.codigoModulo)
-        ) {
-            const nameDiscussion = `${LIST_ID}_${namedDiscussion(entry.codigoModulo)}_${entry.codigoRecursoModulo}`;
-
-            injectDiscussions[nameDiscussion] = createDiscussion({
-                listId: nameDiscussion,
-                locator: state => state[location][nameDiscussion],
-                updaterCommentCounter: updateCommentCounter(entry)
+export const dynamicRecipes = composeDynamicReducers({
+    location: 'discussion',
+    nameReducer: (entry) => `${LIST_ID}_${entry.cod}`,
+    createReducer: (entry, { dynamicName, location, updateCounter }) => {
+        if(entry.cod) {
+            return createDiscussion({
+                listId: dynamicName,
+                locator: state => getProp(state, location)[dynamicName],
+                updaterCommentCounter: updateCounter(entry)
             });
         }
-    });
-
-    // attach recipes to store root reducer
-    if( Object.keys(injectDiscussions).length ) {
-       attachReducers({ [location]: combineReducers(injectDiscussions) });
+        return false;
     }
-}
+});
 
 // ------------
 // action types
@@ -96,7 +84,19 @@ export function actionCreators(config) {
 
             return promise.then(resp => {
                 // create the discussion comments recipes reducer
-                dynamicComments(resp.data.items, { updateCommentCounter: _actionCreators.updateCommentCounter });
+                dynamicComments(resp.data.items, { updateCounter: _actionCreators.updateCommentCounter });
+
+                // create the like recipes reducer
+                dynamicLikes(resp.data.items, {
+                    dynamicName,
+                    location: 'discussion.like'
+                });
+
+                // create the like paginator recipes reducer
+                dynamicRecipeLikes(resp.data.items, {
+                    dynamicName,
+                    location: 'discussion.like.recipes'
+                });
 
                 return resp;
             });
@@ -106,7 +106,19 @@ export function actionCreators(config) {
             stateMap[listId].updaterCommentCounter && dispatch(stateMap[listId].updaterCommentCounter);
 
             // create the discussion comments recipes reducer
-            dynamicComments(data, { updateCommentCounter: _actionCreators.updateCommentCounter });
+            dynamicComments(data, { updateCounter: _actionCreators.updateCommentCounter });
+
+            // create the like recipes reducer
+            dynamicLikes(data, {
+                dynamicName,
+                location: 'discussion.like'
+            });
+
+            // create the like paginator recipes reducer
+            dynamicRecipeLikes(data, {
+                dynamicName,
+                location: 'discussion.like.recipes'
+            });
 
             return data;
         },
@@ -126,18 +138,13 @@ export function actionCreators(config) {
 // --------
 // reducers
 // --------
-export function reducer(state = initialState, action) {
-    const { type, payload, error, data } = action;
-
-    return state;
-}
 // higher order reducer to build a discussion reducer
-export default function createDiscussion(pageConfig = {}) {
+export function createDiscussion(pageConfig = {}) {
     const listId = pageConfig.listId || LIST_ID;
     const resolve = t => actionType(t, listId);
 
     const defaultConfig = {
-        listId: LIST_ID,
+        listId,
         initialSettings: {
             pageSize: 8
         },
@@ -166,4 +173,9 @@ export default function createDiscussion(pageConfig = {}) {
         fetch: pageActions.loadDiscussions,
         afterStore: pageActions.afterStore
     });
+}
+export default function reducer(state = initialState, action) {
+    const { type, payload, error, data } = action;
+
+    return state;
 }

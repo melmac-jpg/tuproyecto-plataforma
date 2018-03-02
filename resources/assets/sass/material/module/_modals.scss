@@ -3,14 +3,23 @@
 // Styles for main reveal modal
 // ----------------------------
 
+//
+// @Variables
+//
+$modal-text-color: $oil !default;
+$modal-function-factor: -10% !default;
+$modal-action-font-size: $text-small !default;
+$modal-action-font-weight: $font-weight-bold !default;
+$modal-margin-action: if(length($reveal-modal-padding) > 1, nth($reveal-modal-padding, 2), $reveal-modal-padding) !default;
+
 // Styles for reveal modal base
 // ----------------------------
 .#{$reveal-modal-class}-main {
 
 	@include reveal-modal-base;
 	@include reveal-modal-style(
-		$bg: $color-main-wrap-alt,
-		$padding: 0px,
+		$bg: $reveal-modal-bg,
+		$padding: 0,
 		$border: false,
 		$box-shadow: true,
 		$top-offset: $reveal-position-top,
@@ -41,9 +50,7 @@
 
 	// modal close button
 	.#{$close-reveal-modal-class} {
-		@include reveal-close(
-			$color: $white
-		);
+		@include reveal-close($color: $gray-light);
 		@include transition(all .2s linear 0s);
 
 		&:hover, &:focus {
@@ -56,21 +63,21 @@
 
 	@at-root .title-modal-top {
     @include border-top-radius($reveal-radius);
-    @extend .content-header-panel;
-    // @extend .no-shadow;
-    padding: {
-    	top: rem-calc(30);
-    	bottom: rem-calc(30);
-    }
+    // @extend .content-header-panel;
+    background-color: $gray-light-alt;
+    padding: $reveal-modal-padding;
+    border-bottom: 1px solid $hr-border-color;
 
     .icon-title-modal {
 			vertical-align: middle;
 			margin-right: rem-calc(10);
+			color: $modal-text-color;
+			line-height: 1.1;
     }
 
 		.inner-title-modal {
       margin: 0;
-      color: $white;
+      color: $modal-text-color;
       font: {
       	weight: $font-weight-bold;
       }
@@ -80,12 +87,47 @@
 		position: relative;
 		width: 100%;
 		height: auto;
-		padding: rem-calc(30 30 30);
+		padding: $reveal-modal-padding;
+		padding-top: rem-calc(30);
+		color: $gray-dark;
 	}
 	@at-root .footer-modal {
 		width: 100%;
 		height: auto;
-		padding: rem-calc(15 30 15);
+		padding: if(length($reveal-modal-padding) > 1, nth($reveal-modal-padding, 2), $reveal-modal-padding);
+		text-align: right;
+
+		a:not(.btn):not(.btn-large):not(.btn-floating):not(.button) {
+			display: inline-block;
+			vertical-align: middle;
+			margin-right: $modal-margin-action;
+			text-transform: uppercase;
+			color: $modal-text-color;
+			font: {
+				size: $modal-action-font-size;
+				weight: $modal-action-font-weight;
+			}
+			@include transition(color .3s ease);
+
+			&:hover, &:active, &:focus {
+				text-decoration: none;
+				color: scale-color($modal-text-color, $lightness: $modal-function-factor * -1);
+			}
+		}
+
+		.close-reveal-modal {
+			position: static;
+	    color: $modal-text-color;
+	    font: {
+				size: $modal-action-font-size;
+				weight: $modal-action-font-weight;
+			}
+
+			&:hover, &:active, &:focus {
+				color: scale-color($modal-text-color, $lightness: $modal-function-factor * -1);
+	    	text-shadow: none;
+			}
+		}
 
 		ul.share-modal-btns {
 			> li{
@@ -151,7 +193,11 @@
 		}
 	}
 
-	&#modal-base-tp, &#modal-base-material {
+	&#modal-base-tp,
+		&#modal-base-material,
+			&.modal-base-tp,
+				&.modal-base-material,
+					&.dialog-confirm {
 		height: auto;
 		overflow: visible;
 		@include flexbox((
@@ -209,7 +255,13 @@
 	@media #{$mobile-only}, #{$small-only} {
 		top: 0px !important;
 
-		&.is-fixed, &#modal-base-tp:not(.no-fixed), &#modal-base-material:not(.no-fixed), &.content-scroll.is-fixed  {
+		&.is-fixed,
+			&#modal-base-tp:not(.no-fixed),
+			&#modal-base-material:not(.no-fixed),
+			&.modal-base-tp:not(.no-fixed),
+			&.modal-base-material:not(.no-fixed),
+			&.content-scroll.is-fixed,
+			&.dialog-confirm:not(.no-fixed) {
 			top: 0px !important;
 			max-height: 90%;
 			max-height: 90vh;
@@ -224,7 +276,7 @@
 	// top: $topbar-height;
 }
 // Styles for forms reveal modal
-//----------------------
+//------------------------------
 .#{$reveal-modal-class}-form {
 
 	@include reveal-modal-base;
@@ -376,9 +428,10 @@
 // Style for dialog windows
 // ------------------------
 .dialog-confirm {
-	position: fixed;
-	top: 25% !important;
-	z-index: 1020;
+	// position: fixed;
+	// top: 25% !important;
+	// z-index: 1020;
+	min-height: auto !important;
 
 	p {
 		margin: {

@@ -287,6 +287,7 @@ class Discusion extends Model
 		$object->nickname_usuario = $discussion->nickname_usuario;
 
 		$object->nombre_usuario = $discussion->nombre_usuario;
+		$object->srcparams = TuProyecto::encryptSrcParams([$discussion->codigo_discucion, Recurso::getResource('discusion.gestion')]);
 		return $object;
    	}
 

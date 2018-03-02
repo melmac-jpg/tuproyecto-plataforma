@@ -44,7 +44,9 @@
                     'learn': 24,
                     'marketplace': 25,
                     'calls': 26,
-                    'register': 29
+                    'register': 29,
+                    'discussion': 30,
+                    'comment': 31
                 };
 
                 return moduleTypes[module];

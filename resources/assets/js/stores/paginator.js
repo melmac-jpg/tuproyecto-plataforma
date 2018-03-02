@@ -260,7 +260,7 @@ export default function createPaginator(config) {
             totalCountProp: 'totalEntries',
             ...(config.pageParams || {})
         },
-        cache: true,
+        cache: typeof config.cache !== 'undefined' ? config.cache : true,
         augmentWith: {
             [resolve(actionTypes.ATTACH_ENTRIES)]: (state, action) => {
                 let prevResults = List();

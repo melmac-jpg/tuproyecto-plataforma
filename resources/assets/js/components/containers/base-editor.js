@@ -224,4 +224,4 @@ BaseEditor.defaultProps = {
     editorRef: () => {}
 };
 
-export default BaseEditor;
+export default BaseEditor
