@@ -156,7 +156,7 @@
 </script>
 {{-- invalid data message --}}
 <script type="text/template" id="survey-invalid-message-tpl">
-	<p>Por favor corrige todos los campos requeridos e intenta nuevamente.</p>
+	Por favor corrige todos los campos requeridos e intenta nuevamente.
 </script>
 {{-- cancel message --}}
 <script type="text/template" id="survey-cancel-message-tpl">
