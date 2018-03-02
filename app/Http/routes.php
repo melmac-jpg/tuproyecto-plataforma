@@ -263,6 +263,7 @@ Route::group(['prefix' => 'convocatoria'], function()
 	Route::get('{convocatoria}', ['as' => 'convocatoria.convocatoria', 'uses' => 'ConvocatoriaController@showUrl']);
 });
 Route::resource('convocatoria', 'ConvocatoriaController', ['only' => ['index']]);
+Route::resource('entidad', 'EntidadController', ['only' => ['index']]);
 
 /*
 | Prefix Learn
@@ -410,6 +411,7 @@ Route::resource('faq', 'PreguntaFrecuenteController', ['only' => ['index']]);
 Route::group(['prefix' => 'encuesta'], function()
 {
 	Route::get('register', ['as' => 'encuesta.register', 'uses' => 'EncuestaController@register']);
+	Route::get('aplicar/{encuesta}/{usuario}', ['as' => 'encuesta.aplicar', 'uses' => 'EncuestaController@aplicar']);
 	Route::get('revision/{encuesta}/{usuario}', ['as' => 'encuesta.revision', 'uses' => 'EncuestaController@revision']);
 	Route::get('cancelar/{encuesta}', ['as' => 'encuesta.cancelar', 'uses' => 'EncuestaController@cancelar']);
 	Route::get('informe', ['as' => 'encuesta.informe', 'uses' => 'EncuestaController@informe']);

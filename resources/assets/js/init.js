@@ -1,4 +1,4 @@
-/**
+    /**
 * Init Class
 */
 
@@ -1730,6 +1730,7 @@ var app = app || {};
                                 q: params.term,
                                 page: params.page,
                                 list: $(this).data('list'),
+                                data: $(this).data('param'),
                                 dep: $(this).data('department'),
                                 department: $($(this).data('val')).find(":selected").val()
                             };

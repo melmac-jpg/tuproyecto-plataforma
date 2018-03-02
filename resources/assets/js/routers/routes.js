@@ -59,7 +59,7 @@ app || (app = {});
             'search(/)(?*queryString)': 'getSearchMain',
             'grupo/:grupo(/:tab)': 'getGroup',
             'grupo(/)(?*queryString)': 'getGroupMain',
-            'encuesta/:survey(?*queryString)': 'getSurvey',
+            'encuesta/aplicar/:syrvey/:user(?*queryString)': 'getSurvey',
             'encuesta/revision/:survey/:usersurvey': 'getSurveyReview',
             'register(/)': 'initRegister',
             'notificaciones(/)': 'getNotificationMain',
@@ -1194,9 +1194,11 @@ app || (app = {});
         * get survey
         * @param survey
         */
-        getSurvey: function (survey, queryString) {
+        getSurvey: function (survey, user, queryString) {
 
             var queries = this.parseQueryString(queryString);
+            queries.url_encuesta = survey;
+            queries.codigo_usuario = user;
 
             this.surveyModel = new app.SurveyModel();
             this.surveyModel.idAttribute = 'url_encuesta';
@@ -1207,9 +1209,13 @@ app || (app = {});
                 this.surveyView.undelegateEvents();
             }
 
-            this.surveyView = new app.SurveyView( {model: this.surveyModel, parameters: {'dataFilter': queries} });
-
-            this.surveyModel.fetch();
+            this.surveyView = new app.SurveyView({
+                model: this.surveyModel,
+                parameters: {
+                    params: queries
+                }
+            });
+            this.surveyModel.fetch({ data: queries });
         },
 
         /**
