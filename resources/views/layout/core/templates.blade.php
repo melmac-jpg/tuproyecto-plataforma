@@ -1419,11 +1419,61 @@
 			</div>
 		</div>
 
+		<div class="row">
+			<div class="tablet-6 columns input-field">
+				<label for="fecha_nacimiento_usuario">Fecha constitución</label>
+				<input type="text" name="fecha_nacimiento_usuario" id="fecha_nacimiento_usuario" class="dateafterpk validate" required>
+			</div>
+			<div class="tablet-6 columns input-field">
+				<select name="codigo_sector_interes" id="codigo_sector_interes" class="choice-select browser-default" data-placeholder="Seleccione actividad económica" placeholder="Seleccione actividad económica" required>
+					<option value=""></option>
+					@foreach( App\SectorInteres::getInterests() as $interest)
+						<option value="{{ $interest->codigo_sector_interes }}">{{ $interest->codigo_sector_interes.' - '.$interest->nombre_sector_interes }}</option>
+					@endforeach
+				</select>
+				<label for="codigo_sector_interes">Actividad económica (CIIU)</label>
+			</div>
+		</div>
+
+		<div class="row">
+			<div class="tablet-6 columns input-field">
+				<select name="codigo_tipo_sociedad" id="codigo_tipo_sociedad" class="choice-select browser-default" data-placeholder="Seleccione tipo sociedad" placeholder="Seleccione tipo sociedad" required>
+					<option value=""></option>
+					@foreach( App\TipoSociedad::typeSociety() as $typesocie)
+						<option value="{{ $typesocie->codigo_tipo_sociedad }}">{{ $typesocie->nombre_tipo_sociedad }}</option>
+					@endforeach
+				</select>
+				<label for="codigo_tipo_sociedad">Tipo sociedad</label>
+			</div>
+			<div class="tablet-6 columns input-field">
+				<select name="cubrimiento_entidad" id="cubrimiento_entidad" class="choice-select browser-default" data-placeholder="Seleccione cubrimiento" placeholder="Seleccione cubrimiento" required>
+					<option value=""></option>
+					@foreach( App\Entidad::$cover as $key => $value)
+						<option value="{{ $key }}">{{ $value }}</option>
+					@endforeach
+				</select>
+				<label for="cubrimiento_entidad">Cubrimiento</label>
+			</div>
+		</div>
+
+		<div class="row">
+			<div class="tablet-6 columns input-field">
+				<label for="start-event">Página web</label>
+				<input type="text" name="pagina_web_usuario" id="pagina_web_usuario" class="validate">
+			</div>
+			<div class="tablet-6 columns input-field">
+				<div>
+					<input type="text" name="telefono_usuario" id="telefono_usuario" class="phone-mask-co validate">
+				</div>
+				<label class="active" for="telefono_usuario">Teléfono empresa</label>
+			</div>
+		</div>
+
 		<div class="row col-equal-height align-bottom">
 			<div class="small-6 columns input-field">
-				<select name="codigo_ciudad" id="codigo_ciudad" class="browser-default choice-select-autocomplete change-choice" data-ajax--url="<%= window.Misc.urlFull( Route.route('ciudades.index') ) %>" data-initial-value="<%- typeof(codigo_ciudad) !== 'undefined' ? codigo_ciudad : '' %>" data-placeholder="Seleccione una ciudad" placeholder="Seleccione una ciudad" required>
+				<select name="codigo_ciudad" id="codigo_ciudad" class="browser-default choice-select-autocomplete change-choice" data-ajax--url="<%= window.Misc.urlFull( Route.route('ciudades.index') ) %>" data-initial-value="<%- typeof(codigo_ciudad) !== 'undefined' ? codigo_ciudad : '' %>" data-placeholder="{{ transtp('entities.project.placeholder.city') }}" placeholder="{{ transtp('entities.project.placeholder.city') }}" required>
 				</select>
-				<label>Ciudad:</label>
+				<label>{{ transtp('entities.project.city') }}:</label>
 			</div>
 			<div class="small-6 columns input-field">
 				<textarea required name="biografia_usuario" id="biografia_usuario" cols="50" rows="2" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"><%- biografia_usuario %></textarea>
@@ -1473,9 +1523,9 @@
 
 		<div class="row col-equal-height align-bottom">
 			<div class="small-6 columns input-field">
-				<select name="codigo_ciudad" id="codigo_ciudad" class="browser-default choice-select-autocomplete change-choice" data-ajax--url="<%= window.Misc.urlFull( Route.route('ciudades.index') ) %>" data-initial-value="<%- typeof(codigo_ciudad) !== 'undefined' ? codigo_ciudad : '' %>" data-placeholder="Seleccione una ciudad" placeholder="Seleccione una ciudad" required>
+				<select name="codigo_ciudad" id="codigo_ciudad" class="browser-default choice-select-autocomplete change-choice" data-ajax--url="<%= window.Misc.urlFull( Route.route('ciudades.index') ) %>" data-initial-value="<%- typeof(codigo_ciudad) !== 'undefined' ? codigo_ciudad : '' %>" data-placeholder="{{ transtp('entities.project.placeholder.city') }}" placeholder="{{ transtp('entities.project.placeholder.city') }}" required>
 				</select>
-				<label>Ciudad:</label>
+				<label>{{ transtp('entities.project.city') }}:</label>
 			</div>
 			<div class="tablet-6 columns input-field">
 				<textarea required name="biografia_usuario" id="biografia_usuario" cols="50" rows="2" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"><%- biografia_usuario %></textarea>

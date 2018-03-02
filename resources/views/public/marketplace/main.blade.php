@@ -140,16 +140,16 @@
 						</li>
 						@if( Auth::check() )
 							<li class="tab-title <%- tab == 'myBuys' ? 'active' : '' %>">
-								<a href="<%- Route.route('marketplace.compras.index') %>" title="Mis Compras" aria-controls="my-purchases">Mis Compras</a>
+								<a href="<%- Route.route('marketplace.compras.index') %>" title="Mis Compras" aria-controls="my-purchases">Mis Compras ({{ Auth::user()->institucion->contador_compras }})</a>
 							</li>
 							<li class="tab-title <%- tab == 'mySales' ? 'active' : '' %>">
-								<a href="<%- Route.route('marketplace.ventas.index') %>" title="Mis Ventas" aria-controls="my-sales">Mis Ventas</a>
+								<a href="<%- Route.route('marketplace.ventas.index') %>" title="Mis Ventas" aria-controls="my-sales">Mis Ventas ({{ Auth::user()->institucion->contador_ventas }})</a>
 							</li>
 							<li class="tab-title <%- tab == 'myProducts' ? 'active' : '' %>">
-								<a href="<%- Route.route('marketplace.tab', {tab: 'misproductos'})%>" title="{{ transtp('marketplace.products') }}" aria-controls="catalogo-marketplace">{{ transtp('marketplace.products') }}</a>
+								<a href="<%- Route.route('marketplace.tab', {tab: 'misproductos'})%>" title="{{ transtp('marketplace.products') }}" aria-controls="catalogo-marketplace">{{ transtp('marketplace.products') }} ({{ Auth::user()->institucion->contador_productos }})</a>
 							</li>
 							<li class="tab-title <%- tab == 'myFavorites' ? 'active' : '' %>">
-								<a href="<%- Route.route('marketplace.tab', {tab: 'favoritos'})%>" title="Mis Favoritos" aria-controls="catalogo-marketplace">Mis Favoritos</a>
+								<a href="<%- Route.route('marketplace.tab', {tab: 'favoritos'})%>" title="Mis Favoritos" aria-controls="catalogo-marketplace">Mis Favoritos ({{ Auth::user()->institucion->contador_favoritos }})</a>
 							</li>
 							@if( Auth::user()->hasRole(['seller']) && Auth::user()->ability('super-admin', 'create', ['module'  => '/marketplace']) )
 								<li class="tab-title right <%- tab == 'createProduct' ? 'active' : '' %>">
@@ -321,9 +321,10 @@
 					</li>
 				</ul>
 			</li>
-			<li class="has-image no-wrap">
+			<!-- <li class="has-image no-wrap">
 				<div class="wrap-result-count">{{-- Render browse result count template --}}</div>
-			</li>
+			</li> -->
+
 			<li class="text-right">
 				<ul class="inline-list-items">
 					<li>
@@ -341,6 +342,17 @@
 				</ul>
 			</li>
 		</ul>
+		<ul class="inline-list-grid no-bullet align-center">
+			<li>
+				<div class="wrap-result-count">{{-- Render browse result count template --}}</div>
+			</li>
+			<li>
+				<div class="wrap-pagination">
+					{{-- Render Pagination--}}
+				</div>
+			</li>
+		</ul>
+		<hr class="h-hollow-bottom">
 		<div id="content-marketplace-list" class="content-browse-list content-data-list h-hollow-bottom">
 			@include('public.noresults')
 			<ul id='marketplace-product-list' class="mobile-block-grid-1 small-block-grid-<%- dataFilter.v =='grid' ? '2' : 1 %> medium-block-grid-<%- dataFilter.v =='grid' ? '3' : 1 %> xxlarge-block-grid-<%- dataFilter.v =='grid' ? '4' : 1 %> browse-list-mask browse-list-marketplaces responsive-browse adaptive-images">

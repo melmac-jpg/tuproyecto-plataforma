@@ -20,7 +20,8 @@ app || (app = {});
 			'click #add-agreement-workteam': 'onAddWorkteam',
             'submit #form-create-sale-agreement': 'onStore',
 			'click #send-agreement-confirm': 'onSendToConfirm',
-			'click #confirm-sale-agreement': 'onConfirm'
+			'click #confirm-sale-agreement': 'onConfirm',
+            'change #fecha_inicial_actividad_acuerdo': 'onDate'
         },
         parameters: {
            sale: null,
@@ -186,7 +187,6 @@ app || (app = {});
 		* fires libraries js
 		*/
 		ready: function () {
-
 			var _this = this;
 
 			// trigger libraries
@@ -563,7 +563,19 @@ app || (app = {});
             });
 
             this.acceptConfirm.render();
-		}
+		},
+
+        onDate: function (e) {
+            e.preventDefault();
+            var initDate = $(e.target).val();
+
+            $('#fecha_final_actividad_acuerdo').datetimepicker({
+                startDate: initDate,
+                minDate: initDate,
+                format: 'Y-m-d',
+                value: initDate
+            });
+        }
 	});
 
 })(jQuery, this, this.document)

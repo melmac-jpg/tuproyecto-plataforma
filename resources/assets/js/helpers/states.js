@@ -23,6 +23,7 @@
                 'pending': 14,
                 'evaluated': 15,
                 'closed': 16,
+                'rejected': 25,
                 'returned': 26,
                 'finalized': 29
             },
@@ -122,6 +123,12 @@
             typeProgram: {
                 'internal': 1,
                 'external': 2
+            },
+
+            getRole: {
+				'admin': 2,
+                'mentor': 7,
+                'seller': 14
             },
 
             orientationProgram: {

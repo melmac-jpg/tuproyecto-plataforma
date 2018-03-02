@@ -18,37 +18,49 @@ $margin-icon: 0 !default;
 $size-icon: rem-calc(18) !default;
 
 .alert-box-tp {
-
-	@include alert( transparentize($bgcolor-alert-primary, $opacity-alert) );
-	@include box-shadow(0px 2px 8px rgba($black, .3));
-
-	.close {
-		@include alert-close;
-		font: {
-			weight: 100;
-		}
-		&:hover, &:focus {text-decoration: none;}
-	}
-
-	&.radius { @include radius($alert-radius); }
-	&.round { @include radius($global-rounded); }
-
+	// @include alert( rgba($tuatara, 1), $global-radius);
+	background-color: $tuatara;
+	@include radius($global-radius);
+	border: none;
 	display: none;
+	padding: rem-calc(17);
 	position: fixed;
-	top: $topbar-height + rem-calc(4);
+	top: $topbar-height + rem-calc(25);
 	font: {
 		family: $font-family-sanfrancisco;
 	}
 	z-index: 1010;
-	margin-left: 0px;
-	left: 0px;
-	width: 100%;
+	left: 50%;
+	@include translate(-50%, 0);
+	@include box-shadow(2px 17px 80px rgba($black, 0.44));
 
-	@media #{$xlarge-up} {
-		width: $row-width - $column-gutter;
-		left: 50%;
-		margin-left: -#{($row-width - $column-gutter)/2};
+	@media #{$mobile-only}, #{$small-only}, #{$tablet-only} {
+		top: $topbar-height + rem-calc(5);
 	}
+
+	.close {
+		@include alert-close;
+		color: $tuatara;
+		display: table-cell;
+		float: none;
+		font: {
+			weight: 200;
+			size: rem-calc(19);
+		}
+		line-height: 12px;
+		margin-top: 0;
+		padding: rem-calc(2 0 0 17);
+		position: relative;
+		right: auto;
+		top: auto;
+
+		&:hover, &:focus {
+			text-decoration: none;
+		}
+	}
+
+	&.radius { @include radius($alert-radius); }
+	&.round { @include radius($global-rounded); }
 
 	&.inner-alert {
 		display: block;
@@ -63,113 +75,139 @@ $size-icon: rem-calc(18) !default;
 	> span {
 		display: table-cell;
 		vertical-align: top;
-		width: 100%;
 		padding: {
-			left: 10%;
-			right: 10%;
+			left: rem-calc(10);
 		}
-		font: {
-			family: $font-family-sanfrancisco;
-			size: $alert-font-size;
-			weight: $alert-font-weight;
-		}
-		text-align: center;
-	}
+		line-height: 1.3;
+		color: $white;
+		font-family: $font-family-sanfrancisco;
+		font-size: rem-calc(14);
+		font-weight: 200;
 
-	ul {
-		margin: {
-			bottom: 0;
-		}
-		li{
-			font: {
-				family: $font-family-sanfrancisco;
-				size: $alert-font-size;
-				weight: $alert-font-weight;
-			}
-			margin-top: rem-calc(8);
-			font-size: $alert-font-size - 1;
+		ul {
+			line-height: 1.3;
+			margin-left: 0;
+
+			> li {
+				list-style: none;
+				margin-bottom: 15px;
+
+	    	&:last-child {
+	    		margin-bottom: 0;
+	    	}
+	    }
 		}
 	}
 
-	> i , i.icon-alert{
+	> i , i.icon-alert {
 		display: table-cell;
 		vertical-align: top;
 		width: auto;
-		font-size: rem-calc($fontsize-icon-alert);
-		text-align: left;
-		color: $color-icon-alert;
+		margin: $margin-icon;
 		@extend %font-mdi;
-		&:before {
-			@include icon-circle($padding: rem-calc(6), $bgcolor:$bgcolor-icon-alert, $has-transition: true);
-			color: $color-icon-alert;
-		}
-	}
-	&.success {
-		i.fa, i.icon-alert{
-			&:before{
-				content: mdi('account-alert');
-				// content: $fa-var-check;
-				// color: $success-color;
-			}
-		}
-	}
-	&.alert {
-		i.fa, i.icon-alert{
-			&:before{
-				content: mdi('account-alert');
-				// content: $fa-var-times;
-				// color: $alert-color;
-			}
-		}
-	}
-	&.secondary {
-	}
-	&.warning {
-		i.fa, i.icon-alert{
-			&:before{
-				content: mdi('account-alert');
-				// content: $fa-var-exclamation;
-				// color: $warning-color;
-			}
-		}
-	}
-	&.info {
-		i.fa, i.icon-alert{
-			&:before{
-				content: mdi('account-alert');
-				// content: $fa-var-info;
-				// color: $info-color;
-			}
-		}
-	}
-	&.alert-close { opacity: 0}
 
+		&:before {
+			font-size: rem-calc(20);
+			// @include icon-circle($padding: rem-calc(6), $bgcolor:$bgcolor-icon-alert, $has-transition: true);
+			// color: $color-icon-alert;
+		}
+	}
+
+	&.success {
+		i.fa, i.icon-alert {
+			&:before {
+				content: mdi('check-circle-outline');
+				color: $success-color;
+			}
+		}
+	}
+
+	&.alert {
+		i.fa, i.icon-alert {
+			&:before {
+				content: mdi('close-circle-outline');
+				color: $alert-color;
+			}
+		}
+	}
+
+	&.warning {
+		i.fa, i.icon-alert {
+			&:before {
+				content: mdi('alert-outline');
+				color: $warning-color;
+			}
+		}
+	}
+
+	&.info {
+		i.fa, i.icon-alert {
+			&:before {
+				content: mdi('information-outline');
+				color: $info-color;
+
+			}
+		}
+	}
+
+	&.alert-close { opacity: 0}
 }
 
 //customize alerts
 .notice-box-tp {
-	@include alert;
 	font: {
 		family: $font-family-sanfrancisco;
 		size: rem-calc(16);
 		weight: normal;
 	}
-	padding: rem-calc(10);
-	text-transform: uppercase;
+	padding: rem-calc(17);
+	@include alert( rgba($gray-lighter, 1), $global-radius);
 
-	.close      { @include alert-close; }
+	.close {
+		@include alert-close;
+		color: $dark-silver;
+		display: table-cell;
+		float: none;
+		font: {
+			weight: 300;
+			size: rem-calc(22);
+		}
+		line-height: 12px;
+		margin-top: 0;
+		padding: rem-calc(2 0 0 17);
+		position: relative;
+		right: auto;
+		top: auto;
+
+		&:hover, &:focus {
+			text-decoration: none;
+		}
+	}
 
 	&.radius    { @include radius($alert-radius); }
 	&.round     { @include radius($global-rounded); }
 
-	> span {
+	> ul {
 		display: table-cell;
 		vertical-align: top;
 		width: 100%;
-		line-height: 1.3;
 		padding: {
-			left: rem-calc(5);
+			left: rem-calc(10);
 		}
+    list-style: none;
+
+     > li {
+     	font-weight: 300;
+			line-height: 1.3;
+			color: $charcoal;
+    	margin-bottom: 10px;
+    	font-size: rem-calc(14);
+			font-weight: 300;
+
+    	&:last-child {
+    		margin-bottom: 0;
+    	}
+    }
 	}
 
 	.icon-alert {
@@ -180,97 +218,102 @@ $size-icon: rem-calc(18) !default;
 		font: {
 			size: $size-icon;
 		}
+
 		@extend %font-mdi;
 	}
 
+	&.succes, &.alert, &.warning, &.info {
+		padding: rem-calc(17);
+	}
+
 	&.success {
-		@include alert-style($success-color);
-		@include background-image(
-			linear-gradient(scale-color($success-color, $lightness: $lightness-per),
-				$success-color)
-		);
+		border: 1px solid $border-color-success;
+		padding: rem-calc(17);
+
 		.icon-alert {
 			&:before {
 				content: mdi('check-circle-outline');
-				// content: $fa-var-check-square;
-				// color: $warning-color;
+				color: $success-color;
 			}
 		}
 	}
+
 	&.alert {
-		@include alert-style($alert-color);
-		@include background-image(
-			linear-gradient(scale-color($alert-color, $lightness: $lightness-per),
-				$alert-color)
-		);
+		border: 1px solid $border-color-alert;
+		padding: rem-calc(17);
+
 		.icon-alert {
 			&:before {
-				content: mdi('alert-circle-outline');
-				// content: $fa-var-times-circle;
-				// color: $warning-color;
+				content: mdi('close-circle-outline');
+				color: $alert-color;
 			}
 		}
 	}
+
 	&.secondary {
 		@include alert-style($secondary-color);
 		@include background-image(
 			linear-gradient(scale-color($secondary-color, $lightness: $lightness-per),
 				$secondary-color)
 		);
+
 		.icon-alert {
 			&:before {
 				content: mdi('alert-circle-outline');
-				// content: $fa-var-times-circle-o;
-				// color: $warning-color;
 			}
 		}
 	}
+
 	&.warning {
-		@include alert-style($warning-color);
-		@include background-image(
-			linear-gradient(scale-color($warning-color, $lightness: $lightness-per),
-				$warning-color)
-		);
+		border: 1px solid $border-color-warning;
+		padding: rem-calc(17);
+		// @include alert-style($warning-color);
+		// @include background-image(
+		// 	linear-gradient(scale-color($warning-color, $lightness: $lightness-per),
+		// 		$warning-color)
+		// );
+
 		.icon-alert {
 			&:before {
 				content: mdi('alert-outline');
-				// content: $fa-var-exclamation-triangle;
-				// color: $warning-color;
+				color: $warning-color;
 			}
 		}
 	}
+
 	&.info {
-		@include alert-style($info-color);
-		@include background-image(
-			linear-gradient(scale-color($info-color, $lightness: $lightness-per),
-				$info-color)
-		);
+		border: 1px solid $info-color;
+		padding: rem-calc(17);
+
 		.icon-alert{
 			&:before {
 				content: mdi('information-outline');
-				// content: $fa-var-info-circle;
-				// color: $warning-color;
+				color: $info-color;
 			}
 		}
 	}
+
 	&.gray-base {
 		@include alert-style($gray-base);
 		background-image: none;
 		background-color: $gray-base;
 		color: $white;
 	}
+
 	&.gray-light {
 		@include alert-style($gray-light);
 		background-image: none;
 		background-color: $gray-light;
 		color: $white;
 	}
+
 	&.gray-dark {
 		@include alert-style($gray-dark);
 		background-image: none;
 		background-color: $gray-dark;
 		color: $white;
 	}
+
 	&.alert-close { opacity: 0}
 }
 
@@ -326,6 +369,7 @@ $size-icon: rem-calc(18) !default;
 			}
 		}
 	}
+
 	&.alert     {
 		border-color: $alert-color;
 		color: $alert-color;
@@ -338,6 +382,7 @@ $size-icon: rem-calc(18) !default;
 			}
 		}
 	}
+
 	&.secondary {
 		border-color: $secondary-color;
 		color: $secondary-color;
@@ -350,6 +395,7 @@ $size-icon: rem-calc(18) !default;
 			}
 		}
 	}
+
 	&.warning {
 		border-color: $warning-color;
 		color: $warning-color;
@@ -362,6 +408,7 @@ $size-icon: rem-calc(18) !default;
 			}
 		}
 	}
+
 	&.info {
 		border-color: scale-color($info-color, $lightness: -20%);
 		color: scale-color($info-color, $lightness: -20%);
@@ -374,14 +421,17 @@ $size-icon: rem-calc(18) !default;
 			}
 		}
 	}
+
 	&.gray-base {
 		border-color: $gray-base;
     color: $gray-base;
   }
+
   &.gray-light {
   	border-color: $gray-light;
     color: $gray-light;
   }
+
   &.gray-dark {
   	border-color: $gray-dark;
     color: $gray-dark;

@@ -377,7 +377,7 @@ class Encuesta extends Model {
 				return $response;
 			}
 		}
-
+		
 		$response->success = true;
 		return $response;
 	}
@@ -447,6 +447,15 @@ class Encuesta extends Model {
 			}
 
 			$surveyInstitution = $this->encuesta_institucion()->join('core.lugar_aplicacion', 'lugar_aplicacion.codigo_lugar_aplicacion', '=', 'encuesta_institucion.codigo_lugar_aplicacion')->where('codigo_institucion', RegistroSesion::getInstitution())->where('codigo_recurso', $codigo_convocatoria)->where('codigo_modulo', Modulo::getModule('calls'))->first();
+
+		}else if($request->has('url_fase')) {	
+			// Find phase		
+			$fase = Fase::where('url_fase', $request->url_fase)->first();
+			if(!$fase instanceof Fase) { 
+				throw new \Exception(sprintf('%s:%s', 'Encuesta resource', "Fase url_fase $request->url_fase"));
+			}
+
+			$surveyInstitution = $this->encuesta_institucion()->join('core.lugar_aplicacion', 'lugar_aplicacion.codigo_lugar_aplicacion', '=', 'encuesta_institucion.codigo_lugar_aplicacion')->where('codigo_institucion', RegistroSesion::getInstitution())->where('codigo_recurso', $fase->codigo_fase)->where('codigo_modulo', Modulo::getModule('phases'))->first();
 
 		}else{
 			// Default register

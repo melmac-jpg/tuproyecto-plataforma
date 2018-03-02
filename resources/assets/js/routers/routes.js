@@ -46,7 +46,7 @@ app || (app = {});
             'marketplace/ventas/acuerdo/:agreement/edit': 'getMarketPlaceSaleAgrement',
             'marketplace/ventas/acuerdo/create/:sale': 'getMarketPlaceAgreement',
             'marketplace/ventas/create': 'getMarketPlaceSeller',
-            'marketplace/ventas': 'getMarketPlaceSale',
+            'marketplace/ventas(?*queryString)': 'getMarketPlaceSale',
             'marketplace/misproductos(/)(?*queryString)': 'getMarketPlaceMyProducts',
             'marketplace/favoritos(/)(?*queryString)': 'getMarketPlaceMyFavorites',
             'marketplace/:tab/evaluacion/:evaluacion': 'getPurchaseEvaluation',
@@ -59,7 +59,7 @@ app || (app = {});
             'search(/)(?*queryString)': 'getSearchMain',
             'grupo/:grupo(/:tab)': 'getGroup',
             'grupo(/)(?*queryString)': 'getGroupMain',
-            'encuesta/:survey(?*queryString)': 'getSurvey',
+            'encuesta/aplicar/:syrvey/:user(?*queryString)': 'getSurvey',
             'encuesta/revision/:survey/:usersurvey': 'getSurveyReview',
             'register(/)': 'initRegister',
             'notificaciones(/)': 'getNotificationMain',
@@ -914,13 +914,13 @@ app || (app = {});
         /**
         * show Sales form product marketplace
         */
-        getMarketPlaceSale: function () {
-
-            var parameters = {
-                tab: 'mySales',
-                action: '',
-                dataFilter: {}
-            };
+        getMarketPlaceSale: function (queryString) {
+            var queries = this.parseQueryString(queryString),
+                parameters = {
+                    tab: 'mySales',
+                    action: '',
+                    dataFilter: _.extend({}, queries)
+                };
 
             // Render view marketplace base
             this.baseMarketPlaceView.parameters = parameters;
@@ -931,13 +931,12 @@ app || (app = {});
         * get my marketplace products
         */
         getMarketPlaceMyProducts: function (queryString) {
-            var queries = this.parseQueryString(queryString);
-
-            var parameters = {
-                tab: 'myProducts',
-                action: '',
-                dataFilter: _.extend({type:'owner',v:'list'}, queries)
-            };
+            var queries = this.parseQueryString(queryString),
+                parameters = {
+                    tab: 'myProducts',
+                    action: '',
+                    dataFilter: _.extend({type:'owner',v:'list'}, queries)
+                };
 
             // Render view marketplace base
             this.baseMarketPlaceView.parameters = parameters;
@@ -1195,9 +1194,11 @@ app || (app = {});
         * get survey
         * @param survey
         */
-        getSurvey: function (survey, queryString) {
+        getSurvey: function (survey, user, queryString) {
 
             var queries = this.parseQueryString(queryString);
+            queries.url_encuesta = survey;
+            queries.codigo_usuario = user;
 
             this.surveyModel = new app.SurveyModel();
             this.surveyModel.idAttribute = 'url_encuesta';
@@ -1208,9 +1209,13 @@ app || (app = {});
                 this.surveyView.undelegateEvents();
             }
 
-            this.surveyView = new app.SurveyView( {model: this.surveyModel, parameters: {'dataFilter': queries} });
-
-            this.surveyModel.fetch();
+            this.surveyView = new app.SurveyView({
+                model: this.surveyModel,
+                parameters: {
+                    params: queries
+                }
+            });
+            this.surveyModel.fetch({ data: queries });
         },
 
         /**

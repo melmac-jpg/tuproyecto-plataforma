@@ -162,6 +162,9 @@ class Compra extends Model
 		$response = new \stdClass();
 		$response->total_entries = $total_entries;
 		$response->items = $buys;
+		if($typeuser == Compra::getTypeUser('seller')){
+			$response->total_ventas = array_sum(array_pluck($data, 'valor_total_compra'));
+		}
    		return $response;
    	}
 

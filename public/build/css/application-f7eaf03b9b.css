@@ -8634,8 +8634,8 @@ select {
     border-radius: 1000px; }
   /* line 120, ../../resources/assets/libs/foundation/scss/foundation/components/_alert-boxes.scss */
   .alert-box.success, .accordion-theme-alt .alert-box.state-attached-theme.secondary:hover, .accordion-theme-alt .alert-box.state-attached-theme.gray-light:hover {
-    background-color: #5EB741;
-    border-color: #55a53b;
+    background-color: #14ce00;
+    border-color: #12b900;
     color: #876d00; }
   /* line 121, ../../resources/assets/libs/foundation/scss/foundation/components/_alert-boxes.scss */
   .alert-box.alert {
@@ -8649,14 +8649,14 @@ select {
     color: #876d00; }
   /* line 123, ../../resources/assets/libs/foundation/scss/foundation/components/_alert-boxes.scss */
   .alert-box.warning {
-    background-color: #E2AC00;
-    border-color: #cb9b00;
+    background-color: #EABD00;
+    border-color: #d3aa00;
     color: #876d00; }
   /* line 124, ../../resources/assets/libs/foundation/scss/foundation/components/_alert-boxes.scss */
   .alert-box.info {
-    background-color: #a0d3e8;
-    border-color: #80c4e0;
-    color: #174d6b; }
+    background-color: #15B7FF;
+    border-color: #00acf8;
+    color: #876d00; }
   /* line 125, ../../resources/assets/libs/foundation/scss/foundation/components/_alert-boxes.scss */
   .alert-box.alert-close {
     opacity: 0; }
@@ -10781,11 +10781,11 @@ kbd {
     color: #FFFFFF; }
   /* line 100, ../../resources/assets/libs/foundation/scss/foundation/components/_labels.scss */
   .label.warning {
-    background-color: #E2AC00;
+    background-color: #EABD00;
     color: #FFFFFF; }
   /* line 101, ../../resources/assets/libs/foundation/scss/foundation/components/_labels.scss */
   .label.success, .accordion-theme-alt .label.state-attached-theme.secondary:hover, .accordion-theme-alt .label.state-attached-theme.gray-light:hover {
-    background-color: #5EB741;
+    background-color: #14ce00;
     color: #FFFFFF; }
   /* line 102, ../../resources/assets/libs/foundation/scss/foundation/components/_labels.scss */
   .label.secondary {
@@ -10793,8 +10793,8 @@ kbd {
     color: #FFFFFF; }
   /* line 103, ../../resources/assets/libs/foundation/scss/foundation/components/_labels.scss */
   .label.info {
-    background-color: #a0d3e8;
-    color: #444444; }
+    background-color: #15B7FF;
+    color: #FFFFFF; }
 
 /* line 18, ../../resources/assets/libs/foundation/scss/foundation/components/_magellan.scss */
 [data-magellan-expedition], [data-magellan-expedition-clone] {
@@ -11231,7 +11231,7 @@ kbd {
       width: 0%; }
     /* line 67, ../../resources/assets/libs/foundation/scss/foundation/components/_progress-bars.scss */
     .progress .meter.success, .progress .accordion-theme-alt .meter.state-attached-theme.secondary:hover, .accordion-theme-alt .progress .meter.state-attached-theme.secondary:hover, .progress .accordion-theme-alt .meter.state-attached-theme.gray-light:hover, .accordion-theme-alt .progress .meter.state-attached-theme.gray-light:hover {
-      background: #5EB741;
+      background: #14ce00;
       display: block;
       height: 100%;
       float: left;
@@ -11252,7 +11252,7 @@ kbd {
     width: 0%; }
   /* line 71, ../../resources/assets/libs/foundation/scss/foundation/components/_progress-bars.scss */
   .progress.success .meter, .accordion-theme-alt .progress.state-attached-theme.secondary:hover .meter, .accordion-theme-alt .progress.state-attached-theme.gray-light:hover .meter {
-    background: #5EB741;
+    background: #14ce00;
     display: block;
     height: 100%;
     float: left;
@@ -12375,12 +12375,12 @@ meta.foundation-mq-topbar {
           color: #FFFFFF; }
       /* line 353, ../../resources/assets/libs/foundation/scss/foundation/components/_top-bar.scss */
       .top-bar-section ul li > a.button.success, .top-bar-section ul .accordion-theme-alt li > a.button.state-attached-theme.secondary:hover, .accordion-theme-alt .top-bar-section ul li > a.button.state-attached-theme.secondary:hover, .top-bar-section ul .accordion-theme-alt li > a.button.state-attached-theme.gray-light:hover, .accordion-theme-alt .top-bar-section ul li > a.button.state-attached-theme.gray-light:hover, .top-bar-section ul .discussion-post-box .post-content-box .text-description-post li > a.button.success, .top-bar-section ul .accordion-theme-alt .discussion-post-box .post-content-box .text-description-post li > a.button.state-attached-theme.secondary:hover, .top-bar-section ul .accordion-theme-alt .discussion-post-box .post-content-box .text-description-post li > a.button.state-attached-theme.gray-light:hover, .top-bar-section ul .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment li > a.button.success, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .top-bar-section ul li > a.button.success, .top-bar-section ul .accordion-theme-alt .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment li > a.button.state-attached-theme.secondary:hover, .top-bar-section ul .accordion-theme-alt .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment li > a.button.state-attached-theme.gray-light:hover {
-        background-color: #5EB741;
-        border-color: #5eb741;
+        background-color: #14ce00;
+        border-color: #14ce00;
         color: #FFFFFF; }
         /* line 163, ../../resources/assets/libs/foundation/scss/foundation/components/_buttons.scss */
         .top-bar-section ul li > a.button.success:hover, .top-bar-section ul .accordion-theme-alt li > a.button.state-attached-theme.secondary:hover, .accordion-theme-alt .top-bar-section ul li > a.button.state-attached-theme.secondary:hover, .top-bar-section ul .accordion-theme-alt li > a.button.state-attached-theme.gray-light:hover, .accordion-theme-alt .top-bar-section ul li > a.button.state-attached-theme.gray-light:hover, .top-bar-section ul .discussion-post-box .post-content-box .text-description-post li > a.button.success:hover, .top-bar-section ul .accordion-theme-alt .discussion-post-box .post-content-box .text-description-post li > a.button.state-attached-theme.secondary:hover, .top-bar-section ul .accordion-theme-alt .discussion-post-box .post-content-box .text-description-post li > a.button.state-attached-theme.gray-light:hover, .top-bar-section ul .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment li > a.button.success:hover, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .top-bar-section ul li > a.button.success:hover, .top-bar-section ul .accordion-theme-alt .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment li > a.button.state-attached-theme.secondary:hover, .top-bar-section ul .accordion-theme-alt .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment li > a.button.state-attached-theme.gray-light:hover, .top-bar-section ul li > a.button.success:focus, .top-bar-section ul .accordion-theme-alt li > a.button.state-attached-theme.secondary:focus:hover, .accordion-theme-alt .top-bar-section ul li > a.button.state-attached-theme.secondary:focus:hover, .top-bar-section ul .accordion-theme-alt li > a.button.state-attached-theme.gray-light:focus:hover, .accordion-theme-alt .top-bar-section ul li > a.button.state-attached-theme.gray-light:focus:hover, .top-bar-section ul .discussion-post-box .post-content-box .text-description-post li > a.button.success:focus, .top-bar-section ul .accordion-theme-alt .discussion-post-box .post-content-box .text-description-post li > a.button.state-attached-theme.secondary:focus:hover, .top-bar-section ul .accordion-theme-alt .discussion-post-box .post-content-box .text-description-post li > a.button.state-attached-theme.gray-light:focus:hover, .top-bar-section ul .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment li > a.button.success:focus, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .top-bar-section ul li > a.button.success:focus, .top-bar-section ul .accordion-theme-alt .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment li > a.button.state-attached-theme.secondary:focus:hover, .top-bar-section ul .accordion-theme-alt .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment li > a.button.state-attached-theme.gray-light:focus:hover {
-          background-color: #5eb741; }
+          background-color: #14ce00; }
         /* line 169, ../../resources/assets/libs/foundation/scss/foundation/components/_buttons.scss */
         .top-bar-section ul li > a.button.success:hover, .top-bar-section ul .accordion-theme-alt li > a.button.state-attached-theme.secondary:hover, .accordion-theme-alt .top-bar-section ul li > a.button.state-attached-theme.secondary:hover, .top-bar-section ul .accordion-theme-alt li > a.button.state-attached-theme.gray-light:hover, .accordion-theme-alt .top-bar-section ul li > a.button.state-attached-theme.gray-light:hover, .top-bar-section ul .discussion-post-box .post-content-box .text-description-post li > a.button.success:hover, .top-bar-section ul .accordion-theme-alt .discussion-post-box .post-content-box .text-description-post li > a.button.state-attached-theme.secondary:hover, .top-bar-section ul .accordion-theme-alt .discussion-post-box .post-content-box .text-description-post li > a.button.state-attached-theme.gray-light:hover, .top-bar-section ul .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment li > a.button.success:hover, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .top-bar-section ul li > a.button.success:hover, .top-bar-section ul .accordion-theme-alt .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment li > a.button.state-attached-theme.secondary:hover, .top-bar-section ul .accordion-theme-alt .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment li > a.button.state-attached-theme.gray-light:hover, .top-bar-section ul li > a.button.success:focus, .top-bar-section ul .accordion-theme-alt li > a.button.state-attached-theme.secondary:focus:hover, .accordion-theme-alt .top-bar-section ul li > a.button.state-attached-theme.secondary:focus:hover, .top-bar-section ul .accordion-theme-alt li > a.button.state-attached-theme.gray-light:focus:hover, .accordion-theme-alt .top-bar-section ul li > a.button.state-attached-theme.gray-light:focus:hover, .top-bar-section ul .discussion-post-box .post-content-box .text-description-post li > a.button.success:focus, .top-bar-section ul .accordion-theme-alt .discussion-post-box .post-content-box .text-description-post li > a.button.state-attached-theme.secondary:focus:hover, .top-bar-section ul .accordion-theme-alt .discussion-post-box .post-content-box .text-description-post li > a.button.state-attached-theme.gray-light:focus:hover, .top-bar-section ul .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment li > a.button.success:focus, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .top-bar-section ul li > a.button.success:focus, .top-bar-section ul .accordion-theme-alt .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment li > a.button.state-attached-theme.secondary:focus:hover, .top-bar-section ul .accordion-theme-alt .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment li > a.button.state-attached-theme.gray-light:focus:hover {
           color: #FFFFFF; }
@@ -12397,26 +12397,26 @@ meta.foundation-mq-topbar {
           color: #FFFFFF; }
       /* line 355, ../../resources/assets/libs/foundation/scss/foundation/components/_top-bar.scss */
       .top-bar-section ul li > a.button.warning, .top-bar-section ul .discussion-post-box .post-content-box .text-description-post li > a.button.warning, .top-bar-section ul .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment li > a.button.warning, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .top-bar-section ul li > a.button.warning {
-        background-color: #E2AC00;
-        border-color: #e2ac00;
+        background-color: #EABD00;
+        border-color: #eabd00;
         color: #FFFFFF; }
         /* line 163, ../../resources/assets/libs/foundation/scss/foundation/components/_buttons.scss */
         .top-bar-section ul li > a.button.warning:hover, .top-bar-section ul .discussion-post-box .post-content-box .text-description-post li > a.button.warning:hover, .top-bar-section ul .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment li > a.button.warning:hover, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .top-bar-section ul li > a.button.warning:hover, .top-bar-section ul li > a.button.warning:focus, .top-bar-section ul .discussion-post-box .post-content-box .text-description-post li > a.button.warning:focus, .top-bar-section ul .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment li > a.button.warning:focus, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .top-bar-section ul li > a.button.warning:focus {
-          background-color: #e2ac00; }
+          background-color: #eabd00; }
         /* line 169, ../../resources/assets/libs/foundation/scss/foundation/components/_buttons.scss */
         .top-bar-section ul li > a.button.warning:hover, .top-bar-section ul .discussion-post-box .post-content-box .text-description-post li > a.button.warning:hover, .top-bar-section ul .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment li > a.button.warning:hover, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .top-bar-section ul li > a.button.warning:hover, .top-bar-section ul li > a.button.warning:focus, .top-bar-section ul .discussion-post-box .post-content-box .text-description-post li > a.button.warning:focus, .top-bar-section ul .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment li > a.button.warning:focus, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .top-bar-section ul li > a.button.warning:focus {
           color: #FFFFFF; }
       /* line 356, ../../resources/assets/libs/foundation/scss/foundation/components/_top-bar.scss */
       .top-bar-section ul li > a.button.info, .top-bar-section ul .discussion-post-box .post-content-box .text-description-post li > a.button.info, .top-bar-section ul .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment li > a.button.info, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .top-bar-section ul li > a.button.info {
-        background-color: #a0d3e8;
-        border-color: #a0d3e8;
-        color: #2E2E2E; }
+        background-color: #15B7FF;
+        border-color: #15b7ff;
+        color: #FFFFFF; }
         /* line 163, ../../resources/assets/libs/foundation/scss/foundation/components/_buttons.scss */
         .top-bar-section ul li > a.button.info:hover, .top-bar-section ul .discussion-post-box .post-content-box .text-description-post li > a.button.info:hover, .top-bar-section ul .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment li > a.button.info:hover, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .top-bar-section ul li > a.button.info:hover, .top-bar-section ul li > a.button.info:focus, .top-bar-section ul .discussion-post-box .post-content-box .text-description-post li > a.button.info:focus, .top-bar-section ul .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment li > a.button.info:focus, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .top-bar-section ul li > a.button.info:focus {
-          background-color: #a0d3e8; }
+          background-color: #15b7ff; }
         /* line 169, ../../resources/assets/libs/foundation/scss/foundation/components/_buttons.scss */
         .top-bar-section ul li > a.button.info:hover, .top-bar-section ul .discussion-post-box .post-content-box .text-description-post li > a.button.info:hover, .top-bar-section ul .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment li > a.button.info:hover, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .top-bar-section ul li > a.button.info:hover, .top-bar-section ul li > a.button.info:focus, .top-bar-section ul .discussion-post-box .post-content-box .text-description-post li > a.button.info:focus, .top-bar-section ul .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment li > a.button.info:focus, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .top-bar-section ul li > a.button.info:focus {
-          color: #2E2E2E; }
+          color: #FFFFFF; }
     /* line 359, ../../resources/assets/libs/foundation/scss/foundation/components/_top-bar.scss */
     .top-bar-section ul li > button {
       font-size: 0.9375rem;
@@ -12444,12 +12444,12 @@ meta.foundation-mq-topbar {
           color: #FFFFFF; }
       /* line 366, ../../resources/assets/libs/foundation/scss/foundation/components/_top-bar.scss */
       .top-bar-section ul li > button.success, .top-bar-section ul .accordion-theme-alt li > button.state-attached-theme.secondary:hover, .accordion-theme-alt .top-bar-section ul li > button.state-attached-theme.secondary:hover, .top-bar-section ul .accordion-theme-alt li > button.state-attached-theme.gray-light:hover, .accordion-theme-alt .top-bar-section ul li > button.state-attached-theme.gray-light:hover {
-        background-color: #5EB741;
-        border-color: #5eb741;
+        background-color: #14ce00;
+        border-color: #14ce00;
         color: #FFFFFF; }
         /* line 163, ../../resources/assets/libs/foundation/scss/foundation/components/_buttons.scss */
         .top-bar-section ul li > button.success:hover, .top-bar-section ul .accordion-theme-alt li > button.state-attached-theme.secondary:hover, .accordion-theme-alt .top-bar-section ul li > button.state-attached-theme.secondary:hover, .top-bar-section ul .accordion-theme-alt li > button.state-attached-theme.gray-light:hover, .accordion-theme-alt .top-bar-section ul li > button.state-attached-theme.gray-light:hover, .top-bar-section ul li > button.success:focus, .top-bar-section ul .accordion-theme-alt li > button.state-attached-theme.secondary:focus:hover, .accordion-theme-alt .top-bar-section ul li > button.state-attached-theme.secondary:focus:hover, .top-bar-section ul .accordion-theme-alt li > button.state-attached-theme.gray-light:focus:hover, .accordion-theme-alt .top-bar-section ul li > button.state-attached-theme.gray-light:focus:hover {
-          background-color: #5eb741; }
+          background-color: #14ce00; }
         /* line 169, ../../resources/assets/libs/foundation/scss/foundation/components/_buttons.scss */
         .top-bar-section ul li > button.success:hover, .top-bar-section ul .accordion-theme-alt li > button.state-attached-theme.secondary:hover, .accordion-theme-alt .top-bar-section ul li > button.state-attached-theme.secondary:hover, .top-bar-section ul .accordion-theme-alt li > button.state-attached-theme.gray-light:hover, .accordion-theme-alt .top-bar-section ul li > button.state-attached-theme.gray-light:hover, .top-bar-section ul li > button.success:focus, .top-bar-section ul .accordion-theme-alt li > button.state-attached-theme.secondary:focus:hover, .accordion-theme-alt .top-bar-section ul li > button.state-attached-theme.secondary:focus:hover, .top-bar-section ul .accordion-theme-alt li > button.state-attached-theme.gray-light:focus:hover, .accordion-theme-alt .top-bar-section ul li > button.state-attached-theme.gray-light:focus:hover {
           color: #FFFFFF; }
@@ -12466,26 +12466,26 @@ meta.foundation-mq-topbar {
           color: #FFFFFF; }
       /* line 368, ../../resources/assets/libs/foundation/scss/foundation/components/_top-bar.scss */
       .top-bar-section ul li > button.warning {
-        background-color: #E2AC00;
-        border-color: #e2ac00;
+        background-color: #EABD00;
+        border-color: #eabd00;
         color: #FFFFFF; }
         /* line 163, ../../resources/assets/libs/foundation/scss/foundation/components/_buttons.scss */
         .top-bar-section ul li > button.warning:hover, .top-bar-section ul li > button.warning:focus {
-          background-color: #e2ac00; }
+          background-color: #eabd00; }
         /* line 169, ../../resources/assets/libs/foundation/scss/foundation/components/_buttons.scss */
         .top-bar-section ul li > button.warning:hover, .top-bar-section ul li > button.warning:focus {
           color: #FFFFFF; }
       /* line 369, ../../resources/assets/libs/foundation/scss/foundation/components/_top-bar.scss */
       .top-bar-section ul li > button.info {
-        background-color: #a0d3e8;
-        border-color: #a0d3e8;
-        color: #2E2E2E; }
+        background-color: #15B7FF;
+        border-color: #15b7ff;
+        color: #FFFFFF; }
         /* line 163, ../../resources/assets/libs/foundation/scss/foundation/components/_buttons.scss */
         .top-bar-section ul li > button.info:hover, .top-bar-section ul li > button.info:focus {
-          background-color: #a0d3e8; }
+          background-color: #15b7ff; }
         /* line 169, ../../resources/assets/libs/foundation/scss/foundation/components/_buttons.scss */
         .top-bar-section ul li > button.info:hover, .top-bar-section ul li > button.info:focus {
-          color: #2E2E2E; }
+          color: #FFFFFF; }
     /* line 373, ../../resources/assets/libs/foundation/scss/foundation/components/_top-bar.scss */
     .top-bar-section ul li:hover:not(.has-form) > a, .top-bar-section ul .discussion-post-box .post-content-box .text-description-post li:hover:not(.has-form) > a, .top-bar-section ul .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment li:hover:not(.has-form) > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .top-bar-section ul li:hover:not(.has-form) > a {
       background-color: #FFFFFF;
@@ -24040,7 +24040,7 @@ th.hide-for-touch {
 .accordion-theme-alt [data-icon].state-attached-theme.gray-light:hover:before,
 .accordion-theme-alt .icon.state-attached-theme.secondary:hover,
 .accordion-theme-alt .icon.state-attached-theme.gray-light:hover {
-  color: #5EB741; }
+  color: #14ce00; }
 /* line 71, ../../resources/assets/sass/material/base/_icons.scss */
 .mdi.alert, .fx-main-content .alert.side-nav-arrow, .toggle-reveal-info + label.alert:before, .alert-box-tp > i.alert, .alert-box-tp i.alert.icon-alert, .notice-box-tp .alert.icon-alert, .notice-outline-tp .alert.icon-alert, .side-navigation > li .alert.collapsible-header:after, .side-navigation > li.active .alert.collapsible-header:first-child:not(.button):after, form input[type="radio"].filter-check + label.alert:before, form input[type="radio"].filter-radio + label.alert:before, form input[type="radio"].md-check + label.alert:before, form input[type="radio"].md-radio + label.alert:before, form input[type="checkbox"].filter-check + label.alert:before, form input[type="checkbox"].filter-radio + label.alert:before, form input[type="checkbox"].md-check + label.alert:before, form input[type="checkbox"].md-radio + label.alert:before, .slick-browse .alert.slick-prev:before, .slick-browse .alert.slick-next:before, .slick-gallery .alert.slick-prev:before, .slick-gallery .alert.slick-next:before, .slick-tabs .alert.slick-prev:before, .slick-tabs .alert.slick-next:before, .friendship-dropdown.items-checked > li.active > a.alert:before, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .friendship-dropdown.items-checked > li.active > a.alert:before, .opts-action-dropdown.items-checked > li.active > a.alert:before, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .opts-action-dropdown.items-checked > li.active > a.alert:before, .mejs-container .mejs-controls .mejs-button button.alert, .stars-rating:not(old) > label i.alert[class*=star], ul.social-box-icons > li .TPlikelink i.alert, .discussion-post-box .post-footer-box ul.footer-box-icons > li .TPlikelink i.alert, .discussion-post-box .post-comments-box .user-comment .comment-icons-list > li .TPlikelink i.alert, .TPfavoritelink i.alert, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage .item-program-stage.finalized .alert.progress-stage:before, #main-wrap #pricing-wrapper .pricing-ms-devices .accordion-pricing-plans .accordion-pricing-plans-item .accordion-plan-anchor .accordion-plans-head-list .accordion-plans-head-item .alert.accordion-plan-more:after, #main-wrap #pricing-wrapper .pricing-ms-devices .accordion-pricing-plans .accordion-pricing-plans-item .accordion-plans-content-list .alert.accordion-plans-content-item.accordion-icon:after, #main-wrap #registration-user-wrapper .registration-process-menu .tab-title .registration-menu-item .registration-circle-number .alert.registration-steps-number.registration-check, #main-wrap #registration-user-wrapper #social-community-channels .reg-content-box .channels-list-group .channel-item-box [type="checkbox"] + label.alert:after,
 .icon.alert,
@@ -24050,12 +24050,12 @@ th.hide-for-touch {
 .mdi.warning, .fx-main-content .warning.side-nav-arrow, .toggle-reveal-info + label.warning:before, .alert-box-tp > i.warning, .alert-box-tp i.warning.icon-alert, .notice-box-tp .warning.icon-alert, .notice-outline-tp .warning.icon-alert, .side-navigation > li .warning.collapsible-header:after, .side-navigation > li.active .warning.collapsible-header:first-child:not(.button):after, form input[type="radio"].filter-check + label.warning:before, form input[type="radio"].filter-radio + label.warning:before, form input[type="radio"].md-check + label.warning:before, form input[type="radio"].md-radio + label.warning:before, form input[type="checkbox"].filter-check + label.warning:before, form input[type="checkbox"].filter-radio + label.warning:before, form input[type="checkbox"].md-check + label.warning:before, form input[type="checkbox"].md-radio + label.warning:before, .slick-browse .warning.slick-prev:before, .slick-browse .warning.slick-next:before, .slick-gallery .warning.slick-prev:before, .slick-gallery .warning.slick-next:before, .slick-tabs .warning.slick-prev:before, .slick-tabs .warning.slick-next:before, .friendship-dropdown.items-checked > li.active > a.warning:before, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .friendship-dropdown.items-checked > li.active > a.warning:before, .opts-action-dropdown.items-checked > li.active > a.warning:before, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .opts-action-dropdown.items-checked > li.active > a.warning:before, .mejs-container .mejs-controls .mejs-button button.warning, .stars-rating:not(old) > label i.warning[class*=star], ul.social-box-icons > li .TPlikelink i.warning, .discussion-post-box .post-footer-box ul.footer-box-icons > li .TPlikelink i.warning, .discussion-post-box .post-comments-box .user-comment .comment-icons-list > li .TPlikelink i.warning, .TPfavoritelink i.warning, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage .item-program-stage.finalized .warning.progress-stage:before, #main-wrap #pricing-wrapper .pricing-ms-devices .accordion-pricing-plans .accordion-pricing-plans-item .accordion-plan-anchor .accordion-plans-head-list .accordion-plans-head-item .warning.accordion-plan-more:after, #main-wrap #pricing-wrapper .pricing-ms-devices .accordion-pricing-plans .accordion-pricing-plans-item .accordion-plans-content-list .warning.accordion-plans-content-item.accordion-icon:after, #main-wrap #registration-user-wrapper .registration-process-menu .tab-title .registration-menu-item .registration-circle-number .warning.registration-steps-number.registration-check, #main-wrap #registration-user-wrapper #social-community-channels .reg-content-box .channels-list-group .channel-item-box [type="checkbox"] + label.warning:after,
 .icon.warning,
 .warning[data-icon]:before {
-  color: #E2AC00; }
+  color: #EABD00; }
 /* line 77, ../../resources/assets/sass/material/base/_icons.scss */
 .mdi.info, .fx-main-content .info.side-nav-arrow, .toggle-reveal-info + label.info:before, .alert-box-tp > i.info, .alert-box-tp i.info.icon-alert, .notice-box-tp .info.icon-alert, .notice-outline-tp .info.icon-alert, .side-navigation > li .info.collapsible-header:after, .side-navigation > li.active .info.collapsible-header:first-child:not(.button):after, form input[type="radio"].filter-check + label.info:before, form input[type="radio"].filter-radio + label.info:before, form input[type="radio"].md-check + label.info:before, form input[type="radio"].md-radio + label.info:before, form input[type="checkbox"].filter-check + label.info:before, form input[type="checkbox"].filter-radio + label.info:before, form input[type="checkbox"].md-check + label.info:before, form input[type="checkbox"].md-radio + label.info:before, .slick-browse .info.slick-prev:before, .slick-browse .info.slick-next:before, .slick-gallery .info.slick-prev:before, .slick-gallery .info.slick-next:before, .slick-tabs .info.slick-prev:before, .slick-tabs .info.slick-next:before, .friendship-dropdown.items-checked > li.active > a.info:before, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .friendship-dropdown.items-checked > li.active > a.info:before, .opts-action-dropdown.items-checked > li.active > a.info:before, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .opts-action-dropdown.items-checked > li.active > a.info:before, .mejs-container .mejs-controls .mejs-button button.info, .stars-rating:not(old) > label i.info[class*=star], ul.social-box-icons > li .TPlikelink i.info, .discussion-post-box .post-footer-box ul.footer-box-icons > li .TPlikelink i.info, .discussion-post-box .post-comments-box .user-comment .comment-icons-list > li .TPlikelink i.info, .TPfavoritelink i.info, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage .item-program-stage.finalized .info.progress-stage:before, #main-wrap #pricing-wrapper .pricing-ms-devices .accordion-pricing-plans .accordion-pricing-plans-item .accordion-plan-anchor .accordion-plans-head-list .accordion-plans-head-item .info.accordion-plan-more:after, #main-wrap #pricing-wrapper .pricing-ms-devices .accordion-pricing-plans .accordion-pricing-plans-item .accordion-plans-content-list .info.accordion-plans-content-item.accordion-icon:after, #main-wrap #registration-user-wrapper .registration-process-menu .tab-title .registration-menu-item .registration-circle-number .info.registration-steps-number.registration-check, #main-wrap #registration-user-wrapper #social-community-channels .reg-content-box .channels-list-group .channel-item-box [type="checkbox"] + label.info:after,
 .icon.info,
 .info[data-icon]:before {
-  color: #a0d3e8; }
+  color: #15B7FF; }
 /* line 80, ../../resources/assets/sass/material/base/_icons.scss */
 .mdi.secondary, .fx-main-content .secondary.side-nav-arrow, .toggle-reveal-info + label.secondary:before, .alert-box-tp > i.secondary, .alert-box-tp i.secondary.icon-alert, .notice-box-tp .secondary.icon-alert, .notice-outline-tp .secondary.icon-alert, .side-navigation > li .secondary.collapsible-header:after, .side-navigation > li.active .secondary.collapsible-header:first-child:not(.button):after, form input[type="radio"].filter-check + label.secondary:before, form input[type="radio"].filter-radio + label.secondary:before, form input[type="radio"].md-check + label.secondary:before, form input[type="radio"].md-radio + label.secondary:before, form input[type="checkbox"].filter-check + label.secondary:before, form input[type="checkbox"].filter-radio + label.secondary:before, form input[type="checkbox"].md-check + label.secondary:before, form input[type="checkbox"].md-radio + label.secondary:before, .slick-browse .secondary.slick-prev:before, .slick-browse .secondary.slick-next:before, .slick-gallery .secondary.slick-prev:before, .slick-gallery .secondary.slick-next:before, .slick-tabs .secondary.slick-prev:before, .slick-tabs .secondary.slick-next:before, .friendship-dropdown.items-checked > li.active > a.secondary:before, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .friendship-dropdown.items-checked > li.active > a.secondary:before, .opts-action-dropdown.items-checked > li.active > a.secondary:before, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .opts-action-dropdown.items-checked > li.active > a.secondary:before, .mejs-container .mejs-controls .mejs-button button.secondary, .stars-rating:not(old) > label i.secondary[class*=star], ul.social-box-icons > li .TPlikelink i.secondary, .discussion-post-box .post-footer-box ul.footer-box-icons > li .TPlikelink i.secondary, .discussion-post-box .post-comments-box .user-comment .comment-icons-list > li .TPlikelink i.secondary, .TPfavoritelink i.secondary, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage .item-program-stage.finalized .secondary.progress-stage:before, #main-wrap #pricing-wrapper .pricing-ms-devices .accordion-pricing-plans .accordion-pricing-plans-item .accordion-plan-anchor .accordion-plans-head-list .accordion-plans-head-item .secondary.accordion-plan-more:after, #main-wrap #pricing-wrapper .pricing-ms-devices .accordion-pricing-plans .accordion-pricing-plans-item .accordion-plans-content-list .secondary.accordion-plans-content-item.accordion-icon:after, #main-wrap #registration-user-wrapper .registration-process-menu .tab-title .registration-menu-item .registration-circle-number .secondary.registration-steps-number.registration-check, #main-wrap #registration-user-wrapper #social-community-channels .reg-content-box .channels-list-group .channel-item-box [type="checkbox"] + label.secondary:after,
 .icon.secondary,
@@ -24886,24 +24886,24 @@ span.linear-span {
 
 /* line 110, ../../resources/assets/sass/material/base/_vselectors.scss */
 .success-text {
-  color: #5EB741 !important; }
+  color: #14ce00 !important; }
   /* line 112, ../../resources/assets/sass/material/base/_vselectors.scss */
   .success-text * {
-    color: #5EB741; }
+    color: #14ce00; }
 
 /* line 120, ../../resources/assets/sass/material/base/_vselectors.scss */
 .warning-text {
-  color: #E2AC00 !important; }
+  color: #EABD00 !important; }
   /* line 122, ../../resources/assets/sass/material/base/_vselectors.scss */
   .warning-text * {
-    color: #E2AC00; }
+    color: #EABD00; }
 
 /* line 130, ../../resources/assets/sass/material/base/_vselectors.scss */
 .info-text {
-  color: #a0d3e8 !important; }
+  color: #15B7FF !important; }
   /* line 132, ../../resources/assets/sass/material/base/_vselectors.scss */
   .info-text * {
-    color: #a0d3e8; }
+    color: #15B7FF; }
 
 /* line 140, ../../resources/assets/sass/material/base/_vselectors.scss */
 .sky-blue-text, .friendship-dropdown > li:hover > a, .discussion-post-box .post-content-box .text-description-post .friendship-dropdown > li:hover > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .friendship-dropdown > li:hover > a, .friendship-dropdown > li.active > a, .discussion-post-box .post-content-box .text-description-post .friendship-dropdown > li.active > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .friendship-dropdown > li.active > a, .opts-action-dropdown > li:hover > a, .discussion-post-box .post-content-box .text-description-post .opts-action-dropdown > li:hover > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .opts-action-dropdown > li:hover > a, .opts-action-dropdown > li.active > a, .discussion-post-box .post-content-box .text-description-post .opts-action-dropdown > li.active > a, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .opts-action-dropdown > li.active > a, .friendship-dropdown > li > a:hover, .discussion-post-box .post-content-box .text-description-post .friendship-dropdown > li > a:hover, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .friendship-dropdown > li > a:hover, .friendship-dropdown > li > a:focus, .discussion-post-box .post-content-box .text-description-post .friendship-dropdown > li > a:focus, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .friendship-dropdown > li > a:focus, .opts-action-dropdown > li > a:hover, .discussion-post-box .post-content-box .text-description-post .opts-action-dropdown > li > a:hover, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .opts-action-dropdown > li > a:hover, .opts-action-dropdown > li > a:focus, .discussion-post-box .post-content-box .text-description-post .opts-action-dropdown > li > a:focus, .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment .opts-action-dropdown > li > a:focus {
@@ -25002,16 +25002,16 @@ hr.no-margin {
   margin: 0; }
 /* line 26, ../../resources/assets/sass/material/base/_utilities.scss */
 hr.success, .accordion-theme-alt hr.state-attached-theme.secondary:hover, .accordion-theme-alt hr.state-attached-theme.gray-light:hover {
-  border-color: #5EB741; }
+  border-color: #14ce00; }
 /* line 29, ../../resources/assets/sass/material/base/_utilities.scss */
 hr.alert {
   border-color: #F44336; }
 /* line 32, ../../resources/assets/sass/material/base/_utilities.scss */
 hr.warning {
-  border-color: #E2AC00; }
+  border-color: #EABD00; }
 /* line 35, ../../resources/assets/sass/material/base/_utilities.scss */
 hr.info {
-  border-color: #a0d3e8; }
+  border-color: #15B7FF; }
 /* line 38, ../../resources/assets/sass/material/base/_utilities.scss */
 hr.secondary {
   border-color: #257bab; }
@@ -29975,12 +29975,12 @@ button, .button {
       color: #FFFFFF; }
   /* line 22, ../../resources/assets/sass/material/module/_buttons.scss */
   button.success, .accordion-theme-alt button.state-attached-theme.secondary:hover, .accordion-theme-alt button.state-attached-theme.gray-light:hover, .button.success, .accordion-theme-alt .button.state-attached-theme.secondary:hover, .accordion-theme-alt .button.state-attached-theme.gray-light:hover {
-    background-color: #5EB741;
-    border-color: #5EB741;
+    background-color: #14ce00;
+    border-color: #14ce00;
     color: #FFFFFF; }
     /* line 163, ../../resources/assets/libs/foundation/scss/foundation/components/_buttons.scss */
     button.success:hover, .accordion-theme-alt button.state-attached-theme.secondary:hover, .accordion-theme-alt button.state-attached-theme.gray-light:hover, button.success:focus, .accordion-theme-alt button.state-attached-theme.secondary:focus:hover, .accordion-theme-alt button.state-attached-theme.gray-light:focus:hover, .button.success:hover, .accordion-theme-alt .button.state-attached-theme.secondary:hover, .accordion-theme-alt .button.state-attached-theme.gray-light:hover, .button.success:focus, .accordion-theme-alt .button.state-attached-theme.secondary:focus:hover, .accordion-theme-alt .button.state-attached-theme.gray-light:focus:hover {
-      background-color: #5eb741; }
+      background-color: #14ce00; }
     /* line 169, ../../resources/assets/libs/foundation/scss/foundation/components/_buttons.scss */
     button.success:hover, .accordion-theme-alt button.state-attached-theme.secondary:hover, .accordion-theme-alt button.state-attached-theme.gray-light:hover, button.success:focus, .accordion-theme-alt button.state-attached-theme.secondary:focus:hover, .accordion-theme-alt button.state-attached-theme.gray-light:focus:hover, .button.success:hover, .accordion-theme-alt .button.state-attached-theme.secondary:hover, .accordion-theme-alt .button.state-attached-theme.gray-light:hover, .button.success:focus, .accordion-theme-alt .button.state-attached-theme.secondary:focus:hover, .accordion-theme-alt .button.state-attached-theme.gray-light:focus:hover {
       color: #FFFFFF; }
@@ -29997,26 +29997,26 @@ button, .button {
       color: #FFFFFF; }
   /* line 24, ../../resources/assets/sass/material/module/_buttons.scss */
   button.warning, .button.warning {
-    background-color: #E2AC00;
-    border-color: #E2AC00;
+    background-color: #EABD00;
+    border-color: #EABD00;
     color: #FFFFFF; }
     /* line 163, ../../resources/assets/libs/foundation/scss/foundation/components/_buttons.scss */
     button.warning:hover, button.warning:focus, .button.warning:hover, .button.warning:focus {
-      background-color: #e2ac00; }
+      background-color: #eabd00; }
     /* line 169, ../../resources/assets/libs/foundation/scss/foundation/components/_buttons.scss */
     button.warning:hover, button.warning:focus, .button.warning:hover, .button.warning:focus {
       color: #FFFFFF; }
   /* line 25, ../../resources/assets/sass/material/module/_buttons.scss */
   button.info, .button.info {
-    background-color: #a0d3e8;
-    border-color: #a0d3e8;
-    color: #2E2E2E; }
+    background-color: #15B7FF;
+    border-color: #15B7FF;
+    color: #FFFFFF; }
     /* line 163, ../../resources/assets/libs/foundation/scss/foundation/components/_buttons.scss */
     button.info:hover, button.info:focus, .button.info:hover, .button.info:focus {
-      background-color: #a0d3e8; }
+      background-color: #15b7ff; }
     /* line 169, ../../resources/assets/libs/foundation/scss/foundation/components/_buttons.scss */
     button.info:hover, button.info:focus, .button.info:hover, .button.info:focus {
-      color: #2E2E2E; }
+      color: #FFFFFF; }
   /* line 26, ../../resources/assets/sass/material/module/_buttons.scss */
   button.flat, .button.flat {
     background-color: transparent;
@@ -30114,21 +30114,21 @@ button, .button {
         background-color: #3199D3; }
     /* line 56, ../../resources/assets/sass/material/module/_buttons.scss */
     button.disabled.success, .accordion-theme-alt button.disabled.state-attached-theme.secondary:hover, .accordion-theme-alt button.disabled.state-attached-theme.gray-light:hover, button[disabled].success, .accordion-theme-alt button[disabled].state-attached-theme.secondary:hover, .accordion-theme-alt button[disabled].state-attached-theme.gray-light:hover, .button.disabled.success, .accordion-theme-alt .button.disabled.state-attached-theme.secondary:hover, .accordion-theme-alt .button.disabled.state-attached-theme.gray-light:hover, .button[disabled].success, .accordion-theme-alt .button[disabled].state-attached-theme.secondary:hover, .accordion-theme-alt .button[disabled].state-attached-theme.gray-light:hover {
-      background-color: #5EB741;
-      border-color: #5EB741;
+      background-color: #14ce00;
+      border-color: #14ce00;
       color: #FFFFFF;
       box-shadow: none;
       cursor: default;
       opacity: 0.6; }
       /* line 163, ../../resources/assets/libs/foundation/scss/foundation/components/_buttons.scss */
       button.disabled.success:hover, .accordion-theme-alt button.disabled.state-attached-theme.secondary:hover, .accordion-theme-alt button.disabled.state-attached-theme.gray-light:hover, button.disabled.success:focus, .accordion-theme-alt button.disabled.state-attached-theme.secondary:focus:hover, .accordion-theme-alt button.disabled.state-attached-theme.gray-light:focus:hover, button[disabled].success:hover, .accordion-theme-alt button[disabled].state-attached-theme.secondary:hover, .accordion-theme-alt button[disabled].state-attached-theme.gray-light:hover, button[disabled].success:focus, .accordion-theme-alt button[disabled].state-attached-theme.secondary:focus:hover, .accordion-theme-alt button[disabled].state-attached-theme.gray-light:focus:hover, .button.disabled.success:hover, .accordion-theme-alt .button.disabled.state-attached-theme.secondary:hover, .accordion-theme-alt .button.disabled.state-attached-theme.gray-light:hover, .button.disabled.success:focus, .accordion-theme-alt .button.disabled.state-attached-theme.secondary:focus:hover, .accordion-theme-alt .button.disabled.state-attached-theme.gray-light:focus:hover, .button[disabled].success:hover, .accordion-theme-alt .button[disabled].state-attached-theme.secondary:hover, .accordion-theme-alt .button[disabled].state-attached-theme.gray-light:hover, .button[disabled].success:focus, .accordion-theme-alt .button[disabled].state-attached-theme.secondary:focus:hover, .accordion-theme-alt .button[disabled].state-attached-theme.gray-light:focus:hover {
-        background-color: #5eb741; }
+        background-color: #14ce00; }
       /* line 169, ../../resources/assets/libs/foundation/scss/foundation/components/_buttons.scss */
       button.disabled.success:hover, .accordion-theme-alt button.disabled.state-attached-theme.secondary:hover, .accordion-theme-alt button.disabled.state-attached-theme.gray-light:hover, button.disabled.success:focus, .accordion-theme-alt button.disabled.state-attached-theme.secondary:focus:hover, .accordion-theme-alt button.disabled.state-attached-theme.gray-light:focus:hover, button[disabled].success:hover, .accordion-theme-alt button[disabled].state-attached-theme.secondary:hover, .accordion-theme-alt button[disabled].state-attached-theme.gray-light:hover, button[disabled].success:focus, .accordion-theme-alt button[disabled].state-attached-theme.secondary:focus:hover, .accordion-theme-alt button[disabled].state-attached-theme.gray-light:focus:hover, .button.disabled.success:hover, .accordion-theme-alt .button.disabled.state-attached-theme.secondary:hover, .accordion-theme-alt .button.disabled.state-attached-theme.gray-light:hover, .button.disabled.success:focus, .accordion-theme-alt .button.disabled.state-attached-theme.secondary:focus:hover, .accordion-theme-alt .button.disabled.state-attached-theme.gray-light:focus:hover, .button[disabled].success:hover, .accordion-theme-alt .button[disabled].state-attached-theme.secondary:hover, .accordion-theme-alt .button[disabled].state-attached-theme.gray-light:hover, .button[disabled].success:focus, .accordion-theme-alt .button[disabled].state-attached-theme.secondary:focus:hover, .accordion-theme-alt .button[disabled].state-attached-theme.gray-light:focus:hover {
         color: #FFFFFF; }
       /* line 180, ../../resources/assets/libs/foundation/scss/foundation/components/_buttons.scss */
       button.disabled.success:hover, .accordion-theme-alt button.disabled.state-attached-theme.secondary:hover, .accordion-theme-alt button.disabled.state-attached-theme.gray-light:hover, button.disabled.success:focus, .accordion-theme-alt button.disabled.state-attached-theme.secondary:focus:hover, .accordion-theme-alt button.disabled.state-attached-theme.gray-light:focus:hover, button[disabled].success:hover, .accordion-theme-alt button[disabled].state-attached-theme.secondary:hover, .accordion-theme-alt button[disabled].state-attached-theme.gray-light:hover, button[disabled].success:focus, .accordion-theme-alt button[disabled].state-attached-theme.secondary:focus:hover, .accordion-theme-alt button[disabled].state-attached-theme.gray-light:focus:hover, .button.disabled.success:hover, .accordion-theme-alt .button.disabled.state-attached-theme.secondary:hover, .accordion-theme-alt .button.disabled.state-attached-theme.gray-light:hover, .button.disabled.success:focus, .accordion-theme-alt .button.disabled.state-attached-theme.secondary:focus:hover, .accordion-theme-alt .button.disabled.state-attached-theme.gray-light:focus:hover, .button[disabled].success:hover, .accordion-theme-alt .button[disabled].state-attached-theme.secondary:hover, .accordion-theme-alt .button[disabled].state-attached-theme.gray-light:hover, .button[disabled].success:focus, .accordion-theme-alt .button[disabled].state-attached-theme.secondary:focus:hover, .accordion-theme-alt .button[disabled].state-attached-theme.gray-light:focus:hover {
-        background-color: #5EB741; }
+        background-color: #14ce00; }
     /* line 57, ../../resources/assets/sass/material/module/_buttons.scss */
     button.disabled.alert, button[disabled].alert, .button.disabled.alert, .button[disabled].alert {
       background-color: #F44336;
@@ -30148,38 +30148,38 @@ button, .button {
         background-color: #F44336; }
     /* line 58, ../../resources/assets/sass/material/module/_buttons.scss */
     button.disabled.warning, button[disabled].warning, .button.disabled.warning, .button[disabled].warning {
-      background-color: #E2AC00;
-      border-color: #E2AC00;
+      background-color: #EABD00;
+      border-color: #EABD00;
       color: #FFFFFF;
       box-shadow: none;
       cursor: default;
       opacity: 0.6; }
       /* line 163, ../../resources/assets/libs/foundation/scss/foundation/components/_buttons.scss */
       button.disabled.warning:hover, button.disabled.warning:focus, button[disabled].warning:hover, button[disabled].warning:focus, .button.disabled.warning:hover, .button.disabled.warning:focus, .button[disabled].warning:hover, .button[disabled].warning:focus {
-        background-color: #e2ac00; }
+        background-color: #eabd00; }
       /* line 169, ../../resources/assets/libs/foundation/scss/foundation/components/_buttons.scss */
       button.disabled.warning:hover, button.disabled.warning:focus, button[disabled].warning:hover, button[disabled].warning:focus, .button.disabled.warning:hover, .button.disabled.warning:focus, .button[disabled].warning:hover, .button[disabled].warning:focus {
         color: #FFFFFF; }
       /* line 180, ../../resources/assets/libs/foundation/scss/foundation/components/_buttons.scss */
       button.disabled.warning:hover, button.disabled.warning:focus, button[disabled].warning:hover, button[disabled].warning:focus, .button.disabled.warning:hover, .button.disabled.warning:focus, .button[disabled].warning:hover, .button[disabled].warning:focus {
-        background-color: #E2AC00; }
+        background-color: #EABD00; }
     /* line 59, ../../resources/assets/sass/material/module/_buttons.scss */
     button.disabled.info, button[disabled].info, .button.disabled.info, .button[disabled].info {
-      background-color: #a0d3e8;
-      border-color: #a0d3e8;
-      color: #2E2E2E;
+      background-color: #15B7FF;
+      border-color: #15B7FF;
+      color: #FFFFFF;
       box-shadow: none;
       cursor: default;
       opacity: 0.6; }
       /* line 163, ../../resources/assets/libs/foundation/scss/foundation/components/_buttons.scss */
       button.disabled.info:hover, button.disabled.info:focus, button[disabled].info:hover, button[disabled].info:focus, .button.disabled.info:hover, .button.disabled.info:focus, .button[disabled].info:hover, .button[disabled].info:focus {
-        background-color: #a0d3e8; }
+        background-color: #15b7ff; }
       /* line 169, ../../resources/assets/libs/foundation/scss/foundation/components/_buttons.scss */
       button.disabled.info:hover, button.disabled.info:focus, button[disabled].info:hover, button[disabled].info:focus, .button.disabled.info:hover, .button.disabled.info:focus, .button[disabled].info:hover, .button[disabled].info:focus {
-        color: #2E2E2E; }
+        color: #FFFFFF; }
       /* line 180, ../../resources/assets/libs/foundation/scss/foundation/components/_buttons.scss */
       button.disabled.info:hover, button.disabled.info:focus, button[disabled].info:hover, button[disabled].info:focus, .button.disabled.info:hover, .button.disabled.info:focus, .button[disabled].info:hover, .button[disabled].info:focus {
-        background-color: #a0d3e8; }
+        background-color: #15B7FF; }
     /* line 60, ../../resources/assets/sass/material/module/_buttons.scss */
     button.disabled.flat, button[disabled].flat, .button.disabled.flat, .button[disabled].flat {
       background-color: transparent;
@@ -30748,7 +30748,7 @@ button::-moz-focus-inner {
     /* line 63, ../../resources/assets/sass/material/module/_icons.scss */
     .toggle-reveal-info + label.success, .accordion-theme-alt .toggle-reveal-info + label.state-attached-theme.secondary:hover, .accordion-theme-alt .toggle-reveal-info + label.state-attached-theme.gray-light:hover {
       color: #FFFFFF;
-      background-color: #5EB741; }
+      background-color: #14ce00; }
     /* line 67, ../../resources/assets/sass/material/module/_icons.scss */
     .toggle-reveal-info + label.alert {
       color: #FFFFFF;
@@ -30756,11 +30756,11 @@ button::-moz-focus-inner {
     /* line 71, ../../resources/assets/sass/material/module/_icons.scss */
     .toggle-reveal-info + label.warning {
       color: #FFFFFF;
-      background-color: #E2AC00; }
+      background-color: #EABD00; }
     /* line 75, ../../resources/assets/sass/material/module/_icons.scss */
     .toggle-reveal-info + label.info {
       color: #FFFFFF;
-      background-color: #a0d3e8; }
+      background-color: #15B7FF; }
     /* line 79, ../../resources/assets/sass/material/module/_icons.scss */
     .toggle-reveal-info + label.secondary {
       color: #FFFFFF;
@@ -31063,7 +31063,7 @@ button::-moz-focus-inner {
   /* line 63, ../../resources/assets/sass/material/module/_icons.scss */
   .icon-circle.success, .accordion-theme-alt .icon-circle.state-attached-theme.secondary:hover, .accordion-theme-alt .icon-circle.state-attached-theme.gray-light:hover {
     color: #FFFFFF;
-    background-color: #5EB741; }
+    background-color: #14ce00; }
   /* line 67, ../../resources/assets/sass/material/module/_icons.scss */
   .icon-circle.alert {
     color: #FFFFFF;
@@ -31071,11 +31071,11 @@ button::-moz-focus-inner {
   /* line 71, ../../resources/assets/sass/material/module/_icons.scss */
   .icon-circle.warning {
     color: #FFFFFF;
-    background-color: #E2AC00; }
+    background-color: #EABD00; }
   /* line 75, ../../resources/assets/sass/material/module/_icons.scss */
   .icon-circle.info {
     color: #FFFFFF;
-    background-color: #a0d3e8; }
+    background-color: #15B7FF; }
   /* line 79, ../../resources/assets/sass/material/module/_icons.scss */
   .icon-circle.secondary {
     color: #FFFFFF;
@@ -31235,7 +31235,7 @@ button::-moz-focus-inner {
   /* line 63, ../../resources/assets/sass/material/module/_icons.scss */
   .icon-circle-o.success, .content-data-list ul.browse-list-piece .item-piece-list .list-icons-browse .success.item-icon, .content-data-list ul.browse-list-piece .item-piece-list .list-icons-browse .accordion-theme-alt .item-icon.state-attached-theme.secondary:hover, .accordion-theme-alt .content-data-list ul.browse-list-piece .item-piece-list .list-icons-browse .item-icon.state-attached-theme.secondary:hover, .content-data-list ul.browse-list-piece .item-piece-list .list-icons-browse .accordion-theme-alt .item-icon.state-attached-theme.gray-light:hover, .accordion-theme-alt .content-data-list ul.browse-list-piece .item-piece-list .list-icons-browse .item-icon.state-attached-theme.gray-light:hover, .content-data-list ul.browse-list-piece .item-wrap-list .list-icons-browse .success.item-icon, .content-data-list ul.browse-list-piece .item-wrap-list .list-icons-browse .accordion-theme-alt .item-icon.state-attached-theme.secondary:hover, .accordion-theme-alt .content-data-list ul.browse-list-piece .item-wrap-list .list-icons-browse .item-icon.state-attached-theme.secondary:hover, .content-data-list ul.browse-list-piece .item-wrap-list .list-icons-browse .accordion-theme-alt .item-icon.state-attached-theme.gray-light:hover, .accordion-theme-alt .content-data-list ul.browse-list-piece .item-wrap-list .list-icons-browse .item-icon.state-attached-theme.gray-light:hover, .accordion-theme-alt .icon-circle-o.state-attached-theme.secondary:hover, .accordion-theme-alt .icon-circle-o.state-attached-theme.gray-light:hover {
     color: #FFFFFF;
-    background-color: #5EB741; }
+    background-color: #14ce00; }
   /* line 67, ../../resources/assets/sass/material/module/_icons.scss */
   .icon-circle-o.alert, .content-data-list ul.browse-list-piece .item-piece-list .list-icons-browse .alert.item-icon, .content-data-list ul.browse-list-piece .item-wrap-list .list-icons-browse .alert.item-icon {
     color: #FFFFFF;
@@ -31243,11 +31243,11 @@ button::-moz-focus-inner {
   /* line 71, ../../resources/assets/sass/material/module/_icons.scss */
   .icon-circle-o.warning, .content-data-list ul.browse-list-piece .item-piece-list .list-icons-browse .warning.item-icon, .content-data-list ul.browse-list-piece .item-wrap-list .list-icons-browse .warning.item-icon {
     color: #FFFFFF;
-    background-color: #E2AC00; }
+    background-color: #EABD00; }
   /* line 75, ../../resources/assets/sass/material/module/_icons.scss */
   .icon-circle-o.info, .content-data-list ul.browse-list-piece .item-piece-list .list-icons-browse .info.item-icon, .content-data-list ul.browse-list-piece .item-wrap-list .list-icons-browse .info.item-icon {
     color: #FFFFFF;
-    background-color: #a0d3e8; }
+    background-color: #15B7FF; }
   /* line 79, ../../resources/assets/sass/material/module/_icons.scss */
   .icon-circle-o.secondary, .content-data-list ul.browse-list-piece .item-piece-list .list-icons-browse .secondary.item-icon, .content-data-list ul.browse-list-piece .item-wrap-list .list-icons-browse .secondary.item-icon {
     color: #FFFFFF;
@@ -31392,7 +31392,7 @@ button::-moz-focus-inner {
   /* line 63, ../../resources/assets/sass/material/module/_icons.scss */
   .md-circle.success, .accordion-theme-alt .md-circle.state-attached-theme.secondary:hover, .accordion-theme-alt .md-circle.state-attached-theme.gray-light:hover {
     color: #FFFFFF;
-    background-color: #5EB741; }
+    background-color: #14ce00; }
   /* line 67, ../../resources/assets/sass/material/module/_icons.scss */
   .md-circle.alert {
     color: #FFFFFF;
@@ -31400,11 +31400,11 @@ button::-moz-focus-inner {
   /* line 71, ../../resources/assets/sass/material/module/_icons.scss */
   .md-circle.warning {
     color: #FFFFFF;
-    background-color: #E2AC00; }
+    background-color: #EABD00; }
   /* line 75, ../../resources/assets/sass/material/module/_icons.scss */
   .md-circle.info {
     color: #FFFFFF;
-    background-color: #a0d3e8; }
+    background-color: #15B7FF; }
   /* line 79, ../../resources/assets/sass/material/module/_icons.scss */
   .md-circle.secondary {
     color: #FFFFFF;
@@ -31645,20 +31645,20 @@ button::-moz-focus-inner {
       box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0; }
   /* line 447, ../../resources/assets/sass/material/module/_icons.scss */
   .circle-outline.success, .content-data-list ul.browse-list-piece .item-piece-list:hover .list-icons-browse .success.item-icon, .content-data-list ul.browse-list-piece .item-piece-list:hover .list-icons-browse .accordion-theme-alt .item-icon.state-attached-theme.secondary:hover, .accordion-theme-alt .content-data-list ul.browse-list-piece .item-piece-list:hover .list-icons-browse .item-icon.state-attached-theme.secondary:hover, .content-data-list ul.browse-list-piece .item-piece-list:hover .list-icons-browse .accordion-theme-alt .item-icon.state-attached-theme.gray-light:hover, .accordion-theme-alt .content-data-list ul.browse-list-piece .item-piece-list:hover .list-icons-browse .item-icon.state-attached-theme.gray-light:hover, .content-data-list ul.browse-list-piece .item-wrap-list:hover .list-icons-browse .success.item-icon, .content-data-list ul.browse-list-piece .item-wrap-list:hover .list-icons-browse .accordion-theme-alt .item-icon.state-attached-theme.secondary:hover, .accordion-theme-alt .content-data-list ul.browse-list-piece .item-wrap-list:hover .list-icons-browse .item-icon.state-attached-theme.secondary:hover, .content-data-list ul.browse-list-piece .item-wrap-list:hover .list-icons-browse .accordion-theme-alt .item-icon.state-attached-theme.gray-light:hover, .accordion-theme-alt .content-data-list ul.browse-list-piece .item-wrap-list:hover .list-icons-browse .item-icon.state-attached-theme.gray-light:hover, .accordion-theme-alt .circle-outline.state-attached-theme.secondary:hover, .accordion-theme-alt .circle-outline.state-attached-theme.gray-light:hover {
-    color: #5EB741;
-    border-color: #5EB741; }
+    color: #14ce00;
+    border-color: #14ce00; }
   /* line 451, ../../resources/assets/sass/material/module/_icons.scss */
   .circle-outline.alert, .content-data-list ul.browse-list-piece .item-piece-list:hover .list-icons-browse .alert.item-icon, .content-data-list ul.browse-list-piece .item-wrap-list:hover .list-icons-browse .alert.item-icon {
     color: #F44336;
     border-color: #F44336; }
   /* line 455, ../../resources/assets/sass/material/module/_icons.scss */
   .circle-outline.warning, .content-data-list ul.browse-list-piece .item-piece-list:hover .list-icons-browse .warning.item-icon, .content-data-list ul.browse-list-piece .item-wrap-list:hover .list-icons-browse .warning.item-icon {
-    color: #E2AC00;
-    border-color: #E2AC00; }
+    color: #EABD00;
+    border-color: #EABD00; }
   /* line 459, ../../resources/assets/sass/material/module/_icons.scss */
   .circle-outline.info, .content-data-list ul.browse-list-piece .item-piece-list:hover .list-icons-browse .info.item-icon, .content-data-list ul.browse-list-piece .item-wrap-list:hover .list-icons-browse .info.item-icon {
-    color: #a0d3e8;
-    border-color: #a0d3e8; }
+    color: #15B7FF;
+    border-color: #15B7FF; }
   /* line 463, ../../resources/assets/sass/material/module/_icons.scss */
   .circle-outline.secondary, .content-data-list ul.browse-list-piece .item-piece-list:hover .list-icons-browse .secondary.item-icon, .content-data-list ul.browse-list-piece .item-wrap-list:hover .list-icons-browse .secondary.item-icon {
     color: #3199D3;
@@ -31878,7 +31878,7 @@ button::-moz-focus-inner {
   /* line 63, ../../resources/assets/sass/material/module/_icons.scss */
   .action-hover-circle.success, .accordion-theme-alt .action-hover-circle.state-attached-theme.secondary:hover, .accordion-theme-alt .action-hover-circle.state-attached-theme.gray-light:hover, .close-hover-circle.success, .accordion-theme-alt .close-hover-circle.state-attached-theme.secondary:hover, .accordion-theme-alt .close-hover-circle.state-attached-theme.gray-light:hover {
     color: #FFFFFF;
-    background-color: #5EB741; }
+    background-color: #14ce00; }
   /* line 67, ../../resources/assets/sass/material/module/_icons.scss */
   .action-hover-circle.alert, .close-hover-circle.alert {
     color: #FFFFFF;
@@ -31886,11 +31886,11 @@ button::-moz-focus-inner {
   /* line 71, ../../resources/assets/sass/material/module/_icons.scss */
   .action-hover-circle.warning, .close-hover-circle.warning {
     color: #FFFFFF;
-    background-color: #E2AC00; }
+    background-color: #EABD00; }
   /* line 75, ../../resources/assets/sass/material/module/_icons.scss */
   .action-hover-circle.info, .close-hover-circle.info {
     color: #FFFFFF;
-    background-color: #a0d3e8; }
+    background-color: #15B7FF; }
   /* line 79, ../../resources/assets/sass/material/module/_icons.scss */
   .action-hover-circle.secondary, .close-hover-circle.secondary {
     color: #FFFFFF;
@@ -33496,33 +33496,28 @@ ul.pagination {
 
 /* line 20, ../../resources/assets/sass/material/module/_alerts.scss */
 .alert-box-tp {
-  border-style: solid;
-  border-width: 1px;
-  display: block;
-  font-size: 0.875rem;
-  font-weight: 600;
-  margin-bottom: 0.3125rem;
-  padding: 0.9375rem 0.9375rem 0.9375rem 2.5rem;
-  position: relative;
-  -moz-transition: opacity 300ms ease-out;
-  -o-transition: opacity 300ms ease-out;
-  -webkit-transition: opacity 300ms ease-out;
-  transition: opacity 300ms ease-out;
-  background-color: #eac300;
-  border-color: #d3b000;
-  color: #876d00;
-  -moz-box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.3);
-  -webkit-box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.3);
-  box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.3);
+  background-color: #444444;
+  border-radius: 4px;
+  border: none;
   display: none;
+  padding: 1.0625rem;
   position: fixed;
-  top: 4.9375rem;
+  top: 6.25rem;
   font-family: "San Francisco", "Helvetica Neue", Helvetica, Roboto, Arial, sans-serif;
   z-index: 1010;
-  margin-left: 0px;
-  left: 0px;
-  width: 100%; }
-  /* line 25, ../../resources/assets/sass/material/module/_alerts.scss */
+  left: 50%;
+  -moz-transform: translate(-50%, 0);
+  -ms-transform: translate(-50%, 0);
+  -webkit-transform: translate(-50%, 0);
+  transform: translate(-50%, 0);
+  -moz-box-shadow: 2px 17px 80px rgba(0, 0, 0, 0.44);
+  -webkit-box-shadow: 2px 17px 80px rgba(0, 0, 0, 0.44);
+  box-shadow: 2px 17px 80px rgba(0, 0, 0, 0.44); }
+  @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em), only screen and (min-width: 40.0625em) and (max-width: 61.25em) {
+    /* line 20, ../../resources/assets/sass/material/module/_alerts.scss */
+    .alert-box-tp {
+      top: 5rem; } }
+  /* line 41, ../../resources/assets/sass/material/module/_alerts.scss */
   .alert-box-tp .close {
     right: 0.25rem;
     background: inherit;
@@ -33534,26 +33529,30 @@ ul.pagination {
     padding: 0 6px 4px;
     position: absolute;
     top: 30%;
-    font-weight: 100; }
+    color: #444444;
+    display: table-cell;
+    float: none;
+    font-weight: 200;
+    font-size: 1.1875rem;
+    line-height: 12px;
+    margin-top: 0;
+    padding: 0.125rem 0 0 1.0625rem;
+    position: relative;
+    right: auto;
+    top: auto; }
     /* line 96, ../../resources/assets/libs/foundation/scss/foundation/components/_alert-boxes.scss */
     .alert-box-tp .close:hover, .alert-box-tp .close:focus {
       opacity: 0.7; }
-    /* line 30, ../../resources/assets/sass/material/module/_alerts.scss */
+    /* line 57, ../../resources/assets/sass/material/module/_alerts.scss */
     .alert-box-tp .close:hover, .alert-box-tp .close:focus {
       text-decoration: none; }
-  /* line 33, ../../resources/assets/sass/material/module/_alerts.scss */
+  /* line 62, ../../resources/assets/sass/material/module/_alerts.scss */
   .alert-box-tp.radius {
     border-radius: 4px; }
-  /* line 34, ../../resources/assets/sass/material/module/_alerts.scss */
+  /* line 63, ../../resources/assets/sass/material/module/_alerts.scss */
   .alert-box-tp.round {
     border-radius: 1000px; }
-  @media only screen and (min-width: 75.0625em) {
-    /* line 20, ../../resources/assets/sass/material/module/_alerts.scss */
-    .alert-box-tp {
-      width: 73.75rem;
-      left: 50%;
-      margin-left: -36.875rem; } }
-  /* line 53, ../../resources/assets/sass/material/module/_alerts.scss */
+  /* line 65, ../../resources/assets/sass/material/module/_alerts.scss */
   .alert-box-tp.inner-alert {
     display: block;
     position: relative;
@@ -33562,123 +33561,62 @@ ul.pagination {
     left: 0px;
     float: none;
     margin: 0px; }
-  /* line 63, ../../resources/assets/sass/material/module/_alerts.scss */
+  /* line 75, ../../resources/assets/sass/material/module/_alerts.scss */
   .alert-box-tp > span {
     display: table-cell;
     vertical-align: top;
-    width: 100%;
-    padding-left: 10%;
-    padding-right: 10%;
+    padding-left: 0.625rem;
+    line-height: 1.3;
+    color: #FFFFFF;
     font-family: "San Francisco", "Helvetica Neue", Helvetica, Roboto, Arial, sans-serif;
     font-size: 0.875rem;
-    font-weight: 600;
-    text-align: center; }
-  /* line 79, ../../resources/assets/sass/material/module/_alerts.scss */
-  .alert-box-tp ul {
-    margin-bottom: 0; }
-    /* line 83, ../../resources/assets/sass/material/module/_alerts.scss */
-    .alert-box-tp ul li {
-      font-family: "San Francisco", "Helvetica Neue", Helvetica, Roboto, Arial, sans-serif;
-      font-size: 0.875rem;
-      font-weight: 600;
-      margin-top: 0.5rem;
-      font-size: -0.125rem; }
-  /* line 94, ../../resources/assets/sass/material/module/_alerts.scss */
+    font-weight: 200; }
+    /* line 87, ../../resources/assets/sass/material/module/_alerts.scss */
+    .alert-box-tp > span ul {
+      line-height: 1.3;
+      margin-left: 0; }
+      /* line 91, ../../resources/assets/sass/material/module/_alerts.scss */
+      .alert-box-tp > span ul > li {
+        list-style: none;
+        margin-bottom: 15px; }
+        /* line 95, ../../resources/assets/sass/material/module/_alerts.scss */
+        .alert-box-tp > span ul > li:last-child {
+          margin-bottom: 0; }
+  /* line 102, ../../resources/assets/sass/material/module/_alerts.scss */
   .alert-box-tp > i, .alert-box-tp i.icon-alert {
     display: table-cell;
     vertical-align: top;
     width: auto;
-    font-size: 1.75rem;
-    text-align: left;
-    color: #876d00; }
-    /* line 102, ../../resources/assets/sass/material/module/_alerts.scss */
+    margin: 0; }
+    /* line 109, ../../resources/assets/sass/material/module/_alerts.scss */
     .alert-box-tp > i:before, .alert-box-tp i.icon-alert:before {
-      min-width: 1em;
-      min-height: 1em;
-      width: auto;
-      height: auto;
-      display: inline-block;
-      line-height: 1 !important;
-      color: #2A3670;
-      background-color: #FFFFFF;
-      text-align: center;
-      padding: 0.375rem;
-      -moz-border-radius: 50%;
-      -webkit-border-radius: 50%;
-      border-radius: 50%;
-      -moz-box-sizing: content-box;
-      -webkit-box-sizing: content-box;
-      box-sizing: content-box;
-      -moz-transition-property: all;
-      -o-transition-property: all;
-      -webkit-transition-property: all;
-      transition-property: all;
-      -moz-transition-duration: 200ms;
-      -o-transition-duration: 200ms;
-      -webkit-transition-duration: 200ms;
-      transition-duration: 200ms;
-      -moz-transition-timing-function: ease;
-      -o-transition-timing-function: ease;
-      -webkit-transition-timing-function: ease;
-      transition-timing-function: ease;
-      -moz-transition-delay: 0s;
-      -o-transition-delay: 0s;
-      -webkit-transition-delay: 0s;
-      transition-delay: 0s;
-      color: #876d00; }
-      /* line 53, ../../resources/assets/sass/material/module/_icons.scss */
-      .alert-box-tp > i:before > i, .alert-box-tp i.icon-alert:before > i {
-        vertical-align: top; }
-      /* line 150, ../../resources/assets/sass/material/module/_icons.scss */
-      .alert-box-tp > i:before.vtop, .alert-box-tp i.icon-alert:before.vtop {
-        vertical-align: top; }
-      /* line 153, ../../resources/assets/sass/material/module/_icons.scss */
-      .alert-box-tp > i:before.vcenter, .alert-box-tp i.icon-alert:before.vcenter {
-        vertical-align: middle; }
-      /* line 156, ../../resources/assets/sass/material/module/_icons.scss */
-      .alert-box-tp > i:before.vbottom, .alert-box-tp i.icon-alert:before.vbottom {
-        vertical-align: bottom; }
-      /* line 161, ../../resources/assets/sass/material/module/_icons.scss */
-      .alert-box-tp > i:before.circle-shadow, .content-data-list ul.browse-list-piece .item-piece-list:hover .list-icons-browse .alert-box-tp > i.item-icon:hover:before, .content-data-list ul.browse-list-piece .item-wrap-list:hover .list-icons-browse .alert-box-tp > i.item-icon:hover:before, .editable:hover .alert-box-tp > i.edit-field-button:hover:before, .editable:hover .alert-box-tp > i.edit-field-button:focus:before, .editable:focus .alert-box-tp > i.edit-field-button:hover:before, .editable:focus .alert-box-tp > i.edit-field-button:focus:before, .alert-box-tp i.icon-alert:before.circle-shadow, .alert-box-tp .content-data-list ul.browse-list-piece .item-piece-list:hover .list-icons-browse i.icon-alert.item-icon:hover:before, .content-data-list ul.browse-list-piece .item-piece-list:hover .list-icons-browse .alert-box-tp i.icon-alert.item-icon:hover:before, .alert-box-tp .content-data-list ul.browse-list-piece .item-wrap-list:hover .list-icons-browse i.icon-alert.item-icon:hover:before, .content-data-list ul.browse-list-piece .item-wrap-list:hover .list-icons-browse .alert-box-tp i.icon-alert.item-icon:hover:before, .alert-box-tp .editable:hover i.icon-alert.edit-field-button:hover:before, .editable:hover .alert-box-tp i.icon-alert.edit-field-button:hover:before, .alert-box-tp .editable:hover i.icon-alert.edit-field-button:focus:before, .editable:hover .alert-box-tp i.icon-alert.edit-field-button:focus:before, .alert-box-tp .editable:focus i.icon-alert.edit-field-button:hover:before, .editable:focus .alert-box-tp i.icon-alert.edit-field-button:hover:before, .alert-box-tp .editable:focus i.icon-alert.edit-field-button:focus:before, .editable:focus .alert-box-tp i.icon-alert.edit-field-button:focus:before {
-        -moz-box-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7);
-        -webkit-box-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7);
-        box-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7); }
-      /* line 165, ../../resources/assets/sass/material/module/_icons.scss */
-      .alert-box-tp > i:before.circle-reflex-bottom, .alert-box-tp i.icon-alert:before.circle-reflex-bottom {
-        position: relative; }
-        /* line 167, ../../resources/assets/sass/material/module/_icons.scss */
-        .alert-box-tp > i:before.circle-reflex-bottom:after, .alert-box-tp i.icon-alert:before.circle-reflex-bottom:after {
-          content: "";
-          position: absolute;
-          top: 100%;
-          background-color: #CACACA;
-          width: 35%;
-          height: 2px;
-          left: 32%;
-          -moz-border-radius: 50%;
-          -webkit-border-radius: 50%;
-          border-radius: 50%;
-          -moz-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
-          -webkit-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
-          box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0; }
-  /* line 109, ../../resources/assets/sass/material/module/_alerts.scss */
-  .alert-box-tp.success i.fa:before, .accordion-theme-alt .alert-box-tp.state-attached-theme.secondary:hover i.fa:before, .accordion-theme-alt .alert-box-tp.state-attached-theme.gray-light:hover i.fa:before, .alert-box-tp.success i.icon-alert:before, .accordion-theme-alt .alert-box-tp.state-attached-theme.secondary:hover i.icon-alert:before, .accordion-theme-alt .alert-box-tp.state-attached-theme.gray-light:hover i.icon-alert:before {
-    content: "\F005"; }
+      font-size: 1.25rem; }
   /* line 118, ../../resources/assets/sass/material/module/_alerts.scss */
+  .alert-box-tp.success i.fa:before, .accordion-theme-alt .alert-box-tp.state-attached-theme.secondary:hover i.fa:before, .accordion-theme-alt .alert-box-tp.state-attached-theme.gray-light:hover i.fa:before, .alert-box-tp.success i.icon-alert:before, .accordion-theme-alt .alert-box-tp.state-attached-theme.secondary:hover i.icon-alert:before, .accordion-theme-alt .alert-box-tp.state-attached-theme.gray-light:hover i.icon-alert:before {
+    content: "\F5E1";
+    color: #14ce00; }
+  /* line 127, ../../resources/assets/sass/material/module/_alerts.scss */
   .alert-box-tp.alert i.fa:before, .alert-box-tp.alert i.icon-alert:before {
-    content: "\F005"; }
-  /* line 129, ../../resources/assets/sass/material/module/_alerts.scss */
+    content: "\F15A";
+    color: #F44336; }
+  /* line 136, ../../resources/assets/sass/material/module/_alerts.scss */
   .alert-box-tp.warning i.fa:before, .alert-box-tp.warning i.icon-alert:before {
-    content: "\F005"; }
-  /* line 138, ../../resources/assets/sass/material/module/_alerts.scss */
-  .alert-box-tp.info i.fa:before, .alert-box-tp.info i.icon-alert:before {
-    content: "\F005"; }
+    content: "\F02A";
+    color: #EABD00; }
   /* line 145, ../../resources/assets/sass/material/module/_alerts.scss */
+  .alert-box-tp.info i.fa:before, .alert-box-tp.info i.icon-alert:before {
+    content: "\F2FD";
+    color: #15B7FF; }
+  /* line 153, ../../resources/assets/sass/material/module/_alerts.scss */
   .alert-box-tp.alert-close {
     opacity: 0; }
 
-/* line 150, ../../resources/assets/sass/material/module/_alerts.scss */
+/* line 157, ../../resources/assets/sass/material/module/_alerts.scss */
 .notice-box-tp {
+  font-family: "San Francisco", "Helvetica Neue", Helvetica, Roboto, Arial, sans-serif;
+  font-size: 1rem;
+  font-weight: normal;
+  padding: 1.0625rem;
   border-style: solid;
   border-width: 1px;
   display: block;
@@ -33691,15 +33629,11 @@ ul.pagination {
   -o-transition: opacity 300ms ease-out;
   -webkit-transition: opacity 300ms ease-out;
   transition: opacity 300ms ease-out;
-  background-color: #000000;
-  border-color: black;
-  color: #876d00;
-  font-family: "San Francisco", "Helvetica Neue", Helvetica, Roboto, Arial, sans-serif;
-  font-size: 1rem;
-  font-weight: normal;
-  padding: 0.625rem;
-  text-transform: uppercase; }
-  /* line 160, ../../resources/assets/sass/material/module/_alerts.scss */
+  background-color: #fbfbfb;
+  border-color: #e2e2e2;
+  color: #174d6b;
+  border-radius: 4px; }
+  /* line 166, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-box-tp .close {
     right: 0.25rem;
     background: inherit;
@@ -33710,59 +33644,75 @@ ul.pagination {
     opacity: 1;
     padding: 0 6px 4px;
     position: absolute;
-    top: 30%; }
+    top: 30%;
+    color: #BBBBBB;
+    display: table-cell;
+    float: none;
+    font-weight: 300;
+    font-size: 1.375rem;
+    line-height: 12px;
+    margin-top: 0;
+    padding: 0.125rem 0 0 1.0625rem;
+    position: relative;
+    right: auto;
+    top: auto; }
     /* line 96, ../../resources/assets/libs/foundation/scss/foundation/components/_alert-boxes.scss */
     .notice-box-tp .close:hover, .notice-box-tp .close:focus {
       opacity: 0.7; }
-  /* line 162, ../../resources/assets/sass/material/module/_alerts.scss */
+    /* line 182, ../../resources/assets/sass/material/module/_alerts.scss */
+    .notice-box-tp .close:hover, .notice-box-tp .close:focus {
+      text-decoration: none; }
+  /* line 187, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-box-tp.radius {
     border-radius: 4px; }
-  /* line 163, ../../resources/assets/sass/material/module/_alerts.scss */
+  /* line 188, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-box-tp.round {
     border-radius: 1000px; }
-  /* line 165, ../../resources/assets/sass/material/module/_alerts.scss */
-  .notice-box-tp > span {
+  /* line 190, ../../resources/assets/sass/material/module/_alerts.scss */
+  .notice-box-tp > ul {
     display: table-cell;
     vertical-align: top;
     width: 100%;
-    line-height: 1.3;
-    padding-left: 0.3125rem; }
-  /* line 175, ../../resources/assets/sass/material/module/_alerts.scss */
+    padding-left: 0.625rem;
+    list-style: none; }
+    /* line 199, ../../resources/assets/sass/material/module/_alerts.scss */
+    .notice-box-tp > ul > li {
+      font-weight: 300;
+      line-height: 1.3;
+      color: #555555;
+      margin-bottom: 10px;
+      font-size: 0.875rem;
+      font-weight: 300; }
+      /* line 207, ../../resources/assets/sass/material/module/_alerts.scss */
+      .notice-box-tp > ul > li:last-child {
+        margin-bottom: 0; }
+  /* line 213, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-box-tp .icon-alert {
     display: table-cell;
     vertical-align: top;
     width: auto;
     margin: 0;
     font-size: 1.125rem; }
-  /* line 186, ../../resources/assets/sass/material/module/_alerts.scss */
+  /* line 225, ../../resources/assets/sass/material/module/_alerts.scss */
+  .notice-box-tp.succes, .notice-box-tp.alert, .notice-box-tp.warning, .notice-box-tp.info {
+    padding: 1.0625rem; }
+  /* line 229, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-box-tp.success, .accordion-theme-alt .notice-box-tp.state-attached-theme.secondary:hover, .accordion-theme-alt .notice-box-tp.state-attached-theme.gray-light:hover {
-    background-color: #5EB741;
-    border-color: #55a53b;
-    color: #876d00;
-    background-image: url('data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4gPHN2ZyB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJncmFkIiBncmFkaWVudFVuaXRzPSJvYmplY3RCb3VuZGluZ0JveCIgeDE9IjAuNSIgeTE9IjAuMCIgeDI9IjAuNSIgeTI9IjEuMCI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzdkYzg2NCIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzVlYjc0MSIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjZ3JhZCkiIC8+PC9zdmc+IA==');
-    background-size: 100%;
-    background-image: -webkit-gradient(linear, 50% 0%, 50% 100%, color-stop(0%, #7dc864), color-stop(100%, #5eb741));
-    background-image: -moz-linear-gradient(#7dc864, #5eb741);
-    background-image: -webkit-linear-gradient(#7dc864, #5eb741);
-    background-image: linear-gradient(#7dc864, #5eb741); }
-    /* line 193, ../../resources/assets/sass/material/module/_alerts.scss */
+    border: 1px solid #14ce00;
+    padding: 1.0625rem; }
+    /* line 234, ../../resources/assets/sass/material/module/_alerts.scss */
     .notice-box-tp.success .icon-alert:before, .accordion-theme-alt .notice-box-tp.state-attached-theme.secondary:hover .icon-alert:before, .accordion-theme-alt .notice-box-tp.state-attached-theme.gray-light:hover .icon-alert:before {
-      content: "\F5E1"; }
-  /* line 200, ../../resources/assets/sass/material/module/_alerts.scss */
+      content: "\F5E1";
+      color: #14ce00; }
+  /* line 241, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-box-tp.alert {
-    background-color: #F44336;
-    border-color: #f2291a;
-    color: #876d00;
-    background-image: url('data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4gPHN2ZyB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJncmFkIiBncmFkaWVudFVuaXRzPSJvYmplY3RCb3VuZGluZ0JveCIgeDE9IjAuNSIgeTE9IjAuMCIgeDI9IjAuNSIgeTI9IjEuMCI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2Y2Njk1ZSIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2Y0NDMzNiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjZ3JhZCkiIC8+PC9zdmc+IA==');
-    background-size: 100%;
-    background-image: -webkit-gradient(linear, 50% 0%, 50% 100%, color-stop(0%, #f6695e), color-stop(100%, #f44336));
-    background-image: -moz-linear-gradient(#f6695e, #f44336);
-    background-image: -webkit-linear-gradient(#f6695e, #f44336);
-    background-image: linear-gradient(#f6695e, #f44336); }
-    /* line 207, ../../resources/assets/sass/material/module/_alerts.scss */
+    border: 1px solid #F44336;
+    padding: 1.0625rem; }
+    /* line 246, ../../resources/assets/sass/material/module/_alerts.scss */
     .notice-box-tp.alert .icon-alert:before {
-      content: "\F5D6"; }
-  /* line 214, ../../resources/assets/sass/material/module/_alerts.scss */
+      content: "\F15A";
+      color: #F44336; }
+  /* line 253, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-box-tp.secondary {
     background-color: #3199D3;
     border-color: #298bc1;
@@ -33773,38 +33723,26 @@ ul.pagination {
     background-image: -moz-linear-gradient(#5aaddc, #3199d3);
     background-image: -webkit-linear-gradient(#5aaddc, #3199d3);
     background-image: linear-gradient(#5aaddc, #3199d3); }
-    /* line 221, ../../resources/assets/sass/material/module/_alerts.scss */
+    /* line 261, ../../resources/assets/sass/material/module/_alerts.scss */
     .notice-box-tp.secondary .icon-alert:before {
       content: "\F5D6"; }
-  /* line 228, ../../resources/assets/sass/material/module/_alerts.scss */
+  /* line 267, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-box-tp.warning {
-    background-color: #E2AC00;
-    border-color: #cb9b00;
-    color: #876d00;
-    background-image: url('data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4gPHN2ZyB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJncmFkIiBncmFkaWVudFVuaXRzPSJvYmplY3RCb3VuZGluZ0JveCIgeDE9IjAuNSIgeTE9IjAuMCIgeDI9IjAuNSIgeTI9IjEuMCI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmYzkxYyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyYWMwMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjZ3JhZCkiIC8+PC9zdmc+IA==');
-    background-size: 100%;
-    background-image: -webkit-gradient(linear, 50% 0%, 50% 100%, color-stop(0%, #ffc91c), color-stop(100%, #e2ac00));
-    background-image: -moz-linear-gradient(#ffc91c, #e2ac00);
-    background-image: -webkit-linear-gradient(#ffc91c, #e2ac00);
-    background-image: linear-gradient(#ffc91c, #e2ac00); }
-    /* line 235, ../../resources/assets/sass/material/module/_alerts.scss */
+    border: 1px solid #EABD00;
+    padding: 1.0625rem; }
+    /* line 277, ../../resources/assets/sass/material/module/_alerts.scss */
     .notice-box-tp.warning .icon-alert:before {
-      content: "\F02A"; }
-  /* line 242, ../../resources/assets/sass/material/module/_alerts.scss */
+      content: "\F02A";
+      color: #EABD00; }
+  /* line 284, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-box-tp.info {
-    background-color: #a0d3e8;
-    border-color: #80c4e0;
-    color: #174d6b;
-    background-image: url('data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4gPHN2ZyB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJncmFkIiBncmFkaWVudFVuaXRzPSJvYmplY3RCb3VuZGluZ0JveCIgeDE9IjAuNSIgeTE9IjAuMCIgeDI9IjAuNSIgeTI9IjEuMCI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2IzZGNlZCIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2EwZDNlOCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjZ3JhZCkiIC8+PC9zdmc+IA==');
-    background-size: 100%;
-    background-image: -webkit-gradient(linear, 50% 0%, 50% 100%, color-stop(0%, #b3dced), color-stop(100%, #a0d3e8));
-    background-image: -moz-linear-gradient(#b3dced, #a0d3e8);
-    background-image: -webkit-linear-gradient(#b3dced, #a0d3e8);
-    background-image: linear-gradient(#b3dced, #a0d3e8); }
-    /* line 249, ../../resources/assets/sass/material/module/_alerts.scss */
+    border: 1px solid #15B7FF;
+    padding: 1.0625rem; }
+    /* line 289, ../../resources/assets/sass/material/module/_alerts.scss */
     .notice-box-tp.info .icon-alert:before {
-      content: "\F2FD"; }
-  /* line 256, ../../resources/assets/sass/material/module/_alerts.scss */
+      content: "\F2FD";
+      color: #15B7FF; }
+  /* line 296, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-box-tp.gray-base {
     background-color: #8D8D8D;
     border-color: #7f7f7f;
@@ -33812,7 +33750,7 @@ ul.pagination {
     background-image: none;
     background-color: #8D8D8D;
     color: #FFFFFF; }
-  /* line 262, ../../resources/assets/sass/material/module/_alerts.scss */
+  /* line 303, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-box-tp.gray-light {
     background-color: #b5b5b5;
     border-color: #a3a3a3;
@@ -33820,7 +33758,7 @@ ul.pagination {
     background-image: none;
     background-color: #b5b5b5;
     color: #FFFFFF; }
-  /* line 268, ../../resources/assets/sass/material/module/_alerts.scss */
+  /* line 310, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-box-tp.gray-dark {
     background-color: #5c5c5c;
     border-color: #525252;
@@ -33828,11 +33766,11 @@ ul.pagination {
     background-image: none;
     background-color: #5c5c5c;
     color: #FFFFFF; }
-  /* line 274, ../../resources/assets/sass/material/module/_alerts.scss */
+  /* line 317, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-box-tp.alert-close {
     opacity: 0; }
 
-/* line 278, ../../resources/assets/sass/material/module/_alerts.scss */
+/* line 321, ../../resources/assets/sass/material/module/_alerts.scss */
 .notice-outline-tp {
   border-style: solid;
   border-width: 1px;
@@ -33853,7 +33791,7 @@ ul.pagination {
   border-color: #eac300;
   color: #eac300;
   padding: 0.1875rem 0.625rem; }
-  /* line 282, ../../resources/assets/sass/material/module/_alerts.scss */
+  /* line 325, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-outline-tp .close {
     right: 0.25rem;
     background: inherit;
@@ -33868,77 +33806,77 @@ ul.pagination {
     /* line 96, ../../resources/assets/libs/foundation/scss/foundation/components/_alert-boxes.scss */
     .notice-outline-tp .close:hover, .notice-outline-tp .close:focus {
       opacity: 0.7; }
-  /* line 284, ../../resources/assets/sass/material/module/_alerts.scss */
+  /* line 327, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-outline-tp.radius {
     border-radius: 4px; }
-  /* line 285, ../../resources/assets/sass/material/module/_alerts.scss */
+  /* line 328, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-outline-tp.round {
     border-radius: 1000px; }
-  /* line 292, ../../resources/assets/sass/material/module/_alerts.scss */
+  /* line 335, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-outline-tp > * {
     line-height: 1; }
-  /* line 296, ../../resources/assets/sass/material/module/_alerts.scss */
+  /* line 339, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-outline-tp > span {
     display: table-cell;
     vertical-align: top;
     width: 100%;
     line-height: 1.3;
     padding-left: 0.3125rem; }
-  /* line 306, ../../resources/assets/sass/material/module/_alerts.scss */
+  /* line 349, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-outline-tp .icon-alert {
     display: table-cell;
     vertical-align: top;
     width: auto;
     margin: 0;
     font-size: 1.125rem; }
-  /* line 317, ../../resources/assets/sass/material/module/_alerts.scss */
+  /* line 360, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-outline-tp.success, .accordion-theme-alt .notice-outline-tp.state-attached-theme.secondary:hover, .accordion-theme-alt .notice-outline-tp.state-attached-theme.gray-light:hover {
-    border-color: #5EB741;
-    color: #5EB741; }
-    /* line 322, ../../resources/assets/sass/material/module/_alerts.scss */
+    border-color: #14ce00;
+    color: #14ce00; }
+    /* line 365, ../../resources/assets/sass/material/module/_alerts.scss */
     .notice-outline-tp.success .icon-alert:before, .accordion-theme-alt .notice-outline-tp.state-attached-theme.secondary:hover .icon-alert:before, .accordion-theme-alt .notice-outline-tp.state-attached-theme.gray-light:hover .icon-alert:before {
       content: "\F5E1"; }
-  /* line 329, ../../resources/assets/sass/material/module/_alerts.scss */
+  /* line 373, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-outline-tp.alert {
     border-color: #F44336;
     color: #F44336; }
-    /* line 334, ../../resources/assets/sass/material/module/_alerts.scss */
+    /* line 378, ../../resources/assets/sass/material/module/_alerts.scss */
     .notice-outline-tp.alert .icon-alert:before {
       content: "\F5D6"; }
-  /* line 341, ../../resources/assets/sass/material/module/_alerts.scss */
+  /* line 386, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-outline-tp.secondary {
     border-color: #3199D3;
     color: #3199D3; }
-    /* line 346, ../../resources/assets/sass/material/module/_alerts.scss */
+    /* line 391, ../../resources/assets/sass/material/module/_alerts.scss */
     .notice-outline-tp.secondary .icon-alert:before {
       content: "\F5D6"; }
-  /* line 353, ../../resources/assets/sass/material/module/_alerts.scss */
+  /* line 399, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-outline-tp.warning {
-    border-color: #E2AC00;
-    color: #E2AC00; }
-    /* line 358, ../../resources/assets/sass/material/module/_alerts.scss */
+    border-color: #EABD00;
+    color: #EABD00; }
+    /* line 404, ../../resources/assets/sass/material/module/_alerts.scss */
     .notice-outline-tp.warning .icon-alert:before {
       content: "\F02A"; }
-  /* line 365, ../../resources/assets/sass/material/module/_alerts.scss */
+  /* line 412, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-outline-tp.info {
-    border-color: #61b6d9;
-    color: #61b6d9; }
-    /* line 370, ../../resources/assets/sass/material/module/_alerts.scss */
+    border-color: #0099dd;
+    color: #0099dd; }
+    /* line 417, ../../resources/assets/sass/material/module/_alerts.scss */
     .notice-outline-tp.info .icon-alert:before {
       content: "\F2FD"; }
-  /* line 377, ../../resources/assets/sass/material/module/_alerts.scss */
+  /* line 425, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-outline-tp.gray-base {
     border-color: #8D8D8D;
     color: #8D8D8D; }
-  /* line 381, ../../resources/assets/sass/material/module/_alerts.scss */
+  /* line 430, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-outline-tp.gray-light {
     border-color: #b5b5b5;
     color: #b5b5b5; }
-  /* line 385, ../../resources/assets/sass/material/module/_alerts.scss */
+  /* line 435, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-outline-tp.gray-dark {
     border-color: #5c5c5c;
     color: #5c5c5c; }
-  /* line 390, ../../resources/assets/sass/material/module/_alerts.scss */
+  /* line 440, ../../resources/assets/sass/material/module/_alerts.scss */
   .notice-outline-tp.alert-close {
     opacity: 0; }
 
@@ -44265,7 +44203,7 @@ ul.list-circles-entrepreneurship {
 .check-succes {
   margin-left: 0.3125rem;
   font-size: 1.25rem;
-  color: #5EB741; }
+  color: #14ce00; }
 
 /* line 334, ../../resources/assets/sass/material/module/_forms.scss */
 .check-error {
@@ -45050,31 +44988,36 @@ form ul.list-filter-checks {
 form .input-field label {
   top: 0.5rem;
   font-size: 0.875rem; }
-/* line 835, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 834, ../../resources/assets/sass/material/module/_forms.scss */
+form .input-field .prefix ~ span.error {
+  margin-top: -1rem !important;
+  margin-bottom: 0 !important;
+  margin-left: 3rem; }
+/* line 845, ../../resources/assets/sass/material/module/_forms.scss */
 form .select-wrapper + label, form .select2-container + label {
   top: -1rem; }
-/* line 839, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 849, ../../resources/assets/sass/material/module/_forms.scss */
 form .select-wrapper .select-dropdown, form .select2-container .select-dropdown {
   min-width: 100%; }
 @media only screen and (min-width: 40.0625em) {
-  /* line 845, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 855, ../../resources/assets/sass/material/module/_forms.scss */
   form .select-wrapper .select-dropdown.dropdown-content, form .select2-container .select-dropdown.dropdown-content {
     width: auto !important;
     opacity: 1 !important;
     margin-right: -100%;
     max-width: 40rem; } }
 @media only screen and (min-width: 61.3125em) {
-  /* line 856, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 866, ../../resources/assets/sass/material/module/_forms.scss */
   form .select-wrapper .select-dropdown.dropdown-content, form .select2-container .select-dropdown.dropdown-content {
     width: auto !important;
     opacity: 1 !important;
     margin-right: -100%;
     max-width: 50rem; } }
-/* line 868, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 878, ../../resources/assets/sass/material/module/_forms.scss */
 form .save-section {
   margin-top: 2.1875rem !important;
   margin-bottom: 1.25rem !important; }
-/* line 876, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 886, ../../resources/assets/sass/material/module/_forms.scss */
 form .field-search {
   position: relative;
   top: 0px;
@@ -45084,7 +45027,7 @@ form .field-search {
   display: block;
   height: 4.6875rem;
   width: 100%; }
-  /* line 886, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 896, ../../resources/assets/sass/material/module/_forms.scss */
   form .field-search .btn-search {
     position: absolute;
     display: block;
@@ -45114,12 +45057,12 @@ form .field-search {
     -webkit-transition: all 200ms linear;
     transition: all 200ms linear;
     line-height: 2; }
-    /* line 921, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 931, ../../resources/assets/sass/material/module/_forms.scss */
     form .field-search .btn-search:focus ~ input[type="text"], form .field-search .btn-search:focus input[type="text"] {
       width: 100%;
       padding-left: 0.9375rem;
       padding-right: 3.125rem; }
-  /* line 931, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 941, ../../resources/assets/sass/material/module/_forms.scss */
   form .field-search input[type="text"] {
     position: absolute;
     top: 0.625rem;
@@ -45142,43 +45085,43 @@ form .field-search {
     -o-transition: all 200ms linear;
     -webkit-transition: all 200ms linear;
     transition: all 200ms linear; }
-    /* line 952, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 962, ../../resources/assets/sass/material/module/_forms.scss */
     form .field-search input[type="text"][aria-invalid*="true"] {
       margin-bottom: 0; }
-    /* line 958, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 968, ../../resources/assets/sass/material/module/_forms.scss */
     form .field-search input[type="text"]:focus, form .field-search input[type="text"]:hover {
       border: none; }
-    /* line 963, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 973, ../../resources/assets/sass/material/module/_forms.scss */
     form .field-search input[type="text"]:focus {
       width: 100%;
       clip: rect(0px, auto, auto, 0px);
       padding-right: 0.9375rem;
       padding-left: 2.5rem; }
-      /* line 971, ../../resources/assets/sass/material/module/_forms.scss */
+      /* line 981, ../../resources/assets/sass/material/module/_forms.scss */
       form .field-search input[type="text"]:focus ~ .btn-search {
         left: 0;
         right: auto; }
-/* line 979, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 989, ../../resources/assets/sass/material/module/_forms.scss */
 form .noUi-origin {
   width: auto; }
-/* line 982, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 992, ../../resources/assets/sass/material/module/_forms.scss */
 form .noUi-pips {
   padding-top: 0;
   height: 0; }
 
-/* line 993, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1003, ../../resources/assets/sass/material/module/_forms.scss */
 .editable-item {
   display: block; }
-  /* line 996, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1006, ../../resources/assets/sass/material/module/_forms.scss */
   .editable-item .close {
     visibility: hidden;
     display: none; }
 
-/* line 1002, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1012, ../../resources/assets/sass/material/module/_forms.scss */
 .edit-field {
   display: inline-block; }
 
-/* line 1006, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1016, ../../resources/assets/sass/material/module/_forms.scss */
 .edit-no-result {
   display: inline-block;
   vertical-align: middle;
@@ -45187,30 +45130,30 @@ form .noUi-pips {
   font-weight: 200;
   color: #999999 !important; }
 
-/* line 1019, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1029, ../../resources/assets/sass/material/module/_forms.scss */
 .edit-field-button {
   display: none;
   visibility: hidden;
   height: 0;
   margin: 0 0.3125rem 0 0.3125rem; }
-  /* line 1025, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1035, ../../resources/assets/sass/material/module/_forms.scss */
   .edit-field-button:focus {
     outline: none; }
 
-/* line 1030, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1040, ../../resources/assets/sass/material/module/_forms.scss */
 .field-for-edit {
   width: 100%; }
-  /* line 1033, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1043, ../../resources/assets/sass/material/module/_forms.scss */
   .field-for-edit > p, .field-for-edit .prepared-to-edit {
     float: left;
     width: 100%; }
 
-/* line 1040, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1050, ../../resources/assets/sass/material/module/_forms.scss */
 .field-text {
   display: inline;
   vertical-align: middle; }
 
-/* line 1045, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1055, ../../resources/assets/sass/material/module/_forms.scss */
 ul.field-and-button-edit {
   width: 100%;
   display: table;
@@ -45256,14 +45199,14 @@ ul.field-and-button-edit {
   /* line 183, ../../resources/assets/sass/material/module/_listitems.scss */
   ul.field-and-button-edit.no-spacing > li, ul.field-and-button-edit.no-spacing .base-item-grid {
     padding: 0 !important; }
-  /* line 1048, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1058, ../../resources/assets/sass/material/module/_forms.scss */
   ul.field-and-button-edit > li:not(:last-of-type) {
     padding-right: 0; }
 
-/* line 1056, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1066, ../../resources/assets/sass/material/module/_forms.scss */
 .field-editing {
   display: none; }
-  /* line 1059, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1069, ../../resources/assets/sass/material/module/_forms.scss */
   .field-editing.content-form-editing {
     background-color: #F7F7F7;
     padding: 1.25rem;
@@ -45271,21 +45214,21 @@ ul.field-and-button-edit {
     -moz-border-radius: 4px;
     -webkit-border-radius: 4px;
     border-radius: 4px; }
-  /* line 1068, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1078, ../../resources/assets/sass/material/module/_forms.scss */
   .field-editing .edit-field-text {
     border: 1px solid #EFEFEF;
     padding: 0.625rem 0 0.9375rem;
     -moz-box-shadow: 1px 1px 4px #CCCCCC inset;
     -webkit-box-shadow: 1px 1px 4px #CCCCCC inset;
     box-shadow: 1px 1px 4px #CCCCCC inset; }
-  /* line 1079, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1089, ../../resources/assets/sass/material/module/_forms.scss */
   .field-editing:not(.content-form-editing) .col-equal-height.valign-bottom [type="submit"] {
     margin-bottom: 1.625rem; }
 
-/* line 1090, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1100, ../../resources/assets/sass/material/module/_forms.scss */
 ul.list-data-editing > li, ul.list-info-editing > li {
   position: relative; }
-  /* line 1093, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1103, ../../resources/assets/sass/material/module/_forms.scss */
   ul.list-data-editing > li .close, ul.list-info-editing > li .close {
     position: absolute;
     right: 10px;
@@ -45296,16 +45239,16 @@ ul.list-data-editing > li, ul.list-info-editing > li {
     font-weight: 200;
     color: #AAAAAA;
     cursor: pointer; }
-    /* line 1106, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 1116, ../../resources/assets/sass/material/module/_forms.scss */
     ul.list-data-editing > li .close:hover, ul.list-data-editing > li .close:focus, ul.list-info-editing > li .close:hover, ul.list-info-editing > li .close:focus {
       color: inherit;
       text-decoration: none; }
 
-/* line 1115, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1125, ../../resources/assets/sass/material/module/_forms.scss */
 ul.list-info-editing:not(:last-of-type) {
   padding: 0 0 0.625rem; }
 
-/* line 1123, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1133, ../../resources/assets/sass/material/module/_forms.scss */
 .editable .edit-field-button {
   min-width: 1em;
   min-height: 1em;
@@ -45363,19 +45306,19 @@ ul.list-info-editing:not(:last-of-type) {
       -moz-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
       -webkit-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
       box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0; }
-  /* line 1136, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1146, ../../resources/assets/sass/material/module/_forms.scss */
   .editable .edit-field-button.vtop, .editable #main-wrap #course-wrapper #course-content .wrapper-content-course ul.nav-interactive > li.edit-field-button, #main-wrap #course-wrapper #course-content .wrapper-content-course .editable ul.nav-interactive > li.edit-field-button {
     vertical-align: top !important; }
-  /* line 1137, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1147, ../../resources/assets/sass/material/module/_forms.scss */
   .editable .edit-field-button.vcenter {
     vertical-align: middle !important; }
-  /* line 1138, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1148, ../../resources/assets/sass/material/module/_forms.scss */
   .editable .edit-field-button.vbottom {
     vertical-align: bottom !important; }
-  /* line 1140, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1150, ../../resources/assets/sass/material/module/_forms.scss */
   .editable .edit-field-button > i {
     color: inherit; }
-/* line 1146, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1156, ../../resources/assets/sass/material/module/_forms.scss */
 .editable:hover .edit-field-button, .editable:focus .edit-field-button {
   min-width: 1em;
   min-height: 1em;
@@ -45428,7 +45371,7 @@ ul.list-info-editing:not(:last-of-type) {
       -moz-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
       -webkit-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
       box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0; }
-  /* line 1154, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1164, ../../resources/assets/sass/material/module/_forms.scss */
   .editable:hover .edit-field-button:hover, .editable:hover .edit-field-button:focus, .editable:focus .edit-field-button:hover, .editable:focus .edit-field-button:focus {
     min-width: 1em;
     min-height: 1em;
@@ -45480,39 +45423,39 @@ ul.list-info-editing:not(:last-of-type) {
         -moz-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
         -webkit-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
         box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0; }
-  /* line 1163, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1173, ../../resources/assets/sass/material/module/_forms.scss */
   .editable:hover .edit-field-button.invert-edit-button, .editable:hover .edit-field-button.invert-edit-button:hover, .editable:hover .edit-field-button.invert-edit-button:focus, .editable:focus .edit-field-button.invert-edit-button, .editable:focus .edit-field-button.invert-edit-button:hover, .editable:focus .edit-field-button.invert-edit-button:focus {
     color: white;
     border-color: white; }
-/* line 1170, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1180, ../../resources/assets/sass/material/module/_forms.scss */
 .editable .editing {
   width: 100%; }
-  /* line 1173, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1183, ../../resources/assets/sass/material/module/_forms.scss */
   .editable .editing .field-for-edit {
     display: none; }
-  /* line 1177, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1187, ../../resources/assets/sass/material/module/_forms.scss */
   .editable .editing .field-editing {
     display: block; }
-  /* line 1181, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1191, ../../resources/assets/sass/material/module/_forms.scss */
   .editable .editing .close {
     display: inline-block;
     visibility: visible; }
 
-/* line 1190, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1200, ../../resources/assets/sass/material/module/_forms.scss */
 .wrapper-image-edit, .wrapper-video-edit {
   overflow: hidden;
   position: relative; }
-  /* line 1195, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1205, ../../resources/assets/sass/material/module/_forms.scss */
   .wrapper-image-edit:hover .edit-photo, .wrapper-image-edit:hover .change-photo, .wrapper-image-edit:hover .edit-video, .wrapper-image-edit:hover .change-video, .wrapper-image-edit:focus .edit-photo, .wrapper-image-edit:focus .change-photo, .wrapper-image-edit:focus .edit-video, .wrapper-image-edit:focus .change-video, .wrapper-image-edit.qq-upload-drop-area-active .edit-photo, .wrapper-image-edit.qq-upload-drop-area-active .change-photo, .wrapper-image-edit.qq-upload-drop-area-active .edit-video, .wrapper-image-edit.qq-upload-drop-area-active .change-video, .wrapper-video-edit:hover .edit-photo, .wrapper-video-edit:hover .change-photo, .wrapper-video-edit:hover .edit-video, .wrapper-video-edit:hover .change-video, .wrapper-video-edit:focus .edit-photo, .wrapper-video-edit:focus .change-photo, .wrapper-video-edit:focus .edit-video, .wrapper-video-edit:focus .change-video, .wrapper-video-edit.qq-upload-drop-area-active .edit-photo, .wrapper-video-edit.qq-upload-drop-area-active .change-photo, .wrapper-video-edit.qq-upload-drop-area-active .edit-video, .wrapper-video-edit.qq-upload-drop-area-active .change-video {
     clip: auto;
     filter: progid:DXImageTransform.Microsoft.Alpha(enabled=false);
     opacity: 1; }
-  /* line 1201, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1211, ../../resources/assets/sass/material/module/_forms.scss */
   .wrapper-image-edit > img, .wrapper-video-edit > img {
     width: 100%;
     height: auto; }
 
-/* line 1207, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1217, ../../resources/assets/sass/material/module/_forms.scss */
 .edit-photo, .change-photo, .edit-video, .change-video {
   text-transform: none;
   position: absolute;
@@ -45528,33 +45471,33 @@ ul.list-info-editing:not(:last-of-type) {
   -o-transition: all 0.3s ease;
   -webkit-transition: all 0.3s ease;
   transition: all 0.3s ease; }
-  /* line 1221, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1231, ../../resources/assets/sass/material/module/_forms.scss */
   .edit-photo.icon-circle, .change-photo.icon-circle, .edit-video.icon-circle, .change-video.icon-circle {
     width: auto;
     height: auto;
     left: 50%;
     bottom: 6px;
     margin-left: -0.5em; }
-  /* line 1229, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1239, ../../resources/assets/sass/material/module/_forms.scss */
   .edit-photo:hover, .change-photo:hover, .edit-video:hover, .change-video:hover {
     background-color: rgba(0, 0, 0, 0.7); }
-  /* line 1233, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1243, ../../resources/assets/sass/material/module/_forms.scss */
   .edit-photo .editing-photo-message, .edit-photo .editing-video-message, .change-photo .editing-photo-message, .change-photo .editing-video-message, .edit-video .editing-photo-message, .edit-video .editing-video-message, .change-video .editing-photo-message, .change-video .editing-video-message {
     display: none; }
-  /* line 1238, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1248, ../../resources/assets/sass/material/module/_forms.scss */
   .edit-photo.change-photo span, .edit-photo.change-video span, .change-photo.change-photo span, .change-photo.change-video span, .edit-video.change-photo span, .edit-video.change-video span, .change-video.change-photo span, .change-video.change-video span {
     display: none; }
-  /* line 1241, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1251, ../../resources/assets/sass/material/module/_forms.scss */
   .edit-photo.change-photo .editing-photo-message, .edit-photo.change-photo .editing-video-message, .edit-photo.change-video .editing-photo-message, .edit-photo.change-video .editing-video-message, .change-photo.change-photo .editing-photo-message, .change-photo.change-photo .editing-video-message, .change-photo.change-video .editing-photo-message, .change-photo.change-video .editing-video-message, .edit-video.change-photo .editing-photo-message, .edit-video.change-photo .editing-video-message, .edit-video.change-video .editing-photo-message, .edit-video.change-video .editing-video-message, .change-video.change-photo .editing-photo-message, .change-video.change-photo .editing-video-message, .change-video.change-video .editing-photo-message, .change-video.change-video .editing-video-message {
     display: inline-block; }
 
-/* line 1251, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1261, ../../resources/assets/sass/material/module/_forms.scss */
 .ui-spinner {
   width: 100%;
   display: block;
   background-color: #FFFFFF;
   margin: 0 0 15px 0; }
-  /* line 1257, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1267, ../../resources/assets/sass/material/module/_forms.scss */
   .ui-spinner .ui-spinner-input {
     margin-bottom: 0px;
     border: none;
@@ -45564,31 +45507,31 @@ ul.list-info-editing:not(:last-of-type) {
     -moz-box-sizing: border-box;
     -webkit-box-sizing: border-box;
     box-sizing: border-box; }
-  /* line 1266, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1276, ../../resources/assets/sass/material/module/_forms.scss */
   .ui-spinner.error {
     border: 1px solid #F44336; }
-    /* line 1269, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 1279, ../../resources/assets/sass/material/module/_forms.scss */
     .ui-spinner.error input {
       margin-bottom: 0 !important;
       -moz-box-shadow: none;
       -webkit-box-shadow: none;
       box-shadow: none; }
-  /* line 1275, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1285, ../../resources/assets/sass/material/module/_forms.scss */
   .ui-spinner .spinner-currency {
     text-align: right;
     padding-right: 1.625rem; }
-  /* line 1280, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1290, ../../resources/assets/sass/material/module/_forms.scss */
   .ui-spinner .ui-icon-triangle-1-n {
     background-position: 0px 0px; }
-  /* line 1283, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1293, ../../resources/assets/sass/material/module/_forms.scss */
   .ui-spinner .ui-icon-triangle-1-s {
     background-position: -65px 0px; }
 
-/* line 1292, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1302, ../../resources/assets/sass/material/module/_forms.scss */
 .crop-load-img {
   margin-top: 0.9375rem; }
 
-/* line 1295, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1305, ../../resources/assets/sass/material/module/_forms.scss */
 .crop-preview-img-product, .crop-preview-img {
   position: relative;
   width: 100%;
@@ -45599,7 +45542,7 @@ ul.list-info-editing:not(:last-of-type) {
   margin-left: auto;
   margin-right: auto; }
 
-/* line 1307, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1317, ../../resources/assets/sass/material/module/_forms.scss */
 .crop-preview-avatar {
   margin-top: 0.9375rem;
   width: 240px;
@@ -45608,23 +45551,23 @@ ul.list-info-editing:not(:last-of-type) {
   margin-left: auto;
   margin-right: auto; }
 
-/* line 1317, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1327, ../../resources/assets/sass/material/module/_forms.scss */
 .crop-avatar-img {
   margin-top: 0.75rem; }
-  /* line 1320, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1330, ../../resources/assets/sass/material/module/_forms.scss */
   .crop-avatar-img > * {
     margin-left: auto;
     margin-right: auto; }
 
-/* line 1327, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1337, ../../resources/assets/sass/material/module/_forms.scss */
 .crop-project-img {
   margin-top: 0.9375rem; }
 
-/* line 1332, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1342, ../../resources/assets/sass/material/module/_forms.scss */
 .video-content-preview {
   position: relative;
   background-color: #F7F7F7; }
-  /* line 1336, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1346, ../../resources/assets/sass/material/module/_forms.scss */
   .video-content-preview .icon-placeholder {
     position: absolute;
     top: 50%;
@@ -45634,17 +45577,17 @@ ul.list-info-editing:not(:last-of-type) {
     font-size: 11.25rem;
     color: #E5E5E5; }
 
-/* line 1351, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1361, ../../resources/assets/sass/material/module/_forms.scss */
 .image-thumbnail-preview {
   background-color: #F7F7F7;
   min-height: 18.3125rem; }
-  /* line 1355, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1365, ../../resources/assets/sass/material/module/_forms.scss */
   .image-thumbnail-preview img {
     position: relative;
     width: 100%;
     height: auto;
     z-index: 2; }
-  /* line 1362, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1372, ../../resources/assets/sass/material/module/_forms.scss */
   .image-thumbnail-preview .icon-placeholder {
     position: absolute;
     top: 50%;
@@ -45654,43 +45597,43 @@ ul.list-info-editing:not(:last-of-type) {
     font-size: 11.25rem;
     color: #E5E5E5; }
 
-/* line 1381, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1391, ../../resources/assets/sass/material/module/_forms.scss */
 .chosen-container {
   margin-bottom: 1rem; }
-  /* line 1396, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1406, ../../resources/assets/sass/material/module/_forms.scss */
   .chosen-container.chosen-container-active.chosen-with-drop .chosen-default span {
     color: #3199D3;
     font-family: "San Francisco", "Helvetica Neue", Helvetica, Roboto, Arial, sans-serif;
     font-weight: 500;
     font-size: 0.875rem; }
-  /* line 1406, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1416, ../../resources/assets/sass/material/module/_forms.scss */
   .chosen-container.chosen-container-active.chosen-with-drop .chosen-choices, .chosen-container.chosen-container-active.chosen-with-drop .chosen-single {
     border: none;
     -moz-box-shadow: 0px 3px 8px rgba(0, 0, 0, 0.4);
     -webkit-box-shadow: 0px 3px 8px rgba(0, 0, 0, 0.4);
     box-shadow: 0px 3px 8px rgba(0, 0, 0, 0.4);
     background-image: none; }
-    /* line 1411, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 1421, ../../resources/assets/sass/material/module/_forms.scss */
     .chosen-container.chosen-container-active.chosen-with-drop .chosen-choices:hover, .chosen-container.chosen-container-active.chosen-with-drop .chosen-choices:focus, .chosen-container.chosen-container-active.chosen-with-drop .chosen-single:hover, .chosen-container.chosen-container-active.chosen-with-drop .chosen-single:focus {
       background: #FFFFFF; }
-  /* line 1417, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1427, ../../resources/assets/sass/material/module/_forms.scss */
   .chosen-container.chosen-container-active.chosen-with-drop .chosen-single .search-choice-close {
     display: none; }
-  /* line 1421, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1431, ../../resources/assets/sass/material/module/_forms.scss */
   .chosen-container.chosen-container-active.chosen-with-drop .chosen-single div {
     display: none; }
-  /* line 1426, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1436, ../../resources/assets/sass/material/module/_forms.scss */
   .chosen-container.chosen-container-active.chosen-with-drop .chosen-drop {
     filter: progid:DXImageTransform.Microsoft.Alpha(enabled=false);
     opacity: 1; }
-  /* line 1433, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1443, ../../resources/assets/sass/material/module/_forms.scss */
   .chosen-container .chosen-default span {
     text-transform: none;
     color: #9e9e9e;
     font-family: "San Francisco", "Helvetica Neue", Helvetica, Roboto, Arial, sans-serif;
     font-weight: 200;
     font-size: 0.875rem !important; }
-  /* line 1444, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1454, ../../resources/assets/sass/material/module/_forms.scss */
   .chosen-container .chosen-choices, .chosen-container .chosen-single {
     border: none;
     -moz-border-radius: 0px;
@@ -45708,41 +45651,41 @@ ul.list-info-editing:not(:last-of-type) {
     -webkit-transition: all 0.3s ease-in-out;
     -webkit-transition-delay: 0s;
     transition: all 0.3s ease-in-out 0s; }
-    /* line 1459, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 1469, ../../resources/assets/sass/material/module/_forms.scss */
     .chosen-container .chosen-choices:hover, .chosen-container .chosen-choices:focus, .chosen-container .chosen-single:hover, .chosen-container .chosen-single:focus {
       background: #FFFFFF !important; }
-    /* line 1465, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 1475, ../../resources/assets/sass/material/module/_forms.scss */
     .chosen-container .chosen-choices li.search-field input[type="text"], .chosen-container .chosen-single li.search-field input[type="text"] {
       font-family: "San Francisco", "Helvetica Neue", Helvetica, Roboto, Arial, sans-serif;
       font-weight: 200;
       font-size: 0.875rem !important;
       text-transform: none;
       color: #9e9e9e !important; }
-    /* line 1477, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 1487, ../../resources/assets/sass/material/module/_forms.scss */
     .error .chosen-container .chosen-choices, .error .chosen-container .chosen-single {
       border: 1px solid #F44336; }
-  /* line 1482, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1492, ../../resources/assets/sass/material/module/_forms.scss */
   .chosen-container .chosen-choices {
     padding-top: 0.5rem;
     padding-bottom: 0.5rem; }
-  /* line 1488, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1498, ../../resources/assets/sass/material/module/_forms.scss */
   .chosen-container .chosen-single {
     line-height: 1.5;
     padding: 0.5rem;
     height: auto; }
-    /* line 1493, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 1503, ../../resources/assets/sass/material/module/_forms.scss */
     .chosen-container .chosen-single b {
       background-position: 0 0.625rem !important; }
-    /* line 1497, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 1507, ../../resources/assets/sass/material/module/_forms.scss */
     .chosen-container .chosen-single .search-choice-close {
       background-image: url("../img/chosen-sprite.png");
       top: 0.875rem;
       right: 1.6875rem;
       cursor: pointer; }
-    /* line 1505, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 1515, ../../resources/assets/sass/material/module/_forms.scss */
     .chosen-container .chosen-single div b {
       background-image: url("../img/chosen-sprite.png"); }
-  /* line 1511, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1521, ../../resources/assets/sass/material/module/_forms.scss */
   .chosen-container .chosen-drop {
     border: none;
     filter: progid:DXImageTransform.Microsoft.Alpha(Opacity=0);
@@ -45763,33 +45706,33 @@ ul.list-info-editing:not(:last-of-type) {
     -webkit-transition: opacity 0.2s ease-out;
     -webkit-transition-delay: 0s;
     transition: opacity 0.2s ease-out 0s; }
-    /* line 1519, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 1529, ../../resources/assets/sass/material/module/_forms.scss */
     .chosen-container .chosen-drop ul.chosen-results {
       padding: 0;
       margin: 0; }
-      /* line 1523, ../../resources/assets/sass/material/module/_forms.scss */
+      /* line 1533, ../../resources/assets/sass/material/module/_forms.scss */
       .chosen-container .chosen-drop ul.chosen-results li {
         padding: 0.5rem;
         color: #3199D3;
         font-weight: 500;
         font-size: 0.875rem; }
-        /* line 1531, ../../resources/assets/sass/material/module/_forms.scss */
+        /* line 1541, ../../resources/assets/sass/material/module/_forms.scss */
         .chosen-container .chosen-drop ul.chosen-results li.highlighted {
           background: #EEEEEE;
           color: #3199D3; }
-  /* line 1539, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1549, ../../resources/assets/sass/material/module/_forms.scss */
   .chosen-container .chosen-search input[type=text] {
     background-image: url("../img/chosen-sprite-png"); }
 
-/* line 1545, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1555, ../../resources/assets/sass/material/module/_forms.scss */
 .select2-container {
   width: 100% !important; }
-  /* line 1548, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1558, ../../resources/assets/sass/material/module/_forms.scss */
   .select2-container + label {
     position: absolute;
     top: -14px;
     font-size: 0.8rem; }
-  /* line 1554, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1564, ../../resources/assets/sass/material/module/_forms.scss */
   .select2-container.select2 {
     margin: 0 0 15px 0;
     border: none;
@@ -45801,15 +45744,15 @@ ul.list-info-editing:not(:last-of-type) {
     -moz-box-shadow: none;
     -webkit-box-shadow: none;
     box-shadow: none; }
-    /* line 1563, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 1573, ../../resources/assets/sass/material/module/_forms.scss */
     .select2-container.select2:hover, .select2-container.select2:focus {
       background-color: transparent;
       outline: none; }
-    /* line 1568, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 1578, ../../resources/assets/sass/material/module/_forms.scss */
     .error .select2-container.select2 {
       border-bottom: 1px solid #F44336;
       box-shadow: 0 1px 0 0 #F44336; }
-  /* line 1574, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1584, ../../resources/assets/sass/material/module/_forms.scss */
   .select2-container .select2-selection {
     border: none;
     padding: 0;
@@ -45820,7 +45763,7 @@ ul.list-info-editing:not(:last-of-type) {
     cursor: pointer;
     outline: none;
     font-size: 0.875rem; }
-    /* line 1587, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 1597, ../../resources/assets/sass/material/module/_forms.scss */
     .select2-container .select2-selection .select2-selection__rendered {
       line-height: inherit;
       height: inherit;
@@ -45828,19 +45771,19 @@ ul.list-info-editing:not(:last-of-type) {
       color: #2E2E2E !important;
       padding-left: 0;
       font: inherit; }
-      /* line 1595, ../../resources/assets/sass/material/module/_forms.scss */
+      /* line 1605, ../../resources/assets/sass/material/module/_forms.scss */
       .select2-container .select2-selection .select2-selection__rendered .select2-selection__placeholder {
         text-transform: inherit;
         color: inherit;
         font: inherit; }
-    /* line 1602, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 1612, ../../resources/assets/sass/material/module/_forms.scss */
     .select2-container .select2-selection .select2-selection__arrow {
       color: #000000;
       height: 2.5rem; }
-      /* line 1606, ../../resources/assets/sass/material/module/_forms.scss */
+      /* line 1616, ../../resources/assets/sass/material/module/_forms.scss */
       .select2-container .select2-selection .select2-selection__arrow > b {
         border-color: #000000 transparent transparent; }
-  /* line 1610, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1620, ../../resources/assets/sass/material/module/_forms.scss */
   .select2-container .select2-dropdown {
     border: none;
     filter: progid:DXImageTransform.Microsoft.Alpha(Opacity=0);
@@ -45858,7 +45801,7 @@ ul.list-info-editing:not(:last-of-type) {
     -webkit-transition: opacity 0.2s ease-out;
     -webkit-transition-delay: 0s;
     transition: opacity 0.2s ease-out 0s; }
-    /* line 1618, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 1628, ../../resources/assets/sass/material/module/_forms.scss */
     .select2-container .select2-dropdown .select2-search .select2-search__field {
       display: block;
       margin-bottom: 0;
@@ -45871,7 +45814,7 @@ ul.list-info-editing:not(:last-of-type) {
       padding: 0.5rem 0;
       font-family: "San Francisco", "Helvetica Neue", Helvetica, Roboto, Arial, sans-serif;
       font-size: 0.875rem; }
-    /* line 1638, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 1648, ../../resources/assets/sass/material/module/_forms.scss */
     .select2-container .select2-dropdown .select2-results ul.select2-results__options li.select2-results__option {
       display: block;
       color: #3199D3;
@@ -45881,52 +45824,52 @@ ul.list-info-editing:not(:last-of-type) {
       color: #3199D3;
       font-weight: 300;
       font-size: 1rem; }
-      /* line 1650, ../../resources/assets/sass/material/module/_forms.scss */
+      /* line 1660, ../../resources/assets/sass/material/module/_forms.scss */
       .select2-container .select2-dropdown .select2-results ul.select2-results__options li.select2-results__option.select2-results__option--highlighted {
         background: #F7F7F7;
         color: #3199D3; }
-      /* line 1655, ../../resources/assets/sass/material/module/_forms.scss */
+      /* line 1665, ../../resources/assets/sass/material/module/_forms.scss */
       .select2-container .select2-dropdown .select2-results ul.select2-results__options li.select2-results__option[aria-selected="true"] {
         background: #eaeaea; }
-      /* line 1659, ../../resources/assets/sass/material/module/_forms.scss */
+      /* line 1669, ../../resources/assets/sass/material/module/_forms.scss */
       .select2-container .select2-dropdown .select2-results ul.select2-results__options li.select2-results__option.select2-results__message {
         color: #b5b5b5;
         font-style: italic; }
-  /* line 1668, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1678, ../../resources/assets/sass/material/module/_forms.scss */
   .select2-container.select2-container--open {
     background-color: #fff;
     min-width: 100%;
     width: auto !important; }
-    /* line 1673, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 1683, ../../resources/assets/sass/material/module/_forms.scss */
     .select2-container.select2-container--open:hover, .select2-container.select2-container--open:focus {
       background-color: #FFFFFF; }
-    /* line 1677, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 1687, ../../resources/assets/sass/material/module/_forms.scss */
     .select2-container.select2-container--open.select2-container--below {
       border: none;
       -moz-box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.2);
       -webkit-box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.2);
       box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.2); }
-    /* line 1681, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 1691, ../../resources/assets/sass/material/module/_forms.scss */
     .select2-container.select2-container--open.select2-container--above {
       -moz-box-shadow: 0px -2px 5px rgba(0, 0, 0, 0.2);
       -webkit-box-shadow: 0px -2px 5px rgba(0, 0, 0, 0.2);
       box-shadow: 0px -2px 5px rgba(0, 0, 0, 0.2); }
-    /* line 1685, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 1695, ../../resources/assets/sass/material/module/_forms.scss */
     .select2-container.select2-container--open .select2-dropdown {
       min-width: auto;
       filter: progid:DXImageTransform.Microsoft.Alpha(enabled=false);
       opacity: 1; }
-      /* line 1689, ../../resources/assets/sass/material/module/_forms.scss */
+      /* line 1699, ../../resources/assets/sass/material/module/_forms.scss */
       .select2-container.select2-container--open .select2-dropdown.select2-dropdown--below {
         -moz-box-shadow: 0px 3px 3px rgba(0, 0, 0, 0.2);
         -webkit-box-shadow: 0px 3px 3px rgba(0, 0, 0, 0.2);
         box-shadow: 0px 3px 3px rgba(0, 0, 0, 0.2); }
-      /* line 1692, ../../resources/assets/sass/material/module/_forms.scss */
+      /* line 1702, ../../resources/assets/sass/material/module/_forms.scss */
       .select2-container.select2-container--open .select2-dropdown.select2-dropdown--above {
         -moz-box-shadow: 0px -3px 3px rgba(0, 0, 0, 0.2);
         -webkit-box-shadow: 0px -3px 3px rgba(0, 0, 0, 0.2);
         box-shadow: 0px -3px 3px rgba(0, 0, 0, 0.2); }
-    /* line 1697, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 1707, ../../resources/assets/sass/material/module/_forms.scss */
     .select2-container.select2-container--open .select2-selection__rendered {
       color: #3199D3;
       line-height: 22px;
@@ -45935,27 +45878,27 @@ ul.list-info-editing:not(:last-of-type) {
       font-weight: 300;
       font-size: 1rem;
       color: rgba(0, 0, 0, 0.3) !important; }
-    /* line 1709, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 1719, ../../resources/assets/sass/material/module/_forms.scss */
     .select2-container.select2-container--open .select2-selection__arrow {
       display: none; }
   @media only screen and (min-width: 40.0625em) {
-    /* line 1715, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 1725, ../../resources/assets/sass/material/module/_forms.scss */
     .select2-container.select2-container--open {
       max-width: 40rem; }
-      /* line 1718, ../../resources/assets/sass/material/module/_forms.scss */
+      /* line 1728, ../../resources/assets/sass/material/module/_forms.scss */
       .select2-container.select2-container--open .select2-dropdown {
         width: auto !important;
         max-width: 40rem; } }
   @media only screen and (min-width: 61.3125em) {
-    /* line 1726, ../../resources/assets/sass/material/module/_forms.scss */
+    /* line 1736, ../../resources/assets/sass/material/module/_forms.scss */
     .select2-container.select2-container--open {
       max-width: 50rem; }
-      /* line 1729, ../../resources/assets/sass/material/module/_forms.scss */
+      /* line 1739, ../../resources/assets/sass/material/module/_forms.scss */
       .select2-container.select2-container--open .select2-dropdown {
         width: auto !important;
         max-width: 50rem; } }
 
-/* line 1741, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1751, ../../resources/assets/sass/material/module/_forms.scss */
 .select-wrapper.select-ordering input.select-dropdown, .select2-container.select-ordering input.select-dropdown {
   margin-bottom: 0px;
   background-color: #FFFFFF;
@@ -45970,18 +45913,18 @@ ul.list-info-editing:not(:last-of-type) {
   -moz-box-shadow: 0px 2px 2px rgba(0, 0, 0, 0.2);
   -webkit-box-shadow: 0px 2px 2px rgba(0, 0, 0, 0.2);
   box-shadow: 0px 2px 2px rgba(0, 0, 0, 0.2); }
-/* line 1751, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1761, ../../resources/assets/sass/material/module/_forms.scss */
 .select-wrapper.select-ordering .caret, .select2-container.select-ordering .caret {
   z-index: 10;
   right: 10px; }
-/* line 1757, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1767, ../../resources/assets/sass/material/module/_forms.scss */
 .select-wrapper span.caret, .select2-container span.caret {
   width: initial;
   height: initial;
   margin-left: initial;
   border: none; }
 
-/* line 1770, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1780, ../../resources/assets/sass/material/module/_forms.scss */
 .noUi-target .range-label {
   padding: 0px 10px;
   text-align: center;
@@ -45995,12 +45938,12 @@ ul.list-info-editing:not(:last-of-type) {
   -ms-transform-origin: -50% -50%;
   -webkit-transform-origin: -50% -50%;
   transform-origin: -50% -50%; }
-  /* line 1778, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1788, ../../resources/assets/sass/material/module/_forms.scss */
   .noUi-target .range-label span {
     position: static;
     font-size: 13px;
     font-weight: 500; }
-/* line 1788, ../../resources/assets/sass/material/module/_forms.scss */
+/* line 1798, ../../resources/assets/sass/material/module/_forms.scss */
 .noUi-target .noUi-active .range-label {
   -moz-border-radius: 15px;
   -webkit-border-radius: 15px;
@@ -46015,7 +45958,7 @@ ul.list-info-editing:not(:last-of-type) {
   height: auto;
   min-width: 30px;
   min-height: none; }
-  /* line 1798, ../../resources/assets/sass/material/module/_forms.scss */
+  /* line 1808, ../../resources/assets/sass/material/module/_forms.scss */
   .noUi-target .noUi-active .range-label:after {
     content: '';
     border: 10px solid transparent;
@@ -50058,13 +50001,13 @@ ul.tags-icon-list {
     width: 0%; }
   /* line 91, ../../resources/assets/sass/material/module/_progress-bars.scss */
   .progress-tooltip.success:before, .accordion-theme-alt .progress-tooltip.state-attached-theme.secondary:hover:before, .accordion-theme-alt .progress-tooltip.state-attached-theme.gray-light:hover:before {
-    background-color: #5EB741; }
+    background-color: #14ce00; }
   /* line 92, ../../resources/assets/sass/material/module/_progress-bars.scss */
   .progress-tooltip.success[data-value-progress="100"]:after, .accordion-theme-alt .progress-tooltip[data-value-progress="100"].state-attached-theme.secondary:hover:after, .accordion-theme-alt .progress-tooltip[data-value-progress="100"].state-attached-theme.gray-light:hover:after {
-    background-color: #5EB741; }
+    background-color: #14ce00; }
   /* line 93, ../../resources/assets/sass/material/module/_progress-bars.scss */
   .progress-tooltip.success .meter, .accordion-theme-alt .progress-tooltip.state-attached-theme.secondary:hover .meter, .accordion-theme-alt .progress-tooltip.state-attached-theme.gray-light:hover .meter {
-    background: #5EB741;
+    background: #14ce00;
     display: block;
     height: 100%;
     float: left;
@@ -50756,10 +50699,10 @@ ul.list-user-likes {
   font-size: 1.5625rem; }
 /* line 703, ../../resources/assets/sass/material/base/_global.scss */
 .fc-unthemed .fc-event.confirm {
-  background-color: #E2AC00; }
+  background-color: #EABD00; }
 /* line 708, ../../resources/assets/sass/material/base/_global.scss */
 .fc-unthemed .fc-event.confirmed {
-  background-color: #5EB741; }
+  background-color: #14ce00; }
 /* line 713, ../../resources/assets/sass/material/base/_global.scss */
 .fc-unthemed .fc-event.disabled {
   filter: progid:DXImageTransform.Microsoft.Alpha(Opacity=60);
@@ -51145,7 +51088,7 @@ ul.format-countdown > li {
     /* line 63, ../../resources/assets/sass/material/module/_icons.scss */
     .notify-quantity .quantity-value.success, .notify-quantity .accordion-theme-alt .quantity-value.state-attached-theme.secondary:hover, .accordion-theme-alt .notify-quantity .quantity-value.state-attached-theme.secondary:hover, .notify-quantity .accordion-theme-alt .quantity-value.state-attached-theme.gray-light:hover, .accordion-theme-alt .notify-quantity .quantity-value.state-attached-theme.gray-light:hover {
       color: #FFFFFF;
-      background-color: #5EB741; }
+      background-color: #14ce00; }
     /* line 67, ../../resources/assets/sass/material/module/_icons.scss */
     .notify-quantity .quantity-value.alert {
       color: #FFFFFF;
@@ -51153,11 +51096,11 @@ ul.format-countdown > li {
     /* line 71, ../../resources/assets/sass/material/module/_icons.scss */
     .notify-quantity .quantity-value.warning {
       color: #FFFFFF;
-      background-color: #E2AC00; }
+      background-color: #EABD00; }
     /* line 75, ../../resources/assets/sass/material/module/_icons.scss */
     .notify-quantity .quantity-value.info {
       color: #FFFFFF;
-      background-color: #a0d3e8; }
+      background-color: #15B7FF; }
     /* line 79, ../../resources/assets/sass/material/module/_icons.scss */
     .notify-quantity .quantity-value.secondary {
       color: #FFFFFF;
@@ -60542,13 +60485,14 @@ ul.format-countdown > li {
     z-index: 1; }
     /* line 108, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
     #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage {
-      padding: 0 0.625rem 1.25rem; }
-      /* line 111, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+      padding: 0 0.625rem 1.25rem;
+      vertical-align: top; }
+      /* line 112, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
       #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage a {
         padding: 0;
         background-color: transparent;
         border: 0; }
-      /* line 119, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+      /* line 120, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
       #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage.active:before {
         border: inset 11px;
         content: "";
@@ -60562,7 +60506,7 @@ ul.format-countdown > li {
         left: 50%;
         margin-left: -6px;
         z-index: 1; }
-      /* line 128, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+      /* line 129, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
       #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage.active:after {
         border: inset 10px;
         content: "";
@@ -60576,22 +60520,22 @@ ul.format-countdown > li {
         left: 50%;
         margin-left: -5px;
         z-index: 1; }
-      /* line 139, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+      /* line 140, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
       #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage:hover > a, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages .discussion-post-box .post-content-box .text-description-post li.tab-program-stage:hover > a, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment li.tab-program-stage:hover > a, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage.active > a, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages .discussion-post-box .post-content-box .text-description-post li.tab-program-stage.active > a, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages .discussion-post-box .post-comments-box .user-comment .comment-content-post .text-description-comment li.tab-program-stage.active > a {
         border-bottom: none; }
-      /* line 145, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+      /* line 146, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
       #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage:hover .item-program-stage, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage:hover .item-program-stage.finalized, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage:hover .item-program-stage.current, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage.active .item-program-stage, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage.active .item-program-stage.finalized, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage.active .item-program-stage.current {
         background-color: #FFFFFF;
         -moz-box-shadow: 0px 6px 9px rgba(0, 0, 0, 0.3);
         -webkit-box-shadow: 0px 6px 9px rgba(0, 0, 0, 0.3);
         box-shadow: 0px 6px 9px rgba(0, 0, 0, 0.3); }
-        /* line 149, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+        /* line 150, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
         #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage:hover .item-program-stage > label, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage:hover .item-program-stage.finalized > label, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage:hover .item-program-stage.current > label, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage.active .item-program-stage > label, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage.active .item-program-stage.finalized > label, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage.active .item-program-stage.current > label {
           color: #2E2E2E; }
-        /* line 153, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+        /* line 154, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
         #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage:hover .item-program-stage .date-program, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage:hover .item-program-stage.finalized .date-program, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage:hover .item-program-stage.current .date-program, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage.active .item-program-stage .date-program, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage.active .item-program-stage.finalized .date-program, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage.active .item-program-stage.current .date-program {
           color: #2E2E2E; }
-        /* line 159, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+        /* line 160, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
         #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage:hover .item-program-stage .progress-stage:before, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage:hover .item-program-stage.finalized .progress-stage:before, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage:hover .item-program-stage.current .progress-stage:before, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage.active .item-program-stage .progress-stage:before, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage.active .item-program-stage.finalized .progress-stage:before, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage.active .item-program-stage.current .progress-stage:before {
           content: counter(stage-counter);
           margin-top: -1.0625rem;
@@ -60667,7 +60611,7 @@ ul.format-countdown > li {
               -moz-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
               -webkit-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
               box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0; }
-      /* line 185, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+      /* line 186, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
       #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage .item-program-stage {
         position: relative;
         width: 100%;
@@ -60687,7 +60631,7 @@ ul.format-countdown > li {
         text-align: center;
         counter-increment: stage-counter;
         cursor: pointer; }
-        /* line 198, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+        /* line 199, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
         #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage .item-program-stage > label {
           display: block;
           height: 2.625rem;
@@ -60696,12 +60640,14 @@ ul.format-countdown > li {
           font-size: 1.0625rem;
           font-weight: 500;
           white-space: normal; }
-        /* line 210, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+        /* line 211, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
         #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage .item-program-stage .date-program {
           font-size: 0.9375rem;
           font-weight: 300;
+          white-space: normal;
+          padding: 0 1.25rem;
           color: #CCCCCC; }
-        /* line 218, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+        /* line 221, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
         #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage .item-program-stage .progress-stage {
           position: relative;
           padding: 0;
@@ -60711,7 +60657,7 @@ ul.format-countdown > li {
           margin: 0.9375rem 0 1.5625rem;
           border: none;
           overflow: visible; }
-          /* line 228, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+          /* line 231, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
           #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage .item-program-stage .progress-stage:before {
             content: counter(stage-counter);
             position: absolute;
@@ -60792,17 +60738,17 @@ ul.format-countdown > li {
                 -moz-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
                 -webkit-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
                 box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0; }
-          /* line 255, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+          /* line 258, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
           #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage .item-program-stage .progress-stage .meter-progress-stage {
             width: 0px;
             background-color: #3199D3; }
-        /* line 264, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+        /* line 267, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
         #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage .item-program-stage.finalized > label {
           color: #3199D3; }
-        /* line 268, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+        /* line 271, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
         #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage .item-program-stage.finalized .date-program {
           color: #2E2E2E; }
-        /* line 274, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+        /* line 277, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
         #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage .item-program-stage.finalized .progress-stage:before {
           content: "\F12C";
           margin-top: -0.75rem;
@@ -60876,16 +60822,16 @@ ul.format-countdown > li {
               -moz-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
               -webkit-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
               box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0; }
-        /* line 297, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+        /* line 300, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
         #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage .item-program-stage.current {
           background-color: #FFFFFF; }
-          /* line 300, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+          /* line 303, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
           #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage .item-program-stage.current > label {
             color: #2E2E2E; }
-          /* line 304, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+          /* line 307, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
           #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage .item-program-stage.current .date-program {
             color: #2E2E2E; }
-          /* line 310, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+          /* line 313, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
           #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage .item-program-stage.current .progress-stage:before {
             content: counter(stage-counter);
             margin-top: -0.6875rem;
@@ -60961,33 +60907,33 @@ ul.format-countdown > li {
                 -moz-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
                 -webkit-box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0;
                 box-shadow: 10px 0px 3px #D2D0D0, -10px 0px 3px #D2D0D0; }
-        /* line 335, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+        /* line 338, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
         #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage .item-program-stage.finalized .meter-progress-stage {
           width: 100%; }
-        /* line 341, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+        /* line 344, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
         #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage .item-program-stage.current .meter-progress-stage {
           width: 50%; }
-      /* line 347, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+      /* line 350, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
       #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule ul.list-program-stages li.tab-program-stage .description-stage {
         height: 100%; }
-  /* line 353, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+  /* line 356, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
   #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents {
     margin: 0; }
-    /* line 356, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+    /* line 359, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
     #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content {
       margin: 0;
       padding: 3.75rem 0 5rem;
       -moz-box-shadow: 0px -2px 15px rgba(0, 0, 0, 0.2);
       -webkit-box-shadow: 0px -2px 15px rgba(0, 0, 0, 0.2);
       box-shadow: 0px -2px 15px rgba(0, 0, 0, 0.2); }
-      /* line 361, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+      /* line 364, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
       #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .content-close {
         font-size: 1.875rem; }
-      /* line 369, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+      /* line 372, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
       #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .tabs.vertical, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .vertical.tabs-navigation, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .vertical.tabs-sub-nav, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .vertical.tabs-sub-nav-alt, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .vertical.tabs-sidemenu, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .vertical.tabs-choice {
         width: 30%;
         display: table-cell; }
-      /* line 376, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+      /* line 379, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
       #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .tabs .tab-title .program-content-tabtitle-anchor, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .tabs-navigation .tab-title .program-content-tabtitle-anchor, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .tabs-sub-nav .tab-title .program-content-tabtitle-anchor, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .tabs-sub-nav-alt .tab-title .program-content-tabtitle-anchor, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .tabs-sidemenu .tab-title .program-content-tabtitle-anchor, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .tabs-choice .tab-title .program-content-tabtitle-anchor {
         background-color: #FBFBFB;
         color: #777777;
@@ -60995,14 +60941,14 @@ ul.format-countdown > li {
         font-size: 0.9375rem;
         border-left: 4px solid #FBFBFB;
         padding-left: 1.375rem; }
-        /* line 384, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+        /* line 387, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
         #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .tabs .tab-title .program-content-tabtitle-anchor:hover, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .tabs-navigation .tab-title .program-content-tabtitle-anchor:hover, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .tabs-sub-nav .tab-title .program-content-tabtitle-anchor:hover, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .tabs-sub-nav-alt .tab-title .program-content-tabtitle-anchor:hover, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .tabs-sidemenu .tab-title .program-content-tabtitle-anchor:hover, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .tabs-choice .tab-title .program-content-tabtitle-anchor:hover {
           background-color: #FFFFFF;
           color: #444444;
           border-bottom: none;
           border-left: 2px solid #3199D3;
           padding-left: 1.5rem; }
-      /* line 394, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+      /* line 397, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
       #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .tabs .tab-title.active .program-content-tabtitle-anchor, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .tabs-navigation .tab-title.active .program-content-tabtitle-anchor, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .tabs-sub-nav .tab-title.active .program-content-tabtitle-anchor, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .tabs-sub-nav-alt .tab-title.active .program-content-tabtitle-anchor, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .tabs-sidemenu .tab-title.active .program-content-tabtitle-anchor, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .tabs-choice .tab-title.active .program-content-tabtitle-anchor {
         background-color: #FFFFFF;
         font-weight: 700;
@@ -61011,59 +60957,59 @@ ul.format-countdown > li {
         border-left: 4px solid #3199D3;
         padding-left: 1.375rem; }
       @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
-        /* line 409, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+        /* line 412, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
         #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .tabs.vertical, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .vertical.tabs-navigation, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .vertical.tabs-sub-nav, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .vertical.tabs-sub-nav-alt, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .vertical.tabs-sidemenu, #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav .vertical.tabs-choice {
           width: 100%;
           display: block; } }
-      /* line 416, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+      /* line 419, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
       #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav #program-tabs-content {
         width: auto;
         display: table-cell; }
-        /* line 420, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+        /* line 423, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
         #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav #program-tabs-content .content {
           box-shadow: none;
           padding: 0; }
-          /* line 424, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+          /* line 427, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
           #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav #program-tabs-content .content .program-content {
             padding-left: 5rem; }
-            /* line 427, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+            /* line 430, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
             #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav #program-tabs-content .content .program-content .program-content-title {
               font-size: 2rem;
               color: #3199D3;
               font-weight: 200;
               margin-bottom: 2.1875rem; }
-            /* line 434, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+            /* line 437, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
             #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav #program-tabs-content .content .program-content .program-content-list {
               color: #000000;
               font-size: 0.875rem;
               margin: 0 0 3.125rem 1.875rem; }
-              /* line 439, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+              /* line 442, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
               #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav #program-tabs-content .content .program-content .program-content-list > li {
                 margin-bottom: 11px; }
-            /* line 444, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+            /* line 447, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
             #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav #program-tabs-content .content .program-content .program-content-subtitle {
               color: #000000;
               margin-top: 40px; }
-            /* line 450, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+            /* line 453, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
             #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav #program-tabs-content .content .program-content .program-content-link {
               margin-bottom: 20px;
               display: block; }
-            /* line 455, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+            /* line 458, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
             #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav #program-tabs-content .content .program-content .program-content-footer-note {
               font-size: 0.8125rem;
               color: #888888; }
           @media only screen and (min-width: 40.0625em) and (max-width: 61.25em), only screen and (min-width: 61.3125em) and (max-width: 64em) {
-            /* line 463, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+            /* line 466, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
             #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav #program-tabs-content .content .program-content {
               padding-left: 1.875rem; } }
           @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
-            /* line 470, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+            /* line 473, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
             #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav #program-tabs-content .content .program-content {
               padding: 3.125rem 1.25rem 0; }
-              /* line 473, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+              /* line 476, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
               #main-wrap #calls-wrapper #calls-content #content-program-detail .program-schedule .program-schedule-contents .content .program-content-vertical-nav #program-tabs-content .content .program-content .program-content-list {
                 margin-left: 1.125rem; } }
-/* line 486, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+/* line 489, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
 #main-wrap #calls-wrapper #calls-content #content-program-detail .countdown-program-closing {
   position: absolute;
   z-index: 1;
@@ -61080,17 +61026,17 @@ ul.format-countdown > li {
   overflow: hidden;
   padding: 0 1.25rem;
   background-color: #FFFFFF; }
-  /* line 499, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+  /* line 502, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
   #main-wrap #calls-wrapper #calls-content #content-program-detail .countdown-program-closing ul.format-countdown {
     height: 100%; }
-    /* line 502, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+    /* line 505, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
     #main-wrap #calls-wrapper #calls-content #content-program-detail .countdown-program-closing ul.format-countdown > li {
       height: 100%; }
-      /* line 505, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+      /* line 508, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
       #main-wrap #calls-wrapper #calls-content #content-program-detail .countdown-program-closing ul.format-countdown > li:not(.vdivider) {
         text-align: center;
         padding: 0.5rem 0.625rem; }
-        /* line 509, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+        /* line 512, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
         #main-wrap #calls-wrapper #calls-content #content-program-detail .countdown-program-closing ul.format-countdown > li:not(.vdivider) .digit-date {
           display: inline-block;
           width: 100%;
@@ -61101,22 +61047,22 @@ ul.format-countdown > li {
           -moz-box-sizing: content-box;
           -webkit-box-sizing: content-box;
           box-sizing: content-box; }
-  /* line 528, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+  /* line 531, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
   #main-wrap #calls-wrapper #calls-content #content-program-detail .countdown-program-closing.closed ul.format-countdown > li .digit-date {
     color: #CCCCCC !important; }
-/* line 537, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+/* line 540, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
 #main-wrap #calls-wrapper #calls-content #content-program-detail #call-submenu-nav {
   background-color: #F7F7F7;
   -moz-box-shadow: 0px 2px 3px #CCCCCC;
   -webkit-box-shadow: 0px 2px 3px #CCCCCC;
   box-shadow: 0px 2px 3px #CCCCCC; }
-/* line 543, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+/* line 546, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
 #main-wrap #calls-wrapper #calls-content #content-program-detail .main-program-detail {
   padding-top: 1.25rem; }
-  /* line 549, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+  /* line 552, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
   #main-wrap #calls-wrapper #calls-content #content-program-detail .main-program-detail .call-content-inner * {
     font-size: 0.9375rem; }
-/* line 559, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
+/* line 562, ../../resources/assets/sass/material/layout/sections/programs/_programs-detail.scss */
 #main-wrap #calls-wrapper #calls-content #content-program-detail .drop-shared-social-program > li {
   padding-left: 1.25rem;
   padding-right: 1.25rem; }
@@ -64837,7 +64783,7 @@ ul.format-countdown > li {
         /* line 63, ../../resources/assets/sass/material/module/_icons.scss */
         #main-wrap #registration-user-wrapper .registration-process-menu .tab-title .registration-menu-item .registration-circle-number.success, #main-wrap #registration-user-wrapper .registration-process-menu .tab-title .registration-menu-item .accordion-theme-alt .registration-circle-number.state-attached-theme.secondary:hover, .accordion-theme-alt #main-wrap #registration-user-wrapper .registration-process-menu .tab-title .registration-menu-item .registration-circle-number.state-attached-theme.secondary:hover, #main-wrap #registration-user-wrapper .registration-process-menu .tab-title .registration-menu-item .accordion-theme-alt .registration-circle-number.state-attached-theme.gray-light:hover, .accordion-theme-alt #main-wrap #registration-user-wrapper .registration-process-menu .tab-title .registration-menu-item .registration-circle-number.state-attached-theme.gray-light:hover {
           color: #FFFFFF;
-          background-color: #5EB741; }
+          background-color: #14ce00; }
         /* line 67, ../../resources/assets/sass/material/module/_icons.scss */
         #main-wrap #registration-user-wrapper .registration-process-menu .tab-title .registration-menu-item .registration-circle-number.alert {
           color: #FFFFFF;
@@ -64845,11 +64791,11 @@ ul.format-countdown > li {
         /* line 71, ../../resources/assets/sass/material/module/_icons.scss */
         #main-wrap #registration-user-wrapper .registration-process-menu .tab-title .registration-menu-item .registration-circle-number.warning {
           color: #FFFFFF;
-          background-color: #E2AC00; }
+          background-color: #EABD00; }
         /* line 75, ../../resources/assets/sass/material/module/_icons.scss */
         #main-wrap #registration-user-wrapper .registration-process-menu .tab-title .registration-menu-item .registration-circle-number.info {
           color: #FFFFFF;
-          background-color: #a0d3e8; }
+          background-color: #15B7FF; }
         /* line 79, ../../resources/assets/sass/material/module/_icons.scss */
         #main-wrap #registration-user-wrapper .registration-process-menu .tab-title .registration-menu-item .registration-circle-number.secondary {
           color: #FFFFFF;

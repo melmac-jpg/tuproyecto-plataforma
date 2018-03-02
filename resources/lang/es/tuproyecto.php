@@ -59,7 +59,11 @@ return [
 				'industry' => 'Selecciona industria'
 			],
 			'conversations' => 'Conversaciones',
-			'creator' => 'Creador'
+			'creator' => 'Creador',
+			'city' => 'Ciudad',
+			'placeholder' => [
+				'city' => 'Selecciona ciudad'
+			]
 		],
 
 		'company' => [
@@ -114,8 +118,10 @@ return [
 				'mentor' => [
 					'text' => ':entrepreneur  ha finalizado el proceso de acompañamiento, te invitamos a realizar la evaluación.'
 				]
-			]
-		]
+			],
+			'notification' => 'Ayudar a los demás es una de las acciones más gratificantes, aun más cuando lo haces con tu tiempo, conocimiento y experiencia. :mentored  ha encontrado en tu perfil de mentor la posibilidad de crecer con su proyecto/empresa :entity. Sí consideras que es posible ayudarle con el siguiente tema:'
+		],
+
 	],
 
 	// Marketplace
@@ -180,8 +186,9 @@ return [
 		]
 	],
 
-	// Login
-	'login' => [
-		'valid' => 'Usuario o contraseña no coinciden.<br/>Por favor, asegúrate de que el bloqueo de mayúsculas no está activado e inténtalo de nuevo.<br/>¿Olvidaste tu contraseña? <a href="password/email">Solicita una nueva</a>.'
+	// Auth
+	'auth' => [
+		'user' => 'No existe una cuenta con el correo electrónico asociado.',
+		'password' => 'Usuario o contraseña no coinciden. Por favor, asegúrate de que el bloqueo de mayúsculas no está activado e inténtalo de nuevo.<br/>¿Olvidaste tu contraseña? <a href="password/email">Solicita una nueva</a>.'
 	],
 ];

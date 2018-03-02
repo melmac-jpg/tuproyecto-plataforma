@@ -20,21 +20,14 @@ class CategoriaProducto extends Model {
 
 	public static function getCategories($validacion_categorias_marketplace = false)
 	{
-		$cache = sprintf('_%s_%s', 'categories_product_list', RegistroSesion::getInstitution());
-		if (Cache::has($cache)) {
-			return Cache::get($cache);
-		}
-
-		$categories = Cache::rememberForever($cache, function() {
-			$query = CategoriaProducto::query();
-			$query->join('core.categoria_producto_insti', function($join) {
-				$join->on('categoria_producto.codigo_categoria_producto', '=', 'categoria_producto_insti.codigo_categoria_producto')
-					->where('categoria_producto_insti.codigo_institucion', '=', RegistroSesion::getInstitution())
-					->where('categoria_producto_insti.codigo_estado', '=', Estado::getState('active'));
-			});
-			$query->orderby('nombre_categoria_producto','asc');
-			return $query->get();
+		$query = CategoriaProducto::query();
+		$query->join('core.categoria_producto_insti', function($join) {
+			$join->on('categoria_producto.codigo_categoria_producto', '=', 'categoria_producto_insti.codigo_categoria_producto')
+				->where('categoria_producto_insti.codigo_institucion', '=', RegistroSesion::getInstitution())
+				->where('categoria_producto_insti.codigo_estado', '=', Estado::getState('active'));
 		});
+		$query->orderby('nombre_categoria_producto','asc');
+		$categories = $query->get();
 
 		if(Auth::check() && RegistroSesion::institution()->validacion_categorias_marketplace && $validacion_categorias_marketplace) {
 			$categories_marketplace = TipoPago::getCategoriasMarketplace();

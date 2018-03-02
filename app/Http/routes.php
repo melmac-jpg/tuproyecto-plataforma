@@ -31,7 +31,7 @@ Route::group(['prefix' => 'auth'], function()
 	/*
 	| Used to start session with email and password
 	*/
-	Route::post('login', ['as' => 'auth.login', 'uses' => 'AuthController@login']);
+	Route::post('login', ['as' => 'auth.login', 'uses' => 'Auth\AuthController@postLogin']);
 	/*
 	| Used to start session with Twitter
 	*/
@@ -40,12 +40,8 @@ Route::group(['prefix' => 'auth'], function()
 	| Used to start session with Linkedin and Facebook
 	*/
 	Route::post('social', ['as' => 'auth.social', 'uses' => 'AuthController@LoginSocial']);
-	/*
-	| Used to start session with identy user switch
-	*/
-	Route::get('identityswitch', ['as' => 'auth.identityswitch', 'uses' => 'AuthController@identitySwitch']);
 });
-Route::get('login', ['as' => 'login', 'uses' => 'AuthController@login']);
+Route::get('login', ['as' => 'login', 'uses' => 'Auth\AuthController@getLogin']);
 Route::get('register', ['as' => 'register', 'uses' => 'AuthController@register']);
 
 /*
@@ -57,7 +53,7 @@ Route::get('/', ['as' => 'home', 'uses' => 'HomeController@index']);
 
 Route::group(['middleware' => 'auth'], function()
 {
-	Route::get('logout', ['as' => 'logout', 'uses' => 'AuthController@logOut']);
+	Route::get('logout', ['as' => 'logout', 'uses' => 'Auth\AuthController@getLogout']);
 	/*
 	| Prefix Comunidad
 	*/
@@ -79,6 +75,8 @@ Route::group(['middleware' => 'auth'], function()
 		Route::group(['prefix' => 'preguntas'], function()
 		{
 			Route::resource('discusion', 'DiscusionAsesoriaController', ['only' => ['index','store','destroy']]);
+			Route::get('rechazar/{asesoria}', ['as' => 'mentoria.preguntas.rechazar', 'uses' => 'AsesoriaController@destroy']);
+			Route::get('aceptar/{asesoria}', ['as' => 'mentoria.preguntas.aceptar', 'uses' => 'AsesoriaController@aceptar']);
 			// Evaluation
 			Route::group(['prefix' => 'evaluacion'], function()
 			{
@@ -265,6 +263,7 @@ Route::group(['prefix' => 'convocatoria'], function()
 	Route::get('{convocatoria}', ['as' => 'convocatoria.convocatoria', 'uses' => 'ConvocatoriaController@showUrl']);
 });
 Route::resource('convocatoria', 'ConvocatoriaController', ['only' => ['index']]);
+Route::resource('entidad', 'EntidadController', ['only' => ['index']]);
 
 /*
 | Prefix Learn
@@ -412,6 +411,7 @@ Route::resource('faq', 'PreguntaFrecuenteController', ['only' => ['index']]);
 Route::group(['prefix' => 'encuesta'], function()
 {
 	Route::get('register', ['as' => 'encuesta.register', 'uses' => 'EncuestaController@register']);
+	Route::get('aplicar/{encuesta}/{usuario}', ['as' => 'encuesta.aplicar', 'uses' => 'EncuestaController@aplicar']);
 	Route::get('revision/{encuesta}/{usuario}', ['as' => 'encuesta.revision', 'uses' => 'EncuestaController@revision']);
 	Route::get('cancelar/{encuesta}', ['as' => 'encuesta.cancelar', 'uses' => 'EncuestaController@cancelar']);
 	Route::get('informe', ['as' => 'encuesta.informe', 'uses' => 'EncuestaController@informe']);

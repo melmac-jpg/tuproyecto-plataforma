@@ -66,8 +66,8 @@ app || (app = {});
         onLoginFacebook: function (e) {
             e.preventDefault();
             var _this = this;
-            
-            if(this.validateTerms()) {  
+
+            if(this.validateTerms()) {
                 FB.login(function(response) {
                     if (response.status === 'connected') {
                         FB.api('/me', {fields: 'id,email,first_name,last_name'}, function(response) {
@@ -94,7 +94,7 @@ app || (app = {});
             e.preventDefault();
             var _this = this;
 
-            if(this.validateTerms()) {                      
+            if(this.validateTerms()) {
                 IN.User.authorize(function () {
                     IN.API.Profile('me')
                         .fields("id", "firstName", "lastName", "industry", "picture-url", "headline", "summary", "num-connections", "public-profile-url", "distance", "positions", "email-address", "educations", "date-of-birth")
@@ -116,11 +116,11 @@ app || (app = {});
         onLoginTwitter: function (e) {
             e.preventDefault();
 
-            if(this.validateTerms()) { 
-                window.location = $(e.currentTarget).attr('href');         
+            if(this.validateTerms()) {
+                window.location = $(e.currentTarget).attr('href');
             }
         },
-          
+
         /**
         * Event build data facebook
         */

@@ -460,7 +460,7 @@
 										<div class="panel-info radius with-title ">
 											<h5 class="title-panel text-left">
 												<span class="field-text">Red de contactos</span>
-												<a href="<%- Route.route('usuario.index') %>" title="Buscar Amigos" class="text-xmd link-search-friends right"><i class="mdi mdi-account-search mdi-24 vcenter"></i>Buscar más contactos</a>
+												<a href="<%- window.Misc.urlFull( Route.route('usuario.index') ) %>" title="Buscar Amigos" class="text-xmd link-search-friends right"><i class="mdi mdi-account-search mdi-24 vcenter"></i>Buscar más contactos</a>
 											</h5>
 											<div class="section-events-filter">
 												{!! Form::open(array('route' => null, 'id' => 'form-conctacts-filter')) !!}
@@ -719,7 +719,6 @@
 						<% if(!_.isUndefined(reference_encuesta) && !_.isNull(reference_encuesta) && reference_encuesta.length) { %>
 							<div class="content-item-pice"><span><%- reference_encuesta %></span></div>
 						<% } %>
-
 					</span>
 					<span class="light-text text-xsm"><%- window.moment(fecha_encuesta).format('LL') %></span>
 				</li>

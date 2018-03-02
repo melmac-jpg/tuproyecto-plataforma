@@ -195,11 +195,18 @@
 
   // terpel
   @import "landing/layout/sections/terpel/terpel-header";
+  @import "landing/layout/sections/terpel/terpel-slider";
   @import "landing/layout/sections/terpel/terpel-banner";
-  @import "landing/layout/sections/terpel/terpel-institution-register";
+  @import "landing/layout/sections/terpel/terpel-about-designforchange";
+  @import "landing/layout/sections/terpel/terpel-designforchange-program";
   @import "landing/layout/sections/terpel/terpel-stages-design-for-change";
-  @import "landing/layout/sections/terpel/terpel-entrepreneurship";
+  @import "landing/layout/sections/terpel/terpel-successful-projects";
+  @import "landing/layout/sections/terpel/terpel-designforchange-faq";
   @import "landing/layout/sections/terpel/terpel-stats-numbers";
+  @import "landing/layout/sections/terpel/terpel-dfc-objective";
+
+  @import "landing/layout/sections/terpel/terpel-institution-register";
+  @import "landing/layout/sections/terpel/terpel-entrepreneurship";
   @import "landing/layout/sections/terpel/terpel-institution-description";
 
   // reb

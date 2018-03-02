@@ -20,7 +20,7 @@ class EncuestaController extends Controller
 	 */
 	public function __construct()
 	{
-		$this->middleware('auth', ['except' => ['index', 'register', 'update', 'show']]);
+		$this->middleware('auth', ['except' => ['index', 'register', 'update']]);
 	}
 
 	/**
@@ -123,8 +123,7 @@ class EncuestaController extends Controller
 			}
 			return response()->json(Encuesta::buildSurvey($survey, $userSurvey, $answers));
 		}
-
-		return view('core.survey.main');
+		abort(404);
 	}
 
 	/**
@@ -508,6 +507,33 @@ class EncuestaController extends Controller
 
 		$userSurvey = UsuarioEncuesta::find($codigo_usuario_encuesta);
 		if(!$userSurvey instanceof UsuarioEncuesta) {
+			abort(404);
+		}
+
+		return view('core.survey.main');
+	}
+
+		/**
+	 * Display the specified resource version review.
+	 *
+	 * @param  string  $url
+	 * @return \Illuminate\Http\Response
+	 */
+	public function aplicar(Request $request, $survey, $user)
+	{
+		$survey = Encuesta::getSurveyUrl($survey);
+		if(!$survey instanceof Encuesta) {
+			abort(404);
+		}
+
+		// Decrypt src-params
+		list($codigo_usuario) = TuProyecto::decryptSrcParams($user);
+		if(!$codigo_usuario || !is_numeric($codigo_usuario)) {
+			abort(403);
+		}
+
+		$user = Usuario::find($codigo_usuario);
+		if(!$user instanceof Usuario) {
 			abort(404);
 		}
 

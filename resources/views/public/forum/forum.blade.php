@@ -10,13 +10,6 @@
 @endif
 
 @section('content')
-{{-- 	@include('public.guidevideo',
-		array(
-		'urlvideo' => 'https://www.youtube.com/watch?v=EtLhlXaee6E',
-		'playerid' => 'playerforum',
-		'title' => 'Guía Foro',
-		'module' => Lang::get('forum.forum')
-	)) --}}
 	<section id="foro-wrapper">
 		<div class="row collapse top-section">
 
@@ -53,7 +46,7 @@
 
 					<div class="medium-7 columns">
 						<div class="row collapse tool-sub-section">
-							<div class="small-10 columns">
+							<div class="small-12 columns">
 								<div class="block-tool-section">
 									<div class="section-title inst-color-invert">
 										{{-- Render section title --}}
@@ -65,19 +58,13 @@
 									</div>
 								</div>
 							</div>
-							<div class="small-2 columns">
+							{{-- <div class="small-2 columns">
 								<ul class="small-block-grid-1 list-tool-section">
-									{{-- <li>
-										<a href="#" class="play-video-help expand" data-reveal-id="videoModal">
-											<i class="fa fa-play-circle"></i>
-											<span class="btn-help">Guía</span>
-										</a>
-									</li> --}}
 									<li>
 										{!! HTML::link('#', 'Crear Tema', array('class' => 'button tiny expand create-theme')) !!}
 									</li>
 								</ul>
-							</div>
+							</div> --}}
 						</div>
 						<div class="row">
 							<div class="small-12 columns">
