@@ -123,21 +123,11 @@ $size-icon: rem-calc(18) !default;
 	}
 
 	&.alert {
-		border: 1px solid $border-color-alert;
-
 		i.fa, i.icon-alert {
 			&:before {
 				content: mdi('close-circle-outline');
-				background-color: transparent;
 				color: $alert-color;
-				padding: 0;
 			}
-		}
-
-		> span {
-			text-align: left;
-			color: $charcoal;
-			padding-left: rem-calc(12);
 		}
 	}
 
