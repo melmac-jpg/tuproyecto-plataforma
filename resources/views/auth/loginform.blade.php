@@ -60,13 +60,26 @@
 						<label for="password" data-error="Campo obligatorio.">Contraseña</label>
 					</div>
 				</div>
+				@if (count($errors) > 0)
+				<br>
+				<div class="row">
+					<div class="small-12 columns">
+						<div data-alert class="notice-box-tp alert" style="display:block;">
+							<i class="icon-alert"></i>
+							<ul>
+								@foreach ($errors->all() as $error)
+									<li>{!! $error !!}</li>
+								@endforeach
+							</ul>
+						</div>
+					</div>
+				</div>
+				@endif
 				<div class="row">
 					<div class="small-12 columns">
 						{!! Form::submit(trans('app.login'), ['class' => 'button xmedium sky-blue expand btn-lowerc btn-shadow radius']) !!}
 					</div>
 				</div>
-
-
 				<div class="row">
 					<div class="small-12 columns text-center">
 						{!! link_to('password/email', trans('user.forgot.password'), array(
@@ -74,22 +87,6 @@
 						)) !!}
 					</div>
 				</div>
-				@if (count($errors) > 0)
-				<br>
-				<div class="row">
-					<div class="small-12 columns">
-						<div data-alert class="notice-box-tp info" style="display:block;">
-							<i class="icon-alert"></i>
-							<ul>
-								@foreach ($errors->all() as $error)
-									<li>{!! $error !!}</li>
-								@endforeach
-							</ul>
-							<a href="#" class="close">&times;</a>
-						</div>
-					</div>
-				</div>
-				@endif
 			{!! Form::close() !!}
 		</div>
 	</div>

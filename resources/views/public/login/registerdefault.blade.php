@@ -75,25 +75,27 @@
 					</div>
 				</div>
 
-				<div class="row">
-					<div class="small-12 columns">
-						{!! Form::submit('Registrarse', ['class' => 'button xmedium sky-blue expand btn-lowerc btn-shadow radius']) !!}
-					</div>
-				</div>
-
 				@if (count($errors) > 0)
 					<br>
 					<div class="row">
 						<div class="small-12 columns">
 							<div data-alert class="notice-box-tp alert">
 								<i class="icon-alert"></i>
-								@foreach ($errors->all() as $error)
-									<span>{!! $error !!}</span>
-								@endforeach
+								<ul>
+									@foreach ($errors->all() as $error)
+										<li>{!! $error !!}</li>
+									@endforeach
+								</ul>
 							</div>
 						</div>
 					</div>
 				@endif
+
+				<div class="row">
+					<div class="small-12 columns">
+						{!! Form::submit('Registrarse', ['class' => 'button xmedium sky-blue expand btn-lowerc btn-shadow radius']) !!}
+					</div>
+				</div>
 			</div>
 		</div>
 	</div>
@@ -106,4 +108,3 @@
 	</div>
 
 {!! Form::close() !!}
-

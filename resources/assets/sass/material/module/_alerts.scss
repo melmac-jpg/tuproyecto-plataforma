@@ -72,26 +72,31 @@ $size-icon: rem-calc(18) !default;
 		margin: 0px;
 	}
 
-	> ul {
+	> span {
 		display: table-cell;
 		vertical-align: top;
 		padding: {
 			left: rem-calc(10);
 		}
-    list-style: none;
+		line-height: 1.3;
+		color: $white;
+		font-family: $font-family-sanfrancisco;
+		font-size: rem-calc(14);
+		font-weight: 200;
 
-    > li {
+		ul {
 			line-height: 1.3;
-			color: $white;
-    	margin-bottom: 10px;
-			font-family: $font-family-sanfrancisco;
-			font-size: rem-calc(14);
-			font-weight: 300;
+			margin-left: 0;
 
-    	&:last-child {
-    		margin-bottom: 0;
-    	}
-    }
+			> li {
+				list-style: none;
+				margin-bottom: 15px;
+
+	    	&:last-child {
+	    		margin-bottom: 0;
+	    	}
+	    }
+		}
 	}
 
 	> i , i.icon-alert {
