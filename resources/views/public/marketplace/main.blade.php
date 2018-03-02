@@ -255,7 +255,7 @@
 																					<span class="text-xsm"><i class="mdi mdi-tag-text-outline mdi-24 vcenter icon-circle gutter-right item-label"></i>Compras</span>
 																				</li>
 																				<li class="text-right">
-																					<span class="black-text text-sm">10.000.000</span>
+																					<span class="black-text text-sm">0</span>
 																				</li>
 																			</ul>
 																		</li>
@@ -265,7 +265,7 @@
 																					<span class="text-xsm"><i class="mdi mdi-currency-usd mdi-24 vcenter icon-circle gutter-right item-label wallet-balance"></i>Saldo</span>
 																				</li>
 																				<li class="text-right">
-																					<span class="ballance-number bold-text">20.000.000</span>
+																					<span class="ballance-number bold-text">0</span>
 																				</li>
 																			</ul>
 																		</li>
