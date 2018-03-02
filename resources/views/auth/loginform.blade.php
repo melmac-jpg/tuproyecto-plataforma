@@ -78,7 +78,7 @@
 				<br>
 				<div class="row">
 					<div class="small-12 columns">
-						<div data-alert class="notice-box-tp info" style="display:block;">
+						<div data-alert class="alert-box-tp info" style="display:block;">
 							<i class="icon-alert"></i>
 							<ul>
 								@foreach ($errors->all() as $error)

@@ -221,34 +221,87 @@
 											<section class="content <%- $.inArray(tab,['createProduct']) != -1 ? 'active' : '' %>" id="create-product-marketplace">
 													{{-- Render create product form--}}
 											</section>
+
 											<section class="content <%- $.inArray(tab,['myBuys']) != -1 ? 'active' : '' %>" id="my-purchases">
-												<ul class="inline-list-grid no-bullet align-center">
-													<li class="has-image no-wrap">
-														<div class="wrap-result-count">{{-- Render browse result count template --}}</div>
-													</li>
-													<li>
-														<div class="wrap-pagination clearfix">
-															{{-- Render Pagination--}}
-														</div>
-													</li>
-												</ul>
-												<div class="content-data-list">
-													@include('public.noresults', ['message' => 'No tienes compras realizadas.'])
-													<ul id='my-purchases-list' class="mobile-block-grid-1 small-block-grid-2 tablet-block-grid-4 browse-list-mask list-my-purchases">
-														<!-- Render mypurchases list -->
-													</ul>
+												<div class="row">
+													<div class="small-9 small-offset-3 columns">
+														<ul class="inline-list-grid no-bullet align-center">
+															<li class="has-image no-wrap">
+																<div class="wrap-result-count">{{-- Render browse result count template --}}</div>
+															</li>
+															<li>
+																<div class="wrap-pagination clearfix">
+																	{{-- Render Pagination--}}
+																</div>
+															</li>
+														</ul>
+													</div>
 												</div>
-												<ul class="inline-list-grid no-bullet align-center">
-													<li class="has-image no-wrap">
-														<div class="wrap-result-count">{{-- Render browse result count template --}}</div>
-													</li>
-													<li>
-														<div class="wrap-pagination clearfix">
-															{{-- Render Pagination--}}
+
+												{{-- wallet user section  --}}
+												<div class="row">
+													<div class="small-3 columns">
+														<div class="wallet-section">
+															<div class="panel-content with-title radius">
+																<h6 class="title-panel white-bg lighter-header clean-bottom text-sm gray-base-text text-right">
+																	<span class="left">Monedero</span><i class="mdi mdi-wallet mdi-18 gray-light vcenter"></i>
+																</h6>
+																<div class="user-wallet">
+																	<ul class="list-separator no-bullet">
+																		<li>
+																			<ul class="wallet-item inline-list-grid align-middle no-bullet">
+																				<li class="text-left">
+																					<span class="text-xsm"><i class="mdi mdi-tag-text-outline mdi-24 vcenter icon-circle gutter-right item-label"></i>Compras</span>
+																				</li>
+																				<li class="text-right">
+																					<span class="black-text text-sm">10.000.000</span>
+																				</li>
+																			</ul>
+																		</li>
+																		<li>
+																			<ul class="wallet-item inline-list-grid align-middle no-bullet">
+																				<li class="text-left">
+																					<span class="text-xsm"><i class="mdi mdi-currency-usd mdi-24 vcenter icon-circle gutter-right item-label wallet-balance"></i>Saldo</span>
+																				</li>
+																				<li class="text-right">
+																					<span class="ballance-number bold-text">20.000.000</span>
+																				</li>
+																			</ul>
+																		</li>
+																	</ul>
+																</div>
+															</div>
 														</div>
-													</li>
-												</ul>
+													</div>
+
+													{{-- purchases list --}}
+													<div class="small-9 columns">
+														<div class="content-data-list">
+															@include('public.noresults', ['message' => 'No tienes compras realizadas.'])
+															<ul id='my-purchases-list' class="mobile-block-grid-1 small-block-grid-2 tablet-block-grid-3 browse-list-mask list-my-purchases">
+																<!-- Render mypurchases list -->
+															</ul>
+														</div>
+													</div>
+												</div>
+
+												{{-- purchases pagination --}}
+												<div class="row">
+													<div class="small-9 small-offset-3 columns">
+														<ul class="inline-list-grid no-bullet align-center">
+															<li class="has-image no-wrap">
+																<div class="wrap-result-count">{{-- Render browse result count template --}}</div>
+															</li>
+															<li>
+																<div class="wrap-pagination clearfix">
+																	{{-- Render Pagination--}}
+																</div>
+															</li>
+														</ul>
+													</div>
+												</div>
 											</section>
+
 											@if( Auth::user()->hasRole(['seller']) )
 												<section class="content <%- $.inArray(tab,['mySales']) != -1 ? 'active' : '' %>" id="my-sales">
 													<ul class="inline-list-grid no-bullet align-center">
@@ -289,9 +342,7 @@
 				</div>
 			</div>
 		</div>
-
 	</script>
-
 	<script type="text/template" id="browse-product-tpl">
 		<%
 			var routePath = {
