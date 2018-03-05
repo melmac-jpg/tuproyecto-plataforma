@@ -124366,7 +124366,7 @@ module.exports={
 	"NODE_ENV": "development",
 	"TEST": true,
 	"port": 3001,
-	"host": "http://localhost",
+	"host": "http://tuproyecto.com",
 	"db": {
 		"name": "tuproyecto",
 		"host": "localhost",

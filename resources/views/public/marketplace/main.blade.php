@@ -255,7 +255,11 @@
 																					<span class="text-xsm"><i class="mdi mdi-tag-text-outline mdi-24 vcenter icon-circle gutter-right item-label"></i>Compras</span>
 																				</li>
 																				<li class="text-right">
+<<<<<<< HEAD
 																					<span class="black-text text-sm">{{ App\DetalleVoucher::getDetailVoucher() ?  number_format(App\DetalleVoucher::getDetailVoucher()->valor_total_acuerdos, 0, ",", ".") : '0' }}</span>
+=======
+																					<span class="black-text text-sm">0</span>
+>>>>>>> 074da5beb23c7c862d19d33e778fb8e19365c72e
 																				</li>
 																			</ul>
 																		</li>
@@ -265,7 +269,11 @@
 																					<span class="text-xsm"><i class="mdi mdi-currency-usd mdi-24 vcenter icon-circle gutter-right item-label wallet-balance"></i>Saldo</span>
 																				</li>
 																				<li class="text-right">
+<<<<<<< HEAD
 																					<span class="ballance-number bold-text">{{ App\DetalleVoucher::getDetailVoucher() ?  number_format(App\DetalleVoucher::getDetailVoucher()->saldo_detalle_voucher, 0, ",", ".") : '0' }}</span>
+=======
+																					<span class="ballance-number bold-text">0</span>
+>>>>>>> 074da5beb23c7c862d19d33e778fb8e19365c72e
 																				</li>
 																			</ul>
 																		</li>
