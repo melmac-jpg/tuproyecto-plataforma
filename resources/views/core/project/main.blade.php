@@ -217,6 +217,12 @@
 
 			<div class="bottom-item-list">
 				<ul class="medium-text-right program-icons-shared social-box-icons">
+					<li class="text-left">
+						<% if(!_.isNull(nombre_ciudad)){ %>
+							<i class="mdi mdi-map-marker mdi-21 gray-light-text"></i>
+							<span class="text-xmd gray-light-text"><%- nombre_ciudad+ ' - ' +distrito_ciudad %></span>
+							<% } %>
+					</li>
 					<li>
 						<ul id="drop-liked-project-<%- codigo_entidad %>" class="post-social-shared program-shared-list clearfix md-dropdown drop-strip radius" data-dropdown-content>
 							<li>
@@ -252,17 +258,25 @@
 						<p class="description-project-piece text-md gray-dark-text ellipsis"><%- window.Misc.maxLen(biografia_usuario, 450) %></p>
 
 						<div class="bottom-item-list bottom-item-piece hide-for-mobile-only">
-							<ul class="inline-list-grid align-center">
-								<li>
+							<ul class="inline-list-grid no-bullet align-center program-icons-shared">
+								<li class="text-left">
+									<% if(!_.isNull(nombre_ciudad)){ %>
+										<i class="mdi mdi-map-marker mdi-21 gray-light-text"></i>
+										<span class="text-xmd gray-light-text"><%- nombre_ciudad+ ' - ' +distrito_ciudad %></span>
+									<% } %>
+								</li>
+								<li class="text-right">
 									<ul class="social-box-icons">
 										<li>
-											<a href="#" class="data-post-share TPlikelink no-text-like {{ (!Auth::check() && App\RegistroSesion::institution()->votacion_entidades) ? 'vote-system' : '' }}" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta">
-												<i class="mdi mdi-thumb-up-outline sky-blue mdi-18"></i>
+											<ul id="drop-liked-project-<%- codigo_entidad %>" class="post-social-shared program-shared-list clearfix md-dropdown drop-strip radius" data-dropdown-content>
+												<li>
+													<span class="lighter-text light-text">A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
+												</li>
+											</ul>
+											<a class="data-post-share TPlikelink no-text-like {{ (!Auth::check() && App\RegistroSesion::institution()->votacion_entidades) ? 'vote-system' : '' }}" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta" data-dropdown="drop-liked-project-<%- codigo_entidad %>" aria-controls="drop-liked-project-<%- codigo_entidad %>" data-options="align:top;is_hover:true;hover_timeout:500">
+												<i class="mdi mdi-thumb-up-outline mdi-21"></i>
+												<span class="data-count-likes text-xmd"><%- contador_like %></span>
 											</a>
-										</li>
-										<li><span class="text-xmd gray-light-text">&bull;</span></li>
-										<li>
-											<span class="text-xmd light-text">A <a href="#" class="show-user-likes text-xmd"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
 										</li>
 									</ul>
 								</li>

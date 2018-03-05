@@ -156,7 +156,10 @@ class Entidad extends BaseModel {
    	{
 		$entitys = [];
 		$query = Entidad::query();
-		$query->select('entidad.codigo_entidad','clase_emprendimiento.codigo_clase_emprendimiento', 'nombre_clase_emprendimiento','nombre_usuario', 'imagen_usuario', 'biografia_usuario', 'nickname_usuario', 'usuario_institucion.contador_comentario', 'usuario_institucion.contador_like', DB::raw('(COALESCE(entidad.contador_like, 0) + ( COALESCE(entidad.contador_comentario,0)/5 )) as important'), 'entidad.seg_codigo_usuario','identificacion_usuario','descripcion_entidad', 'entidad.codigo_usuario');
+		$query->select('entidad.codigo_entidad','clase_emprendimiento.codigo_clase_emprendimiento', 'nombre_clase_emprendimiento','nombre_usuario', 'imagen_usuario', 'biografia_usuario', 'nickname_usuario', 'usuario_institucion.contador_comentario', 'usuario_institucion.contador_like', DB::raw('(COALESCE(entidad.contador_like, 0) + ( COALESCE(entidad.contador_comentario,0)/5 )) as important'), 'entidad.seg_codigo_usuario','identificacion_usuario','descripcion_entidad', 'entidad.codigo_usuario',
+			DB::raw("trim(initcap(ciudad.nombre_ciudad)) as nombre_ciudad"),
+			DB::raw("COALESCE(initcap(ciudad.distrito_ciudad), '') as distrito_ciudad")
+		);
 
 		$query->join('seguridad.usuario', 'entidad.codigo_usuario', '=', 'usuario.codigo_usuario');
 		$query->join('core.usuario_institucion', function($join) {
