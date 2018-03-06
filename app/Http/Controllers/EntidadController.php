@@ -7,8 +7,6 @@ use Illuminate\Http\Request;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
-use App\Entidad;
-
 class EntidadController extends Controller
 {
     /**
@@ -16,11 +14,9 @@ class EntidadController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index(Request $request)
+    public function index()
     {
-		if($request->ajax()) {
-			return Entidad::getEntities();
-		}
+        //
     }
 
     /**

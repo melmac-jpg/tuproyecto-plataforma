@@ -22,7 +22,8 @@
 						<li>
 							<div class="row">
 								<div class="small-12 columns input-field">
-									<input type="text" name="name_provider" id="nombre_proveedor" value="<%- typeof(name_provider) !== 'undefined' ? name_provider : '' %>" class="keyup-search">
+									<select name="provider" id="nombre_proveedor" class="browser-default choice-select-autocomplete change-choice" data-ajax--url="<%= window.Misc.urlFull( Route.route('usuario.index') ) %>" data-param="<%- window._tp.getRole['seller'] %>" data-initial-value="<%- typeof(provider) !== 'undefined' ? provider : '' %>" data-placeholder="Seleccione {{ transtp('marketplace.filters.provider') }}" placeholder="Seleccione {{ transtp('marketplace.filters.provider') }}">
+									</select>
 									<label for="nombre_proveedor">{{ transtp('marketplace.filters.provider') }}</label>
 								</div>
 							</div>
@@ -254,7 +255,7 @@
 																					<span class="text-xsm"><i class="mdi mdi-tag-text-outline mdi-24 vcenter icon-circle gutter-right item-label"></i>Compras</span>
 																				</li>
 																				<li class="text-right">
-																					<span class="black-text text-sm">10.000.000</span>
+																					<span class="black-text text-sm">{{ App\DetalleVoucher::getDetailVoucher() ?  number_format(App\DetalleVoucher::getDetailVoucher()->valor_total_acuerdos, 0, ",", ".") : '0' }}</span>
 																				</li>
 																			</ul>
 																		</li>
@@ -264,7 +265,7 @@
 																					<span class="text-xsm"><i class="mdi mdi-currency-usd mdi-24 vcenter icon-circle gutter-right item-label wallet-balance"></i>Saldo</span>
 																				</li>
 																				<li class="text-right">
-																					<span class="ballance-number bold-text">20.000.000</span>
+																					<span class="ballance-number bold-text">{{ App\DetalleVoucher::getDetailVoucher() ?  number_format(App\DetalleVoucher::getDetailVoucher()->saldo_detalle_voucher, 0, ",", ".") : '0' }}</span>
 																				</li>
 																			</ul>
 																		</li>

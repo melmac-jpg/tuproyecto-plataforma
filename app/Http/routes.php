@@ -263,7 +263,6 @@ Route::group(['prefix' => 'convocatoria'], function()
 	Route::get('{convocatoria}', ['as' => 'convocatoria.convocatoria', 'uses' => 'ConvocatoriaController@showUrl']);
 });
 Route::resource('convocatoria', 'ConvocatoriaController', ['only' => ['index']]);
-Route::resource('entidad', 'EntidadController', ['only' => ['index']]);
 
 /*
 | Prefix Learn
