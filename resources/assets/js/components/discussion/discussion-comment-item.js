@@ -2,7 +2,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import Misc from '../../helpers/misc';
-import { thumbs, getModule } from '../../helpers/states';
+import { thumbs, getResource } from '../../helpers/states';
 import moment from 'moment';
 import { decorators } from '@orange-marmalade/paginate-this';
 import { namedContent } from '../../helpers/redux-utils';
@@ -29,8 +29,8 @@ const DiscussionCommentItem = ({ record, ...props }) => {
         });
     }
 
-    const recipeIdLikeNamed = `${recipeIdLike}_${record.cod}_${namedContent(getModule('comment'))}`;
-    const listIdLikeNamed = `${listIdLike}_${record.cod}_${namedContent(getModule('comment'))}`;
+    const recipeIdLikeNamed = `${recipeIdLike}_${record.cod}_${namedContent(getResource('discusion.comentario'), true)}`;
+    const listIdLikeNamed = `${listIdLike}_${record.cod}_${namedContent(getResource('discusion.comentario'), true)}`;
 
     return(
         <article className="user-comment">

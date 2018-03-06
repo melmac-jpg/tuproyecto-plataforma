@@ -2,7 +2,7 @@
 import laroute from '../helpers/laroute.js';
 import createPaginator, { composables } from './paginator';
 import { get as getProp } from 'lodash';
-import { getModule } from '../helpers/states';
+import { getResource } from '../helpers/states';
 import { dynamicRecipes as dynamicLikes, dynamicRecipeLikes } from './like';
 import {
     buildActionType as actionType,
@@ -24,7 +24,7 @@ export const LIST_ID = 'recipeDiscussionComments';
 // function helpers
 // ----------------
 
-const dynamicName = `_${namedContent(getModule('comment'))}`
+const dynamicName = `_${namedContent(getResource('discusion.comentario'), true)}`
 
 /**
  * build discussion comments recipes for every entry

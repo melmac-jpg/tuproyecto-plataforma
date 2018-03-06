@@ -241,7 +241,6 @@
 (function () {
 
     var _tp = (function () {
-
         return {
             getState: {
                 'progress': 1,
@@ -288,6 +287,27 @@
                 };
 
                 return moduleTypes[module];
+            },
+
+            getResource: function (resource) {
+                var resourceType = {
+                    'foro.gestion': 1,
+                    'foro.comentario': 2,
+                    'muro.gestion': 3,
+                    'muro.comentario': 4,
+                    'mentoria.gestion': 6,
+                    'mentoria.comentario': 5,
+                    'proyectos.gestion': 7,
+                    'proyectos.comentario': 8,
+                    'blog.gestion': 9,
+                    'blog.comentario': 10,
+                    'discusion.gestion': 11,
+                    'discusion.comentario': 12,
+                    'producto.gestion': 13,
+                    'convocatoria.gestion': 14
+                };
+
+                return resourceType[resource];
             },
 
             typeEvent: {

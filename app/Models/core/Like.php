@@ -28,7 +28,7 @@ class Like extends Model {
 	{
 		$rules = array(
 			'id_recurso' => 'required|numeric',
-			'codigo_recurso_modulo' => 'required|numeric',
+			'codigo_recurso_modulo' => 'required|numeric'
 		);
 
 		$validator = Validator::make($data, $rules);
@@ -62,6 +62,7 @@ class Like extends Model {
 		$query->where('like.codigo_recurso_modulo', $codigo_recurso_modulo);
 		$query->where('like.id_recurso', $id_recurso);
 		$query->where('like.codigo_estado', Estado::getState('active'));
+		$query->where('like.codigo_institucion', RegistroSesion::getInstitution());
 
    		if(Input::has('offset') && Input::has('limit')) {
 			// Get total likes
@@ -235,76 +236,96 @@ class Like extends Model {
 		return $object;
 	}
 
-	public static function contador($id_recurso, $codigo_recurso_modulo)
+	public static function contador($likeObj = null)
 	{
+		$likeObj = is_object($likeObj) ? $likeObj : (new Like);
 		$likes = 0;
-   		switch ($id_recurso) {
+		$selects = ['contador_like'];
+   		switch ($likeObj->id_recurso) {
    			case Recurso::getResource('muro.gestion'):
-				$objResource = Muro::find($codigo_recurso_modulo);
-				if($objResource instanceof Muro) {
-					$likes = $objResource->contador_like;
-				}
-			break;
-
-			case Recurso::getResource('muro.comentario'):
-				$objResource = Comentario::find($codigo_recurso_modulo);
-				if($objResource instanceof Comentario) {
+				$objResource = MuroInstitucion::select($selects)
+					->where('codigo_muro', $likeObj->codigo_recurso_modulo)
+					->where('codigo_institucion', $likeObj->codigo_institucion)
+					->first();
+				if($objResource instanceof MuroInstitucion) {
 					$likes = $objResource->contador_like;
 				}
 			break;
 
 			case Recurso::getResource('foro.gestion'):
-				$objResource = Foro::find($codigo_recurso_modulo);
-				if($objResource instanceof Foro) {
-					$likes = $objResource->contador_like;
-				}
-			break;
-
-			case Recurso::getResource('foro.comentario'):
-				$objResource = RespuestaForo::find($codigo_recurso_modulo);
-				if($objResource instanceof RespuestaForo) {
+				$objResource = ForoInstitucion::select($selects)
+					->where('codigo_foro', $likeObj->codigo_recurso_modulo)
+					->where('codigo_institucion', $likeObj->codigo_institucion)
+					->first();
+				if($objResource instanceof ForoInstitucion) {
 					$likes = $objResource->contador_like;
 				}
 			break;
 
 			case Recurso::getResource('proyectos.gestion'):
-				$objResource = Entidad::find($codigo_recurso_modulo);
+				$objResource = Entidad::find($likeObj->codigo_recurso_modulo);
 				if($objResource instanceof Entidad) {
 					$likes = $objResource->contador_like;
 				}
 			break;
 
 			case Recurso::getResource('blog.gestion'):
-				$objResource = Contenido::find($codigo_recurso_modulo);
-				if($objResource instanceof Contenido) {
+				$objResource = ContenidoInstitucion::select($selects)
+					->where('codigo_contenido', $likeObj->codigo_recurso_modulo)
+					->where('codigo_institucion', $likeObj->codigo_institucion)
+					->first();
+				if($objResource instanceof ContenidoInstitucion) {
 					$likes = $objResource->contador_like;
 				}
 			break;
 
 			case Recurso::getResource('discusion.gestion'):
-				$objResource = Discusion::find($codigo_recurso_modulo);
+				$objResource = Discusion::find($likeObj->codigo_recurso_modulo);
 				if($objResource instanceof Discusion) {
 					$likes = $objResource->contador_like;
 				}
 			break;
 
 			case Recurso::getResource('discusion.comentario'):
-				$objResource = Comentario::find($codigo_recurso_modulo);
+				$objResource = Comentario::find($likeObj->codigo_recurso_modulo);
 				if($objResource instanceof Comentario) {
 					$likes = $objResource->contador_like;
 				}
 			break;
 
 			case Recurso::getResource('producto.gestion'):
-				$objResource = Producto::find($codigo_recurso_modulo);
+				$objResource = Producto::find($likeObj->codigo_recurso_modulo);
 				if($objResource instanceof Producto) {
 					$likes = $objResource->contador_like;
 				}
 			break;
 
 			case Recurso::getResource('convocatoria.gestion'):
-				$objResource = Convocatoria::find($codigo_recurso_modulo);
-				if($objResource instanceof Convocatoria) {
+				$objResource = ConvocatoriaInstitucion::select($selects)
+					->where('codigo_convocatoria', $likeObj->codigo_recurso_modulo)
+					->where('codigo_institucion', $likeObj->codigo_institucion)
+					->first();
+				if($objResource instanceof ConvocatoriaInstitucion) {
+					$likes = $objResource->contador_like;
+				}
+			break;
+
+			case Recurso::getResource('eventos.gestion'):
+				$objResource = EventoInstitucion::select($selects)
+					->where('codigo_evento', $likeObj->codigo_recurso_modulo)
+					->where('codigo_institucion', $likeObj->codigo_institucion)
+					->first();
+				if($objResource instanceof EventoInstitucion) {
+					$likes = $objResource->contador_like;
+				}
+			break;
+
+			case Recurso::getResource('mentoria.gestion'):
+				$objResource = MentoriaInstitucion::select($selects)
+					->where('codigo_asesoria', $likeObj->codigo_recurso_modulo)
+					->where('codigo_institucion', $likeObj->codigo_institucion)
+					->first();
+				if($objResource instanceof MentoriaInstitucion) {
 					$likes = $objResource->contador_like;
 				}
 			break;

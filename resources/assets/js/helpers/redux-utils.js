@@ -1,9 +1,11 @@
 // resources/assets/js/helpers/utils.js
 import Immutable from 'immutable';
 import { mapValues } from 'lodash';
-import { getModule } from './states';
+import { getModule, getResource } from './states';
 import { attachReducers } from '../stores/store';
 import { combineReducers } from 'redux';
+
+const locationMap = {};
 
 export function defaultLocator(listId) {
     return state => state[listId];
@@ -34,20 +36,37 @@ export function recipesToImmutable(preState) {
 /**
  * name content
  * @param {Number} modType
+ * @param {Boolean} isResource
  * @return {String}
  */
-export function namedContent(modType) {
+export function namedContent(modType, isResource) {
     const mod = {
         [getModule('blog')]: 'Article',
         [getModule('wall')]: 'Wall',
         [getModule('forum')]: 'Forum',
-        [getModule('calendar')]: 'Event',
-        [getModule('discussion')]: 'Discussion',
-        [getModule('comment')]: 'Comment'
+        [getModule('calendar')]: 'Event'
     };
-    return mod[modType];
+
+    const rsc = {
+        [getResource('discusion.gestion')]: 'Discussion',
+        [getResource('discusion.comentario')]: 'DiscussionComment'
+    };
+
+    if(!isResource) {
+        return mod[modType];
+    }else {
+        return rsc[modType];
+    }
+
 };
 
+function versioningLocation(location) {
+    if( ({}).hasOwnProperty.call(locationMap, location) && locationMap[location] > 0 ) {
+        locationMap[location] = locationMap[location] + 1;
+    }else {
+        locationMap[location] = 1;
+    }
+}
 /**
  * function compose to build a dynamic reducer
  * @param { Object } options
@@ -63,6 +82,7 @@ export function composeDynamicReducers({ nameReducer, createReducer, location })
             updateCounter: () => {},
             ...options
         };
+        const currentLocation = `${settings.location}${locationMap[settings.location] || ''}`;
 
         _entries.forEach(entry => {
             const prefixName = typeof nameReducer === 'function' ? nameReducer(entry) : (nameReducer || '');
@@ -74,13 +94,18 @@ export function composeDynamicReducers({ nameReducer, createReducer, location })
                 typeof dynamicName === 'string' &&
                 typeof createReducer === 'function'
             ) {
-                attachDynamics[dynamicName] = createReducer(entry, { ...settings, dynamicName });
+                attachDynamics[dynamicName] = createReducer(entry, {
+                    ...settings,
+                    dynamicName,
+                    location: currentLocation
+                });
             }
         });
 
         // attach recipes to store root reducer
         if( Object.keys(attachDynamics).length ) {
-           attachReducers({ [settings.location]: combineReducers(attachDynamics) });
+            versioningLocation(settings.location);
+            attachReducers({ [currentLocation]: combineReducers(attachDynamics) });
         }
     }
 }

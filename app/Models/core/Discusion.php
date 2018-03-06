@@ -73,7 +73,7 @@ class Discusion extends Model
 				->where('discucion_institucion.codigo_estado', '=', Estado::getState('active'));
       	});
 		$query->where('discucion.codigo_discucion', '=', $discussion);
-		$query->where('discucion_institucion.codigo_estado', '=', Estado::getState('active'));
+		// $query->where('discucion_institucion.codigo_estado', '=', Estado::getState('active'));
 		$query->where('discucion.codigo_estado', '=', Estado::getState('active'));
 		return $query->first();
    	}

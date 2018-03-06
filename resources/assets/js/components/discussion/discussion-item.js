@@ -7,7 +7,7 @@ import moment from 'moment';
 import { decorators } from '@orange-marmalade/paginate-this';
 import { LIST_ID as listIdDiscussionComment } from '../../stores/discussion-comment';
 import { RECIPE_ID as recipeIdLike, LIST_ID as listIdLike } from '../../stores/like';
-import { thumbs, getModule } from '../../helpers/states';
+import { thumbs, getResource } from '../../helpers/states';
 import { namedContent } from '../../helpers/redux-utils';
 
 // app components
@@ -55,8 +55,8 @@ class DiscussionItem extends Component {
     render() {
         const { record, ...props } = this.props;
         const listIdDiscussionCommentNamed = `${listIdDiscussionComment}_${record.cod}`;
-        const recipeIdLikeNamed = `${recipeIdLike}_${record.cod}_${namedContent(getModule('discussion'))}`;
-        const listIdLikeNamed = `${listIdLike}_${record.cod}_${namedContent(getModule('discussion'))}`;
+        const recipeIdLikeNamed = `${recipeIdLike}_${record.cod}_${namedContent(getResource('discusion.gestion'), true)}`;
+        const listIdLikeNamed = `${listIdLike}_${record.cod}_${namedContent(getResource('discusion.gestion'), true)}`;
 
         return(
             <article className="discussion-post-box">

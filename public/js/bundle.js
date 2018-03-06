@@ -125095,7 +125095,11 @@ var AlertBox = function (_Component) {
                     }
                 }, rest),
                 _react2.default.createElement('i', { className: 'icon-alert' }),
-                (0, _lodash.isObject)(this.state.message) ? errorItems(this.state.message) : _react2.default.createElement('span', { dangerouslySetInnerHTML: { __html: this.state.message } }),
+                (0, _lodash.isObject)(this.state.message) ? _react2.default.createElement(
+                    'span',
+                    null,
+                    errorItems(this.state.message)
+                ) : _react2.default.createElement('span', { dangerouslySetInnerHTML: { __html: this.state.message } }),
                 close && _react2.default.createElement(
                     'a',
                     { href: '#', className: 'close', onClick: this._handleClose },
@@ -127165,8 +127169,8 @@ var DiscussionCommentItem = function DiscussionCommentItem(_ref) {
         }));
     };
 
-    var recipeIdLikeNamed = _like.RECIPE_ID + '_' + record.cod + '_' + (0, _reduxUtils.namedContent)((0, _states.getModule)('comment'));
-    var listIdLikeNamed = _like.LIST_ID + '_' + record.cod + '_' + (0, _reduxUtils.namedContent)((0, _states.getModule)('comment'));
+    var recipeIdLikeNamed = _like.RECIPE_ID + '_' + record.cod + '_' + (0, _reduxUtils.namedContent)((0, _states.getResource)('discusion.comentario'), true);
+    var listIdLikeNamed = _like.LIST_ID + '_' + record.cod + '_' + (0, _reduxUtils.namedContent)((0, _states.getResource)('discusion.comentario'), true);
 
     return _react2.default.createElement(
         'article',
@@ -127542,8 +127546,8 @@ var DiscussionItem = function (_Component) {
                 props = _objectWithoutProperties(_props, ['record']);
 
             var listIdDiscussionCommentNamed = _discussionComment.LIST_ID + '_' + record.cod;
-            var recipeIdLikeNamed = _like.RECIPE_ID + '_' + record.cod + '_' + (0, _reduxUtils.namedContent)((0, _states.getModule)('discussion'));
-            var listIdLikeNamed = _like.LIST_ID + '_' + record.cod + '_' + (0, _reduxUtils.namedContent)((0, _states.getModule)('discussion'));
+            var recipeIdLikeNamed = _like.RECIPE_ID + '_' + record.cod + '_' + (0, _reduxUtils.namedContent)((0, _states.getResource)('discusion.gestion'), true);
+            var listIdLikeNamed = _like.LIST_ID + '_' + record.cod + '_' + (0, _reduxUtils.namedContent)((0, _states.getResource)('discusion.gestion'), true);
 
             return _react2.default.createElement(
                 'article',
@@ -135771,6 +135775,8 @@ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { de
 function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; } // resources/assets/js/helpers/utils.js
 
 
+var locationMap = {};
+
 function defaultLocator(listId) {
     return function (state) {
         return state[listId];
@@ -135802,15 +135808,30 @@ function recipesToImmutable(preState) {
 /**
  * name content
  * @param {Number} modType
+ * @param {Boolean} isResource
  * @return {String}
  */
-function namedContent(modType) {
-    var _mod;
+function namedContent(modType, isResource) {
+    var _mod, _rsc;
 
-    var mod = (_mod = {}, _defineProperty(_mod, (0, _states.getModule)('blog'), 'Article'), _defineProperty(_mod, (0, _states.getModule)('wall'), 'Wall'), _defineProperty(_mod, (0, _states.getModule)('forum'), 'Forum'), _defineProperty(_mod, (0, _states.getModule)('calendar'), 'Event'), _defineProperty(_mod, (0, _states.getModule)('discussion'), 'Discussion'), _defineProperty(_mod, (0, _states.getModule)('comment'), 'Comment'), _mod);
-    return mod[modType];
+    var mod = (_mod = {}, _defineProperty(_mod, (0, _states.getModule)('blog'), 'Article'), _defineProperty(_mod, (0, _states.getModule)('wall'), 'Wall'), _defineProperty(_mod, (0, _states.getModule)('forum'), 'Forum'), _defineProperty(_mod, (0, _states.getModule)('calendar'), 'Event'), _mod);
+
+    var rsc = (_rsc = {}, _defineProperty(_rsc, (0, _states.getResource)('discusion.gestion'), 'Discussion'), _defineProperty(_rsc, (0, _states.getResource)('discusion.comentario'), 'DiscussionComment'), _rsc);
+
+    if (!isResource) {
+        return mod[modType];
+    } else {
+        return rsc[modType];
+    }
 };
 
+function versioningLocation(location) {
+    if ({}.hasOwnProperty.call(locationMap, location) && locationMap[location] > 0) {
+        locationMap[location] = locationMap[location] + 1;
+    } else {
+        locationMap[location] = 1;
+    }
+}
 /**
  * function compose to build a dynamic reducer
  * @param { Object } options
@@ -135831,6 +135852,7 @@ function composeDynamicReducers(_ref) {
             location: location,
             updateCounter: function updateCounter() {}
         }, options);
+        var currentLocation = '' + settings.location + (locationMap[settings.location] || '');
 
         _entries.forEach(function (entry) {
             var prefixName = typeof nameReducer === 'function' ? nameReducer(entry) : nameReducer || '';
@@ -135839,13 +135861,17 @@ function composeDynamicReducers(_ref) {
             var dynamicName = '' + prefixName + sufixName;
 
             if (typeof dynamicName === 'string' && typeof createReducer === 'function') {
-                attachDynamics[dynamicName] = createReducer(entry, _extends({}, settings, { dynamicName: dynamicName }));
+                attachDynamics[dynamicName] = createReducer(entry, _extends({}, settings, {
+                    dynamicName: dynamicName,
+                    location: currentLocation
+                }));
             }
         });
 
         // attach recipes to store root reducer
         if (Object.keys(attachDynamics).length) {
-            (0, _store.attachReducers)(_defineProperty({}, settings.location, (0, _redux.combineReducers)(attachDynamics)));
+            versioningLocation(settings.location);
+            (0, _store.attachReducers)(_defineProperty({}, currentLocation, (0, _redux.combineReducers)(attachDynamics)));
         }
     };
 }
@@ -135861,7 +135887,6 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 (function () {
 
     var _tp = function () {
-
         return {
             getState: {
                 'progress': 1,
@@ -135908,6 +135933,27 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
                 };
 
                 return moduleTypes[module];
+            },
+
+            getResource: function getResource(resource) {
+                var resourceType = {
+                    'foro.gestion': 1,
+                    'foro.comentario': 2,
+                    'muro.gestion': 3,
+                    'muro.comentario': 4,
+                    'mentoria.gestion': 6,
+                    'mentoria.comentario': 5,
+                    'proyectos.gestion': 7,
+                    'proyectos.comentario': 8,
+                    'blog.gestion': 9,
+                    'blog.comentario': 10,
+                    'discusion.gestion': 11,
+                    'discusion.comentario': 12,
+                    'producto.gestion': 13,
+                    'convocatoria.gestion': 14
+                };
+
+                return resourceType[resource];
             },
 
             typeEvent: {
@@ -138194,7 +138240,7 @@ var LIST_ID = exports.LIST_ID = 'recipeDiscussionComments';
 // function helpers
 // ----------------
 
-var dynamicName = '_' + (0, _reduxUtils.namedContent)((0, _states.getModule)('comment'));
+var dynamicName = '_' + (0, _reduxUtils.namedContent)((0, _states.getResource)('discusion.comentario'), true);
 
 /**
  * build discussion comments recipes for every entry
@@ -138399,7 +138445,7 @@ var LIST_ID = exports.LIST_ID = 'recipeDiscussions';
 // function helpers
 // ----------------
 
-var dynamicName = '_' + (0, _reduxUtils.namedContent)((0, _states.getModule)('discussion'));
+var dynamicName = '_' + (0, _reduxUtils.namedContent)((0, _states.getResource)('discusion.gestion'), true);
 
 /**
  * build discussion recipes for every entry
@@ -139197,7 +139243,8 @@ var dynamicRecipes = (0, _reduxUtils.composeDynamicReducers)({
                 },
                 updaterCounter: updateCounter(entry),
                 initialSettings: {
-                    parentSrcparams: entry.srcparams
+                    parentSrcparams: entry.srcparams,
+                    contadorLike: entry.contadorLike
                 }
             }, restConfig));
         }
@@ -142995,7 +143042,7 @@ module.exports={
 			"confirm_button": "Confirmar"
 		},
 		"like": {
-			"no_results": "No han dado Me gusta a esta publicación",
+			"no_results": "Sé el primero a quien le gusta esta publicación.",
 			"whoLikeThis_title": "Personas a quienes les gusta esto",
 			"ilike_text": "Me gusta",
 			"likeExcludingMe": [

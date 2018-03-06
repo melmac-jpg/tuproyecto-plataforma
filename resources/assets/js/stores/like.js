@@ -56,7 +56,8 @@ export const dynamicRecipes = composeDynamicReducers({
                 locator: state => getProp(state, location)[dynamicName],
                 updaterCounter: updateCounter(entry),
                 initialSettings: {
-                    parentSrcparams: entry.srcparams
+                    parentSrcparams: entry.srcparams,
+                    contadorLike: entry.contadorLike
                 },
                 ...restConfig
             });

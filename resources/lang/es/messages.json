@@ -30,7 +30,7 @@
 			"confirm_button": "Confirmar"
 		},
 		"like": {
-			"no_results": "No han dado Me gusta a esta publicación",
+			"no_results": "Sé el primero a quien le gusta esta publicación.",
 			"whoLikeThis_title": "Personas a quienes les gusta esto",
 			"ilike_text": "Me gusta",
 			"likeExcludingMe": [

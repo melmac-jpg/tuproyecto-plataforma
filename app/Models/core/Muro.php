@@ -393,7 +393,7 @@ class Muro extends Model {
 				break;
 			case Modulo::getModule('wall'): $resource = Recurso::getResource('muro.gestion');
 				break;
-			case Modulo::getModule('calendar'): $resource_cod = $post->codigo_muro;
+			case Modulo::getModule('calendar'): $resource = Recurso::getResource('eventos.gestion');
 				break;
 		}
 		$object->srcparams = TuProyecto::encryptSrcParams([$resource_cod, $resource]);

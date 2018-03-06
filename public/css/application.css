@@ -54012,6 +54012,29 @@ ul.format-countdown > li {
   padding-left: 0;
   padding-right: 0;
   color: inherit; }
+/* line 105, ../../resources/assets/sass/material/layout/sections/marketplace/_marketplace-mypurchases.scss */
+#main-wrap #marketplace-wrapper #marketplace-content .wallet-section {
+  padding-top: 12px; }
+  /* line 108, ../../resources/assets/sass/material/layout/sections/marketplace/_marketplace-mypurchases.scss */
+  #main-wrap #marketplace-wrapper #marketplace-content .wallet-section .title-panel {
+    border-bottom: 1px solid #CCCCCC; }
+  /* line 113, ../../resources/assets/sass/material/layout/sections/marketplace/_marketplace-mypurchases.scss */
+  #main-wrap #marketplace-wrapper #marketplace-content .wallet-section .list-separator > li {
+    background-color: #F7F7F7;
+    margin-left: -20px;
+    margin-right: -20px;
+    padding-left: 20px;
+    padding-right: 20px; }
+  /* line 124, ../../resources/assets/sass/material/layout/sections/marketplace/_marketplace-mypurchases.scss */
+  #main-wrap #marketplace-wrapper #marketplace-content .wallet-section .user-wallet .wallet-item .item-label {
+    color: #999999;
+    background-color: #FFFFFF; }
+    /* line 128, ../../resources/assets/sass/material/layout/sections/marketplace/_marketplace-mypurchases.scss */
+    #main-wrap #marketplace-wrapper #marketplace-content .wallet-section .user-wallet .wallet-item .item-label.wallet-balance {
+      color: #14ce00; }
+  /* line 133, ../../resources/assets/sass/material/layout/sections/marketplace/_marketplace-mypurchases.scss */
+  #main-wrap #marketplace-wrapper #marketplace-content .wallet-section .user-wallet .wallet-item .ballance-number {
+    color: #14ce00; }
 
 @media only screen and (min-width: 0em) {
   /* line 51, ../../resources/assets/sass/material/base/_mixins.scss */

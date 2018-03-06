@@ -99,4 +99,41 @@
 			}
 		}
 	}
+
+	// wallet section
+
+	.wallet-section {
+		padding-top: 12px;
+
+		.title-panel {
+			border-bottom: 1px solid $iron;
+		}
+
+		.list-separator {
+			> li {
+				background-color: $gray-light-alt;
+				margin-left: -20px;
+				margin-right: -20px;
+				padding-left: 20px;
+				padding-right: 20px;
+			}
+		}
+
+		.user-wallet {
+			.wallet-item {
+				.item-label {
+					color: $aluminum;
+					background-color: $white;
+
+					&.wallet-balance {
+						color: $success-color;
+					}
+				}
+
+				.ballance-number {
+					color: $success-color;
+				}
+			}
+		}
+	}
 }

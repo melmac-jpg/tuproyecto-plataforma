@@ -5,7 +5,7 @@ import { dynamicRecipes as dynamicComments } from './discussion-comment';
 import { dynamicRecipes as dynamicLikes, dynamicRecipeLikes } from './like';
 import { getItem } from '@orange-marmalade/paginate-this';
 import { get as getProp } from 'lodash';
-import { getModule } from '../helpers/states';
+import { getResource } from '../helpers/states';
 import {
     buildActionType as actionType,
     composeDynamicReducers,
@@ -26,7 +26,7 @@ export const LIST_ID = 'recipeDiscussions';
 // function helpers
 // ----------------
 
-const dynamicName = `_${namedContent(getModule('discussion'))}`
+const dynamicName = `_${namedContent(getResource('discusion.gestion'), true)}`
 
 /**
  * build discussion recipes for every entry

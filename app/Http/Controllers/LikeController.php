@@ -8,7 +8,7 @@ use Request, Response, Input, DB, Auth, Lang, App, Log;
 
 use TuProyecto;
 
-use App\Like, App\Estado, App\PuntoUsuario;
+use App\Like, App\Estado, App\PuntoUsuario, App\RegistroSesion;
 
 class LikeController extends Controller {
 
@@ -32,7 +32,6 @@ class LikeController extends Controller {
 		}
     	App::abort(404);
 	}
-
 
 	/**
 	 * Show the form for creating a new resource.
@@ -70,6 +69,7 @@ class LikeController extends Controller {
 				$query->where('like.id_recurso', $id_recurso);
 				$query->where('like.codigo_usuario', Auth::user()->codigo_usuario);
 				$query->where('like.codigo_estado', Estado::getState('active'));
+				$query->where('like.codigo_institucion', RegistroSesion::getInstitution());
 		   		$like = $query->first();
 
 		   		if(!$like instanceof Like) {
@@ -81,13 +81,14 @@ class LikeController extends Controller {
 		   			$like->codigo_usuario = Auth::user()->codigo_usuario;
 		   			$like->fecha_like = date('Y-m-d');
 		   			$like->hora_like = date('H:i:s');
+		   			$like->codigo_institucion = RegistroSesion::getInstitution();
 		   			$like->save();
 
 		   			// Gamification (Depending of resource)
-		   			$object = Like::getResourceLike($like->id_recurso, $like->codigo_recurso_modulo);
-		   			if(!is_null($object) && !is_null($object->gamification_class) && !is_null($object->resource)){
-			   			PuntoUsuario::gamification($object->gamification_class, Estado::getState('active'), $object->resource->codigo_usuario, $like->codigo_like);
-		   			}
+		   			// $object = Like::getResourceLike($like->id_recurso, $like->codigo_recurso_modulo);
+		   			// if(!is_null($object) && !is_null($object->gamification_class) && !is_null($object->resource)){
+			   		// 	PuntoUsuario::gamification($object->gamification_class, Estado::getState('active'), $object->resource->codigo_usuario, $like->codigo_like);
+		   			// }
 		   		}
 	   			// Prepare response
 				$response = Like::buildLike($like);
@@ -97,7 +98,7 @@ class LikeController extends Controller {
 				DB::commit();
 
 				// Get count likes
-				$response->contador_like = Like::contador($like->id_recurso, $like->codigo_recurso_modulo);
+				$response->contador_like = Like::contador($like);
 				return Response::json($response);
 			}catch(\Exception $e){
 			    DB::rollback();
@@ -135,15 +136,22 @@ class LikeController extends Controller {
 				$query->where('like.codigo_estado', Estado::getState('active'));
 		   		$like = $query->first();
 
-		   		$contador_like = Like::contador($id_recurso, $codigo_recurso_modulo);
+		   		$contador_like = 0;
 		   		if($like instanceof Like) {
 		   			$response = Like::buildLike($like);
-		   			$response->contador_like = $contador_like;
+		   			$response->contador_like = Like::contador($like);
 		   			$response->auth_like = true;
 		   			$response->success = true;
 
 		            return response()->json( $response );
+		   		}else {
+		   			$object = new \stdClass();
+		   			$object->codigo_recurso_modulo = $codigo_recurso_modulo;
+		   			$object->id_recurso = $id_recurso;
+		   			$object->codigo_institucion = RegistroSesion::getInstitution();
+		   			$contador_like = Like::contador($object);
 		   		}
+
             	return response()->json(['success' => true, 'auth_like' => false, 'contador_like' => $contador_like]);
 
             }catch(\Exception $e){
@@ -211,7 +219,7 @@ class LikeController extends Controller {
 					DB::rollback();
 				}
 
-				return Response::json(['success' => true, 'value_txt' => Lang::get('like.like'), 'contador_like' => Like::contador($like->id_recurso, $like->codigo_recurso_modulo)]);
+				return Response::json(['success' => true, 'value_txt' => Lang::get('like.like'), 'contador_like' => Like::contador($like)]);
 			}catch(\Exception $e){
 				DB::rollback();
 				Log::error($e->getMessage());
