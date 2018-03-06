@@ -61,7 +61,6 @@ app || (app = {});
                 if(  _.isUndefined(response) || _.isNull(response) || !response.length) {
                     e.preventDefault(); 
 
-                    console.log('PINTAR NOTICE')
                     var config = {
                         'wrapper': this.el,
                         'text': 'Debes validar este elemento para ingresar a nuestro sitio.',

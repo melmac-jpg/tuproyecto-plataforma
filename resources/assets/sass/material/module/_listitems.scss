@@ -189,16 +189,15 @@ $box-shadow-browse-item: $box-shadow-item !default;
 // reset list no bullet inset of no bullet list
 ul.no-bullet {
 	ul.no-bullet {
-		margin: {
-			left: 0;
-		}
+		list-style-type: none;
+		margin-left: 0;
 	}
 
-	// li {
-	// 	ul:not(.no-bullet) {
-	// 		list-style: initial;
-	// 	}
-	// }
+	> li {
+		ul {
+			list-style: initial;
+		}
+	}
 }
 
 // Style for list items inline

@@ -3,16 +3,25 @@ import laroute from '../helpers/laroute.js';
 import { CALL_API, fetchCreator, storeCreator, deleteCreator } from '../middleware/api';
 import createPaginator, { composables } from './paginator';
 import { TypedError, actionCreators as errorActions } from './error-message';
+import { namedContent } from '../helpers/redux-utils';
 import { dynamicRecipes as dynamicDiscussions } from './discussion';
+import { dynamicRecipes as dynamicLikes, dynamicRecipeLikes } from './like';
 import { getItem } from '@orange-marmalade/paginate-this';
 
-const initialState = {};
+const initialState = {
+    discussion: {},
+    like: {
+        recipes: {}
+    }
+};
 
 // set constant to define the list id name
 export const LIST_ID = 'recipeEntries';
 
 // get the pagination's bound action creators
 const pageActions = composables({ listId: LIST_ID });
+
+const dynamicName = (entry) => `_${namedContent(entry.codigoModulo)}`
 
 // ------------
 // action types
@@ -61,13 +70,27 @@ const unsubscribeChannel = (data={}, params = {}) => {
 // action creators
 // ---------------
 export const actionCreators = {
-    loadEntries: (pageInfo) => (dispatch, getState) => {
+    loadEntries: (pageInfo) => (dispatch) => {
         const promise = dispatch(pageActions.loadEntries(pageInfo));
 
         return promise.then(resp => {
             // create the discussion recipes reducer
             dynamicDiscussions(resp.data.items, {
-                updateCommentCounter: actionCreators.updateCommentCounter
+                dynamicName,
+                location: 'wall.discussion',
+                updateCounter: actionCreators.updateCommentCounter
+            });
+
+            // create the like recipes reducer
+            dynamicLikes(resp.data.items, {
+                dynamicName,
+                location: 'wall.like'
+            });
+
+            // // create the like paginator recipes reducer
+            dynamicRecipeLikes(resp.data.items, {
+                dynamicName,
+                location: 'wall.like.recipes'
             });
 
             return resp;
@@ -113,7 +136,21 @@ export const actionCreators = {
 
             // create the discussion recipes reducer
             dynamicDiscussions(data, {
-                updateCommentCounter: actionCreators.updateCommentCounter
+                dynamicName,
+                location: 'wall.discussion',
+                updateCounter: actionCreators.updateCommentCounter
+            });
+
+            // create the like recipes reducer
+            dynamicLikes(data, {
+                dynamicName,
+                location: 'wall.like'
+            });
+
+            // // create the like paginator recipes reducer
+            dynamicRecipeLikes(data, {
+                dynamicName,
+                location: 'wall.like.recipes'
             });
 
             return data;

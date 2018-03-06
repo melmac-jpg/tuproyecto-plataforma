@@ -73,7 +73,7 @@ class Discusion extends Model
 				->where('discucion_institucion.codigo_estado', '=', Estado::getState('active'));
       	});
 		$query->where('discucion.codigo_discucion', '=', $discussion);
-		$query->where('discucion_institucion.codigo_estado', '=', Estado::getState('active'));
+		// $query->where('discucion_institucion.codigo_estado', '=', Estado::getState('active'));
 		$query->where('discucion.codigo_estado', '=', Estado::getState('active'));
 		return $query->first();
    	}
@@ -287,6 +287,7 @@ class Discusion extends Model
 		$object->nickname_usuario = $discussion->nickname_usuario;
 
 		$object->nombre_usuario = $discussion->nombre_usuario;
+		$object->srcparams = TuProyecto::encryptSrcParams([$discussion->codigo_discucion, Recurso::getResource('discusion.gestion')]);
 		return $object;
    	}
 

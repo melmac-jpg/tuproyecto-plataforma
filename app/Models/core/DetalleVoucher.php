@@ -24,4 +24,12 @@ class DetalleVoucher extends Model{
 			->where('codigo_estado', '=',Estado::getState('active'))
 			->sum('saldo_detalle_voucher');
 	}
+
+	public static function getDetailVoucher()
+	{
+		$query = DetalleVoucher::query();
+		$query->select('saldo_detalle_voucher', DB::raw("(detalle_voucher.valor_detalle_voucher - detalle_voucher.saldo_detalle_voucher) as valor_total_acuerdos"));
+		$query->where('codigo_usuario', '=', Auth::user()->codigo_usuario);
+		return $query->first();
+	}
 }

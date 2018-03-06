@@ -135,7 +135,6 @@ class FormEvent extends Component {
 FormEvent.propTypes = {
     storeEntry: PropTypes.func.isRequired,
     channelUrl: PropTypes.string.isRequired,
-    ownerData: PropTypes.object.isRequired,
     history: PropTypes.object.isRequired,
     channels: PropTypes.arrayOf(
         PropTypes.object

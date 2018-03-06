@@ -6,20 +6,14 @@ import { render } from 'react-dom';
 import { BrowserRouter as Router } from 'react-router-dom';
 import { renderRoutes } from 'react-router-config';
 import routes from './routers/reactroutes';
-import Immutable from 'immutable';
-import { mapValues } from 'lodash';
+import { recipesToImmutable } from './helpers/redux-utils';
 
 import { Provider } from 'react-redux';
 import factoryStore from './stores/store';
 
 let preloadedState = window.__PRELOADED_STATE__;
 // rewrite pagination recipe reducers to set like immutable values
-preloadedState = mapValues(preloadedState, (obj, key) => {
-    if( key.indexOf('recipe') === 0 ) {
-        return Immutable.fromJS(obj);
-    }
-    return obj;
-});
+preloadedState = recipesToImmutable(preloadedState);
 
 // set environment variables of preloaded state
 if(preloadedState.session) {

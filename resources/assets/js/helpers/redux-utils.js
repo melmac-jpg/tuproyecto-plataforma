@@ -1,0 +1,111 @@
+// resources/assets/js/helpers/utils.js
+import Immutable from 'immutable';
+import { mapValues } from 'lodash';
+import { getModule, getResource } from './states';
+import { attachReducers } from '../stores/store';
+import { combineReducers } from 'redux';
+
+const locationMap = {};
+
+export function defaultLocator(listId) {
+    return state => state[listId];
+}
+
+/**
+ * @param {String} action type
+ * @param {String} id
+ * @return {String} action type built
+ */
+export function buildActionType(t, id) {
+    return `${t}_${id}`;
+}
+
+/**
+ * @params {Object} preState
+ * @return {Object}
+ */
+export function recipesToImmutable(preState) {
+    return mapValues(preState, (obj, key) => {
+        if( key.indexOf('recipe') === 0 ) {
+            return Immutable.fromJS(obj);
+        }
+        return obj;
+    });
+}
+
+/**
+ * name content
+ * @param {Number} modType
+ * @param {Boolean} isResource
+ * @return {String}
+ */
+export function namedContent(modType, isResource) {
+    const mod = {
+        [getModule('blog')]: 'Article',
+        [getModule('wall')]: 'Wall',
+        [getModule('forum')]: 'Forum',
+        [getModule('calendar')]: 'Event'
+    };
+
+    const rsc = {
+        [getResource('discusion.gestion')]: 'Discussion',
+        [getResource('discusion.comentario')]: 'DiscussionComment'
+    };
+
+    if(!isResource) {
+        return mod[modType];
+    }else {
+        return rsc[modType];
+    }
+
+};
+
+function versioningLocation(location) {
+    if( ({}).hasOwnProperty.call(locationMap, location) && locationMap[location] > 0 ) {
+        locationMap[location] = locationMap[location] + 1;
+    }else {
+        locationMap[location] = 1;
+    }
+}
+/**
+ * function compose to build a dynamic reducer
+ * @param { Object } options
+ * @return {Function} to be pass those parameters entries{Array|Object}, options ({ location, updateCounter, dynamicName })
+ */
+export function composeDynamicReducers({ nameReducer, createReducer, location }) {
+    return (entries, options={}) => {
+        const _entries = Array.isArray(entries) ? entries : [entries];
+        let attachDynamics = {};
+
+        const settings = {
+            location,
+            updateCounter: () => {},
+            ...options
+        };
+        const currentLocation = `${settings.location}${locationMap[settings.location] || ''}`;
+
+        _entries.forEach(entry => {
+            const prefixName = typeof nameReducer === 'function' ? nameReducer(entry) : (nameReducer || '');
+            const sufixName = typeof options.dynamicName === 'function' ? options.dynamicName(entry) : (options.dynamicName || '');
+
+            const dynamicName = `${prefixName}${sufixName}`;
+
+            if(
+                typeof dynamicName === 'string' &&
+                typeof createReducer === 'function'
+            ) {
+                attachDynamics[dynamicName] = createReducer(entry, {
+                    ...settings,
+                    dynamicName,
+                    location: currentLocation
+                });
+            }
+        });
+
+        // attach recipes to store root reducer
+        if( Object.keys(attachDynamics).length ) {
+            versioningLocation(settings.location);
+            attachReducers({ [currentLocation]: combineReducers(attachDynamics) });
+        }
+    }
+}

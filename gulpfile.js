@@ -877,7 +877,7 @@ elixir(function (mix) {
 	}
 	// bundle application with browserify
 	if(!onlyLanding && !copiying && !runRealtime) {
-		mix.browserify('/js/app-client.js', elixir.config.publicPath +'/js/bundle.js', elixir.config.assetsPath );
+		mix.browserify('/js/app-client.js', elixir.config.publicPath +'/js/bundle.js', elixir.config.assetsPath);
 		mix.browserify('/js/components/main.js', elixir.config.publicPath +'/js/component.js', elixir.config.assetsPath);
 	}
 
