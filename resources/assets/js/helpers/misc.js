@@ -1055,6 +1055,58 @@
         }
 
         /**
+         * Show notice box
+         * @param Object options
+         */
+        , showNoticeBox: function ( options ) {
+
+                options || (options = {});
+
+                var defaults = {
+                    'text': '',
+                    'wrapper': 'body',
+                    'type': '',
+                    'close': true,
+                    'closeTime': 0,
+                    'speedOpen': 'slow',
+                    'speedClose': 'slow'
+                }, settings = {};
+
+                settings = $.extend({}, defaults, options);
+
+                var $noticeBox = $( '<div>' ),
+                    contentHtml = '<i class="fa icon-alert"></i><span>'+ settings.text +'</span>';
+
+                $noticeBox.attr( {'class': 'notice-box-tp', 'tabindex':0, 'data-alert':''} )
+                        .css({ 'display': 'none' })
+                        .addClass( settings.type );
+
+                if( settings.close ) contentHtml += '<a href="#" class="close">&times;</a>';
+
+                $noticeBox.html(contentHtml);
+
+                console.log(' -> ', settings.wrapper, $(settings.wrapper).find('.notice-box-tp'));
+
+                //comprobar si ya existe la alerta en el elemento wrapper
+                if( $(settings.wrapper).find('.notice-box-tp').length ){
+                    $noticeBox = $(settings.wrapper).find('.notice-box-tp');
+                    $noticeBox.find( '> span' ).html(settings.text)
+                        .end()
+                        .addClass(settings.type)
+                        .slideDown(settings.speedOpen);
+                } else{
+                    $(settings.wrapper).prepend($noticeBox);
+                    $noticeBox.slideDown(settings.speedOpen);
+                }
+
+                if( settings.closeTime > 0 && $.isNumeric(settings.closeTime) ){
+                    $noticeBox.delay(settings.closeTime).slideUp(settings.speedClose);
+                }
+
+                $noticeBox.foundation('alert', 'reflow');
+        }
+
+        /**
         * Anchor with animation
         * @param Object options
         */

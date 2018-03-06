@@ -16,6 +16,7 @@
 	"cookie": {
 		"secret": "TuProyecto"
 	},
+	"recaptchaSiteKey": "6Lct-UkUAAAAAKbVBgsaq4qXMmFC_WkkANNdrqxN",
 	"secure": false,
 	"loginsecure": false,
 	"key": "",

@@ -364,7 +364,6 @@ class Muro extends Model {
 
 		$object->contador_comentario = $post->contador_comentario;
 		$object->contador_like = $post->contador_like;
-		// $object->owner = Auth::user()->codigo_usuario == $post->owner ? true : false;
 
 		$object->url_profile = $post->usuario->getProfileUrl();
 		// Secure srcparams

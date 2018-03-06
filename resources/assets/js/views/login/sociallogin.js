@@ -11,11 +11,12 @@ app || (app = {});
 
     app.SocialLoginView = Backbone.View.extend({
 
-        el: '.social-login',
+        el: '#login-section',
         events:{
             'click .login_facebook': 'onLoginFacebook',
             'click .login_linkedin': 'onLoginLinkedin',
-            'click .login_twitter': 'onLoginTwitter'
+            'click .login_twitter': 'onLoginTwitter',
+            'submit #form-login-email': 'onLogin'
         },
 
         /**
@@ -30,6 +31,13 @@ app || (app = {});
                 'speedClose': 500
             };
 
+            // Google recaptcha
+            if( this.$('.widget-recaptcha').length ) {
+                this.widgetGRecaptcha = grecaptcha.render(this.$('.widget-recaptcha')[0], {
+                    'sitekey' : '6Lct-UkUAAAAAKbVBgsaq4qXMmFC_WkkANNdrqxN'
+                });
+            }
+
             // Listener events
             this.listenTo(this.model, 'request', this.loadSpinner);
             this.listenTo(this.model, 'sync', this.responseServer);
@@ -39,8 +47,29 @@ app || (app = {});
         /*
         * Render View Element
         */
-        render: function(){
+        render: function() {
             //
+        },
+
+        /*  
+        * Event onLogin
+        */
+        onLogin: function(e) {            
+            // Google recaptcha
+            if( this.$('.widget-recaptcha').length ) {
+                var response = grecaptcha.getResponse(this.widgetGRecaptcha);
+                if(  _.isUndefined(response) || _.isNull(response) || !response.length) {
+                    e.preventDefault(); 
+
+                    console.log('PINTAR NOTICE')
+                    var config = {
+                        'wrapper': this.el,
+                        'text': 'Debes validar este elemento para ingresar a nuestro sitio.',
+                        'type': 'alert'
+                    };
+                    window.Misc.showNoticeBox( config );
+                }
+            }
         },
 
         /**
@@ -50,7 +79,6 @@ app || (app = {});
             var $checkTerms = null;
 
             $checkTerms = $(this.el).parents('.wrapper-signin').find('#aceptacion_terminos, #aceptacion_terminos_login');
-
             if( $checkTerms.is(":checkbox") ) {
                 if( !$checkTerms.is(':checked') ) {
                     $checkTerms.attr('data-invalid', '').parent().addClass('error');
