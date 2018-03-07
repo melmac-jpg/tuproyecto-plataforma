@@ -35,7 +35,7 @@ const renderPreload = (count) => {
             preload={ loadSVGItemAnimation }
             image={ thumbs.preloadItem() }
             width='100%'
-            height='auto'
+            height='100%'
         />
     ))
 }

@@ -77,7 +77,7 @@ const Publishing = ({ match, location, history, ownerData, channels, passPrivaci
                     null
                 }
                 { isModal ?
-                    <Route path={`${match.url}/create/:formPublish`} render={props => (
+                    <Route path={`${match.url}/(create|edit)/:formPublish`} render={props => (
                         <SwitchForm onClose={handleBack} channelUrl={match.params.channel} style={styles.choosingBox} {...props} />
                     )} />
                     :
@@ -85,7 +85,16 @@ const Publishing = ({ match, location, history, ownerData, channels, passPrivaci
                 }
                 { isModal ?
                     <Route path={`${match.url}/create`} render={props => (
-                        <ChoosePublishing onClose={handleBack} style={styles.choosingBox} {...props} />
+                        props.history.action === 'PUSH' ?
+                            <ChoosePublishing onClose={handleBack} style={styles.choosingBox} {...props} />
+                            :
+                            <Redirect to={{
+                                pathname: `${match.url}`,
+                                state: {
+                                    channel: currentChannel ? currentChannel.urlCanal : '',
+                                    codChannel: currentChannel ? currentChannel.codigoCanal : ''
+                                }
+                            }} />
                     )} />
                     :
                     null

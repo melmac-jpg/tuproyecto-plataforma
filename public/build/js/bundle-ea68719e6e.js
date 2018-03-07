@@ -127745,7 +127745,7 @@ var renderPreload = function renderPreload(count) {
             preload: _initApp.loadSVGItemAnimation,
             image: _states.thumbs.preloadItem(),
             width: '100%',
-            height: 'auto'
+            height: '100%'
         });
     });
 };
@@ -128352,7 +128352,7 @@ var renderPreload = function renderPreload(count) {
             preload: _initApp.loadSVGItemAnimation,
             image: _states.thumbs.preloadItem(),
             width: '100%',
-            height: 'auto'
+            height: '100%'
         });
     });
 };
@@ -131291,6 +131291,8 @@ var _reactRedux = require('react-redux');
 
 var _redux = require('redux');
 
+var _reactRouterDom = require('react-router-dom');
+
 var _paginateThis = require('@orange-marmalade/paginate-this');
 
 var _wall = require('../../stores/wall');
@@ -131458,7 +131460,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch) {
 exports.default = (0, _reactRedux.connect)(mapStateToProps, mapDispatchToProps)(EntryActions);
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../../init-app":572,"../../stores/wall":597,"../confirm-window":508,"@orange-marmalade/paginate-this":33,"prop-types":252,"react":470,"react-redux":406,"redux":484}],551:[function(require,module,exports){
+},{"../../init-app":572,"../../stores/wall":597,"../confirm-window":508,"@orange-marmalade/paginate-this":33,"prop-types":252,"react":470,"react-redux":406,"react-router-dom":426,"redux":484}],551:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -133583,11 +133585,17 @@ var Publishing = function Publishing(_ref2) {
                         codChannel: currentChannel ? currentChannel.codigoCanal : ''
                     }
                 } }) : null,
-            isModal ? _react2.default.createElement(_reactRouterDom.Route, { path: match.url + '/create/:formPublish', render: function render(props) {
+            isModal ? _react2.default.createElement(_reactRouterDom.Route, { path: match.url + '/(create|edit)/:formPublish', render: function render(props) {
                     return _react2.default.createElement(SwitchForm, _extends({ onClose: handleBack, channelUrl: match.params.channel, style: styles.choosingBox }, props));
                 } }) : null,
             isModal ? _react2.default.createElement(_reactRouterDom.Route, { path: match.url + '/create', render: function render(props) {
-                    return _react2.default.createElement(_choosePublishing2.default, _extends({ onClose: handleBack, style: styles.choosingBox }, props));
+                    return props.history.action === 'PUSH' ? _react2.default.createElement(_choosePublishing2.default, _extends({ onClose: handleBack, style: styles.choosingBox }, props)) : _react2.default.createElement(_reactRouterDom.Redirect, { to: {
+                            pathname: '' + match.url,
+                            state: {
+                                channel: currentChannel ? currentChannel.urlCanal : '',
+                                codChannel: currentChannel ? currentChannel.codigoCanal : ''
+                            }
+                        } });
                 } }) : null,
             !passPrivacity ? _react2.default.createElement(_reactRouterDom.Route, { path: '' + match.url, component: _formSubscribeChannel2.default }) : null,
             passPrivacity ? _react2.default.createElement(_reactRouterDom.Route, { path: '' + match.url, render: function render(props) {
