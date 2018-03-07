@@ -25,7 +25,8 @@
                 'closed': 16,
                 'rejected': 25,
                 'returned': 26,
-                'finalized': 29
+                'finalized': 29,
+                'to_finalize': 30
             },
 
             getModule: function (module) {

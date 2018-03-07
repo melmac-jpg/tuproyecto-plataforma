@@ -135035,7 +135035,8 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
                 'closed': 16,
                 'rejected': 25,
                 'returned': 26,
-                'finalized': 29
+                'finalized': 29,
+                'to_finalize': 30
             },
 
             getModule: function getModule(module) {

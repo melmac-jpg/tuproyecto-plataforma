@@ -1421,14 +1421,14 @@
 
 		<div class="row">
 			<div class="tablet-6 columns input-field">
-				<label for="fecha_nacimiento_usuario">Fecha constitución</label>
-				<input type="text" name="fecha_nacimiento_usuario" id="fecha_nacimiento_usuario" class="dateafterpk validate" required>
+				<label for="fecha_nacimiento_usuario">Fecha de inicio de operación</label>
+				<input type="text" name="fecha_nacimiento_usuario" id="fecha_nacimiento_usuario" value="<%- fecha_nacimiento_usuario %>" class="dateafterpk validate" required>
 			</div>
 			<div class="tablet-6 columns input-field">
 				<select name="codigo_sector_interes" id="codigo_sector_interes" class="choice-select browser-default" data-placeholder="Seleccione actividad económica" placeholder="Seleccione actividad económica" required>
 					<option value=""></option>
 					@foreach( App\SectorInteres::getInterests() as $interest)
-						<option value="{{ $interest->codigo_sector_interes }}">{{ $interest->codigo_sector_interes.' - '.$interest->nombre_sector_interes }}</option>
+						<option value="{{ $interest->codigo_sector_interes }}" <%- typeof(codigo_sector_interes) !== 'undefined' ? codigo_sector_interes == {{ $interest->codigo_sector_interes }} ? 'selected' : '' : '' %>>{{ $interest->codigo_sector_interes.' - '.$interest->nombre_sector_interes }}</option>
 					@endforeach
 				</select>
 				<label for="codigo_sector_interes">Actividad económica (CIIU)</label>
@@ -1440,7 +1440,7 @@
 				<select name="codigo_tipo_sociedad" id="codigo_tipo_sociedad" class="choice-select browser-default" data-placeholder="Seleccione tipo sociedad" placeholder="Seleccione tipo sociedad" required>
 					<option value=""></option>
 					@foreach( App\TipoSociedad::typeSociety() as $typesocie)
-						<option value="{{ $typesocie->codigo_tipo_sociedad }}">{{ $typesocie->nombre_tipo_sociedad }}</option>
+						<option value="{{ $typesocie->codigo_tipo_sociedad }}" <%- typeof(codigo_tipo_sociedad) !== 'undefined' ? codigo_tipo_sociedad == {{ $typesocie->codigo_tipo_sociedad }} ? 'selected' : '' : '' %>>{{ $typesocie->nombre_tipo_sociedad }}</option>
 					@endforeach
 				</select>
 				<label for="codigo_tipo_sociedad">Tipo sociedad</label>
@@ -1449,7 +1449,7 @@
 				<select name="cubrimiento_entidad" id="cubrimiento_entidad" class="choice-select browser-default" data-placeholder="Seleccione cubrimiento" placeholder="Seleccione cubrimiento" required>
 					<option value=""></option>
 					@foreach( App\Entidad::$cover as $key => $value)
-						<option value="{{ $key }}">{{ $value }}</option>
+						<option value="{{ $key }}" <%- typeof(cubrimiento_entidad) !== 'undefined' ? cubrimiento_entidad == {{ $key }} ? 'selected' : '' : '' %>>{{ $value }}</option>
 					@endforeach
 				</select>
 				<label for="cubrimiento_entidad">Cubrimiento</label>
@@ -1459,11 +1459,11 @@
 		<div class="row">
 			<div class="tablet-6 columns input-field">
 				<label for="start-event">Página web</label>
-				<input type="text" name="pagina_web_usuario" id="pagina_web_usuario" class="validate">
+				<input type="text" name="pagina_web_usuario" id="pagina_web_usuario" value="<%- pagina_web_usuario %>" class="validate">
 			</div>
 			<div class="tablet-6 columns input-field">
 				<div>
-					<input type="text" name="telefono_usuario" id="telefono_usuario" class="phone-mask-co validate">
+					<input type="text" name="telefono_usuario" id="telefono_usuario" value="<%- telefono_usuario %>" class="phone-mask-co validate">
 				</div>
 				<label class="active" for="telefono_usuario">Teléfono empresa</label>
 			</div>
@@ -1502,8 +1502,8 @@
 
 		<div class="row">
 			<div class="tablet-6 columns input-field">
-				<select id="codigo_categoria_proyecto" name="codigo_categoria_proyecto" class="" data-placeholder="{{ transtp('entities.project.placeholder.industry') }}" placeholder="{{ transtp('entities.project.placeholder.industry') }}" required>
-					<option value="" disabled selected>{{ transtp('entities.project.placeholder.industry') }}</option>
+				<select id="codigo_categoria_proyecto" name="codigo_categoria_proyecto" class="" data-placeholder="{{ transtp('entities.company.placeholder.industry') }}" placeholder="{{ transtp('entities.company.placeholder.industry') }}" required>
+					<option value="" disabled selected>{{ transtp('entities.company.placeholder.industry') }}</option>
 					@foreach( App\CategoriaProyecto::getCategoriesList() as $value )
 						<option value="{{ $value->key }}" <%- codigo_categoria_proyecto == '{{ $value->key }}' ? 'selected' : ''%> >{{ $value->value }}</option>
 					@endforeach
