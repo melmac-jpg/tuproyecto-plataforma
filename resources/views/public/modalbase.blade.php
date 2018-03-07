@@ -9,7 +9,7 @@
 	</div>
 	{{-- Footer modal --}}
 	<div class="footer-modal hidesoft"></div>
-	<a class="close content-close close-reveal-modal">&#215;</a>
+	<a class="close close-reveal-modal">&#215;</a>
 </div>
 
 <div id="modal-base-material" class="reveal-modal-main xsmall clearfix" data-reveal>
@@ -23,7 +23,7 @@
 	</div>
 	{{-- Footer modal --}}
 	<div class="footer-modal hidesoft"></div>
-	<a class="close content-close close-reveal-modal">&#215;</a>
+	<a class="close close-reveal-modal">&#215;</a>
 </div>
 
 {{-- Modal base Message Contact --}}
@@ -38,7 +38,7 @@
 	</div>
 	{{-- Footer modal --}}
 	<div class="footer-modal hidesoft"></div>
-	<a class="close content-close close-reveal-modal">&#215;</a>
+	<a class="close close-reveal-modal">&#215;</a>
 </div>
 
 {{-- Modal base confirm --}}
@@ -116,7 +116,7 @@
 			</div>
 		{!! Form::close() !!}
 	</div>
-	<a class="close content-close close-reveal-modal">&#215;</a>
+	<a class="close close-reveal-modal">&#215;</a>
 </div>
 
 {{-- Modal to confirm schedule event for adviser --}}
@@ -139,7 +139,7 @@
 			@include ('auth.loginform')
 		</div>
 	</div>
-	<a class="close content-close close-reveal-modal">&#215;</a>
+	<a class="close close-reveal-modal">&#215;</a>
 </div>
 
 {{-- terms policy templates  --}}
@@ -200,7 +200,7 @@
 			</div>
 		</div>
 	{!! Form::close() !!}
-	<a class="close content-close close-reveal-modal">&#215;</a>
+	<a class="close close-reveal-modal">&#215;</a>
 </div>
 
 {{-- Modal base project image --}}
@@ -255,7 +255,7 @@
 			</div>
 		</div>
 	{!! Form::close() !!}
-	<a class="close content-close close-reveal-modal">&#215;</a>
+	<a class="close close-reveal-modal">&#215;</a>
 </div>
 
 {{-- Modal crop image gallery --}}
@@ -310,5 +310,5 @@
 			</div>
 		</div>
 	{!! Form::close() !!}
-	<a class="close content-close close-reveal-modal">&#215;</a>
+	<a class="close close-reveal-modal">&#215;</a>
 </div>

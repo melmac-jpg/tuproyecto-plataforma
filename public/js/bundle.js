@@ -125695,7 +125695,7 @@ var BaseModal = function (_Component) {
                 ),
                 !noClose && _react2.default.createElement(
                     'a',
-                    { className: 'close content-close close-reveal-modal' },
+                    { className: 'close close-reveal-modal' },
                     '\xD7'
                 )
             );
