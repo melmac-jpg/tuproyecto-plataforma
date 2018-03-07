@@ -261,7 +261,8 @@
                 'closed': 16,
                 'rejected': 25,
                 'returned': 26,
-                'finalized': 29
+                'finalized': 29,
+                'to_finalize': 30
             },
 
             getModule: function (module) {
@@ -4650,6 +4651,8 @@ app || (app = {});
 			'nombre_pais': '',
 			'codigo_privacidad_contenido': 0,
 			'imagen_usuario': '',
+            'telefono_usuario': '',
+            'fecha_nacimiento_usuario': '',
 			'tags': null,
 			'video_entidad': null,
 			'facebook_usuario': null,
@@ -29617,6 +29620,12 @@ app || (app = {});
 			if( typeof window.initComponent.select2Trigger == 'function' && _.has($.fn, 'select2') )
 				window.initComponent.select2Trigger();
 
+            if( typeof window.initComponent.configInputMask == 'function' && _.has($.fn, 'inputmask') )
+				window.initComponent.configInputMask();
+
+			if( typeof window.initComponent.datepickerTrigger == 'function' && _.has($.fn, 'datetimepicker') )
+				window.initComponent.datepickerTrigger();
+
 			if( typeof window.initComponent.initConfigForm == 'function' )
 				window.initComponent.initConfigForm();
 		},
@@ -46250,6 +46259,7 @@ app || (app = {});
 			e.preventDefault();
 
 			var data = window.Misc.formToJson( e.target );
+            data.codigo_compra = this.model.get('codigo_compra');
 			data.referee = this.parameters.tab;
 
 			this.evaluationPurchaseModel.save( data, {patch: true, wait:true} );
@@ -54332,8 +54342,6 @@ app || (app = {});
 			_.extend(data, this.parameters.params);
 
 			this.model.save(data, {patch:true, wait:true, success: function (model, resp, opts) {
-
-				console.log(model, resp);
 
 				if( !resp.success )
 					return;

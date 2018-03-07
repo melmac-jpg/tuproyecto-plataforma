@@ -74,19 +74,19 @@ class ProyectoController extends Controller {
 					// Validate unique nickname
 					$usernickname= Usuario::validateNinckname(str_slug(str_limit($username, 16), ""));
 	        		$user->nickname_usuario = $usernickname;
-	        		if(Input::has('identificacion_usuario') && Input::get('identificacion_usuario')!=0){
+	        		if( Input::has('identificacion_usuario') && Input::get('identificacion_usuario') != '' ){
 	        			$user->identificacion_usuario = Input::get('identificacion_usuario');
 	        		}
 
-					if( Input::has('pagina_web_usuario') && Input::get('pagina_web_usuario') != 0 ){
+					if( Input::has('pagina_web_usuario') && Input::get('pagina_web_usuario') != '' ){
 						$user->pagina_web_usuario = Input::get('pagina_web_usuario');
 					}
 
-					if(Input::has('telefono_usuario') && Input::get('telefono_usuario') != 0 ){
+					if( Input::has('telefono_usuario') && Input::get('telefono_usuario') != '' ){
 						$user->telefono_usuario = Input::get('telefono_usuario');
 					}
 
-		   			if(Input::has('fecha_nacimiento_usuario') && Input::get('fecha_nacimiento_usuario')!=0){
+		   			if( Input::has('fecha_nacimiento_usuario') && Input::get('fecha_nacimiento_usuario') != '' ){
 	        			$user->fecha_nacimiento_usuario = Input::get('fecha_nacimiento_usuario');
 	        		}
 

@@ -124364,12 +124364,12 @@ module.exports={
 	"NODE_ENV": "development",
 	"TEST": true,
 	"port": 3001,
-	"host": "http://tuproyecto.com",
+	"host": "http://localhost",
 	"db": {
 		"name": "tuproyecto",
 		"host": "localhost",
-		"username": "tuproyecto",
-		"password": "mongoTupr0y3ct0"
+		"username": "",
+		"password": ""
 	},
 	"session": {
 		"secret": "TuProyecto",
@@ -125692,7 +125692,7 @@ var BaseModal = function (_Component) {
                 ),
                 !noClose && _react2.default.createElement(
                     'a',
-                    { className: 'close content-close close-reveal-modal' },
+                    { className: 'close close-reveal-modal' },
                     '\xD7'
                 )
             );
@@ -127742,7 +127742,7 @@ var renderPreload = function renderPreload(count) {
             preload: _initApp.loadSVGItemAnimation,
             image: _states.thumbs.preloadItem(),
             width: '100%',
-            height: 'auto'
+            height: '100%'
         });
     });
 };
@@ -128349,7 +128349,7 @@ var renderPreload = function renderPreload(count) {
             preload: _initApp.loadSVGItemAnimation,
             image: _states.thumbs.preloadItem(),
             width: '100%',
-            height: 'auto'
+            height: '100%'
         });
     });
 };
@@ -131288,6 +131288,8 @@ var _reactRedux = require('react-redux');
 
 var _redux = require('redux');
 
+var _reactRouterDom = require('react-router-dom');
+
 var _paginateThis = require('@orange-marmalade/paginate-this');
 
 var _wall = require('../../stores/wall');
@@ -131455,7 +131457,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch) {
 exports.default = (0, _reactRedux.connect)(mapStateToProps, mapDispatchToProps)(EntryActions);
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../../init-app":574,"../../stores/wall":599,"../confirm-window":510,"@orange-marmalade/paginate-this":33,"prop-types":247,"react":467,"react-redux":401,"redux":481}],553:[function(require,module,exports){
+},{"../../init-app":574,"../../stores/wall":599,"../confirm-window":510,"@orange-marmalade/paginate-this":33,"prop-types":247,"react":467,"react-redux":401,"react-router-dom":421,"redux":481}],553:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -133580,11 +133582,17 @@ var Publishing = function Publishing(_ref2) {
                         codChannel: currentChannel ? currentChannel.codigoCanal : ''
                     }
                 } }) : null,
-            isModal ? _react2.default.createElement(_reactRouterDom.Route, { path: match.url + '/create/:formPublish', render: function render(props) {
+            isModal ? _react2.default.createElement(_reactRouterDom.Route, { path: match.url + '/(create|edit)/:formPublish', render: function render(props) {
                     return _react2.default.createElement(SwitchForm, _extends({ onClose: handleBack, channelUrl: match.params.channel, style: styles.choosingBox }, props));
                 } }) : null,
             isModal ? _react2.default.createElement(_reactRouterDom.Route, { path: match.url + '/create', render: function render(props) {
-                    return _react2.default.createElement(_choosePublishing2.default, _extends({ onClose: handleBack, style: styles.choosingBox }, props));
+                    return props.history.action === 'PUSH' ? _react2.default.createElement(_choosePublishing2.default, _extends({ onClose: handleBack, style: styles.choosingBox }, props)) : _react2.default.createElement(_reactRouterDom.Redirect, { to: {
+                            pathname: '' + match.url,
+                            state: {
+                                channel: currentChannel ? currentChannel.urlCanal : '',
+                                codChannel: currentChannel ? currentChannel.codigoCanal : ''
+                            }
+                        } });
                 } }) : null,
             !passPrivacity ? _react2.default.createElement(_reactRouterDom.Route, { path: '' + match.url, component: _formSubscribeChannel2.default }) : null,
             passPrivacity ? _react2.default.createElement(_reactRouterDom.Route, { path: '' + match.url, render: function render(props) {
@@ -135952,7 +135960,8 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
                 'closed': 16,
                 'rejected': 25,
                 'returned': 26,
-                'finalized': 29
+                'finalized': 29,
+                'to_finalize': 30
             },
 
             getModule: function getModule(module) {

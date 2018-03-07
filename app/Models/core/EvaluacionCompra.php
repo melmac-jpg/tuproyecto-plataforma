@@ -31,7 +31,7 @@ class EvaluacionCompra extends BaseModel
         $rules = array(
         	'codigo_compra' => 'required',
             'cometario_evaluacion_compra' => 'string',
-            'tipo_comentario_evaluacion' => 'integer|min:1|max:3'
+            'tipo_comentario_evaluacion' => 'integer|min:1'
        	);
 
      	$validator = Validator::make($data, $rules);

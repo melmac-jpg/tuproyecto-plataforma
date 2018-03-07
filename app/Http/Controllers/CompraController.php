@@ -169,7 +169,7 @@ class CompraController extends Controller
 				if($purchase->codigo_estado == Estado::getState('confirm')){
 					$purchase->codigo_estado = Estado::getState('confirmed');
 					$purchase->save();
-					$purchase->state_purchase = 'confirmed';
+					$response->state_purchase = 'confirmed';
 				}
 
 				$response->acuerdos_adjuntos = [];
@@ -264,9 +264,24 @@ class CompraController extends Controller
 
 					case 'confirmed':
 						$agreement = AcuerdoCompra::where('codigo_compra', $purchase->codigo_compra)->first();
+						// Institution
+						$institution = Institucion::find(RegistroSesion::getInstitution());
 						if($purchase->seg_codigo_usuario == Auth::user()->codigo_usuario){
-							// Institution
-							$institution = Institucion::find(RegistroSesion::getInstitution());
+							// Other actions institution
+							switch (RegistroSesion::getInstitution()) {
+								case Institucion::getInstitution('innpulsa'):
+								$message = transtp('marketplace.agreement.deriverable');
+								Innpulsa::sendEmailDeliverables($purchaser, $sellerUser, $purchase, $product, $institution);
+
+								break;
+							}
+							$state_purchase = 'confirmed';
+						}
+
+						if($purchase->codigo_usuario == Auth::user()->codigo_usuario){
+							$agreement->codigo_estado = Estado::getState('to_finalize');
+							$agreement->save();
+
 							$assignmentMembers = AsignacionMarketplace::getAssignmentsMember($agreement->codigo_acuerdo_compra);
 							// Other actions institution
 							switch (RegistroSesion::getInstitution()) {
@@ -276,12 +291,7 @@ class CompraController extends Controller
 
 								break;
 							}
-							$state_purchase = 'confirmed';
-						}
 
-						if($purchase->codigo_usuario == Auth::user()->codigo_usuario){
-							$agreement->codigo_estado = Estado::getState('finalized');
-							$agreement->save();
 							$state_purchase = 'finalized';
 						}
 					break;
