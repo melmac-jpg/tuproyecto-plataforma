@@ -10,5 +10,6 @@ export { default as event, recipeShallowEvents } from './event';
 export { recipeShallowCourse } from './course';
 export { default as forum, recipeShallowForums } from './forum';
 export { default as channel } from './channel';
-export { reducer as discussion } from './discussion';
-export { reducer as discussionComment } from './discussion-comment';
+export { default as discussion } from './discussion';
+export { default as discussionComment } from './discussion-comment';
+export { default as like } from './like';

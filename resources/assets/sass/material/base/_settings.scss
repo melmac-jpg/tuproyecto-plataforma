@@ -454,7 +454,7 @@ $button-margin-bottom: rem-calc(10);
 // We use these to control button text styles.
 $button-font-family: $font-family-sanfrancisco;
 $button-font-color: $white;
-$button-font-color-alt: $monsoon;
+$button-font-color-alt: $oil;
 $button-font-xtny: rem-calc(11);
 $button-font-tny: rem-calc(11);
 $button-font-xsml: rem-calc(13);
@@ -1135,15 +1135,15 @@ $panel-font-color: inherit;// $body-font-color;
 $reveal-position-top: rem-calc(100);
 $reveal-default-width: 60%;//80%;
 // $reveal-max-width: $row-width;
-// $reveal-modal-padding: rem-calc(20);
+$reveal-modal-padding: rem-calc(15 20);
 $reveal-box-shadow: 0 7px 15px rgba($black,.4);
 
 // We use these to style the reveal close button
-$reveal-close-font-size: rem-calc(35);
-$reveal-close-top: 0;//rem-calc(8);
+$reveal-close-font-size: rem-calc(30);
+$reveal-close-top: rem-calc(12);
 // $reveal-close-side: rem-calc(11);
 // $reveal-close-color: $base;
-$reveal-close-weight: 100;
+$reveal-close-weight: 300;
 
 // We use this to set the default radius used throughout the core.
 // $reveal-radius: $global-radius;

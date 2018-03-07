@@ -100,7 +100,7 @@ class AlertBox extends Component {
             >
                 <i className="icon-alert"></i>
                 { isObject(this.state.message) ?
-                    errorItems(this.state.message)
+                    <span>{errorItems(this.state.message)}</span>
                     :
                     <span dangerouslySetInnerHTML={{ __html: this.state.message }} />
                 }

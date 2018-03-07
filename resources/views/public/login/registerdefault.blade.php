@@ -81,11 +81,13 @@
 						<div class="small-12 columns">
 							<div data-alert class="notice-box-tp alert">
 								<i class="icon-alert"></i>
-								<ul>
-									@foreach ($errors->all() as $error)
-										<li>{!! $error !!}</li>
-									@endforeach
-								</ul>
+								<span>
+									<ul>
+										@foreach ($errors->all() as $error)
+											<li>{!! $error !!}</li>
+										@endforeach
+									</ul>
+								</span>
 							</div>
 						</div>
 					</div>

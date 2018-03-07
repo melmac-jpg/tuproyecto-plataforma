@@ -73,7 +73,7 @@ class UsuarioController extends Controller {
 		if ($user->isValid($data)) {
 			// Advanced data validation
 			$validator = Validator::make(Input::all(), [
-				'password' => 'required|alpha_num|min:8|confirmed'
+				'password' => 'required|min:4|confirmed|regex:[^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[$¡!#])([A-Za-z\d$¡!#]){0,128}$]'
 			]);
 
 			if($validator->fails()) {

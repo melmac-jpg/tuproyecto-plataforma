@@ -5,9 +5,11 @@ import { connect } from 'react-redux';
 import { decorators } from '@orange-marmalade/paginate-this';
 import Misc from '../../helpers/misc';
 import { getModule } from '../../helpers/states';
-import { namedDiscussion, LIST_ID as listIdDiscussion } from '../../stores/discussion';
+import { namedContent } from '../../helpers/redux-utils';
+import { LIST_ID as listIdDiscussion } from '../../stores/discussion';
+import { RECIPE_ID as recipeIdLike, LIST_ID as listIdLike } from '../../stores/like';
 
-// app componenets
+// app components
 import UserEntryTop from './user-entry-top';
 import PostEntry from './post-entry';
 import EventEntry from './event-entry';
@@ -16,6 +18,7 @@ import ForumEntry from './forum-entry';
 import DiscussionList from '../discussion/discussion-list';
 import EntryActions from './entry-actions';
 import SpinnerLoader from '../spinner-loader';
+import Like from '../like/like';
 
 // render entry type
 const renderEntry = (props) => {
@@ -68,7 +71,9 @@ class Entry extends Component {
 
     render() {
         const { record, itemId, ownerData, updating, removing } = this.props;
-        const listIdDiscussionNamed = `${listIdDiscussion}_${namedDiscussion(record.codigoModulo)}_${record.codigoRecursoModulo}`;
+        const listIdDiscussionNamed = `${listIdDiscussion}_${record.cod}_${namedContent(record.codigoModulo)}`;
+        const recipeIdLikeNamed = `${recipeIdLike}_${record.cod}_${namedContent(record.codigoModulo)}`;
+        const listIdLikeNamed = `${listIdLike}_${record.cod}_${namedContent(record.codigoModulo)}`;
         const passData = {
             content_type: record.codigoModulo,
             content_cod: record.codigoRecursoModulo
@@ -97,27 +102,28 @@ class Entry extends Component {
                 <div className="card-action-entry">
                     <ul className="inline-list-grid align-center">
                         <li>
-                            <ul className="inline-list-items no-bullet gray-light-text text-xsm normal-text">
+                            <ul className="social-box-icons inline-list-items no-bullet text-xsm normal-text">
                                 <li>
-                                    {/*<a><i className="mdi mdi-thumb-up-outline mdi-18 gutter-right vcenter"></i></a>
-                                    <span>546</span>*/}
+                                    <Like
+                                        recipeId={recipeIdLikeNamed}
+                                        listId={listIdLikeNamed}
+                                        parentSrcparams={record.srcparams}
+                                        idDrop={`drop-ilike-entry-${record.cod}`}
+                                        iconSize={16}
+                                    />
                                 </li>
-                                {/*<li>
-                                    <a><i className="mdi mdi-thumb-down-outline mdi-18 gutter-right vcenter"></i></a>
-                                    <span>21</span>
-                                </li>*/}
                                 <li>
                                     <a href="#" onClick={this.handleDiscussions}>
-                                        <i className="mdi mdi-comment-outline mdi-18 gutter-right vcenter"></i>
+                                        <i className="mdi mdi-comment-outline mdi-16 gutter-right vcenter"></i>
+                                        <span>{typeof record.contadorComentario !== 'undefined' ? record.contadorComentario : 0}</span>
                                     </a>
-                                    <span>{typeof record.contadorComentario !== 'undefined' ? record.contadorComentario : 0}</span>
                                 </li>
                             </ul>
                         </li>
                         {/*<li>
                             <ul className="inline-list-items no-bullet gray-light-text text-right">
                                 <li>
-                                    <a><i className="mdi mdi-share mdi-24 vcenter"></i></a>
+                                    <a><i className="mdi mdi-share mdi-21 vcenter"></i></a>
                                 </li>
                             </ul>
                         </li>*/}

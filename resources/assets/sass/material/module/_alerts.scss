@@ -82,7 +82,7 @@ $size-icon: rem-calc(18) !default;
 		color: $white;
 		font-family: $font-family-sanfrancisco;
 		font-size: rem-calc(14);
-		font-weight: 200;
+		font-weight: 300;
 
 		ul {
 			line-height: 1.3;
@@ -91,6 +91,7 @@ $size-icon: rem-calc(18) !default;
 			> li {
 				list-style: none;
 				margin-bottom: 15px;
+				font-size: rem-calc(14);
 
 	    	&:last-child {
 	    		margin-bottom: 0;
@@ -187,27 +188,32 @@ $size-icon: rem-calc(18) !default;
 	&.radius    { @include radius($alert-radius); }
 	&.round     { @include radius($global-rounded); }
 
-	> ul {
+	> span {
 		display: table-cell;
 		vertical-align: top;
-		width: 100%;
 		padding: {
 			left: rem-calc(10);
 		}
-    list-style: none;
+		line-height: 1.3;
+		color: $charcoal;
+		font-family: $font-family-sanfrancisco;
+		font-size: rem-calc(14);
+		font-weight: 300;
 
-     > li {
-     	font-weight: 300;
+		ul {
 			line-height: 1.3;
-			color: $charcoal;
-    	margin-bottom: 10px;
-    	font-size: rem-calc(14);
-			font-weight: 300;
+			margin-left: 0;
 
-    	&:last-child {
-    		margin-bottom: 0;
-    	}
-    }
+			> li {
+				list-style: none;
+				margin-bottom: 15px;
+				font-size: rem-calc(14);
+
+	    	&:last-child {
+	    		margin-bottom: 0;
+	    	}
+	    }
+		}
 	}
 
 	.icon-alert {
@@ -222,13 +228,8 @@ $size-icon: rem-calc(18) !default;
 		@extend %font-mdi;
 	}
 
-	&.succes, &.alert, &.warning, &.info {
-		padding: rem-calc(17);
-	}
-
 	&.success {
 		border: 1px solid $border-color-success;
-		padding: rem-calc(17);
 
 		.icon-alert {
 			&:before {
@@ -240,12 +241,33 @@ $size-icon: rem-calc(18) !default;
 
 	&.alert {
 		border: 1px solid $border-color-alert;
-		padding: rem-calc(17);
 
 		.icon-alert {
 			&:before {
 				content: mdi('close-circle-outline');
 				color: $alert-color;
+			}
+		}
+	}
+
+	&.warning {
+		border: 1px solid $border-color-warning;
+
+		.icon-alert {
+			&:before {
+				content: mdi('alert-outline');
+				color: $warning-color;
+			}
+		}
+	}
+
+	&.info {
+		border: 1px solid $info-color;
+
+		.icon-alert{
+			&:before {
+				content: mdi('information-outline');
+				color: $info-color;
 			}
 		}
 	}
@@ -260,35 +282,6 @@ $size-icon: rem-calc(18) !default;
 		.icon-alert {
 			&:before {
 				content: mdi('alert-circle-outline');
-			}
-		}
-	}
-
-	&.warning {
-		border: 1px solid $border-color-warning;
-		padding: rem-calc(17);
-		// @include alert-style($warning-color);
-		// @include background-image(
-		// 	linear-gradient(scale-color($warning-color, $lightness: $lightness-per),
-		// 		$warning-color)
-		// );
-
-		.icon-alert {
-			&:before {
-				content: mdi('alert-outline');
-				color: $warning-color;
-			}
-		}
-	}
-
-	&.info {
-		border: 1px solid $info-color;
-		padding: rem-calc(17);
-
-		.icon-alert{
-			&:before {
-				content: mdi('information-outline');
-				color: $info-color;
 			}
 		}
 	}

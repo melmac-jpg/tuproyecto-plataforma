@@ -250,6 +250,14 @@ button, .button {
 			border-color: #{$secondary-color};
 		}
 	}
+
+	&.flat-skyblue, &.flat-inst-secondary {
+  	color: #{$secondary-color};
+
+  	&:hover, &:focus {
+  		color: scale-color($secondary-color, $lightness: -1 * $color-function-factor);
+  	}
+  }
 }
 
 // 03. Tabs
@@ -767,15 +775,36 @@ textarea.materialize-textarea {
 // 10. Modals
 // ----------
 .reveal-modal-main {
-	.title-modal-top {
-		background-color: #{$secondary-bg-color};
+	// .title-modal-top {
+	// 	background-color: #{$secondary-bg-color};
+	// }
+	.footer-modal {
+		a:not(.btn):not(.btn-large):not(.btn-floating):not(.button) {
+			&.action {
+				color: #{$secondary-color};
+
+				&:hover, &:active, &:focus {
+					color: scale-color($secondary-color, $lightness: abs($color-function-factor));
+				}
+			}
+		}
 	}
 }
 
 .reveal-modal-form {
+	// .title-modal-top {
+	// 	background-color: #{$secondary-bg-color};
+	// }
+	.footer-modal {
+		a:not(.btn):not(.btn-large):not(.btn-floating):not(.button) {
+			&.action {
+				color: #{$secondary-color};
 
-	.title-modal-top {
-		background-color: #{$secondary-bg-color};
+				&:hover, &:active, &:focus {
+					color: scale-color($secondary-color, $lightness: abs($color-function-factor));
+				}
+			}
+		}
 	}
 }
 

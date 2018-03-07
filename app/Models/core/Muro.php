@@ -112,7 +112,15 @@ class Muro extends Model {
 					WHEN evento.codigo_evento IS NOT NULL THEN evento_institucion.contador_comentario
 					WHEN foro.codigo_foro IS NOT NULL THEN foro_institucion.contador_comentario
 					ELSE muro_institucion.contador_comentario
-				END ) AS contador_comentario")
+				END ) AS contador_comentario"),
+			DB::raw("
+				(CASE
+					WHEN blog.codigo_contenido IS NOT NULL THEN contenido_institucion.contador_like
+					WHEN evento.codigo_evento IS NOT NULL THEN evento_institucion.contador_like
+					WHEN foro.codigo_foro IS NOT NULL THEN foro_institucion.contador_like
+					ELSE muro_institucion.contador_like
+				END) AS contador_like
+			")
 		);
 		$query->join('seguridad.usuario as usuario', 'muro.codigo_usuario', '=', 'usuario.codigo_usuario');
 
@@ -261,7 +269,15 @@ class Muro extends Model {
 					WHEN evento.codigo_evento IS NOT NULL THEN evento_institucion.contador_comentario
 					WHEN foro.codigo_foro IS NOT NULL THEN foro_institucion.contador_comentario
 					ELSE muro_institucion.contador_comentario
-				END ) AS contador_comentario")
+				END ) AS contador_comentario"),
+			DB::raw("
+				(CASE
+					WHEN blog.codigo_contenido IS NOT NULL THEN contenido_institucion.contador_like
+					WHEN evento.codigo_evento IS NOT NULL THEN evento_institucion.contador_like
+					WHEN foro.codigo_foro IS NOT NULL THEN foro_institucion.contador_like
+					ELSE muro_institucion.contador_like
+				END) AS contador_like
+			")
 		);
 		$query->join('seguridad.usuario', 'muro.codigo_usuario', '=', 'usuario.codigo_usuario');
 
@@ -364,11 +380,24 @@ class Muro extends Model {
 
 		$object->contador_comentario = $post->contador_comentario;
 		$object->contador_like = $post->contador_like;
-		// $object->owner = Auth::user()->codigo_usuario == $post->owner ? true : false;
 
 		$object->url_profile = $post->usuario->getProfileUrl();
+
 		// Secure srcparams
-		$object->srcparams = TuProyecto::encryptSrcParams([$post->codigo_muro, Recurso::getResource('muro.gestion')]);
+		$resource_cod = $post->codigo_recurso_modulo;
+		$resource = Recurso::getResource('muro.gestion');
+		switch($post->codigo_modulo) {
+			case Modulo::getModule('blog'): $resource = Recurso::getResource('blog.gestion');
+				break;
+			case Modulo::getModule('forum'): $resource = Recurso::getResource('foro.gestion');
+				break;
+			case Modulo::getModule('wall'): $resource = Recurso::getResource('muro.gestion');
+				break;
+			case Modulo::getModule('calendar'): $resource = Recurso::getResource('eventos.gestion');
+				break;
+		}
+		$object->srcparams = TuProyecto::encryptSrcParams([$resource_cod, $resource]);
+
 		return $object;
    	}
 

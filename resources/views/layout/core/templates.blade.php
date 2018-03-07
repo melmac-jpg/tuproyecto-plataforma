@@ -1421,7 +1421,7 @@
 
 		<div class="row">
 			<div class="tablet-6 columns input-field">
-				<label for="fecha_nacimiento_usuario">Fecha de inicio de operación</label>
+				<label for="fecha_nacimiento_usuario">Fecha inicio de operación</label>
 				<input type="text" name="fecha_nacimiento_usuario" id="fecha_nacimiento_usuario" value="<%- fecha_nacimiento_usuario %>" class="dateafterpk validate" required>
 			</div>
 			<div class="tablet-6 columns input-field">

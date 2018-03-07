@@ -82,11 +82,10 @@ app || (app = {});
 
             /*Login Resources*/
             this.socialLoginView = new app.SocialLoginView({
-                el: $('#login-section').find('.social-login'),
                 model: new app.SocialLoginModel()
             });
             this.socialRegisterView = new app.SocialLoginView({
-                el: $('#register-section').find('.social-login'),
+                el: $('#register-section'),
                 model: new app.SocialLoginModel()
             });
             this.userSingUpView = new app.UserSingUpView({});

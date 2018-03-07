@@ -241,7 +241,6 @@
 (function () {
 
     var _tp = (function () {
-
         return {
             getState: {
                 'progress': 1,
@@ -262,7 +261,8 @@
                 'closed': 16,
                 'rejected': 25,
                 'returned': 26,
-                'finalized': 29
+                'finalized': 29,
+                'to_finalize': 30
             },
 
             getModule: function (module) {
@@ -282,10 +282,33 @@
                     'learn': 24,
                     'marketplace': 25,
                     'calls': 26,
-                    'register': 29
+                    'register': 29,
+                    'discussion': 30,
+                    'comment': 31
                 };
 
                 return moduleTypes[module];
+            },
+
+            getResource: function (resource) {
+                var resourceType = {
+                    'foro.gestion': 1,
+                    'foro.comentario': 2,
+                    'muro.gestion': 3,
+                    'muro.comentario': 4,
+                    'mentoria.gestion': 6,
+                    'mentoria.comentario': 5,
+                    'proyectos.gestion': 7,
+                    'proyectos.comentario': 8,
+                    'blog.gestion': 9,
+                    'blog.comentario': 10,
+                    'discusion.gestion': 11,
+                    'discusion.comentario': 12,
+                    'producto.gestion': 13,
+                    'convocatoria.gestion': 14
+                };
+
+                return resourceType[resource];
             },
 
             typeEvent: {
@@ -1603,6 +1626,58 @@
                 }
 
                 $alertBox.foundation('alert', 'reflow');
+        }
+
+        /**
+         * Show notice box
+         * @param Object options
+         */
+        , showNoticeBox: function ( options ) {
+
+                options || (options = {});
+
+                var defaults = {
+                    'text': '',
+                    'wrapper': 'body',
+                    'type': '',
+                    'close': true,
+                    'closeTime': 0,
+                    'speedOpen': 'slow',
+                    'speedClose': 'slow'
+                }, settings = {};
+
+                settings = $.extend({}, defaults, options);
+
+                var $noticeBox = $( '<div>' ),
+                    contentHtml = '<i class="fa icon-alert"></i><span>'+ settings.text +'</span>';
+
+                $noticeBox.attr( {'class': 'notice-box-tp', 'tabindex':0, 'data-alert':''} )
+                        .css({ 'display': 'none' })
+                        .addClass( settings.type );
+
+                if( settings.close ) contentHtml += '<a href="#" class="close">&times;</a>';
+
+                $noticeBox.html(contentHtml);
+
+                console.log(' -> ', settings.wrapper, $(settings.wrapper).find('.notice-box-tp'));
+
+                //comprobar si ya existe la alerta en el elemento wrapper
+                if( $(settings.wrapper).find('.notice-box-tp').length ){
+                    $noticeBox = $(settings.wrapper).find('.notice-box-tp');
+                    $noticeBox.find( '> span' ).html(settings.text)
+                        .end()
+                        .addClass(settings.type)
+                        .slideDown(settings.speedOpen);
+                } else{
+                    $(settings.wrapper).prepend($noticeBox);
+                    $noticeBox.slideDown(settings.speedOpen);
+                }
+
+                if( settings.closeTime > 0 && $.isNumeric(settings.closeTime) ){
+                    $noticeBox.delay(settings.closeTime).slideUp(settings.speedClose);
+                }
+
+                $noticeBox.foundation('alert', 'reflow');
         }
 
         /**
@@ -3490,11 +3565,12 @@ app || (app = {});
 
     app.SocialLoginView = Backbone.View.extend({
 
-        el: '.social-login',
+        el: '#login-section',
         events:{
             'click .login_facebook': 'onLoginFacebook',
             'click .login_linkedin': 'onLoginLinkedin',
-            'click .login_twitter': 'onLoginTwitter'
+            'click .login_twitter': 'onLoginTwitter',
+            'submit #form-login-email': 'onLogin'
         },
 
         /**
@@ -3509,6 +3585,13 @@ app || (app = {});
                 'speedClose': 500
             };
 
+            // Google recaptcha
+            if( this.$('.widget-recaptcha').length ) {
+                this.widgetGRecaptcha = grecaptcha.render(this.$('.widget-recaptcha')[0], {
+                    'sitekey' : '6Lct-UkUAAAAAKbVBgsaq4qXMmFC_WkkANNdrqxN'
+                });
+            }
+
             // Listener events
             this.listenTo(this.model, 'request', this.loadSpinner);
             this.listenTo(this.model, 'sync', this.responseServer);
@@ -3518,8 +3601,28 @@ app || (app = {});
         /*
         * Render View Element
         */
-        render: function(){
+        render: function() {
             //
+        },
+
+        /*  
+        * Event onLogin
+        */
+        onLogin: function(e) {            
+            // Google recaptcha
+            if( this.$('.widget-recaptcha').length ) {
+                var response = grecaptcha.getResponse(this.widgetGRecaptcha);
+                if(  _.isUndefined(response) || _.isNull(response) || !response.length) {
+                    e.preventDefault(); 
+
+                    var config = {
+                        'wrapper': this.el,
+                        'text': 'Debes validar este elemento para ingresar a nuestro sitio.',
+                        'type': 'alert'
+                    };
+                    window.Misc.showNoticeBox( config );
+                }
+            }
         },
 
         /**
@@ -3529,7 +3632,6 @@ app || (app = {});
             var $checkTerms = null;
 
             $checkTerms = $(this.el).parents('.wrapper-signin').find('#aceptacion_terminos, #aceptacion_terminos_login');
-
             if( $checkTerms.is(":checkbox") ) {
                 if( !$checkTerms.is(':checked') ) {
                     $checkTerms.attr('data-invalid', '').parent().addClass('error');
@@ -4549,6 +4651,8 @@ app || (app = {});
 			'nombre_pais': '',
 			'codigo_privacidad_contenido': 0,
 			'imagen_usuario': '',
+            'telefono_usuario': '',
+            'fecha_nacimiento_usuario': '',
 			'tags': null,
 			'video_entidad': null,
 			'facebook_usuario': null,
@@ -10498,7 +10602,7 @@ app || (app = {});
 						category: '',
 						class_product: '',
 						name: '',
-						name_provider: '',
+						provider: '',
 						modality: ''
 					};
 
@@ -20449,226 +20553,226 @@ app || (app = {});
 
 (function ($, window, document, undefined) {
 
-	app.LikeView = Backbone.View.extend({
+    app.LikeView = Backbone.View.extend({
 
-		tagName: 'a',
-		className: 'TPlikelink inst-color-invert',
-		attributes: {
-			'href': '#',
-			'data-srcparams': {}
-		},
-		events: {
-			'click': 'onILike'
-		},
+        tagName: 'a',
+        className: 'TPlikelink inst-color-invert',
+        attributes: {
+            'href': '#',
+            'data-srcparams': {}
+        },
+        events: {
+            'click': 'onILike'
+        },
 
-		/**
-		* Constructor Method
-		*/
-		initialize: function() {
+        /**
+        * Constructor Method
+        */
+        initialize: function() {
 
-			//Init Attributes
-			this.model = new window.app.LikeModel();
-			this.$countLikes || (this.$countLikes = null);
-			this.$modalLogin = $('#modal-login');
-			this.$modalBase = $('#modal-base-tp');
-			this.counterLikes = 0;
+            //Init Attributes
+            this.model = new window.app.LikeModel();
+            this.$countLikes || (this.$countLikes = null);
+            this.$modalLogin = $('#modal-login');
+            this.$modalBase = $('#modal-base-tp');
+            this.counterLikes = 0;
 
-			// Events Listener
-			this.listenTo( this.model, 'change', this.render );
-			this.listenTo( this.model, 'destroy', this.unLike );
-			this.listenTo( this.model, 'request', this.requestLike );
-			this.listenTo( this.model, 'sync', this.responseLike );
+            // Events Listener
+            this.listenTo( this.model, 'change', this.render );
+            this.listenTo( this.model, 'destroy', this.unLike );
+            this.listenTo( this.model, 'request', this.requestLike );
+            this.listenTo( this.model, 'sync', this.responseLike );
 
-			if( window.Misc.checkSession(false) ) {
-				// fetch one like
-				this.fetchOneLike();
-			}
-		},
+            if( window.Misc.checkSession(false) ) {
+                // fetch one like
+                this.fetchOneLike();
+            }
+        },
 
 
-		/*
-		* Render View Element
-		*/
-		render: function () {
+        /*
+        * Render View Element
+        */
+        render: function () {
 
-			var attributes = this.model.toJSON();
+            var attributes = this.model.toJSON();
 
-			// overwrite id attribute of model
-			if( this.model.changed.success !== undefined ) {
-				this.model.idAttribute = 'codigo_like';
-				this.model.set( {codigo_like: this.model.get('codigo_like')}, {'silent':true} );
-			}
+            // overwrite id attribute of model
+            if( this.model.changed.success !== undefined ) {
+                this.model.idAttribute = 'codigo_like';
+                this.model.set( {codigo_like: this.model.get('codigo_like')}, {'silent':true} );
+            }
 
-			if( !this.$el.hasClass('no-text-like') ) {
-				this.$el.html( attributes.value_txt );
-			}else{
-				this.$el.toggleClass('ilike', !!attributes.auth_like);
-			}
+            if( !this.$el.hasClass('no-text-like') ) {
+                this.$el.html( attributes.value_txt );
+            }else{
+                this.$el.toggleClass('ilike', !!attributes.auth_like);
+            }
 
-			this.$el.attr('title', attributes.value_txt);
+            this.$el.attr('title', attributes.value_txt);
 
-			if( this.model.id !== undefined ){
-				this.$el.data('srcparams', attributes.srcparams);
-			}else{
-				this.$el.data('srcparams', this.attributes['data-srcparams']);
-			}
+            if( this.model.id !== undefined ){
+                this.$el.data('srcparams', attributes.srcparams);
+            }else{
+                this.$el.data('srcparams', this.attributes['data-srcparams']);
+            }
 
-			return this;
-		},
+            return this;
+        },
 
-		/**
-		* remove like of the collection
-		* @param Object model
-		* @param Object collection
-		* @param Object opts
-		*/
-		removeOne: function (model, collection, opts) {
+        /**
+        * remove like of the collection
+        * @param Object model
+        * @param Object collection
+        * @param Object opts
+        */
+        removeOne: function (model, collection, opts) {
 
-			this.model.destroy( {wait:true} );
-		},
+            this.model.destroy( {wait:true} );
+        },
 
-		/**
-		* refresh count likes
-		*/
-		refreshCountLikes: function () {
+        /**
+        * refresh count likes
+        */
+        refreshCountLikes: function () {
 
-			if(this.$countLikes.length) {
-				this.$countLikes.html( this.counterLikes || 0 );
-			}
-		},
+            if(this.$countLikes.length) {
+                this.$countLikes.html( this.counterLikes || 0 );
+            }
+        },
 
-		/**
-		* I Like or Unlike event
-		*/
-		onILike: function (e) {
-			e.preventDefault();
+        /**
+        * I Like or Unlike event
+        */
+        onILike: function (e) {
+            e.preventDefault();
 
-			// check out if is there session to like that
-			if( window.Misc.checkSession(false) ) {
-				var data = {},
-					_this = this;
+            // check out if there is session to like that
+            if( window.Misc.checkSession(false) ) {
+                var data = {},
+                    _this = this;
 
-				data.srcparams = this.$el.data('srcparams');
-				data._token = this.$el.data('csrf-token');
-				data.auth_like = !this.model.get('auth_like');
+                data.srcparams = this.$el.data('srcparams');
+                data._token = this.$el.data('csrf-token');
+                data.auth_like = !this.model.get('auth_like');
 
-				if( !this.$el.hasClass('disabled') ) {
+                if( !this.$el.hasClass('disabled') ) {
 
-					if( this.model.changed.codigo_like !== undefined && this.model.get('auth_like') === true ) {
+                    if( this.model.changed.codigo_like !== undefined && this.model.get('auth_like') === true ) {
 
-							this.model.destroy({
-								processData: true,
-								data: data,
-								success: function (model, resp) {
+                            this.model.destroy({
+                                processData: true,
+                                data: data,
+                                success: function (model, resp) {
 
-									if(resp.success !== undefined) {
+                                    if(resp.success !== undefined) {
 
-										if(resp.success) {
-											_this.counterLikes = resp.contador_like;
-											_this.refreshCountLikes();
+                                        if(resp.success) {
+                                            _this.counterLikes = resp.contador_like;
+                                            _this.refreshCountLikes();
 
-											_this.model.clear({silent:true});
-											_this.model.set( 'value_txt', resp.value_txt );
+                                            _this.model.clear({silent:true});
+                                            _this.model.set( 'value_txt', resp.value_txt );
 
-										}else {
-											++_this.counterLikes;
-											_this.refreshCountLikes();
+                                        }else {
+                                            ++_this.counterLikes;
+                                            _this.refreshCountLikes();
 
-											_this.model.set( 'auth_like', true );
-										}
-									}
+                                            _this.model.set( 'auth_like', true );
+                                        }
+                                    }
 
-									_this.$el.removeClass('disabled');
-								},
-								error: function (model, resp) {
-									++_this.counterLikes;
-									_this.refreshCountLikes();
-									_this.model.set( 'auth_like', true );
+                                    _this.$el.removeClass('disabled');
+                                },
+                                error: function (model, resp) {
+                                    ++_this.counterLikes;
+                                    _this.refreshCountLikes();
+                                    _this.model.set( 'auth_like', true );
 
-									_this.$el.removeClass('disabled');
+                                    _this.$el.removeClass('disabled');
 
-								}
-							});
+                                }
+                            });
 
-					}else {
+                    }else {
 
-						// increment likes counter
-						++this.counterLikes;
-						this.refreshCountLikes();
+                        // increment likes counter
+                        ++this.counterLikes;
+                        this.refreshCountLikes();
 
-						this.model.save(data, { error: function (model, resp) {
-							--_this.counterLikes;
-							_this.refreshCountLikes();
-							_this.model.set( 'auth_like', false );
+                        this.model.save(data, { error: function (model, resp) {
+                            --_this.counterLikes;
+                            _this.refreshCountLikes();
+                            _this.model.set( 'auth_like', false );
 
-							_this.$el.removeClass('disabled');
-						}});
-					}
-				}
+                            _this.$el.removeClass('disabled');
+                        }});
+                    }
+                }
 
-			}else if(this.$el.hasClass('vote-system')) {
+            }else if(this.$el.hasClass('vote-system')) {
 
-				// to render view vote system
-				this.voteView = new app.VoteView({
-					parameters: {
-						'data-srcparams': this.$el.data('srcparams')
-					}
-				});
+                // to render view vote system
+                this.voteView = new app.VoteView({
+                    parameters: {
+                        'data-srcparams': this.$el.data('srcparams')
+                    }
+                });
 
-				// Change modal title
-				this.$modalBase.find('.inner-title-modal').html('Votación para elegir un proyecto destacado').attr('area-title');
-				this.$modalBase.find('.content-modal').html( this.voteView.render().el );
+                // Change modal title
+                this.$modalBase.find('.inner-title-modal').html('Votación para elegir un proyecto destacado').attr('area-title');
+                this.$modalBase.find('.content-modal').html( this.voteView.render().el );
 
-				this.$modalBase.foundation('reveal','open');
+                this.$modalBase.foundation('reveal','open');
 
-			}else{
-				this.$modalLogin.foundation('reveal','open');
-			}
-		},
+            }else{
+                this.$modalLogin.foundation('reveal','open');
+            }
+        },
 
-		/**
-		* Unlike
-		*/
-		unLike: function (model, collection, opts) {
-			// console.log('Unlike::', model, collection, opts);
+        /**
+        * Unlike
+        */
+        unLike: function (model, collection, opts) {
+            // console.log('Unlike::', model, collection, opts);
 
-			// decrement likes counter
-			this.counterLikes;
-			this.refreshCountLikes();
-			this.model.set( 'auth_like', false );
-		},
+            // decrement likes counter
+            --this.counterLikes;
+            this.refreshCountLikes();
+            this.model.set( 'auth_like', false );
+        },
 
-		/**
-		* fetch one like
-		*/
-		fetchOneLike: function () {
+        /**
+        * fetch one like
+        */
+        fetchOneLike: function () {
 
-			this.model.idAttribute = 'srcparams';
-			this.model.set( {srcparams: this.attributes['data-srcparams']}, {'silent':true} );
+            this.model.idAttribute = 'srcparams';
+            this.model.set( {srcparams: this.attributes['data-srcparams']}, {'silent':true} );
 
-			this.model.fetch();
-		},
+            this.model.fetch();
+        },
 
-		/**
-		* request one like of server
-		*/
-		requestLike: function (target, xhr, opts) {
-			this.$el.addClass('disabled');
-		},
+        /**
+        * request one like to server
+        */
+        requestLike: function (target, xhr, opts) {
+            this.$el.addClass('disabled');
+        },
 
-		/**
-		* response one like of server
-		*/
-		responseLike: function (target, resp, opts) {
+        /**
+        * response one like from server
+        */
+        responseLike: function (target, resp, opts) {
 
-			if(resp.success) {
-        		this.counterLikes = parseInt(this.model.get('contador_like'));
-        		this.refreshCountLikes();
-        	}
+            if(resp.success) {
+                this.counterLikes = parseInt(this.model.get('contador_like'));
+                this.refreshCountLikes();
+            }
 
-			this.$el.removeClass('disabled');
-		}
-	});
+            this.$el.removeClass('disabled');
+        }
+    });
 
 })(jQuery, this, this.document);
 
@@ -29515,6 +29619,12 @@ app || (app = {});
 			// reload plugins
 			if( typeof window.initComponent.select2Trigger == 'function' && _.has($.fn, 'select2') )
 				window.initComponent.select2Trigger();
+
+            if( typeof window.initComponent.configInputMask == 'function' && _.has($.fn, 'inputmask') )
+				window.initComponent.configInputMask();
+
+			if( typeof window.initComponent.datepickerTrigger == 'function' && _.has($.fn, 'datetimepicker') )
+				window.initComponent.datepickerTrigger();
 
 			if( typeof window.initComponent.initConfigForm == 'function' )
 				window.initComponent.initConfigForm();
@@ -46149,6 +46259,7 @@ app || (app = {});
 			e.preventDefault();
 
 			var data = window.Misc.formToJson( e.target );
+            data.codigo_compra = this.model.get('codigo_compra');
 			data.referee = this.parameters.tab;
 
 			this.evaluationPurchaseModel.save( data, {patch: true, wait:true} );
@@ -54232,6 +54343,8 @@ app || (app = {});
 
 			this.model.save(data, {patch:true, wait:true, success: function (model, resp, opts) {
 
+				console.log(model, resp);
+
 				if( !resp.success )
 					return;
 
@@ -58764,7 +58877,7 @@ app || (app = {});
             'search(/)(?*queryString)': 'getSearchMain',
             'grupo/:grupo(/:tab)': 'getGroup',
             'grupo(/)(?*queryString)': 'getGroupMain',
-            'encuesta/:survey(?*queryString)': 'getSurvey',
+            'encuesta/aplicar/:syrvey/:user(?*queryString)': 'getSurvey',
             'encuesta/revision/:survey/:usersurvey': 'getSurveyReview',
             'register(/)': 'initRegister',
             'notificaciones(/)': 'getNotificationMain',
@@ -58787,11 +58900,10 @@ app || (app = {});
 
             /*Login Resources*/
             this.socialLoginView = new app.SocialLoginView({
-                el: $('#login-section').find('.social-login'),
                 model: new app.SocialLoginModel()
             });
             this.socialRegisterView = new app.SocialLoginView({
-                el: $('#register-section').find('.social-login'),
+                el: $('#register-section'),
                 model: new app.SocialLoginModel()
             });
             this.userSingUpView = new app.UserSingUpView({});
@@ -59899,9 +60011,11 @@ app || (app = {});
         * get survey
         * @param survey
         */
-        getSurvey: function (survey, queryString) {
+        getSurvey: function (survey, user, queryString) {
 
             var queries = this.parseQueryString(queryString);
+            queries.url_encuesta = survey;
+            queries.codigo_usuario = user;
 
             this.surveyModel = new app.SurveyModel();
             this.surveyModel.idAttribute = 'url_encuesta';
@@ -59912,9 +60026,13 @@ app || (app = {});
                 this.surveyView.undelegateEvents();
             }
 
-            this.surveyView = new app.SurveyView( {model: this.surveyModel, parameters: {'dataFilter': queries} });
-
-            this.surveyModel.fetch();
+            this.surveyView = new app.SurveyView({
+                model: this.surveyModel,
+                parameters: {
+                    params: queries
+                }
+            });
+            this.surveyModel.fetch({ data: queries });
         },
 
         /**
