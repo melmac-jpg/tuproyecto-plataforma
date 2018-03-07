@@ -261,7 +261,8 @@
                 'closed': 16,
                 'rejected': 25,
                 'returned': 26,
-                'finalized': 29
+                'finalized': 29,
+                'to_finalize': 30
             },
 
             getModule: function (module) {
@@ -1625,6 +1626,58 @@
                 }
 
                 $alertBox.foundation('alert', 'reflow');
+        }
+
+        /**
+         * Show notice box
+         * @param Object options
+         */
+        , showNoticeBox: function ( options ) {
+
+                options || (options = {});
+
+                var defaults = {
+                    'text': '',
+                    'wrapper': 'body',
+                    'type': '',
+                    'close': true,
+                    'closeTime': 0,
+                    'speedOpen': 'slow',
+                    'speedClose': 'slow'
+                }, settings = {};
+
+                settings = $.extend({}, defaults, options);
+
+                var $noticeBox = $( '<div>' ),
+                    contentHtml = '<i class="fa icon-alert"></i><span>'+ settings.text +'</span>';
+
+                $noticeBox.attr( {'class': 'notice-box-tp', 'tabindex':0, 'data-alert':''} )
+                        .css({ 'display': 'none' })
+                        .addClass( settings.type );
+
+                if( settings.close ) contentHtml += '<a href="#" class="close">&times;</a>';
+
+                $noticeBox.html(contentHtml);
+
+                console.log(' -> ', settings.wrapper, $(settings.wrapper).find('.notice-box-tp'));
+
+                //comprobar si ya existe la alerta en el elemento wrapper
+                if( $(settings.wrapper).find('.notice-box-tp').length ){
+                    $noticeBox = $(settings.wrapper).find('.notice-box-tp');
+                    $noticeBox.find( '> span' ).html(settings.text)
+                        .end()
+                        .addClass(settings.type)
+                        .slideDown(settings.speedOpen);
+                } else{
+                    $(settings.wrapper).prepend($noticeBox);
+                    $noticeBox.slideDown(settings.speedOpen);
+                }
+
+                if( settings.closeTime > 0 && $.isNumeric(settings.closeTime) ){
+                    $noticeBox.delay(settings.closeTime).slideUp(settings.speedClose);
+                }
+
+                $noticeBox.foundation('alert', 'reflow');
         }
 
         /**
@@ -3512,11 +3565,12 @@ app || (app = {});
 
     app.SocialLoginView = Backbone.View.extend({
 
-        el: '.social-login',
+        el: '#login-section',
         events:{
             'click .login_facebook': 'onLoginFacebook',
             'click .login_linkedin': 'onLoginLinkedin',
-            'click .login_twitter': 'onLoginTwitter'
+            'click .login_twitter': 'onLoginTwitter',
+            'submit #form-login-email': 'onLogin'
         },
 
         /**
@@ -3531,6 +3585,13 @@ app || (app = {});
                 'speedClose': 500
             };
 
+            // Google recaptcha
+            if( this.$('.widget-recaptcha').length ) {
+                this.widgetGRecaptcha = grecaptcha.render(this.$('.widget-recaptcha')[0], {
+                    'sitekey' : '6Lct-UkUAAAAAKbVBgsaq4qXMmFC_WkkANNdrqxN'
+                });
+            }
+
             // Listener events
             this.listenTo(this.model, 'request', this.loadSpinner);
             this.listenTo(this.model, 'sync', this.responseServer);
@@ -3540,8 +3601,28 @@ app || (app = {});
         /*
         * Render View Element
         */
-        render: function(){
+        render: function() {
             //
+        },
+
+        /*  
+        * Event onLogin
+        */
+        onLogin: function(e) {            
+            // Google recaptcha
+            if( this.$('.widget-recaptcha').length ) {
+                var response = grecaptcha.getResponse(this.widgetGRecaptcha);
+                if(  _.isUndefined(response) || _.isNull(response) || !response.length) {
+                    e.preventDefault(); 
+
+                    var config = {
+                        'wrapper': this.el,
+                        'text': 'Debes validar este elemento para ingresar a nuestro sitio.',
+                        'type': 'alert'
+                    };
+                    window.Misc.showNoticeBox( config );
+                }
+            }
         },
 
         /**
@@ -3551,7 +3632,6 @@ app || (app = {});
             var $checkTerms = null;
 
             $checkTerms = $(this.el).parents('.wrapper-signin').find('#aceptacion_terminos, #aceptacion_terminos_login');
-
             if( $checkTerms.is(":checkbox") ) {
                 if( !$checkTerms.is(':checked') ) {
                     $checkTerms.attr('data-invalid', '').parent().addClass('error');
@@ -4571,6 +4651,8 @@ app || (app = {});
 			'nombre_pais': '',
 			'codigo_privacidad_contenido': 0,
 			'imagen_usuario': '',
+            'telefono_usuario': '',
+            'fecha_nacimiento_usuario': '',
 			'tags': null,
 			'video_entidad': null,
 			'facebook_usuario': null,
@@ -29538,6 +29620,12 @@ app || (app = {});
 			if( typeof window.initComponent.select2Trigger == 'function' && _.has($.fn, 'select2') )
 				window.initComponent.select2Trigger();
 
+            if( typeof window.initComponent.configInputMask == 'function' && _.has($.fn, 'inputmask') )
+				window.initComponent.configInputMask();
+
+			if( typeof window.initComponent.datepickerTrigger == 'function' && _.has($.fn, 'datetimepicker') )
+				window.initComponent.datepickerTrigger();
+
 			if( typeof window.initComponent.initConfigForm == 'function' )
 				window.initComponent.initConfigForm();
 		},
@@ -46171,6 +46259,7 @@ app || (app = {});
 			e.preventDefault();
 
 			var data = window.Misc.formToJson( e.target );
+            data.codigo_compra = this.model.get('codigo_compra');
 			data.referee = this.parameters.tab;
 
 			this.evaluationPurchaseModel.save( data, {patch: true, wait:true} );
@@ -58809,11 +58898,10 @@ app || (app = {});
 
             /*Login Resources*/
             this.socialLoginView = new app.SocialLoginView({
-                el: $('#login-section').find('.social-login'),
                 model: new app.SocialLoginModel()
             });
             this.socialRegisterView = new app.SocialLoginView({
-                el: $('#register-section').find('.social-login'),
+                el: $('#register-section'),
                 model: new app.SocialLoginModel()
             });
             this.userSingUpView = new app.UserSingUpView({});

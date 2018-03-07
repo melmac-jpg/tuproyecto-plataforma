@@ -31,6 +31,8 @@ app || (app = {});
 			'nombre_pais': '',
 			'codigo_privacidad_contenido': 0,
 			'imagen_usuario': '',
+            'telefono_usuario': '',
+            'fecha_nacimiento_usuario': '',
 			'tags': null,
 			'video_entidad': null,
 			'facebook_usuario': null,

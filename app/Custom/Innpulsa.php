@@ -1649,13 +1649,28 @@ class Innpulsa
 		SendEmail::notification($data);
 	}
 
+	public static function sendEmailDeliverables(Usuario $purchaser, Usuario $seller, Compra $purchase, Producto $product, $institution)
+	{
+		// Send notification
+		$data = [];
+		$data['_template'] = 'emails.marketplace.deliverable';
+		$data['_inst'] = RegistroSesion::getInstitution();
+		$data['_subject'] = 'Entregables acuerdo';
+		$data['_to'] = $purchaser->correo_electronico;
+		$data['_to_name'] = $purchaser->nombre_usuario;
+		$data['_seller'] = ucwords(strtolower($seller->nombre_usuario));
+		$data['_project'] = ucwords(strtolower($product->nombre_producto));
+		$data['_url_action'] = $institution->url_institucion.'/marketplace/compras/entregables/'.TuProyecto::encryptSrcParams([$purchase->codigo_compra]);
+		SendEmail::notification($data);
+	}
+
 	public static function sendEmailConfirmDeliverables($assignmentMembers, Compra $purchase, Usuario $purchaser, Usuario $seller, Producto $product, $institution)
 	{
 		if( count($assignmentMembers) > 0 ){
 			foreach ($assignmentMembers as $value) {
 				// Send notification
 				$data = [];
-				$data['_template'] = 'emails.marketplace.deliverable';
+				$data['_template'] = 'emails.marketplace.confirmdeliverable';
 				$data['_inst'] = $institution->codigo_institucion;
 				$data['_subject'] = 'Entregables acuerdo';
 				$data['_to'] = $value->correo_electronico;
@@ -1669,7 +1684,7 @@ class Innpulsa
 		}else{
 			// Send notification
 			$data = [];
-			$data['_template'] = 'emails.marketplace.deliverable';
+			$data['_template'] = 'emails.marketplace.confirmdeliverable';
 			$data['_inst'] = RegistroSesion::getInstitution();
 			$data['_subject'] = 'Entregables acuerdo';
 			$data['_to'] = self::$email_user_institution;

@@ -22,6 +22,9 @@
 		@include('public.woopra')
 	@endif
 
+	{{-- Google recaptcha --}}
+ 	<script src="https://www.google.com/recaptcha/api.js" async defer></script>
+	
 	{{-- Modernizr --}}
 	{!! HTML::script('js/vendor/modernizr.min.js') !!}
 

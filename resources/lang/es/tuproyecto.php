@@ -56,14 +56,12 @@ return [
 			'placeholder' => [
 				'description' => 'Describe tu proyecto',
 				'stage' => 'Selecciona etapa',
-				'industry' => 'Selecciona industria'
+				'industry' => 'Selecciona industria',
+				'city' => 'Selecciona ciudad'
 			],
 			'conversations' => 'Conversaciones',
 			'creator' => 'Creador',
-			'city' => 'Ciudad',
-			'placeholder' => [
-				'city' => 'Selecciona ciudad'
-			]
+			'city' => 'Ciudad'
 		],
 
 		'company' => [

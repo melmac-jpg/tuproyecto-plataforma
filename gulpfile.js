@@ -884,7 +884,7 @@ elixir(function (mix) {
 	// Cache busting
   // -------------
   mix.version([
-  	// 'css/app.css',
+  	'css/app.css',
   	'css/application.css',
   	'css/vendor.min.css',
   	'css/landing.css',
