@@ -13,6 +13,19 @@ return [
 	'surveys' => 'Metodología',
 	'conversations' => 'Comentarios',
 	'documents' => 'Imágenes y documentos',
+	
+	// Steps
+	'steps' => [	
+		'entity' => [
+			'title' => 'Crear un proyecto',
+			'description' => 'Si ya tienes un proyecto puedes crearlo ahora, de lo contrario omite este paso.'
+		]
+	],
+
+	// Forms
+	'forms' => [	
+		'nextpage' => 'Guardar y continuar'
+	],
 
 	// Convocatorias
 	'programs' => [

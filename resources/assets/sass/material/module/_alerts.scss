@@ -230,6 +230,7 @@ $size-icon: rem-calc(18) !default;
 
 	&.success {
 		border: 1px solid $border-color-success;
+		padding: rem-calc(17);
 
 		.icon-alert {
 			&:before {
@@ -241,6 +242,7 @@ $size-icon: rem-calc(18) !default;
 
 	&.alert {
 		border: 1px solid $border-color-alert;
+		padding: rem-calc(17);
 
 		.icon-alert {
 			&:before {
@@ -252,6 +254,7 @@ $size-icon: rem-calc(18) !default;
 
 	&.warning {
 		border: 1px solid $border-color-warning;
+		padding: rem-calc(17);
 
 		.icon-alert {
 			&:before {
@@ -263,7 +266,8 @@ $size-icon: rem-calc(18) !default;
 
 	&.info {
 		border: 1px solid $info-color;
-
+		padding: rem-calc(17);
+		
 		.icon-alert{
 			&:before {
 				content: mdi('information-outline');
