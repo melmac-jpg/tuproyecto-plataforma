@@ -191,5 +191,10 @@
 				}
 			}
 		}
+
+		// progress indicator
+		.survey-progress-indicator {
+			> p { padding-bottom: rem-calc(5); }
+		}
 	}
 }

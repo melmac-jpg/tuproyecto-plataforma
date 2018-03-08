@@ -523,7 +523,6 @@
             levelEducation: {
                 'other': 7,
                 'baccalaureate': 8
-
             },
 
             messages: {
@@ -1568,8 +1567,9 @@
                             ? (process.env.NODE_ENV !== 'production' || process.env.TEST ? process.env.host + process.env.BASE_PATHNAME : process.env.host)
                             : document.url;
 
-            if( !this.isUrl(baseUrl) || this.isUrl(route)  )
+            if( !this.isUrl(baseUrl) || this.isUrl(route) ) {
                 return route;
+            }
 
             route || (route = '');
             var patt = /^\//;
@@ -53723,6 +53723,7 @@ app || (app = {});
 		templateGrouping: _.template( ($('#survey-wrapper-questions-tpl').html() || '') ),
 		templateAlert: _.template( ($('#survey-alert-box-tpl').html() || '') ),
 		templateInvalidMsg: _.template( ($('#survey-invalid-message-tpl').html() || '') ),
+        templateProgress: _.template( ($('#survey-progress-indicator-tpl').html() || '') ),
 		events: {
 			// 'click .page-next-survey': 'onNextPage',
 			'click .page-prev-survey': 'onPrevPage',
@@ -53777,11 +53778,12 @@ app || (app = {});
 
 			// Events Listeners
 			this.listenTo(this.model, 'change:codigo_encuesta', this.render);
-			this.listenTo(this.model, 'change:preguntas', this.renderQuestions);
-			this.listenTo(this.model, 'request', this.loadSpinner);
-			this.listenTo(this.model, 'sync', this.responseServer);
-			// this.listenTo(this.surveyQuestions, 'add', this.addOne);
-			this.listenTo(this.surveyQuestions, 'reset', this.addAll);
+            this.listenTo(this.model, 'change:preguntas', this.renderQuestions);
+            this.listenTo(this.model, 'request', this.loadSpinner);
+            this.listenTo(this.model, 'sync', this.responseServer);
+            // this.listenTo(this.surveyQuestions, 'add', this.addOne);
+            this.listenTo(this.surveyQuestions, 'reset', this.addAll);
+            this.listenTo(this.surveyQuestions, 'pageable:state:change', this.renderAdvance);
 
 			this.on('beforeRender', this.beforeRender);
 			this.on('afterRender', this.afterRender);
@@ -53801,6 +53803,7 @@ app || (app = {});
 			this.$contentQuestions = this.$('#content-asked-questions');
 			this.$btnsActions = this.$('.buttons-action-survey');
 			this.$formSurvey = this.$('#form-survey-base');
+            this.$wrapProgress = this.$('.wrap-progress-indicator');
 
 			// overwrite model id attribute
 			if( this.model.changed.codigo_encuesta !== undefined ) {
@@ -53856,11 +53859,26 @@ app || (app = {});
 				window.initComponent.configInputMask();
 		},
 
+        renderAdvance: function () {
+            var pageState = _.extend({}, this.surveyQuestions.state);
+            pageState.paginationType = this.model.get('tipo_paginacion_encuesta');
+            pageState.tipo_porcentaje_avance = this.model.get('tipo_porcentaje_avance');
+            pageState.total_preguntas_padre = this.model.get('total_preguntas_padre');
+            pageState.total_respuestas_padre = this.model.get('total_respuestas_padre');
+
+            if(pageState.paginationType === 2) {
+                pageState.percentage = ((pageState.currentPage - 1) / pageState.lastPage) * 100;
+            }else {
+                pageState.percentage = ((pageState.total_respuestas_padre / pageState.total_preguntas_padre) * 100;
+            }
+
+            this.$wrapProgress.html( this.templateProgress(pageState) );
+        },
+
 		/**
 		* Load spinner on the request
 		*/
 		loadSpinner: function ( target ) {
-
 			window.Misc.setSpinner( this.$el );
 		},
 
@@ -54528,7 +54546,6 @@ app || (app = {});
 					}
 				}
 			});
-
 			cancelConfirm.render();
 		},
 
@@ -60329,7 +60346,7 @@ app || (app = {});
 
 })(jQuery, this, this.document);
 
-    /**
+/**
 * Init Class
 */
 
@@ -62566,14 +62583,38 @@ var app = app || {};
             // initialize globalize settings
             // -----------------------------
             Globalize.locale( locale );
+
+            // functions to format by type currency
             window.copCurrency = Globalize.currencyFormatter('COP', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
             window.dolarCurrency = Globalize.currencyFormatter('USD', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
 
-            // var formatter = Globalize.formatCurrency(69900.60, "COP", { minimumFractionDigits: 0, maximumFractionDigits: 2 });
-            // console.log( 'formatter', formatter, Globalize.numberParser()(formatter) );
-
             // extend spinner widget jquery
             extendSpinnerWidget();
+
+            // function to format messages
+            $.getJSON(window.Misc.urlFull('../resources/lang/es/messages.json'), function(jsonMessages) {
+                // load globalize messages from json file
+                Globalize.loadMessages(jsonMessages);
+
+                /**
+                 * format message for institution
+                 * @param message String
+                 * @param data Object
+                 * @param _locale String
+                 * @return formated message String
+                 */
+                window.formatMessage = function(message, data, _locale) {
+                    var _Globalize = _locale ? Globalize(_locale) : Globalize;
+                    var slugInstitution = window.SLUG_INSTITUTION;
+                    var msgPath = (slugInstitution ? slugInstitution+'/' : '') + message;
+
+                    try {
+                        return _Globalize.formatMessage(msgPath, data);
+                    }catch(e) {
+                        return _Globalize.formatMessage(msgPath, data);
+                    }
+                };
+            });
         });
 
         // format with wNumb library

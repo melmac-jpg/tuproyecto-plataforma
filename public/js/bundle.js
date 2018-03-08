@@ -135192,7 +135192,9 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
         , urlFull: function urlFull(route) {
             var baseUrl = typeof process !== 'undefined' && process.env.host ? process.env.NODE_ENV !== 'production' || process.env.TEST ? process.env.host + process.env.BASE_PATHNAME : process.env.host : document.url;
 
-            if (!this.isUrl(baseUrl) || this.isUrl(route)) return route;
+            if (!this.isUrl(baseUrl) || this.isUrl(route)) {
+                return route;
+            }
 
             route || (route = '');
             var patt = /^\//;
@@ -136206,7 +136208,6 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
             levelEducation: {
                 'other': 7,
                 'baccalaureate': 8
-
             },
 
             messages: {
@@ -143116,6 +143117,20 @@ module.exports={
 				"one {A ti y a <a>otro emprendedor</a> les}",
 				"other {A ti y a <a><span class=\"data-count-likes\">#</span> emprendedores</a> más les}",
 				"} gusta esta publicación."
+			]
+		},
+		"survey": {
+			"message_advance_by_questions": [
+				"Has respondido {count, plural,",
+				"one {1 pregunta}",
+				"other {# preguntas}",
+				"} de {total}"
+			],
+			"message_advance_by_pages": [
+				"Has completado {count, plural,",
+				"one {1 pagina}",
+				"other {# paginas}",
+				"} de {total}"
 			]
 		}
 	},

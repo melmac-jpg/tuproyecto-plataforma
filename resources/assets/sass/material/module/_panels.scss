@@ -220,7 +220,7 @@ $panel-padding: rem-calc(25 20);
 		@include box-shadow(1px 1px 10px $base);
 		margin: 0;
 
-		&:not( :nth-last-of-type(1) ) {
+		&:not(:nth-last-of-type(1)) {
 			margin: {
 				bottom: rem-calc(20);
 			}

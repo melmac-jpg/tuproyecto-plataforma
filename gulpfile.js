@@ -205,8 +205,10 @@ var PATHS = {
 		 	libsPath +'/cldrjs/dist/cldr.js',
 		 	libsPath +'/cldrjs/dist/cldr/event.js',
 		 	libsPath +'/cldrjs/dist/cldr/supplemental.js',
+		 	libsPath +'/cldrjs/dist/cldr/unresolved.js',
 		 	libsPath +'/globalize/dist/globalize.js',
 		 	libsPath +'/globalize/dist/globalize/number.js',
+		 	libsPath +'/globalize/dist/globalize/message.js',
 		 	libsPath +'/globalize/dist/globalize/plural.js',
 		 	libsPath +'/globalize/dist/globalize/currency.js',
 			libsPath +'/jQuery.dotdotdot/src/jquery.dotdotdot.js',
@@ -785,19 +787,19 @@ elixir(function (mix) {
 		if(!onlyApplication && !copiying) {
 			mix.scripts(PATHS.javascript['vendorLand'],
 				elixir.config.publicPath +'/js/vendor/vendor-landing.min.js'
-			)
-			.scripts(PATHS.javascript['landing'],
+			);
+			mix.scripts(PATHS.javascript['landing'],
 				elixir.config.publicPath +'/js/landing.min.js'
 			);
 		}
 		if(!onlyLanding && !copiying) {
 			mix.scripts(PATHS.javascript['vendorApp'],
 				elixir.config.publicPath +'/js/vendor/vendor.min.js'
-			)
-			.scripts(PATHS.javascript['app'],
+			);
+			mix.scripts(PATHS.javascript['app'],
 				elixir.config.publicPath +'/js/app.min.js'
-			)
-			.scripts(PATHS.javascript['thirdParty'],
+			);
+			mix.scripts(PATHS.javascript['thirdParty'],
 				elixir.config.publicPath +'/js/vendor/third-party.js'
 			);
 		}

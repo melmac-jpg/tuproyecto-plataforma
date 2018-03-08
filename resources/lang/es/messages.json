@@ -48,6 +48,20 @@
 				"other {A ti y a <a><span class=\"data-count-likes\">#</span> emprendedores</a> más les}",
 				"} gusta esta publicación."
 			]
+		},
+		"survey": {
+			"message_advance_by_questions": [
+				"Has respondido {count, plural,",
+				"one {1 pregunta}",
+				"other {# preguntas}",
+				"} de {total}"
+			],
+			"message_advance_by_pages": [
+				"Has completado {count, plural,",
+				"one {1 pagina}",
+				"other {# paginas}",
+				"} de {total}"
+			]
 		}
 	},
 	"es-CO": {

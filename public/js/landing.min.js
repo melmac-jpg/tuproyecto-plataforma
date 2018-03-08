@@ -1527,8 +1527,9 @@
                             ? (process.env.NODE_ENV !== 'production' || process.env.TEST ? process.env.host + process.env.BASE_PATHNAME : process.env.host)
                             : document.url;
 
-            if( !this.isUrl(baseUrl) || this.isUrl(route)  )
+            if( !this.isUrl(baseUrl) || this.isUrl(route) ) {
                 return route;
+            }
 
             route || (route = '');
             var patt = /^\//;

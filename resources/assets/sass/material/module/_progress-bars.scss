@@ -3,7 +3,33 @@
 // Styles for progress bars
 // -----------------------
 
-// styles for progress
+// styles for progress bar
+.progress-bar {
+	@include progress-container;
+	margin: 0;
+
+	// Meter
+  .meter {
+    @include progress-meter;
+
+    &.secondary { @include progress-meter($bg:$progress-meter-secondary-color); }
+    &.success { @include progress-meter($bg:$progress-meter-success-color); }
+    &.alert { @include progress-meter($bg:$progress-meter-alert-color); }
+  }
+  &.secondary .meter { @include progress-meter($bg:$progress-meter-secondary-color); }
+  &.success .meter { @include progress-meter($bg:$progress-meter-success-color); }
+  &.alert .meter { @include progress-meter($bg:$progress-meter-alert-color); }
+
+  &.radius { @include radius($progress-bar-border-radius);
+    .meter { @include radius($progress-bar-border-radius - 1); }
+  }
+
+  &.round { @include radius(1000px);
+    .meter { @include radius(999px); }
+  }
+}
+
+// styles for progress with precentage tooltip
 .progress-tooltip {
 	background-color: $iron;
 	height: rem-calc(2);
