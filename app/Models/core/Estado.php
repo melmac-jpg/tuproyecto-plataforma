@@ -40,6 +40,7 @@ class Estado extends Model {
             case 'rejected': return 25;
             case 'returned': return 26;
             case 'finalized': return 29;
+            case 'to_finalize': return 30;
 			default: return 'Not state identified';
 		endswitch;
     }

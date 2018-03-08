@@ -1670,23 +1670,39 @@
 										</div>
 									<% } %>
 
-									<div class="row col-equal-height align-bottom">
-										<div class="tablet-7 columns input-field">
-											<textarea required name="cometario_evaluacion_compra" id="cometario_evaluacion_compra" cols="50" rows="2" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"></textarea>
-											<label for="cometario_evaluacion_compra" data-error="El campo esta vació o tiene muy pocos caracteres">Escribe un comentario (opcional)</label>
-
-											<input type="hidden" name="codigo_compra" value="<%= codigo_compra %>" />
+									<% if(seller){ %>
+										<div class="row col-equal-height align-bottom">
+											<div class="tablet-7 columns input-field">
+												<textarea required name="cometario_evaluacion_compra" id="cometario_evaluacion_compra" cols="50" rows="2" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200" required></textarea>
+												<label for="cometario_evaluacion_compra" data-error="El campo esta vació o tiene muy pocos caracteres">Recomendaciones para el empresario (Cosas por mejorar y/o aspectos a tener en cuenta para su crecimiento)  </label>
+											</div>
+											<div class="tablet-5 columns input-field">
+												<select name="tipo_comentario_evaluacion" class="" data-placeholder="Seleccione la opción" placeholder="Seleccione la opción" required>
+													<option value="" selected disabled>Seleccione la opción</option>
+													@foreach( App\TipoComentarioEvaluacion::getEvaluationCommitType(App\Compra::getTypeUser('seller')) as $value)
+													    <option value="{{ $value->tipo_comentario_evaluacion }}">{{ $value->nombre_tipo_comentario }}</option>
+													@endforeach
+												</select>
+												<label>Elige si tu comentario es positivo, negativo o neutral</label>
+											</div>
 										</div>
-										<div class="tablet-5 columns input-field">
-											<select name="tipo_comentario_evaluacion" class="" data-placeholder="Seleccione la opción" placeholder="Seleccione la opción" required>
-												<option value="" selected disabled>Seleccione la opción</option>
-					 							@foreach( App\Comentario::$evaluation as $key => $value)
-													<option value="{{ $key }}">{{ $value }}</option>
-												@endforeach
-											</select>
-											<label>Elige si tu comentario es positivo, negativo o neutral</label>
+									<% }else{ %>
+										<div class="row col-equal-height align-bottom">
+											<div class="tablet-7 columns input-field">
+												<select name="tipo_comentario_evaluacion" class="" data-placeholder="Seleccione la opción" placeholder="Seleccione la opción" required>
+													<option value="" selected disabled>Seleccione la opción</option>
+													@foreach( App\TipoComentarioEvaluacion::getEvaluationCommitType(App\Compra::getTypeUser('purchaser')) as $value)
+													    <option value="{{ $value->tipo_comentario_evaluacion }}">{{ $value->nombre_tipo_comentario }}</option>
+													@endforeach
+												</select>
+												<label>¿Recomienda los servicios prestados por el asesor a otro empresario?</label>
+											</div>
+											<div class="tablet-5 columns input-field">
+												<textarea required name="cometario_evaluacion_compra" id="cometario_evaluacion_compra" cols="50" rows="2" class="materialize-textarea validate" data-abide-validator="maxWords" data-maxlen="200"></textarea>
+												<label for="cometario_evaluacion_compra" data-error="El campo esta vació o tiene muy pocos caracteres">¿Porqué?</label>
+											</div>
 										</div>
-									</div>
+									<% } %>
 
 									<div class="row">
 										<% if( (acuerdo_servicios_marketplace === true && !_.isEmpty(acuerdos_adjuntos)) || state_purchase == 'cancelled' || state_purchase == 'removed' ) { %>

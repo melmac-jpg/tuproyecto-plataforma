@@ -61,6 +61,8 @@ Route::group(['middleware' => 'auth'], function()
 	{
 		Route::resource('comentario', 'ComentarioMuroController', ['only' => ['index','store']]);
 		Route::resource('canalusuario', 'CanalUsuarioController', ['only' => ['index','store','update']]);
+
+		Route::get('{canal}/create', ['as' => 'comunidad.create', 'uses' => 'MuroController@index']);
 	});
 	Route::resource('comunidad', 'MuroController', ['only' => ['index','store','destroy', 'show']]);
 
