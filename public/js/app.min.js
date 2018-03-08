@@ -53869,7 +53869,7 @@ app || (app = {});
             if(pageState.paginationType === 2) {
                 pageState.percentage = ((pageState.currentPage - 1) / pageState.lastPage) * 100;
             }else {
-                pageState.percentage = ((pageState.total_respuestas_padre / pageState.total_preguntas_padre) * 100;
+                pageState.percentage = (pageState.total_respuestas_padre / pageState.total_preguntas_padre) * 100;
             }
 
             this.$wrapProgress.html( this.templateProgress(pageState) );
