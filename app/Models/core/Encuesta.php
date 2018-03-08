@@ -39,6 +39,14 @@ class Encuesta extends Model {
 		endswitch;
     }
 
+    public static function getAdvanceType($type) {
+    	switch ($type) :
+		    case 'page': return 1;
+		    case 'questions': return 2;
+			default: return 'Not type advance identified';
+		endswitch;
+    }
+
     public static function getSurveyEntity($user)
    	{
    		$surveys = [];
@@ -162,7 +170,12 @@ class Encuesta extends Model {
 				$object->preguardado_encuesta = $survey->preguardado_encuesta;
 				$object->cancelar_encuesta = $survey->cancelar_encuesta;
 				$object->tipo_paginacion_encuesta = $survey->tipo_paginacion_encuesta;
+				$object->tipo_porcentaje_avance = $survey->tipo_porcentaje_avance;
 
+				// Survey version
+				$version = ( $userSurvey instanceof UsuarioEncuesta && $userSurvey->codigo_estado == Estado::getState('complete') ) ? $userSurvey->codigo_version_encuesta : $survey->codigo_version_encuesta;
+
+				// Prepare questions
 				$query = $survey->questions();
 				$query->select('pregunta_encuesta.*', 'ver_preg_encuesta.numero_pregunta_version as numero_pregunta_encuesta', 'pregunta.cor_codigo_pregunta_encuesta as pregunta_padre', 'pregunta.codigo_opcion_encuesta', 'sigla_moneda', 'ver_preg_encuesta.clase_pregunta_encuesta');
 
@@ -175,12 +188,7 @@ class Encuesta extends Model {
 
 				$query->where('pregunta_encuesta.codigo_estado', Estado::getState('active'));
 				$query->where('ver_preg_encuesta.codigo_estado', Estado::getState('active'));
-				// Version encuesta
-				if($userSurvey instanceof UsuarioEncuesta && $userSurvey->codigo_estado == Estado::getState('complete')) {
-					$query->where('ver_preg_encuesta.codigo_version_encuesta', $userSurvey->codigo_version_encuesta);
-				}else {
-					$query->where('ver_preg_encuesta.codigo_version_encuesta', $survey->codigo_version_encuesta);
-				}
+				$query->where('ver_preg_encuesta.codigo_version_encuesta', $version);
 
 				$query->orderBy('ver_preg_encuesta.numero_pregunta_version', 'asc');
 				$query->orderBy('pregunta.orden_subpregunta_encuesta', 'desc');
@@ -188,6 +196,15 @@ class Encuesta extends Model {
 				$arQuestions = $query->get();
 
 				if($arQuestions->count() > 0) {
+					// Percentage advance
+					$object->total_preguntas_padre = $arQuestions->where('clase_pregunta_encuesta', PreguntaEncuesta::getClass('question'))->count();
+					$object->total_respuestas_padre = 0;
+
+					if($survey->tipo_porcentaje_avance == self::getAdvanceType('questions')) {						
+						if(Auth::check() && $userSurvey instanceof UsuarioEncuesta) {
+							$object->total_respuestas_padre = $userSurvey->answers($version);
+						}
+					}
 
 					$questions = [];
 					foreach ($arQuestions as $question) {
@@ -471,9 +488,9 @@ class Encuesta extends Model {
 		return $response;
 	}
 
-	 /**
-	 * Custom custom store.
-	 */
+	/**
+	* Custom custom store.
+	*/
    	public function calculateScore(UsuarioEncuesta $userSurvey)
 	{
 		$score = 0;
@@ -486,7 +503,6 @@ class Encuesta extends Model {
    	/**
 	 * Defining Relations
 	*/
-
 	public function usuario_encuesta()
     {
         return $this->hasOne('App\UsuarioEncuesta','codigo_usuario','codigo_usuario');

@@ -36,6 +36,29 @@
 			.bottom-item-list {
 				border-top: none;
 
+				.project-origin {
+					max-width: 1px;
+			    overflow: hidden;
+			    position: relative;
+
+			    .overflowed-text {
+
+			    	&:after {
+				    	position: absolute;
+					    top: 0px;
+					    right: 0px;
+					    content: '';
+					    z-index: 1;
+					    width: 20px;
+					    height: 100%;
+					    -moz-box-shadow: -12px 0px 16px #FFFFFF;
+					    -webkit-box-shadow: -12px 0px 16px #FFFFFF;
+					    box-shadow: -12px 0px 16px #FFFFFF;
+					    background-color: rgba($white, 1);
+			    	}
+			    }
+				}
+
 				&.bottom-item-piece {
 					position: absolute;
 					width: 99%;

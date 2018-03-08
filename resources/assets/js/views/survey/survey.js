@@ -153,12 +153,11 @@ app || (app = {});
 
         renderAdvance: function () {
             var pageState = _.extend({}, this.surveyQuestions.state);
-            pageState.paginationType = this.model.get('tipo_paginacion_encuesta');
             pageState.tipo_porcentaje_avance = this.model.get('tipo_porcentaje_avance');
             pageState.total_preguntas_padre = this.model.get('total_preguntas_padre');
             pageState.total_respuestas_padre = this.model.get('total_respuestas_padre');
 
-            if(pageState.paginationType === 2) {
+            if(pageState.tipo_porcentaje_avance === 1) {
                 pageState.percentage = ((pageState.currentPage - 1) / pageState.lastPage) * 100;
             }else {
                 pageState.percentage = (pageState.total_respuestas_padre / pageState.total_preguntas_padre) * 100;

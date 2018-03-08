@@ -44,7 +44,7 @@
 												<button type="button" class="page-prev-survey button xsmall white-skyblue btn-shadow radius">Anterior</button>
 											</li>
 											<li>
-												<button class="page-next-survey button xsmall sky-blue btn-shadow radius" area-text="<%- label_finalizar ? label_finalizar : 'Finalizar' %>" type="submit" >Siguiente</button>
+												<button class="page-next-survey button xsmall sky-blue btn-shadow radius" area-text="<%- label_finalizar ? label_finalizar : 'Finalizar' %>" type="submit">{{ transtp('forms.nextpage') }}</button>
 											</li>
 										</ul>
 									</div>
@@ -165,13 +165,13 @@
 <script type="text/template" id="survey-progress-indicator-tpl">
 	<div class="survey-progress-indicator">
 		<p class="normal-text text-sm white-text text-right">
-			<% if(paginationType === 2) { %>
+			<% if(tipo_porcentaje_avance === 1) { %>
 				<%- window.formatMessage('survey/message_advance_by_pages', { count: currentPage-1, total: lastPage }) %>
 			<% }else{ %>
 				<%- window.formatMessage('survey/message_advance_by_questions', { count: total_respuestas_padre, total: total_preguntas_padre }) %>
 			<% } %>
 		</p>
-		<div class="progress-bar round" style="width:400px">
+		<div class="progress-bar round">
 			<span class="meter" style="width:<%- percentage+'%' %>"></span>
 		</div>
 	</div>

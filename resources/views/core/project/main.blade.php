@@ -216,23 +216,36 @@
 			</div>
 
 			<div class="bottom-item-list">
-				<ul class="medium-text-right program-icons-shared social-box-icons">
-					<li class="text-left">
+				<ul class="inline-list-grid align-center">
+					<li class="text-left project-origin">
 						<% if(!_.isNull(nombre_ciudad)){ %>
-							<i class="mdi mdi-map-marker mdi-21 gray-light-text"></i>
-							<span class="text-xmd gray-light-text"><%- nombre_ciudad+ ' - ' +distrito_ciudad %></span>
-							<% } %>
+						<ul class="inline-list-grid align-center gray-base-text no-spacing overflowed-text">
+							<li class="has-image">
+								<i class="mdi mdi-map-marker mdi-16 vcenter"></i>
+							</li>
+							<li class="no-wrap">
+								<span class="text-xsm"><%- nombre_ciudad+ ' · ' +distrito_ciudad %></span>
+							</li>
+						</ul>
+						<% } %>
 					</li>
-					<li>
+
+					<li class="text-right no-wrap short-col">
 						<ul id="drop-liked-project-<%- codigo_entidad %>" class="post-social-shared program-shared-list clearfix md-dropdown drop-strip radius" data-dropdown-content>
 							<li>
 								<span class="lighter-text light-text">A <a href="#" class="show-user-likes"><span class="data-count-likes"><%- contador_like %></span> emprendedores</a> les gusta esto.</span>
 							</li>
 						</ul>
-						<a class="data-post-share TPlikelink no-text-like {{ (!Auth::check() && App\RegistroSesion::institution()->votacion_entidades) ? 'vote-system' : '' }}" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta" data-dropdown="drop-liked-project-<%- codigo_entidad %>" aria-controls="drop-liked-project-<%- codigo_entidad %>" data-options="align:top;is_hover:true;hover_timeout:500">
-							<i class="mdi mdi-thumb-up-outline mdi-21"></i>
-							<span class="data-count-likes text-xmd"><%- contador_like %></span>
-						</a>
+						<ul class="social-box-icons">
+							<li class="no-wrap">
+								<a class="data-post-share TPlikelink no-text-like {{ (!Auth::check() && App\RegistroSesion::institution()->votacion_entidades) ? 'vote-system' : '' }}" data-srcparams="<%- srcparams %>" data-csrf-token="{{ csrf_token() }}" title="Me gusta" data-dropdown="drop-liked-project-<%- codigo_entidad %>" aria-controls="drop-liked-project-<%- codigo_entidad %>" data-options="align:top;is_hover:true;hover_timeout:500">
+
+								<i class="mdi mdi-thumb-up-outline mdi-16 vcenter"></i>
+
+								<span class="data-count-likes text-xsm"><%- contador_like %></span>
+								</a>
+							</li>
+						</ul>
 					</li>
 				</ul>
 			</div>
@@ -475,7 +488,7 @@
 									<li>
 										<div class="container-selection-text">
 											<i class="activator-selection mdi mdi-link mdi-24 gray-dark-text vcenter tip-top radius" data-tooltip aria-haspopup="true" title="Haz click para copiar vínculo del proyecto"></i>
-											<span class="selection-text text-sm gray-light-text">
+											<span class="selection-text text-sm gray-base-text">
 												<%- window.Misc.urlFull( Route.route('proyecto.proyecto', {'proyecto': nickname_usuario}) ) %>
 											</span>
 										</div>

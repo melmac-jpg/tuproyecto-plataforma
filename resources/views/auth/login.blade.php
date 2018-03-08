@@ -2,7 +2,7 @@
 
 @section('content')
 	<div id="login-section" class="wrapper-signin has-bgimage">
-
+		
 		<div class="row">
 			<div class="small-12 {{ App\RegistroSesion::getLoginSocial() ? 'tablet-10 medium-9' : 'tablet-6 medium-5' }} tablet-centered columns">
 				<div class="advise-register text-center">
