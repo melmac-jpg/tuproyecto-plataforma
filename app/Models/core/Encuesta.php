@@ -166,7 +166,7 @@ class Encuesta extends Model {
 				$object->color_fondo_encuesta = $survey->color_fondo_encuesta;
 				$object->color_encuesta = $survey->color_encuesta;
 				$object->paginacion_encuesta = $survey->paginacion_encuesta;
-				$object->redirect_to = $survey->redirect_encuesta ?: URL::route('home');
+				$object->redirect_to = $survey->redirect_encuesta;
 				$object->preguardado_encuesta = $survey->preguardado_encuesta;
 				$object->cancelar_encuesta = $survey->cancelar_encuesta;
 				$object->tipo_paginacion_encuesta = $survey->tipo_paginacion_encuesta;
@@ -200,7 +200,7 @@ class Encuesta extends Model {
 					$object->total_preguntas_padre = $arQuestions->where('clase_pregunta_encuesta', PreguntaEncuesta::getClass('question'))->count();
 					$object->total_respuestas_padre = 0;
 
-					if($survey->tipo_porcentaje_avance == self::getAdvanceType('questions')) {						
+					if($survey->tipo_porcentaje_avance == self::getAdvanceType('questions')) {
 						if(Auth::check() && $userSurvey instanceof UsuarioEncuesta) {
 							$object->total_respuestas_padre = $userSurvey->answers($version);
 						}
@@ -394,7 +394,7 @@ class Encuesta extends Model {
 				return $response;
 			}
 		}
-		
+
 		$response->success = true;
 		return $response;
 	}
@@ -465,10 +465,10 @@ class Encuesta extends Model {
 
 			$surveyInstitution = $this->encuesta_institucion()->join('core.lugar_aplicacion', 'lugar_aplicacion.codigo_lugar_aplicacion', '=', 'encuesta_institucion.codigo_lugar_aplicacion')->where('codigo_institucion', RegistroSesion::getInstitution())->where('codigo_recurso', $codigo_convocatoria)->where('codigo_modulo', Modulo::getModule('calls'))->first();
 
-		}else if($request->has('url_fase')) {	
-			// Find phase		
+		}else if($request->has('url_fase')) {
+			// Find phase
 			$fase = Fase::where('url_fase', $request->url_fase)->first();
-			if(!$fase instanceof Fase) { 
+			if(!$fase instanceof Fase) {
 				throw new \Exception(sprintf('%s:%s', 'Encuesta resource', "Fase url_fase $request->url_fase"));
 			}
 

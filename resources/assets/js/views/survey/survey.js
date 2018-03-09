@@ -672,7 +672,6 @@ app || (app = {});
 
 					if( resp.message ) {
 						_this.$el.html( _this.templateAlert({message:resp.message}) );
-
 					}else if( _this.model.get('redirect_to') ) {
 						window.Misc.redirect( window.Misc.urlFull(_this.model.get('redirect_to')) );
 					}
