@@ -772,6 +772,7 @@ PATHS.copy[libsPath +'/cldr-data/supplemental/currencyData.json'] = elixir.confi
 PATHS.copy[libsPath +'/cldr-data/supplemental/numberingSystems.json'] = elixir.config.publicPath +'/cldr/supplemental/numberingSystems.json';
 PATHS.copy[libsPath +'/cldr-data/supplemental/plurals.json'] = elixir.config.publicPath +'/cldr/supplemental/plurals.json';
 PATHS.copy[libsPath +'/cldr-data/supplemental/ordinals.json'] = elixir.config.publicPath +'/cldr/supplemental/ordinals.json';
+PATHS.copy['./resources/lang/es/messages.json'] = elixir.config.publicPath +'/js/lang/es/messages.json';
 // player flashmediaelement.js and silverlightmediaelement.js for swf
 PATHS.copy[libsPath +'/mediaelement/build/flashmediaelement.swf'] = elixir.config.publicPath +'/js/vendor/flashmediaelement.swf';
 PATHS.copy[libsPath +'/mediaelement/build/silverlightmediaelement.xap'] = elixir.config.publicPath +'/js/vendor/silverlightmediaelement.xap';

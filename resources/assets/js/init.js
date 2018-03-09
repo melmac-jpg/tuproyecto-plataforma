@@ -2244,7 +2244,7 @@ var app = app || {};
             extendSpinnerWidget();
 
             // function to format messages
-            $.getJSON(window.Misc.urlFull('../resources/lang/es/messages.json'), function(jsonMessages) {
+            $.getJSON(window.Misc.urlFull('js/lang/es/messages.json'), function(jsonMessages) {
                 // load globalize messages from json file
                 Globalize.loadMessages(jsonMessages);
 
