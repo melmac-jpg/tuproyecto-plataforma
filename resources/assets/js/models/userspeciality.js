@@ -18,7 +18,8 @@ app || (app = {});
         defaults: {
             'codigo_usuario': 0,
             'codigo_estado': 0,
-            'nombre_especialidad': ''
+            'nombre_especialidad': '',
+            'descripcion_especialidad': ''
         },
 
         /**
@@ -33,7 +34,7 @@ app || (app = {});
         * @param Object. modified attributes model
         */
         validate: function (attrs) {
-            
+
         }
     });
 

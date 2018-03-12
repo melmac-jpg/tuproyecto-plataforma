@@ -1,6 +1,6 @@
 /**
 * Class MentorSpecialitiesItemView extends of Backbone View
-* @author TuProyecto || Desarrollador : @xindykatalina
+* @author TuProyecto || Desarrolladores : @xindykatalina, @dortegon
 * @link http://TuProyecto.com
 */
 
@@ -49,7 +49,6 @@ app || (app = {});
             attributes.owner = this.parameters['owner'];
 
             this.$el.html( this.template(attributes) );
-
             return this;
         },
 

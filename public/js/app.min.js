@@ -549,6 +549,20 @@
                 waitingForResponse: 'Procesando...'
             },
 
+            getTypeID: {
+                'cc': 1,
+                'ce': 2,
+                'nit': 3,
+                'ti': 4,
+                'p': 5,
+                'rc': 6,
+                'nui': 7
+            },
+
+            getTypeSpecialty: {
+                'other': 16
+            },
+
             confirmMessage: "Estás seguro que quieres eliminar {filename}?"
         };
 
@@ -5939,7 +5953,8 @@ app || (app = {});
         defaults: {
             'codigo_usuario': 0,
             'codigo_estado': 0,
-            'nombre_especialidad': ''
+            'nombre_especialidad': '',
+            'descripcion_especialidad': ''
         },
 
         /**
@@ -5954,7 +5969,7 @@ app || (app = {});
         * @param Object. modified attributes model
         */
         validate: function (attrs) {
-            
+
         }
     });
 
@@ -11281,13 +11296,14 @@ app || (app = {});
             var indEvent = $(e.target).data('event');
 
             if( indEvent !== undefined && indEvent !== '' ) {
-                this.model.set({codigo_evento: indEvent}, {silent: true});            
+                this.model.set({codigo_evento: indEvent}, {silent: true});
                 this.showModal();
                 this.model.fetch({data: {type:type , processData: true}});
             }
         }
     });
 })(jQuery, this, this.document);
+
 /**
 * Class ForumTitleView of Backbone View
 * @author TuProyecto || Desarrollador : @dropecamargo
@@ -16804,7 +16820,7 @@ app || (app = {});
 })(jQuery, this, this.document);
 /**
 * Class MentoringCreateMentorView extends of Backbone View
-* @author TuProyecto || Desarrollador: @xindykatalina
+* @author TuProyecto || Desarrolladores: @xindykatalina, @dortegon
 * @link http://TuProyecto.com
 */
 
@@ -17767,7 +17783,7 @@ app || (app = {});
 
 /**
 * Class MentorEditSpecialities extends of Backbone View
-* @author TuProyecto || Desarrollador : @xindykatalina
+* @author TuProyecto || Desarrolladores : @xindykatalina, @dortegon
 * @link http://TuProyecto.com
 */
 
@@ -17780,8 +17796,8 @@ app || (app = {});
 
 		el: '#mentor-specialities-container',
 		events: {
-			'change #codigo_especialidad': 'onEditForm'
-		},
+			'change #codigo_especialidad': 'onChangeSpecialty'
+        },
 		parameters: {
 			codigo_usuario: '',
             owner: ''
@@ -17792,7 +17808,7 @@ app || (app = {});
 		*/
 		initialize : function(opts) {
 
-			_.bindAll(this, 'beforeRender', 'render', 'afterRender');
+			_.bindAll(this, 'beforeRender', 'render', 'afterRender', 'onAccept');
 
 			 // Extend options parameters
 			if( _.isObject(opts.parameters) ){
@@ -17803,6 +17819,7 @@ app || (app = {});
 			this.$noResults = this.$('.no-results-filter');
 			this.$fieldEditing = this.$('.select-specialities-mentor');
 			this.$wrapperData = this.$('.list-specialities-mentor');
+            this.$modalOtherSpecialty = $('#modal-mentor-other-specialty-tp');
 
 			var _this = this;
 			this.render = _.wrap(this.render, function(render) {
@@ -17826,6 +17843,9 @@ app || (app = {});
 			this.on( 'beforeRender', this.beforeRender );
 			this.on( 'afterRender', this.afterRender );
 
+            // custom event handler
+            $('#form-mentor-other-specialty').off('submit', this.onAccept);
+            $('#form-mentor-other-specialty').on('submit', this.onAccept);
 		},
 
 		/*
@@ -17876,22 +17896,36 @@ app || (app = {});
 				window.initComponent.initConfigForm();
 		},
 
+        onChangeSpecialty: function (e) {
+            e.preventDefault();
+            if( $(e.currentTarget).val() == window._tp.getTypeSpecialty['other'] ){
+                this.$modalOtherSpecialty.foundation('reveal', 'open');
+            }else{
+                this.onEditForm();
+            }
+        },
+
+        onAccept: function (e) {
+            e.preventDefault();
+            var descriptionSpecialty = $(e.currentTarget).find('#descripcion_especialidad').val();
+            this.onEditForm( descriptionSpecialty );
+        },
+
 		/**
 		* update specialities
 		*/
-		onEditForm: function (e) {
+		onEditForm: function ( data = null ) {
+			attributes = {
+                'codigo_especialidad': this.$('#codigo_especialidad').find('option:selected').val(),
+                'descripcion_especialidad': !_.isNull(data) ? data : '',
+                'codigo_usuario': this.parameters['codigo_usuario'],
+                '_token': $('meta[name="csrf-token"]').attr('content')
+            }
 
-			if( e !== undefined )
-                e.preventDefault();
-			data = {
-				'codigo_especialidad': this.$('#codigo_especialidad').find('option:selected').val(),
-				'codigo_usuario': this.parameters['codigo_usuario'],
-				'_token': $('meta[name="csrf-token"]').attr('content')
-			}
-			if( _.isUndefined(this.collection.findWhere( {'codigo_especialidad': parseInt(data['codigo_especialidad']) } )) ){
+			if( _.isUndefined(this.collection.findWhere( {'codigo_especialidad': parseInt(attributes['codigo_especialidad']) } )) ){
 
 				this.loadSpinnerAdd();
-				this.collection.create(data, {patch:true, wait:true});
+				this.collection.create(attributes, {patch:true, wait:true});
 
 				return;
 			}
@@ -17904,7 +17938,6 @@ app || (app = {});
 		* @param Object specialitiesModel Model instance
 		*/
 		addOne: function (specialitiesModel) {
-
 			var view = new app.MentorSpecialitiesItemView( {
 				model: specialitiesModel,
 				parameters: {
@@ -17955,6 +17988,9 @@ app || (app = {});
 				'wrap': this.$el,
 				'direct': false
 			});
+
+            this.$modalOtherSpecialty.foundation('reveal', 'close');
+            this.$modalOtherSpecialty.find('#descripcion_especialidad').val('');
 		}
 	});
 
@@ -17962,7 +17998,7 @@ app || (app = {});
 
 /**
 * Class MentorSpecialitiesItemView extends of Backbone View
-* @author TuProyecto || Desarrollador : @xindykatalina
+* @author TuProyecto || Desarrolladores : @xindykatalina, @dortegon
 * @link http://TuProyecto.com
 */
 
@@ -18011,7 +18047,6 @@ app || (app = {});
             attributes.owner = this.parameters['owner'];
 
             this.$el.html( this.template(attributes) );
-
             return this;
         },
 
@@ -18060,6 +18095,7 @@ app || (app = {});
     });
 
 })(jQuery, this, this.document);
+
 /**
 * Class EditPersonEconomicSectorList extends of Backbone View
 * @author TuProyecto || Desarrollador : @xindykatalina
@@ -50444,11 +50480,13 @@ app || (app = {});
         templateEntity: _.template( ($('#step-profile-entity-tpl').html() || '') ),
         templateMainImg: _.template( ($('#main-image-profile-tpl').html() || '') ),
         templateProfessions: _.template( ($('#professions-profile-tpl').html() || '') ),
+        templateIdentifications: _.template( ($('#identification-user-tpl').html() || '') ),
         events: {
         	'submit #form-step-profile': 'onStore',
             'click #change-image-step-profile': 'onChangeImage',
             'change .change-nickname-profile': 'onChangeNickname',
-            'change #codigo_nivel_educacion': 'onChangeLevelEducation'
+            'change #codigo_nivel_educacion': 'onChangeLevelEducation',
+            'change #tipo_identificacion_usuario': 'onChangeTypeID'
         },
         parameters: {
            //
@@ -50527,6 +50565,12 @@ app || (app = {});
                 if( $.inArray( this.model.get('codigo_nivel_educacion'), [window._tp.levelEducation.other, window._tp.levelEducation.baccalaureate] ) == -1 ) {
                     this.renderLevelProfessions();
                 }
+
+                if( !_.isUndefined(this.model.get('tipo_identificacion_usuario')) && !_.isNull(this.model.get('tipo_identificacion_usuario')) ){
+                    this.validateInputIdentity( this.model.get('tipo_identificacion_usuario') );
+                }else{
+                    this.validateInputIdentity();
+                }
             }
         },
 
@@ -50568,7 +50612,7 @@ app || (app = {});
 
             if( typeof(window.initComponent.configInputMask) == 'function' && _.has($.fn, 'inputmask') )
                 window.initComponent.configInputMask();
-            
+
             if( typeof window.initComponent.initConfigForm == 'function' )
                 window.initComponent.initConfigForm();
 
@@ -50578,7 +50622,7 @@ app || (app = {});
         * Load spinner on the request
         */
         loadSpinner: function () {
-             window.Misc.setSpinner( this.$el );
+            window.Misc.setSpinner( this.$el );
         },
 
         /**
@@ -50660,6 +50704,34 @@ app || (app = {});
             if( $.inArray( parseInt($(e.currentTarget).val()), [window._tp.levelEducation.other, window._tp.levelEducation.baccalaureate] ) == -1 ) {
                 this.renderLevelProfessions();
             }
+        },
+
+        /**
+        * Change type ID
+        */
+        onChangeTypeID: function (e) {
+            e.preventDefault();
+            var typeIdentity = $(e.currentTarget).val();
+            this.validateInputIdentity( typeIdentity );
+        },
+
+        validateInputIdentity: function (data) {
+
+            var attributes = this.model.toJSON(),
+                classInput = '',
+                limit = '';
+
+            if( data == window._tp.getTypeID['cc'] || data == window._tp.getTypeID['nit'] || data == window._tp.getTypeID['ti'] ){
+                attributes.classInput = 'indetification-mask';
+                if( data == window._tp.getTypeID['nit'] ){
+                    attributes.limit = '9';
+                }else{
+                    attributes.limit = '10';
+                }
+            }
+
+            this.$('#identification-user').html( this.templateIdentifications( attributes ) );
+            this.ready();
         },
 
         /**

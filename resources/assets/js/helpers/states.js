@@ -312,6 +312,20 @@
                 waitingForResponse: 'Procesando...'
             },
 
+            getTypeID: {
+                'cc': 1,
+                'ce': 2,
+                'nit': 3,
+                'ti': 4,
+                'p': 5,
+                'rc': 6,
+                'nui': 7
+            },
+
+            getTypeSpecialty: {
+                'other': 16
+            },
+
             confirmMessage: "Estás seguro que quieres eliminar {filename}?"
         };
 

@@ -49,8 +49,11 @@
 									</select>
 									<div class="content-data-list content-specialities-list">
 										<ul class="list-info-editing list-specialities-mentor list-highlighted text-md">
-											{{-- Render views item of specialities --}}
+											{{-- Render views item of specialities id="specialities-item-mentor-tpl" --}}
 										</ul>
+										<div id="other-specialty">
+											{{-- Render template id="other-specialty-tpl" --}}
+										</div>
 									</div>
 								</div>
 							</div>
@@ -78,7 +81,7 @@
 								<div id="mentor-specialities-container" class="input-field">
 									<select name="codigo_especialidad_destaca" id="codigo_especialidad_destaca" class="choice-filter-specialities" required data-placeholder="Seleccione una especialidad" placeholder="Seleccione una especialidad">
 										<option value="" selected disabled>Seleccione una especialidad</option>
-										@foreach( App\Especialidad::getSpecialties() as $key => $value )
+										@foreach( App\Especialidad::getSpecialties( App\Especialidad::getSpecialty('other') ) as $key => $value )
 											<option value="{{ $key }}" <%- codigo_especialidad == '{{ $key }}' ? 'selected': ''%> >{{ $value }}</option>
 										@endforeach
 									</select>

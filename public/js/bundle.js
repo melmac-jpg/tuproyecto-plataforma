@@ -124366,7 +124366,7 @@ module.exports={
 	"NODE_ENV": "development",
 	"TEST": true,
 	"port": 3001,
-	"host": "http://tuproyecto.com",
+	"host": "http://localhost",
 	"db": {
 		"name": "tuproyecto",
 		"host": "localhost",
@@ -136221,6 +136221,20 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
                 failUpload: 'La carga falló',
                 paused: 'Pausado',
                 waitingForResponse: 'Procesando...'
+            },
+
+            getTypeID: {
+                'cc': 1,
+                'ce': 2,
+                'nit': 3,
+                'ti': 4,
+                'p': 5,
+                'rc': 6,
+                'nui': 7
+            },
+
+            getTypeSpecialty: {
+                'other': 16
             },
 
             confirmMessage: "Estás seguro que quieres eliminar {filename}?"

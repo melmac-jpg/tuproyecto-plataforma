@@ -1,6 +1,6 @@
 /**
 * Class MentorEditSpecialities extends of Backbone View
-* @author TuProyecto || Desarrollador : @xindykatalina
+* @author TuProyecto || Desarrolladores : @xindykatalina, @dortegon
 * @link http://TuProyecto.com
 */
 
@@ -13,8 +13,8 @@ app || (app = {});
 
 		el: '#mentor-specialities-container',
 		events: {
-			'change #codigo_especialidad': 'onEditForm'
-		},
+			'change #codigo_especialidad': 'onChangeSpecialty'
+        },
 		parameters: {
 			codigo_usuario: '',
             owner: ''
@@ -25,7 +25,7 @@ app || (app = {});
 		*/
 		initialize : function(opts) {
 
-			_.bindAll(this, 'beforeRender', 'render', 'afterRender');
+			_.bindAll(this, 'beforeRender', 'render', 'afterRender', 'onAccept');
 
 			 // Extend options parameters
 			if( _.isObject(opts.parameters) ){
@@ -36,6 +36,7 @@ app || (app = {});
 			this.$noResults = this.$('.no-results-filter');
 			this.$fieldEditing = this.$('.select-specialities-mentor');
 			this.$wrapperData = this.$('.list-specialities-mentor');
+            this.$modalOtherSpecialty = $('#modal-mentor-other-specialty-tp');
 
 			var _this = this;
 			this.render = _.wrap(this.render, function(render) {
@@ -59,6 +60,9 @@ app || (app = {});
 			this.on( 'beforeRender', this.beforeRender );
 			this.on( 'afterRender', this.afterRender );
 
+            // custom event handler
+            $('#form-mentor-other-specialty').off('submit', this.onAccept);
+            $('#form-mentor-other-specialty').on('submit', this.onAccept);
 		},
 
 		/*
@@ -109,22 +113,36 @@ app || (app = {});
 				window.initComponent.initConfigForm();
 		},
 
+        onChangeSpecialty: function (e) {
+            e.preventDefault();
+            if( $(e.currentTarget).val() == window._tp.getTypeSpecialty['other'] ){
+                this.$modalOtherSpecialty.foundation('reveal', 'open');
+            }else{
+                this.onEditForm();
+            }
+        },
+
+        onAccept: function (e) {
+            e.preventDefault();
+            var descriptionSpecialty = $(e.currentTarget).find('#descripcion_especialidad').val();
+            this.onEditForm( descriptionSpecialty );
+        },
+
 		/**
 		* update specialities
 		*/
-		onEditForm: function (e) {
+		onEditForm: function ( data = null ) {
+			attributes = {
+                'codigo_especialidad': this.$('#codigo_especialidad').find('option:selected').val(),
+                'descripcion_especialidad': !_.isNull(data) ? data : '',
+                'codigo_usuario': this.parameters['codigo_usuario'],
+                '_token': $('meta[name="csrf-token"]').attr('content')
+            }
 
-			if( e !== undefined )
-                e.preventDefault();
-			data = {
-				'codigo_especialidad': this.$('#codigo_especialidad').find('option:selected').val(),
-				'codigo_usuario': this.parameters['codigo_usuario'],
-				'_token': $('meta[name="csrf-token"]').attr('content')
-			}
-			if( _.isUndefined(this.collection.findWhere( {'codigo_especialidad': parseInt(data['codigo_especialidad']) } )) ){
+			if( _.isUndefined(this.collection.findWhere( {'codigo_especialidad': parseInt(attributes['codigo_especialidad']) } )) ){
 
 				this.loadSpinnerAdd();
-				this.collection.create(data, {patch:true, wait:true});
+				this.collection.create(attributes, {patch:true, wait:true});
 
 				return;
 			}
@@ -137,7 +155,6 @@ app || (app = {});
 		* @param Object specialitiesModel Model instance
 		*/
 		addOne: function (specialitiesModel) {
-
 			var view = new app.MentorSpecialitiesItemView( {
 				model: specialitiesModel,
 				parameters: {
@@ -188,6 +205,9 @@ app || (app = {});
 				'wrap': this.$el,
 				'direct': false
 			});
+
+            this.$modalOtherSpecialty.foundation('reveal', 'close');
+            this.$modalOtherSpecialty.find('#descripcion_especialidad').val('');
 		}
 	});
 

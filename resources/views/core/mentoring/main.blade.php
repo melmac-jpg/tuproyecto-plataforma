@@ -1290,6 +1290,11 @@
 		<% } %>
 	</script>
 
+	<script type="text/template" id="other-specialty-tpl">
+		<h5 class="thin-header sky-blue-text">¿Cuál?</h5>
+		<em><%- descripcion_especialidad %></em>
+	</script>
+
 	<script type="text/template" id="evaluation-mentor-tpl">
 		<div class="row">
 			<div class="small-12 columns">
@@ -1383,5 +1388,4 @@
 			</div>
 		</div>
 	</script>
-
 @stop
