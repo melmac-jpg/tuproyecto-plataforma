@@ -1,0 +1,99 @@
+{
+	"root": {
+		"community": {
+			"publish_button_msg": "Crea una publicación aquí",
+			"publish_create_button": "Publicar",
+			"publish_cancel_button": "Cancelar",
+			"leave_channel": "Abandonar canal",
+			"no_results": "No hay entradas para el canal",
+			"entry_actions": {
+				"edit_entry": "Editar publicación",
+				"delete_entry": "Eliminar"
+			},
+			"verify_account": {
+				"description": "Verifica tu cuenta para acceder a contenido premium",
+				"label_action": "Activar cuenta"
+			},
+			"confirm_delete_title": "Eliminar publicación",
+			"confirm_delete_message": "Esta publicación se eliminará y ya no podrás encontrarla."
+		},
+		"discussion": {
+			"placeholder_field": "Escribe tu comentario",
+			"button_submit": "Comentar",
+			"no_results": "Inicia una discusión"
+		},
+		"comment": {
+			"no_results": "Inicia un comentario de discusión"
+		},
+		"confirm_window": {
+			"cancel_button": "Cancelar",
+			"confirm_button": "Confirmar"
+		},
+		"like": {
+			"no_results": "Sé el primero a quien le gusta esta publicación.",
+			"whoLikeThis_title": "Personas a quienes les gusta esto",
+			"ilike_text": "Me gusta",
+			"likeExcludingMe": [
+				"{0, plural,",
+				"=0 {Sé el primero a quien le}",
+				"one {A <a><span class=\"data-count-likes\">#</span> emprendedor</a> le}",
+				"other {A <a><span class=\"data-count-likes\">#</span> emprendedores</a> les}",
+				"} gusta esta publicación."
+			],
+			"likeIncludingMe": [
+				"{0, plural, offset:1",
+				"=0 {Sé el primero a quien le}",
+				"=1 {A ti te}",
+				"one {A ti y a <a>otro emprendedor</a> les}",
+				"other {A ti y a <a><span class=\"data-count-likes\">#</span> emprendedores</a> más les}",
+				"} gusta esta publicación."
+			]
+		},
+		"survey": {
+			"message_advance_by_questions": [
+				"Has respondido {count, plural,",
+				"one {1 pregunta}",
+				"other {# preguntas}",
+				"} de {total}"
+			],
+			"message_advance_by_pages": [
+				"Has completado {count, plural,",
+				"one {1 pagina}",
+				"other {# paginas}",
+				"} de {total}"
+			]
+		}
+	},
+	"es-CO": {
+		"likedBy": [
+			"A {count, plural, offset:2",
+			"=1 {{firstLikedName} le}",
+			"=2 {{firstLikedName} y a {secondLikedName} les}",
+			"other {{firstLikedName}, {secondLikedName} y a # más les}",
+			"} {lastConcat}"
+		],
+		"payment": {
+			"card_error": {
+				"invalid_number": "El número de la tarjeta no es un número de tarjeta de crédito valida.",
+				"incorrect_number": "Tu número de tarjeta es incorrecto.",
+				"invalid_expiry_month": "El mes de expiración de tu tarjeta no es valido.",
+				"invalid_expiry_year": "El año de expiración de tu tarjeta no es valido.",
+				"invalid_cvc": "El código de seguridad de la tarjeta no es valido.",
+				"expired_card": "La tarjeta ha expirado.",
+				"incorrect_cvc": "El código de seguridad de la tarjeta es incorrecto.",
+				"card_declined": "La tarjeta fue rechazada.",
+				"processing_error": "Se ha producido un error al procesar la tarjeta."
+			},
+			"authorized": {
+				"approved_by_network": "Pago completo."
+			}
+		},
+		"redcoo": {
+			"community": {
+				"verify_account": {
+					"label_action": "Activa tu membresía de asociado"
+				}
+			}
+		}
+	}
+}

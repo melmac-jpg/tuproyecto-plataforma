@@ -15,6 +15,7 @@ app || (app = {});
 		templateGrouping: _.template( ($('#survey-wrapper-questions-tpl').html() || '') ),
 		templateAlert: _.template( ($('#survey-alert-box-tpl').html() || '') ),
 		templateInvalidMsg: _.template( ($('#survey-invalid-message-tpl').html() || '') ),
+        templateProgress: _.template( ($('#survey-progress-indicator-tpl').html() || '') ),
 		events: {
 			// 'click .page-next-survey': 'onNextPage',
 			'click .page-prev-survey': 'onPrevPage',
@@ -69,11 +70,12 @@ app || (app = {});
 
 			// Events Listeners
 			this.listenTo(this.model, 'change:codigo_encuesta', this.render);
-			this.listenTo(this.model, 'change:preguntas', this.renderQuestions);
-			this.listenTo(this.model, 'request', this.loadSpinner);
-			this.listenTo(this.model, 'sync', this.responseServer);
-			// this.listenTo(this.surveyQuestions, 'add', this.addOne);
-			this.listenTo(this.surveyQuestions, 'reset', this.addAll);
+            this.listenTo(this.model, 'change:preguntas', this.renderQuestions);
+            this.listenTo(this.model, 'request', this.loadSpinner);
+            this.listenTo(this.model, 'sync', this.responseServer);
+            // this.listenTo(this.surveyQuestions, 'add', this.addOne);
+            this.listenTo(this.surveyQuestions, 'reset', this.addAll);
+            this.listenTo(this.surveyQuestions, 'pageable:state:change', this.renderAdvance);
 
 			this.on('beforeRender', this.beforeRender);
 			this.on('afterRender', this.afterRender);
@@ -93,6 +95,7 @@ app || (app = {});
 			this.$contentQuestions = this.$('#content-asked-questions');
 			this.$btnsActions = this.$('.buttons-action-survey');
 			this.$formSurvey = this.$('#form-survey-base');
+            this.$wrapProgress = this.$('.wrap-progress-indicator');
 
 			// overwrite model id attribute
 			if( this.model.changed.codigo_encuesta !== undefined ) {
@@ -148,11 +151,25 @@ app || (app = {});
 				window.initComponent.configInputMask();
 		},
 
+        renderAdvance: function () {
+            var pageState = _.extend({}, this.surveyQuestions.state);
+            pageState.tipo_porcentaje_avance = this.model.get('tipo_porcentaje_avance');
+            pageState.total_preguntas_padre = this.model.get('total_preguntas_padre');
+            pageState.total_respuestas_padre = this.model.get('total_respuestas_padre');
+
+            if(pageState.tipo_porcentaje_avance === 1) {
+                pageState.percentage = ((pageState.currentPage - 1) / pageState.lastPage) * 100;
+            }else {
+                pageState.percentage = (pageState.total_respuestas_padre / pageState.total_preguntas_padre) * 100;
+            }
+
+            this.$wrapProgress.html( this.templateProgress(pageState) );
+        },
+
 		/**
 		* Load spinner on the request
 		*/
 		loadSpinner: function ( target ) {
-
 			window.Misc.setSpinner( this.$el );
 		},
 
@@ -635,8 +652,6 @@ app || (app = {});
 
 			this.model.save(data, {patch:true, wait:true, success: function (model, resp, opts) {
 
-				console.log(model, resp);
-
 				if( !resp.success )
 					return;
 
@@ -657,7 +672,6 @@ app || (app = {});
 
 					if( resp.message ) {
 						_this.$el.html( _this.templateAlert({message:resp.message}) );
-
 					}else if( _this.model.get('redirect_to') ) {
 						window.Misc.redirect( window.Misc.urlFull(_this.model.get('redirect_to')) );
 					}
@@ -822,7 +836,6 @@ app || (app = {});
 					}
 				}
 			});
-
 			cancelConfirm.render();
 		},
 

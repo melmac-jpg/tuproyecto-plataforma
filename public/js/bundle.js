@@ -124369,7 +124369,7 @@ module.exports={
 	"host": "http://localhost",
 	"db": {
 		"name": "tuproyecto",
-		"host": "localhost",
+		"host": "172.31.44.90",
 		"username": "tuproyecto",
 		"password": "mongoTupr0y3ct0"
 	},
@@ -125694,7 +125694,7 @@ var BaseModal = function (_Component) {
                 ),
                 !noClose && _react2.default.createElement(
                     'a',
-                    { className: 'close content-close close-reveal-modal' },
+                    { className: 'close close-reveal-modal' },
                     '\xD7'
                 )
             );
@@ -127744,7 +127744,7 @@ var renderPreload = function renderPreload(count) {
             preload: _initApp.loadSVGItemAnimation,
             image: _states.thumbs.preloadItem(),
             width: '100%',
-            height: 'auto'
+            height: '100%'
         });
     });
 };
@@ -128351,7 +128351,7 @@ var renderPreload = function renderPreload(count) {
             preload: _initApp.loadSVGItemAnimation,
             image: _states.thumbs.preloadItem(),
             width: '100%',
-            height: 'auto'
+            height: '100%'
         });
     });
 };
@@ -131290,6 +131290,8 @@ var _reactRedux = require('react-redux');
 
 var _redux = require('redux');
 
+var _reactRouterDom = require('react-router-dom');
+
 var _paginateThis = require('@orange-marmalade/paginate-this');
 
 var _wall = require('../../stores/wall');
@@ -131457,7 +131459,7 @@ var mapDispatchToProps = function mapDispatchToProps(dispatch) {
 exports.default = (0, _reactRedux.connect)(mapStateToProps, mapDispatchToProps)(EntryActions);
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../../init-app":572,"../../stores/wall":597,"../confirm-window":508,"@orange-marmalade/paginate-this":33,"prop-types":252,"react":470,"react-redux":406,"redux":484}],551:[function(require,module,exports){
+},{"../../init-app":572,"../../stores/wall":597,"../confirm-window":508,"@orange-marmalade/paginate-this":33,"prop-types":252,"react":470,"react-redux":406,"react-router-dom":426,"redux":484}],551:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -133582,11 +133584,17 @@ var Publishing = function Publishing(_ref2) {
                         codChannel: currentChannel ? currentChannel.codigoCanal : ''
                     }
                 } }) : null,
-            isModal ? _react2.default.createElement(_reactRouterDom.Route, { path: match.url + '/create/:formPublish', render: function render(props) {
+            isModal ? _react2.default.createElement(_reactRouterDom.Route, { path: match.url + '/(create|edit)/:formPublish', render: function render(props) {
                     return _react2.default.createElement(SwitchForm, _extends({ onClose: handleBack, channelUrl: match.params.channel, style: styles.choosingBox }, props));
                 } }) : null,
             isModal ? _react2.default.createElement(_reactRouterDom.Route, { path: match.url + '/create', render: function render(props) {
-                    return _react2.default.createElement(_choosePublishing2.default, _extends({ onClose: handleBack, style: styles.choosingBox }, props));
+                    return props.history.action === 'PUSH' ? _react2.default.createElement(_choosePublishing2.default, _extends({ onClose: handleBack, style: styles.choosingBox }, props)) : _react2.default.createElement(_reactRouterDom.Redirect, { to: {
+                            pathname: '' + match.url,
+                            state: {
+                                channel: currentChannel ? currentChannel.urlCanal : '',
+                                codChannel: currentChannel ? currentChannel.codigoCanal : ''
+                            }
+                        } });
                 } }) : null,
             !passPrivacity ? _react2.default.createElement(_reactRouterDom.Route, { path: '' + match.url, component: _formSubscribeChannel2.default }) : null,
             passPrivacity ? _react2.default.createElement(_reactRouterDom.Route, { path: '' + match.url, render: function render(props) {
@@ -135183,7 +135191,9 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
         , urlFull: function urlFull(route) {
             var baseUrl = typeof process !== 'undefined' && process.env.host ? process.env.NODE_ENV !== 'production' || process.env.TEST ? process.env.host + process.env.BASE_PATHNAME : process.env.host : document.url;
 
-            if (!this.isUrl(baseUrl) || this.isUrl(route)) return route;
+            if (!this.isUrl(baseUrl) || this.isUrl(route)) {
+                return route;
+            }
 
             route || (route = '');
             var patt = /^\//;
@@ -136197,7 +136207,6 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
             levelEducation: {
                 'other': 7,
                 'baccalaureate': 8
-
             },
 
             messages: {
@@ -143115,6 +143124,20 @@ module.exports={
 				"one {A ti y a <a>otro emprendedor</a> les}",
 				"other {A ti y a <a><span class=\"data-count-likes\">#</span> emprendedores</a> más les}",
 				"} gusta esta publicación."
+			]
+		},
+		"survey": {
+			"message_advance_by_questions": [
+				"Has respondido {count, plural,",
+				"one {1 pregunta}",
+				"other {# preguntas}",
+				"} de {total}"
+			],
+			"message_advance_by_pages": [
+				"Has completado {count, plural,",
+				"one {1 pagina}",
+				"other {# paginas}",
+				"} de {total}"
 			]
 		}
 	},

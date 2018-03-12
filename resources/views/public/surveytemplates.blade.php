@@ -7,10 +7,15 @@
 					<div class="row">
 						<div class="small-12 columns">
 							<div class="panel-content with-title content-detail-survey">
-								<h4 class="title-panel white-text bold-header" style="<%- color_encuesta ? 'color:'+ color_encuesta +';' : '' %><%- color_fondo_encuesta ? 'background-color:'+ color_fondo_encuesta +';' : '' %>">
-									<i class="mdi mdi-pencil-box-outline mdi-36 vcenter icon-title"></i>
-									<%- nombre_encuesta %>
-								</h4>
+								<ul class="title-panel inline-list-grid align-center no-spacing white-text" style="<%- color_encuesta ? 'color:'+ color_encuesta +';' : '' %><%- color_fondo_encuesta ? 'background-color:'+ color_fondo_encuesta +';' : '' %>">
+									<li class="short-col"><i class="mdi mdi-pencil-box-outline mdi-36 vcenter icon-title"></i></li>
+									<li>
+										<h4 class="bold-header clean-header"><%- nombre_encuesta %></h4>
+									</li>
+									<li class="short-col wrap-progress-indicator">
+										{{-- render percentage progress template:#survey-progress-indicator-tpl --}}
+									</li>
+								</ul>
 								<% if(descripcion_encuesta) { %>
 									<div class="gray-dark-text description-survey"><%= descripcion_encuesta %></div>
 								<% } %>
@@ -39,7 +44,7 @@
 												<button type="button" class="page-prev-survey button xsmall white-skyblue btn-shadow radius">Anterior</button>
 											</li>
 											<li>
-												<button class="page-next-survey button xsmall sky-blue btn-shadow radius" area-text="<%- label_finalizar ? label_finalizar : 'Finalizar' %>" type="submit" >Siguiente</button>
+												<button class="page-next-survey button xsmall sky-blue btn-shadow radius" area-text="<%- label_finalizar ? label_finalizar : 'Finalizar' %>" type="submit">{{ transtp('forms.nextpage') }}</button>
 											</li>
 										</ul>
 									</div>
@@ -104,7 +109,7 @@
 				</div>
 			</div>
 		{!! Form::close() !!}
-		<a class="close content-close close-reveal-modal">&#215;</a>
+		<a class="close close-reveal-modal">&#215;</a>
 	</div>
 </script>
 {{-- template review survey --}}
@@ -135,12 +140,14 @@
 	</div>
 </script>
 
-{{-- wrapper questions survey --}}
+{{-- wrapper group questions survey --}}
 <script type="text/template" id="survey-wrapper-questions-tpl">
 	<div id="grouping-survey-<%- codigo_grupo_pregunta_encuesta %>" class="grouping-survey-questions panel-item">
 		<div class="title-panel">
-			<h4 class="dark-text heavy-header"><%- nombre_grupo_pregunta_encuesta %></h4>
-			<p class="gray-dark-text text-md"><%= desc_grupo_pregunta_encuesta %></p>
+			<h4 class="dark-text heavy-header <%- !desc_grupo_pregunta_encuesta ? 'clean-header' : '' %>"><%- nombre_grupo_pregunta_encuesta %></h4>
+			<% if(desc_grupo_pregunta_encuesta) { %>
+				<p class="gray-dark-text text-md"><%= desc_grupo_pregunta_encuesta %></p>
+			<% } %>
 		</div>
 	</div>
 </script>
@@ -151,6 +158,21 @@
 			<div class="panel">
 				<%= message %>
 			</div>
+		</div>
+	</div>
+</script>
+{{-- percentage advance indicator --}}
+<script type="text/template" id="survey-progress-indicator-tpl">
+	<div class="survey-progress-indicator">
+		<p class="normal-text text-sm white-text text-right">
+			<% if(tipo_porcentaje_avance === 1) { %>
+				<%- window.formatMessage('survey/message_advance_by_pages', { count: currentPage-1, total: lastPage }) %>
+			<% }else{ %>
+				<%- window.formatMessage('survey/message_advance_by_questions', { count: total_respuestas_padre, total: total_preguntas_padre }) %>
+			<% } %>
+		</p>
+		<div class="progress-bar round">
+			<span class="meter" style="width:<%- percentage+'%' %>"></span>
 		</div>
 	</div>
 </script>

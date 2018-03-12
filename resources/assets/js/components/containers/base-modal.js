@@ -81,7 +81,7 @@ class BaseModal extends Component {
                         { renderFooter(props) }
                     </div>)
                 }
-                {!noClose && <a className="close content-close close-reveal-modal">&#215;</a>}
+                {!noClose && <a className="close close-reveal-modal">&#215;</a>}
             </div>
         );
     }

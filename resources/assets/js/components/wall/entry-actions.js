@@ -3,6 +3,7 @@ import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { bindActionCreators } from 'redux';
+import { Link } from 'react-router-dom';
 import { isRemoving } from '@orange-marmalade/paginate-this';
 import { actionCreators, LIST_ID as listIdWall } from '../../stores/wall';
 import { formatMessage } from '../../init-app';
@@ -74,6 +75,7 @@ class EntryActions extends Component {
                             </li>
                         </ul>
                     </a>
+                    <Link to={`comunidad/edit/`} />
                 </li>*/}
                 <li>
                     <a href="#" className="text-left" onClick={this.handleDelete}>

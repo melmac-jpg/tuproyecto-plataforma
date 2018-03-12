@@ -17,14 +17,22 @@ class PreguntaEncuesta extends Model
 
     public $timestamps = false;
 
-	public static function getType($type) {
-    	switch ($type) :
-		    case 'open': return 1;
-		    case 'single': return 2;
+    public static function getType($type) {
+        switch ($type) :
+            case 'open': return 1;
+            case 'single': return 2;
             case 'multiple': return 3;
-		    case 'upload': return 4;
-		    case 'matriz': return 5;
-			default: return 'Not type identified';
+            case 'upload': return 4;
+            case 'matriz': return 5;
+            default: return 'Not type identified';
+        endswitch;
+    }
+
+	public static function getClass($class) {
+    	switch ($class) :
+		    case 'question': return 1;
+		    case 'subquestion': return 2;
+			default: return 'Not class question identified';
 		endswitch;
     }
 
