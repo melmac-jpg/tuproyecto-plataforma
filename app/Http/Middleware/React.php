@@ -150,7 +150,6 @@ class React
 		if ($path and substr($path, 0, 1) !== '/') {
 			$path = '/' . $path;
 		}
-		// return 'https://redcoomeva.com:8443' . $path;
 		return $host . ':' . $port . $path;
 	}
 

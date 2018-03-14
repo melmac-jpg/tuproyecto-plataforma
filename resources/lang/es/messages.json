@@ -58,8 +58,8 @@
 			],
 			"message_advance_by_pages": [
 				"Has completado {count, plural,",
-				"one {1 pagina}",
-				"other {# paginas}",
+				"one {1 página}",
+				"other {# páginas}",
 				"} de {total}"
 			]
 		}
