@@ -124365,8 +124365,8 @@ var FormatOptions = [
 module.exports={
 	"NODE_ENV": "development",
 	"TEST": true,
-	"port": 8443,
-	"host": "https://coposoftware.com",
+	"port": 3001,
+	"host": "http://localhost",
 	"db": {
 		"name": "tuproyecto",
 		"host": "172.31.44.90",
@@ -136230,6 +136230,20 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
                 failUpload: 'La carga falló',
                 paused: 'Pausado',
                 waitingForResponse: 'Procesando...'
+            },
+
+            getTypeID: {
+                'cc': 1,
+                'ce': 2,
+                'nit': 3,
+                'ti': 4,
+                'p': 5,
+                'rc': 6,
+                'nui': 7
+            },
+
+            getTypeSpecialty: {
+                'other': 16
             },
 
             confirmMessage: "Estás seguro que quieres eliminar {filename}?"

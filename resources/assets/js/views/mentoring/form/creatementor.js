@@ -1,6 +1,6 @@
 /**
 * Class MentoringCreateMentorView extends of Backbone View
-* @author TuProyecto || Desarrollador: @xindykatalina
+* @author TuProyecto || Desarrolladores: @xindykatalina, @dortegon
 * @link http://TuProyecto.com
 */
 

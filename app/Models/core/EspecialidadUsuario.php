@@ -8,7 +8,7 @@ use App\Models;
 
 use TuProyecto;
 
-use Input, App;
+use Input, App, DB;
 
 class EspecialidadUsuario extends Model {
 	/**
@@ -26,8 +26,13 @@ class EspecialidadUsuario extends Model {
 	{
 		$specialties = [];
 		$query = EspecialidadUsuario::query();
-		$query->select('especialidad.codigo_especialidad', 'especialidad.nombre_especialidad');
+		$query->select('especialidad.codigo_especialidad',
+			DB::raw('(CASE especialidad.codigo_especialidad WHEN '.Especialidad::getSpecialty("other").' THEN descripcion_especialidad ELSE nombre_especialidad END) as nombre_especialidad'));
 		$query->join('core.especialidad', 'especialidad_usuario.codigo_especialidad', '=', 'especialidad.codigo_especialidad');
+		$query->join('core.especialidad_institucion', function($join){
+			$join->on('especialidad.codigo_especialidad', '=', 'especialidad_institucion.codigo_especialidad')
+				->where('especialidad_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
+		});
 		$query->where('especialidad_usuario.codigo_estado', '=', Estado::getState('active'));
 
 		if(Input::has('codigo_usuario')) {

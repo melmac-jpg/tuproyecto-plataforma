@@ -66,7 +66,7 @@ app || (app = {});
             var indEvent = $(e.target).data('event');
 
             if( indEvent !== undefined && indEvent !== '' ) {
-                this.model.set({codigo_evento: indEvent}, {silent: true});            
+                this.model.set({codigo_evento: indEvent}, {silent: true});
                 this.showModal();
                 this.model.fetch({data: {type:type , processData: true}});
             }
