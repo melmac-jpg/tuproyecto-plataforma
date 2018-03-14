@@ -143120,13 +143120,15 @@ module.exports={
 			]
 		},
 		"survey": {
-			"message_advance_by_questions": [
+			"presave_button_text": "Guardar y continuar después",
+			"require_question_text": "Pregunta obligatoria",
+			"message_progress_by_questions": [
 				"Has respondido {count, plural,",
 				"one {1 pregunta}",
 				"other {# preguntas}",
 				"} de {total}"
 			],
-			"message_advance_by_pages": [
+			"message_progress_by_pages": [
 				"Has completado {count, plural,",
 				"one {1 pagina}",
 				"other {# paginas}",

@@ -6,19 +6,18 @@
 	@import "compass/utilities";
 
 //Includes the normalize file for elements' base style
-@import "normalize";
+	@import "normalize";
 
 // This includes all of the global elements that are needed to work with any of the other files.
-@import "material/base/variables";
-@import "material/base/settings"; //Settings for Foundation Framework
+	@import "material/base/variables";
+	@import "material/base/settings"; //Settings for Foundation Framework
 
 // Materialize Mixins
 // @import "components/prefixer";
-@import "components/mixins";
-@import "components/color";
-
+	@import "components/mixins";
+	@import "components/color";
 // Materialize Variables;
-@import "components/variables";
+	@import "components/variables";
 
 /*!
 * Bootstrap v3.3.7 (http://getbootstrap.com)
@@ -26,26 +25,22 @@
 * Licensed under MIT (https://github.com/twbs/bootstrap/blob/master/LICENSE)
 */
 // Core variables and mixins
-@import "bootstrap/variables";
-@import "bootstrap/mixins";
-
+	@import "bootstrap/variables";
+	@import "bootstrap/mixins";
 // Core CSS
-@import "bootstrap/buttons";
-
+	@import "bootstrap/buttons";
 // Components
-@import "bootstrap/dropdowns";
-@import "bootstrap/button-groups";
-@import "bootstrap/close";
-
+	@import "bootstrap/dropdowns";
+	@import "bootstrap/button-groups";
+	@import "bootstrap/close";
 // Components w/ JavaScript
-@import "bootstrap/modals";
+	@import "bootstrap/modals";
 // @import "bootstrap/tooltip";
-@import "bootstrap/popovers";
+	@import "bootstrap/popovers";
 
 /* Materialize 0.97.6 */
 //
 // Include Materialize components require
-
 	// components
 	@import "components/global";
 	// @import "components/icons-material-design";
@@ -76,45 +71,44 @@
 
 /* Foundation 5 */
 // @import "foundation"; // Foundation 5 by Zurb
-
 // Behold, here are all the Foundation components.
-	@import 'foundation/components/grid';
-	@import 'foundation/components/accordion';
-	@import 'foundation/components/alert-boxes';
-	@import 'foundation/components/block-grid';
-	@import 'foundation/components/breadcrumbs';
-	@import 'foundation/components/button-groups';
-	@import 'foundation/components/buttons';
-	@import 'foundation/components/clearing';
-	@import 'foundation/components/dropdown';
-	@import 'foundation/components/dropdown-buttons';
-	@import 'foundation/components/flex-video';
-	@import 'foundation/components/forms';
-	@import 'foundation/components/icon-bar';
-	@import 'foundation/components/inline-lists';
-	@import 'foundation/components/joyride';
-	@import 'foundation/components/keystrokes';
-	@import 'foundation/components/labels';
-	@import 'foundation/components/magellan';
-	@import 'foundation/components/orbit';
-	@import 'foundation/components/pagination';
-	@import 'foundation/components/panels';
-	@import 'foundation/components/pricing-tables';
-	@import 'foundation/components/progress-bars';
-	@import 'foundation/components/range-slider';
-	@import 'foundation/components/reveal';
-	@import 'foundation/components/side-nav';
-	@import 'foundation/components/split-buttons';
-	@import 'foundation/components/sub-nav';
-	@import 'foundation/components/switches';
-	@import 'foundation/components/tables';
-	@import 'foundation/components/tabs';
-	@import 'foundation/components/thumbs';
-	@import 'foundation/components/tooltips';
-	@import 'foundation/components/top-bar';
-	@import 'foundation/components/type';
-	@import 'foundation/components/offcanvas';
-	@import 'foundation/components/visibility';
+	@import "foundation/components/grid";
+	@import "foundation/components/accordion";
+	@import "foundation/components/alert-boxes";
+	@import "foundation/components/block-grid";
+	@import "foundation/components/breadcrumbs";
+	@import "foundation/components/button-groups";
+	@import "foundation/components/buttons";
+	// @import "foundation/components/clearing";
+	@import "foundation/components/dropdown";
+	@import "foundation/components/dropdown-buttons";
+	@import "foundation/components/flex-video";
+	// @import "foundation/components/forms";
+	// @import "foundation/components/icon-bar";
+	@import "foundation/components/inline-lists";
+	// @import "foundation/components/joyride";
+	// @import "foundation/components/keystrokes";
+	@import "foundation/components/labels";
+	// @import "foundation/components/magellan";
+	// @import "foundation/components/orbit";
+	@import "foundation/components/pagination";
+	@import "foundation/components/panels";
+	// @import "foundation/components/pricing-tables";
+	@import "foundation/components/progress-bars";
+	// @import "foundation/components/range-slider";
+	@import "foundation/components/reveal";
+	@import "foundation/components/side-nav";
+	@import "foundation/components/split-buttons";
+	@import "foundation/components/sub-nav";
+	// @import "foundation/components/switches";
+	@import "foundation/components/tables";
+	@import "foundation/components/tabs";
+	@import "foundation/components/thumbs";
+	@import "foundation/components/tooltips";
+	@import "foundation/components/top-bar";
+	@import "foundation/components/type";
+	@import "foundation/components/offcanvas";
+	@import "foundation/components/visibility";
 
 
 //Import Compass library
@@ -124,19 +118,19 @@
 *  Font Awesome 4.3.0 by @davegandy - http://fontawesome.io - @fontawesome
 *  License - http://fontawesome.io/license (Font: SIL OFL 1.1, CSS: MIT License)
 */
-	@import "variables";
-	@import "mixins";
-	@import "path";
-	@import "core";
-	@import "larger";
-	@import "fixed-width";
-	@import "list";
-	@import "bordered-pulled";
-	// @import "spinning";
-	@import "rotated-flipped";
-	@import "stacked";
-	@import "icons";
-	@import "animated";
+	// @import "variables";
+	// @import "mixins";
+	// @import "path";
+	// @import "core";
+	// @import "larger";
+	// @import "fixed-width";
+	// @import "list";
+	// @import "bordered-pulled";
+	// // @import "spinning";
+	// @import "rotated-flipped";
+	// @import "stacked";
+	// @import "icons";
+	// @import "animated";
 
 /* MaterialDesignIcons.com */
 	@import "mdi/scss/variables";

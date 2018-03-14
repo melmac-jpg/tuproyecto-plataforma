@@ -378,12 +378,12 @@ var app = app || {};
         datepickerTrigger: function () {
             $.datetimepicker.setLocale('es');
 
-            var config = {
-                '.fdatepicker' : {
-                    language: 'es',
-                    format: 'yyyy-mm-dd'
-                }
-            };
+            // var config = {
+            //     '.fdatepicker' : {
+            //         language: 'es',
+            //         format: 'yyyy-mm-dd'
+            //     }
+            // };
 
             var configTp = {
                 '.datetimepk': {
@@ -435,14 +435,14 @@ var app = app || {};
             }
 
             // set foundation datapicker
-            for (var selector in config){
-                $(selector).each(function(index, el) {
-                    var $el = $(el);
+            // for (var selector in config){
+            //     $(selector).each(function(index, el) {
+            //         var $el = $(el);
 
-                    if( $el.data('datepicker') === undefined )
-                        $el.fdatepicker(config[selector]);
-                });
-            }
+            //         if( $el.data('datepicker') === undefined )
+            //             $el.fdatepicker(config[selector]);
+            //     });
+            // }
 
             // set jQuery datetimepicker
             for (var selector in configTp){
@@ -2263,7 +2263,7 @@ var app = app || {};
                     try {
                         return _Globalize.formatMessage(msgPath, data);
                     }catch(e) {
-                        return _Globalize.formatMessage(msgPath, data);
+                        return _Globalize.formatMessage(message, data);
                     }
                 };
             });

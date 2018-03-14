@@ -2043,13 +2043,13 @@
 
                 matchesFun = optsFun.match(patt);
 
-                _.each( matchesFun, function (matchCal, index) {
+                _.each(matchesFun, function (matchCal, index) {
 
                     if( /^\(.+\)$/.test(matchCal) ) {
                         matchesFun[index] = this.validateMathExpressions( matchCal.replace(/^\(|\)$/, '') );
                     }
 
-                }.bind(this) );
+                }.bind(this));
             }
 
             return matchesFun;
