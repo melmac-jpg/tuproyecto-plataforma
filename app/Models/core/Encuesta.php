@@ -224,6 +224,9 @@ class Encuesta extends Model {
 						$item->pregunta_padre = $question->pregunta_padre;
 						$item->codigo_opcion_encuesta = $question->codigo_opcion_encuesta;
 
+						// Only matriz titile of left options
+						$item->titulo_opciones_pregunta = $question->titulo_opciones_pregunta;
+
 						// Currency questions
 						$item->codigo_moneda = $question->codigo_moneda;
 						$item->sigla_moneda = $question->sigla_moneda;
@@ -244,6 +247,13 @@ class Encuesta extends Model {
 									if($choice->calculado_opcion_encuesta == true){
 										$choiceItem->formula_opcion_encuesta = $choice->formula_opcion_encuesta;
 									}
+
+									// Options field select in matriz
+									$choiceItem->opciones = [];
+									if( in_array($choice->tipo_campo_opcion , [PreguntaEncuesta::getTypeField('select')]) ) {
+										$choiceItem->opciones = $choice->choices()->select('codigo_item_opcion_encuesta', 'nombre_item_opcion_encuesta')->where('codigo_estado', Estado::getState('active'))->get();
+									}
+
 									$options[] = $choiceItem;
 								}
 							}
@@ -266,6 +276,13 @@ class Encuesta extends Model {
 									if($choice->calculado_opcion_encuesta == true){
 										$choiceItem->formula_opcion_encuesta = $choice->formula_opcion_encuesta;
 									}
+
+									// Options field select in matriz
+									$choiceItem->opciones = [];
+									if( in_array($choice->tipo_campo_opcion , [PreguntaEncuesta::getTypeField('select')]) ) {
+										$choiceItem->opciones = $choice->choices()->select('codigo_item_opcion_encuesta', 'nombre_item_opcion_encuesta')->where('codigo_estado', Estado::getState('active'))->get();
+									}
+
 									$campos_opciones[] = $choiceItem;
 								}
 							}

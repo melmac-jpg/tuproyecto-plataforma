@@ -124370,9 +124370,9 @@ module.exports={
 	"host": "http://localhost",
 	"db": {
 		"name": "tuproyecto",
-		"host": "localhost",
-		"username": "",
-		"password": ""
+		"host": "172.31.44.90",
+		"username": "tuproyecto",
+		"password": "mongoTupr0y3ct0"
 	},
 	"session": {
 		"secret": "TuProyecto",
@@ -136233,6 +136233,20 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
                 waitingForResponse: 'Procesando...'
             },
 
+            getTypeID: {
+                'cc': 1,
+                'ce': 2,
+                'nit': 3,
+                'ti': 4,
+                'p': 5,
+                'rc': 6,
+                'nui': 7
+            },
+
+            getTypeSpecialty: {
+                'other': 16
+            },
+
             confirmMessage: "Estás seguro que quieres eliminar {filename}?"
         };
     }.call(this);
@@ -143130,8 +143144,8 @@ module.exports={
 			],
 			"message_progress_by_pages": [
 				"Has completado {count, plural,",
-				"one {1 pagina}",
-				"other {# paginas}",
+				"one {1 página}",
+				"other {# páginas}",
 				"} de {total}"
 			]
 		}

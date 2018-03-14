@@ -118,8 +118,29 @@ class Usuario extends BaseModel implements AuthenticatableContract, CanResetPass
 		);
 
 		$validator = Validator::make($data, $rules);
-		if ($validator->passes()) {
+		if ($validator->passes()) 
+		{
+			// Valid unique identification
+			$institution = RegistroSesion::institution();
+			if($institution->identificacion_registro && isset($data['identificacion_usuario']) && isset($data['tipo_identificacion_usuario'])) 
+			{
+				$query = self::query();
+				$query->join('core.usuario_institucion', function($join) use ($institution) {
+				$join->on('usuario_institucion.codigo_usuario', '=', 'usuario.codigo_usuario')
+					->where('usuario_institucion.codigo_institucion', '=', $institution->codigo_institucion);
+				});
+				$query->where('usuario.identificacion_usuario', $data['identificacion_usuario']);
+				$query->where('usuario.tipo_identificacion_usuario', $data['tipo_identificacion_usuario']);
+				$query->where('usuario.codigo_usuario', '!=', $this->codigo_usuario);
+				$exist = $query->first();
+
+				if($exist instanceof Usuario) {
+	                $this->errors = "Ya se encuentra registrado un tercero con este tipo y número de identificación.";
+	                return false;
+				}
+			}
 			return true;
+		
 		}
 		$this->errors = $validator->errors();
 		return false;

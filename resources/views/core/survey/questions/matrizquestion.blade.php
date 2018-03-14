@@ -56,10 +56,10 @@
 				<% } %>
 			<% }else { %>
 				<% _.each(opciones, function (option) { %>
-					<% var typeField = option.tipo_campo_opcion || tipo_campo_pregunta; %>
 					<tr>
 						<th id="matriz-option-<%- option.codigo_opcion_encuesta %>" class="<%- option.calculado_opcion_encuesta ? 'dark-text bold-text' : ''%>"><%- option.texto_opcion_encuesta %></th>
 						<% _.each(campos_opciones, function (fieldOption) {
+							var typeField = option.tipo_campo_opcion || tipo_campo_pregunta;
 							fieldOption.tipo_campo_opcion && (typeField = fieldOption.tipo_campo_opcion);
 						%>
 							<td headers="matriz-option-<%- option.codigo_opcion_encuesta %>">
@@ -125,8 +125,8 @@
 								<div class="">
 									<select name="pregunta_<%- codigo_pregunta_encuesta %>_opcion_<%- option.codigo_opcion_encuesta %>_campo_<%- fieldOption.codigo_opcion_encuesta %>" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_<%- option.codigo_opcion_encuesta %>_campo_<%- fieldOption.codigo_opcion_encuesta %>" data-placeholder="Selecciona tu respuesta..." placeholder="Selecciona tu respuesta..." <%- !opcional_pregunta_encuesta ? 'required' : '' %> data-abide-validator="<%- pregunta_padre ? ' requiredOf' : '' %>" <%- pregunta_padre ? 'data-requiredof=pregunta_'+ pregunta_padre + '_opcion_'+ (codigo_opcion_encuesta ? codigo_opcion_encuesta : '0') : '' %> <%- subpregunta_pregunta ? 'area-has-subquestion' : '' %> class="choice-select browser-default" >
 										<option value=""></option>
-										<% _.each(fieldOption.opciones, function (fieldOption) { %>
-											<option value="<%- fieldOption.codigo_opcion_encuesta %>" <%- _.isObject(respuesta) ? (respuesta[fieldOption.codigo_opcion_encuesta +'_'+ fieldOption.codigo_opcion_encuesta] === fieldOption.codigo_opcion_encuesta ? 'selected' : '') : '' %> id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_<%- fieldOption.codigo_opcion_encuesta %>" ><%- fieldOption.texto_opcion_encuesta %></option>
+										<% _.each(fieldOption.opciones, function (fieldOpt) { %>
+											<option value="<%- fieldOpt.codigo_item_opcion_encuesta %>" <%- _.isObject(respuesta) ? (respuesta[fieldOption.codigo_opcion_encuesta +'_'+ fieldOption.codigo_opcion_encuesta] === fieldOpt.codigo_item_opcion_encuesta ? 'selected' : '') : '' %> ><%- fieldOpt.nombre_item_opcion_encuesta %></option>
 										<% }) %>
 									</select>
 								</div>
