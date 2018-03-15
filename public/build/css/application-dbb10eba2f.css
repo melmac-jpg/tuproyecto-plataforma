@@ -57862,37 +57862,45 @@ ul.format-countdown > li {
   #main-wrap #content-form-survey #content-asked-questions .grid-matriz-survey thead td, #main-wrap #content-form-survey #content-asked-questions .grid-matriz-survey thead th, #main-wrap #content-review-survey #content-asked-questions .grid-matriz-survey thead td, #main-wrap #content-review-survey #content-asked-questions .grid-matriz-survey thead th {
     text-align: center; }
   /* line 163, ../../resources/assets/sass/material/layout/sections/survey/_survey_main.scss */
-  #main-wrap #content-form-survey #content-asked-questions .grid-matriz-survey tbody input, #main-wrap #content-form-survey #content-asked-questions .grid-matriz-survey tbody textarea, #main-wrap #content-form-survey #content-asked-questions .grid-matriz-survey tbody select, #main-wrap #content-form-survey #content-asked-questions .grid-matriz-survey tbody .ui-spinner, #main-wrap #content-review-survey #content-asked-questions .grid-matriz-survey tbody input, #main-wrap #content-review-survey #content-asked-questions .grid-matriz-survey tbody textarea, #main-wrap #content-review-survey #content-asked-questions .grid-matriz-survey tbody select, #main-wrap #content-review-survey #content-asked-questions .grid-matriz-survey tbody .ui-spinner {
+  #main-wrap #content-form-survey #content-asked-questions .grid-matriz-survey tbody input,
+  #main-wrap #content-form-survey #content-asked-questions .grid-matriz-survey tbody textarea,
+  #main-wrap #content-form-survey #content-asked-questions .grid-matriz-survey tbody select,
+  #main-wrap #content-form-survey #content-asked-questions .grid-matriz-survey tbody .select2-container,
+  #main-wrap #content-form-survey #content-asked-questions .grid-matriz-survey tbody .ui-spinner, #main-wrap #content-review-survey #content-asked-questions .grid-matriz-survey tbody input,
+  #main-wrap #content-review-survey #content-asked-questions .grid-matriz-survey tbody textarea,
+  #main-wrap #content-review-survey #content-asked-questions .grid-matriz-survey tbody select,
+  #main-wrap #content-review-survey #content-asked-questions .grid-matriz-survey tbody .select2-container,
+  #main-wrap #content-review-survey #content-asked-questions .grid-matriz-survey tbody .ui-spinner {
     margin-bottom: 0; }
-  /* line 167, ../../resources/assets/sass/material/layout/sections/survey/_survey_main.scss */
+  /* line 171, ../../resources/assets/sass/material/layout/sections/survey/_survey_main.scss */
   #main-wrap #content-form-survey #content-asked-questions .grid-matriz-survey tbody td, #main-wrap #content-form-survey #content-asked-questions .grid-matriz-survey tbody th, #main-wrap #content-review-survey #content-asked-questions .grid-matriz-survey tbody td, #main-wrap #content-review-survey #content-asked-questions .grid-matriz-survey tbody th {
     vertical-align: middle;
     padding-top: 0.3125rem;
     padding-bottom: 0.3125rem;
     color: #555555; }
-  /* line 176, ../../resources/assets/sass/material/layout/sections/survey/_survey_main.scss */
+  /* line 180, ../../resources/assets/sass/material/layout/sections/survey/_survey_main.scss */
   #main-wrap #content-form-survey #content-asked-questions .grid-matriz-survey tbody th, #main-wrap #content-review-survey #content-asked-questions .grid-matriz-survey tbody th {
     color: #8D8D8D; }
-  /* line 180, ../../resources/assets/sass/material/layout/sections/survey/_survey_main.scss */
+  /* line 184, ../../resources/assets/sass/material/layout/sections/survey/_survey_main.scss */
   #main-wrap #content-form-survey #content-asked-questions .grid-matriz-survey tbody td, #main-wrap #content-review-survey #content-asked-questions .grid-matriz-survey tbody td {
     text-align: center; }
-  /* line 185, ../../resources/assets/sass/material/layout/sections/survey/_survey_main.scss */
+  /* line 189, ../../resources/assets/sass/material/layout/sections/survey/_survey_main.scss */
   #main-wrap #content-form-survey #content-asked-questions .grid-matriz-survey input:disabled, #main-wrap #content-form-survey #content-asked-questions .grid-matriz-survey input[readonly], #main-wrap #content-form-survey #content-asked-questions .grid-matriz-survey textarea:disabled, #main-wrap #content-form-survey #content-asked-questions .grid-matriz-survey textarea[readonly], #main-wrap #content-review-survey #content-asked-questions .grid-matriz-survey input:disabled, #main-wrap #content-review-survey #content-asked-questions .grid-matriz-survey input[readonly], #main-wrap #content-review-survey #content-asked-questions .grid-matriz-survey textarea:disabled, #main-wrap #content-review-survey #content-asked-questions .grid-matriz-survey textarea[readonly] {
     color: #000000;
     border-bottom-color: rgba(0, 0, 0, 0.6);
     font-weight: 500; }
-  /* line 197, ../../resources/assets/sass/material/layout/sections/survey/_survey_main.scss */
+  /* line 201, ../../resources/assets/sass/material/layout/sections/survey/_survey_main.scss */
   #main-wrap #content-form-survey .survey-progress-indicator > p, #main-wrap #content-review-survey .survey-progress-indicator > p {
     margin-bottom: 0.3125rem; }
-  /* line 199, ../../resources/assets/sass/material/layout/sections/survey/_survey_main.scss */
+  /* line 203, ../../resources/assets/sass/material/layout/sections/survey/_survey_main.scss */
   #main-wrap #content-form-survey .survey-progress-indicator .progress-bar, #main-wrap #content-review-survey .survey-progress-indicator .progress-bar {
     width: 25rem; }
   @media only screen and (min-width: 0em) and (max-width: 30em), only screen and (max-width: 40em) {
-    /* line 204, ../../resources/assets/sass/material/layout/sections/survey/_survey_main.scss */
+    /* line 208, ../../resources/assets/sass/material/layout/sections/survey/_survey_main.scss */
     #main-wrap #content-form-survey .survey-progress-indicator .progress-bar, #main-wrap #content-review-survey .survey-progress-indicator .progress-bar {
       width: 12.5rem; } }
   @media only screen and (min-width: 40.0625em) and (max-width: 61.25em), only screen and (min-width: 61.3125em) and (max-width: 64em) {
-    /* line 210, ../../resources/assets/sass/material/layout/sections/survey/_survey_main.scss */
+    /* line 214, ../../resources/assets/sass/material/layout/sections/survey/_survey_main.scss */
     #main-wrap #content-form-survey .survey-progress-indicator .progress-bar, #main-wrap #content-review-survey .survey-progress-indicator .progress-bar {
       width: 18.75rem; } }
 
