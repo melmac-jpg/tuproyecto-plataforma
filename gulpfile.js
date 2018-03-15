@@ -249,7 +249,7 @@ var PATHS = {
   		// Helpers application
   		'helpers/events-priority.js',
 			'helpers/laroute.js',
-  		'helpers/states.js',
+  			'helpers/states.js',
 			'helpers/misc.js',
 			'helpers/wysiwyg-config.js',
 			'helpers/mep-woopranalytics.js',
