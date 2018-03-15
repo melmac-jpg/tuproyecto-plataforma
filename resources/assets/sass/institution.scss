@@ -28,6 +28,8 @@ $color-function-factor: -15% !default;
 // 08. Styles for payments section
 // 09. Styles for app errors section
 // 10. Styles for user register section
+// 11. Styles for comunity/wall section
+// 12. Styles for User profile
 
 // =====================
 // a. list global styles
@@ -641,6 +643,25 @@ ul.list-circles-entrepreneurship {
 				&:hover, &.active {
 					> i {
 						color: #{$secondary-color};
+					}
+				}
+			}
+		}
+	}
+
+	/*
+	* ====================================
+	* 12. Styles for User profile
+	* ====================================
+	*/
+	#user-wrapper {
+		#user-content {
+			#profile-header-content {
+				#user-socials-container {
+					.active {
+						.icon-active {
+							color: #{$secondary-color};
+						}
 					}
 				}
 			}

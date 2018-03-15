@@ -4,6 +4,7 @@
 	// header profile
 	#profile-header-content {
 		background-color: $white;
+		margin-top: -15px;
 
 		.profile-basic-info {
 			padding: rem-calc(30 0);
@@ -11,20 +12,22 @@
 
 		.profile-info-detail {
 
-			span {
-				// line-height: 1;
-				vertical-align: middle;
-				font: {
-					weight: $font-weight-normal;
-				}
-			}
+			// span {
+			// 	// line-height: 1;
+			// 	vertical-align: middle;
+			// 	font: {
+			// 		weight: $font-weight-normal;
+			// 	}
+			// }
 
 			.name-user-profile {
 				margin: 0;
+				font-size: rem-calc(24);
 			}
 
 			// nickname styles
 			.nickname-user-profile {
+				color: $oil;
 				vertical-align: middle;
 				margin: {
 					right: rem-calc(5);
@@ -34,10 +37,12 @@
 				}
 			}
 
+			.user-location-middot {
+				font-size: rem-calc(12);
+			}
+
 			.text-location {
-				margin: {
-					left: rem-calc(5);
-				}
+				color: $oil;
 				font: {
 					weight: $font-weight-normal;
 				}
@@ -50,9 +55,40 @@
 			.content-description-profile {
 				p {
 					margin: {
-						bottom: 0;
+						top: rem-calc(7);
+						bottom: rem-calc(20);
 					}
 				}
+			}
+
+			#buttons-connect-user {
+				margin-right: rem-calc(20);
+			}
+
+			.socials-user-profile {
+				margin-bottom: rem-calc(7);
+				margin-right: rem-calc(5);
+
+				.circle-outline {
+					@include icon-circle(
+						$bgcolor: transparent,
+						$sizes-custom: true
+					);
+
+					color: $gainsboro;
+					border-color: $gainsboro;
+				}
+
+				.icon-active {
+					&.circle-outline {
+						border-color: $iron;
+					}
+				}
+			}
+
+			.user-contact-button-container {
+				// margin-bottom: rem-calc(20);
+				margin-right: rem-calc(20);
 			}
 
 			#request-mentoring {
@@ -72,8 +108,31 @@
 
 	// submenu profile
 	#profile-submenu-nav {
-		background-color: $color-main-wrap-alt;
 		@include box-shadow(0px 2px 3px $iron);
+
+		.tabs-sub-nav {
+			border-bottom: 0;
+
+			dd, .tab-title {
+				margin: rem-calc(0 10);
+
+				&:first-child {
+					margin-left: 0;
+				}
+
+				> a {
+					color: $white;
+					padding: rem-calc(10 0);
+				}
+
+		    &:hover, &.active {
+		      > a {
+		        color: $white !important;
+		        border-bottom: 3px solid $white;
+		      }
+		    }
+		  }
+		}
 	}
 
 	// content profile
