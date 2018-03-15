@@ -1134,8 +1134,8 @@ ul.list-info-editing {
 		@include icon-circle(
 	    $font-size: rem-calc(15),
 	    $padding: rem-calc(4),
-	    $color: $iron,
-	    $bgcolor: transparent,
+	    $color: $jumbo,
+	    $bgcolor: $vapor,
 	    $colors-custom: false
 	  );
 	  visibility: visible;
@@ -1155,19 +1155,18 @@ ul.list-info-editing {
 	&:hover, &:focus {
 		.edit-field-button {
 			@include icon-circle(
-				$color: $sky-blue,
-				$bgcolor: transparent,
+				$color: $jumbo,
+				$bgcolor: $vapor,
 				$colors-custom: false
 			);
-			border: 1px solid $sky-blue;
 
 			&:hover, &:focus {
 				@include icon-circle(
-					$color: $white,
-					$bgcolor: $sky-blue,
-					$colors-custom: false
+					$color: $sky-blue,
+					$colors-custom: false,
+					$bgcolor: $smoke
 				);
-				@extend .circle-shadow;
+				// @extend .circle-shadow;
 			}
 
 			&.invert-edit-button, &.invert-edit-button:hover, &.invert-edit-button:focus {

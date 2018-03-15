@@ -13,7 +13,7 @@
 	<table class="grid-matriz-survey responsive-table layout-fixed <%- review ? 'bordered' : ''%>">
 		<thead>
 			<tr>
-				<th></th>
+				<th><%- titulo_opciones_pregunta ? titulo_opciones_pregunta : '' %></th>
 				<% _.each(campos_opciones, function (fieldOption) { %>
 					<th data-field="head_<%- fieldOption.codigo_opcion_encuesta %>"><%- fieldOption.texto_opcion_encuesta %></th>
 				<% }); %>
@@ -126,7 +126,7 @@
 									<select name="pregunta_<%- codigo_pregunta_encuesta %>_opcion_<%- option.codigo_opcion_encuesta %>_campo_<%- fieldOption.codigo_opcion_encuesta %>" id="pregunta_<%- codigo_pregunta_encuesta %>_opcion_<%- option.codigo_opcion_encuesta %>_campo_<%- fieldOption.codigo_opcion_encuesta %>" data-placeholder="Selecciona tu respuesta..." placeholder="Selecciona tu respuesta..." <%- !opcional_pregunta_encuesta ? 'required' : '' %> data-abide-validator="<%- pregunta_padre ? ' requiredOf' : '' %>" <%- pregunta_padre ? 'data-requiredof=pregunta_'+ pregunta_padre + '_opcion_'+ (codigo_opcion_encuesta ? codigo_opcion_encuesta : '0') : '' %> <%- subpregunta_pregunta ? 'area-has-subquestion' : '' %> class="choice-select browser-default" >
 										<option value=""></option>
 										<% _.each(fieldOption.opciones, function (fieldOpt) { %>
-											<option value="<%- fieldOpt.codigo_item_opcion_encuesta %>" <%- _.isObject(respuesta) ? (respuesta[option.codigo_opcion_encuesta +'_'+ fieldOption.codigo_opcion_encuesta] === fieldOpt.codigo_item_opcion_encuesta ? 'selected' : '') : '' %> ><%- fieldOpt.nombre_item_opcion_encuesta %></option>
+											<option value="<%- fieldOpt.codigo_item_opcion_encuesta %>" <%- _.isObject(respuesta) ? (respuesta[option.codigo_opcion_encuesta +'_'+ fieldOption.codigo_opcion_encuesta] == fieldOpt.codigo_item_opcion_encuesta ? 'selected' : '') : '' %> ><%- fieldOpt.nombre_item_opcion_encuesta %></option>
 										<% }) %>
 									</select>
 								</div>

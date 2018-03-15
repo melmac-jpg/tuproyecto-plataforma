@@ -258,6 +258,13 @@ button, .button {
   		color: scale-color($secondary-color, $lightness: -1 * $color-function-factor);
   	}
   }
+
+  &.button-outline {
+			&:hover, &:focus {
+				border-color: #{$secondary-color};
+				color: #{$secondary-color};
+			}
+		}
 }
 
 // 03. Tabs
@@ -271,15 +278,12 @@ button, .button {
 // tabs sub navegation
 .tabs-sub-nav {
 	dd, .tab-title {
-
-    &:hover, &.active {
-      > a {
-        color: #{$secondary-color} !important;
-        border-bottom-color: #{$secondary-color};
-      }
+    > a {
+      border-bottom: 3px solid #{$secondary-bg-color};
     }
   }
 }
+
 // tabs progress bar
 .tabs-progress-bar {
 	.bar {
@@ -656,15 +660,20 @@ textarea.materialize-textarea {
 
 	&:hover, &:focus {
 		.edit-field-button {
-			color: #{$secondary-color};
-			border-color: #{$secondary-color};
-
 			&:hover, &:focus {
-				background-color: #{$secondary-bg-color};
+				color: #{$secondary-color};
 			}
 		}
 	}
 }
+
+// submenu-nav
+// -----------
+#profile-submenu-nav {
+	background-color: #{$secondary-color};
+
+}
+
 // range
 // ----------
 .noUi-connect {
