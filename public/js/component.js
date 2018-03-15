@@ -47594,8 +47594,8 @@ $$1.summernote = $$1.extend($$1.summernote, {
 module.exports={
 	"NODE_ENV": "development",
 	"TEST": true,
-	"port": 8443,
-	"host": "https://coposoftware.com",
+	"port": 3001,
+	"host": "http://localhost",
 	"db": {
 		"name": "tuproyecto",
 		"host": "172.31.44.90",

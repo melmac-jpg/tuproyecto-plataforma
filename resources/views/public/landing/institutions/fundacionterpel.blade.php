@@ -29,24 +29,39 @@
 					</div>
 				</div>
 				<div class="wrap-img-slider">
-					<img class="slider-img img-1920x650-smallup" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/1920x650/terpel-disenaelcambio-slider-2-1920x650.png" alt="">
-					<img class="slider-img img-480x650-mobileonly" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/480x650/terpel-disenaelcambio-slider-2-480x650.png" alt="">
+					<img class="slider-img img-1920x650-large" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/1920x650/terpel-disenaelcambio-slider-2-1920x650.jpg" alt="">
+
+					<img class="slider-img img-1200x650-medium" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/1200x650/terpel-disenaelcambio-slider-2-1200x650.jpg" alt="">
+
+					<img class="slider-img img-480x650-mobile" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/480x650/terpel-disenaelcambio-slider-2-480x650.jpg" alt="">
 				</div>
 				<div class="wrap-img-slider">
-					<img class="slider-img img-1920x650-smallup" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/1920x650/terpel-disenaelcambio-slider-3-1920x650.png" alt="">
-					<img class="slider-img img-480x650-mobileonly" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/480x650/terpel-disenaelcambio-slider-3-480x650.png" alt="">
+					<img class="slider-img img-1920x650-large" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/1920x650/terpel-disenaelcambio-slider-3-1920x650.jpg" alt="">
+
+					<img class="slider-img img-1200x650-medium" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/1200x650/terpel-disenaelcambio-slider-3-1200x650.jpg" alt="">
+
+					<img class="slider-img img-480x650-mobile" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/480x650/terpel-disenaelcambio-slider-3-480x650.jpg" alt="">
 				</div>
 				<div class="wrap-img-slider">
-					<img class="slider-img img-1920x650-smallup" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/1920x650/terpel-disenaelcambio-slider-4-1920x650.png" alt="">
-					<img class="slider-img img-480x650-mobileonly" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/480x650/terpel-disenaelcambio-slider-4-480x650.png" alt="">
+					<img class="slider-img img-1920x650-large" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/1920x650/terpel-disenaelcambio-slider-4-1920x650.jpg" alt="">
+
+					<img class="slider-img img-1200x650-medium" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/1200x650/terpel-disenaelcambio-slider-4-1200x650.jpg" alt="">
+
+					<img class="slider-img img-480x650-mobile" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/480x650/terpel-disenaelcambio-slider-4-480x650.jpg" alt="">
 				</div>
 				<div class="wrap-img-slider">
-					<img class="slider-img img-1920x650-smallup" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/1920x650/terpel-disenaelcambio-slider-5-1920x650.png" alt="">
-					<img class="slider-img img-480x650-mobileonly" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/480x650/terpel-disenaelcambio-slider-5-480x650.png" alt="">
+					<img class="slider-img img-1920x650-large" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/1920x650/terpel-disenaelcambio-slider-5-1920x650.jpg" alt="">
+
+					<img class="slider-img img-1200x650-medium" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/1200x650/terpel-disenaelcambio-slider-5-1200x650.jpg" alt="">
+
+					<img class="slider-img img-480x650-mobile" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/480x650/terpel-disenaelcambio-slider-5-480x650.jpg" alt="">
 				</div>
 				<div class="wrap-img-slider">
-					<img class="slider-img img-1920x650-smallup" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/1920x650/terpel-disenaelcambio-slider-6-1920x650.png" alt="">
-					<img class="slider-img img-480x650-mobileonly" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/480x650/terpel-disenaelcambio-slider-6-480x650.png" alt="">
+					<img class="slider-img img-1920x650-large" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/1920x650/terpel-disenaelcambio-slider-6-1920x650.jpg" alt="">
+
+					<img class="slider-img img-1200x650-medium" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/1200x650/terpel-disenaelcambio-slider-6-1200x650.jpg" alt="">
+
+					<img class="slider-img img-480x650-mobile" src="https://s3-us-west-2.amazonaws.com/static.tuproyecto.com/images/landing/terpel/disenaelcambio-2018/slider/480x650/terpel-disenaelcambio-slider-6-480x650.jpg" alt="">
 				</div>
 			</figure>
 		</section>
@@ -83,7 +98,7 @@
 				<div class="medium-12 columns">
 					<div class="terpel-dfc-program-head-box text-center">
 						<h1 class="title-section-land">CONVOCATORIA DISEÑA EL CAMBIO 2018</h1>
-						<p class="designforchange-program-dates">Fecha de inicio: <span>05 de marzo</span> - Fecha de cierre: <span>05 de octubre</span></p>
+						<p class="designforchange-program-dates">Fecha de inicio: <span>15 de marzo</span> - Fecha de cierre: <span>05 de octubre</span></p>
 						<p class="designforchange-program-text">Invitamos a estudiantes y profesores a compartir su experiencia de diseñar el cambio en su institución, barrio, vereda o ciudad. <span>Participa siguiendo estos 3 pasos:</span></p>
 					</div>
 				</div>

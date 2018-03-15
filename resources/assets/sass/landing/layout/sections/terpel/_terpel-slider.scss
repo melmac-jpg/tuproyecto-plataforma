@@ -14,19 +14,28 @@
 	    // margin-top: -540px;
 			@include translate(-50%, -50%);
 
-			&.img-1920x650-smallup {
-				display: none;
-
-				@media #{$small-up} {
-					display: inline-block;
-				}
-			}
-
-			&.img-480x650-mobileonly {
+			&.img-480x650-mobile {
 				display: none;
 				min-width: 480px;
 
 				@media #{$mobile-only} {
+					display: inline-block;
+				}
+			}
+
+			&.img-1200x650-medium {
+				display: none;
+				min-width: 1200px;
+
+				@media #{$small-only}, #{$tablet-only}, #{$medium-only}, #{$large-only} {
+					display: inline-block;
+				}
+			}
+
+			&.img-1920x650-large {
+				display: none;
+				min-width: 1920px;
+				@media #{$xlarge-up} {
 					display: inline-block;
 				}
 			}

@@ -173,12 +173,14 @@ class React
 		$user = $this->auth->user();
 		$userinstitution = $user->institucion;
 
+		dd(base_path());
 		return [
 			'codigo_usuario' => $user->codigo_usuario,
 			'nombre_usuario' => "$user->nombre_usuario {$user->persona->primer_apellido_persona}",
 			'nickname_usuario' => $user->nickname_usuario,
 			'imagen_usuario' => $user->imagen_usuario,
-			'usuario_verificado' => ($userinstitution->institucion->verificacion_cuentas_institucion ? $userinstitution->usuario_verificado : true),
+			'usuario_verificado' => ($userinstitution->institucion->verificacion_cuentas_institucion ? $user->hasRole('asociado') : true),
+			// 'usuario_verificado' => ($userinstitution->institucion->verificacion_cuentas_institucion ? $userinstitution->usuario_verificado : true),
 			'channels' => $userinstitution->canales->pluck('codigo_canal')->toArray(),
 			'profesion_usuario' => $user->profesion_usuario,
 			'biografia_usuario' => $user->biografia_usuario,
