@@ -77,9 +77,9 @@
 											@if (Auth::check())
 												<% if(!owner && mentor){ %>
 
-												<a href="#" title="" id="" class="button inst-secondary-outline xtiny radius btn-lowerc left"  area-title="¡Solicitar Mentoría!">
+												<a href="#" title="" id="request-mentoring" class="button inst-secondary-outline xtiny radius btn-lowerc left"  area-title="¡Solicitar Mentoría!">
 													<i class="mdi mdi-presentation mdi-16 vcenter"></i>
-													Solicitar una mentoría
+													Solicitar mentoría
 												</a>
 
 												<% } %>

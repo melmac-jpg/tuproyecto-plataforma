@@ -160,7 +160,11 @@
 				}
 
 				tbody {
-					input, textarea, select, .ui-spinner {
+					input,
+					textarea,
+					select,
+					.select2-container,
+					.ui-spinner {
 						margin-bottom: 0;
 					}
 

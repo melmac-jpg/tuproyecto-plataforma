@@ -131,7 +131,9 @@ app || (app = {});
 		/**
 		* update specialities
 		*/
-		onEditForm: function ( data = null ) {
+		onEditForm: function (data) {
+            data || (data = null);
+
 			attributes = {
                 'codigo_especialidad': this.$('#codigo_especialidad').find('option:selected').val(),
                 'descripcion_especialidad': !_.isNull(data) ? data : '',
