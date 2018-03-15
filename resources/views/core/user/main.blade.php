@@ -466,7 +466,7 @@
 										<div class="panel-info radius with-title content-requests-contacts">
 											<h5 class="title-panel text-left">Solicitudes de contacto</h5>
 											<ul id="pending-friendship-wrap" class="list-separator no-bullet">
-												{{-- Render contacs list --}}
+												{{-- Render contact list --}}
 											</ul>
 										</div>
 									</div>
@@ -799,7 +799,7 @@
 <script type="text/template" id="pending-friendship-item-tpl">
 	@if (Auth::check())
 		<div class="row valign-middle">
-			<div class="small-9 columns">
+			<div class="small-8 columns">
 				<ul class="inline-list-grid pending-user-card align-top no-bullet">
 					<li class="has-image">
 						<a href="<%= window.Misc.urlFull( Route.route('usuario.nickname', {'nickname': nickname_usuario}) ) %>" class="post-avatar" title="<%- nombre_usuario %>">
@@ -826,8 +826,8 @@
 					</li>
 				</ul>
 			</div>
-			<div class="small-3 columns">
-				<ul id="buttons-contact-pending-friendship" class="stages-friendship-user right">
+			<div class="small-4 columns">
+				<ul id="buttons-contact-pending-friendship" class="stages-friendship-user right no-bullet">
 					{{-- Render buttoms follows --}}
 				</ul>
 			</div>

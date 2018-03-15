@@ -14,8 +14,22 @@ return [
 	'conversations' => 'Conversaciones',
 	'documents' => 'Documentos',
 
+	// Menu
 	'menu' => [
 		'evaluations' => 'Evaluar emprendimientos'
+	],
+
+	// Steps
+	'steps' => [	
+		'entity' => [
+			'title' => 'Crea una entidad',
+			'description' => 'Si tienes una empresa o un proyecto de emprendimiento, puedes empezar a crearlo ahora. Si no, puedes omitir este paso y crearlo después.'
+		]
+	],
+	
+	// Forms
+	'forms' => [	
+		'nextpage' => 'Siguiente'
 	],
 
 	// Convocatorias

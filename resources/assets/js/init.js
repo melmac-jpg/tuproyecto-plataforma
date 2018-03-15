@@ -1,4 +1,4 @@
-    /**
+/**
 * Init Class
 */
 
@@ -378,12 +378,12 @@ var app = app || {};
         datepickerTrigger: function () {
             $.datetimepicker.setLocale('es');
 
-            var config = {
-                '.fdatepicker' : {
-                    language: 'es',
-                    format: 'yyyy-mm-dd'
-                }
-            };
+            // var config = {
+            //     '.fdatepicker' : {
+            //         language: 'es',
+            //         format: 'yyyy-mm-dd'
+            //     }
+            // };
 
             var configTp = {
                 '.datetimepk': {
@@ -435,14 +435,14 @@ var app = app || {};
             }
 
             // set foundation datapicker
-            for (var selector in config){
-                $(selector).each(function(index, el) {
-                    var $el = $(el);
+            // for (var selector in config){
+            //     $(selector).each(function(index, el) {
+            //         var $el = $(el);
 
-                    if( $el.data('datepicker') === undefined )
-                        $el.fdatepicker(config[selector]);
-                });
-            }
+            //         if( $el.data('datepicker') === undefined )
+            //             $el.fdatepicker(config[selector]);
+            //     });
+            // }
 
             // set jQuery datetimepicker
             for (var selector in configTp){
@@ -2235,14 +2235,38 @@ var app = app || {};
             // initialize globalize settings
             // -----------------------------
             Globalize.locale( locale );
+
+            // functions to format by type currency
             window.copCurrency = Globalize.currencyFormatter('COP', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
             window.dolarCurrency = Globalize.currencyFormatter('USD', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
 
-            // var formatter = Globalize.formatCurrency(69900.60, "COP", { minimumFractionDigits: 0, maximumFractionDigits: 2 });
-            // console.log( 'formatter', formatter, Globalize.numberParser()(formatter) );
-
             // extend spinner widget jquery
             extendSpinnerWidget();
+
+            // function to format messages
+            $.getJSON(window.Misc.urlFull('js/lang/es/messages.json'), function(jsonMessages) {
+                // load globalize messages from json file
+                Globalize.loadMessages(jsonMessages);
+
+                /**
+                 * format message for institution
+                 * @param message String
+                 * @param data Object
+                 * @param _locale String
+                 * @return formated message String
+                 */
+                window.formatMessage = function(message, data, _locale) {
+                    var _Globalize = _locale ? Globalize(_locale) : Globalize;
+                    var slugInstitution = window.SLUG_INSTITUTION;
+                    var msgPath = (slugInstitution ? slugInstitution+'/' : '') + message;
+
+                    try {
+                        return _Globalize.formatMessage(msgPath, data);
+                    }catch(e) {
+                        return _Globalize.formatMessage(message, data);
+                    }
+                };
+            });
         });
 
         // format with wNumb library

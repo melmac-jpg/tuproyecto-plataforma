@@ -10,7 +10,6 @@ app || (app = {});
 (function ($, window, document, undefined) {
 
 	app.GalleryListView = Backbone.View.extend({
-
 		el: '#product-gallery-edit',
 		events: {
 		},
@@ -66,7 +65,7 @@ app || (app = {});
 				_.extend( this.parameters.dataFilter, dataFilter );
 			}
 
-			this.collection.fetch( {reset:true, data:_.clone(this.parameters.dataFilter)} );
+			this.collection.fetch({ reset:true, data:_.clone(this.parameters.dataFilter) });
 		},
 
 		/**

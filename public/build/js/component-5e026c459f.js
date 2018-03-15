@@ -48234,6 +48234,53 @@ module.exports = require('./lib/React');
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
 },{}],193:[function(require,module,exports){
+module.exports={
+	"NODE_ENV": "development",
+	"TEST": true,
+	"port": 3001,
+	"host": "http://localhost",
+	"db": {
+		"name": "tuproyecto",
+		"host": "172.31.44.90",
+		"username": "tuproyecto",
+		"password": "mongoTupr0y3ct0"
+	},
+	"session": {
+		"secret": "TuProyecto",
+		"key": "tp"
+	},
+	"cookie": {
+		"secret": "TuProyecto"
+	},
+	"secure": false,
+	"loginsecure": false,
+	"key": "",
+	"cert": "",
+	"sentry": "dsn",
+	"assetsPath": "/resources/assets",
+	"publicPath": "/public",
+	"relativePath": "../",
+	"BASE_PATHNAME": "/plataforma/public"
+}
+
+},{}],194:[function(require,module,exports){
+(function (process){
+'use strict';
+
+var _config = require('./config.json');
+
+var _config2 = _interopRequireDefault(_config);
+
+function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
+
+if (process.env.NODE_ENV !== 'production' || process.env.TEST) {
+    for (var k in _config2.default) {
+        process.env[k] = _config2.default[k];
+    }
+} // resources/assets/config/index.js
+
+}).call(this,require('_process'))
+},{"./config.json":193,"_process":29}],195:[function(require,module,exports){
 (function (global){
 'use strict';
 
@@ -48531,7 +48578,7 @@ BaseEditor.defaultProps = {
 exports.default = BaseEditor;
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"../../helpers/laroute.js":196,"../../helpers/misc.js":197,"bootstrap-sass/assets/javascripts/bootstrap/dropdown.js":1,"bootstrap-sass/assets/javascripts/bootstrap/modal.js":2,"bootstrap-sass/assets/javascripts/bootstrap/tooltip.js":3,"prop-types":34,"react":190,"react-summernote":163,"react-summernote/lang/summernote-es-ES.js":164,"summernote-cleaner/summernote-cleaner.js":191,"summernote/dist/summernote.js":192}],194:[function(require,module,exports){
+},{"../../helpers/laroute.js":198,"../../helpers/misc.js":199,"bootstrap-sass/assets/javascripts/bootstrap/dropdown.js":1,"bootstrap-sass/assets/javascripts/bootstrap/modal.js":2,"bootstrap-sass/assets/javascripts/bootstrap/tooltip.js":3,"prop-types":34,"react":190,"react-summernote":163,"react-summernote/lang/summernote-es-ES.js":164,"summernote-cleaner/summernote-cleaner.js":191,"summernote/dist/summernote.js":192}],196:[function(require,module,exports){
 'use strict';
 
 Object.defineProperty(exports, "__esModule", {
@@ -48569,8 +48616,11 @@ var ContentEditor = function ContentEditor(_ref) {
 
 exports.default = ContentEditor;
 
-},{"./containers/base-editor":193,"react":190}],195:[function(require,module,exports){
+},{"./containers/base-editor":195,"react":190}],197:[function(require,module,exports){
+(function (process){
 'use strict';
+
+require('../../config');
 
 var _react = require('react');
 
@@ -48586,11 +48636,13 @@ var _contentEditor2 = _interopRequireDefault(_contentEditor);
 
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
+window.SLUG_INSTITUTION = process && process.SLUG_INSTITUTION;
 window.React = _react2.default;
 window.ReactDOM = _reactDom2.default;
 window.ContentEditor = _contentEditor2.default;
 
-},{"./content-editor":194,"react":190,"react-dom":36}],196:[function(require,module,exports){
+}).call(this,require('_process'))
+},{"../../config":194,"./content-editor":196,"_process":29,"react":190,"react-dom":36}],198:[function(require,module,exports){
 "use strict";
 
 var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function (obj) { return typeof obj; } : function (obj) { return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; };
@@ -48786,7 +48838,7 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
     }
 }).call(undefined);
 
-},{}],197:[function(require,module,exports){
+},{}],199:[function(require,module,exports){
 (function (process,global){
 'use strict';
 
@@ -49746,7 +49798,9 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
         , urlFull: function urlFull(route) {
             var baseUrl = typeof process !== 'undefined' && process.env.host ? process.env.NODE_ENV !== 'production' || process.env.TEST ? process.env.host + process.env.BASE_PATHNAME : process.env.host : document.url;
 
-            if (!this.isUrl(baseUrl) || this.isUrl(route)) return route;
+            if (!this.isUrl(baseUrl) || this.isUrl(route)) {
+                return route;
+            }
 
             route || (route = '');
             var patt = /^\//;
@@ -50353,6 +50407,6 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 });
 
 }).call(this,require('_process'),typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"_process":29}]},{},[195]);
+},{"_process":29}]},{},[197]);
 
 //# sourceMappingURL=component.js.map

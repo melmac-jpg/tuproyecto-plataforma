@@ -124367,9 +124367,9 @@ module.exports={
 	"host": "http://localhost",
 	"db": {
 		"name": "tuproyecto",
-		"host": "localhost",
-		"username": "",
-		"password": ""
+		"host": "172.31.44.90",
+		"username": "tuproyecto",
+		"password": "mongoTupr0y3ct0"
 	},
 	"session": {
 		"secret": "TuProyecto",
@@ -135189,7 +135189,9 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
         , urlFull: function urlFull(route) {
             var baseUrl = typeof process !== 'undefined' && process.env.host ? process.env.NODE_ENV !== 'production' || process.env.TEST ? process.env.host + process.env.BASE_PATHNAME : process.env.host : document.url;
 
-            if (!this.isUrl(baseUrl) || this.isUrl(route)) return route;
+            if (!this.isUrl(baseUrl) || this.isUrl(route)) {
+                return route;
+            }
 
             route || (route = '');
             var patt = /^\//;
@@ -136203,7 +136205,6 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
             levelEducation: {
                 'other': 7,
                 'baccalaureate': 8
-
             },
 
             messages: {
@@ -136227,6 +136228,20 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
                 failUpload: 'La carga falló',
                 paused: 'Pausado',
                 waitingForResponse: 'Procesando...'
+            },
+
+            getTypeID: {
+                'cc': 1,
+                'ce': 2,
+                'nit': 3,
+                'ti': 4,
+                'p': 5,
+                'rc': 6,
+                'nui': 7
+            },
+
+            getTypeSpecialty: {
+                'other': 16
             },
 
             confirmMessage: "Estás seguro que quieres eliminar {filename}?"
@@ -143095,6 +143110,22 @@ module.exports={
 				"one {A ti y a <a>otro emprendedor</a> les}",
 				"other {A ti y a <a><span class=\"data-count-likes\">#</span> emprendedores</a> más les}",
 				"} gusta esta publicación."
+			]
+		},
+		"survey": {
+			"presave_button_text": "Guardar y continuar después",
+			"require_question_text": "Pregunta obligatoria",
+			"message_progress_by_questions": [
+				"Has respondido {count, plural,",
+				"one {1 pregunta}",
+				"other {# preguntas}",
+				"} de {total}"
+			],
+			"message_progress_by_pages": [
+				"Has completado {count, plural,",
+				"one {1 página}",
+				"other {# páginas}",
+				"} de {total}"
 			]
 		}
 	},

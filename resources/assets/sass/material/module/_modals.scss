@@ -477,8 +477,8 @@ $modal-margin-action: if(length($reveal-modal-padding) > 1, nth($reveal-modal-pa
 			@include transition(all 5s ease-in 0s);
 
 			&:before{
-				@include fa-icon;
-				content: $fa-var-times;
+				@extend %font-mdi;
+				content: mdi('window-close');
 				color: scale-color($color-alt-form, $lightness: 0%);
 			}
 

@@ -100,21 +100,29 @@ class EspecialidadUsuarioController extends Controller {
         	try {
         		$userSpecialty = EspecialidadUsuario::where('codigo_especialidad', '=', $specialty->codigo_especialidad)->where('codigo_usuario','=',Auth::user()->codigo_usuario)->first();
 
+				$specialtyDescription = Input::has('descripcion_especialidad') ? Input::get('descripcion_especialidad') : '';
+
 				if($userSpecialty instanceof EspecialidadUsuario) {
 	      			if($userSpecialty->codigo_estado != Estado::getState('active')) {
-	      				EspecialidadUsuario::where('codigo_especialidad', '=', $specialty->codigo_especialidad)->where('codigo_usuario', '=', $userSpecialty->codigo_usuario)->update(['codigo_estado' => Estado::getState('active')]);
+	      				EspecialidadUsuario::where('codigo_especialidad', '=', $specialty->codigo_especialidad)->where('codigo_usuario', '=', $userSpecialty->codigo_usuario)->update([
+							'codigo_estado' => Estado::getState('active'),
+							'descripcion_especialidad' => $specialtyDescription
+						]);
 	      			}
 	      		}else{
 	      			$userSpecialty = new EspecialidadUsuario;
 		            $userSpecialty->codigo_especialidad = $specialty->codigo_especialidad;
+		            $userSpecialty->descripcion_especialidad = $specialtyDescription;
 		           	$userSpecialty->codigo_usuario = Auth::user()->codigo_usuario;
 		  			$userSpecialty->codigo_estado = Estado::getState('active');
 		  			$userSpecialty->save();
 	      		}
 
+				$specialtyName = !empty($specialtyDescription) ? $specialtyDescription : $specialty->nombre_especialidad;
+
 				// Commit Transaction
 				DB::commit();
-				return Response::json(['success' => true, 'codigo_especialidad' => $specialty->codigo_especialidad, 'nombre_especialidad' => $specialty->nombre_especialidad]);
+				return Response::json(['success' => true, 'codigo_especialidad' => $specialty->codigo_especialidad, 'nombre_especialidad' => $specialtyName]);
 
 			}catch(\Exception $e){
 			    DB::rollback();
@@ -138,7 +146,11 @@ class EspecialidadUsuarioController extends Controller {
 			DB::beginTransaction();
 			try {
 				// Set removed state
-				EspecialidadUsuario::where('codigo_especialidad', '=', $id)->where('codigo_usuario', '=', Auth::user()->codigo_usuario)->update(['codigo_estado' => Estado::getState('removed')]);
+				EspecialidadUsuario::where('codigo_especialidad', '=', $id)->where('codigo_usuario', '=', Auth::user()->codigo_usuario)
+					->update([
+						'codigo_estado' => Estado::getState('removed'),
+						'descripcion_especialidad' => ''
+					]);
 
 				DB::commit();
 				return Response::json(array('success' => true));

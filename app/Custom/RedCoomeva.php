@@ -42,35 +42,12 @@ class RedCoomeva
 	 */
 	public static function register(Usuario $user, SoapWrapper $soapWrapper)
 	{
-		if(is_null($user->tipo_identificacion_usuario) || empty($user->tipo_identificacion_usuario)) {
-			throw new \Exception("No es posible recuperar tipo de identificacion {$user->tipo_identificacion_usuario}.");
-		}
-
-		if(is_null($user->identificacion_usuario) || empty($user->identificacion_usuario)) {
-			throw new \Exception("No es posible recuperar número de identificacion {$user->identificacion_usuario}.");
-		}
-
-		// Valid identificacion_usuario
-		$query = Usuario::query();
-		$query->join('core.usuario_institucion', function($join) {
-			$join->on('usuario_institucion.codigo_usuario', '=', 'usuario.codigo_usuario')
-				->where('usuario_institucion.codigo_institucion', '=', Institucion::getInstitution('redcoo'));
-        });
-		$query->where('usuario.identificacion_usuario', $user->identificacion_usuario);
-		$query->where('usuario.tipo_identificacion_usuario', $user->tipo_identificacion_usuario);
-		$query->where('usuario.codigo_usuario', '!=', $user->codigo_usuario);
-		$exist = $query->first();
-
-		if($exist instanceof Usuario){
-			return "Ya se encuentra registrado un tercero con este tipo y número de identificación.";
-		}
-
 		// Usuario institucion
 		$userinstitution = $user->institucion;
 
 		// Estados suministrador por redcoomeva
 		$response = self::soapConsultarAsociadoVida($user, $soapWrapper);
-		if(isset($response->estado) && in_array($response->estado, [10, 11])) {
+		if($response->codRetornoWS) {
 			$userinstitution->usuario_asociado = true;
 			$userinstitution->save();
 		}

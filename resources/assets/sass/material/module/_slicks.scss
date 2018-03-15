@@ -89,7 +89,7 @@
 		overflow: hidden;
 
 		&:before{
-			@include fa-icon;
+			@extend %font-mdi;
 			color: scale-color($color-alt-form, $lightness: 0%);
 		}
 
@@ -101,14 +101,14 @@
 	.slick-prev{
 		left: rem-calc(-125);
 		&:before{
-			content: $fa-var-angle-left;
+			content: mdi('chevron-left');
 		}
 	}
 
 	.slick-next{
 		right: rem-calc(-125);
 		&:before{
-			content: $fa-var-angle-right;
+			content: mdi('chevron-right');
 		}
 	}
 }

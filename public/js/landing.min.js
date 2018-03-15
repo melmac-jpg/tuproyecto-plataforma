@@ -482,7 +482,6 @@
             levelEducation: {
                 'other': 7,
                 'baccalaureate': 8
-
             },
 
             messages: {
@@ -506,6 +505,20 @@
                 failUpload: 'La carga falló',
                 paused: 'Pausado',
                 waitingForResponse: 'Procesando...'
+            },
+
+            getTypeID: {
+                'cc': 1,
+                'ce': 2,
+                'nit': 3,
+                'ti': 4,
+                'p': 5,
+                'rc': 6,
+                'nui': 7
+            },
+
+            getTypeSpecialty: {
+                'other': 16
             },
 
             confirmMessage: "Estás seguro que quieres eliminar {filename}?"
@@ -1527,8 +1540,9 @@
                             ? (process.env.NODE_ENV !== 'production' || process.env.TEST ? process.env.host + process.env.BASE_PATHNAME : process.env.host)
                             : document.url;
 
-            if( !this.isUrl(baseUrl) || this.isUrl(route)  )
+            if( !this.isUrl(baseUrl) || this.isUrl(route) ) {
                 return route;
+            }
 
             route || (route = '');
             var patt = /^\//;
@@ -2043,13 +2057,13 @@
 
                 matchesFun = optsFun.match(patt);
 
-                _.each( matchesFun, function (matchCal, index) {
+                _.each(matchesFun, function (matchCal, index) {
 
                     if( /^\(.+\)$/.test(matchCal) ) {
                         matchesFun[index] = this.validateMathExpressions( matchCal.replace(/^\(|\)$/, '') );
                     }
 
-                }.bind(this) );
+                }.bind(this));
             }
 
             return matchesFun;
@@ -2716,7 +2730,7 @@ app || (app = {});
 
     app.SocialLoginView = Backbone.View.extend({
 
-        el: '#login-section',
+        el: '.content-form-login',
         events:{
             'click .login_facebook': 'onLoginFacebook',
             'click .login_linkedin': 'onLoginLinkedin',
@@ -2737,10 +2751,17 @@ app || (app = {});
             };
 
             // Google recaptcha
-            if( this.$('.widget-recaptcha').length ) {
-                this.widgetGRecaptcha = grecaptcha.render(this.$('.widget-recaptcha')[0], {
-                    'sitekey' : '6Lct-UkUAAAAAKbVBgsaq4qXMmFC_WkkANNdrqxN'
-                });
+            this.widgetGRecaptcha = [];
+            if( this.$('.widget-login-recaptcha').length ) 
+            {
+                this.$('.widget-login-recaptcha').each(function(index, el) {
+                    this.widgetGRecaptcha.push(
+                        grecaptcha.render(el, {
+                            'sitekey' : '6Lct-UkUAAAAAKbVBgsaq4qXMmFC_WkkANNdrqxN'
+                        })
+                    );
+                }.bind(this));
+
             }
 
             // Listener events
@@ -2759,15 +2780,21 @@ app || (app = {});
         /*  
         * Event onLogin
         */
-        onLogin: function(e) {            
+        onLogin: function(e) {   
             // Google recaptcha
-            if( this.$('.widget-recaptcha').length ) {
-                var response = grecaptcha.getResponse(this.widgetGRecaptcha);
-                if(  _.isUndefined(response) || _.isNull(response) || !response.length) {
+            if( this.widgetGRecaptcha.length ) {
+                var response = false;
+                _.each(this.widgetGRecaptcha, function (captcha) {
+                    if(!response || !response.length) {
+                        response = grecaptcha.getResponse(captcha);
+                    }
+                });
+
+                if(!response || !response.length) {
                     e.preventDefault(); 
 
                     var config = {
-                        'wrapper': this.el,
+                        'wrapper': '.content-form-login',
                         'text': 'Debes validar este elemento para ingresar a nuestro sitio.',
                         'type': 'alert'
                     };

@@ -103,6 +103,28 @@
 			<a class="close content-close close-reveal-modal">&#215;</a>
 		</div>
 
+		{{-- Modal base Message Contact --}}
+		<div id="modal-mentor-other-specialty-tp" class="reveal-modal-main xsmall clearfix" data-reveal>
+			{!! Form::open(array('url' => null, 'data-abide' => '', 'id' => 'form-mentor-other-specialty'))  !!}
+				{{-- Title modal --}}
+				<div class="title-modal-top">
+					<h6 class="inner-title-modal text-center">Escribe cuál es la especialidad.</h6>
+				</div>
+				{{-- Content modal --}}
+				<div class="content-modal">
+					<h4 class="thin-header sky-blue-text">¿Cuál?</h4>
+					<input type="text" name="descripcion_especialidad" id="descripcion_especialidad" placeholder="¿Cuál?" required class="validate">
+				</div>
+				{{-- Footer modal --}}
+				<div class="footer-modal">
+					<div>
+						<a href="#" class="button flat small close-reveal-modal btn-clean-margin">Cancelar</a>
+						<button type="submit" class="waves-effect waves-light button small sky-blue radius btn-bold btn-clean-margin">Guardar</button>
+					</div>
+				</div>
+			{!! Form::close() !!}
+			<a class="close content-close close-reveal-modal">&#215;</a>
+		</div>
 	</section>
 
 	{{-- Templates edit forms --}}

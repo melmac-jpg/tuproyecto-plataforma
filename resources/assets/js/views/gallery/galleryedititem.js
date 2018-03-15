@@ -10,7 +10,6 @@ app || (app = {});
 (function ($, window, document, undefined) {
 
     app.GalleryEditItemView = Backbone.View.extend({
-
         tagName: 'li',
         className: function () {
         	return 'img-gallery-item-'+ this.cid;

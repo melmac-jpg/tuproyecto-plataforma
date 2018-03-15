@@ -11,7 +11,7 @@ app || (app = {});
 
     app.SocialLoginView = Backbone.View.extend({
 
-        el: '#login-section',
+        el: '.content-form-login',
         events:{
             'click .login_facebook': 'onLoginFacebook',
             'click .login_linkedin': 'onLoginLinkedin',
@@ -32,10 +32,17 @@ app || (app = {});
             };
 
             // Google recaptcha
-            if( this.$('.widget-recaptcha').length ) {
-                this.widgetGRecaptcha = grecaptcha.render(this.$('.widget-recaptcha')[0], {
-                    'sitekey' : '6Lct-UkUAAAAAKbVBgsaq4qXMmFC_WkkANNdrqxN'
-                });
+            this.widgetGRecaptcha = [];
+            if( this.$('.widget-login-recaptcha').length ) 
+            {
+                this.$('.widget-login-recaptcha').each(function(index, el) {
+                    this.widgetGRecaptcha.push(
+                        grecaptcha.render(el, {
+                            'sitekey' : '6Lct-UkUAAAAAKbVBgsaq4qXMmFC_WkkANNdrqxN'
+                        })
+                    );
+                }.bind(this));
+
             }
 
             // Listener events
@@ -54,15 +61,21 @@ app || (app = {});
         /*  
         * Event onLogin
         */
-        onLogin: function(e) {            
+        onLogin: function(e) {   
             // Google recaptcha
-            if( this.$('.widget-recaptcha').length ) {
-                var response = grecaptcha.getResponse(this.widgetGRecaptcha);
-                if(  _.isUndefined(response) || _.isNull(response) || !response.length) {
+            if( this.widgetGRecaptcha.length ) {
+                var response = false;
+                _.each(this.widgetGRecaptcha, function (captcha) {
+                    if(!response || !response.length) {
+                        response = grecaptcha.getResponse(captcha);
+                    }
+                });
+
+                if(!response || !response.length) {
                     e.preventDefault(); 
 
                     var config = {
-                        'wrapper': this.el,
+                        'wrapper': '.content-form-login',
                         'text': 'Debes validar este elemento para ingresar a nuestro sitio.',
                         'type': 'alert'
                     };

@@ -47,7 +47,7 @@
 	<div class="title-modal-top">
 		<ul class="inline-list-grid">
 			<li><h4 class="inner-title-modal text-left"></h4></li>
-			<li class="has-image"><i class="right mdi mdi-alert white mdi-30"></i></li>
+			<li class="has-image"><i class="right mdi mdi-alert mdi-24"></i></li>
 		</ul>
 	</div>
 	{{-- Content modal --}}

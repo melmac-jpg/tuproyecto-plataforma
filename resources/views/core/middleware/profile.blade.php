@@ -89,7 +89,7 @@
 						@if($institution->identificacion_registro)
 							<div class="row">
 								<div class="tablet-6 columns input-field">
-									<select name="tipo_identificacion_usuario" required data-placeholder="Seleccione" placeholder="Seleccione">
+									<select name="tipo_identificacion_usuario" id="tipo_identificacion_usuario" required data-placeholder="Seleccione" placeholder="Seleccione">
 										<option value="" disabled selected>Seleccione</option>
 										@foreach( App\Usuario::$typesDocument as $key => $value)
 											<option value="{{ $key }}" <%- tipo_identificacion_usuario == '{{ $key }}' ? 'selected': ''%>>{{ $value }}</option>
@@ -99,8 +99,9 @@
 								</div>
 
 								<div class="tablet-6 columns input-field">
-									<input type="text" name="identificacion_usuario" id="identificacion_usuario" value="<%- identificacion_usuario %>" class="validate" required>
-									<label for="identificacion_usuario">Número de identificación</label>
+									<div id="identification-user">
+										{{-- Render template id=identification-user-tpl --}}
+									</div>
 								</div>
 							</div>
 						@endif
@@ -116,7 +117,7 @@
 							<div class="tablet-6 columns input-field">
 								<div>
 									<input type="text" name="movil_usuario" id="movil_usuario" value="<%- movil_usuario %>" class="phone-mask-co validate" required>
-								</div>	
+								</div>
 								<label class="active" for="movil_usuario">Celular</label>
 							</div>
 						</div>
@@ -133,7 +134,7 @@
 							</div>
 						</div>
 
-						
+
 						<div id="step-profile-professions">
 							{{-- Render image template--}}
 						</div>
@@ -171,5 +172,11 @@
 				<label for="codigo_profesion_persona">Profesión</label>
 			</div>
 		</div>
+	</script>
+
+	{{-- Identification template --}}
+	<script type="text/template" id="identification-user-tpl">
+		<input type="text" name="identificacion_usuario" id="identificacion_usuario" value="<%- typeof(identificacion_usuario) !== 'undefined' ? identificacion_usuario : '' %>" class="<%- typeof(classInput) !== 'undefined' ? classInput : '' %> validate text-right" maxlength="<%- typeof(limit) !== 'undefined' ? limit: '' %>" required>
+		<label for="identificacion_usuario">Número de identificación</label>
 	</script>
 @stop

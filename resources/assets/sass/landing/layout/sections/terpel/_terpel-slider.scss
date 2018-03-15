@@ -34,6 +34,7 @@
 
 			&.img-1920x650-large {
 				display: none;
+				min-width: 1920px;
 				@media #{$xlarge-up} {
 					display: inline-block;
 				}

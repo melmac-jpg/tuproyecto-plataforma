@@ -22,7 +22,7 @@
 			        </li>
 			        <li class="tab tab-title {{ in_array($step, ['entity']) ? 'active' : 'disabled' }}">
 			        	<a href="{{ route('step.entidad') }}" class="registration-menu-item {{ in_array($step, ['entity']) ? 'active' : '' }}">
-			        		<span class="registration-circle-number icon-circle"><i class="registration-steps-number {{ in_array($step, ['entity']) ? 'registration-active' : ( in_array($step, ['confirmation', 'profile']) ? '' : 'registration-check') }} number-3"></i></span>CREA UNA ENTIDAD
+			        		<span class="registration-circle-number icon-circle"><i class="registration-steps-number {{ in_array($step, ['entity']) ? 'registration-active' : ( in_array($step, ['confirmation', 'profile']) ? '' : 'registration-check') }} number-3"></i></span>{{ strtoupper(transtp('steps.entity.title')) }}
 			        	</a>
 			        </li>
 			        <li class="tab tab-title {{ in_array($step, ['channels']) ? 'active' : 'disabled' }}">

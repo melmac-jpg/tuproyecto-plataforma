@@ -1,115 +1,117 @@
-<div class="row">
-	@if(App\RegistroSesion::getLoginSocial())
-		<div class="tablet-6 columns">
-			<div class="content-social-register text-center">
-				<label class="label title text-center text-md gray-base-text gray-dark-text">Inicia sesión a través de:</label>
+<div class="content-form-login">
+	<div class="row">
+		@if(App\RegistroSesion::getLoginSocial())
+			<div class="tablet-6 columns">
+				<div class="content-social-register text-center">
+					<label class="label title text-center text-md gray-base-text gray-dark-text">Inicia sesión a través de:</label>
 
-					<ul class="mobile-block-grid-1 list-register-social text-center">
-						<li>
-							<a href="auth/facebook" class="login_facebook button xmedium expand social-btn-facebook btn-lowerc radius btn-shadow social-btn-register text-left">
-								Facebook
-								<i class="right mdi mdi-facebook icon-btn"></i>
-							</a>
-						</li>
-						<li>
-							<a href="auth/linkedin" class="login_linkedin button xmedium expand social-btn-linkedin btn-lowerc radius btn-shadow social-btn-register text-left">
-								Linkedin
-								<i class="right mdi mdi-linkedin-box icon-btn"></i>
-							</a>
-						</li>
-						<li>
-							<a href="{{ URL::route('auth.twitter') }}" class="login_twitter button xmedium expand btn-lowerc radius btn-shadow social-btn-twitter social-btn-register text-left">
-								Twitter
-								<i class="right mdi mdi-twitter icon-btn"></i>
-							</a>
-						</li>
-					</ul>
-				<p class="text-info clean-bottom">
-					<span class="gray-dark-text text-sm">(Nunca compartiremos tu información con terceros)</span>
-				</p>
-			</div>
-		</div>
-	@endif
-	<div class="{{ App\RegistroSesion::getLoginSocial() ? 'tablet-6' : 'small-12' }} columns">
-		<div class="content-login-inner">
-			<div class="text-center">
-				<label class="label title text-center text-md gray-base-text gray-dark-text">Ingresa con tu e-mail y contraseña</label>
-			</div>
-			{!! Form::open(['route' => 'auth.login', 'id' => 'form-login-email', 'name' => 'form-login-email', 'data-abide' => '']) !!}
-				<div class="row">
-					<div class="small-12 columns input-field">
-						<i class="mdi mdi-email prefix"></i>
-						{!! Form::text('correo_electronico', Input::old('correo_electronico'), [
-							'id' => 'correo_electronico',
-							'class' => 'validate',
-							'required' => 'required',
-							'pattern' => 'email'
-						])
-						!!}
-						<label for="correo_electronico" data-error="E-mail incorrecto.">E-mail</label>
-					</div>
+						<ul class="mobile-block-grid-1 list-register-social text-center">
+							<li>
+								<a href="auth/facebook" class="login_facebook button xmedium expand social-btn-facebook btn-lowerc radius btn-shadow social-btn-register text-left">
+									Facebook
+									<i class="right mdi mdi-facebook icon-btn"></i>
+								</a>
+							</li>
+							<li>
+								<a href="auth/linkedin" class="login_linkedin button xmedium expand social-btn-linkedin btn-lowerc radius btn-shadow social-btn-register text-left">
+									Linkedin
+									<i class="right mdi mdi-linkedin-box icon-btn"></i>
+								</a>
+							</li>
+							<li>
+								<a href="{{ URL::route('auth.twitter') }}" class="login_twitter button xmedium expand btn-lowerc radius btn-shadow social-btn-twitter social-btn-register text-left">
+									Twitter
+									<i class="right mdi mdi-twitter icon-btn"></i>
+								</a>
+							</li>
+						</ul>
+					<p class="text-info clean-bottom">
+						<span class="gray-dark-text text-sm">(Nunca compartiremos tu información con terceros)</span>
+					</p>
 				</div>
-				<div class="row">
-					<div class="small-12 columns input-field">
-						<i class="mdi mdi-lock prefix"></i>
-						{!! Form::password('password', [
-							'class' => 'validate',
-							'required' => 'required'
-						])
-						!!}
-						<label for="password" data-error="Campo obligatorio.">Contraseña</label>
-					</div>
+			</div>
+		@endif
+		<div class="{{ App\RegistroSesion::getLoginSocial() ? 'tablet-6' : 'small-12' }} columns">
+			<div class="content-login-inner">
+				<div class="text-center">
+					<label class="label title text-center text-md gray-base-text gray-dark-text">Ingresa con tu e-mail y contraseña</label>
 				</div>
-				
-
-				@if (count($errors) > 0)
-					<br>
+				{!! Form::open(['route' => 'auth.login', 'id' => 'form-login-email', 'name' => 'form-login-email', 'data-abide' => '']) !!}
 					<div class="row">
-						<div class="small-12 columns">
-							<div class="widget-recaptcha"></div>
-			      		</div>
-					</div>
-
-					<br>
-					<div class="row">
-						<div class="small-12 columns">
-							<div data-alert class="notice-box-tp alert" style="display:block;">
-								<i class="icon-alert"></i>
-								<span>
-									<ul>
-										@foreach ($errors->all() as $error)
-											<li>{!! $error !!}</li>
-										@endforeach
-									</ul>
-								</span>
-							</div>
+						<div class="small-12 columns input-field">
+							<i class="mdi mdi-email prefix"></i>
+							{!! Form::text('correo_electronico', Input::old('correo_electronico'), [
+								'id' => 'correo_electronico',
+								'class' => 'validate',
+								'required' => 'required',
+								'pattern' => 'email'
+							])
+							!!}
+							<label for="correo_electronico" data-error="E-mail incorrecto.">E-mail</label>
 						</div>
 					</div>
-				@endif
-
-				<div class="row">
-					<div class="small-12 columns">
-						{!! Form::submit(trans('app.login'), ['class' => 'button xmedium sky-blue expand btn-lowerc btn-shadow radius']) !!}
+					<div class="row">
+						<div class="small-12 columns input-field">
+							<i class="mdi mdi-lock prefix"></i>
+							{!! Form::password('password', [
+								'class' => 'validate',
+								'required' => 'required'
+							])
+							!!}
+							<label for="password" data-error="Campo obligatorio.">Contraseña</label>
+						</div>
 					</div>
-				</div>
+					
 
+					@if (count($errors) > 0)
+						<br>
+						<div class="row">
+							<div class="small-12 columns">
+								<div class="widget-login-recaptcha"></div>
+				      		</div>
+						</div>
 
-				<div class="row">
-					<div class="small-12 columns text-center">
-						{!! link_to('password/email', trans('user.forgot.password'), array(
-							'class' => 'text-sm sky-blue-text lighter-text'
-						)) !!}
+						<br>
+						<div class="row">
+							<div class="small-12 columns">
+								<div data-alert class="notice-box-tp alert" style="display:block;">
+									<i class="icon-alert"></i>
+									<span>
+										<ul>
+											@foreach ($errors->all() as $error)
+												<li>{!! $error !!}</li>
+											@endforeach
+										</ul>
+									</span>
+								</div>
+							</div>
+						</div>
+					@endif
+
+					<div class="row">
+						<div class="small-12 columns">
+							{!! Form::submit(trans('app.login'), ['class' => 'button xmedium sky-blue expand btn-lowerc btn-shadow radius']) !!}
+						</div>
 					</div>
-				</div>
-			{!! Form::close() !!}
+
+
+					<div class="row">
+						<div class="small-12 columns text-center">
+							{!! link_to('password/email', trans('user.forgot.password'), array(
+								'class' => 'text-sm sky-blue-text lighter-text'
+							)) !!}
+						</div>
+					</div>
+				{!! Form::close() !!}
+			</div>
 		</div>
 	</div>
-</div>
 
-<div class="row">
-	<div class="small-12 columns">
-		<div id="terms-policy-login">
-			{{-- render terms policy --}}
+	<div class="row">
+		<div class="small-12 columns">
+			<div id="terms-policy-login">
+				{{-- render terms policy --}}
+			</div>
 		</div>
 	</div>
 </div>

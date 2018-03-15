@@ -16,11 +16,13 @@ app || (app = {});
         templateEntity: _.template( ($('#step-profile-entity-tpl').html() || '') ),
         templateMainImg: _.template( ($('#main-image-profile-tpl').html() || '') ),
         templateProfessions: _.template( ($('#professions-profile-tpl').html() || '') ),
+        templateIdentifications: _.template( ($('#identification-user-tpl').html() || '') ),
         events: {
         	'submit #form-step-profile': 'onStore',
             'click #change-image-step-profile': 'onChangeImage',
             'change .change-nickname-profile': 'onChangeNickname',
-            'change #codigo_nivel_educacion': 'onChangeLevelEducation'
+            'change #codigo_nivel_educacion': 'onChangeLevelEducation',
+            'change #tipo_identificacion_usuario': 'onChangeTypeID'
         },
         parameters: {
            //
@@ -99,6 +101,12 @@ app || (app = {});
                 if( $.inArray( this.model.get('codigo_nivel_educacion'), [window._tp.levelEducation.other, window._tp.levelEducation.baccalaureate] ) == -1 ) {
                     this.renderLevelProfessions();
                 }
+
+                if( !_.isUndefined(this.model.get('tipo_identificacion_usuario')) && !_.isNull(this.model.get('tipo_identificacion_usuario')) ){
+                    this.validateInputIdentity( this.model.get('tipo_identificacion_usuario') );
+                }else{
+                    this.validateInputIdentity();
+                }
             }
         },
 
@@ -140,7 +148,7 @@ app || (app = {});
 
             if( typeof(window.initComponent.configInputMask) == 'function' && _.has($.fn, 'inputmask') )
                 window.initComponent.configInputMask();
-            
+
             if( typeof window.initComponent.initConfigForm == 'function' )
                 window.initComponent.initConfigForm();
 
@@ -150,7 +158,7 @@ app || (app = {});
         * Load spinner on the request
         */
         loadSpinner: function () {
-             window.Misc.setSpinner( this.$el );
+            window.Misc.setSpinner( this.$el );
         },
 
         /**
@@ -232,6 +240,34 @@ app || (app = {});
             if( $.inArray( parseInt($(e.currentTarget).val()), [window._tp.levelEducation.other, window._tp.levelEducation.baccalaureate] ) == -1 ) {
                 this.renderLevelProfessions();
             }
+        },
+
+        /**
+        * Change type ID
+        */
+        onChangeTypeID: function (e) {
+            e.preventDefault();
+            var typeIdentity = $(e.currentTarget).val();
+            this.validateInputIdentity( typeIdentity );
+        },
+
+        validateInputIdentity: function (data) {
+
+            var attributes = this.model.toJSON(),
+                classInput = '',
+                limit = '';
+
+            if( data == window._tp.getTypeID['cc'] || data == window._tp.getTypeID['nit'] || data == window._tp.getTypeID['ti'] ){
+                attributes.classInput = 'indetification-mask';
+                if( data == window._tp.getTypeID['nit'] ){
+                    attributes.limit = '9';
+                }else{
+                    attributes.limit = '10';
+                }
+            }
+
+            this.$('#identification-user').html( this.templateIdentifications( attributes ) );
+            this.ready();
         },
 
         /**

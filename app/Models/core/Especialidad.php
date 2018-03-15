@@ -19,18 +19,38 @@ class Especialidad extends Model {
 
    	protected $primaryKey = 'codigo_especialidad';
 
-	public static function getSpecialties()
-    {
-        if (Cache::has('_get_user_specialties')) {
-            return Cache::get('_get_user_specialties');    
-        }
+	public static function getSpecialty($specialty){
+		switch ($specialty) {
+			case 'other': return 16;
+			default: return 'Not type user identified';
+		}
+	}
 
-        return Cache::rememberForever('_get_user_specialties', function() {
-            $query = Especialidad::query();
-            $query->select('codigo_especialidad', 'nombre_especialidad');
-            $query->where('codigo_institucion', RegistroSesion::getInstitution());            
-            $query->orderby('nombre_especialidad', 'asc');
-            return $query->lists('nombre_especialidad', 'codigo_especialidad')->toArray();  
-        });
+	public static function getSpecialties( $other = null )
+    {
+		$specialties = [];
+		$cache = sprintf('_%s_%s', '_get_user_specialties_institution', RegistroSesion::getInstitution());
+        if (Cache::has($cache)) {
+            $specialties = Cache::get($cache);
+        }else{
+	        $specialties = Cache::rememberForever($cache, function() {
+	            $query = Especialidad::query();
+	            $query->select('especialidad.codigo_especialidad', 'nombre_especialidad');
+				$query->join('core.especialidad_institucion', function($join){
+					$join->on('especialidad.codigo_especialidad', '=', 'especialidad_institucion.codigo_especialidad')
+						->where('especialidad_institucion.codigo_institucion', '=', RegistroSesion::getInstitution());
+				});
+	            $query->orderby('nombre_especialidad', 'asc');
+	            return $query->get();
+	        });
+		}
+
+		if( $other == Especialidad::getSpecialty('other') ){
+			return $specialties->filter(function ($item) use($other)
+	        {
+	            return $item->codigo_especialidad != $other;
+	        })->lists('nombre_especialidad', 'codigo_especialidad');
+		}
+		return $specialties->lists('nombre_especialidad', 'codigo_especialidad')->toArray();
     }
 }

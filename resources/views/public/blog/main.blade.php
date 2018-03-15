@@ -256,17 +256,17 @@
 								</div>
 							</div>
 							@if (Auth::check())
-							<% if(owner){ %>
-								<br>
-								<div class="row">
-									<div class="small-12 columns">
-										<div class="content-state-article">
-											<ul id="buttons-article-action" class="inline-list-grid align-top">
-												{{-- Render buttons follows --}}
-											</ul>
+								<% if(owner){ %>
+									<br>
+									<div class="row">
+										<div class="small-12 columns">
+											<div class="content-state-article">
+												<ul id="buttons-article-action" class="inline-list-grid align-top">
+													{{-- Render buttons follows --}}
+												</ul>
+											</div>
 										</div>
 									</div>
-								</div>
 								<% } %>
 							@endif
 						</div>
