@@ -2653,6 +2653,7 @@
 	// default options
 	var defaults = {
 		formCrop: null,
+        btnToCrop: null,
 		imgCrop: null,
 		previewImg: null,
 		uploaderImg: null,
@@ -2791,10 +2792,17 @@
 		* reassign events and another things
 		*/
 		reassignActions: function() {
-			this.settings.uploaderImg.off('complete');
+            this.settings.uploaderImg.off('complete');
 			this.settings.uploaderImg.on('complete', methods.onCompleteLoadImg.bind(this));
-			this.settings.formCrop.off('submit');
-			this.settings.formCrop.on('submit', methods.submitCropImage.bind(this));
+
+            // if was defined a button to execute action to crop
+            if(this.settings.btnToCrop) {
+                this.settings.btnToCrop.off('click', methods.submitCropImage.bind(this));
+                this.settings.btnToCrop.on('click', methods.submitCropImage.bind(this));
+            } else {
+                this.settings.formCrop.off('submit');
+                this.settings.formCrop.on('submit', methods.submitCropImage.bind(this));
+            }
 		},
 
 		/**
@@ -2820,7 +2828,7 @@
 		* @param urlImage
 		*/
 		setImage: function (urlImage, callback) {
-			urlImage || (urlImage = this.settings.imgCrop.attr('src'));
+			urlImage || (urlImage = this.settings.imgCrop.attr('src')) || (urlImage = '');
 
 			var _this = this;
 
@@ -2894,8 +2902,9 @@
 		*/
 		renderUploaderImg: function ($uploaderImg) {
 
-			if( !existUploaderPlugin() )
+			if( !existUploaderPlugin() ) {
 				return false;
+            }
 
 			var _this = this;
 
@@ -2926,6 +2935,7 @@
 					},
 					allowedExtensions: this.settings.configImg.allowedExtensions || defaults.configImg.allowedExtensions,
 					sizeLimit: this.settings.configImg.sizeLimit || defaults.configImg.sizeLimit,
+                    stopOnFirstInvalidFile: false,
 					itemLimit: 0
 				},
 				scaling: {
@@ -2966,10 +2976,10 @@
 				// minSize: [this.settings.configImg.minWidthImg, this.settings.configImg.minHeightImg],
 				// maxSize: [this.settings.configImg.maxWidthImg, this.settings.configImg.maxHeightImg],
 				bgColor: 'black',
-				bgOpacity: .4,
+				bgOpacity: 0.4,
 				setSelect: [ 0, 0, this.settings.configImg.minWidthImg, this.settings.configImg.minHeightImg ],
 				aspectRatio:  this.settings.configImg.minWidthImg / this.settings.configImg.minHeightImg,
-				boxWidth: $(this.settings.imgCrop.parent()[0]).width(),
+				boxWidth: $imgCrop.parent().width(),
 				boxHeight: 0,
 				allowSelect: false,
 				allowResize: true
@@ -3023,9 +3033,9 @@
 				// outerImage: settings.imgSet
 			});
 
-			this.jcrop_img.setSelect( [settings.ix, settings.iy, settings.dimSelect[0], settings.dimSelect[1]] );
-
 			this.settings.previewImg.attr('src', settings.imgSet);
+
+            this.jcrop_img.setSelect( [settings.ix, settings.iy, settings.dimSelect[0], settings.dimSelect[1]] );
 
 			//run callback
 			if (typeof callback == 'function') {
@@ -3072,7 +3082,9 @@
 				ry = (ratioLesser * $(this.settings.previewImg.parent()[0]).width()) / coords.h;
 
 			// set content height of content preview
-			$(this.settings.previewImg.parent()[0]).height( ratioLesser * $(this.settings.previewImg.parent()[0]).width() );
+			// if( this.settings.previewImg.attr('src') ) {
+                $(this.settings.previewImg.parent()[0]).height( ratioLesser * $(this.settings.previewImg.parent()[0]).width() );
+            // }
 
 			this.settings.formCrop.find('input.crop-x').val( coords.x );
 			this.settings.formCrop.find('input.crop-y').val( coords.y );
@@ -3109,8 +3121,9 @@
 				}
 			}
 
-			if( $.isFunction(this.settings.callbacks['onLoadImg']) )
+			if( $.isFunction(this.settings.callbacks['onLoadImg']) ) {
 				this.settings.callbacks['onLoadImg'].call(this, this.settings.uploaderImg, id, name);
+            }
 		},
 
 		/**
@@ -3124,8 +3137,9 @@
 
 			var _this = this;
 
-			if( !res.success )
+			if( !res.success ) {
 				return;
+            }
 
 			// settings image crop
 			if( this.settings.imgCrop.data('Jcrop') !== undefined ) {
@@ -3187,8 +3201,9 @@
 			this.settings.formCrop.find(':submit').removeClass('disabled');
 
 			// call crop complete
-			if( $.isFunction(this.settings.callbacks['onCropComplete']) )
+			if( $.isFunction(this.settings.callbacks['onCropComplete']) ) {
 				this.settings.callbacks['onCropComplete'].call(this, this.jcrop_img, resp, jqXHR);
+            }
 		},
 
 		/**
@@ -3202,8 +3217,9 @@
 			this.settings.formCrop.find(':submit').removeClass('disabled');
 
 			// call crop error
-			if( $.isFunction(this.settings.callbacks['onCropError']) )
+			if( $.isFunction(this.settings.callbacks['onCropError']) ) {
 				this.settings.callbacks['onCropError'].call(this, this.jcrop_img, jqXHR, error);
+            }
 		}
 	}
 
@@ -3248,6 +3264,7 @@
 			// Init image uploader and actions
 			methods.reassignActions.call(this);
 			methods.renderUploaderImg.call(this, this.settings.uploaderImg);
+            // methods.renderImageCrop.call(this, this.settings.imgCrop);
 		},
 
 		/**
@@ -54745,7 +54762,7 @@ app || (app = {});
                 this.parameters = $.extend({}, this.parameters, opts.parameters);
             }
 
-            //Init Attributes
+            // //Init Attributes
             this.$modalImageCrop = $('#modal-image-survey');
 
             this.configAlert = {
@@ -54779,7 +54796,6 @@ app || (app = {});
         * Render View Element
         */
         render: function(){
-
             // var attributes = this.model.toJSON();
             // attributes['editable'] = false; // !!$('.edit-gallery-images:checked').length;
 
@@ -54819,7 +54835,7 @@ app || (app = {});
         /**
         * set image uploader crop
         */
-        setImgUploaderCrop: function () {
+        setImgUploaderCrop: function (context) {
 
             var _this = this,
                 configImg = this.model.get('upload_config');
@@ -54916,10 +54932,7 @@ app || (app = {});
                         if( resp.success !== undefined ) {
                             if( resp.success ){
 
-                                // _this.model.save({'imagen_usuario': resp.file_path}, {
-                                //     patch: true,
-                                //     wait: true
-                                // });
+                                console.log( 'elemento to assign it::', _this, _this.$el, _this.$('.thumbnail-image-survey') );
                                 _this.$('.thumbnail-image-survey').attr('src', resp.file_path);
                                 _this.$(':input').val(resp.file_path);
 
@@ -54960,12 +54973,11 @@ app || (app = {});
         * change survey question image main
         */
         onChangeImage: function (e) {
-
             if( e !== undefined ) {
                 e.preventDefault();
             }
 
-            this.$modalImageCrop.on('opened.fndtn.reveal', this.openModalImg);
+            $(document).on('opened.fndtn.reveal', this.$modalImageCrop, this.openModalImg);
             $(document).on('closed.fndtn.reveal', this.$modalImageCrop, this.closeModalImg);
 
             this.$modalImageCrop.foundation('reveal', 'open');
@@ -54978,6 +54990,8 @@ app || (app = {});
 
             var _this = this;
 
+            console.log( 'opened Modal::', this.$el.data('imageUploaderCrop'));
+
             if( this.$el.data('imageUploaderCrop') !== undefined ) {
                 this.$el.imageUploaderCrop('changeImage', this.parameters['respuesta']);
             }
@@ -54988,7 +55002,7 @@ app || (app = {});
         */
         closeModalImg: function (e) {
 
-            if(e.namespace != 'fndtn.reveal') return;
+            if(e && e.namespace != 'fndtn.reveal') return;
 
             var $imgCrop = this.$el.imageUploaderCrop('getImgCrop'),
                 $imgPreview = this.$el.imageUploaderCrop('getPreviewImg'),
@@ -55004,6 +55018,7 @@ app || (app = {});
 
             // detach events
             this.$modalImageCrop.off('opened.fndtn.reveal');
+            $(document).off('closed.fndtn.reveal', this.$modalImageCrop);
             $(document).off('closed.fndtn.reveal', this.$modalImageCrop);
         }
     });
@@ -58861,7 +58876,7 @@ app || (app = {});
 			if( e !== undefined )
 				e.preventDefault();
 
-			this.$modalImageCrop.on('opened.fndtn.reveal', this.openModalImg);
+			$(document).on('opened.fndtn.reveal', this.$modalImageCrop, this.openModalImg);
 			$(document).on('closed.fndtn.reveal', this.$modalImageCrop, this.closeModalImg);
 
 			this.$modalImageCrop.foundation('reveal', 'open');
@@ -58874,8 +58889,9 @@ app || (app = {});
 
 			var _this = this;
 
-			if( this.$el.data('imageUploaderCrop') !== undefined )
+			if( this.$el.data('imageUploaderCrop') !== undefined ) {
 				this.$el.imageUploaderCrop('changeImage', this.model.get('direccion_adjunto'));
+            }
 		},
 
 		/**
@@ -58898,7 +58914,7 @@ app || (app = {});
 			}
 
 			// detach events
-			this.$modalImageCrop.off('opened.fndtn.reveal');
+			$(document).off('opened.fndtn.reveal', this.$modalImageCrop);
 			$(document).off('closed.fndtn.reveal', this.$modalImageCrop);
 		}
     });

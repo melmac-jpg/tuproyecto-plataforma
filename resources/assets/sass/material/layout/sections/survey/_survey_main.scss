@@ -175,6 +175,19 @@
 							bottom: rem-calc(5);
 						}
 						color: $charcoal; //inherit;
+
+						.field-with-image {
+							width: rem-calc(135);
+							margin: 0 auto;
+
+							@media #{$mobile-only}, #{$small-only} {
+								width: rem-calc(80);
+							}
+
+							@media #{$tablet-only}, #{$medium-only} {
+								width: rem-calc(110);
+							}
+						}
 					}
 
 					th {
@@ -206,7 +219,7 @@
 
 			@media #{$mobile-only}, #{$small-only} {
 				.progress-bar {
-					width: rem-calc(200);
+					width: rem-calc(130);
 				}
 			}
 

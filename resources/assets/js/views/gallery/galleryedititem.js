@@ -257,7 +257,7 @@ app || (app = {});
 			if( e !== undefined )
 				e.preventDefault();
 
-			this.$modalImageCrop.on('opened.fndtn.reveal', this.openModalImg);
+			$(document).on('opened.fndtn.reveal', this.$modalImageCrop, this.openModalImg);
 			$(document).on('closed.fndtn.reveal', this.$modalImageCrop, this.closeModalImg);
 
 			this.$modalImageCrop.foundation('reveal', 'open');
@@ -270,8 +270,9 @@ app || (app = {});
 
 			var _this = this;
 
-			if( this.$el.data('imageUploaderCrop') !== undefined )
+			if( this.$el.data('imageUploaderCrop') !== undefined ) {
 				this.$el.imageUploaderCrop('changeImage', this.model.get('direccion_adjunto'));
+            }
 		},
 
 		/**
@@ -294,7 +295,7 @@ app || (app = {});
 			}
 
 			// detach events
-			this.$modalImageCrop.off('opened.fndtn.reveal');
+			$(document).off('opened.fndtn.reveal', this.$modalImageCrop);
 			$(document).off('closed.fndtn.reveal', this.$modalImageCrop);
 		}
     });
